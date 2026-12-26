@@ -1,0 +1,145 @@
+﻿# The early Cold War, the last part (docs/cold_war_method.md).
+
+# Country scope: it has exploded a device of its own, or holds weapons
+te_ecw_has_bomb = {
+	OR = {
+		AND = {
+			has_variable = nuclear_weapons_program_first_nuke_done
+			var:nuclear_weapons_program_first_nuke_done > 0
+		}
+		AND = {
+			has_variable = nuclear_weapon_stockpile
+			var:nuclear_weapon_stockpile > 0
+		}
+	}
+}
+
+# Country scope: West Germany after the zones joined, or one Germany that Moscow doesn't lead
+te_ecw_is_west_german = {
+	OR = {
+		c:GER ?= this
+		AND = {
+			c:GUS ?= this
+			has_variable = te_late_start_divided_germany
+		}
+	}
+	te_ecw_is_communist = no
+	te_ecw_in_moscows_camp = no
+}
+
+# Country scope
+te_ecw_may_join_pool = {
+	is_subject = no
+	is_revolutionary = no
+	te_ecw_is_communist = no
+	te_ecw_in_moscows_camp = no
+}
+
+# Scope: France
+te_ecw_pool_is_possible = {
+	te_ecw_may_join_pool = yes
+	OR = {
+		AND = {
+			c:GER ?= { te_ecw_is_west_german = yes }
+			NOT = { has_war_with = c:GER }
+		}
+		AND = {
+			c:GUS ?= { te_ecw_is_west_german = yes }
+			NOT = { has_war_with = c:GUS }
+		}
+	}
+}
+
+te_ecw_pool_has_germany = {
+	has_variable = te_ecw_pool
+	te_ecw_pool_is_possible = yes
+	OR = {
+		c:GER ?= { has_variable = te_ecw_pool }
+		c:GUS ?= { has_variable = te_ecw_pool }
+	}
+}
+
+# Scope: Iran. Its oil is worked by a British company, and nobody has asked for it yet
+te_ecw_oil_is_british = {
+	is_subject = no
+	is_at_war = no
+	is_revolutionary = no
+	te_ecw_in_moscows_camp = no
+	NOT = { has_global_variable = te_ecw_oil }
+	c:GBR ?= { has_company = company_bp }
+	any_scope_state = {
+		state_region = s:STATE_KHUZESTAN
+		has_building = building_oil_rig
+	}
+}
+
+# Any scope
+te_ecw_oil_is_open = {
+	has_global_variable = te_ecw_oil
+	global_var:te_ecw_oil <= 1
+}
+
+te_ecw_oil_quarrel_stands = {
+	c:GBR ?= { is_subject = no }
+	c:PER ?= {
+		is_subject = no
+		NOT = { has_war_with = c:GBR }
+	}
+}
+
+# Any scope: the boycott is on and the man who took the oil still lives in Iran
+te_ecw_oil_coup_is_possible = {
+	global_var:te_ecw_oil ?= 1
+	c:PER ?= {
+		is_subject = no
+		is_revolutionary = no
+		# The plan is a decree from the shah
+		has_law = law_type:law_monarchy
+		any_scope_character = { has_template = te_late_start_PER_mohammad_mosaddegh }
+		ig:ig_intelligentsia ?= { is_in_government = yes }
+	}
+	c:USA ?= {
+		is_subject = no
+		NOT = { has_war_with = c:PER }
+	}
+}
+
+# Any scope: two halves, each still in the hands of its power, and neither in NATO
+te_ecw_germany_can_be_one = {
+	exists = c:USA
+	exists = c:RUS
+	te_ecw_powers_at_war = no
+	NOT = { has_global_variable = te_ecw_neutral_germany }
+	c:GSV ?= { is_subject_of = c:RUS }
+	c:GUS ?= {
+		has_variable = te_late_start_divided_germany
+		OR = {
+			te_ls_answers_to_america = yes
+			AND = {
+				is_subject = no
+				NOT = { is_in_same_power_bloc = c:USA }
+			}
+		}
+	}
+}
+
+# Any scope: West Germany still has a statute over it
+te_ecw_west_germany_waits = {
+	te_ecw_powers_at_war = no
+	c:GUS ?= {
+		te_ls_answers_to_america = yes
+		has_variable = te_late_start_divided_germany
+	}
+}
+
+# Scope: Austria, with four armies in it, which the map doesn't show
+te_ecw_austria_waits = {
+	exists = c:USA
+	exists = c:RUS
+	is_subject = no
+	is_revolutionary = no
+	te_ecw_is_communist = no
+	te_ecw_in_moscows_camp = no
+	NOT = { has_variable = te_ecw_neutral }
+	NOT = { is_in_same_power_bloc = c:USA }
+}

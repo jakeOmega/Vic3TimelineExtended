@@ -1,0 +1,1674 @@
+{
+ "je_group_te_late_start": {
+  "en": "The World After the War",
+  "ja": "戦後の世界"
+ },
+ "je_te_ecw_airlift": {
+  "en": "The Berlin Airlift",
+  "ja": "ベルリン大空輸"
+ },
+ "je_te_ecw_airlift_held_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ja": "$concept_journal_entry$はベルリンへの道路の#b 開通#!をもって終了しました"
+ },
+ "je_te_ecw_airlift_left_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ja": "$concept_journal_entry$は西側諸国の#b ベルリン撤退#!をもって終了しました"
+ },
+ "je_te_ecw_airlift_reason": {
+  "en": "The west of Berlin lives on what we fly in. Its stocks move each month:\\n\\nWhat the city uses: -10\\nEach step of our effort, up to four: +4\\nThe Royal Air Force: +3\\nNovember to February: -4\\nSoviet fighters in the corridors: -2\\n\\nWhen stocks reach 80, Moscow thinks about lifting the blockade. With a counter-blockade it does so at 65.",
+  "ja": "ベルリン西部は我々が空輸する物資で生きています。備蓄は毎月変動します。\\n\\n市の消費：-10\\n空輸の各段階（最大4段階）：+4\\nイギリス空軍：+3\\n11月から2月：-4\\n回廊のソ連戦闘機：-2\\n\\n備蓄が80に達すると、モスクワは封鎖の解除を検討します。逆封鎖を行っている場合は65で検討します。"
+ },
+ "je_te_ecw_airlift_status": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "ja": "我々の空輸は全4段階中の第[GetGlobalVariable('te_ecw_lift').GetValue|0]段階です。"
+ },
+ "je_te_ecw_airlift_status_harassed": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Soviet fighters are in the corridors.",
+  "ja": "我々の空輸は全4段階中の第[GetGlobalVariable('te_ecw_lift').GetValue|0]段階です。回廊にソ連の戦闘機がいます。"
+ },
+ "je_te_ecw_berlin_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended when war or a German settlement overtook it",
+  "ja": "$concept_journal_entry$は、戦争またはドイツ問題の決着により終了しました"
+ },
+ "je_te_ecw_blockade": {
+  "en": "The Road to Berlin",
+  "ja": "ベルリンへの道"
+ },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ja": "$concept_journal_entry$はベルリンへの道路の#b 開通#!をもって終了しました"
+ },
+ "je_te_ecw_blockade_reason": {
+  "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
+  "ja": "ベルリン西部は孤立し、西側諸国が空から補給しています。備蓄が尽きれば、彼らは撤退せざるをえません。我々の戦闘機は空輸を遅らせることができます。冬は放っておいても遅らせます。\\n\\n封鎖はいつでも解除できます。失敗が長引くほど、相手側を利することになります。"
+ },
+ "je_te_ecw_blockade_status": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "ja": "空輸は全4段階中の第[GetGlobalVariable('te_ecw_lift').GetValue|0]段階です。"
+ },
+ "je_te_ecw_blockade_status_counter": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ja": "空輸は全4段階中の第[GetGlobalVariable('te_ecw_lift').GetValue|0]段階です。西側の物資は我々のドイツ占領地区に届かなくなり、同地区は次の効果を受けています：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ja": "$concept_journal_entry$は西側諸国の#b ベルリン撤退#!をもって終了しました"
+ },
+ "je_te_ecw_greek_war": {
+  "en": "War in the Mountains",
+  "ja": "山岳の戦争"
+ },
+ "je_te_ecw_greek_war_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended without a government to fight for",
+  "ja": "$concept_journal_entry$は、守るべき政府がなくなり終了しました"
+ },
+ "je_te_ecw_greek_war_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the partisans in #b Athens#!",
+  "ja": "$concept_journal_entry$は、パルチザンの#b アテネ#!入城をもって終了しました"
+ },
+ "je_te_ecw_greek_war_reason": {
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "ja": "民主軍が山岳地帯から我が政府と戦っています。政府の国内支配は毎月変動します。\\n\\n戦争そのもの：-1\\nイギリスの援助：+1.5\\nアメリカの援助：+4、一年後から+6\\n自国で戦費を負担：+1\\nユーゴスラビアからの武器：-1.5\\nアルバニアまたはブルガリアからの武器：各-0.5\\nどの隣国からも武器が来ない：+2\\n戦争が5年を超え、村々に新兵が残っていない：+4\\n\\nモスクワの陣営を離れた隣国は、武器の供給をやめます。"
+ },
+ "je_te_ecw_greek_war_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b settlement#!",
+  "ja": "$concept_journal_entry$は#b 和解#!をもって終了しました"
+ },
+ "je_te_ecw_greek_war_status_alone": {
+  "en": "Nobody else is paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ja": "我が軍の費用を払う国はほかにありません。戦争は[GetGlobalVariable('te_ecw_greek_months').GetValue|0]か月続いています。"
+ },
+ "je_te_ecw_greek_war_status_american": {
+  "en": "The Americans are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ja": "アメリカが我が軍の費用を払っています。戦争は[GetGlobalVariable('te_ecw_greek_months').GetValue|0]か月続いています。"
+ },
+ "je_te_ecw_greek_war_status_british": {
+  "en": "The British are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ja": "イギリスが我が軍の費用を払っています。戦争は[GetGlobalVariable('te_ecw_greek_months').GetValue|0]か月続いています。"
+ },
+ "je_te_ecw_greek_war_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the government #b victorious#!",
+  "ja": "$concept_journal_entry$は政府の#b 勝利#!をもって終了しました"
+ },
+ "je_te_ecw_recovery": {
+  "en": "American Aid",
+  "ja": "アメリカの援助"
+ },
+ "je_te_ecw_recovery_done_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with our economy #b recovered#!",
+  "ja": "$concept_journal_entry$は経済の#b 復興#!をもって終了しました"
+ },
+ "je_te_ecw_recovery_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the #b last payment#!",
+  "ja": "$concept_journal_entry$は#b 最後の支払い#!をもって終了しました"
+ },
+ "je_te_ecw_recovery_reason": {
+  "en": "The United States pays into our treasury each month until the program ends. What we chose to do with the money lasts as long as the program does.\\n\\nThe bar shows how much our output per person has grown since the first payment. If it grows by 30% while the money lasts, we have recovered.",
+  "ja": "計画が終わるまで、アメリカ合衆国が毎月我が国の国庫に資金を払い込みます。資金の使い道として選んだ政策の効果は、計画が続く間持続します。\\n\\nバーは、最初の支払い以降に一人当たりの生産がどれだけ伸びたかを示します。資金が続く間に30%伸びれば、復興を遂げたことになります。"
+ },
+ "je_te_ecw_recovery_status": {
+  "en": "Received so far: £[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]",
+  "ja": "これまでの受取額：£[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]"
+ },
+ "je_te_ecw_rivalry": {
+  "en": "Two Powers",
+  "ja": "二大国"
+ },
+ "je_te_ecw_rivalry_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended with war between the two powers, or with one of them gone",
+  "ja": "$concept_journal_entry$は、二大国間の戦争、またはいずれかの消滅により終了しました"
+ },
+ "je_te_ecw_rivalry_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded after #b ten years#!",
+  "ja": "$concept_journal_entry$は#b 10年#!を経て終了しました"
+ },
+ "je_te_ecw_rivalry_reason": {
+  "en": "The United States and the Soviet Union won the war together and agree on little else. Tension between them runs from 0 to 100. Each month it moves by 1 toward the level that the state of the world calls for: higher with bad relations, with NATO, with a blockade of Berlin, with foreign arms in Greece, and once both have the atomic bomb.\\n\\nAt 25 or more, the United States considers founding NATO. High tension also makes the AI on both sides choose harder answers.",
+  "ja": "アメリカ合衆国とソビエト連邦は共に戦争に勝ちましたが、ほかのことではほとんど意見が合いません。両国間の緊張度は0から100で表されます。緊張度は毎月、世界情勢が求める水準へ1ずつ動きます。関係の悪化、NATO、ベルリン封鎖、ギリシャへの外国の武器、そして両国が原子爆弾を持つことで、この水準は高くなります。\\n\\n25以上になると、アメリカ合衆国はNATOの創設を検討します。緊張度が高いと、両陣営のAIはより強硬な選択をするようにもなります。"
+ },
+ "je_te_ecw_rivalry_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the quarrel #b settled#!",
+  "ja": "$concept_journal_entry$は対立の#b 解消#!をもって終了しました"
+ },
+ "je_te_ecw_rivalry_status_east": {
+  "en": "The Soviet side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "ja": "これまでのところソ連側が優勢です。ギリシャ、ヨーロッパの復興、ベルリン、朝鮮のすべてが考慮されます。"
+ },
+ "je_te_ecw_rivalry_status_even": {
+  "en": "Neither side is ahead so far. Greece, the recovery of Europe, Berlin and Korea will all count.",
+  "ja": "これまでのところ、どちらも優位に立っていません。ギリシャ、ヨーロッパの復興、ベルリン、朝鮮のすべてが考慮されます。"
+ },
+ "je_te_ecw_rivalry_status_west": {
+  "en": "The western side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "ja": "これまでのところ西側が優勢です。ギリシャ、ヨーロッパの復興、ベルリン、朝鮮のすべてが考慮されます。"
+ },
+ "te_ecw.1.a": {
+  "en": "He is right. Meet them with patience and firmness.",
+  "ja": "彼の言うとおりだ。忍耐と毅然さで臨もう。"
+ },
+ "te_ecw.1.b": {
+  "en": "We won a war beside them. Keep talking.",
+  "ja": "共に戦争に勝った相手だ。対話を続けよう。"
+ },
+ "te_ecw.1.c": {
+  "en": "Europe can look after Europe. Bring the boys home.",
+  "ja": "欧州のことは欧州に任せ、若者を帰国させよう。"
+ },
+ "te_ecw.1.d": {
+  "en": "The Treasury asked our embassy in Moscow why the Soviets will not join the World Bank. The answer runs to thousands of words. Its author says that Moscow needs a hostile world outside in order to govern the one inside, and that it will press wherever it finds a gap and draw back wherever it meets strength. The Navy has had copies made for its officers. Others in Washington call the telegram a counsel of despair about an ally of last year.",
+  "ja": "財務省はモスクワの大使館に、ソ連はなぜ世界銀行に加わろうとしないのかと問い合わせました。返ってきた答えは数千語に及びます。起草者によれば、モスクワは国内を統治するために外に敵対的な世界を必要としており、隙があればどこでも押し、力に出会えばどこでも引くだろうとのことです。海軍は士官に読ませるために写しを作らせました。ワシントンには、この電報は昨年の同盟国を見限る敗北主義の進言だと言う者もいます。"
+ },
+ "te_ecw.1.f": {
+  "en": "\\\"I took it down in five parts because it would not go in one. He was in bed with a cold and his teeth hurt, and he dictated lying flat. He said if he sat up he would start being diplomatic. Around the third part I asked whether anyone at home was going to read all this. He said they had been asking him for eighteen months and now they could have it. The code room was not pleased. They were at it until past midnight, and one of the girls wanted to know what a word on page eleven meant, so I went down and we looked it up together.\\\"",
+  "ja": "「一通には収まらないので、五回に分けて書き取りました。あの方は風邪で寝込んでいて、歯も痛むとかで、仰向けのまま口述なさいました。起き上がると外交官の口ぶりになってしまう、と言うのです。三通目あたりで、本国にこれを全部読む人がいるのでしょうかとお尋ねしました。十八か月も聞かれ続けてきたのだから、今こそくれてやる、とのことでした。暗号室はいい顔をしませんでした。作業は深夜過ぎまで続き、女の子の一人が十一ページの単語の意味を知りたいと言うので、私が下りていって一緒に辞書を引きました。」"
+ },
+ "te_ecw.1.t": {
+  "en": "A Long Telegram",
+  "ja": "長文電報"
+ },
+ "te_ecw.10.a": {
+  "en": "The new Greece takes its place beside Moscow.",
+  "ja": "新しいギリシャはモスクワの隣に立つ。"
+ },
+ "te_ecw.10.b": {
+  "en": "The new Greece will take orders from nobody.",
+  "ja": "新しいギリシャは誰の指図も受けない。"
+ },
+ "te_ecw.10.c": {
+  "en": "To Crete, with whoever will come.",
+  "ja": "ついて来る者と共にクレタへ。"
+ },
+ "te_ecw.10.d": {
+  "en": "The partisans hold Salonika, and their guns can reach the Athens road. Half of the last division has gone home or gone over. The cabinet sat all night in the Grande Bretagne hotel and could not agree on whether there is still a government. A Communist one is ready to take over the ministries in the morning. The navy has steam up at Piraeus and can take the ministers, the gold and three battalions to Crete.",
+  "ja": "パルチザンはサロニカを押さえ、その砲はアテネ街道に届きます。最後の師団の半数は帰郷するか、寝返りました。内閣はグランド・ブルターニュ・ホテルで夜通し会議を開きましたが、政府がまだ存在するのかどうかさえ意見がまとまりませんでした。共産党の政府が朝には各省を引き継ぐ構えです。海軍はピレウスで蒸気を上げており、閣僚と金塊と三個大隊をクレタ島へ運ぶことができます。"
+ },
+ "te_ecw.10.f": {
+  "en": "\\\"No, leave the curtains, they belong to the building. Take the typewriters. Take the seals, and the land registers if there is room, all of Attica at least. The minister says the portraits, but I say the registers. A man can be painted again. Nikos, who is that at the door? Tell them that the office is closed and will open on Monday. Yes, I know. Tell them Monday anyway. And give the porter his wages for the month, he has come in every day through all of this, and count it out in front of him.\\\"",
+  "ja": "「いや、カーテンは置いていけ、あれは建物の備品だ。タイプライターは持て。印章と、それから土地台帳も場所があれば、せめてアッティカの分は全部だ。大臣は肖像画をと言うが、私は台帳だと言う。人の顔は描き直せる。ニコス、戸口にいるのは誰だ。役所は閉まった、月曜に開くと言え。ああ、わかっている。それでも月曜と言え。それから門番に今月分の給料を渡してやれ。この騒ぎの間も毎日出てきたんだ。目の前で数えてやれ。」"
+ },
+ "te_ecw.10.t": {
+  "en": "The Government Packs",
+  "ja": "政府の荷造り"
+ },
+ "te_ecw.11.a": {
+  "en": "Send Athens our good wishes, and an ambassador.",
+  "ja": "アテネに祝意を伝え、大使を送ろう。"
+ },
+ "te_ecw.11.b": {
+  "en": "Call our envoy home. We do not know these people.",
+  "ja": "使節を呼び戻せ。こんな連中は知らん。"
+ },
+ "te_ecw.11.d": {
+  "en": "The war in the Greek mountains has ended in a bargain. The Communists have given up their guns and taken seats in the government. An election is to follow. Every country that sent arms to one side or the other now has to decide how it will treat a government with both sides in it.",
+  "ja": "ギリシャの山岳戦は取引によって終わりました。共産党は武器を捨て、政府に席を得ました。続いて選挙が行われます。どちらかの側に武器を送った国はいずれも、両陣営が加わる政府をどう扱うかを決めなければなりません。"
+ },
+ "te_ecw.11.d_lost": {
+  "en": "The war in the Greek mountains is over, and the partisans have won it. A Communist government sits in Athens, the old one has gone into exile, and the red flag flies on the harbor office at Piraeus. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "ja": "ギリシャの山岳戦は終わり、パルチザンが勝利しました。アテネには共産党政府が座り、旧政府は亡命し、ピレウスの港湾事務所には赤旗が翻っています。どちらかの側に武器を送った国はいずれも、勝者をどう扱うかを決めなければなりません。"
+ },
+ "te_ecw.11.d_won": {
+  "en": "The war in the Greek mountains is over, and the government in Athens has won it. The last of the partisans have gone over the northern border into exile with their families. The army is in every town. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "ja": "ギリシャの山岳戦は終わり、アテネの政府が勝利しました。最後のパルチザンは家族を連れて北の国境を越え、亡命しました。どの町にも軍がいます。どちらかの側に武器を送った国はいずれも、勝者をどう扱うかを決めなければなりません。"
+ },
+ "te_ecw.11.f": {
+  "en": "From our correspondent. I drove north from Lamia today, for the first time without an escort. The mines have been lifted as far as Larissa, and the driver had been given a hand-drawn map of the places where they have not. At Farsala the bridge is down, and carts were crossing by the ford. I counted six villages with no smoke. In the seventh a café had opened with two tables. Its owner would not say which side he had been with. He asked me what coffee costs in London, and whether the Americans would be buying tobacco this year.",
+  "ja": "本紙特派員より。今日、初めて護衛なしでラミアから北へ車を走らせた。地雷はラリサまで撤去され、運転手は未撤去の場所を手書きした地図を渡されていた。ファルサラでは橋が落ち、荷車は浅瀬を渡っていた。煙の上がらない村を六つ数えた。七つ目の村では、テーブル二つのカフェが店を開けていた。店主は自分がどちらの側だったかを言おうとしなかった。彼は私に、ロンドンではコーヒーはいくらか、アメリカ人は今年は煙草を買うのか、と尋ねた。"
+ },
+ "te_ecw.11.t": {
+  "en": "News From Athens",
+  "ja": "アテネからの知らせ"
+ },
+ "te_ecw.12.a": {
+  "en": "All of Europe, and Moscow too if it will come.",
+  "ja": "全ヨーロッパに。望むならモスクワにも。"
+ },
+ "te_ecw.12.b": {
+  "en": "Those west of the curtain, and in full.",
+  "ja": "カーテンの西側の国々に、満額で。"
+ },
+ "te_ecw.12.c": {
+  "en": "The west, at half the price.",
+  "ja": "西側に、半額で。"
+ },
+ "te_ecw.12.d": {
+  "en": "Europe is living on American goods that it can no longer pay for. Its ministers report bread rations below those of the war. The secretary of state has been asked to say a few words at Harvard. If the countries of Europe draw up a common plan for their recovery, he would like to say, we will pay for much of it. The draft does not say which countries, and his staff want to know if he means the Soviets too.",
+  "ja": "ヨーロッパは、もはや代金を払えないアメリカの物資で食いつないでいます。各国の大臣は、パンの配給が戦時中を下回ったと報告しています。国務長官はハーバードで一言述べるよう依頼されています。長官は、ヨーロッパ諸国が復興の共同計画を作るなら、その費用の多くを我々が負担すると述べるつもりです。草稿にはどの国かが書かれておらず、側近たちはソ連も含むのかを知りたがっています。"
+ },
+ "te_ecw.12.e": {
+  "en": "Europe owes us enough already.",
+  "ja": "欧州への貸しはもう十分だ。"
+ },
+ "te_ecw.12.f": {
+  "en": "Draft, third version, for the secretary's own hand.\\n\\nPage 1. Strike the joke about the honorary degree.\\nPage 2. Keep the farmer and the town. He says that people understand that a farmer who cannot buy anything stops selling.\\nPage 4. \\\"Any government\\\" or \\\"any European government\\\"? Will asks if we mean the Russians. The secretary says to leave it, and to be ready for the question.\\nPage 5. No figure. If they ask, there is no figure.\\nPage 6. End on what it asks of Congress. Do not end on God.",
+  "ja": "草稿第三版、長官の直筆用。\\n\\n1ページ。名誉学位の冗談は削る。\\n2ページ。農民と町のくだりは残す。何も買えない農民は売るのをやめる、ということは誰にでもわかる、と長官は言う。\\n4ページ。「いかなる政府も」か「いかなる欧州の政府も」か。ウィルがロシアも含むのかと尋ねる。長官は、そのままにして、質問に備えよと言う。\\n5ページ。金額は出さない。聞かれても金額はない。\\n6ページ。議会に何を求めるかで締める。神で締めないこと。"
+ },
+ "te_ecw.12.t": {
+  "en": "Commencement Day",
+  "ja": "卒業式の日"
+ },
+ "te_ecw.13.a": {
+  "en": "It buys governments. Our friends will stay at home.",
+  "ja": "政府を金で買う気だ。友邦は行かせない。"
+ },
+ "te_ecw.13.b": {
+  "en": "Let each of them decide for itself.",
+  "ja": "各国がそれぞれ決めればよい。"
+ },
+ "te_ecw.13.c": {
+  "en": "Take a chair in Paris, and our share.",
+  "ja": "パリで席に着き、分け前を受け取ろう。"
+ },
+ "te_ecw.13.d": {
+  "en": "The British and French foreign ministers have asked us to Paris to talk about the American money. It would cover every country in Europe, our own among them. The Americans want one plan for all, with each government's accounts laid open so that the needs can be added up. Warsaw and Prague have already told us that they would like to go. Our economists disagree on whether America is offering this from strength, or because it needs somewhere to sell.",
+  "ja": "イギリスとフランスの外相が、アメリカの資金について話し合うため我々をパリに招いています。対象はヨーロッパのすべての国で、我が国も含まれます。アメリカは全体で一つの計画を望んでおり、必要額を合算できるよう各国政府の帳簿を開示することを求めています。ワルシャワとプラハは、参加したいとすでに我々に伝えてきました。アメリカがこの申し出をするのは強さゆえなのか、それとも売り先が必要だからなのか、我が国の経済学者の意見は割れています。"
+ },
+ "te_ecw.13.f": {
+  "en": "\\\"Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos. Its purpose should be the revival of a working economy in the world so as to permit the emergence of political and social conditions in which free institutions can exist. Any government that is willing to assist in the task of recovery will find full cooperation, I am sure, on the part of the United States Government.\\\"\\n— George C. Marshall",
+  "ja": "「我々の政策は、いかなる国や主義に対するものでもなく、飢餓、貧困、絶望、混乱に対するものである。その目的は、自由な諸制度が存立しうる政治的・社会的条件が生まれるよう、世界に機能する経済を復活させることでなければならない。復興の事業に力を貸す意思のある政府はいずれも、合衆国政府の全面的な協力を得られるものと確信する。」\\n――ジョージ・C・マーシャル"
+ },
+ "te_ecw.13.t": {
+  "en": "Invited to Paris",
+  "ja": "パリへの招待"
+ },
+ "te_ecw.14.a": {
+  "en": "Accept, and send them our lists.",
+  "ja": "受け入れて、目録を送ろう。"
+ },
+ "te_ecw.14.b": {
+  "en": "Decline. We will manage on our own.",
+  "ja": "辞退する。自力でやっていく。"
+ },
+ "te_ecw.14.d": {
+  "en": "An American offer has reached every government that Washington cares to ask. The money would come as grain, coal and machines, and most of it need not be paid back. In return we would sit down with the others who accept, tell them what we make and what we lack, and lower some of the barriers at our borders. Americans would have an office in our capital and would look at the accounts. An answer is wanted by the end of the summer.",
+  "ja": "アメリカの申し出が、ワシントンが声をかける気のあるすべての政府に届きました。資金は穀物と石炭と機械の形で届き、大半は返済の必要がありません。その代わりに我々は、受け入れる他の国々と同じ席に着き、何を生産し何が足りないかを伝え、国境の障壁の一部を引き下げることになります。アメリカ人が我が国の首都に事務所を構え、帳簿を調べます。回答期限は夏の終わりです。"
+ },
+ "te_ecw.14.f": {
+  "en": "The ministries were given four days to say what they needed. Agriculture asked for tractors, seed potatoes and eleven veterinarians. Transport sent a list of locomotives by serial number. Health asked for penicillin, and then sent a second note asking for refrigerators to keep it in. The Ministry of Culture wanted paper. By the third night the lists covered a billiard table on the second floor, and two clerks who had been brought in from the census were adding them up by hand. They found that everyone had asked for the same coal.",
+  "ja": "各省には、必要なものを申告するのに四日が与えられた。農業省はトラクターと種芋と獣医十一人を求めた。運輸省は機関車の一覧を製造番号つきで送った。保健省はペニシリンを求め、続いてそれを保管する冷蔵庫を求める二通目を送った。文化省は紙を欲しがった。三日目の夜には目録が二階のビリヤード台を覆い、国勢調査局から借り出された事務員二人が手で合計していた。すると、どの省も同じ石炭を求めていることがわかった。"
+ },
+ "te_ecw.14.t": {
+  "en": "Washington's Offer",
+  "ja": "ワシントンの申し出"
+ },
+ "te_ecw.15.a": {
+  "en": "Send our regrets to Paris.",
+  "ja": "パリに断りを伝えよ。"
+ },
+ "te_ecw.15.b": {
+  "en": "We gave our word to Paris, and we will keep it.",
+  "ja": "パリに約束した。約束は守る。"
+ },
+ "te_ecw.15.d": {
+  "en": "Our ministers have been called to Moscow and kept waiting until midnight. The Soviet leader was calm. He said that the American money is meant to build a western bloc against the Soviet Union, that everyone's friends have understood this, and that he was surprised at us. If we go on with it we will have shown whose side we are on. He offered grain, on good terms. He would like to know our decision before the delegation goes home.",
+  "ja": "我が国の閣僚はモスクワに呼び出され、真夜中まで待たされました。ソ連の指導者は穏やかでした。彼はこう言いました。アメリカの資金はソビエト連邦に対抗する西側ブロックを作るためのものだ、友邦はみなそれを理解している、君たちには驚いた、と。このまま進めば、我々がどちら側かを示したことになります。彼は有利な条件で穀物を提供すると申し出ました。代表団が帰国する前に、我々の決定を知りたいとのことです。"
+ },
+ "te_ecw.15.f": {
+  "en": "\\\"He was drawing wolves. All the time that he talked he was drawing on a pad with a blue pencil, and I could see it from where I sat. He asked about the harvest and he knew the figures, he knew them better than our man did. Then he said it, quite softly, and the interpreter said it, and nobody wrote anything down. We were in the car before anyone spoke. The minister said, I came here from a free country. I said that we should be careful of the driver. We are at the villa now and they have put out caviar.\\\"",
+  "ja": "「あの人は狼の絵を描いていました。話している間ずっと、青鉛筆で紙に描いているのが、私の席から見えました。収穫のことを尋ね、数字を知っていました。こちらの担当者よりよく知っていました。それから、ごく静かにあのことを言い、通訳がそれを伝え、誰も何も書き留めませんでした。車に乗るまで誰も口をききませんでした。大臣が、私は自由な国から来たのだがな、と言いました。私は、運転手に気をつけましょうと言いました。今は別荘にいて、キャビアが出されたところです。」"
+ },
+ "te_ecw.15.t": {
+  "en": "Summoned to Moscow",
+  "ja": "モスクワへの呼び出し"
+ },
+ "te_ecw.16.a": {
+  "en": "Power stations and steel. The rest will follow.",
+  "ja": "発電所と鉄鋼だ。残りは後からついてくる。"
+ },
+ "te_ecw.16.b": {
+  "en": "Roofs first, and something to put on the table.",
+  "ja": "まず屋根、そして食卓に載せる物を。"
+ },
+ "te_ecw.16.c": {
+  "en": "Pay what we owe, and make the money sound.",
+  "ja": "借りを返し、通貨を健全にする。"
+ },
+ "te_ecw.16.d": {
+  "en": "The first American goods have arrived, and our own people pay for them in our own money. That money goes into a special account, and it is ours to spend if the Americans agree. The Ministry of Industry wants power stations and rolling mills. The mayors want houses, because families have been living two to a room. The finance minister would use all of it to pay down what the state owes.",
+  "ja": "アメリカの最初の物資が到着し、国民は自国通貨で代金を払っています。その金は特別勘定に積み立てられ、アメリカが同意すれば我々が自由に使えます。工業省は発電所と圧延工場を望んでいます。市長たちは住宅を望んでいます。一部屋に二人の暮らしが続いているからです。財務大臣は全額を国の借金の返済に充てるつもりです。"
+ },
+ "te_ecw.16.f": {
+  "en": "The first sack off the train was cut open on the platform so that the newspapers could photograph the flour. A porter held out his hand and let some run through it. The sacks have a shield printed on them in red, white and blue, with a line of English underneath. By the end of the week there were children's shirts all over the railway quarter with the shield on the back, a little faded from boiling. The mill had to ask for its sacks back, because it was running short.",
+  "ja": "汽車から降ろした最初の袋は、新聞社が小麦粉を撮影できるようホームで開けられた。荷運びの男が手を差し出し、粉を少し手のひらに受けた。袋には赤白青の盾が印刷され、その下に一行の英語が添えてある。週末までには、鉄道員街のあちこちに背中に盾のある子供のシャツが現れた。煮洗いで少し色あせていた。製粉所は袋が足りなくなり、返してくれと頼む羽目になった。"
+ },
+ "te_ecw.16.t": {
+  "en": "What the Money Is For",
+  "ja": "資金の使い道"
+ },
+ "te_ecw.17.a": {
+  "en": "Vote it in full. It is working.",
+  "ja": "満額で可決せよ。効果は出ている。"
+ },
+ "te_ecw.17.b": {
+  "en": "Cut it in half. They are on their feet.",
+  "ja": "半分に削れ。彼らは自分の足で立っている。"
+ },
+ "te_ecw.17.c": {
+  "en": "Send tanks where we were sending tractors.",
+  "ja": "トラクターの代わりに戦車を送れ。"
+ },
+ "te_ecw.17.d": {
+  "en": "The aid to Europe is up for its yearly vote. The countries that take it are making more than they did a year ago, and the farmers who sell it to them have no complaints. A committee chairman wants the sum cut in half, since the emergency it was voted for has passed. The Joint Chiefs want the same money spent on guns, and say that new factories are of little use to a country that cannot hold its border.",
+  "ja": "ヨーロッパ援助が年次の採決を迎えています。受け取る国々の生産は一年前より増え、物資を売る農家にも不満はありません。ある委員長は、この予算が認められた理由である非常事態は過ぎたとして、金額の半減を求めています。統合参謀本部は同じ金を火砲に使うことを望み、国境を守れない国に新しい工場があっても役に立たないと言っています。"
+ },
+ "te_ecw.17.f": {
+  "en": "Q. You have been over there, Mr. Hansen?\\nA. Six weeks. I represent the soybean growers.\\nQ. And what did you see for the taxpayer's money?\\nA. I saw a tractor plant that was a hole in the ground the year before. I saw a fellow teaching contour plowing through an interpreter who had never been on a farm.\\nQ. Would they manage without us?\\nA. Some would. I would not want to pick which.\\nQ. Is that a yes or a no?\\nA. It's what I saw, Senator.",
+  "ja": "問：ハンセンさん、あちらに行かれたのですね。\\n答：六週間です。大豆生産者の代表として。\\n問：納税者の金で、何をご覧になりましたか。\\n答：前の年には地面の穴だったトラクター工場を見ました。農場に立ったこともない通訳を介して、等高線耕作を教えている男も見ました。\\n問：我々がいなくてもやっていけますか。\\n答：やれる国もあるでしょう。どこがそうかは選びたくありません。\\n問：それはイエスですか、ノーですか。\\n答：私が見たままですよ、議員。"
+ },
+ "te_ecw.17.t": {
+  "en": "The Second Winter of Aid",
+  "ja": "援助二度目の冬"
+ },
+ "te_ecw.18.a": {
+  "en": "We said four years. Close the books with thanks.",
+  "ja": "四年と言った。礼を述べて帳簿を閉じよ。"
+ },
+ "te_ecw.18.b": {
+  "en": "Two years more, at half the sum.",
+  "ja": "あと二年、半額で。"
+ },
+ "te_ecw.18.d": {
+  "en": "The program was voted for four years, and the four years are nearly up. The office in Paris is packing its files. Several governments have asked in private if a little more could be found, and each has given the others as the reason. The administrator says that the work was meant to end, and that an aid program with no last day would never have been voted in the first place.",
+  "ja": "計画は四年の期限で可決され、その四年がまもなく終わります。パリの事務所は書類を梱包しています。いくつかの政府が、もう少し工面できないかと内々に打診してきましたが、どの政府もほかの政府を理由に挙げています。長官は、この事業は終わることを前提にしていた、最終日のない援助計画など最初から可決されなかっただろう、と言っています。"
+ },
+ "te_ecw.18.f": {
+  "en": "Notice to all staff, Paris office.\\n\\nDesks and chairs are the property of the French state and stay where they are.\\nAdding machines go to the embassy. Please remove the tape.\\nThe exhibition train is at Bordeaux with a broken axle, and whoever has the paperwork is asked to come forward.\\nThe crate in the corridor holds letters from schoolchildren in eleven languages. Mrs. Whitlock would like to know if anyone objects to her taking them home to Ohio.\\nDrinks on Friday from five.",
+  "ja": "パリ事務所の全職員へのお知らせ。\\n\\n机と椅子はフランス国家の財産につき、そのまま残すこと。\\n計算機は大使館へ。紙テープは外してください。\\n展示列車は車軸が折れてボルドーにあります。書類をお持ちの方は申し出てください。\\n廊下の木箱には十一か国語の児童の手紙が入っています。ホイットロック夫人がオハイオの自宅へ持ち帰ることに異議のある方はお知らせください。\\n金曜五時から送別の一杯。"
+ },
+ "te_ecw.18.t": {
+  "en": "The Last Shipment",
+  "ja": "最後の船積み"
+ },
+ "te_ecw.19.a": {
+  "en": "The new mark, in the zones and in our part of Berlin.",
+  "ja": "占領地区と、ベルリンの我々の区域に新マルクを。"
+ },
+ "te_ecw.19.b": {
+  "en": "In the zones only. Leave Berlin out of it.",
+  "ja": "占領地区のみ。ベルリンは除く。"
+ },
+ "te_ecw.19.c": {
+  "en": "Lock the vault, and try once more for four signatures.",
+  "ja": "金庫は閉じたまま、もう一度四者の署名を目指す。"
+ },
+ "te_ecw.19.d": {
+  "en": "In the western zones of Germany the shops are empty and the cellars are full, because nobody will sell for the old mark. American cigarettes are the real money. Crates of new banknotes, printed in New York, are waiting in a vault in Frankfurt. The Soviets would share a currency only if they could print it themselves. If the new mark goes to the western sectors of Berlin too, it will be in use a hundred miles inside their zone.",
+  "ja": "ドイツの西側占領地区では、旧マルクでは誰も売ろうとしないため、店は空で地下室は満杯です。本当の通貨はアメリカ煙草です。ニューヨークで印刷された新紙幣の木箱が、フランクフルトの金庫で出番を待っています。ソ連は自分で印刷できる場合にしか通貨を共有しないでしょう。新マルクがベルリンの西側地区にも導入されれば、ソ連占領地区の160キロ奥で流通することになります。"
+ },
+ "te_ecw.19.f": {
+  "en": "\\\"On Saturday there was nothing in the window but a card that said Closed for Stocktaking. My mother had been told there were no saucepans in Hesse. On Sunday we queued for the money, forty marks for each of us, and it was so clean that she smelled it. On Monday the same window had saucepans in it. Saucepans, bicycle tires, a radio, kohlrabi, a ham. People were standing on the pavement three deep and nobody was saying anything. My mother went in and asked the man where it had come from. He said that it had been a good weekend.\\\"",
+  "ja": "「土曜日、ショーウィンドウには『棚卸しのため休業』の札しかありませんでした。母は、ヘッセンには鍋が一つもないと聞かされていました。日曜日、私たちはお金をもらう列に並びました。一人40マルクで、母が匂いをかぐほど新しいお札でした。月曜日、同じウィンドウに鍋が並んでいました。鍋、自転車のタイヤ、ラジオ、コールラビ、ハム。歩道に人が三重に立っていて、誰も何も言いませんでした。母は店に入り、これはどこから来たのかと尋ねました。店の人は、いい週末だったのでね、と言いました。」"
+ },
+ "te_ecw.19.t": {
+  "en": "The New Mark",
+  "ja": "新マルク"
+ },
+ "te_ecw.2.a": {
+  "en": "Print it, with an answer. He is calling for war.",
+  "ja": "反論を添えて掲載せよ。彼は戦争を呼びかけている。"
+ },
+ "te_ecw.2.b": {
+  "en": "He speaks for himself. Ask Washington what it wants.",
+  "ja": "彼個人の発言だ。ワシントンの真意を尋ねよ。"
+ },
+ "te_ecw.2.c": {
+  "en": "Say nothing, and see to our own side of the line.",
+  "ja": "何も言わず、線のこちら側を固める。"
+ },
+ "te_ecw.2.d": {
+  "en": "Winston Churchill, out of office, has spoken at a small college in Missouri with the American president on the platform. An iron curtain, he said, has come down across Europe, and the English-speaking peoples should stand together on their side of it. Washington says that it had not approved the speech. Our newspapers have held it back for two days and are waiting to be told what to print.",
+  "ja": "野に下ったウィンストン・チャーチルが、ミズーリ州の小さな大学で、アメリカ大統領を壇上に迎えて演説しました。彼は、ヨーロッパを横切って鉄のカーテンが下ろされた、英語を話す諸国民はその手前側で団結すべきだ、と述べました。ワシントンは、演説の内容を承認してはいなかったと言っています。我が国の新聞は二日間これを伏せ、何を書くべきかの指示を待っています。"
+ },
+ "te_ecw.2.f": {
+  "en": "\\\"From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent. Behind that line lie all the capitals of the ancient states of Central and Eastern Europe. Warsaw, Berlin, Prague, Vienna, Budapest, Belgrade, Bucharest and Sofia, all these famous cities and the populations around them lie in what I must call the Soviet sphere.\\\"\\n— Winston Churchill",
+  "ja": "「バルト海のシュテッティンからアドリア海のトリエステまで、大陸を横切って鉄のカーテンが下ろされた。その線の向こうには、中欧と東欧の古き国々の首都がすべて横たわっている。ワルシャワ、ベルリン、プラハ、ウィーン、ブダペスト、ベオグラード、ブカレスト、ソフィア。これら名高い都市とその周りの人々はみな、ソ連の勢力圏と呼ぶほかないものの中にある。」\\n――ウィンストン・チャーチル"
+ },
+ "te_ecw.2.t": {
+  "en": "A Speech in Missouri",
+  "ja": "ミズーリの演説"
+ },
+ "te_ecw.20.a": {
+  "en": "Close the roads. The bridge needs repairs.",
+  "ja": "道路を閉鎖せよ。橋には修理が必要だ。"
+ },
+ "te_ecw.20.b": {
+  "en": "Print a mark of our own, and lodge a protest.",
+  "ja": "独自のマルクを刷り、抗議を申し入れる。"
+ },
+ "te_ecw.20.c": {
+  "en": "Call the four powers together, and leave the roads open.",
+  "ja": "四大国を招集し、道路は開けておく。"
+ },
+ "te_ecw.20.d": {
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "ja": "西側諸国は、ドイツの自分たちの占領地区と、我々の地区の奥深くにあるベルリンの自分たちの区域に新マルクを導入しました。今や一つの都市の真ん中で二つの通貨がぶつかっています。西半分が食べるもの、燃やすものはすべて、一度も文書にされなかった取り決めのもとで我々の地区を通過します。カールスホルストの元帥は、いつでも鉄道橋の修理を報告できます。アメリカは市内に小規模な守備隊を置いています。"
+ },
+ "te_ecw.20.d_zones": {
+  "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
+  "ja": "西側諸国は、ドイツの自分たちの占領地区に新マルクを導入し、ベルリンは除外しました。西側で無価値になった旧紙幣は、今後我々の地区に流れ込むでしょう。西側諸国はなお、我々の地区の奥深くでベルリンの半分を保持しており、そこで食べるもの、燃やすものはすべて、一度も文書にされなかった取り決めのもとで道路、鉄道、運河を通って届きます。カールスホルストの元帥は、いつでも鉄道橋の修理を報告できます。"
+ },
+ "te_ecw.20.f": {
+  "en": "Telephone log, transport administration, Soviet zone.\\n\\n21:40. Karlshorst asks how long repairs to the Elbe bridge would take. Told them that the Elbe bridge is in good order.\\n21:55. Karlshorst asks again.\\n22:10. Engineer Baumann reports that the Elbe bridge has technical difficulties. He asks for how long it should have them.\\n23:30. Locks on the canal also have difficulties.\\n00:15. Western station master at Helmstedt asks when the coal train may proceed. Told him that the matter is being studied.",
+  "ja": "電話記録、ソ連占領地区運輸管理局。\\n\\n21時40分。カールスホルストがエルベ川の橋の修理にどれだけかかるかと問い合わせ。橋に異常はないと回答。\\n21時55分。カールスホルストから再度問い合わせ。\\n22時10分。バウマン技師がエルベ川の橋に技術的障害ありと報告。いつまで障害があればよいかとの質問。\\n23時30分。運河の閘門にも障害発生。\\n0時15分。ヘルムシュテットの西側駅長が石炭列車はいつ進めるかと問い合わせ。目下検討中と回答。"
+ },
+ "te_ecw.20.t": {
+  "en": "The Road to Berlin",
+  "ja": "ベルリンへの道"
+ },
+ "te_ecw.21.a": {
+  "en": "Then we fly it in, all of it.",
+  "ja": "ならば空から運ぼう、すべてをだ。"
+ },
+ "te_ecw.21.b": {
+  "en": "Send the general's column up the road.",
+  "ja": "将軍の車列を街道へ送れ。"
+ },
+ "te_ecw.21.c": {
+  "en": "It cannot be held. Bring the garrison out.",
+  "ja": "維持はできない。守備隊を引き揚げよ。"
+ },
+ "te_ecw.21.d": {
+  "en": "The roads, railways and canals into Berlin are shut. The western half of the city has food for about five weeks and coal for about six. General Clay wants to send an armed column up the autobahn, and is sure that the Soviets will let it pass. The Air Force can carry hundreds of tons a day, and the city needs thousands. The only thing that was ever agreed in writing about Berlin is three corridors through the air, each twenty miles wide.",
+  "ja": "ベルリンへの道路、鉄道、運河が閉ざされました。市の西半分にある食料は約五週間分、石炭は約六週間分です。クレイ将軍は武装した車列をアウトバーンに送り込みたがっており、ソ連は通すはずだと確信しています。空軍は一日に数百トンを運べますが、この都市には数千トンが必要です。ベルリンについて文書で合意されたのは、幅32キロの三本の空の回廊だけです。"
+ },
+ "te_ecw.21.f": {
+  "en": "\\\"All right, take this down. A man needs so much a day, call it seventeen hundred calories, and dried potato weighs a fifth of what a potato does. Flour and not bread, because bread is a third water, and we are not going to fly water. That gets us to fifteen hundred tons for food. Coal I don't like. Coal is twice the food, and it's worse in winter. Now a C-47 carries three tons. How many is that? No, do it again. Do it again with the big ones, the Skymasters. How many of those have we got in Europe?\\\"",
+  "ja": "「よし、書き留めてくれ。人一人が一日に必要な量は、まあ1700カロリーとしよう。乾燥ジャガイモの重さは生の5分の1だ。パンじゃなく小麦粉だ、パンは3分の1が水で、水を空輸する気はない。これで食料は1500トンになる。気に入らんのは石炭だ。石炭は食料の二倍で、冬はもっと悪い。さて、C-47の積載は3トンだ。何機になる？いや、やり直せ。大きいやつ、スカイマスターでやり直せ。欧州にあれは何機あるんだ？」"
+ },
+ "te_ecw.21.t": {
+  "en": "Two Million People",
+  "ja": "200万の人々"
+ },
+ "te_ecw.22.a": {
+  "en": "Every aircraft that can carry a sack.",
+  "ja": "麻袋を積める機はすべて飛ばせ。"
+ },
+ "te_ecw.22.b": {
+  "en": "We have our own people to feed first.",
+  "ja": "まず自国民を食わせねばならない。"
+ },
+ "te_ecw.22.d": {
+  "en": "The Americans have begun to supply Berlin by air, and part of the city is ours to feed. The Air Ministry has a plan from the spring that was drawn up for our own garrison. It can be made bigger. It would take every transport that the Royal Air Force has, and the flying boats too. Bread is rationed at home, as it never was during the war, and people will notice where the flour is going.",
+  "ja": "アメリカはベルリンへの空輸を始めました。市の一部は我々が養わねばなりません。航空省には、春に自軍の守備隊向けに立てた計画があります。これは拡大できます。そのためにはイギリス空軍の輸送機のすべてと、飛行艇まで動員することになります。国内では戦時中にもなかったパンの配給が行われており、小麦粉の行き先は人々の目に留まるでしょう。"
+ },
+ "te_ecw.22.f": {
+  "en": "Loading tables, Wunstorf. Dakota, three tons. York, eight. Sunderland from Hamburg, four and a half, landing on the Havel, for salt only, since her control lines run along the roof where it cannot reach them. Newspapers to travel flat. Coal in kit bags until the kit bags give out. Pilots are reminded that the ground crews at Gatow turn an aircraft round in the time it takes to drink a cup of tea, and that the tea will be brought to the aircraft.",
+  "ja": "ヴンストルフ積載表。ダコタ、3トン。ヨーク、8トン。ハンブルク発のサンダーランド、4.5トン、ハーフェル川に着水、塩のみ。操縦索が天井を通っていて塩が届かないため。新聞は平積み。石炭は、雑嚢がなくなるまで雑嚢で。操縦士へ：ガトーの地上員は茶を一杯飲む間に機体を折り返させる。茶は機まで運ぶ。"
+ },
+ "te_ecw.22.t": {
+  "en": "Dakotas to Gatow",
+  "ja": "ガトーへ向かうダコタ"
+ },
+ "te_ecw.23.a": {
+  "en": "Protest, and tell the crews to hold their course.",
+  "ja": "抗議し、乗員には針路を守らせる。"
+ },
+ "te_ecw.23.b": {
+  "en": "Send fighters up beside the transports.",
+  "ja": "輸送機の脇に戦闘機を飛ばせ。"
+ },
+ "te_ecw.23.c": {
+  "en": "Fly higher and farther apart, and carry less.",
+  "ja": "高度と間隔を広げ、積荷は減らす。"
+ },
+ "te_ecw.23.d": {
+  "en": "Soviet fighters have started to use the corridors to Berlin for practice. They come out of the cloud and pass within a wingspan of our transports, and two crews report tracer. Searchlights pick up the pilots on their last mile. Each aircraft is supposed to land three minutes behind the one before it, and a pilot who swerves loses his place and takes his load home. The controllers in Berlin ask what the crews should do.",
+  "ja": "ソ連の戦闘機が、ベルリンへの回廊を訓練に使い始めました。雲の中から現れ、我が輸送機の翼幅ほどの距離をすり抜けていきます。二組の乗員が曳光弾を報告しています。着陸直前には探照灯が操縦士を照らします。各機は前の機の三分後に着陸することになっており、回避した操縦士は順番を失い、荷を積んだまま帰る羽目になります。ベルリンの管制官は、乗員にどうさせるべきかと尋ねています。"
+ },
+ "te_ecw.23.f": {
+  "en": "Remarks heard in the operations hut at Rhein-Main.\\n\\n\\\"He waved. I swear to you, close as that stove, and he waved.\\\"\\n\\\"You keep your heading. You keep your heading and your hundred and seventy, and you let him go round.\\\"\\n\\\"I flew over this town in forty-four with bombs. I never thought I would sweat over ten tons of macaroni.\\\"\\n\\\"Write it down. Time, height, and the number on the tail. Somebody in an office is collecting them.\\\"",
+  "ja": "ライン・マインの運航待機所で聞こえた会話。\\n\\n「手を振ってきたんだ。本当だ、そのストーブぐらいの近さで、手を振ったんだ。」\\n「針路を保て。針路と170ノットを保って、相手に避けさせろ。」\\n「四十四年には爆弾を積んでこの町の上を飛んだ。10トンのマカロニで冷や汗をかくとは思わなかったよ。」\\n「書いておけ。時刻と高度と尾翼の番号だ。どこかの役所の誰かが集めてる。」"
+ },
+ "te_ecw.23.t": {
+  "en": "Company in the Corridor",
+  "ja": "回廊の道連れ"
+ },
+ "te_ecw.24.a": {
+  "en": "Open the roads, for a conference of ministers.",
+  "ja": "外相会議と引き換えに道路を開こう。"
+ },
+ "te_ecw.24.b": {
+  "en": "Keep them closed. One more winter will do it.",
+  "ja": "閉鎖を続けよ。もう一冬で片がつく。"
+ },
+ "te_ecw.24.d": {
+  "en": "The western half of Berlin should have given in by now. Its warehouses are fuller than they were when the roads were closed, and aircraft land there every few minutes in any weather. Our own zone has been short of steel and hard coal from the Ruhr. An American diplomat has asked ours whether it meant anything that the last statement did not mention the currency.",
+  "ja": "ベルリンの西半分は、とうに屈服しているはずでした。倉庫の中身は道路を閉鎖した時より多く、どんな天候でも数分おきに飛行機が着陸しています。我々の占領地区のほうこそ、ルールの鉄鋼と無煙炭に事欠いています。あるアメリカの外交官が我が方の外交官に、前回の声明が通貨に触れなかったことに意味はあるのかと尋ねました。"
+ },
+ "te_ecw.24.f": {
+  "en": "The boy counted them from the roof of a house in Pankow, on the eastern side, where he was supposed to be minding his sister. He made a stroke on the chimney for each aircraft and crossed them off in fives. When it grew dark he counted the lights. His father came up to fetch the two of them and stood there for a time as well. The strokes went all the way round the chimney and had started on a second row. He told the boy that he could finish the row, and that he was not to talk about it at school.",
+  "ja": "少年は東側のパンコウにある家の屋根から数えていた。妹の子守をしているはずだった。飛行機一機につき煙突に線を一本引き、五本ごとに斜線で束ねた。暗くなると灯りを数えた。父親が二人を呼びに上がってきて、自分もしばらくそこに立っていた。線は煙突をぐるりと一周し、二段目に入っていた。父親は、その段は最後まで書いてよい、ただし学校では話すなと少年に言った。"
+ },
+ "te_ecw.24.t": {
+  "en": "The City Still Has Coal",
+  "ja": "街にはまだ石炭がある"
+ },
+ "te_ecw.25.a": {
+  "en": "Bring every Skymaster we have, from anywhere.",
+  "ja": "どこからでも、手持ちのスカイマスターを全部回せ。"
+ },
+ "te_ecw.25.b": {
+  "en": "Ask the Berliners to hold on with less.",
+  "ja": "ベルリン市民には、少ない物資で耐えてもらおう。"
+ },
+ "te_ecw.25.c": {
+  "en": "We have done what could be done. Bring the garrison out.",
+  "ja": "やれることはやった。守備隊を引き揚げよ。"
+ },
+ "te_ecw.25.d": {
+  "en": "The airlift is not carrying enough. The power station in the western sectors has coal for a week, and the hospitals have been told to choose which floors to heat. The mayor says that Berliners will put up with a good deal if they are asked and not told. The Air Force says that the aircraft exist, in Alaska, Hawaii and Japan. The Soviets have let it be known that there is coal on their side, for anyone who registers for it there.",
+  "ja": "空輸の量が足りません。西側地区の発電所の石炭は一週間分で、病院はどの階を暖めるかを選ぶよう言い渡されました。市長は、ベルリン市民は命じるのではなく頼めば、かなりのことに耐えると言っています。空軍によれば、アラスカ、ハワイ、日本には機体があります。ソ連は、向こう側で登録すれば誰でも石炭が手に入ると知らせてきています。"
+ },
+ "te_ecw.25.f": {
+  "en": "Instructions for households in the western sectors.\\n\\nElectricity will be supplied for four hours in each twenty-four, in two parts. The hours for your street are posted at the baker's, and may fall at night.\\nIrons and heaters are not to be used.\\nOne tree may be felled for each house, after the forester has marked it.\\nSchools will share buildings, and will keep the children in one heated room.\\nWarm halls are open until nine in the evening. Bring a cup.",
+  "ja": "西側地区の各世帯への指示。\\n\\n電気の供給は24時間のうち4時間、二回に分けて行う。各街区の時間帯はパン屋に掲示する。夜間になることもある。\\nアイロンと暖房器は使用禁止。\\n森林官が印をつけた後、一世帯につき一本の木を伐採してよい。\\n学校は校舎を共用し、児童は暖房のある一室に集める。\\n暖房所は午後9時まで開く。カップを持参のこと。"
+ },
+ "te_ecw.25.t": {
+  "en": "Coal for a Week",
+  "ja": "一週間分の石炭"
+ },
+ "te_ecw.26.a": {
+  "en": "Turn the column round, and call the Air Force.",
+  "ja": "車列を引き返させ、空軍を呼べ。"
+ },
+ "te_ecw.26.b": {
+  "en": "Take the bridge. The column goes through.",
+  "ja": "橋を奪え。車列は押し通る。"
+ },
+ "te_ecw.26.d": {
+  "en": "The column reached the first bridge, and the bridge was up. On the far side stood a line of Soviet trucks, parked across the road, and a colonel who said that it was under repair. He was asked for how long. General Clay's engineers can put a bridge over the river in an afternoon, and his tanks can move the trucks. Nobody on either side has fired. The column has been standing there since eleven, and the men are eating on the grass.",
+  "ja": "車列が最初の橋に着くと、橋は跳ね上げられていました。向こう岸にはソ連のトラックが道をふさいで並び、大佐が修理中だと言いました。いつまでかと尋ねました。クレイ将軍の工兵は午後のうちに川に橋を架けられ、戦車はトラックをどかせます。どちらの側もまだ発砲していません。車列は11時から立ち往生し、兵士たちは草の上で食事をしています。"
+ },
+ "te_ecw.26.f": {
+  "en": "\\\"Sir, he offered me a cigarette. I said no, and then I said yes, because it seemed worse to say no. He's from Kharkov. He was at the Elbe in forty-five and so was I, about sixty miles up. He says he has orders and I said so have I. He says his orders are to be here when I come back in the morning. I've got nineteen vehicles and he's got more than that behind the trees, I can hear the engines. I can take the bridge, sir. I'd just like somebody to say it to me in those words.\\\"",
+  "ja": "「中佐殿、煙草を勧められました。いらないと言ったんですが、断るほうがまずい気がして、もらいました。ハリコフの出だそうです。四十五年にはエルベ川にいたそうで、私もです、100キロほど上流に。命令を受けていると言うので、こちらもだと言いました。向こうの命令は、朝に私が戻ってきた時もここにいろ、だそうです。こっちは車両19台、向こうは木立の後ろにもっといます。エンジン音が聞こえます。橋は取れます。ただ、そのとおりの言葉で誰かに言ってほしいんです。」"
+ },
+ "te_ecw.26.t": {
+  "en": "The Bridge at Helmstedt",
+  "ja": "ヘルムシュテットの橋"
+ },
+ "te_ecw.27.a": {
+  "en": "We said that we would stay, and we did.",
+  "ja": "留まると言い、そのとおりにした。"
+ },
+ "te_ecw.27.b": {
+  "en": "Berlin was never worth a war. Build up our own half.",
+  "ja": "ベルリンに戦争の価値はない。我々の半分を固めよう。"
+ },
+ "te_ecw.27.c": {
+  "en": "We will be a long time living this down.",
+  "ja": "この汚名をそそぐには長くかかる。"
+ },
+ "te_ecw.27.d": {
+  "en": "The western garrisons have left Berlin. Their last train went through the checkpoint before dawn with the blinds down, and by breakfast there were Soviet patrols on the Kurfürstendamm. The city council that had asked them to stay went with them. All of Berlin now belongs to the Soviet zone. In every capital of western Europe people are asking what an American promise is worth.",
+  "ja": "西側の守備隊がベルリンを去りました。最後の列車は夜明け前にブラインドを下ろしたまま検問所を通り、朝食の頃にはクーアフュルステンダムにソ連の哨兵が立っていました。留まるよう彼らに頼んだ市議会も、共に去りました。ベルリン全体がソ連占領地区のものになりました。西ヨーロッパのどの首都でも、アメリカの約束にどれほどの価値があるのかと問われています。"
+ },
+ "te_ecw.27.d_lifted": {
+  "en": "The barriers on the autobahn went up at one minute past midnight, and the first trucks reached Berlin before breakfast with oranges on their hoods. The blockade is over. In return for lifting it, Moscow gets a meeting of foreign ministers in Paris that nobody expects to agree on anything. The aircraft will go on flying for some months, in case. Germany looks more like two countries than it did a year ago.",
+  "ja": "アウトバーンの遮断機が午前0時1分に上がり、朝食前には最初のトラックがボンネットにオレンジを載せてベルリンに着きました。封鎖は終わりました。解除の見返りに、モスクワはパリで外相会議を得ますが、何かが合意されるとは誰も思っていません。飛行機は念のため、なお数か月飛び続けます。ドイツは一年前よりも二つの国のように見えます。"
+ },
+ "te_ecw.27.e": {
+  "en": "One city, in one zone. The matter is closed.",
+  "ja": "一つの都市、一つの地区。この件は終わりだ。"
+ },
+ "te_ecw.27.f": {
+  "en": "She had packed the good plates and then unpacked them again, because of the weight. There was a line at the station from four in the morning, although everybody knew that the train was for soldiers and people with a paper. A sergeant was giving out chocolate from a carton, quickly, to be rid of it. When the train went, the people in the line stayed where they were for a time. Then someone said that the bakery would be opening, and they went along to the bakery and stood in that line.",
+  "ja": "彼女はよい皿を荷に詰め、重いのでまた取り出した。列車は兵士と証明書のある者のためだと誰もが知っていたのに、駅には朝の4時から列ができた。軍曹が段ボール箱からチョコレートを配っていた。早く片づけてしまおうと、手早く。列車が出ると、並んでいた人々はしばらくその場にいた。それから誰かがパン屋が開く頃だと言い、皆はパン屋へ行ってその列に並んだ。"
+ },
+ "te_ecw.27.f_lifted": {
+  "en": "\\\"The lights came on at midnight, all of them, the whole street, because everybody had left the switches down so as not to miss it. My little one woke up and cried. She had not seen the lamp lit before, not in the evening. My husband went out to look at the road. He came back about four and said that he had shaken hands with a truck driver from Hanover, who had a load of cucumbers, and that people were putting lilac on the cucumbers. I said that he should have brought one. He had. He had two.\\\"",
+  "ja": "「午前0時に明かりがつきました。通り中の全部です。見逃さないように、みんなスイッチを入れたままにしていたんです。下の子が目を覚まして泣きました。あの子はそれまで、夕方にランプがともるのを見たことがなかったんです。夫は道路を見に出ていきました。4時ごろに帰ってきて、ハノーファーから来たトラックの運転手と握手した、積荷はキュウリで、みんながキュウリにライラックを載せていた、と言いました。一本もらってくればよかったのに、と私は言いました。夫はもらってきていました。二本も。」"
+ },
+ "te_ecw.27.t": {
+  "en": "The Last Train From Berlin",
+  "ja": "ベルリン発の最終列車"
+ },
+ "te_ecw.3.a": {
+  "en": "Ask the British for everything they can send.",
+  "ja": "送れるものはすべて送るようイギリスに頼もう。"
+ },
+ "te_ecw.3.b": {
+  "en": "This is our country. We will settle it ourselves.",
+  "ja": "ここは我々の国だ。自分たちで片をつける。"
+ },
+ "te_ecw.3.c": {
+  "en": "Offer an amnesty, and seats in the government.",
+  "ja": "恩赦と政府の議席を提示しよう。"
+ },
+ "te_ecw.3.d": {
+  "en": "The men who fought the Germans in the hills of Greece have gone back to them. In March they burned a police post at Litochoro on the night before the election. Now their bands have one command and call themselves the Democratic Army. They hold villages from the Albanian border to the Peloponnese, and at night they hold the roads. Our army is short of trucks, boots and officers who trust each other. The British still pay for most of it.",
+  "ja": "ギリシャの丘でドイツ軍と戦った男たちが、また丘へ戻りました。三月、彼らは選挙の前夜にリトホロの警察詰所を焼き討ちしました。今やその部隊は一つの指揮下にまとまり、民主軍を名乗っています。彼らはアルバニア国境からペロポネソスにかけての村々を押さえ、夜には街道を支配しています。我が軍にはトラックも軍靴も、互いを信頼できる士官も足りません。費用の大半は今もイギリス人が払っています。"
+ },
+ "te_ecw.3.f": {
+  "en": "Kept by the schoolmaster of a village above Karpenisi.\\n\\nMonday. The gendarmes came and asked who had fed the others on Sunday.\\nTuesday. No school. The stove wood has been taken, I did not see by whom.\\nThursday. The others came down. They asked who had talked to the gendarmes. They were polite and paid for the bread.\\nFriday. The priest's two nephews left. One took the road to the town and one the path to the ridge. Their mother walked with each of them as far as the bridge.\\nSunday. Eleven at church.",
+  "ja": "カルペニシの山手にある村の教師がつけた記録。\\n\\n月曜。憲兵が来て、日曜に連中に食べさせたのは誰かと尋ねた。\\n火曜。学校は休み。ストーブの薪が持ち去られた。誰の仕業かは見ていない。\\n木曜。連中が下りてきた。憲兵と話したのは誰かと尋ねた。礼儀正しく、パンの代金は払っていった。\\n金曜。司祭の甥二人が村を出た。一人は町への道を、一人は尾根への小道を行った。母親はそれぞれを橋まで見送った。\\n日曜。教会に十一人。"
+ },
+ "te_ecw.3.t": {
+  "en": "The Mountains Again",
+  "ja": "再び山へ"
+ },
+ "te_ecw.4.a": {
+  "en": "Send what he asks for. Leave the bells behind.",
+  "ja": "求めるものを送ろう。鈴は置いていかせろ。"
+ },
+ "te_ecw.4.b": {
+  "en": "Close the border. This is not our war.",
+  "ja": "国境を閉じよ。これは我々の戦争ではない。"
+ },
+ "te_ecw.4.d": {
+  "en": "A colonel of the Greek partisans has crossed the mountains to see us. He asks for rifles, mortars, boots, and a place on our side of the border where wounded men can lie. Greece's government is a friend of the British and claims a piece of more than one of its neighbors. If the partisans win, the whole peninsula will be in the hands of friends. If anyone counts the mules, the United Nations will hear of it.",
+  "ja": "ギリシャ・パルチザンの大佐が、山を越えて我々に会いに来ました。求めているのは小銃、迫撃砲、軍靴、そして負傷者を寝かせられる国境のこちら側の場所です。ギリシャ政府はイギリスの友邦であり、複数の隣国の領土の一部を要求しています。パルチザンが勝てば、半島全体が味方の手に落ちます。しかし誰かがラバの数を数えれば、国際連合の耳に入るでしょう。"
+ },
+ "te_ecw.4.f": {
+  "en": "Received at the frontier depot, for onward carriage by night:\\n\\nRifles, captured German, 400, cleaned.\\nCartridges for the same, 60 cases, of which 4 damp.\\nMortars, 6. The sights are to follow.\\nBoots, 700 pairs, all of one size through an error at the factory.\\nMules, 85. The drivers are to be told to take off the bells.\\nReturning the same way: stretcher cases, 31, for the hospital. No list of names is to be kept.",
+  "ja": "国境補給所にて受領。夜間に前送のこと。\\n\\n小銃、鹵獲ドイツ製、400挺、清掃済み。\\n同弾薬、60箱、うち湿気たもの4箱。\\n迫撃砲、6門。照準器は後送。\\n軍靴、700足、工場の手違いで全て同じ寸法。\\nラバ、85頭。御者には鈴を外すよう伝えること。\\n帰り荷：担架の負傷者31名、病院行き。氏名の名簿は残さないこと。"
+ },
+ "te_ecw.4.t": {
+  "en": "Mules at the Border",
+  "ja": "国境のラバ"
+ },
+ "te_ecw.5.a": {
+  "en": "Tell Washington. We go, and they come.",
+  "ja": "ワシントンに伝えよ。我々が去り、彼らが来る。"
+ },
+ "te_ecw.5.b": {
+  "en": "We gave Greece our word. Find the money.",
+  "ja": "ギリシャには約束した。金は工面せよ。"
+ },
+ "te_ecw.5.c": {
+  "en": "Tell Athens that the last ship has sailed.",
+  "ja": "最後の船は出たとアテネに伝えよ。"
+ },
+ "te_ecw.5.d": {
+  "en": "The Treasury has done the sum again. We have paid for the Greek army and much of the Greek state since 1944, and we are borrowing the dollars to do it. This winter our own factories have stood idle for want of coal. The chancellor wants the payments to stop at the end of March. The Foreign Office asks for one thing first, which is that the Americans be told in time to take our place.",
+  "ja": "財務省がまた計算をやり直しました。我々は1944年以来、ギリシャの軍隊とギリシャ国家の大部分の費用を払っており、そのためにドルを借りています。この冬、我が国の工場は石炭不足で止まりました。財務大臣は三月末で支払いを打ち切りたいと考えています。外務省の望みはまず一つ、我々の代わりを務められるよう、アメリカに間に合ううちに知らせることです。"
+ },
+ "te_ecw.5.f": {
+  "en": "\\\"Look, I have been to Athens. I know what it's like there. But I have also got a letter from a woman in Stepney who has been cooking on a primus since the bomb took her kitchen, and she wants to know when. She doesn't say it nastily. She just wants to know when. And I am to write back that there's forty thousand of our lads sat in Greece and we're buying the Greeks' boots as well? No. Let somebody else buy the boots for a bit. The Americans have got boots.\\\"",
+  "ja": "「いいかい、私はアテネに行ってきた。あそこがどんな具合か知っている。しかしステップニーの女性からこんな手紙ももらっているんだ。爆弾で台所をやられて以来、携帯こんろで料理をしている、いつになるのか知りたい、とね。嫌味な書き方じゃない。ただ、いつなのか知りたいだけなんだ。それに私はこう返事を書くのか。うちの若い連中が4万人もギリシャに居座っていて、ギリシャ人の靴まで我々が買っています、と。ごめんだね。しばらくは誰か別の者に靴を買わせればいい。靴ならアメリカ人が持っている。」"
+ },
+ "te_ecw.5.t": {
+  "en": "A Note for Washington",
+  "ja": "ワシントンへの覚書"
+ },
+ "te_ecw.6.a": {
+  "en": "Help Greece, Turkey, and any free people under pressure.",
+  "ja": "ギリシャ、トルコ、そして圧力を受けるすべての自由な人民を助ける。"
+ },
+ "te_ecw.6.b": {
+  "en": "Help Greece, this once, and promise nothing more.",
+  "ja": "今回限りギリシャを助け、それ以上は約束しない。"
+ },
+ "te_ecw.6.c": {
+  "en": "No. We are not the world's policeman.",
+  "ja": "断る。我々は世界の警察官ではない。"
+ },
+ "te_ecw.6.d": {
+  "en": "The Greek army is losing its war with the partisans, and nobody is paying its bills. The State Department thinks that Greece could fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "ja": "ギリシャ軍はパルチザンとの戦争に敗れつつあり、その費用を払う者はいません。国務省は、ギリシャは数か月のうちに倒れかねず、三方を敵に囲まれるトルコも長くは持ちこたえられないと見ています。国務省は4億ドルと、その使い道に口を出すアメリカ人将校の派遣を求めています。議会は減税を掲げて選ばれました。ある上院議員は大統領に、自ら議会に赴いて国民を震え上がらせるよう進言しています。"
+ },
+ "te_ecw.6.d_british": {
+  "en": "The British ambassador has handed in a note. His government will stop paying for Greece, whose army is losing its war with the partisans. The State Department thinks that Greece could then fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "ja": "イギリス大使が覚書を手渡しました。イギリス政府はギリシャへの支払いを打ち切ります。そのギリシャ軍はパルチザンとの戦争に敗れつつあります。国務省は、そうなればギリシャは数か月のうちに倒れかねず、三方を敵に囲まれるトルコも長くは持ちこたえられないと見ています。国務省は4億ドルと、その使い道に口を出すアメリカ人将校の派遣を求めています。議会は減税を掲げて選ばれました。ある上院議員は大統領に、自ら議会に赴いて国民を震え上がらせるよう進言しています。"
+ },
+ "te_ecw.6.f": {
+  "en": "Remarks heard on the platform at Union Station, Washington, on a wet morning.\\n\\n\\\"If it's Greece this year, what is it next year? I'm only asking what comes after Greece.\\\"\\n\\\"My brother's in Salonika with the relief people. He says the villages are empty from the river up.\\\"\\n\\\"They put me out in thirty-nine for saying we should stay out of it. I still say it.\\\"\\n\\\"Well, somebody has to. You've seen the pictures. I don't see who else there is.\\\"",
+  "ja": "雨に濡れた朝、ワシントンのユニオン駅のホームで聞こえた会話。\\n\\n「今年がギリシャなら、来年は何だ。ギリシャの次に何が来るのかと聞いてるだけだよ。」\\n「弟が救援団体の仕事でサロニカにいる。川から上の村はどこも空だそうだ。」\\n「三十九年には、かかわるなと言ったせいで追い出された。今でもそう言うがね。」\\n「まあ、誰かがやらなきゃならん。写真は見ただろう。ほかに誰がいるんだ。」"
+ },
+ "te_ecw.6.t": {
+  "en": "Two Countries on a Map",
+  "ja": "地図の上の二つの国"
+ },
+ "te_ecw.7.a": {
+  "en": "Accept, and show the general our barracks.",
+  "ja": "受け入れて、将軍に兵舎を見せよう。"
+ },
+ "te_ecw.7.b": {
+  "en": "Thank them, and go on belonging to nobody.",
+  "ja": "礼を言って、これからも誰の側にもつかない。"
+ },
+ "te_ecw.7.d": {
+  "en": "The Americans want to help us as well as the Greeks. They offer money for tanks, airfields and roads that can carry both. Since 1945 Moscow has asked for bases on the Straits and for two of our eastern provinces. We kept out of the last war by belonging to nobody until it was nearly over. An American general is waiting in Ankara with a list, and he would like to see our barracks.",
+  "ja": "アメリカはギリシャだけでなく我々も援助したいと言っています。戦車と飛行場、そしてその両方を支えられる道路の資金を提供するというのです。1945年以来、モスクワは両海峡の基地と、我が国東部の二つの州を要求しています。先の戦争では、終わり間際まで誰の側にもつかないことで戦火を免れました。アメリカの将軍が目録を手にアンカラで待っており、我が軍の兵舎を見たいと言っています。"
+ },
+ "te_ecw.7.f": {
+  "en": "The general asked to see the horses first, which surprised everyone. He walked the whole line and picked up feet. At the end of it he took off his gloves and said that he had been a cavalryman, and that he was sorry to be the one to say this. Then he showed our colonel a photograph of a truck. The colonel studied it for some time and asked how it did on ice. The general said badly, but no worse than the men. They went in to lunch together, and the grooms led the horses back.",
+  "ja": "将軍がまず馬を見たいと言ったので、皆が驚いた。彼は馬列を端から端まで歩き、蹄を持ち上げて調べた。終わると手袋を脱ぎ、自分はかつて騎兵だった、こんなことを言う役回りになって残念だ、と言った。それから我が方の大佐にトラックの写真を見せた。大佐はしばらくそれを眺め、氷の上ではどうかと尋ねた。将軍は、ひどいものだが兵隊よりましだと答えた。二人は連れ立って昼食に向かい、馬丁たちは馬を引いて戻った。"
+ },
+ "te_ecw.7.t": {
+  "en": "Money for the Straits",
+  "ja": "両海峡への資金"
+ },
+ "te_ecw.8.a": {
+  "en": "Sign. There has been enough of this.",
+  "ja": "調印しよう。もうたくさんだ。"
+ },
+ "te_ecw.8.b": {
+  "en": "Break off the talks. We can win this war.",
+  "ja": "会談は打ち切りだ。この戦争は勝てる。"
+ },
+ "te_ecw.8.d": {
+  "en": "Three men from the government have met three from the partisans in a schoolhouse that neither side holds. The partisans will hand over their heavy weapons for an amnesty, an election, and the Ministries of Justice and Labor. Nobody would be tried for what was done in the war. Our generals say that the other side is asking because it is tired. Its men say the same of ours.",
+  "ja": "政府側の三人とパルチザン側の三人が、どちらも押さえていない村の校舎で会談しました。パルチザンは、恩赦と選挙、そして司法省と労働省の引き渡しと引き換えに、重火器を差し出すと言っています。戦時中の行為については誰も裁かれません。我が軍の将軍たちは、相手が話を持ちかけてきたのは疲れたからだと言います。相手の兵も、こちらについて同じことを言っています。"
+ },
+ "te_ecw.8.f": {
+  "en": "Both delegations were seated on benches made for children of eight, because there were no others. The government's lawyer had to turn sideways to write. Someone had left a map of the world on the wall with the empires in different colors, and during the long silences several of the men looked at it. The youngest of the partisans asked if he might smoke. It turned out that nobody had tobacco but the colonel. He put his tin in the middle of the table and left it open. They worked until the light went, and agreed on the first four articles out of eleven.",
+  "ja": "両代表団は八歳の子供向けの長椅子に座った。ほかに椅子がなかったからだ。政府側の法律家は体を横に向けて書くはめになった。壁には、帝国を色分けした世界地図が掛けられたままで、長い沈黙の間、何人かがそれを眺めていた。パルチザンの一番若い者が、煙草を吸ってもいいかと尋ねた。煙草を持っていたのは大佐だけだとわかった。大佐は缶をテーブルの真ん中に置き、蓋を開けたままにした。日が暮れるまで協議し、十一か条のうち最初の四か条に合意した。"
+ },
+ "te_ecw.8.t": {
+  "en": "A Schoolhouse Between the Lines",
+  "ja": "戦線の間の校舎"
+ },
+ "te_ecw.9.a": {
+  "en": "Open the camps. Let them go home.",
+  "ja": "収容所を開き、家に帰そう。"
+ },
+ "te_ecw.9.b": {
+  "en": "They go home when they have signed.",
+  "ja": "署名したら帰してやる。"
+ },
+ "te_ecw.9.d": {
+  "en": "The last of the partisans have crossed the northern border or come down with their hands up, and the army holds the peaks of Grammos and Vitsi. A tenth of the country has been driven from home. The islands are full of prisoners, and many of them were never charged with anything. The generals want to keep them there until they sign a paper giving up their opinions. The opposition wants them sent home in time for the olives.",
+  "ja": "最後のパルチザンは北の国境を越えるか、両手を挙げて山を下り、軍はグラモスとヴィツィの峰を押さえました。国民の一割が住まいを追われました。島々は囚人であふれ、その多くは何の罪にも問われていません。将軍たちは、思想を捨てるという書面に署名するまで彼らを留め置きたいと考えています。野党は、オリーブの収穫に間に合うよう家に帰すべきだと主張しています。"
+ },
+ "te_ecw.9.f": {
+  "en": "To the commander of the camp, through the censor. I am the mother of number 4,117. I am told that he may leave if he signs, and that he does not sign. He was always so, from a small child, and I ask you not to think it is rudeness. His father is dead and I have forty trees. If you will let him home for the harvest I will answer for him myself, and he can go on having his opinions where I can see him. I cannot write, and the notary has put this down as I said it.",
+  "ja": "収容所長殿、検閲官を通じて。私は4,117番の母です。息子は署名すれば出られるのに、署名しないと聞いております。あの子は小さい頃からそういう子でした。どうか無礼とは思わないでください。父親は亡くなり、私には木が四十本あります。収穫のためにあの子を帰してくださるなら、私が自分で責任を持ちます。考えは持ち続ければよいのです、私の目の届くところで。私は字が書けませんので、公証人が私の言ったとおりに書き取りました。"
+ },
+ "te_ecw.9.t": {
+  "en": "Grammos Is Quiet",
+  "ja": "静まるグラモス"
+ },
+ "te_ecw.92.a": {
+  "en": "Stop it. No dollars for Communists.",
+  "ja": "打ち切れ。共産主義者にドルは出さん。"
+ },
+ "te_ecw.92.b": {
+  "en": "Pay the ones that keep out of the Soviet camp.",
+  "ja": "ソ連陣営に加わらない国には支払う。"
+ },
+ "te_ecw.92.c": {
+  "en": "People there are still hungry. Keep paying.",
+  "ja": "あそこの人々はまだ飢えている。支払いを続けよ。"
+ },
+ "te_ecw.92.d": {
+  "en": "[SCOPE.sCountry('te_ecw_red_member').GetName] had another government when it joined the recovery program. It has a Communist one now, and our wheat and machines still arrive there. Nothing in the program says what kind of government a member may have. Some senators want the money stopped for every member that goes this way. The State Department would go on paying those that keep out of the Soviet camp, because the money gives them a reason to.",
+  "ja": "[SCOPE.sCountry('te_ecw_red_member').GetName]が復興計画に参加した時には、別の政府がありました。今は共産党政府ですが、我が国の小麦と機械は変わらず届いています。加盟国の政府がどんなものであるべきかは、計画のどこにも書かれていません。一部の上院議員は、この道を進む加盟国すべてへの資金を止めるよう求めています。国務省は、ソ連陣営に加わらない国には支払いを続けたいと考えています。資金があれば加わらずにいる理由になるからです。"
+ },
+ "te_ecw.92.f": {
+  "en": "The senator had brought a can. He set it on the table in front of the witness and asked him to read the label into the record. The witness read it. Evaporated milk, from Wisconsin, a gift of the American people. The senator asked who was drinking it. Children, the witness said, as far as he knew, in the mornings, at school. The senator asked if there was a portrait on the wall of the school. The witness said that he had been in schools in eleven countries and there had been one in all of them. The stenographer asked them both to speak up. An assistant took the can away and put it on the windowsill with the others.",
+  "ja": "上院議員は缶を持参していた。証人の前の机に置き、ラベルを読み上げて記録に残すよう求めた。証人は読み上げた。ウィスコンシン産の無糖練乳、アメリカ国民からの贈り物。議員は、誰がこれを飲んでいるのかと尋ねた。子供たちです、と証人は答えた。私の知る限りでは、朝、学校で。議員は、その学校の壁に肖像画はあるかと尋ねた。証人は、十一か国の学校を回ったが、どこにも一枚はあったと言った。速記者がお二人とももっと大きな声でと頼んだ。助手が缶を下げ、ほかの缶と一緒に窓枠に置いた。"
+ },
+ "te_ecw.92.t": {
+  "en": "Milk for the Comrades",
+  "ja": "同志にミルクを"
+ },
+ "te_ecw_ahead": {
+  "en": "Ahead After Ten Years",
+  "ja": "10年後の優位"
+ },
+ "te_ecw_ahead_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly our way.",
+  "ja": "ギリシャ、ヨーロッパの復興、ベルリン、朝鮮は、おおむね我々の思うように進んだ。"
+ },
+ "te_ecw_aid_as_arms": {
+  "en": "Aid for the Army",
+  "ja": "軍への援助"
+ },
+ "te_ecw_aid_as_arms_desc": {
+  "en": "American aid now comes as tanks, guns and instructors.",
+  "ja": "アメリカの援助は、今や戦車、大砲、教官という形で届きます。"
+ },
+ "te_ecw_aid_orders": {
+  "en": "Orders for Europe",
+  "ja": "ヨーロッパ向けの注文"
+ },
+ "te_ecw_aid_orders_desc": {
+  "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
+  "ja": "我々がヨーロッパに与える資金の多くは、自国の工場の製品に使われます。"
+ },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ja": "#title 終了時：#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ja": "#title 終了条件：\\n#!"
+ },
+ "te_ecw_aid_to_debts": {
+  "en": "Aid for the Debt",
+  "ja": "債務返済への援助"
+ },
+ "te_ecw_aid_to_debts_desc": {
+  "en": "American aid is paying down what the state owes.",
+  "ja": "アメリカの援助が、国の借金の返済に充てられています。"
+ },
+ "te_ecw_aid_to_homes": {
+  "en": "Aid for Homes and Food",
+  "ja": "住宅と食糧への援助"
+ },
+ "te_ecw_aid_to_homes_desc": {
+  "en": "American aid is paying for houses, flour and medicine.",
+  "ja": "アメリカの援助が、住宅、小麦粉、医薬品の費用を賄っています。"
+ },
+ "te_ecw_aid_to_industry": {
+  "en": "Aid for Power and Steel",
+  "ja": "電力と鉄鋼への援助"
+ },
+ "te_ecw_aid_to_industry_desc": {
+  "en": "American aid is paying for power stations, rolling mills and machine tools.",
+  "ja": "アメリカの援助が、発電所、圧延工場、工作機械の費用を賄っています。"
+ },
+ "te_ecw_arms_over_the_border": {
+  "en": "Arms for the Partisans",
+  "ja": "パルチザンへの武器"
+ },
+ "te_ecw_arms_over_the_border_desc": {
+  "en": "We are arming the Greek partisans over the mountains.",
+  "ja": "我々は山越えでギリシャのパルチザンに武器を送っている。"
+ },
+ "te_ecw_army_first": {
+  "en": "The Army First",
+  "ja": "軍を最優先"
+ },
+ "te_ecw_army_first_desc": {
+  "en": "The army takes what it needs before anyone else.",
+  "ja": "軍が誰よりも先に必要なものを取る。"
+ },
+ "te_ecw_behind": {
+  "en": "Behind After Ten Years",
+  "ja": "10年後の劣勢"
+ },
+ "te_ecw_behind_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly the other power's way.",
+  "ja": "ギリシャ、ヨーロッパの復興、ベルリン、朝鮮は、おおむね相手の大国の思うように進んだ。"
+ },
+ "te_ecw_berlin_held": {
+  "en": "Berlin Held",
+  "ja": "守り抜いたベルリン"
+ },
+ "te_ecw_berlin_held_desc": {
+  "en": "The western powers supplied half of Berlin by air until the blockade was lifted.",
+  "ja": "西側諸国は、封鎖が解かれるまでベルリンの半分を空輸で支えました。"
+ },
+ "te_ecw_berlin_left": {
+  "en": "Berlin Given Up",
+  "ja": "放棄されたベルリン"
+ },
+ "te_ecw_berlin_left_desc": {
+  "en": "The western powers have left Berlin.",
+  "ja": "西側諸国はベルリンから撤退しました。"
+ },
+ "te_ecw_berlin_won": {
+  "en": "All of Berlin",
+  "ja": "ベルリン全市"
+ },
+ "te_ecw_berlin_won_desc": {
+  "en": "The western powers have left Berlin to us.",
+  "ja": "西側諸国はベルリンを我々に明け渡しました。"
+ },
+ "te_ecw_books_opened": {
+  "en": "Our Accounts in Paris",
+  "ja": "パリに示した帳簿"
+ },
+ "te_ecw_books_opened_desc": {
+  "en": "We have shown our accounts to capitalist governments, and the party does not like it.",
+  "ja": "我々は資本主義国の政府に帳簿を見せましたが、党はそれを快く思っていません。"
+ },
+ "te_ecw_burden_kept": {
+  "en": "Money Spent Abroad",
+  "ja": "国外で使う資金"
+ },
+ "te_ecw_burden_kept_desc": {
+  "en": "We are paying for a commitment abroad while people at home go short.",
+  "ja": "国民が不自由している中、国外の約束のために金を払っている。"
+ },
+ "te_ecw_burden_put_down": {
+  "en": "Money Kept at Home",
+  "ja": "国内に残した資金"
+ },
+ "te_ecw_burden_put_down_desc": {
+  "en": "We have stopped paying for another country's needs.",
+  "ja": "他国の必要を賄うのはやめた。"
+ },
+ "te_ecw_camp_besieged": {
+  "en": "Answer to Fulton",
+  "ja": "フルトンへの回答"
+ },
+ "te_ecw_camp_besieged_desc": {
+  "en": "We have told our people that Churchill called for a war against them.",
+  "ja": "チャーチルは諸君に対する戦争を呼びかけた、と国民に伝えた。"
+ },
+ "te_ecw_convoy_turned": {
+  "en": "The Column Turned Back",
+  "ja": "引き返した車列"
+ },
+ "te_ecw_convoy_turned_desc": {
+  "en": "We sent an armed column to Berlin, and it turned round at the first bridge.",
+  "ja": "我々は武装した車列をベルリンに送りましたが、最初の橋で引き返しました。"
+ },
+ "te_ecw_counter_blockade_button": {
+  "en": "Stop Goods for the East",
+  "ja": "東への物資を停止"
+ },
+ "te_ecw_counter_blockade_button_desc": {
+  "en": "Keep steel, coal and machines from the Ruhr out of the Soviet zone. Moscow then thinks about lifting the blockade once stocks in Berlin reach 65 and not 80.",
+  "ja": "ルールの鉄鋼、石炭、機械がソ連占領地区に入らないようにします。モスクワは、ベルリンの備蓄が80ではなく65に達した時点で封鎖の解除を検討します。"
+ },
+ "te_ecw_crete": {
+  "en": "A Government on Crete",
+  "ja": "クレタ島の政府"
+ },
+ "te_ecw_crete_desc": {
+  "en": "The government has fled to Crete and rules little else.",
+  "ja": "政府はクレタ島に逃れ、他の土地はほとんど治めていません。"
+ },
+ "te_ecw_doctrine": {
+  "en": "The Truman Doctrine",
+  "ja": "トルーマン・ドクトリン"
+ },
+ "te_ecw_doctrine_desc": {
+  "en": "We have promised to support free peoples who resist being taken over.",
+  "ja": "我々は、支配されることに抵抗する自由な人民を支援すると約束した。"
+ },
+ "te_ecw_eastern_mark": {
+  "en": "A Mark for the East",
+  "ja": "東のマルク"
+ },
+ "te_ecw_eastern_mark_desc": {
+  "en": "The Soviet zone has a currency of its own.",
+  "ja": "ソ連占領地区は独自の通貨を持つようになりました。"
+ },
+ "te_ecw_eastern_trade_cut": {
+  "en": "Moscow’s Displeasure",
+  "ja": "モスクワの不興"
+ },
+ "te_ecw_eastern_trade_cut_desc": {
+  "en": "The Soviet Union has cut its trade with us because we took American aid.",
+  "ja": "我々がアメリカの援助を受けたため、ソビエト連邦は我が国との貿易を打ち切りました。"
+ },
+ "te_ecw_firm_line": {
+  "en": "Patience and Firmness",
+  "ja": "忍耐と毅然"
+ },
+ "te_ecw_firm_line_desc": {
+  "en": "We have told our embassies to give no ground to Moscow, and not to raise their voices.",
+  "ja": "モスクワに一歩も譲らず、しかも声は荒らげないよう、各大使館に指示した。"
+ },
+ "te_ecw_front_bar": {
+  "en": "The Government's Hold on Greece",
+  "ja": "政府のギリシャ支配"
+ },
+ "te_ecw_front_bar_desc": {
+  "en": "At 100 the government has won the war. At 0 it has lost it.",
+  "ja": "100で政府が戦争に勝ち、0で敗れます。"
+ },
+ "te_ecw_goods_stopped": {
+  "en": "Goods Stopped at the Border",
+  "ja": "国境で止まる物資"
+ },
+ "te_ecw_goods_stopped_desc": {
+  "en": "The western powers have stopped sending us steel, coal and machines.",
+  "ja": "西側諸国は、鉄鋼、石炭、機械の供給を停止しました。"
+ },
+ "te_ecw_greek_amnesty": {
+  "en": "The Camps Opened",
+  "ja": "収容所の開放"
+ },
+ "te_ecw_greek_amnesty_desc": {
+  "en": "We have let the prisoners of the civil war go home.",
+  "ja": "我々は内戦の捕虜を家に帰しました。"
+ },
+ "te_ecw_greek_camps": {
+  "en": "The Prison Islands",
+  "ja": "流刑の島々"
+ },
+ "te_ecw_greek_camps_desc": {
+  "en": "We hold the prisoners of the civil war on the islands until they renounce their opinions.",
+  "ja": "内戦の捕虜は、思想を捨てるまで島に留め置かれています。"
+ },
+ "te_ecw_greek_coalition": {
+  "en": "Both Sides in One Cabinet",
+  "ja": "両陣営が一つの内閣に"
+ },
+ "te_ecw_greek_coalition_desc": {
+  "en": "Ministers who fought each other in the mountains now share a government.",
+  "ja": "山で互いに戦った閣僚たちが、今は同じ政府に名を連ねています。"
+ },
+ "te_ecw_greek_talks_button": {
+  "en": "Offer Talks",
+  "ja": "会談を申し入れる"
+ },
+ "te_ecw_greek_talks_button_desc": {
+  "en": "Ask the partisans for their terms. We decide on them within a week or so.",
+  "ja": "パルチザンに条件を尋ねます。1週間ほどで諾否を決めます。"
+ },
+ "te_ecw_greek_talks_header": {
+  "en": "#title Will be settled when:\\n#!",
+  "ja": "#title 和解の条件：\\n#!"
+ },
+ "te_ecw_harass_button": {
+  "en": "Send Fighters Into the Corridors",
+  "ja": "回廊に戦闘機を送る"
+ },
+ "te_ecw_harass_button_desc": {
+  "en": "Fly close to the American transports. The United States decides how to answer.",
+  "ja": "アメリカの輸送機のそばを飛びます。対応はアメリカ合衆国が決めます。"
+ },
+ "te_ecw_lean_winter": {
+  "en": "Four Hours of Light a Day",
+  "ja": "一日四時間の灯り"
+ },
+ "te_ecw_lean_winter_desc": {
+  "en": "Germans in the American zone share their coal and food with Berlin.",
+  "ja": "アメリカ占領地区のドイツ人は、石炭と食糧をベルリンと分け合っています。"
+ },
+ "te_ecw_lift_blockade_button": {
+  "en": "Lift the Blockade",
+  "ja": "封鎖を解除"
+ },
+ "te_ecw_lift_blockade_button_desc": {
+  "en": "Open the roads, railways and canals again.",
+  "ja": "道路、鉄道、運河を再び開きます。"
+ },
+ "te_ecw_more_aircraft_button": {
+  "en": "Send More Aircraft",
+  "ja": "航空機を増派"
+ },
+ "te_ecw_more_aircraft_button_desc": {
+  "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
+  "ja": "空輸を1段階拡大し、毎月の備蓄が4ポイント多く増えます。封鎖が続く間、各段階の費用を払います。"
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "ja": "新マルク"
+ },
+ "te_ecw_new_money_desc": {
+  "en": "The new mark has brought goods out of the cellars and into the shops.",
+  "ja": "新マルクによって、地下室の品物が店先に並ぶようになりました。"
+ },
+ "te_ecw_no_terms": {
+  "en": "No Terms With the Partisans",
+  "ja": "パルチザンとの交渉拒否"
+ },
+ "te_ecw_no_terms_desc": {
+  "en": "We have refused the partisans' terms.",
+  "ja": "我々はパルチザンの条件を拒否しました。"
+ },
+ "te_ecw_offensive": {
+  "en": "An Offensive in the Mountains",
+  "ja": "山岳地帯の攻勢"
+ },
+ "te_ecw_offensive_button": {
+  "en": "Clear a Range",
+  "ja": "山地を掃討"
+ },
+ "te_ecw_offensive_button_desc": {
+  "en": "Send the army into one part of the mountains until the partisans have left it. Our military goods cost more for six months.",
+  "ja": "パルチザンがいなくなるまで、山地の一角に軍を送り込みます。6か月間、軍需品の経費が増えます。"
+ },
+ "te_ecw_offensive_desc": {
+  "en": "The army is clearing a mountain range, village by village.",
+  "ja": "軍は村から村へと山脈を掃討しています。"
+ },
+ "te_ecw_old_allies": {
+  "en": "Allies of Last Year",
+  "ja": "昨年の同盟国"
+ },
+ "te_ecw_old_allies_desc": {
+  "en": "We still trade and talk with Moscow as we did during the war.",
+  "ja": "我々は戦時中と同じようにモスクワと貿易し、話し合っている。"
+ },
+ "te_ecw_old_money": {
+  "en": "Money Nobody Wants",
+  "ja": "誰も欲しがらない金"
+ },
+ "te_ecw_old_money_desc": {
+  "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
+  "ja": "商店主は品物をカウンターの下に隠し、代わりに煙草を求めます。"
+ },
+ "te_ecw_own_counsel": {
+  "en": "Our Own Counsel",
+  "ja": "我が道は我が決める"
+ },
+ "te_ecw_own_counsel_desc": {
+  "en": "We keep our own counsel, and have promised nobody anything.",
+  "ja": "我々は自らの考えに従い、誰にも何も約束していません。"
+ },
+ "te_ecw_parade": {
+  "en": "Maneuvers",
+  "ja": "演習"
+ },
+ "te_ecw_parade_button": {
+  "en": "Show Our Strength",
+  "ja": "力を誇示"
+ },
+ "te_ecw_parade_button_desc": {
+  "en": "Hold maneuvers where the other power can see them. It raises our prestige and costs our army money for two years.",
+  "ja": "相手の大国に見える場所で演習を行います。威信が高まり、2年間陸軍の費用がかかります。"
+ },
+ "te_ecw_parade_desc": {
+  "en": "We have held maneuvers where the other power could see them.",
+  "ja": "相手の大国に見える場所で演習を行った。"
+ },
+ "te_ecw_party_unsure": {
+  "en": "A Softer Line",
+  "ja": "軟化した路線"
+ },
+ "te_ecw_party_unsure_desc": {
+  "en": "Party members have heard one line and then its opposite.",
+  "ja": "党員たちは、一つの方針と、続いてその正反対を聞かされた。"
+ },
+ "te_ecw_quarrel_settled": {
+  "en": "The Quarrel Settled",
+  "ja": "解消した対立"
+ },
+ "te_ecw_quarrel_settled_desc": {
+  "en": "The United States and the Soviet Union have learned to live beside each other.",
+  "ja": "アメリカ合衆国とソビエト連邦は、共存することを学んだ。"
+ },
+ "te_ecw_recovered": {
+  "en": "A Country on Its Feet",
+  "ja": "立ち直った国"
+ },
+ "te_ecw_recovered_desc": {
+  "en": "Our output has grown well past what it was when American aid began.",
+  "ja": "我が国の生産は、アメリカの援助が始まった頃を大きく上回りました。"
+ },
+ "te_ecw_recovery_bar": {
+  "en": "Growth in Output per Person",
+  "ja": "一人当たり生産の伸び"
+ },
+ "te_ecw_recovery_bar_desc": {
+  "en": "In percent, since the first American payment.",
+  "ja": "アメリカの最初の支払いからの伸び（%）。"
+ },
+ "te_ecw_rivalry_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ja": "#title 終了時：#!\\n$EFFECT$"
+ },
+ "te_ecw_rivalry_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ja": "#title 終了条件：\\n#!"
+ },
+ "te_ecw_siege_failed": {
+  "en": "The Blockade Lifted",
+  "ja": "封鎖の解除"
+ },
+ "te_ecw_siege_failed_desc": {
+  "en": "We closed the roads to Berlin and had to open them again.",
+  "ja": "我々はベルリンへの道を閉ざしましたが、再び開かざるを得ませんでした。"
+ },
+ "te_ecw_soldiers_home": {
+  "en": "The Boys Come Home",
+  "ja": "若者の帰国"
+ },
+ "te_ecw_soldiers_home_desc": {
+  "en": "We have brought our divisions back from Europe and discharged them.",
+  "ja": "我々はヨーロッパから師団を呼び戻し、除隊させた。"
+ },
+ "te_ecw_stands_apart": {
+  "en": "A Communism of Our Own",
+  "ja": "我ら独自の共産主義"
+ },
+ "te_ecw_stands_apart_desc": {
+  "en": "Our Communist government has refused to take a place in Moscow's camp.",
+  "ja": "我が共産党政府は、モスクワの陣営に加わることを拒みました。"
+ },
+ "te_ecw_stocks_bar": {
+  "en": "Stocks in the West of Berlin",
+  "ja": "ベルリン西部の備蓄"
+ },
+ "te_ecw_stocks_bar_desc": {
+  "en": "Food and coal. At 0 the western powers have to leave the city.",
+  "ja": "食料と石炭。0になると西側諸国は市から撤退しなければなりません。"
+ },
+ "te_ecw_talks": {
+  "en": "A Conference Table",
+  "ja": "会議の卓"
+ },
+ "te_ecw_talks_button": {
+  "en": "Propose Talks",
+  "ja": "会談を提案"
+ },
+ "te_ecw_talks_button_desc": {
+  "en": "Ask the other power to a conference. For a year our diplomats have less time for anything else.",
+  "ja": "相手の大国を会議に招きます。1年間、外交官はほかの仕事に割ける時間が減ります。"
+ },
+ "te_ecw_talks_desc": {
+  "en": "Our best diplomats are at a conference with the other power.",
+  "ja": "最も優れた外交官たちは、相手の大国との会議に出ている。"
+ },
+ "te_ecw_taxpayers_spared": {
+  "en": "The Taxpayer Spared",
+  "ja": "守られた納税者"
+ },
+ "te_ecw_taxpayers_spared_desc": {
+  "en": "We have kept down what we spend on Europe.",
+  "ja": "我々はヨーロッパへの支出を抑えました。"
+ },
+ "te_ecw_tension_bar": {
+  "en": "Tension",
+  "ja": "緊張度"
+ },
+ "te_ecw_tension_bar_desc": {
+  "en": "How close the United States and the Soviet Union are to a break.",
+  "ja": "アメリカ合衆国とソビエト連邦がどれほど決裂に近いか。"
+ },
+ "te_ecw_tension_down_10": {
+  "en": "Tension falls by 10.",
+  "ja": "緊張度が10低下します。"
+ },
+ "te_ecw_tension_down_15": {
+  "en": "Tension falls by 15.",
+  "ja": "緊張度が15低下します。"
+ },
+ "te_ecw_tension_down_20": {
+  "en": "Tension falls by 20.",
+  "ja": "緊張度が20低下します。"
+ },
+ "te_ecw_tension_down_5": {
+  "en": "Tension falls by 5.",
+  "ja": "緊張度が5低下します。"
+ },
+ "te_ecw_tension_up_10": {
+  "en": "Tension rises by 10.",
+  "ja": "緊張度が10上昇します。"
+ },
+ "te_ecw_tension_up_15": {
+  "en": "Tension rises by 15.",
+  "ja": "緊張度が15上昇します。"
+ },
+ "te_ecw_tension_up_20": {
+  "en": "Tension rises by 20.",
+  "ja": "緊張度が20上昇します。"
+ },
+ "te_ecw_tension_up_5": {
+  "en": "Tension rises by 5.",
+  "ja": "緊張度が5上昇します。"
+ },
+ "te_ecw_tt_aid_as_arms": {
+  "en": "Each member still gets its money, but spends it on its army. It loses what the money was doing for its industry, its homes or its debts, and has for two years:\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]",
+  "ja": "各加盟国は引き続き資金を受け取りますが、軍に使います。産業、住宅、債務に対して資金がもたらしていた効果を失い、2年間次の効果を受けます：\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]"
+ },
+ "te_ecw_tt_aid_ends": {
+  "en": "The recovery program ends, and we stop paying.",
+  "ja": "復興計画は終了し、支払いを打ち切ります。"
+ },
+ "te_ecw_tt_aid_goes_on": {
+  "en": "Each member gets half as much as before for two more years.",
+  "ja": "各加盟国はさらに2年間、従来の半額を受け取ります。"
+ },
+ "te_ecw_tt_aid_halved": {
+  "en": "Each member's money is halved.",
+  "ja": "各加盟国への資金が半分になります。"
+ },
+ "te_ecw_tt_aid_in_full": {
+  "en": "Each member's money goes on as before.",
+  "ja": "各加盟国への資金はこれまでどおり続きます。"
+ },
+ "te_ecw_tt_aid_is_over": {
+  "en": "The program has ended, or we have left it. A member leaves if it goes to war with the United States or becomes a subject. One that took an offer made to the west alone also leaves if it joins the Soviet Union's bloc",
+  "ja": "計画が終了したか、我々が離脱した。加盟国は、アメリカ合衆国と戦争になるか従属国になると離脱する。西側のみに向けた申し出を受けた国は、ソビエト連邦のブロックに加わった場合も離脱する"
+ },
+ "te_ecw_tt_aid_over_effect": {
+  "en": "The payments stop, and so does what they were doing for us.",
+  "ja": "支払いは止まり、それがもたらしていた効果もなくなります。"
+ },
+ "te_ecw_tt_aircraft_wait": {
+  "en": "We have not sent more aircraft in the last 75 days",
+  "ja": "過去75日間に航空機を増派していない"
+ },
+ "te_ecw_tt_airlift": {
+  "en": "We supply the west of Berlin by air. A journal entry shows its stocks, which start at 45. If they run out, we have to leave the city.",
+  "ja": "ベルリン西部に空から補給します。ジャーナル記事に同市の備蓄が表示され、45から始まります。備蓄が尽きれば、市から撤退しなければなりません。"
+ },
+ "te_ecw_tt_airlift_held_effect": {
+  "en": "We stay in Berlin. We gain prestige and influence for five years.",
+  "ja": "ベルリンに留まります。5年間、威信と影響力を得ます。"
+ },
+ "te_ecw_tt_airlift_left_effect": {
+  "en": "We lose Berlin, and prestige for five years.",
+  "ja": "ベルリンを失い、5年間威信が低下します。"
+ },
+ "te_ecw_tt_american_help": {
+  "en": "We pay for the Greek army. The Greek government's hold on the country rises by 4 a month, and by 6 after the first year.",
+  "ja": "我々がギリシャ軍の費用を払います。ギリシャ政府の国内支配は毎月4、一年目以降は6上昇します。"
+ },
+ "te_ecw_tt_amnesty_refused": {
+  "en": "The partisans refuse, and war begins. The government's hold on the country starts at 40.",
+  "ja": "パルチザンは拒否し、戦争が始まります。政府の国内支配は40から始まります。"
+ },
+ "te_ecw_tt_arm_partisans": {
+  "en": "Arms go over the Greek border for as long as we stay in Moscow's camp. They cost the government in Athens 1.5 points of its hold each month if they come from Yugoslavia, and 0.5 if they come from Albania or Bulgaria.",
+  "ja": "我々がモスクワの陣営にいる限り、ギリシャ国境の向こうへ武器が送られます。ユーゴスラビアからの場合はアテネ政府の支配が毎月1.5、アルバニアかブルガリアからの場合は0.5低下します。"
+ },
+ "te_ecw_tt_blockade": {
+  "en": "The west of Berlin is cut off. The United States decides whether to supply it by air, send troops up the road, or leave.",
+  "ja": "ベルリン西部が孤立します。アメリカ合衆国は、空輸で補給するか、街道に軍を送るか、撤退するかを決めます。"
+ },
+ "te_ecw_tt_blockade_lifted": {
+  "en": "The Soviet Union has lifted the blockade",
+  "ja": "ソビエト連邦が封鎖を解除した"
+ },
+ "te_ecw_tt_blockade_lifted_effect": {
+  "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
+  "ja": "西側諸国はベルリンに留まります。3年間威信が低下し、我々の勢力ブロックは結束を強めます。"
+ },
+ "te_ecw_tt_blockade_won_effect": {
+  "en": "All of Berlin is ours. We gain prestige for five years.",
+  "ja": "ベルリン全体が我々のものになります。5年間、威信を得ます。"
+ },
+ "te_ecw_tt_britain_flies": {
+  "en": "The Royal Air Force joins the airlift. Berlin's stocks rise by 3 a month for as long as the blockade lasts.",
+  "ja": "イギリス空軍が空輸に加わります。封鎖が続く限り、ベルリンの備蓄は毎月3増加します。"
+ },
+ "te_ecw_tt_britain_stays_home": {
+  "en": "The United States supplies Berlin without us.",
+  "ja": "アメリカ合衆国は我々抜きでベルリンに補給します。"
+ },
+ "te_ecw_tt_british_help": {
+  "en": "Britain pays for our army. Our hold rises by 1.5 a month for as long as it does.",
+  "ja": "イギリスが我が軍の費用を払います。支払いが続く限り、政府の支配は毎月1.5上昇します。"
+ },
+ "te_ecw_tt_british_leave": {
+  "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
+  "ja": "ギリシャ軍への支払いを打ち切ります。アメリカ合衆国に代わりの援助が要請されます。"
+ },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "ja": "ギリシャの独立を守るという1939年の約束を撤回します。"
+ },
+ "te_ecw_tt_british_stay": {
+  "en": "We go on paying for the Greek army each month. The United States is not asked.",
+  "ja": "ギリシャ軍への毎月の支払いを続けます。アメリカ合衆国には要請しません。"
+ },
+ "te_ecw_tt_close_border": {
+  "en": "Nothing goes over the Greek border.",
+  "ja": "ギリシャ国境の向こうへは何も送られません。"
+ },
+ "te_ecw_tt_convoy": {
+  "en": "An armed column sets out for Berlin.",
+  "ja": "武装した車列がベルリンへ出発します。"
+ },
+ "te_ecw_tt_convoy_pushes_on": {
+  "en": "The column fights its way over the bridge. We start a diplomatic play to humiliate the Soviet Union, and it may end in war.",
+  "ja": "車列は戦って橋を突破します。ソビエト連邦に屈辱を与える外交戦を開始し、戦争に至る可能性があります。"
+ },
+ "te_ecw_tt_corridor_escort": {
+  "en": "The Soviet fighters leave the corridors.",
+  "ja": "ソ連の戦闘機は回廊から去ります。"
+ },
+ "te_ecw_tt_corridor_protest": {
+  "en": "The fighters keep coming for up to six months. While they do, Berlin's stocks fall by 2 a month.",
+  "ja": "戦闘機の接近は最長6か月続きます。その間、ベルリンの備蓄は毎月2減少します。"
+ },
+ "te_ecw_tt_corridor_slow": {
+  "en": "The Soviet fighters lose interest. Berlin's stocks fall by 8.",
+  "ja": "ソ連の戦闘機は興味を失います。ベルリンの備蓄が8減少します。"
+ },
+ "te_ecw_tt_crete": {
+  "en": "The war goes on from Crete. The government's hold on the country starts again at 20. This can be done once.",
+  "ja": "戦争はクレタ島から続きます。政府の国内支配は20から再び始まります。これは一度だけ行えます。"
+ },
+ "te_ecw_tt_eastern_mark": {
+  "en": "The roads to Berlin stay open. Our zone of Germany gets a mark of its own, and has for three years:\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]",
+  "ja": "ベルリンへの道路は開いたままです。我々のドイツ占領地区には独自のマルクが導入され、3年間次の効果を受けます：\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]"
+ },
+ "te_ecw_tt_go_anyway": {
+  "en": "We stay in the recovery program.",
+  "ja": "復興計画に残ります。"
+ },
+ "te_ecw_tt_goods_still_cross": {
+  "en": "Goods from the west still reach the Soviet zone",
+  "ja": "西側の物資がまだソ連占領地区に届いている"
+ },
+ "te_ecw_tt_goods_stopped": {
+  "en": "Until the blockade ends, the Soviet zone of Germany has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ja": "封鎖が終わるまで、ドイツのソ連占領地区は次の効果を受けます：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "te_ecw_tt_greece_alone": {
+  "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
+  "ja": "戦費は自国で負担します。政府の支配は毎月1上昇します。"
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "ja": "少なくとも5年間、ギリシャの独立を保障します。攻撃を受けた場合、ギリシャは我が国に支援を求めることができます。"
+ },
+ "te_ecw_tt_greece_lost_effect": {
+  "en": "A Communist government takes over.",
+  "ja": "共産党政府が政権を握ります。"
+ },
+ "te_ecw_tt_greece_settled_effect": {
+  "en": "The Communists give up their arms and join the government.",
+  "ja": "共産党は武器を捨て、政府に加わります。"
+ },
+ "te_ecw_tt_greece_settles": {
+  "en": "The Communists accept, and the fighting stops. They join the government.",
+  "ja": "共産党が受け入れ、戦闘は終わります。共産党は政府に加わります。"
+ },
+ "te_ecw_tt_greece_won_effect": {
+  "en": "The war is over. We decide what happens to the prisoners.",
+  "ja": "戦争は終わりました。囚人の処遇は我々が決めます。"
+ },
+ "te_ecw_tt_greek_talks_open": {
+  "en": "We learn the partisans' terms and can accept or refuse them.",
+  "ja": "パルチザンの条件がわかり、受け入れるか拒否するかを選べます。"
+ },
+ "te_ecw_tt_greek_talks_wait": {
+  "en": "We have not offered talks in the last year",
+  "ja": "過去1年間に会談を申し入れていない"
+ },
+ "te_ecw_tt_greek_war_begins": {
+  "en": "War begins in the mountains. A journal entry shows the government's hold on the country, which starts at 50. At 100 it has won, and at 0 it has lost.",
+  "ja": "山岳地帯で戦争が始まります。ジャーナル記事に政府の国内支配が表示され、50から始まります。100で政府の勝利、0で政府の敗北です。"
+ },
+ "te_ecw_tt_harass": {
+  "en": "Berlin's stocks fall by 2 a month for six months, unless the United States finds an answer.",
+  "ja": "アメリカ合衆国が対抗策を見つけない限り、ベルリンの備蓄は6か月間、毎月2減少します。"
+ },
+ "te_ecw_tt_harass_wait": {
+  "en": "We have not sent fighters in the last nine months",
+  "ja": "過去9か月間に戦闘機を送っていない"
+ },
+ "te_ecw_tt_hold_0": {
+  "en": "Our hold on the country has fallen to 0, and the government has given up",
+  "ja": "政府の国内支配が0まで低下し、政府が降伏した"
+ },
+ "te_ecw_tt_hold_100": {
+  "en": "Our hold on the country has reached 100",
+  "ja": "政府の国内支配が100に達した"
+ },
+ "te_ecw_tt_hold_falls_5": {
+  "en": "The Greek government's hold on the country falls by 5.",
+  "ja": "ギリシャ政府の国内支配が5低下します。"
+ },
+ "te_ecw_tt_hold_rises_6": {
+  "en": "The government's hold on the country rises by 6.",
+  "ja": "政府の国内支配が6上昇します。"
+ },
+ "te_ecw_tt_join_moscow": {
+  "en": "We join the Soviet Union's power bloc.",
+  "ja": "ソビエト連邦の勢力ブロックに加わります。"
+ },
+ "te_ecw_tt_join_program": {
+  "en": "We join the recovery program. American money arrives each month once the program starts.",
+  "ja": "復興計画に参加します。計画が始まると、アメリカの資金が毎月届きます。"
+ },
+ "te_ecw_tt_keep_blockade": {
+  "en": "The blockade goes on. We can lift it from its journal entry at any time.",
+  "ja": "封鎖は続きます。ジャーナル記事からいつでも解除できます。"
+ },
+ "te_ecw_tt_leave_berlin": {
+  "en": "The western garrisons leave Berlin, and the blockade ends.",
+  "ja": "西側の守備隊がベルリンを去り、封鎖は終わります。"
+ },
+ "te_ecw_tt_lift_blockade": {
+  "en": "The roads to Berlin open again. The western powers stay in the city.",
+  "ja": "ベルリンへの道路が再び開きます。西側諸国は市に留まります。"
+ },
+ "te_ecw_tt_lift_not_full": {
+  "en": "The airlift is below step 4",
+  "ja": "空輸が第4段階未満である"
+ },
+ "te_ecw_tt_lift_rises": {
+  "en": "The airlift grows by one step.",
+  "ja": "空輸が1段階拡大します。"
+ },
+ "te_ecw_tt_mark_everywhere": {
+  "en": "The three western zones and the west of Berlin get the new mark. The Soviet Union decides how to answer, and may close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "ja": "西側の三占領地区とベルリン西部に新マルクが導入されます。ソビエト連邦が対応を決め、ベルリンへの道路を閉鎖することがあります。3年間、各占領地区は次の効果を受けます：\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_waits": {
+  "en": "The zones keep the old mark. For two years each western zone has:\\n[GetStaticModifier('te_ecw_old_money').GetDesc]",
+  "ja": "占領地区は旧マルクのままです。2年間、西側の各占領地区は次の効果を受けます：\\n[GetStaticModifier('te_ecw_old_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_zones_only": {
+  "en": "The three western zones get the new mark. The Soviet Union decides how to answer, but has less reason to close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "ja": "西側の三占領地区に新マルクが導入されます。ソビエト連邦が対応を決めますが、ベルリンへの道路を閉鎖する理由は弱まります。3年間、各占領地区は次の効果を受けます：\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_more_aircraft": {
+  "en": "The airlift grows by one step, which brings 4 more points of stocks a month. Berlin's stocks also rise by 15 at once.",
+  "ja": "空輸が1段階拡大し、毎月の備蓄が4ポイント多く増えます。ベルリンの備蓄はただちに15増加します。"
+ },
+ "te_ecw_tt_moscow_allows": {
+  "en": "Our allies may accept without asking us.",
+  "ja": "同盟国は我々に諮ることなく受け入れられます。"
+ },
+ "te_ecw_tt_moscow_forbids": {
+  "en": "Our allies are told to refuse. We can call an ally that accepts to account, and also Czechoslovakia, Hungary and Finland.",
+  "ja": "同盟国に拒否するよう指示します。受け入れた同盟国の責任を問えるほか、チェコスロバキア、ハンガリー、フィンランドの責任も問えます。"
+ },
+ "te_ecw_tt_moscow_will_object": {
+  "en": "Moscow has told us to refuse, and will call us to account.",
+  "ja": "モスクワは拒否するよう指示しており、我々の責任を問うでしょう。"
+ },
+ "te_ecw_tt_neither_winning": {
+  "en": "Our hold on the country is between 30 and 70, so that neither side expects to win",
+  "ja": "政府の国内支配が30から70の間で、どちらの側も勝利を見込めない"
+ },
+ "te_ecw_tt_no_american_help": {
+  "en": "We send nothing. If Greece has no other help, its government loses ground each month.",
+  "ja": "何も送りません。ギリシャにほかの援助がなければ、同国政府は毎月劣勢になります。"
+ },
+ "te_ecw_tt_offensive_wait": {
+  "en": "We have not begun an offensive in the last year",
+  "ja": "過去1年間に攻勢を開始していない"
+ },
+ "te_ecw_tt_out_of_the_bloc": {
+  "en": "We leave the Soviet Union's power bloc.",
+  "ja": "ソビエト連邦の勢力ブロックから離脱します。"
+ },
+ "te_ecw_tt_output_up_30": {
+  "en": "Our output per person has grown by 30% since the first payment",
+  "ja": "一人当たりの生産が最初の支払い以降30%伸びた"
+ },
+ "te_ecw_tt_parade_wait": {
+  "en": "We have not shown our strength in the last two years",
+  "ja": "過去2年間に力を誇示していない"
+ },
+ "te_ecw_tt_plan_all": {
+  "en": "The offer goes to every country in Europe. The Soviet Union answers first and may forbid its friends to accept. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "ja": "申し出はヨーロッパのすべての国に届きます。ソビエト連邦が最初に回答し、友邦に受け入れを禁じることがあります。資金は10か月後に始まり、4年近く続きます。各加盟国は毎月、自国の年間GDPの0.22%を受け取り、我々が支払います。"
+ },
+ "te_ecw_tt_plan_half": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.11% of its yearly GDP a month, and we pay it.",
+  "ja": "申し出は、ソビエト連邦の陣営にないヨーロッパのすべての国に届きます。資金は10か月後に始まり、4年近く続きます。各加盟国は毎月、自国の年間GDPの0.11%を受け取り、我々が支払います。"
+ },
+ "te_ecw_tt_plan_none": {
+  "en": "There is no recovery program.",
+  "ja": "復興計画は実施されません。"
+ },
+ "te_ecw_tt_plan_west": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "ja": "申し出は、ソビエト連邦の陣営にないヨーロッパのすべての国に届きます。資金は10か月後に始まり、4年近く続きます。各加盟国は毎月、自国の年間GDPの0.22%を受け取り、我々が支払います。"
+ },
+ "te_ecw_tt_ration_harder": {
+  "en": "Berlin's stocks rise by 12. For a year the American zone of Germany has:\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]",
+  "ja": "ベルリンの備蓄が12増加します。1年間、ドイツのアメリカ占領地区は次の効果を受けます：\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]"
+ },
+ "te_ecw_tt_recovery_entry": {
+  "en": "A journal entry follows our recovery while the money lasts.",
+  "ja": "資金が続く間、ジャーナル記事で復興の進み具合を追います。"
+ },
+ "te_ecw_tt_red_aid_outside": {
+  "en": "A member of the recovery program that has turned Communist since it joined is paid only while it stays out of the Soviet Union's camp.",
+  "ja": "参加後に共産主義化した復興計画の加盟国には、ソビエト連邦の陣営に加わらない間だけ支払います。"
+ },
+ "te_ecw_tt_red_aid_stopped": {
+  "en": "No member of the recovery program that has turned Communist since it joined is paid any longer, now or later.",
+  "ja": "参加後に共産主義化した復興計画の加盟国には、現在も今後も支払いません。"
+ },
+ "te_ecw_tt_soviets_join": {
+  "en": "We join the program. We get 0.11% of our yearly GDP a month if the offer is in full.",
+  "ja": "計画に参加します。申し出が満額の場合、毎月、年間GDPの0.11%を受け取ります。"
+ },
+ "te_ecw_tt_stay_out_of_program": {
+  "en": "We stay out of the recovery program.",
+  "ja": "復興計画には参加しません。"
+ },
+ "te_ecw_tt_stocks_gone": {
+  "en": "Berlin's stocks have run out, or the western powers have left",
+  "ja": "ベルリンの備蓄が尽きたか、西側諸国が撤退した"
+ },
+ "te_ecw_tt_talks_wait": {
+  "en": "We have not proposed talks in the last two years",
+  "ja": "過去2年間に会談を提案していない"
+ },
+ "te_ecw_tt_terms_agreed": {
+  "en": "We have agreed on terms with the partisans",
+  "ja": "パルチザンと条件に合意した"
+ },
+ "te_ecw_tt_turkey_asked": {
+  "en": "Turkey is offered a grant for its army, which we pay.",
+  "ja": "トルコに軍への援助金が提示され、費用は我々が払います。"
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "ja": "少なくとも5年間、アメリカが我が国の独立を保障します。攻撃を受けた場合、アメリカに支援を求めることができます。"
+ },
+ "te_ecw_tt_turkish_grant": {
+  "en": "The United States pays us a grant worth 2% of our yearly GDP.",
+  "ja": "アメリカ合衆国が我々に、年間GDPの2%に相当する援助金を支払います。"
+ },
+ "te_ecw_tt_until_1956": {
+  "en": "It is January 1956. The side that is ahead by then gains prestige, and the other loses some",
+  "ja": "1956年1月である。その時点で優勢な側は威信を得て、他方はいくらかを失う"
+ },
+ "te_ecw_tt_war_a_year_old": {
+  "en": "The war has gone on for a year",
+  "ja": "戦争が1年続いている"
+ },
+ "te_ecw_tt_withdraw": {
+  "en": "We leave the recovery program before it starts.",
+  "ja": "復興計画が始まる前に離脱します。"
+ },
+ "te_ecw_tt_year_of_calm": {
+  "en": "Tension has been at 10 or less for a year",
+  "ja": "緊張度が1年間10以下である"
+ },
+ "te_ecw_turkish_army": {
+  "en": "An American Mission",
+  "ja": "アメリカの軍事使節団"
+ },
+ "te_ecw_turkish_army_desc": {
+  "en": "American officers are training our army to use American equipment.",
+  "ja": "アメリカの将校が、アメリカ製装備を扱えるよう我が軍を訓練しています。"
+ },
+ "te_ecw_turned_inward": {
+  "en": "Our Side of the Line",
+  "ja": "線のこちら側"
+ },
+ "te_ecw_turned_inward_desc": {
+  "en": "Our diplomats are busy with our own allies.",
+  "ja": "我が外交官は自陣営の同盟国への対応に忙しい。"
+ },
+ "te_ecw_turned_it_down": {
+  "en": "No Thanks to Washington",
+  "ja": "ワシントンの申し出を辞退"
+ },
+ "te_ecw_turned_it_down_desc": {
+  "en": "We have turned down American aid.",
+  "ja": "我々はアメリカの援助を断りました。"
+ }
+}

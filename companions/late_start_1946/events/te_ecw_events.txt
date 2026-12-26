@@ -1,0 +1,2029 @@
+﻿namespace = te_ecw
+
+# The early Cold War, 1946 to 1951 (docs/cold_war_method.md): the Truman Doctrine and the war in Greece, the Marshall Plan,
+# the Berlin blockade, and the rivalry they belong to. common/on_actions/zz_te_ecw_on_actions.txt sends them. The first
+# option is what happened, or close to it, and the AI usually takes it unless the world has gone another way.
+
+# The United States, February 1946: the Long Telegram
+te_ecw.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.1.t
+	desc = te_ecw.1.d
+	flavor = te_ecw.1.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.1.a
+		default_option = yes
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_modifier = { name = te_ecw_firm_line months = 36 }
+		hidden_effect = { set_variable = { name = te_ecw_us_line value = 1 } }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.1.b
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		add_modifier = { name = te_ecw_old_allies months = 36 }
+		hidden_effect = { set_variable = { name = te_ecw_us_line value = 2 } }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.1.c
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		add_modifier = { name = te_ecw_soldiers_home months = 36 }
+		hidden_effect = { set_variable = { name = te_ecw_us_line value = 3 } }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The Soviet Union, March 1946: the speech at Fulton
+te_ecw.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.2.t
+	desc = te_ecw.2.d
+	flavor = te_ecw.2.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): only the two powers' existence, which seldom changes in eighteen days
+		c:RUS ?= this
+		exists = c:USA
+	}
+
+	option = {
+		name = te_ecw.2.a
+		default_option = yes
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		add_modifier = { name = te_ecw_camp_besieged months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.2.b
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		add_modifier = { name = te_ecw_party_unsure months = 24 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:USA ?= { var:te_ecw_us_line ?= 2 } }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.2.c
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 5 }
+		}
+		add_modifier = { name = te_ecw_turned_inward months = 24 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Greece, October 1946
+te_ecw.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.3.t
+	desc = te_ecw.3.d
+	flavor = te_ecw.3.f
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ecw_greece_stands = yes
+		c:GRE ?= this
+		te_ecw_greek_war_runs = no
+	}
+
+	option = {
+		name = te_ecw.3.a
+		trigger = {
+			c:GBR ?= {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_greek_war_begins
+			te_ecw_begin_greek_war = { FRONT = 50 }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_british_help
+			set_global_variable = te_ecw_greece_british
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.3.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_greek_war_begins
+			te_ecw_begin_greek_war = { FRONT = 50 }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_greece_alone
+			set_global_variable = te_ecw_greece_alone
+		}
+		add_modifier = { name = te_ecw_army_first months = 24 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.3.c
+		random_list = {
+			50 = {
+				te_ecw_settle_greece = yes
+			}
+			50 = {
+				custom_tooltip = {
+					text = te_ecw_tt_amnesty_refused
+					te_ecw_begin_greek_war = { FRONT = 40 }
+				}
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Yugoslavia, Albania and Bulgaria, while they follow Moscow
+te_ecw.4 = {
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.4.t
+	desc = te_ecw.4.d
+	flavor = te_ecw.4.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = c:GRE
+		te_ecw_greek_war_runs = yes
+		te_ecw_in_moscows_camp = yes
+	}
+
+	option = {
+		name = te_ecw.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_arm_partisans
+			set_variable = te_ecw_arms_partisans
+		}
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = -20 }
+		}
+		add_modifier = { name = te_ecw_arms_over_the_border }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:USA ?= { relations:root >= 20 } }
+				add = -15
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.4.b
+		custom_tooltip = te_ecw_tt_close_border
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = 15 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Britain, February 1947
+te_ecw.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.5.t
+	desc = te_ecw.5.d
+	flavor = te_ecw.5.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GBR ?= this
+		exists = c:GRE
+		te_ecw_greek_war_runs = yes
+		has_global_variable = te_ecw_greece_british
+	}
+
+	option = {
+		name = te_ecw.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_british_leave
+			te_ecw_forget = { NAME = te_ecw_greece_british }
+		}
+		if = {
+			limit = { te_late_start_guarantees = { BY = GBR FOR = GRE } }
+			custom_tooltip = {
+				text = te_ecw_tt_british_promise_ends
+				te_late_start_end_guarantee = { BY = GBR FOR = GRE }
+			}
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = -10 }
+		}
+		add_modifier = { name = te_ecw_burden_put_down months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.5.b
+		custom_tooltip = te_ecw_tt_british_stay
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = 15 }
+		}
+		add_modifier = { name = te_ecw_burden_kept months = 24 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.5.c
+		custom_tooltip = {
+			text = te_ecw_tt_british_leave
+			te_ecw_forget = { NAME = te_ecw_greece_british }
+		}
+		if = {
+			limit = { te_late_start_guarantees = { BY = GBR FOR = GRE } }
+			custom_tooltip = {
+				text = te_ecw_tt_british_promise_ends
+				te_late_start_end_guarantee = { BY = GBR FOR = GRE }
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_hold_falls_5
+			change_global_variable = { name = te_ecw_front subtract = 5 }
+		}
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = -30 }
+		}
+		add_loyalists = { value = 0.02 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States, March 1947: the Truman Doctrine
+te_ecw.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.6.d_british
+				trigger = { has_global_variable = te_ecw_sent_5 }
+			}
+			desc = te_ecw.6.d
+		}
+	}
+	flavor = te_ecw.6.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		exists = c:GRE
+		te_ecw_greek_war_runs = yes
+	}
+
+	option = {
+		name = te_ecw.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_american_help
+			set_global_variable = { name = te_ecw_greece_american value = 1 }
+		}
+		if = {
+			limit = { te_late_start_can_guarantee = { BY = USA FOR = GRE } }
+			custom_tooltip = {
+				text = te_ecw_tt_greece_guaranteed
+				te_late_start_give_guarantee = { BY = USA FOR = GRE NAME = te_late_start_treaty_truman_doctrine }
+			}
+			# A promise, not a place in America's bloc (docs/ties_method.md)
+			c:GRE ?= {
+				te_ecw_drop_modifier = { NAME = te_late_start_no_strings }
+				add_modifier = { name = te_late_start_no_strings months = 60 }
+			}
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = 20 }
+		}
+		add_modifier = { name = te_ecw_doctrine months = 60 }
+		if = {
+			limit = {
+				c:TUR ?= {
+					is_subject = no
+					te_ecw_in_moscows_camp = no
+					# It may have let the Soviets onto the Straits (te_ecw.29)
+					NOT = { has_modifier = te_ecw_bases_given }
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			custom_tooltip = te_ecw_tt_turkey_asked
+			c:TUR = { trigger_event = { id = te_ecw.7 days = 10 popup = yes } }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.6.b
+		custom_tooltip = {
+			text = te_ecw_tt_american_help
+			set_global_variable = { name = te_ecw_greece_american value = 1 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -5 }
+		}
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = 20 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 2 }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.6.c
+		custom_tooltip = te_ecw_tt_no_american_help
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = -20 }
+		}
+		add_modifier = { name = te_ecw_taxpayers_spared months = 24 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 10
+			}
+		}
+	}
+}
+
+# Turkey, a few days after the Truman Doctrine
+te_ecw.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.7.t
+	desc = te_ecw.7.d
+	flavor = te_ecw.7.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): Turkey may be gone or a subject within the ten days, and then there is nobody to help
+		c:TUR ?= this
+		is_subject = no
+		exists = c:USA
+	}
+
+	option = {
+		name = te_ecw.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_turkish_grant
+			add_treasury = te_ecw_turkish_grant
+			c:USA ?= {
+				add_treasury = {
+					value = ROOT.te_ecw_turkish_grant
+					multiply = -1
+				}
+			}
+		}
+		if = {
+			limit = { te_late_start_can_guarantee = { BY = USA FOR = TUR } }
+			custom_tooltip = {
+				text = te_ecw_tt_turkey_guaranteed
+				te_late_start_give_guarantee = { BY = USA FOR = TUR NAME = te_late_start_treaty_truman_doctrine }
+			}
+			# A promise, not a place in America's bloc (docs/ties_method.md)
+			c:TUR ?= {
+				te_ecw_drop_modifier = { NAME = te_late_start_no_strings }
+				add_modifier = { name = te_late_start_no_strings months = 60 }
+			}
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_turkish_army months = 48 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:USA ?= { relations:root < 0 } }
+				add = -15
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.7.b
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -5 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 48 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Greece, from the button in its entry
+te_ecw.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.8.t
+	desc = te_ecw.8.d
+	flavor = te_ecw.8.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the war may end within the week, and then there is nothing to talk about
+		c:GRE ?= this
+		te_ecw_greek_war_runs = yes
+	}
+
+	option = {
+		name = te_ecw.8.a
+		default_option = yes
+		te_ecw_settle_greece = yes
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.8.b
+		custom_tooltip = {
+			text = te_ecw_tt_hold_falls_5
+			change_global_variable = { name = te_ecw_front subtract = 5 }
+		}
+		add_modifier = { name = te_ecw_no_terms months = 12 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Greece: the government has won
+te_ecw.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.9.t
+	desc = te_ecw.9.d
+	flavor = te_ecw.9.f
+
+	event_image = { texture = "gfx/event_pictures/movement_crushed_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GRE ?= this
+	}
+
+	option = {
+		name = te_ecw.9.a
+		default_option = yes
+		add_modifier = { name = te_ecw_greek_amnesty months = 60 }
+		add_loyalists = { value = 0.05 }
+		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 24 } }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ecw.9.b
+		add_modifier = { name = te_ecw_greek_camps months = 60 }
+		add_radicals = { value = 0.05 }
+		ai_chance = { base = 15 }
+	}
+}
+
+# Greece: the government has lost the mainland. The war's entry stays open until an option is taken
+te_ecw.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.10.t
+	desc = te_ecw.10.d
+	flavor = te_ecw.10.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GRE ?= this
+		te_ecw_greek_war_runs = yes
+	}
+
+	option = {
+		name = te_ecw.10.a
+		trigger = {
+			c:RUS ?= { is_power_bloc_leader = yes }
+			is_power_bloc_leader = no
+		}
+		te_ecw_greece_turns_communist = yes
+		if = {
+			limit = {
+				is_in_power_bloc = no
+				c:RUS ?= { is_power_bloc_leader = yes }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_join_moscow
+				join_power_bloc = c:RUS
+			}
+		}
+		te_ecw_raise_tension = { BY = 15 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -40 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -30 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ecw.10.b
+		default_option = yes
+		te_ecw_greece_turns_communist = yes
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		add_modifier = { name = te_ecw_stands_apart months = 60 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ecw.10.c
+		trigger = {
+			NOT = { has_variable = te_ecw_went_to_crete }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_crete
+			set_variable = te_ecw_went_to_crete
+			set_global_variable = { name = te_ecw_front value = 20 }
+		}
+		add_modifier = { name = te_ecw_crete months = 24 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { has_global_variable = te_ecw_greece_american }
+				add = 20
+			}
+		}
+	}
+}
+
+# How the war in Greece ended: to Washington, London, Moscow and Belgrade
+te_ecw.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.11.d_won
+				trigger = { global_var:te_ecw_greek_result ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_ecw.11.d_lost
+				trigger = { global_var:te_ecw_greek_result ?= 2 }
+			}
+			desc = te_ecw.11.d
+		}
+	}
+	flavor = te_ecw.11.f
+
+	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [4 calls] all of them follow the result being set, so only Greece can be gone
+		exists = c:GRE
+		has_global_variable = te_ecw_greek_result
+	}
+
+	option = {
+		name = te_ecw.11.a
+		default_option = yes
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = 15 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ecw.11.b
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = -15 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States, June 1947: the Marshall Plan
+te_ecw.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.12.t
+	desc = te_ecw.12.d
+	flavor = te_ecw.12.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+	}
+
+	option = {
+		name = te_ecw.12.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_plan_all
+			set_global_variable = { name = te_ecw_plan value = 1 }
+			set_global_variable = { name = te_ecw_plan_month value = 0 }
+			set_global_variable = { name = te_ecw_aid_scale value = 100 }
+			c:RUS ?= { trigger_event = { id = te_ecw.13 days = 10 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.12.b
+		custom_tooltip = {
+			text = te_ecw_tt_plan_west
+			set_global_variable = { name = te_ecw_plan value = 2 }
+			set_global_variable = { name = te_ecw_plan_month value = 0 }
+			set_global_variable = { name = te_ecw_aid_scale value = 100 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.12.c
+		custom_tooltip = {
+			text = te_ecw_tt_plan_half
+			set_global_variable = { name = te_ecw_plan value = 2 }
+			set_global_variable = { name = te_ecw_plan_month value = 0 }
+			set_global_variable = { name = te_ecw_aid_scale value = 50 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 5 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 5 }
+		}
+		add_modifier = { name = te_ecw_taxpayers_spared months = 24 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.12.e
+		custom_tooltip = te_ecw_tt_plan_none
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -15 }
+		}
+		add_modifier = { name = te_ecw_taxpayers_spared months = 48 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 10
+			}
+		}
+	}
+}
+
+# The Soviet Union, July 1947: Paris
+te_ecw.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.13.t
+	desc = te_ecw.13.d
+	flavor = te_ecw.13.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the offer stands for a month before the others answer it
+		c:RUS ?= this
+		exists = c:USA
+		has_global_variable = te_ecw_plan
+		te_ecw_powers_at_war = no
+	}
+
+	option = {
+		name = te_ecw.13.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_moscow_forbids
+			set_global_variable = te_ecw_moscow_forbids
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 3 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.13.b
+		custom_tooltip = te_ecw_tt_moscow_allows
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -5 }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.13.c
+		custom_tooltip = {
+			text = te_ecw_tt_soviets_join
+			set_variable = te_ecw_soviets_take_part
+		}
+		te_ecw_lower_tension = { BY = 15 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 25 }
+		}
+		add_modifier = { name = te_ecw_books_opened months = 48 }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { c:USA ?= { relations:root >= 50 } }
+				add = 5
+			}
+		}
+	}
+}
+
+# Every government in Europe that was invited
+te_ecw.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.14.t
+	desc = te_ecw.14.d
+	flavor = te_ecw.14.f
+
+	event_image = { texture = "gfx/event_pictures/planning_bureau.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ecw_may_receive_aid = yes
+		exists = c:USA
+	}
+
+	option = {
+		name = te_ecw.14.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_join_program
+			te_ecw_join_program = yes
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -5 }
+		}
+		if = {
+			limit = { te_ecw_moscow_can_object = yes }
+			custom_tooltip = te_ecw_tt_moscow_will_object
+			trigger_event = { id = te_ecw.15 days = 7 popup = yes }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { te_ecw_moscow_can_object = yes te_ecw_in_moscows_camp = yes }
+				add = -19
+			}
+			modifier = {
+				trigger = { te_ecw_is_communist = yes }
+				add = -10
+			}
+			modifier = {
+				trigger = { c:USA ?= { relations:root < -20 } }
+				add = -9
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.14.b
+		custom_tooltip = te_ecw_tt_stay_out_of_program
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_turned_it_down months = 36 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_ecw_moscow_can_object = yes te_ecw_in_moscows_camp = yes }
+				add = 20
+			}
+		}
+	}
+}
+
+# Those who accepted against Moscow's wish
+te_ecw.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.15.t
+	desc = te_ecw.15.d
+	flavor = te_ecw.15.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): it left the program or Moscow is gone, and then nobody is called to account
+		te_ecw_moscow_can_object = yes
+		has_variable = te_ecw_joined
+	}
+
+	option = {
+		name = te_ecw.15.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_withdraw
+			te_ecw_leave_program = yes
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.15.b
+		custom_tooltip = te_ecw_tt_go_anyway
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		add_modifier = { name = te_ecw_eastern_trade_cut months = 24 }
+		if = {
+			limit = {
+				te_ecw_in_moscows_camp = yes
+				is_subject = no
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_out_of_the_bloc
+				leave_power_bloc = yes
+			}
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { c:RUS ?= { relations:root < 0 } }
+				add = 6
+			}
+		}
+	}
+}
+
+# Each member, as the first money comes
+te_ecw.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.16.t
+	desc = te_ecw.16.d
+	flavor = te_ecw.16.f
+
+	event_image = { texture = "gfx/event_pictures/home_front_factory.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		has_variable = te_ecw_joined
+	}
+
+	option = {
+		name = te_ecw.16.a
+		default_option = yes
+		add_modifier = { name = te_ecw_aid_to_industry months = 45 }
+		custom_tooltip = {
+			text = te_ecw_tt_recovery_entry
+			te_ecw_add_entry = { JE = je_te_ecw_recovery }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ecw.16.b
+		add_modifier = { name = te_ecw_aid_to_homes months = 45 }
+		custom_tooltip = {
+			text = te_ecw_tt_recovery_entry
+			te_ecw_add_entry = { JE = je_te_ecw_recovery }
+		}
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { average_sol < 10 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.16.c
+		add_modifier = { name = te_ecw_aid_to_debts months = 45 }
+		custom_tooltip = {
+			text = te_ecw_tt_recovery_entry
+			te_ecw_add_entry = { JE = je_te_ecw_recovery }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { taking_loans = yes }
+				add = 8
+			}
+		}
+	}
+}
+
+# The United States, January 1950
+te_ecw.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.17.t
+	desc = te_ecw.17.d
+	flavor = te_ecw.17.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		has_global_variable = te_ecw_aid_runs
+	}
+
+	option = {
+		name = te_ecw.17.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_aid_in_full
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 5 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 5 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.17.b
+		custom_tooltip = {
+			text = te_ecw_tt_aid_halved
+			change_global_variable = { name = te_ecw_aid_scale multiply = 0.5 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		add_modifier = { name = te_ecw_taxpayers_spared months = 24 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ecw.17.c
+		trigger = {
+			c:RUS ?= { NOT = { has_variable = te_ecw_soviets_take_part } }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_aid_as_arms
+			every_country = {
+				limit = { has_variable = te_ecw_joined }
+				te_ecw_drop_modifier = { NAME = te_ecw_aid_to_industry }
+				te_ecw_drop_modifier = { NAME = te_ecw_aid_to_homes }
+				te_ecw_drop_modifier = { NAME = te_ecw_aid_to_debts }
+				add_modifier = { name = te_ecw_aid_as_arms months = 24 }
+			}
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 15
+			}
+		}
+	}
+}
+
+# The United States, December 1951
+te_ecw.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.18.t
+	desc = te_ecw.18.d
+	flavor = te_ecw.18.f
+
+	event_image = { texture = "gfx/event_pictures/banking_boardroom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		has_global_variable = te_ecw_aid_runs
+	}
+
+	option = {
+		name = te_ecw.18.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_aid_ends
+			te_ecw_end_aid = yes
+		}
+		add_modifier = { name = te_ecw_burden_put_down months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.18.b
+		custom_tooltip = {
+			text = te_ecw_tt_aid_goes_on
+			set_global_variable = te_ecw_aid_extended
+			change_global_variable = { name = te_ecw_aid_scale multiply = 0.5 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, June 1948: the new mark
+te_ecw.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.19.t
+	desc = te_ecw.19.d
+	flavor = te_ecw.19.f
+
+	event_image = { texture = "gfx/event_pictures/state_bank_reserves.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		te_ecw_berlin_is_split = yes
+		c:GUK ?= { te_ecw_is_western_zone = yes }
+		c:GFR ?= { te_ecw_is_western_zone = yes }
+	}
+
+	option = {
+		name = te_ecw.19.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_mark_everywhere
+			set_global_variable = te_ecw_mark_in_berlin
+			c:GUS ?= { add_modifier = { name = te_ecw_new_money months = 36 } }
+			c:GUK ?= { add_modifier = { name = te_ecw_new_money months = 36 } }
+			c:GFR ?= { add_modifier = { name = te_ecw_new_money months = 36 } }
+			c:RUS ?= { trigger_event = { id = te_ecw.20 days = 6 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.19.b
+		custom_tooltip = {
+			text = te_ecw_tt_mark_zones_only
+			c:GUS ?= { add_modifier = { name = te_ecw_new_money months = 36 } }
+			c:GUK ?= { add_modifier = { name = te_ecw_new_money months = 36 } }
+			c:GFR ?= { add_modifier = { name = te_ecw_new_money months = 36 } }
+			c:RUS ?= { trigger_event = { id = te_ecw.20 days = 6 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -5 }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.19.c
+		custom_tooltip = {
+			text = te_ecw_tt_mark_waits
+			c:GUS ?= { add_modifier = { name = te_ecw_old_money months = 24 } }
+			c:GUK ?= { add_modifier = { name = te_ecw_old_money months = 24 } }
+			c:GFR ?= { add_modifier = { name = te_ecw_old_money months = 24 } }
+		}
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The Soviet Union, June 1948
+te_ecw.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.20.d_zones
+				trigger = { NOT = { has_global_variable = te_ecw_mark_in_berlin } }
+			}
+			desc = te_ecw.20.d
+		}
+	}
+	flavor = te_ecw.20.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] both options that bring in the mark. Germany may be settled or the powers at war within the six days, and then there is no city to cut off
+		c:RUS ?= this
+		te_ecw_berlin_is_split = yes
+		te_ecw_powers_at_war = no
+	}
+
+	option = {
+		name = te_ecw.20.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_blockade
+			te_ecw_lay_blockade = yes
+			c:USA ?= { trigger_event = { id = te_ecw.21 days = 3 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 15 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -15 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { NOT = { has_global_variable = te_ecw_mark_in_berlin } }
+				add = -14
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.20.b
+		custom_tooltip = {
+			text = te_ecw_tt_eastern_mark
+			c:GSV ?= { add_modifier = { name = te_ecw_eastern_mark months = 36 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -5 }
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.20.c
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		add_modifier = { name = te_ecw_party_unsure months = 24 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States: West Berlin is cut off
+te_ecw.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.21.t
+	desc = te_ecw.21.d
+	flavor = te_ecw.21.f
+
+	event_image = { texture = "gfx/event_pictures/cold_war_proxy_competition.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly pulse ends the blockade if the powers go to war or Germany is settled
+		c:USA ?= this
+		has_global_variable = te_ecw_berlin
+	}
+
+	option = {
+		name = te_ecw.21.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_airlift
+			te_ecw_begin_lift = yes
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.21.b
+		custom_tooltip = {
+			text = te_ecw_tt_convoy
+			trigger_event = { id = te_ecw.26 days = 10 popup = yes }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ecw.21.c
+		custom_tooltip = {
+			text = te_ecw_tt_leave_berlin
+			te_ecw_leave_berlin = yes
+		}
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 8
+			}
+		}
+	}
+}
+
+# Britain: the Royal Air Force and Berlin
+te_ecw.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.22.t
+	desc = te_ecw.22.d
+	flavor = te_ecw.22.f
+
+	event_image = { texture = "gfx/event_pictures/planning_bureau.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the blockade may be over within the five days
+		c:GBR ?= this
+		has_global_variable = te_ecw_lift
+		NOT = { has_war_with = c:USA }
+	}
+
+	option = {
+		name = te_ecw.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_britain_flies
+			set_global_variable = te_ecw_lift_british
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_burden_kept months = 12 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.22.b
+		custom_tooltip = te_ecw_tt_britain_stays_home
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_burden_put_down months = 12 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States: Soviet fighters in the air corridors
+te_ecw.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.23.t
+	desc = te_ecw.23.d
+	flavor = te_ecw.23.f
+
+	event_image = { texture = "gfx/event_pictures/bomber_base_alert.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the blockade or the harassment may be over within the two days
+		c:USA ?= this
+		has_global_variable = te_ecw_lift
+		has_global_variable = te_ecw_harass
+	}
+
+	option = {
+		name = te_ecw.23.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_corridor_protest
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 5 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_ecw.23.b
+		custom_tooltip = {
+			text = te_ecw_tt_corridor_escort
+			te_ecw_forget = { NAME = te_ecw_harass }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.23.c
+		custom_tooltip = {
+			text = te_ecw_tt_corridor_slow
+			te_ecw_forget = { NAME = te_ecw_harass }
+			change_global_variable = { name = te_ecw_berlin subtract = 8 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# The Soviet Union: the blockade has not worked
+te_ecw.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.24.t
+	desc = te_ecw.24.d
+	flavor = te_ecw.24.f
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:RUS ?= this
+		has_global_variable = te_ecw_berlin
+	}
+
+	option = {
+		name = te_ecw.24.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_lift_blockade
+			te_ecw_lift_blockade = yes
+		}
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 5 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.24.b
+		custom_tooltip = te_ecw_tt_keep_blockade
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		c:GSV ?= { add_modifier = { name = te_ecw_old_money months = 6 } }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The United States: the city is almost out of coal
+te_ecw.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.25.t
+	desc = te_ecw.25.d
+	flavor = te_ecw.25.f
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		has_global_variable = te_ecw_lift
+	}
+
+	option = {
+		name = te_ecw.25.a
+		trigger = {
+			global_var:te_ecw_lift < 4
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_more_aircraft
+			change_global_variable = { name = te_ecw_lift add = 1 }
+			change_global_variable = { name = te_ecw_berlin add = 15 }
+		}
+		add_modifier = { name = te_ecw_army_first months = 12 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.25.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_ration_harder
+			change_global_variable = { name = te_ecw_berlin add = 12 }
+			c:GUS ?= { add_modifier = { name = te_ecw_lean_winter months = 12 } }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ecw.25.c
+		custom_tooltip = {
+			text = te_ecw_tt_leave_berlin
+			te_ecw_leave_berlin = yes
+		}
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States: the armed convoy. The AI never pushes on
+te_ecw.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.26.t
+	desc = te_ecw.26.d
+	flavor = te_ecw.26.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly pulse ends the blockade if the powers go to war or Germany is settled
+		c:USA ?= this
+		has_global_variable = te_ecw_berlin
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.26.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_airlift
+			te_ecw_begin_lift = yes
+		}
+		add_modifier = { name = te_ecw_convoy_turned months = 12 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.26.b
+		trigger = {
+			te_has_renounced_plays = no
+			c:RUS ?= { is_subject = no }
+			is_diplomatic_play_initiator = no
+			is_diplomatic_play_target = no
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_airlift
+			te_ecw_begin_lift = yes
+		}
+		te_ecw_raise_tension = { BY = 20 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		custom_tooltip = te_ecw_tt_convoy_pushes_on
+		create_diplomatic_play = {
+			target_country = c:RUS
+			type = dp_humiliation
+			escalation = 60
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# How the blockade ended: to Washington, London, Paris and Moscow
+te_ecw.27 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.27.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.27.d_lifted
+				trigger = { global_var:te_ecw_berlin_result ?= 1 }
+			}
+			desc = te_ecw.27.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.27.f_lifted
+				trigger = { global_var:te_ecw_berlin_result ?= 1 }
+			}
+			desc = te_ecw.27.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [4 calls] set by the effect that sends all four, and never removed
+		has_global_variable = te_ecw_berlin_result
+	}
+
+	option = {
+		name = te_ecw.27.a
+		default_option = yes
+		trigger = {
+			global_var:te_ecw_berlin_result ?= 1
+			NOT = { c:RUS ?= this }
+		}
+		add_modifier = { name = te_ecw_berlin_held months = 60 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ecw.27.b
+		trigger = {
+			global_var:te_ecw_berlin_result ?= 1
+			c:RUS ?= this
+		}
+		add_modifier = { name = te_ecw_siege_failed months = 36 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 5 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ecw.27.c
+		trigger = {
+			NOT = { global_var:te_ecw_berlin_result ?= 1 }
+			NOT = { c:RUS ?= this }
+		}
+		add_modifier = { name = te_ecw_berlin_left months = 60 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ecw.27.e
+		trigger = {
+			NOT = { global_var:te_ecw_berlin_result ?= 1 }
+			c:RUS ?= this
+		}
+		add_modifier = { name = te_ecw_berlin_won months = 60 }
+		ai_chance = { base = 10 }
+	}
+}
+
+# The United States, once, when a member of the program turns Communist
+te_ecw.92 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.92.t
+	desc = te_ecw.92.d
+	flavor = te_ecw.92.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if the aid or the government has ended in the days between
+		c:USA ?= this
+		has_global_variable = te_ecw_aid_runs
+		any_country = {
+			te_ecw_turned_red = yes
+			te_ecw_may_receive_aid = yes
+		}
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				te_ecw_turned_red = yes
+				te_ecw_may_receive_aid = yes
+			}
+			save_scope_as = te_ecw_red_member
+		}
+	}
+
+	option = {
+		name = te_ecw.92.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_red_aid_stopped
+			set_global_variable = { name = te_ecw_red_aid value = 1 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		change_relations = { country = scope:te_ecw_red_member value = -30 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.92.b
+		custom_tooltip = {
+			text = te_ecw_tt_red_aid_outside
+			set_global_variable = { name = te_ecw_red_aid value = 2 }
+		}
+		if = {
+			limit = { scope:te_ecw_red_member = { te_ecw_in_moscows_camp = yes } }
+			change_relations = { country = scope:te_ecw_red_member value = -20 }
+		}
+		else = {
+			change_relations = { country = scope:te_ecw_red_member value = 10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -5 }
+		}
+		add_radicals = { value = 0.01 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_ecw.92.c
+		custom_tooltip = te_ecw_tt_aid_in_full
+		te_ecw_lower_tension = { BY = 5 }
+		change_relations = { country = scope:te_ecw_red_member value = 20 }
+		add_radicals = { value = 0.02 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 8
+			}
+		}
+	}
+}

@@ -1,0 +1,264 @@
+﻿# The pacts of 1947 to 1955 (docs/pacts_method.md). All of them are timed.
+
+te_pact46_fifty_years = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = 0.05
+}
+
+te_pact46_coal_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_military_goods_cost_mult = -0.03
+	country_prestige_mult = -0.03
+}
+
+te_pact46_ruhr_promised = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_legitimacy_base_add = -3
+}
+
+te_pact46_ruhr_coal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.04
+}
+
+te_pact46_between = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.08
+	country_legitimacy_base_add = -3
+}
+
+te_pact46_hemisphere = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.02
+	country_military_goods_cost_mult = -0.03
+}
+
+te_pact46_standard_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = -0.07
+	building_training_rate_mult = 0.15
+}
+
+te_pact46_leads_hemisphere = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = 0.03
+}
+
+te_pact46_quarrel_stands = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+	country_legitimacy_base_add = 2
+}
+
+te_pact46_malvinas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_pact46_own_road = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = -0.03
+}
+
+te_pact46_no_orders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.08
+}
+
+te_pact46_money_stays = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 2
+}
+
+te_pact46_american_credits = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.05
+}
+
+te_pact46_private_capital = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.02
+}
+
+te_pact46_companies_go_south = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_influence_mult = 0.03
+}
+
+te_pact46_three_promises = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.04
+	country_military_goods_cost_mult = 0.04
+}
+
+te_pact46_waits_for_washington = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+	country_military_goods_cost_mult = -0.03
+}
+
+te_pact46_western_union = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = -0.04
+	country_legitimacy_base_add = 3
+}
+
+te_pact46_own_course = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+}
+
+te_pact46_neutral_again = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 4
+	country_military_goods_cost_mult = 0.05
+}
+
+te_pact46_asks_for_divisions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_legitimacy_base_add = 4
+	country_prestige_mult = -0.02
+}
+
+te_pact46_vandenberg = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = 3
+}
+
+te_pact46_no_entanglement = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.08
+}
+
+te_pact46_quiet_talks = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_military_goods_cost_mult = -0.03
+	country_legitimacy_base_add = -2
+}
+
+te_pact46_anzus_ally = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	country_military_goods_cost_mult = -0.04
+	country_liberty_desire_add = 0.02
+}
+
+te_pact46_presidents_word = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = -3
+}
+
+te_pact46_londons_shield = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 3
+	country_liberty_desire_add = -0.02
+	country_prestige_mult = -0.03
+}
+
+te_pact46_hands_free = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 2
+	country_influence_mult = -0.03
+}
+
+te_pact46_observer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+	country_prestige_mult = -0.02
+}
+
+te_pact46_left_out = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = 3
+	country_prestige_mult = -0.05
+}
+
+te_pact46_one_ocean_fewer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_military_goods_cost_mult = -0.05
+	country_prestige_mult = -0.05
+}
+
+te_pact46_tanks_without_treaties = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.1
+	country_legitimacy_base_add = -2
+}
+
+te_pact46_nobodys_ally = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.1
+	country_military_goods_cost_mult = 0.05
+}
+
+te_pact46_staffs_meet = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = -0.04
+	country_prestige_mult = 0.02
+}
+
+te_pact46_macedonia_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.05
+}
+
+te_pact46_bled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = -0.05
+	country_legitimacy_base_add = 4
+}
+
+te_pact46_paper_enough = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_pact46_trieste_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = -2
+}
+
+te_pact46_one_ally_enough = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+	country_legitimacy_base_add = 2
+}
+
+te_pact46_visitors = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.1
+	country_prestige_mult = 0.05
+}
+
+te_pact46_both_doors = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_military_goods_cost_mult = 0.03
+}
+
+te_pact46_send_a_letter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.05
+}
+
+te_pact46_friends_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = -0.1
+	building_training_rate_mult = 0.2
+}
+
+te_pact46_strong_note = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+	country_legitimacy_base_add = 2
+}

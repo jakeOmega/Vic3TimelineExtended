@@ -1,0 +1,6 @@
+subject,overlord,type,country_type,sources,note
+GUS,USA,puppet,recognized,zones_agreement_1945;us_zone,
+GUK,GBR,puppet,recognized,zones_agreement_1945;british_zone,
+GFR,FRA,puppet,recognized,zones_agreement_1945;french_zone,
+GSV,RUS,puppet,recognized,zones_agreement_1945;allied_germany,
+TRE,GBR,puppet,recognized,belgrade_agreement;morgan_line,"Zone A of Venezia Giulia: a joint American and British military government, given to Britain"

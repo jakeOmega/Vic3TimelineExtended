@@ -25,6 +25,11 @@ the old translation for a small wording change or English for a larger one
 Working files (chunks, agent output, reports) live under the gitignored
 `build/i18n/<language>/`. The agent brief is `i18n/<language>/BRIEF.md`.
 
+`--companion NAME`, before the command, translates the companion mod in
+`companions/NAME/` instead. Its memory, terms and shared `BRIEF.md` live in
+`companions/NAME/i18n/`, its working files in `build/i18n/companions/NAME/`,
+and the main mod's memory and terms still feed its glossaries.
+
 Usage:
     python3 scripts/i18n/translate_loc.py prepare --set names
     python3 scripts/i18n/translate_loc.py prepare --set all --files te_events --limit 1
@@ -32,13 +37,17 @@ Usage:
     python3 scripts/i18n/translate_loc.py merge
     python3 scripts/i18n/translate_loc.py expand && python3 scripts/i18n/translate_loc.py merge x-001
     python3 scripts/i18n/translate_loc.py status
+    python3 scripts/i18n/translate_loc.py --companion late_start_1946 --language spanish outdated
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import difflib
+import functools
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -72,6 +81,24 @@ COUNTRY_FORMS = {"german": ("NOM", "GEN", "DAT", "AKK", "VON", "IN", "NACH")}
 TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh", "japanese": "ja", "korean": "ko"}
 
 
+# The companion mod being translated (a folder of `companions/`), or None for
+# the main mod. Set for the length of a command by `companion()`.
+_companion: str | None = None
+
+
+@contextlib.contextmanager
+def companion(name: str | None):
+    """Point every path here at companions/<name> (None: at the main mod)."""
+    global _companion
+    if name is not None and not os.path.isdir(os.path.join(REPO_ROOT, "companions", name, "localization", "english")):
+        raise ValueError(f"companions/{name} has no localization/english")
+    before, _companion = _companion, name
+    try:
+        yield
+    finally:
+        _companion = before
+
+
 def country_forms(language: str) -> tuple[str, ...]:
     return COUNTRY_FORMS.get(language, ())
 
@@ -97,9 +124,13 @@ class Entry:
     en: str
 
 
-def load_english(english_dir: str = ENGLISH_DIR) -> list[Entry]:
+def load_english(english_dir: str | None = None) -> list[Entry]:
     """Every English key in file order, `replace/` included, te_unused and the
-    developer test benches skipped."""
+    developer test benches skipped. The default folder is the main mod's, or
+    the companion's (`companion()`)."""
+    if english_dir is None:
+        english_dir = ENGLISH_DIR if _companion is None else os.path.join(
+            REPO_ROOT, "companions", _companion, "localization", "english")
     entries = []
     for path in sorted(glob.glob(os.path.join(english_dir, "**", "*.yml"), recursive=True)):
         rel = os.path.relpath(path, english_dir)
@@ -173,7 +204,11 @@ def is_name_like(key: str, value: str) -> bool:
 def is_glossary_entry(entry: Entry) -> bool:
     """The terms every other chunk should render consistently: names of
     concepts, journal entries, laws, institutions, buildings, technologies,
-    formable countries and the vanilla keys the mod renames (`replace/`)."""
+    formable countries and the vanilla keys the mod renames (`replace/`); for
+    a companion mod also its countries, whose German forms only the names
+    chunk offers."""
+    if _companion is not None and is_country_name(entry):
+        return True
     if not is_name_like(entry.key, entry.en):
         return False
     if entry.file.startswith("replace" + os.sep):
@@ -186,7 +221,10 @@ def is_glossary_entry(entry: Entry) -> bool:
 def is_country_name(entry: Entry) -> bool:
     """A formable tag (`AFU`) or dynamic country name (`dyn_c_...`); a
     language that declines them (German) needs its forms of each. So does a
-    warlord state's name that vanilla forgot and the mod defines."""
+    warlord state's name that vanilla forgot and the mod defines. A companion
+    mod names its countries in any file: a tag, or a dynamic country name."""
+    if _companion is not None:
+        return bool(re.fullmatch(r"[A-Z][A-Z0-9]{2}", entry.key)) or entry.key in _dynamic_name_keys(_companion)
     if re.search(r"_(adj|ADJ)$", entry.key):
         return False
     if entry.key.startswith("rus_warlord_"):
@@ -196,12 +234,27 @@ def is_country_name(entry: Entry) -> bool:
     return bool(re.fullmatch(r"[A-Z][A-Z0-9]{2}", entry.key)) or entry.key.startswith("dyn_c_")
 
 
+@functools.lru_cache(maxsize=None)
+def _dynamic_name_keys(name: str) -> frozenset[str]:
+    """The `name = …` keys of a companion's common/dynamic_country_names."""
+    keys = set()
+    for path in glob.glob(os.path.join(REPO_ROOT, "companions", name, "common", "dynamic_country_names", "*.txt")):
+        with open(path, encoding="utf-8-sig") as fh:
+            keys.update(re.findall(r"^\s*name\s*=\s*(\w+)", fh.read(), re.M))
+    return frozenset(keys)
+
+
 # --------------------------------------------------------------------------
 # Translation memory
 
 
 def language_dirs(language: str) -> tuple[str, str]:
-    """(committed dir with BRIEF.md and tm/, gitignored working dir)."""
+    """(committed dir with terms.json and tm/, gitignored working dir)."""
+    if _companion is not None:
+        return (
+            os.path.join(REPO_ROOT, "companions", _companion, "i18n", language),
+            os.path.join(REPO_ROOT, "build", "i18n", "companions", _companion, language),
+        )
     return (
         os.path.join(REPO_ROOT, "i18n", language),
         os.path.join(REPO_ROOT, "build", "i18n", language),
@@ -220,6 +273,24 @@ def load_tm(language: str) -> dict[str, dict]:
         with open(path, encoding="utf-8") as fh:
             tm.update(json.load(fh))
     return tm
+
+
+def reference_tm(language: str, tm: dict[str, dict]) -> dict[str, dict]:
+    """What a chunk's glossary may quote: `tm`, and for a companion mod the
+    main mod's memory under it."""
+    if _companion is None:
+        return tm
+    with companion(None):
+        return {**load_tm(language), **tm}
+
+
+def reference_glossary_keys(entries: list[Entry]) -> set[str]:
+    """The keys of `is_glossary_entry`, the main mod's too for a companion."""
+    keys = {e.key for e in entries if is_glossary_entry(e)}
+    if _companion is not None:
+        with companion(None):
+            keys |= {e.key for e in load_english() if is_glossary_entry(e)}
+    return keys
 
 
 def save_tm(tm: dict[str, dict], entries: list[Entry], language: str) -> None:
@@ -605,12 +676,17 @@ def referenced_keys(text: str) -> set[str]:
 def load_terms(language: str) -> dict[str, str]:
     """`i18n/<language>/terms.json`: terms coined during translation runs
     (English -> translation), fed back into later chunks' glossaries so
-    parallel agents render a recurring term the same way."""
+    parallel agents render a recurring term the same way. A companion's list
+    adds to the main mod's and overrides it."""
+    terms: dict[str, str] = {}
+    if _companion is not None:
+        with companion(None):
+            terms = load_terms(language)
     path = os.path.join(language_dirs(language)[0], "terms.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            terms.update(json.load(fh))
+    return terms
 
 
 def _mentions(term: str, text: str) -> bool:
@@ -642,11 +718,15 @@ def chunk_glossary(chunk: list[Entry], tm: dict[str, dict], vanilla: VanillaTerm
         lines.append("# REFERENCED KEYS — what these links and $references$ insert (base form):")
         lines.extend(ref_lines[:cap])
     mod_terms = []
+    folded = text.casefold()  # most names aren't in the chunk; a plain search rules them out faster than _mentions
+    settled = {en.casefold() for en in terms or {}}
     for key in sorted(glossary_keys - in_chunk):
         record = tm.get(key)
         if record and " " not in record["en"].strip():
             continue  # a lone word ("Green", a veterancy level) is too ambiguous
-        if record and record["en"] and _mentions(record["en"], text):
+        if record and record["en"].strip().casefold() in settled:
+            continue  # the list below says otherwise: a companion's own "The Program"
+        if record and record["en"] and record["en"].casefold() in folded and _mentions(record["en"], text):
             mod_terms.append(f"#   {record['en']} => {record[lang_field]}")
     for en, tr in (terms or {}).items():
         if _mentions(en, text):
@@ -655,7 +735,6 @@ def chunk_glossary(chunk: list[Entry], tm: dict[str, dict], vanilla: VanillaTerm
         lines.append("# MOD TERMS — the mod's names, already fixed; use them wherever the English means that thing:")
         lines.extend(sorted(set(mod_terms), key=len, reverse=True)[:cap])
     if vanilla:
-        folded = text.casefold()
         hits = [t for t in vanilla.terms if t.casefold() in folded and _mentions(t, text)]
         hits.sort(key=lambda t: (-len(t.split()), t))
         if hits:
@@ -840,13 +919,15 @@ def _loc_line(key: str, value: str) -> str:
 def write_chunk(path: str, chunk_id: str, chunk: list[Entry], glossary: list[str],
                 country_names: list[Entry], language: str,
                 previous: dict[str, dict] | None = None, lang_field: str = "de",
-                templates: dict[str, dict] | None = None) -> None:
+                templates: dict[str, dict] | None = None, context: dict[str, str] | None = None) -> None:
     """`previous` holds the TM records of stale keys: each such line is shown
     with the English its current translation was made from and that
     translation, so the agent updates it rather than starting over.
     `templates` marks the template examples (`prepare --templates`): example
-    key -> {"copies": siblings, "varying": the tokens `expand` swaps}."""
+    key -> {"copies": siblings, "varying": the tokens `expand` swaps}.
+    `context` says where a key is used (`loc_context`)."""
     templates = templates or {}
+    context = context or {}
     lines = [
         f"# CHUNK {chunk_id} — translate into {language}. Instructions: i18n/{language}/BRIEF.md",
         f"# {len(chunk)} lines to translate" + (f", plus the declined forms of {len(country_names)} country names" if country_names else "")
@@ -863,6 +944,8 @@ def write_chunk(path: str, chunk_id: str, chunk: list[Entry], glossary: list[str
             lines.append(f"# --- from {entry.file}")
         if entry.key in templates:
             lines.append(_template_comment(templates[entry.key]))
+        if entry.key in context:
+            lines.append(f"# CONTEXT: {context[entry.key]}")
         record = (previous or {}).get(entry.key)
         if record:
             lines.append(f"# PREVIOUS ENGLISH: {record['en']}")
@@ -879,6 +962,20 @@ def write_chunk(path: str, chunk_id: str, chunk: list[Entry], glossary: list[str
         fh.write("\n".join(lines) + "\n")
 
 
+def loc_context() -> dict[str, str]:
+    """Key -> where it is used, for a companion mod that has a
+    `tools/loc_context.py` to say so; empty otherwise."""
+    if _companion is None:
+        return {}
+    path = os.path.join(REPO_ROOT, "companions", _companion, "tools", "loc_context.py")
+    if not os.path.exists(path):
+        return {}
+    spec = importlib.util.spec_from_file_location("loc_context", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.contexts()
+
+
 # --------------------------------------------------------------------------
 # Commands
 
@@ -893,6 +990,7 @@ def cmd_prepare(args) -> int:
     order = {e.key: i for i, e in enumerate(entries)}
     pending.sort(key=lambda e: order[e.key])
     glossary_keys = {e.key for e in entries if is_glossary_entry(e)}
+    known_keys, known_tm = reference_glossary_keys(entries), reference_tm(language, tm)
 
     country_names: list[Entry] = []
     in_set = (lambda e: e.key in glossary_keys) if args.set == "names" else (lambda e: e.key not in glossary_keys)
@@ -925,6 +1023,7 @@ def cmd_prepare(args) -> int:
 
     vanilla = None if args.no_vanilla or not chunks else VanillaTerms(language)
     terms = load_terms(language)
+    context = loc_context()
     work = language_dirs(language)[1]
     chunk_dir = os.path.join(work, "chunks")
     manifest_path = os.path.join(work, "manifest.json")
@@ -936,14 +1035,14 @@ def cmd_prepare(args) -> int:
     start = 1 + sum(1 for cid in manifest if cid.startswith(prefix + "-"))
     for n, chunk in enumerate(chunks, start=start):
         chunk_id = f"{prefix}-{n:03d}"
-        glossary = chunk_glossary(chunk, tm, vanilla, glossary_keys, lang_field,
+        glossary = chunk_glossary(chunk, known_tm, vanilla, known_keys, lang_field,
                                   cap=400 if args.set == "names" else 160, terms=terms)
         names_here = [e for e in country_names if e in chunk]
         previous = {e.key: tm[e.key] for e in chunk if e.key in tm}
         templates = {e.key: {"copies": len(siblings_of[e.key]), "varying": varying_tokens(e, siblings_of[e.key])}
                      for e in chunk if e.key in siblings_of}
         write_chunk(os.path.join(chunk_dir, chunk_id + ".txt"), chunk_id, chunk, glossary, names_here, language,
-                    previous, lang_field, templates)
+                    previous, lang_field, templates, context)
         manifest[chunk_id] = {
             "keys": {e.key: e.en for e in chunk},
             "country_names": [e.key for e in names_here],
@@ -985,9 +1084,10 @@ def cmd_refresh(args) -> int:
     entries = load_english()
     by_key = {e.key: e for e in entries}
     tm = load_tm(language)
-    glossary_keys = {e.key for e in entries if is_glossary_entry(e)}
+    known_keys, known_tm = reference_glossary_keys(entries), reference_tm(language, tm)
     vanilla = None if getattr(args, "no_vanilla", False) is True else VanillaTerms(language)
     terms = load_terms(language)
+    context = loc_context()
     work = language_dirs(language)[1]
     with open(os.path.join(work, "manifest.json"), encoding="utf-8") as fh:
         manifest = json.load(fh)
@@ -998,10 +1098,10 @@ def cmd_refresh(args) -> int:
             continue
         chunk = [by_key[k] for k in info["keys"] if k in by_key]
         names_here = [by_key[k] for k in info.get("country_names", []) if k in by_key]
-        glossary = chunk_glossary(chunk, tm, vanilla, glossary_keys, lang_field, terms=terms,
+        glossary = chunk_glossary(chunk, known_tm, vanilla, known_keys, lang_field, terms=terms,
                                   cap=400 if cid.startswith("names-") else 160)
         write_chunk(os.path.join(work, "chunks", cid + ".txt"), cid, chunk, glossary, names_here, language,
-                    info.get("previous"), lang_field, info.get("templates"))
+                    info.get("previous"), lang_field, info.get("templates"), context)
         print(f"{cid}: {len(chunk)} keys, {len(glossary)} glossary lines")
     return 0
 
@@ -1186,7 +1286,7 @@ def cmd_merge(args) -> int:
 AGENT_PROMPT = """You are translating one chunk of a Victoria 3 mod's localization from English into {language_title}.
 
 Files (absolute paths):
-- Instructions, read in full first: {brief}
+- Instructions, read in full first: {brief}{more}
 - Your chunk: {chunk} (a glossary header, then {lines} lines to translate{content}{updates}{templates})
 - Write output to: {out}/ as {cid}.01.txt, {cid}.02.txt, … with at most {part} lines each.
 
@@ -1201,7 +1301,11 @@ When done, write a short report (under 200 words) to {out}/{cid}.report.md, then
 
 def cmd_prompt(args) -> int:
     """Print the standard agent prompt for each chunk id given."""
-    committed, work = language_dirs(args.language)
+    _committed, work = language_dirs(args.language)
+    more = ""
+    if _companion is not None:
+        more = "\n- What is particular to this companion mod, read next: " + os.path.join(
+            REPO_ROOT, "companions", _companion, "i18n", "BRIEF.md")
     with open(os.path.join(work, "manifest.json"), encoding="utf-8") as fh:
         manifest = json.load(fh)
     for cid in args.chunks:
@@ -1215,7 +1319,8 @@ def cmd_prompt(args) -> int:
         part = 100 if events or words_per_line > 15 else 200
         print(AGENT_PROMPT.format(
             language_title=args.language.replace("_", " ").title(),
-            brief=os.path.join(committed, "BRIEF.md"),
+            brief=os.path.join(REPO_ROOT, "i18n", args.language, "BRIEF.md"),
+            more=more,
             chunk=os.path.join(work, "chunks", cid + ".txt"),
             lines=len(info["keys"]) + len(country_forms(args.language)) * len(info.get("country_names", [])),
             content=", mostly event text" if events else "",
@@ -1379,8 +1484,28 @@ def cmd_status(args) -> int:
     return 0
 
 
+def cmd_outdated(args) -> int:
+    """List each key whose translation is missing or was made from an earlier
+    English, with what the build ships for it meanwhile. Exit code 1 if any."""
+    entries = load_english()
+    tm = load_tm(args.language)
+    state = classify(entries, tm)
+    ships = {"stale_major": "changed, ships English", "stale_minor": "changed slightly, ships the old translation",
+             "missing": "not translated, ships English"}
+    count = 0
+    for name, what in ships.items():
+        for entry in state[name]:
+            count += 1
+            print(f"{entry.file} {entry.key}: {what}")
+            if name != "missing":
+                print(f"    was: {tm[entry.key]['en']}\n    now: {entry.en}")
+    print(f"{args.language}: {count} translation(s) to make or redo.")
+    return 1 if count else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--companion", metavar="NAME", help="translate companions/NAME instead of the main mod")
     parser.add_argument("--language", default="german")
     parser.add_argument("--field", help="TM field holding the translation (default: TM_FIELDS)")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1400,6 +1525,7 @@ def main(argv: list[str] | None = None) -> int:
     ex = sub.add_parser("expand", help="write template copies (x-NNN) from their examples' merged translations")
     ex.add_argument("chunks", nargs="*")
     sub.add_parser("status")
+    sub.add_parser("outdated", help="list the keys whose English changed since their translation, or that have none")
     sub.add_parser("respell", help="keep translations whose English changed only to American spelling")
     rf = sub.add_parser("refresh", help="rebuild unstarted chunks' glossaries from the manifest")
     rf.add_argument("chunks", nargs="+")
@@ -1414,9 +1540,16 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("chunks", nargs="+")
     args = parser.parse_args(argv)
     args.field = args.field or tm_field(args.language)
-    return {"prepare": cmd_prepare, "merge": cmd_merge, "status": cmd_status, "expand": cmd_expand,
-            "prompt": cmd_prompt, "check-terms": cmd_check_terms, "refresh": cmd_refresh, "prepare-fixes": cmd_prepare_fixes,
-            "respell": cmd_respell}[args.command](args)
+    command = {"prepare": cmd_prepare, "merge": cmd_merge, "status": cmd_status, "outdated": cmd_outdated,
+               "expand": cmd_expand, "prompt": cmd_prompt, "check-terms": cmd_check_terms, "refresh": cmd_refresh,
+               "prepare-fixes": cmd_prepare_fixes, "respell": cmd_respell}[args.command]
+    try:
+        with companion(args.companion):
+            return command(args)
+    except ValueError as exc:
+        if args.companion is None:
+            raise
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

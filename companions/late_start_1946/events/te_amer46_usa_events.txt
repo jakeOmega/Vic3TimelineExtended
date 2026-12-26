@@ -1,0 +1,1050 @@
+﻿namespace = te_amer46
+
+# The United States: strikes and unions 36 to 38 and 53, civil rights 39 to 44, the Red Scare 45 to 51,
+# MacArthur 52, the polio vaccine 54.
+# How each is sent and what it is drawn from: docs/americas_home_method.md
+
+# The United States, January 1946: the steel strike
+te_amer46.36 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.36.t
+	desc = te_amer46.36.d
+	flavor = te_amer46.36.f
+
+	event_image = { texture = "gfx/event_pictures/labor_strike_picket.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_amer46_january tests the same; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_right_to_associate
+	}
+
+	option = {
+		name = te_amer46.36.a
+		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
+		add_modifier = { name = te_amer46_wage_round months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.36.b
+		add_modifier = { name = te_amer46_price_line_held months = 18 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.36.c
+		te_ecw_drop_modifier = { NAME = te_amer46_strike_wave }
+		add_modifier = { name = te_amer46_strike_wave months = 6 }
+		add_radicals = { value = 0.05 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, May 1946: the rail strike
+te_amer46.37 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.37.t
+	desc = te_amer46.37.d
+	flavor = te_amer46.37.f
+
+	event_image = { video = "unspecific_trains" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_right_to_associate
+	}
+
+	option = {
+		name = te_amer46.37.a
+		default_option = yes
+		add_modifier = { name = te_amer46_drafted_strikers months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.37.b
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
+		add_modifier = { name = te_amer46_wage_round months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.37.c
+		te_ecw_drop_modifier = { NAME = te_amer46_strike_wave }
+		add_modifier = { name = te_amer46_strike_wave months = 6 }
+		add_radicals = { value = 0.04 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, June 1947: the Taft–Hartley bill
+te_amer46.38 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.38.t
+	desc = te_amer46.38.d
+	flavor = te_amer46.38.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_right_to_associate
+	}
+
+	option = {
+		name = te_amer46.38.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_th_veto
+			random_list = {
+				80 = {
+					add_modifier = { name = te_amer46_taft_hartley months = 120 }
+				}
+				20 = {
+					te_ecw_drop_modifier = { NAME = te_amer46_veto_held }
+					add_modifier = { name = te_amer46_veto_held months = 60 }
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.38.b
+		add_modifier = { name = te_amer46_taft_hartley months = 120 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.38.c
+		add_modifier = { name = te_amer46_smaller_labor_bill months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, April 1947: Jackie Robinson
+te_amer46.39 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.39.t
+	desc = te_amer46.39.d
+	flavor = te_amer46.39.f
+
+	event_image = { texture = "gfx/event_pictures/stadium_crowd.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_racial_segregation
+	}
+
+	option = {
+		name = te_amer46.39.a
+		default_option = yes
+		add_modifier = { name = te_amer46_first_base months = 24 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.02 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_amer46.39.b
+		add_loyalists = { value = 0.02 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.39.c
+		add_modifier = { name = te_amer46_first_base months = 48 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The United States, October 1947: the civil rights report
+te_amer46.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.40.t
+	desc = te_amer46.40.d
+	flavor = te_amer46.40.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_establishment.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_racial_segregation
+	}
+
+	option = {
+		name = te_amer46.40.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_rights_two
+			set_global_variable = { name = te_amer46_rights value = 2 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_rights_program }
+		add_modifier = { name = te_amer46_rights_program months = 48 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.40.b
+		set_global_variable = { name = te_amer46_rights value = 1 }
+		te_ecw_drop_modifier = { NAME = te_amer46_rights_program }
+		add_modifier = { name = te_amer46_rights_program months = 24 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.40.c
+		set_global_variable = { name = te_amer46_rights value = 0 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The United States, July 1948: the army
+te_amer46.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.41.t
+	desc = te_amer46.41.d
+	flavor = te_amer46.41.f
+
+	event_image = { video = "unspecific_military_parade" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_racial_segregation
+	}
+
+	option = {
+		name = te_amer46.41.a
+		default_option = yes
+		add_modifier = { name = te_amer46_one_army months = 120 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.04 }
+		if = {
+			limit = { NOT = { global_var:te_amer46_rights ?= 2 } }
+			set_global_variable = { name = te_amer46_rights value = 2 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.41.b
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.41.c
+		add_modifier = { name = te_amer46_one_regiment months = 60 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# The United States, July 1948: the Dixiecrats
+te_amer46.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.42.t
+	desc = te_amer46.42.d
+	flavor = te_amer46.42.f
+
+	event_image = { texture = "gfx/event_pictures/election_campaign_rally.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same some days before; cancels once the election is held
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_racial_segregation
+		game_date < 1948.11.1
+		global_var:te_amer46_rights ?= 2
+	}
+
+	option = {
+		name = te_amer46.42.a
+		default_option = yes
+		te_amer46_leaves = { IG = ig_landowners }
+		add_modifier = { name = te_amer46_dixiecrats months = 48 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.42.b
+		set_global_variable = { name = te_amer46_rights value = 1 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.42.c
+		set_global_variable = { name = te_amer46_rights value = 1 }
+		add_modifier = { name = te_amer46_southern_chairmen months = 60 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, May 1954: Brown v. Board of Education
+te_amer46.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.43.t
+	desc = te_amer46.43.d
+	flavor = te_amer46.43.f
+
+	event_image = { texture = "gfx/event_pictures/divorce_reform_court.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_racial_segregation
+	}
+
+	option = {
+		name = te_amer46.43.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_brown_slow
+			set_global_variable = { name = te_amer46_brown value = 1 }
+		}
+		add_modifier = { name = te_amer46_deliberate_speed months = 120 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.04 }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.43.b
+		set_global_variable = { name = te_amer46_brown value = 2 }
+		te_enact_law_checked = { LAW = law_type:law_cultural_exclusion AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_minority_rights_protection AS = te_enact_law_2 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.12 }
+		add_loyalists = { value = 0.05 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.43.c
+		set_global_variable = { name = te_amer46_brown value = 3 }
+		add_modifier = { name = te_amer46_massive_resistance months = 96 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.08 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, December 1955: the Montgomery buses
+te_amer46.44 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.44.t
+	desc = te_amer46.44.d
+	flavor = te_amer46.44.f
+
+	event_image = { video = "africa_public_protest" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_law = law_type:law_racial_segregation
+	}
+
+	option = {
+		name = te_amer46.44.a
+		default_option = yes
+		add_modifier = { name = te_amer46_walking_city months = 18 }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.44.b
+		te_ecw_drop_modifier = { NAME = te_amer46_rights_program }
+		add_modifier = { name = te_amer46_rights_program months = 36 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.44.c
+		add_modifier = { name = te_amer46_troops_on_buses months = 12 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.08 }
+		add_loyalists = { value = 0.05 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The United States, March 1947: the loyalty order
+te_amer46.45 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.45.t
+	desc = te_amer46.45.d
+	flavor = te_amer46.45.f
+
+	event_image = { texture = "gfx/event_pictures/planning_bureau.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+	}
+
+	# REVIEWED 2026-12-24 (system_ungated): the Gouzenko case, September 1945, months before the campaign opens
+
+	option = {
+		name = te_amer46.45.a
+		default_option = yes
+		te_amer46_begin_fear = yes
+		te_amer46_fear_rises = { BY = 10 }
+		add_modifier = { name = te_amer46_loyalty_boards months = 60 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.45.b
+		te_amer46_begin_fear = yes
+		add_modifier = { name = te_amer46_sensitive_posts months = 60 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.45.c
+		te_amer46_begin_fear = yes
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, November 1947: Hollywood
+te_amer46.46 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.46.t
+	desc = te_amer46.46.d
+	flavor = te_amer46.46.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_global_variable = te_amer46_fear
+	}
+
+	option = {
+		name = te_amer46.46.a
+		default_option = yes
+		te_amer46_fear_rises = { BY = 5 }
+		add_modifier = { name = te_amer46_blacklist months = 60 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_amer46.46.b
+		te_amer46_fear_falls = { BY = 5 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.46.c
+		te_amer46_fear_rises = { BY = 10 }
+		add_modifier = { name = te_amer46_blacklist months = 96 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, February 1950: Senator McCarthy
+te_amer46.47 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.47.t
+	desc = te_amer46.47.d
+	flavor = te_amer46.47.f
+
+	event_image = { texture = "gfx/event_pictures/social_moral_panic.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_global_variable = te_amer46_fear
+		global_var:te_amer46_fear >= 30
+	}
+
+	option = {
+		name = te_amer46.47.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_mc_hearing
+			set_global_variable = { name = te_amer46_mccarthy value = 1 }
+		}
+		te_amer46_fear_rises = { BY = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.47.b
+		set_global_variable = { name = te_amer46_mccarthy value = 2 }
+		te_amer46_fear_falls = { BY = 5 }
+		te_ecw_drop_modifier = { NAME = te_amer46_spoke_plainly }
+		add_modifier = { name = te_amer46_spoke_plainly months = 24 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.47.c
+		set_global_variable = { name = te_amer46_mccarthy value = 1 }
+		te_amer46_fear_rises = { BY = 15 }
+		add_modifier = { name = te_amer46_purged_diplomats months = 60 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# The United States, September 1950: the Internal Security Act
+te_amer46.48 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.48.t
+	desc = te_amer46.48.d
+	flavor = te_amer46.48.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_global_variable = te_amer46_fear
+		global_var:te_amer46_fear >= 40
+	}
+
+	option = {
+		name = te_amer46.48.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_mccarran_veto
+			random_list = {
+				80 = {
+					add_modifier = { name = te_amer46_internal_security months = 120 }
+				}
+				20 = {
+					te_ecw_drop_modifier = { NAME = te_amer46_veto_held }
+					add_modifier = { name = te_amer46_veto_held months = 60 }
+				}
+			}
+		}
+		te_amer46_fear_falls = { BY = 5 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.48.b
+		add_modifier = { name = te_amer46_internal_security months = 120 }
+		te_amer46_fear_rises = { BY = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.48.c
+		add_modifier = { name = te_amer46_internal_security months = 60 }
+		te_amer46_fear_rises = { BY = 5 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, June 1953: the Rosenbergs
+te_amer46.49 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.49.t
+	desc = te_amer46.49.d
+	flavor = te_amer46.49.f
+
+	event_image = { texture = "gfx/event_pictures/movement_crushed_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_global_variable = te_amer46_fear
+		has_global_variable = te_ecw_sent_64
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_amer46.49.a
+		default_option = yes
+		te_amer46_fear_rises = { BY = 5 }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_sentence_carried_out months = 24 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.49.b
+		te_amer46_fear_falls = { BY = 5 }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.49.c
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 5 }
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, April 1954: the Army–McCarthy hearings
+te_amer46.50 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.50.t
+	desc = te_amer46.50.d
+	flavor = te_amer46.50.f
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_global_variable = te_amer46_fear
+		global_var:te_amer46_fear >= 40
+		global_var:te_amer46_mccarthy ?= 1
+	}
+
+	option = {
+		name = te_amer46.50.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_mccarthy value = 3 }
+		te_amer46_fear_falls = { BY = 15 }
+		hidden_effect = {
+			trigger_event = { id = te_amer46.51 days = 220 popup = yes }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.50.b
+		te_amer46_fear_rises = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.50.c
+		te_amer46_fear_rises = { BY = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_army_humbled months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, December 1954: the censure
+te_amer46.51 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.51.t
+	desc = te_amer46.51.d
+	flavor = te_amer46.51.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [1 call] te_amer46.50 sends it 220 days ahead, once the hearings are on the air
+		c:USA ?= this
+		is_subject = no
+		has_global_variable = te_amer46_fear
+		global_var:te_amer46_mccarthy ?= 3
+	}
+
+	option = {
+		name = te_amer46.51.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_mccarthy value = 4 }
+		te_amer46_fear_falls = { BY = 15 }
+		add_modifier = { name = te_amer46_senator_condemned months = 36 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.51.b
+		set_global_variable = { name = te_amer46_mccarthy value = 4 }
+		te_amer46_fear_falls = { BY = 5 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, April 1951: General MacArthur
+te_amer46.52 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.52.t
+	desc = te_amer46.52.d
+	flavor = te_amer46.52.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		te_ecw_korea_fights = yes
+		var:te_ecw_korea_side ?= 2
+		OR = {
+			c:PCN ?= { var:te_ecw_korea_side ?= 1 }
+			c:CHI ?= { var:te_ecw_korea_side ?= 1 }
+		}
+		any_scope_character = { has_template = te_late_start_USA_douglas_macarthur }
+		NOT = { ruler ?= { has_template = te_late_start_USA_douglas_macarthur } }
+	}
+
+	option = {
+		name = te_amer46.52.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_mac_goes
+			te_amer46_goes_abroad = { WHO = te_late_start_USA_douglas_macarthur }
+			set_global_variable = { name = te_amer46_macarthur value = 1 }
+		}
+		add_modifier = { name = te_amer46_general_dismissed months = 24 }
+		te_ecw_lower_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.52.b
+		set_global_variable = { name = te_amer46_macarthur value = 2 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_two_policies months = 24 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.52.c
+		set_global_variable = { name = te_amer46_macarthur value = 3 }
+		te_ecw_raise_tension = { BY = 20 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_yalu_bombed months = 18 }
+		if = {
+			limit = { exists = c:PCN }
+			change_relations = { country = c:PCN value = -50 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, April 1952: the steel seizure
+te_amer46.53 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.53.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.53.d_no_law
+				trigger = { NOT = { has_modifier = te_amer46_taft_hartley } }
+			}
+			desc = te_amer46.53.d
+		}
+	}
+	flavor = te_amer46.53.f
+
+	event_image = { texture = "gfx/event_pictures/home_front_factory.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		te_ecw_korea_fights = yes
+		var:te_ecw_korea_side ?= 2
+		has_law = law_type:law_right_to_associate
+	}
+
+	option = {
+		name = te_amer46.53.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_steel_seized
+			random_list = {
+				75 = {
+					add_modifier = { name = te_amer46_steel_strike months = 3 }
+					add_modifier = { name = te_amer46_court_said_no months = 48 }
+				}
+				25 = {
+					add_modifier = { name = te_amer46_mills_seized months = 24 }
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.53.b
+		trigger = { has_modifier = te_amer46_taft_hartley }
+		add_modifier = { name = te_amer46_steel_injunction months = 3 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.53.c
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
+		add_modifier = { name = te_amer46_wage_round months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+}
+
+# The United States, April 1955: the polio vaccine
+te_amer46.54 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.54.t
+	desc = te_amer46.54.d
+	flavor = te_amer46.54.f
+
+	event_image = { texture = "gfx/event_pictures/pandemic_hospital_ward.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_technology_researched = pharmaceuticals
+	}
+
+	option = {
+		name = te_amer46.54.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.0006
+		}
+		add_modifier = { name = te_amer46_polio_vaccine months = 120 }
+		add_modifier = { name = te_amer46_free_vaccine months = 36 }
+		add_loyalists = { value = 0.06 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.54.b
+		add_modifier = { name = te_amer46_polio_vaccine months = 120 }
+		add_loyalists = { value = 0.03 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_amer46.54.c
+		add_modifier = { name = te_amer46_polio_vaccine months = 120 }
+		add_modifier = { name = te_amer46_tested_batches months = 24 }
+		add_radicals = { value = 0.02 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}

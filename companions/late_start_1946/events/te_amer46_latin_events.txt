@@ -1,0 +1,2419 @@
+﻿namespace = te_amer46
+
+# Latin America: Argentina 1 to 10, Colombia 11 to 15, Bolivia 16 to 21, Cuba 22 to 24, Washington and the juntas 25,
+# Guatemala 26 to 30, Costa Rica 31 and 32, Venezuela 33, Brazil 34 and 35.
+# How each is sent and what it is drawn from: docs/americas_home_method.md
+
+# Argentina, February 1946: the vote
+te_amer46.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.1.t
+	desc = te_amer46.1.d
+	flavor = te_amer46.1.f
+
+	event_image = { video = "southamerica_election" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_autocracy
+		any_scope_character = { has_template = te_late_start_ARG_juan_domingo_peron }
+		any_scope_character = { has_template = te_late_start_ARG_jose_tamborini }
+	}
+
+	option = {
+		name = te_amer46.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_arg_honest
+			random_list = {
+				70 = { trigger_event = { id = te_amer46.2 days = 14 popup = yes } }
+				30 = { trigger_event = { id = te_amer46.3 days = 14 popup = yes } }
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = te_amer46.1.b
+		custom_tooltip = {
+			text = te_amer46_tt_arg_rigged
+			random_list = {
+				95 = { trigger_event = { id = te_amer46.2 days = 14 popup = yes } }
+				5 = { trigger_event = { id = te_amer46.3 days = 14 popup = yes } }
+			}
+		}
+		add_modifier = { name = te_amer46_borrowed_presses months = 48 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.1.c
+		add_radicals = { value = 0.1 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Argentina, 1946: Perón has won
+te_amer46.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.2.t
+	desc = te_amer46.2.d
+	flavor = te_amer46.2.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] both in te_amer46.1, two weeks before; cancels if he is gone or the law has changed since
+		c:ARG ?= this
+		has_law = law_type:law_autocracy
+		any_scope_character = { has_template = te_late_start_ARG_juan_domingo_peron }
+	}
+
+	option = {
+		name = te_amer46.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_arg_peron_in
+			te_amer46_joins = { IG = ig_trade_unions }
+			te_ecw_seat_ruler = { WHO = te_late_start_ARG_juan_domingo_peron }
+			set_global_variable = { name = te_amer46_arg value = 1 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		add_loyalists = { value = 0.05 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = te_amer46.2.b
+		custom_tooltip = {
+			text = te_amer46_tt_arg_peron_shared
+			te_amer46_joins = { IG = ig_trade_unions }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_ecw_seat_ruler = { WHO = te_late_start_ARG_juan_domingo_peron }
+			set_global_variable = { name = te_amer46_arg value = 1 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
+		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.2.c
+		add_radicals = { value = 0.2 }
+		te_amer46_leaves = { IG = ig_trade_unions }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
+		add_modifier = { name = te_amer46_annulled_vote months = 60 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Argentina, 1946: Tamborini has won
+te_amer46.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.3.t
+	desc = te_amer46.3.d
+	flavor = te_amer46.3.f
+
+	event_image = { video = "southamerica_election" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] both in te_amer46.1, two weeks before; cancels if he is gone or the law has changed since
+		c:ARG ?= this
+		has_law = law_type:law_autocracy
+		any_scope_character = { has_template = te_late_start_ARG_jose_tamborini }
+	}
+
+	option = {
+		name = te_amer46.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_arg_tamborini_in
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_ecw_seat_ruler = { WHO = te_late_start_ARG_jose_tamborini }
+			set_global_variable = { name = te_amer46_arg value = 2 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 30 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.3.b
+		custom_tooltip = {
+			text = te_amer46_tt_arg_tamborini_shared
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_ecw_seat_ruler = { WHO = te_late_start_ARG_jose_tamborini }
+			set_global_variable = { name = te_amer46_arg value = 2 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
+		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.3.c
+		add_radicals = { value = 0.15 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
+		add_modifier = { name = te_amer46_annulled_vote months = 60 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -25 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Argentina, 1948: the British railways
+te_amer46.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.4.t
+	desc = te_amer46.4.d
+	flavor = te_amer46.4.f
+
+	event_image = { video = "unspecific_trains" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		c:GBR ?= { NOT = { has_war_with = c:ARG } }
+	}
+
+	option = {
+		name = te_amer46.4.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.015
+		}
+		custom_tooltip = {
+			text = te_amer46_tt_arg_rail_paid
+			c:GBR ?= {
+				add_treasury = {
+					value = c:ARG.gdp
+					multiply = 0.015
+				}
+			}
+		}
+		add_modifier = { name = te_amer46_our_railways months = 84 }
+		add_loyalists = { value = 0.04 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_global_variable = te_amer46_arg global_var:te_amer46_arg = 2 }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_amer46.4.b
+		add_modifier = { name = te_amer46_mixed_railways months = 84 }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.4.c
+		add_treasury = {
+			value = gdp
+			multiply = -0.006
+		}
+		add_modifier = { name = te_amer46_new_roads months = 60 }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Argentina, September 1947: votes for women
+te_amer46.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.5.d_tamborini
+				trigger = { NOT = { ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron } } }
+			}
+			desc = te_amer46.5.d
+		}
+	}
+	flavor = te_amer46.5.f
+
+	event_image = { video = "europenorthamerica_sufferage" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		NOT = { has_law = law_type:law_womens_suffrage }
+	}
+
+	option = {
+		name = te_amer46.5.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_womens_suffrage AS = te_enact_law }
+		add_loyalists = { value = 0.05 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = te_amer46.5.b
+		add_radicals = { value = 0.04 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_amer46.5.c
+		te_enact_law_checked = { LAW = law_type:law_womens_suffrage AS = te_enact_law }
+		add_loyalists = { value = 0.03 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+}
+
+# Argentina, August 1951: the open meeting
+te_amer46.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.6.t
+	desc = te_amer46.6.d
+	flavor = te_amer46.6.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+		has_law = law_type:law_womens_suffrage
+	}
+
+	option = {
+		name = te_amer46.6.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_eva value = 1 }
+		add_loyalists = { value = 0.05 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_renunciation months = 24 }
+		ai_chance = { base = 25 }
+	}
+
+	option = {
+		name = te_amer46.6.b
+		custom_tooltip = {
+			text = te_amer46_tt_eva_stands
+			set_global_variable = { name = te_amer46_eva value = 2 }
+		}
+		add_loyalists = { value = 0.08 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_amer46.6.c
+		set_global_variable = { name = te_amer46_eva value = 1 }
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		add_modifier = { name = te_amer46_eva_foundation months = 60 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Argentina, July 1952: Eva Perón
+te_amer46.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.7.t
+	desc = te_amer46.7.d
+	flavor = te_amer46.7.f
+
+	event_image = { texture = "gfx/event_pictures/hate_crime_vigil.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+		has_global_variable = te_amer46_eva
+	}
+
+	option = {
+		name = te_amer46.7.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.001
+		}
+		add_loyalists = { value = 0.08 }
+		add_modifier = { name = te_amer46_saint_evita months = 36 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.7.b
+		add_radicals = { value = 0.04 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_amer46.7.c
+		add_modifier = { name = te_amer46_her_book months = 60 }
+		add_loyalists = { value = 0.04 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Argentina, late 1954: the quarrel with the Church
+te_amer46.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.8.t
+	desc = te_amer46.8.d
+	flavor = te_amer46.8.f
+
+	event_image = { texture = "gfx/event_pictures/church_state_separation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+		ig:ig_devout ?= { is_in_government = no }
+	}
+
+	option = {
+		name = te_amer46.8.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_arg_church
+			set_global_variable = { name = te_amer46_arg_quarrel value = 2 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_total_separation AS = te_enact_law }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.8.b
+		set_global_variable = { name = te_amer46_arg_quarrel value = 1 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_divorce_law months = 48 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.8.c
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_cardinal_visited months = 36 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Argentina, June 1955: the bombing of the Plaza de Mayo
+te_amer46.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.9.t
+	desc = te_amer46.9.d
+	flavor = te_amer46.9.f
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+		has_global_variable = te_amer46_arg_quarrel
+		global_var:te_amer46_arg_quarrel = 2
+	}
+
+	option = {
+		name = te_amer46.9.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_arg_quarrel value = 3 }
+		te_amer46_leaves = { IG = ig_trade_unions }
+		add_modifier = { name = te_amer46_truce_offered months = 12 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_amer46.9.b
+		custom_tooltip = {
+			text = te_amer46_tt_arg_five
+			set_global_variable = { name = te_amer46_arg_quarrel value = 4 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.12 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_amer46.9.c
+		set_global_variable = { name = te_amer46_arg_quarrel value = 3 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_purged_navy months = 48 }
+		add_radicals = { value = 0.04 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Argentina, September 1955: the rising
+te_amer46.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.10.t
+	desc = te_amer46.10.d
+	flavor = te_amer46.10.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+		has_global_variable = te_amer46_arg_quarrel
+		global_var:te_amer46_arg_quarrel >= 2
+	}
+
+	option = {
+		name = te_amer46.10.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_arg_exile
+			te_amer46_argentina_falls = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+		add_modifier = { name = te_amer46_neither_victors months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.08 }
+		ai_chance = { base = 24 }
+	}
+
+	option = {
+		name = te_amer46.10.b
+		custom_tooltip = {
+			text = te_amer46_tt_arg_fight
+			random_list = {
+				40 = {
+					add_modifier = { name = te_amer46_militias months = 60 }
+				}
+				60 = {
+					te_amer46_argentina_falls = yes
+					te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+				}
+			}
+			random_scope_state = {
+				limit = { state_region = s:STATE_LA_PAMPA }
+				add_devastation = 15
+			}
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.15 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_amer46.10.c
+		custom_tooltip = {
+			text = te_amer46_tt_arg_vote_again
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_ecw_seat_ruler = { WHO = te_late_start_ARG_jose_tamborini }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
+		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Colombia, February 1948: the March of Silence
+te_amer46.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.11.t
+	desc = te_amer46.11.d
+	flavor = te_amer46.11.f
+
+	event_image = { texture = "gfx/event_pictures/civil_rights_peaceful_march.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CLM ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan }
+		NOT = { ruler ?= { has_template = te_late_start_CLM_jorge_eliecer_gaitan } }
+	}
+
+	option = {
+		name = te_amer46.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_gaitan_open
+			set_global_variable = { name = te_amer46_gaitan value = 70 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.11.b
+		custom_tooltip = {
+			text = te_amer46_tt_gaitan_guarded
+			set_global_variable = { name = te_amer46_gaitan value = 25 }
+		}
+		te_amer46_joins = { IG = ig_intelligentsia }
+		te_ecw_drop_modifier = { NAME = te_amer46_national_union }
+		add_modifier = { name = te_amer46_national_union months = 36 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.11.c
+		custom_tooltip = {
+			text = te_amer46_tt_gaitan_open2
+			set_global_variable = { name = te_amer46_gaitan value = 80 }
+		}
+		add_radicals = { value = 0.06 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Colombia, April 1948: the Bogotazo
+te_amer46.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.12.t
+	desc = te_amer46.12.d
+	flavor = te_amer46.12.f
+
+	event_image = { video = "southamerica_public_figure_assassination" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CLM ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan }
+	}
+
+	immediate = {
+		hidden_effect = {
+			te_amer46_dies = { WHO = te_late_start_CLM_jorge_eliecer_gaitan }
+			s:STATE_CUNDINAMARCA.region_state:CLM ?= { add_devastation = 10 }
+		}
+	}
+
+	option = {
+		name = te_amer46.12.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_clm_union
+			te_amer46_joins = { IG = ig_intelligentsia }
+			set_global_variable = { name = te_amer46_clm value = 1 }
+		}
+		add_modifier = { name = te_amer46_bogota_burned months = 36 }
+		add_radicals = { value = 0.12 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.12.b
+		custom_tooltip = {
+			text = te_amer46_tt_clm_liberal
+			te_amer46_leaves = { IG = ig_devout }
+			te_amer46_leaves = { IG = ig_landowners }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_amer46_joins = { IG = ig_trade_unions }
+			set_global_variable = { name = te_amer46_clm value = 2 }
+		}
+		add_modifier = { name = te_amer46_bogota_burned months = 24 }
+		add_radicals = { value = 0.05 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.12.c
+		custom_tooltip = {
+			text = te_amer46_tt_clm_generals
+			te_amer46_joins = { IG = ig_armed_forces }
+			set_global_variable = { name = te_amer46_clm value = 1 }
+		}
+		add_modifier = { name = te_amer46_bogota_burned months = 24 }
+		te_enact_law_checked = { LAW = law_type:law_censorship AS = te_enact_law }
+		add_radicals = { value = 0.08 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Colombia, November 1949: Congress
+te_amer46.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.13.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.13.d_gaitan
+				trigger = { any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan } }
+			}
+			desc = te_amer46.13.d
+		}
+	}
+	flavor = te_amer46.13.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CLM ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		global_var:te_amer46_clm ?= 1
+		OR = {
+			ig:ig_devout ?= { is_in_government = yes }
+			ig:ig_landowners ?= { is_in_government = yes }
+		}
+	}
+
+	option = {
+		name = te_amer46.13.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_clm value = 3 }
+		te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_censorship AS = te_enact_law_2 }
+		add_modifier = { name = te_amer46_violencia months = 60 }
+		add_radicals = { value = 0.15 }
+		te_amer46_leaves = { IG = ig_intelligentsia }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.13.b
+		custom_tooltip = {
+			text = te_amer46_tt_clm_impeached
+			te_amer46_leaves = { IG = ig_devout }
+			te_amer46_leaves = { IG = ig_landowners }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			set_global_variable = { name = te_amer46_clm value = 2 }
+		}
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.04 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.13.c
+		custom_tooltip = {
+			text = te_amer46_tt_clm_front
+			te_amer46_joins = { IG = ig_devout }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			set_global_variable = { name = te_amer46_clm value = 2 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_national_front }
+		add_modifier = { name = te_amer46_national_front months = 120 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Colombia, June 1953: Rojas Pinilla
+te_amer46.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.14.t
+	desc = te_amer46.14.d
+	flavor = te_amer46.14.f
+
+	event_image = { video = "unspecific_military_parade" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CLM ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_autocracy
+		global_var:te_amer46_clm ?= 3
+		ig:ig_armed_forces ?= { is_in_government = no }
+	}
+
+	option = {
+		name = te_amer46.14.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_clm_rojas
+			te_amer46_joins = { IG = ig_armed_forces }
+			te_amer46_leaves = { IG = ig_devout }
+			te_amer46_seats_new = { WHO = te_amer46_CLM_gustavo_rojas_pinilla }
+			set_global_variable = { name = te_amer46_clm value = 4 }
+			te_ecw_drop_modifier = { NAME = te_amer46_violencia }
+			te_amer46_junta_news = yes
+		}
+		add_modifier = { name = te_amer46_plains_amnesty months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.05 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.14.b
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = te_amer46_purged_army months = 48 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_amer46.14.c
+		custom_tooltip = {
+			text = te_amer46_tt_clm_front2
+			te_amer46_joins = { IG = ig_devout }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			set_global_variable = { name = te_amer46_clm value = 2 }
+			te_ecw_drop_modifier = { NAME = te_amer46_violencia }
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_national_front }
+		add_modifier = { name = te_amer46_national_front months = 120 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Colombia, November 1949, if Gaitán lives
+te_amer46.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.15.t
+	desc = te_amer46.15.d
+	flavor = te_amer46.15.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CLM ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan }
+		NOT = { ruler ?= { has_template = te_late_start_CLM_jorge_eliecer_gaitan } }
+		NOT = { has_global_variable = te_amer46_clm }
+	}
+
+	option = {
+		name = te_amer46.15.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_gaitan_wins
+			te_amer46_joins = { IG = ig_trade_unions }
+			te_amer46_leaves = { IG = ig_devout }
+			te_amer46_leaves = { IG = ig_landowners }
+			te_ecw_seat_ruler = { WHO = te_late_start_CLM_jorge_eliecer_gaitan }
+			set_global_variable = { name = te_amer46_clm value = 2 }
+		}
+		add_loyalists = { value = 0.08 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_amer46.15.b
+		custom_tooltip = {
+			text = te_amer46_tt_gaitan_shares
+			te_amer46_joins = { IG = ig_trade_unions }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_ecw_seat_ruler = { WHO = te_late_start_CLM_jorge_eliecer_gaitan }
+			set_global_variable = { name = te_amer46_clm value = 2 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_national_union }
+		add_modifier = { name = te_amer46_national_union months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_amer46.15.c
+		set_global_variable = { name = te_amer46_clm value = 1 }
+		add_radicals = { value = 0.12 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
+		add_modifier = { name = te_amer46_annulled_vote months = 48 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Bolivia, July 1946: the lamppost
+te_amer46.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.16.t
+	desc = te_amer46.16.d
+	flavor = te_amer46.16.f
+
+	event_image = { video = "southamerica_war_civilians" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:BOL ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_autocracy
+		ruler ?= { has_template = te_late_start_BOL_gualberto_villarroel }
+	}
+
+	option = {
+		name = te_amer46.16.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_bol_lamppost
+			te_amer46_dies = { WHO = te_late_start_BOL_gualberto_villarroel }
+			te_amer46_leaves = { IG = ig_armed_forces }
+			te_amer46_leaves = { IG = ig_petty_bourgeoisie }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_amer46_joins = { IG = ig_landowners }
+			set_global_variable = { name = te_amer46_bol value = 1 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
+		add_radicals = { value = 0.05 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_judges_junta months = 12 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.16.b
+		custom_tooltip = {
+			text = te_amer46_tt_bol_plane
+			te_amer46_goes_abroad = { WHO = te_late_start_BOL_gualberto_villarroel }
+			te_amer46_leaves = { IG = ig_armed_forces }
+			te_amer46_leaves = { IG = ig_petty_bourgeoisie }
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_amer46_joins = { IG = ig_landowners }
+			set_global_variable = { name = te_amer46_bol value = 1 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
+		add_modifier = { name = te_amer46_judges_junta months = 12 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.16.c
+		te_amer46_leaves = { IG = ig_petty_bourgeoisie }
+		te_amer46_joins = { IG = ig_intelligentsia }
+		te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Bolivia, May 1951: the exile wins
+te_amer46.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.17.t
+	desc = te_amer46.17.d
+	flavor = te_amer46.17.f
+
+	event_image = { video = "southamerica_election" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:BOL ?= this
+		is_subject = no
+		is_revolutionary = no
+		NOT = { has_law = law_type:law_autocracy }
+		global_var:te_amer46_bol ?= 1
+		ig:ig_petty_bourgeoisie ?= { is_in_government = no }
+		any_scope_character = { has_template = te_late_start_BOL_victor_paz_estenssoro }
+		NOT = { ruler ?= { has_template = te_late_start_BOL_victor_paz_estenssoro } }
+	}
+
+	option = {
+		name = te_amer46.17.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_bol value = 2 }
+		te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+		te_amer46_joins = { IG = ig_armed_forces }
+		add_radicals = { value = 0.12 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.17.b
+		custom_tooltip = {
+			text = te_amer46_tt_bol_paz_votes
+			te_amer46_joins = { IG = ig_petty_bourgeoisie }
+			te_amer46_leaves = { IG = ig_landowners }
+			te_ecw_seat_ruler = { WHO = te_late_start_BOL_victor_paz_estenssoro }
+			set_global_variable = { name = te_amer46_bol value = 3 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.05 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.17.c
+		add_radicals = { value = 0.06 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
+		add_modifier = { name = te_amer46_annulled_vote months = 48 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Bolivia, April 1952: the rising
+te_amer46.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.18.t
+	desc = te_amer46.18.d
+	flavor = te_amer46.18.f
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:BOL ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_autocracy
+		global_var:te_amer46_bol ?= 2
+		any_scope_character = { has_template = te_late_start_BOL_victor_paz_estenssoro }
+	}
+
+	option = {
+		name = te_amer46.18.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_bol_revolution
+			te_amer46_bolivian_revolution = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_national_militia AS = te_enact_law_2 }
+		add_loyalists = { value = 0.1 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.18.b
+		custom_tooltip = {
+			text = te_amer46_tt_bol_bombard
+			random_list = {
+				33 = {
+					add_modifier = { name = te_amer46_hollow_army months = 60 }
+				}
+				67 = {
+					te_amer46_bolivian_revolution = yes
+					te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+				}
+			}
+			s:STATE_LA_PAZ.region_state:BOL ?= { add_devastation = 15 }
+		}
+		add_radicals = { value = 0.15 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.18.c
+		custom_tooltip = {
+			text = te_amer46_tt_bol_deal
+			te_amer46_joins = { IG = ig_petty_bourgeoisie }
+			te_ecw_seat_ruler = { WHO = te_late_start_BOL_victor_paz_estenssoro }
+			set_global_variable = { name = te_amer46_bol value = 3 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
+		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Bolivia, October 1952: the tin
+te_amer46.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.19.t
+	desc = te_amer46.19.d
+	flavor = te_amer46.19.f
+
+	event_image = { video = "asia_factory_accident" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:BOL ?= this
+		is_subject = no
+		is_revolutionary = no
+		global_var:te_amer46_bol ?= 3
+		NOT = { has_modifier = te_amer46_comibol }
+	}
+
+	option = {
+		name = te_amer46.19.a
+		default_option = yes
+		add_modifier = { name = te_amer46_comibol months = 84 }
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.05 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.19.b
+		add_modifier = { name = te_amer46_comibol months = 60 }
+		te_enact_law_checked = { LAW = law_type:law_factory_councils AS = te_enact_law }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.08 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -40 }
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.19.c
+		add_modifier = { name = te_amer46_tin_tax months = 84 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		ai_chance = { base = 6 }
+	}
+}
+
+# Bolivia, August 1953: the land
+te_amer46.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.20.t
+	desc = te_amer46.20.d
+	flavor = te_amer46.20.f
+
+	event_image = { video = "asia_farmers_market" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:BOL ?= this
+		is_subject = no
+		is_revolutionary = no
+		global_var:te_amer46_bol ?= 3
+		OR = {
+			has_law = law_type:law_latifundias
+			has_law = law_type:law_expanded_latifundias
+			has_law = law_type:law_tenant_farmers
+		}
+	}
+
+	option = {
+		name = te_amer46.20.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_homesteading AS = te_enact_law }
+		add_modifier = { name = te_amer46_divided_estates months = 60 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.1 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.20.b
+		te_enact_law_checked = { LAW = law_type:law_commercialized_agriculture AS = te_enact_law }
+		add_treasury = {
+			value = gdp
+			multiply = -0.005
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.20.c
+		add_radicals = { value = 0.12 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, 1953: Bolivia's revolution
+te_amer46.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.21.t
+	desc = te_amer46.21.d
+	flavor = te_amer46.21.f
+
+	event_image = { texture = "gfx/event_pictures/wheat_field_trials.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		c:BOL ?= { is_subject = no has_modifier = te_amer46_comibol }
+	}
+
+	option = {
+		name = te_amer46.21.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.0001
+		}
+		custom_tooltip = {
+			text = te_amer46_tt_bol_wheat
+			c:BOL ?= { add_modifier = { name = te_amer46_american_wheat months = 48 } }
+		}
+		if = {
+			limit = { exists = c:BOL }
+			change_relations = { country = c:BOL value = 40 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_kept_a_friend }
+		add_modifier = { name = te_amer46_kept_a_friend months = 36 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.21.b
+		custom_tooltip = {
+			text = te_amer46_tt_bol_no_wheat
+			c:BOL ?= {
+				add_treasury = {
+					value = c:BOL.gdp
+					multiply = -0.01
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:BOL }
+			change_relations = { country = c:BOL value = -20 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.21.c
+		custom_tooltip = {
+			text = te_amer46_tt_bol_malaya
+			c:BOL ?= { add_modifier = { name = te_amer46_lost_buyer months = 36 } }
+		}
+		if = {
+			limit = { exists = c:BOL }
+			change_relations = { country = c:BOL value = -40 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Cuba, August 1951: Chibás
+te_amer46.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.22.t
+	desc = te_amer46.22.d
+	flavor = te_amer46.22.f
+
+	event_image = { video = "unspecific_sick_in_hospital" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CUB ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		any_scope_character = { has_template = te_late_start_CUB_eduardo_chibas }
+		NOT = { ruler ?= { has_template = te_late_start_CUB_eduardo_chibas } }
+	}
+
+	option = {
+		name = te_amer46.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_chibas_surgeon
+			random_list = {
+				33 = {
+					set_global_variable = { name = te_amer46_cub value = 2 }
+				}
+				67 = {
+					te_amer46_dies = { WHO = te_late_start_CUB_eduardo_chibas }
+					set_global_variable = { name = te_amer46_cub value = 1 }
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.22.b
+		custom_tooltip = {
+			text = te_amer46_tt_chibas_dies
+			te_amer46_dies = { WHO = te_late_start_CUB_eduardo_chibas }
+			set_global_variable = { name = te_amer46_cub value = 1 }
+		}
+		add_modifier = { name = te_amer46_open_books months = 24 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.22.c
+		custom_tooltip = {
+			text = te_amer46_tt_chibas_dies2
+			te_amer46_dies = { WHO = te_late_start_CUB_eduardo_chibas }
+			set_global_variable = { name = te_amer46_cub value = 1 }
+		}
+		add_radicals = { value = 0.08 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Cuba, March 1952: Batista
+te_amer46.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.23.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.23.d_chibas
+				trigger = { any_scope_character = { has_template = te_late_start_CUB_eduardo_chibas } }
+			}
+			desc = te_amer46.23.d
+		}
+	}
+	flavor = te_amer46.23.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CUB ?= this
+		is_subject = no
+		is_revolutionary = no
+		is_at_war = no
+		has_law = law_type:law_universal_suffrage
+	}
+
+	option = {
+		name = te_amer46.23.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_cub_batista
+			te_amer46_batista_rules = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_censorship AS = te_enact_law_2 }
+		add_radicals = { value = 0.06 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.23.b
+		custom_tooltip = {
+			text = te_amer46_tt_cub_matanzas
+			random_list = {
+				40 = {
+					add_modifier = { name = te_amer46_garrisons_held months = 60 }
+					set_global_variable = { name = te_amer46_cub value = 4 }
+				}
+				60 = {
+					te_amer46_batista_rules = yes
+					te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.08 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.23.c
+		custom_tooltip = {
+			text = te_amer46_tt_cub_share
+			te_amer46_joins = { IG = ig_armed_forces }
+			set_global_variable = { name = te_amer46_cub value = 4 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.003
+		}
+		add_modifier = { name = te_amer46_price_of_peace months = 48 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Cuba, July 1953: the Moncada barracks
+te_amer46.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.24.t
+	desc = te_amer46.24.d
+	flavor = te_amer46.24.f
+
+	event_image = { video = "middleeast_police_breaking_door" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:CUB ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_autocracy
+		global_var:te_amer46_cub ?= 3
+	}
+
+	option = {
+		name = te_amer46.24.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_cub_rebels value = 1 }
+		add_radicals = { value = 0.03 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_amer46.24.b
+		set_global_variable = { name = te_amer46_cub_rebels value = 2 }
+		add_radicals = { value = 0.12 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_moncada_dead months = 60 }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.24.c
+		set_global_variable = { name = te_amer46_cub_rebels value = 3 }
+		te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The United States: officers have taken power in a republic to the south
+te_amer46.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.25.t
+	desc = te_amer46.25.d
+	flavor = te_amer46.25.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_reform.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the junta is saved by its sender, te_amer46_junta_news
+		c:USA ?= this
+		is_subject = no
+		exists = scope:te_amer46_junta
+	}
+
+	option = {
+		name = te_amer46.25.a
+		default_option = yes
+		if = {
+			limit = { exists = scope:te_amer46_junta }
+			change_relations = { country = scope:te_amer46_junta value = 20 }
+		}
+		add_modifier = { name = te_amer46_dealt_with_juntas months = 24 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.25.b
+		if = {
+			limit = { exists = scope:te_amer46_junta }
+			change_relations = { country = scope:te_amer46_junta value = -15 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_held_out_for_votes }
+		add_modifier = { name = te_amer46_held_out_for_votes months = 24 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.25.c
+		if = {
+			limit = { exists = scope:te_amer46_junta }
+			change_relations = { country = scope:te_amer46_junta value = -40 }
+			scope:te_amer46_junta = { add_modifier = { name = te_amer46_unrecognized months = 24 } }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Guatemala, July 1949: Colonel Arana
+te_amer46.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.26.t
+	desc = te_amer46.26.d
+	flavor = te_amer46.26.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GUA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		any_scope_character = { has_template = te_late_start_GUA_francisco_javier_arana }
+		any_scope_character = { has_template = te_late_start_GUA_jacobo_arbenz }
+		NOT = { ruler ?= { has_template = te_late_start_GUA_francisco_javier_arana } }
+	}
+
+	option = {
+		name = te_amer46.26.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_arana_dies
+			te_amer46_dies = { WHO = te_late_start_GUA_francisco_javier_arana }
+			set_global_variable = { name = te_amer46_gua value = 1 }
+			te_amer46_leads = { WHO = te_late_start_GUA_jacobo_arbenz }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = te_amer46_garrison_rose months = 18 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.26.b
+		custom_tooltip = {
+			text = te_amer46_tt_arana_abroad
+			te_amer46_goes_abroad = { WHO = te_late_start_GUA_francisco_javier_arana }
+			set_global_variable = { name = te_amer46_gua value = 1 }
+			te_amer46_leads = { WHO = te_late_start_GUA_jacobo_arbenz }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_treasury = {
+			value = gdp
+			multiply = -0.002
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.26.c
+		custom_tooltip = {
+			text = te_amer46_tt_arana_wins
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_joins = { IG = ig_armed_forces }
+			te_amer46_joins = { IG = ig_landowners }
+			set_global_variable = { name = te_amer46_gua value = 2 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# Guatemala, June 1952: Decree 900
+te_amer46.27 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.27.t
+	desc = te_amer46.27.d
+	flavor = te_amer46.27.f
+
+	event_image = { video = "africa_prosperous_farm" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GUA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		NOT = { global_var:te_amer46_gua ?= 2 }
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		NOT = { has_law = law_type:law_homesteading }
+	}
+
+	option = {
+		name = te_amer46.27.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_gua value = 3 }
+		te_enact_law_checked = { LAW = law_type:law_homesteading AS = te_enact_law }
+		add_modifier = { name = te_amer46_decree_900 months = 60 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.08 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -25 }
+		}
+		hidden_effect = {
+			c:USA ?= { trigger_event = { id = te_amer46.28 days = 60 popup = yes } }
+		}
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.27.b
+		set_global_variable = { name = te_amer46_gua value = 4 }
+		te_enact_law_checked = { LAW = law_type:law_homesteading AS = te_enact_law }
+		add_modifier = { name = te_amer46_decree_900 months = 60 }
+		add_treasury = {
+			value = gdp
+			multiply = -0.02
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.05 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -5 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.27.c
+		set_global_variable = { name = te_amer46_gua value = 5 }
+		add_modifier = { name = te_amer46_state_farms months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The United States, 1952: United Fruit's claim
+te_amer46.28 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.28.t
+	desc = te_amer46.28.d
+	flavor = te_amer46.28.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		c:GUA ?= { is_subject = no }
+	}
+
+	option = {
+		name = te_amer46.28.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_gua_plan
+			set_global_variable = { name = te_amer46_gua_plan value = 1 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_raise_tension = { BY = 5 }
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_amer46.28.b
+		if = {
+			limit = { exists = c:GUA }
+			change_relations = { country = c:GUA value = -10 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_held_out_for_votes }
+		add_modifier = { name = te_amer46_held_out_for_votes months = 24 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.28.c
+		if = {
+			limit = { exists = c:GUA }
+			change_relations = { country = c:GUA value = 35 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_kept_a_friend }
+		add_modifier = { name = te_amer46_kept_a_friend months = 36 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The United States, spring 1954: the operation
+te_amer46.29 = {
+	type = country_event
+	placement = ROOT
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.29.t_unknown
+				trigger = { NOT = { c:CZH ?= { te_ecw_in_moscows_camp = yes } } }
+			}
+			desc = te_amer46.29.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.29.d_unknown
+				trigger = { NOT = { c:CZH ?= { te_ecw_in_moscows_camp = yes } } }
+			}
+			desc = te_amer46.29.d
+		}
+	}
+	flavor = te_amer46.29.f
+
+	event_image = { texture = "gfx/event_pictures/foreign_security_advisors.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		global_var:te_amer46_gua_plan ?= 1
+		c:GUA ?= {
+			is_subject = no
+			NOT = { has_war_with = c:USA }
+		}
+	}
+
+	option = {
+		name = te_amer46.29.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_gua_go
+			set_global_variable = { name = te_amer46_gua_plan value = 2 }
+			hidden_effect = {
+				c:GUA ?= { trigger_event = { id = te_amer46.30 days = 40 popup = yes } }
+			}
+		}
+		if = {
+			limit = { exists = c:GUA }
+			change_relations = { country = c:GUA value = -40 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.29.b
+		set_global_variable = { name = te_amer46_gua_plan value = 3 }
+		if = {
+			limit = { exists = c:GUA }
+			change_relations = { country = c:GUA value = -20 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_held_out_for_votes }
+		add_modifier = { name = te_amer46_held_out_for_votes months = 24 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.29.c
+		set_global_variable = { name = te_amer46_gua_plan value = 3 }
+		if = {
+			limit = { exists = c:GUA }
+			change_relations = { country = c:GUA value = 10 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Guatemala, June 1954: the invasion
+te_amer46.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.30.t
+	desc = te_amer46.30.d
+	flavor = te_amer46.30.f
+
+	event_image = { video = "unspecific_airplane" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [1 call] the United States sends it 40 days ahead; cancels if Guatemala has become a subject since
+		c:GUA ?= this
+		is_subject = no
+		is_revolutionary = no
+		global_var:te_amer46_gua_plan ?= 2
+	}
+
+	option = {
+		name = te_amer46.30.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_gua_falls
+			te_amer46_guatemala_falls = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_commercialized_agriculture AS = te_enact_law_2 }
+		add_radicals = { value = 0.1 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.30.b
+		custom_tooltip = {
+			text = te_amer46_tt_gua_arms
+			random_list = {
+				40 = {
+					add_modifier = { name = te_amer46_militias months = 60 }
+					set_global_variable = { name = te_amer46_gua_plan value = 4 }
+				}
+				60 = {
+					te_amer46_guatemala_falls = yes
+					te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.30.c
+		set_global_variable = { name = te_amer46_gua_plan value = 4 }
+		te_enact_law_checked = { LAW = law_type:law_commercialized_agriculture AS = te_enact_law }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 30 }
+		}
+		add_modifier = { name = te_amer46_climbed_down months = 48 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Costa Rica, March 1948: the annulled election
+te_amer46.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.31.t
+	desc = te_amer46.31.d
+	flavor = te_amer46.31.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:COS ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_universal_suffrage
+		ig:ig_trade_unions ?= { is_in_government = yes }
+	}
+
+	option = {
+		name = te_amer46.31.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_cos_war
+			set_global_variable = { name = te_amer46_cos value = 1 }
+			hidden_effect = {
+				trigger_event = { id = te_amer46.32 days = 45 popup = yes }
+			}
+		}
+		add_radicals = { value = 0.12 }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
+		add_modifier = { name = te_amer46_annulled_vote months = 24 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.31.b
+		custom_tooltip = {
+			text = te_amer46_tt_cos_ulate
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_joins = { IG = ig_landowners }
+			te_amer46_joins = { IG = ig_industrialists }
+			set_global_variable = { name = te_amer46_cos value = 2 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.04 }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.31.c
+		set_global_variable = { name = te_amer46_cos value = 2 }
+		add_modifier = { name = te_amer46_open_books months = 24 }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Costa Rica, April 1948: the end of the war
+te_amer46.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.32.t
+	desc = te_amer46.32.d
+	flavor = te_amer46.32.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [1 call] te_amer46.31 sends it 45 days ahead, once it has set the war going
+		c:COS ?= this
+		is_subject = no
+		is_revolutionary = no
+		global_var:te_amer46_cos ?= 1
+	}
+
+	option = {
+		name = te_amer46.32.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_cos_figueres
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_joins = { IG = ig_petty_bourgeoisie }
+			te_amer46_seats_new = { WHO = te_amer46_COS_jose_figueres }
+			set_global_variable = { name = te_amer46_cos value = 3 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_national_militia AS = te_enact_law }
+		add_modifier = { name = te_amer46_no_army months = 240 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.32.b
+		custom_tooltip = {
+			text = te_amer46_tt_cos_figueres2
+			te_amer46_joins = { IG = ig_petty_bourgeoisie }
+			te_amer46_seats_new = { WHO = te_amer46_COS_jose_figueres }
+			set_global_variable = { name = te_amer46_cos value = 3 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
+		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.32.c
+		add_radicals = { value = 0.12 }
+		add_modifier = { name = te_amer46_hollow_army months = 48 }
+		s:STATE_COSTA_RICA.region_state:COS ?= { add_devastation = 15 }
+		if = {
+			limit = { exists = c:NIC }
+			change_relations = { country = c:NIC value = 20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Venezuela, November 1948: the officers
+te_amer46.33 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.33.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.33.d_betancourt
+				trigger = { ruler ?= { has_template = te_late_start_VNZ_romulo_betancourt } }
+			}
+			desc = te_amer46.33.d
+		}
+	}
+	flavor = te_amer46.33.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:VNZ ?= this
+		is_subject = no
+		is_revolutionary = no
+		any_scope_character = { has_template = te_late_start_VNZ_carlos_delgado_chalbaud }
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		NOT = { ruler ?= { has_template = te_late_start_VNZ_carlos_delgado_chalbaud } }
+	}
+
+	option = {
+		name = te_amer46.33.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_vnz_falls
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_leaves = { IG = ig_intelligentsia }
+			te_amer46_joins = { IG = ig_armed_forces }
+			te_ecw_seat_ruler = { WHO = te_late_start_VNZ_carlos_delgado_chalbaud }
+			set_global_variable = { name = te_amer46_vnz value = 1 }
+			te_amer46_junta_news = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_censorship AS = te_enact_law_2 }
+		add_radicals = { value = 0.08 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.33.b
+		custom_tooltip = {
+			text = te_amer46_tt_vnz_strike
+			random_list = {
+				33 = {
+					add_modifier = { name = te_amer46_garrisons_held months = 60 }
+				}
+				67 = {
+					te_amer46_leaves = { IG = ig_trade_unions }
+					te_amer46_leaves = { IG = ig_intelligentsia }
+					te_amer46_joins = { IG = ig_armed_forces }
+					te_ecw_seat_ruler = { WHO = te_late_start_VNZ_carlos_delgado_chalbaud }
+					set_global_variable = { name = te_amer46_vnz value = 1 }
+					te_amer46_junta_news = yes
+				}
+			}
+		}
+		add_modifier = { name = te_amer46_oil_strike months = 6 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.33.c
+		te_amer46_joins = { IG = ig_devout }
+		te_amer46_joins = { IG = ig_armed_forces }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
+		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+}
+
+# Brazil, 1953: Petrobras
+te_amer46.34 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.34.t
+	desc = te_amer46.34.d
+	flavor = te_amer46.34.f
+
+	event_image = { video = "middleeast_oil_derricks" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:BRZ ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_technology_researched = pumpjacks
+	}
+
+	option = {
+		name = te_amer46.34.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.006
+		}
+		add_modifier = { name = te_amer46_petrobras months = 120 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		add_loyalists = { value = 0.04 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.34.b
+		add_treasury = {
+			value = gdp
+			multiply = -0.003
+		}
+		add_modifier = { name = te_amer46_oil_partners months = 84 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.34.c
+		add_modifier = { name = te_amer46_oil_concessions months = 84 }
+		add_radicals = { value = 0.05 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 25 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Brazil, August 1954: the shooting on Tonelero Street
+te_amer46.35 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.35.t
+	desc = te_amer46.35.d
+	flavor = te_amer46.35.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:BRZ ?= this
+		is_subject = no
+		is_revolutionary = no
+		ruler ?= { has_template = te_late_start_BRZ_getulio_vargas }
+	}
+
+	option = {
+		name = te_amer46.35.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_brz_dies
+			te_amer46_dies = { WHO = te_late_start_BRZ_getulio_vargas }
+			set_global_variable = { name = te_amer46_brz value = 1 }
+		}
+		add_modifier = { name = te_amer46_testament months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.08 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.35.b
+		custom_tooltip = {
+			text = te_amer46_tt_brz_leaves
+			te_amer46_leaves = { IG = ig_trade_unions }
+			set_global_variable = { name = te_amer46_brz value = 2 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.06 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.35.c
+		set_global_variable = { name = te_amer46_brz value = 3 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_isolated_president months = 36 }
+		ai_chance = { base = 6 }
+	}
+}

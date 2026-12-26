@@ -1,0 +1,1448 @@
+﻿namespace = te_meaf46
+
+# Algeria (docs/middle_east_africa_method.md)
+
+# France, September 1947: who votes in Algeria
+te_meaf46.110 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.110.t
+	desc = te_meaf46.110.d
+	flavor = te_meaf46.110.f
+
+	event_image = { texture = "gfx/event_pictures/voter_registration_queue.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_holds = { STATE = STATE_ALGIERS }
+		te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+		is_revolutionary = no
+		NOT = { has_global_variable = te_meaf46_algeria }
+		NOT = { has_global_variable = te_meaf46_algeria_result }
+	}
+
+	option = {
+		name = te_meaf46.110.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_two_colleges
+			set_global_variable = { name = te_meaf46_two_colleges value = 1 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_meaf46_statute_of_algeria months = 60 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.110.b
+		custom_tooltip = {
+			text = te_meaf46_tt_one_list
+			set_global_variable = { name = te_meaf46_one_list value = 1 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_loyalists_in_state = { value = 0.2 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = small_radicals }
+		add_modifier = { name = te_meaf46_one_list months = 60 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.110.c
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_grievance
+			set_global_variable = { name = te_meaf46_alg_grievance value = 1 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		change_infamy = 1
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, April 1948: the first Algerian Assembly
+te_meaf46.111 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.111.t
+	desc = te_meaf46.111.d
+	flavor = te_meaf46.111.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_holds = { STATE = STATE_ALGIERS }
+		te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+		is_revolutionary = no
+		NOT = { has_global_variable = te_meaf46_algeria }
+		NOT = { has_global_variable = te_meaf46_algeria_result }
+		has_global_variable = te_meaf46_two_colleges
+	}
+
+	option = {
+		name = te_meaf46.111.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_grievance
+			set_global_variable = { name = te_meaf46_alg_grievance value = 1 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_meaf46_ready_made_result months = 60 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.111.b
+		custom_tooltip = {
+			text = te_meaf46_tt_honest_count
+			set_global_variable = { name = te_meaf46_honest_count value = 1 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_meaf46_abbas_in_opposition months = 60 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France, November 1, 1954: seventy attacks in one night
+te_meaf46.112 = {
+	type = country_event
+	placement = ROOT
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.112.t_refused
+				trigger = { has_global_variable = te_meaf46_sent_113 }
+			}
+			desc = te_meaf46.112.t
+		}
+	}
+	desc = te_meaf46.112.d
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.112.f_refused
+				trigger = { has_global_variable = te_meaf46_sent_113 }
+			}
+			desc = te_meaf46.112.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_holds = { STATE = STATE_ALGIERS }
+		te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+		is_revolutionary = no
+		NOT = { has_global_variable = te_meaf46_algeria }
+		NOT = { has_global_variable = te_meaf46_algeria_result }
+		has_global_variable = te_meaf46_alg_grievance
+	}
+
+	option = {
+		name = te_meaf46.112.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_begins_20
+			te_meaf46_begin_algeria = { STRENGTH = 20 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.05 }
+		}
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.112.b
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_begins_15
+			te_meaf46_begin_algeria = { STRENGTH = 15 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_reforms
+			set_global_variable = { name = te_meaf46_alg_reforms value = 1 }
+		}
+		add_treasury = { value = gdp multiply = -0.0005 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.112.c
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_begins_12
+			te_meaf46_begin_algeria = { STRENGTH = 12 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_5
+			te_meaf46_patience_by = { BY = -5 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.2 }
+		}
+		change_infamy = 2
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, November 1954: Algeria's deputies ask instead
+te_meaf46.113 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.113.t
+	desc = te_meaf46.113.d
+	flavor = te_meaf46.113.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_holds = { STATE = STATE_ALGIERS }
+		te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+		is_revolutionary = no
+		NOT = { has_global_variable = te_meaf46_algeria }
+		NOT = { has_global_variable = te_meaf46_algeria_result }
+		NOT = { has_global_variable = te_meaf46_alg_grievance }
+		OR = {
+			has_global_variable = te_meaf46_honest_count
+			has_global_variable = te_meaf46_one_list
+		}
+	}
+
+	option = {
+		name = te_meaf46.113.a
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_refused
+			set_global_variable = { name = te_meaf46_alg_grievance value = 1 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.2 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.113.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_autonomy
+			te_meaf46_algeria_home_rule = yes
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_republic_beside_ours }
+		add_modifier = { name = te_meaf46_republic_beside_ours months = 60 }
+		ai_chance = { base = 11 }
+	}
+
+	option = {
+		name = te_meaf46.113.c
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_friend
+			te_meaf46_algeria_leaves = { RESULT = 6 SHARE = decol_exodus_share_release }
+			c:ALD ?= { te_meaf46_seat_new = { WHO = te_meaf46_ALD_ferhat_abbas } }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		c:ALD ?= { change_relations = { country = ROOT value = 60 } }
+		ai_chance = { base = 2 }
+	}
+}
+
+# France, August 1955: Philippeville
+te_meaf46.114 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.114.t
+	desc = te_meaf46.114.d
+	flavor = te_meaf46.114.f
+
+	event_image = { texture = "gfx/event_pictures/wartime_atrocity_evidence.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.114.a
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_up_4
+			te_meaf46_fln_by = { BY = 4 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_3
+			te_meaf46_patience_by = { BY = -3 }
+		}
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		change_infamy = 2
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.114.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_2
+			te_meaf46_fln_by = { BY = -2 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_3
+			te_meaf46_patience_by = { BY = 3 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.114.c
+		if = {
+			limit = { NOT = { has_global_variable = te_meaf46_alg_reforms } }
+			custom_tooltip = {
+				text = te_meaf46_tt_alg_reforms
+				set_global_variable = { name = te_meaf46_alg_reforms value = 1 }
+			}
+		}
+		add_treasury = { value = gdp multiply = -0.001 }
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_loyalists_in_state = { value = 0.05 }
+			add_modifier = { name = te_meaf46_soustelles_plan months = 60 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, February 1956: the prime minister in Algiers
+te_meaf46.115 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.115.t
+	desc = te_meaf46.115.d
+	flavor = te_meaf46.115.f
+
+	event_image = { texture = "gfx/event_pictures/draft_resistance_protest.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.115.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_conscripts
+			set_global_variable = { name = te_meaf46_alg_conscripts value = 1 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_4
+			te_meaf46_patience_by = { BY = -4 }
+		}
+		add_modifier = { name = te_meaf46_called_up }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		add_radicals = { value = small_radicals pop_type = laborers }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.115.b
+		if = {
+			limit = { NOT = { has_global_variable = te_meaf46_alg_reforms } }
+			custom_tooltip = {
+				text = te_meaf46_tt_alg_reforms
+				set_global_variable = { name = te_meaf46_alg_reforms value = 1 }
+			}
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_5
+			te_meaf46_fln_by = { BY = -5 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_2
+			te_meaf46_patience_by = { BY = -2 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_meaf46_catroux_stays months = 36 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.115.c
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_8
+			te_meaf46_patience_by = { BY = 8 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_up_3
+			te_meaf46_fln_by = { BY = 3 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_meaf46_regulars_only months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, October 1956: an airplane over the sea
+te_meaf46.116 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.116.t
+	desc = te_meaf46.116.d
+	flavor = te_meaf46.116.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_espionage_scandal.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+		c:MOR ?= { is_subject = no }
+		c:TUN ?= { is_subject = no }
+	}
+
+	option = {
+		name = te_meaf46.116.a
+		custom_tooltip = {
+			text = te_meaf46_tt_ben_bella_jailed
+			set_global_variable = { name = te_meaf46_ben_bella_jailed value = 1 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_up_2
+			te_meaf46_fln_by = { BY = 2 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_2
+			te_meaf46_patience_by = { BY = 2 }
+		}
+		te_meaf46_relations = { TAG = MOR VALUE = -50 }
+		te_meaf46_relations = { TAG = TUN VALUE = -40 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		te_meaf46_relations = { TAG = USA VALUE = -5 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.116.b
+		default_option = yes
+		te_meaf46_relations = { TAG = MOR VALUE = 15 }
+		te_meaf46_relations = { TAG = TUN VALUE = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.116.c
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_3
+			te_meaf46_fln_by = { BY = -3 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_3
+			te_meaf46_patience_by = { BY = 3 }
+		}
+		te_meaf46_relations = { TAG = MOR VALUE = 25 }
+		te_meaf46_relations = { TAG = TUN VALUE = 20 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_back_channel months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# France, January 1957: bombs in the cafés of Algiers
+te_meaf46.117 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.117.t
+	desc = te_meaf46.117.d
+	flavor = te_meaf46.117.f
+
+	event_image = { texture = "gfx/event_pictures/police_brutality_protest.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+		global_var:te_meaf46_algeria >= 20
+	}
+
+	option = {
+		name = te_meaf46.117.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_paras
+			set_global_variable = { name = te_meaf46_alg_paras value = 1 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_15
+			te_meaf46_fln_by = { BY = -15 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_4
+			te_meaf46_patience_by = { BY = -4 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_ALGIERS }
+			add_radicals_in_state = { value = 0.2 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.117.b
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_4
+			te_meaf46_fln_by = { BY = -4 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_2
+			te_meaf46_patience_by = { BY = -2 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.117.c
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_truce_week
+			random_list = {
+				40 = {
+					custom_tooltip = {
+						text = te_meaf46_tt_fln_down_12
+						te_meaf46_fln_by = { BY = -12 }
+					}
+					custom_tooltip = {
+						text = te_meaf46_tt_patience_up_6
+						te_meaf46_patience_by = { BY = 6 }
+					}
+				}
+				60 = {
+					custom_tooltip = te_meaf46_tt_alg_no_truce
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# France, summer 1957: the frontier
+te_meaf46.118 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.118.t
+	desc = te_meaf46.118.d
+	flavor = te_meaf46.118.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+		te_meaf46_sheltered = yes
+	}
+
+	option = {
+		name = te_meaf46.118.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_line
+			set_global_variable = { name = te_meaf46_alg_line value = 1 }
+		}
+		add_treasury = { value = gdp multiply = -0.002 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.118.b
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_8
+			te_meaf46_fln_by = { BY = -8 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_5
+			te_meaf46_patience_by = { BY = -5 }
+		}
+		change_infamy = 5
+		te_meaf46_relations = { TAG = TUN VALUE = -50 }
+		te_meaf46_relations = { TAG = MOR VALUE = -30 }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.118.c
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_3
+			te_meaf46_patience_by = { BY = 3 }
+		}
+		add_modifier = { name = te_meaf46_open_frontier months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Tunisia and Morocco, once independent: the FLN's soldiers
+te_meaf46.119 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.119.t
+	desc = te_meaf46.119.d
+	flavor = te_meaf46.119.f
+
+	event_image = { texture = "gfx/event_pictures/humanitarian_camp_tents.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued by te_meaf46_algeria_month, once for each of the two; cancels if the war ended in the days between
+		OR = {
+			c:TUN ?= this
+			c:MOR ?= this
+		}
+		is_subject = no
+		is_revolutionary = no
+		te_meaf46_algeria_war = yes
+	}
+
+	option = {
+		name = te_meaf46.119.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_shelter
+			te_meaf46_shelter = yes
+		}
+		add_modifier = { name = te_meaf46_guests_with_rifles months = 60 }
+		add_loyalists = { value = medium_radicals }
+		te_meaf46_relations = { TAG = FRA VALUE = -40 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.119.b
+		add_modifier = { name = te_meaf46_beds_and_bread months = 36 }
+		te_meaf46_relations = { TAG = FRA VALUE = -10 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.119.c
+		add_radicals = { value = large_radicals }
+		te_meaf46_relations = { TAG = FRA VALUE = 35 }
+		te_meaf46_relations = { TAG = EGY VALUE = -30 }
+		add_treasury = { value = gdp multiply = 0.002 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# France, May 1958, or sooner if patience runs out: the generals of Algiers
+te_meaf46.120 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.120.t
+	desc = te_meaf46.120.d
+	flavor = te_meaf46.120.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+		NOT = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } }
+		te_meaf46_patience_low = yes
+	}
+
+	option = {
+		name = te_meaf46.120.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_de_gaulle
+			set_global_variable = { name = te_meaf46_alg_de_gaulle value = 1 }
+			te_meaf46_call_de_gaulle = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_55
+			te_meaf46_patience_by = { BY = 55 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_offensive
+			te_meaf46_alg_offensive = yes
+		}
+		add_modifier = { name = te_meaf46_call_from_colombey months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.120.b
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_20
+			te_meaf46_patience_by = { BY = 20 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_up_5
+			te_meaf46_fln_by = { BY = 5 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = large_radicals }
+		add_modifier = { name = te_meaf46_republic_defended months = 48 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.120.c
+		custom_tooltip = {
+			text = te_meaf46_tt_generals_govern
+			ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+			ig:ig_trade_unions ?= { remove_ruling_interest_group = yes }
+			ig:ig_intelligentsia ?= { remove_ruling_interest_group = yes }
+		}
+		te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law }
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_35
+			te_meaf46_patience_by = { BY = 35 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_10
+			te_meaf46_fln_by = { BY = -10 }
+		}
+		add_radicals = { value = very_large_radicals }
+		change_infamy = 5
+		add_modifier = { name = te_meaf46_public_safety months = 48 }
+		te_meaf46_relations = { TAG = USA VALUE = -30 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_meaf46.120.e
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_free
+			te_meaf46_algeria_leaves = { RESULT = 1 SHARE = te_meaf46_exodus_share }
+		}
+		add_radicals = { value = very_large_radicals }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_war_given_up months = 60 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt, winter 1954: the FLN asks for rifles
+te_meaf46.121 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.121.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.121.d_no_israel
+				trigger = { NOT = { exists = c:ISR } }
+			}
+			desc = te_meaf46.121.d
+		}
+	}
+	flavor = te_meaf46.121.f
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		te_meaf46_algeria_war = yes
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.121.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_egypt_arms
+			set_global_variable = { name = te_meaf46_egypt_arms value = 1 }
+		}
+		add_treasury = { value = gdp multiply = -0.001 }
+		add_modifier = { name = te_meaf46_voice_of_the_arabs months = 60 }
+		te_meaf46_relations = { TAG = FRA VALUE = -40 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.121.b
+		add_modifier = { name = te_meaf46_voice_of_the_arabs months = 36 }
+		te_meaf46_relations = { TAG = FRA VALUE = -15 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.121.c
+		te_meaf46_relations = { TAG = FRA VALUE = 25 }
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 2 }
+	}
+}
+
+# France, September 1959: what to promise
+te_meaf46.122 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.122.t
+	desc = te_meaf46.122.d
+	flavor = te_meaf46.122.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.122.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_self_determination
+			set_global_variable = { name = te_meaf46_alg_choice value = 1 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_8
+			te_meaf46_patience_by = { BY = 8 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_3
+			te_meaf46_fln_by = { BY = -3 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = TUN VALUE = 20 }
+		te_meaf46_relations = { TAG = MOR VALUE = 20 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.122.b
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_offensive
+			te_meaf46_alg_offensive = yes
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_8
+			te_meaf46_patience_by = { BY = -8 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.122.c
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_partition
+			te_meaf46_algeria_divided = yes
+		}
+		add_radicals = { value = medium_radicals }
+		change_infamy = 5
+		te_meaf46_relations = { TAG = TUN VALUE = -20 }
+		te_meaf46_relations = { TAG = MOR VALUE = -20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -30 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# France, April 1961: four retired generals
+te_meaf46.123 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.123.t
+	desc = te_meaf46.123.d
+	flavor = te_meaf46.123.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+		has_global_variable = te_meaf46_alg_choice
+		ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle }
+	}
+
+	option = {
+		name = te_meaf46.123.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_3
+			te_meaf46_patience_by = { BY = -3 }
+		}
+		add_loyalists = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_meaf46_transistor_victory months = 36 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.123.b
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_choice_dropped
+			te_ecw_forget = { NAME = te_meaf46_alg_choice }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_20
+			te_meaf46_patience_by = { BY = -20 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_up_8
+			te_meaf46_fln_by = { BY = 8 }
+		}
+		add_radicals = { value = large_radicals }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_generals_obeyed months = 48 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_meaf46.123.c
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_6
+			te_meaf46_patience_by = { BY = -6 }
+		}
+		add_treasury = { value = gdp multiply = -0.0005 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_algiers_blockaded months = 12 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France, March 1962, or when patience runs out: Évian
+te_meaf46.124 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.124.t
+	desc = te_meaf46.124.d
+	flavor = te_meaf46.124.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels if the war ended in the days between; sent again 400 days after talks were broken off
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.124.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_free
+			te_meaf46_algeria_leaves = { RESULT = 1 SHARE = te_meaf46_exodus_share }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_terms
+			te_meaf46_evian_terms = yes
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = TUN VALUE = 25 }
+		te_meaf46_relations = { TAG = MOR VALUE = 25 }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.124.b
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_partition
+			te_meaf46_algeria_divided = yes
+		}
+		add_radicals = { value = large_radicals }
+		change_infamy = 8
+		te_meaf46_relations = { TAG = TUN VALUE = -30 }
+		te_meaf46_relations = { TAG = MOR VALUE = -30 }
+		te_meaf46_relations = { TAG = EGY VALUE = -40 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.124.c
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_talks_off
+			te_meaf46_break_off_talks = yes
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_12
+			te_meaf46_patience_by = { BY = 12 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_up_8
+			te_meaf46_fln_by = { BY = 8 }
+		}
+		add_radicals = { value = large_radicals }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Algeria, summer 1962: two governments
+te_meaf46.125 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.125.t
+	desc = te_meaf46.125.d
+	flavor = te_meaf46.125.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_strongman.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels if Algeria isn't independent or has lost Algiers
+		c:ALD ?= this
+		is_subject = no
+		is_revolutionary = no
+		te_meaf46_holds = { STATE = STATE_ALGIERS }
+	}
+
+	option = {
+		name = te_meaf46.125.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_ben_bella
+			te_meaf46_seat_new = { WHO = te_meaf46_ALD_ahmed_ben_bella }
+		}
+		te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }
+		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_modifier = { name = te_meaf46_army_of_the_frontiers months = 60 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = EGY VALUE = 30 }
+		te_meaf46_relations = { TAG = FRA VALUE = -10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.125.b
+		custom_tooltip = {
+			text = te_meaf46_tt_ben_khedda
+			te_meaf46_seat_new = { WHO = te_meaf46_ALD_benyoucef_ben_khedda }
+		}
+		add_modifier = { name = te_meaf46_government_from_tunis months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = TUN VALUE = 25 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.125.c
+		custom_tooltip = {
+			text = te_meaf46_tt_abbas
+			te_meaf46_seat_new = { WHO = te_meaf46_ALD_ferhat_abbas }
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		add_modifier = { name = te_meaf46_assembly_first months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = FRA VALUE = 15 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, after the cease-fire: the Algerians who fought for France
+te_meaf46.126 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.126.t
+	desc = te_meaf46.126.d
+	flavor = te_meaf46.126.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels if Algeria isn't independent
+		c:FRA ?= this
+		c:ALD ?= { is_subject = no }
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.126.a
+		custom_tooltip = {
+			text = te_meaf46_tt_harkis_left
+			te_meaf46_harkis_come = { PEOPLE = 90000 }
+		}
+		add_modifier = { name = te_meaf46_harkis_left months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.126.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_harkis_brought
+			te_meaf46_harkis_come = { PEOPLE = 250000 }
+		}
+		add_treasury = { value = gdp multiply = -0.001 }
+		add_modifier = { name = te_meaf46_harkis_brought months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = ALD VALUE = -20 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France: the FLN is beaten in the field
+te_meaf46.127 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.127.t
+	desc = te_meaf46.127.d
+	flavor = te_meaf46.127.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent the month the FLN's strength reaches nothing; holds unless Algeria changed hands
+		c:FRA ?= this
+		te_meaf46_holds = { STATE = STATE_ALGIERS }
+		te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+		is_revolutionary = no
+		global_var:te_meaf46_algeria_result ?= 3
+	}
+
+	option = {
+		name = te_meaf46.127.a
+		default_option = yes
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_loyalists_in_state = { value = 0.2 }
+			add_modifier = { name = te_meaf46_one_law months = 120 }
+		}
+		add_treasury = { value = gdp multiply = -0.003 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_deputies_from_algeria months = 60 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_meaf46.127.b
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_autonomy
+			te_meaf46_algeria_home_rule = yes
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_republic_beside_ours }
+		add_modifier = { name = te_meaf46_republic_beside_ours months = 60 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_meaf46.127.c
+		every_scope_state = {
+			limit = { te_meaf46_is_algeria = yes }
+			add_radicals_in_state = { value = 0.25 }
+			add_modifier = { name = te_meaf46_as_before months = 60 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France, March 1958: a book about El-Biar
+te_meaf46.128 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.128.t
+	desc = te_meaf46.128.d
+	flavor = te_meaf46.128.f
+
+	event_image = { texture = "gfx/event_pictures/media_press_freedom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+		has_global_variable = te_meaf46_alg_paras
+	}
+
+	option = {
+		name = te_meaf46.128.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_3
+			te_meaf46_patience_by = { BY = -3 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_meaf46_seized_editions months = 24 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.128.b
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_5
+			te_meaf46_patience_by = { BY = -5 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_3
+			te_meaf46_fln_by = { BY = -3 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_inquiry_at_el_biar months = 24 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France: the countryside is the FLN's
+te_meaf46.129 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.129.t
+	desc = te_meaf46.129.d
+	flavor = te_meaf46.129.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent once, when the FLN's strength passes 95
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.129.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_talks
+			te_meaf46_ask_about_algeria = yes
+		}
+		add_modifier = { name = te_meaf46_terms_in_algeria months = 24 }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_meaf46.129.b
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_20
+			te_meaf46_fln_by = { BY = -20 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_15
+			te_meaf46_patience_by = { BY = -15 }
+		}
+		add_treasury = { value = gdp multiply = -0.003 }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 8 }
+	}
+}
+
+# France, February 1958: Sakiet Sidi Youssef
+te_meaf46.130 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.130.t
+	desc = te_meaf46.130.d
+	flavor = te_meaf46.130.f
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_meaf46_algeria_war = yes
+		is_revolutionary = no
+		c:TUN ?= {
+			is_subject = no
+			has_variable = te_meaf46_shelters
+		}
+	}
+
+	option = {
+		name = te_meaf46.130.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_7
+			te_meaf46_patience_by = { BY = -7 }
+		}
+		change_infamy = 3
+		add_modifier = { name = te_meaf46_good_offices months = 18 }
+		te_meaf46_relations = { TAG = TUN VALUE = -50 }
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		te_meaf46_relations = { TAG = GBR VALUE = -5 }
+		te_meaf46_relations = { TAG = MOR VALUE = -15 }
+		te_meaf46_relations = { TAG = EGY VALUE = -15 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.130.b
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_3
+			te_meaf46_patience_by = { BY = -3 }
+		}
+		add_treasury = { value = gdp multiply = -0.0005 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = TUN VALUE = -15 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.130.c
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_2
+			te_meaf46_patience_by = { BY = 2 }
+		}
+		change_infamy = 6
+		te_meaf46_relations = { TAG = TUN VALUE = -70 }
+		te_meaf46_relations = { TAG = USA VALUE = -30 }
+		te_meaf46_relations = { TAG = GBR VALUE = -15 }
+		te_meaf46_relations = { TAG = MOR VALUE = -20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}

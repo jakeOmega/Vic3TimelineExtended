@@ -1,0 +1,47 @@
+﻿# Asia, 1946 to 1955 (docs/asia_method.md)
+
+# Any scope: what India's hold on Kashmir gains in a month. The passes are under snow in winter
+te_asia46_kashmir_change = {
+	value = global_var:te_asia46_kashmir_india
+	subtract = global_var:te_asia46_kashmir_pakistan
+	multiply = 2
+	if = {
+		limit = { te_ecw_is_winter = yes }
+		multiply = 0.5
+	}
+}
+
+# Any scope: what the government's hold on Malaya gains in a month
+te_asia46_malaya_change = {
+	value = -2
+	add = global_var:te_asia46_malaya_effort
+	if = {
+		limit = { has_global_variable = te_asia46_malaya_villages }
+		add = 1
+	}
+	if = {
+		limit = { has_global_variable = te_asia46_malaya_hearts }
+		add = 0.5
+	}
+	if = {
+		limit = { has_global_variable = te_asia46_malaya_citizens }
+		add = 0.5
+	}
+	if = {
+		limit = { has_global_variable = te_asia46_malaya_date }
+		add = 0.5
+	}
+	if = {
+		limit = { has_global_variable = te_asia46_malaya_shame }
+		subtract = 0.5
+	}
+	if = {
+		limit = { any_country = { te_asia46_is_red_china = yes } }
+		subtract = 1
+	}
+	# The last guerrillas over the border grow old, and no contest runs on for ever
+	if = {
+		limit = { game_date >= 1960.1.1 }
+		add = 1
+	}
+}

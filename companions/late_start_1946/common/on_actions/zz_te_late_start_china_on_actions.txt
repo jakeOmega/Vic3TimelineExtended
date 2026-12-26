@@ -1,0 +1,56 @@
+﻿# China's truce of January 1946 (docs/china_method.md)
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_china_1946_open
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_china_1946_month
+	}
+}
+
+te_china_1946_open = {
+	effect = {
+		te_china_1946_start = yes
+	}
+}
+
+te_china_1946_month = {
+	effect = {
+		if = {
+			limit = { global_var:te_china_1946_phase ?= 1 }
+			te_china_1946_truce_month = yes
+		}
+		else_if = {
+			limit = { global_var:te_china_1946_phase ?= 2 }
+			te_china_1946_opening_month = yes
+		}
+		else_if = {
+			limit = { global_var:te_china_1946_phase ?= 3 }
+			te_china_1946_war_month = yes
+		}
+		# Two months in: the start set the phase, and the first question went out
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				game_date < 1946.4.1
+				NOT = { has_global_variable = te_china_1946_opened }
+			}
+			set_global_variable = te_china_1946_opened
+			if = {
+				limit = {
+					has_global_variable = te_china_1946_phase
+					has_global_variable = te_china_1946_sent_1
+					c:CHI ?= { has_journal_entry = je_te_china_1946_truce }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_china_truce"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_china_truce (the entry did not open, China is not involved in it, or the first event was not sent: read te_china_1946_start)"
+			}
+		}
+	}
+}

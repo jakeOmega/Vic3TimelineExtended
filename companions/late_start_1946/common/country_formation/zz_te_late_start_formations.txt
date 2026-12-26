@@ -1,0 +1,305 @@
+﻿# Unifications the AI would go for as the campaign opens in 1946. In the second test game British India was Bharat by
+# January 2, before it could be divided, and Scandinavia had swallowed Sweden, Norway and Finland by January 27.
+# In the twenty-second West Germany took Austria and then, from November 1953, fought France, Britain and Italy to unite
+# Germany, and Yugoslavia fought for the Balkans in 1947. The AI leaves Germany, Italy and Yugoslavia alone until 1966
+# (te_ai_may_found_unions); a player may unite them at any time. In the twenty-fourth ai_will_do alone didn't hold West Germany
+# back: a major power with Austria in it, it claimed 17 states of eight countries. So the AI is no candidate before then either.
+# Each is vanilla's entry (game 1.15.3) with the changes the comments name.
+
+REPLACE:BHT = {
+	states = {
+		STATE_ASSAM STATE_AWADH STATE_BALUCHISTAN STATE_BIHAR STATE_BOMBAY STATE_MALWA STATE_CEYLON
+		STATE_CIRCARS STATE_DELHI STATE_GUJARAT STATE_HYDERABAD STATE_KASHMIR STATE_MADRAS STATE_MYSORE
+		STATE_CENTRAL_PROVINCES STATE_WEST_BENGAL STATE_ORISSA STATE_PASHTUNISTAN STATE_PUNJAB STATE_RAJPUTANA STATE_SINDH
+		STATE_EAST_BENGAL STATE_TRAVANCORE STATE_KURNOOL STATE_BUNDELKHAND STATE_AGRA STATE_HILL_PUNJAB STATE_QUETTA
+	}
+
+	required_states_fraction = 0.75
+
+	# Vanilla: always yes
+	ai_will_do = { always = no }
+
+	# From the main mod
+	potential = {
+		NOT = { has_technology_researched = decolonization }
+	}
+
+	# Vanilla has no rule on independence
+	possible = {
+		has_technology_researched = pan-nationalism
+		is_subject = no
+	}
+}
+
+REPLACE:SCA = {
+	geographic_region = geographic_region_scandinavia
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_scandinavia
+	leadership_play = dp_leadership_scandinavia
+
+	required_states_fraction = 0.7
+
+	# Vanilla: always yes
+	ai_will_do = { always = no }
+
+	possible = {
+		is_in_geographic_region = geographic_region_scandinavia
+		OR = {
+			country_has_primary_culture = cu:swedish
+			country_has_primary_culture = cu:danish
+			country_has_primary_culture = cu:norwegian
+			country_has_primary_culture = cu:icelandic
+		}
+	}
+
+	max_num_formation_candidates = 3
+
+	can_be_formation_candidate = {
+		is_ai = no
+		country_rank >= rank_value:minor_power
+		any_country_in_scandinavia = {
+			has_technology_researched = pan-nationalism
+			percent = 1
+		}
+	}
+}
+
+REPLACE:GER = {
+	geographic_region = geographic_region_greater_germany
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_germany
+	leadership_play = dp_leadership_germany
+
+	required_states_fraction = 0.73
+
+	# Vanilla: the first line only
+	ai_will_do = {
+		has_technology_researched = nationalism
+		te_ai_may_found_unions = yes
+	}
+
+	possible = {
+		OR = {
+			has_technology_researched = pan-nationalism
+			custom_tooltip = {
+				text = je_german_unification_idea_trigger_desc
+				has_variable = je_german_unification_idea
+			}
+		}
+		custom_tooltip = {
+			text = no_confederation_of_the_rhine_tt
+			NOT = {
+				exists = c:RHN
+			}
+		}
+		custom_tooltip = {
+			text = no_dual_or_triple_monarchy_tt
+			NOR = {
+				has_government_type = gov_dual_monarchy
+				has_government_type = gov_triple_monarchy
+			}
+		}
+		NOT = {
+			c:KUK ?= this
+		}
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
+		# Vanilla's German plays don't ask whether a country may start plays, so the statute of 1949 is asked here
+		NOT = { has_modifier = te_ls_occupation_statute }
+		country_rank >= rank_value:major_power
+	}
+
+	can_be_unification_target = {
+		NOR = {
+			has_government_type = gov_dual_monarchy
+			has_government_type = gov_triple_monarchy
+		}
+	}
+
+	should_target_state_in_unification_play = {}
+}
+
+REPLACE:ITA = {
+	use_culture_states = yes
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_italy
+	leadership_play = dp_leadership_italy
+
+	required_states_fraction = 0.7
+
+	# Vanilla: the first line only
+	ai_will_do = {
+		has_technology_researched = nationalism
+		te_ai_may_found_unions = yes
+	}
+
+	potential = {
+		NOR = {
+			c:AUS ?= this
+			c:KUK ?= this
+			c:HRE ?= this
+		}
+	}
+
+	possible = {
+		is_in_geographic_region = geographic_region_italy_old
+		OR = {
+			country_has_primary_culture = cu:north_italian
+			country_has_primary_culture = cu:south_italian
+		}
+		is_country_type = recognized
+		NOR = {
+			c:AUS ?= this
+			c:KUK ?= this
+			c:HRE ?= this
+		}
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
+		country_rank >= rank_value:minor_power
+		NOR = {
+			c:AUS ?= this
+			c:KUK ?= this
+			c:HRE ?= this
+		}
+		is_country_type = recognized
+		any_country_in_italy_old = {
+			has_technology_researched = nationalism
+			percent = 1
+		}
+	}
+
+	can_be_unification_target = {
+		NAND = { # United States of Greater Austria
+			country_has_primary_culture = cu:north_italian
+			OR = {
+				has_journal_entry = je_danubian_federation
+				c:KUK ?= this
+				c:HRE ?= this
+			}
+		}
+	}
+
+	should_target_state_in_unification_play = {}
+}
+
+REPLACE:YUG = {
+	geographic_region = geographic_region_yugoslavia
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_yugoslavia
+	leadership_play = dp_leadership_yugoslavia
+
+	required_states_fraction = 0.75
+
+	# Vanilla: always yes
+	ai_will_do = { te_ai_may_found_unions = yes }
+
+	potential = {
+		NOR = {
+			c:AUS ?= this
+			c:KUK ?= this
+		}
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			has_variable = bul_pursued_greater_yugoslavism
+		}
+		trigger_else = {
+			always = yes
+		}
+	}
+
+	possible = {
+		NOR = { # Not Danubian State or HRE
+			c:AUS ?= this
+			c:KUK ?= this
+			c:HRE ?= this
+		}
+		has_technology_researched = pan-nationalism
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			custom_tooltip = {
+				text = bulgaria_pursued_greater_yugoslavism_tt
+				has_variable = bul_pursued_greater_yugoslavism
+			}
+		}
+	}
+
+	max_num_formation_candidates = 3 # For the odd Croatia, Serbia and Bulgaria FFA
+	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
+		country_rank >= rank_value:major_power
+		NOR = { # Not Danubian State or HRE
+			c:AUS ?= this
+			c:KUK ?= this
+			c:HRE ?= this
+		}
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			custom_tooltip = {
+				text = bulgaria_pursued_greater_yugoslavism_tt
+				has_variable = bul_pursued_greater_yugoslavism
+			}
+		}
+	}
+
+	can_be_unification_target = {
+		is_in_geographic_region = geographic_region_balkans
+		NAND = { # United States of Greater Austria
+			OR = {
+				country_has_primary_culture = cu:slovene
+				country_has_primary_culture = cu:croat
+				country_has_primary_culture = cu:serb
+			}
+			OR = {  # Not Danubian State or HRE
+				has_journal_entry = je_danubian_federation
+				c:KUK ?= this
+				c:HRE ?= this
+			}
+		}
+		trigger_if = {
+			limit = {
+				c:BUL ?= this
+			}
+			custom_tooltip = {
+				text = bulgaria_pursued_greater_yugoslavism_tt
+				has_variable = bul_pursued_greater_yugoslavism
+			}
+		}
+		trigger_else = {
+			always = yes
+		}
+	}
+
+	should_target_state_in_unification_play = {}
+}

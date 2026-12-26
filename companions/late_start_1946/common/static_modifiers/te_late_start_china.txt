@@ -1,0 +1,165 @@
+﻿# China's truce of January 1946 (docs/china_method.md)
+
+# CHI, at war, once for each point of te_china_1946_overstretch. Put on by te_china_1946_war_modifiers alone, as the next one is
+te_china_1946_overstretched = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	unit_army_offense_mult = -0.04
+	unit_army_defense_mult = -0.04
+	unit_morale_loss_mult = 0.04
+	country_legitimacy_base_add = -1
+}
+
+# PCN, at war. At a defense of 0.2 the Nationalists, with three times the army, won in 11 and 14 months in the nineteenth and
+# twentieth test games. At 0.5, with 0.15 on offense, they still won in the twenty-third and twenty-fifth. The twenty-fourth ended
+# in a line, and the Communists had won none of the wars played. Training: at 0.5 the long game D's Communists lost a million
+# men by January 1948 and could not refill: 207 battalions stood, 149 of them nearly empty, with 3.5 million pounds in the
+# bank. An uprising of the base game trains at 2 as well
+te_china_1946_villages_armed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.3
+	unit_army_defense_mult = 0.75
+	unit_morale_loss_mult = -0.35
+	building_training_rate_mult = 2
+}
+
+# PCN, at war, times te_china_1946_turn_now: once for each month after the ninth, at most 15 times. The Nationalists attacked for a
+# year and lost the war in the two after it: Communist regulars and militia grew from 1.2 million men in the summer of 1946 to 2.8
+# in the summer of 1948. Without this, Communist regulars fell from 207 battalions to 106 in the long game D
+te_china_1946_peasants_join = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.06
+	unit_army_defense_mult = 0.02
+	building_training_rate_mult = 0.05
+}
+
+# CHI and PCN, at war with each other. In the eighteenth test game both lost two thirds of their war support in seven months, and
+# the AI made a peace that settled nothing
+te_china_1946_no_terms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_war_support_casualties_mult = -0.6
+	country_war_support_battles_decrease_mult = -0.6
+}
+
+# PCN, te_china_1946.5
+te_china_1946_land_divided = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_army_offense_mult = 0.1
+	unit_morale_recovery_mult = 0.1
+	building_training_rate_mult = 0.15
+}
+
+te_china_1946_rents_cut = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	state_radicals_from_political_movements_mult = -0.1
+}
+
+# PCN, te_china_1946.3
+te_china_1946_japanese_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.1
+	country_military_goods_cost_mult = -0.1
+}
+
+# PCN, te_china_1946.21 and a button
+te_china_1946_soviet_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.05
+}
+
+# CHI, te_china_1946.6 and .20, and a button
+te_china_1946_american_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.1
+	unit_army_defense_mult = 0.05
+}
+
+# CHI, te_china_1946.6
+te_china_1946_arms_stopped = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_army_offense_mult = -0.05
+	country_military_goods_cost_mult = 0.1
+}
+
+# USA or RUS, while it arms a side
+te_china_1946_arms_given = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_military_goods_cost_mult = 0.02
+}
+
+# USA, more officers on the truce teams
+te_china_1946_truce_teams = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.03
+}
+
+# Either side, a button
+te_china_1946_armies_forward = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_army_offense_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+}
+
+# CHI, te_china_1946.22
+te_china_1946_prices_run = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_legitimacy_base_add = -10
+	state_tax_collection_mult = -0.1
+}
+
+# CHI, te_china_1946.22
+te_china_1946_gold_called_in = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_collection_mult = 0.1
+	country_legitimacy_base_add = -5
+}
+
+# CHI, te_china_1946.22
+te_china_1946_army_cut = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_military_goods_cost_mult = -0.1
+	unit_army_offense_mult = -0.05
+}
+
+te_china_1946_coalition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+}
+
+te_china_1946_victory = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_legitimacy_base_add = 10
+}
+
+te_china_1946_parties_in = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	state_radicals_from_political_movements_mult = -0.15
+}
+
+te_china_1946_amnesty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_radicals_from_political_movements_mult = -0.2
+}
+
+te_china_1946_purge = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = 10
+	state_radicals_from_political_movements_mult = 0.2
+}
+
+# CHI on Formosa, te_china_1946.32
+te_china_1946_on_the_strait = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_army_defense_mult = 0.25
+	country_legitimacy_base_add = -5
+}
+
+# Two Chinas with offices in each other's cities (te_china_1946.35)
+te_china_1946_offices_open = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = 3
+}

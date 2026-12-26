@@ -1,0 +1,94 @@
+{
+ "te_ls_germany.1.a": {
+  "en": "Austria must be independent again.",
+  "ja": "オーストリアは再び独立しなければならない。"
+ },
+ "te_ls_germany.1.b": {
+  "en": "Send a protest, and leave it at that.",
+  "ja": "抗議を送り、それで終わりにする。"
+ },
+ "te_ls_germany.1.c": {
+  "en": "The war is over. Let it stand.",
+  "ja": "戦争は終わった。そのままにしておく。"
+ },
+ "te_ls_germany.1.d": {
+  "en": "[SCOPE.sCountry('te_ls_germany').GetName] governs Austrian land. In November 1943 the Allies declared the union of 1938 null and void, and said that they wished to see Austria free and independent. The ministry wants to know what we mean to do about that declaration now.",
+  "ja": "[SCOPE.sCountry('te_ls_germany').GetName]がオーストリアの土地を統治しています。1943年11月、連合国は1938年の併合を無効と宣言し、自由で独立したオーストリアを望むと述べました。外務省は、今その宣言をどうするつもりかを知りたがっています。"
+ },
+ "te_ls_germany.1.f": {
+  "en": "\\\"To the minister, from the legal section. You asked whether Germany has broken an agreement with us. On Austria it has signed nothing, so there is nothing for it to have broken. The declaration of 1943 is an Allied one. It binds us, if it binds anyone. We have also said a good deal about Germany's eastern border and its western one, and if we let this one go, we should expect to be asked which of the others we meant.\\\"",
+  "ja": "「大臣へ、法務課より。ドイツが我が国との協定を破ったかとのお尋ねでした。オーストリアについてドイツは何も署名しておりませんので、破るべきものがありません。1943年の宣言は連合国のものです。誰かを拘束するとすれば、我々を拘束します。我々はドイツの東の国境と西の国境についても多くを述べてまいりました。この件を見過ごせば、ほかのどれが本気だったのかと問われることを覚悟すべきです。」"
+ },
+ "te_ls_germany.1.t": {
+  "en": "Austria Under Germany Again",
+  "ja": "再びドイツの下のオーストリア"
+ },
+ "te_ls_germany.2.a": {
+  "en": "Austria can have its independence back.",
+  "ja": "オーストリアに独立を返す。"
+ },
+ "te_ls_germany.2.b": {
+  "en": "Give Austria its own government, under our protection.",
+  "ja": "オーストリアに自らの政府を与え、我が国の保護下に置く。"
+ },
+ "te_ls_germany.2.c": {
+  "en": "Austria stays with us.",
+  "ja": "オーストリアは我が国に残る。"
+ },
+ "te_ls_germany.2.d": {
+  "en": "We have been told by the Allies of the last war that Austria may not be part of Germany. The demand sets no date and doesn't say what will follow if we refuse. Our diplomats think that a refusal would cost us most of the trust we have won back since 1945, among our neighbors as well.",
+  "ja": "先の戦争の連合国は、オーストリアがドイツの一部であってはならないと通告してきました。要求には期限がなく、拒否した場合にどうなるかも述べられていません。外交官たちは、拒否すれば1945年以来取り戻してきた信頼の大半を、近隣諸国の分も含めて失うと考えています。"
+ },
+ "te_ls_germany.2.f": {
+  "en": "The school atlas is ready for the printer except for page nine. The publisher has rung the education ministry twice to ask where the southern border goes. The first time he was told to wait until the government had met. The second time he was told that it had met, and to wait. He has sent the printers pages one to eight.",
+  "ja": "学校用の地図帳は、9ページを除いて印刷に回せます。出版社は南の国境をどこに引くのか、教育省に二度電話しました。一度目は、政府が会議を開くまで待てと言われました。二度目は、会議は開かれたので待てと言われました。出版社は印刷所に1ページから8ページまでを送りました。"
+ },
+ "te_ls_germany.2.t": {
+  "en": "The Allies Want Austria Freed",
+  "ja": "連合国、オーストリア解放を要求"
+ },
+ "te_ls_let_austria_go": {
+  "en": "Austria Given Up",
+  "ja": "オーストリアの断念"
+ },
+ "te_ls_let_austria_go_desc": {
+  "en": "We promised Austria its independence during the war, and then let Germany keep it.",
+  "ja": "戦時中にオーストリアの独立を約束しながら、ドイツがそれを保持するのを許した。"
+ },
+ "te_ls_occupation_statute": {
+  "en": "Occupation Statute",
+  "ja": "占領条例"
+ },
+ "te_ls_occupation_statute_desc": {
+  "en": "West Germany governs itself, but the United States, Britain and France decide about its army, its alliances and its atomic research.",
+  "ja": "西ドイツは自らを統治するが、その軍、同盟、原子力研究についてはアメリカ、イギリス、フランスが決定する。"
+ },
+ "te_ls_treaty_guarantee": {
+  "en": "The Guarantee of West Germany",
+  "ja": "西ドイツの保障"
+ },
+ "te_ls_treaty_troops": {
+  "en": "The Allied Troops in West Germany",
+  "ja": "西ドイツ駐留連合国軍"
+ },
+ "te_ls_tt_austria_freed": {
+  "en": "Austria becomes an independent country with all the Austrian land we hold.",
+  "ja": "オーストリアは、我が国が保有するすべてのオーストリアの土地を持つ独立国になります。"
+ },
+ "te_ls_tt_austria_subject": {
+  "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
+  "ja": "オーストリアは、我が国が保有するすべてのオーストリアの土地を持つ、我が国の[concept_protectorate]になります。"
+ },
+ "te_ls_tt_free_austria": {
+  "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
+  "ja": "[SCOPE.sCountry('te_ls_germany').GetName]にオーストリアの土地を手放すよう要求します。相手は1か月以内に回答します。拒否すれば、相手は[concept_infamy]が#b 30#!増加します。"
+ },
+ "te_ls_under_four_powers": {
+  "en": "Watched by Four Powers",
+  "ja": "四大国の監視"
+ },
+ "te_ls_under_four_powers_desc": {
+  "en": "The powers that defeated Germany in 1945 kept the last word on its borders. Few Germans expect to govern themselves soon. If a German state takes land, its neighbors will remember it for longer.",
+  "ja": "1945年にドイツを破った国々は、その国境についての最終決定権を握り続けた。間もなく自らを統治できると思うドイツ人は少ない。ドイツの国家が土地を奪えば、近隣諸国はそれをより長く忘れないだろう。"
+ }
+}

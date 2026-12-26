@@ -1,0 +1,1363 @@
+﻿namespace = te_ecw
+
+# The early Cold War, continued (docs/cold_war_method.md): the Turkish Straits 28 to 31, Prague 32 to 34, the Italian
+# election 35 to 39, Tito and Stalin 40 to 44. common/on_actions/zz_te_ecw_quarrels_on_actions.txt sends the first of each.
+
+# The Soviet Union, August 1946: the Turkish Straits
+te_ecw.28 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.28.t
+	desc = te_ecw.28.d
+	flavor = te_ecw.28.f
+
+	event_image = { texture = "gfx/event_pictures/law_of_sea_maritime.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:RUS ?= this
+		exists = c:TUR
+	}
+
+	option = {
+		name = te_ecw.28.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_straits_note
+			set_global_variable = { name = te_ecw_straits value = 1 }
+			c:TUR ?= { trigger_event = { id = te_ecw.29 days = 5 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = -20 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.28.b
+		custom_tooltip = {
+			text = te_ecw_tt_straits_conference
+			set_global_variable = { name = te_ecw_straits value = 2 }
+			c:TUR ?= { trigger_event = { id = te_ecw.29 days = 5 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = -5 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.28.c
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 25 }
+		}
+		add_modifier = { name = te_ecw_quiet_south months = 36 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Turkey, August 1946
+te_ecw.29 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.29.t
+	desc = te_ecw.29.d
+	flavor = te_ecw.29.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:TUR ?= this
+		is_subject = no
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.29.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_straits_refused
+			c:USA ?= { trigger_event = { id = te_ecw.30 days = 4 popup = yes } }
+			if = {
+				limit = { NOT = { exists = c:USA } }
+				c:RUS ?= { trigger_event = { id = te_ecw.31 days = 20 popup = yes } }
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_modifier = { name = te_ecw_straits_watch months = 36 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.29.b
+		trigger = {
+			global_var:te_ecw_straits ?= 1
+			c:RUS ?= {
+				NOT = {
+					any_scope_treaty = {
+						binds = ROOT
+						any_scope_article = { has_type = military_access }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_straits_granted
+			set_global_variable = { name = te_ecw_straits value = 3 }
+			create_treaty = {
+				name = te_ecw_treaty_straits
+				first_country = ROOT
+				second_country = c:RUS
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = military_access source_country = ROOT target_country = c:RUS }
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -30 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -30 }
+		}
+		add_modifier = { name = te_ecw_bases_given months = 60 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { army_power_projection < c:RUS.army_power_projection c:USA ?= { relations:root < -20 } }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.29.c
+		custom_tooltip = {
+			text = te_ecw_tt_straits_talks
+			set_global_variable = { name = te_ecw_straits value = 3 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -5 }
+		}
+		add_modifier = { name = te_ecw_convention_reopened months = 36 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { global_var:te_ecw_straits ?= 2 }
+				add = 12
+			}
+		}
+	}
+}
+
+# The United States, August 1946
+te_ecw.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.30.t
+	desc = te_ecw.30.d
+	flavor = te_ecw.30.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		exists = c:TUR
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.30.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_straits_backed
+			set_global_variable = te_ecw_straits_backed
+			c:RUS ?= { trigger_event = { id = te_ecw.31 days = 20 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 25 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_fleet_in_aegean months = 36 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = -15
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.30.b
+		custom_tooltip = {
+			text = te_ecw_tt_straits_words
+			c:RUS ?= { trigger_event = { id = te_ecw.31 days = 20 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ecw.30.c
+		custom_tooltip = {
+			text = te_ecw_tt_straits_alone
+			c:RUS ?= { trigger_event = { id = te_ecw.31 days = 20 popup = yes } }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = -20 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 2 }
+				add = 6
+			}
+		}
+	}
+}
+
+# The Soviet Union, September 1946: Turkey has refused
+te_ecw.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.31.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.31.d_conference
+				trigger = { global_var:te_ecw_straits ?= 2 }
+			}
+			desc = te_ecw.31.d
+		}
+	}
+	flavor = te_ecw.31.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [4 calls] holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		c:TUR ?= { is_subject = no }
+	}
+
+	option = {
+		name = te_ecw.31.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_straits_dropped
+			set_global_variable = { name = te_ecw_straits value = 4 }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 10 }
+		}
+		add_modifier = { name = te_ecw_notes_unanswered months = 24 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { has_global_variable = te_ecw_straits_backed }
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.31.b
+		custom_tooltip = {
+			text = te_ecw_tt_straits_pressed
+			set_global_variable = { name = te_ecw_straits value = 5 }
+			c:TUR ?= { add_modifier = { name = te_ecw_border_pressed months = 36 } }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = -25 }
+		}
+		add_modifier = { name = te_ecw_army_on_the_border months = 36 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Czechoslovakia, February 1948
+te_ecw.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.32.t
+	desc = te_ecw.32.d
+	flavor = te_ecw.32.f
+
+	event_image = { texture = "gfx/event_pictures/bureaucratic_turf_war.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:CZH ?= this
+		is_subject = no
+		te_ecw_is_communist = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.32.a
+		default_option = yes
+		te_ecw_prague_turns = yes
+		if = {
+			limit = {
+				is_in_power_bloc = no
+				is_subject = no
+				c:RUS ?= { is_power_bloc_leader = yes }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_join_moscow
+				join_power_bloc = c:RUS
+			}
+		}
+		te_ecw_raise_tension = { BY = 15 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -30 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -30 }
+		}
+		add_modifier = { name = te_ecw_prague_new_order months = 60 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.32.b
+		custom_tooltip = {
+			text = te_ecw_tt_prague_refuses
+			set_global_variable = { name = te_ecw_prague value = 2 }
+			ig:ig_trade_unions ?= { remove_ruling_interest_group = yes }
+			c:RUS ?= { trigger_event = { id = te_ecw.33 days = 6 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		add_radicals = { value = 0.08 }
+		add_modifier = { name = te_ecw_prague_stands months = 36 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.32.c
+		custom_tooltip = {
+			text = te_ecw_tt_prague_patched
+			set_global_variable = { name = te_ecw_prague value = 3 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -5 }
+		}
+		add_modifier = { name = te_ecw_prague_between months = 48 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 6
+			}
+		}
+	}
+}
+
+# The Soviet Union, February 1948: Prague has turned its Communists out
+te_ecw.33 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.33.t
+	desc = te_ecw.33.d
+	flavor = te_ecw.33.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		c:CZH ?= { is_subject = no }
+	}
+
+	option = {
+		name = te_ecw.33.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_prague_punished
+			c:CZH ?= { add_modifier = { name = te_ecw_coal_withheld months = 36 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:CZH }
+			change_relations = { country = c:CZH value = -20 }
+		}
+		add_modifier = { name = te_ecw_wheat_kept_home months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.33.b
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:CZH }
+			change_relations = { country = c:CZH value = 25 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_notes_unanswered months = 24 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.33.c
+		trigger = {
+			te_has_renounced_plays = no
+			NOT = { has_truce_with = c:CZH }
+			is_diplomatic_play_committed_participant = no
+			is_at_war = no
+			c:CZH ?= {
+				is_diplomatic_play_committed_participant = no
+				is_at_war = no
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_prague_threatened
+			c:RUS = {
+				create_diplomatic_play = {
+					type = dp_regime_change
+					target_country = c:CZH
+				}
+			}
+		}
+		te_ecw_raise_tension = { BY = 15 }
+		if = {
+			limit = { exists = c:CZH }
+			change_relations = { country = c:CZH value = -40 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States, March 1948: the news from Prague
+te_ecw.34 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.34.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.34.d_bill
+				trigger = { has_global_variable = te_ecw_plan NOT = { has_global_variable = te_ecw_aid_runs } }
+			}
+			desc = te_ecw.34.d
+		}
+	}
+	flavor = te_ecw.34.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		exists = c:CZH
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.34.a
+		default_option = yes
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_alarm_over_prague months = 36 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.34.b
+		custom_tooltip = {
+			text = te_ecw_tt_prague_goods_stopped
+			c:CZH ?= { add_modifier = { name = te_ecw_goods_stopped months = 36 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		if = {
+			limit = { exists = c:CZH }
+			change_relations = { country = c:CZH value = -10 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ecw.34.c
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 8
+			}
+		}
+	}
+}
+
+# The United States, March 1948: Italy will vote
+te_ecw.35 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.35.t
+	desc = te_ecw.35.d
+	flavor = te_ecw.35.f
+
+	event_image = { texture = "gfx/event_pictures/cold_war_proxy_competition.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:USA ?= this
+		exists = c:ITA
+	}
+
+	option = {
+		name = te_ecw.35.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_italy_money
+			set_global_variable = { name = te_ecw_italy_american value = 1 }
+			add_treasury = {
+				value = gdp
+				multiply = -0.00005
+			}
+		}
+		if = {
+			limit = { exists = c:ITA }
+			change_relations = { country = c:ITA value = 10 }
+		}
+		add_modifier = { name = te_ecw_letters_home months = 24 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = -14
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.35.b
+		custom_tooltip = {
+			text = te_ecw_tt_italy_warned
+			set_global_variable = { name = te_ecw_italy_american value = 2 }
+			set_global_variable = te_ecw_italy_warned
+		}
+		if = {
+			limit = { exists = c:ITA }
+			change_relations = { country = c:ITA value = -10 }
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.35.c
+		custom_tooltip = te_ecw_tt_italy_left_alone
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 10
+			}
+		}
+	}
+}
+
+# The Soviet Union, March 1948: Italy will vote
+te_ecw.36 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.36.t
+	desc = te_ecw.36.d
+	flavor = te_ecw.36.f
+
+	event_image = { texture = "gfx/event_pictures/intelligence_dead_drop.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:RUS ?= this
+		exists = c:ITA
+	}
+
+	option = {
+		name = te_ecw.36.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_italy_soviet_money
+			set_global_variable = te_ecw_italy_soviet
+			add_treasury = {
+				value = gdp
+				multiply = -0.0001
+			}
+		}
+		if = {
+			limit = { exists = c:ITA }
+			change_relations = { country = c:ITA value = -5 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.36.b
+		custom_tooltip = te_ecw_tt_italy_no_soviet_money
+		add_modifier = { name = te_ecw_wheat_kept_home months = 12 }
+		ai_chance = { base = 10 }
+	}
+}
+
+# Italy, March 1948: the campaign
+te_ecw.37 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.37.t
+	desc = te_ecw.37.d
+	flavor = te_ecw.37.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:ITA ?= this
+		te_ecw_italy_votes = yes
+	}
+
+	option = {
+		name = te_ecw.37.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_italy_campaign_1
+			set_global_variable = { name = te_ecw_italy_campaign value = 1 }
+		}
+		add_modifier = { name = te_ecw_parish_committees months = 12 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_ecw.37.b
+		custom_tooltip = {
+			text = te_ecw_tt_italy_campaign_2
+			set_global_variable = { name = te_ecw_italy_campaign value = 2 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_ecw_land_promised months = 24 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_ecw.37.c
+		custom_tooltip = {
+			text = te_ecw_tt_italy_campaign_3
+			set_global_variable = { name = te_ecw_italy_campaign value = 3 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_fair_count months = 12 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Italy, April 18, 1948: the center has won
+te_ecw.38 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.38.t
+	desc = te_ecw.38.d
+	flavor = te_ecw.38.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ITA ?= this
+		te_ecw_italy_votes = yes
+	}
+
+	option = {
+		name = te_ecw.38.a
+		default_option = yes
+		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		add_modifier = { name = te_ecw_vote_of_april months = 48 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.38.b
+		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_land_after_the_vote months = 60 }
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { global_var:te_ecw_italy_campaign ?= 2 }
+				add = 12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.38.c
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		add_modifier = { name = te_ecw_all_parties_again months = 48 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Italy, April 18, 1948: the Popular Front has won
+te_ecw.39 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.39.t
+	desc = te_ecw.39.d
+	flavor = te_ecw.39.f
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ITA ?= this
+		te_ecw_italy_votes = yes
+	}
+
+	option = {
+		name = te_ecw.39.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_front_governs
+			set_variable = te_ecw_front_governs
+			ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+			ig:ig_devout ?= { remove_ruling_interest_group = yes }
+		}
+		if = {
+			limit = {
+				has_global_variable = te_ecw_italy_warned
+				has_variable = te_ecw_joined
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_italy_aid_stops
+				te_ecw_leave_program = yes
+			}
+		}
+		if = {
+			limit = { te_late_start_guarantees = { BY = USA FOR = ITA } }
+			custom_tooltip = {
+				text = te_ecw_tt_no_american_protection
+				te_late_start_end_guarantee = { BY = USA FOR = ITA }
+			}
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 25 }
+		}
+		add_modifier = { name = te_ecw_front_in_office months = 48 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_ecw.39.b
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		add_modifier = { name = te_ecw_all_parties_again months = 48 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_ecw.39.c
+		custom_tooltip = te_ecw_tt_vote_set_aside
+		add_radicals = { value = 0.15 }
+		ig:ig_trade_unions ?= { remove_ruling_interest_group = yes }
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -25 }
+		}
+		add_modifier = { name = te_ecw_vote_set_aside months = 48 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Soviet Union, March 1948: Belgrade doesn't ask first
+te_ecw.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.40.t
+	desc = te_ecw.40.d
+	flavor = te_ecw.40.f
+
+	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:RUS ?= this
+		is_power_bloc_leader = yes
+		c:YUG ?= { te_ecw_in_moscows_camp = yes }
+	}
+
+	option = {
+		name = te_ecw.40.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_tito_letters
+			c:YUG ?= { trigger_event = { id = te_ecw.41 days = 10 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = -30 }
+		}
+		add_modifier = { name = te_ecw_party_in_line months = 36 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.40.b
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = 20 }
+		}
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -5 }
+		}
+		custom_tooltip = te_ecw_tt_tito_spared
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { NOT = { any_scope_character = { has_template = te_late_start_RUS_joseph_stalin } } }
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.40.c
+		custom_tooltip = {
+			text = te_ecw_tt_tito_summoned
+			set_global_variable = te_ecw_tito_summoned
+			c:YUG ?= { trigger_event = { id = te_ecw.41 days = 10 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = -15 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Yugoslavia, March 1948: the letters from Moscow
+te_ecw.41 = {
+	# REVIEWED 2026-12-24 (system_ungated): the letter of March 27, 1948 made this charge. It is what a letter says, not an operation
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.41.t
+	desc = te_ecw.41.d
+	flavor = te_ecw.41.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:YUG ?= this
+		te_ecw_in_moscows_camp = yes
+		is_subject = no
+	}
+
+	option = {
+		name = te_ecw.41.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_out_of_the_bloc
+			leave_power_bloc = yes
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_tito_defies
+			set_global_variable = { name = te_ecw_tito value = 1 }
+			c:RUS ?= { trigger_event = { id = te_ecw.42 days = 20 popup = yes } }
+			c:USA ?= { trigger_event = { id = te_ecw.43 days = 150 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -60 }
+		}
+		add_modifier = { name = te_ecw_tito_alone months = 60 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:RUS ?= { relations:root >= 60 } }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.41.b
+		custom_tooltip = {
+			text = te_ecw_tt_tito_yields
+			set_global_variable = { name = te_ecw_tito value = 2 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 40 }
+		}
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = te_ecw_belgrade_yields months = 60 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.41.c
+		custom_tooltip = {
+			text = te_ecw_tt_tito_stalls
+			set_global_variable = { name = te_ecw_tito value = 3 }
+			random_list = {
+				50 = { custom_tooltip = te_ecw_tt_tito_stalls_well }
+				50 = {
+					custom_tooltip = {
+						text = te_ecw_tt_tito_expelled
+						leave_power_bloc = yes
+						set_global_variable = { name = te_ecw_tito value = 1 }
+						c:RUS ?= { trigger_event = { id = te_ecw.42 days = 20 popup = yes } }
+						c:USA ?= { trigger_event = { id = te_ecw.43 days = 150 popup = yes } }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_modifier = { name = te_ecw_belgrade_stalls months = 24 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The Soviet Union, 1948: Belgrade has defied it
+te_ecw.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.42.t
+	desc = te_ecw.42.d
+	flavor = te_ecw.42.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		c:YUG ?= { te_ecw_in_moscows_camp = no }
+	}
+
+	option = {
+		name = te_ecw.42.a
+		default_option = yes
+		if = {
+			limit = {
+				c:YUG ?= { has_treaty_defensive_pact_with = { TARGET = ROOT } }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_tito_no_ally
+				te_ecw_disown_tito = yes
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_tito_blockaded
+			c:YUG ?= { add_modifier = { name = te_ecw_advisers_gone months = 48 } }
+		}
+		add_modifier = { name = te_ecw_party_in_line months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.42.b
+		if = {
+			limit = {
+				c:YUG ?= { has_treaty_defensive_pact_with = { TARGET = ROOT } }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_tito_no_ally
+				te_ecw_disown_tito = yes
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_tito_border
+			c:YUG ?= {
+				add_modifier = { name = te_ecw_advisers_gone months = 48 }
+				add_modifier = { name = te_ecw_border_incidents months = 36 }
+			}
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = -20 }
+		}
+		add_modifier = { name = te_ecw_army_on_the_border months = 36 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.42.c
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = 30 }
+		}
+		add_modifier = { name = te_ecw_notes_unanswered months = 24 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { NOT = { any_scope_character = { has_template = te_late_start_RUS_joseph_stalin } } }
+				add = 10
+			}
+		}
+	}
+}
+
+# The United States, autumn 1948: a Communist outside Moscow's camp
+te_ecw.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.43.t
+	desc = te_ecw.43.d
+	flavor = te_ecw.43.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		c:YUG ?= {
+			te_ecw_in_moscows_camp = no
+			is_subject = no
+			NOT = { has_war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = te_ecw.43.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_tito_offered
+			c:YUG ?= { trigger_event = { id = te_ecw.44 days = 10 popup = yes } }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.43.b
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = 5 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.43.c
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = -10 }
+		}
+		if = {
+			limit = { exists = c:GRE }
+			change_relations = { country = c:GRE value = 10 }
+		}
+		add_modifier = { name = te_ecw_firm_line months = 12 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Yugoslavia, 1948: the American offer
+te_ecw.44 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.44.t
+	desc = te_ecw.44.d
+	flavor = te_ecw.44.f
+
+	event_image = { texture = "gfx/event_pictures/cold_war_proxy_competition.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:YUG ?= this
+		te_ecw_in_moscows_camp = no
+		exists = c:USA
+	}
+
+	option = {
+		name = te_ecw.44.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_tito_paid
+			add_treasury = {
+				value = gdp
+				multiply = 0.01
+			}
+			c:USA ?= {
+				add_treasury = {
+					value = c:YUG.gdp
+					multiply = -0.01
+				}
+			}
+		}
+		te_ecw_add_score = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_wheat_for_tito months = 36 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.44.b
+		custom_tooltip = te_ecw_tt_tito_trades
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_ports_open months = 36 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.44.c
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_stands_apart months = 36 }
+		ai_chance = { base = 1 }
+	}
+}

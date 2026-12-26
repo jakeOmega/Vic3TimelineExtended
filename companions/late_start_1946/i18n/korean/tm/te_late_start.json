@@ -1,0 +1,1170 @@
+{
+ "ig_approval_very_positive_modifier": {
+  "en": "Strongly Approves of Policy",
+  "ko": "정책에 적극 찬성"
+ },
+ "ig_approval_very_positive_modifier_desc": {
+  "en": "This [concept_interest_group] is delighted with the government's recent policy decision.",
+  "ko": "이 [concept_interest_group]은 정부의 최근 정책 결정에 매우 기뻐합니다."
+ },
+ "te_late_start.1.a": {
+  "en": "We signed the treaty, and the troops will come home.",
+  "ko": "우리는 조약에 서명했소. 부대는 돌아올 것이오."
+ },
+ "te_late_start.1.b": {
+  "en": "The north needs our protection. Both governments stay.",
+  "ko": "북부에는 우리의 보호가 필요하오. 두 정부는 남소."
+ },
+ "te_late_start.1.c": {
+  "en": "The troops stay until there is an oil agreement.",
+  "ko": "석유 협정을 맺을 때까지 부대는 남소."
+ },
+ "te_late_start.1.d": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
+  "ko": "1942년 우리가 이란, 영국과 서명한 조약에 따라 우리 군은 전쟁이 끝난 뒤 6개월 안에 그 나라에서 나가야 한다. 영국군은 떠나고 있다. 우리 군은 아직 북부를 점령하고 있고, 그 뒤에는 테헤란이 반란 세력이라 부르는 타브리즈와 마하바드의 정부가 있다. 우리가 떠나면 두 정부는 홀로 이란군을 마주한다. 우리가 남으면 테헤란은 이 문제를 국제 연합에 가져갈 것이다."
+ },
+ "te_late_start.1.d_alone": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
+  "ko": "1942년 우리가 이란, 영국과 서명한 조약에 따라 우리 군은 전쟁이 끝난 뒤 6개월 안에 그 나라에서 나가야 한다. 영국군은 떠나고 있다. 우리 군은 아직 북부를 점령하고 있지만, 그들이 뒤를 받치던 타브리즈의 정부는 사라졌다. 테헤란은 철수 날짜를 요구하며, 우리가 남으면 이 문제를 국제 연합에 가져갈 것이다. 석유부는 이란이 카스피해 연안의 유전에 서명할 때까지 군대가 그곳에 남기를 원한다."
+ },
+ "te_late_start.1.f": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "ko": "타브리즈 주둔군 사령관이 일반 참모에게. 북부 사단들을 5주 안에 빼낼 철도 차량은 갖추고 있음. 주 정부는 우리가 떠날 때 우리 소총을 자기들에게 주는지 매일 묻는데, 그에 대한 지시가 없음. 카스피해 부근의 석유 조사반은 호위를 붙여 주든지 짐을 싸라고 명령해 주기를 원함. 어느 도로를 열어 둘지 알려 주기 바람."
+ },
+ "te_late_start.1.f_alone": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The mayor's office asks each day who will run the telephone exchange when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "ko": "타브리즈 주둔군 사령관이 일반 참모에게. 북부 사단들을 5주 안에 빼낼 철도 차량은 갖추고 있음. 시장실은 우리가 떠나면 전화 교환국은 누가 운영하느냐고 매일 묻는데, 그에 대한 지시가 없음. 카스피해 부근의 석유 조사반은 호위를 붙여 주든지 짐을 싸라고 명령해 주기를 원함. 어느 도로를 열어 둘지 알려 주기 바람."
+ },
+ "te_late_start.1.t": {
+  "en": "The Date in the Iran Treaty",
+  "ko": "이란 조약의 기한"
+ },
+ "te_late_start.10.a": {
+  "en": "Found the alliance. We will lead it.",
+  "ko": "동맹을 창설하라. 우리가 이끌겠다."
+ },
+ "te_late_start.10.b": {
+  "en": "Pacts with Britain and France, and no more than that.",
+  "ko": "영국, 프랑스와 조약을 맺고, 그 이상은 하지 말라."
+ },
+ "te_late_start.10.c": {
+  "en": "Europe must see to its own defense.",
+  "ko": "유럽의 방위는 유럽이 알아서 해야 한다."
+ },
+ "te_late_start.10.d": {
+  "en": "The Soviet Union leads a bloc of its own, and the governments of western Europe want to know what we would do if it attacked one of them. Our diplomats have drafted a treaty that gives the answer in advance. Every member would treat an attack on another as an attack on itself, and we would lead the alliance. A narrower course is to promise our help to Britain and France alone.",
+  "ko": "소련은 자신의 블록을 이끌고 있고, 서유럽 정부들은 소련이 그중 한 나라를 공격하면 우리가 어떻게 할지 알고 싶어 한다. 우리 외교관들은 그 답을 미리 정해 두는 조약 초안을 작성했다. 모든 회원국은 한 나라에 대한 공격을 자국에 대한 공격으로 간주하며, 우리가 그 동맹을 이끌게 된다. 더 좁은 길은 영국과 프랑스에만 지원을 약속하는 것이다."
+ },
+ "te_late_start.10.f": {
+  "en": "\\\"The Parties agree that an armed attack against one or more of them in Europe or North America shall be considered an attack against them all and consequently they agree that, if such an armed attack occurs, each of them, in exercise of the right of individual or collective self-defence recognised by Article 51 of the Charter of the United Nations, will assist the Party or Parties so attacked by taking forthwith, individually and in concert with the other Parties, such action as it deems necessary, including the use of armed force, to restore and maintain the security of the North Atlantic area.\\\"\\n\\n— The North Atlantic Treaty, Article 5",
+  "ko": "\\\"체약국은 유럽이나 북아메리카에서 체약국 가운데 하나 이상에 대한 무력 공격을 체약국 전체에 대한 공격으로 간주할 것에 동의하며, 따라서 그러한 무력 공격이 발생하는 경우 각 체약국은 국제 연합 헌장 제51조가 인정하는 개별적 또는 집단적 자위권을 행사하여, 북대서양 지역의 안전을 회복하고 유지하기 위해 무력의 사용을 포함하여 필요하다고 인정하는 조치를 개별적으로 그리고 다른 체약국과 협력하여 즉시 취함으로써 공격받은 체약국을 원조할 것에 동의한다.\\\"\\n\\n— 북대서양 조약 제5조"
+ },
+ "te_late_start.10.t": {
+  "en": "An Attack on One",
+  "ko": "하나에 대한 공격"
+ },
+ "te_late_start.11.a": {
+  "en": "Accept. We are safer with the others than alone.",
+  "ko": "수락하라. 혼자보다 함께가 안전하다."
+ },
+ "te_late_start.11.b": {
+  "en": "Decline. We will not be drawn into other people's wars.",
+  "ko": "거절하라. 남의 전쟁에 끌려 들어가지 않겠다."
+ },
+ "te_late_start.11.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others, so we could ask for their help and they could ask for ours. The Soviet Union will take the alliance as aimed at it. If we stay out, we keep our hands free and have no such promise from anyone in it.",
+  "ko": "미국이 나토라는 동맹을 창설하고 우리에게 가입을 권한다. 공격받은 회원국은 다른 모든 회원국을 부를 수 있으므로, 우리는 그들의 도움을 청할 수 있고 그들도 우리의 도움을 청할 수 있다. 소련은 이 동맹이 자신을 겨눈 것으로 받아들일 것이다. 참여하지 않으면 우리는 자유롭게 움직일 수 있지만, 동맹의 누구에게서도 그런 약속을 얻지 못한다."
+ },
+ "te_late_start.11.f": {
+  "en": "Two clerks in the treaty office set the drafts side by side, the English text and the French, with a ruler across each page to keep the place. One followed the lines with a finger while the other turned the leaves. At the fifth article they stopped, went back to its first word and compared it again. One of them put a small mark in pencil beside a comma. Then they moved both rulers down and went on to the sixth.",
+  "ko": "조약국의 직원 두 명이 영어본과 프랑스어본 초안을 나란히 놓고, 위치를 놓치지 않도록 각 쪽에 자를 걸쳐 두었다. 한 사람은 손가락으로 줄을 따라갔고 다른 사람은 책장을 넘겼다. 제5조에서 그들은 멈추었고, 첫 단어로 돌아가 다시 대조했다. 한 사람이 어느 쉼표 옆에 연필로 작은 표시를 했다. 그러고는 두 자를 아래로 옮기고 제6조로 넘어갔다."
+ },
+ "te_late_start.11.t": {
+  "en": "An Invitation to Washington",
+  "ko": "워싱턴의 초청"
+ },
+ "te_late_start.12.a": {
+  "en": "Join, and wind up our own bloc.",
+  "ko": "가입하고, 우리 블록은 해체하라."
+ },
+ "te_late_start.12.b": {
+  "en": "We keep our bloc. Sign a pact with Washington.",
+  "ko": "우리 블록은 유지하고, 워싱턴과는 조약을 맺으라."
+ },
+ "te_late_start.12.c": {
+  "en": "Decline both. Our own bloc is enough to look after.",
+  "ko": "둘 다 거절하라. 우리 블록을 돌보기에도 벅차다."
+ },
+ "te_late_start.12.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others. We already lead a bloc of our own, and a country can belong to only one. If we accept, ours is wound up, and whatever dominions and colonies we have come into the alliance with us. Washington would settle for a defensive pact between the two of us.",
+  "ko": "미국이 나토라는 동맹을 창설하고 우리에게 가입을 권한다. 공격받은 회원국은 다른 모든 회원국을 부를 수 있다. 우리는 이미 자신의 블록을 이끌고 있고, 한 국가는 하나의 블록에만 속할 수 있다. 수락하면 우리 블록은 해체되고, 우리가 거느린 자치령과 식민지는 우리와 함께 동맹에 들어온다. 워싱턴은 우리 두 나라 사이의 방위 조약으로도 만족할 것이다."
+ },
+ "te_late_start.12.f": {
+  "en": "\\\"You are writing the paper on this, so I will tell you what the cable room knows. We have lines to every government that belongs with us, and they are open day and night. When one of them wants something, it asks for our duty officer by name. I have not been told whether those lines stay ours or go through the new headquarters. Two of my clerks know the old codes and I should like to keep them. If the Americans are sending their own machines, we will need a larger room and a man to look after them.\\\"",
+  "ko": "\\\"이 문제의 보고서를 쓰신다니, 전신실이 아는 것을 말씀드리지요. 우리는 우리 쪽에 속한 모든 정부와 회선이 연결되어 있고, 밤낮으로 열려 있습니다. 그쪽에서 무언가 필요하면 우리 당직 장교를 이름으로 찾습니다. 그 회선이 우리 것으로 남는지, 새 사령부를 거치게 되는지는 들은 바가 없습니다. 제 직원 둘이 옛 암호를 알고 있는데 그들을 계속 두고 싶습니다. 미국인들이 자기네 기계를 보낸다면 더 큰 방과 그걸 돌볼 사람이 필요할 겁니다.\\\""
+ },
+ "te_late_start.12.t": {
+  "en": "Our Own Bloc or Theirs",
+  "ko": "우리 블록인가, 그들의 블록인가"
+ },
+ "te_late_start.16.a": {
+  "en": "Sign it.",
+  "ko": "서명하라."
+ },
+ "te_late_start.16.b": {
+  "en": "Thank them, and decline.",
+  "ko": "감사를 표하고, 거절하라."
+ },
+ "te_late_start.16.d": {
+  "en": "The United States will not found an alliance in Europe, but it offers us a defensive pact. If either of us is attacked, the other can be called to its side. The pact would bind the two of us for ten years and nobody else, and keeping it up would cost us some of our influence abroad.",
+  "ko": "미국은 유럽에서 동맹을 창설하지는 않겠지만, 우리에게 방위 조약을 제안한다. 우리 중 한쪽이 공격받으면 다른 쪽을 자기편으로 부를 수 있다. 이 조약은 10년 동안 우리 두 나라만을 구속하며, 이를 유지하려면 해외에 대한 우리의 영향력이 일부 든다."
+ },
+ "te_late_start.16.f": {
+  "en": "Heard outside the American embassy on the day of the offer.\\n\\n\\\"They came late to both wars. This time it will be in writing.\\\"\\n\\n\\\"My sister married one of their sergeants. She says the whole street over there asks her what we want from them now.\\\"\\n\\n\\\"Two countries sign a pact. What are the small ones between here and the Elbe supposed to do?\\\"\\n\\n\\\"What this town needs from them is coal.\\\"",
+  "ko": "제안이 있던 날 미국 대사관 밖에서 들은 말.\\n\\n\\\"두 번의 전쟁 모두 늦게 왔지. 이번에는 문서로 남는다는 거야.\\\"\\n\\n\\\"우리 언니가 거기 부사관이랑 결혼했어. 저쪽 동네 사람들이 다 언니한테 이제 우리가 자기네한테 뭘 원하느냐고 묻는대.\\\"\\n\\n\\\"두 나라가 조약을 맺는다고. 여기서 엘베강 사이에 있는 작은 나라들은 어쩌라는 거야?\\\"\\n\\n\\\"이 동네가 그쪽에서 필요한 건 석탄이야.\\\""
+ },
+ "te_late_start.16.t": {
+  "en": "A Promise From Washington",
+  "ko": "워싱턴의 약속"
+ },
+ "te_late_start.18.a": {
+  "en": "Join Canada, if Canada will have us.",
+  "ko": "캐나다가 받아 준다면 캐나다에 합류하라."
+ },
+ "te_late_start.18.b": {
+  "en": "Govern ourselves again.",
+  "ko": "다시 스스로를 다스리자."
+ },
+ "te_late_start.18.c": {
+  "en": "It is too close. We stay as we are.",
+  "ko": "표차가 너무 작다. 이대로 남자."
+ },
+ "te_late_start.18.d": {
+  "en": "We gave up self-government in 1934, when we could not pay our debts, and London promised in 1945 that we would choose what comes next. In June the voters were offered three answers, and none had a majority. Self-government came first and union with Canada second. Staying as we are was a distant third and is off the paper. The two that are left go to a second ballot this month.",
+  "ko": "우리는 1934년 빚을 갚지 못해 자치를 포기했고, 런던은 1945년에 다음에 올 것을 우리가 선택하게 하겠다고 약속했다. 6월에 유권자에게 세 가지 답이 제시되었고, 어느 것도 과반을 얻지 못했다. 자치가 1위, 캐나다와의 연합이 2위였다. 현 상태 유지는 한참 뒤진 3위여서 투표용지에서 빠졌다. 남은 두 안은 이달 두 번째 투표에 부쳐진다."
+ },
+ "te_late_start.18.f": {
+  "en": "The ballot box came out to the island in the mail boat, lashed to a seat under a piece of sailcloth. The returning officer carried it up from the landing to the schoolroom, set it on the teacher's desk and tipped it over to show that it was empty. Men who had come in from the nets stood along the wall in their oilskins. The children read the two choices aloud from the poster by the door. He sat down, sharpened a pencil and called the first name. By noon there was a mark against most of the list, and he sent a boy down to ask when the boat had to leave.",
+  "ko": "투표함은 범포 조각 아래 좌석에 묶인 채 우편선을 타고 섬으로 왔다. 선거관리관은 선착장에서 교실까지 그것을 들고 올라가 교사의 책상에 놓고, 비어 있음을 보이려고 뒤집었다. 그물질을 하다 들어온 남자들이 기름옷 차림으로 벽을 따라 섰다. 아이들은 문 옆의 벽보에 적힌 두 선택지를 소리 내어 읽었다. 그는 앉아서 연필을 깎고 첫 번째 이름을 불렀다. 정오 무렵에는 명단 대부분에 표시가 되었고, 그는 배가 언제 떠나야 하는지 물어보라고 소년을 내려보냈다."
+ },
+ "te_late_start.18.t": {
+  "en": "The Second Ballot",
+  "ko": "두 번째 투표"
+ },
+ "te_late_start.19.a": {
+  "en": "Sign the terms.",
+  "ko": "조건에 서명하라."
+ },
+ "te_late_start.19.b": {
+  "en": "The terms cost too much. Turn them down.",
+  "ko": "조건의 대가가 너무 크다. 거절하라."
+ },
+ "te_late_start.19.d": {
+  "en": "Newfoundland has voted by a narrow margin to join us, and its delegation has agreed terms with ours. We would take over most of its debt, run its railway and its ferry to the mainland, and pay its government a grant for the first years. St. John's voted heavily against, and its merchants are asking London to stop the union. If we refuse the terms, Newfoundland will govern itself as a dominion.",
+  "ko": "뉴펀들랜드가 근소한 차이로 우리에게 합류하기로 투표했고, 그 대표단은 우리 대표단과 조건에 합의했다. 우리는 그 빚의 대부분을 떠안고, 철도와 본토행 연락선을 운영하며, 첫 몇 해 동안 그 정부에 보조금을 지급하게 된다. 세인트존스는 큰 표차로 반대했고, 그곳 상인들은 런던에 연합을 막아 달라고 청하고 있다. 우리가 조건을 거부하면 뉴펀들랜드는 자치령으로서 스스로를 다스릴 것이다."
+ },
+ "te_late_start.19.f": {
+  "en": "Points the Newfoundland delegation wants in writing, from the secretary's list:\\n\\nThe schools belong to the churches, and each church asks for a promise that its schools keep their public money.\\nMargarine is made and eaten all over the island. Canada forbids it, so the delegation asks for an exception.\\nThe railway loses money every winter, but the towns inland have no other way in, so it must not be closed to save the loss.\\nSalt fish is sold abroad through a single board, and the fishermen need five years' notice of any change.\\nVeterans have been promised the same pensions as Canada's, and they want to see the rates.",
+  "ko": "뉴펀들랜드 대표단이 서면으로 원하는 사항, 서기의 목록에서:\\n\\n학교는 교회 소속이며, 각 교회는 자기 학교가 공적 자금을 계속 받는다는 약속을 요청함.\\n마가린은 섬 전역에서 만들고 먹음. 캐나다는 이를 금지하므로 대표단은 예외를 요청함.\\n철도는 겨울마다 적자지만, 내륙 마을에는 다른 길이 없으므로 손실을 줄이려고 폐선해서는 안 됨.\\n염장 생선은 단일 위원회를 통해 해외에 판매되며, 어부들은 어떤 변경이든 5년 전에 통보받아야 함.\\n참전 군인들은 캐나다와 같은 연금을 약속받았으며, 지급액을 보고 싶어 함."
+ },
+ "te_late_start.19.t": {
+  "en": "A Tenth Province",
+  "ko": "열 번째 주"
+ },
+ "te_late_start.2.a": {
+  "en": "Send the army north. There is one government in Iran.",
+  "ko": "군대를 북으로 보내시오. 이란의 정부는 하나요."
+ },
+ "te_late_start.2.b": {
+  "en": "Let them govern themselves, inside Iran.",
+  "ko": "이란 안에서 스스로 다스리게 하시오."
+ },
+ "te_late_start.2.d": {
+  "en": "The Soviet army has gone from the north, and nothing now stands between our troops and the governments in Tabriz and Mahabad. Both came to power behind foreign soldiers. The Azerbaijan government has given land to tenants and schools to its own language, and the Kurds have a republic of their own around Mahabad. The army says it can be in both cities within days.",
+  "ko": "소련군이 북부에서 떠났고, 이제 우리 군대와 타브리즈, 마하바드의 정부 사이를 가로막는 것은 없다. 두 정부 모두 외국 군대를 등에 업고 권력을 잡았다. 아제르바이잔 정부는 소작인에게 땅을 주고 학교에서 자기네 말을 쓰게 했으며, 쿠르드족은 마하바드 일대에 자신들의 공화국을 세웠다. 군은 며칠 안에 두 도시에 들어갈 수 있다고 말한다."
+ },
+ "te_late_start.2.f": {
+  "en": "\\\"I drive the mail to Tabriz, so I see both posts. The boys on this side have new boots and the boys on that side have none. They ask me for cigarettes and what the other ones are saying. My sister's husband got four hectares from the Tabriz people last spring. He has barley in it. He wants to know whether he should put up a fence, and I told him to ask the government.\\\"",
+  "ko": "\\\"저는 타브리즈로 우편물을 나르니까 양쪽 초소를 다 봅니다. 이쪽 청년들은 새 군화를 신었고 저쪽 청년들은 군화가 없어요. 그들은 담배를 달라고 하고 저쪽이 뭐라고 하는지 묻습니다. 제 매부는 지난봄 타브리즈 사람들에게서 4헥타르를 받았어요. 거기에 보리를 심었지요. 울타리를 쳐야 하는지 알고 싶어 해서, 정부에 물어보라고 했습니다.\\\""
+ },
+ "te_late_start.2.t": {
+  "en": "The Road to Tabriz",
+  "ko": "타브리즈로 가는 길"
+ },
+ "te_late_start.21.a": {
+  "en": "Send them all, in the numbers the Allies agreed.",
+  "ko": "연합국이 합의한 수만큼 모두 보내라."
+ },
+ "te_late_start.21.b": {
+  "en": "Keep the miners and glassworkers, with their families.",
+  "ko": "광부와 유리공은 가족과 함께 남기라."
+ },
+ "te_late_start.21.c": {
+  "en": "Stop the trains. Those who are left may stay.",
+  "ko": "열차를 멈추라. 남은 사람은 머물러도 좋다."
+ },
+ "te_late_start.21.d": {
+  "en": "More than two million Germans still live in Bohemia and Moravia. Hundreds of thousands were driven over the border last summer, many of them on foot, and some were killed on the way. At Potsdam the Allies agreed that the rest may be moved to Germany in an orderly and humane way, and the Americans and the Soviets have said how many they will take. Every party in the government wants it finished this year. The mines and glassworks near the border have few other workers.",
+  "ko": "보헤미아와 모라비아에는 아직 200만 명이 넘는 독일인이 살고 있다. 지난여름 수십만 명이 국경 너머로 쫓겨났는데, 많은 이가 걸어서 갔고 일부는 도중에 살해되었다. 포츠담에서 연합국은 나머지를 질서 있고 인도적인 방식으로 독일에 옮길 수 있다고 합의했고, 미국과 소련은 몇 명을 받을지 밝혔다. 정부의 모든 정당은 올해 안에 끝내기를 원한다. 국경 부근의 광산과 유리 공장에는 다른 일꾼이 거의 없다."
+ },
+ "te_late_start.21.f": {
+  "en": "From the transport office, to the district commissions. Every train needs a list of names in three copies, a doctor's signature for each person on it, and food for the journey and two days beyond. The Americans will send back a train that arrives without heating. They will also send back a man who comes without his wife and children, so families are to be kept together from the assembly camp on. Two commissions asked whether to collect the house keys. Collect them, and tie on a label with the address.",
+  "ko": "수송국에서 지구 위원회들에게. 모든 열차에는 명단 3부, 탑승자 각자에 대한 의사의 서명, 여정과 그 뒤 이틀분의 식량이 필요함. 미국인들은 난방 없이 도착한 열차를 돌려보냄. 아내와 자녀 없이 온 남자도 돌려보내므로, 가족은 집결 수용소에서부터 함께 있게 할 것. 두 위원회가 집 열쇠를 거둘지 문의함. 거두고, 주소를 적은 꼬리표를 달 것."
+ },
+ "te_late_start.21.t": {
+  "en": "Trains to Bavaria",
+  "ko": "바이에른행 열차"
+ },
+ "te_late_start.22.a": {
+  "en": "Fill the trains until all of them have gone.",
+  "ko": "모두 떠날 때까지 열차를 채우라."
+ },
+ "te_late_start.22.b": {
+  "en": "Move those who want to go, and keep the workers we need.",
+  "ko": "가고 싶은 사람은 옮기고, 필요한 일꾼은 남기라."
+ },
+ "te_late_start.22.c": {
+  "en": "They may stay and become citizens, like anybody else.",
+  "ko": "남아서 누구나처럼 시민이 되어도 좋다."
+ },
+ "te_late_start.22.d": {
+  "en": "The Allies gave us the land up to the Oder and the Neisse to govern, and some two million Germans still live in the country, most of them there. They share it with Poles who have come from the center and from the provinces we lost to the Soviet Union. The British have agreed to take one and a half million people into their zone, and the Soviets the rest. The first trains and ships are ready at Szczecin. Settlers can have the farms once the Germans are gone, but the harvest has to be brought in by whoever is there.",
+  "ko": "연합국은 오데르강과 나이세강까지의 땅을 우리에게 관리하도록 맡겼고, 이 나라에는 아직 약 200만 명의 독일인이 살며 그 대부분은 그곳에 있다. 그들은 중부와 우리가 소련에 잃은 지방에서 온 폴란드인들과 그 땅을 함께 쓰고 있다. 영국은 150만 명을, 소련은 나머지를 자기 점령 지구에 받기로 했다. 첫 열차와 배가 슈체친에 준비되어 있다. 독일인이 떠나면 정착민이 농장을 가질 수 있지만, 수확은 거기 있는 누군가가 거두어야 한다."
+ },
+ "te_late_start.22.f": {
+  "en": "The house had been given to them on a stamped form, with the number painted on the gatepost to match. The mother set down the crate with the hens and knocked. An old woman in an apron opened the door, read the form without her glasses, held it farther off, read it again and stood aside. There was soup on the stove. The two of them moved a cot up to the attic, one at each end. The children found a sled in the barn and pulled it round the yard, where the snow had melted down to the cobbles.",
+  "ko": "그 집은 도장 찍힌 서류로 그들에게 주어졌고, 문기둥에는 그에 맞는 번호가 칠해져 있었다. 어머니는 암탉이 든 상자를 내려놓고 문을 두드렸다. 앞치마를 두른 노파가 문을 열고 안경 없이 서류를 읽더니, 더 멀리 들고 다시 읽고는 옆으로 비켜섰다. 화덕에는 수프가 있었다. 두 여자는 간이침대 하나를 양 끝에서 들고 다락으로 올렸다. 아이들은 헛간에서 썰매를 찾아, 눈이 녹아 자갈이 드러난 마당을 끌고 돌아다녔다."
+ },
+ "te_late_start.22.t": {
+  "en": "The Germans East of the Oder",
+  "ko": "오데르강 동쪽의 독일인"
+ },
+ "te_late_start.23.a": {
+  "en": "Everyone on the census list goes.",
+  "ko": "인구조사 명단에 있는 사람은 모두 보내라."
+ },
+ "te_late_start.23.b": {
+  "en": "Only those who joined the Volksbund.",
+  "ko": "폴크스분트에 가입한 사람만 보내라."
+ },
+ "te_late_start.23.c": {
+  "en": "Nobody goes for the language they speak.",
+  "ko": "쓰는 말 때문에 누구도 보내지 않겠다."
+ },
+ "te_late_start.23.d": {
+  "en": "At Potsdam the Allies named Hungary among the countries whose Germans may be moved to Germany, and the Control Commission wants to know how many to expect. The government's order of December takes in everyone who gave German as their language or nationality in the census of 1941. That is nearly half a million people. Many of their villages were settled in the 18th century. The first train left Budaörs in January. Several ministers would rather send only those who joined the Volksbund during the war.",
+  "ko": "포츠담에서 연합국은 자국의 독일인을 독일로 옮길 수 있는 나라에 헝가리를 포함시켰고, 연합국 관리 위원회는 몇 명을 예상해야 할지 알고 싶어 한다. 12월의 정부 명령은 1941년 인구조사에서 모어나 민족을 독일어·독일인이라고 답한 모든 사람을 대상으로 한다. 그 수는 거의 50만 명이다. 그들의 마을 상당수는 18세기에 세워졌다. 첫 열차는 1월에 부더외르시를 떠났다. 몇몇 장관은 전쟁 중 폴크스분트에 가입한 사람만 보내자고 한다."
+ },
+ "te_late_start.23.f": {
+  "en": "\\\"The man from the census asked what we speak at home, and my father said Swabian, because we do. He asked what we are, and my father said Hungarian, and that went in the other column. That was five years ago. Now the list is on the wall of the village hall, and it was made from the first column. My brother was in the Hungarian army on the Don. I took his papers to the committee. They were polite about it, and they wrote down the number of the regiment.\\\"",
+  "ko": "\\\"인구조사원이 집에서 무슨 말을 쓰느냐고 묻자, 아버지는 슈바벤어라고 했어요. 그 말을 쓰니까요. 무슨 민족이냐고 묻자 아버지는 헝가리인이라고 했고, 그건 다른 칸에 적혔어요. 5년 전 일이에요. 이제 마을 회관 벽에 명단이 붙었는데, 첫 번째 칸을 보고 만든 거예요. 오빠는 돈강의 헝가리군에 있었어요. 저는 오빠의 서류를 위원회에 가져갔어요. 그들은 정중했고, 연대 번호를 받아 적었어요.\\\""
+ },
+ "te_late_start.23.t": {
+  "en": "Who Counts as German?",
+  "ko": "누가 독일인인가?"
+ },
+ "te_late_start.24.a": {
+  "en": "No more trains until further notice.",
+  "ko": "별도의 통보가 있을 때까지 열차를 받지 말라."
+ },
+ "te_late_start.24.b": {
+  "en": "We agreed on a number. We will take it.",
+  "ko": "정한 수가 있다. 받겠다."
+ },
+ "te_late_start.24.d": {
+  "en": "Trains with Germans from the east are still coming into our zone. Our officers at the border report cars without stoves, and people taken off them ill from the cold. The towns of the zone have no rooms left, and there is too little coal for those who live there already. We agreed last year to take a fixed number, and fewer than that have come. We can close the border to the trains until further notice, or keep our word and take the rest.",
+  "ko": "동쪽에서 온 독일인을 태운 열차가 아직도 우리 점령 지구로 들어오고 있다. 국경의 우리 장교들은 난로 없는 객차와, 추위로 병들어 실려 내려오는 사람들을 보고한다. 점령 지구의 마을에는 빈방이 남아 있지 않고, 이미 거기 사는 사람들에게도 석탄이 모자란다. 우리는 작년에 정해진 수를 받기로 합의했고, 아직 그보다 적게 왔다. 별도의 통보가 있을 때까지 열차에 국경을 닫을 수도 있고, 약속을 지켜 나머지를 받을 수도 있다."
+ },
+ "te_late_start.24.f": {
+  "en": "Report of the medical officer at the reception camp. The night train was eleven hours late, with 1,600 people in it. We carried 43 to the hospital hut, most of them with frostbite of the feet, and there are 30 beds. The cars had straw but no stoves. The escort had asked for coal at two stations and was told that none was allotted to trains. We have blankets for one more train, not two. I ask that the next one be held where it is until there is heating in it.",
+  "ko": "수용소 의무관 보고. 야간 열차가 11시간 연착했으며 1,600명이 타고 있었음. 43명을 병동 막사로 옮겼는데 대부분 발 동상이며, 병상은 30개임. 객차에는 짚은 있었으나 난로는 없었음. 호송대는 두 역에서 석탄을 요청했으나 열차에 배정된 것이 없다는 답을 들었음. 담요는 열차 한 대분은 있으나 두 대분은 없음. 다음 열차는 난방이 갖춰질 때까지 현재 위치에 붙잡아 둘 것을 요청함."
+ },
+ "te_late_start.24.t": {
+  "en": "The Trains in Winter",
+  "ko": "겨울의 열차"
+ },
+ "te_late_start.25.a": {
+  "en": "Put them in every house with a room to spare.",
+  "ko": "빈방이 있는 집마다 들이라."
+ },
+ "te_late_start.25.b": {
+  "en": "Build huts for them, whatever it costs.",
+  "ko": "비용이 얼마가 들든 그들이 살 막사를 지으라."
+ },
+ "te_late_start.25.c": {
+  "en": "Each district must find its own way.",
+  "ko": "지구마다 알아서 방도를 찾으라."
+ },
+ "te_late_start.25.d": {
+  "en": "The trains bring people who were farmers, weavers and clerks in the east until this year. Most are women, children and the old, since many of the men are dead or prisoners. The cities are in ruins, so the newcomers are sent to the villages, where families bombed out of the cities already have the spare rooms. Farmers complain of strangers in their kitchens. The district offices ask what to do with the next train.",
+  "ko": "열차는 올해까지 동쪽에서 농부, 직조공, 직원이었던 사람들을 실어 온다. 남자 상당수가 죽거나 포로가 되어, 대부분은 여성, 아이, 노인이다. 도시는 폐허라서 새로 온 이들은 마을로 보내지는데, 그곳의 남는 방에는 이미 도시에서 폭격을 피해 온 가족들이 들어가 있다. 농부들은 부엌에 낯선 사람이 있다고 불평한다. 지구 관청은 다음 열차를 어떻게 해야 할지 묻고 있다."
+ },
+ "te_late_start.25.f": {
+  "en": "Heard in the line at a village shop:\\n\\n\\\"There are eleven of us in the house now, and one stove. We cook by the clock.\\\"\\n\\n\\\"She was a teacher in Silesia. She pulls beets for my cousin, and she is quicker at it than he is.\\\"\\n\\n\\\"They tell you what farms they had. If all of it were true, the east would have been bigger than Russia.\\\"\\n\\n\\\"My girl shares a school bench with one of theirs. She has started to talk like them.\\\"",
+  "ko": "마을 가게 줄에서 들은 말:\\n\\n\\\"이제 집에 열한 명인데 난로는 하나야. 시간 맞춰 밥을 해.\\\"\\n\\n\\\"그 여자는 슐레지엔에서 선생이었대. 내 사촌 밭에서 사탕무를 뽑는데, 사촌보다 손이 빨라.\\\"\\n\\n\\\"자기들이 어떤 농장을 가졌었는지 이야기하더라고. 그게 다 사실이면 동쪽은 러시아보다 컸겠어.\\\"\\n\\n\\\"우리 딸은 그 집 애랑 학교에서 같은 의자에 앉아. 말투가 그 애를 닮기 시작했어.\\\""
+ },
+ "te_late_start.25.t": {
+  "en": "A Room in Every House",
+  "ko": "집집마다 방 한 칸"
+ },
+ "te_late_start.26.a": {
+  "en": "Pass it. We need customers who can pay.",
+  "ko": "통과시키라. 값을 치를 수 있는 손님이 필요하다."
+ },
+ "te_late_start.26.b": {
+  "en": "They have not paid for the last war yet.",
+  "ko": "지난 전쟁 값도 아직 치르지 않았다."
+ },
+ "te_late_start.26.d": {
+  "en": "The agreement we signed with the British in December is before Congress. It lends them 3.75 billion dollars at 2%, to be repaid over fifty years from the end of 1951. In return they will let anyone who earns pounds change them for dollars, a year after the loan begins. The Treasury wants it passed, because Britain buys more from us than any other country and cannot pay. Its opponents say the last war's debts were never repaid.",
+  "ko": "우리가 12월에 영국과 서명한 협정이 의회에 올라가 있다. 영국에 2% 이율로 37억 5천만 달러를 빌려주고, 1951년 말부터 50년에 걸쳐 상환받는 내용이다. 그 대가로 영국은 대출이 시작되고 1년 뒤부터 파운드를 버는 사람이면 누구나 달러로 바꿀 수 있게 한다. 재무부는 통과를 원한다. 영국은 다른 어느 나라보다 우리 물건을 많이 사는데 값을 치를 수 없기 때문이다. 반대파는 지난 전쟁의 빚도 갚지 않았다고 말한다."
+ },
+ "te_late_start.26.f": {
+  "en": "To my representative in Congress. I keep a hardware store and I sold war bonds from the counter for three years, so I believe I may write to you about money. My customers ask why we should lend to a country that owes us from last time. My brother-in-law grows tobacco, and he says the British took a third of his crop before the war and will take none of it without dollars. We have both read the newspaper and we do not agree. I would like you to tell me what the interest comes to, and whether they have to spend the money here. I am not against it. I want to know before you vote, and I will put your answer up by the register.",
+  "ko": "의회의 저희 지역 의원님께. 저는 철물점을 하고 있으며 3년 동안 계산대에서 전쟁 채권을 팔았으니, 돈에 관해 편지를 드려도 되리라 생각합니다. 손님들은 지난번 빚도 남은 나라에 왜 돈을 빌려주느냐고 묻습니다. 제 처남은 담배를 재배하는데, 전쟁 전에는 영국이 자기 수확의 3분의 1을 사 갔고 달러가 없으면 하나도 못 사 간다고 합니다. 둘 다 신문을 읽었지만 의견이 다릅니다. 이자가 얼마가 되는지, 그 돈을 반드시 이 나라에서 써야 하는지 알려 주셨으면 합니다. 저는 반대하는 것이 아닙니다. 표결하시기 전에 알고 싶으며, 답장은 계산대 옆에 붙여 두겠습니다."
+ },
+ "te_late_start.26.t": {
+  "en": "A Loan to Britain",
+  "ko": "영국에 대한 차관"
+ },
+ "te_late_start.27.a": {
+  "en": "We have no better offer. Take it.",
+  "ko": "더 나은 제안은 없다. 받아들이라."
+ },
+ "te_late_start.27.b": {
+  "en": "Not on those terms.",
+  "ko": "그런 조건으로는 안 된다."
+ },
+ "te_late_start.27.d": {
+  "en": "Congress has passed the loan, and the first dollars can be drawn this month. They will pay for American wheat, cotton, tobacco and machinery until our exports recover. The terms are 2% over fifty years, and the pound must be convertible into dollars a year from now. The Treasury advises us to accept, since the reserves will not last without it. Members on both sides of the House dislike the terms.",
+  "ko": "의회가 차관을 통과시켰고, 이달에 첫 달러를 인출할 수 있다. 우리 수출이 회복될 때까지 미국산 밀, 면화, 담배, 기계의 값을 치를 돈이다. 조건은 50년에 2%이며, 파운드는 1년 뒤 달러로 태환되어야 한다. 재무부는 이것 없이는 보유고가 버티지 못하므로 수락하라고 권한다. 하원의 여야 의원 모두 조건을 못마땅해한다."
+ },
+ "te_late_start.27.f": {
+  "en": "The clerk had the ration office to herself until eight. She unlocked the cabinet, took out the new books and counted them into piles of fifty, turning every other pile so that the edges would not slip. Through the window she could see the queue, already past the chemist's. A man at the front was reading the newspaper aloud to the women behind him, and one of them asked him to go back and read the figure again. She put a rubber band round the last pile, wrote the total on a slip and set the date on the stamp. Then she went to open the door.",
+  "ko": "직원은 8시까지 배급 사무소를 혼자 썼다. 그녀는 캐비닛을 열어 새 배급표책을 꺼내고 50권씩 쌓았는데, 가장자리가 미끄러지지 않도록 한 무더기씩 번갈아 돌려 놓았다. 창밖으로는 이미 약국을 지나 늘어선 줄이 보였다. 앞쪽의 남자가 뒤에 선 여자들에게 신문을 소리 내어 읽고 있었고, 그중 한 사람이 그 숫자를 다시 읽어 달라고 했다. 그녀는 마지막 무더기에 고무줄을 두르고, 쪽지에 총계를 적고, 도장의 날짜를 맞췄다. 그러고는 문을 열러 갔다."
+ },
+ "te_late_start.27.t": {
+  "en": "The American Loan",
+  "ko": "미국의 차관"
+ },
+ "te_late_start.28.a": {
+  "en": "Then we import less and sell more.",
+  "ko": "그렇다면 덜 수입하고 더 팔자."
+ },
+ "te_late_start.28.d": {
+  "en": "Congress has voted down the loan. Our reserves have to pay for American wheat, cotton and machinery until our exports recover, and the Treasury expects to spend them faster than we earn. It has sent the Cabinet a list of imports that could be cut, starting with tobacco, films and gasoline for private cars.",
+  "ko": "의회가 차관을 부결시켰다. 수출이 회복될 때까지 미국산 밀, 면화, 기계의 값은 보유고로 치러야 하는데, 재무부는 버는 것보다 빨리 써 버릴 것으로 본다. 재무부는 담배, 영화, 자가용 휘발유를 비롯해 줄일 수 있는 수입품 목록을 내각에 보냈다."
+ },
+ "te_late_start.28.f": {
+  "en": "\\\"I am the buyer for this mill, and you are my spinners, so you should hear it from me. I had American cotton ordered through to the spring, and I have been told this morning there are no dollars for the second half of it. I can get Egyptian and I can get Indian. The Egyptian is dearer and the Indian is short, and you know better than I do what short staple does on these frames. We shall mix it. There will be more broken ends and I have asked that nobody's piecework be docked for them until we have the settings right. If you find a mixture that runs, come up and tell me which bale it was.\\\"",
+  "ko": "\\\"나는 이 공장의 구매 담당이고 여러분은 우리 방적공이니, 내게서 직접 들어야지요. 봄까지 쓸 미국산 면화를 주문해 두었는데, 오늘 아침 그 뒤쪽 절반에는 달러가 없다는 말을 들었습니다. 이집트산과 인도산은 구할 수 있습니다. 이집트산은 더 비싸고 인도산은 섬유가 짧은데, 짧은 섬유가 이 기계에서 어떻게 되는지는 여러분이 나보다 잘 알지요. 섞어 쓸 겁니다. 실이 더 자주 끊길 테니, 설정을 바로잡을 때까지는 그것 때문에 누구의 도급 임금도 깎지 말라고 요청해 두었습니다. 잘 돌아가는 배합을 찾으면 올라와서 어느 짐짝이었는지 알려 주세요.\\\""
+ },
+ "te_late_start.28.t": {
+  "en": "No Loan From Washington",
+  "ko": "워싱턴의 차관은 없다"
+ },
+ "te_late_start.29.a": {
+  "en": "Suspend it. No more dollars for pounds.",
+  "ko": "중단하라. 더는 파운드에 달러를 내주지 않는다."
+ },
+ "te_late_start.29.b": {
+  "en": "We gave our word. Keep paying.",
+  "ko": "우리는 약속했다. 계속 지급하라."
+ },
+ "te_late_start.29.c": {
+  "en": "The pound is worth less than we say. Lower it.",
+  "ko": "파운드의 가치는 우리 말만 못하다. 낮추라."
+ },
+ "te_late_start.29.d": {
+  "en": "Since the middle of July anyone who earns pounds has been able to change them for dollars, as the loan agreement requires. Countries that hold pounds have been doing it as fast as they can, and most of what was left of the American loan has gone in five weeks. The Treasury wants to suspend the exchange at once. The Americans have been told that we may have to.",
+  "ko": "7월 중순부터 차관 협정의 요구대로 파운드를 버는 사람은 누구나 달러로 바꿀 수 있게 되었다. 파운드를 보유한 나라들은 최대한 빨리 바꾸어 갔고, 남아 있던 미국 차관의 대부분이 5주 만에 사라졌다. 재무부는 당장 태환을 중단하고 싶어 한다. 미국 측에는 그래야 할지도 모른다고 알려 두었다."
+ },
+ "te_late_start.29.f": {
+  "en": "Remarks heard in the City of London.\\n\\n\\\"We had the Belgians on the telephone at nine and the Argentines at ten. All of them were very polite, and all of them wanted dollars.\\\"\\n\\n\\\"I've taken eleven orders to sell this morning and none to buy. I have stopped asking the clients why.\\\"\\n\\n\\\"My husband is at the Bank and he has slept there since Thursday. I took him a clean shirt.\\\"\\n\\n\\\"They'll have to stop it. My firm buys timber in dollars, so I hope they stop it after Friday.\\\"",
+  "ko": "런던 금융가에서 들은 말.\\n\\n\\\"아홉 시에는 벨기에 사람들, 열 시에는 아르헨티나 사람들이 전화했어요. 다들 아주 정중했고, 다들 달러를 원했지요.\\\"\\n\\n\\\"오늘 아침 매도 주문만 열한 건, 매수는 하나도 없었어. 이제 고객에게 이유도 안 물어.\\\"\\n\\n\\\"남편이 잉글랜드은행에 다니는데 목요일부터 거기서 자고 있어요. 깨끗한 셔츠를 가져다줬어요.\\\"\\n\\n\\\"중단할 수밖에 없겠지. 우리 회사는 달러로 목재를 사니까 금요일 지나서 중단했으면 좋겠는데.\\\""
+ },
+ "te_late_start.29.t": {
+  "en": "The Dollars Run Out",
+  "ko": "바닥나는 달러"
+ },
+ "te_late_start.3.a": {
+  "en": "Neither. Make it a free territory.",
+  "ko": "어느 쪽도 아니오. 자유 지구로 만드시오."
+ },
+ "te_late_start.3.b": {
+  "en": "The city is Italian. Give it to Italy.",
+  "ko": "그 도시는 이탈리아의 것이오. 이탈리아에 주시오."
+ },
+ "te_late_start.3.c": {
+  "en": "Yugoslavia fought on our side. Let them have it.",
+  "ko": "유고슬라비아는 우리 편에서 싸웠소. 그들에게 주시오."
+ },
+ "te_late_start.3.d": {
+  "en": "The peace treaty with Italy is ready but for one city. Trieste is mostly Italian, the villages around it are mostly Slovene, and Yugoslav troops hold the peninsula to the south. Our soldiers have kept the port since 1945 behind a line drawn in a week. Rome and Belgrade each want it. The other powers would accept a free territory under the United Nations, which neither of them asked for.",
+  "ko": "이탈리아와의 평화 조약은 도시 하나만 남기고 준비되었다. 트리에스테는 주민 대부분이 이탈리아인이고 주변 마을은 대부분 슬로베니아인이며, 남쪽 반도는 유고슬라비아군이 점령하고 있다. 우리 병사들은 1945년부터 일주일 만에 그은 선 뒤에서 항구를 지켜 왔다. 로마와 베오그라드 모두 그 도시를 원한다. 다른 강대국들은 어느 쪽도 요청하지 않은, 국제 연합 아래의 자유 지구라면 받아들일 것이다."
+ },
+ "te_late_start.3.f": {
+  "en": "Heard along the quay in Trieste:\\n\\n\\\"My father was born here under Vienna, I was born here under Rome, and my son was born last month under a British major.\\\"\\n\\n\\\"The ships used to come for the whole of Central Europe. Give the port to anyone who will bring them back.\\\"\\n\\n\\\"Our village is six kilometers up that hill, and nobody has asked us in Slovene.\\\"\\n\\n\\\"They print the ration cards in three languages now.\\\"",
+  "ko": "트리에스테 부두에서 들은 말:\\n\\n\\\"우리 아버지는 여기서 빈의 통치 아래 태어났고, 나는 로마 아래 태어났고, 내 아들은 지난달 영국군 소령 아래 태어났소.\\\"\\n\\n\\\"예전에는 중부 유럽 전체를 위해 배들이 드나들었소. 배들을 다시 불러올 자라면 누구에게든 항구를 주시오.\\\"\\n\\n\\\"우리 마을은 저 언덕 위로 6킬로미터인데, 아무도 슬로베니아어로 우리에게 물어보지 않았소.\\\"\\n\\n\\\"요즘은 배급표를 세 나라 말로 찍더군.\\\""
+ },
+ "te_late_start.3.t": {
+  "en": "Whose City Is Trieste?",
+  "ko": "트리에스테는 누구의 도시인가?"
+ },
+ "te_late_start.30.a": {
+  "en": "Fix it to the dollar and hold it there.",
+  "ko": "달러에 고정하고 거기에 묶어 두라."
+ },
+ "te_late_start.30.b": {
+  "en": "Give them the figure. We set our own rate.",
+  "ko": "수치는 제출하라. 금리는 우리가 정한다."
+ },
+ "te_late_start.30.c": {
+  "en": "Our money is our own business. Stay out.",
+  "ko": "우리 돈은 우리 일이다. 가입하지 말라."
+ },
+ "te_late_start.30.d": {
+  "en": "The International Monetary Fund, agreed at Bretton Woods in 1944, has asked its members to say what their currencies are worth in gold or American dollars. A member that holds to its figure can borrow from the Fund when its trade falls short, and may change the figure only for a good reason. Our bank can fix the currency to the dollar and follow American interest rates. It can also give the Fund its figure and go on setting the rate itself.",
+  "ko": "1944년 브레턴우즈에서 합의된 국제 통화 기금은 회원국에게 자국 통화가 금이나 미국 달러로 얼마인지 밝히라고 요청했다. 그 수치를 지키는 회원국은 무역이 부진할 때 기금에서 빌릴 수 있고, 타당한 이유가 있어야만 수치를 바꿀 수 있다. 우리 은행은 통화를 달러에 고정하고 미국 금리를 따를 수 있다. 기금에 수치를 제출하되 금리는 계속 스스로 정할 수도 있다."
+ },
+ "te_late_start.30.f": {
+  "en": "Questions the exporters have sent to the finance ministry, with its answers:\\n\\nWill the figure change next year? It can, but the Fund has to be asked first, and it will want to see our trade accounts.\\nCan we have dollars for machinery now? Apply on the usual form. The Fund lends to the government and not to firms.\\nWhy the dollar and not gold? The Americans sell gold to other governments at 35 dollars an ounce, so the one comes to the same as the other.\\nWho wrote the figure down? The bank proposed it from the rate it has been using, and the government signed it.",
+  "ko": "수출업자들이 재무부에 보낸 질문과 재무부의 답변:\\n\\n내년에 수치가 바뀌는가? 바뀔 수 있으나, 먼저 기금에 요청해야 하며 기금은 우리의 무역 계정을 보려 할 것임.\\n지금 기계를 살 달러를 받을 수 있는가? 기존 양식으로 신청할 것. 기금은 기업이 아니라 정부에 빌려줌.\\n왜 금이 아니라 달러인가? 미국은 다른 정부에 금을 온스당 35달러에 팔므로, 결국 같은 것임.\\n수치는 누가 적었는가? 은행이 그동안 써 온 환율에서 제안했고, 정부가 서명함."
+ },
+ "te_late_start.30.t": {
+  "en": "A Price for Our Money",
+  "ko": "우리 화폐의 값"
+ },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "ko": "가서명하시오. 도시는 이탈리아가 가져도 좋소."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "ko": "도시가 스스로 다스리게 하시오."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "ko": "우리는 아직 떠나지 않소."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "ko": "트리에스테는 국제 연합이 총독을 찾을 때까지 자유 지구로 남기로 되어 있었다. 그러나 총독 인선은 끝내 합의되지 않았고, 지난 9년 동안 우리 병사들이 도시를 관리해 왔다. 이제 런던의 이탈리아 사절과 유고슬라비아 사절에게는 가서명만 남은 문서가 있다. 이탈리아는 도시와 항구를 넘겨받는다. 유고슬라비아는 남쪽에 점령한 땅을 그대로 갖는다. 양쪽 모두 상대편 주민에게 학교와 신문을 약속한다. 어느 정부도 이것을 최종 국경이라 부르지 않을 것이다. 어느 쪽도 자국에서 그렇게 말할 수는 없기 때문이다."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "ko": "영국 수비대 인계 목록, 트리에스테, 1954년 10월:\\n\\n막사, 네 동. 열쇠는 수위에게 있음.\\n축구장, 한 곳. 골대는 연대 소유임.\\n개, 열한 마리. 우리 개는 아니나 먹이는 주었음.\\n영사기, 1947년부터 항만 사무소에서 빌려 씀. 반납할 것.\\n경찰 악대, 전원. 11월 급료를 누가 줄 것인지 알고 싶어 함."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "ko": "런던 각서"
+ },
+ "te_late_start.4.a": {
+  "en": "Two countries, India and Pakistan, as soon as it can be done.",
+  "ko": "인도와 파키스탄, 두 개의 나라를 가능한 한 빨리."
+ },
+ "te_late_start.4.b": {
+  "en": "One India, inside the Commonwealth.",
+  "ko": "영국 연방 안의 하나의 인도."
+ },
+ "te_late_start.4.c": {
+  "en": "Not yet. The viceroy stays.",
+  "ko": "아직은 아니오. 총독은 남소."
+ },
+ "te_late_start.4.d": {
+  "en": "We have promised India its independence and the viceroy now asks for a date. The Congress wants one country. The Muslim League wants Pakistan, made of the Muslim provinces of the northwest and the east, and will not join a government without it. The army that keeps order between them is Indian, and its officers do not know which country they will serve. A division would run through the middle of the Punjab.",
+  "ko": "우리는 인도에 독립을 약속했고, 총독은 이제 날짜를 묻는다. 국민회의는 하나의 나라를 원한다. 무슬림 연맹은 북서부와 동부의 무슬림 주로 이루어진 파키스탄을 원하며, 그것 없이는 정부에 참여하지 않겠다고 한다. 둘 사이의 질서를 지키는 군대는 인도인 군대이며, 장교들은 자신이 어느 나라를 섬기게 될지 모른다. 분할선은 펀자브 한가운데를 지나게 된다."
+ },
+ "te_late_start.4.f": {
+  "en": "Rules for the division of a district office's property, sent to all collectors:\\n\\nTypewriters go by number, three to the larger share and one to the smaller, because no one could agree on their condition.\\nLand records stay with the land, and copies are to be made before either side removes a page.\\nBooks go as sets, since half an encyclopedia is of use to nobody.\\nStaff may choose which government they will serve, and must say so in writing by the end of the month.",
+  "ko": "지방 관청 재산 분할 규칙, 모든 징세관에게 송부:\\n\\n타자기는 대수로 나눈다. 상태에 대해 누구도 합의하지 못했으므로 큰 몫에 세 대, 작은 몫에 한 대.\\n토지 기록은 땅에 남으며, 어느 쪽이든 한 장이라도 떼어 내기 전에 사본을 만든다.\\n책은 전집 단위로 간다. 백과사전 반 질은 누구에게도 쓸모가 없기 때문이다.\\n직원은 어느 정부를 섬길지 고를 수 있으며, 이달 말까지 서면으로 밝혀야 한다."
+ },
+ "te_late_start.4.t": {
+  "en": "A Date for India",
+  "ko": "인도의 독립 날짜"
+ },
+ "te_late_start.5.a": {
+  "en": "We will give up the mandate, and the plan can go ahead.",
+  "ko": "위임통치를 포기하겠소. 계획을 진행하시오."
+ },
+ "te_late_start.5.b": {
+  "en": "One state for everyone who lives there.",
+  "ko": "거기 사는 모두를 위한 하나의 국가요."
+ },
+ "te_late_start.5.c": {
+  "en": "We stay until both sides agree.",
+  "ko": "양측이 합의할 때까지 남겠소."
+ },
+ "te_late_start.5.d": {
+  "en": "A committee of the United Nations has proposed to divide Palestine into a Jewish state and an Arab one. The Jewish Agency accepts the plan. The Arab states and the Arab leaders in Palestine reject any division. We hold the country with a garrison that both sides now shoot at, and shiploads of refugees from the camps of Europe are turned back at its ports.",
+  "ko": "국제 연합의 한 위원회가 팔레스타인을 유대 국가와 아랍 국가로 나누자고 제안했다. 유대 기구는 이 안을 받아들인다. 아랍 국가들과 팔레스타인의 아랍 지도자들은 어떤 분할도 거부한다. 우리는 이제 양쪽 모두의 총격을 받는 수비대로 그 땅을 지키고 있으며, 유럽의 수용소에서 온 난민선들은 항구에서 되돌려 보내진다."
+ },
+ "te_late_start.5.d_again": {
+  "en": "Two years ago we told the United Nations that we would stay in Palestine until both sides agreed. They have not agreed. The plan to divide the country into a Jewish state and an Arab one is before the assembly again. The Jewish Agency still accepts it, and the Arab states and the Arab leaders in Palestine still reject it. Both sides still shoot at our garrison. The delegates say that they will not put the question to us a third time.",
+  "ko": "2년 전 우리는 국제 연합에 양측이 합의할 때까지 팔레스타인에 남겠다고 말했다. 그들은 합의하지 못했다. 그 땅을 유대 국가와 아랍 국가로 나누는 안이 다시 총회에 올라왔다. 유대 기구는 여전히 받아들이고, 아랍 국가들과 팔레스타인의 아랍 지도자들은 여전히 거부한다. 양쪽은 여전히 우리 수비대에 총을 쏜다. 대표들은 이 문제를 세 번째로 우리에게 묻지는 않겠다고 말한다."
+ },
+ "te_late_start.5.f": {
+  "en": "\\\"You asked me what I do here, so I will tell you. I stand on a pier at Haifa and I read out a rule. The people I read it to have been in one camp or another for six years. They listen very politely. Then we take them onto a different ship. Last night somebody blew up the bridge we came in by, and the baker who told us which road to take home was an Arab with a brother in the Jewish quarter. I should like to go home, sir.\\\"",
+  "ko": "\\\"제가 여기서 뭘 하느냐고 물으셨으니 말씀드리겠습니다. 저는 하이파의 부두에 서서 규정을 읽어 줍니다. 듣는 사람들은 6년 동안 이 수용소 저 수용소에 있던 이들입니다. 아주 정중하게 듣습니다. 그러고 나면 그들을 다른 배에 태웁니다. 어젯밤 누군가 우리가 타고 온 다리를 폭파했고, 돌아갈 길을 알려 준 빵집 주인은 유대인 구역에 형제를 둔 아랍인이었습니다. 저는 집에 가고 싶습니다.\\\""
+ },
+ "te_late_start.5.f_again": {
+  "en": "Notes left by one sergeant for the next, at the checkpoint on the Jaffa road.\\n\\nBoth sides know the times of the patrols, so change them. The boy who sells oranges is all right, and so is his uncle, but don't buy from the van. The wire by the culvert needs mending. It needed mending in the notes that were left for me, which I enclose. If a wedding comes through, count the cars in and count them out. The dog belongs to nobody and has been fed by four regiments. She sleeps in the sentry box and you will have to step over her.",
+  "ko": "야파 도로 검문소에서 한 하사가 후임에게 남긴 메모.\\n\\n양쪽 다 순찰 시간을 알고 있으니 바꿀 것. 오렌지 파는 소년은 괜찮고 그 삼촌도 괜찮지만, 그 화물차에서는 사지 말 것. 배수로 옆 철조망은 수리가 필요함. 내가 받은 메모에도 수리가 필요하다고 되어 있었으며, 그 메모를 동봉함. 결혼 행렬이 지나가면 들어오는 차를 세고 나가는 차를 셀 것. 개는 주인이 없고 네 개 연대가 먹여 왔음. 초소에서 자므로 넘어 다녀야 할 것임."
+ },
+ "te_late_start.5.t": {
+  "en": "The Mandate Comes Up for a Vote",
+  "ko": "위임통치령의 표결"
+ },
+ "te_late_start.6.a": {
+  "en": "Join the western zones into one republic.",
+  "ko": "서부 점령 지구들을 하나의 공화국으로 합치시오."
+ },
+ "te_late_start.6.b": {
+  "en": "Offer Moscow one Germany that joins neither side.",
+  "ko": "모스크바에 어느 편에도 서지 않는 하나의 독일을 제안하시오."
+ },
+ "te_late_start.6.c": {
+  "en": "Leave the zones as they are.",
+  "ko": "점령 지구를 그대로 두시오."
+ },
+ "te_late_start.6.d": {
+  "en": "Germany is still run in four zones, each by a foreign general, and the four generals no longer agree on anything that matters. The British and the French will put their zones together with ours if we lead. That would give most Germans a government of their own again, and leave the east to the Soviets. The other course is to offer Moscow one Germany, disarmed and outside every alliance.",
+  "ko": "독일은 여전히 네 개의 점령 지구로 나뉘어 각각 외국 장군이 통치하고 있으며, 네 장군은 이제 중요한 일에는 아무것도 합의하지 못한다. 우리가 앞장선다면 영국과 프랑스는 그들의 점령 지구를 우리 지구와 합칠 것이다. 그러면 독일인 대부분은 다시 자신의 정부를 갖게 되고, 동부는 소련에 남는다. 다른 길은 모스크바에 비무장에 어떤 동맹에도 속하지 않는 하나의 독일을 제안하는 것이다."
+ },
+ "te_late_start.6.d_again": {
+  "en": "Two years ago we left Germany as it was, in zones, each run by a foreign general. The British and the French have come back with the same offer. They will put their zones together with ours if we lead, and most Germans would have a government of their own again. The east would stay with the Soviets. The other course is still to offer Moscow one Germany, disarmed and outside every alliance. London and Paris say that they will not ask again.",
+  "ko": "2년 전 우리는 독일을 각각 외국 장군이 다스리는 점령 지구 상태로 그대로 두었다. 영국과 프랑스가 같은 제안을 들고 다시 왔다. 우리가 앞장서면 그들의 점령 지구를 우리 지구와 합치고, 독일인 대부분은 다시 자신의 정부를 갖게 된다. 동부는 소련에 남는다. 다른 길은 여전히 모스크바에 비무장에 어떤 동맹에도 속하지 않는 하나의 독일을 제안하는 것이다. 런던과 파리는 다시는 묻지 않겠다고 말한다."
+ },
+ "te_late_start.6.d_some": {
+  "en": "Germany is still run in zones by foreign generals, but they are no longer the four that we agreed on in 1945, because land there has changed hands since. Our allies will put what they still govern in the west together with ours if we lead, and the people there would have a government of their own again. A smaller Germany could be founded now. We could also wait, and keep governing ours alone.",
+  "ko": "독일은 여전히 외국 장군들이 점령 지구를 나누어 통치하고 있지만, 그 뒤로 땅의 주인이 바뀌었으므로 1945년에 합의한 네 나라는 이제 아니다. 우리가 앞장선다면 동맹국들은 서부에서 아직 다스리는 곳을 우리 지구와 합칠 것이며, 그곳 사람들은 다시 자신의 정부를 갖게 된다. 지금이라면 더 작은 독일을 세울 수 있다. 아니면 기다리며 우리 지구를 홀로 계속 다스릴 수도 있다."
+ },
+ "te_late_start.6.f": {
+  "en": "Minutes of the ministers of the western German states. The chair asked what the new country should be called, and the members agreed to leave this to the end. The member from the Ruhr said that the miners would ask first about bread and coal, and only then about a constitution. It was agreed that whatever is written now should be called provisional, so that the states of the east can join later. Coffee was provided by the American liaison office, and the secretary was asked to record the committee's thanks.",
+  "ko": "서독 여러 주 장관 회의록. 의장이 새 나라를 무엇이라 부를지 묻자, 위원들은 이 문제를 마지막에 다루기로 합의했다. 루르 출신 위원은 광부들이 먼저 빵과 석탄에 대해 묻고, 그다음에야 헌법에 대해 물을 것이라고 말했다. 동부의 주들이 나중에 합류할 수 있도록, 지금 쓰는 것은 무엇이든 잠정적이라 부르기로 합의했다. 커피는 미국 연락 사무소가 제공했으며, 서기에게 위원회의 감사를 기록하도록 요청했다."
+ },
+ "te_late_start.6.f_again": {
+  "en": "\\\"I live in Wiesbaden and my sister lives in Mainz. You can see her street from our side of the river. But that's the French zone, so for her birthday I need a paper, and the paper takes three weeks, and you have to put down what you are carrying. The first year I put down a cake, and the man asked me what was in it. The next year I wrote one cake, plum, and it was a different man, and he wanted to know which zone the plums were from.\\\"",
+  "ko": "\\\"저는 비스바덴에 살고 언니는 마인츠에 살아요. 우리 쪽 강가에서 언니네 거리가 보이지요. 하지만 거긴 프랑스 점령 지구라서 언니 생일에는 서류가 필요한데, 서류는 3주가 걸리고, 가져가는 물건을 적어야 해요. 첫해에는 케이크라고 적었더니 그 사람이 속에 뭐가 들었냐고 물었어요. 이듬해에는 자두 케이크 하나라고 적었는데, 다른 사람이었고, 자두가 어느 점령 지구에서 난 거냐고 묻더군요.\\\""
+ },
+ "te_late_start.6.t": {
+  "en": "West Germany or One Germany",
+  "ko": "서독이냐, 하나의 독일이냐"
+ },
+ "te_late_start.7.a": {
+  "en": "Refuse. We keep what we hold in the east.",
+  "ko": "거절하겠소. 동부에서 쥔 것은 지키겠소."
+ },
+ "te_late_start.7.b": {
+  "en": "Accept. A neutral Germany is worth a zone.",
+  "ko": "받아들이시오. 중립 독일은 점령 지구 하나의 값어치가 있소."
+ },
+ "te_late_start.7.d": {
+  "en": "The Americans offer to end the occupation. The zones would become one Germany, with one elected government, a small army, and no part in any alliance. It would keep the western powers' troops out of the country. It would also cost us our zone, where our friends are in office and could not hope to win a free vote.",
+  "ko": "미국이 점령을 끝내자고 제안한다. 점령 지구들은 선출된 하나의 정부와 소규모 군대를 가지고 어떤 동맹에도 참여하지 않는 하나의 독일이 된다. 그러면 서방 강대국의 군대는 그 나라에서 나간다. 우리 또한 점령 지구를 잃게 되는데, 그곳에서는 우리 친구들이 집권하고 있으며 자유 투표에서 이길 가망이 없다."
+ },
+ "te_late_start.7.f": {
+  "en": "To the member for foreign affairs, from the political adviser in Berlin. I have read the draft with our German comrades. They have asked me to say that they would obey a decision to accept it. They also asked how many of them we could find work for elsewhere. In my judgment a neutral Germany would trade with us, and would not thank us. I attach the figures for the power stations, rolling mills and rail lines still to be shipped.",
+  "ko": "외교 위원께, 베를린의 정치 고문으로부터. 독일 동지들과 함께 초안을 읽었습니다. 그들은 이를 받아들이기로 결정하면 따르겠다고 전해 달라고 했습니다. 또한 우리가 그들 중 몇 명에게나 다른 곳의 일자리를 마련해 줄 수 있느냐고 물었습니다. 제 판단으로는 중립 독일은 우리와 무역은 하겠지만 고마워하지는 않을 것입니다. 아직 실어 오지 않은 발전소, 압연 공장, 철도 노선의 수치를 첨부합니다."
+ },
+ "te_late_start.7.t": {
+  "en": "An Offer About Germany",
+  "ko": "독일에 관한 제안"
+ },
+ "te_late_start.8.a": {
+  "en": "Sign. The Republic keeps what it holds.",
+  "ko": "서명하시오. 공화국은 쥔 것을 지키오."
+ },
+ "te_late_start.8.b": {
+  "en": "The Indies are ours. Prepare the army.",
+  "ko": "동인도는 우리의 것이오. 군대를 준비하시오."
+ },
+ "te_late_start.8.d": {
+  "en": "The British are taking their troops out of Java and Sumatra and will hand the ports to us. The rest of both islands is run by the Republic of Indonesia, which has its own army, its own money and a president who worked with the Japanese. Its prime minister is willing to sign: we recognize the Republic on the islands it holds, and it joins a union under our crown. Our generals say they could take the plantations back in two weeks.",
+  "ko": "영국이 자바와 수마트라에서 군대를 철수하며 항구를 우리에게 넘겨줄 것이다. 두 섬의 나머지는 자체 군대와 화폐, 그리고 일본에 협력했던 대통령을 가진 인도네시아 공화국이 다스린다. 그 총리는 서명할 뜻이 있다. 우리가 공화국이 차지한 섬에서 공화국을 인정하면, 공화국은 우리 왕관 아래의 연합에 가입한다. 우리 장군들은 2주면 농장들을 되찾을 수 있다고 말한다."
+ },
+ "te_late_start.8.f": {
+  "en": "Dear Mother, we have been moved again and I may not write where. The road out of town belongs to us until four in the afternoon, and after that it belongs to them. The planter whose house we sleep in walks through his rows each morning and counts the trees they have tapped in the night. Our cook's son is with the others. She told us so herself, and then asked whether we wanted rice or bread. I am well, and we have dry blankets.",
+  "ko": "어머니께, 또 이동했는데 어디인지는 쓸 수 없습니다. 마을에서 나가는 길은 오후 4시까지는 우리 것이고, 그 뒤로는 그들 것입니다. 우리가 묵는 집의 농장주는 아침마다 나무 줄 사이를 걸으며 그들이 밤에 수액을 뽑아 간 나무를 셉니다. 우리 취사병 아주머니의 아들은 저쪽에 가 있습니다. 아주머니가 직접 말해 주고는, 밥으로 하겠느냐 빵으로 하겠느냐고 물었습니다. 저는 잘 지내고 마른 담요도 있습니다."
+ },
+ "te_late_start.8.t": {
+  "en": "Talks With the Republic",
+  "ko": "공화국과의 회담"
+ },
+ "te_late_start.9.a": {
+  "en": "Hand over the islands, but keep New Guinea.",
+  "ko": "섬들을 넘기되, 뉴기니는 지키시오."
+ },
+ "te_late_start.9.b": {
+  "en": "Hand over everything.",
+  "ko": "전부 넘기시오."
+ },
+ "te_late_start.9.c": {
+  "en": "Not one island more.",
+  "ko": "섬 하나도 더는 안 되오."
+ },
+ "te_late_start.9.d": {
+  "en": "The Republic of Indonesia is still there, and holding the rest of the Indies against it costs us more than they send home. The Americans would like to see us settle. The Republic asks for everything we still hold, down to the last island. We could give up all but New Guinea, whose people have little to do with Java and where some of our officials would like to stay.",
+  "ko": "인도네시아 공화국은 여전히 건재하고, 공화국에 맞서 동인도의 나머지를 지키는 비용은 그곳에서 보내오는 것보다 크다. 미국은 우리가 타결하기를 바란다. 공화국은 마지막 섬 하나까지 우리가 아직 차지한 모든 것을 요구한다. 주민이 자바와 별 관계가 없고 우리 관리 일부가 남고 싶어 하는 뉴기니만 빼고 모두 내줄 수도 있다."
+ },
+ "te_late_start.9.f": {
+  "en": "Inventory of the governor's residence, drawn up for the handover:\\n\\nPortraits of the governors, forty of them, are to be crated for Amsterdam because the new tenants have not asked for them.\\nThe clocks stay, as they are fixed to the walls.\\nThe silver has been counted twice by two clerks, one from each side, who both signed.\\nThe tennis court needs a new net, and the gardener has been told to ask the next government.",
+  "ko": "인계를 위해 작성한 총독 관저의 물품 목록:\\n\\n역대 총독 초상화 40점은 새 세입자가 달라고 하지 않았으므로 암스테르담으로 보내도록 상자에 넣을 것.\\n시계는 벽에 고정되어 있으므로 그대로 둠.\\n은식기는 양측에서 한 명씩 두 서기가 두 번 세었고 둘 다 서명함.\\n테니스장은 새 네트가 필요하며, 정원사에게는 다음 정부에 요청하라고 일러둠."
+ },
+ "te_late_start.9.t": {
+  "en": "The Last Flag in the Indies",
+  "ko": "동인도의 마지막 깃발"
+ },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "ko": "미국의 약속"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "ko": "미국의 군대와 달러와 외교관이 그 어느 때보다 많은 나라에 나가 있으며, 워싱턴은 그중 여러 나라에 약속을 했습니다."
+ },
+ "te_late_start_army_overruled": {
+  "en": "The Generals Overruled",
+  "ko": "묵살당한 장군들"
+ },
+ "te_late_start_army_overruled_desc": {
+  "en": "The army wanted to fight for land we gave up.",
+  "ko": "군은 우리가 포기한 땅을 위해 싸우기를 원했습니다."
+ },
+ "te_late_start_asked_again_tt": {
+  "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
+  "ko": "해당 국가가 지금 그대로 존속한다면 약 2년 뒤에 한 번 더 질문을 받게 됩니다. 그때의 답은 최종적입니다."
+ },
+ "te_late_start_bloc_commonwealth": {
+  "en": "The British Commonwealth",
+  "ko": "영국 연방"
+ },
+ "te_late_start_bloc_eastern": {
+  "en": "The Eastern Bloc",
+  "ko": "동구권"
+ },
+ "te_late_start_bloc_nato": {
+  "en": "NATO",
+  "ko": "북대서양 조약 기구"
+ },
+ "te_late_start_bloc_pan_american": {
+  "en": "The Pan-American Union",
+  "ko": "범미 연맹"
+ },
+ "te_late_start_caspian_garrison": {
+  "en": "Troops on the Caspian",
+  "ko": "카스피해의 주둔군"
+ },
+ "te_late_start_caspian_garrison_desc": {
+  "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
+  "ko": "우리 주둔군은 조약의 기한이 지나도록 이란 북부에 남아 있습니다."
+ },
+ "te_late_start_czech_all": {
+  "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
+  "ko": "1946년 3월부터 11월까지 약 130만 명의 독일인이 미국 점령 지구로, 80만 명이 소련 점령 지구로 떠납니다. 나머지는 일 때문에 남거나, 체코인·슬로바키아인과 결혼한 사람들입니다."
+ },
+ "te_late_start_czech_some": {
+  "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
+  "ko": "1946년 3월부터 11월까지 약 65만 명의 독일인이 미국 점령 지구로, 40만 명이 소련 점령 지구로 떠납니다. 100만 명 이상이 남습니다."
+ },
+ "te_late_start_east_germany": {
+  "en": "East Germany",
+  "ko": "동독"
+ },
+ "te_late_start_east_germany_adj": {
+  "en": "East German",
+  "ko": "동독"
+ },
+ "te_late_start_empty_farms": {
+  "en": "Empty Farms",
+  "ko": "빈 농장"
+ },
+ "te_late_start_empty_farms_desc": {
+  "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
+  "ko": "독일인들은 떠났고, 정부는 그들의 농장과 집을 정착민에게 나누어 줍니다."
+ },
+ "te_late_start_few_shops": {
+  "en": "Few Shops",
+  "ko": "드문 상점"
+ },
+ "te_late_start_few_shops_desc": {
+  "en": "Private trade has been banned since the early 1930s, and the plan puts steel before shops, cafés and repairs.",
+  "ko": "1930년대 초부터 민간 상업이 금지되었고, 계획은 상점, 카페, 수리업보다 강철을 앞세웁니다."
+ },
+ "te_late_start_fund_left": {
+  "en": "We do not join the Fund.",
+  "ko": "우리는 기금에 가입하지 않습니다."
+ },
+ "te_late_start_germans_stay": {
+  "en": "No organized transfer takes place. The Germans who are still here stay.",
+  "ko": "조직적인 이송은 없습니다. 아직 여기에 있는 독일인들은 남습니다."
+ },
+ "te_late_start_germany_offer": {
+  "en": "The Soviet Union decides whether to give up its zone. If it refuses, the western zones join without the east.",
+  "ko": "소련이 점령 지구를 포기할지 결정합니다. 거부하면 서부 점령 지구들이 동부 없이 합칩니다."
+ },
+ "te_late_start_germany_refused": {
+  "en": "The western zones join as West Germany, and our zone becomes East Germany.",
+  "ko": "서부 점령 지구들이 서독으로 합치고, 우리 점령 지구는 동독이 됩니다."
+ },
+ "te_late_start_germany_wait": {
+  "en": "The zones stay as they are. Germans in ours turn radical.",
+  "ko": "점령 지구는 그대로 남습니다. 우리 지구의 독일인들이 급진화합니다."
+ },
+ "te_late_start_germany_west": {
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ko": "영국과 프랑스 점령 지구가 미국 점령 지구와 합쳐 서독이 됩니다. 소련 점령 지구는 동독이 됩니다. 서독은 스스로 통치하지만, [concept_diplomatic_play]을 시작하거나 [concept_power_bloc]에 가입하거나 원자 폭탄을 만들 수 없습니다. 우리와 영국, 프랑스는 서독의 독립을 보장하며, 그곳에 군대를 주둔시킬 권리를 가집니다."
+ },
+ "te_late_start_germany_west_some": {
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ko": "아직 영국이나 프랑스의 손에 있는 서부 점령 지구가 각각 미국 점령 지구와 합쳐 서독이 됩니다. 소련이 아직 점령 지구를 쥐고 있으면, 그곳은 동독이 됩니다. 서독은 스스로 통치하지만, [concept_diplomatic_play]을 시작하거나 [concept_power_bloc]에 가입하거나 원자 폭탄을 만들 수 없습니다. 우리와 영국, 프랑스는 서독의 독립을 보장하며, 그곳에 군대를 주둔시킬 권리를 가집니다."
+ },
+ "te_late_start_germany_whole": {
+  "en": "The occupation zones become one independent Germany. We lose ours.",
+  "ko": "점령 지구들이 하나의 독립한 독일이 됩니다. 우리는 우리 지구를 잃습니다."
+ },
+ "te_late_start_gifts_from_abroad": {
+  "en": "Gifts from Abroad",
+  "ko": "해외에서 온 선물"
+ },
+ "te_late_start_gifts_from_abroad_desc": {
+  "en": "Jewish communities, most of all in the United States, raise money to house our new arrivals and to equip our army, and some governments help.",
+  "ko": "특히 미국의 유대인 공동체들이 새 이주자의 주거와 우리 군의 장비를 위해 모금하고, 몇몇 정부도 돕습니다."
+ },
+ "te_late_start_haganah": {
+  "en": "Haganah",
+  "ko": "하가나"
+ },
+ "te_late_start_home_and_college": {
+  "en": "Home and College",
+  "ko": "가정과 대학"
+ },
+ "te_late_start_home_and_college_desc": {
+  "en": "Many women who worked in the war plants have gone home, and the G.I. Bill is sending more than a million veterans to college.",
+  "ko": "군수 공장에서 일하던 많은 여성이 가정으로 돌아갔고, 제대군인원호법으로 100만 명이 넘는 참전 군인이 대학에 가고 있습니다."
+ },
+ "te_late_start_hungarian_all": {
+  "en": "From March to December 1946, about 170,000 Germans leave for the American zone. Another 54,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "ko": "1946년 3월부터 12월까지 약 17만 명의 독일인이 미국 점령 지구로 떠납니다. 1947년 9월부터 1948년 5월까지 또 5만 4천 명이 소련 점령 지구로 떠납니다."
+ },
+ "te_late_start_hungarian_some": {
+  "en": "From March to December 1946, about 85,000 Germans leave for the American zone. Another 27,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "ko": "1946년 3월부터 12월까지 약 8만 5천 명의 독일인이 미국 점령 지구로 떠납니다. 1947년 9월부터 1948년 5월까지 또 2만 7천 명이 소련 점령 지구로 떠납니다."
+ },
+ "te_late_start_india_dominion": {
+  "en": "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical.",
+  "ko": "인도가 자치령이 되어 하나로 남습니다. 북서부와 동부의 많은 무슬림이 급진화합니다."
+ },
+ "te_late_start_india_partition": {
+  "en": "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India.",
+  "ko": "인도와 파키스탄이 독립합니다. 파키스탄은 신드, 북서 변경, 발루치스탄, 서부 펀자브, 동부 벵골을 차지하고 카슈미르를 요구합니다. 펀자브를 가르는 선에 따라 라호르는 파키스탄에, 암리차르는 인도에 남습니다."
+ },
+ "te_late_start_india_wait": {
+  "en": "India stays under the viceroy, and a large part of the country turns against us. The question comes back in a year.",
+  "ko": "인도는 총독의 통치 아래 남고, 나라의 큰 부분이 우리에게 등을 돌립니다. 이 문제는 1년 뒤에 다시 제기됩니다."
+ },
+ "te_late_start_indies_hold": {
+  "en": "We keep the Dutch East Indies, and its people turn radical.",
+  "ko": "우리는 네덜란드령 동인도를 유지하며, 그곳 주민들은 급진화합니다."
+ },
+ "te_late_start_indies_refuse": {
+  "en": "The British hand their part of Java to the Dutch East Indies. We gain claims on Java and Sumatra, and there is no truce.",
+  "ko": "영국은 자바에서 맡던 지역을 네덜란드령 동인도에 넘깁니다. 우리는 자바와 수마트라에 대한 영유권을 얻으며, 휴전은 없습니다."
+ },
+ "te_late_start_indies_sign": {
+  "en": "We sign a two-year truce with Indonesia. The British hand their part of Java to the Dutch East Indies.",
+  "ko": "인도네시아와 2년 휴전에 서명합니다. 영국은 자바에서 맡던 지역을 네덜란드령 동인도에 넘깁니다."
+ },
+ "te_late_start_indies_transfer": {
+  "en": "Indonesia takes all of the Dutch East Indies except western New Guinea, and claims that.",
+  "ko": "인도네시아가 뉴기니 서부를 제외한 네덜란드령 동인도 전체를 차지하고, 뉴기니 서부도 요구합니다."
+ },
+ "te_late_start_iran_leave": {
+  "en": "Soviet troops leave Iran. Tehran will decide what to do about Tabriz and Mahabad before the year is out.",
+  "ko": "소련군이 이란에서 철수합니다. 테헤란은 연말까지 타브리즈와 마하바드를 어떻게 할지 결정합니다."
+ },
+ "te_late_start_iran_leave_alone": {
+  "en": "Soviet troops leave Iran.",
+  "ko": "소련군이 이란에서 철수합니다."
+ },
+ "te_late_start_iran_stay": {
+  "en": "The governments in Tabriz and Mahabad become our protectorates.",
+  "ko": "타브리즈와 마하바드의 정부가 우리의 피보호국이 됩니다."
+ },
+ "te_late_start_iran_stay_alone": {
+  "en": "Soviet troops stay in northern Iran.",
+  "ko": "소련군이 이란 북부에 남습니다."
+ },
+ "te_late_start_loan_declined": {
+  "en": "We borrow nothing and promise nothing.",
+  "ko": "우리는 아무것도 빌리지 않고 아무것도 약속하지 않습니다."
+ },
+ "te_late_start_loan_lent": {
+  "en": "Britain may borrow from us the worth of 9% of its yearly GDP. It repays 3.7% of the loan each year for 50 years from December 1951.",
+  "ko": "영국은 연간 GDP의 9%에 해당하는 금액을 우리에게서 빌릴 수 있습니다. 1951년 12월부터 50년 동안 매년 대출액의 3.7%를 상환합니다."
+ },
+ "te_late_start_loan_not_lent": {
+  "en": "Britain gets no loan.",
+  "ko": "영국은 대출을 받지 못합니다."
+ },
+ "te_late_start_loan_refused": {
+  "en": "No loan comes, and the pound does not have to be convertible in 1947.",
+  "ko": "대출은 오지 않으며, 파운드는 1947년에 태환될 필요가 없습니다."
+ },
+ "te_late_start_loan_terms": {
+  "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
+  "ko": "우리는 1951년 12월부터 50년 동안 매년 대출액의 3.7%를 상환합니다. 1947년 7월부터 파운드를 버는 사람은 누구나 달러로 바꿀 수 있습니다."
+ },
+ "te_late_start_nato_decline": {
+  "en": "We stay out of NATO.",
+  "ko": "우리는 나토에 참여하지 않습니다."
+ },
+ "te_late_start_nato_found": {
+  "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
+  "ko": "우리는 $identity_military_treaty_organization$ 유형의 세력 블록인 나토를 창설합니다. 공격받은 회원국은 다른 회원국들을 자기편으로 부를 수 있습니다. 블록은 무료 직권 2개를 받습니다."
+ },
+ "te_late_start_nato_invited": {
+  "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",
+  "ko": "벨기에, 영국, 캐나다, 덴마크, 프랑스, 아이슬란드, 이탈리아, 룩셈부르크, 네덜란드, 노르웨이, 포르투갈이 초청됩니다. 우리와 전쟁 중이거나 소련의 블록에 속한 국가는 초청하지 않으며, 인민 전선이 집권한 이탈리아도 초청하지 않습니다. 종속국은 지배국을 따르므로 단독으로 가입할 수 없습니다. 영국이 블록을 이끄는 경우, 가입하는 대신 우리에게 방위 조약을 요청할 수 있습니다."
+ },
+ "te_late_start_nato_join": {
+  "en": "We join NATO. If we are attacked, we can call the other members to our side, and they can call us.",
+  "ko": "우리는 나토에 가입합니다. 우리가 공격받으면 다른 회원국들을 우리 편으로 부를 수 있고, 그들도 우리를 부를 수 있습니다."
+ },
+ "te_late_start_nato_keep_bloc": {
+  "en": "We stay out of NATO and keep our own bloc.",
+  "ko": "우리는 나토에 참여하지 않고 우리 블록을 유지합니다."
+ },
+ "te_late_start_nato_none": {
+  "en": "NATO is not founded.",
+  "ko": "나토는 창설되지 않습니다."
+ },
+ "te_late_start_nato_pacts": {
+  "en": "We offer Britain and France a defensive pact each. NATO is not founded.",
+  "ko": "영국과 프랑스에 각각 방위 조약을 제안합니다. 나토는 창설되지 않습니다."
+ },
+ "te_late_start_nato_subjects_follow": {
+  "en": "Our subjects join NATO with us.",
+  "ko": "우리의 종속국들도 우리와 함께 나토에 가입합니다."
+ },
+ "te_late_start_newcomers_unhoused": {
+  "en": "Newcomers Without Rooms",
+  "ko": "방 없는 새 이주민"
+ },
+ "te_late_start_newcomers_unhoused_desc": {
+  "en": "Families from the east live in barns, bunkers and dance halls.",
+  "ko": "동쪽에서 온 가족들이 헛간, 방공호, 무도장에서 삽니다."
+ },
+ "te_late_start_newfoundland_asks": {
+  "en": "Canada is asked to take Newfoundland in as a province. It answers in nine months.",
+  "ko": "캐나다에 뉴펀들랜드를 하나의 주로 받아들여 달라고 요청합니다. 답은 9개월 뒤에 옵니다."
+ },
+ "te_late_start_newfoundland_dominion": {
+  "en": "Newfoundland becomes a dominion of Britain. It gets a government under the Crown and universal suffrage.",
+  "ko": "뉴펀들랜드가 영국의 자치령이 됩니다. 왕실 아래의 정부와 보통선거권을 갖게 됩니다."
+ },
+ "te_late_start_newfoundland_stays": {
+  "en": "Newfoundland stays a colony of Britain.",
+  "ko": "뉴펀들랜드는 영국의 식민지로 남습니다."
+ },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "ko": "보호받되 가담하지 않음"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "ko": "더 강한 국가가 이 나라를 방위하겠다고 약속하면서, 그 대가로 세력 블록에 가입하라고 요구하지는 않았습니다."
+ },
+ "te_late_start_pact_declined": {
+  "en": "There is no pact with the United States.",
+  "ko": "미국과의 조약은 없습니다."
+ },
+ "te_late_start_palestine_one_state": {
+  "en": "Palestine becomes one independent state with an Arab majority. Its Jewish population turns radical.",
+  "ko": "팔레스타인이 아랍인이 다수인 하나의 독립국이 됩니다. 유대계 주민은 급진화합니다."
+ },
+ "te_late_start_palestine_partition": {
+  "en": "Israel becomes independent in most of Palestine. Transjordan takes the hill country west of the Jordan and claims the rest. The Arab states become hostile to Israel.",
+  "ko": "이스라엘이 팔레스타인 대부분에서 독립합니다. 트란스요르단은 요르단강 서쪽의 산악 지대를 차지하고 나머지를 요구합니다. 아랍 국가들이 이스라엘에 적대적이 됩니다."
+ },
+ "te_late_start_palestine_stay": {
+  "en": "The garrison stays, and most of Palestine turns radical.",
+  "ko": "수비대가 남고, 팔레스타인 주민 대부분이 급진화합니다."
+ },
+ "te_late_start_parity_declared": {
+  "en": "We join the Fund, and our bank goes on setting its own rate.",
+  "ko": "우리는 기금에 가입하며, 우리 은행은 계속 자체 금리를 정합니다."
+ },
+ "te_late_start_parity_fixed": {
+  "en": "Our interest rate follows the American rate from now on. Any country whose money is tied to ours loses that tie.",
+  "ko": "이제부터 우리 금리는 미국 금리를 따릅니다. 우리 화폐에 묶여 있던 국가는 그 연결을 잃습니다."
+ },
+ "te_late_start_polish_all": {
+  "en": "From April 1946 to January 1947, about 1.2 million Germans leave for the British zone. Another 950,000 leave for the Soviet zone by October 1947.",
+  "ko": "1946년 4월부터 1947년 1월까지 약 120만 명의 독일인이 영국 점령 지구로 떠납니다. 1947년 10월까지 또 95만 명이 소련 점령 지구로 떠납니다."
+ },
+ "te_late_start_polish_some": {
+  "en": "From April 1946 to January 1947, about 600,000 Germans leave for the British zone. Another 480,000 leave for the Soviet zone by October 1947. More than a million stay.",
+  "ko": "1946년 4월부터 1947년 1월까지 약 60만 명의 독일인이 영국 점령 지구로 떠납니다. 1947년 10월까지 또 48만 명이 소련 점령 지구로 떠납니다. 100만 명 이상이 남습니다."
+ },
+ "te_late_start_pound_kept": {
+  "en": "Dollars for Pounds",
+  "ko": "파운드에 내준 달러"
+ },
+ "te_late_start_pound_kept_desc": {
+  "en": "We went on paying dollars for pounds when others expected us to stop.",
+  "ko": "우리는 남들이 중단할 것이라 예상했을 때에도 파운드를 달러로 바꿔 주었습니다."
+ },
+ "te_late_start_price_controls": {
+  "en": "Price and Credit Controls",
+  "ko": "가격 및 신용 통제"
+ },
+ "te_late_start_price_controls_desc": {
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
+  "ko": "전시 관청들이 여전히 가격을 정하고 상품을 배급하며 대출을 승인합니다. 그러는 동안에는 물가 상승률보다 낮은 금리가 대출을 늘리지 않습니다. AI 국가의 은행은 금리도 1946년 수준으로 유지합니다."
+ },
+ "te_late_start_red_army": {
+  "en": "The Red Army Stays",
+  "ko": "남아 있는 붉은 군대"
+ },
+ "te_late_start_red_army_desc": {
+  "en": "Soviet troops are still in Warsaw, Bucharest and Sofia, and Moscow means to keep the governments they brought to power.",
+  "ko": "소련군은 아직 바르샤바, 부쿠레슈티, 소피아에 있으며, 모스크바는 자신이 권좌에 앉힌 정부들을 유지할 생각입니다."
+ },
+ "te_late_start_refused_for_good_tt": {
+  "en": "This answer is final. We will not be asked again.",
+  "ko": "이 답은 최종적입니다. 다시는 질문을 받지 않습니다."
+ },
+ "te_late_start_stalins_order": {
+  "en": "Nobody Speaks First",
+  "ko": "아무도 먼저 말하지 않는다"
+ },
+ "te_late_start_stalins_order_desc": {
+  "en": "Most of those who might lead an opposition were shot or sent to the camps before the war, and the rest know it.",
+  "ko": "반대 세력을 이끌 만한 사람 대부분은 전쟁 전에 총살되거나 수용소로 보내졌고, 남은 사람들은 그것을 압니다."
+ },
+ "te_late_start_statute": {
+  "en": "Statute of Westminster",
+  "ko": "웨스트민스터 헌장"
+ },
+ "te_late_start_statute_desc": {
+  "en": "Under a law of 1931, no act of the British parliament applies to a dominion that hasn't asked for it.",
+  "ko": "1931년의 법에 따라, 영국 의회의 어떤 법률도 요청하지 않은 자치령에는 적용되지 않습니다."
+ },
+ "te_late_start_tabriz_army": {
+  "en": "Iran takes back all the land held by the governments in Tabriz and Mahabad.",
+  "ko": "이란이 타브리즈와 마하바드의 정부가 차지한 땅을 모두 되찾습니다."
+ },
+ "te_late_start_tabriz_autonomy": {
+  "en": "The governments in Tabriz and Mahabad stay, as protectorates of Iran.",
+  "ko": "타브리즈와 마하바드의 정부가 이란의 피보호국으로 남습니다."
+ },
+ "te_late_start_territories": {
+  "en": "Territories Asking to Stay",
+  "ko": "남기를 청하는 준주"
+ },
+ "te_late_start_territories_desc": {
+  "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
+  "ko": "1940년에 하와이 유권자 셋 중 둘이 주가 되기를 청했습니다. 푸에르토리코인 대부분은 자기 지사를 직접 뽑기를 원합니다."
+ },
+ "te_late_start_trade_clerks": {
+  "en": "Clerks Back at Their Desks",
+  "ko": "책상으로 돌아온 직원들"
+ },
+ "te_late_start_trade_clerks_desc": {
+  "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
+  "ko": "신용장과 선적 서류가 다시 오가고, 일을 아는 직원들은 서둘러 떠날 생각이 없습니다."
+ },
+ "te_late_start_trains_continue": {
+  "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",
+  "ko": "열차는 늦어도 1947년 11월까지 우리 점령 지구로 계속 옵니다. 계획한 인원이 다 오거나, 보내는 나라에 남은 독일인이 거의 없게 되면 열차는 더 일찍 멈춥니다."
+ },
+ "te_late_start_trains_stop": {
+  "en": "No more trains come to our zone after the turn of the year. The Germans who have not left by then stay where they are, unless they go to the Soviet zone.",
+  "ko": "해가 바뀐 뒤에는 우리 점령 지구로 열차가 더 오지 않습니다. 그때까지 떠나지 않은 독일인은 소련 점령 지구로 가지 않는 한 있던 곳에 남습니다."
+ },
+ "te_late_start_treaty_american_pact": {
+  "en": "The American Defense Pact",
+  "ko": "미국 방위 조약"
+ },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "ko": "미국과의 양해"
+ },
+ "te_late_start_treaty_anglo_egyptian": {
+  "en": "The Anglo-Egyptian Treaty",
+  "ko": "영국-이집트 조약"
+ },
+ "te_late_start_treaty_anglo_iraqi": {
+  "en": "The Anglo-Iraqi Treaty",
+  "ko": "영국-이라크 조약"
+ },
+ "te_late_start_treaty_anglo_portuguese": {
+  "en": "The Anglo-Portuguese Alliance",
+  "ko": "영국-포르투갈 동맹"
+ },
+ "te_late_start_treaty_anglo_turkish": {
+  "en": "The Tripartite Treaty of Ankara",
+  "ko": "앙카라 삼국 조약"
+ },
+ "te_late_start_treaty_austrian_transit": {
+  "en": "The Trieste Transit Agreement",
+  "ko": "트리에스테 통과 협정"
+ },
+ "te_late_start_treaty_bolivian_transit": {
+  "en": "The Treaty of Peace and Friendship of 1904",
+  "ko": "1904년 평화 우호 조약"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "ko": "영국과의 양해"
+ },
+ "te_late_start_treaty_bulgarian_armistice": {
+  "en": "The Bulgarian Armistice",
+  "ko": "불가리아 휴전 협정"
+ },
+ "te_late_start_treaty_china_theater": {
+  "en": "American Aid to China",
+  "ko": "미국의 대중국 원조"
+ },
+ "te_late_start_treaty_czechoslovak_transit": {
+  "en": "The Baltic Transit Agreement",
+  "ko": "발트해 통과 협정"
+ },
+ "te_late_start_treaty_dollar_peg": {
+  "en": "The Dollar Parity",
+  "ko": "달러 평가"
+ },
+ "te_late_start_treaty_ethiopian_transit": {
+  "en": "The Djibouti Railway Convention",
+  "ko": "지부티 철도 협약"
+ },
+ "te_late_start_treaty_finnish_armistice": {
+  "en": "The Moscow Armistice",
+  "ko": "모스크바 휴전 협정"
+ },
+ "te_late_start_treaty_franc_zone": {
+  "en": "The Franc Zone",
+  "ko": "프랑 지역"
+ },
+ "te_late_start_treaty_greek_aid": {
+  "en": "British Aid to Greece",
+  "ko": "영국의 그리스 원조"
+ },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "ko": "그리스에 관한 선언"
+ },
+ "te_late_start_treaty_hungarian_armistice": {
+  "en": "The Hungarian Armistice",
+  "ko": "헝가리 휴전 협정"
+ },
+ "te_late_start_treaty_hungarian_control": {
+  "en": "Allied Control Commission in Hungary",
+  "ko": "헝가리 연합국 관리 위원회"
+ },
+ "te_late_start_treaty_hungarian_transit": {
+  "en": "The Danube Statute",
+  "ko": "다뉴브강 규약"
+ },
+ "te_late_start_treaty_iberian": {
+  "en": "The Iberian Pact",
+  "ko": "이베리아 조약"
+ },
+ "te_late_start_treaty_iran_british": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "ko": "이란과의 삼국 동맹 조약"
+ },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "ko": "이란과의 삼국 동맹 조약"
+ },
+ "te_late_start_treaty_italian_armistice": {
+  "en": "The Italian Armistice",
+  "ko": "이탈리아 휴전 협정"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "ko": "이탈리아에 대한 미국의 약속"
+ },
+ "te_late_start_treaty_luxembourg_transit": {
+  "en": "The Belgium-Luxembourg Economic Union",
+  "ko": "벨기에-룩셈부르크 경제 동맹"
+ },
+ "te_late_start_treaty_mongolian_transit": {
+  "en": "The Soviet-Mongolian Trade Agreement",
+  "ko": "소련-몽골 무역 협정"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "ko": "오스트리아에 관한 모스크바 선언"
+ },
+ "te_late_start_treaty_paraguayan_transit": {
+  "en": "The Freedom of the Rivers",
+  "ko": "하천 항행의 자유"
+ },
+ "te_late_start_treaty_reykjavik": {
+  "en": "The Reykjavik Defense Agreement",
+  "ko": "레이캬비크 방위 협정"
+ },
+ "te_late_start_treaty_romanian_armistice": {
+  "en": "The Romanian Armistice",
+  "ko": "루마니아 휴전 협정"
+ },
+ "te_late_start_treaty_soviet_czechoslovak": {
+  "en": "The Soviet-Czechoslovak Treaty",
+  "ko": "소련-체코슬로바키아 조약"
+ },
+ "te_late_start_treaty_soviet_mongolian": {
+  "en": "The Soviet-Mongolian Protocol",
+  "ko": "소련-몽골 의정서"
+ },
+ "te_late_start_treaty_soviet_polish": {
+  "en": "The Soviet-Polish Treaty",
+  "ko": "소련-폴란드 조약"
+ },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "ko": "소련의 보호"
+ },
+ "te_late_start_treaty_soviet_yugoslav": {
+  "en": "The Soviet-Yugoslav Treaty",
+  "ko": "소련-유고슬라비아 조약"
+ },
+ "te_late_start_treaty_sterling_area": {
+  "en": "The Sterling Area",
+  "ko": "스털링 지역"
+ },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "ko": "스위스 상선대"
+ },
+ "te_late_start_treaty_swiss_transit": {
+  "en": "The Swiss Transit Agreement",
+  "ko": "스위스 통과 협정"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "ko": "트루먼 독트린"
+ },
+ "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "ko": "국제 연합이 총독을 찾을 때까지 우리 군대가 트리에스테를 다스립니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다. 이 문제는 1954년 10월에 다시 제기됩니다."
+ },
+ "te_late_start_trieste_independent": {
+  "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
+  "ko": "트리에스테가 독립국이 됩니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "ko": "트리에스테는 계속 우리의 통치 아래 남습니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다."
+ },
+ "te_late_start_west_germany": {
+  "en": "West Germany",
+  "ko": "서독"
+ },
+ "te_late_start_west_germany_adj": {
+  "en": "West German",
+  "ko": "서독"
+ }
+}

@@ -1,0 +1,82 @@
+key,place,state,tag,dedication,form,level,built,note
+royal_palace_of_kumasi,gone,,,,,,,The British blew it up in 1874
+mesha_stele,gone,,,,,,,In the Louvre: see trophies.csv
+bukgwan_victory_stele,gone,,,,,,,In Tokyo from 1905 to 2005: see trophies.csv
+royal_palace_of_benin,stands,,GBR,historic,,,,The British burned it in 1897 and Eweka II rebuilt it from 1914; it honors no crown of Britain's
+royal_palaces_of_abomey,stands,,FRA,historic,,,,Another people's crown under a colonial power
+klungkung_palace,stands,,IDN,historic,,,,Its gate survived 1908. Bali was the Republic's until the Dutch landed in March 1946
+red_fort,stands,,HND,historic,,,,The Mughals' and not the King-Emperor's; the trials of the Indian National Army were held there
+brandenburg_gate,stands,,GSV,,,,,In the Soviet sector
+temple_of_heaven,stands,,CHI,,,,,Peiping was the Nationalists'
+nikko_toshogu,stands,,JAP,,,,,
+todai_ji,stands,,JAP,,,,,
+alhambra,stands,,SPA,,,,,The other part of the state is Gibraltar
+borobudur,stands,,IDN,,,,,The Dutch held only Semarang
+old_city_of_sanaa,stands,,YEM,,,,,
+shibam,stands,,GBR,,,,,In the Hadhramaut under British protection
+shore_temple,stands,,HND,,,,,
+citadel_of_aleppo,stands,,SYR,,,,,
+changdeokgung,stands,,SKO,,,,,
+potala_palace,stands,,TIB,,,,,
+leshan_giant_buddha,stands,,CHI,,,,,
+temple_of_confucius,stands,,PCN,,,,,"Qufu lay in the Communists' part, between the railway towns"
+yungang_grottoes,stands,,CHI,,,,,Datong was the Nationalists'
+humble_administrators_garden,stands,,CHI,,,,,
+longmen_grottoes,stands,,CHI,,,,,Luoyang was the Nationalists'
+aachen_cathedral,stands,,GUK,,,,,
+walhalla,stands,BAVARIA,GUS,civic,hall_of_fame,5,1842,Built since 1836
+bunker_hill_monument,stands,MASSACHUSETTS,USA,war_memorial,obelisk,5,1843,Built since 1836
+obelisk_of_the_second_of_may,stands,NEW_CASTILE,SPA,war_memorial,obelisk,5,1840,Built since 1836
+muhammad_ali_mosque,stands,LOWER_EGYPT,EGY,religious,faith,10,1848,Built since 1836
+nelsons_column,stands,HOME_COUNTIES,GBR,war_memorial,column,5,1843,Built since 1836
+washington_monument,stands,DISTRICT_OF_COLUMBIA,USA,republic,obelisk,10,1884,Built since 1836
+nineveh_library,stands,,,,,,,Dug from 1847; the reliefs and tablets are in London
+winged_victory_of_samothrace,gone,,,,,,,In the Louvre: see trophies.csv
+vindolanda_tablets,buried,,,,,,,Found in 1973
+troy_hisarlik,stands,,,,,,,Dug from 1871
+mycenae_grave_circle,stands,,,,,,,Dug in 1876
+pergamon_altar,stands,,,,,,,Dug from 1878; the frieze is in Leningrad
+deir_el_bahari_cache,stands,,,,,,,Found by 1881
+ishtar_gate_babylon,stands,,,,,,,Dug from 1902; the gate is in Berlin
+palace_of_knossos,stands,,,,,,,Dug from 1900
+antikythera_mechanism,stands,,,,,,,Raised in 1901
+oseberg_ship,stands,,,,,,,Dug in 1904
+machu_picchu,stands,,PEU,,,,,Dug from 1912
+bust_of_nefertiti,gone,,,,,,,In Wiesbaden: see trophies.csv
+mohenjo_daro,stands,,,,,,,Dug from 1922
+tomb_of_tutankhamun,stands,,,,,,,Opened in 1922
+royal_cemetery_at_ur,stands,,IRQ,,,,,Dug from 1926
+sanxingdui_pits,buried,,,,,,,The first jades turned up in 1929 and the pits in 1986
+sutton_hoo,stands,,,,,,,Dug in 1939
+lascaux_caves,stands,,,,,,,Found in 1940
+nag_hammadi_library,buried,,,,,,,Farmers dug it up in December 1945 but no scholar knew of it until later in 1946
+dead_sea_scrolls,buried,,,,,,,Found in 1947
+tomb_of_pakal,buried,,,,,,,Found in 1952
+mawangdui_tombs,buried,,,,,,,Dug in 1972
+terracotta_army,buried,,,,,,,Found in 1974
+tomb_of_philip_ii,buried,,,,,,,Found in 1977
+tomb_of_marquis_yi,buried,,,,,,,Found in 1977
+royal_tombs_of_sipan,buried,,,,,,,Found in 1987
+otzi_the_iceman,buried,,,,,,,Found in 1991
+caral_supe,buried,,,,,,,Seen in 1905 and 1948 and understood in the 1990s
+gobekli_tepe,buried,,,,,,,Dug from 1995
+olympia,stands,,,,,,,Dug from 1875
+delphi,stands,,,,,,,Dug from 1892
+sidon_necropolis,stands,,,,,,,Dug in 1887; the sarcophagi are in Istanbul
+villa_of_the_papyri,buried,,,,,,,Found by tunnel in 1750 and mostly still buried today
+tomb_of_alexander,buried,,,,,,,Never found
+pompeii,stands,,,,,,,Dug since 1748
+ephesus,stands,,,,,,,Dug from 1863
+tikal,stands,,GUA,,,,,Known since 1848
+chichen_itza,stands,,,,,,,Dug from 1924
+teotihuacan,stands,,,,,,,Dug from 1905
+monte_alban,stands,,,,,,,Dug from 1931
+leptis_magna,stands,,GBR,,,,,Dug by the Italians from 1920; Tripolitania was under British administration
+cyrene,stands,,GBR,,,,,Cyrenaica was under British administration
+merida_theatre,stands,,,,,,,Dug from 1910
+chogha_zanbil,buried,,,,,,,Seen from the air in 1935 and dug from 1951
+hattusa,stands,,,,,,,Dug from 1906
+mount_nemrut,stands,,,,,,,Found in 1881
+mogao_caves,stands,,,,,,,The library cave was opened in 1900
+khajuraho,stands,,,,,,,Known since 1838
+hampi,stands,,,,,,,Known since 1800

@@ -1,0 +1,142 @@
+﻿# The early Cold War, continued (docs/cold_war_method.md). Each event is sent once, near its date, and only while the world
+# still has what it is about. common/scripted_effects/te_ecw_korea_effects.txt keeps the Korean part.
+
+on_monthly_pulse = {
+	on_actions = {
+		te_ecw_quarrels_month
+	}
+}
+
+te_ecw_quarrels_month = {
+	trigger = {
+		game_date >= 1946.8.1
+		game_date < 1958.1.1
+	}
+	effect = {
+		# The Soviet note on the Straits reached Ankara on August 7, 1946
+		if = {
+			limit = {
+				game_date < 1947.8.1
+				NOT = { has_global_variable = te_ecw_sent_28 }
+				c:TUR ?= {
+					is_subject = no
+					te_ecw_in_moscows_camp = no
+				}
+				c:RUS ?= {
+					is_subject = no
+					NOT = { has_war_with = c:TUR }
+				}
+			}
+			set_global_variable = te_ecw_sent_28
+			c:RUS = { trigger_event = { id = te_ecw.28 days = 4 popup = yes } }
+		}
+
+		# Twelve ministers resigned in Prague on February 20, 1948
+		if = {
+			limit = {
+				game_date >= 1948.2.1
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_ecw_sent_32 }
+				te_ecw_powers_at_war = no
+				exists = c:RUS
+				c:CZH ?= {
+					is_subject = no
+					is_at_war = no
+					is_revolutionary = no
+					te_ecw_is_communist = no
+					has_law = law_type:law_universal_suffrage
+					ig:ig_trade_unions ?= { is_in_government = yes }
+				}
+			}
+			set_global_variable = te_ecw_sent_32
+			c:CZH = { trigger_event = { id = te_ecw.32 days = 19 popup = yes } }
+		}
+
+		# Italy voted on April 18, 1948
+		if = {
+			limit = {
+				game_date >= 1948.3.1
+				game_date < 1948.4.1
+				NOT = { has_global_variable = te_ecw_sent_37 }
+				c:ITA ?= { te_ecw_italy_votes = yes }
+			}
+			set_global_variable = te_ecw_sent_37
+			c:ITA = { trigger_event = { id = te_ecw.37 days = 14 popup = yes } }
+			c:USA ?= {
+				if = {
+					limit = { NOT = { has_war_with = c:ITA } }
+					trigger_event = { id = te_ecw.35 days = 2 popup = yes }
+				}
+			}
+			c:RUS ?= {
+				if = {
+					limit = { NOT = { has_war_with = c:ITA } }
+					trigger_event = { id = te_ecw.36 days = 2 popup = yes }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_variable = te_ecw_sent_37
+				game_date >= 1948.4.1
+				NOT = { has_global_variable = te_ecw_sent_38 }
+			}
+			set_global_variable = te_ecw_sent_38
+			te_ecw_italy_counts = yes
+		}
+
+		# Moscow called its advisers home from Yugoslavia on March 18, 1948. It was a quarrel between two men, so both have
+		# to be there
+		if = {
+			limit = {
+				game_date >= 1948.3.1
+				game_date < 1953.1.1
+				NOT = { has_global_variable = te_ecw_sent_40 }
+				c:RUS ?= {
+					is_power_bloc_leader = yes
+					ruler ?= { has_template = te_late_start_RUS_joseph_stalin }
+				}
+				c:YUG ?= {
+					is_subject = no
+					is_at_war = no
+					te_ecw_in_moscows_camp = yes
+					ruler ?= { has_template = te_late_start_YUG_josip_broz_tito }
+				}
+			}
+			set_global_variable = te_ecw_sent_40
+			c:RUS = { trigger_event = { id = te_ecw.40 days = 17 popup = yes } }
+		}
+
+		# South Korea voted on May 10, 1948
+		if = {
+			limit = {
+				game_date >= 1948.4.1
+				OR = {
+					game_date < 1951.1.1
+					has_global_variable = te_late_start_refused_korea
+				}
+				NOT = { has_global_variable = te_ecw_sent_45 }
+				NOT = { has_global_variable = te_late_start_later_korea }
+				te_ecw_korea_is_split = yes
+			}
+			set_global_variable = te_ecw_sent_45
+			c:USA = { trigger_event = { id = te_ecw.45 popup = yes } }
+		}
+		te_ecw_korea_month = yes
+		if = {
+			limit = {
+				game_date >= 1949.1.1
+				global_var:te_ecw_korea ?= 2
+				NOT = { has_global_variable = te_ecw_checked_koreas }
+			}
+			set_global_variable = te_ecw_checked_koreas
+			if = {
+				limit = { c:SKO ?= { is_subject = no } }
+				debug_log = "TE_SELF_CHECK OK late_start_koreas"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_koreas (South Korea should be nobody's subject since August 1948)"
+			}
+		}
+	}
+}

@@ -1,0 +1,759 @@
+﻿# Vanilla journal entries about events that were over by 1946 and that nothing else would keep from opening. Each is
+# replaced by an entry that never shows and never opens, as vanilla's own je_global_test is written. Entries with a
+# "done" flag of their own are closed through it in common/history/extra_history.txt instead.
+
+# The scramble was over by 1914.
+REPLACE:je_scramble_for_africa = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The settling of the American West.
+REPLACE:je_american_west_migration = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Unification before 1871. Germany's division has its own events (te_late_start.6 and .7).
+REPLACE:je_german_unification_idea = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_german_unification
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Balkan nations have their own states.
+REPLACE:je_balkan_national_awakenings = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Moldavia and Wallachia united in 1859.
+REPLACE:je_unite_the_principalities = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Bulgaria's army building before 1912.
+REPLACE:je_prussia_of_the_balkans = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The settling of Hokkaido.
+REPLACE:je_taming_the_north = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Poland under the partitions.
+REPLACE:je_christ_of_nations = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_poland
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Taiping rebellion.
+REPLACE:je_heavenly_kingdom_main = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_qing
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The missions of the treaty-port years.
+REPLACE:je_chinese_missions = {
+	icon = "gfx/interface/icons/religion_icons/protestant.dds"
+	group = je_group_qing
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The years before 1914.
+REPLACE:je_belle_epoque = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_crises
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Tried in the 1920s and given up.
+REPLACE:je_prohibition = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Habsburg building project in Vienna.
+REPLACE:je_kaiserforum = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Yugoslavia exists.
+REPLACE:je_yugoslavia = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Federate Australia. Federation was in 1901.
+REPLACE:je_australia = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Reform the Indies. The end of the Cultivation System, 1870.
+REPLACE:je_reform_indies = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Establish Colonial Administration. Its text says the Scramble for Africa is under way.
+REPLACE:je_colonial_administration = {
+	icon = "gfx/interface/icons/invention_icons/colonization.dds"
+	group = je_group_foreign_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The first fascists. Closing it with its flag would make fascist leaders likelier everywhere.
+REPLACE:je_fascism_1 = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Megali Idea. Its flag keeps it from opening, but Greece would still see it as an inactive entry.
+REPLACE:je_greek_nationalism = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Italy's unification, over by 1871.
+REPLACE:je_risorgimento = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Poland and Lithuania as one state again.
+REPLACE:je_poland_lithuania = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_poland
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Natural Borders of France. Annexing the Rhineland's left bank.
+REPLACE:je_french_natural_borders = {
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	group = je_group_france_expansion
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Confederation of the Rhine. Napoleon's German client state, offered to each occupying power.
+REPLACE:je_confederation_of_the_rhine = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_france_expansion
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Nihilist Movement. Russian nihilism of the 1860s.
+REPLACE:je_nihilist_movement = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Hidden Domain. The rivalry over the Ryukyus was settled in the 1870s.
+REPLACE:je_ryukyu_rivalry = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Brazilian Naval Power. Asks for 40 years as South America's first navy.
+REPLACE:je_brazil_navy = {
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	group = je_group_brazil
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The River of Coffee. The coffee boom before 1930.
+REPLACE:je_agricultural_development = {
+	icon = "gfx/interface/icons/goods_icons/coffee.dds"
+	group = je_group_brazil
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Coffee with Milk. The oligarchs' republic that ended in 1930.
+REPLACE:je_coffee_with_milk = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_brazil
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Christ the Redeemer. The statue was finished in 1931.
+REPLACE:je_cristo_redentor = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_brazil
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Populist Unrest. Vargas's rise in 1930.
+REPLACE:je_populist_unrest = {
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+	group = je_group_brazil
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Donghak Movement. The peasant movement of 1894.
+REPLACE:je_donghak_movement = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Ruler of the East. Vladivostok, 1860.
+REPLACE:je_the_eastern_border = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_russia_expansion
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Conquest of Turkestan, by the Tsar's empire.
+REPLACE:je_conquest_of_central_asia = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_russia_expansion
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Ständestaat. Dollfuss's state of 1934.
+REPLACE:je_standestaat = {
+	icon = "gfx/interface/icons/law_icons/corporate_state.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Balkan League of 1912. The start's flag eastern_crisis_happened would open it.
+REPLACE:je_the_balkan_league = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Federal Solution, for the Habsburg lands.
+REPLACE:je_danubian_federation = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Economic Regeneration. Regeneracionismo of the 1890s.
+REPLACE:je_spa_economic_regeneration_master = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_spa_economic_regeneration
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Iberian Union, one crown for Spain and Portugal.
+REPLACE:je_iberia = {
+	icon = "gfx/interface/icons/invention_icons/nationalism.dds"
+	group = je_group_iberia
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Glorious Eden: the Pena Palace. Finished in 1854.
+REPLACE:je_pena_palace = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Gran Teatro. Finished in 1915.
+REPLACE:je_gran_teatro = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Atocha Railway Station. Finished in 1892.
+REPLACE:je_atocha_railway = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Old Empire. A road to a new United Kingdom of Portugal and Brazil.
+REPLACE:je_portugal_and_brazil = {
+	icon = "gfx/interface/icons/invention_icons/navigation.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Perla del Mar de Oriente: the Spanish Philippines.
+REPLACE:je_philippines_main = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Whether the Philippines become one nation, months before independence.
+REPLACE:je_filipino_ethnogenesis = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Our Fortunate Regeneration. The Regeneration of 1851.
+REPLACE:je_portugal_regeneration = {
+	icon = "gfx/interface/icons/invention_icons/philosophical_pragmatism.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Além-mar Africano. Leads to the Pink Map of 1886.
+REPLACE:je_portuguese_colonialism = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Eye for an Eye. The war of 1859.
+REPLACE:je_conquest_of_tetouan = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Two Spains: Carlists against liberals.
+REPLACE:je_the_two_spains = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Government of Chōsen. Japan had lost Korea four months before.
+REPLACE:je_colonize_korea = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Corporate Empire: the zaibatsu, which the occupation was breaking up.
+REPLACE:je_zaibatsu = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Western Border: russification.
+REPLACE:je_russification = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The Forest of Bayonets. The Congress of Vienna's order and the revolutions of 1848.
+REPLACE:je_forest_of_bayonets = {
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Jack the Ripper, 1888.
+REPLACE:je_serial_killer = {
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	group = je_group_crises
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The confederation of 1867. Newfoundland's vote on joining Canada has its own events (te_late_start.18 and .19).
+REPLACE:je_canada = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}

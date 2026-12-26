@@ -1,0 +1,212 @@
+﻿# The transfers of Germans out of Czechoslovakia, Poland and Hungary, 1946 to 1948. Numbers, dates and sources:
+# docs/transfers_method.md. Events te_late_start.21 to .25.
+#
+# Variables
+#   the sender (a country)  te_late_start_transfer (1 for everybody the Allies planned for, 0.5 for some)
+#   its states              te_late_start_transfer_from
+#   a zone (a country)      te_late_start_trains_go_on
+#   its states              te_late_start_arrived (people so far)
+# The main mod's refugees move the people (te_demog_rf_move), which books them at both ends in its census with the ages of
+# refugees. Its locals are te_rf_*, ours te_ls_*.
+
+# Country scope, the sender. SHARE is of the planned numbers.
+te_late_start_transfer_begins = {
+	set_variable = { name = te_late_start_transfer value = $SHARE$ }
+	every_scope_state = {
+		limit = { any_scope_pop = { culture = cu:cm_german } }
+		set_variable = te_late_start_transfer_from
+	}
+}
+
+# Country scope (Poland, Czechoslovakia): the farms and houses left behind draw settlers
+te_late_start_transfer_empties_farms = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_BOHEMIA
+				state_region = s:STATE_MORAVIA
+				state_region = s:STATE_LOWER_SILESIA
+				state_region = s:STATE_POMERANIA
+				state_region = s:STATE_BRANDENBURG
+				state_region = s:STATE_EAST_PRUSSIA
+			}
+		}
+		add_modifier = { name = te_late_start_empty_farms years = 5 is_decaying = yes }
+	}
+}
+
+# Global scope, monthly (te_late_start_transfers in the on_actions file): the month before's trains on every route
+te_late_start_transfer_month = {
+	# Czechoslovakia to the American zone, January 25 to October 1946: 1.3 million
+	if = {
+		limit = {
+			OR = {
+				game_date < 1946.11.15
+				c:GUS ?= { te_late_start_trains_go_on = yes }
+			}
+		}
+		te_late_start_transfer_route = { FROM = CZH TO = GUS PEOPLE = 145000 }
+	}
+	# and to the Soviet zone, June to October 1946: 800,000
+	if = {
+		limit = {
+			game_date >= 1946.6.15
+			game_date < 1946.11.15
+		}
+		te_late_start_transfer_route = { FROM = CZH TO = GSV PEOPLE = 160000 }
+	}
+	# Poland to the British zone, February 28 to December 23, 1946: 1.19 million
+	if = {
+		limit = {
+			game_date >= 1946.3.15
+			OR = {
+				game_date < 1947.1.15
+				c:GUK ?= { te_late_start_trains_go_on = yes }
+			}
+		}
+		te_late_start_transfer_route = { FROM = POL TO = GUK PEOPLE = 119000 }
+	}
+	# and to the Soviet zone, July to November 1946, 428,000, and April to September 1947, 530,000
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					game_date >= 1946.7.15
+					game_date < 1946.12.15
+				}
+				AND = {
+					game_date >= 1947.4.15
+					game_date < 1947.10.15
+				}
+			}
+		}
+		te_late_start_transfer_route = { FROM = POL TO = GSV PEOPLE = 87000 }
+	}
+	# Hungary to the American zone, January 19 to December 1946: 170,000
+	if = {
+		limit = {
+			OR = {
+				game_date < 1946.12.15
+				c:GUS ?= { te_late_start_trains_go_on = yes }
+			}
+		}
+		te_late_start_transfer_route = { FROM = HUN TO = GUS PEOPLE = 17000 }
+	}
+	# and to the Soviet zone, August 1947 to the spring of 1948: 54,000
+	if = {
+		limit = {
+			game_date >= 1947.8.15
+			game_date < 1948.5.15
+		}
+		te_late_start_transfer_route = { FROM = HUN TO = GSV PEOPLE = 6000 }
+	}
+}
+
+# Global scope: a month's PEOPLE from FROM to TO, if both still stand and are not at war with each other
+te_late_start_transfer_route = {
+	c:$FROM$ ?= {
+		if = {
+			limit = {
+				te_late_start_still_sends = yes
+				exists = c:$TO$
+				NOT = { has_war_with = c:$TO$ }
+			}
+			set_local_variable = { name = te_ls_people value = { value = $PEOPLE$ multiply = var:te_late_start_transfer } }
+			set_local_variable = { name = te_ls_all value = te_late_start_germans_left }
+			c:$TO$ = { save_temporary_scope_as = te_ls_zone }
+			cu:cm_german = { save_temporary_scope_as = curr_culture }
+			every_scope_state = {
+				limit = { has_variable = te_late_start_transfer_from }
+				te_late_start_transfer_state = yes
+			}
+		}
+	}
+}
+
+# State scope, a sender's. scope:te_ls_zone, scope:curr_culture and locals te_ls_people and te_ls_all are set.
+te_late_start_transfer_state = {
+	save_temporary_scope_as = te_rf_from
+	set_local_variable = { name = te_rf_have value = te_late_start_germans_here }
+	set_local_variable = { name = te_ls_train value = te_late_start_transfer_train }
+	# te_demog_rf_move counts these down and up; nothing here reads them
+	set_local_variable = { name = te_rf_left value = 0 }
+	set_local_variable = { name = te_rf_pass value = 0 }
+	set_local_variable = { name = te_rf_out_all value = 0 }
+	if = {
+		limit = { local_var:te_ls_train >= 100 }
+		while = {
+			count = 3
+			te_late_start_transfer_send = yes
+		}
+	}
+}
+
+# State scope, a sender's: one train, local te_ls_train people, to the state of the zone with the most room for it
+te_late_start_transfer_send = {
+	set_local_variable = { name = te_rf_take value = local_var:te_ls_train }
+	set_local_variable = { name = te_dg_expelled value = 0 }
+	scope:te_ls_zone = {
+		ordered_scope_state = {
+			order_by = te_late_start_transfer_room
+			max = 1
+			check_range_bounds = no
+			save_temporary_scope_as = te_rf_to
+			scope:te_rf_from = { te_demog_rf_move = yes }
+			if = {
+				limit = { has_variable = te_late_start_arrived }
+				change_variable = { name = te_late_start_arrived add = local_var:te_dg_expelled }
+			}
+			else = {
+				set_variable = { name = te_late_start_arrived value = local_var:te_dg_expelled }
+			}
+		}
+	}
+}
+
+# Country scope: relations with every country whose trains are still to come
+te_late_start_transfer_relations = {
+	te_late_start_transfer_relations_with = { TAG = CZH VALUE = $VALUE$ }
+	te_late_start_transfer_relations_with = { TAG = POL VALUE = $VALUE$ }
+	te_late_start_transfer_relations_with = { TAG = HUN VALUE = $VALUE$ }
+}
+
+te_late_start_transfer_relations_with = {
+	if = {
+		limit = { c:$TAG$ ?= { te_late_start_still_sends = yes } }
+		change_relations = { country = c:$TAG$ value = $VALUE$ }
+	}
+}
+
+# Global scope, once, in December 1946: did the people move, and did both ends count them?
+te_late_start_check_transfers = {
+	if = {
+		limit = {
+			game_date >= 1946.11.15
+			NOT = { has_global_variable = te_late_start_transfers_checked }
+			c:CZH ?= { has_variable = te_late_start_transfer }
+			exists = c:GUS
+			exists = c:GSV
+		}
+		set_global_variable = te_late_start_transfers_checked
+		c:CZH = { set_global_variable = { name = te_ls_log_left value = te_late_start_germans_left } }
+		c:GUS = { set_global_variable = { name = te_ls_log_us value = te_late_start_newcomers } }
+		c:GSV = { set_global_variable = { name = te_ls_log_su value = te_late_start_newcomers } }
+		if = {
+			limit = { c:CZH = { var:te_late_start_transfer >= 1 } }
+			if = {
+				limit = {
+					global_var:te_ls_log_left < 900000
+					global_var:te_ls_log_us > 1000000
+					global_var:te_ls_log_su > 700000
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_transfers germans left in Czechoslovakia=[GetGlobalVariable('te_ls_log_left').GetValue|0] moved to the American zone=[GetGlobalVariable('te_ls_log_us').GetValue|0] to the Soviet zone=[GetGlobalVariable('te_ls_log_su').GetValue|0]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_transfers (about 300,000 Germans should be left in Czechoslovakia, 1.5 million moved to the American zone and 1.2 million to the Soviet zone) left=[GetGlobalVariable('te_ls_log_left').GetValue|0] american=[GetGlobalVariable('te_ls_log_us').GetValue|0] soviet=[GetGlobalVariable('te_ls_log_su').GetValue|0]"
+			}
+		}
+		remove_global_variable = te_ls_log_left
+		remove_global_variable = te_ls_log_us
+		remove_global_variable = te_ls_log_su
+	}
+}

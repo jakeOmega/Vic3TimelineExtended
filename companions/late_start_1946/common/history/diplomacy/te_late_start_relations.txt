@@ -1,0 +1,62 @@
+﻿# Truces and rivalries on January 1, 1946. Written by hand. Relations come from data/ties (te_late_start_camps.txt), and
+# the subjects are in the other files here.
+DIPLOMACY = {
+	# The ceasefire General Marshall brokered, signed on January 10, 1946, held in most places until the summer
+	c:CHI ?= {
+		create_bidirectional_truce = { country = c:PCN months = 6 }
+	}
+	# The wartime allies: no war between them for three years
+	c:USA ?= {
+		create_bidirectional_truce = { country = c:RUS months = 36 }
+	}
+	c:GBR ?= {
+		create_bidirectional_truce = { country = c:RUS months = 36 }
+	}
+	c:FRA ?= {
+		create_bidirectional_truce = { country = c:RUS months = 36 }
+	}
+	# The Treaty of Neutrality and Non-Aggression of June 1931, renewed in 1936 for ten years and prolonged again in 1955. In
+	# the twentieth and twenty-second test games the USSR made Afghanistan a protectorate, once as early as February 1947
+	c:AFG ?= {
+		create_bidirectional_truce = { country = c:RUS months = 120 }
+	}
+	# Allied troops kept the borders of 1939 in place
+	c:GRE ?= {
+		create_bidirectional_truce = { country = c:ALB months = 12 }
+	}
+	# The Morgan line, until the peace treaty
+	c:YUG ?= {
+		create_bidirectional_truce = { country = c:ITA months = 24 }
+	}
+	# Soviet troops kept the Iranian army out until May 1946, and it marched in that December
+	c:PER ?= {
+		create_bidirectional_truce = { country = c:AZB months = 10 }
+	}
+	c:PER ?= {
+		create_bidirectional_truce = { country = c:KUR months = 10 }
+	}
+	c:CHI ?= {
+		create_diplomatic_pact = { country = c:PCN type = rivalry }
+	}
+	c:PCN ?= {
+		create_diplomatic_pact = { country = c:CHI type = rivalry }
+	}
+	c:TUR ?= {
+		create_diplomatic_pact = { country = c:RUS type = rivalry }
+	}
+	c:GRE ?= {
+		create_diplomatic_pact = { country = c:BUL type = rivalry }
+	}
+	c:ALB ?= {
+		create_diplomatic_pact = { country = c:GRE type = rivalry }
+	}
+	c:PER ?= {
+		create_diplomatic_pact = { country = c:AZB type = rivalry }
+	}
+	c:PEU ?= {
+		create_diplomatic_pact = { country = c:ECU type = rivalry }
+	}
+	c:ECU ?= {
+		create_diplomatic_pact = { country = c:PEU type = rivalry }
+	}
+}

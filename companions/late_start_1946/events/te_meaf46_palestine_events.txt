@@ -1,0 +1,1397 @@
+﻿namespace = te_meaf46
+
+# The war of 1948 and what followed it, and the chains' hidden events (docs/middle_east_africa_method.md)
+
+# Egypt, May 1948: the mandate over Palestine has ended
+te_meaf46.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.1.t
+	desc = te_meaf46.1.d
+	flavor = te_meaf46.1.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		te_meaf46_can_fight_israel = yes
+	}
+
+	option = {
+		name = te_meaf46.1.a
+		trigger = { te_has_renounced_plays = no }
+		custom_tooltip = {
+			text = te_meaf46_tt_invade
+			te_meaf46_open_play = yes
+		}
+		te_meaf46_relations = { TAG = GBR VALUE = -5 }
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { army_size < 5 }
+				add = -8
+			}
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.1.b
+		default_option = yes
+		add_treasury = { value = gdp multiply = -0.002 }
+		custom_tooltip = {
+			text = te_meaf46_tt_volunteers
+			hidden_effect = {
+				c:ISR ?= { add_modifier = { name = te_meaf46_raided months = 12 } }
+				set_global_variable = { name = te_meaf46_palestine value = 4 }
+			}
+		}
+		add_modifier = { name = te_meaf46_volunteers months = 12 }
+		te_meaf46_relations = { TAG = ISR VALUE = -20 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.1.c
+		hidden_effect = { set_global_variable = { name = te_meaf46_palestine value = 4 } }
+		add_radicals = { value = large_radicals }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = ISR VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		add_modifier = { name = te_meaf46_stayed_out months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Syria, Lebanon, Iraq and Saudi Arabia, May 1948: Egypt's army has crossed
+te_meaf46.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.2.t
+	desc = te_meaf46.2.d
+	flavor = te_meaf46.2.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent as the war begins; cancels if it is over or the country has a war of its own [4 calls]
+		te_meaf46_may_join = yes
+	}
+
+	option = {
+		name = te_meaf46.2.a
+		custom_tooltip = {
+			text = te_meaf46_tt_join
+			te_meaf46_join = yes
+		}
+		te_meaf46_relations = { TAG = EGY VALUE = 20 }
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = { c:ARA ?= this }
+				add = -11
+			}
+			modifier = {
+				trigger = { army_size < 2 }
+				add = -6
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.2.b
+		default_option = yes
+		add_treasury = { value = gdp multiply = -0.001 }
+		add_modifier = { name = te_meaf46_volunteers months = 12 }
+		te_meaf46_relations = { TAG = EGY VALUE = 5 }
+		te_meaf46_relations = { TAG = ISR VALUE = -10 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { c:ARA ?= this }
+				add = 9
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.2.c
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		te_meaf46_relations = { TAG = ISR VALUE = 10 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Transjordan, May 1948: what the Legion is for
+te_meaf46.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.3.t
+	desc = te_meaf46.3.d
+	flavor = te_meaf46.3.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent as the war begins; cancels if it is over or the country has a war of its own
+		c:EOT ?= this
+		te_meaf46_may_join = yes
+	}
+
+	option = {
+		name = te_meaf46.3.a
+		custom_tooltip = {
+			text = te_meaf46_tt_join
+			te_meaf46_join = yes
+		}
+		add_modifier = { name = te_meaf46_legion_holds months = 24 }
+		te_meaf46_relations = { TAG = ISR VALUE = 10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.3.b
+		custom_tooltip = {
+			text = te_meaf46_tt_join
+			te_meaf46_join = yes
+		}
+		add_modifier = { name = te_meaf46_legion_attacks months = 24 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { NOT = { exists = c:GBR } }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.3.c
+		default_option = yes
+		add_radicals = { value = large_radicals }
+		te_meaf46_relations = { TAG = ISR VALUE = 40 }
+		te_meaf46_relations = { TAG = EGY VALUE = -40 }
+		te_meaf46_relations = { TAG = SYR VALUE = -30 }
+		te_meaf46_relations = { TAG = IRQ VALUE = -20 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Israel, May 1948: where the arms are to come from
+te_meaf46.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.4.t
+	desc = te_meaf46.4.d
+	flavor = te_meaf46.4.f
+
+	event_image = { texture = "gfx/event_pictures/supply_logistics_planning.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ISR ?= this
+		te_meaf46_palestine_fights = yes
+	}
+
+	option = {
+		name = te_meaf46.4.a
+		trigger = {
+			c:CZH ?= {
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		add_treasury = { value = gdp multiply = -0.01 }
+		add_modifier = { name = te_meaf46_czech_rifles months = 24 }
+		te_meaf46_relations = { TAG = CZH VALUE = 20 }
+		te_meaf46_relations = { TAG = RUS VALUE = 10 }
+		te_meaf46_relations = { TAG = USA VALUE = -5 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.4.b
+		add_modifier = { name = te_meaf46_overseas_volunteers months = 24 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.4.c
+		default_option = yes
+		add_modifier = { name = te_meaf46_all_called_up months = 18 }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Egypt, four weeks into the war: the United Nations asks for a truce
+te_meaf46.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.5.t
+	desc = te_meaf46.5.d
+	flavor = te_meaf46.5.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		te_meaf46_palestine_fights = yes
+	}
+
+	option = {
+		name = te_meaf46.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_truce
+			te_meaf46_hold_fire = yes
+		}
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { c:EGY ?= { enemy_occupation >= 0.1 } }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.5.b
+		change_infamy = 5
+		add_modifier = { name = te_meaf46_no_truce months = 6 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Israel, July 1948: the people of Lydda and Ramle
+te_meaf46.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.6.t
+	desc = te_meaf46.6.d
+	flavor = te_meaf46.6.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ISR ?= this
+		te_meaf46_palestine_fights = yes
+		enemy_occupation < 0.25
+	}
+
+	option = {
+		name = te_meaf46.6.a
+		custom_tooltip = {
+			text = te_meaf46_tt_flight_more
+			set_global_variable = { name = te_meaf46_flight value = 2 }
+		}
+		change_infamy = 5
+		te_meaf46_relations = { TAG = GBR VALUE = -15 }
+		te_meaf46_relations = { TAG = USA VALUE = -5 }
+		te_meaf46_relations = { TAG = EOT VALUE = -20 }
+		add_modifier = { name = te_meaf46_empty_towns months = 36 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_meaf46.6.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_flight_same
+			set_global_variable = { name = te_meaf46_flight value = 1 }
+		}
+		change_infamy = 2
+		te_meaf46_relations = { TAG = EOT VALUE = -10 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_meaf46.6.c
+		custom_tooltip = {
+			text = te_meaf46_tt_flight_less
+			set_global_variable = { name = te_meaf46_flight value = 3 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		every_scope_state = {
+			limit = { state_region = s:STATE_PALESTINE }
+			add_loyalists_in_state = { value = 0.1 culture = cu:mashriqi }
+		}
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Israel, September 1948: Count Bernadotte has been shot in Jerusalem
+te_meaf46.7 = {
+	type = country_event
+	placement = ROOT
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+
+	title = te_meaf46.7.t
+	desc = te_meaf46.7.d
+	flavor = te_meaf46.7.f
+
+	event_image = { texture = "gfx/event_pictures/terrorist_attack_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ISR ?= this
+		te_meaf46_palestine_fights = yes
+	}
+
+	option = {
+		name = te_meaf46.7.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_one_army months = 60 }
+		add_radicals = { value = 0.03 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		te_meaf46_relations = { TAG = GBR VALUE = 5 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.7.b
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = GBR VALUE = -15 }
+		te_meaf46_relations = { TAG = SWE VALUE = -30 }
+		add_modifier = { name = te_meaf46_quiet_inquiry months = 24 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.7.c
+		custom_tooltip = {
+			text = te_meaf46_tt_offers_line
+			te_meaf46_ask_other = yes
+		}
+		add_radicals = { value = large_radicals }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = GBR VALUE = 15 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt or Israel, whichever has lost more ground, from the eighth month: Dr. Bunche has rooms at Rhodes
+te_meaf46.8 = {
+	type = country_event
+	placement = ROOT
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+
+	title = te_meaf46.8.t
+	desc = te_meaf46.8.d
+	flavor = te_meaf46.8.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between [2 calls]
+		te_meaf46_side_in_war = yes
+	}
+
+	option = {
+		name = te_meaf46.8.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_offers_line
+			te_meaf46_ask_other = yes
+		}
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.8.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_fight_on }
+		add_modifier = { name = te_meaf46_fight_on months = 6 }
+		add_radicals = { value = 0.03 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { enemy_occupation < 0.05 }
+				add = 2
+			}
+		}
+	}
+}
+
+# The other of the two: an armistice is offered
+te_meaf46.9 = {
+	type = country_event
+	placement = ROOT
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+
+	title = te_meaf46.9.t
+	desc = te_meaf46.9.d
+	flavor = te_meaf46.9.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between [2 calls]
+		te_meaf46_side_in_war = yes
+	}
+
+	option = {
+		name = te_meaf46.9.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_line_holds
+			te_meaf46_armistice = yes
+		}
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.9.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_fight_on }
+		add_modifier = { name = te_meaf46_fight_on months = 6 }
+		change_infamy = 3
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_meaf46_winning = yes }
+				add = 7
+			}
+		}
+	}
+}
+
+# Israel, 1949: the line has held
+te_meaf46.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.10.t
+	desc = te_meaf46.10.d
+	flavor = te_meaf46.10.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ISR ?= this
+		is_subject = no
+	}
+
+	option = {
+		name = te_meaf46.10.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_ingathering months = 48 }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.10.b
+		custom_tooltip = {
+			text = te_meaf46_tt_some_return
+			te_meaf46_let_return = yes
+		}
+		add_radicals = { value = large_radicals }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = 15 }
+		te_meaf46_relations = { TAG = EOT VALUE = 25 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		te_meaf46_relations = { TAG = SYR VALUE = 10 }
+		te_meaf46_relations = { TAG = LEB VALUE = 20 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.10.c
+		add_modifier = { name = te_meaf46_on_guard months = 60 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		te_meaf46_relations = { TAG = SYR VALUE = -10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Egypt: Israel has given in
+te_meaf46.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.11.t
+	desc = te_meaf46.11.d
+	flavor = te_meaf46.11.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		exists = c:ISR
+	}
+
+	option = {
+		name = te_meaf46.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_one_palestine
+			te_meaf46_one_palestine = yes
+		}
+		add_modifier = { name = te_meaf46_palestine_won months = 60 }
+		te_meaf46_relations = { TAG = EOT VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = -30 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_meaf46.11.b
+		trigger = {
+			exists = c:EOT
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_divide_palestine
+			te_meaf46_divide_palestine = yes
+		}
+		add_modifier = { name = te_meaf46_palestine_won months = 60 }
+		change_infamy = 10
+		te_meaf46_relations = { TAG = EOT VALUE = 40 }
+		te_meaf46_relations = { TAG = USA VALUE = -40 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_meaf46.11.c
+		custom_tooltip = {
+			text = te_meaf46_tt_small_israel
+			te_meaf46_small_israel = yes
+		}
+		add_modifier = { name = te_meaf46_palestine_won months = 60 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Israel: Egypt has given in
+te_meaf46.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.12.t
+	desc = te_meaf46.12.d
+	flavor = te_meaf46.12.f
+
+	event_image = { texture = "gfx/event_pictures/military_disarmament_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ISR ?= this
+		is_subject = no
+	}
+
+	option = {
+		name = te_meaf46.12.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_recognized months = 120 }
+		te_meaf46_relations = { TAG = EGY VALUE = 40 }
+		te_meaf46_relations = { TAG = EOT VALUE = 40 }
+		te_meaf46_relations = { TAG = LEB VALUE = 40 }
+		te_meaf46_relations = { TAG = SYR VALUE = 20 }
+		te_meaf46_relations = { TAG = IRQ VALUE = 20 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_meaf46.12.b
+		trigger = {
+			c:EOT ?= {
+				has_variable = te_meaf46_side
+				te_meaf46_holds = { STATE = STATE_PALESTINE }
+			}
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_west_bank
+			te_meaf46_take_west_bank = yes
+		}
+		change_infamy = 15
+		te_meaf46_relations = { TAG = EOT VALUE = -60 }
+		te_meaf46_relations = { TAG = GBR VALUE = -40 }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.12.c
+		trigger = {
+			exists = c:EGY
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_egypt_pays
+			te_meaf46_egypt_pays = yes
+		}
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Every Arab country that fought and did not win: who is to blame
+te_meaf46.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.13.t
+	desc = te_meaf46.13.d
+	flavor = te_meaf46.13.f
+
+	event_image = { texture = "gfx/event_pictures/political_scandal_expose.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued: only a revolution could change it
+		has_variable = te_meaf46_side
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.13.a
+		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_meaf46_cabinet_resigned }
+		add_modifier = { name = te_meaf46_cabinet_resigned months = 24 }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_meaf46.13.b
+		trigger = {
+			has_variable = te_meaf46_beaten
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_officers_tried
+			remove_variable = te_meaf46_beaten
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_arms_inquiry }
+		add_modifier = { name = te_meaf46_arms_inquiry months = 36 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.13.c
+		trigger = {
+			NOT = { c:EOT ?= this }
+		}
+		add_modifier = { name = te_meaf46_betrayed months = 36 }
+		te_meaf46_relations = { TAG = EOT VALUE = -20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Syria and Lebanon: the camps
+te_meaf46.14 = {
+	type = country_event
+	placement = ROOT
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+
+	title = te_meaf46.14.t
+	desc = te_meaf46.14.d
+	flavor = te_meaf46.14.f
+
+	event_image = { texture = "gfx/event_pictures/humanitarian_camp_tents.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between [2 calls]
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.14.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_camps months = 120 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.14.b
+		add_modifier = { name = te_meaf46_new_citizens months = 60 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = ISR VALUE = 5 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { c:LEB ?= this }
+				add = -3
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.14.c
+		add_modifier = { name = te_meaf46_closed_road months = 36 }
+		te_meaf46_relations = { TAG = EGY VALUE = -15 }
+		te_meaf46_relations = { TAG = EOT VALUE = -15 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Transjordan, April 1950: the west bank of the Jordan
+te_meaf46.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.15.t
+	desc = te_meaf46.15.d
+	flavor = te_meaf46.15.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EOT ?= this
+		te_meaf46_holds = { STATE = STATE_PALESTINE }
+		is_subject = no
+		is_revolutionary = no
+		exists = c:ISR
+	}
+
+	option = {
+		name = te_meaf46.15.a
+		custom_tooltip = {
+			text = te_meaf46_tt_two_banks
+			te_meaf46_join_banks = yes
+		}
+		add_modifier = { name = te_meaf46_two_banks months = 60 }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		te_meaf46_relations = { TAG = SYR VALUE = -15 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.15.b
+		default_option = yes
+		add_modifier = { name = te_meaf46_held_in_trust months = 60 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		te_meaf46_relations = { TAG = SYR VALUE = 10 }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.15.c
+		custom_tooltip = {
+			text = te_meaf46_tt_two_banks
+			te_meaf46_join_banks = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Syria, March 1949: tanks outside the president's house
+te_meaf46.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.16.t
+	desc = te_meaf46.16.d
+	flavor = te_meaf46.16.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SYR ?= this
+		is_subject = no
+		is_revolutionary = no
+		is_at_war = no
+		has_variable = te_meaf46_beaten
+		has_law = law_type:law_parliamentary_republic
+	}
+
+	option = {
+		name = te_meaf46.16.a
+		custom_tooltip = {
+			text = te_meaf46_tt_zaim
+			te_meaf46_seat_new = { WHO = te_meaf46_SYR_husni_al_zaim }
+		}
+		te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		ig:ig_landowners ?= { remove_ruling_interest_group = yes }
+		te_ecw_drop_modifier = { NAME = te_meaf46_colonel_rules }
+		add_modifier = { name = te_meaf46_colonel_rules months = 36 }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = FRA VALUE = 15 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.16.b
+		custom_tooltip = {
+			text = te_meaf46_tt_plot_stopped
+			remove_variable = te_meaf46_beaten
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_plot_stopped months = 36 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.16.c
+		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_meaf46_cabinet_resigned }
+		add_modifier = { name = te_meaf46_cabinet_resigned months = 24 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_arms_inquiry }
+		add_modifier = { name = te_meaf46_arms_inquiry months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Syria, five months later: the colonel's own colonels
+te_meaf46.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.17.t
+	desc = te_meaf46.17.d
+	flavor = te_meaf46.17.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_strongman.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SYR ?= this
+		ruler ?= { has_template = te_meaf46_SYR_husni_al_zaim }
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.17.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_zaim_shot
+			te_meaf46_second_coup = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_modifier = { name = te_meaf46_civilians_again months = 36 }
+		te_meaf46_relations = { TAG = IRQ VALUE = 20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.17.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_colonel_rules }
+		add_modifier = { name = te_meaf46_colonel_rules months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.17.c
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+		add_modifier = { name = te_meaf46_civilians_again months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Iraq, March 1950: the Jews of Baghdad
+te_meaf46.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.18.t
+	desc = te_meaf46.18.d
+	flavor = te_meaf46.18.f
+
+	event_image = { texture = "gfx/event_pictures/immigration_checkpoint.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:IRQ ?= this
+		te_meaf46_holds = { STATE = STATE_BAGHDAD }
+		is_revolutionary = no
+		c:ISR ?= {
+			is_subject = no
+			NOT = { has_war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = te_meaf46.18.a
+		custom_tooltip = {
+			text = te_meaf46_tt_airlift
+			set_global_variable = { name = te_meaf46_airlift value = 12 }
+		}
+		add_treasury = { value = gdp multiply = 0.01 }
+		add_modifier = { name = te_meaf46_frozen_shops months = 48 }
+		change_infamy = 2
+		te_meaf46_relations = { TAG = ISR VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.18.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_airlift
+			set_global_variable = { name = te_meaf46_airlift value = 12 }
+		}
+		add_modifier = { name = te_meaf46_closed_ledgers months = 36 }
+		te_meaf46_relations = { TAG = ISR VALUE = 10 }
+		te_meaf46_relations = { TAG = GBR VALUE = 5 }
+		te_meaf46_relations = { TAG = SYR VALUE = -15 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.18.c
+		every_scope_state = {
+			limit = { state_region = s:STATE_BAGHDAD }
+			add_radicals_in_state = { value = 0.4 culture = cu:sephardic }
+		}
+		te_meaf46_relations = { TAG = ISR VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = -5 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Jordan, July 1951: the king means to pray in Jerusalem
+te_meaf46.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.20.t
+	desc = te_meaf46.20.d
+	flavor = te_meaf46.20.f
+
+	event_image = { texture = "gfx/event_pictures/interfaith_dialogue_table.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EOT ?= this
+		ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
+		te_meaf46_holds = { STATE = STATE_PALESTINE }
+		is_revolutionary = no
+		exists = c:ISR
+	}
+
+	option = {
+		name = te_meaf46.20.a
+		custom_tooltip = {
+			text = te_meaf46_tt_king_goes
+			random_list = {
+				75 = {
+					custom_tooltip = te_meaf46_tt_king_shot
+					te_meaf46_shoot_king = yes
+				}
+				25 = {
+					custom_tooltip = te_meaf46_tt_king_safe
+					add_loyalists = { value = 0.05 }
+				}
+			}
+		}
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.20.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_king_guarded
+			random_list = {
+				25 = {
+					custom_tooltip = te_meaf46_tt_king_shot
+					te_meaf46_shoot_king = yes
+				}
+				75 = {
+					custom_tooltip = te_meaf46_tt_king_safe
+					add_radicals = { value = 0.02 }
+				}
+			}
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_meaf46.20.c
+		add_modifier = { name = te_meaf46_king_stays_away months = 24 }
+		every_scope_state = {
+			limit = { state_region = s:STATE_PALESTINE }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Jordan: who follows Abdullah
+te_meaf46.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.21.t
+	desc = te_meaf46.21.d
+	flavor = te_meaf46.21.f
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent by te_meaf46_shoot_king after the king's death; cancels if the throne went with him
+		c:EOT ?= this
+		has_law = law_type:law_monarchy
+		is_revolutionary = no
+		NOT = { ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan } }
+	}
+
+	option = {
+		name = te_meaf46.21.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_talals_constitution months = 36 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		te_meaf46_relations = { TAG = SYR VALUE = 10 }
+		te_meaf46_relations = { TAG = GBR VALUE = -5 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.21.b
+		custom_tooltip = {
+			text = te_meaf46_tt_hussein
+			te_meaf46_seat_new = { WHO = te_meaf46_EOT_hussein }
+		}
+		add_modifier = { name = te_meaf46_regency months = 24 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		te_meaf46_relations = { TAG = IRQ VALUE = 10 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Israel, January 1952: money from Germany
+te_meaf46.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.22.t
+	desc = te_meaf46.22.d
+	flavor = te_meaf46.22.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:ISR ?= this
+		is_subject = no
+		OR = {
+			c:GER ?= { te_ecw_is_west_german = yes }
+			c:GUS ?= { te_ecw_is_west_german = yes }
+		}
+	}
+
+	option = {
+		name = te_meaf46.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_reparations
+			te_meaf46_germany_pays = { SHARE = 0.04 }
+		}
+		add_modifier = { name = te_meaf46_german_goods months = 120 }
+		add_radicals = { value = large_radicals }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.22.b
+		add_loyalists = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_ration_books months = 36 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.22.c
+		custom_tooltip = {
+			text = te_meaf46_tt_reparations
+			te_meaf46_germany_pays = { SHARE = 0.015 }
+		}
+		add_radicals = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_german_goods months = 48 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Palestine, June 1948, where Britain left one state: two armies in it
+te_meaf46.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.23.t
+	desc = te_meaf46.23.d
+	flavor = te_meaf46.23.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:PAL ?= this
+		is_subject = no
+		is_revolutionary = no
+		NOT = { exists = c:ISR }
+		NOT = { has_global_variable = te_meaf46_palestine_result }
+	}
+
+	option = {
+		name = te_meaf46.23.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_federal_system AS = te_enact_law }
+		every_scope_state = {
+			limit = { state_region = s:STATE_PALESTINE }
+			add_loyalists_in_state = { value = 0.3 culture = cu:ashkenazi }
+			add_loyalists_in_state = { value = 0.3 culture = cu:sephardic }
+		}
+		add_radicals = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_two_peoples months = 60 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_meaf46.23.b
+		every_scope_state = {
+			limit = { state_region = s:STATE_PALESTINE }
+			add_radicals_in_state = { value = 0.5 culture = cu:ashkenazi }
+			add_radicals_in_state = { value = 0.3 culture = cu:sephardic }
+		}
+		add_modifier = { name = te_meaf46_house_searches months = 36 }
+		te_meaf46_relations = { TAG = USA VALUE = -30 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		te_meaf46_relations = { TAG = SYR VALUE = 15 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_meaf46.23.c
+		every_scope_state = {
+			limit = { state_region = s:STATE_PALESTINE }
+			add_loyalists_in_state = { value = 0.4 culture = cu:ashkenazi }
+			add_radicals_in_state = { value = 0.3 culture = cu:mashriqi }
+		}
+		add_modifier = { name = te_meaf46_ships_admitted months = 60 }
+		te_meaf46_relations = { TAG = USA VALUE = 30 }
+		te_meaf46_relations = { TAG = EGY VALUE = -25 }
+		te_meaf46_relations = { TAG = SYR VALUE = -25 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt, the day after it opened its play: the war begins (see te_late_start.32)
+te_meaf46.100 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		random_diplomatic_play = {
+			limit = {
+				initiator = ROOT
+				is_diplomatic_play_type = dp_te_meaf46_palestine_war
+			}
+			set_war = yes
+		}
+	}
+}
+
+# Israel or Egypt, the day after the war of 1948: the land changes hands
+te_meaf46.101 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_meaf46_do_settle = yes
+	}
+}
+
+# Britain, twenty months after the agreement on the canal base
+te_meaf46.102 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_meaf46_british_leave = yes
+	}
+}
+
+# Egypt, days after the republic: the law puts the strongest ruling group's leader in office first
+te_meaf46.103 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_meaf46_seat_naguib = yes
+	}
+}
+
+# Self-check late_start_libya, a month after independence
+te_meaf46.104 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				te_meaf46_holds = { STATE = STATE_LIBYA }
+				te_meaf46_holds = { STATE = STATE_TRIPOLI }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_libya date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_libya (Libya has no Cyrenaica or is a subject a month after independence: te_meaf46_found_libya) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Self-check late_start_gold_coast, a month after the Gold Coast has a cabinet
+te_meaf46.105 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject_of = c:GBR
+				te_meaf46_holds = { STATE = STATE_TOGO }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_gold_coast date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_gold_coast (it should be Britain's colony with Britain's Togoland: te_meaf46_found_gold_coast) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Self-check late_start_algeria, a month after independence
+te_meaf46.140 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				te_meaf46_holds = { STATE = STATE_EAST_SAHARA }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_algeria date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_algeria (Algeria has no Constantine or no part of the Sahara, or is a subject, a month after independence: te_meaf46_found_algeria) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# France, days after the new constitution: the law puts the strongest ruling group's leader in office first
+te_meaf46.141 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_meaf46_seat_de_gaulle = yes
+		if = {
+			limit = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } }
+			debug_log = "TE_SELF_CHECK OK late_start_de_gaulle_returns"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_de_gaulle_returns (France called de Gaulle and he doesn't rule: te_meaf46_seat_de_gaulle)"
+		}
+	}
+}

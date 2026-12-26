@@ -1,0 +1,481 @@
+﻿# Treaties in force on January 1, 1946. Written by hand. The Anglo-Soviet, Franco-Soviet and Sino-Soviet alliances are
+# left out: they bound against Germany and Japan, but a pact in the game binds against everyone. Guarantees come from
+# data/ties (te_late_start_guarantees.txt), which also has a source for every pact here. Once a treaty's binding years are
+# over the AI may leave it at any time.
+TREATIES = {
+	create_treaty = {
+		name = te_late_start_treaty_anglo_portuguese
+		first_country = c:GBR
+		second_country = c:POR
+		is_draft = no
+		entered_into_force_on = 1943.10.12
+		binding_period = { years = 20 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_anglo_egyptian
+			first_country = c:GBR
+			second_country = c:EGY
+			is_draft = no
+			entered_into_force_on = 1936.12.22
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:EGY target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_anglo_iraqi
+			first_country = c:GBR
+			second_country = c:IRQ
+			is_draft = no
+			entered_into_force_on = 1932.10.3
+			binding_period = { years = 25 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:IRQ target_country = c:GBR }
+			}
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_anglo_turkish
+		first_country = c:GBR
+		second_country = c:TUR
+		is_draft = no
+		entered_into_force_on = 1939.10.19
+		binding_period = { years = 15 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_iberian
+		first_country = c:SPA
+		second_country = c:POR
+		is_draft = no
+		entered_into_force_on = 1939.3.31
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_soviet_czechoslovak
+		first_country = c:RUS
+		second_country = c:CZH
+		is_draft = no
+		entered_into_force_on = 1943.12.12
+		binding_period = { years = 20 }
+		articles_to_create = {
+			{ article = defensive_pact }
+			# A bloc embassy keeps Soviet leverage growing; its bloc starts with some (history/power_blocs).
+			{ article = host_power_bloc_embassy source_country = c:CZH target_country = c:RUS }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_hungarian_control
+		first_country = c:RUS
+		second_country = c:HUN
+		is_draft = no
+		entered_into_force_on = 1945.1.20
+		binding_period = { years = 3 }
+		articles_to_create = {
+			# The Allied Control Commission, which a Soviet marshal chaired, stands in as a bloc embassy.
+			{ article = host_power_bloc_embassy source_country = c:HUN target_country = c:RUS }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_soviet_yugoslav
+		first_country = c:RUS
+		second_country = c:YUG
+		is_draft = no
+		entered_into_force_on = 1945.4.11
+		binding_period = { years = 20 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_soviet_polish
+			first_country = c:RUS
+			second_country = c:POL
+			is_draft = no
+			entered_into_force_on = 1945.4.21
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:POL target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_soviet_mongolian
+			first_country = c:RUS
+			second_country = c:MGL
+			is_draft = no
+			entered_into_force_on = 1936.3.12
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:MGL target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_finnish_armistice
+			first_country = c:RUS
+			second_country = c:FIN
+			is_draft = no
+			entered_into_force_on = 1944.9.19
+			binding_period = { years = 50 }
+			articles_to_create = {
+				{ article = military_access source_country = c:FIN target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_romanian_armistice
+			first_country = c:RUS
+			second_country = c:ROM
+			is_draft = no
+			entered_into_force_on = 1944.9.12
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:ROM target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_bulgarian_armistice
+			first_country = c:RUS
+			second_country = c:BUL
+			is_draft = no
+			entered_into_force_on = 1944.10.28
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:BUL target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_hungarian_armistice
+			first_country = c:RUS
+			second_country = c:HUN
+			is_draft = no
+			entered_into_force_on = 1945.1.20
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:HUN target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_italian_armistice
+			first_country = c:GBR
+			second_country = c:ITA
+			is_draft = no
+			entered_into_force_on = 1943.9.3
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:ITA target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_iran_soviet
+			first_country = c:RUS
+			second_country = c:PER
+			is_draft = no
+			entered_into_force_on = 1942.1.29
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{ article = military_access source_country = c:PER target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_iran_british
+			first_country = c:GBR
+			second_country = c:PER
+			is_draft = no
+			entered_into_force_on = 1942.1.29
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{ article = military_access source_country = c:PER target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_china_theater
+			first_country = c:USA
+			second_country = c:CHI
+			is_draft = no
+			entered_into_force_on = 1942.6.2
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_assistance source_country = c:USA target_country = c:CHI }
+				{ article = military_access source_country = c:CHI target_country = c:USA }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_greek_aid
+			first_country = c:GBR
+			second_country = c:GRE
+			is_draft = no
+			entered_into_force_on = 1944.9.26
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_assistance source_country = c:GBR target_country = c:GRE }
+				{ article = military_access source_country = c:GRE target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_reykjavik
+			first_country = c:USA
+			second_country = c:ICL
+			is_draft = no
+			entered_into_force_on = 1941.7.1
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = military_access source_country = c:ICL target_country = c:USA }
+				{ article = guarantee_independence source_country = c:USA target_country = c:ICL }
+			}
+		}
+	}
+	# A country without a coast reaches the world market only through a neighbor's ports. In the second test game the
+	# trade of Switzerland, Austria and Czechoslovakia was zero, and their industry stood still.
+	create_treaty = {
+		name = te_late_start_treaty_swiss_transit
+		first_country = c:FRA
+		second_country = c:SWI
+		is_draft = no
+		entered_into_force_on = 1909.10.13
+		binding_period = { years = 50 }
+		articles_to_create = {
+			# Marseille and the French railways. Genoa and Antwerp mattered as much
+			{ article = transit_rights source_country = c:FRA target_country = c:SWI }
+		}
+	}
+	# Switzerland's own merchant fleet sailed the high seas from April 9, 1941. The game makes ships only in ports, so
+	# they come from France, a neighbor with a coast. In the twenty-fourth test game Switzerland bought 16 of the 57 its
+	# trade center needed, at 1.8 times the base price, and the freight left too little to pay the clerks: 6 of 15 levels
+	# had staff in 1951. A treaty of its own, so that ending it leaves the transit rights alone
+	create_treaty = {
+		name = te_late_start_treaty_swiss_fleet
+		first_country = c:FRA
+		second_country = c:SWI
+		is_draft = no
+		entered_into_force_on = 1941.4.9
+		binding_period = { years = 25 }
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = c:FRA
+				target_country = c:SWI
+				inputs = {
+					{ goods = g:merchant_marine }
+					{ quantity = 60 }
+				}
+			}
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_austrian_transit
+		first_country = c:ITA
+		second_country = c:AUS
+		is_draft = no
+		entered_into_force_on = 1945.12.1
+		binding_period = { years = 20 }
+		articles_to_create = {
+			# Trieste, which the Allies kept open for occupied Austria
+			{ article = transit_rights source_country = c:ITA target_country = c:AUS }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_czechoslovak_transit
+		first_country = c:POL
+		second_country = c:CZH
+		is_draft = no
+		entered_into_force_on = 1945.12.1
+		binding_period = { years = 20 }
+		articles_to_create = {
+			# Gdynia and Stettin. The formal agreement came in 1947
+			{ article = transit_rights source_country = c:POL target_country = c:CZH }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_hungarian_transit
+		first_country = c:ROM
+		second_country = c:HUN
+		is_draft = no
+		entered_into_force_on = 1921.7.23
+		binding_period = { years = 50 }
+		articles_to_create = {
+			# The Danube, open to all since the statute of 1921
+			{ article = transit_rights source_country = c:ROM target_country = c:HUN }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_bolivian_transit
+		first_country = c:CHL
+		second_country = c:BOL
+		is_draft = no
+		entered_into_force_on = 1904.10.20
+		binding_period = { years = 100 }
+		articles_to_create = {
+			# The peace of 1904 gave Bolivia free transit to Arica and Antofagasta for good
+			{ article = transit_rights source_country = c:CHL target_country = c:BOL }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_paraguayan_transit
+		first_country = c:ARG
+		second_country = c:PRG
+		is_draft = no
+		entered_into_force_on = 1876.2.3
+		binding_period = { years = 100 }
+		articles_to_create = {
+			# The Paraná and Paraguay rivers, free to ships of all nations since the peace of 1876
+			{ article = transit_rights source_country = c:ARG target_country = c:PRG }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_ethiopian_transit
+		first_country = c:FRA
+		second_country = c:ETH
+		is_draft = no
+		entered_into_force_on = 1908.1.10
+		binding_period = { years = 99 }
+		articles_to_create = {
+			# The railway from Djibouti
+			{ article = transit_rights source_country = c:FRA target_country = c:ETH }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_luxembourg_transit
+		first_country = c:BEL
+		second_country = c:LUX
+		is_draft = no
+		entered_into_force_on = 1922.5.1
+		binding_period = { years = 50 }
+		articles_to_create = {
+			# The Belgium-Luxembourg economic union
+			{ article = transit_rights source_country = c:BEL target_country = c:LUX }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_mongolian_transit
+		first_country = c:RUS
+		second_country = c:MGL
+		is_draft = no
+		entered_into_force_on = 1936.3.12
+		binding_period = { years = 20 }
+		articles_to_create = {
+			# All of Mongolia's trade went through the Soviet Union
+			{ article = transit_rights source_country = c:RUS target_country = c:MGL }
+		}
+	}
+}

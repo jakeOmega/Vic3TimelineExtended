@@ -1,0 +1,295 @@
+﻿# Germany and Austria. In November 1943 the Allies declared the union of 1938 null and void (the Moscow Declaration), and the
+# State Treaty of 1955 forbade another. In the twenty-fourth test game West Germany took Austria in, and none of the four
+# powers said a word. A German state that has Austrian land now hears from each of them, whoever plays it.
+# te_ls_germany_seen, on the German state: the powers have been told. te_ls_germany_asked, on it: one of them wants Austria
+# free, and the demand is on its way or has been answered.
+
+# Any scope, monthly
+te_ls_germany_month = {
+	te_ls_germany_look = { TAG = GUS }
+	te_ls_germany_look = { TAG = GSV }
+	te_ls_germany_look = { TAG = GER }
+	if = {
+		limit = {
+			game_date >= 1950.1.1
+			game_date < 1950.2.1
+			c:GUS ?= { has_variable = te_late_start_divided_germany }
+		}
+		te_ls_log_guarantee = { TAG = USA }
+		te_ls_log_guarantee = { TAG = GBR }
+		te_ls_log_guarantee = { TAG = FRA }
+		if = {
+			limit = {
+				c:GUS = {
+					is_subject = no
+					has_modifier = te_ls_occupation_statute
+					te_ls_is_guaranteed_by = { POWER = c:USA }
+					te_ls_is_guaranteed_by = { POWER = c:GBR }
+					te_ls_is_guaranteed_by = { POWER = c:FRA }
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_west_germany date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_west_germany (in January 1950 West Germany should be its own country under the statute, guaranteed by all three powers; the lines before say what it has) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+te_ls_germany_look = {
+	c:$TAG$ ?= {
+		if = {
+			limit = {
+				is_subject = no
+				te_ls_holds_austria = yes
+				NOT = { has_variable = te_ls_germany_seen }
+			}
+			set_variable = te_ls_germany_seen
+			save_scope_as = te_ls_germany
+			debug_log = "TE_LATE_START [SCOPE.sCountry('te_ls_germany').GetNameNoFormatting] holds Austria date=[TimeKeeper.GetCurrentDate.GetString]"
+			every_country = {
+				limit = {
+					te_ls_is_victor = yes
+					NOT = { has_war_with = scope:te_ls_germany }
+				}
+				trigger_event = { id = te_ls_germany.1 days = 5 popup = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = te_ls_germany_seen
+				te_ls_holds_austria = no
+			}
+			remove_variable = te_ls_germany_seen
+			if = {
+				limit = { has_variable = te_ls_germany_asked }
+				remove_variable = te_ls_germany_asked
+			}
+		}
+	}
+}
+
+# Country scope, a victor: it wants Austria freed. The first to say so sends the demand (te_ls_germany.4), 25 days ahead, so that
+# the others can join it. A demand queued with the question itself would be dropped, since nobody has objected yet that day
+te_ls_object_to_germany = {
+	set_variable = { name = te_ls_objected value = 1 days = 180 }
+	scope:te_ls_germany ?= {
+		if = {
+			limit = { NOT = { has_variable = te_ls_germany_asked } }
+			set_variable = te_ls_germany_asked
+			trigger_event = { id = te_ls_germany.4 days = 25 }
+		}
+	}
+}
+
+# Country scope, a victor
+te_ls_answer_germany = {
+	if = {
+		limit = { exists = scope:te_ls_germany }
+		change_relations = { country = scope:te_ls_germany value = $VALUE$ }
+	}
+}
+
+# Country scope, the German state: Austria is a country again, with every part of it that we have
+te_ls_free_austria = {
+	if = {
+		limit = { NOT = { exists = c:AUS } }
+		ordered_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_AUSTRIA
+					state_region = s:STATE_STYRIA
+					state_region = s:STATE_TYROL
+				}
+			}
+			order_by = state_population
+			max = 1
+			save_scope_as = te_ls_austrian_land
+		}
+		create_country = {
+			tag = AUS
+			origin = ROOT
+			state = scope:te_ls_austrian_land
+			on_created = { set_country_type = recognized }
+		}
+		c:AUS ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			# Its share of Germany's debt
+			trigger_event = { id = te_late_start.34 days = 1 }
+		}
+	}
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_AUSTRIA
+				state_region = s:STATE_STYRIA
+				state_region = s:STATE_TYROL
+			}
+		}
+		set_state_owner = c:AUS
+	}
+}
+
+# Country scope, the German state: relations change with the powers that objected
+te_ls_objectors_relations = {
+	every_country = {
+		limit = {
+			has_variable = te_ls_objected
+			NOT = { this = ROOT }
+		}
+		change_relations = { country = ROOT value = $VALUE$ }
+	}
+}
+
+# Country scope, as the game opens. Liberty desire opens at 50, where a subject's AI turns to breaking free
+te_ls_watch_germany = {
+	add_modifier = { name = te_ls_under_four_powers months = 240 }
+	if = {
+		limit = { is_subject = yes }
+		add_liberty_desire = -20
+	}
+}
+
+# ---- The statute of 1949 ----
+# The owner's wish: West Germany as its own country with real obligations to the three powers, not America's subject. So it is
+# independent from its first day, under te_ls_occupation_statute until te_ecw.84 is carried out, and each of the three has a
+# treaty with it: a guarantee, and the right to keep troops there. A defensive pact won't do, since it ends while either side
+# may not start plays. As a subject it was freed by the main mod's review of colonies within a month, with no tie to anyone.
+
+# Scope: the American zone, just joined by the others
+te_ls_statute_begins = {
+	te_ls_warmer_relations = { TAG = USA VALUE = 50 }
+	te_ls_warmer_relations = { TAG = GBR VALUE = 35 }
+	te_ls_warmer_relations = { TAG = FRA VALUE = 20 }
+	if = {
+		limit = { is_subject = yes }
+		make_independent = yes
+	}
+	add_modifier = { name = te_ls_occupation_statute months = 240 }
+	te_ls_bonn_votes = yes
+	# It leaves the American market, and has traded through that alone. Sweden, with a seventh of its people, opens with 24
+	te_late_start_trading_houses = { STATE = STATE_ELBE TAG = GUS LEVELS = 24 }
+	# The treaties need two countries that are already independent of each other
+	trigger_event = { id = te_ls_germany.3 days = 2 }
+}
+
+# Scope: West Germany
+te_ls_statute_ends = {
+	te_ecw_drop_modifier = { NAME = te_ls_occupation_statute }
+}
+
+# Scope: West Germany. The first vote was in August 1949, and Adenauer was chancellor by one vote in September
+te_ls_bonn_votes = {
+	te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+	te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law_2 }
+	if = {
+		limit = {
+			any_scope_character = { has_template = te_late_start_GUK_konrad_adenauer }
+		}
+		te_ecw_seat_ruler = { WHO = te_late_start_GUK_konrad_adenauer }
+	}
+	# He led his party in the British zone, whose people don't come over when the zones join
+	else = {
+		create_character = {
+			template = te_late_start_GUK_konrad_adenauer
+			on_created = {
+				set_as_interest_group_leader = yes
+				set_character_as_ruler = yes
+				# Made anew at 73, he would die within a few years. From May 1949 to April 19, 1967
+				te_late_start_lives_on = { DAYS = 6540 }
+			}
+		}
+	}
+}
+
+# Scope: West Germany. In New York on September 19, 1950 the three said that an attack on it would be one on them
+te_ls_sign_with = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+			NOT = { te_ls_is_guaranteed_by = { POWER = c:$TAG$ } }
+		}
+		create_treaty = {
+			name = te_ls_treaty_guarantee
+			first_country = c:$TAG$
+			second_country = ROOT
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = guarantee_independence source_country = c:$TAG$ target_country = ROOT }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_dlc_feature = foreign_investment
+					has_dlc_feature = mp1_treaties
+				}
+			}
+			create_treaty = {
+				name = te_ls_treaty_troops
+				first_country = c:$TAG$
+				second_country = ROOT
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = military_access source_country = ROOT target_country = c:$TAG$ }
+				}
+			}
+		}
+	}
+}
+
+# Country scope: out of every treaty with WITH that has ARTICLE in it, with no penalty
+te_ls_leave_treaties = {
+	if = {
+		limit = { exists = $WITH$ }
+		save_scope_as = te_ls_leaver
+		every_scope_treaty = {
+			limit = {
+				binds = $WITH$
+				any_scope_article = { has_type = $ARTICLE$ }
+			}
+			withdraw = { country = scope:te_ls_leaver }
+		}
+	}
+}
+
+# Any of the three western zones: no army of its own, as long as the AI plays it. It wanted 159 battalions in 1953. Twenty years,
+# as the statute has, unless te_ls_may_have_army ends it
+te_ls_no_army = {
+	set_variable = { name = te_ai_army_ceiling value = 5 years = 20 }
+}
+
+te_ls_may_have_army = {
+	if = {
+		limit = { has_variable = te_ai_army_ceiling }
+		remove_variable = te_ai_army_ceiling
+	}
+}
+
+te_ls_log_guarantee = {
+	if = {
+		limit = {
+			c:GUS ?= { te_ls_is_guaranteed_by = { POWER = c:$TAG$ } }
+		}
+		debug_log = "TE_LATE_START West Germany guaranteed by $TAG$"
+	}
+	else = {
+		debug_log = "TE_LATE_START West Germany not guaranteed by $TAG$"
+	}
+}
+
+# Country scope
+te_ls_warmer_relations = {
+	if = {
+		limit = { exists = c:$TAG$ }
+		change_relations = { country = c:$TAG$ value = $VALUE$ }
+	}
+}

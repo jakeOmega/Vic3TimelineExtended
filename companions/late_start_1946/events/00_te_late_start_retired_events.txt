@@ -1,0 +1,236 @@
+﻿# Vanilla events of another century that no flag closes: the same ids again, with a trigger that is never true. The game
+# keeps the copy it reads last. It reads the folders inside events/ before the files beside them, and those from Z to A,
+# so this file's name has to sort before vanilla's. Each stub logs a "Duplicated event ID" line, and the winner is its
+# "New Location". Seen with hungary_events.13 (Hungary's king): with vanilla's copy as the new one it fired in six test
+# games out of six, and with ours as the new one it didn't. The list and the reasons are in data/vanilla_events.csv and
+# docs/vanilla_events_inventory.md.
+
+namespace = crime_events
+
+# The Ripper: Gruesome Murders
+crime_events.10 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = dreadnought_hoax
+
+# The Battleship Hoax
+dreadnought_hoax.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = emu_war
+
+# The Emu War
+emu_war.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = marx_events
+
+# The Communist Manifesto
+marx_events.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = prostitution
+
+# The Contagious Diseases Acts
+prostitution.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = technology_events
+
+# Unregulated Automobiles
+technology_events.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# International Telephone Exchange
+technology_events.10 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# Fireside Chat
+technology_events.20 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# Photographs of ...
+technology_events.40 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# Can-Do Attitude
+technology_events.50 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = trains
+
+# The Great Train Smash
+trains.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = vampire_panic
+
+# A Strange Superstition
+vampire_panic.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = dreyfus
+
+# ... Convicted of Treason
+dreyfus.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = hungary_events
+
+# The Crown of St. Stephen
+hungary_events.13 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = amazonas
+
+# Taming Amazonia
+amazonas.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = positivism
+
+# To Venerate Mankind
+positivism.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = anarchism_events
+
+# Propaganda by the Deed
+anarchism_events.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = japan_politics
+
+# The Great Houses
+japan_politics.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+# The Common Citizen
+japan_politics.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}
+
+namespace = japan_religion
+
+# Yōshoku
+japan_religion.10 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		always = no
+	}
+}

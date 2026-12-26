@@ -1,0 +1,1674 @@
+{
+ "je_group_te_late_start": {
+  "en": "The World After the War",
+  "ru": "Мир после войны"
+ },
+ "je_te_ecw_airlift": {
+  "en": "The Berlin Airlift",
+  "ru": "Берлинский воздушный мост"
+ },
+ "je_te_ecw_airlift_held_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ru": "$concept_journal_entry$ завершена: дороги в Берлин #b открыты#!"
+ },
+ "je_te_ecw_airlift_left_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ru": "$concept_journal_entry$ завершена: западные державы #b ушли из Берлина#!"
+ },
+ "je_te_ecw_airlift_reason": {
+  "en": "The west of Berlin lives on what we fly in. Its stocks move each month:\\n\\nWhat the city uses: -10\\nEach step of our effort, up to four: +4\\nThe Royal Air Force: +3\\nNovember to February: -4\\nSoviet fighters in the corridors: -2\\n\\nWhen stocks reach 80, Moscow thinks about lifting the blockade. With a counter-blockade it does so at 65.",
+  "ru": "Запад Берлина живёт тем, что мы привозим по воздуху. Его запасы меняются каждый месяц:\\n\\nПотребление города: -10\\nКаждая ступень наших усилий, не более четырёх: +4\\nКоролевские военно-воздушные силы: +3\\nС ноября по февраль: -4\\nСоветские истребители в коридорах: -2\\n\\nКогда запасы достигают 80, Москва задумывается о снятии блокады. При контрблокаде — уже при 65."
+ },
+ "je_te_ecw_airlift_status": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "ru": "Наши усилия: ступень [GetGlobalVariable('te_ecw_lift').GetValue|0] из 4."
+ },
+ "je_te_ecw_airlift_status_harassed": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Soviet fighters are in the corridors.",
+  "ru": "Наши усилия: ступень [GetGlobalVariable('te_ecw_lift').GetValue|0] из 4. В коридорах советские истребители."
+ },
+ "je_te_ecw_berlin_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended when war or a German settlement overtook it",
+  "ru": "$concept_journal_entry$ прервана: её опередили война или германское урегулирование"
+ },
+ "je_te_ecw_blockade": {
+  "en": "The Road to Berlin",
+  "ru": "Дорога на Берлин"
+ },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ru": "$concept_journal_entry$ завершена: дороги в Берлин #b открыты#!"
+ },
+ "je_te_ecw_blockade_reason": {
+  "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
+  "ru": "Запад Берлина отрезан, и западные державы снабжают его по воздуху. Если его запасы иссякнут, им придётся уйти. Наши истребители могут замедлить воздушный мост. Зима делает это сама.\\n\\nМы можем снять блокаду, когда захотим. Чем дольше она не даёт результата, тем больше это на руку другой стороне."
+ },
+ "je_te_ecw_blockade_status": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "ru": "Воздушный мост: ступень [GetGlobalVariable('te_ecw_lift').GetValue|0] из 4."
+ },
+ "je_te_ecw_blockade_status_counter": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ru": "Воздушный мост: ступень [GetGlobalVariable('te_ecw_lift').GetValue|0] из 4. Товары с запада больше не доходят до нашей зоны Германии, и она получает:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ru": "$concept_journal_entry$ завершена: западные державы #b ушли из Берлина#!"
+ },
+ "je_te_ecw_greek_war": {
+  "en": "War in the Mountains",
+  "ru": "Война в горах"
+ },
+ "je_te_ecw_greek_war_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended without a government to fight for",
+  "ru": "$concept_journal_entry$ прервана: не осталось правительства, за которое стоило бы сражаться"
+ },
+ "je_te_ecw_greek_war_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the partisans in #b Athens#!",
+  "ru": "$concept_journal_entry$ завершена: партизаны в #b Афинах#!"
+ },
+ "je_te_ecw_greek_war_reason": {
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "ru": "Демократическая армия воюет с нашим правительством с гор. Наш контроль над страной меняется каждый месяц:\\n\\nСама война: -1\\nБританская помощь: +1,5\\nАмериканская помощь: +4, а через год +6\\nПлатим за всё сами: +1\\nОружие из Югославии: -1,5\\nОружие из Албании или Болгарии: -0,5 за каждую\\nНи один сосед не шлёт оружия: +2\\nБольше пяти лет войны, когда в деревнях не осталось рекрутов: +4\\n\\nСосед, покинувший лагерь Москвы, перестаёт слать оружие."
+ },
+ "je_te_ecw_greek_war_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b settlement#!",
+  "ru": "$concept_journal_entry$ завершена: достигнуто #b соглашение#!"
+ },
+ "je_te_ecw_greek_war_status_alone": {
+  "en": "Nobody else is paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ru": "За нашу армию никто другой не платит. Продолжительность войны: [GetGlobalVariable('te_ecw_greek_months').GetValue|0] мес."
+ },
+ "je_te_ecw_greek_war_status_american": {
+  "en": "The Americans are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ru": "За нашу армию платят американцы. Продолжительность войны: [GetGlobalVariable('te_ecw_greek_months').GetValue|0] мес."
+ },
+ "je_te_ecw_greek_war_status_british": {
+  "en": "The British are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ru": "За нашу армию платят британцы. Продолжительность войны: [GetGlobalVariable('te_ecw_greek_months').GetValue|0] мес."
+ },
+ "je_te_ecw_greek_war_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the government #b victorious#!",
+  "ru": "$concept_journal_entry$ завершена: правительство #b победило#!"
+ },
+ "je_te_ecw_recovery": {
+  "en": "American Aid",
+  "ru": "Американская помощь"
+ },
+ "je_te_ecw_recovery_done_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with our economy #b recovered#!",
+  "ru": "$concept_journal_entry$ завершена: наша экономика #b восстановлена#!"
+ },
+ "je_te_ecw_recovery_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the #b last payment#!",
+  "ru": "$concept_journal_entry$ завершена: сделана #b последняя выплата#!"
+ },
+ "je_te_ecw_recovery_reason": {
+  "en": "The United States pays into our treasury each month until the program ends. What we chose to do with the money lasts as long as the program does.\\n\\nThe bar shows how much our output per person has grown since the first payment. If it grows by 30% while the money lasts, we have recovered.",
+  "ru": "Соединённые Штаты каждый месяц вносят деньги в нашу казну, пока программа не завершится. То, на что мы решили их потратить, действует столько же, сколько сама программа.\\n\\nШкала показывает, насколько вырос наш выпуск на душу населения с первой выплаты. Если он вырастет на 30%, пока поступают деньги, мы восстановились."
+ },
+ "je_te_ecw_recovery_status": {
+  "en": "Received so far: £[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]",
+  "ru": "Получено на сегодня: £[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]"
+ },
+ "je_te_ecw_rivalry": {
+  "en": "Two Powers",
+  "ru": "Две державы"
+ },
+ "je_te_ecw_rivalry_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended with war between the two powers, or with one of them gone",
+  "ru": "$concept_journal_entry$ прервана: между двумя державами началась война или одной из них не стало"
+ },
+ "je_te_ecw_rivalry_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded after #b ten years#!",
+  "ru": "$concept_journal_entry$ завершена: прошло #b десять лет#!"
+ },
+ "je_te_ecw_rivalry_reason": {
+  "en": "The United States and the Soviet Union won the war together and agree on little else. Tension between them runs from 0 to 100. Each month it moves by 1 toward the level that the state of the world calls for: higher with bad relations, with NATO, with a blockade of Berlin, with foreign arms in Greece, and once both have the atomic bomb.\\n\\nAt 25 or more, the United States considers founding NATO. High tension also makes the AI on both sides choose harder answers.",
+  "ru": "Соединённые Штаты и Советский Союз вместе выиграли войну и мало в чём ещё согласны. Напряжённость между ними измеряется от 0 до 100. Каждый месяц она смещается на 1 к уровню, которого требует положение в мире: он выше при плохих отношениях, при НАТО, при блокаде Берлина, при иностранном оружии в Греции и когда атомная бомба есть у обеих сторон.\\n\\nПри 25 и выше Соединённые Штаты задумываются о создании НАТО. Высокая напряжённость также побуждает ИИ обеих сторон выбирать более жёсткие ответы."
+ },
+ "je_te_ecw_rivalry_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the quarrel #b settled#!",
+  "ru": "$concept_journal_entry$ завершена: ссора #b улажена#!"
+ },
+ "je_te_ecw_rivalry_status_east": {
+  "en": "The Soviet side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "ru": "Пока перевес был за советской стороной. В счёт идут Греция, восстановление Европы, Берлин и Корея."
+ },
+ "je_te_ecw_rivalry_status_even": {
+  "en": "Neither side is ahead so far. Greece, the recovery of Europe, Berlin and Korea will all count.",
+  "ru": "Пока ни одна сторона не впереди. В счёт пойдут Греция, восстановление Европы, Берлин и Корея."
+ },
+ "je_te_ecw_rivalry_status_west": {
+  "en": "The western side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "ru": "Пока перевес был за западной стороной. В счёт идут Греция, восстановление Европы, Берлин и Корея."
+ },
+ "te_ecw.1.a": {
+  "en": "He is right. Meet them with patience and firmness.",
+  "ru": "Он прав. Встретим их терпением и твёрдостью."
+ },
+ "te_ecw.1.b": {
+  "en": "We won a war beside them. Keep talking.",
+  "ru": "Мы выиграли войну бок о бок с ними. Продолжаем разговаривать."
+ },
+ "te_ecw.1.c": {
+  "en": "Europe can look after Europe. Bring the boys home.",
+  "ru": "Европа сама о себе позаботится. Вернуть ребят домой."
+ },
+ "te_ecw.1.d": {
+  "en": "The Treasury asked our embassy in Moscow why the Soviets will not join the World Bank. The answer runs to thousands of words. Its author says that Moscow needs a hostile world outside in order to govern the one inside, and that it will press wherever it finds a gap and draw back wherever it meets strength. The Navy has had copies made for its officers. Others in Washington call the telegram a counsel of despair about an ally of last year.",
+  "ru": "Министерство финансов запросило наше посольство в Москве, почему Советы не вступают во Всемирный банк. Ответ растянулся на тысячи слов. Его автор пишет, что Москве нужен враждебный мир снаружи, чтобы управлять миром внутри, и что она будет давить везде, где найдёт щель, и отступать везде, где встретит силу. Военно-морской флот размножил копии для своих офицеров. Другие в Вашингтоне называют телеграмму проповедью отчаяния по поводу вчерашнего союзника."
+ },
+ "te_ecw.1.f": {
+  "en": "\\\"I took it down in five parts because it would not go in one. He was in bed with a cold and his teeth hurt, and he dictated lying flat. He said if he sat up he would start being diplomatic. Around the third part I asked whether anyone at home was going to read all this. He said they had been asking him for eighteen months and now they could have it. The code room was not pleased. They were at it until past midnight, and one of the girls wanted to know what a word on page eleven meant, so I went down and we looked it up together.\\\"",
+  "ru": "«Я записывал это пятью частями, потому что в одну оно не помещалось. Он лежал с простудой, у него болели зубы, и диктовал он лёжа. Сказал, что если сядет, то начнёт выражаться дипломатично. Где-то на третьей части я спросил, будет ли дома кто-нибудь всё это читать. Он ответил, что его спрашивали полтора года, так пусть теперь получают. Шифровальная комната была не в восторге. Они сидели за полночь, а одна из девушек захотела узнать, что значит слово на одиннадцатой странице, так что я спустился, и мы вместе посмотрели в словаре»."
+ },
+ "te_ecw.1.t": {
+  "en": "A Long Telegram",
+  "ru": "Длинная телеграмма"
+ },
+ "te_ecw.10.a": {
+  "en": "The new Greece takes its place beside Moscow.",
+  "ru": "Новая Греция занимает место рядом с Москвой."
+ },
+ "te_ecw.10.b": {
+  "en": "The new Greece will take orders from nobody.",
+  "ru": "Новая Греция не будет слушать ничьих приказов."
+ },
+ "te_ecw.10.c": {
+  "en": "To Crete, with whoever will come.",
+  "ru": "На Крит, со всеми, кто пойдёт."
+ },
+ "te_ecw.10.d": {
+  "en": "The partisans hold Salonika, and their guns can reach the Athens road. Half of the last division has gone home or gone over. The cabinet sat all night in the Grande Bretagne hotel and could not agree on whether there is still a government. A Communist one is ready to take over the ministries in the morning. The navy has steam up at Piraeus and can take the ministers, the gold and three battalions to Crete.",
+  "ru": "Партизаны держат Салоники, а их пушки достают до дороги на Афины. Половина последней дивизии разошлась по домам или перешла на их сторону. Кабинет всю ночь заседал в отеле «Гранд-Бретань» и так и не решил, есть ли ещё правительство. Коммунистическое правительство готово утром занять министерства. Флот стоит под парами в Пирее и может вывезти на Крит министров, золото и три батальона."
+ },
+ "te_ecw.10.f": {
+  "en": "\\\"No, leave the curtains, they belong to the building. Take the typewriters. Take the seals, and the land registers if there is room, all of Attica at least. The minister says the portraits, but I say the registers. A man can be painted again. Nikos, who is that at the door? Tell them that the office is closed and will open on Monday. Yes, I know. Tell them Monday anyway. And give the porter his wages for the month, he has come in every day through all of this, and count it out in front of him.\\\"",
+  "ru": "«Нет, портьеры оставьте, они казённые, от здания. Берите пишущие машинки. Берите печати и земельные книги, если хватит места, хотя бы по всей Аттике. Министр говорит — портреты, а я говорю — книги. Человека можно написать заново. Никос, кто там у двери? Скажи им, что учреждение закрыто и откроется в понедельник. Да, знаю. Всё равно скажи — в понедельник. И выдай швейцару жалованье за месяц, он все эти дни приходил на службу, и отсчитай прямо при нём»."
+ },
+ "te_ecw.10.t": {
+  "en": "The Government Packs",
+  "ru": "Правительство пакует вещи"
+ },
+ "te_ecw.11.a": {
+  "en": "Send Athens our good wishes, and an ambassador.",
+  "ru": "Послать Афинам добрые пожелания и посла."
+ },
+ "te_ecw.11.b": {
+  "en": "Call our envoy home. We do not know these people.",
+  "ru": "Отозвать нашего посланника. Мы этих людей не знаем."
+ },
+ "te_ecw.11.d": {
+  "en": "The war in the Greek mountains has ended in a bargain. The Communists have given up their guns and taken seats in the government. An election is to follow. Every country that sent arms to one side or the other now has to decide how it will treat a government with both sides in it.",
+  "ru": "Война в греческих горах закончилась сделкой. Коммунисты сдали оружие и получили места в правительстве. Впереди выборы. Каждая страна, посылавшая оружие той или другой стороне, теперь должна решить, как ей обращаться с правительством, в котором сидят обе."
+ },
+ "te_ecw.11.d_lost": {
+  "en": "The war in the Greek mountains is over, and the partisans have won it. A Communist government sits in Athens, the old one has gone into exile, and the red flag flies on the harbor office at Piraeus. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "ru": "Война в греческих горах окончена, и победили в ней партизаны. В Афинах сидит коммунистическое правительство, прежнее ушло в изгнание, а над конторой порта в Пирее развевается красный флаг. Каждая страна, посылавшая оружие той или другой стороне, теперь должна решить, как ей обращаться с победителем."
+ },
+ "te_ecw.11.d_won": {
+  "en": "The war in the Greek mountains is over, and the government in Athens has won it. The last of the partisans have gone over the northern border into exile with their families. The army is in every town. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "ru": "Война в греческих горах окончена, и победило в ней афинское правительство. Последние партизаны ушли с семьями за северную границу, в изгнание. Армия стоит в каждом городе. Каждая страна, посылавшая оружие той или другой стороне, теперь должна решить, как ей обращаться с победителем."
+ },
+ "te_ecw.11.f": {
+  "en": "From our correspondent. I drove north from Lamia today, for the first time without an escort. The mines have been lifted as far as Larissa, and the driver had been given a hand-drawn map of the places where they have not. At Farsala the bridge is down, and carts were crossing by the ford. I counted six villages with no smoke. In the seventh a café had opened with two tables. Its owner would not say which side he had been with. He asked me what coffee costs in London, and whether the Americans would be buying tobacco this year.",
+  "ru": "От нашего корреспондента. Сегодня я впервые без охраны проехал из Ламии на север. Мины сняты до самой Ларисы, а шофёру дали нарисованную от руки карту мест, где их ещё не сняли. У Фарсалы мост разрушен, и повозки переправлялись вброд. Я насчитал шесть деревень без единого дымка. В седьмой открылось кафе на два столика. Хозяин не захотел сказать, на чьей стороне он был. Он спросил меня, сколько стоит кофе в Лондоне и будут ли американцы в этом году покупать табак."
+ },
+ "te_ecw.11.t": {
+  "en": "News From Athens",
+  "ru": "Вести из Афин"
+ },
+ "te_ecw.12.a": {
+  "en": "All of Europe, and Moscow too if it will come.",
+  "ru": "Всей Европе, и Москве тоже, если придёт."
+ },
+ "te_ecw.12.b": {
+  "en": "Those west of the curtain, and in full.",
+  "ru": "Тем, кто к западу от занавеса, и сполна."
+ },
+ "te_ecw.12.c": {
+  "en": "The west, at half the price.",
+  "ru": "Западу, за полцены."
+ },
+ "te_ecw.12.d": {
+  "en": "Europe is living on American goods that it can no longer pay for. Its ministers report bread rations below those of the war. The secretary of state has been asked to say a few words at Harvard. If the countries of Europe draw up a common plan for their recovery, he would like to say, we will pay for much of it. The draft does not say which countries, and his staff want to know if he means the Soviets too.",
+  "ru": "Европа живёт на американских товарах, за которые ей больше нечем платить. Её министры сообщают о хлебных пайках меньше военных. Государственного секретаря попросили сказать несколько слов в Гарварде. Он хотел бы сказать, что, если страны Европы составят общий план восстановления, мы оплатим большую его часть. В черновике не сказано, какие страны, и его сотрудники хотят знать, имеет ли он в виду и Советы."
+ },
+ "te_ecw.12.e": {
+  "en": "Europe owes us enough already.",
+  "ru": "Европа и так должна нам достаточно."
+ },
+ "te_ecw.12.f": {
+  "en": "Draft, third version, for the secretary's own hand.\\n\\nPage 1. Strike the joke about the honorary degree.\\nPage 2. Keep the farmer and the town. He says that people understand that a farmer who cannot buy anything stops selling.\\nPage 4. \\\"Any government\\\" or \\\"any European government\\\"? Will asks if we mean the Russians. The secretary says to leave it, and to be ready for the question.\\nPage 5. No figure. If they ask, there is no figure.\\nPage 6. End on what it asks of Congress. Do not end on God.",
+  "ru": "Черновик, третий вариант, лично для секретаря.\\n\\nСтр. 1. Вычеркнуть шутку про почётную степень.\\nСтр. 2. Оставить фермера и город. Он говорит, что люди понимают: фермер, которому нечего купить, перестаёт продавать.\\nСтр. 4. «Любое правительство» или «любое европейское правительство»? Уилл спрашивает, имеем ли мы в виду русских. Секретарь велит так и оставить и быть готовыми к вопросу.\\nСтр. 5. Никакой суммы. Если спросят — суммы нет.\\nСтр. 6. Закончить тем, чего это требует от конгресса. Не заканчивать Богом."
+ },
+ "te_ecw.12.t": {
+  "en": "Commencement Day",
+  "ru": "День выпуска"
+ },
+ "te_ecw.13.a": {
+  "en": "It buys governments. Our friends will stay at home.",
+  "ru": "Они покупают правительства. Наши друзья останутся дома."
+ },
+ "te_ecw.13.b": {
+  "en": "Let each of them decide for itself.",
+  "ru": "Пусть каждый решает за себя."
+ },
+ "te_ecw.13.c": {
+  "en": "Take a chair in Paris, and our share.",
+  "ru": "Занять место в Париже и получить свою долю."
+ },
+ "te_ecw.13.d": {
+  "en": "The British and French foreign ministers have asked us to Paris to talk about the American money. It would cover every country in Europe, our own among them. The Americans want one plan for all, with each government's accounts laid open so that the needs can be added up. Warsaw and Prague have already told us that they would like to go. Our economists disagree on whether America is offering this from strength, or because it needs somewhere to sell.",
+  "ru": "Министры иностранных дел Великобритании и Франции пригласили нас в Париж обсудить американские деньги. Они распространялись бы на все страны Европы, включая нашу. Американцы хотят единого плана для всех, при котором каждое правительство раскрывает свои счета, чтобы можно было сложить все нужды. Варшава и Прага уже сообщили нам, что хотели бы поехать. Наши экономисты расходятся в том, предлагает ли это Америка от избытка силы или потому, что ей надо куда-то продавать."
+ },
+ "te_ecw.13.f": {
+  "en": "\\\"Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos. Its purpose should be the revival of a working economy in the world so as to permit the emergence of political and social conditions in which free institutions can exist. Any government that is willing to assist in the task of recovery will find full cooperation, I am sure, on the part of the United States Government.\\\"\\n— George C. Marshall",
+  "ru": "«Наша политика направлена не против какой-либо страны или доктрины, а против голода, нищеты, отчаяния и хаоса. Её целью должно быть возрождение действующей экономики в мире, чтобы возникли политические и социальные условия, в которых могут существовать свободные институты. Любое правительство, готовое содействовать делу восстановления, встретит, я уверен, полное сотрудничество со стороны правительства Соединённых Штатов».\\n— Джордж К. Маршалл"
+ },
+ "te_ecw.13.t": {
+  "en": "Invited to Paris",
+  "ru": "Приглашение в Париж"
+ },
+ "te_ecw.14.a": {
+  "en": "Accept, and send them our lists.",
+  "ru": "Принять и послать им наши списки."
+ },
+ "te_ecw.14.b": {
+  "en": "Decline. We will manage on our own.",
+  "ru": "Отклонить. Справимся сами."
+ },
+ "te_ecw.14.d": {
+  "en": "An American offer has reached every government that Washington cares to ask. The money would come as grain, coal and machines, and most of it need not be paid back. In return we would sit down with the others who accept, tell them what we make and what we lack, and lower some of the barriers at our borders. Americans would have an office in our capital and would look at the accounts. An answer is wanted by the end of the summer.",
+  "ru": "Американское предложение получили все правительства, которым Вашингтон счёл нужным его сделать. Деньги придут в виде зерна, угля и машин, и большую их часть не нужно возвращать. Взамен мы должны сесть за стол с другими согласившимися, сообщить им, что мы производим и чего нам не хватает, и снизить некоторые барьеры на границах. У американцев будет контора в нашей столице, и они будут смотреть наши счета. Ответ нужен к концу лета."
+ },
+ "te_ecw.14.f": {
+  "en": "The ministries were given four days to say what they needed. Agriculture asked for tractors, seed potatoes and eleven veterinarians. Transport sent a list of locomotives by serial number. Health asked for penicillin, and then sent a second note asking for refrigerators to keep it in. The Ministry of Culture wanted paper. By the third night the lists covered a billiard table on the second floor, and two clerks who had been brought in from the census were adding them up by hand. They found that everyone had asked for the same coal.",
+  "ru": "Министерствам дали четыре дня, чтобы сообщить, что им нужно. Сельское хозяйство попросило тракторы, семенной картофель и одиннадцать ветеринаров. Транспорт прислал список паровозов по серийным номерам. Здравоохранение попросило пенициллин, а потом второй запиской — холодильники, чтобы его хранить. Министерство культуры хотело бумаги. К третьей ночи списки покрыли бильярдный стол на втором этаже, и двое счетоводов, взятых из бюро переписи, складывали всё вручную. Они обнаружили, что все просили один и тот же уголь."
+ },
+ "te_ecw.14.t": {
+  "en": "Washington's Offer",
+  "ru": "Предложение Вашингтона"
+ },
+ "te_ecw.15.a": {
+  "en": "Send our regrets to Paris.",
+  "ru": "Отправить в Париж наши сожаления."
+ },
+ "te_ecw.15.b": {
+  "en": "We gave our word to Paris, and we will keep it.",
+  "ru": "Мы дали Парижу слово и сдержим его."
+ },
+ "te_ecw.15.d": {
+  "en": "Our ministers have been called to Moscow and kept waiting until midnight. The Soviet leader was calm. He said that the American money is meant to build a western bloc against the Soviet Union, that everyone's friends have understood this, and that he was surprised at us. If we go on with it we will have shown whose side we are on. He offered grain, on good terms. He would like to know our decision before the delegation goes home.",
+  "ru": "Наших министров вызвали в Москву и заставили ждать до полуночи. Советский вождь был спокоен. Он сказал, что американские деньги предназначены для сколачивания западного блока против Советского Союза, что все друзья это поняли и что мы его удивили. Если мы пойдём дальше, то покажем, на чьей мы стороне. Он предложил зерно на выгодных условиях. Ему хотелось бы знать наше решение до отъезда делегации."
+ },
+ "te_ecw.15.f": {
+  "en": "\\\"He was drawing wolves. All the time that he talked he was drawing on a pad with a blue pencil, and I could see it from where I sat. He asked about the harvest and he knew the figures, he knew them better than our man did. Then he said it, quite softly, and the interpreter said it, and nobody wrote anything down. We were in the car before anyone spoke. The minister said, I came here from a free country. I said that we should be careful of the driver. We are at the villa now and they have put out caviar.\\\"",
+  "ru": "«Он рисовал волков. Всё время, пока говорил, он рисовал в блокноте синим карандашом, и мне было видно с моего места. Он спрашивал об урожае, и цифры он знал, знал их лучше, чем наш человек. Потом он это сказал, совсем тихо, и переводчик сказал это, и никто ничего не записал. Заговорили мы только в машине. Министр сказал: я ехал сюда из свободной страны. Я сказал, что надо бы поосторожнее при шофёре. Сейчас мы на даче, и нам подали икру»."
+ },
+ "te_ecw.15.t": {
+  "en": "Summoned to Moscow",
+  "ru": "Вызов в Москву"
+ },
+ "te_ecw.16.a": {
+  "en": "Power stations and steel. The rest will follow.",
+  "ru": "Электростанции и сталь. Остальное приложится."
+ },
+ "te_ecw.16.b": {
+  "en": "Roofs first, and something to put on the table.",
+  "ru": "Сначала крыши над головой и что-нибудь на стол."
+ },
+ "te_ecw.16.c": {
+  "en": "Pay what we owe, and make the money sound.",
+  "ru": "Заплатить долги и оздоровить деньги."
+ },
+ "te_ecw.16.d": {
+  "en": "The first American goods have arrived, and our own people pay for them in our own money. That money goes into a special account, and it is ours to spend if the Americans agree. The Ministry of Industry wants power stations and rolling mills. The mayors want houses, because families have been living two to a room. The finance minister would use all of it to pay down what the state owes.",
+  "ru": "Прибыли первые американские товары, и наши люди платят за них нашими деньгами. Эти деньги идут на особый счёт, и мы можем их тратить, если американцы согласны. Министерство промышленности хочет электростанции и прокатные станы. Мэры хотят жильё, потому что семьи живут по двое на комнату. Министр финансов пустил бы всё на погашение долгов государства."
+ },
+ "te_ecw.16.f": {
+  "en": "The first sack off the train was cut open on the platform so that the newspapers could photograph the flour. A porter held out his hand and let some run through it. The sacks have a shield printed on them in red, white and blue, with a line of English underneath. By the end of the week there were children's shirts all over the railway quarter with the shield on the back, a little faded from boiling. The mill had to ask for its sacks back, because it was running short.",
+  "ru": "Первый мешок с поезда вспороли прямо на перроне, чтобы газеты могли сфотографировать муку. Носильщик подставил ладонь и дал муке просыпаться в неё. На мешках напечатан щит в красном, белом и синем, а под ним строчка по-английски. К концу недели по всему железнодорожному кварталу дети ходили в рубашках со щитом на спине, чуть полинявшим от кипячения. Мельнице пришлось просить мешки назад: их стало не хватать."
+ },
+ "te_ecw.16.t": {
+  "en": "What the Money Is For",
+  "ru": "На что пойдут деньги"
+ },
+ "te_ecw.17.a": {
+  "en": "Vote it in full. It is working.",
+  "ru": "Утвердить полностью. Это работает."
+ },
+ "te_ecw.17.b": {
+  "en": "Cut it in half. They are on their feet.",
+  "ru": "Урезать вдвое. Они уже стоят на ногах."
+ },
+ "te_ecw.17.c": {
+  "en": "Send tanks where we were sending tractors.",
+  "ru": "Слать танки туда, куда слали тракторы."
+ },
+ "te_ecw.17.d": {
+  "en": "The aid to Europe is up for its yearly vote. The countries that take it are making more than they did a year ago, and the farmers who sell it to them have no complaints. A committee chairman wants the sum cut in half, since the emergency it was voted for has passed. The Joint Chiefs want the same money spent on guns, and say that new factories are of little use to a country that cannot hold its border.",
+  "ru": "Помощь Европе выносится на ежегодное голосование. Страны, которые её получают, производят больше, чем год назад, а фермерам, продающим им свой товар, жаловаться не на что. Один председатель комитета хочет урезать сумму вдвое, раз чрезвычайное положение, ради которого за неё голосовали, миновало. Объединённый комитет начальников штабов хочет пустить те же деньги на пушки и говорит, что стране, не способной удержать свою границу, от новых заводов мало проку."
+ },
+ "te_ecw.17.f": {
+  "en": "Q. You have been over there, Mr. Hansen?\\nA. Six weeks. I represent the soybean growers.\\nQ. And what did you see for the taxpayer's money?\\nA. I saw a tractor plant that was a hole in the ground the year before. I saw a fellow teaching contour plowing through an interpreter who had never been on a farm.\\nQ. Would they manage without us?\\nA. Some would. I would not want to pick which.\\nQ. Is that a yes or a no?\\nA. It's what I saw, Senator.",
+  "ru": "Вопрос. Вы там побывали, мистер Хансен?\\nОтвет. Шесть недель. Я представляю производителей сои.\\nВопрос. И что вы увидели за деньги налогоплательщиков?\\nОтвет. Видел тракторный завод, который годом раньше был ямой в земле. Видел, как один малый учил пахать по горизонталям через переводчика, в жизни не бывавшего на ферме.\\nВопрос. Справятся они без нас?\\nОтвет. Некоторые справятся. Я бы не взялся выбирать, какие.\\nВопрос. Так это да или нет?\\nОтвет. Это то, что я видел, сенатор."
+ },
+ "te_ecw.17.t": {
+  "en": "The Second Winter of Aid",
+  "ru": "Вторая зима помощи"
+ },
+ "te_ecw.18.a": {
+  "en": "We said four years. Close the books with thanks.",
+  "ru": "Мы говорили: четыре года. Закрыть счета с благодарностью."
+ },
+ "te_ecw.18.b": {
+  "en": "Two years more, at half the sum.",
+  "ru": "Ещё два года, за половину суммы."
+ },
+ "te_ecw.18.d": {
+  "en": "The program was voted for four years, and the four years are nearly up. The office in Paris is packing its files. Several governments have asked in private if a little more could be found, and each has given the others as the reason. The administrator says that the work was meant to end, and that an aid program with no last day would never have been voted in the first place.",
+  "ru": "Программу утверждали на четыре года, и эти четыре года на исходе. Контора в Париже пакует дела. Несколько правительств в частном порядке спросили, нельзя ли изыскать ещё немного, и каждое называло причиной остальные. Управляющий говорит, что работа и должна была закончиться и что за программу помощи без последнего дня никогда бы не проголосовали."
+ },
+ "te_ecw.18.f": {
+  "en": "Notice to all staff, Paris office.\\n\\nDesks and chairs are the property of the French state and stay where they are.\\nAdding machines go to the embassy. Please remove the tape.\\nThe exhibition train is at Bordeaux with a broken axle, and whoever has the paperwork is asked to come forward.\\nThe crate in the corridor holds letters from schoolchildren in eleven languages. Mrs. Whitlock would like to know if anyone objects to her taking them home to Ohio.\\nDrinks on Friday from five.",
+  "ru": "Объявление для всех сотрудников парижской конторы.\\n\\nСтолы и стулья — собственность французского государства и остаются на месте.\\nСчётные машины передаются в посольство. Ленту просим вынуть.\\nВыставочный поезд стоит в Бордо со сломанной осью; того, у кого бумаги на него, просим объявиться.\\nВ ящике в коридоре — письма школьников на одиннадцати языках. Миссис Уитлок хотела бы знать, не возражает ли кто-нибудь, если она заберёт их домой, в Огайо.\\nВ пятницу с пяти — выпивка."
+ },
+ "te_ecw.18.t": {
+  "en": "The Last Shipment",
+  "ru": "Последняя поставка"
+ },
+ "te_ecw.19.a": {
+  "en": "The new mark, in the zones and in our part of Berlin.",
+  "ru": "Новую марку — в зонах и в нашей части Берлина."
+ },
+ "te_ecw.19.b": {
+  "en": "In the zones only. Leave Berlin out of it.",
+  "ru": "Только в зонах. Берлин не трогать."
+ },
+ "te_ecw.19.c": {
+  "en": "Lock the vault, and try once more for four signatures.",
+  "ru": "Запереть хранилище и ещё раз добиться четырёх подписей."
+ },
+ "te_ecw.19.d": {
+  "en": "In the western zones of Germany the shops are empty and the cellars are full, because nobody will sell for the old mark. American cigarettes are the real money. Crates of new banknotes, printed in New York, are waiting in a vault in Frankfurt. The Soviets would share a currency only if they could print it themselves. If the new mark goes to the western sectors of Berlin too, it will be in use a hundred miles inside their zone.",
+  "ru": "В западных зонах Германии полки магазинов пусты, а подвалы полны, потому что никто не хочет продавать за старую марку. Настоящие деньги — американские сигареты. Ящики новых банкнот, отпечатанных в Нью-Йорке, ждут в хранилище во Франкфурте. Советы согласятся на общую валюту, только если смогут печатать её сами. Если новую марку ввести и в западных секторах Берлина, она будет ходить в ста милях в глубине их зоны."
+ },
+ "te_ecw.19.f": {
+  "en": "\\\"On Saturday there was nothing in the window but a card that said Closed for Stocktaking. My mother had been told there were no saucepans in Hesse. On Sunday we queued for the money, forty marks for each of us, and it was so clean that she smelled it. On Monday the same window had saucepans in it. Saucepans, bicycle tires, a radio, kohlrabi, a ham. People were standing on the pavement three deep and nobody was saying anything. My mother went in and asked the man where it had come from. He said that it had been a good weekend.\\\"",
+  "ru": "«В субботу в витрине не было ничего, кроме таблички „Закрыто на переучёт“. Матери сказали, что во всём Гессене нет кастрюль. В воскресенье мы стояли в очереди за деньгами, по сорок марок на человека, и они были такие чистые, что мама их понюхала. В понедельник в той же витрине стояли кастрюли. Кастрюли, велосипедные шины, радиоприёмник, кольраби, окорок. Люди стояли на тротуаре в три ряда, и никто ничего не говорил. Мама вошла и спросила хозяина, откуда всё это взялось. Он ответил, что выходные удались»."
+ },
+ "te_ecw.19.t": {
+  "en": "The New Mark",
+  "ru": "Новая марка"
+ },
+ "te_ecw.2.a": {
+  "en": "Print it, with an answer. He is calling for war.",
+  "ru": "Напечатать, с ответом. Он призывает к войне."
+ },
+ "te_ecw.2.b": {
+  "en": "He speaks for himself. Ask Washington what it wants.",
+  "ru": "Он говорит за себя. Спросим, чего хочет Вашингтон."
+ },
+ "te_ecw.2.c": {
+  "en": "Say nothing, and see to our own side of the line.",
+  "ru": "Промолчать и заняться своей стороной линии."
+ },
+ "te_ecw.2.d": {
+  "en": "Winston Churchill, out of office, has spoken at a small college in Missouri with the American president on the platform. An iron curtain, he said, has come down across Europe, and the English-speaking peoples should stand together on their side of it. Washington says that it had not approved the speech. Our newspapers have held it back for two days and are waiting to be told what to print.",
+  "ru": "Уинстон Черчилль, уже не занимающий никакого поста, выступил в маленьком колледже в Миссури, и американский президент сидел рядом на трибуне. Через всю Европу, сказал он, опустился железный занавес, и англоязычные народы должны встать вместе по свою его сторону. В Вашингтоне говорят, что речь не одобряли. Наши газеты держат её уже два дня и ждут, когда им скажут, что печатать."
+ },
+ "te_ecw.2.f": {
+  "en": "\\\"From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent. Behind that line lie all the capitals of the ancient states of Central and Eastern Europe. Warsaw, Berlin, Prague, Vienna, Budapest, Belgrade, Bucharest and Sofia, all these famous cities and the populations around them lie in what I must call the Soviet sphere.\\\"\\n— Winston Churchill",
+  "ru": "«От Штеттина на Балтике до Триеста на Адриатике на континент опустился железный занавес. По ту сторону этой линии находятся все столицы древних государств Центральной и Восточной Европы. Варшава, Берлин, Прага, Вена, Будапешт, Белград, Бухарест и София — все эти знаменитые города и население вокруг них оказались в том, что я должен назвать советской сферой».\\n— Уинстон Черчилль"
+ },
+ "te_ecw.2.t": {
+  "en": "A Speech in Missouri",
+  "ru": "Речь в Миссури"
+ },
+ "te_ecw.20.a": {
+  "en": "Close the roads. The bridge needs repairs.",
+  "ru": "Закрыть дороги. Мост нуждается в ремонте."
+ },
+ "te_ecw.20.b": {
+  "en": "Print a mark of our own, and lodge a protest.",
+  "ru": "Напечатать свою марку и заявить протест."
+ },
+ "te_ecw.20.c": {
+  "en": "Call the four powers together, and leave the roads open.",
+  "ru": "Созвать четыре державы, а дороги оставить открытыми."
+ },
+ "te_ecw.20.d": {
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "ru": "Западные державы ввели новую марку в своих зонах Германии и в своей части Берлина, лежащей в глубине нашей. Теперь две валюты встречаются посреди одного города. Всё, что съедает и сжигает западная половина, идёт через нашу зону по договорённостям, которых никто никогда не клал на бумагу. Маршал в Карлсхорсте может в любой час объявить о ремонте железнодорожного моста. У американцев в городе небольшой гарнизон."
+ },
+ "te_ecw.20.d_zones": {
+  "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
+  "ru": "Западные державы ввели новую марку в своих зонах Германии, а Берлин не тронули. Старые купюры, на западе ничего не стоящие, теперь хлынут к нам. Западные державы по-прежнему держат половину Берлина в глубине нашей зоны, и всё, что она съедает и сжигает, прибывает по шоссе, железной дороге и каналу по договорённостям, которых никто никогда не клал на бумагу. Маршал в Карлсхорсте может в любой час объявить о ремонте железнодорожного моста."
+ },
+ "te_ecw.20.f": {
+  "en": "Telephone log, transport administration, Soviet zone.\\n\\n21:40. Karlshorst asks how long repairs to the Elbe bridge would take. Told them that the Elbe bridge is in good order.\\n21:55. Karlshorst asks again.\\n22:10. Engineer Baumann reports that the Elbe bridge has technical difficulties. He asks for how long it should have them.\\n23:30. Locks on the canal also have difficulties.\\n00:15. Western station master at Helmstedt asks when the coal train may proceed. Told him that the matter is being studied.",
+  "ru": "Журнал телефонограмм, управление транспорта, советская зона.\\n\\n21:40. Карлсхорст спрашивает, сколько времени займёт ремонт моста через Эльбу. Ответили, что мост через Эльбу в исправности.\\n21:55. Карлсхорст спрашивает снова.\\n22:10. Инженер Бауман докладывает, что на мосту через Эльбу возникли технические неполадки. Спрашивает, как долго им следует продолжаться.\\n23:30. На шлюзах канала тоже неполадки.\\n00:15. Начальник западной станции в Хельмштедте спрашивает, когда может проследовать угольный эшелон. Ответили, что вопрос изучается."
+ },
+ "te_ecw.20.t": {
+  "en": "The Road to Berlin",
+  "ru": "Дорога на Берлин"
+ },
+ "te_ecw.21.a": {
+  "en": "Then we fly it in, all of it.",
+  "ru": "Тогда будем возить по воздуху, всё."
+ },
+ "te_ecw.21.b": {
+  "en": "Send the general's column up the road.",
+  "ru": "Отправить колонну генерала по шоссе."
+ },
+ "te_ecw.21.c": {
+  "en": "It cannot be held. Bring the garrison out.",
+  "ru": "Город не удержать. Вывести гарнизон."
+ },
+ "te_ecw.21.d": {
+  "en": "The roads, railways and canals into Berlin are shut. The western half of the city has food for about five weeks and coal for about six. General Clay wants to send an armed column up the autobahn, and is sure that the Soviets will let it pass. The Air Force can carry hundreds of tons a day, and the city needs thousands. The only thing that was ever agreed in writing about Berlin is three corridors through the air, each twenty miles wide.",
+  "ru": "Шоссе, железные дороги и каналы, ведущие в Берлин, перекрыты. В западной половине города продовольствия примерно на пять недель, а угля примерно на шесть. Генерал Клей хочет отправить по автобану вооружённую колонну и уверен, что Советы её пропустят. Военно-воздушные силы могут перевозить сотни тонн в день, а городу нужны тысячи. Единственное, о чём насчёт Берлина когда-либо договорились письменно, — это три воздушных коридора шириной двадцать миль каждый."
+ },
+ "te_ecw.21.f": {
+  "en": "\\\"All right, take this down. A man needs so much a day, call it seventeen hundred calories, and dried potato weighs a fifth of what a potato does. Flour and not bread, because bread is a third water, and we are not going to fly water. That gets us to fifteen hundred tons for food. Coal I don't like. Coal is twice the food, and it's worse in winter. Now a C-47 carries three tons. How many is that? No, do it again. Do it again with the big ones, the Skymasters. How many of those have we got in Europe?\\\"",
+  "ru": "«Ладно, записывайте. Человеку в день нужно столько-то, скажем, тысяча семьсот калорий, а сушёная картошка весит впятеро меньше обычной. Мука, а не хлеб, потому что хлеб на треть вода, а возить воду по воздуху мы не будем. Получается полторы тысячи тонн на еду. Вот уголь мне не нравится. Угля вдвое больше, чем еды, а зимой ещё хуже. Так, C-47 берёт три тонны. Сколько это выходит? Нет, пересчитайте. Пересчитайте на большие, на „Скаймастеры“. Сколько их у нас в Европе?»"
+ },
+ "te_ecw.21.t": {
+  "en": "Two Million People",
+  "ru": "Два миллиона человек"
+ },
+ "te_ecw.22.a": {
+  "en": "Every aircraft that can carry a sack.",
+  "ru": "Всё, что летает и поднимет хоть мешок."
+ },
+ "te_ecw.22.b": {
+  "en": "We have our own people to feed first.",
+  "ru": "Сначала надо накормить своих."
+ },
+ "te_ecw.22.d": {
+  "en": "The Americans have begun to supply Berlin by air, and part of the city is ours to feed. The Air Ministry has a plan from the spring that was drawn up for our own garrison. It can be made bigger. It would take every transport that the Royal Air Force has, and the flying boats too. Bread is rationed at home, as it never was during the war, and people will notice where the flour is going.",
+  "ru": "Американцы начали снабжать Берлин по воздуху, и часть города кормить нам. У министерства авиации с весны есть план, составленный для нашего собственного гарнизона. Его можно расширить. Это потребует всех транспортных самолётов, какие есть у Королевских военно-воздушных сил, и летающих лодок тоже. Дома хлеб выдают по карточкам, чего не было даже в войну, и люди заметят, куда уходит мука."
+ },
+ "te_ecw.22.f": {
+  "en": "Loading tables, Wunstorf. Dakota, three tons. York, eight. Sunderland from Hamburg, four and a half, landing on the Havel, for salt only, since her control lines run along the roof where it cannot reach them. Newspapers to travel flat. Coal in kit bags until the kit bags give out. Pilots are reminded that the ground crews at Gatow turn an aircraft round in the time it takes to drink a cup of tea, and that the tea will be brought to the aircraft.",
+  "ru": "Таблицы загрузки, Вунсторф. «Дакота» — три тонны. «Йорк» — восемь. «Сандерленд» из Гамбурга — четыре с половиной, садится на Хафель, только под соль, потому что тяги управления у него идут по потолку, где соль их не достанет. Газеты класть плашмя. Уголь в вещмешках, пока не кончатся вещмешки. Лётчикам напоминают, что наземная команда в Гатове готовит самолёт к обратному вылету за то время, пока выпивают чашку чая, и что чай принесут прямо к самолёту."
+ },
+ "te_ecw.22.t": {
+  "en": "Dakotas to Gatow",
+  "ru": "«Дакоты» на Гатов"
+ },
+ "te_ecw.23.a": {
+  "en": "Protest, and tell the crews to hold their course.",
+  "ru": "Заявить протест, а экипажам велеть держать курс."
+ },
+ "te_ecw.23.b": {
+  "en": "Send fighters up beside the transports.",
+  "ru": "Поднять истребители в сопровождение транспортов."
+ },
+ "te_ecw.23.c": {
+  "en": "Fly higher and farther apart, and carry less.",
+  "ru": "Летать выше, реже и брать меньше."
+ },
+ "te_ecw.23.d": {
+  "en": "Soviet fighters have started to use the corridors to Berlin for practice. They come out of the cloud and pass within a wingspan of our transports, and two crews report tracer. Searchlights pick up the pilots on their last mile. Each aircraft is supposed to land three minutes behind the one before it, and a pilot who swerves loses his place and takes his load home. The controllers in Berlin ask what the crews should do.",
+  "ru": "Советские истребители стали использовать берлинские коридоры для учений. Они выходят из облаков и проносятся на расстоянии размаха крыла от наших транспортов, а два экипажа сообщают о трассирующих очередях. Прожекторы слепят лётчиков на последней миле. Каждый самолёт должен садиться через три минуты после предыдущего, и лётчик, вильнувший в сторону, теряет своё место и увозит груз домой. Диспетчеры в Берлине спрашивают, что делать экипажам."
+ },
+ "te_ecw.23.f": {
+  "en": "Remarks heard in the operations hut at Rhein-Main.\\n\\n\\\"He waved. I swear to you, close as that stove, and he waved.\\\"\\n\\\"You keep your heading. You keep your heading and your hundred and seventy, and you let him go round.\\\"\\n\\\"I flew over this town in forty-four with bombs. I never thought I would sweat over ten tons of macaroni.\\\"\\n\\\"Write it down. Time, height, and the number on the tail. Somebody in an office is collecting them.\\\"",
+  "ru": "Разговоры в дежурном бараке на базе Рейн-Майн.\\n\\n«Он помахал. Клянусь, был так же близко, как вон та печка, и помахал».\\n«Держишь курс. Держишь курс и свои сто семьдесят, и пусть он обходит».\\n«Я летал над этим городом в сорок четвёртом с бомбами. Не думал, что буду потеть из-за десяти тонн макарон».\\n«Запиши. Время, высоту и номер на хвосте. Кто-то в конторе их собирает»."
+ },
+ "te_ecw.23.t": {
+  "en": "Company in the Corridor",
+  "ru": "Гости в коридоре"
+ },
+ "te_ecw.24.a": {
+  "en": "Open the roads, for a conference of ministers.",
+  "ru": "Открыть дороги ради совещания министров."
+ },
+ "te_ecw.24.b": {
+  "en": "Keep them closed. One more winter will do it.",
+  "ru": "Не открывать. Ещё одна зима всё решит."
+ },
+ "te_ecw.24.d": {
+  "en": "The western half of Berlin should have given in by now. Its warehouses are fuller than they were when the roads were closed, and aircraft land there every few minutes in any weather. Our own zone has been short of steel and hard coal from the Ruhr. An American diplomat has asked ours whether it meant anything that the last statement did not mention the currency.",
+  "ru": "Западная половина Берлина уже должна была сдаться. Склады там полнее, чем когда закрыли дороги, а самолёты садятся каждые несколько минут в любую погоду. Нашей зоне не хватает стали и каменного угля из Рура. Один американский дипломат спросил нашего, значило ли что-нибудь то, что в последнем заявлении не упоминалась валюта."
+ },
+ "te_ecw.24.f": {
+  "en": "The boy counted them from the roof of a house in Pankow, on the eastern side, where he was supposed to be minding his sister. He made a stroke on the chimney for each aircraft and crossed them off in fives. When it grew dark he counted the lights. His father came up to fetch the two of them and stood there for a time as well. The strokes went all the way round the chimney and had started on a second row. He told the boy that he could finish the row, and that he was not to talk about it at school.",
+  "ru": "Мальчик считал их с крыши дома в Панкове, на восточной стороне, где ему полагалось присматривать за сестрой. За каждый самолёт он ставил чёрточку на печной трубе и перечёркивал по пять. Когда стемнело, стал считать огни. Отец поднялся забрать обоих и тоже постоял там какое-то время. Чёрточки обошли всю трубу и начались вторым рядом. Он сказал мальчику, что ряд можно закончить и что в школе об этом не болтать."
+ },
+ "te_ecw.24.t": {
+  "en": "The City Still Has Coal",
+  "ru": "В городе всё ещё есть уголь"
+ },
+ "te_ecw.25.a": {
+  "en": "Bring every Skymaster we have, from anywhere.",
+  "ru": "Пригнать все наши «Скаймастеры», откуда угодно."
+ },
+ "te_ecw.25.b": {
+  "en": "Ask the Berliners to hold on with less.",
+  "ru": "Просить берлинцев продержаться на меньшем."
+ },
+ "te_ecw.25.c": {
+  "en": "We have done what could be done. Bring the garrison out.",
+  "ru": "Сделано всё, что можно. Вывести гарнизон."
+ },
+ "te_ecw.25.d": {
+  "en": "The airlift is not carrying enough. The power station in the western sectors has coal for a week, and the hospitals have been told to choose which floors to heat. The mayor says that Berliners will put up with a good deal if they are asked and not told. The Air Force says that the aircraft exist, in Alaska, Hawaii and Japan. The Soviets have let it be known that there is coal on their side, for anyone who registers for it there.",
+  "ru": "Воздушный мост возит недостаточно. У электростанции в западных секторах угля на неделю, а больницам велено выбирать, какие этажи отапливать. Бургомистр говорит, что берлинцы многое стерпят, если их просить, а не ставить перед фактом. Военно-воздушные силы говорят, что самолёты есть — на Аляске, на Гавайях и в Японии. Советы дали понять, что на их стороне уголь есть для всякого, кто там за ним зарегистрируется."
+ },
+ "te_ecw.25.f": {
+  "en": "Instructions for households in the western sectors.\\n\\nElectricity will be supplied for four hours in each twenty-four, in two parts. The hours for your street are posted at the baker's, and may fall at night.\\nIrons and heaters are not to be used.\\nOne tree may be felled for each house, after the forester has marked it.\\nSchools will share buildings, and will keep the children in one heated room.\\nWarm halls are open until nine in the evening. Bring a cup.",
+  "ru": "Памятка для домохозяйств западных секторов.\\n\\nЭлектричество будет подаваться четыре часа в сутки, в два приёма. Часы для вашей улицы вывешены у булочника и могут приходиться на ночь.\\nУтюгами и обогревателями не пользоваться.\\nНа каждый дом разрешается срубить одно дерево, после того как лесничий его пометит.\\nШколы будут делить здания, и детей будут держать в одной отапливаемой комнате.\\nТёплые залы открыты до девяти вечера. Кружку приносите с собой."
+ },
+ "te_ecw.25.t": {
+  "en": "Coal for a Week",
+  "ru": "Угля на неделю"
+ },
+ "te_ecw.26.a": {
+  "en": "Turn the column round, and call the Air Force.",
+  "ru": "Развернуть колонну и вызвать авиацию."
+ },
+ "te_ecw.26.b": {
+  "en": "Take the bridge. The column goes through.",
+  "ru": "Взять мост. Колонна идёт дальше."
+ },
+ "te_ecw.26.d": {
+  "en": "The column reached the first bridge, and the bridge was up. On the far side stood a line of Soviet trucks, parked across the road, and a colonel who said that it was under repair. He was asked for how long. General Clay's engineers can put a bridge over the river in an afternoon, and his tanks can move the trucks. Nobody on either side has fired. The column has been standing there since eleven, and the men are eating on the grass.",
+  "ru": "Колонна дошла до первого моста, а мост оказался разведён. На той стороне поперёк дороги выстроились советские грузовики, и полковник сообщил, что мост на ремонте. Его спросили, надолго ли. Сапёры генерала Клея могут навести переправу за полдня, а его танки могут сдвинуть грузовики. Ни с той, ни с другой стороны не стреляли. Колонна стоит там с одиннадцати, и солдаты обедают на траве."
+ },
+ "te_ecw.26.f": {
+  "en": "\\\"Sir, he offered me a cigarette. I said no, and then I said yes, because it seemed worse to say no. He's from Kharkov. He was at the Elbe in forty-five and so was I, about sixty miles up. He says he has orders and I said so have I. He says his orders are to be here when I come back in the morning. I've got nineteen vehicles and he's got more than that behind the trees, I can hear the engines. I can take the bridge, sir. I'd just like somebody to say it to me in those words.\\\"",
+  "ru": "«Сэр, он предложил мне сигарету. Я сказал „нет“, а потом „да“, потому что отказываться было как-то хуже. Он из Харькова. Он был на Эльбе в сорок пятом, и я тоже, милях в шестидесяти выше по течению. Говорит, у него приказ, а я говорю — и у меня. Говорит, приказ у него — быть здесь, когда я вернусь утром. У меня девятнадцать машин, а у него за деревьями больше, я слышу моторы. Я могу взять мост, сэр. Я только хочу, чтобы мне кто-нибудь это сказал этими самыми словами»."
+ },
+ "te_ecw.26.t": {
+  "en": "The Bridge at Helmstedt",
+  "ru": "Мост в Хельмштедте"
+ },
+ "te_ecw.27.a": {
+  "en": "We said that we would stay, and we did.",
+  "ru": "Мы сказали, что останемся, и остались."
+ },
+ "te_ecw.27.b": {
+  "en": "Berlin was never worth a war. Build up our own half.",
+  "ru": "Берлин никогда не стоил войны. Укреплять нашу половину."
+ },
+ "te_ecw.27.c": {
+  "en": "We will be a long time living this down.",
+  "ru": "Долго нам это придётся изживать."
+ },
+ "te_ecw.27.d": {
+  "en": "The western garrisons have left Berlin. Their last train went through the checkpoint before dawn with the blinds down, and by breakfast there were Soviet patrols on the Kurfürstendamm. The city council that had asked them to stay went with them. All of Berlin now belongs to the Soviet zone. In every capital of western Europe people are asking what an American promise is worth.",
+  "ru": "Западные гарнизоны покинули Берлин. Их последний поезд прошёл контрольный пункт перед рассветом с опущенными шторами, а к завтраку на Курфюрстендамм уже стояли советские патрули. Городской совет, просивший их остаться, уехал с ними. Теперь весь Берлин принадлежит советской зоне. Во всех столицах Западной Европы спрашивают, чего стоит американское обещание."
+ },
+ "te_ecw.27.d_lifted": {
+  "en": "The barriers on the autobahn went up at one minute past midnight, and the first trucks reached Berlin before breakfast with oranges on their hoods. The blockade is over. In return for lifting it, Moscow gets a meeting of foreign ministers in Paris that nobody expects to agree on anything. The aircraft will go on flying for some months, in case. Germany looks more like two countries than it did a year ago.",
+  "ru": "Шлагбаумы на автобане поднялись в одну минуту первого, и первые грузовики дошли до Берлина ещё до завтрака, с апельсинами на капотах. Блокада окончена. За её снятие Москва получает в Париже встречу министров иностранных дел, от которой никто не ждёт согласия хоть в чём-нибудь. Самолёты на всякий случай будут летать ещё несколько месяцев. Германия больше похожа на две страны, чем год назад."
+ },
+ "te_ecw.27.e": {
+  "en": "One city, in one zone. The matter is closed.",
+  "ru": "Один город в одной зоне. Вопрос закрыт."
+ },
+ "te_ecw.27.f": {
+  "en": "She had packed the good plates and then unpacked them again, because of the weight. There was a line at the station from four in the morning, although everybody knew that the train was for soldiers and people with a paper. A sergeant was giving out chocolate from a carton, quickly, to be rid of it. When the train went, the people in the line stayed where they were for a time. Then someone said that the bakery would be opening, and they went along to the bakery and stood in that line.",
+  "ru": "Она уложила хорошие тарелки, а потом вынула обратно — тяжело. Очередь на вокзале стояла с четырёх утра, хотя все знали, что поезд для солдат и людей с пропусками. Сержант раздавал шоколад из картонки, торопливо, лишь бы избавиться. Когда поезд ушёл, люди в очереди ещё постояли на месте. Потом кто-то сказал, что сейчас откроется булочная, и они пошли к булочной и встали в ту очередь."
+ },
+ "te_ecw.27.f_lifted": {
+  "en": "\\\"The lights came on at midnight, all of them, the whole street, because everybody had left the switches down so as not to miss it. My little one woke up and cried. She had not seen the lamp lit before, not in the evening. My husband went out to look at the road. He came back about four and said that he had shaken hands with a truck driver from Hanover, who had a load of cucumbers, and that people were putting lilac on the cucumbers. I said that he should have brought one. He had. He had two.\\\"",
+  "ru": "«В полночь зажёгся свет, весь разом, по всей улице, потому что все оставили выключатели включёнными, чтобы не пропустить. Мой малыш проснулся и заплакал. Он ещё не видел, чтобы лампа горела, по вечерам-то. Муж пошёл взглянуть на дорогу. Вернулся часа в четыре и сказал, что пожал руку шофёру из Ганновера, который вёз огурцы, и что люди клали на огурцы сирень. Я сказала, что мог бы и принести огурчик. Он принёс. Целых два»."
+ },
+ "te_ecw.27.t": {
+  "en": "The Last Train From Berlin",
+  "ru": "Последний поезд из Берлина"
+ },
+ "te_ecw.3.a": {
+  "en": "Ask the British for everything they can send.",
+  "ru": "Просить у британцев всё, что они могут прислать."
+ },
+ "te_ecw.3.b": {
+  "en": "This is our country. We will settle it ourselves.",
+  "ru": "Это наша страна. Мы разберёмся сами."
+ },
+ "te_ecw.3.c": {
+  "en": "Offer an amnesty, and seats in the government.",
+  "ru": "Предложить амнистию и места в правительстве."
+ },
+ "te_ecw.3.d": {
+  "en": "The men who fought the Germans in the hills of Greece have gone back to them. In March they burned a police post at Litochoro on the night before the election. Now their bands have one command and call themselves the Democratic Army. They hold villages from the Albanian border to the Peloponnese, and at night they hold the roads. Our army is short of trucks, boots and officers who trust each other. The British still pay for most of it.",
+  "ru": "Те, кто дрался с немцами в горах Греции, вернулись туда. В марте, в ночь перед выборами, они сожгли полицейский пост в Литохороне. Теперь у их отрядов единое командование, и они называют себя Демократической армией. Они держат деревни от албанской границы до Пелопоннеса, а по ночам держат и дороги. Нашей армии не хватает грузовиков, сапог и офицеров, доверяющих друг другу. За большую её часть по-прежнему платят британцы."
+ },
+ "te_ecw.3.f": {
+  "en": "Kept by the schoolmaster of a village above Karpenisi.\\n\\nMonday. The gendarmes came and asked who had fed the others on Sunday.\\nTuesday. No school. The stove wood has been taken, I did not see by whom.\\nThursday. The others came down. They asked who had talked to the gendarmes. They were polite and paid for the bread.\\nFriday. The priest's two nephews left. One took the road to the town and one the path to the ridge. Their mother walked with each of them as far as the bridge.\\nSunday. Eleven at church.",
+  "ru": "Записи учителя из деревни над Карпенисионом.\\n\\nПонедельник. Приходили жандармы и спрашивали, кто кормил тех в воскресенье.\\nВторник. Уроков нет. Забрали дрова для печки, кто — я не видел.\\nЧетверг. Спустились те. Спрашивали, кто разговаривал с жандармами. Были вежливы и заплатили за хлеб.\\nПятница. Два племянника священника ушли. Один по дороге в город, другой по тропе на хребет. Мать проводила каждого до моста.\\nВоскресенье. В церкви одиннадцать человек."
+ },
+ "te_ecw.3.t": {
+  "en": "The Mountains Again",
+  "ru": "Снова в горах"
+ },
+ "te_ecw.4.a": {
+  "en": "Send what he asks for. Leave the bells behind.",
+  "ru": "Отправить, что он просит. Бубенцы оставить."
+ },
+ "te_ecw.4.b": {
+  "en": "Close the border. This is not our war.",
+  "ru": "Закрыть границу. Это не наша война."
+ },
+ "te_ecw.4.d": {
+  "en": "A colonel of the Greek partisans has crossed the mountains to see us. He asks for rifles, mortars, boots, and a place on our side of the border where wounded men can lie. Greece's government is a friend of the British and claims a piece of more than one of its neighbors. If the partisans win, the whole peninsula will be in the hands of friends. If anyone counts the mules, the United Nations will hear of it.",
+  "ru": "Полковник греческих партизан перешёл горы, чтобы встретиться с нами. Он просит винтовки, миномёты, сапоги и место по нашу сторону границы, где могли бы лежать раненые. Правительство Греции дружит с британцами и претендует на кусок территории не у одного из соседей. Если партизаны победят, весь полуостров окажется в руках друзей. Если кто-нибудь пересчитает мулов, об этом узнает Организация Объединённых Наций."
+ },
+ "te_ecw.4.f": {
+  "en": "Received at the frontier depot, for onward carriage by night:\\n\\nRifles, captured German, 400, cleaned.\\nCartridges for the same, 60 cases, of which 4 damp.\\nMortars, 6. The sights are to follow.\\nBoots, 700 pairs, all of one size through an error at the factory.\\nMules, 85. The drivers are to be told to take off the bells.\\nReturning the same way: stretcher cases, 31, for the hospital. No list of names is to be kept.",
+  "ru": "Принято на приграничном складе для дальнейшей отправки по ночам:\\n\\nВинтовки трофейные немецкие, 400, вычищенные.\\nПатроны к ним, 60 ящиков, из них 4 отсыревших.\\nМиномёты, 6. Прицелы будут высланы следом.\\nСапоги, 700 пар, все одного размера из-за ошибки на фабрике.\\nМулы, 85. Погонщикам велеть снять бубенцы.\\nОбратным путём: лежачих раненых 31, в госпиталь. Списков имён не вести."
+ },
+ "te_ecw.4.t": {
+  "en": "Mules at the Border",
+  "ru": "Мулы на границе"
+ },
+ "te_ecw.5.a": {
+  "en": "Tell Washington. We go, and they come.",
+  "ru": "Сообщить Вашингтону. Мы уходим, они приходят."
+ },
+ "te_ecw.5.b": {
+  "en": "We gave Greece our word. Find the money.",
+  "ru": "Мы дали Греции слово. Найти деньги."
+ },
+ "te_ecw.5.c": {
+  "en": "Tell Athens that the last ship has sailed.",
+  "ru": "Сообщить Афинам, что последний корабль ушёл."
+ },
+ "te_ecw.5.d": {
+  "en": "The Treasury has done the sum again. We have paid for the Greek army and much of the Greek state since 1944, and we are borrowing the dollars to do it. This winter our own factories have stood idle for want of coal. The chancellor wants the payments to stop at the end of March. The Foreign Office asks for one thing first, which is that the Americans be told in time to take our place.",
+  "ru": "Министерство финансов снова всё подсчитало. С 1944 года мы платим за греческую армию и за большую часть греческого государства и ради этого занимаем доллары. Этой зимой наши собственные заводы стояли без угля. Канцлер казначейства хочет прекратить выплаты в конце марта. Форин-офис просит сначала об одном: вовремя предупредить американцев, чтобы они заняли наше место."
+ },
+ "te_ecw.5.f": {
+  "en": "\\\"Look, I have been to Athens. I know what it's like there. But I have also got a letter from a woman in Stepney who has been cooking on a primus since the bomb took her kitchen, and she wants to know when. She doesn't say it nastily. She just wants to know when. And I am to write back that there's forty thousand of our lads sat in Greece and we're buying the Greeks' boots as well? No. Let somebody else buy the boots for a bit. The Americans have got boots.\\\"",
+  "ru": "«Слушайте, я бывал в Афинах. Я знаю, каково там. Но ещё у меня письмо от женщины из Степни, которая готовит на примусе с тех пор, как бомба разнесла ей кухню, и она хочет знать, когда. Пишет она без злости. Просто хочет знать, когда. И что мне ей ответить — что сорок тысяч наших ребят сидят в Греции, а мы ещё и сапоги грекам покупаем? Нет. Пусть пока сапоги покупает кто-нибудь другой. У американцев сапоги есть»."
+ },
+ "te_ecw.5.t": {
+  "en": "A Note for Washington",
+  "ru": "Нота для Вашингтона"
+ },
+ "te_ecw.6.a": {
+  "en": "Help Greece, Turkey, and any free people under pressure.",
+  "ru": "Помочь Греции, Турции и любому свободному народу под давлением."
+ },
+ "te_ecw.6.b": {
+  "en": "Help Greece, this once, and promise nothing more.",
+  "ru": "Помочь Греции, на этот раз, и ничего больше не обещать."
+ },
+ "te_ecw.6.c": {
+  "en": "No. We are not the world's policeman.",
+  "ru": "Нет. Мы не мировой полицейский."
+ },
+ "te_ecw.6.d": {
+  "en": "The Greek army is losing its war with the partisans, and nobody is paying its bills. The State Department thinks that Greece could fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "ru": "Греческая армия проигрывает войну с партизанами, и никто не оплачивает её счета. Государственный департамент считает, что Греция может пасть в считаные месяцы, а Турция с врагами с трёх сторон долго не продержится. Он просит 400 млн долларов и американских офицеров, которые решали бы, как их тратить. Конгресс избирали, чтобы снижать налоги. Один сенатор советует президенту явиться туда самому и напугать страну."
+ },
+ "te_ecw.6.d_british": {
+  "en": "The British ambassador has handed in a note. His government will stop paying for Greece, whose army is losing its war with the partisans. The State Department thinks that Greece could then fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "ru": "Британский посол вручил ноту. Его правительство прекращает платить за Грецию, чья армия проигрывает войну с партизанами. Государственный департамент считает, что тогда Греция может пасть в считаные месяцы, а Турция с врагами с трёх сторон долго не продержится. Он просит 400 млн долларов и американских офицеров, которые решали бы, как их тратить. Конгресс избирали, чтобы снижать налоги. Один сенатор советует президенту явиться туда самому и напугать страну."
+ },
+ "te_ecw.6.f": {
+  "en": "Remarks heard on the platform at Union Station, Washington, on a wet morning.\\n\\n\\\"If it's Greece this year, what is it next year? I'm only asking what comes after Greece.\\\"\\n\\\"My brother's in Salonika with the relief people. He says the villages are empty from the river up.\\\"\\n\\\"They put me out in thirty-nine for saying we should stay out of it. I still say it.\\\"\\n\\\"Well, somebody has to. You've seen the pictures. I don't see who else there is.\\\"",
+  "ru": "Разговоры, услышанные сырым утром на перроне вокзала Юнион-Стейшн в Вашингтоне.\\n\\n«Если в этом году Греция, что будет в следующем? Я только спрашиваю, что идёт после Греции».\\n«Мой брат в Салониках, с помощью беженцам. Пишет, что деревни пусты от самой реки и выше».\\n«В тридцать девятом меня выставили за то, что я говорил: не надо в это лезть. Я и сейчас так говорю».\\n«Ну, кому-то же надо. Вы видели снимки. Я не вижу, кто ещё есть»."
+ },
+ "te_ecw.6.t": {
+  "en": "Two Countries on a Map",
+  "ru": "Две страны на карте"
+ },
+ "te_ecw.7.a": {
+  "en": "Accept, and show the general our barracks.",
+  "ru": "Принять и показать генералу наши казармы."
+ },
+ "te_ecw.7.b": {
+  "en": "Thank them, and go on belonging to nobody.",
+  "ru": "Поблагодарить и по-прежнему не принадлежать никому."
+ },
+ "te_ecw.7.d": {
+  "en": "The Americans want to help us as well as the Greeks. They offer money for tanks, airfields and roads that can carry both. Since 1945 Moscow has asked for bases on the Straits and for two of our eastern provinces. We kept out of the last war by belonging to nobody until it was nearly over. An American general is waiting in Ankara with a list, and he would like to see our barracks.",
+  "ru": "Американцы хотят помочь не только грекам, но и нам. Они предлагают деньги на танки, аэродромы и дороги, способные выдержать то и другое. С 1945 года Москва требует баз в Проливах и двух наших восточных провинций. Мы не участвовали в последней войне, потому что не принадлежали никому почти до самого её конца. Американский генерал ждёт в Анкаре со списком, и он хотел бы осмотреть наши казармы."
+ },
+ "te_ecw.7.f": {
+  "en": "The general asked to see the horses first, which surprised everyone. He walked the whole line and picked up feet. At the end of it he took off his gloves and said that he had been a cavalryman, and that he was sorry to be the one to say this. Then he showed our colonel a photograph of a truck. The colonel studied it for some time and asked how it did on ice. The general said badly, but no worse than the men. They went in to lunch together, and the grooms led the horses back.",
+  "ru": "Генерал сначала попросил показать лошадей, чем всех удивил. Он прошёл вдоль всего строя и каждой поднимал ногу. Дойдя до конца, снял перчатки и сказал, что сам служил в кавалерии и что ему жаль, что именно ему приходится это говорить. Потом показал нашему полковнику фотографию грузовика. Полковник долго её изучал и спросил, как он ходит по льду. Генерал сказал, что плохо, но не хуже людей. Они вместе пошли обедать, а конюхи увели лошадей."
+ },
+ "te_ecw.7.t": {
+  "en": "Money for the Straits",
+  "ru": "Деньги за Проливы"
+ },
+ "te_ecw.8.a": {
+  "en": "Sign. There has been enough of this.",
+  "ru": "Подписать. Хватит с нас этого."
+ },
+ "te_ecw.8.b": {
+  "en": "Break off the talks. We can win this war.",
+  "ru": "Прервать переговоры. Эту войну мы можем выиграть."
+ },
+ "te_ecw.8.d": {
+  "en": "Three men from the government have met three from the partisans in a schoolhouse that neither side holds. The partisans will hand over their heavy weapons for an amnesty, an election, and the Ministries of Justice and Labor. Nobody would be tried for what was done in the war. Our generals say that the other side is asking because it is tired. Its men say the same of ours.",
+  "ru": "Трое представителей правительства встретились с тремя партизанами в школе, которую не держит ни одна из сторон. Партизаны готовы сдать тяжёлое оружие в обмен на амнистию, выборы и министерства юстиции и труда. За сделанное на войне никого не будут судить. Наши генералы говорят, что противник просит об этом, потому что устал. Его люди говорят то же о наших."
+ },
+ "te_ecw.8.f": {
+  "en": "Both delegations were seated on benches made for children of eight, because there were no others. The government's lawyer had to turn sideways to write. Someone had left a map of the world on the wall with the empires in different colors, and during the long silences several of the men looked at it. The youngest of the partisans asked if he might smoke. It turned out that nobody had tobacco but the colonel. He put his tin in the middle of the table and left it open. They worked until the light went, and agreed on the first four articles out of eleven.",
+  "ru": "Обе делегации усадили на скамьи для восьмилетних детей, потому что других не было. Юристу правительства приходилось писать боком. На стене кто-то оставил карту мира с разноцветными империями, и во время долгих пауз несколько человек на неё смотрели. Самый молодой из партизан спросил, можно ли закурить. Оказалось, что табак есть только у полковника. Он положил свою жестянку на середину стола и оставил открытой. Работали, пока не стемнело, и согласовали первые четыре статьи из одиннадцати."
+ },
+ "te_ecw.8.t": {
+  "en": "A Schoolhouse Between the Lines",
+  "ru": "Школа между позициями"
+ },
+ "te_ecw.9.a": {
+  "en": "Open the camps. Let them go home.",
+  "ru": "Открыть лагеря. Пусть идут по домам."
+ },
+ "te_ecw.9.b": {
+  "en": "They go home when they have signed.",
+  "ru": "Пойдут домой, когда подпишут."
+ },
+ "te_ecw.9.d": {
+  "en": "The last of the partisans have crossed the northern border or come down with their hands up, and the army holds the peaks of Grammos and Vitsi. A tenth of the country has been driven from home. The islands are full of prisoners, and many of them were never charged with anything. The generals want to keep them there until they sign a paper giving up their opinions. The opposition wants them sent home in time for the olives.",
+  "ru": "Последние партизаны перешли северную границу или спустились с поднятыми руками, и армия держит вершины Граммоса и Вици. Десятая часть страны согнана из домов. Острова полны заключённых, и многим из них так и не предъявили никаких обвинений. Генералы хотят держать их там, пока они не подпишут бумагу с отречением от своих убеждений. Оппозиция хочет, чтобы их отпустили домой к сбору оливок."
+ },
+ "te_ecw.9.f": {
+  "en": "To the commander of the camp, through the censor. I am the mother of number 4,117. I am told that he may leave if he signs, and that he does not sign. He was always so, from a small child, and I ask you not to think it is rudeness. His father is dead and I have forty trees. If you will let him home for the harvest I will answer for him myself, and he can go on having his opinions where I can see him. I cannot write, and the notary has put this down as I said it.",
+  "ru": "Начальнику лагеря, через цензора. Я мать номера 4 117. Мне сказали, что его отпустят, если он подпишет, а он не подписывает. Он всегда был такой, с малых лет, и я прошу вас не считать это грубостью. Отец его умер, а у меня сорок деревьев. Если вы отпустите его домой на сбор урожая, я сама за него поручусь, и пусть держится своих убеждений там, где я его вижу. Писать я не умею, и нотариус записал всё так, как я сказала."
+ },
+ "te_ecw.9.t": {
+  "en": "Grammos Is Quiet",
+  "ru": "На Граммосе тихо"
+ },
+ "te_ecw.92.a": {
+  "en": "Stop it. No dollars for Communists.",
+  "ru": "Прекратить. Ни доллара коммунистам."
+ },
+ "te_ecw.92.b": {
+  "en": "Pay the ones that keep out of the Soviet camp.",
+  "ru": "Платить тем, кто держится вне советского лагеря."
+ },
+ "te_ecw.92.c": {
+  "en": "People there are still hungry. Keep paying.",
+  "ru": "Люди там всё ещё голодают. Продолжать платить."
+ },
+ "te_ecw.92.d": {
+  "en": "[SCOPE.sCountry('te_ecw_red_member').GetName] had another government when it joined the recovery program. It has a Communist one now, and our wheat and machines still arrive there. Nothing in the program says what kind of government a member may have. Some senators want the money stopped for every member that goes this way. The State Department would go on paying those that keep out of the Soviet camp, because the money gives them a reason to.",
+  "ru": "У страны [SCOPE.sCountry('te_ecw_red_member').GetName] было другое правительство, когда она вступала в программу восстановления. Теперь правительство там коммунистическое, а наша пшеница и машины по-прежнему туда поступают. В программе ничего не сказано о том, какое правительство может быть у участника. Некоторые сенаторы хотят прекратить выплаты каждому участнику, пошедшему этим путём. Государственный департамент продолжал бы платить тем, кто держится вне советского лагеря, потому что деньги дают им к тому причину."
+ },
+ "te_ecw.92.f": {
+  "en": "The senator had brought a can. He set it on the table in front of the witness and asked him to read the label into the record. The witness read it. Evaporated milk, from Wisconsin, a gift of the American people. The senator asked who was drinking it. Children, the witness said, as far as he knew, in the mornings, at school. The senator asked if there was a portrait on the wall of the school. The witness said that he had been in schools in eleven countries and there had been one in all of them. The stenographer asked them both to speak up. An assistant took the can away and put it on the windowsill with the others.",
+  "ru": "Сенатор принёс банку. Он поставил её на стол перед свидетелем и попросил зачитать этикетку для протокола. Свидетель зачитал. Сгущённое молоко, из Висконсина, дар американского народа. Сенатор спросил, кто его пьёт. Дети, сказал свидетель, насколько ему известно, по утрам, в школе. Сенатор спросил, висит ли на стене в школе портрет. Свидетель сказал, что побывал в школах одиннадцати стран и во всех какой-нибудь да висел. Стенографистка попросила обоих говорить громче. Помощник забрал банку и поставил на подоконник к остальным."
+ },
+ "te_ecw.92.t": {
+  "en": "Milk for the Comrades",
+  "ru": "Молоко для товарищей"
+ },
+ "te_ecw_ahead": {
+  "en": "Ahead After Ten Years",
+  "ru": "Впереди после десяти лет"
+ },
+ "te_ecw_ahead_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly our way.",
+  "ru": "Греция, восстановление Европы, Берлин и Корея обернулись по большей части в нашу пользу."
+ },
+ "te_ecw_aid_as_arms": {
+  "en": "Aid for the Army",
+  "ru": "Помощь армии"
+ },
+ "te_ecw_aid_as_arms_desc": {
+  "en": "American aid now comes as tanks, guns and instructors.",
+  "ru": "Американская помощь теперь приходит танками, орудиями и инструкторами."
+ },
+ "te_ecw_aid_orders": {
+  "en": "Orders for Europe",
+  "ru": "Заказы для Европы"
+ },
+ "te_ecw_aid_orders_desc": {
+  "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
+  "ru": "Значительная часть денег, которые мы даём Европе, тратится на товары наших же заводов."
+ },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ru": "#title По завершении:#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ru": "#title Завершится, когда:\\n#!"
+ },
+ "te_ecw_aid_to_debts": {
+  "en": "Aid for the Debt",
+  "ru": "Помощь на долги"
+ },
+ "te_ecw_aid_to_debts_desc": {
+  "en": "American aid is paying down what the state owes.",
+  "ru": "Американская помощь идёт на погашение государственного долга."
+ },
+ "te_ecw_aid_to_homes": {
+  "en": "Aid for Homes and Food",
+  "ru": "Помощь на жильё и хлеб"
+ },
+ "te_ecw_aid_to_homes_desc": {
+  "en": "American aid is paying for houses, flour and medicine.",
+  "ru": "На американскую помощь идут дома, мука и лекарства."
+ },
+ "te_ecw_aid_to_industry": {
+  "en": "Aid for Power and Steel",
+  "ru": "Помощь на энергию и сталь"
+ },
+ "te_ecw_aid_to_industry_desc": {
+  "en": "American aid is paying for power stations, rolling mills and machine tools.",
+  "ru": "На американскую помощь строятся электростанции и прокатные станы, закупаются станки."
+ },
+ "te_ecw_arms_over_the_border": {
+  "en": "Arms for the Partisans",
+  "ru": "Оружие партизанам"
+ },
+ "te_ecw_arms_over_the_border_desc": {
+  "en": "We are arming the Greek partisans over the mountains.",
+  "ru": "Мы вооружаем греческих партизан через горы."
+ },
+ "te_ecw_army_first": {
+  "en": "The Army First",
+  "ru": "Всё для армии"
+ },
+ "te_ecw_army_first_desc": {
+  "en": "The army takes what it needs before anyone else.",
+  "ru": "Армия берёт всё нужное раньше всех остальных."
+ },
+ "te_ecw_behind": {
+  "en": "Behind After Ten Years",
+  "ru": "Позади после десяти лет"
+ },
+ "te_ecw_behind_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly the other power's way.",
+  "ru": "Греция, восстановление Европы, Берлин и Корея обернулись по большей части в пользу другой державы."
+ },
+ "te_ecw_berlin_held": {
+  "en": "Berlin Held",
+  "ru": "Берлин удержан"
+ },
+ "te_ecw_berlin_held_desc": {
+  "en": "The western powers supplied half of Berlin by air until the blockade was lifted.",
+  "ru": "Западные державы снабжали половину Берлина по воздуху, пока блокаду не сняли."
+ },
+ "te_ecw_berlin_left": {
+  "en": "Berlin Given Up",
+  "ru": "Берлин оставлен"
+ },
+ "te_ecw_berlin_left_desc": {
+  "en": "The western powers have left Berlin.",
+  "ru": "Западные державы ушли из Берлина."
+ },
+ "te_ecw_berlin_won": {
+  "en": "All of Berlin",
+  "ru": "Весь Берлин"
+ },
+ "te_ecw_berlin_won_desc": {
+  "en": "The western powers have left Berlin to us.",
+  "ru": "Западные державы оставили Берлин нам."
+ },
+ "te_ecw_books_opened": {
+  "en": "Our Accounts in Paris",
+  "ru": "Наши счета в Париже"
+ },
+ "te_ecw_books_opened_desc": {
+  "en": "We have shown our accounts to capitalist governments, and the party does not like it.",
+  "ru": "Мы показали свои счета капиталистическим правительствам, и партии это не нравится."
+ },
+ "te_ecw_burden_kept": {
+  "en": "Money Spent Abroad",
+  "ru": "Деньги уходят за границу"
+ },
+ "te_ecw_burden_kept_desc": {
+  "en": "We are paying for a commitment abroad while people at home go short.",
+  "ru": "Мы оплачиваем обязательство за границей, пока люди дома терпят нужду."
+ },
+ "te_ecw_burden_put_down": {
+  "en": "Money Kept at Home",
+  "ru": "Деньги остаются дома"
+ },
+ "te_ecw_burden_put_down_desc": {
+  "en": "We have stopped paying for another country's needs.",
+  "ru": "Мы перестали платить за нужды другой страны."
+ },
+ "te_ecw_camp_besieged": {
+  "en": "Answer to Fulton",
+  "ru": "Ответ Фултону"
+ },
+ "te_ecw_camp_besieged_desc": {
+  "en": "We have told our people that Churchill called for a war against them.",
+  "ru": "Мы сказали нашему народу, что Черчилль призвал к войне против него."
+ },
+ "te_ecw_convoy_turned": {
+  "en": "The Column Turned Back",
+  "ru": "Колонна повернула назад"
+ },
+ "te_ecw_convoy_turned_desc": {
+  "en": "We sent an armed column to Berlin, and it turned round at the first bridge.",
+  "ru": "Мы отправили в Берлин вооружённую колонну, и она повернула у первого же моста."
+ },
+ "te_ecw_counter_blockade_button": {
+  "en": "Stop Goods for the East",
+  "ru": "Остановить поставки на восток"
+ },
+ "te_ecw_counter_blockade_button_desc": {
+  "en": "Keep steel, coal and machines from the Ruhr out of the Soviet zone. Moscow then thinks about lifting the blockade once stocks in Berlin reach 65 and not 80.",
+  "ru": "Не пускать сталь, уголь и машины из Рура в советскую зону. Тогда Москва задумается о снятии блокады, когда запасы в Берлине достигнут 65, а не 80."
+ },
+ "te_ecw_crete": {
+  "en": "A Government on Crete",
+  "ru": "Правительство на Крите"
+ },
+ "te_ecw_crete_desc": {
+  "en": "The government has fled to Crete and rules little else.",
+  "ru": "Правительство бежало на Крит и мало чем управляет за его пределами."
+ },
+ "te_ecw_doctrine": {
+  "en": "The Truman Doctrine",
+  "ru": "Доктрина Трумэна"
+ },
+ "te_ecw_doctrine_desc": {
+  "en": "We have promised to support free peoples who resist being taken over.",
+  "ru": "Мы обещали поддерживать свободные народы, сопротивляющиеся захвату."
+ },
+ "te_ecw_eastern_mark": {
+  "en": "A Mark for the East",
+  "ru": "Марка для Востока"
+ },
+ "te_ecw_eastern_mark_desc": {
+  "en": "The Soviet zone has a currency of its own.",
+  "ru": "В советской зоне теперь своя валюта."
+ },
+ "te_ecw_eastern_trade_cut": {
+  "en": "Moscow’s Displeasure",
+  "ru": "Недовольство Москвы"
+ },
+ "te_ecw_eastern_trade_cut_desc": {
+  "en": "The Soviet Union has cut its trade with us because we took American aid.",
+  "ru": "Советский Союз свернул торговлю с нами, потому что мы приняли американскую помощь."
+ },
+ "te_ecw_firm_line": {
+  "en": "Patience and Firmness",
+  "ru": "Терпение и твёрдость"
+ },
+ "te_ecw_firm_line_desc": {
+  "en": "We have told our embassies to give no ground to Moscow, and not to raise their voices.",
+  "ru": "Мы велели нашим посольствам ни в чём не уступать Москве и не повышать голоса."
+ },
+ "te_ecw_front_bar": {
+  "en": "The Government's Hold on Greece",
+  "ru": "Контроль правительства над Грецией"
+ },
+ "te_ecw_front_bar_desc": {
+  "en": "At 100 the government has won the war. At 0 it has lost it.",
+  "ru": "При 100 правительство выиграло войну. При 0 — проиграло."
+ },
+ "te_ecw_goods_stopped": {
+  "en": "Goods Stopped at the Border",
+  "ru": "Товары задержаны на границе"
+ },
+ "te_ecw_goods_stopped_desc": {
+  "en": "The western powers have stopped sending us steel, coal and machines.",
+  "ru": "Западные державы перестали поставлять нам сталь, уголь и машины."
+ },
+ "te_ecw_greek_amnesty": {
+  "en": "The Camps Opened",
+  "ru": "Лагеря открыты"
+ },
+ "te_ecw_greek_amnesty_desc": {
+  "en": "We have let the prisoners of the civil war go home.",
+  "ru": "Мы отпустили пленных гражданской войны по домам."
+ },
+ "te_ecw_greek_camps": {
+  "en": "The Prison Islands",
+  "ru": "Острова-тюрьмы"
+ },
+ "te_ecw_greek_camps_desc": {
+  "en": "We hold the prisoners of the civil war on the islands until they renounce their opinions.",
+  "ru": "Мы держим пленных гражданской войны на островах, пока они не отрекутся от своих взглядов."
+ },
+ "te_ecw_greek_coalition": {
+  "en": "Both Sides in One Cabinet",
+  "ru": "Обе стороны в одном кабинете"
+ },
+ "te_ecw_greek_coalition_desc": {
+  "en": "Ministers who fought each other in the mountains now share a government.",
+  "ru": "Министры, воевавшие друг с другом в горах, теперь заседают в одном правительстве."
+ },
+ "te_ecw_greek_talks_button": {
+  "en": "Offer Talks",
+  "ru": "Предложить переговоры"
+ },
+ "te_ecw_greek_talks_button_desc": {
+  "en": "Ask the partisans for their terms. We decide on them within a week or so.",
+  "ru": "Спросить у партизан их условия. Решение по ним мы примем примерно за неделю."
+ },
+ "te_ecw_greek_talks_header": {
+  "en": "#title Will be settled when:\\n#!",
+  "ru": "#title Будет урегулировано, когда:\\n#!"
+ },
+ "te_ecw_harass_button": {
+  "en": "Send Fighters Into the Corridors",
+  "ru": "Истребители в коридоры"
+ },
+ "te_ecw_harass_button_desc": {
+  "en": "Fly close to the American transports. The United States decides how to answer.",
+  "ru": "Летать вплотную к американским транспортам. Соединённые Штаты решают, чем ответить."
+ },
+ "te_ecw_lean_winter": {
+  "en": "Four Hours of Light a Day",
+  "ru": "Четыре часа света в сутки"
+ },
+ "te_ecw_lean_winter_desc": {
+  "en": "Germans in the American zone share their coal and food with Berlin.",
+  "ru": "Немцы американской зоны делятся с Берлином углём и хлебом."
+ },
+ "te_ecw_lift_blockade_button": {
+  "en": "Lift the Blockade",
+  "ru": "Снять блокаду"
+ },
+ "te_ecw_lift_blockade_button_desc": {
+  "en": "Open the roads, railways and canals again.",
+  "ru": "Снова открыть шоссе, железные дороги и каналы."
+ },
+ "te_ecw_more_aircraft_button": {
+  "en": "Send More Aircraft",
+  "ru": "Больше самолётов"
+ },
+ "te_ecw_more_aircraft_button_desc": {
+  "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
+  "ru": "Расширить воздушный мост на одну ступень, что даёт ещё 4 пункта запасов в месяц. Мы платим за каждую ступень, пока длится блокада."
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "ru": "Новая марка"
+ },
+ "te_ecw_new_money_desc": {
+  "en": "The new mark has brought goods out of the cellars and into the shops.",
+  "ru": "Новая марка вывела товары из подвалов на прилавки."
+ },
+ "te_ecw_no_terms": {
+  "en": "No Terms With the Partisans",
+  "ru": "Никаких условий партизанам"
+ },
+ "te_ecw_no_terms_desc": {
+  "en": "We have refused the partisans' terms.",
+  "ru": "Мы отвергли условия партизан."
+ },
+ "te_ecw_offensive": {
+  "en": "An Offensive in the Mountains",
+  "ru": "Наступление в горах"
+ },
+ "te_ecw_offensive_button": {
+  "en": "Clear a Range",
+  "ru": "Очистить хребет"
+ },
+ "te_ecw_offensive_button_desc": {
+  "en": "Send the army into one part of the mountains until the partisans have left it. Our military goods cost more for six months.",
+  "ru": "Послать армию в один район гор и держать там, пока партизаны не уйдут. Военные товары на полгода обходятся нам дороже."
+ },
+ "te_ecw_offensive_desc": {
+  "en": "The army is clearing a mountain range, village by village.",
+  "ru": "Армия очищает горный хребет, деревню за деревней."
+ },
+ "te_ecw_old_allies": {
+  "en": "Allies of Last Year",
+  "ru": "Прошлогодние союзники"
+ },
+ "te_ecw_old_allies_desc": {
+  "en": "We still trade and talk with Moscow as we did during the war.",
+  "ru": "Мы по-прежнему торгуем и разговариваем с Москвой, как в войну."
+ },
+ "te_ecw_old_money": {
+  "en": "Money Nobody Wants",
+  "ru": "Деньги, которые никому не нужны"
+ },
+ "te_ecw_old_money_desc": {
+  "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
+  "ru": "Лавочники держат товар под прилавком и просят сигареты."
+ },
+ "te_ecw_own_counsel": {
+  "en": "Our Own Counsel",
+  "ru": "Своим умом"
+ },
+ "te_ecw_own_counsel_desc": {
+  "en": "We keep our own counsel, and have promised nobody anything.",
+  "ru": "Мы живём своим умом и никому ничего не обещали."
+ },
+ "te_ecw_parade": {
+  "en": "Maneuvers",
+  "ru": "Манёвры"
+ },
+ "te_ecw_parade_button": {
+  "en": "Show Our Strength",
+  "ru": "Показать силу"
+ },
+ "te_ecw_parade_button_desc": {
+  "en": "Hold maneuvers where the other power can see them. It raises our prestige and costs our army money for two years.",
+  "ru": "Провести манёвры на виду у другой державы. Это повышает наш престиж и на два года обходится нашей армии в деньги."
+ },
+ "te_ecw_parade_desc": {
+  "en": "We have held maneuvers where the other power could see them.",
+  "ru": "Мы провели манёвры на виду у другой державы."
+ },
+ "te_ecw_party_unsure": {
+  "en": "A Softer Line",
+  "ru": "Смягчение курса"
+ },
+ "te_ecw_party_unsure_desc": {
+  "en": "Party members have heard one line and then its opposite.",
+  "ru": "Члены партии услышали одну линию, а потом противоположную."
+ },
+ "te_ecw_quarrel_settled": {
+  "en": "The Quarrel Settled",
+  "ru": "Ссора улажена"
+ },
+ "te_ecw_quarrel_settled_desc": {
+  "en": "The United States and the Soviet Union have learned to live beside each other.",
+  "ru": "Соединённые Штаты и Советский Союз научились жить бок о бок."
+ },
+ "te_ecw_recovered": {
+  "en": "A Country on Its Feet",
+  "ru": "Страна встала на ноги"
+ },
+ "te_ecw_recovered_desc": {
+  "en": "Our output has grown well past what it was when American aid began.",
+  "ru": "Наше производство намного превысило тот уровень, на котором оно было, когда началась американская помощь."
+ },
+ "te_ecw_recovery_bar": {
+  "en": "Growth in Output per Person",
+  "ru": "Рост выпуска на душу населения"
+ },
+ "te_ecw_recovery_bar_desc": {
+  "en": "In percent, since the first American payment.",
+  "ru": "В процентах, с первой американской выплаты."
+ },
+ "te_ecw_rivalry_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ru": "#title По завершении:#!\\n$EFFECT$"
+ },
+ "te_ecw_rivalry_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ru": "#title Завершится, когда:\\n#!"
+ },
+ "te_ecw_siege_failed": {
+  "en": "The Blockade Lifted",
+  "ru": "Блокада снята"
+ },
+ "te_ecw_siege_failed_desc": {
+  "en": "We closed the roads to Berlin and had to open them again.",
+  "ru": "Мы перекрыли дороги в Берлин, и нам пришлось открыть их снова."
+ },
+ "te_ecw_soldiers_home": {
+  "en": "The Boys Come Home",
+  "ru": "Ребята возвращаются домой"
+ },
+ "te_ecw_soldiers_home_desc": {
+  "en": "We have brought our divisions back from Europe and discharged them.",
+  "ru": "Мы вернули наши дивизии из Европы и демобилизовали их."
+ },
+ "te_ecw_stands_apart": {
+  "en": "A Communism of Our Own",
+  "ru": "Свой коммунизм"
+ },
+ "te_ecw_stands_apart_desc": {
+  "en": "Our Communist government has refused to take a place in Moscow's camp.",
+  "ru": "Наше коммунистическое правительство отказалось занять место в лагере Москвы."
+ },
+ "te_ecw_stocks_bar": {
+  "en": "Stocks in the West of Berlin",
+  "ru": "Запасы на западе Берлина"
+ },
+ "te_ecw_stocks_bar_desc": {
+  "en": "Food and coal. At 0 the western powers have to leave the city.",
+  "ru": "Продовольствие и уголь. При 0 западным державам придётся покинуть город."
+ },
+ "te_ecw_talks": {
+  "en": "A Conference Table",
+  "ru": "Стол переговоров"
+ },
+ "te_ecw_talks_button": {
+  "en": "Propose Talks",
+  "ru": "Предложить переговоры"
+ },
+ "te_ecw_talks_button_desc": {
+  "en": "Ask the other power to a conference. For a year our diplomats have less time for anything else.",
+  "ru": "Пригласить другую державу на конференцию. Целый год у наших дипломатов будет меньше времени на всё остальное."
+ },
+ "te_ecw_talks_desc": {
+  "en": "Our best diplomats are at a conference with the other power.",
+  "ru": "Наши лучшие дипломаты на конференции с другой державой."
+ },
+ "te_ecw_taxpayers_spared": {
+  "en": "The Taxpayer Spared",
+  "ru": "Налогоплательщик пощажён"
+ },
+ "te_ecw_taxpayers_spared_desc": {
+  "en": "We have kept down what we spend on Europe.",
+  "ru": "Мы удержали расходы на Европу на низком уровне."
+ },
+ "te_ecw_tension_bar": {
+  "en": "Tension",
+  "ru": "Напряжённость"
+ },
+ "te_ecw_tension_bar_desc": {
+  "en": "How close the United States and the Soviet Union are to a break.",
+  "ru": "Насколько Соединённые Штаты и Советский Союз близки к разрыву."
+ },
+ "te_ecw_tension_down_10": {
+  "en": "Tension falls by 10.",
+  "ru": "Напряжённость падает на 10."
+ },
+ "te_ecw_tension_down_15": {
+  "en": "Tension falls by 15.",
+  "ru": "Напряжённость падает на 15."
+ },
+ "te_ecw_tension_down_20": {
+  "en": "Tension falls by 20.",
+  "ru": "Напряжённость падает на 20."
+ },
+ "te_ecw_tension_down_5": {
+  "en": "Tension falls by 5.",
+  "ru": "Напряжённость падает на 5."
+ },
+ "te_ecw_tension_up_10": {
+  "en": "Tension rises by 10.",
+  "ru": "Напряжённость растёт на 10."
+ },
+ "te_ecw_tension_up_15": {
+  "en": "Tension rises by 15.",
+  "ru": "Напряжённость растёт на 15."
+ },
+ "te_ecw_tension_up_20": {
+  "en": "Tension rises by 20.",
+  "ru": "Напряжённость растёт на 20."
+ },
+ "te_ecw_tension_up_5": {
+  "en": "Tension rises by 5.",
+  "ru": "Напряжённость растёт на 5."
+ },
+ "te_ecw_tt_aid_as_arms": {
+  "en": "Each member still gets its money, but spends it on its army. It loses what the money was doing for its industry, its homes or its debts, and has for two years:\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]",
+  "ru": "Каждый участник по-прежнему получает свои деньги, но тратит их на армию. Он теряет то, что деньги давали его промышленности, жилью или долгам, и на два года получает:\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]"
+ },
+ "te_ecw_tt_aid_ends": {
+  "en": "The recovery program ends, and we stop paying.",
+  "ru": "Программа восстановления завершается, и мы прекращаем выплаты."
+ },
+ "te_ecw_tt_aid_goes_on": {
+  "en": "Each member gets half as much as before for two more years.",
+  "ru": "Каждый участник ещё два года получает половину прежнего."
+ },
+ "te_ecw_tt_aid_halved": {
+  "en": "Each member's money is halved.",
+  "ru": "Деньги каждого участника урезаются вдвое."
+ },
+ "te_ecw_tt_aid_in_full": {
+  "en": "Each member's money goes on as before.",
+  "ru": "Каждый участник получает деньги, как прежде."
+ },
+ "te_ecw_tt_aid_is_over": {
+  "en": "The program has ended, or we have left it. A member leaves if it goes to war with the United States or becomes a subject. One that took an offer made to the west alone also leaves if it joins the Soviet Union's bloc",
+  "ru": "Программа завершилась, или мы из неё вышли. Участник выбывает, если начинает войну с государством Соединённые Штаты или становится зависимым государством. Принявший предложение, сделанное только Западу, выбывает также, если вступает в блок страны Советский Союз"
+ },
+ "te_ecw_tt_aid_over_effect": {
+  "en": "The payments stop, and so does what they were doing for us.",
+  "ru": "Выплаты прекращаются, как и всё, что они нам давали."
+ },
+ "te_ecw_tt_aircraft_wait": {
+  "en": "We have not sent more aircraft in the last 75 days",
+  "ru": "Мы не посылали дополнительных самолётов последние 75 дней"
+ },
+ "te_ecw_tt_airlift": {
+  "en": "We supply the west of Berlin by air. A journal entry shows its stocks, which start at 45. If they run out, we have to leave the city.",
+  "ru": "Мы снабжаем запад Берлина по воздуху. Запись в дневнике показывает его запасы, вначале равные 45. Если они иссякнут, нам придётся покинуть город."
+ },
+ "te_ecw_tt_airlift_held_effect": {
+  "en": "We stay in Berlin. We gain prestige and influence for five years.",
+  "ru": "Мы остаёмся в Берлине. Мы получаем престиж и влияние на пять лет."
+ },
+ "te_ecw_tt_airlift_left_effect": {
+  "en": "We lose Berlin, and prestige for five years.",
+  "ru": "Мы теряем Берлин, а на пять лет и часть престижа."
+ },
+ "te_ecw_tt_american_help": {
+  "en": "We pay for the Greek army. The Greek government's hold on the country rises by 4 a month, and by 6 after the first year.",
+  "ru": "Мы платим за греческую армию. Контроль греческого правительства над страной растёт на 4 в месяц, а после первого года — на 6."
+ },
+ "te_ecw_tt_amnesty_refused": {
+  "en": "The partisans refuse, and war begins. The government's hold on the country starts at 40.",
+  "ru": "Партизаны отказываются, и начинается война. Контроль правительства над страной вначале равен 40."
+ },
+ "te_ecw_tt_arm_partisans": {
+  "en": "Arms go over the Greek border for as long as we stay in Moscow's camp. They cost the government in Athens 1.5 points of its hold each month if they come from Yugoslavia, and 0.5 if they come from Albania or Bulgaria.",
+  "ru": "Оружие идёт через греческую границу, пока мы остаёмся в лагере Москвы. Оно отнимает у афинского правительства 1,5 пункта контроля в месяц, если идёт из Югославии, и 0,5, если из Албании или Болгарии."
+ },
+ "te_ecw_tt_blockade": {
+  "en": "The west of Berlin is cut off. The United States decides whether to supply it by air, send troops up the road, or leave.",
+  "ru": "Запад Берлина отрезан. Соединённые Штаты решают, снабжать ли его по воздуху, двинуть ли войска по шоссе или уйти."
+ },
+ "te_ecw_tt_blockade_lifted": {
+  "en": "The Soviet Union has lifted the blockade",
+  "ru": "Советский Союз снял блокаду"
+ },
+ "te_ecw_tt_blockade_lifted_effect": {
+  "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
+  "ru": "Западные державы остаются в Берлине. Мы на три года теряем часть престижа, а наш силовой блок сплачивается теснее."
+ },
+ "te_ecw_tt_blockade_won_effect": {
+  "en": "All of Berlin is ours. We gain prestige for five years.",
+  "ru": "Весь Берлин наш. Мы получаем престиж на пять лет."
+ },
+ "te_ecw_tt_britain_flies": {
+  "en": "The Royal Air Force joins the airlift. Berlin's stocks rise by 3 a month for as long as the blockade lasts.",
+  "ru": "Королевские военно-воздушные силы присоединяются к воздушному мосту. Пока длится блокада, запасы Берлина растут на 3 в месяц."
+ },
+ "te_ecw_tt_britain_stays_home": {
+  "en": "The United States supplies Berlin without us.",
+  "ru": "Соединённые Штаты снабжают Берлин без нас."
+ },
+ "te_ecw_tt_british_help": {
+  "en": "Britain pays for our army. Our hold rises by 1.5 a month for as long as it does.",
+  "ru": "Великобритания платит за нашу армию. Пока она платит, наш контроль растёт на 1,5 в месяц."
+ },
+ "te_ecw_tt_british_leave": {
+  "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
+  "ru": "Мы перестаём платить за греческую армию. Соединённые Штаты попросят помочь вместо нас."
+ },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "ru": "Мы берём назад данное в 1939 году обещание защищать независимость Греции."
+ },
+ "te_ecw_tt_british_stay": {
+  "en": "We go on paying for the Greek army each month. The United States is not asked.",
+  "ru": "Мы продолжаем ежемесячно платить за греческую армию. Соединённые Штаты ни о чём не просят."
+ },
+ "te_ecw_tt_close_border": {
+  "en": "Nothing goes over the Greek border.",
+  "ru": "Через греческую границу ничего не идёт."
+ },
+ "te_ecw_tt_convoy": {
+  "en": "An armed column sets out for Berlin.",
+  "ru": "Вооружённая колонна выступает на Берлин."
+ },
+ "te_ecw_tt_convoy_pushes_on": {
+  "en": "The column fights its way over the bridge. We start a diplomatic play to humiliate the Soviet Union, and it may end in war.",
+  "ru": "Колонна с боем прорывается через мост. Мы начинаем дипломатическую игру с целью унизить страну Советский Союз, и она может кончиться войной."
+ },
+ "te_ecw_tt_corridor_escort": {
+  "en": "The Soviet fighters leave the corridors.",
+  "ru": "Советские истребители покидают коридоры."
+ },
+ "te_ecw_tt_corridor_protest": {
+  "en": "The fighters keep coming for up to six months. While they do, Berlin's stocks fall by 2 a month.",
+  "ru": "Истребители продолжают появляться ещё до шести месяцев. Всё это время запасы Берлина падают на 2 в месяц."
+ },
+ "te_ecw_tt_corridor_slow": {
+  "en": "The Soviet fighters lose interest. Berlin's stocks fall by 8.",
+  "ru": "Советские истребители теряют интерес. Запасы Берлина падают на 8."
+ },
+ "te_ecw_tt_crete": {
+  "en": "The war goes on from Crete. The government's hold on the country starts again at 20. This can be done once.",
+  "ru": "Война продолжается с Крита. Контроль правительства над страной вновь начинается с 20. Это можно сделать один раз."
+ },
+ "te_ecw_tt_eastern_mark": {
+  "en": "The roads to Berlin stay open. Our zone of Germany gets a mark of its own, and has for three years:\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]",
+  "ru": "Дороги в Берлин остаются открытыми. Наша зона Германии получает собственную марку и на три года:\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]"
+ },
+ "te_ecw_tt_go_anyway": {
+  "en": "We stay in the recovery program.",
+  "ru": "Мы остаёмся в программе восстановления."
+ },
+ "te_ecw_tt_goods_still_cross": {
+  "en": "Goods from the west still reach the Soviet zone",
+  "ru": "Товары с запада всё ещё доходят до советской зоны"
+ },
+ "te_ecw_tt_goods_stopped": {
+  "en": "Until the blockade ends, the Soviet zone of Germany has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ru": "До конца блокады советская зона Германии получает:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "te_ecw_tt_greece_alone": {
+  "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
+  "ru": "Мы сами платим за войну. Наш контроль растёт на 1 в месяц."
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "ru": "Мы гарантируем независимость Греции не менее пяти лет. Если на неё нападут, она сможет призвать нас на помощь."
+ },
+ "te_ecw_tt_greece_lost_effect": {
+  "en": "A Communist government takes over.",
+  "ru": "К власти приходит коммунистическое правительство."
+ },
+ "te_ecw_tt_greece_settled_effect": {
+  "en": "The Communists give up their arms and join the government.",
+  "ru": "Коммунисты складывают оружие и входят в правительство."
+ },
+ "te_ecw_tt_greece_settles": {
+  "en": "The Communists accept, and the fighting stops. They join the government.",
+  "ru": "Коммунисты соглашаются, и бои прекращаются. Они входят в правительство."
+ },
+ "te_ecw_tt_greece_won_effect": {
+  "en": "The war is over. We decide what happens to the prisoners.",
+  "ru": "Война окончена. Мы решаем, что будет с заключёнными."
+ },
+ "te_ecw_tt_greek_talks_open": {
+  "en": "We learn the partisans' terms and can accept or refuse them.",
+  "ru": "Мы узнаём условия партизан и можем принять или отклонить их."
+ },
+ "te_ecw_tt_greek_talks_wait": {
+  "en": "We have not offered talks in the last year",
+  "ru": "Мы не предлагали переговоров последний год"
+ },
+ "te_ecw_tt_greek_war_begins": {
+  "en": "War begins in the mountains. A journal entry shows the government's hold on the country, which starts at 50. At 100 it has won, and at 0 it has lost.",
+  "ru": "В горах начинается война. Запись в дневнике показывает контроль правительства над страной, вначале равный 50. При 100 оно победило, при 0 — проиграло."
+ },
+ "te_ecw_tt_harass": {
+  "en": "Berlin's stocks fall by 2 a month for six months, unless the United States finds an answer.",
+  "ru": "Запасы Берлина падают на 2 в месяц в течение шести месяцев, если Соединённые Штаты не найдут ответа."
+ },
+ "te_ecw_tt_harass_wait": {
+  "en": "We have not sent fighters in the last nine months",
+  "ru": "Мы не посылали истребители последние девять месяцев"
+ },
+ "te_ecw_tt_hold_0": {
+  "en": "Our hold on the country has fallen to 0, and the government has given up",
+  "ru": "Наш контроль над страной упал до 0, и правительство сдалось"
+ },
+ "te_ecw_tt_hold_100": {
+  "en": "Our hold on the country has reached 100",
+  "ru": "Наш контроль над страной достиг 100"
+ },
+ "te_ecw_tt_hold_falls_5": {
+  "en": "The Greek government's hold on the country falls by 5.",
+  "ru": "Контроль греческого правительства над страной падает на 5."
+ },
+ "te_ecw_tt_hold_rises_6": {
+  "en": "The government's hold on the country rises by 6.",
+  "ru": "Контроль правительства над страной растёт на 6."
+ },
+ "te_ecw_tt_join_moscow": {
+  "en": "We join the Soviet Union's power bloc.",
+  "ru": "Мы вступаем в силовой блок страны Советский Союз."
+ },
+ "te_ecw_tt_join_program": {
+  "en": "We join the recovery program. American money arrives each month once the program starts.",
+  "ru": "Мы вступаем в программу восстановления. После начала программы американские деньги поступают каждый месяц."
+ },
+ "te_ecw_tt_keep_blockade": {
+  "en": "The blockade goes on. We can lift it from its journal entry at any time.",
+  "ru": "Блокада продолжается. Мы можем снять её в любой момент через запись в дневнике."
+ },
+ "te_ecw_tt_leave_berlin": {
+  "en": "The western garrisons leave Berlin, and the blockade ends.",
+  "ru": "Западные гарнизоны покидают Берлин, и блокада заканчивается."
+ },
+ "te_ecw_tt_lift_blockade": {
+  "en": "The roads to Berlin open again. The western powers stay in the city.",
+  "ru": "Дороги в Берлин снова открыты. Западные державы остаются в городе."
+ },
+ "te_ecw_tt_lift_not_full": {
+  "en": "The airlift is below step 4",
+  "ru": "Воздушный мост ниже ступени 4"
+ },
+ "te_ecw_tt_lift_rises": {
+  "en": "The airlift grows by one step.",
+  "ru": "Воздушный мост расширяется на одну ступень."
+ },
+ "te_ecw_tt_mark_everywhere": {
+  "en": "The three western zones and the west of Berlin get the new mark. The Soviet Union decides how to answer, and may close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "ru": "Три западные зоны и запад Берлина получают новую марку. Советский Союз решает, чем ответить, и может перекрыть дороги в Берлин. На три года каждая зона получает:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_waits": {
+  "en": "The zones keep the old mark. For two years each western zone has:\\n[GetStaticModifier('te_ecw_old_money').GetDesc]",
+  "ru": "В зонах остаётся старая марка. На два года каждая западная зона получает:\\n[GetStaticModifier('te_ecw_old_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_zones_only": {
+  "en": "The three western zones get the new mark. The Soviet Union decides how to answer, but has less reason to close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "ru": "Три западные зоны получают новую марку. Советский Союз решает, чем ответить, но причин перекрывать дороги в Берлин у него меньше. На три года каждая зона получает:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_more_aircraft": {
+  "en": "The airlift grows by one step, which brings 4 more points of stocks a month. Berlin's stocks also rise by 15 at once.",
+  "ru": "Воздушный мост расширяется на одну ступень, что даёт ещё 4 пункта запасов в месяц. Кроме того, запасы Берлина сразу растут на 15."
+ },
+ "te_ecw_tt_moscow_allows": {
+  "en": "Our allies may accept without asking us.",
+  "ru": "Наши союзники могут соглашаться, не спрашивая нас."
+ },
+ "te_ecw_tt_moscow_forbids": {
+  "en": "Our allies are told to refuse. We can call an ally that accepts to account, and also Czechoslovakia, Hungary and Finland.",
+  "ru": "Нашим союзникам велено отказаться. Мы можем призвать к ответу союзника, который согласится, а также Чехословакию, Венгрию и Финляндию."
+ },
+ "te_ecw_tt_moscow_will_object": {
+  "en": "Moscow has told us to refuse, and will call us to account.",
+  "ru": "Москва велела нам отказаться и призовёт нас к ответу."
+ },
+ "te_ecw_tt_neither_winning": {
+  "en": "Our hold on the country is between 30 and 70, so that neither side expects to win",
+  "ru": "Наш контроль над страной — от 30 до 70, так что ни одна сторона не рассчитывает на победу"
+ },
+ "te_ecw_tt_no_american_help": {
+  "en": "We send nothing. If Greece has no other help, its government loses ground each month.",
+  "ru": "Мы ничего не посылаем. Если у Греции нет другой помощи, её правительство каждый месяц теряет позиции."
+ },
+ "te_ecw_tt_offensive_wait": {
+  "en": "We have not begun an offensive in the last year",
+  "ru": "Мы не начинали наступления последний год"
+ },
+ "te_ecw_tt_out_of_the_bloc": {
+  "en": "We leave the Soviet Union's power bloc.",
+  "ru": "Мы выходим из силового блока страны Советский Союз."
+ },
+ "te_ecw_tt_output_up_30": {
+  "en": "Our output per person has grown by 30% since the first payment",
+  "ru": "Наш выпуск на душу населения вырос на 30% с первой выплаты"
+ },
+ "te_ecw_tt_parade_wait": {
+  "en": "We have not shown our strength in the last two years",
+  "ru": "Мы не показывали силу последние два года"
+ },
+ "te_ecw_tt_plan_all": {
+  "en": "The offer goes to every country in Europe. The Soviet Union answers first and may forbid its friends to accept. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "ru": "Предложение получают все страны Европы. Советский Союз отвечает первым и может запретить своим друзьям соглашаться. Деньги начинают поступать через десять месяцев и идут почти четыре года. Каждый участник получает в месяц 0,22% своего годового ВВП, и платим это мы."
+ },
+ "te_ecw_tt_plan_half": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.11% of its yearly GDP a month, and we pay it.",
+  "ru": "Предложение получают все страны Европы вне лагеря страны Советский Союз. Деньги начинают поступать через десять месяцев и идут почти четыре года. Каждый участник получает в месяц 0,11% своего годового ВВП, и платим это мы."
+ },
+ "te_ecw_tt_plan_none": {
+  "en": "There is no recovery program.",
+  "ru": "Программы восстановления нет."
+ },
+ "te_ecw_tt_plan_west": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "ru": "Предложение получают все страны Европы вне лагеря страны Советский Союз. Деньги начинают поступать через десять месяцев и идут почти четыре года. Каждый участник получает в месяц 0,22% своего годового ВВП, и платим это мы."
+ },
+ "te_ecw_tt_ration_harder": {
+  "en": "Berlin's stocks rise by 12. For a year the American zone of Germany has:\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]",
+  "ru": "Запасы Берлина растут на 12. На год американская зона Германии получает:\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]"
+ },
+ "te_ecw_tt_recovery_entry": {
+  "en": "A journal entry follows our recovery while the money lasts.",
+  "ru": "Запись в дневнике отслеживает наше восстановление, пока поступают деньги."
+ },
+ "te_ecw_tt_red_aid_outside": {
+  "en": "A member of the recovery program that has turned Communist since it joined is paid only while it stays out of the Soviet Union's camp.",
+  "ru": "Участник программы восстановления, ставший коммунистическим после вступления, получает выплаты, только пока остаётся вне лагеря страны Советский Союз."
+ },
+ "te_ecw_tt_red_aid_stopped": {
+  "en": "No member of the recovery program that has turned Communist since it joined is paid any longer, now or later.",
+  "ru": "Ни один участник программы восстановления, ставший коммунистическим после вступления, больше не получает выплат — ни сейчас, ни впредь."
+ },
+ "te_ecw_tt_soviets_join": {
+  "en": "We join the program. We get 0.11% of our yearly GDP a month if the offer is in full.",
+  "ru": "Мы вступаем в программу. Если предложение сделано сполна, мы получаем в месяц 0,11% своего годового ВВП."
+ },
+ "te_ecw_tt_stay_out_of_program": {
+  "en": "We stay out of the recovery program.",
+  "ru": "Мы остаёмся вне программы восстановления."
+ },
+ "te_ecw_tt_stocks_gone": {
+  "en": "Berlin's stocks have run out, or the western powers have left",
+  "ru": "Запасы Берлина иссякли, или западные державы ушли"
+ },
+ "te_ecw_tt_talks_wait": {
+  "en": "We have not proposed talks in the last two years",
+  "ru": "Мы не предлагали переговоров последние два года"
+ },
+ "te_ecw_tt_terms_agreed": {
+  "en": "We have agreed on terms with the partisans",
+  "ru": "Мы согласовали условия с партизанами"
+ },
+ "te_ecw_tt_turkey_asked": {
+  "en": "Turkey is offered a grant for its army, which we pay.",
+  "ru": "Турции предлагают субсидию на армию, которую платим мы."
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "ru": "Соединённые Штаты гарантируют нашу независимость не менее пяти лет. Если на нас нападут, мы сможем призвать их на помощь."
+ },
+ "te_ecw_tt_turkish_grant": {
+  "en": "The United States pays us a grant worth 2% of our yearly GDP.",
+  "ru": "Соединённые Штаты выплачивают нам субсидию в размере 2% нашего годового ВВП."
+ },
+ "te_ecw_tt_until_1956": {
+  "en": "It is January 1956. The side that is ahead by then gains prestige, and the other loses some",
+  "ru": "Наступил январь 1956 года. Сторона, которая к этому времени впереди, получает престиж, а другая теряет часть своего"
+ },
+ "te_ecw_tt_war_a_year_old": {
+  "en": "The war has gone on for a year",
+  "ru": "Война идёт уже год"
+ },
+ "te_ecw_tt_withdraw": {
+  "en": "We leave the recovery program before it starts.",
+  "ru": "Мы выходим из программы восстановления до её начала."
+ },
+ "te_ecw_tt_year_of_calm": {
+  "en": "Tension has been at 10 or less for a year",
+  "ru": "Напряжённость уже год не выше 10"
+ },
+ "te_ecw_turkish_army": {
+  "en": "An American Mission",
+  "ru": "Американская миссия"
+ },
+ "te_ecw_turkish_army_desc": {
+  "en": "American officers are training our army to use American equipment.",
+  "ru": "Американские офицеры учат нашу армию пользоваться американской техникой."
+ },
+ "te_ecw_turned_inward": {
+  "en": "Our Side of the Line",
+  "ru": "Наша сторона линии"
+ },
+ "te_ecw_turned_inward_desc": {
+  "en": "Our diplomats are busy with our own allies.",
+  "ru": "Наши дипломаты заняты нашими же союзниками."
+ },
+ "te_ecw_turned_it_down": {
+  "en": "No Thanks to Washington",
+  "ru": "Вашингтону — нет, спасибо"
+ },
+ "te_ecw_turned_it_down_desc": {
+  "en": "We have turned down American aid.",
+  "ru": "Мы отказались от американской помощи."
+ }
+}

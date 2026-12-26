@@ -1,0 +1,251 @@
+﻿# The 1946 start's version of Vic3TimelineExtended's file of the same name, which it replaces: that one gives every
+# country the laws of 1836. Here the laws come from history/countries, so this keeps only what the main mod's systems
+# need set up in any new game, and the interest groups' ideologies that vanilla's history/global fits to the laws.
+GLOBAL = {
+	every_country = {
+		set_variable = {
+			name = nuclear_weapon_stockpile
+			value = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_statutory_courts
+					has_law = law_type:law_constitutional_review
+				}
+				country_has_voting_franchise = yes
+			}
+			set_variable = { name = te_judicial_independence value = 50 }
+		}
+		# Fitting ideologies to laws, as vanilla does
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_slavery_banned } }
+			ig:ig_landowners ?= { add_ideology = ideology_pro_slavery }
+		}
+		if = {
+			limit = {
+				country_has_monarchy_law = no
+				ig:ig_landowners ?= { has_ideology = ideology:ideology_paternalistic }
+			}
+			ig:ig_landowners ?= {
+				remove_ideology = ideology_paternalistic
+				add_ideology = ideology_republican_paternalistic
+			}
+		}
+		if = {
+			limit = { country_has_monarchy_law = no }
+			ig:ig_intelligentsia ?= {
+				remove_ideology = ideology_constitutionalist
+				add_ideology = ideology_republican
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_traditionalism
+					has_law_or_variant = law_type:law_isolationism
+				}
+			}
+			ig:ig_petty_bourgeoisie ?= { add_ideology = ideology_mercantile }
+		}
+		if = {
+			limit = {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+				}
+			}
+			ig:ig_devout ?= { add_ideology = ideology_islamic_inheritance }
+		}
+	}
+	# Two bombs could be made ready at the end of 1945, going by the Natural Resources Defense Council's estimates
+	c:USA ?= {
+		set_variable = {
+			name = nuclear_weapon_stockpile
+			value = 2
+		}
+		# Its first bomb was in 1945, so the next ones come at the faster rate, and no other country counts as first
+		set_variable = {
+			name = nuclear_weapons_program_first_nuke_done
+			value = 1
+		}
+		set_variable = {
+			name = nuclear_program_first_device_year
+			value = 1945
+		}
+		set_variable = { name = is_world_first_nuclear_power value = yes }
+	}
+	set_global_variable = { name = world_first_nuclear_weapon value = yes }
+	# First Past the Post, marked as in force so that parties form with it (te_fptp_effects.txt). The first monthly
+	# pulse ranks each country's parties.
+	te_late_start_first_past_the_post = { TAG = USA }
+	te_late_start_first_past_the_post = { TAG = GBR }
+	te_late_start_first_past_the_post = { TAG = CAN }
+	te_late_start_first_past_the_post = { TAG = NZL }
+	te_late_start_first_past_the_post = { TAG = SAF }
+	c:USA ?= {
+		set_variable = te_fptp_two_majors
+		set_variable = te_fptp_major_conservative_party
+		set_variable = te_fptp_major_liberal_party
+	}
+	# Variables vanilla's history/global sets in every new game
+	every_country = {
+		limit = {
+			has_law = law_type:law_monarchy
+			has_law_or_variant = law_type:law_autocracy
+		}
+		set_variable = king_in_parliament_possible
+	}
+	set_global_variable = { name = num_coups value = 0 }
+	set_global_variable = { name = failed_coups value = 0 }
+	set_global_variable = { name = successful_coups value = 0 }
+	set_global_variable = { name = number_of_mega_earthquakes value = 0 }
+	set_global_variable = { name = number_of_mega_floods value = 0 }
+	set_global_variable = { name = number_of_mega_eruptions value = 0 }
+
+	# About 0.1 degrees of warming by 1946. The main mod counts 10,000 to the degree.
+	set_global_variable = { name = greenhouse_gas_emissions value = 1000 }
+
+	# Vanilla journal entries that were over by 1946, closed through the flag each sets when it ends. Those without a flag
+	# are replaced in common/journal_entries/te_late_start_retired_entries.txt.
+	# Russia's in 1917: until a workers' revolution, vanilla lets nobody have a council republic
+	add_to_global_variable_map = { name = first_proletarian_revolution key = s:STATE_INGRIA value = 1917 }
+	set_global_variable = alaska_sold
+	# Vanilla names the American parties by it. Ours come from data/parties.csv
+	set_global_variable = american_civil_war
+	set_global_variable = schleswig_holstein_question_solved
+	set_global_variable = trans_siberian_done
+	set_global_variable = trans_continental_done
+	set_global_variable = canada_pacific_done
+	set_global_variable = peoples_springtime_happened
+	set_global_variable = hungry_forties_happened
+	set_global_variable = paris_commune_happened
+	set_global_variable = grunderzeit_happened_global_var
+	set_global_variable = eastern_crisis_happened
+	set_global_variable = afghan_borders_solidified
+	set_global_variable = india_railway_done
+	set_global_variable = dominican_independence_happened_var
+	set_global_variable = freud_var
+	set_global_variable = built_the_titanic
+	set_global_variable = tunguska_var
+	set_global_variable = flight_discovered
+	set_global_variable = south_pole_reached
+	set_global_variable = central_africa_explored
+	set_global_variable = congo_river_explored
+	set_global_variable = niger_river_explored
+	set_global_variable = tibet_expedition_completed
+	set_global_variable = buenaventura_river_disproven
+	set_global_variable = oregon_trail_mapped
+	set_global_variable = great_salt_lake_mapped
+	set_global_variable = krakatoa_var
+	set_global_variable = indochina_intervention_happened
+	set_global_variable = je_spanish_new_world_dummy_happened_var
+	set_global_variable = budapest_founded_global_var
+	set_global_variable = suez_canal_complete
+	set_global_variable = panama_canal_complete
+	set_global_variable = ch_we_greek_games
+	# The main mod would place the landmarks of 1836 under their owners of 1836; te_late_start_place_monuments does it instead
+	set_global_variable = gm_landmarks_seeded
+	set_global_variable = gm_landmarks_seeded_2
+	# The Red Scare waits for this, which only researching the technology in play would set
+	set_global_variable = labour_movement_researched
+	every_country = {
+		set_variable = completed_romanticism_je
+		set_variable = realism_je_done
+		set_variable = camera_je_done
+		set_variable = film_je_done
+		set_variable = liberalism_1_done
+		set_variable = corn_laws_abolished
+		set_variable = nihilist_movement_dissolved
+		set_variable = completed_culture_genesis
+		set_variable = opium_wars_start_var
+		set_variable = national_anthem_var
+		set_variable = duels_banned
+		set_variable = oscar_wilde_var
+	}
+	c:RUS ?= {
+		set_variable = russian_revolution_concluded
+		set_variable = rlit_arc_abandoned
+	}
+	c:TUR ?= { set_variable = sick_man_complete }
+	c:JAP ?= {
+		set_variable = japan_restoration_complete
+		set_variable = elevate_buddhism_decision_taken
+	}
+	c:USA ?= { set_variable = manifested_destiny }
+	c:NET ?= { set_variable = treaty_of_london_initiation_var }
+	c:DEN ?= { set_variable = national_romanticism }
+	c:NOR ?= { set_variable = national_romanticism }
+	c:SWE ?= { set_variable = national_romanticism }
+	c:DEI ?= { set_variable = bic_collapse_var }
+	c:SPA ?= {
+		set_variable = against_iberian_unification
+		set_variable = spanish_africa_2_fired
+		set_variable = spanish_africa_3_fired
+		set_variable = spanish_africa_4_fired
+	}
+	# No kings left to restore: closes the royalist movements
+	c:FRA ?= { set_variable = monarchy_stamped_out_var }
+	c:POR ?= {
+		set_variable = monarchy_stamped_out_var
+		set_variable = against_iberian_unification
+	}
+	# Lets India ask for the Koh-i-Noor back, as it first did in 1947
+	c:GBR ?= { set_variable = koh_i_noor }
+	c:GRE ?= {
+		set_variable = je_greek_nationalism_complete
+		set_variable = revive_olympics_decision_taken
+	}
+	c:HAI ?= { set_variable = je_la_trinitaria_happened_var }
+	s:STATE_DISTRICT_OF_COLUMBIA = {
+		set_variable = { name = usa_state_flag_block value = yes }
+		set_variable = { name = district_of_columbia value = yes }
+	}
+	s:STATE_WEST_VIRGINIA = {
+		set_variable = { name = usa_state_flag_block value = yes }
+	}
+	# Culture merges complete before the start: data/merged_cultures.csv, which the tools give the people, leaders and
+	# homelands by. Then the main mod's monthly upkeep, so that no country opens with a primary culture nobody has: the
+	# old halves of these four, and the merged cultures the main mod adds to definitions such as Canada's.
+	te_late_start_merged_culture = { MERGE = american CULTURE = yankee RESULT = cm_american }
+	te_late_start_merged_culture = { MERGE = american CULTURE = dixie RESULT = cm_american }
+	te_late_start_merged_culture = { MERGE = german CULTURE = north_german RESULT = cm_german }
+	te_late_start_merged_culture = { MERGE = german CULTURE = south_german RESULT = cm_german }
+	te_late_start_merged_culture = { MERGE = italian CULTURE = north_italian RESULT = cm_italian }
+	te_late_start_merged_culture = { MERGE = italian CULTURE = south_italian RESULT = cm_italian }
+	te_late_start_merged_culture = { MERGE = french CULTURE = occitan RESULT = french }
+	every_country = {
+		limit = { any_scope_state = { always = yes } }
+		te_cmg_monthly_country = yes
+		te_cmg_strip_untouched_results = yes
+	}
+	# What the war had destroyed (data/war_damage.csv), and what the two atomic bombs left
+	te_late_start_war_damage = yes
+	te_late_start_atomic_aftermath = yes
+	# Grand Monuments: founding years, and every country standing at the start marked
+	gm_com_seed = yes
+	# Demographics: the countries where most couples already limited their families
+	c:FRA ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GBR ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:USA ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:CAN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:AST ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:NZL ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:SWE ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:NOR ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:DEN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:FIN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:ICL ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:BEL ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:NET ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:LUX ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:SWI ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:AUS ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GFR ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GUK ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GUS ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GSV ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:CZH ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:HUN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:ITA ?= { add_modifier = { name = te_demog_family_limitation } }
+}

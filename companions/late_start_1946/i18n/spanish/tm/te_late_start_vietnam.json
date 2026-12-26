@@ -1,0 +1,1102 @@
+{
+ "dp_te_vietnam_war": {
+  "en": "Indochina War",
+  "es": "Guerra de Indochina"
+ },
+ "dp_te_vietnam_war_desc": {
+  "en": "Sets the initiating [concept_war_goal] to drive France out of Vietnam.",
+  "es": "Fija como [concept_war_goal|l] del iniciador expulsar a Francia de Vietnam."
+ },
+ "je_te_vietnam_talks": {
+  "en": "The Talks on Vietnam",
+  "es": "Las conversaciones sobre Vietnam"
+ },
+ "je_te_vietnam_talks_end_1": {
+  "en": "Vietnam is one country, and a member of the French Union.",
+  "es": "Vietnam es un solo país y miembro de la Unión Francesa."
+ },
+ "je_te_vietnam_talks_end_2": {
+  "en": "Vietnam is independent, the south included. France and Vietnam have signed a truce.",
+  "es": "Vietnam es independiente, sur incluido. Francia y Vietnam han firmado una tregua."
+ },
+ "je_te_vietnam_talks_end_3": {
+  "en": "Vietnam accepted France's terms.",
+  "es": "Vietnam ha aceptado las condiciones de Francia."
+ },
+ "je_te_vietnam_talks_end_6": {
+  "en": "Events have overtaken the talks.",
+  "es": "Los acontecimientos han dejado atrás las conversaciones."
+ },
+ "je_te_vietnam_talks_end_7": {
+  "en": "Nothing was signed, and nobody has fired for a while. France keeps what it holds in the south, and Hanoi keeps the rest.",
+  "es": "No se ha firmado nada, y hace tiempo que nadie dispara. Francia conserva lo que tiene en el sur y Hanói se queda con el resto."
+ },
+ "je_te_vietnam_talks_end_war": {
+  "en": "The talks have failed, and the armies are moving.",
+  "es": "Las conversaciones han fracasado y los ejércitos se han puesto en marcha."
+ },
+ "je_te_vietnam_talks_goal": {
+  "en": "The talks stand at 100",
+  "es": "Las conversaciones están en 100"
+ },
+ "je_te_vietnam_talks_news_0": {
+  "en": "Paris and Hanoi haven't agreed on anything yet.",
+  "es": "París y Hanói todavía no se han puesto de acuerdo en nada."
+ },
+ "je_te_vietnam_talks_news_1": {
+  "en": "Vietnam is a free state in the French Union, on paper, and French troops have landed in the north. The south has been promised a vote.",
+  "es": "Vietnam es, sobre el papel, un Estado libre de la Unión Francesa, y las tropas francesas han desembarcado en el norte. Al sur se le ha prometido una votación."
+ },
+ "je_te_vietnam_talks_news_10": {
+  "en": "The last round of talks was broken off.",
+  "es": "La última ronda de conversaciones se rompió."
+ },
+ "je_te_vietnam_talks_news_11": {
+  "en": "France has given Hanoi an ultimatum.",
+  "es": "Francia ha dado un ultimátum a Hanói."
+ },
+ "je_te_vietnam_talks_news_12": {
+  "en": "The two sides share the customs house at Haiphong.",
+  "es": "Las dos partes comparten la aduana de Haiphong."
+ },
+ "je_te_vietnam_talks_news_13": {
+  "en": "Washington has pressed France back to the table.",
+  "es": "Washington ha presionado a Francia para que vuelva a la mesa."
+ },
+ "je_te_vietnam_talks_news_14": {
+  "en": "The high commissioner has gone home, and a civilian has the office in Saigon.",
+  "es": "El alto comisionado se ha vuelto a casa, y un civil ocupa el cargo en Saigón."
+ },
+ "je_te_vietnam_talks_news_15": {
+  "en": "The two sides man the posts on the airfield road at Haiphong together.",
+  "es": "Las dos partes guarnecen juntas los puestos de la carretera del aeródromo de Haiphong."
+ },
+ "je_te_vietnam_talks_news_2": {
+  "en": "Hanoi won't sign without the word independence.",
+  "es": "Hanói no firmará sin la palabra independencia."
+ },
+ "je_te_vietnam_talks_news_3": {
+  "en": "French troops landed in the north without an agreement.",
+  "es": "Las tropas francesas han desembarcado en el norte sin acuerdo alguno."
+ },
+ "je_te_vietnam_talks_news_4": {
+  "en": "The high commissioner has proclaimed a republic in Saigon, and Hanoi calls it a breach of faith.",
+  "es": "El alto comisionado ha proclamado una república en Saigón, y Hanói lo considera una traición a la palabra dada."
+ },
+ "je_te_vietnam_talks_news_5": {
+  "en": "Paris stopped the high commissioner's republic in Saigon. Hanoi has noticed.",
+  "es": "París ha frenado la república del alto comisionado en Saigón. Hanói ha tomado nota."
+ },
+ "je_te_vietnam_talks_news_6": {
+  "en": "The south voted to join Vietnam, and has joined it.",
+  "es": "El sur ha votado por unirse a Vietnam, y ya se ha unido."
+ },
+ "je_te_vietnam_talks_news_7": {
+  "en": "The south voted to stay out of Vietnam. Hanoi disputes the count.",
+  "es": "El sur ha votado por quedar fuera de Vietnam. Hanói impugna el recuento."
+ },
+ "je_te_vietnam_talks_news_8": {
+  "en": "The conference in France ended with a stopgap agreement on customs, schools and currency.",
+  "es": "La conferencia en Francia terminó con un acuerdo provisional sobre aduanas, escuelas y moneda."
+ },
+ "je_te_vietnam_talks_news_9": {
+  "en": "France has put a treaty on the table.",
+  "es": "Francia ha puesto un tratado sobre la mesa."
+ },
+ "je_te_vietnam_talks_reason": {
+  "en": "France and the government in Hanoi are talking about what Vietnam is to be. The talks move by #v [GetPlayer.MakeScope.ScriptValue('te_vietnam_drift')|+=0]#! a month:\\n• −2 while the high commissioner has a free hand in Saigon\\n• −1 while the Vietnamese militias are armed\\n• −1 while generals sit in the French government\\n• +1 while Trade Unions or communists sit in the French government\\n• +1 at relations of 20 or more, −1 at −40 or less\\n\\nWhen the talks reach 70, a treaty can be signed. When they fall to 35, the next clash can bring an ultimatum.",
+  "es": "Francia y el gobierno de Hanói negocian lo que ha de ser Vietnam. Las conversaciones avanzan #v [GetPlayer.MakeScope.ScriptValue('te_vietnam_drift')|+=0]#! al mes:\\n• −2 mientras el alto comisionado tenga las manos libres en Saigón\\n• −1 mientras las milicias vietnamitas estén armadas\\n• −1 mientras haya generales en el gobierno francés\\n• +1 mientras los sindicatos o los comunistas estén en el gobierno francés\\n• +1 con relaciones de 20 o más, −1 con −40 o menos\\n\\nCuando las conversaciones lleguen a 70, se podrá firmar un tratado. Cuando caigan a 35, el próximo choque puede traer un ultimátum."
+ },
+ "je_te_vietnam_war": {
+  "en": "The War in Indochina",
+  "es": "La guerra de Indochina"
+ },
+ "je_te_vietnam_war_end_2": {
+  "en": "France has left, and Vietnam is one independent country.",
+  "es": "Francia se ha marchado y Vietnam es un solo país independiente."
+ },
+ "je_te_vietnam_war_end_3": {
+  "en": "France has won. Vietnam is its protectorate.",
+  "es": "Francia ha vencido. Vietnam es su protectorado."
+ },
+ "je_te_vietnam_war_end_4": {
+  "en": "Vietnam has won. It is one independent country.",
+  "es": "Vietnam ha vencido. Es un solo país independiente."
+ },
+ "je_te_vietnam_war_end_5": {
+  "en": "Vietnam is divided at the 17th parallel until elections, which are due in two years.",
+  "es": "Vietnam queda dividido por el paralelo 17 hasta las elecciones, previstas dentro de dos años."
+ },
+ "je_te_vietnam_war_end_6": {
+  "en": "Events have overtaken the war in Indochina.",
+  "es": "Los acontecimientos han dejado atrás la guerra de Indochina."
+ },
+ "je_te_vietnam_war_end_7": {
+  "en": "The war has ended without a winner, and each side keeps what it held.",
+  "es": "La guerra ha terminado sin vencedor, y cada bando conserva lo que tenía."
+ },
+ "je_te_vietnam_war_news_0": {
+  "en": "The government in Hanoi has taken up arms against France.",
+  "es": "El gobierno de Hanói ha tomado las armas contra Francia."
+ },
+ "je_te_vietnam_war_news_21": {
+  "en": "France has set up a State of Vietnam in Saigon, under the former emperor.",
+  "es": "Francia ha establecido un Estado de Vietnam en Saigón, bajo el antiguo emperador."
+ },
+ "je_te_vietnam_war_news_22": {
+  "en": "Foreign arms are reaching the government in Hanoi's army.",
+  "es": "Armas extranjeras están llegando al ejército del gobierno de Hanói."
+ },
+ "je_te_vietnam_war_news_23": {
+  "en": "The United States is paying for part of the French war.",
+  "es": "Estados Unidos está pagando parte de la guerra francesa."
+ },
+ "je_te_vietnam_war_news_24": {
+  "en": "One side has proposed a conference.",
+  "es": "Un bando ha propuesto una conferencia."
+ },
+ "je_te_vietnam_war_news_25": {
+  "en": "The last attempt at a conference came to nothing.",
+  "es": "El último intento de conferencia quedó en nada."
+ },
+ "je_te_vietnam_war_news_30": {
+  "en": "An armistice has been agreed. It takes effect when the fighting stops, within a few months.",
+  "es": "Se ha acordado un armisticio. Entrará en vigor cuando cesen los combates, dentro de unos meses."
+ },
+ "je_te_vietnam_war_reason": {
+  "en": "France and Vietnam are at war over who governs Vietnam. Holding land doesn't end it: one side gives up, or both agree to an armistice at a conference. After a year of war either side can propose one.",
+  "es": "Francia y Vietnam están en guerra por decidir quién gobierna Vietnam. Ocupar territorio no le pone fin: o un bando se rinde, o ambos acuerdan un armisticio en una conferencia. Tras un año de guerra, cualquiera de los dos puede proponerla."
+ },
+ "te_vietnam.1.a": {
+  "en": "Offer them a free state in our union, and the vote.",
+  "es": "Ofrézcanles un Estado libre en nuestra unión, y la votación."
+ },
+ "te_vietnam.1.b": {
+  "en": "Recognize Vietnam. We aren't going back.",
+  "es": "Reconozcan Vietnam. No vamos a volver."
+ },
+ "te_vietnam.1.c": {
+  "en": "The fleet sails. We have nothing to sign.",
+  "es": "La flota zarpa. No tenemos nada que firmar."
+ },
+ "te_vietnam.1.d": {
+  "en": "We hold the south of Vietnam. The north is run from Hanoi by a republic that declared its independence last September, and Chinese troops still occupy it. China has agreed to leave, and our transports are on their way to take its place. The government in Hanoi is ready to talk before they arrive. It asks for recognition and for a vote on whether the south belongs to Vietnam.",
+  "es": "Tenemos en nuestro poder el sur de Vietnam. El norte lo gobierna desde Hanói una república que declaró su independencia en septiembre pasado, y las tropas chinas todavía lo ocupan. China ha accedido a marcharse, y nuestros transportes van de camino para ocupar su lugar. El gobierno de Hanói está dispuesto a hablar antes de que lleguen. Pide que lo reconozcamos y que se vote si el sur pertenece a Vietnam."
+ },
+ "te_vietnam.1.f": {
+  "en": "From the commander of the expeditionary corps to the minister, by cipher.\\n\\nThe transports can enter the river only at the top of the tide, which leaves us three mornings. The Chinese on the quays have no orders about us, and may shoot. If Hanoi also shoots we can take the port, but I couldn't promise you the road to the capital, or the bridge on it. There are French families in the city who have been shut in their streets since the autumn. I would rather land with a signature in my pocket. Please let me know what we may sign.",
+  "es": "Del comandante del cuerpo expedicionario al ministro, en clave.\\n\\nLos transportes solo pueden entrar en el río con la marea alta, lo que nos deja tres mañanas. Los chinos de los muelles no tienen órdenes sobre nosotros, y pueden disparar. Si Hanói también dispara, podremos tomar el puerto, pero no podría prometerle la carretera a la capital ni el puente que hay en ella. En la ciudad hay familias francesas encerradas en sus calles desde el otoño. Preferiría desembarcar con una firma en el bolsillo. Sírvase comunicarme qué podemos firmar."
+ },
+ "te_vietnam.1.t": {
+  "en": "The Fleet Off Haiphong",
+  "es": "La flota frente a Haiphong"
+ },
+ "te_vietnam.10.a": {
+  "en": "File it with the others.",
+  "es": "Archívenla con las demás."
+ },
+ "te_vietnam.10.b": {
+  "en": "Tell Paris to stop, and to keep talking.",
+  "es": "Digan a París que pare y que siga hablando."
+ },
+ "te_vietnam.10.d": {
+  "en": "The president in Hanoi has written to us again. The French have delivered an ultimatum, and the letter asks us to put to France the principles that we wrote into the Atlantic Charter. Our officers worked with these people against Japan and liked them. The European desk points out that France is the country we are counting on in Europe, and that Hanoi's leaders have friends in Moscow.",
+  "es": "El presidente de Hanói ha vuelto a escribirnos. Los franceses han presentado un ultimátum, y la carta nos pide que expongamos a Francia los principios que plasmamos en la Carta del Atlántico. Nuestros oficiales trabajaron con esta gente contra Japón y les cayeron bien. La sección europea señala que Francia es el país con el que contamos en Europa, y que los dirigentes de Hanói tienen amigos en Moscú."
+ },
+ "te_vietnam.10.f": {
+  "en": "Office memorandum. Subject: correspondence from Hanoi.\\n\\nThe file holds several earlier letters to the President. None was answered. Two carry the note \\\"no action\\\", and one was sent to the Far Eastern office, which sent it to the European office, which sent it back.\\n\\nThe present letter quotes our Declaration of Independence. The quotation is accurate.\\n\\nThe desk recommends that we don't reply, as a reply would tell the writer that the letters arrive. The undersigned wishes it recorded that the last Americans to visit Hanoi were given a dinner.",
+  "es": "Nota interior. Asunto: correspondencia de Hanói.\\n\\nEl expediente contiene varias cartas anteriores al presidente. Ninguna fue contestada. Dos llevan la anotación «sin trámite», y una se envió a la oficina de Extremo Oriente, que la envió a la oficina europea, que la devolvió.\\n\\nLa presente carta cita nuestra Declaración de independencia. La cita es exacta.\\n\\nLa sección recomienda que no respondamos, pues una respuesta haría saber al remitente que las cartas llegan. El abajo firmante desea que conste que a los últimos estadounidenses que visitaron Hanói les ofrecieron una cena."
+ },
+ "te_vietnam.10.t": {
+  "en": "Letters From Hanoi",
+  "es": "Cartas de Hanói"
+ },
+ "te_vietnam.11.a": {
+  "en": "Leave the cities. We fight from the hills.",
+  "es": "Dejen las ciudades. Lucharemos desde las colinas."
+ },
+ "te_vietnam.11.b": {
+  "en": "Hold Hanoi, whatever it costs.",
+  "es": "Defiendan Hanói, cueste lo que cueste."
+ },
+ "te_vietnam.11.d": {
+  "en": "The war has begun. In Hanoi our people are fighting from house to house behind walls of furniture, to hold the French while the government gets out. The plan is to give up the cities, move everything that can be carried into the hills of the northwest, and wear the enemy down from there. Some commanders want to hold Hanoi, where the world can see us.",
+  "es": "La guerra ha comenzado. En Hanói, los nuestros combaten casa por casa tras muros de muebles, para contener a los franceses mientras sale el gobierno. El plan es abandonar las ciudades, llevar a las colinas del noroeste todo lo que se pueda transportar y desgastar desde allí al enemigo. Algunos jefes quieren defender Hanói, donde el mundo puede vernos."
+ },
+ "te_vietnam.11.f": {
+  "en": "The press went in eleven pieces. The heaviest was the bed, which eight men carried on poles, and they changed over at each kilometer stone because after that nobody's shoulder was any good. The type went in rice baskets, a letter to a basket, with a boy walking beside each one so that they couldn't be mixed up. At the second ferry the boy with the \\\"n\\\" fell in, and was pulled out still holding his basket by the rim. They set the machine up again under a roof of palm leaves, and printed a page to see what was missing.",
+  "es": "La imprenta partió en once piezas. La más pesada era la platina, que ocho hombres llevaban sobre varas, y se relevaban en cada mojón de kilómetro porque después ya no había hombro que aguantara. Los tipos iban en cestos de arroz, una letra por cesto, con un muchacho al lado de cada uno para que no se mezclaran. En el segundo transbordador, el muchacho de la «n» se cayó al agua, y lo sacaron con el cesto todavía agarrado por el borde. Volvieron a montar la máquina bajo un techo de hojas de palma e imprimieron una página para ver qué faltaba."
+ },
+ "te_vietnam.11.t": {
+  "en": "The Road to the Hills",
+  "es": "El camino a las colinas"
+ },
+ "te_vietnam.12.a": {
+  "en": "Bring him home as head of a State of Vietnam.",
+  "es": "Tráiganlo como jefe de un Estado de Vietnam."
+ },
+ "te_vietnam.12.b": {
+  "en": "Emperors don't end wars. Talk to Hanoi.",
+  "es": "Los emperadores no acaban guerras. Hablen con Hanói."
+ },
+ "te_vietnam.12.c": {
+  "en": "We need regiments, and we have a colony already.",
+  "es": "Necesitamos regimientos, y ya tenemos una colonia."
+ },
+ "te_vietnam.12.d": {
+  "en": "The former emperor, who gave up his throne to the republic in Hanoi, now lives abroad and is tired of hotels. He could lead a Vietnamese state that isn't Hanoi's, with a flag, an army and a seat in our union. The south would belong to it, which we refused to give to the other side. We would be fighting for a Vietnamese government, and could ask the Americans to notice.",
+  "es": "El antiguo emperador, que entregó su trono a la república de Hanói, vive ahora en el extranjero y está cansado de hoteles. Podría encabezar un Estado vietnamita que no sea el de Hanói, con bandera, ejército y un puesto en nuestra unión. El sur le pertenecería, cosa que negamos a la otra parte. Estaríamos luchando por un gobierno vietnamita, y podríamos pedir a los americanos que tomaran nota."
+ },
+ "te_vietnam.12.f": {
+  "en": "Heard on the terrace of a Saigon hotel.\\n\\nA rubber broker: \\\"An emperor is good for prices.\\\"\\n\\nA lieutenant on leave: \\\"Will he bring any battalions?\\\"\\n\\nA lawyer who had been asked to be a minister: \\\"I've asked them which ministry has a door I can lock without a Frenchman having the other key.\\\"\\n\\nA waiter, asked for his opinion by the lieutenant: \\\"He was emperor when I was a boy, sir, and he was very good at tennis.\\\"\\n\\nThe broker again: \\\"You see? Everybody has heard of him.\\\"",
+  "es": "Oído en la terraza de un hotel de Saigón.\\n\\nUn corredor de caucho: «Un emperador es bueno para los precios».\\n\\nUn teniente de permiso: «¿Traerá algún batallón?».\\n\\nUn abogado al que habían propuesto ser ministro: «Les he preguntado qué ministerio tiene una puerta que yo pueda cerrar con llave sin que un francés tenga la otra».\\n\\nUn camarero, a quien el teniente pide su opinión: «Era emperador cuando yo era niño, señor, y jugaba muy bien al tenis».\\n\\nOtra vez el corredor: «¿Lo ven? Todo el mundo ha oído hablar de él»."
+ },
+ "te_vietnam.12.t": {
+  "en": "The Emperor Abroad",
+  "es": "El emperador en el extranjero"
+ },
+ "te_vietnam.13.a": {
+  "en": "Recognize them, and send what they ask for.",
+  "es": "Reconózcanlos y envíen lo que piden."
+ },
+ "te_vietnam.13.b": {
+  "en": "Recognize them. We need our guns.",
+  "es": "Reconózcanlos. Las armas las necesitamos."
+ },
+ "te_vietnam.13.c": {
+  "en": "It isn't our war.",
+  "es": "No es nuestra guerra."
+ },
+ "te_vietnam.13.d": {
+  "en": "The government of Vietnam has been fighting France for two years from the hills, and it has asked us for recognition and arms. Its leaders are communists, and its people have carried on the war mostly with captured rifles. Sending guns would cost us money and any goodwill that we have in Paris. Recognition by itself would cost less, and they would remember that it was all we sent.",
+  "es": "El gobierno de Vietnam lleva dos años combatiendo a Francia desde las colinas, y nos ha pedido reconocimiento y armas. Sus dirigentes son comunistas, y su gente ha hecho la guerra sobre todo con fusiles capturados. Enviar armas nos costaría dinero y la buena voluntad que nos quede en París. El reconocimiento por sí solo costaría menos, y ellos recordarían que fue todo lo que enviamos."
+ },
+ "te_vietnam.13.f": {
+  "en": "What the Vietnamese comrades ask for, with their remarks:\\n\\nMortars, because a mortar can be carried by four people and a field gun can't.\\nShells of one caliber only, whichever we have most of, as the porters can't read the crates in the dark.\\nTrucks if there are any. If there are none, bicycles, which take 200 kilograms when the saddle is off and a pole is lashed to the handlebar.\\nQuinine.\\nPaper, for schoolbooks.\\nNo advisers over fifty, on account of the paths.",
+  "es": "Lo que piden los camaradas vietnamitas, con sus observaciones:\\n\\nMorteros, porque un mortero pueden cargarlo cuatro personas y un cañón de campaña, no.\\nProyectiles de un solo calibre, el que más tengamos, pues los porteadores no pueden leer las cajas a oscuras.\\nCamiones, si los hay. Si no, bicicletas, que cargan 200 kilos cuando se les quita el sillín y se ata una pértiga al manillar.\\nQuinina.\\nPapel, para libros escolares.\\nNada de asesores de más de cincuenta años, por los senderos."
+ },
+ "te_vietnam.13.t": {
+  "en": "A Request From the Hills",
+  "es": "Una petición desde las colinas"
+ },
+ "te_vietnam.14.a": {
+  "en": "Pay. They're holding a line for us.",
+  "es": "Paguen. Están defendiendo una línea por nosotros."
+ },
+ "te_vietnam.14.b": {
+  "en": "No money. Hold a conference.",
+  "es": "Nada de dinero. Celebren una conferencia."
+ },
+ "te_vietnam.14.c": {
+  "en": "It's France's war, and France can pay for it.",
+  "es": "Es la guerra de Francia, y que la pague Francia."
+ },
+ "te_vietnam.14.d": {
+  "en": "France is spending more on its war in Vietnam than it can afford, and has asked us to pay for part of it. Paris says that this has stopped being a colonial war, since the enemy is communist. The Pentagon would like the French army kept in Europe, and thinks that paying is the way to get it back there. Others here say that we'd be buying a share in somebody else's empire.",
+  "es": "Francia gasta en su guerra de Vietnam más de lo que puede permitirse, y nos ha pedido que paguemos parte. París dice que esta ya no es una guerra colonial, pues el enemigo es comunista. El Pentágono querría tener al ejército francés en Europa, y cree que pagar es la manera de hacerlo volver. Otros aquí dicen que estaríamos comprando una participación en un imperio ajeno."
+ },
+ "te_vietnam.14.f": {
+  "en": "Questions put to the French military mission, with the answers received.\\n\\nHow long will the equipment be needed? Until the end.\\n\\nWhen is the end expected? After the next dry season. This was also the answer last year.\\n\\nWill the equipment be given to Vietnamese troops? Some of it will, when there are officers to sign for it.\\n\\nWhat should we tell Congress that it is for? The mission suggests \\\"Indochina\\\". It asks us to avoid the word \\\"colony\\\".\\n\\nAre there any spare parts left from the last shipment? The mission will check.",
+  "es": "Preguntas hechas a la misión militar francesa, con las respuestas recibidas.\\n\\n¿Cuánto tiempo se necesitará el material? Hasta el final.\\n\\n¿Cuándo se espera el final? Después de la próxima estación seca. Esta fue también la respuesta del año pasado.\\n\\n¿Se entregará el material a tropas vietnamitas? Una parte sí, cuando haya oficiales que firmen por él.\\n\\n¿Qué debemos decir al Congreso que se financia? La misión sugiere «Indochina». Nos ruega que evitemos la palabra «colonia».\\n\\n¿Quedan piezas de repuesto del último envío? La misión lo comprobará."
+ },
+ "te_vietnam.14.t": {
+  "en": "The Bill for Indochina",
+  "es": "La factura de Indochina"
+ },
+ "te_vietnam.15.a": {
+  "en": "Ask for a conference.",
+  "es": "Pidan una conferencia."
+ },
+ "te_vietnam.15.b": {
+  "en": "One more plan, and one more general.",
+  "es": "Un plan más, y un general más."
+ },
+ "te_vietnam.15.c": {
+  "en": "Let Saigon's own army do the fighting.",
+  "es": "Que combata el propio ejército de Saigón."
+ },
+ "te_vietnam.15.d": {
+  "en": "The war in Vietnam doesn't end, and people have found a name for it. Conscripts aren't sent there, so it is fought by professionals, legionnaires and Africans, and most of the country hears of it only when the budget is read. The dockers do hear of it, because they load the ships. The generals have a new plan, as they did last time.",
+  "es": "La guerra de Vietnam no termina, y la gente le ha puesto un nombre. No se envía allí a los reclutas, así que la libran soldados profesionales, legionarios y africanos, y la mayor parte del país solo oye hablar de ella cuando se leen los presupuestos. Los estibadores sí oyen hablar de ella, porque cargan los barcos. Los generales tienen un plan nuevo, como la última vez."
+ },
+ "te_vietnam.15.f": {
+  "en": "To the editor. My son is a sergeant in Tonkin. I don't write about politics, and my husband says I shouldn't write at all. I would only like your newspaper to know that when his battalion came through Marseille the coffins were unloaded at night, and we were asked to use the other gate. On the tram home a man told me that I ought to be ashamed of the war. I said that I'd never been asked about it. If the government has a reason for its being so far away and so long, I would like to see it printed, on any page.",
+  "es": "Al director. Mi hijo es sargento en Tonkín. Yo no escribo sobre política, y mi marido dice que no debería escribir siquiera. Solo quisiera que su periódico supiera que, cuando su batallón pasó por Marsella, los ataúdes se descargaron de noche, y nos pidieron que usáramos la otra puerta. En el tranvía de vuelta, un hombre me dijo que debería avergonzarme de la guerra. Le contesté que nunca me habían preguntado por ella. Si el gobierno tiene alguna razón para que dure tanto y tan lejos, me gustaría verla impresa, en cualquier página."
+ },
+ "te_vietnam.15.t": {
+  "en": "The Dirty War",
+  "es": "La guerra sucia"
+ },
+ "te_vietnam.16.a": {
+  "en": "We'll come and hear them out.",
+  "es": "Iremos a escucharlos."
+ },
+ "te_vietnam.16.b": {
+  "en": "Not while there is still something to win.",
+  "es": "No mientras quede algo que ganar."
+ },
+ "te_vietnam.16.d": {
+  "en": "The other side has told us, through a neutral embassy, that it would come to a conference on the war in Vietnam. It asks for no conditions beforehand and promises nothing. Going would tell our soldiers that the end is being arranged somewhere else. Staying away means another year like the last one.",
+  "es": "La otra parte nos ha hecho saber, por medio de una embajada neutral, que acudiría a una conferencia sobre la guerra de Vietnam. No pone condiciones previas ni promete nada. Ir sería decir a nuestros soldados que el final se está arreglando en otra parte. No ir significa otro año como el anterior."
+ },
+ "te_vietnam.16.f": {
+  "en": "\\\"They'll meet us in a neutral city. They don't mind which.\\\"\\n\\n\\\"Do they say what they want?\\\"\\n\\n\\\"They say that they're prepared to listen.\\\"\\n\\n\\\"That is what we said when we asked them.\\\"\\n\\n\\\"Yes. I think they have kept the letter.\\\"\\n\\n\\\"How many delegates?\\\"\\n\\n\\\"Nine. They ask that there should be no shared entrance.\\\"\\n\\n\\\"And the fighting, while we talk?\\\"\\n\\n\\\"It goes on. They were clear about that, and I didn't think you'd want me to argue.\\\"",
+  "es": "«Se reunirán con nosotros en una ciudad neutral. Les da igual cuál».\\n\\n«¿Dicen lo que quieren?».\\n\\n«Dicen que están dispuestos a escuchar».\\n\\n«Eso es lo que dijimos nosotros cuando se lo pedimos».\\n\\n«Sí. Creo que han guardado la carta».\\n\\n«¿Cuántos delegados?».\\n\\n«Nueve. Piden que no haya una entrada común».\\n\\n«¿Y los combates, mientras hablamos?».\\n\\n«Siguen. En eso fueron claros, y no creí que usted quisiera que yo discutiese»."
+ },
+ "te_vietnam.16.t": {
+  "en": "A Place at the Table",
+  "es": "Un sitio en la mesa"
+ },
+ "te_vietnam.17.a": {
+  "en": "Offer them the north, and a line at the 17th parallel.",
+  "es": "Ofrézcanles el norte, y una línea en el paralelo 17."
+ },
+ "te_vietnam.17.b": {
+  "en": "Leave Vietnam to the Vietnamese.",
+  "es": "Dejen Vietnam a los vietnamitas."
+ },
+ "te_vietnam.17.c": {
+  "en": "Walk out. We can do better in the field.",
+  "es": "Levántense. Nos irá mejor sobre el terreno."
+ },
+ "te_vietnam.17.d": {
+  "en": "The conference on Vietnam has begun, and the generals of both sides have been bent over the same map for a week. They have agreed that the armies must be pulled apart, and that a line is easier to police than a patchwork. If Hanoi takes the north and a separate government the south, with elections in two years to join them again, we could leave with something. We could also just leave.",
+  "es": "La conferencia sobre Vietnam ha comenzado, y los generales de ambas partes llevan una semana inclinados sobre el mismo mapa. Han convenido en que hay que separar los ejércitos, y en que una línea es más fácil de vigilar que un mosaico. Si Hanói se queda con el norte y un gobierno aparte con el sur, con elecciones dentro de dos años para volver a unirlos, podríamos irnos con algo. También podríamos irnos sin más."
+ },
+ "te_vietnam.17.f": {
+  "en": "The map had come from a school, and somebody had to rub out the rice yields first. They started with a colonel's pencil at the 13th parallel, and it moved up by a river each afternoon. A Vietnamese officer with a bad cough held the ruler. On the fourth day a French captain remarked that he had been shot at from the hill under his thumb. The officer looked, coughed, and said that he remembered the hill, and that it had no water. After this they went rather faster. The line crossed one railroad, one highway and a village, and they agreed that the village could be asked later.",
+  "es": "El mapa venía de una escuela, y alguien tuvo que borrar primero las cifras de la cosecha de arroz. Empezaron con el lápiz de un coronel en el paralelo 13, y cada tarde subía un río más. Un oficial vietnamita con una mala tos sujetaba la regla. El cuarto día, un capitán francés comentó que le habían disparado desde la colina que quedaba bajo el pulgar del otro. El oficial miró, tosió y dijo que recordaba la colina, y que no tenía agua. A partir de entonces fueron bastante más deprisa. La línea cruzaba una vía férrea, una carretera y una aldea, y convinieron en que a la aldea se le podía preguntar más tarde."
+ },
+ "te_vietnam.17.t": {
+  "en": "The Conference Table",
+  "es": "La mesa de la conferencia"
+ },
+ "te_vietnam.18.a": {
+  "en": "Take the north. The rest will vote.",
+  "es": "Tomemos el norte. El resto votará."
+ },
+ "te_vietnam.18.b": {
+  "en": "We fought for all of it, and we'll have it.",
+  "es": "Luchamos por todo, y lo tendremos todo."
+ },
+ "te_vietnam.18.d": {
+  "en": "The French offer us the north of the country and an army that goes home. The south would have its own government until elections in two years, and everyone expects us to win those. Our people in the south hold whole provinces and would have to give them up. Our friends abroad advise us to take it. None of them can say what happens if the elections aren't held.",
+  "es": "Los franceses nos ofrecen el norte del país y un ejército que se vuelve a casa. El sur tendría su propio gobierno hasta las elecciones, dentro de dos años, y todos esperan que las ganemos nosotros. Los nuestros en el sur dominan provincias enteras y tendrían que entregarlas. Nuestros amigos en el extranjero nos aconsejan aceptar. Ninguno de ellos sabe decir qué pasa si no se celebran las elecciones."
+ },
+ "te_vietnam.18.f": {
+  "en": "We are the last village before the river. The officer who came to explain it was polite, and drew it for us in the dust. This bank is one zone and that bank is another, for two years. I asked him about the fields, because ours are over there. He wrote that down. My brother is going north with his company and has left me his good knife. He held up two fingers from the boat, and everyone on the bank was doing it, so that you'd have thought they were all ordering beer. I've put his rice in the jar with the lid. It keeps for two years if it stays dry.",
+  "es": "Somos la última aldea antes del río. El oficial que vino a explicarlo fue muy correcto, y nos lo dibujó en el polvo. Esta orilla es una zona y la otra es otra, durante dos años. Le pregunté por los campos, porque los nuestros están al otro lado. Lo apuntó. Mi hermano se va al norte con su compañía y me ha dejado su cuchillo bueno. Levantó dos dedos desde la barca, y en la orilla todos hacían lo mismo, que parecía que estuvieran pidiendo cerveza. He puesto su arroz en la tinaja que tiene tapa. Aguanta dos años si no se moja."
+ },
+ "te_vietnam.18.t": {
+  "en": "The Seventeenth Parallel",
+  "es": "El paralelo 17"
+ },
+ "te_vietnam.19.a": {
+  "en": "There will be no elections with Hanoi.",
+  "es": "No habrá elecciones con Hanói."
+ },
+ "te_vietnam.19.b": {
+  "en": "Hold them, and accept what they say.",
+  "es": "Celébrenlas y acepten lo que salga."
+ },
+ "te_vietnam.19.c": {
+  "en": "Ask for two more years.",
+  "es": "Pidan dos años más."
+ },
+ "te_vietnam.19.d": {
+  "en": "Two years ago the conference promised elections to join the two Vietnams again. We never signed that promise. Hanoi has written to propose a date, and expects to win: it has more people than we do, and it counts its own votes. Refusing will be called a breach of the agreement by everyone who did sign it. Our friends abroad would understand.",
+  "es": "Hace dos años, la conferencia prometió elecciones para volver a unir los dos Vietnams. Nunca firmamos esa promesa. Hanói ha escrito para proponer una fecha, y espera ganar: tiene más habitantes que nosotros, y cuenta sus propios votos. Todos los que sí firmaron el acuerdo dirán que negarse es incumplirlo. Nuestros amigos en el extranjero lo entenderían."
+ },
+ "te_vietnam.19.d_again": {
+  "en": "The two years that we asked for are over, and Hanoi has written again to propose a date for elections to join the two Vietnams. We never signed the promise to hold them. Hanoi expects to win: it has more people than we do, and it counts its own votes. Refusing will be called a breach of the agreement by everyone who did sign it. Our friends abroad would understand.",
+  "es": "Han pasado los dos años que pedimos, y Hanói ha vuelto a escribir para proponer una fecha para las elecciones que unan los dos Vietnams. Nunca firmamos la promesa de celebrarlas. Hanói espera ganar: tiene más habitantes que nosotros, y cuenta sus propios votos. Todos los que sí firmaron el acuerdo dirán que negarse es incumplirlo. Nuestros amigos en el extranjero lo entenderían."
+ },
+ "te_vietnam.19.f": {
+  "en": "Asked in the market at Hue whether there should be elections.\\n\\nA cloth seller: \\\"My sister is on the other side. If I vote, will they let her visit?\\\"\\n\\nA Catholic from Tonkin, who came south with her parish: \\\"I've voted already, with my feet.\\\"\\n\\nA student: \\\"Of course there should. I'd like to know who'll be holding the box.\\\"\\n\\nA policeman: \\\"Nobody here is interested in elections.\\\"\\n\\nThe student, when the policeman had passed: \\\"Put me down as a cloth seller.\\\"",
+  "es": "Preguntados en el mercado de Hue si debe haber elecciones.\\n\\nUna vendedora de telas: «Mi hermana está al otro lado. Si voto, ¿la dejarán visitarme?».\\n\\nUna católica de Tonkín, que vino al sur con su parroquia: «Yo ya he votado, con los pies».\\n\\nUn estudiante: «Claro que debe haberlas. Me gustaría saber quién va a guardar la urna».\\n\\nUn policía: «Aquí a nadie le interesan las elecciones».\\n\\nEl estudiante, cuando el policía ha pasado: «Apúnteme como vendedor de telas»."
+ },
+ "te_vietnam.19.t": {
+  "en": "The Elections of Two Vietnams",
+  "es": "Las elecciones de dos Vietnams"
+ },
+ "te_vietnam.2.a": {
+  "en": "Sign. They can land, and they will leave.",
+  "es": "Firmen. Pueden desembarcar, y se irán."
+ },
+ "te_vietnam.2.b": {
+  "en": "We will sign when it says independence.",
+  "es": "Firmaremos cuando diga independencia."
+ },
+ "te_vietnam.2.c": {
+  "en": "No French soldier lands in Tonkin.",
+  "es": "Ningún soldado francés desembarca en Tonkín."
+ },
+ "te_vietnam.2.d": {
+  "en": "France will recognize Vietnam as a free state with its own government, army and finances, inside a French Union. It will let the south vote on joining us. In return its troops land in the north without a fight and stay for five years. The word independence isn't in the text. Our soldiers have few rifles, and Tonkin has barely come through a famine.",
+  "es": "Francia reconocerá a Vietnam como Estado libre, con su propio gobierno, ejército y hacienda, dentro de una Unión Francesa. Permitirá que el sur vote si quiere unirse a nosotros. A cambio, sus tropas desembarcan en el norte sin combatir y se quedan cinco años. La palabra independencia no aparece en el texto. Nuestros soldados tienen pocos fusiles, y Tonkín apenas ha salido de una hambruna."
+ },
+ "te_vietnam.2.f": {
+  "en": "Little sister, I went to the theater square with the whole school to hear the government explain itself. It said we would have the French for five years, and that the Chinese had once stayed for a thousand. People were quiet for a while after that. Then somebody near the steps asked who would count the five years, and nobody on the platform answered him. My headmaster thinks it is a clever paper. My eldest pupils have stopped coming to class and are drilling with bamboo poles by the lake. Send thread if you can find any.",
+  "es": "Hermanita: fui con toda la escuela a la plaza del teatro a oír las explicaciones del gobierno. Dijo que tendríamos a los franceses cinco años, y que los chinos se quedaron una vez mil. La gente guardó silencio un rato. Luego alguien cerca de la escalinata preguntó quién iba a contar los cinco años, y nadie de la tribuna le contestó. Mi director cree que es un papel muy hábil. Mis alumnos mayores han dejado de venir a clase y hacen instrucción con pértigas de bambú junto al lago. Mándame hilo si encuentras."
+ },
+ "te_vietnam.2.t": {
+  "en": "The Fifteen Thousand",
+  "es": "Los quince mil"
+ },
+ "te_vietnam.3.a": {
+  "en": "Proclaim it. Saigon has always been ours.",
+  "es": "Proclámenla. Saigón siempre ha sido nuestra."
+ },
+ "te_vietnam.3.b": {
+  "en": "Forbid it. The south is for the talks to settle.",
+  "es": "Prohíbanlo. El sur lo han de decidir las conversaciones."
+ },
+ "te_vietnam.3.c": {
+  "en": "Hold a vote in the south now, and keep to the result.",
+  "es": "Celebren ya una votación en el sur, y aténganse al resultado."
+ },
+ "te_vietnam.3.d": {
+  "en": "Our high commission in Saigon hasn't waited for the vote on the south. It has found a doctor to be president and a council of planters and notables to elect them, and wants to proclaim a Republic of Cochinchina while Hanoi's delegation is on its way to Paris. The settlers and the rubber companies support the idea. Hanoi will say that we have broken our word.",
+  "es": "Nuestro alto comisionado en Saigón no ha esperado a la votación sobre el sur. Ha encontrado a un médico para presidente y un consejo de plantadores y notables que lo elija, y quiere proclamar una República de Cochinchina mientras la delegación de Hanói va camino de París. Los colonos y las compañías del caucho apoyan la idea. Hanói dirá que hemos faltado a nuestra palabra."
+ },
+ "te_vietnam.3.d_unsigned": {
+  "en": "Our high commission in Saigon has a plan for the south. It has found a doctor to be president and a council of planters and notables to elect them, and wants to proclaim a Republic of Cochinchina before Hanoi's delegation reaches Paris. The settlers and the rubber companies support the idea. We have signed nothing with Hanoi, but it counts the south as part of Vietnam.",
+  "es": "Nuestro alto comisionado en Saigón tiene un plan para el sur. Ha encontrado a un médico para presidente y un consejo de plantadores y notables que lo elija, y quiere proclamar una República de Cochinchina antes de que la delegación de Hanói llegue a París. Los colonos y las compañías del caucho apoyan la idea. No hemos firmado nada con Hanói, pero para Hanói el sur es parte de Vietnam."
+ },
+ "te_vietnam.3.f": {
+  "en": "Wanted for the ceremony, by the end of the week:\\n\\nA flag, since the one proposed on Monday turned out to belong to a shipping line.\\nForty chairs for the council, which has no hall yet and will meet in the opera.\\nA national anthem, to be short, because the band has three days to learn it.\\nTwo translators, as the president's speech was written in French.\\nA decree saying what the new republic may do without asking the high commissioner. The legal office reports that it has nothing to put in it so far.",
+  "es": "Se necesita para la ceremonia, antes de que acabe la semana:\\n\\nUna bandera, pues la que se propuso el lunes resultó ser de una naviera.\\nCuarenta sillas para el consejo, que aún no tiene sede y se reunirá en la ópera.\\nUn himno nacional, que ha de ser corto, porque la banda tiene tres días para aprenderlo.\\nDos traductores, pues el discurso del presidente está escrito en francés.\\nUn decreto que diga qué puede hacer la nueva república sin preguntar al alto comisionado. La asesoría jurídica informa de que por ahora no tiene nada que poner en él."
+ },
+ "te_vietnam.3.t": {
+  "en": "A Republic in Saigon",
+  "es": "Una república en Saigón"
+ },
+ "te_vietnam.4.a": {
+  "en": "Sign what we have agreed. The rest can wait.",
+  "es": "Firmen lo acordado. Lo demás puede esperar."
+ },
+ "te_vietnam.4.b": {
+  "en": "Offer a real treaty, for the whole country.",
+  "es": "Ofrezcan un verdadero tratado, para todo el país."
+ },
+ "te_vietnam.4.c": {
+  "en": "Send them home. This is going nowhere.",
+  "es": "Mándenlos a casa. Esto no lleva a ninguna parte."
+ },
+ "te_vietnam.4.d": {
+  "en": "The Vietnamese delegation has been in the palace at Fontainebleau all summer, and the conference has settled the schools, the customs and the currency, and nothing else. The delegates won't sign without the south, and won't give up a foreign ministry of their own. They are packing. Their president has stayed behind in Paris and will still put a signature to something.",
+  "es": "La delegación vietnamita ha pasado todo el verano en el palacio de Fontainebleau, y la conferencia ha resuelto las escuelas, las aduanas y la moneda, y nada más. Los delegados no quieren firmar sin el sur, ni renunciar a un ministerio de Asuntos Exteriores propio. Están haciendo las maletas. Su presidente se ha quedado en París y todavía está dispuesto a firmar algo."
+ },
+ "te_vietnam.4.d_voted": {
+  "en": "The Vietnamese delegation has been in the palace at Fontainebleau all summer, and the conference has settled the schools, the customs and the currency, and nothing else. The south has already voted to join Vietnam, so nobody argues about that anymore. The delegates won't give up a foreign ministry of their own. They are packing. Their president has stayed behind in Paris and will still put a signature to something.",
+  "es": "La delegación vietnamita ha pasado todo el verano en el palacio de Fontainebleau, y la conferencia ha resuelto las escuelas, las aduanas y la moneda, y nada más. El sur ya ha votado unirse a Vietnam, así que nadie discute ya sobre eso. Los delegados no quieren renunciar a un ministerio de Asuntos Exteriores propio. Están haciendo las maletas. Su presidente se ha quedado en París y todavía está dispuesto a firmar algo."
+ },
+ "te_vietnam.4.f": {
+  "en": "\\\"Then we agree on customs.\\\"\\n\\n\\\"We agree on a customs union. You have written customs regime.\\\"\\n\\n\\\"It's the same thing.\\\"\\n\\n\\\"If it's the same thing, you can take ours.\\\"\\n\\n\\\"I would have to telephone.\\\"\\n\\n\\\"You telephoned about 'free' in July.\\\"\\n\\n\\\"And I was told that free was acceptable, provided it wasn't explained.\\\"\\n\\n\\\"We would like it explained.\\\"\\n\\n\\\"So would I. Shall we say customs arrangements, and leave the other matter to the ministers?\\\"",
+  "es": "«Entonces estamos de acuerdo en las aduanas».\\n\\n«Estamos de acuerdo en una unión aduanera. Ustedes han escrito régimen aduanero».\\n\\n«Es lo mismo».\\n\\n«Si es lo mismo, pueden aceptar el nuestro».\\n\\n«Tendría que telefonear».\\n\\n«Ya telefoneó por lo de “libre” en julio».\\n\\n«Y me dijeron que “libre” era aceptable, siempre que no se explicara».\\n\\n«Nos gustaría que se explicara».\\n\\n«A mí también. ¿Ponemos disposiciones aduaneras y dejamos lo demás a los ministros?»."
+ },
+ "te_vietnam.4.t": {
+  "en": "The Conference at Fontainebleau",
+  "es": "La conferencia de Fontainebleau"
+ },
+ "te_vietnam.5.a": {
+  "en": "Sign it. We have one country, and time.",
+  "es": "Firmen. Tenemos un solo país, y tiempo."
+ },
+ "te_vietnam.5.b": {
+  "en": "One word is missing. Put independence in.",
+  "es": "Falta una palabra. Pongan independencia."
+ },
+ "te_vietnam.5.c": {
+  "en": "We didn't leave one empire to join a union.",
+  "es": "No salimos de un imperio para entrar en una unión."
+ },
+ "te_vietnam.5.d": {
+  "en": "France has put a treaty on the table. Vietnam would be one country from the Chinese border to the Mekong, with its own government, army and courts. It would also be a member of the French Union, with its currency and foreign policy decided together with Paris, and France would keep its bases. Our southern committees say that they haven't fought for a year to become a member of something.",
+  "es": "Francia ha puesto un tratado sobre la mesa. Vietnam sería un solo país desde la frontera china hasta el Mekong, con su propio gobierno, ejército y tribunales. También sería miembro de la Unión Francesa, con la moneda y la política exterior decididas de común acuerdo con París, y Francia conservaría sus bases. Nuestros comités del sur dicen que no han luchado un año para hacerse miembros de algo."
+ },
+ "te_vietnam.5.f": {
+  "en": "Notes on the draft, for the cabinet.\\n\\nArticle 1 gives us the south. Read it to the southern delegates first, and slowly, because they won't be listening by Article 4.\\n\\nArticle 4 lets us send envoys abroad \\\"in agreement with the Union\\\". We asked who speaks for the Union. We were told the President of the French Republic.\\n\\nArticle 9 is the bases. There are four, and the leases have no end date. The French side says that this is an oversight, and has said so in three drafts.\\n\\nArticle 12 is about archaeology and is excellent.",
+  "es": "Notas sobre el borrador, para el gabinete.\\n\\nEl artículo 1 nos da el sur. Léanselo primero a los delegados sureños, y despacio, porque al llegar al artículo 4 ya no estarán escuchando.\\n\\nEl artículo 4 nos permite enviar embajadores al extranjero «de acuerdo con la Unión». Preguntamos quién habla por la Unión. Nos dijeron que el presidente de la República francesa.\\n\\nEl artículo 9 trata de las bases. Son cuatro, y los arriendos no tienen fecha de vencimiento. La parte francesa dice que es un descuido, y lo ha dicho en tres borradores.\\n\\nEl artículo 12 trata de arqueología y es excelente."
+ },
+ "te_vietnam.5.t": {
+  "en": "The French Treaty",
+  "es": "El tratado francés"
+ },
+ "te_vietnam.6.a": {
+  "en": "The union has no independent members.",
+  "es": "La unión no tiene miembros independientes."
+ },
+ "te_vietnam.6.b": {
+  "en": "Write the word, and sign.",
+  "es": "Escriban la palabra y firmen."
+ },
+ "te_vietnam.6.c": {
+  "en": "Offer them a vote on it in five years.",
+  "es": "Ofrézcanles votarlo dentro de cinco años."
+ },
+ "te_vietnam.6.d": {
+  "en": "Hanoi accepts nearly everything in our treaty and won't sign it. It wants the text to call Vietnam independent. The colonial ministry says that a union of independent countries isn't a union, and that Algiers, Tunis and Rabat will be reading the same text. The delegation offers us bases, trade and French schools if we can bring ourselves to write the word.",
+  "es": "Hanói acepta casi todo nuestro tratado y no quiere firmarlo. Quiere que el texto llame independiente a Vietnam. El Ministerio de las Colonias dice que una unión de países independientes no es una unión, y que Argel, Túnez y Rabat leerán el mismo texto. La delegación nos ofrece bases, comercio y escuelas francesas si somos capaces de escribir esa palabra."
+ },
+ "te_vietnam.6.f": {
+  "en": "The secretary had typed the page four times, and each time it came back with one line struck out. One copy made Vietnam a free state. The next made it a state that would freely determine itself. Monday's called it a sovereign member, and somebody had put a question mark beside \\\"sovereign\\\" in green ink, which was the minister's color. The last left a blank and a note asking whether there was a word in Vietnamese that would do. She telephoned the School of Oriental Languages, where they told her that there was one, and spelled it.",
+  "es": "La secretaria había mecanografiado la página cuatro veces, y todas volvía con una línea tachada. Una copia hacía de Vietnam un Estado libre. La siguiente, un Estado que se determinaría libremente. La del lunes lo llamaba miembro soberano, y alguien había puesto un signo de interrogación junto a «soberano» en tinta verde, que era el color del ministro. La última dejaba un hueco y una nota que preguntaba si no habría en vietnamita alguna palabra que sirviera. Telefoneó a la Escuela de Lenguas Orientales, donde le dijeron que había una, y se la deletrearon."
+ },
+ "te_vietnam.6.t": {
+  "en": "The Missing Word",
+  "es": "La palabra que falta"
+ },
+ "te_vietnam.7.a": {
+  "en": "Give them two hours to clear the city.",
+  "es": "Denles dos horas para desalojar la ciudad."
+ },
+ "te_vietnam.7.b": {
+  "en": "Share the customs house. It's motor oil.",
+  "es": "Compartan la aduana. Es aceite de motor."
+ },
+ "te_vietnam.7.c": {
+  "en": "Recall the admiral, and keep the troops in barracks.",
+  "es": "Releven al almirante y acuartelen las tropas."
+ },
+ "te_vietnam.7.d": {
+  "en": "Our patrol at Haiphong has seized a junk carrying contraband, and Vietnamese militia have seized the patrol. Both sides claim the harbor's customs, and there is now shooting in the streets around the station. The high commissioner's office wants to use this to teach Hanoi a lesson. The colonel on the spot has a cruiser in the river and asks what terms to give.",
+  "es": "Nuestra patrulla en Haiphong ha apresado un junco con contrabando, y las milicias vietnamitas han apresado a la patrulla. Ambas partes reclaman las aduanas del puerto, y ahora hay tiroteos en las calles que rodean la estación. La oficina del alto comisionado quiere aprovecharlo para dar una lección a Hanói. El coronel que está sobre el terreno tiene un crucero en el río y pregunta qué condiciones debe imponer."
+ },
+ "te_vietnam.7.d_again": {
+  "en": "There is shooting at Haiphong again, on the road between the harbor and the airfield. One of our trucks was stopped at a barricade there, a sergeant and three men were killed, and our tanks then cleared the road through a village. Hanoi says that the truck fired first. The high commissioner's office says that this will go on until Hanoi is given terms with an hour written on them. The colonel on the spot would settle for posts along the road that both sides man together.",
+  "es": "Vuelve a haber tiroteos en Haiphong, en la carretera entre el puerto y el aeródromo. Uno de nuestros camiones fue detenido allí en una barricada, un sargento y tres hombres murieron, y nuestros tanques despejaron luego la carretera a través de una aldea. Hanói dice que el camión disparó primero. La oficina del alto comisionado dice que esto seguirá hasta que se impongan a Hanói unas condiciones con una hora escrita. El coronel que está sobre el terreno se conformaría con puestos a lo largo de la carretera guarnecidos conjuntamente por ambas partes."
+ },
+ "te_vietnam.7.e": {
+  "en": "Man the posts together, and exchange the prisoners.",
+  "es": "Guarnezcan juntos los puestos y canjeen a los prisioneros."
+ },
+ "te_vietnam.7.f": {
+  "en": "Harbor office, Haiphong. Entries for the day.\\n\\n7:10. Junk stopped at the bar, cargo declared as rice, found to be motor oil. Duty claimed by us.\\n\\n8:00. Second boat alongside. Duty claimed by them.\\n\\n8:25. Receipt books compared. Both are numbered from 1.\\n\\n9:30. Our launch towed to the other bank with its crew.\\n\\n10:45. Firing near the market. Pilot refuses to go out.\\n\\nNoon. The junk's master asks which office he should pay, as he would like to leave before dark. Told to wait. Oil still aboard.",
+  "es": "Capitanía del puerto, Haiphong. Anotaciones del día.\\n\\n7:10. Junco detenido en la barra, cargamento declarado como arroz, resulta ser aceite de motor. Derechos reclamados por nosotros.\\n\\n8:00. Segunda embarcación abarloada. Derechos reclamados por ellos.\\n\\n8:25. Cotejados los talonarios. Ambos empiezan en el número 1.\\n\\n9:30. Nuestra lancha, remolcada a la otra orilla con su tripulación.\\n\\n10:45. Disparos cerca del mercado. El práctico se niega a salir.\\n\\nMediodía. El patrón del junco pregunta en qué oficina debe pagar, pues querría marcharse antes de que anochezca. Se le dice que espere. El aceite sigue a bordo."
+ },
+ "te_vietnam.7.f_again": {
+  "en": "Report of a surveyor sent to look at the road from the harbor to the airfield.\\n\\nKilometer 1. French post. Papers asked for.\\n\\nKilometer 2. Vietnamese post. The same papers asked for, and a stamp added.\\n\\nKilometer 3. A barricade of two carts and a wardrobe. The owner of the wardrobe sits beside it and would like it back.\\n\\nKilometer 4. The truck, in the ditch. The tires are gone.\\n\\nKilometer 5. Eleven houses without roofs. A woman is cooking in the third.\\n\\nKilometer 6. Airfield. French post. Asked why the papers have a Vietnamese stamp.",
+  "es": "Informe de un perito enviado a examinar la carretera del puerto al aeródromo.\\n\\nKilómetro 1. Puesto francés. Piden los papeles.\\n\\nKilómetro 2. Puesto vietnamita. Piden los mismos papeles y añaden un sello.\\n\\nKilómetro 3. Una barricada de dos carros y un ropero. El dueño del ropero está sentado al lado y querría recuperarlo.\\n\\nKilómetro 4. El camión, en la cuneta. Faltan los neumáticos.\\n\\nKilómetro 5. Once casas sin tejado. Una mujer cocina en la tercera.\\n\\nKilómetro 6. Aeródromo. Puesto francés. Preguntan por qué los papeles llevan un sello vietnamita."
+ },
+ "te_vietnam.7.t": {
+  "en": "The Customs Boat",
+  "es": "La lancha de aduanas"
+ },
+ "te_vietnam.7.t_again": {
+  "en": "The Airfield Road",
+  "es": "La carretera del aeródromo"
+ },
+ "te_vietnam.8.a": {
+  "en": "Put out the lights. We fight.",
+  "es": "Apaguen las luces. Luchamos."
+ },
+ "te_vietnam.8.b": {
+  "en": "We can't win this. Accept their terms.",
+  "es": "No podemos ganar. Acepten sus condiciones."
+ },
+ "te_vietnam.8.c": {
+  "en": "Write to Washington first.",
+  "es": "Escriban antes a Washington."
+ },
+ "te_vietnam.8.d": {
+  "en": "The French have given us terms: disarm the militia, hand over the police in the cities, and clear the roads they name. Their guns have already hit the port, and thousands of people are walking out of the city with what they can carry. The army's commanders say that Hanoi can be held for some weeks, and that the hills behind it can be held for years.",
+  "es": "Los franceses nos han impuesto condiciones: desarmar a las milicias, entregar la policía de las ciudades y despejar las carreteras que ellos señalen. Sus cañones ya han alcanzado el puerto, y miles de personas salen a pie de la ciudad con lo que pueden cargar. Los jefes del ejército dicen que Hanói puede defenderse unas semanas, y las colinas de detrás, durante años."
+ },
+ "te_vietnam.8.f": {
+  "en": "The operator at the power station had been given a sheet of paper with one sentence on it and told to learn it and then burn it. He learned it easily. For three days he went on reading the dials and writing the figures in the book, and ate his rice beside the switchboard because he didn't like to be away from it. His relief came at six each evening, a cousin of his wife's, and they talked about her mother's leg. On the third evening he said that he would stay on for the night shift as well, and that the cousin ought to go to the country and take the women with him.",
+  "es": "Al operario de la central eléctrica le habían dado una hoja con una sola frase y le habían dicho que la aprendiera y después la quemara. La aprendió sin esfuerzo. Durante tres días siguió leyendo los cuadrantes y anotando las cifras en el libro, y comió su arroz junto al cuadro de mandos porque no quería alejarse de él. Su relevo llegaba cada tarde a las seis, un primo de su mujer, y hablaban de la pierna de la madre de ella. La tercera tarde dijo que se quedaría también en el turno de noche, y que el primo haría bien en irse al campo y llevarse a las mujeres."
+ },
+ "te_vietnam.8.t": {
+  "en": "The Ultimatum",
+  "es": "El ultimátum"
+ },
+ "te_vietnam.9.a": {
+  "en": "Offer it to Hanoi.",
+  "es": "Ofrézcanselo a Hanói."
+ },
+ "te_vietnam.9.b": {
+  "en": "Go further, and recognize their independence.",
+  "es": "Vayan más lejos y reconozcan su independencia."
+ },
+ "te_vietnam.9.c": {
+  "en": "Not yet. The terms can still improve.",
+  "es": "Todavía no. Las condiciones aún pueden mejorar."
+ },
+ "te_vietnam.9.d": {
+  "en": "The talks with Vietnam have gone better than anyone in the colonial ministry expected. The experts of both sides have a draft: Vietnam becomes one state inside the French Union, the south included, and we keep our bases, our schools and first call on its trade. The army thinks the price is too high. The finance ministry has worked out what the garrison costs and thinks it is cheap.",
+  "es": "Las conversaciones con Vietnam han ido mejor de lo que nadie esperaba en el Ministerio de las Colonias. Los expertos de ambas partes tienen un borrador: Vietnam pasa a ser un solo Estado dentro de la Unión Francesa, sur incluido, y nosotros conservamos nuestras bases, nuestras escuelas y la preferencia en su comercio. El ejército cree que el precio es demasiado alto. El Ministerio de Hacienda ha calculado lo que cuesta la guarnición y cree que es barato."
+ },
+ "te_vietnam.9.f": {
+  "en": "Overheard in the corridor outside the committee room.\\n\\nA deputy for Cochinchina: \\\"Ask them what happens to the rubber. Go on, ask them.\\\"\\n\\nA woman from the finance ministry: \\\"I have asked. They will sell it to us.\\\"\\n\\nA general, retired: \\\"In my day it was finished in an afternoon, and there were no experts.\\\"\\n\\nAn interpreter: \\\"They're both saying the same thing about the schools. I've started translating it only once.\\\"\\n\\nThe usher: \\\"Gentlemen, the room is booked for fisheries at four.\\\"",
+  "es": "Oído en el pasillo de la sala de la comisión.\\n\\nUn diputado por Cochinchina: «Pregúnteles qué pasa con el caucho. Vamos, pregúnteles».\\n\\nUna mujer del Ministerio de Hacienda: «Ya se lo he preguntado. Nos lo venderán».\\n\\nUn general retirado: «En mis tiempos se terminaba en una tarde, y no había expertos».\\n\\nUn intérprete: «En lo de las escuelas están diciendo lo mismo los dos. He empezado a traducirlo una sola vez».\\n\\nEl ujier: «Señores, la sala está reservada a las cuatro para pesquerías»."
+ },
+ "te_vietnam.9.t": {
+  "en": "The Treaty Is Ready",
+  "es": "El tratado está listo"
+ },
+ "te_vietnam_american_arms": {
+  "en": "American Arms",
+  "es": "Armas estadounidenses"
+ },
+ "te_vietnam_american_arms_desc": {
+  "en": "The United States equips our army in Indochina.",
+  "es": "Estados Unidos equipa a nuestro ejército en Indochina."
+ },
+ "te_vietnam_bao_dai_first": {
+  "en": "Bao Dai",
+  "es": "Bao Dai"
+ },
+ "te_vietnam_bao_dai_last": {
+  "en": "Nguyen",
+  "es": "Nguyen"
+ },
+ "te_vietnam_bollaert": {
+  "en": "Bollaert",
+  "es": "Bollaert"
+ },
+ "te_vietnam_city_war": {
+  "en": "The Battle for the Cities",
+  "es": "La batalla por las ciudades"
+ },
+ "te_vietnam_city_war_desc": {
+  "en": "The army holds the cities, street by street.",
+  "es": "El ejército defiende las ciudades calle por calle."
+ },
+ "te_vietnam_conference_button": {
+  "en": "Propose a Conference",
+  "es": "Proponer una conferencia"
+ },
+ "te_vietnam_conference_button_desc": {
+  "en": "We can ask the other side to talk while the war goes on.",
+  "es": "Podemos pedir al otro bando que negocie mientras sigue la guerra."
+ },
+ "te_vietnam_emile": {
+  "en": "Émile",
+  "es": "Émile"
+ },
+ "te_vietnam_envoy_button": {
+  "en": "Go to Paris in Person",
+  "es": "Ir a París en persona"
+ },
+ "te_vietnam_envoy_button_desc": {
+  "en": "Our president can visit Paris and speak to ministers and newspapers there.",
+  "es": "Nuestro presidente puede visitar París y hablar allí con los ministros y los periódicos."
+ },
+ "te_vietnam_foreign_arms": {
+  "en": "Arms From Communist Countries",
+  "es": "Armas de países comunistas"
+ },
+ "te_vietnam_foreign_arms_desc": {
+  "en": "Mortars, shells and trucks come over the border.",
+  "es": "Morteros, proyectiles y camiones cruzan la frontera."
+ },
+ "te_vietnam_last_plan": {
+  "en": "One More Plan",
+  "es": "Un plan más"
+ },
+ "te_vietnam_last_plan_desc": {
+  "en": "A new general has promised the government that this plan will end the war.",
+  "es": "Un nuevo general ha prometido al gobierno que este plan acabará con la guerra."
+ },
+ "te_vietnam_name_cambodia": {
+  "en": "French Cambodia",
+  "es": "Camboya francesa"
+ },
+ "te_vietnam_name_cambodia_adj": {
+  "en": "Cambodian",
+  "es": "camboyano"
+ },
+ "te_vietnam_name_north": {
+  "en": "North Vietnam",
+  "es": "Vietnam del Norte"
+ },
+ "te_vietnam_name_north_adj": {
+  "en": "North Vietnamese",
+  "es": "norvietnamita"
+ },
+ "te_vietnam_name_south": {
+  "en": "South Vietnam",
+  "es": "Vietnam del Sur"
+ },
+ "te_vietnam_name_south_adj": {
+  "en": "South Vietnamese",
+  "es": "survietnamita"
+ },
+ "te_vietnam_name_state": {
+  "en": "State of Vietnam",
+  "es": "Estado de Vietnam"
+ },
+ "te_vietnam_name_state_adj": {
+  "en": "Vietnamese",
+  "es": "vietnamita"
+ },
+ "te_vietnam_national_army": {
+  "en": "A Vietnamese National Army",
+  "es": "Un Ejército Nacional Vietnamita"
+ },
+ "te_vietnam_national_army_desc": {
+  "en": "The State of Vietnam drafts its own soldiers, so that French ones can go home.",
+  "es": "El Estado de Vietnam recluta a sus propios soldados para que los franceses puedan volver a casa."
+ },
+ "te_vietnam_peoples_war": {
+  "en": "War From the Hills",
+  "es": "Guerra desde las montañas"
+ },
+ "te_vietnam_peoples_war_desc": {
+  "en": "The army left the cities and fights where it knows every path.",
+  "es": "El ejército ha dejado las ciudades y combate donde conoce cada sendero."
+ },
+ "te_vietnam_recall_button": {
+  "en": "Recall the High Commissioner",
+  "es": "Relevar al alto comisionado"
+ },
+ "te_vietnam_recall_button_desc": {
+  "en": "The admiral in Saigon makes policy without asking Paris. We can send a civilian instead.",
+  "es": "El almirante de Saigón hace política sin consultar a París. Podemos enviar en su lugar a un civil."
+ },
+ "te_vietnam_restrain_button": {
+  "en": "Restrain the Militias",
+  "es": "Contener a las milicias"
+ },
+ "te_vietnam_restrain_button_desc": {
+  "en": "The village militias shoot at French patrols on their own account. We can take their rifles in, which the army will dislike.",
+  "es": "Las milicias de las aldeas disparan contra las patrullas francesas por su cuenta. Podemos recogerles los fusiles, cosa que disgustará al ejército."
+ },
+ "te_vietnam_rice_button": {
+  "en": "Send Rice to Tonkin",
+  "es": "Enviar arroz a Tonkín"
+ },
+ "te_vietnam_rice_button_desc": {
+  "en": "Tonkin went through a famine last year. Rice from the Mekong would reach it on our ships.",
+  "es": "Tonkín sufrió una hambruna el año pasado. El arroz del Mekong llegaría allí en nuestros barcos."
+ },
+ "te_vietnam_tt_accept_line": {
+  "en": "We agree to an armistice. When the fighting stops, we keep the land north of the 17th parallel, and an independent state takes the land south of it. Elections to join the two are due in two years.",
+  "es": "Aceptamos un armisticio. Cuando cesen los combates, conservamos las tierras al norte del paralelo 17, y un Estado independiente se queda con las del sur. Las elecciones para unir ambos están previstas dentro de dos años."
+ },
+ "te_vietnam_tt_accept_treaty": {
+  "en": "We become a [concept_protectorate] of France and take everything that French Indochina holds in the Mekong. The question is settled.",
+  "es": "Nos convertimos en un [concept_protectorate|l] de Francia y obtenemos todo lo que la Indochina francesa posee en el Mekong. La cuestión queda zanjada."
+ },
+ "te_vietnam_tt_admiral_gone": {
+  "en": "A civilian takes over from the high commissioner in Saigon. The talks stop losing #N 2#! points a month to a free hand there.",
+  "es": "Un civil sustituye al alto comisionado en Saigón. Las conversaciones dejan de perder #N 2#! puntos al mes porque allí se actúe sin control."
+ },
+ "te_vietnam_tt_admiral_there": {
+  "en": "The high commissioner still has a free hand in Saigon",
+  "es": "El alto comisionado sigue teniendo las manos libres en Saigón"
+ },
+ "te_vietnam_tt_appeal": {
+  "en": "The United States can press France to talk. If it stays silent, we have the same terms to answer again.",
+  "es": "Estados Unidos puede presionar a Francia para que negocie. Si guarda silencio, tendremos que responder de nuevo a las mismas condiciones."
+ },
+ "te_vietnam_tt_break_off": {
+  "en": "The conference ends without a paper.",
+  "es": "La conferencia termina sin ningún documento."
+ },
+ "te_vietnam_tt_come": {
+  "en": "The conference opens in a month, and France makes the first offer.",
+  "es": "La conferencia se abre dentro de un mes, y Francia hace la primera oferta."
+ },
+ "te_vietnam_tt_conference_rested": {
+  "en": "No conference is under way, and none was proposed in the last year",
+  "es": "No hay ninguna conferencia en curso ni se ha propuesto ninguna en el último año"
+ },
+ "te_vietnam_tt_down_10": {
+  "en": "The talks lose #N 10#! points.",
+  "es": "Las conversaciones pierden #N 10#! puntos."
+ },
+ "te_vietnam_tt_down_15": {
+  "en": "The talks lose #N 15#! points.",
+  "es": "Las conversaciones pierden #N 15#! puntos."
+ },
+ "te_vietnam_tt_down_20": {
+  "en": "The talks lose #N 20#! points.",
+  "es": "Las conversaciones pierden #N 20#! puntos."
+ },
+ "te_vietnam_tt_down_25": {
+  "en": "The talks lose #N 25#! points.",
+  "es": "Las conversaciones pierden #N 25#! puntos."
+ },
+ "te_vietnam_tt_down_30": {
+  "en": "The talks lose #N 30#! points.",
+  "es": "Las conversaciones pierden #N 30#! puntos."
+ },
+ "te_vietnam_tt_down_5": {
+  "en": "The talks lose #N 5#! points.",
+  "es": "Las conversaciones pierden #N 5#! puntos."
+ },
+ "te_vietnam_tt_elections": {
+  "en": "North and south vote, and Hanoi wins. North Vietnam annexes us.",
+  "es": "El norte y el sur votan, y gana Hanói. Vietnam del Norte nos anexiona."
+ },
+ "te_vietnam_tt_emperor": {
+  "en": "French Indochina becomes the State of Vietnam, our [concept_protectorate], under the former emperor. It stays in the war on our side. Cambodia becomes a separate [concept_protectorate].",
+  "es": "La Indochina francesa se convierte en el Estado de Vietnam, nuestro [concept_protectorate|l], bajo el antiguo emperador. Sigue en la guerra de nuestro lado. Camboya pasa a ser un [concept_protectorate|l] aparte."
+ },
+ "te_vietnam_tt_envoy": {
+  "en": "Our president goes to Paris. Some people at home think that they are being sold.",
+  "es": "Nuestro presidente va a París. En casa, algunos creen que los están vendiendo."
+ },
+ "te_vietnam_tt_envoy_rested": {
+  "en": "At least a year has passed since the last journey",
+  "es": "Ha pasado al menos un año desde el último viaje"
+ },
+ "te_vietnam_tt_fight": {
+  "en": "We open a [concept_diplomatic_play] against France that nobody else can add demands to. War breaks out the next day. We fight for the south. France fights to make us its [concept_protectorate].",
+  "es": "Abrimos una [concept_diplomatic_play|l] contra Francia a la que nadie más puede añadir exigencias. La guerra estalla al día siguiente. Nosotros luchamos por el sur. Francia lucha para hacernos su [concept_protectorate|l]."
+ },
+ "te_vietnam_tt_fleet_sails": {
+  "en": "Our troops land in the north without an agreement. The talks go on from a worse start.",
+  "es": "Nuestras tropas desembarcan en el norte sin acuerdo. Las conversaciones continúan desde un peor punto de partida."
+ },
+ "te_vietnam_tt_hold_out": {
+  "en": "France decides whether to recognize our independence instead.",
+  "es": "Francia decide si reconoce en su lugar nuestra independencia."
+ },
+ "te_vietnam_tt_independence": {
+  "en": "We recognize Vietnam as independent and give it everything that French Indochina holds in the Mekong. We sign a five-year truce. The Armed Forces resent it for five years, and our colonial empire loses stability for a year.",
+  "es": "Reconocemos a Vietnam como país independiente y le damos todo lo que la Indochina francesa posee en el Mekong. Firmamos una tregua de cinco años. Las fuerzas armadas nos lo reprochan durante cinco años, y nuestro imperio colonial pierde estabilidad durante un año."
+ },
+ "te_vietnam_tt_insist": {
+  "en": "Nothing is signed. The French land under a local cease-fire.",
+  "es": "No se firma nada. Los franceses desembarcan al amparo de un alto el fuego local."
+ },
+ "te_vietnam_tt_leave_vietnam": {
+  "en": "We agree to an armistice. When the fighting stops, Vietnam takes the south and we sign a five-year truce. The Armed Forces resent it for five years, and our colonial empire loses stability for a year.",
+  "es": "Aceptamos un armisticio. Cuando cesen los combates, Vietnam se queda con el sur y firmamos una tregua de cinco años. Las fuerzas armadas nos lo reprochan durante cinco años, y nuestro imperio colonial pierde estabilidad durante un año."
+ },
+ "te_vietnam_tt_militias_restrained": {
+  "en": "The militias hand in their rifles. The talks stop losing #N 1#! point a month to them.",
+  "es": "Las milicias entregan sus fusiles. Las conversaciones dejan de perder #N 1#! punto al mes por su culpa."
+ },
+ "te_vietnam_tt_militias_there": {
+  "en": "The militias are still armed",
+  "es": "Las milicias siguen armadas"
+ },
+ "te_vietnam_tt_no_elections": {
+  "en": "The two Vietnams stay apart. The truce between them has run out.",
+  "es": "Los dos Vietnams siguen separados. La tregua entre ellos ha expirado."
+ },
+ "te_vietnam_tt_no_state": {
+  "en": "The south stays French Indochina.",
+  "es": "El sur sigue siendo la Indochina francesa."
+ },
+ "te_vietnam_tt_no_treaty": {
+  "en": "The treaty is dead, and the talks go on without it.",
+  "es": "El tratado queda descartado, y las conversaciones continúan sin él."
+ },
+ "te_vietnam_tt_not_yet": {
+  "en": "There is no conference. Neither side can propose another for a year.",
+  "es": "No hay conferencia. Ninguna de las partes puede proponer otra durante un año."
+ },
+ "te_vietnam_tt_offer": {
+  "en": "Vietnam is asked to become a free state in the French Union and to let our troops land in the north. If it signs, a truce follows and the talks go on.",
+  "es": "Se pide a Vietnam que se convierta en un Estado libre de la Unión Francesa y que permita a nuestras tropas desembarcar en el norte. Si firma, sigue una tregua y las conversaciones continúan."
+ },
+ "te_vietnam_tt_offer_line": {
+  "en": "Vietnam is offered everything north of the 17th parallel. The south becomes an independent State of Vietnam, and French troops go home.",
+  "es": "Se ofrece a Vietnam todo lo que queda al norte del paralelo 17. El sur se convierte en un Estado de Vietnam independiente, y las tropas francesas vuelven a casa."
+ },
+ "te_vietnam_tt_offer_treaty": {
+  "en": "Vietnam is offered a treaty: it becomes our [concept_protectorate], with the south as part of it. If Hanoi signs, the question is settled.",
+  "es": "Se ofrece a Vietnam un tratado: pasa a ser nuestro [concept_protectorate|l], con el sur como parte de él. Si Hanói firma, la cuestión queda zanjada."
+ },
+ "te_vietnam_tt_pay": {
+  "en": "We pay for two years of the war. France gets the money and our arms.",
+  "es": "Pagamos dos años de guerra. Francia recibe el dinero y nuestras armas."
+ },
+ "te_vietnam_tt_propose": {
+  "en": "The other side is asked to a conference. If it comes, France makes the first offer.",
+  "es": "Se invita a la otra parte a una conferencia. Si acude, Francia hace la primera oferta."
+ },
+ "te_vietnam_tt_put_off": {
+  "en": "The question comes back in two years, and the truce goes on until then.",
+  "es": "La cuestión vuelve a plantearse dentro de dos años, y la tregua dura hasta entonces."
+ },
+ "te_vietnam_tt_recognize": {
+  "en": "We recognize the government of Vietnam.",
+  "es": "Reconocemos al gobierno de Vietnam."
+ },
+ "te_vietnam_tt_referendum": {
+  "en": "The treaty isn't signed, but both sides have something to talk about.",
+  "es": "El tratado no se firma, pero ambas partes tienen algo de qué hablar."
+ },
+ "te_vietnam_tt_refuse_independence": {
+  "en": "The treaty isn't signed, and the talks go on.",
+  "es": "El tratado no se firma, y las conversaciones continúan."
+ },
+ "te_vietnam_tt_refuse_line": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "es": "La conferencia termina y la guerra continúa. Ninguna de las partes puede proponer otra durante un año."
+ },
+ "te_vietnam_tt_refuse_ships": {
+  "en": "The French land against our wishes, and there is no truce.",
+  "es": "Los franceses desembarcan contra nuestra voluntad, y no hay tregua."
+ },
+ "te_vietnam_tt_rice": {
+  "en": "Rice from Saigon goes to Tonkin, where the people think better of the talks.",
+  "es": "Se envía arroz de Saigón a Tonkín, donde la gente mira con mejores ojos las conversaciones."
+ },
+ "te_vietnam_tt_rice_rested": {
+  "en": "At least six months have passed since the last shipment",
+  "es": "Han pasado al menos seis meses desde el último envío"
+ },
+ "te_vietnam_tt_saigon_forbidden": {
+  "en": "The south stays as it is until the talks decide.",
+  "es": "El sur sigue como está hasta que lo decidan las conversaciones."
+ },
+ "te_vietnam_tt_saigon_republic": {
+  "en": "French Indochina's council becomes the Republic of Cochinchina, under the same high commissioner. No territory changes hands.",
+  "es": "El consejo de la Indochina francesa se convierte en la República de Cochinchina, bajo el mismo alto comisionado. Ningún territorio cambia de manos."
+ },
+ "te_vietnam_tt_send_arms": {
+  "en": "We recognize the government of Vietnam and pay for two years of arms.",
+  "es": "Reconocemos al gobierno de Vietnam y costeamos dos años de armamento."
+ },
+ "te_vietnam_tt_share_customs": {
+  "en": "Both sides collect the duty, and the prisoners are exchanged.",
+  "es": "Ambas partes cobran los derechos, y se canjean los prisioneros."
+ },
+ "te_vietnam_tt_share_road": {
+  "en": "Both sides man the posts on the airfield road, and the prisoners are exchanged.",
+  "es": "Ambas partes guarnecen los puestos de la carretera del aeródromo, y se canjean los prisioneros."
+ },
+ "te_vietnam_tt_sign_march": {
+  "en": "French troops land in the north without a fight.",
+  "es": "Las tropas francesas desembarcan en el norte sin combatir."
+ },
+ "te_vietnam_tt_stay_out": {
+  "en": "We take no side.",
+  "es": "No tomamos partido."
+ },
+ "te_vietnam_tt_stopgap": {
+  "en": "The talks go on after the conference.",
+  "es": "Las conversaciones continúan después de la conferencia."
+ },
+ "te_vietnam_tt_talk_to_hanoi": {
+  "en": "Vietnam is asked to a conference. The war goes on until something is agreed.",
+  "es": "Se invita a Vietnam a una conferencia. La guerra continúa hasta que se acuerde algo."
+ },
+ "te_vietnam_tt_their_war": {
+  "en": "The State of Vietnam raises an army of its own.",
+  "es": "El Estado de Vietnam recluta su propio ejército."
+ },
+ "te_vietnam_tt_ultimatum": {
+  "en": "Our ships shell the port and Vietnam is given terms: it submits, it fights or it looks for help.",
+  "es": "Nuestros barcos bombardean el puerto y se imponen condiciones a Vietnam: se somete, lucha o busca ayuda."
+ },
+ "te_vietnam_tt_up_10": {
+  "en": "The talks gain #P 10#! points.",
+  "es": "Las conversaciones ganan #P 10#! puntos."
+ },
+ "te_vietnam_tt_up_15": {
+  "en": "The talks gain #P 15#! points.",
+  "es": "Las conversaciones ganan #P 15#! puntos."
+ },
+ "te_vietnam_tt_up_20": {
+  "en": "The talks gain #P 20#! points.",
+  "es": "Las conversaciones ganan #P 20#! puntos."
+ },
+ "te_vietnam_tt_up_25": {
+  "en": "The talks gain #P 25#! points.",
+  "es": "Las conversaciones ganan #P 25#! puntos."
+ },
+ "te_vietnam_tt_up_40": {
+  "en": "The talks gain #P 40#! points.",
+  "es": "Las conversaciones ganan #P 40#! puntos."
+ },
+ "te_vietnam_tt_up_5": {
+  "en": "The talks gain #P 5#! points.",
+  "es": "Las conversaciones ganan #P 5#! puntos."
+ },
+ "te_vietnam_tt_usa_conference": {
+  "en": "We refuse the money and press France to open a conference.",
+  "es": "Negamos el dinero y presionamos a Francia para que abra una conferencia."
+ },
+ "te_vietnam_tt_usa_conference_on": {
+  "en": "We refuse the money. A conference was proposed less than a year ago, so we ask France for nothing more.",
+  "es": "Negamos el dinero. Se propuso una conferencia hace menos de un año, así que no pedimos nada más a Francia."
+ },
+ "te_vietnam_tt_usa_press": {
+  "en": "France withdraws its terms and signs a one-year truce.",
+  "es": "Francia retira sus condiciones y firma una tregua de un año."
+ },
+ "te_vietnam_tt_usa_silent": {
+  "en": "Hanoi hears nothing from us and has to answer France alone.",
+  "es": "Hanói no recibe respuesta nuestra y tiene que contestar sola a Francia."
+ },
+ "te_vietnam_tt_vote": {
+  "en": "The south votes on joining Vietnam. If it joins, French Indochina keeps only Cambodia.",
+  "es": "El sur vota si se une a Vietnam. Si se une, la Indochina francesa solo conserva Camboya."
+ },
+ "te_vietnam_tt_vote_joins": {
+  "en": "Vietnam takes everything that French Indochina holds in the Mekong.",
+  "es": "Vietnam obtiene todo lo que la Indochina francesa posee en el Mekong."
+ },
+ "te_vietnam_tt_vote_stays": {
+  "en": "The south votes to stay out of Vietnam.",
+  "es": "El sur vota quedarse fuera de Vietnam."
+ },
+ "te_vietnam_tt_wait": {
+  "en": "The draft goes back to the experts for at least six months.",
+  "es": "El borrador vuelve a los expertos durante al menos seis meses."
+ },
+ "te_vietnam_tt_walk_out": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "es": "La conferencia termina y la guerra continúa. Ninguna de las partes puede proponer otra durante un año."
+ },
+ "te_vietnam_tt_year_of_war": {
+  "en": "The war has lasted at least a year",
+  "es": "La guerra ha durado al menos un año"
+ },
+ "te_vietnam_tt_yield": {
+  "en": "We become a [concept_protectorate] of France, and the south stays with French Indochina.",
+  "es": "Nos convertimos en un [concept_protectorate|l] de Francia, y el sur se queda en la Indochina francesa."
+ },
+ "te_vietnam_war_name": {
+  "en": "Indochina War",
+  "es": "Guerra de Indochina"
+ },
+ "war_goal_te_vietnam_expel_france": {
+  "en": "Expel [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "es": "Expulsar a [WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_vietnam_expel_france_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] takes the south of Vietnam from [WAR_GOAL_DRAFT.GetTarget.GetName] and is recognized as independent.",
+  "es": "[WAR_GOAL_DRAFT.GetHolder.GetName] arrebata el sur de Vietnam a [WAR_GOAL_DRAFT.GetTarget.GetName] y obtiene el reconocimiento de su independencia."
+ },
+ "war_goal_te_vietnam_expel_france_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them drive [WAR_GOAL_DRAFT.GetTarget.GetName] out of Vietnam.",
+  "es": "Intentar convencer a [WAR_GOAL_DRAFT.GetHolder.GetName] de que se una a nuestro bando ayudándole a expulsar a [WAR_GOAL_DRAFT.GetTarget.GetName] de Vietnam."
+ },
+ "war_goal_te_vietnam_expel_france_type_desc": {
+  "en": "Drive France out of Vietnam and take the south. Holding land does not enforce it: only a capitulation or a peace ends the war.",
+  "es": "Expulsar a Francia de Vietnam y tomar el sur. Ocupar territorio no lo hace cumplir: solo una capitulación o una paz ponen fin a la guerra."
+ },
+ "war_goal_te_vietnam_expel_france_type_name": {
+  "en": "Expel France",
+  "es": "Expulsar a Francia"
+ },
+ "war_goal_te_vietnam_restore_france": {
+  "en": "Bring [WAR_GOAL_DRAFT.GetTarget.GetName] Into the French Union",
+  "es": "Incorporar a [WAR_GOAL_DRAFT.GetTarget.GetName] a la Unión Francesa"
+ },
+ "war_goal_te_vietnam_restore_france_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetTarget.GetName] becomes a [concept_protectorate] of [WAR_GOAL_DRAFT.GetHolder.GetName].",
+  "es": "[WAR_GOAL_DRAFT.GetTarget.GetName] se convierte en un [concept_protectorate|l] de [WAR_GOAL_DRAFT.GetHolder.GetName]."
+ },
+ "war_goal_te_vietnam_restore_france_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them bring [WAR_GOAL_DRAFT.GetTarget.GetName] back into the French Union.",
+  "es": "Intentar convencer a [WAR_GOAL_DRAFT.GetHolder.GetName] de que se una a nuestro bando ayudándole a devolver a [WAR_GOAL_DRAFT.GetTarget.GetName] a la Unión Francesa."
+ },
+ "war_goal_te_vietnam_restore_france_type_desc": {
+  "en": "Make Vietnam a protectorate of France. Holding land does not enforce it: only a capitulation or a peace ends the war.",
+  "es": "Convertir Vietnam en un protectorado de Francia. Ocupar territorio no lo hace cumplir: solo una capitulación o una paz ponen fin a la guerra."
+ },
+ "war_goal_te_vietnam_restore_france_type_name": {
+  "en": "Restore French Rule",
+  "es": "Restaurar el dominio francés"
+ }
+}

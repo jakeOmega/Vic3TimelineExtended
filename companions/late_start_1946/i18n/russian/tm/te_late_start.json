@@ -1,0 +1,1170 @@
+{
+ "ig_approval_very_positive_modifier": {
+  "en": "Strongly Approves of Policy",
+  "ru": "Решительно одобряет политику"
+ },
+ "ig_approval_very_positive_modifier_desc": {
+  "en": "This [concept_interest_group] is delighted with the government's recent policy decision.",
+  "ru": "Эта [concept_interest_group|l] в восторге от недавнего политического решения правительства."
+ },
+ "te_late_start.1.a": {
+  "en": "We signed the treaty, and the troops will come home.",
+  "ru": "Мы подписали договор, и войска вернутся домой."
+ },
+ "te_late_start.1.b": {
+  "en": "The north needs our protection. Both governments stay.",
+  "ru": "Северу нужна наша защита. Оба правительства остаются."
+ },
+ "te_late_start.1.c": {
+  "en": "The troops stay until there is an oil agreement.",
+  "ru": "Войска останутся, пока не будет нефтяного соглашения."
+ },
+ "te_late_start.1.d": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
+  "ru": "По договору, подписанному нами с Ираном и Британией в 1942 году, наши войска должны покинуть страну в течение шести месяцев после окончания войны. Британские войска уходят. Наши всё ещё занимают север, и за их спиной стоят правительства в Тебризе и Мехабаде, которые Тегеран называет мятежными. Если мы уйдём, эти два правительства останутся один на один с иранской армией. Если останемся, Тегеран вынесет дело в Организацию Объединённых Наций."
+ },
+ "te_late_start.1.d_alone": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
+  "ru": "По договору, подписанному нами с Ираном и Британией в 1942 году, наши войска должны покинуть страну в течение шести месяцев после окончания войны. Британские войска уходят. Наши всё ещё занимают север, хотя правительства в Тебризе, за которым они стояли, больше нет. Тегеран требует назвать дату и вынесет дело в Организацию Объединённых Наций, если мы останемся. Министерство нефтяной промышленности хотело бы, чтобы армия стояла там, пока Иран не подпишет соглашение о месторождениях вдоль Каспия."
+ },
+ "te_late_start.1.f": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "ru": "Командир гарнизона в Тебризе — Генеральному штабу. Подвижного состава у нас достаточно, чтобы вывести северные дивизии за пять недель. Провинциальное правительство каждый день спрашивает, достанутся ли ему наши винтовки после нашего ухода, и указаний на этот счёт у меня нет. Нефтеразведочные партии у Каспия просят охрану или приказ сворачиваться. Прошу сообщить, какие дороги держать открытыми."
+ },
+ "te_late_start.1.f_alone": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The mayor's office asks each day who will run the telephone exchange when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "ru": "Командир гарнизона в Тебризе — Генеральному штабу. Подвижного состава у нас достаточно, чтобы вывести северные дивизии за пять недель. Из городской управы каждый день спрашивают, кто будет обслуживать телефонную станцию после нашего ухода, и указаний на этот счёт у меня нет. Нефтеразведочные партии у Каспия просят охрану или приказ сворачиваться. Прошу сообщить, какие дороги держать открытыми."
+ },
+ "te_late_start.1.t": {
+  "en": "The Date in the Iran Treaty",
+  "ru": "Срок по иранскому договору"
+ },
+ "te_late_start.10.a": {
+  "en": "Found the alliance. We will lead it.",
+  "ru": "Основать союз. Мы его возглавим."
+ },
+ "te_late_start.10.b": {
+  "en": "Pacts with Britain and France, and no more than that.",
+  "ru": "Пакты с Британией и Францией, и не более того."
+ },
+ "te_late_start.10.c": {
+  "en": "Europe must see to its own defense.",
+  "ru": "Пусть Европа сама заботится о своей обороне."
+ },
+ "te_late_start.10.d": {
+  "en": "The Soviet Union leads a bloc of its own, and the governments of western Europe want to know what we would do if it attacked one of them. Our diplomats have drafted a treaty that gives the answer in advance. Every member would treat an attack on another as an attack on itself, and we would lead the alliance. A narrower course is to promise our help to Britain and France alone.",
+  "ru": "Советский Союз возглавляет собственный блок, и правительства Западной Европы хотят знать, что мы сделаем, если он нападёт на одно из них. Наши дипломаты подготовили проект договора, который даёт ответ заранее. Каждый участник будет считать нападение на другого нападением на себя, а возглавим союз мы. Более узкий путь — обещать помощь только Британии и Франции."
+ },
+ "te_late_start.10.f": {
+  "en": "\\\"The Parties agree that an armed attack against one or more of them in Europe or North America shall be considered an attack against them all and consequently they agree that, if such an armed attack occurs, each of them, in exercise of the right of individual or collective self-defence recognised by Article 51 of the Charter of the United Nations, will assist the Party or Parties so attacked by taking forthwith, individually and in concert with the other Parties, such action as it deems necessary, including the use of armed force, to restore and maintain the security of the North Atlantic area.\\\"\\n\\n— The North Atlantic Treaty, Article 5",
+  "ru": "«Договаривающиеся стороны соглашаются с тем, что вооружённое нападение на одну или нескольких из них в Европе или Северной Америке будет рассматриваться как нападение на них в целом, и, следовательно, соглашаются с тем, что в случае, если подобное вооружённое нападение будет иметь место, каждая из них, в порядке осуществления права на индивидуальную или коллективную самооборону, признаваемого статьёй 51 Устава Организации Объединённых Наций, окажет помощь Стороне или Сторонам, подвергшимся нападению, путём немедленного осуществления такого индивидуального или совместного действия, какое сочтёт необходимым, включая применение вооружённой силы, с целью восстановления и последующего сохранения безопасности Североатлантического региона».\\n\\n— Североатлантический договор, статья 5"
+ },
+ "te_late_start.10.t": {
+  "en": "An Attack on One",
+  "ru": "Нападение на одного"
+ },
+ "te_late_start.11.a": {
+  "en": "Accept. We are safer with the others than alone.",
+  "ru": "Принять. С остальными нам безопаснее, чем в одиночку."
+ },
+ "te_late_start.11.b": {
+  "en": "Decline. We will not be drawn into other people's wars.",
+  "ru": "Отклонить. Мы не дадим втянуть себя в чужие войны."
+ },
+ "te_late_start.11.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others, so we could ask for their help and they could ask for ours. The Soviet Union will take the alliance as aimed at it. If we stay out, we keep our hands free and have no such promise from anyone in it.",
+  "ru": "Соединённые Штаты основали союз под названием НАТО и приглашают нас вступить. Участник, подвергшийся нападению, может призвать всех остальных, так что мы могли бы просить их о помощи, а они — нас. Советский Союз сочтёт, что союз направлен против него. Если мы останемся в стороне, руки у нас будут свободны, но и такого обещания ни от кого из участников у нас не будет."
+ },
+ "te_late_start.11.f": {
+  "en": "Two clerks in the treaty office set the drafts side by side, the English text and the French, with a ruler across each page to keep the place. One followed the lines with a finger while the other turned the leaves. At the fifth article they stopped, went back to its first word and compared it again. One of them put a small mark in pencil beside a comma. Then they moved both rulers down and went on to the sixth.",
+  "ru": "Два клерка договорного отдела положили проекты рядом, английский текст и французский, и на каждую страницу легла линейка, чтобы не потерять место. Один водил по строкам пальцем, другой переворачивал листы. На пятой статье они остановились, вернулись к первому слову и сверили её ещё раз. Один поставил карандашом маленькую пометку возле запятой. Потом они передвинули обе линейки вниз и перешли к шестой."
+ },
+ "te_late_start.11.t": {
+  "en": "An Invitation to Washington",
+  "ru": "Приглашение в Вашингтон"
+ },
+ "te_late_start.12.a": {
+  "en": "Join, and wind up our own bloc.",
+  "ru": "Вступить и распустить свой блок."
+ },
+ "te_late_start.12.b": {
+  "en": "We keep our bloc. Sign a pact with Washington.",
+  "ru": "Сохраняем свой блок. Подписать пакт с Вашингтоном."
+ },
+ "te_late_start.12.c": {
+  "en": "Decline both. Our own bloc is enough to look after.",
+  "ru": "Отклонить оба. Нам хватает забот о своём блоке."
+ },
+ "te_late_start.12.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others. We already lead a bloc of our own, and a country can belong to only one. If we accept, ours is wound up, and whatever dominions and colonies we have come into the alliance with us. Washington would settle for a defensive pact between the two of us.",
+  "ru": "Соединённые Штаты основали союз под названием НАТО и приглашают нас вступить. Участник, подвергшийся нападению, может призвать всех остальных. Мы уже возглавляем собственный блок, а страна может состоять лишь в одном. Если мы согласимся, наш будет распущен, а все наши доминионы и колонии войдут в союз вместе с нами. Вашингтон удовлетворился бы и оборонительным пактом между нами двумя."
+ },
+ "te_late_start.12.f": {
+  "en": "\\\"You are writing the paper on this, so I will tell you what the cable room knows. We have lines to every government that belongs with us, and they are open day and night. When one of them wants something, it asks for our duty officer by name. I have not been told whether those lines stay ours or go through the new headquarters. Two of my clerks know the old codes and I should like to keep them. If the Americans are sending their own machines, we will need a larger room and a man to look after them.\\\"",
+  "ru": "«Записку об этом пишете вы, так что я расскажу, что известно в шифровальной. У нас есть линии связи со всеми правительствами, чьё место рядом с нами, и они открыты днём и ночью. Когда кому-то из них что-то нужно, они просят нашего дежурного офицера по имени. Мне не сказали, останутся ли эти линии нашими или пойдут через новый штаб. Двое моих клерков знают старые коды, и я хотел бы их сохранить. Если американцы присылают свои машины, нам понадобятся комната побольше и человек, который будет за ними присматривать»."
+ },
+ "te_late_start.12.t": {
+  "en": "Our Own Bloc or Theirs",
+  "ru": "Свой блок или чужой"
+ },
+ "te_late_start.16.a": {
+  "en": "Sign it.",
+  "ru": "Подписать."
+ },
+ "te_late_start.16.b": {
+  "en": "Thank them, and decline.",
+  "ru": "Поблагодарить и отказаться."
+ },
+ "te_late_start.16.d": {
+  "en": "The United States will not found an alliance in Europe, but it offers us a defensive pact. If either of us is attacked, the other can be called to its side. The pact would bind the two of us for ten years and nobody else, and keeping it up would cost us some of our influence abroad.",
+  "ru": "Соединённые Штаты не станут создавать союз в Европе, но предлагают нам оборонительный пакт. Если на одну из сторон нападут, другую можно будет призвать на помощь. Пакт свяжет на десять лет только нас двоих и никого больше, а его поддержание будет стоить нам части влияния за рубежом."
+ },
+ "te_late_start.16.f": {
+  "en": "Heard outside the American embassy on the day of the offer.\\n\\n\\\"They came late to both wars. This time it will be in writing.\\\"\\n\\n\\\"My sister married one of their sergeants. She says the whole street over there asks her what we want from them now.\\\"\\n\\n\\\"Two countries sign a pact. What are the small ones between here and the Elbe supposed to do?\\\"\\n\\n\\\"What this town needs from them is coal.\\\"",
+  "ru": "Услышано у американского посольства в день предложения.\\n\\n«На обе войны они опоздали. На этот раз всё будет на бумаге».\\n\\n«Моя сестра вышла за их сержанта. Говорит, теперь там вся улица спрашивает у неё, чего нам от них надо».\\n\\n«Две страны подписывают пакт. А что прикажете делать тем малым, что лежат отсюда до Эльбы?»\\n\\n«Что этому городу от них нужно, так это уголь»."
+ },
+ "te_late_start.16.t": {
+  "en": "A Promise From Washington",
+  "ru": "Обещание из Вашингтона"
+ },
+ "te_late_start.18.a": {
+  "en": "Join Canada, if Canada will have us.",
+  "ru": "Присоединиться к Канаде, если Канада нас примет."
+ },
+ "te_late_start.18.b": {
+  "en": "Govern ourselves again.",
+  "ru": "Снова управлять собой самим."
+ },
+ "te_late_start.18.c": {
+  "en": "It is too close. We stay as we are.",
+  "ru": "Перевес слишком мал. Оставим всё как есть."
+ },
+ "te_late_start.18.d": {
+  "en": "We gave up self-government in 1934, when we could not pay our debts, and London promised in 1945 that we would choose what comes next. In June the voters were offered three answers, and none had a majority. Self-government came first and union with Canada second. Staying as we are was a distant third and is off the paper. The two that are left go to a second ballot this month.",
+  "ru": "Мы отказались от самоуправления в 1934 году, когда не смогли платить по долгам, и в 1945 году Лондон пообещал, что дальнейшее мы выберем сами. В июне избирателям предложили три ответа, и ни один не набрал большинства. Первым стало самоуправление, вторым — союз с Канадой. Сохранение нынешнего порядка оказалось далеко на третьем месте и из бюллетеня исключено. Два оставшихся варианта в этом месяце выносятся на второй тур."
+ },
+ "te_late_start.18.f": {
+  "en": "The ballot box came out to the island in the mail boat, lashed to a seat under a piece of sailcloth. The returning officer carried it up from the landing to the schoolroom, set it on the teacher's desk and tipped it over to show that it was empty. Men who had come in from the nets stood along the wall in their oilskins. The children read the two choices aloud from the poster by the door. He sat down, sharpened a pencil and called the first name. By noon there was a mark against most of the list, and he sent a boy down to ask when the boat had to leave.",
+  "ru": "Урну доставили на остров почтовым катером, привязав к скамье под куском парусины. Уполномоченный по выборам поднялся с ней от причала в школьный класс, поставил её на учительский стол и перевернул, показывая, что она пуста. Мужчины, пришедшие прямо с лова, стояли вдоль стены в своих непромоканцах. Дети вслух читали два варианта с плаката у двери. Он сел, очинил карандаш и выкликнул первое имя. К полудню напротив большей части списка стояли отметки, и он послал мальчишку вниз узнать, когда катеру пора отходить."
+ },
+ "te_late_start.18.t": {
+  "en": "The Second Ballot",
+  "ru": "Второй тур голосования"
+ },
+ "te_late_start.19.a": {
+  "en": "Sign the terms.",
+  "ru": "Подписать условия."
+ },
+ "te_late_start.19.b": {
+  "en": "The terms cost too much. Turn them down.",
+  "ru": "Условия обходятся слишком дорого. Отвергнуть."
+ },
+ "te_late_start.19.d": {
+  "en": "Newfoundland has voted by a narrow margin to join us, and its delegation has agreed terms with ours. We would take over most of its debt, run its railway and its ferry to the mainland, and pay its government a grant for the first years. St. John's voted heavily against, and its merchants are asking London to stop the union. If we refuse the terms, Newfoundland will govern itself as a dominion.",
+  "ru": "Ньюфаундленд с небольшим перевесом проголосовал за присоединение к нам, и его делегация согласовала условия с нашей. Мы возьмём на себя большую часть его долга, будем содержать его железную дорогу и паром на материк, а в первые годы выплачивать его правительству субсидию. Сент-Джонс решительно голосовал против, и его купцы просят Лондон остановить объединение. Если мы отвергнем условия, Ньюфаундленд станет управлять собой сам как доминион."
+ },
+ "te_late_start.19.f": {
+  "en": "Points the Newfoundland delegation wants in writing, from the secretary's list:\\n\\nThe schools belong to the churches, and each church asks for a promise that its schools keep their public money.\\nMargarine is made and eaten all over the island. Canada forbids it, so the delegation asks for an exception.\\nThe railway loses money every winter, but the towns inland have no other way in, so it must not be closed to save the loss.\\nSalt fish is sold abroad through a single board, and the fishermen need five years' notice of any change.\\nVeterans have been promised the same pensions as Canada's, and they want to see the rates.",
+  "ru": "Пункты, которые делегация Ньюфаундленда хочет получить письменно, по списку секретаря:\\n\\nШколы принадлежат церквям, и каждая церковь просит обещания, что за её школами сохранятся казённые деньги.\\nМаргарин делают и едят по всему острову. Канада его запрещает, поэтому делегация просит об исключении.\\nЖелезная дорога каждую зиму приносит убытки, но другого пути к городкам в глубине острова нет, так что закрывать её ради экономии нельзя.\\nСолёную рыбу продают за границу через единое управление, и рыбакам нужно предупреждение о любых переменах за пять лет.\\nВетеранам обещаны такие же пенсии, как в Канаде, и они хотят видеть ставки."
+ },
+ "te_late_start.19.t": {
+  "en": "A Tenth Province",
+  "ru": "Десятая провинция"
+ },
+ "te_late_start.2.a": {
+  "en": "Send the army north. There is one government in Iran.",
+  "ru": "Двинуть армию на север. В Иране одно правительство."
+ },
+ "te_late_start.2.b": {
+  "en": "Let them govern themselves, inside Iran.",
+  "ru": "Пусть правят собой сами, в составе Ирана."
+ },
+ "te_late_start.2.d": {
+  "en": "The Soviet army has gone from the north, and nothing now stands between our troops and the governments in Tabriz and Mahabad. Both came to power behind foreign soldiers. The Azerbaijan government has given land to tenants and schools to its own language, and the Kurds have a republic of their own around Mahabad. The army says it can be in both cities within days.",
+  "ru": "Советская армия ушла с севера, и теперь между нашими войсками и правительствами в Тебризе и Мехабаде ничего не стоит. Оба пришли к власти за спиной иностранных солдат. Азербайджанское правительство раздало землю арендаторам и открыло школы на родном языке, а у курдов вокруг Мехабада своя республика. Армия говорит, что может быть в обоих городах через несколько дней."
+ },
+ "te_late_start.2.f": {
+  "en": "\\\"I drive the mail to Tabriz, so I see both posts. The boys on this side have new boots and the boys on that side have none. They ask me for cigarettes and what the other ones are saying. My sister's husband got four hectares from the Tabriz people last spring. He has barley in it. He wants to know whether he should put up a fence, and I told him to ask the government.\\\"",
+  "ru": "«Я вожу почту в Тебриз, поэтому вижу оба поста. У ребят по эту сторону новые сапоги, а у ребят по ту — никаких. Они просят у меня папиросы и спрашивают, что говорят те, другие. Муж моей сестры прошлой весной получил от тебризских четыре гектара. У него там ячмень. Он хочет знать, ставить ли забор, а я велел ему спросить у правительства»."
+ },
+ "te_late_start.2.t": {
+  "en": "The Road to Tabriz",
+  "ru": "Дорога на Тебриз"
+ },
+ "te_late_start.21.a": {
+  "en": "Send them all, in the numbers the Allies agreed.",
+  "ru": "Отправить всех, в оговорённом союзниками количестве."
+ },
+ "te_late_start.21.b": {
+  "en": "Keep the miners and glassworkers, with their families.",
+  "ru": "Оставить шахтёров и стеклодувов с семьями."
+ },
+ "te_late_start.21.c": {
+  "en": "Stop the trains. Those who are left may stay.",
+  "ru": "Остановить поезда. Кто остался, может жить здесь."
+ },
+ "te_late_start.21.d": {
+  "en": "More than two million Germans still live in Bohemia and Moravia. Hundreds of thousands were driven over the border last summer, many of them on foot, and some were killed on the way. At Potsdam the Allies agreed that the rest may be moved to Germany in an orderly and humane way, and the Americans and the Soviets have said how many they will take. Every party in the government wants it finished this year. The mines and glassworks near the border have few other workers.",
+  "ru": "В Богемии и Моравии всё ещё живёт более двух миллионов немцев. Сотни тысяч прошлым летом выгнали за границу, многих пешком, и часть из них погибла в пути. В Потсдаме союзники договорились, что остальных можно переселить в Германию организованно и гуманно, а американцы и Советы назвали, сколько человек они примут. Все партии в правительстве хотят закончить дело в этом году. На шахтах и стекольных заводах у границы других работников почти нет."
+ },
+ "te_late_start.21.f": {
+  "en": "From the transport office, to the district commissions. Every train needs a list of names in three copies, a doctor's signature for each person on it, and food for the journey and two days beyond. The Americans will send back a train that arrives without heating. They will also send back a man who comes without his wife and children, so families are to be kept together from the assembly camp on. Two commissions asked whether to collect the house keys. Collect them, and tie on a label with the address.",
+  "ru": "Из управления перевозок — районным комиссиям. Каждому поезду нужны список фамилий в трёх экземплярах, подпись врача на каждого человека в нём и продовольствие на дорогу и ещё на двое суток. Поезд, прибывший без отопления, американцы отправят назад. Назад отправят и мужчину, приехавшего без жены и детей, так что начиная со сборного лагеря семьи не разлучать. Две комиссии спрашивали, забирать ли ключи от домов. Забирать и привязывать бирку с адресом."
+ },
+ "te_late_start.21.t": {
+  "en": "Trains to Bavaria",
+  "ru": "Поезда в Баварию"
+ },
+ "te_late_start.22.a": {
+  "en": "Fill the trains until all of them have gone.",
+  "ru": "Отправлять поезда, пока не уедут все."
+ },
+ "te_late_start.22.b": {
+  "en": "Move those who want to go, and keep the workers we need.",
+  "ru": "Отправить желающих и оставить нужных нам работников."
+ },
+ "te_late_start.22.c": {
+  "en": "They may stay and become citizens, like anybody else.",
+  "ru": "Пусть остаются и становятся гражданами, как все."
+ },
+ "te_late_start.22.d": {
+  "en": "The Allies gave us the land up to the Oder and the Neisse to govern, and some two million Germans still live in the country, most of them there. They share it with Poles who have come from the center and from the provinces we lost to the Soviet Union. The British have agreed to take one and a half million people into their zone, and the Soviets the rest. The first trains and ships are ready at Szczecin. Settlers can have the farms once the Germans are gone, but the harvest has to be brought in by whoever is there.",
+  "ru": "Союзники передали нам в управление земли до Одера и Нейсе, и в стране всё ещё живёт около двух миллионов немцев, по большей части именно там. Они делят эти земли с поляками, прибывшими из центра и из провинций, отошедших от нас к Советскому Союзу. Британцы согласились принять в свою зону полтора миллиона человек, Советы — остальных. Первые поезда и пароходы готовы в Щецине. Поселенцы могут получить хозяйства, когда немцы уедут, но убирать урожай придётся тем, кто окажется на месте."
+ },
+ "te_late_start.22.f": {
+  "en": "The house had been given to them on a stamped form, with the number painted on the gatepost to match. The mother set down the crate with the hens and knocked. An old woman in an apron opened the door, read the form without her glasses, held it farther off, read it again and stood aside. There was soup on the stove. The two of them moved a cot up to the attic, one at each end. The children found a sled in the barn and pulled it round the yard, where the snow had melted down to the cobbles.",
+  "ru": "Дом им выдали по бланку с печатью, и номер, выведенный на столбе калитки, совпадал. Мать поставила на землю клетку с курами и постучала. Открыла старуха в фартуке, прочла бланк без очков, отставила подальше, прочла ещё раз и посторонилась. На плите стоял суп. Вдвоём они перенесли раскладную кровать на чердак, взявшись с двух концов. Дети нашли в амбаре санки и таскали их по двору, где снег стаял до самой брусчатки."
+ },
+ "te_late_start.22.t": {
+  "en": "The Germans East of the Oder",
+  "ru": "Немцы к востоку от Одера"
+ },
+ "te_late_start.23.a": {
+  "en": "Everyone on the census list goes.",
+  "ru": "Уезжают все, кто значится в списке переписи."
+ },
+ "te_late_start.23.b": {
+  "en": "Only those who joined the Volksbund.",
+  "ru": "Только те, кто вступил в Фольксбунд."
+ },
+ "te_late_start.23.c": {
+  "en": "Nobody goes for the language they speak.",
+  "ru": "Никого не высылать за язык, на котором он говорит."
+ },
+ "te_late_start.23.d": {
+  "en": "At Potsdam the Allies named Hungary among the countries whose Germans may be moved to Germany, and the Control Commission wants to know how many to expect. The government's order of December takes in everyone who gave German as their language or nationality in the census of 1941. That is nearly half a million people. Many of their villages were settled in the 18th century. The first train left Budaörs in January. Several ministers would rather send only those who joined the Volksbund during the war.",
+  "ru": "В Потсдаме союзники назвали Венгрию среди стран, немцев из которых можно переселить в Германию, и Контрольная комиссия хочет знать, скольких ожидать. Декабрьский указ правительства распространяется на всех, кто в переписи 1941 года назвал немецкий своим языком или национальностью. Это почти полмиллиона человек. Многие их деревни основаны ещё в XVIII веке. Первый поезд ушёл из Будаёрша в январе. Некоторые министры предпочли бы отправить только тех, кто во время войны вступил в Фольксбунд."
+ },
+ "te_late_start.23.f": {
+  "en": "\\\"The man from the census asked what we speak at home, and my father said Swabian, because we do. He asked what we are, and my father said Hungarian, and that went in the other column. That was five years ago. Now the list is on the wall of the village hall, and it was made from the first column. My brother was in the Hungarian army on the Don. I took his papers to the committee. They were polite about it, and they wrote down the number of the regiment.\\\"",
+  "ru": "«Переписчик спросил, на чём мы говорим дома, и отец ответил: по-швабски, потому что так и есть. Тот спросил, кто мы, и отец ответил: венгры, и это пошло в другую графу. Это было пять лет назад. Теперь на стене сельской управы висит список, и составили его по первой графе. Мой брат служил в венгерской армии на Дону. Я отнёс его бумаги в комитет. Там были вежливы и записали номер полка»."
+ },
+ "te_late_start.23.t": {
+  "en": "Who Counts as German?",
+  "ru": "Кто считается немцем?"
+ },
+ "te_late_start.24.a": {
+  "en": "No more trains until further notice.",
+  "ru": "Никаких поездов до особого распоряжения."
+ },
+ "te_late_start.24.b": {
+  "en": "We agreed on a number. We will take it.",
+  "ru": "Мы согласились на это число. Мы его примем."
+ },
+ "te_late_start.24.d": {
+  "en": "Trains with Germans from the east are still coming into our zone. Our officers at the border report cars without stoves, and people taken off them ill from the cold. The towns of the zone have no rooms left, and there is too little coal for those who live there already. We agreed last year to take a fixed number, and fewer than that have come. We can close the border to the trains until further notice, or keep our word and take the rest.",
+  "ru": "Поезда с немцами с востока всё ещё прибывают в нашу зону. Наши офицеры на границе сообщают о вагонах без печек и о людях, которых снимают с них больными от холода. В городах зоны не осталось свободного жилья, а угля не хватает и тем, кто уже там живёт. В прошлом году мы согласились принять определённое число людей, и прибыло пока меньше. Мы можем закрыть границу для поездов до особого распоряжения или сдержать слово и принять остальных."
+ },
+ "te_late_start.24.f": {
+  "en": "Report of the medical officer at the reception camp. The night train was eleven hours late, with 1,600 people in it. We carried 43 to the hospital hut, most of them with frostbite of the feet, and there are 30 beds. The cars had straw but no stoves. The escort had asked for coal at two stations and was told that none was allotted to trains. We have blankets for one more train, not two. I ask that the next one be held where it is until there is heating in it.",
+  "ru": "Рапорт врача приёмного лагеря. Ночной поезд опоздал на одиннадцать часов, в нём 1 600 человек. В больничный барак мы перенесли 43, в большинстве с обморожением стоп, а коек там 30. В вагонах была солома, но не было печек. Конвой просил угля на двух станциях и услышал, что поездам его не выделено. Одеял у нас хватит ещё на один поезд, но не на два. Прошу задержать следующий там, где он стоит, пока в нём не появится отопление."
+ },
+ "te_late_start.24.t": {
+  "en": "The Trains in Winter",
+  "ru": "Поезда зимой"
+ },
+ "te_late_start.25.a": {
+  "en": "Put them in every house with a room to spare.",
+  "ru": "Селить в каждый дом, где есть свободная комната."
+ },
+ "te_late_start.25.b": {
+  "en": "Build huts for them, whatever it costs.",
+  "ru": "Построить им бараки, чего бы это ни стоило."
+ },
+ "te_late_start.25.c": {
+  "en": "Each district must find its own way.",
+  "ru": "Пусть каждый район справляется сам."
+ },
+ "te_late_start.25.d": {
+  "en": "The trains bring people who were farmers, weavers and clerks in the east until this year. Most are women, children and the old, since many of the men are dead or prisoners. The cities are in ruins, so the newcomers are sent to the villages, where families bombed out of the cities already have the spare rooms. Farmers complain of strangers in their kitchens. The district offices ask what to do with the next train.",
+  "ru": "Поезда привозят людей, которые до этого года были на востоке крестьянами, ткачами и конторщиками. Большинство — женщины, дети и старики: многие мужчины погибли или в плену. Города лежат в руинах, поэтому приезжих направляют в деревни, где свободные комнаты уже заняты семьями, разбомблёнными в городах. Крестьяне жалуются на чужих людей у себя на кухнях. Районные управления спрашивают, что делать со следующим поездом."
+ },
+ "te_late_start.25.f": {
+  "en": "Heard in the line at a village shop:\\n\\n\\\"There are eleven of us in the house now, and one stove. We cook by the clock.\\\"\\n\\n\\\"She was a teacher in Silesia. She pulls beets for my cousin, and she is quicker at it than he is.\\\"\\n\\n\\\"They tell you what farms they had. If all of it were true, the east would have been bigger than Russia.\\\"\\n\\n\\\"My girl shares a school bench with one of theirs. She has started to talk like them.\\\"",
+  "ru": "Услышано в очереди у деревенской лавки:\\n\\n«Нас в доме теперь одиннадцать, а печь одна. Готовим по часам».\\n\\n«Она была учительницей в Силезии. Дёргает свёклу у моего двоюродного брата, и получается у неё быстрее, чем у него».\\n\\n«Всё рассказывают, какие у них были хозяйства. Будь это всё правдой, восток был бы больше России».\\n\\n«Моя девочка сидит в школе за одной партой с ихней. Уже и говорить стала как они»."
+ },
+ "te_late_start.25.t": {
+  "en": "A Room in Every House",
+  "ru": "Комната в каждом доме"
+ },
+ "te_late_start.26.a": {
+  "en": "Pass it. We need customers who can pay.",
+  "ru": "Принять. Нам нужны платёжеспособные покупатели."
+ },
+ "te_late_start.26.b": {
+  "en": "They have not paid for the last war yet.",
+  "ru": "Они ещё за прошлую войну не расплатились."
+ },
+ "te_late_start.26.d": {
+  "en": "The agreement we signed with the British in December is before Congress. It lends them 3.75 billion dollars at 2%, to be repaid over fifty years from the end of 1951. In return they will let anyone who earns pounds change them for dollars, a year after the loan begins. The Treasury wants it passed, because Britain buys more from us than any other country and cannot pay. Its opponents say the last war's debts were never repaid.",
+  "ru": "Соглашение, которое мы подписали с британцами в декабре, рассматривается в Конгрессе. По нему мы даём им взаймы 3,75 миллиарда долларов под 2% с погашением в течение пятидесяти лет начиная с конца 1951 года. Взамен они позволят любому, кто зарабатывает фунты, менять их на доллары через год после начала займа. Министерство финансов хочет, чтобы соглашение приняли, потому что Британия покупает у нас больше любой другой страны, а платить не может. Противники напоминают, что долги прошлой войны так и не вернули."
+ },
+ "te_late_start.26.f": {
+  "en": "To my representative in Congress. I keep a hardware store and I sold war bonds from the counter for three years, so I believe I may write to you about money. My customers ask why we should lend to a country that owes us from last time. My brother-in-law grows tobacco, and he says the British took a third of his crop before the war and will take none of it without dollars. We have both read the newspaper and we do not agree. I would like you to tell me what the interest comes to, and whether they have to spend the money here. I am not against it. I want to know before you vote, and I will put your answer up by the register.",
+  "ru": "Моему представителю в Конгрессе. Я держу скобяную лавку и три года продавал военные облигации прямо с прилавка, так что, думаю, имею право написать вам о деньгах. Покупатели спрашивают, с какой стати нам давать взаймы стране, которая должна нам с прошлого раза. Мой шурин выращивает табак и говорит, что до войны британцы брали треть его урожая, а без долларов не возьмут ничего. Мы оба читали газету и не согласны друг с другом. Прошу вас сообщить мне, во сколько выходят проценты и обязаны ли они тратить деньги здесь. Я не против. Я хочу знать до того, как вы проголосуете, а ваш ответ повешу у кассы."
+ },
+ "te_late_start.26.t": {
+  "en": "A Loan to Britain",
+  "ru": "Заём для Британии"
+ },
+ "te_late_start.27.a": {
+  "en": "We have no better offer. Take it.",
+  "ru": "Лучшего предложения нет. Берём."
+ },
+ "te_late_start.27.b": {
+  "en": "Not on those terms.",
+  "ru": "Не на таких условиях."
+ },
+ "te_late_start.27.d": {
+  "en": "Congress has passed the loan, and the first dollars can be drawn this month. They will pay for American wheat, cotton, tobacco and machinery until our exports recover. The terms are 2% over fifty years, and the pound must be convertible into dollars a year from now. The Treasury advises us to accept, since the reserves will not last without it. Members on both sides of the House dislike the terms.",
+  "ru": "Конгресс одобрил заём, и первые доллары можно получить уже в этом месяце. Ими мы будем платить за американские пшеницу, хлопок, табак и машины, пока не восстановится наш экспорт. Условия — 2% на пятьдесят лет, а через год фунт должен стать конвертируемым в доллары. Министерство финансов советует согласиться, ведь без займа резервов не хватит. Членам Палаты с обеих сторон условия не по душе."
+ },
+ "te_late_start.27.f": {
+  "en": "The clerk had the ration office to herself until eight. She unlocked the cabinet, took out the new books and counted them into piles of fifty, turning every other pile so that the edges would not slip. Through the window she could see the queue, already past the chemist's. A man at the front was reading the newspaper aloud to the women behind him, and one of them asked him to go back and read the figure again. She put a rubber band round the last pile, wrote the total on a slip and set the date on the stamp. Then she went to open the door.",
+  "ru": "До восьми карточное бюро было в полном распоряжении служащей. Она отперла шкаф, достала новые книжки и разложила их в стопки по пятьдесят, поворачивая каждую вторую стопку, чтобы края не разъезжались. В окно она видела очередь, уже тянувшуюся за аптеку. Мужчина впереди читал газету вслух стоявшим за ним женщинам, и одна из них попросила вернуться и прочесть цифру ещё раз. Служащая стянула последнюю стопку резинкой, записала итог на листке и выставила дату на штемпеле. Потом пошла отпирать дверь."
+ },
+ "te_late_start.27.t": {
+  "en": "The American Loan",
+  "ru": "Американский заём"
+ },
+ "te_late_start.28.a": {
+  "en": "Then we import less and sell more.",
+  "ru": "Тогда будем меньше ввозить и больше продавать."
+ },
+ "te_late_start.28.d": {
+  "en": "Congress has voted down the loan. Our reserves have to pay for American wheat, cotton and machinery until our exports recover, and the Treasury expects to spend them faster than we earn. It has sent the Cabinet a list of imports that could be cut, starting with tobacco, films and gasoline for private cars.",
+  "ru": "Конгресс отклонил заём. Пока не восстановится экспорт, за американские пшеницу, хлопок и машины придётся платить из наших резервов, и министерство финансов ждёт, что тратить мы будем быстрее, чем зарабатывать. Оно направило кабинету список импорта, который можно урезать, начиная с табака, кинофильмов и бензина для частных автомобилей."
+ },
+ "te_late_start.28.f": {
+  "en": "\\\"I am the buyer for this mill, and you are my spinners, so you should hear it from me. I had American cotton ordered through to the spring, and I have been told this morning there are no dollars for the second half of it. I can get Egyptian and I can get Indian. The Egyptian is dearer and the Indian is short, and you know better than I do what short staple does on these frames. We shall mix it. There will be more broken ends and I have asked that nobody's piecework be docked for them until we have the settings right. If you find a mixture that runs, come up and tell me which bale it was.\\\"",
+  "ru": "«Я закупщик этой фабрики, а вы мои прядильщики, так что вам лучше услышать это от меня. Американский хлопок был у меня заказан до самой весны, а сегодня утром мне сообщили, что на вторую половину долларов нет. Я могу достать египетский и могу достать индийский. Египетский дороже, индийского мало, а что делает на этих машинах короткое волокно, вы знаете лучше меня. Будем смешивать. Обрывов станет больше, и я попросил, чтобы за них никому не урезали сдельную, пока мы не подберём настройки. Если найдёте смесь, которая идёт, поднимитесь и скажите мне, из какой она кипы»."
+ },
+ "te_late_start.28.t": {
+  "en": "No Loan From Washington",
+  "ru": "Вашингтон отказал в займе"
+ },
+ "te_late_start.29.a": {
+  "en": "Suspend it. No more dollars for pounds.",
+  "ru": "Приостановить. Никаких долларов за фунты."
+ },
+ "te_late_start.29.b": {
+  "en": "We gave our word. Keep paying.",
+  "ru": "Мы дали слово. Платить дальше."
+ },
+ "te_late_start.29.c": {
+  "en": "The pound is worth less than we say. Lower it.",
+  "ru": "Фунт стоит меньше, чем мы говорим. Понизить курс."
+ },
+ "te_late_start.29.d": {
+  "en": "Since the middle of July anyone who earns pounds has been able to change them for dollars, as the loan agreement requires. Countries that hold pounds have been doing it as fast as they can, and most of what was left of the American loan has gone in five weeks. The Treasury wants to suspend the exchange at once. The Americans have been told that we may have to.",
+  "ru": "С середины июля любой, кто зарабатывает фунты, может менять их на доллары, как того требует соглашение о займе. Страны, держащие фунты, делают это со всей возможной быстротой, и бóльшая часть остатка американского займа ушла за пять недель. Министерство финансов хочет немедленно приостановить обмен. Американцев предупредили, что нам, возможно, придётся это сделать."
+ },
+ "te_late_start.29.f": {
+  "en": "Remarks heard in the City of London.\\n\\n\\\"We had the Belgians on the telephone at nine and the Argentines at ten. All of them were very polite, and all of them wanted dollars.\\\"\\n\\n\\\"I've taken eleven orders to sell this morning and none to buy. I have stopped asking the clients why.\\\"\\n\\n\\\"My husband is at the Bank and he has slept there since Thursday. I took him a clean shirt.\\\"\\n\\n\\\"They'll have to stop it. My firm buys timber in dollars, so I hope they stop it after Friday.\\\"",
+  "ru": "Разговоры, услышанные в лондонском Сити.\\n\\n«В девять нам звонили бельгийцы, в десять — аргентинцы. Все были очень вежливы, и всем нужны доллары».\\n\\n«С утра я принял одиннадцать поручений на продажу и ни одного на покупку. Я перестал спрашивать клиентов почему».\\n\\n«Мой муж служит в Банке и с четверга там ночует. Я отнесла ему чистую рубашку».\\n\\n«Им придётся это прекратить. Моя фирма покупает лес за доллары, так что пусть прекращают после пятницы»."
+ },
+ "te_late_start.29.t": {
+  "en": "The Dollars Run Out",
+  "ru": "Доллары кончаются"
+ },
+ "te_late_start.3.a": {
+  "en": "Neither. Make it a free territory.",
+  "ru": "Никому. Сделать его свободной территорией."
+ },
+ "te_late_start.3.b": {
+  "en": "The city is Italian. Give it to Italy.",
+  "ru": "Город итальянский. Отдать его Италии."
+ },
+ "te_late_start.3.c": {
+  "en": "Yugoslavia fought on our side. Let them have it.",
+  "ru": "Югославия воевала на нашей стороне. Пусть берёт."
+ },
+ "te_late_start.3.d": {
+  "en": "The peace treaty with Italy is ready but for one city. Trieste is mostly Italian, the villages around it are mostly Slovene, and Yugoslav troops hold the peninsula to the south. Our soldiers have kept the port since 1945 behind a line drawn in a week. Rome and Belgrade each want it. The other powers would accept a free territory under the United Nations, which neither of them asked for.",
+  "ru": "Мирный договор с Италией готов, если не считать одного города. Триест по большей части итальянский, деревни вокруг него по большей части словенские, а югославские войска занимают полуостров к югу. Наши солдаты с 1945 года держат порт за линией, проведённой за неделю. На него претендуют и Рим, и Белград. Другие державы согласились бы на свободную территорию под управлением Организации Объединённых Наций, о которой не просил ни тот, ни другой."
+ },
+ "te_late_start.3.f": {
+  "en": "Heard along the quay in Trieste:\\n\\n\\\"My father was born here under Vienna, I was born here under Rome, and my son was born last month under a British major.\\\"\\n\\n\\\"The ships used to come for the whole of Central Europe. Give the port to anyone who will bring them back.\\\"\\n\\n\\\"Our village is six kilometers up that hill, and nobody has asked us in Slovene.\\\"\\n\\n\\\"They print the ration cards in three languages now.\\\"",
+  "ru": "Услышано на набережной в Триесте:\\n\\n«Мой отец родился здесь под Веной, я родился здесь под Римом, а сын мой родился в прошлом месяце под британским майором».\\n\\n«Раньше корабли приходили сюда за товаром всей Центральной Европы. Отдайте порт тому, кто их вернёт».\\n\\n«Наша деревня в шести километрах вверх по этой горе, и по-словенски нас никто не спрашивал».\\n\\n«Продовольственные карточки теперь печатают на трёх языках»."
+ },
+ "te_late_start.3.t": {
+  "en": "Whose City Is Trieste?",
+  "ru": "Чей город Триест?"
+ },
+ "te_late_start.30.a": {
+  "en": "Fix it to the dollar and hold it there.",
+  "ru": "Привязать к доллару и держать."
+ },
+ "te_late_start.30.b": {
+  "en": "Give them the figure. We set our own rate.",
+  "ru": "Сообщить им цифру. Ставку устанавливаем сами."
+ },
+ "te_late_start.30.c": {
+  "en": "Our money is our own business. Stay out.",
+  "ru": "Наши деньги — наше дело. Не вступать."
+ },
+ "te_late_start.30.d": {
+  "en": "The International Monetary Fund, agreed at Bretton Woods in 1944, has asked its members to say what their currencies are worth in gold or American dollars. A member that holds to its figure can borrow from the Fund when its trade falls short, and may change the figure only for a good reason. Our bank can fix the currency to the dollar and follow American interest rates. It can also give the Fund its figure and go on setting the rate itself.",
+  "ru": "Международный валютный фонд, учреждённый по договорённости в Бреттон-Вудсе в 1944 году, просит своих членов объявить, чего стоят их валюты в золоте или американских долларах. Член, который держится своей цифры, может занимать у Фонда, когда торговля не сводит концы с концами, а менять цифру может лишь по веской причине. Наш банк может привязать валюту к доллару и следовать за американскими процентными ставками. А может сообщить Фонду свою цифру и дальше устанавливать ставку сам."
+ },
+ "te_late_start.30.f": {
+  "en": "Questions the exporters have sent to the finance ministry, with its answers:\\n\\nWill the figure change next year? It can, but the Fund has to be asked first, and it will want to see our trade accounts.\\nCan we have dollars for machinery now? Apply on the usual form. The Fund lends to the government and not to firms.\\nWhy the dollar and not gold? The Americans sell gold to other governments at 35 dollars an ounce, so the one comes to the same as the other.\\nWho wrote the figure down? The bank proposed it from the rate it has been using, and the government signed it.",
+  "ru": "Вопросы экспортёров в министерство финансов и ответы на них:\\n\\nИзменится ли цифра в будущем году? Может измениться, но сначала нужно спросить Фонд, а он захочет увидеть наш торговый баланс.\\nМожно ли сейчас получить доллары на машины? Подайте заявку по обычной форме. Фонд даёт взаймы правительству, а не фирмам.\\nПочему доллар, а не золото? Американцы продают золото другим правительствам по 35 долларов за унцию, так что это одно и то же.\\nКто записал эту цифру? Банк предложил её исходя из курса, которым пользовался, а правительство подписало."
+ },
+ "te_late_start.30.t": {
+  "en": "A Price for Our Money",
+  "ru": "Цена наших денег"
+ },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "ru": "Парафировать. Пусть город берёт Италия."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "ru": "Пусть город управляет собой сам."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "ru": "Мы пока не уходим."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "ru": "Триест должен был оставаться свободной территорией, пока Организация Объединённых Наций не найдёт губернатора. Ни одного имени так и не согласовали, и городом девять лет управляют наши солдаты. Теперь у итальянского и югославского посланников в Лондоне готов документ, который осталось парафировать. Италия получает город и порт. Югославия сохраняет земли, которые занимает к югу. Каждая сторона обещает людям другой школы и газеты. Окончательной границей этого не назовёт ни одно из правительств: ни одно не смогло бы сказать такое у себя дома."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "ru": "Передаточная опись британского гарнизона, Триест, октябрь 1954 года:\\n\\nКазармы, четыре. Ключи у привратника.\\nФутбольное поле, одно. Ворота принадлежат полку.\\nСобаки, одиннадцать. Не наши, но накормлены.\\nКинопроектор, взят на время в портовой конторе в 1947 году. Вернуть.\\nПолицейский оркестр, в полном составе. Желает знать, кто заплатит ему в ноябре."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "ru": "Лондонский меморандум"
+ },
+ "te_late_start.4.a": {
+  "en": "Two countries, India and Pakistan, as soon as it can be done.",
+  "ru": "Две страны, Индия и Пакистан, и как можно скорее."
+ },
+ "te_late_start.4.b": {
+  "en": "One India, inside the Commonwealth.",
+  "ru": "Единая Индия в составе Содружества."
+ },
+ "te_late_start.4.c": {
+  "en": "Not yet. The viceroy stays.",
+  "ru": "Ещё не время. Вице-король остаётся."
+ },
+ "te_late_start.4.d": {
+  "en": "We have promised India its independence and the viceroy now asks for a date. The Congress wants one country. The Muslim League wants Pakistan, made of the Muslim provinces of the northwest and the east, and will not join a government without it. The army that keeps order between them is Indian, and its officers do not know which country they will serve. A division would run through the middle of the Punjab.",
+  "ru": "Мы обещали Индии независимость, и теперь вице-король просит назвать дату. Конгресс хочет одну страну. Мусульманская лига хочет Пакистан из мусульманских провинций северо-запада и востока и без него не войдёт в правительство. Армия, поддерживающая порядок между ними, индийская, и её офицеры не знают, какой стране будут служить. Раздел прошёл бы прямо по середине Пенджаба."
+ },
+ "te_late_start.4.f": {
+  "en": "Rules for the division of a district office's property, sent to all collectors:\\n\\nTypewriters go by number, three to the larger share and one to the smaller, because no one could agree on their condition.\\nLand records stay with the land, and copies are to be made before either side removes a page.\\nBooks go as sets, since half an encyclopedia is of use to nobody.\\nStaff may choose which government they will serve, and must say so in writing by the end of the month.",
+  "ru": "Правила раздела имущества окружной канцелярии, разосланные всем коллекторам:\\n\\nПишущие машинки делить по счёту, три в большую долю и одну в меньшую, поскольку об их состоянии договориться не удалось.\\nЗемельные книги остаются при земле, копии снять прежде, чем какая-либо сторона вынет хоть страницу.\\nКниги передавать комплектами, так как половина энциклопедии никому не нужна.\\nСлужащие могут выбрать, какому правительству служить, и должны заявить об этом письменно до конца месяца."
+ },
+ "te_late_start.4.t": {
+  "en": "A Date for India",
+  "ru": "Дата для Индии"
+ },
+ "te_late_start.5.a": {
+  "en": "We will give up the mandate, and the plan can go ahead.",
+  "ru": "Мы откажемся от мандата, и план можно будет выполнить."
+ },
+ "te_late_start.5.b": {
+  "en": "One state for everyone who lives there.",
+  "ru": "Одно государство для всех, кто там живёт."
+ },
+ "te_late_start.5.c": {
+  "en": "We stay until both sides agree.",
+  "ru": "Мы остаёмся, пока обе стороны не договорятся."
+ },
+ "te_late_start.5.d": {
+  "en": "A committee of the United Nations has proposed to divide Palestine into a Jewish state and an Arab one. The Jewish Agency accepts the plan. The Arab states and the Arab leaders in Palestine reject any division. We hold the country with a garrison that both sides now shoot at, and shiploads of refugees from the camps of Europe are turned back at its ports.",
+  "ru": "Комитет Организации Объединённых Наций предложил разделить Палестину на еврейское и арабское государства. Еврейское агентство принимает этот план. Арабские государства и арабские лидеры Палестины отвергают любой раздел. Мы держим страну гарнизоном, в который теперь стреляют обе стороны, а пароходы с беженцами из европейских лагерей поворачивают назад от её портов."
+ },
+ "te_late_start.5.d_again": {
+  "en": "Two years ago we told the United Nations that we would stay in Palestine until both sides agreed. They have not agreed. The plan to divide the country into a Jewish state and an Arab one is before the assembly again. The Jewish Agency still accepts it, and the Arab states and the Arab leaders in Palestine still reject it. Both sides still shoot at our garrison. The delegates say that they will not put the question to us a third time.",
+  "ru": "Два года назад мы заявили Организации Объединённых Наций, что останемся в Палестине, пока обе стороны не договорятся. Они не договорились. План разделить страну на еврейское и арабское государства снова вынесен на ассамблею. Еврейское агентство по-прежнему принимает его, а арабские государства и арабские лидеры Палестины по-прежнему отвергают. Обе стороны по-прежнему стреляют в наш гарнизон. Делегаты говорят, что в третий раз этот вопрос нам не зададут."
+ },
+ "te_late_start.5.f": {
+  "en": "\\\"You asked me what I do here, so I will tell you. I stand on a pier at Haifa and I read out a rule. The people I read it to have been in one camp or another for six years. They listen very politely. Then we take them onto a different ship. Last night somebody blew up the bridge we came in by, and the baker who told us which road to take home was an Arab with a brother in the Jewish quarter. I should like to go home, sir.\\\"",
+  "ru": "«Вы спрашивали, чем я тут занимаюсь, так я вам расскажу. Я стою на пирсе в Хайфе и зачитываю постановление. Люди, которым я его читаю, шесть лет провели по разным лагерям. Слушают они очень вежливо. Потом мы переводим их на другой пароход. Прошлой ночью кто-то взорвал мост, по которому мы приехали, а пекарь, который подсказал нам дорогу домой, — араб, и брат у него живёт в еврейском квартале. Хотелось бы домой, сэр»."
+ },
+ "te_late_start.5.f_again": {
+  "en": "Notes left by one sergeant for the next, at the checkpoint on the Jaffa road.\\n\\nBoth sides know the times of the patrols, so change them. The boy who sells oranges is all right, and so is his uncle, but don't buy from the van. The wire by the culvert needs mending. It needed mending in the notes that were left for me, which I enclose. If a wedding comes through, count the cars in and count them out. The dog belongs to nobody and has been fed by four regiments. She sleeps in the sentry box and you will have to step over her.",
+  "ru": "Записки, оставленные одним сержантом другому на посту на яффской дороге.\\n\\nОбе стороны знают время обходов, так что меняй его. Парень, что торгует апельсинами, свой, и дядя его тоже, а из фургона ничего не покупай. Проволоку у водопропускной трубы надо чинить. Её надо было чинить и в записках, которые оставили мне, — прилагаю. Если пойдёт свадьба, пересчитай машины на въезде и на выезде. Собака ничья, её кормили четыре полка. Спит в будке часового, придётся через неё перешагивать."
+ },
+ "te_late_start.5.t": {
+  "en": "The Mandate Comes Up for a Vote",
+  "ru": "Мандат выносят на голосование"
+ },
+ "te_late_start.6.a": {
+  "en": "Join the western zones into one republic.",
+  "ru": "Объединить западные зоны в одну республику."
+ },
+ "te_late_start.6.b": {
+  "en": "Offer Moscow one Germany that joins neither side.",
+  "ru": "Предложить Москве единую Германию вне союзов."
+ },
+ "te_late_start.6.c": {
+  "en": "Leave the zones as they are.",
+  "ru": "Оставить зоны как есть."
+ },
+ "te_late_start.6.d": {
+  "en": "Germany is still run in four zones, each by a foreign general, and the four generals no longer agree on anything that matters. The British and the French will put their zones together with ours if we lead. That would give most Germans a government of their own again, and leave the east to the Soviets. The other course is to offer Moscow one Germany, disarmed and outside every alliance.",
+  "ru": "Германией по-прежнему управляют по четырём зонам, в каждой иностранный генерал, и четыре генерала уже ни в чём важном не сходятся. Британцы и французы объединят свои зоны с нашей, если мы возьмём на себя почин. Тогда у большинства немцев снова будет своё правительство, а восток останется Советам. Другой путь — предложить Москве единую Германию, разоружённую и вне всяких союзов."
+ },
+ "te_late_start.6.d_again": {
+  "en": "Two years ago we left Germany as it was, in zones, each run by a foreign general. The British and the French have come back with the same offer. They will put their zones together with ours if we lead, and most Germans would have a government of their own again. The east would stay with the Soviets. The other course is still to offer Moscow one Germany, disarmed and outside every alliance. London and Paris say that they will not ask again.",
+  "ru": "Два года назад мы оставили Германию как есть, разделённой на зоны, в каждой иностранный генерал. Британцы и французы вернулись с тем же предложением. Они объединят свои зоны с нашей, если мы возьмём на себя почин, и у большинства немцев снова будет своё правительство. Восток останется у Советов. Другой путь — по-прежнему предложить Москве единую Германию, разоружённую и вне всяких союзов. В Лондоне и Париже говорят, что больше спрашивать не будут."
+ },
+ "te_late_start.6.d_some": {
+  "en": "Germany is still run in zones by foreign generals, but they are no longer the four that we agreed on in 1945, because land there has changed hands since. Our allies will put what they still govern in the west together with ours if we lead, and the people there would have a government of their own again. A smaller Germany could be founded now. We could also wait, and keep governing ours alone.",
+  "ru": "Германией по-прежнему управляют по зонам иностранные генералы, но это уже не те четыре зоны, о которых мы договорились в 1945 году, потому что с тех пор земли там переходили из рук в руки. Наши союзники объединят то, чем ещё управляют на западе, с нашей зоной, если мы возьмём на себя почин, и у тамошних жителей снова будет своё правительство. Меньшую Германию можно основать уже сейчас. Можно и подождать, продолжая управлять своей зоной в одиночку."
+ },
+ "te_late_start.6.f": {
+  "en": "Minutes of the ministers of the western German states. The chair asked what the new country should be called, and the members agreed to leave this to the end. The member from the Ruhr said that the miners would ask first about bread and coal, and only then about a constitution. It was agreed that whatever is written now should be called provisional, so that the states of the east can join later. Coffee was provided by the American liaison office, and the secretary was asked to record the committee's thanks.",
+  "ru": "Протокол совещания министров западных германских земель. Председатель спросил, как назвать новую страну, и участники согласились оставить это на конец. Представитель Рура сказал, что шахтёры спросят сначала о хлебе и угле и только потом о конституции. Решено, что всё, что будет написано сейчас, следует называть временным, чтобы восточные земли могли присоединиться позже. Кофе предоставило американское бюро связи, и секретарю поручено занести в протокол благодарность комитета."
+ },
+ "te_late_start.6.f_again": {
+  "en": "\\\"I live in Wiesbaden and my sister lives in Mainz. You can see her street from our side of the river. But that's the French zone, so for her birthday I need a paper, and the paper takes three weeks, and you have to put down what you are carrying. The first year I put down a cake, and the man asked me what was in it. The next year I wrote one cake, plum, and it was a different man, and he wanted to know which zone the plums were from.\\\"",
+  "ru": "«Я живу в Висбадене, а сестра моя в Майнце. С нашего берега реки видно её улицу. Но там французская зона, так что на её день рождения мне нужна бумага, а бумагу делают три недели, и надо записать, что несёшь. В первый год я записал торт, и человек спросил меня, что внутри. На следующий год я написал: один торт, сливовый, а человек был другой и пожелал знать, из какой зоны сливы»."
+ },
+ "te_late_start.6.t": {
+  "en": "West Germany or One Germany",
+  "ru": "Западная Германия или единая"
+ },
+ "te_late_start.7.a": {
+  "en": "Refuse. We keep what we hold in the east.",
+  "ru": "Отказать. Мы удерживаем то, что держим на востоке."
+ },
+ "te_late_start.7.b": {
+  "en": "Accept. A neutral Germany is worth a zone.",
+  "ru": "Согласиться. Нейтральная Германия стоит одной зоны."
+ },
+ "te_late_start.7.d": {
+  "en": "The Americans offer to end the occupation. The zones would become one Germany, with one elected government, a small army, and no part in any alliance. It would keep the western powers' troops out of the country. It would also cost us our zone, where our friends are in office and could not hope to win a free vote.",
+  "ru": "Американцы предлагают покончить с оккупацией. Зоны станут единой Германией с одним избранным правительством, небольшой армией и без участия в каких-либо союзах. Войск западных держав в стране не будет. Но это будет стоить нам нашей зоны, где наши друзья занимают посты и не могли бы надеяться победить на свободных выборах."
+ },
+ "te_late_start.7.f": {
+  "en": "To the member for foreign affairs, from the political adviser in Berlin. I have read the draft with our German comrades. They have asked me to say that they would obey a decision to accept it. They also asked how many of them we could find work for elsewhere. In my judgment a neutral Germany would trade with us, and would not thank us. I attach the figures for the power stations, rolling mills and rail lines still to be shipped.",
+  "ru": "Члену правительства по иностранным делам от политического советника в Берлине. Я прочёл проект вместе с нашими немецкими товарищами. Они просили передать, что подчинятся решению принять его. Они также спросили, скольким из них мы сможем найти работу в других местах. По моему суждению, нейтральная Германия торговала бы с нами и не говорила бы нам спасибо. Прилагаю цифры по электростанциям, прокатным станам и железнодорожным путям, ещё подлежащим вывозу."
+ },
+ "te_late_start.7.t": {
+  "en": "An Offer About Germany",
+  "ru": "Предложение о Германии"
+ },
+ "te_late_start.8.a": {
+  "en": "Sign. The Republic keeps what it holds.",
+  "ru": "Подписать. Республика сохраняет то, что удерживает."
+ },
+ "te_late_start.8.b": {
+  "en": "The Indies are ours. Prepare the army.",
+  "ru": "Ост-Индия наша. Готовить армию."
+ },
+ "te_late_start.8.d": {
+  "en": "The British are taking their troops out of Java and Sumatra and will hand the ports to us. The rest of both islands is run by the Republic of Indonesia, which has its own army, its own money and a president who worked with the Japanese. Its prime minister is willing to sign: we recognize the Republic on the islands it holds, and it joins a union under our crown. Our generals say they could take the plantations back in two weeks.",
+  "ru": "Британцы выводят войска с Явы и Суматры и передадут порты нам. Остальная часть обоих островов в руках Республики Индонезии, у которой своя армия, свои деньги и президент, сотрудничавший с японцами. Её премьер-министр готов подписать: мы признаём республику на островах, которые она удерживает, а она входит в союз под нашей короной. Наши генералы говорят, что могли бы вернуть плантации за две недели."
+ },
+ "te_late_start.8.f": {
+  "en": "Dear Mother, we have been moved again and I may not write where. The road out of town belongs to us until four in the afternoon, and after that it belongs to them. The planter whose house we sleep in walks through his rows each morning and counts the trees they have tapped in the night. Our cook's son is with the others. She told us so herself, and then asked whether we wanted rice or bread. I am well, and we have dry blankets.",
+  "ru": "Дорогая мама, нас опять перевели, а куда, писать нельзя. Дорога из города наша до четырёх часов дня, а после — их. Плантатор, в чьём доме мы ночуем, каждое утро обходит ряды и считает деревья, которые они подсочили за ночь. Сын нашей кухарки с теми. Она сама нам это сказала, а потом спросила, что подать, рис или хлеб. Я здоров, одеяла у нас сухие."
+ },
+ "te_late_start.8.t": {
+  "en": "Talks With the Republic",
+  "ru": "Переговоры с республикой"
+ },
+ "te_late_start.9.a": {
+  "en": "Hand over the islands, but keep New Guinea.",
+  "ru": "Передать острова, но оставить себе Новую Гвинею."
+ },
+ "te_late_start.9.b": {
+  "en": "Hand over everything.",
+  "ru": "Передать всё."
+ },
+ "te_late_start.9.c": {
+  "en": "Not one island more.",
+  "ru": "Ни одного острова больше."
+ },
+ "te_late_start.9.d": {
+  "en": "The Republic of Indonesia is still there, and holding the rest of the Indies against it costs us more than they send home. The Americans would like to see us settle. The Republic asks for everything we still hold, down to the last island. We could give up all but New Guinea, whose people have little to do with Java and where some of our officials would like to stay.",
+  "ru": "Республика Индонезия никуда не делась, и удерживать от неё остальную Ост-Индию обходится нам дороже, чем та присылает домой. Американцы хотели бы, чтобы мы договорились. Республика требует всё, что у нас ещё есть, до последнего острова. Мы могли бы отдать всё, кроме Новой Гвинеи, жителей которой мало что связывает с Явой и где некоторые из наших чиновников хотели бы остаться."
+ },
+ "te_late_start.9.f": {
+  "en": "Inventory of the governor's residence, drawn up for the handover:\\n\\nPortraits of the governors, forty of them, are to be crated for Amsterdam because the new tenants have not asked for them.\\nThe clocks stay, as they are fixed to the walls.\\nThe silver has been counted twice by two clerks, one from each side, who both signed.\\nThe tennis court needs a new net, and the gardener has been told to ask the next government.",
+  "ru": "Опись губернаторской резиденции, составленная для передачи:\\n\\nПортреты губернаторов, сорок штук, упаковать в ящики для отправки в Амстердам, поскольку новые жильцы о них не просили.\\nЧасы остаются, так как прикреплены к стенам.\\nСеребро дважды пересчитано двумя писарями, по одному от каждой стороны, оба расписались.\\nТеннисному корту нужна новая сетка, и садовнику велено спросить у следующего правительства."
+ },
+ "te_late_start.9.t": {
+  "en": "The Last Flag in the Indies",
+  "ru": "Последний флаг в Ост-Индии"
+ },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "ru": "Обязательства Америки"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "ru": "Американские войска, доллары и дипломаты находятся в большем числе стран, чем когда-либо, и нескольким из них Вашингтон дал слово."
+ },
+ "te_late_start_army_overruled": {
+  "en": "The Generals Overruled",
+  "ru": "Генералов не послушали"
+ },
+ "te_late_start_army_overruled_desc": {
+  "en": "The army wanted to fight for land we gave up.",
+  "ru": "Армия хотела сражаться за землю, которую мы уступили."
+ },
+ "te_late_start_asked_again_tt": {
+  "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
+  "ru": "Нас спросят ещё раз примерно через два года, если страна, о которой идёт речь, всё ещё будет там же, где сейчас. Тот ответ будет окончательным."
+ },
+ "te_late_start_bloc_commonwealth": {
+  "en": "The British Commonwealth",
+  "ru": "Британское Содружество"
+ },
+ "te_late_start_bloc_eastern": {
+  "en": "The Eastern Bloc",
+  "ru": "Восточный блок"
+ },
+ "te_late_start_bloc_nato": {
+  "en": "NATO",
+  "ru": "НАТО"
+ },
+ "te_late_start_bloc_pan_american": {
+  "en": "The Pan-American Union",
+  "ru": "Панамериканский союз"
+ },
+ "te_late_start_caspian_garrison": {
+  "en": "Troops on the Caspian",
+  "ru": "Войска на Каспии"
+ },
+ "te_late_start_caspian_garrison_desc": {
+  "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
+  "ru": "Наш гарнизон остался в Северном Иране дольше срока, указанного в договоре."
+ },
+ "te_late_start_czech_all": {
+  "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
+  "ru": "С марта по ноябрь 1946 года около 1,3 млн немцев уезжают в американскую зону и 800 тыс. — в советскую. Остальных оставляют ради их труда, либо они состоят в браке с чехами и словаками."
+ },
+ "te_late_start_czech_some": {
+  "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
+  "ru": "С марта по ноябрь 1946 года около 650 тыс. немцев уезжают в американскую зону и 400 тыс. — в советскую. Более миллиона остаются."
+ },
+ "te_late_start_east_germany": {
+  "en": "East Germany",
+  "ru": "Восточная Германия"
+ },
+ "te_late_start_east_germany_adj": {
+  "en": "East German",
+  "ru": "восточногерманский"
+ },
+ "te_late_start_empty_farms": {
+  "en": "Empty Farms",
+  "ru": "Опустевшие хозяйства"
+ },
+ "te_late_start_empty_farms_desc": {
+  "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
+  "ru": "Немцы уехали, и правительство отдаёт их хозяйства и дома поселенцам."
+ },
+ "te_late_start_few_shops": {
+  "en": "Few Shops",
+  "ru": "Мало лавок"
+ },
+ "te_late_start_few_shops_desc": {
+  "en": "Private trade has been banned since the early 1930s, and the plan puts steel before shops, cafés and repairs.",
+  "ru": "Частная торговля запрещена с начала 1930-х годов, а план ставит сталь впереди лавок, кафе и ремонта."
+ },
+ "te_late_start_fund_left": {
+  "en": "We do not join the Fund.",
+  "ru": "Мы не вступаем в Фонд."
+ },
+ "te_late_start_germans_stay": {
+  "en": "No organized transfer takes place. The Germans who are still here stay.",
+  "ru": "Организованное переселение не проводится. Немцы, которые ещё здесь, остаются."
+ },
+ "te_late_start_germany_offer": {
+  "en": "The Soviet Union decides whether to give up its zone. If it refuses, the western zones join without the east.",
+  "ru": "Советский Союз решает, отказаться ли от своей зоны. Если он откажет, западные зоны объединятся без востока."
+ },
+ "te_late_start_germany_refused": {
+  "en": "The western zones join as West Germany, and our zone becomes East Germany.",
+  "ru": "Западные зоны объединяются в Западную Германию, а наша зона становится Восточной Германией."
+ },
+ "te_late_start_germany_wait": {
+  "en": "The zones stay as they are. Germans in ours turn radical.",
+  "ru": "Зоны остаются как есть. Немцы в нашей зоне становятся радикалами."
+ },
+ "te_late_start_germany_west": {
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ru": "Британская и французская зоны присоединяются к американской в составе Западной Германии. Советская зона становится Восточной Германией. Западная Германия управляет собой сама, но не может начать [Concept('concept_diplomatic_play','дипломатическую игру')], вступить в [Concept('concept_power_bloc','блок государств')] или создавать атомные бомбы. Мы, Великобритания и Франция гарантируем её независимость и сохраняем право размещать там войска."
+ },
+ "te_late_start_germany_west_some": {
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ru": "Каждая западная зона, всё ещё находящаяся в британских или французских руках, присоединяется к американской в составе Западной Германии. Если Советы всё ещё держат свою зону, она становится Восточной Германией. Западная Германия управляет собой сама, но не может начать [Concept('concept_diplomatic_play','дипломатическую игру')], вступить в [Concept('concept_power_bloc','блок государств')] или создавать атомные бомбы. Мы, Великобритания и Франция гарантируем её независимость и сохраняем право размещать там войска."
+ },
+ "te_late_start_germany_whole": {
+  "en": "The occupation zones become one independent Germany. We lose ours.",
+  "ru": "Оккупационные зоны становятся единой независимой Германией. Свою зону мы теряем."
+ },
+ "te_late_start_gifts_from_abroad": {
+  "en": "Gifts from Abroad",
+  "ru": "Дары из-за границы"
+ },
+ "te_late_start_gifts_from_abroad_desc": {
+  "en": "Jewish communities, most of all in the United States, raise money to house our new arrivals and to equip our army, and some governments help.",
+  "ru": "Еврейские общины, больше всего в Соединённых Штатах, собирают деньги на жильё для наших новоприбывших и на снаряжение нашей армии, а некоторые правительства помогают."
+ },
+ "te_late_start_haganah": {
+  "en": "Haganah",
+  "ru": "«Хагана»"
+ },
+ "te_late_start_home_and_college": {
+  "en": "Home and College",
+  "ru": "Дом и колледж"
+ },
+ "te_late_start_home_and_college_desc": {
+  "en": "Many women who worked in the war plants have gone home, and the G.I. Bill is sending more than a million veterans to college.",
+  "ru": "Многие женщины, работавшие на военных заводах, вернулись домой, а закон о правах военнослужащих отправляет в колледжи более миллиона ветеранов."
+ },
+ "te_late_start_hungarian_all": {
+  "en": "From March to December 1946, about 170,000 Germans leave for the American zone. Another 54,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "ru": "С марта по декабрь 1946 года около 170 тыс. немцев уезжают в американскую зону. Ещё 54 тыс. уезжают в советскую зону с сентября 1947 по май 1948 года."
+ },
+ "te_late_start_hungarian_some": {
+  "en": "From March to December 1946, about 85,000 Germans leave for the American zone. Another 27,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "ru": "С марта по декабрь 1946 года около 85 тыс. немцев уезжают в американскую зону. Ещё 27 тыс. уезжают в советскую зону с сентября 1947 по май 1948 года."
+ },
+ "te_late_start_india_dominion": {
+  "en": "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical.",
+  "ru": "Индия становится доминионом и остаётся единой. Многие мусульмане на северо-западе и востоке становятся радикалами."
+ },
+ "te_late_start_india_partition": {
+  "en": "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India.",
+  "ru": "Индия и Пакистан становятся независимыми. Пакистан получает Синд, северо-западную границу, Белуджистан, западный Пенджаб и восточную Бенгалию и претендует на Кашмир. Черта через Пенджаб оставляет Лахор Пакистану, а Амритсар — Индии."
+ },
+ "te_late_start_india_wait": {
+  "en": "India stays under the viceroy, and a large part of the country turns against us. The question comes back in a year.",
+  "ru": "Индия остаётся под властью вице-короля, и значительная часть страны настраивается против нас. Вопрос вернётся через год."
+ },
+ "te_late_start_indies_hold": {
+  "en": "We keep the Dutch East Indies, and its people turn radical.",
+  "ru": "Мы сохраняем Голландскую Ост-Индию, а её население становится радикалами."
+ },
+ "te_late_start_indies_refuse": {
+  "en": "The British hand their part of Java to the Dutch East Indies. We gain claims on Java and Sumatra, and there is no truce.",
+  "ru": "Британцы передают свою часть Явы Голландской Ост-Индии. Мы получаем претензии на Яву и Суматру, а перемирия нет."
+ },
+ "te_late_start_indies_sign": {
+  "en": "We sign a two-year truce with Indonesia. The British hand their part of Java to the Dutch East Indies.",
+  "ru": "Мы подписываем с Индонезией перемирие на два года. Британцы передают свою часть Явы Голландской Ост-Индии."
+ },
+ "te_late_start_indies_transfer": {
+  "en": "Indonesia takes all of the Dutch East Indies except western New Guinea, and claims that.",
+  "ru": "Индонезия получает всю Голландскую Ост-Индию, кроме Западной Новой Гвинеи, и претендует на неё."
+ },
+ "te_late_start_iran_leave": {
+  "en": "Soviet troops leave Iran. Tehran will decide what to do about Tabriz and Mahabad before the year is out.",
+  "ru": "Советские войска уходят из Ирана. Тегеран до конца года решит, как быть с Тебризом и Мехабадом."
+ },
+ "te_late_start_iran_leave_alone": {
+  "en": "Soviet troops leave Iran.",
+  "ru": "Советские войска уходят из Ирана."
+ },
+ "te_late_start_iran_stay": {
+  "en": "The governments in Tabriz and Mahabad become our protectorates.",
+  "ru": "Правительства в Тебризе и Мехабаде становятся нашими протекторатами."
+ },
+ "te_late_start_iran_stay_alone": {
+  "en": "Soviet troops stay in northern Iran.",
+  "ru": "Советские войска остаются в Северном Иране."
+ },
+ "te_late_start_loan_declined": {
+  "en": "We borrow nothing and promise nothing.",
+  "ru": "Мы ничего не занимаем и ничего не обещаем."
+ },
+ "te_late_start_loan_lent": {
+  "en": "Britain may borrow from us the worth of 9% of its yearly GDP. It repays 3.7% of the loan each year for 50 years from December 1951.",
+  "ru": "Британия может занять у нас сумму, равную 9% её годового ВВП. С декабря 1951 года она 50 лет ежегодно выплачивает 3,7% займа."
+ },
+ "te_late_start_loan_not_lent": {
+  "en": "Britain gets no loan.",
+  "ru": "Британия не получает займа."
+ },
+ "te_late_start_loan_refused": {
+  "en": "No loan comes, and the pound does not have to be convertible in 1947.",
+  "ru": "Займа не будет, и фунт не обязан стать конвертируемым в 1947 году."
+ },
+ "te_late_start_loan_terms": {
+  "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
+  "ru": "С декабря 1951 года мы 50 лет ежегодно выплачиваем 3,7% займа. С июля 1947 года любой, кто зарабатывает фунты, может менять их на доллары."
+ },
+ "te_late_start_nato_decline": {
+  "en": "We stay out of NATO.",
+  "ru": "Мы остаёмся вне НАТО."
+ },
+ "te_late_start_nato_found": {
+  "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
+  "ru": "Мы основываем НАТО — силовой блок типа «$identity_military_treaty_organization$». Участник, подвергшийся нападению, может призвать остальных на свою сторону. Блок получает два бесплатных мандата."
+ },
+ "te_late_start_nato_invited": {
+  "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",
+  "ru": "Приглашения получают Бельгия, Британия, Канада, Дания, Франция, Исландия, Италия, Люксембург, Нидерланды, Норвегия и Португалия. Страну, которая воюет с нами или состоит в блоке Советского Союза, не приглашают, как и Италию, если ею правит Народный фронт. Зависимое государство не может вступить самостоятельно: оно следует за сюзереном. Если Британия возглавляет свой блок, она может вместо этого предложить нам оборонительный пакт."
+ },
+ "te_late_start_nato_join": {
+  "en": "We join NATO. If we are attacked, we can call the other members to our side, and they can call us.",
+  "ru": "Мы вступаем в НАТО. Если на нас нападут, мы сможем призвать остальных участников на свою сторону, а они — нас."
+ },
+ "te_late_start_nato_keep_bloc": {
+  "en": "We stay out of NATO and keep our own bloc.",
+  "ru": "Мы остаёмся вне НАТО и сохраняем свой блок."
+ },
+ "te_late_start_nato_none": {
+  "en": "NATO is not founded.",
+  "ru": "НАТО не создаётся."
+ },
+ "te_late_start_nato_pacts": {
+  "en": "We offer Britain and France a defensive pact each. NATO is not founded.",
+  "ru": "Мы предлагаем Британии и Франции по оборонительному пакту. НАТО не создаётся."
+ },
+ "te_late_start_nato_subjects_follow": {
+  "en": "Our subjects join NATO with us.",
+  "ru": "Зависимые от нас государства вступают в НАТО вместе с нами."
+ },
+ "te_late_start_newcomers_unhoused": {
+  "en": "Newcomers Without Rooms",
+  "ru": "Приезжие без крыши"
+ },
+ "te_late_start_newcomers_unhoused_desc": {
+  "en": "Families from the east live in barns, bunkers and dance halls.",
+  "ru": "Семьи с востока живут в амбарах, бункерах и танцевальных залах."
+ },
+ "te_late_start_newfoundland_asks": {
+  "en": "Canada is asked to take Newfoundland in as a province. It answers in nine months.",
+  "ru": "Канаду просят принять Ньюфаундленд в качестве провинции. Ответ придёт через девять месяцев."
+ },
+ "te_late_start_newfoundland_dominion": {
+  "en": "Newfoundland becomes a dominion of Britain. It gets a government under the Crown and universal suffrage.",
+  "ru": "Ньюфаундленд становится доминионом Британии. Он получает правительство под властью Короны и всеобщее избирательное право."
+ },
+ "te_late_start_newfoundland_stays": {
+  "en": "Newfoundland stays a colony of Britain.",
+  "ru": "Ньюфаундленд остаётся колонией Британии."
+ },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "ru": "Под защитой, но не в строю"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "ru": "Более сильная страна обещала защищать эту и не просила её взамен вступить в силовой блок."
+ },
+ "te_late_start_pact_declined": {
+  "en": "There is no pact with the United States.",
+  "ru": "Пакта с Соединёнными Штатами нет."
+ },
+ "te_late_start_palestine_one_state": {
+  "en": "Palestine becomes one independent state with an Arab majority. Its Jewish population turns radical.",
+  "ru": "Палестина становится единым независимым государством с арабским большинством. Её еврейское население становится радикалами."
+ },
+ "te_late_start_palestine_partition": {
+  "en": "Israel becomes independent in most of Palestine. Transjordan takes the hill country west of the Jordan and claims the rest. The Arab states become hostile to Israel.",
+  "ru": "Израиль становится независимым на большей части Палестины. Трансиордания занимает нагорье к западу от Иордана и претендует на остальное. Арабские государства становятся враждебны Израилю."
+ },
+ "te_late_start_palestine_stay": {
+  "en": "The garrison stays, and most of Palestine turns radical.",
+  "ru": "Гарнизон остаётся, и большая часть Палестины становится радикалами."
+ },
+ "te_late_start_parity_declared": {
+  "en": "We join the Fund, and our bank goes on setting its own rate.",
+  "ru": "Мы вступаем в Фонд, а наш банк по-прежнему сам устанавливает ставку."
+ },
+ "te_late_start_parity_fixed": {
+  "en": "Our interest rate follows the American rate from now on. Any country whose money is tied to ours loses that tie.",
+  "ru": "Отныне наша процентная ставка следует за американской. Все страны, чьи деньги привязаны к нашим, теряют эту привязку."
+ },
+ "te_late_start_polish_all": {
+  "en": "From April 1946 to January 1947, about 1.2 million Germans leave for the British zone. Another 950,000 leave for the Soviet zone by October 1947.",
+  "ru": "С апреля 1946 по январь 1947 года около 1,2 млн немцев уезжают в британскую зону. Ещё 950 тыс. уезжают в советскую зону до октября 1947 года."
+ },
+ "te_late_start_polish_some": {
+  "en": "From April 1946 to January 1947, about 600,000 Germans leave for the British zone. Another 480,000 leave for the Soviet zone by October 1947. More than a million stay.",
+  "ru": "С апреля 1946 по январь 1947 года около 600 тыс. немцев уезжают в британскую зону. Ещё 480 тыс. уезжают в советскую зону до октября 1947 года. Более миллиона остаются."
+ },
+ "te_late_start_pound_kept": {
+  "en": "Dollars for Pounds",
+  "ru": "Доллары за фунты"
+ },
+ "te_late_start_pound_kept_desc": {
+  "en": "We went on paying dollars for pounds when others expected us to stop.",
+  "ru": "Мы продолжали платить долларами за фунты, когда другие ждали, что мы прекратим."
+ },
+ "te_late_start_price_controls": {
+  "en": "Price and Credit Controls",
+  "ru": "Контроль цен и кредита"
+ },
+ "te_late_start_price_controls_desc": {
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
+  "ru": "Учреждения военного времени по-прежнему устанавливают цены, распределяют товары и одобряют займы. Пока они это делают, процентная ставка ниже инфляции не подстёгивает кредитование. Банк страны под управлением ИИ также держит ставку на уровне 1946 года."
+ },
+ "te_late_start_red_army": {
+  "en": "The Red Army Stays",
+  "ru": "Красная армия остаётся"
+ },
+ "te_late_start_red_army_desc": {
+  "en": "Soviet troops are still in Warsaw, Bucharest and Sofia, and Moscow means to keep the governments they brought to power.",
+  "ru": "Советские войска всё ещё стоят в Варшаве, Бухаресте и Софии, и Москва намерена удержать у власти приведённые ими правительства."
+ },
+ "te_late_start_refused_for_good_tt": {
+  "en": "This answer is final. We will not be asked again.",
+  "ru": "Этот ответ окончательный. Нас больше не спросят."
+ },
+ "te_late_start_stalins_order": {
+  "en": "Nobody Speaks First",
+  "ru": "Никто не заговорит первым"
+ },
+ "te_late_start_stalins_order_desc": {
+  "en": "Most of those who might lead an opposition were shot or sent to the camps before the war, and the rest know it.",
+  "ru": "Большинство тех, кто мог бы возглавить оппозицию, расстреляли или отправили в лагеря ещё до войны, и остальные это знают."
+ },
+ "te_late_start_statute": {
+  "en": "Statute of Westminster",
+  "ru": "Вестминстерский статут"
+ },
+ "te_late_start_statute_desc": {
+  "en": "Under a law of 1931, no act of the British parliament applies to a dominion that hasn't asked for it.",
+  "ru": "По закону 1931 года ни один акт британского парламента не действует в доминионе, который об этом не просил."
+ },
+ "te_late_start_tabriz_army": {
+  "en": "Iran takes back all the land held by the governments in Tabriz and Mahabad.",
+  "ru": "Иран возвращает себе все земли, удерживаемые правительствами в Тебризе и Мехабаде."
+ },
+ "te_late_start_tabriz_autonomy": {
+  "en": "The governments in Tabriz and Mahabad stay, as protectorates of Iran.",
+  "ru": "Правительства в Тебризе и Мехабаде остаются как протектораты Ирана."
+ },
+ "te_late_start_territories": {
+  "en": "Territories Asking to Stay",
+  "ru": "Территории просятся остаться"
+ },
+ "te_late_start_territories_desc": {
+  "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
+  "ru": "В 1940 году двое из трёх гавайских избирателей просили сделать их штатом. Пуэрториканцы в большинстве хотят сами избирать своего губернатора."
+ },
+ "te_late_start_trade_clerks": {
+  "en": "Clerks Back at Their Desks",
+  "ru": "Клерки снова за столами"
+ },
+ "te_late_start_trade_clerks_desc": {
+  "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
+  "ru": "Аккредитивы и отгрузочные документы снова в ходу, и клерки, знающие это дело, не спешат его бросать."
+ },
+ "te_late_start_trains_continue": {
+  "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",
+  "ru": "Поезда продолжают прибывать в нашу зону самое позднее до ноября 1947 года. Они прекратятся раньше, когда прибудет намеченное число людей или когда в странах, откуда их отправляют, останется мало немцев."
+ },
+ "te_late_start_trains_stop": {
+  "en": "No more trains come to our zone after the turn of the year. The Germans who have not left by then stay where they are, unless they go to the Soviet zone.",
+  "ru": "После Нового года поезда в нашу зону больше не приходят. Немцы, не успевшие уехать к этому времени, остаются на месте, если только не едут в советскую зону."
+ },
+ "te_late_start_treaty_american_pact": {
+  "en": "The American Defense Pact",
+  "ru": "Американский оборонный пакт"
+ },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "ru": "Договорённость с Вашингтоном"
+ },
+ "te_late_start_treaty_anglo_egyptian": {
+  "en": "The Anglo-Egyptian Treaty",
+  "ru": "Англо-египетский договор"
+ },
+ "te_late_start_treaty_anglo_iraqi": {
+  "en": "The Anglo-Iraqi Treaty",
+  "ru": "Англо-иракский договор"
+ },
+ "te_late_start_treaty_anglo_portuguese": {
+  "en": "The Anglo-Portuguese Alliance",
+  "ru": "Англо-португальский союз"
+ },
+ "te_late_start_treaty_anglo_turkish": {
+  "en": "The Tripartite Treaty of Ankara",
+  "ru": "Анкарский тройственный договор"
+ },
+ "te_late_start_treaty_austrian_transit": {
+  "en": "The Trieste Transit Agreement",
+  "ru": "Соглашение о транзите через Триест"
+ },
+ "te_late_start_treaty_bolivian_transit": {
+  "en": "The Treaty of Peace and Friendship of 1904",
+  "ru": "Договор о мире и дружбе 1904 года"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "ru": "Договорённость с Великобританией"
+ },
+ "te_late_start_treaty_bulgarian_armistice": {
+  "en": "The Bulgarian Armistice",
+  "ru": "Перемирие с Болгарией"
+ },
+ "te_late_start_treaty_china_theater": {
+  "en": "American Aid to China",
+  "ru": "Американская помощь Китаю"
+ },
+ "te_late_start_treaty_czechoslovak_transit": {
+  "en": "The Baltic Transit Agreement",
+  "ru": "Соглашение о балтийском транзите"
+ },
+ "te_late_start_treaty_dollar_peg": {
+  "en": "The Dollar Parity",
+  "ru": "Долларовый паритет"
+ },
+ "te_late_start_treaty_ethiopian_transit": {
+  "en": "The Djibouti Railway Convention",
+  "ru": "Конвенция о Джибутийской железной дороге"
+ },
+ "te_late_start_treaty_finnish_armistice": {
+  "en": "The Moscow Armistice",
+  "ru": "Московское перемирие"
+ },
+ "te_late_start_treaty_franc_zone": {
+  "en": "The Franc Zone",
+  "ru": "Зона франка"
+ },
+ "te_late_start_treaty_greek_aid": {
+  "en": "British Aid to Greece",
+  "ru": "Британская помощь Греции"
+ },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "ru": "Декларация о Греции"
+ },
+ "te_late_start_treaty_hungarian_armistice": {
+  "en": "The Hungarian Armistice",
+  "ru": "Перемирие с Венгрией"
+ },
+ "te_late_start_treaty_hungarian_control": {
+  "en": "Allied Control Commission in Hungary",
+  "ru": "Союзная контрольная комиссия в Венгрии"
+ },
+ "te_late_start_treaty_hungarian_transit": {
+  "en": "The Danube Statute",
+  "ru": "Дунайский статут"
+ },
+ "te_late_start_treaty_iberian": {
+  "en": "The Iberian Pact",
+  "ru": "Иберийский пакт"
+ },
+ "te_late_start_treaty_iran_british": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "ru": "Тройственный союзный договор с Ираном"
+ },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "ru": "Тройственный союзный договор с Ираном"
+ },
+ "te_late_start_treaty_italian_armistice": {
+  "en": "The Italian Armistice",
+  "ru": "Перемирие с Италией"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "ru": "Слово Америки Италии"
+ },
+ "te_late_start_treaty_luxembourg_transit": {
+  "en": "The Belgium-Luxembourg Economic Union",
+  "ru": "Бельгийско-люксембургский экономический союз"
+ },
+ "te_late_start_treaty_mongolian_transit": {
+  "en": "The Soviet-Mongolian Trade Agreement",
+  "ru": "Советско-монгольское торговое соглашение"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "ru": "Московская декларация об Австрии"
+ },
+ "te_late_start_treaty_paraguayan_transit": {
+  "en": "The Freedom of the Rivers",
+  "ru": "Свобода рек"
+ },
+ "te_late_start_treaty_reykjavik": {
+  "en": "The Reykjavik Defense Agreement",
+  "ru": "Рейкьявикское соглашение об обороне"
+ },
+ "te_late_start_treaty_romanian_armistice": {
+  "en": "The Romanian Armistice",
+  "ru": "Перемирие с Румынией"
+ },
+ "te_late_start_treaty_soviet_czechoslovak": {
+  "en": "The Soviet-Czechoslovak Treaty",
+  "ru": "Советско-чехословацкий договор"
+ },
+ "te_late_start_treaty_soviet_mongolian": {
+  "en": "The Soviet-Mongolian Protocol",
+  "ru": "Советско-монгольский протокол"
+ },
+ "te_late_start_treaty_soviet_polish": {
+  "en": "The Soviet-Polish Treaty",
+  "ru": "Советско-польский договор"
+ },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "ru": "Советская защита"
+ },
+ "te_late_start_treaty_soviet_yugoslav": {
+  "en": "The Soviet-Yugoslav Treaty",
+  "ru": "Советско-югославский договор"
+ },
+ "te_late_start_treaty_sterling_area": {
+  "en": "The Sterling Area",
+  "ru": "Стерлинговая зона"
+ },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "ru": "Швейцарский торговый флот"
+ },
+ "te_late_start_treaty_swiss_transit": {
+  "en": "The Swiss Transit Agreement",
+  "ru": "Соглашение о транзите через Швейцарию"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "ru": "Доктрина Трумэна"
+ },
+ "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "ru": "Наши войска управляют Триестом, пока Организация Объединённых Наций не найдёт губернатора. Италия и Югославия сохраняют свои претензии. В октябре 1954 года вопрос встанет снова."
+ },
+ "te_late_start_trieste_independent": {
+  "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
+  "ru": "Триест становится независимой страной. Италия и Югославия сохраняют свои претензии."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "ru": "Триест остаётся под нашим управлением. Италия и Югославия сохраняют свои претензии."
+ },
+ "te_late_start_west_germany": {
+  "en": "West Germany",
+  "ru": "Западная Германия"
+ },
+ "te_late_start_west_germany_adj": {
+  "en": "West German",
+  "ru": "западногерманский"
+ }
+}

@@ -1,0 +1,101 @@
+﻿# Replaces the main mod's file of the same path: the game starts in 1946.
+# Any scope. True after the day the game starts on. History's activate_law lines fire the law hooks on that day, so a rule
+# about laws enacted in play tests this first. Vanilla tells the start apart the same way (01_character_ideologies.txt).
+te_past_start_date = {
+	game_date > 1946.1.1
+}
+
+# Any scope. True once the first two months are over. A monthly pulse may reach a country on any day of its first month.
+te_past_start_months = {
+	game_date > 1946.3.1
+}
+
+# Country scope (a subject). True until the question about it has been put to its overlord (te_late_start_settlements). In
+# the eighth and ninth test games the AI's monthly review freed British India whole weeks before Britain was asked about
+# the partition.
+te_awaits_scripted_settlement = {
+	OR = {
+		AND = {
+			c:HND ?= this
+			NOT = { has_global_variable = te_late_start_sent_4 }
+		}
+		AND = {
+			c:TRE ?= this
+			OR = {
+				NOT = { has_global_variable = te_late_start_sent_3 }
+				AND = {
+					has_global_variable = te_late_start_trieste_waits
+					NOT = { has_global_variable = te_late_start_sent_35 }
+				}
+			}
+		}
+		AND = {
+			c:DEI ?= this
+			NOT = { has_global_variable = te_late_start_sent_9 }
+		}
+		AND = {
+			c:NEW ?= this
+			NOT = { has_global_variable = te_late_start_sent_18 }
+		}
+		# Until France and Vietnam have settled (te_vietnam_effects.txt)
+		AND = {
+			OR = {
+				c:INC ?= this
+				c:DAI ?= this
+			}
+			NOT = { has_global_variable = te_vietnam_end }
+		}
+		te_ls_indep_waits = yes
+		te_meaf46_waits = yes
+	}
+}
+
+# State scope. Land that Britain or France governs directly while the events of te_meaf46 tell its story: without this the main
+# mod's wars of independence could break out in Algeria or Kenya beside the ones the events tell.
+# Nor do Hawaii and Alaska, on the way to statehood, rise against the United States: one islander in six is Hawaiian,
+# and the islands declared their independence in July 1953 in a test game.
+te_state_awaits_scripted_settlement = {
+	OR = {
+		te_meaf46_state_waits = yes
+		AND = {
+			owner = c:USA
+			OR = {
+				state_region = s:STATE_HAWAIIAN_ISLANDS
+				state_region = s:STATE_ALASKA
+			}
+		}
+	}
+}
+
+# Any scope. India, Indonesia, China, the Balkans, Germany and Italy begin with the technology their unions need, and nothing
+# else holds the AI back. In the twenty-second test game West Germany went to war with France and Britain to unite Germany in
+# 1953, and Yugoslavia with its neighbors in 1947. In the twenty-fourth it took in Austria in February
+# 1953 (a voluntary union, probably). Within the year half of Europe was at war, and then Germany was in pieces again. So the
+# main mod asks this for such unions too. The regional unions have the next trigger. The year is a choice. Players may form
+# these unions at any time.
+te_ai_may_found_unions = {
+	game_date >= 1966.1.1
+}
+
+# Any scope. Members of the first day count from their bloc's founding: the American from 1890, the Commonwealth from 1931.
+# In the eighteenth test game the AI's United States, France and four others were one Atlantic Union five months after NATO.
+te_ai_may_count_bloc_years = {
+	game_date >= 1956.1.1
+}
+
+# Any scope. In two of the three test games of December 24, 2026 France set out in the spring of 1947 to free every colony it
+# had. In fact it gave its African colonies governments of their own from 1956 and most of them independence by 1962.
+te_ai_may_free_whole_empire = {
+	game_date >= 1956.1.1
+}
+
+# Any scope. The main mod asks this before the AI may found a power bloc. Yes until a test game shows blocs that make no sense:
+# whether the rule also stops the create_power_bloc effect, which founds the first blocs and NATO, isn't known.
+te_ai_may_found_power_blocs = {
+	always = yes
+}
+
+# Any scope. The pill, second-wave feminism, the sexual revolution and globalization are all still to come in 1946.
+te_society_changes_are_news = {
+	always = yes
+}

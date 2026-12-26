@@ -1,0 +1,6 @@
+﻿# On the United States, fading over eight years (te_late_start_hold_american_workforce). By the main mod's census 33.9 Americans in
+# 100 would work, against 30 on the first day. This makes it about 30 at first, 32 in 1950 and 33.9 from 1954
+te_late_start_home_and_college = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_working_adult_ratio_add = -0.04
+}

@@ -1,0 +1,1170 @@
+{
+ "te_ls_party_alb_agrarian": {
+  "en": "Democratic Front",
+  "zh": "民主阵线"
+ },
+ "te_ls_party_alb_communist": {
+  "en": "Communist Party of Albania",
+  "zh": "阿尔巴尼亚共产党"
+ },
+ "te_ls_party_alb_socialist": {
+  "en": "Communist Party of Albania",
+  "zh": "阿尔巴尼亚共产党"
+ },
+ "te_ls_party_arg_communist": {
+  "en": "Communist Party of Argentina",
+  "zh": "阿根廷共产党"
+ },
+ "te_ls_party_arg_conservative": {
+  "en": "National Democratic Party",
+  "zh": "全国民主党"
+ },
+ "te_ls_party_arg_liberal": {
+  "en": "Democratic Progressive Party",
+  "zh": "民主进步党"
+ },
+ "te_ls_party_arg_radical": {
+  "en": "Radical Civic Union",
+  "zh": "激进公民联盟"
+ },
+ "te_ls_party_arg_socialist": {
+  "en": "Peronist Party",
+  "zh": "庇隆党"
+ },
+ "te_ls_party_ast_agrarian": {
+  "en": "Country Party",
+  "zh": "乡村党"
+ },
+ "te_ls_party_ast_communist": {
+  "en": "Communist Party of Australia",
+  "zh": "澳大利亚共产党"
+ },
+ "te_ls_party_ast_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_ast_socialist": {
+  "en": "Labor Party",
+  "zh": "工党"
+ },
+ "te_ls_party_aus_communist": {
+  "en": "Communist Party of Austria",
+  "zh": "奥地利共产党"
+ },
+ "te_ls_party_aus_conservative": {
+  "en": "Austrian People's Party",
+  "zh": "奥地利人民党"
+ },
+ "te_ls_party_aus_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_bel_communist": {
+  "en": "Communist Party of Belgium",
+  "zh": "比利时共产党"
+ },
+ "te_ls_party_bel_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_bel_religious": {
+  "en": "Christian Social Party",
+  "zh": "基督教社会党"
+ },
+ "te_ls_party_bel_socialist": {
+  "en": "Belgian Socialist Party",
+  "zh": "比利时社会党"
+ },
+ "te_ls_party_bol_conservative": {
+  "en": "Republican Socialist Union",
+  "zh": "共和社会主义联盟"
+ },
+ "te_ls_party_bol_radical": {
+  "en": "Revolutionary Nationalist Movement",
+  "zh": "民族主义革命运动"
+ },
+ "te_ls_party_bol_socialist": {
+  "en": "Party of the Revolutionary Left",
+  "zh": "左翼革命党"
+ },
+ "te_ls_party_brz_communist": {
+  "en": "Brazilian Communist Party",
+  "zh": "巴西共产党"
+ },
+ "te_ls_party_brz_conservative": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_brz_fascist": {
+  "en": "Party of Popular Representation",
+  "zh": "人民代表党"
+ },
+ "te_ls_party_brz_liberal": {
+  "en": "National Democratic Union",
+  "zh": "全国民主联盟"
+ },
+ "te_ls_party_brz_religious": {
+  "en": "Christian Democratic Party",
+  "zh": "基督教民主党"
+ },
+ "te_ls_party_brz_socialist": {
+  "en": "Brazilian Labour Party",
+  "zh": "巴西工党"
+ },
+ "te_ls_party_bul_agrarian": {
+  "en": "Agrarian National Union",
+  "zh": "全国农民联合党"
+ },
+ "te_ls_party_bul_communist": {
+  "en": "Workers' Party",
+  "zh": "工人党"
+ },
+ "te_ls_party_bul_military": {
+  "en": "Zveno",
+  "zh": "环节社"
+ },
+ "te_ls_party_bul_socialist": {
+  "en": "Social Democratic Workers' Party",
+  "zh": "社会民主工党"
+ },
+ "te_ls_party_bur_communist": {
+  "en": "Communist Party of Burma",
+  "zh": "缅甸共产党"
+ },
+ "te_ls_party_bur_conservative": {
+  "en": "Patriots' Party",
+  "zh": "爱国者党"
+ },
+ "te_ls_party_bur_socialist": {
+  "en": "Anti-Fascist People's Freedom League",
+  "zh": "反法西斯人民自由同盟"
+ },
+ "te_ls_party_can_communist": {
+  "en": "Labor-Progressive Party",
+  "zh": "劳工进步党"
+ },
+ "te_ls_party_can_conservative": {
+  "en": "Progressive Conservative Party",
+  "zh": "进步保守党"
+ },
+ "te_ls_party_can_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_can_socialist": {
+  "en": "Co-operative Commonwealth Federation",
+  "zh": "平民合作联盟"
+ },
+ "te_ls_party_cey_communist": {
+  "en": "Communist Party of Ceylon",
+  "zh": "锡兰共产党"
+ },
+ "te_ls_party_cey_conservative": {
+  "en": "United National Party",
+  "zh": "统一国民党"
+ },
+ "te_ls_party_cey_socialist": {
+  "en": "Lanka Sama Samaja Party",
+  "zh": "兰卡平等社会党"
+ },
+ "te_ls_party_chi_agrarian": {
+  "en": "Rural Reconstruction Association",
+  "zh": "乡村建设协会"
+ },
+ "te_ls_party_chi_communist": {
+  "en": "Communist Party of China",
+  "zh": "中国共产党"
+ },
+ "te_ls_party_chi_conservative": {
+  "en": "Kuomintang",
+  "zh": "中国国民党"
+ },
+ "te_ls_party_chi_fascist": {
+  "en": "Kuomintang",
+  "zh": "中国国民党"
+ },
+ "te_ls_party_chi_liberal": {
+  "en": "China Democratic League",
+  "zh": "中国民主同盟"
+ },
+ "te_ls_party_chi_military": {
+  "en": "Kuomintang",
+  "zh": "中国国民党"
+ },
+ "te_ls_party_chi_socialist": {
+  "en": "China Democratic Socialist Party",
+  "zh": "中国民主社会党"
+ },
+ "te_ls_party_chl_agrarian": {
+  "en": "Agrarian Labor Party",
+  "zh": "农业劳动党"
+ },
+ "te_ls_party_chl_communist": {
+  "en": "Communist Party of Chile",
+  "zh": "智利共产党"
+ },
+ "te_ls_party_chl_conservative": {
+  "en": "Conservative Party",
+  "zh": "保守党"
+ },
+ "te_ls_party_chl_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_chl_radical": {
+  "en": "Radical Party",
+  "zh": "激进党"
+ },
+ "te_ls_party_chl_religious": {
+  "en": "National Falange",
+  "zh": "民族长枪党"
+ },
+ "te_ls_party_chl_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_clm_conservative": {
+  "en": "Conservative Party",
+  "zh": "保守党"
+ },
+ "te_ls_party_clm_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_cos_communist": {
+  "en": "Popular Vanguard Party",
+  "zh": "人民先锋党"
+ },
+ "te_ls_party_cos_conservative": {
+  "en": "Democratic Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_cos_liberal": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_cos_religious": {
+  "en": "National Republican Party",
+  "zh": "国家共和党"
+ },
+ "te_ls_party_cub_communist": {
+  "en": "Popular Socialist Party",
+  "zh": "人民社会党"
+ },
+ "te_ls_party_cub_conservative": {
+  "en": "Democratic Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_cub_free_trade": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_cub_liberal": {
+  "en": "Auténtico Party",
+  "zh": "真正党"
+ },
+ "te_ls_party_cub_radical": {
+  "en": "Ortodoxo Party",
+  "zh": "正统党"
+ },
+ "te_ls_party_czh_communist": {
+  "en": "Communist Party of Czechoslovakia",
+  "zh": "捷克斯洛伐克共产党"
+ },
+ "te_ls_party_czh_conservative": {
+  "en": "Democratic Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_czh_liberal": {
+  "en": "National Social Party",
+  "zh": "国家社会党"
+ },
+ "te_ls_party_czh_religious": {
+  "en": "People's Party",
+  "zh": "人民党"
+ },
+ "te_ls_party_czh_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_den_communist": {
+  "en": "Communist Party of Denmark",
+  "zh": "丹麦共产党"
+ },
+ "te_ls_party_den_conservative": {
+  "en": "Conservative People's Party",
+  "zh": "保守人民党"
+ },
+ "te_ls_party_den_liberal": {
+  "en": "Venstre",
+  "zh": "左翼党"
+ },
+ "te_ls_party_den_radical": {
+  "en": "Social Liberal Party",
+  "zh": "社会自由党"
+ },
+ "te_ls_party_den_socialist": {
+  "en": "Social Democrats",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_dom_conservative": {
+  "en": "Dominican Party",
+  "zh": "多米尼加党"
+ },
+ "te_ls_party_dom_military": {
+  "en": "Dominican Party",
+  "zh": "多米尼加党"
+ },
+ "te_ls_party_ecu_communist": {
+  "en": "Communist Party of Ecuador",
+  "zh": "厄瓜多尔共产党"
+ },
+ "te_ls_party_ecu_conservative": {
+  "en": "Conservative Party",
+  "zh": "保守党"
+ },
+ "te_ls_party_ecu_liberal": {
+  "en": "Radical Liberal Party",
+  "zh": "激进自由党"
+ },
+ "te_ls_party_ecu_socialist": {
+  "en": "Ecuadorian Socialist Party",
+  "zh": "厄瓜多尔社会党"
+ },
+ "te_ls_party_egy_conservative": {
+  "en": "Liberal Constitutional Party",
+  "zh": "自由立宪党"
+ },
+ "te_ls_party_egy_liberal": {
+  "en": "Saadist Party",
+  "zh": "萨阿德党"
+ },
+ "te_ls_party_egy_radical": {
+  "en": "Wafd Party",
+  "zh": "华夫脱党"
+ },
+ "te_ls_party_egy_religious": {
+  "en": "Muslim Brotherhood",
+  "zh": "穆斯林兄弟会"
+ },
+ "te_ls_party_fin_agrarian": {
+  "en": "Agrarian League",
+  "zh": "农民同盟"
+ },
+ "te_ls_party_fin_communist": {
+  "en": "People's Democratic League",
+  "zh": "人民民主同盟"
+ },
+ "te_ls_party_fin_conservative": {
+  "en": "National Coalition Party",
+  "zh": "民族联合党"
+ },
+ "te_ls_party_fin_liberal": {
+  "en": "National Progressive Party",
+  "zh": "国民进步党"
+ },
+ "te_ls_party_fin_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_fra_communist": {
+  "en": "French Communist Party",
+  "zh": "法国共产党"
+ },
+ "te_ls_party_fra_conservative": {
+  "en": "Republican Party of Liberty",
+  "zh": "自由共和党"
+ },
+ "te_ls_party_fra_liberal": {
+  "en": "Democratic and Socialist Union of the Resistance",
+  "zh": "抵抗运动民主社会联盟"
+ },
+ "te_ls_party_fra_military": {
+  "en": "Gaullists",
+  "zh": "戴高乐派"
+ },
+ "te_ls_party_fra_radical": {
+  "en": "Radical Party",
+  "zh": "激进党"
+ },
+ "te_ls_party_fra_religious": {
+  "en": "Popular Republican Movement",
+  "zh": "人民共和运动"
+ },
+ "te_ls_party_fra_socialist": {
+  "en": "SFIO",
+  "zh": "工人国际法国支部"
+ },
+ "te_ls_party_gbr_communist": {
+  "en": "Communist Party of Great Britain",
+  "zh": "大不列颠共产党"
+ },
+ "te_ls_party_gbr_conservative": {
+  "en": "Conservative Party",
+  "zh": "保守党"
+ },
+ "te_ls_party_gbr_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_gbr_socialist": {
+  "en": "Labour Party",
+  "zh": "工党"
+ },
+ "te_ls_party_ger_communist": {
+  "en": "Communist Party of Germany",
+  "zh": "德国共产党"
+ },
+ "te_ls_party_ger_conservative": {
+  "en": "Christian Democratic Union",
+  "zh": "基督教民主联盟"
+ },
+ "te_ls_party_ger_liberal": {
+  "en": "Free Democratic Party",
+  "zh": "自由民主党"
+ },
+ "te_ls_party_ger_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_gfr_communist": {
+  "en": "Communist Party of Germany",
+  "zh": "德国共产党"
+ },
+ "te_ls_party_gfr_conservative": {
+  "en": "Christian Democratic Union",
+  "zh": "基督教民主联盟"
+ },
+ "te_ls_party_gfr_liberal": {
+  "en": "Free Democratic Party",
+  "zh": "自由民主党"
+ },
+ "te_ls_party_gfr_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_gre_communist": {
+  "en": "Communist Party of Greece",
+  "zh": "希腊共产党"
+ },
+ "te_ls_party_gre_conservative": {
+  "en": "People's Party",
+  "zh": "人民党"
+ },
+ "te_ls_party_gre_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_gre_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_gsv_communist": {
+  "en": "Socialist Unity Party",
+  "zh": "德国统一社会党"
+ },
+ "te_ls_party_gsv_conservative": {
+  "en": "Christian Democratic Union",
+  "zh": "基督教民主联盟"
+ },
+ "te_ls_party_gsv_liberal": {
+  "en": "Liberal Democratic Party",
+  "zh": "自由民主党"
+ },
+ "te_ls_party_gsv_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_gua_radical": {
+  "en": "Revolutionary Action Party",
+  "zh": "革命行动党"
+ },
+ "te_ls_party_guk_communist": {
+  "en": "Communist Party of Germany",
+  "zh": "德国共产党"
+ },
+ "te_ls_party_guk_conservative": {
+  "en": "Christian Democratic Union",
+  "zh": "基督教民主联盟"
+ },
+ "te_ls_party_guk_liberal": {
+  "en": "Free Democratic Party",
+  "zh": "自由民主党"
+ },
+ "te_ls_party_guk_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_gus_communist": {
+  "en": "Communist Party of Germany",
+  "zh": "德国共产党"
+ },
+ "te_ls_party_gus_conservative": {
+  "en": "Christian Democratic Union",
+  "zh": "基督教民主联盟"
+ },
+ "te_ls_party_gus_liberal": {
+  "en": "Free Democratic Party",
+  "zh": "自由民主党"
+ },
+ "te_ls_party_gus_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_hnd_communist": {
+  "en": "Communist Party of India",
+  "zh": "印度共产党"
+ },
+ "te_ls_party_hnd_conservative": {
+  "en": "Unionists",
+  "zh": "联合党"
+ },
+ "te_ls_party_hnd_fascist": {
+  "en": "Hindu Mahasabha",
+  "zh": "印度教大斋会"
+ },
+ "te_ls_party_hnd_liberal": {
+  "en": "Indian National Congress",
+  "zh": "印度国民大会党"
+ },
+ "te_ls_party_hnd_religious": {
+  "en": "All-India Muslim League",
+  "zh": "全印穆斯林联盟"
+ },
+ "te_ls_party_hnd_socialist": {
+  "en": "Congress Socialist Party",
+  "zh": "国大社会党"
+ },
+ "te_ls_party_home": {
+  "en": "Its party in 1946",
+  "zh": "其1946年所属政党"
+ },
+ "te_ls_party_hun_agrarian": {
+  "en": "Independent Smallholders' Party",
+  "zh": "独立小农党"
+ },
+ "te_ls_party_hun_communist": {
+  "en": "Hungarian Communist Party",
+  "zh": "匈牙利共产党"
+ },
+ "te_ls_party_hun_radical": {
+  "en": "National Peasant Party",
+  "zh": "全国农民党"
+ },
+ "te_ls_party_hun_religious": {
+  "en": "Democratic People's Party",
+  "zh": "民主人民党"
+ },
+ "te_ls_party_hun_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_icl_agrarian": {
+  "en": "Progressive Party",
+  "zh": "进步党"
+ },
+ "te_ls_party_icl_communist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_icl_conservative": {
+  "en": "Independence Party",
+  "zh": "独立党"
+ },
+ "te_ls_party_icl_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_idn_communist": {
+  "en": "Communist Party of Indonesia",
+  "zh": "印度尼西亚共产党"
+ },
+ "te_ls_party_idn_liberal": {
+  "en": "Indonesian National Party",
+  "zh": "印度尼西亚民族党"
+ },
+ "te_ls_party_idn_religious": {
+  "en": "Masyumi",
+  "zh": "马斯友美党"
+ },
+ "te_ls_party_idn_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_ire_conservative": {
+  "en": "Fianna Fáil",
+  "zh": "共和党"
+ },
+ "te_ls_party_ire_liberal": {
+  "en": "Fine Gael",
+  "zh": "统一党"
+ },
+ "te_ls_party_ire_radical": {
+  "en": "Clann na Poblachta",
+  "zh": "共和党人党"
+ },
+ "te_ls_party_ire_socialist": {
+  "en": "Labour Party",
+  "zh": "工党"
+ },
+ "te_ls_party_irq_communist": {
+  "en": "Iraqi Communist Party",
+  "zh": "伊拉克共产党"
+ },
+ "te_ls_party_irq_conservative": {
+  "en": "Constitutional Union Party",
+  "zh": "宪法联邦党"
+ },
+ "te_ls_party_irq_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_irq_radical": {
+  "en": "Independence Party",
+  "zh": "独立党"
+ },
+ "te_ls_party_irq_socialist": {
+  "en": "National Democratic Party",
+  "zh": "民族民主党"
+ },
+ "te_ls_party_isr_communist": {
+  "en": "Maki",
+  "zh": "以色列共产党"
+ },
+ "te_ls_party_isr_conservative": {
+  "en": "Herut",
+  "zh": "自由运动党"
+ },
+ "te_ls_party_isr_liberal": {
+  "en": "General Zionists",
+  "zh": "总锡安主义者党"
+ },
+ "te_ls_party_isr_radical": {
+  "en": "Mapam",
+  "zh": "统一工人党"
+ },
+ "te_ls_party_isr_religious": {
+  "en": "United Religious Front",
+  "zh": "联合宗教阵线"
+ },
+ "te_ls_party_isr_socialist": {
+  "en": "Mapai",
+  "zh": "以色列地工人党"
+ },
+ "te_ls_party_ita_communist": {
+  "en": "Italian Communist Party",
+  "zh": "意大利共产党"
+ },
+ "te_ls_party_ita_conservative": {
+  "en": "Monarchist National Party",
+  "zh": "君主主义国家党"
+ },
+ "te_ls_party_ita_fascist": {
+  "en": "Italian Social Movement",
+  "zh": "意大利社会运动"
+ },
+ "te_ls_party_ita_free_trade": {
+  "en": "Common Man's Front",
+  "zh": "平凡人阵线"
+ },
+ "te_ls_party_ita_liberal": {
+  "en": "Italian Liberal Party",
+  "zh": "意大利自由党"
+ },
+ "te_ls_party_ita_radical": {
+  "en": "Action Party",
+  "zh": "行动党"
+ },
+ "te_ls_party_ita_religious": {
+  "en": "Christian Democracy",
+  "zh": "天主教民主党"
+ },
+ "te_ls_party_ita_socialist": {
+  "en": "Italian Socialist Party",
+  "zh": "意大利社会党"
+ },
+ "te_ls_party_jap_communist": {
+  "en": "Japanese Communist Party",
+  "zh": "日本共产党"
+ },
+ "te_ls_party_jap_conservative": {
+  "en": "Progressive Party",
+  "zh": "进步党"
+ },
+ "te_ls_party_jap_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_jap_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_leb_communist": {
+  "en": "Lebanese Communist Party",
+  "zh": "黎巴嫩共产党"
+ },
+ "te_ls_party_leb_conservative": {
+  "en": "National Bloc",
+  "zh": "民族集团"
+ },
+ "te_ls_party_leb_liberal": {
+  "en": "Constitutional Bloc",
+  "zh": "宪政集团"
+ },
+ "te_ls_party_leb_radical": {
+  "en": "Kataeb Party",
+  "zh": "长枪党"
+ },
+ "te_ls_party_leb_socialist": {
+  "en": "Progressive Socialist Party",
+  "zh": "社会进步党"
+ },
+ "te_ls_party_lib_conservative": {
+  "en": "True Whig Party",
+  "zh": "真辉格党"
+ },
+ "te_ls_party_lux_communist": {
+  "en": "Communist Party of Luxembourg",
+  "zh": "卢森堡共产党"
+ },
+ "te_ls_party_lux_liberal": {
+  "en": "Patriotic and Democratic Group",
+  "zh": "爱国民主团"
+ },
+ "te_ls_party_lux_religious": {
+  "en": "Christian Social People's Party",
+  "zh": "基督教社会人民党"
+ },
+ "te_ls_party_lux_socialist": {
+  "en": "Socialist Workers' Party",
+  "zh": "社会主义工人党"
+ },
+ "te_ls_party_mex_communist": {
+  "en": "Mexican Communist Party",
+  "zh": "墨西哥共产党"
+ },
+ "te_ls_party_mex_conservative": {
+  "en": "National Action Party",
+  "zh": "国家行动党"
+ },
+ "te_ls_party_mex_liberal": {
+  "en": "Mexican Democratic Party",
+  "zh": "墨西哥民主党"
+ },
+ "te_ls_party_mex_radical": {
+  "en": "Institutional Revolutionary Party",
+  "zh": "革命制度党"
+ },
+ "te_ls_party_mgl_communist": {
+  "en": "People's Revolutionary Party",
+  "zh": "人民革命党"
+ },
+ "te_ls_party_mgl_socialist": {
+  "en": "People's Revolutionary Party",
+  "zh": "人民革命党"
+ },
+ "te_ls_party_net_communist": {
+  "en": "Communist Party of the Netherlands",
+  "zh": "荷兰共产党"
+ },
+ "te_ls_party_net_conservative": {
+  "en": "Anti-Revolutionary Party",
+  "zh": "反革命党"
+ },
+ "te_ls_party_net_liberal": {
+  "en": "Freedom Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_net_religious": {
+  "en": "Catholic People's Party",
+  "zh": "天主教人民党"
+ },
+ "te_ls_party_net_socialist": {
+  "en": "Labour Party",
+  "zh": "工党"
+ },
+ "te_ls_party_nko_communist": {
+  "en": "Workers' Party of North Korea",
+  "zh": "北朝鲜劳动党"
+ },
+ "te_ls_party_nko_socialist": {
+  "en": "Workers' Party of North Korea",
+  "zh": "北朝鲜劳动党"
+ },
+ "te_ls_party_nor_agrarian": {
+  "en": "Farmers' Party",
+  "zh": "农民党"
+ },
+ "te_ls_party_nor_communist": {
+  "en": "Communist Party of Norway",
+  "zh": "挪威共产党"
+ },
+ "te_ls_party_nor_conservative": {
+  "en": "Høyre",
+  "zh": "右翼党"
+ },
+ "te_ls_party_nor_liberal": {
+  "en": "Venstre",
+  "zh": "左翼党"
+ },
+ "te_ls_party_nor_religious": {
+  "en": "Christian People's Party",
+  "zh": "基督教人民党"
+ },
+ "te_ls_party_nor_socialist": {
+  "en": "Labour Party",
+  "zh": "工党"
+ },
+ "te_ls_party_nzl_conservative": {
+  "en": "National Party",
+  "zh": "国家党"
+ },
+ "te_ls_party_nzl_socialist": {
+  "en": "Labour Party",
+  "zh": "工党"
+ },
+ "te_ls_party_pak_communist": {
+  "en": "Communist Party of Pakistan",
+  "zh": "巴基斯坦共产党"
+ },
+ "te_ls_party_pak_conservative": {
+  "en": "Muslim League",
+  "zh": "穆斯林联盟"
+ },
+ "te_ls_party_pak_liberal": {
+  "en": "Pakistan National Congress",
+  "zh": "巴基斯坦国民大会党"
+ },
+ "te_ls_party_pcn_communist": {
+  "en": "Communist Party of China",
+  "zh": "中国共产党"
+ },
+ "te_ls_party_pcn_socialist": {
+  "en": "Communist Party of China",
+  "zh": "中国共产党"
+ },
+ "te_ls_party_per_communist": {
+  "en": "Tudeh Party",
+  "zh": "人民党"
+ },
+ "te_ls_party_per_conservative": {
+  "en": "Democrat Party of Iran",
+  "zh": "伊朗民主党"
+ },
+ "te_ls_party_per_liberal": {
+  "en": "Iran Party",
+  "zh": "伊朗党"
+ },
+ "te_ls_party_per_socialist": {
+  "en": "Tudeh Party",
+  "zh": "人民党"
+ },
+ "te_ls_party_peu_conservative": {
+  "en": "National Alliance",
+  "zh": "全国联盟"
+ },
+ "te_ls_party_peu_fascist": {
+  "en": "Revolutionary Union",
+  "zh": "革命联盟"
+ },
+ "te_ls_party_peu_liberal": {
+  "en": "National Democratic Front",
+  "zh": "全国民主阵线"
+ },
+ "te_ls_party_peu_radical": {
+  "en": "APRA",
+  "zh": "阿普拉党"
+ },
+ "te_ls_party_peu_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_phi_communist": {
+  "en": "Democratic Alliance",
+  "zh": "民主同盟"
+ },
+ "te_ls_party_phi_conservative": {
+  "en": "Nacionalista Party",
+  "zh": "国民党"
+ },
+ "te_ls_party_phi_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_pnm_liberal": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_pnm_radical": {
+  "en": "National Revolutionary Party",
+  "zh": "国家革命党"
+ },
+ "te_ls_party_pnm_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_pol_agrarian": {
+  "en": "Polish People's Party",
+  "zh": "波兰人民党"
+ },
+ "te_ls_party_pol_communist": {
+  "en": "Polish Workers' Party",
+  "zh": "波兰工人党"
+ },
+ "te_ls_party_pol_religious": {
+  "en": "Labour Party",
+  "zh": "劳动党"
+ },
+ "te_ls_party_pol_socialist": {
+  "en": "Polish Socialist Party",
+  "zh": "波兰社会党"
+ },
+ "te_ls_party_rhs_conservative": {
+  "en": "Liberal Party",
+  "zh": "自由党"
+ },
+ "te_ls_party_rhs_liberal": {
+  "en": "United Party",
+  "zh": "统一党"
+ },
+ "te_ls_party_rhs_socialist": {
+  "en": "Rhodesia Labour Party",
+  "zh": "罗得西亚工党"
+ },
+ "te_ls_party_rom_agrarian": {
+  "en": "Ploughmen's Front",
+  "zh": "农民阵线"
+ },
+ "te_ls_party_rom_communist": {
+  "en": "Communist Party of Romania",
+  "zh": "罗马尼亚共产党"
+ },
+ "te_ls_party_rom_conservative": {
+  "en": "National Peasants' Party",
+  "zh": "全国农民党"
+ },
+ "te_ls_party_rom_liberal": {
+  "en": "National Liberal Party",
+  "zh": "民族自由党"
+ },
+ "te_ls_party_rom_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_rus_communist": {
+  "en": "Communist Party",
+  "zh": "共产党"
+ },
+ "te_ls_party_rus_socialist": {
+  "en": "Communist Party",
+  "zh": "共产党"
+ },
+ "te_ls_party_saf_communist": {
+  "en": "Communist Party of South Africa",
+  "zh": "南非共产党"
+ },
+ "te_ls_party_saf_conservative": {
+  "en": "National Party",
+  "zh": "国家党"
+ },
+ "te_ls_party_saf_liberal": {
+  "en": "United Party",
+  "zh": "统一党"
+ },
+ "te_ls_party_saf_socialist": {
+  "en": "Labour Party",
+  "zh": "工党"
+ },
+ "te_ls_party_sia_conservative": {
+  "en": "Democrat Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_sia_liberal": {
+  "en": "Constitutional Front",
+  "zh": "宪政阵线"
+ },
+ "te_ls_party_sia_socialist": {
+  "en": "Cooperative Party",
+  "zh": "合作党"
+ },
+ "te_ls_party_sko_communist": {
+  "en": "Workers' Party of South Korea",
+  "zh": "南朝鲜劳动党"
+ },
+ "te_ls_party_sko_conservative": {
+  "en": "National Association",
+  "zh": "国民协会"
+ },
+ "te_ls_party_sko_liberal": {
+  "en": "Korea Democratic Party",
+  "zh": "韩国民主党"
+ },
+ "te_ls_party_sko_military": {
+  "en": "Korea Independence Party",
+  "zh": "韩国独立党"
+ },
+ "te_ls_party_sko_socialist": {
+  "en": "People's Party",
+  "zh": "人民党"
+ },
+ "te_ls_party_sud_conservative": {
+  "en": "Umma Party",
+  "zh": "乌玛党"
+ },
+ "te_ls_party_sud_liberal": {
+  "en": "Ashigga Party",
+  "zh": "兄弟党"
+ },
+ "te_ls_party_swe_agrarian": {
+  "en": "Farmers' League",
+  "zh": "农民同盟"
+ },
+ "te_ls_party_swe_communist": {
+  "en": "Communist Party of Sweden",
+  "zh": "瑞典共产党"
+ },
+ "te_ls_party_swe_conservative": {
+  "en": "National Organization of the Right",
+  "zh": "右翼全国组织"
+ },
+ "te_ls_party_swe_liberal": {
+  "en": "People's Party",
+  "zh": "人民党"
+ },
+ "te_ls_party_swe_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_swi_agrarian": {
+  "en": "Party of Farmers, Traders and Independents",
+  "zh": "农民、手工业者和市民党"
+ },
+ "te_ls_party_swi_communist": {
+  "en": "Swiss Party of Labour",
+  "zh": "瑞士劳动党"
+ },
+ "te_ls_party_swi_radical": {
+  "en": "Free Democratic Party",
+  "zh": "自由民主党"
+ },
+ "te_ls_party_swi_religious": {
+  "en": "Conservative People's Party",
+  "zh": "保守人民党"
+ },
+ "te_ls_party_swi_socialist": {
+  "en": "Social Democratic Party",
+  "zh": "社会民主党"
+ },
+ "te_ls_party_syr_communist": {
+  "en": "Syrian Communist Party",
+  "zh": "叙利亚共产党"
+ },
+ "te_ls_party_syr_conservative": {
+  "en": "National Bloc",
+  "zh": "民族集团"
+ },
+ "te_ls_party_syr_liberal": {
+  "en": "People's Party",
+  "zh": "人民党"
+ },
+ "te_ls_party_syr_radical": {
+  "en": "Ba'ath Party",
+  "zh": "复兴党"
+ },
+ "te_ls_party_tur_conservative": {
+  "en": "Republican People's Party",
+  "zh": "共和人民党"
+ },
+ "te_ls_party_tur_free_trade": {
+  "en": "Democrat Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_tur_liberal": {
+  "en": "Democrat Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_tur_military": {
+  "en": "Republican People's Party",
+  "zh": "共和人民党"
+ },
+ "te_ls_party_uru_communist": {
+  "en": "Communist Party",
+  "zh": "共产党"
+ },
+ "te_ls_party_uru_conservative": {
+  "en": "National Party",
+  "zh": "国家党"
+ },
+ "te_ls_party_uru_liberal": {
+  "en": "Colorado Party",
+  "zh": "红党"
+ },
+ "te_ls_party_uru_religious": {
+  "en": "Civic Union",
+  "zh": "公民联盟"
+ },
+ "te_ls_party_uru_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_usa_communist": {
+  "en": "Communist Party USA",
+  "zh": "美国共产党"
+ },
+ "te_ls_party_usa_conservative": {
+  "en": "Republican Party",
+  "zh": "共和党"
+ },
+ "te_ls_party_usa_liberal": {
+  "en": "Democratic Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_usa_radical": {
+  "en": "Progressive Party",
+  "zh": "进步党"
+ },
+ "te_ls_party_usa_socialist": {
+  "en": "Socialist Party of America",
+  "zh": "美国社会党"
+ },
+ "te_ls_party_vnm_communist": {
+  "en": "Viet Minh",
+  "zh": "越南独立同盟会"
+ },
+ "te_ls_party_vnm_conservative": {
+  "en": "Nationalist Party",
+  "zh": "国民党"
+ },
+ "te_ls_party_vnm_liberal": {
+  "en": "Democratic Party",
+  "zh": "民主党"
+ },
+ "te_ls_party_vnm_socialist": {
+  "en": "Socialist Party",
+  "zh": "社会党"
+ },
+ "te_ls_party_vnz_communist": {
+  "en": "Communist Party of Venezuela",
+  "zh": "委内瑞拉共产党"
+ },
+ "te_ls_party_vnz_liberal": {
+  "en": "Democratic Republican Union",
+  "zh": "民主共和联盟"
+ },
+ "te_ls_party_vnz_religious": {
+  "en": "COPEI",
+  "zh": "基督教社会党"
+ },
+ "te_ls_party_vnz_socialist": {
+  "en": "Democratic Action",
+  "zh": "民主行动党"
+ },
+ "te_ls_party_yug_communist": {
+  "en": "Communist Party of Yugoslavia",
+  "zh": "南斯拉夫共产党"
+ },
+ "te_ls_party_yug_socialist": {
+  "en": "Communist Party of Yugoslavia",
+  "zh": "南斯拉夫共产党"
+ }
+}

@@ -339,6 +339,23 @@ currency_peg = {
 						value = -40
 					}
 				}
+				# A country whose own money others hold: a pegger cannot be an anchor
+				# (te_mon_can_be_anchor), so its peg would end every peg on it. France
+				# lost the franc zone this way within nine days of a 1946 start.
+				if = {
+					limit = {
+						any_scope_treaty = {
+							any_scope_article = {
+								has_type = currency_peg
+								target_country = scope:source_country
+							}
+						}
+					}
+					add = {
+						desc = "te_ai_peg_own_peggers"
+						value = -200
+					}
+				}
 			}
 			# --- the ANCHOR'S side: cheap to grant ------------------------------
 			else = {

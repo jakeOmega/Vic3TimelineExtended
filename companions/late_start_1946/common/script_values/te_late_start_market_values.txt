@@ -1,0 +1,364 @@
+﻿# Country scope: what te_late_start_log_markets prints. Its market's price of each good, as a share above or below the base
+
+te_late_start_price_grain = { value = market.mg:grain.market_goods_pricier }
+te_late_start_price_meat = { value = market.mg:meat.market_goods_pricier }
+te_late_start_price_fruit = { value = market.mg:fruit.market_goods_pricier }
+te_late_start_price_fish = { value = market.mg:fish.market_goods_pricier }
+te_late_start_price_groceries = { value = market.mg:groceries.market_goods_pricier }
+te_late_start_price_sugar = { value = market.mg:sugar.market_goods_pricier }
+te_late_start_price_liquor = { value = market.mg:liquor.market_goods_pricier }
+te_late_start_price_tobacco = { value = market.mg:tobacco.market_goods_pricier }
+te_late_start_price_coffee = { value = market.mg:coffee.market_goods_pricier }
+te_late_start_price_tea = { value = market.mg:tea.market_goods_pricier }
+te_late_start_price_clothes = { value = market.mg:clothes.market_goods_pricier }
+te_late_start_price_fabric = { value = market.mg:fabric.market_goods_pricier }
+te_late_start_price_furniture = { value = market.mg:furniture.market_goods_pricier }
+te_late_start_price_paper = { value = market.mg:paper.market_goods_pricier }
+te_late_start_price_services = { value = market.mg:services.market_goods_pricier }
+te_late_start_price_transportation = { value = market.mg:transportation.market_goods_pricier }
+te_late_start_price_electricity = { value = market.mg:electricity.market_goods_pricier }
+te_late_start_price_automobiles = { value = market.mg:automobiles.market_goods_pricier }
+te_late_start_price_telephones = { value = market.mg:telephones.market_goods_pricier }
+te_late_start_price_radios = { value = market.mg:radios.market_goods_pricier }
+te_late_start_price_wood = { value = market.mg:wood.market_goods_pricier }
+te_late_start_price_coal = { value = market.mg:coal.market_goods_pricier }
+te_late_start_price_iron = { value = market.mg:iron.market_goods_pricier }
+te_late_start_price_steel = { value = market.mg:steel.market_goods_pricier }
+te_late_start_price_copper = { value = market.mg:copper.market_goods_pricier }
+te_late_start_price_lead = { value = market.mg:lead.market_goods_pricier }
+te_late_start_price_sulfur = { value = market.mg:sulfur.market_goods_pricier }
+te_late_start_price_oil = { value = market.mg:oil.market_goods_pricier }
+te_late_start_price_rubber = { value = market.mg:rubber.market_goods_pricier }
+te_late_start_price_glass = { value = market.mg:glass.market_goods_pricier }
+te_late_start_price_tools = { value = market.mg:tools.market_goods_pricier }
+te_late_start_price_engines = { value = market.mg:engines.market_goods_pricier }
+te_late_start_price_fertilizer = { value = market.mg:fertilizer.market_goods_pricier }
+te_late_start_price_explosives = { value = market.mg:explosives.market_goods_pricier }
+te_late_start_price_dye = { value = market.mg:dye.market_goods_pricier }
+te_late_start_price_porcelain = { value = market.mg:porcelain.market_goods_pricier }
+te_late_start_price_steamers = { value = market.mg:steamers.market_goods_pricier }
+te_late_start_price_merchant_marine = { value = market.mg:merchant_marine.market_goods_pricier }
+te_late_start_price_consumer_appliances = { value = market.mg:consumer_appliances.market_goods_pricier }
+te_late_start_price_small_arms = { value = market.mg:small_arms.market_goods_pricier }
+te_late_start_price_ammunition = { value = market.mg:ammunition.market_goods_pricier }
+te_late_start_price_artillery = { value = market.mg:artillery.market_goods_pricier }
+te_late_start_price_tanks = { value = market.mg:tanks.market_goods_pricier }
+te_late_start_price_aeroplanes = { value = market.mg:aeroplanes.market_goods_pricier }
+te_late_start_price_tourism = { value = market.mg:tourism.market_goods_pricier }
+
+# Building levels by group, and the same levels counted by how full they are
+
+te_late_start_levels_manufacturing = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_manufacturing }
+		add = level
+	}
+}
+
+te_late_start_staffed_manufacturing = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_manufacturing }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+# Without the subsistence farms, which are of the same group and mostly stand empty
+te_late_start_levels_agriculture = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_building_group = bg_agriculture
+			is_subsistence_building = no
+		}
+		add = level
+	}
+}
+
+te_late_start_staffed_agriculture = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_building_group = bg_agriculture
+			is_subsistence_building = no
+		}
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_mining = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_mining }
+		add = level
+	}
+}
+
+te_late_start_staffed_mining = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_mining }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_oil_extraction = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_oil_extraction }
+		add = level
+	}
+}
+
+te_late_start_staffed_oil_extraction = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_oil_extraction }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_logging = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_logging }
+		add = level
+	}
+}
+
+te_late_start_staffed_logging = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_logging }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_service = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_service }
+		add = level
+	}
+}
+
+te_late_start_staffed_service = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_service }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_power = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_power }
+		add = level
+	}
+}
+
+te_late_start_staffed_power = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_power }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_government = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_government }
+		add = level
+	}
+}
+
+te_late_start_staffed_government = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_government }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_trade = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_trade }
+		add = level
+	}
+}
+
+te_late_start_staffed_trade = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_trade }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+# What te_late_start_log_ports prints: a country's port levels, those with staff, and those in ports short of an input
+te_late_start_ports_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_port }
+		add = level
+	}
+}
+
+te_late_start_ports_staffed = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_port }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_ports_short = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_building_type = building_port
+			building_has_goods_shortage = yes
+		}
+		add = level
+	}
+}
+
+te_late_start_ports_quarter = {
+	value = te_late_start_ports_levels
+	divide = 4
+}
+
+te_late_start_levels_infrastructure = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_infrastructure }
+		add = level
+	}
+}
+
+te_late_start_staffed_infrastructure = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_infrastructure }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_owner_buildings = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_owner_buildings }
+		add = level
+	}
+}
+
+te_late_start_staffed_owner_buildings = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_owner_buildings }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_construction = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_construction }
+		add = level
+	}
+}
+
+# Two thirds of a country's construction sectors (te_late_start_log_builders)
+te_late_start_builders_most = {
+	value = te_late_start_levels_construction
+	multiply = 0.667
+}
+
+te_late_start_staffed_construction = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_construction }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_army = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_army }
+		add = level
+	}
+}
+
+te_late_start_staffed_army = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_army }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_levels_navy = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_navy }
+		add = level
+	}
+}
+
+te_late_start_staffed_navy = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_group = bg_navy }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}

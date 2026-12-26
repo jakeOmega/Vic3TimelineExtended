@@ -1,0 +1,188 @@
+﻿# The people of each country's part of the Punjab, for the partition's self-check in zz_te_late_start_on_actions.txt
+
+te_late_start_punjab_india_people = {
+	value = 0
+	s:STATE_PUNJAB = {
+		every_scope_state = {
+			if = {
+				limit = { c:HND ?= owner }
+				add = state_population
+			}
+		}
+	}
+}
+
+te_late_start_punjab_pakistan_people = {
+	value = 0
+	s:STATE_PUNJAB = {
+		every_scope_state = {
+			if = {
+				limit = { c:PAK ?= owner }
+				add = state_population
+			}
+		}
+	}
+}
+
+# The people Amritsar still lacks after the partition, and its farmers whom the province's fields don't hold
+# (te_late_start_people_amritsar)
+te_late_start_amritsar_room = {
+	value = 700000
+	subtract = te_late_start_punjab_india_people
+	min = 0
+}
+te_late_start_amritsar_farmers = { value = 700000 }
+
+# State scope, Pakistan's Punjab: the people who may cross, at least one
+te_late_start_punjab_may_cross = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			OR = {
+				religion = rel:hindu
+				religion = rel:sikh
+			}
+		}
+		add = total_size
+	}
+	min = 1
+}
+
+# Pop scope, one of theirs: its part of local te_ls_to_cross, at most half the pop
+te_late_start_punjab_pop_part = {
+	value = local_var:te_ls_to_cross
+	divide = local_var:te_ls_may_cross
+	max = 0.5
+	multiply = total_size
+	floor = yes
+}
+
+# Country scope: what te_late_start_log_census prints
+
+te_late_start_census_gdp = { value = gdp }
+te_late_start_census_people = { value = total_population }
+te_late_start_census_sol = { value = average_sol }
+te_late_start_census_peasants = { value = "pop_type_percent_country(pop_type:peasants)" }
+te_late_start_census_literacy = { value = literacy_rate }
+
+# Country scope: what te_late_start_log_budgets prints. Income and expenses are a week's
+te_late_start_budget_gold = { value = gold_reserves }
+te_late_start_budget_gold_limit = { value = gold_reserves_limit }
+te_late_start_budget_debt = { value = principal }
+te_late_start_budget_credit = { value = credit }
+te_late_start_budget_income = { value = income }
+te_late_start_budget_expenses = { value = total_expenses }
+te_late_start_budget_made = { value = produced_bureaucracy }
+te_late_start_budget_used = { value = bureaucracy_usage }
+
+# The average person's wealth level
+te_late_start_census_wealth = {
+	value = 0
+	every_scope_pop = {
+		add = {
+			value = wealth
+			multiply = total_size
+		}
+	}
+	divide = {
+		value = total_population
+		min = 1
+	}
+}
+
+# The share of workers with no workplace. The engine's rate is over all people, so it is divided by the main mod's count
+# of the workers in each state (te_state_workforce_share, a quarter until the state is first counted).
+te_late_start_census_idle = {
+	value = 0
+	every_scope_state = {
+		add = {
+			value = state_unemployment_rate
+			multiply = state_population
+		}
+	}
+	divide = {
+		value = te_late_start_census_workers
+		min = 1
+	}
+}
+te_late_start_census_workers = {
+	value = 0
+	every_scope_state = {
+		add = {
+			value = te_state_workforce_share
+			multiply = state_population
+		}
+	}
+}
+
+# State scope: for te_late_start_log_idle
+te_late_start_state_idle = {
+	value = te_state_unemployment_share
+}
+te_late_start_state_people = {
+	value = state_population
+}
+te_late_start_state_land = {
+	value = arable_land
+}
+te_late_start_state_free_land = {
+	value = free_arable_land
+}
+
+# The American loan to Britain, by British GDP, and the dollars that ran out when the pound became convertible in 1947
+te_late_start_loan_amount = {
+	value = gdp
+	multiply = 0.09
+}
+te_late_start_dollars_lost = {
+	value = gdp
+	multiply = -0.025
+}
+te_late_start_dollars_all_lost = {
+	value = gdp
+	multiply = -0.07
+}
+
+# For te_late_start_log_money
+te_late_start_money_inflation = {
+	value = 0
+	if = {
+		limit = { has_variable = te_inflation }
+		add = var:te_inflation
+	}
+}
+te_late_start_money_expected = {
+	value = 0
+	if = {
+		limit = { has_variable = te_inflation_expected }
+		add = var:te_inflation_expected
+	}
+}
+te_late_start_money_rate = {
+	value = 0
+	if = {
+		limit = { has_variable = te_policy_rate }
+		add = var:te_policy_rate
+	}
+}
+te_late_start_money_tied = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mon_anchor_kind }
+		add = var:te_mon_anchor_kind
+	}
+}
+te_late_start_money_cycle = {
+	value = 0
+	if = {
+		limit = { has_variable = finance_cycle_value }
+		add = var:finance_cycle_value
+	}
+}
+
+# State scope: devastation in points, for the war damage self-checks
+
+te_late_start_devastation_points = {
+	value = devastation
+	multiply = 100
+}

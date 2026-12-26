@@ -1,0 +1,1193 @@
+﻿namespace = te_meaf46
+
+# Egypt, the Sudan and Libya (docs/middle_east_africa_method.md)
+
+# Britain, October 1946: the garrisons in Cairo and Alexandria
+te_meaf46.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.30.t
+	desc = te_meaf46.30.d
+	flavor = te_meaf46.30.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_british_in_egypt = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.30.a
+		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_meaf46_canal_garrison }
+		add_modifier = { name = te_meaf46_canal_garrison months = 60 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.30.b
+		custom_tooltip = {
+			text = te_meaf46_tt_british_leave
+			te_meaf46_british_leave = yes
+		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_egypt_given_up }
+		add_modifier = { name = te_meaf46_egypt_given_up months = 36 }
+		te_meaf46_relations = { TAG = EGY VALUE = 50 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { ig:ig_trade_unions ?= { is_in_government = yes } }
+				add = 1
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.30.c
+		te_ecw_drop_modifier = { NAME = te_meaf46_canal_garrison }
+		add_modifier = { name = te_meaf46_canal_garrison months = 60 }
+		c:EGY = {
+			add_radicals = { value = large_radicals }
+			set_variable = te_meaf46_citadel
+		}
+		te_meaf46_relations = { TAG = EGY VALUE = -40 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt, October 1951: the treaty of 1936
+te_meaf46.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.31.t
+	desc = te_meaf46.31.d
+	flavor = te_meaf46.31.f
+
+	event_image = { texture = "gfx/event_pictures/nationalist_backlash_flags.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		te_meaf46_british_in_egypt = yes
+		is_subject = no
+		is_revolutionary = no
+		is_at_war = no
+		has_law = law_type:law_monarchy
+		te_meaf46_officers_govern = no
+	}
+
+	option = {
+		name = te_meaf46.31.a
+		custom_tooltip = {
+			text = te_meaf46_tt_abrogate
+			te_meaf46_abrogate = yes
+		}
+		add_loyalists = { value = large_radicals }
+		add_modifier = { name = te_meaf46_canal_struggle months = 18 }
+		te_meaf46_relations = { TAG = GBR VALUE = -50 }
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.31.b
+		default_option = yes
+		add_radicals = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_talks_go_on months = 24 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.31.c
+		custom_tooltip = {
+			text = te_meaf46_tt_joint_command
+			set_global_variable = { name = te_meaf46_command value = 1 }
+		}
+		add_radicals = { value = very_large_radicals }
+		add_modifier = { name = te_meaf46_joint_command months = 60 }
+		te_meaf46_relations = { TAG = GBR VALUE = 40 }
+		te_meaf46_relations = { TAG = USA VALUE = 40 }
+		te_meaf46_relations = { TAG = RUS VALUE = -30 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Britain, January 1952: the police barracks at Ismailia
+te_meaf46.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.32.t
+	desc = te_meaf46.32.d
+	flavor = te_meaf46.32.f
+
+	event_image = { texture = "gfx/event_pictures/police_brutality_protest.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_british_in_egypt = yes
+		has_global_variable = te_meaf46_abrogated
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.32.a
+		custom_tooltip = {
+			text = te_meaf46_tt_ismailia
+			set_global_variable = { name = te_meaf46_ismailia value = 1 }
+			c:EGY = { trigger_event = { id = te_meaf46.33 days = 1 popup = yes } }
+		}
+		change_infamy = 3
+		te_meaf46_relations = { TAG = EGY VALUE = -40 }
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.32.b
+		default_option = yes
+		add_modifier = { name = te_meaf46_canal_siege months = 12 }
+		te_meaf46_relations = { TAG = EGY VALUE = -15 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.32.c
+		add_modifier = { name = te_meaf46_behind_the_wire months = 24 }
+		c:EGY = { add_loyalists = { value = 0.05 } }
+		te_meaf46_relations = { TAG = EGY VALUE = 5 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt, the day after: Cairo burns
+te_meaf46.33 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.33.t
+	desc = te_meaf46.33.d
+	flavor = te_meaf46.33.f
+
+	event_image = { texture = "gfx/event_pictures/assembly_building_fire.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent with the battle it follows
+		c:EGY ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_meaf46_ismailia
+		has_law = law_type:law_monarchy
+		te_meaf46_officers_govern = no
+	}
+
+	option = {
+		name = te_meaf46.33.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_cairo_burnt months = 18 }
+		ig:ig_petty_bourgeoisie ?= { remove_ruling_interest_group = yes }
+		add_radicals = { value = large_radicals }
+		add_modifier = { name = te_meaf46_kings_cabinets months = 12 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.33.b
+		add_modifier = { name = te_meaf46_cairo_burnt months = 18 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = GBR VALUE = -40 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.33.c
+		add_modifier = { name = te_meaf46_cairo_burnt months = 12 }
+		te_meaf46_relations = { TAG = GBR VALUE = 20 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		add_radicals = { value = large_radicals }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Egypt, July 1952: the Free Officers
+te_meaf46.34 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.34.t
+	desc = te_meaf46.34.d
+	flavor = te_meaf46.34.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_strongman.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		te_meaf46_officers_ready = yes
+	}
+
+	option = {
+		name = te_meaf46.34.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_king_sails
+			te_meaf46_king_sails = yes
+		}
+		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		ig:ig_landowners ?= { remove_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { remove_ruling_interest_group = yes }
+		add_modifier = { name = te_meaf46_command_council months = 24 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.34.b
+		custom_tooltip = {
+			text = te_meaf46_tt_republic
+			te_meaf46_make_republic = yes
+		}
+		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		ig:ig_landowners ?= { remove_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { remove_ruling_interest_group = yes }
+		add_radicals = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_command_council months = 24 }
+		te_meaf46_relations = { TAG = ARA VALUE = -20 }
+		te_meaf46_relations = { TAG = IRQ VALUE = -20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -15 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.34.c
+		custom_tooltip = {
+			text = te_meaf46_tt_officers_caught
+			set_global_variable = { name = te_meaf46_officers value = 3 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = large_radicals }
+		add_modifier = { name = te_meaf46_plot_stopped months = 36 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { legitimacy >= 60 }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.34.e
+		custom_tooltip = {
+			text = te_meaf46_tt_officers_bargain
+			set_global_variable = { name = te_meaf46_officers value = 4 }
+		}
+		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_king_bargains months = 36 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt, September 1952: no more than two hundred acres
+te_meaf46.35 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.35.t
+	desc = te_meaf46.35.d
+	flavor = te_meaf46.35.f
+
+	event_image = { texture = "gfx/event_pictures/planning_bureau.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		is_revolutionary = no
+		te_meaf46_officers_govern = yes
+		has_law = law_type:law_tenant_farmers
+	}
+
+	option = {
+		name = te_meaf46.35.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_homesteading AS = te_enact_law }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = large_radicals pop_type = peasants }
+		add_modifier = { name = te_meaf46_land_handed_out months = 60 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.35.b
+		add_treasury = { value = gdp multiply = 0.01 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_land_tax months = 48 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.35.c
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = large_radicals pop_type = peasants }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt, June 1953: a throne with a child on it
+te_meaf46.36 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.36.t
+	desc = te_meaf46.36.d
+	flavor = te_meaf46.36.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		is_revolutionary = no
+		global_var:te_meaf46_officers ?= 1
+		has_law = law_type:law_monarchy
+	}
+
+	option = {
+		name = te_meaf46.36.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_republic
+			te_meaf46_make_republic = yes
+		}
+		add_modifier = { name = te_meaf46_republic_declared months = 36 }
+		te_meaf46_relations = { TAG = ARA VALUE = -10 }
+		te_meaf46_relations = { TAG = IRQ VALUE = -10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.36.b
+		custom_tooltip = {
+			text = te_meaf46_tt_officers_leave
+			set_global_variable = { name = te_meaf46_officers value = 5 }
+		}
+		ig:ig_armed_forces ?= { remove_ruling_interest_group = yes }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = medium_radicals }
+		te_ecw_drop_modifier = { NAME = te_meaf46_back_to_barracks }
+		add_modifier = { name = te_meaf46_back_to_barracks months = 60 }
+		te_meaf46_relations = { TAG = GBR VALUE = 20 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Egypt, March 1954: Naguib or Nasser
+te_meaf46.37 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.37.t
+	desc = te_meaf46.37.d
+	flavor = te_meaf46.37.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		is_revolutionary = no
+		ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib }
+	}
+
+	option = {
+		name = te_meaf46.37.a
+		custom_tooltip = {
+			text = te_meaf46_tt_nasser
+			te_meaf46_seat_new = { WHO = te_meaf46_EGY_gamal_abdel_nasser }
+		}
+		te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }
+		add_radicals = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_nasser_rules months = 60 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.37.b
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		ig:ig_armed_forces ?= { remove_ruling_interest_group = yes }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_back_to_barracks }
+		add_modifier = { name = te_meaf46_back_to_barracks months = 60 }
+		te_meaf46_relations = { TAG = GBR VALUE = 15 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.37.c
+		default_option = yes
+		add_modifier = { name = te_meaf46_two_heads months = 24 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Egypt, October 1954: eight shots in Alexandria
+te_meaf46.38 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.38.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.38.d_shared
+				trigger = { ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib } }
+			}
+			desc = te_meaf46.38.d
+		}
+	}
+	flavor = te_meaf46.38.f
+
+	event_image = { texture = "gfx/event_pictures/terrorist_attack_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		is_revolutionary = no
+		OR = {
+			ruler ?= { has_template = te_meaf46_EGY_gamal_abdel_nasser }
+			ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib }
+		}
+		NOT = { has_modifier = te_meaf46_back_to_barracks }
+	}
+
+	option = {
+		name = te_meaf46.38.a
+		custom_tooltip = {
+			text = te_meaf46_tt_brotherhood
+			ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		}
+		ig:ig_devout ?= { remove_ruling_interest_group = yes }
+		add_radicals = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_brotherhood_banned months = 60 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.38.b
+		default_option = yes
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_loyalists = { value = medium_radicals }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.38.c
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_pardon months = 36 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, October 1954 or sooner: seventy thousand men beside a canal
+te_meaf46.39 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.39.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.39.d_again
+				trigger = { has_global_variable = te_late_start_refused_canal_base }
+			}
+			desc = te_meaf46.39.d
+		}
+	}
+	flavor = te_meaf46.39.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between [3 calls]
+		c:GBR ?= this
+		te_meaf46_british_in_egypt = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.39.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_twenty_months
+			te_meaf46_twenty_months = yes
+		}
+		add_modifier = { name = te_meaf46_right_of_return months = 84 }
+		te_meaf46_relations = { TAG = EGY VALUE = 30 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.39.b
+		custom_tooltip = {
+			text = te_meaf46_tt_british_leave
+			te_meaf46_british_leave = yes
+		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_egypt_given_up }
+		add_modifier = { name = te_meaf46_egypt_given_up months = 36 }
+		te_meaf46_relations = { TAG = EGY VALUE = 50 }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.39.c
+		te_late_start_ask_once_more = { WHAT = canal_base SENT = te_meaf46_sent_39 }
+		hidden_effect = {
+			c:EGY ?= { te_ecw_forget = { NAME = te_meaf46_raided_once } }
+		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_canal_garrison }
+		add_modifier = { name = te_meaf46_canal_garrison months = 60 }
+		c:EGY = { add_radicals = { value = large_radicals } }
+		te_meaf46_relations = { TAG = EGY VALUE = -40 }
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { c:EGY ?= { is_at_war = yes } }
+				add = 4
+			}
+		}
+	}
+}
+
+# Britain, February 1953: the Sudan
+te_meaf46.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.40.t
+	desc = te_meaf46.40.d
+	flavor = te_meaf46.40.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		is_revolutionary = no
+		c:SUD ?= { is_subject_of = c:GBR }
+		exists = c:EGY
+	}
+
+	option = {
+		name = te_meaf46.40.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_sudan_chooses
+			set_global_variable = { name = te_meaf46_sudan value = 1 }
+		}
+		c:SUD = {
+			add_liberty_desire = -20
+			add_loyalists = { value = medium_radicals }
+		}
+		te_meaf46_relations = { TAG = EGY VALUE = 25 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.40.b
+		custom_tooltip = {
+			text = te_meaf46_tt_sudan_free
+			te_meaf46_free = { TAG = SUD FROM = GBR }
+			te_meaf46_houses = { STATE = STATE_BLUE_NILE TAG = SUD LEVELS = 3 }
+		}
+		te_meaf46_relations = { TAG = SUD VALUE = 40 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.40.c
+		custom_tooltip = {
+			text = te_meaf46_tt_sudan_kept
+			set_global_variable = { name = te_meaf46_settled_SUD value = 1 }
+		}
+		c:SUD = {
+			add_liberty_desire = 20
+			add_radicals = { value = large_radicals }
+		}
+		te_meaf46_relations = { TAG = EGY VALUE = -30 }
+		te_meaf46_relations = { TAG = SUD VALUE = -30 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Sudan, December 1955: neither Egypt nor Britain
+te_meaf46.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.41.t
+	desc = te_meaf46.41.d
+	flavor = te_meaf46.41.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SUD ?= this
+		is_subject_of = c:GBR
+		global_var:te_meaf46_sudan ?= 1
+	}
+
+	option = {
+		name = te_meaf46.41.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_sudan_free
+			te_meaf46_free = { TAG = SUD FROM = GBR }
+			te_meaf46_houses = { STATE = STATE_BLUE_NILE TAG = SUD LEVELS = 3 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+		te_meaf46_relations = { TAG = GBR VALUE = 20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.41.b
+		trigger = {
+			c:EGY ?= { is_subject = no }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_sudan_union
+			te_meaf46_union_with_egypt = yes
+		}
+		te_meaf46_relations = { TAG = EGY VALUE = 50 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		add_radicals = { value = large_radicals }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.41.c
+		custom_tooltip = {
+			text = te_meaf46_tt_sudan_dominion
+			change_subject_type = subject_type_dominion
+			set_global_variable = { name = te_meaf46_settled_SUD value = 1 }
+		}
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = GBR VALUE = 30 }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Egypt, September 1955: guns for cotton
+te_meaf46.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.42.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.42.d_west
+				trigger = { NOT = { c:CZH ?= { te_ecw_in_moscows_camp = yes } } }
+			}
+			triggered_desc = {
+				desc = te_meaf46.42.d_quiet
+				trigger = { OR = { NOT = { exists = c:ISR } NOT = { te_meaf46_holds = { STATE = STATE_PALESTINE } } } }
+			}
+			desc = te_meaf46.42.d
+		}
+	}
+	flavor = te_meaf46.42.f
+
+	event_image = { texture = "gfx/event_pictures/joint_military_exercises.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:EGY ?= this
+		is_subject = no
+		is_revolutionary = no
+		NOT = { has_global_variable = te_meaf46_command }
+	}
+
+	option = {
+		name = te_meaf46.42.a
+		trigger = {
+			c:CZH ?= {
+				te_ecw_in_moscows_camp = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		add_modifier = { name = te_meaf46_prague_arms months = 60 }
+		add_treasury = { value = gdp multiply = -0.02 }
+		te_ecw_raise_tension = { BY = 5 }
+		te_meaf46_relations = { TAG = CZH VALUE = 30 }
+		te_meaf46_relations = { TAG = RUS VALUE = 40 }
+		te_meaf46_relations = { TAG = USA VALUE = -25 }
+		te_meaf46_relations = { TAG = GBR VALUE = -25 }
+		te_meaf46_relations = { TAG = ISR VALUE = -30 }
+		ai_chance = {
+			base = 13
+			modifier = {
+				trigger = { te_meaf46_british_in_egypt = yes }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.42.b
+		trigger = {
+			exists = c:USA
+		}
+		add_modifier = { name = te_meaf46_american_rifles months = 48 }
+		add_treasury = { value = gdp multiply = -0.005 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.42.c
+		default_option = yes
+		add_modifier = { name = te_meaf46_dam_first months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, November 1949: the Italian colonies come to a vote
+te_meaf46.50 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.50.t
+	desc = te_meaf46.50.d
+	flavor = te_meaf46.50.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_holds = { STATE = STATE_TRIPOLI }
+		te_meaf46_holds = { STATE = STATE_LIBYA }
+		is_revolutionary = no
+		NOT = { exists = c:LBY }
+	}
+
+	option = {
+		name = te_meaf46.50.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_libya_promised
+			set_global_variable = { name = te_meaf46_libya value = 1 }
+		}
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.50.b
+		trigger = {
+			c:ITA ?= {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_libya_split
+			te_meaf46_split_libya = yes
+		}
+		change_infamy = 3
+		te_meaf46_relations = { TAG = ITA VALUE = 40 }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_meaf46.50.c
+		custom_tooltip = {
+			text = te_meaf46_tt_libya_kept
+			set_global_variable = { name = te_meaf46_libya value = 3 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_TRIPOLI }
+			add_radicals_in_state = { value = 0.25 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_LIBYA }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		change_infamy = 5
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# France, 1951: the Fezzan
+te_meaf46.51 = {
+	type = country_event
+	placement = ROOT
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+
+	title = te_meaf46.51.t
+	desc = te_meaf46.51.d
+	flavor = te_meaf46.51.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		global_var:te_meaf46_libya ?= 1
+		is_revolutionary = no
+		te_meaf46_holds = { STATE = STATE_LIBYAN_DESERT }
+	}
+
+	option = {
+		name = te_meaf46.51.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_fezzan_joins
+			set_global_variable = { name = te_meaf46_fezzan value = 1 }
+		}
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_meaf46.51.b
+		custom_tooltip = {
+			text = te_meaf46_tt_fezzan_stays
+			set_global_variable = { name = te_meaf46_fezzan value = 2 }
+		}
+		change_infamy = 3
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		te_meaf46_relations = { TAG = EGY VALUE = -15 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.51.c
+		custom_tooltip = {
+			text = te_meaf46_tt_fezzan_joins
+			set_global_variable = { name = te_meaf46_fezzan value = 1 }
+		}
+		add_modifier = { name = te_meaf46_sebha_airstrip months = 60 }
+		te_meaf46_relations = { TAG = GBR VALUE = 5 }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Britain, December 24, 1951: Libya's date
+te_meaf46.52 = {
+	type = country_event
+	placement = ROOT
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+
+	title = te_meaf46.52.t
+	desc = te_meaf46.52.d
+	flavor = te_meaf46.52.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		global_var:te_meaf46_libya ?= 1
+		te_meaf46_holds = { STATE = STATE_TRIPOLI }
+		te_meaf46_holds = { STATE = STATE_LIBYA }
+		is_revolutionary = no
+		NOT = { exists = c:LBY }
+	}
+
+	option = {
+		name = te_meaf46.52.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_libya_grant
+			add_treasury = { value = gdp multiply = -0.0004 }
+			set_global_variable = { name = te_meaf46_libya_grant value = 1 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_libya_free
+			te_meaf46_found_libya = yes
+		}
+		te_meaf46_relations = { TAG = LBY VALUE = 40 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.52.b
+		custom_tooltip = {
+			text = te_meaf46_tt_libya_free
+			te_meaf46_found_libya = yes
+		}
+		te_meaf46_relations = { TAG = LBY VALUE = 10 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.52.c
+		custom_tooltip = {
+			text = te_meaf46_tt_libya_kept
+			set_global_variable = { name = te_meaf46_libya value = 3 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_TRIPOLI }
+			add_radicals_in_state = { value = 0.4 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_LIBYA }
+			add_radicals_in_state = { value = 0.4 }
+		}
+		change_infamy = 8
+		te_meaf46_relations = { TAG = USA VALUE = -25 }
+		te_meaf46_relations = { TAG = EGY VALUE = -25 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Libya, its first week: two capitals
+te_meaf46.53 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.53.t
+	desc = te_meaf46.53.d
+	flavor = te_meaf46.53.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent by te_meaf46_found_libya; holds unless Libya was taken in its first days
+		c:LBY ?= this
+		is_subject = no
+	}
+
+	option = {
+		name = te_meaf46.53.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_federal_system AS = te_enact_law }
+		custom_tooltip = {
+			text = te_meaf46_tt_idris
+			te_meaf46_seat_new = { WHO = te_meaf46_LBY_idris }
+		}
+		add_modifier = { name = te_meaf46_two_capitals months = 60 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.53.b
+		custom_tooltip = {
+			text = te_meaf46_tt_idris
+			te_meaf46_seat_new = { WHO = te_meaf46_LBY_idris }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_LIBYA }
+			add_radicals_in_state = { value = 0.2 }
+		}
+		add_modifier = { name = te_meaf46_one_ministry months = 60 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.53.c
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+		custom_tooltip = {
+			text = te_meaf46_tt_sadawi
+			te_meaf46_seat_new = { WHO = te_meaf46_LBY_bashir_al_sadawi }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_LIBYA }
+			add_radicals_in_state = { value = 0.3 }
+		}
+		te_meaf46_relations = { TAG = EGY VALUE = 30 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Libya, February 1952: the first election
+te_meaf46.54 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.54.t
+	desc = te_meaf46.54.d
+	flavor = te_meaf46.54.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:LBY ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_monarchy
+	}
+
+	option = {
+		name = te_meaf46.54.a
+		add_modifier = { name = te_meaf46_no_parties months = 60 }
+		every_scope_state = {
+			limit = { state_region = s:STATE_TRIPOLI }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.54.b
+		default_option = yes
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_modifier = { name = te_meaf46_loud_parliament months = 60 }
+		every_scope_state = {
+			limit = { state_region = s:STATE_TRIPOLI }
+			add_loyalists_in_state = { value = 0.15 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Libya, 1953: airfields to let
+te_meaf46.55 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.55.t
+	desc = te_meaf46.55.d
+	flavor = te_meaf46.55.f
+
+	event_image = { texture = "gfx/event_pictures/bomber_base_alert.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:LBY ?= this
+		is_subject = no
+		is_revolutionary = no
+		exists = c:GBR
+		NOT = { has_war_with = c:GBR }
+	}
+
+	option = {
+		name = te_meaf46.55.a
+		trigger = {
+			exists = c:USA
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_bases_both
+			te_meaf46_libyan_bases = { TAG = GBR }
+			te_meaf46_libyan_bases = { TAG = USA }
+		}
+		add_modifier = { name = te_meaf46_base_rent months = 84 }
+		te_meaf46_relations = { TAG = GBR VALUE = 20 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -15 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.55.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_bases_british
+			te_meaf46_libyan_bases = { TAG = GBR }
+		}
+		add_modifier = { name = te_meaf46_base_rent months = 48 }
+		te_meaf46_relations = { TAG = GBR VALUE = 20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.55.c
+		add_modifier = { name = te_meaf46_no_rent months = 60 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = EGY VALUE = 25 }
+		ai_chance = { base = 2 }
+	}
+}

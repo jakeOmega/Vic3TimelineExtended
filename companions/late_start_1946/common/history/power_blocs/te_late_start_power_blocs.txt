@@ -1,0 +1,80 @@
+﻿# Power blocs on January 1, 1946. Written by hand.
+POWER_BLOCS = {
+	c:GBR ?= {
+		create_power_bloc = {
+			name = te_late_start_bloc_commonwealth
+			map_color = hsv{ 0.99  0.7  0.9 }
+			founding_date = 1931.12.11 # the Statute of Westminster; its subjects belong by themselves
+			identity = identity_sovereign_empire
+			principle = principle_vassalization_1
+		}
+		if = {
+			limit = { has_dlc_feature = power_bloc_features }
+			power_bloc = { add_principle = principle_colonial_offices_2 }
+		}
+	}
+	c:RUS ?= {
+		create_power_bloc = {
+			name = te_late_start_bloc_eastern
+			map_color = { 158 32 32 }
+			founding_date = 1945.2.11 # the end of the Yalta conference. Hungary, Czechoslovakia and Finland still chose their own governments
+			identity = identity_ideological_union
+			principle = principle_creative_legislature_1
+			member = c:POL
+			member = c:ROM
+			member = c:BUL
+			member = c:YUG
+			member = c:ALB
+			member = c:MGL
+		}
+		if = {
+			limit = { has_dlc_feature = power_bloc_features }
+			power_bloc = { add_principle = principle_defensive_cooperation_1 }
+		}
+		# Both came under Communist rule by 1948, so the bloc starts with a hold on them (owner, 2026-12-23). The most
+		# a bloc can have is 1,000. The embassies in history/treaties keep it from draining away.
+		power_bloc ?= {
+			add_leverage = { target = c:CZH value = 300 }
+			add_leverage = { target = c:HUN value = 300 }
+			# For as long as Stalin rules, and fading over five years after that (te_ecw_stalin_rules_no_more); to 1961 at the latest. The bloc opens at a cohesion of about 40,
+			# below which the AI expels members: in three test games out of three the USSR threw out Poland and Mongolia by May 1946.
+			add_cohesion_number = 25
+			add_modifier = { name = te_late_start_red_army days = 5479 }
+		}
+		# For as long as Stalin rules, and fading over five years after that (te_ecw_stalin_rules_no_more)
+		add_modifier = { name = te_late_start_stalins_order }
+		add_modifier = { name = te_late_start_few_shops months = 240 is_decaying = yes }
+	}
+	c:USA ?= {
+		if = {
+			limit = { has_dlc_feature = power_bloc_features }
+			create_power_bloc = {
+				name = te_late_start_bloc_pan_american
+				map_color = { 40 84 160 }
+				founding_date = 1890.4.14 # the First International Conference of American States. Argentina belonged too, but was at odds with Washington until 1947
+				identity = identity_diplomatic
+				principle = principle_defensive_cooperation_1
+				member = c:MEX
+				member = c:GUA
+				member = c:ELS
+				member = c:HON
+				member = c:NIC
+				member = c:COS
+				member = c:PNM
+				member = c:CUB
+				member = c:DOM
+				member = c:HAI
+				member = c:CLM
+				member = c:VNZ
+				member = c:ECU
+				member = c:PEU
+				member = c:BOL
+				member = c:CHL
+				member = c:URU
+				member = c:PRG
+				member = c:BRZ
+			}
+			power_bloc = { add_principle = principle_external_trade_1 }
+		}
+	}
+}

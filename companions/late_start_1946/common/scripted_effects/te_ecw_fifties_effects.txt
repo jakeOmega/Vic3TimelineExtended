@@ -1,0 +1,529 @@
+﻿# The early Cold War, the last part (docs/cold_war_method.md). More globals:
+#   te_ecw_soviet_bomb	   how Moscow told the world: 1 it didn't, 2 aloud, 3 with an offer
+#   te_ecw_pool_open		 the coal and steel treaty is in force
+#   te_ecw_oil			   0 Iran has taken the oil, 1 Britain boycotts it, 2 closed; te_ecw_oil_months counts the boycott
+#   te_ecw_oil_result		1 Iran keeps it, 2 half each, 3 a consortium after a coup
+#   te_ecw_oil_half_offered  Britain offered half before any boycott
+#   te_ecw_stalin_settled	Stalin rules no more, however that came about. te_ecw_stalin_gone: and he is dead
+#   te_ecw_heir			  1 Malenkov, 2 Khrushchev, 3 Beria
+#   te_ecw_rising			1 tanks, 2 the quotas went, 3 Germany was offered away
+#   te_ecw_bonn			  1 West Germany is to have an army, 2 none, 3 an army and an American pact, without NATO; te_ecw_france_vetoes
+#   te_ecw_neutral_germany   one neutral Germany by agreement
+# Countries: te_ecw_pool, a member of the coal and steel pool; te_ecw_neutral
+
+# ---- Coal and steel ----
+
+# Any scope: whichever Germany lies to the west
+te_ecw_ask_germany = {
+	if = {
+		limit = { exists = c:GER }
+		c:GER = { trigger_event = { id = te_ecw.68 days = 20 popup = yes } }
+	}
+	else_if = {
+		limit = { exists = c:GUS }
+		c:GUS = { trigger_event = { id = te_ecw.68 days = 20 popup = yes } }
+	}
+}
+
+te_ecw_ask_to_pool = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { te_ecw_may_join_pool = yes }
+			trigger_event = { id = te_ecw.69 days = 30 popup = yes }
+		}
+	}
+}
+
+# Scope: France
+te_ecw_ask_neighbors = {
+	c:GBR ?= {
+		if = {
+			limit = { te_ecw_may_join_pool = yes }
+			trigger_event = { id = te_ecw.70 days = 10 popup = yes }
+		}
+	}
+	te_ecw_ask_to_pool = { TAG = ITA }
+	te_ecw_ask_to_pool = { TAG = BEL }
+	te_ecw_ask_to_pool = { TAG = NET }
+	te_ecw_ask_to_pool = { TAG = LUX }
+	# The treaty was signed on April 18, 1951
+	trigger_event = { id = te_ecw.71 days = 340 popup = yes }
+}
+
+# Scope: France
+te_ecw_german_relations = {
+	if = {
+		limit = { exists = c:GER }
+		change_relations = { country = c:GER value = $VALUE$ }
+	}
+	else_if = {
+		limit = { exists = c:GUS }
+		change_relations = { country = c:GUS value = $VALUE$ }
+	}
+}
+
+te_ecw_hold_the_ruhr = {
+	if = {
+		limit = { exists = c:GER }
+		c:GER = { add_modifier = { name = te_ecw_ruhr_held months = 60 } }
+	}
+	else_if = {
+		limit = { exists = c:GUS }
+		c:GUS = { add_modifier = { name = te_ecw_ruhr_held months = 60 } }
+	}
+}
+
+# Any scope
+te_ecw_open_pool = {
+	set_global_variable = te_ecw_pool_open
+	every_country = {
+		limit = { has_variable = te_ecw_pool }
+		add_modifier = { name = $MODIFIER$ months = 180 }
+	}
+	debug_log = "TE_LATE_START coal and steel pool opens date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- Iran's oil ----
+
+# State scope: the engine has no effect that nationalizes a building, so the wells are built again under the state's name.
+# Taking the company's levels to 0 in place can crash the game if it has sold them (scripting_best_practices.md). The crews
+# leave and are hired again, as the British engineers left Abadan
+te_ecw_rebuild_rig = {
+	remove_building = building_oil_rig
+	create_building = {
+		building = building_oil_rig
+		add_ownership = {
+			country = { country = c:PER levels = $N$ }
+		}
+		reserves = 1
+	}
+}
+
+# Scope: Iran. A field of more than 24 levels keeps its owners (the long game F seems to have passed 12), and Iran only its quarrel
+te_ecw_take_the_oil = {
+	set_global_variable = { name = te_ecw_oil value = 0 }
+	every_scope_state = {
+		limit = {
+			state_region = s:STATE_KHUZESTAN
+			has_building = building_oil_rig
+		}
+		if = {
+			limit = { b:building_oil_rig = { level = 1 } }
+			te_ecw_rebuild_rig = { N = 1 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 2 } }
+			te_ecw_rebuild_rig = { N = 2 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 3 } }
+			te_ecw_rebuild_rig = { N = 3 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 4 } }
+			te_ecw_rebuild_rig = { N = 4 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 5 } }
+			te_ecw_rebuild_rig = { N = 5 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 6 } }
+			te_ecw_rebuild_rig = { N = 6 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 7 } }
+			te_ecw_rebuild_rig = { N = 7 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 8 } }
+			te_ecw_rebuild_rig = { N = 8 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 9 } }
+			te_ecw_rebuild_rig = { N = 9 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 10 } }
+			te_ecw_rebuild_rig = { N = 10 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 11 } }
+			te_ecw_rebuild_rig = { N = 11 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 12 } }
+			te_ecw_rebuild_rig = { N = 12 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 13 } }
+			te_ecw_rebuild_rig = { N = 13 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 14 } }
+			te_ecw_rebuild_rig = { N = 14 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 15 } }
+			te_ecw_rebuild_rig = { N = 15 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 16 } }
+			te_ecw_rebuild_rig = { N = 16 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 17 } }
+			te_ecw_rebuild_rig = { N = 17 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 18 } }
+			te_ecw_rebuild_rig = { N = 18 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 19 } }
+			te_ecw_rebuild_rig = { N = 19 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 20 } }
+			te_ecw_rebuild_rig = { N = 20 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 21 } }
+			te_ecw_rebuild_rig = { N = 21 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 22 } }
+			te_ecw_rebuild_rig = { N = 22 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 23 } }
+			te_ecw_rebuild_rig = { N = 23 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 24 } }
+			te_ecw_rebuild_rig = { N = 24 }
+		}
+		else = { debug_log = "TE_LATE_START Khuzestan has over 24 levels of wells, so its owners keep them" }
+	}
+}
+
+# Any scope: no tanker will load at Abadan, and the entry opens for both
+te_ecw_begin_oil_dispute = {
+	set_global_variable = { name = te_ecw_oil value = 1 }
+	set_global_variable = { name = te_ecw_oil_months value = 0 }
+	c:PER ?= {
+		add_modifier = { name = te_ecw_oil_boycott }
+		te_ecw_add_entry = { JE = je_te_ecw_oil_dispute }
+	}
+	c:GBR ?= {
+		add_modifier = { name = te_ecw_abadan_lost }
+		te_ecw_add_entry = { JE = je_te_ecw_oil_dispute }
+	}
+}
+
+# Any scope: whatever comes next, the tankers load again
+te_ecw_close_oil = {
+	set_global_variable = { name = te_ecw_oil value = 2 }
+	c:PER ?= { te_ecw_drop_modifier = { NAME = te_ecw_oil_boycott } }
+	c:GBR ?= { te_ecw_drop_modifier = { NAME = te_ecw_abadan_lost } }
+}
+
+te_ecw_settle_oil = {
+	te_ecw_close_oil = yes
+	set_global_variable = { name = te_ecw_oil_result value = $RESULT$ }
+	if = {
+		limit = { global_var:te_ecw_oil_result ?= 1 }
+		c:PER ?= { add_modifier = { name = te_ecw_oil_for_iran months = 120 } }
+	}
+	else_if = {
+		limit = { global_var:te_ecw_oil_result ?= 2 }
+		c:PER ?= { add_modifier = { name = te_ecw_half_the_profits months = 120 } }
+	}
+	else = {
+		c:PER ?= { add_modifier = { name = te_ecw_consortium months = 120 } }
+		c:GBR ?= { add_modifier = { name = te_ecw_consortium_share months = 120 } }
+		c:USA ?= { add_modifier = { name = te_ecw_consortium_share months = 120 } }
+	}
+	debug_log = "TE_LATE_START Iran's oil settled result=$RESULT$ date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope, each month
+te_ecw_oil_month = {
+	if = {
+		limit = { global_var:te_ecw_oil ?= 1 }
+		if = {
+			limit = { te_ecw_oil_quarrel_stands = no }
+			te_ecw_close_oil = yes
+		}
+		else = {
+			change_global_variable = { name = te_ecw_oil_months add = 1 }
+			if = {
+				limit = {
+					global_var:te_ecw_oil_months >= 10
+					NOT = { has_global_variable = te_ecw_sent_74 }
+				}
+				set_global_variable = te_ecw_sent_74
+				c:PER = { trigger_event = { id = te_ecw.74 days = 5 popup = yes } }
+			}
+			# The plan for Tehran was approved in the summer of 1953, more than two years into the boycott
+			if = {
+				limit = {
+					global_var:te_ecw_oil_months >= 26
+					NOT = { has_global_variable = te_ecw_sent_75 }
+					te_ecw_oil_coup_is_possible = yes
+				}
+				set_global_variable = te_ecw_sent_75
+				c:USA = { trigger_event = { id = te_ecw.75 days = 10 popup = yes } }
+			}
+			# Italian and Japanese tankers had begun to run it. Four and a half years is as long as it holds
+			if = {
+				limit = { global_var:te_ecw_oil_months >= 54 }
+				te_ecw_settle_oil = { RESULT = 1 }
+			}
+		}
+	}
+	# The Majlis voted on March 15, 1951
+	else_if = {
+		limit = {
+			game_date >= 1951.3.1
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_ecw_sent_72 }
+			c:PER ?= { te_ecw_oil_is_british = yes }
+		}
+		set_global_variable = te_ecw_sent_72
+		c:PER = { trigger_event = { id = te_ecw.72 days = 14 popup = yes } }
+	}
+	if = {
+		limit = {
+			has_global_variable = te_ecw_oil
+			has_global_variable = te_ecw_sent_72
+			game_date >= 1951.5.1
+			NOT = { has_global_variable = te_ecw_checked_oil }
+		}
+		set_global_variable = te_ecw_checked_oil
+		if = {
+			limit = {
+				c:PER ?= {
+					any_scope_state = {
+						state_region = s:STATE_KHUZESTAN
+						has_building = building_oil_rig
+						b:building_oil_rig = { country_ownership_fraction >= 0.9 }
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_iran_oil"
+			# The wells work as they did in 1946: a building made by script starts on its oldest methods
+			c:PER = {
+				every_scope_state = {
+					limit = {
+						state_region = s:STATE_KHUZESTAN
+						has_building = building_oil_rig
+					}
+					te_late_start_run_on_here = { BUILDING = building_oil_rig PM = pm_combustion_derricks }
+					te_late_start_run_on_here = { BUILDING = building_oil_rig PM = pm_medium_well }
+				}
+			}
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_iran_oil (the wells of Khuzestan should be the state's)"
+		}
+	}
+}
+
+# ---- Stalin ----
+
+# Scope: the Soviet Union
+te_ecw_stalin_dies = {
+	hidden_effect = {
+		ruler ?= {
+			if = {
+				limit = { has_template = te_late_start_RUS_joseph_stalin }
+				set_character_immortal = no
+				kill_character = { hidden = yes }
+			}
+		}
+		te_ecw_after_stalin = yes
+	}
+}
+
+# Scope: the Soviet Union, with Stalin dead by any road
+te_ecw_after_stalin = {
+	te_ecw_stalin_rules_no_more = yes
+	set_global_variable = te_ecw_stalin_gone
+	trigger_event = { id = te_ecw.79 days = 4 popup = yes }
+}
+
+# Any scope, once: the hold that the bloc started with (common/history/power_blocs) and the quiet at home begin to fade
+te_ecw_stalin_rules_no_more = {
+	set_global_variable = te_ecw_stalin_settled
+	# Out of office, he ages like anybody else (the start keeps him alive until his stroke)
+	every_character = {
+		limit = { has_template = te_late_start_RUS_joseph_stalin }
+		set_character_immortal = no
+	}
+	c:RUS ?= {
+		remove_variable = election_leader_death_cooldown
+		if = {
+			limit = {
+				is_power_bloc_leader = yes
+				power_bloc = { has_modifier = te_late_start_red_army }
+			}
+			power_bloc = {
+				remove_modifier = te_late_start_red_army
+				add_modifier = { name = te_late_start_red_army months = 60 is_decaying = yes }
+			}
+		}
+		# The fear outlives him, but fades
+		if = {
+			limit = { has_modifier = te_late_start_stalins_order }
+			remove_modifier = te_late_start_stalins_order
+			add_modifier = { name = te_late_start_stalins_order months = 60 is_decaying = yes }
+		}
+	}
+}
+
+# Scope: the Soviet Union
+te_ecw_seat_heir = {
+	# See te_ecw_seat_ruler
+	set_variable = { name = keep_current_ruler_var days = 7 }
+	create_character = {
+		template = $WHO$
+		on_created = {
+			set_as_interest_group_leader = yes
+			set_character_as_ruler = yes
+		}
+	}
+}
+
+te_ecw_heirs_news = {
+	hidden_effect = {
+		set_global_variable = { name = te_ecw_heir_waits value = 1 days = 30 }
+		c:USA ?= { trigger_event = { id = te_ecw.80 days = 6 popup = yes } }
+		# March 5 to June 17, 1953
+		trigger_event = { id = te_ecw.81 days = 100 popup = yes }
+	}
+}
+
+# Any scope, each month
+te_ecw_stalin_month = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_ecw_stalin_settled }
+			c:RUS ?= { ruler ?= { has_template = te_late_start_RUS_joseph_stalin } }
+		}
+		# He had his stroke on March 1, 1953. If he outlives it, the question comes back every year
+		if = {
+			limit = {
+				game_date >= 1953.3.1
+				NOT = { has_global_variable = te_ecw_sent_78 }
+			}
+			set_global_variable = { name = te_ecw_sent_78 value = 1 days = 360 }
+			c:RUS = { trigger_event = { id = te_ecw.78 popup = yes } }
+		}
+	}
+	# An election campaign can seat another man although the party is the only one. The party puts him back. A revolution, or a second party, is another matter
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_ecw_stalin_settled }
+			game_date >= 1946.3.1
+			game_date < 1953.3.1
+			c:RUS ?= {
+				is_revolutionary = no
+				has_law_or_variant = law_type:law_council_republic
+				has_law_or_variant = law_type:law_single_party_state
+				any_scope_character = { has_template = te_late_start_RUS_joseph_stalin }
+			}
+		}
+		c:RUS = {
+			random_scope_character = {
+				limit = { has_template = te_late_start_RUS_joseph_stalin }
+				set_character_as_ruler = yes
+			}
+		}
+		debug_log = "TE_LATE_START Stalin put back date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	# He was killed by some event of the game's own, or was overthrown
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_ecw_stalin_settled }
+			game_date >= 1946.3.1
+		}
+		if = {
+			limit = {
+				c:RUS ?= {
+					is_revolutionary = no
+					NOT = {
+						any_scope_character = { has_template = te_late_start_RUS_joseph_stalin }
+					}
+				}
+			}
+			c:RUS = { te_ecw_after_stalin = yes }
+		}
+		else = {
+			te_ecw_stalin_rules_no_more = yes
+		}
+		debug_log = "TE_LATE_START Stalin no longer rules date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	# The heir chosen in te_ecw.79 has had a month
+	if = {
+		limit = {
+			has_global_variable = te_ecw_heir
+			NOT = { has_global_variable = te_ecw_checked_heir }
+			NOT = { has_global_variable = te_ecw_heir_waits }
+		}
+		set_global_variable = te_ecw_checked_heir
+		if = {
+			limit = {
+				c:RUS ?= {
+					ruler ?= {
+						OR = {
+							has_template = te_ecw_RUS_georgy_malenkov
+							has_template = te_ecw_RUS_nikita_khrushchev
+							has_template = te_ecw_RUS_lavrentiy_beria
+						}
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_stalins_heir"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_stalins_heir (the man chosen in te_ecw.79 should rule)"
+		}
+	}
+}
+
+# ---- 1955 ----
+
+# Scope: West Germany, still under the statute
+te_ecw_free_west_germany = {
+	if = {
+		limit = { te_ecw_west_germany_waits = yes }
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+			te_ls_bonn_votes = yes
+		}
+		te_ls_statute_ends = yes
+		# A pact and a guarantee between the same two countries exclude each other
+		if = {
+			limit = { global_var:te_ecw_bonn ?= 3 }
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
+		}
+		if = {
+			limit = {
+				OR = {
+					global_var:te_ecw_bonn ?= 1
+					global_var:te_ecw_bonn ?= 3
+				}
+			}
+			te_ls_may_have_army = yes
+			add_modifier = { name = te_ecw_new_army months = 60 }
+			if = {
+				limit = { NOT = { has_global_variable = te_ecw_france_vetoes } }
+				trigger_event = { id = te_ecw.90 days = 1 }
+			}
+		}
+		c:RUS ?= { trigger_event = { id = te_ecw.86 days = 9 popup = yes } }
+		debug_log = "TE_LATE_START West Germany sovereign date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}

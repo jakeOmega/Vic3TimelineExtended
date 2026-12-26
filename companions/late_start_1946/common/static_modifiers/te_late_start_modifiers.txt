@@ -1,0 +1,145 @@
+﻿te_late_start_army_overruled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -3
+}
+
+# State: the Germans have left (te_late_start_transfers.txt)
+te_late_start_empty_farms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.5
+}
+
+# Country, a zone: newcomers left to the districts (te_late_start.25)
+te_late_start_newcomers_unhoused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_mortality_mult = 0.05
+}
+
+# Nothing but a clock and its description: te_late_start_hold_money does the work while it lasts
+te_late_start_price_controls = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+}
+
+te_late_start_pound_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_mult = 0.1
+}
+
+# On the Eastern bloc (common/history/power_blocs). Cohesion heads for 30 plus 0.7 of Soviet legitimacy, less the gaps between
+# the members' laws and Moscow's. In two test games it sank from 67 to 33 in 1946 and lower after that: single-party rule
+# brings 75 legitimacy for its first 90 days only, and Romania, Bulgaria and Hungary still have the laws of kingdoms.
+# Nobody joins such a bloc freely: in the twentieth test game Norway had by January 1948, and so was never asked into NATO
+te_late_start_red_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	power_bloc_cohesion_add = 45
+	power_bloc_invite_acceptance_add = -100
+}
+
+# On the Soviet Union. A movement rises on its anger alone, whatever its size, and the opposition to a council republic is
+# angry at most of what this one is. In the sixteenth test game a movement with 2% of the country's political strength
+# reached 1.0 in January 1948, when two more laws it hates were passed, and began a civil war that cost Stalin the country
+te_late_start_stalins_order = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_radicalism_add = -0.4
+	country_legitimacy_base_add = 25
+}
+
+# On the United States until August 1959. In the nineteenth test game its three territories, none with full rights, pulled the
+# empire's stability from 50 to 26 by 1948. Hawaii rose in February 1949, the empire fell apart in 1951, and each time every
+# other empire lost stability too
+te_late_start_territories = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_colonial_stability_drift_add = 1
+}
+
+# On the Soviet Union, fading over 20 years: how much urbanization makes one town center. The technologies of 1946 bring
+# vanilla's 100 down to 50, and this makes it 100 again. In the nineteenth test game its towns made far more services than
+# people could buy: in most big cities they sold for next to nothing, a town paid half of what the factories did, and by
+# January 1947 the towns had lost half their workers
+te_late_start_few_shops = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_urbanization_per_level_add = 100
+}
+
+# On every trade center for its first 20 years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
+# points of a pop's satisfaction with the job. In the fifteenth test game 0.5 raised a clerk's by 50 and wasn't enough:
+# where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160. With 2 it was enough at first,
+# but Finland's center went from 14 staffed levels in 1948 to 3 in 1953: at 0.66 a year against the town's 4.03 clerks left it,
+# and a building over half staffed doesn't raise its pay. 5 is what the main mod gives crews that must be hired
+te_late_start_trade_clerks = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_job_attractiveness_mult = 5
+}
+
+# On Israel for its first ten years. American Jews' campaigns sent it 147, 102, 87 and 79 million dollars from 1948 to 1951
+# (Jewish Virtual Library, American Jewish Contributions to Israel): some 104 million a year. A pound here is about 260
+# dollars, since the United States opens at 841 million against 222 billion, so that is 400,000 a year. From 1953 West Germany
+# paid 3 billion marks over 14 years, some 50 million dollars a year, while the gifts went on. With five years of them
+# Israel's debt grew again in 1953 in the twenty-second test game. That is 7,500 a week. The other 5,500 are for the army it
+# opens with: in the twenty-fourth a manned battalion cost some 800 a week, and Israel already spent more than it took in
+te_late_start_gifts_from_abroad = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 13000
+}
+
+# On every dominion for 20 years (te_late_start_statute_of_westminster). Since 1931 Britain could make no law for a dominion
+# without its consent. In the twenty-second test game Britain's AI made colonies of South Africa in 1948 and Australia in 1949
+te_late_start_statute = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_cannot_decrease_autonomy_bool = yes
+}
+
+# From data/ties/commitments.csv (zz_te_late_start_ties.txt). A pact or guarantee gives the stronger side's bloc 300
+# leverage on the country, and in the twenty-fourth test game Iraq was in the Commonwealth by March 1946 and Greece a year
+# later. It ends before NATO is founded for those NATO asks
+te_late_start_no_strings = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_leverage_resistance_add = 300
+}
+
+# On both Germanys for 20 years, and on whatever they become. The four powers kept their rights over Germany as a whole and
+# its borders until 1990. Infamy at the start would fade within a few years and invite an attack meanwhile: this costs
+# nothing until Germany expands. No German expected independence yet either: in the twenty-fourth test game the American
+# zone's liberty desire was 97 by January 1948, half a point more each week
+te_ls_under_four_powers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_infamy_generation_mult = 0.5
+	country_infamy_decay_mult = -0.25
+	country_liberty_desire_add = -0.6
+}
+
+# The United States for its first ten years. Four guarantees, Truman's two and West Germany's treaties cost it some 375 a week,
+# and in the twenty-fourth test game, without them, it had 243 to spare at the end of 1947 and 138 at the end of 1950
+te_late_start_american_reach = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 250
+}
+
+# West Germany from its founding until America has decided about its army (te_ls_statute_begins, te_ls_statute_ends). The
+# Occupation Statute of 1949 kept disarmament, foreign affairs and atomic research for the three powers
+te_ls_occupation_statute = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_disallow_aggressive_plays_bool = yes
+	country_cannot_join_power_bloc_bool = yes
+	country_nuclear_program_pause_bool = yes
+	state_conscription_rate_mult = -0.75
+}
+
+# A power of 1945 that let Germany keep Austria (te_ls_germany.1)
+te_ls_let_austria_go = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+}
+
+# The Soviet Union: it stayed in northern Iran with no government there to protect (te_late_start.1)
+te_late_start_caspian_garrison = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = -0.05
+}
+
+# For ig_approval_effect: the main mod has the other three
+ig_approval_very_positive_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 5
+}

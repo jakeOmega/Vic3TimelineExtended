@@ -80,7 +80,7 @@ is defined in script but not in code
 Duplicated event ID 'formation.17' found. New Location: 'events/00_te_formation_overrides.txt
 ```
 
-`events/te_formation_overrides.txt` deliberately redefines vanilla `formation.17`. The engine keeps `Previous` (the mod file) and rejects `New` (vanilla), so the override works; the notice is by-design. Signature pinned to the specific event ID so a *different* duplicated-ID collision still surfaces in triage. Tracked at `docs/audits/open_issues.md#l13-mod-event-override-duplicate-event-id-notices`.
+`events/te_formation_overrides.txt` deliberately redefines vanilla `formation.17`. The notice was taken for proof that the override works; since 2026-12-24 it looks like proof that it doesn't, because the engine keeps `New` (vanilla). Signature pinned to the specific event ID so a *different* duplicated-ID collision still surfaces in triage. Tracked at `docs/audits/open_issues.md#l13-mod-event-override-duplicate-event-id-notices`.
 
 ### `jomini_effect.cpp:1139` — GUI-injected scopes flagged never-set
 - source: `jomini_effect.cpp:1139`

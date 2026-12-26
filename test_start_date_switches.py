@@ -26,6 +26,21 @@ class PowerBlocFounding(unittest.TestCase):
                                "trigger_if = { limit = { is_ai = yes } te_ai_may_found_power_blocs = yes }")
 
 
+class NationalUnions(unittest.TestCase):
+    """The AI takes in a whole country of its own nation only where a start lets it; a player always may."""
+
+    def test_the_ai_may_from_the_start(self):
+        self.assertEqual(block("common/scripted_triggers/te_start_date_triggers.txt", "te_ai_may_found_unions"), "always = yes")
+
+    def test_each_road_asks(self):
+        self.assertIn("will_propose = { te_ai_may_found_unions = yes voluntary_union_eligible = yes",
+                      block("common/diplomatic_actions/extra_diplo_actions.txt", "voluntary_union"))
+        self.assertIn("OR = { is_ai = no te_ai_may_found_unions = yes }",
+                      block("common/war_goal_types/te_reunify_country.txt", "te_reunify_country"))
+        self.assertIn(" possible = { is_subject = no te_ai_may_found_unions = yes ",
+                      block("common/ai_strategies/other.txt", "ai_strategy_irredentist"))
+
+
 class SocietyEvents(unittest.TestCase):
     EVENTS = (1, 2, 3, 4, 5, 9, 10)
 

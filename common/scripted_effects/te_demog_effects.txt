@@ -806,6 +806,8 @@ te_demog_seed = {
 	set_variable = { name = te_dg_pa value = 300 }
 	# the ring's years (issue #1075): a seed writes every slot of the 300-year ring
 	set_variable = { name = te_dg_ring value = 300 }
+	# a start on another date gives the people of each age itself (te_demog_start_ring.txt)
+	te_demog_start_ring = yes
 	te_demog_seed_sweep = yes
 	te_demog_close_accumulators = yes
 	# phase 2 step 1's figures, from the raw ring, whole here (D4): a seed has no newborns apart from age 0
@@ -887,12 +889,37 @@ te_demog_seed_p2 = {
 # demographics_model.seed's loop body. Age local_var:te_dg_age (0-299) in slot $S$:
 # survivors x growth factor^age. An age fewer than 1 in 100,000 newborns reach
 # stays empty (and a re-seed clears it), so the step skips the slot (spec §1).
+# Where the start gave a ring (local te_dg_given), its ages past te_dg_given_to stay empty the same way.
 # The group is the age's own (the seed writes the people of age a, then survives
 # the year at a); the step's is the rate age.
 te_demog_seed_slot = {
 	te_demog_age_boundaries = yes
+	# a ring given by the start (te_demog_start_ring): its people stay, less the deaths of the years since, at the
+	# rate of last year's age (the group changes below)
 	if = {
 		limit = {
+			local_var:te_dg_given > 0
+			local_var:te_dg_age <= local_var:te_dg_given_to
+		}
+		if = {
+			limit = {
+				local_var:te_dg_given_years > 0
+				local_var:te_dg_age >= local_var:te_dg_given_years
+			}
+			change_variable = {
+				name = te_dg_f$S$
+				multiply = { value = local_var:te_dg_qf multiply = local_var:te_dg_given_years divide = -100000 add = 1 min = 0 }
+			}
+			change_variable = {
+				name = te_dg_m$S$
+				multiply = { value = local_var:te_dg_qm multiply = local_var:te_dg_given_years divide = -100000 add = 1 min = 0 }
+			}
+		}
+		te_demog_accumulate_slot = { S = $S$ }
+	}
+	else_if = {
+		limit = {
+			local_var:te_dg_given < 1
 			OR = {
 				local_var:te_dg_lsf >= 1
 				local_var:te_dg_lsm >= 1

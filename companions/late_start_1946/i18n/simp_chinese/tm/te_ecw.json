@@ -1,0 +1,1674 @@
+{
+ "je_group_te_late_start": {
+  "en": "The World After the War",
+  "zh": "战后世界"
+ },
+ "je_te_ecw_airlift": {
+  "en": "The Berlin Airlift",
+  "zh": "柏林空运"
+ },
+ "je_te_ecw_airlift_held_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "zh": "该$concept_journal_entry$以通往柏林的道路#b 开放#!告终"
+ },
+ "je_te_ecw_airlift_left_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "zh": "该$concept_journal_entry$以西方列强#b 撤出柏林#!告终"
+ },
+ "je_te_ecw_airlift_reason": {
+  "en": "The west of Berlin lives on what we fly in. Its stocks move each month:\\n\\nWhat the city uses: -10\\nEach step of our effort, up to four: +4\\nThe Royal Air Force: +3\\nNovember to February: -4\\nSoviet fighters in the corridors: -2\\n\\nWhen stocks reach 80, Moscow thinks about lifting the blockade. With a counter-blockade it does so at 65.",
+  "zh": "柏林西区靠我们空运的物资生活。其储备每月变动：\\n\\n城市消耗：-10\\n我们投入的每一级（至多四级）：+4\\n皇家空军：+3\\n十一月至二月：-4\\n走廊中的苏联战斗机：-2\\n\\n储备达到80时，莫斯科会考虑解除封锁。若实施反封锁，则在65时就会考虑。"
+ },
+ "je_te_ecw_airlift_status": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "zh": "我们的投入为第[GetGlobalVariable('te_ecw_lift').GetValue|0]级，共4级。"
+ },
+ "je_te_ecw_airlift_status_harassed": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Soviet fighters are in the corridors.",
+  "zh": "我们的投入为第[GetGlobalVariable('te_ecw_lift').GetValue|0]级，共4级。苏联战斗机出现在走廊中。"
+ },
+ "je_te_ecw_berlin_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended when war or a German settlement overtook it",
+  "zh": "该$concept_journal_entry$因战争爆发或德国问题达成解决而终止"
+ },
+ "je_te_ecw_blockade": {
+  "en": "The Road to Berlin",
+  "zh": "通往柏林之路"
+ },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "zh": "该$concept_journal_entry$以通往柏林的道路#b 开放#!告终"
+ },
+ "je_te_ecw_blockade_reason": {
+  "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
+  "zh": "柏林西区被切断，西方列强靠空运补给它。如果储备耗尽，他们就必须离开。我们的战斗机可以拖慢空运。冬天自会起同样的作用。\\n\\n我们可以随时解除封锁。它拖得越久而不见效，对另一方就越有利。"
+ },
+ "je_te_ecw_blockade_status": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "zh": "空运为第[GetGlobalVariable('te_ecw_lift').GetValue|0]级，共4级。"
+ },
+ "je_te_ecw_blockade_status_counter": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "zh": "空运为第[GetGlobalVariable('te_ecw_lift').GetValue|0]级，共4级。西方货物已无法运抵我们的德国占领区，该区目前受到：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "zh": "该$concept_journal_entry$以西方列强#b 撤出柏林#!告终"
+ },
+ "je_te_ecw_greek_war": {
+  "en": "War in the Mountains",
+  "zh": "山地战争"
+ },
+ "je_te_ecw_greek_war_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended without a government to fight for",
+  "zh": "该$concept_journal_entry$因不再有可为之而战的政府而终止"
+ },
+ "je_te_ecw_greek_war_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the partisans in #b Athens#!",
+  "zh": "该$concept_journal_entry$以游击队进入#b 雅典#!告终"
+ },
+ "je_te_ecw_greek_war_reason": {
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "zh": "民主军在山区与我们的政府作战。我们对国家的控制每月变动：\\n\\n战争本身：-1\\n英国援助：+1.5\\n美国援助：+4，一年后+6\\n自己承担战费：+1\\n来自南斯拉夫的武器：-1.5\\n来自阿尔巴尼亚或保加利亚的武器：各-0.5\\n没有任何邻国提供武器：+2\\n战争超过五年，村庄已无兵可征：+4\\n\\n脱离莫斯科阵营的邻国会停止输送武器。"
+ },
+ "je_te_ecw_greek_war_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b settlement#!",
+  "zh": "该$concept_journal_entry$以达成#b 和解#!告终"
+ },
+ "je_te_ecw_greek_war_status_alone": {
+  "en": "Nobody else is paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "zh": "没有别人为我们的军队付款。战争已持续[GetGlobalVariable('te_ecw_greek_months').GetValue|0]个月。"
+ },
+ "je_te_ecw_greek_war_status_american": {
+  "en": "The Americans are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "zh": "美国人在为我们的军队付款。战争已持续[GetGlobalVariable('te_ecw_greek_months').GetValue|0]个月。"
+ },
+ "je_te_ecw_greek_war_status_british": {
+  "en": "The British are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "zh": "英国人在为我们的军队付款。战争已持续[GetGlobalVariable('te_ecw_greek_months').GetValue|0]个月。"
+ },
+ "je_te_ecw_greek_war_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the government #b victorious#!",
+  "zh": "该$concept_journal_entry$以政府#b 获胜#!告终"
+ },
+ "je_te_ecw_recovery": {
+  "en": "American Aid",
+  "zh": "美国援助"
+ },
+ "je_te_ecw_recovery_done_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with our economy #b recovered#!",
+  "zh": "该$concept_journal_entry$以我国经济#b 实现复兴#!告终"
+ },
+ "je_te_ecw_recovery_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the #b last payment#!",
+  "zh": "该$concept_journal_entry$随#b 最后一笔拨款#!结束"
+ },
+ "je_te_ecw_recovery_reason": {
+  "en": "The United States pays into our treasury each month until the program ends. What we chose to do with the money lasts as long as the program does.\\n\\nThe bar shows how much our output per person has grown since the first payment. If it grows by 30% while the money lasts, we have recovered.",
+  "zh": "美国每月向我国国库拨款，直到计划结束。我们选择的资金用途，其效果与计划持续时间相同。\\n\\n进度条显示自第一笔拨款以来人均产出增长了多少。如果在资金持续期间增长30%，我们就实现了复兴。"
+ },
+ "je_te_ecw_recovery_status": {
+  "en": "Received so far: £[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]",
+  "zh": "迄今收到：£[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]"
+ },
+ "je_te_ecw_rivalry": {
+  "en": "Two Powers",
+  "zh": "两强"
+ },
+ "je_te_ecw_rivalry_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended with war between the two powers, or with one of them gone",
+  "zh": "该$concept_journal_entry$因两强开战或其中一方消失而终止"
+ },
+ "je_te_ecw_rivalry_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded after #b ten years#!",
+  "zh": "该$concept_journal_entry$在#b 十年#!后结束"
+ },
+ "je_te_ecw_rivalry_reason": {
+  "en": "The United States and the Soviet Union won the war together and agree on little else. Tension between them runs from 0 to 100. Each month it moves by 1 toward the level that the state of the world calls for: higher with bad relations, with NATO, with a blockade of Berlin, with foreign arms in Greece, and once both have the atomic bomb.\\n\\nAt 25 or more, the United States considers founding NATO. High tension also makes the AI on both sides choose harder answers.",
+  "zh": "美国和苏联一起赢得了战争，此外几乎没有什么能谈到一处。两国间的紧张度从0到100。它每月向世界局势所决定的水平变动1点：关系恶劣、北约存在、柏林遭到封锁、希腊出现外国武器，以及双方都拥有原子弹后，该水平更高。\\n\\n达到25或以上时，美国会考虑创建北约。高紧张度还会使双方的AI作出更强硬的选择。"
+ },
+ "je_te_ecw_rivalry_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the quarrel #b settled#!",
+  "zh": "该$concept_journal_entry$以争端#b 得到解决#!告终"
+ },
+ "je_te_ecw_rivalry_status_east": {
+  "en": "The Soviet side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "zh": "目前苏联一方占了上风。希腊、欧洲复兴、柏林和朝鲜都计算在内。"
+ },
+ "je_te_ecw_rivalry_status_even": {
+  "en": "Neither side is ahead so far. Greece, the recovery of Europe, Berlin and Korea will all count.",
+  "zh": "目前双方不分高下。希腊、欧洲复兴、柏林和朝鲜都将计算在内。"
+ },
+ "je_te_ecw_rivalry_status_west": {
+  "en": "The western side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "zh": "目前西方占了上风。希腊、欧洲复兴、柏林和朝鲜都计算在内。"
+ },
+ "te_ecw.1.a": {
+  "en": "He is right. Meet them with patience and firmness.",
+  "zh": "他说得对。以耐心和坚定应对他们。"
+ },
+ "te_ecw.1.b": {
+  "en": "We won a war beside them. Keep talking.",
+  "zh": "我们与他们并肩打赢了战争。继续谈下去。"
+ },
+ "te_ecw.1.c": {
+  "en": "Europe can look after Europe. Bring the boys home.",
+  "zh": "欧洲可以照看欧洲。让小伙子们回家。"
+ },
+ "te_ecw.1.d": {
+  "en": "The Treasury asked our embassy in Moscow why the Soviets will not join the World Bank. The answer runs to thousands of words. Its author says that Moscow needs a hostile world outside in order to govern the one inside, and that it will press wherever it finds a gap and draw back wherever it meets strength. The Navy has had copies made for its officers. Others in Washington call the telegram a counsel of despair about an ally of last year.",
+  "zh": "财政部向我国驻莫斯科大使馆询问苏联为何不肯加入世界银行。回电长达数千字。起草人认为，莫斯科需要一个敌对的外部世界，才能治理内部；它会在任何发现缝隙的地方施压，遇到实力便往回缩。海军已为军官们复印了副本。华盛顿的另一些人则称，这封电报是对去年的盟友所下的绝望之论。"
+ },
+ "te_ecw.1.f": {
+  "en": "\\\"I took it down in five parts because it would not go in one. He was in bed with a cold and his teeth hurt, and he dictated lying flat. He said if he sat up he would start being diplomatic. Around the third part I asked whether anyone at home was going to read all this. He said they had been asking him for eighteen months and now they could have it. The code room was not pleased. They were at it until past midnight, and one of the girls wanted to know what a word on page eleven meant, so I went down and we looked it up together.\\\"",
+  "zh": "“我分五次记下来的，一次发不完。他感冒卧床，牙又疼，是平躺着口授的。他说要是坐起来，就会开始打外交官腔了。记到第三部分左右，我问国内会不会有人把这些全读完。他说他们问了他十八个月，现在可以如愿了。译电室很不高兴。他们一直忙到半夜过后，有个姑娘想知道第十一页上一个词是什么意思，我就下去和她一起查了字典。”"
+ },
+ "te_ecw.1.t": {
+  "en": "A Long Telegram",
+  "zh": "一封长电报"
+ },
+ "te_ecw.10.a": {
+  "en": "The new Greece takes its place beside Moscow.",
+  "zh": "新希腊站到莫斯科一边。"
+ },
+ "te_ecw.10.b": {
+  "en": "The new Greece will take orders from nobody.",
+  "zh": "新希腊不听任何人的号令。"
+ },
+ "te_ecw.10.c": {
+  "en": "To Crete, with whoever will come.",
+  "zh": "去克里特岛，愿意来的都来。"
+ },
+ "te_ecw.10.d": {
+  "en": "The partisans hold Salonika, and their guns can reach the Athens road. Half of the last division has gone home or gone over. The cabinet sat all night in the Grande Bretagne hotel and could not agree on whether there is still a government. A Communist one is ready to take over the ministries in the morning. The navy has steam up at Piraeus and can take the ministers, the gold and three battalions to Crete.",
+  "zh": "游击队占领了萨洛尼卡，他们的大炮能打到通往雅典的公路。最后一个师有一半不是回了家就是倒戈了。内阁在大不列颠酒店开了一整夜会，连政府是否还存在都没能达成一致。一个共产党政府已准备好明早接管各部。海军在比雷埃夫斯升火待发，可以把大臣、黄金和三个营运往克里特岛。"
+ },
+ "te_ecw.10.f": {
+  "en": "\\\"No, leave the curtains, they belong to the building. Take the typewriters. Take the seals, and the land registers if there is room, all of Attica at least. The minister says the portraits, but I say the registers. A man can be painted again. Nikos, who is that at the door? Tell them that the office is closed and will open on Monday. Yes, I know. Tell them Monday anyway. And give the porter his wages for the month, he has come in every day through all of this, and count it out in front of him.\\\"",
+  "zh": "“不，窗帘留下，那是房子的东西。打字机带走。印章带走，地方够的话把地籍册也带上，至少阿提卡的要全带上。大臣说带肖像，可我说带地籍册。人可以重画。尼科斯，门口是谁？告诉他们办公室关门了，星期一开门。是的，我知道。还是告诉他们星期一。把门房这个月的工钱给他，这些日子他天天都来上班，当着他的面数给他。”"
+ },
+ "te_ecw.10.t": {
+  "en": "The Government Packs",
+  "zh": "政府收拾行装"
+ },
+ "te_ecw.11.a": {
+  "en": "Send Athens our good wishes, and an ambassador.",
+  "zh": "向雅典致以良好祝愿，并派出大使。"
+ },
+ "te_ecw.11.b": {
+  "en": "Call our envoy home. We do not know these people.",
+  "zh": "召回使节。我们不认识这些人。"
+ },
+ "te_ecw.11.d": {
+  "en": "The war in the Greek mountains has ended in a bargain. The Communists have given up their guns and taken seats in the government. An election is to follow. Every country that sent arms to one side or the other now has to decide how it will treat a government with both sides in it.",
+  "zh": "希腊山区的战争以一笔交易告终。共产党人交出武器，在政府中获得席位。随后将举行大选。凡是给某一方送过武器的国家，如今都得决定如何对待一个双方都在其中的政府。"
+ },
+ "te_ecw.11.d_lost": {
+  "en": "The war in the Greek mountains is over, and the partisans have won it. A Communist government sits in Athens, the old one has gone into exile, and the red flag flies on the harbor office at Piraeus. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "zh": "希腊山区的战争结束了，游击队取得了胜利。一个共产党政府坐镇雅典，旧政府流亡海外，红旗飘扬在比雷埃夫斯的港务局上。凡是给某一方送过武器的国家，如今都得决定如何对待胜利者。"
+ },
+ "te_ecw.11.d_won": {
+  "en": "The war in the Greek mountains is over, and the government in Athens has won it. The last of the partisans have gone over the northern border into exile with their families. The army is in every town. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "zh": "希腊山区的战争结束了，雅典政府取得了胜利。最后一批游击队员携家带口越过北部边境流亡。军队进驻了每一座城镇。凡是给某一方送过武器的国家，如今都得决定如何对待胜利者。"
+ },
+ "te_ecw.11.f": {
+  "en": "From our correspondent. I drove north from Lamia today, for the first time without an escort. The mines have been lifted as far as Larissa, and the driver had been given a hand-drawn map of the places where they have not. At Farsala the bridge is down, and carts were crossing by the ford. I counted six villages with no smoke. In the seventh a café had opened with two tables. Its owner would not say which side he had been with. He asked me what coffee costs in London, and whether the Americans would be buying tobacco this year.",
+  "zh": "本报记者报道。今天我从拉米亚驱车北上，头一回不用护送。直到拉里萨的地雷都已排除，司机领到一张手绘地图，上面标着尚未排雷的地点。法萨拉的桥塌了，大车正从浅滩涉水过河。我数了数，有六个村子不见炊烟。第七个村里开了一家咖啡馆，摆着两张桌子。老板不肯说他当初站在哪一边。他问我伦敦的咖啡什么价，还问美国人今年会不会买烟草。"
+ },
+ "te_ecw.11.t": {
+  "en": "News From Athens",
+  "zh": "雅典来讯"
+ },
+ "te_ecw.12.a": {
+  "en": "All of Europe, and Moscow too if it will come.",
+  "zh": "整个欧洲，莫斯科愿意来也欢迎。"
+ },
+ "te_ecw.12.b": {
+  "en": "Those west of the curtain, and in full.",
+  "zh": "铁幕以西的各国，足额援助。"
+ },
+ "te_ecw.12.c": {
+  "en": "The west, at half the price.",
+  "zh": "只给西方，价钱减半。"
+ },
+ "te_ecw.12.d": {
+  "en": "Europe is living on American goods that it can no longer pay for. Its ministers report bread rations below those of the war. The secretary of state has been asked to say a few words at Harvard. If the countries of Europe draw up a common plan for their recovery, he would like to say, we will pay for much of it. The draft does not say which countries, and his staff want to know if he means the Soviets too.",
+  "zh": "欧洲靠美国货过活，却已付不起钱。各国大臣报告说，面包配给比战时还低。有人请国务卿在哈佛讲几句话。他想说的是：如果欧洲各国拟出一个共同的复兴计划，我们愿意承担其中很大一部分费用。草稿没有说明是哪些国家，他的幕僚想知道是否也包括苏联人。"
+ },
+ "te_ecw.12.e": {
+  "en": "Europe owes us enough already.",
+  "zh": "欧洲欠我们的已经够多了。"
+ },
+ "te_ecw.12.f": {
+  "en": "Draft, third version, for the secretary's own hand.\\n\\nPage 1. Strike the joke about the honorary degree.\\nPage 2. Keep the farmer and the town. He says that people understand that a farmer who cannot buy anything stops selling.\\nPage 4. \\\"Any government\\\" or \\\"any European government\\\"? Will asks if we mean the Russians. The secretary says to leave it, and to be ready for the question.\\nPage 5. No figure. If they ask, there is no figure.\\nPage 6. End on what it asks of Congress. Do not end on God.",
+  "zh": "草稿第三版，供国务卿亲笔修改。\\n\\n第1页。删掉关于名誉学位的那个笑话。\\n第2页。保留农民和城镇那段。他说，大家都懂，什么也买不起的农民就不再卖粮了。\\n第4页。用“任何政府”还是“任何欧洲政府”？威尔问我们是否指俄国人。国务卿说不改，准备好应对提问。\\n第5页。不提数字。如果有人问，就说没有数字。\\n第6页。以对国会的要求收尾。不要以上帝收尾。"
+ },
+ "te_ecw.12.t": {
+  "en": "Commencement Day",
+  "zh": "毕业典礼日"
+ },
+ "te_ecw.13.a": {
+  "en": "It buys governments. Our friends will stay at home.",
+  "zh": "这是在收买政府。我们的朋友都得留在家里。"
+ },
+ "te_ecw.13.b": {
+  "en": "Let each of them decide for itself.",
+  "zh": "让它们各自决定。"
+ },
+ "te_ecw.13.c": {
+  "en": "Take a chair in Paris, and our share.",
+  "zh": "在巴黎占一席之地，拿我们那一份。"
+ },
+ "te_ecw.13.d": {
+  "en": "The British and French foreign ministers have asked us to Paris to talk about the American money. It would cover every country in Europe, our own among them. The Americans want one plan for all, with each government's accounts laid open so that the needs can be added up. Warsaw and Prague have already told us that they would like to go. Our economists disagree on whether America is offering this from strength, or because it needs somewhere to sell.",
+  "zh": "英法两国外长邀请我们赴巴黎商谈美国的钱。这笔钱将覆盖欧洲所有国家，我国也在其内。美国人要求各国拿出一个总计划，各国政府须公开账目，以便汇总需求。华沙和布拉格已告诉我们他们想去。至于美国出手是因为实力雄厚，还是因为需要找地方销货，我国经济学家意见不一。"
+ },
+ "te_ecw.13.f": {
+  "en": "\\\"Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos. Its purpose should be the revival of a working economy in the world so as to permit the emergence of political and social conditions in which free institutions can exist. Any government that is willing to assist in the task of recovery will find full cooperation, I am sure, on the part of the United States Government.\\\"\\n— George C. Marshall",
+  "zh": "“我们的政策不是针对任何国家或任何主义，而是针对饥饿、贫困、绝望和混乱。其宗旨应当是恢复世界上行之有效的经济，从而使自由制度赖以存在的政治和社会条件得以出现。任何愿意协助复兴任务的政府，我确信，都将得到美国政府的充分合作。”\\n——乔治·C·马歇尔"
+ },
+ "te_ecw.13.t": {
+  "en": "Invited to Paris",
+  "zh": "巴黎的邀请"
+ },
+ "te_ecw.14.a": {
+  "en": "Accept, and send them our lists.",
+  "zh": "接受，把我们的清单送去。"
+ },
+ "te_ecw.14.b": {
+  "en": "Decline. We will manage on our own.",
+  "zh": "谢绝。我们自己想办法。"
+ },
+ "te_ecw.14.d": {
+  "en": "An American offer has reached every government that Washington cares to ask. The money would come as grain, coal and machines, and most of it need not be paid back. In return we would sit down with the others who accept, tell them what we make and what we lack, and lower some of the barriers at our borders. Americans would have an office in our capital and would look at the accounts. An answer is wanted by the end of the summer.",
+  "zh": "美国的提议已送达华盛顿愿意询问的每一个政府。这笔钱将以粮食、煤炭和机器的形式到来，大部分无须偿还。作为回报，我们要和其他接受者坐到一起，告诉他们我们生产什么、缺什么，并降低一些边境壁垒。美国人将在我国首都设立办事处，查看账目。他们要求在夏末之前答复。"
+ },
+ "te_ecw.14.f": {
+  "en": "The ministries were given four days to say what they needed. Agriculture asked for tractors, seed potatoes and eleven veterinarians. Transport sent a list of locomotives by serial number. Health asked for penicillin, and then sent a second note asking for refrigerators to keep it in. The Ministry of Culture wanted paper. By the third night the lists covered a billiard table on the second floor, and two clerks who had been brought in from the census were adding them up by hand. They found that everyone had asked for the same coal.",
+  "zh": "各部有四天时间提出所需。农业部要拖拉机、种薯和十一名兽医。交通部按出厂编号开列了一份机车清单。卫生部要青霉素，随后又补发一份函件，要冰箱来存放。文化部要纸张。到第三天夜里，清单铺满了二楼的一张台球桌，从人口普查处借调来的两名办事员用手工汇总。他们发现，各部要的是同一批煤。"
+ },
+ "te_ecw.14.t": {
+  "en": "Washington's Offer",
+  "zh": "华盛顿的提议"
+ },
+ "te_ecw.15.a": {
+  "en": "Send our regrets to Paris.",
+  "zh": "向巴黎表示歉意。"
+ },
+ "te_ecw.15.b": {
+  "en": "We gave our word to Paris, and we will keep it.",
+  "zh": "我们向巴黎作过承诺，就要信守。"
+ },
+ "te_ecw.15.d": {
+  "en": "Our ministers have been called to Moscow and kept waiting until midnight. The Soviet leader was calm. He said that the American money is meant to build a western bloc against the Soviet Union, that everyone's friends have understood this, and that he was surprised at us. If we go on with it we will have shown whose side we are on. He offered grain, on good terms. He would like to know our decision before the delegation goes home.",
+  "zh": "我国大臣被召到莫斯科，一直等到午夜。苏联领导人很平静。他说，美国的钱意在建立一个反苏的西方集团，各位朋友都明白这一点，他对我们感到意外。如果我们继续参与，就等于表明了站在哪一边。他提出以优惠条件供应粮食。他希望在代表团回国之前知道我们的决定。"
+ },
+ "te_ecw.15.f": {
+  "en": "\\\"He was drawing wolves. All the time that he talked he was drawing on a pad with a blue pencil, and I could see it from where I sat. He asked about the harvest and he knew the figures, he knew them better than our man did. Then he said it, quite softly, and the interpreter said it, and nobody wrote anything down. We were in the car before anyone spoke. The minister said, I came here from a free country. I said that we should be careful of the driver. We are at the villa now and they have put out caviar.\\\"",
+  "zh": "“他在画狼。整个谈话过程中，他一直用蓝铅笔在便笺本上画，我从座位上看得见。他问起收成，数字他全知道，比我们的人还清楚。然后他说了那番话，声音很轻，译员也照着说了，没有人记一个字。直到上了汽车才有人开口。大臣说，我来的时候是从一个自由国家来的。我说，当心司机。现在我们在别墅里，他们端上了鱼子酱。”"
+ },
+ "te_ecw.15.t": {
+  "en": "Summoned to Moscow",
+  "zh": "莫斯科召见"
+ },
+ "te_ecw.16.a": {
+  "en": "Power stations and steel. The rest will follow.",
+  "zh": "先建发电站和钢厂，其余自会跟上。"
+ },
+ "te_ecw.16.b": {
+  "en": "Roofs first, and something to put on the table.",
+  "zh": "先盖屋顶，让桌上有东西吃。"
+ },
+ "te_ecw.16.c": {
+  "en": "Pay what we owe, and make the money sound.",
+  "zh": "还清欠款，稳住币值。"
+ },
+ "te_ecw.16.d": {
+  "en": "The first American goods have arrived, and our own people pay for them in our own money. That money goes into a special account, and it is ours to spend if the Americans agree. The Ministry of Industry wants power stations and rolling mills. The mayors want houses, because families have been living two to a room. The finance minister would use all of it to pay down what the state owes.",
+  "zh": "第一批美国货物已经运到，我国民众用本国货币购买。这些钱存入一个专门账户，经美国人同意后由我们支配。工业部想建发电站和轧钢厂。市长们想盖住房，因为许多人家两口人挤一间屋。财政大臣则想全部用来偿还国债。"
+ },
+ "te_ecw.16.f": {
+  "en": "The first sack off the train was cut open on the platform so that the newspapers could photograph the flour. A porter held out his hand and let some run through it. The sacks have a shield printed on them in red, white and blue, with a line of English underneath. By the end of the week there were children's shirts all over the railway quarter with the shield on the back, a little faded from boiling. The mill had to ask for its sacks back, because it was running short.",
+  "zh": "火车上卸下的第一袋面粉在月台上割开，好让报纸拍照。一名搬运工伸出手，让面粉从指间流过。面袋上印着红白蓝三色的盾徽，下面有一行英文。到周末，铁路工人区里到处是背上印着盾徽的童衫，煮洗后颜色有些褪了。面粉厂只好要求归还面袋，因为快不够用了。"
+ },
+ "te_ecw.16.t": {
+  "en": "What the Money Is For",
+  "zh": "这笔钱用在何处"
+ },
+ "te_ecw.17.a": {
+  "en": "Vote it in full. It is working.",
+  "zh": "足额通过。它正在见效。"
+ },
+ "te_ecw.17.b": {
+  "en": "Cut it in half. They are on their feet.",
+  "zh": "减半。他们已经站稳了。"
+ },
+ "te_ecw.17.c": {
+  "en": "Send tanks where we were sending tractors.",
+  "zh": "原先送拖拉机的地方改送坦克。"
+ },
+ "te_ecw.17.d": {
+  "en": "The aid to Europe is up for its yearly vote. The countries that take it are making more than they did a year ago, and the farmers who sell it to them have no complaints. A committee chairman wants the sum cut in half, since the emergency it was voted for has passed. The Joint Chiefs want the same money spent on guns, and say that new factories are of little use to a country that cannot hold its border.",
+  "zh": "对欧援助又到了一年一度的表决时刻。受援国的产出比一年前多，向它们出售产品的农场主也毫无怨言。一位委员会主席主张将款额减半，因为当初表决拨款时的紧急状态已经过去。参谋长联席会议希望把同样的钱花在枪炮上，他们说，守不住边境的国家，建了新工厂也没多大用处。"
+ },
+ "te_ecw.17.f": {
+  "en": "Q. You have been over there, Mr. Hansen?\\nA. Six weeks. I represent the soybean growers.\\nQ. And what did you see for the taxpayer's money?\\nA. I saw a tractor plant that was a hole in the ground the year before. I saw a fellow teaching contour plowing through an interpreter who had never been on a farm.\\nQ. Would they manage without us?\\nA. Some would. I would not want to pick which.\\nQ. Is that a yes or a no?\\nA. It's what I saw, Senator.",
+  "zh": "问：汉森先生，你去过那边？\\n答：六个星期。我代表大豆种植者。\\n问：纳税人的钱换来了什么，你看到了吗？\\n答：我看到一座拖拉机厂，一年前那里还是个大坑。我看到一个家伙通过翻译教等高耕作，那翻译从没下过农场。\\n问：没有我们，他们能撑下去吗？\\n答：有些能。我可不想说是哪些。\\n问：到底能还是不能？\\n答：这就是我看到的，参议员。"
+ },
+ "te_ecw.17.t": {
+  "en": "The Second Winter of Aid",
+  "zh": "援助的第二个冬天"
+ },
+ "te_ecw.18.a": {
+  "en": "We said four years. Close the books with thanks.",
+  "zh": "说好四年就是四年。致谢结账。"
+ },
+ "te_ecw.18.b": {
+  "en": "Two years more, at half the sum.",
+  "zh": "再延两年，款额减半。"
+ },
+ "te_ecw.18.d": {
+  "en": "The program was voted for four years, and the four years are nearly up. The office in Paris is packing its files. Several governments have asked in private if a little more could be found, and each has given the others as the reason. The administrator says that the work was meant to end, and that an aid program with no last day would never have been voted in the first place.",
+  "zh": "这项计划当初表决通过的期限是四年，如今四年将满。巴黎办事处正在打包档案。几个政府私下询问能否再多拨一点，每一个都以其他几个为理由。署长说，这项工作本来就该有结束的一天，一个没有截止日期的援助计划当初根本不会获得通过。"
+ },
+ "te_ecw.18.f": {
+  "en": "Notice to all staff, Paris office.\\n\\nDesks and chairs are the property of the French state and stay where they are.\\nAdding machines go to the embassy. Please remove the tape.\\nThe exhibition train is at Bordeaux with a broken axle, and whoever has the paperwork is asked to come forward.\\nThe crate in the corridor holds letters from schoolchildren in eleven languages. Mrs. Whitlock would like to know if anyone objects to her taking them home to Ohio.\\nDrinks on Friday from five.",
+  "zh": "巴黎办事处全体员工通知。\\n\\n办公桌椅为法国国家财产，原地保留。\\n加法机移交大使馆。请取下纸带。\\n展览列车因车轴断裂停在波尔多，请持有相关单据者出面。\\n走廊里的木箱装着十一种语言的小学生来信。惠特洛克夫人想把它们带回俄亥俄，如有异议请告知。\\n星期五五点起有酒会。"
+ },
+ "te_ecw.18.t": {
+  "en": "The Last Shipment",
+  "zh": "最后一批货"
+ },
+ "te_ecw.19.a": {
+  "en": "The new mark, in the zones and in our part of Berlin.",
+  "zh": "在西部占领区和我们的柏林部分发行新马克。"
+ },
+ "te_ecw.19.b": {
+  "en": "In the zones only. Leave Berlin out of it.",
+  "zh": "只在占领区发行。柏林除外。"
+ },
+ "te_ecw.19.c": {
+  "en": "Lock the vault, and try once more for four signatures.",
+  "zh": "锁上金库，再争取一次四方签字。"
+ },
+ "te_ecw.19.d": {
+  "en": "In the western zones of Germany the shops are empty and the cellars are full, because nobody will sell for the old mark. American cigarettes are the real money. Crates of new banknotes, printed in New York, are waiting in a vault in Frankfurt. The Soviets would share a currency only if they could print it themselves. If the new mark goes to the western sectors of Berlin too, it will be in use a hundred miles inside their zone.",
+  "zh": "在德国西部占领区，商店空空，地窖却满满当当，因为谁也不肯收旧马克卖东西。美国香烟才是真正的钱。在纽约印好的一箱箱新钞正堆在法兰克福的金库里等着。苏联人只肯在能自己印钞的条件下共用一种货币。如果新马克也进入柏林西区，它就会在苏占区腹地一百英里处流通。"
+ },
+ "te_ecw.19.f": {
+  "en": "\\\"On Saturday there was nothing in the window but a card that said Closed for Stocktaking. My mother had been told there were no saucepans in Hesse. On Sunday we queued for the money, forty marks for each of us, and it was so clean that she smelled it. On Monday the same window had saucepans in it. Saucepans, bicycle tires, a radio, kohlrabi, a ham. People were standing on the pavement three deep and nobody was saying anything. My mother went in and asked the man where it had come from. He said that it had been a good weekend.\\\"",
+  "zh": "“星期六橱窗里什么也没有，只有一张牌子，写着盘点停业。我母亲听人说黑森一口锅也找不到。星期天我们排队领钱，每人四十马克，钞票新得她都闻得出味儿。星期一同一个橱窗里摆上了锅。锅、自行车胎、收音机、苤蓝、火腿。人行道上站着三层人，谁也不说话。我母亲走进去问老板这些是从哪儿来的。他说周末过得不错。”"
+ },
+ "te_ecw.19.t": {
+  "en": "The New Mark",
+  "zh": "新马克"
+ },
+ "te_ecw.2.a": {
+  "en": "Print it, with an answer. He is calling for war.",
+  "zh": "登出来，附上回应。他这是在鼓吹战争。"
+ },
+ "te_ecw.2.b": {
+  "en": "He speaks for himself. Ask Washington what it wants.",
+  "zh": "他只代表他自己。问问华盛顿想要什么。"
+ },
+ "te_ecw.2.c": {
+  "en": "Say nothing, and see to our own side of the line.",
+  "zh": "什么也不说，管好我们这一边。"
+ },
+ "te_ecw.2.d": {
+  "en": "Winston Churchill, out of office, has spoken at a small college in Missouri with the American president on the platform. An iron curtain, he said, has come down across Europe, and the English-speaking peoples should stand together on their side of it. Washington says that it had not approved the speech. Our newspapers have held it back for two days and are waiting to be told what to print.",
+  "zh": "在野的温斯顿·丘吉尔在密苏里一所小学院发表演说，美国总统就坐在台上。他说，一道铁幕已在欧洲降下，英语民族应当在铁幕的这一边站在一起。华盛顿称事先并未批准这篇演说。我国报纸已压了两天，正等着上面告诉该怎么登。"
+ },
+ "te_ecw.2.f": {
+  "en": "\\\"From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent. Behind that line lie all the capitals of the ancient states of Central and Eastern Europe. Warsaw, Berlin, Prague, Vienna, Budapest, Belgrade, Bucharest and Sofia, all these famous cities and the populations around them lie in what I must call the Soviet sphere.\\\"\\n— Winston Churchill",
+  "zh": "“从波罗的海边的什切青到亚得里亚海边的的里雅斯特，一道横跨大陆的铁幕已经降落下来。在这条线的后面，坐落着中欧和东欧古国的所有首都。华沙、柏林、布拉格、维也纳、布达佩斯、贝尔格莱德、布加勒斯特和索非亚——所有这些名城及其周围的居民，都处在我不得不称之为苏联势力范围的区域之内。”\\n——温斯顿·丘吉尔"
+ },
+ "te_ecw.2.t": {
+  "en": "A Speech in Missouri",
+  "zh": "密苏里的演说"
+ },
+ "te_ecw.20.a": {
+  "en": "Close the roads. The bridge needs repairs.",
+  "zh": "封闭道路。大桥需要维修。"
+ },
+ "te_ecw.20.b": {
+  "en": "Print a mark of our own, and lodge a protest.",
+  "zh": "印我们自己的马克，并提出抗议。"
+ },
+ "te_ecw.20.c": {
+  "en": "Call the four powers together, and leave the roads open.",
+  "zh": "召集四大国会商，道路照常开放。"
+ },
+ "te_ecw.20.d": {
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "zh": "西方列强在德国西部占领区以及柏林属于它们的部分推行了新马克，而那部分柏林深处我们的占领区腹地。如今两种货币在一座城市的中央相遇。西半城吃的和烧的一切都要穿过我们的占领区，而有关安排从未落在纸上。卡尔斯霍斯特的元帅随时可以报告铁路桥需要维修。美国人在城里只有一支小小的驻军。"
+ },
+ "te_ecw.20.d_zones": {
+  "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
+  "zh": "西方列强在德国西部占领区推行了新马克，没有把柏林包括在内。在西边一文不值的旧钞如今会涌进我们这边。西方列强仍占着柏林的一半，深处我们的占领区腹地，它吃的和烧的一切都经公路、铁路和运河运来，而有关安排从未落在纸上。卡尔斯霍斯特的元帅随时可以报告铁路桥需要维修。"
+ },
+ "te_ecw.20.f": {
+  "en": "Telephone log, transport administration, Soviet zone.\\n\\n21:40. Karlshorst asks how long repairs to the Elbe bridge would take. Told them that the Elbe bridge is in good order.\\n21:55. Karlshorst asks again.\\n22:10. Engineer Baumann reports that the Elbe bridge has technical difficulties. He asks for how long it should have them.\\n23:30. Locks on the canal also have difficulties.\\n00:15. Western station master at Helmstedt asks when the coal train may proceed. Told him that the matter is being studied.",
+  "zh": "苏占区运输管理局电话记录。\\n\\n21:40。卡尔斯霍斯特问易北河大桥维修需要多久。答：易北河大桥状况良好。\\n21:55。卡尔斯霍斯特再问。\\n22:10。鲍曼工程师报告，易北河大桥出现技术故障。他问故障应持续多久。\\n23:30。运河船闸也出现故障。\\n00:15。黑尔姆施泰特的西方站长问运煤列车何时可以通行。答：此事正在研究中。"
+ },
+ "te_ecw.20.t": {
+  "en": "The Road to Berlin",
+  "zh": "通往柏林之路"
+ },
+ "te_ecw.21.a": {
+  "en": "Then we fly it in, all of it.",
+  "zh": "那就全部空运进去。"
+ },
+ "te_ecw.21.b": {
+  "en": "Send the general's column up the road.",
+  "zh": "让将军的车队开上公路。"
+ },
+ "te_ecw.21.c": {
+  "en": "It cannot be held. Bring the garrison out.",
+  "zh": "守不住了。撤出驻军。"
+ },
+ "te_ecw.21.d": {
+  "en": "The roads, railways and canals into Berlin are shut. The western half of the city has food for about five weeks and coal for about six. General Clay wants to send an armed column up the autobahn, and is sure that the Soviets will let it pass. The Air Force can carry hundreds of tons a day, and the city needs thousands. The only thing that was ever agreed in writing about Berlin is three corridors through the air, each twenty miles wide.",
+  "zh": "进入柏林的公路、铁路和运河都已关闭。西半城的粮食大约够五个星期，煤大约够六个星期。克莱将军想派一支武装车队沿高速公路开进去，并确信苏联人会放行。空军每天能运数百吨，而这座城市需要数千吨。关于柏林，唯一有书面约定的是三条空中走廊，每条宽二十英里。"
+ },
+ "te_ecw.21.f": {
+  "en": "\\\"All right, take this down. A man needs so much a day, call it seventeen hundred calories, and dried potato weighs a fifth of what a potato does. Flour and not bread, because bread is a third water, and we are not going to fly water. That gets us to fifteen hundred tons for food. Coal I don't like. Coal is twice the food, and it's worse in winter. Now a C-47 carries three tons. How many is that? No, do it again. Do it again with the big ones, the Skymasters. How many of those have we got in Europe?\\\"",
+  "zh": "“好了，记下来。一个人每天需要这么多，算它一千七百卡路里，干土豆的重量只有鲜土豆的五分之一。运面粉不运面包，因为面包三分之一是水，我们可不空运水。这样粮食就是每天一千五百吨。煤就麻烦了。煤是粮食的两倍，冬天更糟。一架C-47能载三吨。那得多少架次？不对，重算。用大的，空中霸王，重算一遍。这种飞机我们在欧洲有多少架？”"
+ },
+ "te_ecw.21.t": {
+  "en": "Two Million People",
+  "zh": "两百万人"
+ },
+ "te_ecw.22.a": {
+  "en": "Every aircraft that can carry a sack.",
+  "zh": "凡能装下一袋货的飞机统统出动。"
+ },
+ "te_ecw.22.b": {
+  "en": "We have our own people to feed first.",
+  "zh": "我们得先养活自己的人民。"
+ },
+ "te_ecw.22.d": {
+  "en": "The Americans have begun to supply Berlin by air, and part of the city is ours to feed. The Air Ministry has a plan from the spring that was drawn up for our own garrison. It can be made bigger. It would take every transport that the Royal Air Force has, and the flying boats too. Bread is rationed at home, as it never was during the war, and people will notice where the flour is going.",
+  "zh": "美国人已开始从空中补给柏林，而城里有一部分要由我们来养活。空军部有一份春天拟定的计划，原是为我们自己的驻军准备的。它可以扩大。这需要动用皇家空军的全部运输机，还有水上飞机。国内正在实行面包配给，战时都不曾这样，人们会注意到面粉运到哪里去了。"
+ },
+ "te_ecw.22.f": {
+  "en": "Loading tables, Wunstorf. Dakota, three tons. York, eight. Sunderland from Hamburg, four and a half, landing on the Havel, for salt only, since her control lines run along the roof where it cannot reach them. Newspapers to travel flat. Coal in kit bags until the kit bags give out. Pilots are reminded that the ground crews at Gatow turn an aircraft round in the time it takes to drink a cup of tea, and that the tea will be brought to the aircraft.",
+  "zh": "装载表，文斯托夫。达科塔，三吨。约克，八吨。汉堡起飞的桑德兰，四吨半，降落在哈弗尔河上，只运盐，因为它的操纵索沿机顶铺设，盐腐蚀不到。报纸平放运输。煤装行军袋，装到行军袋用完为止。提醒飞行员：加托的地勤让一架飞机周转只需喝一杯茶的工夫，茶会送到飞机旁。"
+ },
+ "te_ecw.22.t": {
+  "en": "Dakotas to Gatow",
+  "zh": "达科塔飞往加托"
+ },
+ "te_ecw.23.a": {
+  "en": "Protest, and tell the crews to hold their course.",
+  "zh": "提出抗议，命机组保持航向。"
+ },
+ "te_ecw.23.b": {
+  "en": "Send fighters up beside the transports.",
+  "zh": "派战斗机为运输机护航。"
+ },
+ "te_ecw.23.c": {
+  "en": "Fly higher and farther apart, and carry less.",
+  "zh": "飞得更高、间距更大，少装一些。"
+ },
+ "te_ecw.23.d": {
+  "en": "Soviet fighters have started to use the corridors to Berlin for practice. They come out of the cloud and pass within a wingspan of our transports, and two crews report tracer. Searchlights pick up the pilots on their last mile. Each aircraft is supposed to land three minutes behind the one before it, and a pilot who swerves loses his place and takes his load home. The controllers in Berlin ask what the crews should do.",
+  "zh": "苏联战斗机开始拿通往柏林的走廊当练习场。它们从云中钻出，在离我们运输机不到一个翼展处掠过，有两个机组报告看到了曳光弹。在航程的最后一英里，探照灯照向飞行员。每架飞机应在前一架之后三分钟降落，飞行员一旦闪避就会失去位置，只能载着货物飞回去。柏林的管制员询问机组该怎么办。"
+ },
+ "te_ecw.23.f": {
+  "en": "Remarks heard in the operations hut at Rhein-Main.\\n\\n\\\"He waved. I swear to you, close as that stove, and he waved.\\\"\\n\\\"You keep your heading. You keep your heading and your hundred and seventy, and you let him go round.\\\"\\n\\\"I flew over this town in forty-four with bombs. I never thought I would sweat over ten tons of macaroni.\\\"\\n\\\"Write it down. Time, height, and the number on the tail. Somebody in an office is collecting them.\\\"",
+  "zh": "在莱茵-美因机场值勤室听到的话。\\n\\n“他招手了。我跟你发誓，近得就跟那炉子似的，他招手了。”\\n“你保持航向。保持航向，保持一百七，让他绕着你飞。”\\n“四四年我带着炸弹飞过这座城。没想到有一天会为十吨通心粉捏把汗。”\\n“记下来。时间、高度、机尾编号。有个办公室里的人在收集这些。”"
+ },
+ "te_ecw.23.t": {
+  "en": "Company in the Corridor",
+  "zh": "走廊里的不速之客"
+ },
+ "te_ecw.24.a": {
+  "en": "Open the roads, for a conference of ministers.",
+  "zh": "开放道路，换取一次外长会议。"
+ },
+ "te_ecw.24.b": {
+  "en": "Keep them closed. One more winter will do it.",
+  "zh": "继续封闭。再熬一个冬天就成了。"
+ },
+ "te_ecw.24.d": {
+  "en": "The western half of Berlin should have given in by now. Its warehouses are fuller than they were when the roads were closed, and aircraft land there every few minutes in any weather. Our own zone has been short of steel and hard coal from the Ruhr. An American diplomat has asked ours whether it meant anything that the last statement did not mention the currency.",
+  "zh": "柏林西半部按说早该屈服了。它的仓库比道路封闭时还满，不论什么天气，每隔几分钟就有飞机降落。我们自己的占领区反倒缺少鲁尔的钢和硬煤。一位美国外交官问我方外交官，上一份声明没有提到货币，是否别有用意。"
+ },
+ "te_ecw.24.f": {
+  "en": "The boy counted them from the roof of a house in Pankow, on the eastern side, where he was supposed to be minding his sister. He made a stroke on the chimney for each aircraft and crossed them off in fives. When it grew dark he counted the lights. His father came up to fetch the two of them and stood there for a time as well. The strokes went all the way round the chimney and had started on a second row. He told the boy that he could finish the row, and that he was not to talk about it at school.",
+  "zh": "男孩在东区潘科一座房子的屋顶上数飞机，他本该在照看妹妹。每来一架他就在烟囱上画一道，五道划一组。天黑了他就数灯光。他父亲上来领兄妹俩下去，也在那儿站了一阵。道道已经绕烟囱一圈，开始画第二排了。父亲对男孩说，可以把这一排画完，到了学校不许提这事。"
+ },
+ "te_ecw.24.t": {
+  "en": "The City Still Has Coal",
+  "zh": "城里还有煤"
+ },
+ "te_ecw.25.a": {
+  "en": "Bring every Skymaster we have, from anywhere.",
+  "zh": "把所有的空中霸王从各处调来。"
+ },
+ "te_ecw.25.b": {
+  "en": "Ask the Berliners to hold on with less.",
+  "zh": "请柏林人勒紧腰带坚持下去。"
+ },
+ "te_ecw.25.c": {
+  "en": "We have done what could be done. Bring the garrison out.",
+  "zh": "能做的都做了。撤出驻军。"
+ },
+ "te_ecw.25.d": {
+  "en": "The airlift is not carrying enough. The power station in the western sectors has coal for a week, and the hospitals have been told to choose which floors to heat. The mayor says that Berliners will put up with a good deal if they are asked and not told. The Air Force says that the aircraft exist, in Alaska, Hawaii and Japan. The Soviets have let it be known that there is coal on their side, for anyone who registers for it there.",
+  "zh": "空运的运量不够。西区发电站的煤只够一周，各医院已接到通知，须选择给哪几层供暖。市长说，只要是向柏林人开口商量而不是瞒着他们，他们很能忍。空军说飞机是有的，在阿拉斯加、夏威夷和日本。苏联人放出风声：他们那边有煤，谁到那边登记就发给谁。"
+ },
+ "te_ecw.25.f": {
+  "en": "Instructions for households in the western sectors.\\n\\nElectricity will be supplied for four hours in each twenty-four, in two parts. The hours for your street are posted at the baker's, and may fall at night.\\nIrons and heaters are not to be used.\\nOne tree may be felled for each house, after the forester has marked it.\\nSchools will share buildings, and will keep the children in one heated room.\\nWarm halls are open until nine in the evening. Bring a cup.",
+  "zh": "西区住户须知。\\n\\n每二十四小时供电四小时，分两段。本街供电时间张贴于面包店，可能排在夜间。\\n不得使用熨斗和电炉。\\n每户可砍树一棵，须经护林员标记。\\n各学校合用校舍，让儿童集中在一间有暖气的屋子里。\\n取暖大厅开放到晚上九点。请自带杯子。"
+ },
+ "te_ecw.25.t": {
+  "en": "Coal for a Week",
+  "zh": "只够一周的煤"
+ },
+ "te_ecw.26.a": {
+  "en": "Turn the column round, and call the Air Force.",
+  "zh": "车队掉头，呼叫空军。"
+ },
+ "te_ecw.26.b": {
+  "en": "Take the bridge. The column goes through.",
+  "zh": "拿下桥梁。车队开过去。"
+ },
+ "te_ecw.26.d": {
+  "en": "The column reached the first bridge, and the bridge was up. On the far side stood a line of Soviet trucks, parked across the road, and a colonel who said that it was under repair. He was asked for how long. General Clay's engineers can put a bridge over the river in an afternoon, and his tanks can move the trucks. Nobody on either side has fired. The column has been standing there since eleven, and the men are eating on the grass.",
+  "zh": "车队开到第一座桥前，桥面已经吊起。对岸是一排横停在公路上的苏联卡车，还有一位上校说桥正在维修。问他要修多久。克莱将军的工兵一个下午就能在河上架起一座桥，他的坦克也能把卡车推开。双方都没有开枪。车队从十一点起就停在那里，士兵们正坐在草地上吃饭。"
+ },
+ "te_ecw.26.f": {
+  "en": "\\\"Sir, he offered me a cigarette. I said no, and then I said yes, because it seemed worse to say no. He's from Kharkov. He was at the Elbe in forty-five and so was I, about sixty miles up. He says he has orders and I said so have I. He says his orders are to be here when I come back in the morning. I've got nineteen vehicles and he's got more than that behind the trees, I can hear the engines. I can take the bridge, sir. I'd just like somebody to say it to me in those words.\\\"",
+  "zh": "“长官，他递给我一支烟。我说不要，后来又说要，因为拒绝好像更不好。他是哈尔科夫人。四五年他在易北河，我也在，大概在他上游六十英里。他说他有命令，我说我也有。他说他的命令是明早我回来时他还在这儿。我有十九辆车，他藏在树后的不止这个数，我听得见引擎声。我能拿下那座桥，长官。我只是希望有人用这几个字亲口跟我说。”"
+ },
+ "te_ecw.26.t": {
+  "en": "The Bridge at Helmstedt",
+  "zh": "黑尔姆施泰特的桥"
+ },
+ "te_ecw.27.a": {
+  "en": "We said that we would stay, and we did.",
+  "zh": "我们说过要留下，我们做到了。"
+ },
+ "te_ecw.27.b": {
+  "en": "Berlin was never worth a war. Build up our own half.",
+  "zh": "柏林从来不值得打一仗。建设好我们自己这一半。"
+ },
+ "te_ecw.27.c": {
+  "en": "We will be a long time living this down.",
+  "zh": "这个耻辱我们要很久才能洗刷。"
+ },
+ "te_ecw.27.d": {
+  "en": "The western garrisons have left Berlin. Their last train went through the checkpoint before dawn with the blinds down, and by breakfast there were Soviet patrols on the Kurfürstendamm. The city council that had asked them to stay went with them. All of Berlin now belongs to the Soviet zone. In every capital of western Europe people are asking what an American promise is worth.",
+  "zh": "西方驻军已撤离柏林。他们的最后一班列车拉着窗帘在拂晓前通过了检查站，到早饭时分，选帝侯大街上已是苏联巡逻队。当初请他们留下的市议会也跟着走了。整个柏林如今归属苏占区。西欧各国首都的人们都在问，美国的承诺还值几个钱。"
+ },
+ "te_ecw.27.d_lifted": {
+  "en": "The barriers on the autobahn went up at one minute past midnight, and the first trucks reached Berlin before breakfast with oranges on their hoods. The blockade is over. In return for lifting it, Moscow gets a meeting of foreign ministers in Paris that nobody expects to agree on anything. The aircraft will go on flying for some months, in case. Germany looks more like two countries than it did a year ago.",
+  "zh": "零点过一分，高速公路上的路障抬起，第一批卡车在早饭前抵达柏林，引擎盖上放着橙子。封锁结束了。作为解除封锁的交换，莫斯科得到一次在巴黎举行的外长会议，谁也不指望它能谈成任何事。飞机还要再飞几个月，以防万一。比起一年前，德国更像两个国家了。"
+ },
+ "te_ecw.27.e": {
+  "en": "One city, in one zone. The matter is closed.",
+  "zh": "一座城市，在一个占领区里。此事到此为止。"
+ },
+ "te_ecw.27.f": {
+  "en": "She had packed the good plates and then unpacked them again, because of the weight. There was a line at the station from four in the morning, although everybody knew that the train was for soldiers and people with a paper. A sergeant was giving out chocolate from a carton, quickly, to be rid of it. When the train went, the people in the line stayed where they were for a time. Then someone said that the bakery would be opening, and they went along to the bakery and stood in that line.",
+  "zh": "她把那套好盘子装进箱子，又因为太重取了出来。车站从清晨四点就排起了队，尽管人人都知道这趟车只运军人和持证件的人。一名中士从纸箱里飞快地分发巧克力，只想快点发完。火车开走后，排队的人在原地待了一阵。后来有人说面包店该开门了，大家便走到面包店，又排起队来。"
+ },
+ "te_ecw.27.f_lifted": {
+  "en": "\\\"The lights came on at midnight, all of them, the whole street, because everybody had left the switches down so as not to miss it. My little one woke up and cried. She had not seen the lamp lit before, not in the evening. My husband went out to look at the road. He came back about four and said that he had shaken hands with a truck driver from Hanover, who had a load of cucumbers, and that people were putting lilac on the cucumbers. I said that he should have brought one. He had. He had two.\\\"",
+  "zh": "“半夜电灯亮了，整条街全亮了，因为大家都没关开关，生怕错过。我家小的醒了就哭。她从没见过灯亮着，至少晚上没见过。我丈夫出去看大路。他四点左右回来，说他同一个汉诺威来的卡车司机握了手，那人拉了一车黄瓜，人们正往黄瓜上放丁香花。我说他该带一根回来。他带了。带了两根。”"
+ },
+ "te_ecw.27.t": {
+  "en": "The Last Train From Berlin",
+  "zh": "驶离柏林的末班列车"
+ },
+ "te_ecw.3.a": {
+  "en": "Ask the British for everything they can send.",
+  "zh": "请英国人把能送的都送来。"
+ },
+ "te_ecw.3.b": {
+  "en": "This is our country. We will settle it ourselves.",
+  "zh": "这是我们的国家。我们自己解决。"
+ },
+ "te_ecw.3.c": {
+  "en": "Offer an amnesty, and seats in the government.",
+  "zh": "提出大赦，并在政府里给他们席位。"
+ },
+ "te_ecw.3.d": {
+  "en": "The men who fought the Germans in the hills of Greece have gone back to them. In March they burned a police post at Litochoro on the night before the election. Now their bands have one command and call themselves the Democratic Army. They hold villages from the Albanian border to the Peloponnese, and at night they hold the roads. Our army is short of trucks, boots and officers who trust each other. The British still pay for most of it.",
+  "zh": "当年在希腊山区抗击德国人的那些人又回到了山里。三月，在大选前夜，他们烧毁了利托霍罗的一处警察哨所。如今他们的队伍有了统一指挥，自称民主军。他们占据着从阿尔巴尼亚边境到伯罗奔尼撒的村庄，夜里还控制着道路。我军缺卡车、缺军靴，也缺互相信得过的军官。军费大部分仍由英国人支付。"
+ },
+ "te_ecw.3.f": {
+  "en": "Kept by the schoolmaster of a village above Karpenisi.\\n\\nMonday. The gendarmes came and asked who had fed the others on Sunday.\\nTuesday. No school. The stove wood has been taken, I did not see by whom.\\nThursday. The others came down. They asked who had talked to the gendarmes. They were polite and paid for the bread.\\nFriday. The priest's two nephews left. One took the road to the town and one the path to the ridge. Their mother walked with each of them as far as the bridge.\\nSunday. Eleven at church.",
+  "zh": "卡尔派尼西上方某村小学教师的记事。\\n\\n星期一。宪兵来问，星期天是谁给另外那些人饭吃的。\\n星期二。停课。生炉子的柴被人拿走了，我没看见是谁。\\n星期四。另外那些人下山来了。他们问谁跟宪兵说过话。他们很客气，买面包付了钱。\\n星期五。神父的两个侄子走了。一个走下山进城的路，一个走上山脊的小道。他们的母亲把两人都送到了桥头。\\n星期日。教堂里十一个人。"
+ },
+ "te_ecw.3.t": {
+  "en": "The Mountains Again",
+  "zh": "重回山中"
+ },
+ "te_ecw.4.a": {
+  "en": "Send what he asks for. Leave the bells behind.",
+  "zh": "他要什么就给什么。铃铛留下。"
+ },
+ "te_ecw.4.b": {
+  "en": "Close the border. This is not our war.",
+  "zh": "封闭边境。这不是我们的战争。"
+ },
+ "te_ecw.4.d": {
+  "en": "A colonel of the Greek partisans has crossed the mountains to see us. He asks for rifles, mortars, boots, and a place on our side of the border where wounded men can lie. Greece's government is a friend of the British and claims a piece of more than one of its neighbors. If the partisans win, the whole peninsula will be in the hands of friends. If anyone counts the mules, the United Nations will hear of it.",
+  "zh": "一位希腊游击队上校翻山越岭来见我们。他要步枪、迫击炮、军靴，还要在我国边境一侧给伤员找个安身之处。希腊政府是英国人的朋友，对不止一个邻国提出过领土要求。如果游击队赢了，整个半岛就会落在朋友手中。如果有人去数那些骡子，联合国就会听说此事。"
+ },
+ "te_ecw.4.f": {
+  "en": "Received at the frontier depot, for onward carriage by night:\\n\\nRifles, captured German, 400, cleaned.\\nCartridges for the same, 60 cases, of which 4 damp.\\nMortars, 6. The sights are to follow.\\nBoots, 700 pairs, all of one size through an error at the factory.\\nMules, 85. The drivers are to be told to take off the bells.\\nReturning the same way: stretcher cases, 31, for the hospital. No list of names is to be kept.",
+  "zh": "边境仓库收讫，夜间转运：\\n\\n缴获德制步枪400支，已擦拭。\\n配套子弹60箱，其中4箱受潮。\\n迫击炮6门。瞄准具随后送到。\\n军靴700双，因工厂差错全是一个尺码。\\n骡子85头。通知赶骡人把铃铛摘掉。\\n原路返回：担架伤员31名，送往医院。不得保留名单。"
+ },
+ "te_ecw.4.t": {
+  "en": "Mules at the Border",
+  "zh": "边境上的骡子"
+ },
+ "te_ecw.5.a": {
+  "en": "Tell Washington. We go, and they come.",
+  "zh": "通知华盛顿。我们走，他们来。"
+ },
+ "te_ecw.5.b": {
+  "en": "We gave Greece our word. Find the money.",
+  "zh": "我们向希腊许过诺。把钱找出来。"
+ },
+ "te_ecw.5.c": {
+  "en": "Tell Athens that the last ship has sailed.",
+  "zh": "告诉雅典，最后一班船已经开走了。"
+ },
+ "te_ecw.5.d": {
+  "en": "The Treasury has done the sum again. We have paid for the Greek army and much of the Greek state since 1944, and we are borrowing the dollars to do it. This winter our own factories have stood idle for want of coal. The chancellor wants the payments to stop at the end of March. The Foreign Office asks for one thing first, which is that the Americans be told in time to take our place.",
+  "zh": "财政部又把账算了一遍。自1944年以来，希腊军队和希腊国家机器的大半开销都由我们支付，而为此花的美元还是借来的。今年冬天，我国自己的工厂因缺煤而停工。财政大臣要求在三月底停止付款。外交部只求先办一件事：及时通知美国人，好让他们接替我们。"
+ },
+ "te_ecw.5.f": {
+  "en": "\\\"Look, I have been to Athens. I know what it's like there. But I have also got a letter from a woman in Stepney who has been cooking on a primus since the bomb took her kitchen, and she wants to know when. She doesn't say it nastily. She just wants to know when. And I am to write back that there's forty thousand of our lads sat in Greece and we're buying the Greeks' boots as well? No. Let somebody else buy the boots for a bit. The Americans have got boots.\\\"",
+  "zh": "“听着，我去过雅典，知道那边是什么光景。可我也收到斯特普尼一位妇女的来信，炸弹毁了她的厨房，从那以后她一直用汽化炉做饭，她想知道什么时候才能熬到头。她话说得并不难听，只是想知道什么时候。难道我要回信说，我们有四万子弟兵待在希腊，连希腊人的靴子也由我们掏钱买？不行。让别人买一阵子靴子吧。美国人有的是靴子。”"
+ },
+ "te_ecw.5.t": {
+  "en": "A Note for Washington",
+  "zh": "致华盛顿的照会"
+ },
+ "te_ecw.6.a": {
+  "en": "Help Greece, Turkey, and any free people under pressure.",
+  "zh": "援助希腊、土耳其以及任何受压迫的自由人民。"
+ },
+ "te_ecw.6.b": {
+  "en": "Help Greece, this once, and promise nothing more.",
+  "zh": "援助希腊，仅此一次，此外不作任何承诺。"
+ },
+ "te_ecw.6.c": {
+  "en": "No. We are not the world's policeman.",
+  "zh": "不。我们不是世界警察。"
+ },
+ "te_ecw.6.d": {
+  "en": "The Greek army is losing its war with the partisans, and nobody is paying its bills. The State Department thinks that Greece could fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "zh": "希腊军队对游击队的战争正节节失利，账单也无人支付。国务院认为希腊可能在几个月内陷落，而三面受敌的土耳其也撑不了多久。国务院要求拨款4亿美元，并派美国军官监督开支。国会是为了减税才选出来的。一位参议员建议总统亲自去国会，把全国吓一吓。"
+ },
+ "te_ecw.6.d_british": {
+  "en": "The British ambassador has handed in a note. His government will stop paying for Greece, whose army is losing its war with the partisans. The State Department thinks that Greece could then fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "zh": "英国大使递交了一份照会。他的政府将停止为希腊付款，而希腊军队对游击队的战争正节节失利。国务院认为希腊到那时可能在几个月内陷落，而三面受敌的土耳其也撑不了多久。国务院要求拨款4亿美元，并派美国军官监督开支。国会是为了减税才选出来的。一位参议员建议总统亲自去国会，把全国吓一吓。"
+ },
+ "te_ecw.6.f": {
+  "en": "Remarks heard on the platform at Union Station, Washington, on a wet morning.\\n\\n\\\"If it's Greece this year, what is it next year? I'm only asking what comes after Greece.\\\"\\n\\\"My brother's in Salonika with the relief people. He says the villages are empty from the river up.\\\"\\n\\\"They put me out in thirty-nine for saying we should stay out of it. I still say it.\\\"\\n\\\"Well, somebody has to. You've seen the pictures. I don't see who else there is.\\\"",
+  "zh": "一个阴湿的早晨，在华盛顿联合车站月台上听到的话。\\n\\n“今年是希腊，明年又是什么？我只是问希腊之后还有什么。”\\n“我兄弟在萨洛尼卡，跟救济人员在一起。他说从河边往上，村子全空了。”\\n“三九年我说咱们别掺和，他们把我轰了出去。我现在还是这么说。”\\n“总得有人管吧。你看过那些照片了。我看不出还有谁能管。”"
+ },
+ "te_ecw.6.t": {
+  "en": "Two Countries on a Map",
+  "zh": "地图上的两个国家"
+ },
+ "te_ecw.7.a": {
+  "en": "Accept, and show the general our barracks.",
+  "zh": "接受，请将军看看我们的营房。"
+ },
+ "te_ecw.7.b": {
+  "en": "Thank them, and go on belonging to nobody.",
+  "zh": "谢过他们，继续不属于任何一方。"
+ },
+ "te_ecw.7.d": {
+  "en": "The Americans want to help us as well as the Greeks. They offer money for tanks, airfields and roads that can carry both. Since 1945 Moscow has asked for bases on the Straits and for two of our eastern provinces. We kept out of the last war by belonging to nobody until it was nearly over. An American general is waiting in Ankara with a list, and he would like to see our barracks.",
+  "zh": "美国人想帮希腊人，也想帮我们。他们提出出钱购置坦克、修建机场和能承载两者的道路。1945年以来，莫斯科一直要求在海峡建立基地，并索要我国东部的两个省份。上一场大战中，我们直到战争快结束时才表明归属，因而得以置身事外。一位美国将军带着一张清单在安卡拉等候，他想看看我们的营房。"
+ },
+ "te_ecw.7.f": {
+  "en": "The general asked to see the horses first, which surprised everyone. He walked the whole line and picked up feet. At the end of it he took off his gloves and said that he had been a cavalryman, and that he was sorry to be the one to say this. Then he showed our colonel a photograph of a truck. The colonel studied it for some time and asked how it did on ice. The general said badly, but no worse than the men. They went in to lunch together, and the grooms led the horses back.",
+  "zh": "将军要求先看马，这让所有人都很意外。他沿着马队从头走到尾，还抬起马蹄查看。看完后他摘下手套，说他当过骑兵，很遗憾要由他来说这话。接着他给我们的上校看了一张卡车照片。上校端详良久，问它在冰上跑得怎么样。将军说不好，但不比人差。两人一起进去吃午饭，马夫把马牵了回去。"
+ },
+ "te_ecw.7.t": {
+  "en": "Money for the Straits",
+  "zh": "给海峡的钱"
+ },
+ "te_ecw.8.a": {
+  "en": "Sign. There has been enough of this.",
+  "zh": "签字。打得够久了。"
+ },
+ "te_ecw.8.b": {
+  "en": "Break off the talks. We can win this war.",
+  "zh": "中止谈判。这场仗我们打得赢。"
+ },
+ "te_ecw.8.d": {
+  "en": "Three men from the government have met three from the partisans in a schoolhouse that neither side holds. The partisans will hand over their heavy weapons for an amnesty, an election, and the Ministries of Justice and Labor. Nobody would be tried for what was done in the war. Our generals say that the other side is asking because it is tired. Its men say the same of ours.",
+  "zh": "政府的三名代表与游击队的三名代表在一所双方都未占领的校舍里会面。游击队愿意交出重武器，换取大赦、大选以及司法部和劳工部。战争中的任何作为都不予追究。我方将军们说，对方提出要谈是因为打累了。对方的人也这样说我们。"
+ },
+ "te_ecw.8.f": {
+  "en": "Both delegations were seated on benches made for children of eight, because there were no others. The government's lawyer had to turn sideways to write. Someone had left a map of the world on the wall with the empires in different colors, and during the long silences several of the men looked at it. The youngest of the partisans asked if he might smoke. It turned out that nobody had tobacco but the colonel. He put his tin in the middle of the table and left it open. They worked until the light went, and agreed on the first four articles out of eleven.",
+  "zh": "两个代表团都坐在给八岁孩子做的长凳上，因为没有别的凳子。政府的律师得侧着身子才能写字。墙上挂着一幅不知谁留下的世界地图，各个帝国涂着不同的颜色，漫长的沉默中，有几个人盯着它看。游击队里最年轻的那位问能不能抽烟。结果发现除了上校谁也没有烟丝。上校把烟盒放在桌子中央，敞着盖。他们一直谈到天色暗下来，十一条里谈妥了头四条。"
+ },
+ "te_ecw.8.t": {
+  "en": "A Schoolhouse Between the Lines",
+  "zh": "两军之间的校舍"
+ },
+ "te_ecw.9.a": {
+  "en": "Open the camps. Let them go home.",
+  "zh": "打开营地。让他们回家。"
+ },
+ "te_ecw.9.b": {
+  "en": "They go home when they have signed.",
+  "zh": "签了字才能回家。"
+ },
+ "te_ecw.9.d": {
+  "en": "The last of the partisans have crossed the northern border or come down with their hands up, and the army holds the peaks of Grammos and Vitsi. A tenth of the country has been driven from home. The islands are full of prisoners, and many of them were never charged with anything. The generals want to keep them there until they sign a paper giving up their opinions. The opposition wants them sent home in time for the olives.",
+  "zh": "最后一批游击队员或越过北部边境，或举手下山，军队占领了格拉莫斯和维齐的山峰。全国十分之一的人口被赶离家园。各岛屿上关满了囚犯，其中许多人从未受过任何指控。将军们想把他们一直关到签字放弃自己的见解为止。反对党则希望赶在摘橄榄前把他们送回家。"
+ },
+ "te_ecw.9.f": {
+  "en": "To the commander of the camp, through the censor. I am the mother of number 4,117. I am told that he may leave if he signs, and that he does not sign. He was always so, from a small child, and I ask you not to think it is rudeness. His father is dead and I have forty trees. If you will let him home for the harvest I will answer for him myself, and he can go on having his opinions where I can see him. I cannot write, and the notary has put this down as I said it.",
+  "zh": "呈营地指挥官，经检查官转交。我是4117号的母亲。听说他只要签字就可以离开，可他不肯签。他从小就这样，请您不要以为这是无礼。他父亲死了，我有四十棵树。您若放他回家收获，我愿亲自为他担保，他尽可以继续抱着他的见解，只要在我眼皮底下。我不会写字，公证人照我说的记了下来。"
+ },
+ "te_ecw.9.t": {
+  "en": "Grammos Is Quiet",
+  "zh": "格拉莫斯沉寂了"
+ },
+ "te_ecw.92.a": {
+  "en": "Stop it. No dollars for Communists.",
+  "zh": "停掉。一美元也不给共产党。"
+ },
+ "te_ecw.92.b": {
+  "en": "Pay the ones that keep out of the Soviet camp.",
+  "zh": "只付给不加入苏联阵营的。"
+ },
+ "te_ecw.92.c": {
+  "en": "People there are still hungry. Keep paying.",
+  "zh": "那里的人还在挨饿。继续付。"
+ },
+ "te_ecw.92.d": {
+  "en": "[SCOPE.sCountry('te_ecw_red_member').GetName] had another government when it joined the recovery program. It has a Communist one now, and our wheat and machines still arrive there. Nothing in the program says what kind of government a member may have. Some senators want the money stopped for every member that goes this way. The State Department would go on paying those that keep out of the Soviet camp, because the money gives them a reason to.",
+  "zh": "[SCOPE.sCountry('te_ecw_red_member').GetName]加入复兴计划时还是另一个政府。如今它是共产党政府，我们的小麦和机器仍在运往那里。计划中没有任何条款规定成员国应有什么样的政府。一些参议员要求停止向所有走上这条路的成员国拨款。国务院则愿意继续向不加入苏联阵营的国家付款，因为这笔钱给了它们不加入的理由。"
+ },
+ "te_ecw.92.f": {
+  "en": "The senator had brought a can. He set it on the table in front of the witness and asked him to read the label into the record. The witness read it. Evaporated milk, from Wisconsin, a gift of the American people. The senator asked who was drinking it. Children, the witness said, as far as he knew, in the mornings, at school. The senator asked if there was a portrait on the wall of the school. The witness said that he had been in schools in eleven countries and there had been one in all of them. The stenographer asked them both to speak up. An assistant took the can away and put it on the windowsill with the others.",
+  "zh": "参议员带来了一个罐头。他把它放在证人面前的桌上，请证人把标签念出来记录在案。证人念了。淡炼乳，威斯康星产，美国人民赠送。参议员问是谁在喝。证人说，据他所知是孩子们，早晨，在学校里。参议员问学校墙上是否挂着画像。证人说，他去过十一个国家的学校，每一所都挂着。速记员请两人大声些。一名助手把罐头拿走，和其他罐头一起放在窗台上。"
+ },
+ "te_ecw.92.t": {
+  "en": "Milk for the Comrades",
+  "zh": "给同志们的牛奶"
+ },
+ "te_ecw_ahead": {
+  "en": "Ahead After Ten Years",
+  "zh": "十年后领先"
+ },
+ "te_ecw_ahead_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly our way.",
+  "zh": "希腊、欧洲复兴、柏林和朝鲜大体上按我们的意愿收场。"
+ },
+ "te_ecw_aid_as_arms": {
+  "en": "Aid for the Army",
+  "zh": "军队援助"
+ },
+ "te_ecw_aid_as_arms_desc": {
+  "en": "American aid now comes as tanks, guns and instructors.",
+  "zh": "美国援助如今以坦克、火炮和教官的形式到来。"
+ },
+ "te_ecw_aid_orders": {
+  "en": "Orders for Europe",
+  "zh": "来自欧洲的订单"
+ },
+ "te_ecw_aid_orders_desc": {
+  "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
+  "zh": "我们给欧洲的钱，有很大一部分花在了购买本国工厂的商品上。"
+ },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "zh": "#title 结束时：#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "zh": "#title 将在以下情况下结束：\\n#!"
+ },
+ "te_ecw_aid_to_debts": {
+  "en": "Aid for the Debt",
+  "zh": "偿债援助"
+ },
+ "te_ecw_aid_to_debts_desc": {
+  "en": "American aid is paying down what the state owes.",
+  "zh": "美国援助正在偿还国家的欠债。"
+ },
+ "te_ecw_aid_to_homes": {
+  "en": "Aid for Homes and Food",
+  "zh": "住房与粮食援助"
+ },
+ "te_ecw_aid_to_homes_desc": {
+  "en": "American aid is paying for houses, flour and medicine.",
+  "zh": "美国援助正在为房屋、面粉和药品付账。"
+ },
+ "te_ecw_aid_to_industry": {
+  "en": "Aid for Power and Steel",
+  "zh": "电力与钢铁援助"
+ },
+ "te_ecw_aid_to_industry_desc": {
+  "en": "American aid is paying for power stations, rolling mills and machine tools.",
+  "zh": "美国援助正在为发电站、轧钢厂和机床付账。"
+ },
+ "te_ecw_arms_over_the_border": {
+  "en": "Arms for the Partisans",
+  "zh": "给游击队的武器"
+ },
+ "te_ecw_arms_over_the_border_desc": {
+  "en": "We are arming the Greek partisans over the mountains.",
+  "zh": "我们正翻山向希腊游击队输送武器。"
+ },
+ "te_ecw_army_first": {
+  "en": "The Army First",
+  "zh": "军队优先"
+ },
+ "te_ecw_army_first_desc": {
+  "en": "The army takes what it needs before anyone else.",
+  "zh": "军队所需优先于任何人。"
+ },
+ "te_ecw_behind": {
+  "en": "Behind After Ten Years",
+  "zh": "十年后落后"
+ },
+ "te_ecw_behind_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly the other power's way.",
+  "zh": "希腊、欧洲复兴、柏林和朝鲜大体上按另一强国的意愿收场。"
+ },
+ "te_ecw_berlin_held": {
+  "en": "Berlin Held",
+  "zh": "守住了柏林"
+ },
+ "te_ecw_berlin_held_desc": {
+  "en": "The western powers supplied half of Berlin by air until the blockade was lifted.",
+  "zh": "直到封锁解除为止，西方列强一直靠空运供应半个柏林。"
+ },
+ "te_ecw_berlin_left": {
+  "en": "Berlin Given Up",
+  "zh": "放弃柏林"
+ },
+ "te_ecw_berlin_left_desc": {
+  "en": "The western powers have left Berlin.",
+  "zh": "西方列强已经撤出柏林。"
+ },
+ "te_ecw_berlin_won": {
+  "en": "All of Berlin",
+  "zh": "整个柏林"
+ },
+ "te_ecw_berlin_won_desc": {
+  "en": "The western powers have left Berlin to us.",
+  "zh": "西方列强把柏林留给了我们。"
+ },
+ "te_ecw_books_opened": {
+  "en": "Our Accounts in Paris",
+  "zh": "我们在巴黎的账目"
+ },
+ "te_ecw_books_opened_desc": {
+  "en": "We have shown our accounts to capitalist governments, and the party does not like it.",
+  "zh": "我们向资本主义政府公开了账目，党对此很不高兴。"
+ },
+ "te_ecw_burden_kept": {
+  "en": "Money Spent Abroad",
+  "zh": "钱花在国外"
+ },
+ "te_ecw_burden_kept_desc": {
+  "en": "We are paying for a commitment abroad while people at home go short.",
+  "zh": "我们在为国外的承诺花钱，而国内民众却在过紧日子。"
+ },
+ "te_ecw_burden_put_down": {
+  "en": "Money Kept at Home",
+  "zh": "钱留在国内"
+ },
+ "te_ecw_burden_put_down_desc": {
+  "en": "We have stopped paying for another country's needs.",
+  "zh": "我们已不再为别国的需要掏钱。"
+ },
+ "te_ecw_camp_besieged": {
+  "en": "Answer to Fulton",
+  "zh": "对富尔顿的回应"
+ },
+ "te_ecw_camp_besieged_desc": {
+  "en": "We have told our people that Churchill called for a war against them.",
+  "zh": "我们告诉人民，丘吉尔鼓吹对他们开战。"
+ },
+ "te_ecw_convoy_turned": {
+  "en": "The Column Turned Back",
+  "zh": "车队折返"
+ },
+ "te_ecw_convoy_turned_desc": {
+  "en": "We sent an armed column to Berlin, and it turned round at the first bridge.",
+  "zh": "我们派了一支武装车队前往柏林，它在第一座桥前就掉头回来了。"
+ },
+ "te_ecw_counter_blockade_button": {
+  "en": "Stop Goods for the East",
+  "zh": "对东方禁运"
+ },
+ "te_ecw_counter_blockade_button_desc": {
+  "en": "Keep steel, coal and machines from the Ruhr out of the Soviet zone. Moscow then thinks about lifting the blockade once stocks in Berlin reach 65 and not 80.",
+  "zh": "不让鲁尔的钢、煤和机器进入苏占区。此后，柏林储备达到65（而非80）时，莫斯科就会考虑解除封锁。"
+ },
+ "te_ecw_crete": {
+  "en": "A Government on Crete",
+  "zh": "克里特岛上的政府"
+ },
+ "te_ecw_crete_desc": {
+  "en": "The government has fled to Crete and rules little else.",
+  "zh": "政府已逃往克里特岛，除此之外几乎管不到什么地方。"
+ },
+ "te_ecw_doctrine": {
+  "en": "The Truman Doctrine",
+  "zh": "杜鲁门主义"
+ },
+ "te_ecw_doctrine_desc": {
+  "en": "We have promised to support free peoples who resist being taken over.",
+  "zh": "我们已承诺支持抵抗征服的自由人民。"
+ },
+ "te_ecw_eastern_mark": {
+  "en": "A Mark for the East",
+  "zh": "东部的马克"
+ },
+ "te_ecw_eastern_mark_desc": {
+  "en": "The Soviet zone has a currency of its own.",
+  "zh": "苏占区有了自己的货币。"
+ },
+ "te_ecw_eastern_trade_cut": {
+  "en": "Moscow’s Displeasure",
+  "zh": "莫斯科的不悦"
+ },
+ "te_ecw_eastern_trade_cut_desc": {
+  "en": "The Soviet Union has cut its trade with us because we took American aid.",
+  "zh": "因为我们接受了美国援助，苏联削减了对我国的贸易。"
+ },
+ "te_ecw_firm_line": {
+  "en": "Patience and Firmness",
+  "zh": "耐心与坚定"
+ },
+ "te_ecw_firm_line_desc": {
+  "en": "We have told our embassies to give no ground to Moscow, and not to raise their voices.",
+  "zh": "我们已指示各使馆对莫斯科寸步不让，但也不要提高嗓门。"
+ },
+ "te_ecw_front_bar": {
+  "en": "The Government's Hold on Greece",
+  "zh": "政府对希腊的控制"
+ },
+ "te_ecw_front_bar_desc": {
+  "en": "At 100 the government has won the war. At 0 it has lost it.",
+  "zh": "达到100时政府赢得战争。降到0时政府输掉战争。"
+ },
+ "te_ecw_goods_stopped": {
+  "en": "Goods Stopped at the Border",
+  "zh": "货物扣在边境"
+ },
+ "te_ecw_goods_stopped_desc": {
+  "en": "The western powers have stopped sending us steel, coal and machines.",
+  "zh": "西方列强已停止向我们运送钢铁、煤炭和机器。"
+ },
+ "te_ecw_greek_amnesty": {
+  "en": "The Camps Opened",
+  "zh": "营门打开了"
+ },
+ "te_ecw_greek_amnesty_desc": {
+  "en": "We have let the prisoners of the civil war go home.",
+  "zh": "我们已让内战的囚犯回家。"
+ },
+ "te_ecw_greek_camps": {
+  "en": "The Prison Islands",
+  "zh": "囚岛"
+ },
+ "te_ecw_greek_camps_desc": {
+  "en": "We hold the prisoners of the civil war on the islands until they renounce their opinions.",
+  "zh": "我们把内战的囚犯关在海岛上，直到他们声明放弃自己的主张。"
+ },
+ "te_ecw_greek_coalition": {
+  "en": "Both Sides in One Cabinet",
+  "zh": "双方同处一个内阁"
+ },
+ "te_ecw_greek_coalition_desc": {
+  "en": "Ministers who fought each other in the mountains now share a government.",
+  "zh": "曾在山里兵戎相见的部长们，如今同在一个政府里共事。"
+ },
+ "te_ecw_greek_talks_button": {
+  "en": "Offer Talks",
+  "zh": "提出和谈"
+ },
+ "te_ecw_greek_talks_button_desc": {
+  "en": "Ask the partisans for their terms. We decide on them within a week or so.",
+  "zh": "询问游击队的条件。我们将在一周左右作出决定。"
+ },
+ "te_ecw_greek_talks_header": {
+  "en": "#title Will be settled when:\\n#!",
+  "zh": "#title 将在以下情况下解决：\\n#!"
+ },
+ "te_ecw_harass_button": {
+  "en": "Send Fighters Into the Corridors",
+  "zh": "派战斗机进入走廊"
+ },
+ "te_ecw_harass_button_desc": {
+  "en": "Fly close to the American transports. The United States decides how to answer.",
+  "zh": "贴近美国运输机飞行。美国决定如何应对。"
+ },
+ "te_ecw_lean_winter": {
+  "en": "Four Hours of Light a Day",
+  "zh": "每天四小时灯火"
+ },
+ "te_ecw_lean_winter_desc": {
+  "en": "Germans in the American zone share their coal and food with Berlin.",
+  "zh": "美占区的德国人把自己的煤炭和粮食分给柏林。"
+ },
+ "te_ecw_lift_blockade_button": {
+  "en": "Lift the Blockade",
+  "zh": "解除封锁"
+ },
+ "te_ecw_lift_blockade_button_desc": {
+  "en": "Open the roads, railways and canals again.",
+  "zh": "重新开放公路、铁路和运河。"
+ },
+ "te_ecw_more_aircraft_button": {
+  "en": "Send More Aircraft",
+  "zh": "增派飞机"
+ },
+ "te_ecw_more_aircraft_button_desc": {
+  "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
+  "zh": "将空运提升一级，每月多带来4点储备。封锁期间，我们为每一级付费。"
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "zh": "新马克"
+ },
+ "te_ecw_new_money_desc": {
+  "en": "The new mark has brought goods out of the cellars and into the shops.",
+  "zh": "新马克让货物从地窖里走进了商店。"
+ },
+ "te_ecw_no_terms": {
+  "en": "No Terms With the Partisans",
+  "zh": "不与游击队议和"
+ },
+ "te_ecw_no_terms_desc": {
+  "en": "We have refused the partisans' terms.",
+  "zh": "我们拒绝了游击队的条件。"
+ },
+ "te_ecw_offensive": {
+  "en": "An Offensive in the Mountains",
+  "zh": "山区攻势"
+ },
+ "te_ecw_offensive_button": {
+  "en": "Clear a Range",
+  "zh": "清剿山区"
+ },
+ "te_ecw_offensive_button_desc": {
+  "en": "Send the army into one part of the mountains until the partisans have left it. Our military goods cost more for six months.",
+  "zh": "派军队开进一片山区，直到游击队撤离。我们的军用商品花费在六个月内上升。"
+ },
+ "te_ecw_offensive_desc": {
+  "en": "The army is clearing a mountain range, village by village.",
+  "zh": "军队正在逐村清剿一道山脉。"
+ },
+ "te_ecw_old_allies": {
+  "en": "Allies of Last Year",
+  "zh": "去年的盟友"
+ },
+ "te_ecw_old_allies_desc": {
+  "en": "We still trade and talk with Moscow as we did during the war.",
+  "zh": "我们仍像战时那样与莫斯科做生意、打交道。"
+ },
+ "te_ecw_old_money": {
+  "en": "Money Nobody Wants",
+  "zh": "没人要的钱"
+ },
+ "te_ecw_old_money_desc": {
+  "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
+  "zh": "店主把货物藏在柜台下面，只肯换香烟。"
+ },
+ "te_ecw_own_counsel": {
+  "en": "Our Own Counsel",
+  "zh": "自有主张"
+ },
+ "te_ecw_own_counsel_desc": {
+  "en": "We keep our own counsel, and have promised nobody anything.",
+  "zh": "我们自己拿主意，没有向任何人许下任何承诺。"
+ },
+ "te_ecw_parade": {
+  "en": "Maneuvers",
+  "zh": "演习"
+ },
+ "te_ecw_parade_button": {
+  "en": "Show Our Strength",
+  "zh": "展示实力"
+ },
+ "te_ecw_parade_button_desc": {
+  "en": "Hold maneuvers where the other power can see them. It raises our prestige and costs our army money for two years.",
+  "zh": "在另一强国看得见的地方举行演习。这会提高我们的威望，并在两年内增加军队开支。"
+ },
+ "te_ecw_parade_desc": {
+  "en": "We have held maneuvers where the other power could see them.",
+  "zh": "我们在另一强国看得见的地方举行了演习。"
+ },
+ "te_ecw_party_unsure": {
+  "en": "A Softer Line",
+  "zh": "较温和的路线"
+ },
+ "te_ecw_party_unsure_desc": {
+  "en": "Party members have heard one line and then its opposite.",
+  "zh": "党员们听到了一条路线，接着又听到相反的一条。"
+ },
+ "te_ecw_quarrel_settled": {
+  "en": "The Quarrel Settled",
+  "zh": "争端平息"
+ },
+ "te_ecw_quarrel_settled_desc": {
+  "en": "The United States and the Soviet Union have learned to live beside each other.",
+  "zh": "美国和苏联学会了彼此相安共处。"
+ },
+ "te_ecw_recovered": {
+  "en": "A Country on Its Feet",
+  "zh": "重新站起来的国家"
+ },
+ "te_ecw_recovered_desc": {
+  "en": "Our output has grown well past what it was when American aid began.",
+  "zh": "我国的产出已远远超过美国援助开始时的水平。"
+ },
+ "te_ecw_recovery_bar": {
+  "en": "Growth in Output per Person",
+  "zh": "人均产出增长"
+ },
+ "te_ecw_recovery_bar_desc": {
+  "en": "In percent, since the first American payment.",
+  "zh": "以百分比计，自美国第一笔拨款起。"
+ },
+ "te_ecw_rivalry_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "zh": "#title 结束时：#!\\n$EFFECT$"
+ },
+ "te_ecw_rivalry_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "zh": "#title 将在以下情况下结束：\\n#!"
+ },
+ "te_ecw_siege_failed": {
+  "en": "The Blockade Lifted",
+  "zh": "封锁解除"
+ },
+ "te_ecw_siege_failed_desc": {
+  "en": "We closed the roads to Berlin and had to open them again.",
+  "zh": "我们封闭了通往柏林的道路，最后不得不重新开放。"
+ },
+ "te_ecw_soldiers_home": {
+  "en": "The Boys Come Home",
+  "zh": "小伙子们回家了"
+ },
+ "te_ecw_soldiers_home_desc": {
+  "en": "We have brought our divisions back from Europe and discharged them.",
+  "zh": "我们已将各师从欧洲撤回并遣散。"
+ },
+ "te_ecw_stands_apart": {
+  "en": "A Communism of Our Own",
+  "zh": "我们自己的共产主义"
+ },
+ "te_ecw_stands_apart_desc": {
+  "en": "Our Communist government has refused to take a place in Moscow's camp.",
+  "zh": "我国共产党政府拒绝加入莫斯科的阵营。"
+ },
+ "te_ecw_stocks_bar": {
+  "en": "Stocks in the West of Berlin",
+  "zh": "柏林西区储备"
+ },
+ "te_ecw_stocks_bar_desc": {
+  "en": "Food and coal. At 0 the western powers have to leave the city.",
+  "zh": "粮食和煤。降到0时西方列强必须撤离这座城市。"
+ },
+ "te_ecw_talks": {
+  "en": "A Conference Table",
+  "zh": "会议桌"
+ },
+ "te_ecw_talks_button": {
+  "en": "Propose Talks",
+  "zh": "提议会谈"
+ },
+ "te_ecw_talks_button_desc": {
+  "en": "Ask the other power to a conference. For a year our diplomats have less time for anything else.",
+  "zh": "邀请另一强国召开会议。一年内我们的外交官无暇处理其他事务。"
+ },
+ "te_ecw_talks_desc": {
+  "en": "Our best diplomats are at a conference with the other power.",
+  "zh": "我们最好的外交官正在与另一强国开会。"
+ },
+ "te_ecw_taxpayers_spared": {
+  "en": "The Taxpayer Spared",
+  "zh": "放过纳税人"
+ },
+ "te_ecw_taxpayers_spared_desc": {
+  "en": "We have kept down what we spend on Europe.",
+  "zh": "我们压低了在欧洲的开支。"
+ },
+ "te_ecw_tension_bar": {
+  "en": "Tension",
+  "zh": "紧张度"
+ },
+ "te_ecw_tension_bar_desc": {
+  "en": "How close the United States and the Soviet Union are to a break.",
+  "zh": "美国和苏联距离决裂有多近。"
+ },
+ "te_ecw_tension_down_10": {
+  "en": "Tension falls by 10.",
+  "zh": "紧张度下降10点。"
+ },
+ "te_ecw_tension_down_15": {
+  "en": "Tension falls by 15.",
+  "zh": "紧张度下降15点。"
+ },
+ "te_ecw_tension_down_20": {
+  "en": "Tension falls by 20.",
+  "zh": "紧张度下降20点。"
+ },
+ "te_ecw_tension_down_5": {
+  "en": "Tension falls by 5.",
+  "zh": "紧张度下降5点。"
+ },
+ "te_ecw_tension_up_10": {
+  "en": "Tension rises by 10.",
+  "zh": "紧张度上升10点。"
+ },
+ "te_ecw_tension_up_15": {
+  "en": "Tension rises by 15.",
+  "zh": "紧张度上升15点。"
+ },
+ "te_ecw_tension_up_20": {
+  "en": "Tension rises by 20.",
+  "zh": "紧张度上升20点。"
+ },
+ "te_ecw_tension_up_5": {
+  "en": "Tension rises by 5.",
+  "zh": "紧张度上升5点。"
+ },
+ "te_ecw_tt_aid_as_arms": {
+  "en": "Each member still gets its money, but spends it on its army. It loses what the money was doing for its industry, its homes or its debts, and has for two years:\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]",
+  "zh": "各成员国仍能拿到钱，但要花在军队上。它会失去这笔钱原先给工业、住房或偿债带来的好处，并在两年内获得：\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]"
+ },
+ "te_ecw_tt_aid_ends": {
+  "en": "The recovery program ends, and we stop paying.",
+  "zh": "复兴计划结束，我们停止付款。"
+ },
+ "te_ecw_tt_aid_goes_on": {
+  "en": "Each member gets half as much as before for two more years.",
+  "zh": "各成员国在此后两年内获得原先一半的资金。"
+ },
+ "te_ecw_tt_aid_halved": {
+  "en": "Each member's money is halved.",
+  "zh": "各成员国的资金减半。"
+ },
+ "te_ecw_tt_aid_in_full": {
+  "en": "Each member's money goes on as before.",
+  "zh": "各成员国的资金照旧发放。"
+ },
+ "te_ecw_tt_aid_is_over": {
+  "en": "The program has ended, or we have left it. A member leaves if it goes to war with the United States or becomes a subject. One that took an offer made to the west alone also leaves if it joins the Soviet Union's bloc",
+  "zh": "计划已经结束，或我们已退出。成员国若与美国开战或沦为附属国即退出。接受仅面向西方之提议的成员国，若加入苏联的国家集团也会退出"
+ },
+ "te_ecw_tt_aid_over_effect": {
+  "en": "The payments stop, and so does what they were doing for us.",
+  "zh": "拨款停止，它给我们带来的好处也随之停止。"
+ },
+ "te_ecw_tt_aircraft_wait": {
+  "en": "We have not sent more aircraft in the last 75 days",
+  "zh": "我们在过去75天内没有增派过飞机"
+ },
+ "te_ecw_tt_airlift": {
+  "en": "We supply the west of Berlin by air. A journal entry shows its stocks, which start at 45. If they run out, we have to leave the city.",
+  "zh": "我们从空中补给柏林西区。一个日志条目显示其储备，起始值为45。储备耗尽时，我们必须撤离这座城市。"
+ },
+ "te_ecw_tt_airlift_held_effect": {
+  "en": "We stay in Berlin. We gain prestige and influence for five years.",
+  "zh": "我们留在柏林。我们在五年内获得威望和影响力。"
+ },
+ "te_ecw_tt_airlift_left_effect": {
+  "en": "We lose Berlin, and prestige for five years.",
+  "zh": "我们失去柏林，并在五年内损失威望。"
+ },
+ "te_ecw_tt_american_help": {
+  "en": "We pay for the Greek army. The Greek government's hold on the country rises by 4 a month, and by 6 after the first year.",
+  "zh": "我们为希腊军队付款。希腊政府对国家的控制每月提高4，第一年后每月提高6。"
+ },
+ "te_ecw_tt_amnesty_refused": {
+  "en": "The partisans refuse, and war begins. The government's hold on the country starts at 40.",
+  "zh": "游击队拒绝，战争爆发。政府对国家的控制从40开始。"
+ },
+ "te_ecw_tt_arm_partisans": {
+  "en": "Arms go over the Greek border for as long as we stay in Moscow's camp. They cost the government in Athens 1.5 points of its hold each month if they come from Yugoslavia, and 0.5 if they come from Albania or Bulgaria.",
+  "zh": "只要我们仍留在莫斯科的阵营，武器就会不断越过希腊边境。若来自南斯拉夫，雅典政府的控制每月减少1.5点；若来自阿尔巴尼亚或保加利亚，则减少0.5点。"
+ },
+ "te_ecw_tt_blockade": {
+  "en": "The west of Berlin is cut off. The United States decides whether to supply it by air, send troops up the road, or leave.",
+  "zh": "柏林西区被切断。美国决定是空运补给、派兵沿公路开进，还是撤离。"
+ },
+ "te_ecw_tt_blockade_lifted": {
+  "en": "The Soviet Union has lifted the blockade",
+  "zh": "苏联已解除封锁"
+ },
+ "te_ecw_tt_blockade_lifted_effect": {
+  "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
+  "zh": "西方列强留在柏林。我们在三年内损失威望，我们的国家集团则靠得更紧。"
+ },
+ "te_ecw_tt_blockade_won_effect": {
+  "en": "All of Berlin is ours. We gain prestige for five years.",
+  "zh": "整个柏林归我们所有。我们在五年内获得威望。"
+ },
+ "te_ecw_tt_britain_flies": {
+  "en": "The Royal Air Force joins the airlift. Berlin's stocks rise by 3 a month for as long as the blockade lasts.",
+  "zh": "皇家空军加入空运。封锁期间，柏林的储备每月增加3。"
+ },
+ "te_ecw_tt_britain_stays_home": {
+  "en": "The United States supplies Berlin without us.",
+  "zh": "美国在没有我们的情况下补给柏林。"
+ },
+ "te_ecw_tt_british_help": {
+  "en": "Britain pays for our army. Our hold rises by 1.5 a month for as long as it does.",
+  "zh": "英国为我们的军队付款。在其付款期间，我们的控制每月提高1.5。"
+ },
+ "te_ecw_tt_british_leave": {
+  "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
+  "zh": "我们停止为希腊军队付款。美国将被请求接替我们提供援助。"
+ },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "zh": "我们收回1939年关于保卫希腊独立的承诺。"
+ },
+ "te_ecw_tt_british_stay": {
+  "en": "We go on paying for the Greek army each month. The United States is not asked.",
+  "zh": "我们继续每月为希腊军队付款。不向美国提出请求。"
+ },
+ "te_ecw_tt_close_border": {
+  "en": "Nothing goes over the Greek border.",
+  "zh": "不再有任何物资越过希腊边境。"
+ },
+ "te_ecw_tt_convoy": {
+  "en": "An armed column sets out for Berlin.",
+  "zh": "一支武装车队向柏林出发。"
+ },
+ "te_ecw_tt_convoy_pushes_on": {
+  "en": "The column fights its way over the bridge. We start a diplomatic play to humiliate the Soviet Union, and it may end in war.",
+  "zh": "车队强行过桥。我们发起一场羞辱苏联的外交博弈，这可能以战争收场。"
+ },
+ "te_ecw_tt_corridor_escort": {
+  "en": "The Soviet fighters leave the corridors.",
+  "zh": "苏联战斗机撤出走廊。"
+ },
+ "te_ecw_tt_corridor_protest": {
+  "en": "The fighters keep coming for up to six months. While they do, Berlin's stocks fall by 2 a month.",
+  "zh": "战斗机在至多六个月内继续骚扰。在此期间，柏林的储备每月减少2。"
+ },
+ "te_ecw_tt_corridor_slow": {
+  "en": "The Soviet fighters lose interest. Berlin's stocks fall by 8.",
+  "zh": "苏联战斗机失去兴趣。柏林的储备减少8。"
+ },
+ "te_ecw_tt_crete": {
+  "en": "The war goes on from Crete. The government's hold on the country starts again at 20. This can be done once.",
+  "zh": "战争在克里特岛继续。政府对国家的控制重新从20开始。只能这样做一次。"
+ },
+ "te_ecw_tt_eastern_mark": {
+  "en": "The roads to Berlin stay open. Our zone of Germany gets a mark of its own, and has for three years:\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]",
+  "zh": "通往柏林的道路保持开放。我们的德国占领区发行自己的马克，并在三年内获得：\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]"
+ },
+ "te_ecw_tt_go_anyway": {
+  "en": "We stay in the recovery program.",
+  "zh": "我们继续留在复兴计划中。"
+ },
+ "te_ecw_tt_goods_still_cross": {
+  "en": "Goods from the west still reach the Soviet zone",
+  "zh": "西方货物仍能运抵苏占区"
+ },
+ "te_ecw_tt_goods_stopped": {
+  "en": "Until the blockade ends, the Soviet zone of Germany has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "zh": "在封锁结束前，苏占区受到：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "te_ecw_tt_greece_alone": {
+  "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
+  "zh": "我们自己承担战费。我们的控制每月提高1。"
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "zh": "我们保证希腊的独立，为期至少五年。如果它遭到进攻，可以向我们求援。"
+ },
+ "te_ecw_tt_greece_lost_effect": {
+  "en": "A Communist government takes over.",
+  "zh": "一个共产党政府接管政权。"
+ },
+ "te_ecw_tt_greece_settled_effect": {
+  "en": "The Communists give up their arms and join the government.",
+  "zh": "共产党人交出武器，加入政府。"
+ },
+ "te_ecw_tt_greece_settles": {
+  "en": "The Communists accept, and the fighting stops. They join the government.",
+  "zh": "共产党人接受条件，战斗停止。他们加入政府。"
+ },
+ "te_ecw_tt_greece_won_effect": {
+  "en": "The war is over. We decide what happens to the prisoners.",
+  "zh": "战争结束了。如何处置囚犯由我们决定。"
+ },
+ "te_ecw_tt_greek_talks_open": {
+  "en": "We learn the partisans' terms and can accept or refuse them.",
+  "zh": "我们得知游击队的条件，可以接受或拒绝。"
+ },
+ "te_ecw_tt_greek_talks_wait": {
+  "en": "We have not offered talks in the last year",
+  "zh": "我们在过去一年内没有提出过和谈"
+ },
+ "te_ecw_tt_greek_war_begins": {
+  "en": "War begins in the mountains. A journal entry shows the government's hold on the country, which starts at 50. At 100 it has won, and at 0 it has lost.",
+  "zh": "山区爆发战争。一个日志条目显示政府对国家的控制，起始值为50。达到100时政府获胜，降到0时政府失败。"
+ },
+ "te_ecw_tt_harass": {
+  "en": "Berlin's stocks fall by 2 a month for six months, unless the United States finds an answer.",
+  "zh": "柏林的储备在六个月内每月减少2，除非美国找到对策。"
+ },
+ "te_ecw_tt_harass_wait": {
+  "en": "We have not sent fighters in the last nine months",
+  "zh": "我们在过去九个月内没有派出过战斗机"
+ },
+ "te_ecw_tt_hold_0": {
+  "en": "Our hold on the country has fallen to 0, and the government has given up",
+  "zh": "我们对国家的控制已降至0，政府已经放弃"
+ },
+ "te_ecw_tt_hold_100": {
+  "en": "Our hold on the country has reached 100",
+  "zh": "我们对国家的控制已达到100"
+ },
+ "te_ecw_tt_hold_falls_5": {
+  "en": "The Greek government's hold on the country falls by 5.",
+  "zh": "希腊政府对国家的控制下降5。"
+ },
+ "te_ecw_tt_hold_rises_6": {
+  "en": "The government's hold on the country rises by 6.",
+  "zh": "政府对国家的控制提高6。"
+ },
+ "te_ecw_tt_join_moscow": {
+  "en": "We join the Soviet Union's power bloc.",
+  "zh": "我们加入苏联的国家集团。"
+ },
+ "te_ecw_tt_join_program": {
+  "en": "We join the recovery program. American money arrives each month once the program starts.",
+  "zh": "我们加入复兴计划。计划启动后，美国资金每月到账。"
+ },
+ "te_ecw_tt_keep_blockade": {
+  "en": "The blockade goes on. We can lift it from its journal entry at any time.",
+  "zh": "封锁继续。我们可以随时在其日志条目中解除封锁。"
+ },
+ "te_ecw_tt_leave_berlin": {
+  "en": "The western garrisons leave Berlin, and the blockade ends.",
+  "zh": "西方驻军撤离柏林，封锁结束。"
+ },
+ "te_ecw_tt_lift_blockade": {
+  "en": "The roads to Berlin open again. The western powers stay in the city.",
+  "zh": "通往柏林的道路重新开放。西方列强留在城中。"
+ },
+ "te_ecw_tt_lift_not_full": {
+  "en": "The airlift is below step 4",
+  "zh": "空运低于第4级"
+ },
+ "te_ecw_tt_lift_rises": {
+  "en": "The airlift grows by one step.",
+  "zh": "空运提升一级。"
+ },
+ "te_ecw_tt_mark_everywhere": {
+  "en": "The three western zones and the west of Berlin get the new mark. The Soviet Union decides how to answer, and may close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "zh": "三个西部占领区和柏林西区发行新马克。苏联决定如何应对，可能封闭通往柏林的道路。各占领区在三年内获得：\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_waits": {
+  "en": "The zones keep the old mark. For two years each western zone has:\\n[GetStaticModifier('te_ecw_old_money').GetDesc]",
+  "zh": "各占领区保留旧马克。各西部占领区在两年内获得：\\n[GetStaticModifier('te_ecw_old_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_zones_only": {
+  "en": "The three western zones get the new mark. The Soviet Union decides how to answer, but has less reason to close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "zh": "三个西部占领区发行新马克。苏联决定如何应对，但封闭通往柏林道路的理由较少。各占领区在三年内获得：\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_more_aircraft": {
+  "en": "The airlift grows by one step, which brings 4 more points of stocks a month. Berlin's stocks also rise by 15 at once.",
+  "zh": "空运提升一级，每月多带来4点储备。柏林的储备还立即增加15。"
+ },
+ "te_ecw_tt_moscow_allows": {
+  "en": "Our allies may accept without asking us.",
+  "zh": "我们的盟国无须征求我们意见即可接受。"
+ },
+ "te_ecw_tt_moscow_forbids": {
+  "en": "Our allies are told to refuse. We can call an ally that accepts to account, and also Czechoslovakia, Hungary and Finland.",
+  "zh": "我们的盟国奉命拒绝。对于接受提议的盟国，以及捷克斯洛伐克、匈牙利和芬兰，我们可以向其问责。"
+ },
+ "te_ecw_tt_moscow_will_object": {
+  "en": "Moscow has told us to refuse, and will call us to account.",
+  "zh": "莫斯科已要求我们拒绝，并将向我们问责。"
+ },
+ "te_ecw_tt_neither_winning": {
+  "en": "Our hold on the country is between 30 and 70, so that neither side expects to win",
+  "zh": "我们对国家的控制在30到70之间，双方都不指望取胜"
+ },
+ "te_ecw_tt_no_american_help": {
+  "en": "We send nothing. If Greece has no other help, its government loses ground each month.",
+  "zh": "我们什么也不送。如果希腊没有其他援助，其政府每月都会失去地盘。"
+ },
+ "te_ecw_tt_offensive_wait": {
+  "en": "We have not begun an offensive in the last year",
+  "zh": "我们在过去一年内没有发动过攻势"
+ },
+ "te_ecw_tt_out_of_the_bloc": {
+  "en": "We leave the Soviet Union's power bloc.",
+  "zh": "我们退出苏联的国家集团。"
+ },
+ "te_ecw_tt_output_up_30": {
+  "en": "Our output per person has grown by 30% since the first payment",
+  "zh": "自第一笔拨款以来，我们的人均产出增长了30%"
+ },
+ "te_ecw_tt_parade_wait": {
+  "en": "We have not shown our strength in the last two years",
+  "zh": "我们在过去两年内没有展示过实力"
+ },
+ "te_ecw_tt_plan_all": {
+  "en": "The offer goes to every country in Europe. The Soviet Union answers first and may forbid its friends to accept. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "zh": "提议面向欧洲所有国家。苏联首先答复，并可能禁止其友邦接受。资金十个月后开始发放，持续近四年。每个成员国每月获得相当于其年度GDP 0.22%的资金，由我们支付。"
+ },
+ "te_ecw_tt_plan_half": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.11% of its yearly GDP a month, and we pay it.",
+  "zh": "提议面向苏联阵营以外的所有欧洲国家。资金十个月后开始发放，持续近四年。每个成员国每月获得相当于其年度GDP 0.11%的资金，由我们支付。"
+ },
+ "te_ecw_tt_plan_none": {
+  "en": "There is no recovery program.",
+  "zh": "不设复兴计划。"
+ },
+ "te_ecw_tt_plan_west": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "zh": "提议面向苏联阵营以外的所有欧洲国家。资金十个月后开始发放，持续近四年。每个成员国每月获得相当于其年度GDP 0.22%的资金，由我们支付。"
+ },
+ "te_ecw_tt_ration_harder": {
+  "en": "Berlin's stocks rise by 12. For a year the American zone of Germany has:\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]",
+  "zh": "柏林的储备增加12。美占区在一年内获得：\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]"
+ },
+ "te_ecw_tt_recovery_entry": {
+  "en": "A journal entry follows our recovery while the money lasts.",
+  "zh": "一个日志条目将在资金持续期间追踪我们的复兴进展。"
+ },
+ "te_ecw_tt_red_aid_outside": {
+  "en": "A member of the recovery program that has turned Communist since it joined is paid only while it stays out of the Soviet Union's camp.",
+  "zh": "加入复兴计划后转向共产主义的成员国，只有留在苏联阵营之外才能获得拨款。"
+ },
+ "te_ecw_tt_red_aid_stopped": {
+  "en": "No member of the recovery program that has turned Communist since it joined is paid any longer, now or later.",
+  "zh": "凡在加入复兴计划后转向共产主义的成员国，现在和以后都不再获得拨款。"
+ },
+ "te_ecw_tt_soviets_join": {
+  "en": "We join the program. We get 0.11% of our yearly GDP a month if the offer is in full.",
+  "zh": "我们加入该计划。如果提议为足额援助，我们每月获得相当于我国年度GDP 0.11%的资金。"
+ },
+ "te_ecw_tt_stay_out_of_program": {
+  "en": "We stay out of the recovery program.",
+  "zh": "我们不参加复兴计划。"
+ },
+ "te_ecw_tt_stocks_gone": {
+  "en": "Berlin's stocks have run out, or the western powers have left",
+  "zh": "柏林的储备已经耗尽，或西方列强已经离开"
+ },
+ "te_ecw_tt_talks_wait": {
+  "en": "We have not proposed talks in the last two years",
+  "zh": "我们在过去两年内没有提议过会谈"
+ },
+ "te_ecw_tt_terms_agreed": {
+  "en": "We have agreed on terms with the partisans",
+  "zh": "我们已与游击队就条件达成一致"
+ },
+ "te_ecw_tt_turkey_asked": {
+  "en": "Turkey is offered a grant for its army, which we pay.",
+  "zh": "向土耳其提供一笔军事拨款，由我们支付。"
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "zh": "美国保证我国的独立，为期至少五年。如果我国遭到进攻，可以向其求援。"
+ },
+ "te_ecw_tt_turkish_grant": {
+  "en": "The United States pays us a grant worth 2% of our yearly GDP.",
+  "zh": "美国向我们拨款，数额相当于我国年度GDP的2%。"
+ },
+ "te_ecw_tt_until_1956": {
+  "en": "It is January 1956. The side that is ahead by then gains prestige, and the other loses some",
+  "zh": "时间到了1956年1月。届时占上风的一方获得威望，另一方失去一些威望"
+ },
+ "te_ecw_tt_war_a_year_old": {
+  "en": "The war has gone on for a year",
+  "zh": "战争已持续一年"
+ },
+ "te_ecw_tt_withdraw": {
+  "en": "We leave the recovery program before it starts.",
+  "zh": "我们在复兴计划启动前退出。"
+ },
+ "te_ecw_tt_year_of_calm": {
+  "en": "Tension has been at 10 or less for a year",
+  "zh": "紧张度一年来一直在10或以下"
+ },
+ "te_ecw_turkish_army": {
+  "en": "An American Mission",
+  "zh": "美国军事代表团"
+ },
+ "te_ecw_turkish_army_desc": {
+  "en": "American officers are training our army to use American equipment.",
+  "zh": "美国军官正在训练我国军队使用美式装备。"
+ },
+ "te_ecw_turned_inward": {
+  "en": "Our Side of the Line",
+  "zh": "界线的我方一侧"
+ },
+ "te_ecw_turned_inward_desc": {
+  "en": "Our diplomats are busy with our own allies.",
+  "zh": "我们的外交官忙于应付自己的盟友。"
+ },
+ "te_ecw_turned_it_down": {
+  "en": "No Thanks to Washington",
+  "zh": "谢绝华盛顿"
+ },
+ "te_ecw_turned_it_down_desc": {
+  "en": "We have turned down American aid.",
+  "zh": "我们拒绝了美国援助。"
+ }
+}

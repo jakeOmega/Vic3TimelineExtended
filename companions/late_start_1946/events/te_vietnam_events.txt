@@ -1,0 +1,1288 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md): the talks between Paris and Hanoi, and a war only if they fail. The
+# first option is what happened, and what an AI usually does. te_vietnam_effects.txt sends each event and keeps the state.
+
+namespace = te_vietnam
+
+# France, March 1946: the fleet is on its way to Haiphong
+te_vietnam.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.1.t
+	desc = te_vietnam.1.d
+	flavor = te_vietnam.1.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.1.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_offer
+		te_vietnam_tell = { NEWS = 1 }
+		c:VNM = { trigger_event = { id = te_vietnam.2 popup = yes } }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.1.b
+		custom_tooltip = te_vietnam_tt_independence
+		te_vietnam_agree = { REASON = 2 }
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = {
+		name = te_vietnam.1.c
+		custom_tooltip = te_vietnam_tt_fleet_sails
+		te_vietnam_talks_down = { BY = 20 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
+		te_vietnam_tell = { NEWS = 3 }
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = -30 }
+		}
+		hidden_effect = { te_vietnam_add_talks_entry = yes }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_vietnam_generals_in_office = yes }
+				add = 3
+			}
+		}
+	}
+}
+
+# Vietnam answers te_vietnam.1
+te_vietnam.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.2.t
+	desc = te_vietnam.2.d
+	flavor = te_vietnam.2.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:VNM ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.2.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_sign_march
+		te_vietnam_talks_up = { BY = 10 }
+		create_bidirectional_truce = { country = c:FRA months = 8 }
+		change_relations = { country = c:FRA value = 20 }
+		te_vietnam_hanoi_murmurs = { SHARE = 0.03 }
+		hidden_effect = {
+			set_global_variable = te_vietnam_signed
+			te_vietnam_add_talks_entry = yes
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.2.b
+		custom_tooltip = te_vietnam_tt_insist
+		te_vietnam_talks_down = { BY = 5 }
+		te_vietnam_tell = { NEWS = 2 }
+		add_loyalists = { value = 0.02 }
+		hidden_effect = { te_vietnam_add_talks_entry = yes }
+		ai_chance = {
+			base = 4
+		}
+	}
+
+	option = {
+		name = te_vietnam.2.c
+		custom_tooltip = te_vietnam_tt_refuse_ships
+		te_vietnam_talks_down = { BY = 25 }
+		te_vietnam_tell = { NEWS = 3 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
+		change_relations = { country = c:FRA value = -30 }
+		hidden_effect = { te_vietnam_add_talks_entry = yes }
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+# France, June 1946: the high commissioner wants a republic of his own in Saigon
+te_vietnam.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.3.d_unsigned
+				trigger = { NOT = { has_global_variable = te_vietnam_signed } }
+			}
+			desc = te_vietnam.3.d
+		}
+	}
+	flavor = te_vietnam.3.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+		te_vietnam_south_is_french = yes
+	}
+
+	option = {
+		name = te_vietnam.3.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_saigon_republic
+		te_vietnam_talks_down = { BY = 20 }
+		te_vietnam_tell = { NEWS = 4 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
+		change_relations = { country = c:VNM value = -20 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = -4
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.3.b
+		custom_tooltip = te_vietnam_tt_saigon_forbidden
+		te_vietnam_talks_up = { BY = 10 }
+		te_vietnam_tell = { NEWS = 5 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.3.c
+		custom_tooltip = te_vietnam_tt_vote
+		te_vietnam_hold_vote = yes
+		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 2
+			}
+		}
+	}
+}
+
+# France, September 1946: the conference at Fontainebleau has stalled
+te_vietnam.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.4.d_voted
+				trigger = { has_global_variable = te_vietnam_south_voted }
+			}
+			desc = te_vietnam.4.d
+		}
+	}
+	flavor = te_vietnam.4.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.4.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_stopgap
+		te_vietnam_talks_up = { BY = 5 }
+		te_vietnam_tell = { NEWS = 8 }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.4.b
+		custom_tooltip = te_vietnam_tt_offer_treaty
+		te_vietnam_talks_up = { BY = 15 }
+		te_vietnam_tell = { NEWS = 9 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		c:VNM = { trigger_event = { id = te_vietnam.5 popup = yes } }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 4
+			}
+			modifier = {
+				trigger = { global_var:te_vietnam_talks >= 55 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.4.c
+		custom_tooltip = te_vietnam_tt_break_off
+		te_vietnam_talks_down = { BY = 25 }
+		te_vietnam_tell = { NEWS = 10 }
+		change_relations = { country = c:VNM value = -20 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_vietnam_generals_in_office = yes }
+				add = 5
+			}
+		}
+	}
+}
+
+# Vietnam answers France's treaty (te_vietnam.4 or .9)
+te_vietnam.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.5.t
+	desc = te_vietnam.5.d
+	flavor = te_vietnam.5.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:VNM ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.5.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_accept_treaty
+		te_vietnam_hanoi_murmurs = { SHARE = 0.05 }
+		te_vietnam_agree = { REASON = 1 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { global_var:te_vietnam_talks >= 50 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.5.b
+		custom_tooltip = te_vietnam_tt_hold_out
+		te_vietnam_tell = { NEWS = 2 }
+		c:FRA = { trigger_event = { id = te_vietnam.6 popup = yes } }
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = te_vietnam.5.c
+		custom_tooltip = te_vietnam_tt_no_treaty
+		te_vietnam_talks_down = { BY = 15 }
+		te_vietnam_tell = { NEWS = 10 }
+		add_loyalists = { value = 0.03 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { c:FRA = { c:VNM = { relations:prev <= -40 } } }
+				add = 6
+			}
+		}
+	}
+}
+
+# France: Hanoi wants the word independence
+te_vietnam.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.6.t
+	desc = te_vietnam.6.d
+	flavor = te_vietnam.6.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.6.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_refuse_independence
+		te_vietnam_talks_down = { BY = 10 }
+		te_vietnam_tell = { NEWS = 10 }
+		ai_chance = {
+			base = 15
+		}
+	}
+
+	option = {
+		name = te_vietnam.6.b
+		custom_tooltip = te_vietnam_tt_independence
+		te_vietnam_agree = { REASON = 2 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 2
+			}
+			modifier = {
+				trigger = { global_var:te_vietnam_talks >= 70 }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.6.c
+		custom_tooltip = te_vietnam_tt_referendum
+		te_vietnam_talks_up = { BY = 5 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# France, from November 1946: a clash over a customs boat, when the talks are going badly
+te_vietnam.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.7.t_again
+				trigger = { has_global_variable = te_vietnam_second_clash }
+			}
+			desc = te_vietnam.7.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.7.d_again
+				trigger = { has_global_variable = te_vietnam_second_clash }
+			}
+			desc = te_vietnam.7.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.7.f_again
+				trigger = { has_global_variable = te_vietnam_second_clash }
+			}
+			desc = te_vietnam.7.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.7.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_ultimatum
+		te_vietnam_talks_down = { BY = 30 }
+		te_vietnam_tell = { NEWS = 11 }
+		change_infamy = 5
+		change_relations = { country = c:VNM value = -40 }
+		c:VNM = { trigger_event = { id = te_vietnam.8 popup = yes } }
+		ai_chance = {
+			base = 26
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = -4
+			}
+			modifier = {
+				trigger = { te_vietnam_generals_in_office = yes }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.7.b
+		trigger = { NOT = { has_global_variable = te_vietnam_second_clash } }
+		custom_tooltip = te_vietnam_tt_share_customs
+		te_vietnam_talks_up = { BY = 20 }
+		te_vietnam_tell = { NEWS = 12 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 3
+			}
+		}
+	}
+
+	# The same answer to the second clash, which is about a road
+	option = {
+		name = te_vietnam.7.e
+		trigger = { has_global_variable = te_vietnam_second_clash }
+		custom_tooltip = te_vietnam_tt_share_road
+		te_vietnam_talks_up = { BY = 20 }
+		te_vietnam_tell = { NEWS = 15 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.7.c
+		trigger = { has_global_variable = te_vietnam_admiral }
+		te_vietnam_talks_up = { BY = 20 }
+		te_vietnam_recall_admiral = yes
+		te_vietnam_tell = { NEWS = 14 }
+		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 2
+			}
+		}
+	}
+}
+
+# Vietnam has French terms to answer
+te_vietnam.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.8.t
+	desc = te_vietnam.8.d
+	flavor = te_vietnam.8.f
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels if the talks close or a war begins in the five days. It already holds when queued
+		c:VNM ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.8.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_fight
+		te_vietnam_open_war = yes
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = te_vietnam.8.b
+		custom_tooltip = te_vietnam_tt_yield
+		te_vietnam_hanoi_murmurs = { SHARE = 0.25 }
+		te_vietnam_agree = { REASON = 3 }
+		ai_chance = {
+			base = 2
+		}
+	}
+
+	option = {
+		name = te_vietnam.8.c
+		trigger = {
+			exists = c:USA
+			NOT = { has_global_variable = te_vietnam_appealed }
+		}
+		custom_tooltip = te_vietnam_tt_appeal
+		hidden_effect = { set_global_variable = te_vietnam_appealed }
+		c:USA = { trigger_event = { id = te_vietnam.10 popup = yes } }
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# France, when the talks have gone well: the treaty is ready
+te_vietnam.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.9.t
+	desc = te_vietnam.9.d
+	flavor = te_vietnam.9.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.9.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_offer_treaty
+		te_vietnam_talks_up = { BY = 5 }
+		te_vietnam_tell = { NEWS = 9 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		c:VNM = { trigger_event = { id = te_vietnam.5 popup = yes } }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.9.b
+		custom_tooltip = te_vietnam_tt_independence
+		te_vietnam_agree = { REASON = 2 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 2
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.9.c
+		custom_tooltip = te_vietnam_tt_wait
+		te_vietnam_talks_down = { BY = 15 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { te_vietnam_generals_in_office = yes }
+				add = 5
+			}
+		}
+	}
+}
+
+# The United States: Hanoi asks for help
+te_vietnam.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.10.t
+	desc = te_vietnam.10.d
+	flavor = te_vietnam.10.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = no
+		global_var:te_vietnam_stage ?= 1
+	}
+
+	option = {
+		name = te_vietnam.10.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_usa_silent
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = -10 }
+		}
+		c:VNM = { trigger_event = { id = te_vietnam.8 popup = yes days = 5 } }
+		ai_chance = {
+			base = 15
+		}
+	}
+
+	option = {
+		name = te_vietnam.10.b
+		custom_tooltip = te_vietnam_tt_usa_press
+		te_vietnam_talks_up = { BY = 40 }
+		te_vietnam_tell = { NEWS = 13 }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -30 }
+		}
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = 40 }
+		}
+		c:FRA = { create_bidirectional_truce = { country = c:VNM months = 12 } }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { c:FRA = { c:USA = { relations:prev < 20 } } }
+				add = 5
+			}
+		}
+	}
+}
+
+# Vietnam, as the war begins
+te_vietnam.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.11.t
+	desc = te_vietnam.11.d
+	flavor = te_vietnam.11.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:VNM ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+	}
+
+	option = {
+		name = te_vietnam.11.a
+		default_option = yes
+		add_modifier = { name = te_vietnam_peoples_war }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.11.b
+		add_modifier = { name = te_vietnam_city_war }
+		ai_chance = {
+			base = 4
+		}
+	}
+}
+
+# France, 18 months into the war: the former emperor
+te_vietnam.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.12.t
+	desc = te_vietnam.12.d
+	flavor = te_vietnam.12.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+		NOT = { exists = c:DAI }
+		exists = s:STATE_MEKONG.region_state:INC
+	}
+
+	option = {
+		name = te_vietnam.12.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_emperor
+		hidden_effect = { te_vietnam_found_state = yes }
+		te_vietnam_tell = { NEWS = 21 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.12.b
+		trigger = { te_vietnam_may_propose = yes }
+		custom_tooltip = te_vietnam_tt_talk_to_hanoi
+		te_vietnam_tell = { NEWS = 24 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		te_vietnam_propose = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.12.c
+		custom_tooltip = te_vietnam_tt_no_state
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
+		c:INC = { add_radicals = { value = 0.05 } }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_vietnam_generals_in_office = yes }
+				add = 4
+			}
+		}
+	}
+}
+
+# Each communist great or major power, and a communist China, two years into the war
+te_vietnam.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.13.t
+	desc = te_vietnam.13.d
+	flavor = te_vietnam.13.f
+
+	event_image = { texture = "gfx/event_pictures/foreign_security_advisors.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		ch_government_led_by_communists = yes
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+	}
+
+	option = {
+		name = te_vietnam.13.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_send_arms
+		add_treasury = te_vietnam_aid_cost
+		c:VNM = { te_vietnam_add_donor = yes }
+		te_vietnam_tell = { NEWS = 22 }
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = 50 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -30 }
+		}
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { c:FRA = { c:VNM = { relations:prev <= -40 } } }
+				add = 2
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.13.b
+		custom_tooltip = te_vietnam_tt_recognize
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = 25 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		ai_chance = {
+			base = 6
+		}
+	}
+
+	option = {
+		name = te_vietnam.13.c
+		custom_tooltip = te_vietnam_tt_stay_out
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = -15 }
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+}
+
+# The United States, once others arm Vietnam or three years into the war
+te_vietnam.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.14.t
+	desc = te_vietnam.14.d
+	flavor = te_vietnam.14.f
+
+	event_image = { texture = "gfx/event_pictures/supply_logistics_planning.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+	}
+
+	option = {
+		name = te_vietnam.14.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_pay
+		add_treasury = te_vietnam_aid_cost
+		c:FRA = {
+			add_treasury = te_vietnam_american_aid
+			add_modifier = { name = te_vietnam_american_arms }
+		}
+		te_vietnam_tell = { NEWS = 23 }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 30 }
+		}
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = -40 }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { global_var:te_vietnam_donors >= 1 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.14.b
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -15 }
+		}
+		if = {
+			limit = { te_vietnam_may_propose = yes }
+			custom_tooltip = te_vietnam_tt_usa_conference
+			# It stands in for the question that France's own weariness would bring
+			hidden_effect = { set_global_variable = { name = te_vietnam_weary value = 1 days = 540 } }
+			c:FRA = { trigger_event = { id = te_vietnam.15 popup = yes } }
+		}
+		else = {
+			custom_tooltip = te_vietnam_tt_usa_conference_on
+		}
+		ai_chance = {
+			base = 4
+		}
+	}
+
+	option = {
+		name = te_vietnam.14.c
+		custom_tooltip = te_vietnam_tt_stay_out
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# France is tired of the war: after four years, when its support is low, or when Washington asks
+te_vietnam.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.15.t
+	desc = te_vietnam.15.d
+	flavor = te_vietnam.15.f
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+	}
+
+	option = {
+		name = te_vietnam.15.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_talk_to_hanoi
+		te_vietnam_tell = { NEWS = 24 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		te_vietnam_propose = yes
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { global_var:te_vietnam_months >= 60 }
+				add = 10
+			}
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.15.b
+		add_modifier = { name = te_vietnam_last_plan months = 18 }
+		add_radicals = { value = 0.02 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_vietnam_generals_in_office = yes }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.15.c
+		trigger = {
+			exists = c:DAI
+		}
+		custom_tooltip = te_vietnam_tt_their_war
+		te_vietnam_leave_it_to_saigon = yes
+		add_loyalists = { value = 0.02 }
+		ai_chance = {
+			base = 6
+		}
+	}
+}
+
+# The other side answers a call for a conference
+te_vietnam.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.16.t
+	desc = te_vietnam.16.d
+	flavor = te_vietnam.16.f
+
+	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			c:FRA ?= this
+			c:VNM ?= this
+		}
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+	}
+
+	option = {
+		name = te_vietnam.16.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_come
+		c:FRA = { trigger_event = { id = te_vietnam.17 popup = yes days = 30 } }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_vietnam_tired = yes }
+				add = 15
+			}
+			modifier = {
+				trigger = { global_var:te_vietnam_months >= 48 }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.16.b
+		custom_tooltip = te_vietnam_tt_not_yet
+		te_vietnam_tell = { NEWS = 25 }
+		ai_chance = {
+			base = 12
+		}
+	}
+}
+
+# France at the conference
+te_vietnam.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.17.t
+	desc = te_vietnam.17.d
+	flavor = te_vietnam.17.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels if the war ends or is settled before the conference opens. It already holds when queued
+		c:FRA ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+	}
+
+	option = {
+		name = te_vietnam.17.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_offer_line
+		c:VNM = { trigger_event = { id = te_vietnam.18 popup = yes } }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.17.b
+		custom_tooltip = te_vietnam_tt_leave_vietnam
+		te_vietnam_agree = { REASON = 2 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 2
+			}
+			modifier = {
+				trigger = { te_vietnam_tired = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.17.c
+		custom_tooltip = te_vietnam_tt_walk_out
+		te_vietnam_tell = { NEWS = 25 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_positive_modifier months = 24 } }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_vietnam_generals_in_office = yes }
+				add = 4
+			}
+		}
+	}
+}
+
+# Vietnam answers the line at the 17th parallel
+te_vietnam.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.18.t
+	desc = te_vietnam.18.d
+	flavor = te_vietnam.18.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:VNM ?= this
+		te_vietnam_parties_stand = yes
+		te_vietnam_fighting = yes
+		NOT = { has_global_variable = te_vietnam_settle }
+	}
+
+	option = {
+		name = te_vietnam.18.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_accept_line
+		te_vietnam_hanoi_murmurs = { SHARE = 0.05 }
+		te_vietnam_agree = { REASON = 5 }
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { te_vietnam_tired = yes }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_vietnam.18.b
+		custom_tooltip = te_vietnam_tt_refuse_line
+		te_vietnam_tell = { NEWS = 25 }
+		add_loyalists = { value = 0.02 }
+		ai_chance = {
+			base = 8
+		}
+	}
+}
+
+# South Vietnam, two years after the division: the elections that were promised
+te_vietnam.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_vietnam.19.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.19.d_again
+				trigger = { has_global_variable = te_vietnam_put_off }
+			}
+			desc = te_vietnam.19.d
+		}
+	}
+	flavor = te_vietnam.19.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:DAI ?= this
+		is_subject = no
+		exists = c:VNM
+		NOT = { has_war_with = c:VNM }
+	}
+
+	option = {
+		name = te_vietnam.19.a
+		default_option = yes
+		custom_tooltip = te_vietnam_tt_no_elections
+		change_relations = { country = c:VNM value = -40 }
+		add_radicals = { value = 0.05 }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_vietnam.19.b
+		custom_tooltip = te_vietnam_tt_elections
+		c:VNM = {
+			annex = c:DAI
+			remove_variable = te_vietnam_divided
+		}
+		ai_chance = {
+			base = 2
+		}
+	}
+
+	option = {
+		name = te_vietnam.19.c
+		trigger = {
+			NOT = { has_global_variable = te_vietnam_put_off }
+		}
+		custom_tooltip = te_vietnam_tt_put_off
+		hidden_effect = {
+			set_global_variable = te_vietnam_put_off
+			set_global_variable = { name = te_vietnam_count value = 0 }
+			remove_global_variable = te_vietnam_elections
+		}
+		change_relations = { country = c:VNM value = -10 }
+		create_bidirectional_truce = { country = c:VNM months = 24 }
+		ai_chance = {
+			base = 5
+		}
+	}
+}

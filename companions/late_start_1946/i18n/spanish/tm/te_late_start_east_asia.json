@@ -1,0 +1,42 @@
+{
+ "INC": {
+  "en": "French Indochina",
+  "es": "Indochina francesa"
+ },
+ "INC_ADJ": {
+  "en": "Indochinese",
+  "es": "indochino"
+ },
+ "NKO": {
+  "en": "North Korea",
+  "es": "Corea del Norte"
+ },
+ "NKO_ADJ": {
+  "en": "North Korean",
+  "es": "norcoreano"
+ },
+ "PCN": {
+  "en": "Communist China",
+  "es": "China comunista"
+ },
+ "PCN_ADJ": {
+  "en": "Communist Chinese",
+  "es": "chino comunista"
+ },
+ "SKO": {
+  "en": "South Korea",
+  "es": "Corea del Sur"
+ },
+ "SKO_ADJ": {
+  "en": "South Korean",
+  "es": "surcoreano"
+ },
+ "VNM": {
+  "en": "Vietnam",
+  "es": "Vietnam"
+ },
+ "VNM_ADJ": {
+  "en": "Vietnamese",
+  "es": "vietnamita"
+ }
+}

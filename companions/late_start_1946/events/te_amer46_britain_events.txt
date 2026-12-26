@@ -1,0 +1,860 @@
+﻿namespace = te_amer46
+
+# Britain: bread, coal, the winter, railways, the health service and steel 55 to 64, 67 to 69, the King and Queen 65
+# and 66.
+# How each is sent and what it is drawn from: docs/americas_home_method.md
+
+# Britain, July 1946: bread
+te_amer46.55 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.55.t
+	desc = te_amer46.55.d
+	flavor = te_amer46.55.f
+
+	event_image = { texture = "gfx/event_pictures/bank_run_crowd.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+	}
+
+	option = {
+		name = te_amer46.55.a
+		default_option = yes
+		set_global_variable = { name = te_amer46_bread value = 1 }
+		add_modifier = { name = te_amer46_bread_rationed months = 24 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.55.b
+		set_global_variable = { name = te_amer46_bread value = 2 }
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.55.c
+		set_global_variable = { name = te_amer46_bread value = 3 }
+		custom_tooltip = {
+			text = te_amer46_tt_hamburg
+			c:GUK ?= { add_modifier = { name = te_amer46_hungry_zone months = 12 } }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, January 1947: the mines
+te_amer46.56 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.56.t
+	desc = te_amer46.56.d
+	flavor = te_amer46.56.f
+
+	event_image = { video = "asia_factory_accident" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+	}
+
+	option = {
+		name = te_amer46.56.a
+		default_option = yes
+		te_amer46_begin_program = yes
+		te_amer46_program_step = yes
+		add_modifier = { name = te_amer46_coal_board months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.56.b
+		te_amer46_begin_program = yes
+		te_amer46_program_step = yes
+		add_modifier = { name = te_amer46_miners_board months = 96 }
+		te_enact_law_checked = { LAW = law_type:law_factory_councils AS = te_enact_law }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.56.c
+		te_amer46_begin_program = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.002
+		}
+		add_modifier = { name = te_amer46_coal_subsidy months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, February 1947: the winter
+te_amer46.57 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.57.t
+	desc = te_amer46.57.d
+	flavor = te_amer46.57.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_pollution.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.57.a
+		default_option = yes
+		add_modifier = { name = te_amer46_factories_dark months = 3 }
+		add_radicals = { value = 0.03 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.57.b
+		add_modifier = { name = te_amer46_homes_dark months = 3 }
+		add_radicals = { value = 0.08 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.57.c
+		add_treasury = {
+			value = gdp
+			multiply = -0.003
+		}
+		add_modifier = { name = te_amer46_coal_trains months = 3 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Britain, January 1948: railways and power
+te_amer46.58 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.58.t
+	desc = te_amer46.58.d
+	flavor = te_amer46.58.f
+
+	event_image = { video = "unspecific_trains" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		has_global_variable = te_amer46_program
+	}
+
+	option = {
+		name = te_amer46.58.a
+		default_option = yes
+		te_amer46_program_step = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.006
+		}
+		add_modifier = { name = te_amer46_british_railways months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.58.b
+		te_amer46_program_step = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		add_modifier = { name = te_amer46_rails_alone months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.58.c
+		add_modifier = { name = te_amer46_rail_subsidy months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, February 1948: the doctors
+te_amer46.59 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.59.t
+	desc = te_amer46.59.d
+	flavor = te_amer46.59.f
+
+	event_image = { texture = "gfx/event_pictures/social_moral_panic.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		has_global_variable = te_amer46_program
+		NOT = { has_law = law_type:law_public_health_insurance }
+	}
+
+	option = {
+		name = te_amer46.59.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_nhs_deal
+			hidden_effect = {
+				trigger_event = { id = te_amer46.60 days = 140 popup = yes }
+			}
+		}
+		add_modifier = { name = te_amer46_gold_for_consultants months = 60 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_treasury = {
+			value = gdp
+			multiply = -0.002
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.59.b
+		custom_tooltip = {
+			text = te_amer46_tt_nhs_salaried
+			hidden_effect = {
+				trigger_event = { id = te_amer46.60 days = 140 popup = yes }
+			}
+		}
+		add_modifier = { name = te_amer46_doctors_stay_out months = 18 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.59.c
+		add_modifier = { name = te_amer46_wider_panel months = 96 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.04 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, July 1948: the health service opens
+te_amer46.60 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.60.t
+	desc = te_amer46.60.d
+	flavor = te_amer46.60.f
+
+	event_image = { texture = "gfx/event_pictures/pandemic_hospital_ward.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] te_amer46.59 sends it 140 days ahead
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		NOT = { has_law = law_type:law_public_health_insurance }
+	}
+
+	option = {
+		name = te_amer46.60.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_public_health_insurance AS = te_enact_law }
+		te_amer46_program_step = yes
+		add_modifier = { name = te_amer46_health_service months = 120 }
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		add_loyalists = { value = 0.1 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.60.b
+		te_enact_law_checked = { LAW = law_type:law_public_health_insurance AS = te_enact_law }
+		te_amer46_program_step = yes
+		add_modifier = { name = te_amer46_health_service months = 120 }
+		add_loyalists = { value = 0.06 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Britain, June 1948: the Empire Windrush
+te_amer46.61 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.61.t
+	desc = te_amer46.61.d
+	flavor = te_amer46.61.f
+
+	event_image = { video = "unspecific_steam_ship" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.61.a
+		default_option = yes
+		add_modifier = { name = te_amer46_windrush months = 84 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.01 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.61.b
+		add_treasury = {
+			value = gdp
+			multiply = -0.0005
+		}
+		add_modifier = { name = te_amer46_recruited_overseas months = 84 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.61.c
+		add_modifier = { name = te_amer46_closed_to_subjects months = 84 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, November 1949: steel
+te_amer46.62 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.62.t
+	desc = te_amer46.62.d
+	flavor = te_amer46.62.f
+
+	event_image = { texture = "gfx/event_pictures/home_front_factory.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		has_global_variable = te_amer46_program
+	}
+
+	option = {
+		name = te_amer46.62.a
+		default_option = yes
+		te_amer46_program_step = yes
+		set_global_variable = { name = te_amer46_steel value = 1 }
+		add_treasury = {
+			value = gdp
+			multiply = -0.005
+		}
+		add_modifier = { name = te_amer46_steel_corporation months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_amer46.62.b
+		te_ecw_drop_modifier = { NAME = te_amer46_steel_board }
+		add_modifier = { name = te_amer46_steel_board months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.62.c
+		add_treasury = {
+			value = gdp
+			multiply = -0.002
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_houses_first }
+		add_modifier = { name = te_amer46_houses_first months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Britain, April 1951: teeth and spectacles
+te_amer46.63 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.63.t
+	desc = te_amer46.63.d
+	flavor = te_amer46.63.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+		has_law = law_type:law_public_health_insurance
+	}
+
+	option = {
+		name = te_amer46.63.a
+		default_option = yes
+		add_modifier = { name = te_amer46_half_price_teeth months = 60 }
+		te_amer46_leaves = { IG = ig_intelligentsia }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.63.b
+		add_modifier = { name = te_amer46_fewer_tanks months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.63.c
+		add_modifier = { name = te_amer46_surtax months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Britain, May 1951: the Festival of Britain
+te_amer46.64 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.64.t
+	desc = te_amer46.64.d
+	flavor = te_amer46.64.f
+
+	event_image = { texture = "gfx/event_pictures/world_exhibition_fair.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.64.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.0007
+		}
+		add_modifier = { name = te_amer46_festival months = 18 }
+		add_loyalists = { value = 0.05 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.64.b
+		add_treasury = {
+			value = gdp
+			multiply = -0.001
+		}
+		add_modifier = { name = te_amer46_festival months = 12 }
+		add_loyalists = { value = 0.06 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.64.c
+		te_ecw_drop_modifier = { NAME = te_amer46_houses_first }
+		add_modifier = { name = te_amer46_houses_first months = 24 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, February 1952: the King
+te_amer46.65 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.65.t
+	desc = te_amer46.65.d
+	flavor = te_amer46.65.f
+
+	event_image = { video = "europenorthamerica_london_center" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_monarchy
+		ruler ?= { has_template = te_late_start_GBR_king_george_vi }
+		heir ?= { has_template = te_late_start_GBR_princess_elizabeth }
+	}
+
+	option = {
+		name = te_amer46.65.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_king_dies
+			te_amer46_dies = { WHO = te_late_start_GBR_king_george_vi }
+		}
+		add_modifier = { name = te_amer46_mourning months = 6 }
+		add_loyalists = { value = 0.03 }
+		set_global_variable = { name = te_amer46_queen value = 1 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.65.b
+		custom_tooltip = {
+			text = te_amer46_tt_king_dies2
+			te_amer46_dies = { WHO = te_late_start_GBR_king_george_vi }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		set_global_variable = { name = te_amer46_queen value = 1 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, June 1953: the coronation
+te_amer46.66 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.66.t
+	desc = te_amer46.66.d
+	flavor = te_amer46.66.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_monarchy
+		ruler ?= { has_template = te_late_start_GBR_princess_elizabeth }
+		global_var:te_amer46_queen ?= 1
+	}
+
+	option = {
+		name = te_amer46.66.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.0006
+		}
+		add_modifier = { name = te_amer46_coronation months = 24 }
+		add_loyalists = { value = 0.08 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.66.b
+		add_treasury = {
+			value = gdp
+			multiply = -0.0006
+		}
+		add_modifier = { name = te_amer46_coronation months = 12 }
+		add_loyalists = { value = 0.03 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.66.c
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.02 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Britain, December 1952: the fog
+te_amer46.67 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.67.t
+	desc = te_amer46.67.d
+	flavor = te_amer46.67.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_smog_victorian.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.67.a
+		default_option = yes
+		add_modifier = { name = te_amer46_fog_denied months = 24 }
+		add_radicals = { value = 0.04 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.67.b
+		add_modifier = { name = te_amer46_fog_committee months = 36 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_amer46.67.c
+		add_treasury = {
+			value = gdp
+			multiply = -0.002
+		}
+		add_modifier = { name = te_amer46_clean_air months = 120 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.04 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Britain, May 1953: steel for sale
+te_amer46.68 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.68.t
+	desc = te_amer46.68.d
+	flavor = te_amer46.68.f
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+		global_var:te_amer46_steel ?= 1
+		ig:ig_trade_unions ?= { is_in_government = no }
+	}
+
+	option = {
+		name = te_amer46.68.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_steel_sold
+			te_ecw_drop_modifier = { NAME = te_amer46_steel_corporation }
+			set_global_variable = { name = te_amer46_steel value = 2 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = 0.003
+		}
+		add_modifier = { name = te_amer46_steel_sold months = 60 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.68.b
+		custom_tooltip = {
+			text = te_amer46_tt_steel_sold2
+			te_ecw_drop_modifier = { NAME = te_amer46_steel_corporation }
+			set_global_variable = { name = te_amer46_steel value = 2 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = 0.003
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_steel_board }
+		add_modifier = { name = te_amer46_steel_board months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.68.c
+		set_global_variable = { name = te_amer46_steel value = 3 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, July 1954: the end of rationing
+te_amer46.69 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.69.t
+	desc = te_amer46.69.d
+	flavor = te_amer46.69.f
+
+	event_image = { video = "asia_farmers_market" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GBR ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.69.a
+		default_option = yes
+		add_modifier = { name = te_amer46_last_coupon months = 36 }
+		add_loyalists = { value = 0.07 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.69.b
+		add_radicals = { value = 0.05 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_amer46_price_line_held months = 12 }
+		ai_chance = { base = 3 }
+	}
+}

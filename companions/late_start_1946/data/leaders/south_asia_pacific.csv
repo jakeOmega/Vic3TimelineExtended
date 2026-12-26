@@ -1,0 +1,57 @@
+tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
+AST,Prince Henry,of Gloucester,ruler,1900.3.31,,british,,armed_forces,royalist,honorable;basic_political_operator,,wikipedia_people,"Governor-general since January 1945, and the king's brother"
+AST,Ben,Chifley,ig_leader,1885.9.22,,australian,,trade_unions,reformer,direct;experienced_political_operator,NEW_SOUTH_WALES,wikipedia_people,Labor prime minister since July 1945
+AST,H. V.,Evatt,ig_leader,1894.4.30,,australian,,intelligentsia,humanitarian,ambitious;experienced_diplomat,NEW_SOUTH_WALES,wikipedia_people,External affairs minister
+AST,Robert,Menzies,ig_leader,1894.12.20,,australian,,petty_bourgeoisie,liberal_leader,imposing;inspirational_orator,VICTORIA,wikipedia_people,Leader of the opposition and of the new Liberal Party
+AST,Arthur,Fadden,ig_leader,1894.4.13,,australian,,rural_folk,protectionist,charismatic;basic_political_operator,QUEENSLAND,wikipedia_people,Leader of the Country Party
+AST,Vernon,Sturdee,general,1890.4.16,,australian,,armed_forces,moderate,meticulous;experienced_defensive_strategist,VICTORIA,wikipedia_people,Acting commander-in-chief of the army since December 1945
+AST,Horace,Robertson,general,1894.10.29,,australian,,armed_forces,moderate,arrogant;experienced_offensive_planner,VICTORIA,wikipedia_people,"A senior general, who led the occupation force in Japan from June 1946"
+AST,Sir Louis,Hamilton,admiral,1890.12.31,,british,,armed_forces,moderate,direct;experienced_naval_commander,,wikipedia_people,"A British officer, first naval member since September 1945"
+NZL,Sir Cyril,Newall,ruler,1886.2.15,,british,,armed_forces,royalist,reserved;basic_political_operator,,wikipedia_people,Governor-general until April 1946
+NZL,Peter,Fraser,ig_leader,1884.8.28,,scottish,,trade_unions,reformer,persistent;expert_political_operator,NORTH_ISLAND,wikipedia_people,Labour prime minister since 1940
+NZL,Ben,Roberts,ig_leader,1880.7.1,,british,,rural_folk,land_reformer,persistent,NORTH_ISLAND,wikipedia_people,Agriculture minister. Only his birth year is known here
+NZL,Sidney,Holland,ig_leader,1893.10.18,,british,,petty_bourgeoisie,market_liberal,direct;basic_political_operator,SOUTH_ISLAND,wikipedia_people,Leader of the National Party opposition
+NZL,Norman,Weir,general,1893.7.6,,british,,armed_forces,moderate,meticulous;basic_defensive_strategist,SOUTH_ISLAND,wikipedia_people,Chief of the general staff from January 1946
+HND,Archibald,Wavell,ruler,1883.5.5,,british,,armed_forces,moderate,reserved;literary;basic_colonial_administrator,,wikipedia_people,Viceroy since October 1943
+HND,Jawaharlal,Nehru,ig_leader,1889.11.14,,kashmiri,hindu,intelligentsia,anti_colonialist_leader,charismatic;inspirational_orator,AWADH,wikipedia_people,Led Congress in the elections. Its formal president was Abul Kalam Azad
+HND,Mahatma,Gandhi,ig_leader,1869.10.2,,gujarati,,rural_folk,pacifist,pious;ambitious;inspirational_orator,GUJARAT,wikipedia_people,"Held no office, but was the leader the villages knew. His given name was Mohandas"
+HND,Vallabhbhai,Patel,ig_leader,1875.10.31,,gujarati,,petty_bourgeoisie,sovereignist_leader,direct;expert_political_operator,GUJARAT,wikipedia_people,Ran the Congress party organization and its choice of candidates
+HND,Muhammad Ali,Jinnah,ig_leader,1876.12.25,,gujarati,shiite,devout,sovereignist_leader,persistent;expert_political_operator,SINDH,jinnah_dec_1945;wikipedia_people,"President of the Muslim League. Not a religious man himself, but the devout is the group his demand for Pakistan moved"
+HND,Hamidullah,Khan,ig_leader,1894.9.9,,pathan,,landowners,royalist,tactful;experienced_diplomat,MALWA,wikipedia_people,Nawab of Bhopal and chancellor of the Chamber of Princes
+HND,G. D.,Birla,ig_leader,1894.4.2,,rajput,hindu,industrialists,market_liberal,ambitious;expert_entrepreneur,RAJPUTANA,wikipedia_people,"Mill owner, a backer of Congress and an author of the Bombay Plan of 1944"
+HND,S. A.,Dange,ig_leader,1899.10.10,,marathi,atheist,trade_unions,communist_leader,persistent;firebrand,BOMBAY,wikipedia_people,Communist leader of the textile unions in Bombay
+HND,Sir Claude,Auchinleck,ig_leader;general,1884.6.21,,british,,armed_forces,moderate,honorable;expert_defensive_strategist,,wikipedia_people,Commander-in-chief in India since 1943
+HND,Sir Richard,O'Connor,general,1889.8.21,,british,,armed_forces,moderate,brave;expert_offensive_planner,,eastern_command;wikipedia_people,Commanded the army of the northwest from late 1945
+HND,Francis,Tuker,general,1894.7.4,,british,,armed_forces,moderate,innovative;experienced_offensive_planner,,eastern_command;wikipedia_people,"Took over Eastern Command, in Calcutta, early in 1946"
+HND,Rob,Lockhart,general,1893.6.23,,british,,armed_forces,moderate,tactful;experienced_defensive_strategist,,wikipedia_people,Southern Command since 1945
+HND,K. M.,Cariappa,general,1899.1.28,,kannada,,armed_forces,moderate,honorable;basic_offensive_planner,MYSORE,eastern_command;wikipedia_people,"A brigadier then. The senior Indian field officer, who took over the army of independent India in 1949"
+HND,John,Godfrey,admiral,1888.7.10,,british,,armed_forces,moderate,meticulous;experienced_naval_commander,,wikipedia_people,Commanded the Royal Indian Navy until March 1946
+BUR,Sir Reginald,Dorman-Smith,ruler,1899.3.10,,british,,landowners,moderate,tactful;basic_colonial_administrator,,wikipedia_people,"Governor since 1941, back in Rangoon since October 1945"
+BUR,Sir Paw,Tun,ig_leader,1883.7.1,,burmese,,landowners,royalist,reserved;basic_political_operator,ARAKAN,paw_tun;wikipedia_people,The senior Burmese member of the governor's council. Only his birth year is known here
+BUR,,Aung San,ig_leader,1915.2.13,,burmese,,armed_forces,anti_colonialist_leader,direct;inspirational_orator,MANDALAY,burma_british_rule;wikipedia_people,"Leader of the anti-fascist league. He had left the army in 1945, but its veterans were his power"
+BUR,,Than Tun,ig_leader,1911.7.1,,burmese,,rural_folk,communist_leader,persistent;firebrand,PEGU,wikipedia_people,"Communist, and general secretary of the anti-fascist league. Only his birth year is known here"
+BUR,Harold,Briggs,general,1894.7.24,,british,,armed_forces,moderate,meticulous;experienced_offensive_planner,,wikipedia_people,Head of Burma Command from the start of 1946
+BUR,,Smith Dun,general,1906.11.11,,karen,protestant,armed_forces,moderate,honorable;basic_defensive_strategist,PEGU,wikipedia_people,"The senior Karen officer, who led the army at independence"
+CEY,Sir Henry,Monck-Mason Moore,ruler,1887.3.18,,british,,landowners,moderate,tactful;experienced_colonial_administrator,,monck_mason_moore;wikipedia_people,Governor since September 1944
+CEY,D. S.,Senanayake,ig_leader,1884.10.20,,sinhala,,landowners,moderate,imposing;expert_political_operator,CEYLON,soulbury_commission;wikipedia_people,Leader of the State Council and agriculture minister
+CEY,S. W. R. D.,Bandaranaike,ig_leader,1899.1.8,,sinhala,,intelligentsia,ethno_nationalist,ambitious;inspirational_orator,CEYLON,wikipedia_people,Local government minister and head of the Sinhala Maha Sabha
+CEY,N. M.,Perera,ig_leader,1904.6.6,,sinhala,,trade_unions,communist_leader,persistent;basic_political_operator,CEYLON,wikipedia_people,"Trotskyist leader of the unions, freed from prison in 1945"
+MLD,Sultan Abdul Majeed,Didi,ruler,1873.8.29,,sinhala,sunni,landowners,traditionalist,elder,,wikipedia_people,Chosen as sultan in 1945 and never crowned. He lived abroad
+MLD,Mohamed Amin,Didi,ig_leader,1910.7.20,,sinhala,sunni,landowners,modernizer_leader,ambitious;experienced_political_operator,,wikipedia_people,"Ran the government at home, and was president of the short republic of 1953"
+DEI,Hubertus,van Mook,ruler,1894.5.30,,dutch,,industrialists,reformer,persistent;experienced_colonial_administrator,EAST_JAVA,wikipedia_people,"Lieutenant governor-general, and head of the government since the governor-general resigned in October 1945"
+DEI,Ludolph,van Oyen,ig_leader;general,1889.4.25,,dutch,,armed_forces,moderate,reserved;basic_defensive_strategist,,van_oyen;wikipedia_people,"Deputy commander of the colonial army, and its acting head until January 1946. The source gives 1889 and 1898 for his birth, and only 1889 fits a cadet of 1906"
+DEI,Simon,Spoor,general,1902.1.12,,dutch,,armed_forces,jingoist_leader,ambitious;experienced_offensive_planner,,van_oyen;wikipedia_people,Head of intelligence that day. He took over the colonial army before the month was out
+IDN,,Sukarno,ruler,1901.6.6,,javan,,petty_bourgeoisie,anti_colonialist_leader,charismatic;inspirational_orator,EAST_JAVA,wikipedia_people,President since August 1945
+IDN,Sutan,Sjahrir,ig_leader,1909.3.5,,sumatran,,intelligentsia,state_socialist,tactful;experienced_diplomat,NORTH_SUMATRA,sjahrir_truman_1945;wikipedia_people,Prime minister since November 1945
+IDN,Amir,Sjarifuddin,ig_leader,1907.4.27,,batak,protestant,trade_unions,communist_leader,ambitious;experienced_political_operator,ACEH,wikipedia_people,"Defense minister, a Socialist who said later he had long been a Communist"
+IDN,Hasyim,Asy'ari,ig_leader,1871.2.14,,javan,,devout,theocrat,pious;erudite,EAST_JAVA,wikipedia_people,"Head of Masyumi's religious council and founder of Nahdlatul Ulama. Sources give February 14, 1871 and April 10, 1875 for his birth"
+IDN,Mohammad,Hatta,ig_leader,1902.8.12,,sumatran,,rural_folk,reformer,meticulous;experienced_political_operator,NORTH_SUMATRA,wikipedia_people,"Vice president, and the champion of farmers' cooperatives"
+IDN,,Sudirman,ig_leader;general,1916.1.24,,javan,,armed_forces,anti_colonialist_leader,pious;popular_commander;stalwart_defender,CENTRAL_JAVA,wikipedia_people,"Commander-in-chief since December 18, 1945"
+IDN,Oerip,Soemohardjo,general,1893.2.22,,javan,,armed_forces,moderate,meticulous;basic_defensive_strategist,CENTRAL_JAVA,wikipedia_people,"Chief of staff, trained in the Dutch colonial army"
+IDN,Abdul Haris,Nasution,general,1918.12.3,,batak,sunni,armed_forces,moderate,innovative;basic_defensive_strategist,ACEH,wikipedia_people,Divisional commander in West Java
+PHI,Sergio,Osmeña,ruler;ig_leader,1878.9.9,,visayan,,intelligentsia,liberal_leader,tactful;expert_political_operator,VISAYAS,philippines_election_1946;wikipedia_people,President since August 1944
+PHI,Manuel,Roxas,ig_leader,1892.1.1,,visayan,,landowners,moderate,ambitious;experienced_political_operator,VISAYAS,philippines_election_1946;wikipedia_people,"President of the Senate, and Osmeña's rival for 1946"
+PHI,Luis,Taruc,ig_leader,1913.6.21,,tagalog,,rural_folk,communist_leader,persistent;firebrand,LUZON,wikipedia_people,"Leader of the Hukbalahap, the peasant army of central Luzon"
+PHI,Rafael,Jalandoni,general,1894.10.24,,visayan,,armed_forces,moderate,meticulous;basic_defensive_strategist,VISAYAS,jalandoni;wikipedia_people,"Chief of staff since December 21, 1945"
+TNG,Queen Sālote,Tupou III,ruler,1900.3.13,yes,polynesian,protestant,landowners,humanitarian_royalist,charismatic;experienced_political_operator,TONGA,wikipedia_people,Queen since 1918
+TNG,Prince Siaosi,Tupou IV,heir,1918.7.4,,polynesian,protestant,landowners,modernizer_leader,imposing;basic_political_operator,TONGA,wikipedia_people,"Crown prince, and a minister since 1943. King from 1965"

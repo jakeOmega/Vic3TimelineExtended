@@ -1,0 +1,1466 @@
+{
+ "je_te_ecw_oil_dispute": {
+  "en": "The Oil of Abadan",
+  "ru": "Нефть Абадана"
+ },
+ "je_te_ecw_oil_dispute_coup_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b new government#! in Tehran.",
+  "ru": "$concept_journal_entry$ завершена: в Тегеране #b новое правительство#!."
+ },
+ "je_te_ecw_oil_dispute_half_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the profits #b shared#!.",
+  "ru": "$concept_journal_entry$ завершена: прибыль #b поделена#!."
+ },
+ "je_te_ecw_oil_dispute_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because Iran and Britain have #b other quarrels#! now.",
+  "ru": "$concept_journal_entry$ прекращена: теперь у Ирана и Великобритании #b другие ссоры#!."
+ },
+ "je_te_ecw_oil_dispute_kept_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the oil in #b Iran's hands#!.",
+  "ru": "$concept_journal_entry$ завершена: нефть #b в руках Ирана#!."
+ },
+ "je_te_ecw_oil_dispute_reason": {
+  "en": "Iran has taken over the oilfields that a British company used to run, and Britain is keeping every tanker away from them.\\n\\nAfter six months either country can end the quarrel. Iran can settle for half of the profits, and Britain can take money for the refinery and give it up.",
+  "ru": "Иран забрал нефтяные промыслы, которыми управляла британская компания, а Великобритания не подпускает к ним ни один танкер.\\n\\nЧерез шесть месяцев любая из стран может прекратить спор. Иран может согласиться на половину прибыли, а Великобритания может взять деньги за завод и отказаться от него."
+ },
+ "je_te_ecw_oil_dispute_status": {
+  "en": "The boycott has lasted for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months. The refinery stands idle.",
+  "ru": "Бойкот длится, месяцев: [GetGlobalVariable('te_ecw_oil_months').GetValue|0]. Завод стоит."
+ },
+ "je_te_ecw_oil_dispute_status_iran": {
+  "en": "We have sold almost no oil for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months.",
+  "ru": "Мы почти не продаём нефть, месяцев: [GetGlobalVariable('te_ecw_oil_months').GetValue|0]."
+ },
+ "te_ecw.64.a": {
+  "en": "Say nothing. Let them find the dust.",
+  "ru": "Молчать. Пусть сами находят свою пыль."
+ },
+ "te_ecw.64.b": {
+  "en": "Tell the whole world, on the radio, tonight.",
+  "ru": "Объявить всему миру по радио, сегодня же."
+ },
+ "te_ecw.64.c": {
+  "en": "Tell them, and offer to put every bomb under control.",
+  "ru": "Сказать им и предложить поставить все бомбы под контроль."
+ },
+ "te_ecw.64.d": {
+  "en": "The bomb works. It was set off on a tower in the steppe at seven in the morning, and nothing is left of the tower. Until now the Americans were the only ones who could do this, and their generals have planned around it. Their aircraft collect dust over the Pacific, so they will find out sooner or later. The committee asks whether we should say anything first.",
+  "ru": "Бомба работает. Её взорвали на вышке в степи в семь утра, и от вышки не осталось ничего. До сих пор такое было по силам одним американцам, и их генералы строили свои планы с расчётом на это. Их самолёты собирают пыль над Тихим океаном, так что рано или поздно они узнают. Комитет спрашивает, не следует ли нам сказать что-нибудь первыми."
+ },
+ "te_ecw.64.f": {
+  "en": "Inventory of the test field, second page.\\nBrick house, three floors: not found.\\nRailway bridge: one span found, on its side.\\nTanks, ten: found. Two upside down.\\nDogs in cages, listed separately.\\nHangar with two aircraft: not found.\\nCamel, belonging to nobody: seen on the ridge at noon, alive. Not in the plan. The driver says that it was not there yesterday.\\nSoil at the center: turned to glass, pale green, thin. The comrades have been told not to put it in their pockets. Several already have.",
+  "ru": "Опись испытательного поля, лист второй.\\nДом кирпичный, трёхэтажный: не обнаружен.\\nМост железнодорожный: обнаружен один пролёт, на боку.\\nТанки, десять: обнаружены. Два вверх дном.\\nСобаки в клетках, по отдельному списку.\\nАнгар с двумя самолётами: не обнаружен.\\nВерблюд, ничей: замечен на гребне в полдень, живой. Планом не предусмотрен. Шофёр говорит, что вчера его там не было.\\nГрунт в центре: превратился в стекло, бледно-зелёное, тонкое. Товарищам сказано не класть его в карманы. Некоторые уже положили."
+ },
+ "te_ecw.64.t": {
+  "en": "First Lightning",
+  "ru": "Первая молния"
+ },
+ "te_ecw.65.a": {
+  "en": "Build the bigger bomb, before they do.",
+  "ru": "Создать большую бомбу раньше них."
+ },
+ "te_ecw.65.b": {
+  "en": "Pay for an army that can do without it.",
+  "ru": "Оплатить армию, которая обойдётся без неё."
+ },
+ "te_ecw.65.c": {
+  "en": "Offer to put both arsenals under inspection.",
+  "ru": "Предложить поставить оба арсенала под инспекцию."
+ },
+ "te_ecw.65.d": {
+  "en": "A weather plane on its way from Japan to Alaska came back with radioactive dust on its filters. There is only one thing that makes that kind of dust. The Soviet Union has the bomb, and has not said a word. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger.",
+  "ru": "Самолёт метеослужбы, летевший из Японии на Аляску, вернулся с радиоактивной пылью на фильтрах. Такую пыль даёт только одно. У Советского Союза есть бомба, а он не сказал ни слова. Никто не ждал этого так скоро. Наши планы обороны Европы держатся на том, что такое оружие есть лишь у нас. Некоторые физики хотят создать бомбу в тысячу раз сильнее."
+ },
+ "te_ecw.65.d_offered": {
+  "en": "The Soviet Union has told us that it has the bomb, and in the same note it offers to put every such weapon under a common control. The dust on our filters says that the first part is true. Nobody expected it so soon. Some of our people think that the offer is a trick to stop us while we are ahead. Others say that we made nearly the same one in 1946.",
+  "ru": "Советский Союз сообщил нам, что у него есть бомба, и в той же ноте предлагает поставить всё такое оружие под общий контроль. Пыль на наших фильтрах говорит, что первая часть правдива. Никто не ждал этого так скоро. Кое-кто из наших считает, что это предложение — уловка, чтобы остановить нас, пока мы впереди. Другие говорят, что почти такое же мы сами сделали в 1946 году."
+ },
+ "te_ecw.65.d_told": {
+  "en": "Radio Moscow has announced that the Soviet Union has the bomb, and our filters say that it is telling the truth. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger, and they say that the Russians will be thinking of it as well.",
+  "ru": "Московское радио объявило, что у Советского Союза есть бомба, и наши фильтры подтверждают, что это правда. Никто не ждал этого так скоро. Наши планы обороны Европы держатся на том, что такое оружие есть лишь у нас. Некоторые физики хотят создать бомбу в тысячу раз сильнее и говорят, что русские тоже об этом подумают."
+ },
+ "te_ecw.65.f": {
+  "en": "\\\"They made us sign the paper one at a time. I said what am I signing, and the admiral said, that you believe it. So I looked at the numbers again. Cerium, barium, all of it about a month old. It was the same as ours, that was the thing, it was so like ours that I thought somebody had mixed up the filters. I asked if they had mixed up the filters. He said that he had asked that too. He was a nice man. He wanted very much for me to say that it could have been a reactor.\\\"",
+  "ru": "«Нас заставляли подписывать бумагу по одному. Я спросил, что я подписываю, а адмирал ответил: что вы в это верите. Тогда я ещё раз посмотрел на цифры. Церий, барий — всему этому около месяца. Всё было как у нас, вот в чём дело, настолько как у нас, что я подумал, не перепутали ли фильтры. Я спросил, не перепутали ли фильтры. Он сказал, что и сам это спрашивал. Приятный был человек. Ему очень хотелось, чтобы я сказал, что это мог быть реактор»."
+ },
+ "te_ecw.65.t": {
+  "en": "Dust over the Pacific",
+  "ru": "Пыль над Тихим океаном"
+ },
+ "te_ecw.66.a": {
+  "en": "No foreigner is going to count our bombs.",
+  "ru": "Ни один иностранец не будет считать наши бомбы."
+ },
+ "te_ecw.66.b": {
+  "en": "Let them count, and we will count theirs.",
+  "ru": "Пусть считают, а мы посчитаем их бомбы."
+ },
+ "te_ecw.66.d": {
+  "en": "The Americans propose that inspectors from both sides should count the bombs, seal the plants and publish the figures. They offered something like it in 1946, when they had bombs and we had none, and we said no. Now we both have them. The foreign ministry thinks that it might be meant. The police ministry points out that inspectors would have to see the plants, and that the plants are in cities which are not on any map.",
+  "ru": "Американцы предлагают, чтобы инспекторы с обеих сторон сосчитали бомбы, опечатали заводы и опубликовали цифры. Нечто подобное они предлагали в 1946 году, когда бомбы были у них, а у нас не было, и мы отказались. Теперь они есть у нас обоих. Министерство иностранных дел полагает, что это может быть всерьёз. Министерство внутренних дел напоминает, что инспекторам пришлось бы увидеть заводы, а заводы стоят в городах, которых нет ни на одной карте."
+ },
+ "te_ecw.66.f": {
+  "en": "\\\"Suppose that they come,\\\" said the general. \\\"Where do they get off the train?\\\"\\nThe minister said that he did not follow.\\n\\\"There's no station. There's a siding with a number on it. If I put up a sign I have to put a name on the sign, and the town hasn't got one. It's a post box. Forty thousand people live in a post box.\\\"\\n\\\"Give it a name, then.\\\"\\nThe general wrote this down. He asked who should be consulted about the name, and the minister said that he supposed the people who lived there, and the general wrote that down as well, more slowly.",
+  "ru": "— Допустим, они приедут, — сказал генерал. — Где они сойдут с поезда?\\nМинистр сказал, что не понимает.\\n— Станции нет. Есть разъезд с номером. Если я поставлю вывеску, придётся написать на ней название, а у города его нет. Он почтовый ящик. Сорок тысяч человек живут в почтовом ящике.\\n— Так дайте ему название.\\nГенерал это записал. Он спросил, с кем согласовать название, министр сказал, что, надо думать, с теми, кто там живёт, и генерал записал и это, уже помедленнее."
+ },
+ "te_ecw.66.t": {
+  "en": "The American Plan",
+  "ru": "Американский план"
+ },
+ "te_ecw.67.a": {
+  "en": "Announce it. Coal and steel, for all who will come.",
+  "ru": "Объявить. Уголь и сталь — всем, кто придёт."
+ },
+ "te_ecw.67.b": {
+  "en": "Modernize our own mills, and owe nobody anything.",
+  "ru": "Обновить свои заводы и никому ничем не быть обязанными."
+ },
+ "te_ecw.67.c": {
+  "en": "Keep a hand on the Ruhr, whatever Washington says.",
+  "ru": "Не выпускать Рур из рук, что бы ни говорил Вашингтон."
+ },
+ "te_ecw.67.d": {
+  "en": "The head of our planning office has brought the foreign minister nine pages. They propose to put the whole of French and German coal and steel under one authority, which other countries may join, and which neither government could overrule. A war between the two would then be hard to arrange. The Germans are making steel again and will soon make more than we do. We have held them down through the Ruhr authority until now, and the Americans are losing patience with it.",
+  "ru": "Глава нашего планового управления принёс министру иностранных дел девять страниц. Они предлагают передать весь французский и немецкий уголь и сталь единому органу, к которому могут присоединиться другие страны и решения которого не сможет отменить ни одно из двух правительств. Тогда войну между ними устроить будет трудно. Немцы снова выплавляют сталь и скоро будут выплавлять больше нас. До сих пор мы сдерживали их через Рурское управление, и американцы начинают терять с ним терпение."
+ },
+ "te_ecw.67.f": {
+  "en": "The minister took the paper with him on the Friday train to Metz, because he had promised to read it. He had a house there with a garden and not much of a telephone. On Monday his chief of staff was waiting on the platform at the Gare de l'Est. The minister got down with his hat and his bag and said that he had read it. \\\"Well?\\\" said the chief of staff. \\\"I'll use it,\\\" said the minister. They had to walk the length of the platform behind a woman with a birdcage, and neither of them said anything else.",
+  "ru": "Министр взял бумагу с собой в пятничный поезд на Мец, потому что обещал прочесть. У него был там дом с садом и почти без телефона. В понедельник на перроне Восточного вокзала его ждал начальник кабинета. Министр вышел со шляпой и портфелем и сказал, что прочёл. «Ну?» — спросил начальник кабинета. «Я это пущу в дело», — сказал министр. Всю длину перрона им пришлось идти за женщиной с птичьей клеткой, и больше ни тот ни другой ничего не сказал."
+ },
+ "te_ecw.67.t": {
+  "en": "An Authority for Coal and Steel",
+  "ru": "Ведомство угля и стали"
+ },
+ "te_ecw.68.a": {
+  "en": "Say yes, today, before they think again.",
+  "ru": "Сказать «да» сегодня же, пока они не передумали."
+ },
+ "te_ecw.68.b": {
+  "en": "Say yes, but the controls on the Ruhr must go.",
+  "ru": "Сказать «да», но контроль над Руром должен быть снят."
+ },
+ "te_ecw.68.c": {
+  "en": "Not now. We won't be tied to one side.",
+  "ru": "Не сейчас. Мы не станем привязывать себя к одной стороне."
+ },
+ "te_ecw.68.d": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that we would be tying ourselves to the west and making the split with the other Germany permanent.",
+  "ru": "Французы хотят объединить свои уголь и сталь с нашими под единым органом, имеющим власть над обеими сторонами. Они предлагают нам равные условия, чего со времён войны не делал никто. Контроль над Руром рано или поздно пришлось бы снять, потому что рядом с этим органом он вряд ли удержится. Оппозиция говорит, что мы привяжем себя к Западу и закрепим разрыв с другой Германией."
+ },
+ "te_ecw.68.d_whole": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that a country which has only just been put back together should not tie itself to one side of Europe.",
+  "ru": "Французы хотят объединить свои уголь и сталь с нашими под единым органом, имеющим власть над обеими сторонами. Они предлагают нам равные условия, чего со времён войны не делал никто. Контроль над Руром рано или поздно пришлось бы снять, потому что рядом с этим органом он вряд ли удержится. Оппозиция говорит, что страна, только что собранная воедино, не должна привязывать себя к одной стороне Европы."
+ },
+ "te_ecw.68.f": {
+  "en": "The messenger was a judge from Lorraine who had been a prisoner here, and he had two letters in his pocket, one official and one written by hand. The chancellor was in a cabinet meeting and they sent the letters in to him. After a while he came out in person. He had read the second one first. He asked the judge whether he had had anything to eat. There was some soup. Then he went back in, and they could hear him through the door, telling the cabinet that he had been waiting twenty-five years for this.",
+  "ru": "Посыльным был судья из Лотарингии, сидевший у нас в плену, и в кармане у него лежали два письма: одно официальное, другое написанное от руки. Канцлер был на заседании кабинета, и письма передали ему туда. Через некоторое время он вышел сам. Второе письмо он прочёл первым. Он спросил судью, ел ли тот что-нибудь. Нашёлся суп. Потом канцлер вернулся, и было слышно через дверь, как он говорит кабинету, что ждал этого двадцать пять лет."
+ },
+ "te_ecw.68.t": {
+  "en": "A Letter from Paris",
+  "ru": "Письмо из Парижа"
+ },
+ "te_ecw.69.a": {
+  "en": "Count us in, and open the border.",
+  "ru": "Мы с вами. Открыть границу."
+ },
+ "te_ecw.69.b": {
+  "en": "Wish them well, and keep our own mills.",
+  "ru": "Пожелать им успеха и сохранить свои заводы."
+ },
+ "te_ecw.69.d": {
+  "en": "France and Germany mean to pool their coal and steel, and they have asked who else would like to come. The authority would set quotas and prices, close bad mines and pay the miners to move. No government could overrule it by itself. Our steelmakers are afraid of the Ruhr. Our farmers and shippers would like anything that opens a border. If we stay out, we will be selling to the pool from the wrong side of its fence.",
+  "ru": "Франция и Германия намерены объединить свои уголь и сталь и спрашивают, кто ещё хотел бы присоединиться. Новый орган будет устанавливать квоты и цены, закрывать плохие шахты и платить шахтёрам за переезд. Ни одно правительство не сможет в одиночку отменить его решения. Наши сталевары боятся Рура. Наши фермеры и судовладельцы рады всему, что открывает границу. Если мы останемся в стороне, нам придётся торговать с объединением из-за его забора."
+ },
+ "te_ecw.69.f": {
+  "en": "\\\"So a man in some office will tell us to shut the pit.\\\"\\n\\\"He may.\\\"\\n\\\"And he'll be a German.\\\"\\n\\\"He might be a Belgian.\\\"\\nThe delegate thought about this.\\n\\\"And who pays the lads?\\\"\\n\\\"The office does, for two years. It is in the draft.\\\"\\n\\\"Which page?\\\"\\nThe secretary found the page. The delegate read it with his finger under the line, twice, and then asked if he could keep it to show them, and the secretary said that it was the only copy but that he would have it typed.",
+  "ru": "— Значит, какой-то человек в конторе велит нам закрыть шахту.\\n— Может и велеть.\\n— И это будет немец.\\n— Может, и бельгиец.\\nДелегат подумал.\\n— А кто платит ребятам?\\n— Контора, два года. Это есть в проекте.\\n— На какой странице?\\nСекретарь нашёл страницу. Делегат прочёл её дважды, водя пальцем под строкой, а потом спросил, нельзя ли взять её показать ребятам, и секретарь сказал, что это единственный экземпляр, но он велит перепечатать."
+ },
+ "te_ecw.69.t": {
+  "en": "Room for More",
+  "ru": "Есть ещё место"
+ },
+ "te_ecw.70.a": {
+  "en": "The Durham miners won't wear it.",
+  "ru": "Даремские шахтёры этого не проглотят."
+ },
+ "te_ecw.70.b": {
+  "en": "Say yes in principle. We can argue from inside.",
+  "ru": "Согласиться в принципе. Спорить можно и изнутри."
+ },
+ "te_ecw.70.c": {
+  "en": "Send someone to sit in the corridor and take notes.",
+  "ru": "Посадить кого-нибудь в коридоре вести записи."
+ },
+ "te_ecw.70.d": {
+  "en": "The French told the Americans about their plan for coal and steel, and then the Germans, and then us. They want an answer in principle before they will discuss the details. The miners are against it, and our mills make nearly half the steel in western Europe. The Commonwealth takes most of our trade. The mandarins say that it won't come to anything, and that if it does, we can always join it later.",
+  "ru": "Французы рассказали о своём плане по углю и стали американцам, потом немцам, а потом уж нам. Они хотят получить принципиальный ответ, прежде чем обсуждать подробности. Шахтёры против, а наши заводы дают почти половину стали Западной Европы. На Содружество приходится большая часть нашей торговли. Чиновники говорят, что из этого ничего не выйдет, а если и выйдет, мы всегда сможем присоединиться позже."
+ },
+ "te_ecw.70.f": {
+  "en": "Lord President's room, half past five, everyone tired. The minister was at the Ivy and had to be called to the telephone in the cloakroom. He listened to the whole thing with a coat against his ear. Then he said that it was no good, that he couldn't do it, the Durham miners wouldn't wear it. There was a pause while somebody at our end tried to put this into the language of a reply to a friendly government. The minister said was that all, because his fish was getting cold.",
+  "ru": "Кабинет лорда-председателя, половина шестого, все устали. Министр был в «Айви», и его пришлось звать к телефону в гардеробной. Он выслушал всё, прижимая чьё-то пальто к уху. Потом сказал, что не пойдёт, что он не может, даремские шахтёры этого не проглотят. Наступила пауза: кто-то на нашем конце пытался переложить это на язык ответа дружественному правительству. Министр спросил, всё ли это, потому что у него стынет рыба."
+ },
+ "te_ecw.70.t": {
+  "en": "The French Plan",
+  "ru": "Французский план"
+ },
+ "te_ecw.71.a": {
+  "en": "Sign. The High Authority can start in Luxembourg.",
+  "ru": "Подписать. Высший орган может начать в Люксембурге."
+ },
+ "te_ecw.71.b": {
+  "en": "Sign, and begin work on a constitution for all of us.",
+  "ru": "Подписать и начать работу над общей конституцией."
+ },
+ "te_ecw.71.c": {
+  "en": "Sign, once every government has a veto.",
+  "ru": "Подписать, когда у каждого правительства будет вето."
+ },
+ "te_ecw.71.d": {
+  "en": "The treaty is ready. The ministers will sign it in the clock room of the foreign ministry, and it will put the coal and steel of the member countries under a High Authority. Nobody has decided where that is to sit. The lawyers would like each government to be able to block it. The planning office says that then it would be one more committee. There are also people who want a parliament to follow, an army, and in the end a constitution.",
+  "ru": "Договор готов. Министры подпишут его в Часовом зале министерства иностранных дел, и уголь и сталь стран-участниц перейдут под начало Высшего руководящего органа. Где этому органу сидеть, никто не решил. Юристы хотели бы, чтобы любое правительство могло его заблокировать. Плановое управление говорит, что тогда это будет ещё один комитет. Есть и такие, кто хочет, чтобы следом появились парламент, армия и в конце концов конституция."
+ },
+ "te_ecw.71.f": {
+  "en": "The printers sent it over at the last minute and only the final page was fit to be seen, so that was the one they signed. French type, on Dutch paper, with German ink. The binding came from Belgium and Luxembourg and the ribbons from Italy. All the other pages were blank. The ministers were told this and seemed to like it. An usher went around afterward with a blotter. He was asked what they had signed and said that he had looked, naturally, and that he couldn't see anything there.",
+  "ru": "Из типографии договор прислали в последнюю минуту, и пригодной для показа оказалась только последняя страница, так что подписали именно её. Французский шрифт на голландской бумаге немецкими чернилами. Переплёт из Бельгии и Люксембурга, ленты из Италии. Все остальные страницы были пустыми. Министрам об этом сказали, и им как будто понравилось. Потом по залу прошёл служитель с промокашкой. Его спросили, что они подписали, и он ответил, что, разумеется, заглядывал и ничего там не увидел."
+ },
+ "te_ecw.71.t": {
+  "en": "A Treaty Without a Text",
+  "ru": "Договор без текста"
+ },
+ "te_ecw.72.a": {
+  "en": "Take it. The oil is ours.",
+  "ru": "Забрать. Нефть наша."
+ },
+ "te_ecw.72.b": {
+  "en": "Ask for half, as the Saudis got.",
+  "ru": "Потребовать половину, как получили саудовцы."
+ },
+ "te_ecw.72.c": {
+  "en": "Leave the concession alone. We need the royalty.",
+  "ru": "Оставить концессию в покое. Нам нужны роялти."
+ },
+ "te_ecw.72.d": {
+  "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The crowds outside want the same.",
+  "ru": "Британская компания качает нашу нефть и перерабатывает её в Абадане. В прошлом году она заплатила Лондону налогов больше, чем нам за нефть. Американцы согласились делить прибыль в Саудовской Аравии пополам. Служащие компании живут за забором, со своим кино и автобусами. В парламенте комиссия под председательством старого депутата проголосовала за то, чтобы забрать всё. Толпы на улицах хотят того же."
+ },
+ "te_ecw.72.f": {
+  "en": "\\\"In Kaghazabad the houses are made of oil drums, beaten flat. In summer you can't touch the wall. We had one tap. On the other side of the canal there were lawns, and the water came out of a pipe onto the grass and turned around and around. My brother and I used to go and look at it. A man in white shorts came over and I thought that he was going to shout. He asked us if we were lost. He was quite kind. I have thought about that more than about any of the others.\\\"",
+  "ru": "«В Кагазабаде дома сделаны из расплющенных нефтяных бочек. Летом к стене не притронуться. У нас был один кран. По ту сторону канала были газоны, и вода из трубы лилась на траву и крутилась, крутилась. Мы с братом ходили на это смотреть. Подошёл человек в белых шортах, и я подумал, что сейчас он заорёт. Он спросил, не заблудились ли мы. Был очень добр. Я думал об этом человеке больше, чем обо всех остальных»."
+ },
+ "te_ecw.72.t": {
+  "en": "The Refinery at Abadan",
+  "ru": "Завод в Абадане"
+ },
+ "te_ecw.73.a": {
+  "en": "Nobody is to buy a barrel of it.",
+  "ru": "Никто не должен купить ни барреля."
+ },
+ "te_ecw.73.b": {
+  "en": "Take the money, and let them have the place.",
+  "ru": "Взять деньги, и пусть забирают."
+ },
+ "te_ecw.73.c": {
+  "en": "Offer them half. We should have done it last year.",
+  "ru": "Предложить им половину. Надо было сделать это ещё в прошлом году."
+ },
+ "te_ecw.73.d": {
+  "en": "Iran's parliament has taken over the refinery at Abadan and all the oilfields. It is our largest single investment abroad, and the navy sails on what comes out of it. The company says that nobody will buy a barrel of stolen oil if we tell them not to. The Iranians have no tankers and few engineers. The admirals would like to send a cruiser and leave it in the river where it can be seen. The Americans are asking us to be sensible.",
+  "ru": "Парламент Ирана забрал нефтеперерабатывающий завод в Абадане и все нефтяные промыслы. Это наше самое крупное капиталовложение за границей, и на том, что оттуда поступает, ходит флот. Компания говорит, что никто не купит ни барреля краденой нефти, если мы запретим. У иранцев нет танкеров и мало инженеров. Адмиралы хотели бы послать крейсер и оставить его на реке у всех на виду. Американцы просят нас быть благоразумными."
+ },
+ "te_ecw.73.f": {
+  "en": "They left on the cruiser, on a Wednesday, by launch from the jetty in front of the Gymkhana Club. Everyone had brought tennis rackets. The padre locked the church and had the register under his arm. A man had shot his dogs that morning and did not want to talk. The band on board played the Iranian anthem, which was correct, and then \\\"Colonel Bogey\\\", and people on the launches sang the version that isn't printed. The clerks who weren't coming stood on the bank. One of them waved the keys to the filing room.",
+  "ru": "Они уехали на крейсере, в среду, катерами от пристани перед клубом «Джимхана». Все прихватили теннисные ракетки. Капеллан запер церковь и держал церковную книгу под мышкой. Один человек утром застрелил своих собак и не желал разговаривать. Оркестр на борту сыграл иранский гимн, что было правильно, а потом «Марш полковника Боги», и на катерах пели тот вариант, который не печатают. Конторские служащие, которые не уезжали, стояли на берегу. Один махал ключами от архива."
+ },
+ "te_ecw.73.t": {
+  "en": "The Flag over Abadan",
+  "ru": "Флаг над Абаданом"
+ },
+ "te_ecw.74.a": {
+  "en": "We will live without oil, then.",
+  "ru": "Значит, проживём без нефти."
+ },
+ "te_ecw.74.b": {
+  "en": "Half the profits, and let the tankers come back.",
+  "ru": "Половина прибыли, и пусть танкеры возвращаются."
+ },
+ "te_ecw.74.c": {
+  "en": "Give the prime minister the powers he asks for.",
+  "ru": "Дать премьер-министру полномочия, которых он просит."
+ },
+ "te_ecw.74.d": {
+  "en": "The refinery at Abadan has stood idle since the British left. They have told every shipping line in the world that our oil is stolen, and only a few small captains have come to see. The men at Abadan are still paid, for sweeping. The treasury sells bonds to schoolchildren. We could offer to split the profits and have the British back as partners, or carry on selling carpets and dried fruit. The prime minister says that he could manage it with wider powers.",
+  "ru": "Нефтеперерабатывающий завод в Абадане стоит с тех пор, как ушли британцы. Они объявили всем судоходным компаниям мира, что наша нефть краденая, и лишь несколько мелких капитанов заглянули посмотреть. Рабочим в Абадане по-прежнему платят — за подметание. Казначейство продаёт облигации школьникам. Мы могли бы предложить делить прибыль и вернуть британцев партнёрами или и дальше торговать коврами и сухофруктами. Премьер-министр говорит, что справится, если получит более широкие полномочия."
+ },
+ "te_ecw.74.d_offer": {
+  "en": "The British have offered to share the profits of our oil in equal parts, as the Americans do in Saudi Arabia. The company would run the wells and the refinery as before. A year ago this would have been a triumph. Now parliament has voted to take everything, the flag is up over the gate, and the men who led the crowds are in the government. If we refuse, the British say that no tanker will call at Abadan.",
+  "ru": "Британцы предложили делить прибыль от нашей нефти поровну, как американцы в Саудовской Аравии. Компания по-прежнему управляла бы скважинами и заводом. Год назад это было бы триумфом. Теперь парламент проголосовал забрать всё, над воротами поднят флаг, а те, кто вёл толпы, сидят в правительстве. Если мы откажемся, говорят британцы, ни один танкер не зайдёт в Абадан."
+ },
+ "te_ecw.74.f": {
+  "en": "The prime minister received the ambassador in bed, in gray pajamas, with a wool jacket over them. There were telephones on the blanket. He wept a little when he spoke about the villages, and laughed a good deal in between, and once he got up and walked quite briskly to the window to shut it. The ambassador had brought a proposal of four pages. The prime minister gave it back at the end. He said that it was very well typed. He asked whether the ambassador's wife was sleeping any better, and recommended lettuce.",
+  "ru": "Премьер-министр принял посла в постели, в серой пижаме и шерстяной куртке поверх неё. На одеяле стояли телефоны. Говоря о деревнях, он всплакнул, в промежутках много смеялся, а раз встал и довольно бодро прошёл к окну закрыть его. Посол принёс предложение на четырёх страницах. В конце премьер-министр вернул его. Сказал, что отпечатано очень хорошо. Спросил, стала ли жена посла лучше спать, и посоветовал салат-латук."
+ },
+ "te_ecw.74.f_abadan": {
+  "en": "The brass was still polished on Mondays, because nobody had said to stop. Eleven men did the control room. They cleaned the dials, all of which stood at nothing, and wrote nothing in the book under each hour, and signed it. In the canteen there was a map with pins for the tankers. Somebody's boy had moved them all into the harbor, so that it looked like the busiest day that there had ever been. The foreman saw it, and he put one of them back out by Karachi, to be going on with, and left the rest.",
+  "ru": "Медные части по-прежнему начищали по понедельникам, потому что никто не велел прекратить. Одиннадцать человек несли вахту в диспетчерской. Они протирали приборы, которые все стояли на нуле, ничего не записывали в журнал под каждым часом и расписывались. В столовой висела карта с булавками-танкерами. Чей-то мальчишка переставил их все в гавань, так что вышло, будто такого горячего дня ещё не бывало. Мастер увидел это, переставил одну обратно к Карачи — пока и так сойдёт — а остальные оставил."
+ },
+ "te_ecw.74.t": {
+  "en": "Abadan Stands Idle",
+  "ru": "Абадан стоит"
+ },
+ "te_ecw.74.t_offer": {
+  "en": "An Offer from London",
+  "ru": "Предложение из Лондона"
+ },
+ "te_ecw.75.a": {
+  "en": "Go ahead. A suitcase of money will do most of it.",
+  "ru": "Действуйте. Чемодан денег сделает почти всё."
+ },
+ "te_ecw.75.b": {
+  "en": "Bring both sides to a table instead.",
+  "ru": "Лучше усадить обе стороны за стол."
+ },
+ "te_ecw.75.c": {
+  "en": "It is their oil and their prime minister.",
+  "ru": "Это их нефть и их премьер-министр."
+ },
+ "te_ecw.75.d": {
+  "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The British say that he is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
+  "ru": "Нефть Ирана заперта уже больше двух лет, а его премьер-министр не желает договариваться. Британцы говорят, что он открывает двери коммунистам, чья партия — самая организованная в стране. У них есть план, как от него избавиться. Шах отправит его в отставку указом, власть возьмёт генерал, а толпам заплатят за ликование. Сами британцы осуществить это не могут: он закрыл их посольство. Они хотели бы, чтобы это сделали мы."
+ },
+ "te_ecw.75.f": {
+  "en": "\\\"So this is how we get rid of that madman,\\\" the secretary said, and picked up the paper. It was twenty-two pages. He went around the table. He asked each of us and we each said yes, or said something that could be written down as yes. The ambassador said that we had no choice. I've thought about his voice since. I had flown in for it, I hadn't slept, and I remember that there was a dish of mints and that somebody was taking the paper off one very slowly so as not to make a noise.",
+  "ru": "«Ну вот так мы и избавимся от этого сумасшедшего», — сказал госсекретарь и взял бумагу. В ней было двадцать две страницы. Он обошёл вокруг стола. Он спрашивал каждого, и каждый говорил «да» или что-нибудь такое, что можно записать как «да». Посол сказал, что выбора у нас нет. С тех пор я всё думаю о его голосе. Я прилетел ради этого, не выспался и помню, что там стояла вазочка с мятными конфетами и кто-то очень медленно разворачивал одну, чтобы не шуметь."
+ },
+ "te_ecw.75.t": {
+  "en": "A Plan for Tehran",
+  "ru": "План для Тегерана"
+ },
+ "te_ecw.76.a": {
+  "en": "The shah governs now. Put the old man on trial.",
+  "ru": "Теперь правит шах. Старика под суд."
+ },
+ "te_ecw.76.b": {
+  "en": "Send the old man home to his village, and call parliament.",
+  "ru": "Отправить старика домой в деревню и созвать парламент."
+ },
+ "te_ecw.76.d": {
+  "en": "The prime minister has fallen. The first try failed, and the shah flew to Rome with two suitcases. Three days later crowds came up from the bazaar with clubs and portraits, and tanks followed them to the prime minister's house. He got away over the garden wall and then gave himself up. The shah is coming home. British and American companies are ready to run the oilfields together and to pay us half. The old man is waiting in a cell.",
+  "ru": "Премьер-министр пал. Первая попытка провалилась, и шах улетел в Рим с двумя чемоданами. Через три дня с базара двинулись толпы с дубинками и портретами, а за ними танки — к дому премьер-министра. Он бежал через садовую стену, а потом сдался. Шах возвращается домой. Британские и американские компании готовы вместе управлять промыслами и платить нам половину. Старик ждёт в камере."
+ },
+ "te_ecw.76.f": {
+  "en": "Paid out on Wednesday, from the green trunk.\\nTo the wrestlers of the south, by way of their trainer.\\nTo the butchers.\\nHire of trucks, eleven.\\nHire of a tank: not needed, the lieutenant came by himself.\\nPortraits of the shah, framed, forty. Unframed, several hundred, some of them of his father.\\nCab fares.\\nTo a man with a drum.\\nRemaining in the trunk, about nine-tenths. It was counted twice because nobody could believe it. The colonel has asked to whom he should give it back.",
+  "ru": "Выплачено в среду из зелёного сундука.\\nБорцам из южных кварталов, через их тренера.\\nМясникам.\\nНаём грузовиков, одиннадцать.\\nНаём танка: не понадобился, лейтенант приехал сам.\\nПортреты шаха в рамах, сорок. Без рам несколько сотен, часть — его отца.\\nИзвозчикам за проезд.\\nЧеловеку с барабаном.\\nОсталось в сундуке около девяти десятых. Пересчитали дважды, потому что никто не мог поверить. Полковник спрашивает, кому это вернуть."
+ },
+ "te_ecw.76.t": {
+  "en": "The Second Attempt",
+  "ru": "Вторая попытка"
+ },
+ "te_ecw.77.a": {
+  "en": "Keep the shah, and keep him out of politics.",
+  "ru": "Шаха оставить, но не пускать в политику."
+ },
+ "te_ecw.77.b": {
+  "en": "The shah has left. So has the monarchy.",
+  "ru": "Шах уехал. Монархия тоже."
+ },
+ "te_ecw.77.c": {
+  "en": "Settle the oil quickly, before they try again.",
+  "ru": "Поскорее решить вопрос с нефтью, пока они не попробовали снова."
+ },
+ "te_ecw.77.d": {
+  "en": "A colonel of the guard came to the prime minister's house at midnight with a decree from the shah dismissing him. The prime minister had been warned. He had the colonel arrested on the doorstep, and in the morning he told the country about it on the radio. The shah has flown to Baghdad. Papers found on the plotters lead to the American embassy. Statues of the shah's father are being pulled down in the squares, and the cabinet is asking whether to go further.",
+  "ru": "Полковник гвардии явился в дом премьер-министра в полночь с указом шаха о его отставке. Премьер-министра предупредили. Он велел арестовать полковника прямо на пороге, а утром рассказал обо всём стране по радио. Шах улетел в Багдад. Бумаги, найденные у заговорщиков, ведут в американское посольство. На площадях сносят статуи отца шаха, и кабинет спрашивает, не пойти ли дальше."
+ },
+ "te_ecw.77.f": {
+  "en": "\\\"We tied the rope to a truck, and the truck slid. So a man climbed up to see how it was fixed. He was a plumber. He said that it was only four bolts, whoever had put it up had been cheating the municipality. He went home for a wrench. We all waited. People were eating melon. When he came back he undid the four bolts and got down and said now, and it came over all in one piece and lay there with its hand up. The boots stayed behind. They are still there, I think, the boots.\\\"",
+  "ru": "«Мы привязали верёвку к грузовику, а грузовик буксовал. Тогда один человек полез наверх посмотреть, как оно крепится. Он был водопроводчик. Сказал, что там всего четыре болта и что тот, кто это ставил, обжулил муниципалитет. Пошёл домой за ключом. Мы все ждали. Люди ели дыню. Вернулся, отвернул четыре болта, слез и сказал: давай, и всё рухнуло целиком и лежало с поднятой рукой. А сапоги остались. Они и сейчас там, по-моему, сапоги»."
+ },
+ "te_ecw.77.t": {
+  "en": "A Colonel at Midnight",
+  "ru": "Полковник в полночь"
+ },
+ "te_ecw.78.a": {
+  "en": "He is sleeping. Let nobody disturb him.",
+  "ru": "Он спит. Никому его не беспокоить."
+ },
+ "te_ecw.78.b": {
+  "en": "Fetch doctors, from the prison if need be.",
+  "ru": "Позвать врачей, хоть из тюрьмы, если надо."
+ },
+ "te_ecw.78.d": {
+  "en": "The leader has not come out of his rooms all day. The guards were afraid to knock. When one of them went in with the mail at eleven at night he found him on the floor beside the table, awake and unable to speak. The guards rang the ministers, who came, looked, and said that he was sleeping. The best doctors in Moscow are in prison, accused of plotting to murder him. Somebody now has to decide who is sent for, and how fast.",
+  "ru": "Вождь весь день не выходил из своих комнат. Охрана боялась стучать. Когда в одиннадцать вечера один из охранников вошёл с почтой, он нашёл его на полу у стола: тот был в сознании, но не мог говорить. Охрана позвонила министрам, те приехали, посмотрели и сказали, что он спит. Лучшие врачи Москвы сидят в тюрьме по обвинению в заговоре с целью его убить. Теперь кому-то надо решить, кого вызывать и как быстро."
+ },
+ "te_ecw.78.f": {
+  "en": "He was lying by the little dining table on his arm. There was a newspaper, and a bottle of mineral water, and his watch had stopped at half past six. Lozgachev asked him what was the matter and he made a sound. They put him on the sofa. They covered him with a rug and turned down his sleeves, which had been rolled up, because he must have been cold. Then they went out to telephone. The first minister said to ring the second. The second said to tell nobody. It was a warm night for the first of March, and the snow was coming off the roof.",
+  "ru": "Он лежал у обеденного столика, на руке. Рядом были газета и бутылка минеральной воды, а часы остановились на половине седьмого. Лозгачёв спросил, что с ним, и он издал какой-то звук. Его перенесли на диван. Укрыли пледом и опустили рукава, которые были закатаны: должно быть, он замёрз. Потом пошли звонить. Первый министр велел позвонить второму. Второй велел никому не говорить. Для первого марта ночь была тёплая, и с крыши сползал снег."
+ },
+ "te_ecw.78.t": {
+  "en": "The Dacha at Kuntsevo",
+  "ru": "Дача в Кунцеве"
+ },
+ "te_ecw.79.a": {
+  "en": "They will rule together, with Malenkov in the chair.",
+  "ru": "Они будут править сообща, а Маленков председательствовать."
+ },
+ "te_ecw.79.b": {
+  "en": "The party decides. That means Khrushchev.",
+  "ru": "Решает партия. Значит, Хрущёв."
+ },
+ "te_ecw.79.c": {
+  "en": "Beria knows everything about everyone.",
+  "ru": "Берия знает всё обо всех."
+ },
+ "te_ecw.79.d": {
+  "en": "Stalin is dead. He lies in the Hall of Columns, and so many people have come to see him that hundreds have been crushed in the streets around it. He named nobody to follow him. His ministers shared out his offices within hours, and each is watching the others. One of them runs the government, one the party, and one the police. The camps are full, the villages are poor, and half of Europe is waiting to see who signs the next order.",
+  "ru": "Сталин умер. Он лежит в Колонном зале, и столько народу пришло проститься, что сотни людей раздавлены в окрестных улицах. Преемника он не назвал. Министры за несколько часов поделили его посты, и каждый следит за остальными. Один возглавляет правительство, другой партию, третий милицию и органы. Лагеря полны, деревни нищи, а пол-Европы ждёт, чтобы увидеть, кто подпишет следующий приказ."
+ },
+ "te_ecw.79.f": {
+  "en": "\\\"I went because my friend Zina went. We thought we would just go and see him, like the New Year tree. At Trubnaya the street goes downhill and there were trucks across the bottom of it. I lost a galosh and then I lost Zina. A soldier on one of the trucks was pulling girls up by the collar, he was crying and shouting move the trucks, and somebody shouted back that there were no orders. I got home at night with one shoe. My mother hit me and then she sat down on the floor of the passage and held my foot.\\\"",
+  "ru": "«Я пошла, потому что пошла моя подружка Зина. Думали, просто сходим посмотрим на него, как на новогоднюю ёлку. У Трубной улица идёт под гору, а внизу поперёк стояли грузовики. Я потеряла калошу, а потом Зину. Солдат на грузовике втаскивал девчонок за воротник, плакал и кричал: уберите грузовики, а кто-то кричал в ответ, что приказа нет. Домой я пришла ночью в одном ботинке. Мать меня побила, а потом села на пол в коридоре и взяла мою ногу в руки»."
+ },
+ "te_ecw.79.t": {
+  "en": "The Hall of Columns",
+  "ru": "Колонный зал"
+ },
+ "te_ecw.80.a": {
+  "en": "Ask for deeds, and promise some in return.",
+  "ru": "Потребовать дел и пообещать кое-что взамен."
+ },
+ "te_ecw.80.b": {
+  "en": "Say something civil, and wait.",
+  "ru": "Сказать что-нибудь учтивое и выждать."
+ },
+ "te_ecw.80.c": {
+  "en": "Make it harder for them, while they are looking at each other.",
+  "ru": "Осложнить им жизнь, пока они косятся друг на друга."
+ },
+ "te_ecw.80.d": {
+  "en": "Radio Moscow has played slow music since early morning, and now it has said why. Stalin is dead. We have spent years asking what would happen on this day, and there turns out to be no plan. The new men in the Kremlin have said that there is no quarrel that can't be settled by talking. They may mean it, or they may only need time. The president would like to give a speech, and wants to know what he should ask for in it.",
+  "ru": "Московское радио с раннего утра играло траурную музыку и теперь объяснило почему. Сталин умер. Мы годами спрашивали, что будет в этот день, и оказалось, что никакого плана нет. Новые люди в Кремле заявили, что нет такого спора, который нельзя решить переговорами. Возможно, они всерьёз, а возможно, им просто нужно время. Президент хотел бы выступить с речью и хочет знать, о чём в ней просить."
+ },
+ "te_ecw.80.f": {
+  "en": "\\\"What do we have?\\\"\\n\\\"We have a paper, Mr. President, from the last time he was ill.\\\"\\n\\\"And what does it say to do?\\\"\\n\\\"It says that a plan should be prepared.\\\"\\nThe president took off his glasses and rubbed his eyes. He said that for years the experts had been yapping about what would happen when this fellow died, and now he was dead, and he'd sent for the files, and he'd like somebody to look him in the face. Nobody did. Somebody's chair creaked.",
+  "ru": "— Что у нас есть?\\n— У нас есть бумага, господин президент, с прошлого раза, когда он болел.\\n— И что в ней сказано делать?\\n— В ней сказано, что следует подготовить план.\\nПрезидент снял очки и протёр глаза. Он сказал, что эксперты годами трещали, что будет, когда этот тип умрёт, и вот он умер, а он велел принести папки и хотел бы, чтобы кто-нибудь посмотрел ему в глаза. Никто не посмотрел. Под кем-то скрипнул стул."
+ },
+ "te_ecw.80.t": {
+  "en": "The Morning Bulletin from Moscow",
+  "ru": "Утренняя сводка из Москвы"
+ },
+ "te_ecw.81.a": {
+  "en": "Send the tanks in.",
+  "ru": "Ввести танки."
+ },
+ "te_ecw.81.b": {
+  "en": "Take back the quotas, and bring some butter.",
+  "ru": "Отменить нормы и подвезти масла."
+ },
+ "te_ecw.81.c": {
+  "en": "This half of Germany costs too much. See what it fetches.",
+  "ru": "Эта половина Германии обходится слишком дорого. Узнать, что за неё дадут."
+ },
+ "te_ecw.81.d": {
+  "en": "Building workers on the Stalinallee in Berlin put down their tools over a rise in the work quotas. By the next morning there were strikes in hundreds of East German towns, and crowds were shouting for free elections. In some places they have opened the prisons. The East German ministers have taken shelter in our headquarters at Karlshorst. We have twenty divisions in the country. We also have a good many people who told the Germans months ago that the quotas were a mistake.",
+  "ru": "Строители на аллее Сталина в Берлине бросили инструменты из-за повышения норм выработки. К следующему утру забастовки шли в сотнях городов Восточной Германии, и толпы требовали свободных выборов. Кое-где открыли тюрьмы. Министры Восточной Германии укрылись в нашем штабе в Карлсхорсте. В стране у нас двадцать дивизий. А ещё у нас немало людей, которые несколько месяцев назад говорили немцам, что нормы были ошибкой."
+ },
+ "te_ecw.81.f": {
+  "en": "The bricklayers of Block 40 had written a letter about the quotas, politely, with their names. Two of them were to carry it to the ministry. The others said that they had better all go, so that the two would come back. There were eighty when they started. Somebody had taken down the banner from the site, the one that said that they were raising their quotas in honor of the first of May, and turned it around and painted on the back. At the Alexanderplatz a woman selling newspapers asked them where they were off to, and packed up her stall.",
+  "ru": "Каменщики 40-го блока написали письмо о нормах, вежливое, с фамилиями. Двое должны были отнести его в министерство. Остальные сказали, что лучше пойти всем, чтобы эти двое вернулись. Когда вышли, их было восемьдесят. Кто-то снял со стройки транспарант, тот самый, где говорилось, что они повышают нормы в честь Первого мая, перевернул и намалевал на обороте. На Александерплац женщина, торговавшая газетами, спросила, куда это они, и свернула свой лоток."
+ },
+ "te_ecw.81.t": {
+  "en": "The Stalinallee Walks Out",
+  "ru": "Аллея Сталина бастует"
+ },
+ "te_ecw.82.a": {
+  "en": "Open the food stores to anyone who comes.",
+  "ru": "Открыть склады для всех, кто придёт."
+ },
+ "te_ecw.82.b": {
+  "en": "Say that we are sorry, and nothing else.",
+  "ru": "Сказать, что нам жаль, и ничего больше."
+ },
+ "te_ecw.82.c": {
+  "en": "Tell them over the radio to keep going.",
+  "ru": "Передать им по радио, чтобы не останавливались."
+ },
+ "te_ecw.82.d": {
+  "en": "Soviet tanks have put down a rising in East Germany. Boys threw stones at them near the Potsdamer Platz, a few hundred yards from our own sentries, and our sentries watched. Some dozens of people are dead and thousands are under arrest. Our radio station in Berlin had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food in the west of the city.",
+  "ru": "Советские танки подавили восстание в Восточной Германии. Мальчишки кидали в них камни у Потсдамской площади, в нескольких сотнях метров от наших часовых, а наши часовые смотрели. Несколько десятков человек погибли, тысячи арестованы. Наша радиостанция в Берлине каждый час зачитывала требования забастовщиков. К восстанию она не призывала, но людей по ту сторону это ободрило. В западной части города у нас большие запасы продовольствия."
+ },
+ "te_ecw.82.d_no_berlin": {
+  "en": "Soviet tanks have put down a rising in East Germany. We have had nobody in Berlin since our garrison left, and what we know comes from people who got over the zone border at night. Some dozens are dead and thousands are under arrest. Our radio had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food on our side of the line.",
+  "ru": "Советские танки подавили восстание в Восточной Германии. С тех пор как ушёл наш гарнизон, в Берлине у нас никого нет, и всё, что мы знаем, — от людей, перебравшихся ночью через границу зоны. Несколько десятков погибли, тысячи арестованы. Наше радио каждый час зачитывало требования забастовщиков. К восстанию оно не призывало, но людей по ту сторону это ободрило. По нашу сторону линии у нас большие запасы продовольствия."
+ },
+ "te_ecw.82.f": {
+  "en": "The storekeeper had been counting the reserve for years and had never been asked for any of it. Canned milk, lard, flour, dried peas, four thousand tons of peas. On the Friday an old man with a rucksack came over from the Soviet side and asked if this was where one bought things. It wasn't, the storekeeper said. The old man had seven ration cards with him, for his whole staircase. He had written down what each of them wanted. The one on the third floor would like to know whether there was any coffee. The storekeeper said that he would ask.",
+  "ru": "Кладовщик много лет пересчитывал резерв, и ни разу у него ничего из этого не просили. Сгущённое молоко, смалец, мука, сушёный горох — четыре тысячи тонн гороха. В пятницу с советской стороны пришёл старик с рюкзаком и спросил, здесь ли покупают. Не здесь, сказал кладовщик. У старика было семь продуктовых карточек — на весь подъезд. Он записал, чего хочет каждый. Жилец с третьего этажа хотел бы знать, нет ли кофе. Кладовщик сказал, что спросит."
+ },
+ "te_ecw.82.t": {
+  "en": "Tanks in the Leipziger Strasse",
+  "ru": "Танки на Лейпцигерштрассе"
+ },
+ "te_ecw.83.a": {
+  "en": "It is a trick to keep the Germans out of our hands.",
+  "ru": "Это уловка, чтобы вырвать немцев из наших рук."
+ },
+ "te_ecw.83.b": {
+  "en": "Take it. One Germany, on nobody's side.",
+  "ru": "Согласиться. Одна Германия, ни на чьей стороне."
+ },
+ "te_ecw.83.d": {
+  "en": "Moscow has told us that it would give up East Germany. The whole country could have one government and a free vote, if it kept out of every alliance. They seem to think that their half costs more than it brings in. Our military staff say that there is no defending Europe without the Germans. The West German chancellor, who is not neutral about anything, asks us to hear him before we answer.",
+  "ru": "Москва сообщила нам, что готова отдать Восточную Германию. У всей страны могли бы быть одно правительство и свободные выборы, если она не будет вступать ни в какие союзы. Похоже, они считают, что их половина стоит больше, чем приносит. Наши военные говорят, что без немцев Европу не защитить. Канцлер Западной Германии, отнюдь не нейтральный ни в чём, просит выслушать его, прежде чем мы ответим."
+ },
+ "te_ecw.83.f": {
+  "en": "\\\"Say it is a trap. Then why does it look like that? If I was setting a trap I'd put more cheese in it.\\\"\\n\\\"That's what they would want us to think.\\\"\\n\\\"All right. Say it isn't a trap.\\\"\\nNobody had prepared for that one. The man from the Pentagon turned his folder over and looked at the back. The desk officer for Germany, who had been there since 1945 and had a brother-in-law in Magdeburg, said that he would only like to point out that nobody had asked the Germans. It was entered in the minutes under other business.",
+  "ru": "— Допустим, это ловушка. Тогда почему она так выглядит? Если бы ловушку ставил я, я бы положил в неё побольше сыру.\\n— Вот так они и хотят, чтобы мы думали.\\n— Ладно. Допустим, это не ловушка.\\nК такому никто не готовился. Человек из Пентагона перевернул папку и посмотрел на обратную сторону. Сотрудник отдела Германии, сидевший там с 1945 года и имевший свояка в Магдебурге, сказал, что хотел бы лишь заметить: немцев никто не спросил. Это занесли в протокол в раздел «разное»."
+ },
+ "te_ecw.83.t": {
+  "en": "One Germany, for a Price",
+  "ru": "Одна Германия, за плату"
+ },
+ "te_ecw.84.a": {
+  "en": "Make them sovereign, and make them an ally.",
+  "ru": "Дать им суверенитет и сделать союзником."
+ },
+ "te_ecw.84.b": {
+  "en": "Make them sovereign, and leave the uniforms out of it.",
+  "ru": "Дать им суверенитет, но без мундиров."
+ },
+ "te_ecw.84.c": {
+  "en": "Leave things as they are.",
+  "ru": "Оставить всё как есть."
+ },
+ "te_ecw.84.d": {
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "ru": "Мы обещали союзникам защищать Европу на Эльбе, а людей у нас нет. У немцев есть. Западная Германия уже несколько лет управляет собой сама. У неё есть полиция и нет армии, а по статуту 1949 года её внешней политике требуется наше согласие. Французы предложили общую европейскую армию, а потом передумали. Британцы считают, что Западная Германия должна просто стать суверенной, вступить в НАТО и выставить двенадцать собственных дивизий. Многие немцы против."
+ },
+ "te_ecw.84.d_again": {
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "ru": "Два года назад мы оставили Западную Германию как есть: с собственным правительством, без армии и под действием статута 1949 года. Мы по-прежнему обещали союзникам защищать Европу на Эльбе, и людей у нас по-прежнему нет. Британцы вернулись со своим планом: суверенная Западная Германия вступает в НАТО и выставляет двенадцать дивизий. Многие немцы всё ещё против. Правительство в Бонне попросило письменный ответ и повторять просьбу не будет."
+ },
+ "te_ecw.84.d_alone": {
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "ru": "Западная Германия уже несколько лет управляет собой сама. У неё есть полиция и нет армии, а по статуту 1949 года её внешней политике требуется наше согласие. Теперь она просит суверенитета. Западного союза, в который она могла бы вступить, нет. Государственный департамент всё равно отпустил бы её, безоружную и ни с кем не связанную. Объединённый комитет начальников штабов хочет двенадцать немецких дивизий и готов ради них подписать договор с одним Бонном. Многие немцы против всяких дивизий."
+ },
+ "te_ecw.84.e": {
+  "en": "Make them sovereign, and sign a pact with them alone.",
+  "ru": "Дать им суверенитет и заключить пакт с ними одними."
+ },
+ "te_ecw.84.f": {
+  "en": "The office in Bonn that was not a ministry of war had been given two floors over a barracks stable and told to be discreet. A tailor had sent a uniform for them to look at. It was double-breasted and slate gray, so that nobody could say that it looked like the last one, and it was generally agreed that it looked like a bus conductor's. The clerk who fitted it best had to put it on and walk up and down. Someone asked him to salute. He started to and stopped, and asked which kind.",
+  "ru": "Боннской конторе, которая не была военным министерством, отвели два этажа над казарменной конюшней и велели не привлекать внимания. Портной прислал на показ мундир. Он был двубортный, аспидно-серый, чтобы никто не сказал, что он похож на прежний, и все сошлись на том, что он похож на форму кондуктора автобуса. Клерка, на котором он сидел лучше всех, заставили надеть его и пройтись туда-сюда. Кто-то попросил его отдать честь. Он начал, остановился и спросил, какую именно."
+ },
+ "te_ecw.84.f_again": {
+  "en": "The office in Bonn that was not a ministry of war had moved twice and still had the uniform. It hung in a cupboard with the brooms. The clerk who used to put it on for visitors had grown too stout for it, so a younger one was sent for, and stood on a chair while the tailor let down the trousers. The tailor asked if there would be an order this time. He had been keeping four bales of the cloth for them in his back room, and he needed the room.",
+  "ru": "Боннская контора, которая не была военным министерством, переезжала дважды, а мундир всё ещё у неё. Он висел в шкафу вместе с мётлами. Клерк, надевавший его для посетителей, растолстел, так что вызвали помоложе, и тот стоял на стуле, пока портной отпускал брюки. Портной спросил, будет ли на этот раз заказ. Он держал для них в задней комнате четыре тюка этого сукна, а комната ему нужна."
+ },
+ "te_ecw.84.t": {
+  "en": "Twelve Divisions",
+  "ru": "Двенадцать дивизий"
+ },
+ "te_ecw.85.a": {
+  "en": "Agree. Better beside us than across from us.",
+  "ru": "Согласиться. Лучше рядом с нами, чем против нас."
+ },
+ "te_ecw.85.b": {
+  "en": "Agree, if the British stay on the Rhine.",
+  "ru": "Согласиться, если британцы останутся на Рейне."
+ },
+ "te_ecw.85.c": {
+  "en": "Never. Let the assembly throw this one out as well.",
+  "ru": "Никогда. Пусть Собрание отвергнет и этот."
+ },
+ "te_ecw.85.d": {
+  "en": "The Americans want West Germany to have an army and a place in NATO. Three times in seventy years a German army has come over our border, the last time in 1940. The assembly has already sung the Marseillaise over the grave of one plan for German soldiers. This one has limits written into it, with inspectors, and lists what the Germans may not build. The British say that they would keep four divisions on the Rhine if that would help us sleep.",
+  "ru": "Американцы хотят, чтобы у Западной Германии были армия и место в НАТО. Трижды за семьдесят лет немецкая армия переходила нашу границу, в последний раз в 1940 году. Собрание уже пело «Марсельезу» над могилой одного плана с немецкими солдатами. В этом прописаны ограничения, предусмотрены инспекторы и перечислено, что немцам производить нельзя. Британцы говорят, что держали бы на Рейне четыре дивизии, если это поможет нам спокойно спать."
+ },
+ "te_ecw.85.f": {
+  "en": "\\\"I was asked to vote for it by a very intelligent young man from the ministry. He had a diagram. I told him that I was at Verdun with my brother and at Buchenwald without him, and that I would look at the diagram. It was a good one. There were arrows. I asked him which of the arrows was the Germans and he showed me, and it went from left to right, away from us. So I said, well, that's something. I voted against it all the same. My wife says that I should have abstained.\\\"",
+  "ru": "«Проголосовать за это меня просил очень умный молодой человек из министерства. У него была схема. Я сказал, что был под Верденом с братом и в Бухенвальде без него и что на схему я посмотрю. Схема была хорошая. Со стрелками. Я спросил, которая из стрелок — немцы, он показал, и она шла слева направо, от нас. Ну, говорю, это уже кое-что. Всё равно проголосовал против. Жена говорит, что надо было воздержаться»."
+ },
+ "te_ecw.85.t": {
+  "en": "Germans in Uniform",
+  "ru": "Немцы в мундирах"
+ },
+ "te_ecw.86.a": {
+  "en": "One treaty, one command, one marshal.",
+  "ru": "Один договор, одно командование, один маршал."
+ },
+ "te_ecw.86.b": {
+  "en": "Offer them a neutral Germany, one last time.",
+  "ru": "Предложить им нейтральную Германию в последний раз."
+ },
+ "te_ecw.86.c": {
+  "en": "Send an ambassador to Bonn, and see what they want.",
+  "ru": "Отправить посла в Бонн и узнать, чего они хотят."
+ },
+ "te_ecw.86.d": {
+  "en": "West Germany is a sovereign state. In the west they are talking about its new divisions and who will command them. Our own allies are tied to us by twenty separate treaties. The general staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that there is still a way to buy a neutral Germany, if there is anyone left to buy it from.",
+  "ru": "Западная Германия — суверенное государство. На Западе обсуждают её новые дивизии и кто будет ими командовать. Наши собственные союзники связаны с нами двадцатью отдельными договорами. Генеральный штаб хотел бы иметь один договор на всех, с одним командующим, который был бы нашим. Дипломаты считают, что нейтральную Германию ещё можно купить, если осталось у кого."
+ },
+ "te_ecw.86.d_unarmed": {
+  "en": "West Germany is a sovereign state. It has no army and has joined no alliance, and our general staff doesn't expect that to last. Our own allies are tied to us by twenty separate treaties. The staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that an unarmed Germany in the west might still be joined to the one in the east, if we made the offer.",
+  "ru": "Западная Германия — суверенное государство. У неё нет армии, и она не вступила ни в один союз, но наш Генеральный штаб не ждёт, что так будет долго. Наши собственные союзники связаны с нами двадцатью отдельными договорами. Штаб хотел бы иметь один договор на всех, с одним командующим, который был бы нашим. Дипломаты считают, что безоружную Германию на западе ещё можно соединить с восточной, если мы это предложим."
+ },
+ "te_ecw.86.f": {
+  "en": "It was signed in the palace on the Krakowskie Przedmieście, in the room where the Poles hold their dances. Everyone had a flag and a small bottle of water. The text had come from Moscow in good time, and the Albanians had suggested a comma. The interpreter from Budapest had to translate the word for 'voluntary' four times in one paragraph, and said that by the fourth it had begun to sound like the name of a village. After lunch they were shown the reconstruction of the old town. It was coming along very well.",
+  "ru": "Его подписали во дворце на Краковском предместье, в зале, где поляки устраивают танцы. Всем достались флажок и бутылочка воды. Текст заблаговременно прибыл из Москвы, а албанцы предложили запятую. Переводчику из Будапешта пришлось четыре раза в одном абзаце переводить слово «добровольный», и он сказал, что на четвёртый раз оно стало звучать как название деревни. После обеда им показали восстановление Старого города. Дело шло очень хорошо."
+ },
+ "te_ecw.86.t": {
+  "en": "The Treaty in Warsaw",
+  "ru": "Договор в Варшаве"
+ },
+ "te_ecw.87.a": {
+  "en": "Leave, and let them be another Switzerland.",
+  "ru": "Уйти, и пусть будут второй Швейцарией."
+ },
+ "te_ecw.87.b": {
+  "en": "Leave, once they have paid for the oilfields.",
+  "ru": "Уйти, когда они заплатят за нефтепромыслы."
+ },
+ "te_ecw.87.c": {
+  "en": "We don't leave places. Tell them so nicely.",
+  "ru": "Мы ниоткуда не уходим. Сказать им это вежливо."
+ },
+ "te_ecw.87.d": {
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "ru": "Наши войска стоят в восточной Австрии с 1945 года, рядом с американцами, британцами и французами в остальной части страны. У неё есть своё избранное правительство, которое хотело бы, чтобы все мы разъехались по домам. Мы качаем там нефть и управляем заводами. Австрийцы говорят, что, если мы уйдём, они останутся нейтральными, как швейцарцы. Тогда между западными армиями в Германии и в Италии окажутся две нейтральные страны. Мы ещё ниоткуда не уходили."
+ },
+ "te_ecw.87.d_again": {
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
+  "ru": "Австрийцы снова здесь. Два года назад мы сказали им, что наши войска останутся на востоке их страны. Их предложение не изменилось: если все четыре армии уйдут домой, Австрия останется нейтральной, как Швейцария. Министерство иностранных дел считает, что две нейтральные страны между западными армиями в Германии и в Италии стоят больше, чем гарнизон. Генеральный штаб хотел бы сохранить свою дорогу на Вену. Канцлер говорит, что третьего визита не будет."
+ },
+ "te_ecw.87.f": {
+  "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
+  "ru": "Австрийский канцлер привёз гитару. То есть привёз его министр иностранных дел, или кто-то ему одолжил. После ужина канцлер спел песню о вине, которое останется, когда нас уже не будет, её перевели, и маршалам понравилось. Статс-секретарь по иностранным делам не пил, сидел рядом с послом и складывал бочки. Товаров на сто пятьдесят миллионов долларов, десять миллионов тонн нефти. В половине второго он тихо сказал, что цифры сходятся. Никто не услышал: пели второй куплет."
+ },
+ "te_ecw.87.f_again": {
+  "en": "They were given the same rooms as the last time, and the foreign minister found the collar stud he had lost then, in a saucer on the washstand. The woman who kept the floor had saved it for him. She asked if they had brought the guitar. They had not. The chancellor was sitting on the bed with the draft on his knees, and he read her the paragraph about the troops, slowly, in his bad Russian. She listened with the towels over her arm. She said that her son was with them, in Baden, in the stores, and that he never wrote.",
+  "ru": "Им отвели те же комнаты, что и в прошлый раз, и министр иностранных дел нашёл на умывальнике в блюдце запонку от воротничка, потерянную тогда. Женщина, убиравшая этаж, сберегла её для него. Она спросила, привезли ли они гитару. Не привезли. Канцлер сидел на кровати с проектом на коленях и читал ей абзац о войсках, медленно, на своём плохом русском. Она слушала с полотенцами через руку. Сказала, что сын у неё там, в Бадене, на складе, и что он никогда не пишет."
+ },
+ "te_ecw.87.t": {
+  "en": "A Chancellor in Moscow",
+  "ru": "Канцлер в Москве"
+ },
+ "te_ecw.88.a": {
+  "en": "Neutral for ever, and glad of it.",
+  "ru": "Нейтральны навсегда и рады этому."
+ },
+ "te_ecw.88.b": {
+  "en": "Thank them all, and apply to join NATO.",
+  "ru": "Поблагодарить всех и подать заявку в НАТО."
+ },
+ "te_ecw.88.c": {
+  "en": "Thank them all, and promise nothing.",
+  "ru": "Поблагодарить всех и ничего не обещать."
+ },
+ "te_ecw.88.d": {
+  "en": "The four foreign ministers have signed the treaty at the Belvedere, and the crowd in the gardens wouldn't go home until they had waved from the balcony together. The last foreign soldiers will be gone within months. In Moscow we said that we would be neutral, and it is for our parliament to make that a law. It has to do it freely, after the troops have left, so nobody could stop us from choosing something else.",
+  "ru": "Четыре министра иностранных дел подписали договор в Бельведере, и толпа в садах не расходилась, пока они все вместе не помахали с балкона. Последние иностранные солдаты уйдут через несколько месяцев. В Москве мы сказали, что будем нейтральными, и сделать это законом должен наш парламент. Он должен сделать это свободно, после ухода войск, так что никто не мог бы помешать нам выбрать другое."
+ },
+ "te_ecw.88.f": {
+  "en": "\\\"He held it up, the treaty, open, with all the seals hanging off it, and we couldn't hear a word because they had forgotten to turn on the loudspeaker. It didn't matter. My father was standing on a flower bed. He never walked on a flower bed in his life. Then they all came out and there was the Russian one with his hat, waving it, and somebody behind me said, look at him, he's gladder to go than we are. We walked home along the Rennweg. There was a jeep with four of them in it, and they looked as if they'd like to be told something.\\\"",
+  "ru": "«Он поднял его, договор, раскрытый, со всеми свисающими печатями, а мы не слышали ни слова, потому что громкоговоритель забыли включить. Это было неважно. Отец стоял на клумбе. Он в жизни не ходил по клумбам. Потом все они вышли, и русский был там со шляпой, махал ею, и кто-то за мной сказал: гляди-ка, он рад уехать больше, чем мы. Домой шли по Реннвегу. Там стоял джип, в нём четверо, и вид у них был такой, будто им хочется, чтобы им хоть что-нибудь сказали»."
+ },
+ "te_ecw.88.t": {
+  "en": "Austria Is Free",
+  "ru": "Австрия свободна"
+ },
+ "te_ecw.91.a": {
+  "en": "Promise it. They stay for as long as they are wanted.",
+  "ru": "Пообещать. Они останутся, пока в них нуждаются."
+ },
+ "te_ecw.91.b": {
+  "en": "They stay, and Bonn pays for them.",
+  "ru": "Они останутся, а Бонн за них платит."
+ },
+ "te_ecw.91.c": {
+  "en": "We won't tie the army down. Tell Paris no.",
+  "ru": "Мы не станем связывать армию. Сказать Парижу «нет»."
+ },
+ "te_ecw.91.d": {
+  "en": "The French will let West Germany into NATO if we promise to keep four divisions and an air force on the Rhine for as long as our allies want them there. If we refuse, they will vote the plan down. No British government has ever bound itself to keep an army on the continent in peacetime. The Treasury says that the divisions cost us marks, which we have to buy. The chiefs of staff would have kept them there in any case.",
+  "ru": "Французы пустят Западную Германию в НАТО, если мы пообещаем держать на Рейне четыре дивизии и воздушную армию столько, сколько этого будут желать наши союзники. Если мы откажемся, они провалят план при голосовании. Ни одно британское правительство ещё не связывало себя обязательством держать армию на континенте в мирное время. Казначейство говорит, что дивизии стоят нам марок, которые приходится покупать. Начальники штабов всё равно оставили бы их там."
+ },
+ "te_ecw.91.f": {
+  "en": "\\\"It's a nice flat, I'll say that. There's a boiler in the cellar, and a man who sees to it. But we were told eighteen months, and I left my mother's dresser with my sister, and now Ron comes in and says that it's for as long as we're wanted. I said, wanted by who? He said the French. I said, well, nobody asked me. The girl downstairs is teaching me to do the thing with the potatoes. Our Susan says ja to the milkman. I suppose I had better write about the dresser.\\\"",
+  "ru": "«Квартирка славная, ничего не скажу. В подвале котёл, и есть человек, который за ним смотрит. Но нам говорили про полтора года, и я оставила мамин комод у сестры, а теперь Рон приходит и говорит, что это на столько, сколько мы тут будем нужны. Я говорю: кому нужны? Он говорит: французам. Я говорю: а меня никто не спросил. Девушка снизу учит меня этой штуке с картошкой. Наша Сьюзен говорит молочнику „я“. Пожалуй, напишу-ка я насчёт комода»."
+ },
+ "te_ecw.91.t": {
+  "en": "Four Divisions on the Rhine",
+  "ru": "Четыре дивизии на Рейне"
+ },
+ "te_ecw_abadan_lost": {
+  "en": "The Refinery Lost",
+  "ru": "Потерянный завод"
+ },
+ "te_ecw_abadan_lost_desc": {
+  "en": "The largest refinery in the world stands idle, and it used to be ours.",
+  "ru": "Крупнейший в мире нефтеперерабатывающий завод стоит, а когда-то он был нашим."
+ },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "ru": "Амнистия"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "ru": "Миллион заключённых возвращается домой, а начальник полиции произносит речи о законности."
+ },
+ "te_ecw_associate": {
+  "en": "An Observer in Luxembourg",
+  "ru": "Наблюдатель в Люксембурге"
+ },
+ "te_ecw_associate_desc": {
+  "en": "Our mission sits in on the coal and steel talks and signs nothing.",
+  "ru": "Наша миссия присутствует на переговорах об угле и стали и ничего не подписывает."
+ },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "ru": "Австрия свободна"
+ },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "ru": "Последний иностранный солдат ушёл, и мы поклялись сохранять нейтралитет."
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "ru": "Никаких обещаний"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "ru": "Иностранные солдаты ушли, а мы не сказали, что будем делать дальше."
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "ru": "Нефть из Цистерсдорфа"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "ru": "Австрия платит за свой договор сырой нефтью."
+ },
+ "te_ecw_bomb_paraded": {
+  "en": "A Bomb Announced",
+  "ru": "Бомба объявлена"
+ },
+ "te_ecw_bomb_paraded_desc": {
+  "en": "The whole world knows that we have the bomb.",
+  "ru": "Весь мир знает, что у нас есть бомба."
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "ru": "Шанс на мир"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "ru": "Президент потребовал от страны Советский Союз дел."
+ },
+ "te_ecw_coal_and_steel": {
+  "en": "Coal and Steel Pool",
+  "ru": "Объединение угля и стали"
+ },
+ "te_ecw_coal_and_steel_desc": {
+  "en": "Coal and steel cross the borders of the member countries without duties or quotas.",
+  "ru": "Уголь и сталь пересекают границы стран-участниц без пошлин и квот."
+ },
+ "te_ecw_coal_and_vetoes": {
+  "en": "Coal and Steel by Agreement",
+  "ru": "Уголь и сталь по согласию"
+ },
+ "te_ecw_coal_and_vetoes_desc": {
+  "en": "The member countries share coal and steel, and each may block what it doesn't like.",
+  "ru": "Страны-участницы делят уголь и сталь, и каждая может заблокировать то, что ей не по нраву."
+ },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "ru": "Коллективное руководство"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "ru": "Власть, что была у одного человека, делят несколько и следят друг за другом."
+ },
+ "te_ecw_concession_stands": {
+  "en": "The Concession Stands",
+  "ru": "Концессия сохранена"
+ },
+ "te_ecw_concession_stands_desc": {
+  "en": "A foreign company keeps the oil on the terms of 1933.",
+  "ru": "Иностранная компания владеет нефтью на условиях 1933 года."
+ },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "ru": "Консорциум"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "ru": "Британские, американские, голландские и французские компании качают нашу нефть и платят нам половину."
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "ru": "Доля в иранской нефти"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "ru": "Наши компании участвуют в консорциуме в Абадане."
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "ru": "Экономика без нефти"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "ru": "Правительство сводит концы с концами за счёт облигаций, ковров и сухофруктов."
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "ru": "Первая молния"
+ },
+ "te_ecw_first_lightning_desc": {
+  "en": "Our bomb works, and few of our own people know it yet.",
+  "ru": "Наша бомба работает, и даже из своих об этом мало кто знает."
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "ru": "Особые полномочия"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "ru": "Парламент позволил премьер-министру править декретами."
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "ru": "Армия на Рейне"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "ru": "Наши дивизии остаются в Германии, пока они там нужны."
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "ru": "Половина прибыли"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "ru": "Компания поддерживает работу скважин и отдаёт нам половину заработанного."
+ },
+ "te_ecw_inspectors": {
+  "en": "Inspectors",
+  "ru": "Инспекторы"
+ },
+ "te_ecw_inspectors_desc": {
+  "en": "Foreign inspectors count our bombs, and ours count theirs.",
+  "ru": "Иностранные инспекторы считают наши бомбы, а наши — их."
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "ru": "Иранская республика"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "ru": "Шах уехал, и страна не стала его ждать."
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "ru": "Уход из Австрии"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "ru": "Наши войска ушли из Австрии, чего никто не ожидал."
+ },
+ "te_ecw_let_abadan_go": {
+  "en": "Abadan Let Go",
+  "ru": "Абадан отпущен"
+ },
+ "te_ecw_let_abadan_go_desc": {
+  "en": "We were paid for the refinery, and gave it up without a quarrel.",
+  "ru": "Нам заплатили за завод, и мы отдали его без ссоры."
+ },
+ "te_ecw_name_beria": {
+  "en": "Beria",
+  "ru": "Берия"
+ },
+ "te_ecw_name_khrushchev": {
+  "en": "Khrushchev",
+  "ru": "Хрущёв"
+ },
+ "te_ecw_name_lavrentiy": {
+  "en": "Lavrentiy",
+  "ru": "Лаврентий"
+ },
+ "te_ecw_name_malenkov": {
+  "en": "Malenkov",
+  "ru": "Маленков"
+ },
+ "te_ecw_name_nikita": {
+  "en": "Nikita",
+  "ru": "Никита"
+ },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "ru": "Армия в новой форме"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "ru": "Немецкую армию создают из ничего — с американскими танками и спорами о касках."
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "ru": "Новый курс"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "ru": "Нормы выработки вернулись на прежний уровень, а в магазинах есть масло."
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "ru": "Целина и кукуруза"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "ru": "Новый первый секретарь хочет распахать степь и сам едет на неё посмотреть."
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "ru": "Никаких немецких солдат"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "ru": "Мы проголосовали против немецкой армии."
+ },
+ "te_ecw_no_takers": {
+  "en": "No Takers",
+  "ru": "Желающих нет"
+ },
+ "te_ecw_no_takers_desc": {
+  "en": "We offered our old enemy a partnership and were turned down.",
+  "ru": "Мы предложили старому врагу партнёрство и получили отказ."
+ },
+ "te_ecw_oil_boycott": {
+  "en": "No Tankers at Abadan",
+  "ru": "В Абадане нет танкеров"
+ },
+ "te_ecw_oil_boycott_desc": {
+  "en": "The British keep tankers and engineers away from our oil.",
+  "ru": "Британцы не подпускают к нашей нефти танкеры и инженеров."
+ },
+ "te_ecw_oil_coup_header": {
+  "en": "Coup in Tehran",
+  "ru": "Переворот в Тегеране"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "ru": "Национальная нефть"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "ru": "Иранская нефтяная компания продаёт всякому, кто пришлёт танкер."
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "ru": "Нефть для Москвы"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "ru": "Мы должны стране Советский Союз десять лет поставок нефти и товаров."
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "ru": "Абадан уступлен"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "ru": "Мы перестали делать вид, что нефтеперегонный завод наш."
+ },
+ "te_ecw_oil_half_button": {
+  "en": "Settle for Half",
+  "ru": "Согласиться на половину"
+ },
+ "te_ecw_oil_half_button_desc": {
+  "en": "Take half of the profits, and let the British company run the wells.",
+  "ru": "Взять половину прибыли и оставить управление скважинами британской компании."
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "ru": "Нефть наша"
+ },
+ "te_ecw_oil_is_ours_desc": {
+  "en": "The flag of Iran flies over the refinery at Abadan.",
+  "ru": "Над нефтеперерабатывающим заводом в Абадане развевается флаг Ирана."
+ },
+ "te_ecw_oil_kept_header": {
+  "en": "Iran's Oil",
+  "ru": "Нефть Ирана"
+ },
+ "te_ecw_oil_pay_button": {
+  "en": "Let Abadan Go",
+  "ru": "Отпустить Абадан"
+ },
+ "te_ecw_oil_pay_button_desc": {
+  "en": "Accept that the refinery is Iran's, and take money for it.",
+  "ru": "Признать, что завод принадлежит Ирану, и взять за него деньги."
+ },
+ "te_ecw_oil_settled_header": {
+  "en": "Half Each",
+  "ru": "Пополам"
+ },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "ru": "Абадан за нами"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "ru": "Мы пережили бойкот и сохранили свою нефть."
+ },
+ "te_ecw_own_steel": {
+  "en": "Our Own Steel",
+  "ru": "Своя сталь"
+ },
+ "te_ecw_own_steel_desc": {
+  "en": "We buy and sell coal and steel as we see fit.",
+  "ru": "Мы покупаем и продаём уголь и сталь, как считаем нужным."
+ },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "ru": "Продуктовые посылки"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "ru": "Восточные немцы приходят к нам за нашим салом и сухим молоком."
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "ru": "Парижские соглашения"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "ru": "Западная Германия письменно пообещала, чего она не будет производить."
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "ru": "Национальная народная армия"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "ru": "Казарменной полиции выдали серо-зелёную форму и новое название."
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "ru": "Провалившийся заговор"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "ru": "Заговорщики в тюрьме, и все знают, кто им платил."
+ },
+ "te_ecw_political_community": {
+  "en": "Talk of a United Europe",
+  "ru": "Разговоры о единой Европе"
+ },
+ "te_ecw_political_community_desc": {
+  "en": "We are drafting a constitution for the countries of the coal and steel pool.",
+  "ru": "Мы составляем конституцию для стран объединения угля и стали."
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "ru": "Радио на Восток"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "ru": "Наши станции рассказывают Восточной Европе то, о чём молчат её газеты."
+ },
+ "te_ecw_rearmament": {
+  "en": "Rearmament",
+  "ru": "Перевооружение"
+ },
+ "te_ecw_rearmament_desc": {
+  "en": "The defense budget has grown several times over.",
+  "ru": "Оборонный бюджет вырос в несколько раз."
+ },
+ "te_ecw_ruhr_held": {
+  "en": "The Ruhr Under Control",
+  "ru": "Рур под контролем"
+ },
+ "te_ecw_ruhr_held_desc": {
+  "en": "Foreign officials decide how much steel the Ruhr may make and where its coal goes.",
+  "ru": "Иностранные чиновники решают, сколько стали может выплавлять Рур и куда идёт его уголь."
+ },
+ "te_ecw_ruhr_unbound": {
+  "en": "The Ruhr Unbound",
+  "ru": "Рур без оков"
+ },
+ "te_ecw_ruhr_unbound_desc": {
+  "en": "We asked for an end to the controls on the Ruhr, and got a date.",
+  "ru": "Мы потребовали снять контроль над Руром и получили срок."
+ },
+ "te_ecw_ruhr_watched": {
+  "en": "The Ruhr Watched",
+  "ru": "Рур под надзором"
+ },
+ "te_ecw_ruhr_watched_desc": {
+  "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
+  "ru": "Наши чиновники заседают в органе, распределяющем уголь Рура."
+ },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "ru": "Правит шах"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "ru": "Шах правит, опираясь на армию и полицию, а парламент делает, что велено."
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "ru": "Шах и парламент"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "ru": "Старый премьер-министр под домашним арестом, а парламент по-прежнему заседает."
+ },
+ "te_ecw_sovereign_steel": {
+  "en": "A Veto on Steel",
+  "ru": "Вето на сталь"
+ },
+ "te_ecw_sovereign_steel_desc": {
+  "en": "The new council can do nothing to our mills without us.",
+  "ru": "Новый совет ничего не может сделать с нашими заводами без нас."
+ },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "ru": "Вождь болен"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "ru": "Вождя уже несколько месяцев никто не видел на людях, и никто не спрашивает."
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "ru": "Четверо в джипе"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "ru": "Солдаты четырёх держав всё ещё вместе патрулируют Вену."
+ },
+ "te_ecw_super": {
+  "en": "The Super",
+  "ru": "Супербомба"
+ },
+ "te_ecw_super_desc": {
+  "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
+  "ru": "Лаборатории в Нью-Мексико и Калифорнии работают над водородной бомбой."
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "ru": "Танкеры возвращаются"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "ru": "В Абадане снова грузят суда."
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "ru": "Танки на Потсдамской площади"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "ru": "Восстание рабочих подавили советские танки."
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "ru": "Танки против рабочих"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "ru": "Наши танки стреляли по забастовке."
+ },
+ "te_ecw_tt_austria_neutral": {
+  "en": "We stay out of every bloc of the great powers.",
+  "ru": "Мы не входим ни в один блок великих держав."
+ },
+ "te_ecw_tt_austria_no_word": {
+  "en": "We may join NATO or stay out of it.",
+  "ru": "Мы можем вступить в НАТО или остаться вне его."
+ },
+ "te_ecw_tt_austria_occupied": {
+  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
+  "ru": "Пять лет Австрия имеет:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+ },
+ "te_ecw_tt_austria_offer": {
+  "en": "Austria is free to decide where it stands.",
+  "ru": "Австрия вольна решать, на чьей она стороне."
+ },
+ "te_ecw_tt_austria_pays": {
+  "en": "Austria is free to decide where it stands. For ten years it has:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]",
+  "ru": "Австрия вольна решать, на чьей она стороне. Десять лет она имеет:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]"
+ },
+ "te_ecw_tt_austria_west": {
+  "en": "We are asked to join NATO.",
+  "ru": "Нас приглашают в НАТО."
+ },
+ "te_ecw_tt_bomb_offered": {
+  "en": "The Americans get our offer of a common control.",
+  "ru": "Американцы получают наше предложение об общем контроле."
+ },
+ "te_ecw_tt_bomb_quiet": {
+  "en": "The Americans find out for themselves in about a month.",
+  "ru": "Американцы узнают сами примерно через месяц."
+ },
+ "te_ecw_tt_bomb_told": {
+  "en": "The Americans hear of it from us.",
+  "ru": "Американцы узнают об этом от нас."
+ },
+ "te_ecw_tt_bonn_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "ru": "Примерно через полгода действие Оккупационного статута прекращается. Западная Германия создаёт армию и получает приглашение в НАТО, если Франция не возражает."
+ },
+ "te_ecw_tt_bonn_no_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "ru": "Примерно через полгода действие Оккупационного статута прекращается. Западная Германия не создаёт армию и не вступает ни в какие союзы."
+ },
+ "te_ecw_tt_bonn_pact": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "ru": "Примерно через полгода действие Оккупационного статута прекращается. Западная Германия создаёт армию и подписывает с нами оборонительный пакт на десять лет."
+ },
+ "te_ecw_tt_bonn_waits": {
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "ru": "Оккупационный статут остаётся в силе. Народ Западной Германии надеялся на большее."
+ },
+ "te_ecw_tt_control_agreed": {
+  "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
+  "ru": "Десять лет обе стороны имеют:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]"
+ },
+ "te_ecw_tt_control_offered": {
+  "en": "The Soviet Union decides whether to let inspectors in.",
+  "ru": "Советский Союз решает, пускать ли инспекторов."
+ },
+ "te_ecw_tt_control_refused": {
+  "en": "Neither side counts the other's bombs.",
+  "ru": "Ни одна из сторон не считает чужие бомбы."
+ },
+ "te_ecw_tt_germany_neutral": {
+  "en": "West Germany takes in East Germany. The new Germany is independent and belongs to no bloc.",
+  "ru": "Западная Германия принимает в свой состав Восточную Германию. Новая Германия независима и не входит ни в один блок."
+ },
+ "te_ecw_tt_germany_offered": {
+  "en": "The United States is offered one neutral Germany, with East Germany as part of it.",
+  "ru": "Соединённым Штатам предлагают единую нейтральную Германию, в состав которой войдёт Восточная Германия."
+ },
+ "te_ecw_tt_germany_refused": {
+  "en": "Germany stays in two halves.",
+  "ru": "Германия остаётся разделённой на две части."
+ },
+ "te_ecw_tt_heir_beria": {
+  "en": "Lavrentiy Beria becomes our leader.",
+  "ru": "Лаврентий Берия становится нашим руководителем."
+ },
+ "te_ecw_tt_heir_khrushchev": {
+  "en": "Nikita Khrushchev becomes our leader.",
+  "ru": "Никита Хрущёв становится нашим руководителем."
+ },
+ "te_ecw_tt_heir_malenkov": {
+  "en": "Georgy Malenkov becomes our leader.",
+  "ru": "Георгий Маленков становится нашим руководителем."
+ },
+ "te_ecw_tt_oil_boycott": {
+  "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
+  "ru": "Пока спор не урегулирован, Иран имеет:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nа мы имеем:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]"
+ },
+ "te_ecw_tt_oil_british_half": {
+  "en": "Iran decides whether half of the profits is enough.",
+  "ru": "Иран решает, достаточно ли половины прибыли."
+ },
+ "te_ecw_tt_oil_broker": {
+  "en": "Iran is asked again whether to settle for half of the profits.",
+  "ru": "Ирану снова предлагают согласиться на половину прибыли."
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "ru": "Спор из-за нашей нефти окончен. Десять лет Иран имеет:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
+ },
+ "te_ecw_tt_oil_coup": {
+  "en": "We pay for a coup in Tehran.",
+  "ru": "Мы оплачиваем переворот в Тегеране."
+ },
+ "te_ecw_tt_oil_coup_fails": {
+  "en": "The plot is found out, and Iran learns who paid for it.",
+  "ru": "Заговор раскрыт, и Иран узнаёт, кто за него платил."
+ },
+ "te_ecw_tt_oil_coup_works": {
+  "en": "Iran's prime minister falls.",
+  "ru": "Премьер-министр Ирана пал."
+ },
+ "te_ecw_tt_oil_half": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]",
+  "ru": "Спор из-за нашей нефти окончен. Десять лет Иран имеет:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]"
+ },
+ "te_ecw_tt_oil_holds_out": {
+  "en": "No tanker loads at Abadan until the quarrel is settled.",
+  "ru": "Пока спор не урегулирован, ни один танкер не грузится в Абадане."
+ },
+ "te_ecw_tt_oil_paid": {
+  "en": "Iran keeps the oil and pays 1% of its yearly GDP for it. For ten years Iran has:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]",
+  "ru": "Иран оставляет нефть себе и платит за неё 1% своего годового ВВП. Десять лет Иран имеет:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]"
+ },
+ "te_ecw_tt_oil_powers": {
+  "en": "No tanker loads at Abadan until the quarrel is settled. The prime minister may rule by decree.",
+  "ru": "Пока спор не урегулирован, ни один танкер не грузится в Абадане. Премьер-министр может править указами."
+ },
+ "te_ecw_tt_oil_republic": {
+  "en": "Iran becomes a republic. The boycott goes on.",
+  "ru": "Иран становится республикой. Бойкот продолжается."
+ },
+ "te_ecw_tt_oil_shah_stays": {
+  "en": "The boycott goes on, and so does the government.",
+  "ru": "Бойкот продолжается, правительство остаётся."
+ },
+ "te_ecw_tt_oil_six_months": {
+  "en": "The boycott has lasted for six months",
+  "ru": "Бойкот длится уже шесть месяцев"
+ },
+ "te_ecw_tt_oil_taken": {
+  "en": "The oilfields of Khuzestan belong to our government. Britain decides what to do about it.",
+  "ru": "Нефтяные промыслы Хузестана принадлежат нашему правительству. Великобритания решает, что с этим делать."
+ },
+ "te_ecw_tt_oil_when_coup": {
+  "en": "Iran's government has fallen, and foreign companies run the oilfields",
+  "ru": "Правительство Ирана пало, и промыслами управляют иностранные компании"
+ },
+ "te_ecw_tt_oil_when_half": {
+  "en": "Iran has settled for half of the profits",
+  "ru": "Иран согласился на половину прибыли"
+ },
+ "te_ecw_tt_oil_when_kept": {
+  "en": "Iran keeps its oil",
+  "ru": "Иран сохраняет свою нефть"
+ },
+ "te_ecw_tt_paris_agrees": {
+  "en": "West Germany may join NATO.",
+  "ru": "Западная Германия может вступить в НАТО."
+ },
+ "te_ecw_tt_paris_british": {
+  "en": "Britain is asked to keep its divisions on the Rhine. If it refuses, West Germany is not asked to join NATO.",
+  "ru": "Великобританию просят сохранить дивизии на Рейне. Если она откажется, Западную Германию в НАТО не пригласят."
+ },
+ "te_ecw_tt_paris_vetoes": {
+  "en": "West Germany is not asked to join NATO.",
+  "ru": "Западную Германию в НАТО не приглашают."
+ },
+ "te_ecw_tt_pool_alone": {
+  "en": "There is no coal and steel pool.",
+  "ru": "Объединения угля и стали не будет."
+ },
+ "te_ecw_tt_pool_associate": {
+  "en": "We stay outside the coal and steel pool, and hear what goes on in it.",
+  "ru": "Мы остаёмся вне объединения угля и стали, но узнаём, что в нём происходит."
+ },
+ "te_ecw_tt_pool_joins": {
+  "en": "We join the coal and steel pool when its treaty is signed.",
+  "ru": "Мы вступим в объединение угля и стали, когда будет подписан договор."
+ },
+ "te_ecw_tt_pool_joins_later": {
+  "en": "We join the coal and steel pool when its treaty is signed, and the controls on the Ruhr are to end.",
+  "ru": "Мы вступим в объединение угля и стали, когда будет подписан договор, а контроль над Руром будет снят."
+ },
+ "te_ecw_tt_pool_offered": {
+  "en": "We ask Germany, Italy, the Low Countries and Britain to join. If Germany agrees, the treaty is ready in about a year.",
+  "ru": "Мы предлагаем Германии, Италии, странам Бенилюкса и Великобритании присоединиться. Если Германия согласится, договор будет готов примерно через год."
+ },
+ "te_ecw_tt_pool_opens": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ru": "Пятнадцать лет каждый участник имеет:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ru": "Пятнадцать лет каждый участник имеет:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_refused": {
+  "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
+  "ru": "Объединения угля и стали не будет. Три года Франция имеет:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
+ },
+ "te_ecw_tt_pool_ruhr": {
+  "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
+  "ru": "Объединения угля и стали не будет. Пять лет Германия имеет:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "ru": "Пятнадцать лет каждый участник имеет:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
+ },
+ "te_ecw_tt_rhine_bonn_pays": {
+  "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "ru": "Западная Германия может вступить в НАТО и платит нам 0,5% своего годового ВВП. Четыре года Франция имеет:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_promised": {
+  "en": "West Germany may join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "ru": "Западная Германия может вступить в НАТО. Четыре года Франция имеет:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_refused": {
+  "en": "West Germany is not asked to join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]",
+  "ru": "Западную Германию в НАТО не приглашают. Четыре года Франция имеет:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]"
+ },
+ "te_ecw_tt_rising_parcels": {
+  "en": "We feed anyone from East Germany who comes for a parcel. Its government won't like it.",
+  "ru": "Мы кормим любого жителя Восточной Германии, пришедшего за посылкой. Её правительству это не понравится."
+ },
+ "te_ecw_tt_rising_quotas": {
+  "en": "The strikers go home. For five years East Germany has:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]",
+  "ru": "Забастовщики расходятся по домам. Пять лет Восточная Германия имеет:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]"
+ },
+ "te_ecw_tt_rising_radio": {
+  "en": "There is more unrest in East Germany.",
+  "ru": "В Восточной Германии становится ещё неспокойнее."
+ },
+ "te_ecw_tt_rising_tanks": {
+  "en": "The rising is put down. For five years East Germany has:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]",
+  "ru": "Восстание подавлено. Пять лет Восточная Германия имеет:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]"
+ },
+ "te_ecw_tt_stalin_dies": {
+  "en": "Stalin dies.",
+  "ru": "Сталин умирает."
+ },
+ "te_ecw_tt_stalin_doctors": {
+  "en": "He may yet recover, though the odds are against it. If he does, he goes on ruling, and for two years we have:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]",
+  "ru": "Он ещё может поправиться, хотя шансы против. Если поправится, то продолжит править, а мы два года будем иметь:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]"
+ },
+ "te_ecw_tt_stalin_lives": {
+  "en": "Stalin lives, and rules. He will be a year older next March.",
+  "ru": "Сталин жив и правит. В следующем марте он станет на год старше."
+ },
+ "te_ecw_tt_super": {
+  "en": "Our laboratories start on a hydrogen bomb.",
+  "ru": "Наши лаборатории начинают работу над водородной бомбой."
+ },
+ "te_ecw_tt_warsaw": {
+  "en": "Our bloc gains cohesion now, and for ten years it has:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\nIf East Germany is still under our protection, it has:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]",
+  "ru": "Наш блок сразу становится сплочённее и десять лет имеет:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\nЕсли Восточная Германия всё ещё под нашей защитой, она имеет:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]"
+ },
+ "te_ecw_unity_first": {
+  "en": "Unity First",
+  "ru": "Сначала единство"
+ },
+ "te_ecw_unity_first_desc": {
+  "en": "We sign nothing in the west that might close the door to the east.",
+  "ru": "Мы не подписываем на Западе ничего, что могло бы закрыть дверь на Восток."
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "ru": "Варшавское командование"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "ru": "Армиями всего блока командует советский маршал."
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "ru": "Варшавский договор"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "ru": "Члены блока обещали защищать друг друга под единым командованием."
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "ru": "Несдержанное обещание"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "ru": "Мы сказали Москве, что будем нейтральны, и передумали."
+ }
+}

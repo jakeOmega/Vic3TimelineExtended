@@ -1,0 +1,631 @@
+﻿# The early Cold War (docs/cold_war_method.md). What it keeps:
+#
+# Globals
+#   te_ecw_tension             0 to 100, from February 1946 until the end of 1955. No variable, no rivalry
+#   te_ecw_score               above 0 the western side is ahead, below 0 the Soviet
+#   te_ecw_front               0 to 100, the government's hold on Greece, while its war runs
+#   te_ecw_greek_months        months the war has run
+#   te_ecw_greece_british, _alone    who pays for the army; te_ecw_greece_american counts the months the Americans have
+#   te_ecw_greek_result        1 the government won, 2 it lost, 3 a settlement
+#   te_ecw_plan                1 aid offered to all of Europe, 2 to the west; te_ecw_plan_month counts from then
+#   te_ecw_aid_scale           100, or 50 for half; te_ecw_aid_runs while money flows; te_ecw_aid_spent its sum
+#   te_ecw_moscow_forbids      Moscow's friends may not take part
+#   te_ecw_berlin              0 to 100, West Berlin's stocks, while it is blockaded
+#   te_ecw_lift, _lift_british the American effort, 1 to 4, and whether Britain flies too
+#   te_ecw_harass              Soviet fighters are in the corridors (180 days)
+#   te_ecw_berlin_result       1 the blockade was lifted, 2 the western powers left, 3 anything else ended it
+# Countries
+#   te_ecw_us_line             the United States: 1 firm, 2 friendly, 3 out of Europe
+#   te_ecw_arms_partisans      arms go over the Greek border
+#   te_ecw_joined              takes part in the recovery program; te_ecw_output_at_start, te_ecw_aid_received
+#   te_ecw_soviets_take_part   the Soviet Union takes part itself
+
+# ---- Small helpers ----
+
+# Any scope with modifiers: the engine logs an error for taking away one that isn't there
+te_ecw_drop_modifier = {
+	if = {
+		limit = { has_modifier = $NAME$ }
+		remove_modifier = $NAME$
+	}
+}
+
+# Any scope
+te_ecw_forget = {
+	if = {
+		limit = { has_global_variable = $NAME$ }
+		remove_global_variable = $NAME$
+	}
+}
+
+# ---- Tension ----
+
+# Any scope. BY is 5, 10, 15 or 20: each has a text
+te_ecw_raise_tension = {
+	if = {
+		limit = { has_global_variable = te_ecw_tension }
+		custom_tooltip = {
+			text = te_ecw_tension_up_$BY$
+			change_global_variable = { name = te_ecw_tension add = $BY$ }
+			clamp_global_variable = { name = te_ecw_tension min = 0 max = 100 }
+		}
+	}
+}
+
+te_ecw_lower_tension = {
+	if = {
+		limit = { has_global_variable = te_ecw_tension }
+		custom_tooltip = {
+			text = te_ecw_tension_down_$BY$
+			change_global_variable = { name = te_ecw_tension subtract = $BY$ }
+			clamp_global_variable = { name = te_ecw_tension min = 0 max = 100 }
+		}
+	}
+}
+
+# Any scope. BY is negative when the Soviet side gains
+te_ecw_add_score = {
+	if = {
+		limit = { has_global_variable = te_ecw_score }
+		change_global_variable = { name = te_ecw_score add = $BY$ }
+	}
+}
+
+# Any scope, once
+te_ecw_open_rivalry = {
+	set_global_variable = { name = te_ecw_tension value = 30 }
+	set_global_variable = { name = te_ecw_score value = 0 }
+	c:USA ?= { te_ecw_add_entry = { JE = je_te_ecw_rivalry } }
+	c:RUS ?= { te_ecw_add_entry = { JE = je_te_ecw_rivalry } }
+}
+
+# Country scope. None of these entries has activation triggers, so there is no inactive copy to refuse the new one
+te_ecw_add_entry = {
+	if = {
+		limit = { NOT = { has_journal_entry = $JE$ } }
+		add_journal_entry = { type = $JE$ }
+	}
+}
+
+# Any scope, each month: a point toward where the state of the world would have it, the bars, and an end after ten years
+te_ecw_tension_month = {
+	if = {
+		limit = {
+			has_global_variable = te_ecw_tension
+			OR = {
+				NOT = { exists = c:USA }
+				NOT = { exists = c:RUS }
+				game_date >= 1956.2.1
+			}
+		}
+		te_ecw_forget = { NAME = te_ecw_tension }
+	}
+	else_if = {
+		limit = { has_global_variable = te_ecw_tension }
+		c:USA = { set_global_variable = { name = te_ecw_target value = te_ecw_tension_target } }
+		if = {
+			limit = { global_var:te_ecw_tension < global_var:te_ecw_target }
+			change_global_variable = { name = te_ecw_tension add = 1 }
+		}
+		else_if = {
+			limit = { global_var:te_ecw_tension > global_var:te_ecw_target }
+			change_global_variable = { name = te_ecw_tension subtract = 1 }
+		}
+		# A year below 11 is a settlement, and the rivalry ends on it
+		if = {
+			limit = { global_var:te_ecw_tension <= 10 }
+			if = {
+				limit = { NOT = { has_global_variable = te_ecw_calm_months } }
+				set_global_variable = { name = te_ecw_calm_months value = 0 }
+			}
+			change_global_variable = { name = te_ecw_calm_months add = 1 }
+		}
+		else_if = {
+			limit = { has_global_variable = te_ecw_calm_months }
+			te_ecw_forget = { NAME = te_ecw_calm_months }
+		}
+		c:USA = { te_ecw_show_bar = { JE = je_te_ecw_rivalry BAR = te_ecw_tension_bar VALUE = te_ecw_tension } }
+		c:RUS = { te_ecw_show_bar = { JE = je_te_ecw_rivalry BAR = te_ecw_tension_bar VALUE = te_ecw_tension } }
+	}
+}
+
+# Country scope: an entry's bar takes the global variable it stands for
+te_ecw_show_bar = {
+	if = {
+		limit = { has_journal_entry = $JE$ }
+		je:$JE$ ?= { set_bar_progress = { name = $BAR$ value = global_var:$VALUE$ } }
+	}
+}
+
+# ---- The war in Greece ----
+
+# Scope: Greece. FRONT is where the government's hold starts
+te_ecw_begin_greek_war = {
+	set_global_variable = { name = te_ecw_front value = $FRONT$ }
+	set_global_variable = { name = te_ecw_greek_months value = 0 }
+	te_ecw_add_entry = { JE = je_te_ecw_greek_war }
+}
+
+# Any scope. The result ends Greece's entry, so it is set before the news goes out. 0 leaves none
+te_ecw_stop_greek_war = {
+	te_ecw_forget = { NAME = te_ecw_front }
+	te_ecw_forget = { NAME = te_ecw_greek_months }
+	te_ecw_forget = { NAME = te_ecw_greece_british }
+	te_ecw_forget = { NAME = te_ecw_greece_alone }
+	te_ecw_forget = { NAME = te_ecw_greece_american }
+	c:YUG ?= { te_ecw_stop_arming = yes }
+	c:ALB ?= { te_ecw_stop_arming = yes }
+	c:BUL ?= { te_ecw_stop_arming = yes }
+	c:GRE ?= { te_ecw_drop_modifier = { NAME = te_ecw_offensive } }
+}
+
+te_ecw_stop_arming = {
+	if = {
+		limit = { has_variable = te_ecw_arms_partisans }
+		remove_variable = te_ecw_arms_partisans
+		te_ecw_drop_modifier = { NAME = te_ecw_arms_over_the_border }
+	}
+}
+
+te_ecw_stop_if_outside = {
+	if = {
+		limit = { te_ecw_in_moscows_camp = no }
+		te_ecw_stop_arming = yes
+	}
+}
+
+# Any scope: the governments that had a hand in it hear how it ended
+te_ecw_greek_news = {
+	c:USA ?= { trigger_event = { id = te_ecw.11 days = 5 popup = yes } }
+	c:GBR ?= { trigger_event = { id = te_ecw.11 days = 5 popup = yes } }
+	c:RUS ?= { trigger_event = { id = te_ecw.11 days = 5 popup = yes } }
+	c:YUG ?= { trigger_event = { id = te_ecw.11 days = 5 popup = yes } }
+}
+
+# Scope: Greece. A government of both sides
+te_ecw_settle_greece = {
+	custom_tooltip = {
+		text = te_ecw_tt_greece_settles
+		te_ecw_stop_greek_war = yes
+		set_global_variable = { name = te_ecw_greek_result value = 3 }
+		te_ecw_greek_news = yes
+	}
+	ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+	add_modifier = { name = te_ecw_greek_coalition months = 60 }
+}
+
+# Scope: Greece. The laws the other people's democracies of 1946 start with (data/law_profiles.csv)
+te_ecw_greece_turns_communist = {
+	te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+	te_enact_law_checked = { LAW = law_type:law_secret_police AS = te_enact_law_2 }
+	ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+	hidden_effect = {
+		te_ecw_stop_greek_war = yes
+		# It wants no protection from London or Washington
+		c:GRE ?= {
+			if = {
+				limit = { te_late_start_guarantees = { BY = GBR FOR = GRE } }
+				te_late_start_end_guarantee = { BY = GBR FOR = GRE }
+			}
+			if = {
+				limit = { te_late_start_guarantees = { BY = USA FOR = GRE } }
+				te_late_start_end_guarantee = { BY = USA FOR = GRE }
+			}
+		}
+		set_global_variable = { name = te_ecw_greek_result value = 2 }
+		te_ecw_add_score = { BY = -10 }
+		te_ecw_greek_news = yes
+	}
+}
+
+# Any scope, each month
+te_ecw_greek_month = {
+	if = {
+		limit = {
+			te_ecw_greek_war_runs = yes
+			te_ecw_greece_stands = no
+		}
+		te_ecw_stop_greek_war = yes
+	}
+	else_if = {
+		limit = { te_ecw_greek_war_runs = yes }
+		change_global_variable = { name = te_ecw_greek_months add = 1 }
+		# A neighbor that has left Moscow's camp closes its border, as Yugoslavia did in July 1949
+		c:YUG ?= { te_ecw_stop_if_outside = yes }
+		c:ALB ?= { te_ecw_stop_if_outside = yes }
+		c:BUL ?= { te_ecw_stop_if_outside = yes }
+		change_global_variable = { name = te_ecw_front add = te_ecw_front_change }
+		clamp_global_variable = { name = te_ecw_front min = 0 max = 100 }
+		# A sponsor at war with Greece, or gone, pays nothing more
+		if = {
+			limit = {
+				has_global_variable = te_ecw_greece_british
+				NOT = { c:GBR ?= { NOT = { has_war_with = c:GRE } } }
+			}
+			te_ecw_forget = { NAME = te_ecw_greece_british }
+		}
+		if = {
+			limit = {
+				has_global_variable = te_ecw_greece_american
+				NOT = { c:USA ?= { NOT = { has_war_with = c:GRE } } }
+			}
+			te_ecw_forget = { NAME = te_ecw_greece_american }
+		}
+		if = {
+			limit = { has_global_variable = te_ecw_greece_british }
+			c:GRE = { add_treasury = te_ecw_army_payment }
+			c:GBR = {
+				add_treasury = {
+					value = c:GRE.te_ecw_army_payment
+					multiply = -1
+				}
+			}
+		}
+		if = {
+			limit = { has_global_variable = te_ecw_greece_american }
+			change_global_variable = { name = te_ecw_greece_american add = 1 }
+			c:GRE = { add_treasury = te_ecw_army_payment }
+			c:USA = {
+				add_treasury = {
+					value = c:GRE.te_ecw_army_payment
+					multiply = -1
+				}
+			}
+		}
+		c:GRE = {
+			te_ecw_show_bar = { JE = je_te_ecw_greek_war BAR = te_ecw_front_bar VALUE = te_ecw_front }
+			debug_log = "TE_LATE_START Greek war, hold [GetGlobalVariable('te_ecw_front').GetValue|1] after [GetGlobalVariable('te_ecw_greek_months').GetValue|0] months"
+			if = {
+				limit = { global_var:te_ecw_front >= 100 }
+				te_ecw_stop_greek_war = yes
+				set_global_variable = { name = te_ecw_greek_result value = 1 }
+				te_ecw_add_score = { BY = 10 }
+				trigger_event = { id = te_ecw.9 popup = yes }
+				te_ecw_greek_news = yes
+			}
+			else_if = {
+				limit = {
+					global_var:te_ecw_front <= 0
+					NOT = { has_variable = te_ecw_athens_falls }
+				}
+				# Its options decide what follows
+				set_variable = { name = te_ecw_athens_falls days = 60 }
+				trigger_event = { id = te_ecw.10 popup = yes }
+			}
+		}
+	}
+}
+
+# ---- American aid ----
+
+# Country scope
+te_ecw_join_program = {
+	set_variable = te_ecw_joined
+	set_variable = { name = te_ecw_aid_received value = 0 }
+	# Washington knew what it was paying (te_ecw_turned_red)
+	if = {
+		limit = { te_ecw_is_communist = yes }
+		set_variable = te_ecw_joined_red
+	}
+	if = {
+		limit = { has_global_variable = te_ecw_aid_runs }
+		te_ecw_start_aid = yes
+	}
+}
+
+# Country scope: the first money
+te_ecw_start_aid = {
+	set_variable = { name = te_ecw_output_at_start value = te_ecw_output }
+	if = {
+		limit = { NOT = { te_ecw_is_western_zone = yes } }
+		trigger_event = { id = te_ecw.16 popup = yes }
+	}
+	# The generals in the German zones buy coal and mend rolling mills
+	else = {
+		add_modifier = { name = te_ecw_aid_to_industry months = 45 }
+		te_ecw_add_entry = { JE = je_te_ecw_recovery }
+	}
+}
+
+# Country scope
+te_ecw_leave_program = {
+	remove_variable = te_ecw_joined
+	te_ecw_drop_modifier = { NAME = te_ecw_aid_to_industry }
+	te_ecw_drop_modifier = { NAME = te_ecw_aid_to_homes }
+	te_ecw_drop_modifier = { NAME = te_ecw_aid_to_debts }
+	te_ecw_drop_modifier = { NAME = te_ecw_aid_as_arms }
+}
+
+# Any scope: the zones follow the powers that hold them, and America's own zone follows America
+te_ecw_enter_zones = {
+	c:GUS ?= {
+		if = {
+			limit = { te_ls_answers_to_america = yes }
+			te_ecw_join_program = yes
+		}
+	}
+	c:GUK ?= {
+		if = {
+			limit = {
+				te_ecw_is_western_zone = yes
+				c:GBR ?= { has_variable = te_ecw_joined }
+			}
+			te_ecw_join_program = yes
+		}
+	}
+	c:GFR ?= {
+		if = {
+			limit = {
+				te_ecw_is_western_zone = yes
+				c:FRA ?= { has_variable = te_ecw_joined }
+			}
+			te_ecw_join_program = yes
+		}
+	}
+}
+
+# Any scope
+te_ecw_end_aid = {
+	te_ecw_forget = { NAME = te_ecw_aid_runs }
+	te_ecw_forget = { NAME = te_ecw_plan }
+	te_ecw_forget = { NAME = te_ecw_plan_month }
+	c:USA ?= { te_ecw_drop_modifier = { NAME = te_ecw_aid_orders } }
+	every_country = {
+		limit = { has_variable = te_ecw_joined }
+		te_ecw_leave_program = yes
+	}
+}
+
+# Any scope, each month
+te_ecw_aid_month = {
+	if = {
+		limit = { has_global_variable = te_ecw_plan }
+		change_global_variable = { name = te_ecw_plan_month add = 1 }
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = c:USA }
+					global_var:te_ecw_plan_month >= 78
+					AND = {
+						global_var:te_ecw_plan_month >= 56
+						NOT = { has_global_variable = te_ecw_aid_extended }
+					}
+				}
+			}
+			te_ecw_end_aid = yes
+		}
+		# A month after the offer each government answers it. The Soviet Union has answered by then
+		else_if = {
+			limit = {
+				global_var:te_ecw_plan_month >= 1
+				NOT = { has_global_variable = te_ecw_sent_14 }
+			}
+			set_global_variable = te_ecw_sent_14
+			every_country = {
+				limit = {
+					te_ecw_may_receive_aid = yes
+					NOT = { c:RUS ?= this }
+					NOT = { te_ecw_is_western_zone = yes }
+				}
+				trigger_event = { id = te_ecw.14 popup = yes }
+			}
+			c:RUS ?= {
+				if = {
+					limit = { te_ecw_may_receive_aid = yes }
+					te_ecw_join_program = yes
+				}
+			}
+		}
+		# Ten months after it Congress has voted the money, as in April 1948
+		else_if = {
+			limit = {
+				global_var:te_ecw_plan_month >= 10
+				NOT = { has_global_variable = te_ecw_aid_runs }
+			}
+			set_global_variable = te_ecw_aid_runs
+			set_global_variable = { name = te_ecw_aid_spent value = 0 }
+			te_ecw_enter_zones = yes
+			c:USA = { add_modifier = { name = te_ecw_aid_orders months = 45 } }
+			set_global_variable = { name = te_ecw_members value = 0 }
+			every_country = {
+				limit = {
+					has_variable = te_ecw_joined
+					te_ecw_may_receive_aid = yes
+				}
+				change_global_variable = { name = te_ecw_members add = 1 }
+				if = {
+					limit = { NOT = { has_variable = te_ecw_output_at_start } }
+					te_ecw_start_aid = yes
+				}
+			}
+			if = {
+				limit = { global_var:te_ecw_members >= 8 }
+				te_ecw_add_score = { BY = 10 }
+			}
+			debug_log = "TE_LATE_START American aid begins in [GetGlobalVariable('te_ecw_members').GetValue|0] countries"
+		}
+		else_if = {
+			limit = {
+				global_var:te_ecw_plan_month >= 31
+				NOT = { has_global_variable = te_ecw_sent_17 }
+			}
+			set_global_variable = te_ecw_sent_17
+			c:USA = { trigger_event = { id = te_ecw.17 popup = yes } }
+		}
+		else_if = {
+			limit = {
+				global_var:te_ecw_plan_month >= 54
+				NOT = { has_global_variable = te_ecw_sent_18 }
+			}
+			set_global_variable = te_ecw_sent_18
+			c:USA = { trigger_event = { id = te_ecw.18 popup = yes } }
+		}
+		if = {
+			limit = {
+				has_global_variable = te_ecw_aid_runs
+				exists = c:USA
+			}
+			# Once, the first time a member turns Communist and is still owed its money
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_ecw_sent_92 }
+					any_country = {
+						te_ecw_turned_red = yes
+						te_ecw_may_receive_aid = yes
+					}
+				}
+				set_global_variable = te_ecw_sent_92
+				c:USA = { trigger_event = { id = te_ecw.92 days = 10 popup = yes } }
+			}
+			every_country = {
+				limit = { has_variable = te_ecw_joined }
+				if = {
+					limit = {
+						te_ecw_may_receive_aid = yes
+						te_ecw_aid_is_cut_off = no
+					}
+					te_ecw_pay_aid = yes
+				}
+				# At war with America, a subject, in Moscow's bloc under an offer to the west, or cut off by te_ecw.92
+				else = { te_ecw_leave_program = yes }
+			}
+		}
+	}
+}
+
+# Country scope: one month's money, which the United States pays
+te_ecw_pay_aid = {
+	set_global_variable = { name = te_ecw_payment value = te_ecw_aid_payment }
+	add_treasury = global_var:te_ecw_payment
+	change_variable = { name = te_ecw_aid_received add = global_var:te_ecw_payment }
+	change_global_variable = { name = te_ecw_aid_spent add = global_var:te_ecw_payment }
+	c:USA = {
+		add_treasury = {
+			value = global_var:te_ecw_payment
+			multiply = -1
+		}
+	}
+	if = {
+		limit = { has_journal_entry = je_te_ecw_recovery }
+		set_variable = { name = te_ecw_growth_now value = te_ecw_growth }
+		# Through a global variable: called from the world's monthly pulse, this has no root
+		set_global_variable = { name = te_ecw_bar_now value = var:te_ecw_growth_now }
+		je:je_te_ecw_recovery ?= { set_bar_progress = { name = te_ecw_recovery_bar value = global_var:te_ecw_bar_now } }
+	}
+}
+
+# ---- Berlin ----
+
+# Any scope: the roads, railways and canals close
+te_ecw_lay_blockade = {
+	set_global_variable = { name = te_ecw_berlin value = 45 }
+	set_global_variable = { name = te_ecw_answer_due days = 75 }
+	c:RUS ?= { te_ecw_add_entry = { JE = je_te_ecw_blockade } }
+}
+
+# Scope: the United States
+te_ecw_begin_lift = {
+	set_global_variable = { name = te_ecw_lift value = 1 }
+	te_ecw_add_entry = { JE = je_te_ecw_airlift }
+	c:GBR ?= { trigger_event = { id = te_ecw.22 days = 5 popup = yes } }
+}
+
+# Any scope. RESULT is 1, 2 or 3 (above). It ends both entries
+te_ecw_end_blockade = {
+	te_ecw_forget = { NAME = te_ecw_berlin }
+	te_ecw_forget = { NAME = te_ecw_lift }
+	te_ecw_forget = { NAME = te_ecw_lift_british }
+	te_ecw_forget = { NAME = te_ecw_harass }
+	te_ecw_forget = { NAME = te_ecw_counter_blockade }
+	set_global_variable = { name = te_ecw_berlin_result value = $RESULT$ }
+	c:GSV ?= { te_ecw_drop_modifier = { NAME = te_ecw_goods_stopped } }
+	if = {
+		limit = { global_var:te_ecw_berlin_result < 3 }
+		c:USA ?= { trigger_event = { id = te_ecw.27 days = 3 popup = yes } }
+		c:GBR ?= { trigger_event = { id = te_ecw.27 days = 3 popup = yes } }
+		c:FRA ?= { trigger_event = { id = te_ecw.27 days = 3 popup = yes } }
+		c:RUS ?= { trigger_event = { id = te_ecw.27 days = 3 popup = yes } }
+	}
+}
+
+# Any scope
+te_ecw_lift_blockade = {
+	te_ecw_end_blockade = { RESULT = 1 }
+	te_ecw_add_score = { BY = 10 }
+}
+
+te_ecw_leave_berlin = {
+	te_ecw_end_blockade = { RESULT = 2 }
+	te_ecw_add_score = { BY = -10 }
+}
+
+# Any scope, each month
+te_ecw_berlin_month = {
+	if = {
+		limit = {
+			has_global_variable = te_ecw_berlin
+			OR = {
+				te_ecw_berlin_is_split = no
+				te_ecw_powers_at_war = yes
+			}
+		}
+		te_ecw_end_blockade = { RESULT = 3 }
+	}
+	# The first weeks are the governments' to answer in, so nothing is used up before the first flights
+	else_if = {
+		limit = {
+			has_global_variable = te_ecw_berlin
+			has_global_variable = te_ecw_lift
+		}
+		change_global_variable = { name = te_ecw_berlin add = te_ecw_berlin_change }
+		clamp_global_variable = { name = te_ecw_berlin min = 0 max = 100 }
+		c:USA = {
+			add_treasury = te_ecw_lift_cost
+			te_ecw_show_bar = { JE = je_te_ecw_airlift BAR = te_ecw_stocks_bar VALUE = te_ecw_berlin }
+		}
+		c:RUS = { te_ecw_show_bar = { JE = je_te_ecw_blockade BAR = te_ecw_siege_bar VALUE = te_ecw_berlin } }
+		debug_log = "TE_LATE_START Berlin, stocks [GetGlobalVariable('te_ecw_berlin').GetValue|0] at effort [GetGlobalVariable('te_ecw_lift').GetValue|0]"
+		if = {
+			limit = { global_var:te_ecw_berlin <= 0 }
+			te_ecw_leave_berlin = yes
+		}
+		else_if = {
+			limit = {
+				global_var:te_ecw_berlin <= 10
+				NOT = { has_global_variable = te_ecw_coal_asked }
+			}
+			set_global_variable = { name = te_ecw_coal_asked days = 80 }
+			c:USA = { trigger_event = { id = te_ecw.25 popup = yes } }
+		}
+		# With goods from the west stopped, Moscow has reason to give way sooner
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_lift_asked }
+				OR = {
+					global_var:te_ecw_berlin >= 80
+					AND = {
+						has_global_variable = te_ecw_counter_blockade
+						global_var:te_ecw_berlin >= 65
+					}
+				}
+			}
+			set_global_variable = { name = te_ecw_lift_asked days = 170 }
+			c:RUS = { trigger_event = { id = te_ecw.24 popup = yes } }
+		}
+	}
+	# Nobody flew and nobody left: the answer of the United States never came
+	else_if = {
+		limit = {
+			has_global_variable = te_ecw_berlin
+			NOT = { has_global_variable = te_ecw_answer_due }
+		}
+		te_ecw_leave_berlin = yes
+	}
+}
+
+# Country scope (the Soviet Union). Moscow renounced the treaty of 1945 on September 28, 1949. The armies on the border never
+# crossed it, so the truce outlasts Stalin
+te_ecw_disown_tito = {
+	te_ls_leave_treaties = { WITH = c:YUG ARTICLE = defensive_pact }
+	create_bidirectional_truce = { country = c:YUG months = 72 }
+}

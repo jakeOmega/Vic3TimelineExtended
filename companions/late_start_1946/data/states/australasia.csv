@@ -1,0 +1,10 @@
+state,owner,splits,claims,sources,note
+NEW_SOUTH_WALES,AST,,,dominions,
+VICTORIA,AST,,,dominions,
+TASMANIA,AST,,,dominions,
+QUEENSLAND,AST,,,dominions,
+SOUTH_AUSTRALIA,AST,,,dominions,
+WESTERN_AUSTRALIA,AST,,,dominions,
+NORTHERN_TERRITORY,AST*,,,northern_territory,"Run by the federal government, with no legislature of its own until 1947"
+NORTH_ISLAND,NZL,,,dominions,
+SOUTH_ISLAND,NZL,,,dominions,

@@ -1,0 +1,86 @@
+﻿# The early Cold War, the last part (docs/cold_war_method.md). Each event is sent once, and only while the world still has
+# what it is about. The Soviet bomb and Stalin's death follow the game, not the calendar, so this runs longer than the rest.
+
+on_monthly_pulse = {
+	on_actions = {
+		te_ecw_fifties_month
+	}
+}
+
+te_ecw_fifties_month = {
+	trigger = { game_date < 1966.1.1 }
+	effect = {
+		te_ecw_stalin_month = yes
+		te_ecw_oil_month = yes
+
+		# The Soviet program has its first device. August 29, 1949 in fact
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_64 }
+				c:RUS ?= { te_ecw_has_bomb = yes }
+			}
+			set_global_variable = te_ecw_sent_64
+			# With the Americans second or at war with it, there is no monopoly to end
+			if = {
+				limit = {
+					c:USA ?= { te_ecw_has_bomb = yes }
+					te_ecw_powers_at_war = no
+				}
+				c:RUS = { trigger_event = { id = te_ecw.64 days = 3 popup = yes } }
+			}
+			debug_log = "TE_LATE_START the Soviet Union has the bomb date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+
+		# Schuman spoke on May 9, 1950
+		if = {
+			limit = {
+				game_date >= 1950.5.1
+				game_date < 1954.1.1
+				NOT = { has_global_variable = te_ecw_sent_67 }
+				c:FRA ?= { te_ecw_pool_is_possible = yes }
+			}
+			set_global_variable = te_ecw_sent_67
+			c:FRA = { trigger_event = { id = te_ecw.67 days = 8 popup = yes } }
+		}
+
+		# The Paris agreements were signed on October 23, 1954
+		if = {
+			limit = {
+				game_date >= 1954.10.1
+				OR = {
+					game_date < 1958.1.1
+					has_global_variable = te_late_start_refused_bonn
+				}
+				NOT = { has_global_variable = te_ecw_sent_84 }
+				NOT = { has_global_variable = te_late_start_later_bonn }
+				te_ecw_west_germany_waits = yes
+			}
+			set_global_variable = te_ecw_sent_84
+			c:USA = { trigger_event = { id = te_ecw.84 days = 22 popup = yes } }
+		}
+
+		# Moscow invited the Austrian chancellor in April 1955. Two powers on good terms can settle it sooner
+		if = {
+			limit = {
+				OR = {
+					game_date < 1958.1.1
+					has_global_variable = te_late_start_refused_austria
+				}
+				NOT = { has_global_variable = te_ecw_sent_87 }
+				NOT = { has_global_variable = te_late_start_later_austria }
+				c:AUS ?= { te_ecw_austria_waits = yes }
+				te_ecw_powers_at_war = no
+				OR = {
+					game_date >= 1955.4.1
+					has_global_variable = te_late_start_refused_austria
+					AND = {
+						game_date >= 1947.6.1
+						te_ecw_is_calm = yes
+					}
+				}
+			}
+			set_global_variable = te_ecw_sent_87
+			c:RUS = { trigger_event = { id = te_ecw.87 days = 10 popup = yes } }
+		}
+	}
+}

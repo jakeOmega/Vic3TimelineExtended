@@ -1,0 +1,185 @@
+﻿# The 1946 start's money: price controls, the dollar and sterling areas, the American loan. data/money.csv has each
+# country's figures and docs/money_method.md the reasons.
+
+# As the campaign opens: TAG's price and credit controls last DAYS, its bank holds the rate at RATE until then, and END says
+# how they end (te_late_start_end_controls). A player sets the rate by hand from the start, or the main mod's rule for a
+# delegated bank would answer French inflation with a rate near 50%.
+te_late_start_controls = {
+	c:$TAG$ ?= {
+		add_modifier = {
+			name = te_late_start_price_controls
+			days = $DAYS$
+		}
+		set_variable = { name = te_late_start_rate value = $RATE$ }
+		set_variable = { name = te_late_start_controls_end value = $END$ }
+		if = {
+			limit = {
+				is_player = yes
+				te_mon_has_dial = yes
+			}
+			set_variable = { name = te_mon_delegated value = 0 }
+		}
+		te_late_start_hold_money = yes
+	}
+}
+
+# Country scope, each month after the main mod's own monetary update: while controls last, an AI bank keeps its rate, and
+# rates below inflation don't feed lending, here or in a country whose money follows ours. Nor do rates above it starve
+# lending: Britain's fixed 2% did as its prices began to fall in 1946, and in the 25th test game and the long one with the six
+# systems prices then fell 10% a year, the most the main mod counts, in all the sterling area from 1949 to 1955. A player's high
+# rate still bites.
+te_late_start_hold_money = {
+	# The market takes some months to find its level after the start, and the main mod counts that against a three-year average: in
+	# January 1946 it took almost 4 points off Britain's inflation. That is no fall in prices, so the average follows until July
+	if = {
+		limit = {
+			game_date < 1946.7.2
+			has_variable = te_basket_avg
+			has_variable = te_basket_index
+			var:te_basket_seeded = 1
+		}
+		set_variable = { name = te_basket_avg value = var:te_basket_index }
+	}
+	if = {
+		limit = {
+			has_modifier = te_late_start_price_controls
+			has_variable = te_late_start_rate
+			is_player = no
+			te_mon_has_dial = yes
+		}
+		set_variable = { name = te_policy_rate value = var:te_late_start_rate }
+		set_variable = { name = te_policy_rate_target value = var:te_late_start_rate }
+	}
+	if = {
+		limit = {
+			te_late_start_under_controls = yes
+			has_variable = te_mon_stance_gap
+			OR = {
+				var:te_mon_stance_gap < 0
+				AND = {
+					is_player = no
+					var:te_mon_stance_gap > 0
+				}
+			}
+		}
+		set_variable = { name = te_mon_stance_gap value = 0 }
+	}
+}
+
+# Country scope: the controls have run out. Prices settle under an AI government, as they did in France and Italy; a player
+# has to bring them down. A hyperinflation ends in the new currency of Hungary and Romania, or in the main mod's crisis,
+# which a player always gets.
+te_late_start_end_controls = {
+	if = {
+		limit = {
+			var:te_late_start_controls_end = 1
+			is_player = no
+			var:te_inflation_core > 4
+		}
+		if = {
+			limit = { var:te_inflation_core > 6 }
+			set_variable = { name = te_inflation_core value = 6 }
+			set_variable = { name = te_inflation value = 6 }
+		}
+		if = {
+			limit = { var:te_inflation_expected > 3 }
+			set_variable = { name = te_inflation_expected value = 3 }
+		}
+	}
+	# Falling prices that people have come to expect would hold a bank at 0% and still starve lending
+	else_if = {
+		limit = {
+			var:te_late_start_controls_end = 1
+			is_player = no
+			var:te_inflation_core < 0
+		}
+		set_variable = { name = te_inflation_core value = 0 }
+		set_variable = { name = te_inflation value = 0 }
+		if = {
+			limit = { var:te_inflation_expected < 1 }
+			set_variable = { name = te_inflation_expected value = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_late_start_controls_end = 2
+			is_player = no
+			var:te_inflation >= 20
+		}
+		te_mon_effect_new_currency = yes
+		set_variable = { name = te_mon_hyper_cooldown value = 0 }
+	}
+	else_if = {
+		limit = {
+			var:te_late_start_controls_end >= 2
+			var:te_inflation >= 50
+		}
+		set_variable = { name = te_mon_hyper_cooldown value = te_mon_hyper_cooldown_months }
+		trigger_event = { id = te_inflation.1 popup = yes }
+	}
+	remove_variable = te_late_start_controls_end
+	remove_variable = te_late_start_rate
+}
+
+# Country scope: our currency is fixed to the dollar. The second event makes the main mod notice at once
+te_late_start_fix_to_dollar = {
+	create_treaty = {
+		name = te_late_start_treaty_dollar_peg
+		first_country = c:USA
+		second_country = ROOT
+		is_draft = no
+		binding_period = { years = 5 }
+		articles_to_create = {
+			{ article = currency_peg source_country = ROOT target_country = c:USA }
+		}
+	}
+	hidden_effect = {
+		trigger_event = { id = te_monetary_internal.2 days = 2 }
+	}
+}
+
+# Country scope (Britain): the American loan of July 1946, $3.75 billion, was about 9% of a year's British GDP
+te_late_start_take_loan = {
+	hidden_effect = {
+		set_global_variable = { name = te_late_start_loan value = te_late_start_loan_amount }
+		set_global_variable = { name = te_late_start_loan_payments value = 600 }
+	}
+	# By GDP and not by the variable, which a tooltip would read before it is set
+	add_treasury = te_late_start_loan_amount
+	c:USA ?= {
+		add_treasury = {
+			value = c:GBR.gdp
+			multiply = -0.09
+		}
+	}
+}
+
+# From December 1951: one of 600 monthly payments, together 3.73% of the loan a year for 50 years. A war between the two or
+# the end of either stops them.
+te_late_start_repay_loan = {
+	change_global_variable = { name = te_late_start_loan_payments subtract = 1 }
+	c:GBR = {
+		add_treasury = {
+			value = global_var:te_late_start_loan
+			multiply = -0.0031
+		}
+	}
+	c:USA = {
+		add_treasury = {
+			value = global_var:te_late_start_loan
+			multiply = 0.0031
+		}
+	}
+}
+
+# With each census: every country's inflation, rate and currency area, for `tools/build_money.py game`
+te_late_start_log_money = {
+	every_country = {
+		limit = {
+			total_population > 0
+			has_variable = te_inflation
+			has_variable = te_policy_rate
+		}
+		debug_log = "TE_LATE_START money [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] inflation=[THIS.ScriptValue('te_late_start_money_inflation')|1] expected=[THIS.ScriptValue('te_late_start_money_expected')|1] rate=[THIS.ScriptValue('te_late_start_money_rate')|1] tied=[THIS.ScriptValue('te_late_start_money_tied')|0] cycle=[THIS.ScriptValue('te_late_start_money_cycle')|0]"
+	}
+}

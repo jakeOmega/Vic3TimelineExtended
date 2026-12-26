@@ -1,0 +1,25 @@
+﻿# The war in Korea (docs/cold_war_method.md). Only te_ecw_korea_open_play opens it. The north's goal is the type's own; the
+# south's, the same goal the other way, is added as the play is created
+dp_te_ecw_korean_war = {
+	war_goal = te_ecw_all_korea
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+	add_infamy_for_starting_target_wargoals = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	texture = "gfx/interface/icons/war_goals/unification.dds"
+	selectable_in_lens = { always = no }
+
+	possible = {
+		te_ecw_is_korean = yes
+		scope:target_country = { te_ecw_is_korean = yes }
+	}
+
+	ai_acceptance_max = 0
+
+	on_weekly_pulse = { }
+	on_war_begins = {
+		te_ecw_korea_war_begins = yes
+	}
+	on_war_end = { }
+}

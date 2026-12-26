@@ -1,0 +1,1278 @@
+﻿namespace = te_asia46
+
+# India and Pakistan, 1947 to 1949: Kashmir, Gandhi's last month and Hyderabad. The monthly pulse sends them once the two
+# have been apart for two months (te_asia46_india_month, in common/scripted_effects/te_asia46_india.txt). Kashmir is a
+# contest with a bar, as Greece is, and becomes a war of the game's own only if a government chooses one.
+# Sources and odds: docs/asia_method.md.
+
+# Pakistan, October 1947: the tribesmen and Kashmir
+te_asia46.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.20.t
+	desc = te_asia46.20.d
+	flavor = te_asia46.20.f
+
+	event_image = { texture = "gfx/event_pictures/supply_logistics_planning.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if India no longer holds Kashmir or the two are at war
+		c:PAK ?= this
+		te_asia46_kashmir_is_open = yes
+	}
+
+	option = {
+		name = te_asia46.20.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_raiders
+		hidden_effect = {
+			c:HND ?= { trigger_event = { id = te_asia46.21 days = 4 popup = yes } }
+		}
+		te_asia46_relations = { TAG = HND VALUE = -20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.20.b
+		custom_tooltip = te_asia46_tt_vote_asked
+		hidden_effect = {
+			c:HND ?= { trigger_event = { id = te_asia46.22 days = 9 popup = yes } }
+		}
+		te_asia46_relations = { TAG = HND VALUE = 20 }
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_asia46.20.c
+		trigger = { te_has_renounced_plays = no }
+		custom_tooltip = {
+			text = te_asia46_tt_kashmir_war
+			te_asia46_kashmir_open_war = { ATTACKER = PAK DEFENDER = HND }
+		}
+		change_infamy = 10
+		te_asia46_relations = { TAG = GBR VALUE = -20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# India: the maharaja asks for soldiers
+te_asia46.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.21.t
+	desc = te_asia46.21.d
+	flavor = te_asia46.21.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46.20 queues this under the same condition; cancels if the two are at war within four days
+		c:HND ?= this
+		te_asia46_kashmir_is_open = yes
+	}
+
+	option = {
+		name = te_asia46.21.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_accession_army
+		hidden_effect = {
+			te_asia46_kashmir_begin = { INDIA = 3 PAKISTAN = 2 }
+		}
+		te_asia46_relations = { TAG = PAK VALUE = -20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.21.b
+		custom_tooltip = te_asia46_tt_accession_vote
+		hidden_effect = {
+			te_asia46_kashmir_begin = { INDIA = 1 PAKISTAN = 2 }
+			set_global_variable = { name = te_asia46_vote_offered value = 1 }
+		}
+		te_asia46_relations = { TAG = PAK VALUE = 10 }
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.21.c
+		trigger = { te_has_renounced_plays = no }
+		custom_tooltip = {
+			text = te_asia46_tt_kashmir_war
+			te_asia46_kashmir_open_war = { ATTACKER = HND DEFENDER = PAK }
+		}
+		change_infamy = 10
+		te_asia46_relations = { TAG = GBR VALUE = -20 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# India: Pakistan proposes a vote in Kashmir
+te_asia46.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.22.t
+	desc = te_asia46.22.d
+	flavor = te_asia46.22.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46.20 queues this under the same condition; cancels if the two are at war within nine days
+		c:HND ?= this
+		te_asia46_kashmir_is_open = yes
+	}
+
+	option = {
+		name = te_asia46.22.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_vote_in_a_year
+		hidden_effect = {
+			te_asia46_kashmir_vote_is_set = yes
+		}
+		te_asia46_relations = { TAG = PAK VALUE = 30 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_asia46.22.b
+		custom_tooltip = te_asia46_tt_all_kashmir_ours
+		hidden_effect = {
+			te_asia46_kashmir_close = { RESULT = 1 }
+		}
+		change_infamy = 3
+		te_asia46_relations = { TAG = PAK VALUE = -40 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_asia46.22.c
+		custom_tooltip = te_asia46_tt_kashmir_by_districts
+		hidden_effect = {
+			te_asia46_kashmir_draw_line = yes
+		}
+		te_asia46_relations = { TAG = PAK VALUE = 15 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Pakistan, May 1948: its own battalions
+te_asia46.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.23.t
+	desc = te_asia46.23.d
+	flavor = te_asia46.23.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the fighting is over
+		c:PAK ?= this
+		te_asia46_kashmir_contested = yes
+	}
+
+	option = {
+		name = te_asia46.23.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_pakistan_effort_up
+		hidden_effect = {
+			te_asia46_kashmir_effort_up = { SIDE = pakistan }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_army_in_the_passes }
+		add_modifier = { name = te_asia46_army_in_the_passes months = 12 }
+		te_asia46_relations = { TAG = GBR VALUE = -5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.23.b
+		custom_tooltip = te_asia46_tt_hold_down_3
+		hidden_effect = {
+			change_global_variable = { name = te_asia46_kashmir_hold subtract = 3 }
+		}
+		te_asia46_pay = { SHARE = 0.003 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_asia46.23.c
+		custom_tooltip = te_asia46_tt_offer_to_india
+		hidden_effect = {
+			te_asia46_kashmir_ask = { TAG = HND EVENT = te_asia46.29 }
+		}
+		te_asia46_relations = { TAG = HND VALUE = 10 }
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# India, January 1, 1948: a letter to the United Nations
+te_asia46.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.24.t
+	desc = te_asia46.24.d
+	flavor = te_asia46.24.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the fighting is over
+		c:HND ?= this
+		te_asia46_kashmir_contested = yes
+	}
+
+	option = {
+		name = te_asia46.24.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_un_commission
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_kashmir_un value = 1 }
+		}
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.24.b
+		custom_tooltip = te_asia46_tt_india_effort_up
+		hidden_effect = {
+			te_asia46_kashmir_effort_up = { SIDE = india }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_army_in_the_passes }
+		add_modifier = { name = te_asia46_army_in_the_passes months = 12 }
+		te_asia46_relations = { TAG = PAK VALUE = -20 }
+		te_asia46_relations = { TAG = USA VALUE = -10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_asia46.24.c
+		custom_tooltip = te_asia46_tt_offer_to_pakistan
+		hidden_effect = {
+			te_asia46_kashmir_ask = { TAG = PAK EVENT = te_asia46.30 }
+		}
+		te_asia46_relations = { TAG = PAK VALUE = 15 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# India, January 1948: the money owed to Pakistan, and Gandhi's fast
+te_asia46.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.25.t
+	desc = te_asia46.25.d
+	flavor = te_asia46.25.f
+
+	event_image = { texture = "gfx/event_pictures/state_bank_reserves.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the fighting is over or Gandhi has died
+		c:HND ?= this
+		te_asia46_kashmir_contested = yes
+		te_asia46_has_gandhi = yes
+	}
+
+	option = {
+		name = te_asia46.25.a
+		default_option = yes
+		te_asia46_grant = { FROM = HND TO = PAK SHARE = 0.03 }
+		te_asia46_relations = { TAG = PAK VALUE = 20 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.25.b
+		te_asia46_grant = { FROM = HND TO = PAK SHARE = 0.03 }
+		add_modifier = { name = te_asia46_peace_in_delhi months = 12 }
+		te_asia46_relations = { TAG = PAK VALUE = 25 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_asia46.25.c
+		te_asia46_relations = { TAG = PAK VALUE = -20 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = large_radicals }
+		ai_chance = { base = 1 }
+	}
+}
+
+# India, January 20, 1948: a bomb at the prayer meeting. Each option has its own chance of what follows
+te_asia46.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.26.t
+	desc = te_asia46.26.d
+	flavor = te_asia46.26.f
+
+	event_image = { texture = "gfx/event_pictures/sabotage_investigation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Gandhi has died
+		c:HND ?= this
+		te_asia46_has_gandhi = yes
+	}
+
+	option = {
+		name = te_asia46.26.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_garden_70
+		hidden_effect = {
+			random_list = {
+				70 = { trigger_event = { id = te_asia46.27 days = 10 popup = yes } }
+				30 = { trigger_event = { id = te_asia46.28 days = 10 popup = yes } }
+			}
+		}
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.26.b
+		custom_tooltip = te_asia46_tt_garden_20
+		hidden_effect = {
+			random_list = {
+				20 = { trigger_event = { id = te_asia46.27 days = 10 popup = yes } }
+				80 = { trigger_event = { id = te_asia46.28 days = 10 popup = yes } }
+			}
+		}
+		add_modifier = { name = te_asia46_searches_in_delhi months = 12 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_asia46.26.c
+		custom_tooltip = te_asia46_tt_garden_40
+		hidden_effect = {
+			random_list = {
+				40 = { trigger_event = { id = te_asia46.27 days = 10 popup = yes } }
+				60 = { trigger_event = { id = te_asia46.28 days = 10 popup = yes } }
+			}
+		}
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 3 }
+	}
+}
+
+# India, January 30, 1948
+te_asia46.27 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.27.t
+	desc = te_asia46.27.d
+	flavor = te_asia46.27.f
+
+	event_image = { texture = "gfx/event_pictures/hate_crime_vigil.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] te_asia46.26 queues this while Gandhi is alive; cancels if Gandhi has died another way within ten days
+		c:HND ?= this
+		te_asia46_has_gandhi = yes
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = { has_template = te_late_start_HND_mahatma_gandhi }
+			set_character_immortal = no
+			kill_character = yes # REVIEWED 2026-12-24: only with the event that reports it, and only while Gandhi is alive
+		}
+	}
+
+	option = {
+		name = te_asia46.27.a
+		default_option = yes
+		add_modifier = { name = te_asia46_nation_in_mourning months = 24 }
+		te_ecw_drop_modifier = { NAME = te_asia46_volunteers_banned }
+		add_modifier = { name = te_asia46_volunteers_banned months = 24 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.27.b
+		add_modifier = { name = te_asia46_nation_in_mourning months = 24 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.27.c
+		add_modifier = { name = te_asia46_nation_in_mourning months = 24 }
+		custom_tooltip = te_asia46_tt_pakistan_mourns
+		te_asia46_relations = { TAG = PAK VALUE = 25 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# India: the pistol that was found in time
+te_asia46.28 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.28.t
+	desc = te_asia46.28.d
+	flavor = te_asia46.28.f
+
+	event_image = { texture = "gfx/event_pictures/police_brutality_protest.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] te_asia46.26 queues this while Gandhi is alive; cancels if Gandhi has died within ten days
+		c:HND ?= this
+		te_asia46_has_gandhi = yes
+	}
+
+	option = {
+		name = te_asia46.28.a
+		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_asia46_volunteers_banned }
+		add_modifier = { name = te_asia46_volunteers_banned months = 24 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.28.b
+		add_loyalists = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+}
+
+# India: a cease-fire is on the table
+te_asia46.29 = {
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.29.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.29.d_un
+				trigger = { has_global_variable = te_asia46_kashmir_un }
+			}
+			desc = te_asia46.29.d
+		}
+	}
+	flavor = te_asia46.29.f
+
+	event_image = { texture = "gfx/event_pictures/peacekeeping_deployment.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] each caller tests that the fighting is on; cancels if it has ended by then
+		c:HND ?= this
+		te_asia46_kashmir_contested = yes
+	}
+
+	option = {
+		name = te_asia46.29.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_cease_fire
+		hidden_effect = {
+			te_asia46_kashmir_ask = { TAG = PAK EVENT = te_asia46.30 }
+		}
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { global_var:te_asia46_kashmir_hold >= 80 }
+				add = -14
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.29.b
+		custom_tooltip = te_asia46_tt_cease_fire_and_vote
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_vote_offered value = 1 }
+			te_asia46_kashmir_ask = { TAG = PAK EVENT = te_asia46.30 }
+		}
+		te_asia46_relations = { TAG = PAK VALUE = 15 }
+		te_asia46_relations = { TAG = USA VALUE = 15 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_asia46.29.c
+		custom_tooltip = te_asia46_tt_india_effort_up
+		hidden_effect = {
+			te_asia46_kashmir_effort_up = { SIDE = india }
+		}
+		te_asia46_relations = { TAG = USA VALUE = -15 }
+		te_asia46_relations = { TAG = GBR VALUE = -15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { global_var:te_asia46_kashmir_hold >= 80 }
+				add = 8
+			}
+		}
+	}
+}
+
+# Pakistan: a cease-fire is on the table
+te_asia46.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.30.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.30.d_vote
+				trigger = { has_global_variable = te_asia46_vote_offered }
+			}
+			desc = te_asia46.30.d
+		}
+	}
+	flavor = te_asia46.30.f
+
+	event_image = { texture = "gfx/event_pictures/peacekeeping_deployment.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [4 calls] each caller tests that the fighting is on; cancels if it has ended by then
+		c:PAK ?= this
+		te_asia46_kashmir_contested = yes
+	}
+
+	option = {
+		name = te_asia46.30.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_kashmir_line
+		hidden_effect = {
+			te_asia46_kashmir_draw_line = yes
+		}
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { global_var:te_asia46_kashmir_hold <= 20 }
+				add = -14
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.30.b
+		trigger = { has_global_variable = te_asia46_vote_offered }
+		custom_tooltip = te_asia46_tt_vote_in_a_year
+		hidden_effect = {
+			te_asia46_kashmir_vote_is_set = yes
+		}
+		te_asia46_relations = { TAG = HND VALUE = 25 }
+		te_asia46_relations = { TAG = USA VALUE = 15 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.30.c
+		custom_tooltip = te_asia46_tt_pakistan_effort_up
+		hidden_effect = {
+			te_asia46_kashmir_effort_up = { SIDE = pakistan }
+		}
+		te_asia46_relations = { TAG = USA VALUE = -15 }
+		te_asia46_relations = { TAG = GBR VALUE = -15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { global_var:te_asia46_kashmir_hold <= 20 }
+				add = 8
+			}
+		}
+	}
+}
+
+# India: Srinagar cannot be held
+te_asia46.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.31.t
+	desc = te_asia46.31.d
+	flavor = te_asia46.31.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the fighting is over
+		c:HND ?= this
+		te_asia46_kashmir_contested = yes
+	}
+
+	option = {
+		name = te_asia46.31.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_kashmir_lost
+		hidden_effect = {
+			te_asia46_kashmir_close = { RESULT = 2 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = large_radicals }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.31.b
+		trigger = { te_has_renounced_plays = no }
+		custom_tooltip = {
+			text = te_asia46_tt_kashmir_war
+			te_asia46_kashmir_open_war = { ATTACKER = HND DEFENDER = PAK }
+		}
+		change_infamy = 5
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_asia46.31.c
+		trigger = { NOT = { has_global_variable = te_asia46_kashmir_stood } }
+		custom_tooltip = te_asia46_tt_last_stand
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_kashmir_stood value = 1 }
+			set_global_variable = { name = te_asia46_kashmir_hold value = 15 }
+			set_global_variable = { name = te_asia46_kashmir_india value = 4 }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_army_in_the_passes }
+		add_modifier = { name = te_asia46_army_in_the_passes months = 12 }
+		te_asia46_pay = { SHARE = 0.005 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+}
+
+# India and Pakistan: Kashmir is settled, one way or another
+te_asia46.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.32.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.32.d_line
+				trigger = { global_var:te_asia46_kashmir_result ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_asia46.32.d_vote_india
+				trigger = { global_var:te_asia46_kashmir_result ?= 4 }
+			}
+			triggered_desc = {
+				desc = te_asia46.32.d_vote_pakistan
+				trigger = { global_var:te_asia46_kashmir_result ?= 5 }
+			}
+			triggered_desc = {
+				desc = te_asia46.32.d_ours
+				trigger = { te_asia46_kashmir_is_ours = yes }
+			}
+			desc = te_asia46.32.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.32.f_line
+				trigger = { global_var:te_asia46_kashmir_result ?= 3 }
+			}
+			desc = te_asia46.32.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] te_asia46_kashmir_close has just set what this reads
+		te_asia46_kashmir_party = yes
+		has_global_variable = te_asia46_kashmir_result
+		NOT = { global_var:te_asia46_kashmir_result ?= 6 }
+	}
+
+	option = {
+		name = te_asia46.32.a
+		default_option = yes
+		add_modifier = { name = te_asia46_farmers_go_home months = 24 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.32.b
+		add_modifier = { name = te_asia46_army_on_the_line months = 36 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+}
+
+# Pakistan: the raiders are back over the passes
+te_asia46.33 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.33.t
+	desc = te_asia46.33.d
+	flavor = te_asia46.33.f
+
+	event_image = { texture = "gfx/event_pictures/humanitarian_camp_tents.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the fighting is over
+		c:PAK ?= this
+		te_asia46_kashmir_contested = yes
+	}
+
+	option = {
+		name = te_asia46.33.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_kashmir_line
+		hidden_effect = {
+			te_asia46_kashmir_draw_line = yes
+		}
+		te_asia46_relations = { TAG = HND VALUE = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_asia46.33.b
+		custom_tooltip = te_asia46_tt_all_kashmir_theirs
+		hidden_effect = {
+			te_asia46_kashmir_close = { RESULT = 1 }
+		}
+		te_asia46_relations = { TAG = HND VALUE = 25 }
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.33.c
+		trigger = { te_has_renounced_plays = no }
+		custom_tooltip = {
+			text = te_asia46_tt_kashmir_war
+			te_asia46_kashmir_open_war = { ATTACKER = PAK DEFENDER = HND }
+		}
+		change_infamy = 5
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The attacker's hidden step, the day after its play opened: the war begins (as te_late_start.32 does for China and Korea)
+te_asia46.34 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		random_diplomatic_play = {
+			limit = {
+				initiator = ROOT
+				is_diplomatic_play_type = dp_te_asia46_kashmir_war
+			}
+			set_war = yes
+		}
+	}
+}
+
+# India, November 1947: the Nizam wants a country of his own
+te_asia46.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.40.t
+	desc = te_asia46.40.d
+	flavor = te_asia46.40.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Hyderabad is no longer India's
+		c:HND ?= this
+		te_asia46_india_holds_hyderabad = yes
+	}
+
+	option = {
+		name = te_asia46.40.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_standstill
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_hyderabad value = 1 }
+			set_global_variable = { name = te_asia46_standstill_new value = 1 days = 270 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_modifier = { name = te_asia46_nizams_writ months = 12 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.40.b
+		custom_tooltip = te_asia46_tt_accede_now
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_hyderabad value = 4 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		change_infamy = 2
+		te_asia46_relations = { TAG = GBR VALUE = -10 }
+		te_asia46_relations = { TAG = PAK VALUE = -10 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.40.c
+		custom_tooltip = te_asia46_tt_hyderabad_protected
+		te_asia46_found_hyderabad = yes
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_hyderabad value = 5 }
+		}
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		te_asia46_relations = { TAG = PAK VALUE = 10 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# India, September 1948: the standstill runs out
+te_asia46.41 = {
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.41.t
+	desc = te_asia46.41.d
+	flavor = te_asia46.41.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Hyderabad has been settled in another way
+		c:HND ?= this
+		te_asia46_india_holds_hyderabad = yes
+		global_var:te_asia46_hyderabad ?= 1
+	}
+
+	option = {
+		name = te_asia46.41.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_army_to_hyderabad
+		te_asia46_take_hyderabad = yes
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.41.b
+		custom_tooltip = te_asia46_tt_roads_closed
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_hyderabad value = 3 }
+			trigger_event = { id = te_asia46.45 days = 240 popup = yes }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_modifier = { name = te_asia46_roads_closed months = 9 }
+		}
+		te_asia46_relations = { TAG = PAK VALUE = -10 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_asia46.41.c
+		custom_tooltip = te_asia46_tt_hyderabad_votes
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_hyderabad value = 4 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			te_ecw_drop_modifier = { NAME = te_asia46_nizams_writ }
+			add_loyalists_in_state = { value = 0.15 }
+		}
+		add_modifier = { name = te_asia46_watching_the_polls months = 12 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_asia46.41.e
+		custom_tooltip = te_asia46_tt_hyderabad_protected
+		te_asia46_found_hyderabad = yes
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_hyderabad value = 5 }
+		}
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		te_asia46_relations = { TAG = PAK VALUE = 15 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 1 }
+	}
+}
+
+# India: what happened in the districts
+te_asia46.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.42.t
+	desc = te_asia46.42.d
+	flavor = te_asia46.42.f
+
+	event_image = { texture = "gfx/event_pictures/wartime_atrocity_evidence.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_take_hyderabad has just set what this reads; cancels if India has lost Hyderabad since
+		c:HND ?= this
+		te_asia46_india_holds_hyderabad = yes
+		global_var:te_asia46_hyderabad ?= 2
+	}
+
+	option = {
+		name = te_asia46.42.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_report_filed
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.42.b
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_loyalists_in_state = { value = 0.15 }
+		}
+		te_asia46_relations = { TAG = PAK VALUE = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.42.c
+		te_asia46_pay = { SHARE = 0.003 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_modifier = { name = te_asia46_camps_and_seed months = 24 }
+		}
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 8 }
+	}
+}
+
+# India, the winter of 1948: the rising in Telangana
+te_asia46.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.43.t
+	desc = te_asia46.43.d
+	flavor = te_asia46.43.f
+
+	event_image = { texture = "gfx/event_pictures/movement_crushed_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Hyderabad is no longer India's
+		c:HND ?= this
+		te_asia46_india_holds_hyderabad = yes
+	}
+
+	option = {
+		name = te_asia46.43.a
+		default_option = yes
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		add_modifier = { name = te_asia46_soldiers_in_the_villages months = 18 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.43.b
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_loyalists_in_state = { value = 0.2 }
+		}
+		te_asia46_pay = { SHARE = 0.004 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.43.c
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			add_loyalists_in_state = { value = 0.05 }
+		}
+		add_loyalists = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Pakistan hears about Hyderabad
+te_asia46.44 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.44.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.44.d_ours
+				trigger = { te_asia46_kashmir_is_ours = yes }
+			}
+			desc = te_asia46.44.d
+		}
+	}
+	flavor = te_asia46.44.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_take_hyderabad has just set what this reads; cancels if the two are at war within three days
+		c:PAK ?= this
+		te_asia46_two_dominions = yes
+		global_var:te_asia46_hyderabad ?= 2
+	}
+
+	option = {
+		name = te_asia46.44.a
+		default_option = yes
+		te_asia46_relations = { TAG = HND VALUE = -10 }
+		te_asia46_relations = { TAG = GBR VALUE = 5 }
+		te_asia46_relations = { TAG = USA VALUE = 5 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.44.b
+		trigger = { te_asia46_kashmir_contested = yes }
+		custom_tooltip = te_asia46_tt_hold_down_3
+		hidden_effect = {
+			change_global_variable = { name = te_asia46_kashmir_hold subtract = 3 }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_army_in_the_passes }
+		add_modifier = { name = te_asia46_army_in_the_passes months = 12 }
+		te_asia46_relations = { TAG = HND VALUE = -20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.44.c
+		add_modifier = { name = te_asia46_home_guard months = 24 }
+		te_asia46_relations = { TAG = HND VALUE = -15 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# India: the Nizam writes again
+te_asia46.45 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.45.t
+	desc = te_asia46.45.d
+	flavor = te_asia46.45.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46.41 has just set what this reads; cancels if Hyderabad has gone its own way within the eight months
+		c:HND ?= this
+		te_asia46_india_holds_hyderabad = yes
+		global_var:te_asia46_hyderabad ?= 3
+	}
+
+	option = {
+		name = te_asia46.45.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_nizam_signs
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_hyderabad value = 4 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_HYDERABAD }
+			te_ecw_drop_modifier = { NAME = te_asia46_nizams_writ }
+			te_ecw_drop_modifier = { NAME = te_asia46_roads_closed }
+		}
+		te_asia46_pay = { SHARE = 0.002 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_asia46.45.b
+		custom_tooltip = te_asia46_tt_army_to_hyderabad
+		te_asia46_take_hyderabad = yes
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}

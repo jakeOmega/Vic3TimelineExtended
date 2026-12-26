@@ -1,0 +1,1102 @@
+{
+ "dp_te_vietnam_war": {
+  "en": "Indochina War",
+  "ja": "インドシナ戦争"
+ },
+ "dp_te_vietnam_war_desc": {
+  "en": "Sets the initiating [concept_war_goal] to drive France out of Vietnam.",
+  "ja": "開始側の[concept_war_goal]を、フランスをベトナムから追い出すことに設定します。"
+ },
+ "je_te_vietnam_talks": {
+  "en": "The Talks on Vietnam",
+  "ja": "ベトナムをめぐる会談"
+ },
+ "je_te_vietnam_talks_end_1": {
+  "en": "Vietnam is one country, and a member of the French Union.",
+  "ja": "ベトナムは一つの国となり、フランス連合の一員です。"
+ },
+ "je_te_vietnam_talks_end_2": {
+  "en": "Vietnam is independent, the south included. France and Vietnam have signed a truce.",
+  "ja": "ベトナムは南部を含めて独立しました。フランスとベトナムは停戦に署名しました。"
+ },
+ "je_te_vietnam_talks_end_3": {
+  "en": "Vietnam accepted France's terms.",
+  "ja": "ベトナムはフランスの条件を受け入れました。"
+ },
+ "je_te_vietnam_talks_end_6": {
+  "en": "Events have overtaken the talks.",
+  "ja": "事態の推移により、会談は意味を失いました。"
+ },
+ "je_te_vietnam_talks_end_7": {
+  "en": "Nothing was signed, and nobody has fired for a while. France keeps what it holds in the south, and Hanoi keeps the rest.",
+  "ja": "何も署名されないまま、しばらく誰も発砲していません。フランスは南部の保持地を手放さず、残りはハノイが保持しています。"
+ },
+ "je_te_vietnam_talks_end_war": {
+  "en": "The talks have failed, and the armies are moving.",
+  "ja": "会談は決裂し、軍が動き出しています。"
+ },
+ "je_te_vietnam_talks_goal": {
+  "en": "The talks stand at 100",
+  "ja": "会談が100に達している"
+ },
+ "je_te_vietnam_talks_news_0": {
+  "en": "Paris and Hanoi haven't agreed on anything yet.",
+  "ja": "パリとハノイは、まだ何一つ合意していない。"
+ },
+ "je_te_vietnam_talks_news_1": {
+  "en": "Vietnam is a free state in the French Union, on paper, and French troops have landed in the north. The south has been promised a vote.",
+  "ja": "ベトナムは紙の上ではフランス連合内の自由国となり、フランス軍が北部に上陸した。南部には投票が約束されている。"
+ },
+ "je_te_vietnam_talks_news_10": {
+  "en": "The last round of talks was broken off.",
+  "ja": "前回の交渉は打ち切られました。"
+ },
+ "je_te_vietnam_talks_news_11": {
+  "en": "France has given Hanoi an ultimatum.",
+  "ja": "フランスがハノイに最後通告を突きつけました。"
+ },
+ "je_te_vietnam_talks_news_12": {
+  "en": "The two sides share the customs house at Haiphong.",
+  "ja": "両者はハイフォンの税関を共同で使っています。"
+ },
+ "je_te_vietnam_talks_news_13": {
+  "en": "Washington has pressed France back to the table.",
+  "ja": "ワシントンがフランスに圧力をかけ、交渉の席に戻らせました。"
+ },
+ "je_te_vietnam_talks_news_14": {
+  "en": "The high commissioner has gone home, and a civilian has the office in Saigon.",
+  "ja": "高等弁務官は本国へ帰り、サイゴンではその職に文民が就いています。"
+ },
+ "je_te_vietnam_talks_news_15": {
+  "en": "The two sides man the posts on the airfield road at Haiphong together.",
+  "ja": "両者はハイフォンの飛行場への道の哨所に、共同で兵を配置しています。"
+ },
+ "je_te_vietnam_talks_news_2": {
+  "en": "Hanoi won't sign without the word independence.",
+  "ja": "ハノイは、独立という言葉がなければ署名しません。"
+ },
+ "je_te_vietnam_talks_news_3": {
+  "en": "French troops landed in the north without an agreement.",
+  "ja": "フランス軍が協定のないまま北部に上陸しました。"
+ },
+ "je_te_vietnam_talks_news_4": {
+  "en": "The high commissioner has proclaimed a republic in Saigon, and Hanoi calls it a breach of faith.",
+  "ja": "高等弁務官がサイゴンで共和国の樹立を宣言し、ハノイはこれを背信と呼んでいます。"
+ },
+ "je_te_vietnam_talks_news_5": {
+  "en": "Paris stopped the high commissioner's republic in Saigon. Hanoi has noticed.",
+  "ja": "パリは高等弁務官がサイゴンに作ろうとした共和国を止めました。ハノイはそれに気づいています。"
+ },
+ "je_te_vietnam_talks_news_6": {
+  "en": "The south voted to join Vietnam, and has joined it.",
+  "ja": "南部はベトナムへの合流を投票で決め、合流しました。"
+ },
+ "je_te_vietnam_talks_news_7": {
+  "en": "The south voted to stay out of Vietnam. Hanoi disputes the count.",
+  "ja": "南部はベトナムに加わらないことを投票で決めました。ハノイは開票結果に異議を唱えています。"
+ },
+ "je_te_vietnam_talks_news_8": {
+  "en": "The conference in France ended with a stopgap agreement on customs, schools and currency.",
+  "ja": "フランスでの会議は、関税、学校、通貨に関する暫定合意をもって終わりました。"
+ },
+ "je_te_vietnam_talks_news_9": {
+  "en": "France has put a treaty on the table.",
+  "ja": "フランスが条約案を提示しました。"
+ },
+ "je_te_vietnam_talks_reason": {
+  "en": "France and the government in Hanoi are talking about what Vietnam is to be. The talks move by #v [GetPlayer.MakeScope.ScriptValue('te_vietnam_drift')|+=0]#! a month:\\n• −2 while the high commissioner has a free hand in Saigon\\n• −1 while the Vietnamese militias are armed\\n• −1 while generals sit in the French government\\n• +1 while Trade Unions or communists sit in the French government\\n• +1 at relations of 20 or more, −1 at −40 or less\\n\\nWhen the talks reach 70, a treaty can be signed. When they fall to 35, the next clash can bring an ultimatum.",
+  "ja": "フランスとハノイの政府は、ベトナムがどうあるべきかを話し合っている。会談は毎月#v [GetPlayer.MakeScope.ScriptValue('te_vietnam_drift')|+=0]#!ずつ動く：\\n• 高等弁務官がサイゴンで自由に振る舞っている間は−2\\n• ベトナムの民兵が武装している間は−1\\n• フランスの政府に将軍がいる間は−1\\n• フランスの政府に労働組合か共産主義者がいる間は+1\\n• 関係値が20以上なら+1、−40以下なら−1\\n\\n会談が70に達すると、条約に調印できる。35まで下がると、次の衝突が最後通牒を招くことがある。"
+ },
+ "je_te_vietnam_war": {
+  "en": "The War in Indochina",
+  "ja": "インドシナ戦争"
+ },
+ "je_te_vietnam_war_end_2": {
+  "en": "France has left, and Vietnam is one independent country.",
+  "ja": "フランスは去り、ベトナムは一つの独立国となりました。"
+ },
+ "je_te_vietnam_war_end_3": {
+  "en": "France has won. Vietnam is its protectorate.",
+  "ja": "フランスが勝利しました。ベトナムはその保護国です。"
+ },
+ "je_te_vietnam_war_end_4": {
+  "en": "Vietnam has won. It is one independent country.",
+  "ja": "ベトナムが勝利しました。ベトナムは一つの独立国です。"
+ },
+ "je_te_vietnam_war_end_5": {
+  "en": "Vietnam is divided at the 17th parallel until elections, which are due in two years.",
+  "ja": "ベトナムは選挙まで北緯17度線で分断されます。選挙は2年後に予定されています。"
+ },
+ "je_te_vietnam_war_end_6": {
+  "en": "Events have overtaken the war in Indochina.",
+  "ja": "事態の推移により、インドシナ戦争は意味を失いました。"
+ },
+ "je_te_vietnam_war_end_7": {
+  "en": "The war has ended without a winner, and each side keeps what it held.",
+  "ja": "戦争は勝者のないまま終わり、双方が保持していた地を持ち続けます。"
+ },
+ "je_te_vietnam_war_news_0": {
+  "en": "The government in Hanoi has taken up arms against France.",
+  "ja": "ハノイの政府がフランスに対して武器を取りました。"
+ },
+ "je_te_vietnam_war_news_21": {
+  "en": "France has set up a State of Vietnam in Saigon, under the former emperor.",
+  "ja": "フランスはサイゴンに、元皇帝を元首とするベトナム国を樹立しました。"
+ },
+ "je_te_vietnam_war_news_22": {
+  "en": "Foreign arms are reaching the government in Hanoi's army.",
+  "ja": "外国の武器がハノイ政府の軍に届いています。"
+ },
+ "je_te_vietnam_war_news_23": {
+  "en": "The United States is paying for part of the French war.",
+  "ja": "アメリカ合衆国がフランスの戦費の一部を負担しています。"
+ },
+ "je_te_vietnam_war_news_24": {
+  "en": "One side has proposed a conference.",
+  "ja": "一方の側が会議の開催を提案しました。"
+ },
+ "je_te_vietnam_war_news_25": {
+  "en": "The last attempt at a conference came to nothing.",
+  "ja": "前回の会議開催の試みは実を結びませんでした。"
+ },
+ "je_te_vietnam_war_news_30": {
+  "en": "An armistice has been agreed. It takes effect when the fighting stops, within a few months.",
+  "ja": "休戦が合意されました。戦闘が止まった時点で、数か月以内に発効します。"
+ },
+ "je_te_vietnam_war_reason": {
+  "en": "France and Vietnam are at war over who governs Vietnam. Holding land doesn't end it: one side gives up, or both agree to an armistice at a conference. After a year of war either side can propose one.",
+  "ja": "フランスとベトナムは、誰がベトナムを統治するかをめぐって戦争状態にあります。土地の占領では終わりません。一方が降伏するか、双方が会議で休戦に合意する必要があります。開戦から1年が経つと、どちらの側も会議を提案できます。"
+ },
+ "te_vietnam.1.a": {
+  "en": "Offer them a free state in our union, and the vote.",
+  "ja": "連合内の自由国の地位と、投票を提示する。"
+ },
+ "te_vietnam.1.b": {
+  "en": "Recognize Vietnam. We aren't going back.",
+  "ja": "ベトナムを承認する。我々は元へは戻らない。"
+ },
+ "te_vietnam.1.c": {
+  "en": "The fleet sails. We have nothing to sign.",
+  "ja": "艦隊は出る。署名すべきものはない。"
+ },
+ "te_vietnam.1.d": {
+  "en": "We hold the south of Vietnam. The north is run from Hanoi by a republic that declared its independence last September, and Chinese troops still occupy it. China has agreed to leave, and our transports are on their way to take its place. The government in Hanoi is ready to talk before they arrive. It asks for recognition and for a vote on whether the south belongs to Vietnam.",
+  "ja": "我々はベトナム南部を掌握しています。北部は、昨年9月に独立を宣言した共和国がハノイから治めており、今も中国軍が占領しています。中国は撤退に同意し、我が国の輸送船団がその後を引き継ぐために向かっています。ハノイの政府は、船団の到着前に話し合う用意があります。同政府は、承認と、南部がベトナムに属するかを問う投票を求めています。"
+ },
+ "te_vietnam.1.f": {
+  "en": "From the commander of the expeditionary corps to the minister, by cipher.\\n\\nThe transports can enter the river only at the top of the tide, which leaves us three mornings. The Chinese on the quays have no orders about us, and may shoot. If Hanoi also shoots we can take the port, but I couldn't promise you the road to the capital, or the bridge on it. There are French families in the city who have been shut in their streets since the autumn. I would rather land with a signature in my pocket. Please let me know what we may sign.",
+  "ja": "派遣軍司令官より大臣へ、暗号電。\\n\\n輸送船が川に入れるのは満潮時のみで、朝の機会は三度しかありません。波止場の中国兵は我々について何の命令も受けておらず、発砲するかもしれません。ハノイ側も撃ってくるなら、港は取れますが、首都への道も、その途中の橋もお約束できません。市内には、秋から自宅の通りに閉じ込められているフランス人の家族がいます。私は署名を懐に入れて上陸したい。何に署名してよいか、お知らせください。"
+ },
+ "te_vietnam.1.t": {
+  "en": "The Fleet Off Haiphong",
+  "ja": "ハイフォン沖の艦隊"
+ },
+ "te_vietnam.10.a": {
+  "en": "File it with the others.",
+  "ja": "ほかの手紙と一緒に綴じておけ。"
+ },
+ "te_vietnam.10.b": {
+  "en": "Tell Paris to stop, and to keep talking.",
+  "ja": "パリに、手を止めて話を続けるよう伝える。"
+ },
+ "te_vietnam.10.d": {
+  "en": "The president in Hanoi has written to us again. The French have delivered an ultimatum, and the letter asks us to put to France the principles that we wrote into the Atlantic Charter. Our officers worked with these people against Japan and liked them. The European desk points out that France is the country we are counting on in Europe, and that Hanoi's leaders have friends in Moscow.",
+  "ja": "ハノイの大統領が、再び我が国に書簡を寄せました。フランスが最後通牒を突きつけたので、我々が大西洋憲章に記した原則をフランスに訴えてほしいというのです。我が国の将校たちは日本を相手に彼らとともに働き、好感を持っていました。欧州担当部局は、フランスは我が国がヨーロッパで頼りにしている国であり、ハノイの指導者にはモスクワに友人がいると指摘しています。"
+ },
+ "te_vietnam.10.f": {
+  "en": "Office memorandum. Subject: correspondence from Hanoi.\\n\\nThe file holds several earlier letters to the President. None was answered. Two carry the note \\\"no action\\\", and one was sent to the Far Eastern office, which sent it to the European office, which sent it back.\\n\\nThe present letter quotes our Declaration of Independence. The quotation is accurate.\\n\\nThe desk recommends that we don't reply, as a reply would tell the writer that the letters arrive. The undersigned wishes it recorded that the last Americans to visit Hanoi were given a dinner.",
+  "ja": "省内覚書。件名：ハノイからの通信。\\n\\nこのファイルには、大統領宛ての以前の書簡が数通ある。いずれも返答していない。2通には「措置不要」の書き込みがあり、1通は極東局に回され、極東局は欧州局に回し、欧州局はそれを送り返した。\\n\\n今回の書簡は我が国の独立宣言を引用している。引用は正確である。\\n\\n担当部局は返信しないことを勧告する。返信すれば、手紙が届いていることを差出人に知らせることになる。下名は、最後にハノイを訪れたアメリカ人たちが晩餐でもてなされたことを、記録に留めたい。"
+ },
+ "te_vietnam.10.t": {
+  "en": "Letters From Hanoi",
+  "ja": "ハノイからの手紙"
+ },
+ "te_vietnam.11.a": {
+  "en": "Leave the cities. We fight from the hills.",
+  "ja": "都市を捨てる。丘陵から戦うのだ。"
+ },
+ "te_vietnam.11.b": {
+  "en": "Hold Hanoi, whatever it costs.",
+  "ja": "いかなる犠牲を払ってもハノイを守る。"
+ },
+ "te_vietnam.11.d": {
+  "en": "The war has begun. In Hanoi our people are fighting from house to house behind walls of furniture, to hold the French while the government gets out. The plan is to give up the cities, move everything that can be carried into the hills of the northwest, and wear the enemy down from there. Some commanders want to hold Hanoi, where the world can see us.",
+  "ja": "戦争が始まりました。ハノイでは、政府が脱出する間フランス軍を食い止めるため、我々の仲間が家具を積んだ壁の陰で、家から家へと戦っています。都市を放棄し、運べるものはすべて北西の丘陵地帯へ移し、そこから敵を消耗させる計画です。一部の司令官は、世界の目が届くハノイを守り抜きたいと考えています。"
+ },
+ "te_vietnam.11.f": {
+  "en": "The press went in eleven pieces. The heaviest was the bed, which eight men carried on poles, and they changed over at each kilometer stone because after that nobody's shoulder was any good. The type went in rice baskets, a letter to a basket, with a boy walking beside each one so that they couldn't be mixed up. At the second ferry the boy with the \\\"n\\\" fell in, and was pulled out still holding his basket by the rim. They set the machine up again under a roof of palm leaves, and printed a page to see what was missing.",
+  "ja": "印刷機は11の部品に分けて運ばれた。最も重いのは台盤で、8人が棒に吊るして担ぎ、1キロの里程標ごとに交代した。それを過ぎると誰の肩も使い物にならなくなるからだ。活字は米籠に入れ、一つの籠に一文字ずつ、混ざらないように籠ごとに少年が一人付き添った。二つ目の渡し場で「n」の係の少年が川に落ち、籠の縁をつかんだまま引き上げられた。椰子の葉の屋根の下で機械を組み直し、何が欠けたかを確かめるために1ページ刷った。"
+ },
+ "te_vietnam.11.t": {
+  "en": "The Road to the Hills",
+  "ja": "丘陵への道"
+ },
+ "te_vietnam.12.a": {
+  "en": "Bring him home as head of a State of Vietnam.",
+  "ja": "ベトナム国の元首として帰国させる。"
+ },
+ "te_vietnam.12.b": {
+  "en": "Emperors don't end wars. Talk to Hanoi.",
+  "ja": "皇帝に戦争は終わらせられない。ハノイと話す。"
+ },
+ "te_vietnam.12.c": {
+  "en": "We need regiments, and we have a colony already.",
+  "ja": "必要なのは連隊だ。植民地ならもうある。"
+ },
+ "te_vietnam.12.d": {
+  "en": "The former emperor, who gave up his throne to the republic in Hanoi, now lives abroad and is tired of hotels. He could lead a Vietnamese state that isn't Hanoi's, with a flag, an army and a seat in our union. The south would belong to it, which we refused to give to the other side. We would be fighting for a Vietnamese government, and could ask the Americans to notice.",
+  "ja": "ハノイの共和国に帝位を譲り渡した元皇帝は、今は外国で暮らし、ホテル住まいに飽きています。彼はハノイのものではないベトナム国家を、旗と軍と我が連合の議席を備えて率いることができます。南部はその国に属することになります。相手側には渡すのを拒んだ南部です。我々はベトナムの政府のために戦うことになり、アメリカに目を向けてもらうこともできるでしょう。"
+ },
+ "te_vietnam.12.f": {
+  "en": "Heard on the terrace of a Saigon hotel.\\n\\nA rubber broker: \\\"An emperor is good for prices.\\\"\\n\\nA lieutenant on leave: \\\"Will he bring any battalions?\\\"\\n\\nA lawyer who had been asked to be a minister: \\\"I've asked them which ministry has a door I can lock without a Frenchman having the other key.\\\"\\n\\nA waiter, asked for his opinion by the lieutenant: \\\"He was emperor when I was a boy, sir, and he was very good at tennis.\\\"\\n\\nThe broker again: \\\"You see? Everybody has heard of him.\\\"",
+  "ja": "サイゴンのホテルのテラスで聞こえた話。\\n\\nゴム仲買人：「皇帝は相場にいい」\\n\\n休暇中の中尉：「大隊は連れて来るのかね」\\n\\n大臣就任を打診された弁護士：「フランス人が合鍵を持たずに、私が扉に鍵をかけられる省はどれかと聞いてやったよ」\\n\\n中尉に意見を求められた給仕：「私が子供の頃の皇帝陛下です。テニスがたいそうお上手でした」\\n\\n再び仲買人：「ほらね。誰でも知っている」"
+ },
+ "te_vietnam.12.t": {
+  "en": "The Emperor Abroad",
+  "ja": "国外の皇帝"
+ },
+ "te_vietnam.13.a": {
+  "en": "Recognize them, and send what they ask for.",
+  "ja": "承認し、求めるものを送る。"
+ },
+ "te_vietnam.13.b": {
+  "en": "Recognize them. We need our guns.",
+  "ja": "承認はする。だが銃は我々に必要だ。"
+ },
+ "te_vietnam.13.c": {
+  "en": "It isn't our war.",
+  "ja": "これは我々の戦争ではない。"
+ },
+ "te_vietnam.13.d": {
+  "en": "The government of Vietnam has been fighting France for two years from the hills, and it has asked us for recognition and arms. Its leaders are communists, and its people have carried on the war mostly with captured rifles. Sending guns would cost us money and any goodwill that we have in Paris. Recognition by itself would cost less, and they would remember that it was all we sent.",
+  "ja": "ベトナム政府は2年にわたって丘陵からフランスと戦っており、我が国に承認と武器を求めています。指導者は共産主義者で、人々は主に鹵獲した小銃で戦争を続けてきました。武器を送れば、資金と、パリで得ているわずかな好意を失います。承認だけなら代償は小さく済みますが、彼らは我が国が寄こしたのはそれだけだったと覚えているでしょう。"
+ },
+ "te_vietnam.13.f": {
+  "en": "What the Vietnamese comrades ask for, with their remarks:\\n\\nMortars, because a mortar can be carried by four people and a field gun can't.\\nShells of one caliber only, whichever we have most of, as the porters can't read the crates in the dark.\\nTrucks if there are any. If there are none, bicycles, which take 200 kilograms when the saddle is off and a pole is lashed to the handlebar.\\nQuinine.\\nPaper, for schoolbooks.\\nNo advisers over fifty, on account of the paths.",
+  "ja": "ベトナムの同志たちが求めるものと、その注記：\\n\\n迫撃砲。迫撃砲は4人で運べるが、野砲は運べないため。\\n砲弾は口径を一つに絞り、こちらに最も多くあるものを。運び手は暗闇で箱の表示が読めないため。\\nトラックがあればトラック。なければ自転車。サドルを外してハンドルに棒を縛りつければ200キロ運べる。\\nキニーネ。\\n教科書用の紙。\\n50歳を超える顧問は不要。山道のため。"
+ },
+ "te_vietnam.13.t": {
+  "en": "A Request From the Hills",
+  "ja": "丘陵からの要請"
+ },
+ "te_vietnam.14.a": {
+  "en": "Pay. They're holding a line for us.",
+  "ja": "支払う。彼らは我々のために戦線を支えている。"
+ },
+ "te_vietnam.14.b": {
+  "en": "No money. Hold a conference.",
+  "ja": "金は出さない。会議を開け。"
+ },
+ "te_vietnam.14.c": {
+  "en": "It's France's war, and France can pay for it.",
+  "ja": "これはフランスの戦争だ。支払いもフランスがすればよい。"
+ },
+ "te_vietnam.14.d": {
+  "en": "France is spending more on its war in Vietnam than it can afford, and has asked us to pay for part of it. Paris says that this has stopped being a colonial war, since the enemy is communist. The Pentagon would like the French army kept in Europe, and thinks that paying is the way to get it back there. Others here say that we'd be buying a share in somebody else's empire.",
+  "ja": "フランスはベトナムでの戦争に、負担しきれないほどの費用を注ぎ込んでおり、我が国にその一部の支払いを求めています。パリは、敵が共産主義者である以上、これはもはや植民地戦争ではないと言っています。ペンタゴンはフランス軍をヨーロッパに置いておきたいと考え、支払うことが彼らを呼び戻す道だと見ています。一方、他人の帝国の株を買うようなものだと言う者もいます。"
+ },
+ "te_vietnam.14.f": {
+  "en": "Questions put to the French military mission, with the answers received.\\n\\nHow long will the equipment be needed? Until the end.\\n\\nWhen is the end expected? After the next dry season. This was also the answer last year.\\n\\nWill the equipment be given to Vietnamese troops? Some of it will, when there are officers to sign for it.\\n\\nWhat should we tell Congress that it is for? The mission suggests \\\"Indochina\\\". It asks us to avoid the word \\\"colony\\\".\\n\\nAre there any spare parts left from the last shipment? The mission will check.",
+  "ja": "フランス軍事使節団への質問と、得られた回答。\\n\\n装備はいつまで必要か。終結まで。\\n\\n終結はいつと見込むか。次の乾季の後。昨年の回答もこれだった。\\n\\n装備はベトナム人部隊に渡されるのか。受領の署名をする将校がいれば、一部は渡される。\\n\\n議会には何のためと説明すべきか。使節団は「インドシナ」を勧める。「植民地」という語は避けてほしいとのこと。\\n\\n前回の船積みの予備部品は残っているか。使節団が確認する。"
+ },
+ "te_vietnam.14.t": {
+  "en": "The Bill for Indochina",
+  "ja": "インドシナの請求書"
+ },
+ "te_vietnam.15.a": {
+  "en": "Ask for a conference.",
+  "ja": "会議を求める。"
+ },
+ "te_vietnam.15.b": {
+  "en": "One more plan, and one more general.",
+  "ja": "作戦をもう一つ、将軍をもう一人。"
+ },
+ "te_vietnam.15.c": {
+  "en": "Let Saigon's own army do the fighting.",
+  "ja": "戦いはサイゴン自身の軍に任せる。"
+ },
+ "te_vietnam.15.d": {
+  "en": "The war in Vietnam doesn't end, and people have found a name for it. Conscripts aren't sent there, so it is fought by professionals, legionnaires and Africans, and most of the country hears of it only when the budget is read. The dockers do hear of it, because they load the ships. The generals have a new plan, as they did last time.",
+  "ja": "ベトナムの戦争は終わらず、人々はそれに呼び名をつけました。徴集兵は送られないので、戦うのは職業軍人と外人部隊兵とアフリカ兵であり、国民の大半がこの戦争を耳にするのは予算が読み上げられる時だけです。港湾労働者は耳にします。船に積み込むのは彼らだからです。将軍たちには新しい作戦があります。前回もそうでした。"
+ },
+ "te_vietnam.15.f": {
+  "en": "To the editor. My son is a sergeant in Tonkin. I don't write about politics, and my husband says I shouldn't write at all. I would only like your newspaper to know that when his battalion came through Marseille the coffins were unloaded at night, and we were asked to use the other gate. On the tram home a man told me that I ought to be ashamed of the war. I said that I'd never been asked about it. If the government has a reason for its being so far away and so long, I would like to see it printed, on any page.",
+  "ja": "編集者様。息子はトンキンで軍曹をしております。私は政治について書くような者ではありませんし、夫はそもそも書くなと申します。ただ、貴紙に知っておいていただきたいのです。息子の大隊がマルセイユを通った時、棺は夜のうちに下ろされ、私たちは別の門を使うように言われました。帰りの路面電車で、ある男が私に、あの戦争を恥じるべきだと言いました。誰にも意見を聞かれたことはありません、と答えました。こんなに遠く、こんなに長く続けることに政府の理由があるのなら、何面でも構いませんから、活字で読みたいのです。"
+ },
+ "te_vietnam.15.t": {
+  "en": "The Dirty War",
+  "ja": "汚い戦争"
+ },
+ "te_vietnam.16.a": {
+  "en": "We'll come and hear them out.",
+  "ja": "出向いて、言い分を聞こう。"
+ },
+ "te_vietnam.16.b": {
+  "en": "Not while there is still something to win.",
+  "ja": "まだ勝ち取れるものがあるうちは行かない。"
+ },
+ "te_vietnam.16.d": {
+  "en": "The other side has told us, through a neutral embassy, that it would come to a conference on the war in Vietnam. It asks for no conditions beforehand and promises nothing. Going would tell our soldiers that the end is being arranged somewhere else. Staying away means another year like the last one.",
+  "ja": "相手側は中立国の大使館を通じて、ベトナム戦争に関する会議に出席する用意があると伝えてきました。事前の条件は求めず、何も約束していません。出席すれば、我が兵士たちに、終結はどこか別の場所で取り決められていると告げることになります。欠席すれば、去年と同じ1年がまた続きます。"
+ },
+ "te_vietnam.16.f": {
+  "en": "\\\"They'll meet us in a neutral city. They don't mind which.\\\"\\n\\n\\\"Do they say what they want?\\\"\\n\\n\\\"They say that they're prepared to listen.\\\"\\n\\n\\\"That is what we said when we asked them.\\\"\\n\\n\\\"Yes. I think they have kept the letter.\\\"\\n\\n\\\"How many delegates?\\\"\\n\\n\\\"Nine. They ask that there should be no shared entrance.\\\"\\n\\n\\\"And the fighting, while we talk?\\\"\\n\\n\\\"It goes on. They were clear about that, and I didn't think you'd want me to argue.\\\"",
+  "ja": "「中立の都市で会うそうです。どこでも構わないと」\\n\\n「何が望みか言っているのか」\\n\\n「話を聞く用意がある、と」\\n\\n「それは、こちらから打診した時に我々が言った言葉だ」\\n\\n「ええ。あの手紙を取っておいたのでしょう」\\n\\n「代表は何人だ」\\n\\n「9人です。出入口は共用にしないでほしいそうです」\\n\\n「話している間、戦闘は」\\n\\n「続きます。そこははっきりしていましたし、大臣が私に反論させたいとは思いませんでした」"
+ },
+ "te_vietnam.16.t": {
+  "en": "A Place at the Table",
+  "ja": "会議の席"
+ },
+ "te_vietnam.17.a": {
+  "en": "Offer them the north, and a line at the 17th parallel.",
+  "ja": "北部と、北緯17度の線を提示する。"
+ },
+ "te_vietnam.17.b": {
+  "en": "Leave Vietnam to the Vietnamese.",
+  "ja": "ベトナムはベトナム人に任せる。"
+ },
+ "te_vietnam.17.c": {
+  "en": "Walk out. We can do better in the field.",
+  "ja": "席を立つ。戦場でならもっと得られる。"
+ },
+ "te_vietnam.17.d": {
+  "en": "The conference on Vietnam has begun, and the generals of both sides have been bent over the same map for a week. They have agreed that the armies must be pulled apart, and that a line is easier to police than a patchwork. If Hanoi takes the north and a separate government the south, with elections in two years to join them again, we could leave with something. We could also just leave.",
+  "ja": "ベトナムに関する会議が始まり、双方の将軍たちはこの1週間、同じ地図に身をかがめています。両軍を引き離すべきであること、まだら模様の地域より一本の線のほうが監視しやすいことでは一致しました。ハノイが北部を、別の政府が南部を取り、2年後に再統一のための選挙を行うなら、我々は何かを得て引き揚げられます。ただ引き揚げることもできます。"
+ },
+ "te_vietnam.17.f": {
+  "en": "The map had come from a school, and somebody had to rub out the rice yields first. They started with a colonel's pencil at the 13th parallel, and it moved up by a river each afternoon. A Vietnamese officer with a bad cough held the ruler. On the fourth day a French captain remarked that he had been shot at from the hill under his thumb. The officer looked, coughed, and said that he remembered the hill, and that it had no water. After this they went rather faster. The line crossed one railroad, one highway and a village, and they agreed that the village could be asked later.",
+  "ja": "地図は学校から持ってきたもので、まず誰かが米の収穫高を消さねばならなかった。彼らは北緯13度線に大佐の鉛筆を置くところから始め、線は毎日午後になると川一つ分ずつ北へ上がっていった。ひどい咳をするベトナムの将校が定規を押さえた。4日目、フランスの大尉が、彼の親指の下の丘から撃たれたことがあると言った。将校は目を凝らし、咳をし、あの丘は覚えている、水がない、と言った。それからは少し早く進んだ。線は鉄道1本と幹線道路1本と村一つを横切り、村には後で意見を聞けばよいということで一致した。"
+ },
+ "te_vietnam.17.t": {
+  "en": "The Conference Table",
+  "ja": "会議のテーブル"
+ },
+ "te_vietnam.18.a": {
+  "en": "Take the north. The rest will vote.",
+  "ja": "北部を取る。残りは投票で決まる。"
+ },
+ "te_vietnam.18.b": {
+  "en": "We fought for all of it, and we'll have it.",
+  "ja": "全土のために戦ったのだ。全土を手に入れる。"
+ },
+ "te_vietnam.18.d": {
+  "en": "The French offer us the north of the country and an army that goes home. The south would have its own government until elections in two years, and everyone expects us to win those. Our people in the south hold whole provinces and would have to give them up. Our friends abroad advise us to take it. None of them can say what happens if the elections aren't held.",
+  "ja": "フランスは我々に、国の北半分と、本国へ帰る軍を提示しています。南部は2年後の選挙まで独自の政府を持ち、その選挙は我々が勝つと誰もが見ています。南部の仲間は複数の省を丸ごと掌握していますが、それを明け渡さなければなりません。国外の友は受け入れを勧めています。しかし選挙が行われなかったらどうなるのか、誰も言えません。"
+ },
+ "te_vietnam.18.f": {
+  "en": "We are the last village before the river. The officer who came to explain it was polite, and drew it for us in the dust. This bank is one zone and that bank is another, for two years. I asked him about the fields, because ours are over there. He wrote that down. My brother is going north with his company and has left me his good knife. He held up two fingers from the boat, and everyone on the bank was doing it, so that you'd have thought they were all ordering beer. I've put his rice in the jar with the lid. It keeps for two years if it stays dry.",
+  "ja": "うちは川の手前の最後の村です。説明に来た将校は丁寧な人で、土の上に絵を描いてくれました。2年間、こっちの岸が一つの地区、あっちの岸が別の地区になるそうです。うちの畑は向こう岸にあるのでどうなるのかと聞くと、書き留めていきました。兄は中隊と一緒に北へ行くので、いい包丁を私に置いていきました。舟の上から兄は指を2本立て、岸の誰もがそうしていたので、みんなでビールを注文しているように見えました。兄の分の米は蓋つきの甕に入れました。湿気さえなければ2年は持ちます。"
+ },
+ "te_vietnam.18.t": {
+  "en": "The Seventeenth Parallel",
+  "ja": "北緯17度線"
+ },
+ "te_vietnam.19.a": {
+  "en": "There will be no elections with Hanoi.",
+  "ja": "ハノイとの選挙は行わない。"
+ },
+ "te_vietnam.19.b": {
+  "en": "Hold them, and accept what they say.",
+  "ja": "選挙を行い、その結果を受け入れる。"
+ },
+ "te_vietnam.19.c": {
+  "en": "Ask for two more years.",
+  "ja": "あと2年の猶予を求める。"
+ },
+ "te_vietnam.19.d": {
+  "en": "Two years ago the conference promised elections to join the two Vietnams again. We never signed that promise. Hanoi has written to propose a date, and expects to win: it has more people than we do, and it counts its own votes. Refusing will be called a breach of the agreement by everyone who did sign it. Our friends abroad would understand.",
+  "ja": "2年前、会議は二つのベトナムを再統一する選挙を約束しました。我々はその約束に署名していません。ハノイは書簡で日取りを提案してきており、勝つつもりでいます。人口は我が方より多く、票も自分で数えるのです。拒否すれば、署名した国すべてから協定違反と呼ばれるでしょう。国外の友は理解してくれるはずです。"
+ },
+ "te_vietnam.19.d_again": {
+  "en": "The two years that we asked for are over, and Hanoi has written again to propose a date for elections to join the two Vietnams. We never signed the promise to hold them. Hanoi expects to win: it has more people than we do, and it counts its own votes. Refusing will be called a breach of the agreement by everyone who did sign it. Our friends abroad would understand.",
+  "ja": "我々が求めた2年が過ぎ、ハノイは再び書簡で、二つのベトナムを再統一する選挙の日取りを提案してきました。我々は選挙を行うという約束に署名していません。ハノイは勝つつもりでいます。人口は我が方より多く、票も自分で数えるのです。拒否すれば、署名した国すべてから協定違反と呼ばれるでしょう。国外の友は理解してくれるはずです。"
+ },
+ "te_vietnam.19.f": {
+  "en": "Asked in the market at Hue whether there should be elections.\\n\\nA cloth seller: \\\"My sister is on the other side. If I vote, will they let her visit?\\\"\\n\\nA Catholic from Tonkin, who came south with her parish: \\\"I've voted already, with my feet.\\\"\\n\\nA student: \\\"Of course there should. I'd like to know who'll be holding the box.\\\"\\n\\nA policeman: \\\"Nobody here is interested in elections.\\\"\\n\\nThe student, when the policeman had passed: \\\"Put me down as a cloth seller.\\\"",
+  "ja": "選挙を行うべきか、フエの市場で聞いた。\\n\\n布売りの女：「姉は向こう側にいるんです。私が投票したら、姉は会いに来させてもらえますか」\\n\\n教区ごと南へ来た、トンキン出身のカトリックの女：「投票ならもうしました。足でね」\\n\\n学生：「もちろん行うべきです。誰が投票箱を持つのかは知りたいですが」\\n\\n警官：「ここでは誰も選挙に興味はない」\\n\\n警官が通り過ぎた後の学生：「僕は布売りということにしておいてください」"
+ },
+ "te_vietnam.19.t": {
+  "en": "The Elections of Two Vietnams",
+  "ja": "二つのベトナムの選挙"
+ },
+ "te_vietnam.2.a": {
+  "en": "Sign. They can land, and they will leave.",
+  "ja": "調印する。上陸はさせるが、いずれ去る。"
+ },
+ "te_vietnam.2.b": {
+  "en": "We will sign when it says independence.",
+  "ja": "独立と書かれれば調印する。"
+ },
+ "te_vietnam.2.c": {
+  "en": "No French soldier lands in Tonkin.",
+  "ja": "フランス兵は一人たりともトンキンに上陸させない。"
+ },
+ "te_vietnam.2.d": {
+  "en": "France will recognize Vietnam as a free state with its own government, army and finances, inside a French Union. It will let the south vote on joining us. In return its troops land in the north without a fight and stay for five years. The word independence isn't in the text. Our soldiers have few rifles, and Tonkin has barely come through a famine.",
+  "ja": "フランスは、ベトナムを、独自の政府と軍と財政を持つ、フランス連合内の自由国として承認します。また、南部が我々に合流するかを投票で決めることも認めます。その見返りに、フランス軍は戦わずに北部へ上陸し、5年間駐留します。文書には独立という言葉がありません。我が兵には小銃がわずかしかなく、トンキンは飢饉をかろうじて切り抜けたばかりです。"
+ },
+ "te_vietnam.2.f": {
+  "en": "Little sister, I went to the theater square with the whole school to hear the government explain itself. It said we would have the French for five years, and that the Chinese had once stayed for a thousand. People were quiet for a while after that. Then somebody near the steps asked who would count the five years, and nobody on the platform answered him. My headmaster thinks it is a clever paper. My eldest pupils have stopped coming to class and are drilling with bamboo poles by the lake. Send thread if you can find any.",
+  "ja": "妹へ。学校じゅうで劇場の広場へ行き、政府の説明を聞きました。フランス人は5年いるが、かつて中国人は千年いたのだと言っていました。皆はしばらく黙っていました。それから階段のそばの誰かが、その5年は誰が数えるのかと尋ね、壇上の人は誰も答えませんでした。校長先生は賢い文書だと考えています。年長の生徒たちは授業に来なくなり、湖のそばで竹槍の訓練をしています。糸が手に入ったら送ってください。"
+ },
+ "te_vietnam.2.t": {
+  "en": "The Fifteen Thousand",
+  "ja": "1万5000人"
+ },
+ "te_vietnam.3.a": {
+  "en": "Proclaim it. Saigon has always been ours.",
+  "ja": "宣言させる。サイゴンはずっと我々のものだ。"
+ },
+ "te_vietnam.3.b": {
+  "en": "Forbid it. The south is for the talks to settle.",
+  "ja": "禁じる。南部は会談で決めることだ。"
+ },
+ "te_vietnam.3.c": {
+  "en": "Hold a vote in the south now, and keep to the result.",
+  "ja": "今すぐ南部で投票を行い、結果に従う。"
+ },
+ "te_vietnam.3.d": {
+  "en": "Our high commission in Saigon hasn't waited for the vote on the south. It has found a doctor to be president and a council of planters and notables to elect them, and wants to proclaim a Republic of Cochinchina while Hanoi's delegation is on its way to Paris. The settlers and the rubber companies support the idea. Hanoi will say that we have broken our word.",
+  "ja": "サイゴンの我が高等弁務官府は、南部の投票を待ちませんでした。大統領にする医師と、大統領を選ぶ地主と名士の評議会を見つけ出し、ハノイの代表団がパリへ向かっている間にコーチシナ共和国を宣言しようとしています。入植者とゴム会社はこの案を支持しています。ハノイは、我々が約束を破ったと言うでしょう。"
+ },
+ "te_vietnam.3.d_unsigned": {
+  "en": "Our high commission in Saigon has a plan for the south. It has found a doctor to be president and a council of planters and notables to elect them, and wants to proclaim a Republic of Cochinchina before Hanoi's delegation reaches Paris. The settlers and the rubber companies support the idea. We have signed nothing with Hanoi, but it counts the south as part of Vietnam.",
+  "ja": "サイゴンの我が高等弁務官府には、南部についての案があります。大統領にする医師と、大統領を選ぶ地主と名士の評議会を見つけ出し、ハノイの代表団がパリに着く前にコーチシナ共和国を宣言しようとしています。入植者とゴム会社はこの案を支持しています。我々はハノイと何も調印していませんが、ハノイは南部をベトナムの一部とみなしています。"
+ },
+ "te_vietnam.3.f": {
+  "en": "Wanted for the ceremony, by the end of the week:\\n\\nA flag, since the one proposed on Monday turned out to belong to a shipping line.\\nForty chairs for the council, which has no hall yet and will meet in the opera.\\nA national anthem, to be short, because the band has three days to learn it.\\nTwo translators, as the president's speech was written in French.\\nA decree saying what the new republic may do without asking the high commissioner. The legal office reports that it has nothing to put in it so far.",
+  "ja": "式典のために週末までに必要なもの：\\n\\n旗一枚。月曜に提案されたものは、ある海運会社の旗だと判明したため。\\n評議会用の椅子40脚。議場がまだないので、会議は歌劇場で開く。\\n国歌一曲。楽隊の練習期間が3日しかないので短いもの。\\n通訳2名。大統領の演説がフランス語で書かれているため。\\n高等弁務官の許可なしに新共和国ができることを定める政令一本。法務部の報告では、今のところ盛り込むべきことは何もない。"
+ },
+ "te_vietnam.3.t": {
+  "en": "A Republic in Saigon",
+  "ja": "サイゴンの共和国"
+ },
+ "te_vietnam.4.a": {
+  "en": "Sign what we have agreed. The rest can wait.",
+  "ja": "合意した分に調印する。残りは後でよい。"
+ },
+ "te_vietnam.4.b": {
+  "en": "Offer a real treaty, for the whole country.",
+  "ja": "国全体についての本物の条約を提示する。"
+ },
+ "te_vietnam.4.c": {
+  "en": "Send them home. This is going nowhere.",
+  "ja": "帰らせる。これでは埒が明かない。"
+ },
+ "te_vietnam.4.d": {
+  "en": "The Vietnamese delegation has been in the palace at Fontainebleau all summer, and the conference has settled the schools, the customs and the currency, and nothing else. The delegates won't sign without the south, and won't give up a foreign ministry of their own. They are packing. Their president has stayed behind in Paris and will still put a signature to something.",
+  "ja": "ベトナム代表団は夏の間ずっとフォンテーヌブロー宮殿に滞在し、会議は学校と関税と通貨については決着しましたが、それ以外は何も決まっていません。代表たちは南部なしには調印せず、独自の外務省も手放しません。彼らは荷造りをしています。大統領はパリに残っており、今も何かしらには署名する用意があります。"
+ },
+ "te_vietnam.4.d_voted": {
+  "en": "The Vietnamese delegation has been in the palace at Fontainebleau all summer, and the conference has settled the schools, the customs and the currency, and nothing else. The south has already voted to join Vietnam, so nobody argues about that anymore. The delegates won't give up a foreign ministry of their own. They are packing. Their president has stayed behind in Paris and will still put a signature to something.",
+  "ja": "ベトナム代表団は夏の間ずっとフォンテーヌブロー宮殿に滞在し、会議は学校と関税と通貨については決着しましたが、それ以外は何も決まっていません。南部はすでにベトナムへの合流を投票で決めたので、その点を争う者はもういません。代表たちは独自の外務省を手放しません。彼らは荷造りをしています。大統領はパリに残っており、今も何かしらには署名する用意があります。"
+ },
+ "te_vietnam.4.f": {
+  "en": "\\\"Then we agree on customs.\\\"\\n\\n\\\"We agree on a customs union. You have written customs regime.\\\"\\n\\n\\\"It's the same thing.\\\"\\n\\n\\\"If it's the same thing, you can take ours.\\\"\\n\\n\\\"I would have to telephone.\\\"\\n\\n\\\"You telephoned about 'free' in July.\\\"\\n\\n\\\"And I was told that free was acceptable, provided it wasn't explained.\\\"\\n\\n\\\"We would like it explained.\\\"\\n\\n\\\"So would I. Shall we say customs arrangements, and leave the other matter to the ministers?\\\"",
+  "ja": "「では、関税については合意ですね」\\n\\n「合意したのは関税同盟です。そちらは関税制度と書いている」\\n\\n「同じことでしょう」\\n\\n「同じことなら、こちらの言葉を使っていただきたい」\\n\\n「電話で確認しなければ」\\n\\n「7月には『自由』のことで電話なさいましたね」\\n\\n「そして、説明しないのであれば自由でよいと言われました」\\n\\n「説明していただきたいのですが」\\n\\n「私もです。関税に関する取り決め、ということにして、もう一方の件は大臣方に任せませんか」"
+ },
+ "te_vietnam.4.t": {
+  "en": "The Conference at Fontainebleau",
+  "ja": "フォンテーヌブロー会議"
+ },
+ "te_vietnam.5.a": {
+  "en": "Sign it. We have one country, and time.",
+  "ja": "調印する。国は一つになり、時間もある。"
+ },
+ "te_vietnam.5.b": {
+  "en": "One word is missing. Put independence in.",
+  "ja": "一語足りない。独立と書き入れよ。"
+ },
+ "te_vietnam.5.c": {
+  "en": "We didn't leave one empire to join a union.",
+  "ja": "帝国を抜けて連合に入るためではない。"
+ },
+ "te_vietnam.5.d": {
+  "en": "France has put a treaty on the table. Vietnam would be one country from the Chinese border to the Mekong, with its own government, army and courts. It would also be a member of the French Union, with its currency and foreign policy decided together with Paris, and France would keep its bases. Our southern committees say that they haven't fought for a year to become a member of something.",
+  "ja": "フランスが条約案を示しました。ベトナムは中国との国境からメコン川に至る一つの国となり、独自の政府と軍と裁判所を持ちます。同時にフランス連合の一員でもあり、通貨と外交政策はパリと共同で決め、フランスは基地を保持します。南部の委員会は、何かの一員になるために1年戦ってきたのではないと言っています。"
+ },
+ "te_vietnam.5.f": {
+  "en": "Notes on the draft, for the cabinet.\\n\\nArticle 1 gives us the south. Read it to the southern delegates first, and slowly, because they won't be listening by Article 4.\\n\\nArticle 4 lets us send envoys abroad \\\"in agreement with the Union\\\". We asked who speaks for the Union. We were told the President of the French Republic.\\n\\nArticle 9 is the bases. There are four, and the leases have no end date. The French side says that this is an oversight, and has said so in three drafts.\\n\\nArticle 12 is about archaeology and is excellent.",
+  "ja": "草案に関する覚書（閣議用）。\\n\\n第1条は南部を我々に与える。まず南部の代表に、ゆっくりと読み聞かせること。第4条まで来れば、彼らはもう聞いていないだろう。\\n\\n第4条は「連合との合意により」使節を外国に送ることを認めている。誰が連合を代表するのかと尋ねたところ、フランス共和国大統領との回答だった。\\n\\n第9条は基地について。基地は4か所で、租借に期限がない。フランス側は記載漏れだと言っており、3回の草案にわたってそう言い続けている。\\n\\n第12条は考古学についてであり、すばらしい内容である。"
+ },
+ "te_vietnam.5.t": {
+  "en": "The French Treaty",
+  "ja": "フランスの条約"
+ },
+ "te_vietnam.6.a": {
+  "en": "The union has no independent members.",
+  "ja": "連合に独立した構成国などない。"
+ },
+ "te_vietnam.6.b": {
+  "en": "Write the word, and sign.",
+  "ja": "その言葉を書き、調印する。"
+ },
+ "te_vietnam.6.c": {
+  "en": "Offer them a vote on it in five years.",
+  "ja": "5年後に住民投票を行うと提案する。"
+ },
+ "te_vietnam.6.d": {
+  "en": "Hanoi accepts nearly everything in our treaty and won't sign it. It wants the text to call Vietnam independent. The colonial ministry says that a union of independent countries isn't a union, and that Algiers, Tunis and Rabat will be reading the same text. The delegation offers us bases, trade and French schools if we can bring ourselves to write the word.",
+  "ja": "ハノイは我が国の条約のほぼすべてを受け入れていますが、調印しようとしません。文面にベトナムを独立国と明記するよう求めています。植民地省は、独立国の連合など連合ではないし、アルジェ、チュニス、ラバトも同じ文面を読むことになると言っています。代表団は、我々がその一語を書き込めるなら、基地と貿易とフランス語学校を提供すると申し出ています。"
+ },
+ "te_vietnam.6.f": {
+  "en": "The secretary had typed the page four times, and each time it came back with one line struck out. One copy made Vietnam a free state. The next made it a state that would freely determine itself. Monday's called it a sovereign member, and somebody had put a question mark beside \\\"sovereign\\\" in green ink, which was the minister's color. The last left a blank and a note asking whether there was a word in Vietnamese that would do. She telephoned the School of Oriental Languages, where they told her that there was one, and spelled it.",
+  "ja": "秘書官はそのページを4度打ち直し、そのたびに1行が消されて戻ってきた。ある版ではベトナムは自由国だった。次の版では、自由に自らの道を決定する国となった。月曜の版は主権を持つ一員と呼び、「主権」の脇には、大臣の色である緑のインクで誰かが疑問符をつけていた。最後の版は空欄にして、用の足りるベトナム語の単語はないかという付箋がついていた。彼女は東洋語学校に電話した。ひとつあると言われ、綴りを教わった。"
+ },
+ "te_vietnam.6.t": {
+  "en": "The Missing Word",
+  "ja": "欠けた一語"
+ },
+ "te_vietnam.7.a": {
+  "en": "Give them two hours to clear the city.",
+  "ja": "2時間以内に市から退去させよ。"
+ },
+ "te_vietnam.7.b": {
+  "en": "Share the customs house. It's motor oil.",
+  "ja": "税関を共有する。たかがモーター油だ。"
+ },
+ "te_vietnam.7.c": {
+  "en": "Recall the admiral, and keep the troops in barracks.",
+  "ja": "提督を呼び戻し、兵は兵舎に留める。"
+ },
+ "te_vietnam.7.d": {
+  "en": "Our patrol at Haiphong has seized a junk carrying contraband, and Vietnamese militia have seized the patrol. Both sides claim the harbor's customs, and there is now shooting in the streets around the station. The high commissioner's office wants to use this to teach Hanoi a lesson. The colonel on the spot has a cruiser in the river and asks what terms to give.",
+  "ja": "ハイフォンで我が巡視隊が密輸品を積んだジャンク船を拿捕し、ベトナムの民兵がその巡視隊を拘束しました。双方が港の関税徴収権を主張し、今や税関支署の周辺の街路で銃撃が起きています。高等弁務官府は、これを機にハノイに思い知らせたいと考えています。現地の大佐は川に巡洋艦を置いており、どんな条件を突きつけるべきか指示を求めています。"
+ },
+ "te_vietnam.7.d_again": {
+  "en": "There is shooting at Haiphong again, on the road between the harbor and the airfield. One of our trucks was stopped at a barricade there, a sergeant and three men were killed, and our tanks then cleared the road through a village. Hanoi says that the truck fired first. The high commissioner's office says that this will go on until Hanoi is given terms with an hour written on them. The colonel on the spot would settle for posts along the road that both sides man together.",
+  "ja": "ハイフォンで再び銃撃が起き、今度は港と飛行場を結ぶ道路でのことです。我が軍のトラック1台がそこのバリケードで停止させられ、軍曹1名と兵3名が死亡しました。その後、我が戦車が村を突っ切って道を切り開きました。ハノイは、トラックが先に撃ったと言っています。高等弁務官府は、期限の時刻を記した条件をハノイに突きつけるまで、こうした事態は続くと言っています。現地の大佐は、道沿いに双方が共同で詰める哨所を置くことで折り合いたいとしています。"
+ },
+ "te_vietnam.7.e": {
+  "en": "Man the posts together, and exchange the prisoners.",
+  "ja": "哨所に共同で詰め、捕虜を交換する。"
+ },
+ "te_vietnam.7.f": {
+  "en": "Harbor office, Haiphong. Entries for the day.\\n\\n7:10. Junk stopped at the bar, cargo declared as rice, found to be motor oil. Duty claimed by us.\\n\\n8:00. Second boat alongside. Duty claimed by them.\\n\\n8:25. Receipt books compared. Both are numbered from 1.\\n\\n9:30. Our launch towed to the other bank with its crew.\\n\\n10:45. Firing near the market. Pilot refuses to go out.\\n\\nNoon. The junk's master asks which office he should pay, as he would like to leave before dark. Told to wait. Oil still aboard.",
+  "ja": "ハイフォン港務所。当日の記録。\\n\\n7:10　砂洲でジャンク船を停船させる。申告は米、実際はモーター油と判明。当方が関税を請求。\\n\\n8:00　2隻目の船が横づけ。先方が関税を請求。\\n\\n8:25　領収書の綴りを照合。どちらも番号は1から。\\n\\n9:30　当方の汽艇、乗員ごと対岸へ曳航される。\\n\\n10:45　市場付近で発砲。水先人、出航を拒否。\\n\\n正午　ジャンク船の船長が、日暮れ前に出たいのでどちらの役所に払えばよいかと尋ねる。待つよう指示。油は船上のまま。"
+ },
+ "te_vietnam.7.f_again": {
+  "en": "Report of a surveyor sent to look at the road from the harbor to the airfield.\\n\\nKilometer 1. French post. Papers asked for.\\n\\nKilometer 2. Vietnamese post. The same papers asked for, and a stamp added.\\n\\nKilometer 3. A barricade of two carts and a wardrobe. The owner of the wardrobe sits beside it and would like it back.\\n\\nKilometer 4. The truck, in the ditch. The tires are gone.\\n\\nKilometer 5. Eleven houses without roofs. A woman is cooking in the third.\\n\\nKilometer 6. Airfield. French post. Asked why the papers have a Vietnamese stamp.",
+  "ja": "港から飛行場への道路の調査に派遣された測量士の報告。\\n\\n1キロ地点　フランスの哨所。書類の提示を求められる。\\n\\n2キロ地点　ベトナムの哨所。同じ書類を求められ、判子を一つ押される。\\n\\n3キロ地点　荷車2台と洋服だんす1棹のバリケード。たんすの持ち主が脇に座り、返してほしがっている。\\n\\n4キロ地点　溝に例のトラック。タイヤはない。\\n\\n5キロ地点　屋根のない家が11軒。3軒目で女が煮炊きをしている。\\n\\n6キロ地点　飛行場。フランスの哨所。なぜ書類にベトナムの判子があるのかと聞かれる。"
+ },
+ "te_vietnam.7.t": {
+  "en": "The Customs Boat",
+  "ja": "税関の船"
+ },
+ "te_vietnam.7.t_again": {
+  "en": "The Airfield Road",
+  "ja": "飛行場への道"
+ },
+ "te_vietnam.8.a": {
+  "en": "Put out the lights. We fight.",
+  "ja": "灯を消せ。我々は戦う。"
+ },
+ "te_vietnam.8.b": {
+  "en": "We can't win this. Accept their terms.",
+  "ja": "勝ち目はない。条件を受け入れる。"
+ },
+ "te_vietnam.8.c": {
+  "en": "Write to Washington first.",
+  "ja": "まずワシントンに書簡を送る。"
+ },
+ "te_vietnam.8.d": {
+  "en": "The French have given us terms: disarm the militia, hand over the police in the cities, and clear the roads they name. Their guns have already hit the port, and thousands of people are walking out of the city with what they can carry. The army's commanders say that Hanoi can be held for some weeks, and that the hills behind it can be held for years.",
+  "ja": "フランスは我々に条件を突きつけました。民兵を武装解除し、都市の警察を引き渡し、指定する道路から障害物を取り除けというものです。彼らの砲はすでに港を撃ち、何千もの人々が持てるだけの物を抱えて市から歩いて逃れています。軍の司令官たちは、ハノイは数週間、背後の丘陵地帯は何年も持ちこたえられると言っています。"
+ },
+ "te_vietnam.8.f": {
+  "en": "The operator at the power station had been given a sheet of paper with one sentence on it and told to learn it and then burn it. He learned it easily. For three days he went on reading the dials and writing the figures in the book, and ate his rice beside the switchboard because he didn't like to be away from it. His relief came at six each evening, a cousin of his wife's, and they talked about her mother's leg. On the third evening he said that he would stay on for the night shift as well, and that the cousin ought to go to the country and take the women with him.",
+  "ja": "発電所の運転員は、一文だけが書かれた紙を渡され、覚えてから燃やすように言われた。覚えるのはたやすかった。それから3日間、彼は計器を読んでは数字を帳面に書き続け、配電盤のそばを離れたくないので、その脇で飯を食べた。交代要員は毎晩6時にやって来た。妻のいとこで、二人は義母の脚の話をした。3日目の晩、彼は夜勤もこのまま自分がやると言い、いとこには女たちを連れて田舎へ行くべきだと言った。"
+ },
+ "te_vietnam.8.t": {
+  "en": "The Ultimatum",
+  "ja": "最後通牒"
+ },
+ "te_vietnam.9.a": {
+  "en": "Offer it to Hanoi.",
+  "ja": "ハノイに提示する。"
+ },
+ "te_vietnam.9.b": {
+  "en": "Go further, and recognize their independence.",
+  "ja": "さらに踏み込み、独立を承認する。"
+ },
+ "te_vietnam.9.c": {
+  "en": "Not yet. The terms can still improve.",
+  "ja": "まだだ。条件はもっと良くできる。"
+ },
+ "te_vietnam.9.d": {
+  "en": "The talks with Vietnam have gone better than anyone in the colonial ministry expected. The experts of both sides have a draft: Vietnam becomes one state inside the French Union, the south included, and we keep our bases, our schools and first call on its trade. The army thinks the price is too high. The finance ministry has worked out what the garrison costs and thinks it is cheap.",
+  "ja": "ベトナムとの会談は、植民地省の誰もが予想した以上に順調に進みました。双方の専門家は草案をまとめています。ベトナムは南部を含めて一つの国となってフランス連合に入り、我々は基地と学校、そして貿易の優先権を保持します。軍は代償が高すぎると考えています。財務省は駐屯にかかる費用を算出し、安いと考えています。"
+ },
+ "te_vietnam.9.f": {
+  "en": "Overheard in the corridor outside the committee room.\\n\\nA deputy for Cochinchina: \\\"Ask them what happens to the rubber. Go on, ask them.\\\"\\n\\nA woman from the finance ministry: \\\"I have asked. They will sell it to us.\\\"\\n\\nA general, retired: \\\"In my day it was finished in an afternoon, and there were no experts.\\\"\\n\\nAn interpreter: \\\"They're both saying the same thing about the schools. I've started translating it only once.\\\"\\n\\nThe usher: \\\"Gentlemen, the room is booked for fisheries at four.\\\"",
+  "ja": "委員会室の外の廊下で聞こえた会話。\\n\\nコーチシナ選出の代議士：「ゴムはどうなるのか、聞いてくれ。さあ、聞いてくれ」\\n\\n財務省の女性：「聞きました。我が国に売ってくれるそうです」\\n\\n退役した将軍：「私の時代には午後のうちに片がついたし、専門家などいなかった」\\n\\n通訳：「学校については、双方とも同じことを言っています。一度だけ訳すことにしました」\\n\\n守衛：「皆様、この部屋は4時から漁業の会合で予約されております」"
+ },
+ "te_vietnam.9.t": {
+  "en": "The Treaty Is Ready",
+  "ja": "条約はできた"
+ },
+ "te_vietnam_american_arms": {
+  "en": "American Arms",
+  "ja": "アメリカの兵器"
+ },
+ "te_vietnam_american_arms_desc": {
+  "en": "The United States equips our army in Indochina.",
+  "ja": "アメリカ合衆国がインドシナの我が軍に装備を供与しています。"
+ },
+ "te_vietnam_bao_dai_first": {
+  "en": "Bao Dai",
+  "ja": "バオ・ダイ"
+ },
+ "te_vietnam_bao_dai_last": {
+  "en": "Nguyen",
+  "ja": "グエン"
+ },
+ "te_vietnam_bollaert": {
+  "en": "Bollaert",
+  "ja": "ボラール"
+ },
+ "te_vietnam_city_war": {
+  "en": "The Battle for the Cities",
+  "ja": "都市をめぐる戦い"
+ },
+ "te_vietnam_city_war_desc": {
+  "en": "The army holds the cities, street by street.",
+  "ja": "軍は都市を、通りの一本一本まで守っています。"
+ },
+ "te_vietnam_conference_button": {
+  "en": "Propose a Conference",
+  "ja": "会議を提案"
+ },
+ "te_vietnam_conference_button_desc": {
+  "en": "We can ask the other side to talk while the war goes on.",
+  "ja": "戦争を続けながら、相手側に話し合いを求めることができます。"
+ },
+ "te_vietnam_emile": {
+  "en": "Émile",
+  "ja": "エミール"
+ },
+ "te_vietnam_envoy_button": {
+  "en": "Go to Paris in Person",
+  "ja": "自らパリへ赴く"
+ },
+ "te_vietnam_envoy_button_desc": {
+  "en": "Our president can visit Paris and speak to ministers and newspapers there.",
+  "ja": "我が国の大統領がパリを訪れ、現地の大臣や新聞に語りかけることができます。"
+ },
+ "te_vietnam_foreign_arms": {
+  "en": "Arms From Communist Countries",
+  "ja": "共産主義諸国の武器"
+ },
+ "te_vietnam_foreign_arms_desc": {
+  "en": "Mortars, shells and trucks come over the border.",
+  "ja": "迫撃砲、砲弾、トラックが国境を越えて入ってきます。"
+ },
+ "te_vietnam_last_plan": {
+  "en": "One More Plan",
+  "ja": "もう一つの作戦計画"
+ },
+ "te_vietnam_last_plan_desc": {
+  "en": "A new general has promised the government that this plan will end the war.",
+  "ja": "新任の将軍が政府に、この計画で戦争は終わると約束しました。"
+ },
+ "te_vietnam_name_cambodia": {
+  "en": "French Cambodia",
+  "ja": "フランス領カンボジア"
+ },
+ "te_vietnam_name_cambodia_adj": {
+  "en": "Cambodian",
+  "ja": "カンボジア"
+ },
+ "te_vietnam_name_north": {
+  "en": "North Vietnam",
+  "ja": "北ベトナム"
+ },
+ "te_vietnam_name_north_adj": {
+  "en": "North Vietnamese",
+  "ja": "北ベトナム"
+ },
+ "te_vietnam_name_south": {
+  "en": "South Vietnam",
+  "ja": "南ベトナム"
+ },
+ "te_vietnam_name_south_adj": {
+  "en": "South Vietnamese",
+  "ja": "南ベトナム"
+ },
+ "te_vietnam_name_state": {
+  "en": "State of Vietnam",
+  "ja": "ベトナム国"
+ },
+ "te_vietnam_name_state_adj": {
+  "en": "Vietnamese",
+  "ja": "ベトナム"
+ },
+ "te_vietnam_national_army": {
+  "en": "A Vietnamese National Army",
+  "ja": "ベトナム国軍"
+ },
+ "te_vietnam_national_army_desc": {
+  "en": "The State of Vietnam drafts its own soldiers, so that French ones can go home.",
+  "ja": "ベトナム国が自国の兵士を徴募し、フランス兵が帰国できるようにします。"
+ },
+ "te_vietnam_peoples_war": {
+  "en": "War From the Hills",
+  "ja": "山地からの戦い"
+ },
+ "te_vietnam_peoples_war_desc": {
+  "en": "The army left the cities and fights where it knows every path.",
+  "ja": "軍は都市を離れ、道を知り尽くした土地で戦っています。"
+ },
+ "te_vietnam_recall_button": {
+  "en": "Recall the High Commissioner",
+  "ja": "高等弁務官を召還"
+ },
+ "te_vietnam_recall_button_desc": {
+  "en": "The admiral in Saigon makes policy without asking Paris. We can send a civilian instead.",
+  "ja": "サイゴンの提督はパリに諮らずに政策を決めています。代わりに文民を送ることができます。"
+ },
+ "te_vietnam_restrain_button": {
+  "en": "Restrain the Militias",
+  "ja": "民兵を抑える"
+ },
+ "te_vietnam_restrain_button_desc": {
+  "en": "The village militias shoot at French patrols on their own account. We can take their rifles in, which the army will dislike.",
+  "ja": "村の民兵が独断でフランス軍の哨戒隊を撃っています。彼らの小銃を取り上げることはできますが、軍は快く思わないでしょう。"
+ },
+ "te_vietnam_rice_button": {
+  "en": "Send Rice to Tonkin",
+  "ja": "トンキンに米を送る"
+ },
+ "te_vietnam_rice_button_desc": {
+  "en": "Tonkin went through a famine last year. Rice from the Mekong would reach it on our ships.",
+  "ja": "トンキンは昨年、飢饉に見舞われました。メコンの米を我が国の船で届けられます。"
+ },
+ "te_vietnam_tt_accept_line": {
+  "en": "We agree to an armistice. When the fighting stops, we keep the land north of the 17th parallel, and an independent state takes the land south of it. Elections to join the two are due in two years.",
+  "ja": "我が国は休戦に合意します。戦闘が終わると、我が国は北緯17度線以北の土地を保持し、独立した国家がその南の土地を得ます。両者を統一する選挙は2年後に予定されます。"
+ },
+ "te_vietnam_tt_accept_treaty": {
+  "en": "We become a [concept_protectorate] of France and take everything that French Indochina holds in the Mekong. The question is settled.",
+  "ja": "我が国はフランスの[concept_protectorate]となり、フランス領インドシナがメコン地域に保有するすべてを獲得します。問題は解決します。"
+ },
+ "te_vietnam_tt_admiral_gone": {
+  "en": "A civilian takes over from the high commissioner in Saigon. The talks stop losing #N 2#! points a month to a free hand there.",
+  "ja": "文官がサイゴンの高等弁務官の後任に就きます。現地の独断専行により会談が毎月#N 2#!ポイントを失うことはなくなります。"
+ },
+ "te_vietnam_tt_admiral_there": {
+  "en": "The high commissioner still has a free hand in Saigon",
+  "ja": "高等弁務官は今もサイゴンで自由に振る舞っている"
+ },
+ "te_vietnam_tt_appeal": {
+  "en": "The United States can press France to talk. If it stays silent, we have the same terms to answer again.",
+  "ja": "アメリカはフランスに話し合うよう圧力をかけることができます。アメリカが沈黙した場合、同じ条件に改めて回答しなければなりません。"
+ },
+ "te_vietnam_tt_break_off": {
+  "en": "The conference ends without a paper.",
+  "ja": "会議は何の文書もなく終わります。"
+ },
+ "te_vietnam_tt_come": {
+  "en": "The conference opens in a month, and France makes the first offer.",
+  "ja": "会議は1か月後に開かれ、フランスが最初の提案を行います。"
+ },
+ "te_vietnam_tt_conference_rested": {
+  "en": "No conference is under way, and none was proposed in the last year",
+  "ja": "開催中の会議がなく、過去1年間に会議が提案されていない"
+ },
+ "te_vietnam_tt_down_10": {
+  "en": "The talks lose #N 10#! points.",
+  "ja": "会談は#N 10#!ポイントを失います。"
+ },
+ "te_vietnam_tt_down_15": {
+  "en": "The talks lose #N 15#! points.",
+  "ja": "会談は#N 15#!ポイントを失います。"
+ },
+ "te_vietnam_tt_down_20": {
+  "en": "The talks lose #N 20#! points.",
+  "ja": "会談は#N 20#!ポイントを失います。"
+ },
+ "te_vietnam_tt_down_25": {
+  "en": "The talks lose #N 25#! points.",
+  "ja": "会談は#N 25#!ポイントを失います。"
+ },
+ "te_vietnam_tt_down_30": {
+  "en": "The talks lose #N 30#! points.",
+  "ja": "会談は#N 30#!ポイントを失います。"
+ },
+ "te_vietnam_tt_down_5": {
+  "en": "The talks lose #N 5#! points.",
+  "ja": "会談は#N 5#!ポイントを失います。"
+ },
+ "te_vietnam_tt_elections": {
+  "en": "North and south vote, and Hanoi wins. North Vietnam annexes us.",
+  "ja": "南北が投票し、ハノイが勝利します。北ベトナムが我が国を併合します。"
+ },
+ "te_vietnam_tt_emperor": {
+  "en": "French Indochina becomes the State of Vietnam, our [concept_protectorate], under the former emperor. It stays in the war on our side. Cambodia becomes a separate [concept_protectorate].",
+  "ja": "フランス領インドシナは、元皇帝を戴くベトナム国となり、我が国の[concept_protectorate]となります。引き続き我が方に立って参戦します。カンボジアは別の[concept_protectorate]となります。"
+ },
+ "te_vietnam_tt_envoy": {
+  "en": "Our president goes to Paris. Some people at home think that they are being sold.",
+  "ja": "我が大統領がパリへ赴きます。国内には、自分たちが売り渡されると考える者もいます。"
+ },
+ "te_vietnam_tt_envoy_rested": {
+  "en": "At least a year has passed since the last journey",
+  "ja": "前回の訪問から少なくとも1年が経過している"
+ },
+ "te_vietnam_tt_fight": {
+  "en": "We open a [concept_diplomatic_play] against France that nobody else can add demands to. War breaks out the next day. We fight for the south. France fights to make us its [concept_protectorate].",
+  "ja": "我が国はフランスに対する[concept_diplomatic_play]を開始します。他国は要求を追加できません。翌日に戦争が始まります。我が国は南部のために戦います。フランスは我が国を[concept_protectorate]にするために戦います。"
+ },
+ "te_vietnam_tt_fleet_sails": {
+  "en": "Our troops land in the north without an agreement. The talks go on from a worse start.",
+  "ja": "我が軍は協定なしに北部へ上陸します。会談はより不利な出発点から続きます。"
+ },
+ "te_vietnam_tt_hold_out": {
+  "en": "France decides whether to recognize our independence instead.",
+  "ja": "代わりに、フランスが我が国の独立を承認するかどうかを決めます。"
+ },
+ "te_vietnam_tt_independence": {
+  "en": "We recognize Vietnam as independent and give it everything that French Indochina holds in the Mekong. We sign a five-year truce. The Armed Forces resent it for five years, and our colonial empire loses stability for a year.",
+  "ja": "我が国はベトナムを独立国として承認し、フランス領インドシナがメコン地域に保有するすべてを引き渡します。5年間の停戦協定を結びます。軍部は5年間これに不満を抱き、我が植民地帝国は1年間安定を損ないます。"
+ },
+ "te_vietnam_tt_insist": {
+  "en": "Nothing is signed. The French land under a local cease-fire.",
+  "ja": "何も調印されません。フランス軍は現地での停戦の下で上陸します。"
+ },
+ "te_vietnam_tt_leave_vietnam": {
+  "en": "We agree to an armistice. When the fighting stops, Vietnam takes the south and we sign a five-year truce. The Armed Forces resent it for five years, and our colonial empire loses stability for a year.",
+  "ja": "我が国は休戦に合意します。戦闘が終わるとベトナムが南部を獲得し、5年間の停戦協定を結びます。軍部は5年間これに不満を抱き、我が植民地帝国は1年間安定を損ないます。"
+ },
+ "te_vietnam_tt_militias_restrained": {
+  "en": "The militias hand in their rifles. The talks stop losing #N 1#! point a month to them.",
+  "ja": "民兵は小銃を引き渡します。民兵により会談が毎月#N 1#!ポイントを失うことはなくなります。"
+ },
+ "te_vietnam_tt_militias_there": {
+  "en": "The militias are still armed",
+  "ja": "民兵は今も武装している"
+ },
+ "te_vietnam_tt_no_elections": {
+  "en": "The two Vietnams stay apart. The truce between them has run out.",
+  "ja": "二つのベトナムは分かれたままです。両者の停戦協定は期限が切れました。"
+ },
+ "te_vietnam_tt_no_state": {
+  "en": "The south stays French Indochina.",
+  "ja": "南部はフランス領インドシナのままです。"
+ },
+ "te_vietnam_tt_no_treaty": {
+  "en": "The treaty is dead, and the talks go on without it.",
+  "ja": "条約は廃案となり、会談は条約なしで続きます。"
+ },
+ "te_vietnam_tt_not_yet": {
+  "en": "There is no conference. Neither side can propose another for a year.",
+  "ja": "会議は開かれません。どちらの側も1年間は改めて提案できません。"
+ },
+ "te_vietnam_tt_offer": {
+  "en": "Vietnam is asked to become a free state in the French Union and to let our troops land in the north. If it signs, a truce follows and the talks go on.",
+  "ja": "ベトナムに、フランス連合内の自由国となり、我が軍の北部上陸を認めるよう求めます。ベトナムが調印すれば、停戦協定が結ばれ、会談は続きます。"
+ },
+ "te_vietnam_tt_offer_line": {
+  "en": "Vietnam is offered everything north of the 17th parallel. The south becomes an independent State of Vietnam, and French troops go home.",
+  "ja": "ベトナムに北緯17度線以北のすべてを提示します。南部は独立したベトナム国となり、フランス軍は本国へ引き揚げます。"
+ },
+ "te_vietnam_tt_offer_treaty": {
+  "en": "Vietnam is offered a treaty: it becomes our [concept_protectorate], with the south as part of it. If Hanoi signs, the question is settled.",
+  "ja": "ベトナムに条約を提示します。ベトナムは我が国の[concept_protectorate]となり、南部もその一部となります。ハノイが調印すれば、問題は解決します。"
+ },
+ "te_vietnam_tt_pay": {
+  "en": "We pay for two years of the war. France gets the money and our arms.",
+  "ja": "我が国は2年分の戦費を負担します。フランスは資金と我が国の武器を受け取ります。"
+ },
+ "te_vietnam_tt_propose": {
+  "en": "The other side is asked to a conference. If it comes, France makes the first offer.",
+  "ja": "相手側に会議への参加を求めます。相手が応じれば、フランスが最初の提案を行います。"
+ },
+ "te_vietnam_tt_put_off": {
+  "en": "The question comes back in two years, and the truce goes on until then.",
+  "ja": "この問題は2年後に再び持ち上がり、それまで停戦協定は続きます。"
+ },
+ "te_vietnam_tt_recognize": {
+  "en": "We recognize the government of Vietnam.",
+  "ja": "我が国はベトナム政府を承認します。"
+ },
+ "te_vietnam_tt_referendum": {
+  "en": "The treaty isn't signed, but both sides have something to talk about.",
+  "ja": "条約は調印されませんが、双方には話し合う材料ができます。"
+ },
+ "te_vietnam_tt_refuse_independence": {
+  "en": "The treaty isn't signed, and the talks go on.",
+  "ja": "条約は調印されず、会談は続きます。"
+ },
+ "te_vietnam_tt_refuse_line": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "ja": "会議は終わり、戦争は続きます。どちらの側も1年間は改めて会議を提案できません。"
+ },
+ "te_vietnam_tt_refuse_ships": {
+  "en": "The French land against our wishes, and there is no truce.",
+  "ja": "フランス軍は我々の意に反して上陸し、停戦協定はありません。"
+ },
+ "te_vietnam_tt_rice": {
+  "en": "Rice from Saigon goes to Tonkin, where the people think better of the talks.",
+  "ja": "サイゴンの米がトンキンへ送られ、現地の人々は会談を見直します。"
+ },
+ "te_vietnam_tt_rice_rested": {
+  "en": "At least six months have passed since the last shipment",
+  "ja": "前回の輸送から少なくとも6か月が経過している"
+ },
+ "te_vietnam_tt_saigon_forbidden": {
+  "en": "The south stays as it is until the talks decide.",
+  "ja": "会談で決まるまで、南部は現状のままです。"
+ },
+ "te_vietnam_tt_saigon_republic": {
+  "en": "French Indochina's council becomes the Republic of Cochinchina, under the same high commissioner. No territory changes hands.",
+  "ja": "フランス領インドシナの評議会は、同じ高等弁務官の下でコーチシナ共和国となります。領土の移動はありません。"
+ },
+ "te_vietnam_tt_send_arms": {
+  "en": "We recognize the government of Vietnam and pay for two years of arms.",
+  "ja": "我が国はベトナム政府を承認し、2年分の武器の費用を負担します。"
+ },
+ "te_vietnam_tt_share_customs": {
+  "en": "Both sides collect the duty, and the prisoners are exchanged.",
+  "ja": "双方が関税を徴収し、捕虜は交換されます。"
+ },
+ "te_vietnam_tt_share_road": {
+  "en": "Both sides man the posts on the airfield road, and the prisoners are exchanged.",
+  "ja": "双方が飛行場への道の哨所に詰め、捕虜は交換されます。"
+ },
+ "te_vietnam_tt_sign_march": {
+  "en": "French troops land in the north without a fight.",
+  "ja": "フランス軍は戦わずに北部へ上陸します。"
+ },
+ "te_vietnam_tt_stay_out": {
+  "en": "We take no side.",
+  "ja": "我が国はどちらの側にも立ちません。"
+ },
+ "te_vietnam_tt_stopgap": {
+  "en": "The talks go on after the conference.",
+  "ja": "会議の後も会談は続きます。"
+ },
+ "te_vietnam_tt_talk_to_hanoi": {
+  "en": "Vietnam is asked to a conference. The war goes on until something is agreed.",
+  "ja": "ベトナムに会議への参加を求めます。何らかの合意ができるまで戦争は続きます。"
+ },
+ "te_vietnam_tt_their_war": {
+  "en": "The State of Vietnam raises an army of its own.",
+  "ja": "ベトナム国は独自の軍を編成します。"
+ },
+ "te_vietnam_tt_ultimatum": {
+  "en": "Our ships shell the port and Vietnam is given terms: it submits, it fights or it looks for help.",
+  "ja": "我が艦艇が港を砲撃し、ベトナムに条件を突きつけます。ベトナムは屈服するか、戦うか、助けを求めます。"
+ },
+ "te_vietnam_tt_up_10": {
+  "en": "The talks gain #P 10#! points.",
+  "ja": "会談は#P 10#!ポイントを得ます。"
+ },
+ "te_vietnam_tt_up_15": {
+  "en": "The talks gain #P 15#! points.",
+  "ja": "会談は#P 15#!ポイントを得ます。"
+ },
+ "te_vietnam_tt_up_20": {
+  "en": "The talks gain #P 20#! points.",
+  "ja": "会談は#P 20#!ポイントを得ます。"
+ },
+ "te_vietnam_tt_up_25": {
+  "en": "The talks gain #P 25#! points.",
+  "ja": "会談は#P 25#!ポイントを得ます。"
+ },
+ "te_vietnam_tt_up_40": {
+  "en": "The talks gain #P 40#! points.",
+  "ja": "会談は#P 40#!ポイントを得ます。"
+ },
+ "te_vietnam_tt_up_5": {
+  "en": "The talks gain #P 5#! points.",
+  "ja": "会談は#P 5#!ポイントを得ます。"
+ },
+ "te_vietnam_tt_usa_conference": {
+  "en": "We refuse the money and press France to open a conference.",
+  "ja": "我が国は支払いを拒否し、フランスに会議を開くよう圧力をかけます。"
+ },
+ "te_vietnam_tt_usa_conference_on": {
+  "en": "We refuse the money. A conference was proposed less than a year ago, so we ask France for nothing more.",
+  "ja": "我が国は支払いを拒否します。会議は提案されてから1年も経っていないため、フランスにそれ以上は求めません。"
+ },
+ "te_vietnam_tt_usa_press": {
+  "en": "France withdraws its terms and signs a one-year truce.",
+  "ja": "フランスは条件を撤回し、1年間の停戦協定に調印します。"
+ },
+ "te_vietnam_tt_usa_silent": {
+  "en": "Hanoi hears nothing from us and has to answer France alone.",
+  "ja": "ハノイは我が国から何の返事も受けず、単独でフランスに回答しなければなりません。"
+ },
+ "te_vietnam_tt_vote": {
+  "en": "The south votes on joining Vietnam. If it joins, French Indochina keeps only Cambodia.",
+  "ja": "南部はベトナムへの合流について投票します。合流する場合、フランス領インドシナに残るのはカンボジアだけです。"
+ },
+ "te_vietnam_tt_vote_joins": {
+  "en": "Vietnam takes everything that French Indochina holds in the Mekong.",
+  "ja": "ベトナムは、フランス領インドシナがメコン地域に保有するすべてを獲得します。"
+ },
+ "te_vietnam_tt_vote_stays": {
+  "en": "The south votes to stay out of Vietnam.",
+  "ja": "南部は投票により、ベトナムに加わらないことを選びます。"
+ },
+ "te_vietnam_tt_wait": {
+  "en": "The draft goes back to the experts for at least six months.",
+  "ja": "草案は少なくとも6か月間、専門家に差し戻されます。"
+ },
+ "te_vietnam_tt_walk_out": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "ja": "会議は終わり、戦争は続きます。どちらの側も1年間は改めて会議を提案できません。"
+ },
+ "te_vietnam_tt_year_of_war": {
+  "en": "The war has lasted at least a year",
+  "ja": "戦争が少なくとも1年続いている"
+ },
+ "te_vietnam_tt_yield": {
+  "en": "We become a [concept_protectorate] of France, and the south stays with French Indochina.",
+  "ja": "我が国はフランスの[concept_protectorate]となり、南部はフランス領インドシナに残ります。"
+ },
+ "te_vietnam_war_name": {
+  "en": "Indochina War",
+  "ja": "インドシナ戦争"
+ },
+ "war_goal_te_vietnam_expel_france": {
+  "en": "Expel [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ja": "[WAR_GOAL_DRAFT.GetTarget.GetName]を追放する"
+ },
+ "war_goal_te_vietnam_expel_france_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] takes the south of Vietnam from [WAR_GOAL_DRAFT.GetTarget.GetName] and is recognized as independent.",
+  "ja": "[WAR_GOAL_DRAFT.GetHolder.GetName]は[WAR_GOAL_DRAFT.GetTarget.GetName]からベトナム南部を獲得し、独立を承認されます。"
+ },
+ "war_goal_te_vietnam_expel_france_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them drive [WAR_GOAL_DRAFT.GetTarget.GetName] out of Vietnam.",
+  "ja": "[WAR_GOAL_DRAFT.GetTarget.GetName]をベトナムから追い出すのを手助けすると持ちかけ、[WAR_GOAL_DRAFT.GetHolder.GetName]に味方に加わるよう説得します。"
+ },
+ "war_goal_te_vietnam_expel_france_type_desc": {
+  "en": "Drive France out of Vietnam and take the south. Holding land does not enforce it: only a capitulation or a peace ends the war.",
+  "ja": "フランスをベトナムから追い出し、南部を獲得します。土地の占領では実現せず、戦争を終わらせるのは降伏か講和のみです。"
+ },
+ "war_goal_te_vietnam_expel_france_type_name": {
+  "en": "Expel France",
+  "ja": "フランスの追放"
+ },
+ "war_goal_te_vietnam_restore_france": {
+  "en": "Bring [WAR_GOAL_DRAFT.GetTarget.GetName] Into the French Union",
+  "ja": "[WAR_GOAL_DRAFT.GetTarget.GetName]をフランス連合に組み入れる"
+ },
+ "war_goal_te_vietnam_restore_france_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetTarget.GetName] becomes a [concept_protectorate] of [WAR_GOAL_DRAFT.GetHolder.GetName].",
+  "ja": "[WAR_GOAL_DRAFT.GetTarget.GetName]は[WAR_GOAL_DRAFT.GetHolder.GetName]の[concept_protectorate]になります。"
+ },
+ "war_goal_te_vietnam_restore_france_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them bring [WAR_GOAL_DRAFT.GetTarget.GetName] back into the French Union.",
+  "ja": "[WAR_GOAL_DRAFT.GetTarget.GetName]をフランス連合に連れ戻すのを手助けすると持ちかけ、[WAR_GOAL_DRAFT.GetHolder.GetName]に味方に加わるよう説得します。"
+ },
+ "war_goal_te_vietnam_restore_france_type_desc": {
+  "en": "Make Vietnam a protectorate of France. Holding land does not enforce it: only a capitulation or a peace ends the war.",
+  "ja": "ベトナムをフランスの保護国にします。土地の占領では実現せず、戦争を終わらせるのは降伏か講和のみです。"
+ },
+ "war_goal_te_vietnam_restore_france_type_name": {
+  "en": "Restore French Rule",
+  "ja": "フランス支配の回復"
+ }
+}

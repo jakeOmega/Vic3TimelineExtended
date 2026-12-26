@@ -1,0 +1,25 @@
+giver,receiver,kind,basis,treaty,since,months,aloof,sources,note
+GBR,POR,pact,formal,anglo_portuguese,1943.10.12,,,anglo_portuguese,"The alliance of 1373, the oldest in force. Dated from the day Parliament heard that Portugal had opened the Azores under it: with the date of 1373 it was gone by the first save of the twenty-fourth game"
+GBR,EGY,pact,formal,anglo_egyptian,1936.12.22,,,anglo_egyptian,"Britain defends the canal and Egypt lends its land"
+GBR,IRQ,pact,formal,anglo_iraqi,1932.10.3,,36,anglo_iraqi,"Iraq joined the Commonwealth in March 1946 in the twenty-fourth game"
+GBR,TUR,pact,formal,anglo_turkish,1939.10.19,,,anglo_turkish,"France signed too, but the game's pacts are between two countries, and France had nothing to help Turkey with"
+SPA,POR,pact,formal,iberian,1939.3.31,,,iberian,"A treaty of non-aggression, with a promise since 1940 to plan their defense together"
+RUS,CZH,pact,formal,soviet_czechoslovak,1943.12.12,,,bpb_pacts,
+RUS,YUG,pact,formal,soviet_yugoslav,1945.4.11,,,bpb_pacts,
+RUS,POL,pact,formal,soviet_polish,1945.4.21,,,bpb_pacts,
+RUS,MGL,pact,formal,soviet_mongolian,1936.3.12,,,soviet_mongolian;mongolia_1946,"Ten years, and a treaty of ten more on February 27, 1946, so it binds for twenty. With ten it was gone by 1948 in the twenty-fourth game"
+GBR,GRE,guarantee,formal,greek_declaration,1939.4.13,94,14,uk_greece_1939;greek_civil_war,"A declaration nobody had withdrawn, and British troops in the country. Binds until February 1947, when Britain stops paying for Greece (te_ecw.5)"
+GBR,NOR,guarantee,informal,british_understanding,1945.5.8,48,36,scandinavia_paper,"Norway's planners counted on Britain. Britain's thought Norway mattered to their own defense but had no force to send, and didn't say so. Binds until NATO"
+GBR,DEN,guarantee,informal,british_understanding,1945.5.8,48,36,hansard_denmark,"British officers were training a Danish division to serve in Germany. Binds until NATO"
+USA,ICL,guarantee,formal,reykjavik,1941.7.1,,36,iceland,"American troops had taken over the island's defense. Iceland was in an American bloc until April 1949 in the twenty-fourth game"
+USA,ITA,guarantee,occupation,italian_understanding,1943.9.3,55,36,allied_commission;truman_italy,"Allied troops and a commission stayed until December 14, 1947. The day before, Truman said the United States would act if Italy's freedom was threatened. Binds until the election of April 1948"
+USA,ARA,guarantee,informal,american_understanding,1943.2.18,96,62,frus_saudi,"Roosevelt had found the defense of Saudi Arabia vital to America's own. Binds until the agreement of 1951"
+USA,PER,guarantee,informal,american_understanding,1943.12.1,96,71,tehran,"At Tehran the three powers declared for Iran's independence and territory, and Washington took Iran's side in the crisis of 1946"
+USA,AUS,guarantee,occupation,moscow_declaration,1943.11.1,138,112,moscow_declaration;allied_commission,"The declaration called Germany's annexation void and promised a free Austria, and each of the four held a zone. Binds until the State Treaty of May 1955"
+GBR,AUS,guarantee,occupation,moscow_declaration,1943.11.1,138,112,moscow_declaration;allied_commission,
+RUS,AUS,guarantee,occupation,moscow_declaration,1943.11.1,138,112,moscow_declaration;allied_commission,
+FRA,AUS,guarantee,occupation,moscow_declaration,1943.11.16,138,112,frus_austria;allied_commission,"The French Committee of National Liberation made a declaration of its own"
+RUS,ROM,guarantee,occupation,soviet_protection,1944.9.12,281,,allied_commission;bpb_pacts,"A Soviet-run commission and Soviet troops. A treaty for twenty years followed on February 4, 1948, and it binds as long as that"
+RUS,HUN,guarantee,occupation,soviet_protection,1945.1.20,277,,allied_commission;bpb_pacts,"As in Romania. The treaty came on February 18, 1948"
+RUS,BUL,guarantee,occupation,soviet_protection,1944.10.28,281,,allied_commission;bpb_pacts,"As in Romania. The treaty came on March 18, 1948"
+RUS,ALB,guarantee,informal,soviet_protection,1945.11.10,120,,albania_1946,"No treaty, ever, before the Warsaw Pact. But the Soviet Union held off Greece's claim to the south of Albania at the peace conference of 1946"

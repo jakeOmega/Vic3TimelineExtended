@@ -1,0 +1,127 @@
+﻿# The early Cold War, continued (docs/cold_war_method.md).
+
+# Scope: Italy. It answers for itself and its people choose its government
+te_ecw_italy_votes = {
+	c:ITA ?= this
+	is_subject = no
+	is_revolutionary = no
+	te_ecw_is_communist = no
+	te_ecw_in_moscows_camp = no
+	has_law = law_type:law_universal_suffrage
+}
+
+# Any scope: the line of 1945, with an army of each power on its side of it
+te_ecw_korea_is_split = {
+	exists = c:USA
+	exists = c:RUS
+	c:SKO ?= { is_subject_of = c:USA }
+	c:NKO ?= { is_subject_of = c:RUS }
+	te_ecw_powers_at_war = no
+}
+
+te_ecw_koreas_stand = {
+	c:SKO ?= { is_subject = no }
+	c:NKO ?= { is_subject = no }
+}
+
+# Any scope: two states, neither busy elsewhere, and nothing in the way of a play between them
+te_ecw_korea_can_break = {
+	global_var:te_ecw_korea ?= 2
+	te_ecw_koreas_stand = yes
+	c:NKO ?= {
+		is_at_war = no
+		is_revolutionary = no
+		is_diplomatic_play_committed_participant = no
+		OR = {
+			te_ecw_is_communist = yes
+			has_law = law_type:law_single_party_state
+		}
+		NOT = { has_truce_with = c:SKO }
+		c:SKO ?= { is_diplomatic_play_committed_participant = no }
+	}
+}
+
+te_ecw_korea_fights = {
+	exists = c:SKO
+	c:NKO ?= { has_war_with = c:SKO }
+}
+
+# Country scope
+te_ecw_is_korean = {
+	OR = {
+		c:SKO ?= this
+		c:NKO ?= this
+	}
+}
+
+# Country scope: a Communist China on the Yalu with no war of its own
+te_ecw_china_can_join = {
+	OR = {
+		c:PCN ?= this
+		AND = {
+			c:CHI ?= this
+			te_ecw_is_communist = yes
+		}
+	}
+	is_subject = no
+	is_at_war = no
+	exists = c:NKO
+	is_adjacent_to_country = c:NKO
+	c:SKO ?= {
+		NOT = { has_truce_with = prev }
+	}
+}
+
+# Any scope: a Communist China next to North Korea, busy elsewhere or not
+te_ecw_communist_china_on_yalu = {
+	any_country = {
+		OR = {
+			c:PCN ?= this
+			AND = {
+				c:CHI ?= this
+				te_ecw_is_communist = yes
+			}
+		}
+		exists = c:NKO
+		is_adjacent_to_country = c:NKO
+	}
+}
+
+# Any scope: the truce of 1946 in China broke, and there was a war
+te_ecw_china_has_fought = {
+	has_global_variable = te_china_1946_war_months
+	global_var:te_china_1946_war_months > 0
+}
+
+te_ecw_china_borders_korea = {
+	any_country = { te_ecw_china_can_join = yes }
+}
+
+# Country scope, a party to the war: the other Korea has lost more of its land than ours
+te_ecw_korea_is_winning = {
+	te_ecw_korea_fights = yes
+	OR = {
+		AND = {
+			var:te_ecw_korea_side ?= 1
+			c:SKO = { enemy_occupation > c:NKO.enemy_occupation }
+		}
+		AND = {
+			var:te_ecw_korea_side ?= 2
+			c:NKO = { enemy_occupation > c:SKO.enemy_occupation }
+		}
+	}
+}
+
+# Country scope. WON 1 or 2: this side of the war got its way, or the other did
+te_ecw_korea_side_won = {
+	has_variable = te_ecw_korea_side
+	has_global_variable = te_ecw_korea_result
+	var:te_ecw_korea_side = global_var:te_ecw_korea_result
+}
+
+te_ecw_korea_side_lost = {
+	has_variable = te_ecw_korea_side
+	has_global_variable = te_ecw_korea_result
+	global_var:te_ecw_korea_result <= 2
+	NOT = { var:te_ecw_korea_side = global_var:te_ecw_korea_result }
+}

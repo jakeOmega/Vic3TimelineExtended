@@ -1,0 +1,460 @@
+﻿# The two Koreas (docs/cold_war_method.md). Globals:
+#   te_ecw_korea		  0 left as it is, 1 the south is to vote, 2 two states, 3 the north has opened its play, 4 war, 5 closed
+#   te_ecw_korea_result   1 the north won, 2 the south won, 3 a line held, 4 one Korea by agreement
+#   te_ecw_korea_guard	0 the Americans went home, 1 left arms, 2 signed a pact
+#   te_ecw_korea_months   months of war
+#   te_ecw_korea_rest	 the north has asked itself the question this year
+#   te_ecw_korea_asked	an armistice was offered lately
+#   te_ecw_korea_settling the war has stopped and te_ecw.63 is to move the land
+# Countries: te_ecw_korea_side, 1 with the north and 2 with the south. States: te_ecw_korea_held
+
+# Any scope
+te_ecw_korea_goes_south = {
+	set_global_variable = { name = te_ecw_korea value = 1 }
+	c:SKO ?= { trigger_event = { id = te_ecw.47 days = 100 } }
+}
+
+# Scope: South Korea, still an American subject
+te_ecw_found_south_korea = {
+	if = {
+		limit = {
+			te_ecw_korea_is_split = yes
+			global_var:te_ecw_korea ?= 1
+		}
+		make_independent = yes
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_ecw_seat_ruler = { WHO = te_late_start_SKO_syngman_rhee }
+		set_global_variable = { name = te_ecw_korea value = 2 }
+		trigger_event = { id = te_ecw.48 days = 220 popup = yes }
+		c:RUS ?= { trigger_event = { id = te_ecw.49 days = 20 popup = yes } }
+		c:USA ?= { trigger_event = { id = te_ecw.50 days = 300 popup = yes } }
+	}
+	# Somebody has settled it another way in the meantime
+	else = {
+		set_global_variable = { name = te_ecw_korea value = 5 }
+	}
+}
+
+# Scope: North Korea
+te_ecw_found_north_korea = {
+	if = {
+		limit = { is_subject_of = c:RUS }
+		make_independent = yes
+		te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law_2 }
+		te_ecw_seat_ruler = { WHO = te_late_start_NKO_il_sung_kim }
+		trigger_event = { id = te_ecw.62 days = 1 }
+	}
+}
+
+# Country scope: a leader of 1946 takes office, if they still live here. The variable is the base game's own, set when an event seats
+# somebody. Under the one-party struggles a ruler seated without it goes after two days, and the old one returns
+te_ecw_seat_ruler = {
+	if = {
+		limit = {
+			any_scope_character = { has_template = $WHO$ }
+			NOT = { ruler ?= { has_template = $WHO$ } }
+		}
+		set_variable = { name = keep_current_ruler_var days = 7 }
+		random_scope_character = {
+			limit = { has_template = $WHO$ }
+			set_character_as_ruler = yes
+		}
+	}
+}
+
+# Scope: South Korea
+te_ecw_korean_pact = {
+	create_treaty = {
+		name = te_late_start_treaty_american_pact
+		first_country = c:USA
+		second_country = c:SKO
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+}
+
+# Any scope: FROM takes in OTHER and becomes Korea. Whoever played OTHER plays on as Korea
+te_ecw_one_korea = {
+	if = {
+		limit = {
+			exists = c:$FROM$
+			exists = c:$OTHER$
+		}
+		c:$OTHER$ = {
+			if = {
+				limit = { is_player = yes }
+				play_as = c:$FROM$
+			}
+		}
+		c:$FROM$ = {
+			annex_with_incorporation = c:$OTHER$
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			change_tag = KOR
+			set_country_type = recognized
+		}
+	}
+}
+
+# ---- The war ----
+
+# Any scope. te_late_start.32 turns the play into a war the next day: the engine doesn't honor war = yes here once a game is
+# running. If that fails, escalation 80 brings the war in about three weeks. Each side claims the whole country, so neither can give way for nothing
+te_ecw_korea_open_play = {
+	c:NKO = {
+		# This war has its own ending: the main mod's cease-fire lines draw no line in it
+		set_variable = { name = te_cfl_own_script value = 1 days = 2190 }
+		create_diplomatic_play = {
+			name = te_ecw_korean_war_name
+			type = dp_te_ecw_korean_war
+			target_country = c:SKO
+			escalation = 80
+			add_war_goal = {
+				holder = c:SKO
+				type = te_ecw_all_korea
+				target_country = c:NKO
+				primary_demand = yes
+			}
+		}
+		trigger_event = { id = te_late_start.32 days = 1 }
+	}
+}
+
+# Country scope: its part in the war, and the entry that shows it. SIDE 1 the north, 2 the south
+te_ecw_korea_take_side = {
+	if = {
+		limit = { NOT = { has_variable = te_ecw_korea_side } }
+		set_variable = { name = te_ecw_korea_side value = $SIDE$ }
+		te_ecw_add_entry = { JE = je_te_ecw_korean_war }
+	}
+}
+
+# ROOT, a country at peace with both, joins the war on SIDE's side. N as in te_ecw_korea_take_side
+te_ecw_join_korean_war = {
+	c:$SIDE$ ?= {
+		every_scope_war = {
+			limit = { is_war_participant = c:$OTHER$ }
+			join_war = {
+				target = root
+				side = c:$SIDE$
+			}
+		}
+	}
+	root = { te_ecw_korea_take_side = { SIDE = $N$ } }
+}
+
+# Any scope; called by the play as its war begins and by the monthly pulse
+te_ecw_korea_war_begins = {
+	if = {
+		limit = {
+			te_ecw_korea_fights = yes
+			OR = {
+				global_var:te_ecw_korea ?= 2
+				global_var:te_ecw_korea ?= 3
+			}
+		}
+		set_global_variable = { name = te_ecw_korea value = 4 }
+		set_global_variable = { name = te_ecw_korea_months value = 0 }
+		c:NKO = { te_ecw_korea_take_side = { SIDE = 1 } }
+		c:SKO = { te_ecw_korea_take_side = { SIDE = 2 } }
+		c:USA ?= { trigger_event = { id = te_ecw.54 days = 3 popup = yes } }
+		debug_log = "TE_SELF_CHECK OK late_start_korea_war date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope, each month
+te_ecw_korea_month = {
+	if = {
+		limit = { global_var:te_ecw_korea ?= 4 }
+		te_ecw_korea_war_month = yes
+	}
+	else_if = {
+		limit = {
+			te_ecw_korea_fights = yes
+			OR = {
+				global_var:te_ecw_korea ?= 2
+				global_var:te_ecw_korea ?= 3
+			}
+		}
+		te_ecw_korea_war_begins = yes
+	}
+	# The north opened its play, and there is neither a war nor a play now: it was refused, or a side gave way
+	else_if = {
+		limit = {
+			global_var:te_ecw_korea ?= 3
+			NOT = { c:NKO ?= { is_diplomatic_play_enemy_of = c:SKO } }
+		}
+		set_global_variable = { name = te_ecw_korea value = 2 }
+		if = {
+			limit = { has_global_variable = te_ecw_korea_backed_down }
+			debug_log = "TE_LATE_START Korea: the attack was called off date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_korea_war (the north attacked and neither a war nor a play came of it) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	else_if = {
+		limit = {
+			game_date >= 1950.3.15
+			game_date < 1954.1.1
+			te_ecw_korea_can_break = yes
+			NOT = { has_global_variable = te_ecw_korea_rest }
+		}
+		set_global_variable = { name = te_ecw_korea_rest value = 1 days = 340 }
+		c:NKO = { trigger_event = { id = te_ecw.51 popup = yes } }
+		debug_log = "TE_LATE_START Korea: the north weighs a war date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+te_ecw_korea_war_month = {
+	# te_ecw.63 is on its way
+	if = {
+		limit = { has_global_variable = te_ecw_korea_settling }
+	}
+	else_if = {
+		limit = { te_ecw_korea_fights = yes }
+		change_global_variable = { name = te_ecw_korea_months add = 1 }
+		# A country that came in by a pact or a bloc of its own
+		c:USA ?= {
+			if = {
+				limit = { has_war_with = c:NKO }
+				te_ecw_korea_take_side = { SIDE = 2 }
+			}
+		}
+		c:RUS ?= {
+			if = {
+				limit = { has_war_with = c:SKO }
+				te_ecw_korea_take_side = { SIDE = 1 }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_55 }
+				c:USA ?= { has_war_with = c:NKO }
+			}
+			set_global_variable = te_ecw_sent_55
+			c:RUS ?= {
+				if = {
+					limit = { NOT = { has_war_with = c:SKO } }
+					trigger_event = { id = te_ecw.55 days = 5 popup = yes }
+				}
+			}
+			te_ecw_korea_ask_brigade = { TAG = GBR }
+			te_ecw_korea_ask_brigade = { TAG = FRA }
+			te_ecw_korea_ask_brigade = { TAG = TUR }
+		}
+		# The Chinese came four months in, when the Americans were nearing the Yalu
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_57 }
+				c:USA ?= { has_war_with = c:NKO }
+				te_ecw_china_borders_korea = yes
+				OR = {
+					te_ecw_korea_months_now >= 4
+					c:NKO ?= { enemy_occupation >= 0.3 }
+				}
+			}
+			set_global_variable = te_ecw_sent_57
+			random_country = {
+				limit = { te_ecw_china_can_join = yes }
+				trigger_event = { id = te_ecw.57 days = 5 popup = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_korea_asked }
+				OR = {
+					te_ecw_korea_months_now >= 12
+					AND = {
+						te_ecw_korea_months_now >= 6
+						OR = {
+							c:NKO ?= { enemy_occupation >= 0.35 }
+							c:SKO ?= { enemy_occupation >= 0.35 }
+						}
+					}
+				}
+			}
+			set_global_variable = { name = te_ecw_korea_asked value = 1 days = 200 }
+			if = {
+				limit = { c:SKO ?= { enemy_occupation > c:NKO.enemy_occupation } }
+				c:SKO = { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
+			}
+			else = {
+				c:NKO ?= { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
+			}
+		}
+	}
+	# The two made peace, or one of them is gone, and none of our settlements did it
+	else_if = {
+		limit = { te_ecw_koreas_stand = yes }
+		te_ecw_korea_close = { RESULT = 3 }
+	}
+	else = {
+		set_global_variable = { name = te_ecw_korea value = 5 }
+	}
+}
+
+te_ecw_korea_ask_brigade = {
+	c:$TAG$ ?= {
+		if = {
+			limit = {
+				is_subject = no
+				is_revolutionary = no
+				te_ecw_in_moscows_camp = no
+				te_ecw_is_communist = no
+				NOT = { has_war_with = c:NKO }
+				NOT = { has_war_with = c:SKO }
+			}
+			trigger_event = { id = te_ecw.56 days = 15 popup = yes }
+		}
+	}
+}
+
+# Country scope, a party to the war: offers an armistice to the other side. The south answers through Washington while it fights
+te_ecw_korea_ask_other = {
+	hidden_effect = {
+		set_global_variable = { name = te_ecw_korea_asked value = 1 days = 200 }
+		if = {
+			limit = { var:te_ecw_korea_side ?= 2 }
+			c:NKO ?= { trigger_event = { id = te_ecw.59 days = 7 popup = yes } }
+		}
+		else_if = {
+			limit = { c:USA ?= { has_war_with = c:NKO } }
+			c:USA = { trigger_event = { id = te_ecw.59 days = 7 popup = yes } }
+		}
+		else = {
+			c:SKO ?= { trigger_event = { id = te_ecw.59 days = 7 popup = yes } }
+		}
+	}
+}
+
+# ---- How it ends ----
+
+# Any scope, during the war. The fighting stops today and the land changes hands tomorrow, so each state's holder is written
+# down first: the occupation goes with the war. A side that holds nothing has lost
+te_ecw_korea_armistice = {
+	te_ecw_korea_mark = { TAG = NKO }
+	te_ecw_korea_mark = { TAG = SKO }
+	if = {
+		limit = {
+			c:NKO ?= {
+				NOT = { any_scope_state = { NOT = { has_variable = te_ecw_korea_held } } }
+			}
+		}
+		te_ecw_korea_settle = { RESULT = 2 SEND = SKO }
+	}
+	else_if = {
+		limit = {
+			c:SKO ?= {
+				NOT = { any_scope_state = { NOT = { has_variable = te_ecw_korea_held } } }
+			}
+		}
+		te_ecw_korea_settle = { RESULT = 1 SEND = NKO }
+	}
+	else = {
+		te_ecw_korea_settle = { RESULT = 3 SEND = NKO }
+	}
+	every_diplomatic_play = {
+		limit = {
+			OR = {
+				AND = {
+					initiator_is = c:NKO
+					target_is = c:SKO
+				}
+				AND = {
+					initiator_is = c:SKO
+					target_is = c:NKO
+				}
+			}
+		}
+		end_play = yes
+	}
+}
+
+te_ecw_korea_mark = {
+	c:$TAG$ ?= {
+		every_scope_state = {
+			limit = {
+				controller ?= { has_war_with = c:$TAG$ }
+			}
+			set_variable = { name = te_ecw_korea_held value = 1 days = 30 }
+		}
+	}
+}
+
+# Any scope. A won war comes here from the war goal
+te_ecw_korea_settle = {
+	set_global_variable = { name = te_ecw_korea_settling value = $RESULT$ }
+	c:$SEND$ ?= { trigger_event = { id = te_ecw.63 days = 1 } }
+}
+
+# Any scope, the day after (te_ecw.63)
+te_ecw_korea_do_settle = {
+	if = {
+		limit = { te_ecw_korea_fights = yes }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_korea_peace (the two are still at war the day after)"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK late_start_korea_peace result=[GetGlobalVariable('te_ecw_korea_settling').GetValue|0]"
+	}
+	if = {
+		limit = { global_var:te_ecw_korea_settling ?= 1 }
+		te_ecw_one_korea = { FROM = NKO OTHER = SKO }
+		te_ecw_korea_close = { RESULT = 1 }
+		te_ecw_add_score = { BY = -10 }
+	}
+	else_if = {
+		limit = { global_var:te_ecw_korea_settling ?= 2 }
+		te_ecw_one_korea = { FROM = SKO OTHER = NKO }
+		te_ecw_korea_close = { RESULT = 2 }
+		te_ecw_add_score = { BY = 10 }
+	}
+	else = {
+		te_ecw_korea_take_held = { TAG = NKO OTHER = SKO }
+		te_ecw_korea_take_held = { TAG = SKO OTHER = NKO }
+		te_ecw_korea_close = { RESULT = 3 }
+	}
+	te_ecw_forget = { NAME = te_ecw_korea_settling }
+}
+
+te_ecw_korea_take_held = {
+	c:$TAG$ ?= {
+		every_scope_state = {
+			limit = { has_variable = te_ecw_korea_held }
+			# First: the call for the other side comes next, and would give a state still marked back
+			remove_variable = te_ecw_korea_held
+			set_state_owner = c:$OTHER$
+		}
+	}
+	c:$OTHER$ ?= {
+		every_scope_state = {
+			limit = {
+				is_incorporated = no
+				state_region = { is_homeland = cu:korean }
+			}
+			set_state_type = incorporated
+		}
+	}
+}
+
+te_ecw_korea_close = {
+	set_global_variable = { name = te_ecw_korea value = 5 }
+	set_global_variable = { name = te_ecw_korea_result value = $RESULT$ }
+	if = {
+		limit = { te_ecw_koreas_stand = yes }
+		c:NKO = { create_bidirectional_truce = { country = c:SKO months = 60 } }
+	}
+	c:USA ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	c:RUS ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	c:GBR ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	c:JAP ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	c:CHI ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	c:PCN ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	debug_log = "TE_LATE_START Korea closed result=$RESULT$ months=[GetGlobalVariable('te_ecw_korea_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}

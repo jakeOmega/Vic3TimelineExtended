@@ -626,7 +626,7 @@ def build(ms, theirs_root: str, ours_root: str, vanilla=None) -> LayeredState:
         types[et] = _layer_db(ms, et, db, rule, ours_root, o_common.get(db, []), theirs_root,
                               t_common[db], vanilla, failures, warnings)
     for top, reason, et in (
-        ("events/", "a duplicated event id keeps the copy read first, and which of two mods' "
+        ("events/", "a duplicated event id keeps the copy read last, and which of two mods' "
                     "copies that is is unknown: see `event_id_collisions`", "Events"),
         ("localization/", "two loc files of one kind give no known winner: see `loc_collisions`",
          None),

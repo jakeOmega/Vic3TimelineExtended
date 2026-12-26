@@ -1,0 +1,69 @@
+state,owner,splits,claims,sources,note
+TALINN,RUS,,,soviet_republics,"Many governments did not recognize the 1940 annexation, but Estonia is not on the map, so it has no claim"
+TARTU,RUS,,,soviet_republics,"Many governments did not recognize the 1940 annexation, but Estonia is not on the map, so it has no claim"
+RIGA,RUS,,,soviet_republics,"Many governments did not recognize the 1940 annexation, but Latvia is not on the map, so it has no claim"
+COURLAND,RUS,,,soviet_republics,"Many governments did not recognize the 1940 annexation, but Latvia is not on the map, so it has no claim"
+LITHUANIA,RUS,,,soviet_republics,"Many governments did not recognize the 1940 annexation, but Lithuania is not on the map, so it has no claim"
+VILNIUS,RUS,,,polish_soviet_border;soviet_republics,"The treaty of August 16, 1945 closes the dispute with Poland. Lithuania is not on the map, so it has no claim"
+KUOPIO,FIN,"near:31.19,62.39>RUS",,finland_treaty_draft;moscow_peace_1940;moscow_armistice,The 1940 border; Korpiselkä is Soviet
+UUSIMAA,FIN,,,finland_treaty_draft;moscow_armistice,"The Soviet base at Porkkala, leased in 1944, is smaller than a province"
+WEST_KARELIA,FIN,lon>28.0>RUS,,finland_treaty_draft;moscow_peace_1940;moscow_armistice,"The 1944 armistice restored the 1940 border, which closes the dispute"
+ALAND,FIN,,,finland_treaty_draft,
+OSTROBOTHNIA,FIN,,,finland_treaty_draft,
+OULU,FIN,"box:29.59,30.2,65.6,66.72>RUS",,finland_treaty_draft;moscow_peace_1940;salla,The 1940 border: eastern Salla and Kuusamo are Soviet. The game's map lies about 0.7 degrees too far south here
+EAST_KARELIA,RUS,,,soviet_republics,
+KOLA,RUS,,,soviet_republics;finland_treaty_draft;moscow_armistice,"Petsamo, returned to the USSR in 1944, is in this region's western end"
+INGRIA,RUS,,,soviet_republics,
+MOSCOW,RUS,,,soviet_republics,
+BREST,RUS,,,polish_soviet_border;soviet_republics,"The treaty of August 16, 1945 closes the dispute with Poland"
+VOLHYNIA,RUS,,,polish_soviet_border;soviet_republics,"The treaty of August 16, 1945 closes the dispute with Poland"
+KIEV,RUS,,,soviet_republics,
+ORYOL,RUS,,,soviet_republics,
+SMOLENSK,RUS,,,soviet_republics,
+MOGILEV,RUS,,,soviet_republics,
+ARKHANGELSK,RUS,,,soviet_republics,
+NOVGOROD,RUS,,,soviet_republics,
+CRIMEA,RUS,,,soviet_republics,
+KHARKOV,RUS,,,soviet_republics,
+KURSK,RUS,,,soviet_republics,
+TVER,RUS,,,soviet_republics,
+CHERSON,RUS,,,soviet_republics,
+VOLOGDA,RUS,,,soviet_republics,
+MINSK,RUS,,,soviet_republics,
+ROSTOV,RUS,,,soviet_republics,
+PERM,RUS,,,soviet_republics,
+KAZAN,RUS,,,soviet_republics,
+URALSK,RUS,,,soviet_republics,
+KHIVA,RUS,,,soviet_republics,
+SEMIRECHE,RUS,,,soviet_republics,
+JETISY,RUS,,,soviet_republics,
+AKMOLINSK,RUS,,,soviet_republics,
+FERGANA,RUS,,,soviet_republics,
+MERZ,RUS,,,soviet_republics;panjdeh_study,"No Afghan claim to Panjdeh: the 1921 treaty promised its return and was never carried out, but no source found shows Afghanistan pressing it in 1945"
+SYRDARYA,RUS,,,soviet_republics,
+AKTOBE,RUS,,,soviet_republics,
+KALMYKIA,RUS,,,soviet_republics,
+NORTH_CAUCASUS,RUS,,,soviet_republics,
+TAURIDA,RUS,,,soviet_republics,
+TAMBOV,RUS,,,soviet_republics,
+RYAZAN,RUS,,,soviet_republics,
+VITEBSK,RUS,,,soviet_republics,
+PSKOV,RUS,,,soviet_republics,
+YAROSLAVL,RUS,,,soviet_republics,
+NIZHNY_NOVGOROD,RUS,,,soviet_republics,
+VYATKA,RUS,,,soviet_republics,
+UFA,RUS,,,soviet_republics,
+SURGUT,RUS,,,soviet_republics,
+KRASNOYARSK,RUS,,,soviet_republics,
+ALTAI,RUS,,,soviet_republics,
+BURYATIA,RUS,,,soviet_republics,
+KOLYMA,RUS,,,soviet_republics,
+AMUR,RUS,,,soviet_republics,
+CHELYABINSK,RUS,,,soviet_republics,
+ELIZAVETPOL,RUS,,,soviet_republics,
+STAVROPOL,RUS,,,soviet_republics,
+CHUVASHIA,RUS,,,soviet_republics,
+CHERNIHIV,RUS,,,soviet_republics,
+NENETSIA,RUS,,,soviet_republics,
+TULA,RUS,,,soviet_republics,
+KOSTROMA,RUS,,,soviet_republics,

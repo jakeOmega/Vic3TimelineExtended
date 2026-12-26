@@ -1,0 +1,1298 @@
+﻿# The Americas, Britain and France at home (docs/americas_home_method.md). Each event is sent once, near its date, and only
+# while the country still has what it is about. te_amer46_standing_month keeps the figures that the journal entries show.
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_amer46_start
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_amer46_latin_month
+		te_amer46_usa_month
+		te_amer46_britain_month
+		te_amer46_france_month
+		te_amer46_standing_month
+	}
+}
+
+# January 1946 comes before the first monthly pulse. te_amer46_standing_month tries again in February
+te_amer46_start = {
+	effect = { te_amer46_january = { STEEL = 20 GENERAL = 19 } }
+}
+
+te_amer46_latin_month = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1957.1.1
+	}
+	effect = {
+		# Argentina voted on February 24, 1946
+		if = {
+			limit = {
+				game_date >= 1946.2.1
+				game_date < 1946.8.1
+				NOT = { has_global_variable = te_amer46_sent_1 }
+				c:ARG ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_autocracy
+					any_scope_character = { has_template = te_late_start_ARG_juan_domingo_peron }
+					any_scope_character = { has_template = te_late_start_ARG_jose_tamborini }
+				}
+			}
+			set_global_variable = te_amer46_sent_1
+			c:ARG = { trigger_event = { id = te_amer46.1 days = 8 popup = yes } }
+		}
+
+		# The railways changed hands on March 1, 1948
+		if = {
+			limit = {
+				game_date >= 1948.2.1
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_amer46_sent_4 }
+				c:ARG ?= {
+					is_subject = no
+					is_revolutionary = no
+					c:GBR ?= { NOT = { has_war_with = c:ARG } }
+				}
+			}
+			set_global_variable = te_amer46_sent_4
+			c:ARG = { trigger_event = { id = te_amer46.4 days = 20 popup = yes } }
+		}
+
+		# Law 13,010 passed on September 9, 1947
+		if = {
+			limit = {
+				game_date >= 1947.9.1
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_amer46_sent_5 }
+				c:ARG ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					NOT = { has_law = law_type:law_womens_suffrage }
+				}
+			}
+			set_global_variable = te_amer46_sent_5
+			c:ARG = { trigger_event = { id = te_amer46.5 days = 7 popup = yes } }
+		}
+
+		# The open meeting was on August 22, 1951
+		if = {
+			limit = {
+				game_date >= 1951.8.1
+				game_date < 1952.6.1
+				NOT = { has_global_variable = te_amer46_sent_6 }
+				c:ARG ?= {
+					is_subject = no
+					is_revolutionary = no
+					ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+					has_law = law_type:law_womens_suffrage
+				}
+			}
+			set_global_variable = te_amer46_sent_6
+			c:ARG = { trigger_event = { id = te_amer46.6 days = 20 popup = yes } }
+		}
+
+		# She died on July 26, 1952
+		if = {
+			limit = {
+				game_date >= 1952.7.1
+				game_date < 1953.7.1
+				NOT = { has_global_variable = te_amer46_sent_7 }
+				c:ARG ?= {
+					ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+					has_global_variable = te_amer46_eva
+				}
+			}
+			set_global_variable = te_amer46_sent_7
+			c:ARG = { trigger_event = { id = te_amer46.7 days = 25 popup = yes } }
+		}
+
+		# The speech against the bishops was on November 10, 1954
+		if = {
+			limit = {
+				game_date >= 1954.11.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_8 }
+				c:ARG ?= {
+					is_subject = no
+					is_revolutionary = no
+					ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+					ig:ig_devout ?= { is_in_government = no }
+				}
+			}
+			set_global_variable = te_amer46_sent_8
+			c:ARG = { trigger_event = { id = te_amer46.8 days = 9 popup = yes } }
+		}
+
+		# The bombs fell on June 16, 1955
+		if = {
+			limit = {
+				game_date >= 1955.6.1
+				game_date < 1956.6.1
+				NOT = { has_global_variable = te_amer46_sent_9 }
+				c:ARG ?= {
+					is_subject = no
+					is_revolutionary = no
+					ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+					has_global_variable = te_amer46_arg_quarrel
+					global_var:te_amer46_arg_quarrel = 2
+				}
+			}
+			random = {
+				chance = 60
+				set_global_variable = te_amer46_sent_9
+				c:ARG = { trigger_event = { id = te_amer46.9 days = 14 popup = yes } }
+			}
+		}
+
+		# The rising began on September 16, 1955
+		if = {
+			limit = {
+				game_date >= 1955.9.1
+				game_date < 1957.1.1
+				NOT = { has_global_variable = te_amer46_sent_10 }
+				c:ARG ?= {
+					is_subject = no
+					is_revolutionary = no
+					ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron }
+					has_global_variable = te_amer46_arg_quarrel
+					global_var:te_amer46_arg_quarrel >= 2
+				}
+			}
+			random = {
+				chance = 60
+				set_global_variable = te_amer46_sent_10
+				c:ARG = { trigger_event = { id = te_amer46.10 days = 15 popup = yes } }
+			}
+		}
+
+		# The march was on February 7, 1948
+		if = {
+			limit = {
+				game_date >= 1948.2.1
+				game_date < 1948.4.1
+				NOT = { has_global_variable = te_amer46_sent_11 }
+				c:CLM ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan }
+					NOT = { ruler ?= { has_template = te_late_start_CLM_jorge_eliecer_gaitan } }
+				}
+			}
+			set_global_variable = te_amer46_sent_11
+			c:CLM = { trigger_event = { id = te_amer46.11 days = 6 popup = yes } }
+		}
+
+		# Gaitán was shot on April 9, 1948. How likely it is depends on the answer to the March of Silence: 70 in 100 as it was, 25
+		# with a guard, 80 if his marches were forbidden
+		if = {
+			limit = {
+				game_date >= 1948.4.1
+				game_date < 1948.5.1
+				NOT = { has_global_variable = te_amer46_sent_12 }
+				has_global_variable = te_amer46_gaitan
+				c:CLM ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan }
+				}
+			}
+			set_global_variable = te_amer46_sent_12
+			random_list = {
+				25 = { set_global_variable = te_amer46_gaitan_shot }
+				45 = {
+					if = {
+						limit = { global_var:te_amer46_gaitan >= 70 }
+						set_global_variable = te_amer46_gaitan_shot
+					}
+				}
+				10 = {
+					if = {
+						limit = { global_var:te_amer46_gaitan >= 80 }
+						set_global_variable = te_amer46_gaitan_shot
+					}
+				}
+				20 = { debug_log = "TE_LATE_START Gaitan lives date=[TimeKeeper.GetCurrentDate.GetString]" }
+			}
+			if = {
+				limit = { has_global_variable = te_amer46_gaitan_shot }
+				c:CLM = { trigger_event = { id = te_amer46.12 days = 8 popup = yes } }
+			}
+		}
+
+		# Congress was closed on November 9, 1949
+		if = {
+			limit = {
+				game_date >= 1949.11.1
+				game_date < 1951.1.1
+				NOT = { has_global_variable = te_amer46_sent_13 }
+				c:CLM ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					global_var:te_amer46_clm ?= 1
+					OR = {
+						ig:ig_devout ?= { is_in_government = yes }
+						ig:ig_landowners ?= { is_in_government = yes }
+					}
+				}
+			}
+			set_global_variable = te_amer46_sent_13
+			c:CLM = { trigger_event = { id = te_amer46.13 days = 8 popup = yes } }
+		}
+
+		# He took power on June 13, 1953
+		if = {
+			limit = {
+				game_date >= 1953.6.1
+				game_date < 1955.6.1
+				NOT = { has_global_variable = te_amer46_sent_14 }
+				c:CLM ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_autocracy
+					global_var:te_amer46_clm ?= 3
+					ig:ig_armed_forces ?= { is_in_government = no }
+				}
+			}
+			set_global_variable = te_amer46_sent_14
+			c:CLM = { trigger_event = { id = te_amer46.14 days = 12 popup = yes } }
+		}
+
+		# The election was held on November 27, 1949
+		if = {
+			limit = {
+				game_date >= 1949.11.1
+				game_date < 1951.1.1
+				NOT = { has_global_variable = te_amer46_sent_15 }
+				c:CLM ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan }
+					NOT = { ruler ?= { has_template = te_late_start_CLM_jorge_eliecer_gaitan } }
+					NOT = { has_global_variable = te_amer46_clm }
+				}
+			}
+			set_global_variable = te_amer46_sent_15
+			c:CLM = { trigger_event = { id = te_amer46.15 days = 26 popup = yes } }
+		}
+
+		# The palace fell on July 21, 1946
+		if = {
+			limit = {
+				game_date >= 1946.7.1
+				game_date < 1947.1.1
+				NOT = { has_global_variable = te_amer46_sent_16 }
+				c:BOL ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_autocracy
+					ruler ?= { has_template = te_late_start_BOL_gualberto_villarroel }
+				}
+			}
+			set_global_variable = te_amer46_sent_16
+			c:BOL = { trigger_event = { id = te_amer46.16 days = 18 popup = yes } }
+		}
+
+		# Bolivia voted on May 6, 1951
+		if = {
+			limit = {
+				game_date >= 1951.5.1
+				game_date < 1953.1.1
+				NOT = { has_global_variable = te_amer46_sent_17 }
+				c:BOL ?= {
+					is_subject = no
+					is_revolutionary = no
+					NOT = { has_law = law_type:law_autocracy }
+					global_var:te_amer46_bol ?= 1
+					ig:ig_petty_bourgeoisie ?= { is_in_government = no }
+					any_scope_character = { has_template = te_late_start_BOL_victor_paz_estenssoro }
+					NOT = { ruler ?= { has_template = te_late_start_BOL_victor_paz_estenssoro } }
+				}
+			}
+			set_global_variable = te_amer46_sent_17
+			c:BOL = { trigger_event = { id = te_amer46.17 days = 12 popup = yes } }
+		}
+
+		# The rising ran from April 9 to 11, 1952
+		if = {
+			limit = {
+				game_date >= 1952.4.1
+				game_date < 1954.4.1
+				NOT = { has_global_variable = te_amer46_sent_18 }
+				c:BOL ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_autocracy
+					global_var:te_amer46_bol ?= 2
+					any_scope_character = { has_template = te_late_start_BOL_victor_paz_estenssoro }
+				}
+			}
+			set_global_variable = te_amer46_sent_18
+			c:BOL = { trigger_event = { id = te_amer46.18 days = 10 popup = yes } }
+		}
+
+		# The decree was signed on October 31, 1952
+		if = {
+			limit = {
+				game_date >= 1952.10.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_19 }
+				c:BOL ?= {
+					is_subject = no
+					is_revolutionary = no
+					global_var:te_amer46_bol ?= 3
+					NOT = { has_modifier = te_amer46_comibol }
+				}
+			}
+			set_global_variable = te_amer46_sent_19
+			c:BOL = { trigger_event = { id = te_amer46.19 days = 28 popup = yes } }
+		}
+
+		# The decree was read on August 2, 1953
+		if = {
+			limit = {
+				game_date >= 1953.7.25
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_20 }
+				c:BOL ?= {
+					is_subject = no
+					is_revolutionary = no
+					global_var:te_amer46_bol ?= 3
+					OR = {
+						has_law = law_type:law_latifundias
+						has_law = law_type:law_expanded_latifundias
+						has_law = law_type:law_tenant_farmers
+					}
+				}
+			}
+			set_global_variable = te_amer46_sent_20
+			c:BOL = { trigger_event = { id = te_amer46.20 days = 2 popup = yes } }
+		}
+
+		# American aid to the revolution began in July 1953
+		if = {
+			limit = {
+				game_date >= 1953.6.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_21 }
+				c:USA ?= {
+					is_subject = no
+					c:BOL ?= { is_subject = no has_modifier = te_amer46_comibol }
+				}
+			}
+			set_global_variable = te_amer46_sent_21
+			c:USA = { trigger_event = { id = te_amer46.21 days = 24 popup = yes } }
+		}
+
+		# He shot himself on August 5, 1951
+		if = {
+			limit = {
+				game_date >= 1951.8.1
+				game_date < 1952.3.1
+				NOT = { has_global_variable = te_amer46_sent_22 }
+				c:CUB ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					any_scope_character = { has_template = te_late_start_CUB_eduardo_chibas }
+					NOT = { ruler ?= { has_template = te_late_start_CUB_eduardo_chibas } }
+				}
+			}
+			set_global_variable = te_amer46_sent_22
+			c:CUB = { trigger_event = { id = te_amer46.22 days = 4 popup = yes } }
+		}
+
+		# The coup was on March 10, 1952
+		if = {
+			limit = {
+				game_date >= 1952.3.1
+				game_date < 1952.6.1
+				NOT = { has_global_variable = te_amer46_sent_23 }
+				c:CUB ?= {
+					is_subject = no
+					is_revolutionary = no
+					is_at_war = no
+					has_law = law_type:law_universal_suffrage
+				}
+			}
+			random = {
+				chance = 75
+				set_global_variable = te_amer46_sent_23
+				c:CUB = { trigger_event = { id = te_amer46.23 days = 9 popup = yes } }
+			}
+		}
+
+		# The attack was on July 26, 1953
+		if = {
+			limit = {
+				game_date >= 1953.7.1
+				game_date < 1954.7.1
+				NOT = { has_global_variable = te_amer46_sent_24 }
+				c:CUB ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_autocracy
+					global_var:te_amer46_cub ?= 3
+				}
+			}
+			set_global_variable = te_amer46_sent_24
+			c:CUB = { trigger_event = { id = te_amer46.24 days = 25 popup = yes } }
+		}
+
+		# Arana was killed on July 18, 1949
+		if = {
+			limit = {
+				game_date >= 1949.7.1
+				game_date < 1950.11.1
+				NOT = { has_global_variable = te_amer46_sent_26 }
+				c:GUA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					any_scope_character = { has_template = te_late_start_GUA_francisco_javier_arana }
+					any_scope_character = { has_template = te_late_start_GUA_jacobo_arbenz }
+					NOT = { ruler ?= { has_template = te_late_start_GUA_francisco_javier_arana } }
+				}
+			}
+			set_global_variable = te_amer46_sent_26
+			c:GUA = { trigger_event = { id = te_amer46.26 days = 16 popup = yes } }
+		}
+
+		# The decree passed on June 17, 1952
+		if = {
+			limit = {
+				game_date >= 1952.6.1
+				game_date < 1954.6.1
+				NOT = { has_global_variable = te_amer46_sent_27 }
+				c:GUA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					NOT = { global_var:te_amer46_gua ?= 2 }
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					NOT = { has_law = law_type:law_homesteading }
+				}
+			}
+			set_global_variable = te_amer46_sent_27
+			c:GUA = { trigger_event = { id = te_amer46.27 days = 15 popup = yes } }
+		}
+
+		# The freighter docked on May 15, 1954
+		if = {
+			limit = {
+				game_date >= 1954.5.1
+				game_date < 1955.6.1
+				NOT = { has_global_variable = te_amer46_sent_29 }
+				c:USA ?= {
+					is_subject = no
+					global_var:te_amer46_gua_plan ?= 1
+					c:GUA ?= {
+						is_subject = no
+						NOT = { has_war_with = c:USA }
+					}
+				}
+			}
+			set_global_variable = te_amer46_sent_29
+			c:USA = { trigger_event = { id = te_amer46.29 days = 17 popup = yes } }
+		}
+
+		# Congress annulled the election on March 1, 1948
+		if = {
+			limit = {
+				game_date >= 1948.3.1
+				game_date < 1948.12.1
+				NOT = { has_global_variable = te_amer46_sent_31 }
+				c:COS ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_universal_suffrage
+					ig:ig_trade_unions ?= { is_in_government = yes }
+				}
+			}
+			set_global_variable = te_amer46_sent_31
+			c:COS = { trigger_event = { id = te_amer46.31 days = 2 popup = yes } }
+		}
+
+		# The officers took power on November 24, 1948
+		if = {
+			limit = {
+				game_date >= 1948.11.1
+				game_date < 1950.11.1
+				NOT = { has_global_variable = te_amer46_sent_33 }
+				c:VNZ ?= {
+					is_subject = no
+					is_revolutionary = no
+					any_scope_character = { has_template = te_late_start_VNZ_carlos_delgado_chalbaud }
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					NOT = { ruler ?= { has_template = te_late_start_VNZ_carlos_delgado_chalbaud } }
+				}
+			}
+			set_global_variable = te_amer46_sent_33
+			c:VNZ = { trigger_event = { id = te_amer46.33 days = 20 popup = yes } }
+		}
+
+		# Law 2,004 was signed on October 3, 1953
+		if = {
+			limit = {
+				game_date >= 1953.9.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_34 }
+				c:BRZ ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_technology_researched = pumpjacks
+				}
+			}
+			set_global_variable = te_amer46_sent_34
+			c:BRZ = { trigger_event = { id = te_amer46.34 days = 32 popup = yes } }
+		}
+
+		# The shooting was on August 5, 1954
+		if = {
+			limit = {
+				game_date >= 1954.8.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_35 }
+				c:BRZ ?= {
+					is_subject = no
+					is_revolutionary = no
+					ruler ?= { has_template = te_late_start_BRZ_getulio_vargas }
+				}
+			}
+			set_global_variable = te_amer46_sent_35
+			c:BRZ = { trigger_event = { id = te_amer46.35 days = 20 popup = yes } }
+		}
+	}
+}
+
+te_amer46_usa_month = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1958.1.1
+	}
+	effect = {
+		# The strike ran from May 23 to 25, 1946
+		if = {
+			limit = {
+				game_date >= 1946.5.1
+				game_date < 1947.1.1
+				NOT = { has_global_variable = te_amer46_sent_37 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_right_to_associate
+				}
+			}
+			set_global_variable = te_amer46_sent_37
+			c:USA = { trigger_event = { id = te_amer46.37 days = 22 popup = yes } }
+		}
+
+		# The veto was on June 20, 1947
+		if = {
+			limit = {
+				game_date >= 1947.6.1
+				game_date < 1949.1.1
+				NOT = { has_global_variable = te_amer46_sent_38 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_right_to_associate
+				}
+			}
+			set_global_variable = te_amer46_sent_38
+			c:USA = { trigger_event = { id = te_amer46.38 days = 19 popup = yes } }
+		}
+
+		# He first played for Brooklyn on April 15, 1947
+		if = {
+			limit = {
+				game_date >= 1947.4.1
+				game_date < 1949.4.1
+				NOT = { has_global_variable = te_amer46_sent_39 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_racial_segregation
+				}
+			}
+			set_global_variable = te_amer46_sent_39
+			c:USA = { trigger_event = { id = te_amer46.39 days = 14 popup = yes } }
+		}
+
+		# The report was published on October 29, 1947
+		if = {
+			limit = {
+				game_date >= 1947.10.1
+				game_date < 1948.7.1
+				NOT = { has_global_variable = te_amer46_sent_40 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_racial_segregation
+				}
+			}
+			set_global_variable = te_amer46_sent_40
+			c:USA = { trigger_event = { id = te_amer46.40 days = 28 popup = yes } }
+		}
+
+		# The order was signed on July 26, 1948
+		if = {
+			limit = {
+				game_date >= 1948.7.1
+				game_date < 1952.1.1
+				NOT = { has_global_variable = te_amer46_sent_41 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_racial_segregation
+				}
+			}
+			set_global_variable = te_amer46_sent_41
+			c:USA = { trigger_event = { id = te_amer46.41 days = 3 popup = yes } }
+		}
+
+		# They met in Birmingham on July 17, 1948
+		if = {
+			limit = {
+				game_date >= 1948.7.1
+				game_date < 1948.10.1
+				NOT = { has_global_variable = te_amer46_sent_42 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_racial_segregation
+					game_date < 1948.11.1
+					global_var:te_amer46_rights ?= 2
+				}
+			}
+			set_global_variable = te_amer46_sent_42
+			c:USA = { trigger_event = { id = te_amer46.42 days = 17 popup = yes } }
+		}
+
+		# The ruling came on May 17, 1954
+		if = {
+			limit = {
+				game_date >= 1954.5.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_43 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_racial_segregation
+				}
+			}
+			set_global_variable = te_amer46_sent_43
+			c:USA = { trigger_event = { id = te_amer46.43 days = 16 popup = yes } }
+		}
+
+		# The boycott began on December 5, 1955
+		if = {
+			limit = {
+				game_date >= 1955.12.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_44 }
+				c:USA ?= {
+					is_subject = no
+					has_law = law_type:law_racial_segregation
+				}
+			}
+			set_global_variable = te_amer46_sent_44
+			c:USA = { trigger_event = { id = te_amer46.44 days = 12 popup = yes } }
+		}
+
+		# The order was signed on March 21, 1947
+		if = {
+			limit = {
+				game_date >= 1947.3.1
+				game_date < 1949.1.1
+				NOT = { has_global_variable = te_amer46_sent_45 }
+				te_ecw_is_calm = no
+				c:USA ?= {
+					is_subject = no
+				}
+			}
+			set_global_variable = te_amer46_sent_45
+			c:USA = { trigger_event = { id = te_amer46.45 days = 20 popup = yes } }
+		}
+
+		# The ten were cited on November 24, 1947
+		if = {
+			limit = {
+				game_date >= 1947.11.1
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_amer46_sent_46 }
+				c:USA ?= {
+					is_subject = no
+					has_global_variable = te_amer46_fear
+				}
+			}
+			set_global_variable = te_amer46_sent_46
+			c:USA = { trigger_event = { id = te_amer46.46 days = 24 popup = yes } }
+		}
+
+		# He spoke on February 9, 1950
+		if = {
+			limit = {
+				game_date >= 1950.2.1
+				game_date < 1954.1.1
+				NOT = { has_global_variable = te_amer46_sent_47 }
+				c:USA ?= {
+					is_subject = no
+					has_global_variable = te_amer46_fear
+					global_var:te_amer46_fear >= 30
+				}
+			}
+			set_global_variable = te_amer46_sent_47
+			c:USA = { trigger_event = { id = te_amer46.47 days = 8 popup = yes } }
+		}
+
+		# The veto was on September 22, 1950
+		if = {
+			limit = {
+				game_date >= 1950.9.1
+				game_date < 1954.1.1
+				NOT = { has_global_variable = te_amer46_sent_48 }
+				c:USA ?= {
+					is_subject = no
+					has_global_variable = te_amer46_fear
+					global_var:te_amer46_fear >= 40
+				}
+			}
+			set_global_variable = te_amer46_sent_48
+			c:USA = { trigger_event = { id = te_amer46.48 days = 20 popup = yes } }
+		}
+
+		# They were executed on June 19, 1953
+		if = {
+			limit = {
+				game_date >= 1953.6.1
+				game_date < 1955.1.1
+				NOT = { has_global_variable = te_amer46_sent_49 }
+				c:USA ?= {
+					is_subject = no
+					has_global_variable = te_amer46_fear
+					has_global_variable = te_ecw_sent_64
+					exists = c:RUS
+				}
+			}
+			set_global_variable = te_amer46_sent_49
+			c:USA = { trigger_event = { id = te_amer46.49 days = 16 popup = yes } }
+		}
+
+		# The hearings opened on April 22, 1954
+		if = {
+			limit = {
+				game_date >= 1954.4.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_50 }
+				c:USA ?= {
+					is_subject = no
+					has_global_variable = te_amer46_fear
+					global_var:te_amer46_fear >= 40
+					global_var:te_amer46_mccarthy ?= 1
+				}
+			}
+			set_global_variable = te_amer46_sent_50
+			c:USA = { trigger_event = { id = te_amer46.50 days = 20 popup = yes } }
+		}
+
+		# He was relieved on April 11, 1951
+		if = {
+			limit = {
+				game_date >= 1951.4.1
+				game_date < 1953.7.1
+				NOT = { has_global_variable = te_amer46_sent_52 }
+				c:USA ?= {
+					is_subject = no
+					te_ecw_korea_fights = yes
+					var:te_ecw_korea_side ?= 2
+					# He wrote about China, so China has to be in the war
+					OR = {
+						c:PCN ?= { var:te_ecw_korea_side ?= 1 }
+						c:CHI ?= { var:te_ecw_korea_side ?= 1 }
+					}
+					any_scope_character = { has_template = te_late_start_USA_douglas_macarthur }
+					NOT = { ruler ?= { has_template = te_late_start_USA_douglas_macarthur } }
+				}
+			}
+			set_global_variable = te_amer46_sent_52
+			c:USA = { trigger_event = { id = te_amer46.52 days = 9 popup = yes } }
+		}
+
+		# The mills were seized on April 8, 1952
+		if = {
+			limit = {
+				game_date >= 1952.4.1
+				game_date < 1953.7.1
+				NOT = { has_global_variable = te_amer46_sent_53 }
+				c:USA ?= {
+					is_subject = no
+					te_ecw_korea_fights = yes
+					var:te_ecw_korea_side ?= 2
+					has_law = law_type:law_right_to_associate
+				}
+			}
+			set_global_variable = te_amer46_sent_53
+			c:USA = { trigger_event = { id = te_amer46.53 days = 7 popup = yes } }
+		}
+
+		# The result was read out on April 12, 1955
+		if = {
+			limit = {
+				game_date >= 1955.4.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_54 }
+				c:USA ?= {
+					is_subject = no
+					has_technology_researched = pharmaceuticals
+				}
+			}
+			set_global_variable = te_amer46_sent_54
+			c:USA = { trigger_event = { id = te_amer46.54 days = 11 popup = yes } }
+		}
+	}
+}
+
+te_amer46_britain_month = {
+	trigger = {
+		game_date >= 1946.7.1
+		game_date < 1956.1.1
+	}
+	effect = {
+		# Bread was rationed from July 21, 1946
+		if = {
+			limit = {
+				game_date >= 1946.7.1
+				game_date < 1947.1.1
+				NOT = { has_global_variable = te_amer46_sent_55 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					ig:ig_trade_unions ?= { is_in_government = yes }
+				}
+			}
+			set_global_variable = te_amer46_sent_55
+			c:GBR = { trigger_event = { id = te_amer46.55 days = 12 popup = yes } }
+		}
+
+		# The mines changed hands on January 1, 1947
+		if = {
+			limit = {
+				game_date >= 1946.12.1
+				game_date < 1948.1.1
+				NOT = { has_global_variable = te_amer46_sent_56 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					ig:ig_trade_unions ?= { is_in_government = yes }
+				}
+			}
+			set_global_variable = te_amer46_sent_56
+			c:GBR = { trigger_event = { id = te_amer46.56 days = 30 popup = yes } }
+		}
+
+		# The power cuts were announced on February 7, 1947
+		if = {
+			limit = {
+				game_date >= 1947.2.1
+				game_date < 1947.4.1
+				NOT = { has_global_variable = te_amer46_sent_57 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_57
+			c:GBR = { trigger_event = { id = te_amer46.57 days = 6 popup = yes } }
+		}
+
+		# British Railways began on January 1, 1948
+		if = {
+			limit = {
+				game_date >= 1947.12.1
+				game_date < 1949.1.1
+				NOT = { has_global_variable = te_amer46_sent_58 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					has_global_variable = te_amer46_program
+				}
+			}
+			set_global_variable = te_amer46_sent_58
+			c:GBR = { trigger_event = { id = te_amer46.58 days = 28 popup = yes } }
+		}
+
+		# The doctors' vote was announced on February 18, 1948
+		if = {
+			limit = {
+				game_date >= 1948.2.1
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_amer46_sent_59 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					has_global_variable = te_amer46_program
+					NOT = { has_law = law_type:law_public_health_insurance }
+				}
+			}
+			set_global_variable = te_amer46_sent_59
+			c:GBR = { trigger_event = { id = te_amer46.59 days = 17 popup = yes } }
+		}
+
+		# She docked at Tilbury on June 21, 1948
+		if = {
+			limit = {
+				game_date >= 1948.6.1
+				game_date < 1950.6.1
+				NOT = { has_global_variable = te_amer46_sent_61 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_61
+			c:GBR = { trigger_event = { id = te_amer46.61 days = 20 popup = yes } }
+		}
+
+		# The act received assent on November 24, 1949
+		if = {
+			limit = {
+				game_date >= 1949.11.1
+				game_date < 1951.10.1
+				NOT = { has_global_variable = te_amer46_sent_62 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					has_global_variable = te_amer46_program
+				}
+			}
+			set_global_variable = te_amer46_sent_62
+			c:GBR = { trigger_event = { id = te_amer46.62 days = 22 popup = yes } }
+		}
+
+		# The charges were in the budget of April 10, 1951
+		if = {
+			limit = {
+				game_date >= 1951.4.1
+				game_date < 1953.4.1
+				NOT = { has_global_variable = te_amer46_sent_63 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					has_law = law_type:law_public_health_insurance
+				}
+			}
+			set_global_variable = te_amer46_sent_63
+			c:GBR = { trigger_event = { id = te_amer46.63 days = 9 popup = yes } }
+		}
+
+		# It opened on May 3, 1951
+		if = {
+			limit = {
+				game_date >= 1951.4.20
+				game_date < 1952.6.1
+				NOT = { has_global_variable = te_amer46_sent_64 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_64
+			c:GBR = { trigger_event = { id = te_amer46.64 days = 2 popup = yes } }
+		}
+
+		# George VI died on February 6, 1952. If he outlives it, the question comes back each month
+		if = {
+			limit = {
+				game_date >= 1952.2.1
+				game_date < 1955.1.1
+				NOT = { has_global_variable = te_amer46_sent_65 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_monarchy
+					ruler ?= { has_template = te_late_start_GBR_king_george_vi }
+					heir ?= { has_template = te_late_start_GBR_princess_elizabeth }
+				}
+			}
+			random = {
+				chance = 40
+				set_global_variable = te_amer46_sent_65
+				c:GBR = { trigger_event = { id = te_amer46.65 days = 5 popup = yes } }
+			}
+		}
+
+		# She was crowned on June 2, 1953
+		if = {
+			limit = {
+				game_date >= 1953.5.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_66 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_monarchy
+					ruler ?= { has_template = te_late_start_GBR_princess_elizabeth }
+					global_var:te_amer46_queen ?= 1
+				}
+			}
+			set_global_variable = te_amer46_sent_66
+			c:GBR = { trigger_event = { id = te_amer46.66 days = 22 popup = yes } }
+		}
+
+		# The fog lay on London from December 5 to 9, 1952
+		if = {
+			limit = {
+				game_date >= 1952.12.1
+				game_date < 1953.1.1
+				NOT = { has_global_variable = te_amer46_sent_67 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_67
+			c:GBR = { trigger_event = { id = te_amer46.67 days = 7 popup = yes } }
+		}
+
+		# The act received assent on May 14, 1953
+		if = {
+			limit = {
+				game_date >= 1953.5.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_68 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+					global_var:te_amer46_steel ?= 1
+					ig:ig_trade_unions ?= { is_in_government = no }
+				}
+			}
+			set_global_variable = te_amer46_sent_68
+			c:GBR = { trigger_event = { id = te_amer46.68 days = 13 popup = yes } }
+		}
+
+		# Rationing ended on July 4, 1954
+		if = {
+			limit = {
+				game_date >= 1954.7.1
+				game_date < 1955.7.1
+				NOT = { has_global_variable = te_amer46_sent_69 }
+				c:GBR ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_69
+			c:GBR = { trigger_event = { id = te_amer46.69 days = 2 popup = yes } }
+		}
+	}
+}
+
+te_amer46_france_month = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1956.3.1
+	}
+	effect = {
+		# Électricité de France was founded on April 8, 1946
+		if = {
+			limit = {
+				game_date >= 1946.4.1
+				game_date < 1947.6.1
+				NOT = { has_global_variable = te_amer46_sent_71 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					ig:ig_trade_unions ?= { is_in_government = yes }
+				}
+			}
+			set_global_variable = te_amer46_sent_71
+			c:FRA = { trigger_event = { id = te_amer46.71 days = 7 popup = yes } }
+		}
+
+		# The draft was rejected on May 5, 1946
+		if = {
+			limit = {
+				game_date >= 1946.5.1
+				game_date < 1946.10.1
+				NOT = { has_global_variable = te_amer46_sent_72 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_parliamentary_republic
+				}
+			}
+			set_global_variable = te_amer46_sent_72
+			c:FRA = { trigger_event = { id = te_amer46.72 days = 3 popup = yes } }
+		}
+
+		# The constitution passed on October 13, 1946
+		if = {
+			limit = {
+				game_date >= 1946.10.1
+				game_date < 1948.1.1
+				NOT = { has_global_variable = te_amer46_sent_73 }
+				NOT = { has_global_variable = te_amer46_majority }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_law = law_type:law_parliamentary_republic
+				}
+			}
+			set_global_variable = te_amer46_sent_73
+			c:FRA = { trigger_event = { id = te_amer46.73 days = 11 popup = yes } }
+		}
+
+		# He founded the Rally on April 14, 1947
+		if = {
+			limit = {
+				game_date >= 1947.4.1
+				game_date < 1949.1.1
+				NOT = { has_global_variable = te_amer46_sent_74 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_global_variable = te_amer46_majority
+					any_scope_character = { has_template = te_late_start_FRA_charles_de_gaulle }
+					NOT = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } }
+				}
+			}
+			set_global_variable = te_amer46_sent_74
+			c:FRA = { trigger_event = { id = te_amer46.74 days = 13 popup = yes } }
+		}
+
+		# They were dismissed on May 5, 1947
+		if = {
+			limit = {
+				game_date >= 1947.5.1
+				game_date < 1949.1.1
+				NOT = { has_global_variable = te_amer46_sent_75 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_global_variable = te_amer46_majority
+					ig:ig_trade_unions ?= { is_in_government = yes }
+				}
+			}
+			set_global_variable = te_amer46_sent_75
+			c:FRA = { trigger_event = { id = te_amer46.75 days = 4 popup = yes } }
+		}
+
+		# The strikes ran from November 10 to December 9, 1947
+		if = {
+			limit = {
+				game_date >= 1947.11.1
+				game_date < 1949.6.1
+				NOT = { has_global_variable = te_amer46_sent_76 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_global_variable = te_amer46_majority
+					global_var:te_amer46_pcf ?= 1
+					ig:ig_trade_unions ?= { is_in_government = no }
+				}
+			}
+			set_global_variable = te_amer46_sent_76
+			c:FRA = { trigger_event = { id = te_amer46.76 days = 24 popup = yes } }
+		}
+
+		# The law was passed on May 9, 1951
+		if = {
+			limit = {
+				game_date >= 1951.5.1
+				game_date < 1953.1.1
+				NOT = { has_global_variable = te_amer46_sent_78 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_global_variable = te_amer46_majority
+				}
+			}
+			set_global_variable = te_amer46_sent_78
+			c:FRA = { trigger_event = { id = te_amer46.78 days = 7 popup = yes } }
+		}
+
+		# The inspectors were turned back on July 23, 1953
+		if = {
+			limit = {
+				game_date >= 1953.7.1
+				game_date < 1956.1.1
+				NOT = { has_global_variable = te_amer46_sent_79 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_79
+			c:FRA = { trigger_event = { id = te_amer46.79 days = 22 popup = yes } }
+		}
+
+		# The appeal was read on February 1, 1954
+		if = {
+			limit = {
+				game_date >= 1954.2.1
+				game_date < 1954.3.1
+				NOT = { has_global_variable = te_amer46_sent_80 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_80
+			c:FRA = { trigger_event = { id = te_amer46.80 days = 1 popup = yes } }
+		}
+
+		# The government adopted the plan on January 14, 1947
+		if = {
+			limit = {
+				game_date >= 1947.1.1
+				game_date < 1948.6.1
+				NOT = { has_global_variable = te_amer46_sent_81 }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			set_global_variable = te_amer46_sent_81
+			c:FRA = { trigger_event = { id = te_amer46.81 days = 13 popup = yes } }
+		}
+
+		# A government falls when its majority has gone, and no sooner than five months after the last one fell
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_amer46_falling }
+				c:FRA ?= {
+					is_subject = no
+					is_revolutionary = no
+					has_global_variable = te_amer46_majority
+					global_var:te_amer46_majority <= 20
+				}
+			}
+			set_global_variable = { name = te_amer46_falling value = 1 days = 150 }
+			c:FRA = { trigger_event = { id = te_amer46.77 days = 6 popup = yes } }
+		}
+	}
+}
+
+te_amer46_standing_month = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1957.3.1
+	}
+	effect = {
+		if = {
+			limit = { game_date < 1946.6.1 }
+			te_amer46_january = { STEEL = 5 GENERAL = 5 }
+		}
+		te_amer46_fear_month = yes
+		te_amer46_majority_month = yes
+		te_amer46_program_month = yes
+		te_amer46_self_checks = yes
+	}
+}

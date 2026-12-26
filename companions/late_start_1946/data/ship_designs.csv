@@ -1,0 +1,18 @@
+type,slot,module,note
+super_dreadnought,guns,ship_mod_super_dreadnought_guns_high,"The fast battleships of the 1940s, such as the Iowa class, with 14 to 16 inch guns"
+super_dreadnought,utility_1,utility_mod_fire_control_system,Guns laid by a central director
+super_dreadnought,utility_2,utility_mod_range_finder,
+super_dreadnought,utility_3,utility_mod_fire_suppression,
+dreadnought,utility_1,utility_mod_range_finder,The battleships left from the First World War
+dreadnought,utility_2,utility_mod_searchlights,
+armored_cruiser,utility_1,utility_mod_range_finder,Heavy cruisers
+light_cruiser,guns,ship_mod_light_cruiser_guns_high,"Six inch guns in triple turrets, as many as fifteen on a ship"
+light_cruiser,utility_1,utility_mod_fire_control_system,
+fleet_carrier,utility_1,utility_mod_fire_suppression,What the Pacific war taught about burning hangars
+aircraft_carrier,armor,ship_mod_aircraft_carrier_armor_light,Light and escort carriers were built on merchant or cruiser lines
+aircraft_carrier,utility_1,utility_mod_fire_suppression,
+asw_destroyer,propulsion,ship_mod_asw_destroyer_propulsion_high,Fleet destroyers of 34 knots and more
+asw_destroyer,utility_1,utility_mod_sonar_suite,Every Allied destroyer had asdic or sonar by 1945
+destroyer,utility_1,utility_mod_range_finder,Navies without sonar
+coastal_defense_ship,guns,ship_mod_coastal_defense_ship_guns_high,"A battleship's guns on a small hull, as in Sweden, Finland and Siam"
+troop_ship,utility_1,utility_mod_landing_skiffs,Landing craft

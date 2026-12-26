@@ -1,0 +1,90 @@
+tag,schools,health,police,home,pensions,safety,war,foreign,commerce,labor,bank,intelligence,propaganda,culture,colonial,treasury,sources,note
+USA,,3,3,3,2,3,3,4,2,2,3,2,,,,100,gmd_debt;wgc_gold;owid_social;stlouis_debt,Debt of 122% of GDP but owed at home; the Treasury held 63% of the world's gold and the world owed it money. Social Security paid few pensions yet. The wartime spy service closed in October 1945
+GBR,,3,3,3,3,3,3,4,2,3,3,3,,,2,-70,gmd_debt;stlouis_debt;sterling_balances;owid_social,"Debt of 268% of GDP, and £3.4 billion of sterling owed abroad. The National Health Service came in 1948, so health is the wartime service"
+RUS,,3,3,4,,,3,2,,,2,3,2,2,,50,,No debt figure: little was owed abroad and bonds at home were half compulsory. The gold share is a guess. It could not staff more than this: it already needs the most offices of any country but China
+FRA,,3,3,2,2,2,2,2,2,2,2,2,,,2,-20,gmd_debt;wgc_gold;owid_social,"Debt of 69% of GDP after inflation, against 1,378 tonnes of gold. Social security was founded in October 1945"
+CHI,,,,,,,,,,,,,,,,50,,"The government spent far more than it raised and printed the rest, yet ended the war with large dollar and gold holdings. From memory. Its offices can't carry even one level of every service, so none starts higher"
+JAP,,2,2,2,,,,,,,2,,,,,-25,gmd_debt,War debt fell from 199% of GDP in 1944 to 52% in 1946 by inflation; foreign bonds unpaid and reparations expected. The military police was dissolved
+HND,,,2,2,,,,,,,,,,,,50,gmd_debt;wgc_gold;sterling_balances,"Debt of 41% of GDP, against 243 tonnes of gold and £1.3 billion of sterling owed to it by Britain"
+PCN,,,,2,,,2,,,,,2,2,,,10,,A guerrilla treasury
+GUS,,2,2,2,3,2,,,,,,,,,,5,owid_social,The American zone's new administration owed nothing: nobody served the Reich's debt. Hospitals and insurance funds went on
+GUK,,2,2,2,3,2,,,,,,,,,,5,owid_social,The British zone's new administration owed nothing: nobody served the Reich's debt. Hospitals and insurance funds went on
+GFR,,2,2,2,3,2,,,,,,,,,,5,owid_social,The French zone's new administration owed nothing: nobody served the Reich's debt. Hospitals and insurance funds went on
+GSV,,2,3,3,3,2,,,,,,,2,,,5,owid_social,The Soviet zone's new administration owed nothing: nobody served the Reich's debt. Hospitals and insurance funds went on
+AUS,,2,2,2,3,2,,,,,,,,,,5,owid_social,The Reich's debt was not taken over; hardly any reserves
+TRE,,2,2,2,2,2,,,,,,,,,,,,Allied military government
+ITA,,2,3,2,2,2,,,,2,2,,,,,-20,gmd_debt;wgc_gold;owid_social,"Debt of 40% of GDP after inflation, reparations to come and 28 tonnes of gold left"
+NET,,3,3,3,2,2,,,2,2,2,,,,2,-35,gmd_debt;wgc_gold;owid_social,"Debt of 227% of GDP, which by the British yardstick is 60 percent of the limit. Held lower: most was owed at home and frozen by the money reform of September 1945"
+BEL,,3,3,3,2,2,,,2,2,2,,,,2,-20,gmd_debt;wgc_gold;owid_social,"Debt of 140% of GDP, halved for its 653 tonnes of gold and the dollars earned by the port of Antwerp. Compulsory social insurance since December 1944"
+LUX,,3,2,3,3,2,,,,2,,,,,,,,
+SWI,,3,3,3,,2,2,2,2,2,3,,,,,100,gmd_debt;wgc_gold,"Debt of 74% of GDP, owed at home, against 1,194 tonnes of gold. No national old-age pension before 1948"
+SWE,,3,3,3,3,3,2,2,2,3,3,,,,,60,gmd_debt;wgc_gold;owid_social,"Debt of 55% of GDP, owed at home, against 429 tonnes of gold"
+NOR,,3,3,3,2,3,,,2,2,2,,,,,-10,gmd_debt;wgc_gold;owid_social,"Debt of 71% of GDP, set against its foreign holdings and the merchant fleet's earnings"
+DEN,,3,3,3,3,3,,,2,2,2,,,,,-10,gmd_debt;owid_social,"Debt of 10% of GDP in 1946 and 71% in 1947, once the occupation's bills were counted"
+FIN,,2,3,2,,2,,,,2,2,,,,,-20,gmd_debt;owid_social,Debt of 48% of GDP and 300 million dollars of reparations to the Soviet Union
+ICL,,3,2,3,2,2,,,,2,,,,,,50,,Rich from the war. A social security law passed in 1946
+IRE,,2,3,3,2,2,,,,2,,,,,,60,owid_social,Large savings in London
+SPA,,2,4,3,,,2,,,,,2,2,,,-15,gmd_debt,Debt of 56% of GDP; little foreign money and shut out of new loans
+POR,,,3,3,,,,,,,,2,2,,2,80,gmd_debt,"Debt of 23% of GDP, and large gold and sterling earnings from the war"
+GRE,,,3,2,,,2,,,,,,,,,-20,gmd_debt,Hyperinflation wiped out the debt at home; the foreign debt had been in default since 1932
+CZH,,3,3,2,3,2,,,,2,2,,,,,-10,owid_social,The occupation's paper money was being withdrawn; most of its gold was still abroad
+POL,,,3,3,,,2,,,,,2,,,,-15,,Prewar foreign debt unpaid and the country in ruins; a guess
+HUN,,2,3,2,2,,,,,,,,,,,-30,,"300 million dollars of reparations, and the worst inflation ever recorded under way; a guess"
+ROM,,,3,2,,,,,,,,,,,,-25,,300 million dollars of reparations to the Soviet Union; a guess
+BUL,,2,3,3,,,,,,,,,,,,-15,,Reparations to Greece and Yugoslavia to come; a guess
+YUG,,,2,2,,,,,,,,2,,,,-15,,Prewar foreign debt unpaid; a guess. Its many small services already need twice its offices
+ALB,,,2,2,,,,,,,,,,,,5,,Almost no treasury; a guess
+CAN,,3,3,3,2,2,2,2,2,2,3,,,,,-20,gmd_debt;wgc_gold;owid_social,"Debt of 152% of GDP, halved because it was owed at home and Canada was itself lending Britain 1.25 billion dollars"
+AST,,3,3,3,2,3,2,,2,2,2,,,,,-10,gmd_debt;owid_social,"Debt of 92% of GDP, halved for its sterling in London"
+NZL,,4,3,3,3,3,,,2,2,2,,,,,-20,gmd_debt;owid_social,"Debt of 142% of GDP, halved for its sterling in London. Free hospitals and pensions for all since 1938"
+SAF,,2,3,2,,,,,,,,,,,,-10,gmd_debt;wgc_gold,"Debt of 80% of GDP, halved for 819 tonnes of gold. Most services reached whites only"
+NEW,,2,2,2,,,,,,,,,,,,50,,A surplus from the war's bases
+RHS,,,2,2,,,,,,,,,,,,,,
+ARG,,2,2,2,,,2,,2,2,2,,,,,90,gmd_debt;wgc_gold,"Debt of 22% of GDP, against 1,064 tonnes of gold and sterling owed to it"
+BRZ,,,2,2,,,,,,2,,,,,,60,gmd_debt;wgc_gold,"Debt of 19% of GDP, against 314 tonnes of gold"
+MEX,,,2,2,,,,,,,,,,,,50,gmd_debt,Debt of 6% of GDP; foreign debt settled in 1942 and 1946
+CHL,,2,2,2,2,2,,,,,,,,,,25,gmd_debt,Debt of 13% of GDP. Compulsory sickness insurance since 1924
+URU,,3,2,3,2,2,,,,2,2,,,,,70,,Gold and sterling from the war
+CUB,,2,2,2,,,,,,,,,,,,60,,High sugar prices
+VNZ,,,2,2,,,,,,,,,,,,60,,Oil income and no foreign debt since 1930
+CLM,,,2,2,,,,,,,,,,,,50,,Dollars saved up while imports were short
+PEU,,,2,2,,,,,,,,,,,,25,,
+COS,,2,2,2,,,,,,,,,,,,,,Social insurance since 1941
+PNM,,2,2,2,,,,,,,,,,,,,,
+DOM,,,3,3,,,,,,,,,,,,40,,"Trujillo was about to pay off the foreign debt, in 1947"
+GUA,,,2,,,,,,,,,,,,,,,
+ECU,,,2,,,,,,,,,,,,,,,
+BOL,,,2,,,,,,,,,,,,,,,
+ELS,,,2,2,,,,,,,,,,,,,,
+HON,,,2,,,,,,,,,,,,,,,
+NIC,,,2,2,,,,,,,,,,,,,,
+PRG,,,2,,,,,,,,,,,,,,,
+HAI,,,2,,,,,,,,,,,,,,,
+TUR,,,3,2,,,2,,,,,,,,,70,gmd_debt;wgc_gold,"Debt of 15% of GDP, against 215 tonnes of gold"
+EGY,,,2,2,,,,,,,,,,,,60,gmd_debt,"Debt of 15% of GDP, and some £400 million owed to it by Britain (from memory)"
+PER,,,,,,,,,,,,,,,,50,,Gold and Allied payments from the war
+IRQ,,,2,,,,,,,,,,,,,50,,Sterling from the war
+LEB,,,2,2,,,,,,,,,,,,40,,French war spending
+SYR,,,,,,,,,,,,,,,,40,,French and British war spending
+ARA,,,,,,,,,,,,,,,,5,,Short of money until oil exports grew in 1946
+MOR,,,2,2,,,,,,,,,,,,,,
+TUN,,,2,2,,,,,,,,,,,,,,
+SUD,,,,,,,,,,,,,,,,,,
+PHI,,,,,,,,,,,,,,,,-10,,War ruin; the government lived on American aid; a guess
+SIA,,,2,,,,,,,,,,,,,25,,
+CEY,,2,2,2,,,,,,,,,,,,50,,Sterling from the war. The best health of any colony in Asia
+BUR,,,,,,,,,,,,,,,,5,,War ruin
+DEI,,,2,,,,,,,,,,,,,-10,,Rebuilding on Dutch credit
+INC,,,2,,,,,,,,,,,,,5,,
+SKO,,,2,2,,,,,,,,,,,,5,,American military government
+NKO,,,2,2,,,,,,,,,,,,5,,Soviet command
+IDN,,,,,,,2,,,,,,,,,5,,"A state five months old, on printed money"
+VNM,,,,,,,2,,,,,,,,,5,,"A state five months old, on printed money"
+AZB,,,,,,,,,,,,,,,,5,,
+KUR,,,,,,,,,,,,,,,,5,,
+XIN,,,,,,,,,,,,,,,,5,,
+LAO,,,,,,,,,,,,,,,,5,,
+MGL,,,2,3,,,,,,,,,,,,,,
+ETH,,,,,,,,,,,,,,,,10,,
+AFG,,,,,,,,,,,,,,,,25,,
+NEP,,,,,,,,,,,,,,,,,,

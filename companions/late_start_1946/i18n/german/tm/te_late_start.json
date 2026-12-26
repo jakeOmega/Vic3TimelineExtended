@@ -1,0 +1,1240 @@
+{
+ "ig_approval_very_positive_modifier": {
+  "en": "Strongly Approves of Policy",
+  "de": "Billigt die Politik stark"
+ },
+ "ig_approval_very_positive_modifier_desc": {
+  "en": "This [concept_interest_group] is delighted with the government's recent policy decision.",
+  "de": "Diese [concept_interest_group] ist begeistert von der jüngsten politischen Entscheidung der Regierung."
+ },
+ "te_late_start.1.a": {
+  "en": "We signed the treaty, and the troops will come home.",
+  "de": "Wir haben den Vertrag unterzeichnet, und die Truppen kommen heim."
+ },
+ "te_late_start.1.b": {
+  "en": "The north needs our protection. Both governments stay.",
+  "de": "Der Norden braucht unseren Schutz. Beide Regierungen bleiben."
+ },
+ "te_late_start.1.c": {
+  "en": "The troops stay until there is an oil agreement.",
+  "de": "Die Truppen bleiben, bis es ein Erdölabkommen gibt."
+ },
+ "te_late_start.1.d": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
+  "de": "Nach dem Vertrag, den wir 1942 mit Iran und Großbritannien unterzeichnet haben, müssen unsere Truppen binnen sechs Monaten nach Kriegsende das Land verlassen haben. Die britischen Truppen ziehen ab. Unsere halten noch den Norden, und hinter ihnen stehen die Regierungen in Täbris und Mahabad, die Teheran Rebellen nennt. Gehen wir, stehen diese beiden Regierungen der iranischen Armee allein gegenüber. Bleiben wir, bringt Teheran die Sache vor die Vereinten Nationen."
+ },
+ "te_late_start.1.d_alone": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
+  "de": "Nach dem Vertrag, den wir 1942 mit Iran und Großbritannien unterzeichnet haben, müssen unsere Truppen binnen sechs Monaten nach Kriegsende das Land verlassen haben. Die britischen Truppen ziehen ab. Unsere halten noch den Norden, doch die Regierung in Täbris, hinter der sie standen, ist fort. Teheran verlangt einen Termin und wird die Sache vor die Vereinten Nationen bringen, wenn wir bleiben. Das Erdölministerium sähe die Armee gern dort, bis Iran für die Felder am Kaspischen Meer unterschrieben hat."
+ },
+ "te_late_start.1.f": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "de": "Vom Kommandeur der Garnison Täbris an den Generalstab. Wir haben das Rollmaterial, um die nördlichen Divisionen in fünf Wochen abzutransportieren. Die Provinzregierung fragt täglich, ob sie bei unserem Abzug unsere Gewehre bekommt, und ich habe dazu keine Weisung. Die Erdöl-Erkundungstrupps am Kaspischen Meer wollen eine Eskorte oder den Befehl zum Packen. Bitte teilen Sie mit, welche Straßen offen zu halten sind."
+ },
+ "te_late_start.1.f_alone": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The mayor's office asks each day who will run the telephone exchange when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "de": "Vom Kommandeur der Garnison Täbris an den Generalstab. Wir haben das Rollmaterial, um die nördlichen Divisionen in fünf Wochen abzutransportieren. Das Bürgermeisteramt fragt täglich, wer bei unserem Abzug die Telefonzentrale betreiben wird, und ich habe dazu keine Weisung. Die Erdöl-Erkundungstrupps am Kaspischen Meer wollen eine Eskorte oder den Befehl zum Packen. Bitte teilen Sie mit, welche Straßen offen zu halten sind."
+ },
+ "te_late_start.1.t": {
+  "en": "The Date in the Iran Treaty",
+  "de": "Die Frist im Iran-Vertrag"
+ },
+ "te_late_start.10.a": {
+  "en": "Found the alliance. We will lead it.",
+  "de": "Gründen wir das Bündnis. Wir werden es führen."
+ },
+ "te_late_start.10.b": {
+  "en": "Pacts with Britain and France, and no more than that.",
+  "de": "Pakte mit Großbritannien und Frankreich, mehr nicht."
+ },
+ "te_late_start.10.c": {
+  "en": "Europe must see to its own defense.",
+  "de": "Europa muss selbst für seine Verteidigung sorgen."
+ },
+ "te_late_start.10.d": {
+  "en": "The Soviet Union leads a bloc of its own, and the governments of western Europe want to know what we would do if it attacked one of them. Our diplomats have drafted a treaty that gives the answer in advance. Every member would treat an attack on another as an attack on itself, and we would lead the alliance. A narrower course is to promise our help to Britain and France alone.",
+  "de": "Die Sowjetunion führt einen eigenen Block an, und die Regierungen Westeuropas wollen wissen, was wir täten, wenn sie eine von ihnen angriffe. Unsere Diplomaten haben einen Vertrag entworfen, der die Antwort im Voraus gibt. Jedes Mitglied würde einen Angriff auf ein anderes als Angriff auf sich selbst betrachten, und wir würden das Bündnis führen. Der engere Weg wäre, nur Großbritannien und Frankreich unsere Hilfe zuzusagen."
+ },
+ "te_late_start.10.f": {
+  "en": "\\\"The Parties agree that an armed attack against one or more of them in Europe or North America shall be considered an attack against them all and consequently they agree that, if such an armed attack occurs, each of them, in exercise of the right of individual or collective self-defence recognised by Article 51 of the Charter of the United Nations, will assist the Party or Parties so attacked by taking forthwith, individually and in concert with the other Parties, such action as it deems necessary, including the use of armed force, to restore and maintain the security of the North Atlantic area.\\\"\\n\\n— The North Atlantic Treaty, Article 5",
+  "de": "„Die Parteien vereinbaren, dass ein bewaffneter Angriff gegen eine oder mehrere von ihnen in Europa oder Nordamerika als ein Angriff gegen sie alle angesehen wird; sie vereinbaren daher, dass im Falle eines solchen bewaffneten Angriffs jede von ihnen in Ausübung des in Artikel 51 der Satzung der Vereinten Nationen anerkannten Rechts der individuellen oder kollektiven Selbstverteidigung der Partei oder den Parteien, die angegriffen werden, Beistand leistet, indem jede von ihnen unverzüglich für sich und im Zusammenwirken mit den anderen Parteien die Maßnahmen, einschließlich der Anwendung von Waffengewalt, trifft, die sie für erforderlich erachtet, um die Sicherheit des nordatlantischen Gebiets wiederherzustellen und zu erhalten.“\\n\\n— Der Nordatlantikvertrag, Artikel 5"
+ },
+ "te_late_start.10.t": {
+  "en": "An Attack on One",
+  "de": "Ein Angriff auf einen"
+ },
+ "te_late_start.11.a": {
+  "en": "Accept. We are safer with the others than alone.",
+  "de": "Annehmen. Mit den anderen sind wir sicherer als allein."
+ },
+ "te_late_start.11.b": {
+  "en": "Decline. We will not be drawn into other people's wars.",
+  "de": "Ablehnen. Wir lassen uns nicht in fremde Kriege ziehen."
+ },
+ "te_late_start.11.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others, so we could ask for their help and they could ask for ours. The Soviet Union will take the alliance as aimed at it. If we stay out, we keep our hands free and have no such promise from anyone in it.",
+  "de": "Die Vereinigten Staaten haben ein Bündnis namens NATO gegründet und laden uns zum Beitritt ein. Ein angegriffenes Mitglied kann alle anderen zu Hilfe rufen; wir könnten also ihre Hilfe erbitten, und sie die unsere. Die Sowjetunion wird das Bündnis als gegen sich gerichtet ansehen. Bleiben wir fern, behalten wir freie Hand und haben von keinem seiner Mitglieder eine solche Zusage."
+ },
+ "te_late_start.11.f": {
+  "en": "Two clerks in the treaty office set the drafts side by side, the English text and the French, with a ruler across each page to keep the place. One followed the lines with a finger while the other turned the leaves. At the fifth article they stopped, went back to its first word and compared it again. One of them put a small mark in pencil beside a comma. Then they moved both rulers down and went on to the sixth.",
+  "de": "Zwei Beamte im Vertragsreferat legten die Entwürfe nebeneinander, den englischen und den französischen Text, auf jeder Seite ein Lineal, um die Stelle zu halten. Der eine folgte den Zeilen mit dem Finger, während der andere umblätterte. Beim fünften Artikel hielten sie inne, gingen zum ersten Wort zurück und verglichen ihn noch einmal. Einer setzte mit Bleistift ein kleines Zeichen neben ein Komma. Dann schoben sie beide Lineale nach unten und gingen zum sechsten über."
+ },
+ "te_late_start.11.t": {
+  "en": "An Invitation to Washington",
+  "de": "Eine Einladung nach Washington"
+ },
+ "te_late_start.12.a": {
+  "en": "Join, and wind up our own bloc.",
+  "de": "Beitreten und unseren eigenen Block auflösen."
+ },
+ "te_late_start.12.b": {
+  "en": "We keep our bloc. Sign a pact with Washington.",
+  "de": "Wir behalten unseren Block. Ein Pakt mit Washington."
+ },
+ "te_late_start.12.c": {
+  "en": "Decline both. Our own bloc is enough to look after.",
+  "de": "Beides ablehnen. Unser Block macht genug Arbeit."
+ },
+ "te_late_start.12.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others. We already lead a bloc of our own, and a country can belong to only one. If we accept, ours is wound up, and whatever dominions and colonies we have come into the alliance with us. Washington would settle for a defensive pact between the two of us.",
+  "de": "Die Vereinigten Staaten haben ein Bündnis namens NATO gegründet und laden uns zum Beitritt ein. Ein angegriffenes Mitglied kann alle anderen zu Hilfe rufen. Wir führen bereits einen eigenen Block, und ein Land kann nur einem angehören. Nehmen wir an, wird unserer aufgelöst, und unsere Dominions und Kolonien kommen mit uns in das Bündnis. Washington gäbe sich auch mit einem Verteidigungspakt zwischen uns beiden zufrieden."
+ },
+ "te_late_start.12.f": {
+  "en": "\\\"You are writing the paper on this, so I will tell you what the cable room knows. We have lines to every government that belongs with us, and they are open day and night. When one of them wants something, it asks for our duty officer by name. I have not been told whether those lines stay ours or go through the new headquarters. Two of my clerks know the old codes and I should like to keep them. If the Americans are sending their own machines, we will need a larger room and a man to look after them.\\\"",
+  "de": "„Sie schreiben das Papier dazu, also sage ich Ihnen, was man in der Fernschreibstelle weiß. Wir haben Leitungen zu jeder Regierung, die zu uns gehört, und sie sind Tag und Nacht offen. Wenn eine etwas will, verlangt sie unseren diensthabenden Beamten beim Namen. Man hat mir nicht gesagt, ob diese Leitungen unsere bleiben oder über das neue Hauptquartier laufen. Zwei meiner Leute kennen die alten Codes, und ich würde sie gern behalten. Wenn die Amerikaner ihre eigenen Geräte schicken, brauchen wir einen größeren Raum und jemanden, der sich um sie kümmert.“"
+ },
+ "te_late_start.12.t": {
+  "en": "Our Own Bloc or Theirs",
+  "de": "Unser Block oder ihrer"
+ },
+ "te_late_start.16.a": {
+  "en": "Sign it.",
+  "de": "Unterschreiben."
+ },
+ "te_late_start.16.b": {
+  "en": "Thank them, and decline.",
+  "de": "Danken und ablehnen."
+ },
+ "te_late_start.16.d": {
+  "en": "The United States will not found an alliance in Europe, but it offers us a defensive pact. If either of us is attacked, the other can be called to its side. The pact would bind the two of us for ten years and nobody else, and keeping it up would cost us some of our influence abroad.",
+  "de": "Die Vereinigten Staaten werden in Europa kein Bündnis gründen, bieten uns aber einen Verteidigungspakt an. Wird einer von uns angegriffen, kann er den anderen an seine Seite rufen. Der Pakt würde nur uns beide für zehn Jahre binden, und ihn aufrechtzuerhalten, würde uns etwas von unserem Einfluss im Ausland kosten."
+ },
+ "te_late_start.16.f": {
+  "en": "Heard outside the American embassy on the day of the offer.\\n\\n\\\"They came late to both wars. This time it will be in writing.\\\"\\n\\n\\\"My sister married one of their sergeants. She says the whole street over there asks her what we want from them now.\\\"\\n\\n\\\"Two countries sign a pact. What are the small ones between here and the Elbe supposed to do?\\\"\\n\\n\\\"What this town needs from them is coal.\\\"",
+  "de": "Vor der amerikanischen Botschaft gehört, am Tag des Angebots.\\n\\n„In beide Kriege sind sie spät gekommen. Diesmal steht es schriftlich.“\\n\\n„Meine Schwester hat einen ihrer Feldwebel geheiratet. Sie sagt, drüben fragt sie die ganze Straße, was wir denn jetzt von ihnen wollen.“\\n\\n„Zwei Länder unterschreiben einen Pakt. Und was sollen die kleinen zwischen hier und der Elbe machen?“\\n\\n„Was diese Stadt von denen braucht, ist Kohle.“"
+ },
+ "te_late_start.16.t": {
+  "en": "A Promise From Washington",
+  "de": "Ein Versprechen aus Washington"
+ },
+ "te_late_start.18.a": {
+  "en": "Join Canada, if Canada will have us.",
+  "de": "Kanada beitreten, wenn Kanada uns will."
+ },
+ "te_late_start.18.b": {
+  "en": "Govern ourselves again.",
+  "de": "Wieder selbst regieren."
+ },
+ "te_late_start.18.c": {
+  "en": "It is too close. We stay as we are.",
+  "de": "Es ist zu knapp. Wir bleiben, wie wir sind."
+ },
+ "te_late_start.18.d": {
+  "en": "We gave up self-government in 1934, when we could not pay our debts, and London promised in 1945 that we would choose what comes next. In June the voters were offered three answers, and none had a majority. Self-government came first and union with Canada second. Staying as we are was a distant third and is off the paper. The two that are left go to a second ballot this month.",
+  "de": "1934, als wir unsere Schulden nicht bezahlen konnten, haben wir die Selbstregierung aufgegeben, und London hat 1945 versprochen, dass wir wählen, was nun kommt. Im Juni standen den Wählern drei Antworten zur Wahl, und keine erhielt die Mehrheit. Die Selbstregierung lag vorn, die Union mit Kanada an zweiter Stelle. Alles beim Alten zu lassen, kam weit abgeschlagen als Drittes und steht nicht mehr auf dem Zettel. Über die beiden übrigen wird diesen Monat in einem zweiten Wahlgang abgestimmt."
+ },
+ "te_late_start.18.f": {
+  "en": "The ballot box came out to the island in the mail boat, lashed to a seat under a piece of sailcloth. The returning officer carried it up from the landing to the schoolroom, set it on the teacher's desk and tipped it over to show that it was empty. Men who had come in from the nets stood along the wall in their oilskins. The children read the two choices aloud from the poster by the door. He sat down, sharpened a pencil and called the first name. By noon there was a mark against most of the list, and he sent a boy down to ask when the boat had to leave.",
+  "de": "Die Wahlurne kam mit dem Postboot auf die Insel, unter einem Stück Segeltuch an eine Bank gezurrt. Der Wahlleiter trug sie vom Anleger hinauf ins Schulzimmer, stellte sie auf das Lehrerpult und kippte sie um, um zu zeigen, dass sie leer war. Männer, die von den Netzen hereingekommen waren, standen in ihrem Ölzeug an der Wand. Die Kinder lasen vom Plakat neben der Tür die beiden Möglichkeiten laut vor. Er setzte sich, spitzte einen Bleistift und rief den ersten Namen auf. Gegen Mittag stand hinter den meisten Namen der Liste ein Haken, und er schickte einen Jungen hinunter, um zu fragen, wann das Boot ablegen müsse."
+ },
+ "te_late_start.18.t": {
+  "en": "The Second Ballot",
+  "de": "Die Stichwahl"
+ },
+ "te_late_start.19.a": {
+  "en": "Sign the terms.",
+  "de": "Die Bedingungen unterzeichnen."
+ },
+ "te_late_start.19.b": {
+  "en": "The terms cost too much. Turn them down.",
+  "de": "Die Bedingungen kosten zu viel. Ablehnen."
+ },
+ "te_late_start.19.d": {
+  "en": "Newfoundland has voted by a narrow margin to join us, and its delegation has agreed terms with ours. We would take over most of its debt, run its railway and its ferry to the mainland, and pay its government a grant for the first years. St. John's voted heavily against, and its merchants are asking London to stop the union. If we refuse the terms, Newfoundland will govern itself as a dominion.",
+  "de": "Neufundland hat mit knapper Mehrheit für den Beitritt zu uns gestimmt, und seine Delegation hat mit der unseren die Bedingungen ausgehandelt. Wir würden den größten Teil seiner Schulden übernehmen, seine Eisenbahn und die Fähre zum Festland betreiben und seiner Regierung für die ersten Jahre einen Zuschuss zahlen. St. John's hat mit großer Mehrheit dagegen gestimmt, und seine Kaufleute bitten London, die Union zu verhindern. Lehnen wir die Bedingungen ab, regiert sich Neufundland als Dominion selbst."
+ },
+ "te_late_start.19.f": {
+  "en": "Points the Newfoundland delegation wants in writing, from the secretary's list:\\n\\nThe schools belong to the churches, and each church asks for a promise that its schools keep their public money.\\nMargarine is made and eaten all over the island. Canada forbids it, so the delegation asks for an exception.\\nThe railway loses money every winter, but the towns inland have no other way in, so it must not be closed to save the loss.\\nSalt fish is sold abroad through a single board, and the fishermen need five years' notice of any change.\\nVeterans have been promised the same pensions as Canada's, and they want to see the rates.",
+  "de": "Punkte, die die neufundländische Delegation schriftlich haben will, aus der Liste des Sekretärs:\\n\\nDie Schulen gehören den Kirchen, und jede Kirche verlangt die Zusage, dass ihre Schulen die öffentlichen Gelder behalten.\\nMargarine wird auf der ganzen Insel hergestellt und gegessen. Kanada verbietet sie, also bittet die Delegation um eine Ausnahme.\\nDie Eisenbahn macht jeden Winter Verlust, aber die Orte im Landesinneren sind anders nicht zu erreichen; sie darf also nicht stillgelegt werden, um den Verlust zu sparen.\\nSalzfisch wird über eine einzige Stelle ins Ausland verkauft, und die Fischer brauchen für jede Änderung fünf Jahre Vorlauf.\\nDen Veteranen sind dieselben Renten versprochen worden wie den kanadischen, und sie wollen die Sätze sehen."
+ },
+ "te_late_start.19.t": {
+  "en": "A Tenth Province",
+  "de": "Eine zehnte Provinz"
+ },
+ "te_late_start.2.a": {
+  "en": "Send the army north. There is one government in Iran.",
+  "de": "Die Armee nach Norden schicken. In Iran gibt es eine Regierung."
+ },
+ "te_late_start.2.b": {
+  "en": "Let them govern themselves, inside Iran.",
+  "de": "Sie sich selbst regieren lassen, innerhalb Irans."
+ },
+ "te_late_start.2.d": {
+  "en": "The Soviet army has gone from the north, and nothing now stands between our troops and the governments in Tabriz and Mahabad. Both came to power behind foreign soldiers. The Azerbaijan government has given land to tenants and schools to its own language, and the Kurds have a republic of their own around Mahabad. The army says it can be in both cities within days.",
+  "de": "Die sowjetische Armee ist aus dem Norden abgezogen, und nun steht nichts mehr zwischen unseren Truppen und den Regierungen in Täbris und Mahabad. Beide kamen hinter fremden Soldaten an die Macht. Die Regierung Aserbaidschans hat den Pächtern Land und der eigenen Sprache Schulen gegeben, und die Kurden haben rund um Mahabad eine eigene Republik. Die Armee sagt, sie könne in wenigen Tagen in beiden Städten sein."
+ },
+ "te_late_start.2.f": {
+  "en": "\\\"I drive the mail to Tabriz, so I see both posts. The boys on this side have new boots and the boys on that side have none. They ask me for cigarettes and what the other ones are saying. My sister's husband got four hectares from the Tabriz people last spring. He has barley in it. He wants to know whether he should put up a fence, and I told him to ask the government.\\\"",
+  "de": "„Ich fahre die Post nach Täbris, also sehe ich beide Posten. Die Jungs auf dieser Seite haben neue Stiefel und die auf der anderen keine. Sie fragen mich nach Zigaretten und was die anderen so sagen. Der Mann meiner Schwester hat letztes Frühjahr vier Hektar von den Leuten in Täbris bekommen. Er hat Gerste darauf. Er will wissen, ob er einen Zaun ziehen soll, und ich habe ihm gesagt, er soll die Regierung fragen.“"
+ },
+ "te_late_start.2.t": {
+  "en": "The Road to Tabriz",
+  "de": "Der Weg nach Täbris"
+ },
+ "te_late_start.21.a": {
+  "en": "Send them all, in the numbers the Allies agreed.",
+  "de": "Alle schicken, in den mit den Alliierten vereinbarten Zahlen."
+ },
+ "te_late_start.21.b": {
+  "en": "Keep the miners and glassworkers, with their families.",
+  "de": "Die Bergleute und Glasarbeiter samt Familien behalten."
+ },
+ "te_late_start.21.c": {
+  "en": "Stop the trains. Those who are left may stay.",
+  "de": "Die Züge anhalten. Wer noch da ist, darf bleiben."
+ },
+ "te_late_start.21.d": {
+  "en": "More than two million Germans still live in Bohemia and Moravia. Hundreds of thousands were driven over the border last summer, many of them on foot, and some were killed on the way. At Potsdam the Allies agreed that the rest may be moved to Germany in an orderly and humane way, and the Americans and the Soviets have said how many they will take. Every party in the government wants it finished this year. The mines and glassworks near the border have few other workers.",
+  "de": "Noch immer leben mehr als zwei Millionen Deutsche in Böhmen und Mähren. Hunderttausende wurden im vergangenen Sommer über die Grenze getrieben, viele zu Fuß, und manche wurden unterwegs getötet. In Potsdam sind die Alliierten übereingekommen, dass die übrigen auf geordnete und humane Weise nach Deutschland überführt werden dürfen, und die Amerikaner und die Sowjets haben gesagt, wie viele sie aufnehmen. Jede Partei in der Regierung will, dass es noch dieses Jahr abgeschlossen wird. Die Bergwerke und Glashütten an der Grenze haben kaum andere Arbeiter."
+ },
+ "te_late_start.21.f": {
+  "en": "From the transport office, to the district commissions. Every train needs a list of names in three copies, a doctor's signature for each person on it, and food for the journey and two days beyond. The Americans will send back a train that arrives without heating. They will also send back a man who comes without his wife and children, so families are to be kept together from the assembly camp on. Two commissions asked whether to collect the house keys. Collect them, and tie on a label with the address.",
+  "de": "Vom Transportamt an die Bezirkskommissionen. Für jeden Zug braucht es eine Namensliste in drei Ausfertigungen, für jede Person darauf die Unterschrift eines Arztes und Verpflegung für die Fahrt und zwei Tage darüber hinaus. Die Amerikaner werden einen Zug, der ohne Heizung ankommt, zurückschicken. Sie werden auch einen Mann zurückschicken, der ohne Frau und Kinder kommt; die Familien sind also vom Sammellager an beisammenzuhalten. Zwei Kommissionen haben gefragt, ob die Hausschlüssel einzusammeln sind. Sammeln Sie sie ein und binden Sie einen Anhänger mit der Anschrift daran."
+ },
+ "te_late_start.21.t": {
+  "en": "Trains to Bavaria",
+  "de": "Züge nach Bayern"
+ },
+ "te_late_start.22.a": {
+  "en": "Fill the trains until all of them have gone.",
+  "de": "Die Züge füllen, bis alle fort sind."
+ },
+ "te_late_start.22.b": {
+  "en": "Move those who want to go, and keep the workers we need.",
+  "de": "Aussiedeln, wer gehen will, und die nötigen Arbeiter behalten."
+ },
+ "te_late_start.22.c": {
+  "en": "They may stay and become citizens, like anybody else.",
+  "de": "Sie dürfen bleiben und Bürger werden, wie jeder andere."
+ },
+ "te_late_start.22.d": {
+  "en": "The Allies gave us the land up to the Oder and the Neisse to govern, and some two million Germans still live in the country, most of them there. They share it with Poles who have come from the center and from the provinces we lost to the Soviet Union. The British have agreed to take one and a half million people into their zone, and the Soviets the rest. The first trains and ships are ready at Szczecin. Settlers can have the farms once the Germans are gone, but the harvest has to be brought in by whoever is there.",
+  "de": "Die Alliierten haben uns das Land bis zur Oder und Neiße zur Verwaltung übergeben, und noch leben etwa zwei Millionen Deutsche im Land, die meisten von ihnen dort. Sie teilen es mit Polen, die aus dem Zentrum und aus den an die Sowjetunion verlorenen Provinzen gekommen sind. Die Briten haben zugesagt, anderthalb Millionen Menschen in ihre Zone aufzunehmen, die Sowjets den Rest. Die ersten Züge und Schiffe stehen in Stettin bereit. Siedler können die Höfe bekommen, sobald die Deutschen fort sind, aber die Ernte muss einbringen, wer gerade da ist."
+ },
+ "te_late_start.22.f": {
+  "en": "The house had been given to them on a stamped form, with the number painted on the gatepost to match. The mother set down the crate with the hens and knocked. An old woman in an apron opened the door, read the form without her glasses, held it farther off, read it again and stood aside. There was soup on the stove. The two of them moved a cot up to the attic, one at each end. The children found a sled in the barn and pulled it round the yard, where the snow had melted down to the cobbles.",
+  "de": "Das Haus war ihnen auf einem gestempelten Formular zugewiesen worden, und die passende Nummer war auf den Torpfosten gemalt. Die Mutter stellte die Kiste mit den Hühnern ab und klopfte. Eine alte Frau in einer Schürze öffnete, las das Formular ohne ihre Brille, hielt es weiter von sich, las es noch einmal und trat zur Seite. Auf dem Herd stand Suppe. Zu zweit trugen sie ein Feldbett auf den Dachboden, eine an jedem Ende. Die Kinder fanden in der Scheune einen Schlitten und zogen ihn über den Hof, wo der Schnee bis aufs Kopfsteinpflaster getaut war."
+ },
+ "te_late_start.22.t": {
+  "en": "The Germans East of the Oder",
+  "de": "Die Deutschen östlich der Oder"
+ },
+ "te_late_start.23.a": {
+  "en": "Everyone on the census list goes.",
+  "de": "Alle auf der Volkszählungsliste gehen."
+ },
+ "te_late_start.23.b": {
+  "en": "Only those who joined the Volksbund.",
+  "de": "Nur wer dem Volksbund beigetreten ist."
+ },
+ "te_late_start.23.c": {
+  "en": "Nobody goes for the language they speak.",
+  "de": "Niemand muss wegen seiner Sprache gehen."
+ },
+ "te_late_start.23.d": {
+  "en": "At Potsdam the Allies named Hungary among the countries whose Germans may be moved to Germany, and the Control Commission wants to know how many to expect. The government's order of December takes in everyone who gave German as their language or nationality in the census of 1941. That is nearly half a million people. Many of their villages were settled in the 18th century. The first train left Budaörs in January. Several ministers would rather send only those who joined the Volksbund during the war.",
+  "de": "In Potsdam haben die Alliierten Ungarn unter den Ländern genannt, deren Deutsche nach Deutschland überführt werden dürfen, und die Kontrollkommission will wissen, mit wie vielen zu rechnen ist. Die Regierungsverordnung vom Dezember erfasst jeden, der bei der Volkszählung von 1941 Deutsch als Sprache oder Nationalität angegeben hat. Das ist fast eine halbe Million Menschen. Viele ihrer Dörfer wurden im 18. Jahrhundert besiedelt. Der erste Zug hat Budaörs im Januar verlassen. Mehrere Minister würden lieber nur jene schicken, die im Krieg dem Volksbund beigetreten sind."
+ },
+ "te_late_start.23.f": {
+  "en": "\\\"The man from the census asked what we speak at home, and my father said Swabian, because we do. He asked what we are, and my father said Hungarian, and that went in the other column. That was five years ago. Now the list is on the wall of the village hall, and it was made from the first column. My brother was in the Hungarian army on the Don. I took his papers to the committee. They were polite about it, and they wrote down the number of the regiment.\\\"",
+  "de": "„Der Mann von der Volkszählung fragte, was wir zu Hause sprechen, und mein Vater sagte Schwäbisch, weil wir das tun. Er fragte, was wir sind, und mein Vater sagte Ungarn, und das kam in die andere Spalte. Das war vor fünf Jahren. Jetzt hängt die Liste an der Wand des Gemeindehauses, und sie ist nach der ersten Spalte gemacht. Mein Bruder war bei der ungarischen Armee am Don. Ich habe seine Papiere zum Ausschuss gebracht. Sie waren höflich, und sie haben die Nummer des Regiments aufgeschrieben.“"
+ },
+ "te_late_start.23.t": {
+  "en": "Who Counts as German?",
+  "de": "Wer gilt als Deutscher?"
+ },
+ "te_late_start.24.a": {
+  "en": "No more trains until further notice.",
+  "de": "Bis auf Weiteres keine Züge mehr."
+ },
+ "te_late_start.24.b": {
+  "en": "We agreed on a number. We will take it.",
+  "de": "Wir haben eine Zahl zugesagt. Wir nehmen sie auf."
+ },
+ "te_late_start.24.d": {
+  "en": "Trains with Germans from the east are still coming into our zone. Our officers at the border report cars without stoves, and people taken off them ill from the cold. The towns of the zone have no rooms left, and there is too little coal for those who live there already. We agreed last year to take a fixed number, and fewer than that have come. We can close the border to the trains until further notice, or keep our word and take the rest.",
+  "de": "Noch immer kommen Züge mit Deutschen aus dem Osten in unsere Zone. Unsere Offiziere an der Grenze melden Waggons ohne Öfen und Menschen, die krank vor Kälte herausgetragen werden. Die Städte der Zone haben keine Zimmer mehr, und schon für die Ansässigen reicht die Kohle nicht. Wir haben voriges Jahr zugesagt, eine feste Zahl aufzunehmen, und es sind weniger gekommen. Wir können die Grenze bis auf Weiteres für die Züge schließen oder Wort halten und den Rest aufnehmen."
+ },
+ "te_late_start.24.f": {
+  "en": "Report of the medical officer at the reception camp. The night train was eleven hours late, with 1,600 people in it. We carried 43 to the hospital hut, most of them with frostbite of the feet, and there are 30 beds. The cars had straw but no stoves. The escort had asked for coal at two stations and was told that none was allotted to trains. We have blankets for one more train, not two. I ask that the next one be held where it is until there is heating in it.",
+  "de": "Bericht des Sanitätsoffiziers im Aufnahmelager. Der Nachtzug hatte elf Stunden Verspätung und 1.600 Menschen an Bord. Wir haben 43 in die Krankenbaracke getragen, die meisten mit Erfrierungen an den Füßen, und dort stehen 30 Betten. Die Waggons hatten Stroh, aber keine Öfen. Die Begleitmannschaft hatte auf zwei Bahnhöfen um Kohle gebeten und die Auskunft erhalten, für Züge sei keine zugeteilt. Wir haben Decken für noch einen Zug, nicht für zwei. Ich bitte, den nächsten dort festzuhalten, wo er ist, bis er geheizt werden kann."
+ },
+ "te_late_start.24.t": {
+  "en": "The Trains in Winter",
+  "de": "Die Züge im Winter"
+ },
+ "te_late_start.25.a": {
+  "en": "Put them in every house with a room to spare.",
+  "de": "In jedes Haus mit einem freien Zimmer einweisen."
+ },
+ "te_late_start.25.b": {
+  "en": "Build huts for them, whatever it costs.",
+  "de": "Baracken für sie bauen, koste es, was es wolle."
+ },
+ "te_late_start.25.c": {
+  "en": "Each district must find its own way.",
+  "de": "Jeder Kreis muss seinen eigenen Weg finden."
+ },
+ "te_late_start.25.d": {
+  "en": "The trains bring people who were farmers, weavers and clerks in the east until this year. Most are women, children and the old, since many of the men are dead or prisoners. The cities are in ruins, so the newcomers are sent to the villages, where families bombed out of the cities already have the spare rooms. Farmers complain of strangers in their kitchens. The district offices ask what to do with the next train.",
+  "de": "Die Züge bringen Menschen, die bis zu diesem Jahr im Osten Bauern, Weber und Büroangestellte waren. Die meisten sind Frauen, Kinder und Alte, denn viele Männer sind tot oder in Gefangenschaft. Die Städte liegen in Trümmern, also werden die Neuankömmlinge in die Dörfer geschickt, wo ausgebombte Familien aus den Städten bereits die freien Zimmer belegen. Die Bauern klagen über Fremde in ihren Küchen. Die Kreisämter fragen, was mit dem nächsten Zug geschehen soll."
+ },
+ "te_late_start.25.f": {
+  "en": "Heard in the line at a village shop:\\n\\n\\\"There are eleven of us in the house now, and one stove. We cook by the clock.\\\"\\n\\n\\\"She was a teacher in Silesia. She pulls beets for my cousin, and she is quicker at it than he is.\\\"\\n\\n\\\"They tell you what farms they had. If all of it were true, the east would have been bigger than Russia.\\\"\\n\\n\\\"My girl shares a school bench with one of theirs. She has started to talk like them.\\\"",
+  "de": "In der Schlange vor einem Dorfladen gehört:\\n\\n„Wir sind jetzt elf im Haus, und ein Herd. Wir kochen nach der Uhr.“\\n\\n„In Schlesien war sie Lehrerin. Jetzt zieht sie bei meinem Vetter Rüben, und sie ist schneller dabei als er.“\\n\\n„Sie erzählen einem, was für Höfe sie hatten. Wäre das alles wahr, wäre der Osten größer gewesen als Russland.“\\n\\n„Meine Kleine teilt sich die Schulbank mit einer von denen. Sie fängt schon an, so zu reden wie die.“"
+ },
+ "te_late_start.25.t": {
+  "en": "A Room in Every House",
+  "de": "Ein Zimmer in jedem Haus"
+ },
+ "te_late_start.26.a": {
+  "en": "Pass it. We need customers who can pay.",
+  "de": "Zustimmen. Wir brauchen Kunden, die zahlen können."
+ },
+ "te_late_start.26.b": {
+  "en": "They have not paid for the last war yet.",
+  "de": "Sie haben noch nicht einmal den letzten Krieg bezahlt."
+ },
+ "te_late_start.26.d": {
+  "en": "The agreement we signed with the British in December is before Congress. It lends them 3.75 billion dollars at 2%, to be repaid over fifty years from the end of 1951. In return they will let anyone who earns pounds change them for dollars, a year after the loan begins. The Treasury wants it passed, because Britain buys more from us than any other country and cannot pay. Its opponents say the last war's debts were never repaid.",
+  "de": "Das Abkommen, das wir im Dezember mit den Briten unterzeichnet haben, liegt dem Kongress vor. Es leiht ihnen 3,75 Milliarden Dollar zu 2%, rückzahlbar über fünfzig Jahre ab Ende 1951. Dafür lassen sie jeden, der Pfund verdient, diese in Dollar umtauschen, ein Jahr nach Beginn der Anleihe. Das Finanzministerium will, dass er zustimmt, denn Großbritannien kauft mehr bei uns als jedes andere Land und kann nicht zahlen. Die Gegner sagen, die Schulden aus dem letzten Krieg seien nie beglichen worden."
+ },
+ "te_late_start.26.f": {
+  "en": "To my representative in Congress. I keep a hardware store and I sold war bonds from the counter for three years, so I believe I may write to you about money. My customers ask why we should lend to a country that owes us from last time. My brother-in-law grows tobacco, and he says the British took a third of his crop before the war and will take none of it without dollars. We have both read the newspaper and we do not agree. I would like you to tell me what the interest comes to, and whether they have to spend the money here. I am not against it. I want to know before you vote, and I will put your answer up by the register.",
+  "de": "An meinen Abgeordneten im Kongress. Ich führe eine Eisenwarenhandlung und habe drei Jahre lang Kriegsanleihen über den Ladentisch verkauft, also darf ich Ihnen wohl wegen Geld schreiben. Meine Kunden fragen, warum wir einem Land leihen sollen, das uns noch vom letzten Mal etwas schuldet. Mein Schwager baut Tabak an, und er sagt, vor dem Krieg hätten die Briten ein Drittel seiner Ernte genommen und ohne Dollar nähmen sie nichts davon. Wir haben beide die Zeitung gelesen und sind uns nicht einig. Ich möchte, dass Sie mir sagen, wie viel die Zinsen ausmachen und ob sie das Geld hier ausgeben müssen. Ich bin nicht dagegen. Ich will es wissen, bevor Sie abstimmen, und ich hänge Ihre Antwort neben die Kasse."
+ },
+ "te_late_start.26.t": {
+  "en": "A Loan to Britain",
+  "de": "Eine Anleihe für Großbritannien"
+ },
+ "te_late_start.27.a": {
+  "en": "We have no better offer. Take it.",
+  "de": "Wir haben kein besseres Angebot. Annehmen."
+ },
+ "te_late_start.27.b": {
+  "en": "Not on those terms.",
+  "de": "Nicht zu diesen Bedingungen."
+ },
+ "te_late_start.27.d": {
+  "en": "Congress has passed the loan, and the first dollars can be drawn this month. They will pay for American wheat, cotton, tobacco and machinery until our exports recover. The terms are 2% over fifty years, and the pound must be convertible into dollars a year from now. The Treasury advises us to accept, since the reserves will not last without it. Members on both sides of the House dislike the terms.",
+  "de": "Der Kongress hat die Anleihe bewilligt, und die ersten Dollar können noch diesen Monat abgerufen werden. Sie bezahlen amerikanischen Weizen, Baumwolle, Tabak und Maschinen, bis sich unsere Ausfuhren erholen. Die Bedingungen sind 2% über fünfzig Jahre, und in einem Jahr muss das Pfund in Dollar konvertierbar sein. Das Schatzamt rät zur Annahme, denn ohne die Anleihe werden die Reserven nicht reichen. Abgeordneten auf beiden Seiten des Unterhauses missfallen die Bedingungen."
+ },
+ "te_late_start.27.f": {
+  "en": "The clerk had the ration office to herself until eight. She unlocked the cabinet, took out the new books and counted them into piles of fifty, turning every other pile so that the edges would not slip. Through the window she could see the queue, already past the chemist's. A man at the front was reading the newspaper aloud to the women behind him, and one of them asked him to go back and read the figure again. She put a rubber band round the last pile, wrote the total on a slip and set the date on the stamp. Then she went to open the door.",
+  "de": "Bis acht hatte die Angestellte das Kartenamt für sich. Sie schloss den Schrank auf, nahm die neuen Heftchen heraus und zählte sie zu Stapeln von fünfzig ab, jeden zweiten Stapel gedreht, damit die Kanten nicht verrutschten. Durch das Fenster sah sie die Schlange, die schon über die Apotheke hinausreichte. Ein Mann vorn las den Frauen hinter ihm laut aus der Zeitung vor, und eine von ihnen bat ihn, zurückzugehen und die Zahl noch einmal zu lesen. Sie legte ein Gummiband um den letzten Stapel, schrieb die Summe auf einen Zettel und stellte das Datum am Stempel ein. Dann ging sie die Tür öffnen."
+ },
+ "te_late_start.27.t": {
+  "en": "The American Loan",
+  "de": "Die amerikanische Anleihe"
+ },
+ "te_late_start.28.a": {
+  "en": "Then we import less and sell more.",
+  "de": "Dann führen wir weniger ein und verkaufen mehr."
+ },
+ "te_late_start.28.d": {
+  "en": "Congress has voted down the loan. Our reserves have to pay for American wheat, cotton and machinery until our exports recover, and the Treasury expects to spend them faster than we earn. It has sent the Cabinet a list of imports that could be cut, starting with tobacco, films and gasoline for private cars.",
+  "de": "Der Kongress hat die Anleihe abgelehnt. Unsere Reserven müssen amerikanischen Weizen, Baumwolle und Maschinen bezahlen, bis sich unsere Ausfuhren erholen, und das Schatzamt rechnet damit, sie schneller auszugeben, als wir verdienen. Es hat dem Kabinett eine Liste von Einfuhren geschickt, die gekürzt werden könnten, angefangen bei Tabak, Filmen und Benzin für Privatwagen."
+ },
+ "te_late_start.28.f": {
+  "en": "\\\"I am the buyer for this mill, and you are my spinners, so you should hear it from me. I had American cotton ordered through to the spring, and I have been told this morning there are no dollars for the second half of it. I can get Egyptian and I can get Indian. The Egyptian is dearer and the Indian is short, and you know better than I do what short staple does on these frames. We shall mix it. There will be more broken ends and I have asked that nobody's piecework be docked for them until we have the settings right. If you find a mixture that runs, come up and tell me which bale it was.\\\"",
+  "de": "„Ich bin der Einkäufer dieser Fabrik, und ihr seid meine Spinner, also sollt ihr es von mir hören. Ich hatte amerikanische Baumwolle bis ins Frühjahr bestellt, und heute Morgen hat man mir gesagt, für die zweite Hälfte gebe es keine Dollar. Ich kann ägyptische bekommen und ich kann indische bekommen. Die ägyptische ist teurer und die indische kurzfaserig, und ihr wisst besser als ich, was kurzer Stapel auf diesen Maschinen anrichtet. Wir werden sie mischen. Es wird mehr Fadenbrüche geben, und ich habe darum gebeten, dass niemandem dafür etwas vom Akkordlohn abgezogen wird, bis wir die Einstellungen heraushaben. Wenn ihr eine Mischung findet, die läuft, kommt herauf und sagt mir, welcher Ballen es war.“"
+ },
+ "te_late_start.28.t": {
+  "en": "No Loan From Washington",
+  "de": "Keine Anleihe aus Washington"
+ },
+ "te_late_start.29.a": {
+  "en": "Suspend it. No more dollars for pounds.",
+  "de": "Aussetzen. Keine Dollar mehr für Pfund."
+ },
+ "te_late_start.29.b": {
+  "en": "We gave our word. Keep paying.",
+  "de": "Wir haben unser Wort gegeben. Weiter zahlen."
+ },
+ "te_late_start.29.c": {
+  "en": "The pound is worth less than we say. Lower it.",
+  "de": "Das Pfund ist weniger wert, als wir sagen. Abwerten."
+ },
+ "te_late_start.29.d": {
+  "en": "Since the middle of July anyone who earns pounds has been able to change them for dollars, as the loan agreement requires. Countries that hold pounds have been doing it as fast as they can, and most of what was left of the American loan has gone in five weeks. The Treasury wants to suspend the exchange at once. The Americans have been told that we may have to.",
+  "de": "Seit Mitte Juli kann jeder, der Pfund verdient, sie in Dollar umtauschen, wie es das Anleiheabkommen verlangt. Länder, die Pfund halten, tun das, so schnell sie können, und das meiste, was von der amerikanischen Anleihe übrig war, ist in fünf Wochen verschwunden. Das Schatzamt will den Umtausch sofort aussetzen. Den Amerikanern ist mitgeteilt worden, dass wir dazu gezwungen sein könnten."
+ },
+ "te_late_start.29.f": {
+  "en": "Remarks heard in the City of London.\\n\\n\\\"We had the Belgians on the telephone at nine and the Argentines at ten. All of them were very polite, and all of them wanted dollars.\\\"\\n\\n\\\"I've taken eleven orders to sell this morning and none to buy. I have stopped asking the clients why.\\\"\\n\\n\\\"My husband is at the Bank and he has slept there since Thursday. I took him a clean shirt.\\\"\\n\\n\\\"They'll have to stop it. My firm buys timber in dollars, so I hope they stop it after Friday.\\\"",
+  "de": "Bemerkungen, gehört in der City of London.\\n\\n„Um neun hatten wir die Belgier am Telefon und um zehn die Argentinier. Alle waren sehr höflich, und alle wollten Dollar.“\\n\\n„Ich habe heute Vormittag elf Verkaufsaufträge angenommen und keinen Kaufauftrag. Ich frage die Kunden nicht mehr, warum.“\\n\\n„Mein Mann ist bei der Bank und schläft dort seit Donnerstag. Ich habe ihm ein frisches Hemd gebracht.“\\n\\n„Sie werden es stoppen müssen. Meine Firma kauft Holz in Dollar, also hoffe ich, sie stoppen es erst nach Freitag.“"
+ },
+ "te_late_start.29.t": {
+  "en": "The Dollars Run Out",
+  "de": "Die Dollar gehen aus"
+ },
+ "te_late_start.3.a": {
+  "en": "Neither. Make it a free territory.",
+  "de": "Keinem. Ein Freies Territorium daraus machen."
+ },
+ "te_late_start.3.b": {
+  "en": "The city is Italian. Give it to Italy.",
+  "de": "Die Stadt ist italienisch. Sie Italien geben."
+ },
+ "te_late_start.3.c": {
+  "en": "Yugoslavia fought on our side. Let them have it.",
+  "de": "Jugoslawien hat auf unserer Seite gekämpft. Soll es sie haben."
+ },
+ "te_late_start.3.d": {
+  "en": "The peace treaty with Italy is ready but for one city. Trieste is mostly Italian, the villages around it are mostly Slovene, and Yugoslav troops hold the peninsula to the south. Our soldiers have kept the port since 1945 behind a line drawn in a week. Rome and Belgrade each want it. The other powers would accept a free territory under the United Nations, which neither of them asked for.",
+  "de": "Der Friedensvertrag mit Italien ist fertig bis auf eine Stadt. Triest ist überwiegend italienisch, die Dörfer ringsum sind überwiegend slowenisch, und jugoslawische Truppen halten die Halbinsel im Süden. Unsere Soldaten halten den Hafen seit 1945 hinter einer Linie, die in einer Woche gezogen wurde. Rom und Belgrad wollen ihn beide. Die anderen Mächte würden ein Freies Territorium unter den Vereinten Nationen akzeptieren, um das keiner von beiden gebeten hat."
+ },
+ "te_late_start.3.f": {
+  "en": "Heard along the quay in Trieste:\\n\\n\\\"My father was born here under Vienna, I was born here under Rome, and my son was born last month under a British major.\\\"\\n\\n\\\"The ships used to come for the whole of Central Europe. Give the port to anyone who will bring them back.\\\"\\n\\n\\\"Our village is six kilometers up that hill, and nobody has asked us in Slovene.\\\"\\n\\n\\\"They print the ration cards in three languages now.\\\"",
+  "de": "Gehört am Kai von Triest:\\n\\n„Mein Vater wurde hier unter Wien geboren, ich wurde hier unter Rom geboren, und mein Sohn kam letzten Monat unter einem britischen Major zur Welt.“\\n\\n„Früher kamen die Schiffe für ganz Mitteleuropa. Gebt den Hafen dem, der sie zurückholt.“\\n\\n„Unser Dorf liegt sechs Kilometer den Hügel dort hinauf, und niemand hat uns auf Slowenisch gefragt.“\\n\\n„Die Lebensmittelkarten drucken sie jetzt in drei Sprachen.“"
+ },
+ "te_late_start.3.t": {
+  "en": "Whose City Is Trieste?",
+  "de": "Wem gehört Triest?"
+ },
+ "te_late_start.30.a": {
+  "en": "Fix it to the dollar and hold it there.",
+  "de": "An den Dollar binden und dort halten."
+ },
+ "te_late_start.30.b": {
+  "en": "Give them the figure. We set our own rate.",
+  "de": "Die Zahl nennen. Den Zinssatz legen wir selbst fest."
+ },
+ "te_late_start.30.c": {
+  "en": "Our money is our own business. Stay out.",
+  "de": "Unser Geld ist unsere Sache. Fernbleiben."
+ },
+ "te_late_start.30.d": {
+  "en": "The International Monetary Fund, agreed at Bretton Woods in 1944, has asked its members to say what their currencies are worth in gold or American dollars. A member that holds to its figure can borrow from the Fund when its trade falls short, and may change the figure only for a good reason. Our bank can fix the currency to the dollar and follow American interest rates. It can also give the Fund its figure and go on setting the rate itself.",
+  "de": "Der Internationale Währungsfonds, 1944 in Bretton Woods vereinbart, hat seine Mitglieder gebeten anzugeben, was ihre Währungen in Gold oder amerikanischen Dollar wert sind. Ein Mitglied, das an seiner Zahl festhält, kann beim Fonds Geld leihen, wenn sein Handel nicht ausreicht, und darf die Zahl nur aus gutem Grund ändern. Unsere Bank kann die Währung an den Dollar binden und den amerikanischen Zinssätzen folgen. Sie kann dem Fonds auch ihre Zahl nennen und den Zinssatz weiterhin selbst festlegen."
+ },
+ "te_late_start.30.f": {
+  "en": "Questions the exporters have sent to the finance ministry, with its answers:\\n\\nWill the figure change next year? It can, but the Fund has to be asked first, and it will want to see our trade accounts.\\nCan we have dollars for machinery now? Apply on the usual form. The Fund lends to the government and not to firms.\\nWhy the dollar and not gold? The Americans sell gold to other governments at 35 dollars an ounce, so the one comes to the same as the other.\\nWho wrote the figure down? The bank proposed it from the rate it has been using, and the government signed it.",
+  "de": "Fragen, die die Exporteure an das Finanzministerium geschickt haben, samt Antworten:\\n\\nWird sich die Zahl nächstes Jahr ändern? Das kann sie, aber der Fonds muss zuvor gefragt werden, und er wird unsere Handelsbilanz sehen wollen.\\nBekommen wir jetzt Dollar für Maschinen? Beantragen Sie sie auf dem üblichen Formular. Der Fonds leiht an die Regierung, nicht an Firmen.\\nWarum der Dollar und nicht Gold? Die Amerikaner verkaufen anderen Regierungen Gold zu 35 Dollar die Unze, also läuft beides auf dasselbe hinaus.\\nWer hat die Zahl aufgeschrieben? Die Bank hat sie nach dem Kurs vorgeschlagen, den sie bisher verwendet hat, und die Regierung hat unterzeichnet."
+ },
+ "te_late_start.30.t": {
+  "en": "A Price for Our Money",
+  "de": "Ein Preis für unser Geld"
+ },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "de": "Paraphieren. Italien kann die Stadt haben."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "de": "Die Stadt soll sich selbst regieren."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "de": "Wir gehen noch nicht."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "de": "Triest sollte ein Freies Territorium sein, bis die Vereinten Nationen einen Gouverneur gefunden hätten. Auf einen Namen einigte man sich nie, und seit neun Jahren verwalten unsere Soldaten die Stadt. Jetzt liegt den Gesandten Italiens und Jugoslawiens in London ein Papier vor, das nur noch paraphiert werden muss. Italien übernimmt die Stadt und ihren Hafen. Jugoslawien behält das Land, das es im Süden hält. Jeder verspricht den Menschen des anderen Schulen und Zeitungen. Keine der beiden Regierungen will es eine endgültige Grenze nennen, denn keine könnte das zu Hause sagen."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "de": "Übergabeliste der britischen Garnison, Triest, Oktober 1954:\\n\\nKasernen, vier. Die Schlüssel sind beim Pförtner.\\nFußballplatz, einer. Die Tore gehören dem Regiment.\\nHunde, elf. Nicht unsere, aber sie sind gefüttert.\\nFilmprojektor, seit 1947 vom Hafenamt geliehen. Geht zurück.\\nPolizeikapelle, vollzählig. Sie möchte wissen, wer sie im November bezahlt."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "de": "Das Londoner Memorandum"
+ },
+ "te_late_start.4.a": {
+  "en": "Two countries, India and Pakistan, as soon as it can be done.",
+  "de": "Zwei Länder, Indien und Pakistan, so bald wie möglich."
+ },
+ "te_late_start.4.b": {
+  "en": "One India, inside the Commonwealth.",
+  "de": "Ein Indien, innerhalb des Commonwealth."
+ },
+ "te_late_start.4.c": {
+  "en": "Not yet. The viceroy stays.",
+  "de": "Noch nicht. Der Vizekönig bleibt."
+ },
+ "te_late_start.4.d": {
+  "en": "We have promised India its independence and the viceroy now asks for a date. The Congress wants one country. The Muslim League wants Pakistan, made of the Muslim provinces of the northwest and the east, and will not join a government without it. The army that keeps order between them is Indian, and its officers do not know which country they will serve. A division would run through the middle of the Punjab.",
+  "de": "Wir haben Indien die Unabhängigkeit versprochen, und der Vizekönig verlangt nun einen Termin. Der Kongress will ein einziges Land. Die Muslimliga will Pakistan, gebildet aus den muslimischen Provinzen des Nordwestens und des Ostens, und tritt ohne das keiner Regierung bei. Die Armee, die zwischen ihnen Ordnung hält, ist indisch, und ihre Offiziere wissen nicht, welchem Land sie dienen werden. Eine Teilung liefe mitten durch den Punjab."
+ },
+ "te_late_start.4.f": {
+  "en": "Rules for the division of a district office's property, sent to all collectors:\\n\\nTypewriters go by number, three to the larger share and one to the smaller, because no one could agree on their condition.\\nLand records stay with the land, and copies are to be made before either side removes a page.\\nBooks go as sets, since half an encyclopedia is of use to nobody.\\nStaff may choose which government they will serve, and must say so in writing by the end of the month.",
+  "de": "Regeln für die Aufteilung des Eigentums eines Bezirksamts, an alle Bezirkseinnehmer versandt:\\n\\nSchreibmaschinen werden nach Nummern verteilt, drei an den größeren Anteil und eine an den kleineren, da man sich über ihren Zustand nicht einigen konnte.\\nDie Grundbücher bleiben beim Land, und Abschriften sind anzufertigen, ehe eine Seite ein Blatt entnimmt.\\nBücher gehen als Ganzes, da eine halbe Enzyklopädie niemandem nützt.\\nDas Personal darf wählen, welcher Regierung es dienen will, und muss dies bis Monatsende schriftlich erklären."
+ },
+ "te_late_start.4.t": {
+  "en": "A Date for India",
+  "de": "Ein Termin für Indien"
+ },
+ "te_late_start.5.a": {
+  "en": "We will give up the mandate, and the plan can go ahead.",
+  "de": "Wir geben das Mandat auf, und der Plan kann verwirklicht werden."
+ },
+ "te_late_start.5.b": {
+  "en": "One state for everyone who lives there.",
+  "de": "Ein Staat für alle, die dort leben."
+ },
+ "te_late_start.5.c": {
+  "en": "We stay until both sides agree.",
+  "de": "Wir bleiben, bis sich beide Seiten einigen."
+ },
+ "te_late_start.5.d": {
+  "en": "A committee of the United Nations has proposed to divide Palestine into a Jewish state and an Arab one. The Jewish Agency accepts the plan. The Arab states and the Arab leaders in Palestine reject any division. We hold the country with a garrison that both sides now shoot at, and shiploads of refugees from the camps of Europe are turned back at its ports.",
+  "de": "Ein Ausschuss der Vereinten Nationen hat vorgeschlagen, Palästina in einen jüdischen und einen arabischen Staat zu teilen. Die Jewish Agency nimmt den Plan an. Die arabischen Staaten und die arabischen Führer in Palästina lehnen jede Teilung ab. Wir halten das Land mit einer Garnison, auf die nun beide Seiten schießen, und Schiffsladungen von Flüchtlingen aus den Lagern Europas werden an seinen Häfen abgewiesen."
+ },
+ "te_late_start.5.d_again": {
+  "en": "Two years ago we told the United Nations that we would stay in Palestine until both sides agreed. They have not agreed. The plan to divide the country into a Jewish state and an Arab one is before the assembly again. The Jewish Agency still accepts it, and the Arab states and the Arab leaders in Palestine still reject it. Both sides still shoot at our garrison. The delegates say that they will not put the question to us a third time.",
+  "de": "Vor zwei Jahren haben wir den Vereinten Nationen erklärt, wir würden in Palästina bleiben, bis sich beide Seiten einigen. Sie haben sich nicht geeinigt. Der Plan, das Land in einen jüdischen und einen arabischen Staat zu teilen, liegt der Versammlung wieder vor. Die Jewish Agency nimmt ihn noch immer an, und die arabischen Staaten und die arabischen Führer in Palästina lehnen ihn noch immer ab. Beide Seiten schießen noch immer auf unsere Garnison. Die Delegierten sagen, sie würden uns die Frage kein drittes Mal stellen."
+ },
+ "te_late_start.5.f": {
+  "en": "\\\"You asked me what I do here, so I will tell you. I stand on a pier at Haifa and I read out a rule. The people I read it to have been in one camp or another for six years. They listen very politely. Then we take them onto a different ship. Last night somebody blew up the bridge we came in by, and the baker who told us which road to take home was an Arab with a brother in the Jewish quarter. I should like to go home, sir.\\\"",
+  "de": "„Sie haben mich gefragt, was ich hier tue, also sage ich es Ihnen. Ich stehe an einer Mole in Haifa und verlese eine Vorschrift. Die Leute, denen ich sie vorlese, waren sechs Jahre lang in diesem oder jenem Lager. Sie hören sehr höflich zu. Dann bringen wir sie auf ein anderes Schiff. Gestern Nacht hat jemand die Brücke gesprengt, über die wir gekommen waren, und der Bäcker, der uns sagte, welchen Weg wir nach Hause nehmen sollten, war ein Araber mit einem Bruder im jüdischen Viertel. Ich möchte nach Hause, Sir.“"
+ },
+ "te_late_start.5.f_again": {
+  "en": "Notes left by one sergeant for the next, at the checkpoint on the Jaffa road.\\n\\nBoth sides know the times of the patrols, so change them. The boy who sells oranges is all right, and so is his uncle, but don't buy from the van. The wire by the culvert needs mending. It needed mending in the notes that were left for me, which I enclose. If a wedding comes through, count the cars in and count them out. The dog belongs to nobody and has been fed by four regiments. She sleeps in the sentry box and you will have to step over her.",
+  "de": "Notizen eines Sergeanten für den nächsten, am Kontrollpunkt an der Straße nach Jaffa.\\n\\nBeide Seiten kennen die Zeiten der Streifen, also ändere sie. Der Junge, der Orangen verkauft, ist in Ordnung, sein Onkel auch, aber kauf nichts vom Lieferwagen. Der Draht am Durchlass muss geflickt werden. Er musste schon in den Notizen geflickt werden, die man mir hinterlassen hat und die ich beilege. Kommt ein Hochzeitszug durch, zähl die Wagen hinein und wieder hinaus. Der Hund gehört niemandem und ist von vier Regimentern gefüttert worden. Sie schläft im Schilderhaus, und du wirst über sie steigen müssen."
+ },
+ "te_late_start.5.t": {
+  "en": "The Mandate Comes Up for a Vote",
+  "de": "Das Mandat kommt zur Abstimmung"
+ },
+ "te_late_start.6.a": {
+  "en": "Join the western zones into one republic.",
+  "de": "Die westlichen Zonen zu einer Republik vereinen."
+ },
+ "te_late_start.6.b": {
+  "en": "Offer Moscow one Germany that joins neither side.",
+  "de": "Moskau ein Deutschland anbieten, das sich keiner Seite anschließt."
+ },
+ "te_late_start.6.c": {
+  "en": "Leave the zones as they are.",
+  "de": "Die Zonen lassen, wie sie sind."
+ },
+ "te_late_start.6.d": {
+  "en": "Germany is still run in four zones, each by a foreign general, and the four generals no longer agree on anything that matters. The British and the French will put their zones together with ours if we lead. That would give most Germans a government of their own again, and leave the east to the Soviets. The other course is to offer Moscow one Germany, disarmed and outside every alliance.",
+  "de": "Deutschland wird noch immer in vier Zonen regiert, jede von einem fremden General, und die vier Generäle sind sich in nichts Wichtigem mehr einig. Briten und Franzosen legen ihre Zonen mit unserer zusammen, wenn wir vorangehen. Damit hätten die meisten Deutschen wieder eine eigene Regierung, und der Osten bliebe den Sowjets. Der andere Weg ist, Moskau ein einziges Deutschland anzubieten, entwaffnet und außerhalb jedes Bündnisses."
+ },
+ "te_late_start.6.d_again": {
+  "en": "Two years ago we left Germany as it was, in zones, each run by a foreign general. The British and the French have come back with the same offer. They will put their zones together with ours if we lead, and most Germans would have a government of their own again. The east would stay with the Soviets. The other course is still to offer Moscow one Germany, disarmed and outside every alliance. London and Paris say that they will not ask again.",
+  "de": "Vor zwei Jahren haben wir Deutschland so gelassen, wie es war, in Zonen, jede von einem fremden General regiert. Briten und Franzosen sind mit demselben Angebot wiedergekommen. Sie legen ihre Zonen mit unserer zusammen, wenn wir vorangehen, und die meisten Deutschen hätten wieder eine eigene Regierung. Der Osten bliebe bei den Sowjets. Der andere Weg ist noch immer, Moskau ein einziges Deutschland anzubieten, entwaffnet und außerhalb jedes Bündnisses. London und Paris sagen, sie würden nicht noch einmal fragen."
+ },
+ "te_late_start.6.d_some": {
+  "en": "Germany is still run in zones by foreign generals, but they are no longer the four that we agreed on in 1945, because land there has changed hands since. Our allies will put what they still govern in the west together with ours if we lead, and the people there would have a government of their own again. A smaller Germany could be founded now. We could also wait, and keep governing ours alone.",
+  "de": "Deutschland wird noch immer in Zonen von fremden Generälen regiert, doch es sind nicht mehr die vier, auf die wir uns 1945 geeinigt haben, weil seither Land den Besitzer gewechselt hat. Unsere Verbündeten legen das, was sie im Westen noch regieren, mit unserem zusammen, wenn wir vorangehen, und die Menschen dort hätten wieder eine eigene Regierung. Ein kleineres Deutschland ließe sich jetzt gründen. Wir könnten auch abwarten und unsere Zone weiter allein regieren."
+ },
+ "te_late_start.6.f": {
+  "en": "Minutes of the ministers of the western German states. The chair asked what the new country should be called, and the members agreed to leave this to the end. The member from the Ruhr said that the miners would ask first about bread and coal, and only then about a constitution. It was agreed that whatever is written now should be called provisional, so that the states of the east can join later. Coffee was provided by the American liaison office, and the secretary was asked to record the committee's thanks.",
+  "de": "Protokoll der Minister der westdeutschen Länder. Der Vorsitzende fragte, wie das neue Land heißen solle, und die Mitglieder kamen überein, dies bis zuletzt aufzuschieben. Das Mitglied aus dem Ruhrgebiet sagte, die Bergleute würden zuerst nach Brot und Kohle fragen und dann erst nach einer Verfassung. Man kam überein, alles, was jetzt geschrieben wird, vorläufig zu nennen, damit die Länder des Ostens später beitreten können. Den Kaffee stellte die amerikanische Verbindungsstelle, und der Schriftführer wurde gebeten, den Dank des Ausschusses zu vermerken."
+ },
+ "te_late_start.6.f_again": {
+  "en": "\\\"I live in Wiesbaden and my sister lives in Mainz. You can see her street from our side of the river. But that's the French zone, so for her birthday I need a paper, and the paper takes three weeks, and you have to put down what you are carrying. The first year I put down a cake, and the man asked me what was in it. The next year I wrote one cake, plum, and it was a different man, and he wanted to know which zone the plums were from.\\\"",
+  "de": "„Ich wohne in Wiesbaden und meine Schwester in Mainz. Von unserer Seite des Flusses sieht man ihre Straße. Aber das ist die französische Zone, also brauche ich zu ihrem Geburtstag einen Schein, und der Schein dauert drei Wochen, und man muss angeben, was man bei sich trägt. Im ersten Jahr trug ich einen Kuchen ein, und der Mann fragte, was darin sei. Im Jahr darauf schrieb ich: ein Kuchen, Pflaume, und es war ein anderer Mann, und er wollte wissen, aus welcher Zone die Pflaumen stammten.“"
+ },
+ "te_late_start.6.t": {
+  "en": "West Germany or One Germany",
+  "de": "Westdeutschland oder ein Deutschland"
+ },
+ "te_late_start.7.a": {
+  "en": "Refuse. We keep what we hold in the east.",
+  "de": "Ablehnen. Wir behalten, was wir im Osten halten."
+ },
+ "te_late_start.7.b": {
+  "en": "Accept. A neutral Germany is worth a zone.",
+  "de": "Annehmen. Ein neutrales Deutschland ist eine Zone wert."
+ },
+ "te_late_start.7.d": {
+  "en": "The Americans offer to end the occupation. The zones would become one Germany, with one elected government, a small army, and no part in any alliance. It would keep the western powers' troops out of the country. It would also cost us our zone, where our friends are in office and could not hope to win a free vote.",
+  "de": "Die Amerikaner bieten an, die Besatzung zu beenden. Aus den Zonen würde ein Deutschland mit einer gewählten Regierung, einer kleinen Armee und ohne Beteiligung an irgendeinem Bündnis. Die Truppen der Westmächte wären damit aus dem Land. Es würde uns aber auch unsere Zone kosten, in der unsere Freunde im Amt sind und nicht hoffen könnten, eine freie Wahl zu gewinnen."
+ },
+ "te_late_start.7.f": {
+  "en": "To the member for foreign affairs, from the political adviser in Berlin. I have read the draft with our German comrades. They have asked me to say that they would obey a decision to accept it. They also asked how many of them we could find work for elsewhere. In my judgment a neutral Germany would trade with us, and would not thank us. I attach the figures for the power stations, rolling mills and rail lines still to be shipped.",
+  "de": "An das Mitglied für Auswärtige Angelegenheiten, vom politischen Berater in Berlin. Ich habe den Entwurf mit unseren deutschen Genossen gelesen. Sie haben mich gebeten zu sagen, dass sie einen Beschluss, ihn anzunehmen, befolgen würden. Sie fragten auch, für wie viele von ihnen wir anderswo Arbeit finden könnten. Nach meinem Urteil würde ein neutrales Deutschland mit uns Handel treiben und uns nicht danken. Ich füge die Zahlen zu den Kraftwerken, Walzwerken und Bahnstrecken bei, die noch zu verschiffen sind."
+ },
+ "te_late_start.7.t": {
+  "en": "An Offer About Germany",
+  "de": "Ein Angebot zu Deutschland"
+ },
+ "te_late_start.8.a": {
+  "en": "Sign. The Republic keeps what it holds.",
+  "de": "Unterzeichnen. Die Republik behält, was sie hält."
+ },
+ "te_late_start.8.b": {
+  "en": "The Indies are ours. Prepare the army.",
+  "de": "Niederländisch-Indien gehört uns. Die Armee bereit machen."
+ },
+ "te_late_start.8.d": {
+  "en": "The British are taking their troops out of Java and Sumatra and will hand the ports to us. The rest of both islands is run by the Republic of Indonesia, which has its own army, its own money and a president who worked with the Japanese. Its prime minister is willing to sign: we recognize the Republic on the islands it holds, and it joins a union under our crown. Our generals say they could take the plantations back in two weeks.",
+  "de": "Die Briten ziehen ihre Truppen aus Java und Sumatra ab und werden uns die Häfen übergeben. Den Rest beider Inseln regiert die Republik Indonesien, die eine eigene Armee, eigenes Geld und einen Präsidenten hat, der mit den Japanern zusammengearbeitet hat. Ihr Premierminister ist bereit zu unterzeichnen: Wir erkennen die Republik auf den Inseln an, die sie hält, und sie tritt einer Union unter unserer Krone bei. Unsere Generäle sagen, sie könnten die Plantagen in zwei Wochen zurückholen."
+ },
+ "te_late_start.8.f": {
+  "en": "Dear Mother, we have been moved again and I may not write where. The road out of town belongs to us until four in the afternoon, and after that it belongs to them. The planter whose house we sleep in walks through his rows each morning and counts the trees they have tapped in the night. Our cook's son is with the others. She told us so herself, and then asked whether we wanted rice or bread. I am well, and we have dry blankets.",
+  "de": "Liebe Mutter, wir sind wieder verlegt worden, und ich darf nicht schreiben, wohin. Die Straße aus der Stadt gehört uns bis vier Uhr nachmittags, danach gehört sie ihnen. Der Pflanzer, in dessen Haus wir schlafen, geht jeden Morgen seine Reihen ab und zählt die Bäume, die sie nachts angezapft haben. Der Sohn unserer Köchin ist bei den anderen. Das hat sie uns selbst gesagt und dann gefragt, ob wir Reis oder Brot wollen. Mir geht es gut, und wir haben trockene Decken."
+ },
+ "te_late_start.8.t": {
+  "en": "Talks With the Republic",
+  "de": "Gespräche mit der Republik"
+ },
+ "te_late_start.9.a": {
+  "en": "Hand over the islands, but keep New Guinea.",
+  "de": "Die Inseln übergeben, aber Neuguinea behalten."
+ },
+ "te_late_start.9.b": {
+  "en": "Hand over everything.",
+  "de": "Alles übergeben."
+ },
+ "te_late_start.9.c": {
+  "en": "Not one island more.",
+  "de": "Keine einzige Insel mehr."
+ },
+ "te_late_start.9.d": {
+  "en": "The Republic of Indonesia is still there, and holding the rest of the Indies against it costs us more than they send home. The Americans would like to see us settle. The Republic asks for everything we still hold, down to the last island. We could give up all but New Guinea, whose people have little to do with Java and where some of our officials would like to stay.",
+  "de": "Die Republik Indonesien besteht noch immer, und den Rest Ostindiens gegen sie zu halten, kostet uns mehr, als er nach Hause schickt. Die Amerikaner sähen es gern, wenn wir uns einigten. Die Republik verlangt alles, was wir noch halten, bis zur letzten Insel. Wir könnten alles aufgeben außer Neuguinea, dessen Bewohner wenig mit Java zu tun haben und wo einige unserer Beamten gern bleiben würden."
+ },
+ "te_late_start.9.f": {
+  "en": "Inventory of the governor's residence, drawn up for the handover:\\n\\nPortraits of the governors, forty of them, are to be crated for Amsterdam because the new tenants have not asked for them.\\nThe clocks stay, as they are fixed to the walls.\\nThe silver has been counted twice by two clerks, one from each side, who both signed.\\nThe tennis court needs a new net, and the gardener has been told to ask the next government.",
+  "de": "Inventar der Residenz des Gouverneurs, aufgestellt für die Übergabe:\\n\\nDie Porträts der Gouverneure, vierzig an der Zahl, sind für Amsterdam in Kisten zu verpacken, da die neuen Mieter nicht um sie gebeten haben.\\nDie Uhren bleiben, da sie an den Wänden befestigt sind.\\nDas Silber ist von zwei Schreibern, einem von jeder Seite, zweimal gezählt worden, und beide haben unterschrieben.\\nDer Tennisplatz braucht ein neues Netz, und der Gärtner ist angewiesen, die nächste Regierung darum zu bitten."
+ },
+ "te_late_start.9.t": {
+  "en": "The Last Flag in the Indies",
+  "de": "Die letzte Flagge in Ostindien"
+ },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "de": "Amerikanische Verpflichtungen"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "de": "Amerikanische Truppen, Dollar und Diplomaten sind in mehr Ländern als je zuvor, und Washington hat mehreren von ihnen sein Wort gegeben."
+ },
+ "te_late_start_army_overruled": {
+  "en": "The Generals Overruled",
+  "de": "Die Generäle überstimmt"
+ },
+ "te_late_start_army_overruled_desc": {
+  "en": "The army wanted to fight for land we gave up.",
+  "de": "Die Armee wollte um Land kämpfen, das wir aufgegeben haben."
+ },
+ "te_late_start_asked_again_tt": {
+  "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
+  "de": "Man wird uns in etwa zwei Jahren noch einmal fragen, falls das betreffende Land dann noch dort steht, wo es heute steht. Diese Antwort ist dann endgültig."
+ },
+ "te_late_start_bloc_commonwealth": {
+  "en": "The British Commonwealth",
+  "de": "Britisches Commonwealth"
+ },
+ "te_late_start_bloc_eastern": {
+  "en": "The Eastern Bloc",
+  "de": "Ostblock"
+ },
+ "te_late_start_bloc_nato": {
+  "en": "NATO",
+  "de": "NATO"
+ },
+ "te_late_start_bloc_pan_american": {
+  "en": "The Pan-American Union",
+  "de": "Panamerikanische Union"
+ },
+ "te_late_start_caspian_garrison": {
+  "en": "Troops on the Caspian",
+  "de": "Truppen am Kaspischen Meer"
+ },
+ "te_late_start_caspian_garrison_desc": {
+  "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
+  "de": "Unsere Garnison ist über den im Vertrag genannten Termin hinaus in Nordiran geblieben."
+ },
+ "te_late_start_czech_all": {
+  "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
+  "de": "Von März bis November 1946 gehen etwa 1,3 Millionen Deutsche in die amerikanische Zone und 800.000 in die sowjetische Zone. Die übrigen werden wegen ihrer Arbeit zurückbehalten oder sind mit Tschechen und Slowaken verheiratet."
+ },
+ "te_late_start_czech_some": {
+  "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
+  "de": "Von März bis November 1946 gehen etwa 650.000 Deutsche in die amerikanische Zone und 400.000 in die sowjetische Zone. Mehr als eine Million bleibt."
+ },
+ "te_late_start_east_germany": {
+  "en": "East Germany",
+  "de": "Ostdeutschland"
+ },
+ "te_late_start_east_germany_AKK": {
+  "en": "East Germany",
+  "de": "Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_DAT": {
+  "en": "East Germany",
+  "de": "Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_GEN": {
+  "en": "East Germany",
+  "de": "Ostdeutschlands",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_IN": {
+  "en": "East Germany",
+  "de": "in Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_NACH": {
+  "en": "East Germany",
+  "de": "nach Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_NOM": {
+  "en": "East Germany",
+  "de": "Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_VON": {
+  "en": "East Germany",
+  "de": "von Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_adj": {
+  "en": "East German",
+  "de": "Ostdeutsch"
+ },
+ "te_late_start_empty_farms": {
+  "en": "Empty Farms",
+  "de": "Leere Höfe"
+ },
+ "te_late_start_empty_farms_desc": {
+  "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
+  "de": "Die Deutschen sind fort, und die Regierung gibt ihre Höfe und Häuser an Siedler."
+ },
+ "te_late_start_few_shops": {
+  "en": "Few Shops",
+  "de": "Wenige Läden"
+ },
+ "te_late_start_few_shops_desc": {
+  "en": "Private trade has been banned since the early 1930s, and the plan puts steel before shops, cafés and repairs.",
+  "de": "Der private Handel ist seit den frühen 1930er-Jahren verboten, und der Plan stellt Stahl vor Läden, Cafés und Reparaturen."
+ },
+ "te_late_start_fund_left": {
+  "en": "We do not join the Fund.",
+  "de": "Wir treten dem Währungsfonds nicht bei."
+ },
+ "te_late_start_germans_stay": {
+  "en": "No organized transfer takes place. The Germans who are still here stay.",
+  "de": "Es findet keine organisierte Aussiedlung statt. Die Deutschen, die noch hier sind, bleiben."
+ },
+ "te_late_start_germany_offer": {
+  "en": "The Soviet Union decides whether to give up its zone. If it refuses, the western zones join without the east.",
+  "de": "Die Sowjetunion entscheidet, ob sie ihre Zone aufgibt. Lehnt sie ab, schließen sich die westlichen Zonen ohne den Osten zusammen."
+ },
+ "te_late_start_germany_refused": {
+  "en": "The western zones join as West Germany, and our zone becomes East Germany.",
+  "de": "Die westlichen Zonen schließen sich zu Westdeutschland zusammen, und unsere Zone wird zu Ostdeutschland."
+ },
+ "te_late_start_germany_wait": {
+  "en": "The zones stay as they are. Germans in ours turn radical.",
+  "de": "Die Zonen bleiben, wie sie sind. Die Deutschen in unserer radikalisieren sich."
+ },
+ "te_late_start_germany_west": {
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "de": "Die britische und die französische Zone schließen sich der amerikanischen zu Westdeutschland an. Die sowjetische Zone wird zu Ostdeutschland. Westdeutschland regiert sich selbst, darf aber kein [concept_diplomatic_play] beginnen, keinem [Concept('concept_power_bloc', 'Machtblock')] beitreten und keine Atombomben bauen. Wir, Großbritannien und Frankreich garantieren seine Unabhängigkeit und behalten das Recht, dort Truppen zu stationieren."
+ },
+ "te_late_start_germany_west_some": {
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "de": "Jede westliche Zone, die noch in britischer oder französischer Hand ist, schließt sich der amerikanischen zu Westdeutschland an. Halten die Sowjets ihre Zone noch, wird sie zu Ostdeutschland. Westdeutschland regiert sich selbst, darf aber kein [concept_diplomatic_play] beginnen, keinem [Concept('concept_power_bloc', 'Machtblock')] beitreten und keine Atombomben bauen. Wir, Großbritannien und Frankreich garantieren seine Unabhängigkeit und behalten das Recht, dort Truppen zu stationieren."
+ },
+ "te_late_start_germany_whole": {
+  "en": "The occupation zones become one independent Germany. We lose ours.",
+  "de": "Die Besatzungszonen werden zu einem unabhängigen Deutschland. Wir verlieren unsere."
+ },
+ "te_late_start_gifts_from_abroad": {
+  "en": "Gifts from Abroad",
+  "de": "Spenden aus dem Ausland"
+ },
+ "te_late_start_gifts_from_abroad_desc": {
+  "en": "Jewish communities, most of all in the United States, raise money to house our new arrivals and to equip our army, and some governments help.",
+  "de": "Jüdische Gemeinden, vor allem in den Vereinigten Staaten, sammeln Geld, um unsere Neuankömmlinge unterzubringen und unsere Armee auszurüsten, und manche Regierungen helfen."
+ },
+ "te_late_start_haganah": {
+  "en": "Haganah",
+  "de": "Hagana"
+ },
+ "te_late_start_home_and_college": {
+  "en": "Home and College",
+  "de": "Heim und Hochschule"
+ },
+ "te_late_start_home_and_college_desc": {
+  "en": "Many women who worked in the war plants have gone home, and the G.I. Bill is sending more than a million veterans to college.",
+  "de": "Viele Frauen, die in den Rüstungswerken gearbeitet haben, sind nach Hause zurückgekehrt, und die G.I. Bill schickt mehr als eine Million Veteranen an die Hochschulen."
+ },
+ "te_late_start_hungarian_all": {
+  "en": "From March to December 1946, about 170,000 Germans leave for the American zone. Another 54,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "de": "Von März bis Dezember 1946 gehen etwa 170.000 Deutsche in die amerikanische Zone. Weitere 54.000 gehen von September 1947 bis Mai 1948 in die sowjetische Zone."
+ },
+ "te_late_start_hungarian_some": {
+  "en": "From March to December 1946, about 85,000 Germans leave for the American zone. Another 27,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "de": "Von März bis Dezember 1946 gehen etwa 85.000 Deutsche in die amerikanische Zone. Weitere 27.000 gehen von September 1947 bis Mai 1948 in die sowjetische Zone."
+ },
+ "te_late_start_india_dominion": {
+  "en": "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical.",
+  "de": "Indien wird ein Dominion und bleibt ungeteilt. Viele Muslime im Nordwesten und im Osten radikalisieren sich."
+ },
+ "te_late_start_india_partition": {
+  "en": "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India.",
+  "de": "Indien und Pakistan werden unabhängig. Pakistan erhält Sindh, die Nordwestgrenze, Belutschistan, den westlichen Punjab und Ostbengalen und beansprucht Kaschmir. Die Linie durch den Punjab lässt Lahore bei Pakistan und Amritsar bei Indien."
+ },
+ "te_late_start_india_wait": {
+  "en": "India stays under the viceroy, and a large part of the country turns against us. The question comes back in a year.",
+  "de": "Indien bleibt unter dem Vizekönig, und ein großer Teil des Landes wendet sich gegen uns. Die Frage stellt sich in einem Jahr erneut."
+ },
+ "te_late_start_indies_hold": {
+  "en": "We keep the Dutch East Indies, and its people turn radical.",
+  "de": "Wir behalten Niederländisch-Indien, und seine Bevölkerung radikalisiert sich."
+ },
+ "te_late_start_indies_refuse": {
+  "en": "The British hand their part of Java to the Dutch East Indies. We gain claims on Java and Sumatra, and there is no truce.",
+  "de": "Die Briten übergeben ihren Teil Javas an Niederländisch-Indien. Wir erhalten Ansprüche auf Java und Sumatra, und es gibt keine Waffenruhe."
+ },
+ "te_late_start_indies_sign": {
+  "en": "We sign a two-year truce with Indonesia. The British hand their part of Java to the Dutch East Indies.",
+  "de": "Wir unterzeichnen eine zweijährige Waffenruhe mit Indonesien. Die Briten übergeben ihren Teil Javas an Niederländisch-Indien."
+ },
+ "te_late_start_indies_transfer": {
+  "en": "Indonesia takes all of the Dutch East Indies except western New Guinea, and claims that.",
+  "de": "Indonesien erhält ganz Niederländisch-Indien außer West-Neuguinea und beansprucht auch dieses."
+ },
+ "te_late_start_iran_leave": {
+  "en": "Soviet troops leave Iran. Tehran will decide what to do about Tabriz and Mahabad before the year is out.",
+  "de": "Die sowjetischen Truppen verlassen Iran. Teheran wird noch vor Jahresende entscheiden, was mit Täbris und Mahabad geschieht."
+ },
+ "te_late_start_iran_leave_alone": {
+  "en": "Soviet troops leave Iran.",
+  "de": "Die sowjetischen Truppen verlassen Iran."
+ },
+ "te_late_start_iran_stay": {
+  "en": "The governments in Tabriz and Mahabad become our protectorates.",
+  "de": "Die Regierungen in Täbris und Mahabad werden unsere Protektorate."
+ },
+ "te_late_start_iran_stay_alone": {
+  "en": "Soviet troops stay in northern Iran.",
+  "de": "Die sowjetischen Truppen bleiben in Nordiran."
+ },
+ "te_late_start_loan_declined": {
+  "en": "We borrow nothing and promise nothing.",
+  "de": "Wir leihen nichts und versprechen nichts."
+ },
+ "te_late_start_loan_lent": {
+  "en": "Britain may borrow from us the worth of 9% of its yearly GDP. It repays 3.7% of the loan each year for 50 years from December 1951.",
+  "de": "Großbritannien darf sich bei uns den Gegenwert von 9% seines jährlichen BIP leihen. Ab Dezember 1951 zahlt es 50 Jahre lang jährlich 3,7% der Anleihe zurück."
+ },
+ "te_late_start_loan_not_lent": {
+  "en": "Britain gets no loan.",
+  "de": "Großbritannien erhält keine Anleihe."
+ },
+ "te_late_start_loan_refused": {
+  "en": "No loan comes, and the pound does not have to be convertible in 1947.",
+  "de": "Es kommt keine Anleihe, und das Pfund muss 1947 nicht konvertierbar sein."
+ },
+ "te_late_start_loan_terms": {
+  "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
+  "de": "Ab Dezember 1951 zahlen wir 50 Jahre lang jährlich 3,7% der Anleihe zurück. Ab Juli 1947 darf jeder, der Pfund verdient, sie in Dollar umtauschen."
+ },
+ "te_late_start_nato_decline": {
+  "en": "We stay out of NATO.",
+  "de": "Wir bleiben der NATO fern."
+ },
+ "te_late_start_nato_found": {
+  "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
+  "de": "Wir gründen die NATO, einen Machtblock der Art „$identity_military_treaty_organization$“. Wird ein Mitglied angegriffen, kann es die anderen an seine Seite rufen. Der Block erhält zwei freie Mandate."
+ },
+ "te_late_start_nato_invited": {
+  "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",
+  "de": "Belgien, Großbritannien, Kanada, Dänemark, Frankreich, Island, Italien, Luxemburg, die Niederlande, Norwegen und Portugal werden eingeladen. Ein Land, das mit uns im Krieg ist oder zum Block der Sowjetunion gehört, wird nicht gefragt, ebenso wenig Italien, wenn dort die Volksfront regiert. Ein Klientelstaat kann nicht selbst beitreten, da er seinem Suzerän folgt. Führt Großbritannien einen Block an, bittet es uns vielleicht stattdessen um einen Verteidigungspakt."
+ },
+ "te_late_start_nato_join": {
+  "en": "We join NATO. If we are attacked, we can call the other members to our side, and they can call us.",
+  "de": "Wir treten der NATO bei. Werden wir angegriffen, können wir die anderen Mitglieder an unsere Seite rufen, und sie können uns rufen."
+ },
+ "te_late_start_nato_keep_bloc": {
+  "en": "We stay out of NATO and keep our own bloc.",
+  "de": "Wir bleiben der NATO fern und behalten unseren eigenen Block."
+ },
+ "te_late_start_nato_none": {
+  "en": "NATO is not founded.",
+  "de": "Die NATO wird nicht gegründet."
+ },
+ "te_late_start_nato_pacts": {
+  "en": "We offer Britain and France a defensive pact each. NATO is not founded.",
+  "de": "Wir bieten Großbritannien und Frankreich je einen Verteidigungspakt an. Die NATO wird nicht gegründet."
+ },
+ "te_late_start_nato_subjects_follow": {
+  "en": "Our subjects join NATO with us.",
+  "de": "Unsere Klientelstaaten treten der NATO mit uns bei."
+ },
+ "te_late_start_newcomers_unhoused": {
+  "en": "Newcomers Without Rooms",
+  "de": "Neuankömmlinge ohne Zimmer"
+ },
+ "te_late_start_newcomers_unhoused_desc": {
+  "en": "Families from the east live in barns, bunkers and dance halls.",
+  "de": "Familien aus dem Osten hausen in Scheunen, Bunkern und Tanzsälen."
+ },
+ "te_late_start_newfoundland_asks": {
+  "en": "Canada is asked to take Newfoundland in as a province. It answers in nine months.",
+  "de": "Kanada wird gebeten, Neufundland als Provinz aufzunehmen. Es antwortet in neun Monaten."
+ },
+ "te_late_start_newfoundland_dominion": {
+  "en": "Newfoundland becomes a dominion of Britain. It gets a government under the Crown and universal suffrage.",
+  "de": "Neufundland wird ein Dominion Großbritanniens. Es erhält eine Regierung unter der Krone und allgemeines Wahlrecht."
+ },
+ "te_late_start_newfoundland_stays": {
+  "en": "Newfoundland stays a colony of Britain.",
+  "de": "Neufundland bleibt eine Kolonie Großbritanniens."
+ },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "de": "Beschützt, nicht eingebunden"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "de": "Ein stärkeres Land hat versprochen, dieses zu verteidigen, und nicht verlangt, dass es dafür einem Machtblock beitritt."
+ },
+ "te_late_start_pact_declined": {
+  "en": "There is no pact with the United States.",
+  "de": "Es gibt keinen Pakt mit den Vereinigten Staaten."
+ },
+ "te_late_start_palestine_one_state": {
+  "en": "Palestine becomes one independent state with an Arab majority. Its Jewish population turns radical.",
+  "de": "Palästina wird ein einziger unabhängiger Staat mit arabischer Mehrheit. Seine jüdische Bevölkerung radikalisiert sich."
+ },
+ "te_late_start_palestine_partition": {
+  "en": "Israel becomes independent in most of Palestine. Transjordan takes the hill country west of the Jordan and claims the rest. The Arab states become hostile to Israel.",
+  "de": "Israel wird im größten Teil Palästinas unabhängig. Transjordanien nimmt das Bergland westlich des Jordan und beansprucht den Rest. Die arabischen Staaten werden Israel gegenüber feindselig."
+ },
+ "te_late_start_palestine_stay": {
+  "en": "The garrison stays, and most of Palestine turns radical.",
+  "de": "Die Garnison bleibt, und der größte Teil Palästinas radikalisiert sich."
+ },
+ "te_late_start_parity_declared": {
+  "en": "We join the Fund, and our bank goes on setting its own rate.",
+  "de": "Wir treten dem Währungsfonds bei, und unsere Bank legt ihren Zinssatz weiterhin selbst fest."
+ },
+ "te_late_start_parity_fixed": {
+  "en": "Our interest rate follows the American rate from now on. Any country whose money is tied to ours loses that tie.",
+  "de": "Unser Zinssatz folgt von nun an dem amerikanischen. Jedes Land, dessen Währung an unsere gebunden ist, verliert diese Bindung."
+ },
+ "te_late_start_polish_all": {
+  "en": "From April 1946 to January 1947, about 1.2 million Germans leave for the British zone. Another 950,000 leave for the Soviet zone by October 1947.",
+  "de": "Von April 1946 bis Januar 1947 gehen etwa 1,2 Millionen Deutsche in die britische Zone. Weitere 950.000 gehen bis Oktober 1947 in die sowjetische Zone."
+ },
+ "te_late_start_polish_some": {
+  "en": "From April 1946 to January 1947, about 600,000 Germans leave for the British zone. Another 480,000 leave for the Soviet zone by October 1947. More than a million stay.",
+  "de": "Von April 1946 bis Januar 1947 gehen etwa 600.000 Deutsche in die britische Zone. Weitere 480.000 gehen bis Oktober 1947 in die sowjetische Zone. Mehr als eine Million bleibt."
+ },
+ "te_late_start_pound_kept": {
+  "en": "Dollars for Pounds",
+  "de": "Dollar für Pfund"
+ },
+ "te_late_start_pound_kept_desc": {
+  "en": "We went on paying dollars for pounds when others expected us to stop.",
+  "de": "Wir haben weiter Dollar für Pfund ausgezahlt, als andere erwarteten, dass wir aufhören."
+ },
+ "te_late_start_price_controls": {
+  "en": "Price and Credit Controls",
+  "de": "Preis- und Kreditkontrollen"
+ },
+ "te_late_start_price_controls_desc": {
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
+  "de": "Die Kriegsämter setzen noch immer die Preise fest, teilen Waren zu und genehmigen Kredite. Solange sie das tun, nährt ein Zinssatz unter der Inflation die Kreditvergabe nicht. Zudem lässt die Bank eines KI-Landes ihren Zinssatz dort, wo er 1946 stand."
+ },
+ "te_late_start_red_army": {
+  "en": "The Red Army Stays",
+  "de": "Die Rote Armee bleibt"
+ },
+ "te_late_start_red_army_desc": {
+  "en": "Soviet troops are still in Warsaw, Bucharest and Sofia, and Moscow means to keep the governments they brought to power.",
+  "de": "Sowjetische Truppen stehen noch in Warschau, Bukarest und Sofia, und Moskau will die Regierungen halten, die sie an die Macht gebracht haben."
+ },
+ "te_late_start_refused_for_good_tt": {
+  "en": "This answer is final. We will not be asked again.",
+  "de": "Diese Antwort ist endgültig. Man wird uns nicht noch einmal fragen."
+ },
+ "te_late_start_stalins_order": {
+  "en": "Nobody Speaks First",
+  "de": "Niemand spricht zuerst"
+ },
+ "te_late_start_stalins_order_desc": {
+  "en": "Most of those who might lead an opposition were shot or sent to the camps before the war, and the rest know it.",
+  "de": "Die meisten, die eine Opposition anführen könnten, wurden vor dem Krieg erschossen oder in die Lager geschickt, und die übrigen wissen das."
+ },
+ "te_late_start_statute": {
+  "en": "Statute of Westminster",
+  "de": "Statut von Westminster"
+ },
+ "te_late_start_statute_desc": {
+  "en": "Under a law of 1931, no act of the British parliament applies to a dominion that hasn't asked for it.",
+  "de": "Nach einem Gesetz von 1931 gilt kein Beschluss des britischen Parlaments für ein Dominion, das nicht darum gebeten hat."
+ },
+ "te_late_start_tabriz_army": {
+  "en": "Iran takes back all the land held by the governments in Tabriz and Mahabad.",
+  "de": "Iran nimmt sich das gesamte Land zurück, das die Regierungen in Täbris und Mahabad halten."
+ },
+ "te_late_start_tabriz_autonomy": {
+  "en": "The governments in Tabriz and Mahabad stay, as protectorates of Iran.",
+  "de": "Die Regierungen in Täbris und Mahabad bleiben, als Protektorate Irans."
+ },
+ "te_late_start_territories": {
+  "en": "Territories Asking to Stay",
+  "de": "Territorien wollen bleiben"
+ },
+ "te_late_start_territories_desc": {
+  "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
+  "de": "1940 wollten zwei von drei Wählern auf Hawaii ein Bundesstaat werden. Die Puerto-Ricaner wollen mehrheitlich ihren eigenen Gouverneur wählen."
+ },
+ "te_late_start_trade_clerks": {
+  "en": "Clerks Back at Their Desks",
+  "de": "Die Kontoristen sind zurück"
+ },
+ "te_late_start_trade_clerks_desc": {
+  "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
+  "de": "Akkreditive und Frachtpapiere sind wieder unterwegs, und die Angestellten, die sich darauf verstehen, haben es nicht eilig, die Arbeit aufzugeben."
+ },
+ "te_late_start_trains_continue": {
+  "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",
+  "de": "Bis spätestens November 1947 kommen weiter Züge in unsere Zone. Sie enden früher, sobald die geplante Zahl von Menschen eingetroffen ist oder sobald in den Herkunftsländern nur noch wenige Deutsche übrig sind."
+ },
+ "te_late_start_trains_stop": {
+  "en": "No more trains come to our zone after the turn of the year. The Germans who have not left by then stay where they are, unless they go to the Soviet zone.",
+  "de": "Nach der Jahreswende kommen keine Züge mehr in unsere Zone. Die Deutschen, die bis dahin nicht fort sind, bleiben, wo sie sind, sofern sie nicht in die sowjetische Zone gehen."
+ },
+ "te_late_start_treaty_american_pact": {
+  "en": "The American Defense Pact",
+  "de": "Amerikanischer Verteidigungspakt"
+ },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "de": "Eine Verständigung mit Washington"
+ },
+ "te_late_start_treaty_anglo_egyptian": {
+  "en": "The Anglo-Egyptian Treaty",
+  "de": "Anglo-Ägyptischer Vertrag"
+ },
+ "te_late_start_treaty_anglo_iraqi": {
+  "en": "The Anglo-Iraqi Treaty",
+  "de": "Anglo-Irakischer Vertrag"
+ },
+ "te_late_start_treaty_anglo_portuguese": {
+  "en": "The Anglo-Portuguese Alliance",
+  "de": "Anglo-Portugiesisches Bündnis"
+ },
+ "te_late_start_treaty_anglo_turkish": {
+  "en": "The Tripartite Treaty of Ankara",
+  "de": "Dreimächtevertrag von Ankara"
+ },
+ "te_late_start_treaty_austrian_transit": {
+  "en": "The Trieste Transit Agreement",
+  "de": "Transitabkommen von Triest"
+ },
+ "te_late_start_treaty_bolivian_transit": {
+  "en": "The Treaty of Peace and Friendship of 1904",
+  "de": "Friedens- und Freundschaftsvertrag von 1904"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "de": "Eine Verständigung mit Großbritannien"
+ },
+ "te_late_start_treaty_bulgarian_armistice": {
+  "en": "The Bulgarian Armistice",
+  "de": "Bulgarischer Waffenstillstand"
+ },
+ "te_late_start_treaty_china_theater": {
+  "en": "American Aid to China",
+  "de": "Amerikanische Hilfe für China"
+ },
+ "te_late_start_treaty_czechoslovak_transit": {
+  "en": "The Baltic Transit Agreement",
+  "de": "Ostsee-Transitabkommen"
+ },
+ "te_late_start_treaty_dollar_peg": {
+  "en": "The Dollar Parity",
+  "de": "Die Dollarparität"
+ },
+ "te_late_start_treaty_ethiopian_transit": {
+  "en": "The Djibouti Railway Convention",
+  "de": "Dschibuti-Eisenbahnkonvention"
+ },
+ "te_late_start_treaty_finnish_armistice": {
+  "en": "The Moscow Armistice",
+  "de": "Moskauer Waffenstillstand"
+ },
+ "te_late_start_treaty_franc_zone": {
+  "en": "The Franc Zone",
+  "de": "Die Franc-Zone"
+ },
+ "te_late_start_treaty_greek_aid": {
+  "en": "British Aid to Greece",
+  "de": "Britische Hilfe für Griechenland"
+ },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "de": "Die Erklärung über Griechenland"
+ },
+ "te_late_start_treaty_hungarian_armistice": {
+  "en": "The Hungarian Armistice",
+  "de": "Ungarischer Waffenstillstand"
+ },
+ "te_late_start_treaty_hungarian_control": {
+  "en": "Allied Control Commission in Hungary",
+  "de": "Alliierte Kontrollkommission in Ungarn"
+ },
+ "te_late_start_treaty_hungarian_transit": {
+  "en": "The Danube Statute",
+  "de": "Donaustatut"
+ },
+ "te_late_start_treaty_iberian": {
+  "en": "The Iberian Pact",
+  "de": "Iberischer Pakt"
+ },
+ "te_late_start_treaty_iran_british": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "de": "Dreimächte-Bündnisvertrag mit Iran"
+ },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "de": "Dreimächte-Bündnisvertrag mit Iran"
+ },
+ "te_late_start_treaty_italian_armistice": {
+  "en": "The Italian Armistice",
+  "de": "Italienischer Waffenstillstand"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "de": "Amerikas Wort an Italien"
+ },
+ "te_late_start_treaty_luxembourg_transit": {
+  "en": "The Belgium-Luxembourg Economic Union",
+  "de": "Belgisch-Luxemburgische Wirtschaftsunion"
+ },
+ "te_late_start_treaty_mongolian_transit": {
+  "en": "The Soviet-Mongolian Trade Agreement",
+  "de": "Sowjetisch-Mongolisches Handelsabkommen"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "de": "Die Moskauer Erklärung über Österreich"
+ },
+ "te_late_start_treaty_paraguayan_transit": {
+  "en": "The Freedom of the Rivers",
+  "de": "Freiheit der Flüsse"
+ },
+ "te_late_start_treaty_reykjavik": {
+  "en": "The Reykjavik Defense Agreement",
+  "de": "Verteidigungsabkommen von Reykjavík"
+ },
+ "te_late_start_treaty_romanian_armistice": {
+  "en": "The Romanian Armistice",
+  "de": "Rumänischer Waffenstillstand"
+ },
+ "te_late_start_treaty_soviet_czechoslovak": {
+  "en": "The Soviet-Czechoslovak Treaty",
+  "de": "Sowjetisch-Tschechoslowakischer Vertrag"
+ },
+ "te_late_start_treaty_soviet_mongolian": {
+  "en": "The Soviet-Mongolian Protocol",
+  "de": "Sowjetisch-Mongolisches Protokoll"
+ },
+ "te_late_start_treaty_soviet_polish": {
+  "en": "The Soviet-Polish Treaty",
+  "de": "Sowjetisch-Polnischer Vertrag"
+ },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "de": "Sowjetischer Schutz"
+ },
+ "te_late_start_treaty_soviet_yugoslav": {
+  "en": "The Soviet-Yugoslav Treaty",
+  "de": "Sowjetisch-Jugoslawischer Vertrag"
+ },
+ "te_late_start_treaty_sterling_area": {
+  "en": "The Sterling Area",
+  "de": "Das Sterlinggebiet"
+ },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "de": "Die Schweizer Handelsflotte"
+ },
+ "te_late_start_treaty_swiss_transit": {
+  "en": "The Swiss Transit Agreement",
+  "de": "Schweizer Transitabkommen"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "de": "Die Truman-Doktrin"
+ },
+ "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "de": "Unsere Truppen verwalten Triest, bis die Vereinten Nationen einen Gouverneur gefunden haben. Italien und Jugoslawien halten ihre Ansprüche aufrecht. Im Oktober 1954 stellt sich die Frage erneut."
+ },
+ "te_late_start_trieste_independent": {
+  "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
+  "de": "Triest wird ein unabhängiges Land. Italien und Jugoslawien halten ihre Ansprüche aufrecht."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "de": "Triest bleibt unter unserer Verwaltung. Italien und Jugoslawien halten ihre Ansprüche aufrecht."
+ },
+ "te_late_start_west_germany": {
+  "en": "West Germany",
+  "de": "Westdeutschland"
+ },
+ "te_late_start_west_germany_AKK": {
+  "en": "West Germany",
+  "de": "Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_DAT": {
+  "en": "West Germany",
+  "de": "Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_GEN": {
+  "en": "West Germany",
+  "de": "Westdeutschlands",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_IN": {
+  "en": "West Germany",
+  "de": "in Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_NACH": {
+  "en": "West Germany",
+  "de": "nach Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_NOM": {
+  "en": "West Germany",
+  "de": "Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_VON": {
+  "en": "West Germany",
+  "de": "von Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_adj": {
+  "en": "West German",
+  "de": "Westdeutsch"
+ }
+}

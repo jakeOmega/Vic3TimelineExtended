@@ -1,0 +1,200 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md): the buttons of the two entries in te_vietnam_entries.txt
+
+# France
+te_vietnam_recall_button = {
+	name = te_vietnam_recall_button
+	desc = te_vietnam_recall_button_desc
+
+	visible = {
+		c:FRA ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_vietnam_tt_admiral_there
+			has_global_variable = te_vietnam_admiral
+			exists = c:INC
+		}
+	}
+
+	effect = {
+		te_vietnam_recall_admiral = yes
+		te_vietnam_talks_up = { BY = 5 }
+		te_vietnam_tell = { NEWS = 14 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+	}
+
+	# Paris looked at Saigon again only after the shooting
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { has_global_variable = te_vietnam_first_clash }
+			add = 1
+		}
+		if = {
+			limit = {
+				has_global_variable = te_vietnam_first_clash
+				te_vietnam_left_in_office = yes
+			}
+			add = 2
+		}
+	}
+}
+
+te_vietnam_rice_button = {
+	name = te_vietnam_rice_button
+	desc = te_vietnam_rice_button_desc
+
+	visible = {
+		c:FRA ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_vietnam_tt_rice_rested
+			NOT = { has_global_variable = te_vietnam_rice_sent }
+		}
+		in_default = no
+	}
+
+	effect = {
+		add_treasury = te_vietnam_rice_cost
+		custom_tooltip = {
+			text = te_vietnam_tt_rice
+			set_global_variable = { name = te_vietnam_rice_sent value = 1 days = 180 }
+			c:VNM ?= {
+				every_scope_state = {
+					limit = { state_region = s:STATE_TONKIN }
+					add_loyalists_in_state = { value = 0.02 }
+				}
+			}
+		}
+		te_vietnam_talks_up = { BY = 5 }
+		if = {
+			limit = { exists = c:VNM }
+			change_relations = { country = c:VNM value = 10 }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { has_global_variable = te_vietnam_first_clash }
+			add = 1
+		}
+		if = {
+			limit = {
+				has_global_variable = te_vietnam_first_clash
+				te_vietnam_left_in_office = yes
+			}
+			add = 1
+		}
+	}
+}
+
+# Vietnam
+te_vietnam_restrain_button = {
+	name = te_vietnam_restrain_button
+	desc = te_vietnam_restrain_button_desc
+
+	visible = {
+		c:VNM ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_vietnam_tt_militias_there
+			has_global_variable = te_vietnam_militias
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_vietnam_tt_militias_restrained
+			remove_global_variable = te_vietnam_militias
+		}
+		te_vietnam_talks_up = { BY = 5 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+	}
+
+	ai_chance = {
+		value = 2
+	}
+}
+
+te_vietnam_envoy_button = {
+	name = te_vietnam_envoy_button
+	desc = te_vietnam_envoy_button_desc
+
+	visible = {
+		c:VNM ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_vietnam_tt_envoy_rested
+			NOT = { has_global_variable = te_vietnam_envoy_sent }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_vietnam_tt_envoy
+			set_global_variable = { name = te_vietnam_envoy_sent value = 1 days = 365 }
+		}
+		te_vietnam_talks_up = { BY = 10 }
+		te_vietnam_hanoi_murmurs = { SHARE = 0.03 }
+	}
+
+	ai_chance = {
+		value = 3
+	}
+}
+
+# Either, in the war
+te_vietnam_conference_button = {
+	name = te_vietnam_conference_button
+	desc = te_vietnam_conference_button_desc
+
+	visible = {
+		OR = {
+			c:FRA ?= this
+			c:VNM ?= this
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_vietnam_tt_year_of_war
+			has_global_variable = te_vietnam_months
+			global_var:te_vietnam_months >= 12
+		}
+		custom_tooltip = {
+			text = te_vietnam_tt_conference_rested
+			NOT = { has_global_variable = te_vietnam_rested }
+			NOT = { has_global_variable = te_vietnam_asked }
+			NOT = { has_global_variable = te_vietnam_settle }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_vietnam_tt_propose
+			te_vietnam_tell = { NEWS = 24 }
+			te_vietnam_propose = yes
+		}
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 12 } }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { te_vietnam_tired = yes }
+			add = 3
+		}
+		if = {
+			limit = { global_var:te_vietnam_months >= 36 }
+			add = 1
+		}
+	}
+}

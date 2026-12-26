@@ -1,0 +1,30 @@
+﻿# The flag of the Federation of Malaya: red and white stripes, and a yellow crescent and star on blue. The real one had eleven
+# stripes and a star of eleven points; vanilla has thirteen and twelve. Every texture is vanilla's
+MLY = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_stripes_13.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.5 0.54 } position = { 0.25 0.27 } }
+	}
+	colored_emblem = {
+		texture = "ce_crescent.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.36 0.36 } position = { 0.19 0.27 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_12.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.2 0.2 } position = { 0.31 0.27 } }
+	}
+}

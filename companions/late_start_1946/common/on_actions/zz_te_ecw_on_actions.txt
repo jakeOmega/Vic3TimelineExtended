@@ -1,0 +1,191 @@
+﻿# The early Cold War (docs/cold_war_method.md), 1946 to 1955. Each event is sent about its real date, once, and only while
+# the world still has the governments and the quarrel it is about. After that the main mod's systems carry on.
+
+on_monthly_pulse = {
+	on_actions = {
+		te_ecw_month
+	}
+}
+
+te_ecw_month = {
+	trigger = { game_date < 1958.1.1 }
+	effect = {
+		te_ecw_tension_month = yes
+		te_ecw_greek_month = yes
+		te_ecw_aid_month = yes
+		te_ecw_berlin_month = yes
+
+		# Kennan's telegram reached Washington on February 22, 1946
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				NOT = { has_global_variable = te_ecw_sent_1 }
+				c:USA ?= {
+					is_subject = no
+					c:RUS ?= {
+						is_subject = no
+						NOT = { has_war_with = prev }
+					}
+				}
+			}
+			set_global_variable = te_ecw_sent_1
+			te_ecw_open_rivalry = yes
+			c:USA = { trigger_event = { id = te_ecw.1 popup = yes } }
+			# Churchill spoke at Fulton on March 5
+			c:RUS = { trigger_event = { id = te_ecw.2 days = 18 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.4.1
+				NOT = { has_global_variable = te_ecw_checked_rivalry }
+			}
+			set_global_variable = te_ecw_checked_rivalry
+			if = {
+				limit = {
+					has_global_variable = te_ecw_tension
+					c:USA ?= { has_journal_entry = je_te_ecw_rivalry }
+					c:RUS ?= { has_journal_entry = je_te_ecw_rivalry }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_rivalry tension=[GetGlobalVariable('te_ecw_tension').GetValue|0] going to [GetGlobalVariable('te_ecw_target').GetValue|0]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_rivalry (both powers should have the entry and a tension by April 1946)"
+			}
+		}
+
+		# The Democratic Army of Greece was formed on October 28, 1946
+		if = {
+			limit = {
+				game_date >= 1946.10.20
+				game_date < 1948.1.1
+				NOT = { has_global_variable = te_ecw_sent_3 }
+				te_ecw_greece_stands = yes
+			}
+			set_global_variable = te_ecw_sent_3
+			c:GRE = { trigger_event = { id = te_ecw.3 popup = yes } }
+		}
+		# Its neighbors hear of the war once there is one
+		if = {
+			limit = {
+				te_ecw_greek_war_runs = yes
+				NOT = { has_global_variable = te_ecw_sent_4 }
+			}
+			set_global_variable = te_ecw_sent_4
+			c:YUG ?= { trigger_event = { id = te_ecw.4 popup = yes } }
+			c:ALB ?= { trigger_event = { id = te_ecw.4 popup = yes } }
+			c:BUL ?= { trigger_event = { id = te_ecw.4 popup = yes } }
+		}
+		if = {
+			limit = {
+				te_ecw_greek_war_runs = yes
+				global_var:te_ecw_greek_months >= 3
+				NOT = { has_global_variable = te_ecw_checked_greece }
+			}
+			set_global_variable = te_ecw_checked_greece
+			if = {
+				limit = {
+					c:GRE ?= { has_journal_entry = je_te_ecw_greek_war }
+					NOT = { global_var:te_ecw_front = 50 }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_greek_war hold=[GetGlobalVariable('te_ecw_front').GetValue|1]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_greek_war (Greece should have the entry, and its hold should have moved) hold=[GetGlobalVariable('te_ecw_front').GetValue|1]"
+			}
+		}
+		# The British note went to Washington on February 21, 1947
+		if = {
+			limit = {
+				game_date >= 1947.2.10
+				NOT = { has_global_variable = te_ecw_sent_5 }
+				te_ecw_greek_war_runs = yes
+				has_global_variable = te_ecw_greece_british
+				exists = c:GBR
+			}
+			set_global_variable = te_ecw_sent_5
+			c:GBR = { trigger_event = { id = te_ecw.5 popup = yes } }
+		}
+		# Truman spoke to Congress on March 12, 1947. If Britain pays, nobody asks him
+		if = {
+			limit = {
+				game_date >= 1947.3.5
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_ecw_sent_6 }
+				te_ecw_greek_war_runs = yes
+				NOT = { has_global_variable = te_ecw_greece_british }
+				c:USA ?= {
+					is_subject = no
+					NOT = { has_war_with = c:GRE }
+				}
+			}
+			set_global_variable = te_ecw_sent_6
+			c:USA = { trigger_event = { id = te_ecw.6 popup = yes } }
+		}
+
+		# Marshall spoke at Harvard on June 5, 1947. It takes a few countries in Europe that nobody else answers for
+		if = {
+			limit = {
+				game_date >= 1947.5.28
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_ecw_sent_12 }
+				c:USA ?= { is_subject = no }
+				te_ecw_countries_to_ask >= 4
+			}
+			set_global_variable = te_ecw_sent_12
+			c:USA = { trigger_event = { id = te_ecw.12 popup = yes } }
+		}
+		if = {
+			limit = {
+				has_global_variable = te_ecw_aid_runs
+				global_var:te_ecw_plan_month >= 12
+				NOT = { has_global_variable = te_ecw_checked_aid }
+			}
+			set_global_variable = te_ecw_checked_aid
+			if = {
+				limit = {
+					global_var:te_ecw_aid_spent > 0
+					any_country = {
+						has_journal_entry = je_te_ecw_recovery
+						has_variable = te_ecw_growth_now
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_aid spent=[GetGlobalVariable('te_ecw_aid_spent').GetValue|K] on [GetGlobalVariable('te_ecw_members').GetValue|0] countries"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_aid (money should have been paid and somebody should have the entry) spent=[GetGlobalVariable('te_ecw_aid_spent').GetValue|K] on [GetGlobalVariable('te_ecw_members').GetValue|0] countries"
+			}
+		}
+
+		# The new mark was announced on June 18, 1948
+		if = {
+			limit = {
+				game_date >= 1948.6.10
+				game_date < 1950.1.1
+				NOT = { has_global_variable = te_ecw_sent_19 }
+				te_ecw_berlin_is_split = yes
+				te_ecw_powers_at_war = no
+				c:GUK ?= { te_ecw_is_western_zone = yes }
+				c:GFR ?= { te_ecw_is_western_zone = yes }
+			}
+			set_global_variable = te_ecw_sent_19
+			c:USA = { trigger_event = { id = te_ecw.19 popup = yes } }
+		}
+		if = {
+			limit = {
+				has_global_variable = te_ecw_lift
+				NOT = { has_global_variable = te_ecw_checked_berlin }
+			}
+			set_global_variable = te_ecw_checked_berlin
+			if = {
+				limit = {
+					c:USA ?= { has_journal_entry = je_te_ecw_airlift }
+					c:RUS ?= { has_journal_entry = je_te_ecw_blockade }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_berlin stocks=[GetGlobalVariable('te_ecw_berlin').GetValue|0]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_berlin (the United States should have the airlift's entry and the Soviet Union the blockade's)"
+			}
+		}
+	}
+}

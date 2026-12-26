@@ -1,0 +1,384 @@
+﻿# The Americas, Britain and France at home (docs/americas_home_method.md). What it keeps, all of it global:
+#
+#   te_amer46_sent_N        event N has been sent
+#   te_amer46_arg           1 Perón governs, 2 Tamborini; _eva 1 she declined, 2 she stands; _arg_quarrel 1 to 4, the quarrel
+#                        with the Church and the officers (2 and more can end in a rising)
+#   te_amer46_gaitan        his chance in 100 of being shot; _clm 1 the parties at odds, 2 settled, 3 closed Congress, 4 the general
+#   te_amer46_bol           1 the judges, 2 the officers' junta, 3 the revolution or a deal with it
+#   te_amer46_cub           1 Chibás is dead, 2 he lived, 3 Batista rules, 4 Batista was stopped or bought
+#   te_amer46_gua           1 Árbenz has the army, 2 Arana has the cabinet, 3 to 5 which reform; _gua_plan 1 a plan, 2 it runs, 3 dropped,
+#                        4 it failed
+#   te_amer46_fear          0 to 100, the Red Scare, from the loyalty order until the entry ends; _mccarthy 1 to 4
+#   te_amer46_program       0 to 4, the measures of Britain's government of 1945
+#   te_amer46_majority      0 to 100, what is left of the French government's majority; _crises, how many have fallen
+#   te_amer46_degaulle      1 he left, 2 he stayed, 3 he is president; _pcf 1 the Communists are out, 2 they stayed
+
+# ---- Small helpers ----
+
+# Country scope
+te_amer46_joins = {
+	if = {
+		limit = { ig:$IG$ ?= { is_in_government = no } }
+		ig:$IG$ ?= { add_ruling_interest_group = yes }
+	}
+}
+
+te_amer46_leaves = {
+	if = {
+		limit = { ig:$IG$ ?= { is_in_government = yes } }
+		ig:$IG$ ?= { remove_ruling_interest_group = yes }
+	}
+}
+
+# Country scope: somebody of 1946 dies, if they still live here
+te_amer46_dies = {
+	random_scope_character = {
+		limit = { has_template = $WHO$ }
+		set_character_immortal = no
+		kill_character = { hidden = yes }
+	}
+}
+
+# Country scope. The mark lets te_amer46_self_checks see, a month on, whether they went
+te_amer46_goes_abroad = {
+	random_scope_character = {
+		limit = { has_template = $WHO$ }
+		set_variable = te_amer46_left
+		exile_character = yes
+	}
+	set_global_variable = te_amer46_someone_left
+}
+
+# Country scope: a new leader for the group they belong to
+te_amer46_leads = {
+	random_scope_character = {
+		limit = {
+			has_template = $WHO$
+			is_interest_group_leader = no
+		}
+		set_as_interest_group_leader = yes
+	}
+}
+
+# Country scope: somebody who isn't here yet takes office
+te_amer46_seats_new = {
+	te_ecw_seat_heir = { WHO = $WHO$ }
+	set_variable = te_amer46_seated
+	set_global_variable = te_amer46_someone_seated
+}
+
+# Country scope: officers have taken power here, and Washington is asked about it. One question in six months
+te_amer46_junta_news = {
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = c:USA
+				NOT = { c:USA = this }
+				NOT = { has_global_variable = te_amer46_junta_asked }
+			}
+			set_global_variable = { name = te_amer46_junta_asked value = 1 days = 180 }
+			save_scope_as = te_amer46_junta
+			c:USA = { trigger_event = { id = te_amer46.25 days = 8 popup = yes } }
+		}
+		debug_log = "TE_LATE_START [THIS.GetCountry.GetNameNoFormatting] taken by its officers date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope: the two events of January 1946, each once. The steelworkers walked out on the 21st, and de Gaulle resigned on the
+# 20th
+te_amer46_january = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_amer46_sent_36 }
+			c:USA ?= {
+				is_subject = no
+				has_law = law_type:law_right_to_associate
+			}
+		}
+		set_global_variable = te_amer46_sent_36
+		c:USA = { trigger_event = { id = te_amer46.36 days = $STEEL$ popup = yes } }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_amer46_sent_70 }
+			c:FRA ?= {
+				is_subject = no
+				is_revolutionary = no
+				ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle }
+			}
+		}
+		set_global_variable = te_amer46_sent_70
+		c:FRA = { trigger_event = { id = te_amer46.70 days = $GENERAL$ popup = yes } }
+	}
+}
+
+# ---- Changes of government that more than one option leads to ----
+
+# Scope: Argentina
+te_amer46_argentina_falls = {
+	te_amer46_joins = { IG = ig_armed_forces }
+	te_amer46_leaves = { IG = ig_trade_unions }
+	te_amer46_seats_new = { WHO = te_amer46_ARG_eduardo_lonardi }
+	te_amer46_goes_abroad = { WHO = te_late_start_ARG_juan_domingo_peron }
+	set_global_variable = { name = te_amer46_arg_quarrel value = 1 }
+	te_amer46_junta_news = yes
+}
+
+# Scope: Bolivia
+te_amer46_bolivian_revolution = {
+	te_amer46_joins = { IG = ig_petty_bourgeoisie }
+	te_amer46_joins = { IG = ig_trade_unions }
+	te_amer46_leaves = { IG = ig_armed_forces }
+	te_amer46_leaves = { IG = ig_landowners }
+	te_amer46_leaves = { IG = ig_industrialists }
+	te_ecw_seat_ruler = { WHO = te_late_start_BOL_victor_paz_estenssoro }
+	set_global_variable = { name = te_amer46_bol value = 3 }
+	add_modifier = { name = te_amer46_hollow_army months = 60 }
+}
+
+# Scope: Cuba
+te_amer46_batista_rules = {
+	te_amer46_joins = { IG = ig_armed_forces }
+	te_amer46_leaves = { IG = ig_intelligentsia }
+	te_amer46_leaves = { IG = ig_petty_bourgeoisie }
+	te_amer46_seats_new = { WHO = te_amer46_CUB_fulgencio_batista }
+	set_global_variable = { name = te_amer46_cub value = 3 }
+	te_amer46_junta_news = yes
+}
+
+# Scope: Guatemala
+te_amer46_guatemala_falls = {
+	te_amer46_joins = { IG = ig_armed_forces }
+	te_amer46_joins = { IG = ig_landowners }
+	te_amer46_leaves = { IG = ig_trade_unions }
+	te_amer46_leaves = { IG = ig_intelligentsia }
+	te_ecw_drop_modifier = { NAME = te_amer46_decree_900 }
+	te_amer46_seats_new = { WHO = te_amer46_GUA_carlos_castillo_armas }
+	debug_log = "TE_LATE_START Guatemala fallen to the invasion date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- The Red Scare ----
+
+# Scope: the United States, once
+te_amer46_begin_fear = {
+	hidden_effect = {
+		set_global_variable = { name = te_amer46_fear value = 30 }
+		te_ecw_add_entry = { JE = je_te_amer46_red_scare }
+	}
+}
+
+# Any scope. BY is 5, 10 or 15: each has a text
+te_amer46_fear_rises = {
+	if = {
+		limit = { has_global_variable = te_amer46_fear }
+		custom_tooltip = {
+			text = te_amer46_tt_fear_up_$BY$
+			change_global_variable = { name = te_amer46_fear add = $BY$ }
+			clamp_global_variable = { name = te_amer46_fear min = 0 max = 100 }
+		}
+	}
+}
+
+te_amer46_fear_falls = {
+	if = {
+		limit = { has_global_variable = te_amer46_fear }
+		custom_tooltip = {
+			text = te_amer46_tt_fear_down_$BY$
+			change_global_variable = { name = te_amer46_fear subtract = $BY$ }
+			clamp_global_variable = { name = te_amer46_fear min = 0 max = 100 }
+		}
+	}
+}
+
+# Any scope, each month: a point toward where the news would have it, the bar, and what a great fear does
+te_amer46_fear_month = {
+	if = {
+		limit = {
+			has_global_variable = te_amer46_fear
+			c:USA ?= { has_journal_entry = je_te_amer46_red_scare }
+		}
+		c:USA = {
+			set_global_variable = { name = te_amer46_fear_target value = te_amer46_fear_heads_for }
+			if = {
+				limit = { global_var:te_amer46_fear < global_var:te_amer46_fear_target }
+				change_global_variable = { name = te_amer46_fear add = 1 }
+			}
+			else_if = {
+				limit = { global_var:te_amer46_fear > global_var:te_amer46_fear_target }
+				change_global_variable = { name = te_amer46_fear subtract = 1 }
+			}
+			if = {
+				limit = {
+					global_var:te_amer46_fear >= 60
+					NOT = { has_modifier = te_amer46_great_fear }
+				}
+				add_modifier = { name = te_amer46_great_fear }
+			}
+			else_if = {
+				limit = { global_var:te_amer46_fear < 60 }
+				te_ecw_drop_modifier = { NAME = te_amer46_great_fear }
+			}
+			te_ecw_show_bar = { JE = je_te_amer46_red_scare BAR = te_amer46_fear_bar VALUE = te_amer46_fear }
+		}
+	}
+	# The entry has ended, or its country has gone
+	else_if = {
+		limit = { has_global_variable = te_amer46_fear }
+		te_ecw_forget = { NAME = te_amer46_fear }
+		c:USA ?= { te_ecw_drop_modifier = { NAME = te_amer46_great_fear } }
+	}
+}
+
+# ---- Britain's program ----
+
+# Scope: Britain, once
+te_amer46_begin_program = {
+	hidden_effect = {
+		set_global_variable = { name = te_amer46_program value = 0 }
+		te_ecw_add_entry = { JE = je_te_amer46_program }
+	}
+}
+
+# Scope: Britain
+te_amer46_program_step = {
+	if = {
+		limit = {
+			has_global_variable = te_amer46_program
+			has_journal_entry = je_te_amer46_program
+		}
+		custom_tooltip = {
+			text = te_amer46_tt_program_step
+			change_global_variable = { name = te_amer46_program add = 1 }
+		}
+	}
+}
+
+# Any scope, each month
+te_amer46_program_month = {
+	if = {
+		limit = { has_global_variable = te_amer46_program }
+		c:GBR ?= { te_ecw_show_bar = { JE = je_te_amer46_program BAR = te_amer46_program_bar VALUE = te_amer46_program } }
+	}
+}
+
+# ---- The Fourth Republic ----
+
+# Scope: France, once
+te_amer46_begin_fourth = {
+	custom_tooltip = {
+		text = te_amer46_tt_begin_fourth
+		set_global_variable = { name = te_amer46_majority value = $START$ }
+		set_global_variable = { name = te_amer46_crises value = 0 }
+		te_ecw_add_entry = { JE = je_te_amer46_fourth_republic }
+	}
+}
+
+# Scope: France, after a government has fallen
+te_amer46_new_cabinet = {
+	te_amer46_mendes_falls = yes
+	set_global_variable = { name = te_amer46_majority value = $START$ }
+	change_global_variable = { name = te_amer46_crises add = 1 }
+	debug_log = "TE_LATE_START France, a new government after [GetGlobalVariable('te_amer46_crises').GetValue|0] fallen date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope. te_amer46_mendes: 1 while his government lasts, 2 once it has fallen; te_meaf46.95 names him only while it lasts
+te_amer46_mendes_falls = {
+	if = {
+		limit = { global_var:te_amer46_mendes ?= 1 }
+		set_global_variable = { name = te_amer46_mendes value = 2 }
+	}
+}
+
+# Any scope. BY has a text for each step it is called with
+te_amer46_majority_rises = {
+	if = {
+		limit = { has_global_variable = te_amer46_majority }
+		custom_tooltip = {
+			text = te_amer46_tt_majority_up_$BY$
+			change_global_variable = { name = te_amer46_majority add = $BY$ }
+			clamp_global_variable = { name = te_amer46_majority min = 0 max = 100 }
+		}
+	}
+}
+
+te_amer46_majority_falls = {
+	if = {
+		limit = { has_global_variable = te_amer46_majority }
+		custom_tooltip = {
+			text = te_amer46_tt_majority_down_$BY$
+			change_global_variable = { name = te_amer46_majority subtract = $BY$ }
+			clamp_global_variable = { name = te_amer46_majority min = 0 max = 100 }
+		}
+	}
+}
+
+# Any scope, each month: what the government loses by governing, and the bar
+te_amer46_majority_month = {
+	if = {
+		limit = {
+			has_global_variable = te_amer46_majority
+			c:FRA ?= { has_journal_entry = je_te_amer46_fourth_republic }
+		}
+		c:FRA = {
+			change_global_variable = { name = te_amer46_majority add = te_amer46_majority_change }
+			clamp_global_variable = { name = te_amer46_majority min = 0 max = 100 }
+			te_ecw_show_bar = { JE = je_te_amer46_fourth_republic BAR = te_amer46_majority_bar VALUE = te_amer46_majority }
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = te_amer46_majority }
+		te_ecw_forget = { NAME = te_amer46_majority }
+	}
+}
+
+# ---- Self-checks, each once a game, a month or less after what they check ----
+
+# Any scope, each month
+te_amer46_self_checks = {
+	# exile_character on a ruler, a general or a group's leader
+	if = {
+		limit = { has_global_variable = te_amer46_someone_left }
+		remove_global_variable = te_amer46_someone_left
+		if = {
+			limit = {
+				OR = {
+					c:ARG ?= { any_scope_character = { has_variable = te_amer46_left } }
+					c:BOL ?= { any_scope_character = { has_variable = te_amer46_left } }
+					c:GUA ?= { any_scope_character = { has_variable = te_amer46_left } }
+					c:USA ?= { any_scope_character = { has_variable = te_amer46_left } }
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN late_start_amer46_exile (somebody sent abroad is still here) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK late_start_amer46_exile date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	# A leader made by create_character holds the office
+	if = {
+		limit = { has_global_variable = te_amer46_someone_seated }
+		remove_global_variable = te_amer46_someone_seated
+		random_country = {
+			limit = { has_variable = te_amer46_seated }
+			remove_variable = te_amer46_seated
+			if = {
+				limit = {
+					ruler ?= {
+						OR = {
+							has_template = te_amer46_ARG_eduardo_lonardi
+							has_template = te_amer46_CLM_gustavo_rojas_pinilla
+							has_template = te_amer46_CUB_fulgencio_batista
+							has_template = te_amer46_GUA_carlos_castillo_armas
+							has_template = te_amer46_COS_jose_figueres
+							has_template = te_amer46_FRA_felix_gouin
+						}
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_amer46_seated country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_amer46_seated (somebody else rules) country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}

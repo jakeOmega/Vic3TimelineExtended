@@ -1,0 +1,786 @@
+{
+ "je_te_ls_indep_promises": {
+  "en": "Promised Dates",
+  "zh": "约定的日期"
+ },
+ "je_te_ls_indep_promises_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: no promised date is still open",
+  "zh": "$concept_journal_entry$已完结：没有尚未了结的许诺日期"
+ },
+ "je_te_ls_indep_promises_goal_tt": {
+  "en": "Every promise has been answered.",
+  "zh": "每一项许诺都已有了答复。"
+ },
+ "je_te_ls_indep_promises_reason": {
+  "en": "We have promised other countries that they will govern themselves. Each question comes up on its date, and until then nothing is decided. We can bring a date forward, put it off for two years once when we are asked, or refuse.[ROOT.GetCountry.GetCustom('te_ls_indep_line_PHI')][ROOT.GetCountry.GetCustom('te_ls_indep_line_EOT')][ROOT.GetCountry.GetCustom('te_ls_indep_line_BUR')][ROOT.GetCountry.GetCustom('te_ls_indep_line_CEY')]",
+  "zh": "我们已经向其他国家许诺让它们自己治理自己。每个问题到了日期就会提出，在此之前一切未定。我们可以把日期提前，可以在被问到时推迟两年（仅限一次），也可以拒绝。[ROOT.GetCountry.GetCustom('te_ls_indep_line_PHI')][ROOT.GetCountry.GetCustom('te_ls_indep_line_EOT')][ROOT.GetCountry.GetCustom('te_ls_indep_line_BUR')][ROOT.GetCountry.GetCustom('te_ls_indep_line_CEY')]"
+ },
+ "je_te_ls_indep_waiting": {
+  "en": "Waiting for Our Date",
+  "zh": "等待约定之日"
+ },
+ "je_te_ls_indep_waiting_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: the promise was withdrawn",
+  "zh": "$concept_journal_entry$已完结：许诺被撤回"
+ },
+ "je_te_ls_indep_waiting_lost_tt": {
+  "en": "The promise has been withdrawn.",
+  "zh": "许诺已被撤回。"
+ },
+ "je_te_ls_indep_waiting_reason": {
+  "en": "We have been promised a government of our own.\\n\\n[ROOT.GetCountry.GetCustom('te_ls_indep_our_date')]\\n\\nWe can press [ROOT.GetCountry.GetOverlord.GetName] for an earlier date once a year.",
+  "zh": "我们得到许诺，将拥有自己的政府。\\n\\n[ROOT.GetCountry.GetCustom('te_ls_indep_our_date')]\\n\\n我们每年可以向[ROOT.GetCountry.GetOverlord.GetName]催促一次，请求提早日期。"
+ },
+ "je_te_ls_indep_waiting_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: we govern ourselves",
+  "zh": "$concept_journal_entry$已完结：我们自己治理自己"
+ },
+ "je_te_ls_indep_waiting_won_tt": {
+  "en": "We are independent or a dominion.",
+  "zh": "我们是独立国家或自治领。"
+ },
+ "te_ls_indep.1.a": {
+  "en": "We gave our word and a date. Haul down the flag.",
+  "zh": "我们许过诺，也定了日子。降旗吧。"
+ },
+ "te_ls_indep.1.b": {
+  "en": "Give them independence, a rebuilding fund, and no conditions.",
+  "zh": "给予独立和重建基金，不附任何条件。"
+ },
+ "te_ls_indep.1.c": {
+  "en": "Rebuild Manila first. Two more years.",
+  "zh": "先重建马尼拉。再等两年。"
+ },
+ "te_ls_indep.1.d": {
+  "en": "A law of 1934 made the Philippines a commonwealth for ten years and set July 4, 1946, for its independence. The war took four of those years. Manila is in ruins, and most of the sugar mills are not working. Congress has a trade bill ready that would keep our market open to Philippine goods and give our citizens an equal right to the islands' land and mines. The War Department wants to know which bases it may keep.",
+  "zh": "1934年的一项法律让菲律宾成为为期十年的自治邦，并定于1946年7月4日独立。战争占去了其中四年。马尼拉一片废墟，大多数糖厂没有开工。国会备好了一项贸易法案，让我国市场继续向菲律宾商品开放，并让我国公民平等享有对群岛土地和矿产的权利。陆军部想知道可以保留哪些基地。"
+ },
+ "te_ls_indep.1.e": {
+  "en": "The islands stay American.",
+  "zh": "群岛仍归美国。"
+ },
+ "te_ls_indep.1.f": {
+  "en": "To the Secretary, from the High Commissioner's office in Manila. The stand for the ceremony is up in front of the burned legislature, and the carpenters have asked to be paid in rice. Eight hundred chairs are promised and three hundred have come. We have found a halyard long enough for the two flags to pass each other. The old general who fought us in 1899 has been asked to march and says that he will. We have told the ships in the bay to fire twenty-one guns and no more, since the walls near the river are not sound.",
+  "zh": "高级专员驻马尼拉办事处呈部长。典礼看台搭在烧毁的议会大楼前，木匠们要求用大米结工钱。答应提供八百把椅子，到了三百把。我们找到一根够长的升降索，两面旗子可以在上面交错而过。1899年与我们交战的那位老将军受邀参加游行，他说他会来。我们已告知湾内舰艇鸣炮二十一响，不可再多，因为河边的城墙并不牢靠。"
+ },
+ "te_ls_indep.1.t": {
+  "en": "The Fourth of July",
+  "zh": "七月四日"
+ },
+ "te_ls_indep.10.a": {
+  "en": "A republic, outside the Commonwealth.",
+  "zh": "建立共和国，退出英联邦。"
+ },
+ "te_ls_indep.10.b": {
+  "en": "A republic, with the army at its head until order is restored.",
+  "zh": "建立共和国，秩序恢复之前由军队掌权。"
+ },
+ "te_ls_indep.10.c": {
+  "en": "A dominion for now. We need the loans.",
+  "zh": "暂且做自治领。我们需要贷款。"
+ },
+ "te_ls_indep.10.d": {
+  "en": "The assembly in Rangoon has finished our constitution, and the governor's bags are packed. It makes Burma a republic, which the Commonwealth has never had as a member, so we would leave the Commonwealth on our first day. The British would sooner have us stay as a dominion, with trade and loans on easier terms and their king on our coins. The astrologers have been asked for a lucky hour, and they name one before dawn.",
+  "zh": "仰光的制宪会议完成了我国宪法，总督的行李也已打点好。宪法规定缅甸为共和国，而英联邦从未有过共和国成员，所以我们独立第一天就要退出英联邦。英国人更希望我们作为自治领留下，在贸易和贷款上给予更优惠的条件，硬币上印他们的国王。已请占星师择一个吉时，他们选在黎明之前。"
+ },
+ "te_ls_indep.10.f": {
+  "en": "People had been coming in since midnight, on foot and by bullock cart, and they filled the road between the lamps. Nobody had told them when it would be. They sat on mats with children asleep across their knees. On the lawn two sailors stood at the foot of the pole and kept their hands in their sleeves. A little after four an officer looked at his watch and said something, and they took hold of the rope. The first flag came down wet with dew. Somebody shook it out, folded it and carried it to a car.",
+  "zh": "从午夜起人们就陆续赶来，步行的、坐牛车的，把路灯之间的道路挤得满满当当。没有人告诉他们仪式几点开始。他们坐在席子上，孩子横睡在膝头。草坪上，两名水兵站在旗杆脚下，手缩在袖子里。四点刚过，一名军官看了看表，说了句什么，他们便抓住了绳子。第一面旗降下来时沾满露水。有人抖了抖，叠好，送上了一辆汽车。"
+ },
+ "te_ls_indep.10.t": {
+  "en": "Before Sunrise",
+  "zh": "日出之前"
+ },
+ "te_ls_indep.11.a": {
+  "en": "Write most of it off, and send the officers.",
+  "zh": "大部分勾销，再派军官过去。"
+ },
+ "te_ls_indep.11.b": {
+  "en": "A debt is a debt. They will pay as the rice sells.",
+  "zh": "欠债就是欠债。等大米卖出去，他们自然会还。"
+ },
+ "te_ls_indep.11.c": {
+  "en": "Drop the matter, and leave them to it.",
+  "zh": "此事作罢，随他们去吧。"
+ },
+ "te_ls_indep.11.d": {
+  "en": "Burma has left the Commonwealth. It owes us for the civil administration we set up behind the army in 1945, and it cannot pay. We could write off part of the debt and send officers to train its forces, which buy their rifles from us. Members of Parliament ask why we should pay for a country that has walked out.",
+  "zh": "缅甸已经退出英联邦。它欠着我们1945年随军建立的民政管理费用，却无力偿还。我们可以勾销部分债务，并派军官去训练他们的军队，他们的步枪是向我们买的。国会议员质问，一个掉头就走的国家，凭什么要我们替它掏钱。"
+ },
+ "te_ls_indep.11.f": {
+  "en": "Minute to the Treasury, from the Burma section. I have been through the claim again. A third of it is for rice, trucks and cloth given out in 1945 to people who had none, and the receipts are signed by officers who have since gone home. Of the trucks we could trace nineteen. The Burmese do not dispute the sum. They say that the bridges we blew up in 1942 were worth more. I recommend that we settle for what can be paid and ask for the training mission in the same letter, while the men who would run it are still in Rangoon.",
+  "zh": "缅甸科致财政部的节略。这笔索款我又核了一遍。其中三分之一是1945年发给一无所有者的大米、卡车和布匹，收据由早已回国的军官签署。卡车我们只查到了十九辆。缅甸人对金额并无异议。他们说，我们1942年炸掉的桥梁更值钱。我建议能收回多少就按多少了结，并趁将来主持军事训练团的人还在仰光，在同一封函件中提出派团事宜。"
+ },
+ "te_ls_indep.11.t": {
+  "en": "What Burma Owes",
+  "zh": "缅甸的欠账"
+ },
+ "te_ls_indep.12.a": {
+  "en": "A dominion, like Canada. The navy keeps its harbor.",
+  "zh": "像加拿大那样的自治领。海军保留港口。"
+ },
+ "te_ls_indep.12.b": {
+  "en": "Full independence, and a treaty for the harbor.",
+  "zh": "完全独立，港口另订条约。"
+ },
+ "te_ls_indep.12.c": {
+  "en": "We should see how India turns out first.",
+  "zh": "先看看印度的结果如何。"
+ },
+ "te_ls_indep.12.d": {
+  "en": "Ceylon's ministers have run most of the island's own affairs since 1931 and worked with us all through the war. They have an elected house and a new constitution, and they ask for the rest: foreign policy and defense. They offer us the harbor at Trincomalee and the airfield at Katunayake for as long as both sides want it. The Admiralty has no other harbor of that size between Aden and Singapore.",
+  "zh": "自1931年起，锡兰的部长们就管理着岛上的大部分内部事务，整个战争期间都与我们合作。他们有民选议会和新宪法，现在要求得到余下的部分：外交和国防。他们提出，亭可马里港和卡图纳耶克机场在双方都愿意的期间内由我们使用。从亚丁到新加坡，海军部再找不到另一个这样规模的港口。"
+ },
+ "te_ls_indep.12.e": {
+  "en": "The island is worth more to us than their manners.",
+  "zh": "对我们来说，这座岛比他们的礼貌值钱。"
+ },
+ "te_ls_indep.12.f": {
+  "en": "Two men stood in the shade of the customs shed at Trincomalee and watched the pilot boat go out.\\n\\n\\\"They say that the navy stays,\\\" said the younger one.\\n\\n\\\"It was here when my father had this desk. The Dutch were here before that. What changes for us is the form.\\\"\\n\\n\\\"Which form?\\\"\\n\\n\\\"The one for harbor dues. At the top it says who the money is for.\\\" He took a sheet from the pile, crossed out a line with his pen and wrote another above it. \\\"Take that to the printer and ask him for two thousand.\\\"",
+  "zh": "两个人站在亭可马里海关货棚的阴凉里，望着引水船出港。\\n\\n“他们说海军要留下。”年轻的那个说。\\n\\n“我父亲坐这张办公桌的时候它就在这儿了。再早些，在这儿的是荷兰人。对我们来说，变的只是表格。”\\n\\n“什么表格？”\\n\\n“港口费的表格。顶上写着钱付给谁。”他从那摞纸里抽出一张，用钢笔划掉一行，在上面另写了一行。“把这个拿给印刷所，让他印两千张。”"
+ },
+ "te_ls_indep.12.t": {
+  "en": "Ceylon Has Waited Politely",
+  "zh": "锡兰一直客气地等着"
+ },
+ "te_ls_indep.13.a": {
+  "en": "Pass it as drafted.",
+  "zh": "按草案通过。"
+ },
+ "te_ls_indep.13.b": {
+  "en": "Seven years on the island is enough. Register them.",
+  "zh": "在岛上住满七年就够了。给他们登记。"
+ },
+ "te_ls_indep.13.c": {
+  "en": "Leave the bill on the table and talk to Delhi.",
+  "zh": "法案暂缓审议，先与德里商谈。"
+ },
+ "te_ls_indep.13.d": {
+  "en": "Our first citizenship bill is before the house. It asks people to prove that their fathers were born in Ceylon. The Tamils who pick the tea on the hill estates came from India, some of them three generations ago, and very few have papers. As drafted, the bill would leave about seven hundred thousand people citizens of nowhere. Many of them voted for the left in the last election. India's government says that they are Ceylon's people.",
+  "zh": "我国第一部公民身份法案正提交议会审议。它要求人们证明自己的父亲出生在锡兰。在山区种植园采茶的泰米尔人来自印度，有些人家已经定居三代，很少有人持有证件。按现有草案，该法案将使约七十万人成为无国籍者。其中许多人在上次选举中投了左翼的票。印度政府说他们是锡兰人。"
+ },
+ "te_ls_indep.13.f": {
+  "en": "A tea picker at the registrar's table on a hill estate: \\\"My mother was born in the third line room, there, behind the store. My father in the same row. Nobody wrote it down. The kangany kept a book, and it had our names in it for the pay, and that book was burned when they built the new office. I have the basket number. I have the scar from the pruning knife from when I was nine, in that field. You ask for a paper from a time when nobody gave us one. Write that I was born here. Write that I told you.\\\"",
+  "zh": "山区种植园里，一名采茶女工在登记员桌前说：“我娘生在第三排工房，就在那边，仓库后头。我爹也生在那一排。没人记下来。工头有个本子，里头记着我们的名字好发工钱，盖新办公室的时候，那本子烧掉了。我有采茶筐的编号。我有九岁时在那块地里被修枝刀割的疤。你要我拿一张纸来，可那时候没人给过我们纸。你就写我生在这儿。写我告诉过你了。”"
+ },
+ "te_ls_indep.13.t": {
+  "en": "Who Is a Citizen",
+  "zh": "谁是公民"
+ },
+ "te_ls_indep.14.a": {
+  "en": "Take Insein back, street by street.",
+  "zh": "逐街逐巷夺回永盛。"
+ },
+ "te_ls_indep.14.b": {
+  "en": "Offer them a state of their own inside the union.",
+  "zh": "提议让他们在联邦之内建立自己的邦。"
+ },
+ "te_ls_indep.14.c": {
+  "en": "Let them have Tenasserim, and let that be the end of it.",
+  "zh": "把丹那沙林给他们，到此为止。"
+ },
+ "te_ls_indep.14.d": {
+  "en": "The Karen soldiers of our army fought beside the British to the end of the war, and their leaders have asked for a country of their own ever since. They want Tenasserim and most of the delta, where more Burmese than Karen live. Their volunteers hold several towns already. This week the militia and the volunteers fired on each other at Insein, nine miles from the capital, and some of our own Karen battalions have stopped answering orders.",
+  "zh": "我军中的克伦族士兵与英国人并肩作战直到战争结束，此后他们的领袖一直要求建立自己的国家。他们要丹那沙林和三角洲的大部分地区，而那里的缅族人比克伦人多。他们的志愿军已经占据了几座城镇。本周，民兵与志愿军在距首都九英里的永盛交火，我军的一些克伦营也不再听从命令。"
+ },
+ "te_ls_indep.14.f": {
+  "en": "Voices from the road between Insein and Rangoon.\\n\\n\\\"My husband is in the First Karen Rifles, and my brother is in the militia. I am taking the children to my aunt, and I have not told either of them where she lives.\\\"\\n\\n\\\"The British promised them something. They promised everybody something.\\\"\\n\\n\\\"The nine o'clock train will go as far as the bridge. After that you walk.\\\"\\n\\n\\\"They were our neighbors before the war, and on some nights during it they were not. People here remember both.\\\"",
+  "zh": "永盛到仰光路上的人声。\\n\\n“我丈夫在克伦第一步枪营，我哥哥在民兵里。我带孩子去姑妈家，她住哪儿，我两个都没告诉。”\\n\\n“英国人答应过他们点什么。他们对谁都答应过点什么。”\\n\\n“九点那趟火车只开到桥头。再往后就得走路。”\\n\\n“战前他们是我们的邻居，打仗那几年，有些夜里就不是了。这两样这里的人都记得。”"
+ },
+ "te_ls_indep.14.t": {
+  "en": "The Karen Want a State",
+  "zh": "克伦人要求建邦"
+ },
+ "te_ls_indep.15.a": {
+  "en": "They have a point. Bring us the papers.",
+  "zh": "他们说得有理。把文件拿来。"
+ },
+ "te_ls_indep.15.b": {
+  "en": "We named a date, and we will keep to it.",
+  "zh": "日期既已定下，我们就照此办理。"
+ },
+ "te_ls_indep.15.d": {
+  "en": "The government of [SCOPE.sCountry('te_ls_indep_asker').GetName] asks us to settle its future now and not wait for the date we had in mind. Its ministers say that a promise with a year on it is worth less every month, and that they can keep order better with an answer in their hands.",
+  "zh": "[SCOPE.sCountry('te_ls_indep_asker').GetName]政府请求我们现在就决定它的前途，不要等到我们原先打算的日期。其部长们说，一个标着年份的许诺每过一个月就贬值一分，手里有了答复，他们才能更好地维持秩序。"
+ },
+ "te_ls_indep.15.f": {
+  "en": "Note of a meeting, for the file. Their minister stayed forty minutes and did not sit down. I said that the date had been chosen with care. The minister asked who had chosen it, and I said that I would find out. We went through the list of what must be ready first: the courts, the currency, the pensions of our own officials. The minister had an answer for each and had brought them in writing. I have put the paper behind this one. A reply was asked for by the end of the month.",
+  "zh": "会见纪要，存档。他们的部长待了四十分钟，始终没有坐下。我说那个日期是慎重选定的。部长问是谁选定的，我说我去查一查。我们逐项过了事先必须备妥的事情：法院、货币、我方官员的养老金。部长对每一项都有答复，并且带来了书面材料。我已将该文件附在本纪要之后。对方要求月底前予以答复。"
+ },
+ "te_ls_indep.15.t": {
+  "en": "A Request for an Earlier Date",
+  "zh": "请求提早日期"
+ },
+ "te_ls_indep.16.a": {
+  "en": "Keep the shops open and the crowds calm.",
+  "zh": "让店铺照常营业，让人群保持冷静。"
+ },
+ "te_ls_indep.16.b": {
+  "en": "Call the whole country out for a day.",
+  "zh": "号召全国上下行动一天。"
+ },
+ "te_ls_indep.16.d_held": {
+  "en": "We asked for an earlier date and have been told to wait for the one we were promised. The letter thanks us for our patience. The newspapers have printed it on the front page.",
+  "zh": "我们请求提早日期，得到的答复是等到原先许诺的那一天。来信感谢我们的耐心。各报把它登在头版。"
+ },
+ "te_ls_indep.16.d_put_off": {
+  "en": "The question of our independence has been put off for two years. The letter says that the country is not ready, and lists the railways and the budget. The parties have called a meeting for tonight.",
+  "zh": "我国的独立问题被推迟了两年。来信说这个国家尚未做好准备，并列举了铁路和预算。各党派召集今晚开会。"
+ },
+ "te_ls_indep.16.d_withdrawn": {
+  "en": "We have been told that we will not be independent. The letter speaks of our common history and names no date. The parties have called a meeting for tonight, and the police have asked for more men.",
+  "zh": "我们被告知不会获得独立。来信谈到我们共同的历史，却没有提任何日期。各党派召集今晚开会，警方要求增派人手。"
+ },
+ "te_ls_indep.16.f": {
+  "en": "Remarks heard outside the government offices on the day the answer came.\\n\\n\\\"I closed the shop at noon. Everybody did. There was nobody to sell to.\\\"\\n\\n\\\"They write a very good letter. You have to read it twice to find the no.\\\"\\n\\n\\\"My son wants to march. I told him to eat first.\\\"\\n\\n\\\"I have worked for their administration for twenty years, and today I came in by the back door.\\\"",
+  "zh": "答复送达当天，政府办公楼外的议论。\\n\\n“我中午就关了铺子。大家都关了。没人可卖。”\\n\\n“他们的信写得真好。你得读两遍才能找到那个‘不’字。”\\n\\n“我儿子要去游行。我叫他先吃饭。”\\n\\n“我给他们的衙门干了二十年，今天是从后门进来的。”"
+ },
+ "te_ls_indep.16.t": {
+  "en": "The Answer",
+  "zh": "答复"
+ },
+ "te_ls_indep.17.a": {
+  "en": "A holiday for everyone. The work can start tomorrow.",
+  "zh": "全民放假一天。活儿明天再干。"
+ },
+ "te_ls_indep.17.b": {
+  "en": "Put the money for the fireworks into the schools.",
+  "zh": "把买烟花的钱拨给学校。"
+ },
+ "te_ls_indep.17.d_BUR": {
+  "en": "The governor now signs what our own cabinet sends him, and Burma has become a dominion. The streets of Rangoon are full. Some of the banners ask why the king is still on the coins.",
+  "zh": "如今总督在我们自己的内阁送去的文件上签字，缅甸成为了自治领。仰光街头人山人海。有些横幅质问，硬币上为什么还印着国王。"
+ },
+ "te_ls_indep.17.d_CEY": {
+  "en": "Ceylon governs itself. The lion flag of Kandy, which the British took down in 1815, has been raised again in the capital. Our ministers have moved into the offices of the men who used to check their work.",
+  "zh": "锡兰自治了。英国人在1815年降下的康提狮子旗，又在首都升了起来。我们的部长搬进了从前审查他们工作的那些人的办公室。"
+ },
+ "te_ls_indep.17.d_EOT": {
+  "en": "The mandate is over, and Transjordan is independent. We have a small treasury, a good army and long borders in the desert. Our neighbors have sent their congratulations.",
+  "zh": "委任统治结束了，外约旦独立了。我们有一个小小的国库、一支精良的军队和漫长的沙漠边界。邻国已经发来贺电。"
+ },
+ "te_ls_indep.17.d_PHI": {
+  "en": "Our flag flies alone over Manila. It flew beside the American one for ten years, and before that we could be jailed for showing it. We have a president, a congress and a debt, and the capital still has to be rebuilt.",
+  "zh": "我们的旗帜独自飘扬在马尼拉上空。它曾与美国国旗并排飘扬了十年，而在那之前，展示它会让我们坐牢。我们有了总统、国会和一笔债务，首都仍有待重建。"
+ },
+ "te_ls_indep.17.f": {
+  "en": "The school had one flag to sew and eleven girls to sew it. The teacher had drawn it on the blackboard with the measurements, and they had argued over which way up it went until she turned the newspaper around to show them. It was too long for the pole. They hemmed it again on the steps while the others were being lined up by height. When it went up there was no wind, and it hung against the pole so that nobody could see the design. The small ones at the front kept their hands at their sides and looked up at it.",
+  "zh": "学校要缝一面旗，缝旗的是十一个姑娘。老师把旗样连同尺寸画在黑板上，姑娘们为哪头朝上争个不停，直到老师把报纸转过来给她们看。旗子对旗杆来说太长了。趁着其他人按高矮排队，她们在台阶上又把边缝了一道。旗升上去时没有风，它贴着旗杆垂下来，谁也看不出图案。前排的小孩子们双手贴着身侧，仰头望着它。"
+ },
+ "te_ls_indep.17.t": {
+  "en": "A Flag of Our Own",
+  "zh": "我们自己的旗帜"
+ },
+ "te_ls_indep.18.a": {
+  "en": "Try him in open court, with a lawyer of his own.",
+  "zh": "公开开庭审判，让他自请律师。"
+ },
+ "te_ls_indep.18.b": {
+  "en": "Let him leave the country, and his party keep its seats.",
+  "zh": "让他出国，他的党保留议席。"
+ },
+ "te_ls_indep.18.c": {
+  "en": "A military court, this week.",
+  "zh": "本周就交军事法庭。"
+ },
+ "te_ls_indep.18.d": {
+  "en": "Four men in army uniform drove up to the Secretariat in a jeep this morning, while the council was meeting. The soldiers on the gate asked for their papers, and there was shooting. Two of the four are dead, and the other two have told the police who sent them. General Aung San went on with the meeting. U Saw has been arrested at his house by the lake, where some of the missing guns were found in the water. His party says that the case was made up. The council has to decide what is done with him.",
+  "zh": "今天上午行政会议开会时，四名身穿军装的男子乘吉普车开到秘书处。门口的士兵要查看他们的证件，双方交了火。四人中两人毙命，另外两人向警方供出了指使者。昂山将军继续开会。吴素已在湖边住宅被捕，部分失踪的枪支在湖水中找到。他的党声称这是栽赃。行政会议必须决定如何处置他。"
+ },
+ "te_ls_indep.18.f": {
+  "en": "The doorkeeper, to the police: \\\"The soldiers had been there for days and they were bored. One of them was showing me a trick with a coin. Then the jeep came, and the corporal stood up and put out his hand for the paper, as he had been told to. I got under the stairs. It was not long. When I came out he was sitting on the step with his hand wrapped in his cap, and he asked me if I had the coin. I looked for it, but there was glass all over the floor.\\\"",
+  "zh": "门卫对警察说：“那些兵在那儿守了好几天，闷得慌。有一个正给我变硬币戏法。这时吉普车来了，下士站起来伸手要证件，上头就是这么吩咐他的。我钻到了楼梯底下。没多大工夫。我出来的时候，他坐在台阶上，手裹在帽子里，问我硬币在不在我这儿。我找了找，可满地都是玻璃。”"
+ },
+ "te_ls_indep.18.t": {
+  "en": "The Soldiers on the Gate",
+  "zh": "门口的士兵"
+ },
+ "te_ls_indep.2.a": {
+  "en": "Accept all of it. We have a country to rebuild.",
+  "zh": "全盘接受。我们还有一个国家要重建。"
+ },
+ "te_ls_indep.2.b": {
+  "en": "They may keep their bases. The land is ours.",
+  "zh": "基地他们可以保留。土地是我们的。"
+ },
+ "te_ls_indep.2.c": {
+  "en": "No to both. We have had enough of other people's soldiers.",
+  "zh": "两样都不答应。别国的军队，我们受够了。"
+ },
+ "te_ls_indep.2.d": {
+  "en": "The Americans have offered free trade for eight years, help with rebuilding, and a treaty of defense. In return they want their citizens to have the same rights as ours to our land, mines and forests, which our constitution forbids, and they want to keep their air and naval bases. The army says that it cannot defend the islands alone. The bill's opponents say that we would be independent in name.",
+  "zh": "美国人提出给予八年自由贸易、协助重建，并签订一项防务条约。作为回报，他们要求其公民享有与我国公民同等的土地、矿产和森林权利——这是我国宪法所禁止的——还要保留他们的空军和海军基地。军方说单凭自己守不住这些岛屿。法案的反对者说，我们的独立将徒有虚名。"
+ },
+ "te_ls_indep.2.f": {
+  "en": "Remarks heard in Manila about the American trade act.\\n\\n\\\"My cousin has work at the air base, and eleven people eat from it.\\\"\\n\\n\\\"I read the constitution to my class each year. Now I am to tell them that one article of it is for sale.\\\"\\n\\n\\\"The mill burned in forty-five. The bank in San Francisco will lend if the act passes, and nobody here has the money.\\\"\\n\\n\\\"They fought beside us in Bataan. I do not see why they should need a paper to dig our gold.\\\"\\n\\n\\\"Sell the sugar where it sells. We can argue about the rest when there are roofs on the houses.\\\"",
+  "zh": "马尼拉街头关于美国贸易法的议论。\\n\\n“我表弟在空军基地干活，十一口人靠它吃饭。”\\n\\n“我每年都给班上的学生读宪法。现在要我告诉他们，其中一条可以拿去卖？”\\n\\n“糖厂在四五年烧掉了。法案通过，旧金山的银行就肯放贷，这里可没人拿得出那笔钱。”\\n\\n“他们在巴丹和我们并肩打过仗。我不明白，他们挖我们的金子为什么还要一纸文书。”\\n\\n“糖能卖到哪儿就卖到哪儿。等房子有了屋顶，别的再慢慢争。”"
+ },
+ "te_ls_indep.2.t": {
+  "en": "Equal Rights",
+  "zh": "平等权利"
+ },
+ "te_ls_indep.3.a": {
+  "en": "Send in the constabulary.",
+  "zh": "派保安队进剿。"
+ },
+ "te_ls_indep.3.b": {
+  "en": "Send the guards home, pardon the Huks and hear them out.",
+  "zh": "遣散护卫，赦免胡克军，听听他们怎么说。"
+ },
+ "te_ls_indep.3.c": {
+  "en": "Give the tenant seven parts of the crop in ten, by law.",
+  "zh": "立法规定佃农分得收成的七成。"
+ },
+ "te_ls_indep.3.d": {
+  "en": "The Huks of central Luzon fought the Japanese for three years and did not hand in their rifles afterward. They are tenant farmers for the most part, and they want a larger share of the rice they grow. The landowners have hired guards of their own, and men are being shot on both sides. The constabulary asks for leave to clear the villages. The Huk leaders say they will talk if the guards go home.",
+  "zh": "吕宋中部的胡克军同日本人打了三年，事后没有缴出步枪。他们大多是佃农，想从自己种的稻子里多分一份。地主雇了自己的护卫，双方都有人中枪。保安队请求准许他们清剿村庄。胡克军首领说，只要护卫回家，他们愿意谈。"
+ },
+ "te_ls_indep.3.f": {
+  "en": "A tenant in Pampanga, to the officer taking his statement: \\\"I plant the rice, I cut it and I carry it. Half goes to the owner. From my half I pay for the seed, and for what I borrowed to eat while it grew. When the Japanese came the owner went to Manila, and we kept the field and we kept the rifles. Now he is back with twelve men in a truck and he wants the rent for those years. You ask me who is a Huk in this village. I am telling you about the rice.\\\"",
+  "zh": "邦板牙的一名佃农对记录口供的军官说：“稻子是我插的，是我割的，是我挑的。一半归东家。种子钱，还有稻子没熟时借来糊口的钱，都从我这一半里出。日本人来的时候，东家去了马尼拉，我们守着田，也守着步枪。现在他带着十二个人坐卡车回来了，要收那几年的租子。你问我村里谁是胡克。我在跟你讲稻子的事。”"
+ },
+ "te_ls_indep.3.t": {
+  "en": "The Huks Keep Their Rifles",
+  "zh": "胡克军不肯缴枪"
+ },
+ "te_ls_indep.4.a": {
+  "en": "Sign the treaty. We will go on paying the Legion.",
+  "zh": "签订条约。军团的军饷我们照付。"
+ },
+ "te_ls_indep.4.b": {
+  "en": "Independence, and we bring our own men home.",
+  "zh": "给予独立，我们把自己的人撤回来。"
+ },
+ "te_ls_indep.4.c": {
+  "en": "Not before Palestine is settled.",
+  "zh": "巴勒斯坦问题解决之前不行。"
+ },
+ "te_ls_indep.4.d": {
+  "en": "Emir Abdullah of Transjordan sent the Arab Legion to fight beside us in Iraq and Syria in 1941, and has asked for his country's independence ever since. We hold Transjordan under a mandate of the old League of Nations, and we have said that it will end. The emir offers an alliance, our bases left where they are, and the Legion under its British officers. He cannot pay for the Legion himself.",
+  "zh": "外约旦的阿卜杜拉埃米尔在1941年派阿拉伯军团与我们在伊拉克和叙利亚并肩作战，此后一直要求让他的国家独立。我们依据旧国际联盟的委任统治权管理外约旦，也说过这一统治终将结束。埃米尔提出结盟，我们的基地原地保留，军团仍由英国军官指挥。他自己负担不起军团。"
+ },
+ "te_ls_indep.4.e": {
+  "en": "We keep the mandate. The desert road is ours.",
+  "zh": "我们保留委任统治。那条沙漠公路归我们。"
+ },
+ "te_ls_indep.4.f": {
+  "en": "Items to settle before the mandate over Transjordan ends, from the Resident's office in Amman:\\n\\nThe Legion's pay comes from us each quarter. The emir's treasury could carry it for about a month.\\nThe airfields at Amman and Mafraq stay in our use, and the emir asks that the guards salute his flag as well as ours.\\nThe postage stamps say Transjordan and may be used up before new ones are ordered.\\nThe emir will need a crown, or he may prefer none. The question has been put to his secretary.\\nThe Resident's house could be our legation once the roof is mended, and the emir has said that we may keep the garden.",
+  "zh": "驻安曼的常驻代表办公室：外约旦委任统治结束前有待解决的事项：\\n\\n军团的军饷每季度由我方支付。埃米尔的国库大约只能撑一个月。\\n安曼和马弗拉克的机场仍归我方使用，埃米尔要求卫兵向他的旗帜敬礼，如同向我们的旗帜敬礼一样。\\n邮票上印的是“外约旦”，可以用完再订购新票。\\n埃米尔会需要一顶王冠，也可能宁可不要。已向他的秘书询问。\\n常驻代表的住宅修好屋顶后可作我方公使馆，埃米尔说花园可以留给我们。"
+ },
+ "te_ls_indep.4.t": {
+  "en": "The Emir Asks Again",
+  "zh": "埃米尔再次请求"
+ },
+ "te_ls_indep.5.a": {
+  "en": "King of this country, with the British as our friends.",
+  "zh": "做本国的国王，以英国人为友。"
+ },
+ "te_ls_indep.5.b": {
+  "en": "King, and Damascus should hear what we think of the border.",
+  "zh": "做国王，也该让大马士革听听我们对边界的看法。"
+ },
+ "te_ls_indep.5.c": {
+  "en": "King, and one Arab among Arabs. We vote with Cairo.",
+  "zh": "做国王，也做阿拉伯人中的一员。我们跟开罗一起投票。"
+ },
+ "te_ls_indep.5.d": {
+  "en": "The legislative council in Amman means to make Emir Abdullah a king. He has spoken for years of ruling one kingdom of Transjordan, Syria, Lebanon and Palestine, and he could say so from the throne. The Syrians and the Saudis would take it as a threat, and the British would rather not hear of it. Egypt and the Arab League would welcome a quieter king who voted with them.",
+  "zh": "安曼的立法会议打算拥立阿卜杜拉埃米尔为国王。多年来他一直说要把外约旦、叙利亚、黎巴嫩和巴勒斯坦合为一个王国加以统治，而他可能在登基时当众宣告。叙利亚人和沙特人会视之为威胁，英国人则宁可不听到这话。埃及和阿拉伯联盟会欢迎一位安分些、跟他们一起投票的国王。"
+ },
+ "te_ls_indep.5.f": {
+  "en": "The tailor had been given four days. He knelt on the palace carpet with pins in his mouth while the emir stood by the window and read his speech to himself. Twice the emir raised an arm to turn a page, and twice the tailor sat back and waited for it to come down. A secretary came in with a telegram and was told to leave it on the chair. \\\"Longer in the sleeve,\\\" the emir said, still reading. The tailor nodded and moved the pins. Out in the court the Legion's band was practicing the same eight bars, and the drummer kept coming in early.",
+  "zh": "给裁缝的期限是四天。他嘴里叼着大头针，跪在王宫的地毯上，埃米尔站在窗边默读演说稿。埃米尔两次抬手翻页，裁缝两次坐回脚跟上，等那只手臂放下。一名秘书拿着电报进来，被吩咐把它放在椅子上。“袖子再长些。”埃米尔说，眼睛还在稿子上。裁缝点点头，挪了挪大头针。院子里，军团的军乐队在反复练同样的八小节，鼓手总是抢拍。"
+ },
+ "te_ls_indep.5.t": {
+  "en": "A Crown in Amman",
+  "zh": "安曼的王冠"
+ },
+ "te_ls_indep.6.a": {
+  "en": "Within the year, and they choose whether to stay in the Commonwealth.",
+  "zh": "一年之内独立，是否留在英联邦由他们选择。"
+ },
+ "te_ls_indep.6.b": {
+  "en": "A dominion under the king, starting now.",
+  "zh": "国王治下的自治领，即刻开始。"
+ },
+ "te_ls_indep.6.c": {
+  "en": "Burma must be rebuilt first. The governor stays two years.",
+  "zh": "缅甸必须先重建。总督再留两年。"
+ },
+ "te_ls_indep.6.d": {
+  "en": "General Aung San raised an army beside the Japanese in 1942 and turned it against them in 1945. Now he leads the largest party in Burma, and he has come to London with a delegation to ask for independence within a year. Our plan of 1945 kept the governor in charge until the country was rebuilt. The police and the clerks in Rangoon are ready to strike against it, and India's leaders do not want Indian troops used to keep order there.",
+  "zh": "昂山将军1942年在日本人身边组建起一支军队，1945年又调转枪口对付他们。如今他领导着缅甸最大的政党，带着代表团来到伦敦，要求在一年内独立。我们1945年的方案是在国家重建完成前由总督掌权。仰光的警察和文员准备罢工反对，而印度的领导人不愿让印度军队被派去那里维持秩序。"
+ },
+ "te_ls_indep.6.d_others": {
+  "en": "A Burmese delegation has come to London to ask for independence within a year. Our plan of 1945 kept the governor in charge until the country was rebuilt. The police and the clerks in Rangoon are ready to strike against it, and India's leaders do not want Indian troops used to keep order there.",
+  "zh": "一个缅甸代表团来到伦敦，要求在一年内独立。我们1945年的方案是在国家重建完成前由总督掌权。仰光的警察和文员准备罢工反对，而印度的领导人不愿让印度军队被派去那里维持秩序。"
+ },
+ "te_ls_indep.6.e": {
+  "en": "The governor stays, and the police will see to the strikers.",
+  "zh": "总督留任，罢工者自有警察对付。"
+ },
+ "te_ls_indep.6.f": {
+  "en": "To my sister, from a clerk at the India and Burma offices. The Burmese delegation came on Thursday, and we had put out one chair too few. Their leader wore a greatcoat that somebody had lent him on the way, and he did not take it off until the second hour. I carried in the papers and saw that he had written a year at the top of his page and underlined it. Afterward they asked where they could buy rice, and nobody in the office knew. I have written to three departments about it, and tomorrow I am to take two of them to see Parliament from the gallery.",
+  "zh": "印度和缅甸事务部的一名办事员致姐姐：缅甸代表团星期四来了，我们少摆了一把椅子。他们的领头人穿着路上别人借给他的一件军大衣，直到第二个钟头才脱下来。我送文件进去，看见他在纸的上端写了一个年份，还画了线。散会后他们问哪里能买到大米，办公室里没人知道。我已经为此给三个部门写了信，明天还要带他们中的两位去议会旁听席看看。"
+ },
+ "te_ls_indep.6.t": {
+  "en": "A Visitor from Rangoon",
+  "zh": "仰光来客"
+ },
+ "te_ls_indep.7.a": {
+  "en": "One union, with states of their own and the right to leave.",
+  "zh": "一个联邦，各邦自立，且有权退出。"
+ },
+ "te_ls_indep.7.b": {
+  "en": "One country, one law. We make no promises.",
+  "zh": "一个国家，一套法律。我们不作任何许诺。"
+ },
+ "te_ls_indep.7.c": {
+  "en": "Let the Shan princes stay with the British, if they prefer it.",
+  "zh": "掸族土司愿意跟着英国人，就随他们去。"
+ },
+ "te_ls_indep.7.d": {
+  "en": "The Shan princes and the chiefs of the Kachin and Chin hills have met us at Panglong. The British governed them apart from the rest of Burma, and they are free to stay apart. They will join us if they keep their own courts and customs and are paid a fair share of the revenue. The Shan also want it in the constitution that they may leave after ten years. The Karen sent four men to listen and signed nothing.",
+  "zh": "掸族土司和克钦山区、钦山区的头人在彬龙与我们会面。英国人把他们与缅甸其他地区分开治理，他们完全可以继续分开。只要保留自己的法庭和习俗，并公平分得一份岁入，他们就愿意加入我们。掸族还要求在宪法中写明十年后可以退出。克伦族派了四个人来旁听，什么也没有签。"
+ },
+ "te_ls_indep.7.f": {
+  "en": "The tables had been carried out of the market hall and set end to end under a bamboo roof. The princes sat on one side in silk headcloths, the hill chiefs on the other in blankets against the morning cold. A man went along the row with a kettle. The paper had been typed three times during the night, and the third copy lay in the middle with a stone on it. One chief could not write. He pressed his thumb to the pad, looked at the mark for a while, wiped his hand on the grass and passed the paper to the next man.",
+  "zh": "桌子从集市大棚里抬了出来，在竹棚下首尾相接摆成一排。土司们裹着丝头巾坐在一边，山地头人裹着毯子抵御晨寒，坐在另一边。一个人提着水壶沿着座位走。那份文书夜里打了三遍，第三份摆在桌子正中，上面压着一块石头。有一位头人不会写字。他把拇指按在印泥上，端详了指印好一会儿，在草上擦了擦手，把文书递给下一个人。"
+ },
+ "te_ls_indep.7.t": {
+  "en": "The Hill Leaders at Panglong",
+  "zh": "彬龙的山地首领"
+ },
+ "te_ls_indep.8.a": {
+  "en": "Ask the police to go on looking. The council meets as usual.",
+  "zh": "让警察继续查。行政会议照常开。"
+ },
+ "te_ls_indep.8.b": {
+  "en": "Put soldiers on the gate, whatever the general says.",
+  "zh": "不管将军怎么说，在大门布置士兵。"
+ },
+ "te_ls_indep.8.c": {
+  "en": "Arrest U Saw tonight. We can look for the proof tomorrow.",
+  "zh": "今晚就逮捕吴素。证据明天再找。"
+ },
+ "te_ls_indep.8.d": {
+  "en": "Men in police uniform drew two hundred Bren guns from the ordnance depot with a forged order, and no police station has seen them. The detectives think that they went to U Saw, who was prime minister before the war and expects to be prime minister again. General Aung San's council meets on Saturdays in the old Secretariat, whose gate has no guard after nine. The general dislikes guards.",
+  "zh": "几个身穿警服的人凭一纸伪造的命令从军械库提走了两百挺布伦机枪，而没有一个警察局见过这批枪。侦探认为枪到了吴素手里，此人战前当过总理，还指望再当总理。昂山将军的行政会议每逢星期六在旧秘书处开会，那里的大门九点以后无人把守。将军不喜欢卫兵。"
+ },
+ "te_ls_indep.8.f": {
+  "en": "Found by the police among the papers of the Botataung ordnance depot:\\n\\nAn issue order for two hundred Bren guns, stamped and signed. The officer whose name is on it was in the hospital that day.\\nA second order for spare barrels, dated a week later and in the same hand.\\nThe gate book, in which the trucks are entered as police trucks. Their numbers belong to two buses.\\nA note from the storekeeper asking why the police need so many, with no answer written under it.",
+  "zh": "警方在波德当军械库文件中发现：\\n\\n一份发放两百挺布伦机枪的出库令，签字盖章俱全。签名的那位军官当天正在住院。\\n另一份备用枪管的出库令，日期晚一周，出自同一人笔迹。\\n门卫登记簿，卡车登记为警车。车牌号属于两辆公共汽车。\\n仓库管理员的一张字条，问警察为何要这么多枪，下面没有写任何答复。"
+ },
+ "te_ls_indep.8.t": {
+  "en": "Two Hundred Bren Guns",
+  "zh": "两百挺布伦机枪"
+ },
+ "te_ls_indep.9.a": {
+  "en": "Send for Thakin Nu. The council meets tomorrow, in this building.",
+  "zh": "请德钦努来。行政会议明天照开，就在这栋楼里。"
+ },
+ "te_ls_indep.9.b": {
+  "en": "His soldiers will finish what he began.",
+  "zh": "他未竟的事，将由他的士兵完成。"
+ },
+ "te_ls_indep.9.d": {
+  "en": "At half past ten this morning four men in army uniform ran up the stairs of the Secretariat and fired into the council room. General Aung San and six of his ministers are dead. The police followed the jeep to U Saw's house by the lake and have arrested him. His party wants its vice president, Thakin Nu, to form a government tonight. The veterans of the general's army want one of their own.",
+  "zh": "今天上午十点半，四名身穿军装的男子冲上秘书处的楼梯，向会议室开枪。昂山将军和他的六位部长遇难。警方跟踪那辆吉普车到了吴素的湖边住宅，已将他逮捕。将军的党希望由副主席德钦努今晚组阁。将军军队的老兵们则想推他们自己人。"
+ },
+ "te_ls_indep.9.f": {
+  "en": "The doorkeeper, to the police: \\\"They came past me on the stairs. They had the badge of the Twelfth Army, and I stood aside for them, because you stand aside for soldiers. I heard the chairs. I thought that they were moving the chairs. Then a boy who carries files for the minister came out backward and sat down on the floor. I have worked in this building since the British built the new wing. I know everyone's step on those stairs. I did not know theirs, and I stood aside.\\\"",
+  "zh": "门卫对警察说：“他们在楼梯上从我身边走过。他们戴着第十二集团军的臂章，我就让开了，当兵的来了你总得让路。我听见椅子响，以为是在搬椅子。后来给部长抱卷宗的那个小伙子倒退着出来，一屁股坐在地上。英国人盖新翼楼的时候我就在这栋楼里干活了。那楼梯上每个人的脚步声我都认得。他们的我不认得，可我还是让开了。”"
+ },
+ "te_ls_indep.9.t": {
+  "en": "The Council Room",
+  "zh": "会议室"
+ },
+ "te_ls_indep.again": {
+  "en": "We put this question off once and said that we would come back to it.\\n\\n",
+  "zh": "这个问题我们曾经搁置过一次，当时说过还会回头处理。\\n\\n"
+ },
+ "te_ls_indep_american_bases_tt": {
+  "en": "A treaty with the United States for ten years: a defensive pact and military access for the Americans.",
+  "zh": "与美国签订为期十年的条约：美国人获得共同防御条约和军事通行权。"
+ },
+ "te_ls_indep_american_pact_tt": {
+  "en": "A defensive pact with the United States for ten years.",
+  "zh": "与美国签订为期十年的共同防御条约。"
+ },
+ "te_ls_indep_american_terms_tt": {
+  "en": "A treaty with the United States for ten years: a defensive pact, military access and trade privileges for the Americans, and the right for them to invest here.",
+  "zh": "与美国签订为期十年的条约：美国人获得共同防御条约、军事通行权和贸易特权，并有权在此投资。"
+ },
+ "te_ls_indep_burma_date_tt": {
+  "en": "From January 1948 on, Burma chooses whether to become a republic or a dominion. Until it has chosen, it stays our colony.",
+  "zh": "从1948年1月起，缅甸可以选择成为共和国还是自治领。在作出选择之前，它仍是我们的殖民地。"
+ },
+ "te_ls_indep_burma_republic_tt": {
+  "en": "We become a parliamentary republic in which every adult votes.",
+  "zh": "我们成为全体成年人都可投票的议会共和制国家。"
+ },
+ "te_ls_indep_burma_soldiers_tt": {
+  "en": "We become a presidential republic under an autocracy.",
+  "zh": "我们成为实行独裁统治的总统共和制国家。"
+ },
+ "te_ls_indep_ceylon_republic_tt": {
+  "en": "Ceylon becomes a parliamentary republic.",
+  "zh": "锡兰成为议会共和制国家。"
+ },
+ "te_ls_indep_council_guarded_tt": {
+  "en": "If somebody comes for the council, the guards have an even chance of stopping them.",
+  "zh": "如果有人来袭击行政会议，卫兵有一半的机会阻止他们。"
+ },
+ "te_ls_indep_council_open_tt": {
+  "en": "If somebody comes for the council, nothing will stop them.",
+  "zh": "如果有人来袭击行政会议，将无人能够阻止。"
+ },
+ "te_ls_indep_council_safe_tt": {
+  "en": "Aung San and his council are safe from U Saw.",
+  "zh": "昂山及其行政会议不会再受到吴素的威胁。"
+ },
+ "te_ls_indep_dominion_tt": {
+  "en": "Becomes a dominion: a parliament that every adult votes for and a cabinet of its own, under the king.",
+  "zh": "成为自治领：拥有由全体成年人投票选出的议会和自己的内阁，奉国王为元首。"
+ },
+ "te_ls_indep_fighting_at_home": {
+  "en": "Fighting at Home",
+  "zh": "国内交战"
+ },
+ "te_ls_indep_fighting_at_home_desc": {
+  "en": "Our army is fighting rebels inside our own borders.",
+  "zh": "我国军队正在本国境内与叛军作战。"
+ },
+ "te_ls_indep_forward_BUR": {
+  "en": "Settle Burma Now",
+  "zh": "现在解决缅甸问题"
+ },
+ "te_ls_indep_forward_BUR_desc": {
+  "en": "Puts the question of Burma's independence now. Once we have agreed to it, Burma chooses now what it will be.",
+  "zh": "现在就提出缅甸独立问题。一旦我们同意，缅甸立即选择自己的国体。"
+ },
+ "te_ls_indep_forward_CEY": {
+  "en": "Settle Ceylon Now",
+  "zh": "现在解决锡兰问题"
+ },
+ "te_ls_indep_forward_CEY_desc": {
+  "en": "Puts the question of Ceylon's self-government before February 4, 1948, or before the two years are up.",
+  "zh": "将锡兰自治问题提前到1948年2月4日之前，或两年期满之前提出。"
+ },
+ "te_ls_indep_forward_EOT": {
+  "en": "Settle Transjordan Now",
+  "zh": "现在解决外约旦问题"
+ },
+ "te_ls_indep_forward_EOT_desc": {
+  "en": "Puts the question of Transjordan's independence before March 22, 1946, or before the two years are up.",
+  "zh": "将外约旦独立问题提前到1946年3月22日之前，或两年期满之前提出。"
+ },
+ "te_ls_indep_forward_PHI": {
+  "en": "Settle the Philippines Now",
+  "zh": "现在解决菲律宾问题"
+ },
+ "te_ls_indep_forward_PHI_desc": {
+  "en": "Puts the question of Philippine independence before July 4, 1946, or before the two years are up.",
+  "zh": "将菲律宾独立问题提前到1946年7月4日之前，或两年期满之前提出。"
+ },
+ "te_ls_indep_forward_tt": {
+  "en": "The question is put within days, and it can still be answered any way.",
+  "zh": "该问题将在数日内提出，届时仍可作出任何一种答复。"
+ },
+ "te_ls_indep_greater_syria_tt": {
+  "en": "We claim Syria and Lebanon.",
+  "zh": "我们对叙利亚和黎巴嫩提出领土要求。"
+ },
+ "te_ls_indep_karen_country_tt": {
+  "en": "Our part of Tenasserim becomes the independent country of Karen.",
+  "zh": "丹那沙林归我们的部分成为独立的克伦国。"
+ },
+ "te_ls_indep_karen_state": {
+  "en": "Karen State",
+  "zh": "克伦邦"
+ },
+ "te_ls_indep_karen_state_desc": {
+  "en": "The Karen have a state of their own inside the union, with its own council.",
+  "zh": "克伦族在联邦之内有了自己的邦，设有自己的议事会。"
+ },
+ "te_ls_indep_keep_tt": {
+  "en": "We won't be asked again.",
+  "zh": "不会再向我们提出此问题。"
+ },
+ "te_ls_indep_line_BUR_asked": {
+  "en": "\\n\\n#b Burma:#! the question is being answered now.",
+  "zh": "\\n\\n#b 缅甸：#!该问题正在答复中。"
+ },
+ "te_ls_indep_line_BUR_date": {
+  "en": "\\n\\n#b Burma:#! we have agreed. From January 4, 1948, it chooses whether to be a republic or a dominion.",
+  "zh": "\\n\\n#b 缅甸：#!我们已经同意。从1948年1月4日起，它可以选择成为共和国还是自治领。"
+ },
+ "te_ls_indep_line_BUR_later": {
+  "en": "\\n\\n#b Burma:#! put off for two years. After that we can't put it off again.",
+  "zh": "\\n\\n#b 缅甸：#!已推迟两年。此后我们不能再推迟。"
+ },
+ "te_ls_indep_line_BUR_waits": {
+  "en": "\\n\\n#b Burma:#! we are asked on January 27, 1947.",
+  "zh": "\\n\\n#b 缅甸：#!将在1947年1月27日向我们提出此问题。"
+ },
+ "te_ls_indep_line_CEY_asked": {
+  "en": "\\n\\n#b Ceylon:#! the question is being answered now.",
+  "zh": "\\n\\n#b 锡兰：#!该问题正在答复中。"
+ },
+ "te_ls_indep_line_CEY_later": {
+  "en": "\\n\\n#b Ceylon:#! put off for two years. After that we can't put it off again.",
+  "zh": "\\n\\n#b 锡兰：#!已推迟两年。此后我们不能再推迟。"
+ },
+ "te_ls_indep_line_CEY_waits": {
+  "en": "\\n\\n#b Ceylon:#! we are asked on February 4, 1948.",
+  "zh": "\\n\\n#b 锡兰：#!将在1948年2月4日向我们提出此问题。"
+ },
+ "te_ls_indep_line_EOT_asked": {
+  "en": "\\n\\n#b Transjordan:#! the question is being answered now.",
+  "zh": "\\n\\n#b 外约旦：#!该问题正在答复中。"
+ },
+ "te_ls_indep_line_EOT_later": {
+  "en": "\\n\\n#b Transjordan:#! put off for two years. After that we can't put it off again.",
+  "zh": "\\n\\n#b 外约旦：#!已推迟两年。此后我们不能再推迟。"
+ },
+ "te_ls_indep_line_EOT_waits": {
+  "en": "\\n\\n#b Transjordan:#! we are asked on March 22, 1946.",
+  "zh": "\\n\\n#b 外约旦：#!将在1946年3月22日向我们提出此问题。"
+ },
+ "te_ls_indep_line_PHI_asked": {
+  "en": "\\n\\n#b The Philippines:#! the question is being answered now.",
+  "zh": "\\n\\n#b 菲律宾：#!该问题正在答复中。"
+ },
+ "te_ls_indep_line_PHI_later": {
+  "en": "\\n\\n#b The Philippines:#! put off for two years. After that we can't put it off again.",
+  "zh": "\\n\\n#b 菲律宾：#!已推迟两年。此后我们不能再推迟。"
+ },
+ "te_ls_indep_line_PHI_waits": {
+  "en": "\\n\\n#b The Philippines:#! we are asked on July 4, 1946.",
+  "zh": "\\n\\n#b 菲律宾：#!将在1946年7月4日向我们提出此问题。"
+ },
+ "te_ls_indep_ne": {
+  "en": "Ne",
+  "zh": "奈"
+ },
+ "te_ls_indep_no_terms_tt": {
+  "en": "We will not ask the Philippines for military bases or for special rights.",
+  "zh": "我们不会向菲律宾要求军事基地或特殊权利。"
+ },
+ "te_ls_indep_not_asked_tt": {
+  "en": "The question is not already waiting for an answer.",
+  "zh": "该问题目前并非正在等待答复。"
+ },
+ "te_ls_indep_not_pressed_tt": {
+  "en": "We have not asked for an earlier date in the last year.",
+  "zh": "我们在过去一年内没有请求提早日期。"
+ },
+ "te_ls_indep_nu": {
+  "en": "Nu",
+  "zh": "努"
+ },
+ "te_ls_indep_one_administration": {
+  "en": "One Administration",
+  "zh": "统一治理"
+ },
+ "te_ls_indep_one_administration_desc": {
+  "en": "We refused the hill leaders any promise and govern their states from the capital.",
+  "zh": "我们拒绝向山地首领作任何许诺，由首都直接治理他们的邦。"
+ },
+ "te_ls_indep_our_date_BUR": {
+  "en": "The British are to answer at the end of January 1947.",
+  "zh": "英国人将在1947年1月底作出答复。"
+ },
+ "te_ls_indep_our_date_BUR_agreed": {
+  "en": "The British have agreed. From January 4, 1948, we choose whether to be a republic or a dominion.",
+  "zh": "英国人已经同意。从1948年1月4日起，我们可以选择成为共和国还是自治领。"
+ },
+ "te_ls_indep_our_date_CEY": {
+  "en": "The British are to answer on February 4, 1948.",
+  "zh": "英国人将在1948年2月4日作出答复。"
+ },
+ "te_ls_indep_our_date_EOT": {
+  "en": "The British are to answer on March 22, 1946.",
+  "zh": "英国人将在1946年3月22日作出答复。"
+ },
+ "te_ls_indep_our_date_PHI": {
+  "en": "The date in American law is July 4, 1946.",
+  "zh": "美国法律规定的日期是1946年7月4日。"
+ },
+ "te_ls_indep_our_date_asked": {
+  "en": "The question is being answered now.",
+  "zh": "该问题正在答复中。"
+ },
+ "te_ls_indep_our_date_later": {
+  "en": "Our date has been put off for two years. After that it can't be put off again.",
+  "zh": "我们的日期已推迟两年。此后不能再推迟。"
+ },
+ "te_ls_indep_press_overlord": {
+  "en": "Press for an Earlier Date",
+  "zh": "催促提早日期"
+ },
+ "te_ls_indep_press_overlord_desc": {
+  "en": "Asks our overlord to settle our future now. If it refuses, our relations fall by 10. We can ask once a year.",
+  "zh": "请求宗主国现在就决定我们的前途。如果被拒绝，双方关系降低10。每年可请求一次。"
+ },
+ "te_ls_indep_press_overlord_tt": {
+  "en": "Our overlord decides within days whether to settle our future now or keep to the date.",
+  "zh": "我们的宗主国将在数日内决定是现在就解决我们的前途问题，还是维持原定日期。"
+ },
+ "te_ls_indep_put_off_tt": {
+  "en": "We will be asked again in two years, and then we can't put it off.",
+  "zh": "两年后会再次向我们提出此问题，届时不能再推迟。"
+ },
+ "te_ls_indep_soldiers_tt": {
+  "en": "When Burma becomes independent, its army will head the government.",
+  "zh": "缅甸独立后，将由军队领导政府。"
+ },
+ "te_ls_indep_tenants_share": {
+  "en": "Seven Parts in Ten",
+  "zh": "佃七东三"
+ },
+ "te_ls_indep_tenants_share_desc": {
+  "en": "A law gives the tenant seven parts of the rice crop in ten and the owner three.",
+  "zh": "法律规定稻谷收成佃农得七成，地主得三成。"
+ },
+ "te_ls_indep_terms_later_tt": {
+  "en": "From early 1947 on, we will ask the Philippines for military bases and for equal rights for our businesses. If it accepts, we pay it 10% of its yearly output for rebuilding.",
+  "zh": "从1947年初起，我们将向菲律宾要求军事基地，并要求让我国企业享有平等权利。如果对方接受，我们将支付其年产出的10%用于重建。"
+ },
+ "te_ls_indep_thakin": {
+  "en": "Thakin",
+  "zh": "德钦"
+ },
+ "te_ls_indep_treaty_CEY": {
+  "en": "Anglo-Ceylonese Defense Agreement",
+  "zh": "英锡防务协定"
+ },
+ "te_ls_indep_treaty_CEY_tt": {
+  "en": "Two days later we sign a treaty with Ceylon for ten years: a defensive pact, and military access for our forces.",
+  "zh": "两天后，我们与锡兰签订为期十年的条约：共同防御条约，以及我军的军事通行权。"
+ },
+ "te_ls_indep_treaty_EOT": {
+  "en": "Treaty of London",
+  "zh": "伦敦条约"
+ },
+ "te_ls_indep_treaty_EOT_tt": {
+  "en": "Two days later we sign a treaty with Transjordan for ten years: a defensive pact, and military access for our forces.",
+  "zh": "两天后，我们与外约旦签订为期十年的条约：共同防御条约，以及我军的军事通行权。"
+ },
+ "te_ls_indep_treaty_manila": {
+  "en": "Treaty of Manila",
+  "zh": "马尼拉条约"
+ },
+ "te_ls_indep_union_of_states": {
+  "en": "Panglong Agreement",
+  "zh": "彬龙协议"
+ },
+ "te_ls_indep_union_of_states_desc": {
+  "en": "The hill states joined us on the promise of their own courts, their own customs and the right to leave.",
+  "zh": "山地各邦在保有自己的法庭、自己的习俗和退出权的许诺下加入了我们。"
+ },
+ "te_ls_indep_win": {
+  "en": "Win",
+  "zh": "温"
+ }
+}

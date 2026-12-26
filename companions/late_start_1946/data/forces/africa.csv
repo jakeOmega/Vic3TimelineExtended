@@ -1,0 +1,6 @@
+tag,name,kind,base,men,mix,ships,raised,commander,sources,note
+ETH,Imperial Ethiopian Army,army,OROMIA,10,artillery=8,,OROMIA=2;AMHARA=1;GONDER=1,Aregai,ethiopia_army;cow_personnel,"About 10,000, a round figure. The Imperial Bodyguard had 3,100 men in seven battalions in 1946; the rest is the army a British mission was training. Provincial levies left out"
+LIB,Liberian Frontier Force,army,LIBERIA,1.5,,,,,liberia_army,"About 1,500 men by the end of the war"
+RHS,Southern Rhodesian Forces,army,ZAMBEZI,3,,,,,,"Guess at what was left of the staff corps, the African Rifles and the air force"
+SAF,Union Defence Force,army,TRANSVAAL,15,armor=10;artillery=15;aircraft=20,,TRANSVAAL=2;CAPE_COLONY=1;VRYSTAAT=1,van Ryneveld,south_africa_army_1946;cow_personnel,"Estimate. The plan of April 1946 was 10,000 regulars, with a part-time corps of two divisions and 15 air squadrons, of which a small part is counted. Another count has 30,000 on average in 1947 and 10,000 in 1948"
+SAF,South African Naval Forces,fleet,ZULULAND,,,escort=3,,,south_africa_navy_1946,"Three Loch class frigates, at Durban"

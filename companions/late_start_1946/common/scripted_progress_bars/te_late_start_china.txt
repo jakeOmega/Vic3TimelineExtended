@@ -1,0 +1,11 @@
+﻿# Shows te_china_1946_strain, which the entry copies here every week
+te_china_1946_strain_bar = {
+	name = "te_china_1946_strain_bar"
+	desc = "te_china_1946_strain_bar_desc"
+
+	default_bad = yes
+
+	start_value = 30
+	min_value = 0
+	max_value = 100
+}

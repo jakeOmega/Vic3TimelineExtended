@@ -1205,6 +1205,8 @@ voluntary_union = {
 		}
 
 		will_propose = {
+			# A companion mod's later start may hold the AI back (te_start_date_triggers.txt)
+			te_ai_may_found_unions = yes
 			voluntary_union_eligible = yes
 			irredentist_bloc_check_peace = yes
 			# Don't propose to a country that fundamentally hates us. AI score

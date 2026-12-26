@@ -1,0 +1,33 @@
+﻿# What te_late_start_selfcheck_monuments (common/scripted_effects/te_late_start_culture.txt) reads, each part once. No scope.
+
+te_late_start_temple_is_heritage = {
+	s:STATE_BEIJING.region_state:CHI ?= {
+		var:gm_landmark ?= flag:temple_of_heaven
+		has_variable = gm_heritage
+	}
+}
+
+te_late_start_gate_stands = {
+	s:STATE_BRANDENBURG.region_state:GSV ?= { var:gm_landmark ?= flag:brandenburg_gate }
+}
+
+te_late_start_trophies_abroad = {
+	any_in_global_list = {
+		variable = gm_trophies
+		count >= 20
+		has_variable = gm_tr_landmark
+	}
+}
+
+# Neither a state's own monument nor one beside another
+te_late_start_no_contest = {
+	NOT = {
+		any_state = { has_variable = gm_contested }
+	}
+	NOT = {
+		any_in_global_list = {
+			variable = gm_monuments
+			has_variable = gm_tr_contested
+		}
+	}
+}

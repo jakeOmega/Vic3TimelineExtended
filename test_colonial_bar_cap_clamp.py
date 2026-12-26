@@ -96,7 +96,10 @@ class ColonialBarCapClamp(unittest.TestCase):
         # 2026-12-19), which the bar reads on its owner: the floor is a country's.
         self.assertEqual(_flat(entry_text(self.values, "colonial_stability_drift_floor")),
                          "value = colonial_stability_drift_cap multiply = -1 "
-                         "if = { limit = { colonial_empire_holds_no_territory = yes } value = 0 }")
+                         "if = { limit = { colonial_empire_holds_no_territory = yes } value = 0 } "
+                         # and for an AI near the bottom while a later start keeps its empire together
+                         "if = { limit = { te_ai_may_free_whole_empire = no is_ai = yes "
+                         "NOT = { colonial_stability_bar_at_least = { N = 20 } } } value = 0 }")
 
     def test_the_totals_clamp_with_the_same_two_values(self):
         for name, uncapped in (("colonial_stability_drift_total", "colonial_stability_drift_uncapped"),

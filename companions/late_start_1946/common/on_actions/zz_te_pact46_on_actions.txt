@@ -1,0 +1,138 @@
+﻿# The pacts of 1947 to 1955 (docs/pacts_method.md). Each event is sent once, near its date, and only while the countries it is
+# about are free to sign. A treaty that stands is asked about whenever a friend is attacked, however late.
+
+on_monthly_pulse = {
+	on_actions = {
+		te_pact46_month
+		te_pact46_friends_month
+	}
+}
+
+te_pact46_month = {
+	trigger = {
+		game_date >= 1947.2.1
+		game_date < 1958.1.1
+	}
+	effect = {
+		# Signed on March 4, 1947
+		if = {
+			limit = {
+				game_date >= 1947.2.1
+				game_date < 1948.1.1
+				NOT = { has_global_variable = te_pact46_sent_1 }
+				te_pact46_france_and_britain_can_sign = yes
+			}
+			set_global_variable = te_pact46_sent_1
+			c:GBR = { trigger_event = { id = te_pact46.1 days = 10 popup = yes } }
+		}
+
+		# The conference sat from August 15 to September 2, 1947
+		if = {
+			limit = {
+				game_date >= 1947.8.1
+				game_date < 1949.4.1
+				NOT = { has_global_variable = te_pact46_sent_10 }
+				te_pact46_rio_can_open = yes
+			}
+			set_global_variable = te_pact46_sent_10
+			c:USA = { trigger_event = { id = te_pact46.10 days = 14 popup = yes } }
+		}
+
+		# Bevin spoke on January 22, 1948, and the treaty was signed on March 17
+		if = {
+			limit = {
+				game_date >= 1948.2.1
+				game_date < 1949.4.1
+				NOT = { has_global_variable = te_pact46_sent_20 }
+				te_pact46_brussels_can_open = yes
+			}
+			set_global_variable = te_pact46_sent_20
+			c:GBR = { trigger_event = { id = te_pact46.20 days = 4 popup = yes } }
+		}
+
+		# The Senate passed Vandenberg's resolution on June 11, 1948
+		if = {
+			limit = {
+				game_date >= 1948.6.1
+				game_date < 1949.4.1
+				NOT = { has_global_variable = te_pact46_sent_23 }
+				c:USA ?= { is_subject = no }
+				has_global_variable = te_pact46_brussels
+			}
+			set_global_variable = te_pact46_sent_23
+			c:USA = { trigger_event = { id = te_pact46.23 days = 10 popup = yes } }
+		}
+
+		# Dulles was in Canberra from February 15 to 18, 1951
+		if = {
+			limit = {
+				game_date >= 1951.2.1
+				game_date < 1954.1.1
+				NOT = { has_global_variable = te_pact46_sent_30 }
+				te_pact46_anzus_can_open = yes
+			}
+			set_global_variable = te_pact46_sent_30
+			c:AST = { trigger_event = { id = te_pact46.30 days = 12 popup = yes } }
+		}
+
+		# The treaty of Ankara was signed on February 28, 1953
+		if = {
+			limit = {
+				game_date >= 1953.1.1
+				game_date < 1955.1.1
+				NOT = { has_global_variable = te_pact46_sent_40 }
+				te_pact46_balkans_can_open = yes
+			}
+			set_global_variable = te_pact46_sent_40
+			c:YUG = { trigger_event = { id = te_pact46.40 days = 14 popup = yes } }
+		}
+
+		# The alliance was signed at Bled on August 9, 1954
+		if = {
+			limit = {
+				game_date >= 1954.7.1
+				game_date < 1955.5.1
+				NOT = { has_global_variable = te_pact46_sent_43 }
+				te_pact46_bled_can_open = yes
+			}
+			set_global_variable = te_pact46_sent_43
+			c:YUG = { trigger_event = { id = te_pact46.43 days = 18 popup = yes } }
+		}
+
+		# The Soviet leaders landed in Belgrade on May 26, 1955
+		if = {
+			limit = {
+				game_date >= 1955.5.1
+				game_date < 1957.1.1
+				NOT = { has_global_variable = te_pact46_sent_45 }
+				te_pact46_visitors_can_come = yes
+			}
+			set_global_variable = te_pact46_sent_45
+			c:YUG = { trigger_event = { id = te_pact46.45 days = 20 popup = yes } }
+		}
+
+		te_pact46_keep_promises = yes
+		if = {
+			limit = { game_date >= 1950.12.1 }
+			te_pact46_hand_over = { TAG = BEL }
+			te_pact46_hand_over = { TAG = NET }
+			te_pact46_hand_over = { TAG = LUX }
+		}
+	}
+}
+
+te_pact46_friends_month = {
+	trigger = {
+		OR = {
+			has_global_variable = te_pact46_dunkirk
+			has_global_variable = te_pact46_rio
+			has_global_variable = te_pact46_brussels
+			has_global_variable = te_pact46_anzus
+			has_global_variable = te_pact46_balkan
+		}
+	}
+	effect = {
+		te_pact46_look_for_attacks = yes
+		te_pact46_check_treaties = yes
+	}
+}

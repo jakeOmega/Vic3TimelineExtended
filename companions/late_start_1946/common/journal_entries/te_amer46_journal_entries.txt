@@ -1,0 +1,221 @@
+﻿# The Americas, Britain and France at home (docs/americas_home_method.md). An effect adds each when its story begins, so
+# there is never an inactive copy. te_amer46_standing_month keeps the figures and the bars.
+
+# The United States, from the loyalty order of March 1947
+je_te_amer46_red_scare = {
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_amer46_fear_bar
+
+	scripted_button = te_amer46_speak_button
+	scripted_button = te_amer46_list_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_amer46_red_scare_status_great
+				trigger = { has_global_variable = te_amer46_fear global_var:te_amer46_fear >= 60 }
+			}
+			desc = je_te_amer46_red_scare_status
+		}
+	}
+
+	outcome = {
+		header = te_amer46_fear_passed_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_amer46_red_scare_passed_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_amer46_tt_fear_when_passed
+				game_date >= 1950.1.1
+				has_global_variable = te_amer46_fear
+				global_var:te_amer46_fear <= 20
+			}
+		}
+		effect = {
+			add_modifier = { name = te_amer46_clear_air months = 60 }
+		}
+	}
+
+	outcome = {
+		header = te_amer46_fear_stayed_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_amer46_red_scare_stayed_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_amer46_tt_fear_when_stayed
+				game_date >= 1957.1.1
+			}
+		}
+		effect = {
+			ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_amer46_red_scare_invalid_conclusion_desc
+		trigger = {
+			is_subject = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# Britain, from the mines' vesting day
+je_te_amer46_program = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_amer46_program_bar
+
+	status_desc = {
+		first_valid = {
+			desc = je_te_amer46_program_status
+		}
+	}
+
+	outcome = {
+		header = te_amer46_program_done_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_amer46_program_done_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_amer46_tt_program_when_done
+				has_global_variable = te_amer46_program
+				global_var:te_amer46_program >= 4
+			}
+		}
+		effect = {
+			add_modifier = { name = te_amer46_welfare_state months = 120 }
+		}
+	}
+
+	outcome = {
+		header = te_amer46_program_part_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_amer46_program_part_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_amer46_tt_program_when_part
+				NOT = { global_var:te_amer46_program ?= 4 }
+				OR = {
+					game_date >= 1952.1.1
+					ig:ig_trade_unions ?= { is_in_government = no }
+				}
+			}
+		}
+		effect = {
+			add_modifier = { name = te_amer46_half_done months = 24 }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_amer46_program_invalid_conclusion_desc
+		trigger = {
+			is_subject = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# France, from the constitution of October 1946
+je_te_amer46_fourth_republic = {
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_amer46_majority_bar
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_amer46_fourth_republic_status_count
+				trigger = { has_global_variable = te_amer46_crises global_var:te_amer46_crises >= 1 }
+			}
+			desc = je_te_amer46_fourth_republic_status
+		}
+	}
+
+	outcome = {
+		header = te_amer46_fourth_general_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_amer46_fourth_republic_general_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_amer46_tt_fourth_when_general
+				global_var:te_amer46_degaulle ?= 3
+			}
+		}
+		effect = {
+			te_ecw_drop_modifier = { NAME = te_amer46_general_stays }
+			add_modifier = { name = te_amer46_general_stays months = 36 }
+		}
+	}
+
+	outcome = {
+		header = te_amer46_fourth_held_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_amer46_fourth_republic_held_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_amer46_tt_fourth_when_held
+				game_date >= 1956.2.1
+				NOT = { global_var:te_amer46_degaulle ?= 3 }
+			}
+		}
+		effect = {
+			if = {
+				limit = { global_var:te_amer46_crises < 6 }
+				add_modifier = { name = te_amer46_republic_held months = 60 }
+			}
+			else = {
+				add_modifier = { name = te_amer46_republic_tired months = 36 }
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_amer46_fourth_republic_invalid_conclusion_desc
+		trigger = {
+			NOT = { global_var:te_amer46_degaulle ?= 3 }
+			OR = {
+				is_subject = yes
+				NOT = { has_law = law_type:law_parliamentary_republic }
+			}
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}

@@ -1,0 +1,1466 @@
+{
+ "je_te_ecw_oil_dispute": {
+  "en": "The Oil of Abadan",
+  "de": "Das Öl von Abadan"
+ },
+ "je_te_ecw_oil_dispute_coup_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b new government#! in Tehran.",
+  "de": "Der $concept_journal_entry$ endete mit einer #b neuen Regierung#! in Teheran."
+ },
+ "je_te_ecw_oil_dispute_half_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the profits #b shared#!.",
+  "de": "Der $concept_journal_entry$ endete damit, dass die Gewinne #b geteilt#! werden."
+ },
+ "je_te_ecw_oil_dispute_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because Iran and Britain have #b other quarrels#! now.",
+  "de": "Der $concept_journal_entry$ endete, weil der Iran und Großbritannien jetzt #b anderen Streit#! haben."
+ },
+ "je_te_ecw_oil_dispute_kept_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the oil in #b Iran's hands#!.",
+  "de": "Der $concept_journal_entry$ endete mit dem Öl in #b Irans Händen#!."
+ },
+ "je_te_ecw_oil_dispute_reason": {
+  "en": "Iran has taken over the oilfields that a British company used to run, and Britain is keeping every tanker away from them.\\n\\nAfter six months either country can end the quarrel. Iran can settle for half of the profits, and Britain can take money for the refinery and give it up.",
+  "de": "Der Iran hat die Ölfelder übernommen, die eine britische Gesellschaft betrieben hat, und Großbritannien hält jeden Tanker von ihnen fern.\\n\\nNach sechs Monaten kann jedes der beiden Länder den Streit beenden. Der Iran kann sich mit der Hälfte der Gewinne zufriedengeben, und Großbritannien kann Geld für die Raffinerie nehmen und sie aufgeben."
+ },
+ "je_te_ecw_oil_dispute_status": {
+  "en": "The boycott has lasted for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months. The refinery stands idle.",
+  "de": "Der Boykott dauert seit [GetGlobalVariable('te_ecw_oil_months').GetValue|0] Monaten an. Die Raffinerie steht still."
+ },
+ "je_te_ecw_oil_dispute_status_iran": {
+  "en": "We have sold almost no oil for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months.",
+  "de": "Wir haben seit [GetGlobalVariable('te_ecw_oil_months').GetValue|0] Monaten fast kein Öl verkauft."
+ },
+ "te_ecw.64.a": {
+  "en": "Say nothing. Let them find the dust.",
+  "de": "Nichts sagen. Sollen sie den Staub finden."
+ },
+ "te_ecw.64.b": {
+  "en": "Tell the whole world, on the radio, tonight.",
+  "de": "Es der ganzen Welt sagen, im Radio, noch heute Abend."
+ },
+ "te_ecw.64.c": {
+  "en": "Tell them, and offer to put every bomb under control.",
+  "de": "Es ihnen sagen und anbieten, jede Bombe unter Kontrolle zu stellen."
+ },
+ "te_ecw.64.d": {
+  "en": "The bomb works. It was set off on a tower in the steppe at seven in the morning, and nothing is left of the tower. Until now the Americans were the only ones who could do this, and their generals have planned around it. Their aircraft collect dust over the Pacific, so they will find out sooner or later. The committee asks whether we should say anything first.",
+  "de": "Die Bombe funktioniert. Sie wurde um sieben Uhr morgens auf einem Turm in der Steppe gezündet, und vom Turm ist nichts übrig. Bisher konnten das nur die Amerikaner, und ihre Generäle haben damit geplant. Ihre Flugzeuge sammeln über dem Pazifik Staub, also werden sie es früher oder später erfahren. Das Komitee fragt, ob wir zuerst etwas sagen sollen."
+ },
+ "te_ecw.64.f": {
+  "en": "Inventory of the test field, second page.\\nBrick house, three floors: not found.\\nRailway bridge: one span found, on its side.\\nTanks, ten: found. Two upside down.\\nDogs in cages, listed separately.\\nHangar with two aircraft: not found.\\nCamel, belonging to nobody: seen on the ridge at noon, alive. Not in the plan. The driver says that it was not there yesterday.\\nSoil at the center: turned to glass, pale green, thin. The comrades have been told not to put it in their pockets. Several already have.",
+  "de": "Inventar des Versuchsfelds, zweite Seite.\\nZiegelhaus, drei Stockwerke: nicht gefunden.\\nEisenbahnbrücke: ein Feld gefunden, auf der Seite liegend.\\nPanzer, zehn: gefunden. Zwei auf dem Dach.\\nHunde in Käfigen, gesondert aufgeführt.\\nHangar mit zwei Flugzeugen: nicht gefunden.\\nKamel, niemandem gehörig: mittags auf dem Höhenzug gesehen, lebend. Im Plan nicht vorgesehen. Der Fahrer sagt, gestern sei es nicht dagewesen.\\nBoden im Zentrum: zu Glas geworden, blassgrün, dünn. Den Genossen wurde gesagt, sie sollen es nicht in die Taschen stecken. Einige haben es schon getan."
+ },
+ "te_ecw.64.t": {
+  "en": "First Lightning",
+  "de": "Erster Blitz"
+ },
+ "te_ecw.65.a": {
+  "en": "Build the bigger bomb, before they do.",
+  "de": "Die größere Bombe bauen, ehe sie es tun."
+ },
+ "te_ecw.65.b": {
+  "en": "Pay for an army that can do without it.",
+  "de": "Eine Armee bezahlen, die ohne sie auskommt."
+ },
+ "te_ecw.65.c": {
+  "en": "Offer to put both arsenals under inspection.",
+  "de": "Anbieten, beide Arsenale unter Aufsicht zu stellen."
+ },
+ "te_ecw.65.d": {
+  "en": "A weather plane on its way from Japan to Alaska came back with radioactive dust on its filters. There is only one thing that makes that kind of dust. The Soviet Union has the bomb, and has not said a word. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger.",
+  "de": "Ein Wetterflugzeug auf dem Weg von Japan nach Alaska ist mit radioaktivem Staub auf den Filtern zurückgekehrt. Nur eines erzeugt solchen Staub. Die Sowjetunion hat die Bombe und hat kein Wort darüber gesagt. Niemand hatte so früh damit gerechnet. Unsere Pläne zur Verteidigung Europas beruhen darauf, dass wir als einziges Land eine solche Waffe haben. Einige der Physiker wollen eine bauen, die tausendmal stärker ist."
+ },
+ "te_ecw.65.d_offered": {
+  "en": "The Soviet Union has told us that it has the bomb, and in the same note it offers to put every such weapon under a common control. The dust on our filters says that the first part is true. Nobody expected it so soon. Some of our people think that the offer is a trick to stop us while we are ahead. Others say that we made nearly the same one in 1946.",
+  "de": "Die Sowjetunion hat uns mitgeteilt, dass sie die Bombe hat, und in derselben Note bietet sie an, jede solche Waffe unter gemeinsame Kontrolle zu stellen. Der Staub auf unseren Filtern sagt, dass der erste Teil stimmt. Niemand hatte so früh damit gerechnet. Einige unserer Leute halten das Angebot für eine List, um uns aufzuhalten, solange wir vorn liegen. Andere sagen, wir hätten 1946 fast dasselbe angeboten."
+ },
+ "te_ecw.65.d_told": {
+  "en": "Radio Moscow has announced that the Soviet Union has the bomb, and our filters say that it is telling the truth. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger, and they say that the Russians will be thinking of it as well.",
+  "de": "Radio Moskau hat bekannt gegeben, dass die Sowjetunion die Bombe hat, und unsere Filter sagen, dass es die Wahrheit sagt. Niemand hatte so früh damit gerechnet. Unsere Pläne zur Verteidigung Europas beruhen darauf, dass wir als einziges Land eine solche Waffe haben. Einige der Physiker wollen eine bauen, die tausendmal stärker ist, und sie sagen, die Russen würden auch daran denken."
+ },
+ "te_ecw.65.f": {
+  "en": "\\\"They made us sign the paper one at a time. I said what am I signing, and the admiral said, that you believe it. So I looked at the numbers again. Cerium, barium, all of it about a month old. It was the same as ours, that was the thing, it was so like ours that I thought somebody had mixed up the filters. I asked if they had mixed up the filters. He said that he had asked that too. He was a nice man. He wanted very much for me to say that it could have been a reactor.\\\"",
+  "de": "„Sie haben uns das Papier einzeln unterschreiben lassen. Ich habe gefragt, was unterschreibe ich da, und der Admiral hat gesagt, dass Sie es glauben. Also habe ich mir die Zahlen noch einmal angesehen. Cer, Barium, alles ungefähr einen Monat alt. Es war wie bei unserer, das war es ja, es war unserer so ähnlich, dass ich dachte, jemand hätte die Filter verwechselt. Ich habe gefragt, ob sie die Filter verwechselt hätten. Er sagte, das habe er auch schon gefragt. Er war ein netter Mann. Er wollte so sehr, dass ich sage, es könnte ein Reaktor gewesen sein.“"
+ },
+ "te_ecw.65.t": {
+  "en": "Dust over the Pacific",
+  "de": "Staub über dem Pazifik"
+ },
+ "te_ecw.66.a": {
+  "en": "No foreigner is going to count our bombs.",
+  "de": "Kein Ausländer wird unsere Bomben zählen."
+ },
+ "te_ecw.66.b": {
+  "en": "Let them count, and we will count theirs.",
+  "de": "Sollen sie zählen, und wir zählen ihre."
+ },
+ "te_ecw.66.d": {
+  "en": "The Americans propose that inspectors from both sides should count the bombs, seal the plants and publish the figures. They offered something like it in 1946, when they had bombs and we had none, and we said no. Now we both have them. The foreign ministry thinks that it might be meant. The police ministry points out that inspectors would have to see the plants, and that the plants are in cities which are not on any map.",
+  "de": "Die Amerikaner schlagen vor, dass Inspektoren beider Seiten die Bomben zählen, die Anlagen versiegeln und die Zahlen veröffentlichen. Etwas Ähnliches haben sie 1946 angeboten, als sie Bomben hatten und wir keine, und wir haben Nein gesagt. Jetzt haben wir beide welche. Das Außenministerium hält es für möglich, dass es ernst gemeint ist. Das Polizeiministerium weist darauf hin, dass die Inspektoren die Anlagen sehen müssten und dass die Anlagen in Städten stehen, die auf keiner Karte verzeichnet sind."
+ },
+ "te_ecw.66.f": {
+  "en": "\\\"Suppose that they come,\\\" said the general. \\\"Where do they get off the train?\\\"\\nThe minister said that he did not follow.\\n\\\"There's no station. There's a siding with a number on it. If I put up a sign I have to put a name on the sign, and the town hasn't got one. It's a post box. Forty thousand people live in a post box.\\\"\\n\\\"Give it a name, then.\\\"\\nThe general wrote this down. He asked who should be consulted about the name, and the minister said that he supposed the people who lived there, and the general wrote that down as well, more slowly.",
+  "de": "„Angenommen, sie kommen“, sagte der General. „Wo steigen sie aus dem Zug?“\\nDer Minister sagte, er könne nicht folgen.\\n„Es gibt keinen Bahnhof. Es gibt ein Abstellgleis mit einer Nummer. Wenn ich ein Schild aufstelle, muss ich einen Namen auf das Schild schreiben, und die Stadt hat keinen. Sie ist ein Postfach. Vierzigtausend Menschen leben in einem Postfach.“\\n„Dann geben Sie ihr einen Namen.“\\nDer General schrieb das auf. Er fragte, wen man wegen des Namens befragen solle, und der Minister sagte, vermutlich die Leute, die dort wohnen, und der General schrieb auch das auf, langsamer."
+ },
+ "te_ecw.66.t": {
+  "en": "The American Plan",
+  "de": "Der amerikanische Plan"
+ },
+ "te_ecw.67.a": {
+  "en": "Announce it. Coal and steel, for all who will come.",
+  "de": "Verkünden. Kohle und Stahl, für alle, die kommen wollen."
+ },
+ "te_ecw.67.b": {
+  "en": "Modernize our own mills, and owe nobody anything.",
+  "de": "Die eigenen Hütten modernisieren und niemandem etwas schulden."
+ },
+ "te_ecw.67.c": {
+  "en": "Keep a hand on the Ruhr, whatever Washington says.",
+  "de": "Die Hand auf dem Ruhrgebiet behalten, was Washington auch sagt."
+ },
+ "te_ecw.67.d": {
+  "en": "The head of our planning office has brought the foreign minister nine pages. They propose to put the whole of French and German coal and steel under one authority, which other countries may join, and which neither government could overrule. A war between the two would then be hard to arrange. The Germans are making steel again and will soon make more than we do. We have held them down through the Ruhr authority until now, and the Americans are losing patience with it.",
+  "de": "Der Leiter unseres Planungsamts hat dem Außenminister neun Seiten gebracht. Sie schlagen vor, die gesamte französische und deutsche Kohle- und Stahlerzeugung einer Behörde zu unterstellen, der andere Länder beitreten können und die keine der beiden Regierungen überstimmen kann. Ein Krieg zwischen den beiden wäre dann schwer zu bewerkstelligen. Die Deutschen erzeugen wieder Stahl und werden bald mehr erzeugen als wir. Bisher haben wir sie durch die Ruhrbehörde niedergehalten, und die Amerikaner verlieren die Geduld damit."
+ },
+ "te_ecw.67.f": {
+  "en": "The minister took the paper with him on the Friday train to Metz, because he had promised to read it. He had a house there with a garden and not much of a telephone. On Monday his chief of staff was waiting on the platform at the Gare de l'Est. The minister got down with his hat and his bag and said that he had read it. \\\"Well?\\\" said the chief of staff. \\\"I'll use it,\\\" said the minister. They had to walk the length of the platform behind a woman with a birdcage, and neither of them said anything else.",
+  "de": "Der Minister nahm das Papier am Freitag mit in den Zug nach Metz, weil er versprochen hatte, es zu lesen. Er hatte dort ein Haus mit Garten und nicht viel Telefon. Am Montag wartete sein Stabschef auf dem Bahnsteig der Gare de l'Est. Der Minister stieg mit Hut und Tasche aus und sagte, er habe es gelesen. „Und?“, fragte der Stabschef. „Ich mache es“, sagte der Minister. Sie mussten den ganzen Bahnsteig hinter einer Frau mit einem Vogelkäfig hergehen, und keiner der beiden sagte noch etwas."
+ },
+ "te_ecw.67.t": {
+  "en": "An Authority for Coal and Steel",
+  "de": "Eine Behörde für Kohle und Stahl"
+ },
+ "te_ecw.68.a": {
+  "en": "Say yes, today, before they think again.",
+  "de": "Ja sagen, noch heute, ehe sie es sich anders überlegen."
+ },
+ "te_ecw.68.b": {
+  "en": "Say yes, but the controls on the Ruhr must go.",
+  "de": "Ja sagen, aber die Kontrollen über das Ruhrgebiet müssen weg."
+ },
+ "te_ecw.68.c": {
+  "en": "Not now. We won't be tied to one side.",
+  "de": "Jetzt nicht. Wir lassen uns nicht an eine Seite binden."
+ },
+ "te_ecw.68.d": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that we would be tying ourselves to the west and making the split with the other Germany permanent.",
+  "de": "Die Franzosen wollen ihre Kohle und ihren Stahl mit unseren zusammenlegen, unter einer Behörde, die über beide bestimmt. Sie bieten uns gleiche Bedingungen an, was seit dem Krieg niemand getan hat. Die Kontrollen über das Ruhrgebiet müssten früher oder später fallen, denn neben der Behörde könnten sie kaum bestehen. Die Opposition sagt, wir würden uns an den Westen binden und die Trennung vom anderen Deutschland dauerhaft machen."
+ },
+ "te_ecw.68.d_whole": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that a country which has only just been put back together should not tie itself to one side of Europe.",
+  "de": "Die Franzosen wollen ihre Kohle und ihren Stahl mit unseren zusammenlegen, unter einer Behörde, die über beide bestimmt. Sie bieten uns gleiche Bedingungen an, was seit dem Krieg niemand getan hat. Die Kontrollen über das Ruhrgebiet müssten früher oder später fallen, denn neben der Behörde könnten sie kaum bestehen. Die Opposition sagt, ein Land, das eben erst wieder zusammengefügt worden ist, solle sich nicht an eine Seite Europas binden."
+ },
+ "te_ecw.68.f": {
+  "en": "The messenger was a judge from Lorraine who had been a prisoner here, and he had two letters in his pocket, one official and one written by hand. The chancellor was in a cabinet meeting and they sent the letters in to him. After a while he came out in person. He had read the second one first. He asked the judge whether he had had anything to eat. There was some soup. Then he went back in, and they could hear him through the door, telling the cabinet that he had been waiting twenty-five years for this.",
+  "de": "Der Bote war ein Richter aus Lothringen, der hier Gefangener gewesen war, und er hatte zwei Briefe in der Tasche, einen amtlichen und einen handgeschriebenen. Der Kanzler saß in einer Kabinettssitzung, und man schickte die Briefe zu ihm hinein. Nach einer Weile kam er selbst heraus. Den zweiten hatte er zuerst gelesen. Er fragte den Richter, ob er schon etwas gegessen habe. Es gab etwas Suppe. Dann ging er wieder hinein, und man hörte ihn durch die Tür dem Kabinett sagen, er habe fünfundzwanzig Jahre darauf gewartet."
+ },
+ "te_ecw.68.t": {
+  "en": "A Letter from Paris",
+  "de": "Ein Brief aus Paris"
+ },
+ "te_ecw.69.a": {
+  "en": "Count us in, and open the border.",
+  "de": "Wir sind dabei, und die Grenze geht auf."
+ },
+ "te_ecw.69.b": {
+  "en": "Wish them well, and keep our own mills.",
+  "de": "Ihnen viel Glück wünschen und die eigenen Hütten behalten."
+ },
+ "te_ecw.69.d": {
+  "en": "France and Germany mean to pool their coal and steel, and they have asked who else would like to come. The authority would set quotas and prices, close bad mines and pay the miners to move. No government could overrule it by itself. Our steelmakers are afraid of the Ruhr. Our farmers and shippers would like anything that opens a border. If we stay out, we will be selling to the pool from the wrong side of its fence.",
+  "de": "Frankreich und Deutschland wollen ihre Kohle und ihren Stahl zusammenlegen, und sie haben gefragt, wer noch mitmachen möchte. Die Behörde würde Quoten und Preise festsetzen, schlechte Zechen schließen und den Bergleuten den Umzug bezahlen. Keine Regierung könnte sie im Alleingang überstimmen. Unsere Stahlerzeuger fürchten das Ruhrgebiet. Unseren Bauern und Reedern wäre alles recht, was eine Grenze öffnet. Bleiben wir draußen, verkaufen wir von der falschen Seite des Zauns an die Gemeinschaft."
+ },
+ "te_ecw.69.f": {
+  "en": "\\\"So a man in some office will tell us to shut the pit.\\\"\\n\\\"He may.\\\"\\n\\\"And he'll be a German.\\\"\\n\\\"He might be a Belgian.\\\"\\nThe delegate thought about this.\\n\\\"And who pays the lads?\\\"\\n\\\"The office does, for two years. It is in the draft.\\\"\\n\\\"Which page?\\\"\\nThe secretary found the page. The delegate read it with his finger under the line, twice, and then asked if he could keep it to show them, and the secretary said that it was the only copy but that he would have it typed.",
+  "de": "„Dann sagt uns also irgendein Mann in irgendeinem Büro, dass wir die Grube dichtmachen sollen.“\\n„Kann sein.“\\n„Und der ist dann ein Deutscher.“\\n„Vielleicht ist er Belgier.“\\nDer Delegierte dachte darüber nach.\\n„Und wer bezahlt die Jungs?“\\n„Das Büro, zwei Jahre lang. Es steht im Entwurf.“\\n„Auf welcher Seite?“\\nDer Sekretär fand die Seite. Der Delegierte las sie mit dem Finger unter der Zeile, zweimal, und fragte dann, ob er sie behalten dürfe, um sie ihnen zu zeigen, und der Sekretär sagte, es sei das einzige Exemplar, aber er werde es abtippen lassen."
+ },
+ "te_ecw.69.t": {
+  "en": "Room for More",
+  "de": "Platz für weitere"
+ },
+ "te_ecw.70.a": {
+  "en": "The Durham miners won't wear it.",
+  "de": "Die Bergleute in Durham schlucken das nicht."
+ },
+ "te_ecw.70.b": {
+  "en": "Say yes in principle. We can argue from inside.",
+  "de": "Im Grundsatz Ja sagen. Streiten können wir von innen."
+ },
+ "te_ecw.70.c": {
+  "en": "Send someone to sit in the corridor and take notes.",
+  "de": "Jemanden schicken, der auf dem Flur sitzt und mitschreibt."
+ },
+ "te_ecw.70.d": {
+  "en": "The French told the Americans about their plan for coal and steel, and then the Germans, and then us. They want an answer in principle before they will discuss the details. The miners are against it, and our mills make nearly half the steel in western Europe. The Commonwealth takes most of our trade. The mandarins say that it won't come to anything, and that if it does, we can always join it later.",
+  "de": "Die Franzosen haben den Amerikanern von ihrem Plan für Kohle und Stahl erzählt, dann den Deutschen und dann uns. Sie wollen eine grundsätzliche Antwort, ehe sie über Einzelheiten reden. Die Bergleute sind dagegen, und unsere Hütten erzeugen fast die Hälfte des Stahls in Westeuropa. Das Commonwealth nimmt den größten Teil unseres Handels ab. Die hohen Beamten sagen, es werde nichts daraus, und falls doch, könnten wir später immer noch beitreten."
+ },
+ "te_ecw.70.f": {
+  "en": "Lord President's room, half past five, everyone tired. The minister was at the Ivy and had to be called to the telephone in the cloakroom. He listened to the whole thing with a coat against his ear. Then he said that it was no good, that he couldn't do it, the Durham miners wouldn't wear it. There was a pause while somebody at our end tried to put this into the language of a reply to a friendly government. The minister said was that all, because his fish was getting cold.",
+  "de": "Zimmer des Lordpräsidenten, halb sechs, alle müde. Der Minister war im Ivy und musste in der Garderobe ans Telefon geholt werden. Er hörte sich das Ganze mit einem Mantel am Ohr an. Dann sagte er, es tauge nichts, er könne das nicht machen, die Bergleute in Durham würden das nicht schlucken. Es entstand eine Pause, während jemand auf unserer Seite versuchte, das in die Sprache einer Antwort an eine befreundete Regierung zu bringen. Der Minister fragte, ob das alles sei, sein Fisch werde nämlich kalt."
+ },
+ "te_ecw.70.t": {
+  "en": "The French Plan",
+  "de": "Der französische Plan"
+ },
+ "te_ecw.71.a": {
+  "en": "Sign. The High Authority can start in Luxembourg.",
+  "de": "Unterzeichnen. Die Hohe Behörde kann in Luxemburg anfangen."
+ },
+ "te_ecw.71.b": {
+  "en": "Sign, and begin work on a constitution for all of us.",
+  "de": "Unterzeichnen und eine Verfassung für uns alle beginnen."
+ },
+ "te_ecw.71.c": {
+  "en": "Sign, once every government has a veto.",
+  "de": "Unterzeichnen, sobald jede Regierung ein Veto hat."
+ },
+ "te_ecw.71.d": {
+  "en": "The treaty is ready. The ministers will sign it in the clock room of the foreign ministry, and it will put the coal and steel of the member countries under a High Authority. Nobody has decided where that is to sit. The lawyers would like each government to be able to block it. The planning office says that then it would be one more committee. There are also people who want a parliament to follow, an army, and in the end a constitution.",
+  "de": "Der Vertrag ist fertig. Die Minister werden ihn im Uhrensaal des Außenministeriums unterzeichnen, und er wird Kohle und Stahl der Mitgliedsländer einer Hohen Behörde unterstellen. Wo diese ihren Sitz haben soll, hat niemand entschieden. Die Juristen möchten, dass jede Regierung sie blockieren kann. Das Planungsamt sagt, dann wäre sie nur ein weiterer Ausschuss. Es gibt auch Leute, die ein Parlament folgen lassen wollen, eine Armee und am Ende eine Verfassung."
+ },
+ "te_ecw.71.f": {
+  "en": "The printers sent it over at the last minute and only the final page was fit to be seen, so that was the one they signed. French type, on Dutch paper, with German ink. The binding came from Belgium and Luxembourg and the ribbons from Italy. All the other pages were blank. The ministers were told this and seemed to like it. An usher went around afterward with a blotter. He was asked what they had signed and said that he had looked, naturally, and that he couldn't see anything there.",
+  "de": "Die Drucker schickten ihn in letzter Minute herüber, und nur die letzte Seite konnte sich sehen lassen, also wurde die unterschrieben. Französische Schrift auf niederländischem Papier mit deutscher Druckfarbe. Der Einband kam aus Belgien und Luxemburg, die Bänder aus Italien. Alle übrigen Seiten waren leer. Man sagte es den Ministern, und es schien ihnen zu gefallen. Ein Amtsdiener ging danach mit einem Löscher herum. Man fragte ihn, was sie unterschrieben hätten, und er sagte, natürlich habe er nachgesehen, und er habe dort nichts sehen können."
+ },
+ "te_ecw.71.t": {
+  "en": "A Treaty Without a Text",
+  "de": "Ein Vertrag ohne Text"
+ },
+ "te_ecw.72.a": {
+  "en": "Take it. The oil is ours.",
+  "de": "Nehmen. Das Öl gehört uns."
+ },
+ "te_ecw.72.b": {
+  "en": "Ask for half, as the Saudis got.",
+  "de": "Die Hälfte verlangen, wie sie die Saudis bekommen haben."
+ },
+ "te_ecw.72.c": {
+  "en": "Leave the concession alone. We need the royalty.",
+  "de": "Die Konzession in Ruhe lassen. Wir brauchen die Abgaben."
+ },
+ "te_ecw.72.d": {
+  "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The crowds outside want the same.",
+  "de": "Eine britische Gesellschaft fördert unser Öl und verarbeitet es in Abadan. Voriges Jahr hat sie London mehr an Steuern gezahlt als uns für das Öl. Die Amerikaner haben sich bereit erklärt, ihre Gewinne in Saudi-Arabien halbe-halbe zu teilen. Die Männer der Gesellschaft leben hinter einem Zaun mit eigenem Kino und eigenen Bussen. Im Parlament hat ein Ausschuss unter einem alten Abgeordneten dafür gestimmt, alles zu übernehmen. Die Menge draußen will dasselbe."
+ },
+ "te_ecw.72.f": {
+  "en": "\\\"In Kaghazabad the houses are made of oil drums, beaten flat. In summer you can't touch the wall. We had one tap. On the other side of the canal there were lawns, and the water came out of a pipe onto the grass and turned around and around. My brother and I used to go and look at it. A man in white shorts came over and I thought that he was going to shout. He asked us if we were lost. He was quite kind. I have thought about that more than about any of the others.\\\"",
+  "de": "„In Kaghazabad sind die Häuser aus flachgeklopften Ölfässern. Im Sommer kann man die Wand nicht anfassen. Wir hatten einen Wasserhahn. Auf der anderen Seite des Kanals gab es Rasenflächen, und das Wasser kam aus einem Rohr auf das Gras und drehte sich immer im Kreis. Mein Bruder und ich sind oft hingegangen und haben es angeschaut. Ein Mann in weißen Shorts kam herüber, und ich dachte, er würde schreien. Er fragte uns, ob wir uns verlaufen hätten. Er war ganz freundlich. Daran habe ich öfter gedacht als an alle anderen.“"
+ },
+ "te_ecw.72.t": {
+  "en": "The Refinery at Abadan",
+  "de": "Die Raffinerie von Abadan"
+ },
+ "te_ecw.73.a": {
+  "en": "Nobody is to buy a barrel of it.",
+  "de": "Niemand soll auch nur ein Fass davon kaufen."
+ },
+ "te_ecw.73.b": {
+  "en": "Take the money, and let them have the place.",
+  "de": "Das Geld nehmen und ihnen den Laden überlassen."
+ },
+ "te_ecw.73.c": {
+  "en": "Offer them half. We should have done it last year.",
+  "de": "Ihnen die Hälfte anbieten. Das hätten wir voriges Jahr tun sollen."
+ },
+ "te_ecw.73.d": {
+  "en": "Iran's parliament has taken over the refinery at Abadan and all the oilfields. It is our largest single investment abroad, and the navy sails on what comes out of it. The company says that nobody will buy a barrel of stolen oil if we tell them not to. The Iranians have no tankers and few engineers. The admirals would like to send a cruiser and leave it in the river where it can be seen. The Americans are asking us to be sensible.",
+  "de": "Das iranische Parlament hat die Raffinerie in Abadan und alle Ölfelder übernommen. Es ist unsere größte Einzelinvestition im Ausland, und die Marine fährt mit dem, was dort herauskommt. Die Gesellschaft sagt, niemand werde auch nur ein Fass gestohlenes Öl kaufen, wenn wir es untersagen. Die Iraner haben keine Tanker und wenige Ingenieure. Die Admirale möchten einen Kreuzer schicken und ihn im Fluss liegen lassen, wo man ihn sieht. Die Amerikaner bitten uns, vernünftig zu sein."
+ },
+ "te_ecw.73.f": {
+  "en": "They left on the cruiser, on a Wednesday, by launch from the jetty in front of the Gymkhana Club. Everyone had brought tennis rackets. The padre locked the church and had the register under his arm. A man had shot his dogs that morning and did not want to talk. The band on board played the Iranian anthem, which was correct, and then \\\"Colonel Bogey\\\", and people on the launches sang the version that isn't printed. The clerks who weren't coming stood on the bank. One of them waved the keys to the filing room.",
+  "de": "Sie reisten auf dem Kreuzer ab, an einem Mittwoch, mit der Barkasse vom Anleger vor dem Gymkhana Club. Alle hatten Tennisschläger dabei. Der Feldgeistliche schloss die Kirche ab und hatte das Kirchenbuch unter dem Arm. Ein Mann hatte am Morgen seine Hunde erschossen und wollte nicht reden. Die Kapelle an Bord spielte die iranische Hymne, was korrekt war, und dann „Colonel Bogey“, und auf den Barkassen sang man die Fassung, die nicht gedruckt wird. Die Büroangestellten, die nicht mitfuhren, standen am Ufer. Einer winkte mit den Schlüsseln zur Registratur."
+ },
+ "te_ecw.73.t": {
+  "en": "The Flag over Abadan",
+  "de": "Die Flagge über Abadan"
+ },
+ "te_ecw.74.a": {
+  "en": "We will live without oil, then.",
+  "de": "Dann leben wir eben ohne Öl."
+ },
+ "te_ecw.74.b": {
+  "en": "Half the profits, and let the tankers come back.",
+  "de": "Halbe Gewinne, und die Tanker sollen wiederkommen."
+ },
+ "te_ecw.74.c": {
+  "en": "Give the prime minister the powers he asks for.",
+  "de": "Dem Premierminister die Vollmachten geben, die er verlangt."
+ },
+ "te_ecw.74.d": {
+  "en": "The refinery at Abadan has stood idle since the British left. They have told every shipping line in the world that our oil is stolen, and only a few small captains have come to see. The men at Abadan are still paid, for sweeping. The treasury sells bonds to schoolchildren. We could offer to split the profits and have the British back as partners, or carry on selling carpets and dried fruit. The prime minister says that he could manage it with wider powers.",
+  "de": "Die Raffinerie in Abadan steht still, seit die Briten abgezogen sind. Sie haben jeder Reederei der Welt gesagt, unser Öl sei gestohlen, und nur ein paar kleine Kapitäne sind gekommen, um nachzusehen. Die Männer in Abadan werden noch bezahlt, fürs Fegen. Das Schatzamt verkauft Anleihen an Schulkinder. Wir könnten anbieten, die Gewinne zu teilen und die Briten als Partner zurückzuholen, oder weiter Teppiche und Trockenfrüchte verkaufen. Der Premierminister sagt, mit erweiterten Vollmachten könne er es schaffen."
+ },
+ "te_ecw.74.d_offer": {
+  "en": "The British have offered to share the profits of our oil in equal parts, as the Americans do in Saudi Arabia. The company would run the wells and the refinery as before. A year ago this would have been a triumph. Now parliament has voted to take everything, the flag is up over the gate, and the men who led the crowds are in the government. If we refuse, the British say that no tanker will call at Abadan.",
+  "de": "Die Briten haben angeboten, die Gewinne aus unserem Öl zu gleichen Teilen zu teilen, wie es die Amerikaner in Saudi-Arabien tun. Die Gesellschaft würde die Quellen und die Raffinerie wie bisher betreiben. Vor einem Jahr wäre das ein Triumph gewesen. Jetzt hat das Parlament beschlossen, alles zu übernehmen, die Flagge weht über dem Tor, und die Männer, die die Massen angeführt haben, sitzen in der Regierung. Lehnen wir ab, sagen die Briten, werde kein Tanker Abadan anlaufen."
+ },
+ "te_ecw.74.f": {
+  "en": "The prime minister received the ambassador in bed, in gray pajamas, with a wool jacket over them. There were telephones on the blanket. He wept a little when he spoke about the villages, and laughed a good deal in between, and once he got up and walked quite briskly to the window to shut it. The ambassador had brought a proposal of four pages. The prime minister gave it back at the end. He said that it was very well typed. He asked whether the ambassador's wife was sleeping any better, and recommended lettuce.",
+  "de": "Der Premierminister empfing den Botschafter im Bett, in grauem Schlafanzug mit einer Wolljacke darüber. Auf der Decke standen Telefone. Er weinte ein wenig, als er von den Dörfern sprach, und lachte zwischendurch viel, und einmal stand er auf und ging recht flott zum Fenster, um es zu schließen. Der Botschafter hatte einen Vorschlag von vier Seiten mitgebracht. Der Premierminister gab ihn am Ende zurück. Er sagte, er sei sehr sauber getippt. Er fragte, ob die Frau des Botschafters inzwischen besser schlafe, und empfahl Kopfsalat."
+ },
+ "te_ecw.74.f_abadan": {
+  "en": "The brass was still polished on Mondays, because nobody had said to stop. Eleven men did the control room. They cleaned the dials, all of which stood at nothing, and wrote nothing in the book under each hour, and signed it. In the canteen there was a map with pins for the tankers. Somebody's boy had moved them all into the harbor, so that it looked like the busiest day that there had ever been. The foreman saw it, and he put one of them back out by Karachi, to be going on with, and left the rest.",
+  "de": "Das Messing wurde montags noch immer poliert, weil niemand gesagt hatte, man solle aufhören. Elf Mann besetzten die Schaltwarte. Sie putzten die Zifferblätter, die alle auf null standen, schrieben unter jede Stunde nichts ins Buch und unterschrieben es. In der Kantine hing eine Karte mit Stecknadeln für die Tanker. Irgendjemandes Junge hatte sie alle in den Hafen gesteckt, sodass es nach dem geschäftigsten Tag aussah, den es je gegeben hatte. Der Vorarbeiter sah es, steckte eine davon wieder hinaus vor Karatschi, für den Anfang, und ließ die übrigen."
+ },
+ "te_ecw.74.t": {
+  "en": "Abadan Stands Idle",
+  "de": "Abadan steht still"
+ },
+ "te_ecw.74.t_offer": {
+  "en": "An Offer from London",
+  "de": "Ein Angebot aus London"
+ },
+ "te_ecw.75.a": {
+  "en": "Go ahead. A suitcase of money will do most of it.",
+  "de": "Nur zu. Ein Koffer voll Geld erledigt das meiste."
+ },
+ "te_ecw.75.b": {
+  "en": "Bring both sides to a table instead.",
+  "de": "Lieber beide Seiten an einen Tisch bringen."
+ },
+ "te_ecw.75.c": {
+  "en": "It is their oil and their prime minister.",
+  "de": "Es ist ihr Öl und ihr Premierminister."
+ },
+ "te_ecw.75.d": {
+  "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The British say that he is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
+  "de": "Irans Öl sitzt seit mehr als zwei Jahren fest, und der Premierminister will sich nicht einigen. Die Briten sagen, er öffne den Kommunisten die Tür, deren Partei die bestorganisierte im Land ist. Sie haben einen Plan, ihn loszuwerden. Der Schah würde ihn per Erlass absetzen, ein General würde übernehmen, und Menschenmengen würden fürs Jubeln bezahlt. Selbst können sie es nicht ausführen, denn er hat ihre Botschaft geschlossen. Sie möchten, dass wir es tun."
+ },
+ "te_ecw.75.f": {
+  "en": "\\\"So this is how we get rid of that madman,\\\" the secretary said, and picked up the paper. It was twenty-two pages. He went around the table. He asked each of us and we each said yes, or said something that could be written down as yes. The ambassador said that we had no choice. I've thought about his voice since. I had flown in for it, I hadn't slept, and I remember that there was a dish of mints and that somebody was taking the paper off one very slowly so as not to make a noise.",
+  "de": "„So werden wir also diesen Verrückten los“, sagte der Minister und nahm das Papier. Es waren zweiundzwanzig Seiten. Er ging um den Tisch. Er fragte jeden von uns, und jeder sagte Ja oder etwas, das sich als Ja protokollieren ließ. Der Botschafter sagte, wir hätten keine Wahl. Seine Stimme geht mir seither nicht aus dem Kopf. Ich war dafür eingeflogen, ich hatte nicht geschlafen, und ich erinnere mich, dass da eine Schale mit Pfefferminzbonbons stand und jemand eines ganz langsam auswickelte, um kein Geräusch zu machen."
+ },
+ "te_ecw.75.t": {
+  "en": "A Plan for Tehran",
+  "de": "Ein Plan für Teheran"
+ },
+ "te_ecw.76.a": {
+  "en": "The shah governs now. Put the old man on trial.",
+  "de": "Jetzt regiert der Schah. Dem alten Mann den Prozess machen."
+ },
+ "te_ecw.76.b": {
+  "en": "Send the old man home to his village, and call parliament.",
+  "de": "Den alten Mann in sein Dorf schicken und das Parlament einberufen."
+ },
+ "te_ecw.76.d": {
+  "en": "The prime minister has fallen. The first try failed, and the shah flew to Rome with two suitcases. Three days later crowds came up from the bazaar with clubs and portraits, and tanks followed them to the prime minister's house. He got away over the garden wall and then gave himself up. The shah is coming home. British and American companies are ready to run the oilfields together and to pay us half. The old man is waiting in a cell.",
+  "de": "Der Premierminister ist gestürzt. Der erste Versuch scheiterte, und der Schah flog mit zwei Koffern nach Rom. Drei Tage später zogen Menschenmengen mit Knüppeln und Porträts aus dem Basar herauf, und Panzer folgten ihnen zum Haus des Premierministers. Er entkam über die Gartenmauer und stellte sich dann. Der Schah kehrt heim. Britische und amerikanische Gesellschaften stehen bereit, die Ölfelder gemeinsam zu betreiben und uns die Hälfte zu zahlen. Der alte Mann wartet in einer Zelle."
+ },
+ "te_ecw.76.f": {
+  "en": "Paid out on Wednesday, from the green trunk.\\nTo the wrestlers of the south, by way of their trainer.\\nTo the butchers.\\nHire of trucks, eleven.\\nHire of a tank: not needed, the lieutenant came by himself.\\nPortraits of the shah, framed, forty. Unframed, several hundred, some of them of his father.\\nCab fares.\\nTo a man with a drum.\\nRemaining in the trunk, about nine-tenths. It was counted twice because nobody could believe it. The colonel has asked to whom he should give it back.",
+  "de": "Ausgezahlt am Mittwoch, aus der grünen Truhe.\\nAn die Ringer aus dem Süden, über ihren Trainer.\\nAn die Fleischer.\\nMiete für Lastwagen, elf.\\nMiete für einen Panzer: nicht nötig, der Leutnant kam von selbst.\\nPorträts des Schahs, gerahmt, vierzig. Ungerahmt, mehrere Hundert, einige davon von seinem Vater.\\nDroschkengeld.\\nAn einen Mann mit Trommel.\\nIn der Truhe verblieben, etwa neun Zehntel. Es wurde zweimal gezählt, weil niemand es glauben konnte. Der Oberst hat gefragt, wem er es zurückgeben soll."
+ },
+ "te_ecw.76.t": {
+  "en": "The Second Attempt",
+  "de": "Der zweite Versuch"
+ },
+ "te_ecw.77.a": {
+  "en": "Keep the shah, and keep him out of politics.",
+  "de": "Den Schah behalten und aus der Politik heraushalten."
+ },
+ "te_ecw.77.b": {
+  "en": "The shah has left. So has the monarchy.",
+  "de": "Der Schah ist fort. Die Monarchie auch."
+ },
+ "te_ecw.77.c": {
+  "en": "Settle the oil quickly, before they try again.",
+  "de": "Das Öl rasch regeln, ehe sie es noch einmal versuchen."
+ },
+ "te_ecw.77.d": {
+  "en": "A colonel of the guard came to the prime minister's house at midnight with a decree from the shah dismissing him. The prime minister had been warned. He had the colonel arrested on the doorstep, and in the morning he told the country about it on the radio. The shah has flown to Baghdad. Papers found on the plotters lead to the American embassy. Statues of the shah's father are being pulled down in the squares, and the cabinet is asking whether to go further.",
+  "de": "Ein Oberst der Garde kam um Mitternacht mit einem Erlass des Schahs zum Haus des Premierministers, der ihn absetzte. Der Premierminister war gewarnt. Er ließ den Oberst an der Türschwelle verhaften und berichtete am Morgen dem Land im Radio davon. Der Schah ist nach Bagdad geflogen. Papiere, die man bei den Verschwörern gefunden hat, führen zur amerikanischen Botschaft. Auf den Plätzen werden die Statuen des Vaters des Schahs niedergerissen, und das Kabinett fragt, ob man weitergehen soll."
+ },
+ "te_ecw.77.f": {
+  "en": "\\\"We tied the rope to a truck, and the truck slid. So a man climbed up to see how it was fixed. He was a plumber. He said that it was only four bolts, whoever had put it up had been cheating the municipality. He went home for a wrench. We all waited. People were eating melon. When he came back he undid the four bolts and got down and said now, and it came over all in one piece and lay there with its hand up. The boots stayed behind. They are still there, I think, the boots.\\\"",
+  "de": "„Wir haben das Seil an einen Lastwagen gebunden, und der Lastwagen ist gerutscht. Also ist ein Mann hochgeklettert, um zu sehen, wie es befestigt war. Er war Klempner. Er sagte, es seien nur vier Schrauben, wer immer es aufgestellt habe, habe die Stadt betrogen. Er ging nach Hause, um einen Schraubenschlüssel zu holen. Wir haben alle gewartet. Die Leute aßen Melone. Als er zurückkam, löste er die vier Schrauben, stieg herunter und sagte jetzt, und es kam in einem Stück herüber und lag da mit erhobener Hand. Die Stiefel sind stehen geblieben. Sie stehen noch dort, glaube ich, die Stiefel.“"
+ },
+ "te_ecw.77.t": {
+  "en": "A Colonel at Midnight",
+  "de": "Ein Oberst um Mitternacht"
+ },
+ "te_ecw.78.a": {
+  "en": "He is sleeping. Let nobody disturb him.",
+  "de": "Er schläft. Niemand soll ihn stören."
+ },
+ "te_ecw.78.b": {
+  "en": "Fetch doctors, from the prison if need be.",
+  "de": "Ärzte holen, notfalls aus dem Gefängnis."
+ },
+ "te_ecw.78.d": {
+  "en": "The leader has not come out of his rooms all day. The guards were afraid to knock. When one of them went in with the mail at eleven at night he found him on the floor beside the table, awake and unable to speak. The guards rang the ministers, who came, looked, and said that he was sleeping. The best doctors in Moscow are in prison, accused of plotting to murder him. Somebody now has to decide who is sent for, and how fast.",
+  "de": "Der Führer ist den ganzen Tag nicht aus seinen Zimmern gekommen. Die Wachen wagten nicht zu klopfen. Als einer von ihnen um elf Uhr abends mit der Post hineinging, fand er ihn neben dem Tisch auf dem Boden, wach und unfähig zu sprechen. Die Wachen riefen die Minister an, die kamen, schauten und sagten, er schlafe. Die besten Ärzte Moskaus sitzen im Gefängnis, angeklagt, seine Ermordung geplant zu haben. Jemand muss nun entscheiden, wer gerufen wird und wie schnell."
+ },
+ "te_ecw.78.f": {
+  "en": "He was lying by the little dining table on his arm. There was a newspaper, and a bottle of mineral water, and his watch had stopped at half past six. Lozgachev asked him what was the matter and he made a sound. They put him on the sofa. They covered him with a rug and turned down his sleeves, which had been rolled up, because he must have been cold. Then they went out to telephone. The first minister said to ring the second. The second said to tell nobody. It was a warm night for the first of March, and the snow was coming off the roof.",
+  "de": "Er lag neben dem kleinen Esstisch auf seinem Arm. Da waren eine Zeitung und eine Flasche Mineralwasser, und seine Uhr war um halb sieben stehen geblieben. Losgatschow fragte ihn, was los sei, und er gab einen Laut von sich. Sie legten ihn auf das Sofa. Sie deckten ihn mit einer Decke zu und zogen seine Ärmel herunter, die hochgekrempelt waren, weil ihm kalt sein musste. Dann gingen sie hinaus, um zu telefonieren. Der erste Minister sagte, man solle den zweiten anrufen. Der zweite sagte, man solle es niemandem sagen. Es war eine milde Nacht für den ersten März, und der Schnee rutschte vom Dach."
+ },
+ "te_ecw.78.t": {
+  "en": "The Dacha at Kuntsevo",
+  "de": "Die Datsche in Kunzewo"
+ },
+ "te_ecw.79.a": {
+  "en": "They will rule together, with Malenkov in the chair.",
+  "de": "Sie werden gemeinsam regieren, mit Malenkow an der Spitze."
+ },
+ "te_ecw.79.b": {
+  "en": "The party decides. That means Khrushchev.",
+  "de": "Die Partei entscheidet. Das heißt Chruschtschow."
+ },
+ "te_ecw.79.c": {
+  "en": "Beria knows everything about everyone.",
+  "de": "Berija weiß alles über jeden."
+ },
+ "te_ecw.79.d": {
+  "en": "Stalin is dead. He lies in the Hall of Columns, and so many people have come to see him that hundreds have been crushed in the streets around it. He named nobody to follow him. His ministers shared out his offices within hours, and each is watching the others. One of them runs the government, one the party, and one the police. The camps are full, the villages are poor, and half of Europe is waiting to see who signs the next order.",
+  "de": "Stalin ist tot. Er liegt im Säulensaal, und so viele Menschen sind gekommen, um ihn zu sehen, dass Hunderte in den umliegenden Straßen erdrückt worden sind. Er hat keinen Nachfolger benannt. Seine Minister haben seine Ämter binnen Stunden unter sich aufgeteilt, und jeder belauert die anderen. Einer von ihnen führt die Regierung, einer die Partei und einer die Polizei. Die Lager sind voll, die Dörfer sind arm, und halb Europa wartet darauf, wer den nächsten Befehl unterschreibt."
+ },
+ "te_ecw.79.f": {
+  "en": "\\\"I went because my friend Zina went. We thought we would just go and see him, like the New Year tree. At Trubnaya the street goes downhill and there were trucks across the bottom of it. I lost a galosh and then I lost Zina. A soldier on one of the trucks was pulling girls up by the collar, he was crying and shouting move the trucks, and somebody shouted back that there were no orders. I got home at night with one shoe. My mother hit me and then she sat down on the floor of the passage and held my foot.\\\"",
+  "de": "„Ich bin mitgegangen, weil meine Freundin Sina hinging. Wir dachten, wir gehen einfach hin und sehen ihn uns an, wie den Neujahrsbaum. An der Trubnaja geht die Straße bergab, und unten standen Lastwagen quer. Ich habe erst eine Galosche verloren und dann Sina. Ein Soldat auf einem der Lastwagen zog Mädchen am Kragen hoch, er weinte und schrie, fahrt die Lastwagen weg, und jemand schrie zurück, es gebe keinen Befehl. Ich kam nachts mit einem Schuh nach Hause. Meine Mutter hat mich geschlagen, und dann hat sie sich im Flur auf den Boden gesetzt und meinen Fuß gehalten.“"
+ },
+ "te_ecw.79.t": {
+  "en": "The Hall of Columns",
+  "de": "Der Säulensaal"
+ },
+ "te_ecw.80.a": {
+  "en": "Ask for deeds, and promise some in return.",
+  "de": "Taten verlangen und dafür welche versprechen."
+ },
+ "te_ecw.80.b": {
+  "en": "Say something civil, and wait.",
+  "de": "Etwas Höfliches sagen und abwarten."
+ },
+ "te_ecw.80.c": {
+  "en": "Make it harder for them, while they are looking at each other.",
+  "de": "Es ihnen schwerer machen, solange sie einander belauern."
+ },
+ "te_ecw.80.d": {
+  "en": "Radio Moscow has played slow music since early morning, and now it has said why. Stalin is dead. We have spent years asking what would happen on this day, and there turns out to be no plan. The new men in the Kremlin have said that there is no quarrel that can't be settled by talking. They may mean it, or they may only need time. The president would like to give a speech, and wants to know what he should ask for in it.",
+  "de": "Radio Moskau hat seit dem frühen Morgen getragene Musik gespielt, und jetzt hat es gesagt, warum. Stalin ist tot. Jahrelang haben wir gefragt, was an diesem Tag geschehen würde, und nun stellt sich heraus, dass es keinen Plan gibt. Die neuen Männer im Kreml haben erklärt, es gebe keinen Streit, der sich nicht durch Gespräche beilegen lasse. Vielleicht meinen sie es so, vielleicht brauchen sie nur Zeit. Der Präsident möchte eine Rede halten und will wissen, was er darin verlangen soll."
+ },
+ "te_ecw.80.f": {
+  "en": "\\\"What do we have?\\\"\\n\\\"We have a paper, Mr. President, from the last time he was ill.\\\"\\n\\\"And what does it say to do?\\\"\\n\\\"It says that a plan should be prepared.\\\"\\nThe president took off his glasses and rubbed his eyes. He said that for years the experts had been yapping about what would happen when this fellow died, and now he was dead, and he'd sent for the files, and he'd like somebody to look him in the face. Nobody did. Somebody's chair creaked.",
+  "de": "„Was haben wir?“\\n„Wir haben ein Papier, Herr Präsident, vom letzten Mal, als er krank war.“\\n„Und was sollen wir demnach tun?“\\n„Darin steht, dass ein Plan ausgearbeitet werden sollte.“\\nDer Präsident nahm die Brille ab und rieb sich die Augen. Er sagte, seit Jahren kläfften die Experten, was geschehen werde, wenn dieser Kerl stirbt, und jetzt sei er tot, und er habe die Akten kommen lassen, und er möchte, dass ihm jemand ins Gesicht sehe. Niemand tat es. Irgendein Stuhl knarrte."
+ },
+ "te_ecw.80.t": {
+  "en": "The Morning Bulletin from Moscow",
+  "de": "Die Morgenmeldung aus Moskau"
+ },
+ "te_ecw.81.a": {
+  "en": "Send the tanks in.",
+  "de": "Die Panzer hineinschicken."
+ },
+ "te_ecw.81.b": {
+  "en": "Take back the quotas, and bring some butter.",
+  "de": "Die Normen zurücknehmen und etwas Butter mitbringen."
+ },
+ "te_ecw.81.c": {
+  "en": "This half of Germany costs too much. See what it fetches.",
+  "de": "Diese Hälfte Deutschlands kostet zu viel. Sehen, was sie einbringt."
+ },
+ "te_ecw.81.d": {
+  "en": "Building workers on the Stalinallee in Berlin put down their tools over a rise in the work quotas. By the next morning there were strikes in hundreds of East German towns, and crowds were shouting for free elections. In some places they have opened the prisons. The East German ministers have taken shelter in our headquarters at Karlshorst. We have twenty divisions in the country. We also have a good many people who told the Germans months ago that the quotas were a mistake.",
+  "de": "Die Bauarbeiter auf der Stalinallee in Berlin haben wegen einer Erhöhung der Arbeitsnormen die Werkzeuge niedergelegt. Bis zum nächsten Morgen wurde in Hunderten ostdeutscher Städte gestreikt, und Menschenmengen riefen nach freien Wahlen. An manchen Orten haben sie die Gefängnisse geöffnet. Die ostdeutschen Minister haben in unserem Hauptquartier in Karlshorst Zuflucht gesucht. Wir haben zwanzig Divisionen im Land. Wir haben auch nicht wenige Leute, die den Deutschen schon vor Monaten gesagt haben, die Normen seien ein Fehler."
+ },
+ "te_ecw.81.f": {
+  "en": "The bricklayers of Block 40 had written a letter about the quotas, politely, with their names. Two of them were to carry it to the ministry. The others said that they had better all go, so that the two would come back. There were eighty when they started. Somebody had taken down the banner from the site, the one that said that they were raising their quotas in honor of the first of May, and turned it around and painted on the back. At the Alexanderplatz a woman selling newspapers asked them where they were off to, and packed up her stall.",
+  "de": "Die Maurer von Block 40 hatten einen Brief über die Normen geschrieben, höflich und mit ihren Namen. Zwei von ihnen sollten ihn ins Ministerium bringen. Die anderen sagten, es sei besser, wenn alle gingen, damit die beiden auch zurückkämen. Als sie losgingen, waren sie achtzig. Jemand hatte das Spruchband von der Baustelle abgenommen, auf dem stand, dass sie zu Ehren des Ersten Mai ihre Normen erhöhten, hatte es umgedreht und die Rückseite bemalt. Am Alexanderplatz fragte eine Zeitungsverkäuferin, wohin sie wollten, und machte ihren Stand zu."
+ },
+ "te_ecw.81.t": {
+  "en": "The Stalinallee Walks Out",
+  "de": "Die Stalinallee legt die Arbeit nieder"
+ },
+ "te_ecw.82.a": {
+  "en": "Open the food stores to anyone who comes.",
+  "de": "Die Lebensmittellager für jeden öffnen, der kommt."
+ },
+ "te_ecw.82.b": {
+  "en": "Say that we are sorry, and nothing else.",
+  "de": "Unser Bedauern ausdrücken und sonst nichts."
+ },
+ "te_ecw.82.c": {
+  "en": "Tell them over the radio to keep going.",
+  "de": "Ihnen übers Radio sagen, sie sollen weitermachen."
+ },
+ "te_ecw.82.d": {
+  "en": "Soviet tanks have put down a rising in East Germany. Boys threw stones at them near the Potsdamer Platz, a few hundred yards from our own sentries, and our sentries watched. Some dozens of people are dead and thousands are under arrest. Our radio station in Berlin had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food in the west of the city.",
+  "de": "Sowjetische Panzer haben einen Aufstand in Ostdeutschland niedergeschlagen. In der Nähe des Potsdamer Platzes warfen Jungen Steine nach ihnen, ein paar hundert Meter von unseren eigenen Posten entfernt, und unsere Posten sahen zu. Einige Dutzend Menschen sind tot, Tausende verhaftet. Unser Sender in Berlin hatte jede Stunde die Forderungen der Streikenden verlesen. Zum Aufstand hat er nicht aufgerufen, aber die Menschen drüben haben daraus Mut geschöpft. Im Westen der Stadt haben wir große Lebensmittelvorräte."
+ },
+ "te_ecw.82.d_no_berlin": {
+  "en": "Soviet tanks have put down a rising in East Germany. We have had nobody in Berlin since our garrison left, and what we know comes from people who got over the zone border at night. Some dozens are dead and thousands are under arrest. Our radio had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food on our side of the line.",
+  "de": "Sowjetische Panzer haben einen Aufstand in Ostdeutschland niedergeschlagen. Seit dem Abzug unserer Garnison haben wir niemanden mehr in Berlin, und was wir wissen, stammt von Leuten, die nachts über die Zonengrenze gekommen sind. Einige Dutzend sind tot, Tausende verhaftet. Unser Radio hatte jede Stunde die Forderungen der Streikenden verlesen. Zum Aufstand hat es nicht aufgerufen, aber die Menschen drüben haben daraus Mut geschöpft. Auf unserer Seite der Linie haben wir große Lebensmittelvorräte."
+ },
+ "te_ecw.82.f": {
+  "en": "The storekeeper had been counting the reserve for years and had never been asked for any of it. Canned milk, lard, flour, dried peas, four thousand tons of peas. On the Friday an old man with a rucksack came over from the Soviet side and asked if this was where one bought things. It wasn't, the storekeeper said. The old man had seven ration cards with him, for his whole staircase. He had written down what each of them wanted. The one on the third floor would like to know whether there was any coffee. The storekeeper said that he would ask.",
+  "de": "Der Lagerverwalter zählte die Reserve seit Jahren und war noch nie nach irgendetwas davon gefragt worden. Büchsenmilch, Schmalz, Mehl, Trockenerbsen, viertausend Tonnen Erbsen. Am Freitag kam ein alter Mann mit einem Rucksack von der sowjetischen Seite herüber und fragte, ob man hier etwas kaufen könne. Nein, sagte der Lagerverwalter. Der alte Mann hatte sieben Lebensmittelkarten bei sich, für sein ganzes Treppenhaus. Er hatte aufgeschrieben, was jeder haben wollte. Die aus dem dritten Stock wolle wissen, ob es Kaffee gebe. Der Lagerverwalter sagte, er werde fragen."
+ },
+ "te_ecw.82.t": {
+  "en": "Tanks in the Leipziger Strasse",
+  "de": "Panzer in der Leipziger Straße"
+ },
+ "te_ecw.83.a": {
+  "en": "It is a trick to keep the Germans out of our hands.",
+  "de": "Ein Trick, damit wir die Deutschen nicht bekommen."
+ },
+ "te_ecw.83.b": {
+  "en": "Take it. One Germany, on nobody's side.",
+  "de": "Annehmen. Ein Deutschland, auf keiner Seite."
+ },
+ "te_ecw.83.d": {
+  "en": "Moscow has told us that it would give up East Germany. The whole country could have one government and a free vote, if it kept out of every alliance. They seem to think that their half costs more than it brings in. Our military staff say that there is no defending Europe without the Germans. The West German chancellor, who is not neutral about anything, asks us to hear him before we answer.",
+  "de": "Moskau hat uns mitgeteilt, dass es Ostdeutschland aufgeben würde. Das ganze Land könnte eine Regierung und freie Wahlen haben, wenn es sich aus jedem Bündnis heraushält. Offenbar meinen sie, ihre Hälfte koste mehr, als sie einbringt. Unsere Militärs sagen, ohne die Deutschen lasse sich Europa nicht verteidigen. Der westdeutsche Kanzler, der in keiner Frage neutral ist, bittet uns, ihn anzuhören, ehe wir antworten."
+ },
+ "te_ecw.83.f": {
+  "en": "\\\"Say it is a trap. Then why does it look like that? If I was setting a trap I'd put more cheese in it.\\\"\\n\\\"That's what they would want us to think.\\\"\\n\\\"All right. Say it isn't a trap.\\\"\\nNobody had prepared for that one. The man from the Pentagon turned his folder over and looked at the back. The desk officer for Germany, who had been there since 1945 and had a brother-in-law in Magdeburg, said that he would only like to point out that nobody had asked the Germans. It was entered in the minutes under other business.",
+  "de": "„Angenommen, es ist eine Falle. Warum sieht sie dann so aus? Wenn ich eine Falle stellen würde, würde ich mehr Käse hineintun.“\\n„Genau das sollen wir denken.“\\n„Na schön. Angenommen, es ist keine Falle.“\\nDarauf war niemand vorbereitet. Der Mann aus dem Pentagon drehte seine Mappe um und besah die Rückseite. Der Deutschlandreferent, der seit 1945 dort saß und einen Schwager in Magdeburg hatte, sagte, er wolle nur darauf hinweisen, dass niemand die Deutschen gefragt habe. Es wurde unter Verschiedenes ins Protokoll aufgenommen."
+ },
+ "te_ecw.83.t": {
+  "en": "One Germany, for a Price",
+  "de": "Ein Deutschland, gegen einen Preis"
+ },
+ "te_ecw.84.a": {
+  "en": "Make them sovereign, and make them an ally.",
+  "de": "Sie souverän machen und zum Verbündeten."
+ },
+ "te_ecw.84.b": {
+  "en": "Make them sovereign, and leave the uniforms out of it.",
+  "de": "Sie souverän machen und die Uniformen weglassen."
+ },
+ "te_ecw.84.c": {
+  "en": "Leave things as they are.",
+  "de": "Alles so lassen, wie es ist."
+ },
+ "te_ecw.84.d": {
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "de": "Wir haben unseren Verbündeten versprochen, Europa an der Elbe zu verteidigen, und uns fehlen die Männer. Die Deutschen haben sie. Westdeutschland regiert sich seit einigen Jahren selbst. Es hat eine Polizei und keine Armee, und nach dem Statut von 1949 braucht seine Außenpolitik unsere Zustimmung. Die Franzosen haben eine gemeinsame europäische Armee vorgeschlagen und dann Bedenken bekommen. Die Briten regen an, Westdeutschland solle einfach souverän werden, der NATO beitreten und zwölf eigene Divisionen aufstellen. Viele Deutsche sind dagegen."
+ },
+ "te_ecw.84.d_again": {
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "de": "Vor zwei Jahren haben wir Westdeutschland gelassen, wie es war, mit eigener Regierung, ohne Armee und unter dem Statut von 1949. Wir haben unseren Verbündeten noch immer versprochen, Europa an der Elbe zu verteidigen, und uns fehlen noch immer die Männer. Die Briten haben ihren Plan wieder vorgelegt: ein souveränes Westdeutschland, das der NATO beitritt und zwölf Divisionen aufstellt. Viele Deutsche sind noch immer dagegen. Die Regierung in Bonn hat um eine schriftliche Antwort gebeten und wird nicht noch einmal fragen."
+ },
+ "te_ecw.84.d_alone": {
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "de": "Westdeutschland regiert sich seit einigen Jahren selbst. Es hat eine Polizei und keine Armee, und nach dem Statut von 1949 braucht seine Außenpolitik unsere Zustimmung. Jetzt verlangt es die Souveränität. Es gibt kein westliches Bündnis, dem es beitreten könnte. Das State Department würde es trotzdem ziehen lassen, unbewaffnet und an niemanden gebunden. Die Vereinigten Stabschefs wollen zwölf deutsche Divisionen und würden einen Vertrag mit Bonn allein unterzeichnen, um sie zu bekommen. Viele Deutsche sind dagegen, überhaupt welche zu haben."
+ },
+ "te_ecw.84.e": {
+  "en": "Make them sovereign, and sign a pact with them alone.",
+  "de": "Sie souverän machen und mit ihnen allein einen Pakt schließen."
+ },
+ "te_ecw.84.f": {
+  "en": "The office in Bonn that was not a ministry of war had been given two floors over a barracks stable and told to be discreet. A tailor had sent a uniform for them to look at. It was double-breasted and slate gray, so that nobody could say that it looked like the last one, and it was generally agreed that it looked like a bus conductor's. The clerk who fitted it best had to put it on and walk up and down. Someone asked him to salute. He started to and stopped, and asked which kind.",
+  "de": "Das Amt in Bonn, das kein Kriegsministerium war, hatte zwei Stockwerke über einem Kasernenstall bekommen und die Anweisung, diskret zu sein. Ein Schneider hatte eine Uniform zur Ansicht geschickt. Sie war zweireihig und schiefergrau, damit niemand sagen könne, sie sehe aus wie die letzte, und man war sich allgemein einig, dass sie aussah wie die eines Busschaffners. Der Angestellte, dem sie am besten passte, musste sie anziehen und auf und ab gehen. Jemand bat ihn zu salutieren. Er setzte dazu an, hielt inne und fragte, auf welche Art."
+ },
+ "te_ecw.84.f_again": {
+  "en": "The office in Bonn that was not a ministry of war had moved twice and still had the uniform. It hung in a cupboard with the brooms. The clerk who used to put it on for visitors had grown too stout for it, so a younger one was sent for, and stood on a chair while the tailor let down the trousers. The tailor asked if there would be an order this time. He had been keeping four bales of the cloth for them in his back room, and he needed the room.",
+  "de": "Das Amt in Bonn, das kein Kriegsministerium war, war zweimal umgezogen und hatte die Uniform noch immer. Sie hing in einem Schrank bei den Besen. Der Angestellte, der sie früher für Besucher angezogen hatte, war zu füllig dafür geworden, also wurde nach einem jüngeren geschickt, der auf einem Stuhl stand, während der Schneider die Hosen ausließ. Der Schneider fragte, ob es diesmal einen Auftrag geben werde. Er habe in seinem Hinterzimmer vier Ballen des Stoffs für sie aufbewahrt, und er brauche das Zimmer."
+ },
+ "te_ecw.84.t": {
+  "en": "Twelve Divisions",
+  "de": "Zwölf Divisionen"
+ },
+ "te_ecw.85.a": {
+  "en": "Agree. Better beside us than across from us.",
+  "de": "Zustimmen. Lieber neben uns als uns gegenüber."
+ },
+ "te_ecw.85.b": {
+  "en": "Agree, if the British stay on the Rhine.",
+  "de": "Zustimmen, wenn die Briten am Rhein bleiben."
+ },
+ "te_ecw.85.c": {
+  "en": "Never. Let the assembly throw this one out as well.",
+  "de": "Niemals. Soll die Versammlung auch diesen verwerfen."
+ },
+ "te_ecw.85.d": {
+  "en": "The Americans want West Germany to have an army and a place in NATO. Three times in seventy years a German army has come over our border, the last time in 1940. The assembly has already sung the Marseillaise over the grave of one plan for German soldiers. This one has limits written into it, with inspectors, and lists what the Germans may not build. The British say that they would keep four divisions on the Rhine if that would help us sleep.",
+  "de": "Die Amerikaner wollen, dass Westdeutschland eine Armee und einen Platz in der NATO bekommt. Dreimal in siebzig Jahren ist eine deutsche Armee über unsere Grenze gekommen, zuletzt 1940. Die Nationalversammlung hat schon über dem Grab eines Plans für deutsche Soldaten die Marseillaise gesungen. In diesen hier sind Grenzen hineingeschrieben, mit Inspektoren, und er führt auf, was die Deutschen nicht bauen dürfen. Die Briten sagen, sie würden vier Divisionen am Rhein belassen, falls uns das ruhiger schlafen lässt."
+ },
+ "te_ecw.85.f": {
+  "en": "\\\"I was asked to vote for it by a very intelligent young man from the ministry. He had a diagram. I told him that I was at Verdun with my brother and at Buchenwald without him, and that I would look at the diagram. It was a good one. There were arrows. I asked him which of the arrows was the Germans and he showed me, and it went from left to right, away from us. So I said, well, that's something. I voted against it all the same. My wife says that I should have abstained.\\\"",
+  "de": "„Ein sehr intelligenter junger Mann aus dem Ministerium hat mich gebeten, dafür zu stimmen. Er hatte ein Schaubild. Ich habe ihm gesagt, dass ich mit meinem Bruder in Verdun war und ohne ihn in Buchenwald und dass ich mir das Schaubild ansehen würde. Es war ein gutes. Es waren Pfeile darauf. Ich habe ihn gefragt, welcher der Pfeile die Deutschen seien, und er hat ihn mir gezeigt, und der ging von links nach rechts, von uns weg. Da habe ich gesagt, na, das ist immerhin etwas. Ich habe trotzdem dagegen gestimmt. Meine Frau sagt, ich hätte mich enthalten sollen.“"
+ },
+ "te_ecw.85.t": {
+  "en": "Germans in Uniform",
+  "de": "Deutsche in Uniform"
+ },
+ "te_ecw.86.a": {
+  "en": "One treaty, one command, one marshal.",
+  "de": "Ein Vertrag, ein Kommando, ein Marschall."
+ },
+ "te_ecw.86.b": {
+  "en": "Offer them a neutral Germany, one last time.",
+  "de": "Ihnen ein letztes Mal ein neutrales Deutschland anbieten."
+ },
+ "te_ecw.86.c": {
+  "en": "Send an ambassador to Bonn, and see what they want.",
+  "de": "Einen Botschafter nach Bonn schicken und hören, was sie wollen."
+ },
+ "te_ecw.86.d": {
+  "en": "West Germany is a sovereign state. In the west they are talking about its new divisions and who will command them. Our own allies are tied to us by twenty separate treaties. The general staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that there is still a way to buy a neutral Germany, if there is anyone left to buy it from.",
+  "de": "Westdeutschland ist ein souveräner Staat. Im Westen redet man über seine neuen Divisionen und darüber, wer sie befehligen wird. Unsere eigenen Verbündeten sind durch zwanzig einzelne Verträge an uns gebunden. Der Generalstab hätte gern einen Vertrag für alle, mit einem Oberbefehlshaber, der der unsere wäre. Die Diplomaten meinen, man könne sich noch immer ein neutrales Deutschland erkaufen, falls noch jemand da ist, von dem man es kaufen kann."
+ },
+ "te_ecw.86.d_unarmed": {
+  "en": "West Germany is a sovereign state. It has no army and has joined no alliance, and our general staff doesn't expect that to last. Our own allies are tied to us by twenty separate treaties. The staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that an unarmed Germany in the west might still be joined to the one in the east, if we made the offer.",
+  "de": "Westdeutschland ist ein souveräner Staat. Es hat keine Armee und ist keinem Bündnis beigetreten, und unser Generalstab rechnet nicht damit, dass das so bleibt. Unsere eigenen Verbündeten sind durch zwanzig einzelne Verträge an uns gebunden. Der Stab hätte gern einen Vertrag für alle, mit einem Oberbefehlshaber, der der unsere wäre. Die Diplomaten meinen, ein unbewaffnetes Deutschland im Westen ließe sich noch mit dem im Osten vereinigen, wenn wir das Angebot machten."
+ },
+ "te_ecw.86.f": {
+  "en": "It was signed in the palace on the Krakowskie Przedmieście, in the room where the Poles hold their dances. Everyone had a flag and a small bottle of water. The text had come from Moscow in good time, and the Albanians had suggested a comma. The interpreter from Budapest had to translate the word for 'voluntary' four times in one paragraph, and said that by the fourth it had begun to sound like the name of a village. After lunch they were shown the reconstruction of the old town. It was coming along very well.",
+  "de": "Unterzeichnet wurde im Palais an der Krakowskie Przedmieście, in dem Saal, in dem die Polen ihre Bälle geben. Jeder hatte ein Fähnchen und eine kleine Flasche Wasser. Der Text war rechtzeitig aus Moskau eingetroffen, und die Albaner hatten ein Komma vorgeschlagen. Der Dolmetscher aus Budapest musste das Wort für „freiwillig“ viermal in einem Absatz übersetzen und sagte, beim vierten Mal habe es angefangen, wie der Name eines Dorfes zu klingen. Nach dem Mittagessen zeigte man ihnen den Wiederaufbau der Altstadt. Er ging sehr gut voran."
+ },
+ "te_ecw.86.t": {
+  "en": "The Treaty in Warsaw",
+  "de": "Der Vertrag von Warschau"
+ },
+ "te_ecw.87.a": {
+  "en": "Leave, and let them be another Switzerland.",
+  "de": "Abziehen und sie eine zweite Schweiz sein lassen."
+ },
+ "te_ecw.87.b": {
+  "en": "Leave, once they have paid for the oilfields.",
+  "de": "Abziehen, sobald sie die Ölfelder bezahlt haben."
+ },
+ "te_ecw.87.c": {
+  "en": "We don't leave places. Tell them so nicely.",
+  "de": "Wir ziehen nirgends ab. Ihnen das freundlich sagen."
+ },
+ "te_ecw.87.d": {
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "de": "Seit 1945 stehen unsere Truppen im Osten Österreichs, neben den Amerikanern, Briten und Franzosen im übrigen Land. Das Land hat eine eigene gewählte Regierung, die gern hätte, dass wir alle heimgehen. Wir haben sein Öl gefördert und seine Fabriken betrieben. Die Österreicher sagen, sie würden wie die Schweizer neutral bleiben, wenn wir abzögen. Dann lägen zwei neutrale Länder zwischen den westlichen Armeen in Deutschland und in Italien. Wir sind noch nie irgendwo abgezogen."
+ },
+ "te_ecw.87.d_again": {
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
+  "de": "Die Österreicher sind wieder da. Vor zwei Jahren haben wir ihnen gesagt, dass unsere Truppen im Osten ihres Landes bleiben. Ihr Angebot hat sich nicht geändert: Gehen alle vier Armeen heim, bleibt Österreich wie die Schweiz neutral. Das Außenministerium meint, zwei neutrale Länder zwischen den westlichen Armeen in Deutschland und in Italien seien mehr wert als eine Garnison. Der Generalstab möchte seine Straße nach Wien behalten. Der Kanzler sagt, einen dritten Besuch werde es nicht geben."
+ },
+ "te_ecw.87.f": {
+  "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
+  "de": "Der österreichische Kanzler hatte eine Gitarre mitgebracht. Das heißt, sein Außenminister hatte eine dabei, oder jemand hatte sie ihm geliehen. Nach dem Essen sang er das Lied vom Wein, den es noch geben wird, wenn es uns nicht mehr gibt, man ließ es übersetzen, und den Marschällen gefiel es. Der Staatssekretär für auswärtige Angelegenheiten trank nicht, saß neben dem Botschafter und rechnete Fässer zusammen. Waren für hundertfünfzig Millionen Dollar, zehn Millionen Tonnen Öl. Um halb zwei sagte er leise, die Zahlen stimmten. Niemand hörte ihn, weil sie bei der zweiten Strophe waren."
+ },
+ "te_ecw.87.f_again": {
+  "en": "They were given the same rooms as the last time, and the foreign minister found the collar stud he had lost then, in a saucer on the washstand. The woman who kept the floor had saved it for him. She asked if they had brought the guitar. They had not. The chancellor was sitting on the bed with the draft on his knees, and he read her the paragraph about the troops, slowly, in his bad Russian. She listened with the towels over her arm. She said that her son was with them, in Baden, in the stores, and that he never wrote.",
+  "de": "Sie bekamen dieselben Zimmer wie beim letzten Mal, und der Außenminister fand den Kragenknopf, den er damals verloren hatte, in einer Untertasse auf dem Waschtisch. Die Etagenfrau hatte ihn für ihn aufgehoben. Sie fragte, ob sie die Gitarre mitgebracht hätten. Hatten sie nicht. Der Kanzler saß mit dem Entwurf auf den Knien auf dem Bett und las ihr den Absatz über die Truppen vor, langsam, in seinem schlechten Russisch. Sie hörte zu, die Handtücher über dem Arm. Sie sagte, ihr Sohn sei bei ihnen, in Baden, im Magazin, und er schreibe nie."
+ },
+ "te_ecw.87.t": {
+  "en": "A Chancellor in Moscow",
+  "de": "Ein Kanzler in Moskau"
+ },
+ "te_ecw.88.a": {
+  "en": "Neutral for ever, and glad of it.",
+  "de": "Neutral für immer, und froh darüber."
+ },
+ "te_ecw.88.b": {
+  "en": "Thank them all, and apply to join NATO.",
+  "de": "Allen danken und den Beitritt zur NATO beantragen."
+ },
+ "te_ecw.88.c": {
+  "en": "Thank them all, and promise nothing.",
+  "de": "Allen danken und nichts versprechen."
+ },
+ "te_ecw.88.d": {
+  "en": "The four foreign ministers have signed the treaty at the Belvedere, and the crowd in the gardens wouldn't go home until they had waved from the balcony together. The last foreign soldiers will be gone within months. In Moscow we said that we would be neutral, and it is for our parliament to make that a law. It has to do it freely, after the troops have left, so nobody could stop us from choosing something else.",
+  "de": "Die vier Außenminister haben den Vertrag im Belvedere unterzeichnet, und die Menge in den Gärten wollte nicht heimgehen, ehe sie gemeinsam vom Balkon gewinkt hatten. Die letzten fremden Soldaten werden binnen Monaten fort sein. In Moskau haben wir gesagt, dass wir neutral sein werden, und es ist Sache unseres Parlaments, daraus ein Gesetz zu machen. Es muss das aus freien Stücken tun, nach dem Abzug der Truppen, also könnte uns niemand daran hindern, etwas anderes zu wählen."
+ },
+ "te_ecw.88.f": {
+  "en": "\\\"He held it up, the treaty, open, with all the seals hanging off it, and we couldn't hear a word because they had forgotten to turn on the loudspeaker. It didn't matter. My father was standing on a flower bed. He never walked on a flower bed in his life. Then they all came out and there was the Russian one with his hat, waving it, and somebody behind me said, look at him, he's gladder to go than we are. We walked home along the Rennweg. There was a jeep with four of them in it, and they looked as if they'd like to be told something.\\\"",
+  "de": "„Er hat ihn hochgehalten, den Vertrag, aufgeschlagen, und alle Siegel hingen herunter, und wir konnten kein Wort hören, weil man vergessen hatte, den Lautsprecher einzuschalten. Das war egal. Mein Vater stand in einem Blumenbeet. Er ist in seinem ganzen Leben nie in ein Blumenbeet getreten. Dann kamen sie alle heraus, und da war der Russe mit seinem Hut und schwenkte ihn, und hinter mir sagte jemand, schau ihn dir an, der ist froher zu gehen als wir. Wir sind über den Rennweg heimgegangen. Da stand ein Jeep mit vieren darin, und sie sahen aus, als hätten sie gern, dass ihnen jemand etwas sagt.“"
+ },
+ "te_ecw.88.t": {
+  "en": "Austria Is Free",
+  "de": "Österreich ist frei"
+ },
+ "te_ecw.91.a": {
+  "en": "Promise it. They stay for as long as they are wanted.",
+  "de": "Versprechen. Sie bleiben, solange man sie haben will."
+ },
+ "te_ecw.91.b": {
+  "en": "They stay, and Bonn pays for them.",
+  "de": "Sie bleiben, und Bonn bezahlt sie."
+ },
+ "te_ecw.91.c": {
+  "en": "We won't tie the army down. Tell Paris no.",
+  "de": "Wir binden die Armee nicht fest. Paris absagen."
+ },
+ "te_ecw.91.d": {
+  "en": "The French will let West Germany into NATO if we promise to keep four divisions and an air force on the Rhine for as long as our allies want them there. If we refuse, they will vote the plan down. No British government has ever bound itself to keep an army on the continent in peacetime. The Treasury says that the divisions cost us marks, which we have to buy. The chiefs of staff would have kept them there in any case.",
+  "de": "Die Franzosen lassen Westdeutschland in die NATO, wenn wir versprechen, vier Divisionen und eine Luftflotte am Rhein zu halten, solange unsere Verbündeten sie dort haben wollen. Lehnen wir ab, stimmen sie den Plan nieder. Noch nie hat sich eine britische Regierung verpflichtet, in Friedenszeiten eine Armee auf dem Kontinent zu unterhalten. Das Schatzamt sagt, die Divisionen kosteten uns Mark, die wir kaufen müssen. Die Stabschefs hätten sie ohnehin dort gelassen."
+ },
+ "te_ecw.91.f": {
+  "en": "\\\"It's a nice flat, I'll say that. There's a boiler in the cellar, and a man who sees to it. But we were told eighteen months, and I left my mother's dresser with my sister, and now Ron comes in and says that it's for as long as we're wanted. I said, wanted by who? He said the French. I said, well, nobody asked me. The girl downstairs is teaching me to do the thing with the potatoes. Our Susan says ja to the milkman. I suppose I had better write about the dresser.\\\"",
+  "de": "„Es ist eine nette Wohnung, das muss ich sagen. Im Keller steht ein Kessel, und ein Mann kümmert sich darum. Aber uns wurde gesagt, achtzehn Monate, und ich habe Mutters Anrichte bei meiner Schwester gelassen, und jetzt kommt Ron herein und sagt, es ist, solange wir erwünscht sind. Ich habe gefragt, bei wem erwünscht? Er sagte, bei den Franzosen. Ich habe gesagt, also mich hat keiner gefragt. Das Mädchen von unten bringt mir die Sache mit den Kartoffeln bei. Unsere Susan sagt ja zum Milchmann. Ich sollte wohl wegen der Anrichte schreiben.“"
+ },
+ "te_ecw.91.t": {
+  "en": "Four Divisions on the Rhine",
+  "de": "Vier Divisionen am Rhein"
+ },
+ "te_ecw_abadan_lost": {
+  "en": "The Refinery Lost",
+  "de": "Die Raffinerie verloren"
+ },
+ "te_ecw_abadan_lost_desc": {
+  "en": "The largest refinery in the world stands idle, and it used to be ours.",
+  "de": "Die größte Raffinerie der Welt steht still, und sie hat einmal uns gehört."
+ },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "de": "Die Amnestie"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "de": "Eine Million Häftlinge sind auf dem Heimweg, und der Polizeichef hält Reden über Gesetzlichkeit."
+ },
+ "te_ecw_associate": {
+  "en": "An Observer in Luxembourg",
+  "de": "Ein Beobachter in Luxemburg"
+ },
+ "te_ecw_associate_desc": {
+  "en": "Our mission sits in on the coal and steel talks and signs nothing.",
+  "de": "Unsere Delegation sitzt bei den Gesprächen über Kohle und Stahl dabei und unterzeichnet nichts."
+ },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "de": "Österreich ist frei"
+ },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "de": "Der letzte fremde Soldat ist fort, und wir haben geschworen, neutral zu bleiben."
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "de": "Keine Versprechen"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "de": "Die fremden Soldaten sind fort, und wir haben nicht gesagt, was wir als Nächstes tun."
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "de": "Öl aus Zistersdorf"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "de": "Österreich bezahlt seinen Vertrag in Rohöl."
+ },
+ "te_ecw_bomb_paraded": {
+  "en": "A Bomb Announced",
+  "de": "Eine Bombe verkündet"
+ },
+ "te_ecw_bomb_paraded_desc": {
+  "en": "The whole world knows that we have the bomb.",
+  "de": "Die ganze Welt weiß, dass wir die Bombe haben."
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "de": "Eine Chance für den Frieden"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "de": "Der Präsident hat die Sowjetunion um Taten gebeten."
+ },
+ "te_ecw_coal_and_steel": {
+  "en": "Coal and Steel Pool",
+  "de": "Montanunion"
+ },
+ "te_ecw_coal_and_steel_desc": {
+  "en": "Coal and steel cross the borders of the member countries without duties or quotas.",
+  "de": "Kohle und Stahl passieren die Grenzen der Mitgliedsländer ohne Zölle und Quoten."
+ },
+ "te_ecw_coal_and_vetoes": {
+  "en": "Coal and Steel by Agreement",
+  "de": "Kohle und Stahl nach Absprache"
+ },
+ "te_ecw_coal_and_vetoes_desc": {
+  "en": "The member countries share coal and steel, and each may block what it doesn't like.",
+  "de": "Die Mitgliedsländer teilen Kohle und Stahl, und jedes kann blockieren, was ihm nicht gefällt."
+ },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "de": "Kollektive Führung"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "de": "Mehrere Männer teilen sich die Macht, die einer allein hatte, und belauern einander."
+ },
+ "te_ecw_concession_stands": {
+  "en": "The Concession Stands",
+  "de": "Die Konzession bleibt"
+ },
+ "te_ecw_concession_stands_desc": {
+  "en": "A foreign company keeps the oil on the terms of 1933.",
+  "de": "Eine ausländische Gesellschaft behält das Öl zu den Bedingungen von 1933."
+ },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "de": "Das Konsortium"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "de": "Britische, amerikanische, niederländische und französische Gesellschaften fördern unser Öl und zahlen uns die Hälfte."
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "de": "Ein Anteil am Öl Irans"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "de": "Unsere Gesellschaften sind am Konsortium in Abadan beteiligt."
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "de": "Eine Wirtschaft ohne Öl"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "de": "Die Regierung bestreitet ihre Ausgaben mit Anleihen, Teppichen und Trockenfrüchten."
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "de": "Erster Blitz"
+ },
+ "te_ecw_first_lightning_desc": {
+  "en": "Our bomb works, and few of our own people know it yet.",
+  "de": "Unsere Bombe funktioniert, und nur wenige unserer eigenen Leute wissen es bisher."
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "de": "Sondervollmachten"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "de": "Das Parlament hat dem Premierminister erlaubt, per Erlass zu regieren."
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "de": "Eine Armee am Rhein"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "de": "Unsere Divisionen bleiben in Deutschland, solange man sie dort will."
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "de": "Halbe Gewinne"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "de": "Die Gesellschaft hält die Quellen in Betrieb und zahlt uns die Hälfte ihrer Einnahmen."
+ },
+ "te_ecw_inspectors": {
+  "en": "Inspectors",
+  "de": "Inspektoren"
+ },
+ "te_ecw_inspectors_desc": {
+  "en": "Foreign inspectors count our bombs, and ours count theirs.",
+  "de": "Ausländische Inspektoren zählen unsere Bomben, und unsere zählen ihre."
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "de": "Die Republik Iran"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "de": "Der Schah ist gegangen, und das Land hat nicht auf ihn gewartet."
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "de": "Abzug aus Österreich"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "de": "Unsere Truppen haben Österreich verlassen, womit niemand gerechnet hatte."
+ },
+ "te_ecw_let_abadan_go": {
+  "en": "Abadan Let Go",
+  "de": "Abadan aufgegeben"
+ },
+ "te_ecw_let_abadan_go_desc": {
+  "en": "We were paid for the refinery, and gave it up without a quarrel.",
+  "de": "Wir wurden für die Raffinerie bezahlt und haben sie ohne Streit aufgegeben."
+ },
+ "te_ecw_name_beria": {
+  "en": "Beria",
+  "de": "Berija"
+ },
+ "te_ecw_name_khrushchev": {
+  "en": "Khrushchev",
+  "de": "Chruschtschow"
+ },
+ "te_ecw_name_lavrentiy": {
+  "en": "Lavrentiy",
+  "de": "Lawrenti"
+ },
+ "te_ecw_name_malenkov": {
+  "en": "Malenkov",
+  "de": "Malenkow"
+ },
+ "te_ecw_name_nikita": {
+  "en": "Nikita",
+  "de": "Nikita"
+ },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "de": "Eine Armee in neuen Uniformen"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "de": "Aus dem Nichts entsteht eine deutsche Armee, mit amerikanischen Panzern und einem Streit über Stahlhelme."
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "de": "Der Neue Kurs"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "de": "Die Arbeitsnormen sind wieder auf dem alten Stand, und in den Läden gibt es Butter."
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "de": "Neuland und Mais"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "de": "Der neue Erste Sekretär will die Steppe umpflügen und fährt selbst hin, um sie sich anzusehen."
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "de": "Keine deutschen Soldaten"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "de": "Wir haben eine deutsche Armee abgelehnt."
+ },
+ "te_ecw_no_takers": {
+  "en": "No Takers",
+  "de": "Keine Abnehmer"
+ },
+ "te_ecw_no_takers_desc": {
+  "en": "We offered our old enemy a partnership and were turned down.",
+  "de": "Wir haben unserem alten Feind eine Partnerschaft angeboten und sind abgewiesen worden."
+ },
+ "te_ecw_oil_boycott": {
+  "en": "No Tankers at Abadan",
+  "de": "Keine Tanker in Abadan"
+ },
+ "te_ecw_oil_boycott_desc": {
+  "en": "The British keep tankers and engineers away from our oil.",
+  "de": "Die Briten halten Tanker und Ingenieure von unserem Öl fern."
+ },
+ "te_ecw_oil_coup_header": {
+  "en": "Coup in Tehran",
+  "de": "Putsch in Teheran"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "de": "Nationales Öl"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "de": "Irans Ölgesellschaft verkauft an jeden, der einen Tanker schickt."
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "de": "Öl für Moskau"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "de": "Wir schulden der Sowjetunion zehn Jahre lang Öl und Waren."
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "de": "Abadan aufgegeben"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "de": "Wir tun nicht länger so, als gehöre die Raffinerie uns."
+ },
+ "te_ecw_oil_half_button": {
+  "en": "Settle for Half",
+  "de": "Halbe-halbe einigen"
+ },
+ "te_ecw_oil_half_button_desc": {
+  "en": "Take half of the profits, and let the British company run the wells.",
+  "de": "Die Hälfte der Gewinne nehmen und die britische Gesellschaft die Quellen betreiben lassen."
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "de": "Das Öl ist unser"
+ },
+ "te_ecw_oil_is_ours_desc": {
+  "en": "The flag of Iran flies over the refinery at Abadan.",
+  "de": "Die Flagge Irans weht über der Raffinerie in Abadan."
+ },
+ "te_ecw_oil_kept_header": {
+  "en": "Iran's Oil",
+  "de": "Irans Öl"
+ },
+ "te_ecw_oil_pay_button": {
+  "en": "Let Abadan Go",
+  "de": "Abadan aufgeben"
+ },
+ "te_ecw_oil_pay_button_desc": {
+  "en": "Accept that the refinery is Iran's, and take money for it.",
+  "de": "Hinnehmen, dass die Raffinerie dem Iran gehört, und Geld dafür nehmen."
+ },
+ "te_ecw_oil_settled_header": {
+  "en": "Half Each",
+  "de": "Halbe-halbe"
+ },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "de": "Abadan behauptet"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "de": "Wir haben einen Boykott überdauert und unser Öl behalten."
+ },
+ "te_ecw_own_steel": {
+  "en": "Our Own Steel",
+  "de": "Unser eigener Stahl"
+ },
+ "te_ecw_own_steel_desc": {
+  "en": "We buy and sell coal and steel as we see fit.",
+  "de": "Wir kaufen und verkaufen Kohle und Stahl, wie wir es für richtig halten."
+ },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "de": "Lebensmittelpakete"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "de": "Die Ostdeutschen kommen herüber, um sich unser Schmalz und Milchpulver abzuholen."
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "de": "Die Pariser Verträge"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "de": "Westdeutschland hat schriftlich zugesagt, was es nicht bauen wird."
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "de": "Die Nationale Volksarmee"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "de": "Die kasernierte Polizei hat feldgraue Uniformen und einen neuen Namen bekommen."
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "de": "Der gescheiterte Putschplan"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "de": "Die Verschwörer sitzen im Gefängnis, und jeder weiß, wer sie bezahlt hat."
+ },
+ "te_ecw_political_community": {
+  "en": "Talk of a United Europe",
+  "de": "Rede vom vereinten Europa"
+ },
+ "te_ecw_political_community_desc": {
+  "en": "We are drafting a constitution for the countries of the coal and steel pool.",
+  "de": "Wir entwerfen eine Verfassung für die Länder der Montanunion."
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "de": "Rundfunk nach Osten"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "de": "Unsere Sender berichten Osteuropa, was seine Zeitungen verschweigen."
+ },
+ "te_ecw_rearmament": {
+  "en": "Rearmament",
+  "de": "Wiederaufrüstung"
+ },
+ "te_ecw_rearmament_desc": {
+  "en": "The defense budget has grown several times over.",
+  "de": "Der Verteidigungshaushalt ist auf ein Vielfaches gewachsen."
+ },
+ "te_ecw_ruhr_held": {
+  "en": "The Ruhr Under Control",
+  "de": "Das Ruhrgebiet unter Kontrolle"
+ },
+ "te_ecw_ruhr_held_desc": {
+  "en": "Foreign officials decide how much steel the Ruhr may make and where its coal goes.",
+  "de": "Ausländische Beamte entscheiden, wie viel Stahl das Ruhrgebiet erzeugen darf und wohin seine Kohle geht."
+ },
+ "te_ecw_ruhr_unbound": {
+  "en": "The Ruhr Unbound",
+  "de": "Das befreite Ruhrgebiet"
+ },
+ "te_ecw_ruhr_unbound_desc": {
+  "en": "We asked for an end to the controls on the Ruhr, and got a date.",
+  "de": "Wir haben ein Ende der Kontrollen über das Ruhrgebiet verlangt und ein Datum bekommen."
+ },
+ "te_ecw_ruhr_watched": {
+  "en": "The Ruhr Watched",
+  "de": "Das Ruhrgebiet unter Aufsicht"
+ },
+ "te_ecw_ruhr_watched_desc": {
+  "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
+  "de": "Unsere Beamten sitzen in dem Gremium, das die Ruhrkohle verteilt."
+ },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "de": "Der Schah herrscht"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "de": "Der Schah regiert mit Armee und Polizei, und das Parlament tut, was man ihm sagt."
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "de": "Schah und Parlament"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "de": "Der alte Premierminister steht unter Hausarrest, und das Parlament tagt noch immer."
+ },
+ "te_ecw_sovereign_steel": {
+  "en": "A Veto on Steel",
+  "de": "Ein Veto beim Stahl"
+ },
+ "te_ecw_sovereign_steel_desc": {
+  "en": "The new council can do nothing to our mills without us.",
+  "de": "Der neue Rat kann ohne uns nichts gegen unsere Hütten unternehmen."
+ },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "de": "Der Führer ist krank"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "de": "Seit Monaten hat niemand den Führer in der Öffentlichkeit gesehen, und niemand fragt nach."
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "de": "Die Vier im Jeep"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "de": "Noch immer fahren Soldaten der vier Mächte gemeinsam Streife durch Wien."
+ },
+ "te_ecw_super": {
+  "en": "The Super",
+  "de": "Die Superbombe"
+ },
+ "te_ecw_super_desc": {
+  "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
+  "de": "Laboratorien in New Mexico und Kalifornien arbeiten an einer Wasserstoffbombe."
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "de": "Die Tanker kehren zurück"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "de": "In Abadan werden wieder Schiffe beladen."
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "de": "Panzer am Potsdamer Platz"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "de": "Sowjetische Panzer haben einen Arbeiteraufstand niedergeschlagen."
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "de": "Panzer gegen Arbeiter"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "de": "Unsere Panzer haben auf Streikende geschossen."
+ },
+ "te_ecw_tt_austria_neutral": {
+  "en": "We stay out of every bloc of the great powers.",
+  "de": "Wir halten uns aus jedem Block der Großmächte heraus."
+ },
+ "te_ecw_tt_austria_no_word": {
+  "en": "We may join NATO or stay out of it.",
+  "de": "Wir dürfen der NATO beitreten oder draußen bleiben."
+ },
+ "te_ecw_tt_austria_occupied": {
+  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
+  "de": "Fünf Jahre lang hat Österreich:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+ },
+ "te_ecw_tt_austria_offer": {
+  "en": "Austria is free to decide where it stands.",
+  "de": "Österreich kann frei entscheiden, wo es steht."
+ },
+ "te_ecw_tt_austria_pays": {
+  "en": "Austria is free to decide where it stands. For ten years it has:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]",
+  "de": "Österreich kann frei entscheiden, wo es steht. Zehn Jahre lang hat es:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]"
+ },
+ "te_ecw_tt_austria_west": {
+  "en": "We are asked to join NATO.",
+  "de": "Wir werden zum Beitritt zur NATO eingeladen."
+ },
+ "te_ecw_tt_bomb_offered": {
+  "en": "The Americans get our offer of a common control.",
+  "de": "Die Amerikaner erhalten unser Angebot einer gemeinsamen Kontrolle."
+ },
+ "te_ecw_tt_bomb_quiet": {
+  "en": "The Americans find out for themselves in about a month.",
+  "de": "Die Amerikaner finden es in etwa einem Monat selbst heraus."
+ },
+ "te_ecw_tt_bomb_told": {
+  "en": "The Americans hear of it from us.",
+  "de": "Die Amerikaner erfahren es von uns."
+ },
+ "te_ecw_tt_bonn_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "de": "Das Besatzungsstatut endet in etwa sechs Monaten. Westdeutschland stellt eine Armee auf und wird zum Beitritt zur NATO eingeladen, sofern Frankreich nicht widerspricht."
+ },
+ "te_ecw_tt_bonn_no_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "de": "Das Besatzungsstatut endet in etwa sechs Monaten. Westdeutschland stellt keine Armee auf und tritt keinem Bündnis bei."
+ },
+ "te_ecw_tt_bonn_pact": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "de": "Das Besatzungsstatut endet in etwa sechs Monaten. Westdeutschland stellt eine Armee auf und unterzeichnet mit uns einen Verteidigungspakt für zehn Jahre."
+ },
+ "te_ecw_tt_bonn_waits": {
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "de": "Das Besatzungsstatut bleibt in Kraft. Die Bevölkerung Westdeutschlands hatte sich mehr erhofft."
+ },
+ "te_ecw_tt_control_agreed": {
+  "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
+  "de": "Zehn Jahre lang haben wir beide:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]"
+ },
+ "te_ecw_tt_control_offered": {
+  "en": "The Soviet Union decides whether to let inspectors in.",
+  "de": "Die Sowjetunion entscheidet, ob sie Inspektoren hereinlässt."
+ },
+ "te_ecw_tt_control_refused": {
+  "en": "Neither side counts the other's bombs.",
+  "de": "Keine Seite zählt die Bomben der anderen."
+ },
+ "te_ecw_tt_germany_neutral": {
+  "en": "West Germany takes in East Germany. The new Germany is independent and belongs to no bloc.",
+  "de": "Westdeutschland nimmt Ostdeutschland auf. Das neue Deutschland ist unabhängig und gehört keinem Block an."
+ },
+ "te_ecw_tt_germany_offered": {
+  "en": "The United States is offered one neutral Germany, with East Germany as part of it.",
+  "de": "Den Vereinigten Staaten wird ein neutrales Deutschland angeboten, zu dem auch Ostdeutschland gehört."
+ },
+ "te_ecw_tt_germany_refused": {
+  "en": "Germany stays in two halves.",
+  "de": "Deutschland bleibt zweigeteilt."
+ },
+ "te_ecw_tt_heir_beria": {
+  "en": "Lavrentiy Beria becomes our leader.",
+  "de": "Lawrenti Berija wird unser Führer."
+ },
+ "te_ecw_tt_heir_khrushchev": {
+  "en": "Nikita Khrushchev becomes our leader.",
+  "de": "Nikita Chruschtschow wird unser Führer."
+ },
+ "te_ecw_tt_heir_malenkov": {
+  "en": "Georgy Malenkov becomes our leader.",
+  "de": "Georgi Malenkow wird unser Führer."
+ },
+ "te_ecw_tt_oil_boycott": {
+  "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
+  "de": "Bis der Streit beigelegt ist, hat der Iran:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nund wir haben:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]"
+ },
+ "te_ecw_tt_oil_british_half": {
+  "en": "Iran decides whether half of the profits is enough.",
+  "de": "Der Iran entscheidet, ob die Hälfte der Gewinne genügt."
+ },
+ "te_ecw_tt_oil_broker": {
+  "en": "Iran is asked again whether to settle for half of the profits.",
+  "de": "Der Iran wird erneut gefragt, ob er sich mit der Hälfte der Gewinne zufriedengibt."
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "de": "Der Streit um unser Öl endet. Zehn Jahre lang hat der Iran:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
+ },
+ "te_ecw_tt_oil_coup": {
+  "en": "We pay for a coup in Tehran.",
+  "de": "Wir bezahlen einen Putsch in Teheran."
+ },
+ "te_ecw_tt_oil_coup_fails": {
+  "en": "The plot is found out, and Iran learns who paid for it.",
+  "de": "Das Komplott fliegt auf, und der Iran erfährt, wer dafür bezahlt hat."
+ },
+ "te_ecw_tt_oil_coup_works": {
+  "en": "Iran's prime minister falls.",
+  "de": "Irans Premierminister stürzt."
+ },
+ "te_ecw_tt_oil_half": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]",
+  "de": "Der Streit um unser Öl endet. Zehn Jahre lang hat der Iran:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]"
+ },
+ "te_ecw_tt_oil_holds_out": {
+  "en": "No tanker loads at Abadan until the quarrel is settled.",
+  "de": "Kein Tanker lädt in Abadan, bis der Streit beigelegt ist."
+ },
+ "te_ecw_tt_oil_paid": {
+  "en": "Iran keeps the oil and pays 1% of its yearly GDP for it. For ten years Iran has:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]",
+  "de": "Der Iran behält das Öl und zahlt dafür 1% seines jährlichen BIP. Zehn Jahre lang hat der Iran:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]"
+ },
+ "te_ecw_tt_oil_powers": {
+  "en": "No tanker loads at Abadan until the quarrel is settled. The prime minister may rule by decree.",
+  "de": "Kein Tanker lädt in Abadan, bis der Streit beigelegt ist. Der Premierminister darf per Erlass regieren."
+ },
+ "te_ecw_tt_oil_republic": {
+  "en": "Iran becomes a republic. The boycott goes on.",
+  "de": "Der Iran wird eine Republik. Der Boykott geht weiter."
+ },
+ "te_ecw_tt_oil_shah_stays": {
+  "en": "The boycott goes on, and so does the government.",
+  "de": "Der Boykott geht weiter, und die Regierung bleibt."
+ },
+ "te_ecw_tt_oil_six_months": {
+  "en": "The boycott has lasted for six months",
+  "de": "Der Boykott dauert seit sechs Monaten an"
+ },
+ "te_ecw_tt_oil_taken": {
+  "en": "The oilfields of Khuzestan belong to our government. Britain decides what to do about it.",
+  "de": "Die Ölfelder von Chuzestan gehören unserer Regierung. Großbritannien entscheidet, was es dagegen unternimmt."
+ },
+ "te_ecw_tt_oil_when_coup": {
+  "en": "Iran's government has fallen, and foreign companies run the oilfields",
+  "de": "Irans Regierung ist gestürzt, und ausländische Gesellschaften betreiben die Ölfelder"
+ },
+ "te_ecw_tt_oil_when_half": {
+  "en": "Iran has settled for half of the profits",
+  "de": "Der Iran hat sich mit der Hälfte der Gewinne zufriedengegeben"
+ },
+ "te_ecw_tt_oil_when_kept": {
+  "en": "Iran keeps its oil",
+  "de": "Der Iran behält sein Öl"
+ },
+ "te_ecw_tt_paris_agrees": {
+  "en": "West Germany may join NATO.",
+  "de": "Westdeutschland darf der NATO beitreten."
+ },
+ "te_ecw_tt_paris_british": {
+  "en": "Britain is asked to keep its divisions on the Rhine. If it refuses, West Germany is not asked to join NATO.",
+  "de": "Großbritannien wird gebeten, seine Divisionen am Rhein zu belassen. Lehnt es ab, wird Westdeutschland nicht zum Beitritt zur NATO eingeladen."
+ },
+ "te_ecw_tt_paris_vetoes": {
+  "en": "West Germany is not asked to join NATO.",
+  "de": "Westdeutschland wird nicht zum Beitritt zur NATO eingeladen."
+ },
+ "te_ecw_tt_pool_alone": {
+  "en": "There is no coal and steel pool.",
+  "de": "Es gibt keine Montanunion."
+ },
+ "te_ecw_tt_pool_associate": {
+  "en": "We stay outside the coal and steel pool, and hear what goes on in it.",
+  "de": "Wir bleiben außerhalb der Montanunion und erfahren, was darin vorgeht."
+ },
+ "te_ecw_tt_pool_joins": {
+  "en": "We join the coal and steel pool when its treaty is signed.",
+  "de": "Wir treten der Montanunion bei, sobald ihr Vertrag unterzeichnet ist."
+ },
+ "te_ecw_tt_pool_joins_later": {
+  "en": "We join the coal and steel pool when its treaty is signed, and the controls on the Ruhr are to end.",
+  "de": "Wir treten der Montanunion bei, sobald ihr Vertrag unterzeichnet ist, und die Kontrollen über das Ruhrgebiet sollen enden."
+ },
+ "te_ecw_tt_pool_offered": {
+  "en": "We ask Germany, Italy, the Low Countries and Britain to join. If Germany agrees, the treaty is ready in about a year.",
+  "de": "Wir laden Deutschland, Italien, die Beneluxländer und Großbritannien zum Beitritt ein. Stimmt Deutschland zu, ist der Vertrag in etwa einem Jahr fertig."
+ },
+ "te_ecw_tt_pool_opens": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "de": "Fünfzehn Jahre lang hat jedes Mitglied:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "de": "Fünfzehn Jahre lang hat jedes Mitglied:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_refused": {
+  "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
+  "de": "Es gibt keine Montanunion. Drei Jahre lang hat Frankreich:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
+ },
+ "te_ecw_tt_pool_ruhr": {
+  "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
+  "de": "Es gibt keine Montanunion. Fünf Jahre lang hat Deutschland:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "de": "Fünfzehn Jahre lang hat jedes Mitglied:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
+ },
+ "te_ecw_tt_rhine_bonn_pays": {
+  "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "de": "Westdeutschland darf der NATO beitreten und zahlt uns 0,5% seines jährlichen BIP. Vier Jahre lang hat Frankreich:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_promised": {
+  "en": "West Germany may join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "de": "Westdeutschland darf der NATO beitreten. Vier Jahre lang hat Frankreich:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_refused": {
+  "en": "West Germany is not asked to join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]",
+  "de": "Westdeutschland wird nicht zum Beitritt zur NATO eingeladen. Vier Jahre lang hat Frankreich:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]"
+ },
+ "te_ecw_tt_rising_parcels": {
+  "en": "We feed anyone from East Germany who comes for a parcel. Its government won't like it.",
+  "de": "Wir versorgen jeden aus Ostdeutschland, der sich ein Paket holen kommt. Die dortige Regierung wird das nicht gern sehen."
+ },
+ "te_ecw_tt_rising_quotas": {
+  "en": "The strikers go home. For five years East Germany has:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]",
+  "de": "Die Streikenden gehen nach Hause. Fünf Jahre lang hat Ostdeutschland:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]"
+ },
+ "te_ecw_tt_rising_radio": {
+  "en": "There is more unrest in East Germany.",
+  "de": "In Ostdeutschland gibt es weitere Unruhen."
+ },
+ "te_ecw_tt_rising_tanks": {
+  "en": "The rising is put down. For five years East Germany has:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]",
+  "de": "Der Aufstand wird niedergeschlagen. Fünf Jahre lang hat Ostdeutschland:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]"
+ },
+ "te_ecw_tt_stalin_dies": {
+  "en": "Stalin dies.",
+  "de": "Stalin stirbt."
+ },
+ "te_ecw_tt_stalin_doctors": {
+  "en": "He may yet recover, though the odds are against it. If he does, he goes on ruling, and for two years we have:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]",
+  "de": "Er könnte noch genesen, auch wenn die Aussichten schlecht sind. Wenn ja, regiert er weiter, und zwei Jahre lang haben wir:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]"
+ },
+ "te_ecw_tt_stalin_lives": {
+  "en": "Stalin lives, and rules. He will be a year older next March.",
+  "de": "Stalin lebt und regiert. Im nächsten März ist er ein Jahr älter."
+ },
+ "te_ecw_tt_super": {
+  "en": "Our laboratories start on a hydrogen bomb.",
+  "de": "Unsere Laboratorien beginnen mit einer Wasserstoffbombe."
+ },
+ "te_ecw_tt_warsaw": {
+  "en": "Our bloc gains cohesion now, and for ten years it has:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\nIf East Germany is still under our protection, it has:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]",
+  "de": "Unser Block gewinnt jetzt an Zusammenhalt und hat zehn Jahre lang:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\nSteht Ostdeutschland noch unter unserem Schutz, hat es:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]"
+ },
+ "te_ecw_unity_first": {
+  "en": "Unity First",
+  "de": "Zuerst die Einheit"
+ },
+ "te_ecw_unity_first_desc": {
+  "en": "We sign nothing in the west that might close the door to the east.",
+  "de": "Wir unterzeichnen im Westen nichts, was die Tür nach Osten zuschlagen könnte."
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "de": "Das Warschauer Oberkommando"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "de": "Ein sowjetischer Marschall befehligt die Armeen des ganzen Blocks."
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "de": "Der Warschauer Vertrag"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "de": "Die Mitglieder des Blocks haben versprochen, einander unter einem gemeinsamen Oberkommando zu verteidigen."
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "de": "Ein gebrochenes Versprechen"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "de": "Wir haben Moskau gesagt, wir würden neutral sein, und es uns dann anders überlegt."
+ }
+}

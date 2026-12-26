@@ -1,0 +1,834 @@
+﻿# China's truce of January 1946: how it runs, breaks or holds, and how a civil war ends (docs/china_method.md).
+# Everything both sides share is a global variable, so a revolution on either side loses nothing:
+# te_china_1946_phase         1 the truce, 2 an attack has been ordered, 3 the civil war, 4 over
+# te_china_1946_strain        0 to 100; at 100 the truce fails
+# te_china_1946_truce_months  months until the truce runs out
+# te_china_1946_renewals      how often the truce was given more time
+# te_china_1946_overstretch   0 to 10, how thinly the Nationalist armies are spread
+# te_china_1946_war_months    months of civil war
+# te_china_1946_result        what te_china_1946.30 is to settle: 1 Communists win, 2 Nationalists win, 3 the line held
+# te_china_1946_ending        1 one government, 2 two countries, 3 no settlement, 4 Communists won, 5 Nationalists won,
+#                             6 one of the two is gone or no longer its own master
+
+# --- the start ---
+
+te_china_1946_start = {
+	if = {
+		limit = {
+			te_china_1946_both_stand = yes
+			NOT = { has_global_variable = te_china_1946_phase }
+		}
+		set_global_variable = { name = te_china_1946_phase value = 1 }
+		set_global_variable = { name = te_china_1946_strain value = 30 }
+		set_global_variable = { name = te_china_1946_truce_months value = 6 }
+		set_global_variable = { name = te_china_1946_renewals value = 0 }
+		set_global_variable = { name = te_china_1946_overstretch value = 1 }
+		set_global_variable = { name = te_china_1946_war_months value = 0 }
+		add_contextless_journal_entry = je_te_china_1946_truce
+	}
+}
+
+# --- small helpers ---
+
+# Any scope. WAY add or subtract; N one of the amounts that have a text (te_china_1946_strain_add_10 and so on)
+te_china_1946_strain = {
+	custom_tooltip = te_china_1946_strain_$WAY$_$N$
+	hidden_effect = {
+		change_global_variable = { name = te_china_1946_strain $WAY$ = $N$ }
+		clamp_global_variable = { name = te_china_1946_strain min = 0 max = 100 }
+	}
+}
+
+# Any scope. As above, for the Nationalist armies
+te_china_1946_stretch = {
+	custom_tooltip = te_china_1946_stretch_$WAY$_$N$
+	hidden_effect = {
+		change_global_variable = { name = te_china_1946_overstretch $WAY$ = $N$ }
+		clamp_global_variable = { name = te_china_1946_overstretch min = 0 max = 10 }
+	}
+}
+
+# Any scope: relations between two countries, if both are there
+te_china_1946_relations = {
+	if = {
+		limit = {
+			exists = c:$TAG$
+			exists = c:$OTHER$
+		}
+		c:$TAG$ = { change_relations = { country = c:$OTHER$ value = $VALUE$ } }
+	}
+}
+
+# Country scope, a party to the truce: the other one becomes scope:te_china_other
+te_china_1946_name_other = {
+	if = {
+		limit = { c:CHI ?= this }
+		c:PCN ?= { save_scope_as = te_china_other }
+	}
+	else = {
+		c:CHI ?= { save_scope_as = te_china_other }
+	}
+}
+
+# Any scope: sends event ID to TAG once a game
+te_china_1946_send = {
+	set_global_variable = te_china_1946_sent_$ID$
+	c:$TAG$ ?= { trigger_event = { id = te_china_1946.$ID$ days = $DAYS$ popup = yes } }
+}
+
+# Country scope, a party: puts event ID to the other one
+te_china_1946_ask_other = {
+	hidden_effect = {
+		if = {
+			limit = { c:CHI ?= this }
+			c:PCN ?= { trigger_event = { id = te_china_1946.$ID$ days = 2 popup = yes } }
+		}
+		else = {
+			c:CHI ?= { trigger_event = { id = te_china_1946.$ID$ days = 2 popup = yes } }
+		}
+	}
+}
+
+# --- the truce ---
+
+# Any scope: the truce runs for MONTHS more. The engine's own truce lasts a month longer than ours, so that nobody can
+# open a play of another kind before the question has been put
+te_china_1946_renew = {
+	set_global_variable = { name = te_china_1946_phase value = 1 }
+	set_global_variable = { name = te_china_1946_truce_months value = $MONTHS$ }
+	change_global_variable = { name = te_china_1946_renewals add = 1 }
+	remove_global_variable = te_china_1946_asked
+	c:CHI ?= {
+		if = {
+			limit = { has_truce_with = c:PCN }
+			end_truce = c:PCN
+		}
+		create_bidirectional_truce = { country = c:PCN months = $ENGINE$ }
+	}
+}
+
+# Any scope, monthly
+te_china_1946_truce_month = {
+	if = {
+		limit = { te_china_1946_both_stand = no }
+		te_china_1946_end = { ENDING = 6 }
+	}
+	# A war by another road: a pact, or a play of a player's own
+	else_if = {
+		limit = { te_china_1946_both_fight = yes }
+		te_china_1946_war_begins = yes
+	}
+	else_if = {
+		limit = { te_china_1946_quiet = yes }
+		change_global_variable = { name = te_china_1946_strain add = te_china_1946_strain_monthly }
+		clamp_global_variable = { name = te_china_1946_strain min = 0 max = 100 }
+		change_global_variable = { name = te_china_1946_truce_months subtract = 1 }
+		clamp_global_variable = { name = te_china_1946_truce_months min = 0 max = 60 }
+		if = {
+			limit = { game_date >= 1951.1.1 }
+			te_china_1946_end = { ENDING = 3 }
+			c:CHI ?= { trigger_event = { id = te_china_1946.38 days = 1 popup = yes } }
+			c:PCN ?= { trigger_event = { id = te_china_1946.38 days = 1 popup = yes } }
+		}
+		# The truce fails: either side may be the one to say so, the stronger more often
+		else_if = {
+			limit = {
+				te_china_1946_strain_now >= 100
+				NOT = { has_global_variable = te_china_1946_asked }
+			}
+			set_global_variable = { name = te_china_1946_asked value = yes days = 45 }
+			random_list = {
+				10 = {
+					modifier = {
+						if = {
+							limit = { c:CHI ?= { army_power_projection > c:PCN.army_power_projection } }
+							add = 10
+						}
+					}
+					c:CHI ?= { trigger_event = { id = te_china_1946.11 popup = yes } }
+				}
+				10 = {
+					modifier = {
+						if = {
+							limit = { c:PCN ?= { army_power_projection > c:CHI.army_power_projection } }
+							add = 10
+						}
+					}
+					c:PCN ?= { trigger_event = { id = te_china_1946.11 popup = yes } }
+				}
+			}
+		}
+		# It is about to run out: the Nationalists decide what follows
+		else_if = {
+			limit = {
+				te_china_1946_truce_months_left <= 1
+				game_date >= 1946.5.20
+				NOT = { has_global_variable = te_china_1946_asked }
+			}
+			set_global_variable = { name = te_china_1946_asked value = yes days = 45 }
+			c:CHI ?= { trigger_event = { id = te_china_1946.7 days = 24 popup = yes } }
+		}
+		te_china_1946_truce_events = yes
+	}
+}
+
+# Any scope, monthly: what came up in the spring of 1946, each once and near its date
+te_china_1946_truce_events = {
+	if = {
+		limit = {
+			game_date >= 1946.1.20
+			NOT = { has_global_variable = te_china_1946_sent_1 }
+		}
+		te_china_1946_send = { ID = 1 TAG = CHI DAYS = 2 }
+	}
+	else_if = {
+		limit = {
+			game_date >= 1946.2.20
+			NOT = { has_global_variable = te_china_1946_sent_2 }
+		}
+		te_china_1946_send = { ID = 2 TAG = PCN DAYS = 2 }
+	}
+	else_if = {
+		limit = {
+			game_date >= 1946.3.20
+			NOT = { has_global_variable = te_china_1946_sent_3 }
+		}
+		te_china_1946_send = { ID = 3 TAG = RUS DAYS = 6 }
+	}
+	else_if = {
+		limit = {
+			game_date >= 1946.4.20
+			NOT = { has_global_variable = te_china_1946_sent_4 }
+		}
+		te_china_1946_send = { ID = 4 TAG = CHI DAYS = 18 }
+		te_china_1946_send = { ID = 5 TAG = PCN DAYS = 3 }
+	}
+	else_if = {
+		limit = {
+			game_date >= 1946.5.20
+			NOT = { has_global_variable = te_china_1946_sent_6 }
+		}
+		te_china_1946_send = { ID = 6 TAG = USA DAYS = 6 }
+	}
+	# After that, whatever a truce line brings
+	else_if = {
+		limit = {
+			game_date >= 1946.7.20
+			NOT = { has_global_variable = te_china_1946_incident }
+		}
+		random = {
+			chance = 20
+			set_global_variable = { name = te_china_1946_incident value = yes days = 150 }
+			random_list = {
+				1 = { c:CHI ?= { trigger_event = { id = te_china_1946.12 days = 10 popup = yes } } }
+				1 = { c:PCN ?= { trigger_event = { id = te_china_1946.12 days = 10 popup = yes } } }
+			}
+		}
+	}
+}
+
+# --- how a war starts ---
+
+# Country scope, a party
+te_china_1946_attack = {
+	custom_tooltip = te_china_1946_attack_tt
+	hidden_effect = {
+		if = {
+			limit = { te_china_1946_truce_open = yes }
+			set_global_variable = { name = te_china_1946_phase value = 2 }
+			remove_global_variable = te_china_1946_backed_down
+			if = {
+				limit = { c:CHI ?= this }
+				te_china_1946_open_play = { ATTACKER = CHI DEFENDER = PCN }
+			}
+			else = {
+				te_china_1946_open_play = { ATTACKER = PCN DEFENDER = CHI }
+			}
+		}
+	}
+}
+
+# Any scope. The attacker's play, which te_late_start.32 turns into a war the next day: at runtime the engine does not honor
+# war = yes here. If that fails, escalation 80 brings the war in about three weeks, unless a side gives way. Each side claims
+# all of China, so neither can give way for nothing
+te_china_1946_open_play = {
+	# This war has its own ending: the main mod's cease-fire lines draw no line in it
+	c:PCN ?= { set_variable = { name = te_cfl_own_script value = 1 days = 5475 } }
+	c:$ATTACKER$ = {
+		if = {
+			limit = { has_truce_with = c:$DEFENDER$ }
+			end_truce = c:$DEFENDER$
+		}
+		create_diplomatic_play = {
+			name = te_china_1946_war_name
+			type = dp_te_china_1946_civil_war
+			target_country = c:$DEFENDER$
+			escalation = 80
+			add_war_goal = {
+				holder = c:$DEFENDER$
+				type = te_china_1946_rule
+				target_country = c:$ATTACKER$
+				primary_demand = yes
+			}
+		}
+		trigger_event = { id = te_late_start.32 days = 1 }
+	}
+}
+
+# Any scope, monthly, while the attack is being prepared
+te_china_1946_opening_month = {
+	if = {
+		limit = { te_china_1946_both_stand = no }
+		te_china_1946_end = { ENDING = 6 }
+	}
+	else_if = {
+		limit = { te_china_1946_both_fight = yes }
+		te_china_1946_war_begins = yes
+	}
+	else_if = {
+		limit = { te_china_1946_quiet = yes }
+		if = {
+			limit = { has_global_variable = te_china_1946_backed_down }
+			debug_log = "TE_LATE_START China: an attack was called off date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_china_war (an attack was ordered and neither a war nor a play came of it: the engine refused dp_te_china_1946_civil_war, or a side backed down without its goal being enforced) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		te_china_1946_renew = { MONTHS = 12 ENGINE = 13 }
+		set_global_variable = { name = te_china_1946_strain value = 60 }
+		c:CHI ?= { trigger_event = { id = te_china_1946.13 popup = yes } }
+		c:PCN ?= { trigger_event = { id = te_china_1946.13 popup = yes } }
+	}
+}
+
+# Any scope; called by the play as its war begins and by the monthly pulse
+te_china_1946_war_begins = {
+	if = {
+		limit = {
+			has_global_variable = te_china_1946_phase
+			global_var:te_china_1946_phase < 3
+			te_china_1946_both_fight = yes
+		}
+		set_global_variable = { name = te_china_1946_phase value = 3 }
+		set_global_variable = { name = te_china_1946_war_months value = 0 }
+		set_global_variable = { name = te_china_1946_stretch_clock value = yes days = 120 }
+		te_china_1946_war_modifiers = yes
+		add_contextless_journal_entry = je_te_china_1946_war
+		debug_log = "TE_SELF_CHECK OK late_start_china_war date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# --- the war ---
+
+# Any scope. The only place that puts these on: two months long, so they lapse by themselves when the war is over
+te_china_1946_war_modifiers = {
+	c:CHI ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_overstretched }
+			remove_modifier = te_china_1946_overstretched
+		}
+		if = {
+			limit = { te_china_1946_overstretch_now > 0 }
+			add_modifier = {
+				name = te_china_1946_overstretched
+				multiplier = te_china_1946_overstretch_now
+				months = 2
+			}
+		}
+	}
+	c:PCN ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_villages_armed }
+			remove_modifier = te_china_1946_villages_armed
+		}
+		add_modifier = { name = te_china_1946_villages_armed months = 2 }
+		if = {
+			limit = { has_modifier = te_china_1946_peasants_join }
+			remove_modifier = te_china_1946_peasants_join
+		}
+		if = {
+			limit = { te_china_1946_turn_now > 0 }
+			add_modifier = {
+				name = te_china_1946_peasants_join
+				multiplier = te_china_1946_turn_now
+				months = 2
+			}
+		}
+	}
+	te_china_1946_fight_on = { TAG = CHI }
+	te_china_1946_fight_on = { TAG = PCN }
+}
+
+te_china_1946_fight_on = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_no_terms }
+			remove_modifier = te_china_1946_no_terms
+		}
+		add_modifier = { name = te_china_1946_no_terms months = 2 }
+	}
+}
+
+te_china_1946_stop_fighting_on = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_no_terms }
+			remove_modifier = te_china_1946_no_terms
+		}
+	}
+}
+
+# Any scope, monthly
+te_china_1946_war_month = {
+	if = {
+		limit = { has_global_variable = te_china_1946_settling }
+	}
+	else_if = {
+		limit = { te_china_1946_both_stand = no }
+		te_china_1946_end = { ENDING = 6 }
+	}
+	else_if = {
+		limit = { te_china_1946_both_fight = yes }
+		change_global_variable = { name = te_china_1946_war_months add = 1 }
+		te_china_1946_log_war = yes
+		# Garrisons cost more men the longer the war lasts
+		if = {
+			limit = { NOT = { has_global_variable = te_china_1946_stretch_clock } }
+			set_global_variable = { name = te_china_1946_stretch_clock value = yes days = 120 }
+			change_global_variable = { name = te_china_1946_overstretch add = 1 }
+			clamp_global_variable = { name = te_china_1946_overstretch min = 0 max = 10 }
+		}
+		te_china_1946_war_modifiers = yes
+		te_china_1946_villages_hold = yes
+		te_china_1946_mark_line = { TAG = CHI OTHER = PCN }
+		te_china_1946_mark_line = { TAG = PCN OTHER = CHI }
+		if = {
+			limit = { te_china_1946_gives_out = { TAG = CHI OTHER = PCN } }
+			debug_log = "TE_LATE_START China: the Nationalists give out date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_china_1946_stop_and_settle = { RESULT = 1 }
+		}
+		else_if = {
+			limit = { te_china_1946_gives_out = { TAG = PCN OTHER = CHI } }
+			debug_log = "TE_LATE_START China: the Communists give out date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_china_1946_stop_and_settle = { RESULT = 2 }
+		}
+		else = { te_china_1946_war_events = yes }
+	}
+	# The AI makes peace on its own when both sides are tired, and then nobody has won. If the armies hold land across the old
+	# line, they keep it: in the twenty-second test game Manchuria went back to the Nationalists after 18 months of war
+	else_if = {
+		limit = {
+			te_china_1946_war_months_now >= 3
+			OR = {
+				c:CHI ?= { any_scope_state = { has_variable = te_china_1946_held } }
+				c:PCN ?= { any_scope_state = { has_variable = te_china_1946_held } }
+			}
+			te_china_1946_keeps_ground = { TAG = CHI }
+			te_china_1946_keeps_ground = { TAG = PCN }
+		}
+		te_china_1946_settle = { RESULT = 3 }
+	}
+	# Peace, and nobody has won
+	else = {
+		te_china_1946_end = { ENDING = 3 }
+		c:CHI ?= { trigger_event = { id = te_china_1946.37 days = 1 popup = yes } }
+		c:PCN ?= { trigger_event = { id = te_china_1946.37 days = 1 popup = yes } }
+	}
+}
+
+# Any scope, monthly: how the war goes. In game C the Communists gave in after 25 months, and nothing in the log said how much they had lost
+te_china_1946_log_war = {
+	c:CHI ?= {
+		set_global_variable = { name = te_china_1946_chi_lost value = enemy_occupation }
+		set_global_variable = { name = te_china_1946_chi_army value = army_size }
+	}
+	c:PCN ?= {
+		set_global_variable = { name = te_china_1946_pcn_lost value = enemy_occupation }
+		set_global_variable = { name = te_china_1946_pcn_army value = army_size }
+	}
+	debug_log = "TE_LATE_START China month=[GetGlobalVariable('te_china_1946_war_months').GetValue|0] nationalists_lost=[GetGlobalVariable('te_china_1946_chi_lost').GetValue|2] army=[GetGlobalVariable('te_china_1946_chi_army').GetValue|0] communists_lost=[GetGlobalVariable('te_china_1946_pcn_lost').GetValue|2] army=[GetGlobalVariable('te_china_1946_pcn_army').GetValue|0] overstretch=[GetGlobalVariable('te_china_1946_overstretch').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope, monthly: the Communists don't lose heart while they hold most of their land. An enemy who only advances takes 9 to
+# 12 war support a month from them, since his goal is their whole country. In the twenty-first test game the front hardly
+# moved in a year of war, and the AI's Communists still gave in at a war support of 41. The limit was a quarter
+# until the twenty-fifth, where they gave in after 22 months. At 10 a month they still gave in after 25 months in the long game C
+# and 18 in D, with a fifth of their land lost
+te_china_1946_villages_hold = {
+	c:PCN ?= {
+		if = {
+			limit = { enemy_occupation < 0.4 }
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:CHI
+					is_war_participant = c:PCN
+				}
+				add_war_war_support = { target = c:PCN value = 20 }
+			}
+		}
+	}
+}
+
+# Any scope, monthly. What comes up follows how the war goes, not the calendar
+te_china_1946_war_events = {
+	if = {
+		limit = {
+			te_china_1946_war_months_now >= 3
+			NOT = { has_global_variable = te_china_1946_sent_21 }
+		}
+		te_china_1946_send = { ID = 21 TAG = RUS DAYS = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_china_1946_sent_20 }
+			OR = {
+				te_china_1946_war_months_now >= 14
+				AND = {
+					te_china_1946_war_months_now >= 5
+					te_china_1946_side_loses = { TAG = CHI OTHER = PCN SHARE = 0.1 }
+				}
+			}
+		}
+		te_china_1946_send = { ID = 20 TAG = USA DAYS = 5 }
+	}
+	else_if = {
+		limit = {
+			te_china_1946_war_months_now >= 10
+			NOT = { has_global_variable = te_china_1946_sent_22 }
+		}
+		te_china_1946_send = { ID = 22 TAG = CHI DAYS = 5 }
+	}
+	# A line across China: the side that is losing badly may ask for one, or either once the war has lasted two years and a half
+	else_if = {
+		limit = {
+			te_china_1946_war_months_now >= 6
+			NOT = { has_global_variable = te_china_1946_line_asked }
+			OR = {
+				te_china_1946_war_months_now >= 30
+				te_china_1946_side_loses = { TAG = CHI OTHER = PCN SHARE = 0.35 }
+				te_china_1946_side_loses = { TAG = PCN OTHER = CHI SHARE = 0.35 }
+			}
+		}
+		set_global_variable = { name = te_china_1946_line_asked value = yes days = 300 }
+		if = {
+			limit = { te_china_1946_side_loses = { TAG = PCN OTHER = CHI SHARE = 0 } }
+			c:PCN ?= { trigger_event = { id = te_china_1946.24 days = 5 popup = yes } }
+		}
+		else = {
+			c:CHI ?= { trigger_event = { id = te_china_1946.24 days = 5 popup = yes } }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_china_1946_city_asked }
+			OR = {
+				te_china_1946_side_loses = { TAG = CHI OTHER = PCN SHARE = 0.15 }
+				te_china_1946_side_loses = { TAG = PCN OTHER = CHI SHARE = 0.15 }
+			}
+		}
+		set_global_variable = { name = te_china_1946_city_asked value = yes days = 540 }
+		if = {
+			limit = { te_china_1946_side_loses = { TAG = CHI OTHER = PCN SHARE = 0.15 } }
+			c:PCN ?= { trigger_event = { id = te_china_1946.23 days = 5 popup = yes } }
+		}
+		else = {
+			c:CHI ?= { trigger_event = { id = te_china_1946.23 days = 5 popup = yes } }
+		}
+	}
+}
+
+# Any scope: TAG's will to fight falls in the war between the two
+te_china_1946_lose_heart = {
+	custom_tooltip = {
+		text = te_china_1946_lose_heart_tt
+		c:$TAG$ ?= {
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:CHI
+					is_war_participant = c:PCN
+				}
+				add_war_war_support = { target = c:$TAG$ value = -10 }
+			}
+		}
+	}
+}
+
+# --- how it ends ---
+
+# Any scope, during the war. RESULT as te_china_1946_result above. The war stops today and the land changes hands tomorrow,
+# so each state's holder is written down first: with the war, the occupation goes
+te_china_1946_stop_and_settle = {
+	hidden_effect = {
+		te_china_1946_mark_line = { TAG = CHI OTHER = PCN }
+		te_china_1946_mark_line = { TAG = PCN OTHER = CHI }
+		te_china_1946_settle = { RESULT = $RESULT$ }
+		every_diplomatic_play = {
+			limit = {
+				OR = {
+					AND = {
+						initiator_is = c:CHI
+						target_is = c:PCN
+					}
+					AND = {
+						initiator_is = c:PCN
+						target_is = c:CHI
+					}
+				}
+			}
+			end_play = yes
+		}
+	}
+}
+
+# Any scope, each month of the war and when it is stopped. The marks outlast a month, so that a peace the two make between
+# themselves can still be settled along the line their armies held
+te_china_1946_mark_line = {
+	c:$TAG$ ?= {
+		every_scope_state = {
+			limit = { has_variable = te_china_1946_held }
+			remove_variable = te_china_1946_held
+		}
+		every_scope_state = {
+			limit = { controller ?= c:$OTHER$ }
+			set_variable = { name = te_china_1946_held value = 1 days = 45 }
+		}
+	}
+}
+
+# Any scope. A won war comes here from the war goal
+te_china_1946_settle = {
+	set_global_variable = { name = te_china_1946_result value = $RESULT$ }
+	set_global_variable = { name = te_china_1946_settling value = yes days = 40 }
+	c:CHI ?= { trigger_event = { id = te_china_1946.30 days = 1 } }
+}
+
+# Any scope, the day after (te_china_1946.30)
+te_china_1946_do_settle = {
+	if = {
+		limit = { te_china_1946_both_fight = yes }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_china_peace (the two are still at war the day after: end_play did not stop it)"
+	}
+	if = {
+		limit = { global_var:te_china_1946_result ?= 1 }
+		te_china_1946_communists_win = yes
+	}
+	else_if = {
+		limit = { global_var:te_china_1946_result ?= 2 }
+		te_china_1946_nationalists_win = yes
+	}
+	else = {
+		te_china_1946_take_held = { TAG = CHI OTHER = PCN }
+		te_china_1946_take_held = { TAG = PCN OTHER = CHI }
+		te_china_1946_make_provinces = { TAG = CHI }
+		te_china_1946_make_provinces = { TAG = PCN }
+		te_china_1946_two_countries = yes
+	}
+	remove_global_variable = te_china_1946_settling
+	c:PCN ?= { trigger_event = { id = te_china_1946.29 days = 5 } }
+	c:CHI ?= { trigger_event = { id = te_china_1946.29 days = 5 } }
+}
+
+te_china_1946_take_held = {
+	c:$TAG$ ?= {
+		every_scope_state = {
+			limit = { has_variable = te_china_1946_held }
+			# First: the call for the other side comes next, and would give a state still marked back
+			remove_variable = te_china_1946_held
+			set_state_owner = c:$OTHER$
+		}
+	}
+}
+
+# Any scope. Land taken by script comes unincorporated, and these are provinces of China
+te_china_1946_make_provinces = {
+	c:$TAG$ ?= {
+		every_scope_state = {
+			limit = {
+				is_incorporated = no
+				OR = {
+					is_in_geographic_region = geographic_region_china
+					te_china_1946_in_manchuria = yes
+				}
+			}
+			set_state_type = incorporated
+		}
+	}
+}
+
+# Any scope. All but Formosa goes to the Communists; without Formosa the Nationalists are finished
+te_china_1946_communists_win = {
+	if = {
+		limit = {
+			c:CHI ?= { any_scope_state = { state_region = s:STATE_FORMOSA } }
+			exists = c:PCN
+		}
+		c:CHI = {
+			every_scope_state = {
+				limit = { state_region = s:STATE_FORMOSA }
+				set_state_type = incorporated
+			}
+			set_capital = STATE_FORMOSA
+			set_market_capital = STATE_FORMOSA
+			every_scope_state = {
+				limit = { NOT = { state_region = s:STATE_FORMOSA } }
+				set_state_owner = c:PCN
+			}
+			set_variable = te_china_1946_on_the_island
+			create_bidirectional_truce = { country = c:PCN months = 24 }
+		}
+		s:STATE_FORMOSA = { add_claim = c:PCN }
+		c:CHI ?= { trigger_event = { id = te_china_1946.32 days = 3 popup = yes } }
+		c:USA ?= { trigger_event = { id = te_china_1946.34 days = 30 popup = yes } }
+	}
+	else_if = {
+		limit = {
+			exists = c:CHI
+			exists = c:PCN
+		}
+		c:PCN = { annex_with_incorporation = c:CHI }
+	}
+	c:PCN ?= {
+		set_variable = te_china_1946_holds_the_mainland
+		trigger_event = { id = te_china_1946.31 days = 2 popup = yes }
+	}
+	te_china_1946_make_provinces = { TAG = PCN }
+	te_china_1946_end = { ENDING = 4 }
+}
+
+# Any scope
+te_china_1946_nationalists_win = {
+	if = {
+		limit = {
+			exists = c:CHI
+			exists = c:PCN
+		}
+		c:CHI = { annex_with_incorporation = c:PCN }
+	}
+	te_china_1946_make_provinces = { TAG = CHI }
+	c:CHI ?= { trigger_event = { id = te_china_1946.33 days = 2 popup = yes } }
+	te_china_1946_end = { ENDING = 5 }
+}
+
+# Any scope. Each gives up its claim to what the other holds
+te_china_1946_two_countries = {
+	if = {
+		limit = { te_china_1946_both_stand = yes }
+		te_china_1946_drop_claims = { TAG = CHI OTHER = PCN }
+		te_china_1946_drop_claims = { TAG = PCN OTHER = CHI }
+		te_china_1946_drop_rivalry = { TAG = CHI OTHER = PCN }
+		te_china_1946_drop_rivalry = { TAG = PCN OTHER = CHI }
+		te_china_1946_relations = { TAG = CHI OTHER = PCN VALUE = 40 }
+		te_china_1946_renew = { MONTHS = 60 ENGINE = 60 }
+		te_china_1946_end = { ENDING = 2 }
+		c:CHI = { trigger_event = { id = te_china_1946.35 days = 3 popup = yes } }
+		c:PCN = { trigger_event = { id = te_china_1946.35 days = 3 popup = yes } }
+	}
+	else = {
+		te_china_1946_end = { ENDING = 6 }
+	}
+}
+
+te_china_1946_drop_claims = {
+	c:$TAG$ = {
+		every_scope_state = {
+			state_region = {
+				remove_claim = c:$OTHER$
+				remove_claim = c:$TAG$
+			}
+		}
+	}
+}
+
+te_china_1946_drop_rivalry = {
+	c:$TAG$ = {
+		if = {
+			limit = { has_diplomatic_pact = { who = c:$OTHER$ type = rivalry } }
+			remove_diplomatic_pact = { country = c:$OTHER$ type = rivalry }
+		}
+	}
+}
+
+# Any scope. A player of the Communists goes on as China
+te_china_1946_one_government = {
+	if = {
+		limit = { te_china_1946_both_stand = yes }
+		c:PCN = {
+			if = {
+				limit = { is_player = yes }
+				play_as = c:CHI
+			}
+		}
+		c:CHI = {
+			annex_with_incorporation = c:PCN
+			add_modifier = { name = te_china_1946_coalition days = normal_modifier_time }
+			trigger_event = { id = te_china_1946.36 days = 3 popup = yes }
+		}
+		te_china_1946_make_provinces = { TAG = CHI }
+		te_china_1946_end = { ENDING = 1 }
+	}
+}
+
+# Any scope
+te_china_1946_end = {
+	set_global_variable = { name = te_china_1946_phase value = 4 }
+	set_global_variable = { name = te_china_1946_ending value = $ENDING$ }
+	debug_log = "TE_LATE_START China ending=$ENDING$ strain=[GetGlobalVariable('te_china_1946_strain').GetValue|0] war_months=[GetGlobalVariable('te_china_1946_war_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	c:CHI ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_overstretched }
+			remove_modifier = te_china_1946_overstretched
+		}
+	}
+	c:PCN ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_villages_armed }
+			remove_modifier = te_china_1946_villages_armed
+		}
+		if = {
+			limit = { has_modifier = te_china_1946_peasants_join }
+			remove_modifier = te_china_1946_peasants_join
+		}
+	}
+	te_china_1946_stop_fighting_on = { TAG = CHI }
+	te_china_1946_stop_fighting_on = { TAG = PCN }
+}
+
+# Any scope, five days after a settlement (te_china_1946.29): did the land change hands? Once a game
+te_china_1946_check_settlement = {
+	if = {
+		limit = { NOT = { has_global_variable = te_china_1946_checked } }
+		set_global_variable = te_china_1946_checked
+		if = {
+			limit = {
+				te_china_1946_both_fight = no
+				OR = {
+					AND = {
+						global_var:te_china_1946_ending ?= 4
+						exists = c:PCN
+						OR = {
+							NOT = { exists = c:CHI }
+							c:CHI ?= {
+								NOT = { any_scope_state = { NOT = { state_region = s:STATE_FORMOSA } } }
+							}
+						}
+					}
+					AND = {
+						global_var:te_china_1946_ending ?= 5
+						exists = c:CHI
+						NOT = { exists = c:PCN }
+					}
+					AND = {
+						global_var:te_china_1946_ending ?= 2
+						exists = c:CHI
+						exists = c:PCN
+						c:CHI ?= { NOT = { any_scope_state = { has_variable = te_china_1946_held } } }
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_china_settled ending=[GetGlobalVariable('te_china_1946_ending').GetValue|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_china_settled ending=[GetGlobalVariable('te_china_1946_ending').GetValue|0] (land did not change hands, or the war goes on: read te_china_1946_do_settle)"
+		}
+	}
+}

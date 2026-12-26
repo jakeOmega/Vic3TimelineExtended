@@ -1,0 +1,1102 @@
+{
+ "dp_te_vietnam_war": {
+  "en": "Indochina War",
+  "zh": "印度支那战争"
+ },
+ "dp_te_vietnam_war_desc": {
+  "en": "Sets the initiating [concept_war_goal] to drive France out of Vietnam.",
+  "zh": "将发起方的[concept_war_goal]设为把法国赶出越南。"
+ },
+ "je_te_vietnam_talks": {
+  "en": "The Talks on Vietnam",
+  "zh": "越南问题会谈"
+ },
+ "je_te_vietnam_talks_end_1": {
+  "en": "Vietnam is one country, and a member of the French Union.",
+  "zh": "越南是一个统一的国家，并且是法兰西联盟的成员。"
+ },
+ "je_te_vietnam_talks_end_2": {
+  "en": "Vietnam is independent, the south included. France and Vietnam have signed a truce.",
+  "zh": "越南独立了，南方也包括在内。法国和越南签署了停战协议。"
+ },
+ "je_te_vietnam_talks_end_3": {
+  "en": "Vietnam accepted France's terms.",
+  "zh": "越南接受了法国的条件。"
+ },
+ "je_te_vietnam_talks_end_6": {
+  "en": "Events have overtaken the talks.",
+  "zh": "时局的发展已经使会谈失去意义。"
+ },
+ "je_te_vietnam_talks_end_7": {
+  "en": "Nothing was signed, and nobody has fired for a while. France keeps what it holds in the south, and Hanoi keeps the rest.",
+  "zh": "什么也没有签署，也有一阵子没人开枪了。法国保有它在南方占据的地方，其余归河内。"
+ },
+ "je_te_vietnam_talks_end_war": {
+  "en": "The talks have failed, and the armies are moving.",
+  "zh": "会谈失败了，军队正在调动。"
+ },
+ "je_te_vietnam_talks_goal": {
+  "en": "The talks stand at 100",
+  "zh": "会谈进度达到100"
+ },
+ "je_te_vietnam_talks_news_0": {
+  "en": "Paris and Hanoi haven't agreed on anything yet.",
+  "zh": "巴黎与河内尚未就任何事项达成一致。"
+ },
+ "je_te_vietnam_talks_news_1": {
+  "en": "Vietnam is a free state in the French Union, on paper, and French troops have landed in the north. The south has been promised a vote.",
+  "zh": "越南在纸面上成了法兰西联盟内的自由邦，法军已在北部登陆。南部得到了举行投票的承诺。"
+ },
+ "je_te_vietnam_talks_news_10": {
+  "en": "The last round of talks was broken off.",
+  "zh": "上一轮会谈中途破裂。"
+ },
+ "je_te_vietnam_talks_news_11": {
+  "en": "France has given Hanoi an ultimatum.",
+  "zh": "法国向河内发出了最后通牒。"
+ },
+ "je_te_vietnam_talks_news_12": {
+  "en": "The two sides share the customs house at Haiphong.",
+  "zh": "双方共用海防的海关大楼。"
+ },
+ "je_te_vietnam_talks_news_13": {
+  "en": "Washington has pressed France back to the table.",
+  "zh": "华盛顿施压，让法国重回谈判桌。"
+ },
+ "je_te_vietnam_talks_news_14": {
+  "en": "The high commissioner has gone home, and a civilian has the office in Saigon.",
+  "zh": "高级专员已经回国，一位文官在西贡接任了他的职位。"
+ },
+ "je_te_vietnam_talks_news_15": {
+  "en": "The two sides man the posts on the airfield road at Haiphong together.",
+  "zh": "双方共同把守着海防机场公路上的哨卡。"
+ },
+ "je_te_vietnam_talks_news_2": {
+  "en": "Hanoi won't sign without the word independence.",
+  "zh": "没有“独立”二字，河内就不会签字。"
+ },
+ "je_te_vietnam_talks_news_3": {
+  "en": "French troops landed in the north without an agreement.",
+  "zh": "法军未经协议便在北方登陆。"
+ },
+ "je_te_vietnam_talks_news_4": {
+  "en": "The high commissioner has proclaimed a republic in Saigon, and Hanoi calls it a breach of faith.",
+  "zh": "高级专员在西贡宣布成立一个共和国，河内称之为背信弃义。"
+ },
+ "je_te_vietnam_talks_news_5": {
+  "en": "Paris stopped the high commissioner's republic in Saigon. Hanoi has noticed.",
+  "zh": "巴黎叫停了高级专员在西贡的共和国。河内注意到了。"
+ },
+ "je_te_vietnam_talks_news_6": {
+  "en": "The south voted to join Vietnam, and has joined it.",
+  "zh": "南方投票决定并入越南，并且已经并入。"
+ },
+ "je_te_vietnam_talks_news_7": {
+  "en": "The south voted to stay out of Vietnam. Hanoi disputes the count.",
+  "zh": "南方投票决定留在越南之外。河内对计票结果提出异议。"
+ },
+ "je_te_vietnam_talks_news_8": {
+  "en": "The conference in France ended with a stopgap agreement on customs, schools and currency.",
+  "zh": "在法国召开的会议最终就关税、学校和货币达成了一项权宜协定。"
+ },
+ "je_te_vietnam_talks_news_9": {
+  "en": "France has put a treaty on the table.",
+  "zh": "法国已经把一份条约摆上了桌面。"
+ },
+ "je_te_vietnam_talks_reason": {
+  "en": "France and the government in Hanoi are talking about what Vietnam is to be. The talks move by #v [GetPlayer.MakeScope.ScriptValue('te_vietnam_drift')|+=0]#! a month:\\n• −2 while the high commissioner has a free hand in Saigon\\n• −1 while the Vietnamese militias are armed\\n• −1 while generals sit in the French government\\n• +1 while Trade Unions or communists sit in the French government\\n• +1 at relations of 20 or more, −1 at −40 or less\\n\\nWhen the talks reach 70, a treaty can be signed. When they fall to 35, the next clash can bring an ultimatum.",
+  "zh": "法国与河内政府正在商谈越南的前途。会谈每月变动#v [GetPlayer.MakeScope.ScriptValue('te_vietnam_drift')|+=0]#!点：\\n• 高级专员在西贡可自行其是时，−2\\n• 越南民兵持有武器时，−1\\n• 法国政府中有将军时，−1\\n• 法国政府中有工会或共产党人时，+1\\n• 关系达到20或以上时+1，在−40或以下时−1\\n\\n会谈达到70时，可以签订条约。降到35时，下一次冲突可能招来最后通牒。"
+ },
+ "je_te_vietnam_war": {
+  "en": "The War in Indochina",
+  "zh": "印度支那战争"
+ },
+ "je_te_vietnam_war_end_2": {
+  "en": "France has left, and Vietnam is one independent country.",
+  "zh": "法国已经离开，越南成为一个统一的独立国家。"
+ },
+ "je_te_vietnam_war_end_3": {
+  "en": "France has won. Vietnam is its protectorate.",
+  "zh": "法国赢了。越南是它的受保护国。"
+ },
+ "je_te_vietnam_war_end_4": {
+  "en": "Vietnam has won. It is one independent country.",
+  "zh": "越南赢了。它是一个统一的独立国家。"
+ },
+ "je_te_vietnam_war_end_5": {
+  "en": "Vietnam is divided at the 17th parallel until elections, which are due in two years.",
+  "zh": "越南以北纬17度线分治，直到两年后举行选举。"
+ },
+ "je_te_vietnam_war_end_6": {
+  "en": "Events have overtaken the war in Indochina.",
+  "zh": "时局的发展已经使印度支那战争失去意义。"
+ },
+ "je_te_vietnam_war_end_7": {
+  "en": "The war has ended without a winner, and each side keeps what it held.",
+  "zh": "战争没有胜者便结束了，双方各自保有原先占据的地方。"
+ },
+ "je_te_vietnam_war_news_0": {
+  "en": "The government in Hanoi has taken up arms against France.",
+  "zh": "河内政府已经拿起武器反抗法国。"
+ },
+ "je_te_vietnam_war_news_21": {
+  "en": "France has set up a State of Vietnam in Saigon, under the former emperor.",
+  "zh": "法国在西贡扶植前皇帝，建立了越南国。"
+ },
+ "je_te_vietnam_war_news_22": {
+  "en": "Foreign arms are reaching the government in Hanoi's army.",
+  "zh": "外国武器正在运抵河内政府的军队手中。"
+ },
+ "je_te_vietnam_war_news_23": {
+  "en": "The United States is paying for part of the French war.",
+  "zh": "美国正在为法国的战争支付部分军费。"
+ },
+ "je_te_vietnam_war_news_24": {
+  "en": "One side has proposed a conference.",
+  "zh": "有一方提议召开会议。"
+ },
+ "je_te_vietnam_war_news_25": {
+  "en": "The last attempt at a conference came to nothing.",
+  "zh": "上一次召开会议的尝试无果而终。"
+ },
+ "je_te_vietnam_war_news_30": {
+  "en": "An armistice has been agreed. It takes effect when the fighting stops, within a few months.",
+  "zh": "停战协定已经达成。几个月内战斗停止后即告生效。"
+ },
+ "je_te_vietnam_war_reason": {
+  "en": "France and Vietnam are at war over who governs Vietnam. Holding land doesn't end it: one side gives up, or both agree to an armistice at a conference. After a year of war either side can propose one.",
+  "zh": "法国和越南为由谁统治越南而交战。占领土地并不能结束战争：要么一方认输，要么双方在会议上同意停战协定。开战一年后，任何一方都可以提议召开会议。"
+ },
+ "te_vietnam.1.a": {
+  "en": "Offer them a free state in our union, and the vote.",
+  "zh": "允其为联邦内的自由邦，并举行投票。"
+ },
+ "te_vietnam.1.b": {
+  "en": "Recognize Vietnam. We aren't going back.",
+  "zh": "承认越南。我们不回去了。"
+ },
+ "te_vietnam.1.c": {
+  "en": "The fleet sails. We have nothing to sign.",
+  "zh": "舰队出发。我们没什么可签的。"
+ },
+ "te_vietnam.1.d": {
+  "en": "We hold the south of Vietnam. The north is run from Hanoi by a republic that declared its independence last September, and Chinese troops still occupy it. China has agreed to leave, and our transports are on their way to take its place. The government in Hanoi is ready to talk before they arrive. It asks for recognition and for a vote on whether the south belongs to Vietnam.",
+  "zh": "我们控制着越南南部。北部由一个去年9月宣布独立的共和国在河内治理，中国军队仍占领着那里。中国已同意撤出，我们的运输船正开往那里接防。河内政府愿意在船队抵达之前谈判。它要求我们承认，并就南部是否属于越南举行投票。"
+ },
+ "te_vietnam.1.f": {
+  "en": "From the commander of the expeditionary corps to the minister, by cipher.\\n\\nThe transports can enter the river only at the top of the tide, which leaves us three mornings. The Chinese on the quays have no orders about us, and may shoot. If Hanoi also shoots we can take the port, but I couldn't promise you the road to the capital, or the bridge on it. There are French families in the city who have been shut in their streets since the autumn. I would rather land with a signature in my pocket. Please let me know what we may sign.",
+  "zh": "远征军司令致部长，密电。\\n\\n运输船只能在高潮时进入河道，因此我们只有三个早晨可用。码头上的中国军队没有接到关于我们的命令，可能开火。假如河内也开火，我们能拿下港口，但通往首都的公路和路上的桥，我不敢向您担保。城里有些法国家庭自秋天起就被困在自己的街区里。我宁愿口袋里揣着一纸签字登陆。请告知我们可以签什么。"
+ },
+ "te_vietnam.1.t": {
+  "en": "The Fleet Off Haiphong",
+  "zh": "海防外海的舰队"
+ },
+ "te_vietnam.10.a": {
+  "en": "File it with the others.",
+  "zh": "与其他信件一并归档。"
+ },
+ "te_vietnam.10.b": {
+  "en": "Tell Paris to stop, and to keep talking.",
+  "zh": "告诉巴黎停手，继续谈。"
+ },
+ "te_vietnam.10.d": {
+  "en": "The president in Hanoi has written to us again. The French have delivered an ultimatum, and the letter asks us to put to France the principles that we wrote into the Atlantic Charter. Our officers worked with these people against Japan and liked them. The European desk points out that France is the country we are counting on in Europe, and that Hanoi's leaders have friends in Moscow.",
+  "zh": "河内的主席又给我们写信了。法国人送去了最后通牒，信中请求我们向法国提出我们自己写进大西洋宪章的那些原则。我们的军官曾与这些人一起抗日，对他们颇有好感。欧洲事务部门则指出，法国是我们在欧洲倚重的国家，而河内的领导人在莫斯科有朋友。"
+ },
+ "te_vietnam.10.f": {
+  "en": "Office memorandum. Subject: correspondence from Hanoi.\\n\\nThe file holds several earlier letters to the President. None was answered. Two carry the note \\\"no action\\\", and one was sent to the Far Eastern office, which sent it to the European office, which sent it back.\\n\\nThe present letter quotes our Declaration of Independence. The quotation is accurate.\\n\\nThe desk recommends that we don't reply, as a reply would tell the writer that the letters arrive. The undersigned wishes it recorded that the last Americans to visit Hanoi were given a dinner.",
+  "zh": "办公备忘录。事由：河内来函。\\n\\n卷宗内存有此前致总统的数封信件，均未作复。两封批有“不予处理”，一封转交远东事务处，远东处转欧洲事务处，欧洲处又退了回来。\\n\\n本次来函引用我国《独立宣言》。引文无误。\\n\\n主管科建议不予答复，因为答复即等于告知写信人信件已送达。签署人希望记录在案：上一批访问河内的美国人受到了宴请。"
+ },
+ "te_vietnam.10.t": {
+  "en": "Letters From Hanoi",
+  "zh": "河内来信"
+ },
+ "te_vietnam.11.a": {
+  "en": "Leave the cities. We fight from the hills.",
+  "zh": "放弃城市。我们进山抗战。"
+ },
+ "te_vietnam.11.b": {
+  "en": "Hold Hanoi, whatever it costs.",
+  "zh": "不惜一切代价守住河内。"
+ },
+ "te_vietnam.11.d": {
+  "en": "The war has begun. In Hanoi our people are fighting from house to house behind walls of furniture, to hold the French while the government gets out. The plan is to give up the cities, move everything that can be carried into the hills of the northwest, and wear the enemy down from there. Some commanders want to hold Hanoi, where the world can see us.",
+  "zh": "战争开始了。在河内，我们的人靠家具垒成的墙挨屋抵抗，拖住法军，好让政府脱身。计划是放弃城市，把一切搬得动的东西运进西北山区，从那里消耗敌人。一些指挥官想守住河内，让全世界看得见我们。"
+ },
+ "te_vietnam.11.f": {
+  "en": "The press went in eleven pieces. The heaviest was the bed, which eight men carried on poles, and they changed over at each kilometer stone because after that nobody's shoulder was any good. The type went in rice baskets, a letter to a basket, with a boy walking beside each one so that they couldn't be mixed up. At the second ferry the boy with the \\\"n\\\" fell in, and was pulled out still holding his basket by the rim. They set the machine up again under a roof of palm leaves, and printed a page to see what was missing.",
+  "zh": "印刷机拆成十一件运走。最重的是机座，八个人用杠子抬着，每过一块里程碑就换一班，因为到那时谁的肩膀都不顶用了。铅字装在米筐里，一个字母一筐，每筐旁边走一个男孩，免得弄混。在第二个渡口，管“n”的男孩掉进水里，被拉上来时手里还抓着筐沿。他们在棕榈叶顶棚下重新架起机器，印了一页，看看缺了什么。"
+ },
+ "te_vietnam.11.t": {
+  "en": "The Road to the Hills",
+  "zh": "进山之路"
+ },
+ "te_vietnam.12.a": {
+  "en": "Bring him home as head of a State of Vietnam.",
+  "zh": "迎他回国，出任越南国元首。"
+ },
+ "te_vietnam.12.b": {
+  "en": "Emperors don't end wars. Talk to Hanoi.",
+  "zh": "皇帝结束不了战争。同河内谈。"
+ },
+ "te_vietnam.12.c": {
+  "en": "We need regiments, and we have a colony already.",
+  "zh": "我们需要的是团，殖民地我们已经有了。"
+ },
+ "te_vietnam.12.d": {
+  "en": "The former emperor, who gave up his throne to the republic in Hanoi, now lives abroad and is tired of hotels. He could lead a Vietnamese state that isn't Hanoi's, with a flag, an army and a seat in our union. The south would belong to it, which we refused to give to the other side. We would be fighting for a Vietnamese government, and could ask the Americans to notice.",
+  "zh": "当年把皇位让给河内共和国的前皇帝，如今住在国外，住旅馆住腻了。他可以领导一个不归河内的越南国家，有国旗、有军队，在我们的联盟里有一席之地。南部将归这个国家，而此前我们不肯把它交给对方。这样一来，我们就是在为一个越南政府而战，可以请美国人注意了。"
+ },
+ "te_vietnam.12.f": {
+  "en": "Heard on the terrace of a Saigon hotel.\\n\\nA rubber broker: \\\"An emperor is good for prices.\\\"\\n\\nA lieutenant on leave: \\\"Will he bring any battalions?\\\"\\n\\nA lawyer who had been asked to be a minister: \\\"I've asked them which ministry has a door I can lock without a Frenchman having the other key.\\\"\\n\\nA waiter, asked for his opinion by the lieutenant: \\\"He was emperor when I was a boy, sir, and he was very good at tennis.\\\"\\n\\nThe broker again: \\\"You see? Everybody has heard of him.\\\"",
+  "zh": "西贡一家旅馆的露台上听到的话。\\n\\n橡胶掮客：“有个皇帝，对行情有好处。”\\n\\n休假中的中尉：“他能带几个营来？”\\n\\n一位被请去当部长的律师：“我问过他们，哪个部有扇门，我锁上以后法国人没有另一把钥匙。”\\n\\n侍者，应中尉之请发表意见：“先生，我小时候他就当皇帝了，网球打得很好。”\\n\\n掮客又开口：“瞧见没有？人人都听说过他。”"
+ },
+ "te_vietnam.12.t": {
+  "en": "The Emperor Abroad",
+  "zh": "流寓海外的皇帝"
+ },
+ "te_vietnam.13.a": {
+  "en": "Recognize them, and send what they ask for.",
+  "zh": "承认他们，要什么送什么。"
+ },
+ "te_vietnam.13.b": {
+  "en": "Recognize them. We need our guns.",
+  "zh": "承认他们。枪炮我们自己要用。"
+ },
+ "te_vietnam.13.c": {
+  "en": "It isn't our war.",
+  "zh": "这不是我们的战争。"
+ },
+ "te_vietnam.13.d": {
+  "en": "The government of Vietnam has been fighting France for two years from the hills, and it has asked us for recognition and arms. Its leaders are communists, and its people have carried on the war mostly with captured rifles. Sending guns would cost us money and any goodwill that we have in Paris. Recognition by itself would cost less, and they would remember that it was all we sent.",
+  "zh": "越南政府在山区与法国作战已有两年，现在向我们请求承认和武器。其领导人是共产党人，其军民打仗主要靠缴获的步枪。送枪要花钱，还会耗掉我们在巴黎的好感。单给承认花费较少，但他们会记得我们只送了这个。"
+ },
+ "te_vietnam.13.f": {
+  "en": "What the Vietnamese comrades ask for, with their remarks:\\n\\nMortars, because a mortar can be carried by four people and a field gun can't.\\nShells of one caliber only, whichever we have most of, as the porters can't read the crates in the dark.\\nTrucks if there are any. If there are none, bicycles, which take 200 kilograms when the saddle is off and a pole is lashed to the handlebar.\\nQuinine.\\nPaper, for schoolbooks.\\nNo advisers over fifty, on account of the paths.",
+  "zh": "越南同志开列的需求及其附注：\\n\\n迫击炮，因为一门迫击炮四个人就能抬走，野战炮不行。\\n炮弹只要一种口径，哪种最多给哪种，因为挑夫在黑夜里看不清箱上的字。\\n卡车，如果有的话。没有的话就给自行车，拆掉车座，车把上绑一根杆子，能驮200公斤。\\n奎宁。\\n纸，印课本用。\\n不要五十岁以上的顾问，因为山路难走。"
+ },
+ "te_vietnam.13.t": {
+  "en": "A Request From the Hills",
+  "zh": "山里来的请求"
+ },
+ "te_vietnam.14.a": {
+  "en": "Pay. They're holding a line for us.",
+  "zh": "出钱。他们在替我们守一道防线。"
+ },
+ "te_vietnam.14.b": {
+  "en": "No money. Hold a conference.",
+  "zh": "钱不给。召开会议。"
+ },
+ "te_vietnam.14.c": {
+  "en": "It's France's war, and France can pay for it.",
+  "zh": "这是法国的战争，让法国自己掏钱。"
+ },
+ "te_vietnam.14.d": {
+  "en": "France is spending more on its war in Vietnam than it can afford, and has asked us to pay for part of it. Paris says that this has stopped being a colonial war, since the enemy is communist. The Pentagon would like the French army kept in Europe, and thinks that paying is the way to get it back there. Others here say that we'd be buying a share in somebody else's empire.",
+  "zh": "法国在越南战争上的开支超出了它的负担能力，要求我们分担一部分。巴黎说这已不再是殖民战争，因为敌人是共产党。五角大楼希望法军留在欧洲，认为出钱是让它回到欧洲的办法。国内另一些人说，我们这是花钱入股别人的帝国。"
+ },
+ "te_vietnam.14.f": {
+  "en": "Questions put to the French military mission, with the answers received.\\n\\nHow long will the equipment be needed? Until the end.\\n\\nWhen is the end expected? After the next dry season. This was also the answer last year.\\n\\nWill the equipment be given to Vietnamese troops? Some of it will, when there are officers to sign for it.\\n\\nWhat should we tell Congress that it is for? The mission suggests \\\"Indochina\\\". It asks us to avoid the word \\\"colony\\\".\\n\\nAre there any spare parts left from the last shipment? The mission will check.",
+  "zh": "向法国军事代表团提出的问题及所得答复。\\n\\n这批装备需用多久？用到结束。\\n\\n预计何时结束？下一个旱季之后。去年的答复也是这个。\\n\\n装备会交给越南部队吗？一部分会，等有军官签收的时候。\\n\\n我们应当告诉国会这钱用在何处？代表团建议说“印度支那”。它请我们避免使用“殖民地”一词。\\n\\n上一批运到的物资可还有备件剩下？代表团将查一查。"
+ },
+ "te_vietnam.14.t": {
+  "en": "The Bill for Indochina",
+  "zh": "印度支那的账单"
+ },
+ "te_vietnam.15.a": {
+  "en": "Ask for a conference.",
+  "zh": "要求召开会议。"
+ },
+ "te_vietnam.15.b": {
+  "en": "One more plan, and one more general.",
+  "zh": "再来一个计划，再换一个将军。"
+ },
+ "te_vietnam.15.c": {
+  "en": "Let Saigon's own army do the fighting.",
+  "zh": "让西贡自己的军队去打。"
+ },
+ "te_vietnam.15.d": {
+  "en": "The war in Vietnam doesn't end, and people have found a name for it. Conscripts aren't sent there, so it is fought by professionals, legionnaires and Africans, and most of the country hears of it only when the budget is read. The dockers do hear of it, because they load the ships. The generals have a new plan, as they did last time.",
+  "zh": "越南战争没完没了，人们给它起了个名字。义务兵不派往那里，打仗的是职业军人、外籍军团和非洲士兵，国内大多数人只在审议预算时才听说这场战争。码头工人倒是知道，因为装船的是他们。将军们有了新计划，和上次一样。"
+ },
+ "te_vietnam.15.f": {
+  "en": "To the editor. My son is a sergeant in Tonkin. I don't write about politics, and my husband says I shouldn't write at all. I would only like your newspaper to know that when his battalion came through Marseille the coffins were unloaded at night, and we were asked to use the other gate. On the tram home a man told me that I ought to be ashamed of the war. I said that I'd never been asked about it. If the government has a reason for its being so far away and so long, I would like to see it printed, on any page.",
+  "zh": "编辑先生：我儿子是驻东京地区的一名中士。我不议论政治，我丈夫说我根本不该写信。我只想让贵报知道，他那个营路过马赛时，棺材是夜里卸下来的，还让我们走另一个门。回家的电车上，一个男人对我说，我应该为这场战争感到羞耻。我说从来没有人问过我的意见。如果政府对它为什么打得这么远、这么久有个理由，我愿意看到它印出来，登在哪一版都行。"
+ },
+ "te_vietnam.15.t": {
+  "en": "The Dirty War",
+  "zh": "肮脏的战争"
+ },
+ "te_vietnam.16.a": {
+  "en": "We'll come and hear them out.",
+  "zh": "我们去，听听他们怎么说。"
+ },
+ "te_vietnam.16.b": {
+  "en": "Not while there is still something to win.",
+  "zh": "还有可争取的东西，现在不去。"
+ },
+ "te_vietnam.16.d": {
+  "en": "The other side has told us, through a neutral embassy, that it would come to a conference on the war in Vietnam. It asks for no conditions beforehand and promises nothing. Going would tell our soldiers that the end is being arranged somewhere else. Staying away means another year like the last one.",
+  "zh": "对方通过一个中立国使馆告诉我们，愿意出席一次关于越南战争的会议。它不提任何先决条件，也不作任何承诺。出席会让我们的士兵觉得，结局正在别处安排。不出席则意味着再过一年同去年一样的日子。"
+ },
+ "te_vietnam.16.f": {
+  "en": "\\\"They'll meet us in a neutral city. They don't mind which.\\\"\\n\\n\\\"Do they say what they want?\\\"\\n\\n\\\"They say that they're prepared to listen.\\\"\\n\\n\\\"That is what we said when we asked them.\\\"\\n\\n\\\"Yes. I think they have kept the letter.\\\"\\n\\n\\\"How many delegates?\\\"\\n\\n\\\"Nine. They ask that there should be no shared entrance.\\\"\\n\\n\\\"And the fighting, while we talk?\\\"\\n\\n\\\"It goes on. They were clear about that, and I didn't think you'd want me to argue.\\\"",
+  "zh": "“他们愿意在一个中立城市同我们见面。哪个城市都行。”\\n\\n“他们说没说想要什么？”\\n\\n“他们说准备听一听。”\\n\\n“我们邀请他们的时候就是这么说的。”\\n\\n“是的。我想他们把那封信留着呢。”\\n\\n“代表几个人？”\\n\\n“九个。他们要求双方不走同一个入口。”\\n\\n“谈的时候，仗呢？”\\n\\n“照打。这一点他们说得很清楚，我想您不会要我去争。”"
+ },
+ "te_vietnam.16.t": {
+  "en": "A Place at the Table",
+  "zh": "会议桌上的一席"
+ },
+ "te_vietnam.17.a": {
+  "en": "Offer them the north, and a line at the 17th parallel.",
+  "zh": "把北部给他们，以北纬17度线为界。"
+ },
+ "te_vietnam.17.b": {
+  "en": "Leave Vietnam to the Vietnamese.",
+  "zh": "越南的事留给越南人。"
+ },
+ "te_vietnam.17.c": {
+  "en": "Walk out. We can do better in the field.",
+  "zh": "退场。战场上能拿到更多。"
+ },
+ "te_vietnam.17.d": {
+  "en": "The conference on Vietnam has begun, and the generals of both sides have been bent over the same map for a week. They have agreed that the armies must be pulled apart, and that a line is easier to police than a patchwork. If Hanoi takes the north and a separate government the south, with elections in two years to join them again, we could leave with something. We could also just leave.",
+  "zh": "关于越南的会议已经开幕，双方将军俯身在同一张地图上已有一个星期。他们一致认为必须把两军隔开，而一条线比犬牙交错的地盘容易监管。如果河内得北部，另一个政府得南部，两年后举行选举重新合并，我们可以带着点什么离开。我们也可以干脆一走了之。"
+ },
+ "te_vietnam.17.f": {
+  "en": "The map had come from a school, and somebody had to rub out the rice yields first. They started with a colonel's pencil at the 13th parallel, and it moved up by a river each afternoon. A Vietnamese officer with a bad cough held the ruler. On the fourth day a French captain remarked that he had been shot at from the hill under his thumb. The officer looked, coughed, and said that he remembered the hill, and that it had no water. After this they went rather faster. The line crossed one railroad, one highway and a village, and they agreed that the village could be asked later.",
+  "zh": "地图是从一所学校借来的，先得有人把上面的水稻产量擦掉。他们从北纬13度线起，用一位上校的铅笔画线，每天下午往北推过一条河。一名咳得厉害的越南军官扶着尺子。第四天，一名法军上尉说，他拇指下面那座山上有人朝他开过枪。那军官看了看，咳了几声，说他记得那座山，山上没有水。此后进展快多了。那条线穿过一条铁路、一条公路和一个村子，大家同意村子的意见以后可以再问。"
+ },
+ "te_vietnam.17.t": {
+  "en": "The Conference Table",
+  "zh": "会议桌"
+ },
+ "te_vietnam.18.a": {
+  "en": "Take the north. The rest will vote.",
+  "zh": "先拿北部。其余的让投票决定。"
+ },
+ "te_vietnam.18.b": {
+  "en": "We fought for all of it, and we'll have it.",
+  "zh": "我们为全国而战，就要全国。"
+ },
+ "te_vietnam.18.d": {
+  "en": "The French offer us the north of the country and an army that goes home. The south would have its own government until elections in two years, and everyone expects us to win those. Our people in the south hold whole provinces and would have to give them up. Our friends abroad advise us to take it. None of them can say what happens if the elections aren't held.",
+  "zh": "法国人提出把北部交给我们，军队撤回本国。南部在两年后的选举之前自有政府，人人都认为选举我们会赢。我们在南部的人控制着整省整省的地方，将不得不放弃。国外的朋友劝我们接受。如果选举不举行会怎样，他们谁也说不上来。"
+ },
+ "te_vietnam.18.f": {
+  "en": "We are the last village before the river. The officer who came to explain it was polite, and drew it for us in the dust. This bank is one zone and that bank is another, for two years. I asked him about the fields, because ours are over there. He wrote that down. My brother is going north with his company and has left me his good knife. He held up two fingers from the boat, and everyone on the bank was doing it, so that you'd have thought they were all ordering beer. I've put his rice in the jar with the lid. It keeps for two years if it stays dry.",
+  "zh": "我们是河这边最后一个村子。来解释的那个军官很客气，在地上画给我们看。两年之内，这边岸是一个区，那边岸是另一个区。我问他田怎么办，因为我们的田在对岸。他记了下来。我哥哥随连队北上，把他那把好刀留给了我。他在船上伸出两个指头，岸上人人都跟着伸，你还以为大家都在叫啤酒呢。我把他那份米装进了带盖的坛子。只要不受潮，能放两年。"
+ },
+ "te_vietnam.18.t": {
+  "en": "The Seventeenth Parallel",
+  "zh": "北纬十七度线"
+ },
+ "te_vietnam.19.a": {
+  "en": "There will be no elections with Hanoi.",
+  "zh": "不同河内举行任何选举。"
+ },
+ "te_vietnam.19.b": {
+  "en": "Hold them, and accept what they say.",
+  "zh": "举行选举，接受结果。"
+ },
+ "te_vietnam.19.c": {
+  "en": "Ask for two more years.",
+  "zh": "要求再宽限两年。"
+ },
+ "te_vietnam.19.d": {
+  "en": "Two years ago the conference promised elections to join the two Vietnams again. We never signed that promise. Hanoi has written to propose a date, and expects to win: it has more people than we do, and it counts its own votes. Refusing will be called a breach of the agreement by everyone who did sign it. Our friends abroad would understand.",
+  "zh": "两年前，会议承诺举行选举，让两个越南重新合一。我们从未在那项承诺上签字。河内来函提议日期，并预料自己会赢：它人口比我们多，而且由它自己计票。凡签过字的各方，都会把拒绝称为违反协定。我们国外的朋友会理解的。"
+ },
+ "te_vietnam.19.d_again": {
+  "en": "The two years that we asked for are over, and Hanoi has written again to propose a date for elections to join the two Vietnams. We never signed the promise to hold them. Hanoi expects to win: it has more people than we do, and it counts its own votes. Refusing will be called a breach of the agreement by everyone who did sign it. Our friends abroad would understand.",
+  "zh": "我们要求的两年期限已到，河内再次来函，提议两个越南举行合并选举的日期。我们从未在举行选举的承诺上签字。河内预料自己会赢：它人口比我们多，而且由它自己计票。凡签过字的各方，都会把拒绝称为违反协定。我们国外的朋友会理解的。"
+ },
+ "te_vietnam.19.f": {
+  "en": "Asked in the market at Hue whether there should be elections.\\n\\nA cloth seller: \\\"My sister is on the other side. If I vote, will they let her visit?\\\"\\n\\nA Catholic from Tonkin, who came south with her parish: \\\"I've voted already, with my feet.\\\"\\n\\nA student: \\\"Of course there should. I'd like to know who'll be holding the box.\\\"\\n\\nA policeman: \\\"Nobody here is interested in elections.\\\"\\n\\nThe student, when the policeman had passed: \\\"Put me down as a cloth seller.\\\"",
+  "zh": "在顺化市场上询问是否应当举行选举。\\n\\n卖布的：“我妹妹在那边。我要是投了票，他们会让她回来看看吗？”\\n\\n一个随本堂区南迁的东京地区天主教徒：“我早投过票了，用脚投的。”\\n\\n一个学生：“当然应该。我倒想知道票箱由谁拿着。”\\n\\n一个警察：“这儿没人对选举感兴趣。”\\n\\n警察走过去以后，那学生说：“记我是卖布的。”"
+ },
+ "te_vietnam.19.t": {
+  "en": "The Elections of Two Vietnams",
+  "zh": "两个越南的选举"
+ },
+ "te_vietnam.2.a": {
+  "en": "Sign. They can land, and they will leave.",
+  "zh": "签字。让他们登陆，他们终会离开。"
+ },
+ "te_vietnam.2.b": {
+  "en": "We will sign when it says independence.",
+  "zh": "写明独立，我们才签。"
+ },
+ "te_vietnam.2.c": {
+  "en": "No French soldier lands in Tonkin.",
+  "zh": "不许一个法国兵踏上东京地区。"
+ },
+ "te_vietnam.2.d": {
+  "en": "France will recognize Vietnam as a free state with its own government, army and finances, inside a French Union. It will let the south vote on joining us. In return its troops land in the north without a fight and stay for five years. The word independence isn't in the text. Our soldiers have few rifles, and Tonkin has barely come through a famine.",
+  "zh": "法国将承认越南为法兰西联盟内的自由邦，拥有自己的政府、军队和财政。它将允许南部投票决定是否加入我们。作为回报，法军不经战斗在北部登陆，并驻留五年。文本里没有“独立”这个词。我们的士兵缺少步枪，东京地区刚刚熬过一场饥荒。"
+ },
+ "te_vietnam.2.f": {
+  "en": "Little sister, I went to the theater square with the whole school to hear the government explain itself. It said we would have the French for five years, and that the Chinese had once stayed for a thousand. People were quiet for a while after that. Then somebody near the steps asked who would count the five years, and nobody on the platform answered him. My headmaster thinks it is a clever paper. My eldest pupils have stopped coming to class and are drilling with bamboo poles by the lake. Send thread if you can find any.",
+  "zh": "小妹，我同全校师生一起到剧院广场听政府解释。政府说，法国人要在我们这里待五年，而中国人从前一待就是一千年。人群静了好一阵。后来台阶附近有人问，这五年由谁来数，台上没有人回答他。我们校长认为这是一纸高明的文书。我最大的几个学生已经不来上课，在湖边拿竹竿操练。要是能找到线，寄些来。"
+ },
+ "te_vietnam.2.t": {
+  "en": "The Fifteen Thousand",
+  "zh": "一万五千人"
+ },
+ "te_vietnam.3.a": {
+  "en": "Proclaim it. Saigon has always been ours.",
+  "zh": "宣告成立。西贡一向是我们的。"
+ },
+ "te_vietnam.3.b": {
+  "en": "Forbid it. The south is for the talks to settle.",
+  "zh": "禁止。南部问题留给会谈解决。"
+ },
+ "te_vietnam.3.c": {
+  "en": "Hold a vote in the south now, and keep to the result.",
+  "zh": "现在就在南部投票，并遵从结果。"
+ },
+ "te_vietnam.3.d": {
+  "en": "Our high commission in Saigon hasn't waited for the vote on the south. It has found a doctor to be president and a council of planters and notables to elect them, and wants to proclaim a Republic of Cochinchina while Hanoi's delegation is on its way to Paris. The settlers and the rubber companies support the idea. Hanoi will say that we have broken our word.",
+  "zh": "我们驻西贡的高级专员公署没有等南部投票。它找了一位医生当总统，又找了一个由种植园主和绅士组成的议会来选举他们，想趁河内代表团赴巴黎途中宣告成立交趾支那共和国。移民和橡胶公司支持这个主意。河内会说我们言而无信。"
+ },
+ "te_vietnam.3.d_unsigned": {
+  "en": "Our high commission in Saigon has a plan for the south. It has found a doctor to be president and a council of planters and notables to elect them, and wants to proclaim a Republic of Cochinchina before Hanoi's delegation reaches Paris. The settlers and the rubber companies support the idea. We have signed nothing with Hanoi, but it counts the south as part of Vietnam.",
+  "zh": "我们驻西贡的高级专员公署对南部有个计划。它找了一位医生当总统，又找了一个由种植园主和绅士组成的议会来选举他们，想在河内代表团抵达巴黎之前宣告成立交趾支那共和国。移民和橡胶公司支持这个主意。我们没有同河内签过任何东西，但河内认为南部是越南的一部分。"
+ },
+ "te_vietnam.3.f": {
+  "en": "Wanted for the ceremony, by the end of the week:\\n\\nA flag, since the one proposed on Monday turned out to belong to a shipping line.\\nForty chairs for the council, which has no hall yet and will meet in the opera.\\nA national anthem, to be short, because the band has three days to learn it.\\nTwo translators, as the president's speech was written in French.\\nA decree saying what the new republic may do without asking the high commissioner. The legal office reports that it has nothing to put in it so far.",
+  "zh": "典礼所需，本周末前备齐：\\n\\n国旗一面，因为星期一提出的那面原来是一家轮船公司的旗子。\\n椅子四十把，供议会使用；议会尚无会场，将在歌剧院开会。\\n国歌一首，须简短，因为乐队只有三天学习。\\n翻译两名，因为总统的演说是用法文写的。\\n法令一道，写明新共和国不请示高级专员可以做哪些事。法律处报告说，目前尚无内容可写。"
+ },
+ "te_vietnam.3.t": {
+  "en": "A Republic in Saigon",
+  "zh": "西贡的共和国"
+ },
+ "te_vietnam.4.a": {
+  "en": "Sign what we have agreed. The rest can wait.",
+  "zh": "先签已议定的，其余以后再说。"
+ },
+ "te_vietnam.4.b": {
+  "en": "Offer a real treaty, for the whole country.",
+  "zh": "提出一个涵盖全国的真正条约。"
+ },
+ "te_vietnam.4.c": {
+  "en": "Send them home. This is going nowhere.",
+  "zh": "送他们回去。谈不出结果的。"
+ },
+ "te_vietnam.4.d": {
+  "en": "The Vietnamese delegation has been in the palace at Fontainebleau all summer, and the conference has settled the schools, the customs and the currency, and nothing else. The delegates won't sign without the south, and won't give up a foreign ministry of their own. They are packing. Their president has stayed behind in Paris and will still put a signature to something.",
+  "zh": "越南代表团整个夏天都待在枫丹白露的宫殿里，会议解决了学校、海关和货币问题，此外一无所成。代表们不拿到南部不肯签字，也不肯放弃自己的外交部。他们正在收拾行李。他们的主席留在了巴黎，仍愿意在某个文件上签字。"
+ },
+ "te_vietnam.4.d_voted": {
+  "en": "The Vietnamese delegation has been in the palace at Fontainebleau all summer, and the conference has settled the schools, the customs and the currency, and nothing else. The south has already voted to join Vietnam, so nobody argues about that anymore. The delegates won't give up a foreign ministry of their own. They are packing. Their president has stayed behind in Paris and will still put a signature to something.",
+  "zh": "越南代表团整个夏天都待在枫丹白露的宫殿里，会议解决了学校、海关和货币问题，此外一无所成。南部已经投票决定加入越南，这件事再没有人争论。代表们不肯放弃自己的外交部。他们正在收拾行李。他们的主席留在了巴黎，仍愿意在某个文件上签字。"
+ },
+ "te_vietnam.4.f": {
+  "en": "\\\"Then we agree on customs.\\\"\\n\\n\\\"We agree on a customs union. You have written customs regime.\\\"\\n\\n\\\"It's the same thing.\\\"\\n\\n\\\"If it's the same thing, you can take ours.\\\"\\n\\n\\\"I would have to telephone.\\\"\\n\\n\\\"You telephoned about 'free' in July.\\\"\\n\\n\\\"And I was told that free was acceptable, provided it wasn't explained.\\\"\\n\\n\\\"We would like it explained.\\\"\\n\\n\\\"So would I. Shall we say customs arrangements, and leave the other matter to the ministers?\\\"",
+  "zh": "“那么关税问题我们达成一致了。”\\n\\n“我们同意的是关税同盟。您写的是关税制度。”\\n\\n“这是一回事。”\\n\\n“要是一回事，就用我们的写法。”\\n\\n“我得打个电话。”\\n\\n“‘自由’那个词您七月就打过电话了。”\\n\\n“上面答复我，‘自由’可以接受，只要不加解释。”\\n\\n“我们希望有个解释。”\\n\\n“我也希望。要不就写关税安排，另一个问题交给部长们？”"
+ },
+ "te_vietnam.4.t": {
+  "en": "The Conference at Fontainebleau",
+  "zh": "枫丹白露会议"
+ },
+ "te_vietnam.5.a": {
+  "en": "Sign it. We have one country, and time.",
+  "zh": "签字。国家统一了，时间有的是。"
+ },
+ "te_vietnam.5.b": {
+  "en": "One word is missing. Put independence in.",
+  "zh": "少了一个词。把独立写进去。"
+ },
+ "te_vietnam.5.c": {
+  "en": "We didn't leave one empire to join a union.",
+  "zh": "离开一个帝国，可不是为了加入一个联盟。"
+ },
+ "te_vietnam.5.d": {
+  "en": "France has put a treaty on the table. Vietnam would be one country from the Chinese border to the Mekong, with its own government, army and courts. It would also be a member of the French Union, with its currency and foreign policy decided together with Paris, and France would keep its bases. Our southern committees say that they haven't fought for a year to become a member of something.",
+  "zh": "法国拿出了一份条约。越南将从中国边境到湄公河成为一个国家，拥有自己的政府、军队和法院。它还将是法兰西联盟的成员，货币和外交政策与巴黎共同决定，法国保留其军事基地。我们南部的各委员会说，他们打了一年仗，不是为了当什么东西的成员。"
+ },
+ "te_vietnam.5.f": {
+  "en": "Notes on the draft, for the cabinet.\\n\\nArticle 1 gives us the south. Read it to the southern delegates first, and slowly, because they won't be listening by Article 4.\\n\\nArticle 4 lets us send envoys abroad \\\"in agreement with the Union\\\". We asked who speaks for the Union. We were told the President of the French Republic.\\n\\nArticle 9 is the bases. There are four, and the leases have no end date. The French side says that this is an oversight, and has said so in three drafts.\\n\\nArticle 12 is about archaeology and is excellent.",
+  "zh": "草案札记，呈内阁。\\n\\n第一条把南部给了我们。请先念给南部代表听，要念得慢，因为到第四条他们就不听了。\\n\\n第四条允许我们“经与联盟协议”向国外派遣使节。我们问谁代表联盟。答复是法兰西共和国总统。\\n\\n第九条是军事基地。共有四处，租约没有终止日期。法方说这是疏漏，而且三稿里都这么说。\\n\\n第十二条是关于考古的，写得极好。"
+ },
+ "te_vietnam.5.t": {
+  "en": "The French Treaty",
+  "zh": "法国的条约"
+ },
+ "te_vietnam.6.a": {
+  "en": "The union has no independent members.",
+  "zh": "联盟里没有独立的成员。"
+ },
+ "te_vietnam.6.b": {
+  "en": "Write the word, and sign.",
+  "zh": "写上那个词，签字。"
+ },
+ "te_vietnam.6.c": {
+  "en": "Offer them a vote on it in five years.",
+  "zh": "提议五年后就此投票。"
+ },
+ "te_vietnam.6.d": {
+  "en": "Hanoi accepts nearly everything in our treaty and won't sign it. It wants the text to call Vietnam independent. The colonial ministry says that a union of independent countries isn't a union, and that Algiers, Tunis and Rabat will be reading the same text. The delegation offers us bases, trade and French schools if we can bring ourselves to write the word.",
+  "zh": "河内几乎接受我们条约中的一切，却不肯签字。它要求文本称越南为独立国家。殖民地部说，由独立国家组成的联盟就不是联盟，而阿尔及尔、突尼斯市和拉巴特都会读到同一份文本。代表团表示，只要我们肯写下那个词，就给我们基地、贸易和法语学校。"
+ },
+ "te_vietnam.6.f": {
+  "en": "The secretary had typed the page four times, and each time it came back with one line struck out. One copy made Vietnam a free state. The next made it a state that would freely determine itself. Monday's called it a sovereign member, and somebody had put a question mark beside \\\"sovereign\\\" in green ink, which was the minister's color. The last left a blank and a note asking whether there was a word in Vietnamese that would do. She telephoned the School of Oriental Languages, where they told her that there was one, and spelled it.",
+  "zh": "秘书把那一页打了四遍，每次退回来都划掉一行。一稿称越南为自由邦。下一稿称它是一个将自由决定自身的国家。星期一那稿称它为主权成员，有人用绿墨水在“主权”旁画了个问号，那是部长用的颜色。最后一稿留了空白，附一张便条，问越南语里有没有可用的词。她打电话给东方语言学院，那边告诉她有一个，还拼给她听。"
+ },
+ "te_vietnam.6.t": {
+  "en": "The Missing Word",
+  "zh": "缺失的那个词"
+ },
+ "te_vietnam.7.a": {
+  "en": "Give them two hours to clear the city.",
+  "zh": "限他们两小时撤出城区。"
+ },
+ "te_vietnam.7.b": {
+  "en": "Share the customs house. It's motor oil.",
+  "zh": "共管海关。不过是机油罢了。"
+ },
+ "te_vietnam.7.c": {
+  "en": "Recall the admiral, and keep the troops in barracks.",
+  "zh": "召回海军上将，军队留在营房。"
+ },
+ "te_vietnam.7.d": {
+  "en": "Our patrol at Haiphong has seized a junk carrying contraband, and Vietnamese militia have seized the patrol. Both sides claim the harbor's customs, and there is now shooting in the streets around the station. The high commissioner's office wants to use this to teach Hanoi a lesson. The colonel on the spot has a cruiser in the river and asks what terms to give.",
+  "zh": "我们在海防的巡逻队扣押了一艘载有违禁品的帆船，越南民兵扣押了这支巡逻队。双方都主张对港口征收关税，眼下海关站周围的街道上正在交火。高级专员公署想借此给河内一个教训。现场的上校在河里有一艘巡洋舰，请示应开出什么条件。"
+ },
+ "te_vietnam.7.d_again": {
+  "en": "There is shooting at Haiphong again, on the road between the harbor and the airfield. One of our trucks was stopped at a barricade there, a sergeant and three men were killed, and our tanks then cleared the road through a village. Hanoi says that the truck fired first. The high commissioner's office says that this will go on until Hanoi is given terms with an hour written on them. The colonel on the spot would settle for posts along the road that both sides man together.",
+  "zh": "海防又响起枪声，地点在港口与机场之间的公路上。我们的一辆卡车在那里的路障前被拦下，一名中士和三名士兵被打死，随后我们的坦克穿过一个村庄打通了公路。河内说是卡车先开的枪。高级专员公署说，除非向河内提出限定时刻的条件，否则这种事不会停。现场的上校则认为，沿公路设立双方共同值守的哨所即可。"
+ },
+ "te_vietnam.7.e": {
+  "en": "Man the posts together, and exchange the prisoners.",
+  "zh": "共同值守哨所，交换俘虏。"
+ },
+ "te_vietnam.7.f": {
+  "en": "Harbor office, Haiphong. Entries for the day.\\n\\n7:10. Junk stopped at the bar, cargo declared as rice, found to be motor oil. Duty claimed by us.\\n\\n8:00. Second boat alongside. Duty claimed by them.\\n\\n8:25. Receipt books compared. Both are numbered from 1.\\n\\n9:30. Our launch towed to the other bank with its crew.\\n\\n10:45. Firing near the market. Pilot refuses to go out.\\n\\nNoon. The junk's master asks which office he should pay, as he would like to leave before dark. Told to wait. Oil still aboard.",
+  "zh": "海防港务所。当日记录。\\n\\n7:10。帆船停于沙洲外，报关货物为大米，查明为机油。我方征税。\\n\\n8:00。第二艘船靠帮。对方征税。\\n\\n8:25。核对收据簿。两本均从1号编起。\\n\\n9:30。我方汽艇连同艇员被拖往对岸。\\n\\n10:45。市场附近交火。引水员拒绝出航。\\n\\n正午。帆船船主问应向哪个机关缴税，他想在天黑前离开。告知等候。机油仍在船上。"
+ },
+ "te_vietnam.7.f_again": {
+  "en": "Report of a surveyor sent to look at the road from the harbor to the airfield.\\n\\nKilometer 1. French post. Papers asked for.\\n\\nKilometer 2. Vietnamese post. The same papers asked for, and a stamp added.\\n\\nKilometer 3. A barricade of two carts and a wardrobe. The owner of the wardrobe sits beside it and would like it back.\\n\\nKilometer 4. The truck, in the ditch. The tires are gone.\\n\\nKilometer 5. Eleven houses without roofs. A woman is cooking in the third.\\n\\nKilometer 6. Airfield. French post. Asked why the papers have a Vietnamese stamp.",
+  "zh": "一名测量员奉命查看港口至机场公路的报告。\\n\\n第1公里。法军哨所。查验证件。\\n\\n第2公里。越南哨所。查验同一批证件，并加盖一章。\\n\\n第3公里。两辆大车和一个衣柜垒成的路障。衣柜的主人坐在旁边，想要回去。\\n\\n第4公里。那辆卡车，翻在沟里。轮胎不见了。\\n\\n第5公里。十一座没有屋顶的房子。第三座里有个妇人在做饭。\\n\\n第6公里。机场。法军哨所。盘问证件上为何盖有越南的章。"
+ },
+ "te_vietnam.7.t": {
+  "en": "The Customs Boat",
+  "zh": "海关小艇"
+ },
+ "te_vietnam.7.t_again": {
+  "en": "The Airfield Road",
+  "zh": "机场公路"
+ },
+ "te_vietnam.8.a": {
+  "en": "Put out the lights. We fight.",
+  "zh": "熄灯。开战。"
+ },
+ "te_vietnam.8.b": {
+  "en": "We can't win this. Accept their terms.",
+  "zh": "打不赢的。接受他们的条件。"
+ },
+ "te_vietnam.8.c": {
+  "en": "Write to Washington first.",
+  "zh": "先给华盛顿写信。"
+ },
+ "te_vietnam.8.d": {
+  "en": "The French have given us terms: disarm the militia, hand over the police in the cities, and clear the roads they name. Their guns have already hit the port, and thousands of people are walking out of the city with what they can carry. The army's commanders say that Hanoi can be held for some weeks, and that the hills behind it can be held for years.",
+  "zh": "法国人向我们提出条件：解除民兵武装，交出城市警察，清理他们指定的公路。他们的大炮已经轰击了港口，成千上万的人带着拿得动的东西走出城去。军队指挥官们说，河内能守几个星期，而城后的群山能守许多年。"
+ },
+ "te_vietnam.8.f": {
+  "en": "The operator at the power station had been given a sheet of paper with one sentence on it and told to learn it and then burn it. He learned it easily. For three days he went on reading the dials and writing the figures in the book, and ate his rice beside the switchboard because he didn't like to be away from it. His relief came at six each evening, a cousin of his wife's, and they talked about her mother's leg. On the third evening he said that he would stay on for the night shift as well, and that the cousin ought to go to the country and take the women with him.",
+  "zh": "发电站的操作员拿到一张只写着一句话的纸条，要他记熟后烧掉。他很容易就记住了。一连三天，他照常看表盘、把数字记进簿子，在配电盘旁边吃饭，因为他不愿离开它。接班的人每晚六点来，是他妻子的一个表弟，两人聊聊她母亲的腿。第三天晚上，他说夜班也由他来上，表弟应该带着女眷到乡下去。"
+ },
+ "te_vietnam.8.t": {
+  "en": "The Ultimatum",
+  "zh": "最后通牒"
+ },
+ "te_vietnam.9.a": {
+  "en": "Offer it to Hanoi.",
+  "zh": "向河内提出。"
+ },
+ "te_vietnam.9.b": {
+  "en": "Go further, and recognize their independence.",
+  "zh": "更进一步，承认他们独立。"
+ },
+ "te_vietnam.9.c": {
+  "en": "Not yet. The terms can still improve.",
+  "zh": "还不行。条件还可以更好。"
+ },
+ "te_vietnam.9.d": {
+  "en": "The talks with Vietnam have gone better than anyone in the colonial ministry expected. The experts of both sides have a draft: Vietnam becomes one state inside the French Union, the south included, and we keep our bases, our schools and first call on its trade. The army thinks the price is too high. The finance ministry has worked out what the garrison costs and thinks it is cheap.",
+  "zh": "与越南的会谈进展之顺利，超出殖民地部任何人的预料。双方专家拟出了草案：越南连同南部成为法兰西联盟内的一个国家，我们保留基地、学校和对其贸易的优先权。军队认为代价太高。财政部算过驻军的开支，认为很便宜。"
+ },
+ "te_vietnam.9.f": {
+  "en": "Overheard in the corridor outside the committee room.\\n\\nA deputy for Cochinchina: \\\"Ask them what happens to the rubber. Go on, ask them.\\\"\\n\\nA woman from the finance ministry: \\\"I have asked. They will sell it to us.\\\"\\n\\nA general, retired: \\\"In my day it was finished in an afternoon, and there were no experts.\\\"\\n\\nAn interpreter: \\\"They're both saying the same thing about the schools. I've started translating it only once.\\\"\\n\\nThe usher: \\\"Gentlemen, the room is booked for fisheries at four.\\\"",
+  "zh": "委员会会议室外走廊上听到的话。\\n\\n交趾支那的一名议员：“问问他们橡胶怎么办。去啊，问他们。”\\n\\n财政部的一名女官员：“我问过了。他们会卖给我们。”\\n\\n一位退役将军：“我那时候，一个下午就办完了，根本没有什么专家。”\\n\\n一名译员：“关于学校，双方说的是同一回事。我现在只译一遍了。”\\n\\n传达员：“各位先生，这间屋子四点钟订给了渔业会议。”"
+ },
+ "te_vietnam.9.t": {
+  "en": "The Treaty Is Ready",
+  "zh": "条约已备妥"
+ },
+ "te_vietnam_american_arms": {
+  "en": "American Arms",
+  "zh": "美式武器"
+ },
+ "te_vietnam_american_arms_desc": {
+  "en": "The United States equips our army in Indochina.",
+  "zh": "美国为我们在印度支那的军队提供装备。"
+ },
+ "te_vietnam_bao_dai_first": {
+  "en": "Bao Dai",
+  "zh": "保大"
+ },
+ "te_vietnam_bao_dai_last": {
+  "en": "Nguyen",
+  "zh": "阮"
+ },
+ "te_vietnam_bollaert": {
+  "en": "Bollaert",
+  "zh": "博拉尔特"
+ },
+ "te_vietnam_city_war": {
+  "en": "The Battle for the Cities",
+  "zh": "城市争夺战"
+ },
+ "te_vietnam_city_war_desc": {
+  "en": "The army holds the cities, street by street.",
+  "zh": "军队逐街逐巷地坚守城市。"
+ },
+ "te_vietnam_conference_button": {
+  "en": "Propose a Conference",
+  "zh": "提议召开会议"
+ },
+ "te_vietnam_conference_button_desc": {
+  "en": "We can ask the other side to talk while the war goes on.",
+  "zh": "我们可以在战争继续的同时邀请对方谈判。"
+ },
+ "te_vietnam_emile": {
+  "en": "Émile",
+  "zh": "埃米尔"
+ },
+ "te_vietnam_envoy_button": {
+  "en": "Go to Paris in Person",
+  "zh": "亲赴巴黎"
+ },
+ "te_vietnam_envoy_button_desc": {
+  "en": "Our president can visit Paris and speak to ministers and newspapers there.",
+  "zh": "我们的主席可以访问巴黎，在那里向部长们和报界陈述立场。"
+ },
+ "te_vietnam_foreign_arms": {
+  "en": "Arms From Communist Countries",
+  "zh": "来自共产党国家的武器"
+ },
+ "te_vietnam_foreign_arms_desc": {
+  "en": "Mortars, shells and trucks come over the border.",
+  "zh": "迫击炮、炮弹和卡车越过边境运来。"
+ },
+ "te_vietnam_last_plan": {
+  "en": "One More Plan",
+  "zh": "再来一个计划"
+ },
+ "te_vietnam_last_plan_desc": {
+  "en": "A new general has promised the government that this plan will end the war.",
+  "zh": "一位新任将军向政府保证，这个计划将结束战争。"
+ },
+ "te_vietnam_name_cambodia": {
+  "en": "French Cambodia",
+  "zh": "法属柬埔寨"
+ },
+ "te_vietnam_name_cambodia_adj": {
+  "en": "Cambodian",
+  "zh": "柬埔寨"
+ },
+ "te_vietnam_name_north": {
+  "en": "North Vietnam",
+  "zh": "北越"
+ },
+ "te_vietnam_name_north_adj": {
+  "en": "North Vietnamese",
+  "zh": "北越"
+ },
+ "te_vietnam_name_south": {
+  "en": "South Vietnam",
+  "zh": "南越"
+ },
+ "te_vietnam_name_south_adj": {
+  "en": "South Vietnamese",
+  "zh": "南越"
+ },
+ "te_vietnam_name_state": {
+  "en": "State of Vietnam",
+  "zh": "越南国"
+ },
+ "te_vietnam_name_state_adj": {
+  "en": "Vietnamese",
+  "zh": "越南"
+ },
+ "te_vietnam_national_army": {
+  "en": "A Vietnamese National Army",
+  "zh": "越南国民军"
+ },
+ "te_vietnam_national_army_desc": {
+  "en": "The State of Vietnam drafts its own soldiers, so that French ones can go home.",
+  "zh": "越南国征召自己的士兵，好让法国士兵回国。"
+ },
+ "te_vietnam_peoples_war": {
+  "en": "War From the Hills",
+  "zh": "山中之战"
+ },
+ "te_vietnam_peoples_war_desc": {
+  "en": "The army left the cities and fights where it knows every path.",
+  "zh": "军队撤出了城市，在熟悉每一条小路的地方作战。"
+ },
+ "te_vietnam_recall_button": {
+  "en": "Recall the High Commissioner",
+  "zh": "召回高级专员"
+ },
+ "te_vietnam_recall_button_desc": {
+  "en": "The admiral in Saigon makes policy without asking Paris. We can send a civilian instead.",
+  "zh": "西贡的那位海军上将不请示巴黎就自定政策。我们可以改派一位文官。"
+ },
+ "te_vietnam_restrain_button": {
+  "en": "Restrain the Militias",
+  "zh": "约束民兵"
+ },
+ "te_vietnam_restrain_button_desc": {
+  "en": "The village militias shoot at French patrols on their own account. We can take their rifles in, which the army will dislike.",
+  "zh": "各村民兵擅自向法军巡逻队开枪。我们可以收缴他们的步枪，但军队会不高兴。"
+ },
+ "te_vietnam_rice_button": {
+  "en": "Send Rice to Tonkin",
+  "zh": "向东京地区运送大米"
+ },
+ "te_vietnam_rice_button_desc": {
+  "en": "Tonkin went through a famine last year. Rice from the Mekong would reach it on our ships.",
+  "zh": "东京地区去年闹过饥荒。湄公河的大米可以用我们的船运到那里。"
+ },
+ "te_vietnam_tt_accept_line": {
+  "en": "We agree to an armistice. When the fighting stops, we keep the land north of the 17th parallel, and an independent state takes the land south of it. Elections to join the two are due in two years.",
+  "zh": "我们同意停战协定。战事停止后，我们保有北纬17度线以北的土地，一个独立国家取得以南的土地。两年后应举行选举，使两者合一。"
+ },
+ "te_vietnam_tt_accept_treaty": {
+  "en": "We become a [concept_protectorate] of France and take everything that French Indochina holds in the Mekong. The question is settled.",
+  "zh": "我们成为法国的[concept_protectorate]，并取得法属印度支那在湄公河流域拥有的一切。问题就此解决。"
+ },
+ "te_vietnam_tt_admiral_gone": {
+  "en": "A civilian takes over from the high commissioner in Saigon. The talks stop losing #N 2#! points a month to a free hand there.",
+  "zh": "一名文官从高级专员手中接管西贡事务。会谈不再因那里的放任自专而每月失去#N 2#!点。"
+ },
+ "te_vietnam_tt_admiral_there": {
+  "en": "The high commissioner still has a free hand in Saigon",
+  "zh": "高级专员在西贡仍可自行其是"
+ },
+ "te_vietnam_tt_appeal": {
+  "en": "The United States can press France to talk. If it stays silent, we have the same terms to answer again.",
+  "zh": "美国可以向法国施压，要它谈判。如果美国保持沉默，我们仍须就同样的条件作出答复。"
+ },
+ "te_vietnam_tt_break_off": {
+  "en": "The conference ends without a paper.",
+  "zh": "会议结束，没有任何文件。"
+ },
+ "te_vietnam_tt_come": {
+  "en": "The conference opens in a month, and France makes the first offer.",
+  "zh": "会议一个月后开幕，由法国首先提出方案。"
+ },
+ "te_vietnam_tt_conference_rested": {
+  "en": "No conference is under way, and none was proposed in the last year",
+  "zh": "没有正在进行的会议，且过去一年内无人提议召开"
+ },
+ "te_vietnam_tt_down_10": {
+  "en": "The talks lose #N 10#! points.",
+  "zh": "会谈失去#N 10#!点。"
+ },
+ "te_vietnam_tt_down_15": {
+  "en": "The talks lose #N 15#! points.",
+  "zh": "会谈失去#N 15#!点。"
+ },
+ "te_vietnam_tt_down_20": {
+  "en": "The talks lose #N 20#! points.",
+  "zh": "会谈失去#N 20#!点。"
+ },
+ "te_vietnam_tt_down_25": {
+  "en": "The talks lose #N 25#! points.",
+  "zh": "会谈失去#N 25#!点。"
+ },
+ "te_vietnam_tt_down_30": {
+  "en": "The talks lose #N 30#! points.",
+  "zh": "会谈失去#N 30#!点。"
+ },
+ "te_vietnam_tt_down_5": {
+  "en": "The talks lose #N 5#! points.",
+  "zh": "会谈失去#N 5#!点。"
+ },
+ "te_vietnam_tt_elections": {
+  "en": "North and south vote, and Hanoi wins. North Vietnam annexes us.",
+  "zh": "南北投票，河内获胜。北越吞并我们。"
+ },
+ "te_vietnam_tt_emperor": {
+  "en": "French Indochina becomes the State of Vietnam, our [concept_protectorate], under the former emperor. It stays in the war on our side. Cambodia becomes a separate [concept_protectorate].",
+  "zh": "法属印度支那成为越南国，即我们的[concept_protectorate]，由前皇帝统治。它继续站在我方作战。柬埔寨成为另一个单独的[concept_protectorate]。"
+ },
+ "te_vietnam_tt_envoy": {
+  "en": "Our president goes to Paris. Some people at home think that they are being sold.",
+  "zh": "我们的主席前往巴黎。国内有些人认为自己正被出卖。"
+ },
+ "te_vietnam_tt_envoy_rested": {
+  "en": "At least a year has passed since the last journey",
+  "zh": "距上次出访至少已过一年"
+ },
+ "te_vietnam_tt_fight": {
+  "en": "We open a [concept_diplomatic_play] against France that nobody else can add demands to. War breaks out the next day. We fight for the south. France fights to make us its [concept_protectorate].",
+  "zh": "我们对法国发起一场[concept_diplomatic_play]，其他任何国家都不能追加要求。战争将在次日爆发。我们为南部而战。法国则要使我们成为它的[concept_protectorate]。"
+ },
+ "te_vietnam_tt_fleet_sails": {
+  "en": "Our troops land in the north without an agreement. The talks go on from a worse start.",
+  "zh": "我军未经协议在北部登陆。会谈继续，但起点更差。"
+ },
+ "te_vietnam_tt_hold_out": {
+  "en": "France decides whether to recognize our independence instead.",
+  "zh": "改由法国决定是否承认我们独立。"
+ },
+ "te_vietnam_tt_independence": {
+  "en": "We recognize Vietnam as independent and give it everything that French Indochina holds in the Mekong. We sign a five-year truce. The Armed Forces resent it for five years, and our colonial empire loses stability for a year.",
+  "zh": "我们承认越南独立，并将法属印度支那在湄公河流域拥有的一切交给它。我们签订为期五年的停战协议。军队对此怨恨五年，我们的殖民帝国在一年内稳定性下降。"
+ },
+ "te_vietnam_tt_insist": {
+  "en": "Nothing is signed. The French land under a local cease-fire.",
+  "zh": "什么也没签。法军在局部停火下登陆。"
+ },
+ "te_vietnam_tt_leave_vietnam": {
+  "en": "We agree to an armistice. When the fighting stops, Vietnam takes the south and we sign a five-year truce. The Armed Forces resent it for five years, and our colonial empire loses stability for a year.",
+  "zh": "我们同意停战协定。战事停止后，越南取得南部，我们签订为期五年的停战协议。军队对此怨恨五年，我们的殖民帝国在一年内稳定性下降。"
+ },
+ "te_vietnam_tt_militias_restrained": {
+  "en": "The militias hand in their rifles. The talks stop losing #N 1#! point a month to them.",
+  "zh": "民兵上缴步枪。会谈不再因他们而每月失去#N 1#!点。"
+ },
+ "te_vietnam_tt_militias_there": {
+  "en": "The militias are still armed",
+  "zh": "民兵仍持有武器"
+ },
+ "te_vietnam_tt_no_elections": {
+  "en": "The two Vietnams stay apart. The truce between them has run out.",
+  "zh": "两个越南继续分立。两者之间的停战协议已经期满。"
+ },
+ "te_vietnam_tt_no_state": {
+  "en": "The south stays French Indochina.",
+  "zh": "南部仍为法属印度支那。"
+ },
+ "te_vietnam_tt_no_treaty": {
+  "en": "The treaty is dead, and the talks go on without it.",
+  "zh": "条约作废，会谈在没有它的情况下继续。"
+ },
+ "te_vietnam_tt_not_yet": {
+  "en": "There is no conference. Neither side can propose another for a year.",
+  "zh": "不召开会议。一年内双方都不能再次提议。"
+ },
+ "te_vietnam_tt_offer": {
+  "en": "Vietnam is asked to become a free state in the French Union and to let our troops land in the north. If it signs, a truce follows and the talks go on.",
+  "zh": "要求越南成为法兰西联盟内的自由邦，并允许我军在北部登陆。如果它签字，随即停战，会谈继续。"
+ },
+ "te_vietnam_tt_offer_line": {
+  "en": "Vietnam is offered everything north of the 17th parallel. The south becomes an independent State of Vietnam, and French troops go home.",
+  "zh": "向越南提出将北纬17度线以北全部归它。南部成为独立的越南国，法军撤回本国。"
+ },
+ "te_vietnam_tt_offer_treaty": {
+  "en": "Vietnam is offered a treaty: it becomes our [concept_protectorate], with the south as part of it. If Hanoi signs, the question is settled.",
+  "zh": "向越南提出条约：它成为我们的[concept_protectorate]，南部为其一部分。如果河内签字，问题即告解决。"
+ },
+ "te_vietnam_tt_pay": {
+  "en": "We pay for two years of the war. France gets the money and our arms.",
+  "zh": "我们支付两年的战争费用。法国得到这笔钱和我们的武器。"
+ },
+ "te_vietnam_tt_propose": {
+  "en": "The other side is asked to a conference. If it comes, France makes the first offer.",
+  "zh": "邀请对方参加会议。如果对方出席，由法国首先提出方案。"
+ },
+ "te_vietnam_tt_put_off": {
+  "en": "The question comes back in two years, and the truce goes on until then.",
+  "zh": "两年后问题重新提出，在此之前停战继续有效。"
+ },
+ "te_vietnam_tt_recognize": {
+  "en": "We recognize the government of Vietnam.",
+  "zh": "我们承认越南政府。"
+ },
+ "te_vietnam_tt_referendum": {
+  "en": "The treaty isn't signed, but both sides have something to talk about.",
+  "zh": "条约未签，但双方有了可谈的话题。"
+ },
+ "te_vietnam_tt_refuse_independence": {
+  "en": "The treaty isn't signed, and the talks go on.",
+  "zh": "条约未签，会谈继续。"
+ },
+ "te_vietnam_tt_refuse_line": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "zh": "会议结束，战争继续。一年内双方都不能再次提议。"
+ },
+ "te_vietnam_tt_refuse_ships": {
+  "en": "The French land against our wishes, and there is no truce.",
+  "zh": "法军违背我们的意愿登陆，没有停战。"
+ },
+ "te_vietnam_tt_rice": {
+  "en": "Rice from Saigon goes to Tonkin, where the people think better of the talks.",
+  "zh": "西贡的大米运往东京地区，当地人对会谈的看法因此好转。"
+ },
+ "te_vietnam_tt_rice_rested": {
+  "en": "At least six months have passed since the last shipment",
+  "zh": "距上次运粮至少已过六个月"
+ },
+ "te_vietnam_tt_saigon_forbidden": {
+  "en": "The south stays as it is until the talks decide.",
+  "zh": "在会谈作出决定之前，南部维持现状。"
+ },
+ "te_vietnam_tt_saigon_republic": {
+  "en": "French Indochina's council becomes the Republic of Cochinchina, under the same high commissioner. No territory changes hands.",
+  "zh": "法属印度支那的议会改为交趾支那共和国，仍受同一高级专员管辖。领土归属不变。"
+ },
+ "te_vietnam_tt_send_arms": {
+  "en": "We recognize the government of Vietnam and pay for two years of arms.",
+  "zh": "我们承认越南政府，并支付两年的武器费用。"
+ },
+ "te_vietnam_tt_share_customs": {
+  "en": "Both sides collect the duty, and the prisoners are exchanged.",
+  "zh": "双方共同征税，并交换俘虏。"
+ },
+ "te_vietnam_tt_share_road": {
+  "en": "Both sides man the posts on the airfield road, and the prisoners are exchanged.",
+  "zh": "双方共同值守机场公路上的哨所，并交换俘虏。"
+ },
+ "te_vietnam_tt_sign_march": {
+  "en": "French troops land in the north without a fight.",
+  "zh": "法军不经战斗在北部登陆。"
+ },
+ "te_vietnam_tt_stay_out": {
+  "en": "We take no side.",
+  "zh": "我们不偏袒任何一方。"
+ },
+ "te_vietnam_tt_stopgap": {
+  "en": "The talks go on after the conference.",
+  "zh": "会议之后，会谈继续。"
+ },
+ "te_vietnam_tt_talk_to_hanoi": {
+  "en": "Vietnam is asked to a conference. The war goes on until something is agreed.",
+  "zh": "邀请越南参加会议。在达成协议之前，战争继续。"
+ },
+ "te_vietnam_tt_their_war": {
+  "en": "The State of Vietnam raises an army of its own.",
+  "zh": "越南国组建自己的军队。"
+ },
+ "te_vietnam_tt_ultimatum": {
+  "en": "Our ships shell the port and Vietnam is given terms: it submits, it fights or it looks for help.",
+  "zh": "我舰炮击港口，并向越南提出条件：它要么屈服，要么开战，要么寻求援助。"
+ },
+ "te_vietnam_tt_up_10": {
+  "en": "The talks gain #P 10#! points.",
+  "zh": "会谈获得#P 10#!点。"
+ },
+ "te_vietnam_tt_up_15": {
+  "en": "The talks gain #P 15#! points.",
+  "zh": "会谈获得#P 15#!点。"
+ },
+ "te_vietnam_tt_up_20": {
+  "en": "The talks gain #P 20#! points.",
+  "zh": "会谈获得#P 20#!点。"
+ },
+ "te_vietnam_tt_up_25": {
+  "en": "The talks gain #P 25#! points.",
+  "zh": "会谈获得#P 25#!点。"
+ },
+ "te_vietnam_tt_up_40": {
+  "en": "The talks gain #P 40#! points.",
+  "zh": "会谈获得#P 40#!点。"
+ },
+ "te_vietnam_tt_up_5": {
+  "en": "The talks gain #P 5#! points.",
+  "zh": "会谈获得#P 5#!点。"
+ },
+ "te_vietnam_tt_usa_conference": {
+  "en": "We refuse the money and press France to open a conference.",
+  "zh": "我们拒绝出钱，并敦促法国召开会议。"
+ },
+ "te_vietnam_tt_usa_conference_on": {
+  "en": "We refuse the money. A conference was proposed less than a year ago, so we ask France for nothing more.",
+  "zh": "我们拒绝出钱。不到一年前已有人提议召开会议，因此我们不再向法国提出别的要求。"
+ },
+ "te_vietnam_tt_usa_press": {
+  "en": "France withdraws its terms and signs a one-year truce.",
+  "zh": "法国撤回条件，并签订为期一年的停战协议。"
+ },
+ "te_vietnam_tt_usa_silent": {
+  "en": "Hanoi hears nothing from us and has to answer France alone.",
+  "zh": "河内没有得到我们的任何回音，只能独自应对法国。"
+ },
+ "te_vietnam_tt_vote": {
+  "en": "The south votes on joining Vietnam. If it joins, French Indochina keeps only Cambodia.",
+  "zh": "南部就是否加入越南投票。如果加入，法属印度支那只保留柬埔寨。"
+ },
+ "te_vietnam_tt_vote_joins": {
+  "en": "Vietnam takes everything that French Indochina holds in the Mekong.",
+  "zh": "越南取得法属印度支那在湄公河流域拥有的一切。"
+ },
+ "te_vietnam_tt_vote_stays": {
+  "en": "The south votes to stay out of Vietnam.",
+  "zh": "南部投票决定不加入越南。"
+ },
+ "te_vietnam_tt_wait": {
+  "en": "The draft goes back to the experts for at least six months.",
+  "zh": "草案退回专家手中，至少六个月。"
+ },
+ "te_vietnam_tt_walk_out": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "zh": "会议结束，战争继续。一年内双方都不能再次提议。"
+ },
+ "te_vietnam_tt_year_of_war": {
+  "en": "The war has lasted at least a year",
+  "zh": "战争已持续至少一年"
+ },
+ "te_vietnam_tt_yield": {
+  "en": "We become a [concept_protectorate] of France, and the south stays with French Indochina.",
+  "zh": "我们成为法国的[concept_protectorate]，南部仍归法属印度支那。"
+ },
+ "te_vietnam_war_name": {
+  "en": "Indochina War",
+  "zh": "印度支那战争"
+ },
+ "war_goal_te_vietnam_expel_france": {
+  "en": "Expel [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "zh": "驱逐[WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_vietnam_expel_france_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] takes the south of Vietnam from [WAR_GOAL_DRAFT.GetTarget.GetName] and is recognized as independent.",
+  "zh": "[WAR_GOAL_DRAFT.GetHolder.GetName]从[WAR_GOAL_DRAFT.GetTarget.GetName]手中夺取越南南部，并被承认为独立国家。"
+ },
+ "war_goal_te_vietnam_expel_france_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them drive [WAR_GOAL_DRAFT.GetTarget.GetName] out of Vietnam.",
+  "zh": "试图说服[WAR_GOAL_DRAFT.GetHolder.GetName]加入我方，帮助他们把[WAR_GOAL_DRAFT.GetTarget.GetName]赶出越南。"
+ },
+ "war_goal_te_vietnam_expel_france_type_desc": {
+  "en": "Drive France out of Vietnam and take the south. Holding land does not enforce it: only a capitulation or a peace ends the war.",
+  "zh": "把法国赶出越南并夺取南方。占领土地并不能强制实现此目标：只有投降或和约才能结束战争。"
+ },
+ "war_goal_te_vietnam_expel_france_type_name": {
+  "en": "Expel France",
+  "zh": "驱逐法国"
+ },
+ "war_goal_te_vietnam_restore_france": {
+  "en": "Bring [WAR_GOAL_DRAFT.GetTarget.GetName] Into the French Union",
+  "zh": "将[WAR_GOAL_DRAFT.GetTarget.GetName]纳入法兰西联盟"
+ },
+ "war_goal_te_vietnam_restore_france_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetTarget.GetName] becomes a [concept_protectorate] of [WAR_GOAL_DRAFT.GetHolder.GetName].",
+  "zh": "[WAR_GOAL_DRAFT.GetTarget.GetName]成为[WAR_GOAL_DRAFT.GetHolder.GetName]的[concept_protectorate]。"
+ },
+ "war_goal_te_vietnam_restore_france_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them bring [WAR_GOAL_DRAFT.GetTarget.GetName] back into the French Union.",
+  "zh": "试图说服[WAR_GOAL_DRAFT.GetHolder.GetName]加入我方，帮助他们让[WAR_GOAL_DRAFT.GetTarget.GetName]重归法兰西联盟。"
+ },
+ "war_goal_te_vietnam_restore_france_type_desc": {
+  "en": "Make Vietnam a protectorate of France. Holding land does not enforce it: only a capitulation or a peace ends the war.",
+  "zh": "使越南成为法国的受保护国。占领土地并不能强制实现此目标：只有投降或和约才能结束战争。"
+ },
+ "war_goal_te_vietnam_restore_france_type_name": {
+  "en": "Restore French Rule",
+  "zh": "恢复法国统治"
+ }
+}

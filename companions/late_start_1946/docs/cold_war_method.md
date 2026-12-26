@@ -1,0 +1,179 @@
+# The early Cold War, 1946 to 1955
+
+The war in Greece and the Truman Doctrine, the Marshall Plan, the Berlin blockade, and the rivalry they add up to. The owner's
+brief of December 24, 2026: plenty of events for the first five to ten years and the mod's systems after that, no
+railroading, sanity checks and alternatives throughout, journal entries where they fit.
+
+Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.92`): the first three chains in
+`te_ecw_*`, then the shorter quarrels in `te_ecw_quarrels_*`, Korea in
+`te_ecw_korea_*` and the last five chains in `te_ecw_fifties_*`. The header of each file in
+`common/scripted_effects/` lists its variables. `test_late_start_cold_war.py` checks that each event is
+sent, each text exists, and that both contests below run as history did on the script's own figures.
+
+## How it holds together
+
+**Tension** (`te_ecw_tension`, 0 to 100, from 30 in February 1946) moves a point a month toward a level read from the game:
+30, less a quarter of US-Soviet relations, plus 10 for NATO, 20 for a blockade, 10 for armed partisans in Greece, 15 for war in Korea and 5 once
+both powers have the bomb. Choices move it by 5 to 20. Three things read it:
+
+- **NATO** (`te_late_start.10`) isn't offered while tension is below 25. It waits, up to the end of 1955.
+- **The AI** weighs harder answers more when it is high, and offers or accepts one neutral Germany (`te_late_start.6`, `.7`)
+  far more often when it is below 25.
+- **The entry ends early**, as a settlement, after a year at 10 or below.
+
+**Score** (`te_ecw_score`): 10 each for the war in Greece, an aid program with eight members or more, and Berlin. In 1956
+the side ahead gets some prestige.
+
+## What each chain checks
+
+A country bound by the main mod's Renunciation of War isn't offered a war by our events: `create_diplomatic_play` skips the rule, so each such
+option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being over their own country. The ban can take two weeks to bite after signing.
+
+| Chain | Starts only if | Ends by itself if |
+|---|---|---|
+| Greece (`.3` to `.11`) | October 1946 to 1947, Greece independent and not Communist | Greece is a subject, gone or Communist by another road |
+| American help to Greece (`.5`, `.6`) | the war runs. The US is asked only if Britain isn't paying | the helper is at war with Greece |
+| The aid program (`.12` to `.18`) | June 1947 to 1949, four countries in Europe free to answer | the US is gone. A member leaves on war with the US or on losing its independence. The first that turns Communist brings the US one question (`.92`): stop paying such members, pay those outside Moscow's camp, or pay all |
+| Berlin (`.19` to `.27`) | June 1948 to 1949, three western zones, a Soviet zone, no war between the powers | the powers go to war, or Germany is no longer split |
+| The Straits (`.28` to `.31`) | August 1946 to July 1947, Turkey independent and outside Moscow's camp, no war between them | each answer |
+| Prague (`.32` to `.34`) | February 1948 to 1949, Czechoslovakia at peace, voting, not Communist, with the left in its government | each answer |
+| The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |
+| Tito and Stalin (`.40` to `.44`) | March 1948 to 1952, Yugoslavia in the Soviet bloc, **both men alive and ruling** | Yugoslavia or the bloc is gone |
+| Korea (`.45` to `.63`) | April 1948 to 1950, the south an American subject and the north a Soviet one | either Korea is gone, or a subject again |
+| The Soviet bomb (`.64` to `.66`) | **the month after the Soviet program's first device**, on no date at all, if the Americans have one and the two are at peace | each answer |
+| Coal and steel (`.67` to `.71`) | May 1950 to 1953, France free and West Germany (or one Germany) in the west | West Germany says no |
+| Iran's oil (`.72` to `.77`) | March 1951 to 1954, Iran independent and at peace, and the British company still there with wells in Khuzestan | Iran or Britain is a subject or gone, or they are at war; or after four and a half years |
+| Stalin's death (`.78` to `.80`) | March 1953 **while he is alive and rules**, and again each March if he recovers; or the month after he dies of anything else | he is overthrown (no event: he is somebody else's prisoner) |
+| The Berlin rising (`.81` to `.83`) | a hundred days after his death, whenever that was, from 1950, with East Germany a Soviet subject | each answer |
+| West Germany's army (`.84` to `.86`, `.91`) | October 1954 to 1957, West Germany still under the Occupation Statute. Without NATO the choice is an American pact or an unarmed Germany | The statute has ended, or there is one Germany |
+| Austria (`.87`, `.88`) | April 1955 to 1957, or any time from June 1947 while tension is below 25; Austria free, not Communist and not in NATO | each answer |
+
+**Asked once more.** Five refusals come back once, two years on, if the same checks still hold: Palestine
+(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`), West Germany's sovereignty (`.84`) and
+Austria (`.87`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
+`te_late_start_settlements.txt` does it, and the second question ignores the last date in the table above. Two years is a
+choice, as is asking only twice.
+
+A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
+and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's
+camp, so a Yugoslavia that leaves the bloc closes its border, as it did in 1949.
+
+Spain is invited only if it has left Franco's laws or is on fair terms with the US. The zones follow the powers holding
+them and have no event of their own.
+
+## The figures
+
+**Greece.** The government's hold starts at 50 and moves each month by -1, +1.5 for Britain, +4 for America (+6 after a
+year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian, and +2 when none of the
+three sends any, so that a cut-off war runs down. After
+five years it adds 4, so that every war ends: one ran from 1946 to 1956 in a test game. An offensive adds 6, once a year. With the real course and one offensive a year the government wins 32 months in (June 1949. The real war ended in
+October). With nobody's help after March 1947 it falls in early 1948.
+
+**Aid.** 0.22% of a member's GDP a month, 2.6% a year, for 46 months. The real program was about 3% of its members' income a
+year. The United States pays the sum. Member countries choose industry, homes or debt, and the entry asks for 30% more
+output per person, which growth of about 7% a year would bring in that time.
+
+**Berlin.** Stocks start at 45 and move each month by -10, +4 for each of four American steps, +3 for the RAF, -4 from
+November to February and -2 while fighters are in the corridors. With a step added every two or three months they
+pass 80 in the spring of 1949, when the Soviet Union is asked to lift the blockade. Left at one step the city is empty
+nine months in.
+
+**Who defends whom.** Britain drops its guarantee of Greece when it stops paying (`.5`), and the Truman Doctrine (`.6`, not
+the quiet answer) and the grant (`.7`) bring American ones for Greece and Turkey for five years. The Soviet Union renounces
+its pact of 1945 with Yugoslavia in `.42` unless it lets the matter rest, with a truce of six years. The real renunciation
+came in September 1949 (from memory). The rest is in [ties_method.md](ties_method.md).
+
+**The Italian vote.** The Popular Front's chance is about one in fifteen on the real course (American and Soviet money, the
+Church's campaign, the news from Prague, the aid program) and about three in five if nobody meddles and Italy keeps every
+party in. If it wins and governs, NATO doesn't invite Italy.
+
+**Korea.** The south becomes a state a hundred days after the vote is called. From 1950 to 1953 the north asks itself each
+spring whether to attack. The AI asks Moscow in a little over half of those springs and Moscow agrees, or looks away,
+about two times in three, more often with the bomb and a Communist China next door, seldom while tension is low, and hardly ever if the
+Americans signed a pact with the south. So war comes in most games, and not always in 1950. It is a real war on the map:
+
+- The north opens a play that becomes a war the next day, as China's chain does, with one goal on each side: all of Korea.
+- The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
+  China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
+- After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
+  days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
+- Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.
+
+**Iran.** The state's name goes on the wells of Khuzestan, which are taken down and built again because the engine has no
+effect that nationalizes a building; a field of more than 24 levels keeps its owners. The boycott takes 70% of the oil until
+the quarrel is settled. Iran is asked again after ten months, and the United States about a coup after 26, only if Mosaddegh
+is alive, his party governs and Iran still has a shah to sign the decree. A coup works three times in five, and a failed one can make Iran a republic.
+
+**Stalin.** Sending for doctors saves him three times in ten. Whoever follows him is a real person made for it, and matters:
+Beria may offer East Germany for sale. Either Korea offers and takes an armistice more readily once he is dead. The
+Eastern bloc's hold of 1946 (`te_late_start_red_army`) begins to fade when he stops ruling, over five years, and so does
+the quiet inside the Soviet Union (`te_late_start_stalins_order`: 0.4 off every movement's anger and 25 legitimacy). Without it the sixteenth test game had a Soviet civil war in 1949.
+
+The engine draws a character's day of natural death when the game is made. Stalin's was March 4, 1950 in the twenty-third test
+game, and a man the game made up ruled for a month until the heirs were asked. So he can't die of old age while he rules
+before his stroke, and the question of te_ecw.78 comes back every March until it is settled. An election campaign can seat
+another man too, though the party is the only one, so the Soviet Union's first election is that of March 14, 1954. Should he
+lose office some other way before March 1953, he is put back within the month, unless the Soviet Union has had a revolution or has given up the
+council republic or single-party rule.
+
+**1955.** West Germany is independent 190 days after Washington says so, under Adenauer. NATO asks it the next day through
+the start's own invitation, unless France refused, or made it wait on the British staying on the Rhine and Britain
+refused (`.91`). Without NATO it can be freed with an American defensive pact, signed the day after.
+
+## Defaults picked for the owner to change
+
+- The coup in Iran, Beria and a neutral Germany are all possible for the AI, the last two rarely unless tension is low.
+- The Warsaw Pact is 10 cohesion and a modifier on the bloc that already exists, not a new bloc.
+- Austria's neutrality is a promise with a modifier. Nothing in the engine stops it from joining a bloc later.
+- The Soviet Union takes no land in the Straits quarrel: its worst outcome for Turkey is a treaty of military access.
+- A Czechoslovakia that turns the Communists out may be threatened with a play to change its government. The AI hardly ever
+  does it.
+- Moscow's pilots in Korea are a bonus to the north's army, never an open war, unless a player chooses one.
+- British, French and Turkish brigades are money and prestige. They don't enter the war.
+
+## Sources
+
+Wikipedia, read on December 24, 2026: [Greek Civil War](https://en.wikipedia.org/wiki/Greek_Civil_War),
+[Marshall Plan](https://en.wikipedia.org/wiki/Marshall_Plan),
+[Berlin Blockade](https://en.wikipedia.org/wiki/Berlin_Blockade). The chains after Berlin are
+written from memory, dates included: the Straits, Prague, Italy, Tito, Korea and everything after. Tito's line about loving one's own country
+no less is quoted. Also from memory: the British note of February 21, 1947, the
+$400 million of March 12, and the details of the Long Telegram. The people who speak in the flavor texts are invented, apart from
+Churchill's and Marshall's lines, which are quoted.
+
+## Not tried in the game
+
+- Whether `create_diplomatic_play` works between two countries under the start's truce (`te_ecw.26`, an option the AI never
+  takes).
+- Whether an entry that has ended can be added again at once. Only the government that flees to Crete needs it, and it
+  avoids the question: the war's entry stays open until an option is taken.
+- Whether the play that opens the Korean War becomes one (`late_start_korea_war`), whether `join_war` brings in the United
+  States and China on the right side, and whether `end_play` stops the war for the armistice (`late_start_korea_peace`).
+- Whether `leave_power_bloc` frees Yugoslavia at once, so that `te_ecw.42` and `.43` find it outside.
+- Whether wells built again by effect belong to Iran (`late_start_iran_oil`), and whether the man chosen in `te_ecw.79` rules
+  after `create_character` (`late_start_stalins_heir`).
+
+## Germany and the powers that beat it
+
+In the twenty-fourth test game the main mod's review of colonies freed West Germany in June 1949. It was then in no
+alliance, on bad terms with America, and took Austria and a war with twelve countries upon itself in 1953. Five things
+hold it now:
+
+- From its founding in 1949 West Germany is its own country with obligations, not America's subject (the owner's idea).
+  The United States, Britain and France each guarantee it and may station troops there, by treaties that bind for ten
+  years. `te_ls_occupation_statute` lets it start no diplomatic play, join no bloc and run no atomic program until
+  `te_ecw.84` ends it. `country_disallow_aggressive_plays_bool` also ends alliances, defensive pacts, investment rights,
+  rivalries and embargoes, but not guarantees or military access. Vanilla's plays for German unity don't ask for it, so
+  `can_be_formation_candidate` does. The Occupation Statute of September 21, 1949 kept disarmament, foreign affairs and atomic research
+  for the three; on September 19, 1950 they declared in New York that an attack on West Germany would be one on them.
+  After 1955 the treaties go on, except that an American pact replaces America's guarantee.
+- Until America lets it have an army, the AI wants no more than five battalions in the western zones and West Germany
+  (`te_ai_army_ceiling`). In that test game it had 159 in 1953; in fact it had none before 1955.
+- Both Germanys carry `te_ls_under_four_powers` for 20 years: 50% more infamy, 25% slower to fade, and falling liberty
+  desire. The owner suggested infamy at the start. That would fade in a few years and make them cheap to attack meanwhile.
+- The AI is no candidate for German, Italian or Yugoslav unity before 1966. The four powers in fact kept their rights over
+  Germany's borders until 1990.
+- A German state that has Austrian land hears from each of the four powers that is still a major power
+  (`te_ls_germany.1`). In the Moscow Declaration of November 1, 1943 the three Allies called the union of 1938 null and
+  void; France's committee joined on November 16. The State Treaty of May 15, 1955 forbade another union (article 4). If
+  any of them wants Austria free, Germany answers (`te_ls_germany.2`): let it go, keep it as a protectorate, or refuse.

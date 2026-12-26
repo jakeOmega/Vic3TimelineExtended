@@ -1,0 +1,22 @@
+﻿namespace = te_late_start_land
+
+# Sent to the United States as the campaign opens, from te_late_start_selfcheck_start: .1 a day in, .2 a day later
+# (common/scripted_effects/te_late_start_land.txt; docs/unemployment_method.md)
+te_late_start_land.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_late_start_hold_american_workforce = yes
+		trigger_event = { id = te_late_start_land.2 days = 1 }
+	}
+}
+
+te_late_start_land.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_late_start_check_split_land = yes
+	}
+}

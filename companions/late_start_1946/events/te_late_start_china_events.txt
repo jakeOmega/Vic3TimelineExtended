@@ -1,0 +1,1580 @@
+﻿namespace = te_china_1946
+
+# China's truce of January 1946, held or broken (docs/china_method.md). Everything is sent from
+# common/scripted_effects/te_late_start_china.txt. The first option is what happened where something did. The AI prefers it,
+# and leans the other way when the strain is low, its army is the weaker or a mediator has pressed it.
+# The truce: 1 the political conference  2 one army  3 the Soviet troops leave  4 Siping  5 land  6 the American envoy
+# 7 the truce runs out  8, 9, 10 the answers: a year more, a line, one government  11 the truce fails  12 an incident
+# 13 an attack called off
+# The war: 20 American arms  21 Soviet arms  22 prices  23 a garrison's terms  24 the losing side's choice  25 its answer
+# 29, 30 hidden: the settlement and its check
+# The end: 31 the Communists have won  32 the Nationalists on Formosa  33 the Nationalists have won  34 America and Formosa
+# 35 two countries  36 one government  37 a peace without a winner  38 the truce has lasted
+
+te_china_1946.1 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.1.t
+	desc = te_china_1946.1.d
+	flavor = te_china_1946.1.f
+
+	event_image = { video = "asia_politician_parliament_motion" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the truce may have broken on the way; then there is no conference to answer
+		c:CHI ?= this
+		te_china_1946_truce_open = yes
+	}
+
+	option = {
+		name = te_china_1946.1.a
+		default_option = yes
+		te_china_1946_strain = { WAY = add N = 10 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.1.b
+		te_china_1946_strain = { WAY = subtract N = 15 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_china_1946_relations = { TAG = CHI OTHER = PCN VALUE = 15 }
+		te_china_1946_relations = { TAG = CHI OTHER = USA VALUE = 10 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { army_power_projection < c:PCN.army_power_projection }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.1.c
+		te_china_1946_strain = { WAY = add N = 20 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_china_1946_relations = { TAG = CHI OTHER = USA VALUE = -20 }
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+te_china_1946.2 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.2.t
+	desc = te_china_1946.2.d
+	flavor = te_china_1946.2.f
+
+	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the truce may have broken on the way
+		c:PCN ?= this
+		te_china_1946_truce_open = yes
+	}
+
+	option = {
+		name = te_china_1946.2.a
+		default_option = yes
+		te_china_1946_strain = { WAY = add N = 10 }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.2.b
+		te_china_1946_strain = { WAY = subtract N = 15 }
+		set_global_variable = te_china_1946_army_merging
+		custom_tooltip = te_china_1946_army_merging_tt
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_china_1946_relations = { TAG = PCN OTHER = CHI VALUE = 15 }
+		te_china_1946_relations = { TAG = PCN OTHER = USA VALUE = 10 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_china_1946_strain_now < 30 }
+				add = 4
+			}
+			modifier = {
+				trigger = { army_power_projection < c:CHI.army_power_projection }
+				add = 2
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.2.c
+		te_china_1946_strain = { WAY = add N = 20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_china_1946_relations = { TAG = PCN OTHER = USA VALUE = -15 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_china_1946_strain_now >= 50 }
+				add = 4
+			}
+		}
+	}
+}
+
+te_china_1946.3 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.3.t
+	desc = te_china_1946.3.d
+	flavor = te_china_1946.3.f
+
+	event_image = { video = "unspecific_armored_train" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the Soviet Union may be at war in China by then, or the Northeast in one side's hands alone
+		c:RUS ?= this
+		te_china_1946_can_step_in = yes
+		c:PCN ?= {
+			any_scope_state = { te_china_1946_in_manchuria = yes }
+		}
+		te_china_1946_truce_open = yes
+	}
+
+	option = {
+		name = te_china_1946.3.a
+		default_option = yes
+		te_china_1946_strain = { WAY = add N = 15 }
+		c:PCN ?= { add_modifier = { name = te_china_1946_japanese_arms days = 1095 } }
+		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = 20 }
+		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = -20 }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.3.b
+		te_china_1946_strain = { WAY = subtract N = 5 }
+		set_global_variable = te_china_1946_cities_handed
+		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = 25 }
+		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = -25 }
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = {
+		name = te_china_1946.3.c
+		te_china_1946_strain = { WAY = add N = 5 }
+		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = -5 }
+		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = -5 }
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+te_china_1946.4 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_china_1946.4.d_handed
+				trigger = { has_global_variable = te_china_1946_cities_handed }
+			}
+			triggered_desc = {
+				desc = te_china_1946.4.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_china_1946.4.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the truce may have broken on the way
+		c:CHI ?= this
+		te_china_1946_truce_open = yes
+	}
+
+	option = {
+		name = te_china_1946.4.a
+		default_option = yes
+		te_china_1946_strain = { WAY = add N = 15 }
+		te_china_1946_stretch = { WAY = add N = 2 }
+		add_modifier = { name = te_china_1946_armies_forward days = 365 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.4.b
+		te_china_1946_strain = { WAY = subtract N = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_china_1946_relations = { TAG = CHI OTHER = USA VALUE = 10 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_china_1946_strain_now < 40 }
+				add = 3
+			}
+			modifier = {
+				trigger = { army_power_projection < c:PCN.army_power_projection }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.4.c
+		te_china_1946_strain = { WAY = subtract N = 20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_china_1946_relations = { TAG = CHI OTHER = PCN VALUE = 15 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_china_1946_strain_now < 30 }
+				add = 4
+			}
+		}
+	}
+}
+
+te_china_1946.5 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.5.t
+	desc = te_china_1946.5.d
+	flavor = te_china_1946.5.f
+
+	event_image = { video = "asia_farmers_market" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: a question of our own land, which stands whether or not the truce does
+		c:PCN ?= this
+		te_china_1946_both_stand = yes
+	}
+
+	option = {
+		name = te_china_1946.5.a
+		default_option = yes
+		te_china_1946_strain = { WAY = add N = 5 }
+		add_modifier = { name = te_china_1946_land_divided days = 1825 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.5.b
+		te_china_1946_strain = { WAY = subtract N = 5 }
+		add_modifier = { name = te_china_1946_rents_cut days = 1825 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_china_1946_strain_now < 30 }
+				add = 4
+			}
+		}
+	}
+}
+
+te_china_1946.6 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.6.t
+	desc = te_china_1946.6.d
+	flavor = te_china_1946.6.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the truce may have broken on the way, or the United States joined a war in China
+		c:USA ?= this
+		te_china_1946_can_step_in = yes
+		te_china_1946_truce_open = yes
+	}
+
+	option = {
+		name = te_china_1946.6.a
+		default_option = yes
+		te_china_1946_strain = { WAY = subtract N = 15 }
+		c:CHI ?= { add_modifier = { name = te_china_1946_arms_stopped days = 300 } }
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = -20 }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.6.b
+		te_china_1946_strain = { WAY = add N = 10 }
+		c:CHI ?= { add_modifier = { name = te_china_1946_american_arms days = 730 } }
+		add_modifier = { name = te_china_1946_arms_given days = 730 }
+		set_variable = te_china_1946_backs_chiang
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = 20 }
+		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = -30 }
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = {
+		name = te_china_1946.6.c
+		te_china_1946_strain = { WAY = subtract N = 25 }
+		add_modifier = { name = te_china_1946_truce_teams days = 730 }
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = 5 }
+		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = 10 }
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = {
+		name = te_china_1946.6.e
+		te_china_1946_strain = { WAY = add N = 5 }
+		set_global_variable = te_china_1946_mediator_gone
+		custom_tooltip = te_china_1946_mediator_gone_tt
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+te_china_1946.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.7.t
+	desc = te_china_1946.7.d
+	flavor = te_china_1946.7.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: sent 24 days ahead; if the truce breaks before then there is nothing left to renew, and the pulse asks again after 45 days if it still runs
+		c:CHI ?= this
+		te_china_1946_truce_open = yes
+	}
+
+	option = {
+		name = te_china_1946.7.a
+		default_option = yes
+		te_china_1946_attack = yes
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { te_china_1946_strain_now >= 60 }
+				add = 6
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 1
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 2
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 2
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 3
+			}
+			modifier = {
+				trigger = { te_china_1946_strain_now < 40 }
+				add = -4
+			}
+			modifier = {
+				trigger = { te_china_1946_strain_now < 25 }
+				add = -2
+			}
+			modifier = {
+				trigger = { army_power_projection < c:PCN.army_power_projection }
+				add = -3
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.7.b
+		custom_tooltip = te_china_1946_offer_year_tt
+		te_china_1946_ask_other = { ID = 8 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { te_china_1946_strain_now < 50 }
+				add = 8
+			}
+			modifier = {
+				trigger = { army_power_projection < c:PCN.army_power_projection }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.7.c
+		custom_tooltip = te_china_1946_offer_line_tt
+		te_china_1946_ask_other = { ID = 9 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { army_power_projection < c:PCN.army_power_projection }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.7.e
+		trigger = {
+			te_china_1946_strain_now <= 35
+		}
+		custom_tooltip = te_china_1946_offer_government_tt
+		te_china_1946_ask_other = { ID = 10 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 4
+		}
+	}
+}
+
+te_china_1946.8 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.8.t
+	desc = te_china_1946.8.d
+	flavor = te_china_1946.8.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # Cancels if things changed since: the answer to an offer two days old
+		c:PCN ?= this
+		te_china_1946_truce_open = yes
+	}
+
+	option = {
+		name = te_china_1946.8.a
+		default_option = yes
+		te_china_1946_strain = { WAY = subtract N = 10 }
+		custom_tooltip = te_china_1946_renew_12_tt
+		hidden_effect = {
+			if = {
+				limit = { te_china_1946_truce_open = yes }
+				te_china_1946_renew = { MONTHS = 12 ENGINE = 13 }
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_china_1946_strain_now < 40 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.8.b
+		te_china_1946_attack = yes
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_china_1946_strain_now >= 60 }
+				add = 6
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 1
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 1
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 2
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 2
+			}
+			modifier = {
+				trigger = { army_power_projection > c:CHI.army_power_projection }
+				add = 4
+			}
+		}
+	}
+}
+
+te_china_1946.9 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.9.t
+	desc = te_china_1946.9.d
+	flavor = te_china_1946.9.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # Cancels if things changed since: the answer to an offer two days old
+		te_china_1946_is_party = yes
+		te_china_1946_truce_open = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.9.a
+		default_option = yes
+		te_china_1946_strain = { WAY = add N = 15 }
+		custom_tooltip = te_china_1946_renew_3_tt
+		hidden_effect = {
+			if = {
+				limit = { te_china_1946_truce_open = yes }
+				te_china_1946_renew = { MONTHS = 3 ENGINE = 4 }
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.9.b
+		custom_tooltip = te_china_1946_two_countries_tt
+		hidden_effect = {
+			if = {
+				limit = { te_china_1946_truce_open = yes }
+				te_china_1946_two_countries = yes
+			}
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:PCN ?= this army_power_projection < c:CHI.army_power_projection }
+				add = 5
+			}
+		}
+	}
+}
+
+te_china_1946.10 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.10.t
+	desc = te_china_1946.10.d
+	flavor = te_china_1946.10.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # Cancels if things changed since: the answer to an offer two days old
+		c:PCN ?= this
+		te_china_1946_truce_open = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.10.a
+		default_option = yes
+		te_china_1946_strain = { WAY = add N = 10 }
+		custom_tooltip = te_china_1946_renew_6_tt
+		hidden_effect = {
+			if = {
+				limit = { te_china_1946_truce_open = yes }
+				te_china_1946_renew = { MONTHS = 6 ENGINE = 7 }
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.10.b
+		custom_tooltip = te_china_1946_one_government_tt
+		hidden_effect = {
+			if = {
+				limit = { te_china_1946_truce_open = yes }
+				te_china_1946_one_government = yes
+			}
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_china_1946_army_merging }
+				add = 10
+			}
+			modifier = {
+				trigger = { te_china_1946_strain_now < 15 }
+				add = 6
+			}
+		}
+	}
+}
+
+te_china_1946.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.11.t
+	desc = te_china_1946.11.d
+	flavor = te_china_1946.11.f
+
+	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # Cancels if things changed since: sent the day the strain is read, and the other side may have struck first
+		te_china_1946_is_party = yes
+		te_china_1946_truce_open = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.11.a
+		default_option = yes
+		te_china_1946_attack = yes
+		ai_chance = {
+			base = 12
+		}
+	}
+
+	option = {
+		name = te_china_1946.11.b
+		te_china_1946_strain = { WAY = subtract N = 25 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { army_power_projection < scope:te_china_other.army_power_projection }
+				add = 4
+			}
+		}
+	}
+}
+
+te_china_1946.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.12.t
+	desc = te_china_1946.12.d
+	flavor = te_china_1946.12.f
+
+	event_image = { video = "unspecific_trains" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued, and cancels if things changed since: the truce may have broken in the ten days
+		te_china_1946_is_party = yes
+		te_china_1946_truce_open = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.12.a
+		default_option = yes
+		te_china_1946_strain = { WAY = subtract N = 10 }
+		change_relations = { country = scope:te_china_other value = 5 }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.12.b
+		te_china_1946_strain = { WAY = add N = 5 }
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = te_china_1946.12.c
+		te_china_1946_strain = { WAY = add N = 15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = 365 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_china_1946_strain_now >= 60 }
+				add = 6
+			}
+		}
+	}
+}
+
+te_china_1946.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.13.t
+	desc = te_china_1946.13.d
+	flavor = te_china_1946.13.f
+
+	event_image = { video = "unspecific_military_parade" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # Cancels if things changed since: reports a truce restored the same day
+		te_china_1946_is_party = yes
+		te_china_1946_truce_open = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.13.a
+		default_option = yes
+		te_china_1946_strain = { WAY = subtract N = 10 }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.13.b
+		te_china_1946_strain = { WAY = add N = 10 }
+		add_modifier = { name = te_china_1946_armies_forward days = 365 }
+		ai_chance = {
+			base = 4
+		}
+	}
+}
+
+te_china_1946.20 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.20.t
+	desc = te_china_1946.20.d
+	flavor = te_china_1946.20.f
+
+	event_image = { texture = "gfx/event_pictures/supply_logistics_planning.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the war may be over in five days, or the United States in it
+		c:USA ?= this
+		te_china_1946_can_step_in = yes
+		te_china_1946_war_on = yes
+	}
+
+	option = {
+		name = te_china_1946.20.a
+		default_option = yes
+		c:CHI ?= { add_modifier = { name = te_china_1946_american_arms days = 730 } }
+		te_china_1946_stretch = { WAY = subtract N = 2 }
+		add_modifier = { name = te_china_1946_arms_given days = 730 }
+		set_variable = te_china_1946_backs_chiang
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = 20 }
+		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = -20 }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { c:CHI ?= { relations:root >= 40 } }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.20.b
+		te_china_1946_stretch = { WAY = add N = 1 }
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = -20 }
+		ai_chance = {
+			base = 5
+		}
+	}
+
+	option = {
+		name = te_china_1946.20.c
+		trigger = {
+			NOT = { has_global_variable = te_china_1946_line_asked }
+			te_china_1946_holds_ground = { TAG = CHI }
+			te_china_1946_holds_ground = { TAG = PCN }
+		}
+		custom_tooltip = te_china_1946_press_for_line_tt
+		hidden_effect = {
+			set_global_variable = { name = te_china_1946_line_asked value = yes days = 300 }
+			c:CHI ?= { trigger_event = { id = te_china_1946.24 days = 10 popup = yes } }
+		}
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = -10 }
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+te_china_1946.21 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.21.t
+	desc = te_china_1946.21.d
+	flavor = te_china_1946.21.f
+
+	event_image = { video = "unspecific_airplane" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the war may be over in five days, or the Soviet Union in it
+		c:RUS ?= this
+		te_china_1946_can_step_in = yes
+		te_china_1946_war_on = yes
+	}
+
+	option = {
+		name = te_china_1946.21.a
+		default_option = yes
+		c:PCN ?= { add_modifier = { name = te_china_1946_soviet_arms days = 730 } }
+		add_modifier = { name = te_china_1946_arms_given days = 730 }
+		set_variable = te_china_1946_backs_mao
+		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = 20 }
+		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = -20 }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { c:PCN ?= { relations:root >= 40 } }
+				add = 2
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.21.b
+		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = 20 }
+		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = -25 }
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = {
+		name = te_china_1946.21.c
+		set_global_variable = te_china_1946_halt_advised
+		custom_tooltip = te_china_1946_halt_advised_tt
+		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = -10 }
+		te_china_1946_relations = { TAG = RUS OTHER = USA VALUE = 10 }
+		ai_chance = {
+			base = 3
+		}
+	}
+}
+
+te_china_1946.22 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.22.t
+	desc = te_china_1946.22.d
+	flavor = te_china_1946.22.f
+
+	event_image = { texture = "gfx/event_pictures/bank_run_crowd.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: the war may be over in five days
+		c:CHI ?= this
+		te_china_1946_war_on = yes
+	}
+
+	option = {
+		name = te_china_1946.22.a
+		default_option = yes
+		add_modifier = { name = te_china_1946_gold_called_in days = 365 }
+		te_china_1946_stretch = { WAY = add N = 2 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = te_china_1946.22.b
+		add_modifier = { name = te_china_1946_army_cut days = 730 }
+		te_china_1946_stretch = { WAY = subtract N = 1 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = {
+		name = te_china_1946.22.c
+		add_modifier = { name = te_china_1946_prices_run days = 730 }
+		te_china_1946_stretch = { WAY = add N = 1 }
+		ai_chance = {
+			base = 4
+		}
+	}
+}
+
+te_china_1946.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.23.t
+	desc = te_china_1946.23.d
+	flavor = te_china_1946.23.f
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued, and cancels if things changed since: the war may be over in five days
+		te_china_1946_is_party = yes
+		te_china_1946_war_on = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.23.a
+		default_option = yes
+		if = {
+			limit = { c:PCN ?= this }
+			te_china_1946_lose_heart = { TAG = CHI }
+		}
+		else = {
+			te_china_1946_lose_heart = { TAG = PCN }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = 365 }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.23.b
+		add_modifier = { name = te_china_1946_armies_forward days = 180 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = 365 }
+		ai_chance = {
+			base = 4
+		}
+	}
+}
+
+te_china_1946.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.24.t
+	desc = te_china_1946.24.d
+	flavor = te_china_1946.24.f
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] holds when queued, and cancels if things changed since: the war may be over in five days
+		te_china_1946_is_party = yes
+		te_china_1946_war_on = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.24.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { c:PCN ?= this }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.24.b
+		trigger = {
+			te_china_1946_holds_ground = { TAG = CHI }
+			te_china_1946_holds_ground = { TAG = PCN }
+		}
+		custom_tooltip = te_china_1946_offer_line_tt
+		te_china_1946_ask_other = { ID = 25 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { enemy_occupation >= 0.5 }
+				add = 6
+			}
+			modifier = {
+				trigger = { te_china_1946_war_months_now >= 30 }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.24.c
+		trigger = {
+			c:CHI ?= this
+			enemy_occupation >= 0.35
+			any_scope_state = {
+				state_region = s:STATE_FORMOSA
+				controller ?= c:CHI
+			}
+		}
+		custom_tooltip = te_china_1946_cross_tt
+		te_china_1946_stop_and_settle = { RESULT = 1 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { enemy_occupation >= 0.5 }
+				add = 15
+			}
+		}
+	}
+}
+
+te_china_1946.25 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_china_1946_ask_other, which put the id together
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.25.t
+	desc = te_china_1946.25.d
+	flavor = te_china_1946.25.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # Cancels if things changed since: the answer to an offer two days old; the war may be over
+		te_china_1946_is_party = yes
+		te_china_1946_holds_ground = { TAG = CHI }
+		te_china_1946_holds_ground = { TAG = PCN }
+		te_china_1946_war_on = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.25.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_china_1946_war_months_now >= 30 }
+				add = -4
+			}
+			modifier = {
+				trigger = { c:PCN ?= this has_global_variable = te_china_1946_halt_advised }
+				add = -3
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.25.b
+		custom_tooltip = te_china_1946_held_line_tt
+		te_china_1946_stop_and_settle = { RESULT = 3 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_china_1946_war_months_now >= 30 }
+				add = 6
+			}
+			modifier = {
+				trigger = { enemy_occupation >= 0.2 }
+				add = 6
+			}
+			modifier = {
+				trigger = { c:PCN ?= this has_global_variable = te_china_1946_halt_advised }
+				add = 6
+			}
+		}
+	}
+}
+
+te_china_1946.29 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_china_1946_check_settlement = yes
+	}
+}
+
+te_china_1946.30 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_china_1946_do_settle = yes
+	}
+}
+
+te_china_1946.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.31.t
+	desc = te_china_1946.31.d
+	flavor = te_china_1946.31.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: sent two days after the settlement; only the country itself has to be there
+		c:PCN ?= this
+	}
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { any_scope_state = { state_region = s:STATE_BEIJING } }
+				set_capital = STATE_BEIJING
+			}
+		}
+	}
+
+	option = {
+		name = te_china_1946.31.a
+		default_option = yes
+		add_modifier = { name = te_china_1946_victory days = 3650 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.31.b
+		add_modifier = { name = te_china_1946_victory days = 3650 }
+		add_modifier = { name = te_china_1946_parties_in days = 1825 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+te_china_1946.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.32.t
+	desc = te_china_1946.32.d
+	flavor = te_china_1946.32.f
+
+	event_image = { texture = "gfx/event_pictures/trade_embargo.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: sent three days after the settlement
+		c:CHI ?= this
+		exists = c:PCN
+	}
+
+	option = {
+		name = te_china_1946.32.a
+		default_option = yes
+		add_modifier = { name = te_china_1946_on_the_strait days = 3650 }
+		custom_tooltip = te_china_1946_keep_claims_tt
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.32.b
+		custom_tooltip = te_china_1946_give_up_claims_tt
+		hidden_effect = {
+			c:PCN ?= {
+				every_scope_state = {
+					state_region = { remove_claim = c:CHI }
+				}
+			}
+		}
+		add_modifier = { name = te_china_1946_parties_in days = 1825 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_china_1946_relations = { TAG = CHI OTHER = PCN VALUE = 20 }
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+te_china_1946.33 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.33.t
+	desc = te_china_1946.33.d
+	flavor = te_china_1946.33.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: sent two days after the settlement; only the country itself has to be there
+		c:CHI ?= this
+	}
+
+	option = {
+		name = te_china_1946.33.a
+		default_option = yes
+		add_modifier = { name = te_china_1946_victory days = 3650 }
+		add_modifier = { name = te_china_1946_purge days = 1825 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = te_china_1946.33.b
+		add_modifier = { name = te_china_1946_victory days = 3650 }
+		add_modifier = { name = te_china_1946_amnesty days = 1825 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+te_china_1946.34 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.34.t
+	desc = te_china_1946.34.d
+	flavor = te_china_1946.34.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: a month after the settlement; either Chinese state may be gone
+		c:USA ?= this
+		te_china_1946_both_stand = yes
+		NOT = { has_war_with = c:CHI }
+		NOT = { has_war_with = c:PCN }
+	}
+
+	option = {
+		name = te_china_1946.34.a
+		default_option = yes
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = -20 }
+		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = 10 }
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = te_china_1946.34.b
+		trigger = {
+			NOT = {
+				any_scope_treaty = {
+					binds = c:CHI
+					any_scope_article = {
+						OR = {
+							has_type = alliance
+							has_type = defensive_pact
+						}
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_american_pact
+			first_country = c:USA
+			second_country = c:CHI
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = defensive_pact }
+			}
+		}
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = 20 }
+		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = -30 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_variable = te_china_1946_backs_chiang }
+				add = 4
+			}
+			modifier = {
+				trigger = { c:PCN ?= { relations:root < -40 } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_china_1946.35 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.35.t
+	desc = te_china_1946.35.d
+	flavor = te_china_1946.35.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued, and cancels if things changed since: sent three days after the settlement; the other state may be gone
+		te_china_1946_is_party = yes
+		te_china_1946_quiet = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.35.a
+		default_option = yes
+		change_relations = { country = scope:te_china_other value = 15 }
+		add_modifier = { name = te_china_1946_offices_open days = 1095 }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_china_1946.35.b
+		change_relations = { country = scope:te_china_other value = -15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 6
+		}
+	}
+}
+
+te_china_1946.36 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.36.t
+	desc = te_china_1946.36.d
+	flavor = te_china_1946.36.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued, and cancels if things changed since: sent three days after the union; only the country itself has to be there
+		c:CHI ?= this
+	}
+
+	option = {
+		name = te_china_1946.36.a
+		default_option = yes
+		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 6
+		}
+	}
+
+	option = {
+		name = te_china_1946.36.b
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 6
+		}
+	}
+}
+
+te_china_1946.37 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.37.t
+	desc = te_china_1946.37.d
+	flavor = te_china_1946.37.f
+
+	event_image = { texture = "gfx/event_pictures/failed_state_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued, and cancels if things changed since: sent the day after the pulse sees the peace; the other state may be gone
+		te_china_1946_is_party = yes
+		te_china_1946_quiet = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.37.a
+		default_option = yes
+		change_relations = { country = scope:te_china_other value = 15 }
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = te_china_1946.37.b
+		change_relations = { country = scope:te_china_other value = -10 }
+		add_modifier = { name = te_china_1946_armies_forward days = 730 }
+		ai_chance = {
+			base = 6
+		}
+	}
+}
+
+te_china_1946.38 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_china_1946.38.t
+	desc = te_china_1946.38.d
+	flavor = te_china_1946.38.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued, and cancels if things changed since: sent the day after; the other state may be gone
+		te_china_1946_is_party = yes
+		te_china_1946_quiet = yes
+	}
+
+	immediate = {
+		te_china_1946_name_other = yes
+	}
+
+	option = {
+		name = te_china_1946.38.a
+		default_option = yes
+		change_relations = { country = scope:te_china_other value = 15 }
+		ai_chance = {
+			base = 8
+		}
+	}
+
+	option = {
+		name = te_china_1946.38.b
+		change_relations = { country = scope:te_china_other value = -15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 6
+		}
+	}
+}

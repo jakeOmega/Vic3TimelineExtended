@@ -1,0 +1,934 @@
+﻿# Self-checks of the 1946 start. Each prints one TE_SELF_CHECK line to debug.log.
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_late_start_selfcheck_start
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_late_start_selfcheck_month
+		te_late_start_selfcheck_punjab
+		te_late_start_punjab_people
+		te_late_start_census
+		te_late_start_united_nations
+		te_late_start_nuclear_programs
+		te_late_start_empires_and_spies
+		te_late_start_settlements
+		te_late_start_transfers
+		te_late_start_quiet_borders
+		te_late_start_old_age
+		te_ls_germany_monthly
+	}
+}
+
+te_ls_germany_monthly = {
+	effect = {
+		te_ls_germany_month = yes
+	}
+}
+
+te_late_start_old_age = {
+	effect = {
+		te_late_start_old_age_month = yes
+	}
+}
+
+# Loads after the main mod's own monthly money update
+on_monthly_pulse_country = {
+	on_actions = {
+		te_late_start_money_month
+		te_late_start_expectations
+	}
+}
+
+# Does the campaign open on the new date, and did the setup reach the map?
+te_late_start_selfcheck_start = {
+	effect = {
+		te_late_start_restore_rulers = yes
+		te_late_start_drop_conquests = yes
+		te_late_start_add_farmland = yes
+		te_late_start_train_armies = yes
+		te_late_start_run_towns = yes
+		te_late_start_log_barracks = { WHEN = start }
+		te_late_start_log_census = yes
+		te_late_start_log_markets = yes
+		te_late_start_log_ports = yes
+		te_late_start_log_builders = yes
+		te_late_start_log_idle = yes
+		te_late_start_people_again = yes
+		te_late_start_skills_again = yes
+		te_late_start_treasuries = yes
+		te_late_start_all_controls = yes
+		te_late_start_check_war_damage = yes
+		te_late_start_study_rockets = yes
+		# Vanilla's election_contextual_events.4 kills a party leader over 60 during a campaign, the ruler too: Stalin was gone
+		# within a month in five test games of seven. Its own cooldown holds it off for two years
+		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }
+		# Stalin was then gone in the campaign of September 1949 in both the nineteenth and the twentieth. Until his stroke
+		# (te_ecw.78) in March 1953 nothing of the kind may take him; te_ecw_stalin_rules_no_more ends this sooner. Nor may old
+		# age: the engine draws a character's day of death as he is made, and in the twenty-third it was March 4, 1950
+		c:RUS ?= {
+			set_variable = { name = election_leader_death_cooldown days = 2650 }
+			random_scope_character = {
+				limit = { has_template = te_late_start_RUS_joseph_stalin }
+				set_character_immortal = yes
+			}
+		}
+		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
+		c:USA ?= { add_modifier = { name = te_late_start_american_reach months = 120 } }
+		c:GUS ?= {
+			te_ls_watch_germany = yes
+			te_ls_no_army = yes
+		}
+		c:GUK ?= { te_ls_no_army = yes }
+		c:GFR ?= { te_ls_no_army = yes }
+		c:GSV ?= { te_ls_watch_germany = yes }
+		c:AST ?= { te_late_start_statute_of_westminster = yes }
+		c:CAN ?= { te_late_start_statute_of_westminster = yes }
+		c:NZL ?= { te_late_start_statute_of_westminster = yes }
+		c:SAF ?= { te_late_start_statute_of_westminster = yes }
+		# Again: what a treasury may hold follows GDP, which reads too low until prices settle
+		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }
+		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
+		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
+		# A day later, the check of shared regions, and what holds America's workforce
+		c:USA ?= { trigger_event = { id = te_late_start_land.1 days = 1 } }
+		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
+		# seat at the United Nations
+		every_country = {
+			limit = {
+				is_country_type = unrecognized
+				OR = {
+					c:AFG ?= this
+					c:ARA ?= this
+					c:CHI ?= this
+					c:EGY ?= this
+					c:ETH ?= this
+					c:IRQ ?= this
+					c:JAP ?= this
+					c:LEB ?= this
+					c:PER ?= this
+					c:SIA ?= this
+					c:SYR ?= this
+					c:YEM ?= this
+				}
+			}
+			set_country_type = recognized
+		}
+		if = {
+			limit = {
+				game_date >= 1946.1.1
+				game_date < 1946.2.1
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_date date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_date (START_DATE was not read: check the load order and the defines file) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		# Each needs a different history folder: states, countries, pops, buildings, population
+		if = {
+			limit = {
+				c:USA ?= {
+					any_scope_state = { state_region = s:STATE_HAWAIIAN_ISLANDS }
+					has_technology_researched = nuclear_weapons
+					has_law = law_type:law_womens_suffrage
+				}
+				NOT = { exists = c:PRU }
+				exists = c:PCN
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_map"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_map (Hawaii, the bomb, women's suffrage, no Prussia, two Chinas: history/states or history/countries was not read as ours alone)"
+		}
+		if = {
+			limit = {
+				c:USA ?= {
+					total_population > 130000000
+					total_population < 150000000
+				}
+				c:HND ?= { total_population > 300000000 }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_people"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_people (the United States should have about 140 million people and British India about 400)"
+		}
+		if = {
+			limit = {
+				global_var:te_cm_switched_dixie ?= cu:cm_american
+				c:USA ?= {
+					country_has_primary_culture = cu:cm_american
+					NOT = { country_has_primary_culture = cu:yankee }
+					NOT = { country_has_primary_culture = cu:dixie }
+					culture_percent_country = { target = cu:cm_american value > 0.5 }
+				}
+				c:AUS ?= {
+					country_has_primary_culture = cu:cm_german
+					NOT = { country_has_primary_culture = cu:south_german }
+				}
+				c:ITA ?= {
+					country_has_primary_culture = cu:cm_italian
+					NOT = { country_has_primary_culture = cu:cm_latin }
+				}
+				c:FRA ?= { culture_percent_country = { target = cu:occitan value <= 0 } }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_cultures"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_cultures (Americans, Germans, Italians and the French should each be one culture, and no country should keep an old or empty primary culture; the February pulse should put the primary cultures right)"
+		}
+		if = {
+			limit = {
+				c:USA ?= {
+					any_scope_state = {
+						count >= 20
+						has_building = building_motor_industry
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_buildings"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_buildings (fewer than 20 American states make engines: history/buildings failed)"
+		}
+	}
+}
+
+# Once a game: the simulation got through its first month.
+te_late_start_selfcheck_month = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_late_start_month_done }
+				game_date >= 1946.1.15
+			}
+			set_global_variable = { name = te_late_start_month_done value = 1 }
+			debug_log = "TE_SELF_CHECK OK late_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_late_start_log_rulers = yes
+			te_late_start_log_laws = yes
+			te_late_start_log_barracks = { WHEN = month }
+			te_late_start_check_ties = yes
+			te_late_start_check_war_damage_fades = yes
+			if = {
+				limit = {
+					c:USA ?= { literacy_rate > 0.85 }
+					c:ETH ?= { literacy_rate < 0.15 }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_literacy"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_literacy (nearly all Americans and few Ethiopians should read: the game replaced the literacy of history/population, and te_late_start_people_again did not put it back)"
+			}
+			if = {
+				limit = {
+					c:USA ?= { scaled_gold_reserves > 0.75 }
+					c:GBR ?= { scaled_debt > 0.5 scaled_debt < 0.9 }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_treasuries"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_treasuries (the United States should have its gold reserves nearly full and Britain a debt of about 70% of its limit: te_late_start_treasury read a limit as 0 as the campaign opened, or the first month's budget swept it away. The budget lines have the figures)"
+			}
+			if = {
+				limit = {
+					c:USA ?= { institution_investment_level = { institution = institution_schools value >= 5 } }
+					c:RUS ?= { institution_investment_level = { institution = institution_home_affairs value >= 4 } }
+					c:NZL ?= { institution_investment_level = { institution = institution_health_system value >= 4 } }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_services"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_services (American schools, the Soviet home ministry and New Zealand's hospitals should start at 5, 4 and 4 or more: the game dropped the levels of history/countries/zz_te_late_start_services.txt, or the AI cut them in the first month)"
+			}
+			if = {
+				limit = { c:USA ?= { te_mon_full_system = yes } }
+				if = {
+					limit = {
+						c:HUN ?= { var:te_inflation >= 50 }
+						c:GBR ?= {
+							var:te_inflation < 8
+							var:te_policy_rate < 3
+						}
+						c:USA ?= { var:te_policy_rate < 2 }
+						c:FRA ?= {
+							var:te_inflation > 20
+							OR = {
+								is_player = yes
+								var:te_policy_rate < 3
+							}
+						}
+						c:PNM ?= { te_mon_is_dollarised = yes }
+					}
+					debug_log = "TE_SELF_CHECK OK late_start_money"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN late_start_money (Hungary in hyperinflation, French prices up by more than 20% a year, British and American rates under 3 and 2, Panama on the dollar: the variables of history/countries/zz_te_late_start_money.txt were not kept, or te_late_start_money_month runs before the main mod's update. The money lines have the figures)"
+				}
+				if = {
+					limit = {
+						c:AST ?= { te_late_start_tied_to = { TAG = GBR } }
+						c:EGY ?= { te_late_start_tied_to = { TAG = GBR } }
+						c:HND ?= { te_late_start_tied_to = { TAG = GBR } }
+						c:CAN ?= { te_late_start_tied_to = { TAG = USA } }
+						c:MEX ?= { te_late_start_tied_to = { TAG = USA } }
+						c:MOR ?= { te_late_start_tied_to = { TAG = FRA } }
+					}
+					debug_log = "TE_SELF_CHECK OK late_start_currency_areas"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN late_start_currency_areas (Australia, Egypt and British India should be tied to Britain, Canada and Mexico to the United States, Morocco to France. If only India is, the treaties of history/treaties/te_late_start_money_treaties.txt failed: set te_mon_debug_anchor and te_mon_debug_anchor_on = 1 on each country instead)"
+				}
+			}
+			if = {
+				limit = {
+					c:USA ?= {
+						any_scope_state = {
+							count >= 10
+							any_scope_building = {
+								is_building_type = building_textile_mill
+								has_active_production_method = pm_electric_sewing_machines
+							}
+						}
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_power"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_power (textile mills with electric sewing machines in fewer than 10 American states: the game turned the methods that need electricity off as the campaign opened, and te_late_start_power_on did not put them back)"
+			}
+			if = {
+				limit = {
+					c:FRA ?= {
+						any_scope_state = {
+							count >= 10
+							any_scope_building = {
+								is_building_type = building_urban_center
+								has_active_production_method = pm_public_trams
+							}
+						}
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_towns"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_towns (trams in the town centers of fewer than 10 French states: te_late_start_run_towns did nothing on the first day)"
+			}
+			if = {
+				limit = { te_demog_cohorts_run = yes }
+				c:RUS ?= {
+					if = {
+						limit = {
+							has_variable = te_dg_sex_balance
+							var:te_dg_sex_balance > 50
+							var:te_dg_sex_balance < 80
+							c:USA ?= {
+								has_variable = te_dg_sex_balance
+								var:te_dg_sex_balance > 90
+							}
+						}
+						debug_log = "TE_SELF_CHECK OK late_start_ages soviet men per 100 women aged 20 to 59=[THIS.Var('te_dg_sex_balance').GetValue|0]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN late_start_ages (the census should count about 65 Soviet men to 100 women aged 20 to 59, and about 99 in the United States: this mod's te_demog_start_ring.txt did not replace the main mod's) soviet=[THIS.Var('te_dg_sex_balance').GetValue|0]"
+					}
+				}
+			}
+		}
+	}
+}
+
+# The controls of te_late_start_controls: hold money while they last, and settle it once when they run out
+te_late_start_money_month = {
+	trigger = {
+		te_mon_full_system = yes
+		OR = {
+			has_variable = te_late_start_controls_end
+			te_late_start_under_controls = yes
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				has_variable = te_late_start_controls_end
+				NOT = { has_modifier = te_late_start_price_controls }
+			}
+			te_late_start_end_controls = yes
+		}
+		te_late_start_hold_money = yes
+	}
+}
+
+# Every country's money and living standards, for tuning tools/build_economy.py: at the start (above), after a month, each
+# half year until the end of 1947, and each January from 1948 to 1955. tools/read_census.py turns the lines into a table.
+te_late_start_census = {
+	trigger = {
+		game_date < 1955.2.1
+		OR = {
+			game_date < 1946.2.15
+			AND = { game_date >= 1946.7.1 game_date < 1946.8.1 }
+			AND = { game_date >= 1947.1.1 game_date < 1947.2.1 }
+			AND = { game_date >= 1947.7.1 game_date < 1947.8.1 }
+			AND = { game_date >= 1948.1.1 game_date < 1948.2.1 }
+			AND = { game_date >= 1949.1.1 game_date < 1949.2.1 }
+			AND = { game_date >= 1950.1.1 game_date < 1950.2.1 }
+			AND = { game_date >= 1951.1.1 game_date < 1951.2.1 }
+			AND = { game_date >= 1952.1.1 game_date < 1952.2.1 }
+			AND = { game_date >= 1953.1.1 game_date < 1953.2.1 }
+			AND = { game_date >= 1954.1.1 game_date < 1954.2.1 }
+			AND = { game_date >= 1955.1.1 game_date < 1955.2.1 }
+		}
+	}
+	effect = {
+		te_late_start_log_census = yes
+		te_late_start_log_markets = yes
+		te_late_start_log_ports = yes
+		te_late_start_log_builders = yes
+		te_late_start_log_idle = yes
+		te_late_start_log_budgets = yes
+		te_late_start_log_money = yes
+		te_late_start_log_ties = yes
+	}
+}
+
+# Once a game, the month after a partition: Amritsar's people (te_late_start_people_amritsar)
+te_late_start_punjab_people = {
+	trigger = {
+		has_global_variable = te_late_start_punjab_cut
+		NOT = { has_global_variable = te_late_start_punjab_moved }
+		exists = c:HND
+		exists = c:PAK
+	}
+	effect = { te_late_start_people_amritsar = yes }
+}
+
+# And the month after that: is Amritsar India's, with its people, and Lahore Pakistan's?
+te_late_start_selfcheck_punjab = {
+	effect = {
+		if = {
+			limit = {
+				has_global_variable = te_late_start_punjab_moved
+				NOT = { has_global_variable = te_late_start_punjab_checked }
+				exists = c:HND
+				exists = c:PAK
+			}
+			set_global_variable = te_late_start_punjab_checked
+			c:HND = {
+				if = {
+					limit = {
+						p:xCEAF5E.state.owner = c:HND
+						p:xF58253.state.owner = c:PAK
+						s:STATE_PUNJAB.region_state:HND ?= { is_incorporated = yes }
+						te_late_start_punjab_india_people >= 500000
+						global_var:te_late_start_punjab_moved >= 800000
+					}
+					debug_log = "TE_SELF_CHECK OK late_start_punjab india=[SCOPE.ScriptValue('te_late_start_punjab_india_people')|0] pakistan=[SCOPE.ScriptValue('te_late_start_punjab_pakistan_people')|0] crossed=[GetGlobalVariable('te_late_start_punjab_moved').GetValue|0]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN late_start_punjab (Amritsar should be an incorporated part of India with 700,000 people, Lahore Pakistan's, and a million people should have crossed) india=[SCOPE.ScriptValue('te_late_start_punjab_india_people')|0] pakistan=[SCOPE.ScriptValue('te_late_start_punjab_pakistan_people')|0] crossed=[GetGlobalVariable('te_late_start_punjab_moved').GetValue|0]"
+				}
+			}
+		}
+	}
+}
+
+# The United Nations stood from October 24, 1945. The main mod gives a country its entry in the first months, so the
+# founding waits for America's entry, and each founding member joins once it has its own. The invitations of a founding
+# in play (un_charter_invitations) are left out. A colony such as British India was a member too, but the mod only seats
+# countries with a foreign policy of their own.
+te_late_start_united_nations = {
+	effect = {
+		if = {
+			limit = {
+				game_date < 1947.1.1
+				NOT = { has_global_variable = un_founded }
+				c:USA ?= { has_journal_entry = je_united_nations }
+			}
+			c:USA = { un_found_organisation = { AUTHORITY = un_founding_authority } }
+			set_global_variable = te_late_start_un_founded
+		}
+		if = {
+			limit = {
+				game_date < 1947.1.1
+				has_global_variable = te_late_start_un_founded
+				has_global_variable = un_founded
+			}
+			te_late_start_join_un = { TAG = GBR SEAT = yes }
+			te_late_start_join_un = { TAG = FRA SEAT = yes }
+			te_late_start_join_un = { TAG = RUS SEAT = yes }
+			te_late_start_join_un = { TAG = CHI SEAT = yes }
+			te_late_start_join_un = { TAG = ARG SEAT = no }
+			te_late_start_join_un = { TAG = BEL SEAT = no }
+			te_late_start_join_un = { TAG = BOL SEAT = no }
+			te_late_start_join_un = { TAG = BRZ SEAT = no }
+			te_late_start_join_un = { TAG = CAN SEAT = no }
+			te_late_start_join_un = { TAG = CHL SEAT = no }
+			te_late_start_join_un = { TAG = CLM SEAT = no }
+			te_late_start_join_un = { TAG = COS SEAT = no }
+			te_late_start_join_un = { TAG = CUB SEAT = no }
+			te_late_start_join_un = { TAG = CZH SEAT = no }
+			te_late_start_join_un = { TAG = DEN SEAT = no }
+			te_late_start_join_un = { TAG = DOM SEAT = no }
+			te_late_start_join_un = { TAG = ECU SEAT = no }
+			te_late_start_join_un = { TAG = EGY SEAT = no }
+			te_late_start_join_un = { TAG = ELS SEAT = no }
+			te_late_start_join_un = { TAG = ETH SEAT = no }
+			te_late_start_join_un = { TAG = GRE SEAT = no }
+			te_late_start_join_un = { TAG = GUA SEAT = no }
+			te_late_start_join_un = { TAG = HAI SEAT = no }
+			te_late_start_join_un = { TAG = HON SEAT = no }
+			te_late_start_join_un = { TAG = HND SEAT = no }
+			te_late_start_join_un = { TAG = IRQ SEAT = no }
+			te_late_start_join_un = { TAG = PER SEAT = no }
+			te_late_start_join_un = { TAG = LEB SEAT = no }
+			te_late_start_join_un = { TAG = LIB SEAT = no }
+			te_late_start_join_un = { TAG = LUX SEAT = no }
+			te_late_start_join_un = { TAG = MEX SEAT = no }
+			te_late_start_join_un = { TAG = NET SEAT = no }
+			te_late_start_join_un = { TAG = NZL SEAT = no }
+			te_late_start_join_un = { TAG = AST SEAT = no }
+			te_late_start_join_un = { TAG = NIC SEAT = no }
+			te_late_start_join_un = { TAG = NOR SEAT = no }
+			te_late_start_join_un = { TAG = PNM SEAT = no }
+			te_late_start_join_un = { TAG = PRG SEAT = no }
+			te_late_start_join_un = { TAG = PEU SEAT = no }
+			te_late_start_join_un = { TAG = PHI SEAT = no }
+			te_late_start_join_un = { TAG = POL SEAT = no }
+			te_late_start_join_un = { TAG = SAF SEAT = no }
+			te_late_start_join_un = { TAG = SYR SEAT = no }
+			te_late_start_join_un = { TAG = ARA SEAT = no }
+			te_late_start_join_un = { TAG = TUR SEAT = no }
+			te_late_start_join_un = { TAG = URU SEAT = no }
+			te_late_start_join_un = { TAG = VNZ SEAT = no }
+			te_late_start_join_un = { TAG = YUG SEAT = no }
+		}
+	}
+}
+
+# The nuclear programs under way in 1946. The main mod's entry opens unfunded, so each gets its steps once the entry is
+# there. A step is a point a month toward the 100 of a first bomb: at 2 the Soviet Union would have its bomb late in
+# 1949, and at 1 Britain in 1953 (it was August 1949 and October 1952). After the first, a step is worth ten times as
+# much. The AI changes the funding as it likes from then on.
+te_late_start_nuclear_programs = {
+	effect = {
+		if = {
+			limit = { game_date < 1947.1.1 }
+			te_late_start_fund_nuclear_program = { TAG = USA STEPS = 5 }
+			te_late_start_fund_nuclear_program = { TAG = RUS STEPS = 2 }
+			te_late_start_fund_nuclear_program = { TAG = GBR STEPS = 1 }
+		}
+	}
+}
+
+# The colonial empires and the spy networks of 1946. The main mod opens both entries in the first weeks, so each country
+# gets its share once its entry is there. In the third month a self-check looks at all of it,
+# and in October another at what people expect.
+te_late_start_empires_and_spies = {
+	trigger = { game_date < 1947.1.1 }
+	effect = {
+		te_late_start_shake_empire = { TAG = GBR STABILITY = 45 }
+		te_late_start_shake_empire = { TAG = FRA STABILITY = 40 }
+		te_late_start_shake_empire = { TAG = NET STABILITY = 30 }
+		te_late_start_settle_american_territories = yes
+		te_late_start_open_networks = yes
+		if = {
+			limit = {
+				game_date >= 1946.3.15
+				NOT = { has_global_variable = te_late_start_systems_checked }
+			}
+			set_global_variable = te_late_start_systems_checked
+			te_late_start_selfcheck_systems = yes
+		}
+		if = {
+			limit = {
+				game_date >= 1946.10.1
+				NOT = { has_global_variable = te_late_start_expectations_checked }
+			}
+			set_global_variable = te_late_start_expectations_checked
+			te_late_start_selfcheck_expectations = yes
+		}
+	}
+}
+
+# Living standards read 0 until February, so expectations are set then, and again in July, when the swings of the opening
+# months are over. A country founded later gets the main mod's own start.
+te_late_start_expectations = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1946.9.1
+		average_sol > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_variable = te_late_start_expectations_set } }
+			set_variable = te_late_start_expectations_set
+			te_late_start_expect_todays_living = yes
+		}
+		else_if = {
+			limit = {
+				game_date >= 1946.7.1
+				NOT = { has_variable = te_late_start_expectations_settled }
+			}
+			set_variable = te_late_start_expectations_settled
+			te_late_start_expect_todays_living = yes
+		}
+	}
+}
+
+# The AI's plans of conquest, and the superpowers in others' civil wars (common/scripted_effects/te_late_start_conquest.txt).
+# The date is a choice
+te_late_start_quiet_borders = {
+	trigger = { game_date < 1956.1.1 }
+	effect = {
+		te_late_start_drop_conquests = yes
+		te_late_start_keep_superpowers_apart = yes
+	}
+}
+
+# The settlements left open in 1946 (events/te_late_start_events.txt), each about when it came up. An event whose
+# countries are gone by then does nothing, and one whose countries are at war with each other waits for the peace.
+te_late_start_settlements = {
+	effect = {
+		# Britain left Iran by the treaty's date, March 2, 1946
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				NOT = { has_global_variable = te_late_start_britain_left_iran }
+				exists = c:GBR
+				exists = c:PER
+			}
+			set_global_variable = te_late_start_britain_left_iran
+			c:GBR = { te_late_start_leave_iran = yes }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				NOT = { has_global_variable = te_late_start_sent_1 }
+				exists = c:RUS
+				NOT = { c:PER ?= { has_war_with = c:RUS } }
+			}
+			set_global_variable = te_late_start_sent_1
+			c:RUS = { trigger_event = { id = te_late_start.1 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.10.20
+				NOT = { has_global_variable = te_late_start_sent_8 }
+				exists = c:NET
+				NOT = { c:IDN ?= { has_war_with = c:NET } }
+				NOT = { c:DEI ?= { has_war_with = c:NET } }
+			}
+			set_global_variable = te_late_start_sent_8
+			c:NET = { trigger_event = { id = te_late_start.8 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.11.20
+				NOT = { has_global_variable = te_late_start_sent_2 }
+				exists = c:PER
+				NOT = { c:RUS ?= { has_war_with = c:PER } }
+				NOT = { c:AZB ?= { has_war_with = c:PER } }
+				has_global_variable = te_late_start_iran_evacuated
+			}
+			set_global_variable = te_late_start_sent_2
+			c:PER = { trigger_event = { id = te_late_start.2 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1947.1.20
+				NOT = { has_global_variable = te_late_start_sent_3 }
+				exists = c:GBR
+				NOT = { c:ITA ?= { has_war_with = c:GBR } }
+				NOT = { c:YUG ?= { has_war_with = c:GBR } }
+			}
+			set_global_variable = te_late_start_sent_3
+			c:GBR = { trigger_event = { id = te_late_start.3 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1947.5.20
+				NOT = { has_global_variable = te_late_start_sent_4 }
+				NOT = { has_global_variable = te_late_start_india_put_off }
+				exists = c:GBR
+				NOT = { c:HND ?= { has_war_with = c:GBR } }
+			}
+			set_global_variable = te_late_start_sent_4
+			# The AI's review leaves India to this question (te_awaits_scripted_settlement)
+			if = {
+				limit = { c:HND ?= { is_subject_of = c:GBR } }
+				debug_log = "TE_SELF_CHECK OK late_start_india_asked"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_india_asked (British India was no longer Britain's when the partition came up. Fine if a player or a war freed it; otherwise find what did: the colonial empire review logs decol_ai_review freed)"
+			}
+			c:GBR = { trigger_event = { id = te_late_start.4 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1947.10.20
+				NOT = { has_global_variable = te_late_start_sent_5 }
+				NOT = { has_global_variable = te_late_start_later_palestine }
+				exists = c:GBR
+			}
+			set_global_variable = te_late_start_sent_5
+			c:GBR = { trigger_event = { id = te_late_start.5 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1949.4.20
+				NOT = { has_global_variable = te_late_start_sent_6 }
+				NOT = { has_global_variable = te_late_start_later_zones }
+				NOT = { c:RUS ?= { has_war_with = c:USA } }
+				te_late_start_zones_can_join = yes
+			}
+			set_global_variable = te_late_start_sent_6
+			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1949.10.20
+				NOT = { has_global_variable = te_late_start_sent_9 }
+				exists = c:NET
+				NOT = { c:IDN ?= { has_war_with = c:NET } }
+				NOT = { c:DEI ?= { has_war_with = c:NET } }
+			}
+			set_global_variable = te_late_start_sent_9
+			c:NET = { trigger_event = { id = te_late_start.9 popup = yes } }
+		}
+		# The second ballot was on July 22, 1948, and Newfoundland was Canadian from March 31, 1949
+		if = {
+			limit = {
+				game_date >= 1948.7.1
+				NOT = { has_global_variable = te_late_start_sent_18 }
+				exists = c:NEW
+			}
+			set_global_variable = te_late_start_sent_18
+			c:NEW = { trigger_event = { id = te_late_start.18 popup = yes } }
+		}
+		# Italy, Yugoslavia, Britain and America initialed the memorandum on Trieste on October 5, 1954
+		if = {
+			limit = {
+				game_date >= 1954.10.1
+				NOT = { has_global_variable = te_late_start_sent_35 }
+				has_global_variable = te_late_start_trieste_waits
+				c:TRE ?= {
+					is_subject_of = c:GBR
+					is_at_war = no
+				}
+				exists = c:YUG
+				c:ITA ?= {
+					NOT = { has_war_with = c:YUG }
+					NOT = { has_war_with = c:GBR }
+				}
+			}
+			set_global_variable = te_late_start_sent_35
+			c:GBR ?= { trigger_event = { id = te_late_start.35 days = 4 popup = yes } }
+		}
+		# Congress passed the loan to Britain on July 13, 1946
+		if = {
+			limit = {
+				game_date >= 1946.6.20
+				NOT = { has_global_variable = te_late_start_sent_26 }
+				exists = c:USA
+			}
+			set_global_variable = te_late_start_sent_26
+			c:USA = { trigger_event = { id = te_late_start.26 days = 12 popup = yes } }
+		}
+		# The pound could be changed for dollars from July 15, 1947 until August 20
+		if = {
+			limit = {
+				game_date >= 1947.7.20
+				NOT = { has_global_variable = te_late_start_sent_24 }
+				has_global_variable = te_late_start_loan
+				exists = c:GBR
+			}
+			set_global_variable = te_late_start_sent_24
+			c:GBR = { trigger_event = { id = te_late_start.29 days = 18 popup = yes } }
+		}
+		# The first payment was due on December 31, 1951
+		if = {
+			limit = {
+				game_date >= 1951.12.1
+				has_global_variable = te_late_start_loan
+				global_var:te_late_start_loan_payments > 0
+				exists = c:USA
+				c:GBR ?= { NOT = { has_war_with = c:USA } }
+			}
+			te_late_start_repay_loan = yes
+		}
+		# The Monetary Fund announced its members' parities on December 18, 1946. Those already tied to the dollar or the
+		# pound are left out, and so are the seven that asked for more time, China, Brazil, Greece and Poland among them
+		if = {
+			limit = {
+				game_date >= 1946.11.20
+				NOT = { has_global_variable = te_late_start_sent_25 }
+				exists = c:USA
+			}
+			set_global_variable = te_late_start_sent_25
+			c:GBR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:FRA ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:BEL ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:LUX ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:NET ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:NOR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:DEN ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:CZH ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:ETH ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:PER ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:CHL ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:PEU ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:PRG ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+		}
+		# Members from March and April 1947
+		if = {
+			limit = {
+				game_date >= 1947.3.20
+				NOT = { has_global_variable = te_late_start_sent_25_later }
+				exists = c:USA
+			}
+			set_global_variable = te_late_start_sent_25_later
+			c:TUR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:SYR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:LEB ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+		}
+		# NATO was signed on April 4, 1949. The offer waits for a Soviet bloc to stand against, and needs the DLC for blocs
+		if = {
+			limit = {
+				game_date >= 1949.3.20
+				NOT = { has_global_variable = te_late_start_sent_10 }
+				has_dlc_feature = power_bloc_features
+				# Nobody founds it against a friend, and after ten years the world has gone its own way
+				# In a world as calm as this it waits until the two powers fall out (te_ecw_effects.txt)
+				te_ecw_is_calm = no
+				game_date < 1956.1.1
+				c:USA ?= {
+					is_subject = no
+					c:RUS ?= {
+						is_power_bloc_leader = yes
+						relations:prev < relations_threshold:cordial
+					}
+				}
+			}
+			set_global_variable = te_late_start_sent_10
+			c:USA = { trigger_event = { id = te_late_start.10 popup = yes } }
+		}
+	}
+}
+
+# The transfers of Germans under the Potsdam agreement (docs/transfers_method.md): the three governments decide in the first
+# months, the trains run by route and month, and the zones and the powers that hold them answer
+te_late_start_transfers = {
+	trigger = { game_date < 1948.6.1 }
+	effect = {
+		if = {
+			limit = {
+				game_date >= 1946.1.20
+				NOT = { has_global_variable = te_late_start_sent_21 }
+				exists = c:CZH
+			}
+			set_global_variable = te_late_start_sent_21
+			c:CZH = { trigger_event = { id = te_late_start.21 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.1.20
+				NOT = { has_global_variable = te_late_start_sent_23 }
+				exists = c:HUN
+			}
+			set_global_variable = te_late_start_sent_23
+			c:HUN = { trigger_event = { id = te_late_start.23 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				NOT = { has_global_variable = te_late_start_sent_22 }
+				exists = c:POL
+			}
+			set_global_variable = te_late_start_sent_22
+			c:POL = { trigger_event = { id = te_late_start.22 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.5.20
+				NOT = { has_global_variable = te_late_start_sent_25_GUS }
+				exists = c:GUS
+			}
+			set_global_variable = te_late_start_sent_25_GUS
+			c:GUS = { trigger_event = { id = te_late_start.25 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.5.20
+				NOT = { has_global_variable = te_late_start_sent_25_GUK }
+				exists = c:GUK
+			}
+			set_global_variable = te_late_start_sent_25_GUK
+			c:GUK = { trigger_event = { id = te_late_start.25 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.9.20
+				NOT = { has_global_variable = te_late_start_sent_25_GSV }
+				exists = c:GSV
+			}
+			set_global_variable = te_late_start_sent_25_GSV
+			c:GSV = { trigger_event = { id = te_late_start.25 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.11.20
+				NOT = { has_global_variable = te_late_start_sent_24_USA }
+				exists = c:USA
+			}
+			set_global_variable = te_late_start_sent_24_USA
+			c:USA = { trigger_event = { id = te_late_start.24 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.11.20
+				NOT = { has_global_variable = te_late_start_sent_24_GBR }
+				exists = c:GBR
+			}
+			set_global_variable = te_late_start_sent_24_GBR
+			c:GBR = { trigger_event = { id = te_late_start.24 popup = yes } }
+		}
+		te_late_start_transfer_month = yes
+		te_late_start_check_transfers = yes
+	}
+}
+
+# Vanilla's pools of dated events: first uses of old inventions, and stories of the 19th century in one country each. Vanilla
+# gives them no trigger of their own, so one added here closes them (docs/vanilla_events_inventory.md)
+tech_monthly_events = {
+	trigger = { always = no }
+}
+
+historical_agitators_yearly_events = {
+	trigger = { always = no }
+}
+
+japan_yearly_events = {
+	trigger = { always = no }
+}
+
+japan_monarchy_yearly_events = {
+	trigger = { always = no }
+}
+
+russia_yearly_events = {
+	trigger = { always = no }
+}
+
+portugal_single_fire_yearly_events = {
+	trigger = { always = no }
+}
+
+spain_single_fire_yearly_events = {
+	trigger = { always = no }
+}
+
+sweden_events = {
+	trigger = { always = no }
+}

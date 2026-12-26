@@ -1,0 +1,529 @@
+kind,key,name,vanilla_file,status,can_happen_in_1946,what_starts_it,recommendation,cheapest_way_to_close_or_fix,note
+journal entry,je_abolish_monarchy,Stamp Out Monarchism,00_abolish_monarchy,suits the period,yes,Leaving monarchy by law.,keep,,Italy voted in June 1946; Bulgaria did in September.
+journal entry,je_acw_countdown,The Slavery Debate,00_acw_entries,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_acw_war,The American Civil War,00_acw_entries,never appears,no,"Follows The Slavery Debate, which never starts.",none,,
+journal entry,je_acw_reconstruction,Reconstruction,00_acw_entries,never appears,no,"Follows The Slavery Debate, which never starts.",none,,
+journal entry,je_acw_reincorporate,Readmit the Secessionist States,00_acw_entries,never appears,no,"Follows The Slavery Debate, which never starts.",none,,
+journal entry,je_acw_equality,Equality for All,00_acw_entries,never appears,no,"Follows The Slavery Debate, which never starts.",none,,
+journal entry,je_acw_wild_wild_west,"The Wild, Wild West",00_acw_entries,never appears,no,"Follows The Slavery Debate, which never starts.",none,,
+journal entry,je_sale_of_alaska,The Sale of Alaska,00_alaska,already closed,no,,none,done: global alaska_sold,
+journal entry,je_alaska,The Acquisition of Alaska,00_alaska,already closed,no,,none,done: global alaska_sold,
+journal entry,je_antarctica,Antarctic Expedition,00_antarctica,can open later,"yes, if its condition comes true",The decision Antarctic Expedition.,disable,global south_pole_reached,Reached in 1911.
+journal entry,je_romanticism,Patronize Romanticism,00_art_jes,already closed,no,,none,done: variable completed_romanticism_je on every country,
+journal entry,je_realism,Patronize Realist Art,00_art_jes,already closed,no,,none,done: variable realism_je_done on every country,
+journal entry,je_camera,Establish the Photographic Arts,00_art_jes,already closed,no,,none,done: variable camera_je_done on every country,
+journal entry,je_film,Establish the Film Arts,00_art_jes,already closed,no,,none,done: variable film_je_done on every country,
+journal entry,je_assassination,Prevent the Assassination Plot,00_assassination,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_autocracy,"Religion, Autocracy, Nationality",00_autocracy,suits the period,yes,"Autocratic monarchies with a state religion, such as Saudi Arabia, Yemen, Nepal and Ethiopia.",keep,,
+journal entry,je_king_in_parliament,King in Parliament,00_autocracy,suits the period,yes,A monarchy that passes a voting law.,keep,,
+journal entry,je_belle_epoque,The Belle Époque,00_belle_epoque,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_boxer_rebellion,The Boxer Rebellion,00_boxer_rebellion,never appears,no,Needs a Manchu China.,none,,
+journal entry,je_canada,Confederate Canada,00_canada_australia,opens at or soon after the start,yes,Canada and Newfoundland are both colonial subjects of Britain.,rework,REPLACE in te_late_start_retired_entries.txt,"The one old entry that still had a job: Newfoundland joined Canada on March 31, 1949. Events te_late_start.18 and .19 do it now."
+journal entry,je_australia,Federate Australia,00_canada_australia,opens at or soon after the start,yes,Australia and New Zealand are both colonial subjects of Britain.,disable,REPLACE the entry with one that never shows,Federation was in 1901. Its button would merge New Zealand into Australia.
+journal entry,je_suez_survey,The Suez Survey,00_canals,can open later,"yes, if its condition comes true","The decision Survey the Suez Isthmus, because the canal is not on the map.",disable,place building_suez_canal in Sinai and set global suez_canal_complete,Opened in 1869.
+journal entry,je_suez_canal,Construct the Suez Canal,00_canals,can open later,"yes, if its condition comes true","The decision Survey the Suez Isthmus, because the canal is not on the map.",disable,place building_suez_canal in Sinai and set global suez_canal_complete,Opened in 1869.
+journal entry,je_panama_survey,The Panama Survey,00_canals,can open later,"yes, if its condition comes true","The decision Survey the Panama Isthmus, because the canal is not on the map.",disable,place building_panama_canal in the Canal Zone and set global panama_canal_complete,Opened in 1914.
+journal entry,je_panama_canal,Construct the Panama Canal,00_canals,can open later,"yes, if its condition comes true","The decision Survey the Panama Isthmus, because the canal is not on the map.",disable,place building_panama_canal in the Canal Zone and set global panama_canal_complete,Opened in 1914.
+journal entry,je_central_africa_expedition,Nile River Expedition,00_central_africa,can open later,"yes, if its condition comes true",The decision Expedition to Find the Source of the Nile.,disable,global central_africa_explored,
+journal entry,central_america_falls_apart,Central American Dissolution,00_central_and_south_america,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,ragamuffin_war,Ragamuffin War,00_central_and_south_america,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,ragamuffin_war_minors,Struggle for Independence,00_central_and_south_america,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_reunify_central_america,Central American Reunification,00_central_and_south_america,never appears,no,"Follows Central American Dissolution, which never starts.",none,,
+journal entry,je_communism_1,The Spectre Haunting the World,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_communism_2,The Worker's Republic,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_state_and_revolution,State and Revolution,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_anarchy,Mutual Aid,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_extraordinary_commission,Extraordinary Measures,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_social_revolution,Social Revolution,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_five_year_plan,The Five-Year Plan,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_congo_expedition,Congo River Expedition,00_congo,can open later,"yes, if its condition comes true",The decision Congo River Expedition.,disable,global congo_river_explored,
+journal entry,je_free_state,Free State Question,00_congo_free_state,never appears,no,Needs the Scramble for Africa's flag.,none,,
+journal entry,je_corn_laws,Corn Laws,00_corn_laws,already closed,no,,none,done: variable corn_laws_abolished on every country,
+journal entry,je_consolidate_colonial_rule,Consolidate Colonial Rule,00_east_indies,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_reform_indies,Reform the Indies,00_east_indies,opens at or soon after the start,yes,"The Dutch East Indies exist. Any one of four law conditions is enough, and not having serfdom is one of them.",disable,REPLACE the entry with one that never shows,"The end of the Cultivation System, 1870. The start already holds Indonesia's own conflict."
+journal entry,je_ethical_policy,The Ethical Policy,00_east_indies,never appears,no,Follows Reform the Indies. It goes when that one is closed.,none,,
+journal entry,je_colonial_administration,Establish Colonial Administration,00_establish_colonial_administration,opens at or soon after the start,yes,"A recognized, independent country outside Africa that holds land south of the Sahara: Britain, France, Belgium, Portugal, Spain.",disable,REPLACE the entry with one that never shows,Its text says the Scramble for Africa is under way. Its buttons turn colonies into self-expanding administrations.
+journal entry,je_age_of_princes,The Age of Princes,00_ethiopia,never appears,no,Needs an Ethiopian country that could form Ethiopia. Ethiopia exists.,none,,
+journal entry,je_fascism_1,Vigor and Greatness,00_fascism,already closed,no,,adjust,swap the flag for a REPLACE of the entry,"Closed, but completed_fascism_1_var also makes fascist leaders 25% likelier. The start sets it on every country, so the whole world gets the bonus after the war."
+journal entry,je_fascism_2,Nation Above Self,00_fascism,never appears,no,"Follows Vigor and Greatness, which the start already closes.",none,,
+journal entry,je_modernization_program,The Modernization Program,00_fascism,never appears,no,"Follows Vigor and Greatness, which the start already closes.",none,,
+journal entry,je_ethno_nationalist,"Our Nation, Our Culture",00_fascism,suits the period,yes,A leader with an ethno-nationalist ideology.,keep,,The main mod's version.
+journal entry,je_schleswig_holstein_question,The Schleswig-Holstein Question,00_german_unification,already closed,no,,none,done: global schleswig_holstein_question_solved,
+journal entry,je_german_unification_idea,German National Identity,00_german_unification,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_north_german_unification,North German Confederation,00_german_unification,never appears,no,"Follows German National Identity, which the start already closes.",none,,
+journal entry,je_south_german_unification,South German Federation,00_german_unification,never appears,no,"Follows German National Identity, which the start already closes.",none,,
+journal entry,je_german_unification,German Unification,00_german_unification,never appears,no,"Follows German National Identity, which the start already closes.",none,,
+journal entry,je_grand_exhibition,Awaiting the Grand Exhibition,00_grand_exhibition,suits the period,yes,A player decision.,keep,,"World's fairs went on: Brussels 1958, Seattle 1962."
+journal entry,je_greek_nationalism,The Megali Idea,00_greek_nationalism,already closed,no,,adjust,REPLACE the entry with one that never shows,"It can't open, but Greece still sees it in its list of inactive entries: the flag is read by 'possible', not by 'shown'."
+journal entry,je_hawaii,Foreign Interests,00_hawaii,never appears,no,"Needs an independent Hawaii, which doesn't exist in 1946.",none,,
+journal entry,je_hawaiian_interest,Influencing Hawaii,00_hawaii,never appears,no,"Needs an independent Hawaii, which doesn't exist in 1946.",none,,
+journal entry,je_government_petition,Government Petition,00_ig_agendas,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_ig_suppression_1,Securing the Power,00_ig_suppression,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_law_imposition,Foreign Legal Imposition,00_impose_law,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_indian_removal,The Indian Removal,00_indian_removal,never appears,no,"Needs the Cherokee nation, which doesn't exist in 1946.",none,,
+journal entry,je_risorgimento,Risorgimento,00_italian_unification,can open later,"yes, if its condition comes true",An Italian country below empire rank inside Italy. Italy itself is too high a rank. Trieste would qualify if the game counts Istria as Italy.,disable,REPLACE the entry with one that never shows,Not certain: the list of states in that region wasn't in the files I could read.
+journal entry,je_krakatoa,The Krakatoa Eruption,00_krakatoa,can open later,"yes, if its condition comes true","Event krakatoa.1, 3% a year for the owner of West Java.",disable,global krakatoa_var,The eruption of 1883.
+journal entry,je_land_reclamation,Land Reclamation,00_land_reclamation,suits the period,yes,The decision Lowlands Land Reclamation.,keep,,Work on Flevoland began in 1950.
+journal entry,je_liberalism_1,Path to Liberalism,00_liberalism,already closed,no,,none,done: variable liberalism_1_done on every country,
+journal entry,je_liberalism_2,Freedom of Trade,00_liberalism,never appears,no,"Follows Path to Liberalism, which the start already closes.",none,,
+journal entry,je_liberalism_3,Freedom of Thought,00_liberalism,never appears,no,"Follows Path to Liberalism, which the start already closes.",none,,
+journal entry,je_liberalism_4,The New Colossus,00_liberalism,never appears,no,"Follows Path to Liberalism, which the start already closes.",none,,
+journal entry,je_trans_siberian_railway,The Trans-Siberian Railway,00_major_railroads,already closed,no,,none,done: global trans_siberian_done,
+journal entry,je_trans_continental_railway,The First Transcontinental Railway,00_major_railroads,already closed,no,,none,done: global trans_continental_done,
+journal entry,je_canada_pacific_railway,The Canadian Pacific Railway,00_major_railroads,already closed,no,,none,done: global canada_pacific_done,
+journal entry,je_manifest_destiny_mexico,Manifest Destiny: Mexican Cession,00_manifest_destiny,can open later,"yes, if its condition comes true",The decision Manifest Destiny.,disable,variable manifested_destiny on USA,
+journal entry,je_manifest_destiny_frontier_wars,Manifest Destiny: Frontier Wars,00_manifest_destiny,can open later,"yes, if its condition comes true",The decision Manifest Destiny.,disable,variable manifested_destiny on USA,
+journal entry,je_meiji_restoration,Honorable Restoration,00_meiji_restoration,already closed,no,,none,done: variable japan_restoration_complete on JAP,The same variable puts the decision Elevate Buddhism in Japan's list; see elevate_buddhism_decision.
+journal entry,je_meiji_imperial_marriage,The Imperial Marriage,00_meiji_restoration,never appears,no,"Follows the Meiji Restoration, which the start already closes.",none,,
+journal entry,je_meiji_main,The Meiji Restoration,00_meiji_restoration,never appears,no,"Follows the Meiji Restoration, which the start already closes.",none,,
+journal entry,je_meiji_economy,Restoration: Industrialize Japan,00_meiji_restoration,never appears,no,"Follows the Meiji Restoration, which the start already closes.",none,,
+journal entry,je_meiji_army,Restoration: Retire the Samurai,00_meiji_restoration,never appears,no,"Follows the Meiji Restoration, which the start already closes.",none,,
+journal entry,je_meiji_diplomacy,Restoration: Achieve Recognition,00_meiji_restoration,never appears,no,"Follows the Meiji Restoration, which the start already closes.",none,,
+journal entry,je_negotiate_army_quest,Commitment: Enlarge the Army,00_negotiation_quests_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_government_petition_negotiation_version,Commitment: Promised Enactment,00_negotiation_quests_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_government_petition_negotiation_version_b,Commitment: Promised Enactment,00_negotiation_quests_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_negotiate_buildings,Commitment: Valued Investments,00_negotiation_quests_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_negotiate_building_group,Commitment: Economic Initiative,00_negotiation_quests_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_negotiate_taxes,Commitment: Tax Cuts,00_negotiation_quests_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_negotiate_sol,Commitment: The Common People,00_negotiation_quests_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_niger_river_expedition,Niger River Expedition,00_niger_river,can open later,"yes, if its condition comes true",The decision Niger River Expedition.,disable,global niger_river_explored,
+journal entry,je_war_nursing,War Wounded,00_nursing,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_opium,The Opium Trade,00_opium,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_opium_obsession,Opium Crisis,00_opium_wars,can open later,"yes, if its condition comes true","Event opium_wars.1, monthly: China is unrecognized and buys over a quarter of its opium from a major power's market.",disable,variable opium_wars_start_var on CHI,"The event tests the country type, so making China recognized would also close it."
+journal entry,je_opium_wars,Opium Wars,00_opium_wars,can open later,"yes, if its condition comes true","Event opium_wars.1, monthly: China is unrecognized and buys over a quarter of its opium from a major power's market.",disable,variable opium_wars_start_var on CHI,"The event tests the country type, so making China recognized would also close it."
+journal entry,je_oregon,The Oregon Border Dispute,00_oregon,never appears,no,The United States owns all of Oregon.,none,,
+journal entry,je_conquer_oregon,Annex Oregon,00_oregon,never appears,no,The United States owns all of Oregon.,none,,
+journal entry,je_patagonia,The Conquest of the Desert,00_patagonia,never appears,no,Needs a native country in Patagonia.,none,,
+journal entry,je_springtime_of_the_peoples,Springtime of the Peoples,00_peoples_springtime_je,already closed,no,,none,done: global peoples_springtime_happened,
+journal entry,je_red_summer,Red Summer,00_peoples_springtime_je,never appears,no,"Follows Springtime of the Peoples, which the start already closes.",none,,
+journal entry,je_spanish_flu,Flu Pandemic,00_plague,suits the period,yes,"Event plague.1, each decade: a major power with a weak health system.",keep,,Named 'Flu Pandemic'. Suits 1957 and 1968.
+journal entry,je_objective_expand_goods_production,Expand our Mining Industries,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_refining_goods,Refining our Production,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_specialized_goods,Specialized Goods Production,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_expanding_the_market,Expanding our Market,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_strong_market,The Strong Market,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_specialized_inputs,Improving Production,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_utilizing_our_strength,Utilizing Our Strength,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_exporting_profits,Exporting Our Profits,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_raise_exports_value,Increasing Export Value,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_lower_production_costs,Lowering Consumption Prices,00_player_objectives_economic_dominance,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_objective_encourage_liberal_ideas,Encourage Liberal Thought,00_player_objectives_egalitarian_society,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_liberate_the_slaves,Liberate the Slaves,00_player_objectives_egalitarian_society,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_pass_laws,Passing Laws,00_player_objectives_egalitarian_society,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_public_services,Public Services,00_player_objectives_egalitarian_society,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_women_and_children,Women and Children,00_player_objectives_egalitarian_society,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_egalitarian_society,An Egalitarian Society,00_player_objectives_egalitarian_society,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_great_game_control,The Great Game,00_player_objectives_great_game,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_chinese_concessions,Acquire Manchurian Concessions,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_acquire_korean_protectorate,Secure a Korean Protectorate,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_disrupt_russian_caucasus,Disrupt the Russian Caucasus,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_counter_russian_pacific_influence,Counter Russian Pacific Influence,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_consolidate_british_india,Expand British India,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_pamir_expedition_objective,Contest the Russian Pamirs,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_maintain_afghan_protectorate,Secure Afghan Protectorate,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_secure_influence_over_persia,Secure Influence over Persia,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_consolidate_persia,Consolidate Persia,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_achieve_sovereignty,Achieve Sovereignty,00_player_objectives_great_game,never appears,no,"Follows The Great Game, which never starts.",none,,
+journal entry,je_colonization_laws,A Colonial Power,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_african_colonies,African Colonies,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_expand_navy_and_army,Bolstering the Military,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_form_alliance,Form Alliances,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_take_subject,Maintain Subjects,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_increase_technology,Solidify Our Technological Advantage,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_greatest_power,The Greatest Power,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_greater_power,A Great Power,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_great_power,Major Power,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_unrecognized_power,Recognized Power,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_the_hegemon,The Hegemon,00_player_objectives_hegemon,suits the period,yes,A goal the player picks when starting.,keep,,
+journal entry,je_christ_of_nations,Christ of Nations,00_poland,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_poland_lithuania,Expanding the Commonwealth,00_poland,"shows as inactive, cannot open",not with the 1946 setup,Needs the Commonwealth to exist.,disable,REPLACE the entry with one that never shows,
+journal entry,je_prohibition,The Temperance Movement,00_prohibition_laws,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_the_red_scare,The Red Scare,00_red_scare,can open later,"yes, if its condition comes true","A communist country above minor power is in reach, and someone has researched the Labor Movement in this game.",rework,set global labour_movement_researched,"Right for 1946, but it may never open: every country starts with that technology, and the flag is set by researching it."
+journal entry,je_earn_recognition,Earning Recognition,00_request_recognition,suits the period,yes,Unrecognized countries.,keep,,"Fine as an entry, but check who gets it: China, Egypt, Ethiopia, Iran, Iraq, Lebanon, Saudi Arabia and Syria start unrecognized, and all eight were founding members of the United Nations."
+journal entry,je_reunify_china,The Warlord Era,00_reunify_china,never appears,no,Needs China to have shattered in this game.,none,,
+journal entry,je_rlit_golden_age,The Soul of Russia: The Golden Age,00_rlit_journal_entries,never appears,no,"Follows the Golden Age of Russian literature: event rlit.001 needs a tsar's Russia, and it, which never starts.",none,,
+journal entry,je_rlit_crossroads,The Soul of Russia: The Crossroads,00_rlit_journal_entries,"shows as inactive, cannot open",not with the 1946 setup,Needs the Golden Age entry finished.,disable,variable rlit_arc_abandoned on RUS,Tolstoy and Dostoevsky's generation.
+journal entry,je_unite_the_principalities,Unite the Principalities,00_romania,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_all_for_one,All for One,00_romania,never appears,no,"Follows Unite the Principalities, which the start already closes.",none,,
+journal entry,je_scotland_yard,The Metropolitan Police,00_scotland_yard,opens at or soon after the start,yes,Any country with a dedicated police force at level 2.,optional,REPLACE the entry with one that never shows,'The Metropolitan Police'. The text is general; only the name and picture are Victorian.
+journal entry,je_serial_killer,The Ripper: Murderer at Large,00_scotland_yard,can open later,"yes, if its condition comes true",A player has a one in ten chance of the Ripper at the start of a game; then event crime_events.10.,disable,remove the variable var_jack_ripper_possible in the first month,"A start-of-game script sets the variable, so history files can't."
+journal entry,je_scramble_for_africa,Scramble For Africa,00_scramble_for_africa,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_secret_police,Restore Order,00_secret_police,never appears,no,"Follows Springtime of the Peoples, which the start already closes.",none,,
+journal entry,je_seminole_wars,The Seminole Wars,00_seminole_wars,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_sick_man_main,The Sick Man of Europe,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_sick_man_syria,Tanzimat: Reclaim Syria,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_sick_man_egypt,Tanzimat: Reclaim Egypt,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_sick_man_economy,Tanzimat: Urbanization,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_sick_man_education,Tanzimat: Education Reform,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_sick_man_separatism,Tanzimat: Suppress Separatism,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_sick_man_army,Tanzimat: Army Modernization,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_sick_man_bureaucracy,Tanzimat: Bureaucratic Reform,00_sick_man,never appears,no,"Follows the Sick Man events, which vanilla's history starts and, which the start already closes.",none,,
+journal entry,je_skyscraper_site,Skyscraper Survey,00_skyscraper,suits the period,yes,The decision to survey a site.,keep,,
+journal entry,je_skyscraper_construction,Construct a Skyscraper,00_skyscraper,suits the period,yes,The decision to survey a site.,keep,,
+journal entry,slave_owner_paranoia,Paranoid Slave Owners,00_slave_owner_paranoia,suits the period,yes,"The eight countries where slavery is legal, all in Arabia or Bhutan, if slaves revolt.",keep,,
+journal entry,je_sol_1,Poverty Crisis,00_standard_of_living,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_strike,Strike!,00_strike_je,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_suffragists,Call for Women’s Suffrage,00_suffragists,suits the period,yes,Countries where women can't vote.,keep,,
+journal entry,je_chinese_missions,The Chinese Missions,00_taiping,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_heavenly_kingdom_main,The Heavenly Kingdom,00_taiping,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_taiping,Destroy the Heavenly Kingdom,00_taiping,never appears,no,"Follows the Heavenly Kingdom, which the start already closes.",none,,
+journal entry,je_taiping_revolution,The Heavenly Revolution,00_taiping,never appears,no,"Follows the Heavenly Kingdom, which the start already closes.",none,,
+journal entry,je_texas_tex,Texan Independence,00_texas,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_texas_usa,Texan Statehood,00_texas,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_build_local_arms_industry,Build Local Arms Industry,00_trade_route_event_missions,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_set_up_grain_import,Set Up Grain Import,00_trade_route_event_missions,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_set_up_steel_import,Set Up Steel Import,00_trade_route_event_missions,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_set_up_paper_import,Set Up Paper Import,00_trade_route_event_missions,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_conference_of_london,London Conference,00_treaty_of_london,opens at or soon after the start,yes,"Event treaty_of_london_events.1, monthly: the Netherlands exists and the year is 1838 or later. The AI accepts 95% of the time.",disable,variable treaty_of_london_initiation_var on NET,Not among the entries the start closes. It opens in the first month of 1946.
+journal entry,je_unite_the_nations,The Nations of Turtle Island,00_turtle_island,suits the period,yes,A native American country in North America.,keep,,The main mod's version.
+journal entry,je_tutorial_expand_basic_building,Expand a basic Building,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_fix_budget_deficit,Solve Budget Deficit,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_change_production_method,Change Production Method,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_expand_productive_building,Expand a Productive Building,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_fix_unproductive_building,Fix Unproductive Building,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_grow_gdp,Grow GDP,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_promote_movement,Bolster a Political Movement,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_increase_market_access_by_decree,Increase Market Access by Decree,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_improve_market_access_with_railways,Increase Infrastructure by Railways,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_increase_immigration,Increase Immigration,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_improve_supply_network,Improve Supply Network,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_improve_consumer_goods_access,Improve Access to Consumer Goods,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_make_interest_group_happy,Make Interest Group Happy,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_enact_institution_law,Passing an Institutional Law,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_invest_into_an_institution,Invest into an Institution,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_reform_government,Reform the Government,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_increase_relations,Increase Relations,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_improve_rank,Solidifying our Position,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_prevent_revolution,Stop the Revolution,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_earn_obligation,Earn Obligation,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_expand_military,Expand The Military,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_recruit_promote_commander,Recruit and Promote a Commander,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_mobilize_army,Mobilize A Formation,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_send_general_to_front,Send Formation To The Front,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_convoy_raiding,Change Commander Order,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_recover_from_default,Recover From Default,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_start_diplomatic_play,Start Diplomatic Play,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_is_play_target,Target In Diplomatic Play,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_capacity_deficit,Fix Capacity Deficit,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_incorporate_state,Incorporate State,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_declare_an_interest,Establish an Interest,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_colonize_state,Colonize State,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_make_peace,Make Peace,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_research_technology,Research a Technology,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_create_formation,Create Formation,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_subject_liberty,Subject Liberty Desire,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_foreign_investment,Increase our Foreign Investment,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_establish_company,Establish Company,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_form_power_bloc,Form Power Bloc,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_tutorial_lobbies,Lobby Appeasement,00_tutorial,suits the period,yes,The tutorial.,keep,,
+journal entry,je_urbanization_events_1,From Farms to Factories,00_urbanization,suits the period,yes,"Countries with many peasants, or growing cities.",keep,,
+journal entry,je_urbanization_events_2,Urbanize [country],00_urbanization,suits the period,yes,"Countries with many peasants, or growing cities.",keep,,
+journal entry,je_veiled_protectorate,The Veiled Protectorate,00_veiled_protectorate,never appears,no,Needs Egypt to have lost land to a great power.,none,,Egypt owns all its states. Could open after a war.
+journal entry,je_victoria,The Hanoverian Succession,00_victoria,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_warlord_china,Fragile Unity,00_warlord_china,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_west_america_expedition,Western Frontier Expedition,00_west_america,can open later,"yes, if its condition comes true",The decision Map the American Western Frontier.,disable,"globals buenaventura_river_disproven, oregon_trail_mapped and great_salt_lake_mapped",
+journal entry,je_splitting_oman,Fracturing Oman,00_zanzibar,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_lion_of_the_zanj,Lords of the Zanj,00_zanzibar,never appears,no,"Follows Fracturing Oman, which never starts.",none,,
+journal entry,je_conquest_of_algeria,The Conquest of Algeria,01_algeria,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_the_algerian_departements,The Algerian Departments,01_algeria,never appears,no,"Follows The Conquest of Algeria, which never starts.",none,,
+journal entry,je_reconquest_of_algeria,The Algerian War of Resistance,01_algeria,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_french_foreign_legion,The French Foreign Legion,01_algeria,never appears,no,"Follows The Conquest of Algeria, which never starts.",none,,
+journal entry,je_ip4_coup,Coup!,01_coup,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_dreyfus_affair,The Dreyfus Affair,01_dreyfus_affair,can open later,"yes, if its condition comes true","Event dreyfus.1, monthly: France has lost a war or a home state.",disable,no flag: guard or replace the event dreyfus.1,1894. Belongs with the events list.
+journal entry,je_divided_monarchists,Divided Monarchists,01_french_monarchism,never appears,no,Needs France to become a monarchy again.,none,,Harmless: it would take a restoration.
+journal entry,je_cement_the_rightful_dynasty,Cement the Rightful Dynasty,01_french_monarchism,never appears,no,Needs France to become a monarchy again.,none,,Harmless: it would take a restoration.
+journal entry,je_haitian_debt,An Odious Debt,01_hispaniola,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_indochina,The Indochina Campaign,01_indochina,can open later,"yes, if its condition comes true",Event indochina.1: needs a great power with a Catholic state religion. None has one in 1946.,disable,global indochina_intervention_happened,
+journal entry,je_the_krakow_uprising,The Kraków Uprising,01_krakow,never appears,no,"Needs Krakow, which doesn't exist in 1946.",none,,
+journal entry,je_french_natural_borders,The Natural Borders of France,01_natural_borders_of_france,can open later,"yes, if its condition comes true","France, if a powerful group with a far-right leader enters the government.",disable,REPLACE the entry with one that never shows,Annexing the Rhineland's left bank.
+journal entry,je_confederation_of_the_rhine,The Confederation of the Rhine,01_natural_borders_of_france,opens at or soon after the start,yes,"A great power whose subjects or own states lie in the old German Confederation: the occupying powers, through their zones. It takes four such states.",disable,REPLACE the entry with one that never shows,"Napoleon's German client state, offered to each occupying power."
+journal entry,je_nihilist_movement,The Nihilist Movement,01_nihilism,can open later,"yes, if its condition comes true","A country without Socialism that has a state religion and a monarch or theocrat: the Maldives, Yemen, Oman and its Imamate, Nepal, Bhutan and Tibet.",disable,REPLACE the entry with one that never shows,Russian nihilism of the 1860s.
+journal entry,je_the_paris_commune_display,The Paris Commune,01_paris_commune,already closed,no,,none,done: global paris_commune_happened,
+journal entry,je_paris_commune,The Paris Commune,01_paris_commune,already closed,no,,none,done: global paris_commune_happened,
+journal entry,je_ryukyu_rivalry,The Hidden Domain,01_ryukyu_rivalry,"shows as inactive, cannot open",not with the 1946 setup,Needs the Ryukyu kingdom.,disable,REPLACE the entry with one that never shows,"Its 'shown' condition asks only for the expansion, so East Asian countries see it as inactive."
+journal entry,je_silkworm_diseases,The Pébrine Epidemic,01_silkworm_diseases,never appears,no,Needs a silk country in Europe or North America that hasn't researched Pasteurization. All of them have.,none,,
+journal entry,je_acre_dispute,The Acre Dispute,02_acre_dispute,never appears,no,Follows Exploiting the Amazon. It goes when that one is closed.,none,,
+journal entry,je_amazonas,Exploiting the Amazon,02_amazonas,opens at or soon after the start,yes,"Event amazonas.1, monthly: a country with Amazon states that have rubber left, Brazil first.",disable,no flag: guard or replace the event amazonas.1,The rubber boom ended in 1912. Belongs with the events list.
+journal entry,je_brazil_navy,Brazilian Naval Power,02_brazil_navy,opens at or soon after the start,yes,Brazil with an admiral.,disable,REPLACE the entry with one that never shows,Asks for 40 years as South America's first navy.
+journal entry,je_brazilian_nation_building,Integrating the Brazilian Nation,02_brazilian_nation_building,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_aberdeen_act,The South Atlantic Slave Trade,02_brazilian_slavery,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_matter_of_slavery,The Matter of Slavery,02_brazilian_slavery,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_caudillo,The Age of Caudillos,02_caudillo,never appears,no,Needs the caudillo ideology on an army. Vanilla's history sets it; the companion doesn't.,none,,
+journal entry,je_agricultural_development,The River of Coffee,02_coffee_and_milk,can open later,"yes, if its condition comes true","Brazil in its own market, with 50 levels of plantations and coffee and ranches together in two states.",disable,REPLACE the entry with one that never shows,The coffee boom before 1930. It hands over to Coffee with Milk.
+journal entry,je_coffee_with_milk,Coffee with Milk,02_coffee_and_milk,"shows as inactive, cannot open",not with the 1946 setup,Needs Brazil to have landed or wealth voting; it has census voting.,disable,REPLACE the entry with one that never shows,The oligarchs' republic that ended in 1930. Shows once River of Coffee opens.
+journal entry,je_cristo_redentor,Christ the Redeemer,02_cristo_redentor,opens at or soon after the start,yes,Brazil with Reinforced Concrete and Pneumatic Tools.,disable,"REPLACE the entry with one that never shows, and place building_cristo_redentor in Rio de Janeiro",The statue was finished in 1931.
+journal entry,je_gran_colombia,Gran Colombia,02_gran_colombia,suits the period,yes,A strong enough country in the region.,keep,,Free play. Nothing in them is dated except the Bolivar flavor.
+journal entry,je_la_plata,Rio de la Plata,02_gran_colombia,suits the period,yes,A strong enough country in the region.,keep,,Free play. Nothing in them is dated except the Bolivar flavor.
+journal entry,je_andean_federation,Bolívar's Ambition,02_gran_colombia,suits the period,yes,A strong enough country in the region.,keep,,Free play. Nothing in them is dated except the Bolivar flavor.
+journal entry,je_francocracia,"I, the Supreme",02_paraguay,never appears,no,Needs the caudillo ideology on an army. Vanilla's history sets it; the companion doesn't.,none,,
+journal entry,je_modernizing_paraguay,The Heart of America,02_paraguay,never appears,no,Needs the caudillo ideology on an army. Vanilla's history sets it; the companion doesn't.,none,,
+journal entry,je_expanding_paraguay,"Si Vis Pacem, Fac Bellum",02_paraguay,never appears,no,Needs the caudillo ideology on an army. Vanilla's history sets it; the companion doesn't.,none,,
+journal entry,je_paraguayan_war,The Paraguayan War,02_paraguay,never appears,no,Needs the caudillo ideology on an army. Vanilla's history sets it; the companion doesn't.,none,,
+journal entry,je_pedro_brazil,Magnanimous Monarch,02_pedro_brazil,never appears,no,"Needs the Empire of Brazil, which doesn't exist in 1946.",none,,
+journal entry,je_pedro_republic,The Republican Proposal,02_pedro_brazil,never appears,no,"Needs the Empire of Brazil, which doesn't exist in 1946.",none,,
+journal entry,je_isabel,The Brazilian Succession,02_pedro_brazil,never appears,no,"Needs the Empire of Brazil, which doesn't exist in 1946.",none,,
+journal entry,je_peru_bolivia,The Peru-Bolivian Confederation,02_peru_bolivia,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_positivist_movement,The Positive Stage,02_positivism,can open later,"yes, if its condition comes true","A Catholic democracy with 10% radicals, after event positivism.1, which fires in France in the first month.",disable,"stop event positivism.1; don't set global positivism_invented, because it opens this","Auguste Comte, who died in 1857, publishes in January 1946."
+journal entry,je_south_america_migration,Populating the Americas,02_south_america_migration,suits the period,yes,Latin American countries with a decent standard of living.,keep,,'Look to troubled Europe for settlers' suits the late 1940s.
+journal entry,je_central_america_migration,Populating Central America,02_south_america_migration,suits the period,yes,Latin American countries with a decent standard of living.,keep,,'Look to troubled Europe for settlers' suits the late 1940s.
+journal entry,je_american_west_migration,Populating the American West,02_south_america_migration,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_south_american_national_identity_emergence,"The [Argentine, Chilean ...] Nation",02_south_american_national_identity,opens at or soon after the start,yes,"Every Spanish-speaking country in South America, with Nationalism.",rework,variable completed_culture_genesis on each; then pick the cultures in the setup,"Turns Platinean and Andean people into Argentines, Chileans, Peruvians and so on, as news from the wars of independence. By 1946 that was long done, so the pops could start that way."
+journal entry,je_south_american_national_identity,A New National Identity,02_south_american_national_identity,never appears,no,Follows the South American national identity entry. It goes when that one is closed.,none,,
+journal entry,je_populist_unrest,Populist Unrest,02_vargas,"shows as inactive, cannot open",not with the 1946 setup,Needs Brazil to have landed or wealth voting.,disable,REPLACE the entry with one that never shows,Vargas's rise in 1930. He fell in October 1945.
+journal entry,je_new_republic,The New Republic,02_vargas,never appears,no,Follows Populist Unrest. It goes when that one is closed.,none,,
+journal entry,je_consolidate_afghanistan,The Pamir Delimitation,03_afghanistan,already closed,no,,none,done: global afghan_borders_solidified,
+journal entry,je_unify_afghanistan,Afghan Reunification,03_afghanistan,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_eastern_frontier,The Eastern Frontier,03_eastern_frontier,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_donghak_movement,The Donghak Movement,03_korea,can open later,"yes, if its condition comes true","North or South Korea, with 10% radicals and a European bloc leader gaining leverage. The Soviet bloc counts.",disable,REPLACE the entry with one that never shows,The peasant movement of 1894.
+journal entry,je_gyojo_shinwon,Gyojo Shinwon,03_korea,never appears,no,"Needs old Korea, which doesn't exist in 1946.",none,,
+journal entry,je_korean_rebellion,The Korean Rebellion,03_korea,never appears,no,"Needs old Korea, which doesn't exist in 1946.",none,,
+journal entry,je_pro_lobby_opportunity,Lobby Opportunity,03_lobbies,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_anti_lobby_opportunity,Lobby Opportunity,03_lobbies,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_pro_lobby_demand,Lobby Demand,03_lobbies,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_anti_lobby_demand,Lobby Demand,03_lobbies,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_the_eastern_border,The Ruler of the East,03_russia,"shows as inactive, cannot open",not with the 1946 setup,The Soviet Union already owns all of it.,disable,REPLACE the entry with one that never shows,Reopens if it loses a Far Eastern or Central Asian state.
+journal entry,je_caucasian_war,The Caucasian War,03_russia,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_circassian_expulsions,Expulsion of Circassians,03_russia,never appears,no,"Follows The Caucasian War, which never starts.",none,,
+journal entry,je_pacify_the_steppes,Pacification of the Steppes,03_russia,never appears,no,"Follows the Kazakh events, which never starts.",none,,
+journal entry,je_the_last_kazakh_khan,The Last Kazakh Khan,03_russia,never appears,no,"Follows the Kazakh events, which never starts.",none,,
+journal entry,je_conquest_of_central_asia,The Conquest of Turkestan,03_russia,opens at or soon after the start,yes,"The Soviet Union owns Kazakhstan and Turkestan, which is all it asks.",disable,REPLACE the entry with one that never shows,"'The Conquest of Turkestan', for the Tsar's empire."
+journal entry,je_great_reformer,The Great Reformer,03_russia,never appears,no,Follows Tsar Alexander II's accession.,none,,
+journal entry,je_great_reforms_serfdom,Great Reforms: Peasant Reform,03_russia,never appears,no,Follows Tsar Alexander II's accession.,none,,
+journal entry,je_great_reforms_military,Great Reforms: Military Reform,03_russia,never appears,no,Follows Tsar Alexander II's accession.,none,,
+journal entry,je_great_reforms_bureaucratic,Great Reforms: Bureaucratic Reform,03_russia,never appears,no,Follows Tsar Alexander II's accession.,none,,
+journal entry,je_tibet_expedition,Expedition to Tibet,03_tibetan_expedition,can open later,"yes, if its condition comes true",The decision Tibetan Expedition.,disable,global tibet_expedition_completed,
+journal entry,je_communal_divides,Communal Divides,04_communal_divides,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_dravidian_movement,Dravidian Movement,04_dravidian_movement,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_imperialism_of_promise,Imperialism of Promise,04_imperialism_of_promise,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_british_dictate_plantations,British Dictate: Agricultural Production,04_india_british_dictates,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_british_dictate_military,British Dictate: Military Expansion,04_india_british_dictates,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_british_dictate_law,British Dictate: Law Enactment,04_india_british_dictates,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_british_dictate_universities,British Dictate: Higher Education,04_india_british_dictates,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_india_home_rule,Indian Home Rule,04_india_home_rule,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_india_nationalism_britain,The Indian National Movement,04_india_home_rule,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_india_nationalism,The Indian Nation,04_india_nationalism,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_india_non_cooperation_movement,The Non-Cooperation Movement,04_india_non_cooperation,never appears,no,"Needs the East India Company or Raj country (BIC); the 1946 map uses its own British India (HND), which doesn't exist in 1946.",none,,
+journal entry,je_india_railway,Purveyor of Progress,04_india_railway,already closed,no,,none,done: global india_railway_done,
+journal entry,je_indian_famines,Indian Famine,04_indian_famines,suits the period,yes,An owner of Indian states when famine strikes.,keep,,
+journal entry,je_federation_of_india,The Federation of India,04_indian_federation,can open later,"yes, if its condition comes true","India after partition, with princely states as subjects.",keep,,"Patel's integration of the princely states, 1947 to 1949."
+journal entry,je_mughal_hindustan,Prisoner of the Red Fort,04_mughals,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_princely_states,Struggle for Sovereignty,04_princely_states,never appears,no,Its decision needs a princely subject of the Raj.,none,,
+journal entry,je_uneasy_raj,The Unstable Raj,04_sepoy_mutiny,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_sepoy_mutiny,Sepoy Mutiny,04_sepoy_mutiny,never appears,no,"Follows The Unstable Raj, which never starts.",none,,
+journal entry,je_sikh_sovereignty,Sikh Sovereignty,04_sikh_empire,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_victoria_terminus,Victoria Terminus,04_victoria_terminus,never appears,no,"Needs a British country that owns Bombay directly. British India holds it, with Indian cultures.",none,,
+journal entry,je_matter_of_hungary,Matter of Hungary,05_austria_journal_entries,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_austrian_neo_absolutism,Autocracy in the Age of Liberty,05_austria_journal_entries,never appears,no,Needs an Austrian monarchy.,none,,
+journal entry,je_standestaat,The Ständestaat,05_austrian_fascism,can open later,"yes, if its condition comes true",Austria with a corporatist movement of 5% that is agitating.,disable,REPLACE the entry with one that never shows,Dollfuss's state of 1934.
+journal entry,je_balkan_national_awakenings,National Awakening,05_balkan_national_awakening,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_the_balkan_league,The Balkan League,05_balkan_wars,can open later,"yes, if its condition comes true","Greece or Bulgaria: Turkey exists, everyone in the Balkans is independent, and Greek, Serb or Bulgarian fervor is over 75.",disable,REPLACE the entry with one that never shows,Opened by one of the start's own flags: eastern_crisis_happened also answers 'the Ottomans are in crisis'.
+journal entry,je_spoils_of_war,Spoils of War,05_balkan_wars,never appears,no,"Follows the Balkan League and the partition of the Ottoman Balkans, which the start already closes.",none,,
+journal entry,je_prussia_of_the_balkans,Prussia of the Balkans,05_bulgaria_je,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_yugoslavia,Establishing Yugoslavia,05_creation_of_yugoslavia,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_danubian_federation,The Federal Solution,05_danubian_federation,"shows as inactive, cannot open",not with the 1946 setup,Needs Austria to be a dual or triple monarchy.,disable,REPLACE the entry with one that never shows,
+journal entry,je_danubian_federation_observer,The Federal Project,05_danubian_federation,never appears,no,Follows the Austrian federation proposal.,none,,
+journal entry,je_eastern_question_russia,Crisis and Opportunity,05_eastern_question,never appears,no,"Needs a Balkans without Bulgaria, or a Turkey that holds Bosnia.",none,,
+journal entry,je_eastern_question_austria,The Bosnian Question,05_eastern_question,never appears,no,"Needs a Balkans without Bulgaria, or a Turkey that holds Bosnia.",none,,
+journal entry,je_great_eastern_crisis,Great Eastern Crisis,05_great_eastern_crisis,already closed,no,,none,done: global eastern_crisis_happened,
+journal entry,je_bavarocracy,Bavarocracy,05_greece,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_grunderzeit,Gründerzeit,05_grunderzeit,already closed,no,,none,done: global grunderzeit_happened_global_var,
+journal entry,je_hungarian_revolution,Hungarian Revolution,05_hungary_je,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_the_hungry_forties,The Hungry Forties,05_hungry_forties,already closed,no,,none,done: global hungry_forties_happened,
+journal entry,je_metternich,The Age of Metternich,05_metternich,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_montenegrin_raiding,Raiding,05_montenegro_je,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_mon_state_formation,From Rebels to Nation,05_montenegro_je,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_mon_austria_alliance,Change of Tack,05_montenegro_je,never appears,no,"Follows the Montenegrin and Serbian entries, which never starts.",none,,
+journal entry,je_mon_serb_unity,Serbia and Montenegro,05_montenegro_je,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_tur_raided,The Disobedient Mountain,05_montenegro_je,never appears,no,"Follows the Montenegrin and Serbian entries, which never starts.",none,,
+journal entry,je_kaiserforum,Innere Stadt,05_national_awakening_monument,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_prestige_goods_clothes,Designer Clothes,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_groceries,Gourmet Groceries,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_furniture,Stylish Furniture,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_fertilizer,Enriched Fertilizer,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_tools,Precision Tools,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_fish,Select Fish,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_meat,Prime Meat,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_coffee,Reserve Coffee,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_steel,Refined Steel,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_opium,Pure Opium,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_small_arms,High-powered Small Arms,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_artillery,Quick-fire Artillery,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_merchant_marine,Swift Merchant Marine,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_grain,Fine Grain,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_paper,Craft Paper,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_prestige_goods_explosives,High-grade Explosives,05_prestige_goods,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_serbian_throne,A Throne of Thorns,05_serbia,never appears,no,"Follows the Montenegrin and Serbian entries, which never starts.",none,,
+journal entry,je_struggle_for_the_highveld,Struggle for the Highveld,05_struggle_for_the_highveld,never appears,no,"Follows the Zulu and Boer wars, which never starts.",none,,
+journal entry,je_technocracy,The New Machine,05_technocracy,suits the period,yes,"General play, not tied to a date.",keep,,
+journal entry,je_the_grand_collapse,İnhidam-ı Azîm,05_the_grand_collapse,already closed,no,,none,done: variable sick_man_complete on TUR,
+journal entry,je_cuba_la_vida_dulce,La Vida Dulce,06_cuba,never appears,no,Needs Spain to rule Cuba.,none,,
+journal entry,je_cuba_espanol,Cuba es España,06_cuba,never appears,no,Needs Spain to rule Cuba.,none,,
+journal entry,je_cuba_independencia,Independencia,06_cuba,never appears,no,Needs Spain to rule Cuba.,none,,
+journal entry,je_la_trinitaria,One and Indivisible,06_dominican_content,already closed,no,,none,done: variable je_la_trinitaria_happened_var on HAI,
+journal entry,je_spa_economic_regeneration_master,Economic Regeneration,06_economic_regeneration,opens at or soon after the start,yes,"Spain with Nationalism, Railways and Improved Fertilizer.",disable,REPLACE the entry with one that never shows; its variables only stop 'possible',Regeneracionismo of the 1890s.
+journal entry,je_spa_economic_regeneration_mining,Regeneration: Mining,06_economic_regeneration,never appears,no,Follows Economic Regeneration. It goes when that one is closed.,none,,
+journal entry,je_spa_economic_regeneration_light_industry,Regeneration: Industry,06_economic_regeneration,never appears,no,Follows Economic Regeneration. It goes when that one is closed.,none,,
+journal entry,je_spa_economic_regeneration_land_reform,Regeneration: Land Reform,06_economic_regeneration,never appears,no,Follows Economic Regeneration. It goes when that one is closed.,none,,
+journal entry,je_spa_economic_regeneration_railways,Regeneration: Railways,06_economic_regeneration,never appears,no,Follows Economic Regeneration. It goes when that one is closed.,none,,
+journal entry,je_spa_economic_regeneration_modernise_agriculture,Regeneration: Agriculture,06_economic_regeneration,never appears,no,Follows Economic Regeneration. It goes when that one is closed.,none,,
+journal entry,je_spa_economic_regeneration_ultramar,Regeneration: Colonial,06_economic_regeneration,never appears,no,Follows Economic Regeneration. It goes when that one is closed.,none,,
+journal entry,je_iberia,The Iberian Union,06_iberia,"shows as inactive, cannot open",not with the 1946 setup,Needs a country that has chosen Iberian union.,disable,REPLACE the entry with one that never shows,
+journal entry,je_sagrada_familia,Sagrada Família Cathedral,06_iberian_twilight_monuments,suits the period,yes,"Spain with an investment pool of 5,000 a week.",keep,,Still being built in 1946.
+journal entry,je_pena_palace,Glorious Eden,06_iberian_twilight_monuments,"shows as inactive, cannot open",not with the 1946 setup,"Needs the old convent building, which is not on the map.",disable,REPLACE the entry with one that never shows,Finished in 1854.
+journal entry,je_gran_teatro,Gran Teatro,06_iberian_twilight_monuments,can open later,"yes, if its condition comes true","Cuba with an investment pool of 5,000 a week.",disable,"REPLACE the entry with one that never shows, and place building_gran_teatro_de_la_habana in Western Cuba",Finished in 1915.
+journal entry,je_atocha_railway,Atocha Railway Station,06_iberian_twilight_monuments,can open later,"yes, if its condition comes true","Spain with a railway in New Castile and an investment pool of 5,000 a week.",disable,"REPLACE the entry with one that never shows, and place building_estacion_de_madrid_atocha in New Castile",Finished in 1892.
+journal entry,je_manila_cathedral,Rebuilding the Manila Cathedral,06_iberian_twilight_monuments,"shows as inactive, cannot open",not with the 1946 setup,Needs the ruins on the map. Without them a script sends Luzon an earthquake in the first year.,rework,place building_manila_cathedral_ruins in Luzon,The best fit in vanilla: the cathedral was destroyed in February 1945 and rebuilt from 1954 to 1958. Placing the ruins opens the entry and stops the quake.
+journal entry,je_vernacular_policy,The Status of the Vernacular,06_language_policy,suits the period,yes,France and Spain with schools at level 4.,keep,,"France's law on regional languages was in 1951, and Franco was suppressing Catalan and Basque."
+journal entry,je_portugal_and_brazil,The Old Empire,06_lusosphere,can open later,"yes, if its condition comes true","Portugal, once relations with Brazil pass 10.",disable,REPLACE the entry with one that never shows,A road to a new United Kingdom of Portugal and Brazil.
+journal entry,je_portugal_united_kingdom,The United Kingdom,06_lusosphere,never appears,no,Follows The Old Empire. It goes when that one is closed.,none,,
+journal entry,je_lands_of_anarchy,Bilaad al-Siba,06_morocco_lands_of_anarchy,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_philippines_development,Advancements in the Archipelago,06_philippines_je,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_philippines_main,Perla del Mar de Oriente,06_philippines_je,"shows as inactive, cannot open",not with the 1946 setup,Needs Spain to rule the Philippines.,disable,REPLACE the entry with one that never shows,
+journal entry,je_filipino_ethnogenesis,Archipelagic Ethnogenesis,06_philippines_je,opens at or soon after the start,yes,"The Philippines, with Nationalism.",rework,"REPLACE the entry with one that never shows; give the Philippines its Filipino culture in the setup instead, if wanted","Asks whether the islands' peoples become one nation, eight months before independence. Belongs with the culture work."
+journal entry,je_devorismo,The Reign of the Devourers,06_portugal_politics,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_second_liberalism,Second Liberalism,06_portugal_politics,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_portugal_regeneration,Our Fortunate Regeneration,06_portugal_politics,can open later,"yes, if its condition comes true","Portugal with 65 legitimacy and the petite bourgeoisie, intelligentsia, industrialists or trade unions in government.",disable,REPLACE again: the main mod already replaces it,The Regeneration of 1851.
+journal entry,je_portugal_regeneration_public_works,Regeneration: Public Works,06_portugal_politics,never appears,no,Follows Our Fortunate Regeneration. It goes when that one is closed.,none,,
+journal entry,je_portugal_regeneration_agriculture,Regeneration: The Countryside,06_portugal_politics,never appears,no,Follows Our Fortunate Regeneration. It goes when that one is closed.,none,,
+journal entry,je_portugal_regeneration_institutions,Regeneration: National Institutions,06_portugal_politics,never appears,no,Follows Our Fortunate Regeneration. It goes when that one is closed.,none,,
+journal entry,je_portuguese_colonialism,Além-mar Africano,06_portuguese_colonialism,opens at or soon after the start,yes,Portugal owns all of Angola or Mozambique.,disable,REPLACE the entry with one that never shows,Leads to the Pink Map of 1886.
+journal entry,je_the_pink_map,The Pink Map,06_portuguese_colonialism,never appears,no,Follows Além-mar Africano.,none,,
+journal entry,je_spain_provisional_government,Provisional Government,06_spain_provisional_government,never appears,no,Follows The Two Spains.,none,,
+journal entry,je_spain_glorious_revolution_dummy,The Glorious Revolution,06_spain_provisional_government,never appears,no,Follows The Two Spains.,none,,
+journal entry,je_conquest_of_tetouan,Eye for an Eye,06_spanish_africa,can open later,"yes, if its condition comes true","Spain, if relations with Tangier (the other owner in Al Rif) turn poor.",disable,REPLACE the entry with one that never shows,The war of 1859.
+journal entry,je_western_saharan_conquest,A Saharan Twilight,06_spanish_africa,can open later,"yes, if its condition comes true","Events spanish_africa.2, .3 and .4, yearly: Spain owns all of Al Rif, which it would if it took Tangier.",disable,"variables spanish_africa_2_fired, _3_fired and _4_fired on SPA",
+journal entry,je_guinean_conquest,Equatorial Foothold,06_spanish_africa,can open later,"yes, if its condition comes true","Events spanish_africa.2, .3 and .4, yearly: Spain owns all of Al Rif, which it would if it took Tangier.",disable,"variables spanish_africa_2_fired, _3_fired and _4_fired on SPA",
+journal entry,je_moroccan_conquest,Maghreb's Garden,06_spanish_africa,can open later,"yes, if its condition comes true","Events spanish_africa.2, .3 and .4, yearly: Spain owns all of Al Rif, which it would if it took Tangier.",disable,"variables spanish_africa_2_fired, _3_fired and _4_fired on SPA",
+journal entry,je_spanish_anarchism,The Internacionalistas,06_spanish_anarchism,can open later,"yes, if its condition comes true",Spain with an anarchist movement that is agitating.,optional,REPLACE the entry with one that never shows,"'The Internacionalistas' of the 1870s, though anarchist guerrillas did fight Franco in 1946."
+journal entry,je_spanish_new_world_dummy,Memories of the Indies,06_spanish_new_world,"shows as inactive, cannot open",not with the 1946 setup,Never opens; Spain sees it as inactive.,disable,global je_spanish_new_world_dummy_happened_var,
+journal entry,je_reconquista,Reconquista,06_spanish_new_world,opens at or soon after the start,yes,"Event spanish_new_world_events.1, monthly: Spain at peace.",disable,global je_spanish_new_world_dummy_happened_var,Whether Spain takes back its American empire. The flag closes both.
+journal entry,je_hispanoamerica,Hispanoamerica,06_spanish_new_world,opens at or soon after the start,yes,"Event spanish_new_world_events.1, monthly: Spain at peace.",disable,global je_spanish_new_world_dummy_happened_var,Whether Spain takes back its American empire. The flag closes both.
+journal entry,je_spanish_american_independence,The Old Metropole,06_spanish_new_world,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_the_first_carlist_war,The Carlist War,06_the_carlist_wars,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_the_two_spains,The Two Spains,06_the_two_spains,"shows as inactive, cannot open",not with the 1946 setup,Needs a variable that only the Carlist War sets.,disable,REPLACE the entry with one that never shows,
+journal entry,je_taming_the_north,Taming the North,07_hokkaido,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_iwakura_mission,The Iwakura Mission,07_iwakura_mission,never appears,no,"Follows the Meiji Restoration, which never starts.",none,,
+journal entry,je_shinbutsu_bunri,Shinbutsu Bunri,07_japanese_religion,never appears,no,Its decision needs japan_emperor_restored.,none,,
+journal entry,je_elevate_buddhism,Elevate Buddhism,07_japanese_religion,"shows as inactive, cannot open",not with the 1946 setup,"The decision Elevate Buddhism, if Japan drops total separation.",disable,variable elevate_buddhism_decision_taken on JAP,
+journal entry,je_colonize_korea,The Government of Chōsen,07_korea_colonization,"shows as inactive, cannot open",not with the 1946 setup,Needs Japan to own all of Korea.,disable,REPLACE the entry with one that never shows,"Japan sees 'The Government of Chosen' in its list, four months after losing Korea."
+journal entry,je_sakoku,The Locked Country,07_sakoku,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_tenpo_crisis,Tenpō Crisis,07_tenpo_crisis,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_zaibatsu,The Corporate Empire,07_zaibatsu,can open later,"yes, if its condition comes true","Japan with Mitsui, Mitsubishi, Sumitomo or Yasuda holding a tenth of the economy.",disable,REPLACE the entry with one that never shows,In 1946 the occupation was breaking them up. An entry about that would be new work.
+journal entry,je_bolsheviks,What Is To Be Done?,08_bolsheviks,never appears,no,Needs a Russia that is not a council republic.,none,,
+journal entry,je_ukraine_cultural_renaissance,Ukrainian Renaissance,08_cultural_renaissances,suits the period,yes,Ukrainian or Byelorussian fervor.,keep,,The main mod extends both.
+journal entry,je_belarus_cultural_renaissance,Byelorussian Renaissance,08_cultural_renaissances,suits the period,yes,Ukrainian or Byelorussian fervor.,keep,,The main mod extends both.
+journal entry,je_reform_or_revolution,Reform or Revolution,08_ip5_communism,never appears,no,Needs Karl Marx's events first.,none,,See Marx on the events list.
+journal entry,je_congress_poland,Whites and Reds,08_ip5_congress_poland,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_russia_provisional_government,The Provisional Government,08_russia_provisional_government,never appears,no,"Follows the Russian Revolution, which the start already closes.",none,,
+journal entry,je_russia_civil_war,The Russian Civil War,08_russia_provisional_government,never appears,no,"Follows the Russian Revolution, which the start already closes.",none,,
+journal entry,je_russification,The Western Border,08_russification,"shows as inactive, cannot open",not with the 1946 setup,Needs the Soviet Union to have a colonial affairs law. It has none.,disable,REPLACE the entry with one that never shows,Reopens if that law changes. The main mod adds an ending to it.
+journal entry,je_russian_revolution,The Russian Revolution,08_the_revolution,already closed,no,,none,done: variable russian_revolution_concluded on RUS,
+journal entry,je_tsarpoints_master,Emperor and Autocrat,08_tsarpoints,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
+journal entry,je_tp_tsar_gendarme_of_europe,Gendarme of Europe,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_tsar_great_reform,The Great Reformer,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_tsar_crown_of_perfection,Crown of Perfection,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_tsar_unshakable_autocracy,Unshakeable Autocracy,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_tsar_heir_of_alexander,The Reluctant Autocrat,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_establish_duma,Convene the Duma,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_bureaucratic_reform,Initiate Bureaucratic Reform,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_educational_reform,Initiate Educational Reform,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_citizenship_reform,Initiate Citizenship Reform,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_decrease_landowner_influence,Weaken the Gentry,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_abolish_duma,Dissolve the Duma,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_secret_police,Strengthen Public Security,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_suppress_revolts,Suppress Political Dissent,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_develop_capital,Develop the Capital,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_cultural_dominance,Maintain Russian Dominance,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_develop_frontier,Develop the Frontier,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_build_army,Strengthen the Army,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_pool_build_navy,Advance Naval Power,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_finance,Liberalize the Economy,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_parochial,Develop the Home Region,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_industry,Expand an Industry,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_social_justice,Enact Desired Law,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_bootlicker,Curry the Tsar's Favor,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_rasputin,Healing the Future,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_worldwide,Satisfy the Favorite’s Lobby,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_tp_fav_war,Humble a Rival,08_tsarpoints,never appears,no,"Follows the Tsar's agenda, Emperor and Autocrat,, which never starts.",none,,
+journal entry,je_forest_of_bayonets,The Forest of Bayonets,09_forest_of_bayonets,opens at or soon after the start,yes,No condition at all: opens for all of Europe on day one and runs 25 years.,disable,REPLACE the entry with one that never shows,"The Congress of Vienna's order and the revolutions of 1848. If its bar fills, it starts the 1848 revolutions, whose own entry the start has closed."
+journal entry,je_global_test,The Lippe Crisis,99_test_global_je,never appears,no,Paradox's own test entries.,none,,
+journal entry,je_test_sample,Sandbox Journal Entry,99_test_je,never appears,no,Paradox's own test entries.,none,,
+decision,niger_river_expedition,Niger River Expedition,,opens at or soon after the start,yes,A country with Colonization. The AI takes it too.,disable,global niger_river_explored,"The main mod's Luminaries expeditions read the same flag, so they close with it."
+decision,congo_river_expedition,Congo River Expedition,,opens at or soon after the start,yes,A country with Colonization. The AI takes it too.,disable,global congo_river_explored,Also closes the main mod's Luminaries version.
+decision,central_africa_expedition,Expedition to Find the Source of the Nile,,opens at or soon after the start,yes,A country with Colonization. The AI takes it too.,disable,global central_africa_explored,Also closes the main mod's Luminaries version.
+decision,west_america_expedition,Map the American Western Frontier,,opens at or soon after the start,yes,A country with Colonization. The AI takes it too.,disable,"globals buenaventura_river_disproven, oregon_trail_mapped and great_salt_lake_mapped",All three are needed. Also closes the main mod's Luminaries version.
+decision,antarctica_expedition,Antarctic Expedition,,opens at or soon after the start,yes,A country with Sea-Lane Strategies.,disable,global south_pole_reached,The race to the Pole ended in 1911. Also closes the main mod's Luminaries version.
+decision,tibet_expedition,Tibetan Expedition,,opens at or soon after the start,yes,"A great power with Civilizing Mission, while Tibet exists.",disable,global tibet_expedition_completed,Younghusband's march of 1903. Also closes the main mod's Luminaries version.
+decision,manifest_destiny,Manifest Destiny,,opens at or soon after the start,yes,The United States.,disable,variable manifested_destiny on USA,
+decision,revive_olympic_games_decision,Revive the Olympic Games,,opens at or soon after the start,yes,Greece with Organized Sports.,disable,variable revive_olympics_decision_taken on GRE together with global ch_we_greek_games,Setting only the first would make the main mod's Olympics give Greece the next Games. The second marks that as used. Revived in 1896; London hosted in 1948.
+decision,suez_survey_decision,Survey the Suez Isthmus,,opens at or soon after the start,yes,"A great power, or the owner of Sinai, because the canal is not on the map.",disable,place building_suez_canal in Sinai and set global suez_canal_complete,Setting the flag without the building would leave no way to open the canal.
+decision,panama_survey_decision,Survey the Panama Isthmus,,opens at or soon after the start,yes,"A great power, or the owner of Panama, because the canal is not on the map.",disable,place building_panama_canal in the Canal Zone and set global panama_canal_complete,Setting the flag without the building would leave no way to open the canal.
+decision,decision_found_budapest,Budapest Unification Law,,opens at or soon after the start,yes,"Hungary, with Modern Sewerage.",disable,global budapest_founded_global_var,Buda and Pest merged in 1873. The flag also gives the city its name.
+decision,elevate_buddhism_decision,Elevate Buddhism,,"shows as inactive, cannot open",not with the 1946 setup,Japan sees it because the start sets japan_restoration_complete. It needs Japan to drop total separation.,disable,variable elevate_buddhism_decision_taken on JAP,For a Japan where the shogun won. Don't use japan_emperor_restored: that would bring up Shinbutsu Bunri instead.
+decision,shinbutsu_bunri_decision,Shinbutsu Bunri,,never appears,no,Needs japan_emperor_restored.,none,,
+decision,shinto_decision,Adopt State Shinto,,can open later,"yes, if its condition comes true","Only without the Japan expansion, and it needs japan_emperor_restored.",none,,
+decision,revoke_fernando_po,Revoke the Lease of Fernando Po,,never appears,no,Needs Britain to own Fernando Po. Spain does.,none,,
+decision,goa_decision,Incorporate Goa,,never appears,no,Needs Portugal to have a state religion. It has freedom of conscience.,none,,
+decision,macao_decision,Invest in Macao,,can open later,"yes, if its condition comes true","Portugal, once Macao earns 250,000, if the map marks it as a treaty port.",optional,variable macao_decision_initiated on POR,Plausible in 1946.
+decision,jap_abolish_edo_system,End the Edo Status System,,never appears,no,Needs the Edo social order. The start doesn't set it.,none,,
+decision,jap_upgrade_the_shinsengumi,Reform the Shinsengumi,,never appears,no,Needs the shogunate's secret police.,none,,
+decision,grand_exhibition_decision,Hold a Grand Exhibition,,suits the period,yes,A player with a level 10 art academy and university.,keep,,"World's fairs went on: Brussels 1958, Seattle 1962."
+decision,skyscraper_decision,Survey a Skyscraper Site,,suits the period,yes,A country with the technology.,keep,,
+decision,lowlands_land_reclamation,Lowlands Land Reclamation,,suits the period,yes,The Netherlands.,keep,,Work on Flevoland began in 1950.
+decision,spanish_flu_response,Pandemic Response,,suits the period,yes,During a flu pandemic.,keep,,
+decision,ban_liquor,Ban Liquor,,suits the period,yes,General policy.,keep,,
+decision,remove_liquor_ban,Remove the Liquor Ban,,suits the period,yes,General policy.,keep,,
+decision,remove_opium_ban,Remove the Ban on Opium,,suits the period,yes,General policy.,keep,,
+decision,decision_depose_ruling_dynasty,Depose Ruling Dynasty,,suits the period,yes,"French, Spanish or Portuguese monarchies.",keep,,
+decision,bht_end_privy_purse_payments,End Privy Purse Payments,,suits the period,yes,"India, after the princes join.",keep,,Done in 1971.
+decision,demand_return_of_koh_i_noor,Demand Return of the Koh-i-Noor,,can open later,"yes, if its condition comes true","An independent India, if a European country holds the diamond. Nobody does yet.",rework,set variable koh_i_noor on GBR,India first asked in 1947. Setting the variable makes it work.
+decision,princely_state_decision,Seek Sovereignty,,never appears,no,Needs a princely subject of the Raj.,none,,
+decision,abolish_tangena_ordeal,Abolish the Tangena Ordeal,,never appears,no,Needs Madagascar.,none,,
+decision,establish_pact_with_nafusis,Establish a pact with the Nafusis,,never appears,no,Before 1837 only.,none,,
+decision,russia_offer_circassia_recognition,Offer Circassia Recognition,,never appears,no,Needs Circassia.,none,,
+decision,rus_upgrade_secret_police,Reorganize Secret Police,,never appears,no,Needs a tsar.,none,,
+decision,rus_settle_ecumenical_question,Settle the Ecumenical Question,,never appears,no,Needs a tsar's Russia.,none,,
+decision,aus_organise_trialism,Issue a Trialist Manifesto,,never appears,no,Needs Austria-Hungary.,none,,
+decision,aus_revisit_federation_proposal,Revisit the Federal Solution,,never appears,no,Needs Austria-Hungary.,none,,
+decision,aus_integrate_crown_lands_decision,Integrate the Crown Lands,,never appears,no,Needs Austrian crown lands.,none,,
+decision,decision_demand_hungary_revoke_laws,Unilaterally Revoke Hungarian Reforms,,never appears,no,Needs Hungary under Austria.,none,,
+decision,decision_move_capital_to_buda,Designate Buda as Capital,,never appears,no,Hungary's capital is already there.,none,,
+decision,british_raj_decision,Proclaim the British Raj,,never appears,no,Needs the East India Company.,none,,
+decision,bulgaria_proclaim_empire,Proclaim Bulgarian Empire,,never appears,no,"Needs a choice made in Prussia of the Balkans, which is closed.",none,,
+decision,stop_suez_survey_decision,Cancel the Suez Survey,,never appears,no,Follows the survey.,none,,
+decision,suez_canal_purchase,Acquire Land in the Sinai,,never appears,no,Follows the survey.,none,,
+decision,stop_panama_survey_decision,Cancel the Panama Survey,,never appears,no,Follows the survey.,none,,
+decision,panama_canal_purchase,Acquire Land in Panama,,never appears,no,Follows the survey.,none,,
+decision,france_retour_des_cendres,The Return of the Ashes,,never appears,no,Needs a French monarchy.,none,,
+decision,france_annex_savoy,The Treaty of Turin,,never appears,no,France owns Savoy.,none,,
+decision,sell_savoy,The Treaty of Turin,,never appears,no,France owns Savoy.,none,,
+decision,france_annex_luxembourg,Purchase Luxembourg,,never appears,no,Luxembourg is independent.,none,,
+decision,transfer_ionian_islands_decision,Annex the Ionian Islands,,never appears,no,Greece owns the islands.,none,,
+decision,make_delhi_capital,Found New Delhi,,never appears,no,Needs the Raj country BIC.,none,,
+decision,pressure_to_sell_berar_province,Lease Hyderabadi Berar,,never appears,no,Needs the Raj country BIC.,none,,
+decision,bic_end_company_rule,End Company Rule,,never appears,no,Needs the Raj country BIC.,none,,
+decision,decision_revoke_banishment_law,Repeal the Banishment Law,,never appears,no,Needs Dom Miguel alive.,none,,
+decision,decision_reorganize_iberian_crowns,Reorganize Iberian Crowns,,never appears,no,Needs an Iberian monarchy.,none,,
+decision,decision_restore_kingdom_of_brazil,Restore Kingdom of Brazil,,never appears,no,Needs a Portuguese monarchy.,none,,
+decision,KOR_declare_korean_empire,Proclaim the Empire of Korea,,never appears,no,Needs old Korea.,none,,
+decision,mon_build_biljarda,Build the Biljarda,,never appears,no,Needs Montenegro.,none,,
+decision,pink_map,Propose the Pink Map,,never appears,no,Follows Além-mar Africano.,none,,
+decision,rom_annex_trs,Complete the Great Union,,never appears,no,Needs a separate Transylvania.,none,,
+decision,italy_move_capital_to_rome,Move Capital to Rome,,never appears,no,Italy's capital is already Rome.,none,,
+political movement,movement_positivist,Positivist Movement,,can open later,"yes, if its condition comes true","Any country, after event positivism.1 fires in France in the first month.",disable,stop event positivism.1 and leave global positivism_invented unset,
+political movement,movement_nihilist,Nihilist Movement,,can open later,"yes, if its condition comes true","A country that lacks Socialism or Anarchism: nine small monarchies, from Nepal to Yemen.",disable,variable nihilist_movement_dissolved on every country,
+political movement,movement_orleanist movement_bonapartist movement_legitimist,"Orleanist, Bonapartist and Legitimist Movements",,opens at or soon after the start,yes,"France, always.",disable,variable monarchy_stamped_out_var on FRA,"Three royalist movements in republican France. The variable also stops France's Radical movement, so a REPLACE of the three is cleaner."
+political movement,movement_carlist,Carlist Movement,,opens at or soon after the start,yes,"Spain, always.",keep,,Carlists were part of Franco's coalition and still active in 1946.
+political movement,movement_miguelist,Miguelist Movement,,opens at or soon after the start,yes,"Portugal, always.",disable,REPLACE the movement with one that never forms,Dom Miguel lost his war in 1834.
+political movement,movement_utilitarian,Utilitarian Movement,,opens at or soon after the start,yes,"British, Canadian and Australian countries, always.",optional,REPLACE the movement with one that never forms,Bentham's followers.
+political movement,movement_anti_slavery movement_pro_slavery movement_slave_revolt,"Abolitionist, Pro-Slavery and Slave Revolt Movements",,suits the period,yes,The eight countries where slavery is legal.,keep,,Saudi Arabia and Yemen abolished it in 1962.
+political movement,movement_german_national,German National Movement,,suits the period,yes,The four zones and Austria.,keep,,Suits German reunification; odd in Austria.
+political movement,movement_yugoslav_national movement_italian_national movement_dominican_national movement_india_pan_national movement_hindu_nationalist movement_muslim_nationalist movement_meiji_restorationist movement_tokugawa_loyalist movement_cossack,"Yugoslav, Italian, Dominican, Indian, Hindu, Muslim, Restorationist, Tokugawa and Cossack movements",,never appears,no,Each needs a country or law that is not in the 1946 setup.,none,,"British India is a new country (HND), so vanilla's Indian, Hindu and Muslim movements never form there. That's a gap to fill, not something to disable."
+country formation,SCA,Scandinavia,,can open later,"yes, if its condition comes true",A Scandinavian country of minor power rank or higher. The AI wants it.,optional,INJECT or REPLACE with ai_will_do = no,A Swedish war to unite Scandinavia in 1946 would look odd. A defense union was talked about in 1948. Fine for players.
+country formation,PLT GCO UCA,"Rio de la Plata, Gran Colombia and Central America",,can open later,"yes, if its condition comes true",A country that comes to own enough of the region.,keep,,
+country formation,KUK PLC PRU GAL FSA CLI NGF SGF RHN BYZ UNL HRE,"Danubian State, Poland-Lithuania, Prussia, Galicia, Free States, Carolina, North and South Germany, the Rhine, Byzantium, United Netherlands, Central Europe",,can open later,"yes, if its condition comes true",Only after conquests no AI is likely to make.,keep,,Not checked against the maps one by one. The South German Federation is the one to watch if the southern zones merge.
+script outside events,on_monthly_pulse_country_create_nightingale_effect,Florence Nightingale appears,,opens at or soon after the start,yes,"Britain, in the first month.",disable,replace the scripted effect with an empty one,"She joins the characters in exile. Born 1820, died 1910."
+script outside events,on_yearly_pulse_manila_cathedral_earthquake_effect,Earthquake in Luzon,,opens at or soon after the start,yes,"The Philippines, in the first year.",disable,"place building_manila_cathedral_ruins in Luzon, or set variable manila_cathedral_earthquake on PHI",The quake of 1863.
+script outside events,on_game_started_after_lobby_jack_the_ripper_effect,Jack the Ripper is set up,,can open later,"yes, if its condition comes true",A one in ten chance for a player.,disable,see je_serial_killer,
+script outside events,"rulers' births, deaths and successions",Royal family scripts,,never appears,no,Each asks for a 19th-century ruler by name.,none,,
+script outside events,character templates,Historical characters,,suits the period,yes,"Of 925 dated uses, 6 reach 1946 or later.",keep,,"Aguinaldo as a Philippine general (he was 76), Suzuki Bunji (died March 1946), Talaat Harb as an Egyptian manager (died 1941), Einstein (only for Prussia or Germany), an inside joke in Sweden, and Vogelsang in Austria (died 1890, but his end date says 1990). Vogelsang and Harb are the wrong ones."

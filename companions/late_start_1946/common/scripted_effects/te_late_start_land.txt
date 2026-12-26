@@ -1,0 +1,24 @@
+﻿# Land and work as the campaign opens (docs/unemployment_method.md).
+
+# Two days in. Madras, shared with French Pondicherry, had 413 in the twenty-second test game, when the main mod gave the land
+# technology opens up only to state regions one country holds whole
+te_late_start_check_split_land = {
+	s:STATE_MADRAS.region_state:HND ?= {
+		if = {
+			limit = { arable_land > 550 }
+			debug_log = "TE_SELF_CHECK OK late_start_split_land madras=[THIS.ScriptValue('te_late_start_state_land')|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_split_land (the main mod's minor_events_timelineextended.1 should have brought British Madras from about 450 units of land to nearly 700) madras=[THIS.ScriptValue('te_late_start_state_land')|0]"
+		}
+	}
+}
+
+# The share of Americans at work or in uniform fell a little from 1946 to 1954, but the main mod's census would raise it from
+# 30 to 34 in 100 within a few years, faster than jobs are made, and the rest become peasants. It fades over eight years. Over twenty
+# the last two test games ran out of workers: hardly a peasant or an idle hand was left by 1955
+te_late_start_hold_american_workforce = {
+	c:USA ?= {
+		add_modifier = { name = te_late_start_home_and_college months = 96 is_decaying = yes }
+	}
+}

@@ -1,0 +1,574 @@
+﻿namespace = te_meaf46
+
+# Tunisia and Morocco (docs/middle_east_africa_method.md)
+
+# Morocco, April 1947: the Sultan at Tangier
+te_meaf46.90 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.90.t
+	desc = te_meaf46.90.d
+	flavor = te_meaf46.90.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:MOR ?= this
+		is_subject_of = c:FRA
+		is_revolutionary = no
+		ruler ?= { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+	}
+
+	option = {
+		name = te_meaf46.90.a
+		custom_tooltip = {
+			text = te_meaf46_tt_tangier
+			c:FRA = { trigger_event = { id = te_meaf46.91 days = 25 popup = yes } }
+		}
+		add_liberty_desire = 10
+		add_loyalists = { value = large_radicals }
+		add_modifier = { name = te_meaf46_tangier_speech months = 60 }
+		te_meaf46_relations = { TAG = FRA VALUE = -20 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.90.b
+		default_option = yes
+		add_liberty_desire = -5
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = FRA VALUE = 10 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, May 1947: who should govern in Rabat
+te_meaf46.91 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.91.t
+	desc = te_meaf46.91.d
+	flavor = te_meaf46.91.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent by te_meaf46.90; cancels if Morocco left in the days between
+		c:FRA ?= this
+		is_revolutionary = no
+		c:MOR ?= { is_subject_of = c:FRA }
+	}
+
+	option = {
+		name = te_meaf46.91.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_juin_in_rabat months = 48 }
+		c:MOR = {
+			add_radicals = { value = medium_radicals }
+			add_liberty_desire = 5
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.91.b
+		add_treasury = { value = gdp multiply = -0.0005 }
+		c:MOR = {
+			add_loyalists = { value = medium_radicals }
+			add_liberty_desire = -10
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France, December 1951: a note for the Bey
+te_meaf46.92 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.92.t
+	desc = te_meaf46.92.d
+	flavor = te_meaf46.92.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		is_revolutionary = no
+		c:TUN ?= { is_subject_of = c:FRA }
+	}
+
+	option = {
+		name = te_meaf46.92.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_tunis_refused
+			set_global_variable = { name = te_meaf46_tunis value = 1 }
+		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_tunis_garrison }
+		add_modifier = { name = te_meaf46_tunis_garrison months = 36 }
+		c:TUN = {
+			add_radicals = { value = very_large_radicals }
+			add_liberty_desire = 20
+		}
+		te_meaf46_relations = { TAG = TUN VALUE = -40 }
+		te_meaf46_relations = { TAG = EGY VALUE = -10 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.92.b
+		custom_tooltip = {
+			text = te_meaf46_tt_tunis_home_rule
+			set_global_variable = { name = te_meaf46_tunis value = 3 }
+		}
+		c:TUN = {
+			add_loyalists = { value = large_radicals }
+			add_liberty_desire = -15
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = TUN VALUE = 30 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Tunisia, December 1952: Farhat Hached
+te_meaf46.93 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.93.t
+	desc = te_meaf46.93.d
+	flavor = te_meaf46.93.f
+
+	event_image = { texture = "gfx/event_pictures/movement_crushed_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:TUN ?= this
+		is_subject_of = c:FRA
+		global_var:te_meaf46_tunis ?= 1
+		any_scope_character = { has_template = te_late_start_TUN_farhat_hached }
+	}
+
+	option = {
+		name = te_meaf46.93.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_hached
+			te_meaf46_hached_dies = yes
+		}
+		add_modifier = { name = te_meaf46_general_strike months = 6 }
+		add_radicals = { value = large_radicals }
+		add_liberty_desire = 15
+		te_meaf46_relations = { TAG = FRA VALUE = -30 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.93.b
+		custom_tooltip = {
+			text = te_meaf46_tt_hached
+			te_meaf46_hached_dies = yes
+		}
+		add_modifier = { name = te_meaf46_case_at_the_un months = 24 }
+		add_liberty_desire = 10
+		te_meaf46_relations = { TAG = FRA VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# France, August 1953: the Pasha of Marrakesh has a petition
+te_meaf46.94 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.94.t
+	desc = te_meaf46.94.d
+	flavor = te_meaf46.94.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		is_revolutionary = no
+		c:MOR ?= {
+			is_subject_of = c:FRA
+			ruler ?= { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+		}
+	}
+
+	option = {
+		name = te_meaf46.94.a
+		custom_tooltip = {
+			text = te_meaf46_tt_sultan_exiled
+			te_meaf46_exile_sultan = yes
+			set_global_variable = { name = te_meaf46_morocco value = 1 }
+		}
+		c:MOR = {
+			add_radicals = { value = huge_radicals }
+			add_liberty_desire = 25
+		}
+		te_meaf46_relations = { TAG = MOR VALUE = -60 }
+		te_meaf46_relations = { TAG = EGY VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.94.b
+		default_option = yes
+		c:MOR = {
+			add_loyalists = { value = large_radicals }
+			add_liberty_desire = -5
+		}
+		te_meaf46_relations = { TAG = MOR VALUE = 20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_meaf46.94.c
+		add_modifier = { name = te_meaf46_sultan_signs months = 36 }
+		c:MOR = {
+			add_radicals = { value = large_radicals }
+			add_liberty_desire = 10
+		}
+		te_meaf46_relations = { TAG = MOR VALUE = -20 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, July 1954: the prime minister flies to Tunis
+te_meaf46.95 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.95.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.95.d_mendes
+				trigger = { global_var:te_amer46_mendes ?= 1 }
+			}
+			desc = te_meaf46.95.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.95.f_mendes
+				trigger = { global_var:te_amer46_mendes ?= 1 }
+			}
+			desc = te_meaf46.95.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		is_revolutionary = no
+		global_var:te_meaf46_tunis ?= 1
+		c:TUN ?= { is_subject_of = c:FRA }
+	}
+
+	option = {
+		name = te_meaf46.95.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_tunis_home_rule
+			set_global_variable = { name = te_meaf46_tunis value = 3 }
+		}
+		c:TUN = {
+			add_loyalists = { value = very_large_radicals }
+			add_liberty_desire = -20
+		}
+		te_meaf46_relations = { TAG = TUN VALUE = 50 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 9
+			modifier = {
+				trigger = { has_global_variable = te_vietnam_end }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.95.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_tunis_garrison }
+		add_modifier = { name = te_meaf46_tunis_garrison months = 36 }
+		add_treasury = { value = gdp multiply = -0.001 }
+		c:TUN = {
+			add_radicals = { value = large_radicals }
+			add_liberty_desire = 10
+		}
+		te_meaf46_relations = { TAG = TUN VALUE = -20 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_meaf46.95.c
+		custom_tooltip = {
+			text = te_meaf46_tt_tunis_free
+			te_meaf46_free = { TAG = TUN FROM = FRA }
+			te_meaf46_houses = { STATE = STATE_TUNISIA TAG = TUN LEVELS = 2 }
+		}
+		te_meaf46_relations = { TAG = TUN VALUE = 60 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Tunisia, June 1955: home rule
+te_meaf46.96 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.96.t
+	desc = te_meaf46.96.d
+	flavor = te_meaf46.96.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:TUN ?= this
+		is_subject_of = c:FRA
+		global_var:te_meaf46_tunis ?= 3
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.96.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_bourguiba
+			te_meaf46_seat_minister = { WHO = te_meaf46_TUN_habib_bourguiba }
+		}
+		add_liberty_desire = -10
+		add_loyalists = { value = large_radicals }
+		add_modifier = { name = te_meaf46_one_step_at_a_time months = 60 }
+		te_meaf46_relations = { TAG = FRA VALUE = 25 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.96.b
+		custom_tooltip = {
+			text = te_meaf46_tt_ben_youssef
+			te_meaf46_seat_minister = { WHO = te_meaf46_TUN_salah_ben_youssef }
+		}
+		add_liberty_desire = 20
+		add_radicals = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_no_half_measures months = 60 }
+		te_meaf46_relations = { TAG = FRA VALUE = -25 }
+		te_meaf46_relations = { TAG = EGY VALUE = 30 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France, November 1955: a visitor at La Celle-Saint-Cloud
+te_meaf46.97 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.97.t
+	desc = te_meaf46.97.d
+	flavor = te_meaf46.97.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		is_revolutionary = no
+		global_var:te_meaf46_morocco ?= 1
+		c:MOR ?= { is_subject_of = c:FRA }
+	}
+
+	option = {
+		name = te_meaf46.97.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_sultan_returns
+			te_meaf46_return_sultan = yes
+			set_global_variable = { name = te_meaf46_morocco value = 2 }
+		}
+		c:MOR = {
+			add_loyalists = { value = huge_radicals }
+			add_liberty_desire = -10
+		}
+		te_meaf46_relations = { TAG = MOR VALUE = 60 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.97.b
+		add_modifier = { name = te_meaf46_throne_council months = 24 }
+		c:MOR = { add_radicals = { value = large_radicals } }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.97.c
+		te_ecw_drop_modifier = { NAME = te_meaf46_tunis_garrison }
+		add_modifier = { name = te_meaf46_tunis_garrison months = 36 }
+		add_treasury = { value = gdp multiply = -0.002 }
+		c:MOR = {
+			add_radicals = { value = huge_radicals }
+			add_liberty_desire = 15
+		}
+		te_meaf46_relations = { TAG = MOR VALUE = -40 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, March 1956 or sooner: two protectorates
+te_meaf46.98 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.98.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.98.d_one
+				trigger = { NOT = { AND = { c:MOR ?= { is_subject_of = c:FRA } c:TUN ?= { is_subject_of = c:FRA } } } }
+			}
+			desc = te_meaf46.98.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.98.f_one
+				trigger = { NOT = { AND = { c:MOR ?= { is_subject_of = c:FRA } c:TUN ?= { is_subject_of = c:FRA } } } }
+			}
+			desc = te_meaf46.98.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		is_revolutionary = no
+		te_meaf46_protectorates_stand = yes
+	}
+
+	option = {
+		name = te_meaf46.98.a
+		default_option = yes
+		if = {
+			limit = {
+				global_var:te_meaf46_morocco ?= 1
+				c:MOR ?= { is_subject_of = c:FRA }
+			}
+			custom_tooltip = {
+				text = te_meaf46_tt_sultan_returns
+				te_meaf46_return_sultan = yes
+				set_global_variable = { name = te_meaf46_morocco value = 2 }
+			}
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_both_free
+			te_meaf46_free = { TAG = MOR FROM = FRA }
+			te_meaf46_houses = { STATE = STATE_FEZ TAG = MOR LEVELS = 2 }
+			te_meaf46_free = { TAG = TUN FROM = FRA }
+			te_meaf46_houses = { STATE = STATE_TUNISIA TAG = TUN LEVELS = 2 }
+		}
+		add_modifier = { name = te_meaf46_protectorates_over months = 36 }
+		te_meaf46_relations = { TAG = MOR VALUE = 40 }
+		te_meaf46_relations = { TAG = TUN VALUE = 40 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		te_meaf46_relations = { TAG = EGY VALUE = 15 }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.98.b
+		custom_tooltip = {
+			text = te_meaf46_tt_maghreb_later
+			set_global_variable = { name = te_meaf46_maghreb_later value = 1 days = 400 }
+		}
+		add_modifier = { name = te_meaf46_interdependence months = 36 }
+		te_meaf46_relations = { TAG = MOR VALUE = -20 }
+		te_meaf46_relations = { TAG = TUN VALUE = -20 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { NOT = { has_global_variable = te_vietnam_end } }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.98.c
+		custom_tooltip = {
+			text = te_meaf46_tt_maghreb_never
+			set_global_variable = { name = te_meaf46_settled_maghreb value = 1 }
+		}
+		c:MOR ?= {
+			if = {
+				limit = { is_subject_of = c:FRA }
+				add_radicals = { value = huge_radicals }
+				add_liberty_desire = 30
+			}
+		}
+		c:TUN ?= {
+			if = {
+				limit = { is_subject_of = c:FRA }
+				add_radicals = { value = huge_radicals }
+				add_liberty_desire = 30
+			}
+		}
+		change_infamy = 8
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_meaf46_relations = { TAG = EGY VALUE = -30 }
+		ai_chance = { base = 1 }
+	}
+}

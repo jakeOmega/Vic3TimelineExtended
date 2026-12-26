@@ -1,0 +1,66 @@
+﻿# Iran's oil (docs/cold_war_method.md). The AI answers in te_ecw.74 and te_ecw.75 instead
+
+# Iran
+te_ecw_oil_half_button = {
+	name = "te_ecw_oil_half_button"
+	desc = "te_ecw_oil_half_button_desc"
+
+	visible = {
+		c:PER ?= this
+		global_var:te_ecw_oil ?= 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_oil_six_months
+			te_ecw_oil_months_now >= 6
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_ecw_tt_oil_half
+			te_ecw_settle_oil = { RESULT = 2 }
+		}
+		add_radicals = { value = 0.05 }
+	}
+}
+
+# Britain
+te_ecw_oil_pay_button = {
+	name = "te_ecw_oil_pay_button"
+	desc = "te_ecw_oil_pay_button_desc"
+
+	visible = {
+		c:GBR ?= this
+		global_var:te_ecw_oil ?= 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_oil_six_months
+			te_ecw_oil_months_now >= 6
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_ecw_tt_oil_paid
+			te_ecw_settle_oil = { RESULT = 1 }
+			c:PER ?= {
+				add_treasury = {
+					value = gdp
+					multiply = -0.01
+				}
+			}
+			add_treasury = {
+				value = c:PER.gdp
+				multiply = 0.01
+			}
+		}
+	}
+}

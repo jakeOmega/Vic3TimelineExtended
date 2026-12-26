@@ -1,0 +1,217 @@
+﻿# Any scope. The United States leads a bloc of NATO's kind.
+te_late_start_nato_stands = {
+	c:USA ?= {
+		is_power_bloc_leader = yes
+		power_bloc ?= { has_identity = identity:identity_military_treaty_organization }
+	}
+}
+
+# Country scope
+te_late_start_has_american_pact = {
+	any_scope_treaty = {
+		binds = c:USA
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+}
+
+# Any scope: BY guarantees FOR
+te_late_start_guarantees = {
+	exists = c:$FOR$
+	c:$BY$ ?= {
+		any_scope_treaty = {
+			binds = c:$FOR$
+			any_scope_article = {
+				has_type = guarantee_independence
+				source_country = c:$BY$
+			}
+		}
+	}
+}
+
+# Any scope: BY may guarantee FOR, as the game's own rules have it, and nothing binds it to already
+te_late_start_can_guarantee = {
+	c:$FOR$ ?= { is_subject = no }
+	c:$BY$ ?= {
+		is_subject = no
+		country_rank > c:$FOR$.country_rank
+		NOT = { has_war_with = c:$FOR$ }
+		NOT = {
+			any_scope_treaty = {
+				binds = c:$FOR$
+				any_scope_article = {
+					OR = {
+						has_type = alliance
+						has_type = defensive_pact
+						has_type = guarantee_independence
+					}
+				}
+			}
+		}
+	}
+}
+
+# Any scope: TAG's Colonial Empire entry is open and below the main mod's own start of 50
+te_late_start_empire_is_shaken = {
+	c:$TAG$ ?= {
+		has_journal_entry = je_colonial_empire
+		NOT = { colonial_stability_bar_at_least = { N = 50 } }
+	}
+}
+
+# Any scope: TAG has a network of at least STRENGTH in TARGET
+te_late_start_network_reaches = {
+	c:$TAG$ ?= {
+		has_variable_list = iw_nets
+		any_in_list = {
+			variable = iw_nets
+			var:iw_target ?= c:$TARGET$
+			var:iw_net_strength >= $STRENGTH$
+		}
+	}
+}
+
+# Country scope: at least PROGRESS points made on Inertial Navigation Systems, or SHARE of its cost, or all of it. Nobody has
+# read in the game which of the two has_technology_progress compares with. Points past 2 are no share
+te_late_start_knows_guidance = {
+	OR = {
+		has_technology_researched = inertial_navigation_systems
+		has_technology_progress = {
+			technology = inertial_navigation_systems
+			progress >= $PROGRESS$
+		}
+		AND = {
+			has_technology_progress = {
+				technology = inertial_navigation_systems
+				progress >= $SHARE$
+			}
+			NOT = {
+				has_technology_progress = {
+					technology = inertial_navigation_systems
+					progress >= 2
+				}
+			}
+		}
+	}
+}
+
+# Country scope: it is sending its Germans away (te_late_start_transfers.txt), and some are still to go
+te_late_start_still_sends = {
+	has_variable = te_late_start_transfer
+	te_late_start_germans_left > te_late_start_transfer_least
+}
+
+# Country scope, a zone: its trains run past the autumn of 1946 (te_late_start.24), up to the number planned in November
+# 1945. The American zone's 2,250,000 is more than there are Germans to send.
+te_late_start_trains_go_on = {
+	has_variable = te_late_start_trains_go_on
+	game_date < 1947.11.15
+	OR = {
+		NOT = { c:GUK ?= this }
+		te_late_start_newcomers < 1500000
+	}
+}
+
+# Country scope: do price and credit controls hold, here or in the country our money follows?
+te_late_start_under_controls = {
+	OR = {
+		has_modifier = te_late_start_price_controls
+		AND = {
+			te_mon_is_anchored = yes
+			exists = var:te_mon_anchor
+			var:te_mon_anchor = { has_modifier = te_late_start_price_controls }
+		}
+	}
+}
+
+# Country scope: is our money tied to TAG's?
+te_late_start_tied_to = {
+	te_mon_is_anchored = yes
+	exists = c:$TAG$
+	var:te_mon_anchor = c:$TAG$
+}
+
+# Interest group scope: does it belong in its country's cabinet of January 1946 (te_late_start_seat_cabinets)?
+te_late_start_is_minister = {
+	save_temporary_scope_as = te_late_start_minister
+	owner = {
+		is_target_in_variable_list = {
+			name = te_late_start_cabinet
+			target = scope:te_late_start_minister
+		}
+	}
+}
+
+# Country scope, with scope:te_late_start_conqueror: a war between the two was on its way in the first years, or this mod has one
+te_late_start_may_fight = {
+	OR = {
+		te_late_start_both_among = { A = CHI B = PCN }
+		te_late_start_both_among = { A = NKO B = SKO }
+		te_late_start_both_among = { A = HND B = PAK }
+		te_late_start_both_among = { A = PER B = AZB }
+		te_late_start_both_among = { A = PER B = KUR }
+		te_late_start_both_among = { A = NET B = IDN }
+		te_late_start_both_among = { A = DEI B = IDN }
+		te_late_start_both_among = { A = FRA B = VNM }
+		te_late_start_both_among = { A = INC B = VNM }
+		c:ISR ?= this
+		c:ISR ?= scope:te_late_start_conqueror
+	}
+}
+
+te_late_start_both_among = {
+	OR = {
+		AND = {
+			c:$A$ ?= this
+			c:$B$ ?= scope:te_late_start_conqueror
+		}
+		AND = {
+			c:$B$ ?= this
+			c:$A$ ?= scope:te_late_start_conqueror
+		}
+	}
+}
+
+# Any scope: the three western zones are still held by the three western powers, and those are at peace with each other
+te_late_start_zones_can_join = {
+	c:USA ?= {
+		NOT = { c:GBR ?= { has_war_with = c:USA } }
+		NOT = { c:FRA ?= { has_war_with = c:USA } }
+	}
+	c:GUS ?= { is_subject_of = c:USA }
+	OR = {
+		te_late_start_zone_is_held = { TAG = GUK BY = GBR }
+		te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+	}
+}
+
+# Any scope: the zone TAG is still governed by the power BY that got it in 1945
+te_late_start_zone_is_held = {
+	exists = c:$BY$
+	c:$TAG$ ?= { is_subject_of = c:$BY$ }
+}
+
+# Any scope: none of the four zones has changed hands, besides the American one that te_late_start_zones_can_join tests
+te_late_start_zones_are_whole = {
+	te_late_start_zone_is_held = { TAG = GUK BY = GBR }
+	te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+	te_late_start_zone_is_held = { TAG = GSV BY = RUS }
+}
+
+# Diplomatic play scope: the United States and the Soviet Union stand behind opposite sides, and neither leads one
+te_late_start_superpowers_opposed = {
+	OR = {
+		AND = {
+			any_scope_initiator_ally = { c:USA ?= this }
+			any_scope_target_ally = { c:RUS ?= this }
+		}
+		AND = {
+			any_scope_initiator_ally = { c:RUS ?= this }
+			any_scope_target_ally = { c:USA ?= this }
+		}
+	}
+}

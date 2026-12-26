@@ -1,0 +1,20 @@
+﻿# Any scope, ten days in. In the fourteenth test game 16 trade centers lost nearly their whole staff within a week or so in
+# the first year and a half, London's and Switzerland's among them, and in the saves neither a change of method nor a lack
+# of cash was behind it: other employers in the state paid more and hired the clerks away. A building over half staffed
+# doesn't raise its pay to answer that. So the clerks hold on to these posts while the economy settles.
+# In the sixteenth, with a bonus of 2, no center emptied by August 1947 and one by January 1951, when it ended after five
+# years; three did in the year after that.
+# In the twenty-fourth, with ten years, Finland's and Switzerland's lost most of theirs slowly from 1948 on; hence the 5 and 20 now.
+te_late_start_keep_trade_clerks = {
+	every_country = {
+		every_scope_state = {
+			limit = { b:building_trade_center ?= { level >= 1 } }
+			b:building_trade_center = {
+				add_modifier = {
+					name = te_late_start_trade_clerks
+					years = 20
+				}
+			}
+		}
+	}
+}

@@ -9707,6 +9707,7 @@
  te_ai_peg_great_power_pride:0 "from being a [concept_great_power]"
  te_ai_peg_high_inflation:0 "from its high inflation"
  te_ai_peg_low_credibility:0 "from its own central bank's weak credibility"
+ te_ai_peg_own_peggers:0 "from the currencies pegged to its own"
  te_ai_peg_reserve_currency:0 "from the standing of a reserve currency"
  te_ai_peg_shared_market:0 "from sharing a [concept_market]"
  te_ai_receivership_base:0 "from handing its treasury to a foreign commission"

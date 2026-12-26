@@ -1,0 +1,119 @@
+﻿# As a new game opens the AI picks out neighbors to conquer: 66 pairs of countries by February 1, 1946 in the eighteenth test
+# game. The Soviet Union then annexed Persia, Brazil annexed Uruguay, and Hungary and Poland attacked Czechoslovakia, none of
+# them near a war in fact. So until 1956 the AI drops those plans once a month, as vanilla's own start has Russia drop its plan
+# for Persia. A plan to dominate ends in a war for a protectorate, as the Soviet Union's against Sweden did in April 1952 in the
+# twenty-fifth game, so those go too, but for subjects and members of the same bloc. Plans between the countries of te_late_start_may_fight stay, and players may do as they like.
+
+# Any scope, as the campaign opens, ten days in and monthly
+te_late_start_drop_conquests = {
+	set_global_variable = { name = te_late_start_conquests_dropped value = 0 }
+	every_country = {
+		limit = {
+			is_player = no
+			is_revolutionary = no
+		}
+		save_scope_as = te_late_start_conqueror
+		every_country = {
+			limit = {
+				save_temporary_scope_as = te_late_start_prey
+				scope:te_late_start_conqueror = {
+					OR = {
+						has_secret_goal = { who = scope:te_late_start_prey secret_goal = conquer }
+						AND = {
+							has_secret_goal = { who = scope:te_late_start_prey secret_goal = dominate }
+							NOT = { is_in_same_power_bloc = scope:te_late_start_prey }
+							NOT = { scope:te_late_start_prey = { is_subject_of = scope:te_late_start_conqueror } }
+						}
+					}
+				}
+				te_late_start_may_fight = no
+				NOT = { has_war_with = scope:te_late_start_conqueror }
+				NOT = { is_diplomatic_play_enemy_of = scope:te_late_start_conqueror }
+			}
+			save_scope_as = te_late_start_spared
+			change_global_variable = { name = te_late_start_conquests_dropped add = 1 }
+			# A debug_log can't print a scope saved in the same effect, so each country names itself
+			debug_log = "TE_LATE_START plan dropped against=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			scope:te_late_start_conqueror = {
+				debug_log = "TE_LATE_START plan dropped by=[THIS.GetCountry.GetTagName]"
+				if = {
+					limit = { "relations(scope:te_late_start_spared)" < relations_threshold:poor }
+					set_secret_goal = { country = scope:te_late_start_spared secret_goal = antagonize }
+				}
+				else = {
+					set_secret_goal = { country = scope:te_late_start_spared secret_goal = none }
+				}
+			}
+		}
+	}
+	debug_log = "TE_LATE_START conquests dropped=[GetGlobalVariable('te_late_start_conquests_dropped').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# In the long game with the six systems the Americans backed the rising in Yugoslavia and the Soviet Union its government, and
+# from July 1949 to May 1950 the two and both Germanys were at war over it. No civil war of those years led to that. So until
+# 1956, where the AI plays both and they stand behind opposite sides of a civil war, the backers of each side go home, unless
+# their superpower leads a bloc with the country it helps, or is its overlord: that side stays. It does nothing where a
+# player leads either superpower, and never moves a player's own country.
+
+# Any scope, monthly
+te_late_start_keep_superpowers_apart = {
+	if = {
+		limit = {
+			c:USA ?= { is_player = no }
+			c:RUS ?= { is_player = no }
+		}
+		every_diplomatic_play = {
+			limit = {
+				OR = {
+					is_diplomatic_play_type = dp_revolution
+					is_diplomatic_play_type = dp_secession
+				}
+				te_late_start_superpowers_opposed = yes
+			}
+			save_scope_as = te_late_start_civil_war
+			initiator = { save_scope_as = te_late_start_backed_initiator }
+			target = { save_scope_as = te_late_start_backed_target }
+			te_late_start_backers_go_home = { SIDE = initiator }
+			te_late_start_backers_go_home = { SIDE = target }
+			te_ecw_raise_tension = { BY = 5 }
+			# Has it worked? Read at once, as decol_leave_former_overlord_plays does in the main mod
+			if = {
+				limit = { te_late_start_superpowers_opposed = no }
+				debug_log = "TE_SELF_CHECK OK late_start_superpowers_apart date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_superpowers_apart (both still back a side of the civil war) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+
+# Diplomatic play scope; expects scope:te_late_start_backed_$SIDE$, the country that leads the side
+te_late_start_backers_go_home = {
+	if = {
+		limit = {
+			NOT = {
+				any_scope_$SIDE$_ally = {
+					OR = {
+						c:USA ?= this
+						c:RUS ?= this
+					}
+					save_temporary_scope_as = te_late_start_superpower
+					OR = {
+						is_in_same_power_bloc = scope:te_late_start_backed_$SIDE$
+						scope:te_late_start_backed_$SIDE$ = { is_subject_of = scope:te_late_start_superpower }
+					}
+				}
+			}
+		}
+		every_scope_$SIDE$_ally = {
+			limit = { is_player = no }
+			add_to_temporary_list = te_late_start_going_home_$SIDE$
+		}
+		every_in_list = {
+			list = te_late_start_going_home_$SIDE$
+			debug_log = "TE_LATE_START backer of a civil war's $SIDE$ goes home=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			leave_plays_supporting = scope:te_late_start_backed_$SIDE$
+		}
+	}
+}

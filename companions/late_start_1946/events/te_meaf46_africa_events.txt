@@ -1,0 +1,1057 @@
+﻿namespace = te_meaf46
+
+# South Africa, the Gold Coast and Kenya (docs/middle_east_africa_method.md)
+
+# South Africa, December 1946: South West Africa
+te_meaf46.60 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.60.t
+	desc = te_meaf46.60.d
+	flavor = te_meaf46.60.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SAF ?= this
+		te_meaf46_holds = { STATE = STATE_HEREROLAND }
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.60.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_mandate_as_before months = 60 }
+		te_meaf46_relations = { TAG = HND VALUE = -10 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.60.b
+		custom_tooltip = {
+			text = te_meaf46_tt_south_west
+			te_meaf46_annex_south_west = yes
+		}
+		change_infamy = 8
+		te_meaf46_relations = { TAG = HND VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.60.c
+		add_modifier = { name = te_meaf46_un_reports months = 60 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = HND VALUE = 15 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# South Africa, March 1948: two reports on the same question
+te_meaf46.61 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.61.t
+	desc = te_meaf46.61.d
+	flavor = te_meaf46.61.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SAF ?= this
+		te_meaf46_smuts_rules = yes
+		has_law = law_type:law_racial_segregation
+	}
+
+	option = {
+		name = te_meaf46.61.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_fagan
+			set_global_variable = { name = te_meaf46_campaign value = 1 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_meaf46.61.b
+		custom_tooltip = {
+			text = te_meaf46_tt_nothing_changes
+			set_global_variable = { name = te_meaf46_campaign value = 2 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_meaf46.61.c
+		custom_tooltip = {
+			text = te_meaf46_tt_country_seats
+			set_global_variable = { name = te_meaf46_campaign value = 3 }
+		}
+		add_treasury = { value = gdp multiply = -0.005 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# South Africa, after the election of May 1948: Dr. Malan
+te_meaf46.62 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.62.t
+	desc = te_meaf46.62.d
+	flavor = te_meaf46.62.f
+
+	event_image = { texture = "gfx/event_pictures/election_night_results.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between [2 calls]
+		c:SAF ?= this
+		has_law = law_type:law_racial_segregation
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.62.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_malan
+			te_meaf46_seat_nationalists = yes
+		}
+		add_modifier = { name = te_meaf46_own_people_first months = 48 }
+		te_meaf46_relations = { TAG = GBR VALUE = -15 }
+		te_meaf46_relations = { TAG = HND VALUE = -20 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.62.b
+		custom_tooltip = {
+			text = te_meaf46_tt_malan
+			te_meaf46_seat_nationalists = yes
+		}
+		add_modifier = { name = te_meaf46_slim_majority months = 48 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.62.c
+		add_modifier = { name = te_meaf46_national_coalition months = 48 }
+		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# South Africa, after the election of May 1948: Smuts holds on
+te_meaf46.63 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.63.t
+	desc = te_meaf46.63.d
+	flavor = te_meaf46.63.f
+
+	event_image = { texture = "gfx/event_pictures/election_night_results.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SAF ?= this
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.63.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_no_majority_for_change months = 48 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.63.b
+		te_enact_law_checked = { LAW = law_type:law_minority_rights_indifference AS = te_enact_law }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_hofmeyrs_reforms months = 60 }
+		te_meaf46_relations = { TAG = HND VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = 10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# South Africa, 1950: the laws of apartheid
+te_meaf46.64 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.64.t
+	desc = te_meaf46.64.d
+	flavor = te_meaf46.64.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_policy_debate.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SAF ?= this
+		te_meaf46_nationalists_rule = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.64.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_apartheid
+			set_global_variable = { name = te_meaf46_apartheid value = 2 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_minority_rights_ghettoization AS = te_enact_law }
+		add_modifier = { name = te_meaf46_group_areas months = 120 }
+		add_radicals = { value = large_radicals }
+		change_infamy = 3
+		te_meaf46_relations = { TAG = HND VALUE = -30 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		te_meaf46_relations = { TAG = USA VALUE = -5 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.64.b
+		custom_tooltip = {
+			text = te_meaf46_tt_apartheid
+			set_global_variable = { name = te_meaf46_apartheid value = 1 }
+		}
+		add_modifier = { name = te_meaf46_pass_books months = 60 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = HND VALUE = -15 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.64.c
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = HND VALUE = 10 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# South Africa, June 1952: the Defiance Campaign
+te_meaf46.65 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.65.t
+	desc = te_meaf46.65.d
+	flavor = te_meaf46.65.f
+
+	event_image = { texture = "gfx/event_pictures/civil_rights_peaceful_march.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SAF ?= this
+		te_meaf46_nationalists_rule = yes
+		is_revolutionary = no
+		has_global_variable = te_meaf46_apartheid
+	}
+
+	option = {
+		name = te_meaf46.65.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_full_cells months = 12 }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.65.b
+		add_modifier = { name = te_meaf46_public_safety_act months = 48 }
+		te_enact_law_checked = { LAW = law_type:law_censorship AS = te_enact_law }
+		add_radicals = { value = large_radicals }
+		change_infamy = 3
+		te_meaf46_relations = { TAG = HND VALUE = -15 }
+		te_meaf46_relations = { TAG = GBR VALUE = -5 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_meaf46.65.c
+		add_modifier = { name = te_meaf46_signs_come_down months = 36 }
+		add_loyalists = { value = large_radicals }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# South Africa, June 1955: a field at Kliptown
+te_meaf46.66 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.66.t
+	desc = te_meaf46.66.d
+	flavor = te_meaf46.66.f
+
+	event_image = { texture = "gfx/event_pictures/student_protest_campus.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SAF ?= this
+		te_meaf46_nationalists_rule = yes
+		is_revolutionary = no
+		has_global_variable = te_meaf46_apartheid
+	}
+
+	option = {
+		name = te_meaf46.66.a
+		default_option = yes
+		add_modifier = { name = te_meaf46_names_taken months = 48 }
+		add_radicals = { value = medium_radicals }
+		te_meaf46_relations = { TAG = HND VALUE = -10 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.66.b
+		add_modifier = { name = te_meaf46_charter_read months = 48 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.66.c
+		add_modifier = { name = te_meaf46_charter_answered months = 60 }
+		te_enact_law_checked = { LAW = law_type:law_minority_rights_indifference AS = te_enact_law }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = HND VALUE = 30 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, March 1950: a chief's marriage
+te_meaf46.67 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.67.t
+	desc = te_meaf46.67.d
+	flavor = te_meaf46.67.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_holds = { STATE = STATE_BOTSWANA }
+		is_revolutionary = no
+		c:SAF ?= {
+			is_revolutionary = no
+			te_meaf46_nationalists_rule = yes
+		}
+	}
+
+	option = {
+		name = te_meaf46.67.a
+		every_scope_state = {
+			limit = { state_region = s:STATE_BOTSWANA }
+			add_radicals_in_state = { value = 0.2 }
+		}
+		te_meaf46_relations = { TAG = SAF VALUE = 20 }
+		add_modifier = { name = te_meaf46_seretse_exiled months = 48 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.67.b
+		default_option = yes
+		every_scope_state = {
+			limit = { state_region = s:STATE_BOTSWANA }
+			add_loyalists_in_state = { value = 0.2 }
+		}
+		te_meaf46_relations = { TAG = SAF VALUE = -35 }
+		te_meaf46_relations = { TAG = HND VALUE = 10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, March 1948: shots at the Accra crossroads
+te_meaf46.70 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.70.t
+	desc = te_meaf46.70.d
+	flavor = te_meaf46.70.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_holds = { STATE = STATE_GOLD_COAST }
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.70.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_watson
+			set_global_variable = { name = te_meaf46_gold value = 1 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_GOLD_COAST }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		add_modifier = { name = te_meaf46_six_arrested months = 24 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.70.b
+		custom_tooltip = {
+			text = te_meaf46_tt_watson
+			set_global_variable = { name = te_meaf46_gold value = 1 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_GOLD_COAST }
+			add_loyalists_in_state = { value = 0.15 }
+		}
+		add_modifier = { name = te_meaf46_fair_prices months = 24 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { ig:ig_trade_unions ?= { is_in_government = yes } }
+				add = 1
+			}
+		}
+	}
+
+	option = {
+		name = te_meaf46.70.c
+		custom_tooltip = {
+			text = te_meaf46_tt_no_commission
+			set_global_variable = { name = te_meaf46_gold value = 2 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_GOLD_COAST }
+			add_radicals_in_state = { value = 0.3 }
+		}
+		change_infamy = 2
+		ai_chance = { base = 2 }
+	}
+}
+
+# Britain, January 1950: Positive Action
+te_meaf46.71 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.71.t
+	desc = te_meaf46.71.d
+	flavor = te_meaf46.71.f
+
+	event_image = { texture = "gfx/event_pictures/labor_strike_picket.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_holds = { STATE = STATE_GOLD_COAST }
+		is_revolutionary = no
+		has_global_variable = te_meaf46_gold
+	}
+
+	option = {
+		name = te_meaf46.71.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_nkrumah_jailed
+			set_global_variable = { name = te_meaf46_jailed value = 1 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_GOLD_COAST }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.71.b
+		every_scope_state = {
+			limit = { state_region = s:STATE_GOLD_COAST }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, February 1951: the prisoner has won his seat
+te_meaf46.72 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.72.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.72.d_again
+				trigger = { has_global_variable = te_late_start_refused_gold }
+			}
+			desc = te_meaf46.72.d
+		}
+	}
+	flavor = te_meaf46.72.f
+
+	event_image = { texture = "gfx/event_pictures/election_campaign_rally.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_holds = { STATE = STATE_GOLD_COAST }
+		is_revolutionary = no
+		has_global_variable = te_meaf46_gold
+	}
+
+	option = {
+		name = te_meaf46.72.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_nkrumah_governs
+			te_meaf46_found_gold_coast = { WHO = te_meaf46_GHA_kwame_nkrumah }
+		}
+		add_modifier = { name = te_meaf46_a_model_colony months = 60 }
+		te_meaf46_relations = { TAG = SAF VALUE = -15 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.72.b
+		custom_tooltip = {
+			text = te_meaf46_tt_danquah_governs
+			te_meaf46_found_gold_coast = { WHO = te_meaf46_GHA_j_b_danquah }
+			c:GHA ?= {
+				add_radicals = { value = large_radicals }
+				add_liberty_desire = 15
+			}
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.72.c
+		te_late_start_ask_once_more = { WHAT = gold SENT = te_meaf46_sent_72 }
+		every_scope_state = {
+			limit = { state_region = s:STATE_GOLD_COAST }
+			add_radicals_in_state = { value = 0.4 }
+		}
+		change_infamy = 3
+		te_ecw_drop_modifier = { NAME = te_meaf46_constitution_suspended }
+		add_modifier = { name = te_meaf46_constitution_suspended months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Gold Coast, 1954: the price of cocoa
+te_meaf46.73 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.73.t
+	desc = te_meaf46.73.d
+	flavor = te_meaf46.73.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GHA ?= this
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.73.a
+		default_option = yes
+		add_treasury = { value = gdp multiply = 0.02 }
+		add_radicals = { value = large_radicals pop_type = farmers }
+		add_modifier = { name = te_meaf46_cocoa_fund months = 60 }
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.73.b
+		te_enact_law_checked = { LAW = law_type:law_federal_system AS = te_enact_law }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_meaf46_regions_paid months = 60 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.73.c
+		add_treasury = { value = gdp multiply = -0.01 }
+		add_loyalists = { value = large_radicals pop_type = farmers }
+		add_modifier = { name = te_meaf46_cocoa_paid months = 36 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, March 1957: the Gold Coast
+te_meaf46.74 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.74.t
+	desc = te_meaf46.74.d
+	flavor = te_meaf46.74.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		is_revolutionary = no
+		c:GHA ?= { is_subject_of = c:GBR }
+	}
+
+	option = {
+		name = te_meaf46.74.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_ghana_free
+			te_meaf46_free = { TAG = GHA FROM = GBR }
+			te_meaf46_houses = { STATE = STATE_GOLD_COAST TAG = GHA LEVELS = 5 }
+		}
+		add_modifier = { name = te_meaf46_wind_from_accra months = 60 }
+		te_meaf46_relations = { TAG = GHA VALUE = 50 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_meaf46.74.b
+		custom_tooltip = {
+			text = te_meaf46_tt_ghana_dominion
+			set_global_variable = { name = te_meaf46_settled_GHA value = 1 }
+			c:GHA = {
+				change_subject_type = subject_type_dominion
+			}
+		}
+		te_meaf46_relations = { TAG = GHA VALUE = 20 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.74.c
+		set_global_variable = { name = te_meaf46_settled_GHA value = 1 }
+		c:GHA = {
+			add_liberty_desire = 40
+			add_radicals = { value = huge_radicals }
+		}
+		change_infamy = 5
+		te_meaf46_relations = { TAG = GHA VALUE = -60 }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, October 1952: the oath in the Kikuyu reserves
+te_meaf46.80 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.80.t
+	desc = te_meaf46.80.d
+	flavor = te_meaf46.80.f
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_holds = { STATE = STATE_KENYA }
+		te_meaf46_holds = { STATE = STATE_RIFT_VALLEY }
+		is_revolutionary = no
+		NOT = { has_global_variable = te_meaf46_forest }
+	}
+
+	option = {
+		name = te_meaf46.80.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_emergency
+			te_meaf46_begin_emergency = { FOREST = 60 }
+			set_global_variable = { name = te_meaf46_kenyatta value = 1 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		change_infamy = 2
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_meaf46.80.b
+		custom_tooltip = {
+			text = te_meaf46_tt_emergency_small
+			te_meaf46_begin_emergency = { FOREST = 40 }
+			set_global_variable = { name = te_meaf46_land_heard value = 1 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_RIFT_VALLEY }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_meaf46.80.c
+		custom_tooltip = {
+			text = te_meaf46_tt_emergency_large
+			te_meaf46_begin_emergency = { FOREST = 70 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, March 1953: the night at Lari
+te_meaf46.81 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.81.t
+	desc = te_meaf46.81.d
+	flavor = te_meaf46.81.f
+
+	event_image = { texture = "gfx/event_pictures/wartime_atrocity_evidence.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_forest_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.81.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_home_guard
+			set_global_variable = { name = te_meaf46_home_guard value = 1 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.81.b
+		custom_tooltip = {
+			text = te_meaf46_tt_forest_less
+			te_meaf46_forest_by = { BY = -3 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain, April 1954: Nairobi, before dawn
+te_meaf46.82 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.82.t
+	desc = te_meaf46.82.d
+	flavor = te_meaf46.82.f
+
+	event_image = { texture = "gfx/event_pictures/surveillance_state_complete.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_forest_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.82.a
+		custom_tooltip = {
+			text = te_meaf46_tt_anvil
+			te_meaf46_forest_by = { BY = -15 }
+			set_global_variable = { name = te_meaf46_anvil value = 1 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_radicals_in_state = { value = 0.15 }
+			te_ecw_drop_modifier = { NAME = te_meaf46_wire_and_huts }
+			add_modifier = { name = te_meaf46_wire_and_huts months = 48 }
+		}
+		ai_chance = { base = 13 }
+	}
+
+	option = {
+		name = te_meaf46.82.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_general_china
+			random_list = {
+				50 = {
+					custom_tooltip = te_meaf46_tt_forest_much_less
+					te_meaf46_forest_by = { BY = -20 }
+				}
+				50 = {
+					custom_tooltip = te_meaf46_tt_forest_no_change
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_meaf46.82.c
+		add_treasury = { value = gdp multiply = -0.0005 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Britain, the end of 1954: villages, and who owns the hills
+te_meaf46.83 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.83.t
+	desc = te_meaf46.83.d
+	flavor = te_meaf46.83.f
+
+	event_image = { texture = "gfx/event_pictures/wheat_field_trials.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_forest_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.83.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_villages
+			set_global_variable = { name = te_meaf46_villages value = 1 }
+		}
+		add_treasury = { value = gdp multiply = -0.0005 }
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_radicals_in_state = { value = 0.1 }
+			add_modifier = { name = te_meaf46_title_deeds months = 96 }
+		}
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.83.b
+		custom_tooltip = {
+			text = te_meaf46_tt_highlands
+			te_meaf46_forest_by = { BY = -20 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_RIFT_VALLEY }
+			add_loyalists_in_state = { value = 0.25 }
+			add_modifier = { name = te_meaf46_highlands_open months = 96 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.83.c
+		add_treasury = { value = gdp multiply = -0.001 }
+		custom_tooltip = {
+			text = te_meaf46_tt_forest_less
+			te_meaf46_forest_by = { BY = -5 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain: the forests are quiet
+te_meaf46.84 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.84.t
+	desc = te_meaf46.84.d
+	flavor = te_meaf46.84.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent the month the fighters' strength reaches nothing; holds unless Kenya changed hands
+		c:GBR ?= this
+		te_meaf46_holds = { STATE = STATE_KENYA }
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.84.a
+		default_option = yes
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_modifier = { name = te_meaf46_eight_seats months = 60 }
+		}
+		add_modifier = { name = te_meaf46_a_long_war_over months = 36 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_meaf46.84.b
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_loyalists_in_state = { value = 0.3 }
+		}
+		every_scope_state = {
+			limit = { state_region = s:STATE_RIFT_VALLEY }
+			add_loyalists_in_state = { value = 0.2 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		te_meaf46_relations = { TAG = HND VALUE = 15 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_meaf46.84.c
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			te_ecw_drop_modifier = { NAME = te_meaf46_wire_and_huts }
+			add_modifier = { name = te_meaf46_wire_and_huts months = 48 }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain: the war in the forest is being lost
+te_meaf46.85 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_meaf46.85.t
+	desc = te_meaf46.85.d
+	flavor = te_meaf46.85.f
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		te_meaf46_forest_war = yes
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_meaf46.85.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_meaf46_tt_forest_talks
+			te_meaf46_end_emergency = { RESULT = 2 }
+		}
+		add_modifier = { name = te_meaf46_terms_in_kenya months = 36 }
+		every_scope_state = {
+			limit = { state_region = s:STATE_KENYA }
+			add_loyalists_in_state = { value = 0.4 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_meaf46_relations = { TAG = HND VALUE = 15 }
+		te_meaf46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_meaf46.85.b
+		custom_tooltip = {
+			text = te_meaf46_tt_forest_brigades
+			te_meaf46_forest_by = { BY = -25 }
+		}
+		add_treasury = { value = gdp multiply = -0.002 }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 9 }
+	}
+}

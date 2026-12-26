@@ -1,0 +1,2342 @@
+{
+ "MLY": {
+  "en": "Malaya",
+  "ko": "말라야"
+ },
+ "MLY_ADJ": {
+  "en": "Malayan",
+  "ko": "말라야"
+ },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "ko": "카슈미르 전쟁"
+ },
+ "dp_te_asia46_kashmir_war_desc": {
+  "en": "India and Pakistan each say that Kashmir is theirs.",
+  "ko": "인도와 파키스탄은 저마다 카슈미르가 자기 땅이라고 주장합니다."
+ },
+ "je_te_asia46_kashmir": {
+  "en": "Kashmir",
+  "ko": "카슈미르"
+ },
+ "je_te_asia46_kashmir_line_conclusion_desc": {
+  "en": "A line divides Kashmir. Neither side calls it a border.",
+  "ko": "선이 카슈미르를 나눕니다. 어느 쪽도 그것을 국경이라 부르지 않습니다."
+ },
+ "je_te_asia46_kashmir_other_conclusion_desc": {
+  "en": "The quarrel over Kashmir ended in another way.",
+  "ko": "카슈미르를 둘러싼 다툼은 다른 방식으로 끝났습니다."
+ },
+ "je_te_asia46_kashmir_ours_conclusion_desc": {
+  "en": "All of Kashmir is ours.",
+  "ko": "카슈미르 전역이 우리 것입니다."
+ },
+ "je_te_asia46_kashmir_reason": {
+  "en": "India and Pakistan both claim Kashmir. While they fight over it in the hills, the bar shows India's hold on the state. In a month it moves by 2 points for each step between India's effort and Pakistan's, and by 1 point in winter, when the passes are shut. A cease-fire draws a line that depends on the bar.",
+  "ko": "인도와 파키스탄은 모두 카슈미르의 영유권을 주장합니다. 양국이 산속에서 싸우는 동안 막대는 인도의 카슈미르 장악력을 보여 줍니다. 장악력은 매달 인도와 파키스탄의 투입 수준 차이 한 단계마다 2포인트씩 움직이며, 고개가 막히는 겨울에는 1포인트씩 움직입니다. 정전하면 막대에 따라 선이 그어집니다."
+ },
+ "je_te_asia46_kashmir_status_asked": {
+  "en": "A cease-fire was offered within the last eight months. India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "ko": "지난 8개월 안에 정전 제안이 있었습니다. 인도의 투입 수준은 #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!, 파키스탄의 투입 수준은 #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!입니다."
+ },
+ "je_te_asia46_kashmir_status_start": {
+  "en": "India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "ko": "인도의 투입 수준은 #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!, 파키스탄의 투입 수준은 #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!입니다."
+ },
+ "je_te_asia46_kashmir_status_vote": {
+  "en": "The fighting has stopped, and Kashmir is getting ready to vote. The winner takes all of it.",
+  "ko": "싸움이 멈췄고, 카슈미르는 투표를 준비하고 있습니다. 승자가 전역을 차지합니다."
+ },
+ "je_te_asia46_kashmir_status_war": {
+  "en": "India and Pakistan are at war. The bar no longer counts, and the peace decides who gets Kashmir.",
+  "ko": "인도와 파키스탄이 전쟁 중입니다. 막대는 더 이상 영향이 없으며, 누가 카슈미르를 얻을지는 강화에서 결정됩니다."
+ },
+ "je_te_asia46_kashmir_theirs_conclusion_desc": {
+  "en": "Kashmir has gone to the other side.",
+  "ko": "카슈미르는 상대편에게 넘어갔습니다."
+ },
+ "je_te_asia46_malaya": {
+  "en": "The Malayan Emergency",
+  "ko": "말라야 비상사태"
+ },
+ "je_te_asia46_malaya_handed_conclusion_desc": {
+  "en": "Malaya is independent, and the Emergency is its own affair now.",
+  "ko": "말라야는 독립했고, 비상사태는 이제 말라야가 알아서 할 일이다."
+ },
+ "je_te_asia46_malaya_lost_conclusion_desc": {
+  "en": "The guerrillas have marched into Kuala Lumpur.",
+  "ko": "게릴라가 쿠알라룸푸르에 입성했다."
+ },
+ "je_te_asia46_malaya_other_conclusion_desc": {
+  "en": "The Emergency ended in another way.",
+  "ko": "비상사태는 다른 방식으로 끝났다."
+ },
+ "je_te_asia46_malaya_reason": {
+  "en": "Communist guerrillas fight the government of Malaya from the jungle. The bar shows the government's hold on the country. At 95 it has won, and at 5 it is about to lose. Each month the hold falls by 2 and rises by 1 for each step of effort. Guarded villages, citizenship, a date for independence and good government raise it faster. A Communist China across the sea lowers it by 1, and from 1960 on the guerrillas run out of men and it rises by 1.",
+  "ko": "공산주의 게릴라가 밀림에서 말라야 정부에 맞서 싸우고 있습니다. 막대는 정부의 말라야 장악력을 보여 줍니다. 95에 이르면 정부가 승리하며, 5에 이르면 패배 직전입니다. 장악력은 매달 2 감소하고, 투입 수준 한 단계마다 1 오릅니다. 경비 마을, 시민권, 독립 날짜, 좋은 통치는 장악력을 더 빨리 올립니다. 바다 건너의 공산 중국은 장악력을 1 낮추며, 1960년부터는 게릴라의 인력이 바닥나 1 오릅니다."
+ },
+ "je_te_asia46_malaya_settled_conclusion_desc": {
+  "en": "The guerrillas have come out of the jungle, and their party is legal.",
+  "ko": "게릴라가 밀림에서 나왔고, 그들의 당은 합법이 되었다."
+ },
+ "je_te_asia46_malaya_status_high": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas are short of rice and lose more men than they can find.",
+  "ko": "투입 노력은 #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!입니다. 게릴라는 쌀이 모자라고, 채울 수 있는 것보다 많은 병력을 잃고 있습니다."
+ },
+ "je_te_asia46_malaya_status_low": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas move as they like in most of the country.",
+  "ko": "투입 노력은 #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!입니다. 게릴라가 나라 대부분을 마음대로 돌아다닙니다."
+ },
+ "je_te_asia46_malaya_status_start": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Neither side is winning yet.",
+  "ko": "투입 노력은 #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!입니다. 아직 어느 쪽도 우세하지 않습니다."
+ },
+ "je_te_asia46_malaya_won_conclusion_desc": {
+  "en": "The guerrillas are beaten, and the Emergency is over.",
+  "ko": "게릴라가 패배했고, 비상사태는 끝났다."
+ },
+ "je_te_asia46_occupation": {
+  "en": "The Occupation of Japan",
+  "ko": "일본 점령"
+ },
+ "je_te_asia46_occupation_other_conclusion_desc": {
+  "en": "The occupation ended without a treaty.",
+  "ko": "점령은 조약 없이 끝났습니다."
+ },
+ "je_te_asia46_occupation_peace_conclusion_desc": {
+  "en": "The peace treaty has taken effect, and Japan governs itself.",
+  "ko": "강화 조약이 발효되어 일본이 스스로를 다스립니다."
+ },
+ "je_te_asia46_occupation_reason": {
+  "en": "American officers have governed Japan through its own ministers since the surrender of 1945. The occupation ends when the two have signed a peace treaty and it has taken effect. The question comes before the United States in 1951, and either side can bring it up from 1947.",
+  "ko": "1945년 항복 이후 미국 장교들이 일본의 장관들을 통해 일본을 통치해 왔습니다. 점령은 양국이 강화 조약에 서명하고 조약이 발효되면 끝납니다. 이 문제는 1951년에 미국에 상정되며, 1947년부터는 어느 쪽이든 제기할 수 있습니다."
+ },
+ "je_te_asia46_occupation_refused_conclusion_desc": {
+  "en": "The Americans have told us that their army will stay and that there will be no treaty.",
+  "ko": "미국은 자국 군대가 남을 것이며 조약은 없다고 우리에게 통보했습니다."
+ },
+ "je_te_asia46_occupation_status_later": {
+  "en": "The peace treaty has been put off for now.",
+  "ko": "강화 조약은 당분간 미뤄졌습니다."
+ },
+ "je_te_asia46_occupation_status_peace": {
+  "en": "The occupation has been told to finish, and a treaty is being drafted.",
+  "ko": "점령 당국은 일을 마무리하라는 지시를 받았고, 조약 초안이 작성되고 있습니다."
+ },
+ "je_te_asia46_occupation_status_rebuild": {
+  "en": "The occupation is there to get Japan's industry going again.",
+  "ko": "점령의 목적은 일본의 산업을 다시 일으키는 것입니다."
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "ko": "점령 당국은 개혁을 계속하며 대기업들을 해체합니다."
+ },
+ "je_te_asia46_occupation_status_signed": {
+  "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
+  "ko": "강화 조약이 서명되었습니다. 충분한 수의 정부가 비준하면 서명 후 약 7개월 뒤 발효됩니다."
+ },
+ "je_te_asia46_occupation_status_start": {
+  "en": "The occupation is at work on Japan's laws, its land and its great companies.",
+  "ko": "점령 당국이 일본의 법과 토지, 대기업을 손보고 있습니다."
+ },
+ "je_te_asia46_occupation_stays_conclusion_desc": {
+  "en": "We have told Japan that our army will stay and that there will be no treaty.",
+  "ko": "우리는 일본에 우리 군대가 남을 것이며 조약은 없다고 통보했습니다."
+ },
+ "te_asia46.1.a": {
+  "en": "Hand them our draft, and give them a few days.",
+  "ko": "우리 초안을 건네고 며칠 시간을 준다."
+ },
+ "te_asia46.1.b": {
+  "en": "It is their constitution. Let the cabinet write it.",
+  "ko": "그들의 헌법이다. 내각이 쓰게 둔다."
+ },
+ "te_asia46.1.c": {
+  "en": "No emperor at all. Japan will be a republic.",
+  "ko": "천황은 아예 없앤다. 일본은 공화국이 될 것이다."
+ },
+ "te_asia46.1.d": {
+  "en": "Japan's cabinet has sent us its changes to the constitution of 1889. The emperor would still stand above the law, and the army's old rights are struck out in one line that could be put back in another. General MacArthur's staff have written a draft of their own in a week. Parliament would be the highest power, the emperor a symbol, and women the equals of men, and one article gives up war. The generals' lawyers are not sure that an occupying army may do this.",
+  "ko": "일본 내각이 1889년 헌법의 개정안을 우리에게 보내왔다. 천황은 여전히 법 위에 서게 되고, 군의 옛 권한은 한 줄로 지워졌을 뿐 다른 한 줄로 되살릴 수 있다. 맥아더 장군의 참모들은 일주일 만에 자체 초안을 썼다. 의회가 최고 권력이 되고, 천황은 상징이 되며, 여성은 남성과 동등해지고, 한 조항은 전쟁을 포기한다. 장군들의 법률가들은 점령군이 이런 일을 해도 되는지 확신하지 못한다."
+ },
+ "te_asia46.1.f": {
+  "en": "The ballroom on the sixth floor had been cut up with screens, and behind each screen three or four officers were writing a chapter. The youngest of them had grown up in Tokyo. On Monday she had taken a jeep around the city's libraries and signed for every constitution that they had, from a different library each time so that nobody would ask why. By Thursday the Weimar one had coffee on it. \\\"How many rights can a woman have before the colonel notices?\\\" said the man at the next desk. She was typing and did not look up. \\\"I have got to twenty-one,\\\" she said.",
+  "ko": "6층 연회장은 칸막이로 나뉘어 있었고, 칸막이마다 장교 서넛이 한 장(章)씩 쓰고 있었다. 그중 가장 어린 장교는 도쿄에서 자랐다. 월요일에 그녀는 지프를 타고 시내 도서관을 돌며 거기 있는 모든 헌법을 빌려 서명했는데, 아무도 이유를 묻지 않도록 매번 다른 도서관에서 빌렸다. 목요일이 되자 바이마르 헌법에는 커피 자국이 나 있었다. \\\"대령이 눈치채기 전에 여자가 권리를 몇 개나 가질 수 있을까?\\\" 옆 책상의 남자가 말했다. 그녀는 타자를 치며 고개도 들지 않았다. \\\"스물한 개까지 왔어요.\\\" 그녀가 말했다."
+ },
+ "te_asia46.1.t": {
+  "en": "A Constitution for Japan",
+  "ko": "일본의 헌법"
+ },
+ "te_asia46.10.a": {
+  "en": "Take every order they have, day shift and night shift.",
+  "ko": "들어오는 주문은 모두 받고, 주야로 돌린다."
+ },
+ "te_asia46.10.b": {
+  "en": "Share the orders out among the small workshops.",
+  "ko": "주문을 작은 공장들에 나누어 준다."
+ },
+ "te_asia46.10.c": {
+  "en": "Trucks and blankets, yes. No shells and no napalm.",
+  "ko": "트럭과 담요는 좋다. 포탄과 네이팜은 안 된다."
+ },
+ "te_asia46.10.d": {
+  "en": "The armies in Korea need trucks, sandbags, blankets, barbed wire and shells, and we are the nearest country that makes them. American officers are going from factory to factory with order forms, and they pay in dollars. The motor works were about to close last month, and now they are hiring. The unions say that the men are on double shifts for the same pay. Some of the orders are for napalm tanks, and the workers know what those are for.",
+  "ko": "한국의 군대들은 트럭과 모래주머니, 담요, 철조망, 포탄이 필요하고, 그것을 만드는 가장 가까운 나라가 우리다. 미국 장교들이 주문서를 들고 공장을 돌며 달러로 값을 치른다. 지난달 문을 닫을 참이던 모터 공장이 이제는 사람을 뽑고 있다. 노조는 같은 급료로 주야 2교대를 뛰고 있다고 말한다. 주문 중에는 네이팜 탱크도 있으며, 노동자들은 그것이 무엇에 쓰이는지 안다."
+ },
+ "te_asia46.10.f": {
+  "en": "Remarks heard at the gate of a motor works in Aichi, at the change of shift.\\n\\n\\\"Last spring they called out the names of the ones who were to go. Now they stop you in the street and ask if your cousin can weld.\\\"\\n\\n\\\"A thousand trucks. I have never seen a thousand of anything.\\\"\\n\\n\\\"My cousin's husband is in Pusan. He writes that it rains, and that the trucks are good.\\\"\\n\\n\\\"I will sleep on Sunday.\\\"\\n\\n\\\"The shop has fish again. She asked if I wanted the head as well, and I took it.\\\"",
+  "ko": "교대 시간에 아이치의 모터 공장 정문에서 들은 말들.\\n\\n\\\"지난봄에는 나갈 사람 이름을 불렀지. 이제는 길에서 붙잡고 사촌이 용접할 줄 아냐고 물어.\\\"\\n\\n\\\"트럭 천 대라니. 뭐든 천 개를 본 적이 없는데.\\\"\\n\\n\\\"사촌 남편이 부산에 있어. 비가 온다고, 트럭은 쓸 만하다고 편지를 보냈어.\\\"\\n\\n\\\"잠은 일요일에 자지.\\\"\\n\\n\\\"가게에 다시 생선이 들어왔어. 머리도 가져가겠냐고 묻길래 가져왔지.\\\""
+ },
+ "te_asia46.10.t": {
+  "en": "Orders from Korea",
+  "ko": "한국에서 온 주문"
+ },
+ "te_asia46.11.a": {
+  "en": "Peace, with a pact and our bases.",
+  "ko": "강화를 맺고, 협정과 우리 기지를 둔다."
+ },
+ "te_asia46.11.b": {
+  "en": "Peace, and we take our soldiers home.",
+  "ko": "강화를 맺고, 우리 병사를 데려온다."
+ },
+ "te_asia46.11.c": {
+  "en": "Not yet. Two more years.",
+  "ko": "아직 아니다. 2년 더."
+ },
+ "te_asia46.11.d": {
+  "en": "Our army still governs Japan. Our diplomats say that people who are kept waiting for peace too long begin to hate the guest. They have a draft that asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ko": "우리 군대는 아직도 일본을 통치하고 있다. 우리 외교관들은 평화를 너무 오래 기다린 사람은 손님을 미워하기 시작한다고 말한다. 그들이 마련한 초안은 배상을 요구하지 않고 일본의 무역에 아무 제한도 두지 않는다. 합동참모본부는 조약 곁에 협정을 두고 기지가 남아야만 서명하겠다고 한다. 모스크바와 일부 일본 정치인은 외국 군인이 하나도 없는 중립 일본을 원한다. 어떻게 결정되든 오키나와는 우리 손에 남는다."
+ },
+ "te_asia46.11.d_again": {
+  "en": "We put off peace with Japan once and said that we would come back to it. Since then there has been a meeting outside our headquarters every week. The draft has not changed. It asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Others would leave Japan neutral, with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ko": "우리는 일본과의 강화를 한 번 미루면서 다시 다루겠다고 말했다. 그 뒤로 매주 우리 사령부 밖에서 집회가 열리고 있다. 초안은 바뀌지 않았다. 배상을 요구하지 않고 일본의 무역에 아무 제한도 두지 않는다. 합동참모본부는 조약 곁에 협정을 두고 기지가 남아야만 서명하겠다고 한다. 다른 이들은 일본을 외국 군인이 하나도 없는 중립국으로 두자고 한다. 어떻게 결정되든 오키나와는 우리 손에 남는다."
+ },
+ "te_asia46.11.d_korea": {
+  "en": "Our army still governs Japan, and our planes fly to Korea from its airfields. Our diplomats say that this is the time to make peace, while Japan has a reason to want us there. Their draft asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ko": "우리 군대는 아직도 일본을 통치하고 있고, 우리 비행기는 일본의 비행장에서 한국으로 출격한다. 우리 외교관들은 일본에 우리가 있어 주기를 바랄 이유가 있는 지금이 강화를 맺을 때라고 말한다. 그들의 초안은 배상을 요구하지 않고 일본의 무역에 아무 제한도 두지 않는다. 합동참모본부는 조약 곁에 협정을 두고 기지가 남아야만 서명하겠다고 한다. 모스크바와 일부 일본 정치인은 외국 군인이 하나도 없는 중립 일본을 원한다. 어떻게 결정되든 오키나와는 우리 손에 남는다."
+ },
+ "te_asia46.11.e": {
+  "en": "Never. Japan stays under our command.",
+  "ko": "절대 안 된다. 일본은 우리 지휘 아래 남는다."
+ },
+ "te_asia46.11.f": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nThe two Chinas each say that they will come if the other does not. The British will invite neither, and we have agreed.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "ko": "일이 거기까지 간다면, 샌프란시스코 오페라 하우스 좌석 배치에 관한 메모:\\n\\n대표단은 영어 알파벳 순으로 앉습니다. 이탈리아가 온다면 일본은 이탈리아와 라오스 사이인데, 아직 정해지지 않았습니다.\\n두 중국은 각각 상대가 오지 않으면 오겠다고 합니다. 영국은 어느 쪽도 초청하지 않겠다고 했고, 우리도 동의했습니다.\\n인도는 참석하지 않고 따로 강화를 맺겠다고 서면으로 알려 왔습니다.\\n일본 측 연설문은 방 길이만 한 두루마리에 적혀 있고 일본어로 낭독합니다. 무대 담당들에게 치우지 말라고 일러 주십시오.\\n금요일에는 오페라 공연이 있으니, 무대 장치는 그때까지 제자리에 돌려놓아야 합니다."
+ },
+ "te_asia46.11.f_one_china": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nChina says that it will bring sixty people. We have written back that there are forty chairs.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "ko": "일이 거기까지 간다면, 샌프란시스코 오페라 하우스 좌석 배치에 관한 메모:\\n\\n대표단은 영어 알파벳 순으로 앉습니다. 이탈리아가 온다면 일본은 이탈리아와 라오스 사이인데, 아직 정해지지 않았습니다.\\n중국은 60명을 데려오겠다고 합니다. 의자는 40개라고 답장했습니다.\\n인도는 참석하지 않고 따로 강화를 맺겠다고 서면으로 알려 왔습니다.\\n일본 측 연설문은 방 길이만 한 두루마리에 적혀 있고 일본어로 낭독합니다. 무대 담당들에게 치우지 말라고 일러 주십시오.\\n금요일에는 오페라 공연이 있으니, 무대 장치는 그때까지 제자리에 돌려놓아야 합니다."
+ },
+ "te_asia46.11.t": {
+  "en": "A Treaty with Japan",
+  "ko": "일본과의 강화 조약"
+ },
+ "te_asia46.12.a": {
+  "en": "Sign both. We will have our country back.",
+  "ko": "둘 다 서명한다. 우리나라를 되찾는 것이다."
+ },
+ "te_asia46.12.b": {
+  "en": "Sign the peace and a pact, but no bases on our soil.",
+  "ko": "강화와 협정은 맺되, 우리 땅에 기지는 안 된다."
+ },
+ "te_asia46.12.c": {
+  "en": "Peace with everyone, or no peace yet.",
+  "ko": "모두와 강화하지 않는다면 아직 강화는 없다."
+ },
+ "te_asia46.12.d": {
+  "en": "The Americans are ready to make peace. Their treaty would end the occupation, ask for no reparations, and take away nothing that we have not lost already. There is a second paper to sign the same day. It lets them keep their soldiers in Japan, and it does not quite say that they must defend us. The Socialists have split over it. Some of our professors want no peace at all until the Soviet Union and China will sign one too.",
+  "ko": "미국인들은 강화를 맺을 준비가 되었다. 그들의 조약은 점령을 끝내고, 배상을 요구하지 않으며, 우리가 이미 잃은 것 말고는 아무것도 빼앗지 않는다. 같은 날 서명할 두 번째 문서가 있다. 그들의 군대가 일본에 남게 하되, 우리를 반드시 지켜야 한다고는 분명히 말하지 않는다. 사회당은 이 문제로 갈라졌다. 일부 교수들은 소련과 중국도 서명할 때까지는 어떤 강화도 원하지 않는다."
+ },
+ "te_asia46.12.f": {
+  "en": "The prime minister had asked for the text to be read aloud, and a secretary was reading it. At the second article somebody in the corridor dropped a tray. The secretary waited and went on. Formosa, the Kuriles, the southern half of Sakhalin. At each name the oldest of the ministers nodded slightly, as if somebody were being introduced to him. \\\"And the other one?\\\" said the prime minister. The secretary held it up. It was a single sheet with five articles on it. \\\"I will sign that one by myself,\\\" said the prime minister.",
+  "ko": "총리가 문안을 소리 내어 읽으라고 해서 비서관이 읽고 있었다. 제2조에서 복도의 누군가가 쟁반을 떨어뜨렸다. 비서관은 기다렸다가 계속 읽었다. 대만, 쿠릴 열도, 사할린 남부. 이름이 하나 나올 때마다 가장 나이 든 대신은 누군가를 소개받는 것처럼 가볍게 고개를 끄덕였다. \\\"그럼 다른 하나는?\\\" 총리가 말했다. 비서관이 들어 보였다. 다섯 조항이 적힌 종이 한 장이었다. \\\"그건 나 혼자 서명하겠소.\\\" 총리가 말했다."
+ },
+ "te_asia46.12.t": {
+  "en": "Two Treaties",
+  "ko": "두 개의 조약"
+ },
+ "te_asia46.13.a": {
+  "en": "Say what is wrong with it, and walk out.",
+  "ko": "무엇이 잘못인지 말하고 퇴장한다."
+ },
+ "te_asia46.13.b": {
+  "en": "Sign. The islands are ours in any case.",
+  "ko": "서명한다. 섬들은 어차피 우리 것이다."
+ },
+ "te_asia46.13.c": {
+  "en": "Refuse, and tell Tokyo what neutrality could bring.",
+  "ko": "거부하고, 중립이 무엇을 가져올 수 있는지 도쿄에 알린다."
+ },
+ "te_asia46.13.d": {
+  "en": "The Americans have a treaty with Japan ready to sign, and they have asked us to come and sign it as well. It does not say that southern Sakhalin and the Kuriles are ours, only that Japan gives them up. China has not been asked at all. If we stay away nobody will hear our objections. If we go, the rules of procedure have been written so that no amendment can be moved.",
+  "ko": "미국인들은 서명할 대일 조약을 준비해 놓고, 우리도 와서 서명하라고 청했다. 조약에는 남사할린과 쿠릴 열도가 우리 것이라는 말이 없고, 일본이 이를 포기한다는 말만 있다. 중국은 초청조차 받지 못했다. 우리가 빠지면 아무도 우리의 반대를 듣지 못할 것이다. 가더라도 어떤 수정안도 낼 수 없도록 의사 규칙이 짜여 있다."
+ },
+ "te_asia46.13.f": {
+  "en": "To the ministry, from the delegation. We were met at the station by a band and by a large number of men in the same hat. The hall is an opera house. I asked for the floor on the first morning and was given it for one hour, and I used the hour. I moved that China be invited, and the chair ruled that the motion was out of order. I asked under which rule, and the chair read me the rule. It was adopted yesterday. The Poles and the Czechoslovaks spoke after me and were very good. Please advise by tonight if we are to be in our seats when the pens are handed out.",
+  "ko": "본국 외무부 앞, 대표단 발신. 역에서는 악대와 똑같은 모자를 쓴 많은 사람이 우리를 맞았습니다. 회의장은 오페라 하우스입니다. 첫날 아침 발언권을 청해 한 시간을 얻었고, 그 한 시간을 다 썼습니다. 중국을 초청하자는 동의를 냈으나 의장은 규칙 위반이라고 판정했습니다. 어느 규칙이냐고 묻자 의장이 그 규칙을 읽어 주었습니다. 어제 채택된 것이었습니다. 폴란드와 체코슬로바키아가 제 뒤에 발언했는데 아주 훌륭했습니다. 펜이 배부될 때 우리가 자리에 있어야 하는지 오늘 밤까지 지시 바랍니다."
+ },
+ "te_asia46.13.t": {
+  "en": "The Conference on Japan",
+  "ko": "대일 강화 회의"
+ },
+ "te_asia46.14.a": {
+  "en": "Let the purged men come back to work.",
+  "ko": "추방된 이들을 일터로 돌려보낸다."
+ },
+ "te_asia46.14.b": {
+  "en": "Open the ports. We will live by trade.",
+  "ko": "항구를 연다. 우리는 무역으로 살 것이다."
+ },
+ "te_asia46.14.c": {
+  "en": "Make it a holiday, and send a wreath to Hiroshima.",
+  "ko": "공휴일로 정하고 히로시마에 화환을 보낸다."
+ },
+ "te_asia46.14.d": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed. The Americans keep their bases under the pact that we signed, and they keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ko": "조약이 발효되어 일본은 다시 스스로를 다스린다. 점령군 사령부는 문을 닫았다. 미국인들은 우리가 서명한 협정에 따라 기지를 유지하고, 우리 국민 100만 명 가까이가 사는 오키나와를 차지하고 있다. 항복 후 공직에서 추방된 수만 명이 자리를 돌려 달라고 요청하고 있으며, 그중에는 일을 아주 잘하던 이들도 있다."
+ },
+ "te_asia46.14.d_neutral": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The last American troopship has sailed, and no country has promised to defend us. The Americans keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ko": "조약이 발효되어 일본은 다시 스스로를 다스린다. 마지막 미군 수송선은 떠났고, 어느 나라도 우리를 지켜 주겠다고 약속하지 않았다. 미국인들은 우리 국민 100만 명 가까이가 사는 오키나와를 차지하고 있다. 항복 후 공직에서 추방된 수만 명이 자리를 돌려 달라고 요청하고 있으며, 그중에는 일을 아주 잘하던 이들도 있다."
+ },
+ "te_asia46.14.d_pact": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed, and the American soldiers are leaving. We have a pact with them and no bases. They keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ko": "조약이 발효되어 일본은 다시 스스로를 다스린다. 점령군 사령부는 문을 닫았고, 미국 병사들은 떠나고 있다. 우리는 그들과 협정을 맺었고 기지는 없다. 그들은 우리 국민 100만 명 가까이가 사는 오키나와를 차지하고 있다. 항복 후 공직에서 추방된 수만 명이 자리를 돌려 달라고 요청하고 있으며, 그중에는 일을 아주 잘하던 이들도 있다."
+ },
+ "te_asia46.14.f": {
+  "en": "At half past ten in the evening the announcer said that the treaty was now in force, and the orchestra played the anthem. In the bar behind the station nobody was sure if one stood up for it. An old man did, and then sat down again. The owner reached up and turned over the sign on the wall that said which nights were for Allied personnel. The other side of it was an advertisement for soy sauce from before the war. \\\"Leave that up,\\\" somebody said. \\\"Is it still a yen?\\\" \\\"It says ten sen.\\\" They looked at it for a while and went on with their drinks.",
+  "ko": "밤 열 시 반에 아나운서가 조약이 이제 발효되었다고 말했고, 관현악단이 국가를 연주했다. 역 뒤의 술집에서는 일어서야 하는 것인지 아무도 몰랐다. 한 노인이 일어섰다가 다시 앉았다. 주인은 손을 뻗어, 어느 요일 밤이 연합국 요원 전용인지 적힌 벽의 간판을 뒤집었다. 뒷면은 전쟁 전의 간장 광고였다. \\\"그냥 걸어 둬.\\\" 누군가 말했다. \\\"아직도 1엔인가?\\\" \\\"10전이라고 쓰여 있는데.\\\" 그들은 한동안 그것을 바라보다가 다시 술을 마셨다."
+ },
+ "te_asia46.14.t": {
+  "en": "The Occupation Ends",
+  "ko": "점령의 종식"
+ },
+ "te_asia46.15.a": {
+  "en": "The police did their duty. Clear the plaza.",
+  "ko": "경찰은 임무를 다했다. 광장을 비운다."
+ },
+ "te_asia46.15.b": {
+  "en": "Open the plaza to them, and hear what they want.",
+  "ko": "광장을 열어 주고 그들이 원하는 것을 듣는다."
+ },
+ "te_asia46.15.c": {
+  "en": "Bring in the law against subversive groups.",
+  "ko": "파괴 활동 단체 단속법을 도입한다."
+ },
+ "te_asia46.15.d": {
+  "en": "Three days after the occupation ended, a crowd carrying placards against the American bases pushed past the police line and onto the plaza in front of the Imperial Palace. The police had forbidden the plaza to them. The police have used tear gas and pistols. Two people are dead, hundreds are hurt, and along the moat American cars are burning upside down. The marchers called it the People's Plaza. The government's lawyers have a law against subversive groups ready in a drawer.",
+  "ko": "점령이 끝난 지 사흘 뒤, 미군 기지에 반대하는 팻말을 든 군중이 경찰선을 밀어내고 황거 앞 광장으로 들어갔다. 경찰은 그들에게 광장을 금지했었다. 경찰은 최루탄과 권총을 사용했다. 두 명이 죽고 수백 명이 다쳤으며, 해자를 따라 미국 차들이 뒤집힌 채 불타고 있다. 시위대는 그곳을 인민 광장이라 불렀다. 정부 법률가들은 파괴 활동 단체를 단속하는 법안을 서랍 속에 준비해 두었다."
+ },
+ "te_asia46.15.f": {
+  "en": "Statements taken in the evening.\\n\\n\\\"I had a flag, and then I had a stick with no flag on it. I do not remember in between.\\\"\\n\\n\\\"I am a policeman, and I also have a union card. Which one do you want to see?\\\"\\n\\n\\\"We only wanted to eat our lunch there. It is the only grass in the middle of Tokyo.\\\"\\n\\n\\\"The car was a Buick. It took nine of us to turn it over.\\\"\\n\\n\\\"I sell balloons. I have sold balloons on that corner since the war, and I would like to know who pays.\\\"",
+  "ko": "저녁에 받은 진술.\\n\\n\\\"깃발을 들고 있었는데, 어느새 깃발 없는 막대기만 들고 있더군요. 그 사이는 기억이 없습니다.\\\"\\n\\n\\\"저는 경찰관이고 노조원증도 있습니다. 어느 쪽을 보시겠습니까?\\\"\\n\\n\\\"그저 거기서 점심을 먹고 싶었을 뿐입니다. 도쿄 한복판에 잔디는 거기뿐이니까요.\\\"\\n\\n\\\"차는 뷰익이었어요. 뒤집는 데 아홉 명이 들었습니다.\\\"\\n\\n\\\"저는 풍선을 팝니다. 전쟁 때부터 그 모퉁이에서 풍선을 팔았는데, 값은 누가 물어주는지 알고 싶습니다.\\\""
+ },
+ "te_asia46.15.t": {
+  "en": "The Crowd on the Plaza",
+  "ko": "광장의 군중"
+ },
+ "te_asia46.17.a": {
+  "en": "Let the sentences stand.",
+  "ko": "판결을 그대로 둔다."
+ },
+ "te_asia46.17.b": {
+  "en": "Prison is enough. There will be no hangings.",
+  "ko": "징역이면 충분하다. 교수형은 없다."
+ },
+ "te_asia46.17.c": {
+  "en": "The emperor should answer for it as well.",
+  "ko": "천황도 책임을 져야 한다."
+ },
+ "te_asia46.17.d": {
+  "en": "The tribunal in Tokyo has found all twenty-five of the men before it guilty. Seven are to hang, among them General Tojo, who was prime minister on the day of Pearl Harbor. The judge from India would have acquitted every one of them, because no law against such a war existed when they made it. General MacArthur may lower the sentences but not raise them. The emperor was never charged, and two of the judges have written that he should have been named.",
+  "ko": "도쿄의 재판소는 피고 스물다섯 명 전원에게 유죄를 선고했다. 일곱 명은 교수형에 처해지며, 그중에는 진주만 공격 당일의 총리였던 도조 장군도 있다. 인도 출신 판사는 그런 전쟁을 금지하는 법은 그들이 전쟁을 일으켰을 때 존재하지 않았다며 전원 무죄를 선고했을 것이다. 맥아더 장군은 형을 낮출 수는 있어도 높일 수는 없다. 천황은 끝내 기소되지 않았으며, 판사 두 명은 그의 이름이 올랐어야 한다고 썼다."
+ },
+ "te_asia46.17.f": {
+  "en": "Letters received at headquarters in the week after the verdict, sorted by the mail room:\\n\\nFrom American mothers, forty-four. Most of them give a name and the place where he was lost.\\nFrom Japanese citizens asking for mercy, three hundred and six. Many are written in blood, or say that they are.\\nFrom Japanese citizens asking for the hangings to be quick, nineteen.\\nFrom Manila, one, with nine hundred signatures.\\nFrom a school in Nagano, a drawing of General MacArthur with a dove. We do not know which pile it goes in.",
+  "ko": "판결 다음 주에 사령부에 도착한 편지, 우편실 분류:\\n\\n미국인 어머니들, 44통. 대부분 이름과 아들을 잃은 곳을 적었음.\\n자비를 청하는 일본 시민, 306통. 많은 것이 피로 쓰였거나 그렇다고 주장함.\\n교수형을 서둘러 달라는 일본 시민, 19통.\\n마닐라에서 1통, 서명 900명.\\n나가노의 한 학교에서, 비둘기와 함께 있는 맥아더 장군 그림. 어느 더미에 넣어야 할지 모르겠음."
+ },
+ "te_asia46.17.t": {
+  "en": "The Verdict in Tokyo",
+  "ko": "도쿄의 판결"
+ },
+ "te_asia46.18.a": {
+  "en": "He is right. Start on a treaty.",
+  "ko": "그의 말이 옳다. 조약에 착수한다."
+ },
+ "te_asia46.18.b": {
+  "en": "Give the ministries more to do, and name no year.",
+  "ko": "각 성에 일을 더 맡기고, 연도는 말하지 않는다."
+ },
+ "te_asia46.18.c": {
+  "en": "The date is ours to choose.",
+  "ko": "날짜는 우리가 정한다."
+ },
+ "te_asia46.18.d": {
+  "en": "The Japanese government has sent an envoy to ask when the occupation will end. The envoy says that Japan has kept every condition of the surrender, and that a parliament which needs a colonel's stamp on each law teaches people little about parliaments. The army thinks that it could hand over much of the daily work to the ministries now, and keep the last word for itself.",
+  "ko": "일본 정부가 점령이 언제 끝나는지 묻는 특사를 보냈다. 특사는 일본이 항복 조건을 모두 지켰으며, 법 하나하나에 대령의 도장이 필요한 의회는 국민에게 의회가 무엇인지 거의 가르치지 못한다고 말한다. 육군은 이제 일상 업무의 상당 부분을 각 성에 넘기고 최종 결정권은 쥐고 있을 수 있다고 본다."
+ },
+ "te_asia46.18.f": {
+  "en": "Record of a conversation, for the desk. He had flown by way of Wake and Honolulu, and apologized for his collar. He put a small book on the table and said that it held each directive which they had received since the surrender, with the date on which it was carried out. I looked up one that I remembered, on the milling of flour, and it was there. I said that I could promise nothing. He replied that he had not come for a promise and would be content with a year. When he stood up to go he left the book behind. I had it sent to his hotel, and it has come back to me by messenger.",
+  "ko": "담당관을 위한 대담 기록. 그는 웨이크섬과 호놀룰루를 거쳐 날아왔고, 옷깃 상태를 사과했다. 그는 탁자에 작은 책을 놓으며 항복 이후 받은 모든 지령이 실행한 날짜와 함께 담겨 있다고 했다. 기억나는 제분에 관한 지령 하나를 찾아보니 거기 있었다. 나는 아무것도 약속할 수 없다고 했다. 그는 약속을 받으러 온 것이 아니며 연도 하나면 만족하겠다고 답했다. 그는 일어서면서 책을 두고 갔다. 호텔로 보냈더니 심부름꾼 편에 다시 돌아왔다."
+ },
+ "te_asia46.18.t": {
+  "en": "Tokyo Asks for a Date",
+  "ko": "도쿄, 날짜를 묻다"
+ },
+ "te_asia46.2.a": {
+  "en": "Take it as it stands. It may save the throne.",
+  "ko": "있는 그대로 받는다. 황위를 지킬 수 있을지도 모른다."
+ },
+ "te_asia46.2.b": {
+  "en": "Take it, with a few words changed about defense.",
+  "ko": "받되, 국방에 관한 몇 마디를 고친다."
+ },
+ "te_asia46.2.c": {
+  "en": "Send it back. We were not defeated by a typing pool.",
+  "ko": "돌려보낸다. 타자수 무리에게 패한 것이 아니다."
+ },
+ "te_asia46.2.d": {
+  "en": "The Americans came to the foreign minister's house this morning and laid a constitution on the table. They had read ours and called it unacceptable. Theirs takes all power from the throne and gives it to parliament, and it says that Japan will never keep an army. They hinted that the emperor's own safety may depend on it, since some of the Allies want him in the dock. They expect our answer within days.",
+  "ko": "오늘 아침 미국인들이 외무대신의 저택에 와서 탁자 위에 헌법안을 내려놓았다. 그들은 우리 안을 읽고 받아들일 수 없다고 했다. 그들의 안은 황위에서 모든 권력을 빼앗아 의회에 주며, 일본은 결코 군대를 두지 않는다고 말한다. 연합국 일부가 천황을 피고석에 세우기를 원하니, 천황의 안전이 여기에 달렸을지도 모른다고 그들은 넌지시 비쳤다. 그들은 며칠 안에 답을 달라고 한다."
+ },
+ "te_asia46.2.f": {
+  "en": "Translator's notes on the American text, for the cabinet's committee:\\n\\n\\\"Symbol.\\\" We have no word for this in law. In the draft we have used the one for a badge or an emblem.\\n\\\"The people.\\\" They mean everyone, the emperor's subjects and the emperor's own cousins alike. The old text has no such word either.\\n\\\"Shall be forever renounced.\\\" I asked if forever could be softened. The colonel said that it was the general's favorite word.\\nThe pages are numbered in pencil and one chapter is in a different typeface. It was finished in a hurry, and we could say so.",
+  "ko": "내각 위원회를 위한, 미국 측 문안에 관한 번역관의 주석:\\n\\n\\\"상징.\\\" 법률에는 이를 옮길 말이 없습니다. 초안에서는 휘장이나 표장을 뜻하는 말을 썼습니다.\\n\\\"국민.\\\" 그들이 말하는 것은 모든 사람, 천황의 신민과 천황의 사촌들까지입니다. 옛 문안에도 그런 말은 없습니다.\\n\\\"영원히 포기한다.\\\" '영원히'를 부드럽게 할 수 있는지 물었습니다. 대령은 장군이 가장 좋아하는 말이라고 했습니다.\\n쪽수는 연필로 매겨져 있고 한 장은 활자체가 다릅니다. 서둘러 끝낸 것이며, 그렇게 말할 수도 있겠습니다."
+ },
+ "te_asia46.2.t": {
+  "en": "The Garden of the Foreign Minister",
+  "ko": "외무대신의 정원"
+ },
+ "te_asia46.20.a": {
+  "en": "Let them go through, and let them have the trucks.",
+  "ko": "지나가게 두고, 트럭도 내준다."
+ },
+ "te_asia46.20.b": {
+  "en": "Turn them back, and ask India to hold a vote.",
+  "ko": "돌려보내고, 인도에 주민 투표를 요청한다."
+ },
+ "te_asia46.20.c": {
+  "en": "Send the army. Kashmir is the K in our name.",
+  "ko": "군대를 보낸다. 카슈미르는 우리 국호의 K다."
+ },
+ "te_asia46.20.d": {
+  "en": "The maharaja of Kashmir is a Hindu, and three in four of his subjects are Muslims. He has joined neither India nor us, and he is waiting to see if he can be a country by himself. In Poonch, in the west of his state, former soldiers have risen against his taxes and are being shot at by his troops. Several thousand Pathan tribesmen have gathered at the border and say that they are going to help. They have rifles. They have asked us for trucks and petrol.",
+  "ko": "카슈미르의 번왕은 힌두교도이고, 백성 넷 중 셋은 무슬림이다. 그는 인도에도 우리에게도 합류하지 않고, 홀로 나라를 이룰 수 있을지 지켜보고 있다. 그의 영토 서부 푼치에서는 퇴역 군인들이 세금에 맞서 일어섰다가 그의 군대에게 총격을 받고 있다. 파탄족 부족민 수천 명이 국경에 모여 도우러 가겠다고 한다. 그들에게는 소총이 있다. 그들은 우리에게 트럭과 휘발유를 요청했다."
+ },
+ "te_asia46.20.f": {
+  "en": "Entries in the fuel book of the depot at Abbottabad:\\n\\nForty drums, for a wedding party.\\nForty drums, for the same wedding party.\\nEleven trucks, lent to a contractor who gave no address. He was a major when I knew him.\\nOne staff car, for a gentleman who asked how far it is to Srinagar and if the bridge at Domel is wide enough for two trucks.\\nNo payment received for any of the above. The contractor says that it will be made in Srinagar.",
+  "ko": "아보타바드 보급소의 연료 장부 기록:\\n\\n40드럼, 결혼식 일행용.\\n40드럼, 같은 결혼식 일행용.\\n트럭 11대, 주소를 밝히지 않은 청부업자에게 대여. 내가 알던 때에는 소령이었음.\\n참모 차량 1대, 스리나가르까지 얼마나 먼지, 도멜의 다리가 트럭 두 대가 지날 만큼 넓은지 묻던 신사에게.\\n위 모든 건의 대금은 받지 못했음. 청부업자는 스리나가르에서 치르겠다고 함."
+ },
+ "te_asia46.20.t": {
+  "en": "Trucks on the Abbottabad Road",
+  "ko": "아보타바드 도로의 트럭"
+ },
+ "te_asia46.21.a": {
+  "en": "Accept his letter and fly in the first battalion.",
+  "ko": "편지를 받아들이고 첫 대대를 공수한다."
+ },
+ "te_asia46.21.b": {
+  "en": "Accept, but ask the people before we send an army.",
+  "ko": "받아들이되, 군대를 보내기 전에 주민에게 묻는다."
+ },
+ "te_asia46.21.c": {
+  "en": "The raiders come from Pakistan, and so will our answer.",
+  "ko": "침입자가 파키스탄에서 왔으니, 우리의 답도 거기서 갈 것이다."
+ },
+ "te_asia46.21.d": {
+  "en": "Tribesmen from Pakistan are in Kashmir and are burning the towns on the road to Srinagar. The maharaja's own army has gone over to them or gone home. He has left his capital by night and sent us a letter in which Kashmir joins India, and he begs for soldiers. The only good road into the valley runs through Pakistan, so the first of them would have to go by air. Our governor-general advises us to accept, and to say in the same breath that the people will be asked once the raiders are gone.",
+  "ko": "파키스탄에서 온 부족민들이 카슈미르에 들어와 스리나가르로 가는 길의 마을들을 불태우고 있다. 번왕의 군대는 그들에게 넘어갔거나 집으로 돌아갔다. 그는 밤중에 수도를 떠나, 카슈미르가 인도에 합류한다는 편지를 우리에게 보내며 병력을 간청한다. 계곡으로 들어가는 쓸 만한 유일한 도로는 파키스탄을 지나므로, 첫 병력은 하늘로 보내야 한다. 총독은 편지를 받아들이되, 침입자가 물러나면 주민의 뜻을 묻겠다고 함께 밝히라고 조언한다."
+ },
+ "te_asia46.21.f": {
+  "en": "The pilot had flown over Srinagar twice and drew the strip for the colonel on the back of a menu. \\\"It's grass, with poplars at this end. I can't tell you who is on it. The last man I saw there was waving a turban.\\\"\\n\\n\\\"At you, or us?\\\" asked the colonel.\\n\\n\\\"He was the airfield's cook. At least he was last week.\\\"\\n\\nOut on the tarmac at Delhi they were unscrewing the seats, so that the men could sit on their packs. Most of them had not been in an airplane before. The colonel asked how the pilot would know from the air if the wrong people were on the strip. \\\"If there are people on it I don't land,\\\" said the pilot. The colonel turned the menu over and read it.",
+  "ko": "조종사는 스리나가르 상공을 두 번 날았고, 대령에게 메뉴판 뒷면에 활주로를 그려 주었다. \\\"풀밭이고, 이쪽 끝에 포플러가 있습니다. 누가 거기 있는지는 모르겠습니다. 마지막으로 본 사람은 터번을 흔들고 있었고요.\\\"\\n\\n\\\"자네한테, 아니면 우리한테?\\\" 대령이 물었다.\\n\\n\\\"비행장 요리사였습니다. 적어도 지난주까지는요.\\\"\\n\\n델리의 활주로에서는 병사들이 배낭 위에 앉을 수 있도록 좌석을 떼어 내고 있었다. 대부분은 비행기를 타 본 적이 없었다. 대령은 활주로에 엉뚱한 사람들이 있는지 하늘에서 어떻게 알 수 있느냐고 물었다. \\\"사람이 있으면 착륙하지 않습니다.\\\" 조종사가 말했다. 대령은 메뉴판을 뒤집어 읽었다."
+ },
+ "te_asia46.21.t": {
+  "en": "The Maharaja's Letter",
+  "ko": "번왕의 편지"
+ },
+ "te_asia46.22.a": {
+  "en": "Agreed. Kashmir will vote in a year's time.",
+  "ko": "동의한다. 카슈미르는 1년 뒤에 투표한다."
+ },
+ "te_asia46.22.b": {
+  "en": "The maharaja has signed. Kashmir is Indian.",
+  "ko": "마하라자는 서명했다. 카슈미르는 인도 땅이다."
+ },
+ "te_asia46.22.c": {
+  "en": "Divide it by districts, as we divided the Punjab.",
+  "ko": "펀자브를 나눴듯이, 지역별로 나눕시다."
+ },
+ "te_asia46.22.d": {
+  "en": "Pakistan says that it has turned back several thousand tribesmen who meant to march on Kashmir. In return it asks that the people of Kashmir vote on which of us to join. The maharaja, who is a Hindu, would sooner sign his state over to us today. Three in four of his subjects are Muslims, but the largest party in the valley is a friend of the Congress and has no love for the landlords who run Pakistan. A third way would be to divide the state by districts and be done with it.",
+  "ko": "파키스탄은 카슈미르로 진군하려던 부족민 수천 명을 돌려보냈다고 말한다. 그 대가로 카슈미르 주민이 우리 둘 중 어느 쪽에 합류할지 투표로 정하게 하자고 요구한다. 힌두교도인 마하라자는 차라리 오늘 당장 자기 나라를 우리에게 넘기려 한다. 그의 백성 넷 중 셋은 무슬림이지만, 계곡에서 가장 큰 정당은 국민회의의 친구이며 파키스탄을 움직이는 지주들을 조금도 좋아하지 않는다. 세 번째 길은 이 나라를 지역별로 나누어 끝을 보는 것이다."
+ },
+ "te_asia46.22.f": {
+  "en": "To the prime minister, from a friend in Srinagar. You ask me how they would vote. The boatmen would vote for Sheikh Abdullah, and he would vote for you, today. The man who sells me paper has a cousin in Rawalpindi and says that he will not vote for a frontier across his own family. In Gilgit nobody has heard of either of us. In Jammu they would vote for you twice. I went to the shrine on Friday and listened, and they were talking about the price of salt, which has doubled since the road was closed. If you hold it, hold it before the winter, or let the salt through first.",
+  "ko": "총리께, 스리나가르의 한 벗이 올립니다. 사람들이 어느 쪽에 표를 던지겠느냐고 물으셨지요. 뱃사공들은 셰이크 압둘라를 찍을 것이고, 압둘라는 오늘이라면 총리를 찍을 겁니다. 제게 종이를 파는 사람은 라왈핀디에 사촌이 있는데, 자기 집안 한가운데에 국경을 긋는 데에는 표를 주지 않겠답니다. 길기트에서는 우리 둘 다 아는 사람이 없습니다. 잠무에서는 총리께 두 번이라도 투표할 겁니다. 금요일에 성소에 가서 귀를 기울여 보니, 사람들은 소금값 이야기를 하고 있었습니다. 길이 막힌 뒤로 두 배가 되었습니다. 이곳을 지키시겠다면 겨울이 오기 전에 하시든가, 아니면 소금부터 통과시켜 주십시오."
+ },
+ "te_asia46.22.t": {
+  "en": "Karachi Proposes a Vote",
+  "ko": "카라치, 투표를 제안하다"
+ },
+ "te_asia46.23.a": {
+  "en": "Send the battalions in, and say that we have.",
+  "ko": "대대를 보내고, 보냈다고 밝히시오."
+ },
+ "te_asia46.23.b": {
+  "en": "Send guns and money, and keep the battalions back.",
+  "ko": "총과 돈만 보내고, 대대는 남겨 두시오."
+ },
+ "te_asia46.23.c": {
+  "en": "Enough. Tell India that we would talk about a cease-fire.",
+  "ko": "그만합시다. 인도에 정전을 논의하겠다고 전하시오."
+ },
+ "te_asia46.23.d": {
+  "en": "The tribesmen in Kashmir have gone home with what they could carry, or are asking when they may. The Indians are bringing up guns for their next push, and refugees are crossing to our side of the border. Our commander-in-chief advises us to put battalions of our own into the hills before the Indians reach the canals that water the Punjab. We have said for months that we have no soldiers there. A number of our officers happen to be on leave in the district.",
+  "ko": "카슈미르의 부족민들은 들 수 있는 것을 챙겨 고향으로 돌아갔거나, 언제 돌아가도 되느냐고 묻고 있다. 인도군은 다음 공세를 위해 대포를 끌어오고 있고, 피난민들은 국경을 넘어 우리 쪽으로 오고 있다. 총사령관은 인도군이 펀자브에 물을 대는 수로에 닿기 전에 우리 대대를 산속에 투입하라고 건의한다. 우리는 몇 달째 그곳에 우리 군인은 없다고 말해 왔다. 마침 우리 장교 여럿이 그 지역에서 휴가 중이다."
+ },
+ "te_asia46.23.f": {
+  "en": "\\\"The colonel says that we are on leave. All of us, the whole battalion, with the mortars. He says that if we are taken we are to say we were visiting relatives. I said to him, sir, I am from Jhelum, I have no relatives here. He said that a man always has more relatives than he thinks. It snowed on us in the night, and they had given us socks for the plains. I do not mind the leave so much. I would like to know if they will count it against my real one, because my sister is to be married.\\\"",
+  "ko": "\\\"대령님은 우리가 휴가 중이랍니다. 우리 전부, 대대 전체가, 박격포까지 들고 말입니다. 붙잡히면 친척 집에 다니러 왔다고 하랍니다. 제가 말씀드렸습니다. 대령님, 저는 젤룸 출신이라 여기엔 친척이 없습니다. 그랬더니 사람은 언제나 자기 생각보다 친척이 많은 법이랍니다. 밤에 눈이 내렸는데, 지급받은 양말은 평지용이었습니다. 휴가는 그리 상관없습니다. 다만 이게 진짜 휴가에서 깎이는지는 알고 싶습니다. 누이가 곧 시집을 가거든요.\\\""
+ },
+ "te_asia46.23.t": {
+  "en": "Regulars in the Hills",
+  "ko": "산속의 정규군"
+ },
+ "te_asia46.24.a": {
+  "en": "Send it. The world should judge.",
+  "ko": "보내시오. 세계가 판단해야 하오."
+ },
+ "te_asia46.24.b": {
+  "en": "This is our house. Send more troops.",
+  "ko": "여기는 우리 집이오. 병력을 더 보내시오."
+ },
+ "te_asia46.24.c": {
+  "en": "Write to Karachi, and leave New York out of it.",
+  "ko": "카라치에 편지를 쓰고, 뉴욕은 끼우지 마시오."
+ },
+ "te_asia46.24.d": {
+  "en": "The fighting in Kashmir has settled into the hills. The raiders have their camps, trucks and hospitals on Pakistan's side of the border. The governor-general urges us to take the quarrel to the United Nations and ask it to make Pakistan stop. The army chiefs would rather strike at the camps, which would mean war with Pakistan itself. Others say that a council of foreigners will spend a week on our complaint and a year on Pakistan's.",
+  "ko": "카슈미르의 싸움은 산속에 눌러앉았다. 침입자들은 파키스탄 쪽 국경 너머에 야영지와 트럭, 병원을 두고 있다. 총독은 이 분쟁을 국제 연합에 가져가 파키스탄을 멈추게 해 달라고 요청하라고 권한다. 군 수뇌부는 차라리 야영지를 치고 싶어 하지만, 그것은 파키스탄과의 전쟁을 뜻한다. 외국인들의 회의는 우리의 고발에는 일주일을 쓰고 파키스탄의 고발에는 1년을 쓸 것이라고 말하는 이들도 있다."
+ },
+ "te_asia46.24.f": {
+  "en": "Draft of the complaint, with the prime minister's corrections:\\n\\n\\\"Pakistan has been guilty of\\\" is struck out. Written above it: \\\"Pakistan should be asked to\\\".\\nThe number of raiders is given as nineteen thousand. In the margin: \\\"Who counted?\\\"\\nA paragraph on the burned convent at Baramulla has been moved from page four to page one.\\nThe promise that the people of Kashmir will decide their own future is underlined, and beside it are two initials, one of which has been crossed out.\\nThe last line gives us the right to act in our own defense if the Council does nothing. No correction.",
+  "ko": "총리의 수정이 들어간 고발장 초안:\\n\\n\\\"파키스탄은 ~의 죄를 범했다\\\"는 줄을 그어 지웠다. 그 위에는 \\\"파키스탄에 ~을 요청해야 한다\\\"라고 쓰여 있다.\\n침입자의 수는 1만 9천 명으로 적혀 있다. 여백에는 \\\"누가 셌나?\\\"\\n바라물라의 불탄 수녀원에 관한 단락은 4쪽에서 1쪽으로 옮겨졌다.\\n카슈미르 주민이 스스로 앞날을 결정하리라는 약속에는 밑줄이 그어졌고, 그 옆에는 머리글자 두 개가 있는데 그중 하나는 지워졌다.\\n마지막 줄은 이사회가 아무것도 하지 않으면 우리가 자위를 위해 행동할 권리가 있다고 밝힌다. 수정 없음."
+ },
+ "te_asia46.24.t": {
+  "en": "A Letter to Lake Success",
+  "ko": "레이크석세스로 보내는 편지"
+ },
+ "te_asia46.25.a": {
+  "en": "Pay the money, and pay it tonight.",
+  "ko": "돈을 내주시오. 오늘 밤 안으로."
+ },
+ "te_asia46.25.b": {
+  "en": "Pay it, and give him his peace in Delhi, street by street.",
+  "ko": "돈을 내주고, 거리마다 그분께 델리의 평화를 드리시오."
+ },
+ "te_asia46.25.c": {
+  "en": "Not one rupee while they are shooting at us.",
+  "ko": "우리에게 총을 쏘는 동안에는 단 1루피도 안 되오."
+ },
+ "te_asia46.25.d": {
+  "en": "When India was divided, so was its cash. We still owe Pakistan 550 million rupees, and the cabinet is holding the money back for as long as there is fighting in Kashmir, because it would buy rifles. Mahatma Gandhi has begun to fast. He says that he wants peace between Hindus and Muslims in Delhi, where mosques have been occupied by refugees with nowhere else to go. His doctors are worried about his kidneys. He has told visitors that a debt is a debt.",
+  "ko": "인도가 분할될 때 현금도 나뉘었다. 우리는 아직 파키스탄에 5억 5천만 루피를 빚지고 있는데, 내각은 카슈미르에서 싸움이 이어지는 동안에는 이 돈을 내주지 않고 있다. 그 돈이면 소총을 살 것이기 때문이다. 마하트마 간디가 단식을 시작했다. 그는 델리의 힌두교도와 무슬림 사이에 평화를 원한다고 말한다. 델리에서는 갈 곳 없는 피난민들이 모스크를 점거하고 있다. 의사들은 그의 콩팥을 걱정한다. 그는 찾아온 이들에게 빚은 빚이라고 말했다."
+ },
+ "te_asia46.25.f": {
+  "en": "Remarks heard in Delhi during the fast.\\n\\n\\\"He is seventy-eight. My grandfather was seventy-eight, and we did not let him miss a meal.\\\"\\n\\n\\\"I came from Lahore with what I had on. I sleep in a mosque. Where does he want me to sleep?\\\"\\n\\n\\\"They will buy guns with it, and the guns will be pointed at my son.\\\"\\n\\n\\\"The rickshaw men have signed a paper that they will not fight. I saw it. Those who can't write put their thumbs.\\\"\\n\\n\\\"He drinks hot water with a little salt. It is in the newspaper every day, how much.\\\"",
+  "ko": "단식 중 델리에서 들린 말들.\\n\\n\\\"그분은 일흔여덟이야. 우리 할아버지도 일흔여덟이었는데, 우린 한 끼도 거르시게 두지 않았어.\\\"\\n\\n\\\"난 몸에 걸친 것만 가지고 라호르에서 왔어. 모스크에서 자고 있다고. 그분은 날더러 어디서 자란 거야?\\\"\\n\\n\\\"그 돈으로 총을 살 거고, 그 총은 내 아들을 겨눌 거야.\\\"\\n\\n\\\"인력거꾼들이 싸우지 않겠다는 서약서에 서명했어. 내가 봤어. 글 못 쓰는 사람은 엄지를 찍었지.\\\"\\n\\n\\\"소금을 조금 탄 뜨거운 물을 마신대. 얼마나 마셨는지 날마다 신문에 나.\\\""
+ },
+ "te_asia46.25.t": {
+  "en": "Fifty-Five Crore",
+  "ko": "55크로르"
+ },
+ "te_asia46.26.a": {
+  "en": "Thirty men in plain clothes, and nobody is searched.",
+  "ko": "사복 요원 서른 명을 두고, 아무도 수색하지 마시오."
+ },
+ "te_asia46.26.b": {
+  "en": "Search everyone at the gate, whatever he says.",
+  "ko": "그분이 뭐라 하든 문에서 모두 수색하시오."
+ },
+ "te_asia46.26.c": {
+  "en": "Get him out of Delhi. Pakistan has asked him to visit.",
+  "ko": "델리에서 모시고 나가시오. 파키스탄이 방문을 청했소."
+ },
+ "te_asia46.26.d": {
+  "en": "A bomb went off today at the back of the garden where Mahatma Gandhi holds his evening prayers. Nobody was hurt. The young man who lit it is in custody, and he has told the police that there are others, and that they will come again. They are Hindus who think that the Mahatma has given too much to the Muslims. Several hundred people come to the prayers each day and nobody is searched. He has forbidden it. He says that a man of prayer has God for a guard.",
+  "ko": "오늘 마하트마 간디가 저녁 기도회를 여는 정원 뒤편에서 폭탄이 터졌다. 다친 사람은 없다. 불을 붙인 청년은 구금되었는데, 다른 이들이 더 있으며 다시 올 것이라고 경찰에 말했다. 이들은 마하트마가 무슬림에게 너무 많이 내주었다고 여기는 힌두교도들이다. 기도회에는 날마다 수백 명이 오지만 아무도 몸수색을 받지 않는다. 그가 금했기 때문이다. 그는 기도하는 사람에게는 신이 경호원이라고 말한다."
+ },
+ "te_asia46.26.f": {
+  "en": "The superintendent had brought a plan of the garden. Gandhi was spinning and went on with it. \\\"Here is the gate, and here is the wall,\\\" said the superintendent. \\\"We should like a man at each, and we should like to look inside the coats.\\\" \\\"It is winter,\\\" said Gandhi. \\\"They will be cold.\\\" \\\"Only those we do not know, Bapu.\\\" \\\"And which of them do you know?\\\" The thread broke, and he bent to join it. The superintendent waited, and folded the plan along its creases. \\\"You may come yourself,\\\" said Gandhi. \\\"Without the hat. You could sit with the others and sing.\\\"",
+  "ko": "경찰서장은 정원의 도면을 가져왔다. 간디는 물레를 돌리고 있었고, 멈추지 않았다. \\\"여기가 문이고, 여기가 담입니다.\\\" 서장이 말했다. \\\"각각 한 사람씩 세우고, 사람들의 외투 안을 들여다보고 싶습니다.\\\" \\\"겨울이라오.\\\" 간디가 말했다. \\\"추울 텐데.\\\" \\\"모르는 사람만 보겠습니다, 바푸.\\\" \\\"그럼 당신은 그중 누구를 아시오?\\\" 실이 끊어졌고, 그는 몸을 굽혀 실을 이었다. 서장은 기다리다가 접힌 자국을 따라 도면을 접었다. \\\"직접 오셔도 좋소.\\\" 간디가 말했다. \\\"모자는 벗고. 다른 사람들과 앉아 노래를 부르면 되오.\\\""
+ },
+ "te_asia46.26.t": {
+  "en": "A Bomb in the Garden",
+  "ko": "정원의 폭탄"
+ },
+ "te_asia46.27.a": {
+  "en": "Ban the volunteers and arrest their leaders.",
+  "ko": "의용대를 금지하고 지도자들을 체포하시오."
+ },
+ "te_asia46.27.b": {
+  "en": "Let the courts deal with the man, and let the country mourn.",
+  "ko": "범인은 법정에 맡기고, 나라는 애도하게 하시오."
+ },
+ "te_asia46.27.c": {
+  "en": "He asked us for peace with Pakistan. We will begin with that.",
+  "ko": "그분은 파키스탄과의 평화를 당부하셨소. 거기서부터 시작합시다."
+ },
+ "te_asia46.27.d": {
+  "en": "Mahatma Gandhi was ten minutes late for prayers this evening and was crossing the lawn with a hand on the shoulder of each of his grandnieces. A man stepped out of the crowd, bowed to him, and shot him three times. He died within the half hour. The man is a Hindu, the editor of a small newspaper in Poona. He used to belong to a body of volunteers that drills with staves in many of our towns. Crowds are gathering in the dark, and somebody has to tell them who did it before they start to guess.",
+  "ko": "마하트마 간디는 오늘 저녁 기도회에 10분 늦어, 두 종손녀의 어깨에 손을 얹고 잔디밭을 가로지르고 있었다. 한 남자가 군중 속에서 걸어 나와 그에게 절하고는 세 발을 쏘았다. 그는 30분이 지나기 전에 숨을 거두었다. 범인은 힌두교도이며 푸나의 작은 신문 편집인이다. 그는 여러 고을에서 몽둥이를 들고 훈련하는 의용대 단체에 몸담았던 자다. 어둠 속에 군중이 모여들고 있다. 사람들이 짐작을 시작하기 전에 누가 저질렀는지 누군가 알려야 한다."
+ },
+ "te_asia46.27.f": {
+  "en": "All India Radio, order of announcements for tonight:\\n\\nSay in the first sentence that the man was a Hindu. Say it again in the last. Every station must do this, and nobody is to wait for a better wording.\\nNo music.\\nThe prime minister will speak when he can. He has no text. Do not ask him for one.\\nThe procession leaves at half past eleven tomorrow. The route is five miles, and the gun carriage is to be drawn by men and not by an engine.\\nThose who telephone to ask if it is true should be told yes.",
+  "ko": "전인도 라디오, 오늘 밤 방송 지침:\\n\\n첫 문장에서 범인이 힌두교도였다고 말할 것. 마지막 문장에서 다시 말할 것. 모든 방송국은 반드시 따를 것이며, 누구도 더 나은 표현을 기다리지 말 것.\\n음악 금지.\\n총리는 가능할 때 말할 것이다. 원고는 없다. 원고를 달라고 하지 말 것.\\n운구 행렬은 내일 11시 30분에 출발한다. 경로는 5마일이며, 포차는 기관이 아니라 사람이 끈다.\\n사실이냐고 전화로 묻는 이에게는 사실이라고 답할 것."
+ },
+ "te_asia46.27.t": {
+  "en": "On the Way to Prayers",
+  "ko": "기도하러 가는 길"
+ },
+ "te_asia46.28.a": {
+  "en": "Try him, and shut the movement down.",
+  "ko": "재판에 부치고, 운동을 해산시키시오."
+ },
+ "te_asia46.28.b": {
+  "en": "Try him, and let the Mahatma speak to the court.",
+  "ko": "재판에 부치고, 마하트마가 법정에서 말씀하시게 하시오."
+ },
+ "te_asia46.28.d": {
+  "en": "A man was stopped at Mahatma Gandhi's evening prayers with a loaded Beretta under his coat. He is the editor of a small newspaper in Poona, and he had come with the people who set off the bomb ten days ago. The Mahatma has been told. He asked if the man had eaten. He wants him set free and sent to him to talk. The police want the whole of the volunteer movement he once belonged to shut down.",
+  "ko": "마하트마 간디의 저녁 기도회에서 외투 속에 장전된 베레타를 숨긴 남자가 붙잡혔다. 그는 푸나의 작은 신문 편집인이며, 열흘 전 폭탄을 터뜨린 자들과 함께 왔다. 마하트마에게도 보고되었다. 그는 그 사람이 밥은 먹었느냐고 물었다. 그를 풀어 주고 자기에게 보내 이야기를 나누게 해 달라고 한다. 경찰은 그가 한때 몸담았던 의용대 운동 전체를 해산시키기를 원한다."
+ },
+ "te_asia46.28.f": {
+  "en": "\\\"I was sitting where you told me to sit, sir, by the hedge. I'd left my hat as you said. He had his hands together like everybody else, but he held them low, and his coat was good, and he was looking at the path and not at the platform. I asked him for the time. He said that he had no watch. And I could see the strap of it. So I sat down against him, rather heavily, and I felt the thing in his pocket, and I put my arm around his shoulders as if we were cousins. We sat like that until the hymn was over. He was shaking, or else I was.\\\"",
+  "ko": "\\\"말씀하신 자리에, 울타리 옆에 앉아 있었습니다. 시키신 대로 모자는 두고 왔고요. 그자도 다른 사람들처럼 두 손을 모으고 있었는데, 손을 낮게 두었고, 외투가 좋은 것이었고, 단상이 아니라 길을 보고 있었습니다. 시간을 물었습니다. 시계가 없다더군요. 그런데 시곗줄이 보였습니다. 그래서 그자에게 기대어 좀 묵직하게 주저앉았더니 주머니 속의 그것이 느껴졌고, 사촌지간이라도 되는 양 어깨에 팔을 둘렀습니다. 찬가가 끝날 때까지 그렇게 앉아 있었습니다. 그자가 떨고 있었습니다. 아니면 제가 떨었거나요.\\\""
+ },
+ "te_asia46.28.t": {
+  "en": "A Pistol under a Coat",
+  "ko": "외투 속의 권총"
+ },
+ "te_asia46.29.a": {
+  "en": "Cease fire where we stand.",
+  "ko": "지금 선 자리에서 사격을 멈추시오."
+ },
+ "te_asia46.29.b": {
+  "en": "Cease fire, and name a year for the vote.",
+  "ko": "사격을 멈추고, 투표할 해를 정하시오."
+ },
+ "te_asia46.29.c": {
+  "en": "Refuse. We can still win this.",
+  "ko": "거부하시오. 아직 이길 수 있소."
+ },
+ "te_asia46.29.d": {
+  "en": "The fighting in Kashmir costs us more each month than we gain by it. Pakistan would stop shooting where the two armies stand, and so would our own officers. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn. We have said in public that Kashmir will be asked what it wants.",
+  "ko": "카슈미르의 싸움은 다달이 얻는 것보다 잃는 것이 더 많다. 파키스탄은 양군이 서 있는 자리에서 사격을 멈출 것이고, 우리 장교들도 그럴 것이다. 선을 그으면 계곡과 라다크는 우리 쪽에 남고 길기트 주변의 산지는 내주게 된다. 선이 그어지기 전에 어느 한쪽이 훨씬 더 잘 싸우지 않는 한 그렇다. 우리는 카슈미르가 원하는 바를 물을 것이라고 공언한 바 있다."
+ },
+ "te_asia46.29.d_un": {
+  "en": "The United Nations has a commission in the field, and its paper is on our table. It asks for a cease-fire where the two armies stand. After that Pakistan would take its men out, we would take out most of ours, and Kashmir would vote. Our officers want the cease-fire, since each hill costs more than the last. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn.",
+  "ko": "국제 연합의 위원회가 현지에 와 있고, 그 문서가 우리 책상에 올라와 있다. 양군이 서 있는 자리에서 정전하라는 요구다. 그 뒤에 파키스탄은 병력을 빼고, 우리도 대부분을 빼고, 카슈미르는 투표를 한다. 고지 하나를 뺏을 때마다 대가가 더 커지니 우리 장교들은 정전을 원한다. 선을 그으면 계곡과 라다크는 우리 쪽에 남고 길기트 주변의 산지는 내주게 된다. 선이 그어지기 전에 어느 한쪽이 훨씬 더 잘 싸우지 않는 한 그렇다."
+ },
+ "te_asia46.29.f": {
+  "en": "Notes by a member of the map party, on tracing paper:\\n\\nFrom Manawar north to Keran the line can be walked in places. We walked it.\\nEast of Keran it goes from peak to peak. Neither side has been on the peaks.\\nAt one village the line passes between the houses and the well. Both majors looked at this for some time. We have moved it by the width of a pencil.\\nAfter point NJ 9842 there is only ice. The officers have written \\\"thence north to the glaciers\\\", and we have packed the instruments.",
+  "ko": "지도반원이 투사지에 적은 메모:\\n\\n마나와르에서 북쪽 케란까지는 선을 따라 걸을 수 있는 곳이 있다. 우리는 걸었다.\\n케란 동쪽에서는 봉우리에서 봉우리로 이어진다. 어느 쪽도 그 봉우리에 가 본 적이 없다.\\n어느 마을에서는 선이 집들과 우물 사이를 지난다. 두 소령이 한참 들여다보았다. 우리는 선을 연필 굵기만큼 옮겼다.\\nNJ 9842 지점 너머로는 얼음뿐이다. 장교들은 \\\"거기서부터 북쪽 빙하까지\\\"라고 적었고, 우리는 측량 기구를 챙겼다."
+ },
+ "te_asia46.29.t": {
+  "en": "A Line across Kashmir",
+  "ko": "카슈미르를 가르는 선"
+ },
+ "te_asia46.3.a": {
+  "en": "Print it. Let the people see what was refused.",
+  "ko": "싣는다. 거부한 것이 무엇인지 국민에게 보인다."
+ },
+ "te_asia46.3.b": {
+  "en": "Give them their army clause, and keep the rest.",
+  "ko": "군대 조항은 내주고 나머지는 지킨다."
+ },
+ "te_asia46.3.c": {
+  "en": "Let them have their old one, with the mending.",
+  "ko": "옛것을 고쳐 쓰게 둔다."
+ },
+ "te_asia46.3.d": {
+  "en": "The Japanese cabinet has sent our draft back with a polite letter. The letter says that a rose of the west, planted in Japan, may lose its scent. We could print the draft in every newspaper and let the country read what its ministers have refused. That would probably carry it, and everybody would know whose constitution it was. The cabinet would settle for one that keeps the elected parliament and leaves the door open to an army.",
+  "ko": "일본 내각이 정중한 편지와 함께 우리 초안을 돌려보냈다. 편지에는 서양의 장미를 일본에 심으면 향기를 잃을 수 있다고 쓰여 있다. 우리는 초안을 모든 신문에 실어 장관들이 거부한 것을 온 나라가 읽게 할 수도 있다. 그러면 아마 통과되겠지만, 그것이 누구의 헌법인지 모두가 알게 될 것이다. 내각은 선거로 뽑은 의회는 유지하되 군대를 둘 여지를 남기는 안이라면 받아들일 것이다."
+ },
+ "te_asia46.3.f": {
+  "en": "Memorandum from the Government Section, for the general's signature or his wastebasket. The cabinet has met four times. Eleven ministers are against us, two are for us, and the rest look at the floor. Our liaison officer says that they were less troubled by the clause on war than by the one on the nobility. I have the draft set in type, in Japanese, at a printer's that belongs to nobody in politics. He can deliver to all the Tokyo papers by six in the morning. If we wish to talk to the cabinet again, he will need to be told by midnight, and paid either way.",
+  "ko": "민정국 각서. 장군의 서명 또는 휴지통 행. 내각은 네 번 모였습니다. 장관 열한 명이 우리에게 반대하고, 두 명이 찬성하며, 나머지는 바닥만 봅니다. 연락 장교에 따르면 그들은 전쟁 조항보다 귀족 조항을 더 걱정했다고 합니다. 저는 정치와 아무 상관 없는 인쇄소에서 초안을 일본어로 조판해 두었습니다. 인쇄업자는 아침 6시까지 도쿄의 모든 신문사에 배달할 수 있습니다. 내각과 다시 이야기하실 거라면 자정까지 그에게 알려야 하며, 어느 쪽이든 값은 치러야 합니다."
+ },
+ "te_asia46.3.t": {
+  "en": "Tokyo Says No",
+  "ko": "도쿄의 거절"
+ },
+ "te_asia46.30.a": {
+  "en": "Agreed. We hold what we hold.",
+  "ko": "동의한다. 지금 가진 것을 지킨다."
+ },
+ "te_asia46.30.b": {
+  "en": "Withdraw, and let Kashmir vote.",
+  "ko": "철수하고, 카슈미르가 투표하게 하시오."
+ },
+ "te_asia46.30.c": {
+  "en": "Not yet. Send more men.",
+  "ko": "아직 안 되오. 병력을 더 보내시오."
+ },
+ "te_asia46.30.d": {
+  "en": "India would stop shooting in Kashmir where the two armies stand. We would keep the mountains around Gilgit and the hills west of Poonch, and more or less than that if the fighting has gone very well or very badly for us. We would not have the valley, which is what most of our people think of when they say Kashmir. India still talks of a vote some day but will put no year to it. The army is short of shells, and it says so in writing.",
+  "ko": "인도는 양군이 서 있는 자리에서 카슈미르의 사격을 멈추겠다고 한다. 우리는 길기트 주변의 산지와 푼치 서쪽의 구릉을 지키게 되며, 전황이 우리에게 아주 유리했거나 아주 불리했다면 그보다 많거나 적게 갖게 된다. 계곡은 갖지 못한다. 우리 국민 대부분이 카슈미르라 하면 떠올리는 곳이다. 인도는 언젠가 투표하겠다는 말은 여전히 하지만 해를 정하려 하지 않는다. 육군은 포탄이 부족하며, 이를 서면으로 밝혔다."
+ },
+ "te_asia46.30.d_vote": {
+  "en": "India would stop shooting in Kashmir and has said that its people will vote. For that we would have to take all our men out first, and the tribesmen as well, and trust the Indians to thin out their own. Or we could take the cease-fire alone and keep the ground that we stand on, which is the mountains around Gilgit and the hills west of Poonch. The army is short of shells, and it says so in writing.",
+  "ko": "인도는 카슈미르의 사격을 멈추겠다고 하며 주민이 투표하게 될 것이라고 밝혔다. 그러려면 우리가 먼저 우리 병력과 부족민까지 모두 빼야 하고, 인도가 자기 병력을 줄이리라 믿어야 한다. 아니면 정전만 받아들이고 지금 디디고 있는 땅, 즉 길기트 주변의 산지와 푼치 서쪽의 구릉을 지킬 수도 있다. 육군은 포탄이 부족하며, 이를 서면으로 밝혔다."
+ },
+ "te_asia46.30.f": {
+  "en": "One minute before midnight the battery on the ridge fired everything that it had left, so as not to have to carry it down. Then it was the hour, and the lieutenant blew his whistle, though nobody could have failed to notice. They could hear water. A little later there was a cough on the other side of the ravine, quite close, and someone called out in Punjabi to ask which village they were from. \\\"Don't answer,\\\" said the lieutenant. The sergeant had cupped his hands already. He shouted the name of it. After a pause the voice said that it knew the place, and that there used to be a good sweet shop.",
+  "ko": "자정 1분 전, 능선의 포대는 남은 포탄을 전부 쏘았다. 지고 내려가지 않으려고였다. 그리고 시각이 되자 중위가 호루라기를 불었는데, 그걸 모를 사람은 없었을 것이다. 물소리가 들렸다. 잠시 뒤 골짜기 건너, 아주 가까운 곳에서 기침 소리가 났고, 누군가 펀자브 말로 어느 마을 출신이냐고 외쳤다. \\\"대답하지 마.\\\" 중위가 말했다. 하사는 이미 두 손을 입에 대고 있었다. 그는 마을 이름을 외쳤다. 잠깐 뜸을 들인 뒤, 그 목소리는 거기를 안다며 거기에 좋은 과자 가게가 있었다고 말했다."
+ },
+ "te_asia46.30.t": {
+  "en": "Cease-Fire",
+  "ko": "정전"
+ },
+ "te_asia46.31.a": {
+  "en": "Bring them out. Kashmir is lost.",
+  "ko": "데리고 나오시오. 카슈미르는 잃었소."
+ },
+ "te_asia46.31.b": {
+  "en": "Attack Pakistan. The road to Kashmir runs through Lahore.",
+  "ko": "파키스탄을 치시오. 카슈미르로 가는 길은 라호르를 지나오."
+ },
+ "te_asia46.31.c": {
+  "en": "Fly in every man who can hold a rifle.",
+  "ko": "총을 들 수 있는 사람은 모조리 공수하시오."
+ },
+ "te_asia46.31.d": {
+  "en": "We are losing Kashmir. The airfield is under fire, and Srinagar has been without light since the power station was taken. The general there says that he can hold the city for a week, or bring out his men and as many of the people as will come over the Banihal pass on foot. If we want to keep the state we would have to throw in everything that can be flown, or carry the war into Pakistan itself.",
+  "ko": "우리는 카슈미르를 잃어 가고 있다. 비행장은 포화를 받고 있고, 스리나가르는 발전소를 빼앗긴 뒤로 불이 꺼졌다. 현지의 장군은 일주일은 도시를 지킬 수 있으며, 아니면 병력과 함께 따라나설 주민을 최대한 데리고 바니할 고개를 걸어서 넘겠다고 말한다. 이 지방을 지키려면 띄울 수 있는 것을 모두 투입하거나, 전쟁을 파키스탄 본토로 가져가야 한다."
+ },
+ "te_asia46.31.f": {
+  "en": "To headquarters, from the brigade at Srinagar. The population has started for the pass, with bedding. I have put a company at the bridge to keep the carts to the left. The hospital has asked me if it is to go or to stay, and I have no orders on the hospital. There is flour for nine days. The bank manager came with the state's silver in two ammunition boxes and asked for a receipt, and I gave him one. The enemy is three miles off and has the high ground on both sides. Request orders on the hospital by six o'clock.",
+  "ko": "스리나가르 여단에서 사령부 앞. 주민들이 이부자리를 지고 고개를 향해 출발했습니다. 수레를 왼쪽으로 붙이도록 다리에 1개 중대를 배치했습니다. 병원에서 떠나야 하는지 남아야 하는지 물어 왔으나, 병원에 관한 명령은 받은 바 없습니다. 밀가루는 9일분이 있습니다. 은행 지점장이 국고의 은화를 탄약 상자 두 개에 담아 와 영수증을 요구하기에 써 주었습니다. 적은 3마일 거리에 있으며 양쪽의 고지를 장악하고 있습니다. 6시까지 병원에 관한 명령을 바랍니다."
+ },
+ "te_asia46.31.t": {
+  "en": "The Road Out of Srinagar",
+  "ko": "스리나가르를 떠나는 길"
+ },
+ "te_asia46.32.a": {
+  "en": "Send the men home for the planting.",
+  "ko": "파종에 맞춰 병사들을 집으로 보내시오."
+ },
+ "te_asia46.32.b": {
+  "en": "Keep the army where it is. This isn't over.",
+  "ko": "군대는 그대로 두시오. 아직 끝나지 않았소."
+ },
+ "te_asia46.32.d": {
+  "en": "The question of Kashmir is closed, and it has gone against us. The other side has the state. Our soldiers are back behind the old border, and there are refugees in every town within a day's walk of it.",
+  "ko": "카슈미르 문제는 끝났고, 결과는 우리에게 불리했다. 그 땅은 상대편이 가졌다. 우리 군인들은 옛 국경 뒤로 물러났고, 국경에서 하루 걸음 안에 있는 마을마다 피난민이 있다."
+ },
+ "te_asia46.32.d_line": {
+  "en": "The shooting in Kashmir has stopped, and there is a line on the map where the two armies stood. Neither government calls it a border. Families have a cousin on the other side, or a field, and the officers on both sides are building shelters that will last more than one winter.",
+  "ko": "카슈미르의 총성은 멎었고, 지도에는 양군이 섰던 자리에 선이 하나 생겼다. 어느 정부도 그것을 국경이라 부르지 않는다. 집집마다 선 너머에 사촌이나 밭이 있고, 양쪽 장교들은 겨울을 한 번 넘기고도 남을 대피호를 짓고 있다."
+ },
+ "te_asia46.32.d_ours": {
+  "en": "The question of Kashmir is closed, and the state is ours. Our administrators are moving into the offices at Srinagar. The other side has not said that it accepts this, and its newspapers print maps that do not show it.",
+  "ko": "카슈미르 문제는 끝났고, 그 땅은 우리 것이다. 우리 행정관들이 스리나가르의 청사에 들어가고 있다. 상대편은 이를 받아들인다고 말한 적이 없으며, 그쪽 신문은 이를 표시하지 않은 지도를 싣는다."
+ },
+ "te_asia46.32.d_vote_india": {
+  "en": "Kashmir has voted, and it has chosen India. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "ko": "카슈미르는 투표했고, 인도를 택했다. 투표함은 양국의 참관인 앞에서 개표되었으며, 몇몇 지역의 결과는 어느 쪽이 예상한 것보다도 박빙이었다."
+ },
+ "te_asia46.32.d_vote_pakistan": {
+  "en": "Kashmir has voted, and it has chosen Pakistan. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "ko": "카슈미르는 투표했고, 파키스탄을 택했다. 투표함은 양국의 참관인 앞에서 개표되었으며, 몇몇 지역의 결과는 어느 쪽이 예상한 것보다도 박빙이었다."
+ },
+ "te_asia46.32.f": {
+  "en": "Heard at the bus stand in Sialkot and at the bus stand in Pathankot, in the same week.\\n\\n\\\"It used to be four hours to Jammu. I have been asked for a paper that my father never had.\\\"\\n\\n\\\"I am demobilized. I have a blanket, a tin of ghee and a letter to say that I am brave.\\\"\\n\\n\\\"They will want the schoolhouse for another year. It is full of sergeants.\\\"\\n\\n\\\"The apples came down this autumn. I do not ask from where.\\\"",
+  "ko": "같은 주에 시알코트의 버스 정류장과 파탄코트의 버스 정류장에서 들린 말.\\n\\n\\\"전에는 잠무까지 네 시간이었지. 이젠 우리 아버지는 가져 본 적도 없는 서류를 내놓으라더군.\\\"\\n\\n\\\"나 제대했어. 담요 한 장, 기 버터 한 통, 그리고 내가 용감했다는 편지 한 통이 있지.\\\"\\n\\n\\\"학교 건물을 한 해 더 쓰겠다는 거야. 하사관들로 꽉 찼어.\\\"\\n\\n\\\"올가을엔 사과가 내려왔더군. 어디서 왔는지는 안 물어.\\\""
+ },
+ "te_asia46.32.f_line": {
+  "en": "Items brought before the two local commanders at their Friday meeting on the bridge:\\n\\nThree goats, which crossed on Tuesday. Returned.\\nA schoolmaster, who crossed on Wednesday and had meant to. Not returned.\\nA complaint that the other side plays its loudspeaker during the evening prayer. The other side will turn it around.\\nLetters, one sack from each side, to be exchanged unread. Both commanders gave their word on it and both smiled.\\nThe mill wheel at Teetwal, which is on one bank while its millstones are on the other.",
+  "ko": "금요일 다리 위 회담에서 양쪽 현지 지휘관 앞에 올라온 안건:\\n\\n화요일에 선을 넘은 염소 세 마리. 반환함.\\n수요일에 선을 넘었고 그럴 생각이었던 교사 한 명. 반환하지 않음.\\n상대편이 저녁 기도 시간에 확성기를 틀어 놓는다는 항의. 상대편은 확성기를 돌려 놓기로 함.\\n양쪽에서 한 자루씩 편지를 읽지 않고 교환함. 두 지휘관 모두 이를 맹세했고 둘 다 웃었음.\\n티트왈의 물레방아 바퀴. 바퀴는 한쪽 강둑에, 맷돌은 반대편에 있음."
+ },
+ "te_asia46.32.t": {
+  "en": "After Kashmir",
+  "ko": "카슈미르 이후"
+ },
+ "te_asia46.33.a": {
+  "en": "Ask for a line, and save Gilgit.",
+  "ko": "선을 긋자고 청해 길기트를 지키시오."
+ },
+ "te_asia46.33.b": {
+  "en": "It is over. Kashmir is India's.",
+  "ko": "끝났소. 카슈미르는 인도의 것이오."
+ },
+ "te_asia46.33.c": {
+  "en": "Then it will be a real war, on the plains.",
+  "ko": "그렇다면 평원에서 진짜 전쟁을 벌일 것이오."
+ },
+ "te_asia46.33.d": {
+  "en": "We have lost the fight for Kashmir. The Indians hold the valley and Poonch, their light tanks have been over the high passes, and what is left of our side is a few thousand men around Gilgit and a road full of refugees. If we ask for a line now we may keep the far north, where the scouts went over to us by themselves. The army says that a full war could still turn it around. The finance minister has asked the army to say how.",
+  "ko": "우리는 카슈미르 싸움에서 졌다. 인도는 계곡과 푼치를 장악했고, 그들의 경전차는 높은 고개를 넘었으며, 우리 편에 남은 것은 길기트 주변의 수천 명과 피난민으로 가득 찬 길뿐이다. 지금 선을 긋자고 하면 정찰대가 스스로 우리에게 넘어온 최북단은 지킬 수 있을지도 모른다. 육군은 전면전이면 아직 뒤집을 수 있다고 말한다. 재무장관은 육군에 어떻게 할 것인지 말해 보라고 했다."
+ },
+ "te_asia46.33.f": {
+  "en": "Remarks heard in a refugee camp near Muzaffarabad.\\n\\n\\\"We were eleven when we left. I will not count today.\\\"\\n\\n\\\"The gentleman wrote our names and asked what we had owned. I told him about the walnut trees. He asked what they were worth. I said, to whom?\\\"\\n\\n\\\"There is milk for the ones under five. Mine was five last week, and I have told them that he is four.\\\"\\n\\n\\\"The tribesmen went home in our bus.\\\"\\n\\n\\\"I keep the key. It is a big iron one. It is heavy, and I keep it.\\\"",
+  "ko": "무자파라바드 인근의 피난민 수용소에서 들린 말.\\n\\n\\\"떠날 때는 열한 명이었소. 오늘은 세지 않겠소.\\\"\\n\\n\\\"그 양반이 우리 이름을 적고 무엇을 가지고 있었느냐고 물었소. 호두나무 이야기를 했지. 값이 얼마였느냐고 묻더군. 그래서 되물었소. 누구한테 말이오?\\\"\\n\\n\\\"다섯 살 미만 아이에겐 우유가 나와요. 우리 애는 지난주에 다섯 살이 됐는데, 네 살이라고 말해 뒀어요.\\\"\\n\\n\\\"부족민들은 우리 버스를 타고 집에 갔소.\\\"\\n\\n\\\"열쇠는 간직하고 있어요. 커다란 쇠 열쇠예요. 무겁지만 간직할 거예요.\\\""
+ },
+ "te_asia46.33.t": {
+  "en": "Back over the Passes",
+  "ko": "고개를 넘어 되돌아가다"
+ },
+ "te_asia46.4.a": {
+  "en": "Buy the land and sell it to whoever plows it.",
+  "ko": "땅을 사서 쟁기질하는 사람에게 판다."
+ },
+ "te_asia46.4.b": {
+  "en": "Cap the rents. That will do for now.",
+  "ko": "소작료에 상한을 둔다. 지금은 그것으로 됐다."
+ },
+ "te_asia46.4.c": {
+  "en": "Leave the land with the families who own it.",
+  "ko": "땅은 가진 집안에 남긴다."
+ },
+ "te_asia46.4.d": {
+  "en": "Nearly half of our farmland is worked by tenants, who pay up to half of the rice they grow as rent. The Americans want the state to buy the land of every landlord who does not live beside it, and to sell it to the people who work it. The owners would be paid in bonds at last year's prices, and prices rise every month. The landlords' friends in parliament offer a law that caps the rent and leaves the land where it is.",
+  "ko": "우리 농지의 거의 절반은 소작인이 짓고 있으며, 그들은 거둔 쌀의 절반까지 소작료로 낸다. 미국인들은 땅 곁에 살지 않는 모든 지주의 땅을 국가가 사들여 그것을 경작하는 사람들에게 팔기를 원한다. 지주는 작년 가격의 채권으로 값을 받게 되는데, 물가는 달마다 오른다. 지주들과 가까운 의원들은 소작료에 상한을 두고 땅은 그대로 두는 법을 내놓았다."
+ },
+ "te_asia46.4.f": {
+  "en": "\\\"I went to the temple, and the priest had the map of the village on the floor. All the fields. He had a red pencil for the ones that would be sold if the law comes. The master's son was there, and he sat down beside me on the mat, which I had not seen him do before. He asked me how the lower field drained. I have worked it for thirty-one years, and his father never asked me that. I said it drains badly at the north end and you have to open the ditch before the rains. He wrote it down. I think he wanted something to do with his hands.\\\"",
+  "ko": "\\\"절에 갔더니 스님이 마을 지도를 바닥에 펼쳐 놓았더군. 논밭이 전부 있었어. 법이 되면 팔릴 땅에 칠할 빨간 연필도 들고 있었고. 주인집 아들도 거기 있었는데, 내 옆 돗자리에 앉더란 말이지. 그러는 건 처음 봤어. 아랫논은 물이 어떻게 빠지냐고 묻더군. 내가 거기서 서른한 해를 일했는데 그 아버지는 한 번도 그런 걸 묻지 않았어. 북쪽 끝이 물이 잘 안 빠지니 장마 전에 도랑을 터야 한다고 했지. 받아 적더라고. 손으로 뭐라도 하고 싶었던 모양이야.\\\""
+ },
+ "te_asia46.4.t": {
+  "en": "Land for the Tenants",
+  "ko": "소작인에게 땅을"
+ },
+ "te_asia46.40.a": {
+  "en": "Give him his year. Sign the standstill.",
+  "ko": "1년을 주시오. 현상 유지 협정에 서명하시오."
+ },
+ "te_asia46.40.b": {
+  "en": "He signs the accession now, like all the others.",
+  "ko": "다른 모두처럼 지금 합류 문서에 서명해야 하오."
+ },
+ "te_asia46.40.c": {
+  "en": "Let him have his country, under our protection.",
+  "ko": "우리의 보호 아래 자기 나라를 갖게 하시오."
+ },
+ "te_asia46.40.d": {
+  "en": "The Nizam of Hyderabad is said to be the richest man in the world, and his state in the middle of our country is as large as many a kingdom. He is a Muslim, and most of his people are Hindus. He will not join India. He wants to be a country of his own, with an ambassador in London. His lawyers offer us a year in which everything stays as it is. A militia called the Razakars marches in his streets and says that the flag of Hyderabad will fly over Delhi one day.",
+  "ko": "하이데라바드의 니잠은 세계 제일의 부자라고 하며, 우리나라 한복판에 있는 그의 나라는 웬만한 왕국만큼 크다. 그는 무슬림이고 백성 대부분은 힌두교도다. 그는 인도에 합류하지 않겠다고 한다. 런던에 대사를 두는 독립국이 되기를 원한다. 그의 변호사들은 모든 것을 그대로 두는 1년의 기간을 제안한다. 라자카르라는 민병대가 그의 거리를 행진하며, 언젠가 하이데라바드의 깃발이 델리에 휘날릴 것이라고 말한다."
+ },
+ "te_asia46.40.f": {
+  "en": "To the States Department, from our man in Hyderabad. I was received for eleven minutes. He wore a fez with a stain on it and a pair of slippers that I would not have given to a servant, and on the desk there was a lump the size of an egg under a sheet of newspaper. I am told that it is a diamond. I said what I had been told to say, that no part of India can be a foreign country. He replied that his house had ruled there since before Delhi was British, and asked if I would take tea. There was one cup. He drank it, and I left.",
+  "ko": "번왕국부 귀하, 하이데라바드 주재원 올림. 11분간 접견을 받았습니다. 니잠은 얼룩이 묻은 페즈 모자를 쓰고 저라면 하인에게도 주지 않을 슬리퍼를 신고 있었으며, 책상 위에는 신문지 아래에 달걀만 한 덩어리가 있었습니다. 다이아몬드라고 합니다. 저는 지시받은 대로 인도의 어느 부분도 외국이 될 수 없다고 말했습니다. 그는 자기 가문이 델리가 영국 것이 되기 전부터 그곳을 다스렸다고 답하며 차를 들겠느냐고 물었습니다. 잔은 하나였습니다. 그가 그것을 마셨고, 저는 물러났습니다."
+ },
+ "te_asia46.40.t": {
+  "en": "His Exalted Highness",
+  "ko": "지극히 고귀하신 전하"
+ },
+ "te_asia46.41.a": {
+  "en": "Send in the army and call it a police action.",
+  "ko": "군대를 투입하고 경찰 행동이라 부르시오."
+ },
+ "te_asia46.41.b": {
+  "en": "Close every road and railway, and wait.",
+  "ko": "모든 도로와 철도를 막고 기다리시오."
+ },
+ "te_asia46.41.c": {
+  "en": "Tell him to put it to his people in a vote.",
+  "ko": "백성의 투표에 부치라고 전하시오."
+ },
+ "te_asia46.41.d": {
+  "en": "The standstill with Hyderabad has brought us nothing. The Nizam has lent money to Pakistan, bought rifles that arrive by night from Karachi, and taken his case to the United Nations. The Razakars burn villages that fly our flag, and in the east of the state the Communists have driven out the landlords and hand out their land. We have an armored division at Sholapur. The generals say that it would take them two weeks at the most. They have named the plan after the game of polo, since the Nizam has more polo grounds than anyone in India.",
+  "ko": "하이데라바드와의 현상 유지 협정은 우리에게 아무것도 가져다주지 않았다. 니잠은 파키스탄에 돈을 빌려주었고, 카라치에서 밤에 들어오는 소총을 사들였으며, 이 사안을 국제 연합에 가져갔다. 라자카르는 우리 깃발을 건 마을을 불태우고, 그 나라 동부에서는 공산주의자들이 지주를 몰아내고 땅을 나눠 주고 있다. 우리는 숄라푸르에 기갑사단을 두고 있다. 장군들은 길어야 2주면 된다고 말한다. 니잠이 인도의 누구보다 폴로 경기장을 많이 가지고 있다는 이유로 작전 이름을 폴로 경기에서 따왔다."
+ },
+ "te_asia46.41.e": {
+  "en": "Let the Nizam have his country, under our protection.",
+  "ko": "우리의 보호 아래 니잠이 자기 나라를 갖게 하시오."
+ },
+ "te_asia46.41.f": {
+  "en": "\\\"My wife's brother came over the river with two buffalo and the clock. He says that the Razakars come for a subscription, and if you have paid they give you a receipt, and the next lot does not honor the receipt. He says that the other ones come at night, the red ones, and they give you your landlord's field, and in the morning the police come and ask who gave you that field. He asked me which country he is standing in. I said this is India. He said good, and could he have some tea, and he set the clock by ours. It was forty minutes different.\\\"",
+  "ko": "\\\"처남이 물소 두 마리와 괘종시계를 끌고 강을 건너왔습니다. 처남 말로는 라자카르가 기부금을 걷으러 오는데, 돈을 내면 영수증을 주지만 다음에 오는 패거리는 그 영수증을 인정하지 않는답니다. 또 다른 놈들, 붉은 놈들은 밤에 와서 지주의 밭을 줘 버리고, 아침이면 경찰이 와서 누가 그 밭을 줬느냐고 묻는답니다. 처남은 자기가 지금 어느 나라에 서 있느냐고 묻더군요. 여긴 인도라고 했습니다. 그거 잘됐다며 차 좀 달라고 하더니, 우리 시계에 자기 시계를 맞췄습니다. 40분이 틀렸더군요.\\\""
+ },
+ "te_asia46.41.t": {
+  "en": "The Year Runs Out",
+  "ko": "1년이 끝나 가다"
+ },
+ "te_asia46.42.a": {
+  "en": "File it. Printing it would start it all again.",
+  "ko": "보관해 두시오. 인쇄하면 모든 일이 다시 시작될 것이오."
+ },
+ "te_asia46.42.b": {
+  "en": "Print it, and put the men on trial.",
+  "ko": "인쇄하고, 가담자를 재판에 부치시오."
+ },
+ "te_asia46.42.c": {
+  "en": "Keep it to ourselves, and send seed, tents and doctors.",
+  "ko": "우리만 알고, 종자와 천막과 의사를 보내시오."
+ },
+ "te_asia46.42.d": {
+  "en": "Hyderabad fell to our army in five days, and the Nizam has said on the radio that he is glad. Since then letters have been coming in from the western districts. The prime minister sent a small mission of his own friends to look. They have come back and say that tens of thousands of Muslims were killed in the weeks afterward by their neighbors, and that in some places soldiers and policemen took part. Their report has not been printed. It is in one copy, on our table.",
+  "ko": "하이데라바드는 닷새 만에 우리 군에 함락되었고, 니잠은 라디오에서 기쁘다고 말했다. 그 뒤로 서부 지방에서 편지가 올라오고 있다. 총리는 자기 벗들로 꾸린 소규모 시찰단을 보내 살펴보게 했다. 그들은 돌아와, 그 뒤 몇 주 동안 무슬림 수만 명이 이웃의 손에 죽었으며 어떤 곳에서는 군인과 경찰도 가담했다고 말한다. 보고서는 인쇄되지 않았다. 단 한 부가 우리 책상 위에 있다."
+ },
+ "te_asia46.42.f": {
+  "en": "From the mission's notebooks:\\n\\nAt the first village we asked for the headman, and a boy of fourteen came.\\nThe wells at three places are not to be used. We were told so by people who would not say why.\\nA police inspector gave us figures for his district. He then asked us to forget who had given them to us.\\nIn one town the Hindu cloth merchants had hidden four hundred people in their warehouse for nine days and fed them. They asked us to write that down as well, and we have.\\nWomen ask us where the men were taken. We have a list of names for this. It is on both sides of the paper.",
+  "ko": "시찰단의 수첩에서:\\n\\n첫 마을에서 이장을 찾았더니 열네 살 소년이 나왔다.\\n세 곳의 우물은 쓰면 안 된다. 이유는 말하려 하지 않는 사람들이 그렇게 알려 주었다.\\n한 경찰 감독관이 자기 관할의 수치를 주었다. 그러고는 누가 주었는지 잊어 달라고 했다.\\n어느 읍에서는 힌두교도 포목상들이 400명을 아흐레 동안 창고에 숨기고 먹였다. 그것도 적어 달라고 해서 적었다.\\n여인들이 남자들이 어디로 끌려갔느냐고 묻는다. 이를 위해 명단을 만들었다. 종이 양면에 걸쳐 있다."
+ },
+ "te_asia46.42.t": {
+  "en": "Reports from the Districts",
+  "ko": "지방에서 올라온 보고"
+ },
+ "te_asia46.43.a": {
+  "en": "Clear the villages, and put the owners back.",
+  "ko": "마을을 소탕하고, 주인들을 되돌려 놓으시오."
+ },
+ "te_asia46.43.b": {
+  "en": "Abolish the great estates. The tenants keep the fields.",
+  "ko": "대지주제를 폐지하시오. 밭은 소작인이 갖소."
+ },
+ "te_asia46.43.c": {
+  "en": "Pardon the rebels, and let their party stand for election.",
+  "ko": "반란자를 사면하고, 그들의 당이 선거에 나서게 하시오."
+ },
+ "te_asia46.43.d": {
+  "en": "In Telangana, the eastern part of Hyderabad, tenants led by the Communists have thrown out the landlords and run the villages themselves. They have burned the records of debt and shared out about a million acres. Almost half of the land in the state used to belong to nobles who held it from the Nizam. The army wants to clear the forests village by village. The revenue officers say that people would come out by themselves if they could keep the fields.",
+  "ko": "하이데라바드 동부의 텔랑가나에서는 공산주의자들이 이끄는 소작인들이 지주를 쫓아내고 마을을 직접 운영하고 있다. 이들은 빚 문서를 불태우고 약 100만 에이커를 나눠 가졌다. 이 나라 땅의 거의 절반은 니잠에게서 땅을 받은 귀족들의 것이었다. 육군은 숲을 마을 하나하나 소탕하기를 원한다. 세무 관리들은 땅을 계속 가질 수 있다면 사람들이 제 발로 나올 것이라고 말한다."
+ },
+ "te_asia46.43.f": {
+  "en": "The landlord's house had been a school for a year. On the wall of the best room somebody had drawn a cow with chalk and written the word for it underneath, and then a plow, and then a landlord, and the landlord was very like. The lieutenant looked at him. \\\"Who is the teacher here?\\\" An old woman said that the teacher had gone to the forest. \\\"When will she be back?\\\" \\\"That depends upon you,\\\" said the old woman. She had sat down on the step. She asked him if it was true that in Delhi they had made a law about the land, and he said that he had not heard of one yet.",
+  "ko": "지주의 저택은 1년 동안 학교였다. 가장 좋은 방의 벽에는 누군가 분필로 소를 그리고 아래에 그 낱말을 써 놓았고, 다음에는 쟁기, 그다음에는 지주를 그려 놓았는데, 지주가 아주 똑 닮았다. 중위는 그림을 바라보았다. \\\"여기 선생은 누구요?\\\" 한 노파가 선생은 숲으로 갔다고 말했다. \\\"언제 돌아옵니까?\\\" \\\"그건 당신에게 달렸지.\\\" 노파가 말했다. 노파는 계단에 앉아 있었다. 그녀는 델리에서 땅에 관한 법을 만들었다는 게 사실이냐고 물었고, 중위는 아직 그런 말은 듣지 못했다고 대답했다."
+ },
+ "te_asia46.43.t": {
+  "en": "Three Thousand Villages",
+  "ko": "3천 개의 마을"
+ },
+ "te_asia46.44.a": {
+  "en": "Protest at the United Nations, in the strongest words.",
+  "ko": "국제 연합에 가장 강한 어조로 항의하시오."
+ },
+ "te_asia46.44.b": {
+  "en": "If they may take Hyderabad, we may press on in Kashmir.",
+  "ko": "그들이 하이데라바드를 가져간다면, 우리도 카슈미르에서 밀어붙일 수 있소."
+ },
+ "te_asia46.44.c": {
+  "en": "Lahore could be next. Give every village a home guard.",
+  "ko": "다음은 라호르일 수 있소. 마을마다 향토 방위대를 두시오."
+ },
+ "te_asia46.44.d": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that the same reasoning would give Kashmir to us.",
+  "ko": "인도 육군이 하이데라바드로 진군했다. 닷새가 걸렸다. 니잠의 나라는 국제 연합에 도움을 청했고, 이사회는 이 안건을 다음 주로 잡아 두었다. 카라치의 인도 고등판무관 사무소 앞에는 우리가 진군하기를 바라는 군중이 모였다. 하이데라바드는 가장 가까운 우리 병사로부터 700마일 떨어져 있다. 법률가들은 인도가 통치자의 뜻이 어떻든 주민이 힌두교도라는 이유로 그곳을 차지했으며, 같은 논리라면 카슈미르는 우리에게 와야 한다고 지적한다."
+ },
+ "te_asia46.44.d_ours": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that by the same reasoning nobody can complain that Kashmir is ours.",
+  "ko": "인도 육군이 하이데라바드로 진군했다. 닷새가 걸렸다. 니잠의 나라는 국제 연합에 도움을 청했고, 이사회는 이 안건을 다음 주로 잡아 두었다. 카라치의 인도 고등판무관 사무소 앞에는 우리가 진군하기를 바라는 군중이 모였다. 하이데라바드는 가장 가까운 우리 병사로부터 700마일 떨어져 있다. 법률가들은 인도가 통치자의 뜻이 어떻든 주민이 힌두교도라는 이유로 그곳을 차지했으며, 같은 논리라면 카슈미르가 우리 것인 데 대해 누구도 불평할 수 없다고 지적한다."
+ },
+ "te_asia46.44.f": {
+  "en": "Remarks heard in the crowd on Victoria Road, Karachi.\\n\\n\\\"Five days. My brother's wedding was longer.\\\"\\n\\n\\\"The Nizam lent us money. My uncle is in the State Bank, and he says that it is still in London and that they will argue over it until we are all dead.\\\"\\n\\n\\\"What is a Nizam to me? I want to know who is watching Lahore.\\\"\\n\\n\\\"Somebody has brought stones. I have asked him to put them down. There are children here.\\\"",
+  "ko": "카라치 빅토리아 로드의 군중 속에서 들린 말.\\n\\n\\\"닷새라니. 내 동생 결혼식이 더 길었어.\\\"\\n\\n\\\"니잠이 우리한테 돈을 빌려줬잖아. 삼촌이 국가은행에 있는데, 그 돈은 아직 런던에 있고 우리가 다 죽을 때까지 그걸 두고 다툴 거래.\\\"\\n\\n\\\"니잠이 나한테 뭔데? 난 라호르를 누가 지키고 있는지 알고 싶어.\\\"\\n\\n\\\"누가 돌을 가져왔어. 내려놓으라고 했지. 여긴 애들도 있잖아.\\\""
+ },
+ "te_asia46.44.t": {
+  "en": "News from the Deccan",
+  "ko": "데칸에서 온 소식"
+ },
+ "te_asia46.45.a": {
+  "en": "Accept. Let the trains in on Wednesday.",
+  "ko": "받아들이시오. 수요일에 열차를 들여보내시오."
+ },
+ "te_asia46.45.b": {
+  "en": "Too late. The army goes in.",
+  "ko": "너무 늦었소. 군대를 투입하시오."
+ },
+ "te_asia46.45.d": {
+  "en": "For eight months nothing has gone into Hyderabad by road or rail except medicine. The Nizam has written to us in his own hand. He will join India if he may keep his title, his palaces and an allowance, and he has had the leader of the Razakars locked up as a sign of good will. There is hunger in the villages by now, and it was we who closed the roads. The army still has its plan and would rather have a victory.",
+  "ko": "여덟 달 동안 의약품 말고는 도로로도 철도로도 하이데라바드에 아무것도 들어가지 않았다. 니잠이 친필로 우리에게 편지를 보냈다. 칭호와 궁전, 수당을 지킬 수 있다면 인도에 합류하겠다는 것이며, 선의의 표시로 라자카르의 지도자를 가두었다고 한다. 이제 마을마다 굶주림이 돌고 있고, 길을 막은 것은 우리다. 육군은 여전히 작전 계획을 쥐고 있으며 승리를 거두는 쪽을 바란다."
+ },
+ "te_asia46.45.f": {
+  "en": "Terms proposed by His Exalted Highness, in his own hand and numbered by him:\\n\\nThe title, for his lifetime.\\nThe palaces, except those that leak.\\nAn allowance of five million rupees a year. This has been altered from four, and we think that he did it while the ink was wet.\\nThe salute of twenty-one guns, to be fired on his birthday at the state's expense.\\nHe asks that the trains be let in from Wednesday. He would be obliged for some cigarettes with the first one, of the cheap kind.",
+  "ko": "지극히 고귀하신 전하께서 친필로 제안하고 손수 번호를 매긴 조건:\\n\\n칭호. 종신.\\n궁전. 비가 새는 것은 제외.\\n연 500만 루피의 수당. 400만에서 고쳐 쓴 것으로, 잉크가 마르기 전에 고친 것으로 보인다.\\n전하의 생신에 국비로 쏘는 예포 21발.\\n전하께서는 수요일부터 열차를 들여보내 주기를 청한다. 첫 열차에 담배를, 값싼 것으로 좀 실어 주면 고맙겠다고 한다."
+ },
+ "te_asia46.45.t": {
+  "en": "The Nizam Writes Again",
+  "ko": "니잠이 다시 편지를 쓰다"
+ },
+ "te_asia46.5.a": {
+  "en": "Forbid it. The general will put it in writing.",
+  "ko": "금지한다. 장군이 문서로 내릴 것이다."
+ },
+ "te_asia46.5.b": {
+  "en": "They have the right. Feed the cities by truck.",
+  "ko": "그들에게는 권리가 있다. 도시는 트럭으로 먹인다."
+ },
+ "te_asia46.5.c": {
+  "en": "Tell the cabinet to find the money tonight.",
+  "ko": "오늘 밤 돈을 마련하라고 내각에 이른다."
+ },
+ "te_asia46.5.d": {
+  "en": "The unions of Japan have called a general strike. The railwaymen, the teachers, the post office and the clerks of the ministries would stop work together, more than two million people in all. Their wages buy less each week, and the cabinet has offered them a third of what they asked for. We gave them the right to strike ourselves. If the trains stop, the food we ship in will not reach the cities.",
+  "ko": "일본의 노동조합들이 총파업을 선언했다. 철도원과 교사, 우체국과 각 성(省)의 직원까지 200만 명이 넘는 사람이 함께 일손을 놓으려 한다. 그들의 임금으로 살 수 있는 것은 매주 줄고 있는데, 내각은 요구액의 3분의 1을 제시했다. 파업권은 우리가 직접 준 것이다. 열차가 멈추면 우리가 배로 들여오는 식량이 도시에 닿지 못한다."
+ },
+ "te_asia46.5.f": {
+  "en": "Items found on the desk of the railway workers' branch at Shinagawa:\\n\\nA list of the men who will put out the fires in the engines, with the hour for each shed.\\nA smaller list of the two trains that will run whatever happens. One is the rice train, and the other carries American mail.\\nA page of sums, showing a guard's monthly pay and what a sack of sweet potatoes costs. The sums have been done twice in different hands and agree.\\nAn envelope of coins for the families of men who are arrested.",
+  "ko": "시나가와의 철도 노동자 지부 책상에서 발견된 물품:\\n\\n기관차 불을 끌 사람들의 명단과 차고별 시각.\\n무슨 일이 있어도 운행할 두 열차를 적은 더 짧은 명단. 하나는 쌀 열차이고, 다른 하나는 미국 우편물을 싣습니다.\\n차장의 한 달 봉급과 고구마 한 자루 값을 적은 계산 종이. 계산은 서로 다른 필체로 두 번 했고 답이 일치합니다.\\n체포된 사람의 가족에게 줄 동전 봉투."
+ },
+ "te_asia46.5.t": {
+  "en": "Everybody Out on Saturday",
+  "ko": "토요일 총파업"
+ },
+ "te_asia46.50.a": {
+  "en": "Give the sultans back their thrones, in a federation.",
+  "ko": "술탄들에게 왕좌를 돌려주고, 연방을 세우시오."
+ },
+ "te_asia46.50.b": {
+  "en": "Keep the union. Whoever is born there belongs there.",
+  "ko": "연합을 유지하시오. 거기서 태어난 사람은 거기 사람이오."
+ },
+ "te_asia46.50.c": {
+  "en": "Let them settle it themselves, and promise them a country.",
+  "ko": "그들끼리 정하게 하고, 나라를 약속하시오."
+ },
+ "te_asia46.50.d": {
+  "en": "In April we joined the nine Malay states and two of our own settlements into one Malayan Union. The sultans signed away their thrones, and anyone born in the country may become a citizen, the Chinese and the Indians too. The Malays had not protested against anything for seventy years. Now their men wear white for mourning, their women are speaking at meetings, and the sultans stayed away when our governor was sworn in. They want the states and the rulers back. The Chinese, who did most of the fighting against Japan, are waiting to see if we keep our word to them.",
+  "ko": "4월에 우리는 아홉 말레이 왕국과 우리 정착지 두 곳을 하나의 말라야 연합으로 묶었다. 술탄들은 왕좌를 서명으로 내놓았고, 이 땅에서 태어난 사람은 중국인이든 인도인이든 누구나 시민이 될 수 있다. 말레이인들은 70년 동안 어떤 일에도 항의한 적이 없었다. 이제 남자들은 상복의 흰색을 두르고, 여자들은 집회에서 연설하며, 술탄들은 우리 총독의 취임식에 나타나지 않았다. 그들은 왕국과 통치자를 되돌려 달라고 한다. 일본에 맞서 싸움을 거의 도맡았던 중국인들은 우리가 약속을 지키는지 지켜보고 있다."
+ },
+ "te_asia46.50.f": {
+  "en": "\\\"Seven days of white, they said, as for a death. My mother wore it, and she has never in her life gone out of the front gate without my father. She stood on a chair in the school at Batu Pahat and she spoke. I did not know that she had so much to say. She said that the Sultan had been asked to sign in one evening, with a pen that was handed to him, and that nobody had read it to him in Malay. My father held the chair. Afterward they walked home on two sides of the road, because he wanted to think.\\\"",
+  "ko": "\\\"초상 때처럼 이레 동안 흰옷을 입으라고 했답니다. 어머니도 입으셨어요. 평생 아버지 없이는 대문 밖에 나가 본 적이 없는 분이에요. 그런 분이 바투파핫의 학교에서 의자 위에 올라서서 연설을 하셨어요. 어머니한테 그렇게 할 말이 많은 줄은 몰랐어요. 술탄께 하룻저녁 만에 서명하라고 펜을 손에 쥐여 드렸는데, 아무도 그걸 말레이 말로 읽어 드리지 않았다고 하셨어요. 아버지는 의자를 붙들고 계셨어요. 그러고는 두 분이 길 양쪽으로 따로 걸어서 집에 오셨어요. 아버지가 생각을 좀 하고 싶다고 하셔서요.\\\""
+ },
+ "te_asia46.50.t": {
+  "en": "White Armbands",
+  "ko": "흰 완장"
+ },
+ "te_asia46.51.a": {
+  "en": "Declare an emergency and send battalions.",
+  "ko": "비상사태를 선포하고 대대를 보내시오."
+ },
+ "te_asia46.51.b": {
+  "en": "Leave it to the police, and talk to the unions.",
+  "ko": "경찰에 맡기고, 노동조합과 대화하시오."
+ },
+ "te_asia46.51.c": {
+  "en": "Send every brigade that we can spare.",
+  "ko": "보낼 수 있는 여단은 모두 보내시오."
+ },
+ "te_asia46.51.d": {
+  "en": "Three British planters were shot at their desks this morning near Sungai Siput. Strikes, fires and killings have gone on in Malaya for months, and the police now say that the Communist Party has taken its men into the jungle. We armed many of them ourselves in 1943 to fight the Japanese. Malaya's rubber and tin earn more dollars than anything else we sell. The planters want an emergency declared today. The insurers have told them not to call it a war, since the policies do not cover one.",
+  "ko": "오늘 아침 숭아이시풋 근처에서 영국인 농장주 세 사람이 책상에 앉은 채 총에 맞았다. 말라야에서는 몇 달째 파업과 방화, 살인이 이어지고 있고, 경찰은 이제 공산당이 사람들을 밀림으로 데리고 들어갔다고 말한다. 그중 많은 이는 1943년에 일본과 싸우라고 우리가 직접 무장시켰다. 말라야의 고무와 주석은 우리가 파는 어떤 것보다 많은 달러를 벌어들인다. 농장주들은 오늘 당장 비상사태를 선포하라고 한다. 보험사들은 그것을 전쟁이라 부르지 말라고 했다. 보험이 전쟁은 보상하지 않기 때문이다."
+ },
+ "te_asia46.51.f": {
+  "en": "Notice from the manager of an estate in Perak to his assistants:\\n\\nThe tappers' roll is to be called at six and not at half past five, when it is light enough to see who is there.\\nNo one is to ride the same track two mornings together.\\nThe wages will not be fetched from Ipoh on Fridays. The day will be told to you on the day.\\nThe revolver in the office safe is for whoever is in the office. Please learn how the catch works before you need it.\\nMrs. Tennant's tennis party will take place.",
+  "ko": "페락의 한 농장 관리인이 부관리인들에게 보내는 통지:\\n\\n채취꾼 점호는 5시 30분이 아니라 6시에 한다. 그때는 누가 있는지 알아볼 만큼 밝다.\\n이틀 아침을 내리 같은 길로 다니지 말 것.\\n임금은 금요일마다 이포에서 가져오지 않는다. 날짜는 당일에 알려 준다.\\n사무실 금고의 권총은 사무실에 있는 사람이 쓰는 것이다. 필요해지기 전에 안전장치 푸는 법을 익혀 두기 바란다.\\n테넌트 부인의 테니스 모임은 예정대로 열린다."
+ },
+ "te_asia46.51.t": {
+  "en": "Three Planters at Sungai Siput",
+  "ko": "숭아이시풋의 농장주 세 사람"
+ },
+ "te_asia46.52.a": {
+  "en": "They were shot trying to escape. That is the report.",
+  "ko": "도주하다 사살되었소. 그게 보고 내용이오."
+ },
+ "te_asia46.52.b": {
+  "en": "Hold a public inquiry, and let the women speak.",
+  "ko": "공개 조사를 열고, 여인들이 말하게 하시오."
+ },
+ "te_asia46.52.c": {
+  "en": "Pay the families, and say as little as we can.",
+  "ko": "유족에게 보상하고, 말은 최대한 아끼시오."
+ },
+ "te_asia46.52.d": {
+  "en": "A patrol of the Scots Guards has shot twenty-four Chinese rubber tappers in a village called Batang Kali. The first report said that they were bandits who tried to escape. No weapon was found. The village has been burned. The women, who were put on a truck before the shooting, say that the men had been locked up in one hut all night. The high commissioner's lawyers advise that nothing be said that would make soldiers think twice.",
+  "ko": "스코츠 근위대의 한 정찰대가 바탕칼리라는 마을에서 중국인 고무 채취꾼 스물네 명을 사살했다. 첫 보고에는 도주하려던 비적들이라고 되어 있었다. 무기는 발견되지 않았다. 마을은 불태워졌다. 총격 전에 트럭에 실려 간 여인들은 남자들이 밤새 한 오두막에 갇혀 있었다고 말한다. 고등판무관의 법률가들은 병사들이 주저하게 만들 만한 말은 일절 하지 말라고 조언한다."
+ },
+ "te_asia46.52.f": {
+  "en": "Statement of a tapper's wife, taken in Cantonese and read back to her: \\\"They were young. One of them gave my small one a biscuit. They asked us about the men in the jungle, and we said that we sell them nothing. In the morning they told us to get onto the lorry with what we could hold. I held the child and the lamp. The lorry went a little way, and then we heard it. The driver did not stop. I went back after a week with my brother, and I knew him by his belt. Please write that he had been paid on the Saturday and that the money was in the belt.\\\"",
+  "ko": "한 채취꾼 아내의 진술. 광둥어로 받아 적고 본인에게 다시 읽어 주었다. \\\"젊은이들이었어요. 그중 하나는 우리 막내에게 비스킷을 줬어요. 밀림에 있는 사람들에 대해 묻기에, 우리는 그들에게 아무것도 팔지 않는다고 했어요. 아침에 들 수 있는 것만 들고 트럭에 타라고 했어요. 저는 아이와 등잔을 안았어요. 트럭이 조금 갔을 때 그 소리가 들렸어요. 운전병은 멈추지 않았어요. 일주일 뒤에 오라버니와 돌아갔는데, 허리띠를 보고 남편을 알아봤어요. 남편이 토요일에 품삯을 받았고 그 돈이 허리띠 속에 있었다고 적어 주세요.\\\""
+ },
+ "te_asia46.52.t": {
+  "en": "Batang Kali",
+  "ko": "바탕칼리"
+ },
+ "te_asia46.53.a": {
+  "en": "Move them all, and put up the wire.",
+  "ko": "전부 옮기고, 철조망을 치시오."
+ },
+ "te_asia46.53.b": {
+  "en": "Move them, with land titles, a clinic and a school.",
+  "ko": "토지 소유권과 진료소, 학교를 주고 옮기시오."
+ },
+ "te_asia46.53.c": {
+  "en": "Leave them be, and send more patrols.",
+  "ko": "그대로 두고, 순찰을 늘리시오."
+ },
+ "te_asia46.53.d": {
+  "en": "Half a million Chinese live along the edge of Malaya's jungle on land that they have no title to. The guerrillas take rice, money and recruits from them, by asking or by other means. General Briggs wants to move all of them, within two years, into new villages with wire, lights and a police post, so that the men in the jungle have nobody to ask. It has never been tried on this scale. The villages could be camps, or they could be villages, and the second costs three times as much.",
+  "ko": "중국인 50만 명이 말라야 밀림 가장자리에서 소유권도 없는 땅에 살고 있다. 게릴라는 이들에게서 쌀과 돈, 신병을 얻는데, 부탁하기도 하고 다른 수단을 쓰기도 한다. 브리그스 장군은 2년 안에 이들 모두를 철조망과 전등, 경찰 초소를 갖춘 신촌으로 옮겨, 밀림의 사람들이 손 벌릴 데가 없게 만들려 한다. 이런 규모로는 시도된 적이 없다. 그 마을은 수용소가 될 수도, 마을이 될 수도 있으며, 후자는 비용이 세 배 든다."
+ },
+ "te_asia46.53.f": {
+  "en": "Dear Margaret, we did our first one on Tuesday, four hundred people. The lorries came out of the mist at five, and an officer read a paper to them in the wrong kind of Chinese. They were very quick. One old boy took his roof with him. Everyone has a number on a stick to show them where to build, and by dark there were fires at most of the sticks and somebody was frying something. A woman pulled my sleeve and walked me along to the wire and pointed at her pepper vines, two miles away on the hill. I said that she could go in daylight. I don't know if she can. I have written to ask.",
+  "ko": "마거릿에게. 화요일에 첫 이주를 했소. 400명이었소. 새벽 5시에 트럭들이 안개를 뚫고 나왔고, 장교 하나가 엉뚱한 중국말로 된 문서를 읽어 주었소. 그들은 아주 빨랐소. 한 노인은 지붕까지 떼어 왔더군. 모두에게 집 지을 자리를 알려 주는 번호 말뚝이 하나씩 돌아갔고, 어두워질 무렵에는 말뚝 대부분에 불이 피워지고 누군가는 뭘 볶고 있었소. 한 여인이 내 소매를 잡아끌고 철조망까지 데려가더니 2마일 떨어진 언덕의 후추 덩굴을 가리켰소. 낮에는 가도 된다고 했소. 정말 그런지는 나도 모르오. 문의 편지를 써 보냈소."
+ },
+ "te_asia46.53.t": {
+  "en": "General Briggs's Plan",
+  "ko": "브리그스 장군의 계획"
+ },
+ "te_asia46.54.a": {
+  "en": "Send one general, with the army and the government under him.",
+  "ko": "장군 한 사람을 보내 군과 정부를 그 아래에 두시오."
+ },
+ "te_asia46.54.b": {
+  "en": "Send a civilian, with citizenship for the Chinese in his bag.",
+  "ko": "중국인 시민권을 들려 문민을 보내시오."
+ },
+ "te_asia46.54.c": {
+  "en": "It isn't worth it. Start bringing battalions home.",
+  "ko": "그럴 가치가 없소. 대대를 철수시키기 시작하시오."
+ },
+ "te_asia46.54.d": {
+  "en": "The high commissioner of Malaya was on his way up to Fraser's Hill for the weekend when his car was ambushed at a bend. He got out, shut the door on his wife, and walked toward the guns, so that they would fire at him and not at the car. He is dead. The police, the army and the civil government in Kuala Lumpur each blame one another. The planters say that nobody is in charge. The colonial secretary asks who is to go out next, and with what powers.",
+  "ko": "말라야 고등판무관이 주말을 보내러 프레이저 힐로 올라가던 중 굽잇길에서 차가 매복 공격을 받았다. 그는 차에서 내려 부인을 남긴 채 문을 닫고, 총탄이 차가 아니라 자신에게 향하도록 총구 쪽으로 걸어갔다. 그는 숨졌다. 경찰과 육군, 쿠알라룸푸르의 민정 당국은 서로를 탓하고 있다. 농장주들은 책임지는 사람이 없다고 말한다. 식민장관은 다음에는 누구를, 어떤 권한을 주어 보낼지 묻는다."
+ },
+ "te_asia46.54.f": {
+  "en": "From the inquiry into the ambush:\\n\\nThe armored car that should have followed had stopped with the wireless van, which had boiled over.\\nThe party of guerrillas had waited two days for any convoy. They had not known who was in this one.\\nThirty-five holes were counted in the Rolls-Royce. The rear seat had none.\\nIt was usual to fly a flag on the car. It was flying.\\nThe post for his successor has been offered to two men, and both have asked for a week.",
+  "ko": "매복 사건 조사 보고에서:\\n\\n뒤따랐어야 할 장갑차는 냉각수가 끓어넘친 무전차와 함께 멈춰 있었다.\\n게릴라 부대는 아무 수송대든 걸리기를 이틀 동안 기다렸다. 이번 수송대에 누가 탔는지는 몰랐다.\\n롤스로이스에서 탄흔 서른다섯 개가 확인되었다. 뒷좌석에는 하나도 없었다.\\n차에는 깃발을 다는 것이 관례였다. 깃발은 펄럭이고 있었다.\\n후임 자리는 두 사람에게 제의되었고, 둘 다 일주일의 말미를 청했다."
+ },
+ "te_asia46.54.t": {
+  "en": "The Road to Fraser's Hill",
+  "ko": "프레이저 힐로 가는 길"
+ },
+ "te_asia46.55.a": {
+  "en": "Half the rice, and two hours a day to buy it.",
+  "ko": "쌀은 절반, 사러 나가는 시간은 하루 두 시간."
+ },
+ "te_asia46.55.b": {
+  "en": "Citizenship for everyone who was born there.",
+  "ko": "거기서 태어난 모두에게 시민권을 주시오."
+ },
+ "te_asia46.55.c": {
+  "en": "Offer good money for good information.",
+  "ko": "좋은 정보에는 좋은 값을 치르시오."
+ },
+ "te_asia46.55.d": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. Another is to give the Chinese born in Malaya its citizenship, so that they have something to lose by keeping silent. The police would sooner pay.",
+  "ko": "게릴라가 탄중말림 읍 외곽에서 보수반을 매복 공격해 열두 명을 죽였다. 석 달 사이 그곳에서 벌어진 다섯 번째 공격인데, 읍내에서 무엇을 보았거나 들었다는 사람은 아무도 없다. 한 가지 안은 모두를 하루 22시간 집 안에 묶어 두고 쌀 배급을 절반으로 줄인 뒤, 집집마다 종이 한 장씩을 보내 아는 것을 서명 없이 적게 하는 것이다. 또 하나는 말라야에서 태어난 중국인에게 시민권을 주어, 입을 다물면 잃을 것이 생기게 하는 것이다. 경찰은 차라리 돈을 주고 싶어 한다."
+ },
+ "te_asia46.55.d_citizens": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. The Chinese born in Malaya have their citizenship now, but in this town it has loosened nobody's tongue. The police would sooner pay for what people know.",
+  "ko": "게릴라가 탄중말림 읍 외곽에서 보수반을 매복 공격해 열두 명을 죽였다. 석 달 사이 그곳에서 벌어진 다섯 번째 공격인데, 읍내에서 무엇을 보았거나 들었다는 사람은 아무도 없다. 한 가지 안은 모두를 하루 22시간 집 안에 묶어 두고 쌀 배급을 절반으로 줄인 뒤, 집집마다 종이 한 장씩을 보내 아는 것을 서명 없이 적게 하는 것이다. 말라야에서 태어난 중국인은 이제 시민권이 있지만, 이 읍에서는 그것으로 누구의 입도 열리지 않았다. 경찰은 차라리 사람들이 아는 것을 돈 주고 사고 싶어 한다."
+ },
+ "te_asia46.55.f": {
+  "en": "Boxes for the use of the town, as ordered from the public works carpenter at Tanjong Malim, if the order is confirmed:\\n\\nSix, in teak, with a slot that takes one folded sheet and will not take a hand.\\nLocks, each different. One key for each lock, and all the keys to one officer.\\nNo number, mark or color on the box that shows which street it is for.\\nThe schoolmaster has been asked what people will write with. Most of them own no pencil, and one that was given out by the police would be a joke.\\nThe carpenter is from the town. He says that he knows nothing, and that the boxes will be ready on Friday.",
+  "ko": "탄중말림의 공공사업국 목수에게 발주한 읍민용 함. 발주가 확정되는 경우:\\n\\n티크재 6개. 접은 종이 한 장은 들어가고 손은 들어가지 않는 투입구를 낼 것.\\n자물쇠는 각각 다른 것으로. 자물쇠마다 열쇠 하나, 열쇠는 모두 한 장교가 보관.\\n어느 거리의 함인지 알 수 있는 번호, 표식, 색은 일절 없을 것.\\n사람들이 무엇으로 쓸지 교장에게 물었다. 대부분은 연필이 없고, 경찰이 나눠 준 연필이라면 웃음거리가 될 것이다.\\n목수는 읍 사람이다. 자기는 아무것도 모르며, 함은 금요일까지 다 된다고 한다."
+ },
+ "te_asia46.55.t": {
+  "en": "The Town That Would Not Talk",
+  "ko": "입을 열지 않는 마을"
+ },
+ "te_asia46.56.a": {
+  "en": "Ministers of their own now, and independence in two years.",
+  "ko": "지금은 자국 장관을, 2년 뒤에는 독립을 주겠소."
+ },
+ "te_asia46.56.b": {
+  "en": "They won. Give them their country this month.",
+  "ko": "그들이 이겼소. 이달 안에 나라를 주시오."
+ },
+ "te_asia46.56.c": {
+  "en": "When the fighting is over, and not before.",
+  "ko": "싸움이 끝나면 그때요. 그 전에는 안 되오."
+ },
+ "te_asia46.56.d": {
+  "en": "Malaya has voted for the first time, and an alliance of the Malay, Chinese and Indian parties has won all but one of the elected seats. Its leader is Tunku Abdul Rahman, a sultan's son who failed his law examinations in London for years and enjoyed himself there. He now wants a date for independence, and says that a country with a date would have no use for men in the jungle. Our companies own most of the tin and much of the rubber.",
+  "ko": "말라야에서 첫 선거가 치러졌고, 말레이인·중국인·인도인 정당의 연합이 선출 의석 중 하나만 빼고 모두 차지했다. 지도자인 툰쿠 압둘 라만은 술탄의 아들로, 런던에서 여러 해 동안 법률 시험에 떨어지며 즐겁게 지낸 사람이다. 그는 이제 독립 날짜를 요구하며, 날짜를 받은 나라에는 밀림의 사람들이 소용없을 것이라고 말한다. 주석의 대부분과 고무의 상당량은 우리 기업들의 것이다."
+ },
+ "te_asia46.56.d_again": {
+  "en": "We told Malaya's ministers that they would have a date for independence when the Emergency was over, and it is over. Tunku Abdul Rahman has come to London to remind us. His alliance of the Malay, Chinese and Indian parties won all but one of the elected seats, and he says that his voters have been patient. Our companies still own most of the tin and much of the rubber.",
+  "ko": "우리는 말라야의 장관들에게 비상사태가 끝나면 독립 날짜를 주겠다고 했고, 이제 비상사태는 끝났다. 툰쿠 압둘 라만이 이를 상기시키러 런던에 왔다. 말레이인·중국인·인도인 정당의 연합은 선출 의석 중 하나만 빼고 모두 차지했으며, 그는 유권자들이 참을 만큼 참았다고 말한다. 주석의 대부분과 고무의 상당량은 여전히 우리 기업들의 것이다."
+ },
+ "te_asia46.56.e": {
+  "en": "No. Malaya stays British.",
+  "ko": "안 되오. 말라야는 영국 땅으로 남소."
+ },
+ "te_asia46.56.f": {
+  "en": "Remarks heard on the night of the count at the Selangor Club and outside it.\\n\\n\\\"He plays a decent hand of poker. One could do worse.\\\"\\n\\n\\\"I voted. My thumb is still blue. I am showing it to everybody.\\\"\\n\\n\\\"Four years, they say. My father-in-law said four years in 1946, but he was talking about the drains.\\\"\\n\\n\\\"What becomes of my pension?\\\"\\n\\n\\\"They have three parties in one car, and they haven't hit a tree yet.\\\"",
+  "ko": "개표 날 밤 슬랑오르 클럽 안팎에서 들린 말.\\n\\n\\\"포커를 제법 치더군. 그보다 못한 사람도 얼마든지 있지.\\\"\\n\\n\\\"나 투표했어. 엄지가 아직 파래. 만나는 사람마다 보여 주고 있지.\\\"\\n\\n\\\"4년이라더군. 우리 장인도 1946년에 4년이라고 했는데, 그건 하수도 얘기였어.\\\"\\n\\n\\\"내 연금은 어떻게 되나?\\\"\\n\\n\\\"차 한 대에 당이 셋인데, 아직 나무를 들이받지 않았어.\\\""
+ },
+ "te_asia46.56.f_again": {
+  "en": "The delegation had been told to bring overcoats, and one of its members had borrowed his from a taller man. They waited in a corridor under a painting of a sea battle. A messenger came by with a coal scuttle and asked if they were for the Minister.\\n\\n\\\"We were told to come back when it was finished,\\\" said the man in the long coat.\\n\\n\\\"When what was finished, sir?\\\"\\n\\n\\\"The war. It is finished.\\\"\\n\\nThe messenger thought about it, put down the scuttle and went to see if there were more chairs.",
+  "ko": "대표단은 외투를 가져오라는 말을 들었고, 단원 하나는 자기보다 키 큰 사람의 외투를 빌려 입고 있었다. 그들은 해전 그림 아래의 복도에서 기다렸다. 사환이 석탄통을 들고 지나가다가 장관님을 뵈러 오셨느냐고 물었다.\\n\\n\\\"끝나면 다시 오라고 해서 왔네.\\\" 긴 외투를 입은 남자가 말했다.\\n\\n\\\"무엇이 끝나면 말씀입니까?\\\"\\n\\n\\\"전쟁 말일세. 끝났네.\\\"\\n\\n사환은 그 말을 곰곰이 생각하더니 석탄통을 내려놓고 의자가 더 있는지 알아보러 갔다."
+ },
+ "te_asia46.56.t": {
+  "en": "Fifty-One Seats of Fifty-Two",
+  "ko": "52석 중 51석"
+ },
+ "te_asia46.56.t_again": {
+  "en": "The Fighting Is Over",
+  "ko": "싸움은 끝났다"
+ },
+ "te_asia46.57.a": {
+  "en": "No party and no pardon without questions. Take him back.",
+  "ko": "당도 안 되고 심문 없는 사면도 안 되오. 돌려보내시오."
+ },
+ "te_asia46.57.b": {
+  "en": "Let them come out, and let them stand for election.",
+  "ko": "나오게 하고, 선거에 나서게 하시오."
+ },
+ "te_asia46.57.c": {
+  "en": "Arrest him at the edge of the jungle.",
+  "ko": "밀림 어귀에서 체포하시오."
+ },
+ "te_asia46.57.d": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and the British gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "ko": "친펑이 회담을 하러 밀림에서 나왔다. 그는 전임 서기장이 자금을 들고 달아난 뒤로 말라야의 공산주의자들을 이끌어 왔으며, 1945년에는 영국이 그에게 훈장을 주었다. 그의 병력은 다달이 줄고 있고 굶주려 있다. 당이 합법화되고 대원들이 심문받지 않고 집으로 갈 수 있다면 무기를 내려놓겠다고 한다. 제시된 사면안은 둘 다 허용하지 않는다. 그는 신변 안전을 약속받고 왔으며, 학교 건물 주위에는 경찰 400명이 있다."
+ },
+ "te_asia46.57.d_gbr": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and we gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "ko": "친펑이 회담을 하러 밀림에서 나왔다. 그는 전임 서기장이 자금을 들고 달아난 뒤로 말라야의 공산주의자들을 이끌어 왔으며, 1945년에는 우리가 그에게 훈장을 주었다. 그의 병력은 다달이 줄고 있고 굶주려 있다. 당이 합법화되고 대원들이 심문받지 않고 집으로 갈 수 있다면 무기를 내려놓겠다고 한다. 제시된 사면안은 둘 다 허용하지 않는다. 그는 신변 안전을 약속받고 왔으며, 학교 건물 주위에는 경찰 400명이 있다."
+ },
+ "te_asia46.57.f": {
+  "en": "They had put a blue cloth over the school tables. He wore a khaki shirt that someone had ironed badly and drank his orange squash in one go, and the major who had been in the jungle with him in the war pushed over his own glass. \\\"You have got thin, John,\\\" he said. \\\"You have got fat,\\\" said Chin Peng. They talked about a man called Itu, who had died. Then the door opened and the ministers came in, and everybody stood. \\\"Is it to be in English?\\\" somebody asked. It was, and he spoke slowly and corrected himself. By four o'clock they had come to the word surrender, and they did not get past it.",
+  "ko": "학교 책상에는 파란 천이 덮여 있었다. 그는 누군가 서툴게 다린 카키색 셔츠를 입고 오렌지 음료를 단숨에 들이켰고, 전쟁 때 그와 함께 밀림에 있었던 소령이 자기 잔을 밀어 주었다. \\\"말랐군, 존.\\\" 소령이 말했다. \\\"자네는 살이 쪘어.\\\" 친펑이 말했다. 그들은 이투라는 죽은 사내 이야기를 했다. 그때 문이 열리고 장관들이 들어왔고, 모두 일어섰다. \\\"영어로 합니까?\\\" 누군가 물었다. 영어였고, 그는 천천히 말하며 스스로 말을 고쳤다. 4시까지 그들은 항복이라는 낱말에 이르렀고, 거기서 더 나아가지 못했다."
+ },
+ "te_asia46.57.t": {
+  "en": "Tea at Baling",
+  "ko": "발링의 차"
+ },
+ "te_asia46.58.a": {
+  "en": "It is over. Let them have it.",
+  "ko": "끝났소. 그들이 갖게 하시오."
+ },
+ "te_asia46.58.b": {
+  "en": "Send everything, once, and hold on.",
+  "ko": "한 번만, 전부 보내고 버티시오."
+ },
+ "te_asia46.58.c": {
+  "en": "Talk to them, and give them places in the government.",
+  "ko": "그들과 대화하고, 정부에 자리를 주시오."
+ },
+ "te_asia46.58.d": {
+  "en": "The government of Malaya now holds the big towns, the railway by daylight and not much else. The estates have been abandoned one after another, and the tin dredges stand still. The police no longer answer from a third of their posts. The commanders say that they could hold on if they had everything that can be spared from elsewhere, and that this will not work a second time. The guerrillas have let it be known that they would talk, and that they would expect to be ministers.",
+  "ko": "말라야 정부가 지금 쥐고 있는 것은 큰 읍들과 낮 시간의 철도, 그 밖에는 별로 없다. 농장은 하나둘 버려졌고, 주석 준설선은 멈춰 섰다. 경찰 초소의 3분의 1은 더 이상 응답하지 않는다. 지휘관들은 다른 곳에서 뺄 수 있는 것을 모두 받으면 버틸 수 있으며, 이런 일은 두 번은 통하지 않을 것이라고 말한다. 게릴라는 회담에 응할 뜻이 있으며 장관 자리를 기대한다고 알려 왔다."
+ },
+ "te_asia46.58.f": {
+  "en": "Last entries in the station book at Kuala Kubu:\\n\\n0610. Mail for Ipoh not arrived.\\n0800. Ipoh asks where the mail is.\\n1115. Line dead north of us.\\n1300. Two hundred people on the platform for Kuala Lumpur. Have told them there is no train. They are staying.\\n1540. A train. It is the armored one, and it has no driver for the return. Mr. Pillai says that he drove a sugar engine once.\\n1605. Left with all aboard. Points set, lamps out, key under the usual stone.",
+  "ko": "쿠알라쿠부 역 일지의 마지막 기록:\\n\\n0610. 이포행 우편물 미도착.\\n0800. 이포에서 우편물 행방 문의.\\n1115. 북쪽 전화선 불통.\\n1300. 승강장에 쿠알라룸푸르행 승객 200명. 열차가 없다고 알렸으나 그대로 남아 있음.\\n1540. 열차 도착. 장갑 열차이며 돌아갈 기관사가 없음. 필라이 씨가 예전에 사탕수수 기관차를 몰아 본 적이 있다고 함.\\n1605. 전원 태우고 출발. 선로 전환기 맞춤, 등 소등, 열쇠는 늘 두는 돌 밑."
+ },
+ "te_asia46.58.t": {
+  "en": "The Roads Are Cut",
+  "ko": "길이 끊기다"
+ },
+ "te_asia46.59.a": {
+  "en": "End the Emergency tonight, curfew, passes and all.",
+  "ko": "오늘 밤 비상사태를 끝내시오. 통금이고 통행증이고 전부."
+ },
+ "te_asia46.59.b": {
+  "en": "Keep the emergency laws. We may need them.",
+  "ko": "비상법은 남겨 두시오. 필요할지도 모르오."
+ },
+ "te_asia46.59.d": {
+  "en": "The guerrillas in Malaya are beaten. A few hundred are left in the hills on the border with Siam, and their last large unit has come out of the swamps of Johore with its hands up. Most of the country is marked white on the police maps, which means no curfew and no rationing. The laws of the Emergency still let a man be held for two years without a trial. The police would like to keep them for a while.",
+  "ko": "말라야의 게릴라는 패배했다. 시암 접경의 산에 수백 명이 남아 있을 뿐이고, 마지막 대규모 부대는 손을 들고 조호르의 늪에서 나왔다. 경찰 지도에는 나라 대부분이 흰색으로 칠해져 있는데, 통행금지도 배급도 없다는 뜻이다. 비상사태법은 여전히 재판 없이 2년 동안 사람을 가둘 수 있게 한다. 경찰은 당분간 이 법을 두고 싶어 한다."
+ },
+ "te_asia46.59.f": {
+  "en": "\\\"I sold them rice. I may say it now, I suppose. Four years. They came to the wire at the corner where the lamp was broken, and I pushed it through in a bicycle tube. It wasn't politics. One of them was my cousin's boy, and the other had a gun. The lamp was mended, and then I stopped. Last week they took the wire down, and the men who took it down gave it to anyone who wanted it, for the chickens. So I have got the same wire. It goes around my chickens. The boy came out in March. He is very yellow, and he will not sleep under a roof.\\\"",
+  "ko": "\\\"그 사람들한테 쌀을 팔았어요. 이젠 말해도 되겠지요. 4년 동안요. 등이 깨진 모퉁이 철조망으로 오면, 자전거 튜브에 담아 밀어 넣어 줬어요. 정치 같은 게 아니었어요. 하나는 사촌네 아들이었고, 다른 하나는 총이 있었거든요. 등을 고치고 나서는 그만뒀어요. 지난주에 철조망을 걷었는데, 걷은 사람들이 닭장에 쓰라고 달라는 대로 나눠 줬어요. 그래서 저한테 그 철조망이 그대로 있어요. 닭장을 두르고 있지요. 그 애는 3월에 나왔어요. 얼굴이 아주 누렇고, 지붕 밑에서는 안 자려고 해요.\\\""
+ },
+ "te_asia46.59.t": {
+  "en": "White Areas",
+  "ko": "백색 지역"
+ },
+ "te_asia46.6.a": {
+  "en": "Hold an election this spring, and let them vote on us.",
+  "ko": "올봄에 선거를 치러 우리를 심판하게 한다."
+ },
+ "te_asia46.6.b": {
+  "en": "The companies may let the organizers go.",
+  "ko": "기업이 조직가들을 내보내도 좋다."
+ },
+ "te_asia46.6.c": {
+  "en": "Give each works a council where both sides sit.",
+  "ko": "사업장마다 양측이 함께 앉는 협의회를 둔다."
+ },
+ "te_asia46.6.d": {
+  "en": "The Americans have forbidden the general strike a few hours before it was to begin. The head of the strike committee was taken to the radio station and read out the order himself. He was in tears, and he ended by telling the workers to take one step back and two forward. The trains are running this morning. The unions blame the cabinet, and the employers think that the moment has come to be rid of the organizers.",
+  "ko": "미국인들이 총파업이 시작되기 몇 시간 전에 이를 금지했다. 파업 위원장은 방송국으로 끌려가 직접 명령을 낭독했다. 그는 눈물을 흘렸고, 노동자들에게 일보 후퇴하고 이보 전진하자는 말로 끝맺었다. 오늘 아침 열차는 달리고 있다. 노조는 내각을 탓하고, 경영자들은 조직가들을 쫓아낼 때가 왔다고 여긴다."
+ },
+ "te_asia46.6.f": {
+  "en": "\\\"I was in the shed with my hand on the rake, and somebody shouted to be quiet for the radio. It was his voice, but he sounded as if he had a cold. When he said the word obey, old Mori took off his cap and put it on again. Nobody said anything about it. Then the foreman looked at the clock, and it was twenty to ten, and the Osaka goods was due out at ten. So we built the fire up again. It takes three hours to do it properly. We did it in the time we had.\\\"",
+  "ko": "\\\"갈퀴를 손에 들고 차고에 있는데, 누가 라디오를 듣게 조용히 하라고 소리쳤어. 위원장 목소리였는데, 감기에 걸린 것 같더군. 그가 '복종'이라는 말을 했을 때 모리 영감이 모자를 벗었다가 다시 썼어. 아무도 거기에 대해 말하지 않았지. 그러고는 반장이 시계를 봤는데, 열 시 이십 분 전이었고, 오사카행 화물은 열 시에 나가야 했어. 그래서 다시 불을 지폈지. 제대로 하려면 세 시간이 걸려. 우리는 주어진 시간 안에 해냈어.\\\""
+ },
+ "te_asia46.6.t": {
+  "en": "One Step Back",
+  "ko": "일보 후퇴"
+ },
+ "te_asia46.60.a": {
+  "en": "One people. Three parties will share the government.",
+  "ko": "하나의 민족. 세 당이 정부를 함께 꾸리시오."
+ },
+ "te_asia46.60.b": {
+  "en": "The land was Malay first, and the law will say so.",
+  "ko": "이 땅은 먼저 말레이인의 것이었고, 법도 그렇게 정할 것이오."
+ },
+ "te_asia46.60.c": {
+  "en": "Land for the landless. Clear the jungle and plant it.",
+  "ko": "땅 없는 이에게 땅을. 밀림을 개간해 심으시오."
+ },
+ "te_asia46.60.d": {
+  "en": "Malaya is independent. Seven times this morning the prime minister called out the word for freedom, and seven times the crowd called it back. The country lives by rubber and tin, whose prices are set in London and New York. A little more than two in five of its people are Malays and about as many are Chinese, and the constitution has to say who may own land, who may join the civil service and which language goes on the stamps.",
+  "ko": "말라야가 독립했다. 오늘 아침 총리는 자유를 뜻하는 말을 일곱 번 외쳤고, 군중은 일곱 번 화답했다. 이 나라는 고무와 주석으로 먹고사는데, 그 값은 런던과 뉴욕에서 정해진다. 국민의 5분의 2 남짓이 말레이인이고 중국인도 그만큼이며, 헌법은 누가 땅을 가질 수 있는지, 누가 공무원이 될 수 있는지, 우표에 어느 말을 쓸지를 정해야 한다."
+ },
+ "te_asia46.60.f": {
+  "en": "It had rained since four in the morning, and the grass of the new stadium was under water. The band had been told to play whatever happened. A boy of nine was sitting on his uncle's shoulders with a paper flag, and the red had run into the white. \\\"How many times is he going to shout it?\\\" he asked. \\\"I don't know,\\\" said his uncle. \\\"Until they are sure.\\\" The man in front of them wore a songkok wrapped in a plastic bag. He turned around to say that it would be seven. He had been at the rehearsal, he said, and it had been seven there too, but nobody had answered.",
+  "ko": "새벽 4시부터 비가 내려 새 경기장의 잔디는 물에 잠겨 있었다. 악대는 무슨 일이 있어도 연주하라는 말을 들었다. 아홉 살 소년이 종이 깃발을 들고 삼촌의 어깨에 앉아 있었는데, 빨간색이 흰색으로 번져 있었다. \\\"몇 번이나 외칠 거예요?\\\" 소년이 물었다. \\\"모르겠다.\\\" 삼촌이 말했다. \\\"확실해질 때까지겠지.\\\" 앞에 선 남자는 송콕을 비닐봉지로 싸서 쓰고 있었다. 그는 돌아보며 일곱 번일 거라고 말했다. 예행연습에 가 봤는데 거기서도 일곱 번이었고, 다만 아무도 대답하지 않았다는 것이다."
+ },
+ "te_asia46.60.t": {
+  "en": "Merdeka",
+  "ko": "므르데카"
+ },
+ "te_asia46.7.a": {
+  "en": "Get the factories going. Japan should be our workshop in Asia.",
+  "ko": "공장을 돌린다. 일본은 아시아의 우리 작업장이 되어야 한다."
+ },
+ "te_asia46.7.b": {
+  "en": "Finish what we began, and break up the trusts.",
+  "ko": "시작한 일을 끝내고 재벌을 해체한다."
+ },
+ "te_asia46.7.c": {
+  "en": "Neither. It is time to make peace and go home.",
+  "ko": "둘 다 아니다. 강화를 맺고 돌아갈 때다."
+ },
+ "te_asia46.7.d": {
+  "en": "We came to Japan to take away its power to make war, and to break up the great companies that had supplied it. That has cost us a grant of food and raw material every year, and Japan still cannot pay its way. The planning staff at the State Department want to stop breaking companies up and to get the factories going, so that Japan can stand on its own against the Soviet Union. The officers who wrote the reforms say that we would be putting the old owners back in their chairs.",
+  "ko": "우리는 전쟁을 일으킬 일본의 힘을 없애고, 그 힘을 뒷받침한 거대 기업들을 해체하러 일본에 왔다. 그 때문에 해마다 식량과 원자재 원조가 들었고, 일본은 아직도 자립하지 못한다. 국무부 기획 담당자들은 기업 해체를 멈추고 공장을 돌려 일본이 스스로 서서 소련에 맞설 수 있기를 바란다. 개혁안을 쓴 장교들은 옛 주인들을 제자리에 다시 앉히는 셈이라고 말한다."
+ },
+ "te_asia46.7.f": {
+  "en": "Remarks heard in the officers' mess of the Dai-Ichi building.\\n\\n\\\"There were three hundred and twenty-five companies on my list in February. I am told that I may keep eleven.\\\"\\n\\n\\\"My wife's brother makes looms in Lowell. He would like to know whose side we are on.\\\"\\n\\n\\\"You can't have a poor ally. You can have a poor enemy, and that works for about ten years.\\\"\\n\\n\\\"I have spent two years teaching them about trusts, and they took very good notes.\\\"",
+  "ko": "다이이치 빌딩 장교 식당에서 들은 말들.\\n\\n\\\"2월에 내 명단에는 회사가 325곳 있었어. 이제는 11곳만 남겨도 된다더군.\\\"\\n\\n\\\"처남이 로웰에서 직기를 만드는데, 우리가 누구 편인지 알고 싶어 해.\\\"\\n\\n\\\"가난한 동맹은 둘 수 없어. 가난한 적은 둘 수 있지. 그것도 한 10년 정도지만.\\\"\\n\\n\\\"2년 동안 트러스트가 뭔지 가르쳤더니, 필기를 아주 잘하더라고.\\\""
+ },
+ "te_asia46.7.t": {
+  "en": "What the Occupation Is For",
+  "ko": "점령의 목적"
+ },
+ "te_asia46.8.a": {
+  "en": "Balance the books this year, all of it.",
+  "ko": "올해 안에 장부의 균형을 모두 맞춘다."
+ },
+ "te_asia46.8.b": {
+  "en": "Balance them over three years.",
+  "ko": "3년에 걸쳐 균형을 맞춘다."
+ },
+ "te_asia46.8.c": {
+  "en": "Thank the banker and keep the loans flowing.",
+  "ko": "은행가에게 감사하고 대출은 계속한다."
+ },
+ "te_asia46.8.d": {
+  "en": "Prices in Japan have risen without a stop since the surrender. The Americans have sent us a banker from Detroit, and he says that our economy walks on two stilts, one of American aid and one of subsidies, and that both must be sawn off. He wants the budget balanced this year, the state bank's loans to industry stopped, and one rate for the yen, 360 to the dollar. The railways alone would have to let go of nearly a hundred thousand people.",
+  "ko": "일본의 물가는 항복 이후 쉬지 않고 올랐다. 미국인들은 우리에게 디트로이트의 은행가를 보냈는데, 그는 우리 경제가 미국의 원조와 보조금이라는 두 개의 죽마를 타고 걸으며 둘 다 잘라 내야 한다고 말한다. 그는 올해 안에 예산의 균형을 맞추고, 국가은행의 산업 대출을 중단하며, 환율을 1달러 360엔 하나로 정하기를 원한다. 철도만 해도 10만 명 가까이를 내보내야 할 것이다."
+ },
+ "te_asia46.8.f": {
+  "en": "To my brother in Sendai. The new minister read out the budget on Monday, and it was the first I have ever seen with more on the left side of the page than on the right. We in the bureau went out and had a drink on it. On Tuesday the list came down for our own building. I have been spared, since I am needed to write the letters to the others. The rate is to be 360, and a shipper whom I know here did not even complain. He said that for three years every parcel had its own rate and he had needed a man only for that. The man is on the list too. Please keep the radishes for us.",
+  "ko": "센다이의 형님께. 월요일에 새 대신이 예산을 낭독했는데, 장부 왼쪽이 오른쪽보다 많은 예산은 처음 보았습니다. 우리 국 사람들은 나가서 그 일로 한잔했습니다. 화요일에 우리 청사의 명단이 내려왔습니다. 저는 남게 되었습니다. 다른 이들에게 보낼 통지문을 쓸 사람이 필요하다더군요. 환율은 360이 된다는데, 여기서 아는 선적업자는 불평조차 하지 않았습니다. 3년 동안 소포마다 환율이 따로 있어 그것만 맡는 사람이 필요했다더군요. 그 사람도 명단에 있습니다. 무는 우리 몫으로 남겨 두십시오."
+ },
+ "te_asia46.8.t": {
+  "en": "The Banker from Detroit",
+  "ko": "디트로이트에서 온 은행가"
+ },
+ "te_asia46.9.a": {
+  "en": "Raise the reserve. They are policemen if we say so.",
+  "ko": "예비대를 창설한다. 우리가 경찰이라면 경찰이다."
+ },
+ "te_asia46.9.b": {
+  "en": "Japan has had enough of uniforms. We decline.",
+  "ko": "일본은 제복이라면 지긋지긋하다. 거절한다."
+ },
+ "te_asia46.9.c": {
+  "en": "If we need an army, we should call it one.",
+  "ko": "군대가 필요하다면 군대라고 불러야 한다."
+ },
+ "te_asia46.9.d": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. The recruiting offices expect five men for every place. The left calls it an army with its cap on backward.",
+  "ko": "일본을 지키던 미군 사단이 다른 곳에 필요해졌고, 연합군 총사령부는 일본인 7만 5천 명이 그 주둔지를 넘겨받기를 원한다. 이들은 경찰예비대라 불릴 것이다. 병영에서 생활하고 미국제 카빈총을 메고 대대 단위로 훈련하며, 훈련에 쓸 전차는 특수 차량이라 부른다. 모집소는 한 자리에 다섯 명이 몰릴 것으로 예상한다. 좌파는 모자를 거꾸로 쓴 군대라고 부른다."
+ },
+ "te_asia46.9.d_const": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. Article 9 of our constitution says that Japan will never keep land, sea or air forces. The left asks how a policeman comes to need a tank.",
+  "ko": "일본을 지키던 미군 사단이 다른 곳에 필요해졌고, 연합군 총사령부는 일본인 7만 5천 명이 그 주둔지를 넘겨받기를 원한다. 이들은 경찰예비대라 불릴 것이다. 병영에서 생활하고 미국제 카빈총을 메고 대대 단위로 훈련하며, 훈련에 쓸 전차는 특수 차량이라 부른다. 우리 헌법 제9조는 일본이 결코 육해공군을 두지 않는다고 말한다. 좌파는 경찰관에게 왜 전차가 필요하냐고 묻는다."
+ },
+ "te_asia46.9.f": {
+  "en": "Instructions to recruiting stations:\\n\\nApplicants are to be addressed as policemen, and the word soldier is not to be used.\\nMen who held a commission in the old army are not to be taken for the present. If one applies, take his address.\\nThe boots supplied are American. If they do not fit, two pairs of socks may be issued.\\nReporters will ask what the reserve is for. It is for keeping order at home.\\nThe retirement grant after two years' service is 60,000 yen. This is to be put on the poster in larger type than the rest.",
+  "ko": "모집소 지침:\\n\\n지원자는 경찰관이라 부르고, 군인이라는 말은 쓰지 말 것.\\n옛 군대의 장교였던 자는 당분간 받지 말 것. 지원하면 주소를 받아 둘 것.\\n지급하는 군화는 미국제임. 맞지 않으면 양말 두 켤레를 지급해도 됨.\\n기자들은 예비대가 무엇을 위한 것이냐고 물을 것임. 국내 치안 유지를 위한 것임.\\n2년 복무 후 퇴직금은 6만 엔임. 벽보에 다른 내용보다 큰 글씨로 넣을 것."
+ },
+ "te_asia46.9.t": {
+  "en": "Seventy-Five Thousand Policemen",
+  "ko": "7만 5천 명의 경찰"
+ },
+ "te_asia46_april_election": {
+  "en": "An Election in the Spring",
+  "ko": "봄 선거"
+ },
+ "te_asia46_april_election_desc": {
+  "en": "The government has asked the voters what they think of it.",
+  "ko": "정부가 유권자들에게 정부를 어떻게 생각하는지 물었습니다."
+ },
+ "te_asia46_army_in_the_passes": {
+  "en": "Battalions in the Mountains",
+  "ko": "산악 지대의 대대"
+ },
+ "te_asia46_army_in_the_passes_desc": {
+  "en": "Our army fights above the snow line, and all its supplies go up by mule.",
+  "ko": "우리 군은 설선 위에서 싸우며, 모든 보급품은 노새에 실려 올라갑니다."
+ },
+ "te_asia46_army_on_the_line": {
+  "en": "An Army on the Line",
+  "ko": "전선에 선 군대"
+ },
+ "te_asia46_army_on_the_line_desc": {
+  "en": "Our divisions have dug in for good along the line through Kashmir.",
+  "ko": "우리 사단들은 카슈미르를 가로지르는 선을 따라 아예 참호를 파고 눌러앉았습니다."
+ },
+ "te_asia46_balanced_budget": {
+  "en": "A Balanced Budget",
+  "ko": "균형 예산"
+ },
+ "te_asia46_balanced_budget_desc": {
+  "en": "The government spends no more than it takes in, and has let go of everyone it could not pay.",
+  "ko": "정부는 거둬들이는 것 이상 쓰지 않으며, 봉급을 줄 수 없는 사람은 모두 내보냈습니다."
+ },
+ "te_asia46_budget_by_steps": {
+  "en": "A Budget in Three Steps",
+  "ko": "3단계 예산"
+ },
+ "te_asia46_budget_by_steps_desc": {
+  "en": "The government cuts its spending a little each year.",
+  "ko": "정부가 해마다 지출을 조금씩 줄입니다."
+ },
+ "te_asia46_camps_and_seed": {
+  "en": "Seed, Tents and Doctors",
+  "ko": "종자, 천막, 의사"
+ },
+ "te_asia46_camps_and_seed_desc": {
+  "en": "The army runs relief camps in the districts where people were driven out.",
+  "ko": "사람들이 쫓겨난 지역에서 군이 구호소를 운영합니다."
+ },
+ "te_asia46_constitution_with_a_door": {
+  "en": "A Constitution with a Door in It",
+  "ko": "문이 하나 달린 헌법"
+ },
+ "te_asia46_constitution_with_a_door_desc": {
+  "en": "The constitution gives power to parliament, and a few words in it leave room for an army.",
+  "ko": "헌법은 의회에 권력을 주며, 그 안의 몇 마디가 군대를 둘 여지를 남깁니다."
+ },
+ "te_asia46_easy_credit": {
+  "en": "Easy Credit",
+  "ko": "손쉬운 신용"
+ },
+ "te_asia46_easy_credit_desc": {
+  "en": "The state bank goes on lending to industry, and prices go on rising.",
+  "ko": "국가은행은 계속 산업에 대출해 주고, 물가는 계속 오릅니다."
+ },
+ "te_asia46_emergency_powers": {
+  "en": "Emergency Laws",
+  "ko": "비상 법령"
+ },
+ "te_asia46_emergency_powers_desc": {
+  "en": "The police may still hold a suspect for two years without a trial.",
+  "ko": "경찰은 여전히 용의자를 재판 없이 2년 동안 구금할 수 있습니다."
+ },
+ "te_asia46_emperor_accused": {
+  "en": "The Emperor Accused",
+  "ko": "고발당한 천황"
+ },
+ "te_asia46_emperor_accused_desc": {
+  "en": "The tribunal's judgment names the emperor among those who are guilty of the war.",
+  "ko": "재판소의 판결문은 전쟁의 죄가 있는 자들 가운데 천황의 이름을 올렸습니다."
+ },
+ "te_asia46_end_in_sight": {
+  "en": "An End in Sight",
+  "ko": "보이는 끝"
+ },
+ "te_asia46_end_in_sight_desc": {
+  "en": "The Americans have said that they will make peace and go home.",
+  "ko": "미국은 평화 조약을 맺고 돌아가겠다고 말했습니다."
+ },
+ "te_asia46_estates_attacked": {
+  "en": "Estates under Attack",
+  "ko": "공격받는 농장"
+ },
+ "te_asia46_estates_attacked_desc": {
+  "en": "Guerrillas slash the rubber trees, burn the smokehouses and shoot at the tin dredges.",
+  "ko": "게릴라가 고무나무를 베고, 훈연장을 불태우고, 주석 준설선에 총을 쏩니다."
+ },
+ "te_asia46_farmers_go_home": {
+  "en": "Soldiers Home for the Planting",
+  "ko": "파종하러 돌아간 병사들"
+ },
+ "te_asia46_farmers_go_home_desc": {
+  "en": "Men who fought in Kashmir are back in their fields.",
+  "ko": "카슈미르에서 싸운 사람들이 자기 밭으로 돌아왔습니다."
+ },
+ "te_asia46_friend_of_neutral_japan": {
+  "en": "A Friend of Neutral Japan",
+  "ko": "중립 일본의 벗"
+ },
+ "te_asia46_friend_of_neutral_japan_desc": {
+  "en": "We tell Asia that Japan could have had peace without foreign bases.",
+  "ko": "우리는 일본이 외국 기지 없이 평화를 얻을 수도 있었다고 아시아에 알립니다."
+ },
+ "te_asia46_general_strike": {
+  "en": "The General Strike",
+  "ko": "총파업"
+ },
+ "te_asia46_general_strike_desc": {
+  "en": "Trains, post offices, schools and mines have stopped all over Japan.",
+  "ko": "일본 전역에서 기차, 우체국, 학교, 광산이 멈췄습니다."
+ },
+ "te_asia46_holiday_for_peace": {
+  "en": "A Wreath for Hiroshima",
+  "ko": "히로시마에 바치는 화환"
+ },
+ "te_asia46_holiday_for_peace_desc": {
+  "en": "We marked the end of the occupation by speaking for peace.",
+  "ko": "우리는 평화를 말하며 점령의 끝을 기렸습니다."
+ },
+ "te_asia46_home_guard": {
+  "en": "A Home Guard in Every Village",
+  "ko": "마을마다 향토방위대"
+ },
+ "te_asia46_home_guard_desc": {
+  "en": "Volunteers drill with sticks and old rifles in case India's army marches on us.",
+  "ko": "인도군이 우리에게 진격해 올 경우에 대비해 지원자들이 막대기와 낡은 소총으로 훈련합니다."
+ },
+ "te_asia46_imposed_constitution": {
+  "en": "The Occupiers’ Constitution",
+  "ko": "점령자의 헌법"
+ },
+ "te_asia46_imposed_constitution_desc": {
+  "en": "Everybody knows that the constitution was written in English and that our ministers refused it.",
+  "ko": "헌법이 영어로 쓰였고 우리 대신들이 이를 거부했다는 것은 누구나 압니다."
+ },
+ "te_asia46_jungle_brigades": {
+  "en": "Brigades in the Jungle",
+  "ko": "밀림의 여단"
+ },
+ "te_asia46_jungle_brigades_desc": {
+  "en": "More soldiers patrol the jungle of Malaya than the budget foresaw.",
+  "ko": "예산에서 내다본 것보다 많은 병사가 말라야의 밀림을 순찰합니다."
+ },
+ "te_asia46_kashmir_bar": {
+  "en": "India's Hold on Kashmir",
+  "ko": "인도의 카슈미르 장악력"
+ },
+ "te_asia46_kashmir_bar_desc": {
+  "en": "The bar shows how much of Kashmir India holds, from 0 to 100. Its effort raises the bar, and Pakistan's effort lowers it.",
+  "ko": "이 막대는 인도가 카슈미르를 얼마나 장악하고 있는지를 0에서 100까지로 보여 줍니다. 인도의 투입 노력은 막대를 올리고, 파키스탄의 투입 노력은 막대를 내립니다."
+ },
+ "te_asia46_kashmir_less_button": {
+  "en": "Bring Men Home from Kashmir",
+  "ko": "카슈미르 병력 철수"
+ },
+ "te_asia46_kashmir_less_button_desc": {
+  "en": "We take a brigade out of the hills. After this we cannot change our effort for five months.",
+  "ko": "산악 지대에서 여단 하나를 뺍니다. 그 후 5개월 동안은 투입 노력을 바꿀 수 없습니다."
+ },
+ "te_asia46_kashmir_more_button": {
+  "en": "Send More Men to Kashmir",
+  "ko": "카슈미르 증파"
+ },
+ "te_asia46_kashmir_more_button_desc": {
+  "en": "We put another brigade into the hills. After this we cannot change our effort for five months.",
+  "ko": "산악 지대에 여단 하나를 더 투입합니다. 그 후 5개월 동안은 투입 노력을 바꿀 수 없습니다."
+ },
+ "te_asia46_kashmir_talks_button": {
+  "en": "Offer a Cease-Fire",
+  "ko": "정전 제안"
+ },
+ "te_asia46_kashmir_talks_button_desc": {
+  "en": "We offer to stop shooting where the two armies stand.",
+  "ko": "두 군대가 서 있는 자리에서 사격을 멈추자고 제안합니다."
+ },
+ "te_asia46_kashmir_war_name": {
+  "en": "War over Kashmir",
+  "ko": "카슈미르 전쟁"
+ },
+ "te_asia46_land_to_the_tiller": {
+  "en": "Land to the Tiller",
+  "ko": "땅은 농부에게로"
+ },
+ "te_asia46_land_to_the_tiller_desc": {
+  "en": "The state has bought the landlords' fields and sold them to the people who plow them.",
+  "ko": "국가가 지주의 밭을 사들여 그 밭을 가는 사람들에게 팔았습니다."
+ },
+ "te_asia46_malay_places": {
+  "en": "Places Kept for Malays",
+  "ko": "말레이인 몫의 자리"
+ },
+ "te_asia46_malay_places_desc": {
+  "en": "The constitution keeps land and most posts in the civil service for Malays.",
+  "ko": "헌법은 토지와 공무원직 대부분을 말레이인의 몫으로 남겨 둡니다."
+ },
+ "te_asia46_malay_regiment": {
+  "en": "Malay Regiment",
+  "ko": "말레이 연대"
+ },
+ "te_asia46_malaya_amnesty_button": {
+  "en": "Offer an Amnesty",
+  "ko": "사면 제안"
+ },
+ "te_asia46_malaya_amnesty_button_desc": {
+  "en": "Aircraft drop safe-conduct passes over the jungle for anyone who wants to come out.",
+  "ko": "밖으로 나오려는 사람이면 누구나 쓸 수 있는 안전 통행증을 비행기로 밀림에 뿌립니다."
+ },
+ "te_asia46_malaya_bar": {
+  "en": "The Government's Hold on Malaya",
+  "ko": "정부의 말라야 장악력"
+ },
+ "te_asia46_malaya_bar_desc": {
+  "en": "The bar shows how much of Malaya the government holds, from 0 to 100.",
+  "ko": "이 막대는 정부가 말라야를 얼마나 장악하고 있는지를 0에서 100까지로 보여 줍니다."
+ },
+ "te_asia46_malaya_less_button": {
+  "en": "Bring Battalions Home",
+  "ko": "대대 철수"
+ },
+ "te_asia46_malaya_less_button_desc": {
+  "en": "We leave more of the work to the police. After this we cannot change our effort for eight months.",
+  "ko": "더 많은 임무를 경찰에 맡깁니다. 그 후 8개월 동안은 투입 노력을 바꿀 수 없습니다."
+ },
+ "te_asia46_malaya_more_button": {
+  "en": "Send More Battalions",
+  "ko": "대대 증파"
+ },
+ "te_asia46_malaya_more_button_desc": {
+  "en": "We send more troops into the jungle. After this we cannot change our effort for eight months.",
+  "ko": "밀림에 병력을 더 보냅니다. 그 후 8개월 동안은 투입 노력을 바꿀 수 없습니다."
+ },
+ "te_asia46_malaya_promise_button": {
+  "en": "Promise Independence",
+  "ko": "독립 약속"
+ },
+ "te_asia46_malaya_promise_button_desc": {
+  "en": "We tell Malaya that it will govern itself, and take that argument away from the guerrillas.",
+  "ko": "말라야에 스스로 다스리게 될 것이라고 알려, 게릴라에게서 그 명분을 빼앗습니다."
+ },
+ "te_asia46_men_out_of_the_jungle": {
+  "en": "Men out of the Jungle",
+  "ko": "밀림에서 나온 사람들"
+ },
+ "te_asia46_men_out_of_the_jungle_desc": {
+  "en": "Former guerrillas sit on town councils beside the policemen who hunted them.",
+  "ko": "전직 게릴라들이 자신들을 쫓던 경찰과 나란히 읍의회에 앉아 있습니다."
+ },
+ "te_asia46_name_abdul_rahman": {
+  "en": "Abdul Rahman",
+  "ko": "압둘 라만"
+ },
+ "te_asia46_name_chin": {
+  "en": "Chin",
+  "ko": "친"
+ },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "ko": "칸"
+ },
+ "te_asia46_name_osman_ali": {
+  "en": "Osman Ali",
+  "ko": "오스만 알리"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "ko": "펑"
+ },
+ "te_asia46_name_tunku": {
+  "en": "Tunku",
+  "ko": "툰쿠"
+ },
+ "te_asia46_nation_in_mourning": {
+  "en": "A Nation in Mourning",
+  "ko": "애도하는 나라"
+ },
+ "te_asia46_nation_in_mourning_desc": {
+  "en": "Millions lined the river as Gandhi's ashes were given to the water.",
+  "ko": "간디의 유골이 물에 뿌려질 때 수백만 명이 강가에 늘어섰습니다."
+ },
+ "te_asia46_new_army": {
+  "en": "A New Army",
+  "ko": "새 군대"
+ },
+ "te_asia46_new_army_desc": {
+  "en": "Japan has an army again, and calls it one.",
+  "ko": "일본은 다시 군대를 가졌고, 그것을 군대라고 부릅니다."
+ },
+ "te_asia46_nizams_army": {
+  "en": "Hyderabad State Forces",
+  "ko": "하이데라바드 번왕국군"
+ },
+ "te_asia46_nizams_writ": {
+  "en": "The Nizam’s Writ",
+  "ko": "니잠의 통치권"
+ },
+ "te_asia46_nizams_writ_desc": {
+  "en": "For a year Hyderabad keeps its own laws, coins and customs posts.",
+  "ko": "하이데라바드는 1년 동안 자체 법률과 화폐, 세관을 유지합니다."
+ },
+ "te_asia46_no_soldiers": {
+  "en": "No More Soldiers",
+  "ko": "더는 군인은 없다"
+ },
+ "te_asia46_no_soldiers_desc": {
+  "en": "We told the Americans that Japan raises no troops for anyone.",
+  "ko": "우리는 일본이 누구를 위해서도 군대를 일으키지 않는다고 미국에 알렸습니다."
+ },
+ "te_asia46_old_constitution": {
+  "en": "The Old Constitution, Mended",
+  "ko": "손질한 옛 헌법"
+ },
+ "te_asia46_old_constitution_desc": {
+  "en": "Japan's cabinet has patched the constitution of 1889, and the parties of the left call it a fraud.",
+  "ko": "일본 내각이 1889년의 헌법을 땜질했고, 좌파 정당들은 이를 사기라고 부릅니다."
+ },
+ "te_asia46_one_man_in_charge": {
+  "en": "One Man in Charge",
+  "ko": "한 사람의 지휘"
+ },
+ "te_asia46_one_man_in_charge_desc": {
+  "en": "One general commands the army, the police and the government in Malaya.",
+  "ko": "장군 한 명이 말라야의 군과 경찰, 정부를 지휘합니다."
+ },
+ "te_asia46_open_for_trade": {
+  "en": "Open for Trade",
+  "ko": "무역 개방"
+ },
+ "te_asia46_open_for_trade_desc": {
+  "en": "Our merchants sell abroad under their own flag again.",
+  "ko": "우리 상인들이 다시 자국 깃발을 달고 해외에 물건을 팝니다."
+ },
+ "te_asia46_open_talks_button": {
+  "en": "Start on a Peace Treaty",
+  "ko": "평화 조약 준비 착수"
+ },
+ "te_asia46_open_talks_button_desc": {
+  "en": "We decide now what a peace with Japan should look like, without waiting for 1951.",
+  "ko": "1951년까지 기다리지 않고, 일본과의 평화가 어떤 모습이어야 할지 지금 결정합니다."
+ },
+ "te_asia46_orders_shared_out": {
+  "en": "Work for Small Shops",
+  "ko": "작은 공장의 일감"
+ },
+ "te_asia46_orders_shared_out_desc": {
+  "en": "Thousands of family workshops sew and weld for the armies in Korea.",
+  "ko": "수천 곳의 가족 공장이 한국의 군대를 위해 재봉하고 용접합니다."
+ },
+ "te_asia46_peace_constitution": {
+  "en": "The Peace Constitution",
+  "ko": "평화 헌법"
+ },
+ "te_asia46_peace_constitution_desc": {
+  "en": "Parliament is the highest power, and Japan has given up war.",
+  "ko": "의회가 최고 권력 기관이며, 일본은 전쟁을 포기했습니다."
+ },
+ "te_asia46_peace_in_delhi": {
+  "en": "Peace in Delhi",
+  "ko": "델리의 평화"
+ },
+ "te_asia46_peace_in_delhi_desc": {
+  "en": "Committees of Hindus, Sikhs and Muslims walk the streets of Delhi together every evening.",
+  "ko": "힌두교도, 시크교도, 무슬림으로 꾸린 위원회가 저녁마다 함께 델리의 거리를 돕니다."
+ },
+ "te_asia46_plaza_cleared": {
+  "en": "The Plaza Cleared",
+  "ko": "비워진 광장"
+ },
+ "te_asia46_plaza_cleared_desc": {
+  "en": "Many people remember who was hurt in front of the palace.",
+  "ko": "많은 사람이 궁성 앞에서 누가 다쳤는지 기억합니다."
+ },
+ "te_asia46_police_reserve": {
+  "en": "The Police Reserve",
+  "ko": "경찰예비대"
+ },
+ "te_asia46_police_reserve_desc": {
+  "en": "75,000 men live in barracks, drill with carbines and are called policemen.",
+  "ko": "75,000명이 병영에서 살고 카빈총으로 훈련하며 경찰이라 불립니다."
+ },
+ "te_asia46_powers_returned": {
+  "en": "Powers Given Back",
+  "ko": "돌려받은 권한"
+ },
+ "te_asia46_powers_returned_desc": {
+  "en": "The ministries in Tokyo can pass most laws without an American stamp.",
+  "ko": "도쿄의 각 성은 미국의 도장 없이도 대부분의 법률을 통과시킬 수 있습니다."
+ },
+ "te_asia46_press_for_peace_button": {
+  "en": "Ask Washington for a Date",
+  "ko": "워싱턴에 일정 요청"
+ },
+ "te_asia46_press_for_peace_button_desc": {
+  "en": "We send an envoy to ask when the occupation will end.",
+  "ko": "점령이 언제 끝날지 묻기 위해 특사를 보냅니다."
+ },
+ "te_asia46_purged_men_return": {
+  "en": "The Purged Men Return",
+  "ko": "돌아온 추방자들"
+ },
+ "te_asia46_purged_men_return_desc": {
+  "en": "Officials who were barred after the surrender are back at their desks.",
+  "ko": "항복 후 공직에서 추방되었던 관리들이 책상으로 돌아왔습니다."
+ },
+ "te_asia46_quiet_yards": {
+  "en": "Quiet Yards",
+  "ko": "조용해진 작업장"
+ },
+ "te_asia46_quiet_yards_desc": {
+  "en": "The companies have dismissed the men who organized the strike.",
+  "ko": "회사들이 파업을 조직한 사람들을 해고했습니다."
+ },
+ "te_asia46_rents_capped": {
+  "en": "A Cap on Rents",
+  "ko": "소작료 상한"
+ },
+ "te_asia46_rents_capped_desc": {
+  "en": "The law says how much of the rice a landlord may take.",
+  "ko": "지주가 쌀을 얼마나 가져갈 수 있는지 법으로 정합니다."
+ },
+ "te_asia46_roads_closed": {
+  "en": "The Roads Are Closed",
+  "ko": "봉쇄된 길"
+ },
+ "te_asia46_roads_closed_desc": {
+  "en": "India lets no food, fuel or salt into Hyderabad.",
+  "ko": "인도는 식량도 연료도 소금도 하이데라바드에 들여보내지 않습니다."
+ },
+ "te_asia46_searches_in_delhi": {
+  "en": "Searches at the Gate",
+  "ko": "문 앞의 수색"
+ },
+ "te_asia46_searches_in_delhi_desc": {
+  "en": "The police search everyone who comes to Gandhi's prayers, and his followers complain.",
+  "ko": "경찰이 간디의 기도회에 오는 사람을 모두 수색하고, 간디의 추종자들은 불평합니다."
+ },
+ "te_asia46_soldiers_in_the_villages": {
+  "en": "Soldiers in the Villages",
+  "ko": "마을의 병사들"
+ },
+ "te_asia46_soldiers_in_the_villages_desc": {
+  "en": "The army is searching the villages of Telangana one after another.",
+  "ko": "군이 텔랑가나의 마을들을 차례로 수색하고 있습니다."
+ },
+ "te_asia46_special_orders": {
+  "en": "Special Orders",
+  "ko": "특수 발주"
+ },
+ "te_asia46_special_orders_desc": {
+  "en": "Our factories work day and night for the armies in Korea.",
+  "ko": "우리 공장들이 한국의 군대를 위해 밤낮으로 일합니다."
+ },
+ "te_asia46_subversion_law": {
+  "en": "The Law against Subversion",
+  "ko": "파괴 활동 방지법"
+ },
+ "te_asia46_subversion_law_desc": {
+  "en": "The government may dissolve a group that it thinks is planning violence.",
+  "ko": "정부는 폭력을 꾀한다고 판단한 단체를 해산할 수 있습니다."
+ },
+ "te_asia46_three_parties": {
+  "en": "Three Parties, One Government",
+  "ko": "세 정당, 하나의 정부"
+ },
+ "te_asia46_three_parties_desc": {
+  "en": "Malay, Chinese and Indian ministers sit in one cabinet.",
+  "ko": "말레이인, 중국인, 인도인 장관이 한 내각에 앉아 있습니다."
+ },
+ "te_asia46_treaty_japan": {
+  "en": "Japanese-American Security Treaty",
+  "ko": "미일 안전 보장 조약"
+ },
+ "te_asia46_treaty_malaya": {
+  "en": "Anglo-Malayan Defence Agreement",
+  "ko": "영국-말라야 방위 협정"
+ },
+ "te_asia46_troops_come_home": {
+  "en": "Troops Come Home",
+  "ko": "귀환하는 부대"
+ },
+ "te_asia46_troops_come_home_desc": {
+  "en": "Battalions are coming back from Malaya.",
+  "ko": "대대들이 말라야에서 돌아오고 있습니다."
+ },
+ "te_asia46_trucks_and_blankets": {
+  "en": "Trucks and Blankets",
+  "ko": "트럭과 담요"
+ },
+ "te_asia46_trucks_and_blankets_desc": {
+  "en": "Our factories supply the armies in Korea with everything except shells.",
+  "ko": "우리 공장들은 포탄을 뺀 모든 것을 한국의 군대에 공급합니다."
+ },
+ "te_asia46_trusts_broken": {
+  "en": "The Trusts Broken Up",
+  "ko": "해체된 재벌"
+ },
+ "te_asia46_trusts_broken_desc": {
+  "en": "The great companies have been split into hundreds of smaller ones, which are still finding their feet.",
+  "ko": "거대 기업들은 수백 개의 작은 회사로 쪼개졌고, 이들은 아직 자리를 잡는 중입니다."
+ },
+ "te_asia46_tt_360_yen": {
+  "en": "The yen gets a fixed rate against the dollar, 360 to 1.",
+  "ko": "엔화는 달러당 360엔의 고정 환율을 갖게 됩니다."
+ },
+ "te_asia46_tt_accede_now": {
+  "en": "Hyderabad joins India under threat. The question is closed.",
+  "ko": "하이데라바드는 위협 아래 인도에 합류합니다. 이 문제는 종결됩니다."
+ },
+ "te_asia46_tt_accession_army": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 3 and Pakistan's at 2. Each step costs us 0.03% of our yearly GDP a month.",
+  "ko": "카슈미르에서 싸움이 시작됩니다. 일지 항목에 인도의 카슈미르 장악력이 표시되며, 45에서 시작합니다. 우리의 투입 수준은 3, 파키스탄의 투입 수준은 2에서 시작합니다. 각 단계마다 연간 GDP의 0.03%가 매달 듭니다."
+ },
+ "te_asia46_tt_accession_vote": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 1 and Pakistan's at 2. Pakistan may later agree to a vote.",
+  "ko": "카슈미르에서 싸움이 시작됩니다. 일지 항목에 인도의 카슈미르 장악력이 표시되며, 45에서 시작합니다. 우리의 투입 수준은 1, 파키스탄의 투입 수준은 2에서 시작합니다. 파키스탄은 나중에 투표에 동의할 수 있습니다."
+ },
+ "te_asia46_tt_after_the_war": {
+  "en": "The question comes back when the Emergency is over.",
+  "ko": "이 문제는 비상사태가 끝나면 다시 제기됩니다."
+ },
+ "te_asia46_tt_all_kashmir_ours": {
+  "en": "All of Kashmir is ours, and the question is closed.",
+  "ko": "카슈미르 전역이 우리 것이 되며, 이 문제는 종결됩니다."
+ },
+ "te_asia46_tt_all_kashmir_theirs": {
+  "en": "India keeps all of Kashmir, and the question is closed.",
+  "ko": "인도가 카슈미르 전역을 차지하며, 이 문제는 종결됩니다."
+ },
+ "te_asia46_tt_amnesty_wait": {
+  "en": "There has been no amnesty within the last two years.",
+  "ko": "지난 2년 안에 사면이 없었음"
+ },
+ "te_asia46_tt_army_to_hyderabad": {
+  "en": "Our army takes Hyderabad within a week. The question is closed.",
+  "ko": "우리 육군이 일주일 안에 하이데라바드를 점령합니다. 이 문제는 종결됩니다."
+ },
+ "te_asia46_tt_button_wait": {
+  "en": "We have not changed our effort lately.",
+  "ko": "최근에 투입 수준을 바꾼 적 없음"
+ },
+ "te_asia46_tt_cease_fire": {
+  "en": "Pakistan is asked to accept a line. If it does, the fighting ends.",
+  "ko": "파키스탄에 선을 받아들이도록 요청합니다. 받아들이면 싸움이 끝납니다."
+ },
+ "te_asia46_tt_cease_fire_and_vote": {
+  "en": "Pakistan is asked to accept a line, or to withdraw so that Kashmir can vote.",
+  "ko": "파키스탄에 선을 받아들이거나, 카슈미르가 투표할 수 있도록 철수하라고 요청합니다."
+ },
+ "te_asia46_tt_citizens": {
+  "en": "The Chinese and Indians born in Malaya become citizens. The government's hold on it gains 0.5 a month, unless they had this already.",
+  "ko": "말라야에서 태어난 중국인과 인도인이 시민이 됩니다. 정부의 말라야 장악력이 매달 0.5 오릅니다(이들이 이미 시민이었던 경우 제외)."
+ },
+ "te_asia46_tt_date_1957": {
+  "en": "Malaya becomes independent in two years. Until then the government's hold on it gains 0.5 a month from the promise, unless it had one already.",
+  "ko": "말라야는 2년 뒤 독립합니다. 그때까지 약속으로 인해 정부의 말라야 장악력이 매달 0.5 오릅니다(이미 약속한 경우 제외)."
+ },
+ "te_asia46_tt_date_promised": {
+  "en": "We promise Malaya its independence and name no year. The government's hold gains 0.5 a month from this while a rising lasts.",
+  "ko": "말라야에 독립을 약속하되 해는 정하지 않습니다. 봉기가 이어지는 동안 이로 인해 정부의 장악력이 매달 0.5 오릅니다."
+ },
+ "te_asia46_tt_draft_published": {
+  "en": "Japan adopts our draft, and everybody knows who wrote it.",
+  "ko": "일본은 우리의 초안을 채택하며, 누가 썼는지는 모두가 압니다."
+ },
+ "te_asia46_tt_draft_refused": {
+  "en": "The United States decides whether to publish its draft over our heads, to compromise or to give way.",
+  "ko": "미국이 우리의 머리 너머로 초안을 공표할지, 타협할지, 물러설지 결정합니다."
+ },
+ "te_asia46_tt_draft_sent": {
+  "en": "Japan's government gets our draft and gives its answer within two weeks.",
+  "ko": "일본 정부가 우리의 초안을 받고 2주 안에 답합니다."
+ },
+ "te_asia46_tt_effort_least": {
+  "en": "Our effort in Kashmir is above 1.",
+  "ko": "우리의 카슈미르 투입 수준이 1 초과임"
+ },
+ "te_asia46_tt_effort_most": {
+  "en": "Our effort in Kashmir is below 4.",
+  "ko": "우리의 카슈미르 투입 수준이 4 미만임"
+ },
+ "te_asia46_tt_emergency_1": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 1. The unions are listened to, and the hold gains 0.5 a month from this.",
+  "ko": "일지 항목에 정부의 말라야 장악력이 표시되며, 40에서 시작합니다. 우리의 투입 수준은 1에서 시작합니다. 노동조합의 목소리를 들으며, 이로 인해 장악력이 매달 0.5 오릅니다."
+ },
+ "te_asia46_tt_emergency_2": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 2.",
+  "ko": "일지 항목에 정부의 말라야 장악력이 표시되며, 40에서 시작합니다. 우리의 투입 수준은 2에서 시작합니다."
+ },
+ "te_asia46_tt_emergency_3": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 3.",
+  "ko": "일지 항목에 정부의 말라야 장악력이 표시되며, 40에서 시작합니다. 우리의 투입 수준은 3에서 시작합니다."
+ },
+ "te_asia46_tt_emperor_answers": {
+  "en": "The emperor is named in the judgment. He keeps his throne.",
+  "ko": "천황이 판결문에 거명됩니다. 그는 제위를 유지합니다."
+ },
+ "te_asia46_tt_federation": {
+  "en": "The sultans get their states back in a Federation of Malaya. Few of the Chinese can become citizens.",
+  "ko": "술탄들은 말라야 연방 안에서 자기 왕국을 되찾습니다. 중국인 중에는 시민이 될 수 있는 사람이 거의 없습니다."
+ },
+ "te_asia46_tt_from_1947": {
+  "en": "It is March 1947 or later.",
+  "ko": "1947년 3월 이후임"
+ },
+ "te_asia46_tt_garden_20": {
+  "en": "The chance that he is killed is 20%.",
+  "ko": "그가 살해될 확률은 20%입니다."
+ },
+ "te_asia46_tt_garden_40": {
+  "en": "The chance that he is killed is 40%.",
+  "ko": "그가 살해될 확률은 40%입니다."
+ },
+ "te_asia46_tt_garden_70": {
+  "en": "The chance that he is killed is 70%.",
+  "ko": "그가 살해될 확률은 70%입니다."
+ },
+ "te_asia46_tt_hearts": {
+  "en": "The new man has the powers to put clinics, schools and patrols under one plan. The government's hold on Malaya gains 0.5 a month, unless it has this already.",
+  "ko": "새 책임자는 진료소와 학교, 순찰을 하나의 계획으로 묶을 권한을 갖습니다. 정부의 말라야 장악력이 매달 0.5 오릅니다(이미 이 효과가 있는 경우 제외)."
+ },
+ "te_asia46_tt_hold_down_3": {
+  "en": "India's hold on Kashmir falls by 3.",
+  "ko": "인도의 카슈미르 장악력이 3 감소합니다."
+ },
+ "te_asia46_tt_hold_out": {
+  "en": "We sign nothing. The United States is asked again in a year.",
+  "ko": "우리는 아무것도 서명하지 않습니다. 1년 뒤 미국에 다시 요청합니다."
+ },
+ "te_asia46_tt_hyderabad_protected": {
+  "en": "Hyderabad becomes a country of its own under the Nizam, as our protectorate.",
+  "ko": "하이데라바드는 니잠이 다스리는 독자적인 나라가 되며, 우리의 피보호국이 됩니다."
+ },
+ "te_asia46_tt_hyderabad_votes": {
+  "en": "Hyderabad votes to join India. The question is closed.",
+  "ko": "하이데라바드는 투표로 인도 합류를 정합니다. 이 문제는 종결됩니다."
+ },
+ "te_asia46_tt_india_effort_down": {
+  "en": "India's effort in Kashmir falls by 1 step.",
+  "ko": "인도의 카슈미르 투입 수준이 1단계 내려갑니다."
+ },
+ "te_asia46_tt_india_effort_up": {
+  "en": "India's effort in Kashmir rises by 1 step, to 4 at most. Each step costs India 0.03% of its yearly GDP a month.",
+  "ko": "인도의 카슈미르 투입 수준이 1단계 올라갑니다(최대 4). 각 단계마다 인도는 연간 GDP의 0.03%를 매달 씁니다."
+ },
+ "te_asia46_tt_japan_stays": {
+  "en": "Japan stays our subject. The question does not come back.",
+  "ko": "일본은 우리의 종속국으로 남습니다. 이 문제는 다시 제기되지 않습니다."
+ },
+ "te_asia46_tt_kashmir_asked": {
+  "en": "Nobody has offered a cease-fire within the last eight months.",
+  "ko": "지난 8개월 안에 정전을 제안한 쪽이 없음"
+ },
+ "te_asia46_tt_kashmir_by_districts": {
+  "en": "A line divides Kashmir. Pakistan gets the far north, the west and Skardu, and we keep the Valley, Jammu and Ladakh. The two countries keep a truce for five years.",
+  "ko": "선을 그어 카슈미르를 나눕니다. 파키스탄은 최북단과 서부, 스카르두를 얻고, 우리는 계곡과 잠무, 라다크를 지킵니다. 두 나라는 5년간 휴전합니다."
+ },
+ "te_asia46_tt_kashmir_divided": {
+  "en": "A line divides Kashmir.",
+  "ko": "선이 카슈미르를 나눔"
+ },
+ "te_asia46_tt_kashmir_line": {
+  "en": "A line divides Kashmir. Pakistan gets the far north. It also gets the west and Skardu if India's hold is below 75, and the Valley as well if it is below 35. The two countries keep a truce for five years.",
+  "ko": "선을 그어 카슈미르를 나눕니다. 파키스탄은 최북단을 얻습니다. 인도의 장악력이 75 미만이면 서부와 스카르두도 얻고, 35 미만이면 계곡까지 얻습니다. 두 나라는 5년간 휴전합니다."
+ },
+ "te_asia46_tt_kashmir_lost": {
+  "en": "Pakistan gets all of Kashmir, and the question is closed.",
+  "ko": "파키스탄이 카슈미르 전역을 차지하며, 이 문제는 종결됩니다."
+ },
+ "te_asia46_tt_kashmir_ours": {
+  "en": "Kashmir is ours.",
+  "ko": "카슈미르가 우리 것임"
+ },
+ "te_asia46_tt_kashmir_six_months": {
+  "en": "The fighting has gone on for six months.",
+  "ko": "싸움이 6개월 동안 이어짐"
+ },
+ "te_asia46_tt_kashmir_theirs": {
+  "en": "Kashmir belongs to the other side.",
+  "ko": "카슈미르가 상대편의 것임"
+ },
+ "te_asia46_tt_kashmir_war": {
+  "en": "War breaks out between India and Pakistan. The winner takes all of Kashmir. If they make peace with nothing settled, a line divides it.",
+  "ko": "인도와 파키스탄 사이에 전쟁이 일어납니다. 승자가 카슈미르 전역을 차지합니다. 아무것도 정하지 못한 채 강화하면 선을 그어 나눕니다."
+ },
+ "te_asia46_tt_last_stand": {
+  "en": "The fighting goes on. India's hold starts again at 15, and its effort is 4. This can be done once.",
+  "ko": "싸움이 계속됩니다. 인도의 장악력은 15에서 다시 시작하고, 투입 수준은 4가 됩니다. 이 선택은 한 번만 할 수 있습니다."
+ },
+ "te_asia46_tt_line_peace": {
+  "en": "The occupation is to end soon. A peace treaty comes before us from September 1948, three years ahead of time.",
+  "ko": "점령은 곧 끝납니다. 예정보다 3년 이른 1948년 9월부터 강화 조약이 우리에게 상정됩니다."
+ },
+ "te_asia46_tt_line_rebuild": {
+  "en": "The occupation is now there to rebuild Japan's industry. We will ask its government to balance the budget next year.",
+  "ko": "이제 점령의 목적은 일본 산업의 재건입니다. 내년에 일본 정부에 균형 예산을 요구합니다."
+ },
+ "te_asia46_tt_line_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "ko": "점령 당국은 개혁을 계속하며 대기업들을 해체합니다."
+ },
+ "te_asia46_tt_malaya_effort_down": {
+  "en": "The effort in Malaya falls by 1 step. The government's hold gains 1 a month less.",
+  "ko": "말라야의 투입 수준이 1단계 내려갑니다. 정부의 장악력 상승이 매달 1 줄어듭니다."
+ },
+ "te_asia46_tt_malaya_effort_least": {
+  "en": "The effort is above 1.",
+  "ko": "투입 수준이 1 초과임"
+ },
+ "te_asia46_tt_malaya_effort_most": {
+  "en": "The effort is below 3.",
+  "ko": "투입 수준이 3 미만임"
+ },
+ "te_asia46_tt_malaya_effort_up": {
+  "en": "The effort in Malaya rises by 1 step, to 3 at most. The government's hold gains 1 a month for each step. A step costs Britain 0.01% of its yearly GDP a month, and an independent Malaya 0.05%.",
+  "ko": "말라야의 투입 수준이 1단계 올라갑니다(최대 3). 단계마다 정부의 장악력이 매달 1 오릅니다. 한 단계의 비용은 영국에는 연간 GDP의 0.01%, 독립한 말라야에는 0.05%가 매달 듭니다."
+ },
+ "te_asia46_tt_malaya_fell": {
+  "en": "The guerrillas have won.",
+  "ko": "게릴라가 승리함"
+ },
+ "te_asia46_tt_malaya_free": {
+  "en": "Malaya becomes an independent country, with Singapore. It has a defensive pact with us, and it goes on fighting the Emergency if that has not ended.",
+  "ko": "말라야는 싱가포르를 포함한 독립국이 됩니다. 우리와 방위 조약을 맺으며, 비상사태가 끝나지 않았다면 계속 싸웁니다."
+ },
+ "te_asia46_tt_malaya_handed": {
+  "en": "Malaya is independent and fights on by itself.",
+  "ko": "말라야가 독립해 홀로 싸움을 이어 감"
+ },
+ "te_asia46_tt_malaya_last_stand": {
+  "en": "The fighting goes on. The government's hold starts again at 20, and the effort is 3. This can be done once.",
+  "ko": "싸움이 계속됩니다. 정부의 장악력은 20에서 다시 시작하고, 투입 수준은 3이 됩니다. 이 선택은 한 번만 할 수 있습니다."
+ },
+ "te_asia46_tt_malaya_lost": {
+  "en": "The guerrillas win. Malaya is an independent country governed by its Communist Party.",
+  "ko": "게릴라가 승리합니다. 말라야는 말라야 공산당이 통치하는 독립국이 됩니다."
+ },
+ "te_asia46_tt_malaya_settled": {
+  "en": "The fighting ends. The Communist Party of Malaya is legal, and its men go home.",
+  "ko": "싸움이 끝납니다. 말라야 공산당이 합법화되고, 대원들은 집으로 돌아갑니다."
+ },
+ "te_asia46_tt_malaya_stays": {
+  "en": "Malaya stays ours. The question does not come back.",
+  "ko": "말라야는 우리 것으로 남습니다. 이 문제는 다시 제기되지 않습니다."
+ },
+ "te_asia46_tt_malaya_talked": {
+  "en": "The guerrillas have come out of the jungle under an agreement.",
+  "ko": "게릴라가 합의에 따라 밀림에서 나옴"
+ },
+ "te_asia46_tt_malaya_up_12": {
+  "en": "The guerrillas lose their leader. The government's hold on Malaya rises by 12.",
+  "ko": "게릴라가 지도자를 잃습니다. 정부의 말라야 장악력이 12 오릅니다."
+ },
+ "te_asia46_tt_malaya_up_2": {
+  "en": "The government's hold on Malaya rises by 2.",
+  "ko": "정부의 말라야 장악력이 2 오릅니다."
+ },
+ "te_asia46_tt_malaya_up_4": {
+  "en": "The government's hold on Malaya rises by 4.",
+  "ko": "정부의 말라야 장악력이 4 오릅니다."
+ },
+ "te_asia46_tt_malaya_up_6": {
+  "en": "The talks fail, and many guerrillas give up. The government's hold on Malaya rises by 6.",
+  "ko": "회담이 결렬되고, 많은 게릴라가 투항합니다. 정부의 말라야 장악력이 6 오릅니다."
+ },
+ "te_asia46_tt_malaya_won": {
+  "en": "The guerrillas are beaten.",
+  "ko": "게릴라가 패배함"
+ },
+ "te_asia46_tt_malaya_year": {
+  "en": "The Emergency has gone on for a year.",
+  "ko": "비상사태가 1년 동안 이어짐"
+ },
+ "te_asia46_tt_nizam_signs": {
+  "en": "Hyderabad joins India, and the Nizam keeps his title. The question is closed.",
+  "ko": "하이데라바드는 인도에 합류하고, 니잠은 칭호를 유지합니다. 이 문제는 종결됩니다."
+ },
+ "te_asia46_tt_no_date_yet": {
+  "en": "Malaya has not been promised its independence.",
+  "ko": "말라야에 독립을 약속한 적이 없음"
+ },
+ "te_asia46_tt_no_throne": {
+  "en": "Japan becomes a republic, and Hirohito is no longer its ruler.",
+  "ko": "일본은 공화국이 되며, 히로히토는 더 이상 통치자가 아닙니다."
+ },
+ "te_asia46_tt_not_asked": {
+  "en": "No treaty is on the table yet.",
+  "ko": "아직 상정된 조약이 없음"
+ },
+ "te_asia46_tt_note_to_washington": {
+  "en": "The United States is asked to name a date. It may start on a treaty, give our ministries more to do, or refuse.",
+  "ko": "미국에 날짜를 정해 달라고 요청합니다. 미국은 조약에 착수하거나, 우리 부처에 일을 더 맡기거나, 거절할 수 있습니다."
+ },
+ "te_asia46_tt_occupation_no_end": {
+  "en": "The United States has said that the occupation will not end.",
+  "ko": "미국이 점령은 끝나지 않는다고 밝힘"
+ },
+ "te_asia46_tt_occupation_over": {
+  "en": "The peace treaty has taken effect.",
+  "ko": "강화 조약이 발효됨"
+ },
+ "te_asia46_tt_occupation_stays": {
+  "en": "Japan stays under our rule for good.",
+  "ko": "일본이 영구히 우리 통치 아래 남음"
+ },
+ "te_asia46_tt_offer_to_india": {
+  "en": "India is offered a cease-fire.",
+  "ko": "인도에 정전을 제안합니다."
+ },
+ "te_asia46_tt_offer_to_pakistan": {
+  "en": "Pakistan is offered a cease-fire.",
+  "ko": "파키스탄에 정전을 제안합니다."
+ },
+ "te_asia46_tt_pakistan_effort_down": {
+  "en": "Pakistan's effort in Kashmir falls by 1 step.",
+  "ko": "파키스탄의 카슈미르 투입 수준이 1단계 내려갑니다."
+ },
+ "te_asia46_tt_pakistan_effort_up": {
+  "en": "Pakistan's effort in Kashmir rises by 1 step, to 4 at most. Each step costs Pakistan 0.06% of its yearly GDP a month.",
+  "ko": "파키스탄의 카슈미르 투입 수준이 1단계 올라갑니다(최대 4). 각 단계마다 파키스탄은 연간 GDP의 0.06%를 매달 씁니다."
+ },
+ "te_asia46_tt_pakistan_mourns": {
+  "en": "Shops in Karachi and Lahore close for a day of mourning.",
+  "ko": "카라치와 라호르의 상점들이 하루 동안 문을 닫고 애도합니다."
+ },
+ "te_asia46_tt_peace_put_off": {
+  "en": "The question comes back in two years. This can be done once.",
+  "ko": "이 문제는 2년 뒤 다시 제기됩니다. 이 선택은 한 번만 할 수 있습니다."
+ },
+ "te_asia46_tt_peace_with_bases": {
+  "en": "Japan is asked to sign a peace treaty and a security treaty. If it signs both, it becomes independent about seven months later. We then have a defensive pact with it and keep our bases there.",
+  "ko": "일본에 강화 조약과 안전 보장 조약에 서명하도록 요청합니다. 둘 다 서명하면 일본은 약 7개월 뒤 독립합니다. 그때 우리는 일본과 방위 조약을 맺고 그곳의 기지를 유지합니다."
+ },
+ "te_asia46_tt_peace_without_bases": {
+  "en": "Japan becomes independent in about seven months. We have no pact with it and no bases there.",
+  "ko": "일본은 약 7개월 뒤 독립합니다. 우리는 일본과 조약을 맺지 않으며 그곳에 기지를 두지 않습니다."
+ },
+ "te_asia46_tt_pressed_lately": {
+  "en": "We have not asked within the last year.",
+  "ko": "지난 1년 안에 요청한 적 없음"
+ },
+ "te_asia46_tt_raiders": {
+  "en": "The tribesmen cross into Kashmir. India decides whether to fight for it.",
+  "ko": "부족민들이 카슈미르로 넘어갑니다. 인도가 카슈미르를 위해 싸울지 결정합니다."
+ },
+ "te_asia46_tt_report_filed": {
+  "en": "Nobody outside the cabinet hears of the report.",
+  "ko": "내각 밖에서는 누구도 보고서에 대해 듣지 못합니다."
+ },
+ "te_asia46_tt_roads_closed": {
+  "en": "Nothing goes in or out of Hyderabad. The Nizam gives his answer in eight months.",
+  "ko": "하이데라바드로는 아무것도 드나들지 못합니다. 니잠은 8개월 뒤 답합니다."
+ },
+ "te_asia46_tt_shame": {
+  "en": "The government's hold on Malaya loses 0.5 a month for as long as the Emergency lasts.",
+  "ko": "비상사태가 이어지는 동안 정부의 말라야 장악력이 매달 0.5 감소합니다."
+ },
+ "te_asia46_tt_shame_short": {
+  "en": "The government's hold on Malaya loses 0.5 a month for 18 months.",
+  "ko": "18개월 동안 정부의 말라야 장악력이 매달 0.5 감소합니다."
+ },
+ "te_asia46_tt_sign_both": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army may stay on our soil.",
+  "ko": "우리는 약 7개월 뒤 독립합니다. 그때 우리는 미국과 방위 조약을 맺으며, 미군은 우리 땅에 남을 수 있습니다."
+ },
+ "te_asia46_tt_sign_without_bases": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army goes home.",
+  "ko": "우리는 약 7개월 뒤 독립합니다. 그때 우리는 미국과 방위 조약을 맺으며, 미군은 본국으로 돌아갑니다."
+ },
+ "te_asia46_tt_standstill": {
+  "en": "Hyderabad's laws and taxes stay the Nizam's for a year. We then decide about it again.",
+  "ko": "하이데라바드의 법과 조세는 1년 동안 니잠의 것으로 남습니다. 그 뒤에 다시 결정합니다."
+ },
+ "te_asia46_tt_strike_banned": {
+  "en": "The strike does not take place. Japan's government decides what the unions get in its stead.",
+  "ko": "파업은 일어나지 않습니다. 일본 정부가 노동조합에 대신 무엇을 줄지 결정합니다."
+ },
+ "te_asia46_tt_talks_begin": {
+  "en": "A peace treaty with Japan comes before the United States within weeks.",
+  "ko": "몇 주 안에 일본과의 강화 조약이 미국에 상정됩니다."
+ },
+ "te_asia46_tt_un_commission": {
+  "en": "The United Nations sends a commission. It brings a cease-fire to both sides after 13 months of fighting, where they would otherwise tire after 20.",
+  "ko": "국제 연합이 위원회를 파견합니다. 위원회는 싸움이 13개월 이어진 뒤 양측에 정전을 가져옵니다. 그러지 않으면 20개월이 지나야 양측이 지칩니다."
+ },
+ "te_asia46_tt_union_of_citizens": {
+  "en": "Everybody born in Malaya can become a citizen. If a rising comes, the government's hold gains 0.5 a month from this.",
+  "ko": "말라야에서 태어난 모든 사람이 시민이 될 수 있습니다. 봉기가 일어나면 이로 인해 정부의 장악력이 매달 0.5 오릅니다."
+ },
+ "te_asia46_tt_villages": {
+  "en": "Half a million people are moved into guarded villages. The government's hold on Malaya gains 1 a month.",
+  "ko": "50만 명을 경비가 붙은 마을로 이주시킵니다. 정부의 말라야 장악력이 매달 1 오릅니다."
+ },
+ "te_asia46_tt_villages_and_hearts": {
+  "en": "Half a million people are moved into villages of their own. The government's hold on Malaya gains 1.5 a month.",
+  "ko": "50만 명을 자기들의 마을로 이주시킵니다. 정부의 말라야 장악력이 매달 1.5 오릅니다."
+ },
+ "te_asia46_tt_vote_asked": {
+  "en": "India decides whether Kashmir votes, joins India or is divided.",
+  "ko": "카슈미르가 투표할지, 인도에 합류할지, 분할될지 인도가 결정합니다."
+ },
+ "te_asia46_tt_vote_in_a_year": {
+  "en": "Kashmir votes in a year, and the winner takes all of it. Pakistan's chance is 60% and India's is 40%.",
+  "ko": "카슈미르는 1년 뒤 투표하며, 승자가 전역을 차지합니다. 파키스탄이 이길 확률은 60%, 인도가 이길 확률은 40%입니다."
+ },
+ "te_asia46_volunteers_banned": {
+  "en": "The Volunteers Banned",
+  "ko": "의용단 금지"
+ },
+ "te_asia46_volunteers_banned_desc": {
+  "en": "The government has banned the Hindu volunteer movement and is holding its leaders.",
+  "ko": "정부가 힌두 의용단 운동을 금지하고 지도자들을 구금하고 있습니다."
+ },
+ "te_asia46_wages_raised": {
+  "en": "Higher Wages",
+  "ko": "임금 인상"
+ },
+ "te_asia46_wages_raised_desc": {
+  "en": "The railwaymen, teachers and clerks got a good part of what they asked for.",
+  "ko": "철도원과 교사, 사무원이 요구의 상당 부분을 얻어 냈습니다."
+ },
+ "te_asia46_watching_the_polls": {
+  "en": "Watching the Polls",
+  "ko": "투표 감시"
+ },
+ "te_asia46_watching_the_polls_desc": {
+  "en": "Our officials run the vote in Hyderabad and count it twice.",
+  "ko": "우리 관리들이 하이데라바드의 투표를 관리하고 표를 두 번 셉니다."
+ },
+ "te_asia46_works_councils": {
+  "en": "Works Councils",
+  "ko": "노사협의회"
+ },
+ "te_asia46_works_councils_desc": {
+  "en": "Managers and workers sit down together once a week.",
+  "ko": "경영진과 노동자가 일주일에 한 번 마주 앉습니다."
+ },
+ "te_asia46_workshop_of_asia": {
+  "en": "The Workshop of Asia",
+  "ko": "아시아의 공장"
+ },
+ "te_asia46_workshop_of_asia_desc": {
+  "en": "American cotton, coal and credit go to Japan's factories.",
+  "ko": "미국의 면화와 석탄, 신용이 일본의 공장으로 흘러갑니다."
+ },
+ "war_goal_te_asia46_all_kashmir": {
+  "en": "All of Kashmir, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ko": "[WAR_GOAL_DRAFT.GetTarget.GetName](으)로부터 카슈미르 전역 획득"
+ },
+ "war_goal_te_asia46_all_kashmir_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] gets all of Kashmir.",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 카슈미르 전역을 차지합니다."
+ },
+ "war_goal_te_asia46_all_kashmir_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to take Kashmir.",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 카슈미르를 차지하도록 돕겠다며 우리 편에 합류하도록 설득합니다."
+ },
+ "war_goal_te_asia46_all_kashmir_type_desc": {
+  "en": "The winner gets all of Kashmir. It also gets Kashmir if the other side gives way before the fighting starts.",
+  "ko": "승자가 카슈미르 전역을 차지합니다. 싸움이 시작되기 전에 상대가 물러서도 카슈미르를 얻습니다."
+ },
+ "war_goal_te_asia46_all_kashmir_type_name": {
+  "en": "All of Kashmir",
+  "ko": "카슈미르 전역"
+ }
+}

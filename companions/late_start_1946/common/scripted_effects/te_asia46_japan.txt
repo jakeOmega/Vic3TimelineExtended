@@ -1,0 +1,258 @@
+﻿# Asia, 1946 to 1955 (docs/asia_method.md): the helpers all three stories use, and Japan. What it keeps, all global variables:
+#   te_asia46_sent_N          event N has been sent
+#   te_asia46_constitution    1 the American draft or one near it, 2 the old one mended, 3 a republic
+#   te_asia46_japan_line      what the occupation is for since 1948: 1 to rebuild, 2 to reform, 3 to end
+#   te_asia46_japan_asked     the peace is on somebody's desk (120 days)
+#   te_asia46_japan_put_off   America put the peace off once, and can't again
+#   te_asia46_japan_later     the question rests until this runs out
+#   te_asia46_japan_signed    1 with a pact and bases, 2 with neither, 3 with a pact alone; it takes effect when
+#   te_asia46_japan_waits     has run out (April 28, 1952 on the real dates)
+#   te_asia46_japan_peace     the end: 1 to 3 as above, 4 Japan went another way, 5 it stays under occupation
+
+# ---- For all three ----
+
+# Any scope
+te_asia46_send = {
+	set_global_variable = te_asia46_sent_$N$
+	c:$TAG$ = { trigger_event = { id = $EVENT$ days = $DAYS$ popup = yes } }
+}
+
+# Country scope
+te_asia46_relations = {
+	if = {
+		limit = { exists = c:$TAG$ }
+		change_relations = { country = c:$TAG$ value = $VALUE$ }
+	}
+}
+
+# Country scope: a share of a year's output, out of the treasury
+te_asia46_pay = {
+	add_treasury = {
+		value = gdp
+		multiply = $SHARE$
+		multiply = -1
+	}
+}
+
+# Any scope: FROM gives TO a share of TO's yearly output
+te_asia46_grant = {
+	c:$FROM$ ?= { add_treasury = { value = c:$TO$.gdp multiply = $SHARE$ multiply = -1 } }
+	c:$TO$ ?= { add_treasury = { value = gdp multiply = $SHARE$ } }
+}
+
+# ---- Japan ----
+
+# Any scope: puts the terms to the United States
+te_asia46_ask_peace = {
+	if = {
+		limit = {
+			te_asia46_peace_open = yes
+			NOT = { has_global_variable = te_asia46_japan_asked }
+		}
+		set_global_variable = { name = te_asia46_japan_asked value = 1 days = 120 }
+		c:USA = { trigger_event = { id = te_asia46.11 days = $DAYS$ popup = yes } }
+	}
+}
+
+# Any scope. The treaty was signed on September 8, 1951, and took effect on April 28, 1952
+te_asia46_sign_peace = {
+	set_global_variable = { name = te_asia46_japan_signed value = $TERMS$ }
+	set_global_variable = { name = te_asia46_japan_waits value = 1 days = 210 }
+	c:RUS ?= { trigger_event = { id = te_asia46.13 days = 4 popup = yes } }
+}
+
+te_asia46_close_japan = {
+	set_global_variable = { name = te_asia46_japan_peace value = $RESULT$ }
+	debug_log = "TE_LATE_START Japan: the occupation is closed, result $RESULT$ [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope
+te_asia46_free_japan = {
+	set_global_variable = { name = te_asia46_japan_peace value = global_var:te_asia46_japan_signed }
+	c:JAP = {
+		make_independent = yes
+		set_country_type = recognized
+		trigger_event = { id = te_asia46.14 days = 1 popup = yes }
+		if = {
+			limit = { global_var:te_asia46_japan_signed ?= 1 }
+			trigger_event = { id = te_asia46.15 days = 3 popup = yes }
+		}
+	}
+	c:USA = { trigger_event = { id = te_asia46.16 days = 2 } }
+	# It leaves the American market, where it needed no trade centers. tools/estimate_economy.py has Japan as well off with few
+	te_late_start_trading_houses = { STATE = STATE_KANTO TAG = JAP LEVELS = 8 }
+	te_late_start_trading_houses = { STATE = STATE_KANSAI TAG = JAP LEVELS = 7 }
+	debug_log = "TE_SELF_CHECK OK late_start_japan_peace terms=[GetGlobalVariable('te_asia46_japan_signed').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope (te_asia46.16)
+te_asia46_security_treaty = {
+	if = {
+		limit = {
+			te_asia46_japan_is_free = yes
+			global_var:te_asia46_japan_peace ?= 1
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_asia46_treaty_japan
+			first_country = c:USA
+			second_country = c:JAP
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:JAP target_country = c:USA }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			te_asia46_japan_is_free = yes
+			OR = {
+				global_var:te_asia46_japan_peace ?= 1
+				global_var:te_asia46_japan_peace ?= 3
+			}
+		}
+		create_treaty = {
+			name = te_asia46_treaty_japan
+			first_country = c:USA
+			second_country = c:JAP
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = defensive_pact }
+			}
+		}
+	}
+}
+
+# Any scope, each month
+te_asia46_japan_month = {
+	if = {
+		limit = { te_asia46_peace_open = yes }
+		c:USA = { te_ecw_add_entry = { JE = je_te_asia46_occupation } }
+		c:JAP = { te_ecw_add_entry = { JE = je_te_asia46_occupation } }
+	}
+	if = {
+		limit = { has_global_variable = te_asia46_japan_peace }
+	}
+	# A war, a revolt or somebody else has ended it
+	else_if = {
+		limit = { te_asia46_japan_occupied = no }
+		te_asia46_close_japan = { RESULT = 4 }
+	}
+	else_if = {
+		limit = {
+			has_global_variable = te_asia46_japan_signed
+			NOT = { has_global_variable = te_asia46_japan_waits }
+		}
+		te_asia46_free_japan = yes
+	}
+	else_if = {
+		limit = {
+			te_asia46_peace_open = yes
+			NOT = { has_global_variable = te_asia46_japan_later }
+			OR = {
+				game_date >= 1951.8.1
+				AND = {
+					game_date >= 1948.9.1
+					global_var:te_asia46_japan_line ?= 3
+				}
+			}
+		}
+		te_asia46_ask_peace = { DAYS = 14 }
+	}
+	te_asia46_japan_news = yes
+}
+
+# What the occupation and the government in Tokyo have to decide, each once
+te_asia46_japan_news = {
+	if = {
+		limit = {
+			game_date >= 1946.2.1
+			game_date < 1947.7.1
+			NOT = { has_global_variable = te_asia46_sent_1 }
+			te_asia46_japan_occupied = yes
+			c:JAP ?= { has_law = law_type:law_monarchy }
+		}
+		te_asia46_send = { N = 1 TAG = USA EVENT = te_asia46.1 DAYS = 12 }
+	}
+	if = {
+		limit = {
+			game_date >= 1946.10.1
+			game_date < 1949.1.1
+			NOT = { has_global_variable = te_asia46_sent_4 }
+			te_asia46_japan_occupied = yes
+			c:JAP ?= { has_law = law_type:law_tenant_farmers }
+		}
+		te_asia46_send = { N = 4 TAG = JAP EVENT = te_asia46.4 DAYS = 20 }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.1.1
+			game_date < 1948.7.1
+			NOT = { has_global_variable = te_asia46_sent_5 }
+			te_asia46_japan_occupied = yes
+			c:JAP ?= { has_law = law_type:law_right_to_associate }
+		}
+		te_asia46_send = { N = 5 TAG = USA EVENT = te_asia46.5 DAYS = 28 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.3.1
+			game_date < 1950.7.1
+			NOT = { has_global_variable = te_asia46_sent_7 }
+			te_asia46_japan_occupied = yes
+		}
+		te_asia46_send = { N = 7 TAG = USA EVENT = te_asia46.7 DAYS = 24 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.11.1
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_asia46_sent_17 }
+			te_asia46_japan_occupied = yes
+		}
+		te_asia46_send = { N = 17 TAG = USA EVENT = te_asia46.17 DAYS = 11 }
+	}
+	if = {
+		limit = {
+			game_date >= 1949.3.1
+			game_date < 1951.7.1
+			NOT = { has_global_variable = te_asia46_sent_8 }
+			te_asia46_japan_occupied = yes
+			global_var:te_asia46_japan_line ?= 1
+		}
+		te_asia46_send = { N = 8 TAG = JAP EVENT = te_asia46.8 DAYS = 6 }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.7.1
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_asia46_sent_9 }
+			te_asia46_japan_occupied = yes
+			OR = {
+				global_var:te_ecw_korea ?= 4
+				te_ecw_tension_at_least = { N = 65 }
+			}
+		}
+		te_asia46_send = { N = 9 TAG = JAP EVENT = te_asia46.9 DAYS = 7 }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.4.1
+			game_date < 1954.1.1
+			NOT = { has_global_variable = te_asia46_sent_10 }
+			te_asia46_america_fights_in_korea = yes
+			# As a subject of the United States it may have been called into the war itself, and the orders come all the same
+			c:JAP ?= {
+				NOT = { has_war_with = c:USA }
+				te_ecw_is_communist = no
+			}
+		}
+		te_asia46_send = { N = 10 TAG = JAP EVENT = te_asia46.10 DAYS = 14 }
+	}
+}

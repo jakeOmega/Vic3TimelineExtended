@@ -6199,7 +6199,7 @@ law_liquid_democracy = {
 	on_activate = {
 		if = {
 			limit = {
-				game_date > 1836.1.1
+				te_past_start_date = yes
 				country_has_voting_franchise = yes
 			}
 			initialize_electoral_confidence = yes

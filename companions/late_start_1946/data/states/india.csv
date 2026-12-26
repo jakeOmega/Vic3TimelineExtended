@@ -1,0 +1,33 @@
+state,owner,splits,claims,sources,note
+BIHAR,HND,,,british_india_provinces,
+WEST_BENGAL,HND,,,british_india_provinces;princely_states;eastern_states_agency,Included the princely states of Cooch Behar
+EAST_BENGAL,HND,,,british_india_provinces,
+ASSAM,HND,,,british_india_provinces;princely_states;princely_by_region;eastern_states_agency,Included the princely states of Manipur and Tripura. The eastern edge follows the Patkai border with Burma to within a province
+DELHI,HND,,,british_india_provinces,
+AWADH,HND,,,british_india_provinces,
+AGRA,HND,,,british_india_provinces,
+GUJARAT,HND,old:POR>POR*,,british_india_provinces;princely_states;portuguese_india;princely_by_region,"Included the princely states of Baroda, Kutch and Kathiawar. Daman and Diu were Portuguese"
+BUNDELKHAND,HND,,,british_india_provinces;princely_states;princely_by_region,Included the princely states of Rewa and Bundelkhand
+MALWA,HND,,,british_india_provinces;princely_states;princely_by_region,"Included the princely states of Gwalior, Indore and Bhopal"
+KASHMIR,HND,,,british_india_provinces;princely_states;china_pakistan_agreement,"All of it was the princely state of Jammu and Kashmir, India's largest by area. No Chinese claim: nothing found shows Nationalist China pressing one on Hunza or Aksai Chin in the 1940s"
+PUNJAB,HND,,,british_india_provinces;princely_states;princely_by_region,Included the princely states of Bahawalpur
+HILL_PUNJAB,HND,,,british_india_provinces;princely_states;princely_by_region,Included the princely states of Patiala and the Punjab hills
+CENTRAL_PROVINCES,HND,,,british_india_provinces;princely_states;eastern_states_agency,Included the princely states of Bastar
+SINDH,HND,,,british_india_provinces;princely_states;princely_by_region,Included the princely states of Khairpur
+RAJPUTANA,HND,,,british_india_provinces;princely_states;princely_by_region,"Included the princely states of Jaipur, Jodhpur, Bikaner and Udaipur"
+CEYLON,CEY,old:MLD>MLD; old:GBR>GBR*,,british_ceylon;maldives_protectorate;un_res_66,Crown colony with its own State Council and ministers. The Maldives were a protected state; the Chagos Islands belonged to British Mauritius
+INDIAN_OCEAN_TERRITORY,GBR*,old:FRA>FRA*,,un_res_66,Mauritius and the Seychelles. Réunion was a French colony until it became a department in March 1946
+ORISSA,HND,,,british_india_provinces;princely_states;eastern_states_agency,Included the princely states of Mayurbhanj and Orissa
+CIRCARS,HND,,,british_india_provinces,
+MYSORE,HND,,,british_india_provinces;princely_states,Nearly all of it was the princely state of Mysore
+TRAVANCORE,HND,,,british_india_provinces;princely_states;princely_by_region,Included the princely states of Travancore and Cochin
+MADRAS,HND,old:FRA>FRA*,,british_india_provinces;un_res_66,"Pondicherry was French. Chandernagore, Yanam and Mahé are smaller than a province"
+KURNOOL,HND,,,british_india_provinces,
+HYDERABAD,HND,,,british_india_provinces;princely_states,"All of it was the princely state of Hyderabad, India's most populous"
+BOMBAY,HND,old:POR>POR*,,british_india_provinces;princely_states;portuguese_india;princely_by_region,Included the princely states of Kolhapur. Goa was Portuguese
+TENASSERIM,BUR,"near:100.54,6.08>GBR*; old:SIA>SIA",,burma_british_rule;anglo_thai_treaty;bma_malaya,"The province of Kedah and Perlis was British Malaya. Thailand gave up its wartime annexations there in the treaty signed that day, so it has no claim"
+KACHIN,BUR,,CHI,burma_british_rule;frus_1944_burma_china;burma_china_border,"The border north of Myitkyina had never been agreed. China's official maps put the Hukawng valley and Fort Hertz in China, and its government said in 1944 that this would be settled after the war"
+SHAN_STATES,BUR,,,burma_british_rule;shan_states;anglo_thai_treaty;burma_china_border;frus_1944_burma_china,"Thailand gave up Kengtung and Mongpan, annexed in 1943, in the treaty signed that day. The border with China in the Wa States was agreed in 1941, so neither has a claim"
+MANDALAY,BUR,,,burma_british_rule,
+PEGU,BUR,"near:92.8,12.1>HND*; near:93.6,7.5>HND*",,burma_british_rule;andamans_occupation;british_india_provinces,"The Andaman and Nicobar Islands were British India's, retaken from Japan in October 1945"
+ARAKAN,BUR,,,burma_british_rule,

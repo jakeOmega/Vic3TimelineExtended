@@ -1,0 +1,62 @@
+﻿# The Americas, Britain and France at home (docs/americas_home_method.md)
+
+# Scope: the United States. Where the Red Scare heads for, a point a month
+te_amer46_fear_heads_for = {
+	value = 5
+	if = {
+		limit = { has_global_variable = te_ecw_tension }
+		add = {
+			value = global_var:te_ecw_tension
+			multiply = 0.5
+		}
+	}
+	# The Soviet bomb
+	if = {
+		limit = { has_global_variable = te_ecw_sent_64 }
+		add = 15
+	}
+	# China under the Communists
+	if = {
+		limit = {
+			c:PCN ?= { is_subject = no }
+			NOT = { exists = c:CHI }
+		}
+		add = 10
+	}
+	if = {
+		limit = { te_ecw_korea_fights = yes }
+		add = 15
+	}
+	# The Senate has condemned him, or he has been answered
+	if = {
+		limit = { global_var:te_amer46_mccarthy ?= 4 }
+		subtract = 25
+	}
+	else_if = {
+		limit = { global_var:te_amer46_mccarthy ?= 2 }
+		subtract = 10
+	}
+	min = 0
+	max = 100
+}
+
+# Scope: France. What a government's majority does in a month
+te_amer46_majority_change = {
+	value = -2
+	if = {
+		limit = { is_at_war = yes }
+		subtract = 1
+	}
+	if = {
+		limit = { has_modifier = te_amer46_the_rally }
+		subtract = 1
+	}
+	if = {
+		limit = { has_modifier = te_amer46_mendes_style }
+		subtract = 1
+	}
+	if = {
+		limit = { government_legitimacy >= 60 }
+		add = 1
+	}
+}

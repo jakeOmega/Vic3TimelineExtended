@@ -1,0 +1,282 @@
+tag,party,name,groups,note
+GBR,socialist,Labour Party,trade_unions;intelligentsia;rural_folk,"In office since July 1945. Its minister of agriculture leads the rural folk"
+GBR,conservative,Conservative Party,landowners;industrialists;petty_bourgeoisie;devout,
+GBR,liberal,Liberal Party,,Twelve seats in 1945
+GBR,communist,Communist Party of Great Britain,,Two seats in 1945
+USA,liberal,Democratic Party,trade_unions;intelligentsia;landowners;rural_folk,"Labor, liberals and the segregationist South in one party"
+USA,conservative,Republican Party,industrialists;petty_bourgeoisie,
+USA,socialist,Socialist Party of America,,
+USA,radical,Progressive Party,,Wallace's party of 1948
+USA,communist,Communist Party USA,,
+CAN,liberal,Liberal Party,intelligentsia;rural_folk;devout,"King's party, with Quebec behind it"
+CAN,conservative,Progressive Conservative Party,landowners;industrialists;petty_bourgeoisie,
+CAN,socialist,Co-operative Commonwealth Federation,trade_unions,
+CAN,communist,Labor-Progressive Party,,The name the Communists used from 1943
+AST,socialist,Labor Party,trade_unions;intelligentsia,
+AST,liberal,Liberal Party,petty_bourgeoisie;industrialists;landowners,Founded by Menzies in 1944
+AST,agrarian,Country Party,rural_folk,
+AST,communist,Communist Party of Australia,,
+NZL,socialist,Labour Party,trade_unions;intelligentsia;rural_folk,Its minister of agriculture leads the rural folk
+NZL,conservative,National Party,petty_bourgeoisie;industrialists;landowners,
+SAF,liberal,United Party,industrialists;intelligentsia,Smuts's party
+SAF,conservative,National Party,petty_bourgeoisie;rural_folk,"Malan's party, called Reunited until 1951"
+SAF,socialist,Labour Party,trade_unions,
+SAF,communist,Communist Party of South Africa,,
+RHS,liberal,United Party,petty_bourgeoisie,Huggins's party
+RHS,conservative,Liberal Party,landowners,"Smit led it, to the right of Huggins"
+RHS,socialist,Rhodesia Labour Party,trade_unions,Built on the railway workers' union
+IRE,conservative,Fianna Fáil,rural_folk;petty_bourgeoisie;devout,In office since 1932
+IRE,liberal,Fine Gael,industrialists;landowners,
+IRE,socialist,Labour Party,trade_unions,
+IRE,radical,Clann na Poblachta,,Founded in July 1946
+FRA,communist,French Communist Party,trade_unions,The largest party in October 1945
+FRA,socialist,SFIO,intelligentsia;rural_folk,The French section of the Workers' International
+FRA,religious,Popular Republican Movement,devout,
+FRA,radical,Radical Party,petty_bourgeoisie,
+FRA,liberal,Democratic and Socialist Union of the Resistance,industrialists,Pleven's small party
+FRA,conservative,Republican Party of Liberty,landowners,
+FRA,military,Gaullists,armed_forces,The Rally of the French People from April 1947
+ITA,religious,Christian Democracy,devout;rural_folk,
+ITA,communist,Italian Communist Party,trade_unions,
+ITA,socialist,Italian Socialist Party,intelligentsia,"Nenni's party, called the PSIUP until 1947"
+ITA,liberal,Italian Liberal Party,industrialists;landowners,
+ITA,conservative,Monarchist National Party,,Founded in June 1946
+ITA,radical,Action Party,,Dissolved in 1947
+ITA,fascist,Italian Social Movement,,Founded in December 1946
+ITA,free_trade,Common Man's Front,,"Founded in February 1946, with 5% of the vote. Too small to hold the middle classes, who chose several parties"
+BEL,socialist,Belgian Socialist Party,trade_unions;intelligentsia,
+BEL,religious,Christian Social Party,devout;landowners;rural_folk,
+BEL,liberal,Liberal Party,industrialists;petty_bourgeoisie,
+BEL,communist,Communist Party of Belgium,,
+NET,socialist,Labour Party,trade_unions;intelligentsia,Founded in February 1946 out of the Social Democrats and others
+NET,religious,Catholic People's Party,devout,
+NET,conservative,Anti-Revolutionary Party,landowners;petty_bourgeoisie,
+NET,liberal,Freedom Party,industrialists,Founded in March 1946; the VVD from 1948
+NET,communist,Communist Party of the Netherlands,,
+LUX,religious,Christian Social People's Party,devout;rural_folk,
+LUX,socialist,Socialist Workers' Party,trade_unions,
+LUX,liberal,Patriotic and Democratic Group,industrialists;petty_bourgeoisie,
+LUX,communist,Communist Party of Luxembourg,,
+DEN,liberal,Venstre,rural_folk,The farmers' liberals governed alone from November 1945
+DEN,socialist,Social Democrats,trade_unions,
+DEN,conservative,Conservative People's Party,industrialists;landowners;petty_bourgeoisie,
+DEN,radical,Social Liberal Party,intelligentsia,
+DEN,communist,Communist Party of Denmark,,
+NOR,socialist,Labour Party,trade_unions;rural_folk,"Smallholders and farm workers voted for it, most farmers didn't"
+NOR,conservative,Høyre,petty_bourgeoisie;industrialists;landowners,
+NOR,liberal,Venstre,intelligentsia,
+NOR,religious,Christian People's Party,devout,
+NOR,agrarian,Farmers' Party,,The rural folk are in the Labour cabinet here
+NOR,communist,Communist Party of Norway,,
+SWE,socialist,Social Democratic Party,trade_unions;intelligentsia,
+SWE,liberal,People's Party,petty_bourgeoisie,Ohlin's party
+SWE,conservative,National Organization of the Right,industrialists;landowners,
+SWE,agrarian,Farmers' League,rural_folk,
+SWE,communist,Communist Party of Sweden,,
+FIN,socialist,Social Democratic Party,trade_unions,
+FIN,agrarian,Agrarian League,rural_folk,
+FIN,communist,People's Democratic League,,"The Communists' front, a quarter of the seats in 1945"
+FIN,conservative,National Coalition Party,industrialists;petty_bourgeoisie;landowners,
+FIN,liberal,National Progressive Party,intelligentsia,
+ICL,conservative,Independence Party,industrialists;petty_bourgeoisie,
+ICL,socialist,Social Democratic Party,trade_unions,
+ICL,agrarian,Progressive Party,rural_folk,
+ICL,communist,Socialist Party,,The united front the Communists founded in 1938
+SWI,radical,Free Democratic Party,industrialists;petty_bourgeoisie;intelligentsia,
+SWI,agrarian,"Party of Farmers, Traders and Independents",rural_folk,
+SWI,socialist,Social Democratic Party,trade_unions,
+SWI,religious,Conservative People's Party,devout;landowners,The Catholic conservatives
+SWI,communist,Swiss Party of Labour,,
+AUS,conservative,Austrian People's Party,devout;rural_folk;industrialists;landowners;petty_bourgeoisie,
+AUS,socialist,Socialist Party,trade_unions;intelligentsia,
+AUS,communist,Communist Party of Austria,,
+GRE,liberal,Liberal Party,intelligentsia,
+GRE,conservative,People's Party,petty_bourgeoisie,The royalists who won in March 1946
+GRE,communist,Communist Party of Greece,trade_unions,
+GRE,socialist,Socialist Party,,
+CZH,communist,Communist Party of Czechoslovakia,trade_unions;rural_folk,The first party of the Czech countryside in May 1946. In Slovakia the Democrats were
+CZH,liberal,National Social Party,intelligentsia;industrialists,Beneš was close to it
+CZH,conservative,Democratic Party,petty_bourgeoisie,Lettrich's Slovak party
+CZH,religious,People's Party,devout,
+CZH,socialist,Social Democratic Party,,
+HUN,agrarian,Independent Smallholders' Party,rural_folk;petty_bourgeoisie,57% of the vote in November 1945
+HUN,communist,Hungarian Communist Party,trade_unions,
+HUN,socialist,Social Democratic Party,,
+HUN,radical,National Peasant Party,,
+HUN,religious,Democratic People's Party,devout,"Split from the Smallholders, for whom Catholics voted in 1945. Mindszenty didn't sit with that cabinet, so the devout wait here"
+BUL,communist,Workers' Party,trade_unions,The Communists' name until 1948
+BUL,agrarian,Agrarian National Union,rural_folk,
+BUL,military,Zveno,armed_forces;intelligentsia,"Georgiev's and Velchev's circle, in the Fatherland Front"
+BUL,socialist,Social Democratic Workers' Party,,
+POL,communist,Polish Workers' Party,trade_unions;armed_forces,Has a vote once the law allows one
+POL,agrarian,Polish People's Party,rural_folk,Mikołajczyk's party
+POL,socialist,Polish Socialist Party,intelligentsia,
+POL,religious,Labour Party,devout,The Christian democrats
+ROM,communist,Communist Party of Romania,trade_unions,Has a vote once the law allows one
+ROM,agrarian,Ploughmen's Front,rural_folk,Groza's party
+ROM,conservative,National Peasants' Party,intelligentsia,Maniu's party
+ROM,liberal,National Liberal Party,industrialists;petty_bourgeoisie,
+ROM,socialist,Social Democratic Party,,
+GUK;GUS;GFR;GER,conservative,Christian Democratic Union,devout;landowners;industrialists;rural_folk,"With the CSU in Bavaria. The zones have a vote once the law allows one"
+GUK;GUS;GER,socialist,Social Democratic Party,trade_unions,
+GFR,socialist,Social Democratic Party,trade_unions;intelligentsia,Carlo Schmid led it in the French zone
+GUK;GFR;GER,liberal,Free Democratic Party,petty_bourgeoisie,Founded in 1948 out of the zones' liberal parties
+GUS,liberal,Free Democratic Party,petty_bourgeoisie;intelligentsia,Maier's Democratic People's Party until 1948
+GUK;GUS;GFR;GER,communist,Communist Party of Germany,,
+GSV,communist,Socialist Unity Party,trade_unions;intelligentsia;rural_folk,The Communists and Social Democrats merged in April 1946
+GSV,socialist,Social Democratic Party,,
+GSV,liberal,Liberal Democratic Party,petty_bourgeoisie,
+GSV,conservative,Christian Democratic Union,devout,
+RUS,communist,Communist Party,,The one legal party. Names only here and in the other one-party states: groups stay where the engine puts them
+RUS,socialist,Communist Party,,
+YUG,communist,Communist Party of Yugoslavia,,
+YUG,socialist,Communist Party of Yugoslavia,,
+ALB,communist,Communist Party of Albania,,
+ALB,socialist,Communist Party of Albania,,
+ALB,agrarian,Democratic Front,,
+MGL,communist,People's Revolutionary Party,,
+MGL,socialist,People's Revolutionary Party,,
+PCN,communist,Communist Party of China,,
+PCN,socialist,Communist Party of China,,
+NKO,communist,Workers' Party of North Korea,,Founded in August 1946
+NKO,socialist,Workers' Party of North Korea,,
+CHI,conservative,Kuomintang,,
+CHI,military,Kuomintang,,
+CHI,fascist,Kuomintang,,
+CHI,liberal,China Democratic League,,
+CHI,agrarian,Rural Reconstruction Association,,Liang Shuming's movement
+CHI,communist,Communist Party of China,,
+CHI,socialist,China Democratic Socialist Party,,Founded in August 1946
+TUR,military,Republican People's Party,,
+TUR,conservative,Republican People's Party,,
+TUR,liberal,Democrat Party,industrialists;rural_folk,"Bayar and Menderes founded it on January 7, 1946. Has a vote once the law allows one"
+TUR,free_trade,Democrat Party,,
+DOM,military,Dominican Party,,
+DOM,conservative,Dominican Party,,
+JAP,liberal,Liberal Party,industrialists;petty_bourgeoisie,Hatoyama's and Yoshida's party
+JAP,conservative,Progressive Party,landowners,The party behind Shidehara
+JAP,socialist,Socialist Party,trade_unions;rural_folk;devout,
+JAP,communist,Japanese Communist Party,,
+SKO,conservative,National Association,petty_bourgeoisie,"Rhee's movement, from February 1946. The zone has a vote once the law allows one"
+SKO,liberal,Korea Democratic Party,landowners,
+SKO,socialist,People's Party,intelligentsia,
+SKO,communist,Workers' Party of South Korea,trade_unions,The Communist Party of Korea until November 1946
+SKO,military,Korea Independence Party,armed_forces,Kim Ku's party
+VNM,communist,Viet Minh,intelligentsia;rural_folk;armed_forces;trade_unions,
+VNM,conservative,Nationalist Party,petty_bourgeoisie,The VNQDD
+VNM,socialist,Socialist Party,,Founded in July 1946
+VNM,liberal,Democratic Party,,"Founded in 1944, inside the Viet Minh front"
+SIA,conservative,Democrat Party,landowners;petty_bourgeoisie,"Khuang founded it in April 1946, with Seni beside him"
+SIA,liberal,Constitutional Front,intelligentsia,Pridi's supporters
+SIA,socialist,Cooperative Party,,
+PHI,conservative,Nacionalista Party,intelligentsia,Osmeña's party
+PHI,liberal,Liberal Party,landowners;industrialists,Roxas broke away with it in January 1946
+PHI,communist,Democratic Alliance,rural_folk;trade_unions,"The Huk veterans' party, with the Communists and the Congress of Labor Organizations"
+HND,liberal,Indian National Congress,intelligentsia;rural_folk;petty_bourgeoisie,"Birla paid for much of it, but his industrialists sit in the Viceroy's cabinet and would bring Congress in with them"
+HND,religious,All-India Muslim League,devout,Its lands leave with Pakistan
+HND,communist,Communist Party of India,trade_unions,
+HND,conservative,Unionists,landowners,The landlords' party of the Punjab stands for the princes and landlords
+HND,socialist,Congress Socialist Party,,
+HND,fascist,Hindu Mahasabha,,
+PAK,conservative,Muslim League,landowners;devout;petty_bourgeoisie,
+PAK,communist,Communist Party of Pakistan,,Founded in 1948
+PAK,liberal,Pakistan National Congress,,"The first assembly's main opposition, mostly East Bengal's Hindus"
+CEY,conservative,United National Party,landowners;intelligentsia;industrialists,"Founded in September 1946, with Bandaranaike's group in it until 1951"
+CEY,socialist,Lanka Sama Samaja Party,trade_unions,
+CEY,communist,Communist Party of Ceylon,,
+BUR,socialist,Anti-Fascist People's Freedom League,armed_forces,Has a vote once the law allows one
+BUR,communist,Communist Party of Burma,rural_folk,
+BUR,conservative,Patriots' Party,landowners,
+IDN,socialist,Socialist Party,intelligentsia;trade_unions,Sjahrir's and Amir's party. Has a vote once the law allows one
+IDN,liberal,Indonesian National Party,petty_bourgeoisie,"Refounded on January 29, 1946"
+IDN,religious,Masyumi,devout,
+IDN,communist,Communist Party of Indonesia,,
+EGY,radical,Wafd Party,petty_bourgeoisie;intelligentsia;rural_folk,
+EGY,liberal,Saadist Party,industrialists,Nuqrashi's party
+EGY,conservative,Liberal Constitutional Party,landowners,
+EGY,religious,Muslim Brotherhood,devout,
+IRQ,conservative,Constitutional Union Party,landowners;armed_forces,Nuri al-Said's party of 1949
+IRQ,socialist,National Democratic Party,intelligentsia,Founded by Chadirji in 1946
+IRQ,radical,Independence Party,petty_bourgeoisie,
+IRQ,communist,Iraqi Communist Party,,
+IRQ,liberal,Liberal Party,,"Tawfiq al-Suwaidi's, 1946 to 1948"
+SYR,conservative,National Bloc,landowners;industrialists;petty_bourgeoisie;intelligentsia,The National Party from 1947
+SYR,liberal,People's Party,,Founded in 1948
+SYR,radical,Ba'ath Party,,Founded in 1947
+SYR,communist,Syrian Communist Party,,
+LEB,liberal,Constitutional Bloc,industrialists;landowners,
+LEB,radical,Kataeb Party,petty_bourgeoisie,
+LEB,socialist,Progressive Socialist Party,,Founded in 1949
+LEB,communist,Lebanese Communist Party,,
+LEB,conservative,National Bloc,,"Émile Eddé's, a party from May 1946"
+PER,conservative,Democrat Party of Iran,landowners,Qavam founded it in June 1946
+PER,liberal,Iran Party,intelligentsia,"The core of Mosaddegh's National Front of 1949"
+PER,communist,Tudeh Party,trade_unions,
+PER,socialist,Tudeh Party,,
+ISR,socialist,Mapai,trade_unions;intelligentsia;rural_folk,
+ISR,liberal,General Zionists,industrialists;petty_bourgeoisie,
+ISR,religious,United Religious Front,devout,
+ISR,conservative,Herut,,
+ISR,communist,Maki,,
+ISR,radical,Mapam,,Founded in January 1948
+SUD,conservative,Umma Party,landowners,Has a vote once the law allows one
+SUD,liberal,Ashigga Party,intelligentsia,"The devout's leader was its patron, but the governor-general's cabinet has them in it, so they stay out"
+LIB,conservative,True Whig Party,landowners;intelligentsia,
+MEX,radical,Institutional Revolutionary Party,trade_unions;rural_folk;petty_bourgeoisie;industrialists,"Took this name on January 18, 1946"
+MEX,conservative,National Action Party,devout;landowners,
+MEX,communist,Mexican Communist Party,,
+MEX,liberal,Mexican Democratic Party,,
+GUA,radical,Revolutionary Action Party,intelligentsia;petty_bourgeoisie;trade_unions,Founded late in 1945
+COS,religious,National Republican Party,trade_unions;devout,Picado's and Calderón's party
+COS,communist,Popular Vanguard Party,intelligentsia,
+COS,conservative,Democratic Party,landowners;industrialists,"Cortés's party, 42% of the vote in February 1946"
+COS,liberal,Social Democratic Party,,Figueres's party
+PNM,liberal,Liberal Party,petty_bourgeoisie;industrialists,
+PNM,radical,National Revolutionary Party,,
+PNM,socialist,Socialist Party,,
+CUB,liberal,Auténtico Party,intelligentsia,
+CUB,communist,Popular Socialist Party,trade_unions,
+CUB,radical,Ortodoxo Party,petty_bourgeoisie,Chibás broke away with it in 1947
+CUB,conservative,Democratic Party,landowners;industrialists,The Republicans ran with Grau
+CUB,free_trade,Liberal Party,,
+CLM,liberal,Liberal Party,intelligentsia,"Gaitán's unions stay out: he ran against the party in 1946, and led it from 1947"
+CLM,conservative,Conservative Party,devout;landowners;industrialists,In the national union cabinet of January 1946. Big industry was on its side
+VNZ,socialist,Democratic Action,trade_unions;intelligentsia,Has a vote once the law allows one
+VNZ,religious,COPEI,devout,Founded in January 1946
+VNZ,liberal,Democratic Republican Union,petty_bourgeoisie,Founded in December 1945
+VNZ,communist,Communist Party of Venezuela,,
+ECU,conservative,Conservative Party,landowners;devout,
+ECU,liberal,Radical Liberal Party,intelligentsia;industrialists,
+ECU,socialist,Ecuadorian Socialist Party,,
+ECU,communist,Communist Party of Ecuador,,
+PEU,radical,APRA,trade_unions;petty_bourgeoisie,
+PEU,liberal,National Democratic Front,intelligentsia,Bustamante's alliance
+PEU,conservative,National Alliance,landowners;industrialists,"Beltrán's group, from 1947"
+PEU,socialist,Socialist Party,,
+PEU,fascist,Revolutionary Union,,
+BOL,radical,Revolutionary Nationalist Movement,petty_bourgeoisie,Has a vote once the law allows one
+BOL,socialist,Party of the Revolutionary Left,intelligentsia,"The factory unions were with it, but the miners weren't, so the unions stay out"
+BOL,conservative,Republican Socialist Union,landowners;industrialists,Founded in November 1946
+CHL,radical,Radical Party,intelligentsia;petty_bourgeoisie,
+CHL,communist,Communist Party of Chile,trade_unions,
+CHL,conservative,Conservative Party,landowners;devout,
+CHL,liberal,Liberal Party,industrialists,
+CHL,socialist,Socialist Party,,
+CHL,religious,National Falange,,
+CHL,agrarian,Agrarian Labor Party,,
+ARG,socialist,Peronist Party,trade_unions,The Labour Party of October 1945; this name from 1947. Has a vote once the law allows one
+ARG,radical,Radical Civic Union,intelligentsia;petty_bourgeoisie,
+ARG,conservative,National Democratic Party,landowners;industrialists,
+ARG,communist,Communist Party of Argentina,,
+ARG,liberal,Democratic Progressive Party,,
+URU,liberal,Colorado Party,intelligentsia;petty_bourgeoisie;trade_unions,
+URU,conservative,National Party,rural_folk;landowners,
+URU,religious,Civic Union,devout,The Catholic party
+URU,socialist,Socialist Party,,
+URU,communist,Communist Party,,
+BRZ,conservative,Social Democratic Party,landowners;industrialists;armed_forces,"The PSD, Dutra's party of Vargas's old governors and of the industry that grew under Vargas"
+BRZ,socialist,Brazilian Labour Party,trade_unions,
+BRZ,liberal,National Democratic Union,petty_bourgeoisie,"The UDN, against Vargas"
+BRZ,communist,Brazilian Communist Party,intelligentsia,Legal until 1947
+BRZ,religious,Christian Democratic Party,,
+BRZ,fascist,Party of Popular Representation,,

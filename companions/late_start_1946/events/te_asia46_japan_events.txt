@@ -1,0 +1,1103 @@
+﻿namespace = te_asia46
+
+# Japan under the occupation, 1946 to 1952: its constitution, its land, the general strike, the change of American policy and
+# the peace. The monthly pulse sends each about its date (te_asia46_japan_month, in
+# common/scripted_effects/te_asia46_japan.txt), and only while Japan is America's subject.
+# Sources and odds: docs/asia_method.md. India, Pakistan and Kashmir are in te_asia46_india_events.txt, Malaya in
+# te_asia46_malaya_events.txt.
+
+# The United States, February 1946: who writes Japan's constitution
+te_asia46.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.1.t
+	desc = te_asia46.1.d
+	flavor = te_asia46.1.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the occupation or the throne has ended since
+		c:USA ?= this
+		te_asia46_japan_occupied = yes
+		c:JAP ?= { has_law = law_type:law_monarchy }
+	}
+
+	option = {
+		name = te_asia46.1.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_draft_sent
+		hidden_effect = {
+			c:JAP ?= { trigger_event = { id = te_asia46.2 days = 9 popup = yes } }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = -10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.1.b
+		c:JAP = {
+			te_ecw_drop_modifier = { NAME = te_asia46_old_constitution }
+			add_modifier = { name = te_asia46_old_constitution months = 60 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 20 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_constitution value = 2 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.1.c
+		custom_tooltip = te_asia46_tt_no_throne
+		c:JAP = {
+			te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+			te_enact_law_checked = { LAW = law_type:law_protected_speech AS = te_enact_law_2 }
+			add_radicals = { value = huge_radicals }
+			add_liberty_desire = 30
+		}
+		te_asia46_relations = { TAG = JAP VALUE = -50 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_constitution value = 3 }
+			c:JAP = { te_ecw_seat_ruler = { WHO = te_late_start_JAP_shigeru_yoshida } }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Japan answers the American draft
+te_asia46.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.2.t
+	desc = te_asia46.2.d
+	flavor = te_asia46.2.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46.1 queues this under the same conditions; cancels if the occupation ends within the nine days
+		c:JAP ?= this
+		te_asia46_japan_occupied = yes
+		has_law = law_type:law_monarchy
+	}
+
+	option = {
+		name = te_asia46.2.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_protected_speech AS = te_enact_law }
+		add_modifier = { name = te_asia46_peace_constitution months = 120 }
+		te_asia46_relations = { TAG = USA VALUE = 20 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_constitution value = 1 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.2.b
+		te_enact_law_checked = { LAW = law_type:law_right_of_assembly AS = te_enact_law }
+		add_modifier = { name = te_asia46_constitution_with_a_door months = 120 }
+		te_asia46_relations = { TAG = USA VALUE = -5 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_constitution value = 1 }
+		}
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_asia46.2.c
+		custom_tooltip = te_asia46_tt_draft_refused
+		hidden_effect = {
+			c:USA ?= { trigger_event = { id = te_asia46.3 days = 4 popup = yes } }
+		}
+		te_asia46_relations = { TAG = USA VALUE = -20 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States: Tokyo has sent the draft back
+te_asia46.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.3.t
+	desc = te_asia46.3.d
+	flavor = te_asia46.3.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46.2 queues this under the same conditions; cancels if the occupation ends within the four days
+		c:USA ?= this
+		te_asia46_japan_occupied = yes
+		c:JAP ?= { has_law = law_type:law_monarchy }
+	}
+
+	option = {
+		name = te_asia46.3.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_draft_published
+		c:JAP = {
+			te_enact_law_checked = { LAW = law_type:law_protected_speech AS = te_enact_law }
+			add_modifier = { name = te_asia46_imposed_constitution months = 60 }
+			add_liberty_desire = 15
+			add_radicals = { value = large_radicals }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = -20 }
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_constitution value = 1 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.3.b
+		c:JAP = {
+			te_enact_law_checked = { LAW = law_type:law_right_of_assembly AS = te_enact_law }
+			add_modifier = { name = te_asia46_constitution_with_a_door months = 120 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 15 }
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_constitution value = 1 }
+		}
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_asia46.3.c
+		c:JAP = {
+			te_ecw_drop_modifier = { NAME = te_asia46_old_constitution }
+			add_modifier = { name = te_asia46_old_constitution months = 60 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 30 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_constitution value = 2 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Japan, October 1946: the land of absentee landlords
+te_asia46.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.4.t
+	desc = te_asia46.4.d
+	flavor = te_asia46.4.f
+
+	event_image = { texture = "gfx/event_pictures/wheat_field_trials.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the law on land has changed
+		c:JAP ?= this
+		te_asia46_japan_occupied = yes
+		has_law = law_type:law_tenant_farmers
+	}
+
+	option = {
+		name = te_asia46.4.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_peasant_proprietorship AS = te_enact_law }
+		add_modifier = { name = te_asia46_land_to_the_tiller months = 60 }
+		te_asia46_pay = { SHARE = 0.01 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.4.b
+		add_modifier = { name = te_asia46_rents_capped months = 60 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = -5 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.4.c
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = -20 }
+		add_radicals = { value = large_radicals }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The United States, the end of January 1947: the general strike in Japan
+te_asia46.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.5.t
+	desc = te_asia46.5.d
+	flavor = te_asia46.5.f
+
+	event_image = { texture = "gfx/event_pictures/labor_strike_picket.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the occupation has ended
+		c:USA ?= this
+		te_asia46_japan_occupied = yes
+	}
+
+	option = {
+		name = te_asia46.5.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_strike_banned
+		hidden_effect = {
+			c:JAP ?= { trigger_event = { id = te_asia46.6 days = 1 popup = yes } }
+		}
+		c:JAP = {
+			ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+			add_radicals = { value = medium_radicals }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.5.b
+		c:JAP = {
+			add_modifier = { name = te_asia46_general_strike months = 4 }
+			ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+			add_loyalists = { value = medium_radicals }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_asia46.5.c
+		c:JAP = {
+			add_modifier = { name = te_asia46_wages_raised months = 24 }
+			te_asia46_pay = { SHARE = 0.015 }
+			ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = -10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Japan, the night of the ban
+te_asia46.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.6.t
+	desc = te_asia46.6.d
+	flavor = te_asia46.6.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46.5 queues this under the same condition; cancels if the occupation ends overnight
+		c:JAP ?= this
+		te_asia46_japan_occupied = yes
+	}
+
+	option = {
+		name = te_asia46.6.a
+		default_option = yes
+		add_modifier = { name = te_asia46_april_election months = 12 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.6.b
+		add_modifier = { name = te_asia46_quiet_yards months = 24 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_asia46.6.c
+		add_modifier = { name = te_asia46_works_councils months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The United States, March 1948: what the occupation is for
+te_asia46.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.7.t
+	desc = te_asia46.7.d
+	flavor = te_asia46.7.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_monopoly.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the occupation has ended
+		c:USA ?= this
+		te_asia46_japan_occupied = yes
+	}
+
+	option = {
+		name = te_asia46.7.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_line_rebuild
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_japan_line value = 1 }
+		}
+		c:JAP = {
+			add_modifier = { name = te_asia46_workshop_of_asia months = 60 }
+			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+			ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		}
+		te_asia46_grant = { FROM = USA TO = JAP SHARE = 0.03 }
+		te_asia46_relations = { TAG = JAP VALUE = 20 }
+		te_asia46_relations = { TAG = RUS VALUE = -10 }
+		te_ecw_raise_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { te_ecw_tension_at_least = { N = 60 } }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.7.b
+		custom_tooltip = te_asia46_tt_line_reform
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_japan_line value = 2 }
+		}
+		c:JAP = {
+			add_modifier = { name = te_asia46_trusts_broken months = 60 }
+			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+			ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.7.c
+		custom_tooltip = te_asia46_tt_line_peace
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_japan_line value = 3 }
+		}
+		c:JAP = {
+			add_modifier = { name = te_asia46_end_in_sight months = 24 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 30 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Japan, March 1949: the banker from Detroit
+te_asia46.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.8.t
+	desc = te_asia46.8.d
+	flavor = te_asia46.8.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the occupation has ended
+		c:JAP ?= this
+		te_asia46_japan_occupied = yes
+		global_var:te_asia46_japan_line ?= 1
+	}
+
+	option = {
+		name = te_asia46.8.a
+		default_option = yes
+		add_modifier = { name = te_asia46_balanced_budget months = 36 }
+		if = {
+			limit = {
+				te_mon_full_system = yes
+				te_mon_can_peg_to = { OTHER = c:USA }
+				te_mon_is_anchored = no
+			}
+			custom_tooltip = te_asia46_tt_360_yen
+			te_late_start_fix_to_dollar = yes
+		}
+		te_asia46_relations = { TAG = USA VALUE = 15 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.8.b
+		add_modifier = { name = te_asia46_budget_by_steps months = 36 }
+		te_asia46_relations = { TAG = USA VALUE = -5 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.8.c
+		add_modifier = { name = te_asia46_easy_credit months = 36 }
+		te_asia46_relations = { TAG = USA VALUE = -25 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Japan, July 1950: 75,000 policemen
+te_asia46.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.9.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.9.d_const
+				trigger = { has_modifier = te_asia46_peace_constitution }
+			}
+			desc = te_asia46.9.d
+		}
+	}
+	flavor = te_asia46.9.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the occupation has ended
+		c:JAP ?= this
+		te_asia46_japan_occupied = yes
+	}
+
+	option = {
+		name = te_asia46.9.a
+		default_option = yes
+		add_modifier = { name = te_asia46_police_reserve months = 48 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.9.b
+		add_modifier = { name = te_asia46_no_soldiers months = 48 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = -20 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.9.c
+		te_ecw_drop_modifier = { NAME = te_asia46_peace_constitution }
+		add_modifier = { name = te_asia46_new_army months = 48 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = large_radicals }
+		te_asia46_relations = { TAG = CHI VALUE = -20 }
+		te_asia46_relations = { TAG = PHI VALUE = -20 }
+		te_asia46_relations = { TAG = RUS VALUE = -20 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Japan, 1950: what the armies in Korea need
+te_asia46.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.10.t
+	desc = te_asia46.10.d
+	flavor = te_asia46.10.f
+
+	event_image = { texture = "gfx/event_pictures/home_front_factory.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the war in Korea is over within two weeks
+		c:JAP ?= this
+		te_asia46_america_fights_in_korea = yes
+		NOT = { has_war_with = c:USA }
+	}
+
+	option = {
+		name = te_asia46.10.a
+		default_option = yes
+		add_modifier = { name = te_asia46_special_orders months = 24 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		te_asia46_relations = { TAG = RUS VALUE = -15 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.10.b
+		add_modifier = { name = te_asia46_orders_shared_out months = 24 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = 5 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.10.c
+		add_modifier = { name = te_asia46_trucks_and_blankets months = 24 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_asia46_relations = { TAG = USA VALUE = -10 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, 1951: a peace treaty with Japan
+te_asia46.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.11.d_again
+				trigger = { has_global_variable = te_asia46_japan_put_off }
+			}
+			triggered_desc = {
+				desc = te_asia46.11.d_korea
+				trigger = { te_asia46_america_fights_in_korea = yes }
+			}
+			desc = te_asia46.11.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.11.f_one_china
+				trigger = { OR = { NOT = { exists = c:CHI } NOT = { exists = c:PCN } } }
+			}
+			desc = te_asia46.11.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_ask_peace tests the same whichever date or button queues this [1 calls]; cancels if Japan has gone its own way since
+		c:USA ?= this
+		te_asia46_peace_open = yes
+	}
+
+	option = {
+		name = te_asia46.11.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_peace_with_bases
+		hidden_effect = {
+			c:JAP ?= { trigger_event = { id = te_asia46.12 days = 12 popup = yes } }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 10 }
+		te_asia46_relations = { TAG = RUS VALUE = -10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.11.b
+		custom_tooltip = te_asia46_tt_peace_without_bases
+		hidden_effect = {
+			te_asia46_sign_peace = { TERMS = 2 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 40 }
+		te_asia46_relations = { TAG = RUS VALUE = 20 }
+		te_ecw_lower_tension = { BY = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 8
+			}
+			modifier = {
+				trigger = { global_var:te_asia46_japan_line ?= 2 }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.11.c
+		trigger = { NOT = { has_global_variable = te_asia46_japan_put_off } }
+		custom_tooltip = te_asia46_tt_peace_put_off
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_japan_put_off value = 1 }
+			set_global_variable = { name = te_asia46_japan_later value = 1 days = 730 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = -30 }
+		c:JAP = {
+			add_liberty_desire = 20
+			add_radicals = { value = large_radicals }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_asia46.11.e
+		trigger = { has_global_variable = te_asia46_japan_put_off }
+		custom_tooltip = te_asia46_tt_japan_stays
+		hidden_effect = {
+			te_asia46_close_japan = { RESULT = 5 }
+		}
+		change_infamy = 10
+		te_asia46_relations = { TAG = JAP VALUE = -60 }
+		te_asia46_relations = { TAG = RUS VALUE = -20 }
+		c:JAP = {
+			add_liberty_desire = 40
+			add_radicals = { value = huge_radicals }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Japan answers the terms of peace
+te_asia46.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.12.t
+	desc = te_asia46.12.d
+	flavor = te_asia46.12.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46.11 queues this under the same condition; cancels if the occupation ends within the twelve days
+		c:JAP ?= this
+		te_asia46_peace_open = yes
+	}
+
+	option = {
+		name = te_asia46.12.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_sign_both
+		hidden_effect = {
+			te_asia46_sign_peace = { TERMS = 1 }
+		}
+		te_asia46_relations = { TAG = USA VALUE = 20 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.12.b
+		custom_tooltip = te_asia46_tt_sign_without_bases
+		hidden_effect = {
+			te_asia46_sign_peace = { TERMS = 3 }
+		}
+		te_asia46_relations = { TAG = USA VALUE = -15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { global_var:te_asia46_japan_line ?= 2 }
+				add = 2
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.12.c
+		custom_tooltip = te_asia46_tt_hold_out
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_japan_later value = 1 days = 365 }
+		}
+		te_asia46_relations = { TAG = USA VALUE = -25 }
+		te_asia46_relations = { TAG = RUS VALUE = 15 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The Soviet Union at the peace conference
+te_asia46.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.13.t
+	desc = te_asia46.13.d
+	flavor = te_asia46.13.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_sign_peace has just set what this reads; cancels if a war starts within three weeks
+		c:RUS ?= this
+		exists = c:USA
+		exists = c:JAP
+		NOT = { has_war_with = c:USA }
+		has_global_variable = te_asia46_japan_signed
+	}
+
+	option = {
+		name = te_asia46.13.a
+		default_option = yes
+		te_asia46_relations = { TAG = JAP VALUE = -20 }
+		te_asia46_relations = { TAG = USA VALUE = -10 }
+		te_ecw_raise_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.13.b
+		te_asia46_relations = { TAG = JAP VALUE = 30 }
+		te_asia46_relations = { TAG = USA VALUE = 15 }
+		te_ecw_lower_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.13.c
+		trigger = { NOT = { global_var:te_asia46_japan_signed ?= 2 } }
+		add_modifier = { name = te_asia46_friend_of_neutral_japan months = 24 }
+		te_asia46_relations = { TAG = JAP VALUE = 15 }
+		te_asia46_relations = { TAG = USA VALUE = -20 }
+		c:JAP = {
+			ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+			ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Japan, the first day of independence
+te_asia46.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.14.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.14.d_neutral
+				trigger = { global_var:te_asia46_japan_peace ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_asia46.14.d_pact
+				trigger = { global_var:te_asia46_japan_peace ?= 3 }
+			}
+			desc = te_asia46.14.d
+		}
+	}
+	flavor = te_asia46.14.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_free_japan has just made Japan independent; cancels if it is a subject again the next day
+		c:JAP ?= this
+		is_subject = no
+	}
+
+	option = {
+		name = te_asia46.14.a
+		default_option = yes
+		add_modifier = { name = te_asia46_purged_men_return months = 24 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.14.b
+		add_modifier = { name = te_asia46_open_for_trade months = 36 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.14.c
+		add_modifier = { name = te_asia46_holiday_for_peace months = 24 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Japan, May 1, 1952: the crowd on the plaza
+te_asia46.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.15.t
+	desc = te_asia46.15.d
+	flavor = te_asia46.15.f
+
+	event_image = { texture = "gfx/event_pictures/police_brutality_protest.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_free_japan has just set what this reads; cancels if Japan or America is gone within three days
+		c:JAP ?= this
+		is_subject = no
+		exists = c:USA
+		global_var:te_asia46_japan_peace ?= 1
+	}
+
+	option = {
+		name = te_asia46.15.a
+		default_option = yes
+		add_modifier = { name = te_asia46_plaza_cleared months = 24 }
+		add_radicals = { value = large_radicals }
+		te_asia46_relations = { TAG = USA VALUE = 5 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.15.b
+		add_loyalists = { value = medium_radicals }
+		te_asia46_relations = { TAG = USA VALUE = -15 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_asia46.15.c
+		add_modifier = { name = te_asia46_subversion_law months = 60 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 8 }
+	}
+}
+
+# The day after next, once Japan is no longer a subject and a treaty with it is valid: the pact, and the bases in it
+te_asia46.16 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_asia46_security_treaty = yes
+	}
+}
+
+# The United States, November 1948: the verdicts in Tokyo
+te_asia46.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.17.t
+	desc = te_asia46.17.d
+	flavor = te_asia46.17.f
+
+	event_image = { texture = "gfx/event_pictures/war_crimes_tribunal.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the occupation has ended
+		c:USA ?= this
+		te_asia46_japan_occupied = yes
+		exists = c:JAP
+	}
+
+	option = {
+		name = te_asia46.17.a
+		default_option = yes
+		te_asia46_relations = { TAG = CHI VALUE = 10 }
+		te_asia46_relations = { TAG = PHI VALUE = 10 }
+		te_asia46_relations = { TAG = JAP VALUE = -5 }
+		c:JAP = {
+			ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.17.b
+		te_asia46_relations = { TAG = JAP VALUE = 25 }
+		te_asia46_relations = { TAG = CHI VALUE = -20 }
+		te_asia46_relations = { TAG = PHI VALUE = -20 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		c:JAP = {
+			add_loyalists = { value = medium_radicals }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.17.c
+		trigger = { c:JAP ?= { has_law = law_type:law_monarchy } }
+		custom_tooltip = te_asia46_tt_emperor_answers
+		te_asia46_relations = { TAG = JAP VALUE = -50 }
+		te_asia46_relations = { TAG = CHI VALUE = 30 }
+		te_asia46_relations = { TAG = PHI VALUE = 20 }
+		te_asia46_relations = { TAG = RUS VALUE = 15 }
+		c:JAP = {
+			add_modifier = { name = te_asia46_emperor_accused months = 36 }
+			add_radicals = { value = huge_radicals }
+			add_liberty_desire = 20
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# The United States: Tokyo asks for a date
+te_asia46.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.18.t
+	desc = te_asia46.18.d
+	flavor = te_asia46.18.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the button that queues this tests the same; cancels if the occupation has ended
+		c:USA ?= this
+		te_asia46_peace_open = yes
+	}
+
+	option = {
+		name = te_asia46.18.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_talks_begin
+		hidden_effect = {
+			te_asia46_ask_peace = { DAYS = 30 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 15 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { game_date >= 1951.1.1 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_asia46.18.b
+		c:JAP = {
+			add_modifier = { name = te_asia46_powers_returned months = 36 }
+		}
+		te_asia46_relations = { TAG = JAP VALUE = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.18.c
+		te_asia46_relations = { TAG = JAP VALUE = -10 }
+		c:JAP = {
+			add_liberty_desire = 10
+			add_radicals = { value = medium_radicals }
+		}
+		ai_chance = { base = 6 }
+	}
+}

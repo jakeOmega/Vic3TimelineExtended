@@ -1,0 +1,546 @@
+{
+ "te_late_start_lum_akira_kurosawa_first": {
+  "en": "Akira",
+  "ko": "아키라"
+ },
+ "te_late_start_lum_akira_kurosawa_last": {
+  "en": "Kurosawa",
+  "ko": "구로사와"
+ },
+ "te_late_start_lum_alan_turing_first": {
+  "en": "Alan",
+  "ko": "앨런"
+ },
+ "te_late_start_lum_alan_turing_last": {
+  "en": "Turing",
+  "ko": "튜링"
+ },
+ "te_late_start_lum_albert_camus_first": {
+  "en": "Albert",
+  "ko": "알베르"
+ },
+ "te_late_start_lum_albert_camus_last": {
+  "en": "Camus",
+  "ko": "카뮈"
+ },
+ "te_late_start_lum_albert_einstein_first": {
+  "en": "Albert",
+  "ko": "알베르트"
+ },
+ "te_late_start_lum_albert_einstein_last": {
+  "en": "Einstein",
+  "ko": "아인슈타인"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_first": {
+  "en": "Albert",
+  "ko": "알베르트"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_last": {
+  "en": "Szent-Györgyi",
+  "ko": "센트죄르지"
+ },
+ "te_late_start_lum_alexander_fleming_first": {
+  "en": "Alexander",
+  "ko": "알렉산더"
+ },
+ "te_late_start_lum_alexander_fleming_last": {
+  "en": "Fleming",
+  "ko": "플레밍"
+ },
+ "te_late_start_lum_alfred_nobel_first": {
+  "en": "Alfred",
+  "ko": "알프레드"
+ },
+ "te_late_start_lum_alfred_nobel_last": {
+  "en": "Nobel",
+  "ko": "노벨"
+ },
+ "te_late_start_lum_andrey_kolmogorov_first": {
+  "en": "Andrey",
+  "ko": "안드레이"
+ },
+ "te_late_start_lum_andrey_kolmogorov_last": {
+  "en": "Kolmogorov",
+  "ko": "콜모고로프"
+ },
+ "te_late_start_lum_anna_akhmatova_first": {
+  "en": "Anna",
+  "ko": "안나"
+ },
+ "te_late_start_lum_anna_akhmatova_last": {
+  "en": "Akhmatova",
+  "ko": "아흐마토바"
+ },
+ "te_late_start_lum_auguste_piccard_first": {
+  "en": "Auguste",
+  "ko": "오귀스트"
+ },
+ "te_late_start_lum_auguste_piccard_last": {
+  "en": "Piccard",
+  "ko": "피카르"
+ },
+ "te_late_start_lum_baishi_qi_first": {
+  "en": "Baishi",
+  "ko": "바이스"
+ },
+ "te_late_start_lum_baishi_qi_last": {
+  "en": "Qi",
+  "ko": "치"
+ },
+ "te_late_start_lum_benjamin_britten_first": {
+  "en": "Benjamin",
+  "ko": "벤저민"
+ },
+ "te_late_start_lum_benjamin_britten_last": {
+  "en": "Britten",
+  "ko": "브리튼"
+ },
+ "te_late_start_lum_bernardo_houssay_first": {
+  "en": "Bernardo",
+  "ko": "베르나르도"
+ },
+ "te_late_start_lum_bernardo_houssay_last": {
+  "en": "Houssay",
+  "ko": "우사이"
+ },
+ "te_late_start_lum_c_v_raman_last": {
+  "en": "Raman",
+  "ko": "라만"
+ },
+ "te_late_start_lum_diego_rivera_first": {
+  "en": "Diego",
+  "ko": "디에고"
+ },
+ "te_late_start_lum_diego_rivera_last": {
+  "en": "Rivera",
+  "ko": "리베라"
+ },
+ "te_late_start_lum_dmitri_shostakovich_first": {
+  "en": "Dmitri",
+  "ko": "드미트리"
+ },
+ "te_late_start_lum_dmitri_shostakovich_last": {
+  "en": "Shostakovich",
+  "ko": "쇼스타코비치"
+ },
+ "te_late_start_lum_dorothy_hodgkin_first": {
+  "en": "Dorothy",
+  "ko": "도러시"
+ },
+ "te_late_start_lum_dorothy_hodgkin_last": {
+  "en": "Hodgkin",
+  "ko": "호지킨"
+ },
+ "te_late_start_lum_edith_piaf_first": {
+  "en": "Édith",
+  "ko": "에디트"
+ },
+ "te_late_start_lum_edith_piaf_last": {
+  "en": "Piaf",
+  "ko": "피아프"
+ },
+ "te_late_start_lum_enrico_fermi_first": {
+  "en": "Enrico",
+  "ko": "엔리코"
+ },
+ "te_late_start_lum_enrico_fermi_last": {
+  "en": "Fermi",
+  "ko": "페르미"
+ },
+ "te_late_start_lum_erwin_schrodinger_first": {
+  "en": "Erwin",
+  "ko": "에르빈"
+ },
+ "te_late_start_lum_erwin_schrodinger_last": {
+  "en": "Schrödinger",
+  "ko": "슈뢰딩거"
+ },
+ "te_late_start_lum_fausto_coppi_first": {
+  "en": "Fausto",
+  "ko": "파우스토"
+ },
+ "te_late_start_lum_fausto_coppi_last": {
+  "en": "Coppi",
+  "ko": "코피"
+ },
+ "te_late_start_lum_frank_whittle_first": {
+  "en": "Frank",
+  "ko": "프랭크"
+ },
+ "te_late_start_lum_frank_whittle_last": {
+  "en": "Whittle",
+  "ko": "휘틀"
+ },
+ "te_late_start_lum_gabriela_mistral_first": {
+  "en": "Gabriela",
+  "ko": "가브리엘라"
+ },
+ "te_late_start_lum_gabriela_mistral_last": {
+  "en": "Mistral",
+  "ko": "미스트랄"
+ },
+ "te_late_start_lum_george_orwell_first": {
+  "en": "George",
+  "ko": "조지"
+ },
+ "te_late_start_lum_george_orwell_last": {
+  "en": "Orwell",
+  "ko": "오웰"
+ },
+ "te_late_start_lum_heitor_villa_lobos_first": {
+  "en": "Heitor",
+  "ko": "에이토르"
+ },
+ "te_late_start_lum_heitor_villa_lobos_last": {
+  "en": "Villa-Lobos",
+  "ko": "빌라로보스"
+ },
+ "te_late_start_lum_henri_matisse_first": {
+  "en": "Henri",
+  "ko": "앙리"
+ },
+ "te_late_start_lum_henri_matisse_last": {
+  "en": "Matisse",
+  "ko": "마티스"
+ },
+ "te_late_start_lum_henry_moore_first": {
+  "en": "Henry",
+  "ko": "헨리"
+ },
+ "te_late_start_lum_henry_moore_last": {
+  "en": "Moore",
+  "ko": "무어"
+ },
+ "te_late_start_lum_hermann_hesse_first": {
+  "en": "Hermann",
+  "ko": "헤르만"
+ },
+ "te_late_start_lum_hermann_hesse_last": {
+  "en": "Hesse",
+  "ko": "헤세"
+ },
+ "te_late_start_lum_hideki_yukawa_first": {
+  "en": "Hideki",
+  "ko": "히데키"
+ },
+ "te_late_start_lum_hideki_yukawa_last": {
+  "en": "Yukawa",
+  "ko": "유카와"
+ },
+ "te_late_start_lum_humphrey_bogart_first": {
+  "en": "Humphrey",
+  "ko": "험프리"
+ },
+ "te_late_start_lum_humphrey_bogart_last": {
+  "en": "Bogart",
+  "ko": "보가트"
+ },
+ "te_late_start_lum_igor_kurchatov_first": {
+  "en": "Igor",
+  "ko": "이고리"
+ },
+ "te_late_start_lum_igor_kurchatov_last": {
+  "en": "Kurchatov",
+  "ko": "쿠르차토프"
+ },
+ "te_late_start_lum_igor_stravinsky_first": {
+  "en": "Igor",
+  "ko": "이고리"
+ },
+ "te_late_start_lum_igor_stravinsky_last": {
+  "en": "Stravinsky",
+  "ko": "스트라빈스키"
+ },
+ "te_late_start_lum_irene_joliot_curie_first": {
+  "en": "Irène",
+  "ko": "이렌"
+ },
+ "te_late_start_lum_irene_joliot_curie_last": {
+  "en": "Joliot-Curie",
+  "ko": "졸리오퀴리"
+ },
+ "te_late_start_lum_ivo_andric_first": {
+  "en": "Ivo",
+  "ko": "이보"
+ },
+ "te_late_start_lum_ivo_andric_last": {
+  "en": "Andrić",
+  "ko": "안드리치"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_first": {
+  "en": "J. Robert",
+  "ko": "J. 로버트"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_last": {
+  "en": "Oppenheimer",
+  "ko": "오펜하이머"
+ },
+ "te_late_start_lum_jean_paul_sartre_first": {
+  "en": "Jean-Paul",
+  "ko": "장폴"
+ },
+ "te_late_start_lum_jean_paul_sartre_last": {
+  "en": "Sartre",
+  "ko": "사르트르"
+ },
+ "te_late_start_lum_jean_sibelius_first": {
+  "en": "Jean",
+  "ko": "장"
+ },
+ "te_late_start_lum_jean_sibelius_last": {
+  "en": "Sibelius",
+  "ko": "시벨리우스"
+ },
+ "te_late_start_lum_joe_louis_first": {
+  "en": "Joe",
+  "ko": "조"
+ },
+ "te_late_start_lum_joe_louis_last": {
+  "en": "Louis",
+  "ko": "루이스"
+ },
+ "te_late_start_lum_john_von_neumann_first": {
+  "en": "John",
+  "ko": "존"
+ },
+ "te_late_start_lum_john_von_neumann_last": {
+  "en": "von Neumann",
+  "ko": "폰 노이만"
+ },
+ "te_late_start_lum_jorge_luis_borges_first": {
+  "en": "Jorge Luis",
+  "ko": "호르헤 루이스"
+ },
+ "te_late_start_lum_jorge_luis_borges_last": {
+  "en": "Borges",
+  "ko": "보르헤스"
+ },
+ "te_late_start_lum_k_l_saigal_last": {
+  "en": "Saigal",
+  "ko": "사이갈"
+ },
+ "te_late_start_lum_lanfang_mei_first": {
+  "en": "Lanfang",
+  "ko": "란팡"
+ },
+ "te_late_start_lum_lanfang_mei_last": {
+  "en": "Mei",
+  "ko": "메이"
+ },
+ "te_late_start_lum_laurence_olivier_first": {
+  "en": "Laurence",
+  "ko": "로런스"
+ },
+ "te_late_start_lum_laurence_olivier_last": {
+  "en": "Olivier",
+  "ko": "올리비에"
+ },
+ "te_late_start_lum_leonidas_da_silva_first": {
+  "en": "Leônidas",
+  "ko": "레오니다스"
+ },
+ "te_late_start_lum_leonidas_da_silva_last": {
+  "en": "da Silva",
+  "ko": "다 실바"
+ },
+ "te_late_start_lum_linus_pauling_first": {
+  "en": "Linus",
+  "ko": "라이너스"
+ },
+ "te_late_start_lum_linus_pauling_last": {
+  "en": "Pauling",
+  "ko": "폴링"
+ },
+ "te_late_start_lum_lise_meitner_first": {
+  "en": "Lise",
+  "ko": "리제"
+ },
+ "te_late_start_lum_lise_meitner_last": {
+  "en": "Meitner",
+  "ko": "마이트너"
+ },
+ "te_late_start_lum_louis_armstrong_first": {
+  "en": "Louis",
+  "ko": "루이"
+ },
+ "te_late_start_lum_louis_armstrong_last": {
+  "en": "Armstrong",
+  "ko": "암스트롱"
+ },
+ "te_late_start_lum_louis_de_broglie_first": {
+  "en": "Louis",
+  "ko": "루이"
+ },
+ "te_late_start_lum_louis_de_broglie_last": {
+  "en": "de Broglie",
+  "ko": "드 브로이"
+ },
+ "te_late_start_lum_luogeng_hua_first": {
+  "en": "Luogeng",
+  "ko": "뤄겅"
+ },
+ "te_late_start_lum_luogeng_hua_last": {
+  "en": "Hua",
+  "ko": "화"
+ },
+ "te_late_start_lum_lyubov_orlova_first": {
+  "en": "Lyubov",
+  "ko": "류보피"
+ },
+ "te_late_start_lum_lyubov_orlova_last": {
+  "en": "Orlova",
+  "ko": "오를로바"
+ },
+ "te_late_start_lum_maurice_richard_first": {
+  "en": "Maurice",
+  "ko": "모리스"
+ },
+ "te_late_start_lum_maurice_richard_last": {
+  "en": "Richard",
+  "ko": "리샤르"
+ },
+ "te_late_start_lum_max_planck_first": {
+  "en": "Max",
+  "ko": "막스"
+ },
+ "te_late_start_lum_max_planck_last": {
+  "en": "Planck",
+  "ko": "플랑크"
+ },
+ "te_late_start_lum_mikhail_gromov_first": {
+  "en": "Mikhail",
+  "ko": "미하일"
+ },
+ "te_late_start_lum_mikhail_gromov_last": {
+  "en": "Gromov",
+  "ko": "그로모프"
+ },
+ "te_late_start_lum_niels_bohr_first": {
+  "en": "Niels",
+  "ko": "닐스"
+ },
+ "te_late_start_lum_niels_bohr_last": {
+  "en": "Bohr",
+  "ko": "보어"
+ },
+ "te_late_start_lum_pablo_picasso_first": {
+  "en": "Pablo",
+  "ko": "파블로"
+ },
+ "te_late_start_lum_pablo_picasso_last": {
+  "en": "Picasso",
+  "ko": "피카소"
+ },
+ "te_late_start_lum_paul_dirac_first": {
+  "en": "Paul",
+  "ko": "폴"
+ },
+ "te_late_start_lum_paul_dirac_last": {
+  "en": "Dirac",
+  "ko": "디랙"
+ },
+ "te_late_start_lum_pyotr_kapitsa_first": {
+  "en": "Pyotr",
+  "ko": "표트르"
+ },
+ "te_late_start_lum_pyotr_kapitsa_last": {
+  "en": "Kapitsa",
+  "ko": "카피차"
+ },
+ "te_late_start_lum_richard_e_byrd_first": {
+  "en": "Richard E.",
+  "ko": "리처드 E."
+ },
+ "te_late_start_lum_richard_e_byrd_last": {
+  "en": "Byrd",
+  "ko": "버드"
+ },
+ "te_late_start_lum_roberto_rossellini_first": {
+  "en": "Roberto",
+  "ko": "로베르토"
+ },
+ "te_late_start_lum_roberto_rossellini_last": {
+  "en": "Rossellini",
+  "ko": "로셀리니"
+ },
+ "te_late_start_lum_sergei_eisenstein_first": {
+  "en": "Sergei",
+  "ko": "세르게이"
+ },
+ "te_late_start_lum_sergei_eisenstein_last": {
+  "en": "Eisenstein",
+  "ko": "예이젠시테인"
+ },
+ "te_late_start_lum_sergei_korolev_first": {
+  "en": "Sergei",
+  "ko": "세르게이"
+ },
+ "te_late_start_lum_sergei_korolev_last": {
+  "en": "Korolev",
+  "ko": "코롤료프"
+ },
+ "te_late_start_lum_sigrid_undset_first": {
+  "en": "Sigrid",
+  "ko": "시그리드"
+ },
+ "te_late_start_lum_sigrid_undset_last": {
+  "en": "Undset",
+  "ko": "운세트"
+ },
+ "te_late_start_lum_t_s_eliot_first": {
+  "en": "T. S.",
+  "ko": "T. S."
+ },
+ "te_late_start_lum_t_s_eliot_last": {
+  "en": "Eliot",
+  "ko": "엘리엇"
+ },
+ "te_late_start_lum_thomas_mann_first": {
+  "en": "Thomas",
+  "ko": "토마스"
+ },
+ "te_late_start_lum_thomas_mann_last": {
+  "en": "Mann",
+  "ko": "만"
+ },
+ "te_late_start_lum_umm_kulthum_first": {
+  "en": "Umm",
+  "ko": "움"
+ },
+ "te_late_start_lum_umm_kulthum_last": {
+  "en": "Kulthum",
+  "ko": "쿨숨"
+ },
+ "te_late_start_lum_vera_lynn_first": {
+  "en": "Vera",
+  "ko": "베라"
+ },
+ "te_late_start_lum_vera_lynn_last": {
+  "en": "Lynn",
+  "ko": "린"
+ },
+ "te_late_start_lum_walt_disney_first": {
+  "en": "Walt",
+  "ko": "월트"
+ },
+ "te_late_start_lum_walt_disney_last": {
+  "en": "Disney",
+  "ko": "디즈니"
+ },
+ "te_late_start_lum_werner_heisenberg_first": {
+  "en": "Werner",
+  "ko": "베르너"
+ },
+ "te_late_start_lum_werner_heisenberg_last": {
+  "en": "Heisenberg",
+  "ko": "하이젠베르크"
+ },
+ "te_late_start_lum_william_faulkner_first": {
+  "en": "William",
+  "ko": "윌리엄"
+ },
+ "te_late_start_lum_william_faulkner_last": {
+  "en": "Faulkner",
+  "ko": "포크너"
+ }
+}

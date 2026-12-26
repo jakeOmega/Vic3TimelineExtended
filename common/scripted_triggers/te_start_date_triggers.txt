@@ -1,5 +1,51 @@
-﻿# What depends on the start date, in one place, so that a companion mod with another start date can replace this file (same
-# path, every trigger here defined) and leave the rules that read it alone.
+﻿# What depends on the start date, in one place, so that a companion mod with another start date (companions/late_start_1946)
+# can replace this file (same path, every trigger here defined) and leave the rules that read it alone.
+# Any scope. True after the day the game starts on. History's activate_law lines fire the law hooks on that day, so a rule
+# about laws enacted in play tests this first. Vanilla tells the start apart the same way (01_character_ideologies.txt).
+te_past_start_date = {
+	game_date > 1836.1.1
+}
+
+# Any scope. True once the first two months are over. A monthly pulse may reach a country on any day of its first month.
+te_past_start_months = {
+	game_date > 1836.3.1
+}
+
+# Country scope (a subject). True while a later start still has a dated settlement to put to its overlord, such as the
+# partition of India, so that the AI's monthly review (decol_ai_subject_to_free) doesn't free it whole first. Only a
+# companion mod has any.
+te_awaits_scripted_settlement = {
+	always = no
+}
+
+# State scope (land its owner governs directly). True while a later start tells this land's own way out of its empire, such as
+# the war in Algeria from 1954, so that the general rules don't raise a second rising there meanwhile (decol_iw_can_declare,
+# decol_wave_candidate, decolonization_events.9 and .13). A player may still release it. Only a companion mod has any.
+te_state_awaits_scripted_settlement = {
+	always = no
+}
+
+# Any scope. May the AI unite India, Indonesia, China or the Balkans (common/country_formation/te_formable_countries.txt)?
+# And may it take in a whole country of its own nation, by a voluntary union or by war (docs/systems/mod_systems/irredentism.md)?
+# A campaign that begins with that technology says no for its first years.
+te_ai_may_found_unions = {
+	always = yes
+}
+
+# Any scope. Does the AI count the years its partners have spent in its bloc (te_union_ai_long_partners)? A member of the
+# first day has them from the bloc's founding, which a later start may set decades back, so such a campaign says no until
+# ten years of its own have passed.
+te_ai_may_count_bloc_years = {
+	always = yes
+}
+
+# Any scope. May the AI set out to free all its colonies (ce_planned_decolonization)? A campaign that begins with that
+# technology says no for its first years. The AI may still free one colony at a time, though less often when an event asks it
+# (decolonization_events.9 and .13), its Colonial Stability doesn't fall under 20 (colonial_stability_drift_floor), and
+# players may do as they like.
+te_ai_may_free_whole_empire = {
+	always = yes
+}
 
 # Any scope. May the AI found power blocs (can_form_power_bloc, common/scripted_rules/00_scripted_rules.txt)? A campaign
 # that begins late, when many countries qualify at once, says no for its first years: game_date >= <the day it may>. Blocs

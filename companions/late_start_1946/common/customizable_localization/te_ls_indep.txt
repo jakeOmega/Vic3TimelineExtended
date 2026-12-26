@@ -1,0 +1,212 @@
+﻿# Lines of the overlord's journal entry (je_te_ls_indep_promises): one for each country whose question is open
+
+te_ls_indep_line_PHI = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			c:USA ?= this
+			te_ls_indep_open = { TAG = PHI FROM = USA }
+			has_global_variable = te_ls_indep_asked_PHI
+		}
+		localization_key = te_ls_indep_line_PHI_asked
+	}
+	text = {
+		trigger = {
+			c:USA ?= this
+			te_ls_indep_open = { TAG = PHI FROM = USA }
+			has_global_variable = te_ls_indep_put_off_PHI
+		}
+		localization_key = te_ls_indep_line_PHI_later
+	}
+	text = {
+		trigger = {
+			c:USA ?= this
+			te_ls_indep_open = { TAG = PHI FROM = USA }
+		}
+		localization_key = te_ls_indep_line_PHI_waits
+	}
+	text = {
+		localization_key = te_ls_indep_line_none
+	}
+}
+
+te_ls_indep_line_EOT = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = EOT FROM = GBR }
+			has_global_variable = te_ls_indep_asked_EOT
+		}
+		localization_key = te_ls_indep_line_EOT_asked
+	}
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = EOT FROM = GBR }
+			has_global_variable = te_ls_indep_put_off_EOT
+		}
+		localization_key = te_ls_indep_line_EOT_later
+	}
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = EOT FROM = GBR }
+		}
+		localization_key = te_ls_indep_line_EOT_waits
+	}
+	text = {
+		localization_key = te_ls_indep_line_none
+	}
+}
+
+te_ls_indep_line_BUR = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = BUR FROM = GBR }
+			has_global_variable = te_ls_indep_asked_BUR
+		}
+		localization_key = te_ls_indep_line_BUR_asked
+	}
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = BUR FROM = GBR }
+			has_global_variable = te_ls_indep_date_BUR
+		}
+		localization_key = te_ls_indep_line_BUR_date
+	}
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = BUR FROM = GBR }
+			has_global_variable = te_ls_indep_put_off_BUR
+		}
+		localization_key = te_ls_indep_line_BUR_later
+	}
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = BUR FROM = GBR }
+		}
+		localization_key = te_ls_indep_line_BUR_waits
+	}
+	text = {
+		localization_key = te_ls_indep_line_none
+	}
+}
+
+te_ls_indep_line_CEY = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = CEY FROM = GBR }
+			has_global_variable = te_ls_indep_asked_CEY
+		}
+		localization_key = te_ls_indep_line_CEY_asked
+	}
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = CEY FROM = GBR }
+			has_global_variable = te_ls_indep_put_off_CEY
+		}
+		localization_key = te_ls_indep_line_CEY_later
+	}
+	text = {
+		trigger = {
+			c:GBR ?= this
+			te_ls_indep_open = { TAG = CEY FROM = GBR }
+		}
+		localization_key = te_ls_indep_line_CEY_waits
+	}
+	text = {
+		localization_key = te_ls_indep_line_none
+	}
+}
+
+# The subject's own entry (je_te_ls_indep_waiting)
+te_ls_indep_our_date = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			te_ls_indep_being_asked = yes
+		}
+		localization_key = te_ls_indep_our_date_asked
+	}
+	text = {
+		trigger = {
+			c:PHI ?= this
+			has_global_variable = te_ls_indep_put_off_PHI
+		}
+		localization_key = te_ls_indep_our_date_later
+	}
+	text = {
+		trigger = {
+			c:PHI ?= this
+		}
+		localization_key = te_ls_indep_our_date_PHI
+	}
+	text = {
+		trigger = {
+			c:EOT ?= this
+			has_global_variable = te_ls_indep_put_off_EOT
+		}
+		localization_key = te_ls_indep_our_date_later
+	}
+	text = {
+		trigger = {
+			c:EOT ?= this
+		}
+		localization_key = te_ls_indep_our_date_EOT
+	}
+	text = {
+		trigger = {
+			c:BUR ?= this
+			has_global_variable = te_ls_indep_date_BUR
+		}
+		localization_key = te_ls_indep_our_date_BUR_agreed
+	}
+	text = {
+		trigger = {
+			c:BUR ?= this
+			has_global_variable = te_ls_indep_put_off_BUR
+		}
+		localization_key = te_ls_indep_our_date_later
+	}
+	text = {
+		trigger = {
+			c:BUR ?= this
+		}
+		localization_key = te_ls_indep_our_date_BUR
+	}
+	text = {
+		trigger = {
+			c:CEY ?= this
+			has_global_variable = te_ls_indep_put_off_CEY
+		}
+		localization_key = te_ls_indep_our_date_later
+	}
+	text = {
+		trigger = {
+			c:CEY ?= this
+		}
+		localization_key = te_ls_indep_our_date_CEY
+	}
+	text = {
+		localization_key = te_ls_indep_line_none
+	}
+}

@@ -1,0 +1,8 @@
+camp,members,value,sources,note
+western_allies,USA;GBR;FRA;NET;BEL;LUX;NOR;DEN;CAN;AST;NZL;SAF,40,brussels,"Allies in the war. Five of them signed the Brussels treaty in March 1948, and all but the southern Dominions were in NATO a year later"
+commonwealth,GBR;CAN;AST;NZL;SAF;NEW,70,commonwealth,"The Dominions, which had all fought beside Britain, and Newfoundland"
+moscow,POL;ROM;BUL;YUG;ALB,40,bpb_pacts,"Governments the Communists led. Alliances among them followed from March 1946. Mongolia had no dealings with the rest"
+pan_american,USA;MEX;GUA;ELS;HON;NIC;COS;PNM;CUB;DOM;HAI;CLM;VNZ;ECU;PEU;BOL;CHL;URU;PRG;BRZ,20,chapultepec,"Signed the Act of Chapultepec in March 1945. Argentina joined it a month later, still at odds with Washington"
+arab_league,EGY;IRQ;SYR;LEB;ARA;YEM;EOT,30,arab_league,Founding members of March 1945
+nordic,DEN;NOR;SWE;FIN;ICL,50,nordic,"Neighbors with old ties, whatever each did in the war. Their council came in 1952"
+saadabad,TUR;IRQ;PER;AFG,20,saadabad,"The non-aggression pact of 1937, renewed in 1943 for five years"

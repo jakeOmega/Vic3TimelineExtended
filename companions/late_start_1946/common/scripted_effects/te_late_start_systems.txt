@@ -1,0 +1,212 @@
+﻿# Where the main mod's empires, spies, rockets and expected living standards start in 1946. docs/systems_method.md has the
+# figures and where they come from.
+
+# Any scope: TAG's empire starts at STABILITY of 100, once, as soon as it has the Colonial Empire entry
+te_late_start_shake_empire = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_journal_entry = je_colonial_empire
+				NOT = { has_variable = te_late_start_empire_shaken }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_late_start_empire_shaken
+			je:je_colonial_empire ?= {
+				set_bar_progress = { name = colonial_stability_bar value = $STABILITY$ }
+			}
+		}
+	}
+}
+
+# Any scope: Hawaii and Puerto Rico weren't looking for a way out, once, as soon as the United States has the entry. Until
+# Hawaii became a state in August 1959
+te_late_start_settle_american_territories = {
+	if = {
+		limit = {
+			c:USA ?= {
+				has_journal_entry = je_colonial_empire
+				NOT = { has_variable = te_late_start_territories_settled }
+			}
+		}
+		c:USA = {
+			set_variable = te_late_start_territories_settled
+			add_modifier = { name = te_late_start_territories months = 163 }
+		}
+	}
+}
+
+# Any scope: what every service had in place, each once, as soon as its country has the Covert Warfare entry
+te_late_start_open_networks = {
+	te_late_start_train_spies = { TAG = RUS TRADECRAFT = 55 }
+	te_late_start_train_spies = { TAG = GBR TRADECRAFT = 55 }
+	te_late_start_train_spies = { TAG = PCN TRADECRAFT = 35 }
+	te_late_start_train_spies = { TAG = USA TRADECRAFT = 25 }
+	te_late_start_train_spies = { TAG = FRA TRADECRAFT = 25 }
+	te_late_start_train_spies = { TAG = CHI TRADECRAFT = 20 }
+	# Philby and the rest of the Cambridge five were in place and unsuspected
+	te_late_start_plant_network = { TAG = RUS TARGET = GBR STRENGTH = 75 }
+	# Bentley named nearly 150 people in November 1945, and Moscow broke off with her network
+	te_late_start_plant_network = { TAG = RUS TARGET = USA STRENGTH = 50 }
+	te_late_start_plant_network = { TAG = RUS TARGET = FRA STRENGTH = 40 }
+	# Gouzenko walked out of the embassy in Ottawa with its files in September 1945
+	te_late_start_plant_network = { TAG = RUS TARGET = CAN STRENGTH = 25 }
+	# Xiong Xianghui was General Hu Zongnan's own secretary
+	te_late_start_plant_network = { TAG = PCN TARGET = CHI STRENGTH = 60 }
+	te_late_start_plant_network = { TAG = CHI TARGET = PCN STRENGTH = 20 }
+	te_late_start_plant_network = { TAG = GBR TARGET = PER STRENGTH = 40 }
+	te_late_start_plant_network = { TAG = GBR TARGET = POL STRENGTH = 25 }
+	# The OSS was abolished on October 1, 1945, and what was left of it was being run down
+	te_late_start_plant_network = { TAG = USA TARGET = CHI STRENGTH = 25 }
+	te_late_start_plant_network = { TAG = USA TARGET = GSV STRENGTH = 20 }
+}
+
+# Any scope: TAG's service starts with TRADECRAFT of 100. At 60 it could start the severest operations
+te_late_start_train_spies = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_journal_entry = je_covert_warfare
+				NOT = { has_variable = te_late_start_spies_trained }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_late_start_spies_trained
+			set_variable = { name = iw_tradecraft value = $TRADECRAFT$ }
+			covert_tradecraft_clamp = yes
+		}
+	}
+}
+
+# Any scope: TAG has a network of STRENGTH of 100 in TARGET. No operation runs on it, so it fades unless it is used
+te_late_start_plant_network = {
+	if = {
+		limit = {
+			exists = c:$TARGET$
+			c:$TAG$ ?= {
+				has_journal_entry = je_covert_warfare
+				NOT = { has_variable = te_late_start_network_$TARGET$ }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_late_start_network_$TARGET$
+			covert_net_create = { TARGET = c:$TARGET$ }
+			random_in_list = {
+				variable = iw_nets
+				limit = { var:iw_target ?= c:$TARGET$ }
+				set_variable = { name = iw_net_strength value = $STRENGTH$ }
+				covert_net_clamp = yes
+				covert_net_refresh_intel = yes
+			}
+		}
+	}
+}
+
+# Any scope, as the campaign opens: what the captured V-2s taught. Guided Missiles needs Inertial Navigation Systems first,
+# which nobody has, and the game refuses progress on a technology whose own requirements are missing. So the head start is on
+# the gyroscopes and accelerometers that steered the V-2. The whole technology costs 65,000
+te_late_start_study_rockets = {
+	c:USA ?= { te_late_start_learn_guidance = { PROGRESS = 32500 } }
+	c:RUS ?= { te_late_start_learn_guidance = { PROGRESS = 21500 } }
+	c:GBR ?= { te_late_start_learn_guidance = { PROGRESS = 6500 } }
+}
+
+# Country scope
+te_late_start_learn_guidance = {
+	if = {
+		limit = { can_research = inertial_navigation_systems }
+		add_technology_progress = { technology = inertial_navigation_systems progress = $PROGRESS$ }
+	}
+}
+
+# Country scope: people expect to live as they do now, or somewhat better where the war took much away. The main mod starts
+# every country at vanilla's expectations and lets them catch up over decades, so in 1946 the rich countries would be far
+# better off than they expected. This only moves the main mod's variable: its own monthly pulse puts it into effect
+te_late_start_expect_todays_living = {
+	if = {
+		limit = { NOT = { has_variable = sol_expectations_shift } }
+		set_variable = { name = sol_expectations_shift value = 0 }
+	}
+	set_variable = {
+		name = sol_expectations_shift
+		value = {
+			value = var:sol_expectations_shift
+			add = sol_expectations_gap_value
+			add = te_late_start_remembered_living
+			min = 0
+		}
+	}
+}
+
+# Any scope, in March 1946: did each of the above take? The numbers are in the lines
+te_late_start_selfcheck_systems = {
+	if = {
+		limit = {
+			te_late_start_empire_is_shaken = { TAG = GBR }
+			te_late_start_empire_is_shaken = { TAG = FRA }
+			te_late_start_empire_is_shaken = { TAG = NET }
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_empires"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_empires (Britain, France and the Netherlands should each have the Colonial Empire entry with stability below 50: the entry did not open, or te_late_start_shake_empire did not set its bar)"
+	}
+	if = {
+		limit = {
+			te_late_start_network_reaches = { TAG = RUS TARGET = GBR STRENGTH = 60 }
+			te_late_start_network_reaches = { TAG = PCN TARGET = CHI STRENGTH = 45 }
+			te_late_start_network_reaches = { TAG = GBR TARGET = PER STRENGTH = 25 }
+			c:RUS ?= {
+				has_variable = iw_tradecraft
+				var:iw_tradecraft >= 45
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_networks"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_networks (the Soviet Union in Britain, the Chinese Communists in China and Britain in Iran should have networks near 75, 60 and 40: the Covert Warfare entry did not open, or te_late_start_plant_network failed)"
+	}
+	if = {
+		limit = {
+			c:USA ?= { te_late_start_knows_guidance = { PROGRESS = 30000 SHARE = 0.4 } }
+			c:RUS ?= { te_late_start_knows_guidance = { PROGRESS = 20000 SHARE = 0.3 } }
+			c:GSV ?= { NOT = { has_technology_researched = rocketry } }
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_rockets"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_rockets (the United States and the Soviet Union should be part of the way to Inertial Navigation Systems and occupied Germany should have no Rocketry)"
+	}
+}
+
+# Any scope, in October 1946. Not earlier: living standards jump in the first months, and the twenty-first test game, with
+# more people at work, had Americans 4 points above what they expected in April, before the second correction in July
+te_late_start_selfcheck_expectations = {
+	if = {
+		limit = {
+			c:USA ?= {
+				sol_expectations_gap_value < 2
+				sol_expectations_gap_value > -2
+			}
+			c:GUS ?= { sol_expectations_gap_value < -1 }
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_expectations"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_expectations (Americans should expect to live about as they do, and Germans at least a point better: see te_late_start_expect_todays_living)"
+	}
+	every_country = {
+		limit = {
+			OR = {
+				c:USA ?= this
+				c:RUS ?= this
+				c:GBR ?= this
+				c:FRA ?= this
+				c:GUS ?= this
+				c:JAP ?= this
+				c:CHI ?= this
+			}
+		}
+		debug_log = "TE_LATE_START expectations [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] sol=[THIS.ScriptValue('te_late_start_actual_living')|2] expected=[THIS.ScriptValue('te_late_start_expected_living')|2] remembered=[THIS.ScriptValue('te_late_start_remembered_living')|2]"
+	}
+}

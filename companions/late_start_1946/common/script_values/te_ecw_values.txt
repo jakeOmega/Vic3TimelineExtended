@@ -1,0 +1,212 @@
+﻿# The early Cold War (docs/cold_war_method.md): tension, the war in Greece, American aid and the stocks in Berlin.
+
+# Scope: the United States. Where tension drifts, by a point a month
+te_ecw_tension_target = {
+	value = 30
+	if = {
+		limit = { exists = c:RUS }
+		# From -100 to 100
+		add = {
+			value = "relations(c:RUS)"
+			multiply = -0.25
+		}
+	}
+	if = {
+		limit = { te_late_start_nato_stands = yes }
+		add = 10
+	}
+	if = {
+		limit = { has_global_variable = te_ecw_berlin }
+		add = 20
+	}
+	if = {
+		limit = { te_ecw_partisans_are_armed = yes }
+		add = 10
+	}
+	if = {
+		limit = { te_ecw_korea_fights = yes }
+		add = 15
+	}
+	if = {
+		limit = {
+			has_technology_researched = nuclear_weapons
+			c:RUS ?= { has_technology_researched = nuclear_weapons }
+		}
+		add = 5
+	}
+	min = 0
+	max = 100
+}
+
+# Any scope. How many points the government's hold on Greece changes this month. The real course, the British gone in the
+# spring of 1947 and the Americans there until the end, wins the war in the second half of 1949.
+te_ecw_front_change = {
+	value = -1
+	if = {
+		limit = { has_global_variable = te_ecw_greece_british }
+		add = 1.5
+	}
+	if = {
+		limit = { has_global_variable = te_ecw_greece_american }
+		add = 4
+	}
+	# The first year goes into roads, boots and training
+	if = {
+		limit = {
+			has_global_variable = te_ecw_greece_american
+			global_var:te_ecw_greece_american >= 12
+		}
+		add = 2
+	}
+	if = {
+		limit = { has_global_variable = te_ecw_greece_alone }
+		add = 1
+	}
+	if = {
+		limit = { c:YUG ?= { te_ecw_arms_the_partisans = yes } }
+		subtract = 1.5
+	}
+	if = {
+		limit = { c:ALB ?= { te_ecw_arms_the_partisans = yes } }
+		subtract = 0.5
+	}
+	if = {
+		limit = { c:BUL ?= { te_ecw_arms_the_partisans = yes } }
+		subtract = 0.5
+	}
+	# Nothing comes over the border, so the partisans run out. Without this a Greece that paid alone stood still for good
+	if = {
+		limit = {
+			NOR = {
+				c:YUG ?= { te_ecw_arms_the_partisans = yes }
+				c:ALB ?= { te_ecw_arms_the_partisans = yes }
+				c:BUL ?= { te_ecw_arms_the_partisans = yes }
+			}
+		}
+		add = 2
+	}
+	# After five years the mountain villages stand empty and send no recruits. In a test game the war ran from 1946 to 1956 with
+	# the hold between 0 and 23
+	if = {
+		limit = {
+			has_global_variable = te_ecw_greek_months
+			global_var:te_ecw_greek_months >= 60
+		}
+		add = 4
+	}
+}
+
+# Any scope. How many points West Berlin's stocks change this month. With a British airlift and an American effort that grows
+# every two or three months, they hold through the winter and pass 80 in the spring.
+te_ecw_berlin_change = {
+	value = -10
+	if = {
+		limit = { has_global_variable = te_ecw_lift }
+		add = {
+			value = global_var:te_ecw_lift
+			multiply = 4
+		}
+	}
+	if = {
+		limit = { has_global_variable = te_ecw_lift_british }
+		add = 3
+	}
+	if = {
+		limit = { te_ecw_is_winter = yes }
+		subtract = 4
+	}
+	if = {
+		limit = { has_global_variable = te_ecw_harass }
+		subtract = 2
+	}
+}
+
+# Country scope: a month of American aid. At the full scale of 100 it is 2.6% of a year's GDP over twelve months. The real
+# program was about 3% of its members' income a year, less by the end. The Soviet Union, if it takes part, gets half the rate
+te_ecw_aid_payment = {
+	value = gdp
+	multiply = 0.0022
+	multiply = {
+		value = global_var:te_ecw_aid_scale
+		divide = 100
+	}
+	if = {
+		limit = { c:RUS ?= this }
+		multiply = 0.5
+	}
+}
+
+# Country scope: the aid received so far, for the entry's status line
+te_ecw_aid_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ecw_aid_received }
+		add = var:te_ecw_aid_received
+	}
+}
+
+# Country scope: output per person, which annexing a zone or losing a colony changes little
+te_ecw_output = {
+	value = gdp
+	divide = {
+		value = total_population
+		min = 1
+	}
+	multiply = 1000
+}
+
+# Country scope: by how many percent output per person has grown since the aid began
+te_ecw_growth = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_ecw_output_at_start
+			var:te_ecw_output_at_start > 0
+		}
+		add = {
+			value = te_ecw_output
+			divide = var:te_ecw_output_at_start
+			subtract = 1
+			multiply = 100
+		}
+	}
+	min = 0
+	max = 30
+}
+
+# Scope: Greece. A month's American or British help to its army
+te_ecw_army_payment = {
+	value = gdp
+	multiply = 0.004
+}
+
+# Scope: Turkey. The American grant for its army, paid once
+te_ecw_turkish_grant = {
+	value = gdp
+	multiply = 0.02
+}
+
+# Scope: the United States. A month's flying to Berlin
+te_ecw_lift_cost = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ecw_lift }
+		add = {
+			value = gdp
+			multiply = -0.00005
+			multiply = global_var:te_ecw_lift
+		}
+	}
+}
+
+# Any scope: countries that Washington would ask to a conference on aid
+te_ecw_countries_to_ask = {
+	value = 0
+	every_country = {
+		limit = {
+			te_ecw_in_europe = yes
+			te_ecw_free_to_answer = yes
+		}
+		add = 1
+	}
+}

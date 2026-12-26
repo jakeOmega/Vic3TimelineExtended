@@ -1,0 +1,41 @@
+﻿# Germany and Austria: who watches and what sets them off (te_ls_germany_events.txt)
+
+# Country scope: a German state that has Austrian land
+te_ls_holds_austria = {
+	any_scope_state = {
+		OR = {
+			state_region = s:STATE_AUSTRIA
+			state_region = s:STATE_STYRIA
+			state_region = s:STATE_TYROL
+		}
+	}
+}
+
+# Country scope: one of the four powers of 1945, still its own master and strong enough to be heard
+te_ls_is_victor = {
+	OR = {
+		c:USA ?= this
+		c:GBR ?= this
+		c:FRA ?= this
+		c:RUS ?= this
+	}
+	is_subject = no
+	country_rank >= rank_value:major_power
+}
+
+# Country scope, the American zone or West Germany: still America's to decide about, as its zone or under the statute
+te_ls_answers_to_america = {
+	exists = c:USA
+	OR = {
+		is_subject_of = c:USA
+		has_modifier = te_ls_occupation_statute
+	}
+}
+
+# Country scope
+te_ls_is_guaranteed_by = {
+	any_scope_treaty = {
+		binds = $POWER$
+		any_scope_article = { has_type = guarantee_independence }
+	}
+}

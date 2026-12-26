@@ -1,0 +1,6 @@
+tag,name,adjective,type,tier,cultures,capital,color,sources,note
+SKO,South Korea,South Korean,recognized,kingdom,korean,SEOUL,96 150 196,ww2_korea,The American occupation zone
+NKO,North Korea,North Korean,recognized,kingdom,korean,PYONGYANG,176 72 72,ww2_korea,The Soviet occupation zone
+PCN,Communist China,Communist Chinese,recognized,empire,han,XIAN,206 44 36,anu_shattered_peace;jiangsu_archives,
+INC,French Indochina,Indochinese,colonial,kingdom,khmer lao vietnamese,MEKONG,104 134 204,declaration_indochina;vietnamgear_1946,
+VNM,Vietnam,Vietnamese,unrecognized,kingdom,vietnamese,TONKIN,190 150 40,ho_declaration;chinese_occupation_vietnam,"The Democratic Republic of Vietnam, which claimed the whole country"

@@ -786,10 +786,12 @@ decol_ai_may_devolve = {
 
 # Scope: a direct subject. Ready to be freed, or to be made a dominion, by the
 # review: a colonial subject no war goal is already freeing and that isn't our
-# enemy in a play. The 75 is .3's, the 50 .1's.
+# enemy in a play. The 75 is .3's, the 50 .1's. Neither happens while a companion
+# mod still has a dated settlement for it (te_start_date_triggers.txt).
 decol_ai_subject_to_free = {
 	is_qualifying_colonial_subject = yes
 	liberty_desire >= 75
+	te_awaits_scripted_settlement = no
 	te_sg_subject_kept = no
 	is_subject_of_and_not_being_freed = overlord
 	NOT = { is_diplomatic_play_enemy_of = root }
@@ -799,6 +801,7 @@ decol_ai_subject_to_raise = {
 	liberty_desire >= 50
 	te_sg_subject_kept = no
 	can_increase_autonomy = yes
+	te_awaits_scripted_settlement = no
 	is_subject_of_and_not_being_freed = overlord
 	NOT = { is_diplomatic_play_enemy_of = root }
 	NOT = {

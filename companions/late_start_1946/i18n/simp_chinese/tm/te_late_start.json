@@ -1,0 +1,1170 @@
+{
+ "ig_approval_very_positive_modifier": {
+  "en": "Strongly Approves of Policy",
+  "zh": "强烈赞同政策"
+ },
+ "ig_approval_very_positive_modifier_desc": {
+  "en": "This [concept_interest_group] is delighted with the government's recent policy decision.",
+  "zh": "这个[concept_interest_group]对政府近期的政策决定十分满意。"
+ },
+ "te_late_start.1.a": {
+  "en": "We signed the treaty, and the troops will come home.",
+  "zh": "条约是我们签的，部队要回国。"
+ },
+ "te_late_start.1.b": {
+  "en": "The north needs our protection. Both governments stay.",
+  "zh": "北方需要我们的保护。两个政府都留下。"
+ },
+ "te_late_start.1.c": {
+  "en": "The troops stay until there is an oil agreement.",
+  "zh": "达成石油协议之前，部队不走。"
+ },
+ "te_late_start.1.d": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
+  "zh": "我们1942年同伊朗和英国签订的条约规定，我军须在战争结束后六个月内撤出该国。英军正在撤离。我军仍据守北部，身后是大不里士和马哈巴德的政府，德黑兰称之为叛匪。我们一走，这两个政府就得独自面对伊朗军队。我们不走，德黑兰就会把此事提交联合国。"
+ },
+ "te_late_start.1.d_alone": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
+  "zh": "我们1942年同伊朗和英国签订的条约规定，我军须在战争结束后六个月内撤出该国。英军正在撤离。我军仍据守北部，尽管他们身后的大不里士政府已经不在了。德黑兰要求给出撤军日期，如果我们不走，就会把此事提交联合国。石油部门希望军队留到伊朗签字让出里海沿岸油田为止。"
+ },
+ "te_late_start.1.f": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "zh": "大不里士驻军司令呈总参谋部。我部现有的铁路车辆足以在五周内将北部各师运出。省政府天天来问，我们走时是否把步枪交给他们，对此我未接到任何指示。里海附近的石油勘探队要求派兵护送，或者下令收拾行装。请示哪些道路须保持畅通。"
+ },
+ "te_late_start.1.f_alone": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The mayor's office asks each day who will run the telephone exchange when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "zh": "大不里士驻军司令呈总参谋部。我部现有的铁路车辆足以在五周内将北部各师运出。市长办公室天天来问，我们走后电话局由谁管理，对此我未接到任何指示。里海附近的石油勘探队要求派兵护送，或者下令收拾行装。请示哪些道路须保持畅通。"
+ },
+ "te_late_start.1.t": {
+  "en": "The Date in the Iran Treaty",
+  "zh": "伊朗条约上的期限"
+ },
+ "te_late_start.10.a": {
+  "en": "Found the alliance. We will lead it.",
+  "zh": "缔结联盟，由我们来领导。"
+ },
+ "te_late_start.10.b": {
+  "en": "Pacts with Britain and France, and no more than that.",
+  "zh": "与英法订约，仅此而已。"
+ },
+ "te_late_start.10.c": {
+  "en": "Europe must see to its own defense.",
+  "zh": "欧洲必须自己负责防务。"
+ },
+ "te_late_start.10.d": {
+  "en": "The Soviet Union leads a bloc of its own, and the governments of western Europe want to know what we would do if it attacked one of them. Our diplomats have drafted a treaty that gives the answer in advance. Every member would treat an attack on another as an attack on itself, and we would lead the alliance. A narrower course is to promise our help to Britain and France alone.",
+  "zh": "苏联领导着自己的国家集团，西欧各国政府想知道，一旦它攻击其中某一国，我们会怎么做。我们的外交官起草了一份条约，事先给出答案。每个成员都将对另一成员的攻击视为对自身的攻击，而我们将领导这个联盟。较为收敛的做法，是只向英国和法国承诺援助。"
+ },
+ "te_late_start.10.f": {
+  "en": "\\\"The Parties agree that an armed attack against one or more of them in Europe or North America shall be considered an attack against them all and consequently they agree that, if such an armed attack occurs, each of them, in exercise of the right of individual or collective self-defence recognised by Article 51 of the Charter of the United Nations, will assist the Party or Parties so attacked by taking forthwith, individually and in concert with the other Parties, such action as it deems necessary, including the use of armed force, to restore and maintain the security of the North Atlantic area.\\\"\\n\\n— The North Atlantic Treaty, Article 5",
+  "zh": "“各缔约国同意，对于欧洲或北美之一个或数个缔约国之武装攻击，应视为对缔约国全体之攻击。缔约国并同意如此种武装攻击发生，每一缔约国按照联合国宪章第五十一条所承认之单独或集体自卫权利之行使，应单独并会同其他缔约国立即采取视为必要之行动，包括武力之使用，协助被攻击之一国或数国以恢复并维持北大西洋区域之安全。”\\n\\n——《北大西洋公约》第五条"
+ },
+ "te_late_start.10.t": {
+  "en": "An Attack on One",
+  "zh": "对一国的攻击"
+ },
+ "te_late_start.11.a": {
+  "en": "Accept. We are safer with the others than alone.",
+  "zh": "接受。与众人同行，胜过独自一人。"
+ },
+ "te_late_start.11.b": {
+  "en": "Decline. We will not be drawn into other people's wars.",
+  "zh": "谢绝。我们不会卷入别人的战争。"
+ },
+ "te_late_start.11.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others, so we could ask for their help and they could ask for ours. The Soviet Union will take the alliance as aimed at it. If we stay out, we keep our hands free and have no such promise from anyone in it.",
+  "zh": "美国成立了一个名为北约的联盟，邀请我们加入。成员受到攻击时可以号召其他所有成员，因此我们可以向他们求援，他们也可以向我们求援。苏联会认为这个联盟是针对它的。如果置身事外，我们可以保持行动自由，但也得不到其中任何一国的这种承诺。"
+ },
+ "te_late_start.11.f": {
+  "en": "Two clerks in the treaty office set the drafts side by side, the English text and the French, with a ruler across each page to keep the place. One followed the lines with a finger while the other turned the leaves. At the fifth article they stopped, went back to its first word and compared it again. One of them put a small mark in pencil beside a comma. Then they moved both rulers down and went on to the sixth.",
+  "zh": "条约处的两名职员把英文本和法文本的草案并排摆开，每页上横着一把尺子，以免看错行。一人用手指顺着行文移动，另一人翻页。读到第五条，他们停了下来，回到第一个词，又对了一遍。其中一人用铅笔在一个逗号旁做了个小记号。随后他们把两把尺子一起往下移，接着看第六条。"
+ },
+ "te_late_start.11.t": {
+  "en": "An Invitation to Washington",
+  "zh": "致华盛顿的邀请"
+ },
+ "te_late_start.12.a": {
+  "en": "Join, and wind up our own bloc.",
+  "zh": "加入，解散我们自己的集团。"
+ },
+ "te_late_start.12.b": {
+  "en": "We keep our bloc. Sign a pact with Washington.",
+  "zh": "保留我们的集团，与华盛顿订约。"
+ },
+ "te_late_start.12.c": {
+  "en": "Decline both. Our own bloc is enough to look after.",
+  "zh": "两者都谢绝。照管好自己的集团就够了。"
+ },
+ "te_late_start.12.d": {
+  "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others. We already lead a bloc of our own, and a country can belong to only one. If we accept, ours is wound up, and whatever dominions and colonies we have come into the alliance with us. Washington would settle for a defensive pact between the two of us.",
+  "zh": "美国成立了一个名为北约的联盟，邀请我们加入。成员受到攻击时可以号召其他所有成员。我们已经领导着自己的国家集团，而一个国家只能属于一个集团。如果接受邀请，我们的集团将就此解散，我们现有的自治领和殖民地将随我们一同加入联盟。华盛顿也愿意只与我们两国订立共同防御条约。"
+ },
+ "te_late_start.12.f": {
+  "en": "\\\"You are writing the paper on this, so I will tell you what the cable room knows. We have lines to every government that belongs with us, and they are open day and night. When one of them wants something, it asks for our duty officer by name. I have not been told whether those lines stay ours or go through the new headquarters. Two of my clerks know the old codes and I should like to keep them. If the Americans are sending their own machines, we will need a larger room and a man to look after them.\\\"",
+  "zh": "“这份文件是您在起草，所以我把电报室知道的情况告诉您。凡是站在我们这边的政府，我们都有线路相通，昼夜不停。他们有什么需要，都是指名找我们的值班官员。还没有人告诉我，这些线路是仍归我们，还是要经过新的总部。我手下有两名职员熟悉旧密码，我想把他们留下。如果美国人要送来他们自己的机器，我们需要一间更大的屋子，还得有人照看。”"
+ },
+ "te_late_start.12.t": {
+  "en": "Our Own Bloc or Theirs",
+  "zh": "自己的集团，还是他们的"
+ },
+ "te_late_start.16.a": {
+  "en": "Sign it.",
+  "zh": "签字。"
+ },
+ "te_late_start.16.b": {
+  "en": "Thank them, and decline.",
+  "zh": "道谢，然后谢绝。"
+ },
+ "te_late_start.16.d": {
+  "en": "The United States will not found an alliance in Europe, but it offers us a defensive pact. If either of us is attacked, the other can be called to its side. The pact would bind the two of us for ten years and nobody else, and keeping it up would cost us some of our influence abroad.",
+  "zh": "美国不会在欧洲组建联盟，但向我们提出订立共同防御条约。任何一方受到攻击，都可以号召另一方站到自己一边。该条约只约束我们两国，为期十年，维持它要让我们在国外损失一些影响力。"
+ },
+ "te_late_start.16.f": {
+  "en": "Heard outside the American embassy on the day of the offer.\\n\\n\\\"They came late to both wars. This time it will be in writing.\\\"\\n\\n\\\"My sister married one of their sergeants. She says the whole street over there asks her what we want from them now.\\\"\\n\\n\\\"Two countries sign a pact. What are the small ones between here and the Elbe supposed to do?\\\"\\n\\n\\\"What this town needs from them is coal.\\\"",
+  "zh": "提议送达当天，在美国大使馆外听到的话。\\n\\n“两次大战他们都来得晚。这回总算要白纸黑字写下来了。”\\n\\n“我妹妹嫁给了他们的一个中士。她说现在整条街的人都在问她，我们想从他们那里得到什么。”\\n\\n“两个国家签条约。这儿到易北河之间的那些小国该怎么办？”\\n\\n“这个城市需要他们给的是煤。”"
+ },
+ "te_late_start.16.t": {
+  "en": "A Promise From Washington",
+  "zh": "华盛顿的承诺"
+ },
+ "te_late_start.18.a": {
+  "en": "Join Canada, if Canada will have us.",
+  "zh": "并入加拿大，只要加拿大肯要我们。"
+ },
+ "te_late_start.18.b": {
+  "en": "Govern ourselves again.",
+  "zh": "重新自己治理自己。"
+ },
+ "te_late_start.18.c": {
+  "en": "It is too close. We stay as we are.",
+  "zh": "胜负太接近了。维持现状。"
+ },
+ "te_late_start.18.d": {
+  "en": "We gave up self-government in 1934, when we could not pay our debts, and London promised in 1945 that we would choose what comes next. In June the voters were offered three answers, and none had a majority. Self-government came first and union with Canada second. Staying as we are was a distant third and is off the paper. The two that are left go to a second ballot this month.",
+  "zh": "1934年，我们因无力偿债而放弃了自治，伦敦在1945年承诺，由我们选择今后的道路。6月，选民面对三个选项，没有一个获得过半数。自治居首，并入加拿大次之。维持现状远居第三，已从选票上划去。剩下的两项本月进入第二次投票。"
+ },
+ "te_late_start.18.f": {
+  "en": "The ballot box came out to the island in the mail boat, lashed to a seat under a piece of sailcloth. The returning officer carried it up from the landing to the schoolroom, set it on the teacher's desk and tipped it over to show that it was empty. Men who had come in from the nets stood along the wall in their oilskins. The children read the two choices aloud from the poster by the door. He sat down, sharpened a pencil and called the first name. By noon there was a mark against most of the list, and he sent a boy down to ask when the boat had to leave.",
+  "zh": "投票箱是随邮船运到岛上的，用一块帆布盖着，捆在一张座板上。监票官把它从码头搬到校舍，放在老师的桌子上，翻过来给大家看里面是空的。刚收完网的男人们穿着油布衣靠墙站着。孩子们对着门边的告示，高声念出两个选项。监票官坐下，削好铅笔，念出第一个名字。到中午，名单上大部分名字都打了记号，他打发一个男孩下去打听船几时非走不可。"
+ },
+ "te_late_start.18.t": {
+  "en": "The Second Ballot",
+  "zh": "第二次投票"
+ },
+ "te_late_start.19.a": {
+  "en": "Sign the terms.",
+  "zh": "签署条件。"
+ },
+ "te_late_start.19.b": {
+  "en": "The terms cost too much. Turn them down.",
+  "zh": "代价太高，回绝。"
+ },
+ "te_late_start.19.d": {
+  "en": "Newfoundland has voted by a narrow margin to join us, and its delegation has agreed terms with ours. We would take over most of its debt, run its railway and its ferry to the mainland, and pay its government a grant for the first years. St. John's voted heavily against, and its merchants are asking London to stop the union. If we refuse the terms, Newfoundland will govern itself as a dominion.",
+  "zh": "纽芬兰以微弱多数投票决定并入我们，其代表团已与我方代表商定条件。我们将接手它的大部分债务，经营它的铁路和通往大陆的渡轮，并在最初几年向其政府拨付补助。圣约翰斯投票中强烈反对，当地商人正请求伦敦阻止合并。如果我们拒绝这些条件，纽芬兰将作为自治领自行治理。"
+ },
+ "te_late_start.19.f": {
+  "en": "Points the Newfoundland delegation wants in writing, from the secretary's list:\\n\\nThe schools belong to the churches, and each church asks for a promise that its schools keep their public money.\\nMargarine is made and eaten all over the island. Canada forbids it, so the delegation asks for an exception.\\nThe railway loses money every winter, but the towns inland have no other way in, so it must not be closed to save the loss.\\nSalt fish is sold abroad through a single board, and the fishermen need five years' notice of any change.\\nVeterans have been promised the same pensions as Canada's, and they want to see the rates.",
+  "zh": "纽芬兰代表团要求写进书面的几点，录自秘书的清单：\\n\\n学校归各教会所有，各教会要求保证其学校继续获得公款。\\n全岛都生产和食用人造黄油。加拿大禁止它，因此代表团要求例外。\\n铁路每年冬天都亏损，但内陆城镇别无进出通道，所以不得为止亏而停运。\\n咸鱼经由单一机构销往国外，任何改变须提前五年通知渔民。\\n已向退伍军人承诺，抚恤金与加拿大相同，他们想看看标准。"
+ },
+ "te_late_start.19.t": {
+  "en": "A Tenth Province",
+  "zh": "第十个省"
+ },
+ "te_late_start.2.a": {
+  "en": "Send the army north. There is one government in Iran.",
+  "zh": "出兵北上。伊朗只有一个政府。"
+ },
+ "te_late_start.2.b": {
+  "en": "Let them govern themselves, inside Iran.",
+  "zh": "让他们在伊朗境内自治。"
+ },
+ "te_late_start.2.d": {
+  "en": "The Soviet army has gone from the north, and nothing now stands between our troops and the governments in Tabriz and Mahabad. Both came to power behind foreign soldiers. The Azerbaijan government has given land to tenants and schools to its own language, and the Kurds have a republic of their own around Mahabad. The army says it can be in both cities within days.",
+  "zh": "苏军已从北部撤走，我军与大不里士和马哈巴德的政府之间再无任何阻隔。两者都是靠外国军队撑腰上台的。阿塞拜疆政府把土地分给了佃农，让学校用本民族语言授课，库尔德人则在马哈巴德一带建立了自己的共和国。军方称数日内即可进入两城。"
+ },
+ "te_late_start.2.f": {
+  "en": "\\\"I drive the mail to Tabriz, so I see both posts. The boys on this side have new boots and the boys on that side have none. They ask me for cigarettes and what the other ones are saying. My sister's husband got four hectares from the Tabriz people last spring. He has barley in it. He wants to know whether he should put up a fence, and I told him to ask the government.\\\"",
+  "zh": "“我开车往大不里士送邮件，所以两边的哨卡都见得着。这边的小伙子穿新靴子，那边的小伙子没靴子。他们跟我要香烟，打听对面在说什么。我妹夫去年春天从大不里士那帮人手里分到四公顷地。他种了大麦。他想知道该不该打道篱笆，我叫他去问政府。”"
+ },
+ "te_late_start.2.t": {
+  "en": "The Road to Tabriz",
+  "zh": "通往大不里士之路"
+ },
+ "te_late_start.21.a": {
+  "en": "Send them all, in the numbers the Allies agreed.",
+  "zh": "按盟国议定的人数，全部送走。"
+ },
+ "te_late_start.21.b": {
+  "en": "Keep the miners and glassworkers, with their families.",
+  "zh": "留下矿工和玻璃工及其家属。"
+ },
+ "te_late_start.21.c": {
+  "en": "Stop the trains. Those who are left may stay.",
+  "zh": "停开列车。余下的人可以留下。"
+ },
+ "te_late_start.21.d": {
+  "en": "More than two million Germans still live in Bohemia and Moravia. Hundreds of thousands were driven over the border last summer, many of them on foot, and some were killed on the way. At Potsdam the Allies agreed that the rest may be moved to Germany in an orderly and humane way, and the Americans and the Soviets have said how many they will take. Every party in the government wants it finished this year. The mines and glassworks near the border have few other workers.",
+  "zh": "仍有两百多万德意志人住在波希米亚和摩拉维亚。去年夏天，数十万人被赶过边界，许多人是步行的，有些人死在路上。盟国在波茨坦同意，其余的人可以有秩序、人道地迁往德国，美国人和苏联人也说明了各自接收多少。政府中的各党都希望今年办完。边境附近的矿山和玻璃厂几乎没有别的工人。"
+ },
+ "te_late_start.21.f": {
+  "en": "From the transport office, to the district commissions. Every train needs a list of names in three copies, a doctor's signature for each person on it, and food for the journey and two days beyond. The Americans will send back a train that arrives without heating. They will also send back a man who comes without his wife and children, so families are to be kept together from the assembly camp on. Two commissions asked whether to collect the house keys. Collect them, and tie on a label with the address.",
+  "zh": "运输处致各县委员会。每趟列车须备名单一式三份、车上每人的医生签字，以及旅程所需外加两天的食物。没有暖气的列车，美国人会退回。没带妻子儿女的男人，他们也会退回，因此从集中营地起就要让一家人待在一起。两个委员会问是否要收缴房门钥匙。要收，并系上写有地址的标签。"
+ },
+ "te_late_start.21.t": {
+  "en": "Trains to Bavaria",
+  "zh": "开往巴伐利亚的列车"
+ },
+ "te_late_start.22.a": {
+  "en": "Fill the trains until all of them have gone.",
+  "zh": "装满列车，直到他们全部离开。"
+ },
+ "te_late_start.22.b": {
+  "en": "Move those who want to go, and keep the workers we need.",
+  "zh": "想走的送走，需要的工人留下。"
+ },
+ "te_late_start.22.c": {
+  "en": "They may stay and become citizens, like anybody else.",
+  "zh": "他们可以留下，像其他人一样成为公民。"
+ },
+ "te_late_start.22.d": {
+  "en": "The Allies gave us the land up to the Oder and the Neisse to govern, and some two million Germans still live in the country, most of them there. They share it with Poles who have come from the center and from the provinces we lost to the Soviet Union. The British have agreed to take one and a half million people into their zone, and the Soviets the rest. The first trains and ships are ready at Szczecin. Settlers can have the farms once the Germans are gone, but the harvest has to be brought in by whoever is there.",
+  "zh": "盟国把直到奥得河和尼斯河的土地交给我们治理，国内仍住着约两百万德意志人，大多在那一带。与他们同住的，还有来自中部和被苏联拿走的各省的波兰人。英国人同意向其占领区接收150万人，苏联人接收其余的人。第一批火车和轮船已在什切青备好。德意志人走后，移民可以接手农场，但庄稼总得靠在场的人来收。"
+ },
+ "te_late_start.22.f": {
+  "en": "The house had been given to them on a stamped form, with the number painted on the gatepost to match. The mother set down the crate with the hens and knocked. An old woman in an apron opened the door, read the form without her glasses, held it farther off, read it again and stood aside. There was soup on the stove. The two of them moved a cot up to the attic, one at each end. The children found a sled in the barn and pulled it round the yard, where the snow had melted down to the cobbles.",
+  "zh": "房子是凭一张盖了章的表格分给他们的，门柱上漆着对应的号码。母亲放下装母鸡的板条箱，敲了敲门。一位系围裙的老妇开了门，没戴眼镜读那张表，拿远了些，又读一遍，然后让到一旁。炉子上炖着汤。两个女人一头一个，把一张行军床抬上阁楼。孩子们在谷仓里找到一架雪橇，拉着它在院子里转圈，院里的雪已经化得露出了鹅卵石。"
+ },
+ "te_late_start.22.t": {
+  "en": "The Germans East of the Oder",
+  "zh": "奥得河以东的德意志人"
+ },
+ "te_late_start.23.a": {
+  "en": "Everyone on the census list goes.",
+  "zh": "普查名单上的人一律迁走。"
+ },
+ "te_late_start.23.b": {
+  "en": "Only those who joined the Volksbund.",
+  "zh": "只迁走加入过人民联盟的人。"
+ },
+ "te_late_start.23.c": {
+  "en": "Nobody goes for the language they speak.",
+  "zh": "任何人都不因所说的语言而被迁走。"
+ },
+ "te_late_start.23.d": {
+  "en": "At Potsdam the Allies named Hungary among the countries whose Germans may be moved to Germany, and the Control Commission wants to know how many to expect. The government's order of December takes in everyone who gave German as their language or nationality in the census of 1941. That is nearly half a million people. Many of their villages were settled in the 18th century. The first train left Budaörs in January. Several ministers would rather send only those who joined the Volksbund during the war.",
+  "zh": "盟国在波茨坦将匈牙利列入可把德意志人迁往德国的国家，管制委员会想知道预计有多少人。政府12月的法令涵盖了所有在1941年人口普查中申报德语为母语或德意志为民族的人。那将近五十万人。他们的许多村庄建于18世纪。第一趟列车已于1月驶离布达厄尔什。几位部长主张只送走战时加入人民联盟的人。"
+ },
+ "te_late_start.23.f": {
+  "en": "\\\"The man from the census asked what we speak at home, and my father said Swabian, because we do. He asked what we are, and my father said Hungarian, and that went in the other column. That was five years ago. Now the list is on the wall of the village hall, and it was made from the first column. My brother was in the Hungarian army on the Don. I took his papers to the committee. They were polite about it, and they wrote down the number of the regiment.\\\"",
+  "zh": "“普查员问我们在家说什么话，父亲说施瓦本话，因为我们就是说这个。他又问我们是什么人，父亲说匈牙利人，那写在另一栏。那是五年前的事了。现在名单贴在村公所的墙上，是照第一栏编的。我哥哥在匈牙利军队里到过顿河。我把他的证件拿到委员会去。他们很客气，记下了那个团的番号。”"
+ },
+ "te_late_start.23.t": {
+  "en": "Who Counts as German?",
+  "zh": "谁算德意志人？"
+ },
+ "te_late_start.24.a": {
+  "en": "No more trains until further notice.",
+  "zh": "停开列车，直到另行通知。"
+ },
+ "te_late_start.24.b": {
+  "en": "We agreed on a number. We will take it.",
+  "zh": "我们商定过人数，就照数接收。"
+ },
+ "te_late_start.24.d": {
+  "en": "Trains with Germans from the east are still coming into our zone. Our officers at the border report cars without stoves, and people taken off them ill from the cold. The towns of the zone have no rooms left, and there is too little coal for those who live there already. We agreed last year to take a fixed number, and fewer than that have come. We can close the border to the trains until further notice, or keep our word and take the rest.",
+  "zh": "载着东部德意志人的列车仍在开进我们的占领区。边境军官报告说，车厢里没有炉子，从车上抬下来的人冻出了病。占领区的城镇已无空房，原有居民的煤炭也不够用。我们去年同意接收一个固定的人数，而实际到达的少于此数。我们可以对列车关闭边界，直到另行通知，也可以信守承诺，接收余下的人。"
+ },
+ "te_late_start.24.f": {
+  "en": "Report of the medical officer at the reception camp. The night train was eleven hours late, with 1,600 people in it. We carried 43 to the hospital hut, most of them with frostbite of the feet, and there are 30 beds. The cars had straw but no stoves. The escort had asked for coal at two stations and was told that none was allotted to trains. We have blankets for one more train, not two. I ask that the next one be held where it is until there is heating in it.",
+  "zh": "接收营军医报告。夜班列车晚点十一小时，载有1,600人。我们抬了43人进医务棚屋，多数是双脚冻伤，而病床只有30张。车厢里有稻草，没有炉子。押运队在两个车站要过煤，被告知列车没有配给煤。我们的毯子还够一趟车用，不够两趟。请将下一趟扣在原地，直到车上有取暖设备为止。"
+ },
+ "te_late_start.24.t": {
+  "en": "The Trains in Winter",
+  "zh": "冬天的列车"
+ },
+ "te_late_start.25.a": {
+  "en": "Put them in every house with a room to spare.",
+  "zh": "凡有空房的人家，都安排他们住进去。"
+ },
+ "te_late_start.25.b": {
+  "en": "Build huts for them, whatever it costs.",
+  "zh": "不惜代价，为他们盖棚屋。"
+ },
+ "te_late_start.25.c": {
+  "en": "Each district must find its own way.",
+  "zh": "各县自行想办法。"
+ },
+ "te_late_start.25.d": {
+  "en": "The trains bring people who were farmers, weavers and clerks in the east until this year. Most are women, children and the old, since many of the men are dead or prisoners. The cities are in ruins, so the newcomers are sent to the villages, where families bombed out of the cities already have the spare rooms. Farmers complain of strangers in their kitchens. The district offices ask what to do with the next train.",
+  "zh": "列车运来的人，今年之前还是东部的农民、织工和职员。多数是妇女、儿童和老人，因为许多男人死了或当了俘虏。城市一片废墟，新来者被分到村子里，而被炸得无家可归的城里人家早已占去了空房。农民抱怨厨房里进了陌生人。县里各办事处请示，下一趟车怎么办。"
+ },
+ "te_late_start.25.f": {
+  "en": "Heard in the line at a village shop:\\n\\n\\\"There are eleven of us in the house now, and one stove. We cook by the clock.\\\"\\n\\n\\\"She was a teacher in Silesia. She pulls beets for my cousin, and she is quicker at it than he is.\\\"\\n\\n\\\"They tell you what farms they had. If all of it were true, the east would have been bigger than Russia.\\\"\\n\\n\\\"My girl shares a school bench with one of theirs. She has started to talk like them.\\\"",
+  "zh": "村中商店排队时听到的话：\\n\\n“现在家里住着十一口人，只有一个炉子。做饭得看钟点。”\\n\\n“她在西里西亚是当老师的。现在给我表哥拔甜菜，比他还快。”\\n\\n“他们净跟你讲自己从前有多少田产。要是都是真的，东部得比俄国还大。”\\n\\n“我闺女跟他们家的一个孩子同坐一条板凳。现在说话都学那个腔调了。”"
+ },
+ "te_late_start.25.t": {
+  "en": "A Room in Every House",
+  "zh": "家家腾一间屋"
+ },
+ "te_late_start.26.a": {
+  "en": "Pass it. We need customers who can pay.",
+  "zh": "通过。我们需要付得起钱的顾客。"
+ },
+ "te_late_start.26.b": {
+  "en": "They have not paid for the last war yet.",
+  "zh": "上一次大战的账他们还没还呢。"
+ },
+ "te_late_start.26.d": {
+  "en": "The agreement we signed with the British in December is before Congress. It lends them 3.75 billion dollars at 2%, to be repaid over fifty years from the end of 1951. In return they will let anyone who earns pounds change them for dollars, a year after the loan begins. The Treasury wants it passed, because Britain buys more from us than any other country and cannot pay. Its opponents say the last war's debts were never repaid.",
+  "zh": "我们12月与英国人签署的协定正在国会审议。它以2%的利息借给他们37.5亿美元，自1951年底起分五十年偿还。作为回报，他们将在贷款开始一年后，允许任何赚得英镑的人把英镑兑换成美元。财政部希望通过它，因为英国从我们这里买的东西比其他任何国家都多，却付不起钱。反对者则说，上一次大战的债至今没还。"
+ },
+ "te_late_start.26.f": {
+  "en": "To my representative in Congress. I keep a hardware store and I sold war bonds from the counter for three years, so I believe I may write to you about money. My customers ask why we should lend to a country that owes us from last time. My brother-in-law grows tobacco, and he says the British took a third of his crop before the war and will take none of it without dollars. We have both read the newspaper and we do not agree. I would like you to tell me what the interest comes to, and whether they have to spend the money here. I am not against it. I want to know before you vote, and I will put your answer up by the register.",
+  "zh": "致我的国会议员。我开一家五金店，在柜台上卖了三年战争债券，所以我想我有资格就钱的事给您写信。顾客问我，为什么要借钱给一个还欠着我们上回那笔账的国家。我妹夫种烟草，他说战前英国人买走他三分之一的收成，如今没有美元就一点也不肯买。我们俩都看了报纸，意见不合。请您告诉我利息一共多少，还有他们是不是非得把钱花在这里。我并不反对。我只是想在您投票之前弄个明白，您的答复我会贴在收银机旁。"
+ },
+ "te_late_start.26.t": {
+  "en": "A Loan to Britain",
+  "zh": "给英国的贷款"
+ },
+ "te_late_start.27.a": {
+  "en": "We have no better offer. Take it.",
+  "zh": "没有更好的条件了。接受。"
+ },
+ "te_late_start.27.b": {
+  "en": "Not on those terms.",
+  "zh": "这种条件不行。"
+ },
+ "te_late_start.27.d": {
+  "en": "Congress has passed the loan, and the first dollars can be drawn this month. They will pay for American wheat, cotton, tobacco and machinery until our exports recover. The terms are 2% over fifty years, and the pound must be convertible into dollars a year from now. The Treasury advises us to accept, since the reserves will not last without it. Members on both sides of the House dislike the terms.",
+  "zh": "国会已通过贷款，本月即可提取第一批美元。在出口恢复之前，这笔钱将用来购买美国的小麦、棉花、烟草和机器。条件是利息2%、五十年偿清，而且一年后英镑必须可兑换成美元。财政部建议接受，因为没有它，储备撑不下去。下院两边的议员都不喜欢这些条件。"
+ },
+ "te_late_start.27.f": {
+  "en": "The clerk had the ration office to herself until eight. She unlocked the cabinet, took out the new books and counted them into piles of fifty, turning every other pile so that the edges would not slip. Through the window she could see the queue, already past the chemist's. A man at the front was reading the newspaper aloud to the women behind him, and one of them asked him to go back and read the figure again. She put a rubber band round the last pile, wrote the total on a slip and set the date on the stamp. Then she went to open the door.",
+  "zh": "八点之前，配给处只有那名女职员一个人。她打开柜子，取出新的配给证，每五十本点成一摞，隔一摞掉转方向放，免得书脊打滑。透过窗户，她看见队伍已经排过了药房。队首的男人正把报纸念给身后的女人们听，其中一个请他倒回去把那个数字再念一遍。她给最后一摞套上橡皮筋，把总数写在纸条上，调好印章上的日期。然后她去开门。"
+ },
+ "te_late_start.27.t": {
+  "en": "The American Loan",
+  "zh": "美国贷款"
+ },
+ "te_late_start.28.a": {
+  "en": "Then we import less and sell more.",
+  "zh": "那就少进口、多出口。"
+ },
+ "te_late_start.28.d": {
+  "en": "Congress has voted down the loan. Our reserves have to pay for American wheat, cotton and machinery until our exports recover, and the Treasury expects to spend them faster than we earn. It has sent the Cabinet a list of imports that could be cut, starting with tobacco, films and gasoline for private cars.",
+  "zh": "国会否决了贷款。出口恢复之前，美国小麦、棉花和机器只能靠我们的储备来付款，财政部预计支出会快过进账。它向内阁送交了一份可削减的进口清单，头几项是烟草、电影和私家车用汽油。"
+ },
+ "te_late_start.28.f": {
+  "en": "\\\"I am the buyer for this mill, and you are my spinners, so you should hear it from me. I had American cotton ordered through to the spring, and I have been told this morning there are no dollars for the second half of it. I can get Egyptian and I can get Indian. The Egyptian is dearer and the Indian is short, and you know better than I do what short staple does on these frames. We shall mix it. There will be more broken ends and I have asked that nobody's piecework be docked for them until we have the settings right. If you find a mixture that runs, come up and tell me which bale it was.\\\"",
+  "zh": "“我是这家厂的采购员，你们是我的纺纱工，所以应当由我来告诉你们。到春天为止的美国棉花我本已订好，今天上午接到通知，后一半没有美元付款。埃及棉我弄得到，印度棉也弄得到。埃及棉贵，印度棉纤维短，短纤维在这些机架上是什么情形，你们比我清楚。我们掺着用。断头会增多，我已经要求，在机器调好之前，谁的计件工资都不因此扣减。要是你们找到一种跑得顺的配比，上来告诉我用的是哪一包。”"
+ },
+ "te_late_start.28.t": {
+  "en": "No Loan From Washington",
+  "zh": "华盛顿不给贷款"
+ },
+ "te_late_start.29.a": {
+  "en": "Suspend it. No more dollars for pounds.",
+  "zh": "暂停。不再用美元兑英镑。"
+ },
+ "te_late_start.29.b": {
+  "en": "We gave our word. Keep paying.",
+  "zh": "我们许下了诺言。继续兑付。"
+ },
+ "te_late_start.29.c": {
+  "en": "The pound is worth less than we say. Lower it.",
+  "zh": "英镑不值我们标的价。贬值。"
+ },
+ "te_late_start.29.d": {
+  "en": "Since the middle of July anyone who earns pounds has been able to change them for dollars, as the loan agreement requires. Countries that hold pounds have been doing it as fast as they can, and most of what was left of the American loan has gone in five weeks. The Treasury wants to suspend the exchange at once. The Americans have been told that we may have to.",
+  "zh": "自7月中旬起，按照贷款协定的要求，凡赚得英镑的人都可以将其兑换成美元。持有英镑的国家正以最快的速度兑换，美国贷款所余部分在五周之内已去了大半。财政部想立即暂停兑换。美国人已得到通知，我们可能不得不如此。"
+ },
+ "te_late_start.29.f": {
+  "en": "Remarks heard in the City of London.\\n\\n\\\"We had the Belgians on the telephone at nine and the Argentines at ten. All of them were very polite, and all of them wanted dollars.\\\"\\n\\n\\\"I've taken eleven orders to sell this morning and none to buy. I have stopped asking the clients why.\\\"\\n\\n\\\"My husband is at the Bank and he has slept there since Thursday. I took him a clean shirt.\\\"\\n\\n\\\"They'll have to stop it. My firm buys timber in dollars, so I hope they stop it after Friday.\\\"",
+  "zh": "伦敦金融城里听到的话。\\n\\n“九点比利时人打来电话，十点是阿根廷人。个个彬彬有礼，个个都要美元。”\\n\\n“今天上午我接了十一笔卖单，一笔买单也没有。我已经不问客户为什么了。”\\n\\n“我丈夫在英格兰银行上班，从星期四起就睡在那里。我给他送了件干净衬衫。”\\n\\n“他们只能叫停。我们公司用美元买木材，所以我盼着星期五以后再停。”"
+ },
+ "te_late_start.29.t": {
+  "en": "The Dollars Run Out",
+  "zh": "美元告罄"
+ },
+ "te_late_start.3.a": {
+  "en": "Neither. Make it a free territory.",
+  "zh": "两家都不给。设为自由区。"
+ },
+ "te_late_start.3.b": {
+  "en": "The city is Italian. Give it to Italy.",
+  "zh": "这是意大利人的城市。交给意大利。"
+ },
+ "te_late_start.3.c": {
+  "en": "Yugoslavia fought on our side. Let them have it.",
+  "zh": "南斯拉夫同我们并肩作战过。给他们吧。"
+ },
+ "te_late_start.3.d": {
+  "en": "The peace treaty with Italy is ready but for one city. Trieste is mostly Italian, the villages around it are mostly Slovene, and Yugoslav troops hold the peninsula to the south. Our soldiers have kept the port since 1945 behind a line drawn in a week. Rome and Belgrade each want it. The other powers would accept a free territory under the United Nations, which neither of them asked for.",
+  "zh": "对意和约已经拟就，只差一座城市。的里雅斯特居民以意大利人为主，周围村庄以斯洛文尼亚人为主，南斯拉夫军队占据着南面的半岛。1945年以来，我军一直守着这个港口，身后是一周内划出的一条线。罗马和贝尔格莱德都想要它。其他大国愿意接受一个由联合国管辖的自由区，而意南两国谁也没有提出过这种要求。"
+ },
+ "te_late_start.3.f": {
+  "en": "Heard along the quay in Trieste:\\n\\n\\\"My father was born here under Vienna, I was born here under Rome, and my son was born last month under a British major.\\\"\\n\\n\\\"The ships used to come for the whole of Central Europe. Give the port to anyone who will bring them back.\\\"\\n\\n\\\"Our village is six kilometers up that hill, and nobody has asked us in Slovene.\\\"\\n\\n\\\"They print the ration cards in three languages now.\\\"",
+  "zh": "的里雅斯特码头上听到的话：\\n\\n“我爹在这儿出生时归维也纳，我在这儿出生时归罗马，上个月我儿子出生时归一个英国少校。”\\n\\n“从前船是为整个中欧开来的。谁能把船招回来，港口就给谁。”\\n\\n“我们村就在那座山上六公里处，从没有人用斯洛文尼亚话问过我们一声。”\\n\\n“现在配给证是用三种文字印的。”"
+ },
+ "te_late_start.3.t": {
+  "en": "Whose City Is Trieste?",
+  "zh": "的里雅斯特归谁？"
+ },
+ "te_late_start.30.a": {
+  "en": "Fix it to the dollar and hold it there.",
+  "zh": "让货币盯住美元，并守住它。"
+ },
+ "te_late_start.30.b": {
+  "en": "Give them the figure. We set our own rate.",
+  "zh": "把数值给他们。利率我们自己定。"
+ },
+ "te_late_start.30.c": {
+  "en": "Our money is our own business. Stay out.",
+  "zh": "我们的货币是我们自己的事。不加入。"
+ },
+ "te_late_start.30.d": {
+  "en": "The International Monetary Fund, agreed at Bretton Woods in 1944, has asked its members to say what their currencies are worth in gold or American dollars. A member that holds to its figure can borrow from the Fund when its trade falls short, and may change the figure only for a good reason. Our bank can fix the currency to the dollar and follow American interest rates. It can also give the Fund its figure and go on setting the rate itself.",
+  "zh": "1944年在布雷顿森林议定成立的国际货币基金组织，要求成员申报本国货币值多少黄金或美元。守住申报数值的成员，可在贸易出现短缺时向基金组织借款，且只有理由充分时才可改变数值。我们的银行可以让货币盯住美元，跟随美国利率。它也可以向基金组织申报数值，同时继续自行决定利率。"
+ },
+ "te_late_start.30.f": {
+  "en": "Questions the exporters have sent to the finance ministry, with its answers:\\n\\nWill the figure change next year? It can, but the Fund has to be asked first, and it will want to see our trade accounts.\\nCan we have dollars for machinery now? Apply on the usual form. The Fund lends to the government and not to firms.\\nWhy the dollar and not gold? The Americans sell gold to other governments at 35 dollars an ounce, so the one comes to the same as the other.\\nWho wrote the figure down? The bank proposed it from the rate it has been using, and the government signed it.",
+  "zh": "出口商递交财政部的问题及答复：\\n\\n这个数值明年会改吗？可以改，但要先征询基金组织，它会要看我们的贸易账目。\\n现在能拿到美元买机器吗？请按惯用表格申请。基金组织借钱给政府，不借给企业。\\n为什么是美元而不是黄金？美国人按每盎司35美元向别国政府出售黄金，所以两者是一回事。\\n这个数值是谁写下的？银行依照它一直使用的汇率提出，政府签了字。"
+ },
+ "te_late_start.30.t": {
+  "en": "A Price for Our Money",
+  "zh": "我们货币的价格"
+ },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "zh": "草签吧。城市可以归意大利。"
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "zh": "让这座城市自己管理自己。"
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "zh": "我们还不走。"
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "zh": "按原先的安排，在联合国找到总督之前，的里雅斯特应是自由区。人选始终没有谈妥，九年来一直是我们的士兵在管理这座城市。如今，意大利和南斯拉夫驻伦敦的使节手里有了一份只待草签的文件。意大利接管城市和港口。南斯拉夫保留它在南面占据的土地。双方都答应让对方的人民有自己的学校和报纸。两国政府都不肯称之为最终边界，因为谁也没法在国内这样说。"
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "zh": "英国驻军移交清单，的里雅斯特，1954年10月：\\n\\n营房，四座。钥匙在门房处。\\n足球场，一个。球门归本团所有。\\n狗，十一条。不是我们的，但已喂过。\\n电影放映机，1947年向港务处借用。须归还。\\n警察乐队，全员在编。乐队想知道11月由谁发饷。"
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "zh": "伦敦备忘录"
+ },
+ "te_late_start.4.a": {
+  "en": "Two countries, India and Pakistan, as soon as it can be done.",
+  "zh": "两个国家，印度和巴基斯坦，越快越好。"
+ },
+ "te_late_start.4.b": {
+  "en": "One India, inside the Commonwealth.",
+  "zh": "一个印度，留在英联邦内。"
+ },
+ "te_late_start.4.c": {
+  "en": "Not yet. The viceroy stays.",
+  "zh": "时候未到。总督留任。"
+ },
+ "te_late_start.4.d": {
+  "en": "We have promised India its independence and the viceroy now asks for a date. The Congress wants one country. The Muslim League wants Pakistan, made of the Muslim provinces of the northwest and the east, and will not join a government without it. The army that keeps order between them is Indian, and its officers do not know which country they will serve. A division would run through the middle of the Punjab.",
+  "zh": "我们已经答应让印度独立，现在总督要求定下日期。国大党要一个统一的国家。穆斯林联盟要由西北部和东部穆斯林省份组成的巴基斯坦，否则拒不参加政府。在两者之间维持秩序的军队是印度人组成的，军官们不知道自己将为哪个国家效力。分治线将从旁遮普正中间穿过。"
+ },
+ "te_late_start.4.f": {
+  "en": "Rules for the division of a district office's property, sent to all collectors:\\n\\nTypewriters go by number, three to the larger share and one to the smaller, because no one could agree on their condition.\\nLand records stay with the land, and copies are to be made before either side removes a page.\\nBooks go as sets, since half an encyclopedia is of use to nobody.\\nStaff may choose which government they will serve, and must say so in writing by the end of the month.",
+  "zh": "发给各县税务长的县署财产分割规则：\\n\\n打字机按数目分，较大一份得三台，较小一份得一台，因为其成色如何无法达成一致。\\n地籍档案随土地走，任何一方抽走页面之前须先抄录副本。\\n图书按套分配，因为半套百科全书对谁都没有用处。\\n职员可自行选择为哪个政府服务，须在月底前书面声明。"
+ },
+ "te_late_start.4.t": {
+  "en": "A Date for India",
+  "zh": "印度独立的日期"
+ },
+ "te_late_start.5.a": {
+  "en": "We will give up the mandate, and the plan can go ahead.",
+  "zh": "我们放弃委任统治，让方案得以实施。"
+ },
+ "te_late_start.5.b": {
+  "en": "One state for everyone who lives there.",
+  "zh": "一个国家，属于住在那里的所有人。"
+ },
+ "te_late_start.5.c": {
+  "en": "We stay until both sides agree.",
+  "zh": "双方达成一致之前，我们不走。"
+ },
+ "te_late_start.5.d": {
+  "en": "A committee of the United Nations has proposed to divide Palestine into a Jewish state and an Arab one. The Jewish Agency accepts the plan. The Arab states and the Arab leaders in Palestine reject any division. We hold the country with a garrison that both sides now shoot at, and shiploads of refugees from the camps of Europe are turned back at its ports.",
+  "zh": "联合国的一个委员会提议将巴勒斯坦分为一个犹太国和一个阿拉伯国。犹太代办处接受这一方案。阿拉伯国家和巴勒斯坦的阿拉伯领导人拒绝任何形式的分治。我们靠驻军控制着这个地方，如今双方都朝驻军开枪，而满载欧洲难民营难民的船只在港口被赶了回去。"
+ },
+ "te_late_start.5.d_again": {
+  "en": "Two years ago we told the United Nations that we would stay in Palestine until both sides agreed. They have not agreed. The plan to divide the country into a Jewish state and an Arab one is before the assembly again. The Jewish Agency still accepts it, and the Arab states and the Arab leaders in Palestine still reject it. Both sides still shoot at our garrison. The delegates say that they will not put the question to us a third time.",
+  "zh": "两年前我们告诉联合国，在双方达成一致之前我们将留在巴勒斯坦。他们没有达成一致。将该地分为一个犹太国和一个阿拉伯国的方案又摆到了大会面前。犹太代办处依旧接受，阿拉伯国家和巴勒斯坦的阿拉伯领导人依旧拒绝。双方依旧朝我们的驻军开枪。各国代表说，不会再第三次向我们提出这个问题。"
+ },
+ "te_late_start.5.f": {
+  "en": "\\\"You asked me what I do here, so I will tell you. I stand on a pier at Haifa and I read out a rule. The people I read it to have been in one camp or another for six years. They listen very politely. Then we take them onto a different ship. Last night somebody blew up the bridge we came in by, and the baker who told us which road to take home was an Arab with a brother in the Jewish quarter. I should like to go home, sir.\\\"",
+  "zh": "“您问我在这儿干什么，那我就告诉您。我站在海法的码头上宣读一条规定。听我念的人，六年来不是待过这个营就是待过那个营。他们很有礼貌地听着。然后我们把他们押上另一条船。昨晚有人炸了我们进城时走的那座桥，给我们指回去的路的面包师是个阿拉伯人，他有个兄弟住在犹太区。长官，我想回家。”"
+ },
+ "te_late_start.5.f_again": {
+  "en": "Notes left by one sergeant for the next, at the checkpoint on the Jaffa road.\\n\\nBoth sides know the times of the patrols, so change them. The boy who sells oranges is all right, and so is his uncle, but don't buy from the van. The wire by the culvert needs mending. It needed mending in the notes that were left for me, which I enclose. If a wedding comes through, count the cars in and count them out. The dog belongs to nobody and has been fed by four regiments. She sleeps in the sentry box and you will have to step over her.",
+  "zh": "雅法公路检查站上一位中士留给下一位的交接条。\\n\\n两边都摸清了巡逻时间，所以要改。卖橙子的男孩没问题，他叔叔也没问题，但别买那辆货车上的东西。涵洞边的铁丝网该补了。留给我的交接条上就写着该补了，随附。要是有迎亲车队经过，进来几辆、出去几辆都要数清。那条狗没有主人，四个团都喂过它。她睡在岗亭里，你得从她身上跨过去。"
+ },
+ "te_late_start.5.t": {
+  "en": "The Mandate Comes Up for a Vote",
+  "zh": "委任统治付诸表决"
+ },
+ "te_late_start.6.a": {
+  "en": "Join the western zones into one republic.",
+  "zh": "将西部各占领区合并为一个共和国。"
+ },
+ "te_late_start.6.b": {
+  "en": "Offer Moscow one Germany that joins neither side.",
+  "zh": "向莫斯科提议建立不倒向任何一方的统一德国。"
+ },
+ "te_late_start.6.c": {
+  "en": "Leave the zones as they are.",
+  "zh": "占领区维持现状。"
+ },
+ "te_late_start.6.d": {
+  "en": "Germany is still run in four zones, each by a foreign general, and the four generals no longer agree on anything that matters. The British and the French will put their zones together with ours if we lead. That would give most Germans a government of their own again, and leave the east to the Soviets. The other course is to offer Moscow one Germany, disarmed and outside every alliance.",
+  "zh": "德国仍分为四个占领区，各由一位外国将军管辖，而四位将军在任何要紧事上都已谈不拢。只要我们牵头，英国和法国愿意把他们的占领区与我们的合并。这样大多数德国人将重新有自己的政府，东部则留给苏联。另一条路是向莫斯科提议建立一个解除武装、不参加任何同盟的统一德国。"
+ },
+ "te_late_start.6.d_again": {
+  "en": "Two years ago we left Germany as it was, in zones, each run by a foreign general. The British and the French have come back with the same offer. They will put their zones together with ours if we lead, and most Germans would have a government of their own again. The east would stay with the Soviets. The other course is still to offer Moscow one Germany, disarmed and outside every alliance. London and Paris say that they will not ask again.",
+  "zh": "两年前我们让德国维持原状，分区占领，各由一位外国将军管辖。英国和法国又带着同样的提议来了。只要我们牵头，他们愿意把占领区与我们的合并，大多数德国人将重新有自己的政府。东部仍归苏联。另一条路仍然是向莫斯科提议建立一个解除武装、不参加任何同盟的统一德国。伦敦和巴黎表示，以后不会再提了。"
+ },
+ "te_late_start.6.d_some": {
+  "en": "Germany is still run in zones by foreign generals, but they are no longer the four that we agreed on in 1945, because land there has changed hands since. Our allies will put what they still govern in the west together with ours if we lead, and the people there would have a government of their own again. A smaller Germany could be founded now. We could also wait, and keep governing ours alone.",
+  "zh": "德国仍分为若干占领区，由外国将军管辖，但已不再是1945年商定的那四位，因为其间有土地易手。只要我们牵头，盟国愿意把他们在西部仍管辖的地区与我们的合并，那里的人民将重新有自己的政府。现在可以建立一个较小的德国。我们也可以再等等，继续单独治理我方占领区。"
+ },
+ "te_late_start.6.f": {
+  "en": "Minutes of the ministers of the western German states. The chair asked what the new country should be called, and the members agreed to leave this to the end. The member from the Ruhr said that the miners would ask first about bread and coal, and only then about a constitution. It was agreed that whatever is written now should be called provisional, so that the states of the east can join later. Coffee was provided by the American liaison office, and the secretary was asked to record the committee's thanks.",
+  "zh": "德国西部各州州长会议记录。主席问新国家应叫什么名称，与会者同意把这个问题留到最后。鲁尔代表说，矿工们首先要问的是面包和煤，然后才轮到宪法。会议一致认为，现在写下的一切都应称作临时性的，以便东部各州日后加入。咖啡由美方联络处供应，秘书受命记录委员会的谢意。"
+ },
+ "te_late_start.6.f_again": {
+  "en": "\\\"I live in Wiesbaden and my sister lives in Mainz. You can see her street from our side of the river. But that's the French zone, so for her birthday I need a paper, and the paper takes three weeks, and you have to put down what you are carrying. The first year I put down a cake, and the man asked me what was in it. The next year I wrote one cake, plum, and it was a different man, and he wanted to know which zone the plums were from.\\\"",
+  "zh": "“我住威斯巴登，我姐姐住美因茨。从河的我们这边能望见她那条街。可那是法占区，所以她过生日我得办张证件，办证要三个星期，还得填明随身带什么。头一年我填的是蛋糕一个，那人问我里头放了什么。第二年我写的是李子蛋糕一个，换了个人，他想知道李子产自哪个占领区。”"
+ },
+ "te_late_start.6.t": {
+  "en": "West Germany or One Germany",
+  "zh": "西德，还是一个德国"
+ },
+ "te_late_start.7.a": {
+  "en": "Refuse. We keep what we hold in the east.",
+  "zh": "拒绝。东部到手的东西我们留着。"
+ },
+ "te_late_start.7.b": {
+  "en": "Accept. A neutral Germany is worth a zone.",
+  "zh": "接受。一个中立的德国值得用一个占领区去换。"
+ },
+ "te_late_start.7.d": {
+  "en": "The Americans offer to end the occupation. The zones would become one Germany, with one elected government, a small army, and no part in any alliance. It would keep the western powers' troops out of the country. It would also cost us our zone, where our friends are in office and could not hope to win a free vote.",
+  "zh": "美国人提议结束占领。各占领区将合为一个德国，有一个民选政府和一支小规模军队，不参加任何同盟。这样西方国家的军队就撤出该国。这样我们也将失去自己的占领区，在那里我们的朋友正在执政，但在自由投票中毫无胜算。"
+ },
+ "te_late_start.7.f": {
+  "en": "To the member for foreign affairs, from the political adviser in Berlin. I have read the draft with our German comrades. They have asked me to say that they would obey a decision to accept it. They also asked how many of them we could find work for elsewhere. In my judgment a neutral Germany would trade with us, and would not thank us. I attach the figures for the power stations, rolling mills and rail lines still to be shipped.",
+  "zh": "柏林政治顾问呈外交委员。我已同德国同志一起看过草案。他们要我转告，如果决定接受，他们服从。他们还问，我们能在别处为他们中的多少人安排工作。依我判断，中立的德国会同我们做生意，但不会感谢我们。随函附上尚待运走的发电站、轧钢厂和铁路线数字。"
+ },
+ "te_late_start.7.t": {
+  "en": "An Offer About Germany",
+  "zh": "关于德国的提议"
+ },
+ "te_late_start.8.a": {
+  "en": "Sign. The Republic keeps what it holds.",
+  "zh": "签字。共和国保有现有地盘。"
+ },
+ "te_late_start.8.b": {
+  "en": "The Indies are ours. Prepare the army.",
+  "zh": "东印度是我们的。让军队做好准备。"
+ },
+ "te_late_start.8.d": {
+  "en": "The British are taking their troops out of Java and Sumatra and will hand the ports to us. The rest of both islands is run by the Republic of Indonesia, which has its own army, its own money and a president who worked with the Japanese. Its prime minister is willing to sign: we recognize the Republic on the islands it holds, and it joins a union under our crown. Our generals say they could take the plantations back in two weeks.",
+  "zh": "英国人正从爪哇和苏门答腊撤军，将把各港口移交给我们。两岛的其余地区由印度尼西亚共和国管辖，它有自己的军队、自己的货币和一位同日本人合作过的总统。其总理愿意签字：我们承认共和国对其所控各岛的管辖，共和国加入我国王冠之下的联邦。我方将领称两周内就能夺回种植园。"
+ },
+ "te_late_start.8.f": {
+  "en": "Dear Mother, we have been moved again and I may not write where. The road out of town belongs to us until four in the afternoon, and after that it belongs to them. The planter whose house we sleep in walks through his rows each morning and counts the trees they have tapped in the night. Our cook's son is with the others. She told us so herself, and then asked whether we wanted rice or bread. I am well, and we have dry blankets.",
+  "zh": "亲爱的妈妈：我们又换防了，地点不许写。出镇的路下午四点以前归我们，四点以后归他们。我们借住那家的种植园主每天早上沿着树行走一遍，清点他们夜里割过胶的树。我们厨子的儿子在对面那伙人里。是她自己告诉我们的，接着问我们要米饭还是面包。我很好，毯子是干的。"
+ },
+ "te_late_start.8.t": {
+  "en": "Talks With the Republic",
+  "zh": "与共和国会谈"
+ },
+ "te_late_start.9.a": {
+  "en": "Hand over the islands, but keep New Guinea.",
+  "zh": "交出群岛，但保留新几内亚。"
+ },
+ "te_late_start.9.b": {
+  "en": "Hand over everything.",
+  "zh": "全部交出。"
+ },
+ "te_late_start.9.c": {
+  "en": "Not one island more.",
+  "zh": "一个岛也不再交。"
+ },
+ "te_late_start.9.d": {
+  "en": "The Republic of Indonesia is still there, and holding the rest of the Indies against it costs us more than they send home. The Americans would like to see us settle. The Republic asks for everything we still hold, down to the last island. We could give up all but New Guinea, whose people have little to do with Java and where some of our officials would like to stay.",
+  "zh": "印度尼西亚共和国依然存在，为抵制它而守住东印度其余地区，花费超过了这些地区送回国的收益。美国人希望我们和解。共和国要求得到我们仍控制的一切，直到最后一座岛。我们可以交出新几内亚以外的全部，那里的人民同爪哇少有瓜葛，我们的一些官员也愿意留在那里。"
+ },
+ "te_late_start.9.f": {
+  "en": "Inventory of the governor's residence, drawn up for the handover:\\n\\nPortraits of the governors, forty of them, are to be crated for Amsterdam because the new tenants have not asked for them.\\nThe clocks stay, as they are fixed to the walls.\\nThe silver has been counted twice by two clerks, one from each side, who both signed.\\nThe tennis court needs a new net, and the gardener has been told to ask the next government.",
+  "zh": "为移交而开列的总督府物品清单：\\n\\n历任总督肖像四十幅，因新住户未曾索要，装箱运往阿姆斯特丹。\\n时钟固定于墙上，留下。\\n银器由双方各派一名职员清点两遍，两人均已签字。\\n网球场需换新网，园丁已被告知去问下一任政府。"
+ },
+ "te_late_start.9.t": {
+  "en": "The Last Flag in the Indies",
+  "zh": "东印度的最后一面旗"
+ },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "zh": "美国的承诺"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "zh": "美国的军队、美元和外交官遍布的国家比以往任何时候都多，华盛顿还向其中数国作出了保证。"
+ },
+ "te_late_start_army_overruled": {
+  "en": "The Generals Overruled",
+  "zh": "将军们被否决"
+ },
+ "te_late_start_army_overruled_desc": {
+  "en": "The army wanted to fight for land we gave up.",
+  "zh": "军队想为我们放弃的土地而战。"
+ },
+ "te_late_start_asked_again_tt": {
+  "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
+  "zh": "如果届时该国的处境依旧，大约两年后会再问我们一次。那次的答复将是最终答复。"
+ },
+ "te_late_start_bloc_commonwealth": {
+  "en": "The British Commonwealth",
+  "zh": "英联邦"
+ },
+ "te_late_start_bloc_eastern": {
+  "en": "The Eastern Bloc",
+  "zh": "东方集团"
+ },
+ "te_late_start_bloc_nato": {
+  "en": "NATO",
+  "zh": "北约"
+ },
+ "te_late_start_bloc_pan_american": {
+  "en": "The Pan-American Union",
+  "zh": "泛美联盟"
+ },
+ "te_late_start_caspian_garrison": {
+  "en": "Troops on the Caspian",
+  "zh": "里海驻军"
+ },
+ "te_late_start_caspian_garrison_desc": {
+  "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
+  "zh": "条约规定的日期已过，我们的驻军仍留在伊朗北部。"
+ },
+ "te_late_start_czech_all": {
+  "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
+  "zh": "1946年3月至11月，约130万德意志人前往美占区，80万人前往苏占区。其余的人因工作需要，或因与捷克人、斯洛伐克人通婚而留下。"
+ },
+ "te_late_start_czech_some": {
+  "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
+  "zh": "1946年3月至11月，约65万德意志人前往美占区，40万人前往苏占区。一百多万人留下。"
+ },
+ "te_late_start_east_germany": {
+  "en": "East Germany",
+  "zh": "东德"
+ },
+ "te_late_start_east_germany_adj": {
+  "en": "East German",
+  "zh": "东德"
+ },
+ "te_late_start_empty_farms": {
+  "en": "Empty Farms",
+  "zh": "空置农场"
+ },
+ "te_late_start_empty_farms_desc": {
+  "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
+  "zh": "德意志人走了，政府把他们的农场和房屋分给移民。"
+ },
+ "te_late_start_few_shops": {
+  "en": "Few Shops",
+  "zh": "商店稀少"
+ },
+ "te_late_start_few_shops_desc": {
+  "en": "Private trade has been banned since the early 1930s, and the plan puts steel before shops, cafés and repairs.",
+  "zh": "自20世纪30年代初起，私营商业即遭禁止，计划把钢铁排在商店、咖啡馆和修理铺之前。"
+ },
+ "te_late_start_fund_left": {
+  "en": "We do not join the Fund.",
+  "zh": "我们不加入基金组织。"
+ },
+ "te_late_start_germans_stay": {
+  "en": "No organized transfer takes place. The Germans who are still here stay.",
+  "zh": "不进行有组织的迁移。仍在此地的德意志人留下。"
+ },
+ "te_late_start_germany_offer": {
+  "en": "The Soviet Union decides whether to give up its zone. If it refuses, the western zones join without the east.",
+  "zh": "由苏联决定是否放弃其占领区。如果拒绝，西部各占领区将撇开东部合并。"
+ },
+ "te_late_start_germany_refused": {
+  "en": "The western zones join as West Germany, and our zone becomes East Germany.",
+  "zh": "西部各占领区合并为西德，我方占领区成为东德。"
+ },
+ "te_late_start_germany_wait": {
+  "en": "The zones stay as they are. Germans in ours turn radical.",
+  "zh": "各占领区维持现状。我方占领区内的德国人转为激进。"
+ },
+ "te_late_start_germany_west": {
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "zh": "英占区和法占区与美占区合并为西德。苏占区成为东德。西德自己治理自己，但不得发起[concept_diplomatic_play]、加入[concept_power_bloc]或制造原子弹。我国与英国、法国保证其独立，并保留在那里驻军的权利。"
+ },
+ "te_late_start_germany_west_some": {
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "zh": "仍在英国或法国手中的各西部占领区与美占区合并为西德。如果苏联仍控制其占领区，该区成为东德。西德自己治理自己，但不得发起[concept_diplomatic_play]、加入[concept_power_bloc]或制造原子弹。我国与英国、法国保证其独立，并保留在那里驻军的权利。"
+ },
+ "te_late_start_germany_whole": {
+  "en": "The occupation zones become one independent Germany. We lose ours.",
+  "zh": "各占领区合并为一个独立的德国。我们失去自己的占领区。"
+ },
+ "te_late_start_gifts_from_abroad": {
+  "en": "Gifts from Abroad",
+  "zh": "海外捐赠"
+ },
+ "te_late_start_gifts_from_abroad_desc": {
+  "en": "Jewish communities, most of all in the United States, raise money to house our new arrivals and to equip our army, and some governments help.",
+  "zh": "各地犹太社群，尤以美国为甚，募款安置我们的新来者、装备我们的军队，一些政府也出手相助。"
+ },
+ "te_late_start_haganah": {
+  "en": "Haganah",
+  "zh": "哈加纳"
+ },
+ "te_late_start_home_and_college": {
+  "en": "Home and College",
+  "zh": "回家与上学"
+ },
+ "te_late_start_home_and_college_desc": {
+  "en": "Many women who worked in the war plants have gone home, and the G.I. Bill is sending more than a million veterans to college.",
+  "zh": "许多战时在军工厂做工的妇女已经回家，《退伍军人权利法案》正把一百多万退伍军人送进大学。"
+ },
+ "te_late_start_hungarian_all": {
+  "en": "From March to December 1946, about 170,000 Germans leave for the American zone. Another 54,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "zh": "1946年3月至12月，约17万德意志人前往美占区。1947年9月至1948年5月，另有5.4万人前往苏占区。"
+ },
+ "te_late_start_hungarian_some": {
+  "en": "From March to December 1946, about 85,000 Germans leave for the American zone. Another 27,000 leave for the Soviet zone from September 1947 to May 1948.",
+  "zh": "1946年3月至12月，约8.5万德意志人前往美占区。1947年9月至1948年5月，另有2.7万人前往苏占区。"
+ },
+ "te_late_start_india_dominion": {
+  "en": "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical.",
+  "zh": "印度成为自治领，保持完整。西北部和东部的许多穆斯林转为激进。"
+ },
+ "te_late_start_india_partition": {
+  "en": "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India.",
+  "zh": "印度和巴基斯坦独立。巴基斯坦取得信德、西北边境、俾路支、旁遮普西部和孟加拉东部，并宣称拥有克什米尔。穿过旁遮普的分界线把拉合尔划给巴基斯坦，把阿姆利则划给印度。"
+ },
+ "te_late_start_india_wait": {
+  "en": "India stays under the viceroy, and a large part of the country turns against us. The question comes back in a year.",
+  "zh": "印度仍由总督治理，该国大部分地区转而反对我们。此问题将在一年后再次提出。"
+ },
+ "te_late_start_indies_hold": {
+  "en": "We keep the Dutch East Indies, and its people turn radical.",
+  "zh": "我们保有荷属东印度，当地人民转为激进。"
+ },
+ "te_late_start_indies_refuse": {
+  "en": "The British hand their part of Java to the Dutch East Indies. We gain claims on Java and Sumatra, and there is no truce.",
+  "zh": "英国人将其控制的爪哇部分移交荷属东印度。我们获得对爪哇和苏门答腊的宣称，且不停战。"
+ },
+ "te_late_start_indies_sign": {
+  "en": "We sign a two-year truce with Indonesia. The British hand their part of Java to the Dutch East Indies.",
+  "zh": "我们与印度尼西亚签订为期两年的停战协议。英国人将其控制的爪哇部分移交荷属东印度。"
+ },
+ "te_late_start_indies_transfer": {
+  "en": "Indonesia takes all of the Dutch East Indies except western New Guinea, and claims that.",
+  "zh": "印度尼西亚取得西新几内亚以外的全部荷属东印度，并宣称拥有西新几内亚。"
+ },
+ "te_late_start_iran_leave": {
+  "en": "Soviet troops leave Iran. Tehran will decide what to do about Tabriz and Mahabad before the year is out.",
+  "zh": "苏军撤出伊朗。德黑兰将在年内决定如何处置大不里士和马哈巴德。"
+ },
+ "te_late_start_iran_leave_alone": {
+  "en": "Soviet troops leave Iran.",
+  "zh": "苏军撤出伊朗。"
+ },
+ "te_late_start_iran_stay": {
+  "en": "The governments in Tabriz and Mahabad become our protectorates.",
+  "zh": "大不里士和马哈巴德的政府成为我国的保护国。"
+ },
+ "te_late_start_iran_stay_alone": {
+  "en": "Soviet troops stay in northern Iran.",
+  "zh": "苏军留驻伊朗北部。"
+ },
+ "te_late_start_loan_declined": {
+  "en": "We borrow nothing and promise nothing.",
+  "zh": "我们不借款，也不作任何承诺。"
+ },
+ "te_late_start_loan_lent": {
+  "en": "Britain may borrow from us the worth of 9% of its yearly GDP. It repays 3.7% of the loan each year for 50 years from December 1951.",
+  "zh": "英国可向我们借款，数额相当于其年度GDP的9%。自1951年12月起，50年内每年偿还贷款的3.7%。"
+ },
+ "te_late_start_loan_not_lent": {
+  "en": "Britain gets no loan.",
+  "zh": "英国得不到贷款。"
+ },
+ "te_late_start_loan_refused": {
+  "en": "No loan comes, and the pound does not have to be convertible in 1947.",
+  "zh": "贷款没有来，英镑也不必在1947年实现可兑换。"
+ },
+ "te_late_start_loan_terms": {
+  "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
+  "zh": "自1951年12月起，50年内我们每年偿还贷款的3.7%。从1947年7月起，凡赚得英镑的人都可以将其兑换成美元。"
+ },
+ "te_late_start_nato_decline": {
+  "en": "We stay out of NATO.",
+  "zh": "我们不加入北约。"
+ },
+ "te_late_start_nato_found": {
+  "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
+  "zh": "我们成立北约，一个$identity_military_treaty_organization$类型的国家集团。成员受到攻击时，可以号召其他成员站到自己一边。该集团获得两个免费授权。"
+ },
+ "te_late_start_nato_invited": {
+  "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",
+  "zh": "比利时、英国、加拿大、丹麦、法国、冰岛、意大利、卢森堡、荷兰、挪威和葡萄牙受到邀请。与我们交战或身处苏联集团的国家不在受邀之列，由人民阵线执政的意大利也是如此。附属国不能自行加入，因为它跟随其宗主国。如果英国领导着一个国家集团，它可能会改为要求与我们签订共同防御条约。"
+ },
+ "te_late_start_nato_join": {
+  "en": "We join NATO. If we are attacked, we can call the other members to our side, and they can call us.",
+  "zh": "我们加入北约。如果我们受到攻击，可以号召其他成员站到我们一边，他们也可以这样号召我们。"
+ },
+ "te_late_start_nato_keep_bloc": {
+  "en": "We stay out of NATO and keep our own bloc.",
+  "zh": "我们不加入北约，保留自己的国家集团。"
+ },
+ "te_late_start_nato_none": {
+  "en": "NATO is not founded.",
+  "zh": "北约不成立。"
+ },
+ "te_late_start_nato_pacts": {
+  "en": "We offer Britain and France a defensive pact each. NATO is not founded.",
+  "zh": "我们向英国和法国分别提出共同防御条约。北约不成立。"
+ },
+ "te_late_start_nato_subjects_follow": {
+  "en": "Our subjects join NATO with us.",
+  "zh": "我们的附属国随我们一同加入北约。"
+ },
+ "te_late_start_newcomers_unhoused": {
+  "en": "Newcomers Without Rooms",
+  "zh": "无房的新来者"
+ },
+ "te_late_start_newcomers_unhoused_desc": {
+  "en": "Families from the east live in barns, bunkers and dance halls.",
+  "zh": "来自东部的家庭住在谷仓、掩体和舞厅里。"
+ },
+ "te_late_start_newfoundland_asks": {
+  "en": "Canada is asked to take Newfoundland in as a province. It answers in nine months.",
+  "zh": "请求加拿大接纳纽芬兰为一个省。九个月后它给出答复。"
+ },
+ "te_late_start_newfoundland_dominion": {
+  "en": "Newfoundland becomes a dominion of Britain. It gets a government under the Crown and universal suffrage.",
+  "zh": "纽芬兰成为英国的自治领。它获得一个王权之下的政府和普选制。"
+ },
+ "te_late_start_newfoundland_stays": {
+  "en": "Newfoundland stays a colony of Britain.",
+  "zh": "纽芬兰仍是英国的殖民地。"
+ },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "zh": "受保护而不结盟"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "zh": "一个更强大的国家承诺保卫该国，且没有要求它以加入国家集团作为回报。"
+ },
+ "te_late_start_pact_declined": {
+  "en": "There is no pact with the United States.",
+  "zh": "与美国之间没有订立条约。"
+ },
+ "te_late_start_palestine_one_state": {
+  "en": "Palestine becomes one independent state with an Arab majority. Its Jewish population turns radical.",
+  "zh": "巴勒斯坦成为一个阿拉伯人占多数的独立国家。其犹太居民转为激进。"
+ },
+ "te_late_start_palestine_partition": {
+  "en": "Israel becomes independent in most of Palestine. Transjordan takes the hill country west of the Jordan and claims the rest. The Arab states become hostile to Israel.",
+  "zh": "以色列在巴勒斯坦大部分地区独立。外约旦取得约旦河以西的山区，并宣称拥有其余部分。阿拉伯国家对以色列转为敌对。"
+ },
+ "te_late_start_palestine_stay": {
+  "en": "The garrison stays, and most of Palestine turns radical.",
+  "zh": "驻军留下，巴勒斯坦大部分人口转为激进。"
+ },
+ "te_late_start_parity_declared": {
+  "en": "We join the Fund, and our bank goes on setting its own rate.",
+  "zh": "我们加入基金组织，我们的银行继续自行决定利率。"
+ },
+ "te_late_start_parity_fixed": {
+  "en": "Our interest rate follows the American rate from now on. Any country whose money is tied to ours loses that tie.",
+  "zh": "从现在起，我们的利率跟随美国利率。任何与我们货币挂钩的国家都将失去这一联系。"
+ },
+ "te_late_start_polish_all": {
+  "en": "From April 1946 to January 1947, about 1.2 million Germans leave for the British zone. Another 950,000 leave for the Soviet zone by October 1947.",
+  "zh": "1946年4月至1947年1月，约120万德意志人前往英占区。到1947年10月，另有95万人前往苏占区。"
+ },
+ "te_late_start_polish_some": {
+  "en": "From April 1946 to January 1947, about 600,000 Germans leave for the British zone. Another 480,000 leave for the Soviet zone by October 1947. More than a million stay.",
+  "zh": "1946年4月至1947年1月，约60万德意志人前往英占区。到1947年10月，另有48万人前往苏占区。一百多万人留下。"
+ },
+ "te_late_start_pound_kept": {
+  "en": "Dollars for Pounds",
+  "zh": "英镑兑美元"
+ },
+ "te_late_start_pound_kept_desc": {
+  "en": "We went on paying dollars for pounds when others expected us to stop.",
+  "zh": "别人以为我们会停止兑付时，我们仍继续用美元兑付英镑。"
+ },
+ "te_late_start_price_controls": {
+  "en": "Price and Credit Controls",
+  "zh": "物价与信贷管制"
+ },
+ "te_late_start_price_controls_desc": {
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
+  "zh": "战时机构仍在定价、分配物资、审批贷款。在此期间，低于通胀的利率不会刺激放贷。AI国家的银行也会将利率维持在1946年的水平。"
+ },
+ "te_late_start_red_army": {
+  "en": "The Red Army Stays",
+  "zh": "红军未撤"
+ },
+ "te_late_start_red_army_desc": {
+  "en": "Soviet troops are still in Warsaw, Bucharest and Sofia, and Moscow means to keep the governments they brought to power.",
+  "zh": "苏军仍驻在华沙、布加勒斯特和索非亚，莫斯科打算保住由它扶上台的政府。"
+ },
+ "te_late_start_refused_for_good_tt": {
+  "en": "This answer is final. We will not be asked again.",
+  "zh": "这一答复是最终答复。不会再问我们了。"
+ },
+ "te_late_start_stalins_order": {
+  "en": "Nobody Speaks First",
+  "zh": "无人敢先开口"
+ },
+ "te_late_start_stalins_order_desc": {
+  "en": "Most of those who might lead an opposition were shot or sent to the camps before the war, and the rest know it.",
+  "zh": "可能领导反对派的人，大多在战前就被枪决或送进了劳改营，剩下的人心里清楚。"
+ },
+ "te_late_start_statute": {
+  "en": "Statute of Westminster",
+  "zh": "威斯敏斯特法令"
+ },
+ "te_late_start_statute_desc": {
+  "en": "Under a law of 1931, no act of the British parliament applies to a dominion that hasn't asked for it.",
+  "zh": "根据1931年的一项法律，未经自治领请求，英国议会的任何法令都不适用于它。"
+ },
+ "te_late_start_tabriz_army": {
+  "en": "Iran takes back all the land held by the governments in Tabriz and Mahabad.",
+  "zh": "伊朗收回大不里士和马哈巴德政府控制的全部土地。"
+ },
+ "te_late_start_tabriz_autonomy": {
+  "en": "The governments in Tabriz and Mahabad stay, as protectorates of Iran.",
+  "zh": "大不里士和马哈巴德的政府得以保留，作为伊朗的保护国。"
+ },
+ "te_late_start_territories": {
+  "en": "Territories Asking to Stay",
+  "zh": "请求留下的领地"
+ },
+ "te_late_start_territories_desc": {
+  "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
+  "zh": "1940年，三个夏威夷选民中有两个要求成为一个州。波多黎各人多半想自己选举总督。"
+ },
+ "te_late_start_trade_clerks": {
+  "en": "Clerks Back at Their Desks",
+  "zh": "职员重返办公桌"
+ },
+ "te_late_start_trade_clerks_desc": {
+  "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
+  "zh": "信用证和货运单据又流转起来，熟悉这一行的职员也不急着离开。"
+ },
+ "te_late_start_trains_continue": {
+  "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",
+  "zh": "列车继续开进我们的占领区，最迟到1947年11月。一旦到达人数达到计划，或输出国所剩德意志人无几，列车即提前停开。"
+ },
+ "te_late_start_trains_stop": {
+  "en": "No more trains come to our zone after the turn of the year. The Germans who have not left by then stay where they are, unless they go to the Soviet zone.",
+  "zh": "年后不再有列车开进我们的占领区。届时尚未离开的德意志人留在原地，除非前往苏占区。"
+ },
+ "te_late_start_treaty_american_pact": {
+  "en": "The American Defense Pact",
+  "zh": "美国防御条约"
+ },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "zh": "与华盛顿的谅解"
+ },
+ "te_late_start_treaty_anglo_egyptian": {
+  "en": "The Anglo-Egyptian Treaty",
+  "zh": "英埃条约"
+ },
+ "te_late_start_treaty_anglo_iraqi": {
+  "en": "The Anglo-Iraqi Treaty",
+  "zh": "英国—伊拉克条约"
+ },
+ "te_late_start_treaty_anglo_portuguese": {
+  "en": "The Anglo-Portuguese Alliance",
+  "zh": "英葡同盟"
+ },
+ "te_late_start_treaty_anglo_turkish": {
+  "en": "The Tripartite Treaty of Ankara",
+  "zh": "安卡拉三国条约"
+ },
+ "te_late_start_treaty_austrian_transit": {
+  "en": "The Trieste Transit Agreement",
+  "zh": "的里雅斯特过境协定"
+ },
+ "te_late_start_treaty_bolivian_transit": {
+  "en": "The Treaty of Peace and Friendship of 1904",
+  "zh": "1904年和平友好条约"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "zh": "与英国的谅解"
+ },
+ "te_late_start_treaty_bulgarian_armistice": {
+  "en": "The Bulgarian Armistice",
+  "zh": "保加利亚停战协定"
+ },
+ "te_late_start_treaty_china_theater": {
+  "en": "American Aid to China",
+  "zh": "美国对华援助"
+ },
+ "te_late_start_treaty_czechoslovak_transit": {
+  "en": "The Baltic Transit Agreement",
+  "zh": "波罗的海过境协定"
+ },
+ "te_late_start_treaty_dollar_peg": {
+  "en": "The Dollar Parity",
+  "zh": "美元平价"
+ },
+ "te_late_start_treaty_ethiopian_transit": {
+  "en": "The Djibouti Railway Convention",
+  "zh": "吉布提铁路专约"
+ },
+ "te_late_start_treaty_finnish_armistice": {
+  "en": "The Moscow Armistice",
+  "zh": "莫斯科停战协定"
+ },
+ "te_late_start_treaty_franc_zone": {
+  "en": "The Franc Zone",
+  "zh": "法郎区"
+ },
+ "te_late_start_treaty_greek_aid": {
+  "en": "British Aid to Greece",
+  "zh": "英国对希援助"
+ },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "zh": "关于希腊的宣言"
+ },
+ "te_late_start_treaty_hungarian_armistice": {
+  "en": "The Hungarian Armistice",
+  "zh": "匈牙利停战协定"
+ },
+ "te_late_start_treaty_hungarian_control": {
+  "en": "Allied Control Commission in Hungary",
+  "zh": "匈牙利盟国管制委员会"
+ },
+ "te_late_start_treaty_hungarian_transit": {
+  "en": "The Danube Statute",
+  "zh": "多瑙河规约"
+ },
+ "te_late_start_treaty_iberian": {
+  "en": "The Iberian Pact",
+  "zh": "伊比利亚条约"
+ },
+ "te_late_start_treaty_iran_british": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "zh": "与伊朗的三国同盟条约"
+ },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "zh": "与伊朗的三国同盟条约"
+ },
+ "te_late_start_treaty_italian_armistice": {
+  "en": "The Italian Armistice",
+  "zh": "意大利停战协定"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "zh": "美国对意大利的承诺"
+ },
+ "te_late_start_treaty_luxembourg_transit": {
+  "en": "The Belgium-Luxembourg Economic Union",
+  "zh": "比利时—卢森堡经济联盟"
+ },
+ "te_late_start_treaty_mongolian_transit": {
+  "en": "The Soviet-Mongolian Trade Agreement",
+  "zh": "苏蒙贸易协定"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "zh": "关于奥地利的莫斯科宣言"
+ },
+ "te_late_start_treaty_paraguayan_transit": {
+  "en": "The Freedom of the Rivers",
+  "zh": "河流自由通航"
+ },
+ "te_late_start_treaty_reykjavik": {
+  "en": "The Reykjavik Defense Agreement",
+  "zh": "雷克雅未克防务协定"
+ },
+ "te_late_start_treaty_romanian_armistice": {
+  "en": "The Romanian Armistice",
+  "zh": "罗马尼亚停战协定"
+ },
+ "te_late_start_treaty_soviet_czechoslovak": {
+  "en": "The Soviet-Czechoslovak Treaty",
+  "zh": "苏捷条约"
+ },
+ "te_late_start_treaty_soviet_mongolian": {
+  "en": "The Soviet-Mongolian Protocol",
+  "zh": "苏蒙议定书"
+ },
+ "te_late_start_treaty_soviet_polish": {
+  "en": "The Soviet-Polish Treaty",
+  "zh": "苏波条约"
+ },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "zh": "苏联的保护"
+ },
+ "te_late_start_treaty_soviet_yugoslav": {
+  "en": "The Soviet-Yugoslav Treaty",
+  "zh": "苏南条约"
+ },
+ "te_late_start_treaty_sterling_area": {
+  "en": "The Sterling Area",
+  "zh": "英镑区"
+ },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "zh": "瑞士商船队"
+ },
+ "te_late_start_treaty_swiss_transit": {
+  "en": "The Swiss Transit Agreement",
+  "zh": "瑞士过境协定"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "zh": "杜鲁门主义"
+ },
+ "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "zh": "在联合国找到总督之前，的里雅斯特由我军管理。意大利和南斯拉夫保留各自的宣称。1954年10月，这个问题将再次提出。"
+ },
+ "te_late_start_trieste_independent": {
+  "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
+  "zh": "的里雅斯特成为独立国家。意大利和南斯拉夫保留各自的宣称。"
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "zh": "的里雅斯特仍由我们管理。意大利和南斯拉夫保留各自的宣称。"
+ },
+ "te_late_start_west_germany": {
+  "en": "West Germany",
+  "zh": "西德"
+ },
+ "te_late_start_west_germany_adj": {
+  "en": "West German",
+  "zh": "西德"
+ }
+}

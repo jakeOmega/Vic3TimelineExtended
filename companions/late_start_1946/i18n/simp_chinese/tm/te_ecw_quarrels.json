@@ -1,0 +1,1534 @@
+{
+ "dp_te_ecw_korean_war": {
+  "en": "Korean War",
+  "zh": "朝鲜战争"
+ },
+ "dp_te_ecw_korean_war_desc": {
+  "en": "North and South Korea each say that they are the only government of the whole country.",
+  "zh": "朝鲜和韩国都自称是全国唯一的政府。"
+ },
+ "je_te_ecw_korean_war": {
+  "en": "The Korean War",
+  "zh": "朝鲜战争"
+ },
+ "je_te_ecw_korean_war_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because one of the two Koreas is #b gone#!.",
+  "zh": "该$concept_journal_entry$已结束，因为两个朝鲜政权之一已#b 不复存在#!。"
+ },
+ "je_te_ecw_korean_war_line_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with an #b armistice#!!",
+  "zh": "该$concept_journal_entry$以#b 停战协定#!告终！"
+ },
+ "je_te_ecw_korean_war_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with Korea united on #b the other side#!!",
+  "zh": "该$concept_journal_entry$以朝鲜在#b 对方#!手中统一告终！"
+ },
+ "je_te_ecw_korean_war_reason": {
+  "en": "North and South Korea are fighting for the whole country, and we are in it. The side that wins the war takes over the other.\\n\\nAfter six months either side can offer an armistice. If the other takes it, each Korea keeps the land that its side holds.",
+  "zh": "朝鲜和韩国正在为争夺整个国家而战，我们也身在其中。赢得战争的一方接管另一方。\\n\\n六个月后，任何一方都可以提议停战。如果对方接受，朝鲜南北双方各自保有己方占据的土地。"
+ },
+ "je_te_ecw_korean_war_status": {
+  "en": "The war has lasted for [GetGlobalVariable('te_ecw_korea_months').GetValue|0] months.",
+  "zh": "战争已持续[GetGlobalVariable('te_ecw_korea_months').GetValue|0]个月。"
+ },
+ "je_te_ecw_korean_war_status_asked": {
+  "en": "The war has lasted for [GetGlobalVariable('te_ecw_korea_months').GetValue|0] months. An armistice was offered lately.",
+  "zh": "战争已持续[GetGlobalVariable('te_ecw_korea_months').GetValue|0]个月。最近有人提议过停战。"
+ },
+ "je_te_ecw_korean_war_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with Korea united on #b our side#!!",
+  "zh": "该$concept_journal_entry$以朝鲜在#b 我方#!手中统一告终！"
+ },
+ "te_ecw.28.a": {
+  "en": "Send the note. We will defend the Straits together.",
+  "zh": "发出照会。我们共同守卫海峡。"
+ },
+ "te_ecw.28.b": {
+  "en": "Ask for a conference, and nothing about bases.",
+  "zh": "要求召开会议，基地的事只字不提。"
+ },
+ "te_ecw.28.c": {
+  "en": "Leave the Turks alone. We have enough to rebuild.",
+  "zh": "别去惹土耳其人。我们要重建的东西够多了。"
+ },
+ "te_ecw.28.d": {
+  "en": "The convention that lets Turkey close the Straits was written ten years ago, and our navy has never liked it. German ships passed through during the war while Ankara looked the other way. The foreign ministry has drafted a note. It says that the Black Sea powers alone should set the rules, and that we and Turkey should hold the forts together. The Georgians would like their old provinces added, but the draft leaves them out.",
+  "zh": "允许土耳其封闭海峡的那项公约签订于十年前，我国海军一直不喜欢它。战争期间，德国舰船从那里通过，安卡拉却装作没看见。外交部起草了一份照会。照会主张应当只由黑海国家制定规则，并由我国和土耳其共同驻守要塞。格鲁吉亚人希望把他们旧日的省份也写进去，但草案没有提。"
+ },
+ "te_ecw.28.f": {
+  "en": "The admiral had brought a chart from 1915 because the new ones were being reprinted. He laid a pencil across the narrows and said that a battery here and a battery here would be enough. The lieutenant holding down the corner asked how wide it was at that point. Seven hundred meters, the admiral said. He told us that he had been through it once as a cadet, on a training ship, and that people had waved from the windows of the houses. You could see what they were having for breakfast.",
+  "zh": "海军上将带来了一张1915年的海图，因为新图正在重印。他把一支铅笔横放在海峡最窄处，说这里放一个炮台、那里放一个炮台就够了。负责压住图角的中尉问那个地方有多宽。上将说，七百米。他告诉我们，他做见习生时乘训练舰经过那里一次，人们从房子的窗户里向他们招手。连他们早饭吃什么都看得见。"
+ },
+ "te_ecw.28.t": {
+  "en": "Bases on the Bosporus",
+  "zh": "博斯普鲁斯海峡上的基地"
+ },
+ "te_ecw.29.a": {
+  "en": "The Straits are Turkish. Tell him so, politely.",
+  "zh": "海峡是土耳其的。客气地告诉他。"
+ },
+ "te_ecw.29.b": {
+  "en": "Let them have their batteries. We cannot fight them.",
+  "zh": "让他们架炮台吧。我们打不过他们。"
+ },
+ "te_ecw.29.c": {
+  "en": "Offer to talk about the rules, with everyone present.",
+  "zh": "提议在各方到场的情况下商谈规则。"
+ },
+ "te_ecw.29.d": {
+  "en": "The Soviet ambassador has delivered a note on the Straits. It lists the German ships that got through during the war, each with its date, and says that Turkey can no longer be trusted to guard the passage by itself. Moscow wants the Black Sea countries to write new rules. Our staff officers have read the note beside their map of the Caucasus. The army has never been sent home since 1945, and it is costing us more than a third of what we spend.",
+  "zh": "苏联大使递交了一份关于海峡的照会。照会列出了战争期间通过海峡的德国舰船，逐一注明日期，并称不能再信任土耳其独自把守这条通道。莫斯科要求黑海各国制定新规则。我国参谋军官是对着高加索地图读这份照会的。军队自1945年以来一直没有复员，开支占了我们总支出的三分之一以上。"
+ },
+ "te_ecw.29.f": {
+  "en": "\\\"My husband has been in the army for four years and he has not fired at anyone. He writes that they are digging again, the same hill, because the last lot of trenches fell in. Yesterday the grocer turned off the wireless so that everyone could hear him explain it. The Russians want the Bosporus. Well, I can see the Bosporus from the washing line. There was a tanker, and two boats after bonito, and the ferry was late. I thought, if they take it I hope they do something about the ferry.\\\"",
+  "zh": "“我丈夫当兵四年了，没有朝任何人开过一枪。他来信说他们又在挖战壕，还是那座山，因为上一批战壕塌了。昨天杂货店老板把收音机关了，好让大家听他讲解。俄国人想要博斯普鲁斯海峡。可我在晾衣绳那儿就能看见博斯普鲁斯海峡。有一艘油轮，两条捕鲣鱼的小船，渡轮又晚点了。我想，要是他们拿了去，但愿能管管渡轮。”"
+ },
+ "te_ecw.29.t": {
+  "en": "A Note from Moscow",
+  "zh": "莫斯科来照"
+ },
+ "te_ecw.30.a": {
+  "en": "Send the carrier, and keep it there.",
+  "zh": "派出航母，并让它留在那里。"
+ },
+ "te_ecw.30.b": {
+  "en": "Tell the Turks that we agree with them.",
+  "zh": "告诉土耳其人，我们赞同他们。"
+ },
+ "te_ecw.30.c": {
+  "en": "It is not our strait. Stay out of it.",
+  "zh": "那不是我们的海峡。置身事外。"
+ },
+ "te_ecw.30.d": {
+  "en": "Ankara has shown us its answer to the Soviet note before sending it, and would like to know what we think. The answer is a refusal. The War and Navy Departments believe that the note is meant to turn Turkey into a satellite, and that Greece and the Near East would follow. They want a carrier and its escorts sent into the eastern Mediterranean to stay. The president has asked them whether they understand where this could lead, and they say that they do.",
+  "zh": "安卡拉在发出对苏联照会的答复之前先给我们过了目，想知道我们的看法。答复是拒绝。陆军部和海军部认为，这份照会意在把土耳其变成卫星国，希腊和近东会随之沦陷。他们要求派一艘航空母舰及其护航舰进驻东地中海。总统问他们是否明白这可能导致什么后果，他们说明白。"
+ },
+ "te_ecw.30.f": {
+  "en": "\\\"He had a big map in the drawer of his desk, a rolled one, and he got it out and gave us a lecture on the Straits going back to Persia. It took ten minutes. Eisenhower had come in thinking that he would have to explain it to him. Then he said that we might as well find out now whether the Russians were bent on world conquest as in five or ten years. I wrote it down. Somebody asked if he would like that in the minutes, and he said to put that he agreed.\\\"",
+  "zh": "“他办公桌的抽屉里有张大地图，是卷起来的那种，他拿出来给我们讲了一通海峡问题，从波斯讲起。讲了十分钟。艾森豪威尔进门时还以为得由自己向他解释呢。然后他说，俄国人是不是决心征服世界，现在弄清楚和五年十年后弄清楚一样。我记了下来。有人问他要不要写进会议记录，他说，写上他同意。”"
+ },
+ "te_ecw.30.t": {
+  "en": "A Battleship to Istanbul",
+  "zh": "驶往伊斯坦布尔的战列舰"
+ },
+ "te_ecw.31.a": {
+  "en": "Leave it there. We have made our point.",
+  "zh": "到此为止。我们的意思已经表达清楚了。"
+ },
+ "te_ecw.31.b": {
+  "en": "Hold the exercises where they can see them.",
+  "zh": "演习就搞在他们看得见的地方。"
+ },
+ "te_ecw.31.d": {
+  "en": "Turkey has refused to share the defense of the Straits with us. Its answer goes through our note point by point, admits that a few German ships were let past in error, and says that joint bases would be the end of Turkish independence. We can write again, or leave it there. The generals in Tbilisi have divisions in hand, and suggest that they hold their autumn exercises closer to Kars than usual.",
+  "zh": "土耳其拒绝与我们共同防卫海峡。它的答复逐条驳斥了我们的照会，承认曾错放少数几艘德国舰船通过，并称联合基地将意味着土耳其独立的终结。我们可以再次去函，也可以到此为止。第比利斯的将军们手上有几个师，建议把秋季演习搞得比往常更靠近卡尔斯。"
+ },
+ "te_ecw.31.d_conference": {
+  "en": "Turkey has turned down our conference on the Straits. Its answer goes through our note point by point, admits that a few German ships were let past in error, and says that the convention has ten years left to run. We can write again, or leave it there. The generals in Tbilisi have divisions in hand, and suggest that they hold their autumn exercises closer to Kars than usual.",
+  "zh": "土耳其拒绝了我们召开海峡会议的提议。它的答复逐条驳斥了我们的照会，承认曾错放少数几艘德国舰船通过，并称那项公约还有十年有效期。我们可以再次去函，也可以到此为止。第比利斯的将军们手上有几个师，建议把秋季演习搞得比往常更靠近卡尔斯。"
+ },
+ "te_ecw.31.f": {
+  "en": "The third secretary had been told to file the Turkish reply and could not decide where. It was the ninth paper on the subject since June of last year. There was a folder for the convention, one for the provinces and one for the friendship treaty that we had let lapse, and the reply spoke of all three. He made three copies. His chief asked whether there was to be a tenth paper, because the cabinet would not shut. The third secretary said that he had not been told.",
+  "zh": "三等秘书奉命将土耳其的复文归档，却拿不定归到哪里。这是自去年六月以来关于此事的第九份文件。公约有一个卷宗，那几个省份有一个，被我们任其失效的友好条约也有一个，而这份复文三件事都提到了。他抄了三份。上司问他会不会还有第十份，因为柜子已经关不上了。三等秘书说，没人告诉过他。"
+ },
+ "te_ecw.31.t": {
+  "en": "The Turks Say No",
+  "zh": "土耳其人说不"
+ },
+ "te_ecw.32.a": {
+  "en": "Accept the resignations. The Communists can have their ministers.",
+  "zh": "接受辞呈。共产党可以安排他们的部长。"
+ },
+ "te_ecw.32.b": {
+  "en": "Turn the Communists out, and let the country vote.",
+  "zh": "把共产党赶出去，让全国投票。"
+ },
+ "te_ecw.32.c": {
+  "en": "Talk to all of them until somebody gives way.",
+  "zh": "跟各方一直谈下去，直到有人让步。"
+ },
+ "te_ecw.32.d": {
+  "en": "Twelve ministers from three parties have resigned over the police. The Communist interior minister had replaced eight district commanders in Prague with members of the party, and would not put the old ones back. The twelve expected the president to refuse their resignations and call an election. The Communists want them accepted, with new ministers of their own choosing in the empty seats. Trade unionists with rifles are parading in the capital, and a Soviet deputy minister has flown in to see to grain deliveries.",
+  "zh": "来自三个党派的十二名部长因警察问题辞职。共产党的内政部长用本党党员替换了布拉格的八名区警长，并拒绝让原来的人复职。这十二人以为总统会拒绝他们的辞呈并宣布举行选举。共产党则要求接受辞呈，由他们自己挑选新部长填补空缺。持枪的工会会员正在首都游行，一位苏联副部长也飞来过问粮食交付事宜。"
+ },
+ "te_ecw.32.f": {
+  "en": "\\\"It was snowing and we stood in the Old Town Square from eight. Somebody had brought tea in a milk can. He came out on the balcony without a hat and the man beside him took off his own and put it on his head, and everyone laughed, and then he told us what they had done, the twelve of them, and we stopped laughing. My brother was across the river with the students. They walked up to the castle that week to ask the president to hold on. He said that the police were very quiet. He said it was like walking past a school.\\\"",
+  "zh": "“下着雪，我们从八点起就站在老城广场上。有人用牛奶桶带了茶来。他没戴帽子就走上阳台，旁边那人摘下自己的帽子给他戴上，大家都笑了，然后他告诉我们那十二个人干了什么，我们就不笑了。我哥哥和学生们在河对岸。那个星期他们走上城堡，请总统顶住。他说警察非常安静。他说，就像从一所学校旁边走过。”"
+ },
+ "te_ecw.32.t": {
+  "en": "Twelve Resignations",
+  "zh": "十二人辞职"
+ },
+ "te_ecw.33.a": {
+  "en": "Stop the grain, and the ore trains as well.",
+  "zh": "停运粮食，矿石列车也一并停掉。"
+ },
+ "te_ecw.33.b": {
+  "en": "Send the grain. Prague will need a friend on this side.",
+  "zh": "照送粮食。布拉格将需要我们这边有个朋友。"
+ },
+ "te_ecw.33.c": {
+  "en": "Restore a friendly government there, by force if we must.",
+  "zh": "恢复那里的友好政府，必要时不惜动武。"
+ },
+ "te_ecw.33.d": {
+  "en": "Czechoslovakia's president has thrown the Communists out of the government and called an election. The police obeyed whoever gave the last order, and the army stayed in its barracks. Our friends there ask why nobody came. The country makes tanks, machine tools and uranium ore, and it reaches from our border to the American zone of Germany. We had promised it grain for a bad year.",
+  "zh": "捷克斯洛伐克总统把共产党赶出了政府，并宣布举行选举。警察谁最后下令就听谁的，军队则留在营房里。我们在那边的朋友问，为什么没人来帮忙。这个国家生产坦克、机床和铀矿石，版图从我国边境一直伸到德国的美占区。我们曾答应在歉收之年供给它粮食。"
+ },
+ "te_ecw.33.f": {
+  "en": "The grain was already on the sidings at Čierna, four hundred wagons of it. The man from the trade mission had a telegram that said to hold it, and an hour later one that said to await instructions, and he showed both to the stationmaster. The stationmaster said that he had no opinion, but that he needed the track for the Košice train. They agreed to move two hundred wagons back over the border and leave the rest. Then it began to rain and they went looking for tarpaulins.",
+  "zh": "粮食已经停在切尔纳的侧线上，足有四百节车皮。贸易代表团的那人手里有一封电报，要他扣下粮食，一小时后又来一封，要他等候指示，他把两封都拿给站长看。站长说他没什么意见，只是那条轨道要留给开往科希策的列车。双方商定把两百节车皮退回边境那边，其余的留下。接着下起了雨，他们便四处去找苫布。"
+ },
+ "te_ecw.33.t": {
+  "en": "The President in Prague",
+  "zh": "总统在布拉格"
+ },
+ "te_ecw.34.a": {
+  "en": "Use it. Europe has to see that we are serious.",
+  "zh": "利用这件事。得让欧洲看到我们是认真的。"
+ },
+ "te_ecw.34.b": {
+  "en": "Stop selling them machines.",
+  "zh": "停止向他们出售机器。"
+ },
+ "te_ecw.34.c": {
+  "en": "It is done. No speech will undo it.",
+  "zh": "事已至此。演说挽回不了。"
+ },
+ "te_ecw.34.d": {
+  "en": "The Communist Party has taken over the government of Czechoslovakia in five days, with the president's signature. It was the last country east of the Elbe where the parties still governed together. The army thinks that war may come sooner than it had believed. Congressmen who had never mentioned Czechoslovakia are now making speeches about it.",
+  "zh": "共产党在五天之内接管了捷克斯洛伐克政府，还有总统的签字。这是易北河以东最后一个各党派仍联合执政的国家。军方认为战争可能比原先预想的来得更早。从来没提过捷克斯洛伐克的国会议员们，如今正为它发表演说。"
+ },
+ "te_ecw.34.d_bill": {
+  "en": "The Communist Party has taken over the government of Czechoslovakia in five days, with the president's signature. It was the last country east of the Elbe where the parties still governed together. The army thinks that war may come sooner than it had believed. The bill for European recovery is still being argued over in Congress, and congressmen who had never mentioned Czechoslovakia are now making speeches about it.",
+  "zh": "共产党在五天之内接管了捷克斯洛伐克政府，还有总统的签字。这是易北河以东最后一个各党派仍联合执政的国家。军方认为战争可能比原先预想的来得更早。欧洲复兴议案仍在国会里争论不休，从来没提过捷克斯洛伐克的国会议员们，如今正为它发表演说。"
+ },
+ "te_ecw.34.f": {
+  "en": "\\\"I had fourteen calls before nine, and the first three were the same man. He wants to know what we are going to do. I said that the senator is concerned. He said, his mother's from Plzeň, she's got a sister there, and what is the senator going to do. I looked it up on the wall map so I'd know where I was talking about. The senator came in and asked what the mail was like. I told him that they'd stopped writing about meat prices.\\\"",
+  "zh": "“九点前我接了十四个电话，头三个是同一个人。他想知道我们打算怎么办。我说参议员很关切。他说，他母亲是比尔森人，她还有个姐妹在那儿，参议员打算怎么办。我在墙上的地图上查了查，好知道自己在说哪里。参议员进来问来信情况如何。我告诉他，大家已经不再写信谈肉价了。”"
+ },
+ "te_ecw.34.t": {
+  "en": "The News from Prague",
+  "zh": "布拉格的消息"
+ },
+ "te_ecw.35.a": {
+  "en": "Write the letters, and pay for the posters.",
+  "zh": "写信，并出钱印海报。"
+ },
+ "te_ecw.35.b": {
+  "en": "Say in public what a wrong vote would cost them.",
+  "zh": "公开说明投错票会让他们付出什么代价。"
+ },
+ "te_ecw.35.c": {
+  "en": "Let the Italians pick their own government.",
+  "zh": "让意大利人自己选自己的政府。"
+ },
+ "te_ecw.35.d": {
+  "en": "Italy votes on April 18. Its Communists and Socialists are running together under one list, with Garibaldi's face on it, and our embassy thinks that they could win. A new office in Washington has a plan. It would carry money to the other side's parties in bags, and nobody would sign for it. Italian parishes in New York and Chicago want everyone to write to their cousins. A public warning is also possible, because Rome is counting on our wheat and coal.",
+  "zh": "意大利将于4月18日投票。共产党和社会党联名参选，打着加里波第的头像，我国大使馆认为他们可能获胜。华盛顿一个新机构有个计划：用袋子把钱送给对方阵营的政党，而且不必任何人签收。纽约和芝加哥的意大利人教区希望大家都给国内的亲戚写信。也可以公开发出警告，因为罗马还指望着我们的小麦和煤炭。"
+ },
+ "te_ecw.35.f": {
+  "en": "\\\"Concetta,\\nThe priest gave us the letter already typed but I am writing my own. We are all well. Sal has the truck now. They say if the Communists win there will be no more packages and I don't know if this is true but Father says it is. I am sending the coffee and the blue wool. Your brother-in-law was always a red and I don't say anything about him, he was good to Mamma. But you vote how you think is best for the children. Write and tell me if the sugar got wet.\\\"",
+  "zh": "“孔切塔：\\n神父给了我们打好字的信，可我还是自己写。我们都好。萨尔现在有卡车了。他们说要是共产党赢了，就再也寄不成包裹了，我不知道是不是真的，可神父说是真的。我寄了咖啡和蓝毛线。你那位大伯子一向是个赤色分子，我不说他什么，他对妈妈很好。可你投票时要想想怎样对孩子们最好。回信告诉我糖有没有受潮。”"
+ },
+ "te_ecw.35.t": {
+  "en": "Letters to Calabria",
+  "zh": "寄往卡拉布里亚的信"
+ },
+ "te_ecw.36.a": {
+  "en": "Find them the money, and do not get caught.",
+  "zh": "给他们筹钱，别被抓住。"
+ },
+ "te_ecw.36.b": {
+  "en": "Wish them luck. We need it here.",
+  "zh": "祝他们好运。我们这里还缺钱呢。"
+ },
+ "te_ecw.36.d": {
+  "en": "Italy's Communists, the largest party of their kind in the west, think that they can win the election with the Socialists beside them. They have asked for money for paper and trucks. Their opponents have the Church and the Americans to pay for theirs. We could sell goods through Italian firms and leave the profit where the party can find it. Our embassy in Rome warns that a victory might bring the Americans in, and that the comrades are not to try anything with guns.",
+  "zh": "意大利共产党是西方最大的同类政党，他们认为有社会党并肩作战，就能赢得选举。他们向我们要钱买纸张和卡车。对手的花销则由教会和美国人支付。我们可以通过意大利商行出售商品，把利润留在党拿得到的地方。我国驻罗马大使馆提醒说，一旦胜选可能招来美国人干预，同志们切不可动枪。"
+ },
+ "te_ecw.36.f": {
+  "en": "\\\"He asked for a sum. I asked what it was for, because Moscow would ask me. Paper, he said, and gasoline, and four hundred loudspeakers, and he had a page of it all in his handwriting. The priests have a loudspeaker in every tower, he said, and they have had them for a thousand years. I told him that I would pass it on. He is a careful man. He folded the page up again and would not leave it with me, so I had to remember the figures as far as the car.\\\"",
+  "zh": "“他开口要一笔钱。我问做什么用，因为莫斯科会问我。他说，纸张、汽油，还有四百个扩音器，他有一整页亲笔写的清单。他说，神父们每座钟楼上都有一个扩音器，而且已经有一千年了。我告诉他我会转达。他是个谨慎的人。他又把那张纸叠起来，不肯交给我，我只好一路默记着数字走到车边。”"
+ },
+ "te_ecw.36.t": {
+  "en": "The Comrades in Rome",
+  "zh": "罗马的同志们"
+ },
+ "te_ecw.37.a": {
+  "en": "Church, family and American bread. Fill every square.",
+  "zh": "教会、家庭和美国面包。把广场都填满。"
+ },
+ "te_ecw.37.b": {
+  "en": "Promise the laborers the land before the others do.",
+  "zh": "抢在别人之前把土地许给雇农。"
+ },
+ "te_ecw.37.c": {
+  "en": "Keep it civil. We will need each other afterward.",
+  "zh": "别撕破脸。以后彼此还用得着。"
+ },
+ "te_ecw.37.d": {
+  "en": "The country votes on April 18 for the first parliament under the new order. The Popular Front of Communists and Socialists drew more votes than anyone in the last local elections in several cities. The parties of the center have the parishes on their side, and thousands of new committees knocking on doors. In the south, laborers have been walking onto the big estates with flags and starting to plow. The government has five weeks left to decide what it is asking for.",
+  "zh": "全国将于4月18日投票，选出新秩序下的第一届议会。在最近几个城市的地方选举中，共产党和社会党组成的人民阵线得票超过任何一方。中间派政党有各教区撑腰，还有数以千计新成立的委员会挨家敲门。在南方，雇农打着旗子走进大庄园，开始犁地。政府只剩五个星期来决定自己要向选民要什么。"
+ },
+ "te_ecw.37.f": {
+  "en": "One wall on the Via Ostiense, read from the bottom up. A Garibaldi with a star behind his head. Over him, a skeleton in a Russian cap, stepping across the Alps. Over that a loaf of bread cut in two, with the bigger half marked as American flour. A notice about a lost dog, name of Pippo. A second Garibaldi, upside down, so that he turned into Stalin. Someone had painted the word LAND across the whole of it in lime, and the lime had run. The paste was still wet at the top and a boy with a ladder was waiting his turn.",
+  "zh": "奥斯提亚大道上的一面墙，从下往上读。一个脑后有颗星的加里波第。他上面是一具戴俄国帽子的骷髅，正跨过阿尔卑斯山。再上面是一个切成两半的面包，大的那半标着美国面粉。一张寻狗启事，狗名皮波。又一个加里波第，倒着贴的，于是变成了斯大林。有人用石灰浆在整面墙上刷了“土地”二字，石灰淌了下来。最上面的浆糊还没干，一个扛梯子的男孩正等着轮到自己。"
+ },
+ "te_ecw.37.t": {
+  "en": "The Eighteenth of April",
+  "zh": "四月十八日"
+ },
+ "te_ecw.38.a": {
+  "en": "Form a government, and let the country rest.",
+  "zh": "组建政府，让国家歇一歇。"
+ },
+ "te_ecw.38.b": {
+  "en": "Start with the estates. We owe the south that much.",
+  "zh": "先从庄园入手。这是我们欠南方的。"
+ },
+ "te_ecw.38.c": {
+  "en": "Leave a few chairs for the other side.",
+  "zh": "给对方留几把椅子。"
+ },
+ "te_ecw.38.d": {
+  "en": "The votes are counted, and the center has won. The Popular Front did well in the big factories and in the red provinces along the Po, but it lost ground nearly everywhere else. More than nine voters in ten turned out. Leaders of the Front say that the priests won it from the confessional and the Americans with flour. They will take their seats in opposition. The south voted for the government, and it is waiting to hear about the estates.",
+  "zh": "选票已经清点完毕，中间派获胜。人民阵线在大工厂和波河沿岸的红色省份表现不错，但几乎在其他所有地方都丢了阵地。投票率超过九成。阵线领导人说，这场胜利是神父在告解室里、美国人用面粉赢来的。他们将作为反对党就座。南方投了政府的票，正等着听庄园的消息。"
+ },
+ "te_ecw.38.f": {
+  "en": "\\\"They carried my grandmother down in a chair. She is ninety-one and she had never voted in her life until the time about the king. She wouldn't let my uncle go behind the curtain with her. She was in there for so long that the man with the register got up, and then she came out and folded it, very small, and put it in herself. In the street my uncle asked who she had voted for. She said it was secret, they had told her so, there was a notice.\\\"",
+  "zh": "“他们把我祖母连椅子一起抬下楼。她九十一岁了，除了国王那回，一辈子没投过票。她不让我叔叔跟她进帘子后面。她在里面待了太久，管登记册的那人都站起来了，这时她出来了，把票叠得很小，亲手投了进去。到了街上，叔叔问她投了谁。她说这是秘密，他们跟她说的，还贴着告示呢。”"
+ },
+ "te_ecw.38.t": {
+  "en": "The Center Holds",
+  "zh": "中间派守住了"
+ },
+ "te_ecw.39.a": {
+  "en": "They won. They govern.",
+  "zh": "他们赢了，就由他们执政。"
+ },
+ "te_ecw.39.b": {
+  "en": "Offer them a place beside the center.",
+  "zh": "请他们与中间派并肩入阁。"
+ },
+ "te_ecw.39.c": {
+  "en": "Find a reason to keep them out.",
+  "zh": "找个理由把他们挡在外面。"
+ },
+ "te_ecw.39.d": {
+  "en": "The votes are counted, and the Popular Front has won. Communists and Socialists together have the largest number of seats, and they expect to be asked to form a government. Crowds have filled the squares of Bologna and Turin. In Rome people are queuing at the banks. The Front says that it will govern by the constitution that it helped to write. Officers have been to see the president in private, and so has an American who gave no name.",
+  "zh": "选票已经清点完毕，人民阵线获胜。共产党和社会党合计席位最多，他们期待受命组阁。人群挤满了博洛尼亚和都灵的广场。罗马人在银行门口排起了队。阵线表示将依照自己参与起草的宪法执政。军官们私下去见过总统，一个没报姓名的美国人也去过。"
+ },
+ "te_ecw.39.f": {
+  "en": "The porter at the Viminale had been told to have the rooms ready and had asked for whom. Nobody could say. He had the beds of the ministers' secretaries aired in any case. At eleven a man with a red neckerchief came to the side door and asked, very politely, whether he might see the room. The porter showed him up. It was a large room with a carpet. The man stood on the wooden part and looked for a while at the telephones, of which there were six, and then he thanked the porter and went down again.",
+  "zh": "维米纳莱宫的门房奉命把房间收拾好，他问是给谁预备的。没人说得上来。他还是让人把部长秘书们的床铺晾了晾。十一点，一个系红领巾的人来到侧门，很客气地问能不能看看那个房间。门房领他上去。那是一间铺着地毯的大房间。那人站在露出木地板的地方，对着电话看了好一会儿——一共六部——然后向门房道了谢，下楼走了。"
+ },
+ "te_ecw.39.t": {
+  "en": "Garibaldi's List",
+  "zh": "加里波第名单"
+ },
+ "te_ecw.40.a": {
+  "en": "Call the advisers home, and send the letter.",
+  "zh": "召回顾问，发出这封信。"
+ },
+ "te_ecw.40.b": {
+  "en": "Let it pass. He is a good Communist, for a general.",
+  "zh": "随它去。作为一个将军，他算是个好共产党员。"
+ },
+ "te_ecw.40.c": {
+  "en": "Invite him to Moscow, to explain himself in person.",
+  "zh": "请他到莫斯科来，当面解释。"
+ },
+ "te_ecw.40.d": {
+  "en": "Yugoslavia has been behaving as though nobody had to be asked. It has moved troops toward Albania, discussed a federation with Bulgaria and called its own road to socialism a model, all without a word to us. The marshal took power with his own army and has not forgotten it. The leader of our party believes that one letter would bring him down. He has a draft that calls our advisers home, because they have been followed and refused figures that they asked for.",
+  "zh": "南斯拉夫的所作所为，仿佛做什么都不必请示任何人。它向阿尔巴尼亚调兵，与保加利亚商讨组建联邦，还把自己的社会主义道路称作典范，对我们一个字都没有打过招呼。元帅靠自己的军队上台，一直没忘记这一点。我党领导人相信，一封信就能让他垮台。他拟好了一份草稿，要召回我们的顾问，理由是顾问受到跟踪，索要数字也遭拒绝。"
+ },
+ "te_ecw.40.f": {
+  "en": "\\\"I was in the room for the last part. He was walking up and down behind them with the pipe. He said that he would move his little finger, and there would be no more Tito, and he held the finger up. I noticed that everyone looked at it. Then he sat down and went through the draft with a pencil, changing small words, for an hour. He asked if 'surrounded by hostility' was strong enough. Somebody said that it was very strong. He put 'ill-will' and then changed it back.\\\"",
+  "zh": "“最后那部分我在屋里。他拿着烟斗在他们背后走来走去。他说，他只要动一动小指头，就再没有铁托了，说着举起了那根指头。我注意到所有人都盯着它看。然后他坐下，拿铅笔把草稿过了一遍，改些小字眼，改了一个钟头。他问‘处于敌意包围之中’够不够有力。有人说非常有力。他添上‘恶意’，又改了回去。”"
+ },
+ "te_ecw.40.t": {
+  "en": "The Marshal in Belgrade",
+  "zh": "贝尔格莱德的元帅"
+ },
+ "te_ecw.41.a": {
+  "en": "We love our own country no less. Send the answer.",
+  "zh": "我们同样热爱自己的国家。把回信发出去。"
+ },
+ "te_ecw.41.b": {
+  "en": "Confess to something, and ask to be forgiven.",
+  "zh": "承认点什么错误，请求原谅。"
+ },
+ "te_ecw.41.c": {
+  "en": "Write back at length, and see how long it lasts.",
+  "zh": "回一封长信，看看能拖多久。"
+ },
+ "te_ecw.41.d": {
+  "en": "A letter has come from Moscow. It says that our party is run without elections, that its foreign minister protects a British spy, and that we have forgotten who liberated us. The Soviet engineers and officers are packing. Moscow means to put the matter before the other parties, who will say what they are told to. The marshal has already written out an answer by hand. Some comrades on the central committee think that we should confess to something.",
+  "zh": "莫斯科来了一封信。信中说我党不经选举就行使领导，说我党的外交部长包庇一名英国间谍，还说我们忘了是谁解放了我们。苏联工程师和军官正在收拾行装。莫斯科打算把此事提交其他各党，那些党会照吩咐表态。元帅已经亲手写好了回信。中央委员会里有些同志认为，我们应该承认点什么错误。"
+ },
+ "te_ecw.41.f": {
+  "en": "He wrote for two hours in the library and nobody was to go in. When they were let in there were thirty pages on green baize, in pencil, with hardly a line crossed out. He read it aloud. \\\"No matter how much each of us loves the land of socialism, he can in no case love his own country less.\\\" He asked them one by one, by name, to say what they thought and not to hide behind anybody. They did it standing up. It took until dark. One of them voted the other way, and was allowed to finish what he had to say.",
+  "zh": "他在书房里写了两个小时，谁也不许进去。等放他们进去时，绿呢桌面上摆着三十页铅笔稿，几乎没有一行涂改。他大声念了出来。“我们每个人无论多么热爱社会主义的国度，都决不能因此少爱自己的国家。”他逐一点名，要他们说出自己的想法，不要躲在别人后面。他们站着发言。一直说到天黑。有一个人投了反对票，也被允许把话说完。"
+ },
+ "te_ecw.41.t": {
+  "en": "The First Letter",
+  "zh": "第一封信"
+ },
+ "te_ecw.42.a": {
+  "en": "Stop the trade. Let him eat his copper.",
+  "zh": "停止贸易。让他啃他的铜去。"
+ },
+ "te_ecw.42.b": {
+  "en": "Stop the trade, and move troops up to his borders.",
+  "zh": "停止贸易，并向他的边境调兵。"
+ },
+ "te_ecw.42.c": {
+  "en": "Leave a door open for him to come back by.",
+  "zh": "给他留一扇回头的门。"
+ },
+ "te_ecw.42.d": {
+  "en": "The other parties have thrown out the Yugoslavs, as they were told to. Nothing has happened in Belgrade. The healthy forces in the party who were asked to change its leaders have mostly been arrested. The marshal opened his congress under portraits of our own leader, and the hall sang for both. We buy Yugoslavia's copper and sell it nearly everything that it uses to build with. Hungary, Romania and Bulgaria have long borders with it.",
+  "zh": "其他各党照吩咐把南斯拉夫人开除了出去。贝尔格莱德什么事也没发生。那些被号召起来撤换党内领导人的“健康力量”，大多已经被捕。元帅在我国领导人的肖像下召开了代表大会，会场为两人同声歌唱。我们买南斯拉夫的铜，他们用来搞建设的东西几乎样样由我们供应。匈牙利、罗马尼亚和保加利亚与它有漫长的边界。"
+ },
+ "te_ecw.42.f": {
+  "en": "From the frontier post at Gorna, for the week.\\nMonday. Nothing.\\nTuesday. Their side has taken down the portrait over the barrier and put it up again a meter to the left.\\nWednesday. One shot at 0310, nobody hurt. They say that it was ours. We say theirs.\\nThursday. Their lieutenant called across to ask if the football was still on for Sunday. Corporal Dinev told him that he had no orders about football.\\nFriday. Orders about football. It is off.",
+  "zh": "戈尔纳边防哨所本周记事。\\n星期一。无事。\\n星期二。对面把拦路杆上方的肖像摘下来，又挂到了左边一米处。\\n星期三。0310时一声枪响，无人受伤。他们说是我们开的。我们说是他们开的。\\n星期四。对面的中尉隔着边界喊话，问星期天的足球赛还踢不踢。迪内夫下士回答说，他没有接到关于足球的命令。\\n星期五。关于足球的命令到了。取消。"
+ },
+ "te_ecw.42.t": {
+  "en": "A Heretic in Belgrade",
+  "zh": "贝尔格莱德的异端"
+ },
+ "te_ecw.43.a": {
+  "en": "Keep him afloat. Offer wheat and credits.",
+  "zh": "帮他撑下去。提供小麦和贷款。"
+ },
+ "te_ecw.43.b": {
+  "en": "Wish him well, and send nothing.",
+  "zh": "祝他一切顺利，什么也不送。"
+ },
+ "te_ecw.43.c": {
+  "en": "One Communist is much like another. Leave him to it.",
+  "zh": "共产党人都差不多。随他去吧。"
+ },
+ "te_ecw.43.d": {
+  "en": "Yugoslavia has been out of the Soviet camp for some months, and its marshal is still in office. He is as much of a Communist as he ever was. He shot down two of our transport planes in 1946, and his police are filling an island with people who take Moscow's side. But he has thirty divisions, a long coast and a bad harvest. Our embassy says to keep him afloat and to ask for nothing out loud.",
+  "zh": "南斯拉夫脱离苏联阵营已有数月，元帅依旧在位。他和从前一样是个彻头彻尾的共产党人。1946年他击落了我们两架运输机，他的警察还在往一座岛上关押亲莫斯科的人。但他有三十个师、漫长的海岸线，还有一场歉收。我国大使馆建议帮他撑下去，嘴上什么条件都不要提。"
+ },
+ "te_ecw.43.f": {
+  "en": "\\\"You are asking me to go up there and tell them we want to feed a Red.\\\"\\n\\\"Yes, sir.\\\"\\n\\\"The one with the airplanes.\\\"\\n\\\"He paid for the airplanes, sir. He paid the families.\\\"\\n\\\"What does he give us for it?\\\"\\n\\\"Nothing, sir. He stays where he is.\\\"\\nThe congressman looked at the photograph again. It was a man in a white uniform, with a dog.\\n\\\"What's the dog called?\\\"\\nNobody had that. The young man from the department said that he would find out.",
+  "zh": "“你是要我上国会山去，跟他们说我们想给一个赤色分子喂饭。”\\n“是的，先生。”\\n“打飞机的那个。”\\n“飞机他赔了钱，先生。家属他也赔了。”\\n“他拿什么回报我们？”\\n“什么也没有，先生。他待在原地不动。”\\n议员又看了看那张照片。照片上是个穿白军服的人，带着一条狗。\\n“那狗叫什么？”\\n没人知道。国务院来的年轻人说他去查一查。"
+ },
+ "te_ecw.43.t": {
+  "en": "A Communist We Can Use",
+  "zh": "一个可用的共产党人"
+ },
+ "te_ecw.44.a": {
+  "en": "Take the wheat. We asked for nothing, and nor did they.",
+  "zh": "收下小麦。我们什么都没要，他们也没要。"
+ },
+ "te_ecw.44.b": {
+  "en": "No gifts. We will trade with them.",
+  "zh": "不收礼物。我们跟他们做买卖。"
+ },
+ "te_ecw.44.c": {
+  "en": "We are not for sale to that side either.",
+  "zh": "我们也不会卖身给那一边。"
+ },
+ "te_ecw.44.d": {
+  "en": "The Americans have offered us wheat and money. They say that there are no conditions, and their ambassador said it twice. The harvest was poor, the engineers who were to build our steelworks went home to Moscow with the drawings, and we have no coke. If we accept, every party in the Soviet camp will say that it was right about us. We could also ask only to be allowed to buy and sell in the west like anybody else.",
+  "zh": "美国人提出给我们小麦和金钱。他们说不附带任何条件，大使还说了两遍。今年收成不好，本要给我们建钢铁厂的工程师带着图纸回了莫斯科，我们也没有焦炭。如果接受，苏联阵营里的每个党都会说当初看我们看得没错。我们也可以只要求准许像其他国家一样在西方做买卖。"
+ },
+ "te_ecw.44.f": {
+  "en": "\\\"The first ship was called something like the Daniel Boone. We unloaded it at Rijeka in the rain and there was flour, and dried egg, which nobody had seen. It was a yellow powder. The women were told to put water with it. A man from the committee came down to say that we should not make too much of it, and not to take photographs of the sacks because of the writing. We turned the sacks around so that the writing was on the inside. My wife made a sort of omelet. It wasn't bad if you did not think about it.\\\"",
+  "zh": "“第一艘船好像叫什么丹尼尔·布恩号。我们在里耶卡冒雨卸货，有面粉，还有谁也没见过的蛋粉。是一种黄色粉末。妇女们被告知要兑水用。委员会派了个人下来，说这事不要太张扬，也不要给麻袋拍照，因为上面有字。我们把麻袋翻了个面，让字朝里。我老婆做了一种煎蛋饼。只要不去多想，味道还不赖。”"
+ },
+ "te_ecw.44.t": {
+  "en": "An Offer Without Conditions",
+  "zh": "无条件的提议"
+ },
+ "te_ecw.45.a": {
+  "en": "Hold the vote where we can, in the south.",
+  "zh": "在办得到的地方投票，也就是南方。"
+ },
+ "te_ecw.45.b": {
+  "en": "Offer Moscow one Korea, neutral, with nobody's army in it.",
+  "zh": "向莫斯科提议建立一个统一、中立、不驻任何一方军队的朝鲜。"
+ },
+ "te_ecw.45.c": {
+  "en": "No election. The army stays and governs.",
+  "zh": "不搞选举。军队留下治理。"
+ },
+ "te_ecw.45.d": {
+  "en": "We and the Soviets split Korea along a line that two colonels drew on a magazine map, and two years of meetings on joining it again have come to nothing. The United Nations has offered to watch over an election, but its commission has been turned back at the parallel, so the vote would be in the south alone. Many Koreans say that this would cut their country in two for good.",
+  "zh": "我们和苏联沿着两名上校在杂志地图上画出的一条线分占了朝鲜，两年来商讨统一的会议毫无结果。联合国提出监督选举，但它的委员会在三八线上被挡了回来，因此投票只能在南方举行。许多朝鲜人说，这会把他们的国家永远一分为二。"
+ },
+ "te_ecw.45.d_again": {
+  "en": "Two years ago we decided against an election in the south of Korea, and our army still governs there. The commission of the United Nations has written again. It can watch over a vote in the south, and it is still turned back at the parallel. Korean politicians who agree on nothing else want our military government to end. The commission says that it will close its office in Seoul after this, whatever we answer.",
+  "zh": "两年前我们决定不在朝鲜南部举行选举，我军至今仍在那里实行统治。联合国的委员会又来函了。它可以监督南方的投票，在三八线上依旧被挡回来。在别的事上毫无共识的朝鲜政客们，都要求结束我们的军政府。委员会表示，无论我们如何答复，此后它都将关闭驻汉城的办事处。"
+ },
+ "te_ecw.45.f": {
+  "en": "\\\"My field is on both sides. They came with paint and posts, a Russian and an American, very friendly, and they put a post in the middle of the beans. The American gave my son some gum. For the first year I walked across with the ox and nobody minded. Then they wanted a paper. Now there's a boy on the other side from Hamhung with a rifle, and he says uncle, I can let you come but not the ox. So my cousin does that half, and we meet at the post, and he hands me the beans.\\\"",
+  "zh": "“我的地两边都有。他们带着油漆和木桩来了，一个俄国人，一个美国人，和气得很，在豆子地正中间打了根桩。美国人给了我儿子几块口香糖。头一年我牵着牛走过去，没人管。后来他们要证件。现在那边是个咸兴来的小伙子，扛着枪，他说，大叔，我可以让您过来，牛不行。所以那半边由我堂弟种，我们在界桩那儿碰头，他把豆子递给我。”"
+ },
+ "te_ecw.45.f_again": {
+  "en": "The interpreter had been with the colonel long enough to leave out the greetings. Three old men had come about the school, which was full of army blankets. They asked when the blankets would be leaving. The colonel said that this depended on Washington, and the interpreter told them so. One of the old men wanted to know if he should write there himself, and in what language. The interpreter copied out the address for him on the back of a ration form, and showed him where the stamp went.",
+  "zh": "翻译跟了上校很久，知道该把寒暄话省掉。三个老人为学校的事来访，学校里堆满了军毯。他们问毯子什么时候搬走。上校说这要看华盛顿的意思，翻译就这么转告了。其中一个老人想知道要不要自己给那边写信，用什么文字写。翻译在一张配给表的背面给他抄下地址，还指给他看邮票该贴在哪里。"
+ },
+ "te_ecw.45.t": {
+  "en": "The Thirty-Eighth Parallel",
+  "zh": "三八线"
+ },
+ "te_ecw.46.a": {
+  "en": "The answer is no. We will found a state of our own.",
+  "zh": "答复是不行。我们要建立自己的国家。"
+ },
+ "te_ecw.46.b": {
+  "en": "Agree. One Korea, and everyone's soldiers go home.",
+  "zh": "同意。一个朝鲜，各国军队统统回家。"
+ },
+ "te_ecw.46.d": {
+  "en": "The Americans have made us an offer on Korea. Both armies would leave, the whole country would vote, and it would belong to neither side. There are twice as many voters in the south as in the north, and the party there has been driven into the hills. On the other hand we would have no Americans on that border, and none across the water from Vladivostok except in Japan. Our officers in Pyongyang have already picked out an army, a flag and a government.",
+  "zh": "美国人就朝鲜问题向我们提出了一项建议。双方撤军，全国投票，朝鲜不归任何一边。南方的选民是北方的两倍，而且南方的党组织已被赶进了山里。另一方面，这样一来那条边界上就没有美国人了，符拉迪沃斯托克对岸除了日本也不会再有美国人。我们在平壤的军官已经挑好了一支军队、一面旗帜和一个政府。"
+ },
+ "te_ecw.46.f": {
+  "en": "Minutes, tenth session, Duksoo Palace, Seoul.\\nThe Soviet delegate said that the parties which had opposed trusteeship could not be consulted.\\nThe American delegate said that this left the Soviet delegate's friends.\\nThe Soviet delegate said that it left the democratic parties.\\nThe American delegate asked for a list.\\nThe Soviet delegate said that a list had been given at the fourth session.\\nThe chairman noted that it was past one o'clock and that the stove had gone out.",
+  "zh": "会议记录，第十次会议，汉城德寿宫。\\n苏联代表称，反对过托管的政党不得参与协商。\\n美国代表称，这样就只剩下苏联代表的朋友了。\\n苏联代表称，剩下的是民主政党。\\n美国代表要求提供名单。\\n苏联代表称，名单已在第四次会议上提交。\\n主席指出，时间已过一点，炉子也熄了。"
+ },
+ "te_ecw.46.t": {
+  "en": "One Korea",
+  "zh": "一个朝鲜"
+ },
+ "te_ecw.48.a": {
+  "en": "Pass it. The land goes to those who farm it.",
+  "zh": "通过议案。土地归耕种者。"
+ },
+ "te_ecw.48.b": {
+  "en": "Leave the landlords in peace. We need them.",
+  "zh": "别动地主。我们需要他们。"
+ },
+ "te_ecw.48.d": {
+  "en": "Most of the farmers in our country work land that belongs to somebody else, and they pay for it with a third of the crop or more. In the north all of the land was shared out in three weeks, for nothing, and everyone here has heard about it. A bill before the assembly would buy the rest from the landlords with government bonds and let the tenants pay in rice for five years. Many of the assembly's members are landlords.",
+  "zh": "我国大多数农民耕种的是别人的土地，要交出三分之一甚至更多的收成。北方三个星期内就把所有土地无偿分掉了，这里人人都听说了。议会正在审议一项议案，由政府发行债券向地主收购其余土地，佃户分五年以稻米偿付。议会里有许多议员本身就是地主。"
+ },
+ "te_ecw.48.f": {
+  "en": "\\\"He came to the house himself this time, he didn't send the boy. He sat on the step and took off his shoes. He said there will be a law and I'll get a piece of paper for it, and what am I to do with a piece of paper. I said that I did not know, sir. He said that his grandfather bought that field. I said that mine had cleared it. We drank some barley tea. Then he said that he could sell it to me now, for a bit less than the law, and I said I would ask my wife.\\\"",
+  "zh": "“这回他亲自上门，没打发小子来。他坐在台阶上，脱了鞋。他说要出法律了，我会拿到一张纸，可我拿一张纸做什么。我说我不知道，老爷。他说那块田是他爷爷买下的。我说那是我爷爷开出来的荒。我们喝了点大麦茶。后来他说，他可以现在就把地卖给我，比法律定的价便宜一点，我说我得问问老婆。”"
+ },
+ "te_ecw.48.t": {
+  "en": "Whose Rice Fields",
+  "zh": "稻田归谁"
+ },
+ "te_ecw.49.a": {
+  "en": "Found the republic, and bring our army home.",
+  "zh": "建立共和国，接我军回国。"
+ },
+ "te_ecw.49.b": {
+  "en": "Our officers will go on running the north.",
+  "zh": "北方继续由我国军官掌管。"
+ },
+ "te_ecw.49.d": {
+  "en": "South Korea has a constitution and a president. It claims to be the government of the whole country. Our own people in Pyongyang are ready to do the same. They have held a vote with one list, and they say that southern delegates came over the hills to take part in it. Once there is a state in the north, our army can go home and the Americans will have to explain why theirs does not.",
+  "zh": "韩国有了宪法和总统，并自称是全国的政府。我们在平壤的自己人也准备照样行事。他们搞了一次只有一份名单的投票，还说南方代表翻山越岭前来参加。一旦北方建立了国家，我军就可以回国，美国人就得解释他们的军队为什么不走。"
+ },
+ "te_ecw.49.f": {
+  "en": "The band had two flags in the case, the old one and the new, and had been told to bring both. The new one had arrived on the Tuesday train. The bandmaster asked the captain which it would be. The captain had not been told either. They stood in the yard behind the city hall for an hour, in white gloves, and the drummer ate an apple. Then a car came with an officer who said the new one, and to hurry. The cords were a hand too short, and someone went to find string.",
+  "zh": "军乐队的箱子里装着两面旗，旧的和新的，是奉命都带上的。新旗是星期二的火车运到的。乐队指挥问上尉用哪一面。上尉也没有接到通知。他们戴着白手套在市政厅后面的院子里站了一个小时，鼓手吃了个苹果。后来一辆车载着一名军官开来，军官说用新的，快点。旗绳短了一拃，有人去找绳子。"
+ },
+ "te_ecw.49.t": {
+  "en": "The Other Half",
+  "zh": "另一半"
+ },
+ "te_ecw.50.a": {
+  "en": "Bring them home. We have done what we came for.",
+  "zh": "接他们回家。我们来此的任务已经完成。"
+ },
+ "te_ecw.50.b": {
+  "en": "Sign a pact. An attack on them is an attack on us.",
+  "zh": "签订条约。攻击他们就是攻击我们。"
+ },
+ "te_ecw.50.c": {
+  "en": "Leave, but leave them guns that work.",
+  "zh": "撤军，但给他们留下能用的枪炮。"
+ },
+ "te_ecw.50.d": {
+  "en": "One regiment of ours is still in South Korea. The Joint Chiefs say that the country has no strategic value to us and that the men are needed elsewhere. The new government begs us to stay. It has an army of infantry with old rifles and no tanks, and its president talks loudly about marching north. The embassy thinks that if we leave him heavy weapons he may use them. The partisans in the southern hills are getting their orders from somewhere.",
+  "zh": "我军还有一个团驻在韩国。参谋长联席会议认为该国对我们毫无战略价值，而别处正需要兵力。新政府恳求我们留下。它只有一支步兵军队，步枪老旧，没有坦克，而它的总统高声叫嚷着要北进。大使馆认为，如果给他留下重武器，他可能真会动用。南部山区的游击队正从某处接受命令。"
+ },
+ "te_ecw.50.f": {
+  "en": "\\\"We turned in the blankets on the Thursday. There was a Korean captain who had been to Fort Benning, spoke better English than Kowalski, and he walked around the motor pool with me writing down what was staying. He asked about the medium tanks. I said there weren't any on the list. He said yes, he could see that. He asked was it because of the bridges. I said, sure, the bridges. He wrote it down. It's a pretty country and I never did get used to the smell of the fields.\\\"",
+  "zh": "“我们星期四上缴了毯子。有个韩国上尉去过本宁堡，英语说得比科瓦尔斯基还好，他跟着我在车场里转，把留下的东西记下来。他问起中型坦克。我说清单上没有。他说是的，他看得出来。他问是不是因为桥的缘故。我说，当然，桥。他记了下来。这地方挺美，只是田里那股味儿我始终没闻惯。”"
+ },
+ "te_ecw.50.t": {
+  "en": "The Last Regiment",
+  "zh": "最后一个团"
+ },
+ "te_ecw.51.a": {
+  "en": "Ask Moscow for leave to finish it.",
+  "zh": "请莫斯科批准我们把事情办完。"
+ },
+ "te_ecw.51.b": {
+  "en": "Send more partisans. Let the south rot from inside.",
+  "zh": "增派游击队。让南方从内部烂掉。"
+ },
+ "te_ecw.51.c": {
+  "en": "Let them watch us build.",
+  "zh": "让他们看着我们搞建设。"
+ },
+ "te_ecw.51.d": {
+  "en": "The country is still in two pieces. Our army has been drilled by Soviet officers, and thousands of its men fought in China's war. The south's soldiers have little beyond rifles. Our people there report that the villages would rise as soon as we crossed, though they have been reporting it for two years and the police have been catching them. The generals say that they could be in Busan in three weeks. They would need fuel, shells and leave from Moscow.",
+  "zh": "国家仍然分成两半。我军由苏联军官训练，数以千计的官兵参加过中国的战争。南方军队除了步枪几乎什么都没有。我们在那边的人报告说，只要我们一过线，各村就会起义，不过这话他们已经报了两年，警察也一直在抓他们。将军们说三个星期就能打到釜山。他们需要燃料、炮弹和莫斯科的批准。"
+ },
+ "te_ecw.51.d_no_war": {
+  "en": "The country is still in two pieces. Our army has been drilled by Soviet officers, and some of its men fought the Japanese in Manchuria for years. The south's soldiers have little beyond rifles. Our people there report that the villages would rise as soon as we crossed, though they have been reporting it for two years and the police have been catching them. The generals say that they could be in Busan in three weeks. They would need fuel, shells and leave from Moscow.",
+  "zh": "国家仍然分成两半。我军由苏联军官训练，其中一些官兵曾在满洲抗击日军多年。南方军队除了步枪几乎什么都没有。我们在那边的人报告说，只要我们一过线，各村就会起义，不过这话他们已经报了两年，警察也一直在抓他们。将军们说三个星期就能打到釜山。他们需要燃料、炮弹和莫斯科的批准。"
+ },
+ "te_ecw.51.f": {
+  "en": "On the sand table in the staff school the hills were sacking over chicken wire, and the Han was a strip of blue silk. The instructor moved a red block down to the silk and stopped. \\\"Day three,\\\" he said. \\\"What does he do now?\\\" The colonels said that he would surrender. \\\"And if he doesn't?\\\" They said that the people would rise. The instructor was a Russian and had been at Königsberg. He turned the block over in his fingers. \\\"Show me where you cross,\\\" he said, \\\"if the people have blown the bridges.\\\"",
+  "zh": "参谋学校的沙盘上，山丘是麻袋布蒙在铁丝网上做的，汉江是一条蓝绸带。教官把一个红色木块移到绸带边，停住了。“第三天，”他说，“他怎么办？”上校们说他会投降。“要是不投降呢？”他们说人民会起义。教官是个俄国人，打过柯尼斯堡。他把木块在手指间翻来翻去。“指给我看你们从哪儿过河，”他说，“要是人民把桥炸了的话。”"
+ },
+ "te_ecw.51.t": {
+  "en": "South of the Parallel",
+  "zh": "三八线以南"
+ },
+ "te_ecw.52.a": {
+  "en": "No. Nobody is to cross that line.",
+  "zh": "不行。谁也不许越过那条线。"
+ },
+ "te_ecw.52.b": {
+  "en": "Yes. Give them the tanks, and a plan to go with them.",
+  "zh": "行。给他们坦克，再配一份作战计划。"
+ },
+ "te_ecw.52.c": {
+  "en": "It is their country. They can do it without us.",
+  "zh": "那是他们的国家。没有我们，他们也能办。"
+ },
+ "te_ecw.52.d": {
+  "en": "The North Koreans have asked for leave to cross the parallel. They say that it would be over before the Americans could load a ship. They want tanks, artillery and a plan, and officers of ours to draw the plan up. Our own embassy in Pyongyang has written that the southern army is weak and that the north's is not as strong as it believes. If the Americans did come, we would have to choose between losing a friend and meeting them ourselves.",
+  "zh": "朝鲜请求批准他们越过三八线。他们说，不等美国人装上一条船，战事就会结束。他们要坦克、大炮和一份作战计划，还要我们派军官去拟定计划。我国驻平壤大使馆来函称，南方军队很弱，北方军队也不像自己以为的那么强。如果美国人真的来了，我们就得选择：要么失去一个朋友，要么亲自迎战。"
+ },
+ "te_ecw.52.f": {
+  "en": "The visitors had been given the dacha with the good stove. They were called in after dinner. He let them talk, and when they had finished he asked about roads. He asked how many days it took to dig in a battery in that soil. He asked what their neighbor thought of it, and said that they should ask him, because if they were kicked in the teeth he would not lift a finger. It was put to them just so, and the interpreter looked for a polite way of saying it in Korean and did not find one.",
+  "zh": "客人们被安排在炉子烧得好的那座别墅里。晚饭后他们被请了进去。他让他们说，等他们说完，他问起了道路。他问在那种土质上挖好一个炮兵阵地要几天。他问他们的邻居对此怎么看，又说应该去问邻居，因为他们要是给人打掉了牙，他可不会动一根手指头。话就是这样原样传给他们的，翻译想找个客气的朝鲜语说法，没找到。"
+ },
+ "te_ecw.52.t": {
+  "en": "Leave to Attack",
+  "zh": "请求进攻"
+ },
+ "te_ecw.53.a": {
+  "en": "Give the order. We will be one country by August.",
+  "zh": "下达命令。到八月我们就是一个国家了。"
+ },
+ "te_ecw.53.b": {
+  "en": "March them back. This is not the year.",
+  "zh": "把他们撤回来。今年不是时候。"
+ },
+ "te_ecw.53.d": {
+  "en": "Seven divisions are lying in the hills above the parallel under nets and cut branches. The orders are in the commanders' cases. They say that the south has attacked, and that we are answering. It is Sunday, and half of the southern army is on weekend leave to help with the rice. The guns are to open at four. The commanders want to know by midnight if they are to go or to march back to barracks.",
+  "zh": "七个师正披着伪装网和砍下的树枝，潜伏在三八线以北的山里。命令装在指挥员的图囊里。命令上说南方发动了进攻，我们正在还击。今天是星期天，南方军队有一半休周末假回家帮忙种稻。炮击定于四点开始。指挥员们要在午夜前得到答复：是出击，还是开回营房。"
+ },
+ "te_ecw.53.f": {
+  "en": "\\\"We were told that it was an exercise. Then on the Friday they collected our letters and said that they would post them later. I'd written to my sister about her shoes. It rained. Old Pak had been in Manchuria for nine years and he went around looking at everyone's feet, and gave a boy a pair of dry wrappings, and he said sleep now. Nobody slept. About three the drivers took the branches off the tanks. You would think that you couldn't do that quietly but they did it quietly.\\\"",
+  "zh": "“上头告诉我们是演习。星期五他们收走了我们的信，说以后再寄。我给姐姐写信问她鞋子的事。下雨了。老朴在满洲待过九年，他挨个查看大家的脚，给一个小伙子一副干绑腿，然后说，睡吧。没人睡得着。三点左右，驾驶员们把坦克上的树枝扒了下来。你会以为这种事没法悄悄地干，可他们就是悄悄地干了。”"
+ },
+ "te_ecw.53.t": {
+  "en": "Four in the Morning",
+  "zh": "凌晨四点"
+ },
+ "te_ecw.54.a": {
+  "en": "Fight, under the flag of the United Nations.",
+  "zh": "在联合国旗帜下参战。"
+ },
+ "te_ecw.54.b": {
+  "en": "Send guns and money, but no soldiers.",
+  "zh": "送枪送钱，但不派兵。"
+ },
+ "te_ecw.54.c": {
+  "en": "It is a war between Koreans.",
+  "zh": "这是朝鲜人之间的战争。"
+ },
+ "te_ecw.54.d": {
+  "en": "North Korean tanks have crossed the parallel, and the South Korean army is falling back. The south has nothing that will stop a tank, and our men in Japan have been on garrison duty for years. The United Nations is meeting, and the draft before it asks members to help repel the attack. If we send aircraft we will soon be asked for infantry. If we send nothing, everybody whom we have promised to defend will take note of it.",
+  "zh": "朝鲜的坦克已经越过三八线，韩国军队正在后撤。南方没有任何能挡住坦克的东西，我们在日本的部队多年来只干驻防的差事。联合国正在开会，摆在面前的决议草案要求会员国协助击退进攻。如果派出飞机，很快就会有人要我们派步兵。如果什么都不派，凡是我们承诺过保卫的人都会记在心里。"
+ },
+ "te_ecw.54.f": {
+  "en": "0926. Embassy says artillery at Kaesong since four. Ambassador playing it down.\\n1005. Not playing it down.\\n1130. United Press has it ahead of us. Who is talking to them?\\n1400. Tried to reach the secretary at his farm. The line is in use.\\n1415. The line is in use.\\n1420. Sent a car.\\n1910. The president is in Independence for the weekend, fixing a roof. He is coming back tomorrow. He asked if anybody had thought about Formosa.\\n2300. Sandwiches. Somebody find out how many tanks.",
+  "zh": "0926。大使馆称开城方向四时起有炮击。大使说问题不大。\\n1005。不说问题不大了。\\n1130。合众社抢在我们前面。谁在跟他们通气？\\n1400。试图打电话到国务卿的农场找他。占线。\\n1415。占线。\\n1420。派车去了。\\n1910。总统在独立城过周末，正在修屋顶。明天回来。他问有没有人考虑过台湾。\\n2300。三明治。谁去查一下有多少辆坦克。"
+ },
+ "te_ecw.54.t": {
+  "en": "War in Korea",
+  "zh": "朝鲜战火"
+ },
+ "te_ecw.55.a": {
+  "en": "Send pilots, and deny it.",
+  "zh": "派出飞行员，对外否认。"
+ },
+ "te_ecw.55.b": {
+  "en": "Keep well clear. They were warned.",
+  "zh": "离远点。我们早就警告过他们。"
+ },
+ "te_ecw.55.c": {
+  "en": "Our army goes in, under its own flag.",
+  "zh": "让我军打着自己的旗号参战。"
+ },
+ "te_ecw.55.d": {
+  "en": "The Americans have gone to war in Korea. Our friends in Pyongyang had promised us that there would be no time for that. They are asking for aircraft first of all, because their columns can only move at night. We could send fighter regiments to fields across the Yalu, in Chinese markings, with orders to speak Korean on the radio. The Americans would find out before long. They might also prefer not to mention it.",
+  "zh": "美国人已经在朝鲜开战。我们在平壤的朋友曾向我们保证，根本来不及走到这一步。他们首先要的是飞机，因为他们的纵队只能在夜间行动。我们可以把歼击机团派到鸭绿江对岸的机场，涂中国标志，并命令飞行员在无线电里讲朝鲜语。美国人迟早会发现。他们也可能宁愿不提。"
+ },
+ "te_ecw.55.d_no_china": {
+  "en": "The Americans have gone to war in Korea. Our friends in Pyongyang had promised us that there would be no time for that. They are asking for aircraft first of all, because their columns can only move at night. We could send fighter regiments to fields near our border, in North Korean markings, with orders to speak Korean on the radio. The Americans would find out before long. They might also prefer not to mention it.",
+  "zh": "美国人已经在朝鲜开战。我们在平壤的朋友曾向我们保证，根本来不及走到这一步。他们首先要的是飞机，因为他们的纵队只能在夜间行动。我们可以把歼击机团派到我国边境附近的机场，涂朝鲜标志，并命令飞行员在无线电里讲朝鲜语。美国人迟早会发现。他们也可能宁愿不提。"
+ },
+ "te_ecw.55.f": {
+  "en": "\\\"They gave us a card with the words on it. Turn, climb, enemy on the left. In Korean, but in our letters. You strapped it to your knee. I had it by heart on the ground, I could say it to my mother. Then there were six of them above us with the sun behind, and Fedya shouted, and I'll tell you what he shouted, and it was not on the card. Everybody was at it. Afterward the political officer wrote it up that radio discipline had been excellent.\\\"",
+  "zh": "“他们发给我们一张写着词儿的卡片。转弯、爬升、左侧有敌机。是朝鲜话，用我们的字母拼的。你把它绑在膝盖上。在地面上我背得滚瓜烂熟，都能对着我妈背。后来头顶上来了六架，背着太阳，费佳喊了起来，我告诉你他喊的是什么——卡片上可没有。人人都是这么喊的。事后政治干部在报告里写道，无线电纪律极好。”"
+ },
+ "te_ecw.55.t": {
+  "en": "The Americans Are In",
+  "zh": "美国人参战了"
+ },
+ "te_ecw.56.a": {
+  "en": "Send a brigade of volunteers.",
+  "zh": "派出一个志愿兵旅。"
+ },
+ "te_ecw.56.b": {
+  "en": "Send a hospital, and our best wishes.",
+  "zh": "送一所医院，外加我们的良好祝愿。"
+ },
+ "te_ecw.56.c": {
+  "en": "This is not our quarrel.",
+  "zh": "这不关我们的事。"
+ },
+ "te_ecw.56.d": {
+  "en": "The Americans are fighting in Korea with the blessing of the United Nations, and they have asked who else will come. They have divisions of their own, and what they want most from us is our flag. The chiefs of staff can put together one brigade of volunteers and reservists, though they do not say where it would be missed. A hospital ship would cost less. If we send nothing, it will be remembered the next time that we need something from Washington.",
+  "zh": "美国人正带着联合国的授权在朝鲜作战，他们问还有谁愿意去。他们自己有的是师，最想从我们这儿要的是我们的旗帜。参谋长们能用志愿兵和预备役人员凑出一个旅，不过没说抽走之后哪里会缺人。派一艘医院船花费较少。如果什么也不派，下次我们有求于华盛顿时，人家会记着的。"
+ },
+ "te_ecw.56.f": {
+  "en": "\\\"You've got flat feet.\\\"\\n\\\"Yes, doctor. They were flat last time.\\\"\\n\\\"And where was last time?\\\"\\n\\\"All over, doctor. I finished up in Italy.\\\"\\n\\\"It says that you've a trade now. Plasterer.\\\"\\n\\\"Yes, doctor.\\\"\\n\\\"Do you know where Korea is?\\\"\\n\\\"My brother-in-law showed me on the globe. It's the bit that hangs down.\\\"\\nThe doctor had passed two hundred men since the morning. He looked at the feet again, and stamped the paper.",
+  "zh": "“你是平足。”\\n“是的，大夫。上回也是平的。”\\n“上回是在哪儿？”\\n“到处都去了，大夫。最后到了意大利。”\\n“这上面说你现在有手艺了。抹灰工。”\\n“是的，大夫。”\\n“你知道朝鲜在哪儿吗？”\\n“我小舅子在地球仪上指给我看过。就是垂下来的那一块。”\\n大夫从早上到现在已经看过两百人。他又看了看那双脚，在文件上盖了章。"
+ },
+ "te_ecw.56.t": {
+  "en": "A Brigade for Korea",
+  "zh": "援朝旅"
+ },
+ "te_ecw.57.a": {
+  "en": "Send in the volunteers.",
+  "zh": "派志愿军入朝。"
+ },
+ "te_ecw.57.b": {
+  "en": "Send guns, and let them do the fighting.",
+  "zh": "送武器去，让他们自己打。"
+ },
+ "te_ecw.57.c": {
+  "en": "Stay behind the river. We have a country to rebuild.",
+  "zh": "留在江这边。我们还有一个国家要重建。"
+ },
+ "te_ecw.57.d": {
+  "en": "The Americans are in the war in Korea, and it may soon be on our border. We have told them through other governments that we would not sit by if they came north, and we do not think that they believed us. Our armies there are infantry with mortars and what they can carry. They would go in on foot, at night, as volunteers. The other leaders are divided, for the country has only just stopped fighting.",
+  "zh": "美国人参加了朝鲜的战争，战火可能很快烧到我国边境。我们通过其他国家的政府告诉过他们，如果他们北上，我们不会坐视不管，我们认为他们没有相信。我们在那里的部队是步兵，带着迫击炮和随身能扛的东西。他们将以志愿军的名义，徒步夜行入朝。其他领导人意见不一，因为国内的仗才刚刚打完。"
+ },
+ "te_ecw.57.f": {
+  "en": "The bridge at Andong had been bombed in the middle, so they went over on a floating one a hand's breadth under the water, where the aircraft could not see it. Each man had hold of the pack in front. They had taken the badges off their caps, and there were small dark stars on the cloth where the sun had not got at it. A cook was carrying a pan on his back that caught the moon. The sergeant came down the line, took off his own scarf and tied it over the pan.",
+  "zh": "安东的大桥中段被炸断了，于是他们走浮桥过江，浮桥没在水下一掌深，飞机看不见。每个人都抓着前面那人的背包。他们摘掉了帽子上的帽徽，布面上留着一个个太阳没晒到的深色小星印。一个炊事员背上的锅映着月光。班长顺着队列走过来，解下自己的围巾，把锅蒙上扎好。"
+ },
+ "te_ecw.57.t": {
+  "en": "Across the Yalu",
+  "zh": "越过鸭绿江"
+ },
+ "te_ecw.58.a": {
+  "en": "Fight on. We did not come this far for a line.",
+  "zh": "继续打。我们走到今天不是为了一条线。"
+ },
+ "te_ecw.58.b": {
+  "en": "Ask the other side for an armistice.",
+  "zh": "向对方提议停战。"
+ },
+ "te_ecw.58.d": {
+  "en": "The war goes on, and most of it is fought over hills that have numbers and no names. Towns have changed hands so often that nobody has troubled to put the signs back up. Our people are living in cellars, on roads and with relations. The army believes that it can still win if it is given the men. Others in the government say that the best we will ever get is a line across the country, and that we could have it now.",
+  "zh": "战争仍在继续，大部分仗是为争夺只有编号、没有名字的山头打的。城镇易手太频繁，已经没人费事把路牌重新立起来。我国百姓住在地窖里、大路上和亲戚家。军队认为只要补给兵员，仍能打赢。政府里另一些人说，我们能得到的最好结果不过是一条横贯国土的线，而现在就能得到。"
+ },
+ "te_ecw.58.f": {
+  "en": "\\\"There are nineteen of us in the house and eleven are family. The others just came. One is a schoolteacher, so in the mornings there is a school. She has them do sums with cartridge cases. My mother keeps a list on the door of everyone who has gone out and she crosses them off when they come in, and she won't lie down until it's all crossed. My uncle has been on the door since the first month. Nobody says anything. She writes out a new list each week, and she puts him at the top.\\\"",
+  "zh": "“我们家里住了十九口人，十一个是自家人。其余的就那么来了。有一个是教师，所以上午家里成了学校。她让孩子们用弹壳做算术。我母亲在门上列了一张单子，记着每个出门的人，人回来了就划掉，不全部划掉她不肯躺下。我叔叔的名字从头一个月起就挂在门上。谁也不说什么。她每星期重写一张单子，把他写在最上头。”"
+ },
+ "te_ecw.58.t": {
+  "en": "The Hills Have Numbers",
+  "zh": "只有编号的山头"
+ },
+ "te_ecw.59.a": {
+  "en": "Stop the guns where they are.",
+  "zh": "就地停火。"
+ },
+ "te_ecw.59.b": {
+  "en": "Not while we can still win it.",
+  "zh": "还能打赢的时候就不停。"
+ },
+ "te_ecw.59.d": {
+  "en": "The other side in Korea has offered an armistice. The guns would stop where they stand, each army would keep the ground it holds, and nobody would call it a peace. Delegations could meet in a tent between the lines. There would be the prisoners to argue over, and islands, and airfields. The generals expect a better line after another offensive, as they did before the last one.",
+  "zh": "朝鲜战场上的对方提议停战。炮火在现有位置停下，双方各自保有所占的土地，谁也不把这叫作和平。代表团可以在两军之间的帐篷里会晤。要争的有战俘、岛屿和机场。将军们指望再打一场攻势后能得到一条更有利的线，上次攻势之前他们也是这么指望的。"
+ },
+ "te_ecw.59.f": {
+  "en": "They had put the table exactly across the line, with a cord down the middle to prove it. The two flags were the same height until the second morning, when ours was found to be shorter. A taller one was sent for. By the end of the week neither would go through the door of the tent. The interpreters had begun to nod to one another. One afternoon nobody said anything for two hours and eleven minutes, and the stenographer took that down as well, with the times.",
+  "zh": "他们把桌子不偏不倚地摆在分界线上，中间拉一根绳子为证。两面旗子原本一样高，到第二天早上，我方的旗子被发现矮了一截。于是派人去取一面更高的。到周末，两面旗子都过不了帐篷的门了。翻译们已经开始互相点头致意。有天下午，整整两小时十一分钟没人说一句话，速记员把这也连同时间记了下来。"
+ },
+ "te_ecw.59.t": {
+  "en": "A Tent on the Line",
+  "zh": "停战线上的帐篷"
+ },
+ "te_ecw.60.a": {
+  "en": "Record it, and bring our attention home.",
+  "zh": "记录在案，把注意力收回国内。"
+ },
+ "te_ecw.60.d": {
+  "en": "The fighting in Korea is over, and there are still two countries there. Each of them keeps the land that its army held on the last day. A strip of ground between the two has been left to the mines and the cranes. There is an armistice and no treaty, and both governments still say that they are the only one.",
+  "zh": "朝鲜的战斗结束了，那里仍然是两个国家。双方各自保有其军队在最后一天占据的土地。两者之间的一条地带留给了地雷和仙鹤。只有停战协定，没有和约，两个政府依然都自称是唯一的政府。"
+ },
+ "te_ecw.60.d_north": {
+  "en": "The fighting in Korea is over, and the north has won it. There is one Korea now, and it is governed from Pyongyang by a Communist party. The last boats out of Busan were full. Governments that had an embassy in Seoul are deciding whether to open one in the other city.",
+  "zh": "朝鲜的战斗结束了，北方赢了。如今只有一个朝鲜，由共产党在平壤执政。最后几班离开釜山的船都挤满了人。在汉城设有大使馆的各国政府正在决定是否到另一座城市开设使馆。"
+ },
+ "te_ecw.60.d_south": {
+  "en": "The fighting in Korea is over, and the south has won it. There is one Korea now, and it is governed from Seoul. What is left of the northern government crossed the Yalu with its archives. The new border runs along the river, and there are soldiers on both banks.",
+  "zh": "朝鲜的战斗结束了，南方赢了。如今只有一个朝鲜，由汉城执政。北方政府的残余带着档案渡过了鸭绿江。新的边界沿江而行，两岸都有士兵。"
+ },
+ "te_ecw.60.f": {
+  "en": "At ten that night the flares went up, white ones, all along the ridge, and nobody shot at them. Men climbed out and stood on the parapets. It was the first time that most of them had seen the whole of the valley. Someone on the other side was singing. A corporal from the signals said that they had better take the wire in, and then he said that he supposed there was no hurry. They sat on the sandbags and ate a tin of peaches.",
+  "zh": "那天晚上十点，照明弹沿着整道山脊升起，是白色的，没人朝它们开枪。人们爬出来，站在胸墙上。大多数人还是头一回看到整个山谷的样子。对面有人在唱歌。一个通信兵下士说最好把电话线收回来，接着又说，想来也不用急。他们坐在沙袋上，吃了一听桃子罐头。"
+ },
+ "te_ecw.60.f_whole": {
+  "en": "The first train in years to go the whole way had no glass in its windows, and people had brought their own stools. At the old parallel it slowed down, because the driver had always had to stop there, and then he took it through. A woman by the door had a parcel for her brother in the other half. She had no address for him, only the name of a school. Somebody knew the school. It had been a hospital, he said, and it had been hit, but there was a man there who kept a list.",
+  "zh": "多年来第一列跑完全程的火车，车窗上一块玻璃也没有，乘客自带板凳。到了从前的三八线，火车慢了下来，因为司机向来得在这里停车，然后他径直开了过去。车门边一个女人带着个包裹，是给住在另一半的弟弟的。她没有他的地址，只有一所学校的名字。有人知道那所学校。他说，那儿后来做了医院，挨过炸，不过那里有个人存着一份名单。"
+ },
+ "te_ecw.60.t": {
+  "en": "The Guns Stop in Korea",
+  "zh": "朝鲜的炮声停了"
+ },
+ "te_ecw_advisers_gone": {
+  "en": "The Advisers Have Gone Home",
+  "zh": "顾问都回国了"
+ },
+ "te_ecw_advisers_gone_desc": {
+  "en": "Moscow and its friends have called back their engineers and stopped trading with us.",
+  "zh": "莫斯科及其友邦召回了工程师，并停止与我们的贸易。"
+ },
+ "te_ecw_alarm_over_prague": {
+  "en": "Alarm over Prague",
+  "zh": "布拉格警报"
+ },
+ "te_ecw_alarm_over_prague_desc": {
+  "en": "Congress has stopped arguing about whether Europe is any of its business.",
+  "zh": "国会不再争论欧洲是否与自己相干。"
+ },
+ "te_ecw_all_parties_again": {
+  "en": "Everyone in the Cabinet",
+  "zh": "各方入阁"
+ },
+ "te_ecw_all_parties_again_desc": {
+  "en": "The left and the center govern together, slowly.",
+  "zh": "左派与中间派联合执政，步子缓慢。"
+ },
+ "te_ecw_american_arms": {
+  "en": "American Arms",
+  "zh": "美式武器"
+ },
+ "te_ecw_american_arms_desc": {
+  "en": "American rifles, trucks and instructors have reached our army.",
+  "zh": "美国的步枪、卡车和教官已经来到我军之中。"
+ },
+ "te_ecw_army_on_the_border": {
+  "en": "Divisions on the Border",
+  "zh": "陈兵边境"
+ },
+ "te_ecw_army_on_the_border_desc": {
+  "en": "Our troops hold exercises within sight of a neighbor's posts.",
+  "zh": "我军在邻国哨所的视线之内举行演习。"
+ },
+ "te_ecw_bases_given": {
+  "en": "Soviet Guns on the Straits",
+  "zh": "海峡上的苏联大炮"
+ },
+ "te_ecw_bases_given_desc": {
+  "en": "We share the defense of the Straits with the Soviet Union, on its terms.",
+  "zh": "我们按苏联的条件与它共同防卫海峡。"
+ },
+ "te_ecw_belgrade_stalls": {
+  "en": "Long Letters to Moscow",
+  "zh": "寄往莫斯科的长信"
+ },
+ "te_ecw_belgrade_stalls_desc": {
+  "en": "We answer each letter from Moscow with a longer one.",
+  "zh": "莫斯科每来一封信，我们就回一封更长的。"
+ },
+ "te_ecw_belgrade_yields": {
+  "en": "Self-Criticism in Belgrade",
+  "zh": "贝尔格莱德的自我批评"
+ },
+ "te_ecw_belgrade_yields_desc": {
+  "en": "Our party has confessed to errors that Moscow found in it.",
+  "zh": "我党承认了莫斯科在我们身上发现的错误。"
+ },
+ "te_ecw_border_incidents": {
+  "en": "Shots on the Border",
+  "zh": "边境枪声"
+ },
+ "te_ecw_border_incidents_desc": {
+  "en": "There are Soviet and allied troops along our borders, and shots most weeks.",
+  "zh": "苏联及其盟国的军队沿我国边境部署，几乎每周都有枪击。"
+ },
+ "te_ecw_border_pressed": {
+  "en": "Soviet Divisions Next Door",
+  "zh": "隔壁的苏联师团"
+ },
+ "te_ecw_border_pressed_desc": {
+  "en": "Soviet troops hold exercises within sight of our posts.",
+  "zh": "苏军在我方哨所的视线之内举行演习。"
+ },
+ "te_ecw_brigade_abroad": {
+  "en": "A Brigade in Korea",
+  "zh": "驻朝旅"
+ },
+ "te_ecw_brigade_abroad_desc": {
+  "en": "A brigade of ours holds a hill in Korea beside the Americans.",
+  "zh": "我们的一个旅在朝鲜与美国人并肩守着一座山头。"
+ },
+ "te_ecw_build_north": {
+  "en": "The Two-Year Plan",
+  "zh": "两年计划"
+ },
+ "te_ecw_build_north_desc": {
+  "en": "Steel and cement go into power stations and not into tanks.",
+  "zh": "钢铁和水泥用于建造发电站，而非制造坦克。"
+ },
+ "te_ecw_coal_withheld": {
+  "en": "No More Soviet Grain",
+  "zh": "苏联粮食断供"
+ },
+ "te_ecw_coal_withheld_desc": {
+  "en": "The Soviet Union has stopped the grain and ore we were counting on.",
+  "zh": "苏联停止供应我们原本指望的粮食和矿石。"
+ },
+ "te_ecw_convention_reopened": {
+  "en": "The Convention Reopened",
+  "zh": "重议公约"
+ },
+ "te_ecw_convention_reopened_desc": {
+  "en": "We are talking with Moscow about who may pass the Straits.",
+  "zh": "我们正与莫斯科商谈谁可以通过海峡。"
+ },
+ "te_ecw_fair_count": {
+  "en": "All Parties in the Campaign",
+  "zh": "各党同场竞选"
+ },
+ "te_ecw_fair_count_desc": {
+  "en": "The parties that fought the Germans together have agreed on how to fight each other.",
+  "zh": "曾经并肩抗击德国人的各党派，就彼此如何相争达成了一致。"
+ },
+ "te_ecw_fight_on": {
+  "en": "No Line Across Korea",
+  "zh": "朝鲜半岛不容分界"
+ },
+ "te_ecw_fight_on_desc": {
+  "en": "We have told everyone that the war in Korea goes on until it is won.",
+  "zh": "我们已经向所有人宣布，朝鲜战争要打到胜利为止。"
+ },
+ "te_ecw_fleet_in_aegean": {
+  "en": "A Fleet in the Aegean",
+  "zh": "爱琴海上的舰队"
+ },
+ "te_ecw_fleet_in_aegean_desc": {
+  "en": "American warships call at Istanbul and Piraeus.",
+  "zh": "美国军舰停靠伊斯坦布尔和比雷埃夫斯。"
+ },
+ "te_ecw_front_in_office": {
+  "en": "The Popular Front in Office",
+  "zh": "人民阵线执政"
+ },
+ "te_ecw_front_in_office_desc": {
+  "en": "Communists and Socialists govern, and foreign lenders are waiting to see how.",
+  "zh": "共产党和社会党执政，外国债权人正在观望他们如何施政。"
+ },
+ "te_ecw_garrison_abroad": {
+  "en": "Regiments in Korea",
+  "zh": "驻朝部队"
+ },
+ "te_ecw_garrison_abroad_desc": {
+  "en": "American troops stay in Korea under a treaty.",
+  "zh": "美军依据条约留驻朝鲜半岛。"
+ },
+ "te_ecw_korea_armistice_button": {
+  "en": "Offer an Armistice",
+  "zh": "提议停战"
+ },
+ "te_ecw_korea_armistice_button_desc": {
+  "en": "Ask the other side to stop the war where the armies stand.",
+  "zh": "要求对方在两军现有位置停止战争。"
+ },
+ "te_ecw_korea_ended": {
+  "en": "The Guns Stopped in Korea",
+  "zh": "朝鲜停火了"
+ },
+ "te_ecw_korea_ended_desc": {
+  "en": "The war in Korea ended with a line across it.",
+  "zh": "朝鲜战争以一条横贯半岛的分界线告终。"
+ },
+ "te_ecw_korea_let_be": {
+  "en": "Korea Left to Itself",
+  "zh": "任朝鲜自行其是"
+ },
+ "te_ecw_korea_let_be_desc": {
+  "en": "We stood by when the North Korean army crossed the parallel.",
+  "zh": "朝鲜人民军越过分界线时，我们袖手旁观。"
+ },
+ "te_ecw_korea_line_header": {
+  "en": "Armistice",
+  "zh": "停战"
+ },
+ "te_ecw_korea_lost": {
+  "en": "Korea Lost",
+  "zh": "朝鲜半岛失守"
+ },
+ "te_ecw_korea_lost_desc": {
+  "en": "The war in Korea ended with the whole country on the other side.",
+  "zh": "朝鲜战争结束时，整个国家都落到了另一边。"
+ },
+ "te_ecw_korea_won": {
+  "en": "One Korea, Ours",
+  "zh": "一个朝鲜，属于我方"
+ },
+ "te_ecw_korea_won_desc": {
+  "en": "The war in Korea ended with the whole country on our side.",
+  "zh": "朝鲜战争结束时，整个国家都站在了我方一边。"
+ },
+ "te_ecw_korean_war_name": {
+  "en": "Korean War",
+  "zh": "朝鲜战争"
+ },
+ "te_ecw_land_after_the_vote": {
+  "en": "Estates Broken Up",
+  "zh": "分割庄园"
+ },
+ "te_ecw_land_after_the_vote_desc": {
+  "en": "The great estates are being cut into farms for the people who work them.",
+  "zh": "大庄园正被分成小块农田，交给耕种它们的人。"
+ },
+ "te_ecw_land_kept": {
+  "en": "The Landlords Kept Their Fields",
+  "zh": "地主保住了田地"
+ },
+ "te_ecw_land_kept_desc": {
+  "en": "Tenants still hand over part of every crop.",
+  "zh": "佃户仍要上交每一季收成的一部分。"
+ },
+ "te_ecw_land_promised": {
+  "en": "Land Promised",
+  "zh": "许诺土地"
+ },
+ "te_ecw_land_promised_desc": {
+  "en": "The government has promised to break up the great estates.",
+  "zh": "政府已承诺分割大庄园。"
+ },
+ "te_ecw_land_shared": {
+  "en": "The Land Shared Out",
+  "zh": "土地分了"
+ },
+ "te_ecw_land_shared_desc": {
+  "en": "Tenants own the fields they farm and pay for them in rice over five years.",
+  "zh": "佃户拥有自己耕种的田地，分五年以稻米偿付地价。"
+ },
+ "te_ecw_letters_home": {
+  "en": "Letters to Italy",
+  "zh": "寄往意大利的信"
+ },
+ "te_ecw_letters_home_desc": {
+  "en": "Ten million letters from Italians in America told their cousins how to vote.",
+  "zh": "旅美意大利人寄出一千万封信，告诉国内亲戚该如何投票。"
+ },
+ "te_ecw_not_our_war": {
+  "en": "Not Our War",
+  "zh": "这不是我们的战争"
+ },
+ "te_ecw_not_our_war_desc": {
+  "en": "We left the fighting in Korea to others.",
+  "zh": "我们把朝鲜的仗留给了别人去打。"
+ },
+ "te_ecw_notes_unanswered": {
+  "en": "A Neighbor Said No",
+  "zh": "邻国说了不"
+ },
+ "te_ecw_notes_unanswered_desc": {
+  "en": "A neighbor went its own way, and we let the matter drop.",
+  "zh": "一个邻国走了自己的路，我们就此作罢。"
+ },
+ "te_ecw_parish_committees": {
+  "en": "Parish Committees",
+  "zh": "教区委员会"
+ },
+ "te_ecw_parish_committees_desc": {
+  "en": "The parishes are bringing out the vote.",
+  "zh": "各教区正在动员选民出门投票。"
+ },
+ "te_ecw_partisans_sent": {
+  "en": "Partisans Sent South",
+  "zh": "游击队南下"
+ },
+ "te_ecw_partisans_sent_desc": {
+  "en": "We feed and arm bands on the far side of the parallel.",
+  "zh": "我们为三八线另一边的武装队伍提供粮食和武器。"
+ },
+ "te_ecw_party_in_line": {
+  "en": "The Party in Line",
+  "zh": "党内归队"
+ },
+ "te_ecw_party_in_line_desc": {
+  "en": "Every party in the camp has been reminded who leads it.",
+  "zh": "阵营里的每个党都被提醒了一遍谁是领导者。"
+ },
+ "te_ecw_police_action": {
+  "en": "A Police Action",
+  "zh": "警察行动"
+ },
+ "te_ecw_police_action_desc": {
+  "en": "We are fighting in Korea under the flag of the United Nations.",
+  "zh": "我们正在联合国旗帜下于朝鲜作战。"
+ },
+ "te_ecw_ports_open": {
+  "en": "Ports Open to the West",
+  "zh": "港口向西方开放"
+ },
+ "te_ecw_ports_open_desc": {
+  "en": "We sell copper and timber to anyone who pays.",
+  "zh": "谁付钱，我们就把铜和木材卖给谁。"
+ },
+ "te_ecw_prague_between": {
+  "en": "Between Two Camps",
+  "zh": "两大阵营之间"
+ },
+ "te_ecw_prague_between_desc": {
+  "en": "Every party still sits in the government, and no two of them agree.",
+  "zh": "各党派仍都在政府里，没有两个意见一致。"
+ },
+ "te_ecw_prague_new_order": {
+  "en": "February Government",
+  "zh": "二月政府"
+ },
+ "te_ecw_prague_new_order_desc": {
+  "en": "The Communist Party runs the ministries, the police and the factories.",
+  "zh": "共产党掌管着各部、警察和工厂。"
+ },
+ "te_ecw_prague_stands": {
+  "en": "The President Held Out",
+  "zh": "总统顶住了"
+ },
+ "te_ecw_prague_stands_desc": {
+  "en": "The president turned the Communists out of the government and called an election.",
+  "zh": "总统把共产党赶出了政府，并宣布举行选举。"
+ },
+ "te_ecw_quiet_south": {
+  "en": "A Quiet Southern Border",
+  "zh": "平静的南部边境"
+ },
+ "te_ecw_quiet_south_desc": {
+  "en": "We have let the question of the Straits lie.",
+  "zh": "我们已将海峡问题搁置下来。"
+ },
+ "te_ecw_southern_rising": {
+  "en": "Partisans in the South",
+  "zh": "南方游击队"
+ },
+ "te_ecw_southern_rising_desc": {
+  "en": "Armed bands sent and paid by the north hold villages in the hills.",
+  "zh": "由北方派遣并出钱供养的武装队伍占据着山区的村庄。"
+ },
+ "te_ecw_soviet_arms": {
+  "en": "Soviet Tanks",
+  "zh": "苏联坦克"
+ },
+ "te_ecw_soviet_arms_desc": {
+  "en": "Soviet tanks and artillery have crossed the Tumen by rail, with officers to teach their use.",
+  "zh": "苏联的坦克和火炮已由铁路运过图们江，随行军官负责传授用法。"
+ },
+ "te_ecw_soviet_pilots": {
+  "en": "Help Nobody Admits",
+  "zh": "无人承认的援助"
+ },
+ "te_ecw_soviet_pilots_desc": {
+  "en": "Pilots and guns from a friendly country are in the war, and nobody says so.",
+  "zh": "来自某个友好国家的飞行员和火炮正在参战，而谁也不说。"
+ },
+ "te_ecw_straits_watch": {
+  "en": "The Army Watches the Straits",
+  "zh": "军队监视海峡"
+ },
+ "te_ecw_straits_watch_desc": {
+  "en": "Our divisions stay under arms between the Black Sea and the Aegean.",
+  "zh": "我们的几个师在黑海与爱琴海之间保持战备。"
+ },
+ "te_ecw_tito_alone": {
+  "en": "Alone Between the Camps",
+  "zh": "独立于两大阵营之间"
+ },
+ "te_ecw_tito_alone_desc": {
+  "en": "We told Moscow no, and are still here.",
+  "zh": "我们对莫斯科说了不，而我们依然在这里。"
+ },
+ "te_ecw_treaty_straits": {
+  "en": "Agreement on the Straits",
+  "zh": "海峡协定"
+ },
+ "te_ecw_tt_front_governs": {
+  "en": "The Communists and Socialists take over the government. If the United States founds an alliance, we will not be asked to join.",
+  "zh": "共产党和社会党接管政府。如果美国建立同盟，我们不会受邀加入。"
+ },
+ "te_ecw_tt_garrison_home": {
+  "en": "Our troops leave South Korea, with no promise to return.",
+  "zh": "我军撤出韩国，不承诺重返。"
+ },
+ "te_ecw_tt_italy_aid_stops": {
+  "en": "The United States said what it would do if the Popular Front governed. We leave the recovery program.",
+  "zh": "美国早已声明人民阵线执政时它会怎么做。我们退出复兴计划。"
+ },
+ "te_ecw_tt_italy_campaign_1": {
+  "en": "The Popular Front is a little less likely to win on April 18.",
+  "zh": "人民阵线在4月18日获胜的可能性略微降低。"
+ },
+ "te_ecw_tt_italy_campaign_2": {
+  "en": "The Popular Front is much less likely to win on April 18.",
+  "zh": "人民阵线在4月18日获胜的可能性大幅降低。"
+ },
+ "te_ecw_tt_italy_campaign_3": {
+  "en": "The Popular Front is much more likely to win on April 18.",
+  "zh": "人民阵线在4月18日获胜的可能性大幅提高。"
+ },
+ "te_ecw_tt_italy_left_alone": {
+  "en": "The campaign goes on without us.",
+  "zh": "竞选照常进行，与我们无关。"
+ },
+ "te_ecw_tt_italy_money": {
+  "en": "We pay for posters, paper and trucks. The Popular Front is less likely to win.",
+  "zh": "我们出钱提供海报、纸张和卡车。人民阵线获胜的可能性降低。"
+ },
+ "te_ecw_tt_italy_no_soviet_money": {
+  "en": "The campaign goes on without us.",
+  "zh": "竞选照常进行，与我们无关。"
+ },
+ "te_ecw_tt_italy_soviet_money": {
+  "en": "We pay for posters, paper and trucks. The Popular Front is more likely to win.",
+  "zh": "我们出钱提供海报、纸张和卡车。人民阵线获胜的可能性提高。"
+ },
+ "te_ecw_tt_italy_warned": {
+  "en": "The Popular Front is less likely to win. If it does and governs, Italy gets no more American aid.",
+  "zh": "人民阵线获胜的可能性降低。如果它获胜并执政，意大利将不再得到美国援助。"
+ },
+ "te_ecw_tt_korea_armed": {
+  "en": "Our troops leave South Korea. For five years it has:\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]",
+  "zh": "我军撤出韩国。在五年内，该国拥有：\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]"
+ },
+ "te_ecw_tt_korea_armistice": {
+  "en": "The war ends. Each Korea keeps the land that its side holds, and there is a truce of five years. A side that holds nothing is taken over by the other.",
+  "zh": "战争结束。朝鲜南北双方各自保有己方占据的土地，并有为期五年的停战协议。一无所占的一方被另一方接管。"
+ },
+ "te_ecw_tt_korea_asked_lately": {
+  "en": "Nobody has offered an armistice in the last 200 days",
+  "zh": "最近200天内无人提议停战"
+ },
+ "te_ecw_tt_korea_brigade": {
+  "en": "We send a brigade, and South Korea gets money worth 2% of its yearly GDP. We do not enter the war ourselves.",
+  "zh": "我们派出一个旅，韩国获得价值相当于其年度GDP的2%的资金。我们本身不参战。"
+ },
+ "te_ecw_tt_korea_china_arms": {
+  "en": "For two years North Korea has:\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]",
+  "zh": "在两年内，朝鲜拥有：\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]"
+ },
+ "te_ecw_tt_korea_china_joins": {
+  "en": "We join the war on North Korea's side.",
+  "zh": "我们站在朝鲜一方参战。"
+ },
+ "te_ecw_tt_korea_fights_on": {
+  "en": "The war goes on.",
+  "zh": "战争继续。"
+ },
+ "te_ecw_tt_korea_line": {
+  "en": "The war has ended with a line across Korea",
+  "zh": "战争以一条横贯朝鲜的分界线告终"
+ },
+ "te_ecw_tt_korea_offer": {
+  "en": "The Soviet Union is offered one neutral Korea. If it refuses, the south votes on its own.",
+  "zh": "向苏联提议建立一个中立的统一朝鲜。如果它拒绝，南方单独投票。"
+ },
+ "te_ecw_tt_korea_offers": {
+  "en": "The other side is offered an armistice, and decides whether to take it.",
+  "zh": "向对方提议停战，由对方决定是否接受。"
+ },
+ "te_ecw_tt_korea_ours": {
+  "en": "All of Korea is on our side",
+  "zh": "整个朝鲜都在我方一边"
+ },
+ "te_ecw_tt_korea_pact": {
+  "en": "We sign a defensive pact with South Korea for at least ten years. North Korea is much less likely to attack.",
+  "zh": "我们与韩国签订共同防御条约，为期至少十年。朝鲜发动进攻的可能性大幅降低。"
+ },
+ "te_ecw_tt_korea_pilots": {
+  "en": "For three years North Korea has:\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]",
+  "zh": "在三年内，朝鲜拥有：\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]"
+ },
+ "te_ecw_tt_korea_refused": {
+  "en": "South Korea votes on its own, and becomes an independent country in about three months.",
+  "zh": "韩国单独投票，约三个月后成为独立国家。"
+ },
+ "te_ecw_tt_korea_six_months": {
+  "en": "The war has lasted for six months",
+  "zh": "战争已持续六个月"
+ },
+ "te_ecw_tt_korea_soviets_join": {
+  "en": "We join the war on North Korea's side, against the United States.",
+  "zh": "我们站在朝鲜一方参战，对抗美国。"
+ },
+ "te_ecw_tt_korea_theirs": {
+  "en": "All of Korea is on the other side",
+  "zh": "整个朝鲜都在对方一边"
+ },
+ "te_ecw_tt_korea_us_arms": {
+  "en": "For three years South Korea has:\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]",
+  "zh": "在三年内，韩国拥有：\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]"
+ },
+ "te_ecw_tt_korea_us_joins": {
+  "en": "We join the war on South Korea's side.",
+  "zh": "我们站在韩国一方参战。"
+ },
+ "te_ecw_tt_korea_votes": {
+  "en": "South Korea votes, and becomes an independent country in about three months. The Soviet Union decides what to do with the north.",
+  "zh": "韩国举行投票，约三个月后成为独立国家。苏联决定如何处理北方。"
+ },
+ "te_ecw_tt_korea_waits": {
+  "en": "Korea stays as it is, under two armies.",
+  "zh": "朝鲜维持现状，由两国军队分占。"
+ },
+ "te_ecw_tt_korea_whole": {
+  "en": "North and South Korea become one independent country, governed from Seoul.",
+  "zh": "朝鲜和韩国合并为一个独立国家，由汉城执政。"
+ },
+ "te_ecw_tt_moscow_approves": {
+  "en": "North Korea may attack within weeks. For three years it has:\\n[GetStaticModifier('te_ecw_soviet_arms').GetDesc]",
+  "zh": "朝鲜可能在数周内发动进攻。在三年内，该国拥有：\\n[GetStaticModifier('te_ecw_soviet_arms').GetDesc]"
+ },
+ "te_ecw_tt_moscow_refuses": {
+  "en": "North Korea does not attack this year.",
+  "zh": "朝鲜今年不会发动进攻。"
+ },
+ "te_ecw_tt_moscow_waits": {
+  "en": "North Korea may attack within weeks, without our help.",
+  "zh": "朝鲜可能在没有我们帮助的情况下于数周内发动进攻。"
+ },
+ "te_ecw_tt_no_american_protection": {
+  "en": "We give up the American guarantee of our independence.",
+  "zh": "我们放弃美国对我国独立的保证。"
+ },
+ "te_ecw_tt_north_asks": {
+  "en": "The Soviet Union decides whether we may attack South Korea.",
+  "zh": "苏联决定我们能否进攻韩国。"
+ },
+ "te_ecw_tt_north_attacks": {
+  "en": "We start a diplomatic play against South Korea for the whole of Korea. War breaks out within days. The Americans and the Chinese may join it.",
+  "zh": "我们为夺取整个朝鲜而对韩国发起外交博弈。战争将在几天内爆发。美国人和中国人可能参战。"
+ },
+ "te_ecw_tt_north_builds": {
+  "en": "There is no attack this year.",
+  "zh": "今年不会发动进攻。"
+ },
+ "te_ecw_tt_north_founded": {
+  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
+  "zh": "朝鲜在其共产党领导下成为独立国家，如果我们领导着一个国家集团，它将加入其中。"
+ },
+ "te_ecw_tt_north_holds": {
+  "en": "There is no attack this year.",
+  "zh": "今年不会发动进攻。"
+ },
+ "te_ecw_tt_north_infiltrates": {
+  "en": "For a year and a half South Korea has:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]",
+  "zh": "在一年半内，韩国拥有：\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]"
+ },
+ "te_ecw_tt_north_kept": {
+  "en": "North Korea stays under our army.",
+  "zh": "朝鲜仍处于我军管辖之下。"
+ },
+ "te_ecw_tt_prague_goods_stopped": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "zh": "在三年内，捷克斯洛伐克拥有：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "te_ecw_tt_prague_patched": {
+  "en": "The twelve go back to their ministries.",
+  "zh": "十二人重返各自的部门。"
+ },
+ "te_ecw_tt_prague_punished": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_coal_withheld').GetDesc]",
+  "zh": "在三年内，捷克斯洛伐克拥有：\\n[GetStaticModifier('te_ecw_coal_withheld').GetDesc]"
+ },
+ "te_ecw_tt_prague_refuses": {
+  "en": "The Communists leave the government. The Soviet Union decides how to answer.",
+  "zh": "共产党退出政府。苏联决定如何回应。"
+ },
+ "te_ecw_tt_prague_threatened": {
+  "en": "We start a diplomatic play to change Czechoslovakia's government, and it may end in war.",
+  "zh": "我们发起外交博弈以更换捷克斯洛伐克政府，这可能以战争告终。"
+ },
+ "te_ecw_tt_straits_alone": {
+  "en": "Turkey stands alone. The Soviet Union decides whether to press on.",
+  "zh": "土耳其孤立无援。苏联决定是否继续施压。"
+ },
+ "te_ecw_tt_straits_backed": {
+  "en": "Turkey has our support. The Soviet Union decides whether to press on.",
+  "zh": "土耳其得到我国支持。苏联决定是否继续施压。"
+ },
+ "te_ecw_tt_straits_conference": {
+  "en": "Turkey is asked to a conference on who may pass the Straits.",
+  "zh": "土耳其受邀参加会议，商讨谁可以通过海峡。"
+ },
+ "te_ecw_tt_straits_dropped": {
+  "en": "We ask for nothing more.",
+  "zh": "我们不再提任何要求。"
+ },
+ "te_ecw_tt_straits_granted": {
+  "en": "The Soviet Union gets military access to our land for at least ten years.",
+  "zh": "苏联获得我国领土的军事通行权，为期至少十年。"
+ },
+ "te_ecw_tt_straits_note": {
+  "en": "Turkey receives a demand for joint bases on the Straits, and decides how to answer.",
+  "zh": "土耳其收到在海峡建立联合基地的要求，并决定如何答复。"
+ },
+ "te_ecw_tt_straits_pressed": {
+  "en": "For three years Turkey has:\\n[GetStaticModifier('te_ecw_border_pressed').GetDesc]",
+  "zh": "在三年内，土耳其拥有：\\n[GetStaticModifier('te_ecw_border_pressed').GetDesc]"
+ },
+ "te_ecw_tt_straits_refused": {
+  "en": "We refuse. The United States hears of it, and decides whether to back us.",
+  "zh": "我们拒绝。美国得知此事，并决定是否支持我们。"
+ },
+ "te_ecw_tt_straits_talks": {
+  "en": "The matter goes to a conference, and nothing changes on the Straits.",
+  "zh": "此事交付会议讨论，海峡现状不变。"
+ },
+ "te_ecw_tt_straits_words": {
+  "en": "Turkey has our good wishes. The Soviet Union decides whether to press on.",
+  "zh": "土耳其得到我国的良好祝愿。苏联决定是否继续施压。"
+ },
+ "te_ecw_tt_tito_blockaded": {
+  "en": "For four years Yugoslavia has:\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]",
+  "zh": "在四年内，南斯拉夫拥有：\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]"
+ },
+ "te_ecw_tt_tito_border": {
+  "en": "For four years Yugoslavia has:\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]\\nand for three years:\\n[GetStaticModifier('te_ecw_border_incidents').GetDesc]",
+  "zh": "在四年内，南斯拉夫拥有：\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]\\n并在三年内拥有：\\n[GetStaticModifier('te_ecw_border_incidents').GetDesc]"
+ },
+ "te_ecw_tt_tito_defies": {
+  "en": "The Soviet Union decides what to do about us. The United States may take an interest.",
+  "zh": "苏联决定如何处置我们。美国可能对此产生兴趣。"
+ },
+ "te_ecw_tt_tito_expelled": {
+  "en": "Moscow loses patience and puts us out of its power bloc. It then decides what else to do about us.",
+  "zh": "莫斯科失去耐心，将我们逐出它的国家集团。随后它再决定还要如何处置我们。"
+ },
+ "te_ecw_tt_tito_letters": {
+  "en": "Yugoslavia receives our letter, and decides how to answer.",
+  "zh": "南斯拉夫收到我们的信，并决定如何答复。"
+ },
+ "te_ecw_tt_tito_no_ally": {
+  "en": "We renounce our treaty of 1945 with Yugoslavia, and no longer have to defend it. We have a truce of six years.",
+  "zh": "我们废除1945年与南斯拉夫签订的条约，不再有保卫它的义务。双方停战六年。"
+ },
+ "te_ecw_tt_tito_offered": {
+  "en": "Yugoslavia is offered a grant worth 1% of its yearly GDP, which we pay.",
+  "zh": "向南斯拉夫提供一笔价值相当于其年度GDP的1%的赠款，由我们支付。"
+ },
+ "te_ecw_tt_tito_paid": {
+  "en": "The United States pays us a grant worth 1% of our yearly GDP.",
+  "zh": "美国付给我们一笔价值相当于我国年度GDP的1%的赠款。"
+ },
+ "te_ecw_tt_tito_spared": {
+  "en": "Our advisers stay in Yugoslavia.",
+  "zh": "我国顾问留在南斯拉夫。"
+ },
+ "te_ecw_tt_tito_stalls": {
+  "en": "One of two things happens:",
+  "zh": "会发生以下两种情况之一："
+ },
+ "te_ecw_tt_tito_stalls_well": {
+  "en": "Moscow lets the matter rest.",
+  "zh": "莫斯科将此事搁置下来。"
+ },
+ "te_ecw_tt_tito_summoned": {
+  "en": "Yugoslavia is called to account, and decides how to answer.",
+  "zh": "南斯拉夫被要求作出交代，并决定如何答复。"
+ },
+ "te_ecw_tt_tito_trades": {
+  "en": "We take no grant.",
+  "zh": "我们不接受赠款。"
+ },
+ "te_ecw_tt_tito_yields": {
+  "en": "We stay in the Soviet Union's camp, and do as it asks.",
+  "zh": "我们留在苏联阵营内，照它的要求行事。"
+ },
+ "te_ecw_tt_vote_set_aside": {
+  "en": "The president asks somebody else to form a government.",
+  "zh": "总统另请他人组阁。"
+ },
+ "te_ecw_volunteers": {
+  "en": "People’s Volunteers",
+  "zh": "人民志愿军"
+ },
+ "te_ecw_volunteers_desc": {
+  "en": "Our volunteers in Korea wear no badges.",
+  "zh": "我们在朝鲜的志愿军不佩戴任何徽章。"
+ },
+ "te_ecw_vote_of_april": {
+  "en": "The Vote of April",
+  "zh": "四月大选"
+ },
+ "te_ecw_vote_of_april_desc": {
+  "en": "The center won the election of April 1948 by a wide margin.",
+  "zh": "中间派以较大优势赢得了1948年4月的选举。"
+ },
+ "te_ecw_vote_set_aside": {
+  "en": "An Election Set Aside",
+  "zh": "被搁置的选举"
+ },
+ "te_ecw_vote_set_aside_desc": {
+  "en": "The winners of an election were kept out of office.",
+  "zh": "选举的胜者被挡在政府门外。"
+ },
+ "te_ecw_wheat_for_tito": {
+  "en": "American Wheat",
+  "zh": "美国小麦"
+ },
+ "te_ecw_wheat_for_tito_desc": {
+  "en": "American wheat and credits are keeping our cities fed.",
+  "zh": "美国的小麦和贷款让我国城市有饭吃。"
+ },
+ "te_ecw_wheat_kept_home": {
+  "en": "Spent at Home",
+  "zh": "花在国内"
+ },
+ "te_ecw_wheat_kept_home_desc": {
+  "en": "What we might have sent abroad stays in the country.",
+  "zh": "本可送往国外的东西留在了国内。"
+ },
+ "war_goal_te_ecw_all_korea": {
+  "en": "All of Korea, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "zh": "整个朝鲜，取自[WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_ecw_all_korea_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] takes over all of Korea.",
+  "zh": "[WAR_GOAL_DRAFT.GetHolder.GetName]接管整个朝鲜。"
+ },
+ "war_goal_te_ecw_all_korea_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to unite Korea.",
+  "zh": "通过帮助[WAR_GOAL_DRAFT.GetHolder.GetName]统一朝鲜，试图说服其加入我方。"
+ },
+ "war_goal_te_ecw_all_korea_type_desc": {
+  "en": "The winner takes over the other Korea. If a side gives way before the fighting starts, both stay as they were.",
+  "zh": "胜者接管另一个朝鲜政权。如果一方在开战前让步，双方都维持原状。"
+ },
+ "war_goal_te_ecw_all_korea_type_name": {
+  "en": "All of Korea",
+  "zh": "整个朝鲜"
+ }
+}

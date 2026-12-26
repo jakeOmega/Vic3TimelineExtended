@@ -1,0 +1,143 @@
+"""What no single test of the 1946 start's event sets looks at: names that the engine takes for something else, a modifier that two
+events of one country both give, and texts and questions that the review of December 25, 2026 found wrong."""
+import re
+import unittest
+from collections import defaultdict
+from pathlib import Path
+
+MOD = Path(__file__).resolve().parent / "companions" / "late_start_1946"
+DROP = "te_ecw_drop_modifier = {{ NAME = {} }}"
+# Given to two countries, or the two answers exclude each other
+APART = {
+    "te_amer46_hollow_army": "the revolution in Bolivia, or the army that held; Costa Rica",
+    "te_meaf46_no_single_command": "a country joins the war once",
+    "te_meaf46_volunteers": "Egypt, and the Arab state that is asked after it",
+}
+
+
+def read(path: Path) -> str:
+    return re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+
+
+def events() -> dict[str, str]:
+    text = "\n".join(read(path) for path in sorted((MOD / "events").glob("*.txt")))
+    return {m[1]: m[0] for m in re.finditer(r"^(\w+\.\d+) = \{\n.*?^\}", text, re.M | re.S)}
+
+
+def options(event: str) -> list[str]:
+    return re.findall(r"\n\toption = \{\n(.*?)\n\t\}", event, re.S)
+
+
+class EventSetsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.events = events()
+        cls.sent = "\n".join(read(p) for kind in ("on_actions", "scripted_effects") for p in (MOD / "common" / kind).glob("*.txt"))
+
+    def test_no_option_is_named_like_a_part_of_the_event(self):
+        """`.t`, `.d` and `.f` are the title, the description and the flavor: an option of that name shows the wrong text."""
+        for name, event in self.events.items():
+            for option in options(event):
+                self.assertNotRegex(option, rf"name = {re.escape(name)}\.[tdf]\b")
+
+    def test_a_modifier_from_two_events_of_one_country_never_stacks(self):
+        """A second add_modifier of the same name counts double. Each site drops the old copy first."""
+        sites = defaultdict(lambda: defaultdict(list))
+        for name, event in self.events.items():
+            if not re.match(r"te_(asia|meaf|amer|pact)46", name):
+                continue
+            trigger = re.search(r"\n\ttrigger = \{ *\n(.*?)\n\t\}", event, re.S)
+            countries = re.findall(r"^\t\tc:(\w+) \?= this", trigger[1] if trigger else "", re.M)
+            for option in options(event):
+                for modifier in re.findall(r"add_modifier = \{ name = (\w+)", option):
+                    for country in countries:
+                        sites[modifier][country].append((name, DROP.format(modifier) in option))
+        checked = 0
+        for modifier, countries in sites.items():
+            for country, found in countries.items():
+                if modifier in APART or len({name for name, _ in found}) < 2:
+                    continue
+                checked += 1
+                self.assertEqual([], sorted({name for name, drops in found if not drops}), f"{modifier} of {country} isn't dropped first")
+        self.assertGreater(checked, 15)
+
+    def test_nothing_begins_after_1955(self):
+        """No story of the American set opens later. The others may end one that began earlier."""
+        text = read(MOD / "common/on_actions/zz_te_amer46_on_actions.txt")
+        ends = {}
+        for block in text.split("limit = {")[1:]:
+            event = re.search(r"NOT = \{ has_global_variable = te_amer46_sent_(\d+) \}", block)
+            end = re.search(r"game_date < (\d{4})", block)
+            if event and end:
+                ends.setdefault(int(event[1]), int(end[1]))
+        self.assertGreater(len(ends), 40)
+        late = {event for event, year in ends.items() if year > 1956}
+        # Peron's quarrel with the Church began in 1954
+        self.assertLessEqual(late, {10})
+
+    def test_macarthur_is_dismissed_over_china(self):
+        self.assertIn("c:PCN ?= { var:te_ecw_korea_side ?= 1 }", self.events["te_amer46.52"])
+
+    def test_a_fallen_mendes_france_is_not_named(self):
+        self.assertIn("trigger = { global_var:te_amer46_mendes ?= 1 }", self.events["te_meaf46.95"])
+        self.assertRegex(self.sent, r"te_amer46_new_cabinet = \{\s+te_amer46_mendes_falls = yes")
+
+    def test_no_ai_is_a_candidate_for_a_big_union_before_1966(self):
+        """A candidate's AI opens the unification play whatever ai_will_do says (the twenty-fourth test game)."""
+        ours = read(MOD / "common/country_formation/zz_te_late_start_formations.txt")
+        main = read(MOD.parents[1] / "common/country_formation/te_formable_countries.txt")
+        for text, tags in ((ours, ("REPLACE:GER", "REPLACE:ITA", "REPLACE:YUG")), (main, ("BHA", "NUS", "ZHO", "BKF"))):
+            for tag in tags:
+                with self.subTest(tag=tag):
+                    entry = re.search(rf"^{tag} = \{{(.*?)^\}}", text, re.M | re.S)[1]
+                    who = entry.split("can_be_formation_candidate = {")[1]
+                    self.assertRegex(who, r"^\s*(#.*\s*)?OR = \{\s+is_ai = no\s+te_ai_may_found_unions = yes\s+\}")
+
+    def test_west_germany_is_bound_and_no_subject(self):
+        """Its own country from the first day, with three treaties; what tested for America's subject asks for the statute too."""
+        effects = read(MOD / "common/scripted_effects/te_ls_germany.txt")
+        self.assertIn("te_ls_statute_begins = yes", read(MOD / "common/scripted_effects/te_late_start_settlements.txt"))
+        for tag in ("USA", "GBR", "FRA"):
+            self.assertIn(f"te_ls_sign_with = {{ TAG = {tag} }}", self.events["te_ls_germany.3"])
+        for article in ("guarantee_independence", "military_access"):
+            self.assertIn(f"article = {article}", effects)
+        self.assertIn("te_ls_statute_ends = yes", read(MOD / "common/scripted_effects/te_ecw_fifties_effects.txt"))
+        for name in ("te_ecw_triggers", "te_ecw_fifties_triggers"):
+            triggers = read(MOD / f"common/scripted_triggers/{name}.txt")
+            self.assertIn("te_ls_answers_to_america = yes", triggers)
+            self.assertNotIn("is_subject_of = c:USA", triggers)
+
+    def test_the_victors_answer_a_germany_with_austria(self):
+        self.assertIn("te_ls_germany_month = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
+        self.assertIn("te_ls_object_to_germany = yes", self.events["te_ls_germany.1"])
+        self.assertIn("te_ls_free_austria = yes", self.events["te_ls_germany.2"])
+
+    def test_nothing_is_queued_before_its_trigger_can_hold(self):
+        """The engine drops a delayed event whose trigger is false on the day it is queued. The demand waited for objections that
+        nobody had made yet."""
+        effects = read(MOD / "common/scripted_effects/te_ls_germany.txt")
+        self.assertNotIn("id = te_ls_germany.2", effects)
+        self.assertIn("trigger_event = { id = te_ls_germany.2 popup = yes }", self.events["te_ls_germany.4"])
+        self.assertIn("trigger_event = { id = te_ls_germany.4 days = 25 }", effects)
+        self.assertNotIn("\n\ttrigger = {", self.events["te_ls_germany.4"])
+
+    def test_one_germany_may_have_an_army(self):
+        settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
+        one_germany = re.search(r"^te_late_start_one_germany = \{.*?^\}", settlements, re.M | re.S)[0]
+        self.assertIn("te_ls_may_have_army = yes", one_germany)
+
+    def test_a_sorted_pick_says_how_many(self):
+        """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""
+        for path in sorted((MOD / "common").rglob("*.txt")) + sorted((MOD / "events").glob("*.txt")):
+            for found in re.finditer(r"^(\t+)ordered_\w+ = \{\n(.*?)^\1\}", read(path), re.M | re.S):
+                self.assertRegex(found[2], r"\bmax = ", f"{path.name}: {found[0][:60]}")
+
+    def test_the_very_old_who_come_later_live_on(self):
+        """The engine draws a natural death at about 75. Two men older than 70 are made by events and really lived for years."""
+        effects = "\n".join(read(p) for p in (MOD / "common/scripted_effects").glob("*.txt"))
+        for who in ("te_late_start_GUK_konrad_adenauer", "te_meaf46_SYR_hashim_al_atassi"):
+            self.assertRegex(effects, rf"template = {who}\s+on_created = \{{[^{{}}]*te_late_start_lives_on = \{{ DAYS = \d+ \}}")
+
+
+if __name__ == "__main__":
+    unittest.main()

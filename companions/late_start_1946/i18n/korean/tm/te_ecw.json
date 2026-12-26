@@ -1,0 +1,1674 @@
+{
+ "je_group_te_late_start": {
+  "en": "The World After the War",
+  "ko": "전후의 세계"
+ },
+ "je_te_ecw_airlift": {
+  "en": "The Berlin Airlift",
+  "ko": "베를린 공수 작전"
+ },
+ "je_te_ecw_airlift_held_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ko": "$concept_journal_entry$이 베를린으로 가는 길이 #b 열린#! 채 종료되었습니다"
+ },
+ "je_te_ecw_airlift_left_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ko": "$concept_journal_entry$이 서방 열강의 #b 베를린 철수#!로 종료되었습니다"
+ },
+ "je_te_ecw_airlift_reason": {
+  "en": "The west of Berlin lives on what we fly in. Its stocks move each month:\\n\\nWhat the city uses: -10\\nEach step of our effort, up to four: +4\\nThe Royal Air Force: +3\\nNovember to February: -4\\nSoviet fighters in the corridors: -2\\n\\nWhen stocks reach 80, Moscow thinks about lifting the blockade. With a counter-blockade it does so at 65.",
+  "ko": "베를린 서부는 우리가 공수하는 것으로 살아갑니다. 비축량은 매달 다음과 같이 변합니다:\\n\\n도시의 소비량: -10\\n공수 노력의 각 단계, 최대 4단계: +4\\n영국 공군: +3\\n11월부터 2월까지: -4\\n회랑의 소련 전투기: -2\\n\\n비축량이 80에 이르면 모스크바가 봉쇄 해제를 검토합니다. 역봉쇄 중이면 65에서 검토합니다."
+ },
+ "je_te_ecw_airlift_status": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "ko": "우리의 공수 노력은 4단계 중 [GetGlobalVariable('te_ecw_lift').GetValue|0]단계입니다."
+ },
+ "je_te_ecw_airlift_status_harassed": {
+  "en": "Our effort is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Soviet fighters are in the corridors.",
+  "ko": "우리의 공수 노력은 4단계 중 [GetGlobalVariable('te_ecw_lift').GetValue|0]단계입니다. 회랑에 소련 전투기가 있습니다."
+ },
+ "je_te_ecw_berlin_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended when war or a German settlement overtook it",
+  "ko": "$concept_journal_entry$이 전쟁 또는 독일 문제의 타결에 밀려 끝났습니다"
+ },
+ "je_te_ecw_blockade": {
+  "en": "The Road to Berlin",
+  "ko": "베를린으로 가는 길"
+ },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ko": "$concept_journal_entry$이 베를린으로 가는 길이 #b 열린#! 채 종료되었습니다"
+ },
+ "je_te_ecw_blockade_reason": {
+  "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
+  "ko": "베를린 서부가 고립되었고, 서방 열강이 공중으로 보급하고 있습니다. 비축량이 바닥나면 그들은 떠나야 합니다. 우리 전투기는 공수를 늦출 수 있습니다. 겨울은 저절로 공수를 늦춥니다.\\n\\n우리는 원할 때 언제든 봉쇄를 해제할 수 있습니다. 봉쇄가 실패한 채 길어질수록 상대편에 이득이 됩니다."
+ },
+ "je_te_ecw_blockade_status": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4.",
+  "ko": "공수는 4단계 중 [GetGlobalVariable('te_ecw_lift').GetValue|0]단계입니다."
+ },
+ "je_te_ecw_blockade_status_counter": {
+  "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ko": "공수는 4단계 중 [GetGlobalVariable('te_ecw_lift').GetValue|0]단계입니다. 서쪽의 상품이 더 이상 우리의 독일 점령 지구에 들어오지 않으며, 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ko": "$concept_journal_entry$이 서방 열강의 #b 베를린 철수#!로 종료되었습니다"
+ },
+ "je_te_ecw_greek_war": {
+  "en": "War in the Mountains",
+  "ko": "산속의 전쟁"
+ },
+ "je_te_ecw_greek_war_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended without a government to fight for",
+  "ko": "$concept_journal_entry$이 지켜야 할 정부가 사라져 끝났습니다"
+ },
+ "je_te_ecw_greek_war_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the partisans in #b Athens#!",
+  "ko": "$concept_journal_entry$이 빨치산의 #b 아테네#! 입성으로 종료되었습니다"
+ },
+ "je_te_ecw_greek_war_reason": {
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "ko": "민주군이 산악에서 우리 정부와 싸우고 있습니다. 우리의 국가 장악력은 매달 다음과 같이 변합니다:\\n\\n전쟁 자체: -1\\n영국의 지원: +1.5\\n미국의 지원: +4, 1년 뒤에는 +6\\n자체 비용 부담: +1\\n유고슬라비아의 무기: -1.5\\n알바니아 또는 불가리아의 무기: 각각 -0.5\\n어느 이웃 나라도 무기를 보내지 않음: +2\\n전쟁이 5년을 넘겨 마을에 신병이 남지 않음: +4\\n\\n모스크바 진영을 떠나는 이웃 나라는 무기 공급을 멈춥니다."
+ },
+ "je_te_ecw_greek_war_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b settlement#!",
+  "ko": "$concept_journal_entry$이 #b 타협#!으로 종료되었습니다"
+ },
+ "je_te_ecw_greek_war_status_alone": {
+  "en": "Nobody else is paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ko": "우리 군대의 비용을 대 주는 곳이 없습니다. 전쟁은 [GetGlobalVariable('te_ecw_greek_months').GetValue|0]개월째 이어지고 있습니다."
+ },
+ "je_te_ecw_greek_war_status_american": {
+  "en": "The Americans are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ko": "미국이 우리 군대의 비용을 대고 있습니다. 전쟁은 [GetGlobalVariable('te_ecw_greek_months').GetValue|0]개월째 이어지고 있습니다."
+ },
+ "je_te_ecw_greek_war_status_british": {
+  "en": "The British are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s).",
+  "ko": "영국이 우리 군대의 비용을 대고 있습니다. 전쟁은 [GetGlobalVariable('te_ecw_greek_months').GetValue|0]개월째 이어지고 있습니다."
+ },
+ "je_te_ecw_greek_war_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the government #b victorious#!",
+  "ko": "$concept_journal_entry$이 정부의 #b 승리#!로 종료되었습니다"
+ },
+ "je_te_ecw_recovery": {
+  "en": "American Aid",
+  "ko": "미국의 원조"
+ },
+ "je_te_ecw_recovery_done_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with our economy #b recovered#!",
+  "ko": "$concept_journal_entry$이 우리 경제의 #b 부흥#!으로 종료되었습니다"
+ },
+ "je_te_ecw_recovery_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the #b last payment#!",
+  "ko": "$concept_journal_entry$이 #b 마지막 지급#!과 함께 종료되었습니다"
+ },
+ "je_te_ecw_recovery_reason": {
+  "en": "The United States pays into our treasury each month until the program ends. What we chose to do with the money lasts as long as the program does.\\n\\nThe bar shows how much our output per person has grown since the first payment. If it grows by 30% while the money lasts, we have recovered.",
+  "ko": "계획이 끝날 때까지 미국이 매달 우리 국고에 자금을 지급합니다. 우리가 정한 자금의 용도는 계획이 이어지는 동안 유지됩니다.\\n\\n막대는 첫 지급 이후 1인당 생산량이 얼마나 늘었는지 보여 줍니다. 자금이 이어지는 동안 30% 늘면 우리는 부흥에 성공한 것입니다."
+ },
+ "je_te_ecw_recovery_status": {
+  "en": "Received so far: £[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]",
+  "ko": "지금까지 받은 금액: £[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]"
+ },
+ "je_te_ecw_rivalry": {
+  "en": "Two Powers",
+  "ko": "두 강대국"
+ },
+ "je_te_ecw_rivalry_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended with war between the two powers, or with one of them gone",
+  "ko": "$concept_journal_entry$이 두 강대국 사이의 전쟁, 또는 어느 한쪽의 소멸로 끝났습니다"
+ },
+ "je_te_ecw_rivalry_over_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded after #b ten years#!",
+  "ko": "$concept_journal_entry$이 #b 10년#! 만에 종료되었습니다"
+ },
+ "je_te_ecw_rivalry_reason": {
+  "en": "The United States and the Soviet Union won the war together and agree on little else. Tension between them runs from 0 to 100. Each month it moves by 1 toward the level that the state of the world calls for: higher with bad relations, with NATO, with a blockade of Berlin, with foreign arms in Greece, and once both have the atomic bomb.\\n\\nAt 25 or more, the United States considers founding NATO. High tension also makes the AI on both sides choose harder answers.",
+  "ko": "미국과 소련은 함께 전쟁에서 이겼지만, 그 밖에는 의견이 맞는 것이 거의 없습니다. 둘 사이의 긴장도는 0부터 100까지입니다. 긴장도는 매달 세계정세에 걸맞은 수준을 향해 1씩 움직입니다. 관계가 나쁠 때, NATO가 있을 때, 베를린이 봉쇄되었을 때, 그리스에 외국 무기가 있을 때, 그리고 양쪽 모두 원자 폭탄을 가지게 되면 그 수준이 높아집니다.\\n\\n25 이상이면 미국이 NATO 창설을 검토합니다. 긴장도가 높으면 양쪽의 AI도 더 강경한 답을 고릅니다."
+ },
+ "je_te_ecw_rivalry_settled_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the quarrel #b settled#!",
+  "ko": "$concept_journal_entry$이 다툼의 #b 해소#!로 종료되었습니다"
+ },
+ "je_te_ecw_rivalry_status_east": {
+  "en": "The Soviet side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "ko": "지금까지는 소련 쪽이 우세합니다. 그리스, 유럽의 부흥, 베를린, 한국이 모두 반영됩니다."
+ },
+ "je_te_ecw_rivalry_status_even": {
+  "en": "Neither side is ahead so far. Greece, the recovery of Europe, Berlin and Korea will all count.",
+  "ko": "지금까지는 어느 쪽도 앞서지 않습니다. 그리스, 유럽의 부흥, 베를린, 한국이 모두 반영됩니다."
+ },
+ "je_te_ecw_rivalry_status_west": {
+  "en": "The western side has had the better of it so far. Greece, the recovery of Europe, Berlin and Korea all count.",
+  "ko": "지금까지는 서방 쪽이 우세합니다. 그리스, 유럽의 부흥, 베를린, 한국이 모두 반영됩니다."
+ },
+ "te_ecw.1.a": {
+  "en": "He is right. Meet them with patience and firmness.",
+  "ko": "그의 말이 옳다. 인내와 단호함으로 맞선다."
+ },
+ "te_ecw.1.b": {
+  "en": "We won a war beside them. Keep talking.",
+  "ko": "우리는 그들과 함께 전쟁에서 이겼다. 대화를 이어 간다."
+ },
+ "te_ecw.1.c": {
+  "en": "Europe can look after Europe. Bring the boys home.",
+  "ko": "유럽은 유럽이 알아서 하라. 우리 젊은이들을 데려온다."
+ },
+ "te_ecw.1.d": {
+  "en": "The Treasury asked our embassy in Moscow why the Soviets will not join the World Bank. The answer runs to thousands of words. Its author says that Moscow needs a hostile world outside in order to govern the one inside, and that it will press wherever it finds a gap and draw back wherever it meets strength. The Navy has had copies made for its officers. Others in Washington call the telegram a counsel of despair about an ally of last year.",
+  "ko": "재무부가 모스크바 주재 우리 대사관에 소련이 왜 세계은행에 가입하지 않으려 하는지 물었다. 답변은 수천 단어에 이른다. 글쓴이에 따르면, 모스크바는 안을 다스리기 위해 바깥에 적대적인 세계가 필요하며, 틈이 보이는 곳마다 밀고 들어오고 힘과 마주치는 곳에서는 물러설 것이라고 한다. 해군은 장교들에게 돌릴 사본을 만들었다. 워싱턴의 다른 이들은 이 전문을 작년의 동맹을 두고 하는 절망의 권고라고 부른다."
+ },
+ "te_ecw.1.f": {
+  "en": "\\\"I took it down in five parts because it would not go in one. He was in bed with a cold and his teeth hurt, and he dictated lying flat. He said if he sat up he would start being diplomatic. Around the third part I asked whether anyone at home was going to read all this. He said they had been asking him for eighteen months and now they could have it. The code room was not pleased. They were at it until past midnight, and one of the girls wanted to know what a word on page eleven meant, so I went down and we looked it up together.\\\"",
+  "ko": "\\\"한 번에 안 들어가서 다섯 번에 나눠 받아 적었습니다. 그분은 감기로 누워 있었고 이까지 아파서, 누운 채로 구술했어요. 일어나 앉으면 외교관처럼 말하기 시작할 거라더군요. 셋째 부분쯤에서 제가 본국에서 이걸 다 읽을 사람이 있겠느냐고 물었습니다. 그쪽에서 열여덟 달 동안 물어 왔으니 이제 받아 보라지, 하시더군요. 암호실은 달가워하지 않았습니다. 자정이 넘도록 매달렸고, 아가씨 하나가 열한 쪽에 있는 단어가 무슨 뜻이냐고 해서 제가 내려가 같이 찾아봤습니다.\\\""
+ },
+ "te_ecw.1.t": {
+  "en": "A Long Telegram",
+  "ko": "긴 전문"
+ },
+ "te_ecw.10.a": {
+  "en": "The new Greece takes its place beside Moscow.",
+  "ko": "새 그리스는 모스크바 곁에 선다."
+ },
+ "te_ecw.10.b": {
+  "en": "The new Greece will take orders from nobody.",
+  "ko": "새 그리스는 누구의 명령도 받지 않는다."
+ },
+ "te_ecw.10.c": {
+  "en": "To Crete, with whoever will come.",
+  "ko": "함께 갈 사람들과 크레타로."
+ },
+ "te_ecw.10.d": {
+  "en": "The partisans hold Salonika, and their guns can reach the Athens road. Half of the last division has gone home or gone over. The cabinet sat all night in the Grande Bretagne hotel and could not agree on whether there is still a government. A Communist one is ready to take over the ministries in the morning. The navy has steam up at Piraeus and can take the ministers, the gold and three battalions to Crete.",
+  "ko": "빨치산이 살로니카를 장악했고, 그들의 포는 아테네로 가는 도로에 닿는다. 마지막 사단의 절반은 집으로 갔거나 저쪽으로 넘어갔다. 내각은 그랑드 브르타뉴 호텔에서 밤새 앉아 있었지만, 아직 정부가 있는지조차 합의하지 못했다. 공산주의 정부가 아침에 부처들을 넘겨받을 준비를 마쳤다. 해군은 피레우스에서 증기를 올려 놓았으며 장관들과 금, 3개 대대를 크레타로 실어 갈 수 있다."
+ },
+ "te_ecw.10.f": {
+  "en": "\\\"No, leave the curtains, they belong to the building. Take the typewriters. Take the seals, and the land registers if there is room, all of Attica at least. The minister says the portraits, but I say the registers. A man can be painted again. Nikos, who is that at the door? Tell them that the office is closed and will open on Monday. Yes, I know. Tell them Monday anyway. And give the porter his wages for the month, he has come in every day through all of this, and count it out in front of him.\\\"",
+  "ko": "\\\"아니, 커튼은 두고 가. 건물에 딸린 거야. 타자기는 챙겨. 직인도 챙기고, 자리가 있으면 토지 대장도, 최소한 아티카 것은 전부. 장관님은 초상화라고 하시지만 나는 대장이라고 보네. 사람은 다시 그리면 되니까. 니코스, 문에 온 게 누군가? 사무실은 닫았고 월요일에 연다고 해. 그래, 알아. 그래도 월요일이라고 해. 그리고 수위에게 이번 달 봉급을 주게. 이 난리 통에도 하루도 안 빠지고 나왔잖나. 그 사람 앞에서 세어서 줘.\\\""
+ },
+ "te_ecw.10.t": {
+  "en": "The Government Packs",
+  "ko": "짐 싸는 정부"
+ },
+ "te_ecw.11.a": {
+  "en": "Send Athens our good wishes, and an ambassador.",
+  "ko": "아테네에 축하의 뜻과 대사를 보낸다."
+ },
+ "te_ecw.11.b": {
+  "en": "Call our envoy home. We do not know these people.",
+  "ko": "우리 공사를 불러들인다. 우리는 이 사람들을 모른다."
+ },
+ "te_ecw.11.d": {
+  "en": "The war in the Greek mountains has ended in a bargain. The Communists have given up their guns and taken seats in the government. An election is to follow. Every country that sent arms to one side or the other now has to decide how it will treat a government with both sides in it.",
+  "ko": "그리스 산악의 전쟁이 타협으로 끝났다. 공산주의자들은 총을 내려놓고 정부에 자리를 얻었다. 곧 선거가 치러진다. 어느 쪽에든 무기를 보냈던 모든 나라는 이제 양측이 함께 참여하는 정부를 어떻게 대할지 결정해야 한다."
+ },
+ "te_ecw.11.d_lost": {
+  "en": "The war in the Greek mountains is over, and the partisans have won it. A Communist government sits in Athens, the old one has gone into exile, and the red flag flies on the harbor office at Piraeus. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "ko": "그리스 산악의 전쟁이 끝났고, 빨치산이 승리했다. 아테네에는 공산주의 정부가 들어섰고, 옛 정부는 망명했으며, 피레우스의 항만 사무소에는 붉은 깃발이 휘날린다. 어느 쪽에든 무기를 보냈던 모든 나라는 이제 승자를 어떻게 대할지 결정해야 한다."
+ },
+ "te_ecw.11.d_won": {
+  "en": "The war in the Greek mountains is over, and the government in Athens has won it. The last of the partisans have gone over the northern border into exile with their families. The army is in every town. Every country that sent arms to one side or the other now has to decide how it will treat the winner.",
+  "ko": "그리스 산악의 전쟁이 끝났고, 아테네 정부가 승리했다. 마지막 빨치산들은 가족과 함께 북쪽 국경을 넘어 망명했다. 모든 읍에 군대가 주둔하고 있다. 어느 쪽에든 무기를 보냈던 모든 나라는 이제 승자를 어떻게 대할지 결정해야 한다."
+ },
+ "te_ecw.11.f": {
+  "en": "From our correspondent. I drove north from Lamia today, for the first time without an escort. The mines have been lifted as far as Larissa, and the driver had been given a hand-drawn map of the places where they have not. At Farsala the bridge is down, and carts were crossing by the ford. I counted six villages with no smoke. In the seventh a café had opened with two tables. Its owner would not say which side he had been with. He asked me what coffee costs in London, and whether the Americans would be buying tobacco this year.",
+  "ko": "본지 특파원 보도. 오늘 처음으로 호위 없이 라미아에서 북쪽으로 차를 몰았다. 지뢰는 라리사까지 제거되었고, 운전사는 아직 제거되지 않은 곳을 손으로 그린 지도를 받아 두었다. 파르살라에서는 다리가 끊겨 수레들이 여울로 건너고 있었다. 연기가 오르지 않는 마을을 여섯 곳 세었다. 일곱 번째 마을에는 탁자 두 개를 내놓고 문을 연 찻집이 있었다. 주인은 어느 편이었는지 말하려 하지 않았다. 그는 내게 런던에서는 커피값이 얼마인지, 올해 미국인들이 담배를 사 갈지 물었다."
+ },
+ "te_ecw.11.t": {
+  "en": "News From Athens",
+  "ko": "아테네에서 온 소식"
+ },
+ "te_ecw.12.a": {
+  "en": "All of Europe, and Moscow too if it will come.",
+  "ko": "유럽 전체를, 원한다면 모스크바까지."
+ },
+ "te_ecw.12.b": {
+  "en": "Those west of the curtain, and in full.",
+  "ko": "장막 서쪽의 나라들에, 전액으로."
+ },
+ "te_ecw.12.c": {
+  "en": "The west, at half the price.",
+  "ko": "서쪽에만, 절반 값으로."
+ },
+ "te_ecw.12.d": {
+  "en": "Europe is living on American goods that it can no longer pay for. Its ministers report bread rations below those of the war. The secretary of state has been asked to say a few words at Harvard. If the countries of Europe draw up a common plan for their recovery, he would like to say, we will pay for much of it. The draft does not say which countries, and his staff want to know if he means the Soviets too.",
+  "ko": "유럽은 더 이상 값을 치를 수 없는 미국 상품으로 연명하고 있다. 각국 장관들은 빵 배급량이 전쟁 때보다도 적다고 보고한다. 국무장관이 하버드에서 몇 마디 해 달라는 부탁을 받았다. 유럽 국가들이 부흥을 위한 공동 계획을 세운다면 우리가 그 비용의 상당 부분을 대겠다고 말하고 싶다는 것이다. 초안에는 어느 나라인지가 없고, 참모들은 소련도 포함하는 것인지 알고 싶어 한다."
+ },
+ "te_ecw.12.e": {
+  "en": "Europe owes us enough already.",
+  "ko": "유럽이 우리에게 진 빚은 이미 충분하다."
+ },
+ "te_ecw.12.f": {
+  "en": "Draft, third version, for the secretary's own hand.\\n\\nPage 1. Strike the joke about the honorary degree.\\nPage 2. Keep the farmer and the town. He says that people understand that a farmer who cannot buy anything stops selling.\\nPage 4. \\\"Any government\\\" or \\\"any European government\\\"? Will asks if we mean the Russians. The secretary says to leave it, and to be ready for the question.\\nPage 5. No figure. If they ask, there is no figure.\\nPage 6. End on what it asks of Congress. Do not end on God.",
+  "ko": "초안 제3판, 장관 친필 수정용.\\n\\n1쪽. 명예 학위 농담은 삭제.\\n2쪽. 농부와 도시 이야기는 남길 것. 아무것도 살 수 없는 농부는 팔기도 멈춘다는 건 사람들이 알아듣는다고 함.\\n4쪽. \\\"어떤 정부든\\\"인가, \\\"어떤 유럽 정부든\\\"인가? 윌은 러시아인들을 말하는 것이냐고 물음. 장관은 그대로 두고 그 질문에 대비하라고 함.\\n5쪽. 액수는 넣지 말 것. 물으면, 액수는 없음.\\n6쪽. 의회에 요청하는 것으로 끝낼 것. 하느님으로 끝내지 말 것."
+ },
+ "te_ecw.12.t": {
+  "en": "Commencement Day",
+  "ko": "학위 수여식 날"
+ },
+ "te_ecw.13.a": {
+  "en": "It buys governments. Our friends will stay at home.",
+  "ko": "그건 정부를 사들이는 짓이다. 우리 친구들은 집에 남는다."
+ },
+ "te_ecw.13.b": {
+  "en": "Let each of them decide for itself.",
+  "ko": "각자 알아서 결정하게 한다."
+ },
+ "te_ecw.13.c": {
+  "en": "Take a chair in Paris, and our share.",
+  "ko": "파리의 자리에 앉아, 우리 몫을 챙긴다."
+ },
+ "te_ecw.13.d": {
+  "en": "The British and French foreign ministers have asked us to Paris to talk about the American money. It would cover every country in Europe, our own among them. The Americans want one plan for all, with each government's accounts laid open so that the needs can be added up. Warsaw and Prague have already told us that they would like to go. Our economists disagree on whether America is offering this from strength, or because it needs somewhere to sell.",
+  "ko": "영국과 프랑스의 외무장관이 미국의 자금을 논의하자며 우리를 파리로 초청했다. 그 자금은 우리를 포함해 유럽의 모든 나라를 대상으로 한다. 미국은 모두를 위한 하나의 계획을 원하며, 필요한 것을 합산할 수 있도록 각 정부가 장부를 공개하기를 바란다. 바르샤바와 프라하는 이미 가고 싶다는 뜻을 우리에게 전했다. 우리 경제학자들은 미국이 힘이 있어 이 제안을 하는 것인지, 팔 곳이 필요해서인지를 두고 의견이 갈린다."
+ },
+ "te_ecw.13.f": {
+  "en": "\\\"Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos. Its purpose should be the revival of a working economy in the world so as to permit the emergence of political and social conditions in which free institutions can exist. Any government that is willing to assist in the task of recovery will find full cooperation, I am sure, on the part of the United States Government.\\\"\\n— George C. Marshall",
+  "ko": "\\\"우리의 정책은 어떤 나라나 주의에 맞서는 것이 아니라 굶주림, 빈곤, 절망, 혼란에 맞서는 것입니다. 그 목적은 자유로운 제도가 존재할 수 있는 정치적, 사회적 여건이 생겨나도록 세계에서 제대로 돌아가는 경제를 되살리는 데 있어야 합니다. 부흥의 과업을 기꺼이 돕고자 하는 정부라면 어느 정부든 미합중국 정부의 전적인 협력을 얻게 되리라고 저는 확신합니다.\\\"\\n— 조지 C. 마셜"
+ },
+ "te_ecw.13.t": {
+  "en": "Invited to Paris",
+  "ko": "파리로의 초대"
+ },
+ "te_ecw.14.a": {
+  "en": "Accept, and send them our lists.",
+  "ko": "수락하고, 우리 목록을 보낸다."
+ },
+ "te_ecw.14.b": {
+  "en": "Decline. We will manage on our own.",
+  "ko": "거절한다. 우리 힘으로 해 나가겠다."
+ },
+ "te_ecw.14.d": {
+  "en": "An American offer has reached every government that Washington cares to ask. The money would come as grain, coal and machines, and most of it need not be paid back. In return we would sit down with the others who accept, tell them what we make and what we lack, and lower some of the barriers at our borders. Americans would have an office in our capital and would look at the accounts. An answer is wanted by the end of the summer.",
+  "ko": "워싱턴이 물어볼 마음이 있는 모든 정부에 미국의 제안이 전달되었다. 자금은 곡물, 석탄, 기계의 형태로 오며, 대부분은 갚을 필요가 없다. 그 대신 우리는 수락한 다른 나라들과 마주 앉아 우리가 무엇을 만들고 무엇이 부족한지 알리고, 국경의 장벽 일부를 낮춰야 한다. 미국인들이 우리 수도에 사무소를 두고 장부를 들여다보게 된다. 여름이 끝나기 전까지 답을 달라고 한다."
+ },
+ "te_ecw.14.f": {
+  "en": "The ministries were given four days to say what they needed. Agriculture asked for tractors, seed potatoes and eleven veterinarians. Transport sent a list of locomotives by serial number. Health asked for penicillin, and then sent a second note asking for refrigerators to keep it in. The Ministry of Culture wanted paper. By the third night the lists covered a billiard table on the second floor, and two clerks who had been brought in from the census were adding them up by hand. They found that everyone had asked for the same coal.",
+  "ko": "각 부처에는 필요한 것을 적어 낼 말미가 나흘 주어졌다. 농무부는 트랙터, 씨감자, 수의사 열한 명을 요청했다. 교통부는 기관차 목록을 일련번호별로 보냈다. 보건부는 페니실린을 요청하더니, 그것을 보관할 냉장고를 달라는 두 번째 공문을 보냈다. 문화부는 종이를 원했다. 사흘째 밤에는 목록이 2층의 당구대를 뒤덮었고, 인구조사에서 불려 온 서기 두 명이 손으로 합산하고 있었다. 그들은 모두가 같은 석탄을 달라고 했다는 것을 알아냈다."
+ },
+ "te_ecw.14.t": {
+  "en": "Washington's Offer",
+  "ko": "워싱턴의 제안"
+ },
+ "te_ecw.15.a": {
+  "en": "Send our regrets to Paris.",
+  "ko": "파리에 유감의 뜻을 전한다."
+ },
+ "te_ecw.15.b": {
+  "en": "We gave our word to Paris, and we will keep it.",
+  "ko": "우리는 파리에 약속했고, 지키겠다."
+ },
+ "te_ecw.15.d": {
+  "en": "Our ministers have been called to Moscow and kept waiting until midnight. The Soviet leader was calm. He said that the American money is meant to build a western bloc against the Soviet Union, that everyone's friends have understood this, and that he was surprised at us. If we go on with it we will have shown whose side we are on. He offered grain, on good terms. He would like to know our decision before the delegation goes home.",
+  "ko": "우리 장관들이 모스크바로 불려 가 자정까지 기다렸다. 소련 지도자는 차분했다. 그는 미국의 자금이 소련에 맞선 서방 블록을 만들려는 것이고, 친구들은 모두 이를 이해했으며, 우리에게는 놀랐다고 말했다. 우리가 이 일을 계속한다면 어느 편인지 드러내는 셈이라고 했다. 그는 좋은 조건으로 곡물을 제안했다. 그는 대표단이 귀국하기 전에 우리의 결정을 알고 싶어 한다."
+ },
+ "te_ecw.15.f": {
+  "en": "\\\"He was drawing wolves. All the time that he talked he was drawing on a pad with a blue pencil, and I could see it from where I sat. He asked about the harvest and he knew the figures, he knew them better than our man did. Then he said it, quite softly, and the interpreter said it, and nobody wrote anything down. We were in the car before anyone spoke. The minister said, I came here from a free country. I said that we should be careful of the driver. We are at the villa now and they have put out caviar.\\\"",
+  "ko": "\\\"그는 늑대를 그리고 있었어. 말하는 내내 파란 연필로 종이에 그리고 있었고, 내 자리에서 보였지. 그가 수확에 대해 물었는데 수치를 다 알고 있더군. 우리 담당자보다 더 잘 알았어. 그러다 그가 아주 나직하게 그 말을 했고, 통역이 옮겼고, 아무도 받아 적지 않았어. 차에 탈 때까지 누구도 입을 열지 않았지. 장관이 말했어. 나는 자유로운 나라에서 여기 왔네. 나는 운전사를 조심해야 한다고 했어. 지금은 별장에 와 있는데 캐비아를 내왔더군.\\\""
+ },
+ "te_ecw.15.t": {
+  "en": "Summoned to Moscow",
+  "ko": "모스크바의 호출"
+ },
+ "te_ecw.16.a": {
+  "en": "Power stations and steel. The rest will follow.",
+  "ko": "발전소와 강철. 나머지는 따라올 것이다."
+ },
+ "te_ecw.16.b": {
+  "en": "Roofs first, and something to put on the table.",
+  "ko": "지붕부터, 그리고 식탁에 올릴 것을."
+ },
+ "te_ecw.16.c": {
+  "en": "Pay what we owe, and make the money sound.",
+  "ko": "빚을 갚고, 화폐를 튼튼히 한다."
+ },
+ "te_ecw.16.d": {
+  "en": "The first American goods have arrived, and our own people pay for them in our own money. That money goes into a special account, and it is ours to spend if the Americans agree. The Ministry of Industry wants power stations and rolling mills. The mayors want houses, because families have been living two to a room. The finance minister would use all of it to pay down what the state owes.",
+  "ko": "첫 미국 상품이 도착했고, 우리 국민은 그 값을 우리 돈으로 치른다. 그 돈은 특별 계정에 들어가며, 미국이 동의하면 우리가 쓸 수 있다. 산업부는 발전소와 압연 공장을 원한다. 시장들은 집을 원한다. 가족들이 방 한 칸에 두 명씩 살아왔기 때문이다. 재무장관은 전부를 국가의 빚을 갚는 데 쓰고 싶어 한다."
+ },
+ "te_ecw.16.f": {
+  "en": "The first sack off the train was cut open on the platform so that the newspapers could photograph the flour. A porter held out his hand and let some run through it. The sacks have a shield printed on them in red, white and blue, with a line of English underneath. By the end of the week there were children's shirts all over the railway quarter with the shield on the back, a little faded from boiling. The mill had to ask for its sacks back, because it was running short.",
+  "ko": "기차에서 처음 내린 포대는 신문사들이 밀가루를 사진에 담을 수 있도록 승강장에서 갈랐다. 짐꾼 하나가 손을 내밀어 밀가루를 조금 흘려 보았다. 포대에는 빨강, 하양, 파랑의 방패 무늬와 그 아래 영어 한 줄이 찍혀 있다. 주말이 되자 철도 구역 곳곳에 등에 방패가 박힌 아이들 셔츠가 보였고, 삶아서 색이 조금 바래 있었다. 제분소는 포대가 모자라 돌려 달라고 해야 했다."
+ },
+ "te_ecw.16.t": {
+  "en": "What the Money Is For",
+  "ko": "돈은 어디에 쓰는가"
+ },
+ "te_ecw.17.a": {
+  "en": "Vote it in full. It is working.",
+  "ko": "전액 가결한다. 효과가 있다."
+ },
+ "te_ecw.17.b": {
+  "en": "Cut it in half. They are on their feet.",
+  "ko": "절반으로 줄인다. 그들은 제 발로 섰다."
+ },
+ "te_ecw.17.c": {
+  "en": "Send tanks where we were sending tractors.",
+  "ko": "트랙터를 보내던 곳에 전차를 보낸다."
+ },
+ "te_ecw.17.d": {
+  "en": "The aid to Europe is up for its yearly vote. The countries that take it are making more than they did a year ago, and the farmers who sell it to them have no complaints. A committee chairman wants the sum cut in half, since the emergency it was voted for has passed. The Joint Chiefs want the same money spent on guns, and say that new factories are of little use to a country that cannot hold its border.",
+  "ko": "유럽 원조가 연례 표결에 부쳐진다. 원조를 받는 나라들은 1년 전보다 더 많이 생산하고 있으며, 그 나라들에 물건을 파는 농민들도 불만이 없다. 한 위원장은 원조를 표결했던 명분인 비상사태가 지나갔으니 액수를 절반으로 줄이자고 한다. 합동참모본부는 같은 돈을 대포에 쓰기를 원하며, 국경을 지키지 못하는 나라에 새 공장은 별 쓸모가 없다고 말한다."
+ },
+ "te_ecw.17.f": {
+  "en": "Q. You have been over there, Mr. Hansen?\\nA. Six weeks. I represent the soybean growers.\\nQ. And what did you see for the taxpayer's money?\\nA. I saw a tractor plant that was a hole in the ground the year before. I saw a fellow teaching contour plowing through an interpreter who had never been on a farm.\\nQ. Would they manage without us?\\nA. Some would. I would not want to pick which.\\nQ. Is that a yes or a no?\\nA. It's what I saw, Senator.",
+  "ko": "문. 거기에 다녀오셨지요, 핸슨 씨?\\n답. 6주 있었습니다. 저는 대두 재배 농가를 대표합니다.\\n문. 납세자의 돈으로 무엇을 보셨습니까?\\n답. 한 해 전에는 땅에 파 놓은 구덩이였던 트랙터 공장을 봤습니다. 농장에 가 본 적도 없는 통역을 통해 등고선 경작법을 가르치는 친구도 봤고요.\\n문. 우리 없이도 그들이 해낼까요?\\n답. 어떤 나라는 해낼 겁니다. 어느 나라인지 고르고 싶지는 않군요.\\n문. 그렇다는 겁니까, 아니라는 겁니까?\\n답. 제가 본 게 그렇다는 겁니다, 의원님."
+ },
+ "te_ecw.17.t": {
+  "en": "The Second Winter of Aid",
+  "ko": "원조의 두 번째 겨울"
+ },
+ "te_ecw.18.a": {
+  "en": "We said four years. Close the books with thanks.",
+  "ko": "4년이라고 했다. 감사 인사와 함께 장부를 덮는다."
+ },
+ "te_ecw.18.b": {
+  "en": "Two years more, at half the sum.",
+  "ko": "2년 더, 절반의 액수로."
+ },
+ "te_ecw.18.d": {
+  "en": "The program was voted for four years, and the four years are nearly up. The office in Paris is packing its files. Several governments have asked in private if a little more could be found, and each has given the others as the reason. The administrator says that the work was meant to end, and that an aid program with no last day would never have been voted in the first place.",
+  "ko": "이 계획은 4년 기한으로 의결되었고, 4년이 거의 다 되었다. 파리의 사무소는 서류를 꾸리고 있다. 몇몇 정부가 조금 더 마련할 수 없겠느냐고 비공식으로 물었는데, 저마다 다른 정부들을 이유로 들었다. 처장은 이 사업은 애초에 끝나기로 되어 있었고, 마지막 날이 없는 원조 계획이었다면 처음부터 의결되지도 않았을 것이라고 말한다."
+ },
+ "te_ecw.18.f": {
+  "en": "Notice to all staff, Paris office.\\n\\nDesks and chairs are the property of the French state and stay where they are.\\nAdding machines go to the embassy. Please remove the tape.\\nThe exhibition train is at Bordeaux with a broken axle, and whoever has the paperwork is asked to come forward.\\nThe crate in the corridor holds letters from schoolchildren in eleven languages. Mrs. Whitlock would like to know if anyone objects to her taking them home to Ohio.\\nDrinks on Friday from five.",
+  "ko": "파리 사무소 전 직원에게 알림.\\n\\n책상과 의자는 프랑스 국가의 재산이니 그 자리에 둘 것.\\n계산기는 대사관으로 보냄. 종이테이프는 빼 주시기 바람.\\n전시 열차는 차축이 부러진 채 보르도에 있으니, 관련 서류를 가진 분은 나서 주시기 바람.\\n복도의 상자에는 학생들이 열한 가지 언어로 쓴 편지가 들어 있음. 휘트록 부인이 오하이오의 집으로 가져가는 데 이의가 있는 분이 있는지 알고 싶어 함.\\n금요일 5시부터 술자리."
+ },
+ "te_ecw.18.t": {
+  "en": "The Last Shipment",
+  "ko": "마지막 선적"
+ },
+ "te_ecw.19.a": {
+  "en": "The new mark, in the zones and in our part of Berlin.",
+  "ko": "새 마르크를 점령 지구와 우리 몫의 베를린에 도입한다."
+ },
+ "te_ecw.19.b": {
+  "en": "In the zones only. Leave Berlin out of it.",
+  "ko": "점령 지구에만. 베를린은 빼 둔다."
+ },
+ "te_ecw.19.c": {
+  "en": "Lock the vault, and try once more for four signatures.",
+  "ko": "금고를 잠그고, 네 나라의 서명을 한 번 더 시도한다."
+ },
+ "te_ecw.19.d": {
+  "en": "In the western zones of Germany the shops are empty and the cellars are full, because nobody will sell for the old mark. American cigarettes are the real money. Crates of new banknotes, printed in New York, are waiting in a vault in Frankfurt. The Soviets would share a currency only if they could print it themselves. If the new mark goes to the western sectors of Berlin too, it will be in use a hundred miles inside their zone.",
+  "ko": "독일의 서방 점령 지구에서는 아무도 옛 마르크를 받고 팔려 하지 않아 상점은 비고 지하 창고는 가득하다. 진짜 돈은 미국 담배다. 뉴욕에서 인쇄한 새 지폐 상자들이 프랑크푸르트의 금고에서 기다리고 있다. 소련은 자기들이 직접 인쇄할 수 있어야만 화폐를 함께 쓰겠다고 한다. 새 마르크가 베를린의 서방 구역에까지 들어가면, 소련 점령 지구 안쪽 100마일 지점에서 그 돈이 쓰이게 된다."
+ },
+ "te_ecw.19.f": {
+  "en": "\\\"On Saturday there was nothing in the window but a card that said Closed for Stocktaking. My mother had been told there were no saucepans in Hesse. On Sunday we queued for the money, forty marks for each of us, and it was so clean that she smelled it. On Monday the same window had saucepans in it. Saucepans, bicycle tires, a radio, kohlrabi, a ham. People were standing on the pavement three deep and nobody was saying anything. My mother went in and asked the man where it had come from. He said that it had been a good weekend.\\\"",
+  "ko": "\\\"토요일에는 진열창에 '재고 조사로 휴업'이라고 적힌 종이밖에 없었어. 어머니는 헤센에는 냄비가 하나도 없다는 말을 들었지. 일요일에 우리는 돈을 받으려고 줄을 섰어. 한 사람에 40마르크였는데, 어찌나 빳빳한지 어머니가 냄새를 맡아 봤어. 월요일에는 그 진열창에 냄비가 있었어. 냄비, 자전거 타이어, 라디오, 콜라비, 햄까지. 사람들이 인도에 세 겹으로 서 있었는데 아무도 말이 없었지. 어머니가 들어가서 주인에게 이게 다 어디서 났느냐고 물었어. 주말 장사가 잘됐다고 하더래.\\\""
+ },
+ "te_ecw.19.t": {
+  "en": "The New Mark",
+  "ko": "새 마르크"
+ },
+ "te_ecw.2.a": {
+  "en": "Print it, with an answer. He is calling for war.",
+  "ko": "답변을 달아 실어라. 그는 전쟁을 부르짖고 있다."
+ },
+ "te_ecw.2.b": {
+  "en": "He speaks for himself. Ask Washington what it wants.",
+  "ko": "그건 그의 개인적인 말이다. 워싱턴의 뜻을 물어라."
+ },
+ "te_ecw.2.c": {
+  "en": "Say nothing, and see to our own side of the line.",
+  "ko": "아무 말 않고, 선의 우리 쪽이나 단속한다."
+ },
+ "te_ecw.2.d": {
+  "en": "Winston Churchill, out of office, has spoken at a small college in Missouri with the American president on the platform. An iron curtain, he said, has come down across Europe, and the English-speaking peoples should stand together on their side of it. Washington says that it had not approved the speech. Our newspapers have held it back for two days and are waiting to be told what to print.",
+  "ko": "공직에서 물러난 윈스턴 처칠이 미주리의 한 작은 대학에서 미국 대통령을 연단에 앉혀 두고 연설했다. 그는 유럽을 가로질러 철의 장막이 내려왔으며, 영어를 쓰는 민족들이 장막 이쪽에서 함께 서야 한다고 말했다. 워싱턴은 그 연설을 승인한 적이 없다고 한다. 우리 신문들은 이틀째 기사를 미룬 채, 무엇을 실으라고 할지 기다리고 있다."
+ },
+ "te_ecw.2.f": {
+  "en": "\\\"From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent. Behind that line lie all the capitals of the ancient states of Central and Eastern Europe. Warsaw, Berlin, Prague, Vienna, Budapest, Belgrade, Bucharest and Sofia, all these famous cities and the populations around them lie in what I must call the Soviet sphere.\\\"\\n— Winston Churchill",
+  "ko": "\\\"발트해의 슈테틴에서 아드리아해의 트리에스테까지, 대륙을 가로질러 철의 장막이 내려졌습니다. 그 선 뒤에는 중부 유럽과 동유럽 옛 국가들의 모든 수도가 놓여 있습니다. 바르샤바, 베를린, 프라하, 빈, 부다페스트, 베오그라드, 부쿠레슈티, 소피아, 이 모든 유명한 도시와 그 주변의 주민들이 제가 소련의 세력권이라고 부를 수밖에 없는 곳에 있습니다.\\\"\\n— 윈스턴 처칠"
+ },
+ "te_ecw.2.t": {
+  "en": "A Speech in Missouri",
+  "ko": "미주리에서의 연설"
+ },
+ "te_ecw.20.a": {
+  "en": "Close the roads. The bridge needs repairs.",
+  "ko": "길을 닫아라. 다리를 수리해야 한다."
+ },
+ "te_ecw.20.b": {
+  "en": "Print a mark of our own, and lodge a protest.",
+  "ko": "우리 마르크를 따로 찍고, 항의를 제기한다."
+ },
+ "te_ecw.20.c": {
+  "en": "Call the four powers together, and leave the roads open.",
+  "ko": "4대국 회의를 소집하고, 길은 열어 둔다."
+ },
+ "te_ecw.20.d": {
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "ko": "서방 열강이 자기들의 독일 점령 지구와, 우리 점령 지구 깊숙이 놓인 베를린의 자기 구역에 새 마르크를 들여왔다. 이제 두 화폐가 한 도시 한가운데서 만난다. 서쪽 절반이 먹고 때는 모든 것은 문서로 남긴 적 없는 합의에 따라 우리 점령 지구를 가로질러 간다. 카를스호르스트의 원수는 언제든 철교를 수리한다고 알릴 수 있다. 미국은 그 도시에 작은 수비대를 두고 있다."
+ },
+ "te_ecw.20.d_zones": {
+  "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
+  "ko": "서방 열강이 자기들의 독일 점령 지구에 새 마르크를 들여오면서 베를린은 제외했다. 서쪽에서 휴지가 된 옛 지폐가 이제 우리 쪽으로 쏟아져 들어올 것이다. 서방 열강은 여전히 우리 점령 지구 깊숙이 베를린의 절반을 쥐고 있고, 그곳에서 먹고 때는 모든 것은 문서로 남긴 적 없는 합의에 따라 도로, 철도, 운하로 들어온다. 카를스호르스트의 원수는 언제든 철교를 수리한다고 알릴 수 있다."
+ },
+ "te_ecw.20.f": {
+  "en": "Telephone log, transport administration, Soviet zone.\\n\\n21:40. Karlshorst asks how long repairs to the Elbe bridge would take. Told them that the Elbe bridge is in good order.\\n21:55. Karlshorst asks again.\\n22:10. Engineer Baumann reports that the Elbe bridge has technical difficulties. He asks for how long it should have them.\\n23:30. Locks on the canal also have difficulties.\\n00:15. Western station master at Helmstedt asks when the coal train may proceed. Told him that the matter is being studied.",
+  "ko": "전화 기록, 소련 점령 지구 교통 관리국.\\n\\n21:40. 카를스호르스트에서 엘베강 다리를 수리하면 얼마나 걸리겠냐고 문의. 엘베강 다리는 상태가 양호하다고 답함.\\n21:55. 카를스호르스트에서 다시 문의.\\n22:10. 바우만 기사가 엘베강 다리에 기술적 문제가 있다고 보고. 문제가 언제까지 있어야 하는지 물음.\\n23:30. 운하의 갑문에도 문제가 생김.\\n00:15. 헬름슈테트의 서방 측 역장이 석탄 열차가 언제 출발할 수 있는지 문의. 검토 중이라고 답함."
+ },
+ "te_ecw.20.t": {
+  "en": "The Road to Berlin",
+  "ko": "베를린으로 가는 길"
+ },
+ "te_ecw.21.a": {
+  "en": "Then we fly it in, all of it.",
+  "ko": "그러면 하늘로 나른다. 전부."
+ },
+ "te_ecw.21.b": {
+  "en": "Send the general's column up the road.",
+  "ko": "장군의 행렬을 도로로 올려 보낸다."
+ },
+ "te_ecw.21.c": {
+  "en": "It cannot be held. Bring the garrison out.",
+  "ko": "지킬 수 없다. 수비대를 빼낸다."
+ },
+ "te_ecw.21.d": {
+  "en": "The roads, railways and canals into Berlin are shut. The western half of the city has food for about five weeks and coal for about six. General Clay wants to send an armed column up the autobahn, and is sure that the Soviets will let it pass. The Air Force can carry hundreds of tons a day, and the city needs thousands. The only thing that was ever agreed in writing about Berlin is three corridors through the air, each twenty miles wide.",
+  "ko": "베를린으로 가는 도로, 철도, 운하가 막혔다. 도시의 서쪽 절반에는 식량이 약 5주 치, 석탄이 약 6주 치 있다. 클레이 장군은 아우토반으로 무장 행렬을 올려 보내기를 원하며, 소련이 통과시킬 것이라고 확신한다. 공군은 하루에 수백 톤을 나를 수 있는데, 도시에는 수천 톤이 필요하다. 베를린에 관해 문서로 합의된 것은 폭 20마일짜리 공중 회랑 세 개뿐이다."
+ },
+ "te_ecw.21.f": {
+  "en": "\\\"All right, take this down. A man needs so much a day, call it seventeen hundred calories, and dried potato weighs a fifth of what a potato does. Flour and not bread, because bread is a third water, and we are not going to fly water. That gets us to fifteen hundred tons for food. Coal I don't like. Coal is twice the food, and it's worse in winter. Now a C-47 carries three tons. How many is that? No, do it again. Do it again with the big ones, the Skymasters. How many of those have we got in Europe?\\\"",
+  "ko": "\\\"좋아, 받아 적게. 한 사람이 하루에 필요한 게 이만큼, 1,700칼로리라고 치고, 말린 감자는 생감자 무게의 5분의 1이야. 빵 말고 밀가루로. 빵은 3분의 1이 물이고, 우리는 물을 실어 나르진 않을 거니까. 그러면 식량이 1,500톤이군. 석탄이 마음에 안 들어. 석탄은 식량의 두 배인 데다 겨울에는 더해. 자, C-47은 3톤을 싣지. 그럼 몇 대인가? 아니, 다시 해 봐. 큰 놈, 스카이마스터로 다시 해 봐. 그건 유럽에 몇 대나 있나?\\\""
+ },
+ "te_ecw.21.t": {
+  "en": "Two Million People",
+  "ko": "200만 명"
+ },
+ "te_ecw.22.a": {
+  "en": "Every aircraft that can carry a sack.",
+  "ko": "자루를 실을 수 있는 항공기는 전부."
+ },
+ "te_ecw.22.b": {
+  "en": "We have our own people to feed first.",
+  "ko": "우리 국민부터 먹여야 한다."
+ },
+ "te_ecw.22.d": {
+  "en": "The Americans have begun to supply Berlin by air, and part of the city is ours to feed. The Air Ministry has a plan from the spring that was drawn up for our own garrison. It can be made bigger. It would take every transport that the Royal Air Force has, and the flying boats too. Bread is rationed at home, as it never was during the war, and people will notice where the flour is going.",
+  "ko": "미국이 베를린에 공중 보급을 시작했고, 그 도시의 일부는 우리가 먹여 살려야 한다. 항공부에는 우리 수비대를 위해 봄에 짜 둔 계획이 있다. 규모를 키울 수 있다. 영국 공군의 모든 수송기와 비행정까지 동원해야 할 것이다. 전쟁 중에도 없던 빵 배급이 본국에서 시행 중이어서, 밀가루가 어디로 가는지 사람들이 눈치챌 것이다."
+ },
+ "te_ecw.22.f": {
+  "en": "Loading tables, Wunstorf. Dakota, three tons. York, eight. Sunderland from Hamburg, four and a half, landing on the Havel, for salt only, since her control lines run along the roof where it cannot reach them. Newspapers to travel flat. Coal in kit bags until the kit bags give out. Pilots are reminded that the ground crews at Gatow turn an aircraft round in the time it takes to drink a cup of tea, and that the tea will be brought to the aircraft.",
+  "ko": "적재표, 분스토르프. 다코타 3톤. 요크 8톤. 함부르크발 선덜랜드 4.5톤, 하펠강에 착수. 조종 케이블이 소금이 닿지 않는 지붕을 따라 지나가므로 소금만 실을 것. 신문은 눕혀서 운반. 석탄은 더플백이 동날 때까지 더플백에. 조종사들에게 알림: 가토의 지상 근무반은 차 한 잔 마실 시간에 항공기를 다시 띄울 준비를 마치며, 차는 항공기까지 가져다줌."
+ },
+ "te_ecw.22.t": {
+  "en": "Dakotas to Gatow",
+  "ko": "가토로 가는 다코타"
+ },
+ "te_ecw.23.a": {
+  "en": "Protest, and tell the crews to hold their course.",
+  "ko": "항의하고, 승무원들에게 항로를 지키라고 한다."
+ },
+ "te_ecw.23.b": {
+  "en": "Send fighters up beside the transports.",
+  "ko": "수송기 옆에 전투기를 띄운다."
+ },
+ "te_ecw.23.c": {
+  "en": "Fly higher and farther apart, and carry less.",
+  "ko": "더 높이, 더 간격을 벌려 날고, 덜 싣는다."
+ },
+ "te_ecw.23.d": {
+  "en": "Soviet fighters have started to use the corridors to Berlin for practice. They come out of the cloud and pass within a wingspan of our transports, and two crews report tracer. Searchlights pick up the pilots on their last mile. Each aircraft is supposed to land three minutes behind the one before it, and a pilot who swerves loses his place and takes his load home. The controllers in Berlin ask what the crews should do.",
+  "ko": "소련 전투기들이 베를린으로 가는 회랑을 훈련장으로 쓰기 시작했다. 구름 속에서 튀어나와 우리 수송기와 날개 폭도 안 되는 거리로 스쳐 가며, 두 승무조는 예광탄을 보았다고 보고한다. 탐조등은 마지막 1마일에서 조종사의 눈을 비춘다. 각 항공기는 앞 비행기보다 3분 뒤에 착륙해야 하며, 옆으로 피한 조종사는 순번을 잃고 짐을 실은 채 돌아간다. 베를린의 관제사들은 승무원들이 어떻게 해야 하느냐고 묻는다."
+ },
+ "te_ecw.23.f": {
+  "en": "Remarks heard in the operations hut at Rhein-Main.\\n\\n\\\"He waved. I swear to you, close as that stove, and he waved.\\\"\\n\\\"You keep your heading. You keep your heading and your hundred and seventy, and you let him go round.\\\"\\n\\\"I flew over this town in forty-four with bombs. I never thought I would sweat over ten tons of macaroni.\\\"\\n\\\"Write it down. Time, height, and the number on the tail. Somebody in an office is collecting them.\\\"",
+  "ko": "라인마인의 작전 막사에서 들린 말.\\n\\n\\\"손을 흔들더라니까. 맹세해. 저 난로만큼 가까이서 손을 흔들었어.\\\"\\n\\\"방향을 유지해. 방향 유지하고 속도 170 유지하고, 그놈이 돌아가게 둬.\\\"\\n\\\"사십사 년에는 폭탄 싣고 이 도시 위를 날았지. 마카로니 10톤 때문에 땀을 뺄 줄은 몰랐네.\\\"\\n\\\"적어 둬. 시각, 고도, 꼬리 번호. 어느 사무실에서 누가 모으고 있으니까.\\\""
+ },
+ "te_ecw.23.t": {
+  "en": "Company in the Corridor",
+  "ko": "회랑의 불청객"
+ },
+ "te_ecw.24.a": {
+  "en": "Open the roads, for a conference of ministers.",
+  "ko": "장관 회의를 조건으로 길을 연다."
+ },
+ "te_ecw.24.b": {
+  "en": "Keep them closed. One more winter will do it.",
+  "ko": "계속 닫아 둔다. 겨울 한 번이면 된다."
+ },
+ "te_ecw.24.d": {
+  "en": "The western half of Berlin should have given in by now. Its warehouses are fuller than they were when the roads were closed, and aircraft land there every few minutes in any weather. Our own zone has been short of steel and hard coal from the Ruhr. An American diplomat has asked ours whether it meant anything that the last statement did not mention the currency.",
+  "ko": "베를린의 서쪽 절반은 지금쯤 항복했어야 한다. 그곳의 창고는 길을 막았을 때보다 더 차 있고, 어떤 날씨에도 몇 분마다 항공기가 착륙한다. 정작 우리 점령 지구는 루르의 강철과 무연탄이 모자란다. 한 미국 외교관이 우리 외교관에게, 지난 성명에서 화폐를 언급하지 않은 것에 무슨 뜻이 있느냐고 물었다."
+ },
+ "te_ecw.24.f": {
+  "en": "The boy counted them from the roof of a house in Pankow, on the eastern side, where he was supposed to be minding his sister. He made a stroke on the chimney for each aircraft and crossed them off in fives. When it grew dark he counted the lights. His father came up to fetch the two of them and stood there for a time as well. The strokes went all the way round the chimney and had started on a second row. He told the boy that he could finish the row, and that he was not to talk about it at school.",
+  "ko": "소년은 동쪽의 판코에 있는 어느 집 지붕에서 비행기를 세었다. 원래는 여동생을 돌보고 있어야 했다. 비행기가 올 때마다 굴뚝에 금을 하나씩 긋고, 다섯이 되면 가로줄을 그었다. 어두워지자 불빛을 세었다. 아버지가 두 아이를 데리러 올라왔다가 한동안 함께 서 있었다. 금은 굴뚝을 한 바퀴 돌고 두 번째 줄이 시작되어 있었다. 아버지는 그 줄은 마저 채워도 되지만 학교에서는 이 얘기를 하지 말라고 일렀다."
+ },
+ "te_ecw.24.t": {
+  "en": "The City Still Has Coal",
+  "ko": "그 도시에는 아직 석탄이 있다"
+ },
+ "te_ecw.25.a": {
+  "en": "Bring every Skymaster we have, from anywhere.",
+  "ko": "어디에 있든 스카이마스터를 전부 끌어온다."
+ },
+ "te_ecw.25.b": {
+  "en": "Ask the Berliners to hold on with less.",
+  "ko": "베를린 시민에게 더 적은 것으로 버텨 달라고 한다."
+ },
+ "te_ecw.25.c": {
+  "en": "We have done what could be done. Bring the garrison out.",
+  "ko": "할 수 있는 일은 다 했다. 수비대를 빼낸다."
+ },
+ "te_ecw.25.d": {
+  "en": "The airlift is not carrying enough. The power station in the western sectors has coal for a week, and the hospitals have been told to choose which floors to heat. The mayor says that Berliners will put up with a good deal if they are asked and not told. The Air Force says that the aircraft exist, in Alaska, Hawaii and Japan. The Soviets have let it be known that there is coal on their side, for anyone who registers for it there.",
+  "ko": "공수만으로는 물량이 부족하다. 서방 구역의 발전소에는 석탄이 일주일 치 남았고, 병원들은 어느 층에 난방을 할지 고르라는 말을 들었다. 시장은 베를린 사람들은 통보가 아니라 부탁을 받으면 꽤 많은 것을 견뎌 낸다고 말한다. 공군은 알래스카, 하와이, 일본에 항공기가 있다고 한다. 소련은 자기들 쪽에 석탄이 있으며, 거기서 등록하는 사람은 누구든 받을 수 있다고 흘렸다."
+ },
+ "te_ecw.25.f": {
+  "en": "Instructions for households in the western sectors.\\n\\nElectricity will be supplied for four hours in each twenty-four, in two parts. The hours for your street are posted at the baker's, and may fall at night.\\nIrons and heaters are not to be used.\\nOne tree may be felled for each house, after the forester has marked it.\\nSchools will share buildings, and will keep the children in one heated room.\\nWarm halls are open until nine in the evening. Bring a cup.",
+  "ko": "서방 구역 가구를 위한 안내.\\n\\n전기는 24시간마다 4시간씩, 두 번에 나누어 공급됩니다. 거주 거리의 공급 시간은 빵집에 게시되며, 밤이 될 수도 있습니다.\\n다리미와 전열기는 사용할 수 없습니다.\\n산림관이 표시한 뒤에는 집마다 나무 한 그루를 벨 수 있습니다.\\n학교는 건물을 함께 쓰며, 아이들을 난방이 되는 교실 하나에 모읍니다.\\n난방 대피소는 저녁 9시까지 엽니다. 컵을 가져오십시오."
+ },
+ "te_ecw.25.t": {
+  "en": "Coal for a Week",
+  "ko": "일주일 치 석탄"
+ },
+ "te_ecw.26.a": {
+  "en": "Turn the column round, and call the Air Force.",
+  "ko": "행렬을 돌리고, 공군을 불러라."
+ },
+ "te_ecw.26.b": {
+  "en": "Take the bridge. The column goes through.",
+  "ko": "다리를 점령하라. 행렬은 통과한다."
+ },
+ "te_ecw.26.d": {
+  "en": "The column reached the first bridge, and the bridge was up. On the far side stood a line of Soviet trucks, parked across the road, and a colonel who said that it was under repair. He was asked for how long. General Clay's engineers can put a bridge over the river in an afternoon, and his tanks can move the trucks. Nobody on either side has fired. The column has been standing there since eleven, and the men are eating on the grass.",
+  "ko": "행렬이 첫 번째 다리에 이르렀는데, 다리가 들어 올려져 있었다. 건너편에는 소련 트럭들이 길을 가로막고 줄지어 섰고, 한 대령이 다리를 수리 중이라고 했다. 언제까지냐고 물었다. 클레이 장군의 공병은 오후 한나절이면 강에 다리를 놓을 수 있고, 전차는 트럭을 밀어낼 수 있다. 양쪽 누구도 발포하지 않았다. 행렬은 11시부터 그곳에 서 있고, 병사들은 풀밭에서 밥을 먹고 있다."
+ },
+ "te_ecw.26.f": {
+  "en": "\\\"Sir, he offered me a cigarette. I said no, and then I said yes, because it seemed worse to say no. He's from Kharkov. He was at the Elbe in forty-five and so was I, about sixty miles up. He says he has orders and I said so have I. He says his orders are to be here when I come back in the morning. I've got nineteen vehicles and he's got more than that behind the trees, I can hear the engines. I can take the bridge, sir. I'd just like somebody to say it to me in those words.\\\"",
+  "ko": "\\\"각하, 그쪽에서 담배를 권했습니다. 싫다고 했다가, 거절하는 게 더 고약해 보여서 받겠다고 했습니다. 하리코프 출신입니다. 사십오 년에 엘베강에 있었다는데, 저도 있었습니다. 60마일쯤 상류였지만요. 자기는 명령을 받았다기에 저도 그렇다고 했습니다. 아침에 제가 다시 올 때까지 거기 있으라는 게 명령이랍니다. 저한테는 차량이 열아홉 대 있고, 저쪽은 나무 뒤에 그보다 많습니다. 엔진 소리가 들립니다. 다리는 빼앗을 수 있습니다, 각하. 다만 누군가 그 말을 제게 분명히 해 주셨으면 합니다.\\\""
+ },
+ "te_ecw.26.t": {
+  "en": "The Bridge at Helmstedt",
+  "ko": "헬름슈테트의 다리"
+ },
+ "te_ecw.27.a": {
+  "en": "We said that we would stay, and we did.",
+  "ko": "우리는 남겠다고 했고, 남았다."
+ },
+ "te_ecw.27.b": {
+  "en": "Berlin was never worth a war. Build up our own half.",
+  "ko": "베를린은 전쟁을 치를 만한 곳이 아니었다. 우리 쪽 절반을 일으킨다."
+ },
+ "te_ecw.27.c": {
+  "en": "We will be a long time living this down.",
+  "ko": "이 오명은 오래도록 씻기 어려울 것이다."
+ },
+ "te_ecw.27.d": {
+  "en": "The western garrisons have left Berlin. Their last train went through the checkpoint before dawn with the blinds down, and by breakfast there were Soviet patrols on the Kurfürstendamm. The city council that had asked them to stay went with them. All of Berlin now belongs to the Soviet zone. In every capital of western Europe people are asking what an American promise is worth.",
+  "ko": "서방 수비대가 베를린을 떠났다. 마지막 열차는 동트기 전에 차양을 내린 채 검문소를 지났고, 아침 식사 시간에는 쿠르퓌르스텐담에 소련 순찰대가 있었다. 그들에게 남아 달라고 했던 시의회도 함께 떠났다. 이제 베를린 전체가 소련 점령 지구에 속한다. 서유럽의 모든 수도에서 사람들은 미국의 약속이 얼마짜리냐고 묻고 있다."
+ },
+ "te_ecw.27.d_lifted": {
+  "en": "The barriers on the autobahn went up at one minute past midnight, and the first trucks reached Berlin before breakfast with oranges on their hoods. The blockade is over. In return for lifting it, Moscow gets a meeting of foreign ministers in Paris that nobody expects to agree on anything. The aircraft will go on flying for some months, in case. Germany looks more like two countries than it did a year ago.",
+  "ko": "자정을 1분 넘기자 아우토반의 차단기가 올라갔고, 첫 트럭들이 보닛에 오렌지를 얹고 아침 식사 전에 베를린에 도착했다. 봉쇄는 끝났다. 봉쇄를 푸는 대가로 모스크바는 파리에서 외무장관 회담을 얻어 내지만, 거기서 무엇이든 합의되리라고 기대하는 사람은 없다. 항공기는 만일에 대비해 몇 달 더 비행을 계속한다. 독일은 1년 전보다 더 두 개의 나라처럼 보인다."
+ },
+ "te_ecw.27.e": {
+  "en": "One city, in one zone. The matter is closed.",
+  "ko": "한 도시, 한 점령 지구. 이 문제는 끝났다."
+ },
+ "te_ecw.27.f": {
+  "en": "She had packed the good plates and then unpacked them again, because of the weight. There was a line at the station from four in the morning, although everybody knew that the train was for soldiers and people with a paper. A sergeant was giving out chocolate from a carton, quickly, to be rid of it. When the train went, the people in the line stayed where they were for a time. Then someone said that the bakery would be opening, and they went along to the bakery and stood in that line.",
+  "ko": "그녀는 아끼는 접시들을 쌌다가 무게 때문에 다시 풀었다. 열차는 군인과 서류를 가진 사람만 탈 수 있다는 걸 모두 알면서도, 역에는 새벽 4시부터 줄이 섰다. 한 부사관이 상자에서 초콜릿을 꺼내 얼른 치워 버리려는 듯 나눠 주고 있었다. 열차가 떠난 뒤에도 줄 선 사람들은 한동안 그 자리에 있었다. 그러다 누군가 빵집이 문을 열 시간이라고 했고, 그들은 빵집으로 가서 그 줄에 섰다."
+ },
+ "te_ecw.27.f_lifted": {
+  "en": "\\\"The lights came on at midnight, all of them, the whole street, because everybody had left the switches down so as not to miss it. My little one woke up and cried. She had not seen the lamp lit before, not in the evening. My husband went out to look at the road. He came back about four and said that he had shaken hands with a truck driver from Hanover, who had a load of cucumbers, and that people were putting lilac on the cucumbers. I said that he should have brought one. He had. He had two.\\\"",
+  "ko": "\\\"자정에 불이 들어왔어요. 온 거리에 전부 다요. 다들 그 순간을 놓치지 않으려고 스위치를 내려 둔 채였거든요. 우리 막내가 깨서 울었어요. 저녁에 램프가 켜진 걸 본 적이 없었던 거예요. 남편은 길을 보러 나갔어요. 4시쯤 돌아와서는 하노버에서 온 트럭 운전사와 악수를 했다는 거예요. 오이를 싣고 왔는데 사람들이 오이에 라일락을 얹고 있었대요. 하나 가져오지 그랬느냐고 했죠. 가져왔더라고요. 두 개나.\\\""
+ },
+ "te_ecw.27.t": {
+  "en": "The Last Train From Berlin",
+  "ko": "베를린발 마지막 열차"
+ },
+ "te_ecw.3.a": {
+  "en": "Ask the British for everything they can send.",
+  "ko": "영국에 보낼 수 있는 것은 모두 보내 달라고 한다."
+ },
+ "te_ecw.3.b": {
+  "en": "This is our country. We will settle it ourselves.",
+  "ko": "여긴 우리나라다. 우리가 직접 해결한다."
+ },
+ "te_ecw.3.c": {
+  "en": "Offer an amnesty, and seats in the government.",
+  "ko": "사면과 정부 내 의석을 제안한다."
+ },
+ "te_ecw.3.d": {
+  "en": "The men who fought the Germans in the hills of Greece have gone back to them. In March they burned a police post at Litochoro on the night before the election. Now their bands have one command and call themselves the Democratic Army. They hold villages from the Albanian border to the Peloponnese, and at night they hold the roads. Our army is short of trucks, boots and officers who trust each other. The British still pay for most of it.",
+  "ko": "그리스의 산악에서 독일군과 싸웠던 사람들이 산으로 돌아갔다. 3월, 그들은 선거 전날 밤 리토호로의 경찰 초소를 불태웠다. 이제 그들의 부대는 하나의 지휘부를 두고 스스로를 민주군이라 부른다. 그들은 알바니아 국경에서 펠로폰네소스까지 마을들을 장악하고, 밤에는 도로를 장악한다. 우리 군대는 트럭도, 군화도, 서로를 믿는 장교도 모자라다. 비용의 대부분은 아직도 영국이 댄다."
+ },
+ "te_ecw.3.f": {
+  "en": "Kept by the schoolmaster of a village above Karpenisi.\\n\\nMonday. The gendarmes came and asked who had fed the others on Sunday.\\nTuesday. No school. The stove wood has been taken, I did not see by whom.\\nThursday. The others came down. They asked who had talked to the gendarmes. They were polite and paid for the bread.\\nFriday. The priest's two nephews left. One took the road to the town and one the path to the ridge. Their mother walked with each of them as far as the bridge.\\nSunday. Eleven at church.",
+  "ko": "카르페니시 위쪽 어느 마을의 교사가 적은 기록.\\n\\n월요일. 헌병들이 와서 일요일에 저쪽 사람들에게 누가 밥을 주었느냐고 물었다.\\n화요일. 휴교. 난로 땔감이 없어졌는데, 누가 가져갔는지는 보지 못했다.\\n목요일. 저쪽 사람들이 내려왔다. 누가 헌병들에게 말했느냐고 물었다. 그들은 공손했고 빵값을 치렀다.\\n금요일. 신부의 조카 둘이 떠났다. 하나는 읍내로 가는 길로, 하나는 능선으로 가는 오솔길로 갔다. 어머니는 다리까지 한 아이씩 따라 걸었다.\\n일요일. 교회에 열한 명."
+ },
+ "te_ecw.3.t": {
+  "en": "The Mountains Again",
+  "ko": "다시 산으로"
+ },
+ "te_ecw.4.a": {
+  "en": "Send what he asks for. Leave the bells behind.",
+  "ko": "달라는 것을 보내라. 방울은 두고 가라."
+ },
+ "te_ecw.4.b": {
+  "en": "Close the border. This is not our war.",
+  "ko": "국경을 닫는다. 이건 우리 전쟁이 아니다."
+ },
+ "te_ecw.4.d": {
+  "en": "A colonel of the Greek partisans has crossed the mountains to see us. He asks for rifles, mortars, boots, and a place on our side of the border where wounded men can lie. Greece's government is a friend of the British and claims a piece of more than one of its neighbors. If the partisans win, the whole peninsula will be in the hands of friends. If anyone counts the mules, the United Nations will hear of it.",
+  "ko": "그리스 빨치산의 한 대령이 산을 넘어 우리를 찾아왔다. 그는 소총, 박격포, 군화, 그리고 부상자를 눕힐 수 있는 국경 이쪽의 장소를 요청한다. 그리스 정부는 영국의 친구이며 이웃 나라 여럿의 땅을 일부 요구하고 있다. 빨치산이 이기면 반도 전체가 우호 세력의 손에 들어온다. 누군가 노새를 세기라도 하면 국제 연합이 알게 될 것이다."
+ },
+ "te_ecw.4.f": {
+  "en": "Received at the frontier depot, for onward carriage by night:\\n\\nRifles, captured German, 400, cleaned.\\nCartridges for the same, 60 cases, of which 4 damp.\\nMortars, 6. The sights are to follow.\\nBoots, 700 pairs, all of one size through an error at the factory.\\nMules, 85. The drivers are to be told to take off the bells.\\nReturning the same way: stretcher cases, 31, for the hospital. No list of names is to be kept.",
+  "ko": "국경 보급소 수령 물품, 야간에 계속 운반할 것.\\n\\n노획한 독일제 소총 400정, 손질 완료.\\n위 소총용 탄약 60상자, 그중 4상자는 습기를 먹음.\\n박격포 6문. 조준기는 추후 발송.\\n군화 700켤레, 공장 착오로 전부 같은 치수.\\n노새 85마리. 몰이꾼에게 방울을 떼라고 할 것.\\n같은 길로 돌려보내는 것: 병원으로 갈 들것 환자 31명. 명단은 남기지 말 것."
+ },
+ "te_ecw.4.t": {
+  "en": "Mules at the Border",
+  "ko": "국경의 노새"
+ },
+ "te_ecw.5.a": {
+  "en": "Tell Washington. We go, and they come.",
+  "ko": "워싱턴에 알려라. 우리는 가고, 그들이 온다."
+ },
+ "te_ecw.5.b": {
+  "en": "We gave Greece our word. Find the money.",
+  "ko": "우리는 그리스에 약속했다. 돈을 마련해라."
+ },
+ "te_ecw.5.c": {
+  "en": "Tell Athens that the last ship has sailed.",
+  "ko": "아테네에 마지막 배가 떠났다고 전한다."
+ },
+ "te_ecw.5.d": {
+  "en": "The Treasury has done the sum again. We have paid for the Greek army and much of the Greek state since 1944, and we are borrowing the dollars to do it. This winter our own factories have stood idle for want of coal. The chancellor wants the payments to stop at the end of March. The Foreign Office asks for one thing first, which is that the Americans be told in time to take our place.",
+  "ko": "재무부가 다시 셈을 해 보았다. 우리는 1944년 이후 그리스 군대와 그리스 국가 살림의 상당 부분을 대 왔고, 그러기 위해 달러를 빌리고 있다. 올겨울에는 우리 공장들이 석탄이 없어 멈춰 섰다. 재무장관은 3월 말에 지급을 끊고 싶어 한다. 영국 외무부는 먼저 한 가지를 요청한다. 미국이 우리 자리를 이어받을 수 있도록 제때 알려 달라는 것이다."
+ },
+ "te_ecw.5.f": {
+  "en": "\\\"Look, I have been to Athens. I know what it's like there. But I have also got a letter from a woman in Stepney who has been cooking on a primus since the bomb took her kitchen, and she wants to know when. She doesn't say it nastily. She just wants to know when. And I am to write back that there's forty thousand of our lads sat in Greece and we're buying the Greeks' boots as well? No. Let somebody else buy the boots for a bit. The Americans have got boots.\\\"",
+  "ko": "\\\"이봐요, 나도 아테네에 가 봤습니다. 거기 사정이 어떤지는 알아요. 하지만 스테프니의 한 부인이 보낸 편지도 받았습니다. 폭탄에 부엌이 날아간 뒤로 휴대용 석유 버너에 밥을 짓고 있는데, 언제냐고 묻더군요. 고약하게 말하지도 않아요. 그저 언제인지 알고 싶은 겁니다. 그런데 우리 젊은이 4만 명이 그리스에 주저앉아 있고 그리스인들 군화까지 우리가 사 주고 있다고 답장하란 말입니까? 안 됩니다. 한동안 군화는 다른 사람이 사 주라고 합시다. 미국인들한테는 군화가 있잖아요.\\\""
+ },
+ "te_ecw.5.t": {
+  "en": "A Note for Washington",
+  "ko": "워싱턴에 보내는 각서"
+ },
+ "te_ecw.6.a": {
+  "en": "Help Greece, Turkey, and any free people under pressure.",
+  "ko": "그리스와 튀르키예, 그리고 압박받는 모든 자유 국민을 돕는다."
+ },
+ "te_ecw.6.b": {
+  "en": "Help Greece, this once, and promise nothing more.",
+  "ko": "이번 한 번만 그리스를 돕고, 그 이상은 약속하지 않는다."
+ },
+ "te_ecw.6.c": {
+  "en": "No. We are not the world's policeman.",
+  "ko": "안 된다. 우리는 세계의 경찰이 아니다."
+ },
+ "te_ecw.6.d": {
+  "en": "The Greek army is losing its war with the partisans, and nobody is paying its bills. The State Department thinks that Greece could fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "ko": "그리스 군대가 빨치산과의 전쟁에서 지고 있고, 그 비용을 대는 곳이 아무 데도 없다. 국무부는 그리스가 몇 달 안에 무너질 수 있으며, 세 방면에 적을 둔 튀르키예도 오래 버티지 못할 것이라고 본다. 국무부는 4억 달러와, 그 돈의 사용을 감독할 미국 장교들을 요청한다. 의회는 감세를 하라고 뽑힌 의회다. 한 상원의원은 대통령에게 직접 그곳에 가서 온 나라를 겁주라고 조언한다."
+ },
+ "te_ecw.6.d_british": {
+  "en": "The British ambassador has handed in a note. His government will stop paying for Greece, whose army is losing its war with the partisans. The State Department thinks that Greece could then fall within months, and that Turkey would not hold out long with enemies on three sides. It asks for 400 million dollars and for American officers to say how it is spent. Congress was elected to cut taxes. A senator advises the president to go there himself and frighten the country.",
+  "ko": "영국 대사가 각서를 전달했다. 영국 정부는 그리스에 대한 지급을 중단하겠다고 하며, 그리스 군대는 빨치산과의 전쟁에서 지고 있다. 국무부는 그렇게 되면 그리스가 몇 달 안에 무너질 수 있고, 세 방면에 적을 둔 튀르키예도 오래 버티지 못할 것이라고 본다. 국무부는 4억 달러와, 그 돈의 사용을 감독할 미국 장교들을 요청한다. 의회는 감세를 하라고 뽑힌 의회다. 한 상원의원은 대통령에게 직접 그곳에 가서 온 나라를 겁주라고 조언한다."
+ },
+ "te_ecw.6.f": {
+  "en": "Remarks heard on the platform at Union Station, Washington, on a wet morning.\\n\\n\\\"If it's Greece this year, what is it next year? I'm only asking what comes after Greece.\\\"\\n\\\"My brother's in Salonika with the relief people. He says the villages are empty from the river up.\\\"\\n\\\"They put me out in thirty-nine for saying we should stay out of it. I still say it.\\\"\\n\\\"Well, somebody has to. You've seen the pictures. I don't see who else there is.\\\"",
+  "ko": "비 오는 아침, 워싱턴 유니언역 승강장에서 들린 말.\\n\\n\\\"올해가 그리스면 내년은 어디겠어? 난 그저 그리스 다음이 뭐냐고 묻는 거야.\\\"\\n\\\"내 동생이 구호 단체 사람들과 살로니카에 있어. 강 위쪽부터는 마을이 텅 비었대.\\\"\\n\\\"서른아홉 해에 거기 끼지 말자고 했다가 쫓겨났지. 지금도 같은 말이야.\\\"\\n\\\"뭐, 누군가는 해야지. 사진 봤잖아. 달리 누가 있는지 모르겠어.\\\""
+ },
+ "te_ecw.6.t": {
+  "en": "Two Countries on a Map",
+  "ko": "지도 위의 두 나라"
+ },
+ "te_ecw.7.a": {
+  "en": "Accept, and show the general our barracks.",
+  "ko": "받아들이고, 장군에게 우리 병영을 보여 준다."
+ },
+ "te_ecw.7.b": {
+  "en": "Thank them, and go on belonging to nobody.",
+  "ko": "고맙다고 하고, 계속 누구의 편에도 서지 않는다."
+ },
+ "te_ecw.7.d": {
+  "en": "The Americans want to help us as well as the Greeks. They offer money for tanks, airfields and roads that can carry both. Since 1945 Moscow has asked for bases on the Straits and for two of our eastern provinces. We kept out of the last war by belonging to nobody until it was nearly over. An American general is waiting in Ankara with a list, and he would like to see our barracks.",
+  "ko": "미국은 그리스뿐 아니라 우리도 돕고 싶어 한다. 그들은 전차와 비행장, 그리고 둘 다 지나다닐 수 있는 도로를 위한 자금을 제안한다. 1945년 이래 모스크바는 해협의 기지와 우리 동부의 두 지방을 요구해 왔다. 우리는 지난 전쟁이 거의 끝날 때까지 누구의 편에도 서지 않음으로써 전쟁을 피했다. 한 미국 장군이 목록을 들고 앙카라에서 기다리고 있으며, 우리 병영을 보고 싶어 한다."
+ },
+ "te_ecw.7.f": {
+  "en": "The general asked to see the horses first, which surprised everyone. He walked the whole line and picked up feet. At the end of it he took off his gloves and said that he had been a cavalryman, and that he was sorry to be the one to say this. Then he showed our colonel a photograph of a truck. The colonel studied it for some time and asked how it did on ice. The general said badly, but no worse than the men. They went in to lunch together, and the grooms led the horses back.",
+  "ko": "장군은 먼저 말부터 보자고 해서 모두를 놀라게 했다. 그는 말들이 선 줄을 끝까지 걸으며 발굽을 들어 보았다. 다 본 뒤에는 장갑을 벗고, 자신도 기병 출신이며 이런 말을 하게 되어 유감이라고 했다. 그러고는 우리 대령에게 트럭 사진 한 장을 보여 주었다. 대령은 한참 들여다보더니 빙판에서는 어떠냐고 물었다. 장군은 형편없지만 사람보다 못하지는 않다고 했다. 두 사람은 함께 점심을 먹으러 들어갔고, 마부들은 말을 끌고 돌아갔다."
+ },
+ "te_ecw.7.t": {
+  "en": "Money for the Straits",
+  "ko": "해협을 위한 자금"
+ },
+ "te_ecw.8.a": {
+  "en": "Sign. There has been enough of this.",
+  "ko": "서명한다. 이런 일은 이제 지긋지긋하다."
+ },
+ "te_ecw.8.b": {
+  "en": "Break off the talks. We can win this war.",
+  "ko": "회담을 결렬시킨다. 이 전쟁은 이길 수 있다."
+ },
+ "te_ecw.8.d": {
+  "en": "Three men from the government have met three from the partisans in a schoolhouse that neither side holds. The partisans will hand over their heavy weapons for an amnesty, an election, and the Ministries of Justice and Labor. Nobody would be tried for what was done in the war. Our generals say that the other side is asking because it is tired. Its men say the same of ours.",
+  "ko": "정부 측 세 사람이 어느 쪽도 장악하지 않은 학교 건물에서 빨치산 측 세 사람을 만났다. 빨치산은 사면, 선거, 그리고 법무부와 노동부를 대가로 중화기를 넘기겠다고 한다. 전쟁 중에 한 일로는 아무도 재판받지 않게 된다. 우리 장군들은 저쪽이 지쳐서 요청하는 것이라고 말한다. 저쪽 사람들도 우리를 두고 같은 말을 한다."
+ },
+ "te_ecw.8.f": {
+  "en": "Both delegations were seated on benches made for children of eight, because there were no others. The government's lawyer had to turn sideways to write. Someone had left a map of the world on the wall with the empires in different colors, and during the long silences several of the men looked at it. The youngest of the partisans asked if he might smoke. It turned out that nobody had tobacco but the colonel. He put his tin in the middle of the table and left it open. They worked until the light went, and agreed on the first four articles out of eleven.",
+  "ko": "다른 의자가 없어 두 대표단 모두 여덟 살 아이용 긴 의자에 앉았다. 정부 측 변호사는 글을 쓰려면 몸을 옆으로 틀어야 했다. 벽에는 제국들이 색색으로 칠해진 세계 지도가 남아 있었고, 긴 침묵이 흐를 때면 몇 사람이 그것을 바라보았다. 빨치산 중 가장 젊은 이가 담배를 피워도 되겠느냐고 물었다. 알고 보니 담배를 가진 사람은 대령뿐이었다. 그는 담뱃갑을 탁자 한가운데에 놓고 열어 두었다. 그들은 해가 질 때까지 협의하여 열한 개 조항 가운데 앞의 네 개에 합의했다."
+ },
+ "te_ecw.8.t": {
+  "en": "A Schoolhouse Between the Lines",
+  "ko": "전선 사이의 학교"
+ },
+ "te_ecw.9.a": {
+  "en": "Open the camps. Let them go home.",
+  "ko": "수용소를 열어라. 집으로 보내 준다."
+ },
+ "te_ecw.9.b": {
+  "en": "They go home when they have signed.",
+  "ko": "서명하면 집에 간다."
+ },
+ "te_ecw.9.d": {
+  "en": "The last of the partisans have crossed the northern border or come down with their hands up, and the army holds the peaks of Grammos and Vitsi. A tenth of the country has been driven from home. The islands are full of prisoners, and many of them were never charged with anything. The generals want to keep them there until they sign a paper giving up their opinions. The opposition wants them sent home in time for the olives.",
+  "ko": "마지막 빨치산들이 북쪽 국경을 넘거나 두 손을 들고 내려왔고, 군대가 그라모스와 비치의 봉우리를 장악했다. 나라의 10분의 1이 집에서 쫓겨났다. 섬들은 수감자로 가득하며, 그중 다수는 아무 혐의도 받은 적이 없다. 장군들은 신념을 버린다는 서류에 서명할 때까지 그들을 그곳에 잡아 두고 싶어 한다. 야당은 올리브 수확 때에 맞춰 집으로 돌려보내기를 원한다."
+ },
+ "te_ecw.9.f": {
+  "en": "To the commander of the camp, through the censor. I am the mother of number 4,117. I am told that he may leave if he signs, and that he does not sign. He was always so, from a small child, and I ask you not to think it is rudeness. His father is dead and I have forty trees. If you will let him home for the harvest I will answer for him myself, and he can go on having his opinions where I can see him. I cannot write, and the notary has put this down as I said it.",
+  "ko": "수용소장님께, 검열관을 거쳐. 저는 4,117번의 어미입니다. 아들이 서명하면 나갈 수 있는데 서명을 안 한다고 들었습니다. 어릴 적부터 늘 그랬으니 무례하게 여기지 말아 주십시오. 아비는 죽었고 제게는 나무가 마흔 그루 있습니다. 수확 때 아들을 집에 보내 주시면 제가 직접 책임지겠습니다. 그 애는 제 눈앞에서 제 생각을 계속 품고 있으면 됩니다. 저는 글을 쓸 줄 몰라 공증인이 제가 말한 대로 받아 적었습니다."
+ },
+ "te_ecw.9.t": {
+  "en": "Grammos Is Quiet",
+  "ko": "고요한 그라모스"
+ },
+ "te_ecw.92.a": {
+  "en": "Stop it. No dollars for Communists.",
+  "ko": "중단한다. 공산주의자에게 줄 달러는 없다."
+ },
+ "te_ecw.92.b": {
+  "en": "Pay the ones that keep out of the Soviet camp.",
+  "ko": "소련 진영에 들지 않는 나라에는 지급한다."
+ },
+ "te_ecw.92.c": {
+  "en": "People there are still hungry. Keep paying.",
+  "ko": "그곳 사람들은 아직 굶주린다. 계속 지급한다."
+ },
+ "te_ecw.92.d": {
+  "en": "[SCOPE.sCountry('te_ecw_red_member').GetName] had another government when it joined the recovery program. It has a Communist one now, and our wheat and machines still arrive there. Nothing in the program says what kind of government a member may have. Some senators want the money stopped for every member that goes this way. The State Department would go on paying those that keep out of the Soviet camp, because the money gives them a reason to.",
+  "ko": "[SCOPE.sCountry('te_ecw_red_member').GetName]에는 부흥 계획에 참여할 때와는 다른 정부가 있었다. 지금은 공산주의 정부가 들어섰는데, 우리의 밀과 기계는 여전히 그곳에 도착한다. 계획의 어디에도 회원국이 어떤 정부를 두어야 하는지는 적혀 있지 않다. 일부 상원의원은 이런 길로 가는 모든 회원국에 대한 자금을 끊기를 원한다. 국무부는 소련 진영에 들지 않는 나라에는 계속 지급하려 한다. 돈이 그럴 이유가 되어 주기 때문이다."
+ },
+ "te_ecw.92.f": {
+  "en": "The senator had brought a can. He set it on the table in front of the witness and asked him to read the label into the record. The witness read it. Evaporated milk, from Wisconsin, a gift of the American people. The senator asked who was drinking it. Children, the witness said, as far as he knew, in the mornings, at school. The senator asked if there was a portrait on the wall of the school. The witness said that he had been in schools in eleven countries and there had been one in all of them. The stenographer asked them both to speak up. An assistant took the can away and put it on the windowsill with the others.",
+  "ko": "상원의원은 깡통을 하나 들고 왔다. 그는 증인 앞 탁자에 그것을 내려놓고 상표를 읽어 속기록에 남겨 달라고 했다. 증인은 읽었다. 위스콘신산 무가당 연유, 미국 국민의 선물. 상원의원은 누가 이것을 마시느냐고 물었다. 증인은 자기가 아는 한 아이들이, 아침에, 학교에서 마신다고 답했다. 상원의원은 학교 벽에 초상화가 걸려 있느냐고 물었다. 증인은 열한 나라의 학교에 가 보았는데, 모든 학교에 하나씩 있었다고 말했다. 속기사가 두 사람 모두 크게 말해 달라고 했다. 보좌관이 깡통을 가져다가 창턱의 다른 깡통들 곁에 놓았다."
+ },
+ "te_ecw.92.t": {
+  "en": "Milk for the Comrades",
+  "ko": "동지들에게 보내는 우유"
+ },
+ "te_ecw_ahead": {
+  "en": "Ahead After Ten Years",
+  "ko": "10년 뒤의 우세"
+ },
+ "te_ecw_ahead_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly our way.",
+  "ko": "그리스, 유럽의 부흥, 베를린, 한국은 대체로 우리에게 유리하게 흘러갔습니다."
+ },
+ "te_ecw_aid_as_arms": {
+  "en": "Aid for the Army",
+  "ko": "육군을 위한 원조"
+ },
+ "te_ecw_aid_as_arms_desc": {
+  "en": "American aid now comes as tanks, guns and instructors.",
+  "ko": "미국의 원조는 이제 전차, 대포, 교관의 형태로 들어옵니다."
+ },
+ "te_ecw_aid_orders": {
+  "en": "Orders for Europe",
+  "ko": "유럽을 위한 주문"
+ },
+ "te_ecw_aid_orders_desc": {
+  "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
+  "ko": "우리가 유럽에 주는 돈의 상당 부분은 우리 공장의 물품을 사는 데 쓰입니다."
+ },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ko": "#title 종료 시:#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ko": "#title 종료 조건:\\n#!"
+ },
+ "te_ecw_aid_to_debts": {
+  "en": "Aid for the Debt",
+  "ko": "부채를 위한 원조"
+ },
+ "te_ecw_aid_to_debts_desc": {
+  "en": "American aid is paying down what the state owes.",
+  "ko": "미국의 원조가 국가의 빚을 갚아 나가고 있습니다."
+ },
+ "te_ecw_aid_to_homes": {
+  "en": "Aid for Homes and Food",
+  "ko": "주거와 식량을 위한 원조"
+ },
+ "te_ecw_aid_to_homes_desc": {
+  "en": "American aid is paying for houses, flour and medicine.",
+  "ko": "미국의 원조가 주택, 밀가루, 의약품의 비용을 대고 있습니다."
+ },
+ "te_ecw_aid_to_industry": {
+  "en": "Aid for Power and Steel",
+  "ko": "전력과 강철을 위한 원조"
+ },
+ "te_ecw_aid_to_industry_desc": {
+  "en": "American aid is paying for power stations, rolling mills and machine tools.",
+  "ko": "미국의 원조가 발전소, 압연 공장, 전동 공구의 비용을 대고 있습니다."
+ },
+ "te_ecw_arms_over_the_border": {
+  "en": "Arms for the Partisans",
+  "ko": "빨치산에게 보내는 무기"
+ },
+ "te_ecw_arms_over_the_border_desc": {
+  "en": "We are arming the Greek partisans over the mountains.",
+  "ko": "우리는 산 너머 그리스 빨치산을 무장시키고 있습니다."
+ },
+ "te_ecw_army_first": {
+  "en": "The Army First",
+  "ko": "군대 우선"
+ },
+ "te_ecw_army_first_desc": {
+  "en": "The army takes what it needs before anyone else.",
+  "ko": "군대가 누구보다 먼저 필요한 것을 가져갑니다."
+ },
+ "te_ecw_behind": {
+  "en": "Behind After Ten Years",
+  "ko": "10년 뒤의 열세"
+ },
+ "te_ecw_behind_desc": {
+  "en": "Greece, the recovery of Europe, Berlin and Korea went mostly the other power's way.",
+  "ko": "그리스, 유럽의 부흥, 베를린, 한국은 대체로 상대 강대국에 유리하게 흘러갔습니다."
+ },
+ "te_ecw_berlin_held": {
+  "en": "Berlin Held",
+  "ko": "지켜 낸 베를린"
+ },
+ "te_ecw_berlin_held_desc": {
+  "en": "The western powers supplied half of Berlin by air until the blockade was lifted.",
+  "ko": "서방 국가들은 봉쇄가 풀릴 때까지 베를린의 절반에 공중으로 보급했습니다."
+ },
+ "te_ecw_berlin_left": {
+  "en": "Berlin Given Up",
+  "ko": "포기한 베를린"
+ },
+ "te_ecw_berlin_left_desc": {
+  "en": "The western powers have left Berlin.",
+  "ko": "서방 국가들이 베를린을 떠났습니다."
+ },
+ "te_ecw_berlin_won": {
+  "en": "All of Berlin",
+  "ko": "베를린 전체"
+ },
+ "te_ecw_berlin_won_desc": {
+  "en": "The western powers have left Berlin to us.",
+  "ko": "서방 국가들은 베를린을 우리에게 남겨 두고 떠났습니다."
+ },
+ "te_ecw_books_opened": {
+  "en": "Our Accounts in Paris",
+  "ko": "파리에 내놓은 장부"
+ },
+ "te_ecw_books_opened_desc": {
+  "en": "We have shown our accounts to capitalist governments, and the party does not like it.",
+  "ko": "우리는 자본주의 정부들에게 장부를 보여 주었고, 당은 이를 달가워하지 않습니다."
+ },
+ "te_ecw_burden_kept": {
+  "en": "Money Spent Abroad",
+  "ko": "해외에 쓰는 돈"
+ },
+ "te_ecw_burden_kept_desc": {
+  "en": "We are paying for a commitment abroad while people at home go short.",
+  "ko": "국내의 국민이 부족하게 지내는 동안 우리는 해외의 약속에 돈을 대고 있습니다."
+ },
+ "te_ecw_burden_put_down": {
+  "en": "Money Kept at Home",
+  "ko": "국내에 남긴 돈"
+ },
+ "te_ecw_burden_put_down_desc": {
+  "en": "We have stopped paying for another country's needs.",
+  "ko": "우리는 다른 나라의 필요를 위해 돈을 대는 일을 그만두었습니다."
+ },
+ "te_ecw_camp_besieged": {
+  "en": "Answer to Fulton",
+  "ko": "풀턴에 대한 답변"
+ },
+ "te_ecw_camp_besieged_desc": {
+  "en": "We have told our people that Churchill called for a war against them.",
+  "ko": "우리는 국민에게 처칠이 그들을 상대로 한 전쟁을 부르짖었다고 알렸습니다."
+ },
+ "te_ecw_convoy_turned": {
+  "en": "The Column Turned Back",
+  "ko": "돌아선 행렬"
+ },
+ "te_ecw_convoy_turned_desc": {
+  "en": "We sent an armed column to Berlin, and it turned round at the first bridge.",
+  "ko": "우리는 베를린으로 무장 행렬을 보냈지만, 첫 번째 다리에서 돌아섰습니다."
+ },
+ "te_ecw_counter_blockade_button": {
+  "en": "Stop Goods for the East",
+  "ko": "동쪽행 상품 차단"
+ },
+ "te_ecw_counter_blockade_button_desc": {
+  "en": "Keep steel, coal and machines from the Ruhr out of the Soviet zone. Moscow then thinks about lifting the blockade once stocks in Berlin reach 65 and not 80.",
+  "ko": "루르의 강철, 석탄, 기계가 소련 점령 지구에 들어가지 못하게 합니다. 그러면 모스크바는 베를린의 비축량이 80이 아니라 65에 이를 때 봉쇄 해제를 검토합니다."
+ },
+ "te_ecw_crete": {
+  "en": "A Government on Crete",
+  "ko": "크레타의 정부"
+ },
+ "te_ecw_crete_desc": {
+  "en": "The government has fled to Crete and rules little else.",
+  "ko": "정부는 크레타로 피신했고, 그 밖의 지역은 거의 다스리지 못합니다."
+ },
+ "te_ecw_doctrine": {
+  "en": "The Truman Doctrine",
+  "ko": "트루먼 독트린"
+ },
+ "te_ecw_doctrine_desc": {
+  "en": "We have promised to support free peoples who resist being taken over.",
+  "ko": "우리는 지배당하기를 거부하는 자유 국민을 지원하겠다고 약속했습니다."
+ },
+ "te_ecw_eastern_mark": {
+  "en": "A Mark for the East",
+  "ko": "동쪽의 마르크"
+ },
+ "te_ecw_eastern_mark_desc": {
+  "en": "The Soviet zone has a currency of its own.",
+  "ko": "소련 점령 지구는 자체 통화를 갖게 되었습니다."
+ },
+ "te_ecw_eastern_trade_cut": {
+  "en": "Moscow’s Displeasure",
+  "ko": "모스크바의 노여움"
+ },
+ "te_ecw_eastern_trade_cut_desc": {
+  "en": "The Soviet Union has cut its trade with us because we took American aid.",
+  "ko": "우리가 미국의 원조를 받아들였다는 이유로 소련이 우리와의 무역을 끊었습니다."
+ },
+ "te_ecw_firm_line": {
+  "en": "Patience and Firmness",
+  "ko": "인내와 단호함"
+ },
+ "te_ecw_firm_line_desc": {
+  "en": "We have told our embassies to give no ground to Moscow, and not to raise their voices.",
+  "ko": "우리는 대사관들에 모스크바에 한 치도 양보하지 말되 목소리를 높이지도 말라고 지시했습니다."
+ },
+ "te_ecw_front_bar": {
+  "en": "The Government's Hold on Greece",
+  "ko": "정부의 그리스 장악력"
+ },
+ "te_ecw_front_bar_desc": {
+  "en": "At 100 the government has won the war. At 0 it has lost it.",
+  "ko": "100이면 정부가 전쟁에서 승리한 것이고, 0이면 패배한 것입니다."
+ },
+ "te_ecw_goods_stopped": {
+  "en": "Goods Stopped at the Border",
+  "ko": "국경에서 멈춘 물자"
+ },
+ "te_ecw_goods_stopped_desc": {
+  "en": "The western powers have stopped sending us steel, coal and machines.",
+  "ko": "서방 국가들이 우리에게 강철, 석탄, 기계를 보내는 것을 중단했습니다."
+ },
+ "te_ecw_greek_amnesty": {
+  "en": "The Camps Opened",
+  "ko": "수용소 개방"
+ },
+ "te_ecw_greek_amnesty_desc": {
+  "en": "We have let the prisoners of the civil war go home.",
+  "ko": "우리는 내전 포로들을 집으로 돌려보냈습니다."
+ },
+ "te_ecw_greek_camps": {
+  "en": "The Prison Islands",
+  "ko": "감옥의 섬들"
+ },
+ "te_ecw_greek_camps_desc": {
+  "en": "We hold the prisoners of the civil war on the islands until they renounce their opinions.",
+  "ko": "우리는 내전 포로들이 자신의 신념을 버릴 때까지 섬에 가두어 둡니다."
+ },
+ "te_ecw_greek_coalition": {
+  "en": "Both Sides in One Cabinet",
+  "ko": "한 내각에 모인 양측"
+ },
+ "te_ecw_greek_coalition_desc": {
+  "en": "Ministers who fought each other in the mountains now share a government.",
+  "ko": "산속에서 서로 싸웠던 장관들이 이제 한 정부를 함께 이끕니다."
+ },
+ "te_ecw_greek_talks_button": {
+  "en": "Offer Talks",
+  "ko": "회담 제안"
+ },
+ "te_ecw_greek_talks_button_desc": {
+  "en": "Ask the partisans for their terms. We decide on them within a week or so.",
+  "ko": "빨치산에게 조건을 묻습니다. 일주일 남짓 안에 조건에 대해 결정합니다."
+ },
+ "te_ecw_greek_talks_header": {
+  "en": "#title Will be settled when:\\n#!",
+  "ko": "#title 타결 조건:\\n#!"
+ },
+ "te_ecw_harass_button": {
+  "en": "Send Fighters Into the Corridors",
+  "ko": "회랑에 전투기 투입"
+ },
+ "te_ecw_harass_button_desc": {
+  "en": "Fly close to the American transports. The United States decides how to answer.",
+  "ko": "미국 수송기 가까이에서 비행합니다. 대응 방식은 미국이 결정합니다."
+ },
+ "te_ecw_lean_winter": {
+  "en": "Four Hours of Light a Day",
+  "ko": "하루 네 시간의 불빛"
+ },
+ "te_ecw_lean_winter_desc": {
+  "en": "Germans in the American zone share their coal and food with Berlin.",
+  "ko": "미국 점령 지구의 독일인들이 석탄과 식량을 베를린과 나눕니다."
+ },
+ "te_ecw_lift_blockade_button": {
+  "en": "Lift the Blockade",
+  "ko": "봉쇄 해제"
+ },
+ "te_ecw_lift_blockade_button_desc": {
+  "en": "Open the roads, railways and canals again.",
+  "ko": "도로, 철도, 운하를 다시 엽니다."
+ },
+ "te_ecw_more_aircraft_button": {
+  "en": "Send More Aircraft",
+  "ko": "항공기 증파"
+ },
+ "te_ecw_more_aircraft_button_desc": {
+  "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
+  "ko": "공수를 한 단계 올려 비축량이 매달 4포인트 더 늘어나게 합니다. 봉쇄가 이어지는 동안 각 단계의 비용을 냅니다."
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "ko": "새 마르크"
+ },
+ "te_ecw_new_money_desc": {
+  "en": "The new mark has brought goods out of the cellars and into the shops.",
+  "ko": "새 마르크화가 지하실에 있던 물건들을 상점으로 끌어냈습니다."
+ },
+ "te_ecw_no_terms": {
+  "en": "No Terms With the Partisans",
+  "ko": "빨치산과의 타협은 없다"
+ },
+ "te_ecw_no_terms_desc": {
+  "en": "We have refused the partisans' terms.",
+  "ko": "우리는 빨치산의 조건을 거부했습니다."
+ },
+ "te_ecw_offensive": {
+  "en": "An Offensive in the Mountains",
+  "ko": "산악 지대 공세"
+ },
+ "te_ecw_offensive_button": {
+  "en": "Clear a Range",
+  "ko": "산맥 소탕"
+ },
+ "te_ecw_offensive_button_desc": {
+  "en": "Send the army into one part of the mountains until the partisans have left it. Our military goods cost more for six months.",
+  "ko": "빨치산이 떠날 때까지 산악의 한 지역에 군대를 투입합니다. 6개월 동안 우리의 군용품 비용이 늘어납니다."
+ },
+ "te_ecw_offensive_desc": {
+  "en": "The army is clearing a mountain range, village by village.",
+  "ko": "육군이 산맥을 마을 하나하나 소탕하고 있습니다."
+ },
+ "te_ecw_old_allies": {
+  "en": "Allies of Last Year",
+  "ko": "작년의 동맹"
+ },
+ "te_ecw_old_allies_desc": {
+  "en": "We still trade and talk with Moscow as we did during the war.",
+  "ko": "우리는 전쟁 때처럼 여전히 모스크바와 교역하고 대화합니다."
+ },
+ "te_ecw_old_money": {
+  "en": "Money Nobody Wants",
+  "ko": "아무도 원치 않는 돈"
+ },
+ "te_ecw_old_money_desc": {
+  "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
+  "ko": "상인들은 물건을 계산대 밑에 감춰 두고 담배를 달라고 합니다."
+ },
+ "te_ecw_own_counsel": {
+  "en": "Our Own Counsel",
+  "ko": "우리의 판단대로"
+ },
+ "te_ecw_own_counsel_desc": {
+  "en": "We keep our own counsel, and have promised nobody anything.",
+  "ko": "우리는 우리의 판단을 따르며, 누구에게도 아무것도 약속하지 않았습니다."
+ },
+ "te_ecw_parade": {
+  "en": "Maneuvers",
+  "ko": "기동 훈련"
+ },
+ "te_ecw_parade_button": {
+  "en": "Show Our Strength",
+  "ko": "힘 과시"
+ },
+ "te_ecw_parade_button_desc": {
+  "en": "Hold maneuvers where the other power can see them. It raises our prestige and costs our army money for two years.",
+  "ko": "상대 강대국이 볼 수 있는 곳에서 기동 훈련을 합니다. 우리의 위신이 오르고, 2년 동안 육군에 비용이 듭니다."
+ },
+ "te_ecw_parade_desc": {
+  "en": "We have held maneuvers where the other power could see them.",
+  "ko": "우리는 상대 강대국이 볼 수 있는 곳에서 기동 훈련을 했습니다."
+ },
+ "te_ecw_party_unsure": {
+  "en": "A Softer Line",
+  "ko": "완화된 노선"
+ },
+ "te_ecw_party_unsure_desc": {
+  "en": "Party members have heard one line and then its opposite.",
+  "ko": "당원들은 한 노선을 듣고 나서 정반대의 노선을 들었습니다."
+ },
+ "te_ecw_quarrel_settled": {
+  "en": "The Quarrel Settled",
+  "ko": "해소된 다툼"
+ },
+ "te_ecw_quarrel_settled_desc": {
+  "en": "The United States and the Soviet Union have learned to live beside each other.",
+  "ko": "미국과 소련은 서로 곁에서 살아가는 법을 배웠습니다."
+ },
+ "te_ecw_recovered": {
+  "en": "A Country on Its Feet",
+  "ko": "다시 일어선 나라"
+ },
+ "te_ecw_recovered_desc": {
+  "en": "Our output has grown well past what it was when American aid began.",
+  "ko": "우리의 생산량은 미국의 원조가 시작되던 때를 훨씬 넘어섰습니다."
+ },
+ "te_ecw_recovery_bar": {
+  "en": "Growth in Output per Person",
+  "ko": "1인당 생산량 증가"
+ },
+ "te_ecw_recovery_bar_desc": {
+  "en": "In percent, since the first American payment.",
+  "ko": "첫 미국 지급 이후의 백분율입니다."
+ },
+ "te_ecw_rivalry_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ko": "#title 종료 시:#!\\n$EFFECT$"
+ },
+ "te_ecw_rivalry_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ko": "#title 종료 조건:\\n#!"
+ },
+ "te_ecw_siege_failed": {
+  "en": "The Blockade Lifted",
+  "ko": "봉쇄 해제"
+ },
+ "te_ecw_siege_failed_desc": {
+  "en": "We closed the roads to Berlin and had to open them again.",
+  "ko": "우리는 베를린으로 가는 길을 막았다가 다시 열어야 했습니다."
+ },
+ "te_ecw_soldiers_home": {
+  "en": "The Boys Come Home",
+  "ko": "돌아온 젊은이들"
+ },
+ "te_ecw_soldiers_home_desc": {
+  "en": "We have brought our divisions back from Europe and discharged them.",
+  "ko": "우리는 유럽에서 사단들을 데려와 제대시켰습니다."
+ },
+ "te_ecw_stands_apart": {
+  "en": "A Communism of Our Own",
+  "ko": "우리만의 공산주의"
+ },
+ "te_ecw_stands_apart_desc": {
+  "en": "Our Communist government has refused to take a place in Moscow's camp.",
+  "ko": "우리 공산주의 정부는 모스크바 진영에 자리를 차지하기를 거부했습니다."
+ },
+ "te_ecw_stocks_bar": {
+  "en": "Stocks in the West of Berlin",
+  "ko": "베를린 서부의 비축량"
+ },
+ "te_ecw_stocks_bar_desc": {
+  "en": "Food and coal. At 0 the western powers have to leave the city.",
+  "ko": "식량과 석탄입니다. 0이 되면 서방 열강은 도시를 떠나야 합니다."
+ },
+ "te_ecw_talks": {
+  "en": "A Conference Table",
+  "ko": "회담 탁자"
+ },
+ "te_ecw_talks_button": {
+  "en": "Propose Talks",
+  "ko": "회담 제안"
+ },
+ "te_ecw_talks_button_desc": {
+  "en": "Ask the other power to a conference. For a year our diplomats have less time for anything else.",
+  "ko": "상대 강대국에 회의를 요청합니다. 1년 동안 우리 외교관들은 다른 일에 쓸 여력이 줄어듭니다."
+ },
+ "te_ecw_talks_desc": {
+  "en": "Our best diplomats are at a conference with the other power.",
+  "ko": "우리의 가장 뛰어난 외교관들이 상대 강대국과의 회의에 가 있습니다."
+ },
+ "te_ecw_taxpayers_spared": {
+  "en": "The Taxpayer Spared",
+  "ko": "납세자의 부담을 덜다"
+ },
+ "te_ecw_taxpayers_spared_desc": {
+  "en": "We have kept down what we spend on Europe.",
+  "ko": "우리는 유럽에 쓰는 지출을 억제했습니다."
+ },
+ "te_ecw_tension_bar": {
+  "en": "Tension",
+  "ko": "긴장도"
+ },
+ "te_ecw_tension_bar_desc": {
+  "en": "How close the United States and the Soviet Union are to a break.",
+  "ko": "미국과 소련이 결별에 얼마나 가까운지 나타냅니다."
+ },
+ "te_ecw_tension_down_10": {
+  "en": "Tension falls by 10.",
+  "ko": "긴장도가 10 내립니다."
+ },
+ "te_ecw_tension_down_15": {
+  "en": "Tension falls by 15.",
+  "ko": "긴장도가 15 내립니다."
+ },
+ "te_ecw_tension_down_20": {
+  "en": "Tension falls by 20.",
+  "ko": "긴장도가 20 내립니다."
+ },
+ "te_ecw_tension_down_5": {
+  "en": "Tension falls by 5.",
+  "ko": "긴장도가 5 내립니다."
+ },
+ "te_ecw_tension_up_10": {
+  "en": "Tension rises by 10.",
+  "ko": "긴장도가 10 오릅니다."
+ },
+ "te_ecw_tension_up_15": {
+  "en": "Tension rises by 15.",
+  "ko": "긴장도가 15 오릅니다."
+ },
+ "te_ecw_tension_up_20": {
+  "en": "Tension rises by 20.",
+  "ko": "긴장도가 20 오릅니다."
+ },
+ "te_ecw_tension_up_5": {
+  "en": "Tension rises by 5.",
+  "ko": "긴장도가 5 오릅니다."
+ },
+ "te_ecw_tt_aid_as_arms": {
+  "en": "Each member still gets its money, but spends it on its army. It loses what the money was doing for its industry, its homes or its debts, and has for two years:\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]",
+  "ko": "각 회원국은 계속 자금을 받지만 군대에 씁니다. 산업, 주택 또는 부채에 대해 그 돈이 내던 효과를 잃고, 2년 동안 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_aid_as_arms').GetDesc]"
+ },
+ "te_ecw_tt_aid_ends": {
+  "en": "The recovery program ends, and we stop paying.",
+  "ko": "부흥 계획이 끝나고, 우리는 지급을 중단합니다."
+ },
+ "te_ecw_tt_aid_goes_on": {
+  "en": "Each member gets half as much as before for two more years.",
+  "ko": "각 회원국은 2년 더 전의 절반을 받습니다."
+ },
+ "te_ecw_tt_aid_halved": {
+  "en": "Each member's money is halved.",
+  "ko": "각 회원국의 자금이 절반으로 줄어듭니다."
+ },
+ "te_ecw_tt_aid_in_full": {
+  "en": "Each member's money goes on as before.",
+  "ko": "각 회원국의 자금은 전과 같이 지급됩니다."
+ },
+ "te_ecw_tt_aid_is_over": {
+  "en": "The program has ended, or we have left it. A member leaves if it goes to war with the United States or becomes a subject. One that took an offer made to the west alone also leaves if it joins the Soviet Union's bloc",
+  "ko": "계획이 끝났거나 우리가 탈퇴함. 회원국은 미국과 전쟁을 하거나 종속국이 되면 탈퇴하게 됨. 서방만을 대상으로 한 제안을 받아들인 회원국은 소련의 블록에 가입해도 탈퇴하게 됨"
+ },
+ "te_ecw_tt_aid_over_effect": {
+  "en": "The payments stop, and so does what they were doing for us.",
+  "ko": "지급이 중단되고, 그 자금이 우리에게 주던 효과도 사라집니다."
+ },
+ "te_ecw_tt_aircraft_wait": {
+  "en": "We have not sent more aircraft in the last 75 days",
+  "ko": "지난 75일 동안 항공기를 증파하지 않았음"
+ },
+ "te_ecw_tt_airlift": {
+  "en": "We supply the west of Berlin by air. A journal entry shows its stocks, which start at 45. If they run out, we have to leave the city.",
+  "ko": "우리는 베를린 서부에 공중 보급을 합니다. 일지 항목에 비축량이 표시되며, 45에서 시작합니다. 비축량이 바닥나면 우리는 도시를 떠나야 합니다."
+ },
+ "te_ecw_tt_airlift_held_effect": {
+  "en": "We stay in Berlin. We gain prestige and influence for five years.",
+  "ko": "우리는 베를린에 남습니다. 5년 동안 위신과 영향력을 얻습니다."
+ },
+ "te_ecw_tt_airlift_left_effect": {
+  "en": "We lose Berlin, and prestige for five years.",
+  "ko": "우리는 베를린을 잃고, 5년 동안 위신을 잃습니다."
+ },
+ "te_ecw_tt_american_help": {
+  "en": "We pay for the Greek army. The Greek government's hold on the country rises by 4 a month, and by 6 after the first year.",
+  "ko": "우리가 그리스 군대의 비용을 냅니다. 그리스 정부의 국가 장악력이 매달 4씩, 첫해가 지나면 6씩 오릅니다."
+ },
+ "te_ecw_tt_amnesty_refused": {
+  "en": "The partisans refuse, and war begins. The government's hold on the country starts at 40.",
+  "ko": "빨치산이 거부하고 전쟁이 시작됩니다. 정부의 국가 장악력은 40에서 시작합니다."
+ },
+ "te_ecw_tt_arm_partisans": {
+  "en": "Arms go over the Greek border for as long as we stay in Moscow's camp. They cost the government in Athens 1.5 points of its hold each month if they come from Yugoslavia, and 0.5 if they come from Albania or Bulgaria.",
+  "ko": "우리가 모스크바 진영에 남아 있는 한 무기가 그리스 국경을 넘어갑니다. 유고슬라비아에서 가면 아테네 정부의 장악력이 매달 1.5, 알바니아나 불가리아에서 가면 0.5 줄어듭니다."
+ },
+ "te_ecw_tt_blockade": {
+  "en": "The west of Berlin is cut off. The United States decides whether to supply it by air, send troops up the road, or leave.",
+  "ko": "베를린 서부가 고립됩니다. 미국이 공중 보급을 할지, 도로로 군대를 올려 보낼지, 떠날지 결정합니다."
+ },
+ "te_ecw_tt_blockade_lifted": {
+  "en": "The Soviet Union has lifted the blockade",
+  "ko": "소련이 봉쇄를 해제함"
+ },
+ "te_ecw_tt_blockade_lifted_effect": {
+  "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
+  "ko": "서방 열강이 베를린에 남습니다. 우리는 3년 동안 위신을 잃고, 우리 세력 블록은 더 긴밀하게 뭉칩니다."
+ },
+ "te_ecw_tt_blockade_won_effect": {
+  "en": "All of Berlin is ours. We gain prestige for five years.",
+  "ko": "베를린 전체가 우리 것이 됩니다. 5년 동안 위신을 얻습니다."
+ },
+ "te_ecw_tt_britain_flies": {
+  "en": "The Royal Air Force joins the airlift. Berlin's stocks rise by 3 a month for as long as the blockade lasts.",
+  "ko": "영국 공군이 공수에 합류합니다. 봉쇄가 이어지는 동안 베를린의 비축량이 매달 3 오릅니다."
+ },
+ "te_ecw_tt_britain_stays_home": {
+  "en": "The United States supplies Berlin without us.",
+  "ko": "미국은 우리 없이 베를린에 보급합니다."
+ },
+ "te_ecw_tt_british_help": {
+  "en": "Britain pays for our army. Our hold rises by 1.5 a month for as long as it does.",
+  "ko": "영국이 우리 군대의 비용을 댑니다. 지급이 이어지는 동안 우리 장악력이 매달 1.5 오릅니다."
+ },
+ "te_ecw_tt_british_leave": {
+  "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
+  "ko": "우리는 그리스 군대에 대한 지급을 중단합니다. 미국에 우리 대신 도와 달라고 요청합니다."
+ },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "ko": "그리스의 독립을 지키겠다던 1939년의 약속을 철회합니다."
+ },
+ "te_ecw_tt_british_stay": {
+  "en": "We go on paying for the Greek army each month. The United States is not asked.",
+  "ko": "우리는 그리스 군대의 비용을 매달 계속 냅니다. 미국에는 요청하지 않습니다."
+ },
+ "te_ecw_tt_close_border": {
+  "en": "Nothing goes over the Greek border.",
+  "ko": "그리스 국경을 넘어가는 것은 아무것도 없습니다."
+ },
+ "te_ecw_tt_convoy": {
+  "en": "An armed column sets out for Berlin.",
+  "ko": "무장 행렬이 베를린을 향해 출발합니다."
+ },
+ "te_ecw_tt_convoy_pushes_on": {
+  "en": "The column fights its way over the bridge. We start a diplomatic play to humiliate the Soviet Union, and it may end in war.",
+  "ko": "행렬이 싸워 가며 다리를 건넙니다. 우리는 소련에 굴욕을 주는 외교전을 시작하며, 전쟁으로 끝날 수 있습니다."
+ },
+ "te_ecw_tt_corridor_escort": {
+  "en": "The Soviet fighters leave the corridors.",
+  "ko": "소련 전투기들이 회랑에서 물러납니다."
+ },
+ "te_ecw_tt_corridor_protest": {
+  "en": "The fighters keep coming for up to six months. While they do, Berlin's stocks fall by 2 a month.",
+  "ko": "전투기들이 최대 6개월 동안 계속 나타납니다. 그동안 베를린의 비축량이 매달 2 줄어듭니다."
+ },
+ "te_ecw_tt_corridor_slow": {
+  "en": "The Soviet fighters lose interest. Berlin's stocks fall by 8.",
+  "ko": "소련 전투기들이 흥미를 잃습니다. 베를린의 비축량이 8 줄어듭니다."
+ },
+ "te_ecw_tt_crete": {
+  "en": "The war goes on from Crete. The government's hold on the country starts again at 20. This can be done once.",
+  "ko": "전쟁이 크레타에서 계속됩니다. 정부의 국가 장악력은 20에서 다시 시작합니다. 한 번만 할 수 있습니다."
+ },
+ "te_ecw_tt_eastern_mark": {
+  "en": "The roads to Berlin stay open. Our zone of Germany gets a mark of its own, and has for three years:\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]",
+  "ko": "베를린으로 가는 길은 열려 있습니다. 우리의 독일 점령 지구는 자체 마르크를 갖게 되며, 3년 동안 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_eastern_mark').GetDesc]"
+ },
+ "te_ecw_tt_go_anyway": {
+  "en": "We stay in the recovery program.",
+  "ko": "우리는 부흥 계획에 남습니다."
+ },
+ "te_ecw_tt_goods_still_cross": {
+  "en": "Goods from the west still reach the Soviet zone",
+  "ko": "서쪽의 상품이 아직 소련 점령 지구에 들어감"
+ },
+ "te_ecw_tt_goods_stopped": {
+  "en": "Until the blockade ends, the Soviet zone of Germany has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ko": "봉쇄가 끝날 때까지 소련의 독일 점령 지구에 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "te_ecw_tt_greece_alone": {
+  "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
+  "ko": "전쟁 비용을 우리가 직접 냅니다. 우리 장악력이 매달 1 오릅니다."
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "ko": "최소 5년 동안 그리스의 독립을 보장합니다. 그리스가 공격받으면 우리에게 도움을 요청할 수 있습니다."
+ },
+ "te_ecw_tt_greece_lost_effect": {
+  "en": "A Communist government takes over.",
+  "ko": "공산주의 정부가 들어섭니다."
+ },
+ "te_ecw_tt_greece_settled_effect": {
+  "en": "The Communists give up their arms and join the government.",
+  "ko": "공산주의자들이 무기를 내려놓고 정부에 참여합니다."
+ },
+ "te_ecw_tt_greece_settles": {
+  "en": "The Communists accept, and the fighting stops. They join the government.",
+  "ko": "공산주의자들이 수락하고 전투가 멈춥니다. 그들은 정부에 참여합니다."
+ },
+ "te_ecw_tt_greece_won_effect": {
+  "en": "The war is over. We decide what happens to the prisoners.",
+  "ko": "전쟁이 끝났습니다. 수감자들의 처분은 우리가 결정합니다."
+ },
+ "te_ecw_tt_greek_talks_open": {
+  "en": "We learn the partisans' terms and can accept or refuse them.",
+  "ko": "빨치산의 조건을 확인하고 수락하거나 거절할 수 있습니다."
+ },
+ "te_ecw_tt_greek_talks_wait": {
+  "en": "We have not offered talks in the last year",
+  "ko": "지난 1년 동안 회담을 제안하지 않았음"
+ },
+ "te_ecw_tt_greek_war_begins": {
+  "en": "War begins in the mountains. A journal entry shows the government's hold on the country, which starts at 50. At 100 it has won, and at 0 it has lost.",
+  "ko": "산악에서 전쟁이 시작됩니다. 일지 항목에 정부의 국가 장악력이 표시되며, 50에서 시작합니다. 100이 되면 정부의 승리, 0이 되면 패배입니다."
+ },
+ "te_ecw_tt_harass": {
+  "en": "Berlin's stocks fall by 2 a month for six months, unless the United States finds an answer.",
+  "ko": "미국이 대응책을 찾지 못하면 6개월 동안 베를린의 비축량이 매달 2 줄어듭니다."
+ },
+ "te_ecw_tt_harass_wait": {
+  "en": "We have not sent fighters in the last nine months",
+  "ko": "지난 9개월 동안 전투기를 투입하지 않았음"
+ },
+ "te_ecw_tt_hold_0": {
+  "en": "Our hold on the country has fallen to 0, and the government has given up",
+  "ko": "우리의 국가 장악력이 0으로 떨어져 정부가 항복함"
+ },
+ "te_ecw_tt_hold_100": {
+  "en": "Our hold on the country has reached 100",
+  "ko": "우리의 국가 장악력이 100에 도달함"
+ },
+ "te_ecw_tt_hold_falls_5": {
+  "en": "The Greek government's hold on the country falls by 5.",
+  "ko": "그리스 정부의 국가 장악력이 5 내립니다."
+ },
+ "te_ecw_tt_hold_rises_6": {
+  "en": "The government's hold on the country rises by 6.",
+  "ko": "정부의 국가 장악력이 6 오릅니다."
+ },
+ "te_ecw_tt_join_moscow": {
+  "en": "We join the Soviet Union's power bloc.",
+  "ko": "우리는 소련의 세력 블록에 가입합니다."
+ },
+ "te_ecw_tt_join_program": {
+  "en": "We join the recovery program. American money arrives each month once the program starts.",
+  "ko": "우리는 부흥 계획에 참여합니다. 계획이 시작되면 매달 미국의 자금이 들어옵니다."
+ },
+ "te_ecw_tt_keep_blockade": {
+  "en": "The blockade goes on. We can lift it from its journal entry at any time.",
+  "ko": "봉쇄가 계속됩니다. 해당 일지 항목에서 언제든 해제할 수 있습니다."
+ },
+ "te_ecw_tt_leave_berlin": {
+  "en": "The western garrisons leave Berlin, and the blockade ends.",
+  "ko": "서방 수비대가 베를린을 떠나고, 봉쇄가 끝납니다."
+ },
+ "te_ecw_tt_lift_blockade": {
+  "en": "The roads to Berlin open again. The western powers stay in the city.",
+  "ko": "베를린으로 가는 길이 다시 열립니다. 서방 열강은 도시에 남습니다."
+ },
+ "te_ecw_tt_lift_not_full": {
+  "en": "The airlift is below step 4",
+  "ko": "공수가 4단계 미만임"
+ },
+ "te_ecw_tt_lift_rises": {
+  "en": "The airlift grows by one step.",
+  "ko": "공수가 한 단계 확대됩니다."
+ },
+ "te_ecw_tt_mark_everywhere": {
+  "en": "The three western zones and the west of Berlin get the new mark. The Soviet Union decides how to answer, and may close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "ko": "서방의 세 점령 지구와 베를린 서부에 새 마르크가 도입됩니다. 소련이 대응 방식을 결정하며, 베를린으로 가는 길을 닫을 수 있습니다. 3년 동안 각 점령 지구에 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_waits": {
+  "en": "The zones keep the old mark. For two years each western zone has:\\n[GetStaticModifier('te_ecw_old_money').GetDesc]",
+  "ko": "점령 지구들은 옛 마르크를 계속 씁니다. 2년 동안 각 서방 점령 지구에 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_old_money').GetDesc]"
+ },
+ "te_ecw_tt_mark_zones_only": {
+  "en": "The three western zones get the new mark. The Soviet Union decides how to answer, but has less reason to close the roads to Berlin. For three years each zone has:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]",
+  "ko": "서방의 세 점령 지구에 새 마르크가 도입됩니다. 소련이 대응 방식을 결정하지만, 베를린으로 가는 길을 닫을 이유는 줄어듭니다. 3년 동안 각 점령 지구에 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_new_money').GetDesc]"
+ },
+ "te_ecw_tt_more_aircraft": {
+  "en": "The airlift grows by one step, which brings 4 more points of stocks a month. Berlin's stocks also rise by 15 at once.",
+  "ko": "공수가 한 단계 확대되어 비축량이 매달 4포인트 더 늘어납니다. 베를린의 비축량도 즉시 15 오릅니다."
+ },
+ "te_ecw_tt_moscow_allows": {
+  "en": "Our allies may accept without asking us.",
+  "ko": "우리 동맹국들은 우리에게 묻지 않고 수락할 수 있습니다."
+ },
+ "te_ecw_tt_moscow_forbids": {
+  "en": "Our allies are told to refuse. We can call an ally that accepts to account, and also Czechoslovakia, Hungary and Finland.",
+  "ko": "우리 동맹국들은 거절하라는 지시를 받습니다. 수락하는 동맹국, 그리고 체코슬로바키아, 헝가리, 핀란드에도 책임을 물을 수 있습니다."
+ },
+ "te_ecw_tt_moscow_will_object": {
+  "en": "Moscow has told us to refuse, and will call us to account.",
+  "ko": "모스크바는 우리에게 거절하라고 했으며, 책임을 물을 것입니다."
+ },
+ "te_ecw_tt_neither_winning": {
+  "en": "Our hold on the country is between 30 and 70, so that neither side expects to win",
+  "ko": "우리의 국가 장악력이 30에서 70 사이여서 어느 쪽도 승리를 예상하지 않음"
+ },
+ "te_ecw_tt_no_american_help": {
+  "en": "We send nothing. If Greece has no other help, its government loses ground each month.",
+  "ko": "우리는 아무것도 보내지 않습니다. 그리스에 다른 도움이 없으면 그 정부는 매달 밀려납니다."
+ },
+ "te_ecw_tt_offensive_wait": {
+  "en": "We have not begun an offensive in the last year",
+  "ko": "지난 1년 동안 공세를 시작하지 않았음"
+ },
+ "te_ecw_tt_out_of_the_bloc": {
+  "en": "We leave the Soviet Union's power bloc.",
+  "ko": "우리는 소련의 세력 블록에서 탈퇴합니다."
+ },
+ "te_ecw_tt_output_up_30": {
+  "en": "Our output per person has grown by 30% since the first payment",
+  "ko": "첫 지급 이후 1인당 생산량이 30% 늘어남"
+ },
+ "te_ecw_tt_parade_wait": {
+  "en": "We have not shown our strength in the last two years",
+  "ko": "지난 2년 동안 힘을 과시하지 않았음"
+ },
+ "te_ecw_tt_plan_all": {
+  "en": "The offer goes to every country in Europe. The Soviet Union answers first and may forbid its friends to accept. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "ko": "제안이 유럽의 모든 나라에 갑니다. 소련이 먼저 답하며, 우방국의 수락을 금지할 수 있습니다. 자금은 10개월 뒤부터 거의 4년 동안 지급됩니다. 각 회원국은 매달 자국 연간 GDP의 0.22%를 받으며, 우리가 지급합니다."
+ },
+ "te_ecw_tt_plan_half": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.11% of its yearly GDP a month, and we pay it.",
+  "ko": "제안이 소련 진영 밖의 유럽 모든 나라에 갑니다. 자금은 10개월 뒤부터 거의 4년 동안 지급됩니다. 각 회원국은 매달 자국 연간 GDP의 0.11%를 받으며, 우리가 지급합니다."
+ },
+ "te_ecw_tt_plan_none": {
+  "en": "There is no recovery program.",
+  "ko": "부흥 계획은 없습니다."
+ },
+ "te_ecw_tt_plan_west": {
+  "en": "The offer goes to every country in Europe outside the Soviet Union's camp. The money starts in ten months and runs for nearly four years. Each member gets 0.22% of its yearly GDP a month, and we pay it.",
+  "ko": "제안이 소련 진영 밖의 유럽 모든 나라에 갑니다. 자금은 10개월 뒤부터 거의 4년 동안 지급됩니다. 각 회원국은 매달 자국 연간 GDP의 0.22%를 받으며, 우리가 지급합니다."
+ },
+ "te_ecw_tt_ration_harder": {
+  "en": "Berlin's stocks rise by 12. For a year the American zone of Germany has:\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]",
+  "ko": "베를린의 비축량이 12 오릅니다. 1년 동안 미국 점령 지구에 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_lean_winter').GetDesc]"
+ },
+ "te_ecw_tt_recovery_entry": {
+  "en": "A journal entry follows our recovery while the money lasts.",
+  "ko": "자금이 이어지는 동안 일지 항목이 우리의 부흥을 추적합니다."
+ },
+ "te_ecw_tt_red_aid_outside": {
+  "en": "A member of the recovery program that has turned Communist since it joined is paid only while it stays out of the Soviet Union's camp.",
+  "ko": "부흥 계획에 참여한 뒤 공산주의로 돌아선 회원국에는 소련 진영에 들지 않는 동안에만 지급합니다."
+ },
+ "te_ecw_tt_red_aid_stopped": {
+  "en": "No member of the recovery program that has turned Communist since it joined is paid any longer, now or later.",
+  "ko": "부흥 계획에 참여한 뒤 공산주의로 돌아선 회원국에는 지금도 앞으로도 더 이상 지급하지 않습니다."
+ },
+ "te_ecw_tt_soviets_join": {
+  "en": "We join the program. We get 0.11% of our yearly GDP a month if the offer is in full.",
+  "ko": "우리는 계획에 참여합니다. 제안이 전액이면 매달 우리 연간 GDP의 0.11%를 받습니다."
+ },
+ "te_ecw_tt_stay_out_of_program": {
+  "en": "We stay out of the recovery program.",
+  "ko": "우리는 부흥 계획에 참여하지 않습니다."
+ },
+ "te_ecw_tt_stocks_gone": {
+  "en": "Berlin's stocks have run out, or the western powers have left",
+  "ko": "베를린의 비축량이 바닥났거나 서방 열강이 떠남"
+ },
+ "te_ecw_tt_talks_wait": {
+  "en": "We have not proposed talks in the last two years",
+  "ko": "지난 2년 동안 회담을 제안하지 않았음"
+ },
+ "te_ecw_tt_terms_agreed": {
+  "en": "We have agreed on terms with the partisans",
+  "ko": "빨치산과 조건에 합의함"
+ },
+ "te_ecw_tt_turkey_asked": {
+  "en": "Turkey is offered a grant for its army, which we pay.",
+  "ko": "튀르키예에 군대를 위한 무상 원조를 제안하며, 비용은 우리가 냅니다."
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "ko": "미국이 최소 5년 동안 우리의 독립을 보장합니다. 우리가 공격받으면 미국에 도움을 요청할 수 있습니다."
+ },
+ "te_ecw_tt_turkish_grant": {
+  "en": "The United States pays us a grant worth 2% of our yearly GDP.",
+  "ko": "미국이 우리의 연간 GDP의 2%에 해당하는 무상 원조를 지급합니다."
+ },
+ "te_ecw_tt_until_1956": {
+  "en": "It is January 1956. The side that is ahead by then gains prestige, and the other loses some",
+  "ko": "1956년 1월이 됨. 그때 앞선 쪽은 위신을 얻고, 다른 쪽은 위신을 일부 잃음"
+ },
+ "te_ecw_tt_war_a_year_old": {
+  "en": "The war has gone on for a year",
+  "ko": "전쟁이 1년 동안 이어졌음"
+ },
+ "te_ecw_tt_withdraw": {
+  "en": "We leave the recovery program before it starts.",
+  "ko": "우리는 부흥 계획이 시작되기 전에 탈퇴합니다."
+ },
+ "te_ecw_tt_year_of_calm": {
+  "en": "Tension has been at 10 or less for a year",
+  "ko": "1년 동안 긴장도가 10 이하였음"
+ },
+ "te_ecw_turkish_army": {
+  "en": "An American Mission",
+  "ko": "미국 사절단"
+ },
+ "te_ecw_turkish_army_desc": {
+  "en": "American officers are training our army to use American equipment.",
+  "ko": "미국 장교들이 우리 육군에게 미국 장비의 사용법을 훈련시키고 있습니다."
+ },
+ "te_ecw_turned_inward": {
+  "en": "Our Side of the Line",
+  "ko": "선의 우리 쪽"
+ },
+ "te_ecw_turned_inward_desc": {
+  "en": "Our diplomats are busy with our own allies.",
+  "ko": "우리 외교관들은 우리 동맹국들을 상대하느라 바쁩니다."
+ },
+ "te_ecw_turned_it_down": {
+  "en": "No Thanks to Washington",
+  "ko": "워싱턴, 사양하겠습니다"
+ },
+ "te_ecw_turned_it_down_desc": {
+  "en": "We have turned down American aid.",
+  "ko": "우리는 미국의 원조를 거절했습니다."
+ }
+}

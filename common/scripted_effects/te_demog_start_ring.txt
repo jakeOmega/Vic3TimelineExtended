@@ -1,0 +1,18 @@
+﻿# ============================================================================
+# DEMOGRAPHICS — the people of each age a start on another date gives a seed
+#
+# THIS = a state in its census seed (te_demog_seed), before the sweep that writes the ring. In the game of 1836 every
+# state starts at the stable structure of its own rates, so this gives nothing. A companion mod with another start date
+# (companions/late_start_1946) replaces this file: for the years it knows, it writes the ring's own variables
+# (te_dg_f<k> and te_dg_m<k>, the women and men of slot k = birth year mod 300) in any unit, since the seed scales them to
+# the state's people, and sets the locals
+#   te_dg_given        1: the sweep keeps these slots and builds none
+#   te_dg_given_to     the oldest age written now; every age from 0 to it must have both variables
+#   te_dg_given_years  the years since the ring's own date: the sweep takes that many years' deaths off everyone at
+#                      least as old
+# The name stays out of the deploy's flattening (scripts/flatten_scripted_effects.py, KEEP), or the companion's file
+# would replace nothing. Twin: demographics_model.seed's `given`.
+# ============================================================================
+te_demog_start_ring = {
+	set_local_variable = { name = te_dg_given value = 0 }
+}

@@ -1,0 +1,615 @@
+﻿# The settlements of te_late_start_events.txt. Provinces are named in data/province_centers.csv.
+
+# Country scope: ends the wartime treaties that kept foreign troops in Iran
+te_late_start_leave_iran = {
+	every_scope_treaty = {
+		limit = {
+			binds = c:PER
+			any_scope_article = { has_type = military_access }
+		}
+		withdraw = { country = PREV }
+	}
+}
+
+# Country scope (Iran), after it takes the north back
+te_late_start_unrest_in_the_north = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_TABRIZ
+				state_region = s:STATE_URMIA
+			}
+		}
+		add_radicals_in_state = { value = 0.25 }
+	}
+}
+
+# Any scope: British India becomes India and Pakistan. The game's Punjab is Pakistan's half of the province but for
+# Amritsar (xCEAF5E), so Pakistan takes the state and hands that province back. STATE_HILL_PUNJAB, STATE_WEST_BENGAL and
+# STATE_ASSAM are all on India's side of the 1947 line, and STATE_EAST_BENGAL, with Sylhet, on Pakistan's.
+# Kalat, most of STATE_BALUCHISTAN, held out until March 1948; Gwadar stays Oman's.
+te_late_start_partition_india = {
+	c:HND ?= {
+		if = {
+			limit = {
+				p:xCEAF5E.state.owner = c:HND
+				p:xF58253.state.owner = c:HND
+			}
+			set_global_variable = te_late_start_punjab_cut # for te_late_start_selfcheck_punjab
+		}
+		create_country = {
+			tag = PAK
+			origin = c:HND
+			state = s:STATE_SINDH.region_state:HND
+			state = s:STATE_PUNJAB.region_state:HND
+			state = s:STATE_PASHTUNISTAN.region_state:HND
+			state = s:STATE_QUETTA.region_state:HND
+			state = s:STATE_BALUCHISTAN.region_state:HND
+			state = s:STATE_EAST_BENGAL.region_state:HND
+			on_created = {
+				set_country_type = recognized
+				every_scope_state = { add_radicals_in_state = { value = 0.15 } }
+			}
+		}
+		if = {
+			limit = { c:PAK ?= p:xCEAF5E.state.owner }
+			s:STATE_PUNJAB = {
+				set_owner_of_provinces = {
+					country = c:HND
+					provinces = { xCEAF5E }
+				}
+			}
+			s:STATE_PUNJAB.region_state:HND ?= { set_state_type = incorporated }
+		}
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		set_country_type = recognized
+		# Amritsar's people had their radicals in Pakistan's on_created
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_HILL_PUNJAB
+					state_region = s:STATE_WEST_BENGAL
+					state_region = s:STATE_DELHI
+				}
+			}
+			add_radicals_in_state = { value = 0.15 }
+		}
+	}
+	c:PAK ?= {
+		s:STATE_KASHMIR = { add_claim = PREV }
+		if = {
+			limit = { c:PAK = { is_subject = yes } }
+			make_independent = yes
+		}
+		change_relations = { country = c:HND value = -60 }
+	}
+	# Both leave the British market, where they needed no trade centers. In the third test game, without any, India's
+	# output halved within a month.
+	te_late_start_trading_houses = { STATE = STATE_WEST_BENGAL TAG = HND LEVELS = 40 }
+	te_late_start_trading_houses = { STATE = STATE_BOMBAY TAG = HND LEVELS = 40 }
+	te_late_start_trading_houses = { STATE = STATE_SINDH TAG = PAK LEVELS = 10 }
+	te_late_start_trading_houses = { STATE = STATE_EAST_BENGAL TAG = PAK LEVELS = 10 }
+	debug_log = "TE_LATE_START India partitioned [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Global scope, monthly (te_late_start_punjab_people in the on_actions file), once, the month after the partition: the
+# people of Amritsar. The game shares out a cut state's people by its land, so India's one province of STATE_PUNJAB came
+# with some 370,000, where the district had 1.4 million in 1941. The rest are taken from the Hindus and Sikhs in Pakistan's
+# part. The province's fields and Amritsar's mills hold about 700,000; the others live in
+# STATE_HILL_PUNJAB, India's own next door, which gets the land to farm.
+te_late_start_people_amritsar = {
+	set_global_variable = { name = te_late_start_punjab_moved value = 0 }
+	s:STATE_PUNJAB.region_state:PAK ?= { save_temporary_scope_as = te_ls_west }
+	if = {
+		limit = { exists = scope:te_ls_west }
+		te_late_start_cross_the_punjab = { STATE = STATE_PUNJAB PEOPLE = te_late_start_amritsar_room }
+		if = {
+			limit = { local_var:te_ls_crossed > 0 }
+			s:STATE_PUNJAB.region_state:HND ?= {
+				if = {
+					limit = { NOT = { has_building = building_textile_mill } }
+					create_building = {
+						building = building_textile_mill
+						add_ownership = { country = { country = c:HND levels = 3 } }
+						reserves = 1
+					}
+				}
+			}
+		}
+		te_late_start_cross_the_punjab = { STATE = STATE_HILL_PUNJAB PEOPLE = te_late_start_amritsar_farmers }
+		if = {
+			limit = { local_var:te_ls_crossed > 0 }
+			s:STATE_HILL_PUNJAB = { add_arable_land = 20 }
+		}
+	}
+}
+
+# Global scope: PEOPLE Hindus and Sikhs of scope:te_ls_west to India's part of STATE, at most half of them, booked at both
+# ends in the main mod's census. Sets local te_ls_crossed, those who went.
+te_late_start_cross_the_punjab = {
+	set_local_variable = { name = te_ls_crossed value = 0 }
+	set_local_variable = { name = te_ls_to_cross value = $PEOPLE$ }
+	s:$STATE$.region_state:HND ?= { save_temporary_scope_as = te_ls_east }
+	if = {
+		limit = {
+			exists = scope:te_ls_east
+			local_var:te_ls_to_cross >= 1000
+		}
+		scope:te_ls_west = {
+			set_local_variable = { name = te_ls_may_cross value = te_late_start_punjab_may_cross }
+			set_local_variable = { name = te_dg_expelled value = 0 }
+			every_scope_pop = {
+				limit = {
+					OR = {
+						religion = rel:hindu
+						religion = rel:sikh
+					}
+				}
+				set_local_variable = { name = te_ls_go value = te_late_start_punjab_pop_part }
+				if = {
+					limit = { local_var:te_ls_go >= 100 }
+					move_partial_pop = {
+						state = scope:te_ls_east
+						population = { value = local_var:te_ls_go }
+					}
+					change_local_variable = { name = te_dg_expelled add = local_var:te_ls_go }
+				}
+			}
+			if = {
+				limit = { local_var:te_dg_expelled > 0 }
+				te_demog_note_expelled = { SIDE = o NAME = te_dg_rs_out }
+				scope:te_ls_east = { te_demog_note_expelled = { SIDE = i NAME = te_dg_rs_in } }
+				set_local_variable = { name = te_ls_crossed value = local_var:te_dg_expelled }
+				change_global_variable = { name = te_late_start_punjab_moved add = local_var:te_dg_expelled }
+			}
+		}
+	}
+}
+
+# Global scope: gives TAG's part of STATE this many trade centers, unless it has some
+te_late_start_trading_houses = {
+	s:$STATE$.region_state:$TAG$ ?= {
+		if = {
+			limit = { NOT = { has_building = building_trade_center } }
+			te_mark_script_pm_switch = yes
+			# Its method is part of the order: in game D a switch right after the building was made left Sudan's with the method twice
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = c:$TAG$ levels = $LEVELS$ } }
+				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_very_high } # REVIEWED 2026-12-25: a create_building parameter, as gm_effects.txt uses it
+			}
+			# For the main mod's trims, which rebuild and switch in one effect: does script see a building it has just made?
+			if = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_trade_center
+						has_active_production_method = pm_trade_center_trade_quantity_very_high
+					}
+				}
+				debug_log = "TE_LATE_START new_building seen with its method in [THIS.GetState.GetNameNoFormatting]"
+			}
+			else_if = {
+				limit = { has_building = building_trade_center }
+				debug_log = "TE_LATE_START new_building seen without its method in [THIS.GetState.GetNameNoFormatting]"
+			}
+			else = { debug_log = "TE_LATE_START new_building not seen in [THIS.GetState.GetNameNoFormatting]" }
+		}
+	}
+}
+
+# Country scope (India): a single India disappoints the Muslim League
+te_late_start_league_betrayed = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_SINDH
+				state_region = s:STATE_PUNJAB
+				state_region = s:STATE_PASHTUNISTAN
+				state_region = s:STATE_EAST_BENGAL
+			}
+		}
+		add_radicals_in_state = { value = 0.3 }
+	}
+}
+
+# Root is the mandatory power. The two provinces are the hill country around Nablus and Hebron.
+te_late_start_partition_palestine = {
+	create_country = {
+		tag = ISR
+		origin = ROOT
+		state = s:STATE_PALESTINE.region_state:GBR
+		on_created = { set_country_type = recognized }
+	}
+	# Before the army is raised: land that changes hands takes its share of the barracks along, 3 of 12 in the twenty-fourth game
+	if = {
+		limit = { exists = c:EOT }
+		s:STATE_PALESTINE = {
+			set_owner_of_provinces = {
+				country = c:EOT
+				provinces = { xC9CBC0 xE05060 }
+			}
+			add_claim = c:EOT
+		}
+	}
+	c:ISR ?= {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		# The Haganah: some 30,000 men in May 1948 and almost 65,000 by July (Wikipedia, 1948 Palestine war). A battalion here is
+		# 5,000 men, as in data/forces. Without one Israel had no army at all in three test games, and in the twentieth Syria annexed it
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_near_east
+			name = te_late_start_haganah
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_PALESTINE count = 12 }
+		}
+		# The AI wants 2 or 3 barracks in so small a country and closes the rest within two months
+		set_variable = { name = te_ai_army_floor value = 12 years = 6 }
+		add_modifier = { name = te_late_start_gifts_from_abroad months = 120 }
+		trigger_event = { id = te_late_start.34 days = 1 }
+		trigger_event = { id = te_late_start.33 days = 60 }
+	}
+	te_late_start_hostile_to_israel = { TAG = EGY }
+	te_late_start_hostile_to_israel = { TAG = SYR }
+	te_late_start_hostile_to_israel = { TAG = LEB }
+	te_late_start_hostile_to_israel = { TAG = EOT }
+	te_late_start_hostile_to_israel = { TAG = IRQ }
+	te_late_start_hostile_to_israel = { TAG = ARA }
+}
+
+te_late_start_hostile_to_israel = {
+	if = {
+		limit = {
+			exists = c:$TAG$
+			exists = c:ISR
+		}
+		c:$TAG$ = { change_relations = { country = c:ISR value = -80 } }
+	}
+}
+
+# Root is the mandatory power
+te_late_start_one_palestine = {
+	create_country = {
+		tag = PAL
+		origin = ROOT
+		state = s:STATE_PALESTINE.region_state:GBR
+		on_created = {
+			set_country_type = recognized
+			every_scope_state = {
+				add_radicals_in_state = { culture = cu:ashkenazi value = 0.6 }
+				add_radicals_in_state = { culture = cu:sephardic value = 0.4 }
+			}
+		}
+	}
+	c:PAL ?= {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		trigger_event = { id = te_late_start.34 days = 1 }
+	}
+}
+
+# Any scope: the American zone takes in the British and French ones, or the one of them that is still in those hands
+te_late_start_join_western_zones = {
+	c:GUS ?= {
+		if = {
+			limit = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
+			annex = c:GUK
+		}
+		if = {
+			limit = { te_late_start_zone_is_held = { TAG = GFR BY = FRA } }
+			annex = c:GFR
+		}
+	}
+}
+
+te_late_start_two_germanies = {
+	te_late_start_join_western_zones = yes
+	c:GUS ?= {
+		set_variable = te_late_start_divided_germany
+		hidden_effect = { te_ls_statute_begins = yes }
+		if = {
+			limit = { exists = c:GSV }
+			change_relations = { country = c:GSV value = -60 }
+		}
+	}
+	c:GSV ?= { set_variable = te_late_start_divided_germany }
+}
+
+te_late_start_one_germany = {
+	te_late_start_join_western_zones = yes
+	c:GUS ?= {
+		if = {
+			limit = { exists = c:GSV }
+			annex = c:GSV
+		}
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		hidden_effect = {
+			te_ls_statute_ends = yes
+			te_ls_may_have_army = yes
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = military_access }
+			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = military_access }
+			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = military_access }
+		}
+		change_tag = GER
+	}
+}
+
+# Any scope: the British occupation of Surabaya ends
+te_late_start_british_leave_java = {
+	s:STATE_EAST_JAVA = {
+		random_scope_state = {
+			limit = { owner = c:GBR }
+			set_state_owner = c:DEI
+		}
+	}
+}
+
+# Country scope (the Netherlands)
+te_late_start_claim_the_indies = {
+	s:STATE_WEST_JAVA = { add_claim = PREV }
+	s:STATE_CENTRAL_JAVA = { add_claim = PREV }
+	s:STATE_EAST_JAVA = { add_claim = PREV }
+	s:STATE_NORTH_SUMATRA = { add_claim = PREV }
+	s:STATE_SOUTH_SUMATRA = { add_claim = PREV }
+}
+
+# Any scope
+te_late_start_hand_over_the_indies = {
+	c:DEI ?= {
+		every_scope_state = {
+			limit = { NOT = { state_region = s:STATE_WESTERN_NEW_GUINEA } }
+			set_state_owner = c:IDN
+		}
+	}
+	s:STATE_WESTERN_NEW_GUINEA = { add_claim = c:IDN }
+}
+
+# Any scope: TAG joins the United Nations as a founding member, once. SEAT is yes for the permanent members.
+te_late_start_join_un = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_journal_entry = je_united_nations
+				un_membership_eligible = yes
+				NOT = { has_variable = te_late_start_un_member }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_late_start_un_member
+			if = {
+				limit = { NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } } }
+				un_join_organisation = yes
+				un_state_on = { MODIFIER = un_founding_member_modifier }
+			}
+			if = {
+				limit = { always = $SEAT$ }
+				un_state_on = { MODIFIER = un_security_council_modifier }
+				un_state_on = { MODIFIER = un_permanent_member_modifier }
+				un_p5_display_refresh = yes
+			}
+		}
+	}
+}
+
+# Country scope: ends the bloc it leads. Script can leave one too, but the next member would then inherit it.
+te_late_start_quit_bloc = {
+	if = {
+		limit = { is_power_bloc_leader = yes }
+		power_bloc = { destroy_power_bloc = yes }
+	}
+	else_if = {
+		limit = {
+			is_in_power_bloc = yes
+			is_subject = no
+		}
+		leave_power_bloc = yes
+	}
+}
+
+# Any scope. A subject is left out because it follows its overlord, and a member of the Soviet bloc because it has chosen.
+te_late_start_invite_to_nato = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				is_subject = no
+				NOT = { c:RUS ?= { is_in_same_power_bloc = c:$TAG$ } }
+				NOT = { c:USA ?= { has_war_with = c:$TAG$ } }
+				# Italy, if the Popular Front won the vote of 1948 (te_ecw.39)
+				NOT = { has_variable = te_ecw_front_governs }
+			}
+		}
+		c:$TAG$ = {
+			if = {
+				limit = {
+					c:GBR ?= this
+					is_power_bloc_leader = yes
+				}
+				trigger_event = { id = te_late_start.12 popup = yes }
+			}
+			else = {
+				trigger_event = { id = te_late_start.11 popup = yes }
+			}
+		}
+	}
+}
+
+te_late_start_offer_pact = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				is_subject = no
+				NOT = { te_late_start_has_american_pact = yes }
+				NOT = { c:USA ?= { has_war_with = c:$TAG$ } }
+			}
+		}
+		c:$TAG$ = { trigger_event = { id = te_late_start.16 popup = yes } }
+	}
+}
+
+# Country scope
+te_late_start_american_pact = {
+	if = {
+		limit = {
+			exists = c:USA
+			NOT = { te_late_start_has_american_pact = yes }
+		}
+		create_treaty = {
+			name = te_late_start_treaty_american_pact
+			first_country = c:USA
+			second_country = ROOT
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = defensive_pact }
+			}
+		}
+	}
+}
+
+# No scope: BY promises to defend FOR against anyone who attacks it. NAME is the treaty's
+te_late_start_give_guarantee = {
+	if = {
+		limit = { te_late_start_can_guarantee = { BY = $BY$ FOR = $FOR$ } }
+		create_treaty = {
+			name = $NAME$
+			first_country = c:$BY$
+			second_country = c:$FOR$
+			is_draft = no
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{ article = guarantee_independence source_country = c:$BY$ target_country = c:$FOR$ }
+			}
+		}
+	}
+}
+
+# Country scope: ends BY's guarantee of FOR. The country in scope withdraws. By script that costs nothing even in the
+# binding years (no apply_break_penalties)
+te_late_start_end_guarantee = {
+	every_scope_treaty = {
+		limit = {
+			binds = c:$BY$
+			binds = c:$FOR$
+			any_scope_article = {
+				has_type = guarantee_independence
+				source_country = c:$BY$
+			}
+		}
+		withdraw = { country = PREV }
+	}
+}
+
+# No scope. For tools/build_ties.py's te_late_start_count_ties, which starts the count
+te_late_start_count_tie = {
+	if = {
+		limit = {
+			exists = c:$FIRST$
+			exists = c:$SECOND$
+		}
+		change_global_variable = { name = te_late_start_ties_due add = 1 }
+		if = {
+			limit = {
+				c:$FIRST$ = {
+					any_scope_treaty = {
+						binds = c:$SECOND$
+						any_scope_article = { has_type = $ARTICLE$ }
+					}
+				}
+			}
+			change_global_variable = { name = te_late_start_ties_stand add = 1 }
+		}
+		else = {
+			debug_log = "TE_LATE_START tie gone $FIRST$ $SECOND$ $ARTICLE$"
+		}
+	}
+}
+
+te_late_start_start_count = {
+	set_global_variable = { name = te_late_start_ties_due value = 0 }
+	set_global_variable = { name = te_late_start_ties_stand value = 0 }
+}
+
+# No scope, once, in the first month
+te_late_start_check_ties = {
+	te_late_start_start_count = yes
+	te_late_start_count_ties = yes
+	if = {
+		limit = {
+			global_var:te_late_start_ties_due > 40
+			global_var:te_late_start_ties_stand >= global_var:te_late_start_ties_due
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_treaties standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_treaties (every treaty of history/treaties should stand in the first month: the TE_LATE_START tie gone lines name those that don't) standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0]"
+	}
+}
+
+# No scope, with each census: which pacts and guarantees of 1946 still stand
+te_late_start_log_ties = {
+	te_late_start_start_count = yes
+	te_late_start_count_commitments = yes
+	debug_log = "TE_LATE_START commitments standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Country scope (a dominion): its overlord can't make a colony of it
+te_late_start_statute_of_westminster = {
+	if = {
+		limit = { NOT = { has_modifier = te_late_start_statute } }
+		add_modifier = { name = te_late_start_statute months = 240 }
+	}
+}
+
+# Country scope (Newfoundland): a dominion like Canada, with the parliament it gave up in 1934
+te_late_start_newfoundland_governs_itself = {
+	custom_tooltip = te_late_start_newfoundland_dominion
+	hidden_effect = {
+		if = {
+			limit = { is_subject_type = subject_type_colony }
+			change_subject_type = subject_type_dominion
+		}
+		te_late_start_statute_of_westminster = yes
+		te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law_2 }
+	}
+}
+
+# Country scope (Canada), once Newfoundland is in: 48 in 100 had voted against
+te_late_start_unrest_in_newfoundland = {
+	every_scope_state = {
+		limit = { state_region = s:STATE_NEWFOUNDLAND }
+		add_radicals_in_state = { value = 0.2 }
+	}
+}
+
+# Any scope: a refusal that isn't final yet. The question SENT was the sent flag of comes back once, after two years, and
+# the pulse that sends it tests the same things again. WHAT: palestine, zones, korea, bonn or austria. Globals:
+#   te_late_start_refused_WHAT  it was refused once, so the next refusal is final; the events' second texts read it too
+#   te_late_start_later_WHAT    the two years
+te_late_start_ask_once_more = {
+	if = {
+		limit = { NOT = { has_global_variable = te_late_start_refused_$WHAT$ } }
+		custom_tooltip = {
+			text = te_late_start_asked_again_tt
+			set_global_variable = te_late_start_refused_$WHAT$
+			set_global_variable = { name = te_late_start_later_$WHAT$ value = yes days = 730 }
+			remove_global_variable = $SENT$
+		}
+	}
+	else = {
+		custom_tooltip = te_late_start_refused_for_good_tt
+	}
+}

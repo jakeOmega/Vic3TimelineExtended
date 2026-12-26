@@ -802,5 +802,53 @@ class SpanishNamesTests(unittest.TestCase):
                 self.assertEqual(t.load_tm("spanish")["AFU"], {"en": "African Union", "es": "Unión Africana"})
 
 
+class CompanionTests(unittest.TestCase):
+    """--companion points the harness at companions/<name>, with the main
+    mod's terms and memory still behind the glossaries."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = self.tmp.name
+        self._write("companions/late/localization/english/te_late_l_english.yml",
+                    '\ufeffl_english:\n te_a:0 "The Truce Holds"\n te_b:0 "Six months"\n te_c:0 "New line"\n')
+        self._write("i18n/spanish/terms.json", json.dumps({"The Truce": "La tregua", "Bonn": "Bonn"}))
+        self._write("i18n/spanish/tm/te_main.json", json.dumps({"te_main": {"en": "Bonn", "es": "Bonn"}}))
+        self._write("companions/late/i18n/spanish/terms.json", json.dumps({"The Truce": "El alto el fuego"}))
+        self._write("companions/late/i18n/spanish/tm/te_late.json", json.dumps({
+            "te_a": {"en": "The Truce Holds", "es": "El alto el fuego aguanta"},
+            "te_b": {"en": "Three years of war", "es": "Tres años de guerra"}}))
+        patch = mock.patch.object(t, "REPO_ROOT", root)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def _write(self, rel, text):
+        path = os.path.join(self.tmp.name, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def test_its_terms_win_over_the_main_mods(self):
+        with t.companion("late"):
+            self.assertEqual(t.load_terms("spanish"), {"The Truce": "El alto el fuego", "Bonn": "Bonn"})
+            self.assertEqual(sorted(t.load_tm("spanish")), ["te_a", "te_b"])
+            self.assertIn("te_main", t.reference_tm("spanish", {}))
+        self.assertEqual(t.load_terms("spanish")["The Truce"], "La tregua")
+
+    def test_outdated_lists_what_changed_and_what_is_missing(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = t.main(["--companion", "late", "--language", "spanish", "outdated"])
+        self.assertEqual(code, 1)
+        self.assertIn("te_b: changed, ships English", out.getvalue())
+        self.assertIn("was: Three years of war", out.getvalue())
+        self.assertIn("te_c: not translated", out.getvalue())
+        self.assertNotIn("te_a", out.getvalue())
+
+    def test_a_name_that_is_no_companion_is_refused(self):
+        with self.assertRaises(ValueError), t.companion("nowhere"):
+            pass
+
+
 if __name__ == "__main__":
     unittest.main()

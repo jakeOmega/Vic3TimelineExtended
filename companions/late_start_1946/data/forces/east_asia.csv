@@ -1,0 +1,27 @@
+tag,name,kind,base,men,mix,ships,raised,commander,sources,note
+CHI,Central Army Group,army,NANJING,750,artillery=8;armor=2;aircraft=4,,HUNAN=3;ZHEJIANG=3;JIANGXI=2;GUANGDONG=2;SICHUAN=2;CHONGQING=2;FUJIAN=1;SOUTHERN_ANHUI=1,He,chinese_civil_war,"Estimate. About 2.5 million regulars over the seven rows, out of some 4 million on the rolls; 1.6 million attacked in July 1946. The air force is here"
+CHI,Northeast Command,army,SHENGJING,180,artillery=12;armor=2,,HUNAN=2;YUNNAN=2;GUANGDONG=1;GUANGXI=1;GUIZHOU=1,Du,,Estimate. The best American-equipped armies were on their way to Manchuria
+CHI,Eleventh War Zone,army,BEIJING,350,artillery=5,,HENAN=3;ZHILI=2;SHANDONG=2;EASTERN_HUBEI=1;WESTERN_HUBEI=1,Sun,,"Estimate. Hebei and Shandong, with former collaborator troops taken in after the surrender"
+CHI,Second and Twelfth War Zones,army,SHANXI,260,artillery=5;armor=8,,SHANXI=3;HINGGAN=1,Yan,,Estimate. Yan Xishan in Shanxi and Fu Zuoyi in Suiyuan. The mix stands for Fu's cavalry
+CHI,First War Zone,army,XIAN,350,artillery=6;armor=2,,XIAN=3;HENAN=2;CHONGQING=2;SICHUAN=1,Hu,,Estimate. The armies that watched Yan'an
+CHI,Fifth War Zone,army,HENAN,450,artillery=5,,HENAN=3;EASTERN_HUBEI=2;WESTERN_HUBEI=2;NORTHERN_ANHUI=2;GUANGXI=2;CHONGQING=1,Liu,,"Estimate, with the armies in Hubei and northern Anhui"
+CHI,Northwest Headquarters,army,TIANSHAN,150,armor=20,,QINGHAI=1;NINGXIA=3;GANSU=1;TIANSHAN=1,Zhang,,Estimate. Xinjiang's garrison and the cavalry of Ma Bufang and Ma Hongkui
+CHI,Republic of China Navy,fleet,SUZHOU,,,coastal=3;escort=2;transport=12,,,uss_decker,"Estimate. A few gunboats, ships taken from the Japanese, and two American destroyer escorts on loan since August 1945, Tai Kang and Tai Ping; more American ships and the British ones came later"
+PCN,Northeast People's Autonomous Army,army,SOUTHERN_MANCHURIA,270,artillery=3,,SOUTHERN_MANCHURIA=2;NORTHERN_MANCHURIA=2;SHENGJING=2;SHANDONG=3;ZHILI=1,Lin,northeast_army;chinese_civil_war,"Estimate. The party counted about 1.27 million under arms in late 1945; the six rows come to 1.16 million. Renamed the Northeast Democratic United Army on January 14, 1946"
+PCN,New Fourth Army and Shandong Field Army,army,SHANDONG,250,,,SHANDONG=4;JIANGSU=1,Chen,,Estimate
+PCN,Central China Field Army,army,JIANGSU,130,,,JIANGSU,Su,,Estimate
+PCN,Shanxi-Hebei-Shandong-Henan Field Army,army,ZHILI,220,,,ZHILI=3;HENAN=1;SHANXI=2,Liu,,Estimate
+PCN,Shanxi-Chahar-Hebei Field Army,army,BEIJING,180,,,BEIJING=2;ZHILI=2,Nie,,Estimate
+PCN,Shanxi-Suiyuan and Yan'an Armies,army,SHANXI,110,,,SHANXI=2;XIAN=1;HINGGAN=1,He,,Estimate
+MGL,Mongolian People's Army,army,URGA,43,armor=25,,URGA=3;ULIASTAI=2,Khorloogiin,choibalsan;mongolian_army,"42,680 men at the end of 1945, without 10,570 border guards. It was cut from 1946 on. Mostly cavalry, with a little armor"
+JAP,Demobilization Bureaus,army,KANTO,10,,,KANTO,,shidehara_cabinet,"Japan had no army: the ministries became demobilization offices on December 1, 1945. The smallest force that lets the country work, for the palace guard and the offices"
+JAP,Repatriation and Minesweeping Fleet,fleet,KANTO,,,transport=80,KYUSHU=1;CHUGOKU=1;KANTO=1,,japan_repatriation,"Disarmed ships that brought people home: 172 former navy ships at the peak, most of them small escorts, here as transports. Most were given up or scrapped by 1948"
+SKO,Korean Constabulary,army,SEOUL,5,,,SEOUL,,,"Founded on January 15, 1946; about 5,000 men by the end of the year. American troops are in the American rows"
+NKO,Peace Preservation Corps,army,PYONGYANG,20,,,PYONGYANG=2;SARIWON=1,Choe,,Estimate of the security units that became the army in 1948. Soviet troops are in the Soviet rows
+VNM,National Guard,army,TONKIN,45,,,TONKIN=2;ANNAM=1,Vo,indochina_war,"Estimate. About 50,000 regulars by the end of 1945 over both rows, and militia who fought in the south. Giap brought 30,000 men against Hanoi in December 1946"
+VNM,Southern Resistance,army,MEKONG,25,,,MEKONG,Nguyen,,Estimate
+LAO,Lao Issara,army,LAOS,5,,,,Souphanouvong,,A guess: a few thousand men with some Vietnamese help
+INC,French Far East Expeditionary Corps,army,MEKONG,50,armor=8;artillery=10,,MEKONG=4;CAMBODIA=1,Leclerc,french_corps,"Estimate for early 1946; 115,000 by 1947. Based here because France holds no land in Indochina on the map, so France needs no row for it"
+SIA,Royal Thai Army,army,BANGKOK,44,artillery=8;armor=5,,BANGKOK=2;NAKHON_RATCHASIMA=2;CHIANG_MAI=1,Adundetcharat,cow_personnel,"About 44,000, after the wartime army went home"
+SIA,Royal Thai Navy,fleet,BANGKOK,,,coastal=1;escort=9;submarine=4,,,thai_thonburi;thai_trad;thai_ayudhya,"The coast defense ship Sri Ayudhya, the seven torpedo boats of the Trad class left of nine, the sloops Maeklong and Tachin, and four submarines, whose number is from memory. Thonburi, the sister ship, never sailed again after 1941 and is left out"
+XIN,Ili National Army,army,DZUNGARIA,25,armor=30,,,Munonov,ili_army,"It had 25,000 to 30,000 men. The mix stands for its Kazakh and Kirghiz cavalry"

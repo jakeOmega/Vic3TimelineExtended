@@ -1,0 +1,25 @@
+﻿# Ghana's flag of 1957. A country without a flag_definition flies the coat of arms of its own tag
+
+GHA = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal_thick.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 1 1 } position = { 0.5 0 } }
+	}
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal_thick.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 1 1 } position = { 0.5 1 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { scale = { 0.3 0.3 } position = { 0.5 0.5 } }
+	}
+}

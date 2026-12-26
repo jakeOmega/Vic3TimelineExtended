@@ -1,0 +1,1226 @@
+{
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "ko": "국공 내전"
+ },
+ "dp_te_china_1946_civil_war_desc": {
+  "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
+  "ko": "중국의 두 정부 사이의 휴전이 깨졌습니다. 양측 모두 나라 전체를 통치할 권리를 주장합니다."
+ },
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "ko": "중국의 휴전"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "ko": "내전"
+ },
+ "je_te_china_1946_truce_breaks_conclusion": {
+  "en": "The truce broke down, and the civil war began.",
+  "ko": "휴전이 깨지고 내전이 시작되었다."
+ },
+ "je_te_china_1946_truce_breaks_effect_tt": {
+  "en": "The Chinese Civil War begins, with a journal entry of its own.",
+  "ko": "국공 내전이 시작되며, 별도의 일지 항목이 생깁니다."
+ },
+ "je_te_china_1946_truce_breaks_tt": {
+  "en": "The two sides are at war",
+  "ko": "양측이 전쟁 중임"
+ },
+ "je_te_china_1946_truce_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "ko": "두 정부 중 하나는 더 이상 독자적으로 존립하지 않는다."
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "ko": "휴전 유지"
+ },
+ "je_te_china_1946_truce_lasts_conclusion": {
+  "en": "The truce lasted for five years without a settlement.",
+  "ko": "휴전은 타결 없이 5년 동안 이어졌다."
+ },
+ "je_te_china_1946_truce_lasts_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its land and its claims.",
+  "ko": "아무것도 해결되지 않습니다. 양측은 각자의 영토와 영유권 주장을 유지합니다."
+ },
+ "je_te_china_1946_truce_lasts_tt": {
+  "en": "The truce still holds in January 1951",
+  "ko": "1951년 1월에도 휴전이 유지됨"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "ko": "하나의 정부"
+ },
+ "je_te_china_1946_truce_one_conclusion": {
+  "en": "The two sides formed one government.",
+  "ko": "양측은 하나의 정부를 구성했다."
+ },
+ "je_te_china_1946_truce_one_effect_tt": {
+  "en": "Communist China joins Nationalist China, and its land with it.",
+  "ko": "공산 중국이 영토와 함께 국민당 중국에 합류합니다."
+ },
+ "je_te_china_1946_truce_one_tt": {
+  "en": "The Communists accept a Nationalist offer to share the government",
+  "ko": "공산당이 정부에 참여하라는 국민당의 제안을 받아들임"
+ },
+ "je_te_china_1946_truce_reason": {
+  "en": "On January 10, 1946, the Nationalist government and the Communists agreed to stop fighting. American, Nationalist and Communist officers travel together to the places where it goes on.\\n\\n#b Strain#! measures how close the truce is to failing. It changes every month and with the choices of both sides, and from July 1946 it rises faster unless the armies are merging. At 100, one side must decide whether to attack.\\n\\nThe truce also has a term. As it runs out, the Nationalists choose what follows: an attack, another year, a line between the two, or an offer to share the government if strain is 35 or lower.",
+  "ko": "1946년 1월 10일, 국민당 정부와 공산당은 전투를 중지하기로 합의했습니다. 미국, 국민당, 공산당의 장교들이 전투가 계속되는 곳으로 함께 갑니다.\\n\\n#b 부담#!은 휴전이 깨지기까지 얼마나 가까워졌는지를 나타냅니다. 매달 그리고 양측의 선택에 따라 변하며, 1946년 7월부터는 양측 군대의 통합이 진행되지 않으면 더 빠르게 상승합니다. 100이 되면 한쪽은 공격할지를 결정해야 합니다.\\n\\n휴전에는 기한도 있습니다. 기한이 다하면 국민당이 다음 행보를 고릅니다. 공격, 1년 연장, 양측을 가르는 선, 또는 부담이 35 이하인 경우 정부에 참여하라는 제안입니다."
+ },
+ "je_te_china_1946_truce_status": {
+  "en": "The truce holds, and the shooting has not stopped everywhere. Months left in its term: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!.",
+  "ko": "휴전은 유지되고 있지만, 모든 곳에서 총성이 멎은 것은 아닙니다. 휴전 기한까지 남은 개월 수: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!."
+ },
+ "je_te_china_1946_truce_status_attack": {
+  "en": "One side has ordered an attack. War will break out within days.",
+  "ko": "한쪽이 공격을 명령했다. 며칠 안에 전쟁이 터질 것이다."
+ },
+ "je_te_china_1946_truce_status_high": {
+  "en": "The truce is close to failing. Both armies are moving, and the truce teams are turned back at the lines.",
+  "ko": "휴전이 깨지기 직전이다. 양측 군대가 움직이고 있으며, 휴전 감시반은 전선에서 되돌려 보내지고 있다."
+ },
+ "je_te_china_1946_truce_status_low": {
+  "en": "The truce holds along most of the line. The two sides have begun to talk about one government.",
+  "ko": "휴전은 전선 대부분에서 유지되고 있다. 양측은 하나의 정부를 논의하기 시작했다."
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "ko": "두 개의 나라"
+ },
+ "je_te_china_1946_truce_two_conclusion": {
+  "en": "The two sides agreed to be two countries.",
+  "ko": "양측은 두 개의 나라가 되기로 합의했다."
+ },
+ "je_te_china_1946_truce_two_effect_tt": {
+  "en": "Each side drops its claims on the other, and a five-year truce begins.",
+  "ko": "양측이 상대에 대한 영유권 주장을 포기하고, 5년간의 휴전이 시작됩니다."
+ },
+ "je_te_china_1946_truce_two_tt": {
+  "en": "Both sides accept a line between them",
+  "ko": "양측이 경계선을 받아들임"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "ko": "국공 내전"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "ko": "승자 없음"
+ },
+ "je_te_china_1946_war_armistice_conclusion": {
+  "en": "The war ended without a winner.",
+  "ko": "전쟁은 승자 없이 끝났다."
+ },
+ "je_te_china_1946_war_armistice_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its claims.",
+  "ko": "아무것도 해결되지 않습니다. 양측은 각자의 영유권 주장을 유지합니다."
+ },
+ "je_te_china_1946_war_armistice_tt": {
+  "en": "The war ends without a winner while neither army holds the other side's land",
+  "ko": "어느 쪽 군대도 상대의 땅을 점령하지 않은 상태에서 승자 없이 전쟁이 끝남"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "ko": "공산당의 승리"
+ },
+ "je_te_china_1946_war_communists_conclusion": {
+  "en": "The Communists won the civil war.",
+  "ko": "공산당이 내전에서 승리했다."
+ },
+ "je_te_china_1946_war_communists_effect_tt": {
+  "en": "Communist China takes all of China except Formosa. Without Formosa, the Nationalists are annexed.",
+  "ko": "공산 중국이 대만을 제외한 중국 전체를 차지합니다. 대만이 없으면 국민당은 병합됩니다."
+ },
+ "je_te_china_1946_war_communists_tt": {
+  "en": "The Nationalists are defeated",
+  "ko": "국민당이 패배함"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "ko": "두 정부 중 하나는 더 이상 독자적으로 존립하지 않는다."
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "ko": "국민당의 승리"
+ },
+ "je_te_china_1946_war_nationalists_conclusion": {
+  "en": "The Nationalists won the civil war.",
+  "ko": "국민당이 내전에서 승리했다."
+ },
+ "je_te_china_1946_war_nationalists_effect_tt": {
+  "en": "Nationalist China annexes Communist China.",
+  "ko": "국민당 중국이 공산 중국을 병합합니다."
+ },
+ "je_te_china_1946_war_nationalists_tt": {
+  "en": "The Communists are defeated",
+  "ko": "공산당이 패배함"
+ },
+ "je_te_china_1946_war_reason": {
+  "en": "The Nationalists and the Communists are fighting for all of China.\\n\\nThe Nationalist armies hold more ground than they can guard. Their #b overstretch#! stands at #v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#! of 10 and rises by 1 every four months of war. Each point weakens their army and lowers the government's legitimacy. American aid and a smaller army reduce it.\\n\\nThe Communists draw recruits from the villages, which helps their army on the defense. While the Nationalists occupy less than #v 25%#! of their land, they also regain #v 10#! war support a month. Land reform and Soviet arms make it stronger on the attack.",
+  "ko": "국민당과 공산당이 중국 전체를 놓고 싸우고 있습니다.\\n\\n국민당 군대는 지킬 수 있는 것보다 더 많은 땅을 차지하고 있습니다. 국민당의 #b 과잉 확장#!은 10 중 #v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#!이며 전쟁 4개월마다 1씩 증가합니다. 1포인트마다 군대가 약해지고 정부의 정통성이 낮아집니다. 미국의 원조와 더 작은 군대가 이를 줄여 줍니다.\\n\\n공산당은 농촌에서 신병을 모으며, 이는 방어에서 공산당 군대에 도움이 됩니다. 국민당이 공산당 영토의 #v 25%#! 미만을 점령하는 동안에는 공산당이 매달 전쟁 지지 #v 10#!도 회복합니다. 토지 개혁과 소련제 무기는 공격력을 높여 줍니다."
+ },
+ "je_te_china_1946_war_status_communists_lose": {
+  "en": "The Nationalists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "ko": "전쟁이 #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!개월째에 접어든 지금, 국민당이 우세를 점하고 있다."
+ },
+ "je_te_china_1946_war_status_even": {
+  "en": "Neither side has gained much ground after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "ko": "전쟁이 #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!개월째에 접어들었지만 어느 쪽도 크게 진격하지 못했다."
+ },
+ "je_te_china_1946_war_status_nationalists_lose": {
+  "en": "The Communists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "ko": "전쟁이 #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!개월째에 접어든 지금, 공산당이 우세를 점하고 있다."
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "ko": "두 개의 나라"
+ },
+ "je_te_china_1946_war_two_conclusion": {
+  "en": "A line across China divides the two sides.",
+  "ko": "중국을 가로지르는 선이 양측을 갈라놓았다."
+ },
+ "je_te_china_1946_war_two_effect_tt": {
+  "en": "Each side keeps what its armies hold and drops its claims on the other. A five-year truce begins.",
+  "ko": "양측은 각자의 군대가 점령한 곳을 갖고 상대에 대한 영유권 주장을 포기합니다. 5년간의 휴전이 시작됩니다."
+ },
+ "je_te_china_1946_war_two_tt": {
+  "en": "Both sides accept the line their armies hold, or the war ends without a winner while one army holds the other side's land",
+  "ko": "양측이 각자의 군대가 지키는 선을 받아들이거나, 한쪽 군대가 상대의 땅을 점령한 상태에서 승자 없이 전쟁이 끝남"
+ },
+ "te_china_1946.1.a": {
+  "en": "Accept it, and let our own committee revise the details.",
+  "ko": "받아들이되, 우리 위원회가 세부 사항을 손보게 하겠소."
+ },
+ "te_china_1946.1.b": {
+  "en": "Accept it as it stands. The country needs a government.",
+  "ko": "그대로 받아들이겠소. 나라에는 정부가 필요하오."
+ },
+ "te_china_1946.1.c": {
+  "en": "The party has governed since 1928. It will go on governing.",
+  "ko": "당은 1928년부터 통치해 왔소. 앞으로도 통치할 것이오."
+ },
+ "te_china_1946.1.d": {
+  "en": "The Political Consultative Conference has finished its work. A State Council of forty would govern until a constitution is in force, and half its seats would go to other parties. A cabinet would answer to an elected parliament, and the provinces would write constitutions of their own. The Communists have accepted. Our own party's older members say the conference has given away what the party fought for.",
+  "ko": "정치협상회의가 일을 마쳤다. 헌법이 시행될 때까지 40인의 국무원이 통치하고, 의석의 절반은 다른 정당들에 돌아간다. 내각은 선출된 의회에 책임을 지고, 각 성은 자체 헌법을 만든다. 공산당은 받아들였다. 우리 당의 원로 당원들은 회의가 당이 싸워 얻은 것을 내주었다고 말한다."
+ },
+ "te_china_1946.1.f": {
+  "en": "Remarks written down at a meeting of the party's central committee.\\n\\n\\\"The provinces will have constitutions. Then we shall have as many countries as provinces.\\\"\\n\\n\\\"My district has been taxed by three armies in eight years. They would accept a council of four hundred.\\\"\\n\\n\\\"Who counted the votes? I was in Chongqing the whole month and nobody asked me.\\\"\\n\\n\\\"Let the resolutions stand, and let the committee that drafts the constitution read them in the right spirit.\\\"",
+  "ko": "당 중앙위원회 회의에서 받아 적은 발언.\\n\\n\\\"성마다 헌법을 갖게 되겠군. 그러면 성의 수만큼 나라가 생기는 셈이오.\\\"\\n\\n\\\"내 지역은 8년 동안 세 군대에게 세금을 뜯겼소. 400인 회의라도 받아들일 거요.\\\"\\n\\n\\\"표는 누가 세었소? 나는 한 달 내내 충칭에 있었는데 아무도 묻지 않았소.\\\"\\n\\n\\\"결의안은 그대로 두고, 헌법을 기초하는 위원회가 올바른 정신으로 읽게 합시다.\\\""
+ },
+ "te_china_1946.1.t": {
+  "en": "A Council of Forty",
+  "ko": "40인 회의"
+ },
+ "te_china_1946.10.a": {
+  "en": "We will keep the truce, but not give up the army.",
+  "ko": "휴전은 지키되, 군대는 내놓지 않겠소."
+ },
+ "te_china_1946.10.b": {
+  "en": "Accept. One government for one country.",
+  "ko": "받아들이시오. 한 나라에는 하나의 정부요."
+ },
+ "te_china_1946.10.d": {
+  "en": "The Nationalists offer us a place in the government. We would have ministries, seats on the State Council and officers in a national army. In return our army and our governments in the villages would come under theirs. Some of us have waited for this since the war with Japan. Others remember 1927, when the last partnership ended with our members shot in the streets of Shanghai.",
+  "ko": "국민당이 우리에게 정부의 자리를 제안한다. 우리는 부처와 국무원 의석, 국군 장교직을 갖게 된다. 그 대신 우리 군대와 마을의 정권은 그들 밑으로 들어간다. 우리 중 일부는 일본과의 전쟁 이래 이날을 기다려 왔다. 다른 이들은 지난번 합작이 상하이 거리에서 우리 당원들이 총에 맞으며 끝난 1927년을 기억한다."
+ },
+ "te_china_1946.10.f": {
+  "en": "I have packed for the capital twice. The first time my wife unpacked the bag, and the second time I did it myself. Here is what I would say if they asked me. In the city I could speak in the open, and print what I liked until somebody closed the press. Here I sleep in my boots, but nobody can close anything. My daughter is six and has never seen a tram. I would vote to go. I would also like to know who guards the house.",
+  "ko": "수도로 갈 짐을 두 번 쌌다. 첫 번째는 아내가 가방을 풀었고, 두 번째는 내가 직접 풀었다. 누가 묻는다면 이렇게 말하겠다. 도시에서는 드러내 놓고 말할 수 있고, 누군가 인쇄소를 닫기 전까지는 원하는 것을 찍어 낼 수 있다. 여기서는 군화를 신고 자지만, 아무도 무엇 하나 닫지 못한다. 딸아이는 여섯 살인데 전차를 본 적이 없다. 나는 가는 쪽에 표를 던지겠다. 집은 누가 지키는지도 알고 싶다."
+ },
+ "te_china_1946.10.t": {
+  "en": "Seats in the Government",
+  "ko": "정부의 자리"
+ },
+ "te_china_1946.11.a": {
+  "en": "Attack before they do.",
+  "ko": "저들보다 먼저 공격하시오."
+ },
+ "te_china_1946.11.b": {
+  "en": "Order everyone back. We will not start this.",
+  "ko": "전원 물러나게 하시오. 우리가 시작하지는 않겠소."
+ },
+ "te_china_1946.11.d": {
+  "en": "The truce teams have stopped reporting. Our garrisons along the line are under fire, and in several places they fired first. [SCOPE.sCountry('te_china_other').GetName] accuses us of preparing an attack, and our intelligence officers say it is preparing its own. The general staff wants permission to move tonight. It is still possible to order everyone back ten kilometers and say so on the radio.",
+  "ko": "휴전 감시반의 보고가 끊겼다. 전선의 우리 주둔지들이 사격을 받고 있으며, 몇 곳에서는 우리가 먼저 쏘았다. [SCOPE.sCountry('te_china_other').GetName](은)는 우리가 공격을 준비한다고 비난하고, 우리 정보장교들은 저들도 공격을 준비하고 있다고 말한다. 일반 참모는 오늘 밤 움직일 허가를 원한다. 아직은 전원 10킬로미터 물러나라고 명령하고 라디오로 알릴 수도 있다."
+ },
+ "te_china_1946.11.f": {
+  "en": "0410. Two companies crossing at the ford. Not ours.\\n0425. They say they are returning fire from the hill.\\n0440. Asked battalion who is on the hill. Battalion says nobody is on the hill.\\n0455. The truce officer wants a car. There is no car.\\n0510. The hill is on fire.\\n0530. Regiment asks for the time of the first shot, for the report. I have written 0400. The man before me had written 0350, about a different ford.",
+  "ko": "0410. 2개 중대 여울 도하 중. 아군 아님.\\n0425. 그들은 언덕의 사격에 응사 중이라고 함.\\n0440. 대대에 언덕에 누가 있는지 물음. 대대는 언덕에 아무도 없다고 함.\\n0455. 휴전 장교가 차를 요청. 차 없음.\\n0510. 언덕에 불이 남.\\n0530. 연대에서 보고서용으로 첫 총성 시각을 물음. 나는 0400이라고 적었음. 내 앞 당직은 다른 여울에 관해 0350이라고 적어 두었음."
+ },
+ "te_china_1946.11.t": {
+  "en": "The Truce Fails",
+  "ko": "휴전이 깨지다"
+ },
+ "te_china_1946.12.a": {
+  "en": "Send the truce team, and let both sides see its report.",
+  "ko": "휴전 감시반을 보내고, 양측이 그 보고서를 보게 합시다."
+ },
+ "te_china_1946.12.b": {
+  "en": "Leave it to the officers on the spot.",
+  "ko": "현장의 장교들에게 맡기시오."
+ },
+ "te_china_1946.12.c": {
+  "en": "Burn one of theirs.",
+  "ko": "저들의 열차도 하나 불태우시오."
+ },
+ "te_china_1946.12.d": {
+  "en": "A supply train has been stopped and burned at a small station on the truce line. The guards were ours. [SCOPE.sCountry('te_china_other').GetName] says the train was carrying ammunition, which the truce forbids. We say it was carrying rice. The truce team is two days away by road, and the officers on the spot have guns trained on the other end of the platform.",
+  "ko": "보급 열차가 휴전선의 작은 역에서 멈춰 세워지고 불탔다. 경비병은 우리 병사들이었다. [SCOPE.sCountry('te_china_other').GetName](은)는 열차가 휴전이 금지하는 탄약을 싣고 있었다고 말한다. 우리는 쌀을 싣고 있었다고 말한다. 휴전 감시반은 길로 이틀 거리에 있고, 현장의 장교들은 승강장 반대편 끝에 총을 겨누고 있다."
+ },
+ "te_china_1946.12.f": {
+  "en": "Statement of the stationmaster. It was the evening goods train and it was eleven hours late, so it was the morning goods train. I put the signal up. Some men put it down. I put it up again, and one of them asked me politely to go and sit in the ticket office. From there I heard shouting, then shooting, then nothing. I did not see what was in the wagons. It burned blue at first. I would like to be paid for the signal lamp.",
+  "ko": "역장의 진술. 저녁 화물열차였는데 열한 시간이 늦었으니 아침 화물열차였습니다. 제가 신호기를 올렸습니다. 어떤 사람들이 내렸습니다. 다시 올렸더니 그중 한 사람이 매표실에 가서 앉아 있으라고 정중히 부탁하더군요. 거기서 고함이 들리고, 총성이 들리고, 그다음엔 아무 소리도 없었습니다. 화차에 뭐가 있었는지는 못 봤습니다. 처음에는 파랗게 타더군요. 신호등 값은 물어 주시면 좋겠습니다."
+ },
+ "te_china_1946.12.t": {
+  "en": "Shots at a Railway Town",
+  "ko": "철도 마을의 총성"
+ },
+ "te_china_1946.13.a": {
+  "en": "Send them back to their barracks.",
+  "ko": "병영으로 돌려보내시오."
+ },
+ "te_china_1946.13.b": {
+  "en": "Keep them where they are. We may need them.",
+  "ko": "지금 자리에 두시오. 필요할지도 모르오."
+ },
+ "te_china_1946.13.d": {
+  "en": "The attack will not take place. The orders were countermanded while the divisions were still on the roads, and both headquarters have agreed that the truce runs for another year. The front is quiet. Whole divisions are camped where they were told to stop, and the general staff asks what they are to do there.",
+  "ko": "공격은 없을 것이다. 사단들이 아직 길 위에 있을 때 명령이 철회되었고, 양측 사령부는 휴전을 1년 더 이어 가기로 합의했다. 전선은 조용하다. 사단 전체가 멈추라는 말을 들은 곳에서 야영하고 있고, 일반 참모는 그곳에서 무엇을 해야 하느냐고 묻는다."
+ },
+ "te_china_1946.13.f": {
+  "en": "The column had been walking for two nights when the order came to turn around. Nobody explained it. The cook had already thrown away the big pot, to go faster, and now sent two men back along the road to look for it. A sergeant sat down on a milestone and took his boots off for the first time since Tuesday. Toward morning it rained, and they lay under the trucks and listened to the drivers arguing over whose fuel it was.",
+  "ko": "행렬이 이틀 밤을 걸었을 때 되돌아가라는 명령이 왔다. 아무도 이유를 설명하지 않았다. 취사병은 더 빨리 가려고 이미 큰 솥을 버렸던 터라, 이제 병사 둘을 길 뒤로 보내 찾아오게 했다. 한 하사는 이정표 돌에 앉아 화요일 이후 처음으로 군화를 벗었다. 새벽녘에 비가 내렸고, 그들은 트럭 밑에 누워 운전병들이 누구 연료였느냐며 다투는 소리를 들었다."
+ },
+ "te_china_1946.13.t": {
+  "en": "The Attack Called Off",
+  "ko": "취소된 공격"
+ },
+ "te_china_1946.2.a": {
+  "en": "Sign. The list of our units can wait.",
+  "ko": "서명하시오. 부대 명단은 나중에 해도 되오."
+ },
+ "te_china_1946.2.b": {
+  "en": "Sign, and send the first divisions to the joint camps.",
+  "ko": "서명하고, 첫 사단들을 합동 주둔지로 보내시오."
+ },
+ "te_china_1946.2.c": {
+  "en": "An army that is handed over is a party that is handed over.",
+  "ko": "군대를 넘기는 것은 당을 넘기는 것이오."
+ },
+ "te_china_1946.2.d": {
+  "en": "An agreement on the armies is ready to sign. Within a year the government would cut its army to ninety divisions and we would cut ours to eighteen. Six months later there would be fifty and ten, mixed in the same army groups and wearing the same uniform. The American envoy wants a list of our units within three weeks.",
+  "ko": "군대에 관한 합의안이 서명만 남겨 두고 있다. 1년 안에 정부는 군대를 90개 사단으로 줄이고 우리는 18개로 줄인다. 6개월 뒤에는 50개와 10개가 되어, 같은 집단군에 섞이고 같은 군복을 입는다. 미국 특사는 3주 안에 우리 부대 명단을 달라고 한다."
+ },
+ "te_china_1946.2.f": {
+  "en": "To all regional commanders. You will have heard that the army is to be reduced. Until you receive an order with today's cipher, the following applies. Units keep their present numbers and their present officers. Militia are not units and need not be reported. Rifles taken from the Japanese are to be counted, and the count sent here and nowhere else. If a truce team visits, give it tea, show it the parade ground, and note the questions it asks.",
+  "ko": "전 지역 지휘관에게. 군대가 감축된다는 말을 들었을 것이다. 오늘 암호로 된 명령을 받기 전까지는 다음을 따른다. 부대는 현재의 번호와 현재의 장교를 유지한다. 민병은 부대가 아니므로 보고할 필요가 없다. 일본군에게서 거둔 소총은 세어서, 그 수를 이곳으로만 보내고 다른 곳에는 보내지 말 것. 휴전 감시반이 오면 차를 대접하고, 연병장을 보여 주고, 그들이 묻는 것을 적어 둘 것."
+ },
+ "te_china_1946.2.t": {
+  "en": "Sixty Divisions",
+  "ko": "60개 사단"
+ },
+ "te_china_1946.20.a": {
+  "en": "Send the arms, and officers to count them.",
+  "ko": "무기를 보내고, 셀 장교도 보내시오."
+ },
+ "te_china_1946.20.b": {
+  "en": "No more. We cannot win this war for them.",
+  "ko": "더는 안 되오. 그들 대신 이 전쟁을 이겨 줄 수는 없소."
+ },
+ "te_china_1946.20.c": {
+  "en": "No arms. Tell them to look for a settlement.",
+  "ko": "무기는 안 되오. 타결을 찾으라고 하시오."
+ },
+ "te_china_1946.20.d": {
+  "en": "The Nationalists have asked for arms, ammunition and credit to carry on their war. Our military mission reports that they lose equipment faster than we could ship it, and that some of it is captured with the crates unopened. Their friends in Washington say that a refusal would hand China to the Communists. The bill has to go forward this week or wait for the next session.",
+  "ko": "국민당이 전쟁을 계속할 무기와 탄약, 차관을 요청했다. 우리 군사 사절단은 그들이 우리가 실어 보내는 것보다 빨리 장비를 잃고 있으며, 일부는 상자를 뜯지도 않은 채 빼앗긴다고 보고한다. 워싱턴에 있는 그들의 친구들은 거절하면 중국을 공산당에게 넘겨주는 것이라고 말한다. 법안은 이번 주에 상정하지 않으면 다음 회기까지 기다려야 한다."
+ },
+ "te_china_1946.20.f": {
+  "en": "\\\"You will hear that they are corrupt. Some are. You will hear that they are tired, and they have been at war longer than any of us. I was there. I saw a battalion hold a rail yard for nine days on rice and hot water. I also saw their pay arrive in a truck and leave in the colonel's car. If you vote for this bill, vote for people to go with it and count. If you vote against it, please do not tell me it is to save money.\\\"",
+  "ko": "\\\"저들이 부패했다는 말을 들으실 겁니다. 일부는 그렇습니다. 저들이 지쳤다는 말도 들으실 텐데, 우리 누구보다 오래 전쟁을 해 왔습니다. 저는 그곳에 있었습니다. 한 대대가 쌀과 끓인 물만으로 아흐레 동안 조차장을 지키는 것을 보았습니다. 그들의 급료가 트럭에 실려 들어왔다가 대령의 차에 실려 나가는 것도 보았습니다. 이 법안에 찬성하신다면, 함께 가서 세어 볼 사람들에게도 찬성해 주십시오. 반대하신다면, 돈을 아끼려는 것이라고는 말씀하지 말아 주십시오.\\\""
+ },
+ "te_china_1946.20.t": {
+  "en": "The China Bill",
+  "ko": "중국 원조 법안"
+ },
+ "te_china_1946.21.a": {
+  "en": "Give them what they ask for, and say nothing.",
+  "ko": "요청하는 것을 주고, 아무 말도 하지 마시오."
+ },
+ "te_china_1946.21.b": {
+  "en": "Keep to the treaty. We deal with the government.",
+  "ko": "조약을 지키시오. 우리는 정부를 상대하오."
+ },
+ "te_china_1946.21.c": {
+  "en": "Advise them to stop at the Yangtze.",
+  "ko": "양쯔강에서 멈추라고 권고하시오."
+ },
+ "te_china_1946.21.d": {
+  "en": "The Chinese Communists have sent a list: shells, locomotives, telephone wire, instructors. Our treaty is with the Nationalist government, and it promises them our support and nobody else. The staff points out that the depots are close to the border and that nobody would see the trains. The diplomats think a China divided at the Yangtze would be easier to live with than either side's victory.",
+  "ko": "중국 공산당이 목록을 보냈다. 포탄, 기관차, 전화선, 교관. 우리의 조약은 국민당 정부와 맺은 것이며, 그 조약은 그들에게, 그리고 그들에게만 우리의 지지를 약속한다. 참모진은 병기고가 국경에서 가까워 열차를 아무도 보지 못할 것이라고 지적한다. 외교관들은 양쯔강에서 갈라진 중국이 어느 한쪽이 승리한 중국보다 상대하기 쉬울 것이라고 생각한다."
+ },
+ "te_china_1946.21.f": {
+  "en": "Report on talks with the Chinese delegation. They were shown the tractor works and the ballet. They praised both and asked about locomotives. At dinner they asked about locomotives again. I explained that we are bound by a treaty. The head of the delegation said they understood treaties, having been the subject of several. They asked whether locomotives that had been written off as scrap would fall under it. I promised to find out what we write off.",
+  "ko": "중국 대표단과의 회담 보고. 트랙터 공장과 발레를 보여 주었다. 그들은 둘 다 칭찬하고 기관차에 대해 물었다. 만찬에서 다시 기관차에 대해 물었다. 우리는 조약에 매여 있다고 설명했다. 대표단 단장은 여러 조약의 대상이 되어 본 터라 조약이라면 잘 안다고 말했다. 그는 고철로 폐기 처리된 기관차도 조약에 해당하느냐고 물었다. 우리가 무엇을 폐기 처리하는지 알아보겠다고 약속했다."
+ },
+ "te_china_1946.21.t": {
+  "en": "What the Comrades Ask For",
+  "ko": "동지들의 요청"
+ },
+ "te_china_1946.22.a": {
+  "en": "Issue the new currency. Everyone hands in gold.",
+  "ko": "새 화폐를 발행하시오. 모두 금을 내놓게 합시다."
+ },
+ "te_china_1946.22.b": {
+  "en": "Disband the divisions we cannot pay.",
+  "ko": "급료를 줄 수 없는 사단을 해산하시오."
+ },
+ "te_china_1946.22.c": {
+  "en": "Keep printing. The war comes first.",
+  "ko": "계속 찍어 내시오. 전쟁이 먼저요."
+ },
+ "te_china_1946.22.d": {
+  "en": "The war costs far more than our taxes bring in, and the printing presses have made up the difference. Shopkeepers change their prices between morning and evening. Officials are paid by the sack, in rice, because their salaries are worth less by the time they reach the market. The finance ministry proposes a new currency backed by gold, which people would have to hand in. The army is asked whether it could manage with fewer divisions.",
+  "ko": "전쟁 비용은 세금으로 걷는 것을 훨씬 넘어서고, 모자라는 만큼은 인쇄기가 메워 왔다. 가게 주인들은 아침과 저녁 사이에 가격을 바꾼다. 관리들의 봉급은 시장에 도착할 즈음이면 값이 떨어지므로, 쌀가마니로 지급된다. 재무부는 금으로 뒷받침되는 새 화폐를 제안하며, 사람들은 금을 내놓아야 한다. 군에는 더 적은 사단으로 꾸려 나갈 수 있는지 묻고 있다."
+ },
+ "te_china_1946.22.f": {
+  "en": "Market gate, prices of rice for one peck, chalked up by the same hand.\\n\\nEight o'clock: 41,000.\\nTen o'clock: 44,000.\\nNoon: 52,000. Noodles, no price, ask inside.\\nTwo o'clock: 52,000, teachers' coupons not accepted.\\nFour o'clock: 60,000 or one egg to seven cups.\\nFive o'clock: closed.\\nOn the shutter, in pencil: rice Thursday, bring a wheelbarrow for the money, not for the rice.",
+  "ko": "장터 입구, 같은 필체로 분필로 적은 쌀 한 말 값.\\n\\n8시: 41,000.\\n10시: 44,000.\\n정오: 52,000. 국수, 가격 없음, 안에 문의.\\n2시: 52,000, 교사 배급표 받지 않음.\\n4시: 60,000 또는 일곱 홉에 달걀 하나.\\n5시: 폐점.\\n덧문에 연필로: 쌀은 목요일, 손수레를 가져올 것, 쌀이 아니라 돈을 싣게."
+ },
+ "te_china_1946.22.t": {
+  "en": "The Price of Rice",
+  "ko": "쌀값"
+ },
+ "te_china_1946.23.a": {
+  "en": "Give the garrison its terms, and take it in.",
+  "ko": "주둔군에게 조건을 들어주고, 도시를 접수하시오."
+ },
+ "te_china_1946.23.b": {
+  "en": "Unconditional surrender, or we storm the city.",
+  "ko": "무조건 항복하라. 아니면 도시를 강습하겠다."
+ },
+ "te_china_1946.23.d": {
+  "en": "One of the enemy's garrisons is cut off in a large city, with little food and a great many civilians. Its general has sent a relative through the lines. The garrison would lay down its arms if the soldiers were taken into our army or sent home, and if the walls and the old quarters were left standing. Our commanders on the spot think they could take the city by storm.",
+  "ko": "적의 주둔군 하나가 식량은 적고 민간인은 아주 많은 대도시에 고립되어 있다. 그곳의 장군이 친척을 전선 너머로 보냈다. 병사들을 우리 군대에 편입하거나 집으로 보내 주고, 성벽과 옛 거리를 그대로 둔다면 주둔군은 무기를 내려놓겠다고 한다. 현장의 우리 지휘관들은 도시를 강습해 점령할 수 있다고 생각한다."
+ },
+ "te_china_1946.23.f": {
+  "en": "Cousin. The letter is sewn into the quilt, so please do not wash it. You ask how we are. The professors have asked the general to spare the library, and the general has asked the professors whether they have any coal. We are eating the horses of the third squadron. The airfield is now on the old parade ground, and they cut down the trees for it. If your people mean what they said about the soldiers, tell the man who brings this. He is reliable and he likes sweets.",
+  "ko": "사촌 보게. 편지는 이불 속에 꿰매 넣었으니 빨지 말게. 우리가 어떻게 지내느냐고 물었지. 교수들은 장군에게 도서관만은 건드리지 말아 달라고 청했고, 장군은 교수들에게 석탄이 있느냐고 물었네. 우리는 제3기병 중대의 말을 먹고 있네. 비행장은 이제 옛 연병장에 있는데, 그걸 만들려고 나무를 베었다네. 자네 쪽 사람들이 병사들에 대해 한 말이 진심이라면, 이 편지를 가져간 사람에게 전해 주게. 믿을 만한 사람이고 단것을 좋아하네."
+ },
+ "te_china_1946.23.t": {
+  "en": "Terms for a City",
+  "ko": "도시를 위한 조건"
+ },
+ "te_china_1946.24.a": {
+  "en": "Fight on. No line, no terms.",
+  "ko": "계속 싸우시오. 경계선도, 조건도 없소."
+ },
+ "te_china_1946.24.b": {
+  "en": "Ask for a line between two countries.",
+  "ko": "두 나라를 가르는 경계선을 요청하시오."
+ },
+ "te_china_1946.24.c": {
+  "en": "Cross to Formosa with what we can carry.",
+  "ko": "가져갈 수 있는 것을 챙겨 대만으로 건너가시오."
+ },
+ "te_china_1946.24.d": {
+  "en": "The war is not being won. The general staff has marked on the map what can still be held, and the member for finance has marked what can still be paid for. They are not the same places. Some in the government want to ask [SCOPE.sCountry('te_china_other').GetName] for a line between two countries while there is something to put on our side of it. Others say that whoever asks first will have no army left by the time the answer comes.",
+  "ko": "전쟁에서 이기고 있지 못하다. 일반 참모는 아직 지킬 수 있는 곳을 지도에 표시했고, 재정 위원은 아직 비용을 댈 수 있는 곳을 표시했다. 두 곳은 같지 않다. 정부의 일부는 우리 쪽에 둘 것이 남아 있을 때 [SCOPE.sCountry('te_china_other').GetName]에 두 나라를 가르는 경계선을 요청하자고 한다. 다른 이들은 먼저 요청하는 쪽은 답이 올 때쯤이면 군대가 남아 있지 않을 것이라고 말한다."
+ },
+ "te_china_1946.24.f": {
+  "en": "The packing began on the second floor. The clerks were told it was a routine inventory. By noon the corridor was full of crates marked with numbers, and by three they had run out of numbers and were using the names of flowers. Somebody had to decide about the portraits. Somebody else came with a list of families and a list of seats on aircraft, and sat for some time with the two sheets side by side. Downstairs the switchboard was still putting calls through.",
+  "ko": "짐 싸기는 2층에서 시작되었다. 서기들에게는 통상적인 재고 조사라고 했다. 정오에는 복도가 번호를 매긴 상자로 가득 찼고, 3시에는 번호가 바닥나 꽃 이름을 쓰고 있었다. 누군가는 초상화를 어떻게 할지 정해야 했다. 또 누군가는 가족 명단과 비행기 좌석 명단을 들고 와, 두 장을 나란히 놓고 한참을 앉아 있었다. 아래층 교환대는 여전히 전화를 연결하고 있었다."
+ },
+ "te_china_1946.24.t": {
+  "en": "What Can Still Be Held",
+  "ko": "아직 지킬 수 있는 곳"
+ },
+ "te_china_1946.25.a": {
+  "en": "Refuse. We finish this.",
+  "ko": "거절하시오. 끝을 봅시다."
+ },
+ "te_china_1946.25.b": {
+  "en": "Accept. The war stops where we stand.",
+  "ko": "받아들이시오. 전쟁은 우리가 선 곳에서 멈추오."
+ },
+ "te_china_1946.25.d": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] has asked for terms. The war would stop where the armies stand today, and there would be two countries with a border between them. Our army is tired, but it has not been beaten. The commanders are divided. Some want to finish the war and some would be glad to go home. Several foreign embassies have said that they would welcome a line.",
+  "ko": "[SCOPE.sCountry('te_china_other').GetName](이)가 조건을 요청해 왔다. 전쟁은 오늘 군대가 서 있는 곳에서 멈추고, 국경을 사이에 둔 두 나라가 생긴다는 것이다. 우리 군대는 지쳤지만 패하지는 않았다. 지휘관들은 갈라져 있다. 전쟁을 끝장내자는 이들도 있고, 기꺼이 집에 가겠다는 이들도 있다. 몇몇 외국 대사관은 경계선을 환영하겠다고 말했다."
+ },
+ "te_china_1946.25.f": {
+  "en": "To the men of the crossing detachment. Each boat takes twenty and is rowed by two. If a rower is hit, the man behind takes the oar. Do not stand. Do not fire from the boat unless ordered. Keep rifles out of the bilge. The current is strongest after the second marker, so steer for the burned warehouse and you will land at the brickworks. Crews who own their boats will be paid for them. Until the order is given, you are fishermen.",
+  "ko": "도하 분견대 장병에게. 배 한 척에 20명이 타고 2명이 노를 젓는다. 노 젓는 사람이 맞으면 뒤에 있는 사람이 노를 잡는다. 일어서지 말 것. 명령 없이는 배에서 쏘지 말 것. 소총이 배 바닥 물에 닿지 않게 할 것. 두 번째 표지를 지나면 물살이 가장 세니, 불탄 창고를 향해 저으면 벽돌 공장에 닿는다. 배를 가진 선원에게는 배 값을 치른다. 명령이 내려올 때까지 제군은 어부다."
+ },
+ "te_china_1946.25.t": {
+  "en": "At the River",
+  "ko": "강가에서"
+ },
+ "te_china_1946.3.a": {
+  "en": "Leave the villages and the depots to the Communists.",
+  "ko": "마을과 병기고를 공산당에게 남겨 두시오."
+ },
+ "te_china_1946.3.b": {
+  "en": "Hold the cities until the Nationalists arrive, as the treaty says.",
+  "ko": "조약대로 국민당이 도착할 때까지 도시를 지키시오."
+ },
+ "te_china_1946.3.c": {
+  "en": "Leave on the date. The Chinese can sort it out among themselves.",
+  "ko": "기한에 맞춰 떠나시오. 중국인들이 알아서 해결할 일이오."
+ },
+ "te_china_1946.3.d": {
+  "en": "Our troops in the Northeast of China are to go home this spring. The treaty we signed in August promises the region to the Nationalist government, whose divisions are still landing at the ports. Communist troops are already in the villages. The arms of the surrendered Japanese army lie in depots along the railway, and the commanders there ask who is to have the keys.",
+  "ko": "중국 동북에 있는 우리 부대가 올봄에 귀국할 예정이다. 8월에 서명한 조약은 그 지역을 국민당 정부에 약속했는데, 국민당의 사단은 아직 항구에 상륙하는 중이다. 공산당 부대는 이미 마을에 들어와 있다. 항복한 일본군의 무기는 철도변 병기고에 쌓여 있고, 그곳 지휘관들은 열쇠를 누구에게 줄지 묻고 있다."
+ },
+ "te_china_1946.3.f": {
+  "en": "Depot 14, contents as checked on taking over from the Japanese.\\n\\nRifles, 11,200, crated. Rifles, loose, not counted.\\nLight machine guns, 640.\\nMountain guns, 31, with sights. Mountain guns, 9, without.\\nHorse blankets, one shed.\\nField telephones, 212. Wire, about 90 kilometers.\\nBoots, left, 3,000. Boots, right, 2,950.\\n\\nGuard: one platoon, to be relieved on the 9th. The local comrades have sent carts twice. I have told them I need it in writing.",
+  "ko": "제14창고, 일본군에게서 인수할 때 점검한 내용물.\\n\\n소총 11,200정, 상자 포장. 상자에 넣지 않은 소총, 세지 않음.\\n경기관총 640정.\\n산포 31문, 조준기 있음. 산포 9문, 조준기 없음.\\n말 담요, 헛간 하나 분량.\\n야전 전화기 212대. 전선, 약 90킬로미터.\\n군화 왼짝 3,000. 군화 오른짝 2,950.\\n\\n경비: 1개 소대, 9일에 교대 예정. 현지 동지들이 수레를 두 번 보내왔다. 나는 서면 지시가 필요하다고 말해 두었다."
+ },
+ "te_china_1946.3.t": {
+  "en": "The Red Army Goes Home",
+  "ko": "붉은 군대의 귀환"
+ },
+ "te_china_1946.31.a": {
+  "en": "We won this war. We will govern the country.",
+  "ko": "우리가 이 전쟁에서 이겼소. 나라는 우리가 다스리겠소."
+ },
+ "te_china_1946.31.b": {
+  "en": "Give the other parties seats in the new government.",
+  "ko": "새 정부의 자리를 다른 정당들에도 주시오."
+ },
+ "te_china_1946.31.d": {
+  "en": "The civil war is over, and we govern the mainland of China. The ministries are being set up in Beijing in buildings that still have the old signs on them. Smaller parties that opposed the Nationalists have asked what part they will have. Within our own party the view is that they may have seats, titles and an office, and also the view that they should have none.",
+  "ko": "내전은 끝났고, 우리는 중국 본토를 통치한다. 베이징에서는 아직 옛 간판이 걸린 건물에 정부 부처들이 세워지고 있다. 국민당에 반대했던 소수 정당들이 자신들은 어떤 역할을 맡게 되느냐고 물었다. 우리 당 안에는 의석과 직함과 사무실을 주어도 좋다는 견해도 있고, 아무것도 주지 말아야 한다는 견해도 있다."
+ },
+ "te_china_1946.31.f": {
+  "en": "The square was full before it was light. People had come in by train in the night and slept against the walls. When the loudspeakers came on, there was a great deal of noise and very little of the speech could be heard at the back, so those in front passed it over their shoulders a sentence at a time. A boy on a lamp post called out what he could see: flags, some men on the gate, one of them reading from a paper. He was asked who. He said he could not tell, they were all in the same coat.",
+  "ko": "광장은 동트기 전에 가득 찼다. 사람들은 밤에 기차를 타고 와 담벼락에 기대어 잤다. 확성기가 켜지자 소음이 엄청나서 뒤쪽에서는 연설이 거의 들리지 않았고, 앞사람들이 한 문장씩 어깨 너머로 전해 주었다. 가로등에 올라간 소년이 보이는 것을 외쳤다. 깃발들, 문루 위의 사람 몇 명, 그중 하나가 종이를 읽고 있다고. 누구냐고 물었다. 모두 같은 외투를 입어 알 수 없다고 했다."
+ },
+ "te_china_1946.31.t": {
+  "en": "The Gate of Heavenly Peace",
+  "ko": "톈안먼"
+ },
+ "te_china_1946.32.a": {
+  "en": "We are the government of China, wherever we are.",
+  "ko": "우리가 어디에 있든, 우리는 중국의 정부요."
+ },
+ "te_china_1946.32.b": {
+  "en": "This island is our country now. Govern it well.",
+  "ko": "이제 이 섬이 우리의 나라요. 잘 다스리시오."
+ },
+ "te_china_1946.32.d": {
+  "en": "We have lost the mainland. What could be brought across the strait is here: part of the army, crates from the museums and the archives of ministries that no longer have a country to run. The island had its own quarrels with us before we came. The army wants to know whether it is here to defend Formosa or to go back.",
+  "ko": "우리는 본토를 잃었다. 해협 너머로 가져올 수 있었던 것이 여기 있다. 군대의 일부, 박물관에서 온 상자들, 그리고 더는 다스릴 나라가 없는 부처들의 문서고. 이 섬은 우리가 오기 전부터 우리와 다툴 일이 있었다. 군은 대만을 지키러 여기 온 것인지, 되돌아가려고 온 것인지 알고 싶어 한다."
+ },
+ "te_china_1946.32.f": {
+  "en": "Rules of the house, Block C, for officials and families newly arrived.\\n\\n1. One family to a room. The corridor is not a room.\\n2. Cooking stoves to be lit outdoors only.\\n3. Trunks are to be labeled with the owner's name and home province.\\n4. The landlady speaks Taiwanese and Japanese. Please be patient, and do not shout.\\n5. Leases are for six months. Those who expect to go home sooner may pay by the month.\\n6. No maps on the walls. The damp gets behind them.",
+  "ko": "C동 규칙, 새로 도착한 관리와 가족용.\\n\\n1. 한 가족에 방 하나. 복도는 방이 아님.\\n2. 취사 화로는 실외에서만 피울 것.\\n3. 트렁크에는 주인의 이름과 고향 성을 표시할 것.\\n4. 집주인 아주머니는 대만어와 일본어를 씀. 참을성을 가지고, 소리치지 말 것.\\n5. 임대 기간은 6개월. 더 일찍 고향에 돌아가리라 예상하는 사람은 월 단위로 내도 됨.\\n6. 벽에 지도를 붙이지 말 것. 지도 뒤에 습기가 참."
+ },
+ "te_china_1946.32.t": {
+  "en": "The Government in Taipei",
+  "ko": "타이베이의 정부"
+ },
+ "te_china_1946.33.a": {
+  "en": "Find everyone who served them.",
+  "ko": "그들을 섬긴 자를 모두 찾아내시오."
+ },
+ "te_china_1946.33.b": {
+  "en": "Pardon them. The war is over.",
+  "ko": "사면하시오. 전쟁은 끝났소."
+ },
+ "te_china_1946.33.d": {
+  "en": "The Communist armies have surrendered, and our troops are in the last of their base areas. The leadership is dead, captured or across a border. That leaves the people who served them: county clerks, teachers, militia, and a great many farmers who were given land. The landlords are coming back to claim it. The police have asked for lists, and the governors have asked for a pardon.",
+  "ko": "공산당 군대가 항복했고, 우리 부대는 그들의 마지막 근거지에 들어가 있다. 지도부는 죽었거나 사로잡혔거나 국경을 넘었다. 남은 것은 그들을 섬긴 사람들이다. 현의 서기, 교사, 민병, 그리고 땅을 받은 아주 많은 농민들. 지주들이 땅을 되찾으러 돌아오고 있다. 경찰은 명단을 요청했고, 성장들은 사면을 요청했다."
+ },
+ "te_china_1946.33.f": {
+  "en": "\\\"I was their schoolteacher for five years. Yes, I taught from their book. It had arithmetic in it. Before that I taught from yours, and before that from my father's. The children who learned to write their names here did it with a stick in the sand, because there was no paper under anybody. You may put me on the list. I would ask you to write beside my name that there are forty-one pupils, and that the stove is mine and should stay.\\\"",
+  "ko": "\\\"저는 5년 동안 그 사람들의 학교 선생이었습니다. 네, 그쪽 교과서로 가르쳤지요. 산수가 들어 있었어요. 그 전에는 당신네 책으로, 그 전에는 아버지 책으로 가르쳤습니다. 여기서 이름 쓰기를 배운 아이들은 누구에게도 종이가 없어서 막대기로 모래에 썼습니다. 저를 명단에 올리셔도 됩니다. 다만 제 이름 옆에 학생이 마흔한 명이고, 난로는 제 것이니 그대로 두어야 한다고 적어 주시기 바랍니다.\\\""
+ },
+ "te_china_1946.33.t": {
+  "en": "The Last Base Falls",
+  "ko": "마지막 근거지의 함락"
+ },
+ "te_china_1946.34.a": {
+  "en": "The civil war is over. We take no part in it.",
+  "ko": "내전은 끝났소. 우리는 관여하지 않겠소."
+ },
+ "te_china_1946.34.b": {
+  "en": "Sign a treaty. We will defend the island.",
+  "ko": "조약에 서명하시오. 우리가 섬을 지키겠소."
+ },
+ "te_china_1946.34.d": {
+  "en": "The Nationalist government of China has fled to Formosa. It asks us for a treaty and for ships in the strait. The chiefs of staff think the island useful and doubt that it can be held for long without us. The diplomats would like to keep a door open to the new rulers of the mainland, and say that a promise to the losing side of a civil war would close it.",
+  "ko": "중국의 국민당 정부가 대만으로 달아났다. 우리에게 조약과 해협에 띄울 함선을 요청한다. 합동참모본부는 그 섬이 쓸모 있다고 보지만, 우리 없이 오래 버틸 수 있을지는 의심한다. 외교관들은 본토의 새 통치자들에게 문을 열어 두고 싶어 하며, 내전에서 진 쪽에 약속을 하면 그 문이 닫힐 것이라고 말한다."
+ },
+ "te_china_1946.34.f": {
+  "en": "Three opinions from the same week's letters to an editor.\\n\\nFrom a missionary, retired: we abandoned a whole people, and we can at least stand by the few who got away.\\n\\nFrom a farmer: my boy has been home from the Pacific for three years. I know where Formosa is because he showed me on the globe, and I do not want him to see it again.\\n\\nFrom an importer of tea: whoever governs China will want to sell tea.",
+  "ko": "같은 주에 한 편집장에게 온 편지에서 세 가지 의견.\\n\\n은퇴한 선교사: 우리는 한 민족 전체를 저버렸으니, 가까스로 빠져나온 소수의 곁에는 설 수 있지 않겠소.\\n\\n농부: 내 아들은 태평양에서 돌아온 지 3년 됐습니다. 대만이 어디 있는지는 아들이 지구본에서 짚어 줘서 압니다. 아들이 그곳을 다시 보게 하고 싶지 않습니다.\\n\\n차 수입업자: 누가 중국을 다스리든 차는 팔고 싶어 할 것이오."
+ },
+ "te_china_1946.34.t": {
+  "en": "The Island and the Strait",
+  "ko": "섬과 해협"
+ },
+ "te_china_1946.35.a": {
+  "en": "Open offices on the other side. We have to live together.",
+  "ko": "건너편에 사무소를 여시오. 함께 살아야 하오."
+ },
+ "te_china_1946.35.b": {
+  "en": "Keep the border shut.",
+  "ko": "국경을 닫아 두시오."
+ },
+ "te_china_1946.35.d": {
+  "en": "The agreement is signed. [SCOPE.sCountry('te_china_other').GetName] and our own country are now neighbors, and commissioners from both sides are walking the border with paint and stakes. Families have three months to choose a side. The post does not cross, and neither do the trains. Our officials ask whether to open offices on the other side or to keep the border shut until people are used to it.",
+  "ko": "협정이 서명되었다. [SCOPE.sCountry('te_china_other').GetName](와)과 우리 나라는 이제 이웃이며, 양측의 위원들이 페인트와 말뚝을 들고 국경을 걷고 있다. 가족들은 석 달 안에 어느 쪽을 택할지 정해야 한다. 우편은 건너가지 않고, 기차도 마찬가지다. 우리 관리들은 건너편에 사무소를 열지, 아니면 사람들이 익숙해질 때까지 국경을 닫아 둘지 묻는다."
+ },
+ "te_china_1946.35.f": {
+  "en": "Notice at a border station. Travelers may cross on foot between eight and four. Bring this form, completed, with a photograph. Permitted: clothing, bedding, one bicycle, cooking pots, medicines, tools of a trade. Not permitted: gold above two ounces, maps, seed grain, newspapers. Coffins may be carried across with a doctor's note. Children under ten do not need a photograph. The form may be obtained at the other station.",
+  "ko": "국경 초소의 공고. 여행자는 8시에서 4시 사이에 걸어서 건널 수 있음. 작성한 이 서식과 사진을 지참할 것. 반입 허용: 의복, 침구, 자전거 한 대, 솥, 약품, 생업 도구. 반입 불가: 2온스를 넘는 금, 지도, 종자 곡물, 신문. 관은 의사의 소견서가 있으면 운반할 수 있음. 10세 미만 아동은 사진 불필요. 서식은 건너편 초소에서 받을 수 있음."
+ },
+ "te_china_1946.35.t": {
+  "en": "Two Chinas",
+  "ko": "두 개의 중국"
+ },
+ "te_china_1946.36.a": {
+  "en": "Give them real ministries. We made a promise.",
+  "ko": "실권 있는 부처를 주시오. 약속했소."
+ },
+ "te_china_1946.36.b": {
+  "en": "Give them titles. The work stays with us.",
+  "ko": "직함을 주시오. 일은 우리가 맡겠소."
+ },
+ "te_china_1946.36.d": {
+  "en": "The Communists have accepted our offer, and there is one government in China. Their troops are to be mustered into the national army, and their county offices answer to ours. They were promised ministries. Our own party would like those to be the ones without money or police. The Communists expect Agriculture and the Interior, and have sent people to the capital to ask where their desks are.",
+  "ko": "공산당이 우리의 제안을 받아들여, 중국에는 하나의 정부가 있다. 그들의 부대는 국군에 편입되고, 그들의 현 관청은 우리 관청의 지휘를 받는다. 그들은 부처를 약속받았다. 우리 당은 그 부처들이 돈도 경찰도 없는 곳이기를 바란다. 공산당은 농업부와 내정부를 기대하고, 자기들 책상이 어디 있는지 물으러 수도에 사람을 보냈다."
+ },
+ "te_china_1946.36.f": {
+  "en": "\\\"They have given us the third floor. It has a good view.\\\"\\n\\n\\\"Is that the comrade who burned my uncle's tax office? He is very polite.\\\"\\n\\n\\\"We are to share a typist. She takes our letters in the morning and theirs after lunch, and she says the letters are much alike.\\\"\\n\\n\\\"My minister says to call them 'gentlemen' until further notice.\\\"\\n\\n\\\"I fought these people for ten years. Pass the vinegar.\\\"",
+  "ko": "\\\"3층을 내줬더군요. 전망이 좋습니다.\\\"\\n\\n\\\"저 사람이 우리 삼촌의 세무서를 불태운 동지요? 아주 예의 바르더군.\\\"\\n\\n\\\"타자수 한 명을 같이 쓰게 됐어요. 아침에는 우리 편지를, 점심 뒤에는 저쪽 편지를 치는데, 편지가 거의 비슷하다더군요.\\\"\\n\\n\\\"장관께서 별도 지시가 있을 때까지는 저들을 '신사분들'이라고 부르랍니다.\\\"\\n\\n\\\"저 사람들하고 10년을 싸웠소. 식초 좀 주시오.\\\""
+ },
+ "te_china_1946.36.t": {
+  "en": "One Government",
+  "ko": "하나의 정부"
+ },
+ "te_china_1946.37.a": {
+  "en": "Repair the railway, and see who uses it.",
+  "ko": "철도를 고치고, 누가 이용하는지 봅시다."
+ },
+ "te_china_1946.37.b": {
+  "en": "Use the time. The war is not settled.",
+  "ko": "이 시간을 활용하시오. 전쟁은 끝나지 않았소."
+ },
+ "te_china_1946.37.d": {
+  "en": "The war in China has ended without a victor. There is no treaty between us and [SCOPE.sCountry('te_china_other').GetName], only an end to the shooting, and each side still says that it governs the whole country. Prisoners are being sent home. The railway across the line has been cut, and somebody has to decide whether it is worth repairing.",
+  "ko": "중국의 전쟁은 승자 없이 끝났다. 우리와 [SCOPE.sCountry('te_china_other').GetName] 사이에는 조약이 없고 총성이 멎었을 뿐이며, 양측은 여전히 나라 전체를 통치한다고 말한다. 포로들이 송환되고 있다. 경계선을 가로지르는 철도는 끊겼고, 고칠 만한 가치가 있는지 누군가 결정해야 한다."
+ },
+ "te_china_1946.37.f": {
+  "en": "He had walked from the prisoners' camp with a paper that said he was free, and for most of the way nobody asked to see it. The fields were planted right up to the wire. At his own village a girl he did not know was drawing water. He asked for the house by his father's name, and she said there had been a family like that. He sat on the edge of the well for a while. Then he asked who had the ox now, and whether they needed help with the beans.",
+  "ko": "그는 자유의 몸이라고 적힌 종이를 들고 포로수용소에서 걸어왔고, 가는 길 내내 아무도 그것을 보자고 하지 않았다. 밭은 철조망 바로 앞까지 심겨 있었다. 고향 마을에서는 모르는 처녀가 물을 긷고 있었다. 그가 아버지 이름을 대며 그 집을 묻자, 그런 집안이 있었다고 했다. 그는 한동안 우물가에 걸터앉았다. 그러고는 지금 소는 누가 갖고 있는지, 콩 일에 손이 필요하지 않은지 물었다."
+ },
+ "te_china_1946.37.t": {
+  "en": "No One Has Won",
+  "ko": "승자 없는 전쟁"
+ },
+ "te_china_1946.38.a": {
+  "en": "Leave things as they are, and say so.",
+  "ko": "이대로 두고, 그렇다고 말하시오."
+ },
+ "te_china_1946.38.b": {
+  "en": "We still claim all of China, and say that too.",
+  "ko": "우리는 여전히 중국 전체를 주장하며, 그것도 말하겠소."
+ },
+ "te_china_1946.38.d": {
+  "en": "The truce was meant to last for months, and it has now lasted for five years. The teams that watched it have gone home. [SCOPE.sCountry('te_china_other').GetName] and our own country each still claim all of China, but their officials know one another by name, and the line between them has customs posts and tea stalls. Our diplomats suggest saying in public that we mean to leave it so.",
+  "ko": "휴전은 몇 달 갈 것으로 여겨졌으나 이제 5년을 이어 왔다. 휴전을 감시하던 감시반은 귀국했다. [SCOPE.sCountry('te_china_other').GetName](와)과 우리 나라는 여전히 각자 중국 전체를 주장하지만, 양쪽 관리들은 서로의 이름을 알고, 그 사이의 경계선에는 세관과 찻집이 있다. 우리 외교관들은 이대로 두겠다는 뜻을 공개적으로 밝히자고 제안한다."
+ },
+ "te_china_1946.38.f": {
+  "en": "Diary of a truce officer, last pages. Tuesday. Handed in the jeep. They wanted the spare wheel, which was stolen in our first winter, and I signed for it. Wednesday. Lunch with both liaison officers. They have been arguing about the same culvert since I came. One of them has a son now. Thursday. Packed. I counted my reports: 1,140. Friday. Walked down to the culvert to have a look at it. It is quite an ordinary culvert.",
+  "ko": "어느 휴전 장교의 일기, 마지막 몇 장. 화요일. 지프를 반납함. 예비 타이어를 내놓으라는데, 첫 겨울에 도둑맞은 것이라 서명함. 수요일. 두 연락 장교와 점심. 내가 온 이래 줄곧 같은 배수로를 두고 다투는 중. 그중 한 명은 이제 아들이 생김. 목요일. 짐을 쌈. 내 보고서를 세어 보니 1,140건. 금요일. 배수로를 보러 걸어 내려감. 아주 평범한 배수로임."
+ },
+ "te_china_1946.38.t": {
+  "en": "Five Years of Truce",
+  "ko": "휴전 5년"
+ },
+ "te_china_1946.4.a": {
+  "en": "Break through. The Northeast is ours by treaty.",
+  "ko": "돌파하시오. 동북은 조약에 따라 우리 것이오."
+ },
+ "te_china_1946.4.b": {
+  "en": "Stop here. We have more line than we can guard already.",
+  "ko": "여기서 멈추시오. 이미 지킬 수 없을 만큼 긴 전선을 갖고 있소."
+ },
+ "te_china_1946.4.c": {
+  "en": "Offer to run the Northeast jointly.",
+  "ko": "동북을 공동으로 관리하자고 제안하시오."
+ },
+ "te_china_1946.4.d": {
+  "en": "Our best divisions have come up the railway from the coast into the Northeast. Communist troops followed the Red Army out of its garrisons and are dug in at Siping, across the line to Changchun. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can break through. The American envoy asks us to stop where we are.",
+  "ko": "최정예 사단들이 해안에서 철도를 따라 동북으로 올라왔다. 공산당 부대는 붉은 군대가 비운 주둔지를 뒤따라 나와 창춘으로 가는 길목인 쓰핑에 진을 치고 있다. 휴전은 이 지역을 분명하게 다루지 않으며, 양측은 상대가 휴전을 깼다고 말한다. 장군들은 돌파할 수 있다고 확신한다. 미국 특사는 지금 있는 곳에서 멈추라고 요청한다."
+ },
+ "te_china_1946.4.d_handed": {
+  "en": "Our divisions have taken over the cities of the Northeast from the Red Army, as the treaty said. The Communists hold the country around them and are dug in at Siping, across the railway between two of our garrisons. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can clear the line. The American envoy asks us to stop where we are.",
+  "ko": "우리 사단들은 조약대로 붉은 군대에게서 동북의 도시들을 넘겨받았다. 공산당은 도시 주변의 농촌을 장악하고, 우리 두 주둔지 사이의 철도를 가로막은 쓰핑에 진을 치고 있다. 휴전은 이 지역을 분명하게 다루지 않으며, 양측은 상대가 휴전을 깼다고 말한다. 장군들은 노선을 뚫을 수 있다고 확신한다. 미국 특사는 지금 있는 곳에서 멈추라고 요청한다."
+ },
+ "te_china_1946.4.f": {
+  "en": "From an engineer on the Siping line. We have relaid the same four kilometers three times. The rails go at night, and the sleepers go with them, because people here need firewood. In the morning the colonel asks when the armored train can pass. I tell him noon. He has a map with an arrow on it that reaches Harbin. I have the names of eleven bridges between here and there, and I have written to ask how many are standing.",
+  "ko": "쓰핑 노선의 어느 공병으로부터. 같은 4킬로미터를 세 번 다시 깔았습니다. 밤이면 레일이 사라지고, 이곳 사람들은 땔감이 필요하니 침목도 함께 사라집니다. 아침이면 대령이 장갑 열차가 언제 지나갈 수 있느냐고 묻습니다. 저는 정오라고 말합니다. 대령의 지도에는 하얼빈까지 뻗은 화살표가 있습니다. 여기서 거기까지 있는 다리 열한 개의 이름을 알고 있으며, 몇 개가 서 있는지 묻는 편지를 보냈습니다."
+ },
+ "te_china_1946.4.t": {
+  "en": "North of Siping",
+  "ko": "쓰핑 북쪽"
+ },
+ "te_china_1946.5.a": {
+  "en": "Divide the land. The villages will fight for it.",
+  "ko": "토지를 나누시오. 마을들이 이를 위해 싸울 것이오."
+ },
+ "te_china_1946.5.b": {
+  "en": "Keep to the program. We need the landlords quiet for now.",
+  "ko": "강령을 지키시오. 당분간은 지주들이 조용해야 하오."
+ },
+ "te_china_1946.5.d": {
+  "en": "In the villages we govern, meetings have begun to go beyond our program. The program cuts rents and interest and leaves the land with its owners. The meetings add up what a landlord has taken over the years, and take the fields in payment. Our local committees want to know whether to lead this or stop it. The landlords' sons are leaving for the Nationalist cities.",
+  "ko": "우리가 통치하는 마을에서 집회가 우리의 강령을 넘어서기 시작했다. 강령은 소작료와 이자를 낮추고 토지는 주인에게 남겨 둔다. 집회는 지주가 여러 해 동안 가져간 것을 모두 셈하고, 그 대가로 밭을 가져간다. 지방 위원회는 이를 이끌어야 할지 막아야 할지 알고 싶어 한다. 지주의 아들들은 국민당의 도시로 떠나고 있다."
+ },
+ "te_china_1946.5.f": {
+  "en": "The meeting went on until the lamp was out of oil. An old woman stood at the front with a cord in her hands and a knot in it for every bad year. She untied them one at a time and said what each had cost: a mule, the roof beams, a daughter sent away to a family in the next county. The man she was speaking to looked at the floor. Two boys at the back were writing it all down on the back of a grain receipt.",
+  "ko": "집회는 등잔에 기름이 떨어질 때까지 이어졌다. 한 노파가 흉년마다 매듭을 하나씩 지어 둔 끈을 손에 쥐고 앞에 섰다. 그녀는 매듭을 하나씩 풀면서 그때마다 무엇을 잃었는지 말했다. 노새 한 마리, 지붕 들보, 이웃 현의 집안으로 보낸 딸. 그녀가 말을 건네는 사내는 바닥만 바라보았다. 뒤에서 소년 둘이 곡물 영수증 뒷면에 모두 받아 적고 있었다."
+ },
+ "te_china_1946.5.t": {
+  "en": "Settling Accounts",
+  "ko": "묵은 셈 청산"
+ },
+ "te_china_1946.6.a": {
+  "en": "Hold back the arms until they keep the truce.",
+  "ko": "휴전을 지킬 때까지 무기를 보류하시오."
+ },
+ "te_china_1946.6.b": {
+  "en": "Arm the Nationalists. They are the government.",
+  "ko": "국민당을 무장시키시오. 그들이 정부요."
+ },
+ "te_china_1946.6.c": {
+  "en": "Send more officers. The truce teams work where they are.",
+  "ko": "장교를 더 보내시오. 휴전 감시반은 가 있는 곳에서는 효과가 있소."
+ },
+ "te_china_1946.6.d": {
+  "en": "Our envoy in China brought the two sides to a truce in January and has spent the spring trying to keep it. The envoy now reports that the Nationalist generals expect to win a war within months, and expect us to supply them whatever they do. Our ships are still unloading arms for them. The Communists say a mediator cannot also be a quartermaster.",
+  "ko": "중국의 우리 특사는 1월에 양측을 휴전으로 이끌고 봄 내내 휴전을 지키려 애썼다. 이제 특사는 국민당 장군들이 몇 달 안에 전쟁에서 이기리라 기대하며, 자신들이 무슨 짓을 하든 우리가 보급해 주리라 기대한다고 보고한다. 우리의 선박은 아직도 그들에게 줄 무기를 내리고 있다. 공산당은 중재자가 병참 장교까지 겸할 수는 없다고 말한다."
+ },
+ "te_china_1946.6.e": {
+  "en": "Bring our envoy home. We have done what we can.",
+  "ko": "특사를 귀국시키시오. 할 만큼은 했소."
+ },
+ "te_china_1946.6.f": {
+  "en": "To the President. I was told on Monday that the government cannot stop its generals, on Tuesday that the Communists cannot answer for their own, and on Wednesday, by both, that the other had asked for the delay. I have moved between the two houses forty times this month. What I can still use is the shipping list. If the next convoy is held in port, they will ask me why, and I would like to have your answer ready.",
+  "ko": "대통령께. 월요일에는 정부가 장군들을 말릴 수 없다는 말을, 화요일에는 공산당이 자기 장군들을 책임질 수 없다는 말을 들었고, 수요일에는 양쪽 모두에게서 상대가 연기를 요청했다는 말을 들었습니다. 이달에만 두 진영 사이를 마흔 번 오갔습니다. 제게 아직 쓸 수 있는 것은 선적 목록입니다. 다음 선단을 항구에 묶어 두면 그들이 이유를 물을 것이니, 답을 미리 준비해 두시면 좋겠습니다."
+ },
+ "te_china_1946.6.t": {
+  "en": "A Letter from China",
+  "ko": "중국에서 온 편지"
+ },
+ "te_china_1946.7.a": {
+  "en": "Attack. The generals have waited long enough.",
+  "ko": "공격하시오. 장군들은 충분히 오래 기다렸소."
+ },
+ "te_china_1946.7.b": {
+  "en": "Offer them another year of truce.",
+  "ko": "1년 더 휴전하자고 제안하시오."
+ },
+ "te_china_1946.7.c": {
+  "en": "Offer them a line, and let each govern its own side.",
+  "ko": "경계선을 제안하고, 각자 자기 쪽을 다스리게 합시다."
+ },
+ "te_china_1946.7.d": {
+  "en": "The truce ends in a week. The general staff has a plan ready: open the railways, take the Communist towns one after another, and finish within months. The treasury has asked what it will cost and has not had an answer. Any other course has to be put to the Communists, who will want to know in writing what we mean by it.",
+  "ko": "휴전이 일주일 뒤에 끝난다. 일반 참모는 계획을 마련해 두었다. 철도를 열고, 공산당의 도시를 하나씩 점령하고, 몇 달 안에 끝낸다는 것이다. 국고 담당 부서는 비용이 얼마나 들지 물었지만 답을 받지 못했다. 다른 길을 택하려면 공산당에게 제시해야 하는데, 그들은 우리의 뜻이 무엇인지 서면으로 알고 싶어 할 것이다."
+ },
+ "te_china_1946.7.e": {
+  "en": "Offer them seats in the government.",
+  "ko": "정부의 자리를 제안하시오."
+ },
+ "te_china_1946.7.f": {
+  "en": "Minutes, item 4. The Chief of Staff repeated that three months would be enough, six at the outside. Asked what the army would do with the towns once it had them, the Chief of Staff said that it would garrison them. Asked with what, the Chief of Staff referred to Appendix C. The member for finance asked for a copy of Appendix C. The member for communications said that no trains had run north of the river since Thursday. Item 4 to be continued.",
+  "ko": "회의록, 안건 4. 참모총장은 석 달이면 충분하며 길어도 여섯 달이라고 거듭 말했다. 도시를 점령한 뒤에는 군이 무엇을 할 것이냐는 질문에 참모총장은 주둔하겠다고 답했다. 무슨 병력으로 주둔하느냐는 질문에 참모총장은 부록 C를 참조하라고 했다. 재정 위원은 부록 C의 사본을 요청했다. 교통 위원은 목요일 이후 강 이북에서는 열차가 한 대도 운행하지 않았다고 말했다. 안건 4는 다음에 계속."
+ },
+ "te_china_1946.7.t": {
+  "en": "The Term Runs Out",
+  "ko": "기한이 다가오다"
+ },
+ "te_china_1946.8.a": {
+  "en": "Accept. Time is on our side.",
+  "ko": "받아들이시오. 시간은 우리 편이오."
+ },
+ "te_china_1946.8.b": {
+  "en": "Refuse, and strike before they are ready.",
+  "ko": "거절하고, 저들이 준비되기 전에 치시오."
+ },
+ "te_china_1946.8.d": {
+  "en": "The Nationalists have offered to extend the truce for a year. The armies would stay where they are, and the truce teams would go on with their work. Our commanders think the Nationalists need the time to move divisions north. They add that we could use it as well, since half our recruits have never fired a rifle.",
+  "ko": "국민당이 휴전을 1년 연장하자고 제안했다. 군대는 지금 자리에 머물고, 휴전 감시반은 활동을 계속한다. 우리 지휘관들은 국민당이 사단을 북쪽으로 옮길 시간이 필요한 것이라고 생각한다. 그리고 신병의 절반이 소총 한 번 쏴 본 적 없으니, 우리도 그 시간을 쓸 수 있다고 덧붙인다."
+ },
+ "te_china_1946.8.f": {
+  "en": "Things a truce year is good for, from the notebook of a county secretary. One harvest, perhaps two. A school, if the roof can be found. Shoes: every household makes one pair for the army. Reading, for the militia, three characters a day. The bridge. Getting the wounded home from the caves, those who can be moved. Teaching Little Chen to keep accounts, so that somebody can when I am posted. Seed.",
+  "ko": "휴전의 한 해가 쓸모 있는 일들, 어느 현 서기의 수첩에서. 추수 한 번, 어쩌면 두 번. 학교, 지붕을 구할 수 있다면. 신발: 집집마다 군대를 위해 한 켤레씩. 민병의 글 읽기, 하루 세 글자. 다리. 동굴에 있는 부상자를 옮길 수 있는 사람부터 집으로 데려오기. 내가 전출될 때를 대비해 샤오천에게 장부 쓰는 법 가르치기. 종자."
+ },
+ "te_china_1946.8.t": {
+  "en": "Another Year",
+  "ko": "또 한 해"
+ },
+ "te_china_1946.9.a": {
+  "en": "There is one China. Give us three months and ask again.",
+  "ko": "중국은 하나요. 석 달을 주고 다시 물어보시오."
+ },
+ "te_china_1946.9.b": {
+  "en": "Accept the line. It is better than a war.",
+  "ko": "경계선을 받아들이시오. 전쟁보다는 낫소."
+ },
+ "te_china_1946.9.d": {
+  "en": "The proposal from [SCOPE.sCountry('te_china_other').GetName] is on the table. Two governments would each keep what they hold today, with a border between them. Neither would claim the other's land. It would end the danger of war. It would also mean telling the country that there are now two Chinas, and no leader on either side has ever said that in public.",
+  "ko": "[SCOPE.sCountry('te_china_other').GetName]의 제안이 탁자 위에 놓여 있다. 두 정부가 각자 지금 차지한 것을 지키고, 그 사이에 국경을 둔다는 것이다. 어느 쪽도 상대의 땅을 요구하지 않는다. 전쟁의 위험은 끝날 것이다. 그러나 이제 중국이 둘이라고 나라에 알려야 한다는 뜻이기도 한데, 어느 쪽 지도자도 공개적으로 그렇게 말한 적이 없다."
+ },
+ "te_china_1946.9.f": {
+  "en": "\\\"My shop is on the north side of the street. My brother has the south side. The officer with the map says the line follows the street, as that is easiest to paint. I asked him who will own the well, which is in the middle. He looked at the map for a long time. He said a commission would come. I have told my brother to buy a second bucket. My mother says she is not going to show a paper to eat dinner with her son.\\\"",
+  "ko": "\\\"우리 가게는 길 북쪽에 있어요. 남쪽은 동생 가게고요. 지도를 든 장교는 선이 길을 따라간다고 합디다. 그게 칠하기 제일 쉽다나요. 가운데 있는 우물은 누구 것이냐고 물었습니다. 장교는 한참 지도를 들여다봤어요. 위원회가 올 거라고 하더군요. 동생에게 두레박을 하나 더 사라고 했습니다. 어머니는 아들과 저녁 먹는 데 서류를 보여 주진 않겠다고 하십니다.\\\""
+ },
+ "te_china_1946.9.t": {
+  "en": "A Line on the Map",
+  "ko": "지도 위의 선"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "ko": "미국의 무기"
+ },
+ "te_china_1946_american_arms_desc": {
+  "en": "The United States is supplying our armies.",
+  "ko": "미국이 우리 군대에 물자를 공급하고 있습니다."
+ },
+ "te_china_1946_amnesty": {
+  "en": "Amnesty",
+  "ko": "사면"
+ },
+ "te_china_1946_amnesty_desc": {
+  "en": "We have pardoned those who served the other side in the civil war.",
+  "ko": "우리는 내전에서 상대편을 섬긴 이들을 사면했습니다."
+ },
+ "te_china_1946_armies_forward": {
+  "en": "Armies Moved Forward",
+  "ko": "전진 배치된 군대"
+ },
+ "te_china_1946_armies_forward_desc": {
+  "en": "We have moved our best divisions up to the line.",
+  "ko": "최정예 사단들을 전선까지 올려 보냈습니다."
+ },
+ "te_china_1946_arms_given": {
+  "en": "Arms for China",
+  "ko": "중국에 보내는 무기"
+ },
+ "te_china_1946_arms_given_desc": {
+  "en": "We are supplying one of the armies in China.",
+  "ko": "우리는 중국의 군대 중 하나에 무기를 공급하고 있습니다."
+ },
+ "te_china_1946_arms_stopped": {
+  "en": "American Arms Stopped",
+  "ko": "미국 무기 공급 중단"
+ },
+ "te_china_1946_arms_stopped_desc": {
+  "en": "The United States has stopped the shipment of arms to us.",
+  "ko": "미국이 우리에게 보내던 무기 선적을 중단했습니다."
+ },
+ "te_china_1946_arms_there_tt": {
+  "en": "This army is not receiving our arms already",
+  "ko": "이 군대가 아직 우리의 무기를 받고 있지 않음"
+ },
+ "te_china_1946_army_cut": {
+  "en": "Divisions Disbanded",
+  "ko": "해산된 사단"
+ },
+ "te_china_1946_army_cut_desc": {
+  "en": "We have disbanded divisions we could not pay.",
+  "ko": "급료를 줄 수 없는 사단들을 해산했습니다."
+ },
+ "te_china_1946_army_merging_tt": {
+  "en": "The two armies begin to merge. Strain on the truce falls by 2 more each month and no longer rises faster as the truce ages, and the Communists are more willing to share a government.",
+  "ko": "두 군대의 통합이 시작됩니다. 휴전의 부담이 매달 2씩 더 감소하고 휴전이 오래되어도 더 이상 빠르게 상승하지 않으며, 공산당이 정부를 함께할 의향이 커집니다."
+ },
+ "te_china_1946_attack_tt": {
+  "en": "The truce ends and we demand all of China. War breaks out within days.",
+  "ko": "휴전이 끝나고 우리는 중국 전체를 요구합니다. 며칠 안에 전쟁이 터집니다."
+ },
+ "te_china_1946_coalition": {
+  "en": "A Shared Government",
+  "ko": "연립 정부"
+ },
+ "te_china_1946_coalition_desc": {
+  "en": "The Nationalists and the Communists have joined in one government.",
+  "ko": "국민당과 공산당이 하나의 정부에 합류했습니다."
+ },
+ "te_china_1946_cross_tt": {
+  "en": "The war ends. We keep Formosa and nothing else, and the Communists take the rest of China.",
+  "ko": "전쟁이 끝납니다. 우리는 대만만 남기고, 공산당이 나머지 중국을 차지합니다."
+ },
+ "te_china_1946_give_up_claims_tt": {
+  "en": "We drop our claims on the mainland.",
+  "ko": "본토에 대한 영유권 주장을 포기합니다."
+ },
+ "te_china_1946_gold_called_in": {
+  "en": "Gold Called In",
+  "ko": "금 회수"
+ },
+ "te_china_1946_gold_called_in_desc": {
+  "en": "We have issued a new currency and ordered everyone to exchange gold and silver for it.",
+  "ko": "우리는 새 화폐를 발행하고 모든 사람에게 금과 은을 새 화폐로 바꾸라고 명령했습니다."
+ },
+ "te_china_1946_halt_advised_tt": {
+  "en": "The Communists are more willing to accept a line between two countries.",
+  "ko": "공산당이 두 나라를 가르는 경계선을 받아들일 의향이 커집니다."
+ },
+ "te_china_1946_hand_over_arms_button": {
+  "en": "Send Arms to the Communists",
+  "ko": "공산당에 무기 지원"
+ },
+ "te_china_1946_hand_over_arms_button_desc": {
+  "en": "We supply the Communist armies for a year.",
+  "ko": "1년 동안 공산당 군대에 무기를 공급합니다."
+ },
+ "te_china_1946_held_line_tt": {
+  "en": "The war ends. Each side keeps the land its armies hold and drops its claims on the other. A five-year truce begins.",
+  "ko": "전쟁이 끝납니다. 양측은 각자의 군대가 점령한 땅을 갖고 상대에 대한 영유권 주장을 포기합니다. 5년간의 휴전이 시작됩니다."
+ },
+ "te_china_1946_holds_ground_tt": {
+  "en": "Each side still controls some of its own land",
+  "ko": "양측 모두 자국 땅의 일부를 아직 장악하고 있음"
+ },
+ "te_china_1946_japanese_arms": {
+  "en": "Japanese Depots",
+  "ko": "일본군 병기고"
+ },
+ "te_china_1946_japanese_arms_desc": {
+  "en": "Our troops have taken over the arms the Japanese army left in the Northeast.",
+  "ko": "우리 부대가 일본군이 동북에 남긴 무기를 넘겨받았습니다."
+ },
+ "te_china_1946_keep_claims_tt": {
+  "en": "We keep our claims on the mainland.",
+  "ko": "본토에 대한 영유권 주장을 유지합니다."
+ },
+ "te_china_1946_land_divided": {
+  "en": "Land for the Tillers",
+  "ko": "경작자에게 토지를"
+ },
+ "te_china_1946_land_divided_desc": {
+  "en": "We have divided the landlords' fields among the people who farm them.",
+  "ko": "우리는 지주의 밭을 그 땅을 일구는 사람들에게 나눠 주었습니다."
+ },
+ "te_china_1946_line_asked_tt": {
+  "en": "We have not offered a line in the last ten months",
+  "ko": "최근 10개월 동안 경계선을 제안하지 않았음"
+ },
+ "te_china_1946_lose_heart_tt": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] loses #v 10#! war support in the civil war",
+  "ko": "[SCOPE.sCountry('te_china_other').GetName](은)는 내전에서 전쟁 지지 #v 10#!을 잃음"
+ },
+ "te_china_1946_mediator_gone_tt": {
+  "en": "The American mission in China ends. Strain on the truce rises by 1 more each month.",
+  "ko": "중국에서의 미국 사절단 활동이 끝납니다. 휴전의 부담이 매달 1씩 더 상승합니다."
+ },
+ "te_china_1946_mediator_tt": {
+  "en": "We have not ended our mission in China",
+  "ko": "중국에서의 사절단 활동을 끝내지 않았음"
+ },
+ "te_china_1946_move_forward_button": {
+  "en": "Move the Armies Up",
+  "ko": "군대 전진"
+ },
+ "te_china_1946_move_forward_button_desc": {
+  "en": "We bring divisions up to the truce line for a year. We can move our armies along the line once every six months.",
+  "ko": "1년 동안 사단을 휴전선으로 올려 보냅니다. 전선을 따라 군대를 이동하는 것은 6개월에 한 번만 할 수 있습니다."
+ },
+ "te_china_1946_moved_tt": {
+  "en": "We have not moved our armies along the line in the last six months",
+  "ko": "최근 6개월 동안 전선을 따라 군대를 이동하지 않았음"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "ko": "국민당 중국"
+ },
+ "te_china_1946_name_island_adj": {
+  "en": "Nationalist Chinese",
+  "ko": "국민당 중국"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "ko": "중국"
+ },
+ "te_china_1946_name_mainland_adj": {
+  "en": "Chinese",
+  "ko": "중국"
+ },
+ "te_china_1946_no_terms": {
+  "en": "Both Claim All of China",
+  "ko": "양측 모두 중국 전체를 주장"
+ },
+ "te_china_1946_no_terms_desc": {
+  "en": "Neither government recognizes the other, so neither expects a peace short of victory.",
+  "ko": "어느 정부도 상대를 인정하지 않으므로, 어느 쪽도 승리 없는 평화를 기대하지 않습니다."
+ },
+ "te_china_1946_offer_government_tt": {
+  "en": "We offer the Communists a share of the government. If they accept, their country joins ours.",
+  "ko": "공산당에 정부의 지분을 제안합니다. 받아들이면 그들의 나라가 우리에게 합류합니다."
+ },
+ "te_china_1946_offer_line_button": {
+  "en": "Offer a Line",
+  "ko": "경계선 제안"
+ },
+ "te_china_1946_offer_line_button_desc": {
+  "en": "We offer to end the war along the line the two armies hold. We can offer this once every ten months.",
+  "ko": "두 군대가 지키는 선을 따라 전쟁을 끝내자고 제안합니다. 이 제안은 10개월에 한 번만 할 수 있습니다."
+ },
+ "te_china_1946_offer_line_tt": {
+  "en": "We offer the other side a line between two countries. They answer within days.",
+  "ko": "상대에게 두 나라를 가르는 경계선을 제안합니다. 며칠 안에 답이 옵니다."
+ },
+ "te_china_1946_offer_year_tt": {
+  "en": "We offer the Communists another year of truce. They answer within days.",
+  "ko": "공산당에 1년 더 휴전하자고 제안합니다. 며칠 안에 답이 옵니다."
+ },
+ "te_china_1946_offices_open": {
+  "en": "Offices on the Other Side",
+  "ko": "건너편의 사무소"
+ },
+ "te_china_1946_offices_open_desc": {
+  "en": "Our officials have desks in the other China, and theirs have desks here.",
+  "ko": "우리 관리들은 다른 중국에 책상을 두고 있고, 그쪽 관리들도 이곳에 책상을 두고 있습니다."
+ },
+ "te_china_1946_on_the_strait": {
+  "en": "Garrison on the Strait",
+  "ko": "해협의 수비대"
+ },
+ "te_china_1946_on_the_strait_desc": {
+  "en": "What is left of our armies is dug in on Formosa.",
+  "ko": "남은 우리 군대는 대만에 참호를 파고 있습니다."
+ },
+ "te_china_1946_one_government_tt": {
+  "en": "Our country joins [SCOPE.sCountry('te_china_other').GetName], with all its land. A player continues as the united country.",
+  "ko": "우리 나라가 모든 영토와 함께 [SCOPE.sCountry('te_china_other').GetName]에 합류합니다. 플레이어는 통일된 국가로 계속 진행합니다."
+ },
+ "te_china_1946_overstretched": {
+  "en": "Overstretched Armies",
+  "ko": "과잉 확장된 군대"
+ },
+ "te_china_1946_overstretched_desc": {
+  "en": "Our divisions guard more cities and railways than they can hold, and the villages between them belong to the enemy.",
+  "ko": "우리 사단들은 지킬 수 있는 것보다 많은 도시와 철도를 지키고 있으며, 그 사이의 마을들은 적의 것입니다."
+ },
+ "te_china_1946_parties_in": {
+  "en": "Room for Other Parties",
+  "ko": "다른 정당의 자리"
+ },
+ "te_china_1946_parties_in_desc": {
+  "en": "We have given other parties a place in public life after the settlement in China.",
+  "ko": "중국 문제의 타결 이후 다른 정당들에 공적 생활의 자리를 내주었습니다."
+ },
+ "te_china_1946_peasants_join": {
+  "en": "Peasants at the Front",
+  "ko": "전선의 농민들"
+ },
+ "te_china_1946_peasants_join_desc": {
+  "en": "The villages behind our lines send their sons to the army and carry its grain. More of them come with each month of the war.",
+  "ko": "전선 뒤의 마을들이 아들들을 군대에 보내고 곡식을 날라 줍니다. 전쟁이 한 달 이어질 때마다 더 많은 이들이 옵니다."
+ },
+ "te_china_1946_press_for_line_tt": {
+  "en": "We ask the Nationalists to offer a line between two countries. They decide within weeks.",
+  "ko": "국민당에 두 나라를 가르는 경계선을 제안하라고 요청합니다. 국민당은 몇 주 안에 결정합니다."
+ },
+ "te_china_1946_prices_run": {
+  "en": "Money by the Bundle",
+  "ko": "돈다발 경제"
+ },
+ "te_china_1946_prices_run_desc": {
+  "en": "We pay for the war by printing money.",
+  "ko": "우리는 돈을 찍어 전비를 대고 있습니다."
+ },
+ "te_china_1946_pull_back_button": {
+  "en": "Pull the Armies Back",
+  "ko": "군대 후퇴"
+ },
+ "te_china_1946_pull_back_button_desc": {
+  "en": "We withdraw our forward divisions from the truce line. We can move our armies along the line once every six months.",
+  "ko": "휴전선에서 전방 사단을 물립니다. 전선을 따라 군대를 이동하는 것은 6개월에 한 번만 할 수 있습니다."
+ },
+ "te_china_1946_purge": {
+  "en": "The Reckoning",
+  "ko": "심판"
+ },
+ "te_china_1946_purge_desc": {
+  "en": "Our police are looking for those who served the other side in the civil war.",
+  "ko": "우리 경찰이 내전에서 상대편을 섬긴 이들을 찾고 있습니다."
+ },
+ "te_china_1946_renew_12_tt": {
+  "en": "The truce runs for 12 more months.",
+  "ko": "휴전이 12개월 더 이어집니다."
+ },
+ "te_china_1946_renew_3_tt": {
+  "en": "The truce runs for 3 more months.",
+  "ko": "휴전이 3개월 더 이어집니다."
+ },
+ "te_china_1946_renew_6_tt": {
+  "en": "The truce runs for 6 more months.",
+  "ko": "휴전이 6개월 더 이어집니다."
+ },
+ "te_china_1946_rents_cut": {
+  "en": "Rents Cut",
+  "ko": "소작료 인하"
+ },
+ "te_china_1946_rents_cut_desc": {
+  "en": "We have cut rents and interest and left the land with its owners.",
+  "ko": "우리는 소작료와 이자를 낮추고 토지는 주인에게 남겨 두었습니다."
+ },
+ "te_china_1946_ship_arms_button": {
+  "en": "Ship Arms to the Nationalists",
+  "ko": "국민당에 무기 수송"
+ },
+ "te_china_1946_ship_arms_button_desc": {
+  "en": "We supply the Nationalist armies for a year.",
+  "ko": "1년 동안 국민당 군대에 무기를 공급합니다."
+ },
+ "te_china_1946_soviet_arms": {
+  "en": "Soviet Arms",
+  "ko": "소련제 무기"
+ },
+ "te_china_1946_soviet_arms_desc": {
+  "en": "The Soviet Union is supplying our armies.",
+  "ko": "소련이 우리 군대에 물자를 공급하고 있습니다."
+ },
+ "te_china_1946_strain_add_10": {
+  "en": "Strain on the truce rises by #N 10#!",
+  "ko": "휴전의 부담 #N 10#! 증가"
+ },
+ "te_china_1946_strain_add_15": {
+  "en": "Strain on the truce rises by #N 15#!",
+  "ko": "휴전의 부담 #N 15#! 증가"
+ },
+ "te_china_1946_strain_add_20": {
+  "en": "Strain on the truce rises by #N 20#!",
+  "ko": "휴전의 부담 #N 20#! 증가"
+ },
+ "te_china_1946_strain_add_25": {
+  "en": "Strain on the truce rises by #N 25#!",
+  "ko": "휴전의 부담 #N 25#! 증가"
+ },
+ "te_china_1946_strain_add_5": {
+  "en": "Strain on the truce rises by #N 5#!",
+  "ko": "휴전의 부담 #N 5#! 증가"
+ },
+ "te_china_1946_strain_bar": {
+  "en": "Strain on the Truce",
+  "ko": "휴전의 부담"
+ },
+ "te_china_1946_strain_bar_desc": {
+  "en": "Strain: #v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#! of 100, changing by #v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#! each month",
+  "ko": "부담: 100 중 #v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#!, 매달 #v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#!씩 변화"
+ },
+ "te_china_1946_strain_subtract_10": {
+  "en": "Strain on the truce falls by #P 10#!",
+  "ko": "휴전의 부담 #P 10#! 감소"
+ },
+ "te_china_1946_strain_subtract_15": {
+  "en": "Strain on the truce falls by #P 15#!",
+  "ko": "휴전의 부담 #P 15#! 감소"
+ },
+ "te_china_1946_strain_subtract_20": {
+  "en": "Strain on the truce falls by #P 20#!",
+  "ko": "휴전의 부담 #P 20#! 감소"
+ },
+ "te_china_1946_strain_subtract_25": {
+  "en": "Strain on the truce falls by #P 25#!",
+  "ko": "휴전의 부담 #P 25#! 감소"
+ },
+ "te_china_1946_strain_subtract_5": {
+  "en": "Strain on the truce falls by #P 5#!",
+  "ko": "휴전의 부담 #P 5#! 감소"
+ },
+ "te_china_1946_stretch_add_1": {
+  "en": "The Nationalists' overstretch rises by #v 1#!",
+  "ko": "국민당의 과잉 확장 #v 1#! 증가"
+ },
+ "te_china_1946_stretch_add_2": {
+  "en": "The Nationalists' overstretch rises by #v 2#!",
+  "ko": "국민당의 과잉 확장 #v 2#! 증가"
+ },
+ "te_china_1946_stretch_subtract_1": {
+  "en": "The Nationalists' overstretch falls by #v 1#!",
+  "ko": "국민당의 과잉 확장 #v 1#! 감소"
+ },
+ "te_china_1946_stretch_subtract_2": {
+  "en": "The Nationalists' overstretch falls by #v 2#!",
+  "ko": "국민당의 과잉 확장 #v 2#! 감소"
+ },
+ "te_china_1946_teams_out_tt": {
+  "en": "We have no extra truce teams in China",
+  "ko": "중국에 추가 휴전 감시반을 보내 두지 않았음"
+ },
+ "te_china_1946_truce_open_tt": {
+  "en": "The truce holds, and no attack has been ordered",
+  "ko": "휴전이 유지되고 있으며 공격 명령이 내려지지 않았음"
+ },
+ "te_china_1946_truce_teams": {
+  "en": "Truce Teams in China",
+  "ko": "중국의 휴전 감시반"
+ },
+ "te_china_1946_truce_teams_button": {
+  "en": "Send More Truce Teams",
+  "ko": "휴전 감시반 증파"
+ },
+ "te_china_1946_truce_teams_button_desc": {
+  "en": "We send more officers and aircraft to the truce headquarters in Beiping for a year.",
+  "ko": "1년 동안 베이핑의 휴전 본부에 장교와 항공기를 더 보냅니다."
+ },
+ "te_china_1946_truce_teams_desc": {
+  "en": "Our officers and aircraft are serving with the truce teams in China.",
+  "ko": "우리의 장교와 항공기가 중국의 휴전 감시반에서 활동하고 있습니다."
+ },
+ "te_china_1946_two_countries_tt": {
+  "en": "Each side keeps the land it governs and drops its claims on the other. The rivalry between them ends, and a five-year truce begins.",
+  "ko": "양측은 각자 통치하는 땅을 갖고 상대에 대한 영유권 주장을 포기합니다. 양측의 경쟁 관계가 끝나고 5년간의 휴전이 시작됩니다."
+ },
+ "te_china_1946_victory": {
+  "en": "Victor in the Civil War",
+  "ko": "내전의 승자"
+ },
+ "te_china_1946_victory_desc": {
+  "en": "We have won the Chinese Civil War.",
+  "ko": "우리는 국공 내전에서 승리했습니다."
+ },
+ "te_china_1946_villages_armed": {
+  "en": "Armed Villages",
+  "ko": "무장한 마을"
+ },
+ "te_china_1946_villages_armed_desc": {
+  "en": "The villages behind our lines supply our army with recruits, porters and news of the enemy.",
+  "ko": "전선 뒤의 마을들이 우리 군대에 신병과 짐꾼, 적의 소식을 대 줍니다."
+ },
+ "te_china_1946_war_name": {
+  "en": "Chinese Civil War",
+  "ko": "국공 내전"
+ },
+ "te_china_1946_war_on_tt": {
+  "en": "The Chinese Civil War is being fought",
+  "ko": "국공 내전이 진행 중임"
+ },
+ "war_goal_te_china_1946_rule": {
+  "en": "Rule over China, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ko": "[WAR_GOAL_DRAFT.GetTarget.GetName]에게서 중국의 통치권 획득"
+ },
+ "war_goal_te_china_1946_rule_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] governs all of China. If [WAR_GOAL_DRAFT.GetTarget.GetName] is the Nationalist side, it keeps Formosa.",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 중국 전체를 통치합니다. [WAR_GOAL_DRAFT.GetTarget.GetName](이)가 국민당 측인 경우, 대만은 유지합니다."
+ },
+ "war_goal_te_china_1946_rule_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them rule all of China.",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 중국 전체를 통치하도록 도와 우리 편에 가담하도록 설득합니다."
+ },
+ "war_goal_te_china_1946_rule_type_desc": {
+  "en": "The winner governs all of China. If the Nationalists lose, they keep Formosa. If a side gives way before the fighting starts, the truce is restored instead. Holding land does not enforce this goal. Only a capitulation or a peace does.",
+  "ko": "승자가 중국 전체를 통치합니다. 국민당이 패배하면 대만은 유지합니다. 전투가 시작되기 전에 한쪽이 물러서면 휴전이 대신 회복됩니다. 땅을 점령하는 것만으로는 이 목표가 실현되지 않습니다. 항복이나 평화 협정만이 실현합니다."
+ },
+ "war_goal_te_china_1946_rule_type_name": {
+  "en": "Rule over China",
+  "ko": "중국의 통치권"
+ }
+}

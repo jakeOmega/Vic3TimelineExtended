@@ -62,6 +62,13 @@ ce_release_colonial_territory = {
 			limit = { decol_support_received = yes }
 			multiply = decol_support_ai_release_factor
 		}
+		# Not in the first years of a later start (te_start_date_triggers.txt).
+		# No other button outweighs this one, so the AI presses it again and
+		# again: Belgium gave up its whole empire in two months that way
+		if = {
+			limit = { te_ai_may_free_whole_empire = no }
+			multiply = 0
+		}
 		# Not while it gives its colonies a promised date instead (te_sg_ai_month)
 		if = {
 			limit = { te_sg_ai_takes_road = yes }
@@ -154,6 +161,11 @@ ce_planned_decolonization = {
 		if = {
 			limit = { decol_support_received = yes }
 			multiply = decol_support_ai_release_factor
+		}
+		# Not in the first years of a later start (te_start_date_triggers.txt)
+		if = {
+			limit = { te_ai_may_free_whole_empire = no }
+			multiply = 0
 		}
 		# Not while it gives its colonies a promised date instead (te_sg_ai_month)
 		if = {

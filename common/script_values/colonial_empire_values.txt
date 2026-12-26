@@ -1109,6 +1109,16 @@ colonial_stability_drift_floor = {
 		limit = { colonial_empire_holds_no_territory = yes }
 		value = 0
 	}
+	# Nor does an AI's bar sink under 20 while a later start says that it may not free its whole empire yet: a collapse
+	# frees all of it. Always yes in this mod (te_start_date_triggers.txt)
+	if = {
+		limit = {
+			te_ai_may_free_whole_empire = no
+			is_ai = yes
+			NOT = { colonial_stability_bar_at_least = { N = 20 } }
+		}
+		value = 0
+	}
 }
 
 # Projected monthly change after the cap, identical by construction to what

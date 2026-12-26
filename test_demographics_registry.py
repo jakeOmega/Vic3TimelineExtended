@@ -77,6 +77,8 @@ SPREAD_VALUES = ROOT / "common" / "script_values" / "te_demog_spread_values_gene
 # The shared unemployment conversion (te_state_unemployment_share), which the census stores at its walk (2026-10-17)
 UNEMP_VALUES = ROOT / "common" / "script_values" / "te_unemployment_values.txt"
 # Internal Resettlement's known moves and the US frontier's 1836 seed (2026-10-19; test_demographics_resettle.py)
+# the people of each age a start on another date gives a seed (test_demographics_start_ring.py)
+START_RING_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_start_ring.txt"
 RESETTLE_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_resettle_effects.txt"
 RESETTLE_GEN_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_resettle_generated_effects.txt"
 RESETTLE_GEN_VALUES = ROOT / "common" / "script_values" / "te_demog_resettle_generated_values.txt"
@@ -614,7 +616,7 @@ class _Engine:
         self.effects = _raw_blocks([EFFECTS, GENERATED_EFFECTS, WEALTH_EFFECTS, FAST_EFFECTS, RATE_EFFECTS, LINE_EFFECTS,
                                     PRACTICE_EFFECTS, WORKFORCE_LINE_EFFECTS, WORK_EFFECTS, CONSEQ_EFFECTS,
                                     LX_EFFECTS, LX_GEN_EFFECTS, FL_EFFECTS, SPREAD_EFFECTS, PLACE_EFFECTS,
-                                    UM_EFFECTS, UM_GEN_EFFECTS])
+                                    UM_EFFECTS, UM_GEN_EFFECTS, START_RING_EFFECTS])
         # Internal Resettlement's known moves (2026-10-19); its self-check reads globals and debug_log, which a test of
         # its text reads (test_demographics_resettle.py)
         self.effects.update(_raw_blocks([RESETTLE_EFFECTS, RESETTLE_GEN_EFFECTS]))

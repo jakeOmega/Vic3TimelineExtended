@@ -188,9 +188,9 @@ Suppress an intentional `event_context_audit` flag with a check-tagged `# REVIEW
 ### L13. Mod event override duplicate-event-ID notices
 **Files:** `events/te_formation_overrides.txt:21` (vs vanilla `events/misc_unifications.txt:1042`)
 
-**Problem:** Overriding vanilla `formation.17` logs `Duplicated event ID 'formation.17' found. New Location: 'events/misc_unifications.txt:1042', Previous Location: 'events/te_formation_overrides.txt:21'` once per launch. Benign **because the mod file is `Previous`** — the engine keeps `Previous` and rejects `New`, so the mod's copy wins (see the 2026-05-24 log-triage lesson). Only investigate if a future entry shows the **mod** file as `New`.
+**Problem:** Overriding vanilla `formation.17` logs `Duplicated event ID 'formation.17' found. New Location: 'events/misc_unifications.txt:1042', Previous Location: 'events/te_formation_overrides.txt:21'` once per launch. **Probably not benign** (2026-12-24): the 1946 companion's test games show that the engine keeps `New`, so vanilla's copy wins and the India and Indonesia guards never apply (`docs/guides/scripting_best_practices.md` § Load Order, fact 6).
 
-**Fix:** None needed while the override is intentional; delete this entry if `te_formation_overrides.txt` is ever retired.
+**Fix:** Rename the file so that it is read after vanilla's (`00_te_formation_overrides.txt`: files seem to be read from Z to A) and check in a launch's log that the mod's file is the `New Location`. Delete this entry if the override is ever retired.
 
 ### L14. GUI-injected event targets flagged never-set
 **Files:** `common/script_values/gui_chart_script_values.txt` + `gui/market_panel.gui` (`base_market`), `common/script_values/te_budget_generated_values.txt` + `gui/te_budget_generated_charts.gui` (the budget rows), the Strategic Reserve panel (`sr_rival`)

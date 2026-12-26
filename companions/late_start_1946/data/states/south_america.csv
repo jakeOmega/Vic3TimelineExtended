@@ -1,0 +1,54 @@
+state,owner,splits,claims,sources,note
+ECUADOR,ECU,,,rio_protocol;colombia_borders,Reaches the Rio Protocol line of 1942 without a split
+GUAYANA,GBR*,old:NET>NET*; old:FRA>FRA*,,un_res_66;brazil_guiana_1926;brazil_france_border;guyana_memorial;suriname_borders;tigri_area;marouini_study,"No claims. Venezuela called the 1899 award settled in 1941 and first called it null in 1962. The Netherlands accepted British Guiana's hold on the New River Triangle in 1936, in a treaty never signed, and claimed it formally only in 1961-62. Dutch and French maps differed on the Itany and Marouini, but no source found shows either pressing it in 1946"
+ZULIA,VNZ,,,colombia_borders,Border with Colombia settled in 1941
+MIRANDA,VNZ,,,colombia_borders,Border with Colombia settled in 1941
+BOLIVAR,VNZ,,,brazil_venezuela_border;guyana_memorial;colombia_borders,Ends at the 1899 award line with British Guiana
+ANTIOQUIA,CLM,,,colombia_borders,
+GUAVIARE,CLM,,,colombia_borders,"Includes Leticia, Colombian by the 1922 treaty and the 1934 protocol"
+CUNDINAMARCA,CLM,,,colombia_borders,
+CAUCA,CLM,,,colombia_borders,
+PASTAZA,PEU,,,rio_protocol;colombia_borders,"All of the region lies on the Peruvian side of the Rio Protocol line. No claim for Ecuador: both congresses ratified the protocol in 1942 and it was in force. Leticia is outside, in Colombian GUAVIARE"
+TARAPACA,CHL,,,treaty_of_lima;bolivia_chile_1904,"All Chilean: the region's border already follows the 1929 line, and Tacna is in AREQUIPA. The 1929 treaty closed Peru's claim to Arica"
+ANTOFAGASTA,CHL,,,bolivia_chile_1904,"No claim for Bolivia: it recognized Chilean sovereignty over the coast in 1904, though it still sought a way to the sea"
+SANTA_CRUZ,BOL,,,chaco_award;brazil_frontiers,Border with Paraguay fixed in 1938
+LA_PAZ,BOL,,,bolivia_peru_1909;brazil_frontiers,
+POTOSI,BOL,,,bolivia_chile_1904;argentina_bolivia_boundary,
+CAJAMARCA,PEU,,,rio_protocol,
+LIMA,PEU,,,brazil_peru_border,
+ICA,PEU,,,brazil_peru_border;bolivia_peru_1909,
+AREQUIPA,PEU,,,treaty_of_lima;bolivia_peru_1909,"Includes Tacna, Peruvian since 1929"
+URUGUAY,URU,,,brazil_uruguay_1851;argentina_uruguay,The Masoller dispute with Brazil is smaller than a province
+JUJUY,ARG,,,argentina_bolivia_boundary,"All Argentine: the region's border already follows the line of the 1925 treaty, ratified in 1938, and Tarija is outside"
+ALTO_PARAGUAY,PRG,"box:-61.9,-58.05,-26.3,-24.1>ARG; box:-61.9,-60.75,-26.3,-23>ARG; box:-61.9,-60.1,-26.3,-23.85>ARG; box:-61.9,-57.55,-26.3,-25.1>ARG",,argentina_paraguay_1939;chaco_award;argentina_territories,"South of the Pilcomayo is Formosa, an Argentine national territory, incorporated under rule 6. The 1938 award closed the Chaco dispute with Bolivia"
+BAJO_PARAGUAY,PRG,,,argentina_paraguay_1939;brazil_paraguay_1872,
+BUENOS_AIRES,ARG,,,argentina_uruguay,
+PATAGONIA,ARG,,,argentina_chile_1881;argentina_territories,"Includes national territories, incorporated under rule 6"
+RIO_NEGRO,ARG,,,argentina_chile_1881;argentina_territories,"Includes national territories, incorporated under rule 6"
+LA_PAMPA,ARG,,,argentina_chile_1881;argentina_territories,"Includes a national territory, incorporated under rule 6"
+SANTA_FE,ARG,,,argentina_uruguay,
+CORRIENTES,ARG,,,argentina_brazil_award;argentina_paraguay_1939;argentina_territories,"Includes the national territory of Misiones, incorporated under rule 6"
+TUCUMAN,ARG,,,argentina_chile_1881,
+CHACO,ARG,,,argentina_territories,"Includes a national territory, incorporated under rule 6"
+SANTIAGO,CHL,,,argentina_chile_1881,
+LOS_RIOS,CHL,,,argentina_chile_1881,
+ARAUCANIA,CHL,lon>-68.6&lat>-54.4>ARG,,argentina_chile_1881;frus_1938_beagle;argentina_territories,"Argentina holds eastern Tierra del Fuego, a national territory. The islands south of the Beagle Channel are Chilean; Argentina disputed Picton, Nueva and Lennox, but they are less than a province"
+SOUTH_ATLANTIC_ISLANDS,GBR*,,ARG,un_res_66;ruda_statement;icj_antarctica_application;argentina_1945_reservation,"Falklands, South Georgia, Ascension and St Helena. Argentina claimed the Falklands from 1833, South Georgia from 1927 and all their Dependencies from 1937, and reserved its rights at San Francisco in 1945. It never claimed Ascension or St Helena"
+PARA,BRZ,,,brazil_france_border;brazil_territories_1943,"Includes the federal territory of Amapá, incorporated under rule 6"
+MARANHAO,BRZ,,,brazil_frontiers,
+AMAZONAS,BRZ,,,colombia_borders;brazil_guiana_1926;brazil_venezuela_border;brazil_territories_1943,"Includes the federal territory of Rio Branco, incorporated under rule 6"
+ACRE,BRZ,,,brazil_frontiers;brazil_peru_border;brazil_territories_1943,"Includes the federal territory of Acre, incorporated under rule 6"
+GOIAS,BRZ,,,brazil_frontiers,
+MATO_GROSSO,BRZ,,,brazil_paraguay_1872;brazil_frontiers;brazil_territories_1943,"Includes the federal territory of Ponta Porã, incorporated under rule 6"
+RIO_GRANDE_DO_SUL,BRZ,,,brazil_uruguay_1851;argentina_brazil_award,
+PARANA,BRZ,,,argentina_brazil_award;brazil_territories_1943,"Includes the federal territory of Iguaçu, incorporated under rule 6"
+SANTA_CATARINA,BRZ,,,argentina_brazil_award;brazil_territories_1943,
+SAO_PAULO,BRZ,,,brazil_frontiers,
+MINAS_GERAIS,BRZ,,,brazil_frontiers,
+RIO_DE_JANEIRO,BRZ,,,brazil_frontiers,
+BAHIA,BRZ,,,brazil_frontiers,
+RIO_GRANDE_DO_NORTE,BRZ,,,brazil_frontiers,
+CEARA,BRZ,,,brazil_frontiers,
+PIAUI,BRZ,,,brazil_frontiers,
+PARAIBA,BRZ,,,brazil_frontiers,
+PERNAMBUCO,BRZ,,,brazil_frontiers,

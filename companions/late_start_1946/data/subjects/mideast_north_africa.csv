@@ -1,0 +1,10 @@
+subject,overlord,type,country_type,sources,note
+SUD,GBR,colony,colonial,ibs_egypt_sudan;frus_sudan_1947,"Condominium with Egypt, governed by Britain"
+MOR,FRA,protectorate,unrecognized,un_res_66;ibs_morocco_sahara,
+TUN,FRA,protectorate,unrecognized,un_res_66,
+OMA,GBR,protectorate,unrecognized,qdl_oman;frus_1946_gulf,"Never formally a protectorate: a British ally by treaty, dependent on British support"
+ABU,GBR,protectorate,unrecognized,frus_1946_gulf,Protected by treaty
+BHN,GBR,protectorate,unrecognized,frus_1946_gulf,Protected by treaty
+QTR,GBR,protectorate,unrecognized,frus_1946_gulf,Protected by treaty
+KUW,GBR,protectorate,unrecognized,frus_1946_gulf,Protected by treaty
+EOT,GBR,protectorate,unrecognized,transjordan_emirate,Mandate with its own government; independent in 1946

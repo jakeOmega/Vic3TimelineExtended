@@ -1,0 +1,39 @@
+﻿# The start date. END_DATE stays Vic3TimelineExtended's (extra_defines.txt).
+# The last define loaded wins, and files load in name order, so keep the zz_ prefix.
+NGame = {
+	START_DATE = "1946.1.1"
+}
+
+# Kept in a block of their own, ahead of the rest: the game refuses a value outside its range as it loads, and whether it
+# still reads what follows in the same block is unknown
+NAI = {
+	# In each of the six test games that recorded it, the USSR's AI expelled one to three friendly allies between February
+	# and May 1946. At 250, a leader still throws out a hostile member of a bloc that is falling apart.
+	POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD = 250	# vanilla 100
+
+	# An AI member leaves once its view of the bloc falls below this, and that view starts at -100, so in vanilla any reason
+	# to leave at all is enough. In the sixteenth test game France, Britain, Portugal and Italy left NATO in October 1949,
+	# as soon as its first six months were over, and Bulgaria and Czechoslovakia had left the Eastern bloc that April.
+	# At -200 the four still left in the twentieth: a point goes for each million of GDP, up to 100, 20 for a great power and
+	# two for each point of cohesion short of 50. At -400 NATO kept all ten, but Romania, Hungary and North Korea left the
+	# Eastern bloc between April and June 1949 in the twenty-second: te_late_start_red_army, which keeps outsiders from
+	# joining, takes 100 from its members' view as well. Hostility alone costs 1000, so an enemy still goes
+	LEAVE_POWER_BLOC_SCORE_THRESHOLD = -600		# vanilla -100
+}
+
+# In 1946 most warships count as obsolete: cruisers and destroyers once a country has sonar, battleships once it has
+# bombers. In a test game the AI had scrapped all of Britain's battleships by April 1947. These two let it run them down
+# over about five years instead, as navies did. It can still sell them
+NAI = {
+	OBSOLETE_SHIP_DISBAND_GRACE_DAYS = 1825		# vanilla 100
+	DISBAND_OBSOLETE_SHIP_CREW_RATIO = 0.99		# vanilla 0.8, and the game takes nothing from 1 up: above this share of its sailors needed, the AI scraps at once
+}
+
+# The part of a new pop's people who work. The main mod's census pulls it toward what a country's ages, schools and laws allow:
+# in 1946 about 34% in the United States, 30% in Britain and the Soviet Union and 26% in India. From vanilla's 25% the
+# American workforce grew by a third in four years, faster than any country builds, and the newcomers became peasants. The
+# buildings are sized for this figure (WORKING in tools/build_economy.py), and
+# common/script_values/zz_te_late_start_workforce.txt tells the census about it: change all three together
+NPops = {
+	WORKING_ADULT_RATIO_BASE = 0.3		# vanilla 0.25
+}

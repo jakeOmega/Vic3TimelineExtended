@@ -1,0 +1,9 @@
+﻿# The early Cold War, continued (docs/cold_war_method.md).
+
+te_ecw_korea_months_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ecw_korea_months }
+		add = global_var:te_ecw_korea_months
+	}
+}

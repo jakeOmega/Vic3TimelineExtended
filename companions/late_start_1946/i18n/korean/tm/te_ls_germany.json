@@ -1,0 +1,94 @@
+{
+ "te_ls_germany.1.a": {
+  "en": "Austria must be independent again.",
+  "ko": "오스트리아는 다시 독립해야 한다."
+ },
+ "te_ls_germany.1.b": {
+  "en": "Send a protest, and leave it at that.",
+  "ko": "항의서를 보내고, 거기서 그친다."
+ },
+ "te_ls_germany.1.c": {
+  "en": "The war is over. Let it stand.",
+  "ko": "전쟁은 끝났다. 그대로 두자."
+ },
+ "te_ls_germany.1.d": {
+  "en": "[SCOPE.sCountry('te_ls_germany').GetName] governs Austrian land. In November 1943 the Allies declared the union of 1938 null and void, and said that they wished to see Austria free and independent. The ministry wants to know what we mean to do about that declaration now.",
+  "ko": "[SCOPE.sCountry('te_ls_germany').GetName](이)가 오스트리아 땅을 통치하고 있다. 1943년 11월 연합국은 1938년의 합병이 무효라고 선언하고, 자유롭고 독립된 오스트리아를 보기 바란다고 밝혔다. 외무부는 이제 그 선언을 어떻게 할 작정인지 알고 싶어 한다."
+ },
+ "te_ls_germany.1.f": {
+  "en": "\\\"To the minister, from the legal section. You asked whether Germany has broken an agreement with us. On Austria it has signed nothing, so there is nothing for it to have broken. The declaration of 1943 is an Allied one. It binds us, if it binds anyone. We have also said a good deal about Germany's eastern border and its western one, and if we let this one go, we should expect to be asked which of the others we meant.\\\"",
+  "ko": "\\\"장관님께, 법무과에서 올립니다. 독일이 우리와의 협정을 어겼는지 물으셨습니다. 오스트리아에 관해 독일은 아무것도 서명한 바가 없으므로, 어길 것도 없었습니다. 1943년의 선언은 연합국의 것입니다. 그것이 누군가를 구속한다면, 구속받는 것은 우리입니다. 우리는 독일의 동쪽 국경과 서쪽 국경에 대해서도 많은 말을 했으며, 이번 건을 그냥 넘긴다면 나머지 가운데 어느 것이 진심이었느냐는 질문을 받게 될 것으로 예상해야 합니다.\\\""
+ },
+ "te_ls_germany.1.t": {
+  "en": "Austria Under Germany Again",
+  "ko": "다시 독일 치하에 놓인 오스트리아"
+ },
+ "te_ls_germany.2.a": {
+  "en": "Austria can have its independence back.",
+  "ko": "오스트리아는 독립을 되찾아도 좋다."
+ },
+ "te_ls_germany.2.b": {
+  "en": "Give Austria its own government, under our protection.",
+  "ko": "오스트리아에 자체 정부를 주되, 우리의 보호 아래 둔다."
+ },
+ "te_ls_germany.2.c": {
+  "en": "Austria stays with us.",
+  "ko": "오스트리아는 우리와 함께한다."
+ },
+ "te_ls_germany.2.d": {
+  "en": "We have been told by the Allies of the last war that Austria may not be part of Germany. The demand sets no date and doesn't say what will follow if we refuse. Our diplomats think that a refusal would cost us most of the trust we have won back since 1945, among our neighbors as well.",
+  "ko": "지난 전쟁의 연합국이 오스트리아는 독일의 일부가 될 수 없다고 통보해 왔다. 이 요구에는 기한도 없고, 거부하면 어떻게 되는지도 적혀 있지 않다. 우리 외교관들은 거부할 경우 1945년 이후 되찾은 신뢰를 이웃 나라들 사이에서까지 대부분 잃게 될 것으로 본다."
+ },
+ "te_ls_germany.2.f": {
+  "en": "The school atlas is ready for the printer except for page nine. The publisher has rung the education ministry twice to ask where the southern border goes. The first time he was told to wait until the government had met. The second time he was told that it had met, and to wait. He has sent the printers pages one to eight.",
+  "ko": "학교 지도책은 9쪽만 빼고 인쇄 준비가 끝났다. 출판업자는 남쪽 국경선을 어디에 그어야 하는지 물으려고 교육부에 두 번 전화했다. 처음에는 정부 회의가 열릴 때까지 기다리라는 말을 들었다. 두 번째에는 회의가 열렸으니 기다리라는 말을 들었다. 그는 인쇄소에 1쪽부터 8쪽까지를 보냈다."
+ },
+ "te_ls_germany.2.t": {
+  "en": "The Allies Want Austria Freed",
+  "ko": "연합국이 오스트리아의 해방을 원하다"
+ },
+ "te_ls_let_austria_go": {
+  "en": "Austria Given Up",
+  "ko": "포기한 오스트리아"
+ },
+ "te_ls_let_austria_go_desc": {
+  "en": "We promised Austria its independence during the war, and then let Germany keep it.",
+  "ko": "우리는 전쟁 중에 오스트리아의 독립을 약속해 놓고, 독일이 계속 차지하게 두었습니다."
+ },
+ "te_ls_occupation_statute": {
+  "en": "Occupation Statute",
+  "ko": "점령 조례"
+ },
+ "te_ls_occupation_statute_desc": {
+  "en": "West Germany governs itself, but the United States, Britain and France decide about its army, its alliances and its atomic research.",
+  "ko": "서독은 스스로 통치하지만, 군대와 동맹과 원자력 연구는 미국, 영국, 프랑스가 결정합니다."
+ },
+ "te_ls_treaty_guarantee": {
+  "en": "The Guarantee of West Germany",
+  "ko": "서독에 대한 안전 보장"
+ },
+ "te_ls_treaty_troops": {
+  "en": "The Allied Troops in West Germany",
+  "ko": "서독 주둔 연합군"
+ },
+ "te_ls_tt_austria_freed": {
+  "en": "Austria becomes an independent country with all the Austrian land we hold.",
+  "ko": "오스트리아는 우리가 보유한 모든 오스트리아 땅을 가진 독립국이 됩니다."
+ },
+ "te_ls_tt_austria_subject": {
+  "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
+  "ko": "오스트리아는 우리가 보유한 모든 오스트리아 땅을 가진 우리의 [concept_protectorate]이 됩니다."
+ },
+ "te_ls_tt_free_austria": {
+  "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
+  "ko": "[SCOPE.sCountry('te_ls_germany').GetName]에 오스트리아 땅을 포기하라고 요구합니다. 한 달 안에 답변이 옵니다. 거부하면 그 국가의 [concept_infamy]이 #b 30#! 오릅니다."
+ },
+ "te_ls_under_four_powers": {
+  "en": "Watched by Four Powers",
+  "ko": "4대국의 감시"
+ },
+ "te_ls_under_four_powers_desc": {
+  "en": "The powers that defeated Germany in 1945 kept the last word on its borders. Few Germans expect to govern themselves soon. If a German state takes land, its neighbors will remember it for longer.",
+  "ko": "1945년 독일을 패배시킨 열강은 독일 국경에 대한 최종 결정권을 계속 쥐고 있었습니다. 곧 스스로를 다스리게 되리라 기대하는 독일인은 거의 없습니다. 독일 국가가 영토를 차지하면, 이웃 나라들은 그 일을 더 오래 기억할 것입니다."
+ }
+}

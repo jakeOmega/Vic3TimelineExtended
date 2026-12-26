@@ -1,0 +1,471 @@
+﻿# The pacts of 1947 to 1955 (docs/pacts_method.md). What they keep:
+#   global te_pact46_sent_N         event N has been sent
+#   global te_pact46_dunkirk_offer  1 against Germany, 2 against anyone
+#   global te_pact46_dunkirk        1 as signed in fact, 2 an alliance against anyone, 3 refused
+#   global te_pact46_rio            the treaty stands
+#   global te_pact46_brussels       1 five signatures, 2 Britain's promise alone
+#   global te_pact46_anzus          the treaty stands
+#   global te_pact46_balkan         1 the treaty of Ankara, 2 the alliance of Bled, 3 asleep
+#   country te_pact46_dunkirk, _rio, _anzus, _balkan   it signed: if it is attacked, somebody is asked (te_pact46.50)
+#   country te_pact46_met           somebody has been asked about its war; runs out after three years
+#   country te_pact46_protected     Brussels protects it, until NATO does
+#   country te_pact46_promise_due   the guarantee is still to be written
+
+# ---- Dunkirk ----
+
+# Scope: France
+te_pact46_sign_dunkirk = {
+	if = {
+		limit = { global_var:te_pact46_dunkirk_offer ?= 2 }
+		set_global_variable = { name = te_pact46_dunkirk value = 2 }
+		if = {
+			limit = { te_pact46_france_and_britain_can_sign = yes }
+			create_treaty = {
+				name = te_pact46_treaty_dunkirk
+				first_country = c:GBR
+				second_country = c:FRA
+				is_draft = no
+				binding_period = { years = 5 }
+				articles_to_create = {
+					{ article = defensive_pact }
+				}
+			}
+		}
+	}
+	else = {
+		set_global_variable = { name = te_pact46_dunkirk value = 1 }
+		set_variable = te_pact46_dunkirk
+		c:GBR ?= { set_variable = te_pact46_dunkirk }
+	}
+	debug_log = "TE_LATE_START Dunkirk signed, kind [GetGlobalVariable('te_pact46_dunkirk').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- Rio ----
+
+# Scope: the United States. BLESSING is the modifier that every signatory gets
+te_pact46_sign_rio = {
+	set_global_variable = te_pact46_rio
+	set_variable = te_pact46_rio
+	every_country = {
+		limit = { te_pact46_would_sign_rio = yes }
+		set_variable = te_pact46_rio
+		add_modifier = { name = $BLESSING$ months = 60 }
+		change_relations = { country = c:USA value = 10 }
+	}
+	debug_log = "TE_LATE_START Rio signed date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: the United States
+te_pact46_each_signatory = {
+	every_country = {
+		limit = {
+			has_variable = te_pact46_rio
+			NOT = { c:USA ?= this }
+		}
+		change_relations = { country = c:USA value = $VALUE$ }
+	}
+}
+
+# Any scope
+te_pact46_bless_rio = {
+	every_country = {
+		limit = {
+			has_variable = te_pact46_rio
+			NOT = { c:USA ?= this }
+		}
+		add_modifier = { name = $NAME$ months = $MONTHS$ }
+	}
+}
+
+# Scope: the United States, which pays each signatory 1% of a year's output
+te_pact46_pay_rio = {
+	every_country = {
+		limit = {
+			has_variable = te_pact46_rio
+			NOT = { c:USA ?= this }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = 0.01
+		}
+		c:USA ?= {
+			add_treasury = {
+				value = prev.gdp
+				multiply = -0.01
+			}
+		}
+	}
+	te_pact46_bless_rio = { NAME = te_pact46_american_credits MONTHS = 36 }
+}
+
+# ---- Brussels ----
+
+# Any scope. KIND is 1 for five signatures, 2 for Britain's promise alone
+te_pact46_sign_brussels = {
+	set_global_variable = { name = te_pact46_brussels value = $KIND$ }
+	te_pact46_protect = { TAG = BEL }
+	te_pact46_protect = { TAG = NET }
+	te_pact46_protect = { TAG = LUX }
+	if = {
+		limit = { global_var:te_pact46_brussels ?= 1 }
+		c:GBR ?= { add_modifier = { name = te_pact46_western_union months = 60 } }
+		c:FRA ?= { add_modifier = { name = te_pact46_western_union months = 60 } }
+	}
+	te_pact46_keep_promises = yes
+	debug_log = "TE_LATE_START Brussels signed, kind $KIND$ date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+te_pact46_protect = {
+	if = {
+		limit = { te_pact46_is_free = { TAG = $TAG$ } }
+		c:$TAG$ = {
+			set_variable = te_pact46_protected
+			set_variable = te_pact46_promise_due
+			te_ecw_drop_modifier = { NAME = te_late_start_no_strings }
+			add_modifier = { name = te_late_start_no_strings months = 60 }
+			if = {
+				limit = { global_var:te_pact46_brussels ?= 1 }
+				add_modifier = { name = te_pact46_western_union months = 60 }
+			}
+		}
+	}
+}
+
+# Any scope, each month. The Netherlands waits until it has left the Indies: the treaty covered Europe alone, and a guarantee
+# would have Britain and France fight for Java
+te_pact46_keep_promises = {
+	te_pact46_keep_promise = { TAG = BEL }
+	te_pact46_keep_promise = { TAG = LUX }
+	if = {
+		limit = {
+			NOT = {
+				c:DEI ?= { is_subject_of = c:NET }
+			}
+		}
+		te_pact46_keep_promise = { TAG = NET }
+	}
+}
+
+te_pact46_keep_promise = {
+	if = {
+		limit = {
+			c:$TAG$ ?= { has_variable = te_pact46_promise_due }
+		}
+		c:$TAG$ = { remove_variable = te_pact46_promise_due }
+		te_late_start_give_guarantee = { BY = GBR FOR = $TAG$ NAME = te_pact46_treaty_brussels }
+		if = {
+			limit = { global_var:te_pact46_brussels ?= 1 }
+			te_late_start_give_guarantee = { BY = FRA FOR = $TAG$ NAME = te_pact46_treaty_brussels }
+		}
+	}
+}
+
+# Any scope, each month from December 1950, when NATO took over what the five had built
+te_pact46_hand_over = {
+	if = {
+		limit = {
+			te_late_start_nato_stands = yes
+			c:$TAG$ ?= {
+				has_variable = te_pact46_protected
+				is_in_same_power_bloc = c:USA
+			}
+		}
+		c:$TAG$ = {
+			te_pact46_release = { BY = GBR FOR = $TAG$ }
+			te_pact46_release = { BY = FRA FOR = $TAG$ }
+			remove_variable = te_pact46_protected
+			# The Netherlands, if it hasn't left the Indies yet: NATO's promise stands in for the one that was still due
+			if = {
+				limit = { has_variable = te_pact46_promise_due }
+				remove_variable = te_pact46_promise_due
+			}
+		}
+	}
+}
+
+# Scope: FOR
+te_pact46_release = {
+	if = {
+		limit = {
+			c:$BY$ ?= { is_in_same_power_bloc = c:USA }
+		}
+		te_late_start_end_guarantee = { BY = $BY$ FOR = $FOR$ }
+	}
+}
+
+# Scope: the United States
+te_pact46_each_of_five = {
+	te_asia46_relations = { TAG = GBR VALUE = $VALUE$ }
+	te_asia46_relations = { TAG = FRA VALUE = $VALUE$ }
+	te_asia46_relations = { TAG = BEL VALUE = $VALUE$ }
+	te_asia46_relations = { TAG = NET VALUE = $VALUE$ }
+	te_asia46_relations = { TAG = LUX VALUE = $VALUE$ }
+}
+
+# ---- ANZUS ----
+
+# Scope: Australia. The draft of February 1951 was signed on September 1
+te_pact46_ask_new_zealand = {
+	set_variable = te_pact46_anzus_asks
+	c:NZL ?= { trigger_event = { id = te_pact46.31 days = 5 popup = yes } }
+	c:USA ?= { trigger_event = { id = te_pact46.32 days = 195 popup = yes } }
+}
+
+# Scope: the United States
+te_pact46_sign_anzus = {
+	set_global_variable = te_pact46_anzus
+	te_pact46_sign_anzus_with = { TAG = AST }
+	te_pact46_sign_anzus_with = { TAG = NZL }
+	c:GBR ?= { trigger_event = { id = te_pact46.33 days = 6 popup = yes } }
+	debug_log = "TE_LATE_START ANZUS signed date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+te_pact46_sign_anzus_with = {
+	if = {
+		limit = {
+			c:$TAG$ ?= { has_variable = te_pact46_anzus_asks }
+		}
+		c:$TAG$ = {
+			remove_variable = te_pact46_anzus_asks
+			set_variable = te_pact46_anzus
+			add_modifier = { name = te_pact46_anzus_ally months = 60 }
+		}
+	}
+}
+
+# Any scope: a statement in place of the treaty that TAG asked for
+te_pact46_presidents_statement = {
+	if = {
+		limit = {
+			c:$TAG$ ?= { has_variable = te_pact46_anzus_asks }
+		}
+		c:$TAG$ = {
+			remove_variable = te_pact46_anzus_asks
+			add_modifier = { name = te_pact46_presidents_word months = 48 }
+		}
+	}
+}
+
+# Scope: the United States
+te_pact46_each_pacific = {
+	te_asia46_relations = { TAG = AST VALUE = $VALUE$ }
+	te_asia46_relations = { TAG = NZL VALUE = $VALUE$ }
+}
+
+# ---- The Balkans ----
+
+# Scope: Greece or Turkey
+te_pact46_sign_ankara = {
+	set_variable = te_pact46_balkan
+	c:YUG ?= {
+		if = {
+			limit = { NOT = { has_variable = te_pact46_balkan } }
+			set_variable = te_pact46_balkan
+			add_modifier = { name = te_pact46_staffs_meet months = 36 }
+		}
+	}
+	set_global_variable = { name = te_pact46_balkan value = 1 }
+}
+
+# Scope: Yugoslavia
+te_pact46_offer_bled = {
+	te_pact46_offer_bled_to = { TAG = GRE }
+	te_pact46_offer_bled_to = { TAG = TUR }
+}
+
+te_pact46_offer_bled_to = {
+	if = {
+		limit = {
+			c:$TAG$ ?= { has_variable = te_pact46_balkan }
+		}
+		c:$TAG$ = { trigger_event = { id = te_pact46.44 days = 12 popup = yes } }
+	}
+}
+
+# Scope: Greece or Turkey. Two treaties and not three: Greece and Turkey were allies already, in NATO
+te_pact46_sign_bled = {
+	if = {
+		limit = {
+			NOT = { te_pact46_is_bound_to = { WHOM = c:YUG } }
+		}
+		create_treaty = {
+			name = te_pact46_treaty_bled
+			first_country = c:YUG
+			second_country = ROOT
+			is_draft = no
+			binding_period = { years = 1 }
+			articles_to_create = {
+				{ article = defensive_pact }
+			}
+		}
+	}
+	set_variable = te_pact46_bled
+	c:YUG ?= {
+		te_ecw_drop_modifier = { NAME = te_pact46_bled }
+		add_modifier = { name = te_pact46_bled months = 60 }
+	}
+	set_global_variable = { name = te_pact46_balkan value = 2 }
+	debug_log = "TE_LATE_START Bled signed date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: Yugoslavia
+te_pact46_bled_sleeps = {
+	te_pact46_leave_balkan_partner = { TAG = GRE }
+	te_pact46_leave_balkan_partner = { TAG = TUR }
+	te_pact46_forget_balkans = yes
+	set_global_variable = { name = te_pact46_balkan value = 3 }
+}
+
+te_pact46_leave_balkan_partner = {
+	te_ls_leave_treaties = { WITH = c:$TAG$ ARTICLE = defensive_pact }
+	c:$TAG$ ?= { te_pact46_forget_balkans = yes }
+}
+
+# Country scope
+te_pact46_forget_balkans = {
+	te_ecw_drop_modifier = { NAME = te_pact46_bled }
+	if = {
+		limit = { has_variable = te_pact46_balkan }
+		remove_variable = te_pact46_balkan
+	}
+	if = {
+		limit = { has_variable = te_pact46_bled }
+		remove_variable = te_pact46_bled
+	}
+}
+
+# ---- A friend is attacked ----
+
+# Any scope, each month: one war at a time, and one question for each war
+te_pact46_look_for_attacks = {
+	random_country = {
+		limit = { te_pact46_is_attacked = yes }
+		save_scope_as = te_pact46_victim
+		save_scope_as = te_pact46_checked
+		set_variable = { name = te_pact46_met value = 1 days = 1095 }
+		random_scope_war = {
+			limit = { te_pact46_is_an_attack = yes }
+			attacker_warleader = { save_scope_as = te_pact46_attacker }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_pact46_rio
+					has_variable = te_pact46_anzus
+				}
+			}
+			te_pact46_ask = { TAG = USA }
+		}
+		if = {
+			limit = {
+				has_variable = te_pact46_dunkirk
+				scope:te_pact46_attacker ?= { te_pact46_is_the_threat = yes }
+			}
+			te_pact46_ask = { TAG = GBR }
+			te_pact46_ask = { TAG = FRA }
+		}
+		if = {
+			limit = { has_variable = te_pact46_balkan }
+			te_pact46_ask_neighbor = { TAG = YUG }
+			te_pact46_ask_neighbor = { TAG = GRE }
+			te_pact46_ask_neighbor = { TAG = TUR }
+		}
+	}
+}
+
+# Scope: the country attacked
+te_pact46_ask_neighbor = {
+	if = {
+		limit = {
+			c:$TAG$ ?= { has_variable = te_pact46_balkan }
+		}
+		te_pact46_ask = { TAG = $TAG$ }
+	}
+}
+
+te_pact46_ask = {
+	if = {
+		limit = {
+			NOT = { c:$TAG$ ?= this }
+			c:$TAG$ ?= { te_pact46_friend_still_fights = yes }
+		}
+		c:$TAG$ = { trigger_event = { id = te_pact46.50 popup = yes } }
+		debug_log = "TE_LATE_START $TAG$ is asked about an attack on [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Country scope
+te_pact46_victim_relations = {
+	if = {
+		limit = { exists = scope:te_pact46_victim }
+		change_relations = { country = scope:te_pact46_victim value = $VALUE$ }
+	}
+}
+
+# Country scope: it joins the war beside the country that was attacked
+te_pact46_join_friend = {
+	scope:te_pact46_victim ?= {
+		every_scope_war = {
+			limit = { is_war_participant = scope:te_pact46_attacker }
+			join_war = {
+				target = root
+				side = scope:te_pact46_victim
+			}
+		}
+	}
+	set_variable = { name = te_pact46_joined value = scope:te_pact46_attacker }
+	debug_log = "TE_LATE_START [THIS.GetCountry.GetNameNoFormatting] joins a friend's war date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- Self-checks ----
+
+# Any scope, each month: each looks once, a month or so after what it checks
+te_pact46_check_treaties = {
+	if = {
+		limit = {
+			global_var:te_pact46_brussels ?= 1
+			NOT = { has_global_variable = te_pact46_checked_brussels }
+		}
+		set_global_variable = te_pact46_checked_brussels
+		if = {
+			limit = {
+				te_late_start_guarantees = { BY = GBR FOR = BEL }
+				te_late_start_guarantees = { BY = FRA FOR = BEL }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_brussels"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_brussels (Britain and France should both guarantee Belgium)"
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_pact46_balkan ?= 2
+			NOT = { has_global_variable = te_pact46_checked_bled }
+		}
+		set_global_variable = te_pact46_checked_bled
+		if = {
+			limit = {
+				OR = {
+					c:GRE ?= { te_pact46_is_bound_to = { WHOM = c:YUG } }
+					c:TUR ?= { te_pact46_is_bound_to = { WHOM = c:YUG } }
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_bled"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_bled (Greece or Turkey signed, and has no pact with Yugoslavia)"
+		}
+	}
+	every_country = {
+		limit = { has_variable = te_pact46_joined }
+		if = {
+			limit = { has_war_with = var:te_pact46_joined }
+			debug_log = "TE_SELF_CHECK OK late_start_friend_joins"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_friend_joins (or the war ended within the month)"
+		}
+		remove_variable = te_pact46_joined
+	}
+}

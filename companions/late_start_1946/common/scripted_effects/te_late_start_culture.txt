@@ -1,0 +1,322 @@
+﻿# The famous people, world events, specialties and monuments of January 1946: how the lists of
+# te_late_start_culture_tables.txt (written by tools/build_culture.py) are laid down. Called once, as the campaign opens,
+# by te_late_start_culture (common/on_actions/zz_te_late_start_culture_on_actions.txt). Each part follows its game rule:
+# with a system switched off, nothing of it is placed.
+
+# ---- Luminaries --------------------------------------------------------------
+
+# No scope. te_lum_started keeps the main mod from drawing its own people in the first month: it opens a game that
+# begins after 1836 on eight years of random births.
+te_late_start_place_luminaries = {
+	set_global_variable = { name = te_lum_started value = yes }
+	te_lum_world_year = yes
+	te_late_start_luminaries = yes
+}
+
+# After a te_lum_real: the person it made holds a World Prize already, and isn't considered again
+te_late_start_laureate = {
+	scope:te_lum_new ?= {
+		set_variable = { name = te_wp_won value = yes }
+		set_variable = { name = te_wp_done value = yes }
+	}
+}
+
+# After a te_lum_real: a pioneer's fame, fading since the month of the deed
+te_late_start_fame = {
+	scope:te_lum_new ?= {
+		set_variable = { name = te_lum_fame value = $MONTH$ }
+	}
+}
+
+# ---- The Nobel Prize ---------------------------------------------------------
+
+# No scope. The main mod's World Prize as if te_wp_found had founded it in Sweden in 1895, but with no company behind it:
+# only the founder's name and the seat are read afterward. Awards come every 24 months; the first here is Science in
+# December 1946.
+te_late_start_place_nobel_prize = {
+	c:SWE ?= {
+		create_character = {
+			template = te_late_start_lum_alfred_nobel
+			save_scope_as = te_late_start_nobel
+		}
+		capital = { save_scope_as = te_late_start_nobel_seat }
+	}
+	if = {
+		limit = {
+			exists = scope:te_late_start_nobel
+			exists = scope:te_late_start_nobel_seat
+		}
+		set_global_variable = { name = te_wp_founded value = 22751 }
+		set_global_variable = { name = te_wp_founder value = scope:te_late_start_nobel }
+		set_global_variable = { name = te_wp_seat value = scope:te_late_start_nobel_seat }
+		set_global_variable = { name = te_wp_next value = 1 }
+		set_global_variable = { name = te_wp_timer value = 11 }
+		# The main mod's check looks for the founder's company, which this prize has not; late_start_nobel stands in for it
+		set_global_variable = { name = te_selfcheck_wp_founder_done value = yes }
+		scope:te_late_start_nobel = {
+			set_character_immortal = yes
+			place_character_in_void = 10000
+		}
+		te_late_start_past_prizes = yes
+	}
+}
+
+# A prize of an earlier year, in the World Events window's records. $WHO$ is a saved scope, the luminary.
+te_late_start_past_prize = {
+	te_late_start_past_record = { TAG = $TAG$ CODE = $CODE$ GRP = 4 YEAR = $YEAR$ OUT = $OUT$ }
+	if = {
+		limit = {
+			exists = scope:te_we_l_new
+			exists = scope:$WHO$
+		}
+		scope:te_we_l_new = {
+			set_variable = { name = te_wr_who value = scope:$WHO$ }
+			set_variable = { name = te_wr_who_ok value = 1 }
+			set_variable = { name = te_wr_job value = scope:$WHO$.var:te_lum_job }
+		}
+		scope:$WHO$ = {
+			set_variable = { name = te_wp_rec value = scope:te_we_l_new }
+		}
+	}
+	c:$TAG$ ?= {
+		add_modifier = { name = te_wp_laureate years = 3 }
+	}
+}
+
+te_late_start_past_peace = {
+	te_late_start_past_record = { TAG = $TAG$ CODE = $CODE$ GRP = 4 YEAR = $YEAR$ OUT = $OUT$ }
+	c:$TAG$ ?= {
+		add_modifier = { name = te_wp_peacemaker years = 4 }
+	}
+}
+
+te_late_start_past_record = {
+	clear_saved_scope = te_we_l_new
+	c:$TAG$ ?= {
+		save_scope_as = te_we_l_c
+		te_we_log_add = { CODE = $CODE$ GRP = $GRP$ OUT = $OUT$ }
+	}
+	scope:te_we_l_new ?= {
+		set_variable = { name = te_wr_y value = $YEAR$ }
+	}
+}
+
+# ---- The Fair, the Games and the Cup -------------------------------------------
+
+# No scope. London and Brazil were chosen in the summer of 1946, so this follows what happened: the Games fall in August
+# 1948 and the Cup in July 1950. Neither host pays the main mod's building bill, near 1% of GDP a year: London's were the
+# Austerity Games. The call for a World's Fair opens in March 1947, for a fair in 1951.
+te_late_start_place_world_events = {
+	te_late_start_past_hosts = yes
+	te_late_start_next_host = { TAG = GBR E = games TIMER = 31 }
+	te_late_start_next_host = { TAG = BRZ E = cup TIMER = 54 }
+	set_global_variable = { name = ch_we_fair_stage value = 0 }
+	set_global_variable = { name = ch_we_fair_timer value = 14 }
+}
+
+te_late_start_next_host = {
+	c:$TAG$ ?= {
+		save_scope_as = te_late_start_host
+		set_variable = { name = ch_we_$E$_spike value = ch_we_spike_base }
+		set_global_variable = { name = ch_we_$E$_host value = scope:te_late_start_host }
+		set_global_variable = { name = ch_we_$E$_stage value = 2 }
+		set_global_variable = { name = ch_we_$E$_timer value = $TIMER$ }
+		set_global_variable = { name = ch_we_$E$_boycotts value = 0 }
+		set_global_variable = { name = ch_we_$E$_wsum value = 0 }
+	}
+}
+
+# $DAYS$ is what is left of the twenty years in which having hosted weighs on a country's bids
+te_late_start_past_host = {
+	te_late_start_past_record = { TAG = $TAG$ CODE = $CODE$ GRP = $CODE$ YEAR = $YEAR$ OUT = $OUT$ }
+	c:$TAG$ ?= {
+		save_scope_as = te_late_start_host
+		set_variable = { name = ch_we_$E$_hosted value = yes days = $DAYS$ }
+		set_global_variable = { name = ch_we_$E$_last_host value = scope:te_late_start_host }
+	}
+}
+
+# ---- Specialties -------------------------------------------------------------
+
+# No scope. English had come some way as the lingua franca (0 to 30); as the United States speaks it too, it goes on
+# rising while either leads.
+te_late_start_place_specialties = {
+	te_late_start_specialties = yes
+	c:GBR ?= {
+		save_scope_as = te_late_start_host
+		set_global_variable = { name = ch_lf_holder value = scope:te_late_start_host }
+		set_global_variable = { name = ch_lf_progress value = 12 }
+	}
+}
+
+# Country scope. As ch_sp_slot chooses one, with $EST$ of the way to established. The census fits and rewards it.
+te_late_start_specialty = {
+	if = {
+		limit = {
+			ch_sp_$K$_open = yes
+			ch_slots_free >= 1
+		}
+		set_variable = ch_sp_$K$_on
+		set_variable = { name = ch_sp_$K$_est value = $EST$ }
+		set_variable = { name = ch_sp_$K$_cut value = 0 }
+		set_variable = { name = ch_sp_$K$_fit value = 0 }
+	}
+}
+
+# ---- Grand Monuments -----------------------------------------------------------
+
+# No scope. history/extra_history.txt marks the main mod's own seeding as done, because half of its landmarks name owners
+# of 1836. With the rule off the marks go again: the tourism figures read them.
+te_late_start_place_monuments = {
+	if = {
+		limit = { gm_system_enabled = yes }
+		te_late_start_landmarks = yes
+		te_late_start_trophies = yes
+		# The lists, then each holder's and claimant's refresh, as gm_seed_trophies ends
+		gm_trophy_pass = yes
+		every_country = {
+			limit = { has_variable = gm_tr_listed }
+			trigger_event = { id = monument_events.20 }
+		}
+		gm_monument_self_check = yes
+	}
+	else = {
+		remove_global_variable = gm_landmarks_seeded
+		remove_global_variable = gm_landmarks_seeded_2
+	}
+}
+
+# A monument to an order its country no longer has, called just before gm_seed_landmark places it: preserved as heritage
+# from the start. After would be too late: the seeding's own refresh (monument_events.20) runs inside it, finds a crown's
+# monument in a republic and opens a contest, with a notice for a player. The records gm_seed_landmark writes leave the
+# mark alone. Each of these stands alone in its state (build_culture.py checks), so the mark is never another monument's.
+te_late_start_landmark_heritage = {
+	s:$STATE$.region_state:$TAG$ ?= {
+		if = {
+			limit = {
+				NOT = { has_building = building_grand_monument }
+			}
+			set_variable = gm_heritage
+		}
+	}
+}
+
+# ---- Self-checks, a month in ---------------------------------------------------
+
+te_late_start_selfcheck_luminaries = {
+	if = {
+		limit = {
+			any_in_global_list = {
+				variable = te_lum_all
+				count >= 60
+				is_character_alive = yes
+				exists = home_state
+			}
+			c:USA ?= {
+				has_variable = te_lum_n_sci
+				var:te_lum_n_sci >= 4
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_luminaries"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_luminaries (68 real people should be placed, each with a home state: te_late_start_place_luminaries, or their templates, failed)"
+	}
+}
+
+te_late_start_selfcheck_nobel = {
+	if = {
+		limit = {
+			has_global_variable = te_wp_founder
+			exists = global_var:te_wp_founder
+			global_var:te_wp_founder = { is_character_alive = yes }
+			exists = global_var:te_wp_seat
+			global_var:te_wp_seat = { owner = c:SWE }
+			has_global_variable = te_wp_timer
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_nobel founder=[GetGlobalVariable('te_wp_founder').GetCharacter.GetLastName]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_nobel (the prize should have its founder in the void and its seat in Sweden: without the founder it is called the World Prize)"
+	}
+}
+
+te_late_start_selfcheck_world_events = {
+	if = {
+		limit = {
+			global_var:ch_we_games_stage ?= 2
+			global_var:ch_we_games_host ?= c:GBR
+			global_var:ch_we_cup_stage ?= 2
+			global_var:ch_we_cup_host ?= c:BRZ
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_world_events"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_world_events (Britain should be building for the Games of 1948 and Brazil for the Cup of 1950)"
+	}
+}
+
+te_late_start_selfcheck_specialties = {
+	if = {
+		limit = {
+			c:USA ?= {
+				has_variable = ch_sp_cinema_on
+				has_variable = ch_sp_music_on
+				has_variable = ch_sp_industry_on
+				has_variable = ch_sp_science_on
+			}
+			c:FRA ?= {
+				has_variable = ch_sp_fashion_on
+				has_variable = ch_sp_cuisine_on
+				has_variable = ch_sp_art_on
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_specialties"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_specialties (the United States should start with four specialties and France with three: a slot or an ch_sp_*_open condition read false as the campaign opened)"
+	}
+}
+
+# One BROKEN line for each part that failed
+te_late_start_selfcheck_monuments = {
+	if = {
+		limit = {
+			te_late_start_temple_is_heritage = yes
+			te_late_start_gate_stands = yes
+			te_late_start_trophies_abroad = yes
+			te_late_start_no_contest = yes
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_monuments"
+	}
+	else = {
+		if = {
+			limit = { te_late_start_temple_is_heritage = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments heritage (the Temple of Heaven should stand in Beijing under China with gm_heritage)"
+		}
+		if = {
+			limit = { te_late_start_gate_stands = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments landmark (the Brandenburg Gate should stand in the Soviet zone)"
+		}
+		if = {
+			limit = { te_late_start_trophies_abroad = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments trophies (24 were placed abroad and fewer than 20 are left in gm_trophies)"
+		}
+		if = {
+			limit = { te_late_start_no_contest = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments contest (no monument should be contested a month in: the lines below name them)"
+			every_state = {
+				limit = { has_variable = gm_contested }
+				debug_log = "TE_LATE_START contested monument [THIS.Var('gm_landmark').GetFlagName] in [THIS.GetState.GetNameNoFormatting] of [THIS.GetState.GetOwner.GetTagName], dedication [THIS.GetState.GetCustom('gm_dedication_name')]"
+			}
+			if = {
+				limit = { has_global_variable_list = gm_monuments }
+				every_in_global_list = {
+					variable = gm_monuments
+					limit = { has_variable = gm_tr_contested }
+					debug_log = "TE_LATE_START contested monument [THIS.Var('gm_tr_landmark').GetFlagName], beside another in its state"
+				}
+			}
+		}
+	}
+}

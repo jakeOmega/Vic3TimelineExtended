@@ -22,6 +22,9 @@
 #
 # Mirror the load-bearing conditions in `ai_will_do` so the AI doesn't
 # pursue candidacy under conditions that would just block the play.
+# India, Indonesia, China and the Balkan Federation have no such gates; there
+# `te_ai_may_found_unions` (te_start_date_triggers.txt) lets a companion mod
+# with a later start hold the AI off for its first years.
 #
 # All require the era_6 `decolonization` mod tech (era_6.txt:785).
 # UNE additionally gates on era-11 `quantum_communications` and era-12
@@ -362,7 +365,10 @@ BHA = {
 
 	required_states_fraction = 0.65
 
-	ai_will_do = { has_technology_researched = decolonization }
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
 
 	possible = {
 		has_technology_researched = decolonization
@@ -374,6 +380,11 @@ BHA = {
 	# power (e.g. Persia) could otherwise leak in. A Pakistan-capital state stays
 	# a valid candidate — its capital is inside geographic_region_india.
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:major_power
 		capital = { is_in_geographic_region = geographic_region_india }
 	}
@@ -423,7 +434,10 @@ NUS = {
 
 	required_states_fraction = 0.65
 
-	ai_will_do = { has_technology_researched = decolonization }
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
 
 	possible = {
 		has_technology_researched = decolonization
@@ -432,6 +446,11 @@ NUS = {
 	max_num_formation_candidates = 3
 	# Bind candidacy to an Indonesia-capital power (malay is shared with DAR).
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:major_power
 		capital = { is_in_geographic_region = geographic_region_indonesia }
 	}
@@ -447,7 +466,10 @@ ZHO = {
 
 	required_states_fraction = 0.65
 
-	ai_will_do = { has_technology_researched = decolonization }
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
 
 	possible = {
 		has_technology_researched = decolonization
@@ -457,6 +479,11 @@ ZHO = {
 	# Bind candidacy to a China-capital power (mongol/tibetan/uighur are shared
 	# with neighbours; deliberately excludes Manchuria per geographic_region_china).
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:major_power
 		capital = { is_in_geographic_region = geographic_region_china }
 	}
@@ -735,6 +762,7 @@ BKF = {
 
 	ai_will_do = {
 		has_technology_researched = pan-nationalism
+		te_ai_may_found_unions = yes
 	}
 
 	possible = {
@@ -743,6 +771,11 @@ BKF = {
 
 	max_num_formation_candidates = 3
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:minor_power
 		capital = { is_in_geographic_region = geographic_region_balkan_federation }
 	}

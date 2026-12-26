@@ -1,0 +1,16 @@
+state,owner,splits,claims,sources,note
+SAN_SALVADOR,ELS,,,guatemala_el_salvador_1938;honduras_country_study,"The land disputed with Honduras was six pockets of 437 sq km in all and two islands, less than a province, so no claims either way"
+GUATEMALA,GUA,old:GBR>GBR*,GUA,belize_country_study;un_res_66;guatemala_honduras_border;mexico_belize,British Honduras; the 1945 constitution claimed it for Guatemala. No claim for Mexico: it withdrew its 1940 reservation and asked only for a say if the colony's status changed
+HONDURAS,HON,,NIC,frus_1937_mosquitia_claim;frus_1937_status_quo;frus_1937_cruta;frus_1944_mediation;frus_1955_honduras_nicaragua;guatemala_honduras_border,"Nicaragua rejected the 1906 award and claimed the Mosquitia and parts of Colón and Olancho. Under a status quo each side kept a zone; the villages between the Coco and the Cruta were Nicaraguan in practice, but are less than a province, so Honduras keeps the whole state"
+NICARAGUA,NIC,,,canas_jerez;frus_1955_honduras_nicaragua,The land disputed with Honduras lies in the HONDURAS region; Honduras claimed nothing south of the Coco
+COSTA_RICA,COS,,,costa_rica_panama_border;canas_jerez,
+PANAMA,PNM,"near:-79.8,8.9>USA*",PNM,us_evolution;panama_treaty_1936;panama_constitution_1941;frus_1949_canal_zone;costa_rica_panama_border,"Canal Zone, one province, governed by the United States. The claim is Panama's title: its 1941 constitution counted everything between Costa Rica and Colombia as its territory, subject to the canal treaties, and it told the UN in November 1946 that sovereignty over the Zone was its own"
+HAITI,HAI,,,haiti_dominican_border,Border settled in 1929 and 1936
+SANTO_DOMINGO,DOM,,,haiti_dominican_border,Border settled in 1929 and 1936
+PUERTO_RICO,USA*,,,us_evolution;insular_cases;un_res_66,Unincorporated territory
+BAHAMAS,GBR*,,,un_res_66,"British colonies: the Bahamas and the Turks and Caicos Islands"
+WEST_INDIES,GBR*,old:FRA>FRA*; old:DEN>USA*; old:NET>NET*; old:VNZ>VNZ,,un_res_66;us_evolution;french_departments;nueva_esparta,"Guadeloupe and Martinique French, departments only from March 1946; the Virgin Islands American since 1917; Curaçao, Aruba and Bonaire Dutch; Margarita a Venezuelan state"
+JAMAICA,GBR*,,,un_res_66,"British colony; the region includes the Cayman Islands"
+WESTERN_CUBA,CUB,,,cuba_treaty_1934;isle_of_pines,"Includes the Isle of Pines, Cuban by the treaty ratified in 1925"
+EASTERN_CUBA,CUB,,,cuba_treaty_1934,The leased base at Guantánamo is smaller than a province
+CENTRAL_CUBA,CUB,,,cuba_treaty_1934,

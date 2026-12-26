@@ -1,0 +1,47 @@
+﻿# The Red Scare's two buttons share one year's wait (docs/americas_home_method.md). The AI answers the events instead.
+
+te_amer46_speak_button = {
+	name = "te_amer46_speak_button"
+	desc = "te_amer46_speak_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_amer46_tt_once_a_year
+			NOT = { has_variable = te_amer46_spoke_or_listed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		te_amer46_fear_falls = { BY = 10 }
+		te_ecw_drop_modifier = { NAME = te_amer46_spoke_plainly }
+		add_modifier = { name = te_amer46_spoke_plainly months = 12 }
+		hidden_effect = { set_variable = { name = te_amer46_spoke_or_listed value = 1 days = 365 } }
+	}
+}
+
+te_amer46_list_button = {
+	name = "te_amer46_list_button"
+	desc = "te_amer46_list_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_amer46_tt_once_a_year
+			NOT = { has_variable = te_amer46_spoke_or_listed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		te_amer46_fear_rises = { BY = 10 }
+		add_modifier = { name = te_amer46_another_list months = 12 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		hidden_effect = { set_variable = { name = te_amer46_spoke_or_listed value = 1 days = 365 } }
+	}
+}

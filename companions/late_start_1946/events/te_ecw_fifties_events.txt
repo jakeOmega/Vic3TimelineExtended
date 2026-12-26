@@ -1,0 +1,2052 @@
+﻿namespace = te_ecw
+
+# The early Cold War, the last part (docs/cold_war_method.md): the Soviet bomb 64 to 66, coal and steel 67 to 71, Iran's oil
+# 72 to 77, Stalin's death and Berlin 78 to 83, Germany and Austria in 1955 84 to 90 (89 and 90 are hidden steps).
+# common/on_actions/zz_te_ecw_fifties_on_actions.txt sends the first of each.
+
+# The Soviet Union, the month after its program's first device, whenever that is. August 1949 in fact
+te_ecw.64 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.64.t
+	desc = te_ecw.64.d
+	flavor = te_ecw.64.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_test_mushroom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:RUS ?= this
+		exists = c:USA
+	}
+
+	option = {
+		name = te_ecw.64.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_bomb_quiet
+			set_global_variable = { name = te_ecw_soviet_bomb value = 1 }
+			c:USA ?= { trigger_event = { id = te_ecw.65 days = 25 popup = yes } }
+		}
+		add_modifier = { name = te_ecw_first_lightning months = 60 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.64.b
+		custom_tooltip = {
+			text = te_ecw_tt_bomb_told
+			set_global_variable = { name = te_ecw_soviet_bomb value = 2 }
+			c:USA ?= { trigger_event = { id = te_ecw.65 days = 3 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		add_modifier = { name = te_ecw_bomb_paraded months = 60 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ecw.64.c
+		custom_tooltip = {
+			text = te_ecw_tt_bomb_offered
+			set_global_variable = { name = te_ecw_soviet_bomb value = 3 }
+			c:USA ?= { trigger_event = { id = te_ecw.65 days = 3 popup = yes } }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_first_lightning months = 36 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 14
+			}
+		}
+	}
+}
+
+# The United States: it isn't alone with the bomb any more
+te_ecw.65 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.65.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.65.d_told
+				trigger = { global_var:te_ecw_soviet_bomb ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_ecw.65.d_offered
+				trigger = { global_var:te_ecw_soviet_bomb ?= 3 }
+			}
+			desc = te_ecw.65.d
+		}
+	}
+	flavor = te_ecw.65.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_proliferation_threat.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.65.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_super
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_super months = 60 }
+		ai_chance = {
+			base = 16
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.65.b
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -5 }
+		}
+		add_modifier = { name = te_ecw_rearmament months = 60 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.65.c
+		custom_tooltip = {
+			text = te_ecw_tt_control_offered
+			c:RUS ?= { trigger_event = { id = te_ecw.66 days = 14 popup = yes } }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { global_var:te_ecw_soviet_bomb ?= 3 }
+				add = 10
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 10
+			}
+		}
+	}
+}
+
+# The Soviet Union: an American plan for both arsenals
+te_ecw.66 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.66.t
+	desc = te_ecw.66.d
+	flavor = te_ecw.66.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_diplomacy_talks.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		exists = c:USA
+	}
+
+	option = {
+		name = te_ecw.66.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_control_refused
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -5 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = {
+			base = 16
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = -6
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.66.b
+		custom_tooltip = {
+			text = te_ecw_tt_control_agreed
+			add_modifier = { name = te_ecw_inspectors months = 120 }
+			c:USA ?= { add_modifier = { name = te_ecw_inspectors months = 120 } }
+		}
+		te_ecw_lower_tension = { BY = 20 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 30 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 14
+			}
+			modifier = {
+				trigger = { global_var:te_ecw_soviet_bomb ?= 3 }
+				add = 8
+			}
+		}
+	}
+}
+
+# France, May 1950: one authority over the coal and steel of old enemies
+te_ecw.67 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.67.t
+	desc = te_ecw.67.d
+	flavor = te_ecw.67.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_monopoly.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:FRA ?= this
+		te_ecw_pool_is_possible = yes
+	}
+
+	option = {
+		name = te_ecw.67.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_pool_offered
+			set_variable = te_ecw_pool
+			te_ecw_ask_germany = yes
+			te_ecw_ask_neighbors = yes
+		}
+		te_ecw_german_relations = { VALUE = 20 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:GER ?= { relations:root < -30 } }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.67.b
+		custom_tooltip = te_ecw_tt_pool_alone
+		add_modifier = { name = te_ecw_own_steel months = 60 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.67.c
+		custom_tooltip = {
+			text = te_ecw_tt_pool_ruhr
+			te_ecw_hold_the_ruhr = yes
+		}
+		te_ecw_german_relations = { VALUE = -25 }
+		add_modifier = { name = te_ecw_ruhr_watched months = 60 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# West Germany, or Germany, June 1950
+te_ecw.68 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.68.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.68.d_whole
+				trigger = { NOT = { exists = c:GSV } }
+			}
+			desc = te_ecw.68.d
+		}
+	}
+	flavor = te_ecw.68.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		te_ecw_is_west_german = yes
+		c:FRA ?= { has_variable = te_ecw_pool }
+	}
+
+	option = {
+		name = te_ecw.68.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_pool_joins
+			set_variable = te_ecw_pool
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 25 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.68.b
+		custom_tooltip = {
+			text = te_ecw_tt_pool_joins_later
+			set_variable = te_ecw_pool
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 5 }
+		}
+		add_modifier = { name = te_ecw_ruhr_unbound months = 48 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_ecw.68.c
+		custom_tooltip = {
+			text = te_ecw_tt_pool_refused
+			c:FRA ?= { add_modifier = { name = te_ecw_no_takers months = 36 } }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_unity_first months = 36 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Italy, Belgium, the Netherlands and Luxembourg, June 1950
+te_ecw.69 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.69.t
+	desc = te_ecw.69.d
+	flavor = te_ecw.69.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if Germany has said no in the days between
+		c:FRA ?= {
+			has_variable = te_ecw_pool
+			NOT = { has_modifier = te_ecw_no_takers }
+		}
+	}
+
+	option = {
+		name = te_ecw.69.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_pool_joins
+			set_variable = te_ecw_pool
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 15 }
+		}
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_ecw.69.b
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -5 }
+		}
+		add_modifier = { name = te_ecw_own_steel months = 48 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, June 1950
+te_ecw.70 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.70.t
+	desc = te_ecw.70.d
+	flavor = te_ecw.70.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		c:FRA ?= { has_variable = te_ecw_pool }
+	}
+
+	option = {
+		name = te_ecw.70.a
+		default_option = yes
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		add_modifier = { name = te_ecw_own_steel months = 60 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.70.b
+		custom_tooltip = {
+			text = te_ecw_tt_pool_joins
+			set_variable = te_ecw_pool
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 25 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ecw.70.c
+		custom_tooltip = te_ecw_tt_pool_associate
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 5 }
+		}
+		add_modifier = { name = te_ecw_associate months = 60 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France, April 1951: the treaty is ready to sign
+te_ecw.71 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.71.t
+	desc = te_ecw.71.d
+	flavor = te_ecw.71.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels if Germany refused, or if either is gone or at war with the other
+		c:FRA ?= this
+		te_ecw_pool_has_germany = yes
+	}
+
+	option = {
+		name = te_ecw.71.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_pool_opens
+			te_ecw_open_pool = { MODIFIER = te_ecw_coal_and_steel }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.71.b
+		custom_tooltip = {
+			text = te_ecw_tt_pool_political
+			te_ecw_open_pool = { MODIFIER = te_ecw_coal_and_steel }
+		}
+		add_radicals = { value = 0.04 }
+		add_modifier = { name = te_ecw_political_community months = 60 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.71.c
+		custom_tooltip = {
+			text = te_ecw_tt_pool_vetoes
+			te_ecw_open_pool = { MODIFIER = te_ecw_coal_and_vetoes }
+		}
+		add_modifier = { name = te_ecw_sovereign_steel months = 60 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Iran, March 1951: the British oil concession
+te_ecw.72 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.72.t
+	desc = te_ecw.72.d
+	flavor = te_ecw.72.f
+
+	event_image = { texture = "gfx/event_pictures/oil_spill_disaster.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:PER ?= this
+		te_ecw_oil_is_british = yes
+	}
+
+	option = {
+		name = te_ecw.72.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_oil_taken
+			te_ecw_take_the_oil = yes
+			c:GBR ?= { trigger_event = { id = te_ecw.73 days = 14 popup = yes } }
+		}
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -40 }
+		}
+		add_modifier = { name = te_ecw_oil_is_ours months = 36 }
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { any_scope_character = { has_template = te_late_start_PER_mohammad_mosaddegh } }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.72.b
+		custom_tooltip = {
+			text = te_ecw_tt_oil_half
+			te_ecw_settle_oil = { RESULT = 2 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		add_radicals = { value = 0.04 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.72.c
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		add_radicals = { value = 0.1 }
+		add_modifier = { name = te_ecw_concession_stands months = 60 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Britain, spring 1951: Iran has taken the refinery
+te_ecw.73 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.73.t
+	desc = te_ecw.73.d
+	flavor = te_ecw.73.f
+
+	event_image = { texture = "gfx/event_pictures/sanctions_cargo_inspection.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		c:PER ?= { is_subject = no }
+		te_ecw_oil_is_open = yes
+	}
+
+	option = {
+		name = te_ecw.73.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_oil_boycott
+			te_ecw_begin_oil_dispute = yes
+		}
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = -30 }
+		}
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -4
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.73.b
+		custom_tooltip = {
+			text = te_ecw_tt_oil_paid
+			te_ecw_settle_oil = { RESULT = 1 }
+			c:PER ?= { add_treasury = { value = gdp multiply = -0.01 } }
+			add_treasury = {
+				value = c:PER.gdp
+				multiply = 0.01
+			}
+		}
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 20 }
+		}
+		add_modifier = { name = te_ecw_let_abadan_go months = 48 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.73.c
+		custom_tooltip = {
+			text = te_ecw_tt_oil_british_half
+			c:PER ?= { trigger_event = { id = te_ecw.74 days = 14 popup = yes } }
+			set_global_variable = te_ecw_oil_half_offered
+		}
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 5 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+# Iran: a British offer of half, or a year without a tanker
+te_ecw.74 = {
+	type = country_event
+	placement = ROOT
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.74.t_offer
+				trigger = { has_global_variable = te_ecw_oil_half_offered NOT = { global_var:te_ecw_oil ?= 1 } }
+			}
+			desc = te_ecw.74.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.74.d_offer
+				trigger = { has_global_variable = te_ecw_oil_half_offered NOT = { global_var:te_ecw_oil ?= 1 } }
+			}
+			desc = te_ecw.74.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.74.f_abadan
+				trigger = { NOT = { any_scope_character = { has_template = te_late_start_PER_mohammad_mosaddegh } } }
+			}
+			desc = te_ecw.74.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/economic_boycott_action.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] holds when queued; cancels if it changed in the days between
+		c:PER ?= this
+		is_subject = no
+		te_ecw_oil_is_open = yes
+	}
+
+	option = {
+		name = te_ecw.74.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_oil_holds_out
+			if = {
+				limit = { NOT = { global_var:te_ecw_oil ?= 1 } }
+				te_ecw_begin_oil_dispute = yes
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		add_modifier = { name = te_ecw_economy_without_oil months = 36 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_ecw.74.b
+		custom_tooltip = {
+			text = te_ecw_tt_oil_half
+			te_ecw_settle_oil = { RESULT = 2 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 25 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		add_radicals = { value = 0.06 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_ecw_oil_months_now >= 18 }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.74.c
+		custom_tooltip = {
+			text = te_ecw_tt_oil_powers
+			if = {
+				limit = { NOT = { global_var:te_ecw_oil ?= 1 } }
+				te_ecw_begin_oil_dispute = yes
+			}
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_ecw_full_powers months = 24 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { any_scope_character = { has_template = te_late_start_PER_mohammad_mosaddegh } }
+				add = 5
+			}
+		}
+	}
+}
+
+# The United States, summer 1953: a plan for Tehran
+te_ecw.75 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.75.t
+	desc = te_ecw.75.d
+	flavor = te_ecw.75.f
+
+	event_image = { texture = "gfx/event_pictures/espionage_dead_drop.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		te_ecw_oil_coup_is_possible = yes
+	}
+
+	option = {
+		name = te_ecw.75.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_oil_coup
+			add_treasury = {
+				value = gdp
+				multiply = -0.00001
+			}
+			random_list = {
+				60 = {
+					custom_tooltip = te_ecw_tt_oil_coup_works
+					c:PER ?= { trigger_event = { id = te_ecw.76 days = 4 popup = yes } }
+				}
+				40 = {
+					custom_tooltip = te_ecw_tt_oil_coup_fails
+					c:PER ?= { trigger_event = { id = te_ecw.77 days = 4 popup = yes } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 6
+			}
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.75.b
+		custom_tooltip = {
+			text = te_ecw_tt_oil_broker
+			c:PER ?= { trigger_event = { id = te_ecw.74 days = 10 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -5 }
+		}
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_ecw.75.c
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 5 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 8
+			}
+		}
+	}
+}
+
+# Iran, August 1953: the prime minister has fallen
+te_ecw.76 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.76.t
+	desc = te_ecw.76.d
+	flavor = te_ecw.76.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_strongman.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:PER ?= this
+		te_ecw_oil_coup_is_possible = yes
+	}
+
+	option = {
+		name = te_ecw.76.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_oil_consortium
+			te_ecw_settle_oil = { RESULT = 3 }
+		}
+		ig:ig_intelligentsia ?= { remove_ruling_interest_group = yes }
+		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_radicals = { value = 0.08 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 40 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		add_modifier = { name = te_ecw_shah_rules months = 60 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_ecw.76.b
+		custom_tooltip = {
+			text = te_ecw_tt_oil_consortium
+			te_ecw_settle_oil = { RESULT = 3 }
+		}
+		ig:ig_intelligentsia ?= { remove_ruling_interest_group = yes }
+		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_radicals = { value = 0.04 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 25 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		add_modifier = { name = te_ecw_shah_shares months = 60 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Iran, August 1953: the plot has failed
+te_ecw.77 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.77.t
+	desc = te_ecw.77.d
+	flavor = te_ecw.77.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:PER ?= this
+		te_ecw_oil_coup_is_possible = yes
+	}
+
+	option = {
+		name = te_ecw.77.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_oil_shah_stays
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -40 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		add_modifier = { name = te_ecw_plot_failed months = 60 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ecw.77.b
+		trigger = {
+			has_law = law_type:law_monarchy
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_oil_republic
+			te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+		}
+		add_radicals = { value = 0.08 }
+		ig:ig_landowners ?= { remove_ruling_interest_group = yes }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -60 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		add_modifier = { name = te_ecw_iranian_republic months = 60 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.77.c
+		custom_tooltip = {
+			text = te_ecw_tt_oil_half
+			te_ecw_settle_oil = { RESULT = 2 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		add_radicals = { value = 0.05 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The Soviet Union, March 1953 and each year after, only while Stalin lives and rules
+te_ecw.78 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.78.t
+	desc = te_ecw.78.d
+	flavor = te_ecw.78.f
+
+	event_image = { texture = "gfx/event_pictures/institutional_abuse_exposed.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:RUS ?= this
+		ruler ?= { has_template = te_late_start_RUS_joseph_stalin }
+	}
+
+	option = {
+		name = te_ecw.78.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_stalin_dies
+			te_ecw_stalin_dies = yes
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.78.b
+		custom_tooltip = {
+			text = te_ecw_tt_stalin_doctors
+			random_list = {
+				70 = {
+					custom_tooltip = te_ecw_tt_stalin_dies
+					te_ecw_stalin_dies = yes
+				}
+				30 = {
+					custom_tooltip = te_ecw_tt_stalin_lives
+					add_modifier = { name = te_ecw_stalin_ill months = 24 }
+					ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+				}
+			}
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# The Soviet Union, days after Stalin's death, whatever year that is
+te_ecw.79 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.79.t
+	desc = te_ecw.79.d
+	flavor = te_ecw.79.f
+
+	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent only by the effects that have just seen Stalin dead; cancels if the party no longer rules
+		c:RUS ?= this
+		is_revolutionary = no
+		OR = {
+			te_ecw_is_communist = yes
+			has_law = law_type:law_single_party_state
+		}
+	}
+
+	option = {
+		name = te_ecw.79.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_heir_malenkov
+			set_global_variable = { name = te_ecw_heir value = 1 }
+			te_ecw_seat_heir = { WHO = te_ecw_RUS_georgy_malenkov }
+		}
+		te_ecw_heirs_news = yes
+		te_ecw_lower_tension = { BY = 5 }
+		add_modifier = { name = te_ecw_collective months = 60 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ecw.79.b
+		custom_tooltip = {
+			text = te_ecw_tt_heir_khrushchev
+			set_global_variable = { name = te_ecw_heir value = 2 }
+			te_ecw_seat_heir = { WHO = te_ecw_RUS_nikita_khrushchev }
+		}
+		te_ecw_heirs_news = yes
+		add_loyalists = { value = 0.03 }
+		add_modifier = { name = te_ecw_new_lands months = 60 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.79.c
+		custom_tooltip = {
+			text = te_ecw_tt_heir_beria
+			set_global_variable = { name = te_ecw_heir value = 3 }
+			te_ecw_seat_heir = { WHO = te_ecw_RUS_lavrentiy_beria }
+		}
+		te_ecw_heirs_news = yes
+		te_ecw_lower_tension = { BY = 10 }
+		add_radicals = { value = 0.06 }
+		add_modifier = { name = te_ecw_amnesty months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States: Stalin is dead
+te_ecw.80 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.80.t
+	desc = te_ecw.80.d
+	flavor = te_ecw.80.f
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		exists = c:RUS
+	}
+
+	option = {
+		name = te_ecw.80.a
+		default_option = yes
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		add_modifier = { name = te_ecw_chance_for_peace months = 24 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.80.b
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_ecw.80.c
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		c:RUS ?= { add_radicals = { value = 0.02 } }
+		add_modifier = { name = te_ecw_radio months = 24 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 6
+			}
+		}
+	}
+}
+
+# The Soviet Union, a hundred days after Stalin's death: strikes in Berlin and three hundred towns
+te_ecw.81 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.81.t
+	desc = te_ecw.81.d
+	flavor = te_ecw.81.f
+
+	event_image = { texture = "gfx/event_pictures/labor_strike_picket.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the date only spares a Germany that has no East yet. holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		game_date >= 1950.1.1
+		c:GSV ?= { is_subject_of = ROOT }
+	}
+
+	option = {
+		name = te_ecw.81.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_rising_tanks
+			set_global_variable = { name = te_ecw_rising value = 1 }
+			c:GSV ?= {
+				add_modifier = { name = te_ecw_tanks_in_berlin months = 60 }
+				add_radicals = { value = 0.1 }
+			}
+			c:USA ?= { trigger_event = { id = te_ecw.82 days = 6 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		add_modifier = { name = te_ecw_tanks_sent months = 36 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { global_var:te_ecw_heir ?= 3 }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.81.b
+		custom_tooltip = {
+			text = te_ecw_tt_rising_quotas
+			set_global_variable = { name = te_ecw_rising value = 2 }
+			c:GSV ?= {
+				add_modifier = { name = te_ecw_new_course months = 60 }
+				add_loyalists = { value = 0.05 }
+			}
+		}
+		add_modifier = { name = te_ecw_party_unsure months = 12 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.81.c
+		trigger = {
+			te_ecw_germany_can_be_one = yes
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_germany_offered
+			set_global_variable = { name = te_ecw_rising value = 3 }
+			c:USA ?= { trigger_event = { id = te_ecw.83 days = 20 popup = yes } }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		add_modifier = { name = te_ecw_party_unsure months = 24 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { global_var:te_ecw_heir ?= 3 }
+				add = 16
+			}
+		}
+	}
+}
+
+# The United States, June 1953: tanks in East Berlin
+te_ecw.82 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.82.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.82.d_no_berlin
+				trigger = { global_var:te_ecw_berlin_result ?= 2 }
+			}
+			desc = te_ecw.82.d
+		}
+	}
+	flavor = te_ecw.82.f
+
+	event_image = { texture = "gfx/event_pictures/reconstruction_aid_delivery.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		exists = c:RUS
+		c:GSV ?= { is_subject_of = c:RUS }
+	}
+
+	option = {
+		name = te_ecw.82.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_rising_parcels
+			add_treasury = {
+				value = gdp
+				multiply = -0.00002
+			}
+			c:GSV ?= { add_radicals = { value = 0.03 } }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		te_ecw_add_score = { BY = 5 }
+		add_modifier = { name = te_ecw_parcels months = 24 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_ecw.82.b
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ecw.82.c
+		custom_tooltip = {
+			text = te_ecw_tt_rising_radio
+			c:GSV ?= { add_radicals = { value = 0.08 } }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -25 }
+		}
+		add_modifier = { name = te_ecw_radio months = 24 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 4
+			}
+		}
+	}
+}
+
+# The United States: Moscow offers one neutral Germany
+te_ecw.83 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.83.t
+	desc = te_ecw.83.d
+	flavor = te_ecw.83.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		te_ecw_germany_can_be_one = yes
+	}
+
+	option = {
+		name = te_ecw.83.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_germany_refused
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_firm_line months = 12 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -15
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.83.b
+		custom_tooltip = {
+			text = te_ecw_tt_germany_neutral
+			te_late_start_one_germany = yes
+			c:GER ?= { set_variable = te_ecw_neutral }
+			c:GUS ?= { set_variable = te_ecw_neutral }
+			set_global_variable = te_ecw_neutral_germany
+		}
+		te_ecw_lower_tension = { BY = 20 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 30 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -20 }
+		}
+		add_modifier = { name = te_ecw_talks months = 24 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 20
+			}
+		}
+	}
+}
+
+# The United States, October 1954: a West German army
+te_ecw.84 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.84.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.84.d_alone
+				trigger = { te_late_start_nato_stands = no }
+			}
+			triggered_desc = {
+				desc = te_ecw.84.d_again
+				trigger = { has_global_variable = te_late_start_refused_bonn }
+			}
+			desc = te_ecw.84.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.84.f_again
+				trigger = { has_global_variable = te_late_start_refused_bonn }
+			}
+			desc = te_ecw.84.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:USA ?= this
+		te_ecw_west_germany_waits = yes
+	}
+
+	option = {
+		name = te_ecw.84.a
+		default_option = yes
+		trigger = { te_late_start_nato_stands = yes }
+		custom_tooltip = {
+			text = te_ecw_tt_bonn_army
+			set_global_variable = { name = te_ecw_bonn value = 1 }
+			c:FRA ?= { trigger_event = { id = te_ecw.85 days = 12 popup = yes } }
+			c:GUS ?= { trigger_event = { id = te_ecw.89 days = 190 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -14
+			}
+		}
+	}
+
+	# No alliance for it to join: a pact with us alone
+	option = {
+		name = te_ecw.84.e
+		trigger = { te_late_start_nato_stands = no }
+		custom_tooltip = {
+			text = te_ecw_tt_bonn_pact
+			set_global_variable = { name = te_ecw_bonn value = 3 }
+			c:GUS ?= { trigger_event = { id = te_ecw.89 days = 190 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -20 }
+		}
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.84.b
+		custom_tooltip = {
+			text = te_ecw_tt_bonn_no_army
+			set_global_variable = { name = te_ecw_bonn value = 2 }
+			c:GUS ?= { trigger_event = { id = te_ecw.89 days = 190 } }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.84.c
+		custom_tooltip = {
+			text = te_ecw_tt_bonn_waits
+			c:GUS ?= { add_radicals = { value = 0.06 } }
+		}
+		te_late_start_ask_once_more = { WHAT = bonn SENT = te_ecw_sent_84 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		# The first refusal's copy is still running when the second comes
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = te_ecw_garrison_on_rhine }
+				remove_modifier = te_ecw_garrison_on_rhine
+			}
+		}
+		add_modifier = { name = te_ecw_garrison_on_rhine months = 48 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# France, autumn 1954: Germans in uniform again
+te_ecw.85 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.85.t
+	desc = te_ecw.85.d
+	flavor = te_ecw.85.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		is_subject = no
+		te_ecw_west_germany_waits = yes
+	}
+
+	option = {
+		name = te_ecw.85.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_paris_agrees
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 25 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_paris_agreements months = 48 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_ecw.85.b
+		trigger = {
+			c:GBR ?= {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_paris_british
+			c:GBR ?= { trigger_event = { id = te_ecw.91 days = 10 popup = yes } }
+		}
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_ecw.85.c
+		custom_tooltip = {
+			text = te_ecw_tt_paris_vetoes
+			set_global_variable = te_ecw_france_vetoes
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = -30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -25 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		add_modifier = { name = te_ecw_no_german_soldiers months = 48 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The Soviet Union, May 1955: West Germany is sovereign
+te_ecw.86 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.86.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.86.d_unarmed
+				trigger = { global_var:te_ecw_bonn ?= 2 }
+			}
+			desc = te_ecw.86.d
+		}
+	}
+	flavor = te_ecw.86.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		c:GUS ?= { is_subject = no }
+	}
+
+	option = {
+		name = te_ecw.86.a
+		default_option = yes
+		trigger = {
+			is_power_bloc_leader = yes
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_warsaw
+			power_bloc ?= {
+				add_cohesion_number = 10
+				add_modifier = { name = te_ecw_warsaw_treaty months = 120 }
+			}
+			c:GSV ?= {
+				if = {
+					limit = { is_subject_of = c:RUS }
+					add_modifier = { name = te_ecw_peoples_army months = 120 }
+				}
+			}
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		add_modifier = { name = te_ecw_warsaw_command months = 60 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.86.b
+		trigger = {
+			te_ecw_germany_can_be_one = yes
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_germany_offered
+			c:USA ?= { trigger_event = { id = te_ecw.83 days = 20 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 14
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.86.c
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 15 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Soviet Union, April 1955: an Austrian treaty
+te_ecw.87 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.87.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.87.d_again
+				trigger = { has_global_variable = te_late_start_refused_austria }
+			}
+			desc = te_ecw.87.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.87.f_again
+				trigger = { has_global_variable = te_late_start_refused_austria }
+			}
+			desc = te_ecw.87.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:RUS ?= this
+		c:AUS ?= { te_ecw_austria_waits = yes }
+	}
+
+	option = {
+		name = te_ecw.87.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_austria_offer
+			c:AUS ?= { trigger_event = { id = te_ecw.88 days = 30 popup = yes } }
+		}
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 25 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_leaves_austria months = 24 }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = 16
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.87.b
+		custom_tooltip = {
+			text = te_ecw_tt_austria_pays
+			c:AUS ?= { add_modifier = { name = te_ecw_oil_for_moscow months = 120 } }
+			c:AUS ?= { trigger_event = { id = te_ecw.88 days = 30 popup = yes } }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 5 }
+		}
+		add_modifier = { name = te_ecw_austrian_oil months = 120 }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.87.c
+		custom_tooltip = {
+			text = te_ecw_tt_austria_occupied
+			c:AUS ?= {
+				if = {
+					limit = { has_modifier = te_ecw_still_occupied }
+					remove_modifier = te_ecw_still_occupied
+				}
+				add_modifier = { name = te_ecw_still_occupied months = 60 }
+			}
+		}
+		te_late_start_ask_once_more = { WHAT = austria SENT = te_ecw_sent_87 }
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = -7
+			}
+		}
+	}
+}
+
+# Austria, May 15, 1955: the four powers leave
+te_ecw.88 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.88.t
+	desc = te_ecw.88.d
+	flavor = te_ecw.88.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:AUS ?= this
+		te_ecw_austria_waits = yes
+	}
+
+	# From a first refusal two years ago (te_ecw.87)
+	immediate = {
+		if = {
+			limit = { has_modifier = te_ecw_still_occupied }
+			remove_modifier = te_ecw_still_occupied
+		}
+	}
+
+	option = {
+		name = te_ecw.88.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_austria_neutral
+			set_variable = te_ecw_neutral
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		add_loyalists = { value = 0.06 }
+		add_modifier = { name = te_ecw_austria_is_free months = 120 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.88.b
+		trigger = {
+			te_late_start_nato_stands = yes
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_austria_west
+			te_late_start_invite_to_nato = { TAG = AUS }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -60 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 25 }
+		}
+		add_modifier = { name = te_ecw_word_broken months = 60 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ecw.88.c
+		custom_tooltip = te_ecw_tt_austria_no_word
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_loyalists = { value = 0.03 }
+		add_modifier = { name = te_ecw_austria_undecided months = 48 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# West Germany, May 5, 1955
+te_ecw.89 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ecw_free_west_germany = yes
+	}
+}
+
+# West Germany, a day later, once it is nobody's subject
+te_ecw.90 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				global_var:te_ecw_bonn ?= 3
+			}
+			te_late_start_american_pact = yes
+		}
+		else_if = {
+			limit = {
+				is_subject = no
+				te_late_start_nato_stands = yes
+			}
+			te_late_start_invite_to_nato = { TAG = GUS }
+		}
+	}
+}
+
+# Britain, late 1954, if France asks for its divisions on the Rhine (te_ecw.85)
+te_ecw.91 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.91.t
+	desc = te_ecw.91.d
+	flavor = te_ecw.91.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		is_subject = no
+		c:FRA ?= { NOT = { has_war_with = ROOT } }
+		te_ecw_west_germany_waits = yes
+	}
+
+	option = {
+		name = te_ecw.91.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_rhine_promised
+			c:FRA ?= { add_modifier = { name = te_ecw_paris_agreements months = 48 } }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 15 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_garrison_on_rhine months = 60 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.91.b
+		custom_tooltip = {
+			text = te_ecw_tt_rhine_bonn_pays
+			c:FRA ?= { add_modifier = { name = te_ecw_paris_agreements months = 48 } }
+			add_treasury = {
+				value = c:GUS.gdp
+				multiply = 0.005
+			}
+			c:GUS ?= {
+				add_treasury = {
+					value = gdp
+					multiply = -0.005
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 5 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = -20 }
+		}
+		add_modifier = { name = te_ecw_garrison_on_rhine months = 60 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.91.c
+		custom_tooltip = {
+			text = te_ecw_tt_rhine_refused
+			set_global_variable = te_ecw_france_vetoes
+			c:FRA ?= { add_modifier = { name = te_ecw_no_german_soldiers months = 48 } }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 6
+			}
+		}
+	}
+}
