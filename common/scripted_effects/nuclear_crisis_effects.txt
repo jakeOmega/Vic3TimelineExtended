@@ -2400,6 +2400,8 @@ nd_crisis_act_yield = {
 							years = 10
 						}
 						set_variable = { name = nd_crisis_freeze_months value = nd_crisis_freeze_months_value }
+						# Whom to tell when it runs out (nd_country_monthly_cleanup).
+						set_variable = { name = nd_crisis_freeze_by value = scope:nd_issuer }
 						if = {
 							limit = { has_variable = nd_crisis_freeze_untimed }
 							remove_variable = nd_crisis_freeze_untimed
