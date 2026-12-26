@@ -320,7 +320,9 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 
 Every specialty but Martial has other forms, with other names and bonuses. You have
 a form from the day you meet its condition, and return to the ordinary one if
-you stop meeting it. Its slot, prize and establishment stay the same.
+you stop meeting it. Its slot, prize and establishment stay the same. The
+specialty's tooltip lists what each form still needs; hover over a form's name
+there to see its bonuses.
 
 | Form | Specialty | Condition | At full Fit, in place of the ordinary bonuses |
 |---|---|---|---|

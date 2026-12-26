@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 TRIGGERS = ROOT / "common/scripted_triggers/ch_specialty_variant_triggers.txt"
 VALUES = ROOT / "common/script_values/ch_specialty_variant_values.txt"
 MODIFIERS = ROOT / "common/static_modifiers/ch_specialty_variant_modifiers.txt"
+CONCEPTS = ROOT / "common/game_concepts/extra_concepts.txt"
 CENSUS = ROOT / "common/scripted_effects/cultural_hegemony_effects.txt"
 EVENTS = ROOT / "common/scripted_effects/ch_world_event_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/cultural_hegemony_on_actions.txt"
@@ -90,9 +91,13 @@ class VariantTests(unittest.TestCase):
         row, tiles = gui_type(widget, "ch_sp_pick_row"), gui_type(widget, "te_ch_sec_specialties")
         for k, i, v in ALL:
             with self.subTest(variant=v):
-                self.assertIn(f"$ch_sp_{k}$", self.loc[f"ch_spv_{v}_full"])
-                self.assertIn(f"GetStaticModifier('ch_spv_{v}_modifier')", self.loc[f"ch_spv_{v}_full"])
-                self.assertIn(self.loc[f"ch_spv_{v}"], self.loc[f"ch_spv_{k}_ordinary"], "how to unlock it")
+                # the condition and the bonuses are a concept, which the unlock lists link for a form not held yet
+                desc = self.loc[f"concept_ch_spv_{v}_desc"]
+                self.assertIn(f"$ch_sp_{k}$", desc)
+                self.assertIn(f"GetStaticModifier('ch_spv_{v}_modifier')", desc)
+                self.assertIn(f"$concept_ch_spv_{v}_desc$", self.loc[f"ch_spv_{v}_full"])
+                self.assertEqual(self.loc[f"concept_ch_spv_{v}"], self.loc[f"ch_spv_{v}"])
+                self.assertIn(f"\nconcept_ch_spv_{v} = {{}}\n", read(CONCEPTS))
                 for part, suffix in (("name", ""), ("full", "_full")):
                     self.assertIn(f"ScriptValue('ch_spv_{k}'), '(CFixedPoint){i}' ), 'ch_spv_{v}{suffix}'",
                                   self.loc[f"ch_spv_{k}_{part}"])
@@ -107,8 +112,8 @@ class VariantTests(unittest.TestCase):
             self.assertIn(f"'ch_spv_{k}_ordinary'", self.loc[f"ch_spv_{k}_full"])
             self.assertIn(f"'ch_spv_{k}_row_ordinary'", self.loc[f"ch_spv_{k}_row_full"])
             for v in VARIANTS[k]:
-                self.assertIn(f"$ch_spv_{v}_reqs_panel$", self.loc[f"ch_spv_{k}_ordinary"])
-                self.assertIn(f"$ch_spv_{v}_reqs_row$", self.loc[f"ch_spv_{k}_row_ordinary"])
+                self.assertIn(f"[concept_ch_spv_{v}]\\n$ch_spv_{v}_reqs_panel$", self.loc[f"ch_spv_{k}_ordinary"])
+                self.assertIn(f"[concept_ch_spv_{v}]\\n$ch_spv_{v}_reqs_row$", self.loc[f"ch_spv_{k}_row_ordinary"])
 
     def test_each_condition_is_shown_met_or_not(self):
         """ch_spv_ok_<form>_<n> repeats the trigger's conditions, and the texts mark each one."""
@@ -172,7 +177,7 @@ class VariantTests(unittest.TestCase):
                 self.assertIn(f"ch_spv_may_{v} = yes", holder)
                 self.assertIn("has_journal_entry = je_cultural_hegemony", block(triggers, f"ch_spv_may_{v}"))
                 self.assertIn(f"global_var:ch_spv_holder_{v}", block(values, f"ch_spv_held_{v}"))
-                self.assertIn("$ch_spv_one_holder$", self.loc[f"ch_spv_{v}_full"])
+                self.assertIn("$ch_spv_one_holder$", self.loc[f"concept_ch_spv_{v}_desc"])
                 held = self.loc[f"ch_spv_{v}_held_panel"]
                 self.assertIn(f"'ch_spv_{v}_held_panel'", self.loc[f"ch_spv_{v}_reqs_panel"])
                 for read_out in (f"'ch_spv_holder_{v}'", f"'ch_spv_shown_{v}'", f"'ch_spv_lead_{v}'", f"'ch_spv_need_{v}'"):
