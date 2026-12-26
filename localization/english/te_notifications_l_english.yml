@@ -37,7 +37,7 @@
  alert_nd_freeze_over_ours_name:0 "Our Nuclear Freeze Has Ended"
  alert_nd_freeze_over_theirs_action:0 "Military Panel"
  alert_nd_freeze_over_theirs_desc:0 "[GetPlayer.GetCustom('nd_alert_freeze_over_text')]"
- alert_nd_freeze_over_theirs_hint:0 "If it funds the program again while the world believes it has no warheads, and it is still our rival or we are hostile to it, we can threaten it over the program once more. This alert goes six months after the freeze ends."
+ alert_nd_freeze_over_theirs_hint:0 "A rival or hostile country that funds its program again can be threatened over it once more, as long as the world believes it has no warheads. This alert goes six months after the freeze ends."
  alert_nd_freeze_over_theirs_name:0 "A Nuclear Freeze Has Ended"
  alert_nd_high_alert_held_action:0 "Military Panel"
  alert_nd_high_alert_held_desc:0 "Our nuclear forces have stood at #v High Alert#! for #v [GetPlayer.MakeScope.Var('nd_high_alert_quiet_months').GetValue|0]#! months with no crisis under way. In peacetime, incidents at High Alert are ten times as likely as at Routine, and crew strain, now #v [GetPlayer.MakeScope.ScriptValue('nd_display_strain')|0]#! of 100, raises the odds further."
