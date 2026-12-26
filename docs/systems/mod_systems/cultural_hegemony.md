@@ -129,14 +129,14 @@ Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-desi
 
   | Variant | Specialty | Condition | At full fit |
   |---|---|---|---|
-  | The Wine Country | Cuisine | a company makes Champagne, Port Wine or Sherry, or first in wine output | tourism +10%, wine +30%, groceries +10% |
-  | The Tea Ceremony | Cuisine | a company makes Assam or China Tea, or `te_heritage_chinese` and among the top three in tea output | tea +25%, tourism +10%, porcelain +10%, loyalists from legitimacy +5% |
+  | The Wine Country | Cuisine | a company makes Champagne, Port Wine or Sherry, or first in wine output | tourism +10%, wine +30%, groceries +10%, Soft Power +1 |
+  | The Tea Ceremony | Cuisine | a company makes Assam or China Tea, or `te_heritage_chinese` and among the top three in tea output | tea +40%, tourism +10%, porcelain +10%, loyalists from legitimacy +5% |
   | The Coffeehouse | Cuisine | capital in Austria, Eastern Thrace or Lower Egypt, Right of Assembly or Protected Speech | coffee +25%, tourism +10%, society research +5% |
   | The Spice Table | Cuisine | `te_heritage_sanskrit` or `te_heritage_arabic`, among the top three in groceries | groceries +25%, tea and coffee +10%, migration pull +5% |
   | The Classical Revival | Language | one of the 22 `amendment_langreform_revived_*` | assimilation +15%, Soft Power +1 |
   | The New Tongue | Language | `amendment_langreform_constructed` | assimilation +10%, cross-heritage assimilation +25%, relations speed +10% |
-  | The Holy See | Faith | Catholic, Theocracy, holds Lazio with the Vatican | conversion +10%, influence +5%, relations speed +25% |
-  | Keeper of the Holy Places | Faith | Muslim state religion, holds Hedjaz | loyalists from legitimacy +10%, conversion +10%, tourism +15% |
+  | The Holy See | Faith | Catholic, Theocracy, holds Lazio with the Vatican | influence +10%, legitimacy +5, Soft Power +1 |
+  | Keeper of the Holy Places | Faith | Muslim state religion, holds Hedjaz | loyalists from legitimacy +10%, conversion +10%, tourism +25% |
   | A New Revelation | Faith | founded a custom religion (`te_cr_broke`) and keeps one | conversion +50%, acceptance of the state religion +5 |
   | Home of Laureates | Science | three accepted World Prizes in Science (`var:te_wp_science_won`, counted from this version on) | technology spread +10%, research +5%, Soft Power +1 |
   | Haute Couture | Fashion | a company makes the prestige good (needs Charters of Commerce) | prestige +4%, luxury clothes +30% |
