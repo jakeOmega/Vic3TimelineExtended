@@ -368,8 +368,8 @@
   "zh": "平反昭雪"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "zh": "#title 平反昭雪#!\\n立即消除当前恶名的10%。\\n五年内：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n花费#v 300#!点[concept_ch_soft_power]。"
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "zh": "#title 平反昭雪#!\\n立即消除最多#v 10#!点恶名。\\n五年内：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n花费#v 300#!点[concept_ch_soft_power]。"
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",
