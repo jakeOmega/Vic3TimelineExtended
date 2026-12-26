@@ -138,6 +138,48 @@ nd_high_alert_held = {
 	color = yellow
 }
 
+# A program freeze conceded in a nuclear crisis has run out: half a year on each
+# side (nd_freeze_over on the country that was frozen, nd_freeze_over_of on the
+# one that forced it, both timed, set by nd_country_monthly_cleanup). Ours is
+# green, a chance to act: the freeze left funding at zero, and the alert goes
+# once we fund the program again (status 0 is Unfunded; another hold, a treaty's
+# or a ceiling's, has a code of its own). Theirs is yellow, and waits until
+# nothing holds their program.
+nd_freeze_over_ours = {
+	script_context = player_country
+	texture = "gfx/interface/icons/nuclear_icons/programme_unfunded.dds"
+
+	valid = {
+		has_game_rule = nuclear_weapons_enabled
+		has_variable = nd_freeze_over
+		var:nuclear_program_last_status ?= 0
+		nuclear_program_has_programme = yes
+	}
+
+	open_panel = military|te_nuclear
+	type = alert
+	color = green
+}
+
+nd_freeze_over_theirs = {
+	script_context = player_country
+	texture = "gfx/interface/icons/nuclear_icons/programme_frozen.dds"
+
+	valid = {
+		has_game_rule = nuclear_weapons_enabled
+		has_variable = nd_freeze_over_of
+		var:nd_freeze_over_of ?= {
+			is_country_alive = yes
+			nuclear_program_has_programme = yes
+			NOT = { modifier:country_nuclear_program_pause_bool = yes }
+		}
+	}
+
+	open_panel = military|te_nuclear
+	type = alert
+	color = yellow
+}
+
 # ---- Covert warfare (covert_warfare.md) -------------------------------------
 # An operation of ours against another country at covert_alert_detect_high
 # (20) a month or more: iw_detect, which covert_op_refresh_detection keeps on

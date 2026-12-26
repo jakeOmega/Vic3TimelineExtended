@@ -44,6 +44,9 @@ ALERTS = {
     "banking_panic_unanswered": (SYSTEM_ALERTS, "te_banking_cycle_running", "red", "budget|te_banking"),
     "nd_exchange_alert": (SYSTEM_ALERTS, "has_game_rule", "red", "military|te_nuclear"),
     "nd_high_alert_held": (SYSTEM_ALERTS, "has_game_rule", "yellow", "military|te_nuclear"),
+    # A crisis's ten-year program freeze has run out, on each side (the owner, 2026-12-26).
+    "nd_freeze_over_ours": (SYSTEM_ALERTS, "has_game_rule", "green", "military|te_nuclear"),
+    "nd_freeze_over_theirs": (SYSTEM_ALERTS, "has_game_rule", "yellow", "military|te_nuclear"),
     # Personnel leave hulls or marines unfilled (play-test notes of 2026-12-03, S1).
     "sr_pers_unfilled": (SPACE_ALERTS, "sr_colonies_full_enabled", "yellow", "journal"),
 }
@@ -172,7 +175,8 @@ class GoneRecordTest(unittest.TestCase):
                  "te_pa_alert_org_pt_pending": "te_pa_move_org", "te_pa_alert_org_pt_due": "te_pa_move_org",
                  "te_pa_alert_org_deed": "te_pa_c_deed_state",
                  "nd_alert_crisis": "nd_crisis_opponent", "nd_alert_crisis_acute": "nd_crisis_opponent",
-                 "nd_alert_exchange": "nd_exchange_opponent", "te_lum_alert_leaving": "te_lum_alert"}
+                 "nd_alert_exchange": "nd_exchange_opponent", "nd_alert_freeze_over": "nd_freeze_over_of",
+                 "te_lum_alert_leaving": "te_lum_alert"}
         for name, variable in cases.items():
             with self.subTest(name=name):
                 self.assertRegex(loc, rf"(?m)^ alert_\w+_desc:0 \"\[GetPlayer\.GetCustom\('{name}_text'\)\]\"$")
@@ -325,6 +329,27 @@ class SecondFourTest(unittest.TestCase):
         self.assertEqual(valid["var:nd_high_alert_quiet_months"], (">=", "6"))
         reminder = text("common/scripted_effects/nuclear_deterrence_effects.txt")
         self.assertIn("var:nd_high_alert_quiet_months >= 6", reminder)
+
+
+class FreezeOverTest(unittest.TestCase):
+    """A program freeze conceded in a crisis tells both sides when its countdown ends."""
+
+    def test_the_concession_remembers_the_issuer(self):
+        crisis = text("common/scripted_effects/nuclear_crisis_effects.txt")
+        self.assertIn("set_variable = { name = nd_crisis_freeze_by value = scope:nd_issuer }", crisis)
+
+    def test_the_end_of_the_countdown_marks_both_sides_for_the_same_time(self):
+        effects = text("common/scripted_effects/nuclear_deterrence_effects.txt")
+        end = effects[effects.index("remove_variable = nd_crisis_freeze_months"):]
+        end = end[:end.index("remove_variable = nd_crisis_freeze_by")]
+        self.assertRegex(end, r"var:nd_crisis_freeze_by \?= \{\s*set_variable = "
+                              r"\{ name = nd_freeze_over_of value = scope:nd_freeze_over_self days = 180 \}")
+        self.assertIn("set_variable = { name = nd_freeze_over value = 1 days = 180 }", end)
+
+    def test_ours_goes_once_the_program_is_funded(self):
+        valid = body(SYSTEM_ALERTS, "nd_freeze_over_ours")["valid"]
+        self.assertEqual(valid["has_variable"], ("=", "nd_freeze_over"))
+        self.assertEqual(valid["var:nuclear_program_last_status"], ("?=", "0"))
 
 
 class ColonyProjectionTest(unittest.TestCase):
