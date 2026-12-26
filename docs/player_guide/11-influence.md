@@ -333,7 +333,7 @@ you stop meeting it. Its slot, prize and establishment stay the same.
 | A New Revelation | Faith | You founded your state religion | +50% conversion |
 | Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
 | Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +6% prestige, +15% luxury clothes output |
-| The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +3% prestige, +1 Soft Power a month, +1 Intelligentsia approval |
+| The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +1 Soft Power a month, +15% fine art output, +10% tourism output |
 | Carnival Republic | Music | Right of Assembly or Protected Speech, and 20% of your arts and tourism buildings are in Rio de Janeiro, Louisiana or Venetia | +15% tourism output, +5% loyalists from legitimacy |
 
 A small country can declare one chosen specialty its **Signature**. Every other
