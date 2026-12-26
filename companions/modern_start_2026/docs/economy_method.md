@@ -35,8 +35,8 @@ countries, since the Congo is too poor in the plan to run more mines.
   incomes could buy with everyone at work. Planned for the starting wealth, rich countries had a third less to do.
 - **Town centers** come with the other buildings, whatever anyone buys. A plan that is paid for filling jobs takes department stores
   everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
-- **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one two steps behind, poorer ones older ones too (`OLDER`).
-  On the newest alone, nearly half of America's workers had no job.
+- **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`).
+  On the newest alone the plan has work for 68% of America's workers, and with the one before it for 83%.
 - **The opening day.** While the game works out January 1 no power plant has run, so it takes every method that requires electricity or
   digital access out of use: in the tenth test game world GDP read 11,603M on January 1 and 21,424M a day later, and the first prices and trade
   came from a world on its oldest machines. The methods used here are therefore copied without `required_input_goods`
@@ -47,16 +47,24 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
-- **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share of the plan's, in
-  February and July of the thirteenth test game. China stood at 1.3, Brazil at 1.4 and India at 1.1, the United States at 0.8 to 0.95,
-  and Germany, France, Britain and Italy at 0.6 to 0.7. `measured` turns that into more or fewer buildings, part of the way. Seventeen small
+- **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
+  February and July of the fifteenth test game. China stood at 1.2, Brazil at 1.15 and India at 1.1, the United States at 0.9 to 1.0, Germany at 0.8,
+  France and Italy at 0.8 and Britain at 0.65. `measured` turns that into more or fewer buildings, part of the way. Small
   countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries are also planned for people who
-  buy 15% more than incomes suggest (`WANTING`), since what people buy, not the number of workers, held their plans back.
+  buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since what people buy, not the number of
+  workers, held their plans back.
+- **Growth in the first year.** World output grew 22% from February to December 2026 in the fifteenth test game. Of the farms, mines, plants and factories
+  26% took newer methods by July and 18% more by the end of the year, and factories made a third more with the same buildings. Pay rose two and a half times, so
+  towns sold more, and construction began from next to nothing. So the start gives newer methods (`OLDER`) and double pay, the AI looks for new methods less
+  often (both in `zz_te_modern_start_defines.txt`), and investors' orders are waiting as the campaign opens (`te_modern_start_building_work`).
+- **Chips.** Newer methods use far more of them. Half of each country's own use is made at home, and no country may live on them for more than 30% of its
+  income: in the estimate the buyers' trade centers could not take in what Taiwan and South Korea made at the old 45%.
 - **Taiwan** keeps a fifth of its workers free of the plan instead of a tenth (`TIGHT`). It has next to no peasants to hire, and once every
   job was taken its one state's trade centers, which carry all its chips, lost their clerks to better pay.
-- **Free land from the first day.** The new farmland comes while history loads (`te_modern_start_economy_setup`). Until the fourteenth test
-  game it came as the campaign opened, and then subsistence farms took in a tenth of their places a week: 59% of India's workers had no work on
-  January 1, 42% in February and none in April. If the land is not there when the campaign opens, it is added then, and the log says which.
+- **Free land from the first day.** The new farmland comes while history loads (`te_modern_start_economy_setup`). If it is not there
+  when the campaign opens, it is added then, and the log says which. That was not enough: in the fifteenth test game the farms stood there on January 2 with 81 of
+  India's 21,572 levels at work, because a building hires a tenth of its places a week. Subsistence farms may now fill in a week or two
+  (`common/building_groups/zz_te_modern_start_building_groups.txt`).
 - **Subsistence farmers** are 63% of India's workers by July, 54% of China's, 55% of Brazil's and 43% of Mexico's. Read as everyone who works informally,
   that is under the real share in India (88%) and Mexico (56%), and over it in Brazil (37%). (Wikipedia's list of informal employment by country, 2024 and 2025; it
   has no figure for China.) More jobs would mean more output than these countries have, since a worker's output differs less in the game than in life.
@@ -64,7 +72,7 @@ countries, since the Congo is too poor in the plan to run more mines.
   factories instead (`LANDLESS`). A quarter to two fifths of them are still idle in the estimate.
 - **Trade.** Every country of 30,000 people has a trade center. The game counts what one carries by value, and globalization's method
   carries nine times as much as the plainest (`carried`). They get 15% more than the plan's trade fills (`HEADROOM`), since
-  large mines dig more than planned and other goods are traded too: about 11,800 in all. The sixth test game had 24,611, and people for 11,380
+  large mines dig more than planned and other goods are traded too: about 10,700 in all. The sixth test game had 24,611, and people for 11,380
   of them at the end of 2026, which carried all they could. The game runs 40 rounds of trade before the first day instead of its 10, or the
   mines of Chile, Mexico and Australia sell nothing for two months and spend their savings. They stand in ports, or everywhere if the ports are too few, by
   the workers there. Landlocked countries get no ports or shipyards. Nauru and Tuvalu are too small for a trade center.

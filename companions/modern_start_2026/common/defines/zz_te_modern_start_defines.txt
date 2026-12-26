@@ -30,6 +30,11 @@ NAI = {
 # Until then copper sold for nothing in Chile, Mexico and Australia, and the mines paid their workers out of their savings.
 # Sonora's had none left by April and kept 6 of its 99 levels
 NEconomy = {
+	# The game starts everyone on low pay and lets a building raise it little by little: in the fifteenth test game American pay rose
+	# from 468 on February 1 to 1,676 a year in, and shops sold more all the while. A building pays a fifth of what it adds in wages in
+	# February, so it can afford twice that
+	STARTING_WAGE_RATE_MULTIPLIER = 2.0		# vanilla 1.0
+
 	NUM_TIMES_TO_UPDATE_TRADE_DURING_INITIALIZATION = 40		# vanilla 10
 }
 
@@ -54,4 +59,10 @@ NMilitary = {
 # sixth test game the RSF was at 90 of 100 when Sudan's government gave in, and Russia at 20 in September. Two years instead
 NWar = {
 	DEFAULT_WAR_GOAL_ENFORCEMENT_FILL_PER_WEEK = 1	# vanilla 5
+}
+
+# How often the AI looks for a better method. In the fifteenth test game 26% of the farms, mines, plants and factories changed theirs between
+# February and July and 18% by the end of the year, and most of the world's growth of 22% came from it. Firms take years to modernize
+NAI = {
+	PRODUCTION_METHOD_CHANCE_TO_CHANGE = 0.015	# the main mod's 0.05, vanilla 0.1
 }

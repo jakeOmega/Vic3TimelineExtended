@@ -3,37 +3,37 @@ POPULATION = {
 	s:STATE_ABU_DHABI = {
 		region_state:ABU = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 		region_state:QTR = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.98 } }
-		region_state:BHN = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
+		region_state:BHN = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 	}
 	s:STATE_ADANA = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
 	}
 	s:STATE_ALEPPO = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
-		region_state:SYR = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.94 } }
+		region_state:SYR = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.94 } }
 		region_state:SDF = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.94 } }
 	}
 	s:STATE_ALGIERS = {
-		region_state:ALD = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.75 } }
+		region_state:ALD = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.75 } }
 	}
 	s:STATE_AL_RIF = {
-		region_state:MOR = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.64 } }
+		region_state:MOR = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.64 } }
 	}
 	s:STATE_ANKARA = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
 	}
 	s:STATE_ARMENIA = {
-		region_state:AZB = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
-		region_state:ARM = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
+		region_state:AZB = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
+		region_state:ARM = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
 	}
 	s:STATE_ASTRAKHAN = {
-		region_state:RUS = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:RUS = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_AYDIN = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
 	}
 	s:STATE_AZERBAIJAN = {
-		region_state:AZB = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
+		region_state:AZB = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_BAGHDAD = {
 		region_state:IRQ = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.84 } }
@@ -42,11 +42,11 @@ POPULATION = {
 		region_state:AFG = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.37 } }
 	}
 	s:STATE_BALUCHISTAN = {
-		region_state:PAK = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.59 } }
+		region_state:PAK = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.59 } }
 	}
 	s:STATE_BASRA = {
 		region_state:IRQ = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.84 } }
-		region_state:KUW = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.96 } }
+		region_state:KUW = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.96 } }
 	}
 	s:STATE_BLUE_NILE = {
 		region_state:SUD = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.54 } }
@@ -59,14 +59,14 @@ POPULATION = {
 		region_state:TCD = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.31 } }
 	}
 	s:STATE_CONSTANTINE = {
-		region_state:ALD = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.75 } }
+		region_state:ALD = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.75 } }
 	}
 	s:STATE_CYPRUS = {
 		region_state:CYP = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
-		region_state:TNC = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
+		region_state:TNC = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_DAGESTAN = {
-		region_state:RUS = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:RUS = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_DARFUR = {
 		region_state:SUD = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.54 } }
@@ -74,7 +74,7 @@ POPULATION = {
 	}
 	s:STATE_DEIR_EZ_ZOR = {
 		region_state:IRQ = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.84 } }
-		region_state:SYR = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.94 } }
+		region_state:SYR = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.94 } }
 		region_state:SDF = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.94 } }
 	}
 	s:STATE_DIYARBAKIR = {
@@ -85,40 +85,40 @@ POPULATION = {
 		region_state:SUD = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.54 } }
 	}
 	s:STATE_EASTERN_HIMALAYAS = {
-		region_state:BHT = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.78 } }
-		region_state:BHU = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.65 } }
+		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }
+		region_state:BHU = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.65 } }
 	}
 	s:STATE_EASTERN_MALI = {
 		region_state:MAL = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.36 } }
 	}
 	s:STATE_EAST_SAHARA = {
-		region_state:ALD = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.75 } }
+		region_state:ALD = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.75 } }
 	}
 	s:STATE_EGYPTIAN_DESERT = {
 		region_state:EGY = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
 	}
 	s:STATE_ERITREA = {
 		region_state:ERI = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.65 } }
-		region_state:DJI = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.85 } }
+		region_state:DJI = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.85 } }
 	}
 	s:STATE_ERZURUM = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
 	}
 	s:STATE_FARS = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_FEZ = {
-		region_state:MOR = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.64 } }
+		region_state:MOR = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.64 } }
 	}
 	s:STATE_GREATER_CAUCASUS = {
-		region_state:GEO = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:GEO = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 		region_state:ABK = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.82 } }
 	}
 	s:STATE_HAIL = {
 		region_state:ARA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 		region_state:EOT = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
 		region_state:IRQ = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.84 } }
-		region_state:SYR = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.94 } }
+		region_state:SYR = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.94 } }
 	}
 	s:STATE_HEDJAZ = {
 		region_state:ARA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
@@ -137,13 +137,13 @@ POPULATION = {
 		region_state:MRT = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.59 } }
 	}
 	s:STATE_INNER_MOROCCO = {
-		region_state:MOR = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.64 } }
+		region_state:MOR = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.64 } }
 	}
 	s:STATE_IRAKAJEMI = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_ISFAHAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_KABUL = {
 		region_state:AFG = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.37 } }
@@ -153,22 +153,22 @@ POPULATION = {
 	}
 	s:STATE_KARS = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
-		region_state:GEO = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:GEO = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_KASTAMONU = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
 	}
 	s:STATE_KERMAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_KHORASAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_KHUZESTAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_KIRGHIZIA = {
-		region_state:KYR = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.98 } }
+		region_state:KYR = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.98 } }
 	}
 	s:STATE_KONYA = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
@@ -179,31 +179,31 @@ POPULATION = {
 		region_state:SDS = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.27 } }
 	}
 	s:STATE_KUBAN = {
-		region_state:RUS = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:RUS = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_LARISTAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_LEBANON = {
 		region_state:LEB = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.92 } }
 	}
 	s:STATE_LHASA = {
-		region_state:CHI = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.97 } }
+		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_LIBYA = {
-		region_state:LBE = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.93 } }
+		region_state:LBE = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.93 } }
 	}
 	s:STATE_LIBYAN_DESERT = {
-		region_state:LBE = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.93 } }
+		region_state:LBE = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.93 } }
 	}
 	s:STATE_LOWER_EGYPT = {
 		region_state:EGY = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
 	}
 	s:STATE_LURISTAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_MARRAKECH = {
-		region_state:MOR = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.64 } }
+		region_state:MOR = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.64 } }
 	}
 	s:STATE_MATRUH = {
 		region_state:EGY = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
@@ -212,7 +212,7 @@ POPULATION = {
 		region_state:MRT = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.59 } }
 	}
 	s:STATE_MAZANDARAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_MIDDLE_EGYPT = {
 		region_state:EGY = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
@@ -224,7 +224,7 @@ POPULATION = {
 		region_state:ARA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 	}
 	s:STATE_NGARI = {
-		region_state:CHI = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.97 } }
+		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_NIGER = {
 		region_state:NER = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.36 } }
@@ -233,50 +233,50 @@ POPULATION = {
 		region_state:AFG = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.37 } }
 	}
 	s:STATE_OMAN = {
-		region_state:OMA = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.97 } }
+		region_state:OMA = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.97 } }
 	}
 	s:STATE_ORAN = {
-		region_state:ALD = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.75 } }
+		region_state:ALD = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.75 } }
 	}
 	s:STATE_PALESTINE = {
-		region_state:ISR = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
-		region_state:PAL = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.98 } }
+		region_state:ISR = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
+		region_state:PAL = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.98 } }
 	}
 	s:STATE_PASHTUNISTAN = {
-		region_state:PAK = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.59 } }
+		region_state:PAK = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.59 } }
 	}
 	s:STATE_PERSIAN_KURDISTAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_QUETTA = {
-		region_state:PAK = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.59 } }
+		region_state:PAK = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.59 } }
 	}
 	s:STATE_SAHARA = {
-		region_state:ALD = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.75 } }
+		region_state:ALD = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.75 } }
 	}
 	s:STATE_SAMARA = {
-		region_state:RUS = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:RUS = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_SARATOV = {
-		region_state:RUS = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:RUS = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_SEMNAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_SINAI = {
 		region_state:EGY = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
 	}
 	s:STATE_SISTAN = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_SYRIA = {
-		region_state:SYR = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.94 } }
+		region_state:SYR = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.94 } }
 	}
 	s:STATE_TABRIZ = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_TAJIKISTAN = {
-		region_state:TJI = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.98 } }
+		region_state:TJI = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.98 } }
 	}
 	s:STATE_TIMBUKTU = {
 		region_state:MAL = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.36 } }
@@ -288,30 +288,30 @@ POPULATION = {
 		region_state:EOT = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
 	}
 	s:STATE_TRIPOLI = {
-		region_state:LBY = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.94 } }
-		region_state:LBE = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.93 } }
+		region_state:LBY = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
+		region_state:LBE = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.93 } }
 	}
 	s:STATE_TUNISIA = {
 		region_state:TUN = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.86 } }
 	}
 	s:STATE_TURKMENIA = {
-		region_state:TRC = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
+		region_state:TRC = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.98 } }
 	}
 	s:STATE_UPPER_EGYPT = {
 		region_state:EGY = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
 	}
 	s:STATE_URMIA = {
-		region_state:PER = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.89 } }
+		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_UZBEKIA = {
 		region_state:KAZ = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
-		region_state:UZB = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.98 } }
+		region_state:UZB = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.98 } }
 	}
 	s:STATE_WESTERN_MALI = {
 		region_state:MAL = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.36 } }
 	}
 	s:STATE_WEST_SAHARA = {
-		region_state:MOR = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.64 } }
+		region_state:MOR = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.64 } }
 		region_state:SAH = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.58 } }
 	}
 	s:STATE_YEMEN = {

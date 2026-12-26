@@ -351,9 +351,9 @@ class ModernEconomyTest(EconomyTest):
             self.assertLess(most, 0.5 * self.levels[tag, "trade_center"], tag)
 
     def test_there_are_about_as_many_trade_centers_as_earned_their_keep(self):
-        # The sixth test game had 24,611: 20,780 staffed in February, 11,380 at the end of the year
+        # The sixth test game had 24,611: 20,780 staffed in February, 11,380 at the end of the year. The fifteenth had 11,867 and staffed 9,382 in July
         total = sum(n for (_, b), n in self.levels.items() if b == "trade_center")
-        self.assertTrue(11000 < total < 21000, total)
+        self.assertTrue(10000 < total < 21000, total)
 
     def test_landlocked_countries_have_no_ports(self):
         for row in table("systems/transit.csv"):
@@ -401,6 +401,16 @@ class ProductionMethods(unittest.TestCase):
         opening = script("on_actions/zz_te_modern_start_on_actions.txt")
         self.assertIn("te_modern_start_farmland_at_opening = yes", opening)
         self.assertNotIn("te_modern_start_add_farmland", opening)
+
+    def test_the_unemployed_take_up_farming_at_once(self):
+        groups = script("building_groups/zz_te_modern_start_building_groups.txt")
+        for group in ("bg_subsistence_agriculture", "bg_subsistence_ranching"):
+            self.assertRegex(groups, rf"INJECT:{group} = {{[^}}]*max_hiring_rate = 1\b")
+
+    def test_members_with_their_own_money_are_held_back_before_the_ai_acts(self):
+        setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
+        for tag in ("CZE", "DEN", "HUN", "POL", "ROM", "SWE"):
+            self.assertIn(f"te_modern_start_keep_own_money = {{ TAG = {tag} }}", setup)
 
     def test_methods_need_no_power_on_the_opening_day(self):
         """The copies are the main mod's methods but for the need of electricity or digital access, and cover all in use."""

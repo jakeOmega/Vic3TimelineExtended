@@ -16,7 +16,7 @@ worked out says "Estimate" in its note. A country the sources leave out has no r
 | `motor_vehicles`, thousand | 2025 | 41 | 94,300 of 96,400 |
 | `ships`, thousand gross tons of merchant ships | 2025 | 27 | 77,200 of 77,300 |
 | `aircraft_revenue`, `aircraft_exports`, billion dollars | mostly 2024, 2023 | 20, 31 | none |
-| `software_revenue`, `software_exports` (all computer and telecom services), billion dollars | mostly 2024 | 35, 77 | none |
+| `software_revenue`, `software_exports` (all computer and telecom services), billion dollars | mostly 2024 | 41, 77 | none |
 | `data_centers`, megawatts | 2024 | 76 | none |
 | `robots_installed`, `robots_made`, units | 2025, Japan's making 2024 | 12, 2 | none |
 | `smartphones`, percent of the world's | 2025 | 3 | |

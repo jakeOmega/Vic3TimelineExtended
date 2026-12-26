@@ -75,15 +75,16 @@ PLANTS = {"building_nuclear_plant": ("electricity_nuclear",), "building_hydro_pl
           "building_renewable_energy_plant": ("electricity_wind", "electricity_solar", "electricity_biomass_other")}
 BURNT = ("electricity_coal", "electricity_gas", "electricity_oil")
 # The poorer a country, the older the methods it may also use, by the income a person in 1990 dollars. India knows how the
-# newest mills work, but on them alone they would employ a third of its people
-OLDER = ((7000, (6, 4, 2, 0)), (16000, (4, 2, 0)), (math.inf, (2, 0)))
+# newest mills work, but on them alone they would employ a third of its people. The AI moves buildings to newer methods: with
+# rich countries two steps behind (2, 0), the factories of the fifteenth test game made a third more by the end of its first year
+OLDER = ((7000, (5, 3, 1, 0)), (16000, (3, 1, 0)), (math.inf, (1, 0)))
 AMERICAN = 4.1              # sets what an income is worth in the game's money, so that America reaches its own at full employment
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
-SPENT = 0.65                # the part of what a country's buildings add that its people spend: 0.44 to 0.79 in the fourth test game
+SPENT = 0.75                # the part of what a country's buildings add that its people spend: 0.44 to 0.79 in the fourth test game
 # The average wealth people settled at by October 2026 in the fifth test game, against the output of a head: 11 at 0.7, 13 at
-# 1.5, 15 at 2.1, 18 at 4 and 20 at 7. The plan aims at more output than the game reaches, by about a third
-SETTLED, SETTLING, REACHED = 11.2, 4.5, 0.7
-WANTING = 1.15              # what shops and factories are planned for, against the wealth an income suggests. At 1.0 the plan for America
+# 1.5, 15 at 2.1, 18 at 4 and 20 at 7. The plan aims at more output than the game reaches, by about two thirds
+SETTLED, SETTLING, REACHED = 11.2, 4.5, 0.6
+WANTING = 1.3               # what shops and factories are planned for, against the wealth an income suggests. At 1.0 the plan for America
                             # stopped at 81% of its income, and the game's America made 0.85 of its share of the world's output
 POOREST = 9.0               # and the least any start with: nobody fell below 10 there, and a standard of living under 4 ends a country
 PEASANT_SPENDING = 0.05     # the part of what they need that peasants buy (vanilla's consumption_mult)
@@ -125,7 +126,7 @@ DUG = {"coal": {"building_coal_mine": 0.93, "building_graphite_mine": 0.07},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
 # Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that
 # is made at home whatever the table says)}, so that no industry leans on trade alone
-MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.2),
+MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.5),    # at 0.2 Korea shipped more chips than the centers of its buyers carry
         "automobiles": ("building_automotive_industry", ("motor_vehicles",), 0.4),
         "steel": ("building_steel_mill", ("steel_oxygen", "steel_electric", "steel_open_hearth"), 0.5),
         "motor_ships": ("building_shipyard", ("ships",), 0.25),
@@ -141,13 +142,13 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # their base: ships and ores were 20 to 60% above it, and tourism 23% below.
 # Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
 SCARCE = {"motor_ships": 1.4, "coal": 1.05, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
-          "tourism": 0.8}
+          "tourism": 0.8, "electronic_components": 0.9}
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 MINERS = 0.7                # the part of a state's own workers its mines may take, however much lies in the ground
 DIGGERS, DIGGING = 0.25, 0.35       # the part of a country's workers, and of its income, that such mines may take
 # The same for each industry of MADE: half as much, but for chips, which Taiwan and South Korea really do live on
-LIMITS = defaultdict(lambda: (DIGGERS / 2, DIGGING / 2), {"electronic_components": (0.25, 0.45)})
+LIMITS = defaultdict(lambda: (DIGGERS / 2, DIGGING / 2), {"electronic_components": (0.2, 0.3)})
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
@@ -1026,7 +1027,9 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                 made[good][tag] *= most / worth
     for good, (factory, products, at_home) in MADE.items():
         home = {tag: SCARCE.get(good, 1.0) * book[good][1] for tag, book in books.items() if good in book}
-        real = {tag: sum(industry()[tag][p] for p in products) for tag in found if tag in industry()}
+        # Software sold abroad stands in for a country whose own sales are not known
+        real = {tag: sum(industry()[tag][p] or industry()[tag][p.replace("_revenue", "_exports")] for p in products)
+                for tag in found if tag in industry()}
         for tag, members in found.items():
             known = [r for t in members for r in t.recipes if r.building == factory and r.goods.get(good, 0) > 0]
             if not known or tag not in home:

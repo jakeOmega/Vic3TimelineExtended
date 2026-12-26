@@ -1345,6 +1345,12 @@ LAT,software_revenue,1.935,billion US dollars,2024,eurostat_sbs,
 ICL,software_revenue,1.516,billion US dollars,2024,eurostat_sbs,
 BOS,software_revenue,1.152,billion US dollars,2024,eurostat_sbs,
 MKD,software_revenue,0.7249,billion US dollars,2024,eurostat_sbs,
+GBR,software_revenue,260.1,billion US dollars,2024,sectorial_uk_2026,"203.5 billion pounds, all of IT services and programming, at 1.278 dollars"
+JAP,software_revenue,118.4,billion US dollars,2024,chotatsu_2026,"17.92 trillion yen, information services, at 151.4 yen"
+CAN,software_revenue,102.9,billion US dollars,2024,statcan_2026,"161.9 billion Canadian dollars less 20.9 of data centers and hosting, at 1.37"
+RUS,software_revenue,55.2,billion US dollars,2024,www1_2025,"4.5 trillion rubles of Russian software and IT services"
+SKO,software_revenue,32.6,billion US dollars,2024,spri_2024,"44.4 trillion won, at 1,364 won"
+BRZ,software_revenue,31.0,billion US dollars,2024,abes_2025,Software and services without hardware
 IRE,software_exports,304.7,billion US dollars,2024,wb_ict_services,Much of it is foreign firms booking their sales there
 BHT,software_exports,177.7,billion US dollars,2024,wb_ict_services,
 USA,software_exports,89.88,billion US dollars,2024,wb_ict_services,

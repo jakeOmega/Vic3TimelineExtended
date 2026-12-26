@@ -206,10 +206,10 @@ te_modern_start_month = {
 			}
 			if = {
 				limit = { c:FRA ?= { te_mon_is_union_adopter = yes } c:ITA ?= { te_mon_is_union_adopter = yes } }
-				debug_log = "TE_SELF_CHECK OK modern_start_euro"
+				debug_log = "TE_SELF_CHECK OK modern_start_euro_in_use"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN modern_start_euro (France or Italy is not on the common currency two months after adopting it)"
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_euro_in_use (France or Italy is not on the common currency two months after adopting it)"
 			}
 			if = {
 				limit = { c:RUS ?= { has_war_with = c:UKR } }

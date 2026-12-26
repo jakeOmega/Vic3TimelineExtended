@@ -368,6 +368,33 @@ REPLACE:pm_advanced_process_control_explosives_factory = {
 		}
 	}
 }
+REPLACE:pm_aeroplane_production_2 = {
+	texture = "gfx/interface/icons/production_method_icons/pm_aeroplane_production_2.dds"
+	unlocking_technologies = { advanced_military_aircraft }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 10
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_fertilizer_add = 5
+			goods_input_engines_add = 5
+			goods_input_steel_add = 5
+			goods_input_tech_metals_add = 5
+			goods_input_copper_add = 5
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 10
+			goods_output_aeroplanes_add = 40
+		}
+		level_scaled = {
+			building_employment_engineers_add = 2000
+			building_employment_academics_add = 1000
+			building_employment_machinists_add = 2000
+		}
+	}
+}
 REPLACE:pm_aeroplane_production_3 = {
 	texture = "gfx/interface/icons/production_method_icons/pm_aeroplane_production_3.dds"
 	unlocking_technologies = { supersonic_aircraft }
@@ -417,29 +444,6 @@ REPLACE:pm_aluminum_substitution = {
 			building_employment_laborers_add = 2000
 			building_employment_machinists_add = 1500
 			building_employment_engineers_add = 1000
-		}
-	}
-}
-REPLACE:pm_ammonium_nitrate_explosives = {
-	state_modifiers = {
-		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 6.00
-		}
-	}
-	texture = "gfx/interface/icons/production_method_icons/pm_ammonium_nitrate_explosives.dds"
-	unlocking_technologies = { modern_chemical_processes }
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_fertilizer_add = 200
-			goods_input_electricity_add = 30
-			goods_input_coal_add = 30
-			goods_output_explosives_add = 240
-		}
-		level_scaled = {
-			building_employment_shopkeepers_add = 500
-			building_employment_laborers_add = 2000
-			building_employment_machinists_add = 1000
-			building_employment_engineers_add = 2000
 		}
 	}
 }
@@ -499,6 +503,30 @@ REPLACE:pm_arc_welding_shipbuilding = {
 			building_employment_laborers_add = 1000
 			building_employment_machinists_add = 2000
 			building_employment_engineers_add = 1500
+		}
+	}
+}
+REPLACE:pm_arcades = {
+	texture = "gfx/interface/icons/production_method_icons/arcades.dds"
+	unlocking_technologies = { elevator }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_glass_add = 2
+			goods_input_steel_add = 1
+			goods_input_copper_add = 1
+			goods_input_electricity_add = 1
+			goods_output_services_add = 30
+		}
+		level_scaled = {
+			building_employment_laborers_add = 0
+			building_employment_clerks_add = 3000
+			building_employment_shopkeepers_add = 1000
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_clerks_add = 300.0
+			state_skill_need_shopkeepers_add = 200.0
 		}
 	}
 }
@@ -730,6 +758,30 @@ REPLACE:pm_biotech_dyes = {
 		}
 	}
 }
+REPLACE:pm_brine_electrolysis = {
+	texture = "gfx/interface/icons/production_method_icons/vaccum_brine_electrolysis.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 25
+		}
+	}
+	unlocking_technologies = { electrical_capacitors }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_sulfur_add = 40
+			goods_input_fertilizer_add = 50
+			goods_input_paper_add = 30
+			goods_input_electricity_add = 20
+			goods_output_explosives_add = 150
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 1000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 1500
+		}
+	}
+}
 REPLACE:pm_broadcast_television = {
 	texture = "gfx/interface/icons/production_method_icons/pm_broadcast_television.dds"
 	unlocking_technologies = { television_broadcasting }
@@ -741,6 +793,31 @@ REPLACE:pm_broadcast_television = {
 			goods_input_radios_add = 2
 			goods_input_telephones_add = 4
 			goods_output_fine_art_add = 18
+		}
+	}
+}
+REPLACE:pm_catalytic_cracking = {
+	texture = "gfx/interface/icons/production_method_icons/pm_catalytic_cracking.dds"
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 20.88
+			state_pollution_generation_add = 20
+		}
+	}
+	unlocking_technologies = { bergius_process }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_sulfur_add = 50
+			goods_input_oil_add = 120
+			goods_input_electricity_add = 20
+			goods_input_tools_add = 10
+			goods_output_fertilizer_add = 400
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 2000
 		}
 	}
 }
@@ -850,27 +927,6 @@ REPLACE:pm_computerized_cutting = {
 			building_employment_laborers_add = 3000
 			building_employment_machinists_add = 1000
 			building_employment_engineers_add = 500
-		}
-	}
-}
-REPLACE:pm_computerized_process_control = {
-	state_modifiers = {
-		workforce_scaled = {
-			state_skill_need_machinists_add = 350.00
-		}
-	}
-	texture = "gfx/interface/icons/production_method_icons/pm_computerized_process_control.dds"
-	unlocking_technologies = { microprocessor }
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_tools_add = 5
-			goods_input_electricity_add = 15
-			goods_input_electronic_components_add = 5
-			goods_input_iron_add = -10
-		}
-		level_scaled = {
-			building_employment_laborers_add = -2000
-			building_employment_machinists_add = -500
 		}
 	}
 }
@@ -1271,6 +1327,33 @@ REPLACE:pm_debarkers_and_chippers = {
 			building_employment_laborers_add = 3000
 			building_employment_machinists_add = 1000
 			building_employment_engineers_add = 500
+		}
+	}
+}
+REPLACE:pm_diesel_shipbuilding = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 6.09
+		}
+	}
+	texture = "gfx/interface/icons/production_method_icons/pm_diesel_shipbuilding.dds"
+	unlocking_technologies = { advanced_submarine_technology }
+	country_modifiers = {
+		workforce_scaled = {
+			country_ship_construction_add = 30
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_steel_add = 30
+			goods_input_electricity_add = 25
+			goods_input_engines_add = 15
+			goods_input_oil_add = 35
+			goods_output_motor_ships_add = 100
+		}
+		level_scaled = {
+			building_employment_machinists_add = 1750
+			building_employment_engineers_add = 1250
 		}
 	}
 }
@@ -1700,6 +1783,30 @@ REPLACE:pm_flat_pack_furniture = {
 		}
 	}
 }
+REPLACE:pm_food_additives = {
+	texture = "gfx/interface/icons/production_method_icons/pm_food_additives.dds"
+	unlocking_technologies = { modern_chemical_processes }
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 5
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_grain_add = 120
+			goods_input_sugar_add = 50
+			goods_input_electricity_add = 10
+			goods_input_fertilizer_add = 10
+			goods_output_groceries_add = 220
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 3500
+			building_employment_machinists_add = 500
+			building_employment_engineers_add = 500
+		}
+	}
+}
 REPLACE:pm_fracking = {
 	texture = "gfx/interface/icons/production_method_icons/pm_fracking.dds"
 	unlocking_technologies = { hydraulic_fracturing }
@@ -1906,6 +2013,37 @@ REPLACE:pm_geophysical_survey_techniques_iron_mine = {
 		}
 	}
 }
+REPLACE:pm_geophysical_survey_techniques_lithium_mine = {
+	texture = "gfx/interface/icons/production_method_icons/pm_geophysical_survey_techniques_coal_mine.dds"
+	unlocking_technologies = { cellular_networks }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	unlocking_production_methods = { pm_continuous_miners_building_lithium_mine pm_high_pressure_hydraulic_pump_building_lithium_mine pm_smart_miners_building_lithium_mine }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_fertilizer_add = 3
+			goods_input_tools_add = 3
+			goods_input_engines_add = 2
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 10
+			goods_input_radios_add = 3
+			goods_input_tech_metals_add = 1
+			goods_output_tech_metals_add = 10.8
+			goods_output_glass_add = 1.2
+			goods_output_fertilizer_add = 1.6
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1250
+			building_employment_engineers_add = -250
+		}
+	}
+}
 REPLACE:pm_geophysical_survey_techniques_manganese_mine = {
 	texture = "gfx/interface/icons/production_method_icons/pm_geophysical_survey_techniques_coal_mine.dds"
 	unlocking_technologies = { cellular_networks }
@@ -1929,6 +2067,65 @@ REPLACE:pm_geophysical_survey_techniques_manganese_mine = {
 			goods_output_iron_add = 18
 			goods_output_tech_metals_add = 0.5
 			goods_output_fertilizer_add = 1.3
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1250
+			building_employment_engineers_add = -250
+		}
+	}
+}
+REPLACE:pm_geophysical_survey_techniques_nickel_cobalt_mine = {
+	texture = "gfx/interface/icons/production_method_icons/pm_geophysical_survey_techniques_coal_mine.dds"
+	unlocking_technologies = { cellular_networks }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	unlocking_production_methods = { pm_continuous_miners_building_nickel_cobalt_mine pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine pm_smart_miners_building_nickel_cobalt_mine }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_fertilizer_add = 3
+			goods_input_tools_add = 3
+			goods_input_engines_add = 2
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 10
+			goods_input_radios_add = 3
+			goods_input_tech_metals_add = 1
+			goods_output_iron_add = 14.4
+			goods_output_tech_metals_add = 4.8
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1250
+			building_employment_engineers_add = -250
+		}
+	}
+}
+REPLACE:pm_geophysical_survey_techniques_sulfur_mine = {
+	texture = "gfx/interface/icons/production_method_icons/pm_geophysical_survey_techniques_coal_mine.dds"
+	unlocking_technologies = { cellular_networks }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_sulfur_mine pm_continuous_miners_building_sulfur_mine pm_smart_miners_building_sulfur_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_fertilizer_add = 3
+			goods_input_tools_add = 3
+			goods_input_engines_add = 2
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 10
+			goods_input_radios_add = 3
+			goods_input_tech_metals_add = 1
+			goods_output_sulfur_add = 17
 		}
 		level_scaled = {
 			building_employment_laborers_add = -1000
@@ -1967,6 +2164,82 @@ REPLACE:pm_glassworks_fume_extraction = {
 		}
 	}
 }
+REPLACE:pm_high_pressure_hydraulic_pump_building_bauxite_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_iron_add = 102
+			goods_output_copper_add = 18
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_coal_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_coal_add = 160
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_copper_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_copper_add = 120
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
 REPLACE:pm_high_pressure_hydraulic_pump_building_gold_mine = {
 	country_modifiers = {
 		workforce_scaled = {
@@ -1997,7 +2270,7 @@ REPLACE:pm_high_pressure_hydraulic_pump_building_gold_mine = {
 		}
 	}
 }
-REPLACE:pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine = {
+REPLACE:pm_high_pressure_hydraulic_pump_building_graphite_mine = {
 	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
 	unlocking_technologies = { modern_materials }
 	state_modifiers = {
@@ -2012,9 +2285,163 @@ REPLACE:pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine = {
 			goods_input_oil_add = 10
 			goods_input_electricity_add = 30
 			goods_input_engines_add = 10
-			goods_output_tech_metals_add = 72
-			goods_output_fertilizer_add = 24
-			goods_output_glass_add = 18
+			goods_output_coal_add = 112
+			goods_output_tech_metals_add = 18
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_iron_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_iron_add = 120
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_lead_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_lead_add = 120
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_lithium_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_tech_metals_add = 81
+			goods_output_glass_add = 9
+			goods_output_fertilizer_add = 12
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_manganese_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_iron_add = 108
+			goods_output_tech_metals_add = 3
+			goods_output_fertilizer_add = 8
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_nickel_cobalt_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_iron_add = 108
+			goods_output_tech_metals_add = 36
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 250
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 1000
+		}
+	}
+}
+REPLACE:pm_high_pressure_hydraulic_pump_building_sulfur_mine = {
+	texture = "gfx/interface/icons/production_method_icons/highpressurehydraulics.dds"
+	unlocking_technologies = { modern_materials }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 15
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 20
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 10
+			goods_output_sulfur_add = 120
 		}
 		level_scaled = {
 			building_employment_shopkeepers_add = 250
@@ -2215,6 +2642,33 @@ REPLACE:pm_internet_communications = {
 		}
 	}
 }
+REPLACE:pm_large_scale_earth_movers_bauxite_mine = {
+	texture = "gfx/interface/icons/production_method_icons/heavy_machines.dds"
+	unlocking_technologies = { mainframe_computers }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_bauxite_mine pm_continuous_miners_building_bauxite_mine pm_smart_miners_building_bauxite_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 6
+			goods_input_engines_add = 3
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 5
+			goods_output_iron_add = 8.5
+			goods_output_copper_add = 1.5
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1000
+			building_employment_engineers_add = -500
+		}
+	}
+}
 REPLACE:pm_large_scale_earth_movers_coal_mine = {
 	texture = "gfx/interface/icons/production_method_icons/heavy_machines.dds"
 	unlocking_technologies = { mainframe_computers }
@@ -2272,7 +2726,7 @@ REPLACE:pm_large_scale_earth_movers_gold_mine = {
 		}
 	}
 }
-REPLACE:pm_large_scale_earth_movers_rare_earth_metals_mine = {
+REPLACE:pm_large_scale_earth_movers_graphite_mine = {
 	texture = "gfx/interface/icons/production_method_icons/heavy_machines.dds"
 	unlocking_technologies = { mainframe_computers }
 	state_modifiers = {
@@ -2281,7 +2735,7 @@ REPLACE:pm_large_scale_earth_movers_rare_earth_metals_mine = {
 			state_pollution_generation_add = 5
 		}
 	}
-	unlocking_production_methods = { pm_continuous_miners_building_rare_earth_metals_mine pm_diesel_pump_building_rare_earth_metals_mine pm_high_pressure_hydraulic_pump_building_rare_earth_metals_mine pm_smart_miners_building_rare_earth_metals_mine }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_graphite_mine pm_continuous_miners_building_graphite_mine pm_smart_miners_building_graphite_mine }
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 6
@@ -2289,9 +2743,86 @@ REPLACE:pm_large_scale_earth_movers_rare_earth_metals_mine = {
 			goods_input_transportation_add = 1.5
 			goods_input_oil_add = 1
 			goods_input_electricity_add = 5
-			goods_output_tech_metals_add = 4.8
-			goods_output_fertilizer_add = 1.6
-			goods_output_glass_add = 1.2
+			goods_output_coal_add = 8.3
+			goods_output_tech_metals_add = 1.4
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1000
+			building_employment_engineers_add = -500
+		}
+	}
+}
+REPLACE:pm_large_scale_earth_movers_iron_mine = {
+	texture = "gfx/interface/icons/production_method_icons/heavy_machines.dds"
+	unlocking_technologies = { mainframe_computers }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_iron_mine pm_continuous_miners_building_iron_mine pm_smart_miners_building_iron_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 6
+			goods_input_engines_add = 3
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 5
+			goods_output_iron_add = 10
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1000
+			building_employment_engineers_add = -500
+		}
+	}
+}
+REPLACE:pm_large_scale_earth_movers_lead_mine = {
+	texture = "gfx/interface/icons/production_method_icons/heavy_machines.dds"
+	unlocking_technologies = { mainframe_computers }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_lead_mine pm_continuous_miners_building_lead_mine pm_smart_miners_building_lead_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 6
+			goods_input_engines_add = 3
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 5
+			goods_output_lead_add = 10
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1000
+			building_employment_engineers_add = -500
+		}
+	}
+}
+REPLACE:pm_large_scale_earth_movers_sulfur_mine = {
+	texture = "gfx/interface/icons/production_method_icons/heavy_machines.dds"
+	unlocking_technologies = { mainframe_computers }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_sulfur_mine pm_continuous_miners_building_sulfur_mine pm_smart_miners_building_sulfur_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 6
+			goods_input_engines_add = 3
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 5
+			goods_output_sulfur_add = 8
 		}
 		level_scaled = {
 			building_employment_laborers_add = -1000
@@ -2585,31 +3116,6 @@ REPLACE:pm_networked_small_arms = {
 			building_employment_laborers_add = 3000
 			building_employment_machinists_add = 1250
 			building_employment_engineers_add = 750
-		}
-	}
-}
-REPLACE:pm_offshore_rigs = {
-	texture = "gfx/interface/icons/production_method_icons/pm_offshore_rigs.dds"
-	unlocking_technologies = { transistors }
-	state_modifiers = {
-		workforce_scaled = {
-			state_pollution_generation_add = 15
-		}
-	}
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_fertilizer_add = 10
-			goods_input_engines_add = 20
-			goods_input_electricity_add = 40
-			goods_input_radios_add = 20
-			goods_input_electronic_components_add = 30
-			goods_output_oil_add = 300
-		}
-		level_scaled = {
-			building_employment_shopkeepers_add = 100
-			building_employment_laborers_add = 2000
-			building_employment_machinists_add = 650
-			building_employment_engineers_add = 1000
 		}
 	}
 }
@@ -3083,6 +3589,29 @@ REPLACE:pm_petroleum_dyes = {
 			goods_input_coal_add = 10
 			goods_input_electricity_add = 10
 			goods_output_dye_add = 160
+		}
+		level_scaled = {
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 2000
+		}
+	}
+}
+REPLACE:pm_plastic_explosives = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 5.22
+		}
+	}
+	texture = "gfx/interface/icons/production_method_icons/pm_plastic_explosives.dds"
+	unlocking_technologies = { plastic_mass_production }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_fertilizer_add = 210
+			goods_input_oil_add = 30
+			goods_input_electricity_add = 40
+			goods_output_explosives_add = 275
 		}
 		level_scaled = {
 			building_employment_shopkeepers_add = 500
@@ -3617,36 +4146,6 @@ REPLACE:pm_smart_miners_building_lead_mine = {
 		}
 	}
 }
-REPLACE:pm_smart_miners_building_lithium_mine = {
-	texture = "gfx/interface/icons/production_method_icons/pm_smart_miners_building_coal_mine.dds"
-	unlocking_technologies = { internet_of_things }
-	state_modifiers = {
-		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
-			state_pollution_generation_add = 10
-		}
-	}
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_tools_add = 35
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
-			goods_input_engines_add = 30
-			goods_input_electronic_components_add = 30
-			goods_input_robotics_add = 50
-			goods_input_digital_access_add = 20
-			goods_input_telephones_add = 20
-			goods_output_tech_metals_add = 450
-			goods_output_glass_add = 50
-			goods_output_fertilizer_add = 66.7
-		}
-		level_scaled = {
-			building_employment_laborers_add = 2000
-			building_employment_machinists_add = 2000
-			building_employment_engineers_add = 2000
-		}
-	}
-}
 REPLACE:pm_smart_miners_building_manganese_mine = {
 	texture = "gfx/interface/icons/production_method_icons/pm_smart_miners_building_coal_mine.dds"
 	unlocking_technologies = { internet_of_things }
@@ -3669,35 +4168,6 @@ REPLACE:pm_smart_miners_building_manganese_mine = {
 			goods_output_iron_add = 584.9
 			goods_output_tech_metals_add = 16.3
 			goods_output_fertilizer_add = 43.3
-		}
-		level_scaled = {
-			building_employment_laborers_add = 2000
-			building_employment_machinists_add = 2000
-			building_employment_engineers_add = 2000
-		}
-	}
-}
-REPLACE:pm_smart_miners_building_nickel_cobalt_mine = {
-	texture = "gfx/interface/icons/production_method_icons/pm_smart_miners_building_coal_mine.dds"
-	unlocking_technologies = { internet_of_things }
-	state_modifiers = {
-		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74
-			state_pollution_generation_add = 10
-		}
-	}
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_tools_add = 35
-			goods_input_oil_add = 10
-			goods_input_electricity_add = 30
-			goods_input_engines_add = 30
-			goods_input_electronic_components_add = 30
-			goods_input_robotics_add = 50
-			goods_input_digital_access_add = 20
-			goods_input_telephones_add = 20
-			goods_output_iron_add = 600
-			goods_output_tech_metals_add = 200
 		}
 		level_scaled = {
 			building_employment_laborers_add = 2000
@@ -3814,32 +4284,6 @@ REPLACE:pm_smart_robots = {
 		level_scaled = {
 			building_employment_shopkeepers_add = 500
 			building_employment_laborers_add = 1000
-			building_employment_machinists_add = 1000
-			building_employment_engineers_add = 2000
-		}
-	}
-}
-REPLACE:pm_styrene_butadiene_rubber = {
-	texture = "gfx/interface/icons/production_method_icons/pm_styrene_butadiene_rubber.dds"
-	unlocking_technologies = { modern_chemical_processes }
-	state_modifiers = {
-		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 12.18
-			state_pollution_generation_add = 20
-		}
-	}
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_oil_add = 70
-			goods_input_fertilizer_add = 10
-			goods_input_engines_add = 5
-			goods_input_electricity_add = 15
-			goods_input_sulfur_add = 15
-			goods_output_rubber_add = 160
-		}
-		level_scaled = {
-			building_employment_shopkeepers_add = 500
-			building_employment_laborers_add = 2000
 			building_employment_machinists_add = 1000
 			building_employment_engineers_add = 2000
 		}

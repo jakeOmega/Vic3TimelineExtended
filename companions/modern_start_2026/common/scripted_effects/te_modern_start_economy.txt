@@ -8,30 +8,69 @@ te_modern_start_economy_setup = {
 	# a tenth of each farm's places a week. In the fourteenth test game 59% of India's workers had no work on January 1
 	te_modern_start_add_farmland = yes
 	every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
-}
-
-# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
-te_modern_start_economy_opening = {
-	debug_log = "TE_MODERN_START opening economy"
 	te_modern_start_keep_own_money = { TAG = CZE }
 	te_modern_start_keep_own_money = { TAG = DEN }
 	te_modern_start_keep_own_money = { TAG = HUN }
 	te_modern_start_keep_own_money = { TAG = POL }
 	te_modern_start_keep_own_money = { TAG = ROM }
 	te_modern_start_keep_own_money = { TAG = SWE }
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_economy_opening = {
+	debug_log = "TE_MODERN_START opening economy"
+	te_modern_start_building_work = yes
+	te_modern_start_free_to_join = { TAG = CZE }
+	te_modern_start_free_to_join = { TAG = DEN }
+	te_modern_start_free_to_join = { TAG = HUN }
+	te_modern_start_free_to_join = { TAG = POL }
+	te_modern_start_free_to_join = { TAG = ROM }
+	te_modern_start_free_to_join = { TAG = SWE }
 	te_modern_start_budget_treasuries = yes
 	te_modern_start_economy_log_budgets = yes
 	te_modern_start_economy_log_money = yes
 }
 
-# No scope. The members of the EU without the euro: the AI took four of them into it in the first month of the thirteenth
-# test game. The main mod's lock on adopting again after leaving keeps an AI out for ten years. A player may join
+# No scope. The members of the EU without the euro: the AI took four of them into it in the thirteenth to fifteenth test
+# games. The main mod's lock on adopting again after leaving keeps them out for ten years. It has to come while history
+# loads: the AI adopts as the campaign opens, before te_modern_start_economy_opening, which gives a player the choice back
 te_modern_start_keep_own_money = {
+	c:$TAG$ ?= { set_variable = { name = te_mon_union_lock_months value = 120 } }
+}
+
+te_modern_start_free_to_join = {
 	c:$TAG$ ?= {
 		if = {
-			limit = { is_ai = yes }
-			set_variable = { name = te_mon_union_lock_months value = 120 }
+			limit = { is_player = yes }
+			set_variable = { name = te_mon_union_lock_months value = 0 }
 		}
+	}
+}
+
+# No scope. Building work under way as the campaign opens, paid for by investors. In the fifteenth test game construction sites used a
+# seventh as much on February 1 as was made for them, and world output rose as they filled. One order for each kind of plant a
+# large state has, from those the world was short of or built most
+te_modern_start_building_work = {
+	every_country = {
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_population >= 1000000
+			}
+			te_modern_start_order = { BUILDING = building_power_plant }
+			te_modern_start_order = { BUILDING = building_chemical_plant }
+			te_modern_start_order = { BUILDING = building_software_industry }
+			te_modern_start_order = { BUILDING = building_automotive_industry }
+			te_modern_start_order = { BUILDING = building_construction_sector }
+		}
+	}
+}
+
+# State scope
+te_modern_start_order = {
+	if = {
+		limit = { has_building = $BUILDING$ }
+		start_privately_funded_building_construction = $BUILDING$
 	}
 }
 

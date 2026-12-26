@@ -425,13 +425,6 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_FORMOSA
 		}
 	}
-	c:UKR ?= {
-		add_company = company_type:company_galician_carpathian_oil
-		company:company_galician_carpathian_oil = {
-			set_company_establishment_date = 1994.3.31
-			set_company_state_region = s:STATE_KIEV
-		}
-	}
 	c:USA ?= {
 		add_company = company_type:company_amazon
 		company:company_amazon = {
