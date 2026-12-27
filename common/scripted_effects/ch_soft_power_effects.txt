@@ -173,6 +173,7 @@ ch_soft_power_act = {
 		text = ch_act_$ACT$_effect_tt
 		change_variable = { name = ch_soft_power subtract = ch_cost_$ACT$ }
 		set_variable = { name = ch_act_$ACT$ value = yes days = ch_act_days }
+		set_variable = { name = ch_act_$ACT$_ends value = ch_act_end_day days = ch_act_days }
 	}
 }
 
@@ -211,6 +212,7 @@ ch_soft_power_accord = {
 	ch_soft_power_act = { ACT = accord }
 	hidden_effect = {
 		set_variable = { name = ch_act_accord value = yes days = ch_act_accord_days }
+		set_variable = { name = ch_act_accord_ends value = ch_act_accord_end_day days = ch_act_accord_days }
 	}
 	custom_tooltip = {
 		text = ch_accord_grant_tt
@@ -257,6 +259,7 @@ ch_soft_power_treasure = {
 	ch_soft_power_act = { ACT = treasure }
 	hidden_effect = {
 		set_variable = { name = ch_act_treasure value = yes days = ch_act_treasure_days }
+		set_variable = { name = ch_act_treasure_ends value = ch_act_treasure_end_day days = ch_act_treasure_days }
 	}
 	ordered_scope_state = {
 		limit = { ch_treasure_candidate = yes }
