@@ -133,15 +133,15 @@ The engine accepts almost anything without a word. One line each here; the full 
 
 ### Design defaults for gameplay systems (owner, 2026-10-16)
 
-Defaults, not hard rules: break one where the case calls for it.
+Defaults, not hard rules: break one for good reason.
 
 - **Soft caps, not eligibility gates.** Where a rule decides who may take part (a rank, a coastline, a region), prefer a steep penalty that leaves everyone a way in over a ban. Physical prerequisites, such as the technology or the building that does the work, can stay hard gates.
 - **Avoid micromanagement.** By default, a wait or a limit shouldn't reward switching a setting off and back on: keep progress made while blocked for when the block lifts, rather than losing it or billing for nothing. A toggle can be worth having for other reasons.
-- **Penalties by degree, not at a line** (2026-12-27), almost always. Few cross a line that switches on a whole penalty. Give the player something that lowers it, too.
+- **Penalties by degree, not at a line** (2026-12-27), almost always. Few cross a line that switches on a whole penalty (Private Actors' Entitlement did). Let the player lower it, too.
 - **A policy does its own work** (2026-12-27). Ideally, a stance's routine actions happen by themselves. Leave the player any step that breaks a deal.
-- **Judging a new idea** (2026-12-27): theme, feeling systemic, not repeating another system, an effect the player can see, and balance. Balance weighs less only where cost and size can fix it (Soft Power acts).
+- **Judging a new idea** (2026-12-27): theme, feeling systemic, uniqueness, an effect the player can see, and balance. Balance weighs less only where cost and size can fix it (Soft Power acts).
 
-Worked examples: Entitlement and Restrained crime policy (`private_actors.md`), distant seabed claims and off-window launches (soft caps), and launch-window staging (no micromanagement), in `docs/superpowers/archive/specs/2026-10-16-global-commons-design.md` §§ 2.3, 5.2, 5.2a.
+Worked examples: distant seabed claims and off-window launches (soft caps), and launch-window staging (no micromanagement), in `docs/superpowers/archive/specs/2026-10-16-global-commons-design.md` §§ 2.3, 5.2, 5.2a.
 
 ### In-game checks: self-checks and the play-test list (owner, 2026-10-12)
 
