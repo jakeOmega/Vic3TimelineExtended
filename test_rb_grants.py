@@ -159,7 +159,7 @@ class EntitledTest(unittest.TestCase):
         self.effects = top_level(EFFECTS)
 
     def test_entitled_reads_the_line(self):
-        self.assertIn("te_pa_gen_pv_entr_value >= te_pa_pv_line", self.triggers["te_rb_entitled"])
+        self.assertIn("te_pa_pv_entitle_value >= te_pa_pv_line", self.triggers["te_rb_entitled"])
         asks = self.triggers["te_rb_ent_asks"]
         for need in ("te_rb_entitled = yes", "NOT = { has_variable = te_rb_fc_perm }",
                      "NOT = { has_variable = te_pa_pv_rcv }", "te_rb_ent_age >= te_rb_ent_ask_months"):

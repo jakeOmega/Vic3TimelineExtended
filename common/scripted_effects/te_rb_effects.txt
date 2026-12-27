@@ -2175,8 +2175,8 @@ te_rb_drag_refresh = {
 			add_modifier = { name = te_rb_cohesion multiplier = local_var:te_rb_coh }
 		}
 	}
-	# slice c3c: an Entitled bloc blocks reforms through its Caucus (te_rb_entitled_caucus, x the sum of its Entitled
-	# blocs' Caucus strengths over 100; its one refresh site)
+	# slice c3c: a bloc blocks reforms through its Caucus (te_rb_entitled_caucus, x the sum of its blocs' Caucus
+	# strengths over 100 times their Entitlement; its one refresh site)
 	if = {
 		limit = { te_pa_on = yes }
 		set_local_variable = { name = te_rb_ec value = 0 }
@@ -2188,7 +2188,7 @@ te_rb_drag_refresh = {
 		}
 	}
 }
-# Country scope, te_rb_drag_refresh: bloc N's Caucus on the sum, where it is Entitled.
+# Country scope, te_rb_drag_refresh: bloc N's Caucus on the sum, by its Entitlement.
 te_rb_ent_cau_one = {
 	var:te_rb_b$N$ = {
 		change_local_variable = { name = te_rb_ec add = te_rb_ent_cau_value }
@@ -3069,12 +3069,6 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_dir TO = te_pa_r_rb_lev_dir }
 	# step 3: its directive (te_rb_dir, 1 to 4)
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_dir TO = te_pa_r_rb_dir }
-	# slice c3a: whether its privileges' Entrenchment has reached the Entitled line (te_pa_pv_line)
-	set_variable = { name = te_pa_r_rb_ent value = 0 }
-	if = {
-		limit = { scope:te_pa_sync_firm = { te_pa_gen_pv_entr_value >= te_pa_pv_line } }
-		set_variable = { name = te_pa_r_rb_ent value = 1 }
-	}
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_held TO = te_pa_r_rb_lev_held }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_aim TO = te_pa_r_rb_aim }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_aim_law TO = te_pa_r_rb_aim_law }
@@ -4159,7 +4153,7 @@ te_rb_lb_cmd_lift = {
 # ---------------------------------------------------------------------------
 # Slice c3c: Entitled's demands (spec § 3.4)
 # ---------------------------------------------------------------------------
-# An Entitled bloc (te_rb_entitled: its privileges' Entrenchment at te_pa_pv_line) blocks reforms through its Caucus
+# An Entitled bloc (te_rb_entitled: its Entitlement at te_pa_pv_line) blocks reforms through its Caucus
 # (te_rb_entitled_caucus, te_rb_drag_refresh) and, at its turn, demands a permanent fiscal settlement once in
 # te_rb_ent_ask_years (855): a player's government answers te_pa.6, an AI's answers here. Conceded (856), the bloc's
 # fiscal compact never runs out (te_rb_fc_perm: its states keep part of their taxes, te_rb_fiscal_compact) and its

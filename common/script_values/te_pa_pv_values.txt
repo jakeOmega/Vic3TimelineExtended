@@ -13,7 +13,7 @@
 te_pa_pv_tenure_years = 15
 te_pa_pv_tenure_months = { value = te_pa_pv_tenure_years multiply = 12 }
 # Entrenchment's factor: 1 at grant to 1.25 at fifteen years. No one grant crosses the line alone, however old: the
-# largest weighs 2, so it tops out at 2.5 (test_pa_privileges.py holds weight x top below te_pa_pv_line).
+# largest weighs 2, so it tops out at 2.5 (test_pa_privileges.py holds its Entitlement at size 1 below te_pa_pv_line).
 te_pa_pv_tf_entr_rise = 0.25
 # Revocation's factor: 1 at grant to 2 at fifteen years. Time makes an arrangement dear to undo more than it makes the
 # actor bold.
@@ -33,13 +33,18 @@ te_pa_pv_fallout_per_point = {
 }
 # A law's price on a grant's upkeep (country_pv_<id>_cost_mult, § 6.1) never takes it below this share.
 te_pa_pv_law_floor = 0.25
-# The line of the overmighty actor (§ 8), the Entitled state the player reads: Entitlement (te_pa_pv_entitle_value,
-# Entrenchment times the actor's size) at or past it. The one place the figure lives: te_pa_pv_overmighty reads it, both
-# cards' visibility reads it (te_pa_page_grants in te_pa_window.gui, te_pa_ma_page_grants in te_pa_movement.gui), the
-# grant picker's Entitled row reads it, and the text prints it (the Entitled concept, both cards' hovers, the grant
-# picker). test_pa_privileges.py holds the guide's figure to it. A regional bloc and a criminal network read their
-# Entrenchment against it (size 1: no measure of their own yet).
-te_pa_pv_line = 4
+# Entitlement (§ 8; the owner, 2026-12-27: gradual, "as they gain more privileges, they feel more and more entitled", in
+# place of one line at 4 that switched every effect on). A share, 0 to 1 (te_pa_pv_entitle_value), full at this much
+# Entrenchment, less its liabilities' part, times the actor's size. Every effect that can be partial scales with it.
+te_pa_pv_ent_full = 8
+# What a liability takes off, imposed or agreed, a point of its weight: half of what a new privilege of that weight adds
+# (the owner's choice, 2026-12-27).
+te_pa_pv_ent_liab = 0.5
+# The share of Entitlement from which an effect that can't be partial begins: an organization's Demand goes to its far
+# end, a regional bloc demands a permanent settlement, a network a permanent truce, and a rival movement's notice. The
+# one place the figure lives: te_pa_pv_overmighty reads it and the text prints it. At 0.5 it falls where the old line
+# did, Entrenchment 4 at size 1.
+te_pa_pv_line = 0.5
 
 # ---------------------------------------------------------------------------
 # Entrenchment's readers (§ 5.2)
@@ -223,8 +228,8 @@ te_pa_pv_conn_year_value = {
 	}
 }
 
-# Company scope. A Friendly Law's pressure factor (te_pa_p_law_value): x0.75 with a council seat; x1.5 past the
-# overmighty line (§ 8.1).
+# Company scope. A Friendly Law's pressure factor (te_pa_p_law_value): x0.75 with a council seat; up to x1.5 with its
+# Entitlement (§ 8.1).
 te_pa_pv_law_press_mult = {
 	value = 1
 	if = {
@@ -236,10 +241,7 @@ te_pa_pv_law_press_mult = {
 		limit = { has_variable = te_pa_pv_pol }
 		multiply = te_pa_pv_pol_law_mult
 	}
-	if = {
-		limit = { te_pa_pv_overmighty = yes }
-		multiply = te_pa_pv_om_law_mult
-	}
+	multiply = te_pa_pv_om_law_now
 }
 
 # The ceilings' terms (te_pa_ct_terms_<h>, te_pa_strength_effects.txt; added to each holding's raw sum).
@@ -427,16 +429,21 @@ te_pa_pv_size_factor_value = {
 		max = te_pa_pv_size_max
 	}
 }
-# Actor scope. What a grant's bureaucracy base, a share of a level, is multiplied by: the level here times the size.
-# Actor scope. Entitlement (the owner, 2026-12-16: "a very weak firm and a firm that overwhelmingly dominates a country's
-# economy" should not act equally entitled): Entrenchment times the actor's size above, so a firm with a twenty-fifth of
-# the country's building levels (size 2) is Entitled at half the Entrenchment a middling one needs, and a small one (0.5)
-# needs twice it, which its privileges can't reach. Size alone never makes an actor Entitled: no privileges, no
-# Entitlement. te_pa_pv_overmighty compares it with te_pa_pv_line; the row copies it (te_pa_r_pv_ent).
+# Actor scope. Entitlement, 0 to 1: Entrenchment, less half its liabilities' weights, times the actor's size above, over
+# te_pa_pv_ent_full. Size counts since the owner, 2026-12-16: "a very weak firm and a firm that overwhelmingly dominates
+# a country's economy" should not act equally entitled. No privileges, no Entitlement at any size. A regional bloc and a
+# criminal network have size 1 (no measure of their own yet). The row copies it (te_pa_r_pv_ent).
 te_pa_pv_entitle_value = {
-	value = te_pa_gen_pv_entr_value
+	value = te_pa_gen_pv_liab_w
+	multiply = te_pa_pv_ent_liab
+	multiply = -1
+	add = te_pa_gen_pv_entr_value
+	min = 0
 	multiply = te_pa_pv_size_factor_value
+	divide = te_pa_pv_ent_full
+	max = 1
 }
+# Actor scope. What a grant's bureaucracy base, a share of a level, is multiplied by: the level here times the size.
 te_pa_pv_bur_scale_value = {
 	value = te_pa_pv_bur_unit_value
 	multiply = te_pa_pv_size_factor_value
@@ -598,12 +605,12 @@ te_pa_pv_champ_n = {
 te_pa_pv_ai_champ_most = 2
 # The weight of privileges an AI government lets one actor hold (the owner, 2026-12-08: "Maybe they never make their
 # actors Entitled?", then "good!" to this rule). It grants a privilege only while the actor's privileges' weights, with
-# the new one's, stay at or under it (te_pa_pv_ai_room). With tenure's 1.25 at most, 3 reads 3.75 Entrenchment, under
-# te_pa_pv_line (4), so no AI-run actor of size 1 or less is Entitled. It replaced "one privilege an actor", which held a
+# the new one's, stay at or under it (te_pa_pv_ai_room). With tenure's 1.25 at most, 3 reads 3.75 Entrenchment, an
+# Entitlement of 47%, under te_pa_pv_line, so no AI-run actor of size 1 or less reaches what begins there. It replaced "one privilege an actor", which held a
 # firm to a single grant however light. test_pa_privileges.py holds it under the line.
 te_pa_pv_ai_most_w = 3
 # Actor scope: that weight divided by the actor's size (te_pa_pv_size_factor_value) and never above it, so a large
-# actor's Entitlement (Entrenchment x size) stays at 3.75 or under as well, and a small one gets no more than a middling
+# actor's Entrenchment x size stays at 3.75 or under as well, and a small one gets no more than a middling
 # one.
 te_pa_pv_ai_most_w_here = {
 	value = te_pa_pv_ai_most_w
@@ -811,13 +818,31 @@ te_pa_ct_cartel_pv_value = {
 }
 
 # ---------------------------------------------------------------------------
-# The overmighty line (§ 8; package 5)
+# Entitlement and what begins at its line (§ 8; package 5)
 # ---------------------------------------------------------------------------
 
-# § 8.1, a firm past the line: A Friendly Law's pressure x1.5 (te_pa_pv_law_press_mult), and a refusal of its petition
-# or the revocation of a grant adds half its Entrenchment in Grievance, rounded (te_pa_pv_om_refused).
+# § 8.1, a firm, each in proportion to its Entitlement (te_pa_pv_entitle_value, 0 to 1): A Friendly Law's pressure up to
+# x1.5 (te_pa_pv_law_press_mult); a refusal of its petition or the revocation of a grant adds up to half its
+# Entrenchment in Grievance (te_pa_pv_om_refused); and the support of a movement that keeps it from petitioning
+# (te_pa_want_ripe) rises from te_pa_pt_mv_support by up to te_pa_pv_om_brave, and at full Entitlement none does.
 te_pa_pv_om_law_mult = 1.5
-# The same factor as the share it adds, for the text (the Entitled concept reads it).
+te_pa_pv_om_law_now = {
+	value = te_pa_pv_om_law_extra
+	multiply = te_pa_pv_entitle_value
+	add = 1
+}
+te_pa_pv_om_brave = 0.4
+te_pa_pv_om_brave_value = {
+	value = te_pa_pv_om_brave
+	multiply = te_pa_pv_entitle_value
+	add = te_pa_pt_mv_support
+}
+# The most that support reaches short of full Entitlement (the Entitlement concept reads it).
+te_pa_pv_om_brave_most = {
+	value = te_pa_pt_mv_support
+	add = te_pa_pv_om_brave
+}
+# The most the pressure factor adds, as a share (the value above and the Entitlement concept read it).
 te_pa_pv_om_law_extra = {
 	value = te_pa_pv_om_law_mult
 	subtract = 1
@@ -825,7 +850,7 @@ te_pa_pv_om_law_extra = {
 te_pa_pv_om_griev_value = {
 	value = te_pa_gen_pv_entr_value
 	divide = 2
-	round = yes
+	multiply = te_pa_pv_entitle_value
 }
 # § 8.2, an organization at any Entrenchment, its clout: its open body's ceiling, and so its locals', this much higher
 # a point of it (te_pa_ct_org_pv_value), and its Connections a year this much more (te_pa_pv_conn_year_value).
@@ -840,15 +865,17 @@ te_pa_pv_clout_conn_value = {
 	value = te_pa_gen_pv_entr_value
 	multiply = te_pa_pv_clout_conn
 }
-# § 8.2, counter-polarization: an overmighty organization's part of a rival movement's te_pa_pv_counter multiplier, its
-# Entrenchment less this; the multiplier is the parts summed, in quarter steps up to te_pa_pv_counter_most
-# (te_pa_pv_counter_ladder's literal rungs).
-te_pa_pv_counter_less = 2
+# § 8.2, counter-polarization: an organization's part of a rival movement's te_pa_pv_counter multiplier, its Entitlement
+# times this; the multiplier is the parts summed, in quarter steps up to the same most (te_pa_pv_counter_ladder's
+# literal rungs). The rival's ledger line and notice wait for the part of one organization at te_pa_pv_line.
 te_pa_pv_counter_most = 3
 te_pa_pv_counter_part_value = {
-	value = te_pa_gen_pv_entr_value
-	subtract = te_pa_pv_counter_less
-	min = 0
+	value = te_pa_pv_entitle_value
+	multiply = te_pa_pv_counter_most
+}
+te_pa_pv_counter_note_at = {
+	value = te_pa_pv_line
+	multiply = te_pa_pv_counter_most
 }
 
 # ---------------------------------------------------------------------------

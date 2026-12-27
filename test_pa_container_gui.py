@@ -231,7 +231,8 @@ class ContainerGuiTest(unittest.TestCase):
         read = {f for text in texts for f in re.findall(r"\b(te_pa_r_\w+)", text)}
         self.assertGreater(len(read), 15)
         self.assertEqual(read - written, set())
-        self.assertFalse([f for f in read if f.startswith("te_pa_r_pv_")])
+        # but Entitlement, on a bloc's and a network's cards
+        self.assertEqual({f for f in read if f.startswith("te_pa_r_pv_")}, {"te_pa_r_pv_ent"})
         self.assertIn("te_pa_r_fv_rest", read)
         # no grants card, the firm's or the movement's, and no grant tile (the open button's clearing of the picker's
         # flag, te_pa_pv_pick, as the firm's and the movement's do, draws nothing), but a Regional Bloc's card and its

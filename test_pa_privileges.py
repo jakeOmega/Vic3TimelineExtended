@@ -200,10 +200,11 @@ class TableTest(unittest.TestCase):
         n = numbers(PV_VALUES)
         top = 1 + n["te_pa_pv_tf_entr_rise"]
         weights = [g.weight for g in cfg.PV_GRANTS if g.side == "privilege"]
-        self.assertLess(max(weights) * top, n["te_pa_pv_line"])
-        self.assertLess(2 * min(weights) * top, n["te_pa_pv_line"])
+        line = n["te_pa_pv_line"] * n["te_pa_pv_ent_full"]
+        self.assertLess(max(weights) * top, line)
+        self.assertLess(2 * min(weights) * top, line)
         # but two of the heaviest, old enough, do: the overmighty line is reachable
-        self.assertGreaterEqual(2 * max(weights) * top, n["te_pa_pv_line"])
+        self.assertGreaterEqual(2 * max(weights) * top, line)
 
 
 class GeneratedTest(unittest.TestCase):
@@ -463,12 +464,13 @@ class ReadersTest(unittest.TestCase):
         self.assertEqual(most, 3)
         tf_most = 1 + float(re.search(r"te_pa_pv_tf_entr_rise = ([\d.]+)", no_comments(text(PV_VALUES))).group(1))
         self.assertEqual(tf_most, 1.25)
-        self.assertLess(most * tf_most, nums["te_pa_pv_line"])
+        line = nums["te_pa_pv_line"] * nums["te_pa_pv_ent_full"]
+        self.assertLess(most * tf_most, line)
         # and over the actor's size, so Entitlement (Entrenchment x size) stays under the line too, never above 3
         self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_ai_most_w_here")),
                          "value = te_pa_pv_ai_most_w divide = te_pa_pv_size_factor_value max = te_pa_pv_ai_most_w")
         for size in (nums["te_pa_pv_size_min"], 1, 1.5, nums["te_pa_pv_size_max"]):
-            self.assertLess(min(most, most / size) * tf_most * size, nums["te_pa_pv_line"], size)
+            self.assertLess(min(most, most / size) * tf_most * size, line, size)
         for w in (1, 2):
             self.assertEqual(flat(block(PV_VALUES, f"te_pa_pv_ai_room_{w}")),
                              f"value = te_pa_pv_ai_most_w_here subtract = {w}")
@@ -1531,64 +1533,64 @@ class PackageFiveTest(unittest.TestCase):
     GEN_TRIGGERS = "common/scripted_triggers/te_pa_gen_triggers.txt"
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
-    def test_the_line(self):
+    # Entitlement as the script reads it, at Entrenchment e, liabilities of weight liab and a size
+    @staticmethod
+    def entitlement(e, liab=0, size=1):
+        n = numbers(PV_VALUES)
+        return min(max(e - liab * n["te_pa_pv_ent_liab"], 0) * size / n["te_pa_pv_ent_full"], 1)
+
+    def test_entitlement_is_a_share(self):
+        """The owner, 2026-12-27: gradual, in place of one line at Entrenchment 4, with a liability counting half."""
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_pv_entitle_value >= te_pa_pv_line")
-        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_om_firm")), "te_pa_is_ma = no te_pa_pv_overmighty = yes")
-        # Entitlement is Entrenchment times the actor's size (the owner, 2026-12-16): a dominant firm reaches the line
-        # sooner, a small one later, and no privileges is no Entitlement at any size
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_om_firm")), "te_pa_is_ma = no te_pa_pv_entitle_value > 0")
         self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_entitle_value")),
-                         "value = te_pa_gen_pv_entr_value multiply = te_pa_pv_size_factor_value")
-        # the row copies it, and both cards show it at the line, each with its kind's effects
+                         "value = te_pa_gen_pv_liab_w multiply = te_pa_pv_ent_liab multiply = -1 "
+                         "add = te_pa_gen_pv_entr_value min = 0 multiply = te_pa_pv_size_factor_value "
+                         "divide = te_pa_pv_ent_full max = 1")
+        self.assertEqual([self.entitlement(e) for e in (0, 1, 2, 4, 6, 8, 11)], [0, .125, .25, .5, .75, 1, 1])
+        self.assertEqual(self.entitlement(2, size=2), .5)
+        self.assertEqual(self.entitlement(4, liab=2), self.entitlement(3))
+        self.assertEqual(self.entitlement(1, liab=4), 0)
+        # every liability of the kind counts, imposed or agreed
+        weights = block(GEN_VALUES, "te_pa_gen_pv_liab_w")
+        for g in cfg.PV_GRANTS:
+            with self.subTest(grant=g.id):
+                test = f"if = {{ limit = {{ has_variable = {g.var} }} add = {g.weight} }}"
+                self.assertEqual(test in weights, g.side == "liability")
+
+    def test_the_cards_show_it(self):
         self.assertIn("save_scope_value_as = { name = te_pa_r_pv_ent_now value = te_pa_pv_entitle_value }",
                       text("common/scripted_effects/te_pa_gen_effects.txt"))
         gui = pa_gui(ROOT)
-        shown = ("GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), "
-                 "GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )")
-        self.assertEqual(gui.count(shown), 2)
-        for tt in ("te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt"):
+        shown = "GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), '(CFixedPoint)0' )"
+        self.assertEqual(gui.count(shown), 4)       # a firm's, an organization's, a bloc's and a network's card
+        for tt in ("te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt", "te_rb_pv_card_om_tt", "te_crim_pv_card_om_tt"):
             self.assertEqual(gui.count(f'tooltip = "{tt}"'), 1)
+        # the picker gives it with a privilege and with a liability
+        picker = text("gui/te_pa_grants_generated.gui")
+        for side, stem in (("privilege", "ent"), ("liability", "entl")):
+            rows = sum(picker.count(f'text = "te_pa_pvgen_w{w}_{stem}_v"') for w in (1, 2))
+            self.assertEqual(rows, sum(g.side == side for g in cfg.PV_GRANTS))
         loc = text(self.MISC_LOC)
         for key in ("te_pa_pv_card_om", "te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt", "te_pa_pv_om_griev_tt",
                     "te_pa_pv_om_talks_tt", "te_pa_pv_counter", "te_pa_pv_counter_desc"):
             self.assertIn(f" {key}:0 ", loc)
 
     def test_the_line_lives_in_one_place(self):
-        """te_pa_pv_line is the only statement of the figure: the trigger, the cards and the text read it, and the one
-        prose place that has to give a number, the player guide, is held to it here."""
-        line = numbers(PV_VALUES)["te_pa_pv_line"]
-        self.assertEqual(line, int(line), "the guide and the cards print it as a whole number")
-        # no card compares Entrenchment or Entitlement with a number of its own, nor the grant picker its figure
-        # with the grant (it read a stale 3 until 2026-12-16)
-        self.assertNotRegex(pa_gui(ROOT), r"GetVariableValue\('te_pa_r_pv_ent?'\)\s*,\s*'\(CFixedPoint\)")
-        picker = text("gui/te_pa_grants_generated.gui")
-        self.assertNotRegex(picker, r"ScriptValue\('te_pa_gen_pvr_(e|ent)_p\d'\)\s*,\s*'\(CFixedPoint\)")
-        self.assertIn("ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )",
-                      picker)
-        # the text prints the script value, never a figure
+        """te_pa_pv_line, the share the steps begin at, is stated once: the text reads it, and the player guide, which
+        has to give a number, is held to it and to the figure Entitlement is full at."""
+        nums = numbers(PV_VALUES)
         concepts = text("localization/english/te_concepts_l_english.yml")
         misc = text(self.MISC_LOC)
-        reads = "[GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]"
-        for src, key in ((concepts, "concept_te_pa_pv_entitled_desc"), (misc, "te_pa_pv_card_om_tt"),
-                         (misc, "te_pa_pv_card_om_org_tt"), (misc, "te_pa_pvg_over_v")):
+        reads = "[GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|%0]"
+        for src, key in ((concepts, "concept_te_pa_pv_entitled_desc"), (misc, "te_pa_pv_card_om_org_tt"),
+                         (misc, "te_rb_pv_card_om_tt"), (misc, "te_crim_pv_card_om_tt")):
             with self.subTest(key=key):
                 body = re.search(rf"(?m)^ {key}:0 \"(.*)\"$", src).group(1)
                 self.assertIn(reads, body)
-        # the guide has to name the figure: it follows the script value
         guide = " ".join(text(GUIDE).split())
-        self.assertIn(f"An actor is **Entitled** once its Entrenchment times its size reaches {int(line)}", guide)
-
-    def test_the_guide_says_whether_organizations_can_reach_the_line(self):
-        """An organization holds at most its three privileges, so a line above their top leaves none Entitled. The
-        guide says so exactly while that is true, and stops saying it when the line or the grants move."""
-        line = numbers(PV_VALUES)["te_pa_pv_line"]
-        top = 1 + numbers(PV_VALUES)["te_pa_pv_tf_entr_rise"]
-        reach = sum(g.weight for g in cfg.PV_GRANTS if g.kind == "org" and g.side == "privilege") * top
-        guide = " ".join(text(GUIDE).split())
-        self.assertEqual("it stays under that line and none is Entitled" in guide, reach < line,
-                         f"organizations reach Entrenchment {reach} at most, the line is {line}")
-        # a firm can always reach it (test_no_one_privilege_and_no_two_of_the_lightest_reach_the_line)
-        firm = sum(g.weight for g in cfg.PV_GRANTS if g.kind == "firm" and g.side == "privilege") * top
-        self.assertGreaterEqual(firm, line)
+        self.assertIn(f"reaches 100% at {nums['te_pa_pv_ent_full']:g}", guide)
+        self.assertIn(f"From {nums['te_pa_pv_line']:.0%} Entitlement", guide)
 
     def test_the_text_figures_are_the_script_figures(self):
         """The Entrenchment and Entitled concepts print these as shares, so each follows the factor it restates."""
@@ -1598,15 +1600,24 @@ class PackageFiveTest(unittest.TestCase):
         self.assertEqual(1 / nums["te_pa_pv_fallout_div"], 0.25)
         self.assertEqual(nums["te_pa_pv_om_law_mult"] - 1, 0.5)
 
-    def test_a_firm_past_the_line(self):
-        ripe = flat(block("common/scripted_triggers/te_pa_campaign_triggers.txt", "te_pa_want_ripe"))
-        self.assertIn("trigger_if = { limit = { te_pa_pv_overmighty = no } NOT = { te_pa_gen_want_against = "
-                      "{ TEST = te_pa_mv_backfires } } }", ripe)
+    def test_an_entitled_firm(self):
+        campaign = "common/scripted_triggers/te_pa_campaign_triggers.txt"
+        ripe = flat(block(campaign, "te_pa_want_ripe"))
+        self.assertIn("trigger_if = { limit = { te_pa_pv_entitle_value < 1 } save_temporary_scope_value_as = { "
+                      "name = te_pa_want_brave value = te_pa_pv_om_brave_value } NOT = { te_pa_gen_want_against = "
+                      "{ TEST = te_pa_mv_stops_want } } }", ripe)
+        # the same test as te_pa_mv_backfires but for the support, which is that one's at no Entitlement
+        self.assertEqual(flat(block(campaign, "te_pa_mv_stops_want")).replace("scope:te_pa_want_brave",
+                                                                              "te_pa_pt_mv_support"),
+                         flat(block(campaign, "te_pa_mv_backfires")))
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_om_brave_value")),
+                         "value = te_pa_pv_om_brave multiply = te_pa_pv_entitle_value add = te_pa_pt_mv_support")
         self.assertEqual(numbers(PV_VALUES)["te_pa_pv_om_law_mult"], 1.5)
-        self.assertIn("if = { limit = { te_pa_pv_overmighty = yes } multiply = te_pa_pv_om_law_mult }",
-                      flat(block(PV_VALUES, "te_pa_pv_law_press_mult")))
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_om_law_now")),
+                         "value = te_pa_pv_om_law_extra multiply = te_pa_pv_entitle_value add = 1")
+        self.assertIn("multiply = te_pa_pv_om_law_now", flat(block(PV_VALUES, "te_pa_pv_law_press_mult")))
         self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_om_griev_value")),
-                         "value = te_pa_gen_pv_entr_value divide = 2 round = yes")
+                         "value = te_pa_gen_pv_entr_value divide = 2 multiply = te_pa_pv_entitle_value")
         self.assertEqual(flat(block(PV_EFFECTS, "te_pa_pv_om_refused")),
                          "if = { limit = { te_pa_pv_om_firm = yes } custom_tooltip = { text = te_pa_pv_om_griev_tt "
                          "te_pa_pv_griev_add = { BY = te_pa_pv_om_griev_value } } }")
@@ -1662,19 +1673,22 @@ class PackageFiveTest(unittest.TestCase):
 
     def test_the_talks(self):
         answer = flat(block("common/script_values/te_pa_org_pt_values.txt", "te_pa_org_talks_answer_value"))
-        self.assertTrue(answer.endswith("if = { limit = { te_pa_pv_overmighty = yes OR = { var:te_pa_org_talks_d1 ?= 1 "
-                                        "var:te_pa_org_talks_d2 ?= 1 } } value = 0 }"))
+        self.assertTrue(answer.endswith("if = { limit = { OR = { var:te_pa_org_talks_d1 ?= 1 "
+                                        "var:te_pa_org_talks_d2 ?= 1 } } min = 0 multiply = { value = 1 "
+                                        "subtract = te_pa_pv_entitle_value } }"))
         events = flat(text("events/te_pa_org_events.txt"))
-        self.assertEqual(events.count("te_pa_org_talks_counter = { A = 1 } if = { limit = { te_pa_pv_overmighty = yes } "
+        self.assertEqual(events.count("te_pa_org_talks_counter = { A = 1 } if = { limit = { te_pa_pv_entitle_value > 0 } "
                                       "custom_tooltip = te_pa_pv_om_talks_tt }"), 2)
 
     def test_counter_polarization(self):
         mods = flat(block(MODIFIERS, "te_pa_pv_counter"))
         self.assertIn("political_movement_radicalism_add = 0.05", mods)
         nums = numbers(PV_VALUES)
-        self.assertEqual((nums["te_pa_pv_counter_less"], nums["te_pa_pv_counter_most"]), (2, 3))
+        self.assertEqual(nums["te_pa_pv_counter_most"], 3)
         self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_counter_part_value")),
-                         "value = te_pa_gen_pv_entr_value subtract = te_pa_pv_counter_less min = 0")
+                         "value = te_pa_pv_entitle_value multiply = te_pa_pv_counter_most")
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_counter_note_at")),
+                         "value = te_pa_pv_line multiply = te_pa_pv_counter_most")
         # the ladder: removed first, then literal quarter steps from the most down to 0.25, each at its own reading
         ladder = flat(block(PV_EFFECTS, "te_pa_pv_counter_ladder"))
         self.assertTrue(ladder.startswith("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }"))
@@ -1692,7 +1706,8 @@ class PackageFiveTest(unittest.TestCase):
                 if path.name != "te_pa_pv_effects.txt":
                     self.assertNotIn("te_pa_pv_counter_ladder", path.read_text(encoding="utf-8-sig"), path.name)
         cq = flat(block(PV_EFFECTS, "te_pa_pv_counter_quarter"))
-        for needed in ("remove_variable = te_pa_pv_counter_w", "te_pa_pv_overmighty = yes",
+        for needed in ("remove_variable = te_pa_pv_counter_w", "te_pa_pv_entitle_value > 0",
+                       "var:te_pa_pv_counter_w >= te_pa_pv_counter_note_at",
                        "save_scope_value_as = { name = te_pa_pv_cr_part value = te_pa_pv_counter_part_value }",
                        "te_pa_gen_od_mv_against = { MV = te_pa_pv_cr_org }",
                        "change_variable = { name = te_pa_pv_counter_w add = scope:te_pa_pv_cr_part }",
