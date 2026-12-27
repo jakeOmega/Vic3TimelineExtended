@@ -49,6 +49,27 @@ ch_cost_campaign = 250
 ch_cost_cover = 100
 ch_cost_mediation = 200
 ch_act_treasure_days = 3650
+
+# ---- The time left ----
+# Script can't read a timed variable's countdown, so each act stores the day its
+# clock runs out (ch_act_<key>_ends, a game_date day count) beside its variable,
+# for the same number of days. The panel prints ch_act_<key>_months_left: whole
+# months, rounded up. It is 0 when the act is not running, and for one begun in
+# a save older than this (2026-12-27).
+ch_act_end_day = {
+	value = game_date
+	add = ch_act_days
+}
+
+ch_act_accord_end_day = {
+	value = game_date
+	add = ch_act_accord_days
+}
+
+ch_act_treasure_end_day = {
+	value = game_date
+	add = ch_act_treasure_days
+}
 # The mod's MAX_MANDATES (common/defines/extra_defines.txt): add_power_bloc_mandate
 # grants nothing past it, so the Accord waits for room.
 ch_accord_mandate_max = 5
@@ -633,5 +654,245 @@ ch_mediation_stock = {
 	max = {
 		value = ch_soft_power_cap
 		min = ch_soft_power_value
+	}
+}
+
+ch_act_renaissance_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_renaissance
+			has_variable = ch_act_renaissance_ends
+		}
+		add = var:ch_act_renaissance_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_rehabilitation_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_rehabilitation
+			has_variable = ch_act_rehabilitation_ends
+		}
+		add = var:ch_act_rehabilitation_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_rally_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_rally
+			has_variable = ch_act_rally_ends
+		}
+		add = var:ch_act_rally_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_festival_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_festival
+			has_variable = ch_act_festival_ends
+		}
+		add = var:ch_act_festival_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_accord_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_accord
+			has_variable = ch_act_accord_ends
+		}
+		add = var:ch_act_accord_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_language_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_language
+			has_variable = ch_act_language_ends
+		}
+		add = var:ch_act_language_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_conversation_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_conversation
+			has_variable = ch_act_conversation_ends
+		}
+		add = var:ch_act_conversation_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_treasure_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_treasure
+			has_variable = ch_act_treasure_ends
+		}
+		add = var:ch_act_treasure_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_campaign_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_campaign
+			has_variable = ch_act_campaign_ends
+		}
+		add = var:ch_act_campaign_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_charm_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_charm_target
+			has_variable = ch_act_charm_ends
+		}
+		add = var:ch_act_charm_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_champion_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_champion_target
+			has_variable = ch_act_champion_ends
+		}
+		add = var:ch_act_champion_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_scholarships_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_scholarships_target
+			has_variable = ch_act_scholarships_ends
+		}
+		add = var:ch_act_scholarships_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_court_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_court_target
+			has_variable = ch_act_court_ends
+		}
+		add = var:ch_act_court_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_cover_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_cover_target
+			has_variable = ch_act_cover_ends
+		}
+		add = var:ch_act_cover_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_mediation_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_mediation_target
+			has_variable = ch_act_mediation_ends
+		}
+		add = var:ch_act_mediation_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
 	}
 }
