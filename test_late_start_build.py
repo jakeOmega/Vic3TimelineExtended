@@ -72,6 +72,9 @@ class BuildModTests(unittest.TestCase):
             with self.assertRaises(build_mod.BuildError):
                 build_mod.build(out)
             self.assertTrue(os.path.exists(keep))
+            stage = os.path.join(out, "stage")
+            self.assertEqual(build_mod.main([stage, "--into", out]), 1)
+            self.assertFalse(os.path.exists(stage))
 
 
 if __name__ == "__main__":

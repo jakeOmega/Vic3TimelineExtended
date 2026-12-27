@@ -1,7 +1,8 @@
 # 1946 start (companion mod)
 
-A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
-`python3 companions/late_start_1946/tools/build_mod.py OUT` writes it to the mod folder `OUT`.
+A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh --apply` writes both
+mods, this one to `Vic3TimelineExtended_1946Start` beside the main mod's folder: the two have to come from the same commit.
+`python3 companions/late_start_1946/tools/build_mod.py OUT` writes this one alone to the mod folder `OUT`.
 
 How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
 same change.
