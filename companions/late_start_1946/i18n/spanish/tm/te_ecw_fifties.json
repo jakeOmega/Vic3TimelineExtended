@@ -1099,6 +1099,14 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "es": "Nuestros funcionarios forman parte de la junta que reparte el carbón del Ruhr."
  },
+ "te_ecw_secret_towns": {
+  "en": "Secret Towns on the Map",
+  "es": "Ciudades secretas en el mapa"
+ },
+ "te_ecw_secret_towns_desc": {
+  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
+  "es": "Los inspectores han visto nuestras ciudades cerradas y han contado las pocas bombas que tenemos."
+ },
  "te_ecw_shah_rules": {
   "en": "The Shah Rules",
   "es": "El sah gobierna"
@@ -1170,6 +1178,14 @@
  "te_ecw_tanks_sent_desc": {
   "en": "Our tanks fired on a strike.",
   "es": "Nuestros tanques dispararon contra una huelga."
+ },
+ "te_ecw_tied_to_the_west": {
+  "en": "Tied to the West",
+  "es": "Atados a Occidente"
+ },
+ "te_ecw_tied_to_the_west_desc": {
+  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
+  "es": "La oposición dice que hemos renunciado a la otra Alemania a cambio de un sitio en la mesa francesa."
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1422,6 +1438,10 @@
  "te_ecw_tt_stalin_lives": {
   "en": "Stalin lives, and rules. He will be a year older next March.",
   "es": "Stalin vive, y gobierna. El próximo marzo tendrá un año más."
+ },
+ "te_ecw_tt_strikes_pay": {
+  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
+  "es": "Polonia, Checoslovaquia y Hungría se enteran de que las huelgas dan resultado. El 5% de la población de cada país se vuelve radical, si el país está en nuestro bando."
  },
  "te_ecw_tt_super": {
   "en": "Our laboratories start on a hydrogen bomb.",

@@ -919,6 +919,14 @@
   "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
   "ru": "Арабо-американская нефтяная компания построила в Рас-Тануре нефтеперерабатывающий завод и танкерный терминал, и за нефтью приходят суда из Европы и Соединённых Штатов."
  },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "ru": "Поддержание порядка в Индии"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "ru": "Лига вывела своих людей на улицы, и британские батальоны стоят между ними и Конгрессом."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ru": "Пакта с Соединёнными Штатами нет."

@@ -712,6 +712,7 @@ te_meaf46.13 = {
 		te_ecw_drop_modifier = { NAME = te_meaf46_cabinet_resigned }
 		add_modifier = { name = te_meaf46_cabinet_resigned months = 24 }
 		add_radicals = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 10 }
 	}
 

@@ -440,8 +440,8 @@
   "ko": "4대국 회의를 소집하고, 길은 열어 둔다."
  },
  "te_ecw.20.d": {
-  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
-  "ko": "서방 열강이 자기들의 독일 점령 지구와, 우리 점령 지구 깊숙이 놓인 베를린의 자기 구역에 새 마르크를 들여왔다. 이제 두 화폐가 한 도시 한가운데서 만난다. 서쪽 절반이 먹고 때는 모든 것은 문서로 남긴 적 없는 합의에 따라 우리 점령 지구를 가로질러 간다. 카를스호르스트의 원수는 언제든 철교를 수리한다고 알릴 수 있다. 미국은 그 도시에 작은 수비대를 두고 있다."
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city, and anyone in our zone who wants to leave need only take a streetcar. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "ko": "서방 열강이 자기들의 독일 점령 지구와, 우리 점령 지구 깊숙이 놓인 베를린의 자기 구역에 새 마르크를 들여왔다. 이제 두 화폐가 한 도시 한가운데서 만나고, 우리 점령 지구를 떠나고 싶은 사람은 전차만 타면 된다. 서쪽 절반이 먹고 때는 모든 것은 문서로 남긴 적 없는 합의에 따라 우리 점령 지구를 가로질러 간다. 카를스호르스트의 원수는 언제든 철교를 수리한다고 알릴 수 있다. 미국은 그 도시에 작은 수비대를 두고 있다."
  },
  "te_ecw.20.d_zones": {
   "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
@@ -859,6 +859,14 @@
   "en": "American aid is paying for power stations, rolling mills and machine tools.",
   "ko": "미국의 원조가 발전소, 압연 공장, 전동 공구의 비용을 대고 있습니다."
  },
+ "te_ecw_americans_at_the_accounts": {
+  "en": "Americans at the Accounts",
+  "ko": "장부를 보는 미국인들"
+ },
+ "te_ecw_americans_at_the_accounts_desc": {
+  "en": "An American office in our capital looks at our accounts and has a say in how the aid is spent.",
+  "ko": "우리 수도에 있는 미국 사무소가 우리 장부를 들여다보고 원조를 어떻게 쓸지에 의견을 냅니다."
+ },
  "te_ecw_arms_over_the_border": {
   "en": "Arms for the Partisans",
   "ko": "빨치산에게 보내는 무기"
@@ -898,6 +906,14 @@
  "te_ecw_berlin_left_desc": {
   "en": "The western powers have left Berlin.",
   "ko": "서방 국가들이 베를린을 떠났습니다."
+ },
+ "te_ecw_berlin_left_out": {
+  "en": "Berlin Left Out",
+  "ko": "소외된 베를린"
+ },
+ "te_ecw_berlin_left_out_desc": {
+  "en": "Our part of Berlin lives on money that the Soviets print, and the Berliners wonder how long we mean to stay.",
+  "ko": "베를린의 우리 구역은 소련이 찍는 돈으로 살아가며, 베를린 시민들은 우리가 얼마나 더 머물 생각인지 궁금해합니다."
  },
  "te_ecw_berlin_won": {
   "en": "All of Berlin",
@@ -970,6 +986,14 @@
  "te_ecw_doctrine_desc": {
   "en": "We have promised to support free peoples who resist being taken over.",
   "ko": "우리는 지배당하기를 거부하는 자유 국민을 지원하겠다고 약속했습니다."
+ },
+ "te_ecw_dollars_well_spent": {
+  "en": "Dollars Well Spent",
+  "ko": "잘 쓴 달러"
+ },
+ "te_ecw_dollars_well_spent_desc": {
+  "en": "Europe is being fed and rebuilt with our money, and its governments listen to us.",
+  "ko": "유럽은 우리 돈으로 먹고 재건되고 있으며, 각국 정부는 우리 말에 귀를 기울입니다."
  },
  "te_ecw_eastern_mark": {
   "en": "A Mark for the East",
@@ -1071,6 +1095,14 @@
   "en": "Open the roads, railways and canals again.",
   "ko": "도로, 철도, 운하를 다시 엽니다."
  },
+ "te_ecw_londons_client": {
+  "en": "London’s Client",
+  "ko": "런던에 기댄 나라"
+ },
+ "te_ecw_londons_client_desc": {
+  "en": "The British pay our army, and everyone in the Balkans knows it.",
+  "ko": "우리 군대의 비용은 영국이 대고 있으며, 발칸에서 그것을 모르는 사람은 없습니다."
+ },
  "te_ecw_more_aircraft_button": {
   "en": "Send More Aircraft",
   "ko": "항공기 증파"
@@ -1126,6 +1158,14 @@
  "te_ecw_old_money_desc": {
   "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
   "ko": "상인들은 물건을 계산대 밑에 감춰 두고 담배를 달라고 합니다."
+ },
+ "te_ecw_open_city": {
+  "en": "The Way Out Through Berlin",
+  "ko": "베를린이라는 출구"
+ },
+ "te_ecw_open_city_desc": {
+  "en": "Doctors, engineers and skilled workers leave by way of West Berlin, and few of them come back.",
+  "ko": "의사와 기술자, 숙련 노동자들이 서베를린을 거쳐 떠나고, 돌아오는 사람은 드뭅니다."
  },
  "te_ecw_own_counsel": {
   "en": "Our Own Counsel",
@@ -1206,6 +1246,14 @@
  "te_ecw_soldiers_home_desc": {
   "en": "We have brought our divisions back from Europe and discharged them.",
   "ko": "우리는 유럽에서 사단들을 데려와 제대시켰습니다."
+ },
+ "te_ecw_soviet_grain": {
+  "en": "Soviet Grain",
+  "ko": "소련의 곡물"
+ },
+ "te_ecw_soviet_grain_desc": {
+  "en": "Trains of wheat and fodder are coming in from the Soviet Union.",
+  "ko": "밀과 사료를 실은 열차가 소련에서 들어오고 있습니다."
  },
  "te_ecw_stands_apart": {
   "en": "A Communism of Our Own",
@@ -1354,6 +1402,10 @@
  "te_ecw_tt_blockade_lifted_effect": {
   "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
   "ko": "서방 열강이 베를린에 남습니다. 우리는 3년 동안 위신을 잃고, 우리 세력 블록은 더 긴밀하게 뭉칩니다."
+ },
+ "te_ecw_tt_blockade_stakes": {
+  "en": "If we open the roads again while the western powers are still in the city, East Germany will have for five years:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "ko": "서방 열강이 아직 도시에 있을 때 길을 다시 열면, 5년 동안 동독이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_blockade_won_effect": {
   "en": "All of Berlin is ours. We gain prestige for five years.",
@@ -1554,6 +1606,10 @@
  "te_ecw_tt_offensive_wait": {
   "en": "We have not begun an offensive in the last year",
   "ko": "지난 1년 동안 공세를 시작하지 않았음"
+ },
+ "te_ecw_tt_open_city": {
+  "en": "The way west through Berlin stays open. For five years East Germany has:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "ko": "베를린을 거쳐 서쪽으로 가는 길은 계속 열려 있습니다. 5년 동안 동독이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_out_of_the_bloc": {
   "en": "We leave the Soviet Union's power bloc.",

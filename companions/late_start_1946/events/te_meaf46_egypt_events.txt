@@ -60,6 +60,7 @@ te_meaf46.30 = {
 			set_variable = te_meaf46_citadel
 		}
 		te_meaf46_relations = { TAG = EGY VALUE = -40 }
+		add_modifier = { name = te_meaf46_hand_on_cairo months = 60 }
 		ai_chance = { base = 2 }
 	}
 }
@@ -158,13 +159,15 @@ te_meaf46.32 = {
 		change_infamy = 3
 		te_meaf46_relations = { TAG = EGY VALUE = -40 }
 		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		add_modifier = { name = te_meaf46_order_on_the_canal months = 24 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 14 }
 	}
 
 	option = {
 		name = te_meaf46.32.b
 		default_option = yes
-		add_modifier = { name = te_meaf46_canal_siege months = 12 }
+		add_modifier = { name = te_meaf46_canal_siege months = 24 }
 		te_meaf46_relations = { TAG = EGY VALUE = -15 }
 		ai_chance = { base = 4 }
 	}
@@ -519,6 +522,7 @@ te_meaf46.38 = {
 		default_option = yes
 		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		add_loyalists = { value = medium_radicals }
+		add_modifier = { name = te_meaf46_brotherhood_spared months = 60 }
 		ai_chance = { base = 4 }
 	}
 

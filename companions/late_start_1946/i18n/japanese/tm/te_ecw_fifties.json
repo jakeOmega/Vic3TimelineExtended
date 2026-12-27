@@ -1099,6 +1099,14 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "ja": "ルールの石炭を配分する委員会に、我が国の役人が座っています。"
  },
+ "te_ecw_secret_towns": {
+  "en": "Secret Towns on the Map",
+  "ja": "地図に載った秘密都市"
+ },
+ "te_ecw_secret_towns_desc": {
+  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
+  "ja": "査察官は我が国の閉鎖都市を見て、爆弾がどれほど少ないかを数えました。"
+ },
  "te_ecw_shah_rules": {
   "en": "The Shah Rules",
   "ja": "シャーの統治"
@@ -1170,6 +1178,14 @@
  "te_ecw_tanks_sent_desc": {
   "en": "Our tanks fired on a strike.",
   "ja": "我々の戦車がストライキに発砲した。"
+ },
+ "te_ecw_tied_to_the_west": {
+  "en": "Tied to the West",
+  "ja": "西側との結びつき"
+ },
+ "te_ecw_tied_to_the_west_desc": {
+  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
+  "ja": "野党は、我々がフランスの食卓の一席と引き換えにもう一つのドイツを捨てたと言っています。"
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1422,6 +1438,10 @@
  "te_ecw_tt_stalin_lives": {
   "en": "Stalin lives, and rules. He will be a year older next March.",
   "ja": "スターリンは生き延び、支配を続けます。次の3月には1つ年を重ねます。"
+ },
+ "te_ecw_tt_strikes_pay": {
+  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
+  "ja": "ポーランド、チェコスロバキア、ハンガリーに、ストライキは効くという話が伝わります。我々の陣営にいる国では、それぞれ人口の5%が急進派になります。"
  },
  "te_ecw_tt_super": {
   "en": "Our laboratories start on a hydrogen bomb.",

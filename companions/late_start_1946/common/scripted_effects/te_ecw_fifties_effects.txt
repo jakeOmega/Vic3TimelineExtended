@@ -534,3 +534,25 @@ te_ecw_free_west_germany = {
 		debug_log = "TE_LATE_START West Germany sovereign date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
+
+# Any scope: the strikers in East Germany got what they wanted, and the neighbors heard of it
+te_ecw_strikes_pay = {
+	c:POL ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+	c:CZH ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+	c:HUN ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+}

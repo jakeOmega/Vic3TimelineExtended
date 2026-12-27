@@ -440,8 +440,8 @@
   "ja": "四大国を招集し、道路は開けておく。"
  },
  "te_ecw.20.d": {
-  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
-  "ja": "西側諸国は、ドイツの自分たちの占領地区と、我々の地区の奥深くにあるベルリンの自分たちの区域に新マルクを導入しました。今や一つの都市の真ん中で二つの通貨がぶつかっています。西半分が食べるもの、燃やすものはすべて、一度も文書にされなかった取り決めのもとで我々の地区を通過します。カールスホルストの元帥は、いつでも鉄道橋の修理を報告できます。アメリカは市内に小規模な守備隊を置いています。"
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city, and anyone in our zone who wants to leave need only take a streetcar. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "ja": "西側諸国は、ドイツの自分たちの占領地区と、我々の地区の奥深くにあるベルリンの自分たちの区域に新マルクを導入しました。今や一つの都市の真ん中で二つの通貨がぶつかっており、我々の地区を去りたい者は路面電車に乗るだけで済みます。西半分が食べるもの、燃やすものはすべて、一度も文書にされなかった取り決めのもとで我々の地区を通過します。カールスホルストの元帥は、いつでも鉄道橋の修理を報告できます。アメリカは市内に小規模な守備隊を置いています。"
  },
  "te_ecw.20.d_zones": {
   "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
@@ -859,6 +859,14 @@
   "en": "American aid is paying for power stations, rolling mills and machine tools.",
   "ja": "アメリカの援助が、発電所、圧延工場、工作機械の費用を賄っています。"
  },
+ "te_ecw_americans_at_the_accounts": {
+  "en": "Americans at the Accounts",
+  "ja": "帳簿を見るアメリカ人"
+ },
+ "te_ecw_americans_at_the_accounts_desc": {
+  "en": "An American office in our capital looks at our accounts and has a say in how the aid is spent.",
+  "ja": "首都に置かれたアメリカの事務所が我が国の帳簿を調べ、援助の使い道に口を出します。"
+ },
  "te_ecw_arms_over_the_border": {
   "en": "Arms for the Partisans",
   "ja": "パルチザンへの武器"
@@ -898,6 +906,14 @@
  "te_ecw_berlin_left_desc": {
   "en": "The western powers have left Berlin.",
   "ja": "西側諸国はベルリンから撤退しました。"
+ },
+ "te_ecw_berlin_left_out": {
+  "en": "Berlin Left Out",
+  "ja": "取り残されたベルリン"
+ },
+ "te_ecw_berlin_left_out_desc": {
+  "en": "Our part of Berlin lives on money that the Soviets print, and the Berliners wonder how long we mean to stay.",
+  "ja": "ベルリンの我々の区域はソ連の刷る金で暮らしており、市民は我々がいつまでいるつもりなのかと案じています。"
  },
  "te_ecw_berlin_won": {
   "en": "All of Berlin",
@@ -970,6 +986,14 @@
  "te_ecw_doctrine_desc": {
   "en": "We have promised to support free peoples who resist being taken over.",
   "ja": "我々は、支配されることに抵抗する自由な人民を支援すると約束した。"
+ },
+ "te_ecw_dollars_well_spent": {
+  "en": "Dollars Well Spent",
+  "ja": "生きたドル"
+ },
+ "te_ecw_dollars_well_spent_desc": {
+  "en": "Europe is being fed and rebuilt with our money, and its governments listen to us.",
+  "ja": "ヨーロッパは我々の金で食べ、再建されており、各国政府は我々の言葉に耳を傾けます。"
  },
  "te_ecw_eastern_mark": {
   "en": "A Mark for the East",
@@ -1071,6 +1095,14 @@
   "en": "Open the roads, railways and canals again.",
   "ja": "道路、鉄道、運河を再び開きます。"
  },
+ "te_ecw_londons_client": {
+  "en": "London’s Client",
+  "ja": "ロンドン頼み"
+ },
+ "te_ecw_londons_client_desc": {
+  "en": "The British pay our army, and everyone in the Balkans knows it.",
+  "ja": "我が軍の費用はイギリスが払っており、バルカンでは誰もがそれを知っています。"
+ },
  "te_ecw_more_aircraft_button": {
   "en": "Send More Aircraft",
   "ja": "航空機を増派"
@@ -1126,6 +1158,14 @@
  "te_ecw_old_money_desc": {
   "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
   "ja": "商店主は品物をカウンターの下に隠し、代わりに煙草を求めます。"
+ },
+ "te_ecw_open_city": {
+  "en": "The Way Out Through Berlin",
+  "ja": "ベルリンという出口"
+ },
+ "te_ecw_open_city_desc": {
+  "en": "Doctors, engineers and skilled workers leave by way of West Berlin, and few of them come back.",
+  "ja": "医師、技師、熟練労働者が西ベルリンを通って去っていき、戻る者はわずかです。"
  },
  "te_ecw_own_counsel": {
   "en": "Our Own Counsel",
@@ -1206,6 +1246,14 @@
  "te_ecw_soldiers_home_desc": {
   "en": "We have brought our divisions back from Europe and discharged them.",
   "ja": "我々はヨーロッパから師団を呼び戻し、除隊させた。"
+ },
+ "te_ecw_soviet_grain": {
+  "en": "Soviet Grain",
+  "ja": "ソ連の穀物"
+ },
+ "te_ecw_soviet_grain_desc": {
+  "en": "Trains of wheat and fodder are coming in from the Soviet Union.",
+  "ja": "小麦と飼料を積んだ列車がソビエト連邦から到着しています。"
  },
  "te_ecw_stands_apart": {
   "en": "A Communism of Our Own",
@@ -1354,6 +1402,10 @@
  "te_ecw_tt_blockade_lifted_effect": {
   "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
   "ja": "西側諸国はベルリンに留まります。3年間威信が低下し、我々の勢力ブロックは結束を強めます。"
+ },
+ "te_ecw_tt_blockade_stakes": {
+  "en": "If we open the roads again while the western powers are still in the city, East Germany will have for five years:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "ja": "西側諸国がまだ市内にいるうちに道路を再び開けば、東ドイツは5年間次の効果を受けます：\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_blockade_won_effect": {
   "en": "All of Berlin is ours. We gain prestige for five years.",
@@ -1554,6 +1606,10 @@
  "te_ecw_tt_offensive_wait": {
   "en": "We have not begun an offensive in the last year",
   "ja": "過去1年間に攻勢を開始していない"
+ },
+ "te_ecw_tt_open_city": {
+  "en": "The way west through Berlin stays open. For five years East Germany has:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "ja": "ベルリンを通って西へ出る道は開いたままです。東ドイツは5年間次の効果を受けます：\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_out_of_the_bloc": {
   "en": "We leave the Soviet Union's power bloc.",

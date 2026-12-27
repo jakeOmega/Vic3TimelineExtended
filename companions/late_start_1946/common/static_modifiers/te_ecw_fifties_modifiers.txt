@@ -32,6 +32,12 @@ te_ecw_inspectors = {
 	country_military_goods_cost_mult = -0.03
 }
 
+te_ecw_secret_towns = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+	country_legitimacy_base_add = -3
+}
+
 te_ecw_own_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	building_group_bg_heavy_industry_throughput_add = 0.03
@@ -63,6 +69,11 @@ te_ecw_unity_first = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_legitimacy_base_add = 3
 	country_influence_mult = -0.05
+}
+
+te_ecw_tied_to_the_west = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -3
 }
 
 te_ecw_associate = {

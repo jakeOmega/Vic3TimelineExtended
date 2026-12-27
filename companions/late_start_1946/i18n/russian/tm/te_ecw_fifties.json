@@ -1099,6 +1099,14 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "ru": "Наши чиновники заседают в органе, распределяющем уголь Рура."
  },
+ "te_ecw_secret_towns": {
+  "en": "Secret Towns on the Map",
+  "ru": "Секретные города на карте"
+ },
+ "te_ecw_secret_towns_desc": {
+  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
+  "ru": "Инспекторы увидели наши закрытые города и сосчитали, как мало у нас бомб."
+ },
  "te_ecw_shah_rules": {
   "en": "The Shah Rules",
   "ru": "Правит шах"
@@ -1170,6 +1178,14 @@
  "te_ecw_tanks_sent_desc": {
   "en": "Our tanks fired on a strike.",
   "ru": "Наши танки стреляли по забастовке."
+ },
+ "te_ecw_tied_to_the_west": {
+  "en": "Tied to the West",
+  "ru": "Привязаны к Западу"
+ },
+ "te_ecw_tied_to_the_west_desc": {
+  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
+  "ru": "Оппозиция говорит, что мы отказались от другой Германии ради места за французским столом."
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1422,6 +1438,10 @@
  "te_ecw_tt_stalin_lives": {
   "en": "Stalin lives, and rules. He will be a year older next March.",
   "ru": "Сталин жив и правит. В следующем марте он станет на год старше."
+ },
+ "te_ecw_tt_strikes_pay": {
+  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
+  "ru": "Польша, Чехословакия и Венгрия узнают, что забастовки приносят плоды. 5% населения каждой из этих стран становятся радикалами, если страна входит в наш лагерь."
  },
  "te_ecw_tt_super": {
   "en": "Our laboratories start on a hydrogen bomb.",

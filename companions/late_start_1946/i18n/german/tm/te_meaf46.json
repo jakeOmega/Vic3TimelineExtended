@@ -2530,6 +2530,14 @@
   "en": "Thousands of members of the Muslim Brotherhood are in prison.",
   "de": "Tausende Mitglieder der Muslimbruderschaft sitzen im Gefängnis."
  },
+ "te_meaf46_brotherhood_spared": {
+  "en": "A Brotherhood with Guns",
+  "de": "Eine Bruderschaft mit Gewehren"
+ },
+ "te_meaf46_brotherhood_spared_desc": {
+  "en": "The Brotherhood still has its branches, its hidden arms and its doubts about the officers.",
+  "de": "Die Bruderschaft hat noch immer ihre Ortsgruppen, ihre versteckten Waffen und ihre Zweifel an den Offizieren."
+ },
  "te_meaf46_cabinet_resigned": {
   "en": "The Cabinet Resigned",
   "de": "Kabinett zurückgetreten"
@@ -2885,6 +2893,14 @@
  "te_meaf46_guns_quiet_desc": {
   "en": "The armistice in Palestine holds.",
   "de": "Der Waffenstillstand in Palästina hält."
+ },
+ "te_meaf46_hand_on_cairo": {
+  "en": "A Hand on Cairo",
+  "de": "Eine Hand auf Kairo"
+ },
+ "te_meaf46_hand_on_cairo_desc": {
+  "en": "British soldiers are quartered ten minutes from the king's palace, and his ministers remember it.",
+  "de": "Britische Soldaten sind zehn Minuten vom Palast des Königs einquartiert, und seine Minister vergessen es nicht."
  },
  "te_meaf46_harkis_brought": {
   "en": "The Harkis Brought Home",
@@ -3384,6 +3400,14 @@
  "te_meaf46_open_frontier_desc": {
   "en": "The FLN's columns come and go over Algeria's borders.",
   "de": "Die Kolonnen der FLN kommen und gehen über Algeriens Grenzen."
+ },
+ "te_meaf46_order_on_the_canal": {
+  "en": "Order on the Canal",
+  "de": "Ordnung am Kanal"
+ },
+ "te_meaf46_order_on_the_canal_desc": {
+  "en": "The police of Ismailia have been disarmed, and the sniping on the canal has stopped.",
+  "de": "Die Polizei von Ismailia ist entwaffnet, und am Kanal schießt niemand mehr aus dem Hinterhalt."
  },
  "te_meaf46_overseas_volunteers": {
   "en": "Volunteers from Overseas",

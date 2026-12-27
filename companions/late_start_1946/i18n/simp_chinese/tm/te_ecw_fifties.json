@@ -1099,6 +1099,14 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "zh": "我国官员在分配鲁尔煤炭的委员会中占有席位。"
  },
+ "te_ecw_secret_towns": {
+  "en": "Secret Towns on the Map",
+  "zh": "地图上的秘密城市"
+ },
+ "te_ecw_secret_towns_desc": {
+  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
+  "zh": "核查员看过了我们的封闭城市，也数清了我们的炸弹有多么少。"
+ },
  "te_ecw_shah_rules": {
   "en": "The Shah Rules",
   "zh": "沙阿亲政"
@@ -1170,6 +1178,14 @@
  "te_ecw_tanks_sent_desc": {
   "en": "Our tanks fired on a strike.",
   "zh": "我们的坦克向罢工者开了火。"
+ },
+ "te_ecw_tied_to_the_west": {
+  "en": "Tied to the West",
+  "zh": "与西方绑在一起"
+ },
+ "te_ecw_tied_to_the_west_desc": {
+  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
+  "zh": "反对党说，我们为了在法国人的桌旁占一个座位，放弃了另一个德国。"
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1422,6 +1438,10 @@
  "te_ecw_tt_stalin_lives": {
   "en": "Stalin lives, and rules. He will be a year older next March.",
   "zh": "斯大林活着，并继续执政。到明年三月他又长一岁。"
+ },
+ "te_ecw_tt_strikes_pay": {
+  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
+  "zh": "波兰、捷克斯洛伐克和匈牙利得知罢工是有用的。其中凡属我方阵营的国家，各有5%的人口变为激进派。"
  },
  "te_ecw_tt_super": {
   "en": "Our laboratories start on a hydrogen bomb.",
