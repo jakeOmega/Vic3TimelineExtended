@@ -185,14 +185,18 @@ the doubles:
 **The long game J** (build 10229b05, the same day, to January 1956, no crash, 261 self-checks OK) played the third round:
 
 - **India's partition** came on June 1, 1947: Pakistan took 13% of the works outside farming and 20 of 100 trade center levels, and India went from 255.9 to 219.1 million people.
-- **Arabia's wells** stayed open to the end. It joined America's market in 1953, which ends the oil article; the money goes on.
+- **Arabia's wells** stayed open to the end. It joined America's market in 1953 with NATO's (below), which ends the oil article; the money goes on.
 - **Canada** had 15.3 million people in 1955 (about right) and Australia 10.0 million (a million over).
 - **Britain** lost its steel, engines, chemicals and cars: on December 31, 1946 its economic system became Extraction Economy, which vanilla keeps to subjects.
-  The main mod's law sweep never gives that law to a country that isn't a subject now (`ENACTMENT_GATES`, `gen_law_consistency.py`).
+  The second answer to the mines event (`te_amer46.56`, 5 chances in 28) enacted Factory Councils, which Interventionism forbids, and the main mod's law sweep put that law in its place.
+  The answer no longer changes a law, nor does Bolivia's (`te_amer46.19`), and the sweep keeps the law to subjects (`ENACTMENT_GATES`, `gen_law_consistency.py`).
+- **NATO became one market.** Nine days after its founding the AI gave it Market Unification: 27 countries shared America's market by July 1949 and 49 by 1955, against one to three in
+  G, H and I. So about 800,000 Danes left, mostly for Belgium, and Austria, outside it, stopped trading and lost two thirds of its GDP. J's figures after April 1949 don't compare with the
+  other games'. No AI may take that principle before 1966 now (`te_ai_may_unify_markets`).
 - **Expelled Germans**, 587,000 of them, went to Luxembourg: the four zones had Closed Borders, and the expulsions pass such states over. They have Migration Controls now.
 - **Iceland and Luxembourg** still went bankrupt, twice and once. Their incomes are 3,000 and 5,500 a week now.
 - `late_start_iran_oil` read BROKEN wrongly: Iran's own oil company had bought 5 of the 7 levels from the state. It counts them now.
-- Unexplained: Austria's GDP fell by two thirds in 1949, a million people left Denmark from 1950 to 1953, and Finland's trade faded again by 1955.
+- Unexplained: Finland's trade faded again by 1955.
 
 Still open after the twenty-fourth:
 

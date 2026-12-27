@@ -54,6 +54,12 @@ te_ai_may_found_power_blocs = {
 	always = yes
 }
 
+# Any scope. May the AI give its power bloc Market Unification (te_pb_ai_may_unify_markets)? A campaign that begins with half
+# the world in two alliances says no for its first years, or a military pact becomes one market of fifty countries.
+te_ai_may_unify_markets = {
+	always = yes
+}
+
 # Any scope. Are the pill, second-wave feminism, the sexual revolution and globalization still news? The events that greet
 # them (society_technology_events.1 to .5, .9 and .10) have no other guard than their technologies, which every country
 # of a late start holds from its first day. A campaign that begins after them says no, and none of the seven ever fires.

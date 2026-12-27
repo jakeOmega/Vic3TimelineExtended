@@ -38,6 +38,17 @@ te_pb_principle_slot_free = {
 	}
 }
 
+# ROOT is the bloc leader choosing a principle of Market Unification, whose later tiers put every member in the leader's
+# market. Always true for a player; for the AI while the start date lets it (te_ai_may_unify_markets).
+te_pb_ai_may_unify_markets = {
+	hidden_trigger = {
+		OR = {
+			is_ai = no
+			te_ai_may_unify_markets = yes
+		}
+	}
+}
+
 # Power bloc scope: the base game's slot 3 and slot 4 conditions, each worth a
 # slot in te_pb_principle_slot_cap. te_pb_principle_slot_sources_sgui lists them
 # in the panel's locked-slot tooltip.

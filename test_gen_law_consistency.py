@@ -405,6 +405,9 @@ class ReplacementNoticeTest(unittest.TestCase):
         self.assertTrue(takers)
         for block in takers:
             self.assertEqual(block.split()[:3], ["is_subject", "=", "yes"])
+            # Both of vanilla's disallowing_laws blocks count
+            for law in ("law_factory_councils", "law_women_in_the_fields"):
+                self.assertIn(f"has_law = law_type:{law}\n", block)
 
     def test_hand_written_replacements_are_marked(self):
         root = os.path.dirname(os.path.abspath(__file__))

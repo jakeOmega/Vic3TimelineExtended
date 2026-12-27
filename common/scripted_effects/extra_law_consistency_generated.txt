@@ -1568,6 +1568,11 @@ te_fix_inconsistent_laws = {
 		else_if = {
 			limit = {
 				is_subject = yes
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -1748,6 +1753,11 @@ te_fix_inconsistent_laws = {
 		else_if = {
 			limit = {
 				is_subject = yes
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -1841,6 +1851,11 @@ te_fix_inconsistent_laws = {
 		else_if = {
 			limit = {
 				is_subject = yes
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -1899,10 +1914,134 @@ te_fix_inconsistent_laws = {
 		if = {
 			limit = {
 				is_subject = yes
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_extraction_economy
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_per_capita_based_taxation
+					has_law = law_type:law_proportional_taxation
+					has_law = law_type:law_graduated_taxation
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_traditionalism
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
+				has_technology_researched = romanticism
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_agrarianism
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_serfdom
+					has_law = law_type:law_isolationism
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_guild_system
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
+				has_technology_researched = international_trade
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_laissez_faire
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_serfdom
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
+				has_technology_researched = manufacturies
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_interventionism
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_autocracy
+					has_law = law_type:law_neo_absolutism
+					has_law = law_type:law_oligarchy
+					has_law = law_type:law_organic_regulation
+					has_law = law_type:law_single_party_state
+					has_law = law_type:law_technocracy
+					has_law = law_type:law_council_republic
+				}
+				NOR = {
+					has_law = law_type:law_serfdom
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_women_in_the_fields
+				}
+				has_technology_researched = central_planning
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_command_economy
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_council_republic
+					has_law = law_type:law_corporate_state
+					has_law = law_type:law_direct_democracy
+				}
+				NOR = {
+					has_law = law_type:law_serfdom
+					has_law = law_type:law_women_in_the_fields
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_cooperative_ownership
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_extraction_economy  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_extraction_economy
+			OR = {
+				has_law = law_type:law_anarchy
+				has_law = law_type:law_factory_councils
+				has_law = law_type:law_women_in_the_fields
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+				}
+				has_technology_researched = romanticism
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_industry_banned
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
@@ -2067,6 +2206,11 @@ te_fix_inconsistent_laws = {
 		else_if = {
 			limit = {
 				is_subject = yes
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -2211,6 +2355,11 @@ te_fix_inconsistent_laws = {
 		else_if = {
 			limit = {
 				is_subject = yes
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -2326,6 +2475,11 @@ te_fix_inconsistent_laws = {
 		else_if = {
 			limit = {
 				is_subject = yes
+				NOR = {
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_factory_councils
+					has_law = law_type:law_women_in_the_fields
+				}
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing

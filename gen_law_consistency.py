@@ -394,7 +394,10 @@ def _string_value(v):
 
 
 def _law_id_list(v):
-    """Extract list of law_* identifiers from an unlocking/disallowing block."""
+    """Extract list of law_* identifiers from an unlocking/disallowing block.
+
+    A law may write the block twice (vanilla's Extraction Economy does); the
+    parser then folds both into a list, and every law of either counts."""
     v = _string_value(v)
     if v is None:
         return []
@@ -406,6 +409,8 @@ def _law_id_list(v):
             item = _string_value(item)
             if isinstance(item, str) and item.startswith("law_"):
                 out.append(item)
+            elif isinstance(item, list):
+                out.extend(lid for lid in _law_id_list(item) if lid not in out)
             elif isinstance(item, dict):
                 # Rare: parser folded a list into a single-key dict pseudo-list
                 for key in item:

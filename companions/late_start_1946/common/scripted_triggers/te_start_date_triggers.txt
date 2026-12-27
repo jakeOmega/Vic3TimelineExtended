@@ -95,6 +95,13 @@ te_ai_may_found_power_blocs = {
 	always = yes
 }
 
+# Any scope. The main mod asks this before the AI may give its bloc Market Unification. In the fourth long game of December 27,
+# 2026 the AI gave it to NATO nine days after the founding: 49 countries shared America's market by 1955, 800,000 Danes left
+# for Belgium and Austria, outside it, stopped trading. Same day as the big unions (te_ai_may_found_unions).
+te_ai_may_unify_markets = {
+	game_date >= 1966.1.1
+}
+
 # Any scope. The pill, second-wave feminism, the sexual revolution and globalization are all still to come in 1946.
 te_society_changes_are_news = {
 	always = yes

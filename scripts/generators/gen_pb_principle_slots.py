@@ -138,11 +138,18 @@ def gate_targets(rows, vanilla_principles: dict, touched: set[str]) -> list[tupl
     return targets
 
 
+# Further conditions on a whole group, each a scripted trigger beside te_pb_principle_slot_free. A customs union puts
+# every member in the leader's market, so a companion mod with a later start can keep the AI from it for its first years.
+GROUP_CONDITIONS = {"principle_group_market_unification": ("te_pb_ai_may_unify_markets",)}
+
+
 def render_gate(principle: str, group: str) -> str:
+    conditions = "".join(f"\t\t{name} = yes\n" for name in GROUP_CONDITIONS.get(group, ()))
     return (
         f"INJECT:{principle} = {{\n"
         "\tpossible = {\n"
         f"\t\tte_pb_principle_slot_free = {{ GROUP = {group} }}\n"
+        f"{conditions}"
         "\t}\n"
         "}\n"
     )
