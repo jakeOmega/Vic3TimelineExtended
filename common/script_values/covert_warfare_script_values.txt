@@ -870,6 +870,9 @@ covert_operation_detection_chance = {
 	# A network inside the target hides the operation (slice 4). Staged per
 	# operation by covert_op_refresh_detection; 0 without a network.
 	subtract = covert_net_detect_reduction
+	# Our Cultural Institute there, while it serves as cover (the Soft Power act,
+	# ch_soft_power_values.txt). Staged per operation; 0 without one.
+	subtract = ch_cover_detect_points
 	# Target's counterintelligence increases detection risk (IC + type defense vs your IC)
 	add = target_counterintelligence_penalty
 	# ...and so does the target's network inside our own service, which
@@ -1267,6 +1270,17 @@ covert_operation_cost_display = {
 covert_launch_added_upkeep = {
 	value = covert_funding_charged_level
 	multiply = covert_operations_cost_scale
+	if = {
+		limit = {
+			has_variable = ch_act_cover_target
+			exists = scope:target_country
+			ch_cover_in = { TARGET = scope:target_country }
+		}
+		multiply = {
+			value = 1
+			subtract = ch_cover_upkeep_saving
+		}
+	}
 }
 
 # ---- Funding button preview values ----

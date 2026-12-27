@@ -161,6 +161,22 @@ war_support_from_journal_entries = {
 		}
 	}
 
+	# ---- Offer Mediation (Cultural Hegemony's Soft Power) ----
+	# A third country mediates between us and var:ch_mediated_with, one of our
+	# enemies in this war; both carry the variable for two years or until peace.
+	if = {
+		limit = {
+			has_variable = ch_mediated_with
+			exists = var:ch_mediated_with
+			has_war_with = var:ch_mediated_with
+			scope:war = { is_war_participant = ROOT.var:ch_mediated_with }
+		}
+		add = {
+			value = ch_mediation_war_support
+			desc = "WAR_SUPPORT_TE_MEDIATION"
+		}
+	}
+
 	# ---- Covert warfare: an enemy comms-disruption operation runs against us ----
 	# Same "am I the target" idiom as covert_warfare_on_actions.txt, narrowed to
 	# an attacker fighting in this war. Operation phase lives on the attacker's

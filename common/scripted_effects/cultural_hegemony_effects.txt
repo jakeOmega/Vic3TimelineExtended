@@ -1290,6 +1290,7 @@ ch_yearly_global_update = {
 		# holder, so a successor of the same language inherits it and the holder is a
 		# country that still exists. While another language leads, it falls; at zero,
 		# or when the holder is gone, the leader's language starts from nothing.
+		# The steps, with the Spread the Language campaigns, are ch_lf_step.
 		if = {
 			limit = { exists = global_var:ch_rank_1 }
 			if = {
@@ -1300,14 +1301,14 @@ ch_yearly_global_update = {
 			if = {
 				limit = { ch_leader_speaks_lingua_franca = yes }
 				set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
-				change_global_variable = { name = ch_lf_progress add = ch_lf_step_up }
+				change_global_variable = { name = ch_lf_progress add = ch_lf_step }
 				if = {
 					limit = { global_var:ch_lf_progress > ch_lf_progress_max }
 					set_global_variable = { name = ch_lf_progress value = ch_lf_progress_max }
 				}
 			}
 			else = {
-				change_global_variable = { name = ch_lf_progress add = ch_lf_step_down }
+				change_global_variable = { name = ch_lf_progress add = ch_lf_step }
 				if = {
 					limit = {
 						OR = {

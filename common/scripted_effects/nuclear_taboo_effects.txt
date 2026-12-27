@@ -46,6 +46,7 @@ nd_taboo_snapshot = {
 	set_global_variable = { name = nd_tb_postures value = nd_taboo_part_postures_value }
 	set_global_variable = { name = nd_tb_restraint value = nd_taboo_part_restraint_value }
 	set_global_variable = { name = nd_tb_un value = nd_taboo_part_un_value }
+	set_global_variable = { name = nd_tb_campaigns value = nd_taboo_part_campaigns_value }
 	set_global_variable = { name = nd_tb_ledger value = global_var:nd_taboo_ledger }
 	set_global_variable = { name = nd_taboo_target value = nd_taboo_target_sum }
 }
@@ -116,7 +117,7 @@ nd_taboo_monthly_update = {
 			}
 		}
 		nd_taboo_band_check = yes
-		debug_log = "TE_TABOO: score [SCOPE.ScriptValue('nd_disp_taboo')|1] target [SCOPE.ScriptValue('nd_disp_taboo_target')|1] base [SCOPE.ScriptValue('nd_disp_tb_base')|1] tradition [SCOPE.ScriptValue('nd_disp_tb_tradition')|1] postures [SCOPE.ScriptValue('nd_disp_tb_postures')|1] restraint [SCOPE.ScriptValue('nd_disp_tb_restraint')|1] un [SCOPE.ScriptValue('nd_disp_tb_un')|1] ledger [SCOPE.ScriptValue('nd_disp_tb_ledger')|1] quiet years [SCOPE.ScriptValue('nd_disp_taboo_quiet_years')|1]"
+		debug_log = "TE_TABOO: score [SCOPE.ScriptValue('nd_disp_taboo')|1] target [SCOPE.ScriptValue('nd_disp_taboo_target')|1] base [SCOPE.ScriptValue('nd_disp_tb_base')|1] tradition [SCOPE.ScriptValue('nd_disp_tb_tradition')|1] postures [SCOPE.ScriptValue('nd_disp_tb_postures')|1] restraint [SCOPE.ScriptValue('nd_disp_tb_restraint')|1] un [SCOPE.ScriptValue('nd_disp_tb_un')|1] campaigns [SCOPE.ScriptValue('nd_disp_tb_campaigns')|1] ledger [SCOPE.ScriptValue('nd_disp_tb_ledger')|1] quiet years [SCOPE.ScriptValue('nd_disp_taboo_quiet_years')|1]"
 	}
 }
 

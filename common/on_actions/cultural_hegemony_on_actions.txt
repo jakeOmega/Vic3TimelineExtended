@@ -23,6 +23,18 @@ ch_war_end_recalc_on_action = {
 	}
 }
 
+# ---- Monthly pulse, for the world: sum the Soft Power campaigns ----
+on_monthly_pulse = {
+	on_actions = {
+		ch_campaign_monthly_on_action
+	}
+}
+ch_campaign_monthly_on_action = {
+	effect = {
+		ch_campaign_monthly = yes
+	}
+}
+
 # ---- Monthly pulse: update per-country CH values and modifiers ----
 # Runs from game start for all qualifying countries (even before JE activates).
 # This ensures scores are stable by the time the JE appears (once any country

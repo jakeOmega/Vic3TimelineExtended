@@ -19,10 +19,14 @@ JE = ROOT / "common/journal_entries/je_cultural_hegemony.txt"
 WIDGET = ROOT / "gui/journal_entry_widgets/cultural_hegemony_widget.gui"
 
 TARGET_ACTS = {"charm": "ch_charm_offensive_action", "champion": "ch_champion_movement_action",
-               "scholarships": "ch_scholarships_action", "court": "ch_court_bloc_member_action"}
-SELF_ACTS = ("renaissance", "rehabilitation", "rally", "festival", "accord")   # the scripted GUI's ops 1 to 5
-# The bloc acts do more than pay and start the clock, in one effect each that the panel and the AI share.
-BLOC_ACTS = ("festival", "accord")
+               "scholarships": "ch_scholarships_action", "court": "ch_court_bloc_member_action",
+               "cover": "ch_institute_cover_action", "mediation": "ch_offer_mediation_action"}
+SELF_ACTS = ("renaissance", "rehabilitation", "rally", "festival", "accord",   # the scripted GUI's ops 1 to 5
+             "language", "conversation", "treasure")   # 6 to 8
+# These do more than pay and start the clock, in one effect each that the panel and the AI share.
+OWN_EFFECT_ACTS = ("festival", "accord", "conversation", "treasure")
+# World Campaign: ops 9 to 12, the act's causes 1 to 4 and what each needs.
+CAUSES = ("colonial", "colonial", "nuclear", "nuclear")
 INSTITUTE = "ch_cultural_institute_action"
 
 
@@ -103,7 +107,7 @@ class ActTests(unittest.TestCase):
         sgui = block(read(SGUIS), "ch_soft_power_sgui")
         for op, name in enumerate(SELF_ACTS, 1):
             self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_possible_soft_power_act = \{{ ACT = {name} \}}")
-            if name in BLOC_ACTS:
+            if name in OWN_EFFECT_ACTS:
                 self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_soft_power_{name} = yes")
                 self.assertIn(f"ch_soft_power_act = {{ ACT = {name} }}", block(read(EFFECTS), f"ch_soft_power_{name}"))
             else:
@@ -179,13 +183,130 @@ class CostTextTests(unittest.TestCase):
     def test_each_act_prints_the_cost_it_charges(self):
         actions = read(ACTIONS)
         loc = read(ROOT / "localization/english/te_miscellaneous_l_english.yml")
-        for key in ("institute", "charm", "champion", "scholarships", "court"):
+        for key in ("institute", "charm", "champion", "scholarships", "court", "cover", "mediation"):
             cost = f"ch_cost_{key}_target"
             self.assertIn(f"change_variable = {{ name = ch_soft_power subtract = {cost} }}", actions)
             for tooltip in (f"ch_act_{key}_pay_tt", f"ch_act_{key}_target_cost_tt"):
                 line = re.search(rf'(?m)^ {tooltip}:0 "(.*)"', loc).group(1)
                 self.assertIn(f"[SCOPE.ScriptValue('{cost}')|0]", line, tooltip)
                 self.assertNotIn("divided", line, tooltip)
+
+
+def number(text, name):
+    return float(re.search(rf"(?m)^{name} = (-?[\d.]+)$", text).group(1))
+
+
+class NewActTests(unittest.TestCase):
+    """The six acts of 2026-12-27."""
+
+    def setUp(self):
+        self.values, self.effects = read(VALUES), read(EFFECTS)
+        self.misc = read(ROOT / "localization/english/te_miscellaneous_l_english.yml")
+        self.je = read(ROOT / "localization/english/te_journal_entries_l_english.yml")
+
+    def loc(self, key):
+        return re.search(rf'(?m)^ {key}:0 "(.*)"$', self.je + "\n" + self.misc).group(1)
+
+    def test_a_campaigns_four_causes_share_one_clock_and_one_price(self):
+        sgui = block(read(SGUIS), "ch_soft_power_sgui")
+        panel = re.search(r"(?ms)^\ttype te_ch_sec_softpower = .*?^\t\}", read(WIDGET)).group(0)
+        for cause, kind in enumerate(CAUSES, 1):
+            op = cause + 8
+            self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_possible_soft_power_act = \{{ ACT = campaign \}}\n"
+                                   rf"\t\t\tch_campaign_cause_open = \{{ CAUSE = {kind} \}}")
+            self.assertRegex(sgui, rf"scope:op = {op} \}}\n\t\t\tch_soft_power_campaign = \{{ CAUSE = {cause} \}}")
+            self.assertIn(f"'(CFixedPoint){op}'", panel)
+            self.assertIn(f"je_ch_softpower_act_campaign_{cause}", panel)
+        body = block(self.effects, "ch_soft_power_campaign")
+        self.assertIn("ch_soft_power_act = { ACT = campaign }", body)
+        self.assertIn("set_variable = { name = ch_campaign_cause value = $CAUSE$ days = ch_act_days }", body)
+
+    def test_opposite_causes_subtract_and_the_result_is_capped(self):
+        month = block(self.effects, "ch_campaign_monthly")
+        for kind in ("colonial", "nuclear"):
+            self.assertIn(f"name = ch_campaign_{kind} add = var:ch_total", month)
+            self.assertIn(f"name = ch_campaign_{kind} subtract = var:ch_total", month)
+            effect = block(self.values, f"ch_campaign_{kind}_effect")
+            self.assertIn(f"multiply = ch_campaign_{kind}_per_point", effect)
+            self.assertIn(f"max = ch_campaign_{kind}_cap", effect)
+        # against colonialism lowers the bar; banning the bomb raises the taboo
+        self.assertLess(number(self.values, "ch_campaign_colonial_per_point"), 0)
+        self.assertGreater(number(self.values, "ch_campaign_nuclear_per_point"), 0)
+        # the zeroing stands outside the rule, so a rule switched off mid-game ends every campaign's effect
+        self.assertLess(month.index("name = ch_campaign_nuclear value = 0"), month.index("te_cultural_hegemony_on = yes"))
+        colonial = read(ROOT / "common/script_values/colonial_empire_values.txt")
+        cap = number(self.values, "ch_campaign_colonial_cap")
+        self.assertEqual(number(colonial, "colonial_pillar_campaigns_max"), cap)
+        self.assertEqual(number(colonial, "colonial_pillar_campaigns_min"), -cap)
+        self.assertIn(f"#v {cap:g}#!", self.loc("je_colonial_empire_drift_campaigns_tt"))
+
+    def test_each_branch_of_the_conversation_is_the_formula(self):
+        base, per = number(self.values, "ch_conversation_base"), number(self.values, "ch_conversation_per_power")
+        body = block(self.effects, "ch_soft_power_conversation")
+        branches = re.findall(r"ch_conversation_powers >= (\d) \}\n\t\tadd_enactment_modifier = "
+                              r"\{ name = ch_national_conversation multiplier = (\d+) \}", body)
+        self.assertEqual([(int(n), int(m)) for n, m in branches], [(n, base + per * n) for n in (5, 4, 3, 2, 1)])
+        self.assertRegex(body, rf"else = \{{\n\t\tadd_enactment_modifier = \{{ name = ch_national_conversation multiplier = {base:g} \}}")
+        self.assertIn("country_law_enactment_success_add = 0.01", block(read(MODIFIERS), "ch_national_conversation"))
+        powers = block(self.values, "ch_conversation_powers")
+        for rank in range(1, 6):
+            self.assertIn(f"global_var:ch_rank_{rank} = {{ has_law = PREV.currently_enacting_law.type }}", powers)
+
+    def test_a_treasure_is_its_states_modifier_and_counts_with_the_monuments(self):
+        self.assertIn("limit = { has_modifier = ch_world_treasure }\n\t\t\t\tadd = ch_treasure_pull",
+                      block(read(MAIN_VALUES), "cultural_pull_from_monuments"))
+        self.assertIn("NOT = { has_modifier = ch_world_treasure }", block(read(TRIGGERS), "ch_treasure_candidate"))
+        body = block(self.effects, "ch_soft_power_treasure")
+        self.assertIn("set_variable = { name = ch_act_treasure value = yes days = ch_act_treasure_days }", body)
+        self.assertIn("limit = { ch_treasure_candidate = yes }", body)
+
+    def test_a_language_campaign_moves_the_lingua_francas_step(self):
+        step = block(read(MAIN_VALUES), "ch_lf_step")
+        for name in ("ch_lf_step_up", "ch_lf_step_down", "ch_lf_campaign_step_up", "ch_lf_campaign_step_down"):
+            self.assertIn(f"add = {name}\n", step)
+        main = read(MAIN_VALUES)
+        # a speaker's campaign holds the decline off exactly; the leader's side doubles it
+        self.assertEqual(number(main, "ch_lf_campaign_step_down"), -number(main, "ch_lf_step_down"))
+        census = block(read(MAIN_EFFECTS), "ch_yearly_global_update")
+        self.assertEqual(census.count("name = ch_lf_progress add = ch_lf_step }"), 2)
+        self.assertIn('text = "je_ch_lingua_franca"', read(WIDGET))
+
+    def test_cover_needs_our_own_institute_and_falls_with_it(self):
+        gate = block(read(TRIGGERS), "ch_cover_in")
+        self.assertIn(f"type = {INSTITUTE} is_initiator = yes", gate)
+        covert = read(ROOT / "common/script_values/covert_warfare_script_values.txt")
+        self.assertIn("subtract = ch_cover_detect_points", block(covert, "covert_operation_detection_chance"))
+        effects = read(ROOT / "common/scripted_effects/covert_warfare_effects.txt")
+        self.assertIn("subtract = ch_cover_upkeep_saving", block(effects, "covert_refresh_priority_cost"))
+        events = read(ROOT / "events/covert_warfare_events.txt")
+        caught = events[events.index("limit = { ch_cover_in = { TARGET = scope:detected_by_country } }"):][:1200]
+        for part in (f"type = {INSTITUTE}", "remove_variable = ch_act_cover_target", "value = ch_cover_blown_stock"):
+            self.assertIn(part, caught)
+        text = self.loc("ch_act_cover_effect_tt")
+        for shown in (number(self.values, "ch_cover_detect_reduction"), number(self.values, "ch_cover_blown_loss"),
+                      -number(self.values, "ch_cover_blown_relations"), 100 * number(self.values, "ch_cover_upkeep_saving")):
+            self.assertRegex(text, rf"#[GR] {shown:g}%?#!")
+
+    def test_mediation_drains_both_and_pays_on_peace(self):
+        hook = block(read(ROOT / "common/script_values/zz_te_war_support_injections.txt"), "war_support_from_journal_entries")
+        self.assertIn('value = ch_mediation_war_support\n\t\t\tdesc = "WAR_SUPPORT_TE_MEDIATION"', hook)
+        action = block(read(ACTIONS), TARGET_ACTS["mediation"])
+        self.assertEqual(action.count("set_variable = { name = ch_mediated_with"), 2)
+        monthly = block(self.effects, "ch_soft_power_monthly")
+        self.assertIn("NOT = { has_war_with = PREV.var:ch_mediation_foe }", monthly)
+        self.assertIn("value = ch_mediation_stock", monthly)
+        self.assertIn("remove_variable = ch_mediated_with", monthly)
+        text = self.loc("ch_act_mediation_effect_tt")
+        self.assertIn(f"#v {-number(self.values, 'ch_mediation_war_support'):g}#!", text)
+        self.assertIn(f"#G {number(self.values, 'ch_mediation_refund'):g}#!", text)
+
+    def test_every_price_in_the_panel_is_the_price_charged(self):
+        for name in ("language", "conversation", "treasure", "campaign"):
+            cost = f"{number(self.values, 'ch_cost_' + name):g}"
+            self.assertIn(cost, self.loc(f"ch_act_{name}_cost_tt"))
+            self.assertIn(cost, self.loc(f"ch_act_{name}_effect_tt"))
+            row = "campaign_1" if name == "campaign" else name
+            self.assertIn(f"Costs #v {cost}#!", self.loc(f"je_ch_softpower_act_{row}_tt"))
 
 
 class InstituteTests(unittest.TestCase):

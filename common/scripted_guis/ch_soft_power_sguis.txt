@@ -1,7 +1,9 @@
 ﻿# ============================================================================
 # CULTURAL HEGEMONY: SOFT POWER, the acts on ourselves
 # op 1 Cultural Renaissance, 2 Rehabilitation, 3 Rally the Assembly, 4 Bloc
-# Cultural Festival, 5 Cultural Accord. Acts aimed
+# Cultural Festival, 5 Cultural Accord, 6 Spread the Language, 7 National
+# Conversation, 8 World Treasure, 9 to 12 World Campaign (against colonialism,
+# for the empires, ban the bomb, for deterrence). Acts aimed
 # at a country are diplomatic actions (ch_soft_power_actions.txt).
 # ============================================================================
 ch_soft_power_sgui = {
@@ -36,6 +38,38 @@ ch_soft_power_sgui = {
 		trigger_else_if = {
 			limit = { scope:op = 5 }
 			ch_possible_soft_power_act = { ACT = accord }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 6 }
+			ch_possible_soft_power_act = { ACT = language }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 7 }
+			ch_possible_soft_power_act = { ACT = conversation }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 8 }
+			ch_possible_soft_power_act = { ACT = treasure }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 9 }
+			ch_possible_soft_power_act = { ACT = campaign }
+			ch_campaign_cause_open = { CAUSE = colonial }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 10 }
+			ch_possible_soft_power_act = { ACT = campaign }
+			ch_campaign_cause_open = { CAUSE = colonial }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 11 }
+			ch_possible_soft_power_act = { ACT = campaign }
+			ch_campaign_cause_open = { CAUSE = nuclear }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 12 }
+			ch_possible_soft_power_act = { ACT = campaign }
+			ch_campaign_cause_open = { CAUSE = nuclear }
 		}
 		trigger_else = {
 			always = no
@@ -73,6 +107,34 @@ ch_soft_power_sgui = {
 		else_if = {
 			limit = { scope:op = 5 }
 			ch_soft_power_accord = yes
+		}
+		else_if = {
+			limit = { scope:op = 6 }
+			ch_soft_power_act = { ACT = language }
+		}
+		else_if = {
+			limit = { scope:op = 7 }
+			ch_soft_power_conversation = yes
+		}
+		else_if = {
+			limit = { scope:op = 8 }
+			ch_soft_power_treasure = yes
+		}
+		else_if = {
+			limit = { scope:op = 9 }
+			ch_soft_power_campaign = { CAUSE = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 10 }
+			ch_soft_power_campaign = { CAUSE = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 11 }
+			ch_soft_power_campaign = { CAUSE = 3 }
+		}
+		else_if = {
+			limit = { scope:op = 12 }
+			ch_soft_power_campaign = { CAUSE = 4 }
 		}
 	}
 }
@@ -228,6 +290,157 @@ ch_act_accord_running_sgui = {
 
 	is_shown = {
 		has_variable = ch_act_accord
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_language_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_language
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_conversation_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_conversation
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_treasure_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_treasure
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_cover_target_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_cover_target
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_act_mediation_running_sgui = {
+	scope = country
+
+	is_shown = {
+		has_variable = ch_act_mediation_target
+		has_variable = ch_mediation_foe
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# Which cause our World Campaign serves (op, 1 to 4).
+ch_campaign_cause_running_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		exists = scope:op
+		var:ch_campaign_cause ?= scope:op
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# The causes' rows show only where there is something to move.
+ch_campaign_colonial_shown_sgui = {
+	scope = country
+
+	is_shown = {
+		has_game_rule = decolonization_enabled
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_campaign_nuclear_shown_sgui = {
+	scope = country
+
+	is_shown = {
+		has_game_rule = nuclear_weapons_enabled
+		has_global_variable = nd_taboo
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+ch_lf_shown_sgui = {
+	scope = country
+
+	is_shown = {
+		has_global_variable = ch_lf_progress
+		exists = global_var:ch_lf_holder
 	}
 
 	is_valid = {
