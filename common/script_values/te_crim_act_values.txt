@@ -64,6 +64,22 @@ te_crim_purge_months = 36
 te_crim_ai_heat = 50
 te_crim_ai_auth = 150
 
+# The crackdown (a player's Restrained posture acting by itself, te_crim_quarter): the strength a holding needs to be
+# worth an action, and the spare authority each action needs, what its modifier takes (extra_modifiers.txt; a test
+# holds the two together)
+te_crim_auto_min = 10
+te_crim_auto_raid_auth = 50
+te_crim_auto_pros_auth = 25
+te_crim_auto_tf_base = 15
+# Country scope: the Task Force's, at its price
+te_crim_auto_tf_auth = { value = te_crim_auto_tf_base multiply = te_crim_tf_price }
+# The strongest of its Rackets, Pipeline and Enforcers, the holdings a Raid and a prosecution cut
+te_crim_auto_top = {
+	value = te_pa_v_crk
+	min = te_pa_v_cpl
+	min = te_pa_v_cen
+}
+
 # ---------------------------------------------------------------------------
 # Exposure's terms (te_crim_ex_<t>, stored at its turn for the hover)
 # ---------------------------------------------------------------------------
