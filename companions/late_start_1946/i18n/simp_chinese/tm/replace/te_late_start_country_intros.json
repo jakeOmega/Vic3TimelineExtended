@@ -1,0 +1,418 @@
+{
+ "ABU_FLAVOR_TEXT": {
+  "en": "Seven sheikhdoms on the Persian Gulf leave their foreign affairs to Britain by treaty. Cultured pearls from Japan ruined the pearl trade before the war, and most families live by dates, fishing and a little commerce. Oil companies have paid for the right to search, and have found nothing so far. Will the sheikhdoms stay separate if they do?",
+  "zh": "波斯湾畔的七个酋长国依照条约，把外交事务交给英国。日本的养殖珍珠早在战前就毁掉了珍珠贸易，如今大多数家庭靠椰枣、捕鱼和少许买卖为生。石油公司花钱买下了勘探权，至今一无所获。如果真找到了石油，这些酋长国还会各自为政吗？"
+ },
+ "AFG_FLAVOR_TEXT": {
+  "en": "Afghanistan stayed neutral in the war and sold its lambskins and wool abroad. King Zahir Shah reigns, and his uncles govern. Britain is preparing to leave India, and Kabul wants a say in the future of the Pashtuns on the other side of the Durand Line. Will that border be drawn again when the British go?",
+  "zh": "阿富汗在战争中保持中立，把羔羊皮和羊毛卖到国外。查希尔·沙阿国王在位，执政的却是他的叔父们。英国正准备离开印度，喀布尔希望对杜兰线另一侧普什图人的未来有发言权。英国人走后，这条边界会重新划定吗？"
+ },
+ "ALB_FLAVOR_TEXT": {
+  "en": "Enver Hoxha's partisans took Albania back from the Germans, and in December won an election with only one list. They are sharing out the land of the great estates. Greece claims the south of the country, and Yugoslavia treats its small ally as a junior partner. Can Albania stay its own master?",
+  "zh": "恩维尔·霍查的游击队从德国人手中夺回了阿尔巴尼亚，并在12月赢得了一场只有一份候选名单的选举。他们正在分配大庄园的土地。希腊声称南部是它的领土，南斯拉夫则把这个小盟友当作次要伙伴对待。阿尔巴尼亚能继续自己当家作主吗？"
+ },
+ "ARA_FLAVOR_TEXT": {
+  "en": "Ibn Saud conquered most of Arabia in thirty years and gave the kingdom his family's name. The war kept away the pilgrims who paid for it, and British and American money filled the gap. In February 1945 he met President Roosevelt aboard a warship. American engineers have opened a refinery on the Gulf, and the oil money is about to come. What will he do with it?",
+  "zh": "伊本·沙特用三十年征服了阿拉伯半岛的大部分地区，并以自己家族的名字为王国命名。战争挡住了供养王国的朝觐者，英国和美国的钱填补了空缺。1945年2月，他在一艘军舰上会见了罗斯福总统。美国工程师已在海湾边开办了一座炼油厂，石油的收入即将到来。他会用这笔钱做什么？"
+ },
+ "ARG_FLAVOR_TEXT": {
+  "en": "Argentina sold beef and wheat all through the war and has the gold to show for it. The military government has called an election for February. Colonel Juan Perón is running with the unions behind him, against nearly every other party and the open dislike of the United States. What will he do with the gold if he wins?",
+  "zh": "阿根廷在整个战争期间出售牛肉和小麦，换来了实实在在的黄金。军政府已宣布2月举行选举。胡安·庇隆上校在工会的支持下参选，对手是几乎所有其他政党，美国也公开表示厌恶他。如果获胜，他会拿这些黄金做什么？"
+ },
+ "AST_FLAVOR_TEXT": {
+  "en": "Japan bombed Darwin and came close to Port Moresby before it was turned back, and Australia has learned that Britain can't always defend it. Ben Chifley's Labor government plans full employment, public works and a great wave of settlers from Britain and Europe. The White Australia policy still shuts out everyone else. Can Australia fill a continent on those terms?",
+  "zh": "日本轰炸了达尔文，一度逼近莫尔兹比港才被击退，澳大利亚由此明白，英国并不总能保卫它。本·奇夫利的工党政府计划实现充分就业，兴办公共工程，并从英国和欧洲引来大批移民。白澳政策仍把其他所有人拒之门外。照这样的条件，澳大利亚能填满一整块大陆吗？"
+ },
+ "AUS_FLAVOR_TEXT": {
+  "en": "Austria is a republic again after seven years as part of Germany. Four armies occupy it, but the government elected in November is its own. Leopold Figl's coalition of conservatives and Socialists has to feed the country and persuade the Allies that Austria is a liberated country, not a defeated one. How long will the armies stay?",
+  "zh": "奥地利做了七年德国的一部分之后，重新成为共和国。四国军队占领着它，但11月选出的政府是它自己的。利奥波德·菲格尔领导的保守派与社会党人联合政府既要让全国吃饱饭，又要说服同盟国：奥地利是被解放的国家，而不是战败国。这些军队还会待多久？"
+ },
+ "AZB_FLAVOR_TEXT": {
+  "en": "The Democratic Party of Jafar Pishevari took over Tabriz in December, and Soviet troops kept the Iranian army away. The new government says it wants self-rule within Iran. It is giving out land, letting women vote and teaching in Azerbaijani. The Allies' treaty says that the Soviet troops must leave by March 2. Can it last without them?",
+  "zh": "贾法尔·皮谢瓦里的民主党12月接管了大不里士，苏联军队则挡住了伊朗军队。新政府说，它想要的是在伊朗境内自治。它正在分配土地，让妇女投票，并用阿塞拜疆语教学。同盟国的条约规定，苏联军队必须在3月2日前撤走。没有他们，它还能维持下去吗？"
+ },
+ "BEL_FLAVOR_TEXT": {
+  "en": "Belgium was freed quickly, its port at Antwerp could be used at once, and the copper and uranium of the Congo have left it in credit. The shops are filling sooner than in neighboring countries. King Leopold III, who surrendered in 1940 and stayed, is now in Switzerland, and Belgians are split over his return. Can the country agree on its king?",
+  "zh": "比利时很快就获得解放，安特卫普港立刻就能使用，刚果的铜和铀又让它手头宽裕。这里的商店比邻国更早摆满货物。1940年投降并留在国内的国王利奥波德三世如今身在瑞士，比利时人对他是否该回国意见分裂。这个国家能就自己的国王达成一致吗？"
+ },
+ "BHN_FLAVOR_TEXT": {
+  "en": "Bahrain struck oil in 1932, before anyone else on the Arab side of the Gulf, and has a refinery, schools and a hospital to show for it. Pearl diving, which once employed most of its men, is dying out. Sheikh Salman rules with a British adviser at his side, and Iran claims the islands. What will Bahrain live on when its small oil field runs down?",
+  "zh": "巴林在1932年发现石油，比海湾阿拉伯一侧的任何地方都早，并因此有了炼油厂、学校和医院。曾经雇用了大多数男子的采珠业正在消亡。谢赫萨勒曼在一名英国顾问的辅佐下统治，伊朗则声称这些岛屿归它所有。等到这片小小的油田枯竭，巴林靠什么生活？"
+ },
+ "BHU_FLAVOR_TEXT": {
+  "en": "Bhutan is closed to nearly all foreigners. King Jigme Wangchuck is the second of his line, and a treaty leaves his foreign relations to British India. There are no motor roads, taxes are paid in grain and labor, and serfs work the land of the great houses. When the British leave India, who will Bhutan have to deal with?",
+  "zh": "不丹几乎不对任何外国人开放。国王吉格梅·旺楚克是王朝的第二代君主，一项条约把不丹的对外关系交给英属印度。这里没有公路，赋税以粮食和劳役缴纳，农奴耕种着豪门大族的土地。英国人离开印度以后，不丹要和谁打交道？"
+ },
+ "BOL_FLAVOR_TEXT": {
+  "en": "Bolivia lives by its tin, and three companies own most of it. Major Villarroel took power in 1943 with a group of young officers and the MNR, and has promised rights to the miners and the Indian farmhands. The mine owners, the landlords and the parties of the left all want him gone. Will he last long enough to keep his promises?",
+  "zh": "玻利维亚靠锡为生，而大部分锡矿归三家公司所有。比利亚罗埃尔少校1943年同一群青年军官和民族主义革命运动一起夺取政权，并向矿工和印第安农工许诺了权利。矿主、地主和左翼政党都希望他下台。他能坚持到兑现诺言的那一天吗？"
+ },
+ "BRZ_FLAVOR_TEXT": {
+  "en": "In October the army removed Getúlio Vargas after fifteen years in power. General Dutra won the election that followed and takes office at the end of January, with a new constitution to be written. Brazil sent a division to fight in Italy and is finishing its first great steel works at Volta Redonda. Can it become an industrial country, and stay a democracy?",
+  "zh": "10月，军队把掌权十五年的热图利奥·瓦加斯赶下了台。杜特拉将军赢得了随后的选举，将于1月底就职，新宪法还有待制定。巴西曾派一个师到意大利作战，如今正在沃尔塔雷东达建成它的第一座大型钢铁厂。它能成为工业国，同时保住民主吗？"
+ },
+ "BUL_FLAVOR_TEXT": {
+  "en": "Bulgaria changed sides in September 1944, when the Red Army crossed the border. Its king, Simeon II, is eight years old, and the Fatherland Front rules with the Communists in the chief posts. Much of the old leadership was shot last year. The opposition stayed out of the November election and still speaks up. How long will it be allowed to?",
+  "zh": "1944年9月，红军越过边境，保加利亚随即倒戈。国王西美昂二世年仅八岁，执政的是祖国阵线，要职都在共产党人手中。旧领导层的许多人去年被枪决。反对派没有参加11月的选举，至今仍在发声。他们还能获准说多久？"
+ },
+ "BUR_FLAVOR_TEXT": {
+  "en": "Armies fought their way across Burma twice, and its railways, oil wells and river boats are wrecked. The British governor is back from exile with a plan for three years of direct rule. Aung San, who fought beside the Japanese and then against them, leads a movement that won't wait so long. The hill peoples want promises of their own. Can Burma be one country?",
+  "zh": "军队两度一路打过缅甸，铁路、油井和内河船只都已毁坏。英国总督结束流亡归来，带着一份直接统治三年的计划。昂山先与日本人并肩作战，后来又反抗他们，他领导的运动不愿等那么久。山地各族也想得到给他们自己的承诺。缅甸能成为一个国家吗？"
+ },
+ "CAN_FLAVOR_TEXT": {
+  "en": "Canada put more than a million people in uniform and built factories it did not have in 1939. Mackenzie King, prime minister for most of the past twenty-five years, now has to find them homes and work. Britain can no longer pay in dollars for Canadian wheat, and the United States is close and rich. Which of the two will Canada lean on?",
+  "zh": "加拿大让一百多万人穿上军装，建起了1939年还没有的工厂。麦肯齐·金在过去二十五年的大部分时间里担任总理，如今他得为这些人找到住房和工作。英国再也付不出美元来买加拿大的小麦，而美国又近又富。加拿大会倚靠这两国中的哪一个？"
+ },
+ "CEY_FLAVOR_TEXT": {
+  "en": "Every adult in Ceylon has had the vote since 1931, and its ministers already run most home affairs. A British commission has drawn up a constitution with more self-government, and D. S. Senanayake is asking London for full dominion status. Tea and rubber earn the money. Tamils in the north and on the tea estates fear a Sinhalese majority. Will independence bring them in?",
+  "zh": "自1931年起，锡兰每个成年人都有投票权，内政大多已由本地部长管理。一个英国委员会起草了一部扩大自治的宪法，D·S·森纳那亚克则向伦敦要求完整的自治领地位。茶叶和橡胶是收入来源。北部和茶园里的泰米尔人担心僧伽罗人占多数。独立会把他们也包括进去吗？"
+ },
+ "CHI_FLAVOR_TEXT": {
+  "en": "China has won the war it began fighting in 1937, at a cost of many millions of dead. Chiang Kai-shek's Nationalists hold the big cities and the Communists much of the northern countryside. An American envoy, General Marshall, is working for a truce, and the paper money buys less every week. Will China be rebuilt, or fight itself?",
+  "zh": "中国打赢了从1937年开始的战争，代价是千百万人死亡。蒋介石的国民党控制着大城市，共产党控制着北方农村的大片地区。美国特使马歇尔将军正在促成停战，而纸币能买到的东西一周比一周少。中国会得到重建，还是会自相残杀？"
+ },
+ "CHL_FLAVOR_TEXT": {
+  "en": "Chile sells copper and nitrates, mostly to the United States, and their price decides its budget. The Radicals have governed since 1938, and their development corporation is building power stations and planning a steel works. President Ríos is gravely ill, and the Radicals, Socialists and Communists who elected him are quarreling. Who will hold them together?",
+  "zh": "智利出售铜和硝石，主要卖给美国，它们的价格决定着国家的预算。激进党自1938年起执政，他们的开发公司正在修建发电站，并筹划一座钢铁厂。里奥斯总统病势沉重，当初选他上台的激进党、社会党和共产党正在争吵。谁能把他们团结在一起？"
+ },
+ "CLM_FLAVOR_TEXT": {
+  "en": "Liberals have held the presidency of Colombia since 1930, but President López resigned last summer and a caretaker sits in his place. The country votes in May, and the party has two candidates, because Jorge Eliécer Gaitán will not stand aside. Coffee pays for nearly everything Colombia buys abroad. Can the Liberals keep power while they are divided?",
+  "zh": "自1930年起，哥伦比亚的总统一直由自由党人担任，但洛佩斯总统去年夏天辞职，如今由一位看守总统代行其职。全国将在5月投票，而该党有两名候选人，因为豪尔赫·埃利塞尔·盖坦不肯退让。哥伦比亚从国外购买的东西，几乎都靠咖啡来支付。自由党在分裂之中还能保住权力吗？"
+ },
+ "COS_FLAVOR_TEXT": {
+  "en": "President Picado governs Costa Rica with an unusual alliance: the followers of his predecessor, Calderón, the Communist unions and the blessing of the Catholic archbishop. It gave the country social insurance and a labor code. The opposition says that the election of 1944 was stolen, and is preparing for the next one in 1948. Will both sides accept the result?",
+  "zh": "皮卡多总统靠一个不同寻常的联盟治理哥斯达黎加：前任总统卡尔德隆的追随者、共产党的工会，以及天主教大主教的祝福。这个联盟给国家带来了社会保险和劳动法典。反对派说1944年的选举是偷来的，并在为1948年的下一次选举做准备。双方会接受选举结果吗？"
+ },
+ "CUB_FLAVOR_TEXT": {
+  "en": "Sugar is most of what Cuba sells, and the United States buys it at a price settled in Washington. President Grau was elected in 1944 on a promise of honest government, and the unions and armed gangs that support his party want their share. Fulgencio Batista, who ruled before him, is living abroad. Can Cuba's constitution of 1940 be made to work?",
+  "zh": "古巴出售的大部分是糖，美国按华盛顿定下的价格收购。格劳总统在1944年以廉洁政府的承诺当选，而支持他那个党的工会和武装帮派都想分一杯羹。在他之前统治古巴的富尔亨西奥·巴蒂斯塔如今住在国外。古巴1940年的宪法能真正行之有效吗？"
+ },
+ "CZH_FLAVOR_TEXT": {
+  "en": "Edvard Beneš is president of Czechoslovakia again. He governs with a National Front of all the legal parties, the Communists among them, which has taken the banks, the mines and the big factories into public ownership. Some three million Germans are being expelled, and a free election is due this year. Can one country keep friends in both Moscow and the West?",
+  "zh": "爱德华·贝内什重新成为捷克斯洛伐克总统。他与由所有合法政党组成的民族阵线共同执政，共产党也在其中，银行、矿山和大工厂已收归公有。约三百万德意志人正被驱逐，今年还将举行一次自由选举。一个国家能同时在莫斯科和西方保有朋友吗？"
+ },
+ "DEI_FLAVOR_TEXT": {
+  "en": "The Dutch have come back to the Indies behind British and Australian troops. They hold the outer islands and a few ports on Java, while most of Java and Sumatra follows the republic that Sukarno declared in August. The governor, Hubertus van Mook, is ready to offer a place in a commonwealth. Can the Dutch keep the Indies by talking, or only by force?",
+  "zh": "荷兰人跟在英国和澳大利亚军队后面回到了东印度。他们控制着外岛和爪哇的几个港口，而爪哇和苏门答腊的大部分地区追随苏加诺在8月宣布成立的共和国。总督胡贝图斯·范穆克愿意让它在一个联合体中占有一席之地。荷兰人能靠谈判保住东印度，还是只能靠武力？"
+ },
+ "DEN_FLAVOR_TEXT": {
+  "en": "Denmark came out of the occupation with its farms and towns almost whole. It has butter and bacon to sell and needs Britain to pay a fair price for them. More than two hundred thousand German refugees are in its camps, and some Danes want South Schleswig back. Neutrality did not save the country in 1940. What will protect it now?",
+  "zh": "丹麦走出占领时，农场和城镇几乎完好无损。它有黄油和培根要卖，需要英国付出公道的价钱。二十多万德国难民住在它的营地里，一些丹麦人想收回南石勒苏益格。1940年，中立没有救得了这个国家。如今什么能保护它？"
+ },
+ "DOM_FLAVOR_TEXT": {
+  "en": "Rafael Trujillo has ruled the Dominican Republic since 1930 and has given its capital his own name. A large part of the country's business belongs to him and his family. Cuba, Guatemala and Venezuela shelter the people he has driven out, and he keeps an army large enough to meet them. How long can he hold on while dictators fall around him?",
+  "zh": "拉斐尔·特鲁希略自1930年起统治多米尼加共和国，并用自己的名字为首都命名。全国很大一部分产业属于他和他的家族。古巴、危地马拉和委内瑞拉收留了被他赶走的人，他则养着一支足以迎战他们的军队。周围的独裁者纷纷倒台，他还能撑多久？"
+ },
+ "ECU_FLAVOR_TEXT": {
+  "en": "Ecuador lost a war to Peru in 1941 and signed away most of the Amazon land it claimed at Rio the next year. A rising in 1944 brought back President Velasco Ibarra, who has since fallen out with the left that carried him in and with the constitution it wrote. Can he govern without them?",
+  "zh": "厄瓜多尔1941年在对秘鲁的战争中失败，次年在里约签字放弃了它所主张的大部分亚马孙土地。1944年的一场起义让贝拉斯科·伊瓦拉总统重新上台，此后他却同把他推上台的左翼闹翻，也同左翼写下的宪法闹翻。没有它们，他能执政吗？"
+ },
+ "EGY_FLAVOR_TEXT": {
+  "en": "Egypt housed and supplied the armies that fought in its desert, and Britain owes it hundreds of millions of pounds. A treaty of 1936 still keeps British troops in Cairo and along the canal, and Egypt has just asked for a new one. King Farouk picks his own ministers, and most farming families have little land or none. Who will get the British out first, the king or the street?",
+  "zh": "埃及为在它的沙漠里作战的各国军队提供了驻地和补给，英国因此欠它几亿英镑。根据1936年的条约，英国军队仍驻在开罗和运河沿线，埃及刚刚要求订立新约。法鲁克国王自己挑选大臣，而大多数农家只有很少的土地，或者根本没有。谁会先把英国人请出去，是国王还是街头民众？"
+ },
+ "ELS_FLAVOR_TEXT": {
+  "en": "Coffee grows on the hillsides of El Salvador, and a few families own most of it. A general strike brought down the dictator Martínez in 1944, but another general, Castaneda Castro, was elected last year without a real opponent. Some of the younger officers want reform. Will the coffee planters allow any?",
+  "zh": "咖啡长在萨尔瓦多的山坡上，大部分归少数几个家族所有。1944年的一场总罢工推翻了独裁者马丁内斯，但去年又一位将军卡斯塔涅达·卡斯特罗在没有真正对手的情况下当选。一些年轻军官希望改革。咖啡种植园主会容许任何改革吗？"
+ },
+ "EOT_FLAVOR_TEXT": {
+  "en": "Emir Abdullah has ruled Transjordan under a British mandate since 1921. Britain pays for his Arab Legion, one of the best trained armies in the Arab world, and British officers command it. He expects independence as the reward for his loyalty in the war, and his ambitions reach to Syria and Palestine. How far will Britain let him go?",
+  "zh": "自1921年起，埃米尔阿卜杜拉一直在英国委任统治下治理外约旦。他的阿拉伯军团由英国出钱、由英国军官指挥，是阿拉伯世界训练最精良的军队之一。他指望以独立来酬报自己在战争中的忠诚，而他的雄心一直延伸到叙利亚和巴勒斯坦。英国会让他走多远？"
+ },
+ "ETH_FLAVOR_TEXT": {
+  "en": "Haile Selassie has been back on his throne since 1941, when British and Ethiopian troops drove the Italians out. He is building ministries, courts and an army for a country that still lives by its harvests. Ethiopia has no port of its own, and claims Eritrea, which Britain has governed since the Italians lost it. Will the emperor get his coast?",
+  "zh": "1941年，英国和埃塞俄比亚军队赶走了意大利人，海尔·塞拉西从此重登皇位。他正在为一个仍靠收成过活的国家建立各部、法院和军队。埃塞俄比亚没有自己的港口，它主张拥有厄立特里亚，而意大利人失去那里以后，一直由英国治理。皇帝会得到他的海岸吗？"
+ },
+ "FIN_FLAVOR_TEXT": {
+  "en": "Finland fought the Soviet Union twice and was never occupied. It has lost a tenth of its land, has some four hundred thousand people to resettle, and owes Moscow reparations in ships and machines. President Mannerheim is in poor health, and Prime Minister Paasikivi believes that Finland's safety lies in Moscow's trust. How much will that trust cost?",
+  "zh": "芬兰同苏联打了两次仗，从未被占领。它失去了十分之一的国土，要重新安置约四十万人，还欠着莫斯科以船舶和机器支付的赔款。曼纳海姆总统身体欠佳，而巴锡基维总理相信，芬兰的安全在于莫斯科的信任。这份信任要付出多少代价？"
+ },
+ "FRA_FLAVOR_TEXT": {
+  "en": "Charles de Gaulle heads a provisional government of Communists, Socialists and Christian Democrats, and quarrels with them while an assembly writes a new constitution. Bread is rationed again, and the big banks now belong to the state. Vietnam has declared its independence, and a rising in Algeria last May was put down with thousands of dead. Will France keep its empire, and at what price?",
+  "zh": "夏尔·戴高乐领导着由共产党、社会党和基督教民主党组成的临时政府，一边同他们争吵，一边由议会起草新宪法。面包又开始配给，大银行如今归国家所有。越南已宣布独立，去年5月阿尔及利亚的一场起义被镇压下去，数千人丧生。法国会保住它的帝国吗？要付出什么代价？"
+ },
+ "GBR_FLAVOR_TEXT": {
+  "en": "Britain has won the war and can hardly pay for the peace. An American loan is meant to see it through while Clement Attlee's Labour government brings in a national health service and takes over coal, the railways and steel. India has been promised its freedom, and Palestine is close to revolt. How much of the empire can Britain keep, and does it want to?",
+  "zh": "英国打赢了战争，却几乎负担不起和平。在克莱门特·艾德礼的工党政府创建国民医疗服务、接管煤炭、铁路和钢铁的时候，要靠一笔美国贷款来渡过难关。印度已得到自由的许诺，巴勒斯坦濒临暴动。英国能保住帝国的多少，它又是否愿意保住？"
+ },
+ "GENERIC_FLAVOR_TEXT": {
+  "en": "The war that ended in 1945 brought down governments and empires in every part of the world. New countries are being founded, old ones are looking for protectors, and the victors no longer agree with one another. Where will this country stand among them?",
+  "zh": "1945年结束的那场战争，让世界各地的政府与帝国纷纷垮台。新的国家正在建立，旧的国家在寻找保护者，而战胜国之间已不再意见一致。这个国家将在它们当中占据怎样的位置？"
+ },
+ "GFR_FLAVOR_TEXT": {
+  "en": "The smallest of Germany's three western zones runs along the Rhine from the Palatinate to the Swiss border, and takes in the Saar. France lives off its food, takes its coal and timber, and objects to every plan that would make one Germany again. The towns are hungry. Will the French Zone be kept apart, or join the others?",
+  "zh": "德国西部三个占领区中最小的一个，沿莱茵河从普法尔茨一直延伸到瑞士边境，并包括萨尔。法国靠这里的粮食供养，拿走这里的煤和木材，并反对任何让德国重新统一的计划。城镇里的人在挨饿。法占区会一直单独存在，还是会与其他占领区合并？"
+ },
+ "GRE_FLAVOR_TEXT": {
+  "en": "Famine and occupation killed hundreds of thousands of Greeks, and in December 1944 the government and the Communist-led resistance fought each other in Athens. British troops now keep the peace and Britain pays the bills. An election is planned for March. Armed royalists hunt the old partisans in the villages, and some have gone back to the mountains. Can a second war be stopped?",
+  "zh": "饥荒和占领夺去了数十万希腊人的生命，1944年12月，政府又同共产党领导的抵抗力量在雅典交战。如今由英国军队维持和平，由英国支付账单。选举定在3月举行。武装的保王党人在村庄里追捕当年的游击队员，其中一些人已重返山中。第二场战争还能阻止吗？"
+ },
+ "GSV_FLAVOR_TEXT": {
+  "en": "The Soviet Zone is the east of what is left of Germany, with Berlin in the middle of it. The great estates were broken up last autumn, and Soviet crews are taking factories apart for reparations. The Communists are pressing the Social Democrats to join them in one party. Will this be part of a united Germany, or a country of its own?",
+  "zh": "苏占区是德国残余国土的东部，柏林就在它的中间。大庄园去年秋天被分掉，苏联的工作队正在拆走工厂充作赔款。共产党正逼迫社会民主党同他们合并为一个党。这里会成为统一德国的一部分，还是一个单独的国家？"
+ },
+ "GUA_FLAVOR_TEXT": {
+  "en": "Guatemala threw out its dictators in 1944, and a teacher, Juan José Arévalo, is president under a new constitution. He wants schools, social insurance and a labor code. The United Fruit Company grows the country's bananas and has a hand in its railway and its chief port. How far can reform go before it meets the company?",
+  "zh": "危地马拉在1944年赶走了独裁者，教师出身的胡安·何塞·阿雷瓦洛依照新宪法担任总统。他想要学校、社会保险和一部劳动法典。联合果品公司种植着这个国家的香蕉，在它的铁路和主要港口里也有份。改革能走多远才会碰上这家公司？"
+ },
+ "GUK_FLAVOR_TEXT": {
+  "en": "The British Zone has the Ruhr, with its coal and steel, and some of the most heavily bombed cities in Europe. It can't feed itself, and Britain, which rations food at home, is paying for German bread. Social Democrats and the new Christian Democrats are getting ready for the first elections. Who will own the Ruhr, and what will it be allowed to make?",
+  "zh": "英占区拥有鲁尔及其煤炭和钢铁，也有几座欧洲遭轰炸最严重的城市。它养不活自己，而在本国实行食品配给的英国，正在为德国人的面包付钱。社会民主党和新成立的基督教民主党正为第一批选举做准备。鲁尔将归谁所有，又会获准生产什么？"
+ },
+ "GUS_FLAVOR_TEXT": {
+  "en": "The American Zone holds Bavaria, Hesse and the north of Württemberg and Baden. The Army governs through German ministers it appointed, and the first towns elect their councils this month. The trial of the Nazi leaders opened at Nuremberg in November. Food and housing are short, and trains of expelled Germans arrive from the east. When will Germans govern themselves again?",
+  "zh": "美占区包括巴伐利亚、黑森，以及符腾堡和巴登的北部。美国陆军通过它任命的德国部长施政，第一批城镇将在本月选举议会。对纳粹领导人的审判已于11月在纽伦堡开庭。食物和住房短缺，一列列火车从东边运来被驱逐的德意志人。德国人何时才能重新治理自己？"
+ },
+ "HAI_FLAVOR_TEXT": {
+  "en": "President Lescot governs Haiti with a small light-skinned elite and has extended his own term. During the war farmers were driven off their land for rubber plantations that have since failed. Students in Port-au-Prince are calling for his resignation in their newspaper. Will the army stand by him?",
+  "zh": "莱斯科总统依靠一小群浅肤色的精英治理海地，并延长了自己的任期。战争期间，农民被赶出土地，让位给橡胶种植园，而这些种植园后来都失败了。太子港的学生正在自己的报纸上要求他辞职。军队会站在他这边吗？"
+ },
+ "HND_FLAVOR_TEXT": {
+  "en": "Britain has said that India will govern itself, and has not settled to whom it will hand over. The Congress wants one country. Muhammad Ali Jinnah's Muslim League wants Pakistan, and has just won every Muslim seat in the central assembly. A famine killed millions in Bengal in 1943, and food is short again. Will India be one country or two?",
+  "zh": "英国已表示印度将自行治理，却还没有决定把权力交给谁。国大党想要一个国家。穆罕默德·阿里·真纳的穆斯林联盟想要巴基斯坦，并刚刚赢得了中央议会的全部穆斯林席位。1943年，孟加拉的饥荒夺去了数百万人的生命，如今粮食再度短缺。印度会是一个国家，还是两个？"
+ },
+ "HON_FLAVOR_TEXT": {
+  "en": "Tiburcio Carías has been president of Honduras since 1933 and has twice had his term extended without an election. American banana companies own the plantations and railways of the north coast. His opponents are in prison or abroad, and two neighboring countries have just removed dictators of their own. Can Carías outlast them?",
+  "zh": "蒂武西奥·卡里亚斯自1933年起担任洪都拉斯总统，两次不经选举就延长了任期。美国的香蕉公司拥有北部海岸的种植园和铁路。他的反对者不是在狱中就是在国外，而两个邻国刚刚除掉了自己的独裁者。卡里亚斯能比他们撑得更久吗？"
+ },
+ "HUN_FLAVOR_TEXT": {
+  "en": "The Smallholders won a free election in Hungary in November with 57 percent of the vote. The Red Army is still in the country, the Communists sit in the government, and reparations have to be paid. The throne is empty and a republic is expected. The pengő loses value by the day. Will the election still count when the money is worth nothing?",
+  "zh": "小农党11月在匈牙利的自由选举中获胜，得票57%。红军仍在国内，共产党人坐在政府里，赔款也必须支付。王位空悬，人们预料将成立共和国。平格一天比一天贬值。等到钱一文不值的时候，选举还算数吗？"
+ },
+ "ICL_FLAVOR_TEXT": {
+  "en": "Iceland ended its union with Denmark in 1944 and became a republic while American troops were guarding it. Their bases brought roads, work and savings, which the government is spending on new trawlers. Washington has asked to keep bases here for the long term. What should a country of 130,000 people with no army answer?",
+  "zh": "冰岛在1944年结束了与丹麦的联合，成为共和国，当时美国军队正守卫着它。他们的基地带来了道路、工作和积蓄，政府正用这些积蓄购置新的拖网渔船。华盛顿已要求在这里长期保留基地。一个只有13万人、没有军队的国家该如何答复？"
+ },
+ "IDN_FLAVOR_TEXT": {
+  "en": "Sukarno and Hatta declared Indonesia independent two days after Japan surrendered. The republic holds most of Java and Sumatra with an army of young volunteers, and no other country has recognized it. In November they fought the British for three weeks at Surabaya. Prime Minister Sjahrir wants to talk, and many of the fighters don't. What will the Dutch agree to?",
+  "zh": "日本投降两天后，苏加诺和哈达宣布印度尼西亚独立。共和国依靠一支年轻志愿者组成的军队控制着爪哇和苏门答腊的大部分地区，还没有任何国家承认它。11月，他们在泗水同英国人打了三个星期。沙里尔总理想要谈判，许多战士却不想。荷兰人会答应什么？"
+ },
+ "IMO_FLAVOR_TEXT": {
+  "en": "The interior of Oman obeys an Imam, Muhammad al-Khalili, chosen by the scholars and tribal leaders of the Ibadi faith. The Treaty of Seeb of 1920 keeps the Sultan in Muscat out of its affairs. The tribes live by dates and herding. The Sultan has given an oil company leave to search here without asking the Imam. Can the Imamate keep both of them out?",
+  "zh": "阿曼内陆服从一位伊玛目穆罕默德·哈利利，他由伊巴德派的学者和部落首领推举产生。1920年的《西卜条约》使马斯喀特的苏丹不得干预内陆事务。各部落靠椰枣和放牧为生。苏丹没有征询伊玛目，就准许一家石油公司来这里勘探。伊玛目国能把两者都挡在外面吗？"
+ },
+ "INC_FLAVOR_TEXT": {
+  "en": "The French came back to Saigon behind British troops, and mean to rule Indochina as a federation under their own high commissioner. In Hanoi Ho Chi Minh has declared Vietnam independent. The rice fields and rubber estates of the south need workers and peace. Will France talk to Hanoi, or send an army?",
+  "zh": "法国人跟在英国军队后面回到西贡，打算把印度支那作为一个联邦，由自己的高级专员统治。在河内，胡志明已宣布越南独立。南方的稻田和橡胶园需要工人与和平。法国会同河内谈判，还是派出军队？"
+ },
+ "IRE_FLAVOR_TEXT": {
+  "en": "Ireland stayed neutral in the war, and has few friends among the victors. Éamon de Valera has governed since 1932 on the promise of full independence and an end to partition. The farms can't employ everyone, and tens of thousands of people leave each year to work in Britain. Can Ireland give them a reason to stay?",
+  "zh": "爱尔兰在战争中保持中立，在战胜国中没有几个朋友。埃蒙·德瓦莱拉自1932年起执政，承诺实现完全独立并结束南北分治。农场无法雇用所有人，每年都有数万人前往英国工作。爱尔兰能给他们一个留下的理由吗？"
+ },
+ "IRQ_FLAVOR_TEXT": {
+  "en": "Iraq's king is ten years old, and his uncle Abd al-Ilah rules for him. In 1941 a British army removed a government that leaned toward Germany, and British air bases are still here. The sheikhs own most of the land, oil from Kirkuk pays for the state, and Mustafa Barzani's Kurdish rebels have crossed into Iran. Will Iraqis put up with the British for much longer?",
+  "zh": "伊拉克国王十岁，由舅父阿卜杜勒-伊拉代为统治。1941年，一支英国军队赶走了一个倾向德国的政府，英国的空军基地至今仍在这里。大部分土地归谢赫们所有，国家的开支靠基尔库克的石油，而穆斯塔法·巴尔扎尼的库尔德叛军已越境进入伊朗。伊拉克人还会忍受英国人多久？"
+ },
+ "ITA_FLAVOR_TEXT": {
+  "en": "Italy lost the war, changed sides and became its battlefield. Alcide De Gasperi leads a cabinet of the parties that resisted Fascism, Communists and Catholics together. This year Italians, women now among the voters, will choose between the king and a republic. A peace treaty will settle Trieste, the colonies and the fleet. What will Italy have left?",
+  "zh": "意大利输掉了战争，倒戈易帜，又沦为战场。阿尔契德·德加斯佩里领导着由抵抗法西斯主义的各党组成的内阁，共产党人与天主教徒同处其中。今年，意大利人将在国王与共和国之间作出选择，妇女也首次成为选民。一项和约将决定的里雅斯特、殖民地和舰队的归属。意大利还会剩下什么？"
+ },
+ "JAP_FLAVOR_TEXT": {
+  "en": "Japan has surrendered, lost its empire and is governed under the orders of General MacArthur. Its cities are burnt out, two of them by atomic bombs, and food is short. This New Year's Day the emperor has told the nation that he is not a god. The Americans want a new constitution and no army. What kind of country will be left when they go?",
+  "zh": "日本已经投降，失去了帝国，如今按麦克阿瑟将军的命令施政。它的城市已成焦土，其中两座毁于原子弹，食物也短缺。就在今年元旦，天皇告诉国民，他不是神。美国人想要一部新宪法，并且不要军队。等他们离开时，留下的会是一个怎样的国家？"
+ },
+ "KUR_FLAVOR_TEXT": {
+  "en": "In Mahabad, in the northwest of Iran, Qazi Muhammad and his Kurdish Democratic Party are about to proclaim a republic. Mustafa Barzani has brought his fighters from Iraq, and the tribal chiefs supply the rest of the army. The Soviet Union has promised help, and its troops are due to leave Iran by March 2. Can a Kurdish state live without them?",
+  "zh": "在伊朗西北部的马哈巴德，卡齐·穆罕默德和他的库尔德民主党即将宣布成立共和国。穆斯塔法·巴尔扎尼从伊拉克带来了他的战士，军队的其余部分由部落首领提供。苏联答应给予帮助，但它的军队按约定应在3月2日前离开伊朗。没有他们，一个库尔德人的国家能存活吗？"
+ },
+ "KUW_FLAVOR_TEXT": {
+  "en": "Kuwait has known since 1938 that it sits on a great oil field. The war stopped the work and the wells were sealed, but the first cargo is expected this year. Sheikh Ahmad rules with the merchant families, whose elected council he closed in 1939. The town still lives behind a wall by shipping and trade. Who will share in the oil?",
+  "zh": "科威特自1938年起就知道，自己坐落在一片大油田上。战争使工程停顿，油井被封，但第一批石油预计今年装船。谢赫艾哈迈德与商人家族共同统治，而他们选出的议会已在1939年被他关闭。这座城市仍住在城墙之内，靠航运和贸易为生。谁能分享石油？"
+ },
+ "LAO_FLAVOR_TEXT": {
+  "en": "When Japan surrendered, the princes and officials of the Lao Issara declared Laos independent and removed the king, who wanted the French to return. They govern from Vientiane with few soldiers and little money. The French are already back in the south. Can Laos stay free without a friend?",
+  "zh": "日本投降时，自由老挝的亲王和官员们宣布老挝独立，并废黜了希望法国人回来的国王。他们在万象执政，兵少钱也少。法国人已经回到南部。没有一个朋友，老挝能保持自由吗？"
+ },
+ "LEB_FLAVOR_TEXT": {
+  "en": "Lebanon ended the French mandate in 1943, and French troops have still not left. By an unwritten pact its religions share the offices of state: the president is a Maronite Christian and the prime minister a Sunni Muslim. Beirut has the port, the banks and the schools of the region. Will the pact hold if its neighbors go to war?",
+  "zh": "黎巴嫩在1943年结束了法国的委任统治，法国军队却至今没有离开。依照一项不成文的约定，各宗教分享国家职位：总统是马龙派基督徒，总理是逊尼派穆斯林。贝鲁特拥有这一地区的港口、银行和学校。如果邻国开战，这项约定还能维持吗？"
+ },
+ "LIB_FLAVOR_TEXT": {
+  "en": "Liberia was founded by Black Americans, many of them freed from slavery, and their descendants in the True Whig Party have governed it since 1878. Rubber from the Firestone plantations pays most of its bills. President Tubman is opening the country to foreign companies, and the vote to men of the interior who pay tax on their huts. How far will he let the interior into the government?",
+  "zh": "利比里亚由美国黑人建立，其中许多人是获得自由的奴隶，他们在真辉格党中的后代自1878年起一直执政。费尔斯通种植园的橡胶支付了国家的大部分开支。杜伯曼总统正向外国公司开放国家，并把投票权给予内地缴纳茅屋税的男子。他会让内地在政府中走到哪一步？"
+ },
+ "LUX_FLAVOR_TEXT": {
+  "en": "The battle of the Ardennes wrecked the north of Luxembourg a year ago, and many of the young men forced into the German army are still missing. The steel works are whole. The grand duchess is home, neutrality has failed twice, and a customs union with Belgium and the Netherlands has been signed. Where should so small a country look for safety?",
+  "zh": "一年前，阿登战役摧毁了卢森堡北部，许多被强征进德国军队的青年至今下落不明。钢铁厂完好无损。女大公已经回国，中立两度失败，与比利时和荷兰的关税同盟也已签署。这样一个小国该到哪里寻求安全？"
+ },
+ "MEX_FLAVOR_TEXT": {
+  "en": "Mexico took over its oil in 1938 and has shared out much of its farmland among the villages. The war brought orders for its mines and mills and sent workers north to American farms. In July the ruling party's candidate, Miguel Alemán, stands for president with a plan for industry. Will the villages share in what it earns?",
+  "zh": "墨西哥在1938年接管了本国的石油，并把大片耕地分给了村庄。战争为它的矿山和工厂带来订单，也把工人送往北方的美国农场。7月，执政党候选人米格尔·阿莱曼将带着一份工业计划竞选总统。工业赚来的钱，村庄能分到一份吗？"
+ },
+ "MGL_FLAVOR_TEXT": {
+  "en": "In October Mongolians voted to confirm the independence they have had in practice since 1921, and China has promised to accept the result. Marshal Choibalsan rules with Soviet help. The monasteries have been destroyed, and most of the people are herders. How independent can a country be with the Soviet Union for its only partner?",
+  "zh": "10月，蒙古人投票确认了自1921年以来事实上已享有的独立，中国也答应接受投票结果。乔巴山元帅在苏联的帮助下统治。寺院已被摧毁，大多数人是牧民。一个只有苏联这一个伙伴的国家，能有多独立？"
+ },
+ "MLD_FLAVOR_TEXT": {
+  "en": "The Maldives are a sultanate under British protection, more than a thousand coral islands that live by fish and coconuts. The sultan chosen last year lives abroad, and a small circle of officials governs in his name. The war cut off the rice ships, and people went hungry. The British built a base on Addu Atoll that they no longer need. Is there still a use for a sultan?",
+  "zh": "马尔代夫是受英国保护的苏丹国，一千多座珊瑚岛靠鱼和椰子为生。去年选出的苏丹住在国外，由一小圈官员以他的名义执政。战争切断了运米船，人们挨了饿。英国人在阿杜环礁修建的基地，他们如今已不再需要。苏丹还有什么用处吗？"
+ },
+ "MOR_FLAVOR_TEXT": {
+  "en": "Morocco has been a French protectorate since 1912, with the north under Spain. Moroccan soldiers fought for France in Italy and on the Rhine. The new Istiqlal party asked for independence in 1944, and its leaders were arrested. Sultan Mohammed V listens to them, while the settlers and the great chiefs hold to France. Which side will the Sultan choose in public?",
+  "zh": "摩洛哥自1912年起是法国的保护国，北部则归西班牙管辖。摩洛哥士兵为法国在意大利和莱茵河畔作战。新成立的独立党在1944年要求独立，领导人随即被捕。苏丹穆罕默德五世听取他们的意见，移民和大酋长们则依附法国。苏丹会公开选择哪一边？"
+ },
+ "NEP_FLAVOR_TEXT": {
+  "en": "The Rana family has held the office of prime minister by inheritance for a century, and the king is a figurehead in his palace. Great numbers of Gurkhas fought for Britain in the war and are now coming home. The Ranas have always leaned on the British in India, and the British are preparing to leave. Who will govern Nepal without them?",
+  "zh": "一百年来，首相一职由拉纳家族世袭，国王只是深居宫中的傀儡。大批廓尔喀人曾为英国作战，如今正陆续返乡。拉纳家族一向倚靠在印度的英国人，而英国人正准备离开。没有他们，谁来治理尼泊尔？"
+ },
+ "NET_FLAVOR_TEXT": {
+  "en": "The last winter of the occupation starved the Dutch cities, and the sea was let in over whole polders. Ports, bridges and railways have to be rebuilt. On the other side of the world Indonesia has declared itself a republic, and most people in the Netherlands believe the country can't recover without the Indies. Can The Hague pay for a war to get them back?",
+  "zh": "占领的最后一个冬天让荷兰的城市陷入饥馑，海水被放进了整片整片的圩田。港口、桥梁和铁路都有待重建。在世界的另一边，印度尼西亚已宣布成立共和国，而大多数荷兰人相信，没有东印度，国家就无法复苏。海牙付得起一场夺回它们的战争吗？"
+ },
+ "NEW_FLAVOR_TEXT": {
+  "en": "Newfoundland ran out of money in the 1930s and gave up its parliament, and a commission sent from London has governed it since 1934. American and Canadian bases brought work during the war, and the treasury is full again. Britain has announced that an elected convention will discuss the future. Will Newfoundland govern itself, keep the commission or join Canada?",
+  "zh": "纽芬兰在20世纪30年代耗尽了钱财，放弃了自己的议会，自1934年起由伦敦派来的一个委员会治理。战争期间，美国和加拿大的基地带来了工作，国库重又充盈。英国已宣布，将由一个选举产生的国民会议讨论未来。纽芬兰会自行治理、保留委员会，还是加入加拿大？"
+ },
+ "NIC_FLAVOR_TEXT": {
+  "en": "Anastasio Somoza seized Nicaragua in 1936 with the National Guard, which he still commands, and has grown rich in office. Protests in 1944 made him promise not to run again, and Washington wants him to keep his word. The election is due in 1947. Will he really leave?",
+  "zh": "安纳斯塔西奥·索摩查1936年凭借国民警卫队夺取了尼加拉瓜，至今仍指挥着这支部队，并在任上发了财。1944年的抗议迫使他承诺不再参选，华盛顿也希望他信守诺言。选举定于1947年举行。他真的会走吗？"
+ },
+ "NKO_FLAVOR_TEXT": {
+  "en": "Soviet troops entered Korea north of the 38th parallel in August and govern through people's committees. Kim Il Sung, who came home with them, leads the Communists here. The north has the dams, mines and chemical works that Japan built, and the south has most of the rice. Will the two halves be put together again, and by whom?",
+  "zh": "8月，苏联军队进入朝鲜三十八度线以北，通过人民委员会施政。随他们一同归来的金日成领导着这里的共产党人。北方有日本修建的水坝、矿山和化工厂，南方则出产大部分稻米。两半国土还会重新合在一起吗？由谁来完成？"
+ },
+ "NOR_FLAVOR_TEXT": {
+  "en": "Norway lost half its merchant fleet in the war, and the retreating Germans burned its far north. The Labour Party won a majority in October, and Einar Gerhardsen means to rebuild the country by plan. The Soviet troops who freed the north have gone home. Can Norway stay on good terms with all of the victors?",
+  "zh": "挪威在战争中失去了一半商船队，撤退的德国人又烧毁了它的极北地区。工党在10月赢得多数席位，埃纳尔·格哈德森打算按计划重建国家。解放北部的苏联军队已经回国。挪威能与所有战胜国都保持良好关系吗？"
+ },
+ "NZL_FLAVOR_TEXT": {
+  "en": "New Zealanders fought in Greece, North Africa, Italy and the Pacific. Peter Fraser's Labour government has built state houses and brought in free hospitals and pensions, and Britain buys all the butter, lamb and wool that the farms can send. The war showed that New Zealand's safety depends on the United States as well. Can it have both as friends?",
+  "zh": "新西兰人曾在希腊、北非、意大利和太平洋作战。彼得·弗雷泽的工党政府建造了公共住房，推行了免费医院和养老金，而农场能运出多少黄油、羊肉和羊毛，英国就买多少。战争表明，新西兰的安全也取决于美国。它能同时与两国为友吗？"
+ },
+ "OMA_FLAVOR_TEXT": {
+  "en": "Sultan Said bin Taimur holds Muscat, the coast and Dhofar, while the interior obeys an Imam of its own. The state was deep in debt when he inherited it in 1932, and hard saving and British payments have cleared it. His treaties tie him closely to Britain. He wants the interior back, and any oil that lies under it. Can he take it?",
+  "zh": "苏丹赛义德·本·泰穆尔控制着马斯喀特、沿海地区和佐法尔，内陆则服从自己的伊玛目。他1932年继位时，国家债台高筑，靠着厉行节俭和英国的拨款才还清。他签订的条约把他同英国紧紧绑在一起。他想收回内陆，以及地下可能蕴藏的石油。他能拿到吗？"
+ },
+ "PCN_FLAVOR_TEXT": {
+  "en": "From Yan'an the Chinese Communists govern tens of millions of people in the villages of the north, and their troops have hurried into Manchuria. They have a large army, few cities and hardly any industry. Mao Zedong has been to Chongqing to talk with Chiang Kai-shek, while both sides moved their armies. Is there room in China for two governments?",
+  "zh": "中国共产党人从延安治理着北方农村的数千万人，他们的军队已赶往满洲。他们有庞大的军队，却只有寥寥几座城市，几乎没有工业。毛泽东曾到重庆与蒋介石会谈，而双方同时都在调动军队。中国容得下两个政府吗？"
+ },
+ "PER_FLAVOR_TEXT": {
+  "en": "Britain and the Soviet Union occupied Iran in 1941 to open a road to Russia, and sent its shah into exile. His young son Mohammad Reza has the throne and little power. Soviet troops are still in the north, where Tabriz has set up a government of its own. The oil of Abadan earns more for its British owners than for Iran. Can Tehran get its country back?",
+  "zh": "1941年，英国和苏联占领伊朗，以打通一条通往俄国的道路，并把国王送上流亡之路。他年轻的儿子穆罕默德·礼萨得到了王位，却没有多少权力。苏联军队仍在北部，大不里士在那里成立了自己的政府。阿巴丹的石油为英国业主赚的钱比为伊朗赚的还多。德黑兰能收回自己的国家吗？"
+ },
+ "PEU_FLAVOR_TEXT": {
+  "en": "President Bustamante was elected in 1945 with the votes of APRA, a mass party that Peru's governments had banned for years. APRA leads in Congress and wants more than he will give. The sugar and cotton planters of the coast distrust them both, and so does the army. Can he govern between them?",
+  "zh": "布斯塔曼特总统在1945年靠阿普拉党的选票当选，这个群众性政党曾被秘鲁历届政府取缔多年。阿普拉党在国会中居于领先，想要的比他愿意给的更多。沿海的甘蔗和棉花种植园主对两者都不信任，军队也是如此。他能夹在他们中间执政吗？"
+ },
+ "PHI_FLAVOR_TEXT": {
+  "en": "Manila was destroyed in the fighting of 1945, and Washington has promised the Philippines independence on July 4 of this year. Before that comes an election between President Osmeña and Manuel Roxas. The Huk guerrillas, who fought the Japanese, want land for the tenants of Luzon. American money and trade are needed to rebuild. How independent will the new country be?",
+  "zh": "马尼拉毁于1945年的战火，华盛顿已承诺让菲律宾在今年7月4日独立。在此之前，奥斯梅尼亚总统将与曼努埃尔·罗哈斯在选举中对决。曾同日本人作战的胡克游击队，要为吕宋的佃农争取土地。重建需要美国的资金和贸易。这个新国家会有多独立？"
+ },
+ "PNM_FLAVOR_TEXT": {
+  "en": "The canal cuts Panama in two, and the United States governs the ten-mile strip along it. American troops still hold more than a hundred sites outside the strip, lent for the length of the war. An assembly elected last year is writing a new constitution. Will Panama ask for its land back?",
+  "zh": "运河把巴拿马一分为二，沿岸十英里宽的地带由美国管辖。美国军队仍占用着地带以外的一百多处场地，这些场地是在战争期间借给他们的。去年选出的议会正在起草新宪法。巴拿马会要求收回自己的土地吗？"
+ },
+ "POL_FLAVOR_TEXT": {
+  "en": "Poland lost about a sixth of its people, and has been moved west: the Soviet Union keeps the east, and Poland has German land up to the Oder and the Neisse. Millions of people are on the move. Communists hold the key posts in the government, and Stanisław Mikołajczyk, back from London, leads the largest party. Will Poland get the free election it was promised at Yalta?",
+  "zh": "波兰失去了大约六分之一的人口，国土也被西移：苏联保留了东部，波兰则得到了直到奥得河和尼斯河的德国土地。千百万人正在迁徙。共产党人占据着政府中的关键职位，而从伦敦归来的斯坦尼斯瓦夫·米科瓦伊奇克领导着最大的政党。波兰会得到雅尔塔许诺给它的自由选举吗？"
+ },
+ "POR_FLAVOR_TEXT": {
+  "en": "António Salazar kept Portugal neutral, sold tungsten to both sides and let the Allies use bases in the Azores. In the autumn he allowed the opposition a few weeks of open meetings, then held an election with only his own list. Portugal holds colonies from Angola to Macau, and most of its people are poor. Can the regime outlive the age of dictators?",
+  "zh": "安东尼奥·萨拉查让葡萄牙保持中立，把钨卖给交战双方，并允许同盟国使用亚速尔群岛的基地。秋天，他准许反对派公开集会了几个星期，随后举行了只有他自己那份名单的选举。葡萄牙拥有从安哥拉到澳门的殖民地，而它的大多数人民都很贫穷。这个政权能活过独裁者的时代吗？"
+ },
+ "PRG_FLAVOR_TEXT": {
+  "en": "General Morínigo has ruled Paraguay since 1940 with the army and without parties. The country still carries the losses of the Chaco War, which it won from Bolivia in 1935. With the Axis beaten, his officers are divided over whether to let the parties return. Can they come back without a civil war?",
+  "zh": "莫里尼戈将军自1940年起靠军队统治巴拉圭，不要任何政党。国家仍背负着查科战争的损失，那是它1935年从玻利维亚手中赢下的战争。轴心国战败后，他的军官们在是否让政党回来的问题上意见分裂。政党能不经内战就回来吗？"
+ },
+ "QTR_FLAVOR_TEXT": {
+  "en": "Oil was found at Dukhan in 1940, and then the war closed the wells. The pearl trade had already failed, and many people have left Qatar to find work elsewhere. Sheikh Abdullah Al Thani, now in his sixties, rules under a British treaty and has handed much of the work to his son. When will the drillers come back, and who will be left to see it?",
+  "zh": "1940年，人们在杜汉发现了石油，随后战争关闭了油井。珍珠贸易在此之前就已垮掉，许多人离开卡塔尔，到别处谋生。谢赫阿卜杜拉·阿勒萨尼已六十多岁，依照与英国的条约统治，并把许多事务交给了儿子。钻井工人何时才会回来，那时还有谁留在这里亲眼看见？"
+ },
+ "RHS_FLAVOR_TEXT": {
+  "en": "Some eighty thousand white settlers rule Southern Rhodesia, a British colony that has governed itself since 1923. The war built up its factories and sold its tobacco, and more settlers are expected from Britain. The African majority is some twenty times larger and has almost no vote. Can a colony go on like this while the empire around it changes?",
+  "zh": "约八万名白人移民统治着南罗得西亚，这块英国殖民地自1923年起自行治理。战争壮大了它的工厂，卖出了它的烟草，预计还会有更多移民从英国到来。占多数的非洲人约为白人的二十倍，却几乎没有投票权。当周围的帝国正在改变时，一个殖民地还能这样继续下去吗？"
+ },
+ "ROM_FLAVOR_TEXT": {
+  "en": "Romania fought the war beside Germany until August 1944 and beside the Soviet Union after that, with heavy losses on both sides. King Michael, who led the change, wants Petru Groza's Communist-backed government gone and has stopped signing its laws. Reparations go east by the trainload, and prices are running wild. Can a king stand up to Moscow?",
+  "zh": "罗马尼亚在1944年8月以前与德国并肩作战，此后又站在苏联一边，在两边都损失惨重。领导了这次转向的国王米哈伊希望共产党支持的彼得鲁·格罗查政府下台，并已停止签署它的法律。赔款一列车一列车地运往东方，物价失去控制。一个国王能顶住莫斯科吗？"
+ },
+ "RUS_FLAVOR_TEXT": {
+  "en": "The Soviet Union carried the heaviest part of the war against Germany and lost more than twenty million people. Its western republics are in ruins. Joseph Stalin has the largest army in Europe, friendly governments from Poland to Bulgaria, and scientists at work on an atomic bomb. The alliance with Britain and the United States is wearing thin. Will he settle for what he holds?",
+  "zh": "苏联在对德战争中承担了最沉重的部分，失去了两千多万人。它西部的各加盟共和国一片废墟。约瑟夫·斯大林拥有欧洲最庞大的军队、从波兰到保加利亚的友好政府，还有正在研制原子弹的科学家。与英国和美国的联盟日渐淡薄。他会满足于手中所有的吗？"
+ },
+ "SAF_FLAVOR_TEXT": {
+  "en": "Jan Smuts took South Africa into the war and helped write the Charter of the United Nations. At home, the African majority is moving to the cities and has no say in the laws that divide the country by race. The National Party wants those laws made stricter, and an election is due by 1948. Which way will South Africa turn?",
+  "zh": "扬·史末资带领南非参战，并参与起草了《联合国宪章》。在国内，占多数的非洲人正迁入城市，对那些按种族分割国家的法律却没有发言权。国民党想让这些法律更加严厉，而选举最迟须在1948年举行。南非会转向哪一边？"
+ },
+ "SIA_FLAVOR_TEXT": {
+  "en": "Siam has taken back its old name, and the government that sided with Japan is gone. The Free Thai, who worked with the Allies, are signing a peace with Britain this New Year's Day, to be paid for in rice. France wants the land that Siam took in Laos and Cambodia in 1941. What will Siam give up to be forgiven?",
+  "zh": "暹罗恢复了旧名，投靠日本的政府已经下台。曾与同盟国合作的自由泰人，将在今年元旦同英国签订和约，代价以稻米支付。法国想要回暹罗1941年在老挝和柬埔寨夺取的土地。为了得到原谅，暹罗会放弃什么？"
+ },
+ "SKO_FLAVOR_TEXT": {
+  "en": "American troops govern Korea south of the 38th parallel, after thirty-five years of Japanese rule. The news that the Allies mean to put Korea under a trusteeship has brought angry crowds into the streets of Seoul. Syngman Rhee is home from exile, and dozens of parties are competing. Most farmers here are tenants. Who will speak for Korea?",
+  "zh": "日本统治三十五年之后，美国军队治理着朝鲜三十八度线以南的地区。同盟国打算对朝鲜实行托管的消息，让愤怒的人群涌上了汉城街头。李承晚已从流亡中归来，几十个政党正在相互竞争。这里的农民大多是佃农。谁来为朝鲜说话？"
+ },
+ "SPA_FLAVOR_TEXT": {
+  "en": "Francisco Franco won Spain's civil war with German and Italian help and kept out of the world war. Now those friends are gone, the United Nations will not have him, and exiles across the French border hope that the Allies will remove him. Food is rationed, the last harvest failed, and there is no money for imports. Can Spain live alone?",
+  "zh": "弗朗西斯科·佛朗哥在德国和意大利的帮助下打赢了西班牙内战，并置身于世界大战之外。如今那些朋友都已不在，联合国不肯接纳他，法国边境另一侧的流亡者盼着同盟国把他赶下台。食物实行配给，上一季歉收，也没有钱进口。西班牙能独自过活吗？"
+ },
+ "SUD_FLAVOR_TEXT": {
+  "en": "On paper Britain and Egypt own the Sudan together. In practice British officials govern it, and run the south almost as a separate country. Cairo wants the Sudan united with Egypt. Educated Sudanese are split between that union and independence, each with the backing of one of the two great religious orders. Which will they choose, if anyone asks them?",
+  "zh": "名义上，苏丹归英国和埃及共同所有。实际上，治理它的是英国官员，他们几乎把南部当作另一个国家来管理。开罗希望苏丹与埃及合并。受过教育的苏丹人在合并与独立之间分成两派，两大教团各支持其中一派。如果有人问他们，他们会选择哪一个？"
+ },
+ "SWE_FLAVOR_TEXT": {
+  "en": "Sweden stayed out of the war, and its factories, forests and iron mines are whole in a Europe that needs everything they make. Per Albin Hansson's Social Democrats now govern alone and plan better pensions and longer schooling. Sweden is lending to its neighbors and means to stay neutral. Will that be possible if Europe divides?",
+  "zh": "瑞典置身于战争之外，它的工厂、森林和铁矿完好无损，而欧洲正需要它们出产的一切。佩尔·阿尔宾·汉松的社会民主党如今单独执政，计划改善养老金并延长学校教育。瑞典正向邻国提供贷款，并打算保持中立。如果欧洲分裂，这还可能吗？"
+ },
+ "SWI_FLAVOR_TEXT": {
+  "en": "Switzerland did not fight, and its factories, railways and banks are untouched. The victors remember that it bought Germany's gold, and Swiss money in the United States is still frozen. Its four main parties share the government. How much will Switzerland pay to be on good terms with the victors, and can it stay neutral?",
+  "zh": "瑞士没有参战，它的工厂、铁路和银行毫发无损。战胜国记得它买过德国的黄金，瑞士在美国的资金至今仍被冻结。四个主要政党共同组成政府。为了与战胜国搞好关系，瑞士会付出多少，它又能否保持中立？"
+ },
+ "SYR_FLAVOR_TEXT": {
+  "en": "French guns shelled Damascus in May, and Britain stepped in to stop them. Syria has its own president, Shukri al-Quwatli, and expects the last foreign soldiers to leave this year. Landowners and city notables run his National Bloc, and the army is small and new. Emir Abdullah of Transjordan speaks of a Greater Syria under his own crown. Can Syria hold together?",
+  "zh": "5月，法国的大炮轰击了大马士革，英国出面制止。叙利亚有自己的总统舒克里·库阿特利，并期待最后一批外国士兵在今年离开。地主和城市名流主导着他的民族集团，军队则又小又新。外约旦的埃米尔阿卜杜拉谈论着一个由他自己加冕为王的大叙利亚。叙利亚能保持完整吗？"
+ },
+ "TAN_FLAVOR_TEXT": {
+  "en": "Tangier belongs to the Sultan of Morocco and is run by a committee of foreign powers. Spain seized it in 1940 and had to give it back in October. Taxes are low, any currency can be exchanged, and bankers, smugglers and spies all have business here. How long will the powers agree to share it?",
+  "zh": "丹吉尔属于摩洛哥苏丹，由外国列强组成的委员会管理。西班牙在1940年夺取了它，又不得不在10月交还。这里税率低，任何货币都能兑换，银行家、走私者和间谍都在此地做着生意。列强还会同意共享它多久？"
+ },
+ "TIB_FLAVOR_TEXT": {
+  "en": "Tibet has governed itself since 1912, though no great power has recognized it. The Dalai Lama is ten years old, and the regent Taktra governs with the monasteries and the noble families. The former regent, Reting, wants his office back. The army is small, and both of China's governments count Tibet as their land. Will Tibet be ready when China has settled its own quarrel?",
+  "zh": "西藏自1912年起自行治理，但没有任何列强承认它。达赖喇嘛十岁，摄政达扎与寺院和贵族家庭共同执政。前任摄政热振想夺回职位。军队规模很小，中国的两个政府都把西藏视为自己的土地。等中国平息了自己的纷争，西藏会准备好吗？"
+ },
+ "TNG_FLAVOR_TEXT": {
+  "en": "Queen Sālote Tupou III has ruled Tonga since 1918, under a treaty that leaves foreign affairs to Britain. The land belongs to the crown, and every man has a right to a plot of his own. American and New Zealand troops came and went in the war. Copra is nearly all that Tonga sells, and the population is growing. What happens when the plots run out?",
+  "zh": "自1918年起，萨洛特·图普三世女王一直统治着汤加，依照条约，外交事务交由英国处理。土地属于王室，每个男子都有权得到自己的一块地。战争期间，美国和新西兰的军队来了又走。汤加出售的几乎全是椰干，而人口正在增长。等到地块分完，会发生什么？"
+ },
+ "TRE_FLAVOR_TEXT": {
+  "en": "Trieste is a mostly Italian port with Slovene villages around it, and both Italy and Yugoslavia claim it. Tito's army took the city in May and held it for forty days. British and American troops govern it now, and the great powers are to decide where the border runs. Which country will Trieste belong to?",
+  "zh": "的里雅斯特是一座以意大利人为主的港口，周围是斯洛文尼亚人的村庄，意大利和南斯拉夫都声称拥有它。铁托的军队5月攻占该城，占据了四十天。如今由英国和美国军队治理，边界划在哪里则由列强决定。的里雅斯特将属于哪个国家？"
+ },
+ "TUN_FLAVOR_TEXT": {
+  "en": "Tunisia was a battlefield in 1943, and the French then deposed its popular Bey, Moncef. Habib Bourguiba, who leads the Neo Destour party, has slipped away to Cairo to find support abroad. French and Italian settlers hold much of the best land, and Tunisian workers are about to form a union federation of their own. Will France offer Tunisia anything?",
+  "zh": "突尼斯在1943年是战场，随后法国人废黜了深得人心的贝伊蒙塞夫。领导新宪政党的哈比卜·布尔吉巴已悄悄前往开罗，到国外寻求支持。法国和意大利移民占有大部分最好的土地，突尼斯工人即将成立自己的工会联合会。法国会给突尼斯任何东西吗？"
+ },
+ "TUR_FLAVOR_TEXT": {
+  "en": "Turkey kept a large army under arms and stayed neutral until the last months of the war. The Soviet Union now wants bases on the Straits and land in the east. President İnönü has ruled with a single party and has promised to let others stand, and four of its former members are founding one this month. Can Turkey face Moscow and hold a free election at the same time?",
+  "zh": "土耳其维持着一支庞大的军队，直到战争的最后几个月都保持中立。苏联如今想在土耳其海峡获得基地，还想要东部的土地。伊诺努总统靠一个政党统治，并已承诺让其他政党参选，该党的四名前党员将在本月创建一个新党。土耳其能一边顶住莫斯科，一边举行自由选举吗？"
+ },
+ "URU_FLAVOR_TEXT": {
+  "en": "Uruguay had an eight-hour day, a secular state and old-age pensions before much of Europe, and sales of wool and meat pay for them. The Colorado Party has governed for eighty years, and an election is due in November. What will Uruguay do if the world stops paying wartime prices?",
+  "zh": "乌拉圭比欧洲许多地方更早有了八小时工作制、世俗国家和养老金，而这一切靠出售羊毛和肉类来支付。红党已执政八十年，选举将于11月举行。如果世界不再支付战时的价格，乌拉圭该怎么办？"
+ },
+ "USA_FLAVOR_TEXT": {
+  "en": "The United States came out of the war with the world's strongest industry and its only atomic bombs. Harry Truman has been president for less than nine months. Millions of soldiers want to come home, prices are still held down by law, and there are occupations to run in Germany and Japan. Will America lead the world it helped to free, or go home?",
+  "zh": "美国走出战争时，拥有世界上最强大的工业和仅有的原子弹。哈里·杜鲁门就任总统还不到九个月。数百万士兵想要回家，物价仍靠法律压着，德国和日本的占领也有待管理。美国会领导这个它帮助解放的世界，还是会回家去？"
+ },
+ "VNM_FLAVOR_TEXT": {
+  "en": "Ho Chi Minh declared Vietnam's independence in Hanoi on September 2, and no other country has recognized it. A famine killed hundreds of thousands of people in the north last winter and spring. Chinese troops occupy the north, the French are back in the south, and the first election is five days away. Can Vietnam win its independence by talking?",
+  "zh": "9月2日，胡志明在河内宣布越南独立，还没有任何国家予以承认。去年冬春，一场饥荒在北方夺去了数十万人的生命。中国军队占领着北方，法国人回到了南方，距第一次选举只剩五天。越南能靠谈判赢得独立吗？"
+ },
+ "VNZ_FLAVOR_TEXT": {
+  "en": "Young officers and the Democratic Action party overthrew Venezuela's government in October. Rómulo Betancourt heads the junta, which has promised every adult a vote and the country a larger share of its oil. No country exports more oil, and most Venezuelans see little of the money. Will the officers accept what the voters choose?",
+  "zh": "10月，青年军官和民主行动党推翻了委内瑞拉政府。罗慕洛·贝坦科尔特领导着军政府，它承诺让每个成年人都有投票权，让国家从石油中得到更大的份额。没有哪个国家出口的石油比它多，而大多数委内瑞拉人几乎见不到这些钱。军官们会接受选民的选择吗？"
+ },
+ "XIN_FLAVOR_TEXT": {
+  "en": "The peoples of the Ili valley rose against Chinese rule in November 1944 with Soviet arms behind them, and proclaimed the East Turkestan Republic. It holds three districts of Xinjiang up to the Manas River, where the front has stood since September. Moscow now wants quiet, and an agreement with China is to be signed tomorrow. What will the republic get for its three districts?",
+  "zh": "1944年11月，伊犁河谷的各族人民在苏联武器的支持下起来反抗中国统治，并宣布成立东突厥斯坦共和国。它控制着新疆的三个专区，直抵玛纳斯河，战线自9月起就停在那里。莫斯科如今想要平静，与中国的一项协议定于明天签署。共和国能用它的三个专区换来什么？"
+ },
+ "YEM_FLAVOR_TEXT": {
+  "en": "Imam Yahya has ruled Yemen since the Ottomans left, and keeps it closed to foreigners and new ideas. He is in his seventies and approves the smallest expense himself. His son Ahmad commands in the south, and reformers in Aden have founded the Free Yemeni movement. Aden is British, and the Imam says it is his. Who will rule after him?",
+  "zh": "自奥斯曼人离开以后，伊玛目叶海亚一直统治着也门，把外国人和新思想挡在门外。他已七十多岁，连最小的开支也要亲自批准。他的儿子艾哈迈德在南方统兵，改革者则在亚丁创立了自由也门人运动。亚丁属于英国，伊玛目却说那是他的。在他之后，谁来统治？"
+ },
+ "YUG_FLAVOR_TEXT": {
+  "en": "Josip Broz Tito's partisans fought the occupiers and other Yugoslavs, and freed much of the country themselves. Around a million people died. The king has been deposed, and a federation of six republics was proclaimed in November. Tito is close to Moscow, wants Trieste, and is used to deciding for himself. How long will Stalin put up with that?",
+  "zh": "约瑟普·布罗兹·铁托的游击队既同占领者作战，也同其他南斯拉夫人作战，并亲手解放了国家的大部分地区。约有一百万人丧生。国王已被废黜，六个共和国组成的联邦在11月宣告成立。铁托与莫斯科关系密切，想要的里雅斯特，并且习惯自己拿主意。斯大林会容忍多久？"
+ }
+}
