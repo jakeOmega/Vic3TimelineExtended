@@ -101,6 +101,9 @@ class TestRecognition(unittest.TestCase):
         self.assertEqual(count, 1)
         self.assertIn("months = 2", EFFECTS["te_rec_refresh"])
 
+    def test_a_single_party_state_does_not_miss_the_vote(self):
+        self.assertIn("NOT = { has_law_or_variant = law_type:law_single_party_state }", TRIGGERS["te_rec_misses_vote"])
+
     def test_no_forced_year(self):
         # A forced pact outlives its requirements.
         self.assertNotIn("forced_duration", ACTIONS["te_rec_refuse_action"])

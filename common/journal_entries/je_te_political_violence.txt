@@ -1,17 +1,14 @@
 ﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md): the three meters, the
-# security doctrine and its Effort. Behind the Political Violence rule, te_ct_on (te_ct_triggers.txt). It opens in a
-# country with a group that hides or is armed, and stays open. With the rule off every inactive record is dropped, so
-# after it goes on again the net (te_ct_monthly_country) opens the entry.
+# security doctrine and its Effort. Behind te_ct_on (te_ct_triggers.txt), off for now. It opens in a country with a
+# group that hides or is armed, and stays open. No disable_evaluation while the switch is a constant: dropping every
+# inactive record would leave only the net (te_ct_monthly_country) to open the entry once it is on. When te_ct_on reads
+# its game rule again, put back disable_evaluation = { NOT = { te_ct_on = yes } }.
 je_te_political_violence = {
 	icon = "gfx/interface/icons/event_icons/je_te_political_violence.dds"
 	group = je_group_te_systems
 
 	activation_description = {
 		always = yes
-	}
-
-	disable_evaluation = {
-		NOT = { te_ct_on = yes }
 	}
 
 	is_shown_when_inactive = {

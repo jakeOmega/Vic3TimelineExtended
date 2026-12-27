@@ -1,14 +1,14 @@
 # Occupation play-test checklist
 
 `docs/systems/mod_systems/occupation.md`. **Off** (`te_occ_on = always = no`): set it to `yes` in the test copy only.
-In-game checks do not gate a merge. `grep TE_OCC debug.log` lists each enforced Regime Change and each end, with its
-months, Rooted and Consent.
+In-game checks do not gate a merge. `grep TE_OCC debug.log` lists each enforced Regime Change, the
+winner's answer, and each end with its months, Rooted and Consent.
 
 ## What only the game can settle
 
 | Question | How to see it | If not |
 |---|---|---|
-| Does our `on_enforced` run? | one `TE_OCC: Regime Change enforced` line for each goal enforced | `on_wargoal_enforced` runs too, but nothing we have read tells it which goal: compare the loser's laws before and after |
+| Is the winner asked, once at peace? | after `Regime Change enforced`, a line `is asked whether it stays`, then `stays` or `goes home`. Our `on_enforced` does run (2026-12-25, Britain on Siam) | no line at all: the loser's monthly pulse never saw the two at peace, or `te_occ_due` was lost |
 | Does it run when the target backs down in the play, and more than once for allies with the same goal? | the same line, with its date | nothing to do: the last winner to be noted is asked |
 | Does it run in mid-war, when a goal is taken by its timer, and is the goal then reversed? | a line dated before the peace, for a loser whose laws were given back | clear `te_occ_due` where the laws are not the winner's |
 | Is Resistance still there when the goal is enforced? | after a resisted war, Bitterness in the entry is below 0 | keep the level in the war's own monthly step |

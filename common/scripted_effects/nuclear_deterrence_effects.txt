@@ -4815,6 +4815,29 @@ nd_country_monthly_cleanup = {
 				remove_modifier = nd_crisis_programme_freeze
 				remove_variable = nd_crisis_freeze_untimed
 			}
+			# Both sides are told for half a year, by the top-bar alerts
+			# nd_freeze_over_ours and nd_freeze_over_theirs. The timed copy can
+			# have up to 20 days left here; the alerts wait for it to go. A
+			# freeze conceded before nd_crisis_freeze_by existed (2026-12-26)
+			# takes the issuer from our last crisis, if we yielded in it.
+			if = {
+				limit = {
+					NOT = { has_variable = nd_crisis_freeze_by }
+					has_variable = nd_crisis_last_opponent
+					var:nd_crisis_last_role ?= 2
+					var:nd_crisis_last_outcome ?= 1
+				}
+				set_variable = { name = nd_crisis_freeze_by value = var:nd_crisis_last_opponent }
+			}
+			save_scope_as = nd_freeze_over_self
+			var:nd_crisis_freeze_by ?= {
+				set_variable = { name = nd_freeze_over_of value = scope:nd_freeze_over_self days = 180 }
+			}
+			set_variable = { name = nd_freeze_over value = 1 days = 180 }
+			if = {
+				limit = { has_variable = nd_crisis_freeze_by }
+				remove_variable = nd_crisis_freeze_by
+			}
 		}
 	}
 	# Warheads unaccounted for that someone is paying to find

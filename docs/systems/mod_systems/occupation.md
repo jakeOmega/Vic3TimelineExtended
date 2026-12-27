@@ -126,9 +126,12 @@ What was rejected: *`has_law = var:X` is unproven.* Vanilla uses it (`peoples_sp
 
 ## What a game has shown
 
-One occupation opened by script (Haiti by the Dominican Republic, March 1946) ran its course: the entry, the AI's courses, a day
-named after 84 months, the end after 96 with the bad ending, and the modifiers it leaves for five and ten years. It had no
-accepting of laws yet. No Regime Change has been enforced in a test, so how one begins is still unproven.
+Two long 1946 games (2026-12-25) each opened one occupation by script, Haiti by the Dominican Republic. Both ran their course: the
+entry, the AI's courses, a day named, the bad ending, and the modifiers it leaves for five and ten years. The first ended after 96
+months at 0 Rooted, before laws could be accepted. The second, with that button, ended after 48 months at 27.
+
+A Regime Change was enforced once (Britain on Siam, May 1946), and **our `on_enforced` ran**. No occupation followed, and the log
+didn't say whether Britain was asked or chose to go home. It says so now (`TE_OCC` lines).
 
 ## Before switching it on
 

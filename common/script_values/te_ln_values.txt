@@ -212,3 +212,7 @@ te_ln_draft_size = {
 	divide = 1000
 	max = 1
 }
+# Country scope: for the log line of a refused aid treaty.
+te_ln_free_influence = {
+	value = influence
+}

@@ -30,10 +30,11 @@
 #      conquer_state, never a treaty port (`validate_target_not_treaty_port`):
 #      a treaty article holds that state, and moving its province would
 #      break it.
-#   5. No mirrored_wargoal block. `method = territorial` builds its retake goal
-#      from the goal's annexation, which a custom goal doesn't declare, so this
-#      goal is enforced only by capitulation or a peace deal, like the mod's
-#      other custom goal (te_colonial_independence).
+#   5. Holding the state enforces the goal mid-war, as for conquer_state
+#      (owner report, 2026-12-25: without a mirrored_wargoal block it never
+#      did). The method is `no_mirror`: `territorial` builds its retake goal
+#      from the goal's annexation, which a custom goal doesn't declare, so the
+#      loser gets no goal to take the shore back in the same war.
 #   6. Infamy is vanilla take_treaty_port's (the target state's
 #      state_infamy_value and the two subject multipliers), times the share of
 #      the state's provinces taken, never below a quarter
@@ -172,6 +173,10 @@ te_seize_strait = {
 		else = {
 			debug_log = "TE_SEIZE_STRAIT skipped: the target state changed hands before this goal was enforced holder=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
+	}
+
+	mirrored_wargoal = {
+		method = no_mirror
 	}
 
 	ai = {

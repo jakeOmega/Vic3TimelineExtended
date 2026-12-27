@@ -184,7 +184,7 @@ SECTIONS = {
         "te_demog_um_research",
         # The scientists, artists, stars and pioneers who live here (te_lum_bonus)
         "te_lum_scientists", "te_lum_artists", "te_lum_stars", "te_lum_pioneers", "te_lum_astronauts",
-        "te_lum_chief_physicist",
+        "te_lum_chief_physicist", "te_lum_field_*",
         # The seat of the World Prize (te_wp_country_month)
         "te_wp_seat_here",
     ),
@@ -246,7 +246,7 @@ KEEP_IN_LIST = {
                 "player looks for what is being done to them, and covert_destabilization_resist shares its name "
                 "with the timed covert_destabilization_general",
     "te_jud_lc_*": "the landmark docket: each precedent's effects are on the National Politics tab's Landmark Cases "
-                   "section",
+                   "section, and it is switched off (te_jud_landmark_docket_on)",
     "gm_name_carrier_slot": "transient: while a monument's naming box is open",
     "cheaty": "debug",
     "ch_debug_funding_cap": "debug",
@@ -687,6 +687,8 @@ STATUS_ROWS = {
     },
 }
 
+_LUM_FIELD = "the luminaries' fields' own lines (te_lum_field_*), and each one's card in the Luminaries section"
+
 # Types the tab's modifiers carry that get no row, each with what shows them.
 NOT_A_ROW = {
     "building_group_bg_arts_throughput_add": "the artists who live here; the Luminaries section's Artists cell gives it",
@@ -728,6 +730,17 @@ NOT_A_ROW = {
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
     "state_trade_capacity_mult": "Common Trade's own line, and the Organizations window",
     "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
+    # What a luminary's field gives (te_lum_field_*)
+    "building_aerospace_industry_throughput_add": _LUM_FIELD,
+    "building_chemical_plant_throughput_add": _LUM_FIELD,
+    "building_group_bg_agriculture_throughput_add": _LUM_FIELD,
+    "building_tourism_industry_throughput_add": _LUM_FIELD,
+    "country_production_tech_research_speed_mult": _LUM_FIELD,
+    "country_society_tech_research_speed_mult": _LUM_FIELD,
+    "state_assimilation_mult": _LUM_FIELD,
+    "state_colony_growth_speed_mult": _LUM_FIELD,
+    "state_mortality_mult": _LUM_FIELD,
+    "state_death_cause_inf_mult": "script-only: names the cause a mortality line counts under in Causes of Death",
     # A broadly skilled public (te_demog_sk_public_*)
     "building_group_bg_manufacturing_throughput_add": "the skilled public's own lines, and the Skills section's hovers",
     "building_training_rate_mult": "the skilled public's own lines, and the Skills section's hovers",

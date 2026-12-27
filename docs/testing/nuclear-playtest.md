@@ -73,6 +73,10 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 
 142. **AI offers and answers.** Over an observer run with accidental launches, each `action=exchange_proposal_asked` is followed by a launcher's `choice_nuclear_incident.71.*` and, unless it chose war, the victim's `choice_nuclear_incident.70.*`; full terms are accepted more often than plain ones, and each acceptance of them logs `action=exchange_terms_honored`. For one of those, check that the launcher's treasury fell and the victim's rose: a payment that failed would show neither side anything.
 
+## The freeze-over alerts (2026-12-26)
+
+144. **Both sides hear that a freeze ended.** During a conceded program freeze, set the frozen country's `nd_crisis_freeze_months` to 1 and remove `nd_crisis_programme_freeze`. Within about five weeks the frozen country sees the green Our Nuclear Freeze Has Ended, which goes when its program is funded, and the country that forced the freeze sees the yellow A Nuclear Freeze Has Ended, naming it.
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |

@@ -6,12 +6,14 @@
 # is the subject; a country the computer plays is "computer" in the comments.
 # ============================================================================
 
-# THE ONE SWITCH, the Frontier AI Race rule: the journal entry, the monthly count,
-# its modifiers and the laws' lines all read it. Written against the disabled
-# setting, so that a game begun before the rule existed runs the system.
+# THE ONE SWITCH, off for the next release (owner, 2026-12-25): the journal entry,
+# the monthly count, its modifiers and the laws' lines all read it. To switch it
+# on, put its game rule back (commented out in extra_game_rules.txt) and read that
+# here, against the disabled setting, so that a game begun before the rule runs
+# the system: NOT = { has_game_rule = te_frontier_ai_disabled }
 # Scope: any
 te_fai_on = {
-	NOT = { has_game_rule = te_frontier_ai_disabled }
+	always = no
 }
 
 # The monthly count runs here. Not in a running revolution: the rebels' fresh

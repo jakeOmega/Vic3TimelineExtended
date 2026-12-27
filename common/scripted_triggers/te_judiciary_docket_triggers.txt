@@ -7,7 +7,7 @@
 # Politics tab draws no Landmark Cases section, and the monthly pulse takes away
 # what a save holds (te_jud_lc_monthly). Set it to always = yes to turn it on.
 te_jud_landmark_docket_on = {
-	always = yes
+	always = no
 }
 
 # The courts that can hear a landmark case: judges who decide by law, whom the

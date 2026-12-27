@@ -1,6 +1,6 @@
 # Proxy and asymmetric warfare play-test checklist
 
-`docs/systems/mod_systems/proxy_war.md`. On since 2026-12-24 (`te_proxy_war_on`).
+`docs/systems/mod_systems/proxy_war.md`. Switched off for the next release (2026-12-25), so set it to `always = yes` on a scratch copy to test (`te_proxy_war_on`).
 In-game checks do not gate a merge.
 
 ## Self-checks

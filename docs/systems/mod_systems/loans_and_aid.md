@@ -44,9 +44,9 @@ The entry (Loans Between Governments) has three buttons. **Pay It Off** needs th
 
 ## The Aid
 
-`te_economic_aid` moves a twelfth of the year's sum (0.25% to 4% of the recipient's GDP) each month from the donor's treasury into the recipient's investment pool, or its treasury under a command economy. It stops in the donor's default. A treaty that holds nothing else is ended by the recipient's pulse when its term is up. The recipient is under the donor's leverage while it runs.
+`te_economic_aid` moves a twelfth of the year's sum (0.25% to 4% of the recipient's GDP) each month from the donor's treasury into the recipient's investment pool, or its treasury under a command economy. It stops in the donor's default. A treaty that holds nothing else is ended by the recipient's pulse when its term is up. The recipient is under the donor's leverage while it runs. The article costs the donor no influence: at 10 a treaty, a great power's AI, which keeps its influence spent, got only the first three of ten accepted offers through.
 
-**Announce an Aid Program** is a decision for a major power or better with debt under 25% of its limit, once in ten years. The donor picks war-hurt or indebted countries (2.5% of their GDP a year) or its friends (1.5%); up to 20 are asked, the poorest first, until a year of the offers would pass 1% of the donor's GDP. Each yes is its own four-year treaty. The AI donor gives only this way and never proposes the article.
+**Announce an Aid Program** is a decision for a major power or better with debt under 25% of its limit, once in ten years. The donor picks war-hurt or indebted countries (2.5% of their GDP a year) or its friends (1.5%); up to 20 are asked, the poorest first, until a year of the offers would pass 1% of the donor's GDP. A country the engine wouldn't let the donor sign with (`can_create_treaty`) isn't asked. Each yes is its own four-year treaty. The AI donor gives only this way and never proposes the article.
 
 ## A Companion Mod's Starting Loans
 

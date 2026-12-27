@@ -42,7 +42,9 @@ te_occ_note_regime_change = {
 				remove_variable = te_occ_new_bitter
 			}
 		}
-		debug_log = "TE_OCC: Regime Change enforced on [SCOPE.sCountry('target_country').GetNameNoFormatting] by [SCOPE.sCountry('te_occ_winner').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		# A saved scope's name can print blank, so each country prints its own (log-triage lessons, 2026-11-17).
+		debug_log = "TE_OCC: Regime Change enforced by [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		scope:target_country = { debug_log = "TE_OCC: Regime Change enforced on [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	}
 }
 
@@ -74,9 +76,13 @@ te_occ_ask_winner = {
 			te_occ_break = yes
 			remove_variable = te_occ_due
 			save_scope_as = te_occ_l
-			scope:te_occ_w = { trigger_event = { id = te_occ.1 popup = yes } }
+			scope:te_occ_w = {
+				debug_log = "TE_OCC: [THIS.GetCountry.GetNameNoFormatting] is asked whether it stays date=[TimeKeeper.GetCurrentDate.GetString]"
+				trigger_event = { id = te_occ.1 popup = yes }
+			}
 		}
 		else = {
+			debug_log = "TE_OCC: nobody is asked about [THIS.GetCountry.GetNameNoFormatting]: it is held already, or can't be date=[TimeKeeper.GetCurrentDate.GetString]"
 			te_occ_drop_due = yes
 		}
 	}
@@ -382,7 +388,8 @@ te_occ_finish = {
 		set_variable = { name = te_occ_result value = 2 days = te_occ_result_days }
 	}
 	set_variable = { name = te_occ_ended_by value = scope:te_occ_p days = te_occ_result_days }
-	debug_log = "TE_OCC: the occupation of [SCOPE.sCountry('te_occ_l').GetNameNoFormatting] by [SCOPE.sCountry('te_occ_p').GetNameNoFormatting] ends months=[SCOPE.sCountry('te_occ_l').MakeScope.Var('te_occ_months').GetValue|0] rooted=[SCOPE.sCountry('te_occ_l').MakeScope.Var('te_occ_rooted').GetValue|0] consent=[SCOPE.sCountry('te_occ_l').MakeScope.Var('te_occ_consent').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_OCC: the occupation of [THIS.GetCountry.GetNameNoFormatting] ends months=[THIS.GetCountry.MakeScope.Var('te_occ_months').GetValue|0] rooted=[THIS.GetCountry.MakeScope.Var('te_occ_rooted').GetValue|0] consent=[THIS.GetCountry.MakeScope.Var('te_occ_consent').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_occ_p = { debug_log = "TE_OCC: the occupier that leaves is [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	te_occ_clear = yes
 	trigger_event = { id = te_occ.4 days = 1 popup = yes }
 	scope:te_occ_p = { trigger_event = { id = te_occ.5 days = 1 popup = yes } }

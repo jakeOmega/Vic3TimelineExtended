@@ -791,61 +791,6 @@ on civilians it prosecutes the organization, bans it or protects the state,
 unless the organization's group governs, in which case it looks away and pays
 the costs.
 
-## Political violence
-
-The Political Violence journal entry opens once an extremist organization in
-your country is Underground or Armed, and it stays open. With Private Actors
-off, a political movement at 50% activism opens it. The organizations' own
-attacks work as described above. This entry is about everyone else: small cells
-that no organization controls, a frightened public, and what your answer costs.
-The same panel is a card on the
-[National Politics tab](01-introduction.md#the-national-politics-tab).
-
-It has three meters, each from 0 to 100.
-
-| Meter | What raises it | What it does |
-|---|---|---|
-| Threat | Organizations that hide or are armed, radicals, Resentment, money and networks from abroad, arms left over from a colonial war | Each month a cell attempts an attack with a chance of 0.12% for each point |
-| Public Fear | Attacks; it fades by 6% of itself a month | At 100, −15 Legitimacy and −40% tourism, and Extraordinary Powers cause a third of their Resentment |
-| Resentment | Intelligence, Extraordinary Powers, Emergency Measures and Sweeps; it fades by 3% of itself a month | At 100, 25 more Threat and more active political movements |
-
-An attempt is foiled at your Foil Chance or strikes an incorporated state, whose
-taxes, tourism and arrivals fall for a year. No attack is major before Dynamite.
-
-### Security doctrines
-
-You hold one doctrine and set its Effort from 0 to 3. Readiness then moves
-toward 33 for each level by 4 a month, and the doctrine works as far as it is
-ready. Changing the doctrine keeps 25% of your Readiness.
-
-| Doctrine | What a level gives | What a level costs | Best for |
-|---|---|---|---|
-| Protection | +8% Foil Chance, 15% less Fear from every attack, milder attacks | 0.1% of GDP a year | Living with a Threat you can't lower |
-| Intelligence | +12% Foil Chance, organizations exposed more often | 0.1% of GDP a year, 15 Authority, some Resentment (double under Guaranteed Liberties or Strong Privacy Rights) | Finding hidden organizations |
-| Extraordinary Powers | −10 Threat, +6% Foil Chance, ready in a few months | 40 Authority, much Resentment, and 3 Legitimacy under Right of Assembly or Protected Speech | A short emergency while Fear is high |
-| Reconciliation | −6 Threat, falling Resentment | 0.15% of GDP a year, and the approval of the Armed Forces, Landowners and Petite Bourgeoisie while Fear is 30 or more | The long run, once people are calm |
-
-Extraordinary Powers are the trap. They lower Threat at once, but kept for
-decades they build enough Resentment to give most of it back. Fear halves in
-about a year and Resentment in about two, so end them when Fear has gone.
-
-Attacks, foiled plots and quiet years bring events. Their answers trade the
-meters against each other, and some last a year or two: a government that says
-all is well, for example, is punished harder by the next attack.
-
-### Networks abroad
-
-Extremists of the same cause help each other across borders. If you have a
-militant organization of a cause, its hidden and armed groups in other countries
-add up to 20 Threat, and those in neighboring countries count twice. Networks
-reach further after Mass Media, Television Broadcasting and Social Media. The
-[Security Cooperation](09-diplomacy.md) treaty article takes 25% off for each
-partner and adds 3% to your Foil Chance, for up to three partners.
-
-The AI raises its Effort with the Threat. Autocratic governments prefer
-Intelligence and turn to Extraordinary Powers when people are afraid, and
-liberal ones prefer Reconciliation and Protection.
-
 ## What the Social Movements rule turns off
 
 With Social Movements Disabled, none of the five journal entries opens, so their

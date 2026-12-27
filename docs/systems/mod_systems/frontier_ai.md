@@ -9,11 +9,13 @@ keeping it under control. It fills the place the era 13 design reserved for supe
 made for the owner: [`2026-12-24-frontier-ai-risk-design.md`](../../superpowers/specs/2026-12-24-frontier-ai-risk-design.md).
 The panel was seen in game on 2026-12-24; what a long game does with it was not: [the in-game checks](../../testing/frontier-ai-playtest.md).
 
-**The rule.** On by default since 2026-12-24, behind the Frontier AI Race rule (`te_frontier_ai_rule`), read only through
-`te_fai_on` (`common/scripted_triggers/te_fai_triggers.txt`) against its disabled setting, so a game begun before the
-rule runs the system. The journal entry, the monthly count and the laws' lines all read it. Switched off mid-game, the
-entry ends, an inactive record is pruned, and `te_fai_monthly` clears each country's variables; switched on again,
-`te_entry_net` puts the entry back and every country starts from nothing.
+**The switch.** `te_fai_on` (`common/scripted_triggers/te_fai_triggers.txt`) is `always = no`: off for the next release
+(owner, 2026-12-25; it was on for a day from 2026-12-24). The journal entry, the monthly count and the laws' lines all read it. In a
+save that had it on the entry ends and `te_fai_monthly` clears each country's variables; switched on again,
+`te_entry_net` puts the entry back and every country starts from nothing. Its game rule, Frontier AI Race
+(`te_frontier_ai_rule`), is commented out in `extra_game_rules.txt`. To switch the system on, uncomment the rule (run
+`organize_loc.py`, which brings its texts back from `te_unused`), have `te_fai_on` read it against its disabled setting,
+so that a game begun before the rule runs the system, and put `disable_evaluation` back on the entry.
 
 **Files:** `te_fai_*` in `common/` (`scripted_triggers`, `script_values`, `scripted_effects`, `on_actions`,
 `static_modifiers`, `scripted_buttons`, `scripted_progress_bars`, `customizable_localization`, `game_concepts`),

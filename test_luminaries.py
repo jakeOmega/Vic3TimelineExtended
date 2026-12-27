@@ -164,9 +164,25 @@ class StarTest(unittest.TestCase):
         self.assertIn("#v 5%#!", LOC["te_lum_stand_tour_risk_tt"])
 
     def test_stars_are_counted_apart_from_the_learned(self):
-        self.assertNotIn("te_lum_all_kinds", block(VALUES, "te_lum_births"))
-        self.assertNotIn("star", block(VALUES, "te_lum_learned"))
-        self.assertIn("te_lum_n_star_value", block(VALUES, "te_lum_stars_born"))
+        for kind, reader in (("sci", "te_lum_births_sci"), ("art", "te_lum_births_art"), ("star", "te_lum_stars_born")):
+            self.assertIn(f"te_lum_left_{kind}", block(VALUES, reader))
+            self.assertIn(f"te_lum_over_{kind} >= 1", block(VALUES, f"te_lum_left_{kind}"))
+            self.assertIn(f"value = te_lum_n_{kind}_value", block(VALUES, f"te_lum_over_{kind}"))
+
+    def test_room_grows_by_steps_that_cost_more_each_time(self):
+        steps = [int(n) for n in re.findall(r"te_lum_literate >= (\d+)", block(VALUES, "te_lum_room_now"))]
+        self.assertEqual(len(steps), 5)
+        gaps = [b - a for a, b in zip([0] + steps, steps)]
+        self.assertEqual(gaps, sorted(set(gaps)))
+        millions = [n // 1_000_000 for n in steps]
+        for room, n in enumerate(millions, 1):
+            self.assertIn(f"#v {room}#! at {n} million", LOC["concept_te_lum_room_desc"])
+        for key in ("te_lum_ov_next_tt", "te_lum_ov_star_next_tt", "te_lum_why_field", "te_lum_why_star_field"):
+            self.assertIn("[concept_te_lum_room]", LOC[key], key)
+        guide = re.sub(r"\s+", " ", (ROOT / "docs/player_guide/11-influence.md").read_text(encoding="utf-8"))
+        self.assertIn("one at {} million, two at {} million, three at {} million, four at {} million and five at {} million"
+                      .format(*millions), guide)
+        self.assertIn("te_lum_rm value = te_lum_room_now", block(EFFECTS, "te_lum_world_year"))
 
     def test_an_athlete_retires_after_the_list_is_made_without_them(self):
         month = block(EFFECTS, "te_lum_world_month")
@@ -192,6 +208,14 @@ class PioneerTest(unittest.TestCase):
         for figure in ("+10%", "+2%", "+6%"):
             self.assertIn(figure, LOC["te_lum_effect_astro_first"])
 
+    def test_the_next_attempt_gives_the_figures_and_no_fame(self):
+        for figure in ("now", "top", "floor"):
+            self.assertIn(f"ScriptValue('te_lum_fame_{figure}')", LOC["te_lum_stand_fame_tt"])
+        for figure in ("now", "floor"):
+            self.assertIn(f"ScriptValue('te_lum_fame_{figure}')", LOC["te_lum_stand_thanks_tt"])
+        for key in ("te_lum_stand_fame_tt", "te_lum_stand_thanks_tt", "te_lum_ov_pio_tt", "character_role_te_pioneer_desc"):
+            self.assertNotRegex(LOC[key].lower(), r"\bfame\b(?!_)|\bheight\b", key)
+
     def test_a_yearly_chance_behind_a_one_percent_roll_stays_under_100(self):
         self.assertLessEqual(constant("te_lum_fly_max") / 0.12, 100)
 
@@ -216,6 +240,59 @@ class PioneerTest(unittest.TestCase):
     def test_an_office_holder_stays(self):
         self.assertIn("te_lum_in_office = yes", block(EFFECTS, "te_lum_weigh"))
         self.assertIn("te_lum_in_office = yes", block(EFFECTS, "te_lum_offer_answer"))
+
+
+class FieldTraitTest(unittest.TestCase):
+    TRAITS = (ROOT / "common/character_traits/te_luminary_traits.txt").read_text(encoding="utf-8-sig")
+    WORDS = block(script("common/customizable_localization/te_lum_custom_loc.txt"), "te_lum_job_word")
+    JOBS = {name: job for job, name in re.findall(r"te_lum_job \?= (\d+) \} localization_key = te_lum_job_(\w+)",
+                                                  re.sub(r"\s+", " ", WORDS))}
+
+    def test_every_field_has_a_trait_with_its_icon_and_text(self):
+        self.assertEqual(len(self.JOBS), 19)
+        self.assertEqual(set(re.findall(r"(?m)^te_lum_trait_(\w+) = \{", self.TRAITS)), set(self.JOBS))
+        given = dict(re.findall(r"JOB = (\d+) K = (\w+)", block(EFFECTS, "te_lum_trait_give")))
+        self.assertEqual({name: job for job, name in given.items()}, self.JOBS)
+        cleared = set(re.findall(r"remove_trait = te_lum_trait_(\w+)", block(EFFECTS, "te_lum_trait_clear")))
+        self.assertEqual(cleared, set(self.JOBS))
+        for name in self.JOBS:
+            icon = f"gfx/interface/icons/character_trait_icons/te_lum_trait_{name}.dds"
+            self.assertIn(icon, self.TRAITS)
+            if (ROOT / "gfx/interface").is_dir():  # CI's test jobs check out no pictures
+                self.assertTrue((ROOT / icon).exists(), icon)
+            self.assertEqual(LOC[f"te_lum_trait_{name}"], "Luminary: " + LOC[f"te_lum_job_{name}"])
+
+    def test_each_field_gives_what_its_text_says(self):
+        """The astronaut's is te_lum_astronauts, which every reader of the Space Race already has."""
+        modifiers = script("common/static_modifiers/extra_modifiers.txt")
+        fields = set(self.JOBS) - {"astronaut"}
+        for reader, pattern in (("te_lum_field_count", r"K = (\w+)"), ("te_lum_field_bonuses", r"K = (\w+)"),
+                                ("te_lum_field_forget", r"te_lum_fd_(\w+)")):
+            self.assertEqual(set(re.findall(pattern, block(EFFECTS, reader))), fields)
+        sizes = dict(re.findall(r"te_lum_job \?= (\d+) \} value = (-?\d+)",
+                                re.sub(r"\s+", " ", block(VALUES, "te_lum_field_size"))))
+        for name in fields:
+            kind, value = re.search(r"(\w+_(?:mult|add)) = (-?[\d.]+)", block(modifiers, f"te_lum_field_{name}")).groups()
+            whole = name == "athlete"
+            size = int(value) if whole else round(float(value) * 100)
+            self.assertEqual(int(sizes[self.JOBS[name]]), size, name)
+            figure = f"{size:+d}{'' if whole else '%'}#! ${kind}$"
+            self.assertIn(figure, LOC[f"te_lum_trait_{name}_desc"])
+            self.assertIn(f"${kind}$", LOC[f"te_lum_field_gives_{name}"])
+
+
+class OursListTest(unittest.TestCase):
+    def test_the_list_folds_and_its_header_still_says_who_is_leaving(self):
+        gui = (ROOT / "gui/te_luminaries.gui").read_text(encoding="utf-8-sig")
+        header = gui.index('text = "te_lum_ours_header"')
+        fold = gui.index("Not( GetVariableSystem.Exists('te_lum_ours_closed') )", header)
+        listed = gui.index("datamodel = \"[Country.MakeScope.GetList('te_lum_mine')]\"")
+        window = gui.index("GetVariableSystem.Set('te_popup', 'luminaries')")
+        self.assertLess(fold, listed)
+        self.assertLess(listed, window)
+        between = gui[gui.rindex("flowcontainer = {", 0, fold):gui.index("### Never for an observer", listed)]
+        self.assertEqual(between.count("{"), between.count("}"))
+        self.assertIn("te_lum_ours_leaving_line", LOC["te_lum_ours_header"])
 
 
 class PublicStandTest(unittest.TestCase):
@@ -277,9 +354,14 @@ class PulseTest(unittest.TestCase):
         """A multiplier is read against ROOT, and the global pulses have none."""
         names = re.findall(r"(?m)^(\w+) = \{", EFFECTS)
         adds = [n for n in names if "add_modifier = {" in block(EFFECTS, n)]
-        self.assertEqual(adds, ["te_lum_bonus"])
+        self.assertEqual(adds, ["te_lum_bonus", "te_lum_field_bonus"])
         self.assertEqual([n for n in names if re.search(r"te_lum_bonus = \{ K", block(EFFECTS, n))],
                          ["te_lum_country_month"])
+        # The teardown calls it with nothing counted, so it only takes the old ones off.
+        self.assertEqual([n for n in names if "te_lum_field_bonuses = yes" in block(EFFECTS, n)],
+                         ["te_lum_country_month", "te_lum_country_teardown"])
+        teardown = block(EFFECTS, "te_lum_country_teardown")
+        self.assertLess(teardown.index("te_lum_field_forget = yes"), teardown.index("te_lum_field_bonuses = yes"))
         self.assertEqual(ON_ACTIONS.count("te_lum_country_month = yes"), 1)
         self.assertIn("te_lum_country_month = yes", block(ON_ACTIONS, "te_lum_country_month_on_action"))
 
@@ -305,7 +387,7 @@ class PulseTest(unittest.TestCase):
         for name in ("te_lum_n_sci", "te_lum_n_art", "te_lum_b_sci", "te_lum_b_art", "te_lum_alert", "te_lum_ofr_n",
                      "te_lum_rank", "te_lum_p", "te_lum_sci", "te_lum_n_star", "te_lum_b_star", "te_lum_athlete", "te_lum_ps",
                      "te_lum_f_film", "te_lum_f_song", "te_lum_f_sport", "te_lum_n_pio", "te_lum_b_pio", "te_lum_b_astro",
-                     "te_lum_pa", "te_lum_exp_c", "te_lum_exp_n"):
+                     "te_lum_pa", "te_lum_rm", "te_lum_exp_c", "te_lum_exp_n"):
             with self.subTest(variable=name):
                 self.assertRegex(teardown, rf"remove_variable = {name}\b")
         for name in ("te_lum_mine", "te_lum_gone", "te_lum_rows"):

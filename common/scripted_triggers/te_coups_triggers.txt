@@ -147,9 +147,10 @@ te_rec_other_camp = {
 	}
 }
 
-# We vote. It came by force, and nobody votes there.
+# We vote, for more than one party. It came by force, and nobody votes there.
 te_rec_misses_vote = {
 	country_has_voting_franchise = yes
+	NOT = { has_law_or_variant = law_type:law_single_party_state }
 	$TARGET$ = {
 		has_variable = te_rec_new
 		country_has_voting_franchise = no

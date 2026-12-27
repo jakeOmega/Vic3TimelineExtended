@@ -457,7 +457,7 @@ class RuleEndTreeTest(unittest.TestCase):
             with self.subTest(file=rel, entry=entry.key):
                 self.assertEqual(rule_end_problems(entry, triggers, lines, comments), [])
         merges = len(cfg.MERGES)
-        self.assertEqual(checked, 27 + merges)
+        self.assertEqual(checked, 25 + merges)
         self.assertEqual(exempt, 1 + merges, "the culture merges and the interstellar probe's transit outlive their rule")
 
 

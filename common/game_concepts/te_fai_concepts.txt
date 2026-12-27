@@ -1,5 +1,14 @@
-﻿# The Frontier AI Race (docs/systems/mod_systems/frontier_ai.md)
-concept_te_fai_capability = {}
-concept_te_fai_control = {}
-concept_te_fai_control_gap = {}
-concept_te_fai_alarm = {}
+﻿# The Frontier AI Race (docs/systems/mod_systems/frontier_ai.md). Kept out of the
+# encyclopedia while its switch is off (test_hidden_while_off.py).
+concept_te_fai_capability = {
+	shown_in_encyclopedia = no
+}
+concept_te_fai_control = {
+	shown_in_encyclopedia = no
+}
+concept_te_fai_control_gap = {
+	shown_in_encyclopedia = no
+}
+concept_te_fai_alarm = {
+	shown_in_encyclopedia = no
+}

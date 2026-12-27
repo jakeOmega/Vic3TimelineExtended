@@ -129,6 +129,102 @@ te_lum_effect_line = {
 	}
 }
 
+# What their field gives, beside what their kind does (te_lum_gives_tt).
+te_lum_field_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { var:te_lum_job ?= 1 }
+		localization_key = te_lum_field_gives_physicist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 2 }
+		localization_key = te_lum_field_gives_chemist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 3 }
+		localization_key = te_lum_field_gives_biologist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 4 }
+		localization_key = te_lum_field_gives_mathematician
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 5 }
+		localization_key = te_lum_field_gives_physician
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 6 }
+		localization_key = te_lum_field_gives_engineer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 11 }
+		localization_key = te_lum_field_gives_novelist
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 12 }
+		localization_key = te_lum_field_gives_poet
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 13 }
+		localization_key = te_lum_field_gives_painter
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 14 }
+		localization_key = te_lum_field_gives_sculptor
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 15 }
+		localization_key = te_lum_field_gives_composer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 16 }
+		localization_key = te_lum_field_gives_playwright
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 17 }
+		localization_key = te_lum_field_gives_filmmaker
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 21 }
+		localization_key = te_lum_field_gives_filmstar
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 22 }
+		localization_key = te_lum_field_gives_singer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 23 }
+		localization_key = te_lum_field_gives_athlete
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 31 }
+		localization_key = te_lum_field_gives_explorer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 32 }
+		localization_key = te_lum_field_gives_aviator
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+
+# On the header of the list of ours, which may be folded: whether one is leaving.
+te_lum_ours_leaving_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_lum_alert }
+		localization_key = te_lum_ours_leaving
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+
 # How settled they are.
 # Where they come from, which a character without a home state cannot say.
 te_lum_kind_line = {

@@ -113,11 +113,18 @@ class ActTests(unittest.TestCase):
 
     def test_rehabilitation_does_the_same_for_the_player_and_the_ai(self):
         """Its infamy cut and modifier are written at both callers (two scripted effects fewer)."""
-        cut = "change_infamy = {"
+        cut = "change_infamy = ch_rehabilitation_infamy_change\n"
         self.assertEqual(read(SGUIS).count(cut), 1)
         self.assertEqual(read(EFFECTS).count(cut), 1)
         for text in (read(SGUIS), read(EFFECTS)):
             self.assertIn("add_modifier = { name = ch_rehabilitation years = 5 }", text)
+
+    def test_rehabilitation_removes_a_flat_amount_and_never_more_than_we_have(self):
+        self.assertRegex(read(VALUES), r"(?m)^ch_rehabilitation_infamy = 10$")
+        self.assertEqual(block(read(VALUES), "ch_rehabilitation_infamy_change").split()[3:-1],
+                         "value = infamy max = ch_rehabilitation_infamy multiply = -1".split())
+        loc = read(ROOT / "localization/english/te_journal_entries_l_english.yml")
+        self.assertIn("Up to #v 10#! infamy goes at once.", loc)
 
     def test_a_renaissance_halves_the_benchmark_and_doubles_establishment(self):
         self.assertRegex(block(read(MAIN_VALUES), "cultural_hegemony_benchmark_mult"),
@@ -164,6 +171,21 @@ class BlocActTests(unittest.TestCase):
         mods = read(MODIFIERS)
         self.assertIn("power_bloc_mandate_progress_mult = 0.25", block(mods, "ch_bloc_festival"))
         self.assertIn("state_migration_pull_mult = 0.25", block(mods, "ch_festival_capital"))
+
+
+class CostTextTests(unittest.TestCase):
+    """An act's tooltips print the Soft Power it will cost, not the formula (owner, 2026-12-27)."""
+
+    def test_each_act_prints_the_cost_it_charges(self):
+        actions = read(ACTIONS)
+        loc = read(ROOT / "localization/english/te_miscellaneous_l_english.yml")
+        for key in ("institute", "charm", "champion", "scholarships", "court"):
+            cost = f"ch_cost_{key}_target"
+            self.assertIn(f"change_variable = {{ name = ch_soft_power subtract = {cost} }}", actions)
+            for tooltip in (f"ch_act_{key}_pay_tt", f"ch_act_{key}_target_cost_tt"):
+                line = re.search(rf'(?m)^ {tooltip}:0 "(.*)"', loc).group(1)
+                self.assertIn(f"[SCOPE.ScriptValue('{cost}')|0]", line, tooltip)
+                self.assertNotIn("divided", line, tooltip)
 
 
 class InstituteTests(unittest.TestCase):

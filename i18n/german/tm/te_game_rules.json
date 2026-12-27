@@ -75,6 +75,10 @@
   "en": "Space Race",
   "de": "Wettlauf ins All"
  },
+ "rule_te_air_war_rule": {
+  "en": "Strategic Air War",
+  "de": "Strategischer Luftkrieg"
+ },
  "rule_te_batch_investment_rule": {
   "en": "Batched Private Investment",
   "de": "Gebündelte Privatinvestitionen"
@@ -502,6 +506,22 @@
  "setting_space_race_enabled_desc": {
   "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
   "de": "Die Journaleinträge des [concept_space_race] sind aktiv. [Concept('concept_great_power', 'Großmächte')] und [Concept('concept_major_power', 'Mittelmächte')] laufen über Meilensteine vom suborbitalen Flug bis zu interstellaren Sonden, in einem Tempo, das ihre Finanzierung bestimmt. Eine Kolonie bleibt bei der Macht, die sie gegründet hat."
+ },
+ "setting_te_air_war_disabled": {
+  "en": "Air War Disabled",
+  "de": "Luftkrieg deaktiviert"
+ },
+ "setting_te_air_war_disabled_desc": {
+  "en": "Aircraft only fight in battles. Turned off mid-game, every campaign ends within a month and bombed states recover.",
+  "de": "Flugzeuge kämpfen nur in Schlachten. Wird dies im laufenden Spiel abgeschaltet, endet jede Kampagne binnen eines Monats, und bombardierte Staaten erholen sich."
+ },
+ "setting_te_air_war_enabled": {
+  "en": "Air War Enabled",
+  "de": "Luftkrieg aktiviert"
+ },
+ "setting_te_air_war_enabled_desc": {
+  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
+  "de": "Länder im Krieg können Bomber gegen die Industrie, die Eisenbahnen oder die Städte eines Feindes schicken und müssen sich gegen dessen Bomber verteidigen. Die Angriffe beschädigen Staaten, töten Menschen und verändern, wie lange ein Land zu kämpfen bereit ist. Dies ist neu und wurde noch wenig gespielt."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",

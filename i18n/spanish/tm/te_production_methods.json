@@ -167,6 +167,10 @@
   "en": "AI-Optimized Operations",
   "es": "Operaciones optimizadas por IA"
  },
+ "pm_air_base": {
+  "en": "Air Base Operations",
+  "es": "Operaciones de base aérea"
+ },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "es": "Planta Jean-Luc Lagardère"
@@ -10030,6 +10034,10 @@
  "pmg_base_building_advanced_material_fabricator": {
   "en": "Advanced Material Fabricator",
   "es": "Fabricador de materiales avanzados"
+ },
+ "pmg_base_building_air_base": {
+  "en": "Base",
+  "es": "Base"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",

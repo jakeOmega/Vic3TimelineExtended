@@ -472,10 +472,10 @@ te_sg_ai_month = {
 	else_if = {
 		limit = {
 			te_sg_ai_promises_now = yes
-			any_scope_state = { te_sg_state_can_be_promised = yes }
+			any_scope_state = { te_sg_ai_state_next = yes }
 		}
 		ordered_scope_state = {
-			limit = { te_sg_state_can_be_promised = yes }
+			limit = { te_sg_ai_state_next = yes }
 			order_by = te_sg_ai_order
 			max = 1
 			save_scope_as = te_sg_place

@@ -1,12 +1,12 @@
 ﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md). Values: te_ct_values.txt;
 # effects: te_ct_effects.txt. The groups are Private Actors' organizations: this system reads them and never writes one.
 
-# THE SWITCH for the whole system, the Political Violence rule (te_political_violence_rule), on by default. Disabled, no
-# entry opens, no pulse computes, and the two older terror events (social_tensions_events.1,
-# society_technology_events.11) fire. Written against the disabled setting, so that a game begun before the rule existed
-# runs the system.
+# THE SWITCH for the whole system, off for the next release (owner, 2026-12-25): no entry opens, no pulse computes, and
+# the two older terror events (social_tensions_events.1, society_technology_events.11) fire. To switch it on, put its
+# game rule back (commented out in extra_game_rules.txt) and read that here, against the disabled setting, so that a
+# game begun before the rule runs the system: NOT = { has_game_rule = te_political_violence_disabled }
 te_ct_on = {
-	NOT = { has_game_rule = te_political_violence_disabled }
+	always = no
 }
 
 # Country scope: the entry's gate, read by its possible and by the net (te_ct_entry_due). A group that hides or is

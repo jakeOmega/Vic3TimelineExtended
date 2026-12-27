@@ -167,6 +167,10 @@
   "en": "AI-Optimized Operations",
   "ko": "AI 최적화 운영"
  },
+ "pm_air_base": {
+  "en": "Air Base Operations",
+  "ko": "공군 기지 운영"
+ },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "ko": "장뤼크 라가르데르 공장"
@@ -9434,6 +9438,10 @@
  "pmg_base_building_advanced_material_fabricator": {
   "en": "Advanced Material Fabricator",
   "ko": "첨단 소재 제조 시설"
+ },
+ "pmg_base_building_air_base": {
+  "en": "Base",
+  "ko": "기본"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",

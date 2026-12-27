@@ -627,6 +627,11 @@ hostile to; over any of the four only when nothing weightier divides you and its
 doctrine makes the threat more than a bluff. An AI won't concede forces next to
 you when that would end a treaty holding its alliance or defensive pact.
 
+When a program's ten-year freeze runs out, an alert at the top of the screen
+tells both sides, for up to six months. The country that was frozen sees a green
+one until it funds its program again, since the freeze leaves funding at zero.
+The country that forced the freeze sees a yellow one.
+
 ### Backing another country's demand
 
 A country already in a crisis can't be threatened by a second one, but a

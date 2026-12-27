@@ -6983,6 +6983,14 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "zh": "该地区的$building_space_forces_base$所培训的人员，用于为所有者的舰队配备船员、充当海军陆战队作战，以及为其殖民地的人员模块配备人手：每点舰队实力需要#v 100#!，每个陆战营或每个模块等级需要#v 1,000#!。即使地区被占领，他们也照常计入，因为他们已经在轨道上了。"
  },
+ "state_te_aw_base_add": {
+  "en": "Aircraft Battalions Served",
+  "zh": "可服务的飞机营数"
+ },
+ "state_te_aw_base_add_desc": {
+  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
+  "zh": "该地区的$building_air_base$在[concept_te_aw_campaign]中可为多少个营的飞机提供服务"
+ },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]城市家庭住房[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -7038,6 +7046,14 @@
  "state_yearly_cultural_acceptance_add_desc": {
   "en": "The amount of cultural acceptance gained each year for cultures with negative acceptance modifiers.",
   "zh": "对于带有负面接受度修正的文化，每年获得的文化接受度。"
+ },
+ "unit_combat_unit_type_bomber_aircraft_defense_mult_desc": {
+  "en": "A bonus or penalty to the [concept_defense] of [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] units",
+  "zh": "对[GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName]单位[concept_defense]的加成或惩罚"
+ },
+ "unit_combat_unit_type_bomber_aircraft_offense_mult_desc": {
+  "en": "A bonus or penalty to the [concept_offense] of [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] units",
+  "zh": "对[GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName]单位[concept_offense]的加成或惩罚"
  },
  "unit_combat_unit_type_jet_powered_fighters_defense_mult_desc": {
   "en": "A percentage bonus or penalty to the defense capability of Jet-Powered Fighters combat units",

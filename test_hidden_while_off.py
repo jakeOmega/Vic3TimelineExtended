@@ -17,11 +17,15 @@ SYSTEMS = {
     "te_spr_on": ("te_superpower_triggers.txt", r"spr_\w+|non_alignment"),
     "te_cease_fire_on": ("te_cease_fire_triggers.txt", r"cease_fire\w*|cfl_\w+"),
     "te_coup_on": ("te_coups_triggers.txt", r"army_coup|new_government"),
+    "te_ct_on": ("te_ct_triggers.txt", r"ct_\w+"),
+    "te_fai_on": ("te_fai_triggers.txt", r"fai_\w+"),
+    "te_leg_on": ("te_legislature_triggers.txt", r"legislature"),
     "te_occ_on": ("te_occupation_triggers.txt", r"occupation\w*|occ_\w+"),
 }
 # Behind game rules, off by default. A concept can't read a rule, so these systems have none.
 RULE_GATED = r"concept_te_(?:nz|io)_\w+"
-FILES = ("common/game_concepts/extra_concepts.txt", "common/game_concepts/te_price_controls_concepts.txt")
+FILES = ("common/game_concepts/extra_concepts.txt", "common/game_concepts/te_price_controls_concepts.txt",
+         "common/game_concepts/te_fai_concepts.txt")
 
 
 def _concepts():

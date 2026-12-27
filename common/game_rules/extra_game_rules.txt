@@ -805,33 +805,37 @@ te_luminaries_rule = {
 # from its next month. Switched off mid-game, the entry ends with its modifiers
 # and each country's next monthly pulse clears its figures (te_fai_clear); on
 # again, every country starts from nothing.
-te_frontier_ai_rule = {
-	default = te_frontier_ai_enabled
-
-	te_frontier_ai_enabled = {
-		flag = te_frontier_ai_enabled
-	}
-
-	te_frontier_ai_disabled = {
-		flag = te_frontier_ai_disabled
-	}
-}
+# OUT OF THE MENU while te_fai_on is off (2026-12-25), so that no rule does nothing.
+# Uncomment it when the system goes on; its texts are still in the localization.
+#te_frontier_ai_rule = {
+#	default = te_frontier_ai_enabled
+#
+#	te_frontier_ai_enabled = {
+#		flag = te_frontier_ai_enabled
+#	}
+#
+#	te_frontier_ai_disabled = {
+#		flag = te_frontier_ai_disabled
+#	}
+#}
 
 # Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md): small cells, Threat, Public
 # Fear and Resentment, and the security doctrines. On by default. Read only through te_ct_on (te_ct_triggers.txt),
 # written against the disabled setting, so a game begun before the rule runs it. Switched off mid-game, the entry ends
 # with its modifiers and figures (te_ct_close); on again, the net opens it anew where a group hides or is armed.
-te_political_violence_rule = {
-	default = te_political_violence_enabled
-
-	te_political_violence_enabled = {
-		flag = te_political_violence_enabled
-	}
-
-	te_political_violence_disabled = {
-		flag = te_political_violence_disabled
-	}
-}
+# OUT OF THE MENU while te_ct_on is off (2026-12-25), so that no rule does nothing. Uncomment it when the system goes
+# on; its texts are still in the localization.
+#te_political_violence_rule = {
+#	default = te_political_violence_enabled
+#
+#	te_political_violence_enabled = {
+#		flag = te_political_violence_enabled
+#	}
+#
+#	te_political_violence_disabled = {
+#		flag = te_political_violence_disabled
+#	}
+#}
 
 # Nationalization of foreign property (docs/systems/mod_systems/nationalization.md): the Foreign Property entry, notice
 # to an owner and its answer, the takeover of all it holds, compensation, and what its government does after. OFF by default until it has

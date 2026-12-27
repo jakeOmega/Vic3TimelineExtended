@@ -43,10 +43,7 @@ ch_soft_power_monthly = {
 					ch_possible_soft_power_act = { ACT = rehabilitation }
 				}
 				ch_soft_power_act = { ACT = rehabilitation }
-				change_infamy = {
-					value = infamy
-					multiply = ch_rehabilitation_infamy_share
-				}
+				change_infamy = ch_rehabilitation_infamy_change
 				if = {
 					limit = { has_modifier = ch_rehabilitation }
 					remove_modifier = ch_rehabilitation

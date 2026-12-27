@@ -34,6 +34,7 @@
 # te_lum_exp_c, te_lum_exp_n (the leader of the expedition under way, and how many
 # were completed when it left), te_lum_flew (our first flight has been marked), te_lum_mine (list,
 # in the panel's order), te_lum_gone (list, who left us), te_lum_uni, te_lum_arts,
+# te_lum_rm (its room for each kind, yearly), te_lum_fd_<field> (what each field here counts for),
 # te_lum_p, te_lum_sci, te_lum_ps (a star), te_lum_f_film, _song, _sport (yearly), te_lum_alert (who leaves soonest), te_lum_ofr_n,
 # and a player's te_lum_rows (the window's list) with its filter, order and
 # way of paying; te_lum_st_wait while its next public stand is some years off.
@@ -117,6 +118,7 @@ te_lum_world_year = {
 	every_country = {
 		limit = { NOT = { is_country_type = decentralized } }
 		set_variable = { name = te_lum_uni value = te_lum_uni_levels }
+		set_variable = { name = te_lum_rm value = te_lum_room_now }
 		set_variable = { name = te_lum_arts value = te_lum_art_levels }
 		set_variable = { name = te_lum_ws value = te_lum_weight_sci }
 		set_variable = { name = te_lum_wa value = te_lum_weight_art }
@@ -303,6 +305,7 @@ te_lum_retire = {
 	}
 	remove_variable = te_lum_job
 	remove_variable = te_lum_state
+	te_lum_trait_clear = yes
 	if = {
 		limit = { has_role = character_role_te_star }
 		remove_character_role = character_role_te_star
@@ -356,6 +359,7 @@ te_lum_job_check = {
 # country as scope:te_lum_home_c.
 te_lum_one_month = {
 	te_lum_job_check = yes
+	te_lum_trait_give = yes
 	if = {
 		limit = { has_variable = te_lum_no_m }
 		change_variable = { name = te_lum_no_m add = -1 }
@@ -814,7 +818,10 @@ te_lum_birth = {
 # the scope is not there, and until 2026-12-23 every star and aviator went
 # without a job (the 1935 save of a long run). Scope: country.
 te_lum_appears = {
-	scope:te_lum_new = { save_scope_as = te_lum_c }
+	scope:te_lum_new = {
+		save_scope_as = te_lum_c
+		te_lum_trait_give = yes
+	}
 	te_lum_count = yes
 	post_notification = te_lum_appeared
 }
@@ -937,6 +944,7 @@ te_lum_explorer = {
 		limit = { NOT = { has_role = character_role_te_pioneer } }
 		add_character_role = character_role_te_pioneer
 		set_variable = { name = te_lum_job value = 31 }
+		te_lum_trait_give = yes
 		set_variable = { name = te_lum_since value = te_history_month_index }
 		set_variable = { name = te_lum_here value = te_history_month_index }
 		set_variable = { name = te_lum_state value = 0 }
@@ -1226,6 +1234,7 @@ te_lum_count = {
 	set_variable = { name = te_lum_n_phys value = 0 }
 	set_variable = { name = te_lum_b_phys value = 0 }
 	remove_variable = te_lum_athlete
+	te_lum_field_forget = yes
 	if = {
 		limit = { has_variable_list = te_lum_mine }
 		clear_variable_list = te_lum_mine
@@ -1247,6 +1256,7 @@ te_lum_count = {
 			save_scope_as = te_lum_counting
 			scope:te_lum_counted = {
 				add_to_variable_list = { name = te_lum_mine target = scope:te_lum_counting }
+				te_lum_field_count = yes
 				if = {
 					limit = { scope:te_lum_counting = { has_role = character_role_te_scientist } }
 					te_lum_count_one = { K = sci }
@@ -1338,6 +1348,7 @@ te_lum_country_month = {
 			set_variable = { name = te_lum_b_phys value = 2 }
 		}
 		te_lum_bonus = { K = phys MOD = te_lum_chief_physicist }
+		te_lum_field_bonuses = yes
 		te_lum_stand = yes
 	}
 	# A star's part in the war ends with it.
@@ -1420,6 +1431,205 @@ te_lum_bonus = {
 		add_modifier = {
 			name = $MOD$
 			multiplier = var:te_lum_b_$K$
+		}
+	}
+}
+
+# ---- the fields -------------------------------------------------------------
+# Each field's trait, and its small bonus to the country its luminary lives in.
+# The trait for their job, if they lack it: when they appear, and monthly for
+# those of an older save. Scope: character.
+te_lum_trait_give = {
+	te_lum_trait_one = { JOB = 1 K = physicist }
+	te_lum_trait_one = { JOB = 2 K = chemist }
+	te_lum_trait_one = { JOB = 3 K = biologist }
+	te_lum_trait_one = { JOB = 4 K = mathematician }
+	te_lum_trait_one = { JOB = 5 K = physician }
+	te_lum_trait_one = { JOB = 6 K = engineer }
+	te_lum_trait_one = { JOB = 11 K = novelist }
+	te_lum_trait_one = { JOB = 12 K = poet }
+	te_lum_trait_one = { JOB = 13 K = painter }
+	te_lum_trait_one = { JOB = 14 K = sculptor }
+	te_lum_trait_one = { JOB = 15 K = composer }
+	te_lum_trait_one = { JOB = 16 K = playwright }
+	te_lum_trait_one = { JOB = 17 K = filmmaker }
+	te_lum_trait_one = { JOB = 21 K = filmstar }
+	te_lum_trait_one = { JOB = 22 K = singer }
+	te_lum_trait_one = { JOB = 23 K = athlete }
+	te_lum_trait_one = { JOB = 31 K = explorer }
+	te_lum_trait_one = { JOB = 32 K = aviator }
+	te_lum_trait_one = { JOB = 33 K = astronaut }
+}
+te_lum_trait_one = {
+	if = {
+		limit = {
+			var:te_lum_job ?= $JOB$
+			NOT = { has_trait = te_lum_trait_$K$ }
+		}
+		add_trait = te_lum_trait_$K$
+	}
+}
+# A luminary no longer. Scope: character.
+te_lum_trait_clear = {
+	if = {
+		limit = { has_trait = te_lum_trait_physicist }
+		remove_trait = te_lum_trait_physicist
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_chemist }
+		remove_trait = te_lum_trait_chemist
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_biologist }
+		remove_trait = te_lum_trait_biologist
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_mathematician }
+		remove_trait = te_lum_trait_mathematician
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_physician }
+		remove_trait = te_lum_trait_physician
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_engineer }
+		remove_trait = te_lum_trait_engineer
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_novelist }
+		remove_trait = te_lum_trait_novelist
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_poet }
+		remove_trait = te_lum_trait_poet
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_painter }
+		remove_trait = te_lum_trait_painter
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_sculptor }
+		remove_trait = te_lum_trait_sculptor
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_composer }
+		remove_trait = te_lum_trait_composer
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_playwright }
+		remove_trait = te_lum_trait_playwright
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_filmmaker }
+		remove_trait = te_lum_trait_filmmaker
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_filmstar }
+		remove_trait = te_lum_trait_filmstar
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_singer }
+		remove_trait = te_lum_trait_singer
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_athlete }
+		remove_trait = te_lum_trait_athlete
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_explorer }
+		remove_trait = te_lum_trait_explorer
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_aviator }
+		remove_trait = te_lum_trait_aviator
+	}
+	if = {
+		limit = { has_trait = te_lum_trait_astronaut }
+		remove_trait = te_lum_trait_astronaut
+	}
+}
+# How many of each field count here: te_lum_fd_<field>, absent at none. An
+# astronaut's bonus is te_lum_astronauts. Scope: country, for scope:te_lum_counting.
+te_lum_field_count = {
+	te_lum_field_one = { JOB = 1 K = physicist }
+	te_lum_field_one = { JOB = 2 K = chemist }
+	te_lum_field_one = { JOB = 3 K = biologist }
+	te_lum_field_one = { JOB = 4 K = mathematician }
+	te_lum_field_one = { JOB = 5 K = physician }
+	te_lum_field_one = { JOB = 6 K = engineer }
+	te_lum_field_one = { JOB = 11 K = novelist }
+	te_lum_field_one = { JOB = 12 K = poet }
+	te_lum_field_one = { JOB = 13 K = painter }
+	te_lum_field_one = { JOB = 14 K = sculptor }
+	te_lum_field_one = { JOB = 15 K = composer }
+	te_lum_field_one = { JOB = 16 K = playwright }
+	te_lum_field_one = { JOB = 17 K = filmmaker }
+	te_lum_field_one = { JOB = 21 K = filmstar }
+	te_lum_field_one = { JOB = 22 K = singer }
+	te_lum_field_one = { JOB = 23 K = athlete }
+	te_lum_field_one = { JOB = 31 K = explorer }
+	te_lum_field_one = { JOB = 32 K = aviator }
+}
+te_lum_field_one = {
+	if = {
+		limit = { scope:te_lum_counting = { var:te_lum_job ?= $JOB$ } }
+		if = {
+			limit = { NOT = { has_variable = te_lum_fd_$K$ } }
+			set_variable = { name = te_lum_fd_$K$ value = 0 }
+		}
+		change_variable = { name = te_lum_fd_$K$ add = scope:te_lum_counting.te_lum_worth }
+	}
+}
+te_lum_field_forget = {
+	remove_variable = te_lum_fd_physicist
+	remove_variable = te_lum_fd_chemist
+	remove_variable = te_lum_fd_biologist
+	remove_variable = te_lum_fd_mathematician
+	remove_variable = te_lum_fd_physician
+	remove_variable = te_lum_fd_engineer
+	remove_variable = te_lum_fd_novelist
+	remove_variable = te_lum_fd_poet
+	remove_variable = te_lum_fd_painter
+	remove_variable = te_lum_fd_sculptor
+	remove_variable = te_lum_fd_composer
+	remove_variable = te_lum_fd_playwright
+	remove_variable = te_lum_fd_filmmaker
+	remove_variable = te_lum_fd_filmstar
+	remove_variable = te_lum_fd_singer
+	remove_variable = te_lum_fd_athlete
+	remove_variable = te_lum_fd_explorer
+	remove_variable = te_lum_fd_aviator
+}
+te_lum_field_bonuses = {
+	te_lum_field_bonus = { K = physicist }
+	te_lum_field_bonus = { K = chemist }
+	te_lum_field_bonus = { K = biologist }
+	te_lum_field_bonus = { K = mathematician }
+	te_lum_field_bonus = { K = physician }
+	te_lum_field_bonus = { K = engineer }
+	te_lum_field_bonus = { K = novelist }
+	te_lum_field_bonus = { K = poet }
+	te_lum_field_bonus = { K = painter }
+	te_lum_field_bonus = { K = sculptor }
+	te_lum_field_bonus = { K = composer }
+	te_lum_field_bonus = { K = playwright }
+	te_lum_field_bonus = { K = filmmaker }
+	te_lum_field_bonus = { K = filmstar }
+	te_lum_field_bonus = { K = singer }
+	te_lum_field_bonus = { K = athlete }
+	te_lum_field_bonus = { K = explorer }
+	te_lum_field_bonus = { K = aviator }
+}
+te_lum_field_bonus = {
+	if = {
+		limit = { has_modifier = te_lum_field_$K$ }
+		remove_modifier = te_lum_field_$K$
+	}
+	if = {
+		limit = { has_variable = te_lum_fd_$K$ }
+		add_modifier = {
+			name = te_lum_field_$K$
+			multiplier = var:te_lum_fd_$K$
 		}
 	}
 }
@@ -1598,6 +1808,7 @@ te_lum_real = {
 					limit = { exists = scope:te_lum_st }
 					set_home_state = scope:te_lum_st
 				}
+				te_lum_trait_give = yes
 			}
 			te_lum_count = yes
 		}
@@ -1636,6 +1847,7 @@ te_lum_world_teardown = {
 				limit = { has_role = character_role_te_pioneer }
 				remove_character_role = character_role_te_pioneer
 			}
+			te_lum_trait_clear = yes
 			retire_character_if_should_be_culled = { hidden = yes }
 		}
 	}
@@ -1669,11 +1881,14 @@ te_lum_country_teardown = {
 		limit = { has_modifier = te_lum_chief_physicist }
 		remove_modifier = te_lum_chief_physicist
 	}
+	te_lum_field_forget = yes
+	te_lum_field_bonuses = yes
 	remove_variable = te_lum_n_pio
 	remove_variable = te_lum_b_pio
 	remove_variable = te_lum_b_astro
 	remove_variable = te_lum_n_phys
 	remove_variable = te_lum_b_phys
+	remove_variable = te_lum_rm
 	remove_variable = te_lum_pa
 	remove_variable = te_lum_exp_c
 	remove_variable = te_lum_exp_n

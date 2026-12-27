@@ -71,6 +71,11 @@ te_sg_ai_interval = {
 	subtract = 1
 }
 
+# A state's provinces, and how many a neighbor must hold of the region before one province of
+# it is an outpost (te_sg_is_outpost).
+te_sg_provinces = { value = num_provinces }
+te_sg_outpost_neighbor = 10
+
 # The most literate first, and the lands our own people have settled last. Scope: state.
 te_sg_ai_order = {
 	value = literacy_rate

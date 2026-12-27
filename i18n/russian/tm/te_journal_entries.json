@@ -368,8 +368,8 @@
   "ru": "Реабилитация"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "ru": "#title Реабилитация#!\\nСразу снимается 10% текущей дурной славы.\\nНа пять лет:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nСтоимость: #v 300#! ед. [Concept('concept_ch_soft_power','мягкой силы')]."
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "ru": "#title Реабилитация#!\\nСразу снимается до #v 10#! ед. дурной славы.\\nНа пять лет:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nСтоимость: #v 300#! ед. [Concept('concept_ch_soft_power','мягкой силы')]."
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",
@@ -5544,12 +5544,12 @@
   "ru": "#header Целостность#!\\n[concept_sr_integrity] колонии, от #v 0#! до #v 100%#!. При #v 0#! враг может захватить или уничтожить её."
  },
  "je_space_race_widget_def_level_tt": {
-  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
-  "ru": "#header Оборонительные сооружения#!\\nУровни оборонительных сооружений объекта. Каждый уровень стреляет с силой #v 15#! при коэффициенте #v 1,5#! по приближающимся вражеским [Concept('concept_sr_space_fleet','космическим флотам')], в зависимости от [Concept('concept_sr_integrity','целостности колонии')]. Каждый уровень затрудняет изматывание колонии. На Луне, Меркурии, Венере, Марсе и Титане оборонительные сооружения защищают и другие наши колонии там же. Для них они стреляют в полную силу, в зависимости от целостности атакуемой колонии. Их вклад в то, насколько трудно изматывать эту колонию, уменьшается вдвое."
+  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
+  "ru": "#header Оборонительные сооружения#!\\nУровни оборонительных сооружений объекта. Каждый уровень стреляет с силой #v 15#! при коэффициенте #v 1,5#! по приближающимся вражеским [Concept('concept_sr_space_fleet','космическим флотам')], в зависимости от [Concept('concept_sr_integrity','целостности колонии')]. Каждый уровень затрудняет изматывание колонии. На Луне и Марсе оборонительные сооружения защищают и другие наши колонии там же. Для них они стреляют в полную силу, в зависимости от целостности атакуемой колонии. Их вклад в то, насколько трудно изматывать эту колонию, уменьшается вдвое."
  },
  "je_space_race_widget_def_marines_tt": {
-  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon, Mercury, Venus, Mars and Titan, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, they are all lost.",
-  "ru": "#header Морпехи#!\\nНаши [concept_sr_marines|l], защищающие объект: те, что на нём, а на Луне, Меркурии, Венере, Марсе и Титане — ещё и те, что на других наших колониях там же. Чтобы захватить объект, врагу нужно больше чем в 1,5 раза превзойти этих морпехов и ополчение объекта вместе (батальон на каждые 20 000 жителей, но не менее одного). Штурм убивает вражеских морпехов в числе, равном половине этой суммы. Если объект падёт, все они потеряны."
+  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
+  "ru": "#header Морпехи#!\\nНаши [concept_sr_marines|l], защищающие объект: те, что на нём, а на Луне и Марсе — ещё и те, что на других наших колониях там же. Чтобы захватить объект, врагу нужно больше чем в 1,5 раза превзойти этих морпехов и ополчение объекта вместе (батальон на каждые 20 000 жителей, но не менее одного). Штурм убивает вражеских морпехов в числе, равном половине этой суммы. Если объект падёт, все эти морпехи потеряны."
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHolding all our colonies there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] would take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
@@ -6724,8 +6724,8 @@
   "ru": "Вперёд"
  },
  "je_space_race_widget_fl_intel_shared": {
-  "en": "The holder's other colonies on the same world count too.",
-  "ru": "Другие колонии владельца в том же мире тоже учитываются."
+  "en": "On the Moon and Mars, the holder's other colonies there count too.",
+  "ru": "На Луне и Марсе учитываются и другие колонии владельца там же."
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -7588,8 +7588,8 @@
   "ru": "Погрузить"
  },
  "je_space_race_widget_ld_intro": {
-  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon, Mercury, Venus, Mars and Titan, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
-  "ru": "«Высадить» оставляет на колонии в виде гарнизона до указанного числа морпехов с борта; «Принять на борт» забирает обратно до указанного числа наших морпехов оттуда, сколько вмещает флот. На Луне, Меркурии, Венере, Марсе и Титане морпехи на одной нашей колонии защищают все наши колонии там же; в любом другом месте — только колонию, на которой они стоят."
+  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon and Mars, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
+  "ru": "«Высадить» оставляет на колонии в виде гарнизона до указанного числа морпехов с борта; «Принять на борт» забирает обратно до указанного числа наших морпехов оттуда, сколько вмещает флот. На Луне и Марсе морпехи на одной нашей колонии защищают все наши колонии там же; в любом другом месте — только колонию, на которой они стоят."
  },
  "je_space_race_widget_ld_title": {
   "en": "Marines",
@@ -7728,8 +7728,8 @@
   "ru": "#header Культурный центр#!\\nТеатры, трансляции и собственные праздники колонии: #v +3%#! к культурному притяжению и #v +1%#! к престижу за каждый укомплектованный уровень, а также #v +1#! к [Concept('concept_sr_resort_draw','притоку на курорт')] в колонии за каждый укомплектованный уровень — для гостей, которые приезжают на них посмотреть."
  },
  "je_space_race_widget_mod_def_tt": {
-  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level needs #v 1,000#! [concept_sr_space_personnel].",
-  "ru": "#header Оборонительные сооружения#!\\nОни ведут огонь по вражеским [Concept('concept_sr_space_fleet','космическим флотам')], приближающимся к колонии, и затрудняют её изматывание. На Луне, Меркурии, Венере, Марсе и Титане они защищают и другие наши колонии на этом мире. Каждая луна Юпитера, Сатурна, Урана или Нептуна защищена лишь собственными сооружениями, хотя [Concept('concept_sr_yard_reach','радиус верфи')] орбитальной верфи охватывает все луны её планеты. В режиме «простые колонии» оборонительные сооружения ничего не делают. Они — [concept_sr_module|l] и требуют экипажа. Каждому уровню нужно #v 1 000#! человек [Concept('concept_sr_space_personnel','личного состава космических сил')]."
+  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level also needs #v 1,000#! [concept_sr_space_personnel].",
+  "ru": "#header Оборонительные сооружения#!\\nОни ведут огонь по вражеским [Concept('concept_sr_space_fleet','космическим флотам')], приближающимся к колонии, и затрудняют её изматывание. На Луне и на Марсе они защищают и другие наши колонии на этом мире. Каждая луна Юпитера, Сатурна, Урана или Нептуна защищена лишь собственными сооружениями, хотя [Concept('concept_sr_yard_reach','радиус верфи')] орбитальной верфи охватывает все луны её планеты. В режиме «простые колонии» оборонительные сооружения ничего не делают. Они — [concept_sr_module|l] и требуют экипажа. Кроме того, каждому уровню нужно #v 1 000#! человек [Concept('concept_sr_space_personnel','личного состава космических сил')]."
  },
  "je_space_race_widget_mod_dismantling_tt": {
   "en": "#header Coming Down#!\\nLevels of this module are being taken down. They come down together when the months shown run out, and they work until then. A blockade holds the work where it is. Losing the colony, or its occupation, ends the work. While Habitats come down, the colony takes in no more people than the room it will have.",
@@ -8844,8 +8844,8 @@
   "ru": "#header Зонд дальнего космоса#!\\n#bold Если мы первыми среди стран сделаем это:#!\\n[GetStaticModifier('sr_first_probe').GetDesc]\\n#bold Если другая держава окажется там раньше:#!\\n[GetStaticModifier('sr_probe').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization": {
-  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 45 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
-  "ru": "#header Колонизация Солнечной системы#!\\nКаждая основанная колония навсегда добавляет к этой записи журнала модификатор своего объекта, а объект можно занять лишь один раз. Когда заняты все 45, программа даёт:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold Гонка за Луну#!\\nПриз прежнего рубежа «Лунная база» — единственной гонки среди объектов — достаётся за нашу первую лунную колонию, основанную нашим собственным флотом.\\n#bold Если это первая колония, основанная какой-либо страной:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold Если первой оказалась колония другой страны:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
+  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 40 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
+  "ru": "#header Колонизация Солнечной системы#!\\nКаждая основанная колония навсегда добавляет к этой записи журнала модификатор своего объекта, а объект можно занять лишь один раз. Когда заняты все 40, программа даёт:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold Гонка за Луну#!\\nПриз прежнего рубежа «Лунная база» — единственной гонки среди объектов — достаётся за нашу первую лунную колонию, основанную нашим собственным флотом.\\n#bold Если это первая колония, основанная какой-либо страной:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold Если первой оказалась колония другой страны:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization_full": {
   "en": "#header Colony Ships#!\\nOur colony ships at Earth, less any setback debt, toward the next colony.\\n\\n$je_space_race_widget_reward_solar_colonization$",
@@ -10587,6 +10587,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "ru": "Постройте здание «$building_strategic_reserve_hub$» в вашей столице или примите решение #b $te_decision_establish_strategic_reserve$#!."
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "ru": "Воздушная война"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "ru": "Уровней здания $building_air_base$ у нас слишком мало, или на них не хватает людей. Наши налёты идут на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! полной силы."
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ru": "Мы бомбим #v города#! страны [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] с интенсивностью #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! из 3."
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "ru": "В налётах этой войны погибло наших людей: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#!."
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "ru": "Наша [concept_te_aw_strength|l] составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. Противник встретил нас защитой силой #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, и прорвалось #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! наших бомбардировщиков."
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "ru": "В прошлом месяце под налёты попала область: #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!."
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "ru": "В прошлом месяце под налёты попали области: #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! и #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!."
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "ru": "В прошлом месяце под налёты попали области: #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! и #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!."
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ru": "Наши самолёты оставлены на #v оборону страны#!. Наши бомбардировщики могли бы достать страну [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]."
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ru": "Мы бомбим #v промышленность#! страны [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] с интенсивностью #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! из 3."
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "ru": "Бомбардировщики больше не летают."
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "ru": "У нас слишком мало самолётов, чтобы кого-либо бомбить. Наши области защищают военные базы, радары и те самолёты, что у нас есть."
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "ru": "Наши бомбардировщики не достают ни до одного противника, поэтому самолёты оставлены на #v оборону страны#!."
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "ru": "Страна [ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] бомбит нас. Налёты этой войны убили наших людей: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!."
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ru": "Мы бомбим #v железные дороги#! страны [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] с интенсивностью #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! из 3."
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "ru": "Эта война идёт уже не только на фронте. Бомбардировщики могут пройти над армиями и ударить по заводам, железным дорогам и городам в тылу. Каждое правительство должно решить, начинать ли [Concept('concept_te_aw_campaign','кампанию бомбардировок')] или оставить самолёты для обороны страны."
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "ru": "Наша [concept_te_aw_strength|l] составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!."
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "ru": "Разрушения в наших городах снижают нашу [Concept('concept_war_support','воинственность')]."
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "ru": "Наш народ привык к налётам и озлобился на врага. Теперь разрушения в наших городах повышают нашу [Concept('concept_war_support','воинственность')]."
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "ru": "Бомбардировщики страны [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] могут достать до нас."
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "ru": "Линия прекращения огня"
@@ -10639,6 +10719,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "ru": "Фирмы из страны [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] делятся с нами прибылью. В прошлом месяце её правительство выплатило нам #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. Пока действует соглашение, а это всего десять лет, мы не можем уведомить ни одного владельца."
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "ru": "Общественное требование вернуть своё: #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! из 100."
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "ru": "Мы всё ещё должны бывшим владельцам #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! компенсации. Мы платим #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! в месяц, за исключением времени, когда у нас [concept_default|l]."
@@ -10666,6 +10750,14 @@
  "je_te_foreign_property_status_owners": {
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "ru": "Иностранцы владеют #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! нашей экономики. Крупнейший владелец — страна [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!."
+ },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "ru": "Иностранцы владеют #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! нашей экономики. Крупнейший владелец — страна [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Следом идёт страна [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!."
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "ru": "Иностранцы владеют #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! нашей экономики. Крупнейший владелец — страна [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Следом идут страна [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, и страна [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!."
  },
  "je_te_government_loans": {
   "en": "Loans Between Governments",

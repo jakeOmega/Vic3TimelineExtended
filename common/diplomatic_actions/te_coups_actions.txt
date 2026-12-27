@@ -143,6 +143,8 @@ te_rec_refuse_action = {
 }
 
 # The refused government asks one country to accept it and owes it an obligation.
+# The engine looks up lens_toolbar_icons/te_rec_ask_action.dds although it is off the
+# lens bar (test game, 2026-12-25), so a byte copy of the icon sits there.
 te_rec_ask_action = {
 	texture = "gfx/interface/icons/diplomatic_action_icons/diplomatic_alignment.dds"
 	groups = {

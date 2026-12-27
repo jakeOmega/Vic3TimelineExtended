@@ -368,8 +368,8 @@
   "zh": "平反昭雪"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "zh": "#title 平反昭雪#!\\n立即消除当前恶名的10%。\\n五年内：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n花费#v 300#!点[concept_ch_soft_power]。"
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "zh": "#title 平反昭雪#!\\n立即消除最多#v 10#!点恶名。\\n五年内：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n花费#v 300#!点[concept_ch_soft_power]。"
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",
@@ -5536,12 +5536,12 @@
   "zh": "#header 完整度#!\\n殖民地的[concept_sr_integrity]，范围为 #v 0#! 至 #v 100%#!。降至 #v 0#! 时，敌方可以夺取或摧毁它。"
  },
  "je_space_race_widget_def_level_tt": {
-  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
-  "zh": "#header 防御设施#!\\n据点的防御设施等级。每级会对逼近的敌方[concept_sr_space_fleet]打出 #v 15#! 点强度、系数为 #v 1.5#! 的火力，并按[concept_sr_integrity]折算。每级都让殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，防御设施也会保卫我们在该处的其他殖民地：对这些殖民地，它们以全额强度开火，并按遭到攻击的殖民地的完整度折算，而削弱该殖民地被消耗速度的效果减半。"
+  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
+  "zh": "#header 防御设施#!\\n据点的防御设施等级。每级会对逼近的敌方[concept_sr_space_fleet]打出 #v 15#! 点强度、系数为 #v 1.5#! 的火力，并按[concept_sr_integrity]折算。每级都让殖民地更难被消耗殆尽。在月球和火星上，防御设施也会保卫我们在该处的其他殖民地：对这些殖民地，它们以全额强度开火，并按遭到攻击的殖民地的完整度折算，而削弱该殖民地被消耗速度的效果减半。"
  },
  "je_space_race_widget_def_marines_tt": {
-  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon, Mercury, Venus, Mars and Titan, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, they are all lost.",
-  "zh": "#header 海军陆战队#!\\n守卫该据点的我方[concept_sr_marines]：驻在此处的，以及在月球、水星、金星、火星和土卫六上驻在我们其他殖民地的。敌方要夺取据点，所需兵力必须超过这些陆战队与据点民兵之和的1.5倍（每20,000人一个营，至少一个营）。攻击会杀伤相当于该总数一半的敌方陆战队。据点一旦陷落，这些陆战队全部损失。"
+  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
+  "zh": "#header 海军陆战队#!\\n守卫该据点的我方[concept_sr_marines]：驻在此处的，以及在月球和火星上驻在我们其他殖民地的。敌方要夺取据点，所需兵力必须超过这些陆战队与据点民兵之和的1.5倍（每2万人一个营，至少一个营）。攻击会杀伤相当于该总数一半的敌方陆战队。据点一旦陷落，这些陆战队全部损失。"
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHolding all our colonies there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] would take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
@@ -6716,8 +6716,8 @@
   "zh": "出发"
  },
  "je_space_race_widget_fl_intel_shared": {
-  "en": "The holder's other colonies on the same world count too.",
-  "zh": "持有者在同一天体上的其他殖民地也计入在内。"
+  "en": "On the Moon and Mars, the holder's other colonies there count too.",
+  "zh": "在月球和火星上，持有者在当地的其他殖民地也计入在内。"
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -7580,8 +7580,8 @@
   "zh": "登船"
  },
  "je_space_race_widget_ld_intro": {
-  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon, Mercury, Venus, Mars and Titan, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
-  "zh": "“登陆”最多把舰上所述数量的陆战队放在殖民地，作为其驻军；“登舰”最多把我方在该处所述数量的陆战队接回舰上，数量以舰队的容纳空间为限。在月球、水星、金星、火星和土卫六上，我们某处殖民地的陆战队会保卫我们在该处的所有殖民地；在其他任何地方，只保卫它们所在的殖民地。"
+  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon and Mars, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
+  "zh": "“登陆”最多把舰上所述数量的陆战队放在殖民地，作为其驻军；“登舰”最多把我方在该处所述数量的陆战队接回舰上，数量以舰队的容纳空间为限。在月球和火星上，我们某处殖民地的陆战队会保卫我们在该处的所有殖民地；在其他任何地方，只保卫它们所在的殖民地。"
  },
  "je_space_race_widget_ld_title": {
   "en": "Marines",
@@ -7720,8 +7720,8 @@
   "zh": "#header 文化中心#!\\n剧院、广播以及殖民地自己的节庆：每级满员 #v +3%#! 文化吸引力和 #v +1%#! 威望，并且每级满员为该殖民地增加 #v +1#! 点[concept_sr_resort_draw]，来吸引前来观赏的游客。"
  },
  "je_space_race_widget_mod_def_tt": {
-  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level needs #v 1,000#! [concept_sr_space_personnel].",
-  "zh": "#header 防御设施#!\\n防御设施对逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，它们也保卫我们在该天体上的其他殖民地。木星、土星、天王星或海王星的每颗卫星只由自己的防御设施守卫，尽管轨道船坞的[concept_sr_yard_reach]覆盖其行星的所有卫星。在“简易殖民”下，防御设施不起作用。防御设施是一种[concept_sr_module]，需要乘员。每级需要 #v 1,000#! [concept_sr_space_personnel]。"
+  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level also needs #v 1,000#! [concept_sr_space_personnel].",
+  "zh": "#header 防御设施#!\\n防御设施对逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球和火星上，它们也保卫我们在该天体上的其他殖民地。木星、土星、天王星或海王星的每颗卫星只由自己的防御设施守卫，尽管轨道船坞的[concept_sr_yard_reach]覆盖其行星的所有卫星。在“简易殖民”下，防御设施不起作用。防御设施是一种[concept_sr_module]，需要乘员。每级还需要 #v 1,000#! [concept_sr_space_personnel]。"
  },
  "je_space_race_widget_mod_dismantling_tt": {
   "en": "#header Coming Down#!\\nLevels of this module are being taken down. They come down together when the months shown run out, and they work until then. A blockade holds the work where it is. Losing the colony, or its occupation, ends the work. While Habitats come down, the colony takes in no more people than the room it will have.",
@@ -8832,8 +8832,8 @@
   "zh": "#header 深空探测器#!\\n#bold 如果我们是第一个完成此事的国家：#!\\n[GetStaticModifier('sr_first_probe').GetDesc]\\n#bold 如果另一强国抢先：#!\\n[GetStaticModifier('sr_probe').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization": {
-  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 45 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
-  "zh": "#header 太阳系殖民#!\\n每建立一处殖民地，就会为此日志条目永久增加该据点自身的修正，且一处据点只能被宣称一次。当全部45处都被宣称后，计划将授予：\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 登月竞赛#!\\n旧的月球基地里程碑的奖励，即各据点之间唯一的竞赛，归于由我们自己的舰队建立的第一处月球殖民地。\\n#bold 如果这是任何国家建立的第一处：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 如果另一国家的先建成：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
+  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 40 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
+  "zh": "#header 太阳系殖民#!\\n每建立一处殖民地，就会为此日志条目永久增加该据点自身的修正，且一处据点只能被宣称一次。当全部40处都被宣称后，计划将授予：\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 登月竞赛#!\\n旧的月球基地里程碑的奖励，即各据点之间唯一的竞赛，归于由我们自己的舰队建立的第一处月球殖民地。\\n#bold 如果这是任何国家建立的第一处：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 如果另一国家的先建成：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization_full": {
   "en": "#header Colony Ships#!\\nOur colony ships at Earth, less any setback debt, toward the next colony.\\n\\n$je_space_race_widget_reward_solar_colonization$",
@@ -10575,6 +10575,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "zh": "在你的首都建造$building_strategic_reserve_hub$，或采取决议#b $te_decision_establish_strategic_reserve$#!。"
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "zh": "空中战争"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "zh": "我们的$building_air_base$等级太少，或人手不足。我方空袭只能以全部实力的#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#!进行。"
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 城市#!。"
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "zh": "本场战争中，我方已有#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#!人在空袭中丧生。"
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "zh": "我们的[concept_te_aw_strength]为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!。敌方以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!的防御迎击，我方轰炸机有#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#!突防成功。"
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!。"
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!和#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!。"
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!、#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!和#v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!。"
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "zh": "我们的飞机留作#v 本土防御#!。我方轰炸机能够打到[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]。"
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 工业#!。"
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "zh": "轰炸机已经停飞。"
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "zh": "我们的飞机太少，无法轰炸任何人。军事基地、雷达以及我们拥有的飞机守卫着我们的地区。"
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "zh": "我方轰炸机打不到任何敌人，因此我们的飞机留作#v 本土防御#!。"
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName]正在轰炸我们。本场战争的空袭已造成我方#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!人死亡。"
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 铁路#!。"
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "zh": "这场战争不再只在前线进行。轰炸机可以越过军队，打击其后方的工厂、铁路和城市。每个政府都必须决定是发动[concept_te_aw_campaign]，还是把飞机留作本土防御。"
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "zh": "我们的[concept_te_aw_strength]为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!。"
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "zh": "城市遭受的破坏正在降低我们的[concept_war_support]。"
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "zh": "我国人民已习惯了空袭，并对敌人心怀愤怒。城市遭受的破坏如今反而提高了我们的[concept_war_support]。"
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName]的轰炸机能够打到我们。"
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "zh": "停火线"
@@ -10627,6 +10707,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "zh": "来自[ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName]的公司与我们分享利润。上个月，该国政府向我们支付了#G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!。协议总共为期十年，有效期间我们不能向任何业主国发出通知。"
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "zh": "要求收归的公众呼声为#v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#!（满分100）。"
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "zh": "我们仍欠原业主#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#!的补偿款。除非处于[concept_default]状态，我们每月支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#!。"
@@ -10654,6 +10738,14 @@
  "je_te_foreign_property_status_owners": {
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。"
+ },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。其次是[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!。"
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。其次是[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!，以及[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!。"
  },
  "je_te_government_loans": {
   "en": "Loans Between Governments",

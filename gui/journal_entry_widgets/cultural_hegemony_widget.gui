@@ -2683,7 +2683,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_art"
+					text = "ch_spv_art_row_name"
 				}
 			}
 			widget = {
@@ -2746,7 +2746,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_tourism"
+					text = "ch_spv_tourism_row_name"
 				}
 			}
 			widget = {
@@ -2820,7 +2820,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_finance"
+					text = "ch_spv_finance_row_name"
 				}
 			}
 			widget = {
@@ -2841,7 +2841,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_commerce"
+					text = "ch_spv_commerce_row_name"
 				}
 			}
 			widget = {
@@ -2883,7 +2883,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_industry"
+					text = "ch_spv_industry_row_name"
 				}
 			}
 			widget = {
@@ -2925,7 +2925,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_ideology"
+					text = "ch_spv_ideology_row_name"
 				}
 			}
 			widget = {
@@ -2946,7 +2946,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_prosperity"
+					text = "ch_spv_prosperity_row_name"
 				}
 			}
 			widget = {
@@ -2967,7 +2967,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_sport"
+					text = "ch_spv_sport_row_name"
 				}
 			}
 			widget = {
@@ -2988,7 +2988,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_cinema"
+					text = "ch_spv_cinema_row_name"
 				}
 				textbox = {
 					position = { 40 24 }
@@ -3052,7 +3052,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_digital"
+					text = "ch_spv_digital_row_name"
 				}
 				textbox = {
 					position = { 40 24 }
@@ -3084,7 +3084,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_space"
+					text = "ch_spv_space_row_name"
 				}
 				textbox = {
 					position = { 40 24 }
@@ -4040,7 +4040,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_art
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_art"
+						text = "ch_spv_art_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_art_tile_fig"
@@ -4331,7 +4331,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_tourism
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_tourism"
+						text = "ch_spv_tourism_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_tourism_tile_fig"
@@ -4622,7 +4622,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_finance
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_finance"
+						text = "ch_spv_finance_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_finance_tile_fig"
@@ -4719,7 +4719,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_commerce
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_commerce"
+						text = "ch_spv_commerce_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_commerce_tile_fig"
@@ -4913,7 +4913,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_industry
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_industry"
+						text = "ch_spv_industry_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_industry_tile_fig"
@@ -5107,7 +5107,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_ideology
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_ideology"
+						text = "ch_spv_ideology_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_ideology_tile_fig"
@@ -5204,7 +5204,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_prosperity
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_prosperity"
+						text = "ch_spv_prosperity_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_prosperity_tile_fig"
@@ -5301,7 +5301,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_sport
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_sport"
+						text = "ch_spv_sport_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_sport_tile_fig"
@@ -5398,7 +5398,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_cinema
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_cinema"
+						text = "ch_spv_cinema_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_cinema_tile_fig"
@@ -5592,7 +5592,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_digital
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_digital_tile"
+						text = "ch_spv_digital_tile"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_digital_tile_fig"
@@ -5689,7 +5689,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_space
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_space"
+						text = "ch_spv_space_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_space_tile_fig"

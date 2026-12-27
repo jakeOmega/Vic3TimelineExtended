@@ -973,24 +973,25 @@ class TabLayoutTest(unittest.TestCase):
     def test_the_full_screen_layout(self):
         """te_nation_wide_sections, the window's full-screen layout (spec
         2026-11-02-te-window-wide-mode § 7): the tab's sections in three
-        columns, read down each and then across. The registry mounts it in
+        columns, Luminaries at the top of the third (owner, 2026-12-25) and
+        the rest in the tab's order. The registry mounts it in
         te_nation_tab_body's layout block, in place of te_nation_tab_sections,
         which carries no gate or context."""
-        column_3 = ["te_nation_section_science_and_space", "te_nation_section_international",
+        column_3 = ["te_nation_section_luminaries",
+                    "te_nation_section_science_and_space", "te_nation_section_international",
                     "te_nation_sources_panel", "te_nation_all_panel"]
+        # GDP by Good (2026-12-02) follows the Economy, so it ends column 2
+        wide_columns = [
+            ["te_nation_overview_panel", "te_nation_section_governance"],
+            ["te_nation_section_society", "te_nation_section_economy", "te_nation_section_gdp"],
+            column_3]
         columns = assert_wide_matches_narrow(self, "te_nation_wide_sections",
                                              layout=("te_nation_tab_body", "te_nation_tab_layout"),
-                                             added_gates=column_3)
-        # Every section in column 3 has a gate of its own (Science and Space,
+                                             added_gates=column_3, columns=wide_columns)
+        # Every section in column 3 has a gate of its own (Luminaries, Science and Space,
         # International, Where These Come From, All Modifiers): it closes up on
-        # their four gates only when all four hide, early in a game.
+        # their five gates only when all five hide, early in a game.
         assert_column_closes_with_its_sections(self, "te_nation_wide_sections", 3, column_3)
-        # balanced by height, in the tab's order (2026-11-24: 740, 800, 840 in a great power's 2032); GDP by Good
-        # (2026-12-02) follows the Economy, so it ends column 2 in the tab's order
-        self.assertEqual(columns, [
-            ["te_nation_overview_panel", "te_nation_section_governance", "te_nation_section_luminaries"],
-            ["te_nation_section_society", "te_nation_section_economy", "te_nation_section_gdp"],
-            column_3])
         # Full screen each heading is its column's 520, not the side panel's 554
         # (te_nation_header's te_nation_header_size), so two columns' headings
         # stand 30 apart instead of meeting across the gutter.

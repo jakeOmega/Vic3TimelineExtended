@@ -100,6 +100,14 @@ class MoneyTests(unittest.TestCase):
         self.assertLess(month.index("add_treasury = scope:te_ln_debtor.te_ln_due_now"),
                         month.index("subtract = te_ln_principal_now"))
 
+    def test_every_offer_can_become_a_treaty(self):
+        """A program's cost is money alone, and the offer asks the engine exactly what signing asks."""
+        self.assertRegex(_block(ARTICLES, "te_economic_aid"), r"\n\tcost = 0\n")
+        offer = _block(EFFECTS, "te_ln_announce").replace("te_ln_candidate", "te_ln_taker")
+        gates = [re.sub(r"\s+", " ", _block(re.sub(r"^\s+", "", text, flags=re.M), "can_create_treaty"))
+                 for text in (offer, _block(EFFECTS, "te_ln_sign_aid"))]
+        self.assertEqual(*gates)
+
     def test_a_loan_repays_in_twenty_years(self):
         """The script's own arithmetic, stepped: 240 payments, and the total a level principal gives."""
         left, rate, months = 1_000_000.0, 5.0, _value("te_ln_months")

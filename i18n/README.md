@@ -230,6 +230,11 @@ The twenty-first update pass (2026-12-25, later the same day) brought all six la
 - **German `GetHerHis` takes the ending outside the call** (`[X.GetHerHis]em Befehl`), as in the base game's own lines.
 - **A country name outside `te_formable_countries` needs its German forms too.** The two Russian warlord states vanilla forgot to name (`rus_warlord_*`, two more keys from `main` during the pass) sit in the override file; `is_country_name` now counts them.
 
+The twenty-second update pass (2026-12-25, in the evening) brought all six languages up together again: 162 keys and about 2,600 words of English each, 7 of them stale. They were the strategic air war (switched off), the Map Room's refugee, skill, resistance and political violence maps, and the fixes that the first test games of the switched-off systems brought. The 4 glossary names went by hand, then one chunk of 142 lines to one Sonnet agent per language, about 2 minutes each. Merge rejected no line, `expand` wrote the 16 copies, and 14 lines were corrected by script. What the pass adds:
+
+- **Give a system one name in its game rule and its journal entry.** Chinese and Korean had one word for the Air War in the rule and another in the journal entry, because the prompt gave the journal entry's name only as a glossary line. List the rule's name among the settled words.
+- **A German adjective call in mid-sentence needs `|l`** (`[X.GetAdjectiveNoFormatting|l]en Regierung`). The base game's adjectives are capitalized.
+
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
 
 Runs are resumable: whatever has merged is done, and `prepare` only offers what is still missing or stale. The merge check passes 97% of the base game's own English/German pairs unchanged; what it rejects there is vanilla German that has drifted from its English.

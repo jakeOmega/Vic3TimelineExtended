@@ -228,24 +228,25 @@ Design: `docs/superpowers/specs/2026-10-25-solar-colonization-modules-and-bases-
 - **Alerts** (the owner, 2026-11-25; `common/alert_types/te_space_race_alerts.txt`, the mod's first top-bar alerts): with a colony held (`sr_has_space_colony`), `sr_mod_fab_rate` above 0 and nothing in the queue (no `sr_mq_1_site`), `sr_module_queue_empty` (green) shows while `sr_mod_fab_stock_value` is under `sr_mod_fab_stock_cap`, and `sr_module_stock_full` (yellow) once it reaches it, when each month's points are lost; the same split as the overview's Modules cell ("Queue empty", red when full). Their names are plain words, No Colony Modules Queued and Colony Module Stock Full, since the click's hook compares names (the concept link they carried came out for #2186). A click opens the Timeline Extended window's Space Race tab on Colonies' Modules view (`sr_tab` colonies, `sr_colony_view` modules, the section unfolded), where each colony's row queues a module; the queue is the country's, so there is no one colony to open on (`gui/00_te_alert_clicks.gui`, #2186; its `open_panel = journal` if the names never match). Their conditions walk no list, since an alert's `valid` runs on drawn frames, so neither tests `sr_launch_site_lost` (a walk of every building): with the launch site occupied under Full Colonies they may still show. Loc `alert_sr_module_*` and `sr_module_*_setting_name` (the alert settings' switch) in `te_notifications_l_english.yml`; the engine pattern is `scripting_best_practices.md` § "Top-Bar Alerts Are Script in `common/alert_types`".
 - **Self-checks** (`docs/testing/solar-colonies-playtest.md`): `module_fabrication` (the method's points reach the country). `modifier_seen_same_effect` went with the re-adds it guarded (1.15 scaling modifiers). Console: `event te_debug_space_race.4`.
 
-### The colony economy
+### The colony economy (switched off)
 
-Design: `docs/superpowers/specs/2026-12-24-solar-expansion-design.md` § A. Everything reads `te_solar_expansion_on` (`sr_site_triggers.txt`), `always = yes` since 2026-12-24; `test_solar_expansion.py` holds that and runs the script's own math over a century. Numbers: `sr_colony_economy_values.txt`; per-world values: `gen_solar_sites.render_economy_values`.
+Design: `docs/superpowers/specs/2026-12-24-solar-expansion-design.md` § A. Everything reads `te_solar_expansion_on` (`sr_site_triggers.txt`), `always = no`, off for the next release (owner, 2026-12-25; it was on for a day from 2026-12-24); `test_solar_expansion.py` holds that and runs the script's own math over a century. Numbers: `sr_colony_economy_values.txt`; per-world values: `gen_solar_sites.render_economy_values`.
 
 - **The step** `sr_site_econ_step = { KEY }` (`sr_colony_economy_effects.txt`), monthly in each world's step after sabotage, in place of the flat growth: births and deaths from the living standard, the native-born, then local industry. `sr_econ_begun` (global) marks the first month run, so a colony peopled before it starts Balanced and one founded later starts with no industry.
 - **Trade** `sr_econ_refresh` (country, at the head of `sr_ccost_refresh`) stores `var:sr_econ_exports` (pounds a week, declared on the entry as `sr_offworld_exports` income) and `var:sr_econ_imports` (thousands of people fed, the sixth colony cost, `sr_earth_imports`), and `var:sr_econ_shipping_stopped` while the holder can't launch. Whether a world trades at all is `sr_site_supplied_<key>`.
 - **Autonomy** gains `sr_site_aut_econ_<key>` in the pressure, shown under "its people" in the drift hover.
 
-### Five more sites
+### Five more sites (switched off)
 
-Design § B. `gen_solar_sites.EXPANSION_SITES` (indexes 41 to 45: two on Mercury, two on Venus, Kraken Mare on Titan) are in play while `te_solar_expansion_on` is on (since 2026-12-24).
+Design § B. `gen_solar_sites.EXPANSION_SITES` (indexes 41 to 45: two on Mercury, two on Venus, Kraken Mare on Titan) are in play only while `te_solar_expansion_on` is on.
 
 - **Asking whether a site is open:** use `gss.unclaimed(site)` or `gss.claimed_or_out(site)` in generated script, and `sr_site_unclaimed_<key>` by hand. A bare `NOT = { has_global_variable = sr_colony_<key> }` counts a dormant site as open. `gen_launch_windows.EXPANSION_SITES` repeats the list; `test_solar_expansion.py` holds the two equal.
 - **Counts:** `sr_sites_world_count` is the sites in play, and `sr_world_sites_<world>` a world's.
 - **Shared worlds** (`SHARED_WORLDS`: one garrison and one Orbital Yard for the body) now include Mercury, Venus and Titan. `CONFED_WORLDS` is still the Moon and Mars.
 - **The first month switched on**, `sr_expansion_sites_begin` scales Mercury's, Venus's and Titan's terraforming work to their new site counts, once.
+- **The first month switched off** in a save that had it on, `sr_expansion_sites_end` scales that work back. A site already settled stays a colony: it is drawn (`sr_disp_drawn_<key>`) and counted, while the unsettled ones leave the maps and lists.
 
-### Surface maps
+### Surface maps (switched off)
 
 Design § C. `te_popup = sr_surface` opens `te_sr_surface_popup`: the Moon, Mercury, Venus, Mars or Titan, each site pinned at its latitude and longitude. Two buttons open it, one under the system map and one on the page of a colony on those worlds; both are hidden while `te_solar_expansion_on` is off (`sr_disp_expansion_on`).
 

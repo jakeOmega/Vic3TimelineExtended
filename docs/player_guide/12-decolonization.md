@@ -762,6 +762,8 @@ and it can cut a state off from the capital long enough to make it look like a
 colony. A colony's own secession doesn't count; it is a war of independence.
 An AI subject of a player lets no colony go on its own: it asks its overlord
 first, and sends its colonies' declarations to the overlord (see [Freeing
-colonial subjects](#freeing-colonial-subjects)). In events, AI empires lean toward negotiation and release, and an AI
+colonial subjects](#freeing-colonial-subjects)). An AI that may not let a colony
+go and can't afford a war over it puts a violent independence struggle off by
+two years, once. In events, AI empires lean toward negotiation and release, and an AI
 takes the Imperial Federation Act or Civilizing Mission Compact whenever it
 qualifies.

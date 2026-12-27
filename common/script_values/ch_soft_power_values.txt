@@ -51,8 +51,17 @@ ch_cost_institute_discount = 0.75
 ch_institute_reach = 0.4
 ch_charm_relations = 30
 ch_court_leverage = 100
-ch_rehabilitation_infamy_share = -0.1
+# Rehabilitation takes this much infamy at once: a flat amount (owner,
+# 2026-12-26), so the act is not worth most to the worst offender.
+ch_rehabilitation_infamy = 10
 ch_renaissance_benchmark_mult = 0.5
+
+# What it changes our infamy by: never more than we have. Scope: country.
+ch_rehabilitation_infamy_change = {
+	value = infamy
+	max = ch_rehabilitation_infamy
+	multiply = -1
+}
 
 ch_soft_power_value = {
 	value = 0
@@ -105,6 +114,14 @@ ch_soft_power_cap = {
 	value = ch_soft_power_income_full
 	multiply = ch_soft_power_cap_months
 	min = ch_soft_power_cap_min
+}
+
+# What next month's income would put over the cap, and so lose: above zero once
+# the stock has no room for a whole month (the ch_soft_power_full alert).
+ch_soft_power_overflow = {
+	value = ch_soft_power_value
+	add = ch_soft_power_income
+	subtract = ch_soft_power_cap
 }
 
 ch_soft_power_display = {
@@ -221,6 +238,44 @@ ch_reach_into_target_display = {
 	multiply = 100
 	round = yes
 	divide = 100
+}
+
+# For the acts' tooltips, which print what the player pays and why. SCOPE.ScriptValue in a diplomatic action's
+# custom_tooltip sees root and scope:target_country, as vanilla's upset_every_princely_state lines do.
+# 1 with an institute of ours there, 0 without.
+ch_institute_here_display = {
+	value = 0
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		add = 1
+	}
+}
+
+# Before the institute opens: our reach there once it stands, and how many
+# percent less the other acts there then cost.
+ch_institute_reach_after_display = {
+	value = ch_reach_into_target
+	add = ch_institute_reach
+	multiply = 100
+	round = yes
+	divide = 100
+}
+
+ch_institute_saving_display = {
+	value = ch_reach_into_target
+	divide = {
+		value = ch_reach_into_target
+		add = ch_institute_reach
+	}
+	multiply = ch_cost_institute_discount
+	multiply = -100
+	add = 100
+	round = yes
 }
 
 ch_cost_institute_target = {
