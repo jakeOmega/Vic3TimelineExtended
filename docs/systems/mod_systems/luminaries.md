@@ -45,6 +45,32 @@ modifiers `te_lum_scientists`, `te_lum_artists`, `te_lum_stars`, `te_lum_pioneer
   states. None is a character of the base game's own. They live by the same rules as everyone, and generated people
   take over as they die. A rule switched on later rolls eight years of births at once instead (`te_lum_world_start`).
 
+## Field Traits
+
+Each luminary carries a trait for their job (`te_lum_trait_<field>`, `common/character_traits/te_luminary_traits.txt`;
+the owner asked for them on 2026-12-27), named "Luminary: Physicist" and so on, because the base game has its own
+Engineer and Explorer. `te_lum_trait_give` adds it when they appear, and monthly for those of an older save;
+`te_lum_trait_clear` takes it back when they retire or the rule goes off. The trait holds no modifiers, since a trait's
+own reach the country only from a ruler. Its text gives the field's bonus to the country they live in, a modifier a
+field (`te_lum_field_<field>`), on top of what their kind gives. One counts 1, a World Prize laureate 2, one Kept In 0.5
+(`te_lum_worth`); `te_lum_fd_<field>` is the country's sum.
+
+| Field | Bonus | Field | Bonus |
+|---|---|---|---|
+| Physicist | +5% production research | Composer | +2% influence |
+| Chemist | +5% chemical plant throughput | Playwright | -5% radicals from movements |
+| Biologist | +3% agriculture throughput | Filmmaker | +3% Cultural Pull |
+| Mathematician | +3% bureaucracy | Film star | +5% leverage generation |
+| Physician | -1% mortality | Singer | +5% loyalists from movements |
+| Engineer | +2% construction efficiency | Athlete | +1 legitimacy |
+| Novelist | +5% society research | Explorer | +5% colony growth |
+| Poet | +5% assimilation | Aviator | +5% aerospace throughput |
+| Painter | +2% Prestige | Astronaut | none beside their +3% Space Race progress |
+| Sculptor | +5% tourism throughput | | |
+
+`te_lum_field_size` repeats the figures for the card's hover (`te_lum_gives_tt`), and `test_luminaries.py` holds the
+three together. The cards are drawn by `scripts/image_pipeline/gen_luminary_trait_icons.py`.
+
 ## Stars
 
 Film stars (job 21), singers (22) and athletes (23), role `character_role_te_star`. Each gives `te_lum_stars`: +3% Mass

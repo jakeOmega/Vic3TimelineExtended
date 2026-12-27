@@ -125,6 +125,7 @@ types te_luminaries_types
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_lum_gives_tt"
 				text = "te_lum_effect"
 			}
 			textbox = {
@@ -135,6 +136,7 @@ types te_luminaries_types
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_lum_gives_tt"
 				text = "te_lum_effect_now"
 			}
 			textbox = {
@@ -854,6 +856,7 @@ types te_luminaries_types
 					align = left|nobaseline
 					using = te_nation_fontsize_row
 					fontsize_min = 13
+					tooltip = "te_lum_gives_tt"
 					text = "te_lum_effect"
 				}
 				textbox = {
@@ -865,6 +868,7 @@ types te_luminaries_types
 					align = left|nobaseline
 					using = te_nation_fontsize_row
 					fontsize_min = 13
+					tooltip = "te_lum_gives_tt"
 					text = "te_lum_effect_star_a"
 				}
 				textbox = {
@@ -876,6 +880,7 @@ types te_luminaries_types
 					align = left|nobaseline
 					using = te_nation_fontsize_row
 					fontsize_min = 13
+					tooltip = "te_lum_gives_tt"
 					text = "te_lum_effect_star_b"
 				}
 				textbox = {
@@ -887,6 +892,7 @@ types te_luminaries_types
 					align = left|nobaseline
 					using = te_nation_fontsize_row
 					fontsize_min = 13
+					tooltip = "te_lum_gives_tt"
 					text = "te_lum_effect_pio_now"
 				}
 				textbox = {
@@ -898,6 +904,7 @@ types te_luminaries_types
 					align = left|nobaseline
 					using = te_nation_fontsize_row
 					fontsize_min = 13
+					tooltip = "te_lum_gives_tt"
 					text = "te_lum_effect_pio_now"
 				}
 				textbox = {
@@ -909,6 +916,7 @@ types te_luminaries_types
 					align = left|nobaseline
 					using = te_nation_fontsize_row
 					fontsize_min = 13
+					tooltip = "te_lum_gives_tt"
 					text = "te_lum_effect_astro_now"
 				}
 				widget = {
