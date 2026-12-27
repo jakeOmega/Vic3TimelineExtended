@@ -385,7 +385,9 @@ Art, Tourism and Digital Culture each add up to 1 while chosen as a
 specialty, by their Fit. A Signature doubles
 the income, and infamy above 25 halves it. Without the Ministry of Culture you
 earn half as much. The stock holds three years of income at the full rate, with
-or without the Ministry, and at least 100. A full stock earns nothing, so spend it.
+or without the Ministry, and at least 100. A full stock earns nothing, so spend it:
+a yellow Soft Power Full alert shows at the top of the screen once the stock has
+no room for another month's income, and a click on it opens this section.
 
 Soft Power pays for acts. Each lasts five years, and you can run one of each
 at a time. Acts aimed at a country are launched from that country's

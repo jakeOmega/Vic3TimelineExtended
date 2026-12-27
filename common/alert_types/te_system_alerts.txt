@@ -307,6 +307,25 @@ ch_slot_empty = {
 	color = green
 }
 
+# The Soft Power stock has no room for next month's income, so part or all of it
+# will be lost (ch_soft_power_overflow; ch_soft_power_monthly caps the stock).
+# One month ahead of full, so spending in time loses nothing, and a cap that
+# creeps up with our cultural share doesn't make the alert blink. Yellow, as a
+# loss under way. The icon is the journal entry's own masks.
+ch_soft_power_full = {
+	script_context = player_country
+	texture = "gfx/interface/icons/event_icons/je_cultural_hegemony.dds"
+
+	valid = {
+		has_journal_entry = je_cultural_hegemony
+		ch_soft_power_overflow > 0
+	}
+
+	open_panel = journal
+	type = alert
+	color = yellow
+}
+
 # ---- World Events (world_events.md) -----------------------------------------
 # Bids are open for a World Event and we have said neither yes nor Never: the
 # window takes the bid (docs/systems/mod_systems/world_events.md).

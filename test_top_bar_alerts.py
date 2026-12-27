@@ -35,6 +35,7 @@ ALERTS = {
     "te_seabed_claims_unused": (SYSTEM_ALERTS, "te_global_commons_enabled", "green", "construction|default"),
     "te_lum_leaving": (SYSTEM_ALERTS, "te_lum_on", "yellow", "politics|default"),
     "ch_slot_empty": (SYSTEM_ALERTS, "has_journal_entry", "green", "journal"),
+    "ch_soft_power_full": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "journal"),
     "te_we_bids_open": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "politics|default"),
     "te_io_vote_open": (SYSTEM_ALERTS, "te_io_on", "yellow", "politics|default"),
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
@@ -326,6 +327,16 @@ class SecondFourTest(unittest.TestCase):
         possible = text("common/scripted_triggers/ch_specialty_triggers.txt").split("ch_sp_replacing_slotted = {")[0]
         self.assertIn("ch_slots_free >= 1", possible)
         self.assertIn("NOT = { has_variable = ch_signature }", possible)
+
+    def test_soft_power_is_full_when_a_months_income_no_longer_fits(self):
+        valid = body(SYSTEM_ALERTS, "ch_soft_power_full")["valid"]
+        self.assertEqual(valid["ch_soft_power_overflow"], (">", "0"))
+        self.assertEqual(definitions()["ch_soft_power_overflow"].split(),
+                         "value = ch_soft_power_value add = ch_soft_power_income subtract = ch_soft_power_cap".split())
+        # The three figures the monthly update itself fills and caps the stock by.
+        monthly = text("common/scripted_effects/ch_soft_power_effects.txt")
+        self.assertIn("change_variable = { name = ch_soft_power add = ch_soft_power_income }", monthly)
+        self.assertIn("set_variable = { name = ch_soft_power value = ch_soft_power_cap }", monthly)
 
     def test_the_exchange_reads_the_record_both_sides_hold(self):
         valid = body(SYSTEM_ALERTS, "nd_exchange_alert")["valid"]

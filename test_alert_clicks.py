@@ -63,6 +63,7 @@ CLICKS = {
     "te_alert_click_nation_tab": {"te_lum_leaving"},
     "te_alert_click_world_events": {"te_we_bids_open"},
     "te_alert_click_ch_picker": {"ch_slot_empty"},
+    "te_alert_click_ch_softpower": {"ch_soft_power_full"},
     "te_alert_click_organizations": {"te_io_vote_open"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
@@ -82,6 +83,7 @@ TAB_CLICKS = {
     "te_alert_click_ce_tab": ("colonial_empire", []),
     "te_alert_click_seabed_tab": ("seabed", []),
     "te_alert_click_nation_tab": ("nation", []),
+    "te_alert_click_ch_softpower": ("cultural_hegemony", ["Clear('ch_softpower_closed')"]),
 }
 # The mod's alerts that have no click here: each opens a tab of the mod's own on a vanilla panel through open_panel.
 OWN_TAB_PANELS = {"military|te_nuclear", "military|te_covert", "budget|te_banking"}
@@ -417,6 +419,13 @@ class ClickTest(unittest.TestCase):
         self.assertEqual(len(got), 2)
         self.assertEqual(got, expected)
 
+    def test_the_soft_power_click_opens_the_section_its_action_names(self):
+        widget = _read(ROOT / "gui" / "journal_entry_widgets" / "cultural_hegemony_widget.gui")
+        section = _type_body(_strip_comments(widget), "te_ch_sec_softpower")
+        self.assertIn("GetVariableSystem.Toggle('ch_softpower_closed')", section)
+        self.assertIn('text = "je_ch_widget_softpower_header"', section)
+        self.assertIn("$je_ch_widget_softpower_header$", self.loc["alert_ch_soft_power_full_action"])
+
     def test_the_organizations_click_opens_a_page_and_not_the_founding_one(self):
         got = [squeeze(x) for x in own_lines(self.bodies["te_alert_click_organizations"], "onclick")]
         self.assertEqual(got, ["[GetVariableSystem.Clear('te_io_page')]",
@@ -430,7 +439,9 @@ class ClickTest(unittest.TestCase):
         headers = {"sr_panel_colonies_closed": "je_space_race_widget_colonies_header",
                    "sr_panel_space_fleets_closed": "je_space_race_widget_space_fleets_header",
                    "sr_panel_space_command_closed": "je_space_race_widget_sc_header"}
-        for click, (_tab, views) in TAB_CLICKS.items():
+        for click, (tab, views) in TAB_CLICKS.items():
+            if tab != "space_race":
+                continue
             for view in views:
                 with self.subTest(click=click, view=view):
                     if view == "Set('sr_full_colonies_open','yes')":
@@ -478,6 +489,8 @@ class ClickTest(unittest.TestCase):
             "te_lum_leaving": "$te_window_tab_nation$ " + window,
             "te_we_bids_open": "$te_we_title$ window",
             "ch_slot_empty": "$ch_sp_picker_title$ window",
+            "ch_soft_power_full": "$je_ch_widget_softpower_header$ section on the $te_window_tab_cultural_hegemony$ "
+                                  + window,
         }
         for name, action in expected.items():
             with self.subTest(alert=name):
