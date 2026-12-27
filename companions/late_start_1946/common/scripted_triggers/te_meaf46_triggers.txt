@@ -1,0 +1,290 @@
+﻿# The Middle East and Africa (docs/middle_east_africa_method.md)
+
+# Country scope: has land in STATE
+te_meaf46_holds = {
+	any_scope_state = { state_region = s:$STATE$ }
+}
+
+# Any scope
+te_meaf46_palestine_fights = {
+	exists = c:ISR
+	c:EGY ?= { has_war_with = c:ISR }
+}
+
+# Country scope: could go to war with Israel now
+te_meaf46_can_fight_israel = {
+	is_subject = no
+	is_revolutionary = no
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	c:ISR ?= {
+		is_subject = no
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		NOT = { has_truce_with = prev }
+	}
+}
+
+# Country scope: an Arab state that could join the war Egypt has begun
+te_meaf46_may_join = {
+	te_meaf46_palestine_fights = yes
+	is_subject = no
+	is_revolutionary = no
+	is_at_war = no
+	NOT = { has_truce_with = c:ISR }
+}
+
+# Country scope: Egypt or Israel, and they are fighting
+te_meaf46_side_in_war = {
+	te_meaf46_palestine_fights = yes
+	OR = {
+		c:EGY ?= this
+		c:ISR ?= this
+	}
+}
+
+# Country scope, one of the two: the other has lost more ground
+te_meaf46_winning = {
+	te_meaf46_palestine_fights = yes
+	OR = {
+		AND = {
+			c:EGY ?= this
+			c:ISR = { enemy_occupation > c:EGY.enemy_occupation }
+		}
+		AND = {
+			c:ISR ?= this
+			c:EGY = { enemy_occupation > c:ISR.enemy_occupation }
+		}
+	}
+}
+
+# Country scope: fought, and its side got its way
+te_meaf46_side_won = {
+	has_variable = te_meaf46_side
+	has_global_variable = te_meaf46_palestine_result
+	var:te_meaf46_side = global_var:te_meaf46_palestine_result
+}
+
+# Country scope: fought, and the other side got its way
+te_meaf46_side_lost = {
+	has_variable = te_meaf46_side
+	has_global_variable = te_meaf46_palestine_result
+	global_var:te_meaf46_palestine_result <= 2
+	NOT = { var:te_meaf46_side = global_var:te_meaf46_palestine_result }
+}
+
+# Any scope: a British army is in Egypt by the treaty of 1936
+te_meaf46_british_in_egypt = {
+	exists = c:GBR
+	c:EGY ?= {
+		is_subject = no
+		NOT = { has_war_with = c:GBR }
+	}
+	NOT = { has_global_variable = te_meaf46_british_left }
+}
+
+# Scope: Egypt. Two reasons out of five are enough: the war of 1948, the British army, Ismailia, the great estates, and a
+# garrison that stayed in Cairo
+te_meaf46_officers_ready = {
+	is_subject = no
+	is_revolutionary = no
+	has_law = law_type:law_monarchy
+	exists = ig:ig_armed_forces
+	OR = {
+		AND = {
+			has_variable = te_meaf46_beaten
+			OR = {
+				te_meaf46_british_in_egypt = yes
+				has_global_variable = te_meaf46_ismailia
+				has_law = law_type:law_tenant_farmers
+			}
+		}
+		AND = {
+			te_meaf46_british_in_egypt = yes
+			OR = {
+				has_global_variable = te_meaf46_ismailia
+				has_law = law_type:law_tenant_farmers
+				has_variable = te_meaf46_citadel
+			}
+		}
+		AND = {
+			has_global_variable = te_meaf46_ismailia
+			has_law = law_type:law_tenant_farmers
+		}
+	}
+}
+
+# Scope: Egypt. The officers' council rules, or shares in it
+te_meaf46_officers_govern = {
+	has_global_variable = te_meaf46_officers
+	OR = {
+		global_var:te_meaf46_officers = 1
+		global_var:te_meaf46_officers = 2
+		global_var:te_meaf46_officers = 4
+	}
+}
+
+# Scope: South Africa. Smuts's party is in office
+te_meaf46_smuts_rules = {
+	is_revolutionary = no
+	any_interest_group = {
+		is_interest_group_type = ig_industrialists
+		is_in_government = yes
+	}
+}
+
+# Scope: South Africa. Malan's party is in office
+te_meaf46_nationalists_rule = {
+	any_interest_group = {
+		is_interest_group_type = ig_petty_bourgeoisie
+		is_in_government = yes
+	}
+}
+
+# State scope
+te_meaf46_is_kenya = {
+	OR = {
+		state_region = s:STATE_KENYA
+		state_region = s:STATE_RIFT_VALLEY
+	}
+}
+
+# Any scope: Britain holds Kenya and its emergency runs
+te_meaf46_forest_war = {
+	has_global_variable = te_meaf46_forest
+	NOT = { has_global_variable = te_meaf46_kenya_result }
+	c:GBR ?= { te_meaf46_holds = { STATE = STATE_KENYA } }
+}
+
+# Any scope: Morocco or Tunisia is still a French protectorate
+te_meaf46_protectorates_stand = {
+	exists = c:FRA
+	OR = {
+		c:MOR ?= { is_subject_of = c:FRA }
+		c:TUN ?= { is_subject_of = c:FRA }
+	}
+}
+
+# Country scope, a subject: te_awaits_scripted_settlement holds the AI's review of its colonies back until these are asked about
+te_meaf46_waits = {
+	OR = {
+		AND = {
+			c:SUD ?= this
+			game_date < 1958.1.1
+			NOT = { has_global_variable = te_meaf46_settled_SUD }
+		}
+		AND = {
+			c:GHA ?= this
+			game_date < 1958.6.1
+			NOT = { has_global_variable = te_meaf46_settled_GHA }
+		}
+		AND = {
+			OR = {
+				c:MOR ?= this
+				c:TUN ?= this
+			}
+			game_date < 1959.1.1
+			NOT = { has_global_variable = te_meaf46_settled_maghreb }
+		}
+	}
+}
+
+# State scope
+te_meaf46_is_algeria = {
+	OR = {
+		state_region = s:STATE_ALGIERS
+		state_region = s:STATE_ORAN
+		state_region = s:STATE_CONSTANTINE
+		state_region = s:STATE_SAHARA
+		state_region = s:STATE_EAST_SAHARA
+	}
+}
+
+# State scope, French land: part of the new Algeria
+te_meaf46_goes_to_algeria = {
+	te_meaf46_is_algeria = yes
+	OR = {
+		NOT = { global_var:te_meaf46_algeria_result ?= 2 }
+		state_region = s:STATE_CONSTANTINE
+		state_region = s:STATE_EAST_SAHARA
+	}
+}
+
+# Any scope: the war runs and France holds Algiers
+te_meaf46_algeria_war = {
+	has_global_variable = te_meaf46_algeria
+	NOT = { has_global_variable = te_meaf46_algeria_result }
+	c:FRA ?= { te_meaf46_holds = { STATE = STATE_ALGIERS } }
+}
+
+# Any scope: the FLN has camps beyond a frontier
+te_meaf46_sheltered = {
+	OR = {
+		c:TUN ?= { has_variable = te_meaf46_shelters }
+		c:MOR ?= { has_variable = te_meaf46_shelters }
+	}
+}
+
+# Any scope, in the war: the settlers and the generals no longer trust Paris. Below 50 it can break in May 1958, below 25 at any time
+te_meaf46_patience_low = {
+	OR = {
+		global_var:te_meaf46_algeria_patience <= 25
+		AND = {
+			game_date >= 1958.4.20
+			global_var:te_meaf46_algeria_patience <= 50
+		}
+	}
+}
+
+# Any scope, in the war: nothing is left to wait for, or the Algerians were promised the choice and it is 1962
+te_meaf46_talks_due = {
+	NOT = { has_global_variable = te_meaf46_sent_124 }
+	NOT = { has_global_variable = te_meaf46_alg_talks_off }
+	OR = {
+		global_var:te_meaf46_algeria_patience <= 5
+		AND = {
+			has_global_variable = te_meaf46_alg_choice
+			game_date >= 1962.2.20
+		}
+	}
+}
+
+# State scope: te_state_awaits_scripted_settlement keeps the main mod's wars of independence out of these while their own story runs
+te_meaf46_state_waits = {
+	OR = {
+		AND = {
+			te_meaf46_is_algeria = yes
+			owner = c:FRA
+			NOT = { has_global_variable = te_meaf46_algeria_result }
+			OR = {
+				game_date < 1958.1.1
+				te_meaf46_algeria_war = yes
+			}
+		}
+		AND = {
+			te_meaf46_is_kenya = yes
+			owner = c:GBR
+			NOT = { has_global_variable = te_meaf46_kenya_result }
+			OR = {
+				game_date < 1955.1.1
+				te_meaf46_forest_war = yes
+			}
+		}
+		AND = {
+			OR = {
+				state_region = s:STATE_GOLD_COAST
+				state_region = s:STATE_TOGO
+			}
+			owner = c:GBR
+			game_date < 1954.1.1
+		}
+		AND = {
+			OR = {
+				state_region = s:STATE_TRIPOLI
+				state_region = s:STATE_LIBYA
+				state_region = s:STATE_LIBYAN_DESERT
+			}
+			game_date < 1952.6.1
+		}
+	}
+}

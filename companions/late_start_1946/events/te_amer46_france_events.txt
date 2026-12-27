@@ -1,0 +1,826 @@
+﻿namespace = te_amer46
+
+# France: de Gaulle, the constitutions and the Fourth Republic's governments, 70 to 82.
+# How each is sent and what it is drawn from: docs/americas_home_method.md
+
+# France, January 1946: de Gaulle resigns
+te_amer46.70 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.70.t
+	desc = te_amer46.70.d
+	flavor = te_amer46.70.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_amer46_january tests the same; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle }
+	}
+
+	option = {
+		name = te_amer46.70.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_dg_goes
+			te_amer46_leaves = { IG = ig_armed_forces }
+			te_amer46_seats_new = { WHO = te_amer46_FRA_felix_gouin }
+			set_global_variable = { name = te_amer46_degaulle value = 1 }
+		}
+		add_modifier = { name = te_amer46_three_parties months = 18 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.70.b
+		custom_tooltip = {
+			text = te_amer46_tt_dg_stays
+			set_global_variable = { name = te_amer46_degaulle value = 2 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_general_stays }
+		add_modifier = { name = te_amer46_general_stays months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.70.c
+		custom_tooltip = {
+			text = te_amer46_tt_dg_president
+			set_global_variable = { name = te_amer46_degaulle value = 3 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.08 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, April 1946: the nationalizations
+te_amer46.71 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.71.t
+	desc = te_amer46.71.d
+	flavor = te_amer46.71.f
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		ig:ig_trade_unions ?= { is_in_government = yes }
+	}
+
+	option = {
+		name = te_amer46.71.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		add_modifier = { name = te_amer46_edf months = 120 }
+		add_modifier = { name = te_amer46_charbonnages months = 84 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.71.b
+		add_treasury = {
+			value = gdp
+			multiply = -0.0025
+		}
+		add_modifier = { name = te_amer46_edf months = 120 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_amer46.71.c
+		add_treasury = {
+			value = gdp
+			multiply = -0.002
+		}
+		add_modifier = { name = te_amer46_power_loans months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, May 1946: the first constitution
+te_amer46.72 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.72.t
+	desc = te_amer46.72.d
+	flavor = te_amer46.72.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_parliamentary_republic
+	}
+
+	option = {
+		name = te_amer46.72.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_con_one
+			random_list = {
+				47 = {
+					set_global_variable = { name = te_amer46_constitution value = 1 }
+					add_modifier = { name = te_amer46_one_chamber months = 60 }
+				}
+				53 = {
+					set_global_variable = { name = te_amer46_constitution value = 2 }
+					add_modifier = { name = te_amer46_still_provisional months = 6 }
+				}
+			}
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.72.b
+		set_global_variable = { name = te_amer46_constitution value = 2 }
+		add_modifier = { name = te_amer46_still_provisional months = 6 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 7 }
+	}
+}
+
+# France, October 1946: the Fourth Republic
+te_amer46.73 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.73.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.73.d_one_chamber
+				trigger = { global_var:te_amer46_constitution ?= 1 }
+			}
+			desc = te_amer46.73.d
+		}
+	}
+	flavor = te_amer46.73.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_law = law_type:law_parliamentary_republic
+	}
+
+	option = {
+		name = te_amer46.73.a
+		default_option = yes
+		te_amer46_begin_fourth = { START = 55 }
+		te_ecw_drop_modifier = { NAME = te_amer46_one_chamber }
+		add_modifier = { name = te_amer46_new_constitution months = 36 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.73.b
+		te_amer46_begin_fourth = { START = 70 }
+		te_ecw_drop_modifier = { NAME = te_amer46_one_chamber }
+		add_modifier = { name = te_amer46_new_constitution months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.73.c
+		custom_tooltip = {
+			text = te_amer46_tt_dg_back
+			te_amer46_joins = { IG = ig_armed_forces }
+			te_ecw_seat_ruler = { WHO = te_late_start_FRA_charles_de_gaulle }
+			set_global_variable = { name = te_amer46_degaulle value = 3 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.06 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# France, April 1947: the Rally
+te_amer46.74 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.74.t
+	desc = te_amer46.74.d
+	flavor = te_amer46.74.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_amer46_majority
+		any_scope_character = { has_template = te_late_start_FRA_charles_de_gaulle }
+		NOT = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } }
+	}
+
+	option = {
+		name = te_amer46.74.a
+		default_option = yes
+		te_amer46_majority_falls = { BY = 10 }
+		add_modifier = { name = te_amer46_the_rally months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_amer46.74.b
+		te_amer46_majority_falls = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_amer46.74.c
+		te_amer46_majority_rises = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# France, May 1947: the Communist ministers
+te_amer46.75 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.75.t
+	desc = te_amer46.75.d
+	flavor = te_amer46.75.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_amer46_majority
+		ig:ig_trade_unions ?= { is_in_government = yes }
+	}
+
+	option = {
+		name = te_amer46.75.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_pcf_out
+			te_amer46_leaves = { IG = ig_trade_unions }
+			set_global_variable = { name = te_amer46_pcf value = 1 }
+		}
+		te_amer46_majority_falls = { BY = 10 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.75.b
+		set_global_variable = { name = te_amer46_pcf value = 2 }
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
+		add_modifier = { name = te_amer46_wage_round months = 24 }
+		te_amer46_majority_rises = { BY = 5 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -25 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_amer46.75.c
+		te_amer46_majority_falls = { BY = 40 }
+		set_global_variable = { name = te_amer46_pcf value = 2 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, November 1947: the great strikes
+te_amer46.76 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.76.t
+	desc = te_amer46.76.d
+	flavor = te_amer46.76.f
+
+	event_image = { texture = "gfx/event_pictures/labor_strike_picket.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_amer46_majority
+		global_var:te_amer46_pcf ?= 1
+		ig:ig_trade_unions ?= { is_in_government = no }
+	}
+
+	option = {
+		name = te_amer46.76.a
+		default_option = yes
+		add_modifier = { name = te_amer46_moch_reservists months = 24 }
+		te_amer46_majority_rises = { BY = 5 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.08 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_amer46.76.b
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
+		add_modifier = { name = te_amer46_wage_round months = 24 }
+		add_treasury = {
+			value = gdp
+			multiply = -0.002
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 9 }
+	}
+
+	option = {
+		name = te_amer46.76.c
+		add_modifier = { name = te_amer46_split_unions months = 96 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		ai_chance = { base = 7 }
+	}
+}
+
+# France, whenever the majority is gone: a government falls
+te_amer46.77 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.77.t
+	desc = te_amer46.77.d
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.77.f_later
+				trigger = { global_var:te_amer46_crises >= 3 }
+			}
+			desc = te_amer46.77.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the pulse tests the same some days before, each time the majority has gone
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_amer46_majority
+		global_var:te_amer46_majority <= 20
+	}
+
+	option = {
+		name = te_amer46.77.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_amer46_tt_cab_center
+			te_amer46_joins = { IG = ig_devout }
+			te_amer46_joins = { IG = ig_petty_bourgeoisie }
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_leaves = { IG = ig_landowners }
+			te_amer46_new_cabinet = { START = 50 }
+		}
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_amer46.77.b
+		custom_tooltip = {
+			text = te_amer46_tt_cab_left
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_amer46_joins = { IG = ig_devout }
+			te_amer46_leaves = { IG = ig_industrialists }
+			te_amer46_leaves = { IG = ig_landowners }
+			te_amer46_new_cabinet = { START = 55 }
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
+		add_modifier = { name = te_amer46_wage_round months = 12 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.77.c
+		custom_tooltip = {
+			text = te_amer46_tt_cab_right
+			te_amer46_joins = { IG = ig_industrialists }
+			te_amer46_joins = { IG = ig_petty_bourgeoisie }
+			te_amer46_leaves = { IG = ig_trade_unions }
+			te_amer46_leaves = { IG = ig_intelligentsia }
+			te_amer46_new_cabinet = { START = 60 }
+		}
+		add_modifier = { name = te_amer46_the_loan months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_amer46.77.e
+		trigger = {
+			game_date >= 1954.5.1
+			NOT = { has_global_variable = te_amer46_mendes }
+		}
+		custom_tooltip = {
+			text = te_amer46_tt_cab_mendes
+			te_amer46_joins = { IG = ig_intelligentsia }
+			te_amer46_joins = { IG = ig_petty_bourgeoisie }
+			te_amer46_leaves = { IG = ig_devout }
+			te_amer46_new_cabinet = { START = 75 }
+			set_global_variable = { name = te_amer46_mendes value = 1 }
+			hidden_effect = {
+				trigger_event = { id = te_amer46.82 days = 100 popup = yes }
+			}
+		}
+		add_modifier = { name = te_amer46_mendes_style months = 24 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_amer46.77.g
+		trigger = {
+			any_scope_character = { has_template = te_late_start_FRA_charles_de_gaulle }
+			global_var:te_amer46_crises >= 4
+		}
+		custom_tooltip = {
+			text = te_amer46_tt_cab_general
+			te_amer46_mendes_falls = yes
+			te_amer46_joins = { IG = ig_armed_forces }
+			te_ecw_seat_ruler = { WHO = te_late_start_FRA_charles_de_gaulle }
+			set_global_variable = { name = te_amer46_degaulle value = 3 }
+		}
+		te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, May 1951: the electoral law
+te_amer46.78 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.78.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.78.d_no_rally
+				trigger = { NOT = { has_modifier = te_amer46_the_rally } }
+			}
+			desc = te_amer46.78.d
+		}
+	}
+	flavor = te_amer46.78.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_amer46_majority
+	}
+
+	option = {
+		name = te_amer46.78.a
+		default_option = yes
+		te_amer46_majority_rises = { BY = 20 }
+		add_modifier = { name = te_amer46_related_lists months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_amer46.78.b
+		te_amer46_majority_falls = { BY = 15 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.78.c
+		te_amer46_majority_rises = { BY = 5 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# France, July 1953: Poujade
+te_amer46.79 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.79.t
+	desc = te_amer46.79.d
+	flavor = te_amer46.79.f
+
+	event_image = { video = "unspecific_vandalized_storefront" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.79.a
+		default_option = yes
+		add_modifier = { name = te_amer46_shutters_down months = 48 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.79.b
+		add_treasury = {
+			value = gdp
+			multiply = -0.003
+		}
+		add_modifier = { name = te_amer46_inspectors_recalled months = 48 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_amer46.79.c
+		add_modifier = { name = te_amer46_value_added_tax months = 120 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 8 }
+	}
+}
+
+# France, February 1954: the winter of the homeless
+te_amer46.80 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.80.t
+	desc = te_amer46.80.d
+	flavor = te_amer46.80.f
+
+	event_image = { video = "asia_poor_people_moving" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.80.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.003
+		}
+		add_modifier = { name = te_amer46_emergency_housing months = 60 }
+		add_loyalists = { value = 0.05 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_amer46.80.b
+		add_modifier = { name = te_amer46_open_stations months = 6 }
+		add_loyalists = { value = 0.03 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.80.c
+		add_radicals = { value = 0.06 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, January 1947: the plan
+te_amer46.81 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.81.t
+	desc = te_amer46.81.d
+	flavor = te_amer46.81.f
+
+	event_image = { texture = "gfx/event_pictures/planning_bureau.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	option = {
+		name = te_amer46.81.a
+		default_option = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.004
+		}
+		add_modifier = { name = te_amer46_monnet_plan months = 84 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.02 }
+		ai_chance = { base = 22 }
+	}
+
+	option = {
+		name = te_amer46.81.b
+		add_treasury = {
+			value = gdp
+			multiply = -0.003
+		}
+		te_ecw_drop_modifier = { NAME = te_amer46_houses_first }
+		add_modifier = { name = te_amer46_houses_first months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_amer46.81.c
+		add_modifier = { name = te_amer46_no_plan months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, autumn 1954: Mendès France and the milk
+te_amer46.82 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_amer46.82.t
+	desc = te_amer46.82.d
+	flavor = te_amer46.82.f
+
+	event_image = { video = "middleeast_middleclass_cafe" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [1 call] te_amer46.77 sends it 100 days ahead, once Mendès France is in office
+		c:FRA ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_amer46_majority
+		global_var:te_amer46_mendes ?= 1
+	}
+
+	option = {
+		name = te_amer46.82.a
+		default_option = yes
+		add_modifier = { name = te_amer46_school_milk months = 96 }
+		te_amer46_majority_falls = { BY = 15 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.03 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_amer46.82.b
+		add_modifier = { name = te_amer46_school_milk months = 48 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_amer46.82.c
+		te_amer46_majority_rises = { BY = 5 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}

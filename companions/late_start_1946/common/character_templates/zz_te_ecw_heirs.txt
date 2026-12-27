@@ -1,0 +1,40 @@
+﻿# Stalin's heirs, made by te_ecw_seat_heir when event te_ecw.79 chooses one (docs/cold_war_method.md)
+
+te_ecw_RUS_georgy_malenkov = {
+	first_name = te_late_start_georgy
+	last_name = te_ecw_name_malenkov
+	historical = yes
+	birth_date = 1902.1.8
+	culture = cu:russian
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_communist_leader
+	home_region = STATE_MOSCOW
+	traits = { tactful experienced_political_operator }
+}
+
+te_ecw_RUS_nikita_khrushchev = {
+	first_name = te_ecw_name_nikita
+	last_name = te_ecw_name_khrushchev
+	historical = yes
+	birth_date = 1894.4.15
+	culture = cu:russian
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_communist_leader
+	home_region = STATE_KURSK
+	traits = { direct expert_political_operator }
+}
+
+te_ecw_RUS_lavrentiy_beria = {
+	first_name = te_ecw_name_lavrentiy
+	last_name = te_ecw_name_beria
+	historical = yes
+	birth_date = 1899.3.29
+	culture = cu:georgian
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_communist_leader
+	home_region = STATE_GREATER_CAUCASUS
+	traits = { cruel expert_political_operator }
+}

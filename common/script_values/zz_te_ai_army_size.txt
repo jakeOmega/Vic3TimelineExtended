@@ -2,8 +2,8 @@
 #
 # Vanilla's ai_strategy_default reads this value as the barracks levels it wants
 # (wanted_army_size, less the marines it asks for on their own line). This is
-# vanilla's whole value (ai_script_values.txt), with the mod's cap as its last
-# step, after every quest's and law's addition. var:te_ta_army_limit is
+# vanilla's whole value (ai_script_values.txt), with the mod's floor and then its
+# cap as its last steps, after every quest's and law's addition. var:te_ta_army_limit is
 # te_ta_army_limit_refresh's.
 #
 # A bare copy, not an INJECT: of two bare script values the one read last wins
@@ -216,6 +216,18 @@ wanted_army_size_script_value = {
 			divided_monarchists_ai_backs_bonapartist = yes
 		}
 		multiply = 1.25
+	}
+
+	# Timeline Extended: a country a script founds with an army keeps it. Vanilla's value for a small new country is 2 or 3
+	# barracks, and the AI closes what is over twice that within weeks. Whoever sets the variable gives it a time limit.
+	if = {
+		limit = { has_variable = te_ai_army_floor }
+		min = var:te_ai_army_floor
+	}
+	# And one that others keep down has no more than this
+	if = {
+		limit = { has_variable = te_ai_army_ceiling }
+		max = var:te_ai_army_ceiling
 	}
 
 	# Timeline Extended: Forced Disarmament's battalion limit

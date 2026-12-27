@@ -1,0 +1,418 @@
+{
+ "ABU_FLAVOR_TEXT": {
+  "en": "Seven sheikhdoms on the Persian Gulf leave their foreign affairs to Britain by treaty. Cultured pearls from Japan ruined the pearl trade before the war, and most families live by dates, fishing and a little commerce. Oil companies have paid for the right to search, and have found nothing so far. Will the sheikhdoms stay separate if they do?",
+  "ru": "Семь шейхств Персидского залива по договору доверили свои внешние дела Великобритании. Искусственно выращенный жемчуг из Японии ещё до войны разорил торговлю жемчугом, и большинство семей живёт финиками, рыбной ловлей и мелкой торговлей. Нефтяные компании заплатили за право поиска и пока ничего не нашли. Останутся ли шейхства порознь, если нефть найдут?"
+ },
+ "AFG_FLAVOR_TEXT": {
+  "en": "Afghanistan stayed neutral in the war and sold its lambskins and wool abroad. King Zahir Shah reigns, and his uncles govern. Britain is preparing to leave India, and Kabul wants a say in the future of the Pashtuns on the other side of the Durand Line. Will that border be drawn again when the British go?",
+  "ru": "Афганистан остался в войне нейтральным и продавал за границу каракуль и шерсть. Царствует король Захир-шах, а правят его дяди. Великобритания готовится уйти из Индии, и Кабул хочет иметь голос в решении судьбы пуштунов по ту сторону линии Дюранда. Проведут ли эту границу заново, когда британцы уйдут?"
+ },
+ "ALB_FLAVOR_TEXT": {
+  "en": "Enver Hoxha's partisans took Albania back from the Germans, and in December won an election with only one list. They are sharing out the land of the great estates. Greece claims the south of the country, and Yugoslavia treats its small ally as a junior partner. Can Albania stay its own master?",
+  "ru": "Партизаны Энвера Ходжи отбили Албанию у немцев и в декабре победили на выборах с единственным списком. Теперь они раздают землю крупных поместий. Греция претендует на юг страны, а Югославия обращается со своим маленьким союзником как с младшим партнёром. Сумеет ли Албания остаться хозяйкой самой себе?"
+ },
+ "ARA_FLAVOR_TEXT": {
+  "en": "Ibn Saud conquered most of Arabia in thirty years and gave the kingdom his family's name. The war kept away the pilgrims who paid for it, and British and American money filled the gap. In February 1945 he met President Roosevelt aboard a warship. American engineers have opened a refinery on the Gulf, and the oil money is about to come. What will he do with it?",
+  "ru": "Ибн Сауд за тридцать лет завоевал большую часть Аравии и дал королевству имя своей семьи. Война лишила страну паломников, на чьи деньги она жила, и брешь закрыли британские и американские деньги. В феврале 1945 года он встретился с президентом Рузвельтом на борту военного корабля. Американские инженеры открыли на берегу залива нефтеперерабатывающий завод, и нефтяные деньги вот-вот потекут. Что он с ними сделает?"
+ },
+ "ARG_FLAVOR_TEXT": {
+  "en": "Argentina sold beef and wheat all through the war and has the gold to show for it. The military government has called an election for February. Colonel Juan Perón is running with the unions behind him, against nearly every other party and the open dislike of the United States. What will he do with the gold if he wins?",
+  "ru": "Аргентина всю войну продавала говядину и пшеницу, и теперь у неё есть золото. Военное правительство назначило выборы на февраль. Полковник Хуан Перон идёт на них при поддержке профсоюзов, против почти всех остальных партий и открытой неприязни Соединённых Штатов. Что он сделает с золотом, если победит?"
+ },
+ "AST_FLAVOR_TEXT": {
+  "en": "Japan bombed Darwin and came close to Port Moresby before it was turned back, and Australia has learned that Britain can't always defend it. Ben Chifley's Labor government plans full employment, public works and a great wave of settlers from Britain and Europe. The White Australia policy still shuts out everyone else. Can Australia fill a continent on those terms?",
+  "ru": "Япония бомбила Дарвин и подошла близко к Порт-Морсби, прежде чем её отбросили, и Австралия поняла, что Великобритания не всегда сможет её защитить. Лейбористское правительство Бена Чифли планирует полную занятость, общественные работы и большую волну переселенцев из Великобритании и Европы. Политика «Белой Австралии» по-прежнему закрывает дверь всем остальным. Можно ли на таких условиях заселить континент?"
+ },
+ "AUS_FLAVOR_TEXT": {
+  "en": "Austria is a republic again after seven years as part of Germany. Four armies occupy it, but the government elected in November is its own. Leopold Figl's coalition of conservatives and Socialists has to feed the country and persuade the Allies that Austria is a liberated country, not a defeated one. How long will the armies stay?",
+  "ru": "Австрия снова республика после семи лет в составе Германии. Её занимают четыре армии, но правительство, избранное в ноябре, у неё своё. Коалиция консерваторов и социалистов во главе с Леопольдом Фиглем должна накормить страну и убедить союзников, что Австрия — страна освобождённая, а не побеждённая. Долго ли пробудут здесь армии?"
+ },
+ "AZB_FLAVOR_TEXT": {
+  "en": "The Democratic Party of Jafar Pishevari took over Tabriz in December, and Soviet troops kept the Iranian army away. The new government says it wants self-rule within Iran. It is giving out land, letting women vote and teaching in Azerbaijani. The Allies' treaty says that the Soviet troops must leave by March 2. Can it last without them?",
+  "ru": "Демократическая партия Джафара Пишевари в декабре взяла власть в Тебризе, а советские войска не подпустили иранскую армию. Новое правительство говорит, что хочет самоуправления в составе Ирана. Оно раздаёт землю, допускает женщин к голосованию и ведёт обучение на азербайджанском языке. По договору союзников советские войска должны уйти ко 2 марта. Продержится ли оно без них?"
+ },
+ "BEL_FLAVOR_TEXT": {
+  "en": "Belgium was freed quickly, its port at Antwerp could be used at once, and the copper and uranium of the Congo have left it in credit. The shops are filling sooner than in neighboring countries. King Leopold III, who surrendered in 1940 and stayed, is now in Switzerland, and Belgians are split over his return. Can the country agree on its king?",
+  "ru": "Бельгию освободили быстро, порт Антверпена заработал сразу, а медь и уран Конго принесли ей запас средств. Магазины наполняются быстрее, чем в соседних странах. Король Леопольд III, который в 1940 году капитулировал и остался в стране, сейчас в Швейцарии, и бельгийцы расколоты вопросом о его возвращении. Сможет ли страна договориться о своём короле?"
+ },
+ "BHN_FLAVOR_TEXT": {
+  "en": "Bahrain struck oil in 1932, before anyone else on the Arab side of the Gulf, and has a refinery, schools and a hospital to show for it. Pearl diving, which once employed most of its men, is dying out. Sheikh Salman rules with a British adviser at his side, and Iran claims the islands. What will Bahrain live on when its small oil field runs down?",
+  "ru": "Бахрейн нашёл нефть в 1932 году, раньше всех на арабском берегу залива, и благодаря ей у него есть нефтеперерабатывающий завод, школы и больница. Добыча жемчуга, когда-то кормившая большинство мужчин, отмирает. Шейх Салман правит с британским советником под рукой, а Иран претендует на острова. Чем будет жить Бахрейн, когда его небольшое месторождение истощится?"
+ },
+ "BHU_FLAVOR_TEXT": {
+  "en": "Bhutan is closed to nearly all foreigners. King Jigme Wangchuck is the second of his line, and a treaty leaves his foreign relations to British India. There are no motor roads, taxes are paid in grain and labor, and serfs work the land of the great houses. When the British leave India, who will Bhutan have to deal with?",
+  "ru": "Бутан закрыт почти для всех иностранцев. Король Джигме Вангчук — второй в своей династии, а внешние сношения страны договор оставляет Британской Индии. Автомобильных дорог нет, налоги платят зерном и трудом, а землю знатных домов обрабатывают крепостные. С кем придётся иметь дело Бутану, когда британцы покинут Индию?"
+ },
+ "BOL_FLAVOR_TEXT": {
+  "en": "Bolivia lives by its tin, and three companies own most of it. Major Villarroel took power in 1943 with a group of young officers and the MNR, and has promised rights to the miners and the Indian farmhands. The mine owners, the landlords and the parties of the left all want him gone. Will he last long enough to keep his promises?",
+  "ru": "Боливия живёт своим оловом, и большей его частью владеют три компании. Майор Вильярроэль взял власть в 1943 году вместе с группой молодых офицеров и НРД и обещал права шахтёрам и батракам-индейцам. Владельцы рудников, помещики и левые партии — все хотят, чтобы он ушёл. Продержится ли он достаточно долго, чтобы сдержать обещания?"
+ },
+ "BRZ_FLAVOR_TEXT": {
+  "en": "In October the army removed Getúlio Vargas after fifteen years in power. General Dutra won the election that followed and takes office at the end of January, with a new constitution to be written. Brazil sent a division to fight in Italy and is finishing its first great steel works at Volta Redonda. Can it become an industrial country, and stay a democracy?",
+  "ru": "В октябре армия отстранила Жетулиу Варгаса, пробывшего у власти пятнадцать лет. Последовавшие выборы выиграл генерал Дутра; он вступает в должность в конце января, и предстоит написать новую конституцию. Бразилия посылала дивизию воевать в Италию и достраивает в Волта-Редонде свой первый большой сталелитейный завод. Сможет ли она стать промышленной страной и остаться демократией?"
+ },
+ "BUL_FLAVOR_TEXT": {
+  "en": "Bulgaria changed sides in September 1944, when the Red Army crossed the border. Its king, Simeon II, is eight years old, and the Fatherland Front rules with the Communists in the chief posts. Much of the old leadership was shot last year. The opposition stayed out of the November election and still speaks up. How long will it be allowed to?",
+  "ru": "Болгария перешла на другую сторону в сентябре 1944 года, когда Красная армия пересекла границу. Её царю Симеону II восемь лет, а правит Отечественный фронт, где главные посты у коммунистов. Значительную часть прежнего руководства в прошлом году расстреляли. Оппозиция не участвовала в ноябрьских выборах и всё ещё подаёт голос. Долго ли ей это позволят?"
+ },
+ "BUR_FLAVOR_TEXT": {
+  "en": "Armies fought their way across Burma twice, and its railways, oil wells and river boats are wrecked. The British governor is back from exile with a plan for three years of direct rule. Aung San, who fought beside the Japanese and then against them, leads a movement that won't wait so long. The hill peoples want promises of their own. Can Burma be one country?",
+  "ru": "Армии дважды прошли через Бирму с боями, и её железные дороги, нефтяные скважины и речные суда разбиты. Британский губернатор вернулся из изгнания с планом трёх лет прямого правления. Аун Сан, который воевал сначала вместе с японцами, а потом против них, возглавляет движение, которое не станет ждать так долго. Горные народы хотят отдельных обещаний для себя. Может ли Бирма быть единой страной?"
+ },
+ "CAN_FLAVOR_TEXT": {
+  "en": "Canada put more than a million people in uniform and built factories it did not have in 1939. Mackenzie King, prime minister for most of the past twenty-five years, now has to find them homes and work. Britain can no longer pay in dollars for Canadian wheat, and the United States is close and rich. Which of the two will Canada lean on?",
+  "ru": "Канада поставила под ружьё больше миллиона человек и построила заводы, которых у неё не было в 1939 году. Маккензи Кинг, премьер-министр на протяжении большей части последних двадцати пяти лет, теперь должен найти этим людям жильё и работу. Великобритания больше не может платить за канадскую пшеницу долларами, а Соединённые Штаты близки и богаты. На кого из двух обопрётся Канада?"
+ },
+ "CEY_FLAVOR_TEXT": {
+  "en": "Every adult in Ceylon has had the vote since 1931, and its ministers already run most home affairs. A British commission has drawn up a constitution with more self-government, and D. S. Senanayake is asking London for full dominion status. Tea and rubber earn the money. Tamils in the north and on the tea estates fear a Sinhalese majority. Will independence bring them in?",
+  "ru": "На Цейлоне все взрослые имеют право голоса с 1931 года, а его министры уже ведут большую часть внутренних дел. Британская комиссия составила конституцию с более широким самоуправлением, а Д. С. Сенанаяке просит у Лондона полного статуса доминиона. Доход приносят чай и каучук. Тамилы на севере и на чайных плантациях опасаются сингальского большинства. Найдётся ли им место в независимой стране?"
+ },
+ "CHI_FLAVOR_TEXT": {
+  "en": "China has won the war it began fighting in 1937, at a cost of many millions of dead. Chiang Kai-shek's Nationalists hold the big cities and the Communists much of the northern countryside. An American envoy, General Marshall, is working for a truce, and the paper money buys less every week. Will China be rebuilt, or fight itself?",
+  "ru": "Китай победил в войне, которую вёл с 1937 года, ценой многих миллионов погибших. Гоминьдановцы Чан Кайши держат большие города, а коммунисты — значительную часть северной деревни. Американский посланник генерал Маршалл добивается перемирия, а на бумажные деньги с каждой неделей можно купить всё меньше. Будет ли Китай восстановлен или станет воевать сам с собой?"
+ },
+ "CHL_FLAVOR_TEXT": {
+  "en": "Chile sells copper and nitrates, mostly to the United States, and their price decides its budget. The Radicals have governed since 1938, and their development corporation is building power stations and planning a steel works. President Ríos is gravely ill, and the Radicals, Socialists and Communists who elected him are quarreling. Who will hold them together?",
+  "ru": "Чили продаёт медь и селитру, в основном Соединённым Штатам, и цена на них определяет её бюджет. Радикалы правят с 1938 года, и их корпорация развития строит электростанции и проектирует сталелитейный завод. Президент Риос тяжело болен, а избравшие его радикалы, социалисты и коммунисты ссорятся. Кто удержит их вместе?"
+ },
+ "CLM_FLAVOR_TEXT": {
+  "en": "Liberals have held the presidency of Colombia since 1930, but President López resigned last summer and a caretaker sits in his place. The country votes in May, and the party has two candidates, because Jorge Eliécer Gaitán will not stand aside. Coffee pays for nearly everything Colombia buys abroad. Can the Liberals keep power while they are divided?",
+  "ru": "Либералы занимают пост президента Колумбии с 1930 года, но прошлым летом президент Лопес ушёл в отставку, и на его месте временный глава. Страна голосует в мае, а у партии два кандидата, потому что Хорхе Эльесер Гайтан не хочет отойти в сторону. Кофе оплачивает почти всё, что Колумбия покупает за границей. Смогут ли либералы сохранить власть, пока они расколоты?"
+ },
+ "COS_FLAVOR_TEXT": {
+  "en": "President Picado governs Costa Rica with an unusual alliance: the followers of his predecessor, Calderón, the Communist unions and the blessing of the Catholic archbishop. It gave the country social insurance and a labor code. The opposition says that the election of 1944 was stolen, and is preparing for the next one in 1948. Will both sides accept the result?",
+  "ru": "Президент Пикадо правит Коста-Рикой при поддержке необычного союза: сторонников его предшественника Кальдерона, коммунистических профсоюзов и с благословения католического архиепископа. Этот союз дал стране социальное страхование и трудовой кодекс. Оппозиция говорит, что выборы 1944 года были украдены, и готовится к следующим, в 1948 году. Признают ли результат обе стороны?"
+ },
+ "CUB_FLAVOR_TEXT": {
+  "en": "Sugar is most of what Cuba sells, and the United States buys it at a price settled in Washington. President Grau was elected in 1944 on a promise of honest government, and the unions and armed gangs that support his party want their share. Fulgencio Batista, who ruled before him, is living abroad. Can Cuba's constitution of 1940 be made to work?",
+  "ru": "Большую часть того, что продаёт Куба, составляет сахар, и Соединённые Штаты покупают его по цене, которую назначают в Вашингтоне. Президента Грау избрали в 1944 году за обещание честного правительства, а профсоюзы и вооружённые банды, которые поддерживают его партию, хотят своей доли. Фульхенсио Батиста, правивший до него, живёт за границей. Можно ли заставить работать кубинскую конституцию 1940 года?"
+ },
+ "CZH_FLAVOR_TEXT": {
+  "en": "Edvard Beneš is president of Czechoslovakia again. He governs with a National Front of all the legal parties, the Communists among them, which has taken the banks, the mines and the big factories into public ownership. Some three million Germans are being expelled, and a free election is due this year. Can one country keep friends in both Moscow and the West?",
+  "ru": "Эдвард Бенеш снова президент Чехословакии. Он правит вместе с Национальным фронтом из всех разрешённых партий, включая коммунистов, который передал банки, шахты и крупные заводы в общественную собственность. Около трёх миллионов немцев выселяют, а в этом году должны пройти свободные выборы. Может ли одна страна сохранить друзей и в Москве, и на Западе?"
+ },
+ "DEI_FLAVOR_TEXT": {
+  "en": "The Dutch have come back to the Indies behind British and Australian troops. They hold the outer islands and a few ports on Java, while most of Java and Sumatra follows the republic that Sukarno declared in August. The governor, Hubertus van Mook, is ready to offer a place in a commonwealth. Can the Dutch keep the Indies by talking, or only by force?",
+  "ru": "Голландцы вернулись в Ост-Индию вслед за британскими и австралийскими войсками. Они держат внешние острова и несколько портов на Яве, а большая часть Явы и Суматры идёт за республикой, которую Сукарно провозгласил в августе. Губернатор Хюбертюс ван Мок готов предложить ей место в содружестве. Удержат ли голландцы Ост-Индию переговорами или только силой?"
+ },
+ "DEN_FLAVOR_TEXT": {
+  "en": "Denmark came out of the occupation with its farms and towns almost whole. It has butter and bacon to sell and needs Britain to pay a fair price for them. More than two hundred thousand German refugees are in its camps, and some Danes want South Schleswig back. Neutrality did not save the country in 1940. What will protect it now?",
+  "ru": "Дания вышла из оккупации с почти нетронутыми хозяйствами и городами. У неё есть масло и бекон на продажу, и ей нужно, чтобы Великобритания платила за них справедливую цену. В её лагерях больше двухсот тысяч немецких беженцев, а некоторые датчане хотят вернуть Южный Шлезвиг. В 1940 году нейтралитет страну не спас. Что защитит её теперь?"
+ },
+ "DOM_FLAVOR_TEXT": {
+  "en": "Rafael Trujillo has ruled the Dominican Republic since 1930 and has given its capital his own name. A large part of the country's business belongs to him and his family. Cuba, Guatemala and Venezuela shelter the people he has driven out, and he keeps an army large enough to meet them. How long can he hold on while dictators fall around him?",
+  "ru": "Рафаэль Трухильо правит Доминиканской Республикой с 1930 года и дал её столице собственное имя. Значительная часть предприятий страны принадлежит ему и его семье. Куба, Гватемала и Венесуэла дают приют тем, кого он изгнал, а он держит армию, достаточно большую, чтобы их встретить. Долго ли он продержится, пока вокруг падают диктаторы?"
+ },
+ "ECU_FLAVOR_TEXT": {
+  "en": "Ecuador lost a war to Peru in 1941 and signed away most of the Amazon land it claimed at Rio the next year. A rising in 1944 brought back President Velasco Ibarra, who has since fallen out with the left that carried him in and with the constitution it wrote. Can he govern without them?",
+  "ru": "Эквадор проиграл войну Перу в 1941 году и на следующий год в Рио отказался от большей части амазонских земель, на которые претендовал. Восстание 1944 года вернуло президента Веласко Ибарру, который с тех пор рассорился и с левыми, приведшими его к власти, и с написанной ими конституцией. Сможет ли он править без них?"
+ },
+ "EGY_FLAVOR_TEXT": {
+  "en": "Egypt housed and supplied the armies that fought in its desert, and Britain owes it hundreds of millions of pounds. A treaty of 1936 still keeps British troops in Cairo and along the canal, and Egypt has just asked for a new one. King Farouk picks his own ministers, and most farming families have little land or none. Who will get the British out first, the king or the street?",
+  "ru": "Египет размещал и снабжал армии, воевавшие в его пустыне, и Великобритания должна ему сотни миллионов фунтов. По договору 1936 года британские войска всё ещё стоят в Каире и вдоль канала, и Египет только что попросил о новом договоре. Король Фарук сам выбирает себе министров, а у большинства крестьянских семей земли мало или нет совсем. Кто первым выпроводит британцев, король или улица?"
+ },
+ "ELS_FLAVOR_TEXT": {
+  "en": "Coffee grows on the hillsides of El Salvador, and a few families own most of it. A general strike brought down the dictator Martínez in 1944, but another general, Castaneda Castro, was elected last year without a real opponent. Some of the younger officers want reform. Will the coffee planters allow any?",
+  "ru": "На склонах Сальвадора растёт кофе, и большей его частью владеют несколько семей. Всеобщая забастовка свергла диктатора Мартинеса в 1944 году, но в прошлом году без настоящего соперника был избран другой генерал, Кастанеда Кастро. Некоторые молодые офицеры хотят реформ. Допустят ли кофейные плантаторы хоть какие-нибудь?"
+ },
+ "EOT_FLAVOR_TEXT": {
+  "en": "Emir Abdullah has ruled Transjordan under a British mandate since 1921. Britain pays for his Arab Legion, one of the best trained armies in the Arab world, and British officers command it. He expects independence as the reward for his loyalty in the war, and his ambitions reach to Syria and Palestine. How far will Britain let him go?",
+  "ru": "Эмир Абдалла правит Трансиорданией под британским мандатом с 1921 года. Великобритания оплачивает его Арабский легион, одну из лучше всего обученных армий арабского мира, и командуют им британские офицеры. Он ждёт независимости в награду за верность в войне, а его честолюбие простирается до Сирии и Палестины. Как далеко позволит ему зайти Великобритания?"
+ },
+ "ETH_FLAVOR_TEXT": {
+  "en": "Haile Selassie has been back on his throne since 1941, when British and Ethiopian troops drove the Italians out. He is building ministries, courts and an army for a country that still lives by its harvests. Ethiopia has no port of its own, and claims Eritrea, which Britain has governed since the Italians lost it. Will the emperor get his coast?",
+  "ru": "Хайле Селассие снова на троне с 1941 года, когда британские и эфиопские войска изгнали итальянцев. Он создаёт министерства, суды и армию для страны, которая по-прежнему живёт своими урожаями. У Эфиопии нет собственного порта, и она претендует на Эритрею, которой Великобритания управляет с тех пор, как её потеряли итальянцы. Получит ли император своё побережье?"
+ },
+ "FIN_FLAVOR_TEXT": {
+  "en": "Finland fought the Soviet Union twice and was never occupied. It has lost a tenth of its land, has some four hundred thousand people to resettle, and owes Moscow reparations in ships and machines. President Mannerheim is in poor health, and Prime Minister Paasikivi believes that Finland's safety lies in Moscow's trust. How much will that trust cost?",
+  "ru": "Финляндия дважды воевала с Советским Союзом и ни разу не была оккупирована. Она потеряла десятую часть своей земли, должна расселить около четырёхсот тысяч человек и выплачивает Москве репарации кораблями и машинами. У президента Маннергейма слабое здоровье, а премьер-министр Паасикиви считает, что безопасность Финляндии — в доверии Москвы. Во сколько обойдётся это доверие?"
+ },
+ "FRA_FLAVOR_TEXT": {
+  "en": "Charles de Gaulle heads a provisional government of Communists, Socialists and Christian Democrats, and quarrels with them while an assembly writes a new constitution. Bread is rationed again, and the big banks now belong to the state. Vietnam has declared its independence, and a rising in Algeria last May was put down with thousands of dead. Will France keep its empire, and at what price?",
+  "ru": "Шарль де Голль возглавляет временное правительство из коммунистов, социалистов и христианских демократов и ссорится с ними, пока собрание пишет новую конституцию. Хлеб снова выдают по карточкам, а крупные банки теперь принадлежат государству. Вьетнам провозгласил независимость, а восстание в Алжире в мае прошлого года подавили ценой тысяч погибших. Сохранит ли Франция свою империю и какой ценой?"
+ },
+ "GBR_FLAVOR_TEXT": {
+  "en": "Britain has won the war and can hardly pay for the peace. An American loan is meant to see it through while Clement Attlee's Labour government brings in a national health service and takes over coal, the railways and steel. India has been promised its freedom, and Palestine is close to revolt. How much of the empire can Britain keep, and does it want to?",
+  "ru": "Великобритания выиграла войну и едва может оплатить мир. Продержаться ей должен помочь американский заём, пока лейбористское правительство Клемента Эттли создаёт национальную службу здравоохранения и берёт в свои руки уголь, железные дороги и сталь. Индии обещана свобода, а Палестина близка к восстанию. Какую часть империи сможет сохранить Великобритания, и хочет ли она этого?"
+ },
+ "GENERIC_FLAVOR_TEXT": {
+  "en": "The war that ended in 1945 brought down governments and empires in every part of the world. New countries are being founded, old ones are looking for protectors, and the victors no longer agree with one another. Where will this country stand among them?",
+  "ru": "Война, закончившаяся в 1945 году, обрушила правительства и империи во всех частях света. Возникают новые страны, старые ищут покровителей, а победители больше не согласны друг с другом. Какое место займёт среди них эта страна?"
+ },
+ "GFR_FLAVOR_TEXT": {
+  "en": "The smallest of Germany's three western zones runs along the Rhine from the Palatinate to the Swiss border, and takes in the Saar. France lives off its food, takes its coal and timber, and objects to every plan that would make one Germany again. The towns are hungry. Will the French Zone be kept apart, or join the others?",
+  "ru": "Самая маленькая из трёх западных зон Германии тянется вдоль Рейна от Пфальца до швейцарской границы и включает Саар. Франция живёт её продовольствием, забирает её уголь и лес и возражает против любого плана, который снова сделал бы Германию единой. Города голодают. Останется ли французская зона отдельной или присоединится к остальным?"
+ },
+ "GRE_FLAVOR_TEXT": {
+  "en": "Famine and occupation killed hundreds of thousands of Greeks, and in December 1944 the government and the Communist-led resistance fought each other in Athens. British troops now keep the peace and Britain pays the bills. An election is planned for March. Armed royalists hunt the old partisans in the villages, and some have gone back to the mountains. Can a second war be stopped?",
+  "ru": "Голод и оккупация убили сотни тысяч греков, а в декабре 1944 года правительство и Сопротивление во главе с коммунистами сражались друг с другом в Афинах. Теперь мир поддерживают британские войска, а счета оплачивает Великобритания. На март намечены выборы. Вооружённые роялисты охотятся по деревням на бывших партизан, и некоторые из тех снова ушли в горы. Можно ли остановить вторую войну?"
+ },
+ "GSV_FLAVOR_TEXT": {
+  "en": "The Soviet Zone is the east of what is left of Germany, with Berlin in the middle of it. The great estates were broken up last autumn, and Soviet crews are taking factories apart for reparations. The Communists are pressing the Social Democrats to join them in one party. Will this be part of a united Germany, or a country of its own?",
+  "ru": "Советская зона — это восток того, что осталось от Германии, с Берлином посередине. Крупные поместья разделили прошлой осенью, а советские бригады разбирают заводы в счёт репараций. Коммунисты нажимают на социал-демократов, чтобы те слились с ними в одну партию. Станет ли эта земля частью единой Германии или отдельной страной?"
+ },
+ "GUA_FLAVOR_TEXT": {
+  "en": "Guatemala threw out its dictators in 1944, and a teacher, Juan José Arévalo, is president under a new constitution. He wants schools, social insurance and a labor code. The United Fruit Company grows the country's bananas and has a hand in its railway and its chief port. How far can reform go before it meets the company?",
+  "ru": "Гватемала прогнала своих диктаторов в 1944 году, и теперь по новой конституции президентом стал учитель Хуан Хосе Аревало. Он хочет школ, социального страхования и трудового кодекса. «Юнайтед фрут компани» выращивает бананы страны и имеет влияние на её железную дорогу и главный порт. Как далеко могут зайти реформы, прежде чем столкнутся с компанией?"
+ },
+ "GUK_FLAVOR_TEXT": {
+  "en": "The British Zone has the Ruhr, with its coal and steel, and some of the most heavily bombed cities in Europe. It can't feed itself, and Britain, which rations food at home, is paying for German bread. Social Democrats and the new Christian Democrats are getting ready for the first elections. Who will own the Ruhr, and what will it be allowed to make?",
+  "ru": "Британской зоне достались Рур с его углём и сталью и одни из самых разбомблённых городов Европы. Прокормить себя она не может, и за немецкий хлеб платит Великобритания, где еду выдают по карточкам. Социал-демократы и новая партия христианских демократов готовятся к первым выборам. Кому будет принадлежать Рур и что ему разрешат производить?"
+ },
+ "GUS_FLAVOR_TEXT": {
+  "en": "The American Zone holds Bavaria, Hesse and the north of Württemberg and Baden. The Army governs through German ministers it appointed, and the first towns elect their councils this month. The trial of the Nazi leaders opened at Nuremberg in November. Food and housing are short, and trains of expelled Germans arrive from the east. When will Germans govern themselves again?",
+  "ru": "Американская зона охватывает Баварию, Гессен и север Вюртемберга и Бадена. Армия правит через назначенных ею немецких министров, а в этом месяце первые городки выбирают свои советы. В ноябре в Нюрнберге начался суд над нацистскими вождями. Не хватает еды и жилья, а с востока прибывают поезда с изгнанными немцами. Когда немцы снова будут управлять собой сами?"
+ },
+ "HAI_FLAVOR_TEXT": {
+  "en": "President Lescot governs Haiti with a small light-skinned elite and has extended his own term. During the war farmers were driven off their land for rubber plantations that have since failed. Students in Port-au-Prince are calling for his resignation in their newspaper. Will the army stand by him?",
+  "ru": "Президент Леско правит Гаити вместе с узкой светлокожей элитой и сам продлил свой срок. Во время войны крестьян согнали с земли ради каучуковых плантаций, которые с тех пор прогорели. Студенты в Порт-о-Пренсе требуют в своей газете его отставки. Встанет ли армия на его сторону?"
+ },
+ "HND_FLAVOR_TEXT": {
+  "en": "Britain has said that India will govern itself, and has not settled to whom it will hand over. The Congress wants one country. Muhammad Ali Jinnah's Muslim League wants Pakistan, and has just won every Muslim seat in the central assembly. A famine killed millions in Bengal in 1943, and food is short again. Will India be one country or two?",
+  "ru": "Великобритания объявила, что Индия будет управлять собой сама, но не решила, кому передаст власть. Конгресс хочет одной страны. Мусульманская лига Мухаммада Али Джинны хочет Пакистана и только что получила все мусульманские места в центральном собрании. В 1943 году голод убил миллионы людей в Бенгалии, и еды снова не хватает. Будет ли Индия одной страной или двумя?"
+ },
+ "HON_FLAVOR_TEXT": {
+  "en": "Tiburcio Carías has been president of Honduras since 1933 and has twice had his term extended without an election. American banana companies own the plantations and railways of the north coast. His opponents are in prison or abroad, and two neighboring countries have just removed dictators of their own. Can Carías outlast them?",
+  "ru": "Тибурсио Кариас — президент Гондураса с 1933 года, и дважды его срок продлевали без выборов. Американские банановые компании владеют плантациями и железными дорогами северного побережья. Его противники в тюрьме или за границей, а две соседние страны только что убрали собственных диктаторов. Сумеет ли Кариас их пережить?"
+ },
+ "HUN_FLAVOR_TEXT": {
+  "en": "The Smallholders won a free election in Hungary in November with 57 percent of the vote. The Red Army is still in the country, the Communists sit in the government, and reparations have to be paid. The throne is empty and a republic is expected. The pengő loses value by the day. Will the election still count when the money is worth nothing?",
+  "ru": "Партия мелких хозяев выиграла в ноябре свободные выборы в Венгрии, набрав 57 процентов голосов. Красная армия всё ещё в стране, коммунисты сидят в правительстве, и нужно платить репарации. Трон пуст, и ожидается провозглашение республики. Пенгё дешевеет с каждым днём. Будут ли выборы ещё что-то значить, когда деньги не будут стоить ничего?"
+ },
+ "ICL_FLAVOR_TEXT": {
+  "en": "Iceland ended its union with Denmark in 1944 and became a republic while American troops were guarding it. Their bases brought roads, work and savings, which the government is spending on new trawlers. Washington has asked to keep bases here for the long term. What should a country of 130,000 people with no army answer?",
+  "ru": "Исландия разорвала унию с Данией в 1944 году и стала республикой, пока её охраняли американские войска. Их базы принесли дороги, работу и сбережения, которые правительство тратит на новые траулеры. Вашингтон попросил сохранить здесь базы на долгий срок. Что должна ответить страна, где 130 000 жителей и нет армии?"
+ },
+ "IDN_FLAVOR_TEXT": {
+  "en": "Sukarno and Hatta declared Indonesia independent two days after Japan surrendered. The republic holds most of Java and Sumatra with an army of young volunteers, and no other country has recognized it. In November they fought the British for three weeks at Surabaya. Prime Minister Sjahrir wants to talk, and many of the fighters don't. What will the Dutch agree to?",
+  "ru": "Сукарно и Хатта провозгласили независимость Индонезии через два дня после капитуляции Японии. Республика держит большую часть Явы и Суматры силами армии молодых добровольцев, и ни одна другая страна её не признала. В ноябре они три недели сражались с британцами в Сурабае. Премьер-министр Шарир хочет переговоров, а многие бойцы — нет. На что согласятся голландцы?"
+ },
+ "IMO_FLAVOR_TEXT": {
+  "en": "The interior of Oman obeys an Imam, Muhammad al-Khalili, chosen by the scholars and tribal leaders of the Ibadi faith. The Treaty of Seeb of 1920 keeps the Sultan in Muscat out of its affairs. The tribes live by dates and herding. The Sultan has given an oil company leave to search here without asking the Imam. Can the Imamate keep both of them out?",
+  "ru": "Внутренний Оман подчиняется имаму Мухаммаду аль-Халили, которого избрали учёные и вожди племён ибадитской веры. Договор в Сибе 1920 года не позволяет султану в Маскате вмешиваться в его дела. Племена живут финиками и скотоводством. Султан разрешил нефтяной компании вести здесь поиски, не спросив имама. Сможет ли имамат не пустить к себе обоих?"
+ },
+ "INC_FLAVOR_TEXT": {
+  "en": "The French came back to Saigon behind British troops, and mean to rule Indochina as a federation under their own high commissioner. In Hanoi Ho Chi Minh has declared Vietnam independent. The rice fields and rubber estates of the south need workers and peace. Will France talk to Hanoi, or send an army?",
+  "ru": "Французы вернулись в Сайгон вслед за британскими войсками и намерены править Индокитаем как федерацией во главе с собственным верховным комиссаром. В Ханое Хо Ши Мин провозгласил независимость Вьетнама. Рисовым полям и каучуковым плантациям юга нужны рабочие руки и мир. Станет ли Франция говорить с Ханоем или пошлёт армию?"
+ },
+ "IRE_FLAVOR_TEXT": {
+  "en": "Ireland stayed neutral in the war, and has few friends among the victors. Éamon de Valera has governed since 1932 on the promise of full independence and an end to partition. The farms can't employ everyone, and tens of thousands of people leave each year to work in Britain. Can Ireland give them a reason to stay?",
+  "ru": "Ирландия осталась в войне нейтральной, и друзей среди победителей у неё мало. Имон де Валера правит с 1932 года, обещая полную независимость и конец раздела острова. Фермы не могут дать работу всем, и каждый год десятки тысяч людей уезжают на заработки в Великобританию. Сможет ли Ирландия дать им причину остаться?"
+ },
+ "IRQ_FLAVOR_TEXT": {
+  "en": "Iraq's king is ten years old, and his uncle Abd al-Ilah rules for him. In 1941 a British army removed a government that leaned toward Germany, and British air bases are still here. The sheikhs own most of the land, oil from Kirkuk pays for the state, and Mustafa Barzani's Kurdish rebels have crossed into Iran. Will Iraqis put up with the British for much longer?",
+  "ru": "Королю Ирака десять лет, и за него правит его дядя Абд аль-Илах. В 1941 году британская армия убрала правительство, склонявшееся к Германии, и британские авиабазы всё ещё здесь. Большей частью земли владеют шейхи, государство живёт на нефть Киркука, а курдские повстанцы Мустафы Барзани ушли в Иран. Долго ли ещё иракцы будут мириться с британцами?"
+ },
+ "ITA_FLAVOR_TEXT": {
+  "en": "Italy lost the war, changed sides and became its battlefield. Alcide De Gasperi leads a cabinet of the parties that resisted Fascism, Communists and Catholics together. This year Italians, women now among the voters, will choose between the king and a republic. A peace treaty will settle Trieste, the colonies and the fleet. What will Italy have left?",
+  "ru": "Италия проиграла войну, перешла на другую сторону и стала полем боя. Альчиде Де Гаспери возглавляет кабинет партий, боровшихся с фашизмом, где вместе сидят коммунисты и католики. В этом году итальянцы, а с ними впервые и женщины, выберут между королём и республикой. Мирный договор решит судьбу Триеста, колоний и флота. Что останется у Италии?"
+ },
+ "JAP_FLAVOR_TEXT": {
+  "en": "Japan has surrendered, lost its empire and is governed under the orders of General MacArthur. Its cities are burnt out, two of them by atomic bombs, and food is short. This New Year's Day the emperor has told the nation that he is not a god. The Americans want a new constitution and no army. What kind of country will be left when they go?",
+  "ru": "Япония капитулировала, потеряла свою империю и управляется по приказам генерала Макартура. Её города выжжены, два из них — атомными бомбами, и еды не хватает. В этот Новый год император сказал народу, что он не бог. Американцы хотят новой конституции и чтобы не было армии. Какая страна останется, когда они уйдут?"
+ },
+ "KUR_FLAVOR_TEXT": {
+  "en": "In Mahabad, in the northwest of Iran, Qazi Muhammad and his Kurdish Democratic Party are about to proclaim a republic. Mustafa Barzani has brought his fighters from Iraq, and the tribal chiefs supply the rest of the army. The Soviet Union has promised help, and its troops are due to leave Iran by March 2. Can a Kurdish state live without them?",
+  "ru": "В Мехабаде, на северо-западе Ирана, Кази Мухаммед и его Демократическая партия Курдистана вот-вот провозгласят республику. Мустафа Барзани привёл своих бойцов из Ирака, а остальную армию дают вожди племён. Советский Союз обещал помощь, но его войска должны покинуть Иран ко 2 марта. Сможет ли курдское государство жить без них?"
+ },
+ "KUW_FLAVOR_TEXT": {
+  "en": "Kuwait has known since 1938 that it sits on a great oil field. The war stopped the work and the wells were sealed, but the first cargo is expected this year. Sheikh Ahmad rules with the merchant families, whose elected council he closed in 1939. The town still lives behind a wall by shipping and trade. Who will share in the oil?",
+  "ru": "Кувейт с 1938 года знает, что стоит на огромном месторождении нефти. Война остановила работы, и скважины запечатали, но первый груз ожидают в этом году. Шейх Ахмад правит вместе с купеческими семьями, чей выборный совет он закрыл в 1939 году. Город всё ещё живёт за стеной, мореходством и торговлей. Кто получит свою долю нефти?"
+ },
+ "LAO_FLAVOR_TEXT": {
+  "en": "When Japan surrendered, the princes and officials of the Lao Issara declared Laos independent and removed the king, who wanted the French to return. They govern from Vientiane with few soldiers and little money. The French are already back in the south. Can Laos stay free without a friend?",
+  "ru": "Когда Япония капитулировала, принцы и чиновники движения Лао Иссара провозгласили независимость Лаоса и отстранили короля, который хотел возвращения французов. Они правят из Вьентьяна, и у них мало солдат и мало денег. На юг французы уже вернулись. Сможет ли Лаос остаться свободным без единого друга?"
+ },
+ "LEB_FLAVOR_TEXT": {
+  "en": "Lebanon ended the French mandate in 1943, and French troops have still not left. By an unwritten pact its religions share the offices of state: the president is a Maronite Christian and the prime minister a Sunni Muslim. Beirut has the port, the banks and the schools of the region. Will the pact hold if its neighbors go to war?",
+  "ru": "Ливан покончил с французским мандатом в 1943 году, но французские войска до сих пор не ушли. По неписаному договору его религии делят государственные посты: президент — христианин-маронит, премьер-министр — мусульманин-суннит. В Бейруте находятся порт, банки и школы всего региона. Выдержит ли договор, если соседи начнут войну?"
+ },
+ "LIB_FLAVOR_TEXT": {
+  "en": "Liberia was founded by Black Americans, many of them freed from slavery, and their descendants in the True Whig Party have governed it since 1878. Rubber from the Firestone plantations pays most of its bills. President Tubman is opening the country to foreign companies, and the vote to men of the interior who pay tax on their huts. How far will he let the interior into the government?",
+  "ru": "Либерию основали чернокожие американцы, многие из которых были освобождены из рабства, и их потомки из Партии истинных вигов правят ею с 1878 года. Большую часть её расходов оплачивает каучук с плантаций «Файрстоун». Президент Табмен открывает страну иностранным компаниям, а выборы — мужчинам из внутренних районов, которые платят налог со своих хижин. Насколько он допустит внутренние районы к власти?"
+ },
+ "LUX_FLAVOR_TEXT": {
+  "en": "The battle of the Ardennes wrecked the north of Luxembourg a year ago, and many of the young men forced into the German army are still missing. The steel works are whole. The grand duchess is home, neutrality has failed twice, and a customs union with Belgium and the Netherlands has been signed. Where should so small a country look for safety?",
+  "ru": "Год назад битва в Арденнах разорила север Люксембурга, и многие юноши, насильно взятые в немецкую армию, до сих пор числятся пропавшими. Сталелитейные заводы целы. Великая герцогиня дома, нейтралитет дважды не помог, и подписан таможенный союз с Бельгией и Нидерландами. Где искать безопасности такой маленькой стране?"
+ },
+ "MEX_FLAVOR_TEXT": {
+  "en": "Mexico took over its oil in 1938 and has shared out much of its farmland among the villages. The war brought orders for its mines and mills and sent workers north to American farms. In July the ruling party's candidate, Miguel Alemán, stands for president with a plan for industry. Will the villages share in what it earns?",
+  "ru": "Мексика забрала себе свою нефть в 1938 году и раздала деревням значительную часть пахотной земли. Война принесла заказы рудникам и фабрикам и отправила рабочих на север, на американские фермы. В июле кандидат правящей партии Мигель Алеман идёт на президентские выборы с планом развития промышленности. Достанется ли деревням доля того, что она заработает?"
+ },
+ "MGL_FLAVOR_TEXT": {
+  "en": "In October Mongolians voted to confirm the independence they have had in practice since 1921, and China has promised to accept the result. Marshal Choibalsan rules with Soviet help. The monasteries have been destroyed, and most of the people are herders. How independent can a country be with the Soviet Union for its only partner?",
+  "ru": "В октябре монголы проголосовали за подтверждение независимости, которая на деле есть у них с 1921 года, и Китай обещал признать итог. Маршал Чойбалсан правит с советской помощью. Монастыри уничтожены, а большинство людей — скотоводы. Насколько независимой может быть страна, у которой единственный партнёр — Советский Союз?"
+ },
+ "MLD_FLAVOR_TEXT": {
+  "en": "The Maldives are a sultanate under British protection, more than a thousand coral islands that live by fish and coconuts. The sultan chosen last year lives abroad, and a small circle of officials governs in his name. The war cut off the rice ships, and people went hungry. The British built a base on Addu Atoll that they no longer need. Is there still a use for a sultan?",
+  "ru": "Мальдивы — султанат под британской защитой, больше тысячи коралловых островов, которые живут рыбой и кокосами. Избранный в прошлом году султан живёт за границей, а от его имени правит узкий круг чиновников. Война отрезала суда с рисом, и люди голодали. Британцы построили на атолле Адду базу, которая им больше не нужна. Нужен ли ещё кому-нибудь султан?"
+ },
+ "MOR_FLAVOR_TEXT": {
+  "en": "Morocco has been a French protectorate since 1912, with the north under Spain. Moroccan soldiers fought for France in Italy and on the Rhine. The new Istiqlal party asked for independence in 1944, and its leaders were arrested. Sultan Mohammed V listens to them, while the settlers and the great chiefs hold to France. Which side will the Sultan choose in public?",
+  "ru": "Марокко с 1912 года находится под французским протекторатом, а его север — под властью Испании. Марокканские солдаты сражались за Францию в Италии и на Рейне. Новая партия «Истикляль» в 1944 году потребовала независимости, и её вождей арестовали. Султан Мухаммед V прислушивается к ним, а поселенцы и крупные вожди держатся за Францию. Какую сторону султан выберет открыто?"
+ },
+ "NEP_FLAVOR_TEXT": {
+  "en": "The Rana family has held the office of prime minister by inheritance for a century, and the king is a figurehead in his palace. Great numbers of Gurkhas fought for Britain in the war and are now coming home. The Ranas have always leaned on the British in India, and the British are preparing to leave. Who will govern Nepal without them?",
+  "ru": "Семья Рана уже сто лет передаёт по наследству пост премьер-министра, а король во дворце — лишь символ. Множество гуркхов сражалось в войне за Великобританию и теперь возвращается домой. Рана всегда опирались на британцев в Индии, а британцы готовятся уйти. Кто будет править Непалом без них?"
+ },
+ "NET_FLAVOR_TEXT": {
+  "en": "The last winter of the occupation starved the Dutch cities, and the sea was let in over whole polders. Ports, bridges and railways have to be rebuilt. On the other side of the world Indonesia has declared itself a republic, and most people in the Netherlands believe the country can't recover without the Indies. Can The Hague pay for a war to get them back?",
+  "ru": "Последняя зима оккупации принесла голод в голландские города, а целые польдеры были затоплены морем. Нужно восстанавливать порты, мосты и железные дороги. На другом конце света Индонезия объявила себя республикой, а большинство жителей Нидерландов считает, что без Ост-Индии стране не подняться. Сможет ли Гаага оплатить войну, чтобы её вернуть?"
+ },
+ "NEW_FLAVOR_TEXT": {
+  "en": "Newfoundland ran out of money in the 1930s and gave up its parliament, and a commission sent from London has governed it since 1934. American and Canadian bases brought work during the war, and the treasury is full again. Britain has announced that an elected convention will discuss the future. Will Newfoundland govern itself, keep the commission or join Canada?",
+  "ru": "В 1930-х годах у Ньюфаундленда кончились деньги, он отказался от своего парламента, и с 1934 года им управляет присланная из Лондона комиссия. Американские и канадские базы дали в войну работу, и казна снова полна. Великобритания объявила, что будущее обсудит выборный конвент. Будет ли Ньюфаундленд управлять собой сам, сохранит комиссию или присоединится к Канаде?"
+ },
+ "NIC_FLAVOR_TEXT": {
+  "en": "Anastasio Somoza seized Nicaragua in 1936 with the National Guard, which he still commands, and has grown rich in office. Protests in 1944 made him promise not to run again, and Washington wants him to keep his word. The election is due in 1947. Will he really leave?",
+  "ru": "Анастасио Сомоса захватил Никарагуа в 1936 году с помощью Национальной гвардии, которой командует до сих пор, и разбогател у власти. Протесты 1944 года заставили его пообещать больше не выдвигаться, и Вашингтон хочет, чтобы он сдержал слово. Выборы должны пройти в 1947 году. Уйдёт ли он на самом деле?"
+ },
+ "NKO_FLAVOR_TEXT": {
+  "en": "Soviet troops entered Korea north of the 38th parallel in August and govern through people's committees. Kim Il Sung, who came home with them, leads the Communists here. The north has the dams, mines and chemical works that Japan built, and the south has most of the rice. Will the two halves be put together again, and by whom?",
+  "ru": "Советские войска вошли в августе в Корею к северу от 38-й параллели и правят через народные комитеты. Ким Ир Сен, вернувшийся домой вместе с ними, возглавляет здешних коммунистов. На севере — плотины, шахты и химические заводы, построенные Японией, а на юге — большая часть риса. Соединят ли снова две половины, и кто это сделает?"
+ },
+ "NOR_FLAVOR_TEXT": {
+  "en": "Norway lost half its merchant fleet in the war, and the retreating Germans burned its far north. The Labour Party won a majority in October, and Einar Gerhardsen means to rebuild the country by plan. The Soviet troops who freed the north have gone home. Can Norway stay on good terms with all of the victors?",
+  "ru": "Норвегия потеряла в войне половину торгового флота, а отступавшие немцы сожгли её крайний север. Рабочая партия получила в октябре большинство, и Эйнар Герхардсен намерен восстанавливать страну по плану. Советские войска, освободившие север, ушли домой. Сможет ли Норвегия сохранить добрые отношения со всеми победителями?"
+ },
+ "NZL_FLAVOR_TEXT": {
+  "en": "New Zealanders fought in Greece, North Africa, Italy and the Pacific. Peter Fraser's Labour government has built state houses and brought in free hospitals and pensions, and Britain buys all the butter, lamb and wool that the farms can send. The war showed that New Zealand's safety depends on the United States as well. Can it have both as friends?",
+  "ru": "Новозеландцы сражались в Греции, Северной Африке, Италии и на Тихом океане. Лейбористское правительство Питера Фрейзера построило государственное жильё, ввело бесплатные больницы и пенсии, а Великобритания покупает всё масло, баранину и шерсть, какие могут отправить фермы. Война показала, что безопасность Новой Зеландии зависит и от Соединённых Штатов. Сможет ли она дружить с обеими странами?"
+ },
+ "OMA_FLAVOR_TEXT": {
+  "en": "Sultan Said bin Taimur holds Muscat, the coast and Dhofar, while the interior obeys an Imam of its own. The state was deep in debt when he inherited it in 1932, and hard saving and British payments have cleared it. His treaties tie him closely to Britain. He wants the interior back, and any oil that lies under it. Can he take it?",
+  "ru": "Султан Саид ибн Таймур владеет Маскатом, побережьем и Дофаром, а внутренние районы подчиняются собственному имаму. Когда в 1932 году он унаследовал государство, оно было в больших долгах; строгая экономия и британские выплаты их погасили. Договоры тесно связывают его с Великобританией. Он хочет вернуть внутренние районы и всю нефть, какая может под ними лежать. Сможет ли он их взять?"
+ },
+ "PCN_FLAVOR_TEXT": {
+  "en": "From Yan'an the Chinese Communists govern tens of millions of people in the villages of the north, and their troops have hurried into Manchuria. They have a large army, few cities and hardly any industry. Mao Zedong has been to Chongqing to talk with Chiang Kai-shek, while both sides moved their armies. Is there room in China for two governments?",
+  "ru": "Из Яньаня китайские коммунисты управляют десятками миллионов людей в северных деревнях, а их войска поспешили войти в Маньчжурию. У них большая армия, мало городов и почти нет промышленности. Мао Цзэдун ездил в Чунцин на переговоры с Чан Кайши, пока обе стороны передвигали свои армии. Есть ли в Китае место для двух правительств?"
+ },
+ "PER_FLAVOR_TEXT": {
+  "en": "Britain and the Soviet Union occupied Iran in 1941 to open a road to Russia, and sent its shah into exile. His young son Mohammad Reza has the throne and little power. Soviet troops are still in the north, where Tabriz has set up a government of its own. The oil of Abadan earns more for its British owners than for Iran. Can Tehran get its country back?",
+  "ru": "Великобритания и Советский Союз заняли Иран в 1941 году, чтобы открыть дорогу в Россию, и отправили шаха в изгнание. У его юного сына Мохаммеда Резы есть трон, но мало власти. Советские войска всё ещё на севере, где Тебриз создал собственное правительство. Нефть Абадана приносит британским владельцам больше, чем Ирану. Сможет ли Тегеран вернуть свою страну?"
+ },
+ "PEU_FLAVOR_TEXT": {
+  "en": "President Bustamante was elected in 1945 with the votes of APRA, a mass party that Peru's governments had banned for years. APRA leads in Congress and wants more than he will give. The sugar and cotton planters of the coast distrust them both, and so does the army. Can he govern between them?",
+  "ru": "Президент Бустаманте был избран в 1945 году голосами АПРА, массовой партии, которую правительства Перу много лет держали под запретом. АПРА лидирует в Конгрессе и хочет больше, чем он готов дать. Владельцы сахарных и хлопковых плантаций побережья не доверяют ни ему, ни ей, как и армия. Сможет ли он править между ними?"
+ },
+ "PHI_FLAVOR_TEXT": {
+  "en": "Manila was destroyed in the fighting of 1945, and Washington has promised the Philippines independence on July 4 of this year. Before that comes an election between President Osmeña and Manuel Roxas. The Huk guerrillas, who fought the Japanese, want land for the tenants of Luzon. American money and trade are needed to rebuild. How independent will the new country be?",
+  "ru": "Манила разрушена в боях 1945 года, а Вашингтон обещал Филиппинам независимость 4 июля этого года. До этого пройдут выборы, где соперничают президент Осменья и Мануэль Рохас. Партизаны-хуки, воевавшие с японцами, хотят земли для арендаторов Лусона. Чтобы отстроиться, нужны американские деньги и торговля. Насколько независимой будет новая страна?"
+ },
+ "PNM_FLAVOR_TEXT": {
+  "en": "The canal cuts Panama in two, and the United States governs the ten-mile strip along it. American troops still hold more than a hundred sites outside the strip, lent for the length of the war. An assembly elected last year is writing a new constitution. Will Panama ask for its land back?",
+  "ru": "Канал разрезает Панаму надвое, и десятимильной полосой вдоль него управляют Соединённые Штаты. Американские войска всё ещё занимают больше сотни объектов за пределами полосы, предоставленных им на время войны. Избранное в прошлом году собрание пишет новую конституцию. Потребует ли Панама свою землю обратно?"
+ },
+ "POL_FLAVOR_TEXT": {
+  "en": "Poland lost about a sixth of its people, and has been moved west: the Soviet Union keeps the east, and Poland has German land up to the Oder and the Neisse. Millions of people are on the move. Communists hold the key posts in the government, and Stanisław Mikołajczyk, back from London, leads the largest party. Will Poland get the free election it was promised at Yalta?",
+  "ru": "Польша потеряла около шестой части своего народа и была сдвинута на запад: Советский Союз оставляет себе восток, а Польша получила немецкие земли до Одера и Нейсе. Миллионы людей в пути. Ключевые посты в правительстве занимают коммунисты, а Станислав Миколайчик, вернувшийся из Лондона, возглавляет крупнейшую партию. Получит ли Польша свободные выборы, обещанные ей в Ялте?"
+ },
+ "POR_FLAVOR_TEXT": {
+  "en": "António Salazar kept Portugal neutral, sold tungsten to both sides and let the Allies use bases in the Azores. In the autumn he allowed the opposition a few weeks of open meetings, then held an election with only his own list. Portugal holds colonies from Angola to Macau, and most of its people are poor. Can the regime outlive the age of dictators?",
+  "ru": "Антониу Салазар сохранил нейтралитет Португалии, продавал вольфрам обеим сторонам и позволил союзникам пользоваться базами на Азорских островах. Осенью он разрешил оппозиции несколько недель открытых собраний, а затем провёл выборы с одним только собственным списком. Португалия владеет колониями от Анголы до Макао, а большинство её жителей бедны. Переживёт ли этот режим эпоху диктаторов?"
+ },
+ "PRG_FLAVOR_TEXT": {
+  "en": "General Morínigo has ruled Paraguay since 1940 with the army and without parties. The country still carries the losses of the Chaco War, which it won from Bolivia in 1935. With the Axis beaten, his officers are divided over whether to let the parties return. Can they come back without a civil war?",
+  "ru": "Генерал Мориниго правит Парагваем с 1940 года, опираясь на армию и обходясь без партий. Страна всё ещё несёт бремя потерь Чакской войны, которую выиграла у Боливии в 1935 году. Теперь, когда Ось разбита, его офицеры спорят, позволить ли партиям вернуться. Смогут ли те вернуться без гражданской войны?"
+ },
+ "QTR_FLAVOR_TEXT": {
+  "en": "Oil was found at Dukhan in 1940, and then the war closed the wells. The pearl trade had already failed, and many people have left Qatar to find work elsewhere. Sheikh Abdullah Al Thani, now in his sixties, rules under a British treaty and has handed much of the work to his son. When will the drillers come back, and who will be left to see it?",
+  "ru": "В 1940 году в Духане нашли нефть, а затем война закрыла скважины. Торговля жемчугом рухнула ещё раньше, и многие покинули Катар в поисках работы. Шейх Абдалла Аль Тани, которому уже за шестьдесят, правит по договору с Великобританией и передал значительную часть дел сыну. Когда вернутся буровики и кто останется, чтобы это увидеть?"
+ },
+ "RHS_FLAVOR_TEXT": {
+  "en": "Some eighty thousand white settlers rule Southern Rhodesia, a British colony that has governed itself since 1923. The war built up its factories and sold its tobacco, and more settlers are expected from Britain. The African majority is some twenty times larger and has almost no vote. Can a colony go on like this while the empire around it changes?",
+  "ru": "Около восьмидесяти тысяч белых поселенцев правят Южной Родезией, британской колонией, которая управляет собой с 1923 года. Война дала рост её заводам и сбыт её табаку, и из Великобритании ждут новых поселенцев. Африканское большинство примерно в двадцать раз многочисленнее и почти не имеет права голоса. Может ли колония жить так и дальше, когда империя вокруг неё меняется?"
+ },
+ "ROM_FLAVOR_TEXT": {
+  "en": "Romania fought the war beside Germany until August 1944 and beside the Soviet Union after that, with heavy losses on both sides. King Michael, who led the change, wants Petru Groza's Communist-backed government gone and has stopped signing its laws. Reparations go east by the trainload, and prices are running wild. Can a king stand up to Moscow?",
+  "ru": "Румыния до августа 1944 года воевала рядом с Германией, а после — рядом с Советским Союзом, и с тяжёлыми потерями на обеих сторонах. Король Михай, возглавивший этот поворот, хочет ухода правительства Петру Грозы, которое поддерживают коммунисты, и перестал подписывать его законы. Репарации эшелонами идут на восток, а цены вышли из-под контроля. Может ли король противостоять Москве?"
+ },
+ "RUS_FLAVOR_TEXT": {
+  "en": "The Soviet Union carried the heaviest part of the war against Germany and lost more than twenty million people. Its western republics are in ruins. Joseph Stalin has the largest army in Europe, friendly governments from Poland to Bulgaria, and scientists at work on an atomic bomb. The alliance with Britain and the United States is wearing thin. Will he settle for what he holds?",
+  "ru": "Советский Союз вынес на себе главную тяжесть войны с Германией и потерял больше двадцати миллионов человек. Его западные республики лежат в руинах. У Иосифа Сталина самая большая армия в Европе, дружественные правительства от Польши до Болгарии и учёные, работающие над атомной бомбой. Союз с Великобританией и Соединёнными Штатами слабеет. Удовольствуется ли он тем, что имеет?"
+ },
+ "SAF_FLAVOR_TEXT": {
+  "en": "Jan Smuts took South Africa into the war and helped write the Charter of the United Nations. At home, the African majority is moving to the cities and has no say in the laws that divide the country by race. The National Party wants those laws made stricter, and an election is due by 1948. Which way will South Africa turn?",
+  "ru": "Ян Смэтс ввёл Южную Африку в войну и помог написать Устав Организации Объединённых Наций. Дома африканское большинство переселяется в города и не имеет голоса в законах, которые делят страну по расам. Национальная партия хочет эти законы ужесточить, а выборы должны пройти до конца 1948 года. Куда повернёт Южная Африка?"
+ },
+ "SIA_FLAVOR_TEXT": {
+  "en": "Siam has taken back its old name, and the government that sided with Japan is gone. The Free Thai, who worked with the Allies, are signing a peace with Britain this New Year's Day, to be paid for in rice. France wants the land that Siam took in Laos and Cambodia in 1941. What will Siam give up to be forgiven?",
+  "ru": "Сиам вернул себе старое имя, а правительства, вставшего на сторону Японии, больше нет. «Свободные тайцы», работавшие с союзниками, в этот Новый год подписывают мир с Великобританией, за который придётся платить рисом. Франция хочет вернуть земли, которые Сиам взял в Лаосе и Камбодже в 1941 году. Что отдаст Сиам, чтобы его простили?"
+ },
+ "SKO_FLAVOR_TEXT": {
+  "en": "American troops govern Korea south of the 38th parallel, after thirty-five years of Japanese rule. The news that the Allies mean to put Korea under a trusteeship has brought angry crowds into the streets of Seoul. Syngman Rhee is home from exile, and dozens of parties are competing. Most farmers here are tenants. Who will speak for Korea?",
+  "ru": "Американские войска управляют Кореей к югу от 38-й параллели после тридцати пяти лет японского правления. Весть о том, что союзники намерены установить над Кореей опеку, вывела на улицы Сеула разгневанные толпы. Ли Сын Ман вернулся из изгнания, и соперничают десятки партий. Большинство здешних крестьян — арендаторы. Кто будет говорить от имени Кореи?"
+ },
+ "SPA_FLAVOR_TEXT": {
+  "en": "Francisco Franco won Spain's civil war with German and Italian help and kept out of the world war. Now those friends are gone, the United Nations will not have him, and exiles across the French border hope that the Allies will remove him. Food is rationed, the last harvest failed, and there is no money for imports. Can Spain live alone?",
+  "ru": "Франсиско Франко выиграл гражданскую войну в Испании с немецкой и итальянской помощью и остался в стороне от мировой войны. Теперь этих друзей нет, Организация Объединённых Наций не хочет его принимать, а изгнанники по ту сторону французской границы надеются, что союзники его уберут. Еду выдают по карточкам, последний урожай погиб, а денег на ввоз нет. Может ли Испания жить одна?"
+ },
+ "SUD_FLAVOR_TEXT": {
+  "en": "On paper Britain and Egypt own the Sudan together. In practice British officials govern it, and run the south almost as a separate country. Cairo wants the Sudan united with Egypt. Educated Sudanese are split between that union and independence, each with the backing of one of the two great religious orders. Which will they choose, if anyone asks them?",
+  "ru": "На бумаге Великобритания и Египет владеют Суданом вместе. На деле им управляют британские чиновники, а югом — почти как отдельной страной. Каир хочет объединить Судан с Египтом. Образованные суданцы расколоты между этим союзом и независимостью, и за каждым из путей стоит один из двух крупных религиозных орденов. Что они выберут, если кто-нибудь их спросит?"
+ },
+ "SWE_FLAVOR_TEXT": {
+  "en": "Sweden stayed out of the war, and its factories, forests and iron mines are whole in a Europe that needs everything they make. Per Albin Hansson's Social Democrats now govern alone and plan better pensions and longer schooling. Sweden is lending to its neighbors and means to stay neutral. Will that be possible if Europe divides?",
+  "ru": "Швеция осталась в стороне от войны, и её заводы, леса и железные рудники целы в Европе, которой нужно всё, что они дают. Социал-демократы Пера Альбина Ханссона теперь правят одни и планируют лучшие пенсии и более долгое обучение в школе. Швеция даёт взаймы соседям и намерена оставаться нейтральной. Будет ли это возможно, если Европа расколется?"
+ },
+ "SWI_FLAVOR_TEXT": {
+  "en": "Switzerland did not fight, and its factories, railways and banks are untouched. The victors remember that it bought Germany's gold, and Swiss money in the United States is still frozen. Its four main parties share the government. How much will Switzerland pay to be on good terms with the victors, and can it stay neutral?",
+  "ru": "Швейцария не воевала, и её заводы, железные дороги и банки не тронуты. Победители помнят, что она покупала золото Германии, а швейцарские деньги в Соединённых Штатах всё ещё заморожены. Правительство делят четыре главные партии. Сколько заплатит Швейцария, чтобы быть в хороших отношениях с победителями, и сможет ли она остаться нейтральной?"
+ },
+ "SYR_FLAVOR_TEXT": {
+  "en": "French guns shelled Damascus in May, and Britain stepped in to stop them. Syria has its own president, Shukri al-Quwatli, and expects the last foreign soldiers to leave this year. Landowners and city notables run his National Bloc, and the army is small and new. Emir Abdullah of Transjordan speaks of a Greater Syria under his own crown. Can Syria hold together?",
+  "ru": "В мае французские пушки обстреляли Дамаск, и Великобритания вмешалась, чтобы их остановить. У Сирии есть собственный президент, Шукри аль-Куатли, и она ждёт, что последние иностранные солдаты уйдут в этом году. Его Национальным блоком руководят землевладельцы и городская знать, а армия мала и только что создана. Эмир Трансиордании Абдалла говорит о Великой Сирии под собственной короной. Сможет ли Сирия сохранить единство?"
+ },
+ "TAN_FLAVOR_TEXT": {
+  "en": "Tangier belongs to the Sultan of Morocco and is run by a committee of foreign powers. Spain seized it in 1940 and had to give it back in October. Taxes are low, any currency can be exchanged, and bankers, smugglers and spies all have business here. How long will the powers agree to share it?",
+  "ru": "Танжер принадлежит султану Марокко, а управляет им комитет иностранных держав. Испания захватила его в 1940 году и в октябре была вынуждена вернуть. Налоги низкие, обменять можно любую валюту, и у банкиров, контрабандистов и шпионов есть здесь свои дела. Долго ли державы будут согласны его делить?"
+ },
+ "TIB_FLAVOR_TEXT": {
+  "en": "Tibet has governed itself since 1912, though no great power has recognized it. The Dalai Lama is ten years old, and the regent Taktra governs with the monasteries and the noble families. The former regent, Reting, wants his office back. The army is small, and both of China's governments count Tibet as their land. Will Tibet be ready when China has settled its own quarrel?",
+  "ru": "Тибет управляет собой с 1912 года, хотя ни одна великая держава его не признала. Далай-ламе десять лет, и регент Такца правит вместе с монастырями и знатными семьями. Бывший регент Ретинг хочет вернуть свой пост. Армия мала, и оба правительства Китая считают Тибет своей землёй. Будет ли Тибет готов, когда Китай уладит собственную распрю?"
+ },
+ "TNG_FLAVOR_TEXT": {
+  "en": "Queen Sālote Tupou III has ruled Tonga since 1918, under a treaty that leaves foreign affairs to Britain. The land belongs to the crown, and every man has a right to a plot of his own. American and New Zealand troops came and went in the war. Copra is nearly all that Tonga sells, and the population is growing. What happens when the plots run out?",
+  "ru": "Королева Салоте Тупоу III правит Тонгой с 1918 года по договору, который оставляет внешние дела Великобритании. Земля принадлежит короне, и каждый мужчина имеет право на собственный участок. В войну сюда приходили и уходили американские и новозеландские войска. Копра — почти всё, что продаёт Тонга, а население растёт. Что будет, когда участки кончатся?"
+ },
+ "TRE_FLAVOR_TEXT": {
+  "en": "Trieste is a mostly Italian port with Slovene villages around it, and both Italy and Yugoslavia claim it. Tito's army took the city in May and held it for forty days. British and American troops govern it now, and the great powers are to decide where the border runs. Which country will Trieste belong to?",
+  "ru": "Триест — по большей части итальянский порт, окружённый словенскими деревнями, и на него претендуют и Италия, и Югославия. Армия Тито взяла город в мае и удерживала его сорок дней. Теперь им управляют британские и американские войска, а где пройдёт граница, решат великие державы. Какой стране будет принадлежать Триест?"
+ },
+ "TUN_FLAVOR_TEXT": {
+  "en": "Tunisia was a battlefield in 1943, and the French then deposed its popular Bey, Moncef. Habib Bourguiba, who leads the Neo Destour party, has slipped away to Cairo to find support abroad. French and Italian settlers hold much of the best land, and Tunisian workers are about to form a union federation of their own. Will France offer Tunisia anything?",
+  "ru": "Тунис в 1943 году был полем боя, а потом французы низложили его любимого народом бея Монсефа. Хабиб Бургиба, вождь партии «Новый Дестур», тайно уехал в Каир искать поддержки за границей. Французские и итальянские поселенцы владеют значительной частью лучшей земли, а тунисские рабочие вот-вот создадут собственную федерацию профсоюзов. Предложит ли Франция Тунису хоть что-нибудь?"
+ },
+ "TUR_FLAVOR_TEXT": {
+  "en": "Turkey kept a large army under arms and stayed neutral until the last months of the war. The Soviet Union now wants bases on the Straits and land in the east. President İnönü has ruled with a single party and has promised to let others stand, and four of its former members are founding one this month. Can Turkey face Moscow and hold a free election at the same time?",
+  "ru": "Турция держала под ружьём большую армию и оставалась нейтральной до последних месяцев войны. Теперь Советский Союз хочет баз в Проливах и земли на востоке. Президент Инёню правил с одной партией и обещал допустить к выборам другие, и четверо её бывших членов в этом месяце создают свою. Сможет ли Турция одновременно противостоять Москве и провести свободные выборы?"
+ },
+ "URU_FLAVOR_TEXT": {
+  "en": "Uruguay had an eight-hour day, a secular state and old-age pensions before much of Europe, and sales of wool and meat pay for them. The Colorado Party has governed for eighty years, and an election is due in November. What will Uruguay do if the world stops paying wartime prices?",
+  "ru": "В Уругвае восьмичасовой рабочий день, светское государство и пенсии по старости появились раньше, чем во многих странах Европы, и оплачивает их продажа шерсти и мяса. Партия Колорадо правит уже восемьдесят лет, а в ноябре должны пройти выборы. Что будет делать Уругвай, если мир перестанет платить военные цены?"
+ },
+ "USA_FLAVOR_TEXT": {
+  "en": "The United States came out of the war with the world's strongest industry and its only atomic bombs. Harry Truman has been president for less than nine months. Millions of soldiers want to come home, prices are still held down by law, and there are occupations to run in Germany and Japan. Will America lead the world it helped to free, or go home?",
+  "ru": "Соединённые Штаты вышли из войны с самой мощной промышленностью в мире и его единственными атомными бомбами. Гарри Трумэн занимает пост президента меньше девяти месяцев. Миллионы солдат хотят домой, цены по-прежнему сдерживает закон, а в Германии и Японии нужно управлять оккупацией. Возглавит ли Америка мир, который помогла освободить, или уйдёт домой?"
+ },
+ "VNM_FLAVOR_TEXT": {
+  "en": "Ho Chi Minh declared Vietnam's independence in Hanoi on September 2, and no other country has recognized it. A famine killed hundreds of thousands of people in the north last winter and spring. Chinese troops occupy the north, the French are back in the south, and the first election is five days away. Can Vietnam win its independence by talking?",
+  "ru": "Хо Ши Мин провозгласил независимость Вьетнама в Ханое 2 сентября, и ни одна другая страна её не признала. Прошлой зимой и весной голод убил на севере сотни тысяч человек. Север занимают китайские войска, на юг вернулись французы, а до первых выборов осталось пять дней. Сможет ли Вьетнам добиться независимости переговорами?"
+ },
+ "VNZ_FLAVOR_TEXT": {
+  "en": "Young officers and the Democratic Action party overthrew Venezuela's government in October. Rómulo Betancourt heads the junta, which has promised every adult a vote and the country a larger share of its oil. No country exports more oil, and most Venezuelans see little of the money. Will the officers accept what the voters choose?",
+  "ru": "Молодые офицеры и партия «Демократическое действие» свергли в октябре правительство Венесуэлы. Ромуло Бетанкур возглавляет хунту, которая обещала каждому взрослому право голоса, а стране — большую долю её нефти. Ни одна страна не вывозит больше нефти, но большинство венесуэльцев почти не видит этих денег. Примут ли офицеры выбор избирателей?"
+ },
+ "XIN_FLAVOR_TEXT": {
+  "en": "The peoples of the Ili valley rose against Chinese rule in November 1944 with Soviet arms behind them, and proclaimed the East Turkestan Republic. It holds three districts of Xinjiang up to the Manas River, where the front has stood since September. Moscow now wants quiet, and an agreement with China is to be signed tomorrow. What will the republic get for its three districts?",
+  "ru": "В ноябре 1944 года народы Илийской долины при поддержке советского оружия восстали против китайской власти и провозгласили Восточно-Туркестанскую Республику. Она держит три округа Синьцзяна до реки Манас, где фронт стоит с сентября. Теперь Москва хочет спокойствия, и завтра должно быть подписано соглашение с Китаем. Что получит республика за свои три округа?"
+ },
+ "YEM_FLAVOR_TEXT": {
+  "en": "Imam Yahya has ruled Yemen since the Ottomans left, and keeps it closed to foreigners and new ideas. He is in his seventies and approves the smallest expense himself. His son Ahmad commands in the south, and reformers in Aden have founded the Free Yemeni movement. Aden is British, and the Imam says it is his. Who will rule after him?",
+  "ru": "Имам Яхья правит Йеменом с тех пор, как ушли османы, и держит его закрытым для иностранцев и новых идей. Ему за семьдесят, и он лично утверждает даже самые мелкие расходы. Его сын Ахмад командует на юге, а реформаторы в Адене основали движение «Свободные йеменцы». Аден — британский, а имам говорит, что он принадлежит ему. Кто будет править после него?"
+ },
+ "YUG_FLAVOR_TEXT": {
+  "en": "Josip Broz Tito's partisans fought the occupiers and other Yugoslavs, and freed much of the country themselves. Around a million people died. The king has been deposed, and a federation of six republics was proclaimed in November. Tito is close to Moscow, wants Trieste, and is used to deciding for himself. How long will Stalin put up with that?",
+  "ru": "Партизаны Иосипа Броза Тито сражались с оккупантами и с другими югославами и сами освободили значительную часть страны. Погибло около миллиона человек. Король низложен, а в ноябре провозглашена федерация шести республик. Тито близок к Москве, хочет Триест и привык решать сам. Долго ли Сталин будет это терпеть?"
+ }
+}

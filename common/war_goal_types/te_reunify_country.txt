@@ -53,6 +53,11 @@ te_reunify_country = {
 			irredentist_unifier_can_act = yes
 			irredentist_bloc_check_war = yes
 			irredentist_pressure_score >= 8
+			# A companion mod's later start may hold the AI back (te_start_date_triggers.txt)
+			OR = {
+				is_ai = no
+				te_ai_may_found_unions = yes
+			}
 		}
 
 		# Don't surface against the formables that have their own

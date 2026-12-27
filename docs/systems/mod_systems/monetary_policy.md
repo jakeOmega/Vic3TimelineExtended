@@ -173,6 +173,11 @@ Exchange rates and the trilemma. Spec: `monetary_policy_design.md` §15; what sh
 
 ### Monetary Policy (phase 5)
 
+**An anchor does not peg (2026-12-24).** A pegged country has no dial, so it stops being
+an anchor and every peg on it ends. An AI country that others are pegged to therefore
+scores -200 on pegging its own currency (`te_ai_peg_own_peggers`, `110_currency_peg.txt`).
+In a test game from 1946 France pegged to Britain within nine days and lost the franc zone.
+
 **Treaty eligibility / AI update (2026-09-23).** Peggers must retain a compatible
 currency: fiat/digital accept any eligible anchor; commodity/gold require a
 commodity or convertible-gold anchor. Crypto, dollarisation, command economies,

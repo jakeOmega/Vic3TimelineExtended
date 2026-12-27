@@ -1,0 +1,174 @@
+{
+ "GFR": {
+  "en": "French Zone",
+  "de": "Französische Zone"
+ },
+ "GFR_ADJ": {
+  "en": "French Zone",
+  "de": "Französisch-Zonendeutsch"
+ },
+ "GFR_AKK": {
+  "en": "French Zone",
+  "de": "die Französische Zone",
+  "base": "GFR"
+ },
+ "GFR_DAT": {
+  "en": "French Zone",
+  "de": "der Französischen Zone",
+  "base": "GFR"
+ },
+ "GFR_GEN": {
+  "en": "French Zone",
+  "de": "der Französischen Zone",
+  "base": "GFR"
+ },
+ "GFR_IN": {
+  "en": "French Zone",
+  "de": "in der Französischen Zone",
+  "base": "GFR"
+ },
+ "GFR_NACH": {
+  "en": "French Zone",
+  "de": "in die Französische Zone",
+  "base": "GFR"
+ },
+ "GFR_NOM": {
+  "en": "French Zone",
+  "de": "die Französische Zone",
+  "base": "GFR"
+ },
+ "GFR_VON": {
+  "en": "French Zone",
+  "de": "von der Französischen Zone",
+  "base": "GFR"
+ },
+ "GSV": {
+  "en": "Soviet Zone",
+  "de": "Sowjetische Zone"
+ },
+ "GSV_ADJ": {
+  "en": "Soviet Zone",
+  "de": "Sowjetzonendeutsch"
+ },
+ "GSV_AKK": {
+  "en": "Soviet Zone",
+  "de": "die Sowjetische Zone",
+  "base": "GSV"
+ },
+ "GSV_DAT": {
+  "en": "Soviet Zone",
+  "de": "der Sowjetischen Zone",
+  "base": "GSV"
+ },
+ "GSV_GEN": {
+  "en": "Soviet Zone",
+  "de": "der Sowjetischen Zone",
+  "base": "GSV"
+ },
+ "GSV_IN": {
+  "en": "Soviet Zone",
+  "de": "in der Sowjetischen Zone",
+  "base": "GSV"
+ },
+ "GSV_NACH": {
+  "en": "Soviet Zone",
+  "de": "in die Sowjetische Zone",
+  "base": "GSV"
+ },
+ "GSV_NOM": {
+  "en": "Soviet Zone",
+  "de": "die Sowjetische Zone",
+  "base": "GSV"
+ },
+ "GSV_VON": {
+  "en": "Soviet Zone",
+  "de": "von der Sowjetischen Zone",
+  "base": "GSV"
+ },
+ "GUK": {
+  "en": "British Zone",
+  "de": "Britische Zone"
+ },
+ "GUK_ADJ": {
+  "en": "British Zone",
+  "de": "Britisch-Zonendeutsch"
+ },
+ "GUK_AKK": {
+  "en": "British Zone",
+  "de": "die Britische Zone",
+  "base": "GUK"
+ },
+ "GUK_DAT": {
+  "en": "British Zone",
+  "de": "der Britischen Zone",
+  "base": "GUK"
+ },
+ "GUK_GEN": {
+  "en": "British Zone",
+  "de": "der Britischen Zone",
+  "base": "GUK"
+ },
+ "GUK_IN": {
+  "en": "British Zone",
+  "de": "in der Britischen Zone",
+  "base": "GUK"
+ },
+ "GUK_NACH": {
+  "en": "British Zone",
+  "de": "in die Britische Zone",
+  "base": "GUK"
+ },
+ "GUK_NOM": {
+  "en": "British Zone",
+  "de": "die Britische Zone",
+  "base": "GUK"
+ },
+ "GUK_VON": {
+  "en": "British Zone",
+  "de": "von der Britischen Zone",
+  "base": "GUK"
+ },
+ "GUS": {
+  "en": "American Zone",
+  "de": "Amerikanische Zone"
+ },
+ "GUS_ADJ": {
+  "en": "American Zone",
+  "de": "US-Zonendeutsch"
+ },
+ "GUS_AKK": {
+  "en": "American Zone",
+  "de": "die Amerikanische Zone",
+  "base": "GUS"
+ },
+ "GUS_DAT": {
+  "en": "American Zone",
+  "de": "der Amerikanischen Zone",
+  "base": "GUS"
+ },
+ "GUS_GEN": {
+  "en": "American Zone",
+  "de": "der Amerikanischen Zone",
+  "base": "GUS"
+ },
+ "GUS_IN": {
+  "en": "American Zone",
+  "de": "in der Amerikanischen Zone",
+  "base": "GUS"
+ },
+ "GUS_NACH": {
+  "en": "American Zone",
+  "de": "in die Amerikanische Zone",
+  "base": "GUS"
+ },
+ "GUS_NOM": {
+  "en": "American Zone",
+  "de": "die Amerikanische Zone",
+  "base": "GUS"
+ },
+ "GUS_VON": {
+  "en": "American Zone",
+  "de": "von der Amerikanischen Zone",
+  "base": "GUS"
+ }
+}

@@ -122,6 +122,8 @@ ai_strategy_irredentist = {
 
 	possible = {
 		is_subject = no
+		# A companion mod's later start may hold the AI back (te_start_date_triggers.txt)
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		irredentist_unifier_can_act = yes
 

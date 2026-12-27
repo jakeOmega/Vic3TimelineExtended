@@ -1,0 +1,16 @@
+﻿# The independence dates of 1946 to 1948 (common/scripted_effects/te_ls_indep.txt)
+on_monthly_pulse = {
+	on_actions = {
+		te_ls_indep_monthly
+	}
+}
+
+te_ls_indep_monthly = {
+	trigger = {
+		game_date >= 1946.2.20
+		game_date < 1955.1.1
+	}
+	effect = {
+		te_ls_indep_month = yes
+	}
+}

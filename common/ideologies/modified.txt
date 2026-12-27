@@ -1080,7 +1080,7 @@ REPLACE:ideology_market_liberal = {
 		has_technology_researched = stock_exchange
 		trigger_if = {
 			limit = {
-				game_date > 1836.1.1
+				te_past_start_date = yes
 			}
 			exists = ig:ig_industrialists
 			ig:ig_industrialists ?= {

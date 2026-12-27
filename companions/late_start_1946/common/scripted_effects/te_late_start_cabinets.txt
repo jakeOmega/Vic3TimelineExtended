@@ -1,0 +1,119 @@
+﻿# As a new game opens, before any script of ours runs, the engine forms other cabinets than the history files seat: in the
+# eighteenth test game 19 countries of 20 had another one on February 1. The Soviet Union was ruled by the rural folk alone,
+# in one game for a year, and began to replace the laws of 1946 on January 4. So each AI country gets the cabinet of
+# data/nations/ back ten days in, and the law it had begun is dropped. After that it is free to change.
+# common/history/countries notes who belongs in it, in the country's variable list te_late_start_cabinet.
+
+# Any scope, ten days in
+te_late_start_seat_cabinets = {
+	every_country = {
+		limit = { has_variable_list = te_late_start_cabinet }
+		if = {
+			limit = {
+				is_player = no
+				is_revolutionary = no
+				any_interest_group = {
+					is_in_government = no
+					is_marginal = no
+					te_late_start_is_minister = yes
+				}
+			}
+			debug_log = "TE_LATE_START cabinet put back: [THIS.GetCountry.GetTagName]"
+			every_interest_group = {
+				limit = {
+					is_in_government = no
+					is_marginal = no
+					te_late_start_is_minister = yes
+				}
+				add_ruling_interest_group = yes
+			}
+			# A party governs whole, so the partners of those who belong stay
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					te_late_start_is_minister = no
+					NOT = {
+						party ?= {
+							any_member = { te_late_start_is_minister = yes }
+						}
+					}
+				}
+				remove_ruling_interest_group = yes
+			}
+			if = {
+				limit = { enacting_any_law = yes }
+				cancel_enactment = yes
+			}
+		}
+		clear_variable_list = te_late_start_cabinet
+	}
+}
+
+# Any scope: the groups that belong in their country's PARTY of 1946 (te_ls_home_<party>, from data/parties.csv) and are in
+# another or in none join it. te_late_start_join_parties calls this for each party, ten days in and ahead of the cabinets,
+# because a party governs whole. Nothing in vanilla or the main mod moves a group this way, hence the self-check below.
+te_late_start_join_party = {
+	every_country = {
+		limit = { country_has_voting_franchise = yes }
+		every_interest_group = {
+			limit = {
+				is_marginal = no
+				te_ls_home_$PARTY$ = yes
+				NOT = { party ?= { is_party_type = $PARTY$ } }
+			}
+			debug_log = "TE_LATE_START joins $PARTY$: [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting]"
+			save_scope_as = te_late_start_joiner
+			party ?= { remove_ig_from_party = scope:te_late_start_joiner }
+			owner = {
+				py:$PARTY$ ?= { add_ig_to_party = scope:te_late_start_joiner }
+			}
+		}
+	}
+}
+
+# Any scope, on January 28: self-check late_start_parties
+te_late_start_check_parties = {
+	if = {
+		limit = {
+			c:GBR ?= {
+				ig:ig_trade_unions ?= { party ?= { is_party_type = socialist_party } }
+				ig:ig_landowners ?= {
+					OR = {
+						is_marginal = yes
+						party ?= { is_party_type = conservative_party }
+					}
+				}
+			}
+			c:USA ?= {
+				ig:ig_trade_unions ?= { party ?= { is_party_type = liberal_party } }
+				ig:ig_industrialists ?= { party ?= { is_party_type = conservative_party } }
+			}
+			c:FRA ?= {
+				ig:ig_trade_unions ?= { party ?= { is_party_type = communist_party } }
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_parties British, American and French labor are in Labour, the Democrats and the Communists"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_parties a group of Britain, the United States or France is outside its party of 1946: the lines TE_LATE_START joins say whether it was moved on January 11"
+	}
+}
+
+# Any scope, on January 28: self-check late_start_cabinets
+te_late_start_check_cabinets = {
+	c:RUS ?= {
+		if = {
+			limit = { is_player = no }
+			if = {
+				limit = {
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					ig:ig_rural_folk ?= { is_in_government = no }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_cabinets the Soviet cabinet of 1946 governs"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_cabinets the Soviet Union is not governed by the cabinet of data/nations (trade unions, armed forces, intelligentsia)"
+			}
+		}
+	}
+}

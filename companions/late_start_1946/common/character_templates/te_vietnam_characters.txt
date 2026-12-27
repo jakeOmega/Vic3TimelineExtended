@@ -1,0 +1,29 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md): two people who come in with an event
+
+# Emperor until August 1945, head of the State of Vietnam from 1949
+te_vietnam_bao_dai = {
+	first_name = te_vietnam_bao_dai_first
+	last_name = te_vietnam_bao_dai_last
+	historical = yes
+	birth_date = 1913.10.22
+	culture = cu:vietnamese
+	religion = rel:confucian
+	interest_group = ig_landowners
+	ideology = ideology_moderate
+	home_region = STATE_ANNAM
+	traits = { hedonist reserved }
+}
+
+# High Commissioner in Indochina from March 1947 to October 1948
+te_vietnam_emile_bollaert = {
+	first_name = te_vietnam_emile
+	last_name = te_vietnam_bollaert
+	historical = yes
+	birth_date = 1890.11.13
+	culture = cu:french
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_FRENCH_LOW_COUNTRIES
+	traits = { tactful basic_political_operator }
+}

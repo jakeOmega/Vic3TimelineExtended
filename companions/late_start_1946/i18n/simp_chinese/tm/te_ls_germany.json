@@ -1,0 +1,94 @@
+{
+ "te_ls_germany.1.a": {
+  "en": "Austria must be independent again.",
+  "zh": "奥地利必须重获独立。"
+ },
+ "te_ls_germany.1.b": {
+  "en": "Send a protest, and leave it at that.",
+  "zh": "提出抗议，到此为止。"
+ },
+ "te_ls_germany.1.c": {
+  "en": "The war is over. Let it stand.",
+  "zh": "战争已经结束。维持现状吧。"
+ },
+ "te_ls_germany.1.d": {
+  "en": "[SCOPE.sCountry('te_ls_germany').GetName] governs Austrian land. In November 1943 the Allies declared the union of 1938 null and void, and said that they wished to see Austria free and independent. The ministry wants to know what we mean to do about that declaration now.",
+  "zh": "[SCOPE.sCountry('te_ls_germany').GetName]统治着奥地利的土地。1943年11月，盟国宣布1938年的合并完全无效，并表示希望看到一个自由独立的奥地利。外交部想知道，如今我们打算拿这份宣言怎么办。"
+ },
+ "te_ls_germany.1.f": {
+  "en": "\\\"To the minister, from the legal section. You asked whether Germany has broken an agreement with us. On Austria it has signed nothing, so there is nothing for it to have broken. The declaration of 1943 is an Allied one. It binds us, if it binds anyone. We have also said a good deal about Germany's eastern border and its western one, and if we let this one go, we should expect to be asked which of the others we meant.\\\"",
+  "zh": "“呈部长，法律司报。您问德国是否违反了与我国的某项协定。在奥地利问题上它什么也没签过，因此无约可违。1943年的宣言是盟国的宣言。如果它对谁有约束力，那就是对我们。我们对德国的东部边界和西部边界也说过不少话，若是这一条我们放过去了，就该料到会有人问：其余哪些话我们是当真的。”"
+ },
+ "te_ls_germany.1.t": {
+  "en": "Austria Under Germany Again",
+  "zh": "奥地利重归德国治下"
+ },
+ "te_ls_germany.2.a": {
+  "en": "Austria can have its independence back.",
+  "zh": "奥地利可以恢复独立。"
+ },
+ "te_ls_germany.2.b": {
+  "en": "Give Austria its own government, under our protection.",
+  "zh": "让奥地利建立自己的政府，受我方保护。"
+ },
+ "te_ls_germany.2.c": {
+  "en": "Austria stays with us.",
+  "zh": "奥地利留在我国。"
+ },
+ "te_ls_germany.2.d": {
+  "en": "We have been told by the Allies of the last war that Austria may not be part of Germany. The demand sets no date and doesn't say what will follow if we refuse. Our diplomats think that a refusal would cost us most of the trust we have won back since 1945, among our neighbors as well.",
+  "zh": "上次大战的盟国告知我们，奥地利不得成为德国的一部分。这项要求没有设定期限，也没有说明我们拒绝会有什么后果。我国外交官认为，一旦拒绝，我们自1945年以来赢回的信任将丧失大半，邻国的信任也不例外。"
+ },
+ "te_ls_germany.2.f": {
+  "en": "The school atlas is ready for the printer except for page nine. The publisher has rung the education ministry twice to ask where the southern border goes. The first time he was told to wait until the government had met. The second time he was told that it had met, and to wait. He has sent the printers pages one to eight.",
+  "zh": "学校地图集只差第九页就能付印了。出版商给教育部打了两次电话，询问南部边界画在哪里。第一次，对方让他等政府开会。第二次，对方告诉他会已经开过了，让他等着。他已把第一页到第八页送去了印刷厂。"
+ },
+ "te_ls_germany.2.t": {
+  "en": "The Allies Want Austria Freed",
+  "zh": "盟国要求解放奥地利"
+ },
+ "te_ls_let_austria_go": {
+  "en": "Austria Given Up",
+  "zh": "放弃奥地利"
+ },
+ "te_ls_let_austria_go_desc": {
+  "en": "We promised Austria its independence during the war, and then let Germany keep it.",
+  "zh": "我们在战时许诺过奥地利独立，后来却让德国把它留下了。"
+ },
+ "te_ls_occupation_statute": {
+  "en": "Occupation Statute",
+  "zh": "占领法规"
+ },
+ "te_ls_occupation_statute_desc": {
+  "en": "West Germany governs itself, but the United States, Britain and France decide about its army, its alliances and its atomic research.",
+  "zh": "西德自己治理自己，但其军队、同盟和原子能研究由美国、英国和法国决定。"
+ },
+ "te_ls_treaty_guarantee": {
+  "en": "The Guarantee of West Germany",
+  "zh": "对西德的保证"
+ },
+ "te_ls_treaty_troops": {
+  "en": "The Allied Troops in West Germany",
+  "zh": "驻西德的盟军"
+ },
+ "te_ls_tt_austria_freed": {
+  "en": "Austria becomes an independent country with all the Austrian land we hold.",
+  "zh": "奥地利成为独立国家，获得我国持有的全部奥地利领土。"
+ },
+ "te_ls_tt_austria_subject": {
+  "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
+  "zh": "奥地利成为我国的[concept_protectorate]，获得我国持有的全部奥地利领土。"
+ },
+ "te_ls_tt_free_austria": {
+  "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
+  "zh": "我们要求[SCOPE.sCountry('te_ls_germany').GetName]放弃其奥地利领土。对方将在一个月内答复。拒绝会使其付出#b 30#![concept_infamy]的代价。"
+ },
+ "te_ls_under_four_powers": {
+  "en": "Watched by Four Powers",
+  "zh": "四大国监督"
+ },
+ "te_ls_under_four_powers_desc": {
+  "en": "The powers that defeated Germany in 1945 kept the last word on its borders. Few Germans expect to govern themselves soon. If a German state takes land, its neighbors will remember it for longer.",
+  "zh": "1945年击败德国的各大国对其边界保留最终决定权。很少有德国人指望能很快自己当家作主。如果某个德意志国家夺取土地，邻国会记得更久。"
+ }
+}

@@ -1,0 +1,89 @@
+tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
+TUR,İsmet,İnönü,ruler;ig_leader,1884.9.24,,turkish,,armed_forces,authoritarian,cautious;experienced_political_operator,AYDIN,wikipedia_people,President since 1938
+TUR,Şükrü,Saracoğlu,ig_leader,1887.6.17,,turkish,,intelligentsia,modernizer_leader,tactful;experienced_diplomat,AYDIN,wikipedia_people,Prime minister until August 1946
+TUR,Celâl,Bayar,ig_leader,1883.5.16,,turkish,,industrialists,market_liberal,persistent;experienced_political_operator,HUDAVENDIGAR,wikipedia_people,"Former prime minister; founded the opposition Democrat Party on January 7, 1946"
+TUR,Adnan,Menderes,ig_leader,1899.7.1,,turkish,,rural_folk,liberal_leader,charismatic;ambitious,AYDIN,wikipedia_people,Landowner expelled from the ruling party in 1945 with Bayar's circle. Only the birth year is known
+TUR,Kâzım,Orbay,general,1887.3.11,,turkish,,armed_forces,authoritarian,persistent;experienced_defensive_strategist,AYDIN,wikipedia_people,"Chief of the general staff until July 30, 1946"
+TUR,Salih,Omurtak,general,1889.7.1,,turkish,,armed_forces,moderate,meticulous;basic_defensive_strategist,,wikipedia_people,Succeeded Orbay in July 1946. Only the birth year is known
+EGY,King Farouk,of Egypt,ruler,1920.2.11,,misri,,landowners,royalist,hedonist;expensive_tastes,LOWER_EGYPT,wikipedia_people,King since 1936
+EGY,Prince Mohammed Ali,Tewfik,heir,1875.11.9,,misri,,landowners,royalist,reserved;aesthete,LOWER_EGYPT,wikipedia_people,Heir until Farouk had a son in 1952
+EGY,Mahmoud,an-Nukrashi,ig_leader,1888.4.26,,misri,,industrialists,moderate,direct;basic_political_operator,LOWER_EGYPT,wikipedia_people,"Prime minister until February 1946, leader of the Saadists"
+EGY,Mustafa,el-Nahas,ig_leader,1879.6.15,,misri,,petty_bourgeoisie,anti_colonialist_leader,charismatic;experienced_political_operator,LOWER_EGYPT,wikipedia_people,"Leader of the Wafd, in opposition"
+EGY,Hassan,al-Banna,ig_leader,1906.10.14,,misri,,devout,theocrat,pious;inspirational_orator,LOWER_EGYPT,wikipedia_people,Founder of the Muslim Brotherhood
+EGY,Ahmed Ali,al-Mwawi,general,1897.7.1,,misri,,armed_forces,royalist,cautious;basic_offensive_planner,UPPER_EGYPT,wikipedia_people,"A brigadier then, who commanded in Palestine in 1948. The chief of staff in 1946 was Ibrahim Attallah. Only the birth year is known"
+IRQ,King Faisal II,of Iraq,ruler,1935.5.2,,mashriqi,,landowners,child,trait_child,BAGHDAD,wikipedia_people,"King since 1939, aged ten; his uncle Abd al-Ilah was regent"
+IRQ,Prince Abd al-Ilah,of Hejaz,heir,1913.11.14,,mashriqi,,landowners,royalist,reserved;basic_diplomat,HEDJAZ,wikipedia_people,"Regent, and crown prince while Faisal had no son"
+IRQ,Hamdi,al-Pachachi,ig_leader,1886.7.1,,mashriqi,,landowners,moderate,cautious;basic_political_operator,BAGHDAD,wikipedia_people,Prime minister until February 1946. Only the birth year is known
+IRQ,Nuri,al-Said,ig_leader,1888.12.1,,mashriqi,,armed_forces,royalist,ruthless;expert_political_operator,BAGHDAD,wikipedia_people,Prime minister many times and Britain's closest ally; president of the senate on this day. Only the month of his birth is known
+IRQ,Kamil,al-Chadirji,ig_leader,1897.7.1,,mashriqi,,intelligentsia,reformer,persistent;literary,BAGHDAD,wikipedia_people,"Of the Ahali group, founded the National Democratic Party in 1946. Only the birth year is known"
+IRQ,Salih Saib,al-Jubouri,general,1898.7.1,,mashriqi,,armed_forces,royalist,meticulous;basic_defensive_strategist,BAGHDAD,wikipedia_people,Chief of staff since 1944. Only the birth year is known
+SYR,Shukri,al-Quwatli,ruler;ig_leader,1891.5.6,,mashriqi,,landowners,anti_colonialist_leader,persistent;experienced_political_operator,SYRIA,quwatli;wikipedia_people,President since 1943
+SYR,Saadallah,al-Jabiri,ig_leader,1893.7.1,,mashriqi,,petty_bourgeoisie,anti_colonialist_leader,honorable;basic_political_operator,ALEPPO,wikipedia_people,Prime minister. Only the birth year is known
+SYR,Khalid,al-Azm,ig_leader,1903.11.6,,mashriqi,,industrialists,moderate,ambitious;basic_entrepreneur,SYRIA,wikipedia_people,Businessman and minister in several cabinets; he had resigned from the last in 1945
+SYR,Faris,al-Khoury,ig_leader,1877.11.20,,mashriqi,protestant,intelligentsia,liberal_leader,erudite;experienced_diplomat,SYRIA,wikipedia_people,"Speaker of parliament. Born Greek Orthodox, in a family that became Presbyterian"
+SYR,Abdullah,Atfeh,general,1897.7.1,,mashriqi,,armed_forces,moderate,cautious;basic_defensive_strategist,SYRIA,wikipedia_people,First chief of staff. Only the birth year is known
+LEB,Bechara,El Khoury,ruler;ig_leader,1890.8.10,,mashriqi,catholic,industrialists,moderate,tactful;experienced_political_operator,LEBANON,wikipedia_people,President since 1943
+LEB,Riad,as-Solh,ig_leader,1894.8.17,,mashriqi,,landowners,anti_colonialist_leader,charismatic;experienced_political_operator,LEBANON,wikipedia_people,Leading Sunni politician. The prime minister on this day was his cousin Sami as-Solh
+LEB,Pierre,Gemayel,ig_leader,1905.11.6,,mashriqi,catholic,petty_bourgeoisie,ethno_nationalist,persistent;inspirational_orator,LEBANON,wikipedia_people,Leader of the Phalange
+LEB,Fouad,Chehab,general,1902.3.19,,mashriqi,catholic,armed_forces,moderate,honorable;basic_defensive_strategist,LEBANON,wikipedia_people,Commander of the army since August 1945
+EOT,Emir Abdullah,of Transjordan,ruler,1882.2.2,,mashriqi,,landowners,royalist,ambitious;experienced_diplomat,HEDJAZ,wikipedia_people,Emir since 1921; king from May 1946. Sources differ on the day of birth
+EOT,Prince Talal,of Transjordan,heir,1909.2.26,,mashriqi,,landowners,reformer,psychological_affliction,HEDJAZ,wikipedia_people,
+EOT,Ibrahim,Hashem,ig_leader,1886.7.1,,mashriqi,,landowners,moderate,meticulous;basic_political_operator,PALESTINE,wikipedia_people,Prime minister since May 1945. Sources give 1886 and 1888 as his birth year
+EOT,John Bagot,Glubb,ig_leader;general,1897.4.16,,british,,armed_forces,moderate,tactful;experienced_defensive_strategist,LANCASHIRE,arab_legion;wikipedia_people,Commander of the Arab Legion since 1939
+PER,Shah Mohammad Reza,Pahlavi,ruler,1919.10.26,,persian,,landowners,royalist,cautious;ambitious,IRAKAJEMI,wikipedia_people,Shah since 1941
+PER,Prince Ali Reza,Pahlavi,heir,1922.3.1,,persian,,armed_forces,royalist,brave,IRAKAJEMI,wikipedia_people,"The shah's full brother, treated as heir while he had no son"
+PER,Ahmad,Qavam,ig_leader,1873.1.2,,persian,,landowners,moderate,tactful;expert_political_operator,IRAKAJEMI,wikipedia_people,Prime minister from the end of January 1946. On this day it was the elderly Ebrahim Hakimi
+PER,Mohammad,Mosaddegh,ig_leader,1882.6.16,,persian,,intelligentsia,anti_colonialist_leader,honorable;inspirational_orator,IRAKAJEMI,wikipedia_people,Member of parliament who opposed oil concessions to foreigners
+PER,Hossein,Borujerdi,ig_leader,1875.3.23,,luri,,devout,traditionalist,pious;erudite,LURISTAN,wikipedia_people,Leading ayatollah in Qom
+PER,Iraj,Eskandari,ig_leader,1907.7.1,,persian,,trade_unions,communist_leader,erudite;basic_political_operator,IRAKAJEMI,wikipedia_people,A leader of the Tudeh Party. Sources differ on the birth year. Only the birth year is known
+PER,Hassan,Arfa,general,1895.5.9,,persian,,armed_forces,royalist,direct;basic_offensive_planner,IRAKAJEMI,hasan_arfa;wikipedia_people,"Chief of staff until February 16, 1946"
+PER,Haj Ali,Razmara,general,1901.3.30,,persian,,armed_forces,authoritarian,ambitious;experienced_offensive_planner,IRAKAJEMI,wikipedia_people,Chief of staff from July 1946; out of favour on this day
+AZB,Jafar,Pishevari,ruler;ig_leader,1892.8.26,,azerbaijani,,intelligentsia,communist_leader,persistent;literary,TABRIZ,wikipedia_people,Head of the Azerbaijan People's Government since late 1945
+AZB,Jafar,Kaviani,general,1895.7.1,,azerbaijani,,armed_forces,communist_leader,direct;basic_defensive_strategist,TABRIZ,wikipedia_people,Minister of the people's army. Only the birth year is known
+AZB,Gholam Yahya,Daneshian,general,1906.7.1,,azerbaijani,,armed_forces,vanguardist,ruthless;basic_offensive_planner,TABRIZ,daneshian;wikipedia_people,Commander of the People's Army and deputy minister of war. Only the birth year is known
+KUR,Qazi,Muhammad,ruler;ig_leader,1893.5.1,,kurdish,,landowners,anti_colonialist_leader,honorable;pious,URMIA,qazi_muhammad;wikipedia_people,"Leader in Mahabad; president once the republic was declared on January 22, 1946"
+KUR,Mustafa,Barzani,general,1903.3.14,,kurdish,,armed_forces,ethno_nationalist,brave;mountain_commander;experienced_offensive_planner,MOSUL,qazi_muhammad;wikipedia_people,Crossed from Iraq in October 1945 with his fighters
+ARA,King Abdulaziz,Al Saud,ruler,1876.1.15,,bedouin,,landowners,royalist,charismatic;experienced_political_operator,NEJD,wikipedia_people,"King, known abroad as Ibn Saud. Sources give 1875 to 1880 for his birth, most often 1876"
+ARA,Crown Prince Saud,bin Abdulaziz,heir,1902.1.12,,bedouin,,landowners,royalist,hedonist,NEJD,wikipedia_people,Crown prince since 1933
+ARA,Muhammad ibn Ibrahim,Al ash-Sheikh,ig_leader,1893.7.1,,bedouin,,devout,theocrat,pious;erudite,NEJD,wikipedia_people;al_ash_sheikh,Leading scholar of the kingdom. Sources give 1890 and 1893 as his birth year
+ARA,Prince Mansour,bin Abdulaziz,general,1921.7.1,,bedouin,,armed_forces,royalist,innovative,NEJD,wikipedia_people,Minister of defense since 1943. Only the birth year is known
+YEM,Imam Yahya,Hamid ed-Din,ruler,1869.6.18,,yemenite,shiite,devout,theocrat,pious;cautious;experienced_political_operator,YEMEN,wikipedia_people,Imam since 1904
+YEM,Prince Ahmad,bin Yahya,heir,1891.6.18,,yemenite,shiite,devout,theocrat,cruel;brave,YEMEN,wikipedia_people,Crown prince and governor in Taiz
+OMA,Sultan Said,bin Taimur,ruler,1910.8.13,,bedouin,ibadi,landowners,traditionalist,cautious;reserved,OMAN,wikipedia_people,Sultan since 1932
+OMA,Prince Qaboos,bin Said,heir,1940.11.18,,bedouin,ibadi,landowners,child,trait_child,OMAN,wikipedia_people,Aged five
+IMO,Imam Muhammad,al-Khalili,ruler,1878.7.1,,bedouin,ibadi,devout,theocrat,pious;honorable,OMAN,oman_imam_1953,"Imam since 1920. A British report of 1953 thought him about 75, and nothing better is known"
+ABU,Sheikh Shakhbut,Al Nahyan,ruler,1905.6.1,,bedouin,,landowners,traditionalist,cautious;reserved,ABU_DHABI,wikipedia_people,Ruler of Abu Dhabi since 1928; stands for all the Trucial sheikhs
+QTR,Sheikh Abdullah,Al Thani,ruler,1880.2.11,,bedouin,,landowners,traditionalist,cautious,ABU_DHABI,wikipedia_people,Ruler since 1913. He had handed much of the ruling to his son Hamad in 1940
+QTR,Sheikh Hamad,bin Abdullah,heir,1896.7.1,,bedouin,,landowners,traditionalist,ambitious,ABU_DHABI,wikipedia_people,"Heir since 1935, and did much of the ruling by then. Only the birth year is known"
+KUW,Sheikh Ahmad,Al-Jaber Al-Sabah,ruler,1885.7.1,,bedouin,,landowners,traditionalist,cautious;basic_diplomat,BASRA,wikipedia_people,Ruler since 1921. Only the birth year is known
+KUW,Sheikh Abdullah,Al-Salim Al-Sabah,heir,1895.7.1,,bedouin,,industrialists,reformer,tactful;reserved,BASRA,wikipedia_people,"Ahmad's cousin, who followed him in 1950. Only the birth year is known"
+BHN,Sheikh Salman,Al Khalifa,ruler,1894.10.10,,bedouin,,landowners,traditionalist,tactful,ABU_DHABI,wikipedia_people,Ruler since 1942
+BHN,Sheikh Isa,bin Salman,heir,1933.6.3,,bedouin,,landowners,child,trait_child,ABU_DHABI,wikipedia_people,"Eldest son, aged twelve"
+BHN,Charles,Belgrave,ig_leader,1894.12.9,,british,,industrialists,moderate,meticulous;master_bureaucrat,HOME_COUNTIES,wikipedia_people,British adviser to the rulers since 1926
+AFG,King Mohammed,Zahir Shah,ruler,1914.10.15,,pashtun,,landowners,royalist,cautious;aesthete,KABUL,zahir_shah;wikipedia_people,King since 1933; his uncles ruled for him
+AFG,Prince Ahmad Shah,Khan,heir,1934.9.23,,pashtun,,landowners,child,trait_child,KABUL,wikipedia_people,Aged eleven
+AFG,Mohammad Hashim,Khan,ig_leader,1884.7.1,,pashtun,,landowners,authoritarian,imperious;experienced_political_operator,KABUL,zahir_shah;wikipedia_people,"Prime minister since 1929, until May 1946. Only the birth year is known"
+AFG,Shah Mahmud,Ghazi,ig_leader;general,1890.7.1,,pashtun,,armed_forces,reformer,tactful;experienced_defensive_strategist,KABUL,zahir_shah;wikipedia_people,"Minister of war, and prime minister from May 1946. Only the birth year is known"
+AFG,Mohammed,Daoud Khan,general,1909.7.18,,pashtun,,armed_forces,ethno_nationalist,ruthless;basic_offensive_planner,KABUL,wikipedia_people,Commander of the forces in Kabul
+NEP,King Tribhuvan,Shah,ruler,1906.6.30,,nepali,,devout,reformer,reserved;hedonist,HIMALAYAS,wikipedia_people,"King since 1911, with no power; the Rana family ruled"
+NEP,Prince Mahendra,Shah,heir,1920.6.11,,nepali,,devout,royalist,ambitious,HIMALAYAS,wikipedia_people,
+NEP,Padma Shumsher,Rana,ig_leader,1882.12.5,,nepali,,landowners,reformer,cautious;honorable,HIMALAYAS,wikipedia_people,Hereditary prime minister since November 1945
+NEP,Mohan Shumsher,Jang Bahadur Rana,ig_leader;general,1885.12.23,,nepali,,armed_forces,traditionalist,imperious;basic_defensive_strategist,HIMALAYAS,wikipedia_people,Next in line to be prime minister and commander-in-chief
+BHU,King Jigme,Wangchuck,ruler,1905.7.1,,tibetan,,landowners,traditionalist,meticulous,EASTERN_HIMALAYAS,bhutan_treaty;wikipedia_people,King since 1926. Only the birth year is known
+BHU,Prince Jigme Dorji,Wangchuck,heir,1928.5.2,,tibetan,,landowners,reformer,tactful,EASTERN_HIMALAYAS,wikipedia_people,
+TIB,"Tenzin Gyatso,",the 14th Dalai Lama,ruler,1935.7.6,,tibetan,,devout,child,trait_child,LHASA,wikipedia_people,Aged ten; the Taktra Rinpoche was regent
+TIB,Ngawang Sungrab,Taktra,ig_leader,1874.7.1,,tibetan,,devout,theocrat,pious;persistent,LHASA,taktra;wikipedia_people,Regent since 1941. Only the birth year is known
+TIB,Wangchen Gelek,Surkhang,ig_leader,1910.7.1,,tibetan,,landowners,moderate,tactful;basic_political_operator,LHASA,surkhang,Cabinet minister since August 1943. Only the birth year is known
+SUD,Sir Hubert,Huddleston,ruler,1880.1.20,,british,,armed_forces,moderate,tactful;experienced_colonial_administrator,,wikipedia_people,Governor-general since 1940
+SUD,Sayyid Abd al-Rahman,al-Mahdi,ig_leader,1885.6.15,,sudanese,,landowners,anti_colonialist_leader,charismatic;experienced_political_operator,BLUE_NILE,wikipedia_people,"The Mahdi's son and patron of the Umma Party, for independence. Only the month of his birth is known"
+SUD,Sayyid Ali,al-Mirghani,ig_leader,1873.7.1,,sudanese,,devout,traditionalist,reserved;pious,DONGOLA,wikipedia_people,"Head of the Khatmiyya order, for union with Egypt. Only the birth year is known"
+SUD,Ismail,al-Azhari,ig_leader,1900.10.20,,sudanese,,intelligentsia,anti_colonialist_leader,inspirational_orator;ambitious,BLUE_NILE,wikipedia_people,"Leader of the Ashigga, for union with Egypt"
+MOR,Sultan Mohammed V,of Morocco,ruler,1909.8.10,,maghrebi,,landowners,anti_colonialist_leader,tactful;persistent,FEZ,morocco_protectorate;wikipedia_people,"Sultan since 1927, under a French resident-general"
+MOR,Prince Hassan,of Morocco,heir,1929.7.9,,maghrebi,,landowners,royalist,ambitious;erudite,FEZ,wikipedia_people,
+MOR,Gabriel,Puaux,ig_leader,1883.5.19,,french,,industrialists,moderate,imperious;experienced_colonial_administrator,ILE_DE_FRANCE,morocco_protectorate;wikipedia_people,Resident-general until March 1946
+MOR,Thami,El Glaoui,ig_leader,1879.7.1,,berber,,landowners,traditionalist,ruthless;experienced_political_operator,MARRAKECH,wikipedia_people,Pasha of Marrakesh and France's main ally in the country. Only the birth year is known
+TUN,Bey Muhammad VIII,al-Amin,ruler,1881.9.4,,maghrebi,,landowners,royalist,reserved;elder,TUNISIA,tunisia_protectorate;wikipedia_people,"Bey since 1943, under a French resident-general"
+TUN,Prince Ezzeddine,Bey,heir,1882.4.6,,maghrebi,,landowners,royalist,ambitious,TUNISIA,tunisia_royalark,"Heir since July 1943 as the next oldest of the family, which was the rule"
+TUN,Charles,Mast,ig_leader,1889.1.7,,french,,industrialists,moderate,direct;basic_colonial_administrator,ILE_DE_FRANCE,wikipedia_people,"General, and resident-general since 1943"
+TUN,Farhat,Hached,ig_leader,1914.2.2,,maghrebi,,trade_unions,anti_colonialist_leader,persistent;inspirational_orator,TUNISIA,wikipedia_people,Union leader; founded the national federation in January 1946
+TAN,Luís,Magalhães Correia,ruler,1873.6.30,,portuguese,,industrialists,moderate,meticulous;basic_diplomat,ESTREMADURA,tangier_rulers;wikipedia_people,"Portuguese admiral, administrator from October 11, 1945 to 1948"

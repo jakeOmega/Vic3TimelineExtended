@@ -1365,7 +1365,7 @@ def nrr(tfr, qf):
     return tfr * P.FEMALE_BIRTH_PER_100K / 100000.0 * total
 
 
-def seed(inp, year, engine_pop):
+def seed(inp, year, engine_pop, given=None):
     """A ring at the stable structure of the state's own rates (§2.6, rule 5).
 
     The women's survivorship includes maternal deaths, so the seed is the step's own
@@ -1374,6 +1374,10 @@ def seed(inp, year, engine_pop):
     already holds (inp.medicine) stay (#2282): a reseed after the rule was off keeps them, so switching the rule off
     and on pays nothing. Public health (#2234) the same: its target, or the share the state holds
     (inp.public_health). Contraception (#2272) too (inp.contraception).
+
+    given: the ages and sexes a start on another date gives in place of the stable structure (te_demog_start_ring):
+    {"f": [women aged 0, 1, ...], "m": [men ...], "years": the years since their date}, in any unit. Each age loses the
+    deaths of those years at the rate of last year's age, those born since excepted.
     """
     qf, qm, mmr = group_rates(inp)
     e0 = life_table(qf)["e0"] * 0.5 + life_table(qm)["e0"] * 0.5
@@ -1390,9 +1394,14 @@ def seed(inp, year, engine_pop):
     lxs = (lx_targets(inp)[0], ageing_rate(inp)) if lx_carrier(inp) else None
     for a in range(N):
         k = (year - a) % N
-        ring.f[k] = P.FEMALE_BIRTH_PER_100K / 100000.0 * lf * dpow
-        ring.m[k] = P.MALE_BIRTH_PER_100K / 100000.0 * lm * dpow
         g = P.group_of(a)
+        if given is None:
+            ring.f[k] = P.FEMALE_BIRTH_PER_100K / 100000.0 * lf * dpow
+            ring.m[k] = P.MALE_BIRTH_PER_100K / 100000.0 * lm * dpow
+        elif a < len(given["f"]):
+            n, last = given.get("years", 0) if a >= given.get("years", 0) else 0, P.group_of(max(a - 1, 0))
+            ring.f[k] = given["f"][a] * max(1 - n * qf[last] / 100000.0, 0.0)
+            ring.m[k] = given["m"][a] * max(1 - n * qm[last] / 100000.0, 0.0)
         if lxs is not None and a >= P.LX_JOIN_AGE:
             e, rr = lxs
             gb = P.group_of(P.LX_JOIN_AGE + rr * (a - P.LX_JOIN_AGE))

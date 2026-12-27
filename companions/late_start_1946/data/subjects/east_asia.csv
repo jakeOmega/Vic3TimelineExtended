@@ -1,0 +1,5 @@
+subject,overlord,type,country_type,sources,note
+JAP,USA,puppet,recognized,scapin_677,"Under Allied occupation, run by the Americans"
+SKO,USA,puppet,recognized,ww2_korea,Under US military government
+NKO,RUS,puppet,recognized,ww2_korea,Under Soviet occupation
+INC,FRA,colony,colonial,declaration_indochina;vietnamgear_1946,

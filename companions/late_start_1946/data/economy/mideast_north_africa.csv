@@ -1,0 +1,61 @@
+territory,owner,states,population,state_pops,gdp,farm,industry,literacy,cultures,sources,note
+Turkey in Asia,TUR,,17387,HUDAVENDIGAR=2095;AYDIN=1666;KONYA=2281;KASTAMONU=1254;ADANA=1254;DIYARBAKIR=1749;TRABZON=1947;ERZURUM=953;ANKARA=3551;KARS=382;ALEPPO=255,1300,80,8,30,,statoids_turkey;pamuk_middle_east,"Provinces of the October 1945 census added up by state; Samsun and Istanbul's Asian side are estimates. Income runs back from about 1,600 in 1950. Turkey in Europe is in the Europe group"
+Iran,PER,,12580,FARS=1000;LARISTAN=450;KERMAN=600;SISTAN=400;KHORASAN=1620;KHUZESTAN=800;ISFAHAN=1000;MAZANDARAN=2300;IRAKAJEMI=2250;SEMNAN=450;LURISTAN=850;PERSIAN_KURDISTAN=800;URMIA=60,1450,70,12,10,,statoids_iran;pamuk_middle_east,About 15.3 million with Azerbaijan and Mahabad. States worked back from the 1956 census
+Iranian Azerbaijan,AZB,,2500,TABRIZ=2150;URMIA=350,1100,76,9,10,,statoids_iran,"Worked back from the 1956 census, with Zanjan"
+Mahabad,KUR,,220,TABRIZ=60;URMIA=160,800,85,3,5,,,A guess from the size of the towns and tribes
+Iraq,IRQ,,4650,BAGHDAD=2310;MOSUL=1230;BASRA=1000;DEIR_EZ_ZOR=75;HAIL=35,1250,68,10,11,,statoids_iraq;pamuk_middle_east,Worked back from the 1947 census by province
+Syria,SYR,,3150,ALEPPO=1455;SYRIA=1275;DEIR_EZ_ZOR=410;HAIL=10,1400,62,14,25,,milbank_levant;pamuk_middle_east,"Taken back from 3.3 million in 1947, nomads included. State shares and work are estimates"
+Lebanon,LEB,,1160,,2300,48,20,55,,milbank_levant;pamuk_middle_east,Taken back from 1.19 million in 1947. Work and literacy are estimates
+Transjordan,EOT,,400,TRANSJORDAN=385;HEDJAZ=5;HAIL=10,1500,72,6,20,,milbank_levant;pamuk_middle_east,"About 400,000, a third of them half-nomadic. Work and literacy are estimates"
+Palestine,GBR,PALESTINE,1810,,2000,30,24,55,mashriqi=64;bedouin=5;ashkenazi=25;sephardic=6,palestine_demography;pamuk_middle_east,"1.76 million counted in 1945, 553,600 of them Jews, plus Bedouins. Income and work are estimates"
+Cyprus,GBR,CYPRUS,445,,1500,50,22,60,greek=80;turkish=18;armenian=1;british=1,demog_cyprus,1946 census. Income is an estimate
+Aden Colony and Protectorate,GBR,YEMEN,730,,850,75,6,5,,world_jewry_1948,"Aden town had 81,000 people in 1946; the protectorate was never counted"
+Yemen,YEM,,3400,,850,88,4,3,,demog_yemen;world_jewry_1948,Never counted; taken back from the 1950 estimate of 4.3 million for north and south together
+Saudi Arabia,ARA,,2850,HEDJAZ=1425;NEJD=950;HAIL=475,1700,75,5,4,,demog_saudi;pamuk_middle_east,Never counted; taken back from 3.1 million in 1950. Hedjaz includes Asir
+Oman and Gwadar,OMA,,280,OMAN=265;BALUCHISTAN=15,600,80,3,3,,,Never counted
+Imamate of Oman,IMO,,180,,550,88,2,5,,,Never counted
+Trucial States,ABU,,75,,900,65,8,3,,,Never counted. Income before oil
+Qatar,QTR,,22,,1200,55,15,4,,demog_qatar,Never counted. Income before oil exports
+Bahrain,BHN,,100,,2000,30,35,15,,demog_bahrain,Between the censuses of 1941 and 1950
+Kuwait,KUW,,120,,2000,25,20,15,,demog_kuwait,"Taken back from 152,000 in 1950. Income just before the first oil exports"
+Georgia,RUS,GREATER_CAUCASUS,3250,,1700,50,20,86,georgian=63;armenian=12;russian=10;ossetian=5;azerbaijani=5;abkhazian=2;greek=3,ussr_1970_yearbook,The republic had 3.6 million in 1940 and heavy war losses. Meskhetian Turks had been deported in 1944
+Batumi,RUS,KARS,200,,1700,45,22,85,georgian=70;russian=16;armenian=8;greek=4;ukrainian=2,,
+Soviet Armenia and Nakhichevan,RUS,ARMENIA,1340,,1600,55,19,84,armenian=77;azerbaijani=17;russian=4;kurdish=2,ussr_1970_yearbook,Armenia had 1.32 million in 1940; Nakhichevan is added and war losses taken off
+Baku and eastern Azerbaijan,RUS,AZERBAIJAN,1600,,2200,35,38,85,azerbaijani=55;russian=26;armenian=11;dagestani=5;ukrainian=2;tatar=1,ussr_1970_yearbook,The republic had 3.27 million in 1940. The west of it is in the Europe group
+Dagestan,RUS,DAGESTAN,950,,1300,68,14,80,dagestani=80;russian=15;azerbaijani=4;ukrainian=1,,Kumyks count as dagestani
+Kuban,RUS,KUBAN,3100,,1700,58,18,88,russian=88;ukrainian=6;circassian=3;armenian=3,,Lost many people under occupation in 1942-43
+Lower Volga,RUS,ASTRAKHAN,1550,,1700,48,26,88,russian=89;ukrainian=4;tatar=5;kazak=2,,Stalingrad was in ruins
+Saratov and Penza,RUS,SARATOV,3300,,1800,55,22,88,russian=88;mordvin=6;tatar=3;ukrainian=3,,The Volga Germans were deported in 1941
+Middle Volga and Orenburg,RUS,SAMARA,4100,,2000,46,30,88,russian=75;tatar=8;mordvin=7;ukrainian=4;chuvash=3;bashkir=1;kazak=2,,Took in much of the industry moved east in 1941
+Samarkand and Bukhara,RUS,UZBEKIA,2300,,1200,68,12,72,uzbek=72;tajik=12;russian=8;kazak=4;tatar=4,,"Tashkent, the Fergana valley and Khorezm are in the Europe group. Crimean Tatars were deported here in 1944"
+Tajikistan and Termez,RUS,TAJIKISTAN,1200,,1100,73,9,72,tajik=58;uzbek=29;russian=9;tatar=3;ukrainian=1,ussr_1970_yearbook,The republic had 1.53 million in 1940; part of it is outside this state
+Kirghizia and Andijan,RUS,KIRGHIZIA,2000,,1200,65,14,76,kirgiz=40;uzbek=28;russian=20;ukrainian=7;tatar=2;tajik=1;chechen=2,,Chechens and other deported peoples were settled here in 1944
+Western Turkmenistan,RUS,TURKMENIA,500,,1500,48,24,78,turkmen=62;russian=24;uzbek=4;armenian=4;kazak=3;ukrainian=3,,The Merv oasis and Khorezm are in the Europe group
+North-West Frontier,HND,PASHTUNISTAN,5750,,600,78,8,7,,nwfp,"3.04 million in the districts in 1941, plus an estimate of 2.4 million for the tribal areas and princely states, plus growth"
+Baluchistan,HND,QUETTA;BALUCHISTAN,880,QUETTA=330;BALUCHISTAN=550,550,80,5,6,,baluchistan_agency,"858,000 in 1941 with Kalat and the other states, plus growth"
+"Darjeeling, Sikkim and the Assam Himalaya",HND,EASTERN_HIMALAYAS,900,,550,85,6,10,,,The hills north of Assam were never counted
+Afghanistan,AFG,,7150,KABUL=3070;BALKH=1580;HERAT=740;CENTRAL_HIGHLANDS=790;KANDAHAR=785;NORTHERN_BALUCHISTAN=185,640,85,5,4,,demog_afghanistan,Never counted; taken back from 7.48 million in 1950
+Tibet,TIB,,1150,LHASA=1050;NGARI=80;EASTERN_HIMALAYAS=20,500,85,5,6,,,Never counted
+Nangchen,CHI,LHASA,40,,450,90,2,3,,,A guess
+Nepal,NEP,,6950,,490,94,2,3,,demog_nepal,Between the censuses of 1941 (6.28 million) and 1954 (8.26 million)
+Bhutan,BHU,,165,,450,95,1,3,,,Never counted
+Egypt,EGY,,18450,LOWER_EGYPT=11750;MIDDLE_EGYPT=3620;UPPER_EGYPT=2610;SINAI=380;MATRUH=55;EGYPTIAN_DESERT=35,1050,62,12,22,,statoids_egypt;pamuk_middle_east,Worked back from the 1947 census by governorate. Sinai includes the Canal towns. Income barely moved before 1950
+Northern Sudan,SUD,,5900,DONGOLA=1000;KORDOFAN=1390;DARFUR=1050;BLUE_NILE=2460,780,86,5,6,,usda_sudan,Worked back from the 1955-56 census. The south is in the Africa group
+Algiers,FRA,ALGIERS,2665,,1400,66,14,20,maghrebi=58;berber=28;french=11;spanish=2;sephardic=1,algeria_census_1948,Between the censuses of 1936 and 1948
+Oran,FRA,ORAN,1905,,1450,64,14,24,maghrebi=75;berber=4;french=12;spanish=7;sephardic=2,algeria_census_1948,Between the censuses of 1936 and 1948
+Constantine,FRA,CONSTANTINE,2990,,1050,75,10,13,maghrebi=70;berber=23;french=5;south_italian=1;sephardic=1,algeria_census_1948,Between the censuses of 1936 and 1948
+Algerian Sahara,FRA,SAHARA;EAST_SAHARA,795,SAHARA=295;EAST_SAHARA=500,700,80,5,6,,algeria_census_1948,Between the censuses of 1936 and 1948
+Tunisia,TUN,,3200,,1000,70,12,16,maghrebi=91;french=4;south_italian=3;sephardic=2,demog_tunisia,"1946 census, from memory; 255,000 Europeans in 1956"
+French Morocco,MOR,,8450,MARRAKECH=4282;FEZ=2455;INNER_MOROCCO=1713,1300,74,11,9,maghrebi=54;berber=40;french=4;sephardic=2,morocco_regions_1951;kontur_population;un_population_1948,"Worked back from the 1947 census. States from the count of 1951-52 by region, laid on the game's map, which has Casablanca in MARRAKECH"
+Spanish Morocco,SPA,AL_RIF,1230,,1100,72,10,14,berber=50;maghrebi=30;spanish=19;sephardic=1,,"1945 census, with Ceuta and Melilla"
+"Spanish Sahara, Ifni and Tarfaya",SPA,WEST_SAHARA;INNER_MOROCCO,80,INNER_MOROCCO=55;WEST_SAHARA=25,600,80,4,5,,,
+Tangier,TAN,,120,,2200,15,28,35,maghrebi=60;berber=10;spanish=17;sephardic=9;french=2;british=2,tangier_zone,"125,000 in 1956"
+Tripolitania,GBR,TRIPOLI;LIBYAN_DESERT,730,TRIPOLI=716;LIBYAN_DESERT=14,850,74,9,12,maghrebi=80;berber=10;south_italian=6;sephardic=4,demog_libya,"Libya had 849,000 people in 1936 and 1,089,000 in 1954; the split is an estimate"
+Cyrenaica,GBR,LIBYA,300,,750,76,6,8,,demog_libya,"The Italian settlers had left in 1942. Libya had 849,000 people in 1936 and 1,089,000 in 1954; the split is an estimate"
+Fezzan and Ghadames,FRA,TRIPOLI;LIBYAN_DESERT,50,TRIPOLI=10;LIBYAN_DESERT=40,600,85,3,5,,,
+Eritrea,GBR,ERITREA,950,,800,78,10,10,tigray=77;beja=8;afar=7;south_italian=4;nilotic=4,demog_eritrea,"Tigre speakers count as tigray. About 38,000 Italians. Later estimates give 815,000 for 1950; the British count was higher"
+French Somaliland,FRA,ERITREA,46,,1000,45,15,5,somali=48;afar=42;bedouin=5;french=5,,
+Mauritania,FRA,MAURITANIA;INNER_MAURITANIA;WEST_SAHARA,600,MAURITANIA=480;INNER_MAURITANIA=115;WEST_SAHARA=5,450,91,2,3,,demog_mauritania,"Taken back from about 657,000 in 1950"
+French Sudan,FRA,WESTERN_MALI;EASTERN_MALI;TIMBUKTU,3100,WESTERN_MALI=900;EASTERN_MALI=1700;TIMBUKTU=500,430,92,2,3,,demog_mali,"3.35 million counted in 1951. Without the parts of Upper Volta that the colony held until 1947, which are in the Africa group"
+Northern Niger,FRA,NIGER,180,,450,90,2,2,,,The state holds only the desert north; most people lived south of it
+Northern Chad,FRA,CHAD,1000,,450,92,1,2,,,The state holds only the north and center

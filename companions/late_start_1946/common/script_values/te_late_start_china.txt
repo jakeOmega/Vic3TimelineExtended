@@ -1,0 +1,85 @@
+﻿# China's truce of January 1946 (docs/china_method.md). Global variables, read safely: before the start sets them they are 0
+
+te_china_1946_strain_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_china_1946_strain }
+		add = global_var:te_china_1946_strain
+	}
+}
+
+# What a month adds to the strain. The bar's text shows it. A truce that settles nothing wears thin from the summer of 1946
+te_china_1946_strain_monthly = {
+	value = 3
+	if = {
+		limit = {
+			game_date >= 1946.7.1
+			NOT = { has_global_variable = te_china_1946_army_merging }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			game_date >= 1947.1.1
+			NOT = { has_global_variable = te_china_1946_army_merging }
+		}
+		add = 1
+	}
+	if = {
+		limit = { c:PCN ?= { c:CHI ?= { relations:prev >= -40 } } }
+		subtract = 1
+	}
+	if = {
+		limit = { c:PCN ?= { c:CHI ?= { relations:prev >= 0 } } }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_china_1946_mediator_gone }
+		add = 1
+	}
+	if = {
+		limit = { has_global_variable = te_china_1946_army_merging }
+		subtract = 2
+	}
+}
+
+te_china_1946_truce_months_left = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_china_1946_truce_months }
+		add = global_var:te_china_1946_truce_months
+	}
+}
+
+# How often the truce has been given more time. The AI trusts it less each time
+te_china_1946_renewals_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_china_1946_renewals }
+		add = global_var:te_china_1946_renewals
+	}
+}
+
+te_china_1946_overstretch_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_china_1946_overstretch }
+		add = global_var:te_china_1946_overstretch
+	}
+}
+
+te_china_1946_war_months_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_china_1946_war_months }
+		add = global_var:te_china_1946_war_months
+	}
+}
+
+# Months of the war after its ninth, for te_china_1946_peasants_join
+te_china_1946_turn_now = {
+	value = te_china_1946_war_months_now
+	subtract = 9
+	min = 0
+	max = 15
+}

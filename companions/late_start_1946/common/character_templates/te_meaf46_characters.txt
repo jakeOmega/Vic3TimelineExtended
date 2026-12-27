@@ -1,0 +1,199 @@
+﻿# Leaders the events of docs/middle_east_africa_method.md bring in. None is in the game before
+
+te_meaf46_SYR_husni_al_zaim = {
+	first_name = te_meaf46_name_husni
+	last_name = te_meaf46_name_al_zaim
+	historical = yes
+	birth_date = 1897.5.11
+	culture = cu:mashriqi
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_SYRIA
+	traits = { ambitious wrathful }
+}
+
+te_meaf46_SYR_hashim_al_atassi = {
+	first_name = te_meaf46_name_hashim
+	last_name = te_meaf46_name_al_atassi
+	historical = yes
+	birth_date = 1875.1.11
+	culture = cu:mashriqi
+	interest_group = ig_landowners
+	ideology = ideology_moderate
+	home_region = STATE_SYRIA
+	traits = { honorable experienced_political_operator }
+}
+
+te_meaf46_EOT_hussein = {
+	first_name = te_meaf46_name_hussein
+	last_name = te_meaf46_name_of_jordan
+	historical = yes
+	birth_date = 1935.11.14
+	noble = yes
+	culture = cu:mashriqi
+	interest_group = ig_landowners
+	ideology = ideology_royalist
+	home_region = STATE_TRANSJORDAN
+	traits = { brave }
+}
+
+te_meaf46_EGY_fuad = {
+	first_name = te_meaf46_name_ahmed_fuad
+	last_name = te_meaf46_name_of_egypt
+	historical = yes
+	birth_date = 1952.1.16
+	noble = yes
+	culture = cu:misri
+	interest_group = ig_landowners
+	ideology = ideology_child
+	home_region = STATE_LOWER_EGYPT
+	traits = { trait_child }
+}
+
+te_meaf46_EGY_muhammad_naguib = {
+	first_name = te_meaf46_name_muhammad
+	last_name = te_meaf46_name_naguib
+	historical = yes
+	birth_date = 1901.2.19
+	culture = cu:misri
+	interest_group = ig_armed_forces
+	ideology = ideology_republican_leader
+	home_region = STATE_LOWER_EGYPT
+	traits = { honorable basic_political_operator }
+}
+
+te_meaf46_EGY_gamal_abdel_nasser = {
+	first_name = te_meaf46_name_gamal
+	last_name = te_meaf46_name_abdel_nasser
+	historical = yes
+	birth_date = 1918.1.15
+	culture = cu:misri
+	interest_group = ig_armed_forces
+	ideology = ideology_anti_colonialist_leader
+	home_region = STATE_LOWER_EGYPT
+	traits = { charismatic experienced_political_operator }
+}
+
+te_meaf46_LBY_idris = {
+	first_name = te_meaf46_name_idris
+	last_name = te_meaf46_name_al_senussi
+	historical = yes
+	birth_date = 1890.3.13
+	noble = yes
+	culture = cu:maghrebi
+	interest_group = ig_devout
+	ideology = ideology_royalist
+	home_region = STATE_LIBYA
+	traits = { reserved pious }
+}
+
+te_meaf46_LBY_bashir_al_sadawi = {
+	first_name = te_meaf46_name_bashir
+	last_name = te_meaf46_name_al_sadawi
+	historical = yes
+	birth_date = 1884.1.1
+	culture = cu:maghrebi
+	interest_group = ig_intelligentsia
+	ideology = ideology_republican_leader
+	home_region = STATE_TRIPOLI
+	traits = { persistent basic_political_operator }
+}
+
+te_meaf46_GHA_kwame_nkrumah = {
+	first_name = te_meaf46_name_kwame
+	last_name = te_meaf46_name_nkrumah
+	historical = yes
+	birth_date = 1909.9.21
+	culture = cu:akan
+	religion = rel:protestant
+	interest_group = ig_trade_unions
+	ideology = ideology_anti_colonialist_leader
+	home_region = STATE_GOLD_COAST
+	traits = { charismatic experienced_political_operator }
+}
+
+te_meaf46_GHA_j_b_danquah = {
+	first_name = te_meaf46_name_j_b
+	last_name = te_meaf46_name_danquah
+	historical = yes
+	birth_date = 1895.12.18
+	culture = cu:akan
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+	home_region = STATE_GOLD_COAST
+	traits = { erudite basic_political_operator }
+}
+
+te_meaf46_TUN_habib_bourguiba = {
+	first_name = te_meaf46_name_habib
+	last_name = te_meaf46_name_bourguiba
+	historical = yes
+	birth_date = 1903.8.3
+	culture = cu:maghrebi
+	interest_group = ig_intelligentsia
+	ideology = ideology_modernizer_leader
+	home_region = STATE_TUNISIA
+	traits = { charismatic expert_political_operator }
+}
+
+te_meaf46_TUN_salah_ben_youssef = {
+	first_name = te_meaf46_name_salah
+	last_name = te_meaf46_name_ben_youssef
+	historical = yes
+	birth_date = 1907.10.11
+	culture = cu:maghrebi
+	interest_group = ig_intelligentsia
+	ideology = ideology_anti_colonialist_leader
+	home_region = STATE_TUNISIA
+	traits = { direct basic_political_operator }
+}
+
+te_meaf46_MOR_ben_arafa = {
+	first_name = te_meaf46_name_mohammed
+	last_name = te_meaf46_name_ben_arafa
+	historical = yes
+	birth_date = 1886.1.1
+	noble = yes
+	culture = cu:maghrebi
+	interest_group = ig_landowners
+	ideology = ideology_traditionalist
+	home_region = STATE_FEZ
+	traits = { cautious }
+}
+
+te_meaf46_ALD_ahmed_ben_bella = {
+	first_name = te_meaf46_name_ahmed
+	last_name = te_meaf46_name_ben_bella
+	historical = yes
+	birth_date = 1916.12.25
+	culture = cu:maghrebi
+	interest_group = ig_armed_forces
+	ideology = ideology_anti_colonialist_leader
+	home_region = STATE_ORAN
+	traits = { charismatic basic_political_operator }
+}
+
+te_meaf46_ALD_benyoucef_ben_khedda = {
+	first_name = te_meaf46_name_benyoucef
+	last_name = te_meaf46_name_ben_khedda
+	historical = yes
+	birth_date = 1920.2.23
+	culture = cu:maghrebi
+	interest_group = ig_intelligentsia
+	ideology = ideology_republican_leader
+	home_region = STATE_ALGIERS
+	traits = { cautious basic_political_operator }
+}
+
+te_meaf46_ALD_ferhat_abbas = {
+	first_name = te_meaf46_name_ferhat
+	last_name = te_meaf46_name_abbas
+	historical = yes
+	birth_date = 1899.8.24
+	culture = cu:maghrebi
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+	home_region = STATE_CONSTANTINE
+	traits = { erudite experienced_political_operator }
+}

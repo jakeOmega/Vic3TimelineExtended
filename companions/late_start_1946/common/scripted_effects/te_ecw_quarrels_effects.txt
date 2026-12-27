@@ -1,0 +1,81 @@
+﻿# The early Cold War, continued (docs/cold_war_method.md). More globals:
+#   te_ecw_straits			 1 bases asked for, 2 a conference asked for, 3 Turkey gave way or talks, 4 dropped, 5 pressed on
+#   te_ecw_prague			  1 the Communists took over, 2 the president turned them out, 3 a patched coalition
+#   te_ecw_italy_american, _soviet, _campaign, _warned	what the vote of April 1948 is weighed on
+#   te_ecw_tito				1 outside the bloc, 2 gave way, 3 talks on
+# Country: te_ecw_front_governs (Italy), so that NATO doesn't invite it
+
+# Scope: Czechoslovakia
+te_ecw_prague_turns = {
+	te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }
+	te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law_2 }
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			NOT = { is_interest_group_type = ig_trade_unions }
+		}
+		remove_ruling_interest_group = yes
+	}
+	hidden_effect = {
+		set_global_variable = { name = te_ecw_prague value = 1 }
+		te_ecw_add_score = { BY = -5 }
+		c:USA ?= { trigger_event = { id = te_ecw.34 days = 5 popup = yes } }
+	}
+}
+
+# Any scope, April 1948: who wins is decided now and told on the 18th. The real campaign gives the Popular Front about
+# one chance in fifteen; an Italy that is left alone and keeps the campaign civil, about three in five
+te_ecw_italy_counts = {
+	random_list = {
+		65 = {
+			modifier = {
+				if = {
+					limit = { has_global_variable = te_ecw_italy_american }
+					add = 20
+				}
+				if = {
+					limit = { global_var:te_ecw_italy_campaign ?= 1 }
+					add = 10
+				}
+				if = {
+					limit = { global_var:te_ecw_italy_campaign ?= 2 }
+					add = 25
+				}
+				if = {
+					limit = { global_var:te_ecw_prague ?= 1 }
+					add = 25
+				}
+				if = {
+					limit = { c:ITA ?= { has_variable = te_ecw_joined } }
+					add = 20
+				}
+			}
+			c:ITA ?= { trigger_event = { id = te_ecw.38 days = 17 popup = yes } }
+		}
+		35 = {
+			modifier = {
+				if = {
+					limit = { has_global_variable = te_ecw_italy_soviet }
+					add = 15
+				}
+				if = {
+					limit = { global_var:te_ecw_italy_campaign ?= 3 }
+					add = 60
+				}
+				if = {
+					limit = { has_global_variable = te_ecw_italy_american }
+					add = -15
+				}
+				if = {
+					limit = { global_var:te_ecw_prague ?= 1 }
+					add = -15
+				}
+				if = {
+					limit = { global_var:te_ecw_italy_campaign ?= 1 }
+					add = -10
+				}
+			}
+			c:ITA ?= { trigger_event = { id = te_ecw.39 days = 17 popup = yes } }
+		}
+	}
+}

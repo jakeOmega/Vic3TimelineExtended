@@ -1,0 +1,1226 @@
+{
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "ru": "Гражданская война в Китае"
+ },
+ "dp_te_china_1946_civil_war_desc": {
+  "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
+  "ru": "Перемирие между двумя правительствами Китая нарушено. Каждое заявляет о праве управлять всей страной."
+ },
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "ru": "Перемирие в Китае"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "ru": "Гражданская война"
+ },
+ "je_te_china_1946_truce_breaks_conclusion": {
+  "en": "The truce broke down, and the civil war began.",
+  "ru": "Перемирие рухнуло, и началась гражданская война."
+ },
+ "je_te_china_1946_truce_breaks_effect_tt": {
+  "en": "The Chinese Civil War begins, with a journal entry of its own.",
+  "ru": "Начинается Гражданская война в Китае с отдельной записью журнала."
+ },
+ "je_te_china_1946_truce_breaks_tt": {
+  "en": "The two sides are at war",
+  "ru": "Стороны находятся в состоянии войны"
+ },
+ "je_te_china_1946_truce_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "ru": "Одно из двух правительств больше не существует самостоятельно."
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "ru": "Перемирие держится"
+ },
+ "je_te_china_1946_truce_lasts_conclusion": {
+  "en": "The truce lasted for five years without a settlement.",
+  "ru": "Перемирие продержалось пять лет без урегулирования."
+ },
+ "je_te_china_1946_truce_lasts_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its land and its claims.",
+  "ru": "Ничего не решено. Каждая сторона сохраняет свои земли и свои претензии."
+ },
+ "je_te_china_1946_truce_lasts_tt": {
+  "en": "The truce still holds in January 1951",
+  "ru": "Перемирие всё ещё держится в январе 1951 года"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "ru": "Одно правительство"
+ },
+ "je_te_china_1946_truce_one_conclusion": {
+  "en": "The two sides formed one government.",
+  "ru": "Две стороны образовали одно правительство."
+ },
+ "je_te_china_1946_truce_one_effect_tt": {
+  "en": "Communist China joins Nationalist China, and its land with it.",
+  "ru": "Коммунистический Китай присоединяется к Гоминьдановскому Китаю вместе со своими землями."
+ },
+ "je_te_china_1946_truce_one_tt": {
+  "en": "The Communists accept a Nationalist offer to share the government",
+  "ru": "Коммунисты принимают предложение гоминьдановцев разделить власть"
+ },
+ "je_te_china_1946_truce_reason": {
+  "en": "On January 10, 1946, the Nationalist government and the Communists agreed to stop fighting. American, Nationalist and Communist officers travel together to the places where it goes on.\\n\\n#b Strain#! measures how close the truce is to failing. It changes every month and with the choices of both sides, and from July 1946 it rises faster unless the armies are merging. At 100, one side must decide whether to attack.\\n\\nThe truce also has a term. As it runs out, the Nationalists choose what follows: an attack, another year, a line between the two, or an offer to share the government if strain is 35 or lower.",
+  "ru": "10 января 1946 года гоминьдановское правительство и коммунисты договорились прекратить огонь. Американские, гоминьдановские и коммунистические офицеры вместе выезжают туда, где стрельба продолжается.\\n\\n#b Напряжение#! показывает, насколько перемирие близко к срыву. Оно меняется каждый месяц и в зависимости от решений обеих сторон, а с июля 1946 года растёт быстрее, если армии не объединяются. При 100 одна из сторон должна решить, нападать ли.\\n\\nУ перемирия есть и срок. Когда он истекает, гоминьдановцы выбирают, что будет дальше: нападение, ещё один год, черта между двумя сторонами или предложение разделить власть, если напряжение не выше 35."
+ },
+ "je_te_china_1946_truce_status": {
+  "en": "The truce holds, and the shooting has not stopped everywhere. Months left in its term: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!.",
+  "ru": "Перемирие держится, но стрельба прекратилась не везде. До конца срока, мес.: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!."
+ },
+ "je_te_china_1946_truce_status_attack": {
+  "en": "One side has ordered an attack. War will break out within days.",
+  "ru": "Одна из сторон отдала приказ о наступлении. Война разразится в ближайшие дни."
+ },
+ "je_te_china_1946_truce_status_high": {
+  "en": "The truce is close to failing. Both armies are moving, and the truce teams are turned back at the lines.",
+  "ru": "Перемирие вот-вот сорвётся. Обе армии пришли в движение, а группы по наблюдению за перемирием заворачивают на передовой."
+ },
+ "je_te_china_1946_truce_status_low": {
+  "en": "The truce holds along most of the line. The two sides have begun to talk about one government.",
+  "ru": "Перемирие держится почти по всей линии. Стороны начали говорить об одном правительстве."
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "ru": "Две страны"
+ },
+ "je_te_china_1946_truce_two_conclusion": {
+  "en": "The two sides agreed to be two countries.",
+  "ru": "Стороны согласились быть двумя странами."
+ },
+ "je_te_china_1946_truce_two_effect_tt": {
+  "en": "Each side drops its claims on the other, and a five-year truce begins.",
+  "ru": "Каждая сторона отказывается от претензий к другой, и начинается пятилетнее перемирие."
+ },
+ "je_te_china_1946_truce_two_tt": {
+  "en": "Both sides accept a line between them",
+  "ru": "Обе стороны принимают разделительную черту"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "ru": "Гражданская война в Китае"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "ru": "Без победителя"
+ },
+ "je_te_china_1946_war_armistice_conclusion": {
+  "en": "The war ended without a winner.",
+  "ru": "Война кончилась без победителя."
+ },
+ "je_te_china_1946_war_armistice_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its claims.",
+  "ru": "Ничего не решено. Каждая сторона сохраняет свои претензии."
+ },
+ "je_te_china_1946_war_armistice_tt": {
+  "en": "The war ends without a winner while neither army holds the other side's land",
+  "ru": "Война кончается без победителя, пока ни одна армия не удерживает земли другой стороны"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "ru": "Победа коммунистов"
+ },
+ "je_te_china_1946_war_communists_conclusion": {
+  "en": "The Communists won the civil war.",
+  "ru": "Коммунисты победили в гражданской войне."
+ },
+ "je_te_china_1946_war_communists_effect_tt": {
+  "en": "Communist China takes all of China except Formosa. Without Formosa, the Nationalists are annexed.",
+  "ru": "Коммунистический Китай получает весь Китай, кроме Формозы. Без Формозы гоминьдановцы аннексируются."
+ },
+ "je_te_china_1946_war_communists_tt": {
+  "en": "The Nationalists are defeated",
+  "ru": "Гоминьдановцы разгромлены"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "ru": "Одно из двух правительств больше не существует самостоятельно."
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "ru": "Победа гоминьдановцев"
+ },
+ "je_te_china_1946_war_nationalists_conclusion": {
+  "en": "The Nationalists won the civil war.",
+  "ru": "Гоминьдановцы победили в гражданской войне."
+ },
+ "je_te_china_1946_war_nationalists_effect_tt": {
+  "en": "Nationalist China annexes Communist China.",
+  "ru": "Гоминьдановский Китай аннексирует Коммунистический Китай."
+ },
+ "je_te_china_1946_war_nationalists_tt": {
+  "en": "The Communists are defeated",
+  "ru": "Коммунисты разгромлены"
+ },
+ "je_te_china_1946_war_reason": {
+  "en": "The Nationalists and the Communists are fighting for all of China.\\n\\nThe Nationalist armies hold more ground than they can guard. Their #b overstretch#! stands at #v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#! of 10 and rises by 1 every four months of war. Each point weakens their army and lowers the government's legitimacy. American aid and a smaller army reduce it.\\n\\nThe Communists draw recruits from the villages, which helps their army on the defense. While the Nationalists occupy less than #v 25%#! of their land, they also regain #v 10#! war support a month. Land reform and Soviet arms make it stronger on the attack.",
+  "ru": "Гоминьдановцы и коммунисты сражаются за весь Китай.\\n\\nАрмии гоминьдановцев удерживают больше земли, чем способны охранять. Их #b растянутость#! составляет #v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#! из 10 и растёт на 1 за каждые четыре месяца войны. Каждый пункт ослабляет их армию и снижает легитимность правительства. Американская помощь и сокращение армии уменьшают растянутость.\\n\\nКоммунисты набирают рекрутов в деревнях, что помогает их армии в обороне. Пока гоминьдановцы занимают менее #v 25%#! их земель, коммунисты к тому же восстанавливают #v 10#! поддержки войны в месяц. Земельная реформа и советское оружие делают их армию сильнее в наступлении."
+ },
+ "je_te_china_1946_war_status_communists_lose": {
+  "en": "The Nationalists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "ru": "Гоминьдановцы берут верх. Месяцев войны: #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!."
+ },
+ "je_te_china_1946_war_status_even": {
+  "en": "Neither side has gained much ground after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "ru": "Ни одна сторона заметно не продвинулась. Месяцев войны: #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!."
+ },
+ "je_te_china_1946_war_status_nationalists_lose": {
+  "en": "The Communists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "ru": "Коммунисты берут верх. Месяцев войны: #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!."
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "ru": "Две страны"
+ },
+ "je_te_china_1946_war_two_conclusion": {
+  "en": "A line across China divides the two sides.",
+  "ru": "Черта поперёк Китая разделяет две стороны."
+ },
+ "je_te_china_1946_war_two_effect_tt": {
+  "en": "Each side keeps what its armies hold and drops its claims on the other. A five-year truce begins.",
+  "ru": "Каждая сторона сохраняет то, что удерживают её армии, и отказывается от претензий к другой. Начинается пятилетнее перемирие."
+ },
+ "je_te_china_1946_war_two_tt": {
+  "en": "Both sides accept the line their armies hold, or the war ends without a winner while one army holds the other side's land",
+  "ru": "Обе стороны принимают линию, на которой стоят их армии, или война кончается без победителя, пока чья-то армия удерживает земли другой стороны"
+ },
+ "te_china_1946.1.a": {
+  "en": "Accept it, and let our own committee revise the details.",
+  "ru": "Принять, а подробности пересмотрит наш комитет."
+ },
+ "te_china_1946.1.b": {
+  "en": "Accept it as it stands. The country needs a government.",
+  "ru": "Принять как есть. Стране нужно правительство."
+ },
+ "te_china_1946.1.c": {
+  "en": "The party has governed since 1928. It will go on governing.",
+  "ru": "Партия правит с 1928 года. Она будет править и дальше."
+ },
+ "te_china_1946.1.d": {
+  "en": "The Political Consultative Conference has finished its work. A State Council of forty would govern until a constitution is in force, and half its seats would go to other parties. A cabinet would answer to an elected parliament, and the provinces would write constitutions of their own. The Communists have accepted. Our own party's older members say the conference has given away what the party fought for.",
+  "ru": "Политическая консультативная конференция завершила работу. До вступления конституции в силу править будет Государственный совет из сорока человек, и половина мест в нём достанется другим партиям. Кабинет будет отвечать перед избранным парламентом, а провинции напишут собственные конституции. Коммунисты согласились. Старые члены нашей партии говорят, что конференция отдала то, за что партия боролась."
+ },
+ "te_china_1946.1.f": {
+  "en": "Remarks written down at a meeting of the party's central committee.\\n\\n\\\"The provinces will have constitutions. Then we shall have as many countries as provinces.\\\"\\n\\n\\\"My district has been taxed by three armies in eight years. They would accept a council of four hundred.\\\"\\n\\n\\\"Who counted the votes? I was in Chongqing the whole month and nobody asked me.\\\"\\n\\n\\\"Let the resolutions stand, and let the committee that drafts the constitution read them in the right spirit.\\\"",
+  "ru": "Реплики, записанные на заседании центрального комитета партии.\\n\\n«У провинций будут конституции. Тогда у нас будет столько стран, сколько провинций».\\n\\n«Мой уезд за восемь лет обложили податями три армии. Там согласятся и на совет из четырёхсот».\\n\\n«Кто считал голоса? Я весь месяц был в Чунцине, и меня никто не спросил».\\n\\n«Пусть резолюции остаются, а комитет, который составляет проект конституции, прочтёт их в правильном духе»."
+ },
+ "te_china_1946.1.t": {
+  "en": "A Council of Forty",
+  "ru": "Совет сорока"
+ },
+ "te_china_1946.10.a": {
+  "en": "We will keep the truce, but not give up the army.",
+  "ru": "Перемирие соблюдём, но армию не отдадим."
+ },
+ "te_china_1946.10.b": {
+  "en": "Accept. One government for one country.",
+  "ru": "Согласиться. Одной стране — одно правительство."
+ },
+ "te_china_1946.10.d": {
+  "en": "The Nationalists offer us a place in the government. We would have ministries, seats on the State Council and officers in a national army. In return our army and our governments in the villages would come under theirs. Some of us have waited for this since the war with Japan. Others remember 1927, when the last partnership ended with our members shot in the streets of Shanghai.",
+  "ru": "Гоминьдановцы предлагают нам место в правительстве. У нас будут министерства, места в Государственном совете и офицеры в национальной армии. Взамен наша армия и наша власть в деревнях перейдут в их подчинение. Кое-кто из нас ждал этого с войны с Японией. Другие помнят 1927 год, когда прошлое партнёрство кончилось расстрелами наших товарищей на улицах Шанхая."
+ },
+ "te_china_1946.10.f": {
+  "en": "I have packed for the capital twice. The first time my wife unpacked the bag, and the second time I did it myself. Here is what I would say if they asked me. In the city I could speak in the open, and print what I liked until somebody closed the press. Here I sleep in my boots, but nobody can close anything. My daughter is six and has never seen a tram. I would vote to go. I would also like to know who guards the house.",
+  "ru": "Я дважды собирался в столицу. В первый раз мешок разобрала жена, во второй я сам. Вот что я сказал бы, если бы меня спросили. В городе я мог бы говорить открыто и печатать что хочу, пока кто-нибудь не закроет типографию. Здесь я сплю в сапогах, зато закрыть ничего нельзя. Дочери шесть лет, и она ни разу не видела трамвая. Я проголосовал бы за то, чтобы ехать. И ещё я хотел бы знать, кто будет охранять дом."
+ },
+ "te_china_1946.10.t": {
+  "en": "Seats in the Government",
+  "ru": "Места в правительстве"
+ },
+ "te_china_1946.11.a": {
+  "en": "Attack before they do.",
+  "ru": "Напасть раньше, чем нападут они."
+ },
+ "te_china_1946.11.b": {
+  "en": "Order everyone back. We will not start this.",
+  "ru": "Всем отойти. Мы этого не начнём."
+ },
+ "te_china_1946.11.d": {
+  "en": "The truce teams have stopped reporting. Our garrisons along the line are under fire, and in several places they fired first. [SCOPE.sCountry('te_china_other').GetName] accuses us of preparing an attack, and our intelligence officers say it is preparing its own. The general staff wants permission to move tonight. It is still possible to order everyone back ten kilometers and say so on the radio.",
+  "ru": "От групп наблюдателей перестали поступать донесения. Наши гарнизоны вдоль линии под огнём, а кое-где они открыли огонь первыми. Страна [SCOPE.sCountry('te_china_other').GetName] обвиняет нас в подготовке наступления, а наша разведка говорит, что она готовит своё. Генеральный штаб просит разрешения выступить этой ночью. Ещё можно приказать всем отойти на десять километров и объявить об этом по радио."
+ },
+ "te_china_1946.11.f": {
+  "en": "0410. Two companies crossing at the ford. Not ours.\\n0425. They say they are returning fire from the hill.\\n0440. Asked battalion who is on the hill. Battalion says nobody is on the hill.\\n0455. The truce officer wants a car. There is no car.\\n0510. The hill is on fire.\\n0530. Regiment asks for the time of the first shot, for the report. I have written 0400. The man before me had written 0350, about a different ford.",
+  "ru": "04:10. Две роты переправляются у брода. Не наши.\\n04:25. Говорят, что отвечают на огонь с высоты.\\n04:40. Спросил батальон, кто на высоте. Батальон говорит, что на высоте никого нет.\\n04:55. Офицер по перемирию требует машину. Машины нет.\\n05:10. Высота горит.\\n05:30. Полк запрашивает время первого выстрела для донесения. Я записал 04:00. Мой предшественник записал 03:50, про другой брод."
+ },
+ "te_china_1946.11.t": {
+  "en": "The Truce Fails",
+  "ru": "Перемирие рушится"
+ },
+ "te_china_1946.12.a": {
+  "en": "Send the truce team, and let both sides see its report.",
+  "ru": "Послать наблюдателей, и пусть обе стороны увидят их доклад."
+ },
+ "te_china_1946.12.b": {
+  "en": "Leave it to the officers on the spot.",
+  "ru": "Оставить это офицерам на месте."
+ },
+ "te_china_1946.12.c": {
+  "en": "Burn one of theirs.",
+  "ru": "Сжечь один из их эшелонов."
+ },
+ "te_china_1946.12.d": {
+  "en": "A supply train has been stopped and burned at a small station on the truce line. The guards were ours. [SCOPE.sCountry('te_china_other').GetName] says the train was carrying ammunition, which the truce forbids. We say it was carrying rice. The truce team is two days away by road, and the officers on the spot have guns trained on the other end of the platform.",
+  "ru": "На маленькой станции у линии перемирия остановили и сожгли эшелон снабжения. Охрана была наша. Страна [SCOPE.sCountry('te_china_other').GetName] говорит, что в эшелоне везли боеприпасы, а это запрещено перемирием. Мы говорим, что везли рис. Группе наблюдателей добираться два дня, а офицеры на месте держат другой конец платформы под прицелом."
+ },
+ "te_china_1946.12.f": {
+  "en": "Statement of the stationmaster. It was the evening goods train and it was eleven hours late, so it was the morning goods train. I put the signal up. Some men put it down. I put it up again, and one of them asked me politely to go and sit in the ticket office. From there I heard shouting, then shooting, then nothing. I did not see what was in the wagons. It burned blue at first. I would like to be paid for the signal lamp.",
+  "ru": "Показания начальника станции. Это был вечерний товарный, и он опаздывал на одиннадцать часов, так что это был утренний товарный. Я поднял семафор. Какие-то люди его опустили. Я поднял снова, и один из них вежливо попросил меня пойти посидеть в кассе. Оттуда я слышал крики, потом стрельбу, потом ничего. Что было в вагонах, я не видел. Сначала горело синим. Прошу оплатить мне сигнальный фонарь."
+ },
+ "te_china_1946.12.t": {
+  "en": "Shots at a Railway Town",
+  "ru": "Выстрелы на станции"
+ },
+ "te_china_1946.13.a": {
+  "en": "Send them back to their barracks.",
+  "ru": "Вернуть их в казармы."
+ },
+ "te_china_1946.13.b": {
+  "en": "Keep them where they are. We may need them.",
+  "ru": "Оставить на месте. Они могут понадобиться."
+ },
+ "te_china_1946.13.d": {
+  "en": "The attack will not take place. The orders were countermanded while the divisions were still on the roads, and both headquarters have agreed that the truce runs for another year. The front is quiet. Whole divisions are camped where they were told to stop, and the general staff asks what they are to do there.",
+  "ru": "Наступления не будет. Приказы отменили, когда дивизии ещё были на марше, и оба штаба согласились, что перемирие действует ещё год. На фронте тихо. Целые дивизии стоят лагерем там, где им велели остановиться, и генеральный штаб спрашивает, что им там делать."
+ },
+ "te_china_1946.13.f": {
+  "en": "The column had been walking for two nights when the order came to turn around. Nobody explained it. The cook had already thrown away the big pot, to go faster, and now sent two men back along the road to look for it. A sergeant sat down on a milestone and took his boots off for the first time since Tuesday. Toward morning it rained, and they lay under the trucks and listened to the drivers arguing over whose fuel it was.",
+  "ru": "Колонна шла две ночи, когда пришёл приказ повернуть назад. Никто ничего не объяснил. Повар, чтобы идти быстрее, уже бросил большой котёл и теперь послал двоих назад по дороге искать его. Сержант сел на придорожный камень и впервые со вторника снял сапоги. Под утро пошёл дождь, и они лежали под грузовиками и слушали, как водители спорят, чьё было горючее."
+ },
+ "te_china_1946.13.t": {
+  "en": "The Attack Called Off",
+  "ru": "Наступление отменено"
+ },
+ "te_china_1946.2.a": {
+  "en": "Sign. The list of our units can wait.",
+  "ru": "Подписать. Список наших частей подождёт."
+ },
+ "te_china_1946.2.b": {
+  "en": "Sign, and send the first divisions to the joint camps.",
+  "ru": "Подписать и отправить первые дивизии в общие лагеря."
+ },
+ "te_china_1946.2.c": {
+  "en": "An army that is handed over is a party that is handed over.",
+  "ru": "Сдать армию — значит сдать партию."
+ },
+ "te_china_1946.2.d": {
+  "en": "An agreement on the armies is ready to sign. Within a year the government would cut its army to ninety divisions and we would cut ours to eighteen. Six months later there would be fifty and ten, mixed in the same army groups and wearing the same uniform. The American envoy wants a list of our units within three weeks.",
+  "ru": "Соглашение об армиях готово к подписанию. За год правительство сократит свою армию до девяноста дивизий, а мы свою — до восемнадцати. Ещё через полгода их будет пятьдесят и десять, сведённых в общие армейские группы и одетых в одну форму. Американский посланник просит список наших частей в трёхнедельный срок."
+ },
+ "te_china_1946.2.f": {
+  "en": "To all regional commanders. You will have heard that the army is to be reduced. Until you receive an order with today's cipher, the following applies. Units keep their present numbers and their present officers. Militia are not units and need not be reported. Rifles taken from the Japanese are to be counted, and the count sent here and nowhere else. If a truce team visits, give it tea, show it the parade ground, and note the questions it asks.",
+  "ru": "Всем командующим районами. Вы, вероятно, слышали, что армию будут сокращать. До получения приказа, зашифрованного сегодняшним шифром, действует следующее. Части сохраняют нынешние номера и нынешних офицеров. Ополчение не является частями, и сообщать о нём не нужно. Винтовки, взятые у японцев, пересчитать и число прислать сюда и больше никуда. Если приедет группа наблюдателей, напоите её чаем, покажите плац и запишите, какие вопросы она задаёт."
+ },
+ "te_china_1946.2.t": {
+  "en": "Sixty Divisions",
+  "ru": "Шестьдесят дивизий"
+ },
+ "te_china_1946.20.a": {
+  "en": "Send the arms, and officers to count them.",
+  "ru": "Послать оружие и офицеров, чтобы его считали."
+ },
+ "te_china_1946.20.b": {
+  "en": "No more. We cannot win this war for them.",
+  "ru": "Хватит. Эту войну за них нам не выиграть."
+ },
+ "te_china_1946.20.c": {
+  "en": "No arms. Tell them to look for a settlement.",
+  "ru": "Оружия не давать. Пусть ищут урегулирование."
+ },
+ "te_china_1946.20.d": {
+  "en": "The Nationalists have asked for arms, ammunition and credit to carry on their war. Our military mission reports that they lose equipment faster than we could ship it, and that some of it is captured with the crates unopened. Their friends in Washington say that a refusal would hand China to the Communists. The bill has to go forward this week or wait for the next session.",
+  "ru": "Гоминьдановцы просят оружие, боеприпасы и кредит, чтобы продолжать войну. Наша военная миссия сообщает, что они теряют снаряжение быстрее, чем мы могли бы его слать, и что часть достаётся противнику в нераспечатанных ящиках. Их друзья в Вашингтоне говорят, что отказ отдаст Китай коммунистам. Законопроект надо вносить на этой неделе, иначе он будет ждать следующей сессии."
+ },
+ "te_china_1946.20.f": {
+  "en": "\\\"You will hear that they are corrupt. Some are. You will hear that they are tired, and they have been at war longer than any of us. I was there. I saw a battalion hold a rail yard for nine days on rice and hot water. I also saw their pay arrive in a truck and leave in the colonel's car. If you vote for this bill, vote for people to go with it and count. If you vote against it, please do not tell me it is to save money.\\\"",
+  "ru": "«Вы услышите, что они продажны. Некоторые — да. Вы услышите, что они устали, а воюют они дольше любого из нас. Я там был. Я видел, как батальон девять дней держал железнодорожную станцию на рисе и кипятке. Видел я и то, как их жалованье привезли на грузовике, а увезли в машине полковника. Если будете голосовать за этот законопроект, голосуйте и за людей, которые поедут вместе с грузом и пересчитают его. Если будете голосовать против, прошу, не говорите мне, что ради экономии»."
+ },
+ "te_china_1946.20.t": {
+  "en": "The China Bill",
+  "ru": "Законопроект о Китае"
+ },
+ "te_china_1946.21.a": {
+  "en": "Give them what they ask for, and say nothing.",
+  "ru": "Дать, что просят, и молчать."
+ },
+ "te_china_1946.21.b": {
+  "en": "Keep to the treaty. We deal with the government.",
+  "ru": "Соблюдать договор. Мы имеем дело с правительством."
+ },
+ "te_china_1946.21.c": {
+  "en": "Advise them to stop at the Yangtze.",
+  "ru": "Посоветовать им остановиться на Янцзы."
+ },
+ "te_china_1946.21.d": {
+  "en": "The Chinese Communists have sent a list: shells, locomotives, telephone wire, instructors. Our treaty is with the Nationalist government, and it promises them our support and nobody else. The staff points out that the depots are close to the border and that nobody would see the trains. The diplomats think a China divided at the Yangtze would be easier to live with than either side's victory.",
+  "ru": "Китайские коммунисты прислали список: снаряды, паровозы, телефонный провод, инструкторы. Наш договор заключён с гоминьдановским правительством и обещает поддержку ему и никому другому. Штаб указывает, что склады близко к границе и эшелонов никто не увидит. Дипломаты полагают, что с Китаем, разделённым по Янцзы, ужиться будет легче, чем с победой любой из сторон."
+ },
+ "te_china_1946.21.f": {
+  "en": "Report on talks with the Chinese delegation. They were shown the tractor works and the ballet. They praised both and asked about locomotives. At dinner they asked about locomotives again. I explained that we are bound by a treaty. The head of the delegation said they understood treaties, having been the subject of several. They asked whether locomotives that had been written off as scrap would fall under it. I promised to find out what we write off.",
+  "ru": "Отчёт о переговорах с китайской делегацией. Им показали тракторный завод и балет. Они похвалили то и другое и спросили про паровозы. За обедом они снова спросили про паровозы. Я объяснил, что мы связаны договором. Глава делегации сказал, что в договорах они разбираются, поскольку сами были предметом нескольких. Они спросили, распространяется ли договор на паровозы, списанные в лом. Я обещал выяснить, что мы списываем."
+ },
+ "te_china_1946.21.t": {
+  "en": "What the Comrades Ask For",
+  "ru": "Чего просят товарищи"
+ },
+ "te_china_1946.22.a": {
+  "en": "Issue the new currency. Everyone hands in gold.",
+  "ru": "Выпустить новую валюту. Все сдают золото."
+ },
+ "te_china_1946.22.b": {
+  "en": "Disband the divisions we cannot pay.",
+  "ru": "Расформировать дивизии, которым нечем платить."
+ },
+ "te_china_1946.22.c": {
+  "en": "Keep printing. The war comes first.",
+  "ru": "Печатать дальше. Война прежде всего."
+ },
+ "te_china_1946.22.d": {
+  "en": "The war costs far more than our taxes bring in, and the printing presses have made up the difference. Shopkeepers change their prices between morning and evening. Officials are paid by the sack, in rice, because their salaries are worth less by the time they reach the market. The finance ministry proposes a new currency backed by gold, which people would have to hand in. The army is asked whether it could manage with fewer divisions.",
+  "ru": "Война стоит куда больше, чем приносят налоги, и разницу покрывает печатный станок. Лавочники меняют цены между утром и вечером. Чиновникам платят мешками риса, потому что жалованье обесценивается раньше, чем они донесут его до рынка. Министерство финансов предлагает новую валюту, обеспеченную золотом, которое население должно будет сдать. У армии спрашивают, не обойдётся ли она меньшим числом дивизий."
+ },
+ "te_china_1946.22.f": {
+  "en": "Market gate, prices of rice for one peck, chalked up by the same hand.\\n\\nEight o'clock: 41,000.\\nTen o'clock: 44,000.\\nNoon: 52,000. Noodles, no price, ask inside.\\nTwo o'clock: 52,000, teachers' coupons not accepted.\\nFour o'clock: 60,000 or one egg to seven cups.\\nFive o'clock: closed.\\nOn the shutter, in pencil: rice Thursday, bring a wheelbarrow for the money, not for the rice.",
+  "ru": "Ворота рынка, цены риса за меру, написанные мелом одной и той же рукой.\\n\\nВосемь часов: 41 000.\\nДесять часов: 44 000.\\nПолдень: 52 000. Лапша — цены нет, спросить внутри.\\nДва часа: 52 000, учительские талоны не принимаются.\\nЧетыре часа: 60 000 или одно яйцо за семь чашек.\\nПять часов: закрыто.\\nНа ставне карандашом: рис в четверг, приходить с тачкой — для денег, не для риса."
+ },
+ "te_china_1946.22.t": {
+  "en": "The Price of Rice",
+  "ru": "Цена риса"
+ },
+ "te_china_1946.23.a": {
+  "en": "Give the garrison its terms, and take it in.",
+  "ru": "Дать гарнизону условия и принять его."
+ },
+ "te_china_1946.23.b": {
+  "en": "Unconditional surrender, or we storm the city.",
+  "ru": "Безоговорочная капитуляция, или штурмуем."
+ },
+ "te_china_1946.23.d": {
+  "en": "One of the enemy's garrisons is cut off in a large city, with little food and a great many civilians. Its general has sent a relative through the lines. The garrison would lay down its arms if the soldiers were taken into our army or sent home, and if the walls and the old quarters were left standing. Our commanders on the spot think they could take the city by storm.",
+  "ru": "Один из гарнизонов противника отрезан в большом городе, где мало продовольствия и очень много мирных жителей. Его генерал переслал через линию фронта родственника. Гарнизон сложит оружие, если солдат примут в нашу армию или отпустят по домам, а стены и старые кварталы оставят целыми. Наши командиры на месте считают, что могли бы взять город штурмом."
+ },
+ "te_china_1946.23.f": {
+  "en": "Cousin. The letter is sewn into the quilt, so please do not wash it. You ask how we are. The professors have asked the general to spare the library, and the general has asked the professors whether they have any coal. We are eating the horses of the third squadron. The airfield is now on the old parade ground, and they cut down the trees for it. If your people mean what they said about the soldiers, tell the man who brings this. He is reliable and he likes sweets.",
+  "ru": "Здравствуй, брат. Письмо зашито в одеяло, так что, пожалуйста, не стирай его. Ты спрашиваешь, как мы. Профессора попросили генерала пощадить библиотеку, а генерал спросил профессоров, нет ли у них угля. Мы доедаем лошадей третьего эскадрона. Аэродром теперь на старом плацу, и ради него срубили деревья. Если твои не шутили насчёт солдат, скажи тому, кто это принесёт. Он надёжный и любит сладкое."
+ },
+ "te_china_1946.23.t": {
+  "en": "Terms for a City",
+  "ru": "Условия для города"
+ },
+ "te_china_1946.24.a": {
+  "en": "Fight on. No line, no terms.",
+  "ru": "Воевать дальше. Ни черты, ни условий."
+ },
+ "te_china_1946.24.b": {
+  "en": "Ask for a line between two countries.",
+  "ru": "Просить черту между двумя странами."
+ },
+ "te_china_1946.24.c": {
+  "en": "Cross to Formosa with what we can carry.",
+  "ru": "Переправиться на Формозу с тем, что сможем увезти."
+ },
+ "te_china_1946.24.d": {
+  "en": "The war is not being won. The general staff has marked on the map what can still be held, and the member for finance has marked what can still be paid for. They are not the same places. Some in the government want to ask [SCOPE.sCountry('te_china_other').GetName] for a line between two countries while there is something to put on our side of it. Others say that whoever asks first will have no army left by the time the answer comes.",
+  "ru": "Войну мы не выигрываем. Генеральный штаб отметил на карте то, что ещё можно удержать, а член кабинета по финансам — то, за что ещё можно заплатить. Это разные места. Одни в правительстве хотят просить у страны [SCOPE.sCountry('te_china_other').GetName] черту между двумя странами, пока есть что оставить по нашу сторону. Другие говорят, что у того, кто попросит первым, к приходу ответа не останется армии."
+ },
+ "te_china_1946.24.f": {
+  "en": "The packing began on the second floor. The clerks were told it was a routine inventory. By noon the corridor was full of crates marked with numbers, and by three they had run out of numbers and were using the names of flowers. Somebody had to decide about the portraits. Somebody else came with a list of families and a list of seats on aircraft, and sat for some time with the two sheets side by side. Downstairs the switchboard was still putting calls through.",
+  "ru": "Укладываться начали на втором этаже. Служащим сказали, что это обычная опись. К полудню коридор был забит ящиками с номерами, а к трём номера кончились и пошли названия цветов. Кому-то надо было решить, что делать с портретами. Кто-то другой пришёл со списком семей и списком мест в самолётах и долго сидел, положив оба листа рядом. Внизу коммутатор всё ещё соединял абонентов."
+ },
+ "te_china_1946.24.t": {
+  "en": "What Can Still Be Held",
+  "ru": "Что ещё можно удержать"
+ },
+ "te_china_1946.25.a": {
+  "en": "Refuse. We finish this.",
+  "ru": "Отказать. Доведём дело до конца."
+ },
+ "te_china_1946.25.b": {
+  "en": "Accept. The war stops where we stand.",
+  "ru": "Согласиться. Война останавливается там, где мы стоим."
+ },
+ "te_china_1946.25.d": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] has asked for terms. The war would stop where the armies stand today, and there would be two countries with a border between them. Our army is tired, but it has not been beaten. The commanders are divided. Some want to finish the war and some would be glad to go home. Several foreign embassies have said that they would welcome a line.",
+  "ru": "Страна [SCOPE.sCountry('te_china_other').GetName] просит об условиях. Война остановится там, где сегодня стоят армии, и будут две страны с границей между ними. Наша армия устала, но не разбита. Командиры расходятся во мнениях. Одни хотят довести войну до конца, другие были бы рады вернуться домой. Несколько иностранных посольств заявили, что приветствовали бы черту."
+ },
+ "te_china_1946.25.f": {
+  "en": "To the men of the crossing detachment. Each boat takes twenty and is rowed by two. If a rower is hit, the man behind takes the oar. Do not stand. Do not fire from the boat unless ordered. Keep rifles out of the bilge. The current is strongest after the second marker, so steer for the burned warehouse and you will land at the brickworks. Crews who own their boats will be paid for them. Until the order is given, you are fishermen.",
+  "ru": "Бойцам переправочного отряда. Каждая лодка берёт двадцать человек, гребут двое. Если гребца ранят, весло берёт тот, кто сидит за ним. Не вставать. Из лодки без приказа не стрелять. Винтовки не класть на дно в воду. Течение сильнее всего за второй вехой, поэтому правьте на сгоревший склад, и вас вынесет к кирпичному заводу. Тем, кто гребёт на своих лодках, за них заплатят. Пока не отдан приказ, вы рыбаки."
+ },
+ "te_china_1946.25.t": {
+  "en": "At the River",
+  "ru": "У реки"
+ },
+ "te_china_1946.3.a": {
+  "en": "Leave the villages and the depots to the Communists.",
+  "ru": "Оставить деревни и склады коммунистам."
+ },
+ "te_china_1946.3.b": {
+  "en": "Hold the cities until the Nationalists arrive, as the treaty says.",
+  "ru": "Держать города до прихода гоминьдановцев, как велит договор."
+ },
+ "te_china_1946.3.c": {
+  "en": "Leave on the date. The Chinese can sort it out among themselves.",
+  "ru": "Уйти в срок. Китайцы разберутся между собой сами."
+ },
+ "te_china_1946.3.d": {
+  "en": "Our troops in the Northeast of China are to go home this spring. The treaty we signed in August promises the region to the Nationalist government, whose divisions are still landing at the ports. Communist troops are already in the villages. The arms of the surrendered Japanese army lie in depots along the railway, and the commanders there ask who is to have the keys.",
+  "ru": "Этой весной наши войска на Северо-Востоке Китая должны вернуться домой. Договор, подписанный нами в августе, обещает этот край гоминьдановскому правительству, чьи дивизии всё ещё высаживаются в портах. Коммунистические войска уже в деревнях. Оружие капитулировавшей японской армии лежит на складах вдоль железной дороги, и тамошние начальники спрашивают, кому отдать ключи."
+ },
+ "te_china_1946.3.f": {
+  "en": "Depot 14, contents as checked on taking over from the Japanese.\\n\\nRifles, 11,200, crated. Rifles, loose, not counted.\\nLight machine guns, 640.\\nMountain guns, 31, with sights. Mountain guns, 9, without.\\nHorse blankets, one shed.\\nField telephones, 212. Wire, about 90 kilometers.\\nBoots, left, 3,000. Boots, right, 2,950.\\n\\nGuard: one platoon, to be relieved on the 9th. The local comrades have sent carts twice. I have told them I need it in writing.",
+  "ru": "Склад № 14, имущество по проверке при приёме от японцев.\\n\\nВинтовки, 11 200, в ящиках. Винтовки россыпью, не считаны.\\nРучные пулемёты, 640.\\nГорные орудия, 31, с прицелами. Горные орудия, 9, без прицелов.\\nПопоны конские, один сарай.\\nПолевые телефоны, 212. Провод, около 90 километров.\\nСапоги левые, 3 000. Сапоги правые, 2 950.\\n\\nКараул: один взвод, сменить 9-го числа. Местные товарищи дважды присылали подводы. Я сказал им, что мне нужно письменное распоряжение."
+ },
+ "te_china_1946.3.t": {
+  "en": "The Red Army Goes Home",
+  "ru": "Красная армия уходит домой"
+ },
+ "te_china_1946.31.a": {
+  "en": "We won this war. We will govern the country.",
+  "ru": "Мы выиграли эту войну. Нам и править страной."
+ },
+ "te_china_1946.31.b": {
+  "en": "Give the other parties seats in the new government.",
+  "ru": "Дать другим партиям места в новом правительстве."
+ },
+ "te_china_1946.31.d": {
+  "en": "The civil war is over, and we govern the mainland of China. The ministries are being set up in Beijing in buildings that still have the old signs on them. Smaller parties that opposed the Nationalists have asked what part they will have. Within our own party the view is that they may have seats, titles and an office, and also the view that they should have none.",
+  "ru": "Гражданская война окончена, и материковый Китай под нашей властью. Министерства размещаются в Пекине в зданиях, на которых ещё висят старые вывески. Малые партии, выступавшие против гоминьдановцев, спрашивают, какое участие им достанется. В нашей партии есть мнение, что они могут получить места, звания и по кабинету, и есть мнение, что они не должны получить ничего."
+ },
+ "te_china_1946.31.f": {
+  "en": "The square was full before it was light. People had come in by train in the night and slept against the walls. When the loudspeakers came on, there was a great deal of noise and very little of the speech could be heard at the back, so those in front passed it over their shoulders a sentence at a time. A boy on a lamp post called out what he could see: flags, some men on the gate, one of them reading from a paper. He was asked who. He said he could not tell, they were all in the same coat.",
+  "ru": "Площадь заполнилась ещё затемно. Люди приехали ночными поездами и спали, привалившись к стенам. Когда заговорили громкоговорители, поднялся большой шум, и сзади речь почти не было слышно, так что передние передавали её через плечо по фразе. Мальчишка на фонарном столбе выкрикивал, что видит: флаги, какие-то люди на воротах, один читает по бумажке. Его спросили, кто. Он сказал, что не разобрать, они все в одинаковых куртках."
+ },
+ "te_china_1946.31.t": {
+  "en": "The Gate of Heavenly Peace",
+  "ru": "Врата Небесного Спокойствия"
+ },
+ "te_china_1946.32.a": {
+  "en": "We are the government of China, wherever we are.",
+  "ru": "Мы — правительство Китая, где бы мы ни были."
+ },
+ "te_china_1946.32.b": {
+  "en": "This island is our country now. Govern it well.",
+  "ru": "Теперь этот остров — наша страна. Править им как следует."
+ },
+ "te_china_1946.32.d": {
+  "en": "We have lost the mainland. What could be brought across the strait is here: part of the army, crates from the museums and the archives of ministries that no longer have a country to run. The island had its own quarrels with us before we came. The army wants to know whether it is here to defend Formosa or to go back.",
+  "ru": "Мы потеряли материк. Всё, что удалось переправить через пролив, здесь: часть армии, ящики из музеев и архивы министерств, у которых больше нет страны для управления. У острова были свои счёты с нами ещё до нашего прибытия. Армия хочет знать, здесь ли она, чтобы защищать Формозу, или чтобы вернуться."
+ },
+ "te_china_1946.32.f": {
+  "en": "Rules of the house, Block C, for officials and families newly arrived.\\n\\n1. One family to a room. The corridor is not a room.\\n2. Cooking stoves to be lit outdoors only.\\n3. Trunks are to be labeled with the owner's name and home province.\\n4. The landlady speaks Taiwanese and Japanese. Please be patient, and do not shout.\\n5. Leases are for six months. Those who expect to go home sooner may pay by the month.\\n6. No maps on the walls. The damp gets behind them.",
+  "ru": "Правила проживания в корпусе «В» для вновь прибывших чиновников и их семей.\\n\\n1. Одна семья — одна комната. Коридор комнатой не является.\\n2. Печки для стряпни растапливать только во дворе.\\n3. На сундуках надписать имя владельца и родную провинцию.\\n4. Хозяйка говорит по-тайваньски и по-японски. Наберитесь терпения и не кричите.\\n5. Наём на шесть месяцев. Кто рассчитывает вернуться домой раньше, может платить помесячно.\\n6. Карты на стены не вешать. За ними заводится сырость."
+ },
+ "te_china_1946.32.t": {
+  "en": "The Government in Taipei",
+  "ru": "Правительство в Тайбэе"
+ },
+ "te_china_1946.33.a": {
+  "en": "Find everyone who served them.",
+  "ru": "Найти всех, кто им служил."
+ },
+ "te_china_1946.33.b": {
+  "en": "Pardon them. The war is over.",
+  "ru": "Помиловать их. Война окончена."
+ },
+ "te_china_1946.33.d": {
+  "en": "The Communist armies have surrendered, and our troops are in the last of their base areas. The leadership is dead, captured or across a border. That leaves the people who served them: county clerks, teachers, militia, and a great many farmers who were given land. The landlords are coming back to claim it. The police have asked for lists, and the governors have asked for a pardon.",
+  "ru": "Армии коммунистов сдались, и наши войска вошли в последние из их опорных районов. Вожди убиты, в плену или за границей. Остаются люди, служившие им: уездные писари, учителя, ополченцы и великое множество крестьян, получивших землю. Помещики возвращаются, чтобы забрать её. Полиция просит списки, а губернаторы — помилования."
+ },
+ "te_china_1946.33.f": {
+  "en": "\\\"I was their schoolteacher for five years. Yes, I taught from their book. It had arithmetic in it. Before that I taught from yours, and before that from my father's. The children who learned to write their names here did it with a stick in the sand, because there was no paper under anybody. You may put me on the list. I would ask you to write beside my name that there are forty-one pupils, and that the stove is mine and should stay.\\\"",
+  "ru": "«Я пять лет был у них школьным учителем. Да, я учил по их учебнику. В нём была арифметика. До этого я учил по вашему, а ещё раньше — по отцовскому. Дети, которые научились здесь писать своё имя, писали его палочкой на песке, потому что бумаги не было ни при ком. Можете внести меня в список. Прошу только приписать рядом с моим именем, что учеников сорок один и что печка моя и пусть остаётся»."
+ },
+ "te_china_1946.33.t": {
+  "en": "The Last Base Falls",
+  "ru": "Падает последняя база"
+ },
+ "te_china_1946.34.a": {
+  "en": "The civil war is over. We take no part in it.",
+  "ru": "Гражданская война окончена. Мы в ней не участвуем."
+ },
+ "te_china_1946.34.b": {
+  "en": "Sign a treaty. We will defend the island.",
+  "ru": "Подписать договор. Мы будем защищать остров."
+ },
+ "te_china_1946.34.d": {
+  "en": "The Nationalist government of China has fled to Formosa. It asks us for a treaty and for ships in the strait. The chiefs of staff think the island useful and doubt that it can be held for long without us. The diplomats would like to keep a door open to the new rulers of the mainland, and say that a promise to the losing side of a civil war would close it.",
+  "ru": "Гоминьдановское правительство Китая бежало на Формозу. Оно просит у нас договор и корабли в проливе. Начальники штабов считают остров полезным и сомневаются, что без нас его удастся долго удерживать. Дипломаты хотели бы оставить дверь открытой для новых правителей материка и говорят, что обещание проигравшей стороне гражданской войны эту дверь закроет."
+ },
+ "te_china_1946.34.f": {
+  "en": "Three opinions from the same week's letters to an editor.\\n\\nFrom a missionary, retired: we abandoned a whole people, and we can at least stand by the few who got away.\\n\\nFrom a farmer: my boy has been home from the Pacific for three years. I know where Formosa is because he showed me on the globe, and I do not want him to see it again.\\n\\nFrom an importer of tea: whoever governs China will want to sell tea.",
+  "ru": "Три мнения из писем в редакцию за одну неделю.\\n\\nОт миссионера на покое: мы бросили целый народ и можем хотя бы не оставить тех немногих, кто спасся.\\n\\nОт фермера: мой парень уже три года как вернулся с Тихого океана. Где Формоза, я знаю, потому что он показал мне на глобусе, и не хочу, чтобы он увидел её снова.\\n\\nОт импортёра чая: кто бы ни правил Китаем, он захочет продавать чай."
+ },
+ "te_china_1946.34.t": {
+  "en": "The Island and the Strait",
+  "ru": "Остров и пролив"
+ },
+ "te_china_1946.35.a": {
+  "en": "Open offices on the other side. We have to live together.",
+  "ru": "Открыть представительства на той стороне. Нам жить рядом."
+ },
+ "te_china_1946.35.b": {
+  "en": "Keep the border shut.",
+  "ru": "Держать границу закрытой."
+ },
+ "te_china_1946.35.d": {
+  "en": "The agreement is signed. [SCOPE.sCountry('te_china_other').GetName] and our own country are now neighbors, and commissioners from both sides are walking the border with paint and stakes. Families have three months to choose a side. The post does not cross, and neither do the trains. Our officials ask whether to open offices on the other side or to keep the border shut until people are used to it.",
+  "ru": "Соглашение подписано. Страна [SCOPE.sCountry('te_china_other').GetName] и наша страна теперь соседи, и комиссары обеих сторон обходят границу с краской и колышками. Семьям даётся три месяца на выбор стороны. Почта через границу не ходит, поезда тоже. Наши чиновники спрашивают, открывать ли представительства на той стороне или держать границу закрытой, пока люди не привыкнут."
+ },
+ "te_china_1946.35.f": {
+  "en": "Notice at a border station. Travelers may cross on foot between eight and four. Bring this form, completed, with a photograph. Permitted: clothing, bedding, one bicycle, cooking pots, medicines, tools of a trade. Not permitted: gold above two ounces, maps, seed grain, newspapers. Coffins may be carried across with a doctor's note. Children under ten do not need a photograph. The form may be obtained at the other station.",
+  "ru": "Объявление на пограничном посту. Переход пешком с восьми до четырёх. При себе иметь заполненный бланк с фотографией. Разрешается проносить: одежду, постельные принадлежности, один велосипед, кухонную посуду, лекарства, ремесленный инструмент. Запрещается: золото свыше двух унций, карты, семенное зерно, газеты. Гробы переносить можно по справке от врача. Детям до десяти лет фотография не нужна. Бланк можно получить на том посту."
+ },
+ "te_china_1946.35.t": {
+  "en": "Two Chinas",
+  "ru": "Два Китая"
+ },
+ "te_china_1946.36.a": {
+  "en": "Give them real ministries. We made a promise.",
+  "ru": "Дать им настоящие министерства. Мы обещали."
+ },
+ "te_china_1946.36.b": {
+  "en": "Give them titles. The work stays with us.",
+  "ru": "Дать им звания. Дела останутся за нами."
+ },
+ "te_china_1946.36.d": {
+  "en": "The Communists have accepted our offer, and there is one government in China. Their troops are to be mustered into the national army, and their county offices answer to ours. They were promised ministries. Our own party would like those to be the ones without money or police. The Communists expect Agriculture and the Interior, and have sent people to the capital to ask where their desks are.",
+  "ru": "Коммунисты приняли наше предложение, и в Китае теперь одно правительство. Их войска должны влиться в национальную армию, а их уездные управы подчиняются нашим. Им обещали министерства. Наша партия хотела бы, чтобы это были министерства без денег и без полиции. Коммунисты рассчитывают на земледелие и внутренние дела и уже прислали людей в столицу узнать, где их столы."
+ },
+ "te_china_1946.36.f": {
+  "en": "\\\"They have given us the third floor. It has a good view.\\\"\\n\\n\\\"Is that the comrade who burned my uncle's tax office? He is very polite.\\\"\\n\\n\\\"We are to share a typist. She takes our letters in the morning and theirs after lunch, and she says the letters are much alike.\\\"\\n\\n\\\"My minister says to call them 'gentlemen' until further notice.\\\"\\n\\n\\\"I fought these people for ten years. Pass the vinegar.\\\"",
+  "ru": "«Нам дали третий этаж. Оттуда хороший вид».\\n\\n«Это тот самый товарищ, что сжёг налоговую контору моего дяди? Очень вежливый».\\n\\n«Машинистка у нас будет одна на двоих. Наши письма она печатает утром, а их после обеда, и говорит, что письма очень похожи».\\n\\n«Мой министр велит до особого распоряжения называть их „господами“».\\n\\n«Я воевал с этими людьми десять лет. Передайте уксус»."
+ },
+ "te_china_1946.36.t": {
+  "en": "One Government",
+  "ru": "Одно правительство"
+ },
+ "te_china_1946.37.a": {
+  "en": "Repair the railway, and see who uses it.",
+  "ru": "Починить дорогу и посмотреть, кто по ней поедет."
+ },
+ "te_china_1946.37.b": {
+  "en": "Use the time. The war is not settled.",
+  "ru": "Использовать передышку. Война не решена."
+ },
+ "te_china_1946.37.d": {
+  "en": "The war in China has ended without a victor. There is no treaty between us and [SCOPE.sCountry('te_china_other').GetName], only an end to the shooting, and each side still says that it governs the whole country. Prisoners are being sent home. The railway across the line has been cut, and somebody has to decide whether it is worth repairing.",
+  "ru": "Война в Китае кончилась без победителя. Между нами и страной [SCOPE.sCountry('te_china_other').GetName] нет договора, есть только прекращение стрельбы, и каждая сторона по-прежнему говорит, что управляет всей страной. Пленных отправляют по домам. Железная дорога на линии разрезана, и кому-то надо решить, стоит ли её восстанавливать."
+ },
+ "te_china_1946.37.f": {
+  "en": "He had walked from the prisoners' camp with a paper that said he was free, and for most of the way nobody asked to see it. The fields were planted right up to the wire. At his own village a girl he did not know was drawing water. He asked for the house by his father's name, and she said there had been a family like that. He sat on the edge of the well for a while. Then he asked who had the ox now, and whether they needed help with the beans.",
+  "ru": "Он пришёл пешком из лагеря для пленных с бумагой о том, что свободен, и почти всю дорогу никто не спрашивал её. Поля были засеяны до самой проволоки. В родной деревне незнакомая ему девушка набирала воду. Он спросил дом, назвав имя отца, и она сказала, что была такая семья. Он посидел на краю колодца. Потом спросил, у кого теперь вол и не нужна ли им помощь с бобами."
+ },
+ "te_china_1946.37.t": {
+  "en": "No One Has Won",
+  "ru": "Никто не победил"
+ },
+ "te_china_1946.38.a": {
+  "en": "Leave things as they are, and say so.",
+  "ru": "Оставить всё как есть и так и заявить."
+ },
+ "te_china_1946.38.b": {
+  "en": "We still claim all of China, and say that too.",
+  "ru": "Мы по-прежнему претендуем на весь Китай, и это тоже заявить."
+ },
+ "te_china_1946.38.d": {
+  "en": "The truce was meant to last for months, and it has now lasted for five years. The teams that watched it have gone home. [SCOPE.sCountry('te_china_other').GetName] and our own country each still claim all of China, but their officials know one another by name, and the line between them has customs posts and tea stalls. Our diplomats suggest saying in public that we mean to leave it so.",
+  "ru": "Перемирие должно было продлиться несколько месяцев, а длится уже пять лет. Группы, следившие за ним, разъехались по домам. Страна [SCOPE.sCountry('te_china_other').GetName] и наша страна по-прежнему претендуют каждая на весь Китай, но их чиновники знают друг друга по именам, а на разделяющей линии стоят таможни и чайные лотки. Наши дипломаты советуют объявить, что мы намерены оставить всё так."
+ },
+ "te_china_1946.38.f": {
+  "en": "Diary of a truce officer, last pages. Tuesday. Handed in the jeep. They wanted the spare wheel, which was stolen in our first winter, and I signed for it. Wednesday. Lunch with both liaison officers. They have been arguing about the same culvert since I came. One of them has a son now. Thursday. Packed. I counted my reports: 1,140. Friday. Walked down to the culvert to have a look at it. It is quite an ordinary culvert.",
+  "ru": "Дневник офицера по перемирию, последние страницы. Вторник. Сдал джип. Потребовали запасное колесо, украденное в нашу первую зиму, и я за него расписался. Среда. Обед с обоими офицерами связи. С самого моего приезда они спорят об одной и той же водопропускной трубе. У одного теперь сын. Четверг. Уложил вещи. Пересчитал свои донесения: 1 140. Пятница. Сходил к трубе взглянуть на неё. Труба как труба."
+ },
+ "te_china_1946.38.t": {
+  "en": "Five Years of Truce",
+  "ru": "Пять лет перемирия"
+ },
+ "te_china_1946.4.a": {
+  "en": "Break through. The Northeast is ours by treaty.",
+  "ru": "Прорваться. Северо-Восток наш по договору."
+ },
+ "te_china_1946.4.b": {
+  "en": "Stop here. We have more line than we can guard already.",
+  "ru": "Стоять здесь. Мы и так не в силах охранять всю линию."
+ },
+ "te_china_1946.4.c": {
+  "en": "Offer to run the Northeast jointly.",
+  "ru": "Предложить управлять Северо-Востоком совместно."
+ },
+ "te_china_1946.4.d": {
+  "en": "Our best divisions have come up the railway from the coast into the Northeast. Communist troops followed the Red Army out of its garrisons and are dug in at Siping, across the line to Changchun. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can break through. The American envoy asks us to stop where we are.",
+  "ru": "Наши лучшие дивизии поднялись по железной дороге от побережья на Северо-Восток. Коммунистические войска вышли из гарнизонов вслед за Красной армией и окопались у Сыпина, поперёк пути на Чанчунь. Перемирие не вполне ясно распространяется на этот край, и каждая сторона говорит, что его нарушила другая. Генералы уверены, что смогут прорваться. Американский посланник просит нас остановиться там, где мы стоим."
+ },
+ "te_china_1946.4.d_handed": {
+  "en": "Our divisions have taken over the cities of the Northeast from the Red Army, as the treaty said. The Communists hold the country around them and are dug in at Siping, across the railway between two of our garrisons. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can clear the line. The American envoy asks us to stop where we are.",
+  "ru": "Наши дивизии приняли от Красной армии города Северо-Востока, как велел договор. Окрестности в руках коммунистов, и они окопались у Сыпина, поперёк железной дороги между двумя нашими гарнизонами. Перемирие не вполне ясно распространяется на этот край, и каждая сторона говорит, что его нарушила другая. Генералы уверены, что смогут очистить дорогу. Американский посланник просит нас остановиться там, где мы стоим."
+ },
+ "te_china_1946.4.f": {
+  "en": "From an engineer on the Siping line. We have relaid the same four kilometers three times. The rails go at night, and the sleepers go with them, because people here need firewood. In the morning the colonel asks when the armored train can pass. I tell him noon. He has a map with an arrow on it that reaches Harbin. I have the names of eleven bridges between here and there, and I have written to ask how many are standing.",
+  "ru": "Пишет инженер с сыпинской линии. Мы трижды заново уложили одни и те же четыре километра. Рельсы уходят ночью, а шпалы вместе с ними, потому что здешним людям нужны дрова. Утром полковник спрашивает, когда пройдёт бронепоезд. Я говорю: в полдень. У него есть карта со стрелой, которая доходит до Харбина. У меня есть названия одиннадцати мостов отсюда дотуда, и я отправил письменный запрос, сколько из них стоит."
+ },
+ "te_china_1946.4.t": {
+  "en": "North of Siping",
+  "ru": "К северу от Сыпина"
+ },
+ "te_china_1946.5.a": {
+  "en": "Divide the land. The villages will fight for it.",
+  "ru": "Разделить землю. Деревни будут за неё драться."
+ },
+ "te_china_1946.5.b": {
+  "en": "Keep to the program. We need the landlords quiet for now.",
+  "ru": "Держаться программы. Помещики пока нужны нам смирными."
+ },
+ "te_china_1946.5.d": {
+  "en": "In the villages we govern, meetings have begun to go beyond our program. The program cuts rents and interest and leaves the land with its owners. The meetings add up what a landlord has taken over the years, and take the fields in payment. Our local committees want to know whether to lead this or stop it. The landlords' sons are leaving for the Nationalist cities.",
+  "ru": "В деревнях под нашей властью собрания начали выходить за рамки нашей программы. Программа снижает арендную плату и проценты и оставляет землю владельцам. А собрания подсчитывают, сколько помещик забрал за долгие годы, и берут поля в уплату. Наши местные комитеты хотят знать, возглавить это или остановить. Помещичьи сыновья уезжают в города гоминьдановцев."
+ },
+ "te_china_1946.5.f": {
+  "en": "The meeting went on until the lamp was out of oil. An old woman stood at the front with a cord in her hands and a knot in it for every bad year. She untied them one at a time and said what each had cost: a mule, the roof beams, a daughter sent away to a family in the next county. The man she was speaking to looked at the floor. Two boys at the back were writing it all down on the back of a grain receipt.",
+  "ru": "Собрание шло, пока в лампе не кончилось масло. Впереди стояла старуха с верёвкой в руках, и на верёвке было по узлу за каждый худой год. Она развязывала их по одному и говорила, во что обошёлся каждый: мул, потолочные балки, дочь, отданная в семью из соседнего уезда. Человек, к которому она обращалась, смотрел в пол. Двое мальчишек сзади записывали всё это на обороте квитанции за зерно."
+ },
+ "te_china_1946.5.t": {
+  "en": "Settling Accounts",
+  "ru": "Сведение счётов"
+ },
+ "te_china_1946.6.a": {
+  "en": "Hold back the arms until they keep the truce.",
+  "ru": "Придержать оружие, пока они не станут соблюдать перемирие."
+ },
+ "te_china_1946.6.b": {
+  "en": "Arm the Nationalists. They are the government.",
+  "ru": "Вооружить гоминьдановцев. Они — правительство."
+ },
+ "te_china_1946.6.c": {
+  "en": "Send more officers. The truce teams work where they are.",
+  "ru": "Послать ещё офицеров. Где наблюдатели, там перемирие действует."
+ },
+ "te_china_1946.6.d": {
+  "en": "Our envoy in China brought the two sides to a truce in January and has spent the spring trying to keep it. The envoy now reports that the Nationalist generals expect to win a war within months, and expect us to supply them whatever they do. Our ships are still unloading arms for them. The Communists say a mediator cannot also be a quartermaster.",
+  "ru": "Наш посланник в Китае в январе добился перемирия между сторонами и всю весну пытался его сохранить. Теперь он сообщает, что гоминьдановские генералы рассчитывают выиграть войну за несколько месяцев и ждут, что мы будем снабжать их, что бы они ни делали. Наши суда всё ещё выгружают для них оружие. Коммунисты говорят, что посредник не может быть заодно и интендантом."
+ },
+ "te_china_1946.6.e": {
+  "en": "Bring our envoy home. We have done what we can.",
+  "ru": "Отозвать посланника. Мы сделали что могли."
+ },
+ "te_china_1946.6.f": {
+  "en": "To the President. I was told on Monday that the government cannot stop its generals, on Tuesday that the Communists cannot answer for their own, and on Wednesday, by both, that the other had asked for the delay. I have moved between the two houses forty times this month. What I can still use is the shipping list. If the next convoy is held in port, they will ask me why, and I would like to have your answer ready.",
+  "ru": "Господину президенту. В понедельник мне сказали, что правительство не может остановить своих генералов, во вторник — что коммунисты не могут ручаться за своих, а в среду оба сказали, что отсрочки просила другая сторона. За этот месяц я сорок раз переходил из одного дома в другой. Что у меня ещё осталось в запасе, так это список судов. Если следующий конвой задержат в порту, меня спросят почему, и я хотел бы иметь ваш ответ наготове."
+ },
+ "te_china_1946.6.t": {
+  "en": "A Letter from China",
+  "ru": "Письмо из Китая"
+ },
+ "te_china_1946.7.a": {
+  "en": "Attack. The generals have waited long enough.",
+  "ru": "Наступать. Генералы ждали достаточно."
+ },
+ "te_china_1946.7.b": {
+  "en": "Offer them another year of truce.",
+  "ru": "Предложить им ещё год перемирия."
+ },
+ "te_china_1946.7.c": {
+  "en": "Offer them a line, and let each govern its own side.",
+  "ru": "Предложить черту: пусть каждый правит на своей стороне."
+ },
+ "te_china_1946.7.d": {
+  "en": "The truce ends in a week. The general staff has a plan ready: open the railways, take the Communist towns one after another, and finish within months. The treasury has asked what it will cost and has not had an answer. Any other course has to be put to the Communists, who will want to know in writing what we mean by it.",
+  "ru": "Перемирие кончается через неделю. У генерального штаба готов план: открыть железные дороги, брать города коммунистов один за другим и закончить за несколько месяцев. Казначейство спросило, во что это обойдётся, и ответа не получило. Любой другой путь придётся предлагать коммунистам, а они захотят получить в письменном виде, что мы под этим понимаем."
+ },
+ "te_china_1946.7.e": {
+  "en": "Offer them seats in the government.",
+  "ru": "Предложить им места в правительстве."
+ },
+ "te_china_1946.7.f": {
+  "en": "Minutes, item 4. The Chief of Staff repeated that three months would be enough, six at the outside. Asked what the army would do with the towns once it had them, the Chief of Staff said that it would garrison them. Asked with what, the Chief of Staff referred to Appendix C. The member for finance asked for a copy of Appendix C. The member for communications said that no trains had run north of the river since Thursday. Item 4 to be continued.",
+  "ru": "Протокол, пункт 4. Начальник штаба повторил, что трёх месяцев будет достаточно, самое большее шести. На вопрос, что армия будет делать с городами, когда их займёт, начальник штаба ответил, что поставит в них гарнизоны. На вопрос, какими силами, начальник штаба сослался на приложение В. Член кабинета по финансам попросил копию приложения В. Член кабинета по путям сообщения сообщил, что с четверга к северу от реки не прошёл ни один поезд. Обсуждение пункта 4 будет продолжено."
+ },
+ "te_china_1946.7.t": {
+  "en": "The Term Runs Out",
+  "ru": "Срок истекает"
+ },
+ "te_china_1946.8.a": {
+  "en": "Accept. Time is on our side.",
+  "ru": "Согласиться. Время за нас."
+ },
+ "te_china_1946.8.b": {
+  "en": "Refuse, and strike before they are ready.",
+  "ru": "Отказаться и ударить, пока они не готовы."
+ },
+ "te_china_1946.8.d": {
+  "en": "The Nationalists have offered to extend the truce for a year. The armies would stay where they are, and the truce teams would go on with their work. Our commanders think the Nationalists need the time to move divisions north. They add that we could use it as well, since half our recruits have never fired a rifle.",
+  "ru": "Гоминьдановцы предлагают продлить перемирие на год. Армии останутся на месте, а группы наблюдателей продолжат работу. Наши командиры считают, что гоминьдановцам нужно время, чтобы перебросить дивизии на север. Они добавляют, что оно пригодилось бы и нам, потому что половина наших новобранцев ни разу не стреляла из винтовки."
+ },
+ "te_china_1946.8.f": {
+  "en": "Things a truce year is good for, from the notebook of a county secretary. One harvest, perhaps two. A school, if the roof can be found. Shoes: every household makes one pair for the army. Reading, for the militia, three characters a day. The bridge. Getting the wounded home from the caves, those who can be moved. Teaching Little Chen to keep accounts, so that somebody can when I am posted. Seed.",
+  "ru": "На что годится год перемирия, из записной книжки уездного секретаря. Один урожай, а то и два. Школа, если найдётся крыша. Обувь: каждый двор шьёт одну пару для армии. Грамота для ополченцев, по три иероглифа в день. Мост. Вывезти раненых из пещер по домам, тех, кого можно трогать. Научить Сяо Чэня вести счета, чтобы было кому, когда меня переведут. Семена."
+ },
+ "te_china_1946.8.t": {
+  "en": "Another Year",
+  "ru": "Ещё один год"
+ },
+ "te_china_1946.9.a": {
+  "en": "There is one China. Give us three months and ask again.",
+  "ru": "Китай один. Дайте нам три месяца и спросите снова."
+ },
+ "te_china_1946.9.b": {
+  "en": "Accept the line. It is better than a war.",
+  "ru": "Принять черту. Это лучше, чем война."
+ },
+ "te_china_1946.9.d": {
+  "en": "The proposal from [SCOPE.sCountry('te_china_other').GetName] is on the table. Two governments would each keep what they hold today, with a border between them. Neither would claim the other's land. It would end the danger of war. It would also mean telling the country that there are now two Chinas, and no leader on either side has ever said that in public.",
+  "ru": "Предложение от страны [SCOPE.sCountry('te_china_other').GetName] лежит на столе. Два правительства сохранят то, что удерживают сегодня, а между ними пройдёт граница. Ни одно не будет претендовать на земли другого. Это положит конец угрозе войны. Но это значит и объявить стране, что теперь есть два Китая, а такого ни один вождь ни с той, ни с другой стороны вслух ещё не говорил."
+ },
+ "te_china_1946.9.f": {
+  "en": "\\\"My shop is on the north side of the street. My brother has the south side. The officer with the map says the line follows the street, as that is easiest to paint. I asked him who will own the well, which is in the middle. He looked at the map for a long time. He said a commission would come. I have told my brother to buy a second bucket. My mother says she is not going to show a paper to eat dinner with her son.\\\"",
+  "ru": "«Моя лавка на северной стороне улицы. У брата южная сторона. Офицер с картой говорит, что черта пойдёт по улице, потому что так проще всего красить. Я спросил его, кому достанется колодец, который посередине. Он долго смотрел на карту. Сказал, что приедет комиссия. Я велел брату купить второе ведро. Мать говорит, что не станет показывать бумагу, чтобы пообедать с сыном»."
+ },
+ "te_china_1946.9.t": {
+  "en": "A Line on the Map",
+  "ru": "Черта на карте"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "ru": "Американское оружие"
+ },
+ "te_china_1946_american_arms_desc": {
+  "en": "The United States is supplying our armies.",
+  "ru": "Соединённые Штаты снабжают наши армии."
+ },
+ "te_china_1946_amnesty": {
+  "en": "Amnesty",
+  "ru": "Амнистия"
+ },
+ "te_china_1946_amnesty_desc": {
+  "en": "We have pardoned those who served the other side in the civil war.",
+  "ru": "Мы помиловали тех, кто служил другой стороне в гражданской войне."
+ },
+ "te_china_1946_armies_forward": {
+  "en": "Armies Moved Forward",
+  "ru": "Армии выдвинуты вперёд"
+ },
+ "te_china_1946_armies_forward_desc": {
+  "en": "We have moved our best divisions up to the line.",
+  "ru": "Мы подтянули лучшие дивизии к линии."
+ },
+ "te_china_1946_arms_given": {
+  "en": "Arms for China",
+  "ru": "Оружие для Китая"
+ },
+ "te_china_1946_arms_given_desc": {
+  "en": "We are supplying one of the armies in China.",
+  "ru": "Мы снабжаем одну из армий в Китае."
+ },
+ "te_china_1946_arms_stopped": {
+  "en": "American Arms Stopped",
+  "ru": "Американское оружие не идёт"
+ },
+ "te_china_1946_arms_stopped_desc": {
+  "en": "The United States has stopped the shipment of arms to us.",
+  "ru": "Соединённые Штаты прекратили поставки оружия для нас."
+ },
+ "te_china_1946_arms_there_tt": {
+  "en": "This army is not receiving our arms already",
+  "ru": "Эта армия ещё не получает наше оружие"
+ },
+ "te_china_1946_army_cut": {
+  "en": "Divisions Disbanded",
+  "ru": "Расформированные дивизии"
+ },
+ "te_china_1946_army_cut_desc": {
+  "en": "We have disbanded divisions we could not pay.",
+  "ru": "Мы расформировали дивизии, которым не могли платить."
+ },
+ "te_china_1946_army_merging_tt": {
+  "en": "The two armies begin to merge. Strain on the truce falls by 2 more each month and no longer rises faster as the truce ages, and the Communists are more willing to share a government.",
+  "ru": "Две армии начинают объединяться. Напряжение вокруг перемирия падает ещё на 2 в месяц и больше не растёт быстрее по мере того, как перемирие стареет, а коммунисты охотнее идут на разделение власти."
+ },
+ "te_china_1946_attack_tt": {
+  "en": "The truce ends and we demand all of China. War breaks out within days.",
+  "ru": "Перемирие кончается, и мы требуем весь Китай. Война разразится в ближайшие дни."
+ },
+ "te_china_1946_coalition": {
+  "en": "A Shared Government",
+  "ru": "Общее правительство"
+ },
+ "te_china_1946_coalition_desc": {
+  "en": "The Nationalists and the Communists have joined in one government.",
+  "ru": "Гоминьдановцы и коммунисты объединились в одном правительстве."
+ },
+ "te_china_1946_cross_tt": {
+  "en": "The war ends. We keep Formosa and nothing else, and the Communists take the rest of China.",
+  "ru": "Война кончается. Мы сохраняем Формозу и ничего больше, а коммунисты получают остальной Китай."
+ },
+ "te_china_1946_give_up_claims_tt": {
+  "en": "We drop our claims on the mainland.",
+  "ru": "Мы отказываемся от претензий на материк."
+ },
+ "te_china_1946_gold_called_in": {
+  "en": "Gold Called In",
+  "ru": "Сдача золота"
+ },
+ "te_china_1946_gold_called_in_desc": {
+  "en": "We have issued a new currency and ordered everyone to exchange gold and silver for it.",
+  "ru": "Мы выпустили новую валюту и приказали всем обменять на неё золото и серебро."
+ },
+ "te_china_1946_halt_advised_tt": {
+  "en": "The Communists are more willing to accept a line between two countries.",
+  "ru": "Коммунисты охотнее примут черту между двумя странами."
+ },
+ "te_china_1946_hand_over_arms_button": {
+  "en": "Send Arms to the Communists",
+  "ru": "Послать оружие коммунистам"
+ },
+ "te_china_1946_hand_over_arms_button_desc": {
+  "en": "We supply the Communist armies for a year.",
+  "ru": "Мы в течение года снабжаем армии коммунистов."
+ },
+ "te_china_1946_held_line_tt": {
+  "en": "The war ends. Each side keeps the land its armies hold and drops its claims on the other. A five-year truce begins.",
+  "ru": "Война кончается. Каждая сторона сохраняет земли, которые удерживают её армии, и отказывается от претензий к другой. Начинается пятилетнее перемирие."
+ },
+ "te_china_1946_holds_ground_tt": {
+  "en": "Each side still controls some of its own land",
+  "ru": "Каждая сторона всё ещё удерживает часть своих земель"
+ },
+ "te_china_1946_japanese_arms": {
+  "en": "Japanese Depots",
+  "ru": "Японские склады"
+ },
+ "te_china_1946_japanese_arms_desc": {
+  "en": "Our troops have taken over the arms the Japanese army left in the Northeast.",
+  "ru": "Наши войска получили оружие, оставленное японской армией на Северо-Востоке."
+ },
+ "te_china_1946_keep_claims_tt": {
+  "en": "We keep our claims on the mainland.",
+  "ru": "Мы сохраняем претензии на материк."
+ },
+ "te_china_1946_land_divided": {
+  "en": "Land for the Tillers",
+  "ru": "Землю — пахарям"
+ },
+ "te_china_1946_land_divided_desc": {
+  "en": "We have divided the landlords' fields among the people who farm them.",
+  "ru": "Мы разделили помещичьи поля между теми, кто их обрабатывает."
+ },
+ "te_china_1946_line_asked_tt": {
+  "en": "We have not offered a line in the last ten months",
+  "ru": "Мы не предлагали черту последние десять месяцев"
+ },
+ "te_china_1946_lose_heart_tt": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] loses #v 10#! war support in the civil war",
+  "ru": "Страна [SCOPE.sCountry('te_china_other').GetName] теряет #v 10#! поддержки войны в гражданской войне"
+ },
+ "te_china_1946_mediator_gone_tt": {
+  "en": "The American mission in China ends. Strain on the truce rises by 1 more each month.",
+  "ru": "Американская миссия в Китае прекращается. Напряжение вокруг перемирия растёт ещё на 1 в месяц."
+ },
+ "te_china_1946_mediator_tt": {
+  "en": "We have not ended our mission in China",
+  "ru": "Мы не свернули свою миссию в Китае"
+ },
+ "te_china_1946_move_forward_button": {
+  "en": "Move the Armies Up",
+  "ru": "Выдвинуть армии"
+ },
+ "te_china_1946_move_forward_button_desc": {
+  "en": "We bring divisions up to the truce line for a year. We can move our armies along the line once every six months.",
+  "ru": "Мы на год подтягиваем дивизии к линии перемирия. Перемещать армии вдоль этой линии мы можем раз в шесть месяцев."
+ },
+ "te_china_1946_moved_tt": {
+  "en": "We have not moved our armies along the line in the last six months",
+  "ru": "Мы не перемещали армии вдоль линии последние шесть месяцев"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "ru": "Гоминьдановский Китай"
+ },
+ "te_china_1946_name_island_adj": {
+  "en": "Nationalist Chinese",
+  "ru": "гоминьдановский китайский"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "ru": "Китай"
+ },
+ "te_china_1946_name_mainland_adj": {
+  "en": "Chinese",
+  "ru": "китайский"
+ },
+ "te_china_1946_no_terms": {
+  "en": "Both Claim All of China",
+  "ru": "Обе стороны требуют весь Китай"
+ },
+ "te_china_1946_no_terms_desc": {
+  "en": "Neither government recognizes the other, so neither expects a peace short of victory.",
+  "ru": "Ни одно правительство не признаёт другое, поэтому ни одно не ждёт мира без победы."
+ },
+ "te_china_1946_offer_government_tt": {
+  "en": "We offer the Communists a share of the government. If they accept, their country joins ours.",
+  "ru": "Мы предлагаем коммунистам долю в правительстве. Если они согласятся, их страна присоединится к нашей."
+ },
+ "te_china_1946_offer_line_button": {
+  "en": "Offer a Line",
+  "ru": "Предложить черту"
+ },
+ "te_china_1946_offer_line_button_desc": {
+  "en": "We offer to end the war along the line the two armies hold. We can offer this once every ten months.",
+  "ru": "Мы предлагаем закончить войну по линии, на которой стоят обе армии. Это можно предлагать раз в десять месяцев."
+ },
+ "te_china_1946_offer_line_tt": {
+  "en": "We offer the other side a line between two countries. They answer within days.",
+  "ru": "Мы предлагаем другой стороне черту между двумя странами. Она ответит в ближайшие дни."
+ },
+ "te_china_1946_offer_year_tt": {
+  "en": "We offer the Communists another year of truce. They answer within days.",
+  "ru": "Мы предлагаем коммунистам ещё год перемирия. Они ответят в ближайшие дни."
+ },
+ "te_china_1946_offices_open": {
+  "en": "Offices on the Other Side",
+  "ru": "Представительства на той стороне"
+ },
+ "te_china_1946_offices_open_desc": {
+  "en": "Our officials have desks in the other China, and theirs have desks here.",
+  "ru": "У наших чиновников есть столы в другом Китае, а у их чиновников — здесь."
+ },
+ "te_china_1946_on_the_strait": {
+  "en": "Garrison on the Strait",
+  "ru": "Гарнизон у пролива"
+ },
+ "te_china_1946_on_the_strait_desc": {
+  "en": "What is left of our armies is dug in on Formosa.",
+  "ru": "Остатки наших армий окопались на Формозе."
+ },
+ "te_china_1946_one_government_tt": {
+  "en": "Our country joins [SCOPE.sCountry('te_china_other').GetName], with all its land. A player continues as the united country.",
+  "ru": "Наша страна присоединяется к стране [SCOPE.sCountry('te_china_other').GetName] со всеми своими землями. Игрок продолжит игру за объединённую страну."
+ },
+ "te_china_1946_overstretched": {
+  "en": "Overstretched Armies",
+  "ru": "Растянутые армии"
+ },
+ "te_china_1946_overstretched_desc": {
+  "en": "Our divisions guard more cities and railways than they can hold, and the villages between them belong to the enemy.",
+  "ru": "Наши дивизии охраняют больше городов и железных дорог, чем способны удержать, а деревни между ними принадлежат противнику."
+ },
+ "te_china_1946_parties_in": {
+  "en": "Room for Other Parties",
+  "ru": "Место для других партий"
+ },
+ "te_china_1946_parties_in_desc": {
+  "en": "We have given other parties a place in public life after the settlement in China.",
+  "ru": "После урегулирования в Китае мы дали другим партиям место в общественной жизни."
+ },
+ "te_china_1946_peasants_join": {
+  "en": "Peasants at the Front",
+  "ru": "Крестьяне на фронте"
+ },
+ "te_china_1946_peasants_join_desc": {
+  "en": "The villages behind our lines send their sons to the army and carry its grain. More of them come with each month of the war.",
+  "ru": "Деревни в нашем тылу отправляют сыновей в армию и носят ей зерно. С каждым месяцем войны их всё больше."
+ },
+ "te_china_1946_press_for_line_tt": {
+  "en": "We ask the Nationalists to offer a line between two countries. They decide within weeks.",
+  "ru": "Мы просим гоминьдановцев предложить черту между двумя странами. Они примут решение в ближайшие недели."
+ },
+ "te_china_1946_prices_run": {
+  "en": "Money by the Bundle",
+  "ru": "Деньги пачками"
+ },
+ "te_china_1946_prices_run_desc": {
+  "en": "We pay for the war by printing money.",
+  "ru": "Мы платим за войну, печатая деньги."
+ },
+ "te_china_1946_pull_back_button": {
+  "en": "Pull the Armies Back",
+  "ru": "Отвести армии"
+ },
+ "te_china_1946_pull_back_button_desc": {
+  "en": "We withdraw our forward divisions from the truce line. We can move our armies along the line once every six months.",
+  "ru": "Мы отводим передовые дивизии от линии перемирия. Перемещать армии вдоль этой линии мы можем раз в шесть месяцев."
+ },
+ "te_china_1946_purge": {
+  "en": "The Reckoning",
+  "ru": "Воздаяние"
+ },
+ "te_china_1946_purge_desc": {
+  "en": "Our police are looking for those who served the other side in the civil war.",
+  "ru": "Наша полиция разыскивает тех, кто служил другой стороне в гражданской войне."
+ },
+ "te_china_1946_renew_12_tt": {
+  "en": "The truce runs for 12 more months.",
+  "ru": "Перемирие продлевается ещё на 12 мес."
+ },
+ "te_china_1946_renew_3_tt": {
+  "en": "The truce runs for 3 more months.",
+  "ru": "Перемирие продлевается ещё на 3 мес."
+ },
+ "te_china_1946_renew_6_tt": {
+  "en": "The truce runs for 6 more months.",
+  "ru": "Перемирие продлевается ещё на 6 мес."
+ },
+ "te_china_1946_rents_cut": {
+  "en": "Rents Cut",
+  "ru": "Снижение аренды"
+ },
+ "te_china_1946_rents_cut_desc": {
+  "en": "We have cut rents and interest and left the land with its owners.",
+  "ru": "Мы снизили арендную плату и проценты и оставили землю владельцам."
+ },
+ "te_china_1946_ship_arms_button": {
+  "en": "Ship Arms to the Nationalists",
+  "ru": "Отправить оружие гоминьдановцам"
+ },
+ "te_china_1946_ship_arms_button_desc": {
+  "en": "We supply the Nationalist armies for a year.",
+  "ru": "Мы в течение года снабжаем армии гоминьдановцев."
+ },
+ "te_china_1946_soviet_arms": {
+  "en": "Soviet Arms",
+  "ru": "Советское оружие"
+ },
+ "te_china_1946_soviet_arms_desc": {
+  "en": "The Soviet Union is supplying our armies.",
+  "ru": "Советский Союз снабжает наши армии."
+ },
+ "te_china_1946_strain_add_10": {
+  "en": "Strain on the truce rises by #N 10#!",
+  "ru": "Напряжение вокруг перемирия растёт на #N 10#!"
+ },
+ "te_china_1946_strain_add_15": {
+  "en": "Strain on the truce rises by #N 15#!",
+  "ru": "Напряжение вокруг перемирия растёт на #N 15#!"
+ },
+ "te_china_1946_strain_add_20": {
+  "en": "Strain on the truce rises by #N 20#!",
+  "ru": "Напряжение вокруг перемирия растёт на #N 20#!"
+ },
+ "te_china_1946_strain_add_25": {
+  "en": "Strain on the truce rises by #N 25#!",
+  "ru": "Напряжение вокруг перемирия растёт на #N 25#!"
+ },
+ "te_china_1946_strain_add_5": {
+  "en": "Strain on the truce rises by #N 5#!",
+  "ru": "Напряжение вокруг перемирия растёт на #N 5#!"
+ },
+ "te_china_1946_strain_bar": {
+  "en": "Strain on the Truce",
+  "ru": "Напряжение вокруг перемирия"
+ },
+ "te_china_1946_strain_bar_desc": {
+  "en": "Strain: #v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#! of 100, changing by #v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#! each month",
+  "ru": "Напряжение: #v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#! из 100, изменение в месяц: #v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#!"
+ },
+ "te_china_1946_strain_subtract_10": {
+  "en": "Strain on the truce falls by #P 10#!",
+  "ru": "Напряжение вокруг перемирия падает на #P 10#!"
+ },
+ "te_china_1946_strain_subtract_15": {
+  "en": "Strain on the truce falls by #P 15#!",
+  "ru": "Напряжение вокруг перемирия падает на #P 15#!"
+ },
+ "te_china_1946_strain_subtract_20": {
+  "en": "Strain on the truce falls by #P 20#!",
+  "ru": "Напряжение вокруг перемирия падает на #P 20#!"
+ },
+ "te_china_1946_strain_subtract_25": {
+  "en": "Strain on the truce falls by #P 25#!",
+  "ru": "Напряжение вокруг перемирия падает на #P 25#!"
+ },
+ "te_china_1946_strain_subtract_5": {
+  "en": "Strain on the truce falls by #P 5#!",
+  "ru": "Напряжение вокруг перемирия падает на #P 5#!"
+ },
+ "te_china_1946_stretch_add_1": {
+  "en": "The Nationalists' overstretch rises by #v 1#!",
+  "ru": "Растянутость гоминьдановцев растёт на #v 1#!"
+ },
+ "te_china_1946_stretch_add_2": {
+  "en": "The Nationalists' overstretch rises by #v 2#!",
+  "ru": "Растянутость гоминьдановцев растёт на #v 2#!"
+ },
+ "te_china_1946_stretch_subtract_1": {
+  "en": "The Nationalists' overstretch falls by #v 1#!",
+  "ru": "Растянутость гоминьдановцев падает на #v 1#!"
+ },
+ "te_china_1946_stretch_subtract_2": {
+  "en": "The Nationalists' overstretch falls by #v 2#!",
+  "ru": "Растянутость гоминьдановцев падает на #v 2#!"
+ },
+ "te_china_1946_teams_out_tt": {
+  "en": "We have no extra truce teams in China",
+  "ru": "У нас нет в Китае дополнительных групп по наблюдению за перемирием"
+ },
+ "te_china_1946_truce_open_tt": {
+  "en": "The truce holds, and no attack has been ordered",
+  "ru": "Перемирие держится, и приказа о наступлении не отдано"
+ },
+ "te_china_1946_truce_teams": {
+  "en": "Truce Teams in China",
+  "ru": "Наблюдатели в Китае"
+ },
+ "te_china_1946_truce_teams_button": {
+  "en": "Send More Truce Teams",
+  "ru": "Послать больше наблюдателей"
+ },
+ "te_china_1946_truce_teams_button_desc": {
+  "en": "We send more officers and aircraft to the truce headquarters in Beiping for a year.",
+  "ru": "Мы на год направляем в штаб перемирия в Бэйпине дополнительных офицеров и самолёты."
+ },
+ "te_china_1946_truce_teams_desc": {
+  "en": "Our officers and aircraft are serving with the truce teams in China.",
+  "ru": "Наши офицеры и самолёты служат в группах по наблюдению за перемирием в Китае."
+ },
+ "te_china_1946_two_countries_tt": {
+  "en": "Each side keeps the land it governs and drops its claims on the other. The rivalry between them ends, and a five-year truce begins.",
+  "ru": "Каждая сторона сохраняет земли, которыми управляет, и отказывается от претензий к другой. Соперничество между ними прекращается, и начинается пятилетнее перемирие."
+ },
+ "te_china_1946_victory": {
+  "en": "Victor in the Civil War",
+  "ru": "Победитель в гражданской войне"
+ },
+ "te_china_1946_victory_desc": {
+  "en": "We have won the Chinese Civil War.",
+  "ru": "Мы победили в Гражданской войне в Китае."
+ },
+ "te_china_1946_villages_armed": {
+  "en": "Armed Villages",
+  "ru": "Вооружённые деревни"
+ },
+ "te_china_1946_villages_armed_desc": {
+  "en": "The villages behind our lines supply our army with recruits, porters and news of the enemy.",
+  "ru": "Деревни в нашем тылу дают армии рекрутов, носильщиков и вести о противнике."
+ },
+ "te_china_1946_war_name": {
+  "en": "Chinese Civil War",
+  "ru": "Гражданская война в Китае"
+ },
+ "te_china_1946_war_on_tt": {
+  "en": "The Chinese Civil War is being fought",
+  "ru": "Идёт Гражданская война в Китае"
+ },
+ "war_goal_te_china_1946_rule": {
+  "en": "Rule over China, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ru": "Власть над Китаем — от страны [WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_china_1946_rule_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] governs all of China. If [WAR_GOAL_DRAFT.GetTarget.GetName] is the Nationalist side, it keeps Formosa.",
+  "ru": "Страна [WAR_GOAL_DRAFT.GetHolder.GetName] правит всем Китаем. Если страна [WAR_GOAL_DRAFT.GetTarget.GetName] — гоминьдановская сторона, она сохраняет Формозу."
+ },
+ "war_goal_te_china_1946_rule_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them rule all of China.",
+  "ru": "Попытаться убедить страну [WAR_GOAL_DRAFT.GetHolder.GetName] встать на нашу сторону, пообещав помочь ей получить власть над всем Китаем."
+ },
+ "war_goal_te_china_1946_rule_type_desc": {
+  "en": "The winner governs all of China. If the Nationalists lose, they keep Formosa. If a side gives way before the fighting starts, the truce is restored instead. Holding land does not enforce this goal. Only a capitulation or a peace does.",
+  "ru": "Победитель правит всем Китаем. Если проигрывают гоминьдановцы, они сохраняют Формозу. Если одна из сторон уступает до начала боёв, вместо этого восстанавливается перемирие. Захват земель не обеспечивает выполнение этой цели. Этого можно добиться только капитуляцией или миром."
+ },
+ "war_goal_te_china_1946_rule_type_name": {
+  "en": "Rule over China",
+  "ru": "Власть над Китаем"
+ }
+}

@@ -1,0 +1,237 @@
+﻿# The early Cold War (docs/cold_war_method.md).
+
+# Country scope: it follows Moscow, as a member of its bloc or its subject. False for the Soviet Union itself
+te_ecw_in_moscows_camp = {
+	exists = c:RUS
+	NOT = { c:RUS = this }
+	OR = {
+		is_subject_of = c:RUS
+		AND = {
+			c:RUS = { is_power_bloc_leader = yes }
+			is_in_same_power_bloc = c:RUS
+		}
+	}
+}
+
+# Country scope
+te_ecw_is_communist = {
+	OR = {
+		country_is_communist = yes
+		te_pb_regime_is_communist = yes
+	}
+}
+
+# Country scope. The Soviet Union is asked separately. Turkey's capital is in Asia, and it was asked all the same
+te_ecw_in_europe = {
+	NOR = {
+		c:USA ?= this
+		c:RUS ?= this
+	}
+	OR = {
+		c:TUR ?= this
+		capital ?= { te_jmap_in_continent_europe = yes }
+	}
+}
+
+# Country scope: a zone of Germany held by a western power, or West Germany under the statute of 1949
+te_ecw_is_western_zone = {
+	OR = {
+		c:GUS ?= this
+		c:GUK ?= this
+		c:GFR ?= this
+	}
+	OR = {
+		te_ls_answers_to_america = yes
+		AND = {
+			exists = c:GBR
+			is_subject_of = c:GBR
+		}
+		AND = {
+			exists = c:FRA
+			is_subject_of = c:FRA
+		}
+	}
+}
+
+# Country scope: nobody else answers for it, and Washington would ask it. Spain wasn't asked while Franco ruled. Here it is
+# once its laws or its relations with the United States have changed
+te_ecw_free_to_answer = {
+	is_subject = no
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+	c:USA ?= {
+		NOT = { has_war_with = prev }
+	}
+	NOT = {
+		AND = {
+			c:SPA ?= this
+			has_law = law_type:law_autocracy
+			c:USA ?= { relations:prev < 0 }
+		}
+	}
+}
+
+# Country scope: it may be in the recovery program that was offered. 1: an offer to all of Europe. 2: to the west of it
+te_ecw_may_receive_aid = {
+	has_global_variable = te_ecw_plan
+	exists = c:USA
+	NOT = { c:USA = { has_war_with = prev } }
+	OR = {
+		te_ecw_is_western_zone = yes
+		AND = {
+			c:RUS ?= this
+			has_variable = te_ecw_soviets_take_part
+		}
+		AND = {
+			te_ecw_in_europe = yes
+			te_ecw_free_to_answer = yes
+			OR = {
+				global_var:te_ecw_plan = 1
+				NOT = { te_ecw_in_moscows_camp = yes }
+			}
+		}
+	}
+}
+
+# Country scope: Moscow can call its government to account for taking American money
+te_ecw_moscow_can_object = {
+	has_global_variable = te_ecw_moscow_forbids
+	exists = c:RUS
+	OR = {
+		te_ecw_in_moscows_camp = yes
+		c:CZH ?= this
+		c:HUN ?= this
+		c:FIN ?= this
+	}
+}
+
+# Any scope: a government in Athens that can fight a war of its own
+te_ecw_greece_stands = {
+	c:GRE ?= {
+		is_subject = no
+		is_revolutionary = no
+		te_ecw_is_communist = no
+	}
+}
+
+# Any scope
+te_ecw_greek_war_runs = {
+	has_global_variable = te_ecw_front
+}
+
+# Country scope: arms go over the border while it says so and still follows Moscow
+te_ecw_arms_the_partisans = {
+	has_variable = te_ecw_arms_partisans
+	te_ecw_in_moscows_camp = yes
+}
+
+# Any scope
+te_ecw_partisans_are_armed = {
+	te_ecw_greek_war_runs = yes
+	OR = {
+		c:YUG ?= { te_ecw_arms_the_partisans = yes }
+		c:ALB ?= { te_ecw_arms_the_partisans = yes }
+		c:BUL ?= { te_ecw_arms_the_partisans = yes }
+	}
+}
+
+# Any scope: Berlin lies in a Soviet zone, and the Americans still hold a part of Germany
+te_ecw_berlin_is_split = {
+	exists = c:USA
+	exists = c:RUS
+	c:GSV ?= { is_subject_of = c:RUS }
+	c:GUS ?= { te_ls_answers_to_america = yes }
+}
+
+# Any scope
+te_ecw_powers_at_war = {
+	c:USA ?= {
+		c:RUS ?= { has_war_with = prev }
+	}
+}
+
+# Any scope: November to February. The game counts months from 0
+te_ecw_is_winter = {
+	OR = {
+		month = 10
+		month = 11
+		month = 0
+		month = 1
+	}
+}
+
+# Country scope: the United States or the Soviet Union, each in its own rivalry
+te_ecw_is_rival = {
+	OR = {
+		c:USA ?= this
+		c:RUS ?= this
+	}
+}
+
+# Country scope, one of the two rivals
+te_ecw_is_ahead = {
+	has_global_variable = te_ecw_score
+	OR = {
+		AND = {
+			c:USA ?= this
+			global_var:te_ecw_score > 0
+		}
+		AND = {
+			c:RUS ?= this
+			global_var:te_ecw_score < 0
+		}
+	}
+}
+
+te_ecw_is_behind = {
+	has_global_variable = te_ecw_score
+	OR = {
+		AND = {
+			c:USA ?= this
+			global_var:te_ecw_score < 0
+		}
+		AND = {
+			c:RUS ?= this
+			global_var:te_ecw_score > 0
+		}
+	}
+}
+
+# Any scope. RESULT is what te_ecw_end_blockade was given
+te_ecw_blockade_over = {
+	NOT = { has_global_variable = te_ecw_berlin }
+	global_var:te_ecw_berlin_result ?= $RESULT$
+}
+
+# Any scope
+te_ecw_tension_at_least = {
+	has_global_variable = te_ecw_tension
+	global_var:te_ecw_tension >= $N$
+}
+
+# Any scope: the two powers get on well enough that the United States doesn't think of NATO, and one Germany is worth a try.
+# False with no rivalry to measure
+te_ecw_is_calm = {
+	has_global_variable = te_ecw_tension
+	global_var:te_ecw_tension < 25
+}
+
+# Country scope: a member of the recovery program that had another government when it joined
+te_ecw_turned_red = {
+	has_variable = te_ecw_joined
+	NOT = { has_variable = te_ecw_joined_red }
+	NOT = { c:RUS ?= this }
+	te_ecw_is_communist = yes
+}
+
+# Country scope: what Congress decided about such members. te_ecw_red_aid: 1 none is paid, 2 only outside Moscow's camp
+te_ecw_aid_is_cut_off = {
+	te_ecw_turned_red = yes
+	OR = {
+		global_var:te_ecw_red_aid ?= 1
+		AND = {
+			global_var:te_ecw_red_aid ?= 2
+			te_ecw_in_moscows_camp = yes
+		}
+	}
+}

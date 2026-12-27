@@ -1,0 +1,61 @@
+state,owner,splits,claims,sources,note
+IVORY_COAST,FRA*,,,un_resolution_66,
+WINDWARD_COAST,FRA*,,,un_resolution_66,
+SENEGAL,FRA*,old:SIL>GBR*,,un_resolution_66;natural_earth,"Gambia split off. The Ziguinchor province, Portuguese in 1836, was French"
+SIERRA_LEONE,GBR*,,,un_resolution_66,
+VOLTA,FRA*,,,un_resolution_66,
+LIBERIA,LIB,,,un_founders,
+HAUSALAND,GBR*,,,un_resolution_66,
+BENIN,GBR*,,,un_resolution_66,
+YORUBA_STATES,GBR*,,,un_resolution_66,
+NIGER_DELTA,GBR*,,,un_resolution_66;un_resolution_63;un_cameroons_1950,"Includes parts of the British Cameroons mandate, run with Nigeria"
+OUTER_HAUSALAND,FRA*,,,un_resolution_66,
+BORNU,GBR*,,,un_resolution_66;un_resolution_63;un_cameroons_1950,"Includes parts of the British Cameroons mandate, run with Nigeria"
+NIGERIA,GBR*,,,un_resolution_66;un_resolution_63;un_cameroons_1950,"Includes parts of the British Cameroons mandate, run with Nigeria"
+EAST_HAUSALAND,GBR*,,,un_resolution_66,
+GUINEA,FRA*,old:POR>POR*; old:KBU>POR*,,un_resolution_66;portuguese_empire;natural_earth,Portuguese Guinea split off
+GOLD_COAST,GBR*,,,un_resolution_66;un_togoland_1950,
+TOGO,FRA*,lon<0.55&lat<10.2>GBR*,,un_resolution_63;un_togoland_1950;natural_earth,"French mandate. The British mandate (Yendi, Kete Krachi, Kpandu, Ho) was run with the Gold Coast"
+DAHOMEY,FRA*,,,un_resolution_66,
+LINDI,GBR*,,,un_resolution_63,Tanganyika mandate
+ZANZIBAR,GBR*,,,un_resolution_66;un_resolution_63,"Zanzibar, a British protectorate, and the Tanganyika coast"
+TANGANYIKA,GBR*,old:RWD>BEL*; old:BRD>BEL*,,un_resolution_63;natural_earth,"British mandate, with the Belgian mandate of Ruanda-Urundi split off"
+KENYA,GBR*,,,un_resolution_66,
+RIFT_VALLEY,GBR*,,,un_resolution_66,
+OROMIA,ETH,"old:OGD>GBR*; lon>42.6>GBR*; near:42.49,10.53>GBR*; box:41.4,42.3,5.3,6.1>GBR*",ETH,un_founders;rennell_bma;treccani_aoi;hansard_ogaden_1948;haud_treaty_1954,"Under the 1944 agreement Britain ran the Ogaden and the Reserved Area (Jijiga and Aysha), and Ethiopia kept its sovereignty. The Reserved Area follows the 1944 schedule. The Ogaden follows the limits Italy gave it in 1936, the Dacata, Uebi Gestro and Ganale Doria rivers, placed to about a province. The British cantonment in Dire Dawa is too small to show"
+AMHARA,ETH,,,un_founders,
+GONDER,ETH,,,un_founders,
+KAZEMBE,GBR*,,,un_resolution_66,Northern Rhodesia and northern Nyasaland
+SOMALILAND,GBR*,,ETH;ITA,un_resolution_66;rennell_bma;frus_ethiopia_claim_1945;frus_de_gasperi_1945;italy_peace_treaty,"British Somaliland, and Italian Somaliland under British Military Administration. Ethiopia claimed Italian Somaliland in notes of August and September 1945. It was still Italian in law until the 1947 peace treaty, though De Gasperi was ready to discuss a trusteeship. Neither claimed British Somaliland"
+SOUTH_MADAGASCAR,FRA*,,,un_resolution_66,"With the Comoros, one of the dependencies of Madagascar"
+NORTH_MADAGASCAR,FRA*,,,un_resolution_66,
+UGANDA,GBR*,,,un_resolution_66,
+EQUATORIA,SUD,,EGY,frus_egypt_1946;nelson_mail_1945;ilemi_durham,"Anglo-Egyptian Sudan, ruled jointly by Britain and Egypt with Britain governing. Egypt's note of December 20, 1945 asked to reopen its status. Kenya policed the Ilemi Triangle for the Sudan, which covers only parts of provinces"
+MOCAMBIQUE,POR*,"box:34.5,35.6,-16.6,-14.0>GBR*",,portuguese_empire;un_resolution_66;natural_earth,"Southern Nyasaland (Zomba, Blantyre) split off as British"
+WADDAI,FRA*,,,un_resolution_66,
+NORTH_CAMEROON,FRA*,"lat>5.8&lon<11.2>GBR*; near:9.46,5.20>GBR*",,un_resolution_63;un_cameroons_1950;natural_earth,"French mandate. Mamfe and Bamenda in the British mandate, run with Nigeria, split off"
+SOUTH_CAMEROON,FRA*,"old:SIL>SPA*; old:POR>POR*; near:9.13,4.48>GBR*",,un_resolution_63;un_cameroons_1950;spanish_guinea;portuguese_empire;natural_earth,"French mandate. Buea and Kumba in the British mandate, Fernando Po (Spanish) and Sao Tome (Portuguese) split off"
+UBANGI_SHARI,FRA*,,,un_resolution_66,
+CONGO,FRA*,"near:12.42,-5.02>POR*",,un_resolution_66;cabinda;natural_earth,Cabinda split off as Portuguese
+CONGO_ORIENTALE,BEL*,,,un_resolution_66,
+KASAI,BEL*,,,un_resolution_66,
+BAS_CONGO,BEL*,,,un_resolution_66,
+EQUATEUR,BEL*,,,un_resolution_66,
+NORTH_ANGOLA,POR*,,,portuguese_empire,
+SOUTH_ANGOLA,POR*,,,portuguese_empire,
+EAST_ANGOLA,POR*,,,portuguese_empire,
+KATANGA,BEL*,,,un_resolution_66,
+GABON,FRA*,"box:9.0,11.4,1.0,2.2>SPA*",,un_resolution_66;spanish_guinea;natural_earth,"Rio Muni, in Spanish Guinea, split off"
+ZAMBIA,GBR*,,,un_resolution_66,
+ZAMBEZIA,POR*,,,portuguese_empire,
+ZAMBEZI,RHS,,,southern_rhodesia,"Southern Rhodesia, self-governing British subject"
+NAMAQUALAND,SAF*,,,union_south_africa,South West Africa mandate
+HEREROLAND,SAF*,,,union_south_africa,"South West Africa mandate, with Walvis Bay, a part of the Cape run with it"
+ZULULAND,SAF,old:BST>GBR*,,union_south_africa;un_resolution_66;hansard_transfer_1944;hansard_transfer_1950,"Basutoland split off. No South African claim: the Union had made no official request for the High Commission Territories by May 1944, and the prewar talks lapsed in the war"
+VRYSTAAT,SAF,,,union_south_africa,
+TRANSVAAL,SAF,old:SWZ>GBR*,,union_south_africa;un_resolution_66;hansard_transfer_1944;hansard_transfer_1950,"Swaziland split off. No South African claim: the Union had made no official request for the High Commission Territories by May 1944, and the prewar talks lapsed in the war"
+EASTERN_CAPE,SAF,,,union_south_africa,
+CAPE_COLONY,SAF,,,union_south_africa,
+NORTHERN_CAPE,SAF,,,union_south_africa,
+BOTSWANA,GBR*,old:LZO>SAF*,,un_resolution_66;caprivi_admin;caprivi_thesis;hansard_transfer_1944;hansard_transfer_1950,"Bechuanaland. The Caprivi Strip, in the South West Africa mandate, split off. No South African claim: the Union had made no official request for the High Commission Territories by May 1944, and the prewar talks lapsed in the war"
+LOURENCO_MARQUES,POR*,,,portuguese_empire,

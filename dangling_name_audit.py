@@ -168,11 +168,15 @@ ELSEWHERE: dict[str, re.Pattern] = {
     # The engine's: the market a dissolving one joins (on_market_merge), a war goal's creator.
     "saved scope": re.compile("market|creator_country"),
     # What saves from an older version still hold, read once to move it: fleet slots' colony ships
-    # (sr_colony_ship_effects.txt) and the single investigation (te_pa_di_migrate).
-    "scope variable": re.compile(r"sr_fl_\d_colony(?:_stage)?|te_pa_di_target|te_pa_di_pri"),
+    # (sr_colony_ship_effects.txt) and the single investigation (te_pa_di_migrate). And the army sizes that a companion mod's
+    # script sets for a country it founds or keeps disarmed (zz_te_ai_army_size.txt).
+    "scope variable": re.compile(r"sr_fl_\d_colony(?:_stage)?|te_pa_di_target|te_pa_di_pri|te_ai_army_(?:floor|ceiling)"),
     # Two absorbing merges whose shared gates ask what only a joining merge writes
     # (docs/audits/mod_known_noise.md, "culture merges: absorb results' generic gate reads").
     "global variable": re.compile(r"te_cm_(?:switched|home_r)_(?:mongol|polynesian)"),
+    # A later start's own population pyramids: a companion mod's te_demog_start_ring.txt sets them, and here
+    # te_dg_given stays 0, so nothing reads them.
+    "local variable": re.compile(r"te_dg_given_(?:to|years)"),
 }
 """Names set outside the script this reads, or on purpose never set, with why. For one read in several places; a
 single read takes a `# REVIEWED` comment."""

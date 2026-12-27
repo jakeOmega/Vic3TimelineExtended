@@ -1,0 +1,32 @@
+﻿# The war in Korea (docs/cold_war_method.md)
+
+te_ecw_korea_armistice_button = {
+	name = "te_ecw_korea_armistice_button"
+	desc = "te_ecw_korea_armistice_button_desc"
+
+	visible = {
+		has_variable = te_ecw_korea_side
+		te_ecw_korea_fights = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_korea_six_months
+			te_ecw_korea_months_now >= 6
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_asked_lately
+			NOT = { has_global_variable = te_ecw_korea_asked }
+		}
+	}
+
+	# The AI is asked by te_ecw.58
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_ecw_tt_korea_offers
+			te_ecw_korea_ask_other = yes
+		}
+	}
+}

@@ -1,0 +1,94 @@
+{
+ "te_ls_germany.1.a": {
+  "en": "Austria must be independent again.",
+  "ru": "Австрия должна вновь стать независимой."
+ },
+ "te_ls_germany.1.b": {
+  "en": "Send a protest, and leave it at that.",
+  "ru": "Заявить протест и этим ограничиться."
+ },
+ "te_ls_germany.1.c": {
+  "en": "The war is over. Let it stand.",
+  "ru": "Война окончена. Пусть так и остаётся."
+ },
+ "te_ls_germany.1.d": {
+  "en": "[SCOPE.sCountry('te_ls_germany').GetName] governs Austrian land. In November 1943 the Allies declared the union of 1938 null and void, and said that they wished to see Austria free and independent. The ministry wants to know what we mean to do about that declaration now.",
+  "ru": "Страна [SCOPE.sCountry('te_ls_germany').GetName] управляет австрийскими землями. В ноябре 1943 года союзники объявили присоединение 1938 года недействительным и заявили, что желают видеть Австрию свободной и независимой. Министерство хочет знать, как мы теперь намерены поступить с этой декларацией."
+ },
+ "te_ls_germany.1.f": {
+  "en": "\\\"To the minister, from the legal section. You asked whether Germany has broken an agreement with us. On Austria it has signed nothing, so there is nothing for it to have broken. The declaration of 1943 is an Allied one. It binds us, if it binds anyone. We have also said a good deal about Germany's eastern border and its western one, and if we let this one go, we should expect to be asked which of the others we meant.\\\"",
+  "ru": "«Министру от юридического отдела. Вы спрашивали, нарушила ли Германия какое-либо соглашение с нами. Относительно Австрии она ничего не подписывала, так что и нарушать ей было нечего. Декларация 1943 года — союзническая. Она связывает нас, если вообще кого-нибудь связывает. Мы также немало говорили о восточной границе Германии и о западной, и если мы уступим эту, следует ожидать вопроса, какие из остальных мы имели в виду всерьёз»."
+ },
+ "te_ls_germany.1.t": {
+  "en": "Austria Under Germany Again",
+  "ru": "Австрия снова под властью Германии"
+ },
+ "te_ls_germany.2.a": {
+  "en": "Austria can have its independence back.",
+  "ru": "Пусть Австрия получит независимость обратно."
+ },
+ "te_ls_germany.2.b": {
+  "en": "Give Austria its own government, under our protection.",
+  "ru": "Дать Австрии своё правительство под нашей защитой."
+ },
+ "te_ls_germany.2.c": {
+  "en": "Austria stays with us.",
+  "ru": "Австрия остаётся с нами."
+ },
+ "te_ls_germany.2.d": {
+  "en": "We have been told by the Allies of the last war that Austria may not be part of Germany. The demand sets no date and doesn't say what will follow if we refuse. Our diplomats think that a refusal would cost us most of the trust we have won back since 1945, among our neighbors as well.",
+  "ru": "Союзники по прошлой войне сообщили нам, что Австрия не может быть частью Германии. В требовании не назван срок и не сказано, что последует за отказом. Наши дипломаты считают, что отказ стоил бы нам большей части доверия, которое мы вернули с 1945 года, в том числе у соседей."
+ },
+ "te_ls_germany.2.f": {
+  "en": "The school atlas is ready for the printer except for page nine. The publisher has rung the education ministry twice to ask where the southern border goes. The first time he was told to wait until the government had met. The second time he was told that it had met, and to wait. He has sent the printers pages one to eight.",
+  "ru": "Школьный атлас готов к печати, кроме девятой страницы. Издатель дважды звонил в министерство просвещения и спрашивал, где проходит южная граница. В первый раз ему велели подождать, пока соберётся правительство. Во второй раз сказали, что оно уже собиралось, и велели ждать. Страницы с первой по восьмую он отправил в типографию."
+ },
+ "te_ls_germany.2.t": {
+  "en": "The Allies Want Austria Freed",
+  "ru": "Союзники требуют свободы для Австрии"
+ },
+ "te_ls_let_austria_go": {
+  "en": "Austria Given Up",
+  "ru": "Отказ от Австрии"
+ },
+ "te_ls_let_austria_go_desc": {
+  "en": "We promised Austria its independence during the war, and then let Germany keep it.",
+  "ru": "Во время войны мы обещали Австрии независимость, а потом позволили Германии оставить её себе."
+ },
+ "te_ls_occupation_statute": {
+  "en": "Occupation Statute",
+  "ru": "Оккупационный статут"
+ },
+ "te_ls_occupation_statute_desc": {
+  "en": "West Germany governs itself, but the United States, Britain and France decide about its army, its alliances and its atomic research.",
+  "ru": "Западная Германия управляет собой сама, но о её армии, союзах и атомных исследованиях решают Соединённые Штаты, Великобритания и Франция."
+ },
+ "te_ls_treaty_guarantee": {
+  "en": "The Guarantee of West Germany",
+  "ru": "Гарантия Западной Германии"
+ },
+ "te_ls_treaty_troops": {
+  "en": "The Allied Troops in West Germany",
+  "ru": "Союзные войска в Западной Германии"
+ },
+ "te_ls_tt_austria_freed": {
+  "en": "Austria becomes an independent country with all the Austrian land we hold.",
+  "ru": "Австрия становится независимой страной со всеми австрийскими землями, которыми мы владеем."
+ },
+ "te_ls_tt_austria_subject": {
+  "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
+  "ru": "Австрия становится нашим [Concept('concept_protectorate','протекторатом')] со всеми австрийскими землями, которыми мы владеем."
+ },
+ "te_ls_tt_free_austria": {
+  "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
+  "ru": "Мы требуем, чтобы страна [SCOPE.sCountry('te_ls_germany').GetName] отказалась от своих австрийских земель. Ответ последует в течение месяца. Отказ будет стоить ей #b 30#! ед. [Concept('concept_infamy','дурной славы')]."
+ },
+ "te_ls_under_four_powers": {
+  "en": "Watched by Four Powers",
+  "ru": "Под надзором четырёх держав"
+ },
+ "te_ls_under_four_powers_desc": {
+  "en": "The powers that defeated Germany in 1945 kept the last word on its borders. Few Germans expect to govern themselves soon. If a German state takes land, its neighbors will remember it for longer.",
+  "ru": "Державы, разгромившие Германию в 1945 году, оставили за собой последнее слово о её границах. Мало кто из немцев рассчитывает скоро получить самоуправление. Если немецкое государство захватит земли, соседи будут помнить это дольше."
+ }
+}

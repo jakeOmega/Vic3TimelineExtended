@@ -1073,6 +1073,8 @@ class LandmarkCasesTest(unittest.TestCase):
         self.assertIn("te_jud_landmark_voided_election", _block(on_actions, "on_election_campaign_end"))
         activated = _block(on_actions, "te_jud_law_activated")
         self.assertIn("trigger_event = { id = te_judiciary_events.8 days = 14 }", activated)
+        # Not for the regimes that history puts in place on the start date
+        self.assertRegex(activated, r"limit = \{\s*te_past_start_date = yes\s*OR = \{\s*type = law_type:law_autocracy")
 
     def test_the_otsu_power_is_never_a_player(self):
         event = _block(_read(EVENTS), "te_judiciary_events.31")

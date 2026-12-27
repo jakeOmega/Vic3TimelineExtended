@@ -1,0 +1,813 @@
+﻿namespace = te_asia46
+
+# Malaya, 1946 to 1957: the union the Malays refused, the Emergency and independence. The Emergency is a contest with a bar,
+# as Greece is, and not a war of the game's own (common/scripted_effects/te_asia46_malaya.txt). Whoever governs Malaya fights
+# it: Britain, and Malaya itself from its independence on.
+# Sources and odds: docs/asia_method.md.
+
+# Britain, May 1946: the Malays refuse the Malayan Union
+te_asia46.50 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.50.t
+	desc = te_asia46.50.d
+	flavor = te_asia46.50.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_tensions.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Malaya is no longer British
+		c:GBR ?= this
+		te_asia46_holds_malaya = yes
+	}
+
+	option = {
+		name = te_asia46.50.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_federation
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_form value = 1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:malay value = 0.15 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:min value = 0.05 }
+			add_radicals_in_state = { culture = cu:yue value = 0.05 }
+			add_radicals_in_state = { culture = cu:hakka value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.50.b
+		custom_tooltip = te_asia46_tt_union_of_citizens
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_form value = 2 }
+			set_global_variable = { name = te_asia46_malaya_citizens value = 1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:malay value = 0.25 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:min value = 0.15 }
+			add_loyalists_in_state = { culture = cu:yue value = 0.15 }
+			add_loyalists_in_state = { culture = cu:hakka value = 0.15 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.50.c
+		custom_tooltip = te_asia46_tt_date_promised
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_form value = 3 }
+			set_global_variable = { name = te_asia46_malaya_date value = 1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, June 1948: three planters are shot near Sungai Siput
+te_asia46.51 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.51.t
+	desc = te_asia46.51.d
+	flavor = te_asia46.51.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Malaya is no longer British
+		c:GBR ?= this
+		te_asia46_holds_malaya = yes
+		NOT = { has_global_variable = te_asia46_malaya }
+	}
+
+	option = {
+		name = te_asia46.51.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_emergency_2
+		hidden_effect = {
+			te_asia46_begin_emergency = { EFFORT = 2 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.51.b
+		custom_tooltip = te_asia46_tt_emergency_1
+		hidden_effect = {
+			te_asia46_begin_emergency = { EFFORT = 1 }
+			set_global_variable = { name = te_asia46_malaya_hearts value = 1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:min value = 0.05 }
+			add_loyalists_in_state = { culture = cu:yue value = 0.05 }
+			add_loyalists_in_state = { culture = cu:hakka value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.51.c
+		custom_tooltip = te_asia46_tt_emergency_3
+		hidden_effect = {
+			te_asia46_begin_emergency = { EFFORT = 3 }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_jungle_brigades }
+		add_modifier = { name = te_asia46_jungle_brigades months = 24 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, December 1948: Batang Kali
+te_asia46.52 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.52.t
+	desc = te_asia46.52.d
+	flavor = te_asia46.52.f
+
+	event_image = { texture = "gfx/event_pictures/wartime_atrocity_evidence.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the emergency is over
+		c:GBR ?= this
+		te_asia46_holds_malaya = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	option = {
+		name = te_asia46.52.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_shame
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_shame value = 1 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.52.b
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:min value = 0.1 }
+			add_loyalists_in_state = { culture = cu:yue value = 0.1 }
+			add_loyalists_in_state = { culture = cu:hakka value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.52.c
+		custom_tooltip = te_asia46_tt_shame_short
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_shame value = 1 days = 540 }
+		}
+		te_asia46_pay = { SHARE = 0.0005 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Britain, April 1950: General Briggs's plan
+te_asia46.53 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.53.t
+	desc = te_asia46.53.d
+	flavor = te_asia46.53.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the emergency is over
+		c:GBR ?= this
+		te_asia46_holds_malaya = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	option = {
+		name = te_asia46.53.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_villages
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_villages value = 1 }
+		}
+		te_asia46_pay = { SHARE = 0.002 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:min value = 0.15 }
+			add_radicals_in_state = { culture = cu:yue value = 0.15 }
+			add_radicals_in_state = { culture = cu:hakka value = 0.15 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.53.b
+		custom_tooltip = te_asia46_tt_villages_and_hearts
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_villages value = 1 }
+			set_global_variable = { name = te_asia46_malaya_hearts value = 1 }
+		}
+		te_asia46_pay = { SHARE = 0.006 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.53.c
+		custom_tooltip = te_asia46_tt_malaya_effort_up
+		hidden_effect = {
+			te_asia46_malaya_effort_up = yes
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_jungle_brigades }
+		add_modifier = { name = te_asia46_jungle_brigades months = 24 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain, October 1951: the High Commissioner is killed on the road
+te_asia46.54 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.54.t
+	desc = te_asia46.54.d
+	flavor = te_asia46.54.f
+
+	event_image = { texture = "gfx/event_pictures/terrorist_attack_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the emergency is over
+		c:GBR ?= this
+		te_asia46_holds_malaya = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	option = {
+		name = te_asia46.54.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_hearts
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_hearts value = 1 }
+		}
+		add_modifier = { name = te_asia46_one_man_in_charge months = 24 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.54.b
+		custom_tooltip = te_asia46_tt_citizens
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_citizens value = 1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:malay value = 0.1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:min value = 0.1 }
+			add_loyalists_in_state = { culture = cu:yue value = 0.1 }
+			add_loyalists_in_state = { culture = cu:hakka value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.54.c
+		custom_tooltip = te_asia46_tt_malaya_effort_down
+		hidden_effect = {
+			te_asia46_malaya_effort_down = yes
+		}
+		add_modifier = { name = te_asia46_troops_come_home months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, April 1952: the town that would not talk
+te_asia46.55 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.55.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.55.d_citizens
+				trigger = { has_global_variable = te_asia46_malaya_citizens }
+			}
+			desc = te_asia46.55.d
+		}
+	}
+	flavor = te_asia46.55.f
+
+	event_image = { texture = "gfx/event_pictures/humanitarian_camp_tents.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the emergency is over
+		c:GBR ?= this
+		te_asia46_holds_malaya = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	option = {
+		name = te_asia46.55.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_malaya_up_4
+		hidden_effect = {
+			change_global_variable = { name = te_asia46_malaya_hold add = 4 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:min value = 0.1 }
+			add_radicals_in_state = { culture = cu:yue value = 0.1 }
+			add_radicals_in_state = { culture = cu:hakka value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.55.b
+		trigger = { NOT = { has_global_variable = te_asia46_malaya_citizens } }
+		custom_tooltip = te_asia46_tt_citizens
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_citizens value = 1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:malay value = 0.1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:min value = 0.1 }
+			add_loyalists_in_state = { culture = cu:yue value = 0.1 }
+			add_loyalists_in_state = { culture = cu:hakka value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.55.c
+		custom_tooltip = te_asia46_tt_malaya_up_2
+		hidden_effect = {
+			change_global_variable = { name = te_asia46_malaya_hold add = 2 }
+		}
+		te_asia46_pay = { SHARE = 0.001 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Britain, July 1955: the Alliance has won 51 seats of 52
+te_asia46.56 = {
+	type = country_event
+	placement = ROOT
+
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.56.t_again
+				trigger = { has_global_variable = te_asia46_malaya_asked_again }
+			}
+			desc = te_asia46.56.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.56.d_again
+				trigger = { has_global_variable = te_asia46_malaya_asked_again }
+			}
+			desc = te_asia46.56.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.56.f_again
+				trigger = { has_global_variable = te_asia46_malaya_asked_again }
+			}
+			desc = te_asia46.56.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/election_night_results.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] the monthly check tests the same when it queues this; cancels if Malaya is no longer British
+		c:GBR ?= this
+		te_asia46_holds_malaya = yes
+		NOT = { has_global_variable = te_asia46_malaya_question }
+	}
+
+	option = {
+		name = te_asia46.56.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_date_1957
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_question value = 1 }
+			set_global_variable = { name = te_asia46_malaya_date value = 1 }
+			set_global_variable = { name = te_asia46_malaya_waits value = 1 days = 740 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { value = 0.2 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.56.b
+		custom_tooltip = {
+			text = te_asia46_tt_malaya_free
+			te_asia46_free_malaya = yes
+		}
+		change_infamy = -5
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.56.c
+		trigger = { global_var:te_asia46_malaya ?= 1 }
+		custom_tooltip = te_asia46_tt_after_the_war
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_question value = 2 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { value = 0.15 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_asia46.56.e
+		custom_tooltip = te_asia46_tt_malaya_stays
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_question value = 3 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { value = 0.4 }
+		}
+		change_infamy = 5
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Whoever governs Malaya, December 1955: Chin Peng at Baling
+te_asia46.57 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.57.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.57.d_gbr
+				trigger = { c:GBR ?= this }
+			}
+			desc = te_asia46.57.d
+		}
+	}
+	flavor = te_asia46.57.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the emergency is over
+		te_asia46_malaya_holder = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	option = {
+		name = te_asia46.57.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_malaya_up_6
+		hidden_effect = {
+			change_global_variable = { name = te_asia46_malaya_hold add = 6 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_asia46.57.b
+		custom_tooltip = te_asia46_tt_malaya_settled
+		hidden_effect = {
+			te_asia46_close_malaya = { RESULT = 3 }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_men_out_of_the_jungle }
+		add_modifier = { name = te_asia46_men_out_of_the_jungle months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_asia46.57.c
+		custom_tooltip = te_asia46_tt_malaya_up_12
+		hidden_effect = {
+			change_global_variable = { name = te_asia46_malaya_hold add = 12 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:min value = 0.15 }
+			add_radicals_in_state = { culture = cu:yue value = 0.15 }
+			add_radicals_in_state = { culture = cu:hakka value = 0.15 }
+		}
+		change_infamy = 3
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Whoever governs Malaya: the roads are cut
+te_asia46.58 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.58.t
+	desc = te_asia46.58.d
+	flavor = te_asia46.58.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the emergency is over
+		te_asia46_malaya_holder = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	option = {
+		name = te_asia46.58.a
+		default_option = yes
+		custom_tooltip = te_asia46_tt_malaya_lost
+		hidden_effect = {
+			te_asia46_malaya_falls = yes
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_asia46.58.b
+		trigger = { NOT = { has_global_variable = te_asia46_malaya_stood } }
+		custom_tooltip = te_asia46_tt_malaya_last_stand
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_stood value = 1 }
+			set_global_variable = { name = te_asia46_malaya_hold value = 20 }
+			set_global_variable = { name = te_asia46_malaya_effort value = 3 }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_jungle_brigades }
+		add_modifier = { name = te_asia46_jungle_brigades months = 24 }
+		te_asia46_pay = { SHARE = 0.004 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.58.c
+		custom_tooltip = te_asia46_tt_malaya_settled
+		hidden_effect = {
+			te_asia46_close_malaya = { RESULT = 3 }
+		}
+		te_ecw_drop_modifier = { NAME = te_asia46_men_out_of_the_jungle }
+		add_modifier = { name = te_asia46_men_out_of_the_jungle months = 36 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Whoever governs Malaya: the emergency is won
+te_asia46.59 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.59.t
+	desc = te_asia46.59.d
+	flavor = te_asia46.59.f
+
+	event_image = { texture = "gfx/event_pictures/military_disarmament_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_close_malaya has just set what this reads; cancels if Malaya has changed hands within three days
+		te_asia46_malaya_holder = yes
+		global_var:te_asia46_malaya_result ?= 1
+	}
+
+	option = {
+		name = te_asia46.59.a
+		default_option = yes
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { value = 0.2 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_asia46.59.b
+		add_modifier = { name = te_asia46_emergency_powers months = 36 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Malaya, its first day
+te_asia46.60 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_asia46.60.t
+	desc = te_asia46.60.d
+	flavor = te_asia46.60.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_asia46_new_malaya has just made the country; cancels if it is a subject by the next day
+		c:MLY ?= this
+		is_subject = no
+	}
+
+	option = {
+		name = te_asia46.60.a
+		default_option = yes
+		add_modifier = { name = te_asia46_three_parties months = 36 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:min value = 0.1 }
+			add_loyalists_in_state = { culture = cu:yue value = 0.1 }
+			add_loyalists_in_state = { culture = cu:hakka value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_asia46.60.b
+		add_modifier = { name = te_asia46_malay_places months = 36 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { culture = cu:malay value = 0.2 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_radicals_in_state = { culture = cu:min value = 0.1 }
+			add_radicals_in_state = { culture = cu:yue value = 0.1 }
+			add_radicals_in_state = { culture = cu:hakka value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_asia46.60.c
+		te_asia46_pay = { SHARE = 0.02 }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { value = 0.15 }
+		}
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Britain, two days after Malaya's independence: the treaty that kept its troops there
+te_asia46.61 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				c:GBR ?= this
+				c:MLY ?= {
+					is_subject = no
+					te_ecw_is_communist = no
+					NOT = { has_war_with = c:GBR }
+				}
+			}
+			te_asia46_british_treaty = yes
+		}
+	}
+}

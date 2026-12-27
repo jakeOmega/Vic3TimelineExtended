@@ -1,0 +1,23 @@
+﻿# India and Pakistan at war over Kashmir (docs/asia_method.md). Only te_asia46_kashmir_open_war opens it. The attacker's goal
+# is the type's own; the other's, the same goal the other way, is added as the play is created
+dp_te_asia46_kashmir_war = {
+	war_goal = te_asia46_all_kashmir
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+	add_infamy_for_starting_target_wargoals = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	texture = "gfx/interface/icons/war_goals/unification.dds"
+	selectable_in_lens = { always = no }
+
+	possible = {
+		te_asia46_kashmir_party = yes
+		scope:target_country = { te_asia46_kashmir_party = yes }
+	}
+
+	ai_acceptance_max = 0
+
+	on_weekly_pulse = { }
+	on_war_begins = { }
+	on_war_end = { }
+}

@@ -1,0 +1,67 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md)
+
+# What a month does to the talks. The journal entry lists the same terms
+te_vietnam_drift = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_vietnam_admiral }
+		subtract = 2
+	}
+	if = {
+		limit = { has_global_variable = te_vietnam_militias }
+		subtract = 1
+	}
+	if = {
+		limit = {
+			exists = c:FRA
+			exists = c:VNM
+		}
+		if = {
+			limit = { c:FRA = { te_vietnam_left_in_office = yes } }
+			add = 1
+		}
+		if = {
+			limit = { c:FRA = { te_vietnam_generals_in_office = yes } }
+			subtract = 1
+		}
+		if = {
+			limit = { c:FRA = { c:VNM = { relations:prev >= 20 } } }
+			add = 1
+		}
+		else_if = {
+			limit = { c:FRA = { c:VNM = { relations:prev <= -40 } } }
+			subtract = 1
+		}
+	}
+}
+
+# Country scope: rice for Tonkin, from France
+te_vietnam_rice = {
+	value = gdp
+	multiply = 0.001
+	max = 2000000
+}
+
+te_vietnam_rice_cost = {
+	value = te_vietnam_rice
+	multiply = -1
+}
+
+# Country scope: two years of arms or money for one side of the war
+te_vietnam_aid = {
+	value = gdp
+	multiply = 0.002
+	max = 5000000
+}
+
+te_vietnam_aid_cost = {
+	value = te_vietnam_aid
+	multiply = -1
+}
+
+# Any scope: what France gets of te_vietnam_aid when America pays
+te_vietnam_american_aid = {
+	value = c:USA.gdp
+	multiply = 0.002
+	max = 5000000
+}

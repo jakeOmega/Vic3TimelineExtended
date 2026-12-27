@@ -75,6 +75,15 @@ For measuring, never for players. They stay off in a release.
 | Private Actors movement host | Makes nearly every movement type an actor, for a soak | `te_pa_ma_debug_on` |
 | Private Actors container host | Gives every country one debug actor, for a soak | `te_pa_ca_debug_on` |
 
+## Hooks for another start date
+
+Always no in this mod, and not candidates for switching on. A companion mod with another start date answers them by replacing `te_start_date_triggers.txt`.
+
+| Hook | What a yes does | Switch |
+|---|---|---|
+| A subject with a settlement to come | The AI's monthly review doesn't free it before the event that decides its future | `te_awaits_scripted_settlement` |
+| Land whose war of independence events tell | The general rules start no second rising there | `te_state_awaits_scripted_settlement` |
+
 ## Retired, kept so that saves load
 
 Not candidates for switching on.

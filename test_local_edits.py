@@ -139,6 +139,37 @@ class DeployTest(FolderCase):
         self.assertIn("`gone = yes` is there 0 times", run.stderr)
         self.assertEqual(list(self.target.iterdir()), [])
 
+    def add_the_1946_start(self):
+        """The 1946 start's builder as deploy.sh calls it: a stand-in for all but the refusal."""
+        self.put(self.repo / "companions/late_start_1946/tools/build_mod.py",
+                 "import pathlib, sys\n"
+                 "out, flag, into = sys.argv[1:]\n"
+                 "assert flag == '--into'\n"
+                 "if (pathlib.Path(into) / 'save.v3').exists(): sys.exit('not this mod')\n"
+                 "(pathlib.Path(out) / 'common').mkdir(parents=True, exist_ok=True)\n"
+                 "(pathlib.Path(out) / 'common/s.txt').write_text('start = 1946')\n")
+        return self.target.parent / "TE_1946Start"
+
+    def test_the_1946_start_goes_beside_the_main_mod(self):
+        start = self.add_the_1946_start()
+        run = self.deploy()
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("common/s.txt", run.stdout)
+        self.assertFalse(start.exists())
+        self.put(start / "common/gone.txt", "old")
+        run = self.deploy("--apply")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual([path.name for path in (start / "common").iterdir()], ["s.txt"])
+        self.assertFalse((self.target / "companions").exists())
+
+    def test_a_folder_in_the_1946_starts_place_stops_the_deploy(self):
+        start = self.add_the_1946_start()
+        self.put(start / "save.v3", "x")
+        run = self.deploy("--apply")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertTrue((start / "save.v3").exists())
+        self.assertEqual(list(self.target.iterdir()), [])
+
 
 if __name__ == "__main__":
     unittest.main()

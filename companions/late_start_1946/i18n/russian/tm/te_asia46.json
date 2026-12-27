@@ -1,0 +1,2342 @@
+{
+ "MLY": {
+  "en": "Malaya",
+  "ru": "Малайя"
+ },
+ "MLY_ADJ": {
+  "en": "Malayan",
+  "ru": "малайский"
+ },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "ru": "Война за Кашмир"
+ },
+ "dp_te_asia46_kashmir_war_desc": {
+  "en": "India and Pakistan each say that Kashmir is theirs.",
+  "ru": "И Индия, и Пакистан заявляют, что Кашмир принадлежит им."
+ },
+ "je_te_asia46_kashmir": {
+  "en": "Kashmir",
+  "ru": "Кашмир"
+ },
+ "je_te_asia46_kashmir_line_conclusion_desc": {
+  "en": "A line divides Kashmir. Neither side calls it a border.",
+  "ru": "Кашмир разделён чертой. Ни одна из сторон не называет её границей."
+ },
+ "je_te_asia46_kashmir_other_conclusion_desc": {
+  "en": "The quarrel over Kashmir ended in another way.",
+  "ru": "Спор о Кашмире разрешился иначе."
+ },
+ "je_te_asia46_kashmir_ours_conclusion_desc": {
+  "en": "All of Kashmir is ours.",
+  "ru": "Весь Кашмир наш."
+ },
+ "je_te_asia46_kashmir_reason": {
+  "en": "India and Pakistan both claim Kashmir. While they fight over it in the hills, the bar shows India's hold on the state. In a month it moves by 2 points for each step between India's effort and Pakistan's, and by 1 point in winter, when the passes are shut. A cease-fire draws a line that depends on the bar.",
+  "ru": "И Индия, и Пакистан притязают на Кашмир. Пока они воюют за него в горах, шкала показывает контроль Индии над княжеством. За месяц она сдвигается на 2 пункта за каждую ступень разницы между усилиями Индии и Пакистана, а зимой, когда перевалы закрыты, — на 1 пункт. При прекращении огня проводится черта, положение которой зависит от шкалы."
+ },
+ "je_te_asia46_kashmir_status_asked": {
+  "en": "A cease-fire was offered within the last eight months. India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "ru": "Прекращение огня предлагали в течение последних восьми месяцев. Усилия Индии: #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!, Пакистана: #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!."
+ },
+ "je_te_asia46_kashmir_status_start": {
+  "en": "India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "ru": "Усилия Индии: #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!, Пакистана: #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!."
+ },
+ "je_te_asia46_kashmir_status_vote": {
+  "en": "The fighting has stopped, and Kashmir is getting ready to vote. The winner takes all of it.",
+  "ru": "Бои прекратились, и Кашмир готовится голосовать. Победитель получает его целиком."
+ },
+ "je_te_asia46_kashmir_status_war": {
+  "en": "India and Pakistan are at war. The bar no longer counts, and the peace decides who gets Kashmir.",
+  "ru": "Индия и Пакистан находятся в состоянии войны. Шкала больше не учитывается, и судьбу Кашмира решит мир."
+ },
+ "je_te_asia46_kashmir_theirs_conclusion_desc": {
+  "en": "Kashmir has gone to the other side.",
+  "ru": "Кашмир достался другой стороне."
+ },
+ "je_te_asia46_malaya": {
+  "en": "The Malayan Emergency",
+  "ru": "Чрезвычайное положение в Малайе"
+ },
+ "je_te_asia46_malaya_handed_conclusion_desc": {
+  "en": "Malaya is independent, and the Emergency is its own affair now.",
+  "ru": "Малайя независима, и чрезвычайное положение теперь её собственное дело."
+ },
+ "je_te_asia46_malaya_lost_conclusion_desc": {
+  "en": "The guerrillas have marched into Kuala Lumpur.",
+  "ru": "Партизаны вступили в Куала-Лумпур."
+ },
+ "je_te_asia46_malaya_other_conclusion_desc": {
+  "en": "The Emergency ended in another way.",
+  "ru": "Чрезвычайное положение закончилось иначе."
+ },
+ "je_te_asia46_malaya_reason": {
+  "en": "Communist guerrillas fight the government of Malaya from the jungle. The bar shows the government's hold on the country. At 95 it has won, and at 5 it is about to lose. Each month the hold falls by 2 and rises by 1 for each step of effort. Guarded villages, citizenship, a date for independence and good government raise it faster. A Communist China across the sea lowers it by 1, and from 1960 on the guerrillas run out of men and it rises by 1.",
+  "ru": "Партизаны-коммунисты сражаются с правительством Малайи из джунглей. Шкала показывает контроль правительства над страной. При 95 оно победило, а при 5 близко к поражению. Каждый месяц контроль падает на 2 и растёт на 1 за каждую ступень усилий. Охраняемые деревни, гражданство, дата независимости и хорошее управление повышают его быстрее. Коммунистический Китай за морем снижает его на 1, а с 1960 г. у партизан кончаются люди, и он растёт на 1."
+ },
+ "je_te_asia46_malaya_settled_conclusion_desc": {
+  "en": "The guerrillas have come out of the jungle, and their party is legal.",
+  "ru": "Партизаны вышли из джунглей, а их партия легальна."
+ },
+ "je_te_asia46_malaya_status_high": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas are short of rice and lose more men than they can find.",
+  "ru": "Уровень усилий: #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Партизанам не хватает риса, а людей они теряют больше, чем могут найти."
+ },
+ "je_te_asia46_malaya_status_low": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas move as they like in most of the country.",
+  "ru": "Уровень усилий: #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Партизаны свободно передвигаются по большей части страны."
+ },
+ "je_te_asia46_malaya_status_start": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Neither side is winning yet.",
+  "ru": "Уровень усилий: #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Пока ни одна из сторон не побеждает."
+ },
+ "je_te_asia46_malaya_won_conclusion_desc": {
+  "en": "The guerrillas are beaten, and the Emergency is over.",
+  "ru": "Партизаны разбиты, чрезвычайное положение окончено."
+ },
+ "je_te_asia46_occupation": {
+  "en": "The Occupation of Japan",
+  "ru": "Оккупация Японии"
+ },
+ "je_te_asia46_occupation_other_conclusion_desc": {
+  "en": "The occupation ended without a treaty.",
+  "ru": "Оккупация закончилась без договора."
+ },
+ "je_te_asia46_occupation_peace_conclusion_desc": {
+  "en": "The peace treaty has taken effect, and Japan governs itself.",
+  "ru": "Мирный договор вступил в силу, и Япония сама управляет собой."
+ },
+ "je_te_asia46_occupation_reason": {
+  "en": "American officers have governed Japan through its own ministers since the surrender of 1945. The occupation ends when the two have signed a peace treaty and it has taken effect. The question comes before the United States in 1951, and either side can bring it up from 1947.",
+  "ru": "С самой капитуляции 1945 г. американские офицеры управляют Японией через её собственных министров. Оккупация закончится, когда обе стороны подпишут мирный договор и он вступит в силу. Вопрос поступит на рассмотрение страны Соединённые Штаты в 1951 г., а поднять его любая из сторон может с 1947."
+ },
+ "je_te_asia46_occupation_refused_conclusion_desc": {
+  "en": "The Americans have told us that their army will stay and that there will be no treaty.",
+  "ru": "Американцы сообщили нам, что их армия останется и что договора не будет."
+ },
+ "je_te_asia46_occupation_status_later": {
+  "en": "The peace treaty has been put off for now.",
+  "ru": "Мирный договор пока отложен."
+ },
+ "je_te_asia46_occupation_status_peace": {
+  "en": "The occupation has been told to finish, and a treaty is being drafted.",
+  "ru": "Оккупационным властям велено заканчивать, и готовится проект договора."
+ },
+ "je_te_asia46_occupation_status_rebuild": {
+  "en": "The occupation is there to get Japan's industry going again.",
+  "ru": "Задача оккупации — вновь запустить промышленность Японии."
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "ru": "Оккупация продолжает реформы и дробит крупные компании."
+ },
+ "je_te_asia46_occupation_status_signed": {
+  "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
+  "ru": "Мирный договор подписан. Он вступит в силу, когда его ратифицирует достаточное число правительств, примерно через семь месяцев после подписания."
+ },
+ "je_te_asia46_occupation_status_start": {
+  "en": "The occupation is at work on Japan's laws, its land and its great companies.",
+  "ru": "Оккупационные власти занимаются законами Японии, её землёй и крупными компаниями."
+ },
+ "je_te_asia46_occupation_stays_conclusion_desc": {
+  "en": "We have told Japan that our army will stay and that there will be no treaty.",
+  "ru": "Мы сообщили Японии, что наша армия останется и что договора не будет."
+ },
+ "te_asia46.1.a": {
+  "en": "Hand them our draft, and give them a few days.",
+  "ru": "Вручить им наш проект и дать несколько дней."
+ },
+ "te_asia46.1.b": {
+  "en": "It is their constitution. Let the cabinet write it.",
+  "ru": "Это их конституция. Пусть пишет кабинет."
+ },
+ "te_asia46.1.c": {
+  "en": "No emperor at all. Japan will be a republic.",
+  "ru": "Никакого императора. Япония станет республикой."
+ },
+ "te_asia46.1.d": {
+  "en": "Japan's cabinet has sent us its changes to the constitution of 1889. The emperor would still stand above the law, and the army's old rights are struck out in one line that could be put back in another. General MacArthur's staff have written a draft of their own in a week. Parliament would be the highest power, the emperor a symbol, and women the equals of men, and one article gives up war. The generals' lawyers are not sure that an occupying army may do this.",
+  "ru": "Японский кабинет прислал нам свои поправки к конституции 1889 года. Император по-прежнему стоял бы над законом, а старые права армии вычеркнуты одной строкой, которую легко вернуть другой. Штаб генерала Макартура за неделю написал собственный проект. Высшей властью стал бы парламент, император — символом, женщины — равными мужчинам, а одна статья отказывается от войны. Юристы генерала не уверены, что оккупационной армии это дозволено."
+ },
+ "te_asia46.1.f": {
+  "en": "The ballroom on the sixth floor had been cut up with screens, and behind each screen three or four officers were writing a chapter. The youngest of them had grown up in Tokyo. On Monday she had taken a jeep around the city's libraries and signed for every constitution that they had, from a different library each time so that nobody would ask why. By Thursday the Weimar one had coffee on it. \\\"How many rights can a woman have before the colonel notices?\\\" said the man at the next desk. She was typing and did not look up. \\\"I have got to twenty-one,\\\" she said.",
+  "ru": "Бальный зал на шестом этаже перегородили ширмами, и за каждой ширмой три-четыре офицера писали свою главу. Самая молодая из них выросла в Токио. В понедельник она объехала на джипе городские библиотеки и под расписку набрала все конституции, какие там были, каждый раз из другой библиотеки, чтобы никто не спросил зачем. К четвергу на веймарской красовались следы кофе. «Сколько прав может быть у женщины, прежде чем полковник заметит?» — спросил сосед по столу. Она печатала и не поднимала глаз. «Я дошла до двадцати одного», — ответила она."
+ },
+ "te_asia46.1.t": {
+  "en": "A Constitution for Japan",
+  "ru": "Конституция для Японии"
+ },
+ "te_asia46.10.a": {
+  "en": "Take every order they have, day shift and night shift.",
+  "ru": "Брать все заказы, в дневную смену и в ночную."
+ },
+ "te_asia46.10.b": {
+  "en": "Share the orders out among the small workshops.",
+  "ru": "Распределить заказы по мелким мастерским."
+ },
+ "te_asia46.10.c": {
+  "en": "Trucks and blankets, yes. No shells and no napalm.",
+  "ru": "Грузовики и одеяла — да. Снаряды и напалм — нет."
+ },
+ "te_asia46.10.d": {
+  "en": "The armies in Korea need trucks, sandbags, blankets, barbed wire and shells, and we are the nearest country that makes them. American officers are going from factory to factory with order forms, and they pay in dollars. The motor works were about to close last month, and now they are hiring. The unions say that the men are on double shifts for the same pay. Some of the orders are for napalm tanks, and the workers know what those are for.",
+  "ru": "Армиям в Корее нужны грузовики, мешки для песка, одеяла, колючая проволока и снаряды, а мы — ближайшая страна, которая всё это производит. Американские офицеры ходят с бланками заказов с завода на завод и платят долларами. Месяц назад моторный завод собирался закрываться, а теперь набирает людей. Профсоюзы говорят, что рабочие стоят две смены за прежнюю плату. Часть заказов — на баки для напалма, и рабочие знают, для чего они."
+ },
+ "te_asia46.10.f": {
+  "en": "Remarks heard at the gate of a motor works in Aichi, at the change of shift.\\n\\n\\\"Last spring they called out the names of the ones who were to go. Now they stop you in the street and ask if your cousin can weld.\\\"\\n\\n\\\"A thousand trucks. I have never seen a thousand of anything.\\\"\\n\\n\\\"My cousin's husband is in Pusan. He writes that it rains, and that the trucks are good.\\\"\\n\\n\\\"I will sleep on Sunday.\\\"\\n\\n\\\"The shop has fish again. She asked if I wanted the head as well, and I took it.\\\"",
+  "ru": "Разговоры у проходной моторного завода в Айти при пересменке.\\n\\n«Прошлой весной выкликали фамилии тех, кому уходить. Теперь останавливают на улице и спрашивают, не умеет ли ваш двоюродный брат варить».\\n\\n«Тысяча грузовиков. Я в жизни не видел тысячу чего бы то ни было».\\n\\n«Муж моей двоюродной сестры в Пусане. Пишет, что идут дожди, а грузовики хорошие».\\n\\n«Высплюсь в воскресенье».\\n\\n«В лавке снова есть рыба. Хозяйка спросила, взять ли и голову, и я взял»."
+ },
+ "te_asia46.10.t": {
+  "en": "Orders from Korea",
+  "ru": "Заказы из Кореи"
+ },
+ "te_asia46.11.a": {
+  "en": "Peace, with a pact and our bases.",
+  "ru": "Мир, с пактом и нашими базами."
+ },
+ "te_asia46.11.b": {
+  "en": "Peace, and we take our soldiers home.",
+  "ru": "Мир, и мы забираем солдат домой."
+ },
+ "te_asia46.11.c": {
+  "en": "Not yet. Two more years.",
+  "ru": "Ещё рано. Два года."
+ },
+ "te_asia46.11.d": {
+  "en": "Our army still governs Japan. Our diplomats say that people who are kept waiting for peace too long begin to hate the guest. They have a draft that asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ru": "Наша армия всё ещё правит Японией. Наши дипломаты говорят, что те, кто слишком долго ждёт мира, начинают ненавидеть гостя. У них есть проект, не требующий репараций и не ограничивающий японскую торговлю. Объединённый комитет начальников штабов подпишет, только если базы останутся, а к договору приложат пакт. Москва и часть японских политиков хотят нейтральной Японии без единого иностранного солдата. Окинава останется в наших руках при любом решении."
+ },
+ "te_asia46.11.d_again": {
+  "en": "We put off peace with Japan once and said that we would come back to it. Since then there has been a meeting outside our headquarters every week. The draft has not changed. It asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Others would leave Japan neutral, with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ru": "Однажды мы уже отложили мир с Японией и сказали, что вернёмся к нему. С тех пор у нашего штаба каждую неделю идёт митинг. Проект не изменился. Он не требует репараций и не ограничивает японскую торговлю. Объединённый комитет начальников штабов подпишет, только если базы останутся, а к договору приложат пакт. Другие предлагают оставить Японию нейтральной, без единого иностранного солдата. Окинава останется в наших руках при любом решении."
+ },
+ "te_asia46.11.d_korea": {
+  "en": "Our army still governs Japan, and our planes fly to Korea from its airfields. Our diplomats say that this is the time to make peace, while Japan has a reason to want us there. Their draft asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ru": "Наша армия всё ещё правит Японией, а наши самолёты летают в Корею с её аэродромов. Наши дипломаты говорят, что сейчас самое время заключить мир, пока у Японии есть причина хотеть нашего присутствия. Их проект не требует репараций и не ограничивает японскую торговлю. Объединённый комитет начальников штабов подпишет, только если базы останутся, а к договору приложат пакт. Москва и часть японских политиков хотят нейтральной Японии без единого иностранного солдата. Окинава останется в наших руках при любом решении."
+ },
+ "te_asia46.11.e": {
+  "en": "Never. Japan stays under our command.",
+  "ru": "Никогда. Япония останется под нашим командованием."
+ },
+ "te_asia46.11.f": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nThe two Chinas each say that they will come if the other does not. The British will invite neither, and we have agreed.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "ru": "Заметки о рассадке в оперном театре Сан-Франциско, если до этого дойдёт:\\n\\nДелегации сидят по английскому алфавиту. Поэтому Япония окажется между Италией и Лаосом, если приедет Италия, что ещё не решено.\\nОба Китая заявляют, что приедут, если не приедет другой. Британцы не пригласят ни одного, и мы согласились.\\nИндия написала, что участвовать не будет и заключит мир сама.\\nЯпонская речь записана на свитке длиной во всю комнату и будет прочитана по-японски. Просьба предупредить рабочих сцены, чтобы его не убрали.\\nВ пятницу дают оперу, и декорации нужно вернуть к этому времени."
+ },
+ "te_asia46.11.f_one_china": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nChina says that it will bring sixty people. We have written back that there are forty chairs.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "ru": "Заметки о рассадке в оперном театре Сан-Франциско, если до этого дойдёт:\\n\\nДелегации сидят по английскому алфавиту. Поэтому Япония окажется между Италией и Лаосом, если приедет Италия, что ещё не решено.\\nКитай сообщает, что привезёт шестьдесят человек. Мы ответили, что стульев сорок.\\nИндия написала, что участвовать не будет и заключит мир сама.\\nЯпонская речь записана на свитке длиной во всю комнату и будет прочитана по-японски. Просьба предупредить рабочих сцены, чтобы его не убрали.\\nВ пятницу дают оперу, и декорации нужно вернуть к этому времени."
+ },
+ "te_asia46.11.t": {
+  "en": "A Treaty with Japan",
+  "ru": "Договор с Японией"
+ },
+ "te_asia46.12.a": {
+  "en": "Sign both. We will have our country back.",
+  "ru": "Подписать оба. Мы получим страну назад."
+ },
+ "te_asia46.12.b": {
+  "en": "Sign the peace and a pact, but no bases on our soil.",
+  "ru": "Подписать мир и пакт, но без баз на нашей земле."
+ },
+ "te_asia46.12.c": {
+  "en": "Peace with everyone, or no peace yet.",
+  "ru": "Мир со всеми — или пока без мира."
+ },
+ "te_asia46.12.d": {
+  "en": "The Americans are ready to make peace. Their treaty would end the occupation, ask for no reparations, and take away nothing that we have not lost already. There is a second paper to sign the same day. It lets them keep their soldiers in Japan, and it does not quite say that they must defend us. The Socialists have split over it. Some of our professors want no peace at all until the Soviet Union and China will sign one too.",
+  "ru": "Американцы готовы заключить мир. Их договор положил бы конец оккупации, не требует репараций и не отнимает ничего, что мы уже не потеряли. В тот же день нужно подписать вторую бумагу. Она позволяет им держать в Японии солдат и не вполне говорит, что они обязаны нас защищать. Социалисты из-за этого раскололись. Кое-кто из наших профессоров не хочет никакого мира, пока его не подпишут и Советский Союз с Китаем."
+ },
+ "te_asia46.12.f": {
+  "en": "The prime minister had asked for the text to be read aloud, and a secretary was reading it. At the second article somebody in the corridor dropped a tray. The secretary waited and went on. Formosa, the Kuriles, the southern half of Sakhalin. At each name the oldest of the ministers nodded slightly, as if somebody were being introduced to him. \\\"And the other one?\\\" said the prime minister. The secretary held it up. It was a single sheet with five articles on it. \\\"I will sign that one by myself,\\\" said the prime minister.",
+  "ru": "Премьер-министр попросил прочесть текст вслух, и секретарь читал. На второй статье кто-то в коридоре уронил поднос. Секретарь подождал и продолжил. Формоза, Курильские острова, южная половина Сахалина. При каждом названии старейший из министров слегка кивал, словно ему кого-то представляли. «А другая?» — спросил премьер-министр. Секретарь поднял её. Это был один лист с пятью статьями. «Эту я подпишу один», — сказал премьер-министр."
+ },
+ "te_asia46.12.t": {
+  "en": "Two Treaties",
+  "ru": "Два договора"
+ },
+ "te_asia46.13.a": {
+  "en": "Say what is wrong with it, and walk out.",
+  "ru": "Сказать, что в нём не так, и уйти."
+ },
+ "te_asia46.13.b": {
+  "en": "Sign. The islands are ours in any case.",
+  "ru": "Подписать. Острова всё равно наши."
+ },
+ "te_asia46.13.c": {
+  "en": "Refuse, and tell Tokyo what neutrality could bring.",
+  "ru": "Отказаться и сказать Токио, что даёт нейтралитет."
+ },
+ "te_asia46.13.d": {
+  "en": "The Americans have a treaty with Japan ready to sign, and they have asked us to come and sign it as well. It does not say that southern Sakhalin and the Kuriles are ours, only that Japan gives them up. China has not been asked at all. If we stay away nobody will hear our objections. If we go, the rules of procedure have been written so that no amendment can be moved.",
+  "ru": "У американцев готов к подписанию договор с Японией, и они пригласили нас приехать и тоже его подписать. В нём не сказано, что южный Сахалин и Курильские острова наши, — только то, что Япония от них отказывается. Китай не позвали вовсе. Если мы не приедем, наших возражений никто не услышит. Если приедем, то регламент составлен так, что ни одну поправку внести нельзя."
+ },
+ "te_asia46.13.f": {
+  "en": "To the ministry, from the delegation. We were met at the station by a band and by a large number of men in the same hat. The hall is an opera house. I asked for the floor on the first morning and was given it for one hour, and I used the hour. I moved that China be invited, and the chair ruled that the motion was out of order. I asked under which rule, and the chair read me the rule. It was adopted yesterday. The Poles and the Czechoslovaks spoke after me and were very good. Please advise by tonight if we are to be in our seats when the pens are handed out.",
+  "ru": "В министерство от делегации. На вокзале нас встретили оркестр и множество людей в одинаковых шляпах. Зал — оперный театр. В первое же утро я попросил слова, получил час и использовал этот час. Я предложил пригласить Китай, и председатель объявил, что предложение нарушает регламент. Я спросил, какое именно правило, и председатель мне его зачитал. Приняли его вчера. Поляки и чехословаки выступали после меня и были очень хороши. Просьба сообщить до вечера, следует ли нам быть на местах, когда будут раздавать перья."
+ },
+ "te_asia46.13.t": {
+  "en": "The Conference on Japan",
+  "ru": "Конференция по Японии"
+ },
+ "te_asia46.14.a": {
+  "en": "Let the purged men come back to work.",
+  "ru": "Пусть отстранённые вернутся к работе."
+ },
+ "te_asia46.14.b": {
+  "en": "Open the ports. We will live by trade.",
+  "ru": "Открыть порты. Будем жить торговлей."
+ },
+ "te_asia46.14.c": {
+  "en": "Make it a holiday, and send a wreath to Hiroshima.",
+  "ru": "Объявить праздник и послать венок в Хиросиму."
+ },
+ "te_asia46.14.d": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed. The Americans keep their bases under the pact that we signed, and they keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ru": "Договор вступил в силу, и Япония снова управляет собой сама. Штаб оккупационных войск закрыт. Американцы сохраняют базы по подписанному нами пакту и сохраняют Окинаву, где живёт почти миллион наших людей. Десятки тысяч человек, отстранённых от общественной жизни после капитуляции, просят вернуть им прежние места, и некоторые из них отлично знали своё дело."
+ },
+ "te_asia46.14.d_neutral": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The last American troopship has sailed, and no country has promised to defend us. The Americans keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ru": "Договор вступил в силу, и Япония снова управляет собой сама. Последний американский транспорт с войсками отплыл, и ни одна страна не обещала нас защищать. Американцы сохраняют Окинаву, где живёт почти миллион наших людей. Десятки тысяч человек, отстранённых от общественной жизни после капитуляции, просят вернуть им прежние места, и некоторые из них отлично знали своё дело."
+ },
+ "te_asia46.14.d_pact": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed, and the American soldiers are leaving. We have a pact with them and no bases. They keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ru": "Договор вступил в силу, и Япония снова управляет собой сама. Штаб оккупационных войск закрыт, и американские солдаты уезжают. У нас с ними пакт и никаких баз. Они сохраняют Окинаву, где живёт почти миллион наших людей. Десятки тысяч человек, отстранённых от общественной жизни после капитуляции, просят вернуть им прежние места, и некоторые из них отлично знали своё дело."
+ },
+ "te_asia46.14.f": {
+  "en": "At half past ten in the evening the announcer said that the treaty was now in force, and the orchestra played the anthem. In the bar behind the station nobody was sure if one stood up for it. An old man did, and then sat down again. The owner reached up and turned over the sign on the wall that said which nights were for Allied personnel. The other side of it was an advertisement for soy sauce from before the war. \\\"Leave that up,\\\" somebody said. \\\"Is it still a yen?\\\" \\\"It says ten sen.\\\" They looked at it for a while and went on with their drinks.",
+  "ru": "В половине одиннадцатого вечера диктор объявил, что договор вступил в силу, и оркестр заиграл гимн. В пивной за вокзалом никто не знал, надо ли вставать. Один старик встал, а потом сел обратно. Хозяин потянулся и перевернул на стене табличку, где было написано, по каким вечерам здесь обслуживают персонал союзников. На обороте оказалась довоенная реклама соевого соуса. «Оставь так», — сказал кто-то. «Он всё ещё стоит иену?» — «Тут написано десять сэнов». Они ещё немного посмотрели на неё и вернулись к выпивке."
+ },
+ "te_asia46.14.t": {
+  "en": "The Occupation Ends",
+  "ru": "Конец оккупации"
+ },
+ "te_asia46.15.a": {
+  "en": "The police did their duty. Clear the plaza.",
+  "ru": "Полиция исполнила долг. Очистить площадь."
+ },
+ "te_asia46.15.b": {
+  "en": "Open the plaza to them, and hear what they want.",
+  "ru": "Открыть им площадь и выслушать."
+ },
+ "te_asia46.15.c": {
+  "en": "Bring in the law against subversive groups.",
+  "ru": "Внести закон против подрывных организаций."
+ },
+ "te_asia46.15.d": {
+  "en": "Three days after the occupation ended, a crowd carrying placards against the American bases pushed past the police line and onto the plaza in front of the Imperial Palace. The police had forbidden the plaza to them. The police have used tear gas and pistols. Two people are dead, hundreds are hurt, and along the moat American cars are burning upside down. The marchers called it the People's Plaza. The government's lawyers have a law against subversive groups ready in a drawer.",
+  "ru": "Через три дня после конца оккупации толпа с плакатами против американских баз прорвала полицейскую цепь и вышла на площадь перед Императорским дворцом. Полиция запретила им там появляться. Полицейские пустили в ход слезоточивый газ и пистолеты. Двое убиты, сотни ранены, а вдоль рва горят перевёрнутые американские автомобили. Демонстранты называли это место Народной площадью. У юристов правительства в ящике стола лежит готовый закон против подрывных организаций."
+ },
+ "te_asia46.15.f": {
+  "en": "Statements taken in the evening.\\n\\n\\\"I had a flag, and then I had a stick with no flag on it. I do not remember in between.\\\"\\n\\n\\\"I am a policeman, and I also have a union card. Which one do you want to see?\\\"\\n\\n\\\"We only wanted to eat our lunch there. It is the only grass in the middle of Tokyo.\\\"\\n\\n\\\"The car was a Buick. It took nine of us to turn it over.\\\"\\n\\n\\\"I sell balloons. I have sold balloons on that corner since the war, and I would like to know who pays.\\\"",
+  "ru": "Показания, снятые вечером.\\n\\n«У меня был флаг, а потом у меня была палка без флага. Что было между, не помню».\\n\\n«Я полицейский, и у меня есть профсоюзный билет. Какой вам показать?»\\n\\n«Мы только хотели там пообедать. Это единственная трава в центре Токио».\\n\\n«Машина была „бьюик“. Чтобы перевернуть её, понадобилось девять человек».\\n\\n«Я продаю воздушные шары. Торгую на этом углу с самой войны и хотел бы знать, кто заплатит»."
+ },
+ "te_asia46.15.t": {
+  "en": "The Crowd on the Plaza",
+  "ru": "Толпа на площади"
+ },
+ "te_asia46.17.a": {
+  "en": "Let the sentences stand.",
+  "ru": "Оставить приговоры в силе."
+ },
+ "te_asia46.17.b": {
+  "en": "Prison is enough. There will be no hangings.",
+  "ru": "Довольно тюрьмы. Повешений не будет."
+ },
+ "te_asia46.17.c": {
+  "en": "The emperor should answer for it as well.",
+  "ru": "Отвечать должен и император."
+ },
+ "te_asia46.17.d": {
+  "en": "The tribunal in Tokyo has found all twenty-five of the men before it guilty. Seven are to hang, among them General Tojo, who was prime minister on the day of Pearl Harbor. The judge from India would have acquitted every one of them, because no law against such a war existed when they made it. General MacArthur may lower the sentences but not raise them. The emperor was never charged, and two of the judges have written that he should have been named.",
+  "ru": "Трибунал в Токио признал виновными всех двадцать пять подсудимых. Семерых ждёт виселица, и среди них генерал Тодзио, который был премьер-министром в день Пёрл-Харбора. Судья из Индии оправдал бы всех до единого, потому что, когда они вели эту войну, закона против неё не существовало. Генерал Макартур может смягчить приговоры, но не ужесточить. Императору обвинения не предъявляли, а двое судей написали, что его следовало назвать."
+ },
+ "te_asia46.17.f": {
+  "en": "Letters received at headquarters in the week after the verdict, sorted by the mail room:\\n\\nFrom American mothers, forty-four. Most of them give a name and the place where he was lost.\\nFrom Japanese citizens asking for mercy, three hundred and six. Many are written in blood, or say that they are.\\nFrom Japanese citizens asking for the hangings to be quick, nineteen.\\nFrom Manila, one, with nine hundred signatures.\\nFrom a school in Nagano, a drawing of General MacArthur with a dove. We do not know which pile it goes in.",
+  "ru": "Письма, полученные штабом за неделю после приговора и разобранные экспедицией:\\n\\nОт американских матерей — сорок четыре. Большинство называют имя и место, где он погиб.\\nОт японских граждан с просьбой о милости — триста шесть. Многие написаны кровью или так сказано в них самих.\\nОт японских граждан с просьбой повесить поскорее — девятнадцать.\\nИз Манилы — одно, с девятьюстами подписями.\\nИз школы в Нагано — рисунок: генерал Макартур с голубем. Мы не знаем, в какую стопку его положить."
+ },
+ "te_asia46.17.t": {
+  "en": "The Verdict in Tokyo",
+  "ru": "Приговор в Токио"
+ },
+ "te_asia46.18.a": {
+  "en": "He is right. Start on a treaty.",
+  "ru": "Он прав. Начать работу над договором."
+ },
+ "te_asia46.18.b": {
+  "en": "Give the ministries more to do, and name no year.",
+  "ru": "Дать министерствам больше дел и не называть года."
+ },
+ "te_asia46.18.c": {
+  "en": "The date is ours to choose.",
+  "ru": "Дату выбираем мы."
+ },
+ "te_asia46.18.d": {
+  "en": "The Japanese government has sent an envoy to ask when the occupation will end. The envoy says that Japan has kept every condition of the surrender, and that a parliament which needs a colonel's stamp on each law teaches people little about parliaments. The army thinks that it could hand over much of the daily work to the ministries now, and keep the last word for itself.",
+  "ru": "Японское правительство прислало эмиссара спросить, когда кончится оккупация. Эмиссар говорит, что Япония выполнила все условия капитуляции и что парламент, которому на каждый закон нужна печать полковника, мало чему учит людей о парламентах. В армии считают, что уже могли бы передать большую часть повседневных дел министерствам, а последнее слово оставить за собой."
+ },
+ "te_asia46.18.f": {
+  "en": "Record of a conversation, for the desk. He had flown by way of Wake and Honolulu, and apologized for his collar. He put a small book on the table and said that it held each directive which they had received since the surrender, with the date on which it was carried out. I looked up one that I remembered, on the milling of flour, and it was there. I said that I could promise nothing. He replied that he had not come for a promise and would be content with a year. When he stood up to go he left the book behind. I had it sent to his hotel, and it has come back to me by messenger.",
+  "ru": "Запись беседы, для отдела. Он летел через Уэйк и Гонолулу и извинился за свой воротничок. Положил на стол маленькую книжку и сказал, что в ней значится каждая директива, полученная ими после капитуляции, с датой её исполнения. Я поискал одну, которую помнил, о помоле муки, и она там была. Я сказал, что ничего обещать не могу. Он ответил, что приехал не за обещанием и удовольствовался бы годом. Уходя, он оставил книжку. Я велел отослать её ему в гостиницу, и посыльный вернул её мне."
+ },
+ "te_asia46.18.t": {
+  "en": "Tokyo Asks for a Date",
+  "ru": "Токио просит назвать дату"
+ },
+ "te_asia46.2.a": {
+  "en": "Take it as it stands. It may save the throne.",
+  "ru": "Принять как есть. Возможно, это спасёт трон."
+ },
+ "te_asia46.2.b": {
+  "en": "Take it, with a few words changed about defense.",
+  "ru": "Принять, изменив несколько слов об обороне."
+ },
+ "te_asia46.2.c": {
+  "en": "Send it back. We were not defeated by a typing pool.",
+  "ru": "Вернуть. Нас победило не машинописное бюро."
+ },
+ "te_asia46.2.d": {
+  "en": "The Americans came to the foreign minister's house this morning and laid a constitution on the table. They had read ours and called it unacceptable. Theirs takes all power from the throne and gives it to parliament, and it says that Japan will never keep an army. They hinted that the emperor's own safety may depend on it, since some of the Allies want him in the dock. They expect our answer within days.",
+  "ru": "Сегодня утром американцы явились в дом министра иностранных дел и положили на стол конституцию. Нашу они прочли и назвали неприемлемой. Их проект отнимает всю власть у трона и отдаёт её парламенту и гласит, что у Японии никогда не будет армии. Они намекнули, что от этого может зависеть безопасность самого императора, раз некоторые союзники хотят видеть его на скамье подсудимых. Ответа ждут в считаные дни."
+ },
+ "te_asia46.2.f": {
+  "en": "Translator's notes on the American text, for the cabinet's committee:\\n\\n\\\"Symbol.\\\" We have no word for this in law. In the draft we have used the one for a badge or an emblem.\\n\\\"The people.\\\" They mean everyone, the emperor's subjects and the emperor's own cousins alike. The old text has no such word either.\\n\\\"Shall be forever renounced.\\\" I asked if forever could be softened. The colonel said that it was the general's favorite word.\\nThe pages are numbered in pencil and one chapter is in a different typeface. It was finished in a hurry, and we could say so.",
+  "ru": "Примечания переводчика к американскому тексту, для комитета кабинета министров:\\n\\n«Символ». В праве у нас нет такого слова. В проекте мы взяли то, что означает значок или эмблему.\\n«Народ». Они имеют в виду всех, и подданных императора, и его двоюродных братьев. В старом тексте такого слова тоже нет.\\n«Навсегда отказывается». Я спросил, нельзя ли смягчить «навсегда». Полковник ответил, что это любимое слово генерала.\\nСтраницы пронумерованы карандашом, а одна глава набрана другим шрифтом. Заканчивали в спешке, и мы могли бы об этом сказать."
+ },
+ "te_asia46.2.t": {
+  "en": "The Garden of the Foreign Minister",
+  "ru": "Сад министра иностранных дел"
+ },
+ "te_asia46.20.a": {
+  "en": "Let them go through, and let them have the trucks.",
+  "ru": "Пропустить их и дать им грузовики."
+ },
+ "te_asia46.20.b": {
+  "en": "Turn them back, and ask India to hold a vote.",
+  "ru": "Завернуть их и просить Индию провести голосование."
+ },
+ "te_asia46.20.c": {
+  "en": "Send the army. Kashmir is the K in our name.",
+  "ru": "Послать армию. Кашмир — это «К» в нашем названии."
+ },
+ "te_asia46.20.d": {
+  "en": "The maharaja of Kashmir is a Hindu, and three in four of his subjects are Muslims. He has joined neither India nor us, and he is waiting to see if he can be a country by himself. In Poonch, in the west of his state, former soldiers have risen against his taxes and are being shot at by his troops. Several thousand Pathan tribesmen have gathered at the border and say that they are going to help. They have rifles. They have asked us for trucks and petrol.",
+  "ru": "Махараджа Кашмира — индуист, а трое из четырёх его подданных — мусульмане. Он не присоединился ни к Индии, ни к нам и выжидает, нельзя ли остаться отдельной страной. В Пунче, на западе его княжества, бывшие солдаты восстали против его налогов, и его войска стреляют в них. Несколько тысяч патанских горцев собрались у границы и говорят, что идут на помощь. Винтовки у них есть. У нас они просят грузовики и бензин."
+ },
+ "te_asia46.20.f": {
+  "en": "Entries in the fuel book of the depot at Abbottabad:\\n\\nForty drums, for a wedding party.\\nForty drums, for the same wedding party.\\nEleven trucks, lent to a contractor who gave no address. He was a major when I knew him.\\nOne staff car, for a gentleman who asked how far it is to Srinagar and if the bridge at Domel is wide enough for two trucks.\\nNo payment received for any of the above. The contractor says that it will be made in Srinagar.",
+  "ru": "Записи в книге учёта горючего на складе в Абботтабаде:\\n\\nСорок бочек, для свадебного поезда.\\nСорок бочек, для того же свадебного поезда.\\nОдиннадцать грузовиков, одолжены подрядчику, не указавшему адреса. Когда я его знал, он был майором.\\nОдна штабная машина, господину, который спросил, далеко ли до Шринагара и пройдут ли по мосту в Домеле два грузовика в ряд.\\nОплата ни за что из перечисленного не получена. Подрядчик говорит, что её произведут в Шринагаре."
+ },
+ "te_asia46.20.t": {
+  "en": "Trucks on the Abbottabad Road",
+  "ru": "Грузовики на Абботтабадской дороге"
+ },
+ "te_asia46.21.a": {
+  "en": "Accept his letter and fly in the first battalion.",
+  "ru": "Принять письмо и перебросить первый батальон."
+ },
+ "te_asia46.21.b": {
+  "en": "Accept, but ask the people before we send an army.",
+  "ru": "Принять, но до отправки армии спросить народ."
+ },
+ "te_asia46.21.c": {
+  "en": "The raiders come from Pakistan, and so will our answer.",
+  "ru": "Налётчики идут из Пакистана — туда и наш ответ."
+ },
+ "te_asia46.21.d": {
+  "en": "Tribesmen from Pakistan are in Kashmir and are burning the towns on the road to Srinagar. The maharaja's own army has gone over to them or gone home. He has left his capital by night and sent us a letter in which Kashmir joins India, and he begs for soldiers. The only good road into the valley runs through Pakistan, so the first of them would have to go by air. Our governor-general advises us to accept, and to say in the same breath that the people will be asked once the raiders are gone.",
+  "ru": "Горцы из Пакистана вошли в Кашмир и жгут города на дороге к Шринагару. Армия самого махараджи перешла к ним или разошлась по домам. Он ночью покинул столицу и прислал нам письмо, в котором Кашмир присоединяется к Индии, и умоляет прислать солдат. Единственная хорошая дорога в долину идёт через Пакистан, так что первых пришлось бы отправить по воздуху. Наш генерал-губернатор советует принять и тут же объявить, что народ спросят, когда налётчиков прогонят."
+ },
+ "te_asia46.21.f": {
+  "en": "The pilot had flown over Srinagar twice and drew the strip for the colonel on the back of a menu. \\\"It's grass, with poplars at this end. I can't tell you who is on it. The last man I saw there was waving a turban.\\\"\\n\\n\\\"At you, or us?\\\" asked the colonel.\\n\\n\\\"He was the airfield's cook. At least he was last week.\\\"\\n\\nOut on the tarmac at Delhi they were unscrewing the seats, so that the men could sit on their packs. Most of them had not been in an airplane before. The colonel asked how the pilot would know from the air if the wrong people were on the strip. \\\"If there are people on it I don't land,\\\" said the pilot. The colonel turned the menu over and read it.",
+  "ru": "Лётчик дважды прошёл над Шринагаром и нарисовал полковнику полосу на обороте меню. «Трава, с этого конца тополя. Кто на ней, сказать не могу. Последний, кого я там видел, махал тюрбаном».\\n\\n«Вам или нам?» — спросил полковник.\\n\\n«Это был повар с аэродрома. По крайней мере, на прошлой неделе».\\n\\nСнаружи, на лётном поле в Дели, отвинчивали кресла, чтобы солдаты могли сидеть на ранцах. Большинство из них никогда не летали. Полковник спросил, как лётчик узнает с воздуха, что на полосе не те люди. «Если на ней люди, я не сажусь», — сказал лётчик. Полковник перевернул меню и прочёл его."
+ },
+ "te_asia46.21.t": {
+  "en": "The Maharaja's Letter",
+  "ru": "Письмо махараджи"
+ },
+ "te_asia46.22.a": {
+  "en": "Agreed. Kashmir will vote in a year's time.",
+  "ru": "Согласны. Кашмир проголосует через год."
+ },
+ "te_asia46.22.b": {
+  "en": "The maharaja has signed. Kashmir is Indian.",
+  "ru": "Махараджа подписал. Кашмир — индийский."
+ },
+ "te_asia46.22.c": {
+  "en": "Divide it by districts, as we divided the Punjab.",
+  "ru": "Разделить по округам, как мы разделили Пенджаб."
+ },
+ "te_asia46.22.d": {
+  "en": "Pakistan says that it has turned back several thousand tribesmen who meant to march on Kashmir. In return it asks that the people of Kashmir vote on which of us to join. The maharaja, who is a Hindu, would sooner sign his state over to us today. Three in four of his subjects are Muslims, but the largest party in the valley is a friend of the Congress and has no love for the landlords who run Pakistan. A third way would be to divide the state by districts and be done with it.",
+  "ru": "Пакистан сообщает, что повернул назад несколько тысяч людей из племён, собиравшихся идти на Кашмир. Взамен он просит, чтобы народ Кашмира проголосовал, к кому из нас присоединиться. Махараджа, индус, охотнее передал бы нам своё княжество уже сегодня. Трое из четырёх его подданных — мусульмане, но крупнейшая партия в долине дружит с Конгрессом и не питает любви к помещикам, которые правят Пакистаном. Есть и третий путь: разделить княжество по округам и покончить с этим."
+ },
+ "te_asia46.22.f": {
+  "en": "To the prime minister, from a friend in Srinagar. You ask me how they would vote. The boatmen would vote for Sheikh Abdullah, and he would vote for you, today. The man who sells me paper has a cousin in Rawalpindi and says that he will not vote for a frontier across his own family. In Gilgit nobody has heard of either of us. In Jammu they would vote for you twice. I went to the shrine on Friday and listened, and they were talking about the price of salt, which has doubled since the road was closed. If you hold it, hold it before the winter, or let the salt through first.",
+  "ru": "Премьер-министру от друга из Шринагара. Вы спрашиваете меня, как бы они проголосовали. Лодочники проголосовали бы за шейха Абдуллу, а он сегодня — за вас. У того, кто продаёт мне бумагу, двоюродный брат в Равалпинди, и он говорит, что не станет голосовать за границу поперёк собственной семьи. В Гилгите не слыхали ни о ком из нас. В Джамму за вас проголосовали бы дважды. В пятницу я ходил к святыне и слушал: говорили о цене соли, которая удвоилась с тех пор, как закрыли дорогу. Если будете проводить голосование, проведите его до зимы или сначала пропустите соль."
+ },
+ "te_asia46.22.t": {
+  "en": "Karachi Proposes a Vote",
+  "ru": "Карачи предлагает голосование"
+ },
+ "te_asia46.23.a": {
+  "en": "Send the battalions in, and say that we have.",
+  "ru": "Ввести батальоны и сказать, что ввели."
+ },
+ "te_asia46.23.b": {
+  "en": "Send guns and money, and keep the battalions back.",
+  "ru": "Послать оружие и деньги, а батальоны придержать."
+ },
+ "te_asia46.23.c": {
+  "en": "Enough. Tell India that we would talk about a cease-fire.",
+  "ru": "Хватит. Сообщить Индии, что мы готовы говорить о прекращении огня."
+ },
+ "te_asia46.23.d": {
+  "en": "The tribesmen in Kashmir have gone home with what they could carry, or are asking when they may. The Indians are bringing up guns for their next push, and refugees are crossing to our side of the border. Our commander-in-chief advises us to put battalions of our own into the hills before the Indians reach the canals that water the Punjab. We have said for months that we have no soldiers there. A number of our officers happen to be on leave in the district.",
+  "ru": "Люди из племён в Кашмире разошлись по домам с тем, что смогли унести, или спрашивают, когда им можно уйти. Индийцы подтягивают орудия для нового наступления, и беженцы переходят на нашу сторону границы. Главнокомандующий советует нам ввести в горы собственные батальоны, пока индийцы не добрались до каналов, орошающих Пенджаб. Мы месяцами твердили, что наших солдат там нет. Несколько наших офицеров случайно проводят отпуск в этом округе."
+ },
+ "te_asia46.23.f": {
+  "en": "\\\"The colonel says that we are on leave. All of us, the whole battalion, with the mortars. He says that if we are taken we are to say we were visiting relatives. I said to him, sir, I am from Jhelum, I have no relatives here. He said that a man always has more relatives than he thinks. It snowed on us in the night, and they had given us socks for the plains. I do not mind the leave so much. I would like to know if they will count it against my real one, because my sister is to be married.\\\"",
+  "ru": "«Полковник говорит, что мы в отпуске. Все мы, весь батальон, с миномётами. Говорит, что, если нас возьмут в плен, мы должны сказать, что навещали родственников. Я ему: сэр, я из Джелама, у меня здесь нет родственников. А он: у человека всегда больше родственников, чем он думает. Ночью нас засыпало снегом, а носки нам выдали для равнин. Против отпуска я не возражаю. Хотелось бы только знать, зачтут ли его в счёт настоящего, потому что сестра выходит замуж»."
+ },
+ "te_asia46.23.t": {
+  "en": "Regulars in the Hills",
+  "ru": "Регулярные войска в горах"
+ },
+ "te_asia46.24.a": {
+  "en": "Send it. The world should judge.",
+  "ru": "Отправить. Пусть судит весь мир."
+ },
+ "te_asia46.24.b": {
+  "en": "This is our house. Send more troops.",
+  "ru": "Это наш дом. Послать ещё войска."
+ },
+ "te_asia46.24.c": {
+  "en": "Write to Karachi, and leave New York out of it.",
+  "ru": "Написать в Карачи, а Нью-Йорк оставить в стороне."
+ },
+ "te_asia46.24.d": {
+  "en": "The fighting in Kashmir has settled into the hills. The raiders have their camps, trucks and hospitals on Pakistan's side of the border. The governor-general urges us to take the quarrel to the United Nations and ask it to make Pakistan stop. The army chiefs would rather strike at the camps, which would mean war with Pakistan itself. Others say that a council of foreigners will spend a week on our complaint and a year on Pakistan's.",
+  "ru": "Бои в Кашмире переместились в горы. У налётчиков есть лагеря, грузовики и госпитали на пакистанской стороне границы. Генерал-губернатор настаивает, чтобы мы передали спор в Организацию Объединённых Наций и попросили её заставить Пакистан прекратить это. Командующие армией предпочли бы ударить по лагерям, что означало бы войну с самим Пакистаном. Другие говорят, что совет иностранцев потратит неделю на нашу жалобу и год — на пакистанскую."
+ },
+ "te_asia46.24.f": {
+  "en": "Draft of the complaint, with the prime minister's corrections:\\n\\n\\\"Pakistan has been guilty of\\\" is struck out. Written above it: \\\"Pakistan should be asked to\\\".\\nThe number of raiders is given as nineteen thousand. In the margin: \\\"Who counted?\\\"\\nA paragraph on the burned convent at Baramulla has been moved from page four to page one.\\nThe promise that the people of Kashmir will decide their own future is underlined, and beside it are two initials, one of which has been crossed out.\\nThe last line gives us the right to act in our own defense if the Council does nothing. No correction.",
+  "ru": "Черновик жалобы с поправками премьер-министра:\\n\\n«Пакистан повинен в» зачёркнуто. Сверху написано: «Следует просить Пакистан».\\nЧисло налётчиков указано: девятнадцать тысяч. На полях: «Кто считал?»\\nАбзац о сожжённом монастыре в Барамулле перенесён с четвёртой страницы на первую.\\nОбещание, что народ Кашмира сам решит своё будущее, подчёркнуто, а рядом две визы инициалами, одна из них зачёркнута.\\nПоследняя строка даёт нам право действовать в порядке самообороны, если Совет ничего не сделает. Без поправок."
+ },
+ "te_asia46.24.t": {
+  "en": "A Letter to Lake Success",
+  "ru": "Письмо в Лейк-Саксесс"
+ },
+ "te_asia46.25.a": {
+  "en": "Pay the money, and pay it tonight.",
+  "ru": "Выплатить деньги, и сегодня же вечером."
+ },
+ "te_asia46.25.b": {
+  "en": "Pay it, and give him his peace in Delhi, street by street.",
+  "ru": "Выплатить и дать ему мир в Дели, улица за улицей."
+ },
+ "te_asia46.25.c": {
+  "en": "Not one rupee while they are shooting at us.",
+  "ru": "Ни рупии, пока в нас стреляют."
+ },
+ "te_asia46.25.d": {
+  "en": "When India was divided, so was its cash. We still owe Pakistan 550 million rupees, and the cabinet is holding the money back for as long as there is fighting in Kashmir, because it would buy rifles. Mahatma Gandhi has begun to fast. He says that he wants peace between Hindus and Muslims in Delhi, where mosques have been occupied by refugees with nowhere else to go. His doctors are worried about his kidneys. He has told visitors that a debt is a debt.",
+  "ru": "Когда делили Индию, делили и казну. Мы всё ещё должны Пакистану 550 миллионов рупий, и кабинет удерживает эти деньги, пока в Кашмире идут бои, потому что на них купят винтовки. Махатма Ганди начал голодовку. Он говорит, что хочет мира между индусами и мусульманами в Дели, где мечети заняты беженцами, которым больше некуда идти. Врачей беспокоят его почки. Посетителям он сказал, что долг есть долг."
+ },
+ "te_asia46.25.f": {
+  "en": "Remarks heard in Delhi during the fast.\\n\\n\\\"He is seventy-eight. My grandfather was seventy-eight, and we did not let him miss a meal.\\\"\\n\\n\\\"I came from Lahore with what I had on. I sleep in a mosque. Where does he want me to sleep?\\\"\\n\\n\\\"They will buy guns with it, and the guns will be pointed at my son.\\\"\\n\\n\\\"The rickshaw men have signed a paper that they will not fight. I saw it. Those who can't write put their thumbs.\\\"\\n\\n\\\"He drinks hot water with a little salt. It is in the newspaper every day, how much.\\\"",
+  "ru": "Разговоры, услышанные в Дели во время голодовки.\\n\\n«Ему семьдесят восемь. Моему деду было семьдесят восемь, и мы не давали ему пропустить ни одной трапезы».\\n\\n«Я пришёл из Лахора в чём был. Сплю в мечети. Где он прикажет мне спать?»\\n\\n«Они купят на это ружья, а ружья наведут на моего сына».\\n\\n«Рикши подписали бумагу, что не станут драться. Я сам видел. Кто не умеет писать, приложил палец».\\n\\n«Он пьёт горячую воду с щепоткой соли. Сколько именно, каждый день пишут в газете»."
+ },
+ "te_asia46.25.t": {
+  "en": "Fifty-Five Crore",
+  "ru": "Пятьдесят пять крор"
+ },
+ "te_asia46.26.a": {
+  "en": "Thirty men in plain clothes, and nobody is searched.",
+  "ru": "Тридцать человек в штатском, и никого не обыскивать."
+ },
+ "te_asia46.26.b": {
+  "en": "Search everyone at the gate, whatever he says.",
+  "ru": "Обыскивать всех у ворот, что бы он ни говорил."
+ },
+ "te_asia46.26.c": {
+  "en": "Get him out of Delhi. Pakistan has asked him to visit.",
+  "ru": "Увезти его из Дели. Пакистан приглашал его в гости."
+ },
+ "te_asia46.26.d": {
+  "en": "A bomb went off today at the back of the garden where Mahatma Gandhi holds his evening prayers. Nobody was hurt. The young man who lit it is in custody, and he has told the police that there are others, and that they will come again. They are Hindus who think that the Mahatma has given too much to the Muslims. Several hundred people come to the prayers each day and nobody is searched. He has forbidden it. He says that a man of prayer has God for a guard.",
+  "ru": "Сегодня в дальнем конце сада, где Махатма Ганди проводит вечерние молитвы, взорвалась бомба. Никто не пострадал. Молодой человек, поджёгший её, задержан и заявил полиции, что есть и другие и что они придут снова. Это индусы, считающие, что Махатма слишком много отдал мусульманам. На молитвы каждый день приходит несколько сотен человек, и никого не обыскивают. Он это запретил. Он говорит, что молящегося человека охраняет Бог."
+ },
+ "te_asia46.26.f": {
+  "en": "The superintendent had brought a plan of the garden. Gandhi was spinning and went on with it. \\\"Here is the gate, and here is the wall,\\\" said the superintendent. \\\"We should like a man at each, and we should like to look inside the coats.\\\" \\\"It is winter,\\\" said Gandhi. \\\"They will be cold.\\\" \\\"Only those we do not know, Bapu.\\\" \\\"And which of them do you know?\\\" The thread broke, and he bent to join it. The superintendent waited, and folded the plan along its creases. \\\"You may come yourself,\\\" said Gandhi. \\\"Without the hat. You could sit with the others and sing.\\\"",
+  "ru": "Суперинтендант принёс план сада. Ганди прял и не прерывал работы. «Вот ворота, а вот стена, — сказал суперинтендант. — Мы хотели бы поставить по человеку у каждой и заглянуть под пальто». — «Сейчас зима, — сказал Ганди. — Они замёрзнут». — «Только тех, кого мы не знаем, Бапу». — «А кого из них вы знаете?» Нить оборвалась, и он наклонился связать её. Суперинтендант подождал и сложил план по сгибам. «Приходите сами, — сказал Ганди. — Без фуражки. Можете посидеть вместе со всеми и попеть»."
+ },
+ "te_asia46.26.t": {
+  "en": "A Bomb in the Garden",
+  "ru": "Бомба в саду"
+ },
+ "te_asia46.27.a": {
+  "en": "Ban the volunteers and arrest their leaders.",
+  "ru": "Запретить добровольцев и арестовать их главарей."
+ },
+ "te_asia46.27.b": {
+  "en": "Let the courts deal with the man, and let the country mourn.",
+  "ru": "Пусть убийцу судят, а страна скорбит."
+ },
+ "te_asia46.27.c": {
+  "en": "He asked us for peace with Pakistan. We will begin with that.",
+  "ru": "Он просил нас о мире с Пакистаном. С этого и начнём."
+ },
+ "te_asia46.27.d": {
+  "en": "Mahatma Gandhi was ten minutes late for prayers this evening and was crossing the lawn with a hand on the shoulder of each of his grandnieces. A man stepped out of the crowd, bowed to him, and shot him three times. He died within the half hour. The man is a Hindu, the editor of a small newspaper in Poona. He used to belong to a body of volunteers that drills with staves in many of our towns. Crowds are gathering in the dark, and somebody has to tell them who did it before they start to guess.",
+  "ru": "Сегодня вечером Махатма Ганди на десять минут опоздал на молитву и шёл через лужайку, опираясь на плечи внучатых племянниц. Из толпы вышел человек, поклонился ему и трижды выстрелил. Не прошло и получаса, как он умер. Убийца — индус, редактор маленькой газеты в Пуне. Раньше он состоял в организации добровольцев, которая упражняется с палками во многих наших городах. В темноте собираются толпы, и кто-то должен сказать им, кто это сделал, прежде чем они начнут гадать."
+ },
+ "te_asia46.27.f": {
+  "en": "All India Radio, order of announcements for tonight:\\n\\nSay in the first sentence that the man was a Hindu. Say it again in the last. Every station must do this, and nobody is to wait for a better wording.\\nNo music.\\nThe prime minister will speak when he can. He has no text. Do not ask him for one.\\nThe procession leaves at half past eleven tomorrow. The route is five miles, and the gun carriage is to be drawn by men and not by an engine.\\nThose who telephone to ask if it is true should be told yes.",
+  "ru": "Всеиндийское радио, порядок объявлений на сегодняшний вечер:\\n\\nВ первой же фразе сказать, что убийца — индус. Повторить это в последней. Так делает каждая станция, и никому не ждать формулировки получше.\\nБез музыки.\\nПремьер-министр выступит, когда сможет. Текста у него нет. Не просите.\\nПроцессия выходит завтра в половине двенадцатого. Путь — пять миль, орудийный лафет тянут люди, а не мотор.\\nТем, кто звонит спросить, правда ли это, отвечать: да."
+ },
+ "te_asia46.27.t": {
+  "en": "On the Way to Prayers",
+  "ru": "По дороге на молитву"
+ },
+ "te_asia46.28.a": {
+  "en": "Try him, and shut the movement down.",
+  "ru": "Судить его, а движение закрыть."
+ },
+ "te_asia46.28.b": {
+  "en": "Try him, and let the Mahatma speak to the court.",
+  "ru": "Судить его, и пусть Махатма обратится к суду."
+ },
+ "te_asia46.28.d": {
+  "en": "A man was stopped at Mahatma Gandhi's evening prayers with a loaded Beretta under his coat. He is the editor of a small newspaper in Poona, and he had come with the people who set off the bomb ten days ago. The Mahatma has been told. He asked if the man had eaten. He wants him set free and sent to him to talk. The police want the whole of the volunteer movement he once belonged to shut down.",
+  "ru": "На вечерней молитве Махатмы Ганди задержан человек с заряженной «Береттой» под пальто. Это редактор маленькой газеты в Пуне, и пришёл он вместе с теми, кто десять дней назад взорвал бомбу. Махатме доложили. Он спросил, ел ли этот человек. Он хочет, чтобы задержанного отпустили и прислали к нему поговорить. Полиция хочет закрыть всё добровольческое движение, в котором тот когда-то состоял."
+ },
+ "te_asia46.28.f": {
+  "en": "\\\"I was sitting where you told me to sit, sir, by the hedge. I'd left my hat as you said. He had his hands together like everybody else, but he held them low, and his coat was good, and he was looking at the path and not at the platform. I asked him for the time. He said that he had no watch. And I could see the strap of it. So I sat down against him, rather heavily, and I felt the thing in his pocket, and I put my arm around his shoulders as if we were cousins. We sat like that until the hymn was over. He was shaking, or else I was.\\\"",
+  "ru": "«Я сидел там, где вы велели, сэр, у изгороди. Фуражку оставил, как вы сказали. Руки он сложил, как все, только держал низко, и пальто на нём хорошее, и смотрел он на дорожку, а не на помост. Я спросил у него, который час. Он сказал, что часов у него нет. А ремешок-то мне виден. Тогда я довольно грузно подсел вплотную, нащупал эту штуку у него в кармане и обнял его за плечи, будто мы двоюродные братья. Так и просидели, пока не кончился гимн. Его трясло, а может, меня»."
+ },
+ "te_asia46.28.t": {
+  "en": "A Pistol under a Coat",
+  "ru": "Пистолет под пальто"
+ },
+ "te_asia46.29.a": {
+  "en": "Cease fire where we stand.",
+  "ru": "Прекратить огонь там, где стоим."
+ },
+ "te_asia46.29.b": {
+  "en": "Cease fire, and name a year for the vote.",
+  "ru": "Прекратить огонь и назначить год голосования."
+ },
+ "te_asia46.29.c": {
+  "en": "Refuse. We can still win this.",
+  "ru": "Отказаться. Мы ещё можем победить."
+ },
+ "te_asia46.29.d": {
+  "en": "The fighting in Kashmir costs us more each month than we gain by it. Pakistan would stop shooting where the two armies stand, and so would our own officers. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn. We have said in public that Kashmir will be asked what it wants.",
+  "ru": "Бои в Кашмире каждый месяц обходятся нам дороже того, что мы приобретаем. Пакистан прекратил бы огонь там, где стоят обе армии, и наши офицеры тоже. Черта оставила бы долину и Ладакх на нашей стороне, а горы вокруг Гилгита пришлось бы отдать, если только кто-то из нас не добьётся большого перевеса до того, как её проведут. Мы публично заявляли, что Кашмир спросят, чего он хочет."
+ },
+ "te_asia46.29.d_un": {
+  "en": "The United Nations has a commission in the field, and its paper is on our table. It asks for a cease-fire where the two armies stand. After that Pakistan would take its men out, we would take out most of ours, and Kashmir would vote. Our officers want the cease-fire, since each hill costs more than the last. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn.",
+  "ru": "Комиссия Организации Объединённых Наций работает на месте, и её документ лежит у нас на столе. Она просит прекратить огонь там, где стоят обе армии. После этого Пакистан выведет своих людей, мы выведем большую часть наших, и Кашмир проголосует. Наши офицеры хотят прекращения огня, потому что каждая высота стоит дороже предыдущей. Черта оставила бы долину и Ладакх на нашей стороне, а горы вокруг Гилгита пришлось бы отдать, если только кто-то из нас не добьётся большого перевеса до того, как её проведут."
+ },
+ "te_asia46.29.f": {
+  "en": "Notes by a member of the map party, on tracing paper:\\n\\nFrom Manawar north to Keran the line can be walked in places. We walked it.\\nEast of Keran it goes from peak to peak. Neither side has been on the peaks.\\nAt one village the line passes between the houses and the well. Both majors looked at this for some time. We have moved it by the width of a pencil.\\nAfter point NJ 9842 there is only ice. The officers have written \\\"thence north to the glaciers\\\", and we have packed the instruments.",
+  "ru": "Заметки участника топографической партии на кальке:\\n\\nОт Манавара на север до Керана черту местами можно пройти пешком. Мы прошли.\\nК востоку от Керана она идёт от вершины к вершине. На вершинах не бывала ни одна из сторон.\\nВ одной деревне черта проходит между домами и колодцем. Оба майора долго на это смотрели. Мы сдвинули её на толщину карандаша.\\nЗа точкой NJ 9842 только лёд. Офицеры написали «далее на север к ледникам», а мы упаковали инструменты."
+ },
+ "te_asia46.29.t": {
+  "en": "A Line across Kashmir",
+  "ru": "Черта через Кашмир"
+ },
+ "te_asia46.3.a": {
+  "en": "Print it. Let the people see what was refused.",
+  "ru": "Напечатать. Пусть народ видит, что отвергли."
+ },
+ "te_asia46.3.b": {
+  "en": "Give them their army clause, and keep the rest.",
+  "ru": "Дать им статью об армии, остальное оставить."
+ },
+ "te_asia46.3.c": {
+  "en": "Let them have their old one, with the mending.",
+  "ru": "Пусть берут старую, с заплатами."
+ },
+ "te_asia46.3.d": {
+  "en": "The Japanese cabinet has sent our draft back with a polite letter. The letter says that a rose of the west, planted in Japan, may lose its scent. We could print the draft in every newspaper and let the country read what its ministers have refused. That would probably carry it, and everybody would know whose constitution it was. The cabinet would settle for one that keeps the elected parliament and leaves the door open to an army.",
+  "ru": "Японский кабинет вернул наш проект с вежливым письмом. В письме говорится, что роза с Запада, посаженная в Японии, может утратить свой аромат. Мы могли бы напечатать проект во всех газетах, чтобы страна прочла, что отвергли её министры. Тогда он, вероятно, прошёл бы, и все знали бы, чья это конституция. Кабинет согласился бы на такую, что сохраняет избранный парламент и оставляет дверь открытой для армии."
+ },
+ "te_asia46.3.f": {
+  "en": "Memorandum from the Government Section, for the general's signature or his wastebasket. The cabinet has met four times. Eleven ministers are against us, two are for us, and the rest look at the floor. Our liaison officer says that they were less troubled by the clause on war than by the one on the nobility. I have the draft set in type, in Japanese, at a printer's that belongs to nobody in politics. He can deliver to all the Tokyo papers by six in the morning. If we wish to talk to the cabinet again, he will need to be told by midnight, and paid either way.",
+  "ru": "Меморандум Правительственной секции: на подпись генералу или в его корзину. Кабинет заседал четыре раза. Одиннадцать министров против нас, двое за, остальные смотрят в пол. Наш офицер связи говорит, что статья о войне смутила их меньше, чем статья о дворянстве. Проект уже набран по-японски в типографии, не принадлежащей никому из политиков. Хозяин может доставить его во все токийские газеты к шести утра. Если мы хотим ещё раз поговорить с кабинетом, ему нужно сказать до полуночи, а заплатить в любом случае."
+ },
+ "te_asia46.3.t": {
+  "en": "Tokyo Says No",
+  "ru": "Токио говорит «нет»"
+ },
+ "te_asia46.30.a": {
+  "en": "Agreed. We hold what we hold.",
+  "ru": "Согласны. Что держим, то держим."
+ },
+ "te_asia46.30.b": {
+  "en": "Withdraw, and let Kashmir vote.",
+  "ru": "Отойти, и пусть Кашмир голосует."
+ },
+ "te_asia46.30.c": {
+  "en": "Not yet. Send more men.",
+  "ru": "Ещё рано. Послать больше людей."
+ },
+ "te_asia46.30.d": {
+  "en": "India would stop shooting in Kashmir where the two armies stand. We would keep the mountains around Gilgit and the hills west of Poonch, and more or less than that if the fighting has gone very well or very badly for us. We would not have the valley, which is what most of our people think of when they say Kashmir. India still talks of a vote some day but will put no year to it. The army is short of shells, and it says so in writing.",
+  "ru": "Индия прекратила бы огонь в Кашмире там, где стоят обе армии. За нами остались бы горы вокруг Гилгита и холмы к западу от Пунча — и больше или меньше того, если бои шли для нас очень удачно или очень неудачно. Долины мы не получим, а именно о ней думает большинство наших людей, когда говорит «Кашмир». Индия всё ещё толкует о голосовании когда-нибудь, но года называть не хочет. Армии не хватает снарядов, и она заявляет об этом письменно."
+ },
+ "te_asia46.30.d_vote": {
+  "en": "India would stop shooting in Kashmir and has said that its people will vote. For that we would have to take all our men out first, and the tribesmen as well, and trust the Indians to thin out their own. Or we could take the cease-fire alone and keep the ground that we stand on, which is the mountains around Gilgit and the hills west of Poonch. The army is short of shells, and it says so in writing.",
+  "ru": "Индия прекратила бы огонь в Кашмире и заявила, что его народ проголосует. Для этого нам пришлось бы сначала вывести всех своих людей, а заодно и людей из племён, и поверить, что индийцы сократят свои войска. Или же можно принять одно лишь прекращение огня и удержать землю, на которой мы стоим, — горы вокруг Гилгита и холмы к западу от Пунча. Армии не хватает снарядов, и она заявляет об этом письменно."
+ },
+ "te_asia46.30.f": {
+  "en": "One minute before midnight the battery on the ridge fired everything that it had left, so as not to have to carry it down. Then it was the hour, and the lieutenant blew his whistle, though nobody could have failed to notice. They could hear water. A little later there was a cough on the other side of the ravine, quite close, and someone called out in Punjabi to ask which village they were from. \\\"Don't answer,\\\" said the lieutenant. The sergeant had cupped his hands already. He shouted the name of it. After a pause the voice said that it knew the place, and that there used to be a good sweet shop.",
+  "ru": "За минуту до полуночи батарея на гребне выпустила всё, что у неё оставалось, чтобы не тащить это вниз. Потом настал час, и лейтенант дунул в свисток, хотя не заметить было невозможно. Стало слышно воду. Чуть погодя по ту сторону ущелья, совсем близко, кто-то кашлянул, и голос по-панджабски спросил, из какой они деревни. «Не отвечать», — сказал лейтенант. Сержант уже сложил ладони рупором. Он прокричал название. После паузы голос сообщил, что знает эти места и что там была хорошая кондитерская."
+ },
+ "te_asia46.30.t": {
+  "en": "Cease-Fire",
+  "ru": "Прекращение огня"
+ },
+ "te_asia46.31.a": {
+  "en": "Bring them out. Kashmir is lost.",
+  "ru": "Вывести их. Кашмир потерян."
+ },
+ "te_asia46.31.b": {
+  "en": "Attack Pakistan. The road to Kashmir runs through Lahore.",
+  "ru": "Напасть на Пакистан. Дорога в Кашмир идёт через Лахор."
+ },
+ "te_asia46.31.c": {
+  "en": "Fly in every man who can hold a rifle.",
+  "ru": "Перебросить по воздуху всех, кто может держать винтовку."
+ },
+ "te_asia46.31.d": {
+  "en": "We are losing Kashmir. The airfield is under fire, and Srinagar has been without light since the power station was taken. The general there says that he can hold the city for a week, or bring out his men and as many of the people as will come over the Banihal pass on foot. If we want to keep the state we would have to throw in everything that can be flown, or carry the war into Pakistan itself.",
+  "ru": "Мы теряем Кашмир. Аэродром под огнём, а Шринагар остался без света с тех пор, как захватили электростанцию. Тамошний генерал говорит, что может удерживать город неделю или вывести своих людей и всех жителей, кто пойдёт пешком через перевал Банихал. Если мы хотим сохранить княжество, придётся бросить туда всё, что способно летать, или перенести войну в сам Пакистан."
+ },
+ "te_asia46.31.f": {
+  "en": "To headquarters, from the brigade at Srinagar. The population has started for the pass, with bedding. I have put a company at the bridge to keep the carts to the left. The hospital has asked me if it is to go or to stay, and I have no orders on the hospital. There is flour for nine days. The bank manager came with the state's silver in two ammunition boxes and asked for a receipt, and I gave him one. The enemy is three miles off and has the high ground on both sides. Request orders on the hospital by six o'clock.",
+  "ru": "В штаб от бригады в Шринагаре. Население двинулось к перевалу, с постелями. У моста поставил роту, чтобы телеги держались левой стороны. Госпиталь спрашивает, уходить ему или оставаться, а приказа насчёт госпиталя у меня нет. Муки на девять дней. Управляющий банком принёс серебро княжества в двух патронных ящиках и попросил расписку, я выдал. Противник в трёх милях и занимает высоты по обе стороны. Прошу приказ насчёт госпиталя до шести часов."
+ },
+ "te_asia46.31.t": {
+  "en": "The Road Out of Srinagar",
+  "ru": "Дорога из Шринагара"
+ },
+ "te_asia46.32.a": {
+  "en": "Send the men home for the planting.",
+  "ru": "Отпустить людей домой на посевную."
+ },
+ "te_asia46.32.b": {
+  "en": "Keep the army where it is. This isn't over.",
+  "ru": "Армию оставить на месте. Это ещё не конец."
+ },
+ "te_asia46.32.d": {
+  "en": "The question of Kashmir is closed, and it has gone against us. The other side has the state. Our soldiers are back behind the old border, and there are refugees in every town within a day's walk of it.",
+  "ru": "Вопрос о Кашмире закрыт, и решён он не в нашу пользу. Княжество досталось другой стороне. Наши солдаты вернулись за старую границу, и в каждом городе на расстоянии дневного перехода от неё полно беженцев."
+ },
+ "te_asia46.32.d_line": {
+  "en": "The shooting in Kashmir has stopped, and there is a line on the map where the two armies stood. Neither government calls it a border. Families have a cousin on the other side, or a field, and the officers on both sides are building shelters that will last more than one winter.",
+  "ru": "Стрельба в Кашмире прекратилась, и на карте есть черта там, где стояли обе армии. Ни одно правительство не называет её границей. У семей по ту сторону остался кто-нибудь из родни или поле, а офицеры по обе стороны строят укрытия, которые простоят не одну зиму."
+ },
+ "te_asia46.32.d_ours": {
+  "en": "The question of Kashmir is closed, and the state is ours. Our administrators are moving into the offices at Srinagar. The other side has not said that it accepts this, and its newspapers print maps that do not show it.",
+  "ru": "Вопрос о Кашмире закрыт, и княжество наше. Наши чиновники занимают кабинеты в Шринагаре. Другая сторона не сказала, что признаёт это, и её газеты печатают карты, на которых этого нет."
+ },
+ "te_asia46.32.d_vote_india": {
+  "en": "Kashmir has voted, and it has chosen India. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "ru": "Кашмир проголосовал и выбрал Индию. Ящики вскрывали при наблюдателях от обеих стран, и в некоторых округах результат оказался ближе, чем ожидала любая из сторон."
+ },
+ "te_asia46.32.d_vote_pakistan": {
+  "en": "Kashmir has voted, and it has chosen Pakistan. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "ru": "Кашмир проголосовал и выбрал Пакистан. Ящики вскрывали при наблюдателях от обеих стран, и в некоторых округах результат оказался ближе, чем ожидала любая из сторон."
+ },
+ "te_asia46.32.f": {
+  "en": "Heard at the bus stand in Sialkot and at the bus stand in Pathankot, in the same week.\\n\\n\\\"It used to be four hours to Jammu. I have been asked for a paper that my father never had.\\\"\\n\\n\\\"I am demobilized. I have a blanket, a tin of ghee and a letter to say that I am brave.\\\"\\n\\n\\\"They will want the schoolhouse for another year. It is full of sergeants.\\\"\\n\\n\\\"The apples came down this autumn. I do not ask from where.\\\"",
+  "ru": "Услышано на автобусной станции в Сиалкоте и на автобусной станции в Патханкоте на одной и той же неделе.\\n\\n«Раньше до Джамму было четыре часа. С меня спросили бумагу, какой у моего отца отродясь не было».\\n\\n«Я демобилизован. У меня одеяло, жестянка топлёного масла и письмо о том, что я храбрец».\\n\\n«Школу займут ещё на год. Там полно сержантов».\\n\\n«Яблоки этой осенью привезли. Откуда, не спрашиваю»."
+ },
+ "te_asia46.32.f_line": {
+  "en": "Items brought before the two local commanders at their Friday meeting on the bridge:\\n\\nThree goats, which crossed on Tuesday. Returned.\\nA schoolmaster, who crossed on Wednesday and had meant to. Not returned.\\nA complaint that the other side plays its loudspeaker during the evening prayer. The other side will turn it around.\\nLetters, one sack from each side, to be exchanged unread. Both commanders gave their word on it and both smiled.\\nThe mill wheel at Teetwal, which is on one bank while its millstones are on the other.",
+  "ru": "Вопросы, вынесенные на пятничную встречу двух местных командиров на мосту:\\n\\nТри козы, перешедшие во вторник. Возвращены.\\nШкольный учитель, перешедший в среду, причём намеренно. Не возвращён.\\nЖалоба на то, что другая сторона включает громкоговоритель во время вечерней молитвы. Другая сторона повернёт его в обратную сторону.\\nПисьма, по мешку с каждой стороны, для обмена без прочтения. Оба командира дали слово, и оба улыбнулись.\\nМельничное колесо в Титвале, которое на одном берегу, тогда как жернова — на другом."
+ },
+ "te_asia46.32.t": {
+  "en": "After Kashmir",
+  "ru": "После Кашмира"
+ },
+ "te_asia46.33.a": {
+  "en": "Ask for a line, and save Gilgit.",
+  "ru": "Просить о черте и спасти Гилгит."
+ },
+ "te_asia46.33.b": {
+  "en": "It is over. Kashmir is India's.",
+  "ru": "Всё кончено. Кашмир принадлежит Индии."
+ },
+ "te_asia46.33.c": {
+  "en": "Then it will be a real war, on the plains.",
+  "ru": "Тогда будет настоящая война, на равнинах."
+ },
+ "te_asia46.33.d": {
+  "en": "We have lost the fight for Kashmir. The Indians hold the valley and Poonch, their light tanks have been over the high passes, and what is left of our side is a few thousand men around Gilgit and a road full of refugees. If we ask for a line now we may keep the far north, where the scouts went over to us by themselves. The army says that a full war could still turn it around. The finance minister has asked the army to say how.",
+  "ru": "Борьбу за Кашмир мы проиграли. Индийцы держат долину и Пунч, их лёгкие танки прошли через высокие перевалы, а от нашей стороны остались несколько тысяч человек вокруг Гилгита да дорога, забитая беженцами. Если попросить о черте сейчас, мы, возможно, удержим крайний север, где скауты сами перешли к нам. Армия говорит, что полномасштабная война ещё может всё перевернуть. Министр финансов попросил армию объяснить как."
+ },
+ "te_asia46.33.f": {
+  "en": "Remarks heard in a refugee camp near Muzaffarabad.\\n\\n\\\"We were eleven when we left. I will not count today.\\\"\\n\\n\\\"The gentleman wrote our names and asked what we had owned. I told him about the walnut trees. He asked what they were worth. I said, to whom?\\\"\\n\\n\\\"There is milk for the ones under five. Mine was five last week, and I have told them that he is four.\\\"\\n\\n\\\"The tribesmen went home in our bus.\\\"\\n\\n\\\"I keep the key. It is a big iron one. It is heavy, and I keep it.\\\"",
+  "ru": "Разговоры, услышанные в лагере беженцев под Музаффарабадом.\\n\\n«Когда мы уходили, нас было одиннадцать. Сегодня считать не буду».\\n\\n«Господин записал наши имена и спросил, что у нас было. Я рассказал ему про ореховые деревья. Он спросил, сколько они стоят. Я сказал: для кого?»\\n\\n«Молоко дают тем, кому нет пяти. Моему на прошлой неделе исполнилось пять, а я сказала, что четыре».\\n\\n«Люди из племён уехали домой на нашем автобусе».\\n\\n«Ключ я берегу. Большой, железный. Тяжёлый, а я берегу»."
+ },
+ "te_asia46.33.t": {
+  "en": "Back over the Passes",
+  "ru": "Назад за перевалы"
+ },
+ "te_asia46.4.a": {
+  "en": "Buy the land and sell it to whoever plows it.",
+  "ru": "Выкупить землю и продать тем, кто её пашет."
+ },
+ "te_asia46.4.b": {
+  "en": "Cap the rents. That will do for now.",
+  "ru": "Ограничить арендную плату. Пока хватит."
+ },
+ "te_asia46.4.c": {
+  "en": "Leave the land with the families who own it.",
+  "ru": "Оставить землю семьям, которые ею владеют."
+ },
+ "te_asia46.4.d": {
+  "en": "Nearly half of our farmland is worked by tenants, who pay up to half of the rice they grow as rent. The Americans want the state to buy the land of every landlord who does not live beside it, and to sell it to the people who work it. The owners would be paid in bonds at last year's prices, and prices rise every month. The landlords' friends in parliament offer a law that caps the rent and leaves the land where it is.",
+  "ru": "Почти половину наших полей обрабатывают арендаторы, отдающие за аренду до половины выращенного риса. Американцы хотят, чтобы государство выкупило землю у всех помещиков, не живущих рядом с ней, и продало тем, кто на ней трудится. Владельцам заплатили бы облигациями по прошлогодним ценам, а цены растут каждый месяц. Друзья помещиков в парламенте предлагают закон, который ограничивает арендную плату и оставляет землю, где она есть."
+ },
+ "te_asia46.4.f": {
+  "en": "\\\"I went to the temple, and the priest had the map of the village on the floor. All the fields. He had a red pencil for the ones that would be sold if the law comes. The master's son was there, and he sat down beside me on the mat, which I had not seen him do before. He asked me how the lower field drained. I have worked it for thirty-one years, and his father never asked me that. I said it drains badly at the north end and you have to open the ditch before the rains. He wrote it down. I think he wanted something to do with his hands.\\\"",
+  "ru": "«Пошёл я в храм, а у священника на полу разложена карта деревни. Все поля. И красный карандаш — для тех, что продадут, если выйдет закон. Там был хозяйский сын, и он сел рядом со мной на циновку, чего я за ним раньше не видел. Спросил, как уходит вода с нижнего поля. Я его тридцать один год пашу, а отец его ни разу об этом не спросил. Я сказал, что с северного конца вода уходит плохо и канаву надо открыть до дождей. Он записал. Думаю, ему хотелось чем-то занять руки»."
+ },
+ "te_asia46.4.t": {
+  "en": "Land for the Tenants",
+  "ru": "Землю арендаторам"
+ },
+ "te_asia46.40.a": {
+  "en": "Give him his year. Sign the standstill.",
+  "ru": "Дать ему этот год. Подписать соглашение о статус-кво."
+ },
+ "te_asia46.40.b": {
+  "en": "He signs the accession now, like all the others.",
+  "ru": "Пусть подписывает присоединение сейчас, как все остальные."
+ },
+ "te_asia46.40.c": {
+  "en": "Let him have his country, under our protection.",
+  "ru": "Пусть получает свою страну — под нашей защитой."
+ },
+ "te_asia46.40.d": {
+  "en": "The Nizam of Hyderabad is said to be the richest man in the world, and his state in the middle of our country is as large as many a kingdom. He is a Muslim, and most of his people are Hindus. He will not join India. He wants to be a country of his own, with an ambassador in London. His lawyers offer us a year in which everything stays as it is. A militia called the Razakars marches in his streets and says that the flag of Hyderabad will fly over Delhi one day.",
+  "ru": "Говорят, низам Хайдарабада — самый богатый человек на свете, а его княжество посреди нашей страны не меньше иного королевства. Он мусульманин, а большинство его людей — индусы. В Индию он вступать не хочет. Он хочет быть отдельной страной с послом в Лондоне. Его юристы предлагают нам год, в течение которого всё останется как есть. Ополчение, именуемое разакарами, марширует по его улицам и говорит, что флаг Хайдарабада когда-нибудь взовьётся над Дели."
+ },
+ "te_asia46.40.f": {
+  "en": "To the States Department, from our man in Hyderabad. I was received for eleven minutes. He wore a fez with a stain on it and a pair of slippers that I would not have given to a servant, and on the desk there was a lump the size of an egg under a sheet of newspaper. I am told that it is a diamond. I said what I had been told to say, that no part of India can be a foreign country. He replied that his house had ruled there since before Delhi was British, and asked if I would take tea. There was one cup. He drank it, and I left.",
+  "ru": "Департаменту княжеств от нашего человека в Хайдарабаде. Меня принимали одиннадцать минут. На нём была феска с пятном и туфли, какие я не отдал бы и слуге, а на столе под листом газеты лежал комок величиной с яйцо. Мне говорят, что это бриллиант. Я сказал то, что было велено: никакая часть Индии не может быть иностранным государством. Он ответил, что его дом правил там ещё до того, как Дели стал британским, и спросил, не выпью ли я чаю. Чашка была одна. Он выпил её, и я ушёл."
+ },
+ "te_asia46.40.t": {
+  "en": "His Exalted Highness",
+  "ru": "Его Высочайшее Высочество"
+ },
+ "te_asia46.41.a": {
+  "en": "Send in the army and call it a police action.",
+  "ru": "Ввести армию и назвать это полицейской операцией."
+ },
+ "te_asia46.41.b": {
+  "en": "Close every road and railway, and wait.",
+  "ru": "Перекрыть все дороги и железные пути и ждать."
+ },
+ "te_asia46.41.c": {
+  "en": "Tell him to put it to his people in a vote.",
+  "ru": "Пусть вынесет это на голосование своего народа."
+ },
+ "te_asia46.41.d": {
+  "en": "The standstill with Hyderabad has brought us nothing. The Nizam has lent money to Pakistan, bought rifles that arrive by night from Karachi, and taken his case to the United Nations. The Razakars burn villages that fly our flag, and in the east of the state the Communists have driven out the landlords and hand out their land. We have an armored division at Sholapur. The generals say that it would take them two weeks at the most. They have named the plan after the game of polo, since the Nizam has more polo grounds than anyone in India.",
+  "ru": "Соглашение о статус-кво с Хайдарабадом ничего нам не дало. Низам одолжил денег Пакистану, купил винтовки, которые по ночам доставляют из Карачи, и подал жалобу в Организацию Объединённых Наций. Разакары жгут деревни, вывесившие наш флаг, а на востоке княжества коммунисты изгнали помещиков и раздают их землю. У нас в Шолапуре стоит бронетанковая дивизия. Генералы говорят, что им понадобится самое большее две недели. План они назвали в честь игры в поло, потому что у низама больше площадок для поло, чем у кого-либо в Индии."
+ },
+ "te_asia46.41.e": {
+  "en": "Let the Nizam have his country, under our protection.",
+  "ru": "Пусть низам получает свою страну — под нашей защитой."
+ },
+ "te_asia46.41.f": {
+  "en": "\\\"My wife's brother came over the river with two buffalo and the clock. He says that the Razakars come for a subscription, and if you have paid they give you a receipt, and the next lot does not honor the receipt. He says that the other ones come at night, the red ones, and they give you your landlord's field, and in the morning the police come and ask who gave you that field. He asked me which country he is standing in. I said this is India. He said good, and could he have some tea, and he set the clock by ours. It was forty minutes different.\\\"",
+  "ru": "«Брат моей жены переправился через реку с двумя буйволами и часами. Говорит, разакары приходят за взносом, и, если заплатишь, дают расписку, а следующие расписку не признают. Говорит, что другие приходят ночью, красные, и отдают тебе поле твоего помещика, а утром приходит полиция и спрашивает, кто тебе дал это поле. Он спросил меня, в какой стране он стоит. Я сказала: это Индия. Он сказал: хорошо, а нельзя ли чаю, — и выставил часы по нашим. Расходились на сорок минут»."
+ },
+ "te_asia46.41.t": {
+  "en": "The Year Runs Out",
+  "ru": "Год на исходе"
+ },
+ "te_asia46.42.a": {
+  "en": "File it. Printing it would start it all again.",
+  "ru": "В архив. Если напечатать, всё начнётся снова."
+ },
+ "te_asia46.42.b": {
+  "en": "Print it, and put the men on trial.",
+  "ru": "Напечатать и отдать этих людей под суд."
+ },
+ "te_asia46.42.c": {
+  "en": "Keep it to ourselves, and send seed, tents and doctors.",
+  "ru": "Оставить при себе и послать семена, палатки и врачей."
+ },
+ "te_asia46.42.d": {
+  "en": "Hyderabad fell to our army in five days, and the Nizam has said on the radio that he is glad. Since then letters have been coming in from the western districts. The prime minister sent a small mission of his own friends to look. They have come back and say that tens of thousands of Muslims were killed in the weeks afterward by their neighbors, and that in some places soldiers and policemen took part. Their report has not been printed. It is in one copy, on our table.",
+  "ru": "Хайдарабад пал перед нашей армией за пять дней, и низам заявил по радио, что рад. С тех пор из западных округов приходят письма. Премьер-министр послал туда небольшую миссию из собственных друзей. Они вернулись и говорят, что в следующие недели десятки тысяч мусульман были убиты своими соседями и что кое-где в этом участвовали солдаты и полицейские. Их доклад не напечатан. Он существует в одном экземпляре и лежит у нас на столе."
+ },
+ "te_asia46.42.f": {
+  "en": "From the mission's notebooks:\\n\\nAt the first village we asked for the headman, and a boy of fourteen came.\\nThe wells at three places are not to be used. We were told so by people who would not say why.\\nA police inspector gave us figures for his district. He then asked us to forget who had given them to us.\\nIn one town the Hindu cloth merchants had hidden four hundred people in their warehouse for nine days and fed them. They asked us to write that down as well, and we have.\\nWomen ask us where the men were taken. We have a list of names for this. It is on both sides of the paper.",
+  "ru": "Из записных книжек миссии:\\n\\nВ первой деревне мы спросили старосту, и вышел мальчик четырнадцати лет.\\nКолодцами в трёх местах пользоваться нельзя. Так нам сказали люди, не пожелавшие объяснить почему.\\nИнспектор полиции дал нам цифры по своему округу. Потом он попросил забыть, кто их дал.\\nВ одном городке индусские торговцы тканями девять дней прятали у себя на складе четыреста человек и кормили их. Они просили записать и это, и мы записали.\\nЖенщины спрашивают нас, куда увели мужчин. Для этого у нас есть список имён. Он исписан с обеих сторон листа."
+ },
+ "te_asia46.42.t": {
+  "en": "Reports from the Districts",
+  "ru": "Донесения из округов"
+ },
+ "te_asia46.43.a": {
+  "en": "Clear the villages, and put the owners back.",
+  "ru": "Очистить деревни и вернуть владельцев."
+ },
+ "te_asia46.43.b": {
+  "en": "Abolish the great estates. The tenants keep the fields.",
+  "ru": "Упразднить крупные поместья. Поля — арендаторам."
+ },
+ "te_asia46.43.c": {
+  "en": "Pardon the rebels, and let their party stand for election.",
+  "ru": "Помиловать мятежников и допустить их партию к выборам."
+ },
+ "te_asia46.43.d": {
+  "en": "In Telangana, the eastern part of Hyderabad, tenants led by the Communists have thrown out the landlords and run the villages themselves. They have burned the records of debt and shared out about a million acres. Almost half of the land in the state used to belong to nobles who held it from the Nizam. The army wants to clear the forests village by village. The revenue officers say that people would come out by themselves if they could keep the fields.",
+  "ru": "В Телингане, восточной части Хайдарабада, арендаторы во главе с коммунистами выгнали помещиков и сами управляют деревнями. Они сожгли долговые книги и разделили около миллиона акров. Почти половина земли в княжестве принадлежала знати, получившей её от низама. Армия хочет очищать леса деревня за деревней. Налоговые чиновники говорят, что люди вышли бы сами, если бы могли сохранить поля."
+ },
+ "te_asia46.43.f": {
+  "en": "The landlord's house had been a school for a year. On the wall of the best room somebody had drawn a cow with chalk and written the word for it underneath, and then a plow, and then a landlord, and the landlord was very like. The lieutenant looked at him. \\\"Who is the teacher here?\\\" An old woman said that the teacher had gone to the forest. \\\"When will she be back?\\\" \\\"That depends upon you,\\\" said the old woman. She had sat down on the step. She asked him if it was true that in Delhi they had made a law about the land, and he said that he had not heard of one yet.",
+  "ru": "Помещичий дом уже год служил школой. На стене лучшей комнаты кто-то нарисовал мелом корову и подписал под ней слово, потом плуг, потом помещика, и помещик вышел очень похож. Лейтенант посмотрел на него. «Кто здесь учитель?» Старуха ответила, что учительница ушла в лес. «Когда вернётся?» — «Это зависит от вас», — сказала старуха. Она уже уселась на ступеньку. Она спросила, правда ли, что в Дели издали закон о земле, и он ответил, что пока о таком не слышал."
+ },
+ "te_asia46.43.t": {
+  "en": "Three Thousand Villages",
+  "ru": "Три тысячи деревень"
+ },
+ "te_asia46.44.a": {
+  "en": "Protest at the United Nations, in the strongest words.",
+  "ru": "Заявить протест в ООН в самых резких выражениях."
+ },
+ "te_asia46.44.b": {
+  "en": "If they may take Hyderabad, we may press on in Kashmir.",
+  "ru": "Раз им можно забрать Хайдарабад, нам можно наступать в Кашмире."
+ },
+ "te_asia46.44.c": {
+  "en": "Lahore could be next. Give every village a home guard.",
+  "ru": "Следующим может стать Лахор. Дать каждой деревне ополчение."
+ },
+ "te_asia46.44.d": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that the same reasoning would give Kashmir to us.",
+  "ru": "Армия Индии вошла в Хайдарабад. На это ушло пять дней. Княжество низама просило помощи у Организации Объединённых Наций, а Совет отложил дело на следующую неделю. У здания верховной комиссии Индии в Карачи собираются толпы, требующие, чтобы мы выступили. От нашего ближайшего солдата до Хайдарабада семьсот миль. Юристы указывают, что Индия забрала его, потому что народ там — индусы, чего бы ни хотел правитель, и что то же рассуждение отдаёт Кашмир нам."
+ },
+ "te_asia46.44.d_ours": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that by the same reasoning nobody can complain that Kashmir is ours.",
+  "ru": "Армия Индии вошла в Хайдарабад. На это ушло пять дней. Княжество низама просило помощи у Организации Объединённых Наций, а Совет отложил дело на следующую неделю. У здания верховной комиссии Индии в Карачи собираются толпы, требующие, чтобы мы выступили. От нашего ближайшего солдата до Хайдарабада семьсот миль. Юристы указывают, что Индия забрала его, потому что народ там — индусы, чего бы ни хотел правитель, и что по тому же рассуждению никто не может жаловаться, что Кашмир наш."
+ },
+ "te_asia46.44.f": {
+  "en": "Remarks heard in the crowd on Victoria Road, Karachi.\\n\\n\\\"Five days. My brother's wedding was longer.\\\"\\n\\n\\\"The Nizam lent us money. My uncle is in the State Bank, and he says that it is still in London and that they will argue over it until we are all dead.\\\"\\n\\n\\\"What is a Nizam to me? I want to know who is watching Lahore.\\\"\\n\\n\\\"Somebody has brought stones. I have asked him to put them down. There are children here.\\\"",
+  "ru": "Разговоры, услышанные в толпе на Виктория-роуд в Карачи.\\n\\n«Пять дней. Свадьба моего брата и то длилась дольше».\\n\\n«Низам одолжил нам денег. У меня дядя в Государственном банке, так он говорит, что они всё ещё в Лондоне и спорить о них будут, пока мы все не перемрём».\\n\\n«Что мне этот низам? Я хочу знать, кто стережёт Лахор».\\n\\n«Кто-то принёс камни. Я попросил его положить. Тут дети»."
+ },
+ "te_asia46.44.t": {
+  "en": "News from the Deccan",
+  "ru": "Вести с Декана"
+ },
+ "te_asia46.45.a": {
+  "en": "Accept. Let the trains in on Wednesday.",
+  "ru": "Принять. Пустить поезда в среду."
+ },
+ "te_asia46.45.b": {
+  "en": "Too late. The army goes in.",
+  "ru": "Поздно. Армия входит."
+ },
+ "te_asia46.45.d": {
+  "en": "For eight months nothing has gone into Hyderabad by road or rail except medicine. The Nizam has written to us in his own hand. He will join India if he may keep his title, his palaces and an allowance, and he has had the leader of the Razakars locked up as a sign of good will. There is hunger in the villages by now, and it was we who closed the roads. The army still has its plan and would rather have a victory.",
+  "ru": "Восемь месяцев в Хайдарабад ни по шоссе, ни по железной дороге не поступало ничего, кроме лекарств. Низам написал нам собственноручно. Он вступит в Индию, если ему оставят титул, дворцы и содержание, и в знак доброй воли он посадил под замок главаря разакаров. В деревнях уже голод, а дороги перекрыли мы. У армии по-прежнему есть свой план, и она предпочла бы победу."
+ },
+ "te_asia46.45.f": {
+  "en": "Terms proposed by His Exalted Highness, in his own hand and numbered by him:\\n\\nThe title, for his lifetime.\\nThe palaces, except those that leak.\\nAn allowance of five million rupees a year. This has been altered from four, and we think that he did it while the ink was wet.\\nThe salute of twenty-one guns, to be fired on his birthday at the state's expense.\\nHe asks that the trains be let in from Wednesday. He would be obliged for some cigarettes with the first one, of the cheap kind.",
+  "ru": "Условия, предложенные Его Высочайшим Высочеством, собственноручно им написанные и пронумерованные:\\n\\nТитул — пожизненно.\\nДворцы, кроме тех, что протекают.\\nСодержание в пять миллионов рупий в год. Здесь переправлено с четырёх, и мы полагаем, что он сделал это, пока не высохли чернила.\\nСалют из двадцати одного орудия в день его рождения за счёт государства.\\nОн просит пустить поезда со среды. Был бы признателен за папиросы с первым же из них, из дешёвых."
+ },
+ "te_asia46.45.t": {
+  "en": "The Nizam Writes Again",
+  "ru": "Низам пишет снова"
+ },
+ "te_asia46.5.a": {
+  "en": "Forbid it. The general will put it in writing.",
+  "ru": "Запретить. Генерал изложит это письменно."
+ },
+ "te_asia46.5.b": {
+  "en": "They have the right. Feed the cities by truck.",
+  "ru": "Это их право. Кормить города грузовиками."
+ },
+ "te_asia46.5.c": {
+  "en": "Tell the cabinet to find the money tonight.",
+  "ru": "Пусть кабинет найдёт деньги сегодня же."
+ },
+ "te_asia46.5.d": {
+  "en": "The unions of Japan have called a general strike. The railwaymen, the teachers, the post office and the clerks of the ministries would stop work together, more than two million people in all. Their wages buy less each week, and the cabinet has offered them a third of what they asked for. We gave them the right to strike ourselves. If the trains stop, the food we ship in will not reach the cities.",
+  "ru": "Профсоюзы Японии объявили всеобщую забастовку. Железнодорожники, учителя, почта и служащие министерств прекратят работу разом, всего более двух миллионов человек. На их жалованье с каждой неделей можно купить всё меньше, а кабинет предложил им треть того, что они просили. Право на забастовку мы дали им сами. Если поезда встанут, продовольствие, которое мы завозим, не дойдёт до городов."
+ },
+ "te_asia46.5.f": {
+  "en": "Items found on the desk of the railway workers' branch at Shinagawa:\\n\\nA list of the men who will put out the fires in the engines, with the hour for each shed.\\nA smaller list of the two trains that will run whatever happens. One is the rice train, and the other carries American mail.\\nA page of sums, showing a guard's monthly pay and what a sack of sweet potatoes costs. The sums have been done twice in different hands and agree.\\nAn envelope of coins for the families of men who are arrested.",
+  "ru": "Вещи, найденные на столе отделения железнодорожников в Синагаве:\\n\\nСписок тех, кто будет гасить топки паровозов, с указанием часа для каждого депо.\\nСписок поменьше: два поезда, которые пойдут во что бы то ни стало. Один везёт рис, другой — американскую почту.\\nЛисток с расчётами: месячное жалованье кондуктора и цена мешка батата. Считали дважды разными почерками, и всё сходится.\\nКонверт с монетами для семей арестованных."
+ },
+ "te_asia46.5.t": {
+  "en": "Everybody Out on Saturday",
+  "ru": "В субботу все на улицу"
+ },
+ "te_asia46.50.a": {
+  "en": "Give the sultans back their thrones, in a federation.",
+  "ru": "Вернуть султанам престолы — в составе федерации."
+ },
+ "te_asia46.50.b": {
+  "en": "Keep the union. Whoever is born there belongs there.",
+  "ru": "Сохранить союз. Кто там родился, тот там свой."
+ },
+ "te_asia46.50.c": {
+  "en": "Let them settle it themselves, and promise them a country.",
+  "ru": "Пусть сами разбираются, а мы пообещаем им страну."
+ },
+ "te_asia46.50.d": {
+  "en": "In April we joined the nine Malay states and two of our own settlements into one Malayan Union. The sultans signed away their thrones, and anyone born in the country may become a citizen, the Chinese and the Indians too. The Malays had not protested against anything for seventy years. Now their men wear white for mourning, their women are speaking at meetings, and the sultans stayed away when our governor was sworn in. They want the states and the rulers back. The Chinese, who did most of the fighting against Japan, are waiting to see if we keep our word to them.",
+  "ru": "В апреле мы объединили девять малайских государств и два наших собственных поселения в единый Малайский Союз. Султаны отписали свои престолы, и всякий родившийся в стране может стать гражданином, в том числе китайцы и индийцы. Малайцы семьдесят лет ни против чего не протестовали. Теперь их мужчины носят белое в знак траура, женщины выступают на собраниях, а султаны не явились на присягу нашего губернатора. Они требуют вернуть государства и правителей. Китайцы, которые вынесли основную тяжесть борьбы с Японией, ждут, сдержим ли мы данное им слово."
+ },
+ "te_asia46.50.f": {
+  "en": "\\\"Seven days of white, they said, as for a death. My mother wore it, and she has never in her life gone out of the front gate without my father. She stood on a chair in the school at Batu Pahat and she spoke. I did not know that she had so much to say. She said that the Sultan had been asked to sign in one evening, with a pen that was handed to him, and that nobody had read it to him in Malay. My father held the chair. Afterward they walked home on two sides of the road, because he wanted to think.\\\"",
+  "ru": "«Семь дней в белом, сказали они, как по покойнику. Моя мать надела белое, а она за всю жизнь ни разу не вышла за ворота без отца. Она встала на стул в школе в Бату-Пахате и говорила. Я и не знал, что ей есть столько сказать. Она говорила, что Султану велели подписать за один вечер, пером, которое ему сунули в руку, и что никто не прочитал ему это по-малайски. Отец держал стул. Потом они шли домой по разным сторонам дороги, потому что ему хотелось подумать»."
+ },
+ "te_asia46.50.t": {
+  "en": "White Armbands",
+  "ru": "Белые повязки"
+ },
+ "te_asia46.51.a": {
+  "en": "Declare an emergency and send battalions.",
+  "ru": "Объявить чрезвычайное положение и послать батальоны."
+ },
+ "te_asia46.51.b": {
+  "en": "Leave it to the police, and talk to the unions.",
+  "ru": "Оставить это полиции и поговорить с профсоюзами."
+ },
+ "te_asia46.51.c": {
+  "en": "Send every brigade that we can spare.",
+  "ru": "Послать все бригады, какие только сможем выделить."
+ },
+ "te_asia46.51.d": {
+  "en": "Three British planters were shot at their desks this morning near Sungai Siput. Strikes, fires and killings have gone on in Malaya for months, and the police now say that the Communist Party has taken its men into the jungle. We armed many of them ourselves in 1943 to fight the Japanese. Malaya's rubber and tin earn more dollars than anything else we sell. The planters want an emergency declared today. The insurers have told them not to call it a war, since the policies do not cover one.",
+  "ru": "Сегодня утром близ Сунгай-Сипута трёх британских плантаторов застрелили за рабочими столами. Забастовки, поджоги и убийства идут в Малайе уже несколько месяцев, и теперь полиция говорит, что Коммунистическая партия увела своих людей в джунгли. Многих из них мы сами вооружили в 1943 г. для борьбы с японцами. Малайские каучук и олово приносят больше долларов, чем всё прочее, что мы продаём. Плантаторы требуют объявить чрезвычайное положение сегодня же. Страховщики просят не называть это войной: на войну полисы не распространяются."
+ },
+ "te_asia46.51.f": {
+  "en": "Notice from the manager of an estate in Perak to his assistants:\\n\\nThe tappers' roll is to be called at six and not at half past five, when it is light enough to see who is there.\\nNo one is to ride the same track two mornings together.\\nThe wages will not be fetched from Ipoh on Fridays. The day will be told to you on the day.\\nThe revolver in the office safe is for whoever is in the office. Please learn how the catch works before you need it.\\nMrs. Tennant's tennis party will take place.",
+  "ru": "Извещение управляющего поместьем в Пераке своим помощникам:\\n\\nПерекличку сборщиков проводить в шесть, а не в половине шестого, когда уже достаточно светло, чтобы видеть, кто перед вами.\\nНикому не ездить по одной и той же тропе два утра подряд.\\nЗа жалованьем в Ипох по пятницам не ездить. День будет сообщён в тот самый день.\\nРевольвер в конторском сейфе — для того, кто окажется в конторе. Просьба разобраться с предохранителем до того, как он понадобится.\\nТеннисный вечер миссис Теннант состоится."
+ },
+ "te_asia46.51.t": {
+  "en": "Three Planters at Sungai Siput",
+  "ru": "Три плантатора в Сунгай-Сипуте"
+ },
+ "te_asia46.52.a": {
+  "en": "They were shot trying to escape. That is the report.",
+  "ru": "Застрелены при попытке к бегству. Так и доложено."
+ },
+ "te_asia46.52.b": {
+  "en": "Hold a public inquiry, and let the women speak.",
+  "ru": "Провести открытое расследование и выслушать женщин."
+ },
+ "te_asia46.52.c": {
+  "en": "Pay the families, and say as little as we can.",
+  "ru": "Заплатить семьям и говорить как можно меньше."
+ },
+ "te_asia46.52.d": {
+  "en": "A patrol of the Scots Guards has shot twenty-four Chinese rubber tappers in a village called Batang Kali. The first report said that they were bandits who tried to escape. No weapon was found. The village has been burned. The women, who were put on a truck before the shooting, say that the men had been locked up in one hut all night. The high commissioner's lawyers advise that nothing be said that would make soldiers think twice.",
+  "ru": "Патруль Шотландской гвардии расстрелял двадцать четыре китайца, сборщиков каучука, в деревне Батанг-Кали. В первом донесении говорилось, что это бандиты, пытавшиеся бежать. Оружия не нашли. Деревню сожгли. Женщины, которых перед расстрелом посадили в грузовик, говорят, что мужчин всю ночь держали под замком в одной хижине. Юристы верховного комиссара советуют не говорить ничего такого, что заставило бы солдат в другой раз задуматься."
+ },
+ "te_asia46.52.f": {
+  "en": "Statement of a tapper's wife, taken in Cantonese and read back to her: \\\"They were young. One of them gave my small one a biscuit. They asked us about the men in the jungle, and we said that we sell them nothing. In the morning they told us to get onto the lorry with what we could hold. I held the child and the lamp. The lorry went a little way, and then we heard it. The driver did not stop. I went back after a week with my brother, and I knew him by his belt. Please write that he had been paid on the Saturday and that the money was in the belt.\\\"",
+  "ru": "Показания жены сборщика, записанные на кантонском и прочитанные ей вслух: «Они были молодые. Один дал моему младшему печенье. Они спрашивали про людей в джунглях, а мы сказали, что ничего им не продаём. Утром нам велели лезть в грузовик с тем, что унесём в руках. Я держала ребёнка и лампу. Грузовик немного отъехал, и тут мы услышали. Шофёр не остановился. Через неделю я вернулась с братом и узнала мужа по ремню. Запишите, пожалуйста, что в субботу ему выдали жалованье и что деньги были в ремне»."
+ },
+ "te_asia46.52.t": {
+  "en": "Batang Kali",
+  "ru": "Батанг-Кали"
+ },
+ "te_asia46.53.a": {
+  "en": "Move them all, and put up the wire.",
+  "ru": "Переселить всех и натянуть проволоку."
+ },
+ "te_asia46.53.b": {
+  "en": "Move them, with land titles, a clinic and a school.",
+  "ru": "Переселить — с правами на землю, больницей и школой."
+ },
+ "te_asia46.53.c": {
+  "en": "Leave them be, and send more patrols.",
+  "ru": "Оставить их в покое и усилить патрули."
+ },
+ "te_asia46.53.d": {
+  "en": "Half a million Chinese live along the edge of Malaya's jungle on land that they have no title to. The guerrillas take rice, money and recruits from them, by asking or by other means. General Briggs wants to move all of them, within two years, into new villages with wire, lights and a police post, so that the men in the jungle have nobody to ask. It has never been tried on this scale. The villages could be camps, or they could be villages, and the second costs three times as much.",
+  "ru": "Полмиллиона китайцев живут по краю малайских джунглей на земле, на которую у них нет никаких прав. Партизаны берут у них рис, деньги и рекрутов — просьбами или иными способами. Генерал Бриггс хочет за два года переселить их всех в новые деревни с проволокой, светом и полицейским постом, чтобы людям в джунглях не у кого было просить. В таком масштабе этого ещё никто не пробовал. Деревни могут стать лагерями, а могут — деревнями, и второе стоит втрое дороже."
+ },
+ "te_asia46.53.f": {
+  "en": "Dear Margaret, we did our first one on Tuesday, four hundred people. The lorries came out of the mist at five, and an officer read a paper to them in the wrong kind of Chinese. They were very quick. One old boy took his roof with him. Everyone has a number on a stick to show them where to build, and by dark there were fires at most of the sticks and somebody was frying something. A woman pulled my sleeve and walked me along to the wire and pointed at her pepper vines, two miles away on the hill. I said that she could go in daylight. I don't know if she can. I have written to ask.",
+  "ru": "Дорогая Маргарет, во вторник мы переселили первых, четыреста человек. Грузовики выехали из тумана в пять, и офицер зачитал им бумагу на каком-то не том китайском. Они управились очень быстро. Один старик увёз с собой крышу. Каждому дают номер на колышке, чтобы знал, где строиться, и к темноте почти у всех колышков горели костры и кто-то что-то жарил. Одна женщина потянула меня за рукав, подвела к проволоке и показала на свои перечные лозы на холме, в двух милях. Я сказал, что днём она может туда ходить. Не знаю, может ли. Написал запрос."
+ },
+ "te_asia46.53.t": {
+  "en": "General Briggs's Plan",
+  "ru": "План генерала Бриггса"
+ },
+ "te_asia46.54.a": {
+  "en": "Send one general, with the army and the government under him.",
+  "ru": "Послать одного генерала и подчинить ему армию и власти."
+ },
+ "te_asia46.54.b": {
+  "en": "Send a civilian, with citizenship for the Chinese in his bag.",
+  "ru": "Послать штатского с гражданством для китайцев в портфеле."
+ },
+ "te_asia46.54.c": {
+  "en": "It isn't worth it. Start bringing battalions home.",
+  "ru": "Оно того не стоит. Начать возвращать батальоны домой."
+ },
+ "te_asia46.54.d": {
+  "en": "The high commissioner of Malaya was on his way up to Fraser's Hill for the weekend when his car was ambushed at a bend. He got out, shut the door on his wife, and walked toward the guns, so that they would fire at him and not at the car. He is dead. The police, the army and the civil government in Kuala Lumpur each blame one another. The planters say that nobody is in charge. The colonial secretary asks who is to go out next, and with what powers.",
+  "ru": "Верховный комиссар Малайи ехал на выходные на холм Фрейзера, когда на повороте его машина попала в засаду. Он вышел, захлопнул дверцу перед женой и пошёл навстречу выстрелам, чтобы стреляли в него, а не по машине. Он мёртв. Полиция, армия и гражданская администрация в Куала-Лумпуре винят друг друга. Плантаторы говорят, что никто ничем не управляет. Министр колоний спрашивает, кого посылать следующим и с какими полномочиями."
+ },
+ "te_asia46.54.f": {
+  "en": "From the inquiry into the ambush:\\n\\nThe armored car that should have followed had stopped with the wireless van, which had boiled over.\\nThe party of guerrillas had waited two days for any convoy. They had not known who was in this one.\\nThirty-five holes were counted in the Rolls-Royce. The rear seat had none.\\nIt was usual to fly a flag on the car. It was flying.\\nThe post for his successor has been offered to two men, and both have asked for a week.",
+  "ru": "Из материалов расследования засады:\\n\\nБроневик, который должен был идти следом, остановился вместе с радиофургоном, у которого вскипел радиатор.\\nОтряд партизан два дня ждал любого конвоя. Кто едет в этом, они не знали.\\nВ «роллс-ройсе» насчитали тридцать пять пробоин. На заднем сиденье — ни одной.\\nНа машине было принято поднимать флаг. Флаг развевался.\\nПост преемника предлагали двоим, и оба попросили неделю."
+ },
+ "te_asia46.54.t": {
+  "en": "The Road to Fraser's Hill",
+  "ru": "Дорога на холм Фрейзера"
+ },
+ "te_asia46.55.a": {
+  "en": "Half the rice, and two hours a day to buy it.",
+  "ru": "Половина риса и два часа в день, чтобы его купить."
+ },
+ "te_asia46.55.b": {
+  "en": "Citizenship for everyone who was born there.",
+  "ru": "Гражданство всем, кто там родился."
+ },
+ "te_asia46.55.c": {
+  "en": "Offer good money for good information.",
+  "ru": "Предложить хорошие деньги за хорошие сведения."
+ },
+ "te_asia46.55.d": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. Another is to give the Chinese born in Malaya its citizenship, so that they have something to lose by keeping silent. The police would sooner pay.",
+  "ru": "Близ города Танджунг-Малим партизаны устроили засаду на ремонтную бригаду и убили двенадцать человек. Это пятое нападение там за три месяца, и никто в городе ничего не видел и не слышал. Одно предложение: держать всех по домам двадцать два часа в сутки, урезать рисовый паёк вдвое и разослать в каждый дом листок, на котором можно без подписи написать всё, что знаешь. Другое: дать родившимся в Малайе китайцам её гражданство, чтобы им было что терять, отмалчиваясь. Полиция предпочла бы платить."
+ },
+ "te_asia46.55.d_citizens": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. The Chinese born in Malaya have their citizenship now, but in this town it has loosened nobody's tongue. The police would sooner pay for what people know.",
+  "ru": "Близ города Танджунг-Малим партизаны устроили засаду на ремонтную бригаду и убили двенадцать человек. Это пятое нападение там за три месяца, и никто в городе ничего не видел и не слышал. Одно предложение: держать всех по домам двадцать два часа в сутки, урезать рисовый паёк вдвое и разослать в каждый дом листок, на котором можно без подписи написать всё, что знаешь. У родившихся в Малайе китайцев гражданство теперь есть, но в этом городе оно никому не развязало язык. Полиция предпочла бы платить за то, что люди знают."
+ },
+ "te_asia46.55.f": {
+  "en": "Boxes for the use of the town, as ordered from the public works carpenter at Tanjong Malim, if the order is confirmed:\\n\\nSix, in teak, with a slot that takes one folded sheet and will not take a hand.\\nLocks, each different. One key for each lock, and all the keys to one officer.\\nNo number, mark or color on the box that shows which street it is for.\\nThe schoolmaster has been asked what people will write with. Most of them own no pencil, and one that was given out by the police would be a joke.\\nThe carpenter is from the town. He says that he knows nothing, and that the boxes will be ready on Friday.",
+  "ru": "Ящики для нужд города, заказанные плотнику общественных работ в Танджунг-Малиме, если заказ подтвердят:\\n\\nШесть штук, из тика, с прорезью, в которую пройдёт один сложенный листок и не пролезет рука.\\nЗамки все разные. По одному ключу к каждому, и все ключи — у одного офицера.\\nНикаких номеров, меток или цвета, по которым видно, для какой улицы ящик.\\nШкольного учителя спросили, чем люди будут писать. Карандаша у большинства нет, а выданный полицией был бы насмешкой.\\nПлотник — местный. Говорит, что ничего не знает и что ящики будут готовы в пятницу."
+ },
+ "te_asia46.55.t": {
+  "en": "The Town That Would Not Talk",
+  "ru": "Город, который не говорил"
+ },
+ "te_asia46.56.a": {
+  "en": "Ministers of their own now, and independence in two years.",
+  "ru": "Свои министры сейчас, а независимость — через два года."
+ },
+ "te_asia46.56.b": {
+  "en": "They won. Give them their country this month.",
+  "ru": "Они победили. Отдать им страну в этом же месяце."
+ },
+ "te_asia46.56.c": {
+  "en": "When the fighting is over, and not before.",
+  "ru": "Когда закончатся бои, и не раньше."
+ },
+ "te_asia46.56.d": {
+  "en": "Malaya has voted for the first time, and an alliance of the Malay, Chinese and Indian parties has won all but one of the elected seats. Its leader is Tunku Abdul Rahman, a sultan's son who failed his law examinations in London for years and enjoyed himself there. He now wants a date for independence, and says that a country with a date would have no use for men in the jungle. Our companies own most of the tin and much of the rubber.",
+  "ru": "Малайя впервые проголосовала, и союз малайской, китайской и индийской партий получил все выборные места, кроме одного. Его лидер — Тунку Абдул Рахман, сын султана, который годами проваливал в Лондоне экзамены по праву и неплохо проводил там время. Теперь он хочет дату независимости и говорит, что стране, у которой есть дата, люди в джунглях будут ни к чему. Нашим компаниям принадлежат большая часть олова и значительная часть каучука."
+ },
+ "te_asia46.56.d_again": {
+  "en": "We told Malaya's ministers that they would have a date for independence when the Emergency was over, and it is over. Tunku Abdul Rahman has come to London to remind us. His alliance of the Malay, Chinese and Indian parties won all but one of the elected seats, and he says that his voters have been patient. Our companies still own most of the tin and much of the rubber.",
+  "ru": "Мы сказали министрам Малайи, что они получат дату независимости, когда кончится чрезвычайное положение, и оно кончилось. Тунку Абдул Рахман приехал в Лондон напомнить нам об этом. Его союз малайской, китайской и индийской партий получил все выборные места, кроме одного, и он говорит, что его избиратели проявили терпение. Нашим компаниям по-прежнему принадлежат большая часть олова и значительная часть каучука."
+ },
+ "te_asia46.56.e": {
+  "en": "No. Malaya stays British.",
+  "ru": "Нет. Малайя остаётся британской."
+ },
+ "te_asia46.56.f": {
+  "en": "Remarks heard on the night of the count at the Selangor Club and outside it.\\n\\n\\\"He plays a decent hand of poker. One could do worse.\\\"\\n\\n\\\"I voted. My thumb is still blue. I am showing it to everybody.\\\"\\n\\n\\\"Four years, they say. My father-in-law said four years in 1946, but he was talking about the drains.\\\"\\n\\n\\\"What becomes of my pension?\\\"\\n\\n\\\"They have three parties in one car, and they haven't hit a tree yet.\\\"",
+  "ru": "Разговоры в ночь подсчёта голосов в клубе «Селангор» и у его дверей.\\n\\n«В покер он играет прилично. Бывает и хуже».\\n\\n«Я проголосовал. Палец до сих пор синий. Всем показываю».\\n\\n«Говорят, четыре года. Мой тесть ещё в 1946 говорил — четыре года, но он имел в виду канализацию».\\n\\n«А что будет с моей пенсией?»\\n\\n«У них три партии в одной машине, и пока ни в одно дерево не врезались»."
+ },
+ "te_asia46.56.f_again": {
+  "en": "The delegation had been told to bring overcoats, and one of its members had borrowed his from a taller man. They waited in a corridor under a painting of a sea battle. A messenger came by with a coal scuttle and asked if they were for the Minister.\\n\\n\\\"We were told to come back when it was finished,\\\" said the man in the long coat.\\n\\n\\\"When what was finished, sir?\\\"\\n\\n\\\"The war. It is finished.\\\"\\n\\nThe messenger thought about it, put down the scuttle and went to see if there were more chairs.",
+  "ru": "Делегацию предупредили взять пальто, и один из её членов одолжил своё у человека повыше ростом. Они ждали в коридоре под картиной морского сражения. Мимо проходил курьер с ведёрком угля и спросил, не к министру ли они.\\n\\n«Нам велели вернуться, когда всё кончится», — сказал человек в длинном пальто.\\n\\n«Когда кончится что, сэр?»\\n\\n«Война. Она кончилась».\\n\\nКурьер подумал, поставил ведёрко и пошёл посмотреть, нет ли ещё стульев."
+ },
+ "te_asia46.56.t": {
+  "en": "Fifty-One Seats of Fifty-Two",
+  "ru": "Пятьдесят одно место из пятидесяти двух"
+ },
+ "te_asia46.56.t_again": {
+  "en": "The Fighting Is Over",
+  "ru": "Бои окончены"
+ },
+ "te_asia46.57.a": {
+  "en": "No party and no pardon without questions. Take him back.",
+  "ru": "Ни партии, ни прощения без допросов. Пусть уходит обратно."
+ },
+ "te_asia46.57.b": {
+  "en": "Let them come out, and let them stand for election.",
+  "ru": "Пусть выходят и участвуют в выборах."
+ },
+ "te_asia46.57.c": {
+  "en": "Arrest him at the edge of the jungle.",
+  "ru": "Арестовать его на опушке джунглей."
+ },
+ "te_asia46.57.d": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and the British gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "ru": "Чин Пен вышел из джунглей на переговоры. Он возглавляет коммунистов Малайи с тех пор, как прежний секретарь сбежал с кассой, а в 1945 г. британцы дали ему медаль. С каждым месяцем людей у него всё меньше, и они голодают. Он сложит оружие, если его партию признают законной, а его людей отпустят по домам без допросов. Предложенная амнистия не даёт ни того ни другого. Он прибыл под обещание неприкосновенности, а вокруг школы стоят четыреста полицейских."
+ },
+ "te_asia46.57.d_gbr": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and we gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "ru": "Чин Пен вышел из джунглей на переговоры. Он возглавляет коммунистов Малайи с тех пор, как прежний секретарь сбежал с кассой, а в 1945 г. мы дали ему медаль. С каждым месяцем людей у него всё меньше, и они голодают. Он сложит оружие, если его партию признают законной, а его людей отпустят по домам без допросов. Предложенная амнистия не даёт ни того ни другого. Он прибыл под обещание неприкосновенности, а вокруг школы стоят четыреста полицейских."
+ },
+ "te_asia46.57.f": {
+  "en": "They had put a blue cloth over the school tables. He wore a khaki shirt that someone had ironed badly and drank his orange squash in one go, and the major who had been in the jungle with him in the war pushed over his own glass. \\\"You have got thin, John,\\\" he said. \\\"You have got fat,\\\" said Chin Peng. They talked about a man called Itu, who had died. Then the door opened and the ministers came in, and everybody stood. \\\"Is it to be in English?\\\" somebody asked. It was, and he spoke slowly and corrected himself. By four o'clock they had come to the word surrender, and they did not get past it.",
+  "ru": "Школьные столы накрыли синей скатертью. Он был в рубашке хаки, которую кто-то плохо выгладил, и выпил свой апельсиновый напиток залпом, а майор, воевавший вместе с ним в джунглях в войну, пододвинул ему свой стакан. «Ты похудел, Джон», — сказал он. «А ты растолстел», — сказал Чин Пен. Поговорили о человеке по имени Иту, который умер. Потом открылась дверь, вошли министры, и все встали. «Будем говорить по-английски?» — спросил кто-то. Говорили по-английски, и он говорил медленно и поправлял себя. К четырём часам дошли до слова «капитуляция» и дальше него не продвинулись."
+ },
+ "te_asia46.57.t": {
+  "en": "Tea at Baling",
+  "ru": "Чай в Балинге"
+ },
+ "te_asia46.58.a": {
+  "en": "It is over. Let them have it.",
+  "ru": "Всё кончено. Пусть забирают."
+ },
+ "te_asia46.58.b": {
+  "en": "Send everything, once, and hold on.",
+  "ru": "Послать всё, один раз, и держаться."
+ },
+ "te_asia46.58.c": {
+  "en": "Talk to them, and give them places in the government.",
+  "ru": "Поговорить с ними и дать им места в правительстве."
+ },
+ "te_asia46.58.d": {
+  "en": "The government of Malaya now holds the big towns, the railway by daylight and not much else. The estates have been abandoned one after another, and the tin dredges stand still. The police no longer answer from a third of their posts. The commanders say that they could hold on if they had everything that can be spared from elsewhere, and that this will not work a second time. The guerrillas have let it be known that they would talk, and that they would expect to be ministers.",
+  "ru": "Правительство Малайи теперь удерживает крупные города, железную дорогу в светлое время суток и мало что ещё. Поместья брошены одно за другим, оловянные драги стоят. Треть полицейских постов больше не отвечает. Командующие говорят, что смогли бы удержаться, получи они всё, что можно снять из других мест, и что во второй раз это не сработает. Партизаны дали понять, что готовы к переговорам и что рассчитывают стать министрами."
+ },
+ "te_asia46.58.f": {
+  "en": "Last entries in the station book at Kuala Kubu:\\n\\n0610. Mail for Ipoh not arrived.\\n0800. Ipoh asks where the mail is.\\n1115. Line dead north of us.\\n1300. Two hundred people on the platform for Kuala Lumpur. Have told them there is no train. They are staying.\\n1540. A train. It is the armored one, and it has no driver for the return. Mr. Pillai says that he drove a sugar engine once.\\n1605. Left with all aboard. Points set, lamps out, key under the usual stone.",
+  "ru": "Последние записи в станционном журнале в Куала-Кубу:\\n\\n0610. Почта на Ипох не прибыла.\\n0800. Ипох спрашивает, где почта.\\n1115. Связь к северу от нас прервана.\\n1300. На платформе двести человек на Куала-Лумпур. Сказал им, что поезда нет. Не уходят.\\n1540. Поезд. Бронированный, и на обратный путь у него нет машиниста. Господин Пиллаи говорит, что когда-то водил паровозик на сахарной плантации.\\n1605. Отбыли, все на борту. Стрелки переведены, фонари погашены, ключ под обычным камнем."
+ },
+ "te_asia46.58.t": {
+  "en": "The Roads Are Cut",
+  "ru": "Дороги перерезаны"
+ },
+ "te_asia46.59.a": {
+  "en": "End the Emergency tonight, curfew, passes and all.",
+  "ru": "Покончить с чрезвычайным положением сегодня же: с комендантским часом, пропусками и всем прочим."
+ },
+ "te_asia46.59.b": {
+  "en": "Keep the emergency laws. We may need them.",
+  "ru": "Сохранить чрезвычайные законы. Они могут пригодиться."
+ },
+ "te_asia46.59.d": {
+  "en": "The guerrillas in Malaya are beaten. A few hundred are left in the hills on the border with Siam, and their last large unit has come out of the swamps of Johore with its hands up. Most of the country is marked white on the police maps, which means no curfew and no rationing. The laws of the Emergency still let a man be held for two years without a trial. The police would like to keep them for a while.",
+  "ru": "Партизаны в Малайе разбиты. Несколько сотен остались в горах на границе с Сиамом, а их последнее крупное подразделение вышло из болот Джохора с поднятыми руками. Большая часть страны отмечена на полицейских картах белым, а это значит: ни комендантского часа, ни нормирования. Законы чрезвычайного положения всё ещё позволяют держать человека под стражей два года без суда. Полиция хотела бы на время их сохранить."
+ },
+ "te_asia46.59.f": {
+  "en": "\\\"I sold them rice. I may say it now, I suppose. Four years. They came to the wire at the corner where the lamp was broken, and I pushed it through in a bicycle tube. It wasn't politics. One of them was my cousin's boy, and the other had a gun. The lamp was mended, and then I stopped. Last week they took the wire down, and the men who took it down gave it to anyone who wanted it, for the chickens. So I have got the same wire. It goes around my chickens. The boy came out in March. He is very yellow, and he will not sleep under a roof.\\\"",
+  "ru": "«Я продавал им рис. Теперь-то, наверное, можно сказать. Четыре года. Они подходили к проволоке на углу, где был разбит фонарь, а я проталкивал рис в велосипедной камере. Политика тут ни при чём. Один был сыном моего двоюродного брата, а у другого было ружьё. Фонарь починили, и я перестал. На прошлой неделе проволоку сняли, и те, кто снимал, раздавали её всем желающим — для кур. Так что проволока у меня та же самая. Теперь она вокруг моих кур. Парень вышел в марте. Он весь жёлтый и под крышей спать не хочет»."
+ },
+ "te_asia46.59.t": {
+  "en": "White Areas",
+  "ru": "Белые зоны"
+ },
+ "te_asia46.6.a": {
+  "en": "Hold an election this spring, and let them vote on us.",
+  "ru": "Провести весной выборы, пусть судят о нас."
+ },
+ "te_asia46.6.b": {
+  "en": "The companies may let the organizers go.",
+  "ru": "Компании вправе уволить активистов."
+ },
+ "te_asia46.6.c": {
+  "en": "Give each works a council where both sides sit.",
+  "ru": "Дать каждому заводу совет, где сидят обе стороны."
+ },
+ "te_asia46.6.d": {
+  "en": "The Americans have forbidden the general strike a few hours before it was to begin. The head of the strike committee was taken to the radio station and read out the order himself. He was in tears, and he ended by telling the workers to take one step back and two forward. The trains are running this morning. The unions blame the cabinet, and the employers think that the moment has come to be rid of the organizers.",
+  "ru": "Американцы запретили всеобщую забастовку за несколько часов до её начала. Главу забастовочного комитета отвезли на радиостанцию, и он сам зачитал приказ. Он плакал, а под конец призвал рабочих сделать шаг назад и два вперёд. Сегодня утром поезда идут. Профсоюзы винят кабинет, а предприниматели считают, что настал момент избавиться от активистов."
+ },
+ "te_asia46.6.f": {
+  "en": "\\\"I was in the shed with my hand on the rake, and somebody shouted to be quiet for the radio. It was his voice, but he sounded as if he had a cold. When he said the word obey, old Mori took off his cap and put it on again. Nobody said anything about it. Then the foreman looked at the clock, and it was twenty to ten, and the Osaka goods was due out at ten. So we built the fire up again. It takes three hours to do it properly. We did it in the time we had.\\\"",
+  "ru": "«Я стоял в депо с кочергой в руке, и кто-то крикнул: тише, радио. Это был его голос, только будто простуженный. Когда он сказал слово „подчиниться“, старый Мори снял фуражку и надел снова. Никто ничего об этом не сказал. Потом мастер посмотрел на часы, было без двадцати десять, а товарный на Осаку отходил в десять. Ну, мы и развели огонь заново. Чтобы сделать это как следует, нужно три часа. Мы управились за то время, что у нас было»."
+ },
+ "te_asia46.6.t": {
+  "en": "One Step Back",
+  "ru": "Шаг назад"
+ },
+ "te_asia46.60.a": {
+  "en": "One people. Three parties will share the government.",
+  "ru": "Один народ. Три партии будут править вместе."
+ },
+ "te_asia46.60.b": {
+  "en": "The land was Malay first, and the law will say so.",
+  "ru": "Земля сначала была малайской, и так скажет закон."
+ },
+ "te_asia46.60.c": {
+  "en": "Land for the landless. Clear the jungle and plant it.",
+  "ru": "Землю безземельным. Расчистить джунгли и засеять."
+ },
+ "te_asia46.60.d": {
+  "en": "Malaya is independent. Seven times this morning the prime minister called out the word for freedom, and seven times the crowd called it back. The country lives by rubber and tin, whose prices are set in London and New York. A little more than two in five of its people are Malays and about as many are Chinese, and the constitution has to say who may own land, who may join the civil service and which language goes on the stamps.",
+  "ru": "Малайя независима. Семь раз этим утром премьер-министр выкрикнул слово «свобода», и семь раз толпа повторила его. Страна живёт каучуком и оловом, цены на которые устанавливают в Лондоне и Нью-Йорке. Чуть больше двух из пяти её жителей — малайцы и примерно столько же — китайцы, и конституция должна сказать, кому можно владеть землёй, кому — поступать на государственную службу и на каком языке печатать марки."
+ },
+ "te_asia46.60.f": {
+  "en": "It had rained since four in the morning, and the grass of the new stadium was under water. The band had been told to play whatever happened. A boy of nine was sitting on his uncle's shoulders with a paper flag, and the red had run into the white. \\\"How many times is he going to shout it?\\\" he asked. \\\"I don't know,\\\" said his uncle. \\\"Until they are sure.\\\" The man in front of them wore a songkok wrapped in a plastic bag. He turned around to say that it would be seven. He had been at the rehearsal, he said, and it had been seven there too, but nobody had answered.",
+  "ru": "С четырёх утра шёл дождь, и трава нового стадиона стояла под водой. Оркестру велели играть, что бы ни случилось. Мальчик девяти лет сидел на плечах у дяди с бумажным флажком, и красная краска потекла на белую. «Сколько раз он будет это кричать?» — спросил он. «Не знаю, — сказал дядя. — Пока не убедятся». Человек перед ними был в сонгкоке, завёрнутом в полиэтиленовый пакет. Он обернулся и сообщил, что семь. Он был на репетиции, сказал он, и там тоже было семь, только никто не отзывался."
+ },
+ "te_asia46.60.t": {
+  "en": "Merdeka",
+  "ru": "Мердека"
+ },
+ "te_asia46.7.a": {
+  "en": "Get the factories going. Japan should be our workshop in Asia.",
+  "ru": "Запустить заводы. Япония — наша мастерская в Азии."
+ },
+ "te_asia46.7.b": {
+  "en": "Finish what we began, and break up the trusts.",
+  "ru": "Довести начатое до конца и разбить тресты."
+ },
+ "te_asia46.7.c": {
+  "en": "Neither. It is time to make peace and go home.",
+  "ru": "Ни то ни другое. Пора заключать мир и уезжать."
+ },
+ "te_asia46.7.d": {
+  "en": "We came to Japan to take away its power to make war, and to break up the great companies that had supplied it. That has cost us a grant of food and raw material every year, and Japan still cannot pay its way. The planning staff at the State Department want to stop breaking companies up and to get the factories going, so that Japan can stand on its own against the Soviet Union. The officers who wrote the reforms say that we would be putting the old owners back in their chairs.",
+  "ru": "Мы пришли в Японию, чтобы отнять у неё способность воевать и раздробить крупные компании, снабжавшие войну. Это ежегодно обходится нам в дотацию продовольствием и сырьём, а Япония всё ещё не может себя прокормить. Плановики Государственного департамента хотят прекратить дробление компаний и запустить заводы, чтобы Япония могла сама противостоять Советскому Союзу. Офицеры, писавшие реформы, говорят, что мы вернём прежних хозяев в их кресла."
+ },
+ "te_asia46.7.f": {
+  "en": "Remarks heard in the officers' mess of the Dai-Ichi building.\\n\\n\\\"There were three hundred and twenty-five companies on my list in February. I am told that I may keep eleven.\\\"\\n\\n\\\"My wife's brother makes looms in Lowell. He would like to know whose side we are on.\\\"\\n\\n\\\"You can't have a poor ally. You can have a poor enemy, and that works for about ten years.\\\"\\n\\n\\\"I have spent two years teaching them about trusts, and they took very good notes.\\\"",
+  "ru": "Реплики, услышанные в офицерской столовой здания «Дай-ити».\\n\\n«В феврале у меня в списке было триста двадцать пять компаний. Мне сообщили, что можно оставить одиннадцать».\\n\\n«Брат моей жены делает ткацкие станки в Лоуэлле. Он хотел бы знать, на чьей мы стороне».\\n\\n«Нельзя иметь бедного союзника. Можно иметь бедного врага, и это работает лет десять».\\n\\n«Я два года учил их, что такое тресты, и они очень хорошо всё записывали»."
+ },
+ "te_asia46.7.t": {
+  "en": "What the Occupation Is For",
+  "ru": "Ради чего оккупация"
+ },
+ "te_asia46.8.a": {
+  "en": "Balance the books this year, all of it.",
+  "ru": "Свести бюджет в этом году, целиком."
+ },
+ "te_asia46.8.b": {
+  "en": "Balance them over three years.",
+  "ru": "Свести его за три года."
+ },
+ "te_asia46.8.c": {
+  "en": "Thank the banker and keep the loans flowing.",
+  "ru": "Поблагодарить банкира и не перекрывать кредиты."
+ },
+ "te_asia46.8.d": {
+  "en": "Prices in Japan have risen without a stop since the surrender. The Americans have sent us a banker from Detroit, and he says that our economy walks on two stilts, one of American aid and one of subsidies, and that both must be sawn off. He wants the budget balanced this year, the state bank's loans to industry stopped, and one rate for the yen, 360 to the dollar. The railways alone would have to let go of nearly a hundred thousand people.",
+  "ru": "Цены в Японии растут без остановки с самой капитуляции. Американцы прислали нам банкира из Детройта, и он говорит, что наша экономика ходит на двух ходулях — американской помощи и субсидиях — и что обе надо отпилить. Он требует сбалансировать бюджет уже в этом году, прекратить кредиты Государственного банка промышленности и ввести единый курс иены, 360 за доллар. Одним только железным дорогам пришлось бы уволить почти сто тысяч человек."
+ },
+ "te_asia46.8.f": {
+  "en": "To my brother in Sendai. The new minister read out the budget on Monday, and it was the first I have ever seen with more on the left side of the page than on the right. We in the bureau went out and had a drink on it. On Tuesday the list came down for our own building. I have been spared, since I am needed to write the letters to the others. The rate is to be 360, and a shipper whom I know here did not even complain. He said that for three years every parcel had its own rate and he had needed a man only for that. The man is on the list too. Please keep the radishes for us.",
+  "ru": "Моему брату в Сэндай. В понедельник новый министр зачитал бюджет — первый на моей памяти, где на левой стороне страницы больше, чем на правой. Мы в бюро пошли и выпили по этому случаю. Во вторник спустили список по нашему собственному зданию. Меня пощадили, поскольку кто-то должен писать письма остальным. Курс будет 360, и один знакомый мне экспедитор даже не жаловался. Он сказал, что три года у каждой посылки был свой курс и человек ему нужен был только ради этого. Этот человек тоже в списке. Пожалуйста, придержи для нас редьку."
+ },
+ "te_asia46.8.t": {
+  "en": "The Banker from Detroit",
+  "ru": "Банкир из Детройта"
+ },
+ "te_asia46.9.a": {
+  "en": "Raise the reserve. They are policemen if we say so.",
+  "ru": "Создать резерв. Полицейские, раз мы так говорим."
+ },
+ "te_asia46.9.b": {
+  "en": "Japan has had enough of uniforms. We decline.",
+  "ru": "Япония сыта мундирами по горло. Мы отказываемся."
+ },
+ "te_asia46.9.c": {
+  "en": "If we need an army, we should call it one.",
+  "ru": "Если нам нужна армия, так и назовём её армией."
+ },
+ "te_asia46.9.d": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. The recruiting offices expect five men for every place. The left calls it an army with its cap on backward.",
+  "ru": "Американские дивизии, охранявшие Японию, нужны в другом месте, и Главный штаб хочет, чтобы их лагеря заняли 75 000 японцев. Называться они будут полицейским резервом. Жить будут в казармах, носить американские карабины и заниматься строевой по батальонам, а танки, на которых их станут обучать, назовут специальными машинами. Вербовочные пункты ожидают пять желающих на каждое место. Левые называют это армией в фуражке козырьком назад."
+ },
+ "te_asia46.9.d_const": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. Article 9 of our constitution says that Japan will never keep land, sea or air forces. The left asks how a policeman comes to need a tank.",
+  "ru": "Американские дивизии, охранявшие Японию, нужны в другом месте, и Главный штаб хочет, чтобы их лагеря заняли 75 000 японцев. Называться они будут полицейским резервом. Жить будут в казармах, носить американские карабины и заниматься строевой по батальонам, а танки, на которых их станут обучать, назовут специальными машинами. Статья 9 нашей конституции гласит, что у Японии никогда не будет сухопутных, морских и воздушных сил. Левые спрашивают, зачем полицейскому танк."
+ },
+ "te_asia46.9.f": {
+  "en": "Instructions to recruiting stations:\\n\\nApplicants are to be addressed as policemen, and the word soldier is not to be used.\\nMen who held a commission in the old army are not to be taken for the present. If one applies, take his address.\\nThe boots supplied are American. If they do not fit, two pairs of socks may be issued.\\nReporters will ask what the reserve is for. It is for keeping order at home.\\nThe retirement grant after two years' service is 60,000 yen. This is to be put on the poster in larger type than the rest.",
+  "ru": "Инструкция вербовочным пунктам:\\n\\nК поступающим обращаться как к полицейским, слово «солдат» не употреблять.\\nЛиц, имевших офицерский чин в старой армии, пока не брать. Если такой подаст заявление, записать его адрес.\\nБотинки выдаются американские. Если они не по ноге, разрешается выдать две пары носков.\\nРепортёры будут спрашивать, для чего нужен резерв. Для поддержания порядка внутри страны.\\nПособие при увольнении после двух лет службы — 60 000 иен. На плакате это печатать крупнее всего остального."
+ },
+ "te_asia46.9.t": {
+  "en": "Seventy-Five Thousand Policemen",
+  "ru": "Семьдесят пять тысяч полицейских"
+ },
+ "te_asia46_april_election": {
+  "en": "An Election in the Spring",
+  "ru": "Весенние выборы"
+ },
+ "te_asia46_april_election_desc": {
+  "en": "The government has asked the voters what they think of it.",
+  "ru": "Правительство спросило избирателей, что они о нём думают."
+ },
+ "te_asia46_army_in_the_passes": {
+  "en": "Battalions in the Mountains",
+  "ru": "Батальоны в горах"
+ },
+ "te_asia46_army_in_the_passes_desc": {
+  "en": "Our army fights above the snow line, and all its supplies go up by mule.",
+  "ru": "Наша армия сражается выше снеговой линии, и всё снабжение поднимают на мулах."
+ },
+ "te_asia46_army_on_the_line": {
+  "en": "An Army on the Line",
+  "ru": "Армия на линии"
+ },
+ "te_asia46_army_on_the_line_desc": {
+  "en": "Our divisions have dug in for good along the line through Kashmir.",
+  "ru": "Наши дивизии окопались всерьёз и надолго вдоль линии через Кашмир."
+ },
+ "te_asia46_balanced_budget": {
+  "en": "A Balanced Budget",
+  "ru": "Сбалансированный бюджет"
+ },
+ "te_asia46_balanced_budget_desc": {
+  "en": "The government spends no more than it takes in, and has let go of everyone it could not pay.",
+  "ru": "Правительство тратит не больше, чем получает, и уволило всех, кому не могло платить."
+ },
+ "te_asia46_budget_by_steps": {
+  "en": "A Budget in Three Steps",
+  "ru": "Бюджет в три шага"
+ },
+ "te_asia46_budget_by_steps_desc": {
+  "en": "The government cuts its spending a little each year.",
+  "ru": "Правительство понемногу урезает расходы каждый год."
+ },
+ "te_asia46_camps_and_seed": {
+  "en": "Seed, Tents and Doctors",
+  "ru": "Семена, палатки и врачи"
+ },
+ "te_asia46_camps_and_seed_desc": {
+  "en": "The army runs relief camps in the districts where people were driven out.",
+  "ru": "Армия держит лагеря помощи в округах, откуда людей выгнали."
+ },
+ "te_asia46_constitution_with_a_door": {
+  "en": "A Constitution with a Door in It",
+  "ru": "Конституция с дверцей"
+ },
+ "te_asia46_constitution_with_a_door_desc": {
+  "en": "The constitution gives power to parliament, and a few words in it leave room for an army.",
+  "ru": "Конституция отдаёт власть парламенту, а несколько слов в ней оставляют место для армии."
+ },
+ "te_asia46_easy_credit": {
+  "en": "Easy Credit",
+  "ru": "Дешёвый кредит"
+ },
+ "te_asia46_easy_credit_desc": {
+  "en": "The state bank goes on lending to industry, and prices go on rising.",
+  "ru": "Государственный банк по-прежнему кредитует промышленность, а цены по-прежнему растут."
+ },
+ "te_asia46_emergency_powers": {
+  "en": "Emergency Laws",
+  "ru": "Чрезвычайные законы"
+ },
+ "te_asia46_emergency_powers_desc": {
+  "en": "The police may still hold a suspect for two years without a trial.",
+  "ru": "Полиция по-прежнему может держать подозреваемого под стражей два года без суда."
+ },
+ "te_asia46_emperor_accused": {
+  "en": "The Emperor Accused",
+  "ru": "Император под обвинением"
+ },
+ "te_asia46_emperor_accused_desc": {
+  "en": "The tribunal's judgment names the emperor among those who are guilty of the war.",
+  "ru": "Приговор трибунала называет императора в числе виновных в войне."
+ },
+ "te_asia46_end_in_sight": {
+  "en": "An End in Sight",
+  "ru": "Конец уже виден"
+ },
+ "te_asia46_end_in_sight_desc": {
+  "en": "The Americans have said that they will make peace and go home.",
+  "ru": "Американцы объявили, что заключат мир и вернутся домой."
+ },
+ "te_asia46_estates_attacked": {
+  "en": "Estates under Attack",
+  "ru": "Нападения на плантации"
+ },
+ "te_asia46_estates_attacked_desc": {
+  "en": "Guerrillas slash the rubber trees, burn the smokehouses and shoot at the tin dredges.",
+  "ru": "Партизаны режут каучуковые деревья, жгут коптильни и стреляют по оловянным драгам."
+ },
+ "te_asia46_farmers_go_home": {
+  "en": "Soldiers Home for the Planting",
+  "ru": "Солдаты дома к посевной"
+ },
+ "te_asia46_farmers_go_home_desc": {
+  "en": "Men who fought in Kashmir are back in their fields.",
+  "ru": "Те, кто воевал в Кашмире, снова на своих полях."
+ },
+ "te_asia46_friend_of_neutral_japan": {
+  "en": "A Friend of Neutral Japan",
+  "ru": "Друг нейтральной Японии"
+ },
+ "te_asia46_friend_of_neutral_japan_desc": {
+  "en": "We tell Asia that Japan could have had peace without foreign bases.",
+  "ru": "Мы говорим Азии, что Япония могла получить мир без чужих баз."
+ },
+ "te_asia46_general_strike": {
+  "en": "The General Strike",
+  "ru": "Всеобщая забастовка"
+ },
+ "te_asia46_general_strike_desc": {
+  "en": "Trains, post offices, schools and mines have stopped all over Japan.",
+  "ru": "По всей Японии встали поезда, почта, школы и шахты."
+ },
+ "te_asia46_holiday_for_peace": {
+  "en": "A Wreath for Hiroshima",
+  "ru": "Венок для Хиросимы"
+ },
+ "te_asia46_holiday_for_peace_desc": {
+  "en": "We marked the end of the occupation by speaking for peace.",
+  "ru": "Мы отметили конец оккупации словом в защиту мира."
+ },
+ "te_asia46_home_guard": {
+  "en": "A Home Guard in Every Village",
+  "ru": "Ополчение в каждой деревне"
+ },
+ "te_asia46_home_guard_desc": {
+  "en": "Volunteers drill with sticks and old rifles in case India's army marches on us.",
+  "ru": "Добровольцы упражняются с палками и старыми винтовками на случай, если армия Индии пойдёт на нас."
+ },
+ "te_asia46_imposed_constitution": {
+  "en": "The Occupiers’ Constitution",
+  "ru": "Конституция оккупантов"
+ },
+ "te_asia46_imposed_constitution_desc": {
+  "en": "Everybody knows that the constitution was written in English and that our ministers refused it.",
+  "ru": "Всем известно, что конституция была написана по-английски и что наши министры её отвергли."
+ },
+ "te_asia46_jungle_brigades": {
+  "en": "Brigades in the Jungle",
+  "ru": "Бригады в джунглях"
+ },
+ "te_asia46_jungle_brigades_desc": {
+  "en": "More soldiers patrol the jungle of Malaya than the budget foresaw.",
+  "ru": "Джунгли Малайи прочёсывает больше солдат, чем предусмотрено бюджетом."
+ },
+ "te_asia46_kashmir_bar": {
+  "en": "India's Hold on Kashmir",
+  "ru": "Контроль Индии над Кашмиром"
+ },
+ "te_asia46_kashmir_bar_desc": {
+  "en": "The bar shows how much of Kashmir India holds, from 0 to 100. Its effort raises the bar, and Pakistan's effort lowers it.",
+  "ru": "Шкала показывает, какую часть Кашмира удерживает Индия, от 0 до 100. Усилия Индии повышают значение, а усилия Пакистана снижают его."
+ },
+ "te_asia46_kashmir_less_button": {
+  "en": "Bring Men Home from Kashmir",
+  "ru": "Вернуть войска из Кашмира"
+ },
+ "te_asia46_kashmir_less_button_desc": {
+  "en": "We take a brigade out of the hills. After this we cannot change our effort for five months.",
+  "ru": "Мы выводим из гор одну бригаду. После этого пять месяцев нельзя изменить наши усилия."
+ },
+ "te_asia46_kashmir_more_button": {
+  "en": "Send More Men to Kashmir",
+  "ru": "Усилить войска в Кашмире"
+ },
+ "te_asia46_kashmir_more_button_desc": {
+  "en": "We put another brigade into the hills. After this we cannot change our effort for five months.",
+  "ru": "Мы посылаем в горы ещё одну бригаду. После этого пять месяцев нельзя изменить наши усилия."
+ },
+ "te_asia46_kashmir_talks_button": {
+  "en": "Offer a Cease-Fire",
+  "ru": "Предложить прекратить огонь"
+ },
+ "te_asia46_kashmir_talks_button_desc": {
+  "en": "We offer to stop shooting where the two armies stand.",
+  "ru": "Мы предлагаем прекратить стрельбу там, где стоят обе армии."
+ },
+ "te_asia46_kashmir_war_name": {
+  "en": "War over Kashmir",
+  "ru": "Война за Кашмир"
+ },
+ "te_asia46_land_to_the_tiller": {
+  "en": "Land to the Tiller",
+  "ru": "Земля крестьянам"
+ },
+ "te_asia46_land_to_the_tiller_desc": {
+  "en": "The state has bought the landlords' fields and sold them to the people who plow them.",
+  "ru": "Государство выкупило поля помещиков и продало их тем, кто их пашет."
+ },
+ "te_asia46_malay_places": {
+  "en": "Places Kept for Malays",
+  "ru": "Места для малайцев"
+ },
+ "te_asia46_malay_places_desc": {
+  "en": "The constitution keeps land and most posts in the civil service for Malays.",
+  "ru": "Конституция закрепляет землю и большинство должностей на государственной службе за малайцами."
+ },
+ "te_asia46_malay_regiment": {
+  "en": "Malay Regiment",
+  "ru": "Малайский полк"
+ },
+ "te_asia46_malaya_amnesty_button": {
+  "en": "Offer an Amnesty",
+  "ru": "Объявить амнистию"
+ },
+ "te_asia46_malaya_amnesty_button_desc": {
+  "en": "Aircraft drop safe-conduct passes over the jungle for anyone who wants to come out.",
+  "ru": "Самолёты разбрасывают над джунглями охранные пропуска для всех, кто захочет выйти."
+ },
+ "te_asia46_malaya_bar": {
+  "en": "The Government's Hold on Malaya",
+  "ru": "Контроль правительства над Малайей"
+ },
+ "te_asia46_malaya_bar_desc": {
+  "en": "The bar shows how much of Malaya the government holds, from 0 to 100.",
+  "ru": "Шкала показывает, какую часть Малайи удерживает правительство, от 0 до 100."
+ },
+ "te_asia46_malaya_less_button": {
+  "en": "Bring Battalions Home",
+  "ru": "Вернуть батальоны домой"
+ },
+ "te_asia46_malaya_less_button_desc": {
+  "en": "We leave more of the work to the police. After this we cannot change our effort for eight months.",
+  "ru": "Мы перекладываем больше работы на полицию. После этого восемь месяцев нельзя изменить наши усилия."
+ },
+ "te_asia46_malaya_more_button": {
+  "en": "Send More Battalions",
+  "ru": "Послать ещё батальоны"
+ },
+ "te_asia46_malaya_more_button_desc": {
+  "en": "We send more troops into the jungle. After this we cannot change our effort for eight months.",
+  "ru": "Мы посылаем в джунгли новые войска. После этого восемь месяцев нельзя изменить наши усилия."
+ },
+ "te_asia46_malaya_promise_button": {
+  "en": "Promise Independence",
+  "ru": "Обещать независимость"
+ },
+ "te_asia46_malaya_promise_button_desc": {
+  "en": "We tell Malaya that it will govern itself, and take that argument away from the guerrillas.",
+  "ru": "Мы объявляем Малайе, что она будет управлять собой сама, и лишаем партизан этого довода."
+ },
+ "te_asia46_men_out_of_the_jungle": {
+  "en": "Men out of the Jungle",
+  "ru": "Вышедшие из джунглей"
+ },
+ "te_asia46_men_out_of_the_jungle_desc": {
+  "en": "Former guerrillas sit on town councils beside the policemen who hunted them.",
+  "ru": "Бывшие партизаны заседают в городских советах рядом с полицейскими, которые за ними охотились."
+ },
+ "te_asia46_name_abdul_rahman": {
+  "en": "Abdul Rahman",
+  "ru": "Абдул Рахман"
+ },
+ "te_asia46_name_chin": {
+  "en": "Chin",
+  "ru": "Чин"
+ },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "ru": "Хан"
+ },
+ "te_asia46_name_osman_ali": {
+  "en": "Osman Ali",
+  "ru": "Осман Али"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "ru": "Пэн"
+ },
+ "te_asia46_name_tunku": {
+  "en": "Tunku",
+  "ru": "Тунку"
+ },
+ "te_asia46_nation_in_mourning": {
+  "en": "A Nation in Mourning",
+  "ru": "Страна в трауре"
+ },
+ "te_asia46_nation_in_mourning_desc": {
+  "en": "Millions lined the river as Gandhi's ashes were given to the water.",
+  "ru": "Миллионы людей стояли вдоль реки, когда прах Ганди предавали воде."
+ },
+ "te_asia46_new_army": {
+  "en": "A New Army",
+  "ru": "Новая армия"
+ },
+ "te_asia46_new_army_desc": {
+  "en": "Japan has an army again, and calls it one.",
+  "ru": "У Японии снова есть армия, и она называет её армией."
+ },
+ "te_asia46_nizams_army": {
+  "en": "Hyderabad State Forces",
+  "ru": "Вооружённые силы Хайдарабада"
+ },
+ "te_asia46_nizams_writ": {
+  "en": "The Nizam’s Writ",
+  "ru": "Власть низама"
+ },
+ "te_asia46_nizams_writ_desc": {
+  "en": "For a year Hyderabad keeps its own laws, coins and customs posts.",
+  "ru": "Ещё год Хайдарабад сохраняет свои законы, монету и таможенные посты."
+ },
+ "te_asia46_no_soldiers": {
+  "en": "No More Soldiers",
+  "ru": "Больше никаких солдат"
+ },
+ "te_asia46_no_soldiers_desc": {
+  "en": "We told the Americans that Japan raises no troops for anyone.",
+  "ru": "Мы сказали американцам, что Япония ни для кого не набирает войск."
+ },
+ "te_asia46_old_constitution": {
+  "en": "The Old Constitution, Mended",
+  "ru": "Старая конституция, подлатанная"
+ },
+ "te_asia46_old_constitution_desc": {
+  "en": "Japan's cabinet has patched the constitution of 1889, and the parties of the left call it a fraud.",
+  "ru": "Японский кабинет подлатал конституцию 1889 года, а левые партии называют это обманом."
+ },
+ "te_asia46_one_man_in_charge": {
+  "en": "One Man in Charge",
+  "ru": "Один человек во главе"
+ },
+ "te_asia46_one_man_in_charge_desc": {
+  "en": "One general commands the army, the police and the government in Malaya.",
+  "ru": "Один генерал командует в Малайе армией, полицией и правительством."
+ },
+ "te_asia46_open_for_trade": {
+  "en": "Open for Trade",
+  "ru": "Открыты для торговли"
+ },
+ "te_asia46_open_for_trade_desc": {
+  "en": "Our merchants sell abroad under their own flag again.",
+  "ru": "Наши купцы снова торгуют за границей под своим флагом."
+ },
+ "te_asia46_open_talks_button": {
+  "en": "Start on a Peace Treaty",
+  "ru": "Начать мирный договор"
+ },
+ "te_asia46_open_talks_button_desc": {
+  "en": "We decide now what a peace with Japan should look like, without waiting for 1951.",
+  "ru": "Мы уже сейчас решаем, каким должен быть мир с Японией, не дожидаясь 1951 года."
+ },
+ "te_asia46_orders_shared_out": {
+  "en": "Work for Small Shops",
+  "ru": "Работа для мастерских"
+ },
+ "te_asia46_orders_shared_out_desc": {
+  "en": "Thousands of family workshops sew and weld for the armies in Korea.",
+  "ru": "Тысячи семейных мастерских шьют и варят металл для армий в Корее."
+ },
+ "te_asia46_peace_constitution": {
+  "en": "The Peace Constitution",
+  "ru": "Мирная конституция"
+ },
+ "te_asia46_peace_constitution_desc": {
+  "en": "Parliament is the highest power, and Japan has given up war.",
+  "ru": "Парламент — высшая власть, а от войны Япония отказалась."
+ },
+ "te_asia46_peace_in_delhi": {
+  "en": "Peace in Delhi",
+  "ru": "Мир в Дели"
+ },
+ "te_asia46_peace_in_delhi_desc": {
+  "en": "Committees of Hindus, Sikhs and Muslims walk the streets of Delhi together every evening.",
+  "ru": "Комитеты из индусов, сикхов и мусульман каждый вечер вместе обходят улицы Дели."
+ },
+ "te_asia46_plaza_cleared": {
+  "en": "The Plaza Cleared",
+  "ru": "Площадь очищена"
+ },
+ "te_asia46_plaza_cleared_desc": {
+  "en": "Many people remember who was hurt in front of the palace.",
+  "ru": "Многие помнят, кто пострадал перед дворцом."
+ },
+ "te_asia46_police_reserve": {
+  "en": "The Police Reserve",
+  "ru": "Полицейский резерв"
+ },
+ "te_asia46_police_reserve_desc": {
+  "en": "75,000 men live in barracks, drill with carbines and are called policemen.",
+  "ru": "75 000 человек живут в казармах, упражняются с карабинами и называются полицейскими."
+ },
+ "te_asia46_powers_returned": {
+  "en": "Powers Given Back",
+  "ru": "Возвращённые полномочия"
+ },
+ "te_asia46_powers_returned_desc": {
+  "en": "The ministries in Tokyo can pass most laws without an American stamp.",
+  "ru": "Министерства в Токио могут принимать большинство законов без американской печати."
+ },
+ "te_asia46_press_for_peace_button": {
+  "en": "Ask Washington for a Date",
+  "ru": "Запросить у Вашингтона срок"
+ },
+ "te_asia46_press_for_peace_button_desc": {
+  "en": "We send an envoy to ask when the occupation will end.",
+  "ru": "Мы отправляем посланника узнать, когда закончится оккупация."
+ },
+ "te_asia46_purged_men_return": {
+  "en": "The Purged Men Return",
+  "ru": "Возвращение отстранённых"
+ },
+ "te_asia46_purged_men_return_desc": {
+  "en": "Officials who were barred after the surrender are back at their desks.",
+  "ru": "Чиновники, отстранённые после капитуляции, снова за своими столами."
+ },
+ "te_asia46_quiet_yards": {
+  "en": "Quiet Yards",
+  "ru": "Тихие верфи"
+ },
+ "te_asia46_quiet_yards_desc": {
+  "en": "The companies have dismissed the men who organized the strike.",
+  "ru": "Компании уволили тех, кто организовал забастовку."
+ },
+ "te_asia46_rents_capped": {
+  "en": "A Cap on Rents",
+  "ru": "Предел арендной платы"
+ },
+ "te_asia46_rents_capped_desc": {
+  "en": "The law says how much of the rice a landlord may take.",
+  "ru": "Закон определяет, какую долю риса может забирать помещик."
+ },
+ "te_asia46_roads_closed": {
+  "en": "The Roads Are Closed",
+  "ru": "Дороги закрыты"
+ },
+ "te_asia46_roads_closed_desc": {
+  "en": "India lets no food, fuel or salt into Hyderabad.",
+  "ru": "Индия не пропускает в Хайдарабад ни продовольствия, ни топлива, ни соли."
+ },
+ "te_asia46_searches_in_delhi": {
+  "en": "Searches at the Gate",
+  "ru": "Обыски у ворот"
+ },
+ "te_asia46_searches_in_delhi_desc": {
+  "en": "The police search everyone who comes to Gandhi's prayers, and his followers complain.",
+  "ru": "Полиция обыскивает всех, кто приходит на молитвы Ганди, и его последователи жалуются."
+ },
+ "te_asia46_soldiers_in_the_villages": {
+  "en": "Soldiers in the Villages",
+  "ru": "Солдаты в деревнях"
+ },
+ "te_asia46_soldiers_in_the_villages_desc": {
+  "en": "The army is searching the villages of Telangana one after another.",
+  "ru": "Армия обыскивает одну деревню Теланганы за другой."
+ },
+ "te_asia46_special_orders": {
+  "en": "Special Orders",
+  "ru": "Особые заказы"
+ },
+ "te_asia46_special_orders_desc": {
+  "en": "Our factories work day and night for the armies in Korea.",
+  "ru": "Наши заводы день и ночь работают для армий в Корее."
+ },
+ "te_asia46_subversion_law": {
+  "en": "The Law against Subversion",
+  "ru": "Закон против подрывной деятельности"
+ },
+ "te_asia46_subversion_law_desc": {
+  "en": "The government may dissolve a group that it thinks is planning violence.",
+  "ru": "Правительство может распустить группу, которая, по его мнению, готовит насилие."
+ },
+ "te_asia46_three_parties": {
+  "en": "Three Parties, One Government",
+  "ru": "Три партии, одно правительство"
+ },
+ "te_asia46_three_parties_desc": {
+  "en": "Malay, Chinese and Indian ministers sit in one cabinet.",
+  "ru": "Малайские, китайские и индийские министры сидят в одном кабинете."
+ },
+ "te_asia46_treaty_japan": {
+  "en": "Japanese-American Security Treaty",
+  "ru": "Японо-американский договор безопасности"
+ },
+ "te_asia46_treaty_malaya": {
+  "en": "Anglo-Malayan Defence Agreement",
+  "ru": "Англо-малайское соглашение об обороне"
+ },
+ "te_asia46_troops_come_home": {
+  "en": "Troops Come Home",
+  "ru": "Войска возвращаются домой"
+ },
+ "te_asia46_troops_come_home_desc": {
+  "en": "Battalions are coming back from Malaya.",
+  "ru": "Батальоны возвращаются из Малайи."
+ },
+ "te_asia46_trucks_and_blankets": {
+  "en": "Trucks and Blankets",
+  "ru": "Грузовики и одеяла"
+ },
+ "te_asia46_trucks_and_blankets_desc": {
+  "en": "Our factories supply the armies in Korea with everything except shells.",
+  "ru": "Наши заводы снабжают армии в Корее всем, кроме снарядов."
+ },
+ "te_asia46_trusts_broken": {
+  "en": "The Trusts Broken Up",
+  "ru": "Тресты раздроблены"
+ },
+ "te_asia46_trusts_broken_desc": {
+  "en": "The great companies have been split into hundreds of smaller ones, which are still finding their feet.",
+  "ru": "Крупные компании разделены на сотни мелких, которые ещё только встают на ноги."
+ },
+ "te_asia46_tt_360_yen": {
+  "en": "The yen gets a fixed rate against the dollar, 360 to 1.",
+  "ru": "Иена получает твёрдый курс к доллару: 360 к 1."
+ },
+ "te_asia46_tt_accede_now": {
+  "en": "Hyderabad joins India under threat. The question is closed.",
+  "ru": "Хайдарабад под угрозой присоединяется к Индии. Вопрос закрыт."
+ },
+ "te_asia46_tt_accession_army": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 3 and Pakistan's at 2. Each step costs us 0.03% of our yearly GDP a month.",
+  "ru": "В Кашмире начинаются бои. Запись журнала показывает контроль Индии над ним, начальное значение — 45. Наши усилия начинаются с 3, пакистанские — с 2. Каждая ступень обходится нам в 0,03% годового ВВП в месяц."
+ },
+ "te_asia46_tt_accession_vote": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 1 and Pakistan's at 2. Pakistan may later agree to a vote.",
+  "ru": "В Кашмире начинаются бои. Запись журнала показывает контроль Индии над ним, начальное значение — 45. Наши усилия начинаются с 1, пакистанские — с 2. Позднее Пакистан может согласиться на голосование."
+ },
+ "te_asia46_tt_after_the_war": {
+  "en": "The question comes back when the Emergency is over.",
+  "ru": "Вопрос вернётся, когда кончится чрезвычайное положение."
+ },
+ "te_asia46_tt_all_kashmir_ours": {
+  "en": "All of Kashmir is ours, and the question is closed.",
+  "ru": "Весь Кашмир наш, и вопрос закрыт."
+ },
+ "te_asia46_tt_all_kashmir_theirs": {
+  "en": "India keeps all of Kashmir, and the question is closed.",
+  "ru": "Индия сохраняет весь Кашмир, и вопрос закрыт."
+ },
+ "te_asia46_tt_amnesty_wait": {
+  "en": "There has been no amnesty within the last two years.",
+  "ru": "В течение последних двух лет амнистии не было."
+ },
+ "te_asia46_tt_army_to_hyderabad": {
+  "en": "Our army takes Hyderabad within a week. The question is closed.",
+  "ru": "Наша армия берёт Хайдарабад за неделю. Вопрос закрыт."
+ },
+ "te_asia46_tt_button_wait": {
+  "en": "We have not changed our effort lately.",
+  "ru": "Мы давно не меняли своих усилий."
+ },
+ "te_asia46_tt_cease_fire": {
+  "en": "Pakistan is asked to accept a line. If it does, the fighting ends.",
+  "ru": "Пакистану предлагают согласиться на черту. Если он согласится, бои прекратятся."
+ },
+ "te_asia46_tt_cease_fire_and_vote": {
+  "en": "Pakistan is asked to accept a line, or to withdraw so that Kashmir can vote.",
+  "ru": "Пакистану предлагают согласиться на черту или вывести войска, чтобы Кашмир мог проголосовать."
+ },
+ "te_asia46_tt_citizens": {
+  "en": "The Chinese and Indians born in Malaya become citizens. The government's hold on it gains 0.5 a month, unless they had this already.",
+  "ru": "Родившиеся в Малайе китайцы и индийцы становятся гражданами. Контроль правительства над ней растёт на 0,5 в месяц, если у них ещё не было гражданства."
+ },
+ "te_asia46_tt_date_1957": {
+  "en": "Malaya becomes independent in two years. Until then the government's hold on it gains 0.5 a month from the promise, unless it had one already.",
+  "ru": "Малайя станет независимой через два года. До тех пор контроль правительства над ней растёт на 0,5 в месяц благодаря обещанию, если оно ещё не было дано."
+ },
+ "te_asia46_tt_date_promised": {
+  "en": "We promise Malaya its independence and name no year. The government's hold gains 0.5 a month from this while a rising lasts.",
+  "ru": "Мы обещаем Малайе независимость, не называя года. Пока идёт восстание, контроль правительства растёт из-за этого на 0,5 в месяц."
+ },
+ "te_asia46_tt_draft_published": {
+  "en": "Japan adopts our draft, and everybody knows who wrote it.",
+  "ru": "Япония принимает наш проект, и все знают, кто его написал."
+ },
+ "te_asia46_tt_draft_refused": {
+  "en": "The United States decides whether to publish its draft over our heads, to compromise or to give way.",
+  "ru": "Соединённые Штаты решают, опубликовать ли свой проект через нашу голову, пойти на компромисс или уступить."
+ },
+ "te_asia46_tt_draft_sent": {
+  "en": "Japan's government gets our draft and gives its answer within two weeks.",
+  "ru": "Правительство Японии получает наш проект и даёт ответ в течение двух недель."
+ },
+ "te_asia46_tt_effort_least": {
+  "en": "Our effort in Kashmir is above 1.",
+  "ru": "Наши усилия в Кашмире выше 1."
+ },
+ "te_asia46_tt_effort_most": {
+  "en": "Our effort in Kashmir is below 4.",
+  "ru": "Наши усилия в Кашмире ниже 4."
+ },
+ "te_asia46_tt_emergency_1": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 1. The unions are listened to, and the hold gains 0.5 a month from this.",
+  "ru": "Запись журнала показывает контроль правительства над Малайей, начальное значение — 40. Наши усилия начинаются с 1. Профсоюзы выслушаны, и контроль растёт из-за этого на 0,5 в месяц."
+ },
+ "te_asia46_tt_emergency_2": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 2.",
+  "ru": "Запись журнала показывает контроль правительства над Малайей, начальное значение — 40. Наши усилия начинаются с 2."
+ },
+ "te_asia46_tt_emergency_3": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 3.",
+  "ru": "Запись журнала показывает контроль правительства над Малайей, начальное значение — 40. Наши усилия начинаются с 3."
+ },
+ "te_asia46_tt_emperor_answers": {
+  "en": "The emperor is named in the judgment. He keeps his throne.",
+  "ru": "Император назван в приговоре. Престол остаётся за ним."
+ },
+ "te_asia46_tt_federation": {
+  "en": "The sultans get their states back in a Federation of Malaya. Few of the Chinese can become citizens.",
+  "ru": "Султаны получают свои государства обратно в составе Малайской Федерации. Мало кто из китайцев может стать гражданином."
+ },
+ "te_asia46_tt_from_1947": {
+  "en": "It is March 1947 or later.",
+  "ru": "Наступил март 1947 г. или позже."
+ },
+ "te_asia46_tt_garden_20": {
+  "en": "The chance that he is killed is 20%.",
+  "ru": "Вероятность того, что его убьют, — 20%."
+ },
+ "te_asia46_tt_garden_40": {
+  "en": "The chance that he is killed is 40%.",
+  "ru": "Вероятность того, что его убьют, — 40%."
+ },
+ "te_asia46_tt_garden_70": {
+  "en": "The chance that he is killed is 70%.",
+  "ru": "Вероятность того, что его убьют, — 70%."
+ },
+ "te_asia46_tt_hearts": {
+  "en": "The new man has the powers to put clinics, schools and patrols under one plan. The government's hold on Malaya gains 0.5 a month, unless it has this already.",
+  "ru": "Новый человек получает полномочия объединить больницы, школы и патрули в одном плане. Контроль правительства над Малайей растёт на 0,5 в месяц, если эта прибавка ещё не действует."
+ },
+ "te_asia46_tt_hold_down_3": {
+  "en": "India's hold on Kashmir falls by 3.",
+  "ru": "Контроль Индии над Кашмиром снижается на 3."
+ },
+ "te_asia46_tt_hold_out": {
+  "en": "We sign nothing. The United States is asked again in a year.",
+  "ru": "Мы ничего не подписываем. Соединённые Штаты спросят снова через год."
+ },
+ "te_asia46_tt_hyderabad_protected": {
+  "en": "Hyderabad becomes a country of its own under the Nizam, as our protectorate.",
+  "ru": "Хайдарабад становится отдельной страной под властью низама и нашим протекторатом."
+ },
+ "te_asia46_tt_hyderabad_votes": {
+  "en": "Hyderabad votes to join India. The question is closed.",
+  "ru": "Хайдарабад голосует за присоединение к Индии. Вопрос закрыт."
+ },
+ "te_asia46_tt_india_effort_down": {
+  "en": "India's effort in Kashmir falls by 1 step.",
+  "ru": "Усилия Индии в Кашмире сокращаются на 1 ступень."
+ },
+ "te_asia46_tt_india_effort_up": {
+  "en": "India's effort in Kashmir rises by 1 step, to 4 at most. Each step costs India 0.03% of its yearly GDP a month.",
+  "ru": "Усилия Индии в Кашмире растут на 1 ступень, максимум до 4. Каждая ступень обходится Индии в 0,03% годового ВВП в месяц."
+ },
+ "te_asia46_tt_japan_stays": {
+  "en": "Japan stays our subject. The question does not come back.",
+  "ru": "Япония остаётся нашим зависимым государством. Вопрос больше не возникнет."
+ },
+ "te_asia46_tt_kashmir_asked": {
+  "en": "Nobody has offered a cease-fire within the last eight months.",
+  "ru": "В течение последних восьми месяцев никто не предлагал прекратить огонь."
+ },
+ "te_asia46_tt_kashmir_by_districts": {
+  "en": "A line divides Kashmir. Pakistan gets the far north, the west and Skardu, and we keep the Valley, Jammu and Ladakh. The two countries keep a truce for five years.",
+  "ru": "Кашмир разделён чертой. Пакистан получает крайний север, запад и Скарду, а мы сохраняем долину, Джамму и Ладакх. Две страны соблюдают перемирие пять лет."
+ },
+ "te_asia46_tt_kashmir_divided": {
+  "en": "A line divides Kashmir.",
+  "ru": "Кашмир разделён чертой."
+ },
+ "te_asia46_tt_kashmir_line": {
+  "en": "A line divides Kashmir. Pakistan gets the far north. It also gets the west and Skardu if India's hold is below 75, and the Valley as well if it is below 35. The two countries keep a truce for five years.",
+  "ru": "Кашмир разделён чертой. Пакистан получает крайний север. Он получает также запад и Скарду, если контроль Индии ниже 75, и долину вдобавок, если он ниже 35. Две страны соблюдают перемирие пять лет."
+ },
+ "te_asia46_tt_kashmir_lost": {
+  "en": "Pakistan gets all of Kashmir, and the question is closed.",
+  "ru": "Пакистан получает весь Кашмир, и вопрос закрыт."
+ },
+ "te_asia46_tt_kashmir_ours": {
+  "en": "Kashmir is ours.",
+  "ru": "Кашмир наш."
+ },
+ "te_asia46_tt_kashmir_six_months": {
+  "en": "The fighting has gone on for six months.",
+  "ru": "Бои идут уже шесть месяцев."
+ },
+ "te_asia46_tt_kashmir_theirs": {
+  "en": "Kashmir belongs to the other side.",
+  "ru": "Кашмир принадлежит другой стороне."
+ },
+ "te_asia46_tt_kashmir_war": {
+  "en": "War breaks out between India and Pakistan. The winner takes all of Kashmir. If they make peace with nothing settled, a line divides it.",
+  "ru": "Между Индией и Пакистаном вспыхивает война. Победитель получает весь Кашмир. Если они заключат мир, так ничего и не решив, его разделит черта."
+ },
+ "te_asia46_tt_last_stand": {
+  "en": "The fighting goes on. India's hold starts again at 15, and its effort is 4. This can be done once.",
+  "ru": "Бои продолжаются. Контроль Индии вновь начинается с 15, а её усилия равны 4. Так можно сделать только один раз."
+ },
+ "te_asia46_tt_line_peace": {
+  "en": "The occupation is to end soon. A peace treaty comes before us from September 1948, three years ahead of time.",
+  "ru": "Оккупация скоро закончится. Мирный договор поступит нам на рассмотрение с сентября 1948 г., на три года раньше срока."
+ },
+ "te_asia46_tt_line_rebuild": {
+  "en": "The occupation is now there to rebuild Japan's industry. We will ask its government to balance the budget next year.",
+  "ru": "Теперь задача оккупации — восстановить промышленность Японии. В следующем году мы попросим её правительство сбалансировать бюджет."
+ },
+ "te_asia46_tt_line_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "ru": "Оккупация продолжает реформы и дробит крупные компании."
+ },
+ "te_asia46_tt_malaya_effort_down": {
+  "en": "The effort in Malaya falls by 1 step. The government's hold gains 1 a month less.",
+  "ru": "Усилия в Малайе сокращаются на 1 ступень. Контроль правительства растёт на 1 в месяц меньше."
+ },
+ "te_asia46_tt_malaya_effort_least": {
+  "en": "The effort is above 1.",
+  "ru": "Усилия выше 1."
+ },
+ "te_asia46_tt_malaya_effort_most": {
+  "en": "The effort is below 3.",
+  "ru": "Усилия ниже 3."
+ },
+ "te_asia46_tt_malaya_effort_up": {
+  "en": "The effort in Malaya rises by 1 step, to 3 at most. The government's hold gains 1 a month for each step. A step costs Britain 0.01% of its yearly GDP a month, and an independent Malaya 0.05%.",
+  "ru": "Усилия в Малайе растут на 1 ступень, максимум до 3. Контроль правительства растёт на 1 в месяц за каждую ступень. Одна ступень обходится Британии в 0,01% годового ВВП в месяц, а независимой Малайе — в 0,05%."
+ },
+ "te_asia46_tt_malaya_fell": {
+  "en": "The guerrillas have won.",
+  "ru": "Партизаны победили."
+ },
+ "te_asia46_tt_malaya_free": {
+  "en": "Malaya becomes an independent country, with Singapore. It has a defensive pact with us, and it goes on fighting the Emergency if that has not ended.",
+  "ru": "Малайя становится независимой страной вместе с Сингапуром. У неё с нами оборонительный пакт, и она продолжает действовать в условиях чрезвычайного положения, если оно не кончилось."
+ },
+ "te_asia46_tt_malaya_handed": {
+  "en": "Malaya is independent and fights on by itself.",
+  "ru": "Малайя независима и продолжает борьбу самостоятельно."
+ },
+ "te_asia46_tt_malaya_last_stand": {
+  "en": "The fighting goes on. The government's hold starts again at 20, and the effort is 3. This can be done once.",
+  "ru": "Бои продолжаются. Контроль правительства вновь начинается с 20, а усилия равны 3. Так можно сделать только один раз."
+ },
+ "te_asia46_tt_malaya_lost": {
+  "en": "The guerrillas win. Malaya is an independent country governed by its Communist Party.",
+  "ru": "Партизаны побеждают. Малайя — независимая страна, которой правит Коммунистическая партия."
+ },
+ "te_asia46_tt_malaya_settled": {
+  "en": "The fighting ends. The Communist Party of Malaya is legal, and its men go home.",
+  "ru": "Бои прекращаются. Коммунистическая партия Малайи легальна, и её люди расходятся по домам."
+ },
+ "te_asia46_tt_malaya_stays": {
+  "en": "Malaya stays ours. The question does not come back.",
+  "ru": "Малайя остаётся нашей. Вопрос больше не возникнет."
+ },
+ "te_asia46_tt_malaya_talked": {
+  "en": "The guerrillas have come out of the jungle under an agreement.",
+  "ru": "Партизаны вышли из джунглей по соглашению."
+ },
+ "te_asia46_tt_malaya_up_12": {
+  "en": "The guerrillas lose their leader. The government's hold on Malaya rises by 12.",
+  "ru": "Партизаны теряют своего вожака. Контроль правительства над Малайей растёт на 12."
+ },
+ "te_asia46_tt_malaya_up_2": {
+  "en": "The government's hold on Malaya rises by 2.",
+  "ru": "Контроль правительства над Малайей растёт на 2."
+ },
+ "te_asia46_tt_malaya_up_4": {
+  "en": "The government's hold on Malaya rises by 4.",
+  "ru": "Контроль правительства над Малайей растёт на 4."
+ },
+ "te_asia46_tt_malaya_up_6": {
+  "en": "The talks fail, and many guerrillas give up. The government's hold on Malaya rises by 6.",
+  "ru": "Переговоры проваливаются, и многие партизаны сдаются. Контроль правительства над Малайей растёт на 6."
+ },
+ "te_asia46_tt_malaya_won": {
+  "en": "The guerrillas are beaten.",
+  "ru": "Партизаны разбиты."
+ },
+ "te_asia46_tt_malaya_year": {
+  "en": "The Emergency has gone on for a year.",
+  "ru": "Чрезвычайное положение длится уже год."
+ },
+ "te_asia46_tt_nizam_signs": {
+  "en": "Hyderabad joins India, and the Nizam keeps his title. The question is closed.",
+  "ru": "Хайдарабад присоединяется к Индии, а низам сохраняет титул. Вопрос закрыт."
+ },
+ "te_asia46_tt_no_date_yet": {
+  "en": "Malaya has not been promised its independence.",
+  "ru": "Малайе не обещана независимость."
+ },
+ "te_asia46_tt_no_throne": {
+  "en": "Japan becomes a republic, and Hirohito is no longer its ruler.",
+  "ru": "Япония становится республикой, и Хирохито больше не её правитель."
+ },
+ "te_asia46_tt_not_asked": {
+  "en": "No treaty is on the table yet.",
+  "ru": "Договор пока не обсуждается."
+ },
+ "te_asia46_tt_note_to_washington": {
+  "en": "The United States is asked to name a date. It may start on a treaty, give our ministries more to do, or refuse.",
+  "ru": "Соединённые Штаты просят назвать дату. Они могут приступить к договору, передать нашим министерствам больше дел или отказать."
+ },
+ "te_asia46_tt_occupation_no_end": {
+  "en": "The United States has said that the occupation will not end.",
+  "ru": "Соединённые Штаты заявили, что оккупация не закончится."
+ },
+ "te_asia46_tt_occupation_over": {
+  "en": "The peace treaty has taken effect.",
+  "ru": "Мирный договор вступил в силу."
+ },
+ "te_asia46_tt_occupation_stays": {
+  "en": "Japan stays under our rule for good.",
+  "ru": "Япония навсегда остаётся под нашей властью."
+ },
+ "te_asia46_tt_offer_to_india": {
+  "en": "India is offered a cease-fire.",
+  "ru": "Индии предлагают прекратить огонь."
+ },
+ "te_asia46_tt_offer_to_pakistan": {
+  "en": "Pakistan is offered a cease-fire.",
+  "ru": "Пакистану предлагают прекратить огонь."
+ },
+ "te_asia46_tt_pakistan_effort_down": {
+  "en": "Pakistan's effort in Kashmir falls by 1 step.",
+  "ru": "Усилия Пакистана в Кашмире сокращаются на 1 ступень."
+ },
+ "te_asia46_tt_pakistan_effort_up": {
+  "en": "Pakistan's effort in Kashmir rises by 1 step, to 4 at most. Each step costs Pakistan 0.06% of its yearly GDP a month.",
+  "ru": "Усилия Пакистана в Кашмире растут на 1 ступень, максимум до 4. Каждая ступень обходится Пакистану в 0,06% годового ВВП в месяц."
+ },
+ "te_asia46_tt_pakistan_mourns": {
+  "en": "Shops in Karachi and Lahore close for a day of mourning.",
+  "ru": "Магазины в Карачи и Лахоре закрываются в знак траура на день."
+ },
+ "te_asia46_tt_peace_put_off": {
+  "en": "The question comes back in two years. This can be done once.",
+  "ru": "Вопрос вернётся через два года. Так можно сделать только один раз."
+ },
+ "te_asia46_tt_peace_with_bases": {
+  "en": "Japan is asked to sign a peace treaty and a security treaty. If it signs both, it becomes independent about seven months later. We then have a defensive pact with it and keep our bases there.",
+  "ru": "Японии предлагают подписать мирный договор и договор безопасности. Если она подпишет оба, то станет независимой примерно через семь месяцев. Тогда у нас с ней будет оборонительный пакт, а наши базы там останутся."
+ },
+ "te_asia46_tt_peace_without_bases": {
+  "en": "Japan becomes independent in about seven months. We have no pact with it and no bases there.",
+  "ru": "Япония становится независимой примерно через семь месяцев. У нас нет с ней пакта и нет там баз."
+ },
+ "te_asia46_tt_pressed_lately": {
+  "en": "We have not asked within the last year.",
+  "ru": "Мы не обращались с этим в течение последнего года."
+ },
+ "te_asia46_tt_raiders": {
+  "en": "The tribesmen cross into Kashmir. India decides whether to fight for it.",
+  "ru": "Люди из племён переходят в Кашмир. Индия решает, сражаться ли за него."
+ },
+ "te_asia46_tt_report_filed": {
+  "en": "Nobody outside the cabinet hears of the report.",
+  "ru": "Никто за пределами кабинета не узнает о докладе."
+ },
+ "te_asia46_tt_roads_closed": {
+  "en": "Nothing goes in or out of Hyderabad. The Nizam gives his answer in eight months.",
+  "ru": "Ничто не ввозится в Хайдарабад и не вывозится из него. Низам даст ответ через восемь месяцев."
+ },
+ "te_asia46_tt_shame": {
+  "en": "The government's hold on Malaya loses 0.5 a month for as long as the Emergency lasts.",
+  "ru": "Контроль правительства над Малайей теряет 0,5 в месяц, пока длится чрезвычайное положение."
+ },
+ "te_asia46_tt_shame_short": {
+  "en": "The government's hold on Malaya loses 0.5 a month for 18 months.",
+  "ru": "Контроль правительства над Малайей теряет 0,5 в месяц на протяжении 18 месяцев."
+ },
+ "te_asia46_tt_sign_both": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army may stay on our soil.",
+  "ru": "Мы станем независимыми примерно через семь месяцев. Тогда у нас будет оборонительный пакт с государством Соединённые Штаты, и их армия сможет оставаться на нашей земле."
+ },
+ "te_asia46_tt_sign_without_bases": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army goes home.",
+  "ru": "Мы станем независимыми примерно через семь месяцев. Тогда у нас будет оборонительный пакт с государством Соединённые Штаты, а их армия уйдёт домой."
+ },
+ "te_asia46_tt_standstill": {
+  "en": "Hyderabad's laws and taxes stay the Nizam's for a year. We then decide about it again.",
+  "ru": "Законы и налоги Хайдарабада ещё год остаются в руках низама. Затем мы решаем вопрос заново."
+ },
+ "te_asia46_tt_strike_banned": {
+  "en": "The strike does not take place. Japan's government decides what the unions get in its stead.",
+  "ru": "Забастовка не состоится. Правительство Японии решает, что профсоюзы получат взамен."
+ },
+ "te_asia46_tt_talks_begin": {
+  "en": "A peace treaty with Japan comes before the United States within weeks.",
+  "ru": "Мирный договор с Японией в ближайшие недели поступает на рассмотрение страны Соединённые Штаты."
+ },
+ "te_asia46_tt_un_commission": {
+  "en": "The United Nations sends a commission. It brings a cease-fire to both sides after 13 months of fighting, where they would otherwise tire after 20.",
+  "ru": "Организация Объединённых Наций направляет комиссию. Она добивается прекращения огня между обеими сторонами после 13 месяцев боёв, тогда как иначе они выдохлись бы после 20."
+ },
+ "te_asia46_tt_union_of_citizens": {
+  "en": "Everybody born in Malaya can become a citizen. If a rising comes, the government's hold gains 0.5 a month from this.",
+  "ru": "Всякий, кто родился в Малайе, может стать гражданином. Если начнётся восстание, контроль правительства будет расти из-за этого на 0,5 в месяц."
+ },
+ "te_asia46_tt_villages": {
+  "en": "Half a million people are moved into guarded villages. The government's hold on Malaya gains 1 a month.",
+  "ru": "Полмиллиона человек переселяют в охраняемые деревни. Контроль правительства над Малайей растёт на 1 в месяц."
+ },
+ "te_asia46_tt_villages_and_hearts": {
+  "en": "Half a million people are moved into villages of their own. The government's hold on Malaya gains 1.5 a month.",
+  "ru": "Полмиллиона человек переселяют в их собственные деревни. Контроль правительства над Малайей растёт на 1,5 в месяц."
+ },
+ "te_asia46_tt_vote_asked": {
+  "en": "India decides whether Kashmir votes, joins India or is divided.",
+  "ru": "Индия решает, будет ли Кашмир голосовать, присоединится к ней или будет разделён."
+ },
+ "te_asia46_tt_vote_in_a_year": {
+  "en": "Kashmir votes in a year, and the winner takes all of it. Pakistan's chance is 60% and India's is 40%.",
+  "ru": "Кашмир голосует через год, и победитель получает его целиком. Шансы Пакистана — 60%, Индии — 40%."
+ },
+ "te_asia46_volunteers_banned": {
+  "en": "The Volunteers Banned",
+  "ru": "Добровольцы под запретом"
+ },
+ "te_asia46_volunteers_banned_desc": {
+  "en": "The government has banned the Hindu volunteer movement and is holding its leaders.",
+  "ru": "Правительство запретило индусское добровольческое движение и держит его вождей под стражей."
+ },
+ "te_asia46_wages_raised": {
+  "en": "Higher Wages",
+  "ru": "Повышение зарплат"
+ },
+ "te_asia46_wages_raised_desc": {
+  "en": "The railwaymen, teachers and clerks got a good part of what they asked for.",
+  "ru": "Железнодорожники, учителя и служащие получили немалую часть того, что просили."
+ },
+ "te_asia46_watching_the_polls": {
+  "en": "Watching the Polls",
+  "ru": "Наблюдение за голосованием"
+ },
+ "te_asia46_watching_the_polls_desc": {
+  "en": "Our officials run the vote in Hyderabad and count it twice.",
+  "ru": "Наши чиновники проводят голосование в Хайдарабаде и считают голоса дважды."
+ },
+ "te_asia46_works_councils": {
+  "en": "Works Councils",
+  "ru": "Производственные советы"
+ },
+ "te_asia46_works_councils_desc": {
+  "en": "Managers and workers sit down together once a week.",
+  "ru": "Управляющие и рабочие раз в неделю садятся за один стол."
+ },
+ "te_asia46_workshop_of_asia": {
+  "en": "The Workshop of Asia",
+  "ru": "Мастерская Азии"
+ },
+ "te_asia46_workshop_of_asia_desc": {
+  "en": "American cotton, coal and credit go to Japan's factories.",
+  "ru": "Американские хлопок, уголь и кредиты идут на японские заводы."
+ },
+ "war_goal_te_asia46_all_kashmir": {
+  "en": "All of Kashmir, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ru": "Весь Кашмир от страны [WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_asia46_all_kashmir_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] gets all of Kashmir.",
+  "ru": "[WAR_GOAL_DRAFT.GetHolder.GetName] получает весь Кашмир."
+ },
+ "war_goal_te_asia46_all_kashmir_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to take Kashmir.",
+  "ru": "Попытаться убедить страну [WAR_GOAL_DRAFT.GetHolder.GetName] встать на нашу сторону, помогая ей получить Кашмир."
+ },
+ "war_goal_te_asia46_all_kashmir_type_desc": {
+  "en": "The winner gets all of Kashmir. It also gets Kashmir if the other side gives way before the fighting starts.",
+  "ru": "Победитель получает весь Кашмир. Он получает Кашмир и в том случае, если другая сторона уступит до начала боёв."
+ },
+ "war_goal_te_asia46_all_kashmir_type_name": {
+  "en": "All of Kashmir",
+  "ru": "Весь Кашмир"
+ }
+}
