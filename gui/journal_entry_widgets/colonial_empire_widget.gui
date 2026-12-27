@@ -1286,6 +1286,222 @@ types colonial_empire_widget_types
 		}
 	}
 
+	### Acceptance by State (te_ce_sec_stability): the states behind the
+	### acceptance row, one each, with its least accepted people, their
+	### acceptance and what the state does to stability a month: the term is
+	### flat, so every row reads the one figure or the other. Fixed cells,
+	### 206 + 140 + 34 + 84 and three 4 px gaps = 476; the people's head spans
+	### its two cells. The states are not Colonial Holdings' rows: those are
+	### release blocs, and a state can raise stability without being one a
+	### release could take.
+	type te_ce_acceptance_head = flowcontainer {
+		direction = horizontal
+		spacing = 4
+		ignoreinvisible = yes
+
+		widget = {
+			size = { 206 24 }
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 206
+				elide = right
+				align = left|nobaseline
+				using = colonial_empire_fontsize_row
+				text = "je_colonial_empire_acceptance_head_name"
+				tooltip = "je_colonial_empire_acceptance_head_name_tt"
+			}
+		}
+		widget = {
+			size = { 178 24 }
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 178
+				elide = right
+				align = left|nobaseline
+				using = colonial_empire_fontsize_row
+				text = "je_colonial_empire_acceptance_head_people"
+				tooltip = "je_colonial_empire_acceptance_head_people_tt"
+			}
+		}
+		widget = {
+			size = { 84 24 }
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 84
+				elide = right
+				align = right|nobaseline
+				using = colonial_empire_fontsize_row
+				text = "je_colonial_empire_acceptance_head_effect"
+				tooltip = "je_colonial_empire_acceptance_head_effect_tt"
+			}
+		}
+	}
+
+	### An item of the datamodel over colonial_empire_acceptance_states: its
+	### datacontext is the state, its figures the ones
+	### colonial_acceptance_mark_state stored at the monthly assessment. The
+	### hover reads State and GetPlayer alone (gotcha #24).
+	type te_ce_acceptance_row = widget {
+		size = { 476 28 }
+		tooltip = "[SelectLocalization( LessThan_CFixedPoint( State.MakeScope.ScriptValue('colonial_acceptance_disp_term'), '(CFixedPoint)0' ), 'je_colonial_empire_acceptance_row_lowering_tt', 'je_colonial_empire_acceptance_row_raising_tt' )]"
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			parentanchor = vcenter
+
+			widget = {
+				size = { 206 26 }
+				parentanchor = vcenter
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					max_width = 206
+					elide = right
+					align = left|nobaseline
+					using = colonial_empire_fontsize_row
+					text = "[State.GetName]"
+				}
+			}
+			widget = {
+				size = { 140 26 }
+				parentanchor = vcenter
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					max_width = 140
+					elide = right
+					align = left|nobaseline
+					using = colonial_empire_fontsize_row
+					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('colonial_acceptance_disp_has_people'), '(CFixedPoint)1' )]"
+					text = "je_colonial_empire_acceptance_people"
+				}
+			}
+			widget = {
+				size = { 34 26 }
+				parentanchor = vcenter
+
+				textbox = {
+					parentanchor = right|vcenter
+					autoresize = yes
+					max_width = 34
+					elide = right
+					align = right|nobaseline
+					using = colonial_empire_fontsize_row
+					text = "je_colonial_empire_acceptance_level"
+				}
+			}
+			widget = {
+				size = { 84 26 }
+				parentanchor = vcenter
+
+				textbox = {
+					parentanchor = right|vcenter
+					autoresize = yes
+					max_width = 84
+					elide = right
+					align = right|nobaseline
+					using = colonial_empire_fontsize_row
+					text = "je_colonial_empire_acceptance_effect"
+				}
+			}
+		}
+	}
+
+	### The list: how many states lower stability and how many raise it, then
+	### the first eight, least accepted first, and the rest behind Show More,
+	### so an empire of fifty colonies doesn't push the sections below off the
+	### screen. The rows are a fixedgridbox, which skips what is scrolled out
+	### of view (gotcha #54). The player's own: the list is built for a played
+	### country alone.
+	type te_ce_acceptance_list = flowcontainer {
+		using = te_own_country_only
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		colonial_empire_subheader = {
+			blockoverride "subheader_text" {
+				text = "je_colonial_empire_acceptance_header"
+				tooltip = "je_colonial_empire_acceptance_header_tt"
+			}
+		}
+		# A save upgraded mid-entry, until the next monthly assessment.
+		colonial_empire_list_text = {
+			visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('colonial_empire_disp_acceptance_pending'), '(CFixedPoint)1' )]"
+			text = "je_colonial_empire_conditions_pending"
+		}
+		colonial_empire_list_text = {
+			visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('colonial_empire_disp_acceptance_pending'), '(CFixedPoint)0' )]"
+			text = "je_colonial_empire_acceptance_counts"
+		}
+		te_ce_acceptance_head = {
+			visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('colonial_empire_acceptance_states') ) )]"
+		}
+		fixedgridbox = {
+			addcolumn = 476
+			addrow = 28
+			max_update_rate = 10
+			datamodel = "[DataModelFirst( Country.MakeScope.GetList('colonial_empire_acceptance_states'), '(int32)8' )]"
+
+			item = {
+				te_ce_acceptance_row = {
+					datacontext = "[Scope.GetState]"
+				}
+			}
+		}
+		fixedgridbox = {
+			visible = "[And( GetVariableSystem.Exists('colonial_empire_acceptance_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('colonial_empire_acceptance_states') ), '(int32)9' ) )]"
+			addcolumn = 476
+			addrow = 28
+			max_update_rate = 10
+			datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('colonial_empire_acceptance_states'), '(int32)8' )]"
+
+			item = {
+				te_ce_acceptance_row = {
+					datacontext = "[Scope.GetState]"
+				}
+			}
+		}
+		widget = {
+			visible = "[GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('colonial_empire_acceptance_states') ), '(int32)9' )]"
+			size = { 476 32 }
+
+			button = {
+				using = default_button_action
+				size = { 156 28 }
+				parentanchor = center
+				onclick = "[GetVariableSystem.Toggle('colonial_empire_acceptance_open')]"
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 148
+					elide = right
+					using = colonial_empire_fontsize_row
+					visible = "[Not( GetVariableSystem.Exists('colonial_empire_acceptance_open') )]"
+					text = "je_colonial_empire_btn_show_more"
+				}
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 148
+					elide = right
+					using = colonial_empire_fontsize_row
+					visible = "[GetVariableSystem.Exists('colonial_empire_acceptance_open')]"
+					text = "je_colonial_empire_btn_show_less"
+				}
+			}
+		}
+	}
+
 	### ======================================================================
 	### OVERVIEW. Always shown, not collapsible (style rule 1).
 	### ======================================================================
@@ -2019,7 +2235,9 @@ types colonial_empire_widget_types
 	### play-test round 3), then the monthly limit and the total. The eligible
 	### territories that used to follow are the Colonial Holdings section's
 	### list (te_ce_sec_holdings) since 2026-10-24. Open by default (the CLOSED
-	### flag). Each
+	### flag).
+	### Under the table, Acceptance by State lists the states behind the
+	### acceptance row (te_ce_acceptance_list, 2026-12-27). Each
 	### row's tooltip says what the term holds; the explanations are in "How
 	### the Colonial Empire Works".
 	type te_ce_sec_stability = flowcontainer {
@@ -2325,6 +2543,9 @@ types colonial_empire_widget_types
 						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]"
 					}
 				}
+
+				# The acceptance row, state by state (owner, 2026-12-27).
+				te_ce_acceptance_list = {}
 			}
 		}
 	}
