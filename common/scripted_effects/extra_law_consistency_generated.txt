@@ -1567,6 +1567,7 @@ te_fix_inconsistent_laws = {
 		}
 		else_if = {
 			limit = {
+				is_subject = yes
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -1746,6 +1747,7 @@ te_fix_inconsistent_laws = {
 		}
 		else_if = {
 			limit = {
+				is_subject = yes
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -1838,6 +1840,7 @@ te_fix_inconsistent_laws = {
 		}
 		else_if = {
 			limit = {
+				is_subject = yes
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -1895,6 +1898,7 @@ te_fix_inconsistent_laws = {
 		}
 		if = {
 			limit = {
+				is_subject = yes
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -2062,6 +2066,7 @@ te_fix_inconsistent_laws = {
 		}
 		else_if = {
 			limit = {
+				is_subject = yes
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -2205,6 +2210,7 @@ te_fix_inconsistent_laws = {
 		}
 		else_if = {
 			limit = {
+				is_subject = yes
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing
@@ -2319,6 +2325,7 @@ te_fix_inconsistent_laws = {
 		}
 		else_if = {
 			limit = {
+				is_subject = yes
 				has_technology_researched = colonization
 			}
 			set_variable = te_law_sweep_replacing

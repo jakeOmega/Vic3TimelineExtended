@@ -292,6 +292,18 @@ VARIANT_CANDIDATE_GATES = {
     "law_colonial_administration": ["country_is_colonial_or_company = yes"],
 }
 
+# ── Enactment gates ─────────────────────────────────────────────────────────
+#
+# activate_law ignores a law's `can_enact` as it ignores its technologies, so a
+# standard law that vanilla keeps to one kind of country needs that condition
+# as a gate, or the walk hands it to anybody. Extraction Economy is for
+# subjects, and it dismantles the holder's heavy industry: a great power given
+# it lost its steel, chemicals, engines and cars at once.
+# Source-of-truth: vanilla `can_enact` blocks in common/laws/*.txt.
+ENACTMENT_GATES = {
+    "law_extraction_economy": ["is_subject = yes"],
+}
+
 # ── Carrier laws ─────────────────────────────────────────────────────────────
 #
 # Carrier laws exist only to hold amendments (the tax-code probe harness's debug
@@ -702,12 +714,11 @@ def _validity_clause(law_id, law, indent):
 
     For variants with an entry in VARIANT_CANDIDATE_GATES, the gate clauses
     are prepended so the candidate only fires for the country/condition the
-    variant is flavored for.
+    variant is flavored for. A law in ENACTMENT_GATES gets its gate likewise.
     """
     lines = []
-    gate = VARIANT_CANDIDATE_GATES.get(law_id)
-    if gate:
-        for gate_line in gate:
+    for gates in (VARIANT_CANDIDATE_GATES, ENACTMENT_GATES):
+        for gate_line in gates.get(law_id, []):
             lines.append(f"{indent}{gate_line}")
     if law["unlocking_laws"]:
         body = "\n".join(

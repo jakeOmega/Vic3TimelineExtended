@@ -307,7 +307,14 @@ te_ecw_oil_month = {
 					any_scope_state = {
 						state_region = s:STATE_KHUZESTAN
 						has_building = building_oil_rig
-						b:building_oil_rig = { country_ownership_fraction >= 0.9 }
+						# The national oil company may have bought levels from the state since
+						OR = {
+							b:building_oil_rig = { country_ownership_fraction >= 0.9 }
+							AND = {
+								c:PER = { has_company = company_national_iranian_oil }
+								b:building_oil_rig = { country_ownership_fraction > 0 }
+							}
+						}
 					}
 				}
 			}

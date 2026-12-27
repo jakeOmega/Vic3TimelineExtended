@@ -397,6 +397,15 @@ class ReplacementNoticeTest(unittest.TestCase):
         self.assertIn("activate_law = ", text)
         self.assertEqual(self._unmarked(text), [])
 
+    def test_extraction_economy_goes_to_subjects_only(self):
+        """Vanilla keeps the law to subjects, and it dismantles heavy industry: Britain lost its steel to it (2026-12-27)."""
+        with open(GENERATED, encoding="utf-8-sig") as fh:
+            blocks = fh.read().split("limit = {")
+        takers = [b for b in blocks if "activate_law = law_type:law_extraction_economy" in b]
+        self.assertTrue(takers)
+        for block in takers:
+            self.assertEqual(block.split()[:3], ["is_subject", "=", "yes"])
+
     def test_hand_written_replacements_are_marked(self):
         root = os.path.dirname(os.path.abspath(__file__))
         blocks = [
