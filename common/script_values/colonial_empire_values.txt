@@ -1594,6 +1594,34 @@ colonial_empire_disp_d_acceptance = {
 	}
 }
 
+# The states behind the acceptance term, for "Acceptance by State" under the
+# table (colonial_empire_refresh_display's list and counts, players only): how
+# many lower stability and how many raise it, and 1 while the assessment has
+# not counted them yet (a save upgraded mid-entry), else 0.
+colonial_empire_disp_acceptance_lowering = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_empire_acceptance_lowering }
+		value = var:colonial_empire_acceptance_lowering
+	}
+}
+
+colonial_empire_disp_acceptance_raising = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_empire_acceptance_raising }
+		value = var:colonial_empire_acceptance_raising
+	}
+}
+
+colonial_empire_disp_acceptance_pending = {
+	value = 1
+	if = {
+		limit = { has_variable = colonial_empire_acceptance_lowering }
+		value = 0
+	}
+}
+
 colonial_empire_disp_pillar_laws_pos = {
 	value = colonial_stability_drift_laws
 	divide = colonial_pillar_laws_max
@@ -2057,6 +2085,75 @@ colonial_territory_disp_weight_acceptance = {
 		limit = { colonial_state_high_acceptance = yes }
 		add = colonial_high_acceptance_per_state
 	}
+}
+
+# ---- Acceptance by State: a state behind the bar's acceptance term ----
+# colonial_acceptance_mark_state (colonial_empire_display_effects.txt) stores
+# these figures on each state whose colonial_territory_disp_weight_acceptance
+# is not 0; a row reads them through the guarded colonial_acceptance_disp_*.
+
+# SCOPE: pop. Its acceptance, and the order that puts the least accepted first.
+colonial_acceptance_pop_level = {
+	value = pop_acceptance
+}
+
+colonial_acceptance_pop_order = {
+	value = 0
+	subtract = pop_acceptance
+}
+
+# SCOPE: state, from here on. Its severely unaccepted people, whose presence in
+# a colony is what lowers stability (colonial_state_low_acceptance_colony).
+colonial_acceptance_severe_people = {
+	value = 0
+	every_scope_pop = {
+		limit = { pop_acceptance < acceptance_status_2 }
+		add = total_size
+	}
+}
+
+# The state's part of the acceptance term: colonial_low_acceptance_per_colony
+# or colonial_high_acceptance_per_state.
+colonial_acceptance_disp_term = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_term }
+		value = var:colonial_acceptance_term
+	}
+}
+
+# The acceptance of its least accepted people.
+colonial_acceptance_disp_level = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_level }
+		value = var:colonial_acceptance_level
+	}
+}
+
+colonial_acceptance_disp_severe = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_severe }
+		value = var:colonial_acceptance_severe
+	}
+}
+
+# 1 when the row has a people to name, else 0: the gate on reading
+# var:colonial_acceptance_people.
+colonial_acceptance_disp_has_people = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_people }
+		value = 1
+	}
+}
+
+# The list's order: least accepted first, so every state that lowers stability
+# comes before every one that raises it.
+colonial_acceptance_order = {
+	value = 0
+	subtract = colonial_acceptance_disp_level
 }
 
 colonial_territory_disp_weight_overreach = {

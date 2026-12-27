@@ -103,6 +103,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `org_pan_religious_forms` (E, § 7.5) | the first pan-religious movement in a game, at its creation (`te_prm_selfcheck_forms`, from its `on_created`) | its faith is 10% or more of its country's pops (`home=1`) and of two other countries' or more (`abroad`, their count): the selection's walk over every country (`any_country = { count >= 2 … }` with the religion as `root`) reads as written | a movement formed for a faith below 10% of its country or of fewer than two other countries (`home=0` or `abroad` 0 or 1): the walk does not read the religion as `root` | tighten the creation trigger to the state religion's neighbors (the design's § 18 E) |
 | `rb_ring_fill` **OK 2026-12-14** (the QA harness, fixture 42805681379f_sda90a2cd, run 20261215T023949Z, January 9, 1836: `country=BRZ`; OK in all 15 runs that read it, 11 fixtures since 2026-12-11) (Phase 2 a) | the first refresh whose capital anchors bloc 1 (`te_rb_self_checks`) | the capital reads ring 0 and each land neighbour of the same owner ring 0 or 1: `any_neighbouring_state` gives the rings | BROKEN: a neighbour reads no ring, or a higher one | build the rings from the generated adjacency (`scripts/analysis/demographics_state_adjacency.json`) as a literal table |
 | `rb_floor_counts` (2026-12-13) **Read OK 2026-12-13** (the owner's game, the launch of 17:01 with #2612 deployed, 1964.9.16: a Russian bloc under the floor counted a refresh, so the renamed check runs) | the first refresh at which a bloc is under the floor (4% of its country's weight, or one state) | the floor's counter moved (`te_rb_floor_check`; as `te_rb_floor` it shared the script value's name and never ran) | missing: no line in a game that shows a bloc "At risk of dissolving" for over a year means the effect still does not run | read `te_rb_floor_n` in the refresh's store instead and end the bloc there |
+| `rb_split_moves` (2026-12-27) | the first refresh at which an oversized regional bloc splits (`te_rb_split_check`) | the bloc holds fewer states after the assignment than before (`before`, `after`) | BROKEN: the region came back to it, or never left | `split_over` to 99 in `rb_weights.py`, then `gen_rb_weights.py` |
 | `rb_no_orphans` (Phase 2 a) | the first refresh after 1840 that holds a bloc | every state with a slot names a live bloc of its owner, and every bloc holds a state | BROKEN: a state names a dead or empty slot (the prune or a conquest left it) | clear every state's slot at the start of each refresh (`te_rb_state_clear` on all), so the assignment starts clean |
 | `rb_culture_key` **OK 2026-12-14** (the QA harness, fixture 42805681379f_sda90a2cd, run 20261215T023949Z, January 9, 1836: `country=BRZ`; OK in all 15 runs that read it, 11 fixtures since 2026-12-11) (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
 | `rb_inputs_ready` (Phase 2, 2026-12-10) | the world's first country refresh of its blocs | OK always, with `waited=N`: the months the first refresh waited for the census's people and class counts (`te_rb_inputs_ready`). `waited` above 0 confirms the cause of the 1836 seats on ties | none: a wait is the guard working | if `waited` grows past a few months, the census walk is not running at the start; read `te_demog_events.1` |
@@ -1127,14 +1128,16 @@ pledge", and § Politics at Home, "The pledge's journal entry").
 1377. **A stop.** Let the works' state change hands (release it, or lose it in a war): line 265 with the sum back, the
       Funds and the pool up by the unspent share, the headquarters' modifiers gone.
 
-### Entitlement counts size (items 1384 to 1386; 2026-12-16)
+### Entitlement is a share (items 1386 and 1409; 2026-12-27)
 
-The owner, 2026-12-16: a weak firm and one that dominates the economy should not act equally entitled. The Entitled line
-now reads Entitlement, Entrenchment times the actor's size (`te_pa_pv_entitle_value`; size `te_pa_pv_size_factor_value`,
-a firm's share of the country's building levels over 2%, an organization's support over 10%, held to 0.5-2).
+The owner, 2026-12-27: gradual rather than one line. Entitlement (`te_pa_pv_entitle_value`, 0 to 1) is Entrenchment, less
+half its liabilities' weights, times size, over 8.
 
-1386. **The AI.** In an AI country after a few decades, no firm or organization shows the Entitled line, and its largest
-      firms hold at most one weight-1 privilege each (the AI's cap is 3 divided by size).
+1386. **The AI.** In an AI country after a few decades, no firm or organization shows 50% Entitlement or more, and its
+      largest firms hold at most one weight-1 privilege each (the AI's cap is 3 divided by size).
+1409. **The movement a firm braves.** The support that stops a petition is a value saved inside a trigger. In debug.log's
+      errors nothing names `te_pa_want_brave`, and a firm at 50% Entitlement whose wanted law a movement of 10 to 30%
+      support and 25% activism opposes does petition, while one with no privileges doesn't.
 
 ### Who resents a grant, named (items 1391 to 1394; 2026-12-17)
 

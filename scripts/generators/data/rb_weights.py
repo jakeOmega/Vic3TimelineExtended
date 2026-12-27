@@ -20,6 +20,9 @@ WEIGHTS = {
     "geo_contig": (40, "a state in the bloc's core (its members joined to the anchor through members) or touching it"),
     "geo_ring_step": (10, "lost for each ring beyond the first"),
     "geo_none": (-40, "a state out of the core's reach"),
+    "sea_step": (2, "geography lost, by a state no ring of a bloc's reaches, for each degree the bloc's anchor lies beyond "
+                    "the nearest such bloc's (Iberia joined a bloc on the Danube; owner, 2026-12-27)"),
+    "sea_max": (40, "the most a farther anchor costs such a state"),
     "core_max": (10, "the core fill's passes out from the anchor through members"),
     "geo_ease": (0.85, "the geographic terms are multiplied by this at each of the two communications techs"),
     # --- profile: the class shares, each read against its spread in the country ---
@@ -98,6 +101,13 @@ WEIGHTS = {
     "disp_ratio": (1.25, "a challenger seed at this times the weakest bloc's anchor weight displaces it"),
     "disp_checks": (2, "refreshes running the challenger must lead"),
     "disp_tenure": (4, "refreshes the weakest bloc must have stood before it can be displaced"),
+    # --- splitting an oversized bloc (owner, 2026-12-27: his Italy's fifth bloc held 57 of its 99 states) ---
+    "split_over": (2, "a bloc of this many times the mean bloc's states is oversized"),
+    "split_ratio": (1.25, "its far region (the members nearer a new seat than its anchor) splits off at this times the "
+                          "weakest bloc's weight, taking that bloc's slot"),
+    "split_checks": (2, "refreshes running the far region must lead"),
+    "split_wait": (15, "refreshes after a split before the country's next"),
+    "split_cands": (10, "its heaviest members that may seed, weighed as the new seat"),
     # --- slice c1: holdings (the strength module's step and buying, on the bloc) ---
     "h_floor": (5, "an open holding is held at least at this strength (open by default, as an organization's body)"),
     "h_base_rba": (60, "Regional Administration's ceiling before the law"),

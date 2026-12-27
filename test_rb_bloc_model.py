@@ -105,6 +105,75 @@ class OverseasTest(unittest.TestCase):
 
 
 
+class SplitTest(unittest.TestCase):
+    """An oversized bloc's far region leaves as a bloc in the weakest's slot (te_rb_split_check), and a state no ring
+    reaches favors the nearest anchor (te_rb_sea_read); owner, 2026-12-27: his Italy's fifth bloc held 57 of 99 states."""
+
+    @staticmethod
+    def _country(places):
+        """A chain of 21 states along the equator, 2 degrees apart (cap 3); S0, S2 and S4 anchor blocs 1 to 3, and
+        bloc 3 holds S4 and all beyond it, as conquests chained onto its edge would leave it."""
+        regions = [f"S{i}" for i in range(21)]
+        places.update({r: (0.0, 2.0 * i, 1.0) for i, r in enumerate(regions)})
+        recs = [dict(region=r, owner="XXX", incorporated=True, people=100000, slaves=0, cultures={"a": 1.0},
+                     levels={"bg_agriculture": 1}) for r in regions]
+        adj = {f"{r}|XXX": set() for r in regions}
+        for a, b in zip(regions, regions[1:]):
+            adj[f"{a}|XXX"].add(f"{b}|XXX")
+            adj[f"{b}|XXX"].add(f"{a}|XXX")
+        c = model.Country("XXX", recs, adj)
+        for s in ("S0", "S2", "S4"):
+            c.make(s)
+        for i, r in enumerate(regions):
+            c.slot[r] = 1 if i < 2 else 2 if i < 4 else 3
+        for b in c.blocs.values():
+            b.since = 10
+        c.year = 10
+        c.bloc_means()
+        return c
+
+    def setUp(self):
+        model.distance("STATE_NEW_YORK", "STATE_OHIO")  # the places are read
+        self.saved = dict(model._PLACES)
+        self.addCleanup(lambda: (model._PLACES.clear(), model._PLACES.update(self.saved)))
+
+    def test_the_far_region_leaves_after_two_refreshes_and_not_again_at_once(self):
+        c = self._country(model._PLACES)
+        self.assertFalse(c.split())
+        self.assertTrue(c.split())
+        self.assertEqual(len(c.blocs), 3)
+        self.assertEqual(sum("725" in x for x in c.log), 1)
+        self.assertLess(max(len(b.members) for b in c.blocs.values()), 17)
+        self.assertEqual(c.split_no, c.year + rb_weights.value("split_wait"))
+        self.assertFalse(c.split())
+        self.assertEqual(c.split_n, 0)
+
+    def test_a_bloc_of_ordinary_size_never_splits(self):
+        c = self._country(model._PLACES)
+        for i in range(21):
+            c.slot[f"S{i}"] = 1 + (i >= 7) + (i >= 14)
+        c.blocs[2].anchor, c.blocs[3].anchor = "S10", "S17"
+        c.bloc_means()
+        self.assertFalse(c.split())
+        self.assertFalse(c.split())
+
+    def test_a_state_overseas_favors_the_nearer_anchor(self):
+        c = self._country(model._PLACES)
+        model._PLACES["S20"] = (0.0, -4.0, 1.0)
+        near = model.distance("S20", "S0")
+        geo = {n: c.affinity("S20", c.blocs[n], {}, near)["geo"] for n in (1, 3)}
+        w = rb_weights.value
+        self.assertEqual(geo[1], w("geo_none"))
+        self.assertAlmostEqual(geo[3], w("geo_none") - w("sea_step") * 8)
+        self.assertGreaterEqual(c.affinity("S20", c.blocs[3], {}, -999)["geo"], w("geo_none") - w("sea_max"))
+
+    def test_no_1836_start_splits_early(self):
+        for tag, c in model.countries().items():
+            for _ in range(12 if c.cap() > 1 else 0):
+                c.refresh()
+            self.assertEqual(c.split_no, 0, tag)
+
+
 class FaithTest(unittest.TestCase):
     """A bloc's faith (te_rb_profile_religion, the model's faith()): the one that sets it apart, not its largest. The
     1836 Ottoman Baghdad bloc's Sunni outnumber its Shia, but are as common in the rest of the empire (owner,

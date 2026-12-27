@@ -91,7 +91,7 @@ class PrivateActorsReviewTest(unittest.TestCase):
 
     def test_counter_polarization_is_told_only_once_it_bites(self):
         quarter = _block(_read(EFFECTS + "te_pa_pv_effects.txt"), "te_pa_pv_counter_quarter")
-        self.assertIn("var:te_pa_pv_counter_w >= 0.25 NOT = { has_modifier = te_pa_pv_counter }", quarter)
+        self.assertIn("var:te_pa_pv_counter_w >= te_pa_pv_counter_note_at NOT = { has_variable = te_pa_pv_counter_on }", quarter)
 
     def test_an_exposed_network_s_privilege_is_not_called_imposed(self):
         loc = _read("localization/english/te_pa_generated_l_english.yml")

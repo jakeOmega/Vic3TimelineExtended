@@ -79,7 +79,7 @@ class GateTest(unittest.TestCase):
     def test_ripeness_reads_live(self):
         ripe = block(CAMP_TRIGGERS, "te_pa_want_ripe")
         self.assertIn("te_pa_gen_want_chance >= te_pa_pt_chance_min", ripe)
-        self.assertIn("NOT = { te_pa_gen_want_against = { TEST = te_pa_mv_backfires } }", ripe)
+        self.assertIn("NOT = { te_pa_gen_want_against = { TEST = te_pa_mv_stops_want } }", ripe)
         backfires = block(CAMP_TRIGGERS, "te_pa_mv_backfires")
         self.assertIn("is_insurrectionary = yes", backfires)
         self.assertIn("political_movement_support >= te_pa_pt_mv_support", backfires)
