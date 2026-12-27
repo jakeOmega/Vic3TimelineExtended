@@ -110,6 +110,8 @@ ABROAD = 0.5                # the part of what exported oil earned that its fore
 
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
+SEATS = {"HND": "BOMBAY", "POR": "ESTREMADURA"}     # where investors live and trade goes through, if not the state with the most
+                            # people: East Bengal took both to Pakistan in 1947, with a third of India's firms
 BUILDERS = 0.8              # the part of the new building wants() counts that every country's own builders can do, at least: at 1.0
                             # Communist China's sectors could not cover their wages (tools/estimate_economy.py)
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
@@ -1462,6 +1464,7 @@ def outputs() -> dict[Path, str]:
         for s, n in zone.people.items():
             if n > (center.get(zone.owner + "=") or 0):
                 center[zone.owner], center[zone.owner + "="] = s, n
+    center |= SEATS
     acres: dict[str, tuple[float, float]] = {}     # {state: the land its owners need together, the most any needs for its part}
     houses = {tag: round(n) for tag, n in traders(flows, {t.owner: tag for tag, members in markets(places).items() for t in members}).items()}
     people: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))

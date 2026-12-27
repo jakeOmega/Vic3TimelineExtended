@@ -20,5 +20,6 @@ te_late_start_check_split_land = {
 te_late_start_hold_american_workforce = {
 	c:USA ?= {
 		add_modifier = { name = te_late_start_home_and_college months = 96 is_decaying = yes }
+		add_modifier = { name = te_late_start_spending_at_last months = 240 is_decaying = yes }
 	}
 }

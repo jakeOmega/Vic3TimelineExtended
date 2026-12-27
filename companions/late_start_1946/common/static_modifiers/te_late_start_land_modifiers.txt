@@ -4,3 +4,12 @@ te_late_start_home_and_college = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_working_adult_ratio_add = -0.04
 }
+
+# On the United States, fading over twenty years (te_late_start_hold_american_workforce). In the long game of December 27, 2026
+# its investors put 14% of its GDP into new buildings in 1948, 17% in 1951 and 26% in 1955, and its income a head grew 56% from
+# 1948 to 1955, against 20% in fact (Maddison, 1990 dollars: 9,065 to 10,897). This takes 54% of what they put aside in 1948,
+# 45% in 1951 and 33% in 1955, for about a sixth of GDP
+te_late_start_spending_at_last = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_weekly_investment_pool_mult = -0.6
+}

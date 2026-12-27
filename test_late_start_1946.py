@@ -1056,6 +1056,13 @@ class SettlementsTest(unittest.TestCase):
         called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects + self.triggers))
         self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects + self.triggers, re.M)))
 
+    def test_investors_live_in_land_their_country_keeps(self):
+        """East Bengal had a third of India's firms and its trade center, and Mozambique Portugal's: they left with the land."""
+        files = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "buildings").glob("*.txt"))
+        for tag, seat in (("HND", "BOMBAY"), ("POR", "ESTREMADURA")):
+            seats = set(re.findall(rf'"building_financial_district" country = "c:{tag}" levels = \d+ region = "STATE_(\w+)"', files))
+            self.assertEqual(seats, {seat}, tag)
+
     def test_trieste_keeps_its_garrison_until_the_question_returns(self):
         """Freed in 1947, the city had an uprising in 1951 that still stood in January 1956 (the long game D)."""
         first, second = (self.events.split(f"\nte_late_start.{n} = {{")[1].split("\n}")[0] for n in (3, 35))

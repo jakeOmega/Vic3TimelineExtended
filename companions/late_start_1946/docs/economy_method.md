@@ -95,6 +95,9 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    not at all, and the result is rounded (matched against the first test game's log).
 6. **Owners.** The state owns public buildings, and all industry under state-run economies. Farms belong to landowners,
    to their workers, or to cooperatives, by the law on land. The rest belongs to investors in the country's largest state.
+   Its trade center stands there too. India's and Portugal's are named (`SEATS`): the most people were in East Bengal and
+   Mozambique, so that in every game to December 27, 2026 Pakistan left with India's trade center and a third of its firms,
+   and India's GDP fell 18% in 1947.
 
 7. **Farmland.** Vanilla's arable land suits 1836. Where a state's land has no room for nine tenths of its farmers on
    subsistence farms, counting the land technology adds, `te_late_start_add_farmland`
@@ -180,6 +183,14 @@ only a tenth of what it sells, so no method helps: steel has to cost some 10% mo
 and doesn't in America, which has mills to spare. More mills there would only stand emptier.
 In the twenty-fifth test game American steel stood at its base price from 1948 to 1955, with iron and coal under theirs, while
 factories lacked workers: `te_late_start_home_and_college` fades sooner since.
+
+## How fast it grows
+
+In the long game of December 27, 2026 (d9fd8188, to January 1956) America's income a head grew 56% from 1948 to 1955, against 20% in
+fact, so everybody else fell behind it. Its investors put 14% of its GDP into new buildings in 1948 and 26% in 1955; the real share was
+about a sixth (a figure from memory). `te_late_start_spending_at_last` takes over half of what they put aside, fading over twenty years. It works
+through the main mod's `country_weekly_investment_pool_mult`, which the banking entry reads, so it does nothing with that rule off.
+American firms owned 58 levels abroad in 1948 and 2,169 in 1955, 498 of them in France and 419 in Britain, so this slows those too.
 
 What is left and why: Britain's and Canada's power can't cross a border, and the game has no rivers to make it from. More
 coal and steel in America takes the workers who grow its grain. The trade needs 1,028 trade centers instead of 848, and by the

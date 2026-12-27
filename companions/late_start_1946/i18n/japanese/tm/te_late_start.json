@@ -935,6 +935,14 @@
   "en": "This answer is final. We will not be asked again.",
   "ja": "この回答は最終です。再び問われることはありません。"
  },
+ "te_late_start_spending_at_last": {
+  "en": "Spending at Last",
+  "ja": "ようやくの買い物"
+ },
+ "te_late_start_spending_at_last_desc": {
+  "en": "After four years of rationing and war bonds, Americans are buying cars, houses and refrigerators, and less of their income goes into new factories.",
+  "ja": "4年にわたる配給と戦時国債の後、アメリカ人は自動車や住宅、冷蔵庫を買っており、所得のうち新しい工場に回る割合は減っている。"
+ },
  "te_late_start_stalins_order": {
   "en": "Nobody Speaks First",
   "ja": "最初に口を開く者はいない"
@@ -974,6 +982,14 @@
  "te_late_start_trade_clerks_desc": {
   "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
   "ja": "信用状と船積書類は再び動き出し、仕事を知る事務員たちは急いで辞めようとはしない。"
+ },
+ "te_late_start_trading_nation": {
+  "en": "A Nation of Traders",
+  "ja": "商人の国"
+ },
+ "te_late_start_trading_nation_desc": {
+  "en": "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests.",
+  "ja": "国内市場が小さいため、この国の商人は昔から国外に商品を売ってきた。どの商社も、その規模から想像される以上の取引を扱っている。"
  },
  "te_late_start_trains_continue": {
   "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",

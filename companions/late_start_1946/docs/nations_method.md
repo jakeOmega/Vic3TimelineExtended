@@ -70,6 +70,8 @@ Checked for all 103 countries on December 25, 2026. These were left as the neare
 - **Finland** had no sickness insurance until the 1960s, but towns and the state ran its hospitals, so it keeps public
   health insurance.
 
+**Migration laws decide who grows.** The game sends mass migrations of hundreds of thousands to whichever country takes them. With Border Inspection and Cultural Exclusion nobody is turned away, and in the long game of December 27, 2026 Denmark took in 1.35 million people by 1955 and Chile 1.98 million. So both western profiles have Migration Controls, and Border Inspection is given by name to the countries that did let people in (Britain, France).
+
 ## Technology
 
 `production`, `military` and `society` say how far a country had got in each category. The number is the last era it had

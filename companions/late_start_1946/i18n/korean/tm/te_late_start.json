@@ -935,6 +935,14 @@
   "en": "This answer is final. We will not be asked again.",
   "ko": "이 답은 최종적입니다. 다시는 질문을 받지 않습니다."
  },
+ "te_late_start_spending_at_last": {
+  "en": "Spending at Last",
+  "ko": "마침내 지갑을 열다"
+ },
+ "te_late_start_spending_at_last_desc": {
+  "en": "After four years of rationing and war bonds, Americans are buying cars, houses and refrigerators, and less of their income goes into new factories.",
+  "ko": "4년간의 배급과 전쟁 채권 끝에 미국인들은 자동차와 집, 냉장고를 사고 있으며, 소득 중 새 공장에 들어가는 몫은 줄었습니다."
+ },
  "te_late_start_stalins_order": {
   "en": "Nobody Speaks First",
   "ko": "아무도 먼저 말하지 않는다"
@@ -974,6 +982,14 @@
  "te_late_start_trade_clerks_desc": {
   "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
   "ko": "신용장과 선적 서류가 다시 오가고, 일을 아는 직원들은 서둘러 떠날 생각이 없습니다."
+ },
+ "te_late_start_trading_nation": {
+  "en": "A Nation of Traders",
+  "ko": "상인의 나라"
+ },
+ "te_late_start_trading_nation_desc": {
+  "en": "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests.",
+  "ko": "국내 시장이 작아 이 나라의 상인들은 늘 해외에 물건을 팔아 왔으며, 각 무역상은 규모에 비해 더 많은 거래를 처리합니다."
  },
  "te_late_start_trains_continue": {
   "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",

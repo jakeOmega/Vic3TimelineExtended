@@ -935,6 +935,14 @@
   "en": "This answer is final. We will not be asked again.",
   "es": "Esta respuesta es definitiva. No se nos volverá a preguntar."
  },
+ "te_late_start_spending_at_last": {
+  "en": "Spending at Last",
+  "es": "Por fin a gastar"
+ },
+ "te_late_start_spending_at_last_desc": {
+  "en": "After four years of rationing and war bonds, Americans are buying cars, houses and refrigerators, and less of their income goes into new factories.",
+  "es": "Tras cuatro años de racionamiento y bonos de guerra, los estadounidenses compran coches, casas y frigoríficos, y una parte menor de sus ingresos se destina a nuevas fábricas."
+ },
  "te_late_start_stalins_order": {
   "en": "Nobody Speaks First",
   "es": "Nadie habla primero"
@@ -974,6 +982,14 @@
  "te_late_start_trade_clerks_desc": {
   "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
   "es": "Las cartas de crédito y los documentos de embarque vuelven a circular, y los oficinistas que conocen el trabajo no tienen prisa por dejarlo."
+ },
+ "te_late_start_trading_nation": {
+  "en": "A Nation of Traders",
+  "es": "Una nación de comerciantes"
+ },
+ "te_late_start_trading_nation_desc": {
+  "en": "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests.",
+  "es": "Con un mercado interno pequeño, sus comerciantes siempre han vendido en el extranjero, y cada casa comercial maneja más negocio de lo que su tamaño haría pensar."
  },
  "te_late_start_trains_continue": {
   "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",

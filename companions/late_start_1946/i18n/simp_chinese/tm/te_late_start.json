@@ -935,6 +935,14 @@
   "en": "This answer is final. We will not be asked again.",
   "zh": "这一答复是最终答复。不会再问我们了。"
  },
+ "te_late_start_spending_at_last": {
+  "en": "Spending at Last",
+  "zh": "终于可以花钱了"
+ },
+ "te_late_start_spending_at_last_desc": {
+  "en": "After four years of rationing and war bonds, Americans are buying cars, houses and refrigerators, and less of their income goes into new factories.",
+  "zh": "经历了四年的配给和战争债券之后，美国人开始购买汽车、住房和冰箱，投入新工厂的收入份额随之减少。"
+ },
  "te_late_start_stalins_order": {
   "en": "Nobody Speaks First",
   "zh": "无人敢先开口"
@@ -974,6 +982,14 @@
  "te_late_start_trade_clerks_desc": {
   "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
   "zh": "信用证和货运单据又流转起来，熟悉这一行的职员也不急着离开。"
+ },
+ "te_late_start_trading_nation": {
+  "en": "A Nation of Traders",
+  "zh": "商贸之国"
+ },
+ "te_late_start_trading_nation_desc": {
+  "en": "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests.",
+  "zh": "国内市场狭小，这里的商人历来向海外销售，每家商行经手的生意都比其规模所显示的更多。"
  },
  "te_late_start_trains_continue": {
   "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",

@@ -71,6 +71,15 @@ te_late_start_trade_clerks = {
 	building_job_attractiveness_mult = 5
 }
 
+# On five small countries of Europe for twenty years (te_late_start_keep_trade_clerks). In the long game of December 27, 2026
+# their trade centers ran out of cash and closed between 1948 and 1955: a level earned 50 to 103 a week, against 121 to 130 in
+# the Netherlands and Flanders, whose centers kept their staff. Half as much trade again for the same clerks and ships makes
+# up the difference
+te_late_start_trading_nation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.5
+}
+
 # On Israel for its first ten years. American Jews' campaigns sent it 147, 102, 87 and 79 million dollars from 1948 to 1951
 # (Jewish Virtual Library, American Jewish Contributions to Israel): some 104 million a year. A pound here is about 260
 # dollars, since the United States opens at 841 million against 222 billion, so that is 400,000 a year. From 1953 West Germany
