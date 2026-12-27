@@ -1,0 +1,314 @@
+﻿# Malaya, 1946 to 1957 (docs/asia_method.md). What it keeps, all global variables:
+#   te_asia46_malaya           1 the Emergency runs, 3 it is over
+#   te_asia46_malaya_hold      0 to 100, the government's hold on the country
+#   te_asia46_malaya_effort    1 police, 2 battalions, 3 brigades; te_asia46_malaya_months since it began
+#   te_asia46_malaya_form      since 1946: 1 a federation with the rulers, 2 the union, 3 self-government promised
+#   te_asia46_malaya_villages, _hearts, _citizens, _date   half a million people resettled, land and doctors for them,
+#                              citizenship for all born there, a date for independence
+#   te_asia46_malaya_shame     a killing that nobody has answered for
+#   te_asia46_malaya_stood     the last stand has been made
+#   te_asia46_malaya_question  the elected ministers: 1 have a date, 2 must wait for the end of the Emergency, 3 were refused
+#   te_asia46_malaya_waits     runs out on the day of independence
+#   te_asia46_malaya_result    1 won, 2 lost, 3 settled, 6 it went another way
+
+# Scope: Britain
+te_asia46_begin_emergency = {
+	set_global_variable = { name = te_asia46_malaya value = 1 }
+	set_global_variable = { name = te_asia46_malaya_hold value = 40 }
+	set_global_variable = { name = te_asia46_malaya_months value = 0 }
+	set_global_variable = { name = te_asia46_malaya_effort value = $EFFORT$ }
+	te_ecw_add_entry = { JE = je_te_asia46_malaya }
+	random_scope_state = {
+		limit = { state_region = s:STATE_MALAYA }
+		add_modifier = { name = te_asia46_estates_attacked months = 48 }
+	}
+	debug_log = "TE_LATE_START Malaya: the Emergency begins [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope
+te_asia46_malaya_effort_up = {
+	change_global_variable = { name = te_asia46_malaya_effort add = 1 }
+	clamp_global_variable = { name = te_asia46_malaya_effort min = 1 max = 3 }
+}
+
+te_asia46_malaya_effort_down = {
+	change_global_variable = { name = te_asia46_malaya_effort subtract = 1 }
+	clamp_global_variable = { name = te_asia46_malaya_effort min = 1 max = 3 }
+}
+
+# Any scope
+te_asia46_close_malaya = {
+	set_global_variable = { name = te_asia46_malaya value = 3 }
+	set_global_variable = { name = te_asia46_malaya_result value = $RESULT$ }
+	random_country = {
+		limit = { te_asia46_malaya_holder = yes }
+		te_ecw_drop_modifier = { NAME = te_asia46_jungle_brigades }
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			te_ecw_drop_modifier = { NAME = te_asia46_estates_attacked }
+		}
+	}
+	debug_log = "TE_LATE_START Malaya: the Emergency is over, result $RESULT$ after [GetGlobalVariable('te_asia46_malaya_months').GetValue|0] months [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: Britain. Malaya with Singapore in it, which the game keeps in the same state
+te_asia46_free_malaya = {
+	te_asia46_new_malaya = yes
+	hidden_effect = {
+		set_global_variable = { name = te_asia46_malaya_question value = 4 }
+		c:MLY ?= {
+			te_ecw_seat_heir = { WHO = te_asia46_MLY_tunku_abdul_rahman }
+			te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
+			te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law_2 }
+			if = {
+				limit = { global_var:te_asia46_malaya ?= 1 }
+				te_ecw_add_entry = { JE = je_te_asia46_malaya }
+			}
+			trigger_event = { id = te_asia46.60 days = 1 popup = yes }
+		}
+		trigger_event = { id = te_asia46.61 days = 2 }
+	}
+}
+
+# Scope: Britain. The country itself, whoever is to govern it
+te_asia46_new_malaya = {
+	create_country = {
+		tag = MLY
+		origin = c:GBR
+		state = s:STATE_MALAYA.region_state:GBR
+		on_created = { set_country_type = recognized }
+	}
+	hidden_effect = {
+		c:MLY ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			decol_mark_former_colony = { OVERLORD = c:GBR }
+			random_scope_state = {
+				limit = { state_region = s:STATE_MALAYA }
+				set_state_type = incorporated
+			}
+			# Seven or eight battalions of real size in 1957, a battalion here being 5,000 men. An estimate
+			create_military_formation = {
+				type = army
+				hq_region = sr:region_indochina
+				name = te_asia46_malay_regiment
+				combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MALAYA count = 2 }
+			}
+			# Its share of Britain's debt
+			trigger_event = { id = te_late_start.34 days = 1 }
+		}
+		if = {
+			limit = { has_journal_entry = je_colonial_empire }
+			decol_record_chosen_release = yes
+		}
+		# Unless Singapore's own trade centers are there already
+		te_late_start_trading_houses = { STATE = STATE_MALAYA TAG = MLY LEVELS = 8 }
+		if = {
+			limit = { exists = c:MLY }
+			debug_log = "TE_SELF_CHECK OK late_start_malaya_independent [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_malaya_independent (create_country made no MLY)"
+		}
+	}
+}
+
+# Whoever governs Malaya: the guerrillas have it. A British Malaya becomes a country, a free one changes its government
+te_asia46_malaya_falls = {
+	te_asia46_close_malaya = { RESULT = 2 }
+	if = {
+		limit = { c:GBR ?= this }
+		te_asia46_new_malaya = yes
+		set_global_variable = { name = te_asia46_malaya_question value = 4 }
+	}
+	c:MLY ?= {
+		te_ecw_seat_heir = { WHO = te_asia46_MLY_chin_peng }
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law_2 }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+	}
+}
+
+# Scope: Britain (te_asia46.61)
+te_asia46_british_treaty = {
+	create_treaty = {
+		name = te_asia46_treaty_malaya
+		first_country = c:GBR
+		second_country = c:MLY
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+}
+
+# Scope: whoever governs Malaya, each month of the Emergency
+te_asia46_emergency_month = {
+	te_ecw_add_entry = { JE = je_te_asia46_malaya }
+	change_global_variable = { name = te_asia46_malaya_months add = 1 }
+	change_global_variable = { name = te_asia46_malaya_hold add = te_asia46_malaya_change }
+	clamp_global_variable = { name = te_asia46_malaya_hold min = 0 max = 100 }
+	# Britain's share of the cost was small beside its output. A new country's would not be, and its allies paid most of it
+	if = {
+		limit = { c:GBR ?= this }
+		add_treasury = {
+			value = gdp
+			multiply = global_var:te_asia46_malaya_effort
+			multiply = -0.0001
+		}
+	}
+	else = {
+		add_treasury = {
+			value = gdp
+			multiply = global_var:te_asia46_malaya_effort
+			multiply = -0.0005
+		}
+	}
+	te_ecw_show_bar = { JE = je_te_asia46_malaya BAR = te_asia46_malaya_bar VALUE = te_asia46_malaya_hold }
+	debug_log = "TE_LATE_START Malaya, the government's hold [GetGlobalVariable('te_asia46_malaya_hold').GetValue|1] after [GetGlobalVariable('te_asia46_malaya_months').GetValue|0] months, effort [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]"
+	if = {
+		limit = { global_var:te_asia46_malaya_hold >= 95 }
+		te_asia46_close_malaya = { RESULT = 1 }
+		trigger_event = { id = te_asia46.59 days = 3 popup = yes }
+	}
+	else_if = {
+		limit = {
+			global_var:te_asia46_malaya_hold <= 5
+			NOT = { has_global_variable = te_asia46_malaya_at_the_end }
+		}
+		set_global_variable = { name = te_asia46_malaya_at_the_end value = 1 days = 60 }
+		trigger_event = { id = te_asia46.58 days = 2 popup = yes }
+	}
+}
+
+# Any scope, each month
+te_asia46_malaya_month = {
+	if = {
+		limit = { global_var:te_asia46_malaya ?= 1 }
+		if = {
+			limit = {
+				any_country = { te_asia46_malaya_holder = yes }
+			}
+			random_country = {
+				limit = { te_asia46_malaya_holder = yes }
+				te_asia46_emergency_month = yes
+			}
+		}
+		else = { te_asia46_close_malaya = { RESULT = 6 } }
+	}
+	# The promise falls due: August 31, 1957, on the real dates
+	if = {
+		limit = {
+			global_var:te_asia46_malaya_question ?= 1
+			NOT = { has_global_variable = te_asia46_malaya_waits }
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+		}
+		c:GBR = { te_asia46_free_malaya = yes }
+	}
+	# It was to wait for the end of the Emergency, and that has come: the ministers ask again
+	else_if = {
+		limit = {
+			global_var:te_asia46_malaya_question ?= 2
+			global_var:te_asia46_malaya ?= 3
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+		}
+		te_ecw_forget = { NAME = te_asia46_malaya_question }
+		set_global_variable = { name = te_asia46_malaya_asked_again value = 1 }
+		c:GBR = { trigger_event = { id = te_asia46.56 days = 30 popup = yes } }
+	}
+	te_asia46_malaya_news = yes
+}
+
+# What London has to decide, each once
+te_asia46_malaya_news = {
+	if = {
+		limit = {
+			game_date >= 1946.5.1
+			game_date < 1948.1.1
+			NOT = { has_global_variable = te_asia46_sent_50 }
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+		}
+		te_asia46_send = { N = 50 TAG = GBR EVENT = te_asia46.50 DAYS = 20 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.6.1
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_asia46_sent_51 }
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+			NOT = { has_global_variable = te_asia46_malaya }
+		}
+		te_asia46_send = { N = 51 TAG = GBR EVENT = te_asia46.51 DAYS = 17 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.10.1
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_asia46_sent_52 }
+			global_var:te_asia46_malaya ?= 1
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+			global_var:te_asia46_malaya_months >= 5
+		}
+		te_asia46_send = { N = 52 TAG = GBR EVENT = te_asia46.52 DAYS = 14 }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.4.1
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_asia46_sent_53 }
+			global_var:te_asia46_malaya ?= 1
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+			global_var:te_asia46_malaya_months >= 12
+		}
+		te_asia46_send = { N = 53 TAG = GBR EVENT = te_asia46.53 DAYS = 20 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.10.1
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_asia46_sent_54 }
+			global_var:te_asia46_malaya ?= 1
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+			global_var:te_asia46_malaya_months >= 24
+		}
+		te_asia46_send = { N = 54 TAG = GBR EVENT = te_asia46.54 DAYS = 5 }
+	}
+	if = {
+		limit = {
+			game_date >= 1952.4.1
+			game_date < 1955.7.1
+			NOT = { has_global_variable = te_asia46_sent_55 }
+			global_var:te_asia46_malaya ?= 1
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+			has_global_variable = te_asia46_malaya_villages
+		}
+		te_asia46_send = { N = 55 TAG = GBR EVENT = te_asia46.55 DAYS = 2 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.7.1
+			game_date < 1960.1.1
+			NOT = { has_global_variable = te_asia46_sent_56 }
+			c:GBR ?= { te_asia46_holds_malaya = yes }
+			NOT = { has_global_variable = te_asia46_malaya_question }
+		}
+		te_asia46_send = { N = 56 TAG = GBR EVENT = te_asia46.56 DAYS = 29 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.12.1
+			game_date < 1961.1.1
+			NOT = { has_global_variable = te_asia46_sent_57 }
+			global_var:te_asia46_malaya ?= 1
+			global_var:te_asia46_malaya_hold >= 55
+		}
+		random_country = {
+			limit = { te_asia46_malaya_holder = yes }
+			set_global_variable = te_asia46_sent_57
+			trigger_event = { id = te_asia46.57 days = 26 popup = yes }
+		}
+	}
+}

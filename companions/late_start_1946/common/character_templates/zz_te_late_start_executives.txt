@@ -1,0 +1,60 @@
+﻿# The executives who led their companies in 1946. Vanilla 1.15.3 has the dates on which these two died swapped, so Talaat
+# Harb (died August 13, 1941) would run Misr in 1946 and A. P. Møller (died June 12, 1965) would not run his own line.
+# Only latest_usage_date differs from vanilla.
+REPLACE:EGY_talaat_harb = {
+	first_name = Talaat
+	last_name = Harb
+	dna = dna_talaat_harb
+	historical = yes
+	birth_date = 1867.11.25
+	culture = cu:misri
+	religion = rel:sunni
+	interest_group = ig_industrialists
+	ideology = ideology_moderate
+	home_region = STATE_LOWER_EGYPT
+	traits = {
+		persistent
+		direct
+		basic_entrepreneur
+	}
+	executive_usage = {
+		country_trigger = {
+			has_dlc_feature = mp1_content
+		}
+		company_trigger = {
+			is_company_type = company_type:company_misr
+		}
+		earliest_usage_date = 1907.1.1
+		latest_usage_date = 1941.8.13
+	}
+}
+
+REPLACE:DEN_arnold_peter_moller = {
+	first_name = Arnold_Peter
+	last_name = M_Oller
+	dna = dna_arnold_peter_moller
+	historical = yes
+	birth_date = 1876.10.2
+	culture = cu:danish
+	religion = rel:protestant
+	interest_group = ig_industrialists
+	ideology = ideology_moderate
+	home_region = STATE_ZEALAND
+	traits = {
+		dockyard_master
+		innovative
+		direct
+	}
+	executive_usage = {
+		country_trigger = {
+			exists = c:DEN
+			c:DEN ?= THIS
+			has_dlc_feature = mp1_content
+		}
+		company_trigger = {
+			is_company_type = company_type:company_ap_moller
+		}
+		earliest_usage_date = 1904.1.1
+		latest_usage_date = 1965.6.12
+	}
+}

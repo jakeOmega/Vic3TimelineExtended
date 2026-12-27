@@ -1,0 +1,6 @@
+﻿# The 1946 start's own section of the journal: entries about the world after the war. Any of its chains may use it.
+je_group_te_late_start = {
+	context = country
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+	themed = yes
+}

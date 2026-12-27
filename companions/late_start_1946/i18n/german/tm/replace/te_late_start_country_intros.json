@@ -1,0 +1,418 @@
+{
+ "ABU_FLAVOR_TEXT": {
+  "en": "Seven sheikhdoms on the Persian Gulf leave their foreign affairs to Britain by treaty. Cultured pearls from Japan ruined the pearl trade before the war, and most families live by dates, fishing and a little commerce. Oil companies have paid for the right to search, and have found nothing so far. Will the sheikhdoms stay separate if they do?",
+  "de": "Sieben Scheichtümer am Persischen Golf überlassen ihre auswärtigen Angelegenheiten vertraglich Großbritannien. Zuchtperlen aus Japan haben den Perlenhandel schon vor dem Krieg ruiniert, und die meisten Familien leben von Datteln, Fischfang und etwas Handel. Ölgesellschaften haben für das Recht bezahlt, hier zu suchen, und bisher nichts gefunden. Werden die Scheichtümer getrennt bleiben, wenn sie doch fündig werden?"
+ },
+ "AFG_FLAVOR_TEXT": {
+  "en": "Afghanistan stayed neutral in the war and sold its lambskins and wool abroad. King Zahir Shah reigns, and his uncles govern. Britain is preparing to leave India, and Kabul wants a say in the future of the Pashtuns on the other side of the Durand Line. Will that border be drawn again when the British go?",
+  "de": "Afghanistan blieb im Krieg neutral und verkaufte seine Lammfelle und seine Wolle ins Ausland. König Zahir Schah ist das Staatsoberhaupt, doch seine Onkel regieren. Großbritannien bereitet den Abzug aus Indien vor, und Kabul will über die Zukunft der Paschtunen jenseits der Durand-Linie mitreden. Wird diese Grenze neu gezogen, wenn die Briten gehen?"
+ },
+ "ALB_FLAVOR_TEXT": {
+  "en": "Enver Hoxha's partisans took Albania back from the Germans, and in December won an election with only one list. They are sharing out the land of the great estates. Greece claims the south of the country, and Yugoslavia treats its small ally as a junior partner. Can Albania stay its own master?",
+  "de": "Enver Hoxhas Partisanen haben Albanien den Deutschen entrissen und im Dezember eine Wahl gewonnen, bei der nur eine Liste antrat. Nun verteilen sie das Land der großen Güter. Griechenland beansprucht den Süden des Landes, und Jugoslawien behandelt seinen kleinen Verbündeten als Juniorpartner. Kann Albanien sein eigener Herr bleiben?"
+ },
+ "ARA_FLAVOR_TEXT": {
+  "en": "Ibn Saud conquered most of Arabia in thirty years and gave the kingdom his family's name. The war kept away the pilgrims who paid for it, and British and American money filled the gap. In February 1945 he met President Roosevelt aboard a warship. American engineers have opened a refinery on the Gulf, and the oil money is about to come. What will he do with it?",
+  "de": "Ibn Saud eroberte in dreißig Jahren den größten Teil Arabiens und gab dem Königreich den Namen seiner Familie. Der Krieg hielt die Pilger fern, die es finanzierten, und britisches und amerikanisches Geld füllte die Lücke. Im Februar 1945 traf er Präsident Roosevelt an Bord eines Kriegsschiffs. Amerikanische Ingenieure haben am Golf eine Raffinerie in Betrieb genommen, und bald wird das Ölgeld fließen. Was wird er damit anfangen?"
+ },
+ "ARG_FLAVOR_TEXT": {
+  "en": "Argentina sold beef and wheat all through the war and has the gold to show for it. The military government has called an election for February. Colonel Juan Perón is running with the unions behind him, against nearly every other party and the open dislike of the United States. What will he do with the gold if he wins?",
+  "de": "Argentinien verkaufte den ganzen Krieg über Rindfleisch und Weizen und hat nun das Gold, das davon zeugt. Die Militärregierung hat für Februar eine Wahl angesetzt. Oberst Juan Perón tritt mit den Gewerkschaften im Rücken an, gegen fast alle anderen Parteien und die offene Abneigung der Vereinigten Staaten. Was wird er mit dem Gold tun, wenn er gewinnt?"
+ },
+ "AST_FLAVOR_TEXT": {
+  "en": "Japan bombed Darwin and came close to Port Moresby before it was turned back, and Australia has learned that Britain can't always defend it. Ben Chifley's Labor government plans full employment, public works and a great wave of settlers from Britain and Europe. The White Australia policy still shuts out everyone else. Can Australia fill a continent on those terms?",
+  "de": "Japan bombardierte Darwin und kam bis kurz vor Port Moresby, ehe es zurückgeschlagen wurde, und Australien hat gelernt, dass Großbritannien es nicht immer verteidigen kann. Ben Chifleys Labor-Regierung plant Vollbeschäftigung, öffentliche Bauten und eine große Welle von Siedlern aus Großbritannien und Europa. Die Politik des „weißen Australien“ schließt alle anderen weiterhin aus. Lässt sich so ein Kontinent füllen?"
+ },
+ "AUS_FLAVOR_TEXT": {
+  "en": "Austria is a republic again after seven years as part of Germany. Four armies occupy it, but the government elected in November is its own. Leopold Figl's coalition of conservatives and Socialists has to feed the country and persuade the Allies that Austria is a liberated country, not a defeated one. How long will the armies stay?",
+  "de": "Österreich ist nach sieben Jahren als Teil Deutschlands wieder eine Republik. Vier Armeen halten es besetzt, doch die im November gewählte Regierung ist seine eigene. Leopold Figls Koalition aus Konservativen und Sozialisten muss das Land ernähren und die Alliierten davon überzeugen, dass Österreich ein befreites Land ist und kein besiegtes. Wie lange werden die Armeen bleiben?"
+ },
+ "AZB_FLAVOR_TEXT": {
+  "en": "The Democratic Party of Jafar Pishevari took over Tabriz in December, and Soviet troops kept the Iranian army away. The new government says it wants self-rule within Iran. It is giving out land, letting women vote and teaching in Azerbaijani. The Allies' treaty says that the Soviet troops must leave by March 2. Can it last without them?",
+  "de": "Die Demokratische Partei von Dschafar Pischewari übernahm im Dezember Täbris, und sowjetische Truppen hielten die iranische Armee fern. Die neue Regierung erklärt, sie wolle Selbstverwaltung innerhalb Irans. Sie verteilt Land, lässt Frauen wählen und auf Aserbaidschanisch unterrichten. Nach dem Vertrag der Alliierten müssen die sowjetischen Truppen bis zum 2. März abziehen. Kann sie sich ohne sie halten?"
+ },
+ "BEL_FLAVOR_TEXT": {
+  "en": "Belgium was freed quickly, its port at Antwerp could be used at once, and the copper and uranium of the Congo have left it in credit. The shops are filling sooner than in neighboring countries. King Leopold III, who surrendered in 1940 and stayed, is now in Switzerland, and Belgians are split over his return. Can the country agree on its king?",
+  "de": "Belgien wurde schnell befreit, der Hafen von Antwerpen war sofort nutzbar, und Kupfer und Uran aus dem Kongo haben dem Land Guthaben verschafft. Die Läden füllen sich schneller als in den Nachbarländern. König Leopold III., der 1940 kapitulierte und im Land blieb, ist jetzt in der Schweiz, und die Belgier streiten über seine Rückkehr. Kann sich das Land auf seinen König einigen?"
+ },
+ "BHN_FLAVOR_TEXT": {
+  "en": "Bahrain struck oil in 1932, before anyone else on the Arab side of the Gulf, and has a refinery, schools and a hospital to show for it. Pearl diving, which once employed most of its men, is dying out. Sheikh Salman rules with a British adviser at his side, and Iran claims the islands. What will Bahrain live on when its small oil field runs down?",
+  "de": "Bahrain stieß 1932 auf Öl, früher als alle anderen auf der arabischen Seite des Golfs, und hat dafür heute eine Raffinerie, Schulen und ein Krankenhaus. Die Perlentaucherei, die einst die meisten Männer beschäftigte, stirbt aus. Scheich Salman herrscht mit einem britischen Berater an seiner Seite, und Iran beansprucht die Inseln. Wovon wird Bahrain leben, wenn sein kleines Ölfeld versiegt?"
+ },
+ "BHU_FLAVOR_TEXT": {
+  "en": "Bhutan is closed to nearly all foreigners. King Jigme Wangchuck is the second of his line, and a treaty leaves his foreign relations to British India. There are no motor roads, taxes are paid in grain and labor, and serfs work the land of the great houses. When the British leave India, who will Bhutan have to deal with?",
+  "de": "Bhutan ist für fast alle Ausländer verschlossen. König Jigme Wangchuck ist der zweite seiner Dynastie, und ein Vertrag überlässt seine Außenbeziehungen Britisch-Indien. Es gibt keine Autostraßen, Steuern werden in Getreide und Arbeit gezahlt, und Leibeigene bestellen das Land der großen Häuser. Mit wem wird Bhutan es zu tun haben, wenn die Briten Indien verlassen?"
+ },
+ "BOL_FLAVOR_TEXT": {
+  "en": "Bolivia lives by its tin, and three companies own most of it. Major Villarroel took power in 1943 with a group of young officers and the MNR, and has promised rights to the miners and the Indian farmhands. The mine owners, the landlords and the parties of the left all want him gone. Will he last long enough to keep his promises?",
+  "de": "Bolivien lebt von seinem Zinn, und das meiste davon gehört drei Gesellschaften. Major Villarroel kam 1943 mit einer Gruppe junger Offiziere und dem MNR an die Macht und hat den Bergleuten und den indigenen Landarbeitern Rechte versprochen. Die Minenbesitzer, die Grundherren und die Parteien der Linken wollen ihn alle loswerden. Wird er lange genug durchhalten, um seine Versprechen zu erfüllen?"
+ },
+ "BRZ_FLAVOR_TEXT": {
+  "en": "In October the army removed Getúlio Vargas after fifteen years in power. General Dutra won the election that followed and takes office at the end of January, with a new constitution to be written. Brazil sent a division to fight in Italy and is finishing its first great steel works at Volta Redonda. Can it become an industrial country, and stay a democracy?",
+  "de": "Im Oktober setzte die Armee Getúlio Vargas nach fünfzehn Jahren an der Macht ab. General Dutra gewann die folgende Wahl und tritt Ende Januar sein Amt an; eine neue Verfassung muss noch geschrieben werden. Brasilien schickte eine Division nach Italien in den Kampf und vollendet in Volta Redonda sein erstes großes Stahlwerk. Kann es ein Industrieland werden und eine Demokratie bleiben?"
+ },
+ "BUL_FLAVOR_TEXT": {
+  "en": "Bulgaria changed sides in September 1944, when the Red Army crossed the border. Its king, Simeon II, is eight years old, and the Fatherland Front rules with the Communists in the chief posts. Much of the old leadership was shot last year. The opposition stayed out of the November election and still speaks up. How long will it be allowed to?",
+  "de": "Bulgarien wechselte im September 1944 die Seiten, als die Rote Armee die Grenze überschritt. Sein König, Simeon II., ist acht Jahre alt, und die Vaterlandsfront regiert mit Kommunisten auf den wichtigsten Posten. Ein großer Teil der alten Führung wurde letztes Jahr erschossen. Die Opposition blieb der Novemberwahl fern und meldet sich noch immer zu Wort. Wie lange wird man sie lassen?"
+ },
+ "BUR_FLAVOR_TEXT": {
+  "en": "Armies fought their way across Burma twice, and its railways, oil wells and river boats are wrecked. The British governor is back from exile with a plan for three years of direct rule. Aung San, who fought beside the Japanese and then against them, leads a movement that won't wait so long. The hill peoples want promises of their own. Can Burma be one country?",
+  "de": "Zweimal kämpften sich Armeen durch Burma, und seine Eisenbahnen, Ölquellen und Flussschiffe sind zerstört. Der britische Gouverneur ist mit einem Plan für drei Jahre direkter Herrschaft aus dem Exil zurück. Aung San, der erst an der Seite der Japaner und dann gegen sie kämpfte, führt eine Bewegung, die nicht so lange warten will. Die Bergvölker verlangen eigene Zusagen. Kann Burma ein einziges Land sein?"
+ },
+ "CAN_FLAVOR_TEXT": {
+  "en": "Canada put more than a million people in uniform and built factories it did not have in 1939. Mackenzie King, prime minister for most of the past twenty-five years, now has to find them homes and work. Britain can no longer pay in dollars for Canadian wheat, and the United States is close and rich. Which of the two will Canada lean on?",
+  "de": "Kanada steckte mehr als eine Million Menschen in Uniform und baute Fabriken, die es 1939 noch nicht gab. Mackenzie King, in den letzten fünfundzwanzig Jahren meist Premierminister, muss ihnen nun Wohnungen und Arbeit verschaffen. Großbritannien kann kanadischen Weizen nicht mehr in Dollar bezahlen, und die Vereinigten Staaten sind nah und reich. An wen von beiden wird sich Kanada anlehnen?"
+ },
+ "CEY_FLAVOR_TEXT": {
+  "en": "Every adult in Ceylon has had the vote since 1931, and its ministers already run most home affairs. A British commission has drawn up a constitution with more self-government, and D. S. Senanayake is asking London for full dominion status. Tea and rubber earn the money. Tamils in the north and on the tea estates fear a Sinhalese majority. Will independence bring them in?",
+  "de": "Auf Ceylon haben seit 1931 alle Erwachsenen das Wahlrecht, und die Minister des Landes führen die meisten inneren Angelegenheiten bereits selbst. Eine britische Kommission hat eine Verfassung mit mehr Selbstverwaltung entworfen, und D. S. Senanayake verlangt von London den vollen Dominion-Status. Tee und Kautschuk bringen das Geld ein. Die Tamilen im Norden und auf den Teeplantagen fürchten eine singhalesische Mehrheit. Wird die Unabhängigkeit sie einbeziehen?"
+ },
+ "CHI_FLAVOR_TEXT": {
+  "en": "China has won the war it began fighting in 1937, at a cost of many millions of dead. Chiang Kai-shek's Nationalists hold the big cities and the Communists much of the northern countryside. An American envoy, General Marshall, is working for a truce, and the paper money buys less every week. Will China be rebuilt, or fight itself?",
+  "de": "China hat den Krieg gewonnen, in dem es seit 1937 kämpfte, und viele Millionen Tote zu beklagen. Chiang Kai-sheks Nationalisten halten die großen Städte, die Kommunisten weite Teile des ländlichen Nordens. Ein amerikanischer Gesandter, General Marshall, bemüht sich um einen Waffenstillstand, und das Papiergeld ist jede Woche weniger wert. Wird China wieder aufgebaut oder gegen sich selbst kämpfen?"
+ },
+ "CHL_FLAVOR_TEXT": {
+  "en": "Chile sells copper and nitrates, mostly to the United States, and their price decides its budget. The Radicals have governed since 1938, and their development corporation is building power stations and planning a steel works. President Ríos is gravely ill, and the Radicals, Socialists and Communists who elected him are quarreling. Who will hold them together?",
+  "de": "Chile verkauft Kupfer und Salpeter, vor allem an die Vereinigten Staaten, und deren Preis bestimmt seinen Haushalt. Die Radikalen regieren seit 1938, und ihre Entwicklungsgesellschaft baut Kraftwerke und plant ein Stahlwerk. Präsident Ríos ist schwer krank, und die Radikalen, Sozialisten und Kommunisten, die ihn gewählt haben, sind zerstritten. Wer wird sie zusammenhalten?"
+ },
+ "CLM_FLAVOR_TEXT": {
+  "en": "Liberals have held the presidency of Colombia since 1930, but President López resigned last summer and a caretaker sits in his place. The country votes in May, and the party has two candidates, because Jorge Eliécer Gaitán will not stand aside. Coffee pays for nearly everything Colombia buys abroad. Can the Liberals keep power while they are divided?",
+  "de": "Seit 1930 stellen die Liberalen den Präsidenten Kolumbiens, doch Präsident López trat letzten Sommer zurück, und ein Übergangspräsident sitzt auf seinem Platz. Im Mai wird gewählt, und die Partei hat zwei Kandidaten, weil Jorge Eliécer Gaitán nicht beiseitetreten will. Kaffee bezahlt fast alles, was Kolumbien im Ausland kauft. Können die Liberalen die Macht behalten, solange sie gespalten sind?"
+ },
+ "COS_FLAVOR_TEXT": {
+  "en": "President Picado governs Costa Rica with an unusual alliance: the followers of his predecessor, Calderón, the Communist unions and the blessing of the Catholic archbishop. It gave the country social insurance and a labor code. The opposition says that the election of 1944 was stolen, and is preparing for the next one in 1948. Will both sides accept the result?",
+  "de": "Präsident Picado regiert Costa Rica mit einem ungewöhnlichen Bündnis: den Anhängern seines Vorgängers Calderón, den kommunistischen Gewerkschaften und dem Segen des katholischen Erzbischofs. Es gab dem Land eine Sozialversicherung und ein Arbeitsgesetzbuch. Die Opposition sagt, die Wahl von 1944 sei gestohlen worden, und bereitet sich auf die nächste im Jahr 1948 vor. Werden beide Seiten das Ergebnis anerkennen?"
+ },
+ "CUB_FLAVOR_TEXT": {
+  "en": "Sugar is most of what Cuba sells, and the United States buys it at a price settled in Washington. President Grau was elected in 1944 on a promise of honest government, and the unions and armed gangs that support his party want their share. Fulgencio Batista, who ruled before him, is living abroad. Can Cuba's constitution of 1940 be made to work?",
+  "de": "Kuba verkauft vor allem Zucker, und die Vereinigten Staaten kaufen ihn zu einem Preis, der in Washington festgelegt wird. Präsident Grau wurde 1944 gewählt, weil er eine ehrliche Regierung versprach, und die Gewerkschaften und bewaffneten Banden, die seine Partei stützen, wollen ihren Anteil. Fulgencio Batista, der vor ihm herrschte, lebt im Ausland. Lässt sich Kubas Verfassung von 1940 mit Leben füllen?"
+ },
+ "CZH_FLAVOR_TEXT": {
+  "en": "Edvard Beneš is president of Czechoslovakia again. He governs with a National Front of all the legal parties, the Communists among them, which has taken the banks, the mines and the big factories into public ownership. Some three million Germans are being expelled, and a free election is due this year. Can one country keep friends in both Moscow and the West?",
+  "de": "Edvard Beneš ist wieder Präsident der Tschechoslowakei. Er regiert mit einer Nationalen Front aller zugelassenen Parteien, darunter die Kommunisten, die Banken, Bergwerke und große Fabriken in öffentliches Eigentum überführt hat. Rund drei Millionen Deutsche werden ausgewiesen, und in diesem Jahr steht eine freie Wahl an. Kann ein Land zugleich Freunde in Moskau und im Westen haben?"
+ },
+ "DEI_FLAVOR_TEXT": {
+  "en": "The Dutch have come back to the Indies behind British and Australian troops. They hold the outer islands and a few ports on Java, while most of Java and Sumatra follows the republic that Sukarno declared in August. The governor, Hubertus van Mook, is ready to offer a place in a commonwealth. Can the Dutch keep the Indies by talking, or only by force?",
+  "de": "Die Niederländer sind hinter britischen und australischen Truppen nach Niederländisch-Indien zurückgekehrt. Sie halten die äußeren Inseln und einige Häfen auf Java, während der größte Teil Javas und Sumatras der Republik folgt, die Sukarno im August ausgerufen hat. Der Gouverneur, Hubertus van Mook, ist bereit, einen Platz in einer Staatengemeinschaft anzubieten. Können sie ihre Kolonie durch Verhandlungen behalten oder nur mit Gewalt?"
+ },
+ "DEN_FLAVOR_TEXT": {
+  "en": "Denmark came out of the occupation with its farms and towns almost whole. It has butter and bacon to sell and needs Britain to pay a fair price for them. More than two hundred thousand German refugees are in its camps, and some Danes want South Schleswig back. Neutrality did not save the country in 1940. What will protect it now?",
+  "de": "Dänemark hat die Besatzung mit fast unversehrten Höfen und Städten überstanden. Es hat Butter und Speck zu verkaufen und braucht dafür einen fairen Preis von Großbritannien. Mehr als zweihunderttausend deutsche Flüchtlinge sitzen in seinen Lagern, und manche Dänen wollen Südschleswig zurück. Die Neutralität hat das Land 1940 nicht gerettet. Was wird es jetzt schützen?"
+ },
+ "DOM_FLAVOR_TEXT": {
+  "en": "Rafael Trujillo has ruled the Dominican Republic since 1930 and has given its capital his own name. A large part of the country's business belongs to him and his family. Cuba, Guatemala and Venezuela shelter the people he has driven out, and he keeps an army large enough to meet them. How long can he hold on while dictators fall around him?",
+  "de": "Rafael Trujillo beherrscht die Dominikanische Republik seit 1930 und hat ihrer Hauptstadt seinen eigenen Namen gegeben. Ein großer Teil der Wirtschaft des Landes gehört ihm und seiner Familie. Kuba, Guatemala und Venezuela gewähren den Menschen Zuflucht, die er vertrieben hat, und er hält eine Armee, die groß genug ist, um ihnen entgegenzutreten. Wie lange kann er sich halten, während um ihn herum die Diktatoren stürzen?"
+ },
+ "ECU_FLAVOR_TEXT": {
+  "en": "Ecuador lost a war to Peru in 1941 and signed away most of the Amazon land it claimed at Rio the next year. A rising in 1944 brought back President Velasco Ibarra, who has since fallen out with the left that carried him in and with the constitution it wrote. Can he govern without them?",
+  "de": "Ecuador verlor 1941 einen Krieg gegen Peru und verzichtete im Jahr darauf in Rio auf den größten Teil des Amazonasgebiets, das es beanspruchte. Ein Aufstand brachte 1944 Präsident Velasco Ibarra zurück, der sich seither mit der Linken, die ihn an die Macht getragen hat, ebenso überworfen hat wie mit der Verfassung, die sie schrieb. Kann er ohne sie regieren?"
+ },
+ "EGY_FLAVOR_TEXT": {
+  "en": "Egypt housed and supplied the armies that fought in its desert, and Britain owes it hundreds of millions of pounds. A treaty of 1936 still keeps British troops in Cairo and along the canal, and Egypt has just asked for a new one. King Farouk picks his own ministers, and most farming families have little land or none. Who will get the British out first, the king or the street?",
+  "de": "Ägypten beherbergte und versorgte die Armeen, die in seiner Wüste kämpften, und Großbritannien schuldet ihm Hunderte Millionen Pfund. Nach einem Vertrag von 1936 stehen noch immer britische Truppen in Kairo und am Kanal, und Ägypten hat gerade einen neuen verlangt. König Faruk sucht sich seine Minister selbst aus, und die meisten Bauernfamilien haben wenig oder gar kein Land. Wer wird die Briten zuerst hinausbringen, der König oder die Straße?"
+ },
+ "ELS_FLAVOR_TEXT": {
+  "en": "Coffee grows on the hillsides of El Salvador, and a few families own most of it. A general strike brought down the dictator Martínez in 1944, but another general, Castaneda Castro, was elected last year without a real opponent. Some of the younger officers want reform. Will the coffee planters allow any?",
+  "de": "An den Hängen El Salvadors wächst Kaffee, und das meiste davon gehört einigen wenigen Familien. Ein Generalstreik stürzte 1944 den Diktator Martínez, doch letztes Jahr wurde mit Castaneda Castro wieder ein General gewählt, ohne ernsthaften Gegner. Einige der jüngeren Offiziere wollen Reformen. Werden die Kaffeepflanzer welche zulassen?"
+ },
+ "EOT_FLAVOR_TEXT": {
+  "en": "Emir Abdullah has ruled Transjordan under a British mandate since 1921. Britain pays for his Arab Legion, one of the best trained armies in the Arab world, and British officers command it. He expects independence as the reward for his loyalty in the war, and his ambitions reach to Syria and Palestine. How far will Britain let him go?",
+  "de": "Emir Abdullah herrscht seit 1921 unter britischem Mandat über Transjordanien. Großbritannien bezahlt seine Arabische Legion, eine der am besten ausgebildeten Armeen der arabischen Welt, und britische Offiziere befehligen sie. Er erwartet die Unabhängigkeit als Lohn für seine Treue im Krieg, und sein Ehrgeiz reicht bis nach Syrien und Palästina. Wie weit wird Großbritannien ihn gehen lassen?"
+ },
+ "ETH_FLAVOR_TEXT": {
+  "en": "Haile Selassie has been back on his throne since 1941, when British and Ethiopian troops drove the Italians out. He is building ministries, courts and an army for a country that still lives by its harvests. Ethiopia has no port of its own, and claims Eritrea, which Britain has governed since the Italians lost it. Will the emperor get his coast?",
+  "de": "Haile Selassie sitzt seit 1941 wieder auf seinem Thron, als britische und äthiopische Truppen die Italiener vertrieben. Er baut Ministerien, Gerichte und eine Armee für ein Land auf, das noch immer von seinen Ernten lebt. Äthiopien hat keinen eigenen Hafen und beansprucht Eritrea, das Großbritannien regiert, seit die Italiener es verloren haben. Wird der Kaiser seine Küste bekommen?"
+ },
+ "FIN_FLAVOR_TEXT": {
+  "en": "Finland fought the Soviet Union twice and was never occupied. It has lost a tenth of its land, has some four hundred thousand people to resettle, and owes Moscow reparations in ships and machines. President Mannerheim is in poor health, and Prime Minister Paasikivi believes that Finland's safety lies in Moscow's trust. How much will that trust cost?",
+  "de": "Finnland kämpfte zweimal gegen die Sowjetunion und wurde nie besetzt. Es hat ein Zehntel seines Landes verloren, muss rund vierhunderttausend Menschen neu ansiedeln und schuldet Moskau Reparationen in Schiffen und Maschinen. Präsident Mannerheim ist bei schlechter Gesundheit, und Ministerpräsident Paasikivi glaubt, dass Finnlands Sicherheit in Moskaus Vertrauen liegt. Wie viel wird dieses Vertrauen kosten?"
+ },
+ "FRA_FLAVOR_TEXT": {
+  "en": "Charles de Gaulle heads a provisional government of Communists, Socialists and Christian Democrats, and quarrels with them while an assembly writes a new constitution. Bread is rationed again, and the big banks now belong to the state. Vietnam has declared its independence, and a rising in Algeria last May was put down with thousands of dead. Will France keep its empire, and at what price?",
+  "de": "Charles de Gaulle steht an der Spitze einer provisorischen Regierung aus Kommunisten, Sozialisten und Christdemokraten und streitet mit ihnen, während eine Versammlung eine neue Verfassung schreibt. Brot ist wieder rationiert, und die großen Banken gehören jetzt dem Staat. Vietnam hat seine Unabhängigkeit erklärt, und ein Aufstand in Algerien wurde letzten Mai niedergeschlagen, mit Tausenden von Toten. Wird Frankreich sein Reich behalten, und zu welchem Preis?"
+ },
+ "GBR_FLAVOR_TEXT": {
+  "en": "Britain has won the war and can hardly pay for the peace. An American loan is meant to see it through while Clement Attlee's Labour government brings in a national health service and takes over coal, the railways and steel. India has been promised its freedom, and Palestine is close to revolt. How much of the empire can Britain keep, and does it want to?",
+  "de": "Großbritannien hat den Krieg gewonnen und kann den Frieden kaum bezahlen. Eine amerikanische Anleihe soll ihm darüber hinweghelfen, während Clement Attlees Labour-Regierung einen staatlichen Gesundheitsdienst einführt und Kohle, Eisenbahnen und Stahl übernimmt. Indien ist die Freiheit versprochen, und Palästina steht kurz vor dem Aufstand. Wie viel vom Reich kann Großbritannien behalten, und will es das überhaupt?"
+ },
+ "GENERIC_FLAVOR_TEXT": {
+  "en": "The war that ended in 1945 brought down governments and empires in every part of the world. New countries are being founded, old ones are looking for protectors, and the victors no longer agree with one another. Where will this country stand among them?",
+  "de": "Der Krieg, der 1945 endete, hat in allen Teilen der Welt Regierungen und Reiche zu Fall gebracht. Neue Länder werden gegründet, alte suchen Beschützer, und die Sieger sind sich nicht mehr einig. Wo wird dieses Land unter ihnen stehen?"
+ },
+ "GFR_FLAVOR_TEXT": {
+  "en": "The smallest of Germany's three western zones runs along the Rhine from the Palatinate to the Swiss border, and takes in the Saar. France lives off its food, takes its coal and timber, and objects to every plan that would make one Germany again. The towns are hungry. Will the French Zone be kept apart, or join the others?",
+  "de": "Die kleinste der drei westlichen Zonen Deutschlands zieht sich am Rhein entlang von der Pfalz bis zur Schweizer Grenze und schließt die Saar ein. Frankreich lebt von ihren Nahrungsmitteln, nimmt ihre Kohle und ihr Holz und widersetzt sich jedem Plan, der wieder ein einziges Deutschland schaffen würde. Die Städte hungern. Wird die Französische Zone für sich bleiben oder sich den anderen anschließen?"
+ },
+ "GRE_FLAVOR_TEXT": {
+  "en": "Famine and occupation killed hundreds of thousands of Greeks, and in December 1944 the government and the Communist-led resistance fought each other in Athens. British troops now keep the peace and Britain pays the bills. An election is planned for March. Armed royalists hunt the old partisans in the villages, and some have gone back to the mountains. Can a second war be stopped?",
+  "de": "Hunger und Besatzung töteten Hunderttausende Griechen, und im Dezember 1944 kämpften in Athen die Regierung und der kommunistisch geführte Widerstand gegeneinander. Jetzt sichern britische Truppen den Frieden, und Großbritannien zahlt die Rechnungen. Für März ist eine Wahl geplant. Bewaffnete Royalisten jagen die alten Partisanen in den Dörfern, und manche sind in die Berge zurückgekehrt. Lässt sich ein zweiter Krieg verhindern?"
+ },
+ "GSV_FLAVOR_TEXT": {
+  "en": "The Soviet Zone is the east of what is left of Germany, with Berlin in the middle of it. The great estates were broken up last autumn, and Soviet crews are taking factories apart for reparations. The Communists are pressing the Social Democrats to join them in one party. Will this be part of a united Germany, or a country of its own?",
+  "de": "Die Sowjetische Zone ist der Osten dessen, was von Deutschland übrig ist, mit Berlin in ihrer Mitte. Die großen Güter wurden letzten Herbst aufgeteilt, und sowjetische Trupps bauen Fabriken als Reparationen ab. Die Kommunisten drängen die Sozialdemokraten, sich mit ihnen in einer Partei zu vereinen. Wird dies ein Teil eines geeinten Deutschlands oder ein eigenes Land?"
+ },
+ "GUA_FLAVOR_TEXT": {
+  "en": "Guatemala threw out its dictators in 1944, and a teacher, Juan José Arévalo, is president under a new constitution. He wants schools, social insurance and a labor code. The United Fruit Company grows the country's bananas and has a hand in its railway and its chief port. How far can reform go before it meets the company?",
+  "de": "Guatemala jagte 1944 seine Diktatoren davon, und ein Lehrer, Juan José Arévalo, ist nun Präsident unter einer neuen Verfassung. Er will Schulen, eine Sozialversicherung und ein Arbeitsgesetzbuch. Die United Fruit Company baut die Bananen des Landes an und hat bei seiner Eisenbahn und seinem wichtigsten Hafen die Hand im Spiel. Wie weit kann die Reform gehen, bevor sie auf die Gesellschaft stößt?"
+ },
+ "GUK_FLAVOR_TEXT": {
+  "en": "The British Zone has the Ruhr, with its coal and steel, and some of the most heavily bombed cities in Europe. It can't feed itself, and Britain, which rations food at home, is paying for German bread. Social Democrats and the new Christian Democrats are getting ready for the first elections. Who will own the Ruhr, and what will it be allowed to make?",
+  "de": "Zur Britischen Zone gehören das Ruhrgebiet mit seiner Kohle und seinem Stahl und einige der am schwersten zerbombten Städte Europas. Sie kann sich nicht selbst ernähren, und Großbritannien, das daheim Lebensmittel rationiert, bezahlt das deutsche Brot. Sozialdemokraten und die neuen Christdemokraten bereiten sich auf die ersten Wahlen vor. Wem wird das Ruhrgebiet gehören, und was wird es herstellen dürfen?"
+ },
+ "GUS_FLAVOR_TEXT": {
+  "en": "The American Zone holds Bavaria, Hesse and the north of Württemberg and Baden. The Army governs through German ministers it appointed, and the first towns elect their councils this month. The trial of the Nazi leaders opened at Nuremberg in November. Food and housing are short, and trains of expelled Germans arrive from the east. When will Germans govern themselves again?",
+  "de": "Die Amerikanische Zone umfasst Bayern, Hessen und den Norden Württembergs und Badens. Die Armee regiert durch deutsche Minister, die sie ernannt hat, und in diesem Monat wählen die ersten Gemeinden ihre Räte. Im November begann in Nürnberg der Prozess gegen die Führer der Nazis. Lebensmittel und Wohnraum sind knapp, und aus dem Osten treffen Züge mit vertriebenen Deutschen ein. Wann werden sich die Deutschen wieder selbst regieren?"
+ },
+ "HAI_FLAVOR_TEXT": {
+  "en": "President Lescot governs Haiti with a small light-skinned elite and has extended his own term. During the war farmers were driven off their land for rubber plantations that have since failed. Students in Port-au-Prince are calling for his resignation in their newspaper. Will the army stand by him?",
+  "de": "Präsident Lescot regiert Haiti mit einer kleinen hellhäutigen Elite und hat seine eigene Amtszeit verlängert. Im Krieg wurden Bauern für Kautschukplantagen von ihrem Land vertrieben, die inzwischen gescheitert sind. Studenten in Port-au-Prince fordern in ihrer Zeitung seinen Rücktritt. Wird die Armee zu ihm stehen?"
+ },
+ "HND_FLAVOR_TEXT": {
+  "en": "Britain has said that India will govern itself, and has not settled to whom it will hand over. The Congress wants one country. Muhammad Ali Jinnah's Muslim League wants Pakistan, and has just won every Muslim seat in the central assembly. A famine killed millions in Bengal in 1943, and food is short again. Will India be one country or two?",
+  "de": "Großbritannien hat erklärt, dass Indien sich selbst regieren wird, aber nicht entschieden, wem es die Macht übergibt. Der Kongress will ein einziges Land. Muhammad Ali Jinnahs Muslimliga will Pakistan und hat gerade jeden muslimischen Sitz in der Zentralversammlung gewonnen. In Bengalen tötete 1943 eine Hungersnot Millionen, und wieder ist die Nahrung knapp. Wird Indien ein Land sein oder zwei?"
+ },
+ "HON_FLAVOR_TEXT": {
+  "en": "Tiburcio Carías has been president of Honduras since 1933 and has twice had his term extended without an election. American banana companies own the plantations and railways of the north coast. His opponents are in prison or abroad, and two neighboring countries have just removed dictators of their own. Can Carías outlast them?",
+  "de": "Tiburcio Carías ist seit 1933 Präsident von Honduras, und zweimal wurde seine Amtszeit ohne Wahl verlängert. Amerikanische Bananengesellschaften besitzen die Plantagen und Eisenbahnen der Nordküste. Seine Gegner sitzen im Gefängnis oder leben im Ausland, und zwei Nachbarländer haben gerade ihre eigenen Diktatoren abgesetzt. Kann Carías sie überdauern?"
+ },
+ "HUN_FLAVOR_TEXT": {
+  "en": "The Smallholders won a free election in Hungary in November with 57 percent of the vote. The Red Army is still in the country, the Communists sit in the government, and reparations have to be paid. The throne is empty and a republic is expected. The pengő loses value by the day. Will the election still count when the money is worth nothing?",
+  "de": "Die Kleinlandwirte gewannen im November in Ungarn eine freie Wahl mit 57 Prozent der Stimmen. Die Rote Armee steht noch immer im Land, die Kommunisten sitzen in der Regierung, und Reparationen sind zu zahlen. Der Thron ist leer, und man erwartet die Republik. Der Pengő verliert täglich an Wert. Wird die Wahl noch zählen, wenn das Geld nichts mehr wert ist?"
+ },
+ "ICL_FLAVOR_TEXT": {
+  "en": "Iceland ended its union with Denmark in 1944 and became a republic while American troops were guarding it. Their bases brought roads, work and savings, which the government is spending on new trawlers. Washington has asked to keep bases here for the long term. What should a country of 130,000 people with no army answer?",
+  "de": "Island beendete 1944 seine Union mit Dänemark und wurde Republik, während amerikanische Truppen es bewachten. Deren Stützpunkte brachten Straßen, Arbeit und Ersparnisse, die die Regierung nun für neue Trawler ausgibt. Washington möchte hier langfristig Stützpunkte behalten. Was soll ein Land mit 130.000 Einwohnern und ohne Armee antworten?"
+ },
+ "IDN_FLAVOR_TEXT": {
+  "en": "Sukarno and Hatta declared Indonesia independent two days after Japan surrendered. The republic holds most of Java and Sumatra with an army of young volunteers, and no other country has recognized it. In November they fought the British for three weeks at Surabaya. Prime Minister Sjahrir wants to talk, and many of the fighters don't. What will the Dutch agree to?",
+  "de": "Sukarno und Hatta erklärten Indonesien zwei Tage nach der Kapitulation Japans für unabhängig. Die Republik hält mit einer Armee junger Freiwilliger den größten Teil Javas und Sumatras, und kein anderes Land hat sie anerkannt. Im November kämpften sie bei Surabaya drei Wochen lang gegen die Briten. Ministerpräsident Sjahrir will verhandeln, viele der Kämpfer wollen es nicht. Worauf werden sich die Niederländer einlassen?"
+ },
+ "IMO_FLAVOR_TEXT": {
+  "en": "The interior of Oman obeys an Imam, Muhammad al-Khalili, chosen by the scholars and tribal leaders of the Ibadi faith. The Treaty of Seeb of 1920 keeps the Sultan in Muscat out of its affairs. The tribes live by dates and herding. The Sultan has given an oil company leave to search here without asking the Imam. Can the Imamate keep both of them out?",
+  "de": "Das Innere Omans gehorcht einem Imam, Muhammad al-Chalili, den die Gelehrten und Stammesführer des ibaditischen Glaubens gewählt haben. Der Vertrag von Sib von 1920 hält den Sultan in Maskat aus seinen Angelegenheiten heraus. Die Stämme leben von Datteln und Viehzucht. Der Sultan hat einer Ölgesellschaft erlaubt, hier zu suchen, ohne den Imam zu fragen. Kann das Imamat beide fernhalten?"
+ },
+ "INC_FLAVOR_TEXT": {
+  "en": "The French came back to Saigon behind British troops, and mean to rule Indochina as a federation under their own high commissioner. In Hanoi Ho Chi Minh has declared Vietnam independent. The rice fields and rubber estates of the south need workers and peace. Will France talk to Hanoi, or send an army?",
+  "de": "Die Franzosen sind hinter britischen Truppen nach Saigon zurückgekehrt und wollen Indochina als Föderation unter ihrem eigenen Hochkommissar regieren. In Hanoi hat Ho Chi Minh Vietnam für unabhängig erklärt. Die Reisfelder und Kautschukplantagen des Südens brauchen Arbeiter und Frieden. Wird Frankreich mit Hanoi reden oder eine Armee schicken?"
+ },
+ "IRE_FLAVOR_TEXT": {
+  "en": "Ireland stayed neutral in the war, and has few friends among the victors. Éamon de Valera has governed since 1932 on the promise of full independence and an end to partition. The farms can't employ everyone, and tens of thousands of people leave each year to work in Britain. Can Ireland give them a reason to stay?",
+  "de": "Irland blieb im Krieg neutral und hat unter den Siegern wenige Freunde. Éamon de Valera regiert seit 1932 mit dem Versprechen voller Unabhängigkeit und eines Endes der Teilung. Die Höfe können nicht alle beschäftigen, und jedes Jahr gehen Zehntausende zum Arbeiten nach Großbritannien. Kann Irland ihnen einen Grund zum Bleiben geben?"
+ },
+ "IRQ_FLAVOR_TEXT": {
+  "en": "Iraq's king is ten years old, and his uncle Abd al-Ilah rules for him. In 1941 a British army removed a government that leaned toward Germany, and British air bases are still here. The sheikhs own most of the land, oil from Kirkuk pays for the state, and Mustafa Barzani's Kurdish rebels have crossed into Iran. Will Iraqis put up with the British for much longer?",
+  "de": "Iraks König ist zehn Jahre alt, und sein Onkel Abd al-Ilah herrscht für ihn. 1941 setzte eine britische Armee eine Regierung ab, die Deutschland zuneigte, und noch immer gibt es hier britische Luftwaffenstützpunkte. Den Scheichs gehört der größte Teil des Landes, das Öl von Kirkuk bezahlt den Staat, und Mustafa Barzanis kurdische Rebellen sind nach Iran hinübergegangen. Werden die Iraker die Briten noch lange dulden?"
+ },
+ "ITA_FLAVOR_TEXT": {
+  "en": "Italy lost the war, changed sides and became its battlefield. Alcide De Gasperi leads a cabinet of the parties that resisted Fascism, Communists and Catholics together. This year Italians, women now among the voters, will choose between the king and a republic. A peace treaty will settle Trieste, the colonies and the fleet. What will Italy have left?",
+  "de": "Italien verlor den Krieg, wechselte die Seiten und wurde zum Schlachtfeld. Alcide De Gasperi führt ein Kabinett der Parteien, die dem Faschismus widerstanden, Kommunisten und Katholiken gemeinsam. In diesem Jahr werden die Italiener, erstmals auch die Frauen, zwischen dem König und einer Republik wählen. Ein Friedensvertrag wird über Triest, die Kolonien und die Flotte entscheiden. Was wird Italien bleiben?"
+ },
+ "JAP_FLAVOR_TEXT": {
+  "en": "Japan has surrendered, lost its empire and is governed under the orders of General MacArthur. Its cities are burnt out, two of them by atomic bombs, and food is short. This New Year's Day the emperor has told the nation that he is not a god. The Americans want a new constitution and no army. What kind of country will be left when they go?",
+  "de": "Japan hat kapituliert, sein Reich verloren und wird nach den Befehlen General MacArthurs regiert. Seine Städte sind ausgebrannt, zwei davon durch Atombomben, und die Nahrung ist knapp. An diesem Neujahrstag hat der Kaiser der Nation erklärt, dass er kein Gott ist. Die Amerikaner wollen eine neue Verfassung und keine Armee. Was für ein Land wird übrig sein, wenn sie gehen?"
+ },
+ "KUR_FLAVOR_TEXT": {
+  "en": "In Mahabad, in the northwest of Iran, Qazi Muhammad and his Kurdish Democratic Party are about to proclaim a republic. Mustafa Barzani has brought his fighters from Iraq, and the tribal chiefs supply the rest of the army. The Soviet Union has promised help, and its troops are due to leave Iran by March 2. Can a Kurdish state live without them?",
+  "de": "In Mahabad im Nordwesten Irans stehen Qazi Muhammad und seine Kurdische Demokratische Partei kurz davor, eine Republik auszurufen. Mustafa Barzani hat seine Kämpfer aus dem Irak mitgebracht, und die Stammesführer stellen den Rest der Armee. Die Sowjetunion hat Hilfe versprochen, doch ihre Truppen sollen Iran bis zum 2. März verlassen. Kann ein kurdischer Staat ohne sie leben?"
+ },
+ "KUW_FLAVOR_TEXT": {
+  "en": "Kuwait has known since 1938 that it sits on a great oil field. The war stopped the work and the wells were sealed, but the first cargo is expected this year. Sheikh Ahmad rules with the merchant families, whose elected council he closed in 1939. The town still lives behind a wall by shipping and trade. Who will share in the oil?",
+  "de": "Kuwait weiß seit 1938, dass es auf einem großen Ölfeld sitzt. Der Krieg unterbrach die Arbeit, und die Bohrlöcher wurden versiegelt, doch noch in diesem Jahr wird die erste Ladung erwartet. Scheich Ahmad herrscht zusammen mit den Kaufmannsfamilien, deren gewählten Rat er 1939 auflöste. Die Stadt lebt noch immer hinter einer Mauer, von Schifffahrt und Handel. Wer wird am Öl teilhaben?"
+ },
+ "LAO_FLAVOR_TEXT": {
+  "en": "When Japan surrendered, the princes and officials of the Lao Issara declared Laos independent and removed the king, who wanted the French to return. They govern from Vientiane with few soldiers and little money. The French are already back in the south. Can Laos stay free without a friend?",
+  "de": "Als Japan kapitulierte, erklärten die Prinzen und Beamten der Lao Issara Laos für unabhängig und setzten den König ab, der die Rückkehr der Franzosen wünschte. Sie regieren von Vientiane aus mit wenigen Soldaten und wenig Geld. Im Süden sind die Franzosen bereits zurück. Kann Laos ohne einen Freund frei bleiben?"
+ },
+ "LEB_FLAVOR_TEXT": {
+  "en": "Lebanon ended the French mandate in 1943, and French troops have still not left. By an unwritten pact its religions share the offices of state: the president is a Maronite Christian and the prime minister a Sunni Muslim. Beirut has the port, the banks and the schools of the region. Will the pact hold if its neighbors go to war?",
+  "de": "Der Libanon beendete 1943 das französische Mandat, und noch immer sind die französischen Truppen nicht abgezogen. Nach einem ungeschriebenen Pakt teilen sich seine Religionen die Staatsämter: Der Präsident ist maronitischer Christ, der Ministerpräsident sunnitischer Muslim. Beirut hat den Hafen, die Banken und die Schulen der Region. Wird der Pakt halten, wenn die Nachbarn in den Krieg ziehen?"
+ },
+ "LIB_FLAVOR_TEXT": {
+  "en": "Liberia was founded by Black Americans, many of them freed from slavery, and their descendants in the True Whig Party have governed it since 1878. Rubber from the Firestone plantations pays most of its bills. President Tubman is opening the country to foreign companies, and the vote to men of the interior who pay tax on their huts. How far will he let the interior into the government?",
+  "de": "Liberia wurde von schwarzen Amerikanern gegründet, viele von ihnen aus der Sklaverei befreit, und ihre Nachfahren in der True Whig Party regieren es seit 1878. Der Kautschuk der Firestone-Plantagen bezahlt die meisten Rechnungen. Präsident Tubman öffnet das Land für ausländische Unternehmen und das Wahlrecht für Männer aus dem Landesinneren, die Steuern auf ihre Hütten zahlen. Wie weit wird er das Landesinnere an der Regierung beteiligen?"
+ },
+ "LUX_FLAVOR_TEXT": {
+  "en": "The battle of the Ardennes wrecked the north of Luxembourg a year ago, and many of the young men forced into the German army are still missing. The steel works are whole. The grand duchess is home, neutrality has failed twice, and a customs union with Belgium and the Netherlands has been signed. Where should so small a country look for safety?",
+  "de": "Die Ardennenschlacht hat vor einem Jahr den Norden Luxemburgs verwüstet, und viele der jungen Männer, die in die deutsche Armee gezwungen wurden, werden noch vermisst. Die Stahlwerke sind unversehrt. Die Großherzogin ist wieder daheim, die Neutralität ist zweimal gescheitert, und eine Zollunion mit Belgien und den Niederlanden ist unterzeichnet. Wo soll ein so kleines Land Sicherheit suchen?"
+ },
+ "MEX_FLAVOR_TEXT": {
+  "en": "Mexico took over its oil in 1938 and has shared out much of its farmland among the villages. The war brought orders for its mines and mills and sent workers north to American farms. In July the ruling party's candidate, Miguel Alemán, stands for president with a plan for industry. Will the villages share in what it earns?",
+  "de": "Mexiko übernahm 1938 sein Öl und hat einen großen Teil seines Ackerlands unter den Dörfern aufgeteilt. Der Krieg brachte Aufträge für Bergwerke und Fabriken und schickte Arbeiter nach Norden auf amerikanische Farmen. Im Juli tritt Miguel Alemán, der Kandidat der Regierungspartei, mit einem Plan für die Industrie zur Präsidentschaftswahl an. Werden die Dörfer an ihrem Ertrag teilhaben?"
+ },
+ "MGL_FLAVOR_TEXT": {
+  "en": "In October Mongolians voted to confirm the independence they have had in practice since 1921, and China has promised to accept the result. Marshal Choibalsan rules with Soviet help. The monasteries have been destroyed, and most of the people are herders. How independent can a country be with the Soviet Union for its only partner?",
+  "de": "Im Oktober bestätigten die Mongolen in einer Abstimmung die Unabhängigkeit, die sie faktisch seit 1921 besitzen, und China hat versprochen, das Ergebnis anzuerkennen. Marschall Tschoibalsan herrscht mit sowjetischer Hilfe. Die Klöster sind zerstört, und die meisten Menschen sind Hirten. Wie unabhängig kann ein Land sein, dessen einziger Partner die Sowjetunion ist?"
+ },
+ "MLD_FLAVOR_TEXT": {
+  "en": "The Maldives are a sultanate under British protection, more than a thousand coral islands that live by fish and coconuts. The sultan chosen last year lives abroad, and a small circle of officials governs in his name. The war cut off the rice ships, and people went hungry. The British built a base on Addu Atoll that they no longer need. Is there still a use for a sultan?",
+  "de": "Die Malediven sind ein Sultanat unter britischem Schutz, mehr als tausend Koralleninseln, die von Fisch und Kokosnüssen leben. Der letztes Jahr gewählte Sultan lebt im Ausland, und ein kleiner Kreis von Beamten regiert in seinem Namen. Der Krieg schnitt die Reisschiffe ab, und die Menschen hungerten. Auf dem Addu-Atoll bauten die Briten einen Stützpunkt, den sie nicht mehr brauchen. Hat man für einen Sultan noch Verwendung?"
+ },
+ "MOR_FLAVOR_TEXT": {
+  "en": "Morocco has been a French protectorate since 1912, with the north under Spain. Moroccan soldiers fought for France in Italy and on the Rhine. The new Istiqlal party asked for independence in 1944, and its leaders were arrested. Sultan Mohammed V listens to them, while the settlers and the great chiefs hold to France. Which side will the Sultan choose in public?",
+  "de": "Marokko ist seit 1912 französisches Protektorat, der Norden untersteht Spanien. Marokkanische Soldaten kämpften für Frankreich in Italien und am Rhein. Die neue Istiqlal-Partei forderte 1944 die Unabhängigkeit, und ihre Führer wurden verhaftet. Sultan Mohammed V. hört auf sie, während die Siedler und die großen Stammesfürsten zu Frankreich halten. Für welche Seite wird sich der Sultan öffentlich entscheiden?"
+ },
+ "NEP_FLAVOR_TEXT": {
+  "en": "The Rana family has held the office of prime minister by inheritance for a century, and the king is a figurehead in his palace. Great numbers of Gurkhas fought for Britain in the war and are now coming home. The Ranas have always leaned on the British in India, and the British are preparing to leave. Who will govern Nepal without them?",
+  "de": "Seit einem Jahrhundert hat die Familie Rana das Amt des Premierministers erblich inne, und der König ist eine Galionsfigur in seinem Palast. Sehr viele Gurkhas kämpften im Krieg für Großbritannien und kehren nun heim. Die Ranas haben sich stets auf die Briten in Indien gestützt, und die Briten bereiten ihren Abzug vor. Wer wird Nepal ohne sie regieren?"
+ },
+ "NET_FLAVOR_TEXT": {
+  "en": "The last winter of the occupation starved the Dutch cities, and the sea was let in over whole polders. Ports, bridges and railways have to be rebuilt. On the other side of the world Indonesia has declared itself a republic, and most people in the Netherlands believe the country can't recover without the Indies. Can The Hague pay for a war to get them back?",
+  "de": "Der letzte Winter der Besatzung ließ die niederländischen Städte hungern, und ganze Polder wurden dem Meer überlassen. Häfen, Brücken und Eisenbahnen müssen wieder aufgebaut werden. Auf der anderen Seite der Welt hat sich Indonesien zur Republik erklärt, und die meisten Niederländer glauben, dass sich das Land ohne seine indischen Besitzungen nicht erholen kann. Kann Den Haag einen Krieg bezahlen, um sie zurückzuholen?"
+ },
+ "NEW_FLAVOR_TEXT": {
+  "en": "Newfoundland ran out of money in the 1930s and gave up its parliament, and a commission sent from London has governed it since 1934. American and Canadian bases brought work during the war, and the treasury is full again. Britain has announced that an elected convention will discuss the future. Will Newfoundland govern itself, keep the commission or join Canada?",
+  "de": "Neufundland ging in den 1930er-Jahren das Geld aus, es gab sein Parlament auf, und seit 1934 regiert eine aus London entsandte Kommission. Amerikanische und kanadische Stützpunkte brachten im Krieg Arbeit, und die Staatskasse ist wieder voll. Großbritannien hat angekündigt, dass ein gewählter Konvent über die Zukunft beraten wird. Wird Neufundland sich selbst regieren, die Kommission behalten oder sich Kanada anschließen?"
+ },
+ "NIC_FLAVOR_TEXT": {
+  "en": "Anastasio Somoza seized Nicaragua in 1936 with the National Guard, which he still commands, and has grown rich in office. Protests in 1944 made him promise not to run again, and Washington wants him to keep his word. The election is due in 1947. Will he really leave?",
+  "de": "Anastasio Somoza riss 1936 mit der Nationalgarde, die er noch immer befehligt, die Macht in Nicaragua an sich und ist im Amt reich geworden. Proteste brachten ihn 1944 zu dem Versprechen, nicht wieder anzutreten, und Washington will, dass er Wort hält. Die Wahl steht 1947 an. Wird er wirklich gehen?"
+ },
+ "NKO_FLAVOR_TEXT": {
+  "en": "Soviet troops entered Korea north of the 38th parallel in August and govern through people's committees. Kim Il Sung, who came home with them, leads the Communists here. The north has the dams, mines and chemical works that Japan built, and the south has most of the rice. Will the two halves be put together again, and by whom?",
+  "de": "Sowjetische Truppen rückten im August in Korea nördlich des 38. Breitengrads ein und regieren durch Volkskomitees. Kim Il-sung, der mit ihnen heimkehrte, führt hier die Kommunisten. Der Norden hat die Staudämme, Bergwerke und Chemiewerke, die Japan gebaut hat, der Süden den meisten Reis. Werden die beiden Hälften wieder zusammengefügt, und von wem?"
+ },
+ "NOR_FLAVOR_TEXT": {
+  "en": "Norway lost half its merchant fleet in the war, and the retreating Germans burned its far north. The Labour Party won a majority in October, and Einar Gerhardsen means to rebuild the country by plan. The Soviet troops who freed the north have gone home. Can Norway stay on good terms with all of the victors?",
+  "de": "Norwegen verlor im Krieg die Hälfte seiner Handelsflotte, und die abziehenden Deutschen brannten seinen hohen Norden nieder. Die Arbeiterpartei gewann im Oktober die Mehrheit, und Einar Gerhardsen will das Land nach Plan wieder aufbauen. Die sowjetischen Truppen, die den Norden befreiten, sind heimgekehrt. Kann Norwegen mit allen Siegern gut auskommen?"
+ },
+ "NZL_FLAVOR_TEXT": {
+  "en": "New Zealanders fought in Greece, North Africa, Italy and the Pacific. Peter Fraser's Labour government has built state houses and brought in free hospitals and pensions, and Britain buys all the butter, lamb and wool that the farms can send. The war showed that New Zealand's safety depends on the United States as well. Can it have both as friends?",
+  "de": "Neuseeländer kämpften in Griechenland, Nordafrika, Italien und im Pazifik. Peter Frasers Labour-Regierung hat staatliche Wohnhäuser gebaut und kostenlose Krankenhäuser und Renten eingeführt, und Großbritannien kauft alle Butter, alles Lammfleisch und alle Wolle, die die Farmen liefern können. Der Krieg hat gezeigt, dass Neuseelands Sicherheit auch von den Vereinigten Staaten abhängt. Kann es beide zu Freunden haben?"
+ },
+ "OMA_FLAVOR_TEXT": {
+  "en": "Sultan Said bin Taimur holds Muscat, the coast and Dhofar, while the interior obeys an Imam of its own. The state was deep in debt when he inherited it in 1932, and hard saving and British payments have cleared it. His treaties tie him closely to Britain. He wants the interior back, and any oil that lies under it. Can he take it?",
+  "de": "Sultan Said bin Taimur hält Maskat, die Küste und Dhofar, während das Landesinnere einem eigenen Imam gehorcht. Der Staat war tief verschuldet, als er ihn 1932 erbte, und eisernes Sparen und britische Zahlungen haben die Schulden getilgt. Seine Verträge binden ihn eng an Großbritannien. Er will das Landesinnere zurück und alles Öl, das darunter liegen mag. Kann er es sich nehmen?"
+ },
+ "PCN_FLAVOR_TEXT": {
+  "en": "From Yan'an the Chinese Communists govern tens of millions of people in the villages of the north, and their troops have hurried into Manchuria. They have a large army, few cities and hardly any industry. Mao Zedong has been to Chongqing to talk with Chiang Kai-shek, while both sides moved their armies. Is there room in China for two governments?",
+  "de": "Von Yan'an aus regieren die chinesischen Kommunisten Dutzende Millionen Menschen in den Dörfern des Nordens, und ihre Truppen sind in die Mandschurei geeilt. Sie haben eine große Armee, wenige Städte und kaum Industrie. Mao Zedong war in Chongqing, um mit Chiang Kai-shek zu verhandeln, während beide Seiten ihre Armeen verlegten. Ist in China Platz für zwei Regierungen?"
+ },
+ "PER_FLAVOR_TEXT": {
+  "en": "Britain and the Soviet Union occupied Iran in 1941 to open a road to Russia, and sent its shah into exile. His young son Mohammad Reza has the throne and little power. Soviet troops are still in the north, where Tabriz has set up a government of its own. The oil of Abadan earns more for its British owners than for Iran. Can Tehran get its country back?",
+  "de": "Großbritannien und die Sowjetunion besetzten Iran 1941, um einen Weg nach Russland zu öffnen, und schickten seinen Schah ins Exil. Dessen junger Sohn Mohammad Reza hat den Thron und wenig Macht. Im Norden stehen noch sowjetische Truppen, und dort hat Täbris eine eigene Regierung eingesetzt. Das Öl von Abadan bringt seinen britischen Eigentümern mehr ein als Iran. Kann Teheran sein Land zurückbekommen?"
+ },
+ "PEU_FLAVOR_TEXT": {
+  "en": "President Bustamante was elected in 1945 with the votes of APRA, a mass party that Peru's governments had banned for years. APRA leads in Congress and wants more than he will give. The sugar and cotton planters of the coast distrust them both, and so does the army. Can he govern between them?",
+  "de": "Präsident Bustamante wurde 1945 mit den Stimmen der APRA gewählt, einer Massenpartei, die Perus Regierungen jahrelang verboten hatten. Die APRA führt im Kongress und will mehr, als er geben mag. Die Zucker- und Baumwollpflanzer der Küste misstrauen beiden, und die Armee tut es auch. Kann er zwischen ihnen regieren?"
+ },
+ "PHI_FLAVOR_TEXT": {
+  "en": "Manila was destroyed in the fighting of 1945, and Washington has promised the Philippines independence on July 4 of this year. Before that comes an election between President Osmeña and Manuel Roxas. The Huk guerrillas, who fought the Japanese, want land for the tenants of Luzon. American money and trade are needed to rebuild. How independent will the new country be?",
+  "de": "Manila wurde in den Kämpfen von 1945 zerstört, und Washington hat den Philippinen die Unabhängigkeit für den 4. Juli dieses Jahres versprochen. Zuvor entscheidet eine Wahl zwischen Präsident Osmeña und Manuel Roxas. Die Huk-Guerillas, die gegen die Japaner kämpften, wollen Land für die Pächter Luzons. Für den Wiederaufbau braucht es amerikanisches Geld und amerikanischen Handel. Wie unabhängig wird das neue Land sein?"
+ },
+ "PNM_FLAVOR_TEXT": {
+  "en": "The canal cuts Panama in two, and the United States governs the ten-mile strip along it. American troops still hold more than a hundred sites outside the strip, lent for the length of the war. An assembly elected last year is writing a new constitution. Will Panama ask for its land back?",
+  "de": "Der Kanal schneidet Panama entzwei, und den zehn Meilen breiten Streifen an seinen Ufern regieren die Vereinigten Staaten. Amerikanische Truppen halten noch immer mehr als hundert Stützpunkte außerhalb des Streifens, die ihnen für die Dauer des Krieges überlassen wurden. Eine letztes Jahr gewählte Versammlung schreibt eine neue Verfassung. Wird Panama sein Land zurückfordern?"
+ },
+ "POL_FLAVOR_TEXT": {
+  "en": "Poland lost about a sixth of its people, and has been moved west: the Soviet Union keeps the east, and Poland has German land up to the Oder and the Neisse. Millions of people are on the move. Communists hold the key posts in the government, and Stanisław Mikołajczyk, back from London, leads the largest party. Will Poland get the free election it was promised at Yalta?",
+  "de": "Polen verlor etwa ein Sechstel seiner Menschen und wurde nach Westen verschoben: Die Sowjetunion behält den Osten, und Polen hat deutsches Land bis an Oder und Neiße. Millionen Menschen sind unterwegs. Kommunisten halten die Schlüsselposten in der Regierung, und Stanisław Mikołajczyk, aus London zurück, führt die größte Partei. Wird Polen die freie Wahl bekommen, die ihm in Jalta versprochen wurde?"
+ },
+ "POR_FLAVOR_TEXT": {
+  "en": "António Salazar kept Portugal neutral, sold tungsten to both sides and let the Allies use bases in the Azores. In the autumn he allowed the opposition a few weeks of open meetings, then held an election with only his own list. Portugal holds colonies from Angola to Macau, and most of its people are poor. Can the regime outlive the age of dictators?",
+  "de": "António Salazar hielt Portugal neutral, verkaufte Wolfram an beide Seiten und ließ die Alliierten Stützpunkte auf den Azoren nutzen. Im Herbst gestattete er der Opposition einige Wochen offener Versammlungen und hielt dann eine Wahl ab, bei der nur seine eigene Liste antrat. Portugal besitzt Kolonien von Angola bis Macau, und die meisten seiner Menschen sind arm. Kann das Regime das Zeitalter der Diktatoren überleben?"
+ },
+ "PRG_FLAVOR_TEXT": {
+  "en": "General Morínigo has ruled Paraguay since 1940 with the army and without parties. The country still carries the losses of the Chaco War, which it won from Bolivia in 1935. With the Axis beaten, his officers are divided over whether to let the parties return. Can they come back without a civil war?",
+  "de": "General Morínigo herrscht seit 1940 mit der Armee und ohne Parteien über Paraguay. Das Land trägt noch immer an den Verlusten des Chacokriegs, den es 1935 gegen Bolivien gewann. Nach der Niederlage der Achsenmächte sind seine Offiziere uneins, ob sie die Parteien zurückkehren lassen sollen. Können sie ohne Bürgerkrieg zurückkommen?"
+ },
+ "QTR_FLAVOR_TEXT": {
+  "en": "Oil was found at Dukhan in 1940, and then the war closed the wells. The pearl trade had already failed, and many people have left Qatar to find work elsewhere. Sheikh Abdullah Al Thani, now in his sixties, rules under a British treaty and has handed much of the work to his son. When will the drillers come back, and who will be left to see it?",
+  "de": "1940 wurde bei Dukhan Öl gefunden, dann schloss der Krieg die Bohrlöcher. Der Perlenhandel war schon zuvor zusammengebrochen, und viele Menschen haben Katar verlassen, um anderswo Arbeit zu finden. Scheich Abdullah Al Thani, inzwischen über sechzig, herrscht unter einem britischen Vertrag und hat einen Großteil der Arbeit seinem Sohn übergeben. Wann werden die Bohrtrupps wiederkommen, und wer wird dann noch da sein, um es zu erleben?"
+ },
+ "RHS_FLAVOR_TEXT": {
+  "en": "Some eighty thousand white settlers rule Southern Rhodesia, a British colony that has governed itself since 1923. The war built up its factories and sold its tobacco, and more settlers are expected from Britain. The African majority is some twenty times larger and has almost no vote. Can a colony go on like this while the empire around it changes?",
+  "de": "Rund achtzigtausend weiße Siedler herrschen über Südrhodesien, eine britische Kolonie, die sich seit 1923 selbst regiert. Der Krieg ließ ihre Fabriken wachsen und brachte ihren Tabak an den Mann, und weitere Siedler aus Großbritannien werden erwartet. Die afrikanische Mehrheit ist etwa zwanzigmal so groß und hat fast kein Wahlrecht. Kann eine Kolonie so weitermachen, während sich das Reich um sie herum wandelt?"
+ },
+ "ROM_FLAVOR_TEXT": {
+  "en": "Romania fought the war beside Germany until August 1944 and beside the Soviet Union after that, with heavy losses on both sides. King Michael, who led the change, wants Petru Groza's Communist-backed government gone and has stopped signing its laws. Reparations go east by the trainload, and prices are running wild. Can a king stand up to Moscow?",
+  "de": "Rumänien kämpfte bis August 1944 an der Seite Deutschlands und danach an der Seite der Sowjetunion, mit schweren Verlusten auf beiden Seiten. König Michael, der den Wechsel anführte, will Petru Grozas kommunistisch gestützte Regierung loswerden und unterschreibt ihre Gesetze nicht mehr. Reparationen rollen zugweise nach Osten, und die Preise laufen davon. Kann ein König Moskau die Stirn bieten?"
+ },
+ "RUS_FLAVOR_TEXT": {
+  "en": "The Soviet Union carried the heaviest part of the war against Germany and lost more than twenty million people. Its western republics are in ruins. Joseph Stalin has the largest army in Europe, friendly governments from Poland to Bulgaria, and scientists at work on an atomic bomb. The alliance with Britain and the United States is wearing thin. Will he settle for what he holds?",
+  "de": "Die Sowjetunion trug die Hauptlast des Krieges gegen Deutschland und verlor mehr als zwanzig Millionen Menschen. Ihre westlichen Republiken liegen in Trümmern. Josef Stalin hat die größte Armee Europas, befreundete Regierungen von Polen bis Bulgarien und Wissenschaftler, die an einer Atombombe arbeiten. Das Bündnis mit Großbritannien und den Vereinigten Staaten wird brüchig. Wird er sich mit dem begnügen, was er hat?"
+ },
+ "SAF_FLAVOR_TEXT": {
+  "en": "Jan Smuts took South Africa into the war and helped write the Charter of the United Nations. At home, the African majority is moving to the cities and has no say in the laws that divide the country by race. The National Party wants those laws made stricter, and an election is due by 1948. Which way will South Africa turn?",
+  "de": "Jan Smuts führte Südafrika in den Krieg und half, die Charta der Vereinten Nationen zu schreiben. Daheim zieht die afrikanische Mehrheit in die Städte und hat bei den Gesetzen, die das Land nach Rassen trennen, nichts zu sagen. Die Nationale Partei will diese Gesetze verschärfen, und bis 1948 muss gewählt werden. Welchen Weg wird Südafrika einschlagen?"
+ },
+ "SIA_FLAVOR_TEXT": {
+  "en": "Siam has taken back its old name, and the government that sided with Japan is gone. The Free Thai, who worked with the Allies, are signing a peace with Britain this New Year's Day, to be paid for in rice. France wants the land that Siam took in Laos and Cambodia in 1941. What will Siam give up to be forgiven?",
+  "de": "Siam hat seinen alten Namen wieder angenommen, und die Regierung, die auf Japans Seite stand, ist fort. Die Freien Thai, die mit den Alliierten zusammenarbeiteten, unterzeichnen an diesem Neujahrstag einen Frieden mit Großbritannien, der mit Reis bezahlt wird. Frankreich will das Land zurück, das Siam 1941 in Laos und Kambodscha nahm. Was wird Siam aufgeben, damit man ihm verzeiht?"
+ },
+ "SKO_FLAVOR_TEXT": {
+  "en": "American troops govern Korea south of the 38th parallel, after thirty-five years of Japanese rule. The news that the Allies mean to put Korea under a trusteeship has brought angry crowds into the streets of Seoul. Syngman Rhee is home from exile, and dozens of parties are competing. Most farmers here are tenants. Who will speak for Korea?",
+  "de": "Amerikanische Truppen regieren nach fünfunddreißig Jahren japanischer Herrschaft Korea südlich des 38. Breitengrads. Die Nachricht, dass die Alliierten Korea unter Treuhandschaft stellen wollen, hat in Seoul wütende Menschenmengen auf die Straßen getrieben. Syngman Rhee ist aus dem Exil zurück, und Dutzende Parteien wetteifern miteinander. Die meisten Bauern sind hier Pächter. Wer wird für Korea sprechen?"
+ },
+ "SPA_FLAVOR_TEXT": {
+  "en": "Francisco Franco won Spain's civil war with German and Italian help and kept out of the world war. Now those friends are gone, the United Nations will not have him, and exiles across the French border hope that the Allies will remove him. Food is rationed, the last harvest failed, and there is no money for imports. Can Spain live alone?",
+  "de": "Francisco Franco gewann den Spanischen Bürgerkrieg mit deutscher und italienischer Hilfe und hielt sich aus dem Weltkrieg heraus. Nun sind diese Freunde fort, die Vereinten Nationen wollen ihn nicht, und Exilanten jenseits der französischen Grenze hoffen, dass die Alliierten ihn beseitigen. Lebensmittel sind rationiert, die letzte Ernte ist ausgefallen, und für Einfuhren fehlt das Geld. Kann Spanien allein leben?"
+ },
+ "SUD_FLAVOR_TEXT": {
+  "en": "On paper Britain and Egypt own the Sudan together. In practice British officials govern it, and run the south almost as a separate country. Cairo wants the Sudan united with Egypt. Educated Sudanese are split between that union and independence, each with the backing of one of the two great religious orders. Which will they choose, if anyone asks them?",
+  "de": "Auf dem Papier gehört der Sudan Großbritannien und Ägypten gemeinsam. In der Praxis regieren ihn britische Beamte und verwalten den Süden fast wie ein eigenes Land. Kairo will den Sudan mit Ägypten vereinen. Die gebildeten Sudanesen schwanken zwischen dieser Union und der Unabhängigkeit, und hinter beiden steht je einer der zwei großen religiösen Orden. Was werden sie wählen, falls man sie fragt?"
+ },
+ "SWE_FLAVOR_TEXT": {
+  "en": "Sweden stayed out of the war, and its factories, forests and iron mines are whole in a Europe that needs everything they make. Per Albin Hansson's Social Democrats now govern alone and plan better pensions and longer schooling. Sweden is lending to its neighbors and means to stay neutral. Will that be possible if Europe divides?",
+  "de": "Schweden hielt sich aus dem Krieg heraus, und seine Fabriken, Wälder und Eisenminen sind unversehrt in einem Europa, das alles braucht, was sie liefern. Per Albin Hanssons Sozialdemokraten regieren jetzt allein und planen bessere Renten und längeren Schulbesuch. Schweden leiht seinen Nachbarn Geld und will neutral bleiben. Wird das möglich sein, wenn Europa sich teilt?"
+ },
+ "SWI_FLAVOR_TEXT": {
+  "en": "Switzerland did not fight, and its factories, railways and banks are untouched. The victors remember that it bought Germany's gold, and Swiss money in the United States is still frozen. Its four main parties share the government. How much will Switzerland pay to be on good terms with the victors, and can it stay neutral?",
+  "de": "Die Schweiz hat nicht gekämpft, und ihre Fabriken, Eisenbahnen und Banken sind unberührt. Die Sieger haben nicht vergessen, dass sie Deutschlands Gold kaufte, und Schweizer Geld in den Vereinigten Staaten ist noch immer eingefroren. Ihre vier großen Parteien teilen sich die Regierung. Wie viel wird die Schweiz dafür zahlen, sich mit den Siegern gut zu stellen, und kann sie neutral bleiben?"
+ },
+ "SYR_FLAVOR_TEXT": {
+  "en": "French guns shelled Damascus in May, and Britain stepped in to stop them. Syria has its own president, Shukri al-Quwatli, and expects the last foreign soldiers to leave this year. Landowners and city notables run his National Bloc, and the army is small and new. Emir Abdullah of Transjordan speaks of a Greater Syria under his own crown. Can Syria hold together?",
+  "de": "Im Mai beschossen französische Geschütze Damaskus, und Großbritannien schritt ein, um dem ein Ende zu machen. Syrien hat mit Schukri al-Quwatli einen eigenen Präsidenten und erwartet, dass die letzten fremden Soldaten in diesem Jahr abziehen. Grundbesitzer und städtische Notabeln führen seinen Nationalen Block, und die Armee ist klein und neu. Emir Abdullah von Transjordanien spricht von einem Großsyrien unter seiner eigenen Krone. Kann Syrien zusammenhalten?"
+ },
+ "TAN_FLAVOR_TEXT": {
+  "en": "Tangier belongs to the Sultan of Morocco and is run by a committee of foreign powers. Spain seized it in 1940 and had to give it back in October. Taxes are low, any currency can be exchanged, and bankers, smugglers and spies all have business here. How long will the powers agree to share it?",
+  "de": "Tanger gehört dem Sultan von Marokko und wird von einem Ausschuss fremder Mächte verwaltet. Spanien riss es 1940 an sich und musste es im Oktober zurückgeben. Die Steuern sind niedrig, jede Währung lässt sich tauschen, und Bankiers, Schmuggler und Spione gehen hier ihren Geschäften nach. Wie lange werden die Mächte sich darauf einigen, es zu teilen?"
+ },
+ "TIB_FLAVOR_TEXT": {
+  "en": "Tibet has governed itself since 1912, though no great power has recognized it. The Dalai Lama is ten years old, and the regent Taktra governs with the monasteries and the noble families. The former regent, Reting, wants his office back. The army is small, and both of China's governments count Tibet as their land. Will Tibet be ready when China has settled its own quarrel?",
+  "de": "Tibet regiert sich seit 1912 selbst, auch wenn keine Großmacht es anerkannt hat. Der Dalai Lama ist zehn Jahre alt, und der Regent Taktra regiert mit den Klöstern und den Adelsfamilien. Der frühere Regent Reting will sein Amt zurück. Die Armee ist klein, und beide Regierungen Chinas betrachten Tibet als ihr Land. Wird Tibet bereit sein, wenn China seinen eigenen Streit beigelegt hat?"
+ },
+ "TNG_FLAVOR_TEXT": {
+  "en": "Queen Sālote Tupou III has ruled Tonga since 1918, under a treaty that leaves foreign affairs to Britain. The land belongs to the crown, and every man has a right to a plot of his own. American and New Zealand troops came and went in the war. Copra is nearly all that Tonga sells, and the population is growing. What happens when the plots run out?",
+  "de": "Königin Sālote Tupou III. herrscht seit 1918 über Tonga, unter einem Vertrag, der die auswärtigen Angelegenheiten Großbritannien überlässt. Das Land gehört der Krone, und jeder Mann hat Anspruch auf ein eigenes Stück davon. Im Krieg kamen und gingen amerikanische und neuseeländische Truppen. Kopra ist fast alles, was Tonga verkauft, und die Bevölkerung wächst. Was geschieht, wenn das Land nicht mehr für alle reicht?"
+ },
+ "TRE_FLAVOR_TEXT": {
+  "en": "Trieste is a mostly Italian port with Slovene villages around it, and both Italy and Yugoslavia claim it. Tito's army took the city in May and held it for forty days. British and American troops govern it now, and the great powers are to decide where the border runs. Which country will Trieste belong to?",
+  "de": "Triest ist eine überwiegend italienische Hafenstadt mit slowenischen Dörfern ringsum, und Italien und Jugoslawien beanspruchen es beide. Titos Armee nahm die Stadt im Mai ein und hielt sie vierzig Tage. Jetzt regieren hier britische und amerikanische Truppen, und die Großmächte sollen entscheiden, wo die Grenze verläuft. Zu welchem Land wird Triest gehören?"
+ },
+ "TUN_FLAVOR_TEXT": {
+  "en": "Tunisia was a battlefield in 1943, and the French then deposed its popular Bey, Moncef. Habib Bourguiba, who leads the Neo Destour party, has slipped away to Cairo to find support abroad. French and Italian settlers hold much of the best land, and Tunisian workers are about to form a union federation of their own. Will France offer Tunisia anything?",
+  "de": "Tunesien war 1943 Schlachtfeld, und danach setzten die Franzosen seinen beliebten Bey Moncef ab. Habib Bourguiba, der die Partei Neo-Destour führt, hat sich heimlich nach Kairo abgesetzt, um im Ausland Unterstützung zu suchen. Französische und italienische Siedler besitzen einen Großteil des besten Landes, und die tunesischen Arbeiter stehen kurz davor, einen eigenen Gewerkschaftsbund zu gründen. Wird Frankreich Tunesien irgendetwas anbieten?"
+ },
+ "TUR_FLAVOR_TEXT": {
+  "en": "Turkey kept a large army under arms and stayed neutral until the last months of the war. The Soviet Union now wants bases on the Straits and land in the east. President İnönü has ruled with a single party and has promised to let others stand, and four of its former members are founding one this month. Can Turkey face Moscow and hold a free election at the same time?",
+  "de": "Die Türkei hielt eine große Armee unter Waffen und blieb bis in die letzten Kriegsmonate neutral. Nun will die Sowjetunion Stützpunkte an den Meerengen und Land im Osten. Präsident İnönü hat mit einer einzigen Partei regiert und versprochen, auch andere antreten zu lassen, und vier ihrer früheren Mitglieder gründen in diesem Monat eine. Kann die Türkei zugleich Moskau die Stirn bieten und eine freie Wahl abhalten?"
+ },
+ "URU_FLAVOR_TEXT": {
+  "en": "Uruguay had an eight-hour day, a secular state and old-age pensions before much of Europe, and sales of wool and meat pay for them. The Colorado Party has governed for eighty years, and an election is due in November. What will Uruguay do if the world stops paying wartime prices?",
+  "de": "Uruguay hatte den Achtstundentag, einen weltlichen Staat und Altersrenten früher als große Teile Europas, und der Verkauf von Wolle und Fleisch bezahlt sie. Die Colorado-Partei regiert seit achtzig Jahren, und im November steht eine Wahl an. Was wird Uruguay tun, wenn die Welt keine Kriegspreise mehr zahlt?"
+ },
+ "USA_FLAVOR_TEXT": {
+  "en": "The United States came out of the war with the world's strongest industry and its only atomic bombs. Harry Truman has been president for less than nine months. Millions of soldiers want to come home, prices are still held down by law, and there are occupations to run in Germany and Japan. Will America lead the world it helped to free, or go home?",
+  "de": "Die Vereinigten Staaten gingen mit der stärksten Industrie und den einzigen Atombomben der Welt aus dem Krieg hervor. Harry Truman ist seit weniger als neun Monaten Präsident. Millionen Soldaten wollen nach Hause, die Preise werden noch per Gesetz niedrig gehalten, und in Deutschland und Japan sind Besatzungen zu verwalten. Wird Amerika die Welt führen, die es befreien half, oder heimkehren?"
+ },
+ "VNM_FLAVOR_TEXT": {
+  "en": "Ho Chi Minh declared Vietnam's independence in Hanoi on September 2, and no other country has recognized it. A famine killed hundreds of thousands of people in the north last winter and spring. Chinese troops occupy the north, the French are back in the south, and the first election is five days away. Can Vietnam win its independence by talking?",
+  "de": "Ho Chi Minh erklärte am 2. September in Hanoi die Unabhängigkeit Vietnams, und kein anderes Land hat sie anerkannt. Eine Hungersnot tötete im Norden letzten Winter und Frühling Hunderttausende Menschen. Chinesische Truppen halten den Norden besetzt, die Franzosen sind im Süden zurück, und bis zur ersten Wahl sind es fünf Tage. Kann Vietnam seine Unabhängigkeit am Verhandlungstisch gewinnen?"
+ },
+ "VNZ_FLAVOR_TEXT": {
+  "en": "Young officers and the Democratic Action party overthrew Venezuela's government in October. Rómulo Betancourt heads the junta, which has promised every adult a vote and the country a larger share of its oil. No country exports more oil, and most Venezuelans see little of the money. Will the officers accept what the voters choose?",
+  "de": "Junge Offiziere und die Partei Acción Democrática stürzten im Oktober Venezuelas Regierung. Rómulo Betancourt steht an der Spitze der Junta, die jedem Erwachsenen eine Stimme und dem Land einen größeren Anteil an seinem Öl versprochen hat. Kein Land führt mehr Öl aus, und die meisten Venezolaner sehen wenig von dem Geld. Werden die Offiziere hinnehmen, was die Wähler entscheiden?"
+ },
+ "XIN_FLAVOR_TEXT": {
+  "en": "The peoples of the Ili valley rose against Chinese rule in November 1944 with Soviet arms behind them, and proclaimed the East Turkestan Republic. It holds three districts of Xinjiang up to the Manas River, where the front has stood since September. Moscow now wants quiet, and an agreement with China is to be signed tomorrow. What will the republic get for its three districts?",
+  "de": "Die Völker des Ili-Tals erhoben sich im November 1944 mit sowjetischen Waffen im Rücken gegen die chinesische Herrschaft und riefen die Republik Ostturkestan aus. Sie hält drei Bezirke Xinjiangs bis zum Fluss Manas, wo die Front seit September steht. Moskau will nun Ruhe, und morgen soll ein Abkommen mit China unterzeichnet werden. Was wird die Republik für ihre drei Bezirke bekommen?"
+ },
+ "YEM_FLAVOR_TEXT": {
+  "en": "Imam Yahya has ruled Yemen since the Ottomans left, and keeps it closed to foreigners and new ideas. He is in his seventies and approves the smallest expense himself. His son Ahmad commands in the south, and reformers in Aden have founded the Free Yemeni movement. Aden is British, and the Imam says it is his. Who will rule after him?",
+  "de": "Imam Yahya herrscht über den Jemen, seit die Osmanen abgezogen sind, und hält ihn vor Fremden und neuen Ideen verschlossen. Er ist über siebzig und genehmigt selbst die kleinste Ausgabe persönlich. Sein Sohn Ahmad befehligt im Süden, und Reformer in Aden haben die Bewegung der Freien Jemeniten gegründet. Aden ist britisch, und der Imam sagt, es gehöre ihm. Wer wird nach ihm herrschen?"
+ },
+ "YUG_FLAVOR_TEXT": {
+  "en": "Josip Broz Tito's partisans fought the occupiers and other Yugoslavs, and freed much of the country themselves. Around a million people died. The king has been deposed, and a federation of six republics was proclaimed in November. Tito is close to Moscow, wants Trieste, and is used to deciding for himself. How long will Stalin put up with that?",
+  "de": "Josip Broz Titos Partisanen kämpften gegen die Besatzer und gegen andere Jugoslawen und befreiten einen großen Teil des Landes selbst. Rund eine Million Menschen starben. Der König ist abgesetzt, und im November wurde eine Föderation aus sechs Republiken ausgerufen. Tito steht Moskau nahe, will Triest und ist es gewohnt, selbst zu entscheiden. Wie lange wird Stalin sich das gefallen lassen?"
+ }
+}

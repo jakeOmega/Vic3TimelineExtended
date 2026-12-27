@@ -1,0 +1,1316 @@
+﻿namespace = te_pact46
+
+# The pacts of 1947 to 1955 (docs/pacts_method.md): Dunkirk, Rio, Brussels, ANZUS and the Balkan Pact, and the question that
+# comes when a friend is attacked (.50). common/on_actions/zz_te_pact46_on_actions.txt sends them. The first option is what
+# happened, or close to it, and the AI usually takes it unless the world has gone another way.
+
+# Britain, February 1947: an alliance with France
+te_pact46.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.1.t
+	desc = te_pact46.1.d
+	flavor = te_pact46.1.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:GBR ?= this
+		te_pact46_france_and_britain_can_sign = yes
+	}
+
+	option = {
+		name = te_pact46.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_dunkirk_offered
+			set_global_variable = { name = te_pact46_dunkirk_offer value = 1 }
+			c:FRA ?= { trigger_event = { id = te_pact46.2 days = 8 popup = yes } }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:FRA ?= { relations:root < 0 } }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.1.b
+		custom_tooltip = {
+			text = te_pact46_tt_dunkirk_wide_offered
+			set_global_variable = { name = te_pact46_dunkirk_offer value = 2 }
+			c:FRA ?= { trigger_event = { id = te_pact46.2 days = 8 popup = yes } }
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_ecw_tension_at_least = { N = 60 } }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.1.c
+		te_asia46_relations = { TAG = FRA VALUE = -15 }
+		add_modifier = { name = te_pact46_coal_first months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# France, March 1947: the draft from London
+te_pact46.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pact46.2.d_wide
+				trigger = { global_var:te_pact46_dunkirk_offer ?= 2 }
+			}
+			desc = te_pact46.2.d
+		}
+	}
+	flavor = te_pact46.2.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_pact46_france_and_britain_can_sign = yes
+		has_global_variable = te_pact46_dunkirk_offer
+	}
+
+	option = {
+		name = te_pact46.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_dunkirk_signed
+			te_pact46_sign_dunkirk = yes
+		}
+		te_asia46_relations = { TAG = GBR VALUE = 25 }
+		te_asia46_relations = { TAG = RUS VALUE = -5 }
+		add_modifier = { name = te_pact46_fifty_years months = 60 }
+		c:GBR ?= { add_modifier = { name = te_pact46_fifty_years months = 60 } }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.2.b
+		custom_tooltip = {
+			text = te_pact46_tt_dunkirk_signed
+			te_pact46_sign_dunkirk = yes
+		}
+		custom_tooltip = te_pact46_tt_dunkirk_ruhr
+		c:GBR ?= { add_modifier = { name = te_pact46_ruhr_promised months = 36 } }
+		te_asia46_relations = { TAG = GBR VALUE = 5 }
+		te_asia46_relations = { TAG = RUS VALUE = -15 }
+		add_modifier = { name = te_pact46_ruhr_coal months = 36 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_pact46.2.c
+		custom_tooltip = {
+			text = te_pact46_tt_dunkirk_refused
+			set_global_variable = { name = te_pact46_dunkirk value = 3 }
+		}
+		te_asia46_relations = { TAG = GBR VALUE = -10 }
+		te_asia46_relations = { TAG = RUS VALUE = 15 }
+		te_ecw_drop_modifier = { NAME = te_pact46_between }
+		add_modifier = { name = te_pact46_between months = 36 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:GBR ?= { relations:root < 0 } }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ecw_is_communist = yes }
+				add = 20
+			}
+		}
+	}
+}
+
+# The United States, August 1947: the treaty of the American republics
+te_pact46.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.10.t
+	desc = te_pact46.10.d
+	flavor = te_pact46.10.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:USA ?= this
+		te_pact46_rio_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.10.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_rio_signed
+			te_pact46_sign_rio = { BLESSING = te_pact46_hemisphere }
+		}
+		c:ARG ?= { trigger_event = { id = te_pact46.11 days = 6 popup = yes } }
+		add_modifier = { name = te_pact46_leads_hemisphere months = 48 }
+		trigger_event = { id = te_pact46.12 days = 14 popup = yes }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.10.b
+		custom_tooltip = {
+			text = te_pact46_tt_rio_signed
+			te_pact46_sign_rio = { BLESSING = te_pact46_standard_arms }
+		}
+		custom_tooltip = {
+			text = te_pact46_tt_rio_arms
+			te_asia46_pay = { SHARE = 0.002 }
+		}
+		c:ARG ?= { trigger_event = { id = te_pact46.11 days = 6 popup = yes } }
+		add_modifier = { name = te_pact46_leads_hemisphere months = 48 }
+		trigger_event = { id = te_pact46.12 days = 14 popup = yes }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_ecw_tension_at_least = { N = 60 } }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.10.c
+		custom_tooltip = {
+			text = te_pact46_tt_rio_put_off
+			every_country = {
+				limit = {
+					te_pact46_is_american = yes
+					NOT = { c:ARG ?= this }
+				}
+				change_relations = { country = ROOT value = -8 }
+			}
+		}
+		add_modifier = { name = te_pact46_quarrel_stands months = 24 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:ARG ?= { relations:root < -40 } }
+				add = 4
+			}
+		}
+	}
+}
+
+# Argentina, August 1947: the rule of two thirds
+te_pact46.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.11.t
+	desc = te_pact46.11.d
+	flavor = te_pact46.11.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:ARG ?= this
+		is_subject = no
+		is_revolutionary = no
+		has_global_variable = te_pact46_rio
+		exists = c:USA
+		NOT = { has_war_with = c:USA }
+	}
+
+	option = {
+		name = te_pact46.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_rio_joins
+			set_variable = te_pact46_rio
+		}
+		te_asia46_relations = { TAG = USA VALUE = 25 }
+		te_asia46_relations = { TAG = GBR VALUE = -10 }
+		add_modifier = { name = te_pact46_malvinas months = 48 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.11.b
+		custom_tooltip = te_pact46_tt_rio_stays_out
+		te_asia46_relations = { TAG = USA VALUE = -5 }
+		te_asia46_relations = { TAG = BRZ VALUE = 5 }
+		te_asia46_relations = { TAG = CHL VALUE = 5 }
+		add_modifier = { name = te_pact46_own_road months = 48 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_pact46.11.c
+		custom_tooltip = te_pact46_tt_rio_stays_out
+		te_asia46_relations = { TAG = USA VALUE = -20 }
+		add_modifier = { name = te_pact46_no_orders months = 48 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:USA ?= { relations:root < -20 } }
+				add = 12
+			}
+		}
+	}
+}
+
+# The United States, September 1947: the delegates talk about money
+te_pact46.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pact46.12.d_plan
+				trigger = { has_global_variable = te_ecw_plan }
+			}
+			desc = te_pact46.12.d
+		}
+	}
+	flavor = te_pact46.12.f
+
+	event_image = { texture = "gfx/event_pictures/international_development_project.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		has_global_variable = te_pact46_rio
+	}
+
+	option = {
+		name = te_pact46.12.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_rio_waits
+			te_pact46_each_signatory = { VALUE = -5 }
+		}
+		add_modifier = { name = te_pact46_money_stays months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.12.b
+		custom_tooltip = {
+			text = te_pact46_tt_rio_fund
+			te_pact46_pay_rio = yes
+			te_pact46_each_signatory = { VALUE = 10 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 2
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.12.c
+		custom_tooltip = {
+			text = te_pact46_tt_rio_companies
+			te_pact46_bless_rio = { NAME = te_pact46_private_capital MONTHS = 36 }
+		}
+		add_modifier = { name = te_pact46_companies_go_south months = 36 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# Britain, February 1948: a union of the West
+te_pact46.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.20.t
+	desc = te_pact46.20.d
+	flavor = te_pact46.20.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:GBR ?= this
+		te_pact46_brussels_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.20.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_offered
+			c:BEL ?= { trigger_event = { id = te_pact46.21 days = 8 popup = yes } }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { NOT = { te_pact46_france_and_britain_get_on = yes } }
+				add = -14
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.20.b
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_british
+			te_pact46_sign_brussels = { KIND = 2 }
+		}
+		te_asia46_relations = { TAG = BEL VALUE = 10 }
+		te_asia46_relations = { TAG = NET VALUE = 10 }
+		te_asia46_relations = { TAG = LUX VALUE = 10 }
+		te_asia46_relations = { TAG = RUS VALUE = -5 }
+		add_modifier = { name = te_pact46_three_promises months = 36 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_pact46.20.c
+		te_asia46_relations = { TAG = BEL VALUE = -5 }
+		te_asia46_relations = { TAG = NET VALUE = -5 }
+		add_modifier = { name = te_pact46_waits_for_washington months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Belgium, for the Netherlands and Luxembourg too, February 1948
+te_pact46.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pact46.21.d_plain
+				trigger = { NOT = { has_global_variable = te_pact46_rio } }
+			}
+			desc = te_pact46.21.d
+		}
+	}
+	flavor = te_pact46.21.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:BEL ?= this
+		te_pact46_brussels_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.21.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_text
+			c:GBR ?= { trigger_event = { id = te_pact46.24 days = 1 } }
+		}
+		te_asia46_relations = { TAG = GBR VALUE = 15 }
+		te_asia46_relations = { TAG = FRA VALUE = 10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.21.b
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_british
+			te_pact46_sign_brussels = { KIND = 2 }
+		}
+		te_asia46_relations = { TAG = GBR VALUE = 10 }
+		te_asia46_relations = { TAG = FRA VALUE = -5 }
+		add_modifier = { name = te_pact46_own_course months = 36 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_pact46.21.c
+		custom_tooltip = te_pact46_tt_brussels_refused
+		te_asia46_relations = { TAG = GBR VALUE = -15 }
+		te_asia46_relations = { TAG = RUS VALUE = 10 }
+		add_modifier = { name = te_pact46_neutral_again months = 48 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { c:GBR ?= { relations:root < 0 } }
+				add = 20
+			}
+		}
+	}
+}
+
+# France, March 1948: before the signing at Brussels
+te_pact46.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.22.t
+	desc = te_pact46.22.d
+	flavor = te_pact46.22.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:FRA ?= this
+		te_pact46_brussels_can_open = yes
+		te_pact46_france_and_britain_get_on = yes
+	}
+
+	option = {
+		name = te_pact46.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_signed
+			te_pact46_sign_brussels = { KIND = 1 }
+		}
+		te_asia46_relations = { TAG = RUS VALUE = -10 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_pact46.22.b
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_signed
+			te_pact46_sign_brussels = { KIND = 1 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		te_asia46_relations = { TAG = USA VALUE = 15 }
+		te_asia46_relations = { TAG = RUS VALUE = -15 }
+		add_modifier = { name = te_pact46_asks_for_divisions months = 36 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_pact46.22.c
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_without_us
+			te_pact46_sign_brussels = { KIND = 2 }
+		}
+		te_asia46_relations = { TAG = GBR VALUE = -20 }
+		te_asia46_relations = { TAG = RUS VALUE = 15 }
+		te_ecw_drop_modifier = { NAME = te_pact46_between }
+		add_modifier = { name = te_pact46_between months = 36 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { c:GBR ?= { relations:root < 0 } }
+				add = 20
+			}
+		}
+	}
+}
+
+# The United States, June 1948: Senator Vandenberg's paragraph
+te_pact46.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.23.t
+	desc = te_pact46.23.d
+	flavor = te_pact46.23.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:USA ?= this
+		is_subject = no
+		has_global_variable = te_pact46_brussels
+	}
+
+	option = {
+		name = te_pact46.23.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_welcomed
+			te_pact46_each_of_five = { VALUE = 10 }
+		}
+		add_modifier = { name = te_pact46_vandenberg months = 36 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.23.b
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_alone
+			te_pact46_each_of_five = { VALUE = -10 }
+		}
+		te_asia46_relations = { TAG = RUS VALUE = 10 }
+		add_modifier = { name = te_pact46_no_entanglement months = 36 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.23.c
+		custom_tooltip = {
+			text = te_pact46_tt_brussels_welcomed
+			te_pact46_each_of_five = { VALUE = 10 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		te_asia46_relations = { TAG = RUS VALUE = -10 }
+		add_modifier = { name = te_pact46_quiet_talks months = 36 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_ecw_tension_at_least = { N = 70 } }
+				add = 6
+			}
+		}
+	}
+}
+
+# The day after Belgium's answer: France is asked. Without a France that can sign, the promise is Britain's alone
+te_pact46.24 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): sent for the next day
+		c:GBR ?= this
+		te_pact46_brussels_can_open = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { te_pact46_france_and_britain_get_on = yes }
+			c:FRA = { trigger_event = { id = te_pact46.22 days = 14 popup = yes } }
+		}
+		else = {
+			te_pact46_sign_brussels = { KIND = 2 }
+		}
+	}
+}
+
+# Australia, February 1951: the price of a soft peace
+te_pact46.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.30.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pact46.30.d_free
+				trigger = { te_asia46_peace_open = no }
+			}
+			desc = te_pact46.30.d
+		}
+	}
+	flavor = te_pact46.30.f
+
+	event_image = { texture = "gfx/event_pictures/law_of_sea_maritime.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:AST ?= this
+		te_pact46_anzus_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.30.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_anzus_asked
+			te_pact46_ask_new_zealand = yes
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:USA ?= { relations:root < 0 } }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.30.b
+		custom_tooltip = te_pact46_tt_anzus_word
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		te_asia46_relations = { TAG = JAP VALUE = 5 }
+		add_modifier = { name = te_pact46_presidents_word months = 48 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_pact46.30.c
+		te_asia46_relations = { TAG = USA VALUE = -10 }
+		te_asia46_relations = { TAG = GBR VALUE = 20 }
+		add_modifier = { name = te_pact46_londons_shield months = 48 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:GBR ?= { relations:root < 80 } }
+				add = 1
+			}
+		}
+	}
+}
+
+# New Zealand, February 1951: across the Tasman
+te_pact46.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.31.t
+	desc = te_pact46.31.d
+	flavor = te_pact46.31.f
+
+	event_image = { texture = "gfx/event_pictures/cultural_debate_panel.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:NZL ?= this
+		te_pact46_anzus_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.31.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_anzus_with_australia
+			set_variable = te_pact46_anzus_asks
+		}
+		te_asia46_relations = { TAG = AST VALUE = 15 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:USA ?= { relations:root < 0 } }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.31.b
+		custom_tooltip = te_pact46_tt_anzus_word
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		add_modifier = { name = te_pact46_presidents_word months = 48 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_pact46.31.c
+		te_asia46_relations = { TAG = GBR VALUE = 20 }
+		te_asia46_relations = { TAG = AST VALUE = -10 }
+		add_modifier = { name = te_pact46_londons_shield months = 48 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The United States, summer 1951: a treaty of three
+te_pact46.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.32.t
+	desc = te_pact46.32.d
+	flavor = te_pact46.32.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		te_pact46_anzus_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.32.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_anzus_signed
+			te_pact46_sign_anzus = yes
+		}
+		te_pact46_each_pacific = { VALUE = 25 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.32.b
+		custom_tooltip = {
+			text = te_pact46_tt_anzus_signed
+			te_pact46_sign_anzus = yes
+		}
+		te_pact46_each_pacific = { VALUE = 10 }
+		custom_tooltip = {
+			text = te_pact46_tt_anzus_manila
+			c:PHI ?= { set_variable = te_pact46_anzus }
+		}
+		c:PHI ?= { add_modifier = { name = te_pact46_anzus_ally months = 60 } }
+		te_asia46_relations = { TAG = PHI VALUE = 20 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { NOT = { c:PHI ?= { is_subject = no } } }
+				add = -3
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.32.c
+		custom_tooltip = te_pact46_tt_anzus_statement
+		te_pact46_presidents_statement = { TAG = AST }
+		te_pact46_presidents_statement = { TAG = NZL }
+		te_pact46_each_pacific = { VALUE = -10 }
+		add_modifier = { name = te_pact46_hands_free months = 24 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 6
+			}
+		}
+	}
+}
+
+# Britain, September 1951: not invited
+te_pact46.33 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.33.t
+	desc = te_pact46.33.d
+	flavor = te_pact46.33.f
+
+	event_image = { texture = "gfx/event_pictures/law_of_sea_maritime.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		has_global_variable = te_pact46_anzus
+		c:AST ?= { has_variable = te_pact46_anzus }
+	}
+
+	option = {
+		name = te_pact46.33.a
+		default_option = yes
+		te_asia46_relations = { TAG = AST VALUE = 5 }
+		te_asia46_relations = { TAG = USA VALUE = 5 }
+		add_modifier = { name = te_pact46_observer months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.33.b
+		te_asia46_relations = { TAG = AST VALUE = -15 }
+		te_asia46_relations = { TAG = NZL VALUE = -10 }
+		te_asia46_relations = { TAG = USA VALUE = -15 }
+		add_modifier = { name = te_pact46_left_out months = 24 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { c:USA ?= { relations:root < 0 } }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.33.c
+		te_asia46_relations = { TAG = AST VALUE = 10 }
+		te_asia46_relations = { TAG = NZL VALUE = 10 }
+		add_modifier = { name = te_pact46_one_ocean_fewer months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Yugoslavia, January 1953: the roads to Athens and Ankara
+te_pact46.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.40.t
+	desc = te_pact46.40.d
+	flavor = te_pact46.40.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:YUG ?= this
+		te_pact46_balkans_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.40.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_ankara_offered
+			c:TUR ?= { trigger_event = { id = te_pact46.41 days = 8 popup = yes } }
+			c:GRE ?= { trigger_event = { id = te_pact46.42 days = 8 popup = yes } }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.40.b
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		te_asia46_relations = { TAG = RUS VALUE = -5 }
+		add_modifier = { name = te_pact46_tanks_without_treaties months = 36 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_pact46.40.c
+		te_asia46_relations = { TAG = RUS VALUE = 5 }
+		add_modifier = { name = te_pact46_nobodys_ally months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Turkey, February 1953: a Communist at the table
+te_pact46.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.41.t
+	desc = te_pact46.41.d
+	flavor = te_pact46.41.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:TUR ?= this
+		te_pact46_balkans_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.41.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_ankara_signed
+			te_pact46_sign_ankara = yes
+		}
+		te_asia46_relations = { TAG = YUG VALUE = 30 }
+		add_modifier = { name = te_pact46_staffs_meet months = 36 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:YUG ?= { relations:root < -40 } }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.41.b
+		custom_tooltip = {
+			text = te_pact46_tt_ankara_signed
+			te_pact46_sign_ankara = yes
+		}
+		te_asia46_relations = { TAG = YUG VALUE = 10 }
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_pact46.41.c
+		custom_tooltip = te_pact46_tt_ankara_refused
+		te_asia46_relations = { TAG = YUG VALUE = -10 }
+		te_asia46_relations = { TAG = ITA VALUE = 20 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:YUG ?= { relations:root < -40 } }
+				add = 12
+			}
+		}
+	}
+}
+
+# Greece, February 1953: old neighbors
+te_pact46.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.42.t
+	desc = te_pact46.42.d
+	flavor = te_pact46.42.f
+
+	event_image = { texture = "gfx/event_pictures/joint_military_exercises.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GRE ?= this
+		te_pact46_balkans_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.42.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_ankara_signed
+			te_pact46_sign_ankara = yes
+		}
+		te_asia46_relations = { TAG = YUG VALUE = 30 }
+		add_modifier = { name = te_pact46_staffs_meet months = 36 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:YUG ?= { relations:root < -40 } }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.42.b
+		custom_tooltip = {
+			text = te_pact46_tt_ankara_signed
+			te_pact46_sign_ankara = yes
+		}
+		te_asia46_relations = { TAG = YUG VALUE = 10 }
+		te_asia46_relations = { TAG = TUR VALUE = 10 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_pact46.42.c
+		custom_tooltip = te_pact46_tt_ankara_refused
+		te_asia46_relations = { TAG = YUG VALUE = -10 }
+		add_modifier = { name = te_pact46_macedonia_first months = 36 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:YUG ?= { relations:root < -40 } }
+				add = 12
+			}
+		}
+	}
+}
+
+# Yugoslavia, July 1954: from friends to allies
+te_pact46.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.43.t
+	desc = te_pact46.43.d
+	flavor = te_pact46.43.f
+
+	event_image = { texture = "gfx/event_pictures/joint_military_exercises.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:YUG ?= this
+		te_pact46_bled_can_open = yes
+	}
+
+	option = {
+		name = te_pact46.43.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_bled_offered
+			te_pact46_offer_bled = yes
+		}
+		te_asia46_relations = { TAG = ITA VALUE = -10 }
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { c:RUS ?= { relations:root > 20 } }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.43.b
+		custom_tooltip = te_pact46_tt_bled_not_needed
+		te_asia46_relations = { TAG = RUS VALUE = 10 }
+		add_modifier = { name = te_pact46_paper_enough months = 24 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_pact46.43.c
+		custom_tooltip = te_pact46_tt_bled_not_needed
+		te_asia46_relations = { TAG = ITA VALUE = 20 }
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		add_modifier = { name = te_pact46_trieste_first months = 24 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Greece and Turkey, August 1954: the treaty of Bled
+te_pact46.44 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.44.t
+	desc = te_pact46.44.d
+	flavor = te_pact46.44.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		OR = {
+			c:GRE ?= this
+			c:TUR ?= this
+		}
+		te_pact46_bled_can_open = yes
+		has_variable = te_pact46_balkan
+	}
+
+	option = {
+		name = te_pact46.44.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_bled_signed
+			te_pact46_sign_bled = yes
+		}
+		te_asia46_relations = { TAG = YUG VALUE = 20 }
+		te_asia46_relations = { TAG = ITA VALUE = -10 }
+		add_modifier = { name = te_pact46_bled months = 60 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { c:YUG ?= { relations:root < 0 } }
+				add = -14
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.44.b
+		custom_tooltip = te_pact46_tt_bled_not_needed
+		te_asia46_relations = { TAG = ITA VALUE = 15 }
+		te_asia46_relations = { TAG = YUG VALUE = -5 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { c:TUR ?= this }
+				add = 2
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.44.c
+		custom_tooltip = te_pact46_tt_bled_asks_washington
+		te_asia46_relations = { TAG = USA VALUE = 10 }
+		te_asia46_relations = { TAG = YUG VALUE = -10 }
+		add_modifier = { name = te_pact46_one_ally_enough months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Yugoslavia, May 1955: visitors from Moscow
+te_pact46.45 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.45.t
+	desc = te_pact46.45.d
+	flavor = te_pact46.45.f
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:YUG ?= this
+		te_pact46_visitors_can_come = yes
+	}
+
+	option = {
+		name = te_pact46.45.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_bled_sleeps
+			te_pact46_bled_sleeps = yes
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		te_asia46_relations = { TAG = RUS VALUE = 40 }
+		add_modifier = { name = te_pact46_visitors months = 36 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_pact46.45.b
+		te_asia46_relations = { TAG = RUS VALUE = 20 }
+		te_asia46_relations = { TAG = GRE VALUE = 10 }
+		te_asia46_relations = { TAG = TUR VALUE = 10 }
+		add_modifier = { name = te_pact46_both_doors months = 24 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_pact46.45.c
+		te_asia46_relations = { TAG = RUS VALUE = -10 }
+		te_asia46_relations = { TAG = USA VALUE = 15 }
+		add_modifier = { name = te_pact46_send_a_letter months = 24 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { c:RUS ?= { any_scope_character = { has_template = te_late_start_RUS_joseph_stalin } } }
+				add = 12
+			}
+		}
+	}
+}
+
+# Whoever has promised to consult: a friend has been attacked
+te_pact46.50 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_pact46.50.t
+	desc = te_pact46.50.d
+	flavor = te_pact46.50.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pact46_friend_still_fights = yes
+	}
+
+	option = {
+		name = te_pact46.50.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pact46_tt_friend_armed
+			scope:te_pact46_victim ?= {
+				add_treasury = {
+					value = gdp
+					multiply = 0.01
+				}
+			}
+			add_treasury = {
+				value = scope:te_pact46_victim.gdp
+				multiply = -0.01
+			}
+		}
+		scope:te_pact46_victim ?= {
+			te_ecw_drop_modifier = { NAME = te_pact46_friends_arms }
+			add_modifier = { name = te_pact46_friends_arms months = 24 }
+		}
+		te_pact46_victim_relations = { VALUE = 20 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_pact46.50.b
+		custom_tooltip = {
+			text = te_pact46_tt_friend_joined
+			te_pact46_join_friend = yes
+		}
+		te_pact46_victim_relations = { VALUE = 50 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_pact46_friend_faces_the_threat = yes }
+				add = 20
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = -3
+			}
+			modifier = {
+				trigger = { country_rank < scope:te_pact46_attacker.country_rank }
+				add = -3
+			}
+		}
+	}
+
+	option = {
+		name = te_pact46.50.c
+		te_pact46_victim_relations = { VALUE = -20 }
+		te_ecw_drop_modifier = { NAME = te_pact46_strong_note }
+		add_modifier = { name = te_pact46_strong_note months = 24 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { te_pact46_victim_is_disliked = yes }
+				add = 10
+			}
+		}
+	}
+}

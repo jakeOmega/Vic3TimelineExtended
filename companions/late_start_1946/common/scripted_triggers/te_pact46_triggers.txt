@@ -1,0 +1,248 @@
+﻿# The pacts of 1947 to 1955 (docs/pacts_method.md)
+
+# Any scope: TAG answers for itself, isn't Communist and doesn't follow Moscow
+te_pact46_is_free = {
+	c:$TAG$ ?= {
+		is_subject = no
+		is_revolutionary = no
+		te_ecw_is_communist = no
+		te_ecw_in_moscows_camp = no
+	}
+}
+
+# Any scope: each answers for itself, and they aren't at war
+te_pact46_france_and_britain_get_on = {
+	te_pact46_is_free = { TAG = GBR }
+	te_pact46_is_free = { TAG = FRA }
+	c:GBR ?= { NOT = { has_war_with = c:FRA } }
+}
+
+# Any scope: for Dunkirk. Brussels asks only the first: an alliance made at Dunkirk doesn't stand in its way
+te_pact46_france_and_britain_can_sign = {
+	te_pact46_france_and_britain_get_on = yes
+	c:GBR ?= {
+		NOT = { te_pact46_is_bound_to = { WHOM = c:FRA } }
+	}
+}
+
+# Country scope: WHOM can already call it in
+te_pact46_is_bound_to = {
+	any_scope_treaty = {
+		binds = $WHOM$
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+				AND = {
+					has_type = guarantee_independence
+					target_country = $WHOM$
+				}
+			}
+		}
+	}
+}
+
+# Country scope: one of the republics south of the United States
+te_pact46_is_american = {
+	OR = {
+		c:ARG ?= this
+		c:BOL ?= this
+		c:BRZ ?= this
+		c:CHL ?= this
+		c:CLM ?= this
+		c:COS ?= this
+		c:CUB ?= this
+		c:DOM ?= this
+		c:ECU ?= this
+		c:ELS ?= this
+		c:GUA ?= this
+		c:HAI ?= this
+		c:HON ?= this
+		c:MEX ?= this
+		c:NIC ?= this
+		c:PEU ?= this
+		c:PNM ?= this
+		c:PRG ?= this
+		c:URU ?= this
+		c:VNZ ?= this
+	}
+}
+
+# Country scope. Argentina is asked by itself
+te_pact46_would_sign_rio = {
+	te_pact46_is_american = yes
+	NOT = { c:ARG ?= this }
+	is_subject = no
+	is_revolutionary = no
+	te_ecw_is_communist = no
+	c:USA ?= {
+		relations:prev >= -40
+		NOT = { has_war_with = prev }
+	}
+}
+
+# Any scope
+te_pact46_rio_can_open = {
+	c:USA ?= {
+		is_subject = no
+		is_revolutionary = no
+	}
+	NOT = { has_global_variable = te_pact46_rio }
+	any_country = {
+		count >= 8
+		te_pact46_would_sign_rio = yes
+	}
+}
+
+# Any scope. NATO would make it needless
+te_pact46_brussels_can_open = {
+	te_pact46_is_free = { TAG = GBR }
+	te_pact46_is_free = { TAG = BEL }
+	c:BEL ?= { NOT = { has_war_with = c:GBR } }
+	NOT = { has_global_variable = te_pact46_brussels }
+	te_late_start_nato_stands = no
+}
+
+# Any scope
+te_pact46_anzus_can_open = {
+	c:USA ?= { is_subject = no }
+	c:AST ?= {
+		is_revolutionary = no
+		te_ecw_is_communist = no
+		NOT = { has_war_with = c:USA }
+	}
+	NOT = { has_global_variable = te_pact46_anzus }
+}
+
+# Any scope: Yugoslavia stands outside Moscow's camp, and Athens and Ankara are free to talk to it
+te_pact46_balkans_can_open = {
+	c:YUG ?= {
+		is_subject = no
+		is_revolutionary = no
+		te_ecw_in_moscows_camp = no
+		NOR = {
+			has_war_with = c:GRE
+			has_war_with = c:TUR
+		}
+	}
+	te_pact46_is_free = { TAG = GRE }
+	te_pact46_is_free = { TAG = TUR }
+}
+
+# Any scope: the treaty of Ankara stands
+te_pact46_bled_can_open = {
+	te_pact46_balkans_can_open = yes
+	OR = {
+		global_var:te_pact46_balkan ?= 1
+		global_var:te_pact46_balkan ?= 2
+	}
+	c:YUG ?= { has_variable = te_pact46_balkan }
+}
+
+# Any scope
+te_pact46_visitors_can_come = {
+	c:YUG ?= {
+		is_subject = no
+		has_variable = te_pact46_balkan
+		te_ecw_in_moscows_camp = no
+		te_ecw_is_communist = yes
+	}
+	c:RUS ?= {
+		is_subject = no
+		te_ecw_is_communist = yes
+		NOT = { has_war_with = c:YUG }
+	}
+}
+
+# ---- A friend is attacked ----
+
+# Country scope: Germany, whole or in part, the Soviet Union, or a country in its camp. The treaty of Dunkirk speaks of no other
+te_pact46_is_the_threat = {
+	OR = {
+		c:RUS ?= this
+		te_ecw_in_moscows_camp = yes
+		c:GER ?= this
+		c:GFR ?= this
+		c:GUS ?= this
+		c:GSV ?= this
+	}
+}
+
+# War scope: somebody attacked scope:te_pact46_checked, and it isn't a revolt or a partner in the same treaty
+te_pact46_is_an_attack = {
+	defender_warleader ?= { this = scope:te_pact46_checked }
+	attacker_warleader ?= {
+		is_revolutionary = no
+		is_secessionist = no
+		NOR = {
+			is_subject_of = scope:te_pact46_checked
+			te_pact46_signed_with = { TREATY = te_pact46_rio }
+			te_pact46_signed_with = { TREATY = te_pact46_anzus }
+			te_pact46_signed_with = { TREATY = te_pact46_balkan }
+			te_pact46_signed_with = { TREATY = te_pact46_dunkirk }
+		}
+		OR = {
+			te_pact46_is_the_threat = yes
+			scope:te_pact46_checked = {
+				OR = {
+					has_variable = te_pact46_rio
+					has_variable = te_pact46_anzus
+					has_variable = te_pact46_balkan
+				}
+			}
+		}
+	}
+}
+
+# Country scope
+te_pact46_signed_with = {
+	has_variable = $TREATY$
+	scope:te_pact46_checked = { has_variable = $TREATY$ }
+}
+
+# Country scope: it signed one of the treaties, it has been attacked, and nobody has been asked about it yet
+te_pact46_is_attacked = {
+	OR = {
+		has_variable = te_pact46_dunkirk
+		has_variable = te_pact46_rio
+		has_variable = te_pact46_anzus
+		has_variable = te_pact46_balkan
+	}
+	is_at_war = yes
+	NOT = { has_variable = te_pact46_met }
+	save_temporary_scope_as = te_pact46_checked
+	any_scope_war = { te_pact46_is_an_attack = yes }
+}
+
+# Country scope: it can still answer the question about scope:te_pact46_victim, and nothing else calls it in
+te_pact46_friend_still_fights = {
+	exists = scope:te_pact46_victim
+	exists = scope:te_pact46_attacker
+	is_subject = no
+	is_revolutionary = no
+	scope:te_pact46_victim = { has_war_with = scope:te_pact46_attacker }
+	NOR = {
+		has_war_with = scope:te_pact46_victim
+		has_war_with = scope:te_pact46_attacker
+		te_pact46_is_bound_to = { WHOM = scope:te_pact46_victim }
+		AND = {
+			te_late_start_nato_stands = yes
+			c:USA ?= { is_in_same_power_bloc = scope:te_pact46_victim }
+			OR = {
+				c:USA ?= this
+				is_in_same_power_bloc = scope:te_pact46_victim
+			}
+		}
+	}
+}
+
+# Country scope: what the treaty of Dunkirk was written for
+te_pact46_friend_faces_the_threat = {
+	has_variable = te_pact46_dunkirk
+	scope:te_pact46_attacker ?= { te_pact46_is_the_threat = yes }
+}
+
+# Country scope
+te_pact46_victim_is_disliked = {
+	scope:te_pact46_victim ?= { relations:root < 0 }
+}

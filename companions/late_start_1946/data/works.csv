@@ -1,0 +1,14 @@
+tag,building,state,levels,sources,note
+BOL,lead_mine,POTOSI,6,comibol,"Tin, which the game hasn't got, stands as lead. The three big companies had about 29,000 miners and made 27,000 tons of tin when they were nationalized in 1952, and smaller firms had more. A level has 7,000 workers"
+KUW,oil_rig,BASRA,1,kuwait_oil,"Burgan, drilled before the war and capped. The first cargo left in June 1946, and the year's 5.9 million barrels are 16,000 a day"
+JAP,silk_plantation,KANTO,2,usda_japan_1961,"Gunma and Saitama. Japan reeled a tenth of its prewar silk in 1945, and raised 53,000 tons of cocoons in 1947 against 400,000 in 1930. The six levels in this table are about what its own mills and people use; the split by region is an estimate"
+JAP,silk_plantation,HOKUSHINETSU,2,usda_japan_1961,"Nagano, the leading silk country"
+JAP,silk_plantation,TOKAI,1,usda_japan_1961,Yamanashi and Aichi
+JAP,silk_plantation,TOHOKU,1,usda_japan_1961,Fukushima and Yamagata
+JAP,steel_mill,KYUSHU,5,yawata_steel,"Yawata, which rolled about a quarter of Japan's steel in 1944"
+HND,steel_mill,BIHAR,10,tata_steel,"Tata's works at Jamshedpur, the largest in the British Empire in 1939. The levels are an estimate"
+HND,textile_mill,WEST_BENGAL,14,india_labour_1948,"The jute mills along the Hooghly. The levels are an estimate"
+HND,textile_mill,BOMBAY,10,india_labour_1950,"Bombay's cotton mills. The province had 789,000 factory workers in 1949, more than any other. The levels are an estimate"
+HND,textile_mill,GUJARAT,8,india_labour_1950,"The cotton mills of Ahmedabad and Baroda. The levels are an estimate"
+NOR,port,EASTERN_NORWAY,3,ece_1948,"Oslo and the south. Norway had the second largest merchant fleet in Europe: 3.76 million tons on June 30, 1947, against Britain's 16.2 million, and less in 1946. British ports made about 0.12 merchant marine for each thousand tons in the twenty-fourth test game, which gives Norway 300 to 450. A level makes 30, but only 2 of 13 levels found staff in the twenty-fifth game, so it has 5. The split by region is an estimate"
+NOR,port,WESTERN_NORWAY,2,ece_1948,"Bergen, Haugesund and Stavanger"

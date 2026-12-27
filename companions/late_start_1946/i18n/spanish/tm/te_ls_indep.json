@@ -1,0 +1,786 @@
+{
+ "je_te_ls_indep_promises": {
+  "en": "Promised Dates",
+  "es": "Fechas prometidas"
+ },
+ "je_te_ls_indep_promises_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: no promised date is still open",
+  "es": "La $concept_journal_entry$ ha concluido: no queda pendiente ninguna fecha prometida"
+ },
+ "je_te_ls_indep_promises_goal_tt": {
+  "en": "Every promise has been answered.",
+  "es": "Todas las promesas han tenido respuesta."
+ },
+ "je_te_ls_indep_promises_reason": {
+  "en": "We have promised other countries that they will govern themselves. Each question comes up on its date, and until then nothing is decided. We can bring a date forward, put it off for two years once when we are asked, or refuse.[ROOT.GetCountry.GetCustom('te_ls_indep_line_PHI')][ROOT.GetCountry.GetCustom('te_ls_indep_line_EOT')][ROOT.GetCountry.GetCustom('te_ls_indep_line_BUR')][ROOT.GetCountry.GetCustom('te_ls_indep_line_CEY')]",
+  "es": "Hemos prometido a otros países que se gobernarán a sí mismos. Cada cuestión se plantea en su fecha, y hasta entonces no se decide nada. Podemos adelantar una fecha, aplazarla dos años una vez cuando nos pregunten, o negarnos.[ROOT.GetCountry.GetCustom('te_ls_indep_line_PHI')][ROOT.GetCountry.GetCustom('te_ls_indep_line_EOT')][ROOT.GetCountry.GetCustom('te_ls_indep_line_BUR')][ROOT.GetCountry.GetCustom('te_ls_indep_line_CEY')]"
+ },
+ "je_te_ls_indep_waiting": {
+  "en": "Waiting for Our Date",
+  "es": "A la espera de nuestra fecha"
+ },
+ "je_te_ls_indep_waiting_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: the promise was withdrawn",
+  "es": "La $concept_journal_entry$ ha concluido: la promesa fue retirada"
+ },
+ "je_te_ls_indep_waiting_lost_tt": {
+  "en": "The promise has been withdrawn.",
+  "es": "La promesa se ha retirado."
+ },
+ "je_te_ls_indep_waiting_reason": {
+  "en": "We have been promised a government of our own.\\n\\n[ROOT.GetCountry.GetCustom('te_ls_indep_our_date')]\\n\\nWe can press [ROOT.GetCountry.GetOverlord.GetName] for an earlier date once a year.",
+  "es": "Nos han prometido un gobierno propio.\\n\\n[ROOT.GetCountry.GetCustom('te_ls_indep_our_date')]\\n\\nPodemos exigir a [ROOT.GetCountry.GetOverlord.GetName] una fecha anterior una vez al año."
+ },
+ "je_te_ls_indep_waiting_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: we govern ourselves",
+  "es": "La $concept_journal_entry$ ha concluido: nos gobernamos a nosotros mismos"
+ },
+ "je_te_ls_indep_waiting_won_tt": {
+  "en": "We are independent or a dominion.",
+  "es": "Somos independientes o un dominio."
+ },
+ "te_ls_indep.1.a": {
+  "en": "We gave our word and a date. Haul down the flag.",
+  "es": "Dimos nuestra palabra y una fecha. Arriad la bandera."
+ },
+ "te_ls_indep.1.b": {
+  "en": "Give them independence, a rebuilding fund, and no conditions.",
+  "es": "Independencia, un fondo de reconstrucción y sin condiciones."
+ },
+ "te_ls_indep.1.c": {
+  "en": "Rebuild Manila first. Two more years.",
+  "es": "Primero reconstruir Manila. Dos años más."
+ },
+ "te_ls_indep.1.d": {
+  "en": "A law of 1934 made the Philippines a commonwealth for ten years and set July 4, 1946, for its independence. The war took four of those years. Manila is in ruins, and most of the sugar mills are not working. Congress has a trade bill ready that would keep our market open to Philippine goods and give our citizens an equal right to the islands' land and mines. The War Department wants to know which bases it may keep.",
+  "es": "Una ley de 1934 hizo de Filipinas una mancomunidad por diez años y fijó su independencia para el 4 de julio de 1946. La guerra se llevó cuatro de esos años. Manila está en ruinas y la mayoría de los ingenios azucareros no funcionan. El Congreso tiene preparada una ley de comercio que mantendría nuestro mercado abierto a los productos filipinos y daría a nuestros ciudadanos el mismo derecho a la tierra y las minas de las islas. El Departamento de Guerra quiere saber qué bases puede conservar."
+ },
+ "te_ls_indep.1.e": {
+  "en": "The islands stay American.",
+  "es": "Las islas siguen siendo estadounidenses."
+ },
+ "te_ls_indep.1.f": {
+  "en": "To the Secretary, from the High Commissioner's office in Manila. The stand for the ceremony is up in front of the burned legislature, and the carpenters have asked to be paid in rice. Eight hundred chairs are promised and three hundred have come. We have found a halyard long enough for the two flags to pass each other. The old general who fought us in 1899 has been asked to march and says that he will. We have told the ships in the bay to fire twenty-one guns and no more, since the walls near the river are not sound.",
+  "es": "Al Secretario, desde la oficina del alto comisionado en Manila. La tribuna para la ceremonia ya está montada ante el parlamento quemado, y los carpinteros han pedido que se les pague en arroz. Hay prometidas ochocientas sillas y han llegado trescientas. Hemos encontrado una driza lo bastante larga para que las dos banderas puedan cruzarse. Al viejo general que nos combatió en 1899 se le ha pedido que desfile, y dice que lo hará. Hemos ordenado a los barcos de la bahía que disparen veintiún cañonazos y ni uno más, porque los muros junto al río no están firmes."
+ },
+ "te_ls_indep.1.t": {
+  "en": "The Fourth of July",
+  "es": "El Cuatro de Julio"
+ },
+ "te_ls_indep.10.a": {
+  "en": "A republic, outside the Commonwealth.",
+  "es": "Una república, fuera de la Commonwealth."
+ },
+ "te_ls_indep.10.b": {
+  "en": "A republic, with the army at its head until order is restored.",
+  "es": "Una república, con el ejército al frente hasta que se restablezca el orden."
+ },
+ "te_ls_indep.10.c": {
+  "en": "A dominion for now. We need the loans.",
+  "es": "Un dominio de momento. Necesitamos los préstamos."
+ },
+ "te_ls_indep.10.d": {
+  "en": "The assembly in Rangoon has finished our constitution, and the governor's bags are packed. It makes Burma a republic, which the Commonwealth has never had as a member, so we would leave the Commonwealth on our first day. The British would sooner have us stay as a dominion, with trade and loans on easier terms and their king on our coins. The astrologers have been asked for a lucky hour, and they name one before dawn.",
+  "es": "La asamblea de Rangún ha terminado nuestra constitución, y el gobernador tiene hechas las maletas. Hace de Birmania una república, algo que la Commonwealth nunca ha tenido entre sus miembros, así que la abandonaríamos el primer día. Los británicos preferirían que siguiéramos como dominio, con comercio y préstamos en mejores condiciones y su rey en nuestras monedas. Se ha pedido a los astrólogos una hora propicia, y señalan una antes del alba."
+ },
+ "te_ls_indep.10.f": {
+  "en": "People had been coming in since midnight, on foot and by bullock cart, and they filled the road between the lamps. Nobody had told them when it would be. They sat on mats with children asleep across their knees. On the lawn two sailors stood at the foot of the pole and kept their hands in their sleeves. A little after four an officer looked at his watch and said something, and they took hold of the rope. The first flag came down wet with dew. Somebody shook it out, folded it and carried it to a car.",
+  "es": "La gente venía llegando desde la medianoche, a pie y en carro de bueyes, y llenaba la calle entre los faroles. Nadie les había dicho a qué hora sería. Se sentaban en esteras con niños dormidos sobre las rodillas. En el césped, dos marineros esperaban al pie del mástil con las manos metidas en las mangas. Poco después de las cuatro, un oficial miró el reloj y dijo algo, y ellos asieron la cuerda. La primera bandera bajó mojada de rocío. Alguien la sacudió, la dobló y la llevó a un coche."
+ },
+ "te_ls_indep.10.t": {
+  "en": "Before Sunrise",
+  "es": "Antes del amanecer"
+ },
+ "te_ls_indep.11.a": {
+  "en": "Write most of it off, and send the officers.",
+  "es": "Condonar casi todo y enviar a los oficiales."
+ },
+ "te_ls_indep.11.b": {
+  "en": "A debt is a debt. They will pay as the rice sells.",
+  "es": "Una deuda es una deuda. Pagarán según vendan el arroz."
+ },
+ "te_ls_indep.11.c": {
+  "en": "Drop the matter, and leave them to it.",
+  "es": "Olvidar el asunto, y que se las arreglen."
+ },
+ "te_ls_indep.11.d": {
+  "en": "Burma has left the Commonwealth. It owes us for the civil administration we set up behind the army in 1945, and it cannot pay. We could write off part of the debt and send officers to train its forces, which buy their rifles from us. Members of Parliament ask why we should pay for a country that has walked out.",
+  "es": "Birmania ha abandonado la Commonwealth. Nos debe la administración civil que montamos tras el ejército en 1945, y no puede pagar. Podríamos condonar parte de la deuda y enviar oficiales para instruir a sus fuerzas, que nos compran los fusiles. Los diputados preguntan por qué hemos de pagar por un país que se ha marchado."
+ },
+ "te_ls_indep.11.f": {
+  "en": "Minute to the Treasury, from the Burma section. I have been through the claim again. A third of it is for rice, trucks and cloth given out in 1945 to people who had none, and the receipts are signed by officers who have since gone home. Of the trucks we could trace nineteen. The Burmese do not dispute the sum. They say that the bridges we blew up in 1942 were worth more. I recommend that we settle for what can be paid and ask for the training mission in the same letter, while the men who would run it are still in Rangoon.",
+  "es": "Nota para el Tesoro, de la sección de Birmania. He vuelto a examinar la reclamación. Un tercio corresponde a arroz, camiones y tela repartidos en 1945 entre quienes no tenían nada, y los recibos los firman oficiales que desde entonces se han vuelto a casa. De los camiones hemos podido localizar diecinueve. Los birmanos no discuten la suma. Dicen que los puentes que volamos en 1942 valían más. Recomiendo que nos conformemos con lo que pueda pagarse y pidamos la misión de instrucción en la misma carta, mientras los hombres que la dirigirían sigan en Rangún."
+ },
+ "te_ls_indep.11.t": {
+  "en": "What Burma Owes",
+  "es": "Lo que debe Birmania"
+ },
+ "te_ls_indep.12.a": {
+  "en": "A dominion, like Canada. The navy keeps its harbor.",
+  "es": "Un dominio, como Canadá. La marina conserva su puerto."
+ },
+ "te_ls_indep.12.b": {
+  "en": "Full independence, and a treaty for the harbor.",
+  "es": "Independencia plena y un tratado por el puerto."
+ },
+ "te_ls_indep.12.c": {
+  "en": "We should see how India turns out first.",
+  "es": "Antes veamos cómo acaba lo de la India."
+ },
+ "te_ls_indep.12.d": {
+  "en": "Ceylon's ministers have run most of the island's own affairs since 1931 and worked with us all through the war. They have an elected house and a new constitution, and they ask for the rest: foreign policy and defense. They offer us the harbor at Trincomalee and the airfield at Katunayake for as long as both sides want it. The Admiralty has no other harbor of that size between Aden and Singapore.",
+  "es": "Los ministros de Ceilán gestionan desde 1931 la mayor parte de los asuntos de la isla y colaboraron con nosotros durante toda la guerra. Tienen una cámara electa y una constitución nueva, y piden lo que falta: la política exterior y la defensa. Nos ofrecen el puerto de Trincomalee y el aeródromo de Katunayake mientras ambas partes lo deseen. El Almirantazgo no tiene otro puerto de ese tamaño entre Adén y Singapur."
+ },
+ "te_ls_indep.12.e": {
+  "en": "The island is worth more to us than their manners.",
+  "es": "La isla vale más para nosotros que sus buenos modales."
+ },
+ "te_ls_indep.12.f": {
+  "en": "Two men stood in the shade of the customs shed at Trincomalee and watched the pilot boat go out.\\n\\n\\\"They say that the navy stays,\\\" said the younger one.\\n\\n\\\"It was here when my father had this desk. The Dutch were here before that. What changes for us is the form.\\\"\\n\\n\\\"Which form?\\\"\\n\\n\\\"The one for harbor dues. At the top it says who the money is for.\\\" He took a sheet from the pile, crossed out a line with his pen and wrote another above it. \\\"Take that to the printer and ask him for two thousand.\\\"",
+  "es": "Dos hombres, a la sombra del tinglado de la aduana de Trincomalee, miraban salir la lancha del práctico.\\n\\n—Dicen que la marina se queda —dijo el más joven.\\n\\n—Ya estaba aquí cuando mi padre tenía esta mesa. Antes estuvieron los holandeses. Lo que cambia para nosotros es el impreso.\\n\\n—¿Qué impreso?\\n\\n—El de los derechos de puerto. Arriba dice para quién es el dinero. —Cogió una hoja del montón, tachó una línea con la pluma y escribió otra encima—. Llévale esto al impresor y pídele dos mil."
+ },
+ "te_ls_indep.12.t": {
+  "en": "Ceylon Has Waited Politely",
+  "es": "Ceilán ha esperado con buenos modales"
+ },
+ "te_ls_indep.13.a": {
+  "en": "Pass it as drafted.",
+  "es": "Aprobarlo tal como está."
+ },
+ "te_ls_indep.13.b": {
+  "en": "Seven years on the island is enough. Register them.",
+  "es": "Bastan siete años en la isla. Que se registren."
+ },
+ "te_ls_indep.13.c": {
+  "en": "Leave the bill on the table and talk to Delhi.",
+  "es": "Dejar el proyecto en la mesa y hablar con Delhi."
+ },
+ "te_ls_indep.13.d": {
+  "en": "Our first citizenship bill is before the house. It asks people to prove that their fathers were born in Ceylon. The Tamils who pick the tea on the hill estates came from India, some of them three generations ago, and very few have papers. As drafted, the bill would leave about seven hundred thousand people citizens of nowhere. Many of them voted for the left in the last election. India's government says that they are Ceylon's people.",
+  "es": "Nuestro primer proyecto de ciudadanía está en la cámara. Exige demostrar que el padre nació en Ceilán. Los tamiles que recogen el té en las plantaciones de las montañas vinieron de la India, algunos hace tres generaciones, y muy pocos tienen papeles. Tal como está redactado, el proyecto dejaría a unas setecientas mil personas sin ciudadanía de ninguna parte. Muchas votaron a la izquierda en las últimas elecciones. El gobierno de la India dice que son gente de Ceilán."
+ },
+ "te_ls_indep.13.f": {
+  "en": "A tea picker at the registrar's table on a hill estate: \\\"My mother was born in the third line room, there, behind the store. My father in the same row. Nobody wrote it down. The kangany kept a book, and it had our names in it for the pay, and that book was burned when they built the new office. I have the basket number. I have the scar from the pruning knife from when I was nine, in that field. You ask for a paper from a time when nobody gave us one. Write that I was born here. Write that I told you.\\\"",
+  "es": "Una recolectora de té ante la mesa del registrador, en una plantación de las montañas: «Mi madre nació en el tercer cuarto del barracón, allí, detrás del almacén. Mi padre, en la misma hilera. Nadie lo apuntó. El kangany llevaba un libro donde estaban nuestros nombres para la paga, y ese libro se quemó cuando construyeron la oficina nueva. Tengo el número de la cesta. Tengo la cicatriz de la podadera, de cuando tenía nueve años, en aquel campo. Usted me pide un papel de una época en la que nadie nos daba ninguno. Escriba que nací aquí. Escriba que se lo he dicho»."
+ },
+ "te_ls_indep.13.t": {
+  "en": "Who Is a Citizen",
+  "es": "Quién es ciudadano"
+ },
+ "te_ls_indep.14.a": {
+  "en": "Take Insein back, street by street.",
+  "es": "Recuperar Insein, calle por calle."
+ },
+ "te_ls_indep.14.b": {
+  "en": "Offer them a state of their own inside the union.",
+  "es": "Ofrecerles un estado propio dentro de la unión."
+ },
+ "te_ls_indep.14.c": {
+  "en": "Let them have Tenasserim, and let that be the end of it.",
+  "es": "Que se queden con Tenasserim, y que ahí acabe todo."
+ },
+ "te_ls_indep.14.d": {
+  "en": "The Karen soldiers of our army fought beside the British to the end of the war, and their leaders have asked for a country of their own ever since. They want Tenasserim and most of the delta, where more Burmese than Karen live. Their volunteers hold several towns already. This week the militia and the volunteers fired on each other at Insein, nine miles from the capital, and some of our own Karen battalions have stopped answering orders.",
+  "es": "Los soldados karen de nuestro ejército lucharon junto a los británicos hasta el final de la guerra, y desde entonces sus dirigentes piden un país propio. Quieren Tenasserim y la mayor parte del delta, donde viven más birmanos que karen. Sus voluntarios ya controlan varias ciudades. Esta semana la milicia y los voluntarios se han tiroteado en Insein, a nueve millas de la capital, y algunos de nuestros propios batallones karen han dejado de obedecer órdenes."
+ },
+ "te_ls_indep.14.f": {
+  "en": "Voices from the road between Insein and Rangoon.\\n\\n\\\"My husband is in the First Karen Rifles, and my brother is in the militia. I am taking the children to my aunt, and I have not told either of them where she lives.\\\"\\n\\n\\\"The British promised them something. They promised everybody something.\\\"\\n\\n\\\"The nine o'clock train will go as far as the bridge. After that you walk.\\\"\\n\\n\\\"They were our neighbors before the war, and on some nights during it they were not. People here remember both.\\\"",
+  "es": "Voces de la carretera entre Insein y Rangún.\\n\\n«Mi marido está en el Primero de Fusileros Karen y mi hermano en la milicia. Me llevo a los niños con mi tía, y a ninguno de los dos le he dicho dónde vive».\\n\\n«Los británicos les prometieron algo. A todos les prometieron algo».\\n\\n«El tren de las nueve llega hasta el puente. De ahí en adelante, a pie».\\n\\n«Eran nuestros vecinos antes de la guerra, y algunas noches durante ella no lo fueron. Aquí la gente se acuerda de las dos cosas»."
+ },
+ "te_ls_indep.14.t": {
+  "en": "The Karen Want a State",
+  "es": "Los karen quieren un estado"
+ },
+ "te_ls_indep.15.a": {
+  "en": "They have a point. Bring us the papers.",
+  "es": "No les falta razón. Traednos los papeles."
+ },
+ "te_ls_indep.15.b": {
+  "en": "We named a date, and we will keep to it.",
+  "es": "Dimos una fecha y la vamos a respetar."
+ },
+ "te_ls_indep.15.d": {
+  "en": "The government of [SCOPE.sCountry('te_ls_indep_asker').GetName] asks us to settle its future now and not wait for the date we had in mind. Its ministers say that a promise with a year on it is worth less every month, and that they can keep order better with an answer in their hands.",
+  "es": "El gobierno de [SCOPE.sCountry('te_ls_indep_asker').GetName] nos pide que decidamos su futuro ya, sin esperar a la fecha que teníamos pensada. Sus ministros dicen que una promesa con un año escrito encima vale menos cada mes, y que con una respuesta en la mano podrán mantener mejor el orden."
+ },
+ "te_ls_indep.15.f": {
+  "en": "Note of a meeting, for the file. Their minister stayed forty minutes and did not sit down. I said that the date had been chosen with care. The minister asked who had chosen it, and I said that I would find out. We went through the list of what must be ready first: the courts, the currency, the pensions of our own officials. The minister had an answer for each and had brought them in writing. I have put the paper behind this one. A reply was asked for by the end of the month.",
+  "es": "Acta de una reunión, para el archivo. Su ministro se quedó cuarenta minutos y no se sentó. Dije que la fecha se había elegido con cuidado. El ministro preguntó quién la había elegido, y dije que lo averiguaría. Repasamos la lista de lo que debe estar listo antes: los tribunales, la moneda, las pensiones de nuestros propios funcionarios. El ministro tenía respuesta para cada punto y las traía por escrito. He puesto el documento detrás de este. Pidieron contestación para finales de mes."
+ },
+ "te_ls_indep.15.t": {
+  "en": "A Request for an Earlier Date",
+  "es": "Petición de una fecha anterior"
+ },
+ "te_ls_indep.16.a": {
+  "en": "Keep the shops open and the crowds calm.",
+  "es": "Que sigan abiertas las tiendas y calmadas las multitudes."
+ },
+ "te_ls_indep.16.b": {
+  "en": "Call the whole country out for a day.",
+  "es": "Convocar a todo el país durante un día."
+ },
+ "te_ls_indep.16.d_held": {
+  "en": "We asked for an earlier date and have been told to wait for the one we were promised. The letter thanks us for our patience. The newspapers have printed it on the front page.",
+  "es": "Pedimos una fecha anterior y nos han dicho que esperemos a la que nos prometieron. La carta nos agradece la paciencia. Los periódicos la han publicado en primera plana."
+ },
+ "te_ls_indep.16.d_put_off": {
+  "en": "The question of our independence has been put off for two years. The letter says that the country is not ready, and lists the railways and the budget. The parties have called a meeting for tonight.",
+  "es": "La cuestión de nuestra independencia se ha aplazado dos años. La carta dice que el país no está preparado y enumera los ferrocarriles y el presupuesto. Los partidos han convocado una reunión para esta noche."
+ },
+ "te_ls_indep.16.d_withdrawn": {
+  "en": "We have been told that we will not be independent. The letter speaks of our common history and names no date. The parties have called a meeting for tonight, and the police have asked for more men.",
+  "es": "Nos han comunicado que no seremos independientes. La carta habla de nuestra historia común y no da ninguna fecha. Los partidos han convocado una reunión para esta noche, y la policía ha pedido más hombres."
+ },
+ "te_ls_indep.16.f": {
+  "en": "Remarks heard outside the government offices on the day the answer came.\\n\\n\\\"I closed the shop at noon. Everybody did. There was nobody to sell to.\\\"\\n\\n\\\"They write a very good letter. You have to read it twice to find the no.\\\"\\n\\n\\\"My son wants to march. I told him to eat first.\\\"\\n\\n\\\"I have worked for their administration for twenty years, and today I came in by the back door.\\\"",
+  "es": "Comentarios oídos a las puertas de las oficinas del gobierno el día que llegó la respuesta.\\n\\n«Cerré la tienda a mediodía. Todos cerraron. No había a quién vender».\\n\\n«Escriben unas cartas muy buenas. Hay que leerlas dos veces para encontrar el no».\\n\\n«Mi hijo quiere ir a la marcha. Le he dicho que coma primero».\\n\\n«Llevo veinte años trabajando para su administración, y hoy he entrado por la puerta de atrás»."
+ },
+ "te_ls_indep.16.t": {
+  "en": "The Answer",
+  "es": "La respuesta"
+ },
+ "te_ls_indep.17.a": {
+  "en": "A holiday for everyone. The work can start tomorrow.",
+  "es": "Fiesta para todos. El trabajo puede empezar mañana."
+ },
+ "te_ls_indep.17.b": {
+  "en": "Put the money for the fireworks into the schools.",
+  "es": "El dinero de los fuegos artificiales, para las escuelas."
+ },
+ "te_ls_indep.17.d_BUR": {
+  "en": "The governor now signs what our own cabinet sends him, and Burma has become a dominion. The streets of Rangoon are full. Some of the banners ask why the king is still on the coins.",
+  "es": "El gobernador firma ahora lo que le envía nuestro propio gabinete, y Birmania es ya un dominio. Las calles de Rangún están llenas. Algunas pancartas preguntan por qué el rey sigue en las monedas."
+ },
+ "te_ls_indep.17.d_CEY": {
+  "en": "Ceylon governs itself. The lion flag of Kandy, which the British took down in 1815, has been raised again in the capital. Our ministers have moved into the offices of the men who used to check their work.",
+  "es": "Ceilán se gobierna a sí misma. La bandera del león de Kandy, que los británicos arriaron en 1815, vuelve a ondear en la capital. Nuestros ministros se han instalado en los despachos de quienes antes revisaban su trabajo."
+ },
+ "te_ls_indep.17.d_EOT": {
+  "en": "The mandate is over, and Transjordan is independent. We have a small treasury, a good army and long borders in the desert. Our neighbors have sent their congratulations.",
+  "es": "El mandato ha terminado y Transjordania es independiente. Tenemos un tesoro pequeño, un buen ejército y largas fronteras en el desierto. Nuestros vecinos han enviado sus felicitaciones."
+ },
+ "te_ls_indep.17.d_PHI": {
+  "en": "Our flag flies alone over Manila. It flew beside the American one for ten years, and before that we could be jailed for showing it. We have a president, a congress and a debt, and the capital still has to be rebuilt.",
+  "es": "Nuestra bandera ondea sola sobre Manila. Durante diez años ondeó junto a la estadounidense, y antes de eso podían encarcelarnos por mostrarla. Tenemos un presidente, un congreso y una deuda, y la capital aún está por reconstruir."
+ },
+ "te_ls_indep.17.f": {
+  "en": "The school had one flag to sew and eleven girls to sew it. The teacher had drawn it on the blackboard with the measurements, and they had argued over which way up it went until she turned the newspaper around to show them. It was too long for the pole. They hemmed it again on the steps while the others were being lined up by height. When it went up there was no wind, and it hung against the pole so that nobody could see the design. The small ones at the front kept their hands at their sides and looked up at it.",
+  "es": "La escuela tenía una bandera que coser y once niñas para coserla. La maestra la había dibujado en la pizarra con las medidas, y habían discutido cuál era el lado de arriba hasta que ella dio la vuelta al periódico para enseñárselo. Era demasiado larga para el mástil. Volvieron a hacerle el dobladillo en los escalones mientras ponían a los demás en fila por estatura. Cuando la izaron no hacía viento, y quedó colgando contra el mástil de modo que nadie podía ver el dibujo. Los pequeños de delante la miraban desde abajo con las manos pegadas a los costados."
+ },
+ "te_ls_indep.17.t": {
+  "en": "A Flag of Our Own",
+  "es": "Una bandera propia"
+ },
+ "te_ls_indep.18.a": {
+  "en": "Try him in open court, with a lawyer of his own.",
+  "es": "Juicio público, con abogado propio."
+ },
+ "te_ls_indep.18.b": {
+  "en": "Let him leave the country, and his party keep its seats.",
+  "es": "Que se marche del país y su partido conserve los escaños."
+ },
+ "te_ls_indep.18.c": {
+  "en": "A military court, this week.",
+  "es": "Un tribunal militar, esta misma semana."
+ },
+ "te_ls_indep.18.d": {
+  "en": "Four men in army uniform drove up to the Secretariat in a jeep this morning, while the council was meeting. The soldiers on the gate asked for their papers, and there was shooting. Two of the four are dead, and the other two have told the police who sent them. General Aung San went on with the meeting. U Saw has been arrested at his house by the lake, where some of the missing guns were found in the water. His party says that the case was made up. The council has to decide what is done with him.",
+  "es": "Cuatro hombres con uniforme del ejército llegaron en jeep a la Secretaría esta mañana, mientras el consejo estaba reunido. Los soldados de la puerta les pidieron los papeles, y hubo un tiroteo. Dos de los cuatro han muerto, y los otros dos han contado a la policía quién los envió. El general Aung San siguió con la reunión. U Saw ha sido detenido en su casa junto al lago, donde aparecieron en el agua algunas de las armas desaparecidas. Su partido dice que el caso es un montaje. El consejo tiene que decidir qué se hace con él."
+ },
+ "te_ls_indep.18.f": {
+  "en": "The doorkeeper, to the police: \\\"The soldiers had been there for days and they were bored. One of them was showing me a trick with a coin. Then the jeep came, and the corporal stood up and put out his hand for the paper, as he had been told to. I got under the stairs. It was not long. When I came out he was sitting on the step with his hand wrapped in his cap, and he asked me if I had the coin. I looked for it, but there was glass all over the floor.\\\"",
+  "es": "El portero, a la policía: «Los soldados llevaban días allí y se aburrían. Uno me estaba enseñando un truco con una moneda. Entonces llegó el jeep, y el cabo se puso en pie y tendió la mano para pedir el papel, como le habían dicho. Me metí debajo de la escalera. No duró mucho. Cuando salí, estaba sentado en el escalón con la mano envuelta en la gorra, y me preguntó si tenía yo la moneda. La busqué, pero todo el suelo estaba lleno de cristales»."
+ },
+ "te_ls_indep.18.t": {
+  "en": "The Soldiers on the Gate",
+  "es": "Los soldados de la puerta"
+ },
+ "te_ls_indep.2.a": {
+  "en": "Accept all of it. We have a country to rebuild.",
+  "es": "Aceptarlo todo. Tenemos un país que reconstruir."
+ },
+ "te_ls_indep.2.b": {
+  "en": "They may keep their bases. The land is ours.",
+  "es": "Que se queden sus bases. La tierra es nuestra."
+ },
+ "te_ls_indep.2.c": {
+  "en": "No to both. We have had enough of other people's soldiers.",
+  "es": "No a ambas cosas. Ya basta de soldados ajenos."
+ },
+ "te_ls_indep.2.d": {
+  "en": "The Americans have offered free trade for eight years, help with rebuilding, and a treaty of defense. In return they want their citizens to have the same rights as ours to our land, mines and forests, which our constitution forbids, and they want to keep their air and naval bases. The army says that it cannot defend the islands alone. The bill's opponents say that we would be independent in name.",
+  "es": "Los estadounidenses han ofrecido libre comercio durante ocho años, ayuda para reconstruir y un tratado de defensa. A cambio quieren que sus ciudadanos tengan los mismos derechos que los nuestros sobre nuestras tierras, minas y bosques, cosa que nuestra constitución prohíbe, y quieren conservar sus bases aéreas y navales. El ejército dice que no puede defender las islas por sí solo. Quienes se oponen a la ley dicen que seríamos independientes solo de nombre."
+ },
+ "te_ls_indep.2.f": {
+  "en": "Remarks heard in Manila about the American trade act.\\n\\n\\\"My cousin has work at the air base, and eleven people eat from it.\\\"\\n\\n\\\"I read the constitution to my class each year. Now I am to tell them that one article of it is for sale.\\\"\\n\\n\\\"The mill burned in forty-five. The bank in San Francisco will lend if the act passes, and nobody here has the money.\\\"\\n\\n\\\"They fought beside us in Bataan. I do not see why they should need a paper to dig our gold.\\\"\\n\\n\\\"Sell the sugar where it sells. We can argue about the rest when there are roofs on the houses.\\\"",
+  "es": "Comentarios oídos en Manila sobre la ley de comercio estadounidense.\\n\\n«Mi primo tiene trabajo en la base aérea, y de él comen once personas».\\n\\n«Todos los años leo la constitución a mi clase. Ahora tengo que decirles que uno de sus artículos está en venta».\\n\\n«El ingenio ardió en el cuarenta y cinco. El banco de San Francisco prestará si se aprueba la ley, y aquí nadie tiene el dinero».\\n\\n«Lucharon a nuestro lado en Batán. No veo por qué habrían de necesitar un papel para sacar nuestro oro».\\n\\n«Vended el azúcar donde se venda. Ya discutiremos lo demás cuando las casas tengan tejado»."
+ },
+ "te_ls_indep.2.t": {
+  "en": "Equal Rights",
+  "es": "Igualdad de derechos"
+ },
+ "te_ls_indep.3.a": {
+  "en": "Send in the constabulary.",
+  "es": "Enviar a la policía militar."
+ },
+ "te_ls_indep.3.b": {
+  "en": "Send the guards home, pardon the Huks and hear them out.",
+  "es": "Guardias a casa, indulto a los huks y escucharlos."
+ },
+ "te_ls_indep.3.c": {
+  "en": "Give the tenant seven parts of the crop in ten, by law.",
+  "es": "Por ley, siete partes de cada diez para el arrendatario."
+ },
+ "te_ls_indep.3.d": {
+  "en": "The Huks of central Luzon fought the Japanese for three years and did not hand in their rifles afterward. They are tenant farmers for the most part, and they want a larger share of the rice they grow. The landowners have hired guards of their own, and men are being shot on both sides. The constabulary asks for leave to clear the villages. The Huk leaders say they will talk if the guards go home.",
+  "es": "Los huks del centro de Luzón combatieron a los japoneses durante tres años y después no entregaron los fusiles. La mayoría son arrendatarios y quieren una parte mayor del arroz que cultivan. Los terratenientes han contratado guardias propios, y en ambos bandos caen hombres a tiros. La policía militar pide permiso para limpiar las aldeas. Los jefes huks dicen que negociarán si los guardias se van a casa."
+ },
+ "te_ls_indep.3.f": {
+  "en": "A tenant in Pampanga, to the officer taking his statement: \\\"I plant the rice, I cut it and I carry it. Half goes to the owner. From my half I pay for the seed, and for what I borrowed to eat while it grew. When the Japanese came the owner went to Manila, and we kept the field and we kept the rifles. Now he is back with twelve men in a truck and he wants the rent for those years. You ask me who is a Huk in this village. I am telling you about the rice.\\\"",
+  "es": "Un arrendatario de Pampanga, al oficial que le toma declaración: «Yo planto el arroz, yo lo corto y yo lo acarreo. La mitad es para el amo. De mi mitad pago la semilla y lo que pedí prestado para comer mientras crecía. Cuando vinieron los japoneses, el amo se fue a Manila, y nosotros nos quedamos con el campo y con los fusiles. Ahora ha vuelto con doce hombres en un camión y quiere la renta de aquellos años. Me pregunta usted quién es huk en esta aldea. Yo le estoy hablando del arroz»."
+ },
+ "te_ls_indep.3.t": {
+  "en": "The Huks Keep Their Rifles",
+  "es": "Los huks no sueltan los fusiles"
+ },
+ "te_ls_indep.4.a": {
+  "en": "Sign the treaty. We will go on paying the Legion.",
+  "es": "Firmar el tratado. Seguiremos pagando la Legión."
+ },
+ "te_ls_indep.4.b": {
+  "en": "Independence, and we bring our own men home.",
+  "es": "Independencia, y traemos a nuestros hombres a casa."
+ },
+ "te_ls_indep.4.c": {
+  "en": "Not before Palestine is settled.",
+  "es": "No antes de que se resuelva lo de Palestina."
+ },
+ "te_ls_indep.4.d": {
+  "en": "Emir Abdullah of Transjordan sent the Arab Legion to fight beside us in Iraq and Syria in 1941, and has asked for his country's independence ever since. We hold Transjordan under a mandate of the old League of Nations, and we have said that it will end. The emir offers an alliance, our bases left where they are, and the Legion under its British officers. He cannot pay for the Legion himself.",
+  "es": "El emir Abdalá de Transjordania envió a la Legión Árabe a combatir a nuestro lado en Irak y Siria en 1941, y desde entonces pide la independencia de su país. Tenemos Transjordania bajo un mandato de la antigua Sociedad de Naciones, y hemos dicho que terminará. El emir ofrece una alianza, nuestras bases donde están y la Legión bajo sus oficiales británicos. No puede costear la Legión por sí mismo."
+ },
+ "te_ls_indep.4.e": {
+  "en": "We keep the mandate. The desert road is ours.",
+  "es": "Conservamos el mandato. La ruta del desierto es nuestra."
+ },
+ "te_ls_indep.4.f": {
+  "en": "Items to settle before the mandate over Transjordan ends, from the Resident's office in Amman:\\n\\nThe Legion's pay comes from us each quarter. The emir's treasury could carry it for about a month.\\nThe airfields at Amman and Mafraq stay in our use, and the emir asks that the guards salute his flag as well as ours.\\nThe postage stamps say Transjordan and may be used up before new ones are ordered.\\nThe emir will need a crown, or he may prefer none. The question has been put to his secretary.\\nThe Resident's house could be our legation once the roof is mended, and the emir has said that we may keep the garden.",
+  "es": "Asuntos que resolver antes de que termine el mandato sobre Transjordania, de la oficina del Residente en Ammán:\\n\\nLa paga de la Legión sale de nosotros cada trimestre. El tesoro del emir podría sostenerla cerca de un mes.\\nLos aeródromos de Ammán y Mafraq siguen a nuestra disposición, y el emir pide que los centinelas saluden su bandera además de la nuestra.\\nLos sellos de correos dicen Transjordania y pueden gastarse antes de encargar otros nuevos.\\nEl emir necesitará una corona, o quizá prefiera no tener ninguna. Se ha consultado a su secretario.\\nLa casa del Residente podría ser nuestra legación una vez reparado el tejado, y el emir ha dicho que podemos quedarnos con el jardín."
+ },
+ "te_ls_indep.4.t": {
+  "en": "The Emir Asks Again",
+  "es": "El emir vuelve a preguntar"
+ },
+ "te_ls_indep.5.a": {
+  "en": "King of this country, with the British as our friends.",
+  "es": "Rey de este país, con los británicos como amigos."
+ },
+ "te_ls_indep.5.b": {
+  "en": "King, and Damascus should hear what we think of the border.",
+  "es": "Rey, y que Damasco oiga qué pensamos de la frontera."
+ },
+ "te_ls_indep.5.c": {
+  "en": "King, and one Arab among Arabs. We vote with Cairo.",
+  "es": "Rey, y un árabe entre árabes. Votamos con El Cairo."
+ },
+ "te_ls_indep.5.d": {
+  "en": "The legislative council in Amman means to make Emir Abdullah a king. He has spoken for years of ruling one kingdom of Transjordan, Syria, Lebanon and Palestine, and he could say so from the throne. The Syrians and the Saudis would take it as a threat, and the British would rather not hear of it. Egypt and the Arab League would welcome a quieter king who voted with them.",
+  "es": "El consejo legislativo de Ammán quiere proclamar rey al emir Abdalá. Lleva años hablando de gobernar un solo reino de Transjordania, Siria, Líbano y Palestina, y podría decirlo desde el trono. Los sirios y los saudíes lo tomarían como una amenaza, y los británicos preferirían no oír hablar de ello. Egipto y la Liga Árabe verían con buenos ojos a un rey más discreto que votara con ellos."
+ },
+ "te_ls_indep.5.f": {
+  "en": "The tailor had been given four days. He knelt on the palace carpet with pins in his mouth while the emir stood by the window and read his speech to himself. Twice the emir raised an arm to turn a page, and twice the tailor sat back and waited for it to come down. A secretary came in with a telegram and was told to leave it on the chair. \\\"Longer in the sleeve,\\\" the emir said, still reading. The tailor nodded and moved the pins. Out in the court the Legion's band was practicing the same eight bars, and the drummer kept coming in early.",
+  "es": "Al sastre le habían dado cuatro días. Estaba arrodillado en la alfombra del palacio con alfileres en la boca mientras el emir, de pie junto a la ventana, leía para sí su discurso. Dos veces levantó el emir un brazo para pasar la página, y dos veces el sastre se echó atrás y esperó a que lo bajara. Entró un secretario con un telegrama y le dijeron que lo dejara en la silla. «Más larga la manga», dijo el emir sin dejar de leer. El sastre asintió y movió los alfileres. Fuera, en el patio, la banda de la Legión ensayaba los mismos ocho compases, y el tambor entraba siempre antes de tiempo."
+ },
+ "te_ls_indep.5.t": {
+  "en": "A Crown in Amman",
+  "es": "Una corona en Ammán"
+ },
+ "te_ls_indep.6.a": {
+  "en": "Within the year, and they choose whether to stay in the Commonwealth.",
+  "es": "En un año, y que elijan si siguen en la Commonwealth."
+ },
+ "te_ls_indep.6.b": {
+  "en": "A dominion under the king, starting now.",
+  "es": "Un dominio bajo el rey, desde ahora mismo."
+ },
+ "te_ls_indep.6.c": {
+  "en": "Burma must be rebuilt first. The governor stays two years.",
+  "es": "Primero hay que reconstruir Birmania. El gobernador sigue dos años."
+ },
+ "te_ls_indep.6.d": {
+  "en": "General Aung San raised an army beside the Japanese in 1942 and turned it against them in 1945. Now he leads the largest party in Burma, and he has come to London with a delegation to ask for independence within a year. Our plan of 1945 kept the governor in charge until the country was rebuilt. The police and the clerks in Rangoon are ready to strike against it, and India's leaders do not want Indian troops used to keep order there.",
+  "es": "El general Aung San levantó un ejército al lado de los japoneses en 1942 y lo volvió contra ellos en 1945. Ahora encabeza el mayor partido de Birmania y ha venido a Londres con una delegación a pedir la independencia en el plazo de un año. Nuestro plan de 1945 dejaba al gobernador al mando hasta que el país estuviera reconstruido. La policía y los funcionarios de Rangún están dispuestos a ir a la huelga contra ese plan, y los dirigentes de la India no quieren que se usen tropas indias para mantener el orden allí."
+ },
+ "te_ls_indep.6.d_others": {
+  "en": "A Burmese delegation has come to London to ask for independence within a year. Our plan of 1945 kept the governor in charge until the country was rebuilt. The police and the clerks in Rangoon are ready to strike against it, and India's leaders do not want Indian troops used to keep order there.",
+  "es": "Una delegación birmana ha venido a Londres a pedir la independencia en el plazo de un año. Nuestro plan de 1945 dejaba al gobernador al mando hasta que el país estuviera reconstruido. La policía y los funcionarios de Rangún están dispuestos a ir a la huelga contra ese plan, y los dirigentes de la India no quieren que se usen tropas indias para mantener el orden allí."
+ },
+ "te_ls_indep.6.e": {
+  "en": "The governor stays, and the police will see to the strikers.",
+  "es": "El gobernador se queda, y la policía se ocupará de los huelguistas."
+ },
+ "te_ls_indep.6.f": {
+  "en": "To my sister, from a clerk at the India and Burma offices. The Burmese delegation came on Thursday, and we had put out one chair too few. Their leader wore a greatcoat that somebody had lent him on the way, and he did not take it off until the second hour. I carried in the papers and saw that he had written a year at the top of his page and underlined it. Afterward they asked where they could buy rice, and nobody in the office knew. I have written to three departments about it, and tomorrow I am to take two of them to see Parliament from the gallery.",
+  "es": "A mi hermana, de un oficinista de las secretarías de la India y Birmania. La delegación birmana llegó el jueves, y habíamos puesto una silla de menos. Su jefe llevaba un capote que alguien le había prestado por el camino, y no se lo quitó hasta la segunda hora. Entré con los papeles y vi que había escrito un año en lo alto de su hoja y lo había subrayado. Después preguntaron dónde podían comprar arroz, y en la oficina nadie lo sabía. He escrito a tres departamentos al respecto, y mañana tengo que llevar a dos de ellos a ver el Parlamento desde la tribuna."
+ },
+ "te_ls_indep.6.t": {
+  "en": "A Visitor from Rangoon",
+  "es": "Una visita de Rangún"
+ },
+ "te_ls_indep.7.a": {
+  "en": "One union, with states of their own and the right to leave.",
+  "es": "Una sola unión, con estados propios y derecho a irse."
+ },
+ "te_ls_indep.7.b": {
+  "en": "One country, one law. We make no promises.",
+  "es": "Un solo país, una sola ley. No prometemos nada."
+ },
+ "te_ls_indep.7.c": {
+  "en": "Let the Shan princes stay with the British, if they prefer it.",
+  "es": "Que los príncipes shan sigan con los británicos, si lo prefieren."
+ },
+ "te_ls_indep.7.d": {
+  "en": "The Shan princes and the chiefs of the Kachin and Chin hills have met us at Panglong. The British governed them apart from the rest of Burma, and they are free to stay apart. They will join us if they keep their own courts and customs and are paid a fair share of the revenue. The Shan also want it in the constitution that they may leave after ten years. The Karen sent four men to listen and signed nothing.",
+  "es": "Los príncipes shan y los jefes de las montañas kachin y chin se han reunido con nosotros en Panglong. Los británicos los gobernaban aparte del resto de Birmania, y son libres de seguir aparte. Se unirán a nosotros si conservan sus propios tribunales y costumbres y reciben una parte justa de los ingresos. Los shan quieren además que la constitución diga que podrán marcharse al cabo de diez años. Los karen enviaron a cuatro hombres a escuchar y no firmaron nada."
+ },
+ "te_ls_indep.7.f": {
+  "en": "The tables had been carried out of the market hall and set end to end under a bamboo roof. The princes sat on one side in silk headcloths, the hill chiefs on the other in blankets against the morning cold. A man went along the row with a kettle. The paper had been typed three times during the night, and the third copy lay in the middle with a stone on it. One chief could not write. He pressed his thumb to the pad, looked at the mark for a while, wiped his hand on the grass and passed the paper to the next man.",
+  "es": "Habían sacado las mesas de la lonja y las habían puesto en fila bajo un techado de bambú. Los príncipes se sentaban a un lado, con tocados de seda, y los jefes de las montañas al otro, envueltos en mantas contra el frío de la mañana. Un hombre recorría la fila con una tetera. El documento se había mecanografiado tres veces durante la noche, y la tercera copia estaba en el centro con una piedra encima. Uno de los jefes no sabía escribir. Apretó el pulgar en el tampón, miró un rato la huella, se limpió la mano en la hierba y pasó el papel al siguiente."
+ },
+ "te_ls_indep.7.t": {
+  "en": "The Hill Leaders at Panglong",
+  "es": "Los jefes de las montañas en Panglong"
+ },
+ "te_ls_indep.8.a": {
+  "en": "Ask the police to go on looking. The council meets as usual.",
+  "es": "Que la policía siga buscando. El consejo se reúne como siempre."
+ },
+ "te_ls_indep.8.b": {
+  "en": "Put soldiers on the gate, whatever the general says.",
+  "es": "Soldados en la puerta, diga lo que diga el general."
+ },
+ "te_ls_indep.8.c": {
+  "en": "Arrest U Saw tonight. We can look for the proof tomorrow.",
+  "es": "Detener a U Saw esta noche. Las pruebas, mañana."
+ },
+ "te_ls_indep.8.d": {
+  "en": "Men in police uniform drew two hundred Bren guns from the ordnance depot with a forged order, and no police station has seen them. The detectives think that they went to U Saw, who was prime minister before the war and expects to be prime minister again. General Aung San's council meets on Saturdays in the old Secretariat, whose gate has no guard after nine. The general dislikes guards.",
+  "es": "Unos hombres con uniforme de policía sacaron doscientos fusiles ametralladores Bren del depósito de artillería con una orden falsa, y ninguna comisaría los ha visto. Los inspectores creen que fueron a parar a U Saw, que fue primer ministro antes de la guerra y espera volver a serlo. El consejo del general Aung San se reúne los sábados en la antigua Secretaría, cuya puerta no tiene guardia a partir de las nueve. Al general no le gustan los guardias."
+ },
+ "te_ls_indep.8.f": {
+  "en": "Found by the police among the papers of the Botataung ordnance depot:\\n\\nAn issue order for two hundred Bren guns, stamped and signed. The officer whose name is on it was in the hospital that day.\\nA second order for spare barrels, dated a week later and in the same hand.\\nThe gate book, in which the trucks are entered as police trucks. Their numbers belong to two buses.\\nA note from the storekeeper asking why the police need so many, with no answer written under it.",
+  "es": "Hallado por la policía entre los papeles del depósito de artillería de Botataung:\\n\\nUna orden de entrega de doscientos fusiles ametralladores Bren, sellada y firmada. El oficial cuyo nombre lleva estaba ese día en el hospital.\\nUna segunda orden por cañones de repuesto, fechada una semana después y con la misma letra.\\nEl libro de entradas de la puerta, donde los camiones constan como camiones de la policía. Sus matrículas son de dos autobuses.\\nUna nota del almacenero preguntando para qué necesita tantos la policía, sin respuesta debajo."
+ },
+ "te_ls_indep.8.t": {
+  "en": "Two Hundred Bren Guns",
+  "es": "Doscientos fusiles ametralladores Bren"
+ },
+ "te_ls_indep.9.a": {
+  "en": "Send for Thakin Nu. The council meets tomorrow, in this building.",
+  "es": "Llamad a Thakin Nu. El consejo se reúne mañana, en este edificio."
+ },
+ "te_ls_indep.9.b": {
+  "en": "His soldiers will finish what he began.",
+  "es": "Sus soldados terminarán lo que él empezó."
+ },
+ "te_ls_indep.9.d": {
+  "en": "At half past ten this morning four men in army uniform ran up the stairs of the Secretariat and fired into the council room. General Aung San and six of his ministers are dead. The police followed the jeep to U Saw's house by the lake and have arrested him. His party wants its vice president, Thakin Nu, to form a government tonight. The veterans of the general's army want one of their own.",
+  "es": "A las diez y media de esta mañana, cuatro hombres con uniforme del ejército subieron corriendo las escaleras de la Secretaría y dispararon contra la sala del consejo. El general Aung San y seis de sus ministros han muerto. La policía siguió el jeep hasta la casa de U Saw, junto al lago, y lo ha detenido. Su partido quiere que su vicepresidente, Thakin Nu, forme gobierno esta misma noche. Los veteranos del ejército del general quieren uno de los suyos."
+ },
+ "te_ls_indep.9.f": {
+  "en": "The doorkeeper, to the police: \\\"They came past me on the stairs. They had the badge of the Twelfth Army, and I stood aside for them, because you stand aside for soldiers. I heard the chairs. I thought that they were moving the chairs. Then a boy who carries files for the minister came out backward and sat down on the floor. I have worked in this building since the British built the new wing. I know everyone's step on those stairs. I did not know theirs, and I stood aside.\\\"",
+  "es": "El portero, a la policía: «Me pasaron por delante en las escaleras. Llevaban la insignia del Duodécimo Ejército y me aparté, porque uno se aparta ante los soldados. Oí las sillas. Creí que estaban moviendo las sillas. Luego un muchacho que lleva los expedientes del ministro salió andando de espaldas y se sentó en el suelo. Trabajo en este edificio desde que los británicos construyeron el ala nueva. Conozco los pasos de todos en esas escaleras. Los suyos no los conocía, y me aparté»."
+ },
+ "te_ls_indep.9.t": {
+  "en": "The Council Room",
+  "es": "La sala del consejo"
+ },
+ "te_ls_indep.again": {
+  "en": "We put this question off once and said that we would come back to it.\\n\\n",
+  "es": "Ya aplazamos una vez esta cuestión y dijimos que volveríamos a ella.\\n\\n"
+ },
+ "te_ls_indep_american_bases_tt": {
+  "en": "A treaty with the United States for ten years: a defensive pact and military access for the Americans.",
+  "es": "Un tratado con Estados Unidos por diez años: un pacto de defensa y acceso militar para los estadounidenses."
+ },
+ "te_ls_indep_american_pact_tt": {
+  "en": "A defensive pact with the United States for ten years.",
+  "es": "Un pacto de defensa con Estados Unidos por diez años."
+ },
+ "te_ls_indep_american_terms_tt": {
+  "en": "A treaty with the United States for ten years: a defensive pact, military access and trade privileges for the Americans, and the right for them to invest here.",
+  "es": "Un tratado con Estados Unidos por diez años: un pacto de defensa, acceso militar y privilegios comerciales para los estadounidenses, y el derecho a que inviertan aquí."
+ },
+ "te_ls_indep_burma_date_tt": {
+  "en": "From January 1948 on, Burma chooses whether to become a republic or a dominion. Until it has chosen, it stays our colony.",
+  "es": "A partir de enero de 1948, Birmania elige si pasa a ser una república o un dominio. Hasta que haya elegido, sigue siendo colonia nuestra."
+ },
+ "te_ls_indep_burma_republic_tt": {
+  "en": "We become a parliamentary republic in which every adult votes.",
+  "es": "Pasamos a ser una república parlamentaria en la que votan todos los adultos."
+ },
+ "te_ls_indep_burma_soldiers_tt": {
+  "en": "We become a presidential republic under an autocracy.",
+  "es": "Pasamos a ser una república presidencial bajo una autocracia."
+ },
+ "te_ls_indep_ceylon_republic_tt": {
+  "en": "Ceylon becomes a parliamentary republic.",
+  "es": "Ceilán se convierte en una república parlamentaria."
+ },
+ "te_ls_indep_council_guarded_tt": {
+  "en": "If somebody comes for the council, the guards have an even chance of stopping them.",
+  "es": "Si alguien viene a por el consejo, los guardias tienen las mismas probabilidades de detenerlo que de no hacerlo."
+ },
+ "te_ls_indep_council_open_tt": {
+  "en": "If somebody comes for the council, nothing will stop them.",
+  "es": "Si alguien viene a por el consejo, nada lo detendrá."
+ },
+ "te_ls_indep_council_safe_tt": {
+  "en": "Aung San and his council are safe from U Saw.",
+  "es": "Aung San y su consejo están a salvo de U Saw."
+ },
+ "te_ls_indep_dominion_tt": {
+  "en": "Becomes a dominion: a parliament that every adult votes for and a cabinet of its own, under the king.",
+  "es": "Pasa a ser un dominio: un parlamento votado por todos los adultos y un gabinete propio, bajo el rey."
+ },
+ "te_ls_indep_fighting_at_home": {
+  "en": "Fighting at Home",
+  "es": "Combates en casa"
+ },
+ "te_ls_indep_fighting_at_home_desc": {
+  "en": "Our army is fighting rebels inside our own borders.",
+  "es": "Nuestro ejército combate a los rebeldes dentro de nuestras fronteras."
+ },
+ "te_ls_indep_forward_BUR": {
+  "en": "Settle Burma Now",
+  "es": "Resolver ya lo de Birmania"
+ },
+ "te_ls_indep_forward_BUR_desc": {
+  "en": "Puts the question of Burma's independence now. Once we have agreed to it, Burma chooses now what it will be.",
+  "es": "Plantea ya la cuestión de la independencia de Birmania. Una vez que la hayamos aceptado, Birmania elige en el acto qué va a ser."
+ },
+ "te_ls_indep_forward_CEY": {
+  "en": "Settle Ceylon Now",
+  "es": "Resolver ya lo de Ceilán"
+ },
+ "te_ls_indep_forward_CEY_desc": {
+  "en": "Puts the question of Ceylon's self-government before February 4, 1948, or before the two years are up.",
+  "es": "Plantea la cuestión del autogobierno de Ceilán antes del 4 de febrero de 1948, o antes de que pasen los dos años."
+ },
+ "te_ls_indep_forward_EOT": {
+  "en": "Settle Transjordan Now",
+  "es": "Resolver ya lo de Transjordania"
+ },
+ "te_ls_indep_forward_EOT_desc": {
+  "en": "Puts the question of Transjordan's independence before March 22, 1946, or before the two years are up.",
+  "es": "Plantea la cuestión de la independencia de Transjordania antes del 22 de marzo de 1946, o antes de que pasen los dos años."
+ },
+ "te_ls_indep_forward_PHI": {
+  "en": "Settle the Philippines Now",
+  "es": "Resolver ya lo de Filipinas"
+ },
+ "te_ls_indep_forward_PHI_desc": {
+  "en": "Puts the question of Philippine independence before July 4, 1946, or before the two years are up.",
+  "es": "Plantea la cuestión de la independencia de Filipinas antes del 4 de julio de 1946, o antes de que pasen los dos años."
+ },
+ "te_ls_indep_forward_tt": {
+  "en": "The question is put within days, and it can still be answered any way.",
+  "es": "La cuestión se plantea en unos días, y aún puede responderse de cualquier manera."
+ },
+ "te_ls_indep_greater_syria_tt": {
+  "en": "We claim Syria and Lebanon.",
+  "es": "Reclamamos Siria y Líbano."
+ },
+ "te_ls_indep_karen_country_tt": {
+  "en": "Our part of Tenasserim becomes the independent country of Karen.",
+  "es": "Nuestra parte de Tenasserim se convierte en el país independiente de los karen."
+ },
+ "te_ls_indep_karen_state": {
+  "en": "Karen State",
+  "es": "Estado Karen"
+ },
+ "te_ls_indep_karen_state_desc": {
+  "en": "The Karen have a state of their own inside the union, with its own council.",
+  "es": "Los karen tienen un estado propio dentro de la unión, con su propio consejo."
+ },
+ "te_ls_indep_keep_tt": {
+  "en": "We won't be asked again.",
+  "es": "No volverán a preguntarnos."
+ },
+ "te_ls_indep_line_BUR_asked": {
+  "en": "\\n\\n#b Burma:#! the question is being answered now.",
+  "es": "\\n\\n#b Birmania:#! la cuestión se está respondiendo ahora."
+ },
+ "te_ls_indep_line_BUR_date": {
+  "en": "\\n\\n#b Burma:#! we have agreed. From January 4, 1948, it chooses whether to be a republic or a dominion.",
+  "es": "\\n\\n#b Birmania:#! hemos aceptado. A partir del 4 de enero de 1948, elige si ser una república o un dominio."
+ },
+ "te_ls_indep_line_BUR_later": {
+  "en": "\\n\\n#b Burma:#! put off for two years. After that we can't put it off again.",
+  "es": "\\n\\n#b Birmania:#! aplazada dos años. Después no podremos volver a aplazarla."
+ },
+ "te_ls_indep_line_BUR_waits": {
+  "en": "\\n\\n#b Burma:#! we are asked on January 27, 1947.",
+  "es": "\\n\\n#b Birmania:#! nos preguntarán el 27 de enero de 1947."
+ },
+ "te_ls_indep_line_CEY_asked": {
+  "en": "\\n\\n#b Ceylon:#! the question is being answered now.",
+  "es": "\\n\\n#b Ceilán:#! la cuestión se está respondiendo ahora."
+ },
+ "te_ls_indep_line_CEY_later": {
+  "en": "\\n\\n#b Ceylon:#! put off for two years. After that we can't put it off again.",
+  "es": "\\n\\n#b Ceilán:#! aplazada dos años. Después no podremos volver a aplazarla."
+ },
+ "te_ls_indep_line_CEY_waits": {
+  "en": "\\n\\n#b Ceylon:#! we are asked on February 4, 1948.",
+  "es": "\\n\\n#b Ceilán:#! nos preguntarán el 4 de febrero de 1948."
+ },
+ "te_ls_indep_line_EOT_asked": {
+  "en": "\\n\\n#b Transjordan:#! the question is being answered now.",
+  "es": "\\n\\n#b Transjordania:#! la cuestión se está respondiendo ahora."
+ },
+ "te_ls_indep_line_EOT_later": {
+  "en": "\\n\\n#b Transjordan:#! put off for two years. After that we can't put it off again.",
+  "es": "\\n\\n#b Transjordania:#! aplazada dos años. Después no podremos volver a aplazarla."
+ },
+ "te_ls_indep_line_EOT_waits": {
+  "en": "\\n\\n#b Transjordan:#! we are asked on March 22, 1946.",
+  "es": "\\n\\n#b Transjordania:#! nos preguntarán el 22 de marzo de 1946."
+ },
+ "te_ls_indep_line_PHI_asked": {
+  "en": "\\n\\n#b The Philippines:#! the question is being answered now.",
+  "es": "\\n\\n#b Filipinas:#! la cuestión se está respondiendo ahora."
+ },
+ "te_ls_indep_line_PHI_later": {
+  "en": "\\n\\n#b The Philippines:#! put off for two years. After that we can't put it off again.",
+  "es": "\\n\\n#b Filipinas:#! aplazada dos años. Después no podremos volver a aplazarla."
+ },
+ "te_ls_indep_line_PHI_waits": {
+  "en": "\\n\\n#b The Philippines:#! we are asked on July 4, 1946.",
+  "es": "\\n\\n#b Filipinas:#! nos preguntarán el 4 de julio de 1946."
+ },
+ "te_ls_indep_ne": {
+  "en": "Ne",
+  "es": "Ne"
+ },
+ "te_ls_indep_no_terms_tt": {
+  "en": "We will not ask the Philippines for military bases or for special rights.",
+  "es": "No pediremos a Filipinas bases militares ni derechos especiales."
+ },
+ "te_ls_indep_not_asked_tt": {
+  "en": "The question is not already waiting for an answer.",
+  "es": "La cuestión no está ya a la espera de respuesta."
+ },
+ "te_ls_indep_not_pressed_tt": {
+  "en": "We have not asked for an earlier date in the last year.",
+  "es": "No hemos pedido una fecha anterior en el último año."
+ },
+ "te_ls_indep_nu": {
+  "en": "Nu",
+  "es": "Nu"
+ },
+ "te_ls_indep_one_administration": {
+  "en": "One Administration",
+  "es": "Una sola administración"
+ },
+ "te_ls_indep_one_administration_desc": {
+  "en": "We refused the hill leaders any promise and govern their states from the capital.",
+  "es": "Negamos toda promesa a los jefes de las montañas y gobernamos sus estados desde la capital."
+ },
+ "te_ls_indep_our_date_BUR": {
+  "en": "The British are to answer at the end of January 1947.",
+  "es": "Los británicos deben responder a finales de enero de 1947."
+ },
+ "te_ls_indep_our_date_BUR_agreed": {
+  "en": "The British have agreed. From January 4, 1948, we choose whether to be a republic or a dominion.",
+  "es": "Los británicos han aceptado. A partir del 4 de enero de 1948, elegimos si ser una república o un dominio."
+ },
+ "te_ls_indep_our_date_CEY": {
+  "en": "The British are to answer on February 4, 1948.",
+  "es": "Los británicos deben responder el 4 de febrero de 1948."
+ },
+ "te_ls_indep_our_date_EOT": {
+  "en": "The British are to answer on March 22, 1946.",
+  "es": "Los británicos deben responder el 22 de marzo de 1946."
+ },
+ "te_ls_indep_our_date_PHI": {
+  "en": "The date in American law is July 4, 1946.",
+  "es": "La fecha que fija la ley estadounidense es el 4 de julio de 1946."
+ },
+ "te_ls_indep_our_date_asked": {
+  "en": "The question is being answered now.",
+  "es": "La cuestión se está respondiendo ahora."
+ },
+ "te_ls_indep_our_date_later": {
+  "en": "Our date has been put off for two years. After that it can't be put off again.",
+  "es": "Nuestra fecha se ha aplazado dos años. Después no podrá aplazarse otra vez."
+ },
+ "te_ls_indep_press_overlord": {
+  "en": "Press for an Earlier Date",
+  "es": "Exigir una fecha anterior"
+ },
+ "te_ls_indep_press_overlord_desc": {
+  "en": "Asks our overlord to settle our future now. If it refuses, our relations fall by 10. We can ask once a year.",
+  "es": "Pide a nuestro soberano que decida ya nuestro futuro. Si se niega, nuestras relaciones bajan en 10. Podemos pedirlo una vez al año."
+ },
+ "te_ls_indep_press_overlord_tt": {
+  "en": "Our overlord decides within days whether to settle our future now or keep to the date.",
+  "es": "Nuestro soberano decide en cuestión de días si resuelve ya nuestro futuro o mantiene la fecha."
+ },
+ "te_ls_indep_put_off_tt": {
+  "en": "We will be asked again in two years, and then we can't put it off.",
+  "es": "Volverán a preguntarnos dentro de dos años, y entonces no podremos aplazarlo."
+ },
+ "te_ls_indep_soldiers_tt": {
+  "en": "When Burma becomes independent, its army will head the government.",
+  "es": "Cuando Birmania sea independiente, su ejército encabezará el gobierno."
+ },
+ "te_ls_indep_tenants_share": {
+  "en": "Seven Parts in Ten",
+  "es": "Siete partes de cada diez"
+ },
+ "te_ls_indep_tenants_share_desc": {
+  "en": "A law gives the tenant seven parts of the rice crop in ten and the owner three.",
+  "es": "Una ley da al arrendatario siete partes de cada diez de la cosecha de arroz, y tres al propietario."
+ },
+ "te_ls_indep_terms_later_tt": {
+  "en": "From early 1947 on, we will ask the Philippines for military bases and for equal rights for our businesses. If it accepts, we pay it 10% of its yearly output for rebuilding.",
+  "es": "Desde principios de 1947, pediremos a Filipinas bases militares e igualdad de derechos para nuestras empresas. Si acepta, le pagaremos un 10% de su producción anual para la reconstrucción."
+ },
+ "te_ls_indep_thakin": {
+  "en": "Thakin",
+  "es": "Thakin"
+ },
+ "te_ls_indep_treaty_CEY": {
+  "en": "Anglo-Ceylonese Defense Agreement",
+  "es": "Acuerdo de Defensa Anglo-Ceilanés"
+ },
+ "te_ls_indep_treaty_CEY_tt": {
+  "en": "Two days later we sign a treaty with Ceylon for ten years: a defensive pact, and military access for our forces.",
+  "es": "Dos días después firmamos un tratado con Ceilán por diez años: un pacto de defensa y acceso militar para nuestras fuerzas."
+ },
+ "te_ls_indep_treaty_EOT": {
+  "en": "Treaty of London",
+  "es": "Tratado de Londres"
+ },
+ "te_ls_indep_treaty_EOT_tt": {
+  "en": "Two days later we sign a treaty with Transjordan for ten years: a defensive pact, and military access for our forces.",
+  "es": "Dos días después firmamos un tratado con Transjordania por diez años: un pacto de defensa y acceso militar para nuestras fuerzas."
+ },
+ "te_ls_indep_treaty_manila": {
+  "en": "Treaty of Manila",
+  "es": "Tratado de Manila"
+ },
+ "te_ls_indep_union_of_states": {
+  "en": "Panglong Agreement",
+  "es": "Acuerdo de Panglong"
+ },
+ "te_ls_indep_union_of_states_desc": {
+  "en": "The hill states joined us on the promise of their own courts, their own customs and the right to leave.",
+  "es": "Los estados de las montañas se unieron a nosotros bajo la promesa de tribunales propios, costumbres propias y derecho a irse."
+ },
+ "te_ls_indep_win": {
+  "en": "Win",
+  "es": "Win"
+ }
+}

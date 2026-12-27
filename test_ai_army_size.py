@@ -24,6 +24,14 @@ ROOT = Path(__file__).resolve().parent
 SCRIPT_VALUES = ROOT / "common/script_values"
 OURS = SCRIPT_VALUES / "zz_te_ai_army_size.txt"
 NAME = "wanted_army_size_script_value"
+FLOOR = ["=", {
+    "limit": ["=", {"has_variable": ["=", "te_ai_army_floor"]}],
+    "min": ["=", "var:te_ai_army_floor"],
+}]
+CEILING = ["=", {
+    "limit": ["=", {"has_variable": ["=", "te_ai_army_ceiling"]}],
+    "max": ["=", "var:te_ai_army_ceiling"],
+}]
 CAP = ["=", {
     "limit": ["=", {"has_variable": ["=", "te_ta_army_limit"]}],
     "max": ["=", "var:te_ta_army_limit"],
@@ -37,9 +45,11 @@ def ours():
 
 
 class AiArmySizeTest(unittest.TestCase):
-    def test_the_copy_is_vanillas_with_the_cap_added(self):
+    def test_the_copy_is_vanillas_with_the_floor_the_ceiling_and_the_cap_added(self):
         value = ours()[NAME]
         self.assertEqual(value[1]["if"].pop(), CAP, "the cap is the last `if`")
+        self.assertEqual(value[1]["if"].pop(), CEILING, "a script's own ceiling comes before it")
+        self.assertEqual(value[1]["if"].pop(), FLOOR, "and a script's own floor before that")
         vanilla = json.loads((ROOT / "vanilla_parsed/common/script_values.json").read_text(encoding="utf-8"))
         self.assertEqual(value, vanilla[NAME], "vanilla's value changed: restate it")
 

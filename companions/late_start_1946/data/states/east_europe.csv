@@ -1,0 +1,24 @@
+state,owner,splits,claims,sources,note
+MAZOVIA,POL,,,polish_soviet_border,"Bialystok went back to Poland in 1944. The treaty of August 16, 1945 closes the dispute over the eastern border"
+LOWER_SILESIA,POL,lon<15.0>GSV,CZH,potsdam_agreement;oder_neisse;frus_czech_claim,Oder-Neisse line. Czechoslovakia claimed the Kladsko (Glatz) district in June and August 1945
+UPPER_SILESIA,POL,,CZH,potsdam_agreement;frus_czech_claim,Czechoslovakia claimed the Hlubcice (Leobschütz) and Ratibor districts in June and August 1945
+GREATER_POLAND,POL,,,potsdam_agreement;polish_soviet_border,
+LESSER_POLAND,POL,,,potsdam_agreement;polish_soviet_border,
+WEST_PRUSSIA,POL,,,potsdam_agreement;polish_soviet_border,
+EAST_PRUSSIA,POL,lat>54.4>RUS,,potsdam_agreement;polish_soviet_border;soviet_republics,"Königsberg and Memel to the USSR, the south to Poland"
+POSEN,POL,,,potsdam_agreement;polish_soviet_border,
+WEST_GALICIA,POL,,,polish_soviet_border,Przemysl stayed Polish
+EAST_GALICIA,RUS,,,polish_soviet_border;soviet_republics,"The treaty of August 16, 1945 closes the dispute with Poland"
+CENTRAL_HUNGARY,HUN,,,hungary_armistice;paris_treaties_1947,
+BEKES,ROM,,,hungary_armistice;hungary_romania_border;northern_transylvania,"In 1946 the whole region lay in Romania: Oradea, Satu Mare, Baia Mare. Romania's administration came back in March 1945. Hungary first put a land claim to a great power in April 1946"
+TRANSDANUBIA,HUN,"near:16.29,46.66>YUG; near:16.6,46.34>YUG; near:16.58,47.52>AUS",,hungary_armistice;hungarian_occupation_yugoslavia;burgenland,"Prekmurje and Medjimurje are Yugoslav again. One province covers Burgenland and Sopron; it goes to Austria, which held most of it, though Sopron was Hungarian"
+DELVIDEK,YUG,,,hungarian_occupation_yugoslavia;yugoslavia,
+BANAT,ROM,,,banat;romania_armistice,"Romania's part, with Timisoara and Sânnicolau Mare. The Yugoslav Banat is in DELVIDEK"
+SLOVAKIA,CZH,,,czechoslovakia_third_republic;hungary_armistice,
+RUTHENIA,RUS,,,transcarpathia;soviet_republics,"Ceded by the treaty of June 29, 1945 and already under Soviet control, though the treaty came into force on January 30, 1946"
+SOUTHERN_TRANSYLVANIA,ROM,,,romania_armistice;paris_treaties_1947,
+NORTHERN_TRANSYLVANIA,ROM,,,romania_armistice;hungary_armistice;northern_transylvania;gyongyosi_notes,The armistice returned it subject to the peace settlement. No Hungarian claim is given: the first official demand found is of April 1946
+MOLDAVIA,ROM,,,romania_armistice;paris_treaties_1947,
+BUKOVINA,ROM,lat>47.85>RUS,,romania_armistice;soviet_republics,The armistice restored the Soviet border of June 1940
+WALLACHIA,ROM,,,romania_armistice;paris_treaties_1947,
+BESSARABIA,RUS,,,romania_armistice;soviet_republics,"The armistice restored the Soviet border of June 1940, which closes the dispute with Romania"

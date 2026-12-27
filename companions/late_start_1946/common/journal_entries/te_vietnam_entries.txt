@@ -1,0 +1,276 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md). Only te_vietnam_effects.txt brings these entries in, for France and for
+# Vietnam alike. Both read global variables, so that they show one state of affairs.
+
+je_te_vietnam_talks = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_vietnam_recall_button
+	scripted_button = te_vietnam_rice_button
+	scripted_button = te_vietnam_restrain_button
+	scripted_button = te_vietnam_envoy_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_1
+				trigger = { global_var:te_vietnam_news ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_2
+				trigger = { global_var:te_vietnam_news ?= 2 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_3
+				trigger = { global_var:te_vietnam_news ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_4
+				trigger = { global_var:te_vietnam_news ?= 4 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_5
+				trigger = { global_var:te_vietnam_news ?= 5 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_6
+				trigger = { global_var:te_vietnam_news ?= 6 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_7
+				trigger = { global_var:te_vietnam_news ?= 7 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_8
+				trigger = { global_var:te_vietnam_news ?= 8 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_9
+				trigger = { global_var:te_vietnam_news ?= 9 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_10
+				trigger = { global_var:te_vietnam_news ?= 10 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_11
+				trigger = { global_var:te_vietnam_news ?= 11 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_12
+				trigger = { global_var:te_vietnam_news ?= 12 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_13
+				trigger = { global_var:te_vietnam_news ?= 13 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_14
+				trigger = { global_var:te_vietnam_news ?= 14 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_15
+				trigger = { global_var:te_vietnam_news ?= 15 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_talks_news_0
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_vietnam_talks_end_1
+		trigger = {
+			global_var:te_vietnam_end ?= 1
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_vietnam_talks_end_2
+		trigger = {
+			global_var:te_vietnam_end ?= 2
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_te_vietnam_talks_end_3
+		trigger = {
+			global_var:te_vietnam_end ?= 3
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_vietnam_talks_end_7
+		trigger = {
+			global_var:te_vietnam_end ?= 7
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_te_vietnam_talks_end_war
+		trigger = {
+			global_var:te_vietnam_stage ?= 2
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_vietnam_talks_end_6
+		trigger = {
+			has_global_variable = te_vietnam_end
+			NOR = {
+				global_var:te_vietnam_end = 1
+				global_var:te_vietnam_end = 2
+				global_var:te_vietnam_end = 3
+				global_var:te_vietnam_end = 7
+			}
+		}
+	}
+
+	current_value = {
+		value = global_var:te_vietnam_talks
+	}
+
+	# The goal is the current value plus this, so it comes to 100
+	goal_add_value = {
+		value = 100
+		subtract = global_var:te_vietnam_talks
+	}
+
+	progressbar = yes
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_vietnam_war = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_vietnam_conference_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_vietnam_war_news_21
+				trigger = { global_var:te_vietnam_news ?= 21 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_war_news_22
+				trigger = { global_var:te_vietnam_news ?= 22 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_war_news_23
+				trigger = { global_var:te_vietnam_news ?= 23 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_war_news_24
+				trigger = { global_var:te_vietnam_news ?= 24 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_war_news_25
+				trigger = { global_var:te_vietnam_news ?= 25 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_war_news_30
+				trigger = { global_var:te_vietnam_news ?= 30 }
+			}
+			triggered_desc = {
+				desc = je_te_vietnam_war_news_0
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_vietnam_war_end_2
+		trigger = {
+			global_var:te_vietnam_end ?= 2
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_te_vietnam_war_end_3
+		trigger = {
+			global_var:te_vietnam_end ?= 3
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_vietnam_war_end_4
+		trigger = {
+			global_var:te_vietnam_end ?= 4
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_vietnam_war_end_5
+		trigger = {
+			global_var:te_vietnam_end ?= 5
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_vietnam_war_end_7
+		trigger = {
+			global_var:te_vietnam_end ?= 7
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_vietnam_war_end_6
+		trigger = {
+			has_global_variable = te_vietnam_end
+			NOR = {
+				global_var:te_vietnam_end = 2
+				global_var:te_vietnam_end = 3
+				global_var:te_vietnam_end = 4
+				global_var:te_vietnam_end = 5
+				global_var:te_vietnam_end = 7
+			}
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

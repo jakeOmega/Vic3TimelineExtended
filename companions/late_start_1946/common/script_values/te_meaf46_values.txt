@@ -1,0 +1,143 @@
+﻿# The Middle East and Africa (docs/middle_east_africa_method.md)
+
+# Any scope: 0 where there is no war, so that a comparison can read it
+te_meaf46_months_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_meaf46_palestine_months }
+		add = global_var:te_meaf46_palestine_months
+	}
+}
+
+# State scope
+te_meaf46_arabs_here = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			culture = cu:mashriqi
+			NOT = { is_pop_type = slaves }
+		}
+		add = total_size
+	}
+}
+
+te_meaf46_jews_here = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			culture = cu:sephardic
+			NOT = { is_pop_type = slaves }
+		}
+		add = total_size
+	}
+}
+
+# Any scope: a month of the war in Kenya's forests. On the real course the strength is 60 in October 1952, 41 after April 1954
+# and nothing about the spring of 1956; the last leader was taken in October 1956
+te_meaf46_forest_change = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_meaf46_kenyatta }
+		subtract = 0.5
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_land_heard }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_home_guard }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_anvil }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_villages }
+		subtract = 1
+	}
+}
+
+# Any scope: a month of the war in Algeria. docs/middle_east_africa_method.md has the course these give
+te_meaf46_algeria_change = {
+	value = 1.25
+	# A few hundred men in the mountains are hard to find
+	if = {
+		limit = { global_var:te_meaf46_algeria < 20 }
+		add = 0.5
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_alg_reforms }
+		subtract = 0.4
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_alg_conscripts }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_egypt_arms }
+		add = 0.25
+	}
+	if = {
+		limit = { c:TUN ?= { has_variable = te_meaf46_shelters } }
+		add = 0.4
+	}
+	if = {
+		limit = { c:MOR ?= { has_variable = te_meaf46_shelters } }
+		add = 0.3
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_alg_line }
+		subtract = 0.8
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_alg_offensive_runs }
+		subtract = 1.25
+	}
+}
+
+# Any scope: what the same month takes from France's patience
+te_meaf46_patience_change = {
+	value = global_var:te_meaf46_algeria
+	multiply = 0.01
+	add = 0.6
+	if = {
+		limit = { has_global_variable = te_meaf46_alg_conscripts }
+		add = 0.4
+	}
+	multiply = -1
+}
+
+# Any scope: the share of a year's output that a month costs
+te_meaf46_algeria_cost = {
+	value = -0.0002
+	if = {
+		limit = { has_global_variable = te_meaf46_alg_conscripts }
+		subtract = 0.0004
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_alg_offensive_runs }
+		subtract = 0.0001
+	}
+}
+
+# About 900,000 of the million settlers left Algeria in 1962. The main mod's own figure for a lost war is a half
+te_meaf46_exodus_share = 0.85
+
+# State scope, with scope:curr_culture saved
+te_meaf46_people_here = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			culture = scope:curr_culture
+			NOT = { is_pop_type = slaves }
+		}
+		add = total_size
+	}
+}
+
+te_meaf46_most_of_them = {
+	value = local_var:te_rf_have
+	multiply = 0.85
+	round = yes
+}

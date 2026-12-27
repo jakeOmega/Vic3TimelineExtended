@@ -1,0 +1,1134 @@
+﻿namespace = te_ls_indep
+
+# The independence dates of 1946 to 1948: the Philippines and Transjordan (1946), Burma and Ceylon (1948), and what their
+# governments faced in the first years. The monthly pulse asks each question when its day comes (te_ls_indep_month, in
+# common/scripted_effects/te_ls_indep.txt), a button in the journal can ask it sooner, and an overlord may put it off for two
+# years once, or say no. After 1954 the main mod's systems carry on alone.
+# Sources: docs/independence_method.md.
+
+# The United States: the Philippines, July 4, 1946
+te_ls_indep.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.again
+				trigger = { has_global_variable = te_ls_indep_put_off_PHI }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_indep.1.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep_ask tests the same whichever date or button queues this [6 calls]; cancels if the country has gone its own way since
+		c:USA ?= this
+		te_ls_indep_open = { TAG = PHI FROM = USA }
+	}
+
+	option = {
+		name = te_ls_indep.1.a
+		default_option = yes
+		te_ls_indep_free = { TAG = PHI FROM = USA }
+		custom_tooltip = te_ls_indep_terms_later_tt
+		change_relations = { country = c:PHI value = 40 }
+		hidden_effect = { te_late_start_trading_houses = { STATE = STATE_LUZON TAG = PHI LEVELS = 6 } }
+		hidden_effect = { c:PHI ?= { trigger_event = { id = te_ls_indep.17 days = 1 popup = yes } } }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.1.b
+		te_ls_indep_free = { TAG = PHI FROM = USA }
+		te_ls_indep_grant = { FROM = USA TO = PHI SHARE = 0.1 }
+		custom_tooltip = te_ls_indep_no_terms_tt
+		hidden_effect = {
+			set_global_variable = te_ls_indep_no_terms
+			te_late_start_trading_houses = { STATE = STATE_LUZON TAG = PHI LEVELS = 6 }
+		}
+		change_relations = { country = c:PHI value = 70 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		hidden_effect = { c:PHI ?= { trigger_event = { id = te_ls_indep.17 days = 1 popup = yes } } }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ls_indep.1.c
+		trigger = { NOT = { has_global_variable = te_ls_indep_put_off_PHI } }
+		te_ls_indep_put_off = { TAG = PHI }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_indep.1.e
+		trigger = { has_global_variable = te_ls_indep_put_off_PHI }
+		te_ls_indep_keep = { TAG = PHI }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The Philippines: parity and the bases, voted on in March 1947
+te_ls_indep.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.2.t
+	desc = te_ls_indep.2.d
+	flavor = te_ls_indep.2.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the two are at war or already allied
+		c:PHI ?= this
+		is_subject = no
+		exists = c:USA
+		NOT = { has_war_with = c:USA }
+		NOT = { te_late_start_has_american_pact = yes }
+		has_global_variable = te_ls_indep_freed_PHI
+	}
+
+	option = {
+		name = te_ls_indep.2.a
+		default_option = yes
+		te_ls_indep_american_terms = yes
+		te_ls_indep_grant = { FROM = USA TO = PHI SHARE = 0.1 }
+		change_relations = { country = c:USA value = 20 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.2.b
+		te_ls_indep_american_bases = yes
+		change_relations = { country = c:USA value = 5 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ls_indep.2.c
+		change_relations = { country = c:USA value = -30 }
+		add_loyalists = { value = large_radicals }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Philippines: the Hukbalahap, whose leader Juan Feleo was taken and killed in August 1946
+te_ls_indep.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.3.t
+	desc = te_ls_indep.3.d
+	flavor = te_ls_indep.3.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Luzon is lost or a council republic has come
+		c:PHI ?= this
+		any_scope_state = { state_region = s:STATE_LUZON }
+		NOT = { has_law = law_type:law_council_republic }
+	}
+
+	option = {
+		name = te_ls_indep.3.a
+		default_option = yes
+		add_modifier = { name = te_ls_indep_fighting_at_home days = 1095 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = very_large_radicals pop_type = peasants }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ls_indep.3.b
+		add_loyalists = { value = large_radicals pop_type = peasants }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ls_indep.3.c
+		add_modifier = { name = te_ls_indep_tenants_share days = 1825 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = very_large_radicals pop_type = aristocrats }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain: Transjordan, the Treaty of London of March 22, 1946
+te_ls_indep.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.again
+				trigger = { has_global_variable = te_ls_indep_put_off_EOT }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.4.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_indep.4.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep_ask tests the same whichever date or button queues this [6 calls]; cancels if the country has gone its own way since
+		c:GBR ?= this
+		te_ls_indep_open = { TAG = EOT FROM = GBR }
+	}
+
+	option = {
+		name = te_ls_indep.4.a
+		default_option = yes
+		te_ls_indep_free = { TAG = EOT FROM = GBR }
+		te_ls_indep_grant = { FROM = GBR TO = EOT SHARE = 0.1 }
+		custom_tooltip = te_ls_indep_treaty_EOT_tt
+		hidden_effect = {
+			set_global_variable = te_ls_indep_treaty_EOT
+			te_late_start_trading_houses = { STATE = STATE_TRANSJORDAN TAG = EOT LEVELS = 1 }
+		}
+		change_relations = { country = c:EOT value = 40 }
+		hidden_effect = { c:EOT ?= { trigger_event = { id = te_ls_indep.17 days = 1 popup = yes } } }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.4.b
+		te_ls_indep_free = { TAG = EOT FROM = GBR }
+		hidden_effect = { te_late_start_trading_houses = { STATE = STATE_TRANSJORDAN TAG = EOT LEVELS = 1 } }
+		change_relations = { country = c:EOT value = 15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		hidden_effect = { c:EOT ?= { trigger_event = { id = te_ls_indep.17 days = 1 popup = yes } } }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ls_indep.4.c
+		trigger = { NOT = { has_global_variable = te_ls_indep_put_off_EOT } }
+		te_ls_indep_put_off = { TAG = EOT }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { NOT = { ig:ig_trade_unions ?= { is_in_government = yes } } }
+				add = 1
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_indep.4.e
+		trigger = { has_global_variable = te_ls_indep_put_off_EOT }
+		te_ls_indep_keep = { TAG = EOT }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Transjordan: Abdullah becomes king, May 25, 1946
+te_ls_indep.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.5.t
+	desc = te_ls_indep.5.d
+	flavor = te_ls_indep.5.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the country lost its independence its throne or its emir
+		c:EOT ?= this
+		is_subject = no
+		has_law = law_type:law_monarchy
+		ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
+	}
+
+	option = {
+		name = te_ls_indep.5.a
+		default_option = yes
+		add_loyalists = { value = large_radicals }
+		te_ls_indep_league_relations = { TAG = GBR VALUE = 20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_ls_indep.5.b
+		custom_tooltip = te_ls_indep_greater_syria_tt
+		hidden_effect = {
+			s:STATE_SYRIA = { add_claim = c:EOT }
+			s:STATE_LEBANON = { add_claim = c:EOT }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ls_indep_league_relations = { TAG = SYR VALUE = -60 }
+		te_ls_indep_league_relations = { TAG = LEB VALUE = -40 }
+		te_ls_indep_league_relations = { TAG = ARA VALUE = -40 }
+		te_ls_indep_league_relations = { TAG = EGY VALUE = -30 }
+		te_ls_indep_league_relations = { TAG = GBR VALUE = -10 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ls_indep.5.c
+		te_ls_indep_league_relations = { TAG = EGY VALUE = 25 }
+		te_ls_indep_league_relations = { TAG = SYR VALUE = 25 }
+		te_ls_indep_league_relations = { TAG = LEB VALUE = 25 }
+		te_ls_indep_league_relations = { TAG = ARA VALUE = 25 }
+		te_ls_indep_league_relations = { TAG = IRQ VALUE = 15 }
+		te_ls_indep_league_relations = { TAG = GBR VALUE = -25 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Britain: Aung San in London; the agreement with Attlee was signed on January 27, 1947
+te_ls_indep.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.again
+				trigger = { has_global_variable = te_ls_indep_put_off_BUR }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.6.d
+				trigger = { c:BUR = { te_ls_indep_has_aung_san = yes } }
+			}
+			triggered_desc = {
+				desc = te_ls_indep.6.d_others
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_indep.6.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep_ask tests the same whichever date or button queues this [6 calls]; cancels if the country has gone its own way since
+		c:GBR ?= this
+		te_ls_indep_open = { TAG = BUR FROM = GBR }
+		NOT = { has_global_variable = te_ls_indep_date_BUR }
+	}
+
+	option = {
+		name = te_ls_indep.6.a
+		default_option = yes
+		custom_tooltip = te_ls_indep_burma_date_tt
+		hidden_effect = {
+			set_global_variable = te_ls_indep_date_BUR
+			remove_global_variable = te_ls_indep_asked_BUR
+		}
+		c:BUR = { add_liberty_desire = -20 }
+		change_relations = { country = c:BUR value = 30 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.6.b
+		c:BUR = {
+			te_ls_indep_dominion = yes
+			add_radicals = { value = large_radicals }
+		}
+		te_ls_indep_settle = { TAG = BUR }
+		change_relations = { country = c:BUR value = 10 }
+		hidden_effect = { c:BUR ?= { trigger_event = { id = te_ls_indep.17 days = 1 popup = yes } } }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { NOT = { ig:ig_trade_unions ?= { is_in_government = yes } } }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_indep.6.c
+		trigger = { NOT = { has_global_variable = te_ls_indep_put_off_BUR } }
+		te_ls_indep_put_off = { TAG = BUR }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { NOT = { ig:ig_trade_unions ?= { is_in_government = yes } } }
+				add = 2
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_indep.6.e
+		trigger = { has_global_variable = te_ls_indep_put_off_BUR }
+		te_ls_indep_keep = { TAG = BUR }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Burma: the Panglong agreement, February 12, 1947
+te_ls_indep.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.7.t
+	desc = te_ls_indep.7.d
+	flavor = te_ls_indep.7.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the Shan states are lost or the promise is withdrawn
+		c:BUR ?= this
+		te_ls_indep_burma_prepares = yes
+		any_scope_state = { state_region = s:STATE_SHAN_STATES }
+	}
+
+	option = {
+		name = te_ls_indep.7.a
+		default_option = yes
+		te_ls_indep_hills_trust_us = yes
+		add_modifier = { name = te_ls_indep_union_of_states days = 3650 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_ls_indep.7.b
+		te_ls_indep_hills_feel_cheated = yes
+		add_modifier = { name = te_ls_indep_one_administration days = 3650 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ls_indep.7.c
+		trigger = { exists = c:GBR }
+		s:STATE_SHAN_STATES.region_state:BUR ?= { set_state_owner = c:GBR }
+		change_relations = { country = c:GBR value = 20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Burma: the guns that killed the council, July 1947
+te_ls_indep.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.8.t
+	desc = te_ls_indep.8.d
+	flavor = te_ls_indep.8.f
+
+	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Aung San has died
+		c:BUR ?= this
+		te_ls_indep_burma_prepares = yes
+		te_ls_indep_has_aung_san = yes
+	}
+
+	option = {
+		name = te_ls_indep.8.a
+		default_option = yes
+		custom_tooltip = te_ls_indep_council_open_tt
+		hidden_effect = { trigger_event = { id = te_ls_indep.9 days = 15 popup = yes } }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_indep.8.b
+		custom_tooltip = te_ls_indep_council_guarded_tt
+		hidden_effect = {
+			random_list = {
+				50 = { trigger_event = { id = te_ls_indep.9 days = 15 popup = yes } }
+				50 = { trigger_event = { id = te_ls_indep.18 days = 15 popup = yes } }
+			}
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ls_indep.8.c
+		custom_tooltip = te_ls_indep_council_safe_tt
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Burma: July 19, 1947
+te_ls_indep.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.9.t
+	desc = te_ls_indep.9.d
+	flavor = te_ls_indep.9.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_tensions.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep.8 needs Aung San alive when either of its options queues this [2 calls]; cancels if he has died another way in the two weeks
+		c:BUR ?= this
+		te_ls_indep_has_aung_san = yes
+	}
+
+	option = {
+		name = te_ls_indep.9.a
+		default_option = yes
+		te_ls_indep_shoot_council = yes
+		create_character = {
+			first_name = te_ls_indep_thakin
+			last_name = te_ls_indep_nu
+			historical = yes
+			age = 40
+			culture = cu:burmese
+			interest_group = ig_intelligentsia
+			ideology = ideology_reformer
+			ig_leader = yes
+			traits = { honorable literary }
+			on_created = { set_variable = te_ls_indep_premier }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.9.b
+		te_ls_indep_shoot_council = yes
+		custom_tooltip = te_ls_indep_soldiers_tt
+		hidden_effect = { set_global_variable = te_ls_indep_soldiers_BUR }
+		create_character = {
+			first_name = te_ls_indep_ne
+			last_name = te_ls_indep_win
+			historical = yes
+			age = 36
+			culture = cu:burmese
+			interest_group = ig_armed_forces
+			ideology = ideology_authoritarian
+			ig_leader = yes
+			traits = { ambitious cruel }
+			on_created = { set_variable = te_ls_indep_premier }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = large_radicals }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Burma: independence, January 4, 1948, at twenty past four in the morning
+te_ls_indep.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.10.t
+	desc = te_ls_indep.10.d
+	flavor = te_ls_indep.10.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep_ask tests the same whichever date or button queues this [6 calls]; cancels if the country has gone its own way since
+		c:BUR ?= this
+		te_ls_indep_open = { TAG = BUR FROM = GBR }
+	}
+
+	option = {
+		name = te_ls_indep.10.a
+		default_option = yes
+		trigger = { NOT = { has_global_variable = te_ls_indep_soldiers_BUR } }
+		te_ls_indep_free = { TAG = BUR FROM = GBR }
+		custom_tooltip = te_ls_indep_burma_republic_tt
+		hidden_effect = {
+			te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+			te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law_2 }
+			set_global_variable = te_ls_indep_left_commonwealth
+			te_late_start_trading_houses = { STATE = STATE_PEGU TAG = BUR LEVELS = 5 }
+		}
+		add_loyalists = { value = very_large_radicals }
+		change_relations = { country = c:GBR value = -10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.10.b
+		trigger = { has_global_variable = te_ls_indep_soldiers_BUR }
+		te_ls_indep_free = { TAG = BUR FROM = GBR }
+		custom_tooltip = te_ls_indep_burma_soldiers_tt
+		hidden_effect = {
+			te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+			te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law_2 }
+			set_global_variable = te_ls_indep_left_commonwealth
+			te_late_start_trading_houses = { STATE = STATE_PEGU TAG = BUR LEVELS = 5 }
+		}
+		add_loyalists = { value = large_radicals }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		change_relations = { country = c:GBR value = -20 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.10.c
+		te_ls_indep_dominion = yes
+		te_ls_indep_settle = { TAG = BUR }
+		add_radicals = { value = large_radicals }
+		change_relations = { country = c:GBR value = 30 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Britain: what is left between it and a Burma outside the Commonwealth
+te_ls_indep.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.11.t
+	desc = te_ls_indep.11.d
+	flavor = te_ls_indep.11.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Burma is gone or the two are at war
+		c:GBR ?= this
+		c:BUR ?= {
+			is_subject = no
+			NOT = { has_war_with = c:GBR }
+		}
+	}
+
+	option = {
+		name = te_ls_indep.11.a
+		default_option = yes
+		te_ls_indep_grant = { FROM = GBR TO = BUR SHARE = 0.05 }
+		change_relations = { country = c:BUR value = 40 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ls_indep.11.b
+		change_relations = { country = c:BUR value = -15 }
+		c:BUR = { add_treasury = { value = c:BUR.gdp multiply = -0.02 } }
+		add_treasury = { value = c:BUR.gdp multiply = 0.02 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ls_indep.11.c
+		change_relations = { country = c:BUR value = -5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Britain: Ceylon, February 4, 1948
+te_ls_indep.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.again
+				trigger = { has_global_variable = te_ls_indep_put_off_CEY }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.12.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_indep.12.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep_ask tests the same whichever date or button queues this [6 calls]; cancels if the country has gone its own way since
+		c:GBR ?= this
+		te_ls_indep_open = { TAG = CEY FROM = GBR }
+	}
+
+	option = {
+		name = te_ls_indep.12.a
+		default_option = yes
+		c:CEY = {
+			te_ls_indep_dominion = yes
+			add_loyalists = { value = large_radicals }
+		}
+		te_ls_indep_settle = { TAG = CEY }
+		change_relations = { country = c:CEY value = 50 }
+		hidden_effect = { c:CEY ?= { trigger_event = { id = te_ls_indep.17 days = 1 popup = yes } } }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_indep.12.b
+		te_ls_indep_free = { TAG = CEY FROM = GBR }
+		custom_tooltip = te_ls_indep_ceylon_republic_tt
+		custom_tooltip = te_ls_indep_treaty_CEY_tt
+		hidden_effect = {
+			set_global_variable = te_ls_indep_treaty_CEY
+			c:CEY ?= { te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law } }
+			te_late_start_trading_houses = { STATE = STATE_CEYLON TAG = CEY LEVELS = 4 }
+		}
+		change_relations = { country = c:CEY value = 60 }
+		hidden_effect = { c:CEY ?= { trigger_event = { id = te_ls_indep.17 days = 1 popup = yes } } }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ls_indep.12.c
+		trigger = { NOT = { has_global_variable = te_ls_indep_put_off_CEY } }
+		te_ls_indep_put_off = { TAG = CEY }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { c:HND ?= { is_direct_subject_of = c:GBR } }
+				add = 8
+			}
+			modifier = {
+				trigger = { NOT = { ig:ig_trade_unions ?= { is_in_government = yes } } }
+				add = 2
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_indep.12.e
+		trigger = { has_global_variable = te_ls_indep_put_off_CEY }
+		te_ls_indep_keep = { TAG = CEY }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Ceylon: the Citizenship Act, passed on August 20, 1948
+te_ls_indep.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.13.t
+	desc = te_ls_indep.13.d
+	flavor = te_ls_indep.13.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the island has lost its government
+		c:CEY ?= this
+		te_ls_indep_governs_itself = yes
+	}
+
+	option = {
+		name = te_ls_indep.13.a
+		default_option = yes
+		add_radicals = { value = huge_radicals culture = cu:tamil }
+		add_loyalists = { value = large_radicals culture = cu:sinhala }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ls_indep_league_relations = { TAG = HND VALUE = -20 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ls_indep.13.b
+		add_loyalists = { value = very_large_radicals culture = cu:tamil }
+		add_radicals = { value = medium_radicals culture = cu:sinhala }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		te_ls_indep_league_relations = { TAG = HND VALUE = 20 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ls_indep.13.c
+		add_radicals = { value = medium_radicals culture = cu:tamil }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ls_indep_league_relations = { TAG = HND VALUE = 10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Burma: the Karen war began at Insein on January 31, 1949
+te_ls_indep.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.14.t
+	desc = te_ls_indep.14.d
+	flavor = te_ls_indep.14.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if Tenasserim is lost
+		c:BUR ?= this
+		te_ls_indep_governs_itself = yes
+		any_scope_state = { state_region = s:STATE_TENASSERIM }
+	}
+
+	option = {
+		name = te_ls_indep.14.a
+		default_option = yes
+		add_modifier = { name = te_ls_indep_fighting_at_home days = 1095 }
+		add_radicals = { value = very_huge_radicals culture = cu:karen }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ls_indep.14.b
+		add_modifier = { name = te_ls_indep_karen_state days = 3650 }
+		add_loyalists = { value = very_large_radicals culture = cu:karen }
+		add_radicals = { value = medium_radicals culture = cu:burmese }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ls_indep.14.c
+		trigger = { NOT = { exists = c:KRN } }
+		custom_tooltip = te_ls_indep_karen_country_tt
+		hidden_effect = {
+			create_country = {
+				tag = KRN
+				origin = ROOT
+				state = s:STATE_TENASSERIM.region_state:BUR
+				on_created = { set_country_type = recognized }
+			}
+			c:KRN ?= {
+				if = {
+					limit = { is_subject = yes }
+					make_independent = yes
+				}
+				change_relations = { country = c:BUR value = -20 }
+			}
+		}
+		add_radicals = { value = very_large_radicals culture = cu:burmese }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# An overlord: a waiting subject has pressed for its date (te_ls_indep_press_overlord). No trigger: the second option always holds.
+te_ls_indep.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.15.t
+	desc = te_ls_indep.15.d
+	flavor = te_ls_indep.15.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_indep.15.a
+		default_option = yes
+		trigger = { scope:te_ls_indep_asker ?= { te_ls_indep_waits = yes } }
+		custom_tooltip = te_ls_indep_forward_tt
+		hidden_effect = { te_ls_indep_ask_now = { WHO = scope:te_ls_indep_asker } }
+		scope:te_ls_indep_asker = { add_liberty_desire = -5 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ls_indep.15.b
+		if = {
+			limit = { scope:te_ls_indep_asker ?= { te_ls_indep_waits = yes } }
+			change_relations = { country = scope:te_ls_indep_asker value = -10 }
+			hidden_effect = {
+				scope:te_ls_indep_asker = {
+					set_variable = { name = te_ls_indep_answer value = 1 days = 150 }
+					trigger_event = { id = te_ls_indep.16 days = 1 popup = yes }
+				}
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# A waiting subject: its overlord held to the date (1), put it off (2) or withdrew it (3), in te_ls_indep_answer. No
+# trigger: it is queued in the effect that sets the variable.
+te_ls_indep.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.16.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.16.d_withdrawn
+				trigger = { var:te_ls_indep_answer ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_ls_indep.16.d_put_off
+				trigger = { var:te_ls_indep_answer ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_ls_indep.16.d_held
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_indep.16.f
+
+	event_image = { texture = "gfx/event_pictures/nationalist_backlash_flags.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_indep.16.a
+		default_option = yes
+		if = {
+			limit = { is_subject = yes }
+			add_liberty_desire = -10
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ls_indep.16.b
+		if = {
+			limit = { is_subject = yes }
+			add_liberty_desire = 15
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 5 }
+	}
+
+	after = {
+		remove_variable = te_ls_indep_answer
+	}
+}
+
+# A country that has just come to govern itself. No trigger: whether make_independent already shows on the day it is queued is unread.
+te_ls_indep.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.17.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indep.17.d_PHI
+				trigger = { c:PHI ?= this }
+			}
+			triggered_desc = {
+				desc = te_ls_indep.17.d_EOT
+				trigger = { c:EOT ?= this }
+			}
+			triggered_desc = {
+				desc = te_ls_indep.17.d_BUR
+				trigger = { c:BUR ?= this }
+			}
+			triggered_desc = {
+				desc = te_ls_indep.17.d_CEY
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_ls_indep.17.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_indep.17.a
+		default_option = yes
+		add_loyalists = { value = large_radicals }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_ls_indep.17.b
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = small_radicals }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Hidden, Britain or the United States, two days after a country is freed: its ruler and its treaty. No trigger.
+te_ls_indep.20 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_indep_own_head = {
+			TAG = BUR
+			GOVERNOR = te_late_start_BUR_sir_reginald_dorman_smith
+			LEADER = te_late_start_BUR_aung_san
+		}
+		te_ls_indep_own_head = {
+			TAG = CEY
+			GOVERNOR = te_late_start_CEY_sir_henry_monck_mason_moore
+			LEADER = te_late_start_CEY_d_s_senanayake
+		}
+		te_ls_indep_british_treaty = { TAG = EOT }
+		te_ls_indep_british_treaty = { TAG = CEY }
+	}
+}
+
+# Burma, July 1947, if soldiers stood on the gate (te_ls_indep.8) and stopped the men who came
+te_ls_indep.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.18.t
+	desc = te_ls_indep.18.d
+	flavor = te_ls_indep.18.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_tensions.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep.8 needs Aung San alive when it queues this; cancels if he has died another way in the two weeks
+		c:BUR ?= this
+		te_ls_indep_has_aung_san = yes
+	}
+
+	option = {
+		name = te_ls_indep.18.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ls_indep.18.b
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ls_indep.18.c
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 3 }
+	}
+}

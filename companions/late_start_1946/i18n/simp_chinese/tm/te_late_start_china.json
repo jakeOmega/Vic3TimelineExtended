@@ -1,0 +1,1226 @@
+{
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "zh": "中国内战"
+ },
+ "dp_te_china_1946_civil_war_desc": {
+  "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
+  "zh": "中国两个政府之间的停战已经破裂。双方都声称有权统治整个中国。"
+ },
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "zh": "中国停战"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "zh": "内战"
+ },
+ "je_te_china_1946_truce_breaks_conclusion": {
+  "en": "The truce broke down, and the civil war began.",
+  "zh": "停战破裂，内战爆发。"
+ },
+ "je_te_china_1946_truce_breaks_effect_tt": {
+  "en": "The Chinese Civil War begins, with a journal entry of its own.",
+  "zh": "中国内战爆发，并有其专属的日志条目。"
+ },
+ "je_te_china_1946_truce_breaks_tt": {
+  "en": "The two sides are at war",
+  "zh": "双方处于战争状态"
+ },
+ "je_te_china_1946_truce_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "zh": "两个政府中有一个已不再独立存在。"
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "zh": "停战持续"
+ },
+ "je_te_china_1946_truce_lasts_conclusion": {
+  "en": "The truce lasted for five years without a settlement.",
+  "zh": "停战维持了五年，始终没有达成解决方案。"
+ },
+ "je_te_china_1946_truce_lasts_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its land and its claims.",
+  "zh": "什么都没有解决。双方各自保有土地和宣称。"
+ },
+ "je_te_china_1946_truce_lasts_tt": {
+  "en": "The truce still holds in January 1951",
+  "zh": "停战到1951年1月仍然有效"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "zh": "一个政府"
+ },
+ "je_te_china_1946_truce_one_conclusion": {
+  "en": "The two sides formed one government.",
+  "zh": "双方组成了一个政府。"
+ },
+ "je_te_china_1946_truce_one_effect_tt": {
+  "en": "Communist China joins Nationalist China, and its land with it.",
+  "zh": "共产党中国并入国民党中国，其土地一并归入。"
+ },
+ "je_te_china_1946_truce_one_tt": {
+  "en": "The Communists accept a Nationalist offer to share the government",
+  "zh": "共产党接受国民党分享政权的提议"
+ },
+ "je_te_china_1946_truce_reason": {
+  "en": "On January 10, 1946, the Nationalist government and the Communists agreed to stop fighting. American, Nationalist and Communist officers travel together to the places where it goes on.\\n\\n#b Strain#! measures how close the truce is to failing. It changes every month and with the choices of both sides, and from July 1946 it rises faster unless the armies are merging. At 100, one side must decide whether to attack.\\n\\nThe truce also has a term. As it runs out, the Nationalists choose what follows: an attack, another year, a line between the two, or an offer to share the government if strain is 35 or lower.",
+  "zh": "1946年1月10日，国民政府与共产党同意停止战斗。美国、国民党和共产党三方军官一同前往仍在交火的地方。\\n\\n#b 压力#!衡量停战离破裂还有多远。它每个月都会变化，也随双方的抉择而变化；从1946年7月起，除非两军正在合编，否则上升得更快。达到100时，其中一方必须决定是否进攻。\\n\\n停战还有期限。期限将尽时，由国民党决定下一步：发动进攻、再停战一年、在两者之间划一条线，或者在压力不超过35时提议分享政权。"
+ },
+ "je_te_china_1946_truce_status": {
+  "en": "The truce holds, and the shooting has not stopped everywhere. Months left in its term: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!.",
+  "zh": "停战仍然有效，但枪声并未在各处停息。停战期限剩余月数：#v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!。"
+ },
+ "je_te_china_1946_truce_status_attack": {
+  "en": "One side has ordered an attack. War will break out within days.",
+  "zh": "一方已下令进攻。战争将在数日内爆发。"
+ },
+ "je_te_china_1946_truce_status_high": {
+  "en": "The truce is close to failing. Both armies are moving, and the truce teams are turned back at the lines.",
+  "zh": "停战濒临破裂。两军都在调动，停战小组在防线前被挡了回来。"
+ },
+ "je_te_china_1946_truce_status_low": {
+  "en": "The truce holds along most of the line. The two sides have begun to talk about one government.",
+  "zh": "停战在大部分战线上得到遵守。双方已开始商谈组建一个政府。"
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "zh": "两个国家"
+ },
+ "je_te_china_1946_truce_two_conclusion": {
+  "en": "The two sides agreed to be two countries.",
+  "zh": "双方同意分为两个国家。"
+ },
+ "je_te_china_1946_truce_two_effect_tt": {
+  "en": "Each side drops its claims on the other, and a five-year truce begins.",
+  "zh": "双方各自放弃对对方的宣称，开始为期五年的停战。"
+ },
+ "je_te_china_1946_truce_two_tt": {
+  "en": "Both sides accept a line between them",
+  "zh": "双方接受在两者之间划一条线"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "zh": "中国内战"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "zh": "不分胜负"
+ },
+ "je_te_china_1946_war_armistice_conclusion": {
+  "en": "The war ended without a winner.",
+  "zh": "战争不分胜负地结束了。"
+ },
+ "je_te_china_1946_war_armistice_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its claims.",
+  "zh": "什么都没有解决。双方各自保有宣称。"
+ },
+ "je_te_china_1946_war_armistice_tt": {
+  "en": "The war ends without a winner while neither army holds the other side's land",
+  "zh": "在双方军队都未占据对方土地时，战争不分胜负地结束"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "zh": "共产党获胜"
+ },
+ "je_te_china_1946_war_communists_conclusion": {
+  "en": "The Communists won the civil war.",
+  "zh": "共产党赢得了内战。"
+ },
+ "je_te_china_1946_war_communists_effect_tt": {
+  "en": "Communist China takes all of China except Formosa. Without Formosa, the Nationalists are annexed.",
+  "zh": "共产党中国取得台湾以外的全部中国。国民党若没有台湾，则被吞并。"
+ },
+ "je_te_china_1946_war_communists_tt": {
+  "en": "The Nationalists are defeated",
+  "zh": "国民党战败"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "zh": "两个政府中有一个已不再独立存在。"
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "zh": "国民党获胜"
+ },
+ "je_te_china_1946_war_nationalists_conclusion": {
+  "en": "The Nationalists won the civil war.",
+  "zh": "国民党赢得了内战。"
+ },
+ "je_te_china_1946_war_nationalists_effect_tt": {
+  "en": "Nationalist China annexes Communist China.",
+  "zh": "国民党中国吞并共产党中国。"
+ },
+ "je_te_china_1946_war_nationalists_tt": {
+  "en": "The Communists are defeated",
+  "zh": "共产党战败"
+ },
+ "je_te_china_1946_war_reason": {
+  "en": "The Nationalists and the Communists are fighting for all of China.\\n\\nThe Nationalist armies hold more ground than they can guard. Their #b overstretch#! stands at #v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#! of 10 and rises by 1 every four months of war. Each point weakens their army and lowers the government's legitimacy. American aid and a smaller army reduce it.\\n\\nThe Communists draw recruits from the villages, which helps their army on the defense. While the Nationalists occupy less than #v 25%#! of their land, they also regain #v 10#! war support a month. Land reform and Soviet arms make it stronger on the attack.",
+  "zh": "国民党和共产党正在为整个中国而战。\\n\\n国民党军队占据的地盘超出了其防守能力。其#b 战线过长#!程度为#v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#!（上限10），战争每持续四个月上升1。每一点都会削弱其军队，并降低政府的合法性。美国援助和缩减军队可以降低它。\\n\\n共产党从农村招募兵员，有助于其军队的防御。当国民党占领的共产党土地少于#v 25%#!时，共产党每月还会恢复#v 10#!战争支持度。土地改革和苏联武器能增强其进攻能力。"
+ },
+ "je_te_china_1946_war_status_communists_lose": {
+  "en": "The Nationalists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "zh": "开战#v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!个月后，国民党占据上风。"
+ },
+ "je_te_china_1946_war_status_even": {
+  "en": "Neither side has gained much ground after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "zh": "开战#v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!个月后，双方都没有多少进展。"
+ },
+ "je_te_china_1946_war_status_nationalists_lose": {
+  "en": "The Communists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "zh": "开战#v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#!个月后，共产党占据上风。"
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "zh": "两个国家"
+ },
+ "je_te_china_1946_war_two_conclusion": {
+  "en": "A line across China divides the two sides.",
+  "zh": "一条横贯中国的分界线将双方隔开。"
+ },
+ "je_te_china_1946_war_two_effect_tt": {
+  "en": "Each side keeps what its armies hold and drops its claims on the other. A five-year truce begins.",
+  "zh": "双方各自保有军队占据的土地，并放弃对对方的宣称。开始为期五年的停战。"
+ },
+ "je_te_china_1946_war_two_tt": {
+  "en": "Both sides accept the line their armies hold, or the war ends without a winner while one army holds the other side's land",
+  "zh": "双方接受两军现有的控制线，或者在一方军队占据对方土地时战争不分胜负地结束"
+ },
+ "te_china_1946.1.a": {
+  "en": "Accept it, and let our own committee revise the details.",
+  "zh": "接受决议，细节由本党的委员会修订。"
+ },
+ "te_china_1946.1.b": {
+  "en": "Accept it as it stands. The country needs a government.",
+  "zh": "原样接受。国家需要一个政府。"
+ },
+ "te_china_1946.1.c": {
+  "en": "The party has governed since 1928. It will go on governing.",
+  "zh": "本党自1928年起执政，今后还要继续执政。"
+ },
+ "te_china_1946.1.d": {
+  "en": "The Political Consultative Conference has finished its work. A State Council of forty would govern until a constitution is in force, and half its seats would go to other parties. A cabinet would answer to an elected parliament, and the provinces would write constitutions of their own. The Communists have accepted. Our own party's older members say the conference has given away what the party fought for.",
+  "zh": "政治协商会议已经闭幕。在宪法实施之前，由一个四十人的国民政府委员会执政，其中一半席位归其他党派。内阁将对选举产生的议会负责，各省将自行制定省宪。共产党已经接受。我党的元老们则说，这次会议把党奋斗得来的东西拱手送人了。"
+ },
+ "te_china_1946.1.f": {
+  "en": "Remarks written down at a meeting of the party's central committee.\\n\\n\\\"The provinces will have constitutions. Then we shall have as many countries as provinces.\\\"\\n\\n\\\"My district has been taxed by three armies in eight years. They would accept a council of four hundred.\\\"\\n\\n\\\"Who counted the votes? I was in Chongqing the whole month and nobody asked me.\\\"\\n\\n\\\"Let the resolutions stand, and let the committee that drafts the constitution read them in the right spirit.\\\"",
+  "zh": "本党中央委员会会议上记下的发言。\\n\\n“各省都要有宪法。那么有多少个省，我们就会有多少个国家。”\\n\\n“我那个县八年里被三支军队征过税。就是四百人的委员会，他们也认了。”\\n\\n“票是谁数的？我整整一个月都在重庆，没人来问过我。”\\n\\n“决议就让它保留，让起草宪法的委员会以正确的精神去领会。”"
+ },
+ "te_china_1946.1.t": {
+  "en": "A Council of Forty",
+  "zh": "四十人委员会"
+ },
+ "te_china_1946.10.a": {
+  "en": "We will keep the truce, but not give up the army.",
+  "zh": "我们遵守停战，但不交出军队。"
+ },
+ "te_china_1946.10.b": {
+  "en": "Accept. One government for one country.",
+  "zh": "接受。一个国家，一个政府。"
+ },
+ "te_china_1946.10.d": {
+  "en": "The Nationalists offer us a place in the government. We would have ministries, seats on the State Council and officers in a national army. In return our army and our governments in the villages would come under theirs. Some of us have waited for this since the war with Japan. Others remember 1927, when the last partnership ended with our members shot in the streets of Shanghai.",
+  "zh": "国民党提议让我们参加政府。我们将得到若干部会、国民政府委员会的席位和国军中的军官职位。作为交换，我们的军队和各地村政权须归他们统辖。我们中有些人从抗日战争时起就盼着这一天。另一些人记得1927年，上一次合作以我们的党员在上海街头被枪杀告终。"
+ },
+ "te_china_1946.10.f": {
+  "en": "I have packed for the capital twice. The first time my wife unpacked the bag, and the second time I did it myself. Here is what I would say if they asked me. In the city I could speak in the open, and print what I liked until somebody closed the press. Here I sleep in my boots, but nobody can close anything. My daughter is six and has never seen a tram. I would vote to go. I would also like to know who guards the house.",
+  "zh": "进京的行李我已经打了两次。第一次是我老婆给解开的，第二次是我自己解开的。要是他们问我，我会这么说。在城里我可以公开说话，爱印什么就印什么，直到有人把报馆封了。在这里我穿着靴子睡觉，可没人能封什么。我闺女六岁，从没见过电车。我会投票赞成去。我也想知道谁来看家。"
+ },
+ "te_china_1946.10.t": {
+  "en": "Seats in the Government",
+  "zh": "政府中的席位"
+ },
+ "te_china_1946.11.a": {
+  "en": "Attack before they do.",
+  "zh": "抢在他们前头进攻。"
+ },
+ "te_china_1946.11.b": {
+  "en": "Order everyone back. We will not start this.",
+  "zh": "命令全军后撤。这一仗不由我们挑起。"
+ },
+ "te_china_1946.11.d": {
+  "en": "The truce teams have stopped reporting. Our garrisons along the line are under fire, and in several places they fired first. [SCOPE.sCountry('te_china_other').GetName] accuses us of preparing an attack, and our intelligence officers say it is preparing its own. The general staff wants permission to move tonight. It is still possible to order everyone back ten kilometers and say so on the radio.",
+  "zh": "停战小组已不再发来报告。我方沿线驻军遭到射击，有几处是我军先开的枪。[SCOPE.sCountry('te_china_other').GetName]指责我们准备进攻，而我方情报人员说对方正在准备进攻。参谋总部请求准许今夜行动。现在下令全军后撤十公里并在广播中宣布，也还来得及。"
+ },
+ "te_china_1946.11.f": {
+  "en": "0410. Two companies crossing at the ford. Not ours.\\n0425. They say they are returning fire from the hill.\\n0440. Asked battalion who is on the hill. Battalion says nobody is on the hill.\\n0455. The truce officer wants a car. There is no car.\\n0510. The hill is on fire.\\n0530. Regiment asks for the time of the first shot, for the report. I have written 0400. The man before me had written 0350, about a different ford.",
+  "zh": "0410。两个连在渡口过河。不是我方的。\\n0425。他们说是在还击山上的火力。\\n0440。问营部山上是谁。营部说山上没有人。\\n0455。停战小组军官要一辆车。没有车。\\n0510。山上起火。\\n0530。团部问第一枪的时间，写报告用。我写的是0400。我前一班的人写的是0350，说的是另一个渡口。"
+ },
+ "te_china_1946.11.t": {
+  "en": "The Truce Fails",
+  "zh": "停战失败"
+ },
+ "te_china_1946.12.a": {
+  "en": "Send the truce team, and let both sides see its report.",
+  "zh": "派停战小组去，让双方都看到调查报告。"
+ },
+ "te_china_1946.12.b": {
+  "en": "Leave it to the officers on the spot.",
+  "zh": "交给现场军官处理。"
+ },
+ "te_china_1946.12.c": {
+  "en": "Burn one of theirs.",
+  "zh": "烧他们一列。"
+ },
+ "te_china_1946.12.d": {
+  "en": "A supply train has been stopped and burned at a small station on the truce line. The guards were ours. [SCOPE.sCountry('te_china_other').GetName] says the train was carrying ammunition, which the truce forbids. We say it was carrying rice. The truce team is two days away by road, and the officers on the spot have guns trained on the other end of the platform.",
+  "zh": "一列补给列车在停战线上的一个小站被拦下焚毁。押车的是我方卫兵。[SCOPE.sCountry('te_china_other').GetName]说车上装的是停战协定禁运的弹药，我们说装的是大米。停战小组走公路要两天才能到，现场的军官正把枪口对着站台另一头。"
+ },
+ "te_china_1946.12.f": {
+  "en": "Statement of the stationmaster. It was the evening goods train and it was eleven hours late, so it was the morning goods train. I put the signal up. Some men put it down. I put it up again, and one of them asked me politely to go and sit in the ticket office. From there I heard shouting, then shooting, then nothing. I did not see what was in the wagons. It burned blue at first. I would like to be paid for the signal lamp.",
+  "zh": "站长的陈述。那是晚班货车，晚点十一个小时，所以成了早班货车。我扳起信号。几个人把它扳下去。我又扳起来，其中一个客气地请我到售票室坐着去。我在那里听见喊叫，然后是枪声，然后什么也没有了。车厢里装的什么我没看见。一开始烧起来是蓝色的。信号灯的钱我希望有人赔给我。"
+ },
+ "te_china_1946.12.t": {
+  "en": "Shots at a Railway Town",
+  "zh": "铁路小镇的枪声"
+ },
+ "te_china_1946.13.a": {
+  "en": "Send them back to their barracks.",
+  "zh": "让他们回营房。"
+ },
+ "te_china_1946.13.b": {
+  "en": "Keep them where they are. We may need them.",
+  "zh": "让他们原地待命。也许用得着。"
+ },
+ "te_china_1946.13.d": {
+  "en": "The attack will not take place. The orders were countermanded while the divisions were still on the roads, and both headquarters have agreed that the truce runs for another year. The front is quiet. Whole divisions are camped where they were told to stop, and the general staff asks what they are to do there.",
+  "zh": "进攻取消了。部队还在路上，命令就撤回了，两边司令部同意停战再延续一年。前线平静无事。整师整师的部队就在叫停的地方宿营，参谋总部请示他们在那里该做什么。"
+ },
+ "te_china_1946.13.f": {
+  "en": "The column had been walking for two nights when the order came to turn around. Nobody explained it. The cook had already thrown away the big pot, to go faster, and now sent two men back along the road to look for it. A sergeant sat down on a milestone and took his boots off for the first time since Tuesday. Toward morning it rained, and they lay under the trucks and listened to the drivers arguing over whose fuel it was.",
+  "zh": "队伍走了两夜，这时传来向后转的命令。没人解释。炊事员为了走得快些，早把大锅扔了，现在打发两个人沿原路回去找。一个班长坐在里程碑上，脱下靴子，这是星期二以来头一回。快天亮时下了雨，大家躺在卡车底下，听司机们争论谁用了谁的汽油。"
+ },
+ "te_china_1946.13.t": {
+  "en": "The Attack Called Off",
+  "zh": "取消进攻"
+ },
+ "te_china_1946.2.a": {
+  "en": "Sign. The list of our units can wait.",
+  "zh": "签字。部队清单缓一缓再说。"
+ },
+ "te_china_1946.2.b": {
+  "en": "Sign, and send the first divisions to the joint camps.",
+  "zh": "签字，并把第一批部队送往联合整训营。"
+ },
+ "te_china_1946.2.c": {
+  "en": "An army that is handed over is a party that is handed over.",
+  "zh": "交出军队，就是交出党。"
+ },
+ "te_china_1946.2.d": {
+  "en": "An agreement on the armies is ready to sign. Within a year the government would cut its army to ninety divisions and we would cut ours to eighteen. Six months later there would be fifty and ten, mixed in the same army groups and wearing the same uniform. The American envoy wants a list of our units within three weeks.",
+  "zh": "整军方案已可签字。一年之内，政府将把军队缩编为九十个师，我方缩编为十八个师。再过六个月则分别为五十个和十个，混编在同一集团军内，穿同样的军装。美国特使要我方在三周内交出部队清单。"
+ },
+ "te_china_1946.2.f": {
+  "en": "To all regional commanders. You will have heard that the army is to be reduced. Until you receive an order with today's cipher, the following applies. Units keep their present numbers and their present officers. Militia are not units and need not be reported. Rifles taken from the Japanese are to be counted, and the count sent here and nowhere else. If a truce team visits, give it tea, show it the parade ground, and note the questions it asks.",
+  "zh": "致各军区司令员。军队将要缩编，想必你们已有耳闻。在接到用本日密码发出的命令之前，照下列各条办理。各部保留现有番号和现任干部。民兵不算部队，无须上报。缴获的日本步枪要清点，数目只报到此处，别处一概不报。如有停战小组来访，请他们喝茶，带他们看操场，并记下他们问了什么。"
+ },
+ "te_china_1946.2.t": {
+  "en": "Sixty Divisions",
+  "zh": "六十个师"
+ },
+ "te_china_1946.20.a": {
+  "en": "Send the arms, and officers to count them.",
+  "zh": "给武器，并派军官去清点。"
+ },
+ "te_china_1946.20.b": {
+  "en": "No more. We cannot win this war for them.",
+  "zh": "到此为止。这场仗我们没法替他们打赢。"
+ },
+ "te_china_1946.20.c": {
+  "en": "No arms. Tell them to look for a settlement.",
+  "zh": "不给武器。叫他们寻求和解。"
+ },
+ "te_china_1946.20.d": {
+  "en": "The Nationalists have asked for arms, ammunition and credit to carry on their war. Our military mission reports that they lose equipment faster than we could ship it, and that some of it is captured with the crates unopened. Their friends in Washington say that a refusal would hand China to the Communists. The bill has to go forward this week or wait for the next session.",
+  "zh": "国民党请求武器、弹药和贷款以继续作战。我国军事代表团报告说，他们丢失装备的速度比我们运去的还快，有些装备连箱子都没开就被缴获了。他们在华盛顿的朋友说，拒绝就等于把中国交给共产党。法案要么本周提出，要么等下届会期。"
+ },
+ "te_china_1946.20.f": {
+  "en": "\\\"You will hear that they are corrupt. Some are. You will hear that they are tired, and they have been at war longer than any of us. I was there. I saw a battalion hold a rail yard for nine days on rice and hot water. I also saw their pay arrive in a truck and leave in the colonel's car. If you vote for this bill, vote for people to go with it and count. If you vote against it, please do not tell me it is to save money.\\\"",
+  "zh": "“你们会听到说他们腐败。有些人是。你们会听到说他们疲惫不堪，他们打仗的时间比我们任何人都长。我到过那里。我见过一个营靠米饭和白开水守住一个铁路货场九天。我也见过他们的军饷装在卡车里运来，又装在团长的汽车里开走。如果你投票支持这项法案，请也投票派人跟去清点。如果你投票反对，请别跟我说是为了省钱。”"
+ },
+ "te_china_1946.20.t": {
+  "en": "The China Bill",
+  "zh": "援华法案"
+ },
+ "te_china_1946.21.a": {
+  "en": "Give them what they ask for, and say nothing.",
+  "zh": "他们要什么就给什么，一个字也不说。"
+ },
+ "te_china_1946.21.b": {
+  "en": "Keep to the treaty. We deal with the government.",
+  "zh": "信守条约。我们只同政府打交道。"
+ },
+ "te_china_1946.21.c": {
+  "en": "Advise them to stop at the Yangtze.",
+  "zh": "劝他们止步长江。"
+ },
+ "te_china_1946.21.d": {
+  "en": "The Chinese Communists have sent a list: shells, locomotives, telephone wire, instructors. Our treaty is with the Nationalist government, and it promises them our support and nobody else. The staff points out that the depots are close to the border and that nobody would see the trains. The diplomats think a China divided at the Yangtze would be easier to live with than either side's victory.",
+  "zh": "中国共产党送来一份清单：炮弹、机车、电话线、教官。我们的条约是同国民政府签的，条约许诺只支持国民政府，不支持任何别的方面。参谋人员指出，仓库离边境很近，列车不会有人看见。外交官们认为，一个以长江为界的分裂中国，比任何一方得胜都更好相处。"
+ },
+ "te_china_1946.21.f": {
+  "en": "Report on talks with the Chinese delegation. They were shown the tractor works and the ballet. They praised both and asked about locomotives. At dinner they asked about locomotives again. I explained that we are bound by a treaty. The head of the delegation said they understood treaties, having been the subject of several. They asked whether locomotives that had been written off as scrap would fall under it. I promised to find out what we write off.",
+  "zh": "关于同中国代表团会谈的报告。安排他们参观了拖拉机厂，看了芭蕾舞。两者他们都称赞了，又问起机车。晚宴上他们又问起机车。我解释说我们受条约约束。代表团团长说，条约他们懂，他们就当过好几个条约的标的。他们问，已经作为废铁注销的机车是否在条约之内。我答应去查一查我们都注销些什么。"
+ },
+ "te_china_1946.21.t": {
+  "en": "What the Comrades Ask For",
+  "zh": "同志们的要求"
+ },
+ "te_china_1946.22.a": {
+  "en": "Issue the new currency. Everyone hands in gold.",
+  "zh": "发行新货币。人人交出黄金。"
+ },
+ "te_china_1946.22.b": {
+  "en": "Disband the divisions we cannot pay.",
+  "zh": "裁撤发不出军饷的部队。"
+ },
+ "te_china_1946.22.c": {
+  "en": "Keep printing. The war comes first.",
+  "zh": "接着印。打仗要紧。"
+ },
+ "te_china_1946.22.d": {
+  "en": "The war costs far more than our taxes bring in, and the printing presses have made up the difference. Shopkeepers change their prices between morning and evening. Officials are paid by the sack, in rice, because their salaries are worth less by the time they reach the market. The finance ministry proposes a new currency backed by gold, which people would have to hand in. The army is asked whether it could manage with fewer divisions.",
+  "zh": "战费远远超过税收，差额全靠印钞机补上。店主早上一个价，晚上一个价。公务员的薪俸拿到市场上已经不值钱，只好按袋发米。财政部提议发行以黄金为本位的新货币，民众须交出黄金兑换。有人问军队，少几个师行不行。"
+ },
+ "te_china_1946.22.f": {
+  "en": "Market gate, prices of rice for one peck, chalked up by the same hand.\\n\\nEight o'clock: 41,000.\\nTen o'clock: 44,000.\\nNoon: 52,000. Noodles, no price, ask inside.\\nTwo o'clock: 52,000, teachers' coupons not accepted.\\nFour o'clock: 60,000 or one egg to seven cups.\\nFive o'clock: closed.\\nOn the shutter, in pencil: rice Thursday, bring a wheelbarrow for the money, not for the rice.",
+  "zh": "集市门口，一斗米的价钱，粉笔字出自同一人之手。\\n\\n八点：41,000。\\n十点：44,000。\\n中午：52,000。面条，不标价，进内询问。\\n两点：52,000，教员配给券不收。\\n四点：60,000，或一个鸡蛋换七杯。\\n五点：打烊。\\n门板上有铅笔字：星期四有米，请推独轮车来装钱，不是装米。"
+ },
+ "te_china_1946.22.t": {
+  "en": "The Price of Rice",
+  "zh": "米价"
+ },
+ "te_china_1946.23.a": {
+  "en": "Give the garrison its terms, and take it in.",
+  "zh": "答应守军的条件，接收这座城。"
+ },
+ "te_china_1946.23.b": {
+  "en": "Unconditional surrender, or we storm the city.",
+  "zh": "无条件投降，否则攻城。"
+ },
+ "te_china_1946.23.d": {
+  "en": "One of the enemy's garrisons is cut off in a large city, with little food and a great many civilians. Its general has sent a relative through the lines. The garrison would lay down its arms if the soldiers were taken into our army or sent home, and if the walls and the old quarters were left standing. Our commanders on the spot think they could take the city by storm.",
+  "zh": "敌人的一支守军被围困在一座大城市里，粮食短缺，平民极多。守将派了一位亲属穿过封锁线前来。只要士兵能编入我军或遣送回家，城墙和老城区得以保全，守军就放下武器。前线指挥员认为可以强攻拿下此城。"
+ },
+ "te_china_1946.23.f": {
+  "en": "Cousin. The letter is sewn into the quilt, so please do not wash it. You ask how we are. The professors have asked the general to spare the library, and the general has asked the professors whether they have any coal. We are eating the horses of the third squadron. The airfield is now on the old parade ground, and they cut down the trees for it. If your people mean what they said about the soldiers, tell the man who brings this. He is reliable and he likes sweets.",
+  "zh": "表兄：信缝在被子里，请千万别下水洗。你问我们过得怎样。教授们请求将军保全图书馆，将军问教授们有没有煤。我们在吃第三骑兵中队的马。飞机场现在设在老校场上，为此把树都砍了。如果你们的人关于士兵的话算数，就告诉送信的这个人。他靠得住，爱吃糖。"
+ },
+ "te_china_1946.23.t": {
+  "en": "Terms for a City",
+  "zh": "一座城的条件"
+ },
+ "te_china_1946.24.a": {
+  "en": "Fight on. No line, no terms.",
+  "zh": "打下去。不划线，不议和。"
+ },
+ "te_china_1946.24.b": {
+  "en": "Ask for a line between two countries.",
+  "zh": "请求在两个国家之间划线。"
+ },
+ "te_china_1946.24.c": {
+  "en": "Cross to Formosa with what we can carry.",
+  "zh": "带上能带走的，渡海去台湾。"
+ },
+ "te_china_1946.24.d": {
+  "en": "The war is not being won. The general staff has marked on the map what can still be held, and the member for finance has marked what can still be paid for. They are not the same places. Some in the government want to ask [SCOPE.sCountry('te_china_other').GetName] for a line between two countries while there is something to put on our side of it. Others say that whoever asks first will have no army left by the time the answer comes.",
+  "zh": "这场战争打不赢了。参谋总部在地图上标出了还守得住的地方，财政委员标出了还负担得起的地方。两者并不一致。政府里有些人主张趁我方还有东西可划，向[SCOPE.sCountry('te_china_other').GetName]提议在两个国家之间划一条线。另一些人说，谁先开口，等答复到来时就连军队都没有了。"
+ },
+ "te_china_1946.24.f": {
+  "en": "The packing began on the second floor. The clerks were told it was a routine inventory. By noon the corridor was full of crates marked with numbers, and by three they had run out of numbers and were using the names of flowers. Somebody had to decide about the portraits. Somebody else came with a list of families and a list of seats on aircraft, and sat for some time with the two sheets side by side. Downstairs the switchboard was still putting calls through.",
+  "zh": "装箱是从二楼开始的。职员们被告知这是例行清点。到中午，走廊里堆满了编了号的箱子；到三点，号码用完了，改用花名。总得有人决定那些肖像怎么办。又有人拿着一份眷属名单和一份飞机座位名单来了，把两张纸并排放着，坐了好一阵。楼下的总机还在接转电话。"
+ },
+ "te_china_1946.24.t": {
+  "en": "What Can Still Be Held",
+  "zh": "还能守住什么"
+ },
+ "te_china_1946.25.a": {
+  "en": "Refuse. We finish this.",
+  "zh": "拒绝。把仗打到底。"
+ },
+ "te_china_1946.25.b": {
+  "en": "Accept. The war stops where we stand.",
+  "zh": "接受。战争就地停止。"
+ },
+ "te_china_1946.25.d": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] has asked for terms. The war would stop where the armies stand today, and there would be two countries with a border between them. Our army is tired, but it has not been beaten. The commanders are divided. Some want to finish the war and some would be glad to go home. Several foreign embassies have said that they would welcome a line.",
+  "zh": "[SCOPE.sCountry('te_china_other').GetName]提出议和。战争将就两军今天所在之处停下，成为两个国家，中间划定边界。我军疲惫，但没有被打败。指挥员们意见不一。有人想把仗打完，有人巴不得回家。几家外国使馆表示欢迎划线。"
+ },
+ "te_china_1946.25.f": {
+  "en": "To the men of the crossing detachment. Each boat takes twenty and is rowed by two. If a rower is hit, the man behind takes the oar. Do not stand. Do not fire from the boat unless ordered. Keep rifles out of the bilge. The current is strongest after the second marker, so steer for the burned warehouse and you will land at the brickworks. Crews who own their boats will be paid for them. Until the order is given, you are fishermen.",
+  "zh": "致渡江支队全体同志。每船载二十人，两人划桨。划桨手中弹，后面的人接桨。不许站立。未经命令不许在船上开枪。步枪不要沾到舱底水。过了第二个航标水流最急，对准烧毁的仓库划，就能在砖厂靠岸。自备船只的船工照价给钱。命令下达之前，你们是打鱼的。"
+ },
+ "te_china_1946.25.t": {
+  "en": "At the River",
+  "zh": "江边"
+ },
+ "te_china_1946.3.a": {
+  "en": "Leave the villages and the depots to the Communists.",
+  "zh": "把村庄和仓库留给共产党。"
+ },
+ "te_china_1946.3.b": {
+  "en": "Hold the cities until the Nationalists arrive, as the treaty says.",
+  "zh": "依照条约，守住城市直到国民党到来。"
+ },
+ "te_china_1946.3.c": {
+  "en": "Leave on the date. The Chinese can sort it out among themselves.",
+  "zh": "按期撤走。中国人的事让他们自己解决。"
+ },
+ "te_china_1946.3.d": {
+  "en": "Our troops in the Northeast of China are to go home this spring. The treaty we signed in August promises the region to the Nationalist government, whose divisions are still landing at the ports. Communist troops are already in the villages. The arms of the surrendered Japanese army lie in depots along the railway, and the commanders there ask who is to have the keys.",
+  "zh": "我国驻中国东北的部队将于今春回国。我们八月签订的条约许诺将该地区交给国民政府，国民党的部队仍在各港口陆续登陆。共产党的队伍已经进了村庄。投降日军的武器存放在铁路沿线的仓库里，当地指挥员请示钥匙该交给谁。"
+ },
+ "te_china_1946.3.f": {
+  "en": "Depot 14, contents as checked on taking over from the Japanese.\\n\\nRifles, 11,200, crated. Rifles, loose, not counted.\\nLight machine guns, 640.\\nMountain guns, 31, with sights. Mountain guns, 9, without.\\nHorse blankets, one shed.\\nField telephones, 212. Wire, about 90 kilometers.\\nBoots, left, 3,000. Boots, right, 2,950.\\n\\nGuard: one platoon, to be relieved on the 9th. The local comrades have sent carts twice. I have told them I need it in writing.",
+  "zh": "第14号仓库，从日方接收时清点的库存。\\n\\n步枪，装箱的11,200支。步枪，散放的，未点数。\\n轻机枪640挺。\\n山炮，带瞄准具的31门。山炮，不带瞄准具的9门。\\n马毯一棚。\\n野战电话机212部。电话线约90公里。\\n靴子，左脚3,000只。靴子，右脚2,950只。\\n\\n警卫：一个排，9日换防。当地的同志已两次派大车来。我告诉他们，我要书面命令。"
+ },
+ "te_china_1946.3.t": {
+  "en": "The Red Army Goes Home",
+  "zh": "红军回国"
+ },
+ "te_china_1946.31.a": {
+  "en": "We won this war. We will govern the country.",
+  "zh": "我们打赢了这场仗。这个国家由我们来治理。"
+ },
+ "te_china_1946.31.b": {
+  "en": "Give the other parties seats in the new government.",
+  "zh": "在新政府中给其他党派席位。"
+ },
+ "te_china_1946.31.d": {
+  "en": "The civil war is over, and we govern the mainland of China. The ministries are being set up in Beijing in buildings that still have the old signs on them. Smaller parties that opposed the Nationalists have asked what part they will have. Within our own party the view is that they may have seats, titles and an office, and also the view that they should have none.",
+  "zh": "内战结束了，中国大陆由我们治理。各部正在北京组建，办公楼上还挂着旧招牌。曾反对国民党的各小党派问，他们将担任什么角色。我党内部有一种意见认为可以给他们席位、头衔和办公室，也有一种意见认为什么都不该给。"
+ },
+ "te_china_1946.31.f": {
+  "en": "The square was full before it was light. People had come in by train in the night and slept against the walls. When the loudspeakers came on, there was a great deal of noise and very little of the speech could be heard at the back, so those in front passed it over their shoulders a sentence at a time. A boy on a lamp post called out what he could see: flags, some men on the gate, one of them reading from a paper. He was asked who. He said he could not tell, they were all in the same coat.",
+  "zh": "天还没亮，广场就挤满了。人们连夜乘火车赶来，靠着墙根睡觉。大喇叭一响，人声鼎沸，后面几乎听不见讲话，前面的人就一句一句往后传。一个爬上灯柱的孩子喊着他看见的东西：旗子，城楼上的几个人，其中一个在念稿子。有人问他是谁。他说分不清，他们穿的都是一样的制服。"
+ },
+ "te_china_1946.31.t": {
+  "en": "The Gate of Heavenly Peace",
+  "zh": "天安门"
+ },
+ "te_china_1946.32.a": {
+  "en": "We are the government of China, wherever we are.",
+  "zh": "无论身在何处，我们都是中国政府。"
+ },
+ "te_china_1946.32.b": {
+  "en": "This island is our country now. Govern it well.",
+  "zh": "这座岛现在就是我们的国家。好好治理它。"
+ },
+ "te_china_1946.32.d": {
+  "en": "We have lost the mainland. What could be brought across the strait is here: part of the army, crates from the museums and the archives of ministries that no longer have a country to run. The island had its own quarrels with us before we came. The army wants to know whether it is here to defend Formosa or to go back.",
+  "zh": "我们丢掉了大陆。能运过海峡的都在这里了：一部分军队、博物院的一箱箱文物，还有那些已经没有国家可管的部会的档案。我们来之前，这座岛就同我们有过嫌隙。军队想知道，它到这里是为了守台湾，还是为了打回去。"
+ },
+ "te_china_1946.32.f": {
+  "en": "Rules of the house, Block C, for officials and families newly arrived.\\n\\n1. One family to a room. The corridor is not a room.\\n2. Cooking stoves to be lit outdoors only.\\n3. Trunks are to be labeled with the owner's name and home province.\\n4. The landlady speaks Taiwanese and Japanese. Please be patient, and do not shout.\\n5. Leases are for six months. Those who expect to go home sooner may pay by the month.\\n6. No maps on the walls. The damp gets behind them.",
+  "zh": "丙栋住户守则，适用于新到的公务员及眷属。\\n\\n一、每户一室。走廊不算一室。\\n二、炉灶一律在室外生火。\\n三、行李箱须标明物主姓名及原籍省份。\\n四、房东太太讲台语和日语。请耐心，不要大声喊叫。\\n五、租期六个月。预计提早返乡者可按月付租。\\n六、墙上不得张贴地图。潮气会积在后面。"
+ },
+ "te_china_1946.32.t": {
+  "en": "The Government in Taipei",
+  "zh": "台北的政府"
+ },
+ "te_china_1946.33.a": {
+  "en": "Find everyone who served them.",
+  "zh": "凡为他们做过事的，一个个查出来。"
+ },
+ "te_china_1946.33.b": {
+  "en": "Pardon them. The war is over.",
+  "zh": "赦免他们。仗打完了。"
+ },
+ "te_china_1946.33.d": {
+  "en": "The Communist armies have surrendered, and our troops are in the last of their base areas. The leadership is dead, captured or across a border. That leaves the people who served them: county clerks, teachers, militia, and a great many farmers who were given land. The landlords are coming back to claim it. The police have asked for lists, and the governors have asked for a pardon.",
+  "zh": "共产党军队已经投降，我军进入了他们最后几块根据地。领导人或死、或被俘、或已越过国境。剩下的是为他们做过事的人：县里的办事员、教员、民兵，还有许许多多分到土地的农民。地主们正回来索要土地。警察要名单，省主席们要求赦免。"
+ },
+ "te_china_1946.33.f": {
+  "en": "\\\"I was their schoolteacher for five years. Yes, I taught from their book. It had arithmetic in it. Before that I taught from yours, and before that from my father's. The children who learned to write their names here did it with a stick in the sand, because there was no paper under anybody. You may put me on the list. I would ask you to write beside my name that there are forty-one pupils, and that the stove is mine and should stay.\\\"",
+  "zh": "“我给他们当了五年教书先生。不错，我教过他们的课本。那里头有算术。在那以前我教过你们的课本，再以前教过我父亲的。在这里学会写自己名字的孩子，是拿根棍子在沙土上写的，因为谁手底下都没有纸。你们可以把我列上名单。我只请你们在我名字旁边写上：有学生四十一名，炉子是我的，应当留下。”"
+ },
+ "te_china_1946.33.t": {
+  "en": "The Last Base Falls",
+  "zh": "最后的根据地陷落"
+ },
+ "te_china_1946.34.a": {
+  "en": "The civil war is over. We take no part in it.",
+  "zh": "内战已经结束。我们不插手。"
+ },
+ "te_china_1946.34.b": {
+  "en": "Sign a treaty. We will defend the island.",
+  "zh": "签订条约。我们将保卫该岛。"
+ },
+ "te_china_1946.34.d": {
+  "en": "The Nationalist government of China has fled to Formosa. It asks us for a treaty and for ships in the strait. The chiefs of staff think the island useful and doubt that it can be held for long without us. The diplomats would like to keep a door open to the new rulers of the mainland, and say that a promise to the losing side of a civil war would close it.",
+  "zh": "中国国民政府逃到了台湾。它请求我们订立条约，并派军舰进驻海峡。参谋长们认为这座岛有用处，但怀疑没有我们它能否长期守住。外交官们希望对大陆的新统治者留一扇门，并说向内战的败方作出承诺会把这扇门关上。"
+ },
+ "te_china_1946.34.f": {
+  "en": "Three opinions from the same week's letters to an editor.\\n\\nFrom a missionary, retired: we abandoned a whole people, and we can at least stand by the few who got away.\\n\\nFrom a farmer: my boy has been home from the Pacific for three years. I know where Formosa is because he showed me on the globe, and I do not want him to see it again.\\n\\nFrom an importer of tea: whoever governs China will want to sell tea.",
+  "zh": "同一周读者致编辑来信中的三种意见。\\n\\n一位退休传教士：我们抛弃了整整一个民族，至少可以支持逃出来的那少数人。\\n\\n一位农民：我儿子从太平洋回来三年了。我知道台湾在哪儿，是他在地球仪上指给我看的，我不想让他再看见那地方。\\n\\n一位茶叶进口商：不管谁统治中国，都会想卖茶叶。"
+ },
+ "te_china_1946.34.t": {
+  "en": "The Island and the Strait",
+  "zh": "海岛与海峡"
+ },
+ "te_china_1946.35.a": {
+  "en": "Open offices on the other side. We have to live together.",
+  "zh": "在对方开设办事处。我们总得共处。"
+ },
+ "te_china_1946.35.b": {
+  "en": "Keep the border shut.",
+  "zh": "边界继续关闭。"
+ },
+ "te_china_1946.35.d": {
+  "en": "The agreement is signed. [SCOPE.sCountry('te_china_other').GetName] and our own country are now neighbors, and commissioners from both sides are walking the border with paint and stakes. Families have three months to choose a side. The post does not cross, and neither do the trains. Our officials ask whether to open offices on the other side or to keep the border shut until people are used to it.",
+  "zh": "协定已经签字。[SCOPE.sCountry('te_china_other').GetName]如今同我国成了邻邦，双方的专员正带着油漆和界桩踏勘边界。各家有三个月时间选择留在哪一边。邮件不通，火车也不通。官员们请示，是在对方那边开设办事处，还是在人们习惯之前把边界关死。"
+ },
+ "te_china_1946.35.f": {
+  "en": "Notice at a border station. Travelers may cross on foot between eight and four. Bring this form, completed, with a photograph. Permitted: clothing, bedding, one bicycle, cooking pots, medicines, tools of a trade. Not permitted: gold above two ounces, maps, seed grain, newspapers. Coffins may be carried across with a doctor's note. Children under ten do not need a photograph. The form may be obtained at the other station.",
+  "zh": "某边境站告示。旅客可于八时至四时之间步行过境。请携带填妥并贴有照片的本表。准带：衣物、被褥、自行车一辆、炊具、药品、谋生工具。禁带：二两以上黄金、地图、种子粮、报纸。棺木凭医生证明可抬运过境。十岁以下儿童无须照片。本表可在对面车站领取。"
+ },
+ "te_china_1946.35.t": {
+  "en": "Two Chinas",
+  "zh": "两个中国"
+ },
+ "te_china_1946.36.a": {
+  "en": "Give them real ministries. We made a promise.",
+  "zh": "给他们实权部会。我们许过诺。"
+ },
+ "te_china_1946.36.b": {
+  "en": "Give them titles. The work stays with us.",
+  "zh": "给他们头衔。事情还是我们来办。"
+ },
+ "te_china_1946.36.d": {
+  "en": "The Communists have accepted our offer, and there is one government in China. Their troops are to be mustered into the national army, and their county offices answer to ours. They were promised ministries. Our own party would like those to be the ones without money or police. The Communists expect Agriculture and the Interior, and have sent people to the capital to ask where their desks are.",
+  "zh": "共产党接受了我们的提议，中国只有一个政府了。他们的部队要编入国军，他们的县政府要听命于我们的县政府。当初许诺给他们部会职位。我党希望给的是那些既无经费又无警察的部会。共产党指望拿到农业部和内政部，已经派人进京打听他们的办公桌在哪里。"
+ },
+ "te_china_1946.36.f": {
+  "en": "\\\"They have given us the third floor. It has a good view.\\\"\\n\\n\\\"Is that the comrade who burned my uncle's tax office? He is very polite.\\\"\\n\\n\\\"We are to share a typist. She takes our letters in the morning and theirs after lunch, and she says the letters are much alike.\\\"\\n\\n\\\"My minister says to call them 'gentlemen' until further notice.\\\"\\n\\n\\\"I fought these people for ten years. Pass the vinegar.\\\"",
+  "zh": "“他们把三楼给了我们。视野不错。”\\n\\n“那位就是烧了我叔叔税局的同志？他很有礼貌。”\\n\\n“我们要合用一个打字员。她上午打我们的信，午饭后打他们的，她说两边的信都差不多。”\\n\\n“我们部长说，在另行通知之前，管他们叫‘先生’。”\\n\\n“我跟这帮人打了十年仗。把醋递给我。”"
+ },
+ "te_china_1946.36.t": {
+  "en": "One Government",
+  "zh": "一个政府"
+ },
+ "te_china_1946.37.a": {
+  "en": "Repair the railway, and see who uses it.",
+  "zh": "修复铁路，看看谁来用它。"
+ },
+ "te_china_1946.37.b": {
+  "en": "Use the time. The war is not settled.",
+  "zh": "利用这段时间。战争还没有了结。"
+ },
+ "te_china_1946.37.d": {
+  "en": "The war in China has ended without a victor. There is no treaty between us and [SCOPE.sCountry('te_china_other').GetName], only an end to the shooting, and each side still says that it governs the whole country. Prisoners are being sent home. The railway across the line has been cut, and somebody has to decide whether it is worth repairing.",
+  "zh": "中国的战争不分胜负地结束了。我们同[SCOPE.sCountry('te_china_other').GetName]之间没有条约，只是停止了射击，双方仍各自声称统治着整个国家。俘虏正在遣送回家。横过分界线的铁路已经切断，总得有人决定值不值得修复。"
+ },
+ "te_china_1946.37.f": {
+  "en": "He had walked from the prisoners' camp with a paper that said he was free, and for most of the way nobody asked to see it. The fields were planted right up to the wire. At his own village a girl he did not know was drawing water. He asked for the house by his father's name, and she said there had been a family like that. He sat on the edge of the well for a while. Then he asked who had the ox now, and whether they needed help with the beans.",
+  "zh": "他从俘虏营一路走回来，身上带着一张写明他已获释的纸，大半路上没有人要看。庄稼一直种到铁丝网跟前。在自己村里，一个他不认识的姑娘正在打水。他报出父亲的名字打听那户人家，她说从前是有这么一家。他在井沿上坐了一会儿。然后他问，现在牛归谁了，豆子地里要不要帮手。"
+ },
+ "te_china_1946.37.t": {
+  "en": "No One Has Won",
+  "zh": "无人获胜"
+ },
+ "te_china_1946.38.a": {
+  "en": "Leave things as they are, and say so.",
+  "zh": "一切照旧，并公开表明。"
+ },
+ "te_china_1946.38.b": {
+  "en": "We still claim all of China, and say that too.",
+  "zh": "我们仍然宣称拥有全中国，这话也要说出来。"
+ },
+ "te_china_1946.38.d": {
+  "en": "The truce was meant to last for months, and it has now lasted for five years. The teams that watched it have gone home. [SCOPE.sCountry('te_china_other').GetName] and our own country each still claim all of China, but their officials know one another by name, and the line between them has customs posts and tea stalls. Our diplomats suggest saying in public that we mean to leave it so.",
+  "zh": "这次停战原本只打算维持几个月，如今已经持续了五年。监督停战的小组早已回国。[SCOPE.sCountry('te_china_other').GetName]和我国仍各自宣称拥有全中国，但双方官员彼此叫得出名字，分界线上设了海关卡子和茶摊。我方外交官建议公开表明，我们打算就这样下去。"
+ },
+ "te_china_1946.38.f": {
+  "en": "Diary of a truce officer, last pages. Tuesday. Handed in the jeep. They wanted the spare wheel, which was stolen in our first winter, and I signed for it. Wednesday. Lunch with both liaison officers. They have been arguing about the same culvert since I came. One of them has a son now. Thursday. Packed. I counted my reports: 1,140. Friday. Walked down to the culvert to have a look at it. It is quite an ordinary culvert.",
+  "zh": "一位停战小组军官日记的最后几页。星期二。交还吉普车。他们要那个备用轮胎，那东西在第一个冬天就被偷了，我签字认账。星期三。同两位联络官吃午饭。打我来的时候起，他们就在为同一个涵洞争吵。其中一位如今有了儿子。星期四。收拾行李。数了数我的报告：1,140份。星期五。走到那个涵洞去看了看。是个很普通的涵洞。"
+ },
+ "te_china_1946.38.t": {
+  "en": "Five Years of Truce",
+  "zh": "停战五年"
+ },
+ "te_china_1946.4.a": {
+  "en": "Break through. The Northeast is ours by treaty.",
+  "zh": "突破过去。依照条约，东北是我们的。"
+ },
+ "te_china_1946.4.b": {
+  "en": "Stop here. We have more line than we can guard already.",
+  "zh": "就地停止。要守的战线已经太长了。"
+ },
+ "te_china_1946.4.c": {
+  "en": "Offer to run the Northeast jointly.",
+  "zh": "提议共同管理东北。"
+ },
+ "te_china_1946.4.d": {
+  "en": "Our best divisions have come up the railway from the coast into the Northeast. Communist troops followed the Red Army out of its garrisons and are dug in at Siping, across the line to Changchun. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can break through. The American envoy asks us to stop where we are.",
+  "zh": "我军精锐已从沿海沿铁路开进东北。共产党部队尾随红军撤出的驻地跟进，在通往长春的要道四平掘壕固守。停战协定对这一地区的规定并不明确，双方都指责对方破坏停战。将领们确信能够突破。美国特使要求我们就地停止。"
+ },
+ "te_china_1946.4.d_handed": {
+  "en": "Our divisions have taken over the cities of the Northeast from the Red Army, as the treaty said. The Communists hold the country around them and are dug in at Siping, across the railway between two of our garrisons. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can clear the line. The American envoy asks us to stop where we are.",
+  "zh": "我军已依照条约从红军手中接管了东北各城市。共产党控制着城市周围的乡村，并在四平掘壕固守，横在我方两处驻军之间的铁路上。停战协定对这一地区的规定并不明确，双方都指责对方破坏停战。将领们确信能够打通这条线。美国特使要求我们就地停止。"
+ },
+ "te_china_1946.4.f": {
+  "en": "From an engineer on the Siping line. We have relaid the same four kilometers three times. The rails go at night, and the sleepers go with them, because people here need firewood. In the morning the colonel asks when the armored train can pass. I tell him noon. He has a map with an arrow on it that reaches Harbin. I have the names of eleven bridges between here and there, and I have written to ask how many are standing.",
+  "zh": "四平线上一位工程师的来信。同一段四公里的铁路，我们已经重铺了三次。夜里铁轨不见了，枕木也跟着不见了，因为这里的人要烧柴。早上上校问装甲列车什么时候能通过。我告诉他中午。他有一张地图，上面的箭头一直指到哈尔滨。我手里有从这里到那里十一座桥的名字，我已经写信去问还有几座立着。"
+ },
+ "te_china_1946.4.t": {
+  "en": "North of Siping",
+  "zh": "四平以北"
+ },
+ "te_china_1946.5.a": {
+  "en": "Divide the land. The villages will fight for it.",
+  "zh": "分土地。村庄会为它而战。"
+ },
+ "te_china_1946.5.b": {
+  "en": "Keep to the program. We need the landlords quiet for now.",
+  "zh": "按政策办。眼下需要地主安分。"
+ },
+ "te_china_1946.5.d": {
+  "en": "In the villages we govern, meetings have begun to go beyond our program. The program cuts rents and interest and leaves the land with its owners. The meetings add up what a landlord has taken over the years, and take the fields in payment. Our local committees want to know whether to lead this or stop it. The landlords' sons are leaving for the Nationalist cities.",
+  "zh": "在我们治下的村庄里，群众大会已经开始越出我们的政策。政策规定减租减息，土地仍归原主。大会上却把地主多年来的盘剥一笔笔算清，拿田地抵账。地方党委请示，是领导这场运动，还是制止它。地主的儿子们正逃往国民党的城市。"
+ },
+ "te_china_1946.5.f": {
+  "en": "The meeting went on until the lamp was out of oil. An old woman stood at the front with a cord in her hands and a knot in it for every bad year. She untied them one at a time and said what each had cost: a mule, the roof beams, a daughter sent away to a family in the next county. The man she was speaking to looked at the floor. Two boys at the back were writing it all down on the back of a grain receipt.",
+  "zh": "会一直开到灯油点干。一位老大娘站在前面，手里攥着一根绳子，每一个荒年打一个结。她一个一个解开，说出每一个结的代价：一头骡子，房梁，一个送到邻县人家去的女儿。她指着说话的那个人一直看着地面。后排两个小伙子把这一切都记在一张粮食收据的背面。"
+ },
+ "te_china_1946.5.t": {
+  "en": "Settling Accounts",
+  "zh": "清算"
+ },
+ "te_china_1946.6.a": {
+  "en": "Hold back the arms until they keep the truce.",
+  "zh": "扣住武器，直到他们遵守停战。"
+ },
+ "te_china_1946.6.b": {
+  "en": "Arm the Nationalists. They are the government.",
+  "zh": "武装国民党。他们是政府。"
+ },
+ "te_china_1946.6.c": {
+  "en": "Send more officers. The truce teams work where they are.",
+  "zh": "增派军官。停战小组到哪里，哪里就管用。"
+ },
+ "te_china_1946.6.d": {
+  "en": "Our envoy in China brought the two sides to a truce in January and has spent the spring trying to keep it. The envoy now reports that the Nationalist generals expect to win a war within months, and expect us to supply them whatever they do. Our ships are still unloading arms for them. The Communists say a mediator cannot also be a quartermaster.",
+  "zh": "我国驻华特使一月间促成双方停战，整个春天都在设法维持。特使现在报告说，国民党将领指望几个月内打赢一场战争，并认定无论他们做什么我们都会供应他们。我们的船只仍在为他们卸运武器。共产党说，调停人不能同时又当军需官。"
+ },
+ "te_china_1946.6.e": {
+  "en": "Bring our envoy home. We have done what we can.",
+  "zh": "召回特使。我们已经尽力了。"
+ },
+ "te_china_1946.6.f": {
+  "en": "To the President. I was told on Monday that the government cannot stop its generals, on Tuesday that the Communists cannot answer for their own, and on Wednesday, by both, that the other had asked for the delay. I have moved between the two houses forty times this month. What I can still use is the shipping list. If the next convoy is held in port, they will ask me why, and I would like to have your answer ready.",
+  "zh": "呈总统。星期一有人告诉我政府管不住自己的将领，星期二有人告诉我共产党无法为自己的将领担保，星期三双方都说拖延是对方要求的。这个月我在两边住处之间来回了四十趟。我手里还能用的只有船运清单。如果下一批船队被扣在港内，他们会问我为什么，我希望届时手里有您的答复。"
+ },
+ "te_china_1946.6.t": {
+  "en": "A Letter from China",
+  "zh": "来自中国的信"
+ },
+ "te_china_1946.7.a": {
+  "en": "Attack. The generals have waited long enough.",
+  "zh": "进攻。将军们等得够久了。"
+ },
+ "te_china_1946.7.b": {
+  "en": "Offer them another year of truce.",
+  "zh": "向他们提议再停战一年。"
+ },
+ "te_china_1946.7.c": {
+  "en": "Offer them a line, and let each govern its own side.",
+  "zh": "提议划一条线，各治一方。"
+ },
+ "te_china_1946.7.d": {
+  "en": "The truce ends in a week. The general staff has a plan ready: open the railways, take the Communist towns one after another, and finish within months. The treasury has asked what it will cost and has not had an answer. Any other course has to be put to the Communists, who will want to know in writing what we mean by it.",
+  "zh": "停战一周后到期。参谋总部已拟好一套计划：打通铁路，逐一攻占共产党的城镇，几个月内结束战事。财政部门问过要花多少钱，至今没有得到答复。其他任何办法都得向共产党提出，而他们会要我们书面说明用意何在。"
+ },
+ "te_china_1946.7.e": {
+  "en": "Offer them seats in the government.",
+  "zh": "向他们提议在政府中分给席位。"
+ },
+ "te_china_1946.7.f": {
+  "en": "Minutes, item 4. The Chief of Staff repeated that three months would be enough, six at the outside. Asked what the army would do with the towns once it had them, the Chief of Staff said that it would garrison them. Asked with what, the Chief of Staff referred to Appendix C. The member for finance asked for a copy of Appendix C. The member for communications said that no trains had run north of the river since Thursday. Item 4 to be continued.",
+  "zh": "会议记录，第4项。参谋总长重申三个月就够了，至多六个月。问及军队占领城镇后如何处置，参谋总长称将派兵驻守。问及派什么兵，参谋总长请与会者参阅附件丙。财政委员索要一份附件丙。交通委员称，自星期四以来河北岸没有开过一列火车。第4项下次续议。"
+ },
+ "te_china_1946.7.t": {
+  "en": "The Term Runs Out",
+  "zh": "期限将尽"
+ },
+ "te_china_1946.8.a": {
+  "en": "Accept. Time is on our side.",
+  "zh": "接受。时间在我们这边。"
+ },
+ "te_china_1946.8.b": {
+  "en": "Refuse, and strike before they are ready.",
+  "zh": "拒绝，趁他们没准备好就动手。"
+ },
+ "te_china_1946.8.d": {
+  "en": "The Nationalists have offered to extend the truce for a year. The armies would stay where they are, and the truce teams would go on with their work. Our commanders think the Nationalists need the time to move divisions north. They add that we could use it as well, since half our recruits have never fired a rifle.",
+  "zh": "国民党提议将停战延长一年。两军原地不动，停战小组继续工作。我方指挥员认为国民党需要这段时间向北调兵。他们又说，这段时间我们也用得上，因为新兵里有一半从没放过枪。"
+ },
+ "te_china_1946.8.f": {
+  "en": "Things a truce year is good for, from the notebook of a county secretary. One harvest, perhaps two. A school, if the roof can be found. Shoes: every household makes one pair for the army. Reading, for the militia, three characters a day. The bridge. Getting the wounded home from the caves, those who can be moved. Teaching Little Chen to keep accounts, so that somebody can when I am posted. Seed.",
+  "zh": "摘自一位县委书记的笔记：停战一年可以办的事。收一季庄稼，也许两季。办一所学校，如果能找到屋顶。军鞋：每户给部队做一双。民兵识字，每天三个字。修桥。把山洞里能挪动的伤员接回家。教小陈记账，等我调走了有人能接手。种子。"
+ },
+ "te_china_1946.8.t": {
+  "en": "Another Year",
+  "zh": "再停一年"
+ },
+ "te_china_1946.9.a": {
+  "en": "There is one China. Give us three months and ask again.",
+  "zh": "中国只有一个。给我们三个月，到时再问。"
+ },
+ "te_china_1946.9.b": {
+  "en": "Accept the line. It is better than a war.",
+  "zh": "接受划线。总比打仗强。"
+ },
+ "te_china_1946.9.d": {
+  "en": "The proposal from [SCOPE.sCountry('te_china_other').GetName] is on the table. Two governments would each keep what they hold today, with a border between them. Neither would claim the other's land. It would end the danger of war. It would also mean telling the country that there are now two Chinas, and no leader on either side has ever said that in public.",
+  "zh": "[SCOPE.sCountry('te_china_other').GetName]的提议摆在桌上。两个政府各自保有今天所占之地，中间划定边界。双方都不再宣称对方的土地。这样战争的危险就消除了。这也意味着要告诉全国，现在有两个中国了，而两边的领导人还从未公开说过这样的话。"
+ },
+ "te_china_1946.9.f": {
+  "en": "\\\"My shop is on the north side of the street. My brother has the south side. The officer with the map says the line follows the street, as that is easiest to paint. I asked him who will own the well, which is in the middle. He looked at the map for a long time. He said a commission would come. I have told my brother to buy a second bucket. My mother says she is not going to show a paper to eat dinner with her son.\\\"",
+  "zh": "“我的铺子在街北，我兄弟住街南。拿地图的军官说分界线就沿着街走，因为那样最好刷漆。我问他，街当中那口井归谁。他盯着地图看了很久。他说会来一个委员会。我叫我兄弟再买一只水桶。我娘说，她跟儿子吃顿饭，才不给人看什么证件。”"
+ },
+ "te_china_1946.9.t": {
+  "en": "A Line on the Map",
+  "zh": "地图上的一条线"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "zh": "美式武器"
+ },
+ "te_china_1946_american_arms_desc": {
+  "en": "The United States is supplying our armies.",
+  "zh": "美国正在向我军提供补给。"
+ },
+ "te_china_1946_amnesty": {
+  "en": "Amnesty",
+  "zh": "大赦"
+ },
+ "te_china_1946_amnesty_desc": {
+  "en": "We have pardoned those who served the other side in the civil war.",
+  "zh": "我们赦免了内战中为对方效力的人。"
+ },
+ "te_china_1946_armies_forward": {
+  "en": "Armies Moved Forward",
+  "zh": "军队前调"
+ },
+ "te_china_1946_armies_forward_desc": {
+  "en": "We have moved our best divisions up to the line.",
+  "zh": "我们已将精锐部队调往前线。"
+ },
+ "te_china_1946_arms_given": {
+  "en": "Arms for China",
+  "zh": "对华军援"
+ },
+ "te_china_1946_arms_given_desc": {
+  "en": "We are supplying one of the armies in China.",
+  "zh": "我们正在向中国的一支军队提供补给。"
+ },
+ "te_china_1946_arms_stopped": {
+  "en": "American Arms Stopped",
+  "zh": "美国武器停运"
+ },
+ "te_china_1946_arms_stopped_desc": {
+  "en": "The United States has stopped the shipment of arms to us.",
+  "zh": "美国已停止向我们运送武器。"
+ },
+ "te_china_1946_arms_there_tt": {
+  "en": "This army is not receiving our arms already",
+  "zh": "这支军队尚未在接受我们的武器"
+ },
+ "te_china_1946_army_cut": {
+  "en": "Divisions Disbanded",
+  "zh": "裁撤部队"
+ },
+ "te_china_1946_army_cut_desc": {
+  "en": "We have disbanded divisions we could not pay.",
+  "zh": "我们裁撤了发不出军饷的部队。"
+ },
+ "te_china_1946_army_merging_tt": {
+  "en": "The two armies begin to merge. Strain on the truce falls by 2 more each month and no longer rises faster as the truce ages, and the Communists are more willing to share a government.",
+  "zh": "两军开始合编。停战压力每月额外下降2，且不再随停战时间延长而加速上升，共产党也更愿意分享政权。"
+ },
+ "te_china_1946_attack_tt": {
+  "en": "The truce ends and we demand all of China. War breaks out within days.",
+  "zh": "停战结束，我们要求取得全中国。战争将在数日内爆发。"
+ },
+ "te_china_1946_coalition": {
+  "en": "A Shared Government",
+  "zh": "联合政府"
+ },
+ "te_china_1946_coalition_desc": {
+  "en": "The Nationalists and the Communists have joined in one government.",
+  "zh": "国民党与共产党已组成一个政府。"
+ },
+ "te_china_1946_cross_tt": {
+  "en": "The war ends. We keep Formosa and nothing else, and the Communists take the rest of China.",
+  "zh": "战争结束。我们只保有台湾，中国其余部分归共产党。"
+ },
+ "te_china_1946_give_up_claims_tt": {
+  "en": "We drop our claims on the mainland.",
+  "zh": "我们放弃对大陆的宣称。"
+ },
+ "te_china_1946_gold_called_in": {
+  "en": "Gold Called In",
+  "zh": "收兑黄金"
+ },
+ "te_china_1946_gold_called_in_desc": {
+  "en": "We have issued a new currency and ordered everyone to exchange gold and silver for it.",
+  "zh": "我们发行了新货币，并下令所有人以金银兑换。"
+ },
+ "te_china_1946_halt_advised_tt": {
+  "en": "The Communists are more willing to accept a line between two countries.",
+  "zh": "共产党更愿意接受在两个国家之间划一条线。"
+ },
+ "te_china_1946_hand_over_arms_button": {
+  "en": "Send Arms to the Communists",
+  "zh": "向共产党提供武器"
+ },
+ "te_china_1946_hand_over_arms_button_desc": {
+  "en": "We supply the Communist armies for a year.",
+  "zh": "我们向共产党军队提供补给，为期一年。"
+ },
+ "te_china_1946_held_line_tt": {
+  "en": "The war ends. Each side keeps the land its armies hold and drops its claims on the other. A five-year truce begins.",
+  "zh": "战争结束。双方各自保有军队占据的土地，并放弃对对方的宣称。开始为期五年的停战。"
+ },
+ "te_china_1946_holds_ground_tt": {
+  "en": "Each side still controls some of its own land",
+  "zh": "双方仍各自控制着部分本方土地"
+ },
+ "te_china_1946_japanese_arms": {
+  "en": "Japanese Depots",
+  "zh": "日军仓库"
+ },
+ "te_china_1946_japanese_arms_desc": {
+  "en": "Our troops have taken over the arms the Japanese army left in the Northeast.",
+  "zh": "我军接管了日军遗留在东北的武器。"
+ },
+ "te_china_1946_keep_claims_tt": {
+  "en": "We keep our claims on the mainland.",
+  "zh": "我们保留对大陆的宣称。"
+ },
+ "te_china_1946_land_divided": {
+  "en": "Land for the Tillers",
+  "zh": "耕者有其田"
+ },
+ "te_china_1946_land_divided_desc": {
+  "en": "We have divided the landlords' fields among the people who farm them.",
+  "zh": "我们把地主的田地分给了耕种它的人。"
+ },
+ "te_china_1946_line_asked_tt": {
+  "en": "We have not offered a line in the last ten months",
+  "zh": "我们在过去十个月内没有提议过划线"
+ },
+ "te_china_1946_lose_heart_tt": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] loses #v 10#! war support in the civil war",
+  "zh": "[SCOPE.sCountry('te_china_other').GetName]在内战中失去#v 10#!战争支持度"
+ },
+ "te_china_1946_mediator_gone_tt": {
+  "en": "The American mission in China ends. Strain on the truce rises by 1 more each month.",
+  "zh": "美国在华使命结束。停战压力每月额外上升1。"
+ },
+ "te_china_1946_mediator_tt": {
+  "en": "We have not ended our mission in China",
+  "zh": "我们尚未结束在中国的使命"
+ },
+ "te_china_1946_move_forward_button": {
+  "en": "Move the Armies Up",
+  "zh": "前调军队"
+ },
+ "te_china_1946_move_forward_button_desc": {
+  "en": "We bring divisions up to the truce line for a year. We can move our armies along the line once every six months.",
+  "zh": "我们将部队调往停战线，为期一年。我们每六个月可以沿线调动一次军队。"
+ },
+ "te_china_1946_moved_tt": {
+  "en": "We have not moved our armies along the line in the last six months",
+  "zh": "我们在过去六个月内没有沿线调动过军队"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "zh": "国民党中国"
+ },
+ "te_china_1946_name_island_adj": {
+  "en": "Nationalist Chinese",
+  "zh": "国民党中国"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "zh": "中国"
+ },
+ "te_china_1946_name_mainland_adj": {
+  "en": "Chinese",
+  "zh": "中国"
+ },
+ "te_china_1946_no_terms": {
+  "en": "Both Claim All of China",
+  "zh": "双方都宣称拥有全中国"
+ },
+ "te_china_1946_no_terms_desc": {
+  "en": "Neither government recognizes the other, so neither expects a peace short of victory.",
+  "zh": "两个政府互不承认，因此谁也不指望不分胜负的和平。"
+ },
+ "te_china_1946_offer_government_tt": {
+  "en": "We offer the Communists a share of the government. If they accept, their country joins ours.",
+  "zh": "我们向共产党提议分享政权。如果他们接受，其国家将并入我国。"
+ },
+ "te_china_1946_offer_line_button": {
+  "en": "Offer a Line",
+  "zh": "提议划线"
+ },
+ "te_china_1946_offer_line_button_desc": {
+  "en": "We offer to end the war along the line the two armies hold. We can offer this once every ten months.",
+  "zh": "我们提议以两军现有控制线结束战争。每十个月可以提议一次。"
+ },
+ "te_china_1946_offer_line_tt": {
+  "en": "We offer the other side a line between two countries. They answer within days.",
+  "zh": "我们向对方提议在两个国家之间划一条线。他们将在数日内答复。"
+ },
+ "te_china_1946_offer_year_tt": {
+  "en": "We offer the Communists another year of truce. They answer within days.",
+  "zh": "我们向共产党提议再停战一年。他们将在数日内答复。"
+ },
+ "te_china_1946_offices_open": {
+  "en": "Offices on the Other Side",
+  "zh": "设在对岸的办事处"
+ },
+ "te_china_1946_offices_open_desc": {
+  "en": "Our officials have desks in the other China, and theirs have desks here.",
+  "zh": "我们的官员在另一个中国有办公桌，他们的官员在这里也有。"
+ },
+ "te_china_1946_on_the_strait": {
+  "en": "Garrison on the Strait",
+  "zh": "海峡守军"
+ },
+ "te_china_1946_on_the_strait_desc": {
+  "en": "What is left of our armies is dug in on Formosa.",
+  "zh": "我军残部正在台湾构筑工事固守。"
+ },
+ "te_china_1946_one_government_tt": {
+  "en": "Our country joins [SCOPE.sCountry('te_china_other').GetName], with all its land. A player continues as the united country.",
+  "zh": "我国连同全部土地并入[SCOPE.sCountry('te_china_other').GetName]。玩家将继续扮演统一后的国家。"
+ },
+ "te_china_1946_overstretched": {
+  "en": "Overstretched Armies",
+  "zh": "战线过长的军队"
+ },
+ "te_china_1946_overstretched_desc": {
+  "en": "Our divisions guard more cities and railways than they can hold, and the villages between them belong to the enemy.",
+  "zh": "我们的部队守卫着多得守不过来的城市和铁路，而其间的乡村属于敌人。"
+ },
+ "te_china_1946_parties_in": {
+  "en": "Room for Other Parties",
+  "zh": "容纳其他党派"
+ },
+ "te_china_1946_parties_in_desc": {
+  "en": "We have given other parties a place in public life after the settlement in China.",
+  "zh": "在中国问题解决之后，我们让其他党派在公共生活中占有一席之地。"
+ },
+ "te_china_1946_peasants_join": {
+  "en": "Peasants at the Front",
+  "zh": "农民上前线"
+ },
+ "te_china_1946_peasants_join_desc": {
+  "en": "The villages behind our lines send their sons to the army and carry its grain. More of them come with each month of the war.",
+  "zh": "我方后方的村庄送子参军，为军队运粮。战争每持续一个月，来的人就更多。"
+ },
+ "te_china_1946_press_for_line_tt": {
+  "en": "We ask the Nationalists to offer a line between two countries. They decide within weeks.",
+  "zh": "我们要求国民党提议在两个国家之间划一条线。他们将在数周内作出决定。"
+ },
+ "te_china_1946_prices_run": {
+  "en": "Money by the Bundle",
+  "zh": "论捆的钞票"
+ },
+ "te_china_1946_prices_run_desc": {
+  "en": "We pay for the war by printing money.",
+  "zh": "我们靠印钞票支付战费。"
+ },
+ "te_china_1946_pull_back_button": {
+  "en": "Pull the Armies Back",
+  "zh": "后撤军队"
+ },
+ "te_china_1946_pull_back_button_desc": {
+  "en": "We withdraw our forward divisions from the truce line. We can move our armies along the line once every six months.",
+  "zh": "我们将前沿部队撤离停战线。我们每六个月可以沿线调动一次军队。"
+ },
+ "te_china_1946_purge": {
+  "en": "The Reckoning",
+  "zh": "清算"
+ },
+ "te_china_1946_purge_desc": {
+  "en": "Our police are looking for those who served the other side in the civil war.",
+  "zh": "我们的警察正在搜捕内战中为对方效力的人。"
+ },
+ "te_china_1946_renew_12_tt": {
+  "en": "The truce runs for 12 more months.",
+  "zh": "停战再持续12个月。"
+ },
+ "te_china_1946_renew_3_tt": {
+  "en": "The truce runs for 3 more months.",
+  "zh": "停战再持续3个月。"
+ },
+ "te_china_1946_renew_6_tt": {
+  "en": "The truce runs for 6 more months.",
+  "zh": "停战再持续6个月。"
+ },
+ "te_china_1946_rents_cut": {
+  "en": "Rents Cut",
+  "zh": "减租减息"
+ },
+ "te_china_1946_rents_cut_desc": {
+  "en": "We have cut rents and interest and left the land with its owners.",
+  "zh": "我们减了租、减了息，土地仍留在原主手中。"
+ },
+ "te_china_1946_ship_arms_button": {
+  "en": "Ship Arms to the Nationalists",
+  "zh": "向国民党运送武器"
+ },
+ "te_china_1946_ship_arms_button_desc": {
+  "en": "We supply the Nationalist armies for a year.",
+  "zh": "我们向国民党军队提供补给，为期一年。"
+ },
+ "te_china_1946_soviet_arms": {
+  "en": "Soviet Arms",
+  "zh": "苏联武器"
+ },
+ "te_china_1946_soviet_arms_desc": {
+  "en": "The Soviet Union is supplying our armies.",
+  "zh": "苏联正在向我军提供补给。"
+ },
+ "te_china_1946_strain_add_10": {
+  "en": "Strain on the truce rises by #N 10#!",
+  "zh": "停战压力上升#N 10#!"
+ },
+ "te_china_1946_strain_add_15": {
+  "en": "Strain on the truce rises by #N 15#!",
+  "zh": "停战压力上升#N 15#!"
+ },
+ "te_china_1946_strain_add_20": {
+  "en": "Strain on the truce rises by #N 20#!",
+  "zh": "停战压力上升#N 20#!"
+ },
+ "te_china_1946_strain_add_25": {
+  "en": "Strain on the truce rises by #N 25#!",
+  "zh": "停战压力上升#N 25#!"
+ },
+ "te_china_1946_strain_add_5": {
+  "en": "Strain on the truce rises by #N 5#!",
+  "zh": "停战压力上升#N 5#!"
+ },
+ "te_china_1946_strain_bar": {
+  "en": "Strain on the Truce",
+  "zh": "停战压力"
+ },
+ "te_china_1946_strain_bar_desc": {
+  "en": "Strain: #v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#! of 100, changing by #v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#! each month",
+  "zh": "压力：#v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#!/100，每月变化#v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#!"
+ },
+ "te_china_1946_strain_subtract_10": {
+  "en": "Strain on the truce falls by #P 10#!",
+  "zh": "停战压力下降#P 10#!"
+ },
+ "te_china_1946_strain_subtract_15": {
+  "en": "Strain on the truce falls by #P 15#!",
+  "zh": "停战压力下降#P 15#!"
+ },
+ "te_china_1946_strain_subtract_20": {
+  "en": "Strain on the truce falls by #P 20#!",
+  "zh": "停战压力下降#P 20#!"
+ },
+ "te_china_1946_strain_subtract_25": {
+  "en": "Strain on the truce falls by #P 25#!",
+  "zh": "停战压力下降#P 25#!"
+ },
+ "te_china_1946_strain_subtract_5": {
+  "en": "Strain on the truce falls by #P 5#!",
+  "zh": "停战压力下降#P 5#!"
+ },
+ "te_china_1946_stretch_add_1": {
+  "en": "The Nationalists' overstretch rises by #v 1#!",
+  "zh": "国民党的战线过长程度上升#v 1#!"
+ },
+ "te_china_1946_stretch_add_2": {
+  "en": "The Nationalists' overstretch rises by #v 2#!",
+  "zh": "国民党的战线过长程度上升#v 2#!"
+ },
+ "te_china_1946_stretch_subtract_1": {
+  "en": "The Nationalists' overstretch falls by #v 1#!",
+  "zh": "国民党的战线过长程度下降#v 1#!"
+ },
+ "te_china_1946_stretch_subtract_2": {
+  "en": "The Nationalists' overstretch falls by #v 2#!",
+  "zh": "国民党的战线过长程度下降#v 2#!"
+ },
+ "te_china_1946_teams_out_tt": {
+  "en": "We have no extra truce teams in China",
+  "zh": "我们在中国没有增派的停战小组"
+ },
+ "te_china_1946_truce_open_tt": {
+  "en": "The truce holds, and no attack has been ordered",
+  "zh": "停战仍然有效，且尚未下令进攻"
+ },
+ "te_china_1946_truce_teams": {
+  "en": "Truce Teams in China",
+  "zh": "在华停战小组"
+ },
+ "te_china_1946_truce_teams_button": {
+  "en": "Send More Truce Teams",
+  "zh": "增派停战小组"
+ },
+ "te_china_1946_truce_teams_button_desc": {
+  "en": "We send more officers and aircraft to the truce headquarters in Beiping for a year.",
+  "zh": "我们向北平的停战总部增派军官和飞机，为期一年。"
+ },
+ "te_china_1946_truce_teams_desc": {
+  "en": "Our officers and aircraft are serving with the truce teams in China.",
+  "zh": "我国军官和飞机正在中国协助停战小组。"
+ },
+ "te_china_1946_two_countries_tt": {
+  "en": "Each side keeps the land it governs and drops its claims on the other. The rivalry between them ends, and a five-year truce begins.",
+  "zh": "双方各自保有所治理的土地，并放弃对对方的宣称。两者间的对抗结束，开始为期五年的停战。"
+ },
+ "te_china_1946_victory": {
+  "en": "Victor in the Civil War",
+  "zh": "内战的胜者"
+ },
+ "te_china_1946_victory_desc": {
+  "en": "We have won the Chinese Civil War.",
+  "zh": "我们赢得了中国内战。"
+ },
+ "te_china_1946_villages_armed": {
+  "en": "Armed Villages",
+  "zh": "武装的村庄"
+ },
+ "te_china_1946_villages_armed_desc": {
+  "en": "The villages behind our lines supply our army with recruits, porters and news of the enemy.",
+  "zh": "我方后方的村庄为军队提供兵员、民夫和敌情。"
+ },
+ "te_china_1946_war_name": {
+  "en": "Chinese Civil War",
+  "zh": "中国内战"
+ },
+ "te_china_1946_war_on_tt": {
+  "en": "The Chinese Civil War is being fought",
+  "zh": "中国内战正在进行"
+ },
+ "war_goal_te_china_1946_rule": {
+  "en": "Rule over China, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "zh": "从[WAR_GOAL_DRAFT.GetTarget.GetName]手中夺取对中国的统治权"
+ },
+ "war_goal_te_china_1946_rule_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] governs all of China. If [WAR_GOAL_DRAFT.GetTarget.GetName] is the Nationalist side, it keeps Formosa.",
+  "zh": "[WAR_GOAL_DRAFT.GetHolder.GetName]统治全中国。如果[WAR_GOAL_DRAFT.GetTarget.GetName]是国民党一方，它将保有台湾。"
+ },
+ "war_goal_te_china_1946_rule_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them rule all of China.",
+  "zh": "帮助[WAR_GOAL_DRAFT.GetHolder.GetName]统治全中国，以此说服其加入我方。"
+ },
+ "war_goal_te_china_1946_rule_type_desc": {
+  "en": "The winner governs all of China. If the Nationalists lose, they keep Formosa. If a side gives way before the fighting starts, the truce is restored instead. Holding land does not enforce this goal. Only a capitulation or a peace does.",
+  "zh": "胜者统治全中国。如果国民党战败，则保有台湾。如果一方在开战前让步，则恢复停战。占领土地不能强制实现这一目标，只有投降或和约才能做到。"
+ },
+ "war_goal_te_china_1946_rule_type_name": {
+  "en": "Rule over China",
+  "zh": "统治中国"
+ }
+}

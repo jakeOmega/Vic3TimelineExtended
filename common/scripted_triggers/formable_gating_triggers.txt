@@ -280,6 +280,7 @@ te_union_ai_long_partners = {
 	OR = {
 		te_io_union_ripe = { REGION = $REGION$ }
 		AND = {
+			te_ai_may_count_bloc_years = yes
 			is_in_power_bloc = yes
 			tenure_in_current_power_bloc_years >= 10
 			power_bloc ?= { current_cohesion_percentage >= 0.75 }

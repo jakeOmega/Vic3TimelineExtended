@@ -1,0 +1,546 @@
+{
+ "te_late_start_lum_akira_kurosawa_first": {
+  "en": "Akira",
+  "ru": "Акира"
+ },
+ "te_late_start_lum_akira_kurosawa_last": {
+  "en": "Kurosawa",
+  "ru": "Куросава"
+ },
+ "te_late_start_lum_alan_turing_first": {
+  "en": "Alan",
+  "ru": "Алан"
+ },
+ "te_late_start_lum_alan_turing_last": {
+  "en": "Turing",
+  "ru": "Тьюринг"
+ },
+ "te_late_start_lum_albert_camus_first": {
+  "en": "Albert",
+  "ru": "Альбер"
+ },
+ "te_late_start_lum_albert_camus_last": {
+  "en": "Camus",
+  "ru": "Камю"
+ },
+ "te_late_start_lum_albert_einstein_first": {
+  "en": "Albert",
+  "ru": "Альберт"
+ },
+ "te_late_start_lum_albert_einstein_last": {
+  "en": "Einstein",
+  "ru": "Эйнштейн"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_first": {
+  "en": "Albert",
+  "ru": "Альберт"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_last": {
+  "en": "Szent-Györgyi",
+  "ru": "Сент-Дьёрдьи"
+ },
+ "te_late_start_lum_alexander_fleming_first": {
+  "en": "Alexander",
+  "ru": "Александер"
+ },
+ "te_late_start_lum_alexander_fleming_last": {
+  "en": "Fleming",
+  "ru": "Флеминг"
+ },
+ "te_late_start_lum_alfred_nobel_first": {
+  "en": "Alfred",
+  "ru": "Альфред"
+ },
+ "te_late_start_lum_alfred_nobel_last": {
+  "en": "Nobel",
+  "ru": "Нобель"
+ },
+ "te_late_start_lum_andrey_kolmogorov_first": {
+  "en": "Andrey",
+  "ru": "Андрей"
+ },
+ "te_late_start_lum_andrey_kolmogorov_last": {
+  "en": "Kolmogorov",
+  "ru": "Колмогоров"
+ },
+ "te_late_start_lum_anna_akhmatova_first": {
+  "en": "Anna",
+  "ru": "Анна"
+ },
+ "te_late_start_lum_anna_akhmatova_last": {
+  "en": "Akhmatova",
+  "ru": "Ахматова"
+ },
+ "te_late_start_lum_auguste_piccard_first": {
+  "en": "Auguste",
+  "ru": "Огюст"
+ },
+ "te_late_start_lum_auguste_piccard_last": {
+  "en": "Piccard",
+  "ru": "Пиккар"
+ },
+ "te_late_start_lum_baishi_qi_first": {
+  "en": "Baishi",
+  "ru": "Байши"
+ },
+ "te_late_start_lum_baishi_qi_last": {
+  "en": "Qi",
+  "ru": "Ци"
+ },
+ "te_late_start_lum_benjamin_britten_first": {
+  "en": "Benjamin",
+  "ru": "Бенджамин"
+ },
+ "te_late_start_lum_benjamin_britten_last": {
+  "en": "Britten",
+  "ru": "Бриттен"
+ },
+ "te_late_start_lum_bernardo_houssay_first": {
+  "en": "Bernardo",
+  "ru": "Бернардо"
+ },
+ "te_late_start_lum_bernardo_houssay_last": {
+  "en": "Houssay",
+  "ru": "Усай"
+ },
+ "te_late_start_lum_c_v_raman_last": {
+  "en": "Raman",
+  "ru": "Раман"
+ },
+ "te_late_start_lum_diego_rivera_first": {
+  "en": "Diego",
+  "ru": "Диего"
+ },
+ "te_late_start_lum_diego_rivera_last": {
+  "en": "Rivera",
+  "ru": "Ривера"
+ },
+ "te_late_start_lum_dmitri_shostakovich_first": {
+  "en": "Dmitri",
+  "ru": "Дмитрий"
+ },
+ "te_late_start_lum_dmitri_shostakovich_last": {
+  "en": "Shostakovich",
+  "ru": "Шостакович"
+ },
+ "te_late_start_lum_dorothy_hodgkin_first": {
+  "en": "Dorothy",
+  "ru": "Дороти"
+ },
+ "te_late_start_lum_dorothy_hodgkin_last": {
+  "en": "Hodgkin",
+  "ru": "Ходжкин"
+ },
+ "te_late_start_lum_edith_piaf_first": {
+  "en": "Édith",
+  "ru": "Эдит"
+ },
+ "te_late_start_lum_edith_piaf_last": {
+  "en": "Piaf",
+  "ru": "Пиаф"
+ },
+ "te_late_start_lum_enrico_fermi_first": {
+  "en": "Enrico",
+  "ru": "Энрико"
+ },
+ "te_late_start_lum_enrico_fermi_last": {
+  "en": "Fermi",
+  "ru": "Ферми"
+ },
+ "te_late_start_lum_erwin_schrodinger_first": {
+  "en": "Erwin",
+  "ru": "Эрвин"
+ },
+ "te_late_start_lum_erwin_schrodinger_last": {
+  "en": "Schrödinger",
+  "ru": "Шрёдингер"
+ },
+ "te_late_start_lum_fausto_coppi_first": {
+  "en": "Fausto",
+  "ru": "Фаусто"
+ },
+ "te_late_start_lum_fausto_coppi_last": {
+  "en": "Coppi",
+  "ru": "Коппи"
+ },
+ "te_late_start_lum_frank_whittle_first": {
+  "en": "Frank",
+  "ru": "Фрэнк"
+ },
+ "te_late_start_lum_frank_whittle_last": {
+  "en": "Whittle",
+  "ru": "Уиттл"
+ },
+ "te_late_start_lum_gabriela_mistral_first": {
+  "en": "Gabriela",
+  "ru": "Габриэла"
+ },
+ "te_late_start_lum_gabriela_mistral_last": {
+  "en": "Mistral",
+  "ru": "Мистраль"
+ },
+ "te_late_start_lum_george_orwell_first": {
+  "en": "George",
+  "ru": "Джордж"
+ },
+ "te_late_start_lum_george_orwell_last": {
+  "en": "Orwell",
+  "ru": "Оруэлл"
+ },
+ "te_late_start_lum_heitor_villa_lobos_first": {
+  "en": "Heitor",
+  "ru": "Эйтор"
+ },
+ "te_late_start_lum_heitor_villa_lobos_last": {
+  "en": "Villa-Lobos",
+  "ru": "Вила-Лобос"
+ },
+ "te_late_start_lum_henri_matisse_first": {
+  "en": "Henri",
+  "ru": "Анри"
+ },
+ "te_late_start_lum_henri_matisse_last": {
+  "en": "Matisse",
+  "ru": "Матисс"
+ },
+ "te_late_start_lum_henry_moore_first": {
+  "en": "Henry",
+  "ru": "Генри"
+ },
+ "te_late_start_lum_henry_moore_last": {
+  "en": "Moore",
+  "ru": "Мур"
+ },
+ "te_late_start_lum_hermann_hesse_first": {
+  "en": "Hermann",
+  "ru": "Герман"
+ },
+ "te_late_start_lum_hermann_hesse_last": {
+  "en": "Hesse",
+  "ru": "Гессе"
+ },
+ "te_late_start_lum_hideki_yukawa_first": {
+  "en": "Hideki",
+  "ru": "Хидэки"
+ },
+ "te_late_start_lum_hideki_yukawa_last": {
+  "en": "Yukawa",
+  "ru": "Юкава"
+ },
+ "te_late_start_lum_humphrey_bogart_first": {
+  "en": "Humphrey",
+  "ru": "Хамфри"
+ },
+ "te_late_start_lum_humphrey_bogart_last": {
+  "en": "Bogart",
+  "ru": "Богарт"
+ },
+ "te_late_start_lum_igor_kurchatov_first": {
+  "en": "Igor",
+  "ru": "Игорь"
+ },
+ "te_late_start_lum_igor_kurchatov_last": {
+  "en": "Kurchatov",
+  "ru": "Курчатов"
+ },
+ "te_late_start_lum_igor_stravinsky_first": {
+  "en": "Igor",
+  "ru": "Игорь"
+ },
+ "te_late_start_lum_igor_stravinsky_last": {
+  "en": "Stravinsky",
+  "ru": "Стравинский"
+ },
+ "te_late_start_lum_irene_joliot_curie_first": {
+  "en": "Irène",
+  "ru": "Ирен"
+ },
+ "te_late_start_lum_irene_joliot_curie_last": {
+  "en": "Joliot-Curie",
+  "ru": "Жолио-Кюри"
+ },
+ "te_late_start_lum_ivo_andric_first": {
+  "en": "Ivo",
+  "ru": "Иво"
+ },
+ "te_late_start_lum_ivo_andric_last": {
+  "en": "Andrić",
+  "ru": "Андрич"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_first": {
+  "en": "J. Robert",
+  "ru": "Дж. Роберт"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_last": {
+  "en": "Oppenheimer",
+  "ru": "Оппенгеймер"
+ },
+ "te_late_start_lum_jean_paul_sartre_first": {
+  "en": "Jean-Paul",
+  "ru": "Жан-Поль"
+ },
+ "te_late_start_lum_jean_paul_sartre_last": {
+  "en": "Sartre",
+  "ru": "Сартр"
+ },
+ "te_late_start_lum_jean_sibelius_first": {
+  "en": "Jean",
+  "ru": "Ян"
+ },
+ "te_late_start_lum_jean_sibelius_last": {
+  "en": "Sibelius",
+  "ru": "Сибелиус"
+ },
+ "te_late_start_lum_joe_louis_first": {
+  "en": "Joe",
+  "ru": "Джо"
+ },
+ "te_late_start_lum_joe_louis_last": {
+  "en": "Louis",
+  "ru": "Луис"
+ },
+ "te_late_start_lum_john_von_neumann_first": {
+  "en": "John",
+  "ru": "Джон"
+ },
+ "te_late_start_lum_john_von_neumann_last": {
+  "en": "von Neumann",
+  "ru": "фон Нейман"
+ },
+ "te_late_start_lum_jorge_luis_borges_first": {
+  "en": "Jorge Luis",
+  "ru": "Хорхе Луис"
+ },
+ "te_late_start_lum_jorge_luis_borges_last": {
+  "en": "Borges",
+  "ru": "Борхес"
+ },
+ "te_late_start_lum_k_l_saigal_last": {
+  "en": "Saigal",
+  "ru": "Сайгал"
+ },
+ "te_late_start_lum_lanfang_mei_first": {
+  "en": "Lanfang",
+  "ru": "Ланьфан"
+ },
+ "te_late_start_lum_lanfang_mei_last": {
+  "en": "Mei",
+  "ru": "Мэй"
+ },
+ "te_late_start_lum_laurence_olivier_first": {
+  "en": "Laurence",
+  "ru": "Лоуренс"
+ },
+ "te_late_start_lum_laurence_olivier_last": {
+  "en": "Olivier",
+  "ru": "Оливье"
+ },
+ "te_late_start_lum_leonidas_da_silva_first": {
+  "en": "Leônidas",
+  "ru": "Леонидас"
+ },
+ "te_late_start_lum_leonidas_da_silva_last": {
+  "en": "da Silva",
+  "ru": "да Силва"
+ },
+ "te_late_start_lum_linus_pauling_first": {
+  "en": "Linus",
+  "ru": "Лайнус"
+ },
+ "te_late_start_lum_linus_pauling_last": {
+  "en": "Pauling",
+  "ru": "Полинг"
+ },
+ "te_late_start_lum_lise_meitner_first": {
+  "en": "Lise",
+  "ru": "Лиза"
+ },
+ "te_late_start_lum_lise_meitner_last": {
+  "en": "Meitner",
+  "ru": "Мейтнер"
+ },
+ "te_late_start_lum_louis_armstrong_first": {
+  "en": "Louis",
+  "ru": "Луи"
+ },
+ "te_late_start_lum_louis_armstrong_last": {
+  "en": "Armstrong",
+  "ru": "Армстронг"
+ },
+ "te_late_start_lum_louis_de_broglie_first": {
+  "en": "Louis",
+  "ru": "Луи"
+ },
+ "te_late_start_lum_louis_de_broglie_last": {
+  "en": "de Broglie",
+  "ru": "де Бройль"
+ },
+ "te_late_start_lum_luogeng_hua_first": {
+  "en": "Luogeng",
+  "ru": "Логэн"
+ },
+ "te_late_start_lum_luogeng_hua_last": {
+  "en": "Hua",
+  "ru": "Хуа"
+ },
+ "te_late_start_lum_lyubov_orlova_first": {
+  "en": "Lyubov",
+  "ru": "Любовь"
+ },
+ "te_late_start_lum_lyubov_orlova_last": {
+  "en": "Orlova",
+  "ru": "Орлова"
+ },
+ "te_late_start_lum_maurice_richard_first": {
+  "en": "Maurice",
+  "ru": "Морис"
+ },
+ "te_late_start_lum_maurice_richard_last": {
+  "en": "Richard",
+  "ru": "Ришар"
+ },
+ "te_late_start_lum_max_planck_first": {
+  "en": "Max",
+  "ru": "Макс"
+ },
+ "te_late_start_lum_max_planck_last": {
+  "en": "Planck",
+  "ru": "Планк"
+ },
+ "te_late_start_lum_mikhail_gromov_first": {
+  "en": "Mikhail",
+  "ru": "Михаил"
+ },
+ "te_late_start_lum_mikhail_gromov_last": {
+  "en": "Gromov",
+  "ru": "Громов"
+ },
+ "te_late_start_lum_niels_bohr_first": {
+  "en": "Niels",
+  "ru": "Нильс"
+ },
+ "te_late_start_lum_niels_bohr_last": {
+  "en": "Bohr",
+  "ru": "Бор"
+ },
+ "te_late_start_lum_pablo_picasso_first": {
+  "en": "Pablo",
+  "ru": "Пабло"
+ },
+ "te_late_start_lum_pablo_picasso_last": {
+  "en": "Picasso",
+  "ru": "Пикассо"
+ },
+ "te_late_start_lum_paul_dirac_first": {
+  "en": "Paul",
+  "ru": "Поль"
+ },
+ "te_late_start_lum_paul_dirac_last": {
+  "en": "Dirac",
+  "ru": "Дирак"
+ },
+ "te_late_start_lum_pyotr_kapitsa_first": {
+  "en": "Pyotr",
+  "ru": "Пётр"
+ },
+ "te_late_start_lum_pyotr_kapitsa_last": {
+  "en": "Kapitsa",
+  "ru": "Капица"
+ },
+ "te_late_start_lum_richard_e_byrd_first": {
+  "en": "Richard E.",
+  "ru": "Ричард Э."
+ },
+ "te_late_start_lum_richard_e_byrd_last": {
+  "en": "Byrd",
+  "ru": "Бэрд"
+ },
+ "te_late_start_lum_roberto_rossellini_first": {
+  "en": "Roberto",
+  "ru": "Роберто"
+ },
+ "te_late_start_lum_roberto_rossellini_last": {
+  "en": "Rossellini",
+  "ru": "Росселлини"
+ },
+ "te_late_start_lum_sergei_eisenstein_first": {
+  "en": "Sergei",
+  "ru": "Сергей"
+ },
+ "te_late_start_lum_sergei_eisenstein_last": {
+  "en": "Eisenstein",
+  "ru": "Эйзенштейн"
+ },
+ "te_late_start_lum_sergei_korolev_first": {
+  "en": "Sergei",
+  "ru": "Сергей"
+ },
+ "te_late_start_lum_sergei_korolev_last": {
+  "en": "Korolev",
+  "ru": "Королёв"
+ },
+ "te_late_start_lum_sigrid_undset_first": {
+  "en": "Sigrid",
+  "ru": "Сигрид"
+ },
+ "te_late_start_lum_sigrid_undset_last": {
+  "en": "Undset",
+  "ru": "Унсет"
+ },
+ "te_late_start_lum_t_s_eliot_first": {
+  "en": "T. S.",
+  "ru": "Т. С."
+ },
+ "te_late_start_lum_t_s_eliot_last": {
+  "en": "Eliot",
+  "ru": "Элиот"
+ },
+ "te_late_start_lum_thomas_mann_first": {
+  "en": "Thomas",
+  "ru": "Томас"
+ },
+ "te_late_start_lum_thomas_mann_last": {
+  "en": "Mann",
+  "ru": "Манн"
+ },
+ "te_late_start_lum_umm_kulthum_first": {
+  "en": "Umm",
+  "ru": "Умм"
+ },
+ "te_late_start_lum_umm_kulthum_last": {
+  "en": "Kulthum",
+  "ru": "Кульсум"
+ },
+ "te_late_start_lum_vera_lynn_first": {
+  "en": "Vera",
+  "ru": "Вера"
+ },
+ "te_late_start_lum_vera_lynn_last": {
+  "en": "Lynn",
+  "ru": "Линн"
+ },
+ "te_late_start_lum_walt_disney_first": {
+  "en": "Walt",
+  "ru": "Уолт"
+ },
+ "te_late_start_lum_walt_disney_last": {
+  "en": "Disney",
+  "ru": "Дисней"
+ },
+ "te_late_start_lum_werner_heisenberg_first": {
+  "en": "Werner",
+  "ru": "Вернер"
+ },
+ "te_late_start_lum_werner_heisenberg_last": {
+  "en": "Heisenberg",
+  "ru": "Гейзенберг"
+ },
+ "te_late_start_lum_william_faulkner_first": {
+  "en": "William",
+  "ru": "Уильям"
+ },
+ "te_late_start_lum_william_faulkner_last": {
+  "en": "Faulkner",
+  "ru": "Фолкнер"
+ }
+}

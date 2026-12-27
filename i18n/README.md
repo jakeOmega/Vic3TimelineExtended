@@ -239,6 +239,17 @@ The twenty-second update pass (2026-12-25, in the evening) brought all six langu
 
 Runs are resumable: whatever has merged is done, and `prepare` only offers what is still missing or stale. The merge check passes 97% of the base game's own English/German pairs unchanged; what it rejects there is vanilla German that has drifted from its English.
 
+## A companion mod's translations
+
+`--companion <name>` before the command works on `companions/<name>` instead: its English, and a memory and `terms.json` of its own under `companions/<name>/i18n/`. Its glossaries still draw on the main mod's memory and terms, and its own terms win. `outdated` lists each line whose English has changed since its translation, with both versions, and each line that has none (exit code 1 if any); it works on the main mod too.
+
+The first such pass (2026-12-25, `late_start_1946`) made 6,593 keys in all six languages with the base game's loc: one names chunk, 14 content chunks of up to 9,000 words and three small ones per language, about 100 Sonnet agents in batches of up to 18, 2 to 5 minutes each. Merge rejected no line. What it adds:
+
+- **Settle the names first, and put them in `terms.json` before `prepare`.** About 340 people, parties and places went in before the first content chunk; afterward fewer than ten names had to be made to agree.
+- **A name key shared by two people is an English shortcut.** "Charles" is de Gaulle and a British general, "He" two Chinese surnames, "King" a title and Mackenzie King. Look for keys with several bearers before the names chunk and split them in the generator (`OWN_KEYS` in the companion's `build_people.py`).
+- **Say where a bare label is used.** The companion's `tools/loc_context.py` writes a `# CONTEXT:` line above each name, tooltip and modifier in a chunk (which event and option, which country's party).
+- **A glossary entry made of everyday words misleads** ("United States" is also a ship, "The First" a title). The prompt has to say that a term counts only where the English means that thing. Chinese still wrote 合众国 for the country in 43 tooltips, corrected by script to 美国.
+
 ## Corrections from players
 
 Edit the key's translation (`"de"`, `"es"`) in `<language>/tm/*.json`, keeping `"en"` as it is, and commit. The next deploy ships it.

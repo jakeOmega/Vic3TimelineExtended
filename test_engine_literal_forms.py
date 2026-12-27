@@ -7,6 +7,9 @@ misbehaved quietly at run time:
   script value 4.333333" (jomini_scriptvalue.h:391), and as a divisor it then
   divides by zero; vanilla never writes more than five. The nuclear incident
   risk read 0 this way, and `banking_external_fx_protection_step` broke before it.
+- A number with an exponent. `multiply = -5e-05` is read as -5: an American event
+  meant to cost a twentieth of a thousandth of GDP took five times GDP, and the
+  United States went bankrupt in two games from 1946 (2026-12-24).
 - A named script value as the `add` or `factor` of an event option's
   `ai_chance` modifier. `ai_chance` is MTTH-shaped and takes only numbers; the
   engine logs "Malformed token" at load, and the term can't be relied on.
@@ -36,12 +39,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 # common/defines is Lua-like and parsed separately; its floats are not script values.
-SCRIPT_GLOBS = ("common/**/*.txt", "events/**/*.txt")
+SCRIPT_GLOBS = ("common/**/*.txt", "events/**/*.txt", "companions/*/common/**/*.txt", "companions/*/events/**/*.txt")
 EXCLUDED_DIRS = ("common/defines/",)
 
 _STRING_OR_COMMENT = re.compile(r'("[^"\n]*")|#[^\n]*')
 _TOKEN = re.compile(r'"[^"\n]*"|[{}]|>=|<=|\?=|!=|[=<>]|[^\s{}=<>!?"]+')
 _LONG_DECIMAL = re.compile(r"-?\d+\.\d{6,}")
+_EXPONENT = re.compile(r"-?\d+(\.\d+)?[eE][-+]?\d+")
 _NUMBER = re.compile(r"-?\d+(\.\d+)?")
 _SCOPE_MAKESCOPE = re.compile(r"\[(?:THIS|SCOPE|ROOT|PREV)\.MakeScope\.")
 _BARE_VARIABLE = re.compile(r"\[(?:GetVariable|Var)\(")
@@ -104,10 +108,17 @@ class TestEngineLiteralForms(unittest.TestCase):
                if not tok.startswith('"') and _LONG_DECIMAL.fullmatch(tok)]
         self.assertEqual(bad, [], "round to five decimals, or write the ratio as multiply/divide by whole numbers")
 
+    def test_no_number_has_an_exponent(self):
+        bad = [f"{rel}:{line} {toks[i - 1][0]} {tok}"
+               for rel, toks in self.files.items()
+               for i, (tok, line) in enumerate(toks)
+               if _EXPONENT.fullmatch(tok) and i and toks[i - 1][0] in ("=", "<", ">", "<=", ">=", "!=", "?=")]
+        self.assertEqual(bad, [], "write it out: 0.00005, not 5e-05")
+
     def test_event_ai_chance_modifiers_add_only_numbers(self):
         bad = []
         for rel, toks in self.files.items():
-            if not rel.startswith("events/"):
+            if "events/" not in rel:
                 continue
             for _, body in blocks(toks, "ai_chance"):
                 for _, modifier in blocks(body, "modifier"):
@@ -148,10 +159,11 @@ class TestEngineLiteralForms(unittest.TestCase):
                 'b = { debug_log = "x 1.1234567" }\n'
                 'c = { ai_chance = { base = 1 modifier = { trigger = { sv > 0 } add = sv } modifier = { add = 2 factor = 0.5 } } }\n'
                 'd = { create_diplomatic_play = { type = dp_x initiator = scope:a add_war_goal = { initiator = x } } }\n'
-                'e = { x = -1.1234567 y = { 2.1234567 } z = 0.12345 }\n',
+                'e = { x = -1.1234567 y = { 2.1234567 } z = 0.12345 v = -5e-05 }\n',
                 encoding="utf-8")
             toks = tokens(sample)
         self.assertEqual([t for t, _ in toks if _LONG_DECIMAL.fullmatch(t)], ["4.333333", "-1.1234567", "2.1234567"])
+        self.assertEqual([t for t, _ in toks if _EXPONENT.fullmatch(t)], ["-5e-05"])
         adds = [(k, v) for _, body in blocks(toks, "ai_chance")
                 for _, m in blocks(body, "modifier") for k, v, _ in top_level(m) if k in ("add", "factor")]
         self.assertEqual(adds, [("add", "sv"), ("add", "2"), ("factor", "0.5")])

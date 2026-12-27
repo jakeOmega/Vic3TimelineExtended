@@ -1,0 +1,62 @@
+﻿# The transfers of Germans (common/scripted_effects/te_late_start_transfers.txt)
+
+# People. With fewer left than this in a country, its trains stop: those kept for their work, the married and the old
+te_late_start_transfer_least = { value = 150000 }
+
+# State scope
+te_late_start_germans_here = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			culture = cu:cm_german
+			NOT = { is_pop_type = slaves }
+		}
+		add = total_size
+	}
+}
+
+# Country scope, the sender: in the states it had when it decided, so land won later is left alone
+te_late_start_germans_left = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_late_start_transfer_from }
+		add = te_late_start_germans_here
+	}
+}
+
+# Country scope, a zone
+te_late_start_newcomers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_late_start_arrived }
+		add = var:te_late_start_arrived
+	}
+}
+
+# State scope, in a zone: the next train goes where this is highest, which shares people out by population. Ruined states
+# take fewer, as the bombed cities were closed to newcomers.
+te_late_start_transfer_room = {
+	value = 1
+	subtract = devastation
+	min = 0.1
+	multiply = state_population
+	divide = {
+		value = 10000
+		if = {
+			limit = { has_variable = te_late_start_arrived }
+			add = var:te_late_start_arrived
+		}
+	}
+}
+
+# State scope, a sender's: its part of the month's people (local te_ls_people) by its Germans (local te_rf_have) among all
+# the country's (local te_ls_all), in three trains
+te_late_start_transfer_train = {
+	value = local_var:te_ls_people
+	multiply = local_var:te_rf_have
+	divide = {
+		value = local_var:te_ls_all
+		min = 1
+	}
+	divide = 3
+}

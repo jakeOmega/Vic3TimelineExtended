@@ -1,0 +1,76 @@
+state,owner,splits,claims,sources,note
+SVEALAND,SWE,,,norway_sweden_border,
+GOTALAND,SWE,,,norway_sweden_border,
+SCANIA,SWE,,,norway_sweden_border,
+NORRLAND,SWE,,,norway_sweden_border,
+GOTLAND,SWE,,,norway_sweden_border,
+JUTLAND,DEN,,,schleswig_1920,
+ZEALAND,DEN,,,denmark,
+WESTERN_NORWAY,NOR,,,norway_sweden_border,
+NORTHERN_NORWAY,NOR,,,norway_sweden_border,
+EASTERN_NORWAY,NOR,,,norway_sweden_border,
+ICELAND,ICL,"near:-6.7,61.8>DEN",,sovereign_states_1940s,"Republic since June 17, 1944; the Faroes stay Danish"
+GREENLAND,DEN*,,,greenland,A Danish colony until 1953
+HOME_COUNTIES,GBR,,,sovereign_states_1940s,
+LANCASHIRE,GBR,,,sovereign_states_1940s,
+WALES,GBR,,,sovereign_states_1940s,
+YORKSHIRE,GBR,,,sovereign_states_1940s,
+HIGHLANDS,GBR,,,sovereign_states_1940s,
+MIDLANDS,GBR,,,sovereign_states_1940s,
+EAST_ANGLIA,GBR,,,sovereign_states_1940s,
+WEST_COUNTRY,GBR,,,sovereign_states_1940s,
+LOWLANDS,GBR,,,sovereign_states_1940s,
+ULSTER,GBR,"near:-8,54.95>IRE",IRE,partition_of_ireland;irish_constitution,Donegal is in the Irish state. Article 2 of the 1937 constitution claimed the whole island for Ireland
+MUNSTER,IRE,,,partition_of_ireland,
+LEINSTER,IRE,,,partition_of_ireland,
+CONNAUGHT,IRE,,,partition_of_ireland,
+ILE_DE_FRANCE,FRA,,,france_territory,
+PROVENCE,FRA,,,france_territory,
+NORMANDY,FRA,,,france_territory,
+LANGUEDOC,FRA,,,france_territory,
+RHONE,FRA,,,france_territory,
+FRENCH_LOW_COUNTRIES,FRA,,,france_territory,
+PICARDY,FRA,,,france_territory,
+ALSACE_LORRAINE,FRA,,,france_territory,
+POITOU,FRA,,,france_territory,
+GUYENNE,FRA,,,france_territory,
+AUVERGNE_LIMOUSIN,FRA,,,france_territory,
+BRITTANY,FRA,,,france_territory,
+BURGUNDY,FRA,,,france_territory,
+CHAMPAGNE,FRA,,,france_territory,
+FRANCHE_COMTE,FRA,,,france_territory,
+LORRAINE,FRA,,,france_territory,
+AQUITAINE,FRA,,,france_territory,
+ORLEANS,FRA,,,france_territory,
+HOLLAND,NET,,,provinces_of_netherlands,
+FRIESLAND,NET,,,provinces_of_netherlands,
+GELRE,NET,,,provinces_of_netherlands,
+WALLONIA,BEL,"old:LUX>LUX; near:6.15,49.79>LUX",,provinces_of_belgium;luxembourg_partitions,The Grand Duchy's 1839 border: Luxembourg has the north around Diekirch as well as the capital
+FLANDERS,BEL,,,provinces_of_belgium,
+AUSTRIA,AUS,,,allied_austria,One country under four-power occupation
+BOHEMIA,CZH,,,czechoslovakia_third_republic,
+MORAVIA,CZH,,POL,czechoslovakia_third_republic;frus_teschen,Teschen: at the Moscow talks of June 1945 neither side gave up its claim
+STYRIA,AUS,,YUG,allied_austria;frus_carinthia_april;frus_carinthia_may,"One country under four-power occupation. Yugoslav forces entered Carinthia in May 1945 and called it and Styria Slovene; the note of May 19, withdrawing them, left the frontier to the peace conference. The detailed claim, to Slovene Carinthia, came in January 1947"
+TYROL,AUS,,,allied_austria,One country under four-power occupation
+SOUTH_TYROL,ITA,,AUS,hansard_amg_italy;frus_austria_program;frus_south_tyrol,"Austria asked for a plebiscite in September 1945, and the new government's program of December 21, 1945 called for South Tyrol's return"
+POMERANIA,GSV,lon>14.3>POL,,potsdam_agreement;oder_neisse,"Oder-Neisse line; Stettin is Polish. Swinemünde is Polish too, but its province is mostly the German side of Usedom"
+ELBE,GUK,old:BRE>GUS,,us_zone;frus_bremen_enclave;british_zone,Bremen and Bremerhaven were the American enclave; the country districts around them went back to the British in December 1945
+EAST_SWITZERLAND,SWI,,,switzerland_territory,
+WEST_SWITZERLAND,SWI,,,switzerland_territory,
+WESTPHALIA,GUK,,,british_zone;allied_germany,
+ANHALT,GSV,,,allied_germany;zones_agreement_1945,
+RHINELAND,GFR,,,french_zone,"Includes the Saar, separated only in February 1946"
+NORTH_RHINE,GUK,"near:6.18,50.36>BEL; lat<50.5>GFR",,british_zone;french_zone;eupen_malmedy;frus_dutch_claim,"Eupen-Malmedy is Belgian again; Koblenz, Mayen and the southern Eifel are in the French zone. The Dutch claim to German border land came only in November 1946"
+BRANDENBURG,GSV,lon>14.6>POL,,potsdam_agreement;oder_neisse;zones_agreement_1945,"Oder-Neisse line. Berlin (one province) is left in the Soviet zone, with the four-power status left to phase 4 (owner)"
+SCHLESWIG_HOLSTEIN,GUK,old:SCH&lat>54.9>DEN,,british_zone;schleswig_1920,"North Schleswig (Tønder, Aabenraa, Sønderborg) has been Danish since 1920"
+WURTTEMBERG,GUS,lat<48.55>GFR,,us_zone;french_zone,"The French held the south: Tübingen, Hohenzollern and Upper Swabia"
+BADEN,GUS,lat<48.8>GFR,,us_zone;french_zone,"The French held the south, from Baden-Baden"
+HANNOVER,GUK,,,british_zone;allied_germany,
+BRUNSWICK,GUK,"near:10.5,51.2>GSV; near:10.78,51.64>GSV",,british_zone;allied_germany,"Mühlhausen is in Thuringia, and the British gave Brunswick's Blankenburg in the Harz to the Soviet zone. The Göttingen province also covers Heiligenstadt, which was in the Soviet zone"
+BAVARIA,GUS,,,us_zone;french_zone,Lindau was in the French zone but is smaller than a province
+FRANCONIA,GUS,,,us_zone;allied_germany,
+SAXONY,GSV,,,allied_germany;zones_agreement_1945,"Mostly Saxony and Thuringia. The southernmost province also covers Coburg, which has been Bavarian since 1920 and was in the American zone"
+HESSE,GUS,"near:8.3,49.8>GFR",,us_zone;french_zone,"Rhenish Hesse, with Mainz and Worms, was in the French zone"
+MECKLENBURG,GSV,,,allied_germany;zones_agreement_1945,
+RUHR,GUK,"near:7.78,50.55>GFR",,british_zone;french_zone,The Westerwald around Montabaur is in the French zone
+MAINE_ANJOU,FRA,,,france_territory,

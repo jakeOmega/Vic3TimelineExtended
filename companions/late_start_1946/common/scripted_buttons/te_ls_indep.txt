@@ -1,0 +1,138 @@
+﻿# Buttons of the independence entries (common/journal_entries/te_ls_indep.txt). The AI waits for the dates and presses none.
+
+te_ls_indep_forward_PHI = {
+	name = te_ls_indep_forward_PHI
+	desc = te_ls_indep_forward_PHI_desc
+
+	visible = {
+		c:USA ?= this
+		te_ls_indep_open = { TAG = PHI FROM = USA }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ls_indep_not_asked_tt
+			NOT = { has_global_variable = te_ls_indep_asked_PHI }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ls_indep_forward_tt
+		hidden_effect = { te_ls_indep_ask_now = { WHO = c:PHI } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_ls_indep_forward_EOT = {
+	name = te_ls_indep_forward_EOT
+	desc = te_ls_indep_forward_EOT_desc
+
+	visible = {
+		c:GBR ?= this
+		te_ls_indep_open = { TAG = EOT FROM = GBR }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ls_indep_not_asked_tt
+			NOT = { has_global_variable = te_ls_indep_asked_EOT }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ls_indep_forward_tt
+		hidden_effect = { te_ls_indep_ask_now = { WHO = c:EOT } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_ls_indep_forward_BUR = {
+	name = te_ls_indep_forward_BUR
+	desc = te_ls_indep_forward_BUR_desc
+
+	visible = {
+		c:GBR ?= this
+		te_ls_indep_open = { TAG = BUR FROM = GBR }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ls_indep_not_asked_tt
+			NOT = { has_global_variable = te_ls_indep_asked_BUR }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ls_indep_forward_tt
+		hidden_effect = { te_ls_indep_ask_now = { WHO = c:BUR } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_ls_indep_forward_CEY = {
+	name = te_ls_indep_forward_CEY
+	desc = te_ls_indep_forward_CEY_desc
+
+	visible = {
+		c:GBR ?= this
+		te_ls_indep_open = { TAG = CEY FROM = GBR }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ls_indep_not_asked_tt
+			NOT = { has_global_variable = te_ls_indep_asked_CEY }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ls_indep_forward_tt
+		hidden_effect = { te_ls_indep_ask_now = { WHO = c:CEY } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_ls_indep_press_overlord = {
+	name = te_ls_indep_press_overlord
+	desc = te_ls_indep_press_overlord_desc
+
+	visible = {
+		te_ls_indep_waits = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ls_indep_not_asked_tt
+			te_ls_indep_being_asked = no
+		}
+		custom_tooltip = {
+			text = te_ls_indep_not_pressed_tt
+			NOT = { has_variable = te_ls_indep_pressed }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ls_indep_press_overlord_tt
+		hidden_effect = {
+			set_variable = { name = te_ls_indep_pressed value = yes days = 365 }
+			save_scope_as = te_ls_indep_asker
+			overlord = { trigger_event = { id = te_ls_indep.15 days = 5 popup = yes } }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

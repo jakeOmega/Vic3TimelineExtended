@@ -1,0 +1,36 @@
+﻿# Kenya's emergency: shows the global variable te_meaf46_forest, set each month by te_meaf46_kenya_month
+
+te_meaf46_forest_bar = {
+	name = "te_meaf46_forest_bar"
+	desc = "te_meaf46_forest_bar_desc"
+
+	default_bad = yes
+
+	start_value = 60
+	min_value = 0
+	max_value = 100
+}
+
+# Algeria's war: the global variables te_meaf46_algeria and te_meaf46_algeria_patience, set each month by te_meaf46_algeria_month
+
+te_meaf46_algeria_bar = {
+	name = "te_meaf46_algeria_bar"
+	desc = "te_meaf46_algeria_bar_desc"
+
+	default_bad = yes
+
+	start_value = 20
+	min_value = 0
+	max_value = 100
+}
+
+te_meaf46_patience_bar = {
+	name = "te_meaf46_patience_bar"
+	desc = "te_meaf46_patience_bar_desc"
+
+	default_green = yes
+
+	start_value = 100
+	min_value = 0
+	max_value = 100
+}

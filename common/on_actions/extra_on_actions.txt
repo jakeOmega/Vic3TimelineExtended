@@ -645,7 +645,7 @@ te_law_sweep_notice_from_law_scope = {
 		if = {
 			limit = { owner = { has_variable = te_law_sweep_replacing } }
 			if = {
-				limit = { game_date > 1836.3.1 }
+				limit = { te_past_start_months = yes }
 				save_scope_as = te_law_sweep_new_law
 				owner = { post_notification = te_law_replaced_notice }
 				# Self-check (#1852): whether a replacement lands in a country
@@ -909,15 +909,19 @@ te_on_state_owner_change = {
 
 language_reform_law_on_action = {
 	effect = {
-		owner = {
-			# Fire founding event when language reform is active but has no reform type amendment
-			if = {
-				limit = {
-					has_law = law_type:law_state_led_language_reform
-					NOT = { has_any_langreform_reform_amendment = yes }
-				}
-				trigger_event = { id = extra_law_events.25 }
+		# The founding event, once, when language reform itself takes effect with no reform type amendment. Every other law's
+		# activation passes here too: without the type test each sent the event again until it was answered (eleven at once in
+		# a 1946 start). Not on the start date, when history sets laws that are years old; the yearly pool
+		# (langreform_events_on_actions.txt) still asks a country whose history names no kind of reform. ROOT = law scope.
+		if = {
+			limit = {
+				type = law_type:law_state_led_language_reform
+				te_past_start_date = yes
+				owner = { NOT = { has_any_langreform_reform_amendment = yes } }
 			}
+			owner = { trigger_event = { id = extra_law_events.25 } }
+		}
+		owner = {
 			# Clean up transition cost modifiers and legacy data when law changes away
 			if = {
 				limit = {
@@ -2096,7 +2100,7 @@ fix_incompatible_laws = {
 te_fix_inconsistent_laws_from_law_scope = {
 	effect = {
 		if = {
-			limit = { game_date > 1836.1.1 }
+			limit = { te_past_start_date = yes }
 			owner = {
 				te_fix_inconsistent_laws = yes
 			}

@@ -1,0 +1,2342 @@
+{
+ "MLY": {
+  "en": "Malaya",
+  "es": "Malaya"
+ },
+ "MLY_ADJ": {
+  "en": "Malayan",
+  "es": "malayo"
+ },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "es": "Guerra por Cachemira"
+ },
+ "dp_te_asia46_kashmir_war_desc": {
+  "en": "India and Pakistan each say that Kashmir is theirs.",
+  "es": "India y Pakistán afirman cada uno que Cachemira es suya."
+ },
+ "je_te_asia46_kashmir": {
+  "en": "Kashmir",
+  "es": "Cachemira"
+ },
+ "je_te_asia46_kashmir_line_conclusion_desc": {
+  "en": "A line divides Kashmir. Neither side calls it a border.",
+  "es": "Una línea divide Cachemira. Ninguno de los dos bandos la llama frontera."
+ },
+ "je_te_asia46_kashmir_other_conclusion_desc": {
+  "en": "The quarrel over Kashmir ended in another way.",
+  "es": "La disputa por Cachemira terminó de otra manera."
+ },
+ "je_te_asia46_kashmir_ours_conclusion_desc": {
+  "en": "All of Kashmir is ours.",
+  "es": "Toda Cachemira es nuestra."
+ },
+ "je_te_asia46_kashmir_reason": {
+  "en": "India and Pakistan both claim Kashmir. While they fight over it in the hills, the bar shows India's hold on the state. In a month it moves by 2 points for each step between India's effort and Pakistan's, and by 1 point in winter, when the passes are shut. A cease-fire draws a line that depends on the bar.",
+  "es": "India y Pakistán reclaman Cachemira. Mientras combaten por ella en las colinas, la barra muestra el control de India sobre el estado. En un mes se mueve 2 puntos por cada nivel de diferencia entre el esfuerzo de India y el de Pakistán, y 1 punto en invierno, cuando los pasos están cerrados. Un alto el fuego traza una línea que depende de la barra."
+ },
+ "je_te_asia46_kashmir_status_asked": {
+  "en": "A cease-fire was offered within the last eight months. India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "es": "Se ofreció un alto el fuego en los últimos ocho meses. El esfuerzo de India es #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! y el de Pakistán es #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!."
+ },
+ "je_te_asia46_kashmir_status_start": {
+  "en": "India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "es": "El esfuerzo de India es #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! y el de Pakistán es #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!."
+ },
+ "je_te_asia46_kashmir_status_vote": {
+  "en": "The fighting has stopped, and Kashmir is getting ready to vote. The winner takes all of it.",
+  "es": "Los combates han cesado, y Cachemira se prepara para votar. El vencedor se la queda entera."
+ },
+ "je_te_asia46_kashmir_status_war": {
+  "en": "India and Pakistan are at war. The bar no longer counts, and the peace decides who gets Kashmir.",
+  "es": "India y Pakistán están en guerra. La barra ya no cuenta, y la paz decide quién se queda con Cachemira."
+ },
+ "je_te_asia46_kashmir_theirs_conclusion_desc": {
+  "en": "Kashmir has gone to the other side.",
+  "es": "Cachemira ha pasado al otro bando."
+ },
+ "je_te_asia46_malaya": {
+  "en": "The Malayan Emergency",
+  "es": "La Emergencia malaya"
+ },
+ "je_te_asia46_malaya_handed_conclusion_desc": {
+  "en": "Malaya is independent, and the Emergency is its own affair now.",
+  "es": "Malaya es independiente y la Emergencia ya es asunto suyo."
+ },
+ "je_te_asia46_malaya_lost_conclusion_desc": {
+  "en": "The guerrillas have marched into Kuala Lumpur.",
+  "es": "Los guerrilleros han entrado en Kuala Lumpur."
+ },
+ "je_te_asia46_malaya_other_conclusion_desc": {
+  "en": "The Emergency ended in another way.",
+  "es": "La Emergencia terminó de otra manera."
+ },
+ "je_te_asia46_malaya_reason": {
+  "en": "Communist guerrillas fight the government of Malaya from the jungle. The bar shows the government's hold on the country. At 95 it has won, and at 5 it is about to lose. Each month the hold falls by 2 and rises by 1 for each step of effort. Guarded villages, citizenship, a date for independence and good government raise it faster. A Communist China across the sea lowers it by 1, and from 1960 on the guerrillas run out of men and it rises by 1.",
+  "es": "Guerrilleros comunistas combaten desde la jungla al gobierno de Malaya. La barra muestra el control del Gobierno sobre el país. Al llegar a 95 ha ganado, y al llegar a 5 está a punto de perder. Cada mes el control baja 2 y sube 1 por cada nivel de esfuerzo. Las aldeas vigiladas, la ciudadanía, una fecha para la independencia y el buen gobierno lo hacen subir más deprisa. Una China comunista al otro lado del mar lo baja 1, y a partir de 1960 los guerrilleros se quedan sin hombres y sube 1."
+ },
+ "je_te_asia46_malaya_settled_conclusion_desc": {
+  "en": "The guerrillas have come out of the jungle, and their party is legal.",
+  "es": "Los guerrilleros han salido de la jungla y su partido es legal."
+ },
+ "je_te_asia46_malaya_status_high": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas are short of rice and lose more men than they can find.",
+  "es": "El esfuerzo es de #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. A los guerrilleros les falta arroz y pierden más hombres de los que pueden encontrar."
+ },
+ "je_te_asia46_malaya_status_low": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas move as they like in most of the country.",
+  "es": "El esfuerzo es de #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Los guerrilleros se mueven a su antojo por la mayor parte del país."
+ },
+ "je_te_asia46_malaya_status_start": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Neither side is winning yet.",
+  "es": "El esfuerzo es de #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Ningún bando va ganando todavía."
+ },
+ "je_te_asia46_malaya_won_conclusion_desc": {
+  "en": "The guerrillas are beaten, and the Emergency is over.",
+  "es": "Los guerrilleros han sido derrotados y la Emergencia ha terminado."
+ },
+ "je_te_asia46_occupation": {
+  "en": "The Occupation of Japan",
+  "es": "La ocupación de Japón"
+ },
+ "je_te_asia46_occupation_other_conclusion_desc": {
+  "en": "The occupation ended without a treaty.",
+  "es": "La ocupación terminó sin tratado."
+ },
+ "je_te_asia46_occupation_peace_conclusion_desc": {
+  "en": "The peace treaty has taken effect, and Japan governs itself.",
+  "es": "El tratado de paz ha entrado en vigor, y Japón se gobierna a sí mismo."
+ },
+ "je_te_asia46_occupation_reason": {
+  "en": "American officers have governed Japan through its own ministers since the surrender of 1945. The occupation ends when the two have signed a peace treaty and it has taken effect. The question comes before the United States in 1951, and either side can bring it up from 1947.",
+  "es": "Oficiales estadounidenses gobiernan Japón a través de sus propios ministros desde la rendición de 1945. La ocupación termina cuando ambos hayan firmado un tratado de paz y este haya entrado en vigor. La cuestión se presenta ante Estados Unidos en 1951, y cualquiera de las dos partes puede plantearla a partir de 1947."
+ },
+ "je_te_asia46_occupation_refused_conclusion_desc": {
+  "en": "The Americans have told us that their army will stay and that there will be no treaty.",
+  "es": "Los estadounidenses nos han comunicado que su ejército se quedará y que no habrá tratado."
+ },
+ "je_te_asia46_occupation_status_later": {
+  "en": "The peace treaty has been put off for now.",
+  "es": "El tratado de paz se ha aplazado por ahora."
+ },
+ "je_te_asia46_occupation_status_peace": {
+  "en": "The occupation has been told to finish, and a treaty is being drafted.",
+  "es": "La ocupación ha recibido la orden de acabar, y se está redactando un tratado."
+ },
+ "je_te_asia46_occupation_status_rebuild": {
+  "en": "The occupation is there to get Japan's industry going again.",
+  "es": "La ocupación está para volver a poner en marcha la industria de Japón."
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "es": "La ocupación sigue con sus reformas y desmembra las grandes compañías."
+ },
+ "je_te_asia46_occupation_status_signed": {
+  "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
+  "es": "El tratado de paz está firmado. Entra en vigor cuando lo hayan ratificado suficientes gobiernos, unos siete meses después de la firma."
+ },
+ "je_te_asia46_occupation_status_start": {
+  "en": "The occupation is at work on Japan's laws, its land and its great companies.",
+  "es": "La ocupación se ocupa de las leyes de Japón, de sus tierras y de sus grandes compañías."
+ },
+ "je_te_asia46_occupation_stays_conclusion_desc": {
+  "en": "We have told Japan that our army will stay and that there will be no treaty.",
+  "es": "Hemos comunicado a Japón que nuestro ejército se quedará y que no habrá tratado."
+ },
+ "te_asia46.1.a": {
+  "en": "Hand them our draft, and give them a few days.",
+  "es": "Entregarles nuestro borrador y darles unos días."
+ },
+ "te_asia46.1.b": {
+  "en": "It is their constitution. Let the cabinet write it.",
+  "es": "Es su constitución. Que la escriba el gabinete."
+ },
+ "te_asia46.1.c": {
+  "en": "No emperor at all. Japan will be a republic.",
+  "es": "Nada de emperador. Japón será una república."
+ },
+ "te_asia46.1.d": {
+  "en": "Japan's cabinet has sent us its changes to the constitution of 1889. The emperor would still stand above the law, and the army's old rights are struck out in one line that could be put back in another. General MacArthur's staff have written a draft of their own in a week. Parliament would be the highest power, the emperor a symbol, and women the equals of men, and one article gives up war. The generals' lawyers are not sure that an occupying army may do this.",
+  "es": "El gabinete de Japón nos ha enviado sus cambios a la constitución de 1889. El emperador seguiría por encima de la ley, y los antiguos derechos del ejército se tachan en una línea que podría reponerse en otra. El Estado Mayor del general MacArthur ha redactado en una semana un borrador propio. El Parlamento sería el poder supremo, el emperador un símbolo y las mujeres iguales a los hombres, y un artículo renuncia a la guerra. Los juristas del general no están seguros de que un ejército de ocupación pueda hacer esto."
+ },
+ "te_asia46.1.f": {
+  "en": "The ballroom on the sixth floor had been cut up with screens, and behind each screen three or four officers were writing a chapter. The youngest of them had grown up in Tokyo. On Monday she had taken a jeep around the city's libraries and signed for every constitution that they had, from a different library each time so that nobody would ask why. By Thursday the Weimar one had coffee on it. \\\"How many rights can a woman have before the colonel notices?\\\" said the man at the next desk. She was typing and did not look up. \\\"I have got to twenty-one,\\\" she said.",
+  "es": "El salón de baile del sexto piso estaba dividido con biombos, y detrás de cada biombo tres o cuatro oficiales escribían un capítulo. La más joven se había criado en Tokio. El lunes había recorrido en un todoterreno las bibliotecas de la ciudad y se había llevado con su firma todas las constituciones que tenían, cada vez de una biblioteca distinta para que nadie preguntara por qué. El jueves, la de Weimar ya tenía manchas de café. «¿Cuántos derechos puede tener una mujer antes de que el coronel se dé cuenta?», dijo el hombre de la mesa de al lado. Ella estaba tecleando y no levantó la vista. «Voy por veintiuno», dijo."
+ },
+ "te_asia46.1.t": {
+  "en": "A Constitution for Japan",
+  "es": "Una constitución para Japón"
+ },
+ "te_asia46.10.a": {
+  "en": "Take every order they have, day shift and night shift.",
+  "es": "Aceptar todos sus pedidos, con turno de día y de noche."
+ },
+ "te_asia46.10.b": {
+  "en": "Share the orders out among the small workshops.",
+  "es": "Repartir los pedidos entre los pequeños talleres."
+ },
+ "te_asia46.10.c": {
+  "en": "Trucks and blankets, yes. No shells and no napalm.",
+  "es": "Camiones y mantas, sí. Ni proyectiles ni napalm."
+ },
+ "te_asia46.10.d": {
+  "en": "The armies in Korea need trucks, sandbags, blankets, barbed wire and shells, and we are the nearest country that makes them. American officers are going from factory to factory with order forms, and they pay in dollars. The motor works were about to close last month, and now they are hiring. The unions say that the men are on double shifts for the same pay. Some of the orders are for napalm tanks, and the workers know what those are for.",
+  "es": "Los ejércitos de Corea necesitan camiones, sacos terreros, mantas, alambre de espino y proyectiles, y somos el país más cercano que los fabrica. Oficiales estadounidenses van de fábrica en fábrica con hojas de pedido, y pagan en dólares. La fábrica de motores estaba a punto de cerrar el mes pasado, y ahora está contratando. Los sindicatos dicen que los hombres hacen doble turno por la misma paga. Algunos pedidos son de depósitos para napalm, y los obreros saben para qué sirven."
+ },
+ "te_asia46.10.f": {
+  "en": "Remarks heard at the gate of a motor works in Aichi, at the change of shift.\\n\\n\\\"Last spring they called out the names of the ones who were to go. Now they stop you in the street and ask if your cousin can weld.\\\"\\n\\n\\\"A thousand trucks. I have never seen a thousand of anything.\\\"\\n\\n\\\"My cousin's husband is in Pusan. He writes that it rains, and that the trucks are good.\\\"\\n\\n\\\"I will sleep on Sunday.\\\"\\n\\n\\\"The shop has fish again. She asked if I wanted the head as well, and I took it.\\\"",
+  "es": "Comentarios oídos a la puerta de una fábrica de motores de Aichi, al cambio de turno.\\n\\n«La primavera pasada leían los nombres de los que tenían que irse. Ahora te paran por la calle y te preguntan si tu primo sabe soldar».\\n\\n«Mil camiones. Nunca he visto mil de nada».\\n\\n«El marido de mi prima está en Pusan. Escribe que llueve y que los camiones son buenos».\\n\\n«Ya dormiré el domingo».\\n\\n«La tienda vuelve a tener pescado. La pescadera me preguntó si quería también la cabeza, y me la llevé»."
+ },
+ "te_asia46.10.t": {
+  "en": "Orders from Korea",
+  "es": "Pedidos desde Corea"
+ },
+ "te_asia46.11.a": {
+  "en": "Peace, with a pact and our bases.",
+  "es": "La paz, con un pacto y nuestras bases."
+ },
+ "te_asia46.11.b": {
+  "en": "Peace, and we take our soldiers home.",
+  "es": "La paz, y traemos a nuestros soldados a casa."
+ },
+ "te_asia46.11.c": {
+  "en": "Not yet. Two more years.",
+  "es": "Todavía no. Dos años más."
+ },
+ "te_asia46.11.d": {
+  "en": "Our army still governs Japan. Our diplomats say that people who are kept waiting for peace too long begin to hate the guest. They have a draft that asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "es": "Nuestro ejército aún gobierna Japón. Nuestros diplomáticos dicen que quien espera demasiado la paz acaba odiando al huésped. Tienen un borrador que no pide reparaciones ni pone límites al comercio de Japón. El Estado Mayor Conjunto solo lo firmará si las bases se quedan, con un pacto junto al tratado. Moscú y algunos políticos del propio Japón quieren un Japón neutral sin ningún soldado extranjero. Okinawa seguiría en nuestras manos se decida lo que se decida."
+ },
+ "te_asia46.11.d_again": {
+  "en": "We put off peace with Japan once and said that we would come back to it. Since then there has been a meeting outside our headquarters every week. The draft has not changed. It asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Others would leave Japan neutral, with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "es": "Ya aplazamos una vez la paz con Japón y dijimos que volveríamos sobre ella. Desde entonces hay un mitin frente a nuestro cuartel general todas las semanas. El borrador no ha cambiado. No pide reparaciones ni pone límites al comercio de Japón. El Estado Mayor Conjunto solo lo firmará si las bases se quedan, con un pacto junto al tratado. Otros dejarían a Japón neutral, sin ningún soldado extranjero. Okinawa seguiría en nuestras manos se decida lo que se decida."
+ },
+ "te_asia46.11.d_korea": {
+  "en": "Our army still governs Japan, and our planes fly to Korea from its airfields. Our diplomats say that this is the time to make peace, while Japan has a reason to want us there. Their draft asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "es": "Nuestro ejército aún gobierna Japón, y nuestros aviones vuelan a Corea desde sus aeródromos. Nuestros diplomáticos dicen que es el momento de firmar la paz, mientras Japón tiene motivos para querernos allí. Su borrador no pide reparaciones ni pone límites al comercio de Japón. El Estado Mayor Conjunto solo lo firmará si las bases se quedan, con un pacto junto al tratado. Moscú y algunos políticos del propio Japón quieren un Japón neutral sin ningún soldado extranjero. Okinawa seguiría en nuestras manos se decida lo que se decida."
+ },
+ "te_asia46.11.e": {
+  "en": "Never. Japan stays under our command.",
+  "es": "Jamás. Japón sigue bajo nuestro mando."
+ },
+ "te_asia46.11.f": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nThe two Chinas each say that they will come if the other does not. The British will invite neither, and we have agreed.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "es": "Notas para la distribución de asientos en el teatro de la ópera de San Francisco, si se llega a eso:\\n\\nLas delegaciones se sientan según el alfabeto inglés. Esto pone a Japón entre Italia y Laos si viene Italia, cosa que no se ha decidido.\\nCada una de las dos Chinas dice que vendrá si no viene la otra. Los británicos no invitarán a ninguna, y hemos estado de acuerdo.\\nIndia ha escrito que no asistirá y que hará la paz por su cuenta.\\nEl discurso japonés está en un rollo de papel tan largo como una sala y se leerá en japonés. Por favor, avisen a los tramoyistas de que no lo retiren.\\nEl viernes hay una ópera, y los decorados tienen que estar de vuelta para entonces."
+ },
+ "te_asia46.11.f_one_china": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nChina says that it will bring sixty people. We have written back that there are forty chairs.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "es": "Notas para la distribución de asientos en el teatro de la ópera de San Francisco, si se llega a eso:\\n\\nLas delegaciones se sientan según el alfabeto inglés. Esto pone a Japón entre Italia y Laos si viene Italia, cosa que no se ha decidido.\\nChina dice que traerá a sesenta personas. Le hemos contestado que hay cuarenta sillas.\\nIndia ha escrito que no asistirá y que hará la paz por su cuenta.\\nEl discurso japonés está en un rollo de papel tan largo como una sala y se leerá en japonés. Por favor, avisen a los tramoyistas de que no lo retiren.\\nEl viernes hay una ópera, y los decorados tienen que estar de vuelta para entonces."
+ },
+ "te_asia46.11.t": {
+  "en": "A Treaty with Japan",
+  "es": "Un tratado con Japón"
+ },
+ "te_asia46.12.a": {
+  "en": "Sign both. We will have our country back.",
+  "es": "Firmar los dos. Recuperaremos nuestro país."
+ },
+ "te_asia46.12.b": {
+  "en": "Sign the peace and a pact, but no bases on our soil.",
+  "es": "Firmar la paz y un pacto, pero sin bases en nuestro suelo."
+ },
+ "te_asia46.12.c": {
+  "en": "Peace with everyone, or no peace yet.",
+  "es": "Paz con todos, o todavía no hay paz."
+ },
+ "te_asia46.12.d": {
+  "en": "The Americans are ready to make peace. Their treaty would end the occupation, ask for no reparations, and take away nothing that we have not lost already. There is a second paper to sign the same day. It lets them keep their soldiers in Japan, and it does not quite say that they must defend us. The Socialists have split over it. Some of our professors want no peace at all until the Soviet Union and China will sign one too.",
+  "es": "Los estadounidenses están dispuestos a firmar la paz. Su tratado pondría fin a la ocupación, no pide reparaciones y no nos quita nada que no hayamos perdido ya. Hay un segundo papel para firmar el mismo día. Les permite mantener sus soldados en Japón, y no llega a decir que deban defendernos. Los socialistas se han dividido por él. Algunos de nuestros catedráticos no quieren paz alguna hasta que la firmen también la Unión Soviética y China."
+ },
+ "te_asia46.12.f": {
+  "en": "The prime minister had asked for the text to be read aloud, and a secretary was reading it. At the second article somebody in the corridor dropped a tray. The secretary waited and went on. Formosa, the Kuriles, the southern half of Sakhalin. At each name the oldest of the ministers nodded slightly, as if somebody were being introduced to him. \\\"And the other one?\\\" said the prime minister. The secretary held it up. It was a single sheet with five articles on it. \\\"I will sign that one by myself,\\\" said the prime minister.",
+  "es": "El primer ministro había pedido que se leyera el texto en voz alta, y un secretario lo estaba leyendo. En el segundo artículo, alguien dejó caer una bandeja en el pasillo. El secretario esperó y continuó. Formosa, las Kuriles, la mitad sur de Sajalín. A cada nombre, el más anciano de los ministros asentía levemente, como si le estuvieran presentando a alguien. «¿Y el otro?», dijo el primer ministro. El secretario lo levantó. Era una sola hoja con cinco artículos. «Ese lo firmaré yo solo», dijo el primer ministro."
+ },
+ "te_asia46.12.t": {
+  "en": "Two Treaties",
+  "es": "Dos tratados"
+ },
+ "te_asia46.13.a": {
+  "en": "Say what is wrong with it, and walk out.",
+  "es": "Decir lo que tiene de malo y marcharnos."
+ },
+ "te_asia46.13.b": {
+  "en": "Sign. The islands are ours in any case.",
+  "es": "Firmar. Las islas son nuestras en cualquier caso."
+ },
+ "te_asia46.13.c": {
+  "en": "Refuse, and tell Tokyo what neutrality could bring.",
+  "es": "Negarnos, y decir a Tokio lo que podría darle la neutralidad."
+ },
+ "te_asia46.13.d": {
+  "en": "The Americans have a treaty with Japan ready to sign, and they have asked us to come and sign it as well. It does not say that southern Sakhalin and the Kuriles are ours, only that Japan gives them up. China has not been asked at all. If we stay away nobody will hear our objections. If we go, the rules of procedure have been written so that no amendment can be moved.",
+  "es": "Los estadounidenses tienen listo para la firma un tratado con Japón, y nos han invitado a ir a firmarlo también. No dice que el sur de Sajalín y las Kuriles sean nuestros, solo que Japón renuncia a ellos. A China ni siquiera se la ha invitado. Si no vamos, nadie oirá nuestras objeciones. Si vamos, el reglamento se ha redactado de modo que no se pueda presentar ninguna enmienda."
+ },
+ "te_asia46.13.f": {
+  "en": "To the ministry, from the delegation. We were met at the station by a band and by a large number of men in the same hat. The hall is an opera house. I asked for the floor on the first morning and was given it for one hour, and I used the hour. I moved that China be invited, and the chair ruled that the motion was out of order. I asked under which rule, and the chair read me the rule. It was adopted yesterday. The Poles and the Czechoslovaks spoke after me and were very good. Please advise by tonight if we are to be in our seats when the pens are handed out.",
+  "es": "Al ministerio, de la delegación. En la estación nos recibieron una banda de música y un gran número de hombres con el mismo sombrero. La sala es un teatro de ópera. Pedí la palabra la primera mañana, me la concedieron por una hora y usé la hora. Propuse que se invitara a China, y la presidencia declaró la moción fuera de orden. Pregunté según qué artículo, y la presidencia me leyó el artículo. Se aprobó ayer. Los polacos y los checoslovacos hablaron después de mí y estuvieron muy bien. Rogamos indiquen antes de esta noche si hemos de estar en nuestros asientos cuando se repartan las plumas."
+ },
+ "te_asia46.13.t": {
+  "en": "The Conference on Japan",
+  "es": "La conferencia sobre Japón"
+ },
+ "te_asia46.14.a": {
+  "en": "Let the purged men come back to work.",
+  "es": "Que los depurados vuelvan al trabajo."
+ },
+ "te_asia46.14.b": {
+  "en": "Open the ports. We will live by trade.",
+  "es": "Abrir los puertos. Viviremos del comercio."
+ },
+ "te_asia46.14.c": {
+  "en": "Make it a holiday, and send a wreath to Hiroshima.",
+  "es": "Declarar fiesta y enviar una corona a Hiroshima."
+ },
+ "te_asia46.14.d": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed. The Americans keep their bases under the pact that we signed, and they keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "es": "El tratado ha entrado en vigor, y Japón vuelve a gobernarse. El cuartel general de la ocupación ha cerrado. Los estadounidenses conservan sus bases en virtud del pacto que firmamos, y conservan Okinawa, donde vive casi un millón de los nuestros. Decenas de miles de hombres depurados de la vida pública tras la rendición piden recuperar sus puestos, y algunos hacían muy bien su trabajo."
+ },
+ "te_asia46.14.d_neutral": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The last American troopship has sailed, and no country has promised to defend us. The Americans keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "es": "El tratado ha entrado en vigor, y Japón vuelve a gobernarse. El último transporte de tropas estadounidense ha zarpado, y ningún país ha prometido defendernos. Los estadounidenses conservan Okinawa, donde vive casi un millón de los nuestros. Decenas de miles de hombres depurados de la vida pública tras la rendición piden recuperar sus puestos, y algunos hacían muy bien su trabajo."
+ },
+ "te_asia46.14.d_pact": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed, and the American soldiers are leaving. We have a pact with them and no bases. They keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "es": "El tratado ha entrado en vigor, y Japón vuelve a gobernarse. El cuartel general de la ocupación ha cerrado, y los soldados estadounidenses se marchan. Tenemos un pacto con ellos y ninguna base. Conservan Okinawa, donde vive casi un millón de los nuestros. Decenas de miles de hombres depurados de la vida pública tras la rendición piden recuperar sus puestos, y algunos hacían muy bien su trabajo."
+ },
+ "te_asia46.14.f": {
+  "en": "At half past ten in the evening the announcer said that the treaty was now in force, and the orchestra played the anthem. In the bar behind the station nobody was sure if one stood up for it. An old man did, and then sat down again. The owner reached up and turned over the sign on the wall that said which nights were for Allied personnel. The other side of it was an advertisement for soy sauce from before the war. \\\"Leave that up,\\\" somebody said. \\\"Is it still a yen?\\\" \\\"It says ten sen.\\\" They looked at it for a while and went on with their drinks.",
+  "es": "A las diez y media de la noche, el locutor dijo que el tratado ya estaba en vigor, y la orquesta tocó el himno. En el bar de detrás de la estación nadie sabía muy bien si había que ponerse en pie. Un anciano lo hizo, y luego volvió a sentarse. El dueño alargó el brazo y dio la vuelta al cartel de la pared que decía qué noches estaban reservadas al personal aliado. Por el otro lado era un anuncio de salsa de soja de antes de la guerra. «Déjalo así», dijo alguien. «¿Sigue costando un yen?». «Pone diez sen». Lo miraron un rato y siguieron bebiendo."
+ },
+ "te_asia46.14.t": {
+  "en": "The Occupation Ends",
+  "es": "Termina la ocupación"
+ },
+ "te_asia46.15.a": {
+  "en": "The police did their duty. Clear the plaza.",
+  "es": "La policía cumplió con su deber. Despejar la explanada."
+ },
+ "te_asia46.15.b": {
+  "en": "Open the plaza to them, and hear what they want.",
+  "es": "Abrirles la explanada y escuchar lo que piden."
+ },
+ "te_asia46.15.c": {
+  "en": "Bring in the law against subversive groups.",
+  "es": "Sacar la ley contra los grupos subversivos."
+ },
+ "te_asia46.15.d": {
+  "en": "Three days after the occupation ended, a crowd carrying placards against the American bases pushed past the police line and onto the plaza in front of the Imperial Palace. The police had forbidden the plaza to them. The police have used tear gas and pistols. Two people are dead, hundreds are hurt, and along the moat American cars are burning upside down. The marchers called it the People's Plaza. The government's lawyers have a law against subversive groups ready in a drawer.",
+  "es": "Tres días después del fin de la ocupación, una multitud con pancartas contra las bases estadounidenses rebasó el cordón policial y entró en la explanada frente al Palacio Imperial. La policía les había prohibido la explanada. La policía ha usado gases lacrimógenos y pistolas. Hay dos muertos y cientos de heridos, y a lo largo del foso arden coches estadounidenses volcados. Los manifestantes la llamaban la Plaza del Pueblo. Los juristas del Gobierno tienen en un cajón una ley contra los grupos subversivos."
+ },
+ "te_asia46.15.f": {
+  "en": "Statements taken in the evening.\\n\\n\\\"I had a flag, and then I had a stick with no flag on it. I do not remember in between.\\\"\\n\\n\\\"I am a policeman, and I also have a union card. Which one do you want to see?\\\"\\n\\n\\\"We only wanted to eat our lunch there. It is the only grass in the middle of Tokyo.\\\"\\n\\n\\\"The car was a Buick. It took nine of us to turn it over.\\\"\\n\\n\\\"I sell balloons. I have sold balloons on that corner since the war, and I would like to know who pays.\\\"",
+  "es": "Declaraciones tomadas por la tarde.\\n\\n«Tenía una bandera, y luego tenía un palo sin bandera. De lo de en medio no me acuerdo».\\n\\n«Soy policía y también tengo carné sindical. ¿Cuál quiere ver?».\\n\\n«Solo queríamos comer allí. Es la única hierba que hay en el centro de Tokio».\\n\\n«El coche era un Buick. Hicimos falta nueve para volcarlo».\\n\\n«Vendo globos. Vendo globos en esa esquina desde la guerra, y me gustaría saber quién los paga»."
+ },
+ "te_asia46.15.t": {
+  "en": "The Crowd on the Plaza",
+  "es": "La multitud en la explanada"
+ },
+ "te_asia46.17.a": {
+  "en": "Let the sentences stand.",
+  "es": "Que se cumplan las sentencias."
+ },
+ "te_asia46.17.b": {
+  "en": "Prison is enough. There will be no hangings.",
+  "es": "Con la cárcel basta. No habrá horca."
+ },
+ "te_asia46.17.c": {
+  "en": "The emperor should answer for it as well.",
+  "es": "El emperador también debería responder."
+ },
+ "te_asia46.17.d": {
+  "en": "The tribunal in Tokyo has found all twenty-five of the men before it guilty. Seven are to hang, among them General Tojo, who was prime minister on the day of Pearl Harbor. The judge from India would have acquitted every one of them, because no law against such a war existed when they made it. General MacArthur may lower the sentences but not raise them. The emperor was never charged, and two of the judges have written that he should have been named.",
+  "es": "El tribunal de Tokio ha declarado culpables a los veinticinco hombres juzgados. Siete serán ahorcados, entre ellos el general Tojo, que era primer ministro el día de Pearl Harbor. El juez de la India los habría absuelto a todos, porque no existía ninguna ley contra una guerra así cuando la hicieron. El general MacArthur puede rebajar las penas, pero no aumentarlas. El emperador nunca fue acusado, y dos de los jueces han escrito que se le debería haber nombrado."
+ },
+ "te_asia46.17.f": {
+  "en": "Letters received at headquarters in the week after the verdict, sorted by the mail room:\\n\\nFrom American mothers, forty-four. Most of them give a name and the place where he was lost.\\nFrom Japanese citizens asking for mercy, three hundred and six. Many are written in blood, or say that they are.\\nFrom Japanese citizens asking for the hangings to be quick, nineteen.\\nFrom Manila, one, with nine hundred signatures.\\nFrom a school in Nagano, a drawing of General MacArthur with a dove. We do not know which pile it goes in.",
+  "es": "Cartas recibidas en el cuartel general la semana siguiente al veredicto, clasificadas por la oficina de correo:\\n\\nDe madres estadounidenses, cuarenta y cuatro. La mayoría dan un nombre y el lugar donde lo perdieron.\\nDe ciudadanos japoneses que piden clemencia, trescientas seis. Muchas están escritas con sangre, o eso dicen.\\nDe ciudadanos japoneses que piden que los ahorcamientos sean rápidos, diecinueve.\\nDe Manila, una, con novecientas firmas.\\nDe una escuela de Nagano, un dibujo del general MacArthur con una paloma. No sabemos en qué montón va."
+ },
+ "te_asia46.17.t": {
+  "en": "The Verdict in Tokyo",
+  "es": "El veredicto de Tokio"
+ },
+ "te_asia46.18.a": {
+  "en": "He is right. Start on a treaty.",
+  "es": "Tiene razón. Empecemos a preparar un tratado."
+ },
+ "te_asia46.18.b": {
+  "en": "Give the ministries more to do, and name no year.",
+  "es": "Dar más trabajo a los ministerios y no fijar año."
+ },
+ "te_asia46.18.c": {
+  "en": "The date is ours to choose.",
+  "es": "La fecha la elegimos nosotros."
+ },
+ "te_asia46.18.d": {
+  "en": "The Japanese government has sent an envoy to ask when the occupation will end. The envoy says that Japan has kept every condition of the surrender, and that a parliament which needs a colonel's stamp on each law teaches people little about parliaments. The army thinks that it could hand over much of the daily work to the ministries now, and keep the last word for itself.",
+  "es": "El gobierno japonés ha enviado a un emisario a preguntar cuándo terminará la ocupación. El emisario dice que Japón ha cumplido todas las condiciones de la rendición, y que un Parlamento que necesita el sello de un coronel en cada ley enseña poco a la gente sobre los parlamentos. El Ejército cree que podría traspasar ya gran parte de la labor diaria a los ministerios y reservarse la última palabra."
+ },
+ "te_asia46.18.f": {
+  "en": "Record of a conversation, for the desk. He had flown by way of Wake and Honolulu, and apologized for his collar. He put a small book on the table and said that it held each directive which they had received since the surrender, with the date on which it was carried out. I looked up one that I remembered, on the milling of flour, and it was there. I said that I could promise nothing. He replied that he had not come for a promise and would be content with a year. When he stood up to go he left the book behind. I had it sent to his hotel, and it has come back to me by messenger.",
+  "es": "Acta de una conversación, para la sección. Había volado vía Wake y Honolulu, y pidió disculpas por el cuello de su camisa. Puso un librito sobre la mesa y dijo que recogía cada directiva recibida desde la rendición, con la fecha en que se había cumplido. Busqué una que recordaba, sobre la molienda de la harina, y allí estaba. Le dije que no podía prometer nada. Replicó que no había venido en busca de una promesa y que se contentaría con un año. Al levantarse para irse, dejó allí el libro. Hice que se lo enviaran a su hotel, y me lo ha devuelto por mensajero."
+ },
+ "te_asia46.18.t": {
+  "en": "Tokyo Asks for a Date",
+  "es": "Tokio pide una fecha"
+ },
+ "te_asia46.2.a": {
+  "en": "Take it as it stands. It may save the throne.",
+  "es": "Aceptarla tal cual. Puede salvar el trono."
+ },
+ "te_asia46.2.b": {
+  "en": "Take it, with a few words changed about defense.",
+  "es": "Aceptarla, cambiando unas palabras sobre defensa."
+ },
+ "te_asia46.2.c": {
+  "en": "Send it back. We were not defeated by a typing pool.",
+  "es": "Devolverla. No nos ha derrotado una sala de mecanógrafas."
+ },
+ "te_asia46.2.d": {
+  "en": "The Americans came to the foreign minister's house this morning and laid a constitution on the table. They had read ours and called it unacceptable. Theirs takes all power from the throne and gives it to parliament, and it says that Japan will never keep an army. They hinted that the emperor's own safety may depend on it, since some of the Allies want him in the dock. They expect our answer within days.",
+  "es": "Los estadounidenses han venido esta mañana a casa del ministro de Exteriores y han puesto una constitución sobre la mesa. Habían leído la nuestra y la han declarado inaceptable. La suya quita todo el poder al trono y se lo da al Parlamento, y dice que Japón nunca tendrá ejército. Han insinuado que la propia seguridad del emperador puede depender de ello, pues algunos aliados quieren verlo en el banquillo. Esperan nuestra respuesta en unos días."
+ },
+ "te_asia46.2.f": {
+  "en": "Translator's notes on the American text, for the cabinet's committee:\\n\\n\\\"Symbol.\\\" We have no word for this in law. In the draft we have used the one for a badge or an emblem.\\n\\\"The people.\\\" They mean everyone, the emperor's subjects and the emperor's own cousins alike. The old text has no such word either.\\n\\\"Shall be forever renounced.\\\" I asked if forever could be softened. The colonel said that it was the general's favorite word.\\nThe pages are numbered in pencil and one chapter is in a different typeface. It was finished in a hurry, and we could say so.",
+  "es": "Notas del traductor sobre el texto estadounidense, para la comisión del gabinete:\\n\\n«Símbolo». No tenemos una palabra para esto en derecho. En el borrador hemos usado la de una insignia o un emblema.\\n«El pueblo». Se refieren a todos, tanto a los súbditos del emperador como a los propios primos del emperador. El texto antiguo tampoco tiene esa palabra.\\n«Se renunciará para siempre». He preguntado si se podía suavizar lo de para siempre. El coronel ha dicho que era la expresión favorita del general.\\nLas páginas están numeradas a lápiz y un capítulo está en otro tipo de letra. Se terminó con prisas, y podríamos decirlo."
+ },
+ "te_asia46.2.t": {
+  "en": "The Garden of the Foreign Minister",
+  "es": "El jardín del ministro de Exteriores"
+ },
+ "te_asia46.20.a": {
+  "en": "Let them go through, and let them have the trucks.",
+  "es": "Dejarlos pasar, y darles los camiones."
+ },
+ "te_asia46.20.b": {
+  "en": "Turn them back, and ask India to hold a vote.",
+  "es": "Hacerlos volver y pedir a la India una votación."
+ },
+ "te_asia46.20.c": {
+  "en": "Send the army. Kashmir is the K in our name.",
+  "es": "Enviar al Ejército. Cachemira es la K de nuestro nombre."
+ },
+ "te_asia46.20.d": {
+  "en": "The maharaja of Kashmir is a Hindu, and three in four of his subjects are Muslims. He has joined neither India nor us, and he is waiting to see if he can be a country by himself. In Poonch, in the west of his state, former soldiers have risen against his taxes and are being shot at by his troops. Several thousand Pathan tribesmen have gathered at the border and say that they are going to help. They have rifles. They have asked us for trucks and petrol.",
+  "es": "El marajá de Cachemira es hindú, y tres de cada cuatro de sus súbditos son musulmanes. No se ha unido ni a la India ni a nosotros, y espera a ver si puede ser un país por sí solo. En Poonch, en el oeste de su estado, antiguos soldados se han alzado contra sus impuestos, y sus tropas disparan contra ellos. Varios miles de hombres de las tribus patanes se han concentrado en la frontera y dicen que van a ayudar. Tienen fusiles. Nos han pedido camiones y gasolina."
+ },
+ "te_asia46.20.f": {
+  "en": "Entries in the fuel book of the depot at Abbottabad:\\n\\nForty drums, for a wedding party.\\nForty drums, for the same wedding party.\\nEleven trucks, lent to a contractor who gave no address. He was a major when I knew him.\\nOne staff car, for a gentleman who asked how far it is to Srinagar and if the bridge at Domel is wide enough for two trucks.\\nNo payment received for any of the above. The contractor says that it will be made in Srinagar.",
+  "es": "Anotaciones en el libro de combustible del depósito de Abbottabad:\\n\\nCuarenta bidones, para una boda.\\nCuarenta bidones, para la misma boda.\\nOnce camiones, prestados a un contratista que no dio dirección. Cuando yo lo conocí era comandante.\\nUn coche oficial, para un caballero que preguntó a qué distancia está Srinagar y si el puente de Domel es lo bastante ancho para dos camiones.\\nNo se ha recibido pago por nada de lo anterior. El contratista dice que se hará en Srinagar."
+ },
+ "te_asia46.20.t": {
+  "en": "Trucks on the Abbottabad Road",
+  "es": "Camiones en la carretera de Abbottabad"
+ },
+ "te_asia46.21.a": {
+  "en": "Accept his letter and fly in the first battalion.",
+  "es": "Aceptar su carta y enviar por aire el primer batallón."
+ },
+ "te_asia46.21.b": {
+  "en": "Accept, but ask the people before we send an army.",
+  "es": "Aceptar, pero consultar al pueblo antes de enviar un ejército."
+ },
+ "te_asia46.21.c": {
+  "en": "The raiders come from Pakistan, and so will our answer.",
+  "es": "Los invasores vienen de Pakistán, y allí irá nuestra respuesta."
+ },
+ "te_asia46.21.d": {
+  "en": "Tribesmen from Pakistan are in Kashmir and are burning the towns on the road to Srinagar. The maharaja's own army has gone over to them or gone home. He has left his capital by night and sent us a letter in which Kashmir joins India, and he begs for soldiers. The only good road into the valley runs through Pakistan, so the first of them would have to go by air. Our governor-general advises us to accept, and to say in the same breath that the people will be asked once the raiders are gone.",
+  "es": "Hombres de las tribus de Pakistán están en Cachemira y queman los pueblos de la carretera a Srinagar. El ejército del propio marajá se ha pasado a ellos o se ha ido a casa. Él ha abandonado su capital de noche y nos ha enviado una carta por la que Cachemira se une a la India, y suplica que le mandemos soldados. La única carretera buena al valle pasa por Pakistán, así que los primeros tendrían que ir por aire. Nuestro gobernador general nos aconseja aceptar, y decir en el mismo aliento que se consultará al pueblo cuando se hayan ido los invasores."
+ },
+ "te_asia46.21.f": {
+  "en": "The pilot had flown over Srinagar twice and drew the strip for the colonel on the back of a menu. \\\"It's grass, with poplars at this end. I can't tell you who is on it. The last man I saw there was waving a turban.\\\"\\n\\n\\\"At you, or us?\\\" asked the colonel.\\n\\n\\\"He was the airfield's cook. At least he was last week.\\\"\\n\\nOut on the tarmac at Delhi they were unscrewing the seats, so that the men could sit on their packs. Most of them had not been in an airplane before. The colonel asked how the pilot would know from the air if the wrong people were on the strip. \\\"If there are people on it I don't land,\\\" said the pilot. The colonel turned the menu over and read it.",
+  "es": "El piloto había sobrevolado Srinagar dos veces y le dibujó la pista al coronel en el dorso de un menú. «Es de hierba, con álamos en este extremo. No puedo decirle quién está en ella. El último hombre que vi allí agitaba un turbante».\\n\\n—¿Contra usted o contra nosotros? —preguntó el coronel.\\n\\n—Era el cocinero del aeródromo. Al menos lo era la semana pasada.\\n\\nFuera, en la pista de Delhi, estaban desatornillando los asientos, para que los hombres pudieran sentarse sobre sus mochilas. La mayoría nunca había subido a un avión. El coronel preguntó cómo sabría el piloto desde el aire si en la pista estaba quien no debía. «Si hay gente en ella, no aterrizo», dijo el piloto. El coronel dio la vuelta al menú y lo leyó."
+ },
+ "te_asia46.21.t": {
+  "en": "The Maharaja's Letter",
+  "es": "La carta del marajá"
+ },
+ "te_asia46.22.a": {
+  "en": "Agreed. Kashmir will vote in a year's time.",
+  "es": "De acuerdo. Cachemira votará dentro de un año."
+ },
+ "te_asia46.22.b": {
+  "en": "The maharaja has signed. Kashmir is Indian.",
+  "es": "El maharajá ha firmado. Cachemira es india."
+ },
+ "te_asia46.22.c": {
+  "en": "Divide it by districts, as we divided the Punjab.",
+  "es": "Dividámosla por distritos, como dividimos el Punyab."
+ },
+ "te_asia46.22.d": {
+  "en": "Pakistan says that it has turned back several thousand tribesmen who meant to march on Kashmir. In return it asks that the people of Kashmir vote on which of us to join. The maharaja, who is a Hindu, would sooner sign his state over to us today. Three in four of his subjects are Muslims, but the largest party in the valley is a friend of the Congress and has no love for the landlords who run Pakistan. A third way would be to divide the state by districts and be done with it.",
+  "es": "Pakistán dice que ha hecho volverse a varios miles de hombres de las tribus que pretendían marchar sobre Cachemira. A cambio pide que el pueblo de Cachemira vote a cuál de los dos quiere unirse. El maharajá, que es hindú, preferiría entregarnos su estado hoy mismo. Tres de cada cuatro de sus súbditos son musulmanes, pero el mayor partido del valle es amigo del Congreso y no siente ningún aprecio por los terratenientes que gobiernan Pakistán. Una tercera vía sería dividir el estado por distritos y acabar de una vez."
+ },
+ "te_asia46.22.f": {
+  "en": "To the prime minister, from a friend in Srinagar. You ask me how they would vote. The boatmen would vote for Sheikh Abdullah, and he would vote for you, today. The man who sells me paper has a cousin in Rawalpindi and says that he will not vote for a frontier across his own family. In Gilgit nobody has heard of either of us. In Jammu they would vote for you twice. I went to the shrine on Friday and listened, and they were talking about the price of salt, which has doubled since the road was closed. If you hold it, hold it before the winter, or let the salt through first.",
+  "es": "Al primer ministro, de un amigo en Srinagar. Me pregunta cómo votarían. Los barqueros votarían por el jeque Abdullah, y él votaría por usted, hoy. El hombre que me vende papel tiene un primo en Rawalpindi y dice que no votará por una frontera que pase por en medio de su propia familia. En Gilgit nadie ha oído hablar de ninguno de nosotros. En Jammu votarían por usted dos veces. El viernes fui al santuario y escuché, y hablaban del precio de la sal, que se ha duplicado desde que cerraron la carretera. Si ha de celebrarla, celébrela antes del invierno, o deje pasar primero la sal."
+ },
+ "te_asia46.22.t": {
+  "en": "Karachi Proposes a Vote",
+  "es": "Karachi propone una votación"
+ },
+ "te_asia46.23.a": {
+  "en": "Send the battalions in, and say that we have.",
+  "es": "Enviemos los batallones, y digamos que lo hemos hecho."
+ },
+ "te_asia46.23.b": {
+  "en": "Send guns and money, and keep the battalions back.",
+  "es": "Enviemos armas y dinero, y retengamos los batallones."
+ },
+ "te_asia46.23.c": {
+  "en": "Enough. Tell India that we would talk about a cease-fire.",
+  "es": "Basta. Digamos a India que hablaríamos de un alto el fuego."
+ },
+ "te_asia46.23.d": {
+  "en": "The tribesmen in Kashmir have gone home with what they could carry, or are asking when they may. The Indians are bringing up guns for their next push, and refugees are crossing to our side of the border. Our commander-in-chief advises us to put battalions of our own into the hills before the Indians reach the canals that water the Punjab. We have said for months that we have no soldiers there. A number of our officers happen to be on leave in the district.",
+  "es": "Los hombres de las tribus que estaban en Cachemira se han vuelto a casa con lo que han podido cargar, o preguntan cuándo pueden hacerlo. Los indios están acercando cañones para su próxima ofensiva, y los refugiados cruzan a nuestro lado de la frontera. Nuestro comandante en jefe nos aconseja enviar batallones propios a las colinas antes de que los indios lleguen a los canales que riegan el Punyab. Llevamos meses diciendo que no tenemos soldados allí. Da la casualidad de que varios de nuestros oficiales están de permiso en la zona."
+ },
+ "te_asia46.23.f": {
+  "en": "\\\"The colonel says that we are on leave. All of us, the whole battalion, with the mortars. He says that if we are taken we are to say we were visiting relatives. I said to him, sir, I am from Jhelum, I have no relatives here. He said that a man always has more relatives than he thinks. It snowed on us in the night, and they had given us socks for the plains. I do not mind the leave so much. I would like to know if they will count it against my real one, because my sister is to be married.\\\"",
+  "es": "«El coronel dice que estamos de permiso. Todos nosotros, el batallón entero, con los morteros. Dice que, si nos cogen, tenemos que decir que estábamos visitando a unos parientes. Le dije: señor, soy de Jhelum, aquí no tengo parientes. Dijo que un hombre siempre tiene más parientes de los que cree. Por la noche nos nevó, y nos habían dado calcetines para la llanura. El permiso no me importa tanto. Lo que quisiera saber es si me lo van a descontar del de verdad, porque mi hermana se casa.»"
+ },
+ "te_asia46.23.t": {
+  "en": "Regulars in the Hills",
+  "es": "Tropas regulares en las colinas"
+ },
+ "te_asia46.24.a": {
+  "en": "Send it. The world should judge.",
+  "es": "Enviadla. Que el mundo juzgue."
+ },
+ "te_asia46.24.b": {
+  "en": "This is our house. Send more troops.",
+  "es": "Esta es nuestra casa. Enviad más tropas."
+ },
+ "te_asia46.24.c": {
+  "en": "Write to Karachi, and leave New York out of it.",
+  "es": "Escribamos a Karachi y dejemos a Nueva York al margen."
+ },
+ "te_asia46.24.d": {
+  "en": "The fighting in Kashmir has settled into the hills. The raiders have their camps, trucks and hospitals on Pakistan's side of the border. The governor-general urges us to take the quarrel to the United Nations and ask it to make Pakistan stop. The army chiefs would rather strike at the camps, which would mean war with Pakistan itself. Others say that a council of foreigners will spend a week on our complaint and a year on Pakistan's.",
+  "es": "La lucha en Cachemira se ha asentado en las colinas. Los asaltantes tienen sus campamentos, camiones y hospitales en el lado pakistaní de la frontera. El gobernador general nos insta a llevar la disputa a las Naciones Unidas y pedirles que obliguen a Pakistán a parar. Los jefes del ejército preferirían atacar los campamentos, lo que supondría la guerra con el propio Pakistán. Otros dicen que un consejo de extranjeros dedicará una semana a nuestra queja y un año a la de Pakistán."
+ },
+ "te_asia46.24.f": {
+  "en": "Draft of the complaint, with the prime minister's corrections:\\n\\n\\\"Pakistan has been guilty of\\\" is struck out. Written above it: \\\"Pakistan should be asked to\\\".\\nThe number of raiders is given as nineteen thousand. In the margin: \\\"Who counted?\\\"\\nA paragraph on the burned convent at Baramulla has been moved from page four to page one.\\nThe promise that the people of Kashmir will decide their own future is underlined, and beside it are two initials, one of which has been crossed out.\\nThe last line gives us the right to act in our own defense if the Council does nothing. No correction.",
+  "es": "Borrador de la queja, con las correcciones del primer ministro:\\n\\n«Pakistán es culpable de» está tachado. Encima se ha escrito: «Debe pedirse a Pakistán que».\\nEl número de asaltantes figura como diecinueve mil. Al margen: «¿Quién los ha contado?».\\nUn párrafo sobre el convento incendiado de Baramulla ha pasado de la página cuatro a la página uno.\\nLa promesa de que el pueblo de Cachemira decidirá su propio futuro está subrayada, y al lado hay dos iniciales, una de ellas tachada.\\nLa última línea nos reserva el derecho a actuar en defensa propia si el Consejo no hace nada. Sin correcciones."
+ },
+ "te_asia46.24.t": {
+  "en": "A Letter to Lake Success",
+  "es": "Una carta a Lake Success"
+ },
+ "te_asia46.25.a": {
+  "en": "Pay the money, and pay it tonight.",
+  "es": "Paguemos el dinero, y esta misma noche."
+ },
+ "te_asia46.25.b": {
+  "en": "Pay it, and give him his peace in Delhi, street by street.",
+  "es": "Paguemos, y démosle su paz en Delhi, calle por calle."
+ },
+ "te_asia46.25.c": {
+  "en": "Not one rupee while they are shooting at us.",
+  "es": "Ni una rupia mientras nos estén disparando."
+ },
+ "te_asia46.25.d": {
+  "en": "When India was divided, so was its cash. We still owe Pakistan 550 million rupees, and the cabinet is holding the money back for as long as there is fighting in Kashmir, because it would buy rifles. Mahatma Gandhi has begun to fast. He says that he wants peace between Hindus and Muslims in Delhi, where mosques have been occupied by refugees with nowhere else to go. His doctors are worried about his kidneys. He has told visitors that a debt is a debt.",
+  "es": "Cuando se dividió India, también se dividió su caja. Todavía debemos a Pakistán 550 millones de rupias, y el gabinete retiene el dinero mientras haya combates en Cachemira, porque serviría para comprar fusiles. Mahatma Gandhi ha empezado a ayunar. Dice que quiere paz entre hindúes y musulmanes en Delhi, donde las mezquitas han sido ocupadas por refugiados que no tienen otro sitio adonde ir. A sus médicos les preocupan sus riñones. A quienes lo visitan les ha dicho que una deuda es una deuda."
+ },
+ "te_asia46.25.f": {
+  "en": "Remarks heard in Delhi during the fast.\\n\\n\\\"He is seventy-eight. My grandfather was seventy-eight, and we did not let him miss a meal.\\\"\\n\\n\\\"I came from Lahore with what I had on. I sleep in a mosque. Where does he want me to sleep?\\\"\\n\\n\\\"They will buy guns with it, and the guns will be pointed at my son.\\\"\\n\\n\\\"The rickshaw men have signed a paper that they will not fight. I saw it. Those who can't write put their thumbs.\\\"\\n\\n\\\"He drinks hot water with a little salt. It is in the newspaper every day, how much.\\\"",
+  "es": "Comentarios oídos en Delhi durante el ayuno.\\n\\n«Tiene setenta y ocho años. Mi abuelo tenía setenta y ocho, y no le dejábamos saltarse una comida.»\\n\\n«Vine de Lahore con lo puesto. Duermo en una mezquita. ¿Dónde quiere que duerma?»\\n\\n«Comprarán armas con ese dinero, y las armas apuntarán a mi hijo.»\\n\\n«Los conductores de rickshaw han firmado un papel diciendo que no pelearán. Lo he visto. Los que no saben escribir pusieron el pulgar.»\\n\\n«Bebe agua caliente con un poco de sal. Todos los días viene en el periódico cuánta.»"
+ },
+ "te_asia46.25.t": {
+  "en": "Fifty-Five Crore",
+  "es": "Cincuenta y cinco crores"
+ },
+ "te_asia46.26.a": {
+  "en": "Thirty men in plain clothes, and nobody is searched.",
+  "es": "Treinta hombres de paisano, y sin registrar a nadie."
+ },
+ "te_asia46.26.b": {
+  "en": "Search everyone at the gate, whatever he says.",
+  "es": "Registrad a todos en la verja, diga él lo que diga."
+ },
+ "te_asia46.26.c": {
+  "en": "Get him out of Delhi. Pakistan has asked him to visit.",
+  "es": "Sacadlo de Delhi. Pakistán lo ha invitado a visitarlo."
+ },
+ "te_asia46.26.d": {
+  "en": "A bomb went off today at the back of the garden where Mahatma Gandhi holds his evening prayers. Nobody was hurt. The young man who lit it is in custody, and he has told the police that there are others, and that they will come again. They are Hindus who think that the Mahatma has given too much to the Muslims. Several hundred people come to the prayers each day and nobody is searched. He has forbidden it. He says that a man of prayer has God for a guard.",
+  "es": "Hoy ha estallado una bomba al fondo del jardín donde Mahatma Gandhi celebra sus oraciones vespertinas. No ha habido heridos. El joven que la encendió está detenido y ha dicho a la policía que hay otros, y que volverán. Son hindúes que creen que el Mahatma ha dado demasiado a los musulmanes. Varios centenares de personas acuden cada día a las oraciones y no se registra a nadie. Él lo ha prohibido. Dice que un hombre de oración tiene a Dios por guardián."
+ },
+ "te_asia46.26.f": {
+  "en": "The superintendent had brought a plan of the garden. Gandhi was spinning and went on with it. \\\"Here is the gate, and here is the wall,\\\" said the superintendent. \\\"We should like a man at each, and we should like to look inside the coats.\\\" \\\"It is winter,\\\" said Gandhi. \\\"They will be cold.\\\" \\\"Only those we do not know, Bapu.\\\" \\\"And which of them do you know?\\\" The thread broke, and he bent to join it. The superintendent waited, and folded the plan along its creases. \\\"You may come yourself,\\\" said Gandhi. \\\"Without the hat. You could sit with the others and sing.\\\"",
+  "es": "El superintendente había llevado un plano del jardín. Gandhi estaba hilando y siguió con ello. «Aquí está la verja, y aquí el muro —dijo el superintendente—. Querríamos un hombre en cada uno, y querríamos mirar dentro de los abrigos.» «Es invierno —dijo Gandhi—. Tendrán frío.» «Solo a los que no conozcamos, Bapu.» «¿Y a cuáles de ellos conoce usted?» El hilo se rompió, y él se inclinó para empalmarlo. El superintendente esperó y dobló el plano por sus pliegues. «Puede venir usted mismo —dijo Gandhi—. Sin la gorra. Podría sentarse con los demás y cantar.»"
+ },
+ "te_asia46.26.t": {
+  "en": "A Bomb in the Garden",
+  "es": "Una bomba en el jardín"
+ },
+ "te_asia46.27.a": {
+  "en": "Ban the volunteers and arrest their leaders.",
+  "es": "Prohibid a los voluntarios y detened a sus jefes."
+ },
+ "te_asia46.27.b": {
+  "en": "Let the courts deal with the man, and let the country mourn.",
+  "es": "Que los tribunales se ocupen del hombre, y que el país llore."
+ },
+ "te_asia46.27.c": {
+  "en": "He asked us for peace with Pakistan. We will begin with that.",
+  "es": "Nos pidió paz con Pakistán. Empezaremos por ahí."
+ },
+ "te_asia46.27.d": {
+  "en": "Mahatma Gandhi was ten minutes late for prayers this evening and was crossing the lawn with a hand on the shoulder of each of his grandnieces. A man stepped out of the crowd, bowed to him, and shot him three times. He died within the half hour. The man is a Hindu, the editor of a small newspaper in Poona. He used to belong to a body of volunteers that drills with staves in many of our towns. Crowds are gathering in the dark, and somebody has to tell them who did it before they start to guess.",
+  "es": "Mahatma Gandhi llegaba esta tarde diez minutos tarde a las oraciones y cruzaba el césped con una mano en el hombro de cada una de sus sobrinas nietas. Un hombre salió de entre la multitud, se inclinó ante él y le disparó tres veces. Murió antes de media hora. El hombre es hindú, director de un pequeño periódico de Poona. Perteneció a una organización de voluntarios que hace instrucción con bastones en muchas de nuestras ciudades. Las multitudes se congregan en la oscuridad, y alguien tiene que decirles quién ha sido antes de que empiecen a adivinarlo."
+ },
+ "te_asia46.27.f": {
+  "en": "All India Radio, order of announcements for tonight:\\n\\nSay in the first sentence that the man was a Hindu. Say it again in the last. Every station must do this, and nobody is to wait for a better wording.\\nNo music.\\nThe prime minister will speak when he can. He has no text. Do not ask him for one.\\nThe procession leaves at half past eleven tomorrow. The route is five miles, and the gun carriage is to be drawn by men and not by an engine.\\nThose who telephone to ask if it is true should be told yes.",
+  "es": "All India Radio, orden de los anuncios para esta noche:\\n\\nDecid en la primera frase que el hombre era hindú. Repetidlo en la última. Todas las emisoras deben hacerlo, y nadie ha de esperar a tener una redacción mejor.\\nNada de música.\\nEl primer ministro hablará cuando pueda. No tiene texto. No se lo pidáis.\\nEl cortejo sale mañana a las once y media. El recorrido es de cinco millas, y el armón debe ser arrastrado por hombres y no por un motor.\\nA quienes telefoneen para preguntar si es verdad se les responderá que sí."
+ },
+ "te_asia46.27.t": {
+  "en": "On the Way to Prayers",
+  "es": "Camino de las oraciones"
+ },
+ "te_asia46.28.a": {
+  "en": "Try him, and shut the movement down.",
+  "es": "Juzgadlo y clausurad el movimiento."
+ },
+ "te_asia46.28.b": {
+  "en": "Try him, and let the Mahatma speak to the court.",
+  "es": "Juzgadlo, y que el Mahatma hable ante el tribunal."
+ },
+ "te_asia46.28.d": {
+  "en": "A man was stopped at Mahatma Gandhi's evening prayers with a loaded Beretta under his coat. He is the editor of a small newspaper in Poona, and he had come with the people who set off the bomb ten days ago. The Mahatma has been told. He asked if the man had eaten. He wants him set free and sent to him to talk. The police want the whole of the volunteer movement he once belonged to shut down.",
+  "es": "Un hombre ha sido detenido en las oraciones vespertinas de Mahatma Gandhi con una Beretta cargada bajo el abrigo. Es el director de un pequeño periódico de Poona, y había acudido con los que hicieron estallar la bomba hace diez días. Se le ha informado al Mahatma. Preguntó si el hombre había comido. Quiere que lo pongan en libertad y se lo envíen para hablar. La policía quiere que se clausure por completo el movimiento de voluntarios al que perteneció."
+ },
+ "te_asia46.28.f": {
+  "en": "\\\"I was sitting where you told me to sit, sir, by the hedge. I'd left my hat as you said. He had his hands together like everybody else, but he held them low, and his coat was good, and he was looking at the path and not at the platform. I asked him for the time. He said that he had no watch. And I could see the strap of it. So I sat down against him, rather heavily, and I felt the thing in his pocket, and I put my arm around his shoulders as if we were cousins. We sat like that until the hymn was over. He was shaking, or else I was.\\\"",
+  "es": "«Estaba sentado donde usted me dijo, señor, junto al seto. Había dejado la gorra, como me indicó. Tenía las manos juntas como todo el mundo, pero las tenía bajas, y el abrigo era bueno, y miraba el sendero y no el estrado. Le pregunté la hora. Dijo que no tenía reloj. Y yo le veía la correa. Así que me senté pegado a él, dejándome caer bastante, y noté la cosa en el bolsillo, y le pasé el brazo por los hombros como si fuéramos primos. Estuvimos así hasta que acabó el himno. Él temblaba, o si no, era yo.»"
+ },
+ "te_asia46.28.t": {
+  "en": "A Pistol under a Coat",
+  "es": "Una pistola bajo el abrigo"
+ },
+ "te_asia46.29.a": {
+  "en": "Cease fire where we stand.",
+  "es": "Alto el fuego donde estamos."
+ },
+ "te_asia46.29.b": {
+  "en": "Cease fire, and name a year for the vote.",
+  "es": "Alto el fuego, y fijemos un año para la votación."
+ },
+ "te_asia46.29.c": {
+  "en": "Refuse. We can still win this.",
+  "es": "Nos negamos. Aún podemos ganar."
+ },
+ "te_asia46.29.d": {
+  "en": "The fighting in Kashmir costs us more each month than we gain by it. Pakistan would stop shooting where the two armies stand, and so would our own officers. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn. We have said in public that Kashmir will be asked what it wants.",
+  "es": "La lucha en Cachemira nos cuesta cada mes más de lo que ganamos con ella. Pakistán dejaría de disparar allí donde están los dos ejércitos, y nuestros propios oficiales también. Una línea dejaría el valle y Ladakh de nuestro lado y renunciaría a las montañas que rodean Gilgit, a menos que antes de trazarla a uno de los dos le vaya mucho mejor que al otro. Hemos dicho en público que se preguntará a Cachemira lo que quiere."
+ },
+ "te_asia46.29.d_un": {
+  "en": "The United Nations has a commission in the field, and its paper is on our table. It asks for a cease-fire where the two armies stand. After that Pakistan would take its men out, we would take out most of ours, and Kashmir would vote. Our officers want the cease-fire, since each hill costs more than the last. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn.",
+  "es": "Las Naciones Unidas tienen una comisión sobre el terreno, y su documento está sobre nuestra mesa. Pide un alto el fuego allí donde están los dos ejércitos. Después Pakistán retiraría a sus hombres, nosotros retiraríamos a la mayoría de los nuestros, y Cachemira votaría. Nuestros oficiales quieren el alto el fuego, pues cada colina cuesta más que la anterior. Una línea dejaría el valle y Ladakh de nuestro lado y renunciaría a las montañas que rodean Gilgit, a menos que antes de trazarla a uno de los dos le vaya mucho mejor que al otro."
+ },
+ "te_asia46.29.f": {
+  "en": "Notes by a member of the map party, on tracing paper:\\n\\nFrom Manawar north to Keran the line can be walked in places. We walked it.\\nEast of Keran it goes from peak to peak. Neither side has been on the peaks.\\nAt one village the line passes between the houses and the well. Both majors looked at this for some time. We have moved it by the width of a pencil.\\nAfter point NJ 9842 there is only ice. The officers have written \\\"thence north to the glaciers\\\", and we have packed the instruments.",
+  "es": "Notas de un miembro del equipo cartográfico, en papel de calco:\\n\\nDe Manawar hacia el norte hasta Keran, la línea se puede recorrer a pie en algunos tramos. La hemos recorrido.\\nAl este de Keran va de cumbre en cumbre. Ningún bando ha estado en las cumbres.\\nEn una aldea la línea pasa entre las casas y el pozo. Los dos comandantes lo estuvieron mirando un buen rato. La hemos desplazado el ancho de un lápiz.\\nMás allá del punto NJ 9842 solo hay hielo. Los oficiales han escrito «desde ahí hacia el norte hasta los glaciares», y hemos guardado los instrumentos."
+ },
+ "te_asia46.29.t": {
+  "en": "A Line across Kashmir",
+  "es": "Una línea a través de Cachemira"
+ },
+ "te_asia46.3.a": {
+  "en": "Print it. Let the people see what was refused.",
+  "es": "Publicarlo. Que la gente vea lo que han rechazado."
+ },
+ "te_asia46.3.b": {
+  "en": "Give them their army clause, and keep the rest.",
+  "es": "Darles su cláusula sobre el ejército y mantener el resto."
+ },
+ "te_asia46.3.c": {
+  "en": "Let them have their old one, with the mending.",
+  "es": "Que se queden con la antigua, remiendos incluidos."
+ },
+ "te_asia46.3.d": {
+  "en": "The Japanese cabinet has sent our draft back with a polite letter. The letter says that a rose of the west, planted in Japan, may lose its scent. We could print the draft in every newspaper and let the country read what its ministers have refused. That would probably carry it, and everybody would know whose constitution it was. The cabinet would settle for one that keeps the elected parliament and leaves the door open to an army.",
+  "es": "El gabinete japonés ha devuelto nuestro borrador con una carta cortés. La carta dice que una rosa de Occidente, plantada en Japón, puede perder su aroma. Podríamos publicar el borrador en todos los periódicos y que el país lea lo que sus ministros han rechazado. Probablemente así saldría adelante, y todo el mundo sabría de quién es la constitución. El gabinete se conformaría con una que mantuviera el Parlamento electo y dejara la puerta abierta a un ejército."
+ },
+ "te_asia46.3.f": {
+  "en": "Memorandum from the Government Section, for the general's signature or his wastebasket. The cabinet has met four times. Eleven ministers are against us, two are for us, and the rest look at the floor. Our liaison officer says that they were less troubled by the clause on war than by the one on the nobility. I have the draft set in type, in Japanese, at a printer's that belongs to nobody in politics. He can deliver to all the Tokyo papers by six in the morning. If we wish to talk to the cabinet again, he will need to be told by midnight, and paid either way.",
+  "es": "Memorando de la Sección de Gobierno, para la firma del general o para su papelera. El gabinete se ha reunido cuatro veces. Once ministros están contra nosotros, dos a favor y los demás miran al suelo. Nuestro oficial de enlace dice que les preocupaba menos la cláusula sobre la guerra que la de la nobleza. Tengo el borrador compuesto en japonés en una imprenta que no es de nadie metido en política. El impresor puede repartirlo a todos los periódicos de Tokio para las seis de la mañana. Si queremos volver a hablar con el gabinete, habrá que avisarle antes de medianoche, y pagarle en cualquier caso."
+ },
+ "te_asia46.3.t": {
+  "en": "Tokyo Says No",
+  "es": "Tokio dice que no"
+ },
+ "te_asia46.30.a": {
+  "en": "Agreed. We hold what we hold.",
+  "es": "De acuerdo. Cada cual se queda con lo que tiene."
+ },
+ "te_asia46.30.b": {
+  "en": "Withdraw, and let Kashmir vote.",
+  "es": "Retirémonos, y que Cachemira vote."
+ },
+ "te_asia46.30.c": {
+  "en": "Not yet. Send more men.",
+  "es": "Todavía no. Enviad más hombres."
+ },
+ "te_asia46.30.d": {
+  "en": "India would stop shooting in Kashmir where the two armies stand. We would keep the mountains around Gilgit and the hills west of Poonch, and more or less than that if the fighting has gone very well or very badly for us. We would not have the valley, which is what most of our people think of when they say Kashmir. India still talks of a vote some day but will put no year to it. The army is short of shells, and it says so in writing.",
+  "es": "India dejaría de disparar en Cachemira allí donde están los dos ejércitos. Nos quedaríamos con las montañas que rodean Gilgit y las colinas al oeste de Poonch, y con más o menos que eso si la lucha ha ido muy bien o muy mal para nosotros. No tendríamos el valle, que es en lo que piensa la mayoría de nuestra gente cuando dice Cachemira. India sigue hablando de una votación algún día, pero no quiere ponerle año. Al ejército le faltan proyectiles, y así lo dice por escrito."
+ },
+ "te_asia46.30.d_vote": {
+  "en": "India would stop shooting in Kashmir and has said that its people will vote. For that we would have to take all our men out first, and the tribesmen as well, and trust the Indians to thin out their own. Or we could take the cease-fire alone and keep the ground that we stand on, which is the mountains around Gilgit and the hills west of Poonch. The army is short of shells, and it says so in writing.",
+  "es": "India dejaría de disparar en Cachemira y ha dicho que su pueblo votará. Para ello tendríamos que sacar primero a todos nuestros hombres, y también a los de las tribus, y confiar en que los indios reduzcan los suyos. O podríamos aceptar solo el alto el fuego y conservar el terreno que pisamos, que son las montañas que rodean Gilgit y las colinas al oeste de Poonch. Al ejército le faltan proyectiles, y así lo dice por escrito."
+ },
+ "te_asia46.30.f": {
+  "en": "One minute before midnight the battery on the ridge fired everything that it had left, so as not to have to carry it down. Then it was the hour, and the lieutenant blew his whistle, though nobody could have failed to notice. They could hear water. A little later there was a cough on the other side of the ravine, quite close, and someone called out in Punjabi to ask which village they were from. \\\"Don't answer,\\\" said the lieutenant. The sergeant had cupped his hands already. He shouted the name of it. After a pause the voice said that it knew the place, and that there used to be a good sweet shop.",
+  "es": "Un minuto antes de medianoche, la batería de la cresta disparó todo lo que le quedaba, para no tener que bajarlo a cuestas. Luego llegó la hora, y el teniente tocó el silbato, aunque a nadie se le habría escapado. Se oía el agua. Poco después sonó una tos al otro lado del barranco, muy cerca, y alguien preguntó a voces en punyabí de qué pueblo eran. «No contestéis», dijo el teniente. El sargento ya había ahuecado las manos. Gritó el nombre. Tras una pausa, la voz dijo que conocía el sitio, y que antes había allí una buena confitería."
+ },
+ "te_asia46.30.t": {
+  "en": "Cease-Fire",
+  "es": "Alto el fuego"
+ },
+ "te_asia46.31.a": {
+  "en": "Bring them out. Kashmir is lost.",
+  "es": "Sacadlos. Cachemira está perdida."
+ },
+ "te_asia46.31.b": {
+  "en": "Attack Pakistan. The road to Kashmir runs through Lahore.",
+  "es": "Atacad Pakistán. El camino a Cachemira pasa por Lahore."
+ },
+ "te_asia46.31.c": {
+  "en": "Fly in every man who can hold a rifle.",
+  "es": "Llevad en avión a todo hombre capaz de empuñar un fusil."
+ },
+ "te_asia46.31.d": {
+  "en": "We are losing Kashmir. The airfield is under fire, and Srinagar has been without light since the power station was taken. The general there says that he can hold the city for a week, or bring out his men and as many of the people as will come over the Banihal pass on foot. If we want to keep the state we would have to throw in everything that can be flown, or carry the war into Pakistan itself.",
+  "es": "Estamos perdiendo Cachemira. El aeródromo está bajo el fuego, y Srinagar está sin luz desde que tomaron la central eléctrica. El general destacado allí dice que puede resistir en la ciudad una semana, o sacar a sus hombres y a cuantos quieran acompañarlos a pie por el paso de Banihal. Si queremos conservar el estado, tendríamos que lanzar todo lo que pueda volar, o llevar la guerra al propio Pakistán."
+ },
+ "te_asia46.31.f": {
+  "en": "To headquarters, from the brigade at Srinagar. The population has started for the pass, with bedding. I have put a company at the bridge to keep the carts to the left. The hospital has asked me if it is to go or to stay, and I have no orders on the hospital. There is flour for nine days. The bank manager came with the state's silver in two ammunition boxes and asked for a receipt, and I gave him one. The enemy is three miles off and has the high ground on both sides. Request orders on the hospital by six o'clock.",
+  "es": "Al cuartel general, de la brigada en Srinagar. La población ha emprendido la marcha hacia el paso, con sus jergones. He puesto una compañía en el puente para que los carros vayan por la izquierda. El hospital me pregunta si ha de irse o quedarse, y no tengo órdenes sobre el hospital. Hay harina para nueve días. El director del banco ha venido con la plata del estado en dos cajas de munición y ha pedido un recibo, y se lo he dado. El enemigo está a tres millas y ocupa las alturas a ambos lados. Solicito órdenes sobre el hospital antes de las seis."
+ },
+ "te_asia46.31.t": {
+  "en": "The Road Out of Srinagar",
+  "es": "La salida de Srinagar"
+ },
+ "te_asia46.32.a": {
+  "en": "Send the men home for the planting.",
+  "es": "Mandad a los hombres a casa para la siembra."
+ },
+ "te_asia46.32.b": {
+  "en": "Keep the army where it is. This isn't over.",
+  "es": "Que el ejército siga donde está. Esto no ha terminado."
+ },
+ "te_asia46.32.d": {
+  "en": "The question of Kashmir is closed, and it has gone against us. The other side has the state. Our soldiers are back behind the old border, and there are refugees in every town within a day's walk of it.",
+  "es": "La cuestión de Cachemira está cerrada, y se ha resuelto en nuestra contra. El otro bando tiene el estado. Nuestros soldados han vuelto tras la antigua frontera, y hay refugiados en todas las ciudades a menos de un día a pie de ella."
+ },
+ "te_asia46.32.d_line": {
+  "en": "The shooting in Kashmir has stopped, and there is a line on the map where the two armies stood. Neither government calls it a border. Families have a cousin on the other side, or a field, and the officers on both sides are building shelters that will last more than one winter.",
+  "es": "Los disparos en Cachemira han cesado, y hay una línea en el mapa donde estaban los dos ejércitos. Ninguno de los dos gobiernos la llama frontera. Las familias tienen un primo al otro lado, o un campo, y los oficiales de ambos bandos construyen refugios que durarán más de un invierno."
+ },
+ "te_asia46.32.d_ours": {
+  "en": "The question of Kashmir is closed, and the state is ours. Our administrators are moving into the offices at Srinagar. The other side has not said that it accepts this, and its newspapers print maps that do not show it.",
+  "es": "La cuestión de Cachemira está cerrada, y el estado es nuestro. Nuestros administradores se están instalando en las oficinas de Srinagar. El otro bando no ha dicho que lo acepte, y sus periódicos publican mapas que no lo reflejan."
+ },
+ "te_asia46.32.d_vote_india": {
+  "en": "Kashmir has voted, and it has chosen India. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "es": "Cachemira ha votado, y ha elegido India. Las urnas se escrutaron ante observadores de ambos países, y el resultado fue en algunos distritos más ajustado de lo que cualquiera de los dos bandos esperaba."
+ },
+ "te_asia46.32.d_vote_pakistan": {
+  "en": "Kashmir has voted, and it has chosen Pakistan. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "es": "Cachemira ha votado, y ha elegido Pakistán. Las urnas se escrutaron ante observadores de ambos países, y el resultado fue en algunos distritos más ajustado de lo que cualquiera de los dos bandos esperaba."
+ },
+ "te_asia46.32.f": {
+  "en": "Heard at the bus stand in Sialkot and at the bus stand in Pathankot, in the same week.\\n\\n\\\"It used to be four hours to Jammu. I have been asked for a paper that my father never had.\\\"\\n\\n\\\"I am demobilized. I have a blanket, a tin of ghee and a letter to say that I am brave.\\\"\\n\\n\\\"They will want the schoolhouse for another year. It is full of sergeants.\\\"\\n\\n\\\"The apples came down this autumn. I do not ask from where.\\\"",
+  "es": "Oído en la parada de autobús de Sialkot y en la de Pathankot, la misma semana.\\n\\n«Antes a Jammu se tardaba cuatro horas. Ahora me piden un papel que mi padre nunca tuvo.»\\n\\n«Estoy desmovilizado. Tengo una manta, una lata de ghee y una carta que dice que soy valiente.»\\n\\n«Querrán la escuela un año más. Está llena de sargentos.»\\n\\n«Las manzanas bajaron este otoño. No pregunto de dónde.»"
+ },
+ "te_asia46.32.f_line": {
+  "en": "Items brought before the two local commanders at their Friday meeting on the bridge:\\n\\nThree goats, which crossed on Tuesday. Returned.\\nA schoolmaster, who crossed on Wednesday and had meant to. Not returned.\\nA complaint that the other side plays its loudspeaker during the evening prayer. The other side will turn it around.\\nLetters, one sack from each side, to be exchanged unread. Both commanders gave their word on it and both smiled.\\nThe mill wheel at Teetwal, which is on one bank while its millstones are on the other.",
+  "es": "Asuntos presentados ante los dos comandantes locales en su reunión de los viernes en el puente:\\n\\nTres cabras, que cruzaron el martes. Devueltas.\\nUn maestro de escuela, que cruzó el miércoles y tenía intención de hacerlo. No devuelto.\\nUna queja de que el otro lado pone su altavoz durante la oración de la tarde. El otro lado le dará la vuelta.\\nCartas, un saco de cada lado, para intercambiar sin leer. Los dos comandantes dieron su palabra y los dos sonrieron.\\nLa rueda del molino de Teetwal, que está en una orilla mientras sus muelas están en la otra."
+ },
+ "te_asia46.32.t": {
+  "en": "After Kashmir",
+  "es": "Después de Cachemira"
+ },
+ "te_asia46.33.a": {
+  "en": "Ask for a line, and save Gilgit.",
+  "es": "Pidamos una línea y salvemos Gilgit."
+ },
+ "te_asia46.33.b": {
+  "en": "It is over. Kashmir is India's.",
+  "es": "Se acabó. Cachemira es de India."
+ },
+ "te_asia46.33.c": {
+  "en": "Then it will be a real war, on the plains.",
+  "es": "Entonces será una guerra de verdad, en la llanura."
+ },
+ "te_asia46.33.d": {
+  "en": "We have lost the fight for Kashmir. The Indians hold the valley and Poonch, their light tanks have been over the high passes, and what is left of our side is a few thousand men around Gilgit and a road full of refugees. If we ask for a line now we may keep the far north, where the scouts went over to us by themselves. The army says that a full war could still turn it around. The finance minister has asked the army to say how.",
+  "es": "Hemos perdido la lucha por Cachemira. Los indios tienen el valle y Poonch, sus tanques ligeros han cruzado los altos pasos, y lo que queda de nuestro bando son unos pocos miles de hombres en torno a Gilgit y una carretera llena de refugiados. Si pedimos ahora una línea, quizá conservemos el extremo norte, donde los exploradores se pasaron a nuestro lado por su cuenta. El ejército dice que una guerra total aún podría darle la vuelta. El ministro de Hacienda ha pedido al ejército que diga cómo."
+ },
+ "te_asia46.33.f": {
+  "en": "Remarks heard in a refugee camp near Muzaffarabad.\\n\\n\\\"We were eleven when we left. I will not count today.\\\"\\n\\n\\\"The gentleman wrote our names and asked what we had owned. I told him about the walnut trees. He asked what they were worth. I said, to whom?\\\"\\n\\n\\\"There is milk for the ones under five. Mine was five last week, and I have told them that he is four.\\\"\\n\\n\\\"The tribesmen went home in our bus.\\\"\\n\\n\\\"I keep the key. It is a big iron one. It is heavy, and I keep it.\\\"",
+  "es": "Comentarios oídos en un campo de refugiados cerca de Muzaffarabad.\\n\\n«Éramos once al salir. Hoy no voy a contar.»\\n\\n«El caballero apuntó nuestros nombres y preguntó qué teníamos. Le hablé de los nogales. Preguntó cuánto valían. Le dije: ¿para quién?»\\n\\n«Hay leche para los menores de cinco años. El mío cumplió cinco la semana pasada, y les he dicho que tiene cuatro.»\\n\\n«Los de las tribus se volvieron a casa en nuestro autobús.»\\n\\n«Guardo la llave. Es grande, de hierro. Pesa, y la guardo.»"
+ },
+ "te_asia46.33.t": {
+  "en": "Back over the Passes",
+  "es": "De vuelta por los pasos"
+ },
+ "te_asia46.4.a": {
+  "en": "Buy the land and sell it to whoever plows it.",
+  "es": "Comprar la tierra y venderla a quien la ara."
+ },
+ "te_asia46.4.b": {
+  "en": "Cap the rents. That will do for now.",
+  "es": "Limitar las rentas. Con eso basta por ahora."
+ },
+ "te_asia46.4.c": {
+  "en": "Leave the land with the families who own it.",
+  "es": "Dejar la tierra a las familias que la poseen."
+ },
+ "te_asia46.4.d": {
+  "en": "Nearly half of our farmland is worked by tenants, who pay up to half of the rice they grow as rent. The Americans want the state to buy the land of every landlord who does not live beside it, and to sell it to the people who work it. The owners would be paid in bonds at last year's prices, and prices rise every month. The landlords' friends in parliament offer a law that caps the rent and leaves the land where it is.",
+  "es": "Casi la mitad de nuestras tierras de labor las trabajan arrendatarios, que pagan de renta hasta la mitad del arroz que cultivan. Los estadounidenses quieren que el Estado compre la tierra de todo propietario que no viva junto a ella y la venda a quienes la trabajan. A los dueños se les pagaría en bonos a los precios del año pasado, y los precios suben cada mes. Los amigos de los terratenientes en el Parlamento ofrecen una ley que limita la renta y deja la tierra donde está."
+ },
+ "te_asia46.4.f": {
+  "en": "\\\"I went to the temple, and the priest had the map of the village on the floor. All the fields. He had a red pencil for the ones that would be sold if the law comes. The master's son was there, and he sat down beside me on the mat, which I had not seen him do before. He asked me how the lower field drained. I have worked it for thirty-one years, and his father never asked me that. I said it drains badly at the north end and you have to open the ditch before the rains. He wrote it down. I think he wanted something to do with his hands.\\\"",
+  "es": "«Fui al templo, y el monje tenía el plano del pueblo en el suelo. Todos los campos. Tenía un lápiz rojo para los que se venderán si llega la ley. El hijo del amo estaba allí, y se sentó a mi lado en la estera, cosa que nunca le había visto hacer. Me preguntó cómo desaguaba el campo de abajo. Llevo treinta y un años trabajándolo, y su padre nunca me lo preguntó. Le dije que desagua mal por el extremo norte y que hay que abrir la zanja antes de las lluvias. Lo apuntó. Creo que quería hacer algo con las manos»."
+ },
+ "te_asia46.4.t": {
+  "en": "Land for the Tenants",
+  "es": "Tierra para los arrendatarios"
+ },
+ "te_asia46.40.a": {
+  "en": "Give him his year. Sign the standstill.",
+  "es": "Démosle su año. Firmemos el acuerdo de statu quo."
+ },
+ "te_asia46.40.b": {
+  "en": "He signs the accession now, like all the others.",
+  "es": "Que firme ya la adhesión, como todos los demás."
+ },
+ "te_asia46.40.c": {
+  "en": "Let him have his country, under our protection.",
+  "es": "Que tenga su país, bajo nuestra protección."
+ },
+ "te_asia46.40.d": {
+  "en": "The Nizam of Hyderabad is said to be the richest man in the world, and his state in the middle of our country is as large as many a kingdom. He is a Muslim, and most of his people are Hindus. He will not join India. He wants to be a country of his own, with an ambassador in London. His lawyers offer us a year in which everything stays as it is. A militia called the Razakars marches in his streets and says that the flag of Hyderabad will fly over Delhi one day.",
+  "es": "Se dice que el nizam de Hyderabad es el hombre más rico del mundo, y su estado, en mitad de nuestro país, es tan grande como muchos reinos. Él es musulmán, y la mayoría de su pueblo es hindú. No quiere unirse a India. Quiere ser un país por sí mismo, con un embajador en Londres. Sus abogados nos ofrecen un año en el que todo siga como está. Una milicia llamada los razakares desfila por sus calles y dice que la bandera de Hyderabad ondeará un día sobre Delhi."
+ },
+ "te_asia46.40.f": {
+  "en": "To the States Department, from our man in Hyderabad. I was received for eleven minutes. He wore a fez with a stain on it and a pair of slippers that I would not have given to a servant, and on the desk there was a lump the size of an egg under a sheet of newspaper. I am told that it is a diamond. I said what I had been told to say, that no part of India can be a foreign country. He replied that his house had ruled there since before Delhi was British, and asked if I would take tea. There was one cup. He drank it, and I left.",
+  "es": "Al Departamento de los Estados, de nuestro hombre en Hyderabad. Me recibió durante once minutos. Llevaba un fez con una mancha y unas zapatillas que yo no habría dado a un criado, y sobre el escritorio había un bulto del tamaño de un huevo bajo una hoja de periódico. Me dicen que es un diamante. Le dije lo que me habían mandado decir, que ninguna parte de India puede ser un país extranjero. Contestó que su casa gobernaba allí desde antes de que Delhi fuera británica, y me preguntó si quería té. Había una sola taza. Se lo bebió él, y me marché."
+ },
+ "te_asia46.40.t": {
+  "en": "His Exalted Highness",
+  "es": "Su Alteza Exaltada"
+ },
+ "te_asia46.41.a": {
+  "en": "Send in the army and call it a police action.",
+  "es": "Enviemos al ejército y llamémoslo acción policial."
+ },
+ "te_asia46.41.b": {
+  "en": "Close every road and railway, and wait.",
+  "es": "Cerremos todas las carreteras y vías, y esperemos."
+ },
+ "te_asia46.41.c": {
+  "en": "Tell him to put it to his people in a vote.",
+  "es": "Que lo someta a votación entre su pueblo."
+ },
+ "te_asia46.41.d": {
+  "en": "The standstill with Hyderabad has brought us nothing. The Nizam has lent money to Pakistan, bought rifles that arrive by night from Karachi, and taken his case to the United Nations. The Razakars burn villages that fly our flag, and in the east of the state the Communists have driven out the landlords and hand out their land. We have an armored division at Sholapur. The generals say that it would take them two weeks at the most. They have named the plan after the game of polo, since the Nizam has more polo grounds than anyone in India.",
+  "es": "El acuerdo de statu quo con Hyderabad no nos ha traído nada. El nizam ha prestado dinero a Pakistán, ha comprado fusiles que llegan de noche desde Karachi y ha llevado su caso a las Naciones Unidas. Los razakares queman aldeas que izan nuestra bandera, y en el este del estado los comunistas han expulsado a los terratenientes y reparten sus tierras. Tenemos una división acorazada en Sholapur. Los generales dicen que tardarían dos semanas como mucho. Han bautizado el plan con el nombre del juego del polo, pues el nizam tiene más campos de polo que nadie en India."
+ },
+ "te_asia46.41.e": {
+  "en": "Let the Nizam have his country, under our protection.",
+  "es": "Que el nizam tenga su país, bajo nuestra protección."
+ },
+ "te_asia46.41.f": {
+  "en": "\\\"My wife's brother came over the river with two buffalo and the clock. He says that the Razakars come for a subscription, and if you have paid they give you a receipt, and the next lot does not honor the receipt. He says that the other ones come at night, the red ones, and they give you your landlord's field, and in the morning the police come and ask who gave you that field. He asked me which country he is standing in. I said this is India. He said good, and could he have some tea, and he set the clock by ours. It was forty minutes different.\\\"",
+  "es": "«El hermano de mi mujer cruzó el río con dos búfalos y el reloj. Dice que los razakares vienen a por una cuota, y que si has pagado te dan un recibo, y los siguientes no respetan el recibo. Dice que los otros vienen de noche, los rojos, y te dan el campo de tu terrateniente, y por la mañana viene la policía y pregunta quién te ha dado ese campo. Me preguntó en qué país estaba pisando. Le dije que esto es India. Dijo que bien, que si podía tomar un té, y puso el reloj con nuestra hora. Había cuarenta minutos de diferencia.»"
+ },
+ "te_asia46.41.t": {
+  "en": "The Year Runs Out",
+  "es": "El año se acaba"
+ },
+ "te_asia46.42.a": {
+  "en": "File it. Printing it would start it all again.",
+  "es": "Archivadlo. Imprimirlo haría que todo volviera a empezar."
+ },
+ "te_asia46.42.b": {
+  "en": "Print it, and put the men on trial.",
+  "es": "Imprimidlo y juzgad a los culpables."
+ },
+ "te_asia46.42.c": {
+  "en": "Keep it to ourselves, and send seed, tents and doctors.",
+  "es": "Que quede entre nosotros, y enviad semillas, tiendas y médicos."
+ },
+ "te_asia46.42.d": {
+  "en": "Hyderabad fell to our army in five days, and the Nizam has said on the radio that he is glad. Since then letters have been coming in from the western districts. The prime minister sent a small mission of his own friends to look. They have come back and say that tens of thousands of Muslims were killed in the weeks afterward by their neighbors, and that in some places soldiers and policemen took part. Their report has not been printed. It is in one copy, on our table.",
+  "es": "Hyderabad cayó ante nuestro ejército en cinco días, y el nizam ha dicho por la radio que se alegra. Desde entonces llegan cartas de los distritos occidentales. El primer ministro envió a mirar una pequeña misión de amigos suyos. Han vuelto y dicen que decenas de miles de musulmanes fueron asesinados en las semanas siguientes por sus vecinos, y que en algunos lugares participaron soldados y policías. Su informe no se ha impreso. Hay un solo ejemplar, sobre nuestra mesa."
+ },
+ "te_asia46.42.f": {
+  "en": "From the mission's notebooks:\\n\\nAt the first village we asked for the headman, and a boy of fourteen came.\\nThe wells at three places are not to be used. We were told so by people who would not say why.\\nA police inspector gave us figures for his district. He then asked us to forget who had given them to us.\\nIn one town the Hindu cloth merchants had hidden four hundred people in their warehouse for nine days and fed them. They asked us to write that down as well, and we have.\\nWomen ask us where the men were taken. We have a list of names for this. It is on both sides of the paper.",
+  "es": "De los cuadernos de la misión:\\n\\nEn la primera aldea preguntamos por el jefe, y vino un muchacho de catorce años.\\nLos pozos de tres lugares no se pueden usar. Así nos lo dijo gente que no quiso decir por qué.\\nUn inspector de policía nos dio las cifras de su distrito. Luego nos pidió que olvidáramos quién nos las había dado.\\nEn una ciudad los comerciantes de telas hindúes habían escondido a cuatrocientas personas en su almacén durante nueve días y les habían dado de comer. Nos pidieron que eso también lo escribiéramos, y lo hemos hecho.\\nLas mujeres nos preguntan adónde se llevaron a los hombres. Tenemos una lista de nombres para esto. Está escrita por las dos caras del papel."
+ },
+ "te_asia46.42.t": {
+  "en": "Reports from the Districts",
+  "es": "Informes de los distritos"
+ },
+ "te_asia46.43.a": {
+  "en": "Clear the villages, and put the owners back.",
+  "es": "Limpiad las aldeas y devolved la tierra a sus dueños."
+ },
+ "te_asia46.43.b": {
+  "en": "Abolish the great estates. The tenants keep the fields.",
+  "es": "Abolid las grandes fincas. Los arrendatarios se quedan los campos."
+ },
+ "te_asia46.43.c": {
+  "en": "Pardon the rebels, and let their party stand for election.",
+  "es": "Perdonad a los rebeldes, y que su partido se presente a las elecciones."
+ },
+ "te_asia46.43.d": {
+  "en": "In Telangana, the eastern part of Hyderabad, tenants led by the Communists have thrown out the landlords and run the villages themselves. They have burned the records of debt and shared out about a million acres. Almost half of the land in the state used to belong to nobles who held it from the Nizam. The army wants to clear the forests village by village. The revenue officers say that people would come out by themselves if they could keep the fields.",
+  "es": "En Telangana, la parte oriental de Hyderabad, los arrendatarios dirigidos por los comunistas han echado a los terratenientes y gobiernan las aldeas por sí mismos. Han quemado los registros de deudas y repartido alrededor de un millón de acres. Casi la mitad de la tierra del estado pertenecía a nobles que la tenían del nizam. El ejército quiere limpiar los bosques aldea por aldea. Los funcionarios de Hacienda dicen que la gente saldría por sí sola si pudiera conservar los campos."
+ },
+ "te_asia46.43.f": {
+  "en": "The landlord's house had been a school for a year. On the wall of the best room somebody had drawn a cow with chalk and written the word for it underneath, and then a plow, and then a landlord, and the landlord was very like. The lieutenant looked at him. \\\"Who is the teacher here?\\\" An old woman said that the teacher had gone to the forest. \\\"When will she be back?\\\" \\\"That depends upon you,\\\" said the old woman. She had sat down on the step. She asked him if it was true that in Delhi they had made a law about the land, and he said that he had not heard of one yet.",
+  "es": "La casa del terrateniente llevaba un año siendo escuela. En la pared de la mejor habitación alguien había dibujado con tiza una vaca y escrito debajo la palabra, y luego un arado, y luego un terrateniente, y el terrateniente estaba muy logrado. El teniente lo miró. «¿Quién es aquí el maestro?» Una anciana dijo que la maestra se había ido al bosque. «¿Cuándo volverá?» «Eso depende de usted», dijo la anciana. Se había sentado en el escalón. Le preguntó si era verdad que en Delhi habían hecho una ley sobre la tierra, y él dijo que todavía no había oído hablar de ninguna."
+ },
+ "te_asia46.43.t": {
+  "en": "Three Thousand Villages",
+  "es": "Tres mil aldeas"
+ },
+ "te_asia46.44.a": {
+  "en": "Protest at the United Nations, in the strongest words.",
+  "es": "Protestemos ante las Naciones Unidas en los términos más enérgicos."
+ },
+ "te_asia46.44.b": {
+  "en": "If they may take Hyderabad, we may press on in Kashmir.",
+  "es": "Si ellos pueden tomar Hyderabad, nosotros podemos seguir en Cachemira."
+ },
+ "te_asia46.44.c": {
+  "en": "Lahore could be next. Give every village a home guard.",
+  "es": "Lahore podría ser la siguiente. Una guardia local para cada aldea."
+ },
+ "te_asia46.44.d": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that the same reasoning would give Kashmir to us.",
+  "es": "El ejército de India ha entrado en Hyderabad. Ha tardado cinco días. El estado del nizam había pedido ayuda a las Naciones Unidas, y el Consejo había dejado el asunto para la semana siguiente. Ante el alto comisionado indio en Karachi hay multitudes que quieren que marchemos. Hyderabad está a setecientas millas de nuestro soldado más cercano. Los juristas señalan que India lo ha tomado porque su población es hindú, quisiera lo que quisiera su gobernante, y que el mismo razonamiento nos daría Cachemira a nosotros."
+ },
+ "te_asia46.44.d_ours": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that by the same reasoning nobody can complain that Kashmir is ours.",
+  "es": "El ejército de India ha entrado en Hyderabad. Ha tardado cinco días. El estado del nizam había pedido ayuda a las Naciones Unidas, y el Consejo había dejado el asunto para la semana siguiente. Ante el alto comisionado indio en Karachi hay multitudes que quieren que marchemos. Hyderabad está a setecientas millas de nuestro soldado más cercano. Los juristas señalan que India lo ha tomado porque su población es hindú, quisiera lo que quisiera su gobernante, y que, por ese mismo razonamiento, nadie puede quejarse de que Cachemira sea nuestra."
+ },
+ "te_asia46.44.f": {
+  "en": "Remarks heard in the crowd on Victoria Road, Karachi.\\n\\n\\\"Five days. My brother's wedding was longer.\\\"\\n\\n\\\"The Nizam lent us money. My uncle is in the State Bank, and he says that it is still in London and that they will argue over it until we are all dead.\\\"\\n\\n\\\"What is a Nizam to me? I want to know who is watching Lahore.\\\"\\n\\n\\\"Somebody has brought stones. I have asked him to put them down. There are children here.\\\"",
+  "es": "Comentarios oídos entre la multitud en Victoria Road, Karachi.\\n\\n«Cinco días. La boda de mi hermano duró más.»\\n\\n«El nizam nos prestó dinero. Mi tío trabaja en el Banco Estatal, y dice que sigue en Londres y que discutirán sobre él hasta que estemos todos muertos.»\\n\\n«¿Qué me importa a mí un nizam? Lo que quiero saber es quién vigila Lahore.»\\n\\n«Alguien ha traído piedras. Le he pedido que las deje. Aquí hay niños.»"
+ },
+ "te_asia46.44.t": {
+  "en": "News from the Deccan",
+  "es": "Noticias del Decán"
+ },
+ "te_asia46.45.a": {
+  "en": "Accept. Let the trains in on Wednesday.",
+  "es": "Aceptemos. Que entren los trenes el miércoles."
+ },
+ "te_asia46.45.b": {
+  "en": "Too late. The army goes in.",
+  "es": "Demasiado tarde. Entra el ejército."
+ },
+ "te_asia46.45.d": {
+  "en": "For eight months nothing has gone into Hyderabad by road or rail except medicine. The Nizam has written to us in his own hand. He will join India if he may keep his title, his palaces and an allowance, and he has had the leader of the Razakars locked up as a sign of good will. There is hunger in the villages by now, and it was we who closed the roads. The army still has its plan and would rather have a victory.",
+  "es": "Desde hace ocho meses no entra en Hyderabad por carretera ni por tren nada salvo medicinas. El nizam nos ha escrito de su puño y letra. Se unirá a India si puede conservar su título, sus palacios y una asignación, y ha hecho encerrar al jefe de los razakares en señal de buena voluntad. A estas alturas hay hambre en las aldeas, y fuimos nosotros quienes cerramos las carreteras. El ejército todavía tiene su plan y preferiría una victoria."
+ },
+ "te_asia46.45.f": {
+  "en": "Terms proposed by His Exalted Highness, in his own hand and numbered by him:\\n\\nThe title, for his lifetime.\\nThe palaces, except those that leak.\\nAn allowance of five million rupees a year. This has been altered from four, and we think that he did it while the ink was wet.\\nThe salute of twenty-one guns, to be fired on his birthday at the state's expense.\\nHe asks that the trains be let in from Wednesday. He would be obliged for some cigarettes with the first one, of the cheap kind.",
+  "es": "Condiciones propuestas por Su Alteza Exaltada, de su puño y letra y numeradas por él:\\n\\nEl título, mientras viva.\\nLos palacios, salvo los que tengan goteras.\\nUna asignación de cinco millones de rupias al año. La cifra se ha corregido, antes decía cuatro, y creemos que lo hizo con la tinta aún fresca.\\nLa salva de veintiún cañonazos, que se disparará en su cumpleaños a expensas del estado.\\nPide que se deje entrar a los trenes a partir del miércoles. Agradecería unos cigarrillos en el primero, de los baratos."
+ },
+ "te_asia46.45.t": {
+  "en": "The Nizam Writes Again",
+  "es": "El nizam vuelve a escribir"
+ },
+ "te_asia46.5.a": {
+  "en": "Forbid it. The general will put it in writing.",
+  "es": "Prohibirla. El general lo pondrá por escrito."
+ },
+ "te_asia46.5.b": {
+  "en": "They have the right. Feed the cities by truck.",
+  "es": "Tienen derecho. Abastecer las ciudades con camiones."
+ },
+ "te_asia46.5.c": {
+  "en": "Tell the cabinet to find the money tonight.",
+  "es": "Decir al gabinete que encuentre el dinero esta noche."
+ },
+ "te_asia46.5.d": {
+  "en": "The unions of Japan have called a general strike. The railwaymen, the teachers, the post office and the clerks of the ministries would stop work together, more than two million people in all. Their wages buy less each week, and the cabinet has offered them a third of what they asked for. We gave them the right to strike ourselves. If the trains stop, the food we ship in will not reach the cities.",
+  "es": "Los sindicatos de Japón han convocado una huelga general. Los ferroviarios, los maestros, Correos y los oficinistas de los ministerios pararían a la vez, más de dos millones de personas en total. Sus sueldos compran menos cada semana, y el gabinete les ha ofrecido un tercio de lo que pedían. El derecho de huelga se lo dimos nosotros. Si los trenes se paran, los alimentos que traemos no llegarán a las ciudades."
+ },
+ "te_asia46.5.f": {
+  "en": "Items found on the desk of the railway workers' branch at Shinagawa:\\n\\nA list of the men who will put out the fires in the engines, with the hour for each shed.\\nA smaller list of the two trains that will run whatever happens. One is the rice train, and the other carries American mail.\\nA page of sums, showing a guard's monthly pay and what a sack of sweet potatoes costs. The sums have been done twice in different hands and agree.\\nAn envelope of coins for the families of men who are arrested.",
+  "es": "Objetos hallados sobre la mesa de la sección del sindicato ferroviario en Shinagawa:\\n\\nUna lista de los hombres que apagarán los fuegos de las locomotoras, con la hora para cada depósito.\\nUna lista más corta de los dos trenes que circularán pase lo que pase. Uno es el tren del arroz y el otro lleva el correo estadounidense.\\nUna hoja de cuentas, con la paga mensual de un guardafrenos y lo que cuesta un saco de boniatos. Las cuentas se han hecho dos veces con letras distintas y coinciden.\\nUn sobre con monedas para las familias de los que sean detenidos."
+ },
+ "te_asia46.5.t": {
+  "en": "Everybody Out on Saturday",
+  "es": "El sábado, todos fuera"
+ },
+ "te_asia46.50.a": {
+  "en": "Give the sultans back their thrones, in a federation.",
+  "es": "Devolvamos a los sultanes sus tronos, en una federación."
+ },
+ "te_asia46.50.b": {
+  "en": "Keep the union. Whoever is born there belongs there.",
+  "es": "Mantengamos la unión. Quien nace allí es de allí."
+ },
+ "te_asia46.50.c": {
+  "en": "Let them settle it themselves, and promise them a country.",
+  "es": "Que lo resuelvan entre ellos, y prometámosles un país."
+ },
+ "te_asia46.50.d": {
+  "en": "In April we joined the nine Malay states and two of our own settlements into one Malayan Union. The sultans signed away their thrones, and anyone born in the country may become a citizen, the Chinese and the Indians too. The Malays had not protested against anything for seventy years. Now their men wear white for mourning, their women are speaking at meetings, and the sultans stayed away when our governor was sworn in. They want the states and the rulers back. The Chinese, who did most of the fighting against Japan, are waiting to see if we keep our word to them.",
+  "es": "En abril unimos los nueve estados malayos y dos de nuestros propios asentamientos en una sola Unión Malaya. Los sultanes cedieron sus tronos, y cualquiera nacido en el país puede hacerse ciudadano, también los chinos y los indios. Los malayos no habían protestado por nada en setenta años. Ahora sus hombres visten de blanco en señal de luto, sus mujeres hablan en mítines, y los sultanes no asistieron a la jura de nuestro gobernador. Quieren que vuelvan los estados y los soberanos. Los chinos, que cargaron con la mayor parte de la lucha contra Japón, esperan a ver si cumplimos la palabra que les dimos."
+ },
+ "te_asia46.50.f": {
+  "en": "\\\"Seven days of white, they said, as for a death. My mother wore it, and she has never in her life gone out of the front gate without my father. She stood on a chair in the school at Batu Pahat and she spoke. I did not know that she had so much to say. She said that the Sultan had been asked to sign in one evening, with a pen that was handed to him, and that nobody had read it to him in Malay. My father held the chair. Afterward they walked home on two sides of the road, because he wanted to think.\\\"",
+  "es": "«Siete días de blanco, dijeron, como por un muerto. Mi madre se lo puso, y en toda su vida no había salido por la puerta de casa sin mi padre. Se subió a una silla en la escuela de Batu Pahat y habló. Yo no sabía que tuviera tanto que decir. Dijo que al sultán le habían pedido que firmara en una sola tarde, con una pluma que le pusieron en la mano, y que nadie le había leído el texto en malayo. Mi padre sujetaba la silla. Después volvieron a casa cada uno por un lado de la calle, porque él quería pensar.»"
+ },
+ "te_asia46.50.t": {
+  "en": "White Armbands",
+  "es": "Brazaletes blancos"
+ },
+ "te_asia46.51.a": {
+  "en": "Declare an emergency and send battalions.",
+  "es": "Declaremos una emergencia y enviemos batallones."
+ },
+ "te_asia46.51.b": {
+  "en": "Leave it to the police, and talk to the unions.",
+  "es": "Dejémoslo a la policía y hablemos con los sindicatos."
+ },
+ "te_asia46.51.c": {
+  "en": "Send every brigade that we can spare.",
+  "es": "Enviemos todas las brigadas de las que podamos prescindir."
+ },
+ "te_asia46.51.d": {
+  "en": "Three British planters were shot at their desks this morning near Sungai Siput. Strikes, fires and killings have gone on in Malaya for months, and the police now say that the Communist Party has taken its men into the jungle. We armed many of them ourselves in 1943 to fight the Japanese. Malaya's rubber and tin earn more dollars than anything else we sell. The planters want an emergency declared today. The insurers have told them not to call it a war, since the policies do not cover one.",
+  "es": "Esta mañana tres plantadores británicos han sido abatidos a tiros en sus escritorios cerca de Sungai Siput. Hace meses que se suceden en Malaya las huelgas, los incendios y los asesinatos, y la policía dice ahora que el Partido Comunista ha llevado a sus hombres a la jungla. A muchos de ellos los armamos nosotros mismos en 1943 para combatir a los japoneses. El caucho y el estaño de Malaya ganan más dólares que cualquier otra cosa que vendamos. Los plantadores quieren que se declare hoy una emergencia. Las aseguradoras les han dicho que no la llamen guerra, ya que las pólizas no cubren las guerras."
+ },
+ "te_asia46.51.f": {
+  "en": "Notice from the manager of an estate in Perak to his assistants:\\n\\nThe tappers' roll is to be called at six and not at half past five, when it is light enough to see who is there.\\nNo one is to ride the same track two mornings together.\\nThe wages will not be fetched from Ipoh on Fridays. The day will be told to you on the day.\\nThe revolver in the office safe is for whoever is in the office. Please learn how the catch works before you need it.\\nMrs. Tennant's tennis party will take place.",
+  "es": "Aviso del administrador de una plantación de Perak a sus ayudantes:\\n\\nLa lista de sangradores se pasará a las seis y no a las cinco y media, cuando haya luz suficiente para ver quién hay.\\nNadie recorrerá la misma pista dos mañanas seguidas.\\nLos jornales no se recogerán en Ipoh los viernes. El día se os comunicará el mismo día.\\nEl revólver de la caja fuerte de la oficina es para quien esté en la oficina. Aprended cómo funciona el seguro antes de que os haga falta.\\nEl torneo de tenis de la señora Tennant se celebrará."
+ },
+ "te_asia46.51.t": {
+  "en": "Three Planters at Sungai Siput",
+  "es": "Tres plantadores en Sungai Siput"
+ },
+ "te_asia46.52.a": {
+  "en": "They were shot trying to escape. That is the report.",
+  "es": "Les dispararon cuando intentaban escapar. Ese es el informe."
+ },
+ "te_asia46.52.b": {
+  "en": "Hold a public inquiry, and let the women speak.",
+  "es": "Abramos una investigación pública, y que hablen las mujeres."
+ },
+ "te_asia46.52.c": {
+  "en": "Pay the families, and say as little as we can.",
+  "es": "Paguemos a las familias y digamos lo menos posible."
+ },
+ "te_asia46.52.d": {
+  "en": "A patrol of the Scots Guards has shot twenty-four Chinese rubber tappers in a village called Batang Kali. The first report said that they were bandits who tried to escape. No weapon was found. The village has been burned. The women, who were put on a truck before the shooting, say that the men had been locked up in one hut all night. The high commissioner's lawyers advise that nothing be said that would make soldiers think twice.",
+  "es": "Una patrulla de la Guardia Escocesa ha matado a tiros a veinticuatro sangradores de caucho chinos en una aldea llamada Batang Kali. El primer informe decía que eran bandidos que intentaron escapar. No se encontró ningún arma. La aldea ha sido incendiada. Las mujeres, a las que subieron a un camión antes de los disparos, dicen que los hombres habían pasado toda la noche encerrados en una choza. Los juristas del alto comisionado aconsejan no decir nada que haga que los soldados se lo piensen dos veces."
+ },
+ "te_asia46.52.f": {
+  "en": "Statement of a tapper's wife, taken in Cantonese and read back to her: \\\"They were young. One of them gave my small one a biscuit. They asked us about the men in the jungle, and we said that we sell them nothing. In the morning they told us to get onto the lorry with what we could hold. I held the child and the lamp. The lorry went a little way, and then we heard it. The driver did not stop. I went back after a week with my brother, and I knew him by his belt. Please write that he had been paid on the Saturday and that the money was in the belt.\\\"",
+  "es": "Declaración de la esposa de un sangrador, tomada en cantonés y leída de vuelta: «Eran jóvenes. Uno de ellos dio una galleta a mi pequeño. Nos preguntaron por los hombres de la jungla, y dijimos que no les vendemos nada. Por la mañana nos dijeron que subiéramos al camión con lo que pudiéramos llevar. Yo llevaba al niño y la lámpara. El camión avanzó un poco, y entonces lo oímos. El conductor no paró. Volví una semana después con mi hermano, y lo reconocí por el cinturón. Por favor, escriban que había cobrado el sábado y que el dinero estaba en el cinturón.»"
+ },
+ "te_asia46.52.t": {
+  "en": "Batang Kali",
+  "es": "Batang Kali"
+ },
+ "te_asia46.53.a": {
+  "en": "Move them all, and put up the wire.",
+  "es": "Trasladadlos a todos y levantad las alambradas."
+ },
+ "te_asia46.53.b": {
+  "en": "Move them, with land titles, a clinic and a school.",
+  "es": "Trasladadlos, con títulos de propiedad, una clínica y una escuela."
+ },
+ "te_asia46.53.c": {
+  "en": "Leave them be, and send more patrols.",
+  "es": "Dejadlos tranquilos y enviad más patrullas."
+ },
+ "te_asia46.53.d": {
+  "en": "Half a million Chinese live along the edge of Malaya's jungle on land that they have no title to. The guerrillas take rice, money and recruits from them, by asking or by other means. General Briggs wants to move all of them, within two years, into new villages with wire, lights and a police post, so that the men in the jungle have nobody to ask. It has never been tried on this scale. The villages could be camps, or they could be villages, and the second costs three times as much.",
+  "es": "Medio millón de chinos viven en los márgenes de la jungla de Malaya en tierras sobre las que no tienen ningún título. Los guerrilleros obtienen de ellos arroz, dinero y reclutas, pidiéndolos o por otros medios. El general Briggs quiere trasladarlos a todos, en dos años, a aldeas nuevas con alambradas, luz y un puesto de policía, para que los hombres de la jungla no tengan a quién pedir. Nunca se ha intentado a esta escala. Las aldeas podrían ser campos de internamiento, o podrían ser aldeas, y lo segundo cuesta el triple."
+ },
+ "te_asia46.53.f": {
+  "en": "Dear Margaret, we did our first one on Tuesday, four hundred people. The lorries came out of the mist at five, and an officer read a paper to them in the wrong kind of Chinese. They were very quick. One old boy took his roof with him. Everyone has a number on a stick to show them where to build, and by dark there were fires at most of the sticks and somebody was frying something. A woman pulled my sleeve and walked me along to the wire and pointed at her pepper vines, two miles away on the hill. I said that she could go in daylight. I don't know if she can. I have written to ask.",
+  "es": "Querida Margaret: el martes hicimos la primera, cuatrocientas personas. Los camiones salieron de la niebla a las cinco, y un oficial les leyó un papel en el chino que no era. Fueron muy rápidos. Un viejo se llevó el tejado. Cada uno tiene un número en un palo que le indica dónde construir, y al anochecer había hogueras junto a casi todos los palos y alguien estaba friendo algo. Una mujer me tiró de la manga, me llevó hasta la alambrada y señaló sus pimenteros, a dos millas de allí, en la colina. Le dije que podría ir de día. No sé si puede. He escrito para preguntarlo."
+ },
+ "te_asia46.53.t": {
+  "en": "General Briggs's Plan",
+  "es": "El plan del general Briggs"
+ },
+ "te_asia46.54.a": {
+  "en": "Send one general, with the army and the government under him.",
+  "es": "Enviemos un general, con el ejército y el gobierno bajo su mando."
+ },
+ "te_asia46.54.b": {
+  "en": "Send a civilian, with citizenship for the Chinese in his bag.",
+  "es": "Enviemos un civil, con la ciudadanía para los chinos en la cartera."
+ },
+ "te_asia46.54.c": {
+  "en": "It isn't worth it. Start bringing battalions home.",
+  "es": "No vale la pena. Empecemos a traer batallones a casa."
+ },
+ "te_asia46.54.d": {
+  "en": "The high commissioner of Malaya was on his way up to Fraser's Hill for the weekend when his car was ambushed at a bend. He got out, shut the door on his wife, and walked toward the guns, so that they would fire at him and not at the car. He is dead. The police, the army and the civil government in Kuala Lumpur each blame one another. The planters say that nobody is in charge. The colonial secretary asks who is to go out next, and with what powers.",
+  "es": "El alto comisionado de Malaya subía a Fraser's Hill a pasar el fin de semana cuando su coche cayó en una emboscada en una curva. Se bajó, cerró la puerta dejando dentro a su mujer y caminó hacia las armas, para que le dispararan a él y no al coche. Ha muerto. La policía, el ejército y el gobierno civil de Kuala Lumpur se culpan unos a otros. Los plantadores dicen que no hay nadie al mando. El secretario de Colonias pregunta a quién enviar ahora, y con qué poderes."
+ },
+ "te_asia46.54.f": {
+  "en": "From the inquiry into the ambush:\\n\\nThe armored car that should have followed had stopped with the wireless van, which had boiled over.\\nThe party of guerrillas had waited two days for any convoy. They had not known who was in this one.\\nThirty-five holes were counted in the Rolls-Royce. The rear seat had none.\\nIt was usual to fly a flag on the car. It was flying.\\nThe post for his successor has been offered to two men, and both have asked for a week.",
+  "es": "De la investigación sobre la emboscada:\\n\\nEl coche blindado que debía ir detrás se había detenido junto a la furgoneta de radio, cuyo motor hervía.\\nEl grupo de guerrilleros llevaba dos días esperando un convoy, el que fuera. No sabían quién iba en este.\\nSe contaron treinta y cinco agujeros en el Rolls-Royce. El asiento trasero no tenía ninguno.\\nEra costumbre llevar un banderín en el coche. Ondeaba.\\nEl puesto de sucesor se ha ofrecido a dos hombres, y los dos han pedido una semana."
+ },
+ "te_asia46.54.t": {
+  "en": "The Road to Fraser's Hill",
+  "es": "La carretera de Fraser's Hill"
+ },
+ "te_asia46.55.a": {
+  "en": "Half the rice, and two hours a day to buy it.",
+  "es": "La mitad de arroz, y dos horas al día para comprarlo."
+ },
+ "te_asia46.55.b": {
+  "en": "Citizenship for everyone who was born there.",
+  "es": "La ciudadanía para todos los nacidos allí."
+ },
+ "te_asia46.55.c": {
+  "en": "Offer good money for good information.",
+  "es": "Ofrezcamos buen dinero por buena información."
+ },
+ "te_asia46.55.d": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. Another is to give the Chinese born in Malaya its citizenship, so that they have something to lose by keeping silent. The police would sooner pay.",
+  "es": "Los guerrilleros han tendido una emboscada a una cuadrilla de reparación a las afueras de Tanjong Malim y han matado a doce hombres. Es el quinto ataque allí en tres meses, y nadie en el pueblo ha visto ni oído nada. Una propuesta es obligar a todos a quedarse en casa veintidós horas al día, reducir a la mitad la ración de arroz y enviar a cada hogar una hoja de papel en la que pueda escribir lo que sabe sin firmar. Otra es dar la ciudadanía a los chinos nacidos en Malaya, para que tengan algo que perder si callan. La policía preferiría pagar."
+ },
+ "te_asia46.55.d_citizens": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. The Chinese born in Malaya have their citizenship now, but in this town it has loosened nobody's tongue. The police would sooner pay for what people know.",
+  "es": "Los guerrilleros han tendido una emboscada a una cuadrilla de reparación a las afueras de Tanjong Malim y han matado a doce hombres. Es el quinto ataque allí en tres meses, y nadie en el pueblo ha visto ni oído nada. Una propuesta es obligar a todos a quedarse en casa veintidós horas al día, reducir a la mitad la ración de arroz y enviar a cada hogar una hoja de papel en la que pueda escribir lo que sabe sin firmar. Los chinos nacidos en Malaya ya tienen su ciudadanía, pero en este pueblo no le ha soltado la lengua a nadie. La policía preferiría pagar por lo que la gente sabe."
+ },
+ "te_asia46.55.f": {
+  "en": "Boxes for the use of the town, as ordered from the public works carpenter at Tanjong Malim, if the order is confirmed:\\n\\nSix, in teak, with a slot that takes one folded sheet and will not take a hand.\\nLocks, each different. One key for each lock, and all the keys to one officer.\\nNo number, mark or color on the box that shows which street it is for.\\nThe schoolmaster has been asked what people will write with. Most of them own no pencil, and one that was given out by the police would be a joke.\\nThe carpenter is from the town. He says that he knows nothing, and that the boxes will be ready on Friday.",
+  "es": "Buzones para uso del pueblo, tal como se han encargado al carpintero de obras públicas de Tanjong Malim, si se confirma el encargo:\\n\\nSeis, de teca, con una ranura que admita una hoja doblada y no admita una mano.\\nCerraduras, todas distintas. Una llave por cerradura, y todas las llaves en poder de un solo oficial.\\nNingún número, marca o color en el buzón que indique a qué calle corresponde.\\nSe ha preguntado al maestro con qué va a escribir la gente. La mayoría no tiene lápiz, y uno repartido por la policía sería una broma.\\nEl carpintero es del pueblo. Dice que no sabe nada, y que los buzones estarán listos el viernes."
+ },
+ "te_asia46.55.t": {
+  "en": "The Town That Would Not Talk",
+  "es": "El pueblo que no quería hablar"
+ },
+ "te_asia46.56.a": {
+  "en": "Ministers of their own now, and independence in two years.",
+  "es": "Ministros propios ya, e independencia dentro de dos años."
+ },
+ "te_asia46.56.b": {
+  "en": "They won. Give them their country this month.",
+  "es": "Han ganado. Démosles su país este mismo mes."
+ },
+ "te_asia46.56.c": {
+  "en": "When the fighting is over, and not before.",
+  "es": "Cuando termine la lucha, y no antes."
+ },
+ "te_asia46.56.d": {
+  "en": "Malaya has voted for the first time, and an alliance of the Malay, Chinese and Indian parties has won all but one of the elected seats. Its leader is Tunku Abdul Rahman, a sultan's son who failed his law examinations in London for years and enjoyed himself there. He now wants a date for independence, and says that a country with a date would have no use for men in the jungle. Our companies own most of the tin and much of the rubber.",
+  "es": "Malaya ha votado por primera vez, y una alianza de los partidos malayo, chino e indio ha ganado todos los escaños electos menos uno. Su líder es Tunku Abdul Rahman, hijo de un sultán, que pasó años suspendiendo sus exámenes de Derecho en Londres y divirtiéndose allí. Ahora quiere una fecha para la independencia, y dice que a un país con fecha no le harían falta hombres en la jungla. Nuestras compañías poseen casi todo el estaño y buena parte del caucho."
+ },
+ "te_asia46.56.d_again": {
+  "en": "We told Malaya's ministers that they would have a date for independence when the Emergency was over, and it is over. Tunku Abdul Rahman has come to London to remind us. His alliance of the Malay, Chinese and Indian parties won all but one of the elected seats, and he says that his voters have been patient. Our companies still own most of the tin and much of the rubber.",
+  "es": "Dijimos a los ministros de Malaya que tendrían una fecha para la independencia cuando terminara la Emergencia, y ha terminado. Tunku Abdul Rahman ha venido a Londres a recordárnoslo. Su alianza de los partidos malayo, chino e indio ganó todos los escaños electos menos uno, y dice que sus votantes han sido pacientes. Nuestras compañías siguen poseyendo casi todo el estaño y buena parte del caucho."
+ },
+ "te_asia46.56.e": {
+  "en": "No. Malaya stays British.",
+  "es": "No. Malaya sigue siendo británica."
+ },
+ "te_asia46.56.f": {
+  "en": "Remarks heard on the night of the count at the Selangor Club and outside it.\\n\\n\\\"He plays a decent hand of poker. One could do worse.\\\"\\n\\n\\\"I voted. My thumb is still blue. I am showing it to everybody.\\\"\\n\\n\\\"Four years, they say. My father-in-law said four years in 1946, but he was talking about the drains.\\\"\\n\\n\\\"What becomes of my pension?\\\"\\n\\n\\\"They have three parties in one car, and they haven't hit a tree yet.\\\"",
+  "es": "Comentarios oídos la noche del recuento en el Selangor Club y a sus puertas.\\n\\n«Juega al póquer con decencia. Podría ser peor.»\\n\\n«He votado. Todavía tengo el pulgar azul. Se lo enseño a todo el mundo.»\\n\\n«Cuatro años, dicen. Mi suegro dijo cuatro años en 1946, pero hablaba del alcantarillado.»\\n\\n«¿Qué va a ser de mi pensión?»\\n\\n«Van tres partidos en un solo coche, y todavía no se han estrellado contra un árbol.»"
+ },
+ "te_asia46.56.f_again": {
+  "en": "The delegation had been told to bring overcoats, and one of its members had borrowed his from a taller man. They waited in a corridor under a painting of a sea battle. A messenger came by with a coal scuttle and asked if they were for the Minister.\\n\\n\\\"We were told to come back when it was finished,\\\" said the man in the long coat.\\n\\n\\\"When what was finished, sir?\\\"\\n\\n\\\"The war. It is finished.\\\"\\n\\nThe messenger thought about it, put down the scuttle and went to see if there were more chairs.",
+  "es": "A la delegación se le había dicho que llevara abrigos, y uno de sus miembros había pedido prestado el suyo a un hombre más alto. Esperaban en un pasillo bajo un cuadro de una batalla naval. Un ordenanza pasó con un cubo de carbón y preguntó si venían a ver al ministro.\\n\\n—Nos dijeron que volviéramos cuando hubiera terminado —dijo el del abrigo largo.\\n\\n—¿Cuando hubiera terminado el qué, señor?\\n\\n—La guerra. Ha terminado.\\n\\nEl ordenanza lo pensó, dejó el cubo y fue a ver si había más sillas."
+ },
+ "te_asia46.56.t": {
+  "en": "Fifty-One Seats of Fifty-Two",
+  "es": "Cincuenta y un escaños de cincuenta y dos"
+ },
+ "te_asia46.56.t_again": {
+  "en": "The Fighting Is Over",
+  "es": "La lucha ha terminado"
+ },
+ "te_asia46.57.a": {
+  "en": "No party and no pardon without questions. Take him back.",
+  "es": "Ni partido ni perdón sin interrogatorios. Devolvedlo."
+ },
+ "te_asia46.57.b": {
+  "en": "Let them come out, and let them stand for election.",
+  "es": "Que salgan, y que se presenten a las elecciones."
+ },
+ "te_asia46.57.c": {
+  "en": "Arrest him at the edge of the jungle.",
+  "es": "Detenedlo al borde de la jungla."
+ },
+ "te_asia46.57.d": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and the British gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "es": "Chin Peng ha salido de la jungla para hablar. Dirige a los comunistas de Malaya desde que el anterior secretario se fugó con los fondos, y los británicos le dieron una medalla en 1945. Cada mes tiene menos hombres, y pasan hambre. Depondrá las armas si su partido puede ser legal y su gente puede volver a casa sin ser interrogada. La amnistía que se ofrece no permite ninguna de las dos cosas. Ha venido con la promesa de un salvoconducto, y hay cuatrocientos policías alrededor de la escuela."
+ },
+ "te_asia46.57.d_gbr": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and we gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "es": "Chin Peng ha salido de la jungla para hablar. Dirige a los comunistas de Malaya desde que el anterior secretario se fugó con los fondos, y le dimos una medalla en 1945. Cada mes tiene menos hombres, y pasan hambre. Depondrá las armas si su partido puede ser legal y su gente puede volver a casa sin ser interrogada. La amnistía que se ofrece no permite ninguna de las dos cosas. Ha venido con la promesa de un salvoconducto, y hay cuatrocientos policías alrededor de la escuela."
+ },
+ "te_asia46.57.f": {
+  "en": "They had put a blue cloth over the school tables. He wore a khaki shirt that someone had ironed badly and drank his orange squash in one go, and the major who had been in the jungle with him in the war pushed over his own glass. \\\"You have got thin, John,\\\" he said. \\\"You have got fat,\\\" said Chin Peng. They talked about a man called Itu, who had died. Then the door opened and the ministers came in, and everybody stood. \\\"Is it to be in English?\\\" somebody asked. It was, and he spoke slowly and corrected himself. By four o'clock they had come to the word surrender, and they did not get past it.",
+  "es": "Habían puesto un paño azul sobre los pupitres. Él llevaba una camisa caqui que alguien había planchado mal y se bebió la naranjada de un trago, y el comandante que había estado con él en la jungla durante la guerra le acercó su propio vaso. «Te has quedado flaco, John», dijo. «Tú has engordado», dijo Chin Peng. Hablaron de un hombre llamado Itu, que había muerto. Luego se abrió la puerta y entraron los ministros, y todos se pusieron en pie. «¿Va a ser en inglés?», preguntó alguien. Lo fue, y él habló despacio y se corregía. Hacia las cuatro habían llegado a la palabra rendición, y no pasaron de ella."
+ },
+ "te_asia46.57.t": {
+  "en": "Tea at Baling",
+  "es": "Té en Baling"
+ },
+ "te_asia46.58.a": {
+  "en": "It is over. Let them have it.",
+  "es": "Se acabó. Que se la queden."
+ },
+ "te_asia46.58.b": {
+  "en": "Send everything, once, and hold on.",
+  "es": "Enviemos todo, una sola vez, y resistamos."
+ },
+ "te_asia46.58.c": {
+  "en": "Talk to them, and give them places in the government.",
+  "es": "Hablemos con ellos y démosles puestos en el gobierno."
+ },
+ "te_asia46.58.d": {
+  "en": "The government of Malaya now holds the big towns, the railway by daylight and not much else. The estates have been abandoned one after another, and the tin dredges stand still. The police no longer answer from a third of their posts. The commanders say that they could hold on if they had everything that can be spared from elsewhere, and that this will not work a second time. The guerrillas have let it be known that they would talk, and that they would expect to be ministers.",
+  "es": "El gobierno de Malaya conserva ahora las grandes ciudades, el ferrocarril de día y poco más. Las plantaciones se han ido abandonando una tras otra, y las dragas de estaño están paradas. La policía ya no responde desde un tercio de sus puestos. Los comandantes dicen que podrían resistir si tuvieran todo aquello de lo que se pueda prescindir en otras partes, y que esto no funcionará una segunda vez. Los guerrilleros han hecho saber que hablarían, y que esperarían ser ministros."
+ },
+ "te_asia46.58.f": {
+  "en": "Last entries in the station book at Kuala Kubu:\\n\\n0610. Mail for Ipoh not arrived.\\n0800. Ipoh asks where the mail is.\\n1115. Line dead north of us.\\n1300. Two hundred people on the platform for Kuala Lumpur. Have told them there is no train. They are staying.\\n1540. A train. It is the armored one, and it has no driver for the return. Mr. Pillai says that he drove a sugar engine once.\\n1605. Left with all aboard. Points set, lamps out, key under the usual stone.",
+  "es": "Últimas anotaciones del libro de la estación de Kuala Kubu:\\n\\n0610. Correo para Ipoh no ha llegado.\\n0800. Ipoh pregunta dónde está el correo.\\n1115. Línea muerta al norte de nosotros.\\n1300. Doscientas personas en el andén para Kuala Lumpur. Les he dicho que no hay tren. Se quedan.\\n1540. Un tren. Es el blindado, y no tiene maquinista para la vuelta. El señor Pillai dice que una vez condujo una locomotora de azúcar.\\n1605. Salimos con todos a bordo. Agujas puestas, lámparas apagadas, llave bajo la piedra de siempre."
+ },
+ "te_asia46.58.t": {
+  "en": "The Roads Are Cut",
+  "es": "Las carreteras están cortadas"
+ },
+ "te_asia46.59.a": {
+  "en": "End the Emergency tonight, curfew, passes and all.",
+  "es": "Acabemos con la Emergencia esta noche, toque de queda, pases y todo."
+ },
+ "te_asia46.59.b": {
+  "en": "Keep the emergency laws. We may need them.",
+  "es": "Mantengamos las leyes de emergencia. Puede que las necesitemos."
+ },
+ "te_asia46.59.d": {
+  "en": "The guerrillas in Malaya are beaten. A few hundred are left in the hills on the border with Siam, and their last large unit has come out of the swamps of Johore with its hands up. Most of the country is marked white on the police maps, which means no curfew and no rationing. The laws of the Emergency still let a man be held for two years without a trial. The police would like to keep them for a while.",
+  "es": "Los guerrilleros de Malaya están derrotados. Quedan unos pocos centenares en las colinas de la frontera con Siam, y su última gran unidad ha salido de los pantanos de Johor con las manos en alto. La mayor parte del país está marcada en blanco en los mapas de la policía, lo que significa sin toque de queda ni racionamiento. Las leyes de la Emergencia siguen permitiendo retener a un hombre dos años sin juicio. La policía querría conservarlas una temporada."
+ },
+ "te_asia46.59.f": {
+  "en": "\\\"I sold them rice. I may say it now, I suppose. Four years. They came to the wire at the corner where the lamp was broken, and I pushed it through in a bicycle tube. It wasn't politics. One of them was my cousin's boy, and the other had a gun. The lamp was mended, and then I stopped. Last week they took the wire down, and the men who took it down gave it to anyone who wanted it, for the chickens. So I have got the same wire. It goes around my chickens. The boy came out in March. He is very yellow, and he will not sleep under a roof.\\\"",
+  "es": "«Les vendía arroz. Ahora ya puedo decirlo, supongo. Cuatro años. Venían a la alambrada, en la esquina donde estaba rota la farola, y yo lo pasaba metido en una cámara de bicicleta. No era política. Uno era el chico de mi primo, y el otro llevaba un arma. Arreglaron la farola, y entonces lo dejé. La semana pasada quitaron la alambrada, y los que la quitaron se la daban a quien la quisiera, para las gallinas. Así que tengo la misma alambrada. Rodea a mis gallinas. El chico salió en marzo. Está muy amarillo, y no quiere dormir bajo techo.»"
+ },
+ "te_asia46.59.t": {
+  "en": "White Areas",
+  "es": "Zonas blancas"
+ },
+ "te_asia46.6.a": {
+  "en": "Hold an election this spring, and let them vote on us.",
+  "es": "Celebrar elecciones esta primavera y que nos juzguen en las urnas."
+ },
+ "te_asia46.6.b": {
+  "en": "The companies may let the organizers go.",
+  "es": "Que las empresas puedan echar a los organizadores."
+ },
+ "te_asia46.6.c": {
+  "en": "Give each works a council where both sides sit.",
+  "es": "Dar a cada fábrica un comité donde se sienten ambas partes."
+ },
+ "te_asia46.6.d": {
+  "en": "The Americans have forbidden the general strike a few hours before it was to begin. The head of the strike committee was taken to the radio station and read out the order himself. He was in tears, and he ended by telling the workers to take one step back and two forward. The trains are running this morning. The unions blame the cabinet, and the employers think that the moment has come to be rid of the organizers.",
+  "es": "Los estadounidenses han prohibido la huelga general pocas horas antes de que empezara. Al jefe del comité de huelga lo llevaron a la emisora y leyó él mismo la orden. Lloraba, y terminó diciendo a los trabajadores que dieran un paso atrás y dos adelante. Los trenes circulan esta mañana. Los sindicatos culpan al gabinete, y los patronos creen que ha llegado el momento de librarse de los organizadores."
+ },
+ "te_asia46.6.f": {
+  "en": "\\\"I was in the shed with my hand on the rake, and somebody shouted to be quiet for the radio. It was his voice, but he sounded as if he had a cold. When he said the word obey, old Mori took off his cap and put it on again. Nobody said anything about it. Then the foreman looked at the clock, and it was twenty to ten, and the Osaka goods was due out at ten. So we built the fire up again. It takes three hours to do it properly. We did it in the time we had.\\\"",
+  "es": "«Estaba en el depósito con la mano en el hurgón, y alguien gritó que nos calláramos para oír la radio. Era su voz, pero sonaba como si estuviera resfriado. Cuando dijo la palabra obedecer, el viejo Mori se quitó la gorra y se la volvió a poner. Nadie comentó nada. Entonces el capataz miró el reloj, eran las diez menos veinte, y el mercancías de Osaka tenía que salir a las diez. Así que volvimos a avivar el fuego. Hacerlo como es debido lleva tres horas. Lo hicimos en el tiempo que teníamos»."
+ },
+ "te_asia46.6.t": {
+  "en": "One Step Back",
+  "es": "Un paso atrás"
+ },
+ "te_asia46.60.a": {
+  "en": "One people. Three parties will share the government.",
+  "es": "Un pueblo. Tres partidos compartirán el gobierno."
+ },
+ "te_asia46.60.b": {
+  "en": "The land was Malay first, and the law will say so.",
+  "es": "La tierra fue primero malaya, y la ley lo dirá."
+ },
+ "te_asia46.60.c": {
+  "en": "Land for the landless. Clear the jungle and plant it.",
+  "es": "Tierra para los que no la tienen. Despejad la jungla y plantad."
+ },
+ "te_asia46.60.d": {
+  "en": "Malaya is independent. Seven times this morning the prime minister called out the word for freedom, and seven times the crowd called it back. The country lives by rubber and tin, whose prices are set in London and New York. A little more than two in five of its people are Malays and about as many are Chinese, and the constitution has to say who may own land, who may join the civil service and which language goes on the stamps.",
+  "es": "Malaya es independiente. Siete veces ha gritado esta mañana el primer ministro la palabra que significa libertad, y siete veces la multitud se la ha devuelto. El país vive del caucho y del estaño, cuyos precios se fijan en Londres y en Nueva York. Algo más de dos de cada cinco habitantes son malayos y más o menos otros tantos son chinos, y la constitución tiene que decir quién puede poseer tierras, quién puede entrar en el funcionariado y en qué lengua van los sellos."
+ },
+ "te_asia46.60.f": {
+  "en": "It had rained since four in the morning, and the grass of the new stadium was under water. The band had been told to play whatever happened. A boy of nine was sitting on his uncle's shoulders with a paper flag, and the red had run into the white. \\\"How many times is he going to shout it?\\\" he asked. \\\"I don't know,\\\" said his uncle. \\\"Until they are sure.\\\" The man in front of them wore a songkok wrapped in a plastic bag. He turned around to say that it would be seven. He had been at the rehearsal, he said, and it had been seven there too, but nobody had answered.",
+  "es": "Llovía desde las cuatro de la mañana, y la hierba del estadio nuevo estaba bajo el agua. A la banda le habían dicho que tocara pasara lo que pasara. Un niño de nueve años iba sentado sobre los hombros de su tío con una banderita de papel, y el rojo había desteñido sobre el blanco. «¿Cuántas veces lo va a gritar?», preguntó. «No lo sé —dijo su tío—. Hasta que estén seguros.» El hombre de delante llevaba un songkok envuelto en una bolsa de plástico. Se volvió para decir que serían siete. Había estado en el ensayo, dijo, y allí también habían sido siete, pero nadie había contestado."
+ },
+ "te_asia46.60.t": {
+  "en": "Merdeka",
+  "es": "Merdeka"
+ },
+ "te_asia46.7.a": {
+  "en": "Get the factories going. Japan should be our workshop in Asia.",
+  "es": "Poner en marcha las fábricas. Japón debe ser nuestro taller en Asia."
+ },
+ "te_asia46.7.b": {
+  "en": "Finish what we began, and break up the trusts.",
+  "es": "Terminar lo que empezamos y disolver los trusts."
+ },
+ "te_asia46.7.c": {
+  "en": "Neither. It is time to make peace and go home.",
+  "es": "Ni lo uno ni lo otro. Es hora de firmar la paz e irnos a casa."
+ },
+ "te_asia46.7.d": {
+  "en": "We came to Japan to take away its power to make war, and to break up the great companies that had supplied it. That has cost us a grant of food and raw material every year, and Japan still cannot pay its way. The planning staff at the State Department want to stop breaking companies up and to get the factories going, so that Japan can stand on its own against the Soviet Union. The officers who wrote the reforms say that we would be putting the old owners back in their chairs.",
+  "es": "Vinimos a Japón para quitarle la capacidad de hacer la guerra y para desmantelar las grandes compañías que la habían abastecido. Eso nos ha costado cada año una subvención en alimentos y materias primas, y Japón sigue sin poder mantenerse. El personal de planificación del Departamento de Estado quiere dejar de trocear empresas y poner en marcha las fábricas, para que Japón pueda valerse por sí mismo frente a la Unión Soviética. Los oficiales que escribieron las reformas dicen que estaríamos devolviendo sus sillones a los antiguos dueños."
+ },
+ "te_asia46.7.f": {
+  "en": "Remarks heard in the officers' mess of the Dai-Ichi building.\\n\\n\\\"There were three hundred and twenty-five companies on my list in February. I am told that I may keep eleven.\\\"\\n\\n\\\"My wife's brother makes looms in Lowell. He would like to know whose side we are on.\\\"\\n\\n\\\"You can't have a poor ally. You can have a poor enemy, and that works for about ten years.\\\"\\n\\n\\\"I have spent two years teaching them about trusts, and they took very good notes.\\\"",
+  "es": "Comentarios oídos en el comedor de oficiales del edificio Dai-Ichi.\\n\\n«En febrero había trescientas veinticinco compañías en mi lista. Me dicen que puedo quedarme con once».\\n\\n«El hermano de mi mujer fabrica telares en Lowell. Le gustaría saber de qué lado estamos».\\n\\n«No se puede tener un aliado pobre. Se puede tener un enemigo pobre, y eso funciona unos diez años».\\n\\n«Me he pasado dos años enseñándoles qué son los trusts, y han tomado muy buenos apuntes»."
+ },
+ "te_asia46.7.t": {
+  "en": "What the Occupation Is For",
+  "es": "Para qué sirve la ocupación"
+ },
+ "te_asia46.8.a": {
+  "en": "Balance the books this year, all of it.",
+  "es": "Cuadrar las cuentas este año, del todo."
+ },
+ "te_asia46.8.b": {
+  "en": "Balance them over three years.",
+  "es": "Cuadrarlas en tres años."
+ },
+ "te_asia46.8.c": {
+  "en": "Thank the banker and keep the loans flowing.",
+  "es": "Dar las gracias al banquero y que sigan fluyendo los préstamos."
+ },
+ "te_asia46.8.d": {
+  "en": "Prices in Japan have risen without a stop since the surrender. The Americans have sent us a banker from Detroit, and he says that our economy walks on two stilts, one of American aid and one of subsidies, and that both must be sawn off. He wants the budget balanced this year, the state bank's loans to industry stopped, and one rate for the yen, 360 to the dollar. The railways alone would have to let go of nearly a hundred thousand people.",
+  "es": "Los precios en Japón no han dejado de subir desde la rendición. Los estadounidenses nos han enviado un banquero de Detroit, que dice que nuestra economía camina sobre dos zancos, uno de ayuda estadounidense y otro de subvenciones, y que hay que serrar los dos. Quiere el presupuesto equilibrado este año, que cesen los préstamos del Banco Estatal a la industria y un tipo de cambio único para el yen, 360 por dólar. Solo los ferrocarriles tendrían que despedir a casi cien mil personas."
+ },
+ "te_asia46.8.f": {
+  "en": "To my brother in Sendai. The new minister read out the budget on Monday, and it was the first I have ever seen with more on the left side of the page than on the right. We in the bureau went out and had a drink on it. On Tuesday the list came down for our own building. I have been spared, since I am needed to write the letters to the others. The rate is to be 360, and a shipper whom I know here did not even complain. He said that for three years every parcel had its own rate and he had needed a man only for that. The man is on the list too. Please keep the radishes for us.",
+  "es": "A mi hermano, en Sendai. El nuevo ministro leyó el lunes el presupuesto, y es el primero que veo con más a la izquierda de la página que a la derecha. En la oficina salimos a brindar por ello. El martes bajó la lista para nuestro propio edificio. Me he librado, porque me necesitan para escribir las cartas a los demás. El cambio va a ser de 360, y un consignatario que conozco aquí ni siquiera se quejó. Dijo que durante tres años cada paquete ha tenido su propio cambio y que le ha hecho falta un hombre solo para eso. Ese hombre también está en la lista. Por favor, guárdanos los rábanos."
+ },
+ "te_asia46.8.t": {
+  "en": "The Banker from Detroit",
+  "es": "El banquero de Detroit"
+ },
+ "te_asia46.9.a": {
+  "en": "Raise the reserve. They are policemen if we say so.",
+  "es": "Crear la reserva. Son policías si nosotros lo decimos."
+ },
+ "te_asia46.9.b": {
+  "en": "Japan has had enough of uniforms. We decline.",
+  "es": "Japón ya ha tenido bastantes uniformes. Nos negamos."
+ },
+ "te_asia46.9.c": {
+  "en": "If we need an army, we should call it one.",
+  "es": "Si necesitamos un ejército, debemos llamarlo así."
+ },
+ "te_asia46.9.d": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. The recruiting offices expect five men for every place. The left calls it an army with its cap on backward.",
+  "es": "Las divisiones estadounidenses que guardaban Japón hacen falta en otra parte, y el Cuartel General quiere que 75 000 japoneses ocupen sus campamentos. Se llamarían reserva de policía. Vivirían en cuarteles, llevarían carabinas estadounidenses y harían instrucción por batallones, y a los tanques con los que se van a entrenar se los llamará vehículos especiales. Las oficinas de reclutamiento esperan cinco hombres por cada plaza. La izquierda dice que es un ejército con la gorra al revés."
+ },
+ "te_asia46.9.d_const": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. Article 9 of our constitution says that Japan will never keep land, sea or air forces. The left asks how a policeman comes to need a tank.",
+  "es": "Las divisiones estadounidenses que guardaban Japón hacen falta en otra parte, y el Cuartel General quiere que 75 000 japoneses ocupen sus campamentos. Se llamarían reserva de policía. Vivirían en cuarteles, llevarían carabinas estadounidenses y harían instrucción por batallones, y a los tanques con los que se van a entrenar se los llamará vehículos especiales. El artículo 9 de nuestra constitución dice que Japón nunca mantendrá fuerzas de tierra, mar o aire. La izquierda pregunta cómo es que un policía llega a necesitar un tanque."
+ },
+ "te_asia46.9.f": {
+  "en": "Instructions to recruiting stations:\\n\\nApplicants are to be addressed as policemen, and the word soldier is not to be used.\\nMen who held a commission in the old army are not to be taken for the present. If one applies, take his address.\\nThe boots supplied are American. If they do not fit, two pairs of socks may be issued.\\nReporters will ask what the reserve is for. It is for keeping order at home.\\nThe retirement grant after two years' service is 60,000 yen. This is to be put on the poster in larger type than the rest.",
+  "es": "Instrucciones para las oficinas de reclutamiento:\\n\\nA los aspirantes se les tratará de policías, y no se usará la palabra soldado.\\nDe momento no se admitirá a quienes tuvieron grado de oficial en el antiguo ejército. Si se presenta alguno, tómense sus señas.\\nLas botas suministradas son estadounidenses. Si no le quedan bien, se le podrán entregar dos pares de calcetines.\\nLos periodistas preguntarán para qué es la reserva. Es para mantener el orden en el país.\\nLa gratificación al licenciarse tras dos años de servicio es de 60 000 yenes. Esto se pondrá en el cartel en letra más grande que el resto."
+ },
+ "te_asia46.9.t": {
+  "en": "Seventy-Five Thousand Policemen",
+  "es": "Setenta y cinco mil policías"
+ },
+ "te_asia46_april_election": {
+  "en": "An Election in the Spring",
+  "es": "Elecciones en primavera"
+ },
+ "te_asia46_april_election_desc": {
+  "en": "The government has asked the voters what they think of it.",
+  "es": "El Gobierno ha preguntado a los votantes qué piensan de él."
+ },
+ "te_asia46_army_in_the_passes": {
+  "en": "Battalions in the Mountains",
+  "es": "Batallones en las montañas"
+ },
+ "te_asia46_army_in_the_passes_desc": {
+  "en": "Our army fights above the snow line, and all its supplies go up by mule.",
+  "es": "Nuestro ejército combate por encima de la línea de las nieves y todos sus suministros suben a lomos de mula."
+ },
+ "te_asia46_army_on_the_line": {
+  "en": "An Army on the Line",
+  "es": "Un ejército en la línea"
+ },
+ "te_asia46_army_on_the_line_desc": {
+  "en": "Our divisions have dug in for good along the line through Kashmir.",
+  "es": "Nuestras divisiones se han atrincherado para quedarse a lo largo de la línea que cruza Cachemira."
+ },
+ "te_asia46_balanced_budget": {
+  "en": "A Balanced Budget",
+  "es": "Presupuesto equilibrado"
+ },
+ "te_asia46_balanced_budget_desc": {
+  "en": "The government spends no more than it takes in, and has let go of everyone it could not pay.",
+  "es": "El Gobierno no gasta más de lo que ingresa y ha despedido a todos los que no podía pagar."
+ },
+ "te_asia46_budget_by_steps": {
+  "en": "A Budget in Three Steps",
+  "es": "Presupuesto en tres pasos"
+ },
+ "te_asia46_budget_by_steps_desc": {
+  "en": "The government cuts its spending a little each year.",
+  "es": "El Gobierno recorta el gasto un poco cada año."
+ },
+ "te_asia46_camps_and_seed": {
+  "en": "Seed, Tents and Doctors",
+  "es": "Semillas, tiendas y médicos"
+ },
+ "te_asia46_camps_and_seed_desc": {
+  "en": "The army runs relief camps in the districts where people were driven out.",
+  "es": "El ejército administra campamentos de socorro en los distritos de donde se expulsó a la gente."
+ },
+ "te_asia46_constitution_with_a_door": {
+  "en": "A Constitution with a Door in It",
+  "es": "Una Constitución con una puerta"
+ },
+ "te_asia46_constitution_with_a_door_desc": {
+  "en": "The constitution gives power to parliament, and a few words in it leave room for an army.",
+  "es": "La Constitución da el poder al parlamento, y unas pocas palabras dejan sitio para un ejército."
+ },
+ "te_asia46_easy_credit": {
+  "en": "Easy Credit",
+  "es": "Crédito fácil"
+ },
+ "te_asia46_easy_credit_desc": {
+  "en": "The state bank goes on lending to industry, and prices go on rising.",
+  "es": "El banco estatal sigue prestando a la industria, y los precios siguen subiendo."
+ },
+ "te_asia46_emergency_powers": {
+  "en": "Emergency Laws",
+  "es": "Leyes de emergencia"
+ },
+ "te_asia46_emergency_powers_desc": {
+  "en": "The police may still hold a suspect for two years without a trial.",
+  "es": "La policía aún puede retener a un sospechoso dos años sin juicio."
+ },
+ "te_asia46_emperor_accused": {
+  "en": "The Emperor Accused",
+  "es": "El emperador, acusado"
+ },
+ "te_asia46_emperor_accused_desc": {
+  "en": "The tribunal's judgment names the emperor among those who are guilty of the war.",
+  "es": "La sentencia del tribunal nombra al emperador entre los culpables de la guerra."
+ },
+ "te_asia46_end_in_sight": {
+  "en": "An End in Sight",
+  "es": "El final a la vista"
+ },
+ "te_asia46_end_in_sight_desc": {
+  "en": "The Americans have said that they will make peace and go home.",
+  "es": "Los estadounidenses han dicho que firmarán la paz y se irán a casa."
+ },
+ "te_asia46_estates_attacked": {
+  "en": "Estates under Attack",
+  "es": "Plantaciones atacadas"
+ },
+ "te_asia46_estates_attacked_desc": {
+  "en": "Guerrillas slash the rubber trees, burn the smokehouses and shoot at the tin dredges.",
+  "es": "Los guerrilleros rajan los árboles del caucho, queman los ahumaderos y disparan contra las dragas de estaño."
+ },
+ "te_asia46_farmers_go_home": {
+  "en": "Soldiers Home for the Planting",
+  "es": "Soldados a casa para sembrar"
+ },
+ "te_asia46_farmers_go_home_desc": {
+  "en": "Men who fought in Kashmir are back in their fields.",
+  "es": "Los hombres que combatieron en Cachemira han vuelto a sus campos."
+ },
+ "te_asia46_friend_of_neutral_japan": {
+  "en": "A Friend of Neutral Japan",
+  "es": "Amigos de un Japón neutral"
+ },
+ "te_asia46_friend_of_neutral_japan_desc": {
+  "en": "We tell Asia that Japan could have had peace without foreign bases.",
+  "es": "Decimos a Asia que Japón podría haber tenido paz sin bases extranjeras."
+ },
+ "te_asia46_general_strike": {
+  "en": "The General Strike",
+  "es": "La huelga general"
+ },
+ "te_asia46_general_strike_desc": {
+  "en": "Trains, post offices, schools and mines have stopped all over Japan.",
+  "es": "Trenes, oficinas de correos, escuelas y minas han parado en todo Japón."
+ },
+ "te_asia46_holiday_for_peace": {
+  "en": "A Wreath for Hiroshima",
+  "es": "Una corona para Hiroshima"
+ },
+ "te_asia46_holiday_for_peace_desc": {
+  "en": "We marked the end of the occupation by speaking for peace.",
+  "es": "Señalamos el fin de la ocupación hablando en favor de la paz."
+ },
+ "te_asia46_home_guard": {
+  "en": "A Home Guard in Every Village",
+  "es": "Una milicia en cada aldea"
+ },
+ "te_asia46_home_guard_desc": {
+  "en": "Volunteers drill with sticks and old rifles in case India's army marches on us.",
+  "es": "Los voluntarios hacen instrucción con palos y fusiles viejos por si el ejército de la India marcha contra nosotros."
+ },
+ "te_asia46_imposed_constitution": {
+  "en": "The Occupiers’ Constitution",
+  "es": "La Constitución del ocupante"
+ },
+ "te_asia46_imposed_constitution_desc": {
+  "en": "Everybody knows that the constitution was written in English and that our ministers refused it.",
+  "es": "Todo el mundo sabe que la Constitución se escribió en inglés y que nuestros ministros la rechazaron."
+ },
+ "te_asia46_jungle_brigades": {
+  "en": "Brigades in the Jungle",
+  "es": "Brigadas en la jungla"
+ },
+ "te_asia46_jungle_brigades_desc": {
+  "en": "More soldiers patrol the jungle of Malaya than the budget foresaw.",
+  "es": "En la jungla de Malaya patrullan más soldados de los que preveía el presupuesto."
+ },
+ "te_asia46_kashmir_bar": {
+  "en": "India's Hold on Kashmir",
+  "es": "Control de la India sobre Cachemira"
+ },
+ "te_asia46_kashmir_bar_desc": {
+  "en": "The bar shows how much of Kashmir India holds, from 0 to 100. Its effort raises the bar, and Pakistan's effort lowers it.",
+  "es": "La barra muestra qué parte de Cachemira controla la India, de 0 a 100. El esfuerzo indio sube la barra y el de Pakistán la baja."
+ },
+ "te_asia46_kashmir_less_button": {
+  "en": "Bring Men Home from Kashmir",
+  "es": "Retirar hombres de Cachemira"
+ },
+ "te_asia46_kashmir_less_button_desc": {
+  "en": "We take a brigade out of the hills. After this we cannot change our effort for five months.",
+  "es": "Retiramos una brigada de las colinas. Después no podremos cambiar nuestro esfuerzo durante cinco meses."
+ },
+ "te_asia46_kashmir_more_button": {
+  "en": "Send More Men to Kashmir",
+  "es": "Más hombres a Cachemira"
+ },
+ "te_asia46_kashmir_more_button_desc": {
+  "en": "We put another brigade into the hills. After this we cannot change our effort for five months.",
+  "es": "Enviamos otra brigada a las colinas. Después no podremos cambiar nuestro esfuerzo durante cinco meses."
+ },
+ "te_asia46_kashmir_talks_button": {
+  "en": "Offer a Cease-Fire",
+  "es": "Ofrecer un alto el fuego"
+ },
+ "te_asia46_kashmir_talks_button_desc": {
+  "en": "We offer to stop shooting where the two armies stand.",
+  "es": "Ofrecemos dejar de disparar allí donde están los dos ejércitos."
+ },
+ "te_asia46_kashmir_war_name": {
+  "en": "War over Kashmir",
+  "es": "Guerra por Cachemira"
+ },
+ "te_asia46_land_to_the_tiller": {
+  "en": "Land to the Tiller",
+  "es": "Tierra al labrador"
+ },
+ "te_asia46_land_to_the_tiller_desc": {
+  "en": "The state has bought the landlords' fields and sold them to the people who plow them.",
+  "es": "El Estado ha comprado los campos de los terratenientes y se los ha vendido a quienes los aran."
+ },
+ "te_asia46_malay_places": {
+  "en": "Places Kept for Malays",
+  "es": "Plazas reservadas a los malayos"
+ },
+ "te_asia46_malay_places_desc": {
+  "en": "The constitution keeps land and most posts in the civil service for Malays.",
+  "es": "La Constitución reserva a los malayos la tierra y la mayoría de los puestos del funcionariado."
+ },
+ "te_asia46_malay_regiment": {
+  "en": "Malay Regiment",
+  "es": "Regimiento Malayo"
+ },
+ "te_asia46_malaya_amnesty_button": {
+  "en": "Offer an Amnesty",
+  "es": "Ofrecer una amnistía"
+ },
+ "te_asia46_malaya_amnesty_button_desc": {
+  "en": "Aircraft drop safe-conduct passes over the jungle for anyone who wants to come out.",
+  "es": "Los aviones lanzan sobre la jungla salvoconductos para todo el que quiera salir."
+ },
+ "te_asia46_malaya_bar": {
+  "en": "The Government's Hold on Malaya",
+  "es": "Control del Gobierno sobre Malaya"
+ },
+ "te_asia46_malaya_bar_desc": {
+  "en": "The bar shows how much of Malaya the government holds, from 0 to 100.",
+  "es": "La barra muestra qué parte de Malaya controla el Gobierno, de 0 a 100."
+ },
+ "te_asia46_malaya_less_button": {
+  "en": "Bring Battalions Home",
+  "es": "Repatriar batallones"
+ },
+ "te_asia46_malaya_less_button_desc": {
+  "en": "We leave more of the work to the police. After this we cannot change our effort for eight months.",
+  "es": "Dejamos más trabajo en manos de la policía. Después no podremos cambiar nuestro esfuerzo durante ocho meses."
+ },
+ "te_asia46_malaya_more_button": {
+  "en": "Send More Battalions",
+  "es": "Enviar más batallones"
+ },
+ "te_asia46_malaya_more_button_desc": {
+  "en": "We send more troops into the jungle. After this we cannot change our effort for eight months.",
+  "es": "Enviamos más tropas a la jungla. Después no podremos cambiar nuestro esfuerzo durante ocho meses."
+ },
+ "te_asia46_malaya_promise_button": {
+  "en": "Promise Independence",
+  "es": "Prometer la independencia"
+ },
+ "te_asia46_malaya_promise_button_desc": {
+  "en": "We tell Malaya that it will govern itself, and take that argument away from the guerrillas.",
+  "es": "Decimos a Malaya que se gobernará a sí misma y quitamos ese argumento a los guerrilleros."
+ },
+ "te_asia46_men_out_of_the_jungle": {
+  "en": "Men out of the Jungle",
+  "es": "Hombres salidos de la jungla"
+ },
+ "te_asia46_men_out_of_the_jungle_desc": {
+  "en": "Former guerrillas sit on town councils beside the policemen who hunted them.",
+  "es": "Antiguos guerrilleros se sientan en los concejos junto a los policías que los perseguían."
+ },
+ "te_asia46_name_abdul_rahman": {
+  "en": "Abdul Rahman",
+  "es": "Abdul Rahman"
+ },
+ "te_asia46_name_chin": {
+  "en": "Chin",
+  "es": "Chin"
+ },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "es": "Khan"
+ },
+ "te_asia46_name_osman_ali": {
+  "en": "Osman Ali",
+  "es": "Osman Ali"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "es": "Peng"
+ },
+ "te_asia46_name_tunku": {
+  "en": "Tunku",
+  "es": "Tunku"
+ },
+ "te_asia46_nation_in_mourning": {
+  "en": "A Nation in Mourning",
+  "es": "Una nación de luto"
+ },
+ "te_asia46_nation_in_mourning_desc": {
+  "en": "Millions lined the river as Gandhi's ashes were given to the water.",
+  "es": "Millones de personas se agolparon junto al río mientras las cenizas de Gandhi eran entregadas al agua."
+ },
+ "te_asia46_new_army": {
+  "en": "A New Army",
+  "es": "Un nuevo ejército"
+ },
+ "te_asia46_new_army_desc": {
+  "en": "Japan has an army again, and calls it one.",
+  "es": "Japón vuelve a tener un ejército, y lo llama ejército."
+ },
+ "te_asia46_nizams_army": {
+  "en": "Hyderabad State Forces",
+  "es": "Fuerzas del Estado de Hyderabad"
+ },
+ "te_asia46_nizams_writ": {
+  "en": "The Nizam’s Writ",
+  "es": "La autoridad del nizam"
+ },
+ "te_asia46_nizams_writ_desc": {
+  "en": "For a year Hyderabad keeps its own laws, coins and customs posts.",
+  "es": "Durante un año, Hyderabad conserva sus leyes, sus monedas y sus aduanas."
+ },
+ "te_asia46_no_soldiers": {
+  "en": "No More Soldiers",
+  "es": "No más soldados"
+ },
+ "te_asia46_no_soldiers_desc": {
+  "en": "We told the Americans that Japan raises no troops for anyone.",
+  "es": "Dijimos a los estadounidenses que Japón no recluta tropas para nadie."
+ },
+ "te_asia46_old_constitution": {
+  "en": "The Old Constitution, Mended",
+  "es": "La vieja Constitución, remendada"
+ },
+ "te_asia46_old_constitution_desc": {
+  "en": "Japan's cabinet has patched the constitution of 1889, and the parties of the left call it a fraud.",
+  "es": "El gabinete japonés ha puesto parches a la Constitución de 1889, y los partidos de izquierda la llaman un fraude."
+ },
+ "te_asia46_one_man_in_charge": {
+  "en": "One Man in Charge",
+  "es": "Un solo hombre al mando"
+ },
+ "te_asia46_one_man_in_charge_desc": {
+  "en": "One general commands the army, the police and the government in Malaya.",
+  "es": "Un solo general manda en Malaya sobre el ejército, la policía y el gobierno."
+ },
+ "te_asia46_open_for_trade": {
+  "en": "Open for Trade",
+  "es": "Abiertos al comercio"
+ },
+ "te_asia46_open_for_trade_desc": {
+  "en": "Our merchants sell abroad under their own flag again.",
+  "es": "Nuestros comerciantes vuelven a vender en el extranjero bajo su propia bandera."
+ },
+ "te_asia46_open_talks_button": {
+  "en": "Start on a Peace Treaty",
+  "es": "Preparar un tratado de paz"
+ },
+ "te_asia46_open_talks_button_desc": {
+  "en": "We decide now what a peace with Japan should look like, without waiting for 1951.",
+  "es": "Decidimos ahora cómo debe ser la paz con Japón, sin esperar a 1951."
+ },
+ "te_asia46_orders_shared_out": {
+  "en": "Work for Small Shops",
+  "es": "Trabajo para talleres pequeños"
+ },
+ "te_asia46_orders_shared_out_desc": {
+  "en": "Thousands of family workshops sew and weld for the armies in Korea.",
+  "es": "Miles de talleres familiares cosen y sueldan para los ejércitos de Corea."
+ },
+ "te_asia46_peace_constitution": {
+  "en": "The Peace Constitution",
+  "es": "La Constitución de la Paz"
+ },
+ "te_asia46_peace_constitution_desc": {
+  "en": "Parliament is the highest power, and Japan has given up war.",
+  "es": "El parlamento es el poder supremo y Japón ha renunciado a la guerra."
+ },
+ "te_asia46_peace_in_delhi": {
+  "en": "Peace in Delhi",
+  "es": "Paz en Delhi"
+ },
+ "te_asia46_peace_in_delhi_desc": {
+  "en": "Committees of Hindus, Sikhs and Muslims walk the streets of Delhi together every evening.",
+  "es": "Comités de hindúes, sijs y musulmanes recorren juntos cada tarde las calles de Delhi."
+ },
+ "te_asia46_plaza_cleared": {
+  "en": "The Plaza Cleared",
+  "es": "La plaza despejada"
+ },
+ "te_asia46_plaza_cleared_desc": {
+  "en": "Many people remember who was hurt in front of the palace.",
+  "es": "Muchos recuerdan quién resultó herido delante del palacio."
+ },
+ "te_asia46_police_reserve": {
+  "en": "The Police Reserve",
+  "es": "La Reserva de Policía"
+ },
+ "te_asia46_police_reserve_desc": {
+  "en": "75,000 men live in barracks, drill with carbines and are called policemen.",
+  "es": "75 000 hombres viven en cuarteles, hacen instrucción con carabinas y se llaman policías."
+ },
+ "te_asia46_powers_returned": {
+  "en": "Powers Given Back",
+  "es": "Poderes devueltos"
+ },
+ "te_asia46_powers_returned_desc": {
+  "en": "The ministries in Tokyo can pass most laws without an American stamp.",
+  "es": "Los ministerios de Tokio pueden aprobar la mayoría de las leyes sin el sello estadounidense."
+ },
+ "te_asia46_press_for_peace_button": {
+  "en": "Ask Washington for a Date",
+  "es": "Pedir fecha a Washington"
+ },
+ "te_asia46_press_for_peace_button_desc": {
+  "en": "We send an envoy to ask when the occupation will end.",
+  "es": "Enviamos un emisario a preguntar cuándo terminará la ocupación."
+ },
+ "te_asia46_purged_men_return": {
+  "en": "The Purged Men Return",
+  "es": "Vuelven los depurados"
+ },
+ "te_asia46_purged_men_return_desc": {
+  "en": "Officials who were barred after the surrender are back at their desks.",
+  "es": "Los funcionarios inhabilitados tras la rendición han vuelto a sus mesas."
+ },
+ "te_asia46_quiet_yards": {
+  "en": "Quiet Yards",
+  "es": "Talleres en calma"
+ },
+ "te_asia46_quiet_yards_desc": {
+  "en": "The companies have dismissed the men who organized the strike.",
+  "es": "Las empresas han despedido a los hombres que organizaron la huelga."
+ },
+ "te_asia46_rents_capped": {
+  "en": "A Cap on Rents",
+  "es": "Tope a los arriendos"
+ },
+ "te_asia46_rents_capped_desc": {
+  "en": "The law says how much of the rice a landlord may take.",
+  "es": "La ley dice cuánto arroz puede quedarse un terrateniente."
+ },
+ "te_asia46_roads_closed": {
+  "en": "The Roads Are Closed",
+  "es": "Caminos cerrados"
+ },
+ "te_asia46_roads_closed_desc": {
+  "en": "India lets no food, fuel or salt into Hyderabad.",
+  "es": "La India no deja entrar en Hyderabad alimentos, combustible ni sal."
+ },
+ "te_asia46_searches_in_delhi": {
+  "en": "Searches at the Gate",
+  "es": "Registros en la entrada"
+ },
+ "te_asia46_searches_in_delhi_desc": {
+  "en": "The police search everyone who comes to Gandhi's prayers, and his followers complain.",
+  "es": "La policía registra a todo el que acude a los rezos de Gandhi, y sus seguidores se quejan."
+ },
+ "te_asia46_soldiers_in_the_villages": {
+  "en": "Soldiers in the Villages",
+  "es": "Soldados en las aldeas"
+ },
+ "te_asia46_soldiers_in_the_villages_desc": {
+  "en": "The army is searching the villages of Telangana one after another.",
+  "es": "El ejército está registrando las aldeas de Telangana una tras otra."
+ },
+ "te_asia46_special_orders": {
+  "en": "Special Orders",
+  "es": "Pedidos especiales"
+ },
+ "te_asia46_special_orders_desc": {
+  "en": "Our factories work day and night for the armies in Korea.",
+  "es": "Nuestras fábricas trabajan día y noche para los ejércitos de Corea."
+ },
+ "te_asia46_subversion_law": {
+  "en": "The Law against Subversion",
+  "es": "La ley contra la subversión"
+ },
+ "te_asia46_subversion_law_desc": {
+  "en": "The government may dissolve a group that it thinks is planning violence.",
+  "es": "El Gobierno puede disolver un grupo si cree que está planeando actos violentos."
+ },
+ "te_asia46_three_parties": {
+  "en": "Three Parties, One Government",
+  "es": "Tres partidos, un gobierno"
+ },
+ "te_asia46_three_parties_desc": {
+  "en": "Malay, Chinese and Indian ministers sit in one cabinet.",
+  "es": "Ministros malayos, chinos e indios se sientan en un mismo gabinete."
+ },
+ "te_asia46_treaty_japan": {
+  "en": "Japanese-American Security Treaty",
+  "es": "Tratado de Seguridad nipo-estadounidense"
+ },
+ "te_asia46_treaty_malaya": {
+  "en": "Anglo-Malayan Defence Agreement",
+  "es": "Acuerdo de Defensa anglo-malayo"
+ },
+ "te_asia46_troops_come_home": {
+  "en": "Troops Come Home",
+  "es": "Las tropas vuelven a casa"
+ },
+ "te_asia46_troops_come_home_desc": {
+  "en": "Battalions are coming back from Malaya.",
+  "es": "Los batallones están regresando de Malaya."
+ },
+ "te_asia46_trucks_and_blankets": {
+  "en": "Trucks and Blankets",
+  "es": "Camiones y mantas"
+ },
+ "te_asia46_trucks_and_blankets_desc": {
+  "en": "Our factories supply the armies in Korea with everything except shells.",
+  "es": "Nuestras fábricas suministran a los ejércitos de Corea de todo menos proyectiles."
+ },
+ "te_asia46_trusts_broken": {
+  "en": "The Trusts Broken Up",
+  "es": "Los consorcios disueltos"
+ },
+ "te_asia46_trusts_broken_desc": {
+  "en": "The great companies have been split into hundreds of smaller ones, which are still finding their feet.",
+  "es": "Las grandes compañías se han dividido en cientos de empresas más pequeñas, que todavía están aprendiendo a andar."
+ },
+ "te_asia46_tt_360_yen": {
+  "en": "The yen gets a fixed rate against the dollar, 360 to 1.",
+  "es": "El yen recibe un tipo de cambio fijo frente al dólar, 360 por 1."
+ },
+ "te_asia46_tt_accede_now": {
+  "en": "Hyderabad joins India under threat. The question is closed.",
+  "es": "Hyderabad se une a India bajo amenaza. La cuestión queda cerrada."
+ },
+ "te_asia46_tt_accession_army": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 3 and Pakistan's at 2. Each step costs us 0.03% of our yearly GDP a month.",
+  "es": "Comienzan los combates en Cachemira. Una anotación en el diario muestra el control de India sobre ella, que empieza en 45. Nuestro esfuerzo empieza en 3 y el de Pakistán en 2. Cada nivel nos cuesta un 0,03% de nuestro PIB anual al mes."
+ },
+ "te_asia46_tt_accession_vote": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 1 and Pakistan's at 2. Pakistan may later agree to a vote.",
+  "es": "Comienzan los combates en Cachemira. Una anotación en el diario muestra el control de India sobre ella, que empieza en 45. Nuestro esfuerzo empieza en 1 y el de Pakistán en 2. Pakistán puede aceptar más adelante una votación."
+ },
+ "te_asia46_tt_after_the_war": {
+  "en": "The question comes back when the Emergency is over.",
+  "es": "La cuestión vuelve a plantearse cuando termine la Emergencia."
+ },
+ "te_asia46_tt_all_kashmir_ours": {
+  "en": "All of Kashmir is ours, and the question is closed.",
+  "es": "Toda Cachemira es nuestra, y la cuestión queda cerrada."
+ },
+ "te_asia46_tt_all_kashmir_theirs": {
+  "en": "India keeps all of Kashmir, and the question is closed.",
+  "es": "India se queda con toda Cachemira, y la cuestión queda cerrada."
+ },
+ "te_asia46_tt_amnesty_wait": {
+  "en": "There has been no amnesty within the last two years.",
+  "es": "No ha habido ninguna amnistía en los últimos dos años."
+ },
+ "te_asia46_tt_army_to_hyderabad": {
+  "en": "Our army takes Hyderabad within a week. The question is closed.",
+  "es": "Nuestro ejército toma Hyderabad en una semana. La cuestión queda cerrada."
+ },
+ "te_asia46_tt_button_wait": {
+  "en": "We have not changed our effort lately.",
+  "es": "No hemos cambiado nuestro esfuerzo recientemente."
+ },
+ "te_asia46_tt_cease_fire": {
+  "en": "Pakistan is asked to accept a line. If it does, the fighting ends.",
+  "es": "Se pide a Pakistán que acepte una línea. Si lo hace, los combates terminan."
+ },
+ "te_asia46_tt_cease_fire_and_vote": {
+  "en": "Pakistan is asked to accept a line, or to withdraw so that Kashmir can vote.",
+  "es": "Se pide a Pakistán que acepte una línea, o que se retire para que Cachemira pueda votar."
+ },
+ "te_asia46_tt_citizens": {
+  "en": "The Chinese and Indians born in Malaya become citizens. The government's hold on it gains 0.5 a month, unless they had this already.",
+  "es": "Los chinos e indios nacidos en Malaya se convierten en ciudadanos. El control del Gobierno sobre ella gana 0,5 al mes, salvo que ya lo fueran."
+ },
+ "te_asia46_tt_date_1957": {
+  "en": "Malaya becomes independent in two years. Until then the government's hold on it gains 0.5 a month from the promise, unless it had one already.",
+  "es": "Malaya se independiza dentro de dos años. Hasta entonces el control del Gobierno sobre ella gana 0,5 al mes por la promesa, salvo que ya hubiera una."
+ },
+ "te_asia46_tt_date_promised": {
+  "en": "We promise Malaya its independence and name no year. The government's hold gains 0.5 a month from this while a rising lasts.",
+  "es": "Prometemos a Malaya su independencia sin fijar año. El control del Gobierno gana 0,5 al mes por esto mientras dure un alzamiento."
+ },
+ "te_asia46_tt_draft_published": {
+  "en": "Japan adopts our draft, and everybody knows who wrote it.",
+  "es": "Japón adopta nuestro borrador, y todo el mundo sabe quién lo escribió."
+ },
+ "te_asia46_tt_draft_refused": {
+  "en": "The United States decides whether to publish its draft over our heads, to compromise or to give way.",
+  "es": "Estados Unidos decide si publica su borrador pasando por encima de nosotros, si transige o si cede."
+ },
+ "te_asia46_tt_draft_sent": {
+  "en": "Japan's government gets our draft and gives its answer within two weeks.",
+  "es": "El gobierno de Japón recibe nuestro borrador y da su respuesta en un plazo de dos semanas."
+ },
+ "te_asia46_tt_effort_least": {
+  "en": "Our effort in Kashmir is above 1.",
+  "es": "Nuestro esfuerzo en Cachemira está por encima de 1."
+ },
+ "te_asia46_tt_effort_most": {
+  "en": "Our effort in Kashmir is below 4.",
+  "es": "Nuestro esfuerzo en Cachemira está por debajo de 4."
+ },
+ "te_asia46_tt_emergency_1": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 1. The unions are listened to, and the hold gains 0.5 a month from this.",
+  "es": "Una anotación en el diario muestra el control del Gobierno sobre Malaya, que empieza en 40. Nuestro esfuerzo empieza en 1. Se escucha a los sindicatos, y el control gana 0,5 al mes por esto."
+ },
+ "te_asia46_tt_emergency_2": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 2.",
+  "es": "Una anotación en el diario muestra el control del Gobierno sobre Malaya, que empieza en 40. Nuestro esfuerzo empieza en 2."
+ },
+ "te_asia46_tt_emergency_3": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 3.",
+  "es": "Una anotación en el diario muestra el control del Gobierno sobre Malaya, que empieza en 40. Nuestro esfuerzo empieza en 3."
+ },
+ "te_asia46_tt_emperor_answers": {
+  "en": "The emperor is named in the judgment. He keeps his throne.",
+  "es": "El emperador figura en la sentencia. Conserva su trono."
+ },
+ "te_asia46_tt_federation": {
+  "en": "The sultans get their states back in a Federation of Malaya. Few of the Chinese can become citizens.",
+  "es": "Los sultanes recuperan sus estados en una Federación Malaya. Pocos chinos pueden hacerse ciudadanos."
+ },
+ "te_asia46_tt_from_1947": {
+  "en": "It is March 1947 or later.",
+  "es": "Es marzo de 1947 o más tarde."
+ },
+ "te_asia46_tt_garden_20": {
+  "en": "The chance that he is killed is 20%.",
+  "es": "La probabilidad de que lo maten es del 20%."
+ },
+ "te_asia46_tt_garden_40": {
+  "en": "The chance that he is killed is 40%.",
+  "es": "La probabilidad de que lo maten es del 40%."
+ },
+ "te_asia46_tt_garden_70": {
+  "en": "The chance that he is killed is 70%.",
+  "es": "La probabilidad de que lo maten es del 70%."
+ },
+ "te_asia46_tt_hearts": {
+  "en": "The new man has the powers to put clinics, schools and patrols under one plan. The government's hold on Malaya gains 0.5 a month, unless it has this already.",
+  "es": "El nuevo jefe tiene poderes para reunir clínicas, escuelas y patrullas en un solo plan. El control del Gobierno sobre Malaya gana 0,5 al mes, salvo que ya lo tenga."
+ },
+ "te_asia46_tt_hold_down_3": {
+  "en": "India's hold on Kashmir falls by 3.",
+  "es": "El control de India sobre Cachemira baja 3."
+ },
+ "te_asia46_tt_hold_out": {
+  "en": "We sign nothing. The United States is asked again in a year.",
+  "es": "No firmamos nada. Se vuelve a consultar a Estados Unidos dentro de un año."
+ },
+ "te_asia46_tt_hyderabad_protected": {
+  "en": "Hyderabad becomes a country of its own under the Nizam, as our protectorate.",
+  "es": "Hyderabad se convierte en un país propio bajo el nizam, como protectorado nuestro."
+ },
+ "te_asia46_tt_hyderabad_votes": {
+  "en": "Hyderabad votes to join India. The question is closed.",
+  "es": "Hyderabad vota unirse a India. La cuestión queda cerrada."
+ },
+ "te_asia46_tt_india_effort_down": {
+  "en": "India's effort in Kashmir falls by 1 step.",
+  "es": "El esfuerzo de India en Cachemira baja 1 nivel."
+ },
+ "te_asia46_tt_india_effort_up": {
+  "en": "India's effort in Kashmir rises by 1 step, to 4 at most. Each step costs India 0.03% of its yearly GDP a month.",
+  "es": "El esfuerzo de India en Cachemira sube 1 nivel, hasta un máximo de 4. Cada nivel cuesta a India un 0,03% de su PIB anual al mes."
+ },
+ "te_asia46_tt_japan_stays": {
+  "en": "Japan stays our subject. The question does not come back.",
+  "es": "Japón sigue siendo nuestro súbdito. La cuestión no vuelve a plantearse."
+ },
+ "te_asia46_tt_kashmir_asked": {
+  "en": "Nobody has offered a cease-fire within the last eight months.",
+  "es": "Nadie ha ofrecido un alto el fuego en los últimos ocho meses."
+ },
+ "te_asia46_tt_kashmir_by_districts": {
+  "en": "A line divides Kashmir. Pakistan gets the far north, the west and Skardu, and we keep the Valley, Jammu and Ladakh. The two countries keep a truce for five years.",
+  "es": "Una línea divide Cachemira. Pakistán obtiene el extremo norte, el oeste y Skardu, y nosotros conservamos el Valle, Jammu y Ladakh. Los dos países mantienen una tregua de cinco años."
+ },
+ "te_asia46_tt_kashmir_divided": {
+  "en": "A line divides Kashmir.",
+  "es": "Una línea divide Cachemira."
+ },
+ "te_asia46_tt_kashmir_line": {
+  "en": "A line divides Kashmir. Pakistan gets the far north. It also gets the west and Skardu if India's hold is below 75, and the Valley as well if it is below 35. The two countries keep a truce for five years.",
+  "es": "Una línea divide Cachemira. Pakistán obtiene el extremo norte. Obtiene además el oeste y Skardu si el control de India está por debajo de 75, y también el Valle si está por debajo de 35. Los dos países mantienen una tregua de cinco años."
+ },
+ "te_asia46_tt_kashmir_lost": {
+  "en": "Pakistan gets all of Kashmir, and the question is closed.",
+  "es": "Pakistán obtiene toda Cachemira, y la cuestión queda cerrada."
+ },
+ "te_asia46_tt_kashmir_ours": {
+  "en": "Kashmir is ours.",
+  "es": "Cachemira es nuestra."
+ },
+ "te_asia46_tt_kashmir_six_months": {
+  "en": "The fighting has gone on for six months.",
+  "es": "Los combates duran ya seis meses."
+ },
+ "te_asia46_tt_kashmir_theirs": {
+  "en": "Kashmir belongs to the other side.",
+  "es": "Cachemira pertenece al otro bando."
+ },
+ "te_asia46_tt_kashmir_war": {
+  "en": "War breaks out between India and Pakistan. The winner takes all of Kashmir. If they make peace with nothing settled, a line divides it.",
+  "es": "Estalla la guerra entre India y Pakistán. El vencedor se queda con toda Cachemira. Si firman la paz sin nada resuelto, una línea la divide."
+ },
+ "te_asia46_tt_last_stand": {
+  "en": "The fighting goes on. India's hold starts again at 15, and its effort is 4. This can be done once.",
+  "es": "Los combates continúan. El control de India vuelve a empezar en 15, y su esfuerzo es 4. Esto solo puede hacerse una vez."
+ },
+ "te_asia46_tt_line_peace": {
+  "en": "The occupation is to end soon. A peace treaty comes before us from September 1948, three years ahead of time.",
+  "es": "La ocupación terminará pronto. Un tratado de paz se nos presenta a partir de septiembre de 1948, con tres años de antelación."
+ },
+ "te_asia46_tt_line_rebuild": {
+  "en": "The occupation is now there to rebuild Japan's industry. We will ask its government to balance the budget next year.",
+  "es": "La ocupación se dedica ahora a reconstruir la industria de Japón. El año que viene pediremos a su gobierno que equilibre el presupuesto."
+ },
+ "te_asia46_tt_line_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "es": "La ocupación sigue con sus reformas y desmembra las grandes compañías."
+ },
+ "te_asia46_tt_malaya_effort_down": {
+  "en": "The effort in Malaya falls by 1 step. The government's hold gains 1 a month less.",
+  "es": "El esfuerzo en Malaya baja 1 nivel. El control del Gobierno gana 1 menos al mes."
+ },
+ "te_asia46_tt_malaya_effort_least": {
+  "en": "The effort is above 1.",
+  "es": "El esfuerzo está por encima de 1."
+ },
+ "te_asia46_tt_malaya_effort_most": {
+  "en": "The effort is below 3.",
+  "es": "El esfuerzo está por debajo de 3."
+ },
+ "te_asia46_tt_malaya_effort_up": {
+  "en": "The effort in Malaya rises by 1 step, to 3 at most. The government's hold gains 1 a month for each step. A step costs Britain 0.01% of its yearly GDP a month, and an independent Malaya 0.05%.",
+  "es": "El esfuerzo en Malaya sube 1 nivel, hasta un máximo de 3. El control del Gobierno gana 1 al mes por cada nivel. Un nivel cuesta a Gran Bretaña un 0,01% de su PIB anual al mes, y a una Malaya independiente un 0,05%."
+ },
+ "te_asia46_tt_malaya_fell": {
+  "en": "The guerrillas have won.",
+  "es": "Los guerrilleros han ganado."
+ },
+ "te_asia46_tt_malaya_free": {
+  "en": "Malaya becomes an independent country, with Singapore. It has a defensive pact with us, and it goes on fighting the Emergency if that has not ended.",
+  "es": "Malaya se convierte en un país independiente, con Singapur. Tiene un pacto de defensa con nosotros, y sigue combatiendo la Emergencia si esta no ha terminado."
+ },
+ "te_asia46_tt_malaya_handed": {
+  "en": "Malaya is independent and fights on by itself.",
+  "es": "Malaya es independiente y sigue luchando por su cuenta."
+ },
+ "te_asia46_tt_malaya_last_stand": {
+  "en": "The fighting goes on. The government's hold starts again at 20, and the effort is 3. This can be done once.",
+  "es": "Los combates continúan. El control del Gobierno vuelve a empezar en 20, y el esfuerzo es 3. Esto solo puede hacerse una vez."
+ },
+ "te_asia46_tt_malaya_lost": {
+  "en": "The guerrillas win. Malaya is an independent country governed by its Communist Party.",
+  "es": "Los guerrilleros ganan. Malaya es un país independiente gobernado por su Partido Comunista."
+ },
+ "te_asia46_tt_malaya_settled": {
+  "en": "The fighting ends. The Communist Party of Malaya is legal, and its men go home.",
+  "es": "Los combates terminan. El Partido Comunista de Malaya es legal, y sus hombres vuelven a casa."
+ },
+ "te_asia46_tt_malaya_stays": {
+  "en": "Malaya stays ours. The question does not come back.",
+  "es": "Malaya sigue siendo nuestra. La cuestión no vuelve a plantearse."
+ },
+ "te_asia46_tt_malaya_talked": {
+  "en": "The guerrillas have come out of the jungle under an agreement.",
+  "es": "Los guerrilleros han salido de la jungla en virtud de un acuerdo."
+ },
+ "te_asia46_tt_malaya_up_12": {
+  "en": "The guerrillas lose their leader. The government's hold on Malaya rises by 12.",
+  "es": "Los guerrilleros pierden a su líder. El control del Gobierno sobre Malaya sube 12."
+ },
+ "te_asia46_tt_malaya_up_2": {
+  "en": "The government's hold on Malaya rises by 2.",
+  "es": "El control del Gobierno sobre Malaya sube 2."
+ },
+ "te_asia46_tt_malaya_up_4": {
+  "en": "The government's hold on Malaya rises by 4.",
+  "es": "El control del Gobierno sobre Malaya sube 4."
+ },
+ "te_asia46_tt_malaya_up_6": {
+  "en": "The talks fail, and many guerrillas give up. The government's hold on Malaya rises by 6.",
+  "es": "Las conversaciones fracasan, y muchos guerrilleros se rinden. El control del Gobierno sobre Malaya sube 6."
+ },
+ "te_asia46_tt_malaya_won": {
+  "en": "The guerrillas are beaten.",
+  "es": "Los guerrilleros están derrotados."
+ },
+ "te_asia46_tt_malaya_year": {
+  "en": "The Emergency has gone on for a year.",
+  "es": "La Emergencia dura ya un año."
+ },
+ "te_asia46_tt_nizam_signs": {
+  "en": "Hyderabad joins India, and the Nizam keeps his title. The question is closed.",
+  "es": "Hyderabad se une a India, y el nizam conserva su título. La cuestión queda cerrada."
+ },
+ "te_asia46_tt_no_date_yet": {
+  "en": "Malaya has not been promised its independence.",
+  "es": "No se ha prometido a Malaya su independencia."
+ },
+ "te_asia46_tt_no_throne": {
+  "en": "Japan becomes a republic, and Hirohito is no longer its ruler.",
+  "es": "Japón se convierte en una república, y Hirohito deja de ser su soberano."
+ },
+ "te_asia46_tt_not_asked": {
+  "en": "No treaty is on the table yet.",
+  "es": "Todavía no hay ningún tratado sobre la mesa."
+ },
+ "te_asia46_tt_note_to_washington": {
+  "en": "The United States is asked to name a date. It may start on a treaty, give our ministries more to do, or refuse.",
+  "es": "Se pide a Estados Unidos que fije una fecha. Puede empezar un tratado, dar más competencias a nuestros ministerios o negarse."
+ },
+ "te_asia46_tt_occupation_no_end": {
+  "en": "The United States has said that the occupation will not end.",
+  "es": "Estados Unidos ha dicho que la ocupación no terminará."
+ },
+ "te_asia46_tt_occupation_over": {
+  "en": "The peace treaty has taken effect.",
+  "es": "El tratado de paz ha entrado en vigor."
+ },
+ "te_asia46_tt_occupation_stays": {
+  "en": "Japan stays under our rule for good.",
+  "es": "Japón queda bajo nuestro dominio para siempre."
+ },
+ "te_asia46_tt_offer_to_india": {
+  "en": "India is offered a cease-fire.",
+  "es": "Se ofrece un alto el fuego a India."
+ },
+ "te_asia46_tt_offer_to_pakistan": {
+  "en": "Pakistan is offered a cease-fire.",
+  "es": "Se ofrece un alto el fuego a Pakistán."
+ },
+ "te_asia46_tt_pakistan_effort_down": {
+  "en": "Pakistan's effort in Kashmir falls by 1 step.",
+  "es": "El esfuerzo de Pakistán en Cachemira baja 1 nivel."
+ },
+ "te_asia46_tt_pakistan_effort_up": {
+  "en": "Pakistan's effort in Kashmir rises by 1 step, to 4 at most. Each step costs Pakistan 0.06% of its yearly GDP a month.",
+  "es": "El esfuerzo de Pakistán en Cachemira sube 1 nivel, hasta un máximo de 4. Cada nivel cuesta a Pakistán un 0,06% de su PIB anual al mes."
+ },
+ "te_asia46_tt_pakistan_mourns": {
+  "en": "Shops in Karachi and Lahore close for a day of mourning.",
+  "es": "Las tiendas de Karachi y Lahore cierran por un día de luto."
+ },
+ "te_asia46_tt_peace_put_off": {
+  "en": "The question comes back in two years. This can be done once.",
+  "es": "La cuestión vuelve a plantearse dentro de dos años. Esto solo puede hacerse una vez."
+ },
+ "te_asia46_tt_peace_with_bases": {
+  "en": "Japan is asked to sign a peace treaty and a security treaty. If it signs both, it becomes independent about seven months later. We then have a defensive pact with it and keep our bases there.",
+  "es": "Se pide a Japón que firme un tratado de paz y un tratado de seguridad. Si firma ambos, se independiza unos siete meses después. Entonces tenemos un pacto de defensa con él y conservamos allí nuestras bases."
+ },
+ "te_asia46_tt_peace_without_bases": {
+  "en": "Japan becomes independent in about seven months. We have no pact with it and no bases there.",
+  "es": "Japón se independiza dentro de unos siete meses. No tenemos ningún pacto con él ni bases allí."
+ },
+ "te_asia46_tt_pressed_lately": {
+  "en": "We have not asked within the last year.",
+  "es": "No lo hemos pedido en el último año."
+ },
+ "te_asia46_tt_raiders": {
+  "en": "The tribesmen cross into Kashmir. India decides whether to fight for it.",
+  "es": "Los hombres de las tribus cruzan a Cachemira. India decide si lucha por ella."
+ },
+ "te_asia46_tt_report_filed": {
+  "en": "Nobody outside the cabinet hears of the report.",
+  "es": "Nadie fuera del gabinete tiene noticia del informe."
+ },
+ "te_asia46_tt_roads_closed": {
+  "en": "Nothing goes in or out of Hyderabad. The Nizam gives his answer in eight months.",
+  "es": "Nada entra ni sale de Hyderabad. El nizam da su respuesta dentro de ocho meses."
+ },
+ "te_asia46_tt_shame": {
+  "en": "The government's hold on Malaya loses 0.5 a month for as long as the Emergency lasts.",
+  "es": "El control del Gobierno sobre Malaya pierde 0,5 al mes mientras dure la Emergencia."
+ },
+ "te_asia46_tt_shame_short": {
+  "en": "The government's hold on Malaya loses 0.5 a month for 18 months.",
+  "es": "El control del Gobierno sobre Malaya pierde 0,5 al mes durante 18 meses."
+ },
+ "te_asia46_tt_sign_both": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army may stay on our soil.",
+  "es": "Nos independizamos dentro de unos siete meses. Entonces tenemos un pacto de defensa con Estados Unidos, y su ejército puede permanecer en nuestro suelo."
+ },
+ "te_asia46_tt_sign_without_bases": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army goes home.",
+  "es": "Nos independizamos dentro de unos siete meses. Entonces tenemos un pacto de defensa con Estados Unidos, y su ejército se marcha a casa."
+ },
+ "te_asia46_tt_standstill": {
+  "en": "Hyderabad's laws and taxes stay the Nizam's for a year. We then decide about it again.",
+  "es": "Las leyes y los impuestos de Hyderabad siguen siendo los del nizam durante un año. Después volvemos a decidir sobre ello."
+ },
+ "te_asia46_tt_strike_banned": {
+  "en": "The strike does not take place. Japan's government decides what the unions get in its stead.",
+  "es": "La huelga no se celebra. El gobierno de Japón decide qué reciben los sindicatos a cambio."
+ },
+ "te_asia46_tt_talks_begin": {
+  "en": "A peace treaty with Japan comes before the United States within weeks.",
+  "es": "Un tratado de paz con Japón se presenta ante Estados Unidos en unas semanas."
+ },
+ "te_asia46_tt_un_commission": {
+  "en": "The United Nations sends a commission. It brings a cease-fire to both sides after 13 months of fighting, where they would otherwise tire after 20.",
+  "es": "Las Naciones Unidas envían una comisión. Logra un alto el fuego para ambos bandos tras 13 meses de combates, cuando de otro modo se cansarían tras 20."
+ },
+ "te_asia46_tt_union_of_citizens": {
+  "en": "Everybody born in Malaya can become a citizen. If a rising comes, the government's hold gains 0.5 a month from this.",
+  "es": "Todos los nacidos en Malaya pueden hacerse ciudadanos. Si llega un alzamiento, el control del Gobierno gana 0,5 al mes por esto."
+ },
+ "te_asia46_tt_villages": {
+  "en": "Half a million people are moved into guarded villages. The government's hold on Malaya gains 1 a month.",
+  "es": "Medio millón de personas son trasladadas a aldeas vigiladas. El control del Gobierno sobre Malaya gana 1 al mes."
+ },
+ "te_asia46_tt_villages_and_hearts": {
+  "en": "Half a million people are moved into villages of their own. The government's hold on Malaya gains 1.5 a month.",
+  "es": "Medio millón de personas son trasladadas a aldeas propias. El control del Gobierno sobre Malaya gana 1,5 al mes."
+ },
+ "te_asia46_tt_vote_asked": {
+  "en": "India decides whether Kashmir votes, joins India or is divided.",
+  "es": "India decide si Cachemira vota, se une a India o se divide."
+ },
+ "te_asia46_tt_vote_in_a_year": {
+  "en": "Kashmir votes in a year, and the winner takes all of it. Pakistan's chance is 60% and India's is 40%.",
+  "es": "Cachemira vota dentro de un año, y el vencedor se la queda entera. La probabilidad de Pakistán es del 60% y la de India del 40%."
+ },
+ "te_asia46_volunteers_banned": {
+  "en": "The Volunteers Banned",
+  "es": "Los voluntarios, prohibidos"
+ },
+ "te_asia46_volunteers_banned_desc": {
+  "en": "The government has banned the Hindu volunteer movement and is holding its leaders.",
+  "es": "El Gobierno ha prohibido el movimiento de voluntarios hindúes y tiene detenidos a sus jefes."
+ },
+ "te_asia46_wages_raised": {
+  "en": "Higher Wages",
+  "es": "Salarios más altos"
+ },
+ "te_asia46_wages_raised_desc": {
+  "en": "The railwaymen, teachers and clerks got a good part of what they asked for.",
+  "es": "Los ferroviarios, los maestros y los oficinistas consiguieron buena parte de lo que pedían."
+ },
+ "te_asia46_watching_the_polls": {
+  "en": "Watching the Polls",
+  "es": "Vigilancia de las urnas"
+ },
+ "te_asia46_watching_the_polls_desc": {
+  "en": "Our officials run the vote in Hyderabad and count it twice.",
+  "es": "Nuestros funcionarios organizan la votación en Hyderabad y cuentan los votos dos veces."
+ },
+ "te_asia46_works_councils": {
+  "en": "Works Councils",
+  "es": "Comités de empresa"
+ },
+ "te_asia46_works_councils_desc": {
+  "en": "Managers and workers sit down together once a week.",
+  "es": "Directivos y obreros se sientan juntos una vez por semana."
+ },
+ "te_asia46_workshop_of_asia": {
+  "en": "The Workshop of Asia",
+  "es": "El taller de Asia"
+ },
+ "te_asia46_workshop_of_asia_desc": {
+  "en": "American cotton, coal and credit go to Japan's factories.",
+  "es": "El algodón, el carbón y el crédito estadounidenses van a parar a las fábricas de Japón."
+ },
+ "war_goal_te_asia46_all_kashmir": {
+  "en": "All of Kashmir, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "es": "Toda Cachemira, de [WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_asia46_all_kashmir_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] gets all of Kashmir.",
+  "es": "[WAR_GOAL_DRAFT.GetHolder.GetName] obtiene toda Cachemira."
+ },
+ "war_goal_te_asia46_all_kashmir_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to take Kashmir.",
+  "es": "Intenta convencer a [WAR_GOAL_DRAFT.GetHolder.GetName] de que se una a nuestro bando ayudándole a tomar Cachemira."
+ },
+ "war_goal_te_asia46_all_kashmir_type_desc": {
+  "en": "The winner gets all of Kashmir. It also gets Kashmir if the other side gives way before the fighting starts.",
+  "es": "El vencedor obtiene toda Cachemira. También la obtiene si el otro bando cede antes de que empiecen los combates."
+ },
+ "war_goal_te_asia46_all_kashmir_type_name": {
+  "en": "All of Kashmir",
+  "es": "Toda Cachemira"
+ }
+}

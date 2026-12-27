@@ -1,0 +1,7 @@
+﻿# Standing: what prestige leaves out (docs/systems_method.md, "Standing"). The first ends with the armies in Vienna; the
+# other two fade
+COUNTRIES = {
+	c:RUS ?= { add_modifier = { name = te_late_start_took_berlin months = 120 } }
+	c:GBR ?= { add_modifier = { name = te_late_start_victorious_and_broke months = 60 is_decaying = yes } }
+	c:ITA ?= { add_modifier = { name = te_late_start_defeated_country months = 120 is_decaying = yes } }
+}

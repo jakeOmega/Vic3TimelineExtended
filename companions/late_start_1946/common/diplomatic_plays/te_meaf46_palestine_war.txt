@@ -1,0 +1,25 @@
+﻿# The war of 1948 over Palestine (docs/middle_east_africa_method.md). Only te_meaf46_open_play opens it. Egypt's goal is the
+# type's own; Israel's is added as the play is created. The others join the war, not the play, so no pact of 1936 is called in
+dp_te_meaf46_palestine_war = {
+	war_goal = te_meaf46_take_palestine
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+	add_infamy_for_starting_target_wargoals = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	texture = "gfx/interface/icons/war_goals/unification.dds"
+	selectable_in_lens = { always = no }
+
+	possible = {
+		c:EGY ?= this
+		c:ISR ?= scope:target_country
+	}
+
+	ai_acceptance_max = 0
+
+	on_weekly_pulse = { }
+	on_war_begins = {
+		te_meaf46_war_begins = yes
+	}
+	on_war_end = { }
+}

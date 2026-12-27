@@ -1,0 +1,41 @@
+state,owner,splits,claims,sources,note
+NEJD,ARA,,,ibs_iraq_saudi;ibs_kuwait_saudi,
+OMAN,OMA,"box:56.2,57.9,21.85,23.3>IMO; box:57.0,57.9,21.4,21.6>IMO; box:58.2,59.0,21.85,22.6>IMO",OMA;ARA,qdl_oman;oman_1939_report;oman_imamate;saudi_line_1935,"The Sultan held the coast and Dhofar. The Imam governed the interior from Ibri to the Sharqiyah under the 1920 Treaty of Seeb; the line between them was never defined, so the Dhahirah desert and the Wusta are left with the Sultan. The Sultan claimed the whole; Saudi Arabia claimed the west in 1935, to 56 E at 22 N"
+ABU_DHABI,ABU,"near:50.6,25.9>BHN; box:51.0,51.5,24,26>QTR",PER;ARA,frus_1946_gulf;saudi_line_1935;iranica_bahrain;frus_1948_bahrain,"Trucial States, with Bahrain and Qatar split off; all under British protection. Iran claimed Bahrain from 1927 on. Saudi Arabia claimed the south and west in 1935, never settled. Bahrain's claim to Zubarah in Qatar is smaller than a province"
+YEMEN,YEM,"old:LAH>GBR*; old:MAH>GBR*; old:KAT>GBR*; near:46.15,15.02>GBR*",YEM;ARA,yemen_kingdom;yemen_treaty_1934;yemen_evacuation_1934;saudi_line_1935,"Aden Colony and Protectorate split off along the frontier left as it stood in the 1934 Treaty of Sana'a, which put off settling it; the Imam did not accept the British line. Saudi Arabia claimed the protectorate's desert north of 17 N in 1935, but nothing from Yemen itself after 1934"
+HEDJAZ,ARA,"near:35.76,29.36>EOT; near:36.39,29.45>EOT",ARA,ibs_jordan_saudi;yemen_kingdom,"Ma'an and Aqaba district under Transjordan; Ibn Saud never accepted that line and agreed in 1927 only to leave it as it was. Asir and Najran are Saudi by the 1934 Treaty of Taif, which closes Yemen's claim"
+HAIL,ARA,"near:37.78,33.04>SYR; near:38.14,33.55>SYR; near:38.55,34.16>SYR; near:38.87,33.55>SYR; near:39.20,34.14>SYR; near:39.49,33.72>SYR; near:39.92,34.19>SYR; box:36.8,37.6,30.0,31.0>EOT; near:37.19,31.74>EOT; near:37.56,32.33>EOT; near:37.87,31.81>EOT; near:38.20,32.45>EOT; near:38.57,31.95>EOT; near:38.59,32.89>EOT; near:38.87,32.37>EOT; lon>39&lat>32>IRQ; lon>41&lat>31.2>IRQ; near:40.43,31.92>IRQ; near:42.82,31.08>IRQ; near:42.19,31.16>IRQ; lon>43.1&lat>29.9>IRQ; near:44.50,29.45>IRQ; near:45.09,29.34>IRQ; near:45.75,29.30>IRQ; near:46.24,29.23>IRQ",,ibs_iraq_saudi;ibs_jordan_saudi;ibs_iraq_jordan;ibs_iraq_syria,"The game's region runs north over the deserts of Jordan, Syria and Iraq, split off along the 1922, 1925 and 1932 lines; the shared Iraqi-Saudi neutral zone is smaller than a province"
+CYPRUS,GBR*,,,un_res_66,Crown colony
+TRANSJORDAN,EOT,,ARA,ibs_jordan_saudi;transjordan_emirate,"British mandate with its own government until March 1946. Saudi Arabia claimed Ma'an and Aqaba. Abdullah's Greater Syria plan was a union scheme, not a claim to land"
+PALESTINE,GBR*,,,mandate_palestine,British mandate
+LEBANON,LEB,,,ibs_israel_lebanon;frus_levant_1946,"Independent, with French and British troops still there. The province by the border also covers northern Galilee"
+SYRIA,SYR,,,ibs_jordan_syria;ibs_iraq_syria;frus_levant_1946,"Independent, with French and British troops still there"
+ALEPPO,SYR,"near:36.44,36.43>TUR",SYR,ibs_syria_turkey;zamir_alexandretta,Hatay (Alexandretta) split off: France ceded it to Turkey in 1939. Syria was asking for its return in December 1945
+BAGHDAD,IRQ,,,ibs_iraq_syria;ibs_iran_iraq,
+MOSUL,IRQ,,,ibs_iraq_turkey,The 1926 treaty closes Turkey's claim
+DEIR_EZ_ZOR,SYR,"near:41.49,34.64>IRQ; near:41.55,35.99>IRQ; near:41.78,35.23>IRQ; near:42.06,36.15>IRQ; near:42.14,34.62>IRQ; near:42.47,35.23>IRQ",,ibs_iraq_syria,Sinjar and the Euphrates below Abu Kamal are Iraq's by the League's 1932 line
+BASRA,IRQ,"near:47.2,29.3>KUW; near:47.8,29.5>KUW; near:47.9,28.7>KUW",,ibs_kuwait_saudi;frus_1946_gulf;iraq_letter_1992,"Kuwait split off, under British protection. No Iraqi claim: Iraq's 1932 letters accepted the frontier, though it later said they were never ratified. The Kuwaiti-Saudi neutral zone is shown as Kuwait's"
+FARS,PER,,,ibs_iran_iraq;ibs_iran_ussr,
+LARISTAN,PER,,,ibs_iran_iraq;ibs_iran_ussr,
+KERMAN,PER,,,ibs_iran_iraq;ibs_iran_ussr,
+SISTAN,PER,,,ibs_afghan_iran,
+KHORASAN,PER,,,ibs_afghan_iran;ibs_iran_ussr,
+KHUZESTAN,PER,,,ibs_iran_iraq,The 1937 treaty settled the Shatt al-Arab
+ISFAHAN,PER,,,ibs_iran_iraq;ibs_iran_ussr,
+MAZANDARAN,PER,,,ibs_iran_ussr,"Under Soviet occupation, but run by Iran"
+IRAKAJEMI,PER,,,ibs_iran_iraq;ibs_iran_ussr,
+SEMNAN,PER,,,ibs_iran_iraq;ibs_iran_ussr,
+TABRIZ,AZB,"near:46.43,36.58>KUR",PER,frus_iran_dec20;frus_iran_dec27;frus_iran_jan2;baku_nov27;iranica_azerbaijan;mahabad,"The Azerbaijan People's Government took Tabriz and Zanjan in November and December 1945, shielded by Soviet troops who kept the Iranian army out. Iran claimed it. Bukan was under the Kurdish government at Mahabad"
+URMIA,AZB,"near:45.73,36.53>KUR; near:45.23,36.75>KUR; near:45.46,36.09>PER",PER,frus_iran_dec27;frus_iran_jan2;iranica_azerbaijan;mahabad;frus_kurds_1945,"Urmia (Rezaieh) fell to the Azerbaijan People's Government in December 1945. Mahabad, Naqadeh and Oshnavieh were under the Kurdish government set up on December 15, 1945 and proclaimed a republic on January 22, 1946. Soviet troops shielded both. Iran claimed them"
+LURISTAN,PER,,,ibs_iran_iraq,
+PERSIAN_KURDISTAN,PER,,,ibs_iran_iraq,
+HUDAVENDIGAR,TUR,,,ibs_turkey_ussr;ibs_syria_turkey,
+AYDIN,TUR,,,ibs_turkey_ussr;ibs_syria_turkey,
+KONYA,TUR,,,ibs_turkey_ussr;ibs_syria_turkey,
+KASTAMONU,TUR,,,ibs_turkey_ussr;ibs_syria_turkey,
+DIYARBAKIR,TUR,,,ibs_syria_turkey;ibs_iraq_turkey,
+ADANA,TUR,,,ibs_syria_turkey,
+TRABZON,TUR,,,ibs_turkey_ussr;frus_georgia_1945,"No Soviet claim: the Georgian professors' article of December 1945 asked for this coast, not the government"
+ERZURUM,TUR,,,ibs_turkey_ussr,
+ANKARA,TUR,,,ibs_turkey_ussr;ibs_syria_turkey,
+KARS,TUR,"near:42.08,41.48>RUS",RUS,ibs_turkey_ussr;frus_molotov_1945,"Batumi split off. In June 1945 Molotov asked Turkey to give back the land ceded in 1921, Kars and Ardahan; dropped in 1953"

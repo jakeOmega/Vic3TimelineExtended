@@ -329,7 +329,8 @@ nd_covered_country_struck_by = {
 
 # Does a country we cover carry a fresh strike's aftermath? The Rules of War
 # law yields to it as it does to a strike on our own cities
-# (nd_war_law_exception).
+# (nd_war_law_exception). Not a strike of our own on a country since made our
+# subject: it is no reason to strike again.
 nd_covered_country_struck = {
 	save_temporary_scope_as = nd_ccs2_self
 	OR = {
@@ -340,6 +341,7 @@ nd_covered_country_struck = {
 					has_modifier = nuclear_strike_aftermath
 					has_modifier = tactical_nuke_aftermath
 				}
+				NOT = { var:nd_struck_by ?= scope:nd_ccs2_self }
 			}
 		}
 		any_scope_treaty = {

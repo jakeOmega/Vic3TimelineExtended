@@ -1,0 +1,842 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md). Global variables hold the state, because either side may have a
+# revolution, whose winner keeps neither modifiers nor lists:
+#   te_vietnam_stage   1 talks, 2 the play that opens the war, 3 war
+#   te_vietnam_talks   0 to 100
+#   te_vietnam_months  months since the stage began (te_vietnam_count for the talks, from the first event)
+#   te_vietnam_signed  Hanoi signed the terms of March 1946, which promised the south a vote
+#   te_vietnam_settle  the armistice agreed, by the reason it will close with, until the fighting stops
+#   te_vietnam_first_clash, _second_clash  the shooting at Haiphong (te_vietnam.7), which comes twice at most
+#   te_vietnam_end     why the question closed: 1 a free state in the union, 2 independence, 3 French terms, 4 Vietnam won,
+#                      5 divided, 6 overtaken by other events, 7 no settlement
+#   te_vietnam_lost    the share of Hanoi's land that is occupied, for the log
+#   te_vietnam_news    the last thing that happened, for the journal entries
+
+# Any scope. BY is one of the amounts with a te_vietnam_tt_up_ or te_vietnam_tt_down_ text
+te_vietnam_talks_up = {
+	custom_tooltip = {
+		text = te_vietnam_tt_up_$BY$
+		change_global_variable = { name = te_vietnam_talks add = $BY$ }
+		clamp_global_variable = { name = te_vietnam_talks min = 0 max = 100 }
+	}
+}
+
+te_vietnam_talks_down = {
+	custom_tooltip = {
+		text = te_vietnam_tt_down_$BY$
+		change_global_variable = { name = te_vietnam_talks subtract = $BY$ }
+		clamp_global_variable = { name = te_vietnam_talks min = 0 max = 100 }
+	}
+}
+
+te_vietnam_tell = {
+	hidden_effect = { set_global_variable = { name = te_vietnam_news value = $NEWS$ } }
+}
+
+te_vietnam_open_talks = {
+	set_global_variable = { name = te_vietnam_stage value = 1 }
+	set_global_variable = { name = te_vietnam_talks value = 40 }
+	set_global_variable = { name = te_vietnam_count value = 0 }
+	set_global_variable = { name = te_vietnam_news value = 0 }
+	set_global_variable = te_vietnam_admiral
+	set_global_variable = te_vietnam_militias
+}
+
+te_vietnam_add_talks_entry = {
+	if = {
+		limit = { NOT = { has_global_variable = te_vietnam_talking } }
+		set_global_variable = te_vietnam_talking
+	}
+	c:FRA ?= {
+		if = {
+			limit = { NOT = { has_journal_entry = je_te_vietnam_talks } }
+			add_journal_entry = { type = je_te_vietnam_talks }
+		}
+	}
+	c:VNM ?= {
+		if = {
+			limit = { NOT = { has_journal_entry = je_te_vietnam_talks } }
+			add_journal_entry = { type = je_te_vietnam_talks }
+		}
+	}
+}
+
+te_vietnam_add_war_entry = {
+	c:FRA ?= {
+		if = {
+			limit = { NOT = { has_journal_entry = je_te_vietnam_war } }
+			add_journal_entry = { type = je_te_vietnam_war }
+		}
+	}
+	c:VNM ?= {
+		if = {
+			limit = { NOT = { has_journal_entry = je_te_vietnam_war } }
+			add_journal_entry = { type = je_te_vietnam_war }
+		}
+	}
+}
+
+# Any scope: the question is closed. The journal entries read te_vietnam_end and end themselves
+te_vietnam_close = {
+	set_global_variable = { name = te_vietnam_end value = $REASON$ }
+	set_global_variable = { name = te_vietnam_stage value = 0 }
+	set_global_variable = { name = te_vietnam_count value = 0 }
+	if = {
+		limit = { has_global_variable = te_vietnam_settle }
+		remove_global_variable = te_vietnam_settle
+	}
+	c:VNM ?= {
+		te_vietnam_take_off = { MODIFIER = te_vietnam_peoples_war }
+		te_vietnam_take_off = { MODIFIER = te_vietnam_city_war }
+		te_vietnam_take_off = { MODIFIER = te_vietnam_foreign_arms }
+	}
+	c:FRA ?= {
+		te_vietnam_take_off = { MODIFIER = te_vietnam_american_arms }
+		te_vietnam_take_off = { MODIFIER = te_vietnam_last_plan }
+	}
+	debug_log = "TE_LATE_START Vietnam closed end=[GetGlobalVariable('te_vietnam_end').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+te_vietnam_take_off = {
+	if = {
+		limit = { has_modifier = $MODIFIER$ }
+		remove_modifier = $MODIFIER$
+	}
+}
+
+# Any scope: Paris sends a civilian to Saigon, and the admiral goes home
+te_vietnam_recall_admiral = {
+	custom_tooltip = {
+		text = te_vietnam_tt_admiral_gone
+		if = {
+			limit = { has_global_variable = te_vietnam_admiral }
+			remove_global_variable = te_vietnam_admiral
+		}
+		c:INC ?= {
+			ruler ?= { save_scope_as = te_vietnam_old_commissioner }
+			create_character = {
+				template = te_vietnam_emile_bollaert
+				on_created = { set_character_as_ruler = yes }
+			}
+			scope:te_vietnam_old_commissioner ?= { place_character_in_void = 1 }
+		}
+	}
+}
+
+# Country scope (Vietnam): SHARE of its people in Tonkin and Annam turn against the government
+te_vietnam_hanoi_murmurs = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_TONKIN
+				state_region = s:STATE_ANNAM
+			}
+		}
+		add_radicals_in_state = { value = $SHARE$ }
+	}
+}
+
+# Any scope: the vote on the south that France promised in March
+te_vietnam_hold_vote = {
+	random_list = {
+		70 = {
+			custom_tooltip = {
+				text = te_vietnam_tt_vote_joins
+				te_vietnam_south_joins = yes
+				set_global_variable = te_vietnam_south_voted
+			}
+			te_vietnam_talks_up = { BY = 25 }
+			te_vietnam_tell = { NEWS = 6 }
+		}
+		30 = {
+			custom_tooltip = te_vietnam_tt_vote_stays
+			te_vietnam_talks_down = { BY = 10 }
+			te_vietnam_tell = { NEWS = 7 }
+		}
+	}
+}
+
+# Country scope (France): the State of Vietnam's own army takes over the fighting
+te_vietnam_leave_it_to_saigon = {
+	c:DAI ?= {
+		add_liberty_desire = 20
+		add_modifier = { name = te_vietnam_national_army months = 36 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The map
+# ---------------------------------------------------------------------------
+
+# Any scope: the south joins Vietnam. Cambodia stays with whoever governs Indochina
+te_vietnam_south_joins = {
+	if = {
+		limit = { exists = c:DAI exists = c:VNM }
+		c:VNM = { annex = c:DAI }
+	}
+	else_if = {
+		limit = { exists = c:VNM exists = s:STATE_MEKONG.region_state:INC }
+		if = {
+			limit = { exists = s:STATE_CAMBODIA.region_state:INC }
+			c:INC = { set_capital = STATE_CAMBODIA }
+			s:STATE_MEKONG.region_state:INC = { set_state_owner = c:VNM }
+			c:INC = { set_variable = te_vietnam_cambodia_only }
+		}
+		else = {
+			c:VNM = { annex = c:INC }
+		}
+	}
+}
+
+# Any scope: a Vietnam under France beside the one in Hanoi. French Indochina itself becomes it, so that its army and its
+# part in a war carry over, and Cambodia becomes a protectorate of its own first
+te_vietnam_found_state = {
+	if = {
+		limit = {
+			NOT = { exists = c:DAI }
+			exists = c:FRA
+			exists = s:STATE_MEKONG.region_state:INC
+		}
+		if = {
+			limit = {
+				NOT = { exists = c:CAM }
+				exists = s:STATE_CAMBODIA.region_state:INC
+			}
+			create_country = {
+				tag = CAM
+				origin = c:INC
+				state = s:STATE_CAMBODIA.region_state:INC
+				on_created = { set_country_type = unrecognized }
+			}
+			if = {
+				limit = { c:CAM ?= { is_subject = no } }
+				c:FRA = { create_diplomatic_pact = { country = c:CAM type = protectorate } }
+			}
+			else_if = {
+				limit = { c:CAM ?= { is_subject_of = c:FRA } }
+				c:CAM = { change_subject_type = subject_type_protectorate }
+			}
+		}
+		c:INC = {
+			set_country_type = unrecognized
+			change_subject_type = subject_type_protectorate
+			change_tag = DAI
+		}
+		c:DAI ?= {
+			te_vietnam_one_people = { CULTURE = khmer }
+			te_vietnam_one_people = { CULTURE = lao }
+			te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
+			create_character = {
+				template = te_vietnam_bao_dai
+				save_scope_as = te_vietnam_emperor
+			}
+			scope:te_vietnam_emperor ?= { set_character_as_ruler = yes }
+			set_variable = te_vietnam_state
+		}
+	}
+	# France had already given the south to Hanoi
+	else_if = {
+		limit = {
+			NOT = { exists = c:DAI }
+			exists = s:STATE_MEKONG.region_state:VNM
+		}
+		create_country = {
+			tag = DAI
+			origin = c:VNM
+			state = s:STATE_MEKONG.region_state:VNM
+			on_created = {
+				create_character = {
+					template = te_vietnam_bao_dai
+					save_scope_as = te_vietnam_emperor
+				}
+				scope:te_vietnam_emperor ?= { set_character_as_ruler = yes }
+				set_variable = te_vietnam_state
+			}
+		}
+	}
+	set_global_variable = te_vietnam_state_founded
+}
+
+te_vietnam_one_people = {
+	if = {
+		limit = { country_has_primary_culture = cu:$CULTURE$ }
+		remove_primary_culture = cu:$CULTURE$
+	}
+}
+
+# Any scope: two Vietnams, on either side of the 17th parallel. STATE_ANNAM is cut there and the Mekong all goes south
+te_vietnam_divide = {
+	te_vietnam_found_state = yes
+	if = {
+		limit = { exists = c:DAI exists = c:VNM }
+		s:STATE_MEKONG.region_state:VNM ?= { set_state_owner = c:DAI }
+		s:STATE_ANNAM = {
+			set_owner_of_provinces = {
+				country = c:DAI
+				provinces = { x3070A0 xC08B17 xB070A0 xA01EF1 xC46194 xFAB663 xEDBFB1 xEF3060 }
+			}
+			add_claim = c:DAI
+			add_claim = c:VNM
+		}
+		s:STATE_TONKIN = { add_claim = c:DAI }
+		s:STATE_MEKONG = {
+			add_claim = c:DAI
+			add_claim = c:VNM
+		}
+		c:DAI = {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			set_variable = te_vietnam_divided
+			change_relations = { country = c:VNM value = -60 }
+			create_bidirectional_truce = { country = c:VNM months = 24 }
+			every_scope_state = {
+				limit = { state_region = s:STATE_ANNAM }
+				add_radicals_in_state = { value = 0.15 }
+			}
+		}
+		c:VNM = { set_variable = te_vietnam_divided }
+		te_late_start_trading_houses = { STATE = STATE_MEKONG TAG = DAI LEVELS = 3 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Settlements
+# ---------------------------------------------------------------------------
+
+# Any scope: Vietnam is a free state in the French Union, with the south
+te_vietnam_free_state = {
+	te_vietnam_south_joins = yes
+	if = {
+		limit = {
+			exists = c:FRA
+			c:VNM ?= { is_subject = no }
+		}
+		c:FRA = {
+			create_diplomatic_pact = { country = c:VNM type = protectorate }
+			change_relations = { country = c:VNM value = 60 }
+			add_modifier = { name = colonial_stability_positive_event days = 365 }
+		}
+	}
+}
+
+# Any scope: France recognizes Vietnam, the south included
+te_vietnam_independence = {
+	te_vietnam_south_joins = yes
+	if = {
+		limit = { exists = c:FRA exists = c:VNM }
+		c:VNM = { set_country_type = recognized }
+		c:FRA = {
+			change_relations = { country = c:VNM value = 50 }
+			create_bidirectional_truce = { country = c:VNM months = 60 }
+			add_modifier = { name = colonial_stability_negative_event days = 365 }
+			ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		}
+	}
+}
+
+# Any scope: each settlement that te_vietnam_agree can make, taking effect. The number is the reason the chain closes with
+te_vietnam_carry_out_1 = {
+	te_vietnam_free_state = yes
+	te_vietnam_close = { REASON = 1 }
+}
+
+te_vietnam_carry_out_2 = {
+	te_vietnam_independence = yes
+	te_vietnam_close = { REASON = 2 }
+}
+
+# France's terms, taken without a war: the south stays apart
+te_vietnam_carry_out_3 = {
+	c:FRA = { create_diplomatic_pact = { country = c:VNM type = protectorate } }
+	te_vietnam_close = { REASON = 3 }
+}
+
+te_vietnam_carry_out_5 = {
+	te_vietnam_divide = yes
+	if = {
+		limit = { exists = c:FRA exists = c:VNM }
+		c:FRA = {
+			create_bidirectional_truce = { country = c:VNM months = 60 }
+			add_modifier = { name = colonial_stability_negative_event days = 365 }
+			ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		}
+		c:VNM = { set_country_type = recognized }
+	}
+	te_vietnam_close = { REASON = 5 }
+}
+
+# Any scope: the armistice agreed takes effect, once nobody is fighting. A war can end by agreement only in 2 or 5
+te_vietnam_carry_out_armistice = {
+	if = {
+		limit = { global_var:te_vietnam_settle = 5 }
+		te_vietnam_carry_out_5 = yes
+	}
+	else = {
+		te_vietnam_carry_out_2 = yes
+	}
+}
+
+# Any scope, from an option: agreed. In peace it takes effect at once, in war when the fighting has stopped
+te_vietnam_agree = {
+	hidden_effect = {
+		if = {
+			limit = { te_vietnam_fighting = yes }
+			set_global_variable = { name = te_vietnam_settle value = $REASON$ }
+			set_global_variable = { name = te_vietnam_waiting value = 0 }
+			te_vietnam_tell = { NEWS = 30 }
+			te_vietnam_stop_war = yes
+		}
+		else = {
+			te_vietnam_carry_out_$REASON$ = yes
+		}
+	}
+}
+
+# The war stops today, as China's did along its line in the twenty-fourth test game (te_china_1946_stop_and_settle). The month
+# after, the land changes hands (te_vietnam_carry_out_armistice)
+te_vietnam_stop_war = {
+	every_diplomatic_play = {
+		limit = {
+			OR = {
+				AND = {
+					initiator_is = c:VNM
+					target_is = c:FRA
+				}
+				AND = {
+					initiator_is = c:FRA
+					target_is = c:VNM
+				}
+			}
+		}
+		end_play = yes
+	}
+}
+
+# The other way out, if end_play didn't stop it: the two goals lapse by themselves (valid), and this takes them off too, which
+# was measured to work in a war
+te_vietnam_drop_goals = {
+	c:VNM = {
+		random_scope_war = {
+			limit = { is_war_participant = c:FRA }
+			diplomatic_play ?= {
+				remove_war_goal = { who = c:VNM type = te_vietnam_expel_france }
+				remove_war_goal = { who = c:FRA type = te_vietnam_restore_france }
+			}
+		}
+	}
+}
+
+# Still at war a month after an armistice: the war ends by itself when both leaders' war support is at its lowest
+te_vietnam_wind_down = {
+	te_vietnam_drop_goals = yes
+	c:VNM = {
+		random_scope_war = {
+			limit = { is_war_participant = c:FRA }
+			add_war_war_support = { target = c:VNM value = -100 }
+			add_war_war_support = { target = c:FRA value = -100 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# War
+# ---------------------------------------------------------------------------
+
+te_vietnam_open_war = {
+	hidden_effect = {
+		set_global_variable = { name = te_vietnam_stage value = 2 }
+		set_global_variable = { name = te_vietnam_months value = 0 }
+		te_vietnam_open_play = yes
+	}
+}
+
+# te_late_start.32 turns the play into a war the next day. In the twenty-fourth test game the play ran its weeks instead, Hanoi's
+# AI backed down in the middle of October 1946, and French terms were enforced without a shot
+te_vietnam_open_play = {
+	if = {
+		limit = {
+			exists = c:FRA
+			exists = c:VNM
+			te_vietnam_fighting = no
+		}
+		c:VNM = {
+			# This war has its own ending: the main mod's cease-fire lines draw no line in it
+			set_variable = { name = te_cfl_own_script value = 1 days = 5475 }
+			end_truce = c:FRA
+			create_diplomatic_play = {
+				name = te_vietnam_war_name
+				type = dp_te_vietnam_war
+				target_country = c:FRA
+				escalation = 80
+				add_war_goal = {
+					holder = c:FRA
+					type = te_vietnam_restore_france
+					target_country = c:VNM
+					primary_demand = yes
+				}
+			}
+			trigger_event = { id = te_late_start.32 days = 1 }
+		}
+	}
+}
+
+te_vietnam_war_begins = {
+	set_global_variable = { name = te_vietnam_stage value = 3 }
+	set_global_variable = { name = te_vietnam_months value = 0 }
+	set_global_variable = { name = te_vietnam_donors value = 0 }
+	te_vietnam_tell = { NEWS = 20 }
+	te_vietnam_add_war_entry = yes
+	c:VNM = { trigger_event = { id = te_vietnam.11 popup = yes } }
+	debug_log = "TE_SELF_CHECK OK late_start_vietnam_war [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Vietnam's scope: one more country sends arms
+te_vietnam_add_donor = {
+	hidden_effect = {
+		change_global_variable = { name = te_vietnam_donors add = 1 }
+		te_vietnam_take_off = { MODIFIER = te_vietnam_foreign_arms }
+	}
+	add_modifier = {
+		name = te_vietnam_foreign_arms
+		multiplier = global_var:te_vietnam_donors
+	}
+}
+
+# Country scope (France or Vietnam): asks the other side to a conference
+te_vietnam_propose = {
+	# The other side may have asked while this question was open
+	if = {
+		limit = { te_vietnam_may_propose = yes }
+		set_global_variable = { name = te_vietnam_asked value = this days = 120 }
+		set_global_variable = { name = te_vietnam_rested value = 1 days = 365 }
+		if = {
+			limit = { c:FRA ?= this }
+			c:VNM ?= { trigger_event = { id = te_vietnam.16 popup = yes } }
+		}
+		else = {
+			c:FRA ?= { trigger_event = { id = te_vietnam.16 popup = yes } }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The month, by stage. No scope
+# ---------------------------------------------------------------------------
+
+te_vietnam_talks_month = {
+	change_global_variable = { name = te_vietnam_count add = 1 }
+	if = {
+		limit = {
+			OR = {
+				te_vietnam_parties_stand = no
+				te_vietnam_fighting = yes
+			}
+		}
+		te_vietnam_close = { REASON = 6 }
+	}
+	else = {
+		# The entry waits for the first answers, but not for ever
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_vietnam_talking }
+				global_var:te_vietnam_count >= 2
+			}
+			te_vietnam_add_talks_entry = yes
+		}
+		if = {
+			limit = { has_global_variable = te_vietnam_talking }
+			# Again each month: a revolution's winner doesn't keep the entry
+			te_vietnam_add_talks_entry = yes
+			change_global_variable = { name = te_vietnam_talks add = te_vietnam_drift }
+			clamp_global_variable = { name = te_vietnam_talks min = 0 max = 100 }
+		}
+		# Three months after the first offer, the south
+		if = {
+			limit = {
+				global_var:te_vietnam_count = 3
+				te_vietnam_south_is_french = yes
+			}
+			c:FRA = { trigger_event = { id = te_vietnam.3 popup = yes } }
+		}
+		# Six months after it, the conference
+		else_if = {
+			limit = { global_var:te_vietnam_count = 6 }
+			c:FRA = { trigger_event = { id = te_vietnam.4 popup = yes } }
+		}
+		# No treaty and no war after 21 months: the two get used to each other
+		else_if = {
+			limit = { global_var:te_vietnam_count >= 21 }
+			c:FRA = { create_bidirectional_truce = { country = c:VNM months = 24 } }
+			te_vietnam_close = { REASON = 7 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_vietnam_crisis }
+				NOT = { has_global_variable = te_vietnam_second_clash }
+				OR = {
+					AND = {
+						global_var:te_vietnam_count >= 8
+						global_var:te_vietnam_talks <= 35
+					}
+					AND = {
+						global_var:te_vietnam_count >= 4
+						global_var:te_vietnam_talks <= 5
+					}
+				}
+			}
+			set_global_variable = { name = te_vietnam_crisis value = 1 days = 170 }
+			if = {
+				limit = { has_global_variable = te_vietnam_first_clash }
+				set_global_variable = te_vietnam_second_clash
+			}
+			else = {
+				set_global_variable = te_vietnam_first_clash
+			}
+			c:FRA = { trigger_event = { id = te_vietnam.7 popup = yes } }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_vietnam_offered }
+				global_var:te_vietnam_count >= 7
+				global_var:te_vietnam_talks >= 70
+			}
+			set_global_variable = { name = te_vietnam_offered value = 1 days = 170 }
+			c:FRA = { trigger_event = { id = te_vietnam.9 popup = yes } }
+		}
+	}
+}
+
+te_vietnam_play_month = {
+	change_global_variable = { name = te_vietnam_months add = 1 }
+	if = {
+		limit = { te_vietnam_fighting = yes }
+		te_vietnam_war_begins = yes
+	}
+	else_if = {
+		limit = { c:VNM ?= { is_subject_of = c:FRA } }
+		te_vietnam_close = { REASON = 3 }
+	}
+	else_if = {
+		limit = { has_global_variable = te_vietnam_won }
+		te_vietnam_independence = yes
+		te_vietnam_close = { REASON = 4 }
+	}
+	else_if = {
+		limit = { te_vietnam_parties_stand = no }
+		te_vietnam_close = { REASON = 6 }
+	}
+	else_if = {
+		limit = { te_vietnam_play_on = no }
+		# One of the two was busy with another play, perhaps
+		if = {
+			limit = { global_var:te_vietnam_months <= 2 }
+			te_vietnam_open_play = yes
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_vietnam_war (no war three months after it was chosen) [TimeKeeper.GetCurrentDate.GetString]"
+			c:FRA = { create_bidirectional_truce = { country = c:VNM months = 24 } }
+			te_vietnam_close = { REASON = 7 }
+		}
+	}
+	else_if = {
+		limit = { global_var:te_vietnam_months = 6 }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_vietnam_war (the play has run six months without a war) [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+te_vietnam_war_month = {
+	change_global_variable = { name = te_vietnam_months add = 1 }
+	set_global_variable = { name = te_vietnam_lost value = 0 }
+	c:VNM ?= { set_global_variable = { name = te_vietnam_lost value = enemy_occupation } }
+	debug_log = "TE_LATE_START Vietnam month=[GetGlobalVariable('te_vietnam_months').GetValue|0] occupied=[GetGlobalVariable('te_vietnam_lost').GetValue|2] [TimeKeeper.GetCurrentDate.GetString]"
+	# The month after the State of Vietnam was founded
+	if = {
+		limit = {
+			has_global_variable = te_vietnam_state_founded
+			NOT = { has_global_variable = te_vietnam_state_checked }
+		}
+		set_global_variable = te_vietnam_state_checked
+		if = {
+			limit = {
+				c:DAI ?= {
+					is_subject_of = c:FRA
+					has_war_with = c:VNM
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_vietnam_state [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_vietnam_state (no State of Vietnam under France and in its war) [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = { c:VNM ?= { is_subject_of = c:FRA } }
+		te_vietnam_close = { REASON = 3 }
+	}
+	else_if = {
+		limit = {
+			has_global_variable = te_vietnam_won
+			te_vietnam_fighting = no
+		}
+		te_vietnam_independence = yes
+		te_vietnam_close = { REASON = 4 }
+	}
+	else_if = {
+		limit = {
+			te_vietnam_fighting = no
+			te_vietnam_parties_stand = yes
+			has_global_variable = te_vietnam_settle
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_vietnam_peace months=[GetGlobalVariable('te_vietnam_waiting').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+		te_vietnam_carry_out_armistice = yes
+	}
+	else_if = {
+		limit = { te_vietnam_parties_stand = no }
+		te_vietnam_close = { REASON = 6 }
+	}
+	# The war ended without a winner: each keeps what it holds
+	else_if = {
+		limit = { te_vietnam_fighting = no }
+		c:FRA = { create_bidirectional_truce = { country = c:VNM months = 24 } }
+		te_vietnam_close = { REASON = 7 }
+	}
+	else_if = {
+		limit = { has_global_variable = te_vietnam_settle }
+		change_global_variable = { name = te_vietnam_waiting add = 1 }
+		te_vietnam_wind_down = yes
+		if = {
+			limit = { global_var:te_vietnam_waiting >= 9 }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_vietnam_peace (nine months after the armistice the war is still on) [TimeKeeper.GetCurrentDate.GetString]"
+			te_vietnam_carry_out_armistice = yes
+		}
+	}
+	else = {
+		te_vietnam_add_war_entry = yes
+		te_vietnam_hills_hold = yes
+		te_vietnam_war_events = yes
+	}
+}
+
+# Any scope, monthly: Hanoi doesn't lose heart while it holds enough of its land. An enemy who only advances wears down the war
+# support of a country he wants whole, as in China (te_china_1946_villages_hold). From the hills it can lose more than from the
+# cities, but a government with nowhere left to go still gives in
+te_vietnam_hills_hold = {
+	c:VNM ?= {
+		if = {
+			limit = {
+				OR = {
+					enemy_occupation < 0.25
+					AND = {
+						has_modifier = te_vietnam_peoples_war
+						enemy_occupation < 0.6
+					}
+				}
+			}
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:FRA
+					is_war_participant = c:VNM
+				}
+				add_war_war_support = { target = c:VNM value = 10 }
+			}
+		}
+	}
+}
+
+te_vietnam_war_events = {
+	if = {
+		limit = {
+			global_var:te_vietnam_months >= 18
+			NOT = { has_global_variable = te_vietnam_sent_12 }
+			NOT = { exists = c:DAI }
+			exists = s:STATE_MEKONG.region_state:INC
+		}
+		set_global_variable = te_vietnam_sent_12
+		c:FRA = { trigger_event = { id = te_vietnam.12 popup = yes } }
+	}
+	else_if = {
+		limit = {
+			global_var:te_vietnam_months >= 24
+			NOT = { has_global_variable = te_vietnam_sent_13 }
+		}
+		set_global_variable = te_vietnam_sent_13
+		if = {
+			limit = { c:VNM = { ch_government_led_by_communists = yes } }
+			every_country = {
+				limit = {
+					ch_government_led_by_communists = yes
+					NOR = {
+						c:VNM ?= this
+						c:FRA ?= this
+						has_war_with = c:VNM
+						is_subject_of = c:FRA
+					}
+					OR = {
+						country_rank >= rank_value:major_power
+						c:CHI ?= this
+						c:PCN ?= this
+					}
+				}
+				trigger_event = { id = te_vietnam.13 popup = yes }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_vietnam_sent_14 }
+			c:USA ?= {
+				is_subject = no
+				NOT = { has_war_with = c:FRA }
+			}
+			OR = {
+				global_var:te_vietnam_months >= 36
+				AND = {
+					global_var:te_vietnam_months >= 26
+					global_var:te_vietnam_donors >= 1
+				}
+			}
+		}
+		set_global_variable = te_vietnam_sent_14
+		c:USA = { trigger_event = { id = te_vietnam.14 popup = yes } }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_vietnam_weary }
+			te_vietnam_may_propose = yes
+			OR = {
+				global_var:te_vietnam_months >= 48
+				AND = {
+					global_var:te_vietnam_months >= 12
+					c:FRA = { te_vietnam_tired = yes }
+				}
+			}
+		}
+		set_global_variable = { name = te_vietnam_weary value = 1 days = 540 }
+		c:FRA = { trigger_event = { id = te_vietnam.15 popup = yes } }
+	}
+}
+
+# After the division: two years on, the elections that were promised
+te_vietnam_elections_month = {
+	if = {
+		limit = {
+			exists = c:DAI
+			exists = c:VNM
+			c:DAI = {
+				is_subject = no
+				NOT = { has_war_with = c:VNM }
+			}
+			c:VNM = { is_subject = no }
+		}
+		change_global_variable = { name = te_vietnam_count add = 1 }
+		if = {
+			limit = { global_var:te_vietnam_count >= 24 }
+			set_global_variable = te_vietnam_elections
+			c:DAI = { trigger_event = { id = te_vietnam.19 popup = yes } }
+		}
+	}
+	else = {
+		set_global_variable = te_vietnam_elections
+	}
+}

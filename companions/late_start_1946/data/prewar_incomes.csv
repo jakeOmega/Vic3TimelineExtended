@@ -1,0 +1,27 @@
+tag,country,income_1938,income_after,year_after,sources,note
+GUS,Germany,7960,3534,1946,maddison_2020,
+GUK,Germany,7960,3534,1946,maddison_2020,
+GFR,Germany,7960,3534,1946,maddison_2020,
+GSV,Germany,7960,3534,1946,maddison_2020,
+AUS,Austria,5673,3118,1946,maddison_2020,
+HUN,Hungary,4232,2743,1946,maddison_2020,
+ROM,Romania,701,373,1946,maddison_2020,A drought year
+BUL,Bulgaria,2389,1710,1945,maddison_2020,No figure for 1946
+GRE,Greece,4267,2209,1946,maddison_2020,
+ITA,Italy,4981,3805,1946,maddison_2020,
+FRA,France,7119,6145,1946,maddison_2020,
+NET,Netherlands,8368,7104,1946,maddison_2020,
+RUS,Soviet Union,3427,3049,1946,maddison_2020,
+TUR,Turkey,2209,1831,1946,maddison_2020,Neutral until 1945 but mobilized throughout
+JAP,Japan,4257,2771,1946,maddison_2020,
+SKO,South Korea,1935,916,1946,maddison_2020,
+NKO,North Korea,1935,916,1946,maddison_2020,The south's fall: no figure for the north after 1943
+CHI,China,1003,799,1950,maddison_2020,No figure between 1938 and 1950
+PCN,Communist China,1003,799,1950,maddison_2020,China's fall
+PHI,Philippines,2295,1030,1946,maddison_2020,
+DEI,Dutch East Indies,1655,1159,1949,maddison_2020,No figure between 1941 and 1949
+MLD,Malay states,2515,1704,1947,maddison_2020,No figure for 1946
+BUR,Burma,1180,631,1950,maddison_2020,No figure between 1938 and 1950
+CEY,Ceylon,1953,1674,1946,maddison_2020,
+POL,Poland,3478,2551,1946,maddison_2020;poland_germans_1946,"1946 is data/economy's 1,600 in 1990 dollars, turned into 2011 dollars at the rate the two hold for 1938 (2,182 and 3,478): an estimate"
+GBR,Britain,100,90,1946,,"Income was higher than in 1938, but it went to the war and exports: what people could buy was about a tenth lower. From memory"

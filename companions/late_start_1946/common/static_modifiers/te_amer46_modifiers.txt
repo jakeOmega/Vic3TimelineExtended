@@ -1,0 +1,856 @@
+﻿# The Americas, Britain and France at home (docs/americas_home_method.md). All are timed, but for te_amer46_great_fear,
+# which te_amer46_fear_month gives and takes away.
+
+te_amer46_borrowed_presses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+te_amer46_broad_cabinet = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_law_enactment_success_add = -0.05
+}
+
+te_amer46_annulled_vote = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -15
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+te_amer46_our_railways = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	building_railway_throughput_add = -0.05
+	country_prestige_mult = 0.05
+}
+
+te_amer46_mixed_railways = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_railway_throughput_add = 0.05
+	state_trade_capacity_mult = 0.05
+}
+
+te_amer46_new_roads = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_infrastructure_mult = 0.05
+}
+
+te_amer46_renunciation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_eva_foundation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_mortality_mult = -0.02
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+te_amer46_saint_evita = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+te_amer46_her_book = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_education_access_add = -0.02
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_divorce_law = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.05
+}
+
+te_amer46_cardinal_visited = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_truce_offered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -10
+	unit_army_offense_mult = -0.05
+}
+
+te_amer46_purged_navy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_training_rate_mult = -0.1
+	unit_army_offense_mult = -0.05
+}
+
+te_amer46_neither_victors = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+	state_turmoil_effects_mult = 0.1
+}
+
+te_amer46_militias = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_armed_forces_approval_add = -2
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+te_amer46_national_union = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_law_enactment_success_add = 0.05
+}
+
+te_amer46_bogota_burned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_construction_mult = -0.1
+	country_legitimacy_base_add = -10
+}
+
+te_amer46_violencia = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_turmoil_effects_mult = 0.25
+	building_group_bg_agriculture_throughput_add = -0.1
+	state_mortality_mult = 0.02
+}
+
+te_amer46_national_front = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	country_law_enactment_success_add = -0.1
+}
+
+te_amer46_plains_amnesty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_turmoil_effects_mult = -0.1
+	building_group_bg_agriculture_throughput_add = 0.05
+}
+
+te_amer46_purged_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_training_rate_mult = -0.1
+	unit_army_offense_mult = -0.05
+}
+
+te_amer46_judges_junta = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_amer46_hollow_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_army_offense_mult = -0.1
+	building_training_rate_mult = -0.2
+}
+
+te_amer46_comibol = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_mining_throughput_add = -0.05
+	country_legitimacy_base_add = 5
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+te_amer46_tin_tax = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_mining_throughput_add = -0.03
+	state_tax_capacity_mult = 0.05
+}
+
+te_amer46_divided_estates = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_agriculture_throughput_add = -0.05
+	interest_group_ig_rural_folk_approval_add = 2
+}
+
+te_amer46_american_wheat = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_mortality_mult = -0.02
+	state_turmoil_effects_mult = -0.05
+}
+
+te_amer46_lost_buyer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_mining_throughput_add = -0.1
+}
+
+te_amer46_kept_a_friend = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_amer46_open_books = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_law_enactment_success_add = 0.05
+}
+
+te_amer46_garrisons_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_legitimacy_base_add = 10
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+te_amer46_price_of_peace = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+	interest_group_ig_armed_forces_approval_add = 1
+}
+
+te_amer46_moncada_dead = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -5
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+te_amer46_dealt_with_juntas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = -0.02
+}
+
+te_amer46_held_out_for_votes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.02
+	country_influence_mult = -0.02
+}
+
+te_amer46_unrecognized = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_trade_capacity_mult = -0.1
+	country_influence_mult = -0.1
+}
+
+te_amer46_garrison_rose = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -5
+	building_training_rate_mult = -0.1
+}
+
+te_amer46_decree_900 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.05
+	interest_group_ig_rural_folk_approval_add = 2
+	interest_group_ig_landowners_approval_add = -1
+}
+
+te_amer46_state_farms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.03
+}
+
+te_amer46_climbed_down = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+	country_prestige_mult = -0.05
+}
+
+te_amer46_no_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_education_access_add = 0.05
+	country_legitimacy_base_add = 5
+	country_prestige_mult = -0.05
+	building_training_rate_mult = -0.5
+}
+
+te_amer46_oil_strike = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_oil_rig_throughput_add = -0.5
+}
+
+te_amer46_petrobras = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_oil_rig_throughput_add = 0.1
+	country_legitimacy_base_add = 5
+	state_capitalists_investment_pool_contribution_add = -0.03
+}
+
+te_amer46_oil_partners = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_oil_rig_throughput_add = 0.1
+}
+
+te_amer46_oil_concessions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_oil_rig_throughput_add = 0.15
+	country_legitimacy_base_add = -5
+}
+
+te_amer46_testament = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_trade_unions_approval_add = 2
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+te_amer46_isolated_president = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+	country_law_enactment_success_add = -0.1
+}
+
+te_amer46_wage_round = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_ig_trade_unions_approval_add = 1
+	building_group_bg_heavy_industry_throughput_add = -0.02
+}
+
+te_amer46_price_line_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.04
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+}
+
+te_amer46_strike_wave = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.1
+	building_railway_throughput_add = -0.1
+}
+
+te_amer46_drafted_strikers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_trade_unions_approval_add = -1
+}
+
+te_amer46_taft_hartley = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.1
+	building_group_bg_heavy_industry_throughput_add = 0.02
+}
+
+te_amer46_smaller_labor_bill = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.05
+}
+
+te_amer46_veto_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_law_enactment_success_add = 0.05
+}
+
+te_amer46_first_base = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_assimilation_mult = 0.03
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_rights_program = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_radicals_from_political_movements_mult = -0.05
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_one_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.05
+	unit_morale_loss_mult = -0.03
+}
+
+te_amer46_one_regiment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.02
+}
+
+te_amer46_dixiecrats = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+	country_law_enactment_success_add = -0.05
+	interest_group_ig_landowners_approval_add = -1
+}
+
+te_amer46_southern_chairmen = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_success_add = -0.1
+	interest_group_ig_landowners_approval_add = 1
+}
+
+te_amer46_deliberate_speed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_education_access_add = 0.01
+	state_radicals_from_political_movements_mult = 0.05
+}
+
+te_amer46_massive_resistance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_education_access_add = -0.03
+	state_radicals_from_political_movements_mult = 0.2
+}
+
+te_amer46_walking_city = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+te_amer46_troops_on_buses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -5
+	state_radicals_from_political_movements_mult = 0.05
+}
+
+te_amer46_loyalty_boards = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_mult = -0.03
+	country_bureaucracy_mult = -0.03
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_sensitive_posts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = -0.01
+}
+
+te_amer46_blacklist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_mult = -0.02
+	interest_group_ig_intelligentsia_approval_add = -1
+}
+
+te_amer46_spoke_plainly = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = -5
+	interest_group_ig_intelligentsia_approval_add = 1
+}
+
+te_amer46_purged_diplomats = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.1
+}
+
+te_amer46_internal_security = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_radicals_from_political_movements_mult = -0.05
+	country_weekly_innovation_mult = -0.02
+	interest_group_ig_intelligentsia_approval_add = -1
+}
+
+te_amer46_sentence_carried_out = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}
+
+te_amer46_army_humbled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_training_rate_mult = -0.05
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+te_amer46_senator_condemned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_weekly_innovation_mult = 0.02
+}
+
+te_amer46_another_list = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_great_fear = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_mult = -0.03
+	country_influence_mult = -0.03
+	interest_group_ig_trade_unions_pol_str_mult = -0.1
+	interest_group_ig_intelligentsia_pol_str_mult = -0.1
+	interest_group_ig_petty_bourgeoisie_pol_str_mult = 0.1
+}
+
+te_amer46_clear_air = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_mult = 0.05
+	country_influence_mult = 0.03
+}
+
+te_amer46_general_dismissed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -5
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+}
+
+te_amer46_two_policies = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_influence_mult = -0.05
+	unit_army_offense_mult = 0.02
+}
+
+te_amer46_yalu_bombed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.05
+	country_influence_mult = -0.1
+}
+
+te_amer46_steel_strike = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_steel_mill_throughput_add = -0.4
+	building_group_bg_heavy_industry_throughput_add = -0.05
+}
+
+te_amer46_court_said_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+	country_authority_cost_add = 50
+}
+
+te_amer46_mills_seized = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_steel_mill_throughput_add = 0.05
+	interest_group_ig_industrialists_approval_add = -2
+}
+
+te_amer46_steel_injunction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_steel_mill_throughput_add = -0.05
+	interest_group_ig_trade_unions_approval_add = -1
+}
+
+te_amer46_polio_vaccine = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.01
+}
+
+te_amer46_free_vaccine = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_mortality_mult = -0.01
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_tested_batches = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_mult = 0.02
+}
+
+te_amer46_bread_rationed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_standard_of_living_add = -1
+	country_influence_mult = 0.03
+}
+
+te_amer46_hungry_zone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_standard_of_living_add = -1
+	state_mortality_mult = 0.02
+}
+
+te_amer46_coal_board = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_coal_mine_throughput_add = 0.05
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+te_amer46_miners_board = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_coal_mine_throughput_add = -0.03
+	interest_group_ig_trade_unions_approval_add = 2
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_coal_subsidy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_coal_mine_throughput_add = 0.08
+}
+
+te_amer46_factories_dark = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.15
+	building_textile_mill_throughput_add = -0.15
+}
+
+te_amer46_homes_dark = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_standard_of_living_add = -1
+	state_mortality_mult = 0.05
+}
+
+te_amer46_coal_trains = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_railway_throughput_add = -0.1
+	building_coal_mine_throughput_add = 0.05
+}
+
+te_amer46_british_railways = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_railway_throughput_add = 0.05
+	state_infrastructure_mult = 0.03
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+te_amer46_rails_alone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_railway_throughput_add = 0.05
+}
+
+te_amer46_rail_subsidy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_railway_throughput_add = -0.05
+	state_capitalists_investment_pool_contribution_add = 0.02
+}
+
+te_amer46_gold_for_consultants = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_ig_intelligentsia_approval_add = 1
+}
+
+te_amer46_doctors_stay_out = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_mortality_mult = 0.01
+	interest_group_ig_intelligentsia_approval_add = -1
+}
+
+te_amer46_wider_panel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.01
+}
+
+te_amer46_health_service = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_mortality_mult = -0.03
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_windrush = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.05
+}
+
+te_amer46_recruited_overseas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.12
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+}
+
+te_amer46_closed_to_subjects = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_migration_pull_mult = -0.1
+	country_influence_mult = -0.03
+}
+
+te_amer46_steel_corporation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_steel_mill_throughput_add = 0.03
+	interest_group_ig_trade_unions_approval_add = 1
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+te_amer46_steel_board = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_steel_mill_throughput_add = 0.03
+}
+
+te_amer46_steel_sold = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_steel_mill_throughput_add = 0.02
+	state_capitalists_investment_pool_contribution_add = 0.02
+}
+
+te_amer46_houses_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.05
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_half_price_teeth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_trade_unions_approval_add = -1
+	country_legitimacy_base_add = -3
+}
+
+te_amer46_fewer_tanks = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	building_training_rate_mult = -0.1
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_surtax = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_capitalists_investment_pool_contribution_add = -0.03
+}
+
+te_amer46_festival = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.03
+	country_weekly_innovation_mult = 0.03
+}
+
+te_amer46_mourning = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_coronation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_fog_denied = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+	state_mortality_mult = 0.01
+}
+
+te_amer46_fog_committee = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = 0.005
+}
+
+te_amer46_clean_air = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_pollution_generation_mult = -0.1
+	state_mortality_mult = -0.01
+}
+
+te_amer46_last_coupon = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_standard_of_living_add = 1
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_three_parties = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_success_add = -0.05
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_general_stays = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	interest_group_ig_armed_forces_approval_add = 1
+	country_law_enactment_success_add = -0.1
+}
+
+te_amer46_edf = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_power_plant_throughput_add = 0.1
+}
+
+te_amer46_charbonnages = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_coal_mine_throughput_add = 0.05
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+te_amer46_power_loans = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_power_plant_throughput_add = 0.05
+	state_capitalists_investment_pool_contribution_add = 0.02
+}
+
+te_amer46_one_chamber = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.1
+	country_legitimacy_base_add = -3
+}
+
+te_amer46_still_provisional = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_amer46_new_constitution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_the_rally = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_radicals_from_political_movements_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+te_amer46_moch_reservists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = 3
+	interest_group_ig_trade_unions_approval_add = -1
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+te_amer46_split_unions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.1
+}
+
+te_amer46_the_loan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_capacity_mult = 0.05
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_mendes_style = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.1
+	country_legitimacy_base_add = 5
+}
+
+te_amer46_related_lists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_amer46_shutters_down = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.05
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+}
+
+te_amer46_inspectors_recalled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.1
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+}
+
+te_amer46_value_added_tax = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_capacity_mult = 0.05
+	building_group_bg_heavy_industry_throughput_add = 0.02
+}
+
+te_amer46_emergency_housing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.05
+	state_mortality_mult = -0.01
+}
+
+te_amer46_open_stations = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_mortality_mult = -0.01
+	country_legitimacy_base_add = 3
+}
+
+te_amer46_monnet_plan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.05
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+	building_steel_mill_throughput_add = 0.05
+}
+
+te_amer46_no_plan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = 0.05
+	building_group_bg_heavy_industry_throughput_add = -0.02
+}
+
+te_amer46_school_milk = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_mortality_mult = -0.02
+}
+
+te_amer46_republic_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	country_law_enactment_success_add = 0.05
+}
+
+te_amer46_republic_tired = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_amer46_welfare_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	interest_group_ig_trade_unions_approval_add = 1
+	state_mortality_mult = -0.01
+}
+
+te_amer46_half_done = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = 3
+}

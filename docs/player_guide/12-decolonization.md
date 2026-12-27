@@ -135,7 +135,7 @@ Every section starts open:
 | Section | Starts | Shows |
 |---|---|---|
 | Colonial Holdings | Open | Your wars of independence, your territories and your colonial subjects, with buttons beside each, then Planned Full Decolonization (see below). |
-| Why Stability Is Moving | Open | A bar for each term that moves the bar: red to the left of the center line for a drain, green to the right for a gain, each on its own scale. Then Base decline, Monthly limit and Projected change. Hover a row for what it holds and its bar's scale. |
+| Why Stability Is Moving | Open | A bar for each term that moves the bar: red to the left of the center line for a drain, green to the right for a gain, each on its own scale. Then Base decline, Monthly limit and Projected change. Hover a row for what it holds and its bar's scale. Below them, Acceptance by State lists the states behind the Colonial Acceptance row. |
 | International Pressure | Open | Every great power that condemns or supports you, with its share of great-power prestige and what it does to your stability a month (hover a row for its prestige), then any escalation in force. |
 | Colonial Programs | Open | The three programs, each with its level out of 3, what it adds a month, and a minus and a plus button to lower or raise it. Hover a row for its costs. |
 | Our Stance on Colonialism | Open | Your [stance](#great-power-stances-on-colonialism), whether it is in force, your share of great-power prestige, when it can next change, and the Condemn, Stay Neutral and Support buttons. |
@@ -216,6 +216,14 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | Great Power pressure | Condemnation and support from great powers (see below). |
 | Colonial Acceptance | −0.4 for each colony with a severely unaccepted population, +0.5 for each overseas state where everyone is well accepted. |
 | Monthly limit | What the ±1.5 cap removed, if anything. |
+
+Under the rows, Acceptance by State shows which states make up the Colonial
+Acceptance row: how many lower stability and how many raise it, then a row for
+each with its least accepted people, their acceptance and its effect a month.
+The least accepted come first, and Show More lists those past the first eight.
+A colony lowers stability while any of its people is accepted below 20, however
+few they are; hover the row for how many. An overseas state raises it once
+everyone there is accepted at 60 or more. States between the two aren't listed.
 
 Colonial Exploitation and Colonial Resettlement raise the bar; No Colonial
 Affairs and Neocolonialism lower it. The harshest minority-rights laws drain it

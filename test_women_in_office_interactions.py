@@ -2,7 +2,8 @@
 
 te_vanilla_women_in_office.txt restates the three vanilla character interactions
 whole (REPLACE:, since an INJECT can't add to `possible`) with one MOD line in each
-`possible`, and one ruler guard in Grant Leadership's AI weight. Once those come
+`possible`, and in Grant Leadership one ruler guard in the AI weight and one line in
+`potential` that a companion mod can answer. Once those come
 out, each entry must equal vanilla's (vanilla_parsed): a vanilla patch that moves
 one fails here, and the copy is rebuilt from the new text."""
 
@@ -61,6 +62,7 @@ class WomenInOfficeTest(unittest.TestCase):
                 gate = mine["possible"]["OR"]
                 gate[country] = gate[country][0]
                 if name == "grant_leadership_to_agitator":
+                    self.assertEqual(mine["potential"].pop("te_may_be_given_leadership"), "yes")
                     weights = mine["ai_chance"]["if"]
                     guarded = [w for w in weights if w["limit"] == RULER_GUARD]
                     self.assertEqual(len(guarded), 1)

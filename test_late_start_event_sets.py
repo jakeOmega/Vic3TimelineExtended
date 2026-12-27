@@ -1,0 +1,266 @@
+"""What no single test of the 1946 start's event sets looks at: names that the engine takes for something else, a modifier that two
+events of one country both give, and texts and questions that the review of December 25, 2026 found wrong."""
+import re
+import unittest
+from collections import defaultdict
+from pathlib import Path
+
+MOD = Path(__file__).resolve().parent / "companions" / "late_start_1946"
+DROP = "te_ecw_drop_modifier = {{ NAME = {} }}"
+# Given to two countries, or the two answers exclude each other
+APART = {
+    "te_amer46_hollow_army": "the revolution in Bolivia, or the army that held; Costa Rica",
+    "te_meaf46_no_single_command": "a country joins the war once",
+    "te_meaf46_volunteers": "Egypt, and the Arab state that is asked after it",
+}
+
+# The answer that had no price, or no reason to give it, before the review of December 27, 2026, and what it brings now.
+# docs/*_method.md say why
+WEIGHED = {
+    "te_ecw.3": {"a": ["te_ecw_londons_client"]},
+    "te_ecw.12": {"a": ["te_ecw_dollars_well_spent"], "b": ["te_ecw_dollars_well_spent"]},
+    "te_ecw.14": {"a": ["te_ecw_americans_at_the_accounts"]},
+    "te_ecw.15": {"a": ["te_ecw_soviet_grain"]},
+    "te_ecw.19": {"b": ["te_ecw_berlin_left_out"]},
+    "te_ecw.40": {"b": ["add_cohesion_number = -15"]},
+    "te_ecw.42": {"a": ["add_cohesion_number = 5"], "b": ["add_cohesion_number = 5"]},
+    "te_ecw.66": {"b": ["te_ecw_secret_towns", "ig_armed_forces"]},
+    "te_ecw.67": {"a": ["ig_industrialists", "ig_armed_forces"]},
+    "te_ecw.68": {"a": ["te_ecw_tied_to_the_west", "ig_trade_unions"], "b": ["te_ecw_tied_to_the_west", "ig_trade_unions"]},
+    "te_ecw.69": {"a": ["ig_industrialists", "add_radicals"]},
+    "te_ecw.70": {"b": ["ig_trade_unions", "add_cohesion_number = -5"]},
+    "te_ecw.81": {"a": ["add_cohesion_number = 3"], "b": ["add_cohesion_number = -10", "te_ecw_strikes_pay = yes"]},
+    "te_ecw.85": {"a": ["ig_trade_unions", "ig_armed_forces", "add_radicals"], "b": ["ig_trade_unions"]},
+    "te_late_start.4": {"b": ["te_late_start_order_in_india"]},
+    "te_late_start.19": {"a": ["add_treasury"]},
+    "te_china_1946.12": {"a": ["ig_armed_forces"]},
+    "te_meaf46.13": {"a": ["ig_armed_forces"]},
+    "te_meaf46.30": {"c": ["te_meaf46_hand_on_cairo"]},
+    "te_meaf46.32": {"a": ["te_meaf46_order_on_the_canal", "ig_armed_forces"]},
+    "te_meaf46.38": {"b": ["te_meaf46_brotherhood_spared"]},
+    "te_meaf46.64": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_petty_bourgeoisie"]},
+    "te_meaf46.66": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"]},
+    "te_meaf46.70": {"b": ["add_treasury", "ig_armed_forces"]},
+    "te_meaf46.80": {"b": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.84": {"c": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.92": {"a": ["ig_landowners"], "b": ["ig_landowners", "te_amer46_majority_falls"]},
+    "te_meaf46.94": {"a": ["ig_landowners", "ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.95": {"a": ["ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.97": {"a": ["ig_landowners", "ig_armed_forces", "te_amer46_majority_falls"], "c": ["ig_armed_forces"]},
+    "te_amer46.6": {"a": ["ig_trade_unions"]},
+    "te_amer46.16": {"a": ["ig_trade_unions"], "b": ["ig_trade_unions"]},
+}
+
+
+def read(path: Path) -> str:
+    return re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+
+
+def events() -> dict[str, str]:
+    text = "\n".join(read(path) for path in sorted((MOD / "events").glob("*.txt")))
+    return {m[1]: m[0] for m in re.finditer(r"^(\w+\.\d+) = \{\n.*?^\}", text, re.M | re.S)}
+
+
+def options(event: str) -> list[str]:
+    return re.findall(r"\n\toption = \{\n(.*?)\n\t\}", event, re.S)
+
+
+class EventSetsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.events = events()
+        cls.sent = "\n".join(read(p) for kind in ("on_actions", "scripted_effects") for p in (MOD / "common" / kind).glob("*.txt"))
+
+    def test_no_option_is_named_like_a_part_of_the_event(self):
+        """`.t`, `.d` and `.f` are the title, the description and the flavor: an option of that name shows the wrong text."""
+        for name, event in self.events.items():
+            for option in options(event):
+                self.assertNotRegex(option, rf"name = {re.escape(name)}\.[tdf]\b")
+
+    def test_a_modifier_from_two_events_of_one_country_never_stacks(self):
+        """A second add_modifier of the same name counts double. Each site drops the old copy first."""
+        sites = defaultdict(lambda: defaultdict(list))
+        for name, event in self.events.items():
+            if not re.match(r"te_(asia|meaf|amer|pact)46", name):
+                continue
+            trigger = re.search(r"\n\ttrigger = \{ *\n(.*?)\n\t\}", event, re.S)
+            countries = re.findall(r"^\t\tc:(\w+) \?= this", trigger[1] if trigger else "", re.M)
+            for option in options(event):
+                for modifier in re.findall(r"add_modifier = \{ name = (\w+)", option):
+                    for country in countries:
+                        sites[modifier][country].append((name, DROP.format(modifier) in option))
+        checked = 0
+        for modifier, countries in sites.items():
+            for country, found in countries.items():
+                if modifier in APART or len({name for name, _ in found}) < 2:
+                    continue
+                checked += 1
+                self.assertEqual([], sorted({name for name, drops in found if not drops}), f"{modifier} of {country} isn't dropped first")
+        self.assertGreater(checked, 15)
+
+    def test_the_better_answer_keeps_its_price(self):
+        for event, answers in WEIGHED.items():
+            for letter, weighs in answers.items():
+                with self.subTest(event=event, answer=letter):
+                    [option] = [o for o in options(self.events[event]) if re.search(rf"name = {re.escape(event)}\.{letter}\b", o)]
+                    for what in weighs:
+                        self.assertIn(what, option)
+
+    def test_roads_opened_again_leave_the_way_out_through_berlin(self):
+        """Closing the roads has a prize only if every way of opening them, the entry's button included, gives it up."""
+        for event, letter in (("te_ecw.20", "b"), ("te_ecw.20", "c"), ("te_ecw.24", "a")):
+            [option] = [o for o in options(self.events[event]) if f"name = {event}.{letter}" in o]
+            self.assertIn("te_ecw_open_the_city = yes", option)
+        buttons = read(MOD / "common/scripted_buttons/te_ecw_buttons.txt")
+        button = re.search(r"^te_ecw_lift_blockade_button = \{.*?^\}", buttons, re.M | re.S)[0]
+        self.assertIn("te_ecw_open_the_city = yes", button)
+
+    def test_nothing_begins_after_1955(self):
+        """No story of the American set opens later. The others may end one that began earlier."""
+        text = read(MOD / "common/on_actions/zz_te_amer46_on_actions.txt")
+        ends = {}
+        for block in text.split("limit = {")[1:]:
+            event = re.search(r"NOT = \{ has_global_variable = te_amer46_sent_(\d+) \}", block)
+            end = re.search(r"game_date < (\d{4})", block)
+            if event and end:
+                ends.setdefault(int(event[1]), int(end[1]))
+        self.assertGreater(len(ends), 40)
+        late = {event for event, year in ends.items() if year > 1956}
+        # Peron's quarrel with the Church began in 1954
+        self.assertLessEqual(late, {10})
+
+    def test_macarthur_is_dismissed_over_china(self):
+        self.assertIn("c:PCN ?= { var:te_ecw_korea_side ?= 1 }", self.events["te_amer46.52"])
+
+    def test_a_fallen_mendes_france_is_not_named(self):
+        self.assertIn("trigger = { global_var:te_amer46_mendes ?= 1 }", self.events["te_meaf46.95"])
+        self.assertRegex(self.sent, r"te_amer46_new_cabinet = \{\s+te_amer46_mendes_falls = yes")
+
+    def test_no_ai_is_a_candidate_for_a_big_union_before_1966(self):
+        """A candidate's AI opens the unification play whatever ai_will_do says (the twenty-fourth test game)."""
+        ours = read(MOD / "common/country_formation/zz_te_late_start_formations.txt")
+        main = read(MOD.parents[1] / "common/country_formation/te_formable_countries.txt")
+        for text, tags in ((ours, ("REPLACE:GER", "REPLACE:ITA", "REPLACE:YUG")), (main, ("BHA", "NUS", "ZHO", "BKF"))):
+            for tag in tags:
+                with self.subTest(tag=tag):
+                    entry = re.search(rf"^{tag} = \{{(.*?)^\}}", text, re.M | re.S)[1]
+                    who = entry.split("can_be_formation_candidate = {")[1]
+                    self.assertRegex(who, r"^\s*(#.*\s*)?OR = \{\s+is_ai = no\s+te_ai_may_found_unions = yes\s+\}")
+
+    def test_west_germany_is_bound_and_no_subject(self):
+        """Its own country from the first day, with three treaties; what tested for America's subject asks for the statute too."""
+        effects = read(MOD / "common/scripted_effects/te_ls_germany.txt")
+        self.assertIn("te_ls_statute_begins = yes", read(MOD / "common/scripted_effects/te_late_start_settlements.txt"))
+        for tag in ("USA", "GBR", "FRA"):
+            self.assertIn(f"te_ls_sign_with = {{ TAG = {tag} }}", self.events["te_ls_germany.3"])
+        for article in ("guarantee_independence", "military_access"):
+            self.assertIn(f"article = {article}", effects)
+        self.assertIn("te_ls_statute_ends = yes", read(MOD / "common/scripted_effects/te_ecw_fifties_effects.txt"))
+        for name in ("te_ecw_triggers", "te_ecw_fifties_triggers"):
+            triggers = read(MOD / f"common/scripted_triggers/{name}.txt")
+            self.assertIn("te_ls_answers_to_america = yes", triggers)
+            self.assertNotIn("is_subject_of = c:USA", triggers)
+
+    def test_the_victors_answer_a_germany_with_austria(self):
+        self.assertIn("te_ls_germany_month = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
+        self.assertIn("te_ls_object_to_germany = yes", self.events["te_ls_germany.1"])
+        self.assertIn("te_ls_free_austria = yes", self.events["te_ls_germany.2"])
+
+    def test_nothing_is_queued_before_its_trigger_can_hold(self):
+        """The engine drops a delayed event whose trigger is false on the day it is queued. The demand waited for objections that
+        nobody had made yet."""
+        effects = read(MOD / "common/scripted_effects/te_ls_germany.txt")
+        self.assertNotIn("id = te_ls_germany.2", effects)
+        self.assertIn("trigger_event = { id = te_ls_germany.2 popup = yes }", self.events["te_ls_germany.4"])
+        self.assertIn("trigger_event = { id = te_ls_germany.4 days = 25 }", effects)
+        self.assertNotIn("\n\ttrigger = {", self.events["te_ls_germany.4"])
+
+    def test_one_germany_may_have_an_army(self):
+        settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
+        one_germany = re.search(r"^te_late_start_one_germany = \{.*?^\}", settlements, re.M | re.S)[0]
+        self.assertIn("te_ls_may_have_army = yes", one_germany)
+
+    def test_a_sorted_pick_says_how_many(self):
+        """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""
+        for path in sorted((MOD / "common").rglob("*.txt")) + sorted((MOD / "events").glob("*.txt")):
+            for found in re.finditer(r"^(\t+)ordered_\w+ = \{\n(.*?)^\1\}", read(path), re.M | re.S):
+                self.assertRegex(found[2], r"\bmax = ", f"{path.name}: {found[0][:60]}")
+
+    def test_the_very_old_who_come_later_live_on(self):
+        """The engine draws a natural death at about 75. Two men older than 70 are made by events and really lived for years."""
+        effects = "\n".join(read(p) for p in (MOD / "common/scripted_effects").glob("*.txt"))
+        for who in ("te_late_start_GUK_konrad_adenauer", "te_meaf46_SYR_hashim_al_atassi"):
+            self.assertRegex(effects, rf"template = {who}\s+on_created = \{{[^{{}}]*te_late_start_lives_on = \{{ DAYS = \d+ \}}")
+
+class DayOneTest(unittest.TestCase):
+    """History's activate_law and force_resource_discovery fire the same hooks as play, so what they set must not be told as
+    news. The Soviet player of December 27, 2026 had eleven language questions, an oil rush and a revolution on day one."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.countries = {}
+        for path in sorted((MOD / "common/history/countries").glob("*.txt")):
+            for m in re.finditer(r"^\tc:(\w+) \?= \{\n(.*?)^\t\}", read(path), re.M | re.S):
+                cls.countries[m[1]] = cls.countries.get(m[1], "") + m[2]
+        cls.systems = read(MOD / "common/scripted_effects/te_late_start_systems.txt")
+
+    def having(self, law: str) -> set[str]:
+        return {tag for tag, body in self.countries.items() if f"law_type:{law}\n" in body}
+
+    def test_no_council_republic_rises_on_the_first_day(self):
+        republics = self.having("law_council_republic")
+        self.assertIn("RUS", republics)
+        for tag in republics:
+            with self.subTest(tag):
+                self.assertRegex(self.countries[tag], r"set_variable = rcw_russian_faction\n"
+                                 r"\t\tactivate_law = law_type:law_council_republic\n\t\tremove_variable = rcw_russian_faction\n")
+        settled = set(re.findall(r"te_late_start_settled_revolution = \{ TAG = (\w+) \}", self.systems))
+        self.assertEqual(republics, settled, "each gets State and Revolution, which the event would have brought")
+        self.assertLessEqual(set(re.findall(r"te_late_start_social_revolution = \{ TAG = (\w+) \}", self.systems)), republics)
+        self.assertIn("te_late_start_settled_revolutions = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
+
+    def test_old_fields_start_no_rush(self):
+        """Oil!, Rubber Rush and Gold Rush! each wait while the country has the variable of an earlier one."""
+        rushes = ("building_oil_rig", "building_rubber_plantation", "building_gold_field")
+        checked = 0
+        for path in (MOD / "common/history/buildings").glob("*.txt"):
+            for region in re.split(r"\n\t\tregion_state:", read(path))[1:]:
+                found = [region.find(f"force_resource_discovery = {b}\n") for b in rushes]
+                if first := [at for at in found if at >= 0]:
+                    checked += 1
+                    self.assertIn("owner = { te_late_start_old_finds = yes }", region[:min(first)], f"{path.name}: {region[:40]}")
+        self.assertGreater(checked, 80)
+        effect = self.systems.split("te_late_start_old_finds = {")[1].split("\n}")[0]
+        for variable in ("oil_rush_active", "rubber_rush_event_var", "goldrush_active"):
+            self.assertIn(f"set_variable = {{ name = {variable} days = 31 }}", effect)
+
+    def test_every_language_reform_says_what_it_reforms(self):
+        """Without a kind of reform, the yearly pool would ask for one (extra_law_events.25)."""
+        kinds = "|".join(("national_script", "simplification", "revival"))
+        extra = read(MOD / "common/history/extra_history.txt")
+        told = {m[1] for m in re.finditer(r"\n\tc:(\w+) \?= \{\n(.*?)\n\t\}", extra, re.S)
+                if re.search(rf"type = amendment_langreform_({kinds})\b", m[2])}
+        self.assertEqual(self.having("law_state_led_language_reform"), told)
+
+    def test_the_laws_of_loading_announce_no_king(self):
+        """Every country holds a monarchy for a moment as the game loads, and vanilla asks France and Spain for a king then."""
+        for tag in ("FRA", "SPA"):
+            self.assertNotIn("law_type:law_monarchy", self.countries[tag])
+        retired = events()
+        self.assertIn("\ttrigger = {\n\t\tte_past_start_date = yes\n\t}", retired["french_pretenders.7"])
+        entry = read(MOD / "common/journal_entries/te_late_start_retired_entries.txt").split("REPLACE:je_spain_provisional_government = {")[1]
+        self.assertRegex(entry, r"flags = \{ hidden invalid_outcome \}[^}]*trigger = \{\s*always = yes")
+
+    def test_settled_questions_are_not_asked(self):
+        extra = read(MOD / "common/history/extra_history.txt")
+        for tag in ("FRA", "SPA"):
+            self.assertIn(f"c:{tag} ?= {{ set_variable = je_vernacular_policy_var }}", extra)
+        # The Sagrada Familia's second stage needs the first one standing, its mark, and no question whether to begin
+        self.assertIn('building = "building_sagrada_familia_cathedral_1"', read(MOD / "common/history/buildings/te_late_start_landmarks.txt"))
+        self.assertIn("set_variable = sagrada_familia_stage_complete_1_var", extra)
+        self.assertRegex(events()["sagrada_familia.1"], r"trigger = \{\s*always = no")
+        self.assertRegex(events()["communism.10"], r"trigger = \{\s*always = no")
+
+
+if __name__ == "__main__":
+    unittest.main()

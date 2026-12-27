@@ -1,0 +1,161 @@
+tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
+RUS,Joseph,Stalin,ruler;ig_leader,1878.12.18,,georgian,atheist,trade_unions,vanguardist,ruthless;persistent;expert_political_operator,GREATER_CAUCASUS,state_leaders_1946;wikidata_people,"General secretary and head of the government. He held real power, so he stands above Kalinin, the formal head of state"
+RUS,Georgy,Zhukov,general;ig_leader,1896.12.1,,russian,atheist,armed_forces,communist_leader,direct;expert_offensive_planner,TULA,wikidata_people,Commander of the Soviet forces in Germany until April 1946
+RUS,Andrei,Zhdanov,ig_leader,1896.2.26,,russian,atheist,intelligentsia,vanguardist,bigoted;experienced_political_operator,TAURIDA,wikidata_people,"Secretary of the party and its chief in Leningrad through the siege, soon in charge of culture and ideology. Also head of the Allied commission in Finland"
+RUS,Nikolai,Voznesensky,ig_leader,1903.12.1,,russian,atheist,industrialists,communist_leader,ambitious;master_bureaucrat,TULA,wikidata_people,Head of the state planning committee. The industrialists stand for the managers of state industry
+RUS,Andrei,Andreyev,ig_leader,1895.10.30,,russian,atheist,rural_folk,communist_leader,compliant;basic_political_operator,SMOLENSK,wikidata_people,Commissar of agriculture until 1946
+RUS,Anastas,Mikoyan,ig_leader,1895.11.25,,armenian,atheist,petty_bourgeoisie,communist_leader,tactful;experienced_political_operator,ARMENIA,wikidata_people,Commissar of foreign trade. The petty bourgeoisie stand for clerks and officials
+RUS,Patriarch,Alexy,ig_leader,1877.11.8,,russian,,devout,traditionalist,compliant;pious,MOSCOW,wikidata_people,"Alexy I, elected patriarch in February 1945 with the state's consent"
+RUS,Aleksandr,Vasilevsky,general,1895.9.30,,russian,atheist,armed_forces,communist_leader,tactful;expert_offensive_planner,KOSTROMA,wikidata_people,Won the campaign in Manchuria. Chief of the general staff again from March 1946
+RUS,Rodion,Malinovsky,general,1898.11.23,,ukrainian,atheist,armed_forces,communist_leader,meticulous;experienced_offensive_planner,CHERSON,wikidata_people,Commander in Transbaikal and Manchuria
+RUS,Leonid,Govorov,general,1897.2.22,,russian,atheist,armed_forces,communist_leader,reserved;expert_artillery_commander,VYATKA,wikidata_people,Commander of the Leningrad military district
+RUS,Fyodor,Tolbukhin,general,1894.6.16,,russian,atheist,armed_forces,communist_leader,honorable;experienced_offensive_planner,YAROSLAVL,wikidata_people,Commander of the Southern Group of Forces in Romania and Bulgaria
+RUS,Ivan,Konev,general,1897.12.28,,russian,atheist,armed_forces,communist_leader,ruthless;expert_offensive_planner,VOLOGDA,wikidata_people,Commander of the Central Group of Forces in Austria and Hungary
+RUS,Konstantin,Rokossovsky,general,1896.12.21,,polish,atheist,armed_forces,communist_leader,charismatic;expert_offensive_planner,MAZOVIA,wikidata_people,Commander of the Northern Group of Forces in Poland
+RUS,Nikolai,Kuznetsov,admiral,1904.7.24,,russian,atheist,armed_forces,communist_leader,honorable;experienced_naval_commander,ARKHANGELSK,wiki_kuznetsov,People's commissar of the navy
+RUS,Vladimir,Tributs,admiral,1900.7.28,,russian,atheist,armed_forces,communist_leader,persistent;basic_naval_commander,INGRIA,wikidata_people,Commander of the Baltic Fleet
+RUS,Filipp,Oktyabrsky,admiral,1899.10.23,,russian,atheist,armed_forces,communist_leader,ambitious;basic_naval_commander,TVER,wikidata_people,Commander of the Black Sea Fleet
+RUS,Ivan,Yumashev,admiral,1895.10.9,,russian,atheist,armed_forces,communist_leader,reserved;basic_naval_commander,GREATER_CAUCASUS,wikidata_people,Commander of the Pacific Fleet
+GBR,King,George VI,ruler,1895.12.14,,british,,landowners,moderate,reserved;honorable,EAST_ANGLIA,state_leaders_1946;wikidata_people,King since December 1936
+GBR,Princess,Elizabeth,heir,1926.4.21,yes,british,,landowners,moderate,reserved;tactful,HOME_COUNTIES,wikidata_people,Heir presumptive
+GBR,Clement,Attlee,ig_leader,1883.1.3,,british,,trade_unions,reformer,reserved;master_bureaucrat,HOME_COUNTIES,wikidata_people,"Labour prime minister since July 26, 1945"
+GBR,Winston,Churchill,ig_leader,1874.11.30,,british,,landowners,jingoist_leader,imposing;inspirational_orator,MIDLANDS,wikidata_people,Conservative leader of the opposition
+GBR,Sir Stafford,Cripps,ig_leader,1889.4.24,,british,,intelligentsia,reformer,meticulous;erudite,HOME_COUNTIES,wikidata_people,"President of the Board of Trade, from the Labour left"
+GBR,Oliver,Lyttelton,ig_leader,1893.3.15,,british,,industrialists,market_liberal,direct;experienced_entrepreneur,HOME_COUNTIES,wikidata_people,"Conservative and metals merchant, former minister of production"
+GBR,R. A.,Butler,ig_leader,1902.12.9,,british,,petty_bourgeoisie,moderate,tactful;experienced_political_operator,HOME_COUNTIES,wikidata_people,"Conservative reformer, author of the 1944 Education Act. He was born in India, so the state is where he lived"
+GBR,Archbishop Geoffrey,Fisher,ig_leader,1887.5.5,,british,,devout,moderate,pious;master_bureaucrat,MIDLANDS,wikidata_people,Archbishop of Canterbury since January 1945
+GBR,Tom,Williams,ig_leader,1888.3.18,,british,,rural_folk,reformer,tactful;basic_political_operator,YORKSHIRE,wikidata_people,Minister of agriculture
+GBR,Viscount,Alanbrooke,general;ig_leader,1883.7.23,,british,,armed_forces,moderate,meticulous;expert_defensive_strategist,ULSTER,wikidata_people,"Alan Brooke, chief of the imperial general staff until June 1946. He was born in France to an Ulster family"
+GBR,Viscount,Montgomery,general,1887.11.17,,british,,armed_forces,moderate,arrogant;expert_offensive_planner,HOME_COUNTIES,wikidata_people,Commander of the British Army of the Rhine and military governor in Germany
+GBR,Sir Bernard,Paget,general,1887.9.15,,british,,armed_forces,moderate,reserved;experienced_defensive_strategist,HOME_COUNTIES,wikidata_people,"Commander in chief, Middle East"
+GBR,Sir Miles,Dempsey,general,1896.12.15,,british,,armed_forces,moderate,tactful;experienced_offensive_planner,LANCASHIRE,wikidata_people,Commander of Allied land forces in Southeast Asia
+GBR,Viscount,Cunningham,admiral,1883.1.7,,british,,armed_forces,moderate,brave;expert_naval_commander,LOWLANDS,wikidata_people,"Andrew Cunningham, first sea lord until June 1946. He was born in Dublin to a Scottish family"
+GBR,Sir Bruce,Fraser,admiral,1888.2.5,,british,,armed_forces,moderate,honorable;experienced_naval_commander,HOME_COUNTIES,wikidata_people,Commander of the Pacific Fleet
+FRA,Charles,de Gaulle,ruler;ig_leader,1890.11.22,,french,,armed_forces,sovereignist_leader,imperious;inspirational_orator,FRENCH_LOW_COUNTRIES,france_election_june_1946;wikidata_people,"Head of the Provisional Government. He resigned on January 20, 1946"
+FRA,Maurice,Thorez,ig_leader,1900.4.28,,french,,trade_unions,communist_leader,persistent;demagogue,FRENCH_LOW_COUNTRIES,wikidata_people,"Leader of the Communists, the largest party, and minister of state"
+FRA,Léon,Blum,ig_leader,1872.4.9,,french,jewish,intelligentsia,reformer,tolerant;erudite,ILE_DE_FRANCE,wikidata_people,Elder statesman of the Socialists
+FRA,Georges,Bidault,ig_leader,1899.10.5,,french,,devout,moderate,pious;experienced_diplomat,AUVERGNE_LIMOUSIN,wikidata_people,"Foreign minister, from the Christian democratic MRP"
+FRA,Édouard,Herriot,ig_leader,1872.7.5,,french,,petty_bourgeoisie,radical,tactful;experienced_political_operator,CHAMPAGNE,wikidata_people,Leader of the Radicals and mayor of Lyon
+FRA,René,Pleven,ig_leader,1901.4.15,,french,,industrialists,moderate,tactful;experienced_entrepreneur,BRITTANY,wikidata_people,"Finance minister, a businessman before the war"
+FRA,François,Tanguy-Prigent,ig_leader,1909.10.11,,french,,rural_folk,land_reformer,direct;basic_political_operator,BRITTANY,wikidata_people,Socialist minister of agriculture
+FRA,Alphonse,Juin,general,1888.12.16,,french,,armed_forces,moderate,direct;expert_offensive_planner,CONSTANTINE,wikidata_people,Chief of the general staff of national defense
+FRA,Jean,de Lattre de Tassigny,general,1889.2.2,,french,,armed_forces,moderate,imposing;expert_offensive_planner,POITOU,wiki_de_lattre;wikidata_people,"Chief of staff of the army since November 29, 1945, and its inspector general"
+FRA,Joseph de,Goislard de Monsabert,general,1887.9.30,,french,,armed_forces,moderate,brave;experienced_offensive_planner,AQUITAINE,wiki_monsabert,Commander of the French troops in Germany since July 1945
+FRA,Philippe,Leclerc,general,1902.11.22,,french,,armed_forces,sovereignist_leader,brave;experienced_offensive_planner,PICARDY,wiki_leclerc,Commander of the troops in Indochina
+FRA,André,Lemonnier,admiral,1896.2.23,,french,,armed_forces,moderate,meticulous;experienced_naval_commander,BRITTANY,wiki_lemonnier,Chief of the naval staff
+GUS,Lucius D.,Clay,ruler,1898.4.23,,dixie,,armed_forces,moderate,imperious;master_bureaucrat,GEORGIA,,"Deputy military governor, who ran the zone. The governor, McNarney, is the American commander in Europe. Some sources say he was born in 1897"
+GUS,Wilhelm,Hoegner,ig_leader,1887.9.23,,south_german,,trade_unions,reformer,persistent;basic_political_operator,BAVARIA,wikidata_people,Social Democratic prime minister of Bavaria
+GUS,Josef,Müller,ig_leader,1898.3.27,,south_german,,devout,moderate,ambitious;basic_political_operator,FRANCONIA,wiki_josef_muller,A founder and first leader of the Christian Social Union
+GUS,Reinhold,Maier,ig_leader,1889.10.16,,south_german,,intelligentsia,liberal_leader,direct;experienced_political_operator,WURTTEMBERG,wikidata_people,Liberal prime minister of Württemberg-Baden
+GUS,Ludwig,Erhard,ig_leader,1897.2.4,,south_german,,industrialists,market_liberal,innovative;basic_entrepreneur,FRANCONIA,wikidata_people,Economics minister of Bavaria
+GUK,Sir Brian,Robertson,ruler,1896.7.22,,british,,armed_forces,moderate,tactful;master_bureaucrat,HOME_COUNTIES,wikidata_people,"Deputy military governor, who ran the zone. The governor, Montgomery, is the British commander. Born in India"
+GUK,Kurt,Schumacher,ig_leader,1895.10.13,,north_german,,trade_unions,reformer,wrathful;inspirational_orator,HANNOVER,wikidata_people,"Leader of the Social Democrats in the western zones. Born in Culm, which is now Polish"
+GUK,Konrad,Adenauer,ig_leader,1876.1.5,,north_german,,devout,moderate,persistent;expert_political_operator,NORTH_RHINE,wikidata_people,"Rhineland Christian Democrat, who took over his party in the zone on January 22, 1946"
+GSV,Vasily,Sokolovsky,ruler,1897.7.21,,russian,atheist,armed_forces,communist_leader,meticulous;master_bureaucrat,BRANDENBURG,wikidata_people,"Deputy head of the Soviet military administration. The head, Zhukov, is the Soviet commander. Born near Bialystok"
+GSV,Wilhelm,Pieck,ig_leader,1876.1.3,,north_german,atheist,trade_unions,communist_leader,tactful;experienced_political_operator,BRANDENBURG,wikidata_people,Chairman of the Communist Party. Born in Guben
+GSV,Otto,Grotewohl,ig_leader,1894.3.11,,north_german,,intelligentsia,reformer,compliant;basic_political_operator,BRANDENBURG,wikidata_people,"Leader of the Social Democrats in Berlin, who merged with the Communists in April 1946"
+GSV,Jakob,Kaiser,ig_leader,1888.2.8,,south_german,,devout,moderate,persistent;basic_political_operator,BRANDENBURG,wikidata_people,"Led the Christian Democrats in the zone from December 20, 1945"
+GSV,Wilhelm,Külz,ig_leader,1875.2.18,,north_german,,petty_bourgeoisie,liberal_leader,compliant;basic_political_operator,SAXONY,wikidata_people,Leader of the Liberal Democrats
+GSV,Edwin,Hoernle,ig_leader,1883.12.11,,south_german,atheist,rural_folk,land_reformer,persistent;basic_political_operator,BRANDENBURG,wikidata_people,"Communist head of the farm administration, who carried out the land reform"
+GFR,Marie-Pierre,Koenig,ruler,1898.10.10,,french,,armed_forces,sovereignist_leader,imposing;expert_defensive_strategist,NORMANDY,state_leaders_1946;wiki_koenig,Commander and military governor
+GFR,Leo,Wohleb,ig_leader,1888.9.2,,south_german,,devout,traditionalist,tactful;basic_political_operator,BADEN,dewiki_wohleb,A founder of the Catholic people's party of Baden
+GFR,Carlo,Schmid,ig_leader,1896.12.3,,south_german,,intelligentsia,reformer,erudite;tolerant,WURTTEMBERG,wikidata_people,Social Democratic head of Württemberg-Hohenzollern. Born in France
+ALB,Enver,Hoxha,ruler;ig_leader,1908.10.16,,albanian,atheist,rural_folk,vanguardist,ruthless;experienced_political_operator,ALBANIA,state_leaders_1946;wikidata_people,Head of the government and the party. Omer Nishani was the formal head of state
+ALB,Spiro,Moisiu,general,1900.5.5,,albanian,,armed_forces,communist_leader,honorable;basic_defensive_strategist,ALBANIA,wikidata_people,Chief of the general staff
+AUS,Leopold,Figl,ruler;ig_leader,1902.10.2,,south_german,,devout,moderate,honorable;basic_political_operator,AUSTRIA,wikidata_people,"Chancellor since December 20, 1945, from the People's Party. The game makes the leader of the governing party a parliament's ruler, so he stands in for the president"
+AUS,Adolf,Schärf,ig_leader,1890.4.20,,south_german,,trade_unions,reformer,reserved;basic_political_operator,MORAVIA,wikidata_people,Vice chancellor and leader of the Socialists
+BEL,Prince,Charles,ruler,1903.10.10,,flemish,,landowners,moderate,reserved;aesthete,FLANDERS,state_leaders_1946;wikidata_people,"Regent since September 1944, because parliament kept his brother Leopold III abroad"
+BEL,Prince,Baudouin,heir,1930.9.7,,flemish,,landowners,child,trait_child,FLANDERS,wikidata_people,"Next in line, though he lived in Switzerland with his father. Without him the game would invent an heir"
+BEL,Achille,Van Acker,ig_leader,1898.4.8,,flemish,,trade_unions,reformer,persistent;basic_political_operator,FLANDERS,wikidata_people,Socialist prime minister
+BEL,Paul-Henri,Spaak,ig_leader,1899.1.25,,wallonian,,intelligentsia,reformer,charismatic;experienced_diplomat,FLANDERS,wikidata_people,Socialist foreign minister
+BEL,August,de Schryver,ig_leader,1898.5.16,,flemish,,devout,moderate,tactful;basic_political_operator,FLANDERS,wiki_de_schryver,"First president of the Christian Social Party, then in opposition"
+BEL,Jean-Baptiste,Piron,general,1896.4.10,,wallonian,,armed_forces,moderate,brave;basic_offensive_planner,WALLONIA,wikidata_people,"Led the Belgian brigade in the liberation. Aide to the regent, and commander of the troops in Germany from March 1946"
+BUL,Tsar,Simeon II,ruler,1937.6.16,,bulgarian,,landowners,child,trait_child,BULGARIA,state_leaders_1946;wiki_simeon,"Eight years old, under three regents"
+BUL,Kimon,Georgiev,ig_leader,1882.8.11,,bulgarian,,intelligentsia,authoritarian,ambitious;basic_political_operator,NORTHERN_THRACE,wikidata_people,"Prime minister, from the Zveno group"
+BUL,Georgi,Dimitrov,ig_leader,1882.6.18,,bulgarian,atheist,trade_unions,vanguardist,persistent;inspirational_orator,BULGARIA,,"Communist leader, back from Moscow since November 1945"
+BUL,Nikola,Petkov,ig_leader,1893.7.21,,bulgarian,,rural_folk,land_reformer,honorable;basic_political_operator,BULGARIA,wikidata_people,Leader of the Agrarians who had left the government
+BUL,Damyan,Velchev,general;ig_leader,1883.3.4,,bulgarian,,armed_forces,authoritarian,ambitious;basic_defensive_strategist,BULGARIA,wiki_velchev;wikidata_people,Minister of war. His birthday was February 20 in the old calendar
+CZH,Edvard,Beneš,ruler;ig_leader,1884.5.28,,czech,,intelligentsia,liberal_leader,tactful;experienced_diplomat,BOHEMIA,state_leaders_1946;wikidata_people,President
+CZH,Klement,Gottwald,ig_leader,1896.11.23,,czech,atheist,trade_unions,communist_leader,persistent;experienced_political_operator,MORAVIA,wikidata_people,Communist leader and deputy prime minister
+CZH,Jan,Šrámek,ig_leader,1870.8.11,,czech,,devout,moderate,persistent;basic_political_operator,MORAVIA,wikidata_people,Priest and leader of the People's Party
+CZH,Jozef,Lettrich,ig_leader,1905.6.17,,slovak,,petty_bourgeoisie,liberal_leader,direct;basic_political_operator,SLOVAKIA,wikidata_people,Leader of the Democratic Party in Slovakia
+CZH,Ludvík,Svoboda,general,1895.11.25,,czech,,armed_forces,moderate,honorable;experienced_offensive_planner,MORAVIA,wikidata_people,"Minister of defense, former commander of the Czechoslovak corps in the East"
+DEN,King,Christian X,ruler,1870.9.26,,danish,,landowners,moderate,honorable;persistent,ZEALAND,state_leaders_1946;wikidata_people,King since 1912
+DEN,Crown Prince,Frederik,heir,1899.3.11,,danish,,landowners,moderate,charismatic,ZEALAND,wikidata_people,
+DEN,Knud,Kristensen,ig_leader,1880.10.26,,danish,,rural_folk,liberal_leader,persistent;basic_political_operator,JUTLAND,wikidata_people,Liberal prime minister
+DEN,Hans,Hedtoft,ig_leader,1903.4.21,,danish,,trade_unions,reformer,tolerant;basic_political_operator,JUTLAND,wikidata_people,Leader of the Social Democrats
+DEN,Ebbe,Gørtz,general,1886.7.3,,danish,,armed_forces,moderate,meticulous;basic_defensive_strategist,ZEALAND,generals_gortz,Commanding general
+FIN,Gustaf,Mannerheim,ruler;ig_leader,1867.6.4,,swedish,,armed_forces,moderate,honorable;expert_defensive_strategist,UUSIMAA,state_leaders_1946,President until March 1946
+FIN,Juho Kusti,Paasikivi,ig_leader,1870.11.27,,finnish,,intelligentsia,moderate,cautious;masterful_diplomat,UUSIMAA,wikidata_people,"Prime minister, and president from March 1946"
+FIN,Karl-August,Fagerholm,ig_leader,1901.12.31,,swedish,,trade_unions,reformer,tolerant;basic_political_operator,UUSIMAA,wikidata_people,Social Democratic speaker of parliament
+FIN,Urho,Kekkonen,ig_leader,1900.9.3,,finnish,,rural_folk,moderate,ambitious;experienced_political_operator,KUOPIO,wikidata_people,Agrarian minister of justice
+FIN,Jarl,Lundqvist,general,1896.8.15,,swedish,,armed_forces,moderate,meticulous;basic_defensive_strategist,UUSIMAA,wiki_lundqvist;wikidata_people,Commander of the defense forces
+GRE,Archbishop,Damaskinos,ruler,1891.3.3,,greek,,devout,moderate,imposing;basic_political_operator,PELOPONNESE,state_leaders_1946,"Regent since December 31, 1944"
+GRE,King,George II,heir,1890.7.19,,greek,,landowners,royalist,reserved;persistent,ATTICA,wikidata_people,In exile in London until September 1946. Kept as heir so that the crown goes back to him
+GRE,Themistoklis,Sofoulis,ig_leader,1860.11.24,,greek,,intelligentsia,liberal_leader,persistent;experienced_political_operator,EAST_AEGEAN_ISLANDS,,Liberal prime minister since November 1945
+GRE,Konstantinos,Tsaldaris,ig_leader,1884.4.14,,greek,,petty_bourgeoisie,royalist,direct;basic_political_operator,ATTICA,wikidata_people,Leader of the People's Party. Born in Alexandria
+GRE,Nikos,Zachariadis,ig_leader,1903.4.27,,greek,atheist,trade_unions,vanguardist,ruthless;firebrand,ATTICA,,"Leader of the Communists, freed from Dachau in 1945. Born in the Ottoman Empire"
+GRE,Thrasyvoulos,Tsakalotos,general,1897.4.3,,greek,,armed_forces,moderate,brave;experienced_offensive_planner,THESSALIA,wikidata_people,Led the mountain brigade in Italy
+HUN,Zoltán,Tildy,ruler,1889.11.18,,hungarian,,rural_folk,moderate,honorable;basic_political_operator,TRANSDANUBIA,state_leaders_1946;wikidata_people,"Prime minister and one of the three members of the National High Council that stood in for a king. President from February 1, 1946"
+HUN,Mátyás,Rákosi,ig_leader,1892.3.9,,hungarian,atheist,trade_unions,vanguardist,ruthless;experienced_political_operator,DELVIDEK,wikidata_people,Communist leader
+HUN,József,Mindszenty,ig_leader,1892.3.29,,hungarian,,devout,royalist,pious;persistent,TRANSDANUBIA,wikidata_people,Archbishop of Esztergom since autumn 1945
+HUN,Jenő,Tombor,general,1880.3.3,,hungarian,,armed_forces,moderate,honorable;basic_defensive_strategist,CENTRAL_HUNGARY,wikidata_people,Minister of defense
+ICL,Ólafur,Thors,ruler;ig_leader,1892.1.19,,icelandic,,industrialists,moderate,charismatic;experienced_entrepreneur,ICELAND,wikidata_people,"Prime minister, from the Independence Party. The game makes the leader of the governing party a parliament's ruler, so he stands in for the president"
+IRE,Éamon,de Valera,ruler;ig_leader,1882.10.14,,irish,,rural_folk,republican_leader,reserved;expert_political_operator,MUNSTER,wikidata_people,"Prime minister. Born in New York. The game makes the leader of the governing party a parliament's ruler, so he stands in for the president"
+IRE,Richard,Mulcahy,ig_leader,1886.5.10,,irish,,industrialists,moderate,direct;basic_political_operator,MUNSTER,wikidata_people,Leader of Fine Gael
+IRE,William,Norton,ig_leader,1900.11.2,,irish,,trade_unions,reformer,direct;basic_political_operator,LEINSTER,wiki_norton;wikidata_people,Leader of the Labour Party
+IRE,Daniel,McKenna,general,1892.7.1,,irish,,armed_forces,moderate,meticulous;basic_defensive_strategist,ULSTER,,Chief of staff. Only the year of birth is known here
+ITA,Prince,Umberto,ruler,1904.9.15,,north_italian,,landowners,moderate,tactful,PIEDMONT,state_leaders_1946;wikidata_people,"Held the crown's powers as lieutenant of the realm from June 1944. His father, Victor Emmanuel III, stayed king in name until May 1946"
+ITA,Prince,Vittorio Emanuele,heir,1937.2.12,,north_italian,,landowners,child,trait_child,CAMPANIA,wikidata_people,Umberto's son
+ITA,Alcide,De Gasperi,ig_leader,1881.4.3,,north_italian,,devout,moderate,honorable;expert_political_operator,SOUTH_TYROL,wikidata_people,"Christian Democratic prime minister since December 10, 1945"
+ITA,Palmiro,Togliatti,ig_leader,1893.3.26,,north_italian,atheist,trade_unions,communist_leader,tactful;experienced_political_operator,PIEDMONT,wikidata_people,Communist leader and minister of justice
+ITA,Pietro,Nenni,ig_leader,1891.2.9,,north_italian,,intelligentsia,republican_leader,charismatic;inspirational_orator,ROMAGNA,wikidata_people,Socialist leader and deputy prime minister
+ITA,Raffaele,Cadorna,general,1889.9.12,,north_italian,,armed_forces,moderate,honorable;basic_offensive_planner,PIEDMONT,wikidata_people,"Chief of the army staff, former commander of the partisans"
+ITA,Raffaele,de Courten,admiral,1888.9.23,,north_italian,,armed_forces,moderate,meticulous;experienced_naval_commander,LOMBARDY,wikidata_people,Navy minister and chief of staff
+LUX,Grand Duchess,Charlotte,ruler,1896.1.23,yes,south_german,,landowners,moderate,honorable,WALLONIA,state_leaders_1946;wikidata_people,Grand duchess since 1919
+LUX,Prince,Jean,heir,1921.1.5,,south_german,,landowners,moderate,reserved,WALLONIA,wikidata_people,
+LUX,Pierre,Dupong,ig_leader,1885.11.1,,south_german,,devout,moderate,tactful;basic_political_operator,WALLONIA,,"Prime minister, from the Christian Social party"
+NET,Queen,Wilhelmina,ruler,1880.8.31,yes,dutch,,landowners,moderate,imperious;persistent,HOLLAND,state_leaders_1946;wikidata_people,Queen since 1890
+NET,Princess,Juliana,heir,1909.4.30,yes,dutch,,landowners,humanitarian_royalist,tolerant,HOLLAND,wikidata_people,
+NET,Wim,Schermerhorn,ig_leader,1894.12.17,,dutch,,intelligentsia,reformer,innovative;engineer,HOLLAND,wiki_schermerhorn,Prime minister since June 1945
+NET,Willem,Drees,ig_leader,1886.7.5,,dutch,,trade_unions,reformer,reserved;master_bureaucrat,HOLLAND,wikidata_people,Social Democratic deputy prime minister
+NET,Carl,Romme,ig_leader,1896.12.21,,dutch,,devout,traditionalist,ambitious;experienced_political_operator,HOLLAND,wikidata_people,"Catholic politician, his party's leader in parliament from 1946"
+NET,Hendrik,Kruls,general,1902.8.1,,dutch,,armed_forces,moderate,ambitious;basic_defensive_strategist,HOLLAND,wiki_kruls,Chief of the general staff
+NET,Conrad,Helfrich,admiral,1886.10.11,,dutch,,armed_forces,moderate,brave;experienced_convoy_raider,HOLLAND,wiki_helfrich;wikidata_people,"Commander of the navy, and of the forces in the Indies until January 24, 1946. Born in Semarang"
+NOR,King,Haakon VII,ruler,1872.8.3,,danish,,landowners,moderate,honorable,EASTERN_NORWAY,state_leaders_1946;wikidata_people,King since 1905
+NOR,Crown Prince,Olav,heir,1903.7.2,,norwegian,,landowners,moderate,brave,EASTERN_NORWAY,wikidata_people,
+NOR,Einar,Gerhardsen,ig_leader,1897.5.10,,norwegian,,trade_unions,reformer,honorable;experienced_political_operator,EASTERN_NORWAY,wikidata_people,Labour prime minister
+NOR,C. J.,Hambro,ig_leader,1885.1.5,,norwegian,,petty_bourgeoisie,moderate,direct;experienced_diplomat,WESTERN_NORWAY,wikidata_people,Leader of the Conservatives
+NOR,Otto,Ruge,general,1882.1.9,,norwegian,,armed_forces,moderate,honorable;experienced_defensive_strategist,EASTERN_NORWAY,wikidata_people,Commander in chief until January 1946
+POL,Bolesław,Bierut,ruler,1892.4.18,,polish,atheist,trade_unions,vanguardist,compliant;basic_political_operator,LESSER_POLAND,state_leaders_1946;wikidata_people,President of the State National Council
+POL,Stanisław,Mikołajczyk,ig_leader,1901.7.18,,polish,,rural_folk,land_reformer,persistent;experienced_political_operator,POSEN,wikidata_people,Leader of the Polish People's Party and deputy prime minister. Born in Westphalia
+POL,Cardinal August,Hlond,ig_leader,1881.7.5,,polish,,devout,traditionalist,pious;persistent,UPPER_SILESIA,wikidata_people,Primate of Poland
+POL,Michał,Rola-Żymierski,general;ig_leader,1890.9.4,,polish,,armed_forces,communist_leader,ambitious;basic_offensive_planner,WEST_GALICIA,wikidata_people,Marshal and minister of defense
+POR,António de Oliveira,Salazar,ruler,1889.4.28,,portuguese,,devout,corporatist_leader,reserved;expert_political_operator,BEIRA,state_leaders_1946;wikidata_people,"Prime minister since 1932, who ruled in place of President Carmona"
+POR,Óscar,Carmona,ig_leader,1869.11.24,,portuguese,,armed_forces,authoritarian,tactful;elder,ESTREMADURA,wikidata_people,President since 1926
+POR,Fernando,Santos Costa,general,1899.12.19,,portuguese,,armed_forces,authoritarian,persistent;basic_defensive_strategist,BEIRA,wiki_santos_costa,Minister of war
+ROM,King,Michael,ruler,1921.10.25,,romanian,,landowners,moderate,honorable;brave,WALLACHIA,state_leaders_1946;wikidata_people,King since 1940. On strike against his own government until early January 1946
+ROM,Petru,Groza,ig_leader,1884.12.7,,romanian,,rural_folk,land_reformer,charismatic;basic_political_operator,SOUTHERN_TRANSYLVANIA,wikidata_people,"Prime minister, from the Ploughmen's Front"
+ROM,Gheorghe,Gheorghiu-Dej,ig_leader,1901.11.8,,romanian,atheist,trade_unions,vanguardist,ruthless;experienced_political_operator,MOLDAVIA,wikidata_people,Communist leader and minister of transport
+ROM,Iuliu,Maniu,ig_leader,1873.1.8,,romanian,,intelligentsia,liberal_leader,honorable;experienced_political_operator,NORTHERN_TRANSYLVANIA,wikidata_people,"Leader of the National Peasants, in opposition"
+ROM,Constantin,Vasiliu-Rășcanu,general,1887.9.5,,romanian,,armed_forces,moderate,compliant;basic_offensive_planner,MOLDAVIA,wiki_vasiliu_rascanu;wikidata_people,Minister of war
+SPA,Francisco,Franco,ruler;general,1892.12.4,,spanish,,armed_forces,authoritarian,cautious;expert_political_operator;experienced_defensive_strategist,GALICIA,state_leaders_1946;wikidata_people,Head of state and government
+SPA,Alberto,Martín-Artajo,ig_leader,1905.10.2,,spanish,,devout,corporatist_leader,pious;basic_diplomat,NEW_CASTILE,wikidata_people,"Foreign minister, from Catholic Action"
+SPA,José Antonio,Girón,ig_leader,1911.8.28,,spanish,,trade_unions,fascist,ambitious;demagogue,LEON,wikidata_people,"Minister of labor, from the Falange"
+SPA,Agustín,Muñoz Grandes,general,1896.1.27,,spanish,,armed_forces,fascist,brave;experienced_offensive_planner,NEW_CASTILE,wikidata_people,"Commander of the Madrid region, former commander of the Blue Division"
+SPA,Juan,Yagüe,general,1891.11.19,,spanish,,armed_forces,fascist,ruthless;experienced_offensive_planner,OLD_CASTILE,,Commander of the Burgos region. Sources differ on whether he was born on November 9 or 19
+SWE,King,Gustaf V,ruler,1858.6.16,,swedish,,landowners,moderate,honorable;elder,SVEALAND,state_leaders_1946;wikidata_people,King since 1907
+SWE,Crown Prince,Gustaf Adolf,heir,1882.11.11,,swedish,,landowners,moderate,tolerant;erudite,SVEALAND,wikidata_people,
+SWE,Per Albin,Hansson,ig_leader,1885.10.28,,swedish,,trade_unions,reformer,tactful;expert_political_operator,SCANIA,wikidata_people,Social Democratic prime minister
+SWE,Östen,Undén,ig_leader,1886.8.25,,swedish,,intelligentsia,reformer,erudite;experienced_diplomat,SVEALAND,wikidata_people,"Foreign minister, a Social Democrat and professor of law"
+SWE,Bertil,Ohlin,ig_leader,1899.4.23,,swedish,,petty_bourgeoisie,liberal_leader,innovative;erudite,SCANIA,wikidata_people,Economist and leader of the Liberals
+SWE,Helge,Jung,general,1886.3.23,,swedish,,armed_forces,moderate,innovative;experienced_defensive_strategist,SCANIA,wikidata_people,Supreme commander
+SWI,Karl,Kobelt,ruler;ig_leader,1891.8.1,,alemannic,,industrialists,moderate,meticulous;engineer,EAST_SWITZERLAND,state_leaders_1946;wikidata_people,"President of the Confederation for 1946 and head of the military department, a Radical"
+SWI,Ernst,Nobs,ig_leader,1886.7.14,,alemannic,,trade_unions,reformer,honorable;basic_political_operator,WEST_SWITZERLAND,wikidata_people,First Social Democrat in the Federal Council
+SWI,Eduard von,Steiger,ig_leader,1881.7.2,,alemannic,,rural_folk,traditionalist,direct;basic_political_operator,WEST_SWITZERLAND,wikidata_people,Federal councillor from the farmers' party
+TRE,John,Harding,ruler;general,1896.2.10,,british,,armed_forces,moderate,honorable;experienced_offensive_planner,WEST_COUNTRY,wiki_harding;wikidata_people,"British commander of XIII Corps, which held Zone A"
+YUG,Josip Broz,Tito,ruler;ig_leader;general,1892.5.7,,croat,atheist,armed_forces,communist_leader,charismatic;expert_political_operator;experienced_defensive_strategist,CROATIA,state_leaders_1946;wikidata_people,Marshal and prime minister. Ivan Ribar was the formal head of state
+YUG,Edvard,Kardelj,ig_leader,1910.1.27,,slovene,atheist,intelligentsia,communist_leader,reserved;erudite,SLOVENIA,wikidata_people,"Deputy prime minister, who drafted the constitution"
+YUG,Aleksandar,Ranković,ig_leader,1909.11.28,,serb,atheist,trade_unions,vanguardist,ruthless;experienced_political_operator,WESTERN_SERBIA,wikidata_people,Head of the political police and of party appointments
+YUG,Koča,Popović,general,1908.3.14,,serb,atheist,armed_forces,communist_leader,brave;experienced_offensive_planner,WESTERN_SERBIA,wikidata_people,Chief of the general staff
+YUG,Peko,Dapčević,general,1913.6.25,,serb,atheist,armed_forces,communist_leader,brave;experienced_offensive_planner,MONTENEGRO,wikidata_people,"Partisan general, who took Belgrade in 1944"

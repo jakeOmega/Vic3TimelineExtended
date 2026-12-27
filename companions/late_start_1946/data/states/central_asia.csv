@@ -1,0 +1,26 @@
+state,owner,splits,claims,sources,note
+DAGESTAN,RUS,,,ussr_constitution,
+KUBAN,RUS,,,ussr_constitution,
+ARMENIA,RUS,,,ussr_constitution;ibs_iran_ussr,
+AZERBAIJAN,RUS,,,ussr_constitution;ibs_iran_ussr,
+GREATER_CAUCASUS,RUS,,,ussr_constitution;ibs_turkey_ussr,
+SAMARA,RUS,,,ussr_constitution,
+SARATOV,RUS,,,ussr_constitution,
+ASTRAKHAN,RUS,,,ussr_constitution,
+UZBEKIA,RUS,,,ussr_constitution,
+TAJIKISTAN,RUS,,,ussr_constitution,
+KIRGHIZIA,RUS,,,ussr_constitution,
+TURKMENIA,RUS,,,ussr_constitution;ibs_iran_ussr,"Iran never got the Firuza oasis promised in 1921, but it's smaller than a province. Panjdeh, promised to Afghanistan in 1921, is in MERZ"
+PASHTUNISTAN,HND,,,afghan_treaty_1921;frus_afghan_1948,"Afghanistan accepted the frontier in the 1921 treaty, so it has no claim; by 1948 it was asking for a say in the tribal areas' future. Includes the princely states of Chitral, Swat and Dir"
+CENTRAL_HIGHLANDS,AFG,,,afghan_treaty_1921,
+NORTHERN_BALUCHISTAN,AFG,,,afghan_treaty_1921,
+HERAT,AFG,,,ibs_afghan_iran,
+BALKH,AFG,,,ibs_afghan_ussr,
+QUETTA,HND,,,afghan_treaty_1921,
+KANDAHAR,AFG,,,afghan_treaty_1921,
+KABUL,AFG,,,afghan_treaty_1921,
+BALUCHISTAN,HND,old:OMA>OMA*,,afghan_treaty_1921;qdl_gwadar,"Gwadar was Oman's until 1958. Includes the princely states of Kalat, Makran and Las Bela"
+LHASA,TIB,"near:97.41,32.38>CHI",CHI;PCN;TIB,frus_tibet_1943;frus_tibet_soong;china_constitution_1931;nangchen,"Tibet was in practice independent since 1911; China's 1931 constitution and its government in 1943 claimed it as part of the Republic. Nangchen was under Qinghai, which took it back from Tibet after 1932, and Tibet still asked for Qinghai's Tibetan lands. The Communists claimed the Nationalists' part as a rival government of China"
+NGARI,TIB,,CHI,frus_tibet_1943;frus_tibet_soong;china_constitution_1931,In practice independent since 1911; China's 1931 constitution and its government in 1943 claimed it as part of the Republic. The Communists had made no claim of their own
+HIMALAYAS,NEP,,,nepal_treaty_1923;ibs_china_nepal,"The border with Tibet was the customary line, not fixed by treaty until 1961"
+EASTERN_HIMALAYAS,HND,"old:BHU>BHU; near:92.07,27.49>TIB",HND;TIB,arpi_tawang;arpi_lohit;bhutan_treaty,"Bhutan and Tawang split off; includes Sikkim, a princely state. Tibetan officials ran Tawang, which British India claimed under the 1914 line. In April 1945 Tibet demanded that the British leave the posts they had set up south of it. China's first protest found is from 1946, so it has no claim"

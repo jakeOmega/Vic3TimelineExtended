@@ -199,18 +199,21 @@ INJECT:principle_internal_trade_3 = {
 INJECT:principle_market_unification_1 = {
 	possible = {
 		te_pb_principle_slot_free = { GROUP = principle_group_market_unification }
+		te_pb_ai_may_unify_markets = yes
 	}
 }
 
 INJECT:principle_market_unification_2 = {
 	possible = {
 		te_pb_principle_slot_free = { GROUP = principle_group_market_unification }
+		te_pb_ai_may_unify_markets = yes
 	}
 }
 
 INJECT:principle_market_unification_3 = {
 	possible = {
 		te_pb_principle_slot_free = { GROUP = principle_group_market_unification }
+		te_pb_ai_may_unify_markets = yes
 	}
 }
 

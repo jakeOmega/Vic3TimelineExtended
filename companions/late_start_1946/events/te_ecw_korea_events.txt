@@ -1,0 +1,1103 @@
+﻿namespace = te_ecw
+
+# The two Koreas, 1948 to 1954 (docs/cold_war_method.md): 45 to 50 found them, 51 to 53 lead to a war if Pyongyang wants one
+# and Moscow allows it, 54 to 60 the war. 47, 61, 62 and 63 are hidden steps. The war itself is the game's own.
+
+# The United States, April 1948: who governs Korea
+te_ecw.45 = {
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.45.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.45.d_again
+				trigger = { has_global_variable = te_late_start_refused_korea }
+			}
+			desc = te_ecw.45.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.45.f_again
+				trigger = { has_global_variable = te_late_start_refused_korea }
+			}
+			desc = te_ecw.45.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		te_ecw_korea_is_split = yes
+	}
+
+	option = {
+		name = te_ecw.45.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_korea_votes
+			te_ecw_korea_goes_south = yes
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.45.b
+		custom_tooltip = {
+			text = te_ecw_tt_korea_offer
+			c:RUS ?= { trigger_event = { id = te_ecw.46 days = 14 popup = yes } }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.45.c
+		custom_tooltip = {
+			text = te_ecw_tt_korea_waits
+			set_global_variable = { name = te_ecw_korea value = 0 }
+		}
+		te_late_start_ask_once_more = { WHAT = korea SENT = te_ecw_sent_45 }
+		c:SKO ?= { add_radicals = { value = 0.15 } }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The Soviet Union, May 1948: one neutral Korea?
+te_ecw.46 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.46.t
+	desc = te_ecw.46.d
+	flavor = te_ecw.46.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_diplomacy_talks.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		te_ecw_korea_is_split = yes
+	}
+
+	option = {
+		name = te_ecw.46.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_korea_refused
+			te_ecw_korea_goes_south = yes
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.46.b
+		custom_tooltip = {
+			text = te_ecw_tt_korea_whole
+			te_ecw_one_korea = { FROM = SKO OTHER = NKO }
+			set_global_variable = { name = te_ecw_korea value = 5 }
+			set_global_variable = { name = te_ecw_korea_result value = 4 }
+		}
+		te_ecw_lower_tension = { BY = 15 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 25 }
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 20
+			}
+		}
+	}
+}
+
+# South Korea, spring 1949: who owns the rice fields
+te_ecw.48 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.48.t
+	desc = te_ecw.48.d
+	flavor = te_ecw.48.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:SKO ?= this
+		is_subject = no
+	}
+
+	option = {
+		name = te_ecw.48.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.04 }
+		add_modifier = { name = te_ecw_land_shared months = 60 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.48.b
+		add_radicals = { value = 0.05 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_ecw_land_kept months = 60 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The Soviet Union, September 1948: a state in the north too
+te_ecw.49 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.49.t
+	desc = te_ecw.49.d
+	flavor = te_ecw.49.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		c:NKO ?= { is_subject_of = ROOT }
+	}
+
+	option = {
+		name = te_ecw.49.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_north_founded
+			c:NKO ?= { trigger_event = { id = te_ecw.61 days = 1 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.49.b
+		custom_tooltip = te_ecw_tt_north_kept
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -5 }
+		}
+		add_modifier = { name = te_ecw_wheat_kept_home months = 12 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, June 1949: the last regiment in Korea
+te_ecw.50 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.50.t
+	desc = te_ecw.50.d
+	flavor = te_ecw.50.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		c:SKO ?= { is_subject = no }
+	}
+
+	option = {
+		name = te_ecw.50.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_garrison_home
+			set_global_variable = { name = te_ecw_korea_guard value = 0 }
+		}
+		add_modifier = { name = te_ecw_burden_put_down months = 24 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.50.b
+		trigger = {
+			c:SKO ?= {
+				NOT = { te_late_start_has_american_pact = yes }
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_pact
+			set_global_variable = { name = te_ecw_korea_guard value = 2 }
+			te_ecw_korean_pact = yes
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 30 }
+		}
+		add_modifier = { name = te_ecw_garrison_abroad months = 60 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.50.c
+		custom_tooltip = {
+			text = te_ecw_tt_korea_armed
+			set_global_variable = { name = te_ecw_korea_guard value = 1 }
+			c:SKO ?= { add_modifier = { name = te_ecw_american_arms months = 60 } }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 15 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -5 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.0001
+		}
+		ai_chance = { base = 7 }
+	}
+}
+
+# North Korea, each spring from 1950 to 1953
+te_ecw.51 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.51.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.51.d_no_war
+				trigger = { NOT = { te_ecw_china_has_fought = yes } }
+			}
+			desc = te_ecw.51.d
+		}
+	}
+	flavor = te_ecw.51.f
+
+	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		c:NKO ?= this
+		te_ecw_korea_can_break = yes
+	}
+
+	option = {
+		name = te_ecw.51.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_north_asks
+			c:RUS ?= { trigger_event = { id = te_ecw.52 days = 14 popup = yes } }
+		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north asks Moscow date=[TimeKeeper.GetCurrentDate.GetString]" }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 5 }
+		}
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { global_var:te_ecw_korea_guard ?= 2 }
+				add = -9
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.51.b
+		custom_tooltip = {
+			text = te_ecw_tt_north_infiltrates
+			c:SKO ?= { add_modifier = { name = te_ecw_southern_rising months = 18 } }
+		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north sends partisans date=[TimeKeeper.GetCurrentDate.GetString]" }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -20 }
+		}
+		add_modifier = { name = te_ecw_partisans_sent months = 18 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.51.c
+		add_modifier = { name = te_ecw_build_north months = 60 }
+		custom_tooltip = te_ecw_tt_north_builds
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north builds instead date=[TimeKeeper.GetCurrentDate.GetString]" }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The Soviet Union: Pyongyang asks leave to attack
+te_ecw.52 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.52.t
+	desc = te_ecw.52.d
+	flavor = te_ecw.52.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		c:NKO ?= { te_ecw_korea_can_break = yes }
+	}
+
+	option = {
+		name = te_ecw.52.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_moscow_refuses
+		hidden_effect = { debug_log = "TE_LATE_START Korea: Moscow says no date=[TimeKeeper.GetCurrentDate.GetString]" }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -10 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { global_var:te_ecw_korea_guard ?= 2 }
+				add = 25
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.52.b
+		custom_tooltip = {
+			text = te_ecw_tt_moscow_approves
+			c:NKO ?= {
+				add_modifier = { name = te_ecw_soviet_arms months = 36 }
+				trigger_event = { id = te_ecw.53 days = 45 popup = yes }
+			}
+		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: Moscow says yes date=[TimeKeeper.GetCurrentDate.GetString]" }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 15 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.0003
+		}
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { has_technology_researched = nuclear_weapons }
+				add = 6
+			}
+			modifier = {
+				trigger = { te_ecw_china_borders_korea = yes }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.52.c
+		custom_tooltip = {
+			text = te_ecw_tt_moscow_waits
+			c:NKO ?= { trigger_event = { id = te_ecw.53 days = 45 popup = yes } }
+		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: Moscow leaves it to the north date=[TimeKeeper.GetCurrentDate.GetString]" }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -5 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# North Korea: the order to cross
+te_ecw.53 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.53.t
+	desc = te_ecw.53.d
+	flavor = te_ecw.53.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		c:NKO ?= this
+		te_ecw_korea_can_break = yes
+	}
+
+	option = {
+		name = te_ecw.53.a
+		trigger = { te_has_renounced_plays = no }
+		custom_tooltip = {
+			text = te_ecw_tt_north_attacks
+			set_global_variable = { name = te_ecw_korea value = 3 }
+			te_ecw_korea_open_play = yes
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.53.b
+		default_option = yes
+		custom_tooltip = te_ecw_tt_north_holds
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north holds back date=[TimeKeeper.GetCurrentDate.GetString]" }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_build_north months = 36 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States: war in Korea
+te_ecw.54 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.54.t
+	desc = te_ecw.54.d
+	flavor = te_ecw.54.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		te_ecw_korea_fights = yes
+		NOT = { has_war_with = c:NKO }
+	}
+
+	option = {
+		name = te_ecw.54.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_korea_us_joins
+			te_ecw_join_korean_war = { SIDE = SKO OTHER = NKO N = 2 }
+			set_global_variable = te_ecw_korea_un
+		}
+		te_ecw_raise_tension = { BY = 15 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 30 }
+		}
+		add_modifier = { name = te_ecw_police_action months = 24 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = -12
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = -10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.54.b
+		custom_tooltip = {
+			text = te_ecw_tt_korea_us_arms
+			c:SKO ?= { add_modifier = { name = te_ecw_american_arms months = 36 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.0005
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.54.c
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -40 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_korea_let_be months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Soviet Union: the Americans are in Korea
+te_ecw.55 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.55.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.55.d_no_china
+				trigger = { NOT = { te_ecw_communist_china_on_yalu = yes } }
+			}
+			desc = te_ecw.55.d
+		}
+	}
+	flavor = te_ecw.55.f
+
+	event_image = { texture = "gfx/event_pictures/bomber_base_alert.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:RUS ?= this
+		te_ecw_korea_fights = yes
+		c:USA ?= { has_war_with = c:NKO }
+	}
+
+	option = {
+		name = te_ecw.55.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_korea_pilots
+			c:NKO ?= { add_modifier = { name = te_ecw_soviet_pilots months = 36 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 15 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.0002
+		}
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ecw.55.b
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = {
+			base = 7
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.55.c
+		trigger = {
+			te_ecw_powers_at_war = no
+			is_at_war = no
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_soviets_join
+			te_ecw_join_korean_war = { SIDE = NKO OTHER = SKO N = 1 }
+		}
+		te_ecw_raise_tension = { BY = 20 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -50 }
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# Britain, France and Turkey, if they are free to answer: a brigade for Korea
+te_ecw.56 = {
+	# REVIEWED 2026-12-24 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.56.t
+	desc = te_ecw.56.d
+	flavor = te_ecw.56.f
+
+	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+		exists = c:USA
+	}
+
+	option = {
+		name = te_ecw.56.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_korea_brigade
+			c:SKO ?= {
+				add_treasury = {
+					value = gdp
+					multiply = 0.02
+				}
+			}
+			add_treasury = {
+				value = gdp
+				multiply = -0.0005
+			}
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_brigade_abroad months = 36 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ecw.56.b
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 5 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.0001
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_ecw.56.c
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_not_our_war months = 24 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# A Communist China on the Yalu, once the Americans are in the war and the north is losing
+te_ecw.57 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.57.t
+	desc = te_ecw.57.d
+	flavor = te_ecw.57.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+		te_ecw_china_can_join = yes
+	}
+
+	option = {
+		name = te_ecw.57.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_joins
+			te_ecw_join_korean_war = { SIDE = NKO OTHER = SKO N = 1 }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -40 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 40 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		add_modifier = { name = te_ecw_volunteers months = 24 }
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { c:NKO ?= { enemy_occupation >= 0.5 } }
+				add = 8
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -6
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.57.b
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_arms
+			c:NKO ?= { add_modifier = { name = te_ecw_soviet_pilots months = 24 } }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 10 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.0005
+		}
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.57.c
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -40 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Either Korea, once the war has lasted a year or goes badly
+te_ecw.58 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.58.t
+	desc = te_ecw.58.d
+	flavor = te_ecw.58.f
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		te_ecw_is_korean = yes
+		te_ecw_korea_fights = yes
+	}
+
+	option = {
+		name = te_ecw.58.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_korea_fights_on
+		add_modifier = { name = te_ecw_fight_on months = 12 }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { enemy_occupation < 0.2 }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.58.b
+		custom_tooltip = {
+			text = te_ecw_tt_korea_offers
+			te_ecw_korea_ask_other = yes
+		}
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { te_ecw_korea_months_now >= 18 }
+				add = 8
+			}
+			modifier = {
+				trigger = { te_ecw_korea_months_now >= 30 }
+				add = 15
+			}
+			modifier = {
+				trigger = { enemy_occupation >= 0.4 }
+				add = 6
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = 12
+			}
+		}
+	}
+}
+
+# The other side: South Korea, or the United States while it is in the war, or North Korea
+te_ecw.59 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.59.t
+	desc = te_ecw.59.d
+	flavor = te_ecw.59.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+	}
+
+	option = {
+		name = te_ecw.59.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_korea_armistice
+			te_ecw_korea_armistice = yes
+		}
+		te_ecw_lower_tension = { BY = 10 }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { te_ecw_korea_months_now >= 18 }
+				add = 8
+			}
+			modifier = {
+				trigger = { te_ecw_korea_months_now >= 30 }
+				add = 15
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = 12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.59.b
+		custom_tooltip = te_ecw_tt_korea_fights_on
+		add_modifier = { name = te_ecw_fight_on months = 12 }
+		ai_chance = {
+			base = 9
+			modifier = {
+				trigger = { te_ecw_korea_is_winning = yes }
+				add = 10
+			}
+		}
+	}
+}
+
+# How the war in Korea ended: to every power that had a hand in it
+te_ecw.60 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.60.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.60.d_north
+				trigger = { global_var:te_ecw_korea_result ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_ecw.60.d_south
+				trigger = { global_var:te_ecw_korea_result ?= 2 }
+			}
+			desc = te_ecw.60.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.60.f_whole
+				trigger = { global_var:te_ecw_korea_result <= 2 }
+			}
+			desc = te_ecw.60.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [6 calls] holds when queued; cancels if it changed in the days between
+		has_global_variable = te_ecw_korea_result
+	}
+
+	option = {
+		name = te_ecw.60.a
+		default_option = yes
+		add_modifier = { name = te_ecw_own_counsel months = 12 }
+		ai_chance = { base = 10 }
+	}
+}
+
+# South Korea, a hundred days after the vote is called: August 1948
+te_ecw.47 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ecw_found_south_korea = yes
+	}
+}
+
+# North Korea, the day after Moscow agrees. The bloc takes it in a day later, once it is nobody's subject
+te_ecw.61 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ecw_found_north_korea = yes
+	}
+}
+
+# North Korea, a day later
+te_ecw.62 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				is_in_power_bloc = no
+				c:RUS ?= { is_power_bloc_leader = yes }
+			}
+			join_power_bloc = c:RUS
+		}
+	}
+}
+
+# Whichever Korea is left, the day after the war stops: the land changes hands
+te_ecw.63 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ecw_korea_do_settle = yes
+	}
+}

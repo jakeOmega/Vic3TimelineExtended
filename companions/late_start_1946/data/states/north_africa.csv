@@ -1,0 +1,33 @@
+state,owner,splits,claims,sources,note
+LOWER_EGYPT,EGY,,,ibs_egypt_libya;ibs_egypt_sudan,
+UPPER_EGYPT,EGY,,,ibs_egypt_sudan,
+MIDDLE_EGYPT,EGY,,,ibs_egypt_libya;ibs_egypt_sudan,
+EGYPTIAN_DESERT,EGY,,,ibs_egypt_sudan,
+MATRUH,EGY,,,ibs_egypt_libya,
+SINAI,EGY,,,ibs_egypt_libya;ibs_egypt_sudan,
+ERITREA,GBR*,"near:42.69,12.65>GBR*; old:AWS>FRA*",ETH;ITA,frus_ethiopia_1945;italy_aug1945;italy_embassy_1945;un_res_66,"British Military Administration, with French Somaliland split off. Ethiopia claimed Eritrea in its memorandum of August 24, 1945. Italy, still sovereign in law until the 1947 peace treaty, asked to keep it"
+DONGOLA,SUD,,EGY,ibs_egypt_sudan;frus_sudan_1947;frus_egypt_1946,"Anglo-Egyptian Sudan, ruled jointly in law but governed by Britain. Egypt claimed sovereignty and raised it again in its note of December 20, 1945. The Halaib area north of 22 N was run by Sudan from 1902"
+KORDOFAN,SUD,,EGY,ibs_egypt_sudan;frus_sudan_1947;frus_egypt_1946,"Anglo-Egyptian Sudan, ruled jointly in law but governed by Britain. Egypt claimed sovereignty and raised it again in its note of December 20, 1945"
+DARFUR,SUD,,EGY,ibs_egypt_sudan;frus_sudan_1947;frus_egypt_1946,"Anglo-Egyptian Sudan, ruled jointly in law but governed by Britain. Egypt claimed sovereignty and raised it again in its note of December 20, 1945"
+BLUE_NILE,SUD,,EGY,ibs_egypt_sudan;frus_sudan_1947;frus_egypt_1946,"Anglo-Egyptian Sudan, ruled jointly in law but governed by Britain. Egypt claimed sovereignty and raised it again in its note of December 20, 1945"
+MARRAKECH,MOR,,,un_res_66;ibs_morocco_sahara,French protectorate
+FEZ,MOR,,,un_res_66;ibs_morocco_sahara,French protectorate
+AL_RIF,SPA*,"near:-5.71,35.52>TAN",MOR,ibs_morocco_sahara;tangier_agreement_1945,"Spanish protectorate with Ceuta and Melilla. Tangier split off: Spain handed it back to the international Committee of Control on October 11, 1945. The Sultan stayed sovereign in law over all of it, so Morocco has the claim"
+INNER_MOROCCO,MOR,"old:TEK>SPA*; near:-9.96,29.09>SPA*",,un_res_66;ibs_morocco_sahara,"French protectorate. Spain held the zone between the Draa and 27 40 N, and Ifni"
+ALGIERS,FRA,,,algeria_statesmen,French departments since 1848
+CONSTANTINE,FRA,,,algeria_statesmen,French departments since 1848
+ORAN,FRA,,,algeria_statesmen,French departments since 1848
+TUNISIA,TUN,,,un_res_66;ibs_libya_tunisia,French protectorate
+TRIPOLI,GBR*,"box:9.8,10.7,28.8,30.1>FRA*",ITA,bma_libya;fezzan_ghadames;french_sahara_company;italy_aug1945,"British Military Administration, with Ghadames and Derj, garrisoned by the French, split off. Italy was still sovereign in law until the 1947 peace treaty and asked in 1945 to keep it. The Soviet Union asked for a trusteeship, which isn't a claim"
+LIBYA,GBR*,,ITA,bma_libya;ibs_libya_sudan;ibs_egypt_libya;italy_aug1945,British Military Administration. Italy was still sovereign in law until the 1947 peace treaty and asked in 1945 to keep it. Egypt accepted the frontier in 1925 and asked for Jaghbub again only at the 1946 peace conference
+LIBYAN_DESERT,FRA*,"old:ZWY>GBR*; near:15.86,28.79>GBR*",ITA,ibs_libya_tunisia;fezzan_ghadames;south_military_territory;french_sahara_company;italy_aug1945,"French-held Fezzan. The British took the eastern part of the old Italian Southern Territory; no source found says exactly where the line ran, so Hun and Zella are British because the French garrisons are listed and they are not among them. Italy was still sovereign in law until the 1947 peace treaty and asked in 1945 to keep it"
+SAHARA,FRA*,,,algeria_statesmen;ibs_algeria_libya,"Algeria's Southern Territories, set apart from the departments in 1902"
+EAST_SAHARA,FRA*,,,algeria_statesmen;ibs_algeria_libya,"Algeria's Southern Territories, set apart from the departments in 1902"
+WEST_SAHARA,SPA*,"near:-13.20,22.60>FRA*; near:-12.34,25.12>FRA*; near:-12.32,23.88>FRA*; near:-12.18,24.52>FRA*; near:-12.17,25.58>FRA*; near:-12.15,23.40>FRA*",,ibs_morocco_sahara,"Spanish Sahara, with the strip east of its border in French Mauritania"
+MAURITANIA,FRA*,,,un_res_66,French West Africa
+INNER_MAURITANIA,FRA*,,,un_res_66,French West Africa
+EASTERN_MALI,FRA*,,,un_res_66,French West Africa
+WESTERN_MALI,FRA*,,,un_res_66,French West Africa
+TIMBUKTU,FRA*,,,un_res_66,French West Africa
+NIGER,FRA*,,,un_res_66,French West Africa
+CHAD,FRA*,,,un_res_66;ibs_chad_libya,French Equatorial Africa. The 1935 agreement giving Italy the Aouzou strip was never ratified

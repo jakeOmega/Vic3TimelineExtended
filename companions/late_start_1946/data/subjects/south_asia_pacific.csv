@@ -1,0 +1,11 @@
+subject,overlord,type,country_type,sources,note
+HND,GBR,colony,colonial,british_india_provinces;princely_states,Its own government and army under the viceroy
+BUR,GBR,colony,colonial,burma_british_rule,"Separated from India in 1937, with its own government"
+CEY,GBR,colony,colonial,british_ceylon,Crown colony with an elected State Council
+MLD,GBR,protectorate,unrecognized,maldives_protectorate,Kept its own government; Britain ran its foreign affairs
+BHU,GBR,protectorate,unrecognized,punakha_1910,Kept its own government; Britain guided its foreign relations
+TNG,GBR,protectorate,unrecognized,tonga_protected,Kept its own government; Britain had a veto over foreign policy and finance
+AST,GBR,dominion,colonial,dominions,Adopted the Statute of Westminster in 1942
+NZL,GBR,dominion,colonial,dominions,Adopted the Statute of Westminster in 1947
+DEI,NET,colony,colonial,dutch_statement_1945;un_res_66,Governor general appointed by the Dutch crown
+PHI,USA,colony,colonial,philippine_commonwealth,Its own government; the US managed its foreign affairs

@@ -1,0 +1,199 @@
+state,points,sources,note
+RUHR,42,hohn_erdkunde,"Düsseldorf, Duisburg and Wuppertal were among the hardest-bombed towns, and most Rhine and Ruhr bridges and marshalling yards were gone"
+WESTPHALIA,42,hohn_erdkunde,"Holds Dortmund, Essen and Münster. Essen and Münster each lost over 40% of their homes"
+NORTH_RHINE,45,hohn_erdkunde,"Cologne and Aachen each lost over 40% of their homes, and the front stood on the Roer all winter"
+ELBE,48,hohn_erdkunde,"Hamburg, Bremen and Bremerhaven, with very high losses. Hamburg lost about half its homes (from memory)"
+HANNOVER,25,hohn_erdkunde,"Hanover, Emden and Osnabrück were wrecked, the country between them hardly touched"
+BRUNSWICK,25,hohn_erdkunde,"Brunswick and Hildesheim were burned out, the countryside hardly touched"
+SCHLESWIG_HOLSTEIN,12,hohn_erdkunde,"The least affected region of the west, though Kiel lost 41% of its homes"
+HESSE,32,hohn_erdkunde,"The centers of Frankfurt, Kassel, Mainz and Giessen burned out"
+RHINELAND,33,hohn_erdkunde,"Mannheim, Ludwigshafen, Saarbrücken and the southern Palatinate, a front in 1944 and 1945"
+BADEN,22,hohn_erdkunde,Pforzheim had the highest loss of any town. Karlsruhe and Freiburg were hit hard. Below the average elsewhere
+WURTTEMBERG,22,hohn_erdkunde,"Stuttgart, Heilbronn and Ulm. Below the average elsewhere"
+BAVARIA,16,hohn_erdkunde,"Munich and Augsburg were hit, the country hardly"
+FRANCONIA,28,hohn_erdkunde,"Würzburg, Schweinfurt, Aschaffenburg and Nuremberg"
+SAXONY,20,hohn_erdkunde,"Dresden lost 34% of its homes outright, and Chemnitz and Plauen about 40% with those badly damaged. The Soviet zone as a whole lost 9.1%, half the western rate"
+ANHALT,22,hohn_erdkunde,"Magdeburg, Dessau, Halberstadt and Zerbst had high losses"
+BRANDENBURG,40,hohn_erdkunde;polish_towns,"Berlin, and the Oder front of 1945: Küstrin 90%, Guben 90%, Stargard 70% destroyed"
+MECKLENBURG,12,hohn_erdkunde,"Rostock, Stralsund and Wismar were hit less than the western ports. Neubrandenburg lost a third of its homes"
+POMERANIA,40,polish_towns,"Stettin about 64% destroyed, its port and industry 95%. Kolberg 80 to 90%"
+LOWER_SILESIA,40,polish_towns,"Breslau 70% destroyed, Glogau over 90%, Liegnitz 60%"
+UPPER_SILESIA,18,polish_towns,The mines and mills fell nearly whole: Beuthen 12% and Gleiwitz 15% destroyed. Oppeln and Ratibor over half
+EAST_PRUSSIA,45,polish_towns,"The front of 1945: Goldap 90%, Braunsberg 85%, Lyck 50% destroyed, and Königsberg most of all (from memory)"
+WEST_PRUSSIA,35,polish_towns,"Danzig 65%, Graudenz 70%, Elbing 60 to 65% destroyed"
+POSEN,20,polish_towns,"Posen 55% destroyed and Hohensalza 50%, the farmland little harmed"
+GREATER_POLAND,45,polish_losses;polish_towns,"Holds Warsaw, 85% destroyed. Lodz stands, though it lost 40% of its industry"
+MAZOVIA,32,polish_towns,"The Narew front of 1944: Bialystok, Lomza and Pultusk each about 70% destroyed"
+LESSER_POLAND,22,polish_towns;polish_losses,"Siedlce half destroyed, and many villages burned"
+WEST_GALICIA,20,polish_towns,Jaslo 97% and Dukla 85% destroyed. Krakow was spared
+AUSTRIA,22,,"Figures from memory. Vienna lost about a fifth of its homes, Wiener Neustadt nearly everything, and Linz its works"
+STYRIA,12,,"Figures from memory. Graz, Klagenfurt and Villach were bombed"
+TYROL,8,,Figures from memory. Innsbruck and Salzburg were bombed
+CENTRAL_HUNGARY,35,budapest_siege,Budapest stood a siege of 50 days: over 80% of its buildings were destroyed or damaged, and all seven Danube bridges. Hungary's reparations claim put its losses at 40% of the national wealth (from memory)
+TRANSDANUBIA,28,budapest_siege,"The front ran here from December 1944 to April 1945, and Szekesfehervar changed hands more than once"
+SLOVAKIA,14,,"Figures from memory. The front crossed it for half a year, and the Dukla pass and the rising of 1944 burned villages"
+MORAVIA,10,,"Figures from memory. Brno, Ostrava and the last battles of 1945"
+MOLDAVIA,18,,Figures from memory. The front stood before Iasi from April to August 1944
+WALLACHIA,7,,Figures from memory. Bucharest and the Ploiesti refineries were bombed
+NORTHERN_TRANSYLVANIA,6,,Figures from memory. The fighting of autumn 1944
+BULGARIA,6,,Figures from memory. Sofia was bombed in 1943 and 1944
+BOSNIA,30,yugoslav_reparations,"The heart of the partisan war: villages burned, railways and mines wrecked. The country claimed $47 billion in damage; the share by region is a judgment"
+MONTENEGRO,22,yugoslav_reparations,Partisan war and reprisals
+DALMATIA,22,yugoslav_reparations,"Zara was destroyed by bombing, and the villages behind the coast by the partisan war"
+CROATIA,18,yugoslav_reparations,Fiume's port was blown up. Partisan war in Lika and Kordun
+SLAVONIA,18,yugoslav_reparations,The Syrmian front and partisan war
+WESTERN_SERBIA,18,yugoslav_reparations,Belgrade was bombed in 1941 and 1944
+EASTERN_SERBIA,14,yugoslav_reparations,"Nis was bombed, and the Bor mine wrecked"
+SLOVENIA,12,yugoslav_reparations,"Maribor was bombed, and villages burned"
+ISTRIA,10,yugoslav_reparations,Pola and the port of Trieste were bombed
+DELVIDEK,7,yugoslav_reparations,The bridges of Novi Sad and the fighting of 1944
+KOSOVO,7,yugoslav_reparations,"A judgment, below the rest of the country"
+SKOPIA,6,yugoslav_reparations,"A judgment, below the rest of the country"
+THESSALIA,25,greek_losses,"With Epirus. Greece lost 23% of its buildings, and a third of its villages, most of them in the mountains"
+MACEDONIA,18,greek_losses,"Burned villages, and the port and railway of Salonica"
+PELOPONNESE,20,greek_losses,"Burned villages, the Corinth canal blocked, bridges down"
+ATTICA,16,greek_losses,"With central Greece. Piraeus was bombed, Athens little harmed, the mountain villages burned"
+CRETE,20,greek_losses,"The battle of 1941, and villages burned in reprisal"
+WESTERN_THRACE,8,greek_losses,"Under Bulgaria, with less fighting"
+IONIAN_ISLANDS,8,greek_losses,Corfu was bombed in 1943
+EAST_AEGEAN_ISLANDS,6,,Figures from memory. The Dodecanese campaign of 1943
+ALBANIA,12,,Figures from memory. Villages burned in the partisan war
+ABRUZZO,28,italy_damage,"The Gustav Line: Ortona and Pescara, and villages near the German lines destroyed. The share by region is a judgment"
+LAZIO,18,italy_damage,"Cassino, Anzio and the towns between. Rome was nearly spared"
+CAMPANIA,20,italy_damage,"Naples was the most bombed town of Italy, and its port was blown up"
+TUSCANY,20,italy_damage,"Livorno, Pisa and the Gothic Line, and all but one of Florence's bridges"
+ROMAGNA,24,italy_damage,"Rimini and the Gothic Line through the winter of 1944, and Bologna's railways"
+EMILIA,12,italy_damage,The Po crossings and the Gothic Line's western end
+UMBRIA,14,italy_damage,"With the Marche: Ancona was bombed, Terni's steelworks wrecked"
+SICILY,14,italy_damage,"Messina, Palermo and Catania, and the campaign of 1943"
+VENETIA,10,italy_damage,"Treviso, Verona and Padua were bombed"
+PIEDMONT,10,italy_damage,Turin and Genoa were bombed
+LOMBARDY,9,italy_damage,Milan was bombed. The mills of the north mostly still stood
+CALABRIA,7,italy_damage,Reggio was bombed
+SARDINIA,8,italy_damage,Cagliari was bombed
+SOUTH_TYROL,7,italy_damage,The Brenner railway was bombed for months
+APULIA,5,italy_damage,Foggia was bombed. The ports worked
+NORMANDY,35,france_ruins,"Caen, Le Havre, Rouen, Saint-Lo and the towns of the Bocage. The share is a judgment; in 1,838 French communes over 30% of the homes were destroyed"
+ALSACE_LORRAINE,20,france_ruins,The winter of 1944: the Colmar pocket and the Moselle
+LORRAINE,14,france_ruins,The Vosges towns burned in 1944
+BRITTANY,14,france_ruins,"Brest, Lorient and Saint-Malo were destroyed, the rest hardly touched"
+FRENCH_LOW_COUNTRIES,14,france_ruins,"Dunkirk, Calais and Boulogne, and the railways"
+PICARDY,12,france_ruins,"Amiens and Abbeville in 1940, and the railways in 1944"
+CHAMPAGNE,7,france_ruins,"The Ardennes in 1940, and bridges"
+PROVENCE,10,france_ruins,"Toulon, and the port of Marseille blown up"
+FRANCHE_COMTE,7,france_ruins,The fighting before Belfort
+ORLEANS,8,france_ruins,The Loire towns and bridges
+MAINE_ANJOU,7,france_ruins,"Tours, Le Mans and the Loire bridges"
+POITOU,6,france_ruins,"Royan, and the pocket at La Rochelle"
+ILE_DE_FRANCE,6,france_ruins,The marshalling yards and works around Paris. The city was spared
+RHONE,5,france_ruins,Lyon's bridges and yards
+CORSICA,6,france_ruins,Bastia was bombed in 1943
+GELRE,22,niod_damage,"With Limburg and Brabant: Arnhem, Nijmegen and Venlo, a front from September 1944. The Netherlands lost about 90,000 homes for good. The share by region is a judgment"
+HOLLAND,13,niod_damage,"Rotterdam's center and port, Walcheren under water until late 1945, and railways and works stripped"
+FRIESLAND,5,niod_damage,"Little fighting, but the railways were stripped"
+WALLONIA,14,,"Figures from memory. The Ardennes offensive, in Luxembourg too, and flying bombs on Liège"
+FLANDERS,8,,Figures from memory. Flying bombs on Antwerp. Its port was taken whole
+HOME_COUNTIES,10,hansard_1945;blitz_homes,"London lost over 47,000 houses outright and most others were damaged. Britain had lost 203,720 by April 1945"
+MIDLANDS,5,blitz_homes,Coventry and Birmingham
+LANCASHIRE,6,blitz_homes,"Liverpool, Birkenhead and Manchester"
+YORKSHIRE,5,blitz_homes,Hull and Sheffield
+WEST_COUNTRY,6,blitz_homes,"Plymouth, Bristol and Exeter"
+MALTA,28,malta_siege,"30,000 buildings destroyed or damaged, on an island of 300,000 people"
+NORTHERN_NORWAY,28,finnmark_ssb,"The Germans burned Finnmark as they left: 11,000 homes, 306 fish plants, 106 schools. Nordland, with more people, was hit less"
+OULU,25,lapland_war,"The Germans burned Lapland as they left: 14,900 buildings, 40 to 46% of the property, with every bridge and railway. Oulu itself was little harmed"
+WEST_KARELIA,22,,Figures from memory. Viipuri and the Isthmus were fought over twice
+MINSK,48,belarus_archives,"Minsk was 80 to 90% destroyed. In Belarus 209 of 270 towns and 9,200 villages were burned or destroyed"
+VITEBSK,52,belarus_archives,"Vitebsk was 80 to 90% destroyed, and the front stood there for most of a year"
+MOGILEV,45,belarus_archives,Gomel was 80 to 90% destroyed
+BREST,28,belarus_archives,"Partisan war and reprisals, with fewer months of front"
+SMOLENSK,50,imt_soviet,"A front from 1941 to 1943. In the occupied land 1,710 towns and over 70,000 villages were destroyed or badly damaged; the share by region is a judgment"
+PSKOV,48,imt_soviet,"Pskov and Velikiye Luki were nearly wiped out, and the villages burned in the retreat of 1944"
+NOVGOROD,42,imt_soviet,Novgorod and Staraya Russa were destroyed. Cherepovets lay behind the front
+INGRIA,38,imt_soviet,"Leningrad stood a siege of 872 days, and its suburbs were destroyed"
+TVER,30,imt_soviet,Rzhev was destroyed and Kalinin burned. The north was never taken
+ORYOL,45,imt_soviet,"Oryol and Bryansk, and a front for two years"
+KURSK,40,imt_soviet,"Voronezh was destroyed, and the battle of 1943 fought here"
+TULA,14,imt_soviet,"Kaluga was taken in 1941, Tula held"
+MOSCOW,7,imt_soviet,The west of the province was fought over in 1941. The city was little harmed
+KIEV,35,imt_soviet,"Kiev's center and bridges, Zhitomir, and the fighting of the winter of 1943"
+CHERNIHIV,35,imt_soviet,"Chernihiv was bombed to ruins, and villages burned"
+KHARKOV,38,imt_soviet,"Kharkov changed hands four times, and Poltava was burned"
+CHERSON,35,imt_soviet,"The Dnieper towns and works, Krivoi Rog's mines, and Odessa's port"
+TAURIDA,42,imt_soviet,"The Donbas mines were flooded and its mills blown up, with the Dnieper dam and Zaporozhye"
+CRIMEA,42,imt_soviet,Sevastopol and Kerch were almost wholly destroyed
+VOLHYNIA,24,imt_soviet,"Kovel, and partisan war"
+EAST_GALICIA,18,imt_soviet,Tarnopol was destroyed. Lvov was little harmed
+BESSARABIA,18,imt_soviet,"Kishinev, and a front from April to August 1944"
+BUKOVINA,7,imt_soviet,"A judgment, below its neighbors"
+ROSTOV,34,imt_soviet,Rostov changed hands four times
+KUBAN,24,imt_soviet,"Novorossiysk was destroyed, and Krasnodar burned"
+STAVROPOL,14,imt_soviet,Occupied for five months of 1942
+NORTH_CAUCASUS,10,imt_soviet,The Grozny and Malgobek oilfields were fought over and fired
+KALMYKIA,14,imt_soviet,Elista was burned
+ASTRAKHAN,35,imt_soviet,"Holds Stalingrad, which was destroyed. Astrakhan was not taken"
+KOLA,28,imt_soviet,Murmansk was among the most bombed Soviet towns
+EAST_KARELIA,16,imt_soviet,Petrozavodsk was burned
+TALINN,22,imt_soviet,"Narva was destroyed, Tallinn bombed in 1944"
+TARTU,20,imt_soviet,Tartu was fought over twice
+RIGA,15,imt_soviet,Riga's old town and bridges
+COURLAND,22,imt_soviet,The Courland pocket held to the last day of the war
+LITHUANIA,16,imt_soviet,With Siauliai and Klaipeda
+VILNIUS,20,imt_soviet,The battle of July 1944
+KANTO,38,ussbs_pacific;keio_cities,"Tokyo and Yokohama. Of the homes lost in Japan's bombed towns, 31% were Tokyo's and 4% Yokohama's"
+KANSAI,38,ussbs_pacific;keio_cities,Osaka 13% and Kobe 6% of the homes lost in Japan's bombed towns
+TOKAI,32,ussbs_pacific;keio_cities,"Nagoya 6% of the homes lost, with Hamamatsu, Shizuoka and Toyohashi"
+CHUGOKU,28,ussbs_pacific,"Hiroshima, where 65,000 of 90,000 buildings were unusable, Kure, Okayama and Fukuyama. The bomb's aftermath is counted apart, in te_late_start_atomic_aftermath"
+KYUSHU,22,ussbs_pacific,"Nagasaki, where 19,400 of 52,000 homes were destroyed or badly damaged, Yawata, Fukuoka and Kagoshima. The bomb's aftermath is counted apart"
+SHIKOKU,18,ussbs_pacific,All four prefectural capitals were burned out. Across 66 towns 40% of the built-up area was destroyed
+HOKUSHINETSU,14,ussbs_pacific,"Toyama, Fukui and Nagaoka were burned out, Kanazawa and Niigata spared"
+TOHOKU,9,ussbs_pacific,"Sendai and Aomori were burned, Kamaishi's steelworks shelled"
+HOKKAIDO,5,ussbs_pacific,Muroran's steelworks were shelled
+RYUKYU_ISLANDS,60,okinawa_battle,"One building of Naha survived the bombing, and three months of battle crossed the south of Okinawa"
+FORMOSA,12,,"Figures from memory. The ports, sugar mills and Taipei were bombed in 1944 and 1945"
+HENAN,30,yellow_river,The river ran over the land from 1938 to 1947: in 20 counties 45% of villages were hit. Then the famine of 1942 and the offensive of 1944
+NORTHERN_ANHUI,28,yellow_river,Most of the flooded land lay here
+JIANGSU,15,yellow_river,The lower reach of the flood
+HUNAN,28,guilin_liuzhou,"Changsha was burned in 1938 and fought over four times, and Hengyang destroyed in 1944. The share is a judgment"
+GUANGXI,30,guilin_liuzhou,The offensive of 1944 took two thirds of the province and burned Guilin
+SHANXI,18,,Figures from memory. Eight years of front and of villages burned in reprisal
+ZHILI,13,,"Figures from memory. Villages burned in reprisal, and railways cut"
+SHANDONG,12,,"Figures from memory. Villages burned in reprisal, and railways cut"
+NANJING,13,,Figures from memory. The battle of 1937
+SUZHOU,9,,Figures from memory. Shanghai's Chinese districts and mills were destroyed in 1937 and mostly in use again by 1945
+ZHEJIANG,9,,Figures from memory. The campaign of 1942
+JIANGXI,13,,Figures from memory. Nanchang and the campaign of 1942
+EASTERN_HUBEI,14,,Figures from memory. Hankow was bombed out in December 1944
+WESTERN_HUBEI,10,,Figures from memory. Yichang stood on the front from 1940
+SOUTHERN_ANHUI,7,,Figures from memory. The Yangtze towns
+GUANGDONG,9,,Figures from memory. Canton was bombed in 1937 and 1938
+SHAOZHOU,9,,"Figures from memory. Holds Hong Kong, bombed and stripped"
+CHONGQING,5,,"Figures from memory. The capital was bombed from 1938 to 1943, and mostly rebuilt"
+SHENGJING,12,,Figures from memory. The Soviet army stripped the works of Mukden and Anshan in autumn 1945: machines gone rather than towns destroyed
+SOUTHERN_MANCHURIA,7,,Figures from memory. Power stations and works stripped in autumn 1945
+LUZON,38,manila_damage,"Manila was 80% destroyed, and the north and Bataan fought over"
+VISAYAS,22,manila_damage,"Cebu and Iloilo were burned, Leyte fought over. The share is a judgment"
+MINDANAO,13,manila_damage,Davao and Zamboanga were destroyed. The share is a judgment
+MANDALAY,38,burma_aftermath,"Almost every city and town, oilfield and factory in Burma was devastated. Mandalay and Yenangyaung were burned twice"
+PEGU,35,burma_aftermath,Rangoon's port was blown up in 1942 and bombed after
+ARAKAN,26,burma_aftermath,A front for three years
+KACHIN,22,burma_aftermath,Myitkyina was destroyed in the siege of 1944
+SHAN_STATES,10,burma_aftermath,Lashio and the Burma Road
+TENASSERIM,7,burma_aftermath,Tavoy and the railway to Siam. The southern part of the state is Siam's
+ASSAM,6,,"Figures from memory. Imphal and Kohima, a small part of the state's people"
+MALAYA,6,,"Figures from memory. Mines, bridges and Singapore's docks were blown up in 1942, and little fought over after"
+BANGKOK,5,,"Figures from memory. Bridges, railway works and the port were bombed"
+TONKIN,7,,Figures from memory. Railways and bridges were bombed. The famine of 1945 is in the population
+NORTH_BORNEO,28,borneo_1945,"Sandakan, Jesselton, Miri and Brunei town were destroyed in 1945"
+EAST_BORNEO,20,borneo_1945,The refineries of Balikpapan and the oilfield of Tarakan
+EAST_JAVA,10,,"Figures from memory. The battle of Surabaya, November 1945"
+MOLUCCAS,9,,Figures from memory. Ambon and Morotai
+WESTERN_NEW_GUINEA,6,,Figures from memory. Hollandia and Biak
+EASTERN_NEW_GUINEA,14,,"Figures from memory. Rabaul, Lae and the north coast"
+BOUGAINVILLE,18,,Figures from memory. Fought over to the last day of the war
+SOLOMON_ISLANDS,12,,Figures from memory. Tulagi and Guadalcanal
+WEST_MICRONESIA,45,,"Figures from memory. Guam's capital, Saipan, Tinian and Peleliu were wrecked in 1944"
+EAST_MICRONESIA,18,,"Figures from memory. Truk, Kwajalein and Tarawa"
+LIBYA,28,,"Figures from memory. Tobruk and Benghazi, and ports that changed hands five times"
+TRIPOLI,6,,Figures from memory. Tripoli's port
+MATRUH,7,,Figures from memory. Alamein's minefields
+TUNISIA,13,,"Figures from memory. Bizerte, Sfax and Sousse, and the campaign of 1943"

@@ -28,6 +28,10 @@
 # Your own changes to the deployed copy (a cheat, a value to try) are kept in
 # <mod folder>.local_edits.json, beside the mod folder, and put into what each
 # deploy ships (scripts/local_edits.py). --release leaves them out.
+#
+# The 1946 start (companions/late_start_1946) is a mod of its own. It goes into
+# the folder <mod folder>_1946Start beside the main mod's, since the two have to
+# come from the same commit. The game loads it only where a playset has it switched on.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -155,11 +159,27 @@ INCLUDES=(
 # staged mtimes stay put for rsync -t.
 python3 "$LOC_GEN" --out "$LOC_STAGE" --quiet
 
+# The 1946 start, staged whole, in every language. This too stops the deploy
+# before anything is synced: when its folder beside the main mod's holds
+# something else, which the --delete below would remove.
+START_BUILD="$REPO_ROOT/companions/late_start_1946/tools/build_mod.py"
+START_STAGE="$REPO_ROOT/build/late_start_1946"
+START_DEST="${DEST%/}_1946Start"
+if [[ -f "$START_BUILD" ]]; then
+  python3 "$START_BUILD" "$START_STAGE" --into "$START_DEST"
+fi
+
 rsync "${RSYNC_FLAGS[@]}" "${INCLUDES[@]}" "$REPO_ROOT/" "$DEST/"
 
 # Sync just the staged language folders; --exclude=/* keeps this pass's
 # --delete away from localization/english/.
 rsync "${RSYNC_FLAGS[@]}" "${LOC_INCLUDES[@]}" --exclude='/*' "$LOC_STAGE/" "$DEST/localization/"
+
+if [[ -f "$START_BUILD" ]]; then
+  echo
+  echo "The 1946 start, a mod of its own: $START_DEST"
+  rsync "${RSYNC_FLAGS[@]}" "$START_STAGE/" "$START_DEST/"
+fi
 
 if [[ "$APPLY" -eq 0 ]]; then
   echo

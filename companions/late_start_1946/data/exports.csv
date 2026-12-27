@@ -1,0 +1,9 @@
+tag,goods,sources,note
+SWI,tools=33;engines=11;clothes=10;luxury_clothes=6;fertilizer=10;explosives=5,swiss_exports_1946,"Watches were 23% of the exports of 1946, machines 22%, textiles 16% and chemicals 15%. Watches and part of the machines stand as tools, dyes and medicines as fertilizer and explosives: the game has no closer goods"
+DEN,meat=32;groceries=31;engines=17;steamers=10;tools=10,denmark_economic_history;denmark_uk_1948,"Farm goods were 63% of exports in 1950. The split into bacon and cattle (meat) and butter, cheese and eggs (groceries), and of industry's part, is estimated"
+SWE,paper=40;wood=18;iron=10;steel=10;tools=11;engines=11,,"Pulp, paper and timber, ore, special steel, and ball bearings and machines. Estimated from memory: no source found with the shares"
+FIN,wood=42;paper=51;furniture=7,finland_exports_1948,"Free exports of 1948: wood 42%, pulp and paper 51%, others 7%. The ships and machines sent to the Soviet Union as reparations are left out"
+IRE,meat=50;groceries=22;liquor=13;fabric=15,ireland_cattle_1948,"Live cattle alone were 28% of export earnings in 1948. The rest (other animals and meat, eggs and butter, stout and whiskey, wool) is estimated"
+ICL,fish=100,iceland_exports_1947,"Fish and what is made of it were about 90% of exports in 1947"
+LUX,steel=100,,"Estimated: its mills sold nearly all their steel abroad, but no source found gives the share"
+URU,fabric=83;meat=17,uruguay_exports_1954,"Wool, hides (as fabric) and meat, by their values on average in 1954 to 1958"

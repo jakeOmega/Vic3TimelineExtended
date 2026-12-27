@@ -1,0 +1,88 @@
+{
+ "IMO": {
+  "en": "Imamate of Oman",
+  "de": "Imamat Oman"
+ },
+ "IMO_ADJ": {
+  "en": "Omani",
+  "de": "Omanisch"
+ },
+ "IMO_AKK": {
+  "en": "Imamate of Oman",
+  "de": "das Imamat Oman",
+  "base": "IMO"
+ },
+ "IMO_DAT": {
+  "en": "Imamate of Oman",
+  "de": "dem Imamat Oman",
+  "base": "IMO"
+ },
+ "IMO_GEN": {
+  "en": "Imamate of Oman",
+  "de": "des Imamats Oman",
+  "base": "IMO"
+ },
+ "IMO_IN": {
+  "en": "Imamate of Oman",
+  "de": "im Imamat Oman",
+  "base": "IMO"
+ },
+ "IMO_NACH": {
+  "en": "Imamate of Oman",
+  "de": "in das Imamat Oman",
+  "base": "IMO"
+ },
+ "IMO_NOM": {
+  "en": "Imamate of Oman",
+  "de": "das Imamat Oman",
+  "base": "IMO"
+ },
+ "IMO_VON": {
+  "en": "Imamate of Oman",
+  "de": "vom Imamat Oman",
+  "base": "IMO"
+ },
+ "QTR": {
+  "en": "Qatar",
+  "de": "Katar"
+ },
+ "QTR_ADJ": {
+  "en": "Qatari",
+  "de": "Katarisch"
+ },
+ "QTR_AKK": {
+  "en": "Qatar",
+  "de": "Katar",
+  "base": "QTR"
+ },
+ "QTR_DAT": {
+  "en": "Qatar",
+  "de": "Katar",
+  "base": "QTR"
+ },
+ "QTR_GEN": {
+  "en": "Qatar",
+  "de": "Katars",
+  "base": "QTR"
+ },
+ "QTR_IN": {
+  "en": "Qatar",
+  "de": "in Katar",
+  "base": "QTR"
+ },
+ "QTR_NACH": {
+  "en": "Qatar",
+  "de": "nach Katar",
+  "base": "QTR"
+ },
+ "QTR_NOM": {
+  "en": "Qatar",
+  "de": "Katar",
+  "base": "QTR"
+ },
+ "QTR_VON": {
+  "en": "Qatar",
+  "de": "von Katar",
+  "base": "QTR"
+ }
+}

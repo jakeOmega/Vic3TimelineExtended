@@ -322,10 +322,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_charter_rv_tt" }
@@ -473,10 +472,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_champ_rv_tt" }
@@ -640,10 +638,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_seat_rv_tt" }
@@ -804,10 +801,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_proc_rv_tt" }
@@ -967,10 +963,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_rv_tt" }
@@ -1125,10 +1120,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_ext_rv_tt" }
@@ -1289,10 +1283,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_tax_rv_tt" }
@@ -1445,10 +1438,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_llc_rv_tt" }
@@ -1580,6 +1572,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 						te_pa_pv_brow = {
 							blockoverride "row_label" { text = "te_pa_pvg_ovs_ramp" }
@@ -1784,6 +1782,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -1970,6 +1974,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -2170,6 +2180,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -2309,6 +2325,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -2514,6 +2536,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -2713,6 +2741,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -2918,6 +2952,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -3339,10 +3379,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_recog_rv_tt" }
@@ -3511,10 +3550,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_pat_rv_tt" }
@@ -3686,10 +3724,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_media_rv_tt" }
@@ -3857,10 +3894,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_excl_rv_tt" }
@@ -4022,10 +4058,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_fund_rv_tt" }
@@ -4187,10 +4222,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_dep_rv_tt" }
@@ -4359,10 +4393,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_adm_rv_tt" }
@@ -4522,10 +4555,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsv_rv_tt" }
@@ -4657,6 +4689,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 						te_pa_pv_brow = {
 							blockoverride "row_label" { text = "te_pa_pvg_ovo_ramp" }
@@ -4862,6 +4900,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -5012,6 +5056,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -5164,6 +5214,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -5315,6 +5371,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -5461,6 +5523,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -5657,6 +5725,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -5856,6 +5930,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_pa_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w2_entl_v" }
 						}
 					}
 				}
@@ -6263,10 +6343,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_fis_rv_tt" }
@@ -6411,10 +6490,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_blk_rv_tt" }
@@ -6554,10 +6632,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rco_rv_tt" }
@@ -6702,10 +6779,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_veto_rv_tt" }
@@ -6851,10 +6927,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_lpc_rv_tt" }
@@ -6967,6 +7042,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_rb_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -7103,6 +7184,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_rb_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -7246,6 +7333,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -7388,6 +7481,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_rb_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w2_entl_v" }
 						}
 					}
 				}
@@ -7569,10 +7668,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_hrc_rv_tt" }
@@ -7727,10 +7825,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_sez_rv_tt" }
@@ -7886,10 +7983,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_min_rv_tt" }
@@ -8011,6 +8107,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_rb_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -8158,6 +8260,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -8304,6 +8412,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -8440,6 +8554,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_rb_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -8862,10 +8982,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_trc_rv_tt" }
@@ -9007,10 +9126,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_cor_rv_tt" }
@@ -9152,10 +9270,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_inf_rv_tt" }
@@ -9297,10 +9414,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w2_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_mch_rv_tt" }
@@ -9446,10 +9562,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_vic_rv_tt" }
@@ -9598,10 +9713,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_len_rv_tt" }
@@ -9750,10 +9864,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_mus_rv_tt" }
@@ -9898,10 +10011,9 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
-					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
+					blockoverride "row_value" { text = "te_pa_pvgen_w1_ent_v" }
 				}
 				te_pa_pv_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_dna_rv_tt" }
@@ -10013,6 +10125,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_crim_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -10150,6 +10268,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_crim_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -10293,6 +10417,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_crim_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}
@@ -10440,6 +10570,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_crim_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w2_entl_v" }
 						}
 					}
 				}
@@ -10592,6 +10728,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -10738,6 +10880,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -10880,6 +11028,12 @@ types te_pa_grants_generated
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
 						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w2_entl_v" }
+						}
 					}
 				}
 				te_pa_pv_columns = {
@@ -11020,6 +11174,12 @@ types te_pa_grants_generated
 							blockoverride "row_tip" { tooltip = "te_crim_pvg_liab_ages_tt" }
 							blockoverride "row_label" { text = "te_pa_pvg_l_ages" }
 							blockoverride "row_value" { text = "te_pa_pvg_liab_ages_v" }
+						}
+						te_pa_pv_brow = {
+							visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent'), '(CFixedPoint)0' )]"
+							blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
+							blockoverride "row_label" { text = "te_pa_pvg_l_over" }
+							blockoverride "row_value" { text = "te_pa_pvgen_w1_entl_v" }
 						}
 					}
 				}

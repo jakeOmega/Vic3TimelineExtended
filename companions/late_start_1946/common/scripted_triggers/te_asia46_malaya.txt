@@ -1,0 +1,29 @@
+﻿# Malaya, 1946 to 1957 (docs/asia_method.md)
+
+# Country scope
+te_asia46_holds_malaya = {
+	any_scope_state = { state_region = s:STATE_MALAYA }
+}
+
+# Country scope: the one that fights the Emergency, Britain or the country it became
+te_asia46_malaya_holder = {
+	OR = {
+		c:GBR ?= this
+		c:MLY ?= this
+	}
+	te_asia46_holds_malaya = yes
+}
+
+# Country scope: Communists govern China from its cities, as they did from October 1949
+te_asia46_is_red_china = {
+	OR = {
+		AND = {
+			c:PCN ?= this
+			any_scope_state = { state_region = s:STATE_GUANGDONG }
+		}
+		AND = {
+			c:CHI ?= this
+			te_ecw_is_communist = yes
+		}
+	}
+}

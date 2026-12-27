@@ -1,0 +1,217 @@
+{
+ "INC": {
+  "en": "French Indochina",
+  "de": "Französisch-Indochina"
+ },
+ "INC_ADJ": {
+  "en": "Indochinese",
+  "de": "Indochinesisch"
+ },
+ "INC_AKK": {
+  "en": "French Indochina",
+  "de": "Französisch-Indochina",
+  "base": "INC"
+ },
+ "INC_DAT": {
+  "en": "French Indochina",
+  "de": "Französisch-Indochina",
+  "base": "INC"
+ },
+ "INC_GEN": {
+  "en": "French Indochina",
+  "de": "Französisch-Indochinas",
+  "base": "INC"
+ },
+ "INC_IN": {
+  "en": "French Indochina",
+  "de": "in Französisch-Indochina",
+  "base": "INC"
+ },
+ "INC_NACH": {
+  "en": "French Indochina",
+  "de": "nach Französisch-Indochina",
+  "base": "INC"
+ },
+ "INC_NOM": {
+  "en": "French Indochina",
+  "de": "Französisch-Indochina",
+  "base": "INC"
+ },
+ "INC_VON": {
+  "en": "French Indochina",
+  "de": "von Französisch-Indochina",
+  "base": "INC"
+ },
+ "NKO": {
+  "en": "North Korea",
+  "de": "Nordkorea"
+ },
+ "NKO_ADJ": {
+  "en": "North Korean",
+  "de": "Nordkoreanisch"
+ },
+ "NKO_AKK": {
+  "en": "North Korea",
+  "de": "Nordkorea",
+  "base": "NKO"
+ },
+ "NKO_DAT": {
+  "en": "North Korea",
+  "de": "Nordkorea",
+  "base": "NKO"
+ },
+ "NKO_GEN": {
+  "en": "North Korea",
+  "de": "Nordkoreas",
+  "base": "NKO"
+ },
+ "NKO_IN": {
+  "en": "North Korea",
+  "de": "in Nordkorea",
+  "base": "NKO"
+ },
+ "NKO_NACH": {
+  "en": "North Korea",
+  "de": "nach Nordkorea",
+  "base": "NKO"
+ },
+ "NKO_NOM": {
+  "en": "North Korea",
+  "de": "Nordkorea",
+  "base": "NKO"
+ },
+ "NKO_VON": {
+  "en": "North Korea",
+  "de": "von Nordkorea",
+  "base": "NKO"
+ },
+ "PCN": {
+  "en": "Communist China",
+  "de": "Kommunistisches China"
+ },
+ "PCN_ADJ": {
+  "en": "Communist Chinese",
+  "de": "Kommunistisch-Chinesisch"
+ },
+ "PCN_AKK": {
+  "en": "Communist China",
+  "de": "das Kommunistische China",
+  "base": "PCN"
+ },
+ "PCN_DAT": {
+  "en": "Communist China",
+  "de": "dem Kommunistischen China",
+  "base": "PCN"
+ },
+ "PCN_GEN": {
+  "en": "Communist China",
+  "de": "des Kommunistischen China",
+  "base": "PCN"
+ },
+ "PCN_IN": {
+  "en": "Communist China",
+  "de": "im Kommunistischen China",
+  "base": "PCN"
+ },
+ "PCN_NACH": {
+  "en": "Communist China",
+  "de": "ins Kommunistische China",
+  "base": "PCN"
+ },
+ "PCN_NOM": {
+  "en": "Communist China",
+  "de": "das Kommunistische China",
+  "base": "PCN"
+ },
+ "PCN_VON": {
+  "en": "Communist China",
+  "de": "vom Kommunistischen China",
+  "base": "PCN"
+ },
+ "SKO": {
+  "en": "South Korea",
+  "de": "Südkorea"
+ },
+ "SKO_ADJ": {
+  "en": "South Korean",
+  "de": "Südkoreanisch"
+ },
+ "SKO_AKK": {
+  "en": "South Korea",
+  "de": "Südkorea",
+  "base": "SKO"
+ },
+ "SKO_DAT": {
+  "en": "South Korea",
+  "de": "Südkorea",
+  "base": "SKO"
+ },
+ "SKO_GEN": {
+  "en": "South Korea",
+  "de": "Südkoreas",
+  "base": "SKO"
+ },
+ "SKO_IN": {
+  "en": "South Korea",
+  "de": "in Südkorea",
+  "base": "SKO"
+ },
+ "SKO_NACH": {
+  "en": "South Korea",
+  "de": "nach Südkorea",
+  "base": "SKO"
+ },
+ "SKO_NOM": {
+  "en": "South Korea",
+  "de": "Südkorea",
+  "base": "SKO"
+ },
+ "SKO_VON": {
+  "en": "South Korea",
+  "de": "von Südkorea",
+  "base": "SKO"
+ },
+ "VNM": {
+  "en": "Vietnam",
+  "de": "Vietnam"
+ },
+ "VNM_ADJ": {
+  "en": "Vietnamese",
+  "de": "Vietnamesisch"
+ },
+ "VNM_AKK": {
+  "en": "Vietnam",
+  "de": "Vietnam",
+  "base": "VNM"
+ },
+ "VNM_DAT": {
+  "en": "Vietnam",
+  "de": "Vietnam",
+  "base": "VNM"
+ },
+ "VNM_GEN": {
+  "en": "Vietnam",
+  "de": "Vietnams",
+  "base": "VNM"
+ },
+ "VNM_IN": {
+  "en": "Vietnam",
+  "de": "in Vietnam",
+  "base": "VNM"
+ },
+ "VNM_NACH": {
+  "en": "Vietnam",
+  "de": "nach Vietnam",
+  "base": "VNM"
+ },
+ "VNM_NOM": {
+  "en": "Vietnam",
+  "de": "Vietnam",
+  "base": "VNM"
+ },
+ "VNM_VON": {
+  "en": "Vietnam",
+  "de": "von Vietnam",
+  "base": "VNM"
+ }
+}

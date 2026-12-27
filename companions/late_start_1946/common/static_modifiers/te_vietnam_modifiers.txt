@@ -1,0 +1,45 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md). te_vietnam_close takes off whatever is left
+
+# Vietnam left the cities and fights from the hills: the main mod's fighters' package (decol_iw_fighters_modifier), weaker
+te_vietnam_peoples_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_morale_loss_mult = -0.4
+	battle_defense_owned_province_mult = 0.4
+	unit_provinces_lost_mult = -0.6
+	state_conscription_rate_mult = 0.5
+}
+
+# Vietnam holds the cities
+te_vietnam_city_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.15
+	unit_morale_loss_mult = -0.2
+	state_conscription_rate_mult = 1.0
+}
+
+# Times the number of communist countries that send arms
+te_vietnam_foreign_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.1
+	unit_defense_mult = 0.1
+}
+
+# On France
+te_vietnam_american_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.1
+	unit_defense_mult = 0.1
+}
+
+te_vietnam_last_plan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	unit_offense_mult = 0.1
+	country_legitimacy_base_add = -5
+}
+
+# On the State of Vietnam
+te_vietnam_national_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_mult = 0.5
+	building_training_rate_mult = 0.5
+}

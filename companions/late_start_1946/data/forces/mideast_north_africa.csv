@@ -1,0 +1,27 @@
+tag,name,kind,base,men,mix,ships,raised,commander,sources,note
+TUR,Turkish Army,army,ANKARA,485,armor=2;artillery=14;aircraft=6,,ANKARA=4;KONYA=2;HUDAVENDIGAR=2;AYDIN=2;TRABZON=2;DIYARBAKIR=1;ERZURUM=1;KASTAMONU=1;ADANA=1;EASTERN_THRACE=1,Orbay,frus_1947_turkey,"485,000 men in 1947, with Britain and the United States urging a cut to 330,000. The mix is an estimate"
+TUR,Turkish Fleet,fleet,HUDAVENDIGAR,,,old_battleship=1;light_cruiser=2;destroyer=8;submarine=10,,,turkey_submarines;turkey_navy,"The battlecruiser Yavuz, two old cruisers, eight destroyers and ten submarines, three of them recovered from British service"
+EGY,Royal Egyptian Army,army,LOWER_EGYPT,50,armor=5;artillery=12;aircraft=10,,LOWER_EGYPT=3;MIDDLE_EGYPT=1;UPPER_EGYPT=1,al-Mwawi,cow_personnel;arab_israeli_war,"50,000 in 1946, with the air force. In 1948 at most 40,000 could take the field. Britain's troops in Egypt are not in it"
+IRQ,Royal Iraqi Army,army,BAGHDAD,30,armor=3;artillery=12;aircraft=8,,BAGHDAD=3;MOSUL=2;BASRA=1,al-Jubouri,cow_personnel;arab_israeli_war,"31,000 in 1947, with the air force and the services; the army alone had 21,000 in 1948"
+SYR,Syrian Army,army,SYRIA,10,artillery=10,,SYRIA=2;ALEPPO=2,Atfeh,cow_personnel;syrian_army,"About 10,000 in 1946 and 12,000 in 1948; built from the Special Troops that France handed over in 1945. French and British troops were still in the country"
+LEB,Lebanese Army,army,LEBANON,4,,,,Chehab,cow_personnel,"About 4,000"
+EOT,Arab Legion,army,TRANSJORDAN,6,armor=10,,,Glubb,arab_legion;cow_personnel,"Just over 6,000 men in 1948; taken as the same in 1946. Another count has 8,000, perhaps with the police"
+PER,Imperial Iranian Army,army,IRAKAJEMI,100,armor=2;artillery=10;aircraft=4,,IRAKAJEMI=3;KHORASAN=2;ISFAHAN=1;FARS=1;MAZANDARAN=2;KHUZESTAN=1;PERSIAN_KURDISTAN=1,Arfa,cow_personnel,"101,000 in 1946 and 91,000 in 1947"
+AZB,People's Army and Fedayeen,army,TABRIZ,15,artillery=5,,TABRIZ=5;URMIA=1,Daneshian,,Size is an estimate; the militia was much bigger than the regular army
+KUR,Barzani and Tribal Fighters,army,URMIA,12.75,armor=65,,,Barzani,qazi_muhammad;mahabad_army,"12,750 by the middle of May 1946: 1,800 infantry under Barzani, and tribal levies who were cavalry, which the mix stands for. The republic's own army was about 1,300 of them"
+ARA,Saudi Army and Ikhwan Levies,army,NEJD,15,artillery=5,,NEJD=2;HEDJAZ=1;HAIL=1,bin Abdulaziz,cow_personnel,"The regular army had about 4,000 men; the rest is a guess at the tribal levies"
+YEM,Imam's Army,army,YEMEN,20,artillery=5,,,,,"Estimate, without the tribes that could be called up"
+OMA,Muscat Levies,army,OMAN,1,,,,,,Estimate
+IMO,Tribal Levies,army,OMAN,2,,,,,,A guess
+ABU,Sheikhs' Guards,army,ABU_DHABI,1,,,,,,A guess
+QTR,Sheikh's Guards,army,ABU_DHABI,1,,,,,,A guess
+KUW,Sheikh's Guards,army,BASRA,1,,,,,,A guess
+BHN,Bahrain Levies,army,ABU_DHABI,1,,,,,,A guess
+AFG,Royal Afghan Army,army,KABUL,90,artillery=8;aircraft=1,,KABUL=4;KANDAHAR=1;HERAT=1;BALKH=1;CENTRAL_HIGHLANDS=1,Ghazi,cow_personnel,"90,000 in 1946 and 100,000 in 1947, round figures"
+NEP,Royal Nepalese Army,army,HIMALAYAS,20,artillery=4,,,Jang Bahadur Rana,cow_personnel,"About 20,000, a round figure. The Gurkha regiments belong to British India's army"
+BHU,Royal Guards and Militia,army,EASTERN_HIMALAYAS,1,,,,,,A guess; there was no standing army
+TIB,Tibetan Army,army,LHASA,8,artillery=3,,,,tibetan_army,"Estimate. About 5,000 regulars and as many militia in 1936"
+SUD,Sudan Defence Force,army,BLUE_NILE,5,armor=5;artillery=5,,BLUE_NILE=2;KORDOFAN=1;DARFUR=1;DONGOLA=1,,sudan_defence_force,"Between 4,500 and 5,000 men from the middle of 1945 to 1954"
+MOR,Moroccan Goums and Royal Guard,army,FEZ,12,,,FEZ=1;MARRAKECH=1;INNER_MOROCCO=1,,goumiers,"Estimate. About 12,000 goumiers served with the Allies in the war. They were paid and led by France, so France's own army should leave them out"
+TUN,Bey's Guard,army,TUNISIA,1,,,,,,Estimate. Tunisian regiments belong to France's army
+TAN,International Gendarmerie,army,AL_RIF,1,,,,,,A guess

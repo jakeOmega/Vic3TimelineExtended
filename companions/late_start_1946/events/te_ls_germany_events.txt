@@ -1,0 +1,147 @@
+﻿namespace = te_ls_germany
+
+# A German state has Austrian land again (common/scripted_effects/te_ls_germany.txt)
+
+# Each of the four powers of 1945
+te_ls_germany.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.1.t
+	desc = te_ls_germany.1.d
+	flavor = te_ls_germany.1.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): tested as it is sent; cancels if Austria was freed in the days between
+		te_ls_is_victor = yes
+		scope:te_ls_germany ?= { te_ls_holds_austria = yes }
+	}
+
+	option = {
+		name = te_ls_germany.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_tt_free_austria
+			te_ls_object_to_germany = yes
+		}
+		te_ls_answer_germany = { VALUE = -30 }
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { scope:te_ls_germany ?= { is_in_same_power_bloc = root } }
+				add = -5
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_germany.1.b
+		te_ls_answer_germany = { VALUE = -15 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ls_germany.1.c
+		te_ls_answer_germany = { VALUE = 15 }
+		add_modifier = { name = te_ls_let_austria_go months = 36 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { scope:te_ls_germany ?= { is_in_same_power_bloc = root } }
+				add = 3
+			}
+		}
+	}
+}
+
+# The German state, 25 days after the first of them asked for it (te_ls_germany.4)
+te_ls_germany.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_germany.2.t
+	desc = te_ls_germany.2.d
+	flavor = te_ls_germany.2.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ls_holds_austria = yes
+	}
+
+	option = {
+		name = te_ls_germany.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_tt_austria_freed
+			te_ls_free_austria = yes
+		}
+		te_ls_objectors_relations = { VALUE = 25 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ls_germany.2.b
+		# An Austria that still has land of its own is nobody's to put under protection
+		trigger = { NOT = { exists = c:AUS } }
+		custom_tooltip = {
+			text = te_ls_tt_austria_subject
+			te_ls_free_austria = yes
+			create_diplomatic_pact = {
+				country = c:AUS
+				type = protectorate
+			}
+		}
+		change_infamy = 10
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ls_germany.2.c
+		change_infamy = 30
+		te_ls_objectors_relations = { VALUE = -30 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# West Germany, two days after it is founded: the treaties with the three powers
+te_ls_germany.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): the sender frees it and adds the modifier first; all three guarantees were signed in the twenty-fifth test game
+		is_subject = no
+		has_modifier = te_ls_occupation_statute
+	}
+
+	immediate = {
+		te_ls_sign_with = { TAG = USA }
+		te_ls_sign_with = { TAG = GBR }
+		te_ls_sign_with = { TAG = FRA }
+	}
+}
+
+# The German state: the demand arrives, if it still has Austrian land
+te_ls_germany.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				te_ls_holds_austria = yes
+			}
+			trigger_event = { id = te_ls_germany.2 popup = yes }
+		}
+	}
+}

@@ -1,0 +1,2292 @@
+﻿# The Middle East and Africa, 1946 to 1962 (docs/middle_east_africa_method.md). Global variables, all te_meaf46_*:
+#   sent_N                  event N went out
+#   palestine               1 asked, 2 Egypt has opened its play, 3 war, 4 closed
+#   palestine_result        1 the Arab states won, 2 Israel won, 3 the line held
+#   palestine_months        months of war; _asked an armistice was offered lately; _settling the land moves tomorrow (te_meaf46.101)
+#   israel_lost, israel_army, egypt_lost, egypt_army            how the war stands, for the journal and the log
+#   palestine_runs          the war or its first year after: refugees go on moving
+#   flight                  how many Arabs of Israel's part leave: 1 as they did, 2 more, 3 fewer
+#   airlift                 months of flights from Iraq left
+#   british_left, abrogated, ismailia, command, base_ends       the British army in Egypt
+#   officers                1 the king has gone, 2 a republic, 3 they were caught, 4 a bargain, 5 they left office
+#   sudan, settled_SUD, settled_GHA, settled_maghreb            colonies whose question was answered
+#   libya                   1 promised, 2 free, 3 kept, 4 split; fezzan 1 joins, 2 French; libya_grant
+#   campaign, apartheid     South Africa; gold, jailed  the Gold Coast
+#   forest                  the strength of Kenya's forest fighters, 0 to 100; kenya_result 1 beaten, 2 talks
+#   home_guard, anvil, villages, land_heard, kenyatta           what Britain did there
+#   tunis                   1 refused, 3 home rule; morocco 1 the Sultan exiled, 2 back
+#   two_colleges, one_list, honest_count, alg_grievance         how Algeria votes, and whether its young men have given up on it
+#   algeria, algeria_patience                                   the FLN's strength and France's patience, 0 to 100
+#   algeria_result          1 independent, 2 divided, 3 the FLN beaten, 4 home rule, 5 another way, 6 independent without a war
+#   alg_reforms, _conscripts, _paras, _line, _offensive_runs, _choice, _de_gaulle, _talks_off; egypt_arms; ben_bella_jailed
+# Countries: te_meaf46_shelters (Tunisia and Morocco: the FLN has camps),
+#   te_meaf46_side (1 with Egypt, 2 Israel), te_meaf46_beaten, te_meaf46_citadel. States: te_meaf46_held
+
+# ---- Small helpers ----
+
+# Any scope: event EVENT, number N, goes to TAG, once a game
+te_meaf46_send = {
+	set_global_variable = te_meaf46_sent_$N$
+	c:$TAG$ = { trigger_event = { id = $EVENT$ days = $DAYS$ popup = yes } }
+}
+
+# Country scope
+te_meaf46_relations = {
+	if = {
+		limit = {
+			exists = c:$TAG$
+			NOT = { c:$TAG$ = { this = prev } }
+		}
+		change_relations = { country = c:$TAG$ value = $VALUE$ }
+	}
+}
+
+# Country scope: a leader from common/character_templates takes office
+te_meaf46_seat_new = {
+	hidden_effect = {
+		# See te_ecw_seat_ruler
+		set_variable = { name = keep_current_ruler_var days = 7 }
+		create_character = {
+			template = $WHO$
+			on_created = {
+				set_as_interest_group_leader = yes
+				set_character_as_ruler = yes
+			}
+		}
+	}
+}
+
+# Country scope, a protectorate that keeps its throne: the leader heads a government under it
+te_meaf46_seat_minister = {
+	hidden_effect = {
+		create_character = {
+			template = $WHO$
+			on_created = { set_as_interest_group_leader = yes }
+		}
+	}
+	ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+}
+
+# Any scope: TAG becomes independent of FROM, if it is still FROM's
+te_meaf46_free = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { is_direct_subject_of = c:$FROM$ }
+			decol_mark_former_colony = { OVERLORD = c:$FROM$ }
+			make_independent = yes
+			set_country_type = recognized
+			hidden_effect = {
+				c:$FROM$ ?= {
+					if = {
+						limit = { has_journal_entry = je_colonial_empire }
+						decol_record_chosen_release = yes
+					}
+				}
+				debug_log = "TE_LATE_START $TAG$ independent [TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+	hidden_effect = { set_global_variable = te_meaf46_settled_$TAG$ }
+}
+
+# Any scope: a country that has left a large market gets trade centers of its own (docs/independence_method.md)
+te_meaf46_houses = {
+	hidden_effect = {
+		if = {
+			limit = { c:$TAG$ ?= { is_subject = no } }
+			te_late_start_trading_houses = { STATE = $STATE$ TAG = $TAG$ LEVELS = $LEVELS$ }
+		}
+	}
+}
+
+# ---- The war of 1948 ----
+
+# Any scope. te_meaf46.100 makes it a war the next day: war = yes isn't honored here once a game is running
+te_meaf46_open_play = {
+	set_global_variable = { name = te_meaf46_palestine value = 2 }
+	# This war has its own ending: the main mod's cease-fire lines draw no line in it
+	c:ISR ?= { set_variable = { name = te_cfl_own_script value = 1 days = 2190 } }
+	c:EGY = {
+		create_diplomatic_play = {
+			name = te_meaf46_palestine_war_name
+			type = dp_te_meaf46_palestine_war
+			target_country = c:ISR
+			escalation = 80
+			add_war_goal = {
+				holder = c:ISR
+				type = te_meaf46_hold_palestine
+				target_country = c:EGY
+				primary_demand = yes
+			}
+		}
+		trigger_event = { id = te_meaf46.100 days = 1 }
+	}
+}
+
+# Country scope: its part in the war, and the entry that shows it. SIDE 1 with Egypt, 2 Israel
+te_meaf46_take_side = {
+	if = {
+		limit = { NOT = { has_variable = te_meaf46_side } }
+		set_variable = { name = te_meaf46_side value = $SIDE$ }
+		te_ecw_add_entry = { JE = je_te_meaf46_palestine }
+	}
+}
+
+# ROOT, an Arab state at peace, joins the war on Egypt's side
+te_meaf46_join = {
+	c:EGY ?= {
+		every_scope_war = {
+			limit = { is_war_participant = c:ISR }
+			join_war = {
+				target = root
+				side = c:EGY
+			}
+		}
+	}
+	root = {
+		te_meaf46_take_side = { SIDE = 1 }
+		add_modifier = { name = te_meaf46_no_single_command }
+	}
+}
+
+# Any scope: the play calls it as its war begins, and the monthly pulse if the play did not
+te_meaf46_war_begins = {
+	if = {
+		limit = {
+			te_meaf46_palestine_fights = yes
+			global_var:te_meaf46_palestine ?= 2
+		}
+		set_global_variable = { name = te_meaf46_palestine value = 3 }
+		set_global_variable = { name = te_meaf46_palestine_months value = 0 }
+		set_global_variable = { name = te_meaf46_palestine_runs value = 1 }
+		set_global_variable = { name = te_meaf46_flight value = 1 }
+		c:EGY = {
+			te_meaf46_take_side = { SIDE = 1 }
+			add_modifier = { name = te_meaf46_no_single_command }
+		}
+		c:ISR = {
+			te_meaf46_take_side = { SIDE = 2 }
+			add_modifier = { name = te_meaf46_war_of_survival }
+			trigger_event = { id = te_meaf46.4 days = 6 popup = yes }
+		}
+		c:SYR ?= { trigger_event = { id = te_meaf46.2 days = 1 popup = yes } }
+		c:LEB ?= { trigger_event = { id = te_meaf46.2 days = 1 popup = yes } }
+		c:IRQ ?= { trigger_event = { id = te_meaf46.2 days = 1 popup = yes } }
+		c:ARA ?= { trigger_event = { id = te_meaf46.2 days = 2 popup = yes } }
+		c:EOT ?= { trigger_event = { id = te_meaf46.3 days = 1 popup = yes } }
+		debug_log = "TE_SELF_CHECK OK late_start_palestine_war date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope: four weeks without attacks. Israel armed faster than its neighbors in them
+te_meaf46_hold_fire = {
+	every_country = {
+		limit = { has_variable = te_meaf46_side }
+		add_modifier = { name = te_meaf46_truce days = 28 }
+	}
+	c:ISR ?= { add_modifier = { name = te_meaf46_armed_in_truce months = 6 } }
+}
+
+# Any scope, each month
+te_meaf46_palestine_month = {
+	if = {
+		limit = {
+			game_date >= 1948.4.20
+			game_date < 1952.1.1
+			NOT = { has_global_variable = te_meaf46_sent_1 }
+			NOT = { has_global_variable = te_meaf46_palestine }
+			c:EGY ?= {
+				te_meaf46_can_fight_israel = yes
+			}
+		}
+		set_global_variable = { name = te_meaf46_palestine value = 1 }
+		te_meaf46_send = { N = 1 EVENT = te_meaf46.1 TAG = EGY DAYS = 14 }
+	}
+	else_if = {
+		limit = {
+			global_var:te_meaf46_palestine ?= 2
+			te_meaf46_palestine_fights = yes
+		}
+		te_meaf46_war_begins = yes
+	}
+	# Egypt opened its play, and there is neither a war nor a play now: one of the two gave way
+	else_if = {
+		limit = {
+			global_var:te_meaf46_palestine ?= 2
+			NOT = { c:EGY ?= { is_diplomatic_play_enemy_of = c:ISR } }
+		}
+		set_global_variable = { name = te_meaf46_palestine value = 4 }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_palestine_war (Egypt attacked and no war came of it: see te_meaf46.100) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else_if = {
+		limit = { global_var:te_meaf46_palestine ?= 3 }
+		te_meaf46_war_month = yes
+	}
+}
+
+# Any scope, each month of the war
+te_meaf46_war_month = {
+	# te_meaf46.101 is on its way
+	if = {
+		limit = { has_global_variable = te_meaf46_palestine_settling }
+	}
+	else_if = {
+		limit = { te_meaf46_palestine_fights = yes }
+		change_global_variable = { name = te_meaf46_palestine_months add = 1 }
+		set_global_variable = { name = te_meaf46_israel_lost value = c:ISR.enemy_occupation }
+		set_global_variable = { name = te_meaf46_egypt_lost value = c:EGY.enemy_occupation }
+		set_global_variable = { name = te_meaf46_israel_army value = c:ISR.army_size }
+		set_global_variable = { name = te_meaf46_egypt_army value = c:EGY.army_size }
+		debug_log = "TE_LATE_START Palestine month=[GetGlobalVariable('te_meaf46_palestine_months').GetValue|0] Israel occupied=[GetGlobalVariable('te_meaf46_israel_lost').GetValue|2] battalions=[GetGlobalVariable('te_meaf46_israel_army').GetValue|0] Egypt occupied=[GetGlobalVariable('te_meaf46_egypt_lost').GetValue|2] battalions=[GetGlobalVariable('te_meaf46_egypt_army').GetValue|0]"
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_meaf46_sent_5 }
+			}
+			te_meaf46_send = { N = 5 EVENT = te_meaf46.5 TAG = EGY DAYS = 5 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_meaf46_sent_6 }
+				te_meaf46_months_now >= 2
+				c:ISR ?= { enemy_occupation < 0.25 }
+			}
+			te_meaf46_send = { N = 6 EVENT = te_meaf46.6 TAG = ISR DAYS = 10 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_meaf46_sent_7 }
+				te_meaf46_months_now >= 4
+			}
+			te_meaf46_send = { N = 7 EVENT = te_meaf46.7 TAG = ISR DAYS = 16 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_meaf46_palestine_asked }
+				te_meaf46_months_now >= 8
+			}
+			set_global_variable = { name = te_meaf46_palestine_asked value = 1 days = 120 }
+			if = {
+				limit = { c:ISR ?= { enemy_occupation > c:EGY.enemy_occupation } }
+				c:ISR = { trigger_event = { id = te_meaf46.8 days = 6 popup = yes } }
+			}
+			else = {
+				c:EGY ?= { trigger_event = { id = te_meaf46.8 days = 6 popup = yes } }
+			}
+		}
+	}
+	# They made peace by themselves, or one of them is gone
+	else_if = {
+		limit = {
+			exists = c:ISR
+			exists = c:EGY
+		}
+		debug_log = "TE_LATE_START Palestine: the war ended without our armistice"
+		te_meaf46_settle = { RESULT = 3 }
+	}
+	else = {
+		set_global_variable = { name = te_meaf46_palestine_settling value = 4 }
+		te_meaf46_do_settle = yes
+	}
+}
+
+# Country scope, Egypt or Israel at war: offers an armistice to the other
+te_meaf46_ask_other = {
+	hidden_effect = {
+		set_global_variable = { name = te_meaf46_palestine_asked value = 1 days = 120 }
+		if = {
+			limit = { c:ISR ?= this }
+			c:EGY ?= { trigger_event = { id = te_meaf46.9 days = 12 popup = yes } }
+		}
+		else = {
+			c:ISR ?= { trigger_event = { id = te_meaf46.9 days = 12 popup = yes } }
+		}
+	}
+}
+
+# Any scope, during the war. The fighting stops today and the land changes hands tomorrow, so who holds what is written down
+# first: the occupation goes with the war. An Israel that holds nothing has lost
+te_meaf46_armistice = {
+	s:STATE_PALESTINE = {
+		every_scope_state = {
+			limit = {
+				OR = {
+					AND = {
+						owner = c:ISR
+						controller ?= { has_war_with = c:ISR }
+					}
+					AND = {
+						owner = c:EOT
+						controller = c:ISR
+					}
+				}
+			}
+			set_variable = { name = te_meaf46_held value = 1 days = 30 }
+		}
+	}
+	if = {
+		limit = {
+			c:ISR ?= {
+				any_scope_state = {
+					state_region = s:STATE_PALESTINE
+					has_variable = te_meaf46_held
+				}
+			}
+		}
+		te_meaf46_settle = { RESULT = 1 }
+	}
+	else = {
+		te_meaf46_settle = { RESULT = 3 }
+	}
+	every_diplomatic_play = {
+		limit = {
+			initiator_is = c:EGY
+			target_is = c:ISR
+		}
+		end_play = yes
+	}
+}
+
+# Any scope. A won war comes here from the war goal
+te_meaf46_settle = {
+	if = {
+		limit = { NOT = { has_global_variable = te_meaf46_palestine_settling } }
+		set_global_variable = { name = te_meaf46_palestine_settling value = $RESULT$ }
+		if = {
+			limit = { exists = c:ISR }
+			c:ISR = { trigger_event = { id = te_meaf46.101 days = 1 } }
+		}
+		else = {
+			c:EGY ?= { trigger_event = { id = te_meaf46.101 days = 1 } }
+		}
+	}
+}
+
+# Any scope, the day after (te_meaf46.101)
+te_meaf46_do_settle = {
+	if = {
+		limit = { te_meaf46_palestine_fights = yes }
+		debug_log = "TE_SELF_CHECK BROKEN late_start_palestine_peace (Egypt and Israel are still at war the day after)"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK late_start_palestine_peace result=[GetGlobalVariable('te_meaf46_palestine_settling').GetValue|0] months=[GetGlobalVariable('te_meaf46_palestine_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	set_global_variable = { name = te_meaf46_palestine value = 4 }
+	if = {
+		limit = { global_var:te_meaf46_palestine_settling <= 3 }
+		set_global_variable = { name = te_meaf46_palestine_result value = global_var:te_meaf46_palestine_settling }
+	}
+	set_global_variable = { name = te_meaf46_palestine_runs value = 1 days = 330 }
+	every_country = {
+		limit = { has_variable = te_meaf46_side }
+		te_ecw_drop_modifier = { NAME = te_meaf46_no_single_command }
+		te_ecw_drop_modifier = { NAME = te_meaf46_war_of_survival }
+		if = {
+			limit = {
+				exists = c:ISR
+				NOT = { c:ISR ?= this }
+				NOT = { has_war_with = c:ISR }
+			}
+			create_bidirectional_truce = { country = c:ISR months = 60 }
+		}
+	}
+	if = {
+		limit = { global_var:te_meaf46_palestine_result ?= 1 }
+		c:EGY ?= { trigger_event = { id = te_meaf46.11 days = 2 popup = yes } }
+	}
+	else_if = {
+		limit = { global_var:te_meaf46_palestine_result ?= 2 }
+		c:ISR ?= { trigger_event = { id = te_meaf46.12 days = 2 popup = yes } }
+		te_meaf46_blame = yes
+	}
+	else_if = {
+		limit = { global_var:te_meaf46_palestine_result ?= 3 }
+		te_meaf46_draw_line = yes
+		c:ISR ?= { trigger_event = { id = te_meaf46.10 days = 8 popup = yes } }
+		te_meaf46_blame = yes
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_palestine_result
+			global_var:te_meaf46_palestine_result >= 2 }
+		c:SYR ?= { trigger_event = { id = te_meaf46.14 days = 45 popup = yes } }
+		c:LEB ?= { trigger_event = { id = te_meaf46.14 days = 40 popup = yes } }
+	}
+	te_ecw_forget = { NAME = te_meaf46_palestine_settling }
+}
+
+# Any scope: a held west bank goes to Israel, and Gaza to Egypt unless Israel stands in Sinai
+te_meaf46_draw_line = {
+	s:STATE_PALESTINE = {
+		every_scope_state = {
+			limit = {
+				owner = c:EOT
+				has_variable = te_meaf46_held
+			}
+			set_state_owner = c:ISR
+		}
+	}
+	if = {
+		limit = {
+			c:ISR ?= { te_meaf46_holds = { STATE = STATE_PALESTINE } }
+			c:EGY ?= { is_subject = no }
+		}
+		s:STATE_PALESTINE = {
+			set_owner_of_provinces = {
+				country = c:EGY
+				provinces = { x60D060 }
+			}
+		}
+	}
+}
+
+# Any scope: every Arab state that fought hears that it did not win
+te_meaf46_blame = {
+	every_country = {
+		limit = { var:te_meaf46_side ?= 1 }
+		set_variable = te_meaf46_beaten
+		trigger_event = { id = te_meaf46.13 days = 20 popup = yes }
+	}
+}
+
+# Scope: Egypt, which takes in what is left of Israel. Whoever played Israel plays on as Egypt
+te_meaf46_end_israel = {
+	c:ISR ?= {
+		if = {
+			limit = { is_player = yes }
+			play_as = c:EGY
+		}
+	}
+	if = {
+		limit = { exists = c:ISR }
+		annex = c:ISR
+	}
+	every_scope_state = {
+		limit = { state_region = s:STATE_PALESTINE }
+		add_radicals_in_state = { value = 0.6 culture = cu:ashkenazi }
+		add_radicals_in_state = { value = 0.6 culture = cu:sephardic }
+	}
+}
+
+# Scope: Egypt
+te_meaf46_one_palestine = {
+	te_meaf46_end_israel = yes
+	create_country = {
+		tag = PAL
+		origin = ROOT
+		state = s:STATE_PALESTINE.region_state:EGY
+		on_created = { set_country_type = recognized }
+	}
+	c:PAL ?= {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		trigger_event = { id = te_late_start.34 days = 1 }
+	}
+	te_meaf46_houses = { STATE = STATE_PALESTINE TAG = PAL LEVELS = 1 }
+}
+
+# Scope: Egypt. The south and the coast at Gaza stay Egyptian
+te_meaf46_divide_palestine = {
+	te_meaf46_end_israel = yes
+	s:STATE_PALESTINE = {
+		set_owner_of_provinces = {
+			country = c:EOT
+			provinces = { x605060 x365E8F xC9CBC0 xE05060 }
+		}
+	}
+}
+
+# Scope: Egypt. Israel keeps the coast and Galilee
+te_meaf46_small_israel = {
+	s:STATE_PALESTINE = {
+		set_owner_of_provinces = {
+			country = c:EGY
+			provinces = { x60D060 x136A0C x0EC997 xE0D060 }
+		}
+	}
+}
+
+# Scope: Israel
+te_meaf46_take_west_bank = {
+	s:STATE_PALESTINE = {
+		every_scope_state = {
+			limit = { owner = c:EOT }
+			set_state_owner = c:ISR
+			add_radicals_in_state = { value = 0.5 culture = cu:mashriqi }
+		}
+	}
+}
+
+# Scope: Israel. A thirtieth of Egypt's yearly output
+te_meaf46_egypt_pays = {
+	add_treasury = { value = c:EGY.gdp multiply = 0.03 }
+	c:EGY = { add_treasury = { value = gdp multiply = -0.03 } }
+}
+
+# ---- People on the road. The main mod's refugees move them (te_demog_rf_move), which books them in its census ----
+
+# State scope, with scope:curr_culture saved: PEOPLE of them go to the state WHERE. te_rf_have is what is left
+te_meaf46_move = {
+	if = {
+		limit = {
+			exists = $WHERE$
+			local_var:te_rf_have > $PEOPLE$
+		}
+		save_temporary_scope_as = te_rf_from
+		$WHERE$ = { save_temporary_scope_as = te_rf_to }
+		set_local_variable = { name = te_rf_take value = $PEOPLE$ }
+		set_local_variable = { name = te_dg_expelled value = 0 }
+		# te_demog_rf_move counts these down and up; nothing here reads them
+		set_local_variable = { name = te_rf_left value = 0 }
+		set_local_variable = { name = te_rf_pass value = 0 }
+		set_local_variable = { name = te_rf_out_all value = 0 }
+		te_demog_rf_move = yes
+	}
+}
+
+# Any scope, each month from the start of the war until eleven months after it. About 700,000 left between December 1947 and
+# 1949, and about 160,000 stayed: most went to the west bank and Gaza, the rest to Transjordan, Syria and Lebanon
+te_meaf46_flight_month = {
+	if = {
+		limit = {
+			has_global_variable = te_meaf46_palestine_runs
+			exists = c:ISR
+		}
+		s:STATE_PALESTINE.region_state:ISR ?= {
+			set_local_variable = { name = te_rf_have value = te_meaf46_arabs_here }
+			if = {
+				limit = { local_var:te_rf_have >= 160000 }
+				cu:mashriqi = { save_temporary_scope_as = curr_culture }
+				if = {
+					limit = { global_var:te_meaf46_flight ?= 2 }
+					te_meaf46_flight_roads = { BANK = 42000 EAST = 10000 NORTH = 11000 }
+				}
+				else_if = {
+					limit = { global_var:te_meaf46_flight ?= 3 }
+					te_meaf46_flight_roads = { BANK = 12000 EAST = 3000 NORTH = 3000 }
+				}
+				else = {
+					te_meaf46_flight_roads = { BANK = 30000 EAST = 7000 NORTH = 8000 }
+				}
+			}
+		}
+	}
+}
+
+# State scope. NORTH goes to Lebanon and again to Syria
+te_meaf46_flight_roads = {
+	te_meaf46_move = { WHERE = s:STATE_PALESTINE.region_state:EOT PEOPLE = $BANK$ }
+	te_meaf46_move = { WHERE = c:EOT.capital PEOPLE = $EAST$ }
+	te_meaf46_move = { WHERE = c:LEB.capital PEOPLE = $NORTH$ }
+	te_meaf46_move = { WHERE = c:SYR.capital PEOPLE = $NORTH$ }
+}
+
+# Scope: Israel, which lets some 100,000 go home
+te_meaf46_let_return = {
+	hidden_effect = {
+		te_ecw_forget = { NAME = te_meaf46_palestine_runs }
+		cu:mashriqi = { save_temporary_scope_as = curr_culture }
+		s:STATE_PALESTINE.region_state:EOT ?= {
+			set_local_variable = { name = te_rf_have value = te_meaf46_arabs_here }
+			te_meaf46_move = { WHERE = s:STATE_PALESTINE.region_state:ISR PEOPLE = 60000 }
+		}
+		c:LEB.capital ?= {
+			set_local_variable = { name = te_rf_have value = te_meaf46_arabs_here }
+			te_meaf46_move = { WHERE = s:STATE_PALESTINE.region_state:ISR PEOPLE = 40000 }
+		}
+	}
+	custom_tooltip = {
+		text = te_meaf46_tt_pays_homes
+		add_treasury = { value = gdp multiply = -0.02 }
+	}
+}
+
+# Any scope, for twelve months: 120,000 to 130,000 Jews left Iraq in 1950 and 1951, most of them by air
+te_meaf46_airlift_month = {
+	if = {
+		limit = {
+			has_global_variable = te_meaf46_airlift
+			global_var:te_meaf46_airlift >= 1
+		}
+		change_global_variable = { name = te_meaf46_airlift subtract = 1 }
+		if = {
+			limit = {
+				c:ISR ?= { te_meaf46_holds = { STATE = STATE_PALESTINE } }
+				c:IRQ ?= { NOT = { has_war_with = c:ISR } }
+			}
+			cu:sephardic = { save_temporary_scope_as = curr_culture }
+			c:IRQ = {
+				every_scope_state = {
+					limit = { any_scope_pop = { culture = cu:sephardic } }
+					set_local_variable = { name = te_rf_have value = te_meaf46_jews_here }
+					te_meaf46_move = { WHERE = s:STATE_PALESTINE.region_state:ISR PEOPLE = 9500 }
+				}
+			}
+		}
+	}
+}
+
+# ---- After the war ----
+
+# Any scope, each month
+te_meaf46_aftermath_month = {
+	if = {
+		limit = {
+			game_date >= 1950.3.20
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_meaf46_sent_15 }
+			NOT = { has_global_variable = te_meaf46_palestine_runs }
+			exists = c:ISR
+			c:EOT ?= {
+				te_meaf46_holds = { STATE = STATE_PALESTINE }
+				is_subject = no
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 15 EVENT = te_meaf46.15 TAG = EOT DAYS = 23 }
+	}
+	if = {
+		limit = {
+			game_date >= 1949.2.20
+			game_date < 1952.1.1
+			NOT = { has_global_variable = te_meaf46_sent_16 }
+			c:SYR ?= {
+				is_subject = no
+				is_revolutionary = no
+				is_at_war = no
+				has_variable = te_meaf46_beaten
+				has_law = law_type:law_parliamentary_republic
+			}
+		}
+		te_meaf46_send = { N = 16 EVENT = te_meaf46.16 TAG = SYR DAYS = 28 }
+	}
+	if = {
+		limit = {
+			game_date >= 1949.7.20
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_meaf46_sent_17 }
+			c:SYR ?= {
+				ruler ?= { has_template = te_meaf46_SYR_husni_al_zaim }
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 17 EVENT = te_meaf46.17 TAG = SYR DAYS = 13 }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.2.20
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_meaf46_sent_18 }
+			c:IRQ ?= {
+				te_meaf46_holds = { STATE = STATE_BAGHDAD }
+				is_revolutionary = no
+				c:ISR ?= {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+		te_meaf46_send = { N = 18 EVENT = te_meaf46.18 TAG = IRQ DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.6.20
+			game_date < 1954.1.1
+			NOT = { has_global_variable = te_meaf46_sent_20 }
+			exists = c:ISR
+			c:EOT ?= {
+				ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
+				te_meaf46_holds = { STATE = STATE_PALESTINE }
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 20 EVENT = te_meaf46.20 TAG = EOT DAYS = 18 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.12.20
+			game_date < 1954.1.1
+			NOT = { has_global_variable = te_meaf46_sent_22 }
+			c:ISR ?= {
+				is_subject = no
+				OR = {
+					c:GER ?= { te_ecw_is_west_german = yes }
+					c:GUS ?= { te_ecw_is_west_german = yes }
+				}
+			}
+		}
+		te_meaf46_send = { N = 22 EVENT = te_meaf46.22 TAG = ISR DAYS = 6 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.5.20
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_meaf46_sent_23 }
+			# A Palestine that Egypt founded after a won war is another story
+			NOT = { has_global_variable = te_meaf46_palestine_result }
+			c:PAL ?= {
+				is_subject = no
+				is_revolutionary = no
+				NOT = { exists = c:ISR }
+			}
+		}
+		te_meaf46_send = { N = 23 EVENT = te_meaf46.23 TAG = PAL DAYS = 20 }
+	}
+	te_meaf46_flight_month = yes
+	te_meaf46_airlift_month = yes
+}
+
+# Scope: Jordan
+te_meaf46_join_banks = {
+	every_scope_state = {
+		limit = { state_region = s:STATE_PALESTINE }
+		add_loyalists_in_state = { value = 0.1 }
+		if = {
+			limit = { is_incorporated = no }
+			set_state_type = incorporated
+		}
+	}
+}
+
+# Scope: Syria. Al-Atassi, who had been president before the war, came back
+te_meaf46_second_coup = {
+	hidden_effect = {
+		random_scope_character = {
+			limit = { has_template = te_meaf46_SYR_husni_al_zaim }
+			save_scope_as = te_meaf46_fallen
+		}
+		create_character = {
+			template = te_meaf46_SYR_hashim_al_atassi
+			on_created = {
+				set_as_interest_group_leader = yes
+				set_character_as_ruler = yes
+				# He is 74 by now, and the engine would soon have him dead. From August 1949 to December 5, 1960
+				te_late_start_lives_on = { DAYS = 4130 }
+			}
+		}
+		scope:te_meaf46_fallen ?= { kill_character = yes } # REVIEWED 2026-12-24: only al-Za'im, only in the event that reports it
+	}
+}
+
+# Scope: Jordan
+te_meaf46_shoot_king = {
+	hidden_effect = {
+		random_scope_character = {
+			limit = { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
+			set_character_immortal = no
+			kill_character = yes # REVIEWED 2026-12-24: only Abdullah, while he reigns, and te_meaf46.21 reports it
+		}
+		trigger_event = { id = te_meaf46.21 days = 3 popup = yes }
+	}
+}
+
+# Scope: Israel. SHARE is of Israel's yearly output; the 3 billion marks of 1952 were paid in goods over twelve years
+te_meaf46_germany_pays = {
+	add_treasury = { value = gdp multiply = $SHARE$ }
+	if = {
+		limit = { c:GER ?= { te_ecw_is_west_german = yes } }
+		c:GER = { add_treasury = { value = c:ISR.gdp multiply = $SHARE$ multiply = -1 } }
+		te_meaf46_relations = { TAG = GER VALUE = 30 }
+	}
+	else = {
+		c:GUS ?= { add_treasury = { value = c:ISR.gdp multiply = $SHARE$ multiply = -1 } }
+		te_meaf46_relations = { TAG = GUS VALUE = 30 }
+	}
+}
+
+# ---- Egypt and the Sudan ----
+
+# Any scope, each month
+te_meaf46_egypt_month = {
+	if = {
+		limit = {
+			game_date >= 1946.9.20
+			game_date < 1948.1.1
+			NOT = { has_global_variable = te_meaf46_sent_30 }
+			c:GBR ?= {
+				te_meaf46_british_in_egypt = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 30 EVENT = te_meaf46.30 TAG = GBR DAYS = 16 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.9.20
+			game_date < 1953.6.1
+			NOT = { has_global_variable = te_meaf46_sent_31 }
+			NOT = { has_global_variable = te_meaf46_command }
+			c:EGY ?= {
+				te_meaf46_british_in_egypt = yes
+				is_subject = no
+				is_revolutionary = no
+				is_at_war = no
+				has_law = law_type:law_monarchy
+				te_meaf46_officers_govern = no
+			}
+		}
+		te_meaf46_send = { N = 31 EVENT = te_meaf46.31 TAG = EGY DAYS = 7 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.12.20
+			game_date < 1953.6.1
+			NOT = { has_global_variable = te_meaf46_sent_32 }
+			c:GBR ?= {
+				te_meaf46_british_in_egypt = yes
+				has_global_variable = te_meaf46_abrogated
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 32 EVENT = te_meaf46.32 TAG = GBR DAYS = 24 }
+	}
+	if = {
+		limit = {
+			game_date >= 1952.6.20
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_meaf46_sent_34 }
+			NOT = { has_global_variable = te_meaf46_officers }
+			c:EGY ?= {
+				te_meaf46_officers_ready = yes
+			}
+		}
+		te_meaf46_send = { N = 34 EVENT = te_meaf46.34 TAG = EGY DAYS = 21 }
+	}
+	if = {
+		limit = {
+			game_date >= 1952.8.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_35 }
+			c:EGY ?= {
+				is_revolutionary = no
+				te_meaf46_officers_govern = yes
+				has_law = law_type:law_tenant_farmers
+			}
+		}
+		te_meaf46_send = { N = 35 EVENT = te_meaf46.35 TAG = EGY DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1953.5.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_36 }
+			c:EGY ?= {
+				is_revolutionary = no
+				global_var:te_meaf46_officers ?= 1
+				has_law = law_type:law_monarchy
+			}
+		}
+		te_meaf46_send = { N = 36 EVENT = te_meaf46.36 TAG = EGY DAYS = 17 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.2.20
+			game_date < 1957.1.1
+			NOT = { has_global_variable = te_meaf46_sent_37 }
+			c:EGY ?= {
+				is_revolutionary = no
+				ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib }
+			}
+		}
+		te_meaf46_send = { N = 37 EVENT = te_meaf46.37 TAG = EGY DAYS = 24 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.9.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_38 }
+			c:EGY ?= {
+				is_revolutionary = no
+				OR = {
+					ruler ?= { has_template = te_meaf46_EGY_gamal_abdel_nasser }
+					ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib }
+				}
+				# Naguib sent the officers back: Nasser has no crowd to speak to
+				NOT = { has_modifier = te_meaf46_back_to_barracks }
+			}
+		}
+		te_meaf46_send = { N = 38 EVENT = te_meaf46.38 TAG = EGY DAYS = 25 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.9.20
+			game_date < 1957.1.1
+			NOT = { has_global_variable = te_meaf46_sent_39 }
+			NOT = { has_global_variable = te_late_start_later_canal_base }
+			NOT = { has_global_variable = te_meaf46_base_ends }
+			c:GBR ?= {
+				te_meaf46_british_in_egypt = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 39 EVENT = te_meaf46.39 TAG = GBR DAYS = 18 }
+	}
+	if = {
+		limit = {
+			game_date >= 1953.1.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_40 }
+			c:GBR ?= {
+				is_revolutionary = no
+				exists = c:EGY
+				c:SUD ?= { is_subject_of = c:GBR }
+			}
+		}
+		te_meaf46_send = { N = 40 EVENT = te_meaf46.40 TAG = GBR DAYS = 11 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.11.20
+			game_date < 1958.1.1
+			NOT = { has_global_variable = te_meaf46_sent_41 }
+			c:SUD ?= {
+				is_subject_of = c:GBR
+				global_var:te_meaf46_sudan ?= 1
+			}
+		}
+		te_meaf46_send = { N = 41 EVENT = te_meaf46.41 TAG = SUD DAYS = 18 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.8.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_42 }
+			c:EGY ?= {
+				is_subject = no
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_command }
+			}
+		}
+		te_meaf46_send = { N = 42 EVENT = te_meaf46.42 TAG = EGY DAYS = 26 }
+	}
+	# The treaty goes when the two of them go to war, whatever our events say
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_meaf46_british_left }
+			exists = c:GBR
+			c:EGY ?= { has_war_with = c:GBR }
+		}
+		set_global_variable = te_meaf46_british_left
+	}
+}
+
+# Any scope: the last British soldier goes, and the treaty of 1936 with them
+te_meaf46_british_leave = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_meaf46_british_left } }
+			set_global_variable = te_meaf46_british_left
+			c:EGY ?= {
+				te_ecw_drop_modifier = { NAME = te_meaf46_canal_struggle }
+				if = {
+					limit = { exists = c:GBR }
+					every_scope_treaty = {
+						limit = {
+							binds = c:GBR
+							any_scope_article = { has_type = military_access }
+						}
+						withdraw = { country = PREV }
+					}
+				}
+			}
+			c:GBR ?= { te_ecw_drop_modifier = { NAME = te_meaf46_canal_garrison } }
+			debug_log = "TE_LATE_START Egypt: the British have left [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Scope: Britain
+te_meaf46_twenty_months = {
+	set_global_variable = { name = te_meaf46_base_ends value = 1 }
+	trigger_event = { id = te_meaf46.102 days = 600 }
+}
+
+# Scope: Egypt
+te_meaf46_abrogate = {
+	set_global_variable = te_meaf46_abrogated
+	te_ecw_add_entry = { JE = je_te_meaf46_canal }
+	c:GBR ?= { te_ecw_add_entry = { JE = je_te_meaf46_canal } }
+}
+
+# Scope: Egypt. Fuad II was six months old, and three regents signed for him
+te_meaf46_king_sails = {
+	set_global_variable = { name = te_meaf46_officers value = 1 }
+	hidden_effect = {
+		random_scope_character = {
+			limit = { has_template = te_late_start_EGY_king_farouk_of_egypt }
+			save_scope_as = te_meaf46_fallen
+		}
+		create_character = {
+			template = te_meaf46_EGY_fuad
+			on_created = { set_character_as_ruler = yes }
+		}
+		scope:te_meaf46_fallen ?= { exile_character_with_role_cleanup = yes }
+		create_character = {
+			template = te_meaf46_EGY_muhammad_naguib
+			on_created = { set_as_interest_group_leader = yes }
+		}
+	}
+}
+
+# Scope: Egypt. te_meaf46.103 seats Naguib once the law has picked a president of its own
+te_meaf46_make_republic = {
+	set_global_variable = { name = te_meaf46_officers value = 2 }
+	te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
+	hidden_effect = {
+		random_scope_character = {
+			limit = { has_template = te_late_start_EGY_king_farouk_of_egypt }
+			exile_character_with_role_cleanup = yes
+		}
+		trigger_event = { id = te_meaf46.103 days = 3 }
+	}
+}
+
+# Scope: Egypt
+te_meaf46_seat_naguib = {
+	if = {
+		limit = { any_scope_character = { has_template = te_meaf46_EGY_muhammad_naguib } }
+		te_ecw_seat_ruler = { WHO = te_meaf46_EGY_muhammad_naguib }
+	}
+	else = {
+		te_meaf46_seat_new = { WHO = te_meaf46_EGY_muhammad_naguib }
+	}
+}
+
+# Scope: the Sudan
+te_meaf46_union_with_egypt = {
+	te_meaf46_free = { TAG = SUD FROM = GBR }
+	c:EGY ?= {
+		create_diplomatic_pact = {
+			country = c:SUD
+			type = protectorate
+		}
+	}
+}
+
+# ---- Libya ----
+
+# Any scope, each month
+te_meaf46_libya_month = {
+	if = {
+		limit = {
+			game_date >= 1949.10.20
+			game_date < 1952.1.1
+			NOT = { has_global_variable = te_meaf46_sent_50 }
+			c:GBR ?= {
+				te_meaf46_holds = { STATE = STATE_TRIPOLI }
+				te_meaf46_holds = { STATE = STATE_LIBYA }
+				is_revolutionary = no
+				NOT = { exists = c:LBY }
+			}
+		}
+		te_meaf46_send = { N = 50 EVENT = te_meaf46.50 TAG = GBR DAYS = 20 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.8.20
+			game_date < 1952.6.1
+			NOT = { has_global_variable = te_meaf46_sent_51 }
+			c:FRA ?= {
+				global_var:te_meaf46_libya ?= 1
+				is_revolutionary = no
+				te_meaf46_holds = { STATE = STATE_LIBYAN_DESERT }
+			}
+		}
+		te_meaf46_send = { N = 51 EVENT = te_meaf46.51 TAG = FRA DAYS = 12 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.11.20
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_meaf46_sent_52 }
+			c:GBR ?= {
+				global_var:te_meaf46_libya ?= 1
+				te_meaf46_holds = { STATE = STATE_TRIPOLI }
+				te_meaf46_holds = { STATE = STATE_LIBYA }
+				is_revolutionary = no
+				NOT = { exists = c:LBY }
+			}
+		}
+		te_meaf46_send = { N = 52 EVENT = te_meaf46.52 TAG = GBR DAYS = 23 }
+	}
+	if = {
+		limit = {
+			game_date >= 1952.1.20
+			game_date < 1955.6.1
+			NOT = { has_global_variable = te_meaf46_sent_54 }
+			c:LBY ?= {
+				is_subject = no
+				is_revolutionary = no
+				has_law = law_type:law_monarchy
+			}
+		}
+		te_meaf46_send = { N = 54 EVENT = te_meaf46.54 TAG = LBY DAYS = 18 }
+	}
+	if = {
+		limit = {
+			game_date >= 1953.6.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_55 }
+			c:LBY ?= {
+				is_subject = no
+				is_revolutionary = no
+				exists = c:GBR
+				NOT = { has_war_with = c:GBR }
+			}
+		}
+		te_meaf46_send = { N = 55 EVENT = te_meaf46.55 TAG = LBY DAYS = 28 }
+	}
+}
+
+# Scope: Britain. Cyrenaica stays British, Tripolitania goes to Italy
+te_meaf46_split_libya = {
+	set_global_variable = { name = te_meaf46_libya value = 4 }
+	every_scope_state = {
+		limit = { state_region = s:STATE_TRIPOLI }
+		add_radicals_in_state = { value = 0.5 }
+		set_state_owner = c:ITA
+	}
+}
+
+# Scope: Britain
+te_meaf46_found_libya = {
+	set_global_variable = { name = te_meaf46_libya value = 2 }
+	create_country = {
+		tag = LBY
+		origin = ROOT
+		state = s:STATE_TRIPOLI.region_state:GBR
+		on_created = { set_country_type = recognized }
+	}
+	hidden_effect = {
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_LIBYA
+					state_region = s:STATE_LIBYAN_DESERT
+				}
+			}
+			set_state_owner = c:LBY
+		}
+		if = {
+			limit = { global_var:te_meaf46_fezzan ?= 1 }
+			c:FRA ?= {
+				every_scope_state = {
+					limit = {
+						OR = {
+							state_region = s:STATE_TRIPOLI
+							state_region = s:STATE_LIBYAN_DESERT
+						}
+					}
+					set_state_owner = c:LBY
+				}
+			}
+		}
+		c:LBY ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			every_scope_state = { set_state_type = incorporated }
+			decol_mark_former_colony = { OVERLORD = c:GBR }
+			trigger_event = { id = te_late_start.34 days = 1 }
+			trigger_event = { id = te_meaf46.104 days = 30 }
+			trigger_event = { id = te_meaf46.53 days = 2 popup = yes }
+		}
+		te_meaf46_houses = { STATE = STATE_TRIPOLI TAG = LBY LEVELS = 1 }
+		debug_log = "TE_LATE_START LBY independent [TimeKeeper.GetCurrentDate.GetString]"
+	}
+	# The first grant comes with the flag
+	if = {
+		limit = { has_global_variable = te_meaf46_libya_grant }
+		c:LBY ?= { add_treasury = { value = c:GBR.gdp multiply = 0.0004 } }
+	}
+}
+
+# Scope: Libya. The land and the airfields TAG asks for, as the treaties of 1953 and 1954 gave them
+te_meaf46_libyan_bases = {
+	if = {
+		limit = {
+			exists = c:$TAG$
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_meaf46_treaty_libya_$TAG$
+			first_country = c:$TAG$
+			second_country = ROOT
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = military_access source_country = ROOT target_country = c:$TAG$ }
+			}
+		}
+	}
+}
+
+# ---- South Africa ----
+
+# Any scope, each month
+te_meaf46_south_africa_month = {
+	if = {
+		limit = {
+			game_date >= 1946.11.20
+			game_date < 1949.1.1
+			NOT = { has_global_variable = te_meaf46_sent_60 }
+			c:SAF ?= {
+				te_meaf46_holds = { STATE = STATE_HEREROLAND }
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 60 EVENT = te_meaf46.60 TAG = SAF DAYS = 13 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.2.10
+			game_date < 1948.5.10
+			NOT = { has_global_variable = te_meaf46_sent_61 }
+			c:SAF ?= {
+				te_meaf46_smuts_rules = yes
+				has_law = law_type:law_racial_segregation
+			}
+		}
+		te_meaf46_send = { N = 61 EVENT = te_meaf46.61 TAG = SAF DAYS = 12 }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.3.20
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_meaf46_sent_64 }
+			c:SAF ?= {
+				te_meaf46_nationalists_rule = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 64 EVENT = te_meaf46.64 TAG = SAF DAYS = 24 }
+	}
+	if = {
+		limit = {
+			game_date >= 1952.5.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_65 }
+			c:SAF ?= {
+				te_meaf46_nationalists_rule = yes
+				is_revolutionary = no
+				has_global_variable = te_meaf46_apartheid
+			}
+		}
+		te_meaf46_send = { N = 65 EVENT = te_meaf46.65 TAG = SAF DAYS = 24 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.5.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_66 }
+			c:SAF ?= {
+				te_meaf46_nationalists_rule = yes
+				is_revolutionary = no
+				has_global_variable = te_meaf46_apartheid
+			}
+		}
+		te_meaf46_send = { N = 66 EVENT = te_meaf46.66 TAG = SAF DAYS = 24 }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.2.20
+			game_date < 1954.1.1
+			NOT = { has_global_variable = te_meaf46_sent_67 }
+			c:GBR ?= {
+				te_meaf46_holds = { STATE = STATE_BOTSWANA }
+				is_revolutionary = no
+				c:SAF ?= {
+					is_revolutionary = no
+					te_meaf46_nationalists_rule = yes
+				}
+			}
+		}
+		te_meaf46_send = { N = 67 EVENT = te_meaf46.67 TAG = GBR DAYS = 7 }
+	}
+	# The vote was on May 26, 1948
+	if = {
+		limit = {
+			game_date >= 1948.5.20
+			game_date < 1949.1.1
+			has_global_variable = te_meaf46_campaign
+			NOT = { has_global_variable = te_meaf46_counted }
+			c:SAF ?= { is_revolutionary = no }
+		}
+		set_global_variable = te_meaf46_counted
+		te_meaf46_count_votes = yes
+	}
+}
+
+# Any scope. The game's own election may have settled it; if not, the odds are of a race that turned on a few country seats:
+# the National Party won 70 seats to 65 with 100,000 votes fewer
+te_meaf46_count_votes = {
+	if = {
+		limit = { c:SAF ?= { te_meaf46_nationalists_rule = yes } }
+		c:SAF = { trigger_event = { id = te_meaf46.62 days = 2 popup = yes } }
+	}
+	else = {
+		random_list = {
+			60 = {
+				modifier = {
+					if = {
+						limit = { global_var:te_meaf46_campaign ?= 1 }
+						add = 15
+					}
+					if = {
+						limit = { global_var:te_meaf46_campaign ?= 2 }
+						add = -5
+					}
+					if = {
+						limit = { global_var:te_meaf46_campaign ?= 3 }
+						add = -25
+					}
+				}
+				c:SAF ?= { trigger_event = { id = te_meaf46.62 days = 2 popup = yes } }
+			}
+			40 = {
+				c:SAF ?= { trigger_event = { id = te_meaf46.63 days = 2 popup = yes } }
+			}
+		}
+	}
+}
+
+# Scope: South Africa
+te_meaf46_seat_nationalists = {
+	ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+	ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+	ig:ig_industrialists ?= { remove_ruling_interest_group = yes }
+	ig:ig_intelligentsia ?= { remove_ruling_interest_group = yes }
+}
+
+# Scope: South Africa
+te_meaf46_annex_south_west = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_HEREROLAND
+				state_region = s:STATE_NAMAQUALAND
+			}
+			is_incorporated = no
+		}
+		set_state_type = incorporated
+		add_radicals_in_state = { value = 0.2 }
+	}
+}
+
+# ---- The Gold Coast ----
+
+# Any scope, each month
+te_meaf46_gold_coast_month = {
+	if = {
+		limit = {
+			game_date >= 1948.2.20
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_meaf46_sent_70 }
+			c:GBR ?= {
+				te_meaf46_holds = { STATE = STATE_GOLD_COAST }
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 70 EVENT = te_meaf46.70 TAG = GBR DAYS = 3 }
+	}
+	if = {
+		limit = {
+			game_date >= 1949.12.20
+			game_date < 1951.1.10
+			NOT = { has_global_variable = te_meaf46_sent_71 }
+			c:GBR ?= {
+				te_meaf46_holds = { STATE = STATE_GOLD_COAST }
+				is_revolutionary = no
+				has_global_variable = te_meaf46_gold
+			}
+		}
+		te_meaf46_send = { N = 71 EVENT = te_meaf46.71 TAG = GBR DAYS = 9 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.2.1
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_72 }
+			NOT = { has_global_variable = te_late_start_later_gold }
+			NOT = { exists = c:GHA }
+			c:GBR ?= {
+				te_meaf46_holds = { STATE = STATE_GOLD_COAST }
+				is_revolutionary = no
+				has_global_variable = te_meaf46_gold
+			}
+		}
+		te_meaf46_send = { N = 72 EVENT = te_meaf46.72 TAG = GBR DAYS = 10 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.7.20
+			game_date < 1958.1.1
+			NOT = { has_global_variable = te_meaf46_sent_73 }
+			c:GHA ?= {
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 73 EVENT = te_meaf46.73 TAG = GHA DAYS = 20 }
+	}
+	if = {
+		limit = {
+			game_date >= 1957.2.20
+			game_date < 1958.6.1
+			NOT = { has_global_variable = te_meaf46_sent_74 }
+			c:GBR ?= {
+				is_revolutionary = no
+				c:GHA ?= { is_subject_of = c:GBR }
+			}
+		}
+		te_meaf46_send = { N = 74 EVENT = te_meaf46.74 TAG = GBR DAYS = 4 }
+	}
+}
+
+# Scope: Britain. A colony with a cabinet of its own, from the Gold Coast and the British part of Togoland
+te_meaf46_found_gold_coast = {
+	create_country = {
+		tag = GHA
+		origin = ROOT
+		state = s:STATE_GOLD_COAST.region_state:GBR
+	}
+	hidden_effect = {
+		every_scope_state = {
+			limit = { state_region = s:STATE_TOGO }
+			set_state_owner = c:GHA
+		}
+		c:GHA ?= {
+			if = {
+				limit = { is_subject = no }
+				c:GBR = {
+					create_diplomatic_pact = {
+						country = c:GHA
+						type = colony
+					}
+				}
+			}
+			every_scope_state = { set_state_type = incorporated }
+			trigger_event = { id = te_late_start.34 days = 1 }
+			trigger_event = { id = te_meaf46.105 days = 30 }
+		}
+	}
+	c:GHA ?= { te_meaf46_seat_new = { WHO = $WHO$ } }
+}
+
+# ---- Kenya ----
+
+# Any scope, each month. The strength goes up by one if nothing is done
+te_meaf46_kenya_month = {
+	if = {
+		limit = {
+			game_date >= 1952.9.20
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_meaf46_sent_80 }
+			c:GBR ?= {
+				te_meaf46_holds = { STATE = STATE_KENYA }
+				te_meaf46_holds = { STATE = STATE_RIFT_VALLEY }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_forest }
+			}
+		}
+		te_meaf46_send = { N = 80 EVENT = te_meaf46.80 TAG = GBR DAYS = 19 }
+	}
+	if = {
+		limit = {
+			game_date >= 1953.2.20
+			game_date < 1955.1.1
+			NOT = { has_global_variable = te_meaf46_sent_81 }
+			c:GBR ?= {
+				te_meaf46_forest_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 81 EVENT = te_meaf46.81 TAG = GBR DAYS = 26 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.3.20
+			game_date < 1956.1.1
+			NOT = { has_global_variable = te_meaf46_sent_82 }
+			c:GBR ?= {
+				te_meaf46_forest_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 82 EVENT = te_meaf46.82 TAG = GBR DAYS = 23 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.11.20
+			game_date < 1957.1.1
+			NOT = { has_global_variable = te_meaf46_sent_83 }
+			c:GBR ?= {
+				te_meaf46_forest_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 83 EVENT = te_meaf46.83 TAG = GBR DAYS = 14 }
+	}
+	if = {
+		limit = { te_meaf46_forest_war = yes }
+		c:GBR = { add_treasury = { value = gdp multiply = -0.00008 } }
+		change_global_variable = { name = te_meaf46_forest add = te_meaf46_forest_change }
+		clamp_global_variable = { name = te_meaf46_forest min = 0 max = 100 }
+		c:GBR = { te_ecw_show_bar = { JE = je_te_meaf46_kenya BAR = te_meaf46_forest_bar VALUE = te_meaf46_forest } }
+		if = {
+			limit = { global_var:te_meaf46_forest <= 0 }
+			te_meaf46_end_emergency = { RESULT = 1 }
+			te_meaf46_send = { N = 84 EVENT = te_meaf46.84 TAG = GBR DAYS = 10 }
+		}
+		else_if = {
+			limit = {
+				global_var:te_meaf46_forest >= 90
+				NOT = { has_global_variable = te_meaf46_sent_85 }
+			}
+			te_meaf46_send = { N = 85 EVENT = te_meaf46.85 TAG = GBR DAYS = 5 }
+		}
+	}
+	# Kenya went another way
+	else_if = {
+		limit = {
+			has_global_variable = te_meaf46_forest
+			NOT = { has_global_variable = te_meaf46_kenya_result }
+		}
+		te_meaf46_end_emergency = { RESULT = 3 }
+	}
+}
+
+# Any scope
+te_meaf46_forest_by = {
+	change_global_variable = { name = te_meaf46_forest add = $BY$ }
+	clamp_global_variable = { name = te_meaf46_forest min = 1 max = 100 }
+}
+
+# Scope: Britain
+te_meaf46_begin_emergency = {
+	set_global_variable = { name = te_meaf46_forest value = $FOREST$ }
+	te_ecw_add_entry = { JE = je_te_meaf46_kenya }
+	every_scope_state = {
+		limit = { te_meaf46_is_kenya = yes }
+		add_modifier = { name = te_meaf46_emergency }
+	}
+}
+
+# Any scope
+te_meaf46_end_emergency = {
+	set_global_variable = { name = te_meaf46_kenya_result value = $RESULT$ }
+	s:STATE_KENYA = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_emergency } }
+	}
+	s:STATE_RIFT_VALLEY = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_emergency } }
+	}
+	debug_log = "TE_LATE_START Kenya: the emergency is over result=$RESULT$ [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- Tunisia and Morocco ----
+
+# Any scope, each month
+te_meaf46_maghreb_month = {
+	if = {
+		limit = {
+			game_date >= 1947.3.20
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_meaf46_sent_90 }
+			c:MOR ?= {
+				is_subject_of = c:FRA
+				is_revolutionary = no
+				ruler ?= { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+			}
+		}
+		te_meaf46_send = { N = 90 EVENT = te_meaf46.90 TAG = MOR DAYS = 9 }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.11.20
+			game_date < 1954.1.1
+			NOT = { has_global_variable = te_meaf46_sent_92 }
+			c:FRA ?= {
+				is_revolutionary = no
+				c:TUN ?= { is_subject_of = c:FRA }
+			}
+		}
+		te_meaf46_send = { N = 92 EVENT = te_meaf46.92 TAG = FRA DAYS = 14 }
+	}
+	if = {
+		limit = {
+			game_date >= 1952.11.20
+			game_date < 1954.6.1
+			NOT = { has_global_variable = te_meaf46_sent_93 }
+			c:TUN ?= {
+				is_subject_of = c:FRA
+				global_var:te_meaf46_tunis ?= 1
+				any_scope_character = { has_template = te_late_start_TUN_farhat_hached }
+			}
+		}
+		te_meaf46_send = { N = 93 EVENT = te_meaf46.93 TAG = TUN DAYS = 5 }
+	}
+	if = {
+		limit = {
+			game_date >= 1953.7.20
+			game_date < 1955.6.1
+			NOT = { has_global_variable = te_meaf46_sent_94 }
+			c:FRA ?= {
+				is_revolutionary = no
+				c:MOR ?= {
+					is_subject_of = c:FRA
+					ruler ?= { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+				}
+			}
+		}
+		te_meaf46_send = { N = 94 EVENT = te_meaf46.94 TAG = FRA DAYS = 18 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.6.20
+			game_date < 1956.2.1
+			NOT = { has_global_variable = te_meaf46_sent_95 }
+			c:FRA ?= {
+				is_revolutionary = no
+				global_var:te_meaf46_tunis ?= 1
+				c:TUN ?= { is_subject_of = c:FRA }
+			}
+		}
+		te_meaf46_send = { N = 95 EVENT = te_meaf46.95 TAG = FRA DAYS = 29 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.5.20
+			game_date < 1957.1.1
+			NOT = { has_global_variable = te_meaf46_sent_96 }
+			c:TUN ?= {
+				is_subject_of = c:FRA
+				global_var:te_meaf46_tunis ?= 3
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 96 EVENT = te_meaf46.96 TAG = TUN DAYS = 2 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.10.20
+			game_date < 1957.6.1
+			NOT = { has_global_variable = te_meaf46_sent_97 }
+			c:FRA ?= {
+				is_revolutionary = no
+				global_var:te_meaf46_morocco ?= 1
+				c:MOR ?= { is_subject_of = c:FRA }
+			}
+		}
+		te_meaf46_send = { N = 97 EVENT = te_meaf46.97 TAG = FRA DAYS = 5 }
+	}
+	if = {
+		limit = {
+			game_date >= 1952.1.20
+			NOT = { has_global_variable = te_meaf46_maghreb_opened }
+			te_meaf46_protectorates_stand = yes
+		}
+		set_global_variable = te_meaf46_maghreb_opened
+		c:FRA = { te_ecw_add_entry = { JE = je_te_meaf46_maghreb } }
+		c:MOR ?= {
+			if = {
+				limit = { is_subject_of = c:FRA }
+				te_ecw_add_entry = { JE = je_te_meaf46_maghreb }
+			}
+		}
+		c:TUN ?= {
+			if = {
+				limit = { is_subject_of = c:FRA }
+				te_ecw_add_entry = { JE = je_te_meaf46_maghreb }
+			}
+		}
+	}
+	if = {
+		limit = {
+			game_date >= 1956.2.20
+			game_date < 1959.1.1
+		}
+		te_meaf46_ask_about_maghreb = { DAYS = 10 }
+	}
+}
+
+# Any scope: the question about both, unless it is out, was put off or is answered
+te_meaf46_ask_about_maghreb = {
+	if = {
+		limit = {
+			te_meaf46_protectorates_stand = yes
+			c:FRA ?= { is_revolutionary = no }
+			NOT = { has_global_variable = te_meaf46_maghreb_asked }
+			NOT = { has_global_variable = te_meaf46_maghreb_later }
+			NOT = { has_global_variable = te_meaf46_settled_maghreb }
+		}
+		set_global_variable = { name = te_meaf46_maghreb_asked value = 1 days = 100 }
+		c:FRA = { trigger_event = { id = te_meaf46.98 days = $DAYS$ popup = yes } }
+	}
+}
+
+# Scope: Tunisia
+te_meaf46_hached_dies = {
+	random_scope_character = {
+		limit = { has_template = te_late_start_TUN_farhat_hached }
+		kill_character = yes # REVIEWED 2026-12-24: only Hached, while he lives, in the event that reports it
+	}
+}
+
+# Any scope. The Glaoui's candidate was an uncle of the Sultan's by marriage
+te_meaf46_exile_sultan = {
+	hidden_effect = {
+		c:MOR = {
+			random_scope_character = {
+				limit = { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+				save_scope_as = te_meaf46_exiled
+			}
+			create_character = {
+				template = te_meaf46_MOR_ben_arafa
+				on_created = { set_character_as_ruler = yes }
+			}
+			scope:te_meaf46_exiled ?= { exile_character_with_role_cleanup = yes }
+		}
+	}
+}
+
+# Any scope: home from Madagascar. If exile lost him, a new one is made from the same page
+te_meaf46_return_sultan = {
+	hidden_effect = {
+		random_character_in_exile_pool = {
+			limit = { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+			transfer_character = c:MOR
+		}
+		c:MOR = {
+			if = {
+				limit = { NOT = { any_scope_character = { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco } } }
+				create_character = { template = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+			}
+			te_ecw_seat_ruler = { WHO = te_late_start_MOR_sultan_mohammed_v_of_morocco }
+			if = {
+				limit = { ruler ?= { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco } }
+				debug_log = "TE_SELF_CHECK OK late_start_sultan_returns"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_sultan_returns (Mohammed V was brought back and doesn't rule Morocco)"
+			}
+		}
+	}
+}
+
+# ---- Algeria. FLN: algeria is its strength, algeria_patience France's, both 0 to 100 ----
+
+# Any scope, each month
+te_meaf46_algeria_month = {
+	if = {
+		limit = {
+			game_date >= 1947.8.25
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_meaf46_sent_110 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+			}
+		}
+		te_meaf46_send = { N = 110 EVENT = te_meaf46.110 TAG = FRA DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.3.20
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_meaf46_sent_111 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+				has_global_variable = te_meaf46_two_colleges
+			}
+		}
+		te_meaf46_send = { N = 111 EVENT = te_meaf46.111 TAG = FRA DAYS = 6 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.10.18
+			game_date < 1958.1.1
+			NOT = { has_global_variable = te_meaf46_sent_112 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+				has_global_variable = te_meaf46_alg_grievance
+			}
+		}
+		te_meaf46_send = { N = 112 EVENT = te_meaf46.112 TAG = FRA DAYS = 12 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.10.18
+			game_date < 1958.1.1
+			NOT = { has_global_variable = te_meaf46_sent_113 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+				NOT = { has_global_variable = te_meaf46_alg_grievance }
+				OR = {
+					has_global_variable = te_meaf46_honest_count
+					has_global_variable = te_meaf46_one_list
+				}
+			}
+		}
+		te_meaf46_send = { N = 113 EVENT = te_meaf46.113 TAG = FRA DAYS = 14 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.7.20
+			game_date < 1956.7.1
+			NOT = { has_global_variable = te_meaf46_sent_114 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 114 EVENT = te_meaf46.114 TAG = FRA DAYS = 6 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.1.20
+			game_date < 1957.6.1
+			NOT = { has_global_variable = te_meaf46_sent_115 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 115 EVENT = te_meaf46.115 TAG = FRA DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.10.10
+			game_date < 1957.12.1
+			NOT = { has_global_variable = te_meaf46_sent_116 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				c:MOR ?= { is_subject = no }
+				c:TUN ?= { is_subject = no }
+			}
+		}
+		te_meaf46_send = { N = 116 EVENT = te_meaf46.116 TAG = FRA DAYS = 2 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.12.28
+			game_date < 1958.4.1
+			NOT = { has_global_variable = te_meaf46_sent_117 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				global_var:te_meaf46_algeria >= 20
+			}
+		}
+		te_meaf46_send = { N = 117 EVENT = te_meaf46.117 TAG = FRA DAYS = 7 }
+	}
+	if = {
+		limit = {
+			game_date >= 1957.6.1
+			game_date < 1961.1.1
+			NOT = { has_global_variable = te_meaf46_sent_118 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				te_meaf46_sheltered = yes
+			}
+		}
+		te_meaf46_send = { N = 118 EVENT = te_meaf46.118 TAG = FRA DAYS = 16 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.12.1
+			game_date < 1960.1.1
+			NOT = { has_global_variable = te_meaf46_sent_121 }
+			c:EGY ?= {
+				te_meaf46_algeria_war = yes
+				is_subject = no
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 121 EVENT = te_meaf46.121 TAG = EGY DAYS = 20 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.6.1
+			game_date < 1963.1.1
+			NOT = { has_global_variable = te_meaf46_sent_120 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				NOT = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } }
+				te_meaf46_patience_low = yes
+			}
+		}
+		te_meaf46_send = { N = 120 EVENT = te_meaf46.120 TAG = FRA DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1959.8.20
+			game_date < 1962.1.1
+			NOT = { has_global_variable = te_meaf46_sent_122 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 122 EVENT = te_meaf46.122 TAG = FRA DAYS = 14 }
+	}
+	if = {
+		limit = {
+			game_date >= 1961.4.1
+			game_date < 1963.1.1
+			NOT = { has_global_variable = te_meaf46_sent_123 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				has_global_variable = te_meaf46_alg_choice
+				ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle }
+			}
+		}
+		te_meaf46_send = { N = 123 EVENT = te_meaf46.123 TAG = FRA DAYS = 2 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.1.1
+			game_date < 1967.1.1
+			NOT = { has_global_variable = te_meaf46_sent_125 }
+			global_var:te_meaf46_algeria_result ?= 1
+			c:ALD ?= {
+				is_subject = no
+				is_revolutionary = no
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+			}
+		}
+		te_meaf46_send = { N = 125 EVENT = te_meaf46.125 TAG = ALD DAYS = 60 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.1.1
+			game_date < 1967.1.1
+			NOT = { has_global_variable = te_meaf46_sent_126 }
+			global_var:te_meaf46_algeria_result ?= 1
+			c:FRA ?= {
+				c:ALD ?= { is_subject = no }
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 126 EVENT = te_meaf46.126 TAG = FRA DAYS = 25 }
+	}
+	if = {
+		limit = {
+			game_date >= 1958.2.20
+			game_date < 1959.6.1
+			NOT = { has_global_variable = te_meaf46_sent_128 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				has_global_variable = te_meaf46_alg_paras
+			}
+		}
+		te_meaf46_send = { N = 128 EVENT = te_meaf46.128 TAG = FRA DAYS = 9 }
+	}
+	if = {
+		limit = {
+			game_date >= 1958.1.20
+			game_date < 1960.6.1
+			NOT = { has_global_variable = te_meaf46_sent_130 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				c:TUN ?= {
+					is_subject = no
+					has_variable = te_meaf46_shelters
+				}
+			}
+		}
+		te_meaf46_send = { N = 130 EVENT = te_meaf46.130 TAG = FRA DAYS = 9 }
+	}
+	if = {
+		limit = { te_meaf46_algeria_war = yes }
+		c:FRA = { add_treasury = { value = gdp multiply = te_meaf46_algeria_cost } }
+		change_global_variable = { name = te_meaf46_algeria add = te_meaf46_algeria_change }
+		clamp_global_variable = { name = te_meaf46_algeria min = 0 max = 100 }
+		change_global_variable = { name = te_meaf46_algeria_patience add = te_meaf46_patience_change }
+		clamp_global_variable = { name = te_meaf46_algeria_patience min = 0 max = 100 }
+		c:FRA = {
+			te_ecw_show_bar = { JE = je_te_meaf46_algeria BAR = te_meaf46_algeria_bar VALUE = te_meaf46_algeria }
+			te_ecw_show_bar = { JE = je_te_meaf46_algeria BAR = te_meaf46_patience_bar VALUE = te_meaf46_algeria_patience }
+		}
+		debug_log = "TE_LATE_START Algeria strength=[GetGlobalVariable('te_meaf46_algeria').GetValue|1] patience=[GetGlobalVariable('te_meaf46_algeria_patience').GetValue|1] [TimeKeeper.GetCurrentDate.GetString]"
+		te_meaf46_ask_neighbor = { TAG = TUN }
+		te_meaf46_ask_neighbor = { TAG = MOR }
+		if = {
+			limit = { global_var:te_meaf46_algeria <= 0 }
+			te_meaf46_end_algeria = { RESULT = 3 }
+			te_meaf46_send = { N = 127 EVENT = te_meaf46.127 TAG = FRA DAYS = 10 }
+		}
+		else_if = {
+			limit = {
+				global_var:te_meaf46_algeria >= 95
+				NOT = { has_global_variable = te_meaf46_sent_129 }
+				NOT = { has_global_variable = te_meaf46_sent_124 }
+			}
+			te_meaf46_send = { N = 129 EVENT = te_meaf46.129 TAG = FRA DAYS = 5 }
+		}
+		else_if = {
+			limit = { te_meaf46_talks_due = yes }
+			te_meaf46_ask_about_algeria = yes
+		}
+	}
+	# France lost Algeria another way, or a player released it
+	else_if = {
+		limit = {
+			has_global_variable = te_meaf46_algeria
+			NOT = { has_global_variable = te_meaf46_algeria_result }
+		}
+		te_meaf46_end_algeria = { RESULT = 5 }
+	}
+}
+
+# Any scope
+te_meaf46_fln_by = {
+	change_global_variable = { name = te_meaf46_algeria add = $BY$ }
+	clamp_global_variable = { name = te_meaf46_algeria min = 1 max = 100 }
+}
+
+# Any scope
+te_meaf46_patience_by = {
+	change_global_variable = { name = te_meaf46_algeria_patience add = $BY$ }
+	clamp_global_variable = { name = te_meaf46_algeria_patience min = 0 max = 100 }
+}
+
+# Scope: France. A country tired by the war in Indochina has less patience for the next one
+te_meaf46_begin_algeria = {
+	set_global_variable = { name = te_meaf46_algeria value = $STRENGTH$ }
+	set_global_variable = { name = te_meaf46_algeria_patience value = 100 }
+	if = {
+		limit = { NOT = { has_global_variable = te_vietnam_end } }
+		set_global_variable = { name = te_meaf46_algeria_patience value = 85 }
+	}
+	set_global_variable = { name = te_meaf46_algeria_young value = 1 days = 365 }
+	te_ecw_add_entry = { JE = je_te_meaf46_algeria }
+	every_scope_state = {
+		limit = { te_meaf46_is_algeria = yes }
+		add_modifier = { name = te_meaf46_war_without_a_name }
+	}
+}
+
+# Any scope. RESULT 1 independent, 2 divided, 3 the FLN beaten, 4 home rule, 5 another way, 6 independent without a war
+te_meaf46_end_algeria = {
+	set_global_variable = { name = te_meaf46_algeria_result value = $RESULT$ }
+	s:STATE_ALGIERS = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_ORAN = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_CONSTANTINE = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_SAHARA = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_EAST_SAHARA = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	c:FRA ?= { te_ecw_drop_modifier = { NAME = te_meaf46_called_up } }
+	debug_log = "TE_LATE_START Algeria closed result=$RESULT$ [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope: the FLN's army asks TAG, once it is independent, for camps
+te_meaf46_ask_neighbor = {
+	if = {
+		limit = {
+			game_date >= 1956.4.1
+			NOT = { has_global_variable = te_meaf46_sent_119_$TAG$ }
+			c:$TAG$ ?= {
+				is_subject = no
+				is_revolutionary = no
+			}
+		}
+		set_global_variable = te_meaf46_sent_119_$TAG$
+		c:$TAG$ = { trigger_event = { id = te_meaf46.119 days = 20 popup = yes } }
+	}
+}
+
+# Scope: Tunisia or Morocco
+te_meaf46_shelter = {
+	set_variable = te_meaf46_shelters
+}
+
+# Any scope. France's great offensives, planned by General Challe, ran from February 1959 to the spring of 1960
+te_meaf46_alg_offensive = {
+	set_global_variable = { name = te_meaf46_alg_offensive_runs value = 1 days = 660 }
+}
+
+# Scope: France. te_meaf46.141 seats him again once the law has picked a president of its own
+te_meaf46_call_de_gaulle = {
+	ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+	hidden_effect = {
+		# Ends the entry about the Fourth Republic, if it still runs (te_amer46_effects.txt)
+		set_global_variable = { name = te_amer46_degaulle value = 3 }
+		te_meaf46_seat_de_gaulle = yes
+		trigger_event = { id = te_meaf46.141 days = 3 }
+	}
+}
+
+# Scope: France
+te_meaf46_seat_de_gaulle = {
+	if = {
+		limit = { any_scope_character = { has_template = te_late_start_FRA_charles_de_gaulle } }
+		te_ecw_seat_ruler = { WHO = te_late_start_FRA_charles_de_gaulle }
+	}
+	else = {
+		te_meaf46_seat_new = { WHO = te_late_start_FRA_charles_de_gaulle }
+	}
+}
+
+# Any scope: the talks, sooner or later
+te_meaf46_ask_about_algeria = {
+	te_meaf46_send = { N = 124 EVENT = te_meaf46.124 TAG = FRA DAYS = 10 }
+}
+
+# Any scope: no talks for 400 days
+te_meaf46_break_off_talks = {
+	te_ecw_forget = { NAME = te_meaf46_sent_124 }
+	set_global_variable = { name = te_meaf46_alg_talks_off value = 1 days = 400 }
+}
+
+# Scope: France. The base at Mers el-Kébir for fifteen years, and the oil if the FLN is not too strong to refuse it
+te_meaf46_evian_terms = {
+	add_modifier = { name = te_meaf46_mers_el_kebir months = 120 }
+	if = {
+		limit = { global_var:te_meaf46_algeria < 60 }
+		add_modifier = { name = te_meaf46_oil_of_the_sahara months = 108 }
+	}
+}
+
+# Scope: France. Algeria becomes a country, from the state SEAT and whatever te_meaf46_goes_to_algeria names
+te_meaf46_found_algeria = {
+	if = {
+		limit = { NOT = { exists = c:ALD } }
+		create_country = {
+			tag = ALD
+			origin = ROOT
+			state = s:$SEAT$.region_state:FRA
+			on_created = { set_country_type = recognized }
+		}
+	}
+	hidden_effect = {
+		every_scope_state = {
+			limit = { te_meaf46_goes_to_algeria = yes }
+			set_state_owner = c:ALD
+		}
+		c:ALD ?= {
+			every_scope_state = { set_state_type = incorporated }
+			trigger_event = { id = te_late_start.34 days = 1 }
+		}
+	}
+}
+
+# Scope: France. SHARE of the settlers goes to France at once (the main mod's decol_settler_exodus), and the rest
+# may follow (decolonization_events.23). RESULT as in te_meaf46_end_algeria
+te_meaf46_algeria_leaves = {
+	te_meaf46_end_algeria = { RESULT = $RESULT$ }
+	te_meaf46_found_algeria = { SEAT = STATE_ALGIERS }
+	te_meaf46_algeria_free = { SHARE = $SHARE$ }
+	te_meaf46_houses = { STATE = STATE_ALGIERS TAG = ALD LEVELS = 5 }
+}
+
+# Scope: France. The coast from Oran to Algiers and the Sahara behind it stay French
+te_meaf46_algeria_divided = {
+	te_meaf46_end_algeria = { RESULT = 2 }
+	te_meaf46_found_algeria = { SEAT = STATE_CONSTANTINE }
+	te_meaf46_algeria_free = { SHARE = te_meaf46_exodus_share }
+	te_meaf46_houses = { STATE = STATE_CONSTANTINE TAG = ALD LEVELS = 2 }
+	c:ALD ?= { te_meaf46_seat_new = { WHO = te_meaf46_ALD_benyoucef_ben_khedda } }
+	every_scope_state = {
+		limit = { te_meaf46_is_algeria = yes }
+		add_radicals_in_state = { value = 0.4 }
+	}
+}
+
+# Scope: France. A republic of its own under our protection, as the main mod's home rule is (decol_home_rule)
+te_meaf46_algeria_home_rule = {
+	te_meaf46_end_algeria = { RESULT = 4 }
+	te_meaf46_found_algeria = { SEAT = STATE_ALGIERS }
+	if = {
+		limit = { c:ALD ?= { is_subject = no } }
+		create_diplomatic_pact = {
+			country = c:ALD
+			type = protectorate
+		}
+	}
+	c:ALD ?= { te_meaf46_seat_new = { WHO = te_meaf46_ALD_ferhat_abbas } }
+}
+
+# Scope: France
+te_meaf46_algeria_free = {
+	hidden_effect = {
+		save_scope_as = decolonizing_parent
+		c:ALD ?= {
+			save_scope_as = decolonized_new_country
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			decol_mark_former_colony = { OVERLORD = c:FRA }
+			decol_settler_exodus = { SHARE = $SHARE$ }
+			if = {
+				limit = {
+					OR = {
+						global_var:te_meaf46_algeria_result ?= 1
+						global_var:te_meaf46_algeria_result ?= 2
+					}
+				}
+				te_meaf46_others_leave = { CULTURE = sephardic }
+				te_meaf46_others_leave = { CULTURE = spanish }
+			}
+			trigger_event = { id = te_meaf46.140 days = 30 }
+		}
+		debug_log = "TE_LATE_START ALD independent [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: Algeria. Its Jews and Spaniards had been French citizens for generations and left with the settlers
+te_meaf46_others_leave = {
+	every_scope_state = {
+		cu:$CULTURE$ = { save_temporary_scope_as = curr_culture }
+		set_local_variable = { name = te_rf_have value = te_meaf46_people_here }
+		if = {
+			limit = { local_var:te_rf_have >= 1000 }
+			te_meaf46_move = { WHERE = c:FRA.capital PEOPLE = te_meaf46_most_of_them }
+		}
+	}
+}
+
+# Scope: France. Families counted in
+te_meaf46_harkis_come = {
+	hidden_effect = {
+		cu:maghrebi = { save_temporary_scope_as = curr_culture }
+		s:STATE_ALGIERS.region_state:ALD ?= {
+			set_local_variable = { name = te_rf_have value = te_meaf46_people_here }
+			te_meaf46_move = { WHERE = c:FRA.capital PEOPLE = $PEOPLE$ }
+		}
+	}
+}

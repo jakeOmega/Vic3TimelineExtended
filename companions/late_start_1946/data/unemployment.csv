@@ -1,0 +1,11 @@
+tag,idle,newcomers,sources,note
+HND,4,0,india_unemployed;india_farm_work,"India's planners counted 5.3 million without work in 1956, 3.5% of the workers and half of them in towns. A survey of 1956 and 1957 that also counted people who had given up looking found 6% in villages and 7% in towns. Most of the slack was on the farms, where work lasted three or four months a year for four in five: those are peasants here"
+CHI,4,0,china_unemployed,"4.74 million in the towns in 1949, 23.6% of the workers there and some 2.6% of all workers, of whom there were about 181 million (from memory). The same for both Chinas, with a little more in the war years"
+PCN,3,0,china_unemployed,"As for the Nationalists, less for having few cities"
+JAP,3,0,unemployed_1947,"370,000 counted in 1947, about 1% of the workers, after 4 million were feared in November 1945. Soldiers and settlers coming home went to their families' farms"
+GUK,5,1190,unemployed_1947;german_unemployed;unemployed_1945,"About 5% of employees registered in 1947, and 592,000 in the three zones, 3% of everybody at work, because wages bought so little that few looked for a job. It was 8% in 1949 and 12% at the worst, in February 1950. The newcomers get land too: they were put up on farms"
+GUS,5,1475,unemployed_1947;german_unemployed;unemployed_1945,As in the British zone. In December 1945 22% of the zone's workers were registered without work
+GFR,4,0,unemployed_1947;german_unemployed,"As in the British zone, with hardly any expellees until 1949"
+GSV,4,1811,,An estimate. The occupiers ordered everybody to register for work
+USA,4,0,us_labor_force,3.9% in 1946 and 1947 and 5.5% in 1954. In the game nearly everybody without a job takes up a small farm instead
+ITA,8,0,unemployed_1947,"1.6 million counted in 1947 and 1.8 million in 1948, about 8% of the workers. The key is the one source here with those years by country; not looked up again for this row"

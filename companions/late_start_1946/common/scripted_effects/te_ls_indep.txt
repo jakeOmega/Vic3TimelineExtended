@@ -1,0 +1,485 @@
+﻿# The independence dates of 1946 to 1948 (events/te_ls_indep_events.txt). Global variables, TAG being PHI, EOT, BUR or CEY:
+#   te_ls_indep_asked_TAG     the question is out (150 days, so one that nobody could answer is asked again)
+#   te_ls_indep_later_TAG     put off for two years
+#   te_ls_indep_put_off_TAG   it was put off once, and can't be again
+#   te_ls_indep_freed_TAG     its overlord let it go when asked
+#   te_ls_indep_settled_TAG   answered for good
+#   te_ls_indep_date_BUR      Britain has agreed to Burma's independence and Burma writes its constitution
+#   te_ls_indep_new_TAG       free for less than two months: what follows waits
+
+# Any scope: puts the question about TAG, FROM's subject, to TO
+te_ls_indep_ask = {
+	if = {
+		limit = {
+			te_ls_indep_open = { TAG = $TAG$ FROM = $FROM$ }
+			NOT = { has_global_variable = te_ls_indep_asked_$TAG$ }
+		}
+		set_global_variable = { name = te_ls_indep_asked_$TAG$ value = yes days = 150 }
+		c:$TO$ = { trigger_event = { id = $EVENT$ days = $DAYS$ popup = yes } }
+	}
+}
+
+# Any scope, monthly once the day has come
+te_ls_indep_due = {
+	if = {
+		limit = { NOT = { has_global_variable = te_ls_indep_checked_$TAG$ } }
+		set_global_variable = te_ls_indep_checked_$TAG$
+		if = {
+			limit = {
+				OR = {
+					te_ls_indep_open = { TAG = $TAG$ FROM = $FROM$ }
+					has_global_variable = te_ls_indep_settled_$TAG$
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_independence_$TAG$"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_independence_$TAG$ ($TAG$ was no longer $FROM$'s when its date came. Fine if a player, a war or the United Nations freed it; otherwise find what did: the colonial empire review logs decol_ai_review freed)"
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_ls_indep_later_$TAG$ } }
+		te_ls_indep_ask = { TAG = $TAG$ FROM = $FROM$ TO = $TO$ EVENT = $EVENT$ DAYS = $DAYS$ }
+	}
+}
+
+# Any scope: the date is brought forward by a button or at the subject's request
+te_ls_indep_ask_now = {
+	if = {
+		limit = { c:PHI ?= $WHO$ }
+		te_ls_indep_ask = { TAG = PHI FROM = USA TO = USA EVENT = te_ls_indep.1 DAYS = 1 }
+	}
+	else_if = {
+		limit = { c:EOT ?= $WHO$ }
+		te_ls_indep_ask = { TAG = EOT FROM = GBR TO = GBR EVENT = te_ls_indep.4 DAYS = 1 }
+	}
+	else_if = {
+		limit = {
+			c:BUR ?= $WHO$
+			has_global_variable = te_ls_indep_date_BUR
+		}
+		te_ls_indep_ask = { TAG = BUR FROM = GBR TO = BUR EVENT = te_ls_indep.10 DAYS = 1 }
+	}
+	else_if = {
+		limit = { c:BUR ?= $WHO$ }
+		te_ls_indep_ask = { TAG = BUR FROM = GBR TO = GBR EVENT = te_ls_indep.6 DAYS = 1 }
+	}
+	else_if = {
+		limit = { c:CEY ?= $WHO$ }
+		te_ls_indep_ask = { TAG = CEY FROM = GBR TO = GBR EVENT = te_ls_indep.12 DAYS = 1 }
+	}
+}
+
+# Any scope: answered for good
+te_ls_indep_settle = {
+	hidden_effect = {
+		set_global_variable = te_ls_indep_settled_$TAG$
+		set_global_variable = { name = te_ls_indep_new_$TAG$ value = yes days = 60 }
+	}
+}
+
+# Any scope: TAG becomes independent of FROM
+te_ls_indep_free = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { is_direct_subject_of = c:$FROM$ }
+			decol_mark_former_colony = { OVERLORD = c:$FROM$ }
+			make_independent = yes
+		}
+		set_country_type = recognized
+	}
+	hidden_effect = {
+		c:$FROM$ ?= {
+			if = {
+				limit = { has_journal_entry = je_colonial_empire }
+				decol_record_chosen_release = yes
+			}
+			# The new country's own ruler, and the treaty if one was promised
+			trigger_event = { id = te_ls_indep.20 days = 2 }
+		}
+		set_global_variable = te_ls_indep_freed_$TAG$
+		debug_log = "TE_LATE_START $TAG$ independent [TimeKeeper.GetCurrentDate.GetString]"
+	}
+	te_ls_indep_settle = { TAG = $TAG$ }
+}
+
+# Country scope (a colony): a dominion like Canada, with a cabinet of its own under the king
+te_ls_indep_dominion = {
+	custom_tooltip = te_ls_indep_dominion_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { is_subject_type = subject_type_dominion } }
+			change_subject_type = subject_type_dominion
+		}
+		te_late_start_statute_of_westminster = yes
+		te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law_2 }
+	}
+}
+
+# Country scope (the overlord): the question comes back in two years
+te_ls_indep_put_off = {
+	custom_tooltip = te_ls_indep_put_off_tt
+	hidden_effect = {
+		set_global_variable = te_ls_indep_put_off_$TAG$
+		set_global_variable = { name = te_ls_indep_later_$TAG$ value = yes days = 730 }
+		c:$TAG$ = {
+			set_variable = { name = te_ls_indep_answer value = 2 days = 150 }
+			trigger_event = { id = te_ls_indep.16 days = 1 popup = yes }
+		}
+	}
+	change_relations = { country = c:$TAG$ value = -30 }
+	c:$TAG$ = {
+		add_liberty_desire = 20
+		add_radicals = { value = large_radicals }
+	}
+}
+
+# Country scope (the overlord): the promise is withdrawn
+te_ls_indep_keep = {
+	custom_tooltip = te_ls_indep_keep_tt
+	te_ls_indep_settle = { TAG = $TAG$ }
+	hidden_effect = {
+		c:$TAG$ = {
+			set_variable = { name = te_ls_indep_answer value = 3 days = 150 }
+			trigger_event = { id = te_ls_indep.16 days = 1 popup = yes }
+		}
+	}
+	change_infamy = 5
+	change_relations = { country = c:$TAG$ value = -60 }
+	c:$TAG$ = {
+		add_liberty_desire = 40
+		add_radicals = { value = huge_radicals }
+	}
+}
+
+# Any scope: FROM pays TO a share of TO's yearly output
+te_ls_indep_grant = {
+	c:$FROM$ = { add_treasury = { value = c:$TO$.gdp multiply = $SHARE$ multiply = -1 } }
+	c:$TO$ = { add_treasury = { value = c:$TO$.gdp multiply = $SHARE$ } }
+}
+
+# Any scope: Britain's alliance with a country just freed, and its bases there
+te_ls_indep_british_treaty = {
+	if = {
+		limit = {
+			has_global_variable = te_ls_indep_treaty_$TAG$
+			exists = c:GBR
+			c:$TAG$ ?= {
+				is_subject = no
+				NOT = { has_war_with = c:GBR }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_dlc_feature = foreign_investment
+					has_dlc_feature = mp1_treaties
+				}
+			}
+			create_treaty = {
+				name = te_ls_indep_treaty_$TAG$
+				first_country = c:GBR
+				second_country = c:$TAG$
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = defensive_pact }
+					{ article = military_access source_country = c:$TAG$ target_country = c:GBR }
+				}
+			}
+		}
+		else = {
+			create_treaty = {
+				name = te_ls_indep_treaty_$TAG$
+				first_country = c:GBR
+				second_country = c:$TAG$
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = defensive_pact }
+				}
+			}
+		}
+	}
+	remove_global_variable = te_ls_indep_treaty_$TAG$
+}
+
+# Any scope: a free TAG is no longer headed by its British governor
+te_ls_indep_own_head = {
+	c:$TAG$ ?= {
+		if = {
+			limit = {
+				is_subject = no
+				ruler ?= { has_template = $GOVERNOR$ }
+			}
+			random_scope_character = {
+				limit = {
+					OR = {
+						has_variable = te_ls_indep_premier
+						has_template = $LEADER$
+					}
+				}
+				set_character_as_ruler = yes
+			}
+		}
+	}
+}
+
+# Country scope (the Philippines): the terms the United States Congress set in 1946
+te_ls_indep_american_terms = {
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		custom_tooltip = {
+			text = te_ls_indep_american_terms_tt
+			create_treaty = {
+				name = te_ls_indep_treaty_manila
+				first_country = c:USA
+				second_country = ROOT
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = defensive_pact }
+					{ article = military_access source_country = ROOT target_country = c:USA }
+					{ article = foreign_investment_rights source_country = ROOT target_country = c:USA }
+					{ article = trade_privilege source_country = ROOT target_country = c:USA }
+				}
+			}
+		}
+	}
+	else = { te_ls_indep_american_bases = yes }
+}
+
+te_ls_indep_american_bases = {
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		custom_tooltip = {
+			text = te_ls_indep_american_bases_tt
+			create_treaty = {
+				name = te_ls_indep_treaty_manila
+				first_country = c:USA
+				second_country = ROOT
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = defensive_pact }
+					{ article = military_access source_country = ROOT target_country = c:USA }
+				}
+			}
+		}
+	}
+	else = {
+		custom_tooltip = {
+			text = te_ls_indep_american_pact_tt
+			create_treaty = {
+				name = te_ls_indep_treaty_manila
+				first_country = c:USA
+				second_country = ROOT
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = defensive_pact }
+				}
+			}
+		}
+	}
+}
+
+# Country scope (Transjordan): the Arab League's founding members it knows best
+te_ls_indep_league_relations = {
+	if = {
+		limit = { exists = c:$TAG$ }
+		change_relations = { country = c:$TAG$ value = $VALUE$ }
+	}
+}
+
+# Country scope (Burma): the states the hill leaders spoke for
+te_ls_indep_hills_trust_us = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_SHAN_STATES
+				state_region = s:STATE_KACHIN
+			}
+		}
+		add_loyalists_in_state = { value = 0.15 }
+	}
+}
+
+te_ls_indep_hills_feel_cheated = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_SHAN_STATES
+				state_region = s:STATE_KACHIN
+			}
+		}
+		add_radicals_in_state = { value = 0.25 }
+	}
+}
+
+# Country scope (Burma): the council is shot at its table on a morning in July. Aung San is the only one of them the game has.
+te_ls_indep_shoot_council = {
+	random_scope_character = {
+		limit = { has_template = te_late_start_BUR_aung_san }
+		kill_character = yes # REVIEWED 2026-12-24: only with the event that reports it, and only while Aung San is alive
+	}
+}
+
+# Any scope, monthly until 1955
+te_ls_indep_month = {
+	if = {
+		limit = { game_date >= 1946.2.20 }
+		te_ls_indep_due = { TAG = EOT FROM = GBR TO = GBR EVENT = te_ls_indep.4 DAYS = 21 }
+	}
+	if = {
+		limit = { game_date >= 1946.6.20 }
+		te_ls_indep_due = { TAG = PHI FROM = USA TO = USA EVENT = te_ls_indep.1 DAYS = 3 }
+	}
+	# Burma is asked about twice: Britain whether it may go, then Burma how
+	if = {
+		limit = {
+			game_date >= 1946.12.20
+			NOT = { has_global_variable = te_ls_indep_date_BUR }
+		}
+		te_ls_indep_due = { TAG = BUR FROM = GBR TO = GBR EVENT = te_ls_indep.6 DAYS = 26 }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.12.20
+			has_global_variable = te_ls_indep_date_BUR
+		}
+		te_ls_indep_ask = { TAG = BUR FROM = GBR TO = BUR EVENT = te_ls_indep.10 DAYS = 3 }
+	}
+	if = {
+		limit = { game_date >= 1948.1.20 }
+		te_ls_indep_due = { TAG = CEY FROM = GBR TO = GBR EVENT = te_ls_indep.12 DAYS = 3 }
+	}
+	te_ls_indep_what_follows = yes
+}
+
+# Any scope: what the new governments face. Each is sent once, in the first month it fits, and not at all after its year.
+te_ls_indep_what_follows = {
+	if = {
+		limit = {
+			game_date >= 1946.8.20
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_ls_indep_sent_3 }
+			c:PHI ?= {
+				any_scope_state = { state_region = s:STATE_LUZON }
+				NOT = { has_law = law_type:law_council_republic }
+			}
+		}
+		set_global_variable = te_ls_indep_sent_3
+		c:PHI = { trigger_event = { id = te_ls_indep.3 days = 12 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.2.20
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_ls_indep_sent_2 }
+			NOT = { has_global_variable = te_ls_indep_new_PHI }
+			NOT = { has_global_variable = te_ls_indep_no_terms }
+			# The terms go with the independence that America gave, not with one won in a war
+			has_global_variable = te_ls_indep_freed_PHI
+			exists = c:USA
+			c:PHI ?= {
+				is_subject = no
+				NOT = { has_war_with = c:USA }
+				NOT = { te_late_start_has_american_pact = yes }
+			}
+		}
+		set_global_variable = te_ls_indep_sent_2
+		c:PHI = { trigger_event = { id = te_ls_indep.2 days = 10 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date >= 1946.4.20
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_ls_indep_sent_5 }
+			c:EOT ?= {
+				is_subject = no
+				has_law = law_type:law_monarchy
+				ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
+			}
+		}
+		set_global_variable = te_ls_indep_sent_5
+		c:EOT = { trigger_event = { id = te_ls_indep.5 days = 24 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.1.20
+			game_date < 1952.1.1
+			NOT = { has_global_variable = te_ls_indep_sent_7 }
+			c:BUR ?= {
+				te_ls_indep_burma_prepares = yes
+				any_scope_state = { state_region = s:STATE_SHAN_STATES }
+			}
+		}
+		set_global_variable = te_ls_indep_sent_7
+		c:BUR = { trigger_event = { id = te_ls_indep.7 days = 11 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.6.20
+			game_date < 1952.1.1
+			NOT = { has_global_variable = te_ls_indep_sent_8 }
+			c:BUR ?= {
+				te_ls_indep_burma_prepares = yes
+				te_ls_indep_has_aung_san = yes
+			}
+		}
+		set_global_variable = te_ls_indep_sent_8
+		c:BUR = { trigger_event = { id = te_ls_indep.8 days = 3 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date < 1953.1.1
+			has_global_variable = te_ls_indep_left_commonwealth
+			NOT = { has_global_variable = te_ls_indep_sent_11 }
+			NOT = { has_global_variable = te_ls_indep_new_BUR }
+			c:BUR ?= {
+				is_subject = no
+				NOT = { has_war_with = c:GBR }
+			}
+			exists = c:GBR
+		}
+		set_global_variable = te_ls_indep_sent_11
+		c:GBR = { trigger_event = { id = te_ls_indep.11 days = 5 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.7.20
+			game_date < 1954.1.1
+			NOT = { has_global_variable = te_ls_indep_sent_13 }
+			NOT = { has_global_variable = te_ls_indep_new_CEY }
+			c:CEY ?= { te_ls_indep_governs_itself = yes }
+		}
+		set_global_variable = te_ls_indep_sent_13
+		c:CEY = { trigger_event = { id = te_ls_indep.13 days = 19 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.12.20
+			game_date < 1954.1.1
+			NOT = { has_global_variable = te_ls_indep_sent_14 }
+			NOT = { has_global_variable = te_ls_indep_new_BUR }
+			c:BUR ?= {
+				te_ls_indep_governs_itself = yes
+				any_scope_state = { state_region = s:STATE_TENASSERIM }
+			}
+		}
+		set_global_variable = te_ls_indep_sent_14
+		c:BUR = { trigger_event = { id = te_ls_indep.14 days = 30 popup = yes } }
+	}
+}

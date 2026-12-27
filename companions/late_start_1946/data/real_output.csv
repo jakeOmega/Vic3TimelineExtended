@@ -1,0 +1,95 @@
+good,country,tags,1946,1947,unit,sources,estimate,note
+automobiles,World,,,5877665,vehicles,aaa_1948;gaz_ussr,,"The trade's own world total plus the Soviet Union, which it left out. No total was found for 1946, when America was still turning back from war work"
+automobiles,United States,USA,3089550,4797820,vehicles,aaa_1948,,
+automobiles,United Kingdom,GBR,,444945,vehicles,aaa_1948,,"219,162 cars in 1946 (Hansard, February 10, 1947); lorries not found"
+automobiles,Canada,CAN,171528,258015,vehicles,aaa_1948,,
+automobiles,France,FRA,96000,137523,vehicles,aaa_1948;treccani_cars,,
+automobiles,Soviet Union,RUS,102171,132968,vehicles,gaz_ussr,,
+automobiles,Italy,ITA,,43223,vehicles,aaa_1948,,
+automobiles,Germany,GUK;GUS;GFR;GSV,,21767,vehicles,aaa_1948,,The British and American zones only; the others made few
+automobiles,Czechoslovakia,CZH,,14604,vehicles,aaa_1948,,
+automobiles,Japan,JAP,,12268,vehicles,aaa_1948,,
+automobiles,Sweden,SWE,,9569,vehicles,aaa_1948,,
+steel,World,,115892,140125,thousand long tons,wb_benelux_steel,,Ingots and castings. The 1947 column was an estimate at the time
+steel,United States,USA,59467,75625,thousand long tons,wb_benelux_steel,,
+steel,Soviet Union,RUS,20000,22000,thousand long tons,wb_benelux_steel,,
+steel,United Kingdom,GBR,12695,12500,thousand long tons,wb_benelux_steel,,
+steel,France,FRA,4338,5725,thousand long tons,wb_benelux_steel,,
+steel,Germany,GUK;GUS;GFR;GSV,3230,4150,thousand long tons,wb_benelux_steel;wb_europe_steel,yes,"The four zones and the Saar, which lies in the French zone's Rhineland here. The Saar's 290 of 1946 is what the table's total leaves"
+steel,Belgium,BEL,2248,2675,thousand long tons,wb_benelux_steel,,
+steel,Canada,CAN,2088,2650,thousand long tons,wb_benelux_steel,,
+steel,Czechoslovakia,CZH,1645,2200,thousand long tons,wb_benelux_steel,,
+steel,India,HND,1296,1300,thousand long tons,wb_benelux_steel,,
+steel,Luxembourg,LUX,1273,1675,thousand long tons,wb_benelux_steel,,
+steel,Australia,AST,1256,1175,thousand long tons,wb_benelux_steel,,
+steel,Poland,POL,1200,1475,thousand long tons,wb_benelux_steel,,
+steel,Sweden,SWE,1183,1150,thousand long tons,wb_benelux_steel,,
+steel,Italy,ITA,1135,1700,thousand long tons,wb_benelux_steel,,
+steel,Spain,SPA,590,550,thousand long tons,wb_benelux_steel,,
+steel,Japan,JAP,552,850,thousand long tons,wb_benelux_steel,,
+coal,World,,9398.2,10559.6,terawatt-hours,owid_coal,,"By heat, so a tonne of brown coal counts for less than one of hard coal"
+coal,United States,USA,4052.8,4687.9,terawatt-hours,owid_coal,,
+coal,United Kingdom,GBR,1329.2,1380.3,terawatt-hours,owid_coal,,"With Nigeria and Malaya, which belong to it here"
+coal,Germany,GUK;GUS;GFR;GSV,819.8,954.4,terawatt-hours,owid_coal,,With the Saar
+coal,Soviet Union,RUS,919.1,1046.1,terawatt-hours,owid_coal,,
+coal,France,FRA,394.3,378.4,terawatt-hours,owid_coal,,
+coal,Poland,POL,314.8,401.6,terawatt-hours,owid_coal,,
+coal,India,HND,189.1,193.7,terawatt-hours,owid_coal,,With what became Pakistan
+coal,Belgium,BEL,170.2,182,terawatt-hours,owid_coal,,
+coal,Czechoslovakia,CZH,168.4,193,terawatt-hours,owid_coal,,
+coal,Japan,JAP,163.2,216.9,terawatt-hours,owid_coal,,
+coal,South Africa,SAF,159.1,158.4,terawatt-hours,owid_coal,,
+coal,Canada,CAN,137.5,124.2,terawatt-hours,owid_coal,,
+coal,Australia,AST,107.4,114.9,terawatt-hours,owid_coal,,
+coal,China,CHI;PCN;XIN,103.5,112.6,terawatt-hours,owid_coal,,With Taiwan. The wartime mines of Manchuria were stripped or idle
+coal,Spain,SPA,80.7,78.9,terawatt-hours,owid_coal,,
+coal,Netherlands,NET,69.2,83.7,terawatt-hours,owid_coal,,
+oil,World,,4354.2,4796.5,terawatt-hours,owid_oil,,
+oil,United States,USA,2725.2,2918.6,terawatt-hours,owid_oil,,
+oil,Venezuela,VNZ,647.8,724.7,terawatt-hours,owid_oil,,
+oil,Soviet Union,RUS,252.9,302.6,terawatt-hours,owid_oil,,
+oil,Iran,PER,226.8,238.6,terawatt-hours,owid_oil,,
+oil,Saudi Arabia,ARA,95.4,143,terawatt-hours,owid_oil,,
+oil,Mexico,MEX,81.9,93.7,terawatt-hours,owid_oil,,
+oil,Iraq,IRQ,54.4,54.7,terawatt-hours,owid_oil,,
+oil,Romania,ROM,48.8,44.3,terawatt-hours,owid_oil,,
+oil,United Kingdom,GBR,38.2,55.4,terawatt-hours,owid_oil,,"Nearly all Trinidad's, with Brunei coming back in 1947"
+oil,Colombia,CLM,36.1,40.2,terawatt-hours,owid_oil,,
+oil,Argentina,ARG,34.6,36.4,terawatt-hours,owid_oil,,
+oil,Peru,PEU,19.1,19.8,terawatt-hours,owid_oil,,
+oil,Indonesia,DEI;IDN,3.5,12.9,terawatt-hours,owid_oil,,
+electricity,World,,637.2,711.6,terawatt-hours,owid_power,,
+electricity,United States,USA,269.6,307.4,terawatt-hours,us_abstract_1950,,
+electricity,Soviet Union,RUS,47,54,terawatt-hours,ece_1948,,
+electricity,Canada,CAN,44.7,47.2,terawatt-hours,canada_yearbook_1952,,
+electricity,United Kingdom,GBR,42.6,46,terawatt-hours,owid_power,,
+electricity,Germany,GUK;GUS;GFR;GSV,36.4,41.7,terawatt-hours,ece_1948;ece_1949,yes,The 1948 survey counts only the public grid in the western zones. They are raised by what the 1949 survey found for 1948 with factories' own plants
+electricity,Japan,JAP,30,33,terawatt-hours,shashi_power,yes,From the power used (20.8 and 23.2) and an assumed loss of three tenths on the way
+electricity,France,FRA,23,25.5,terawatt-hours,ece_1948,yes,1946 is illegible in the scan: it is what Europe's total leaves
+electricity,Italy,ITA,16.4,19.3,terawatt-hours,ece_1948,,
+electricity,Sweden,SWE,14.1,13.5,terawatt-hours,ece_1948,,
+electricity,Norway,NOR,11.6,11.3,terawatt-hours,ece_1948,,
+electricity,Switzerland,SWI,10.1,9.8,terawatt-hours,ece_1948,,
+electricity,Belgium,BEL,6.2,7.2,terawatt-hours,ece_1948,,
+electricity,Poland,POL,5.7,6.6,terawatt-hours,ece_1948,,
+steamers,World,,2127,2104,thousand gross tons,us_abstract_1950;ece_1948,,"Merchant ships launched. Germany, Japan and the Soviet Union sent no returns, and warships are left out. The 1946 total counts barges, that of 1947 doesn't"
+steamers,United Kingdom,GBR,1127,1192,thousand gross tons,ece_1948;odt_ships_1949,,53% of the world's in 1946
+steamers,United States,USA,501,165,thousand gross tons,us_abstract_1950,,1946 is the end of the wartime program
+steamers,Sweden,SWE,,222,thousand gross tons,ece_1948,,
+steamers,France,FRA,,92,thousand gross tons,ece_1948,,
+steamers,Netherlands,NET,,88,thousand gross tons,ece_1948,,
+steamers,Italy,ITA,,62,thousand gross tons,ece_1948,,
+steamers,Denmark,DEN,,61,thousand gross tons,ece_1948,,
+steamers,Norway,NOR,,37,thousand gross tons,ece_1948,,
+grain,World,,556.5,,million tonnes,canada_yearbook_1948;usda_fcm,,"Wheat, rye, maize, barley, oats and rough rice. Millet and sorghum are left out, which understates China, India and Africa. The Soviet Union's part is its own figure in place of the American estimate, 16 million tonnes higher"
+grain,United States,USA,143.4,,million tonnes,canada_yearbook_1948;usda_fcm;usda_1948,,
+grain,China,CHI;PCN;XIN,86.1,,million tonnes,canada_yearbook_1948;usda_fcm,yes,Barley and oats are those of 1947
+grain,India,HND,56.2,,million tonnes,canada_yearbook_1948;usda_fcm,yes,"With what became Pakistan. Its rice is a little more than the 1,972 million bushels of 1947"
+grain,Soviet Union,RUS,39.6,,million tonnes,wiki_famine_1946,,The harvest of a drought and famine year
+grain,Canada,CAN,20.4,,million tonnes,canada_yearbook_1948;usda_fcm,,
+grain,Argentina,ARG,13.8,,million tonnes,canada_yearbook_1948;usda_fcm;usda_1948,yes,Barley and oats from memory of prewar crops
+grain,Japan,JAP,13,,million tonnes,canada_yearbook_1948;usda_fcm,yes,Rice a little under 1948's 576 million bushels; barley from 1947
+grain,France,FRA,12.4,,million tonnes,canada_yearbook_1948;usda_fcm,yes,"Rye, barley and oats from prewar and 1947"
+grain,Siam and Indochina,SIA;INC;VNM;LAO,8.1,,million tonnes,canada_yearbook_1948;usda_fcm,yes,"Rice. The Agriculture Department gives 547 million bushels with Burma, whose part is taken as 150"
+grain,Italy,ITA,9.6,,million tonnes,canada_yearbook_1948;usda_fcm,yes,
+grain,Brazil,BRZ,8,,million tonnes,canada_yearbook_1948;usda_fcm;usda_1948,yes,

@@ -1,0 +1,1296 @@
+{
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "de": "Chinesischer Bürgerkrieg"
+ },
+ "dp_te_china_1946_civil_war_desc": {
+  "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
+  "de": "Die Waffenruhe zwischen den beiden Regierungen Chinas ist zerbrochen. Jede beansprucht das Recht, das ganze Land zu regieren."
+ },
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "de": "Waffenruhe in China"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "de": "Bürgerkrieg"
+ },
+ "je_te_china_1946_truce_breaks_conclusion": {
+  "en": "The truce broke down, and the civil war began.",
+  "de": "Die Waffenruhe zerbrach, und der Bürgerkrieg begann."
+ },
+ "je_te_china_1946_truce_breaks_effect_tt": {
+  "en": "The Chinese Civil War begins, with a journal entry of its own.",
+  "de": "Der Chinesische Bürgerkrieg beginnt, mit einem eigenen Journaleintrag."
+ },
+ "je_te_china_1946_truce_breaks_tt": {
+  "en": "The two sides are at war",
+  "de": "Beide Seiten befinden sich im Krieg"
+ },
+ "je_te_china_1946_truce_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "de": "Eine der beiden Regierungen steht nicht mehr auf eigenen Füßen."
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "de": "Die Waffenruhe hält"
+ },
+ "je_te_china_1946_truce_lasts_conclusion": {
+  "en": "The truce lasted for five years without a settlement.",
+  "de": "Die Waffenruhe hielt fünf Jahre lang, ohne dass es zu einer Regelung kam."
+ },
+ "je_te_china_1946_truce_lasts_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its land and its claims.",
+  "de": "Nichts ist geregelt. Jede Seite behält ihr Land und ihre Ansprüche."
+ },
+ "je_te_china_1946_truce_lasts_tt": {
+  "en": "The truce still holds in January 1951",
+  "de": "Die Waffenruhe hält im Januar 1951 noch"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "de": "Eine Regierung"
+ },
+ "je_te_china_1946_truce_one_conclusion": {
+  "en": "The two sides formed one government.",
+  "de": "Beide Seiten haben eine gemeinsame Regierung gebildet."
+ },
+ "je_te_china_1946_truce_one_effect_tt": {
+  "en": "Communist China joins Nationalist China, and its land with it.",
+  "de": "Kommunistisches China schließt sich Nationalchina an, mitsamt seinem Land."
+ },
+ "je_te_china_1946_truce_one_tt": {
+  "en": "The Communists accept a Nationalist offer to share the government",
+  "de": "Die Kommunisten nehmen ein Angebot der Nationalisten an, die Regierung zu teilen"
+ },
+ "je_te_china_1946_truce_reason": {
+  "en": "On January 10, 1946, the Nationalist government and the Communists agreed to stop fighting. American, Nationalist and Communist officers travel together to the places where it goes on.\\n\\n#b Strain#! measures how close the truce is to failing. It changes every month and with the choices of both sides, and from July 1946 it rises faster unless the armies are merging. At 100, one side must decide whether to attack.\\n\\nThe truce also has a term. As it runs out, the Nationalists choose what follows: an attack, another year, a line between the two, or an offer to share the government if strain is 35 or lower.",
+  "de": "Am 10. Januar 1946 vereinbarten die nationalistische Regierung und die Kommunisten, die Kämpfe einzustellen. Amerikanische, nationalistische und kommunistische Offiziere reisen gemeinsam an die Orte, an denen sie weitergehen.\\n\\n#b Belastung#! misst, wie nahe die Waffenruhe dem Scheitern ist. Sie ändert sich jeden Monat und mit den Entscheidungen beider Seiten, und ab Juli 1946 steigt sie schneller, sofern die Armeen nicht verschmelzen. Bei 100 muss eine Seite entscheiden, ob sie angreift.\\n\\nDie Waffenruhe ist außerdem befristet. Läuft die Frist ab, wählen die Nationalisten, was folgt: ein Angriff, ein weiteres Jahr, eine Linie zwischen beiden oder das Angebot, die Regierung zu teilen, falls die Belastung 35 oder weniger beträgt."
+ },
+ "je_te_china_1946_truce_status": {
+  "en": "The truce holds, and the shooting has not stopped everywhere. Months left in its term: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!.",
+  "de": "Die Waffenruhe hält, doch nicht überall schweigen die Waffen. Verbleibende Monate der Frist: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!."
+ },
+ "je_te_china_1946_truce_status_attack": {
+  "en": "One side has ordered an attack. War will break out within days.",
+  "de": "Eine Seite hat einen Angriff befohlen. In wenigen Tagen bricht der Krieg aus."
+ },
+ "je_te_china_1946_truce_status_high": {
+  "en": "The truce is close to failing. Both armies are moving, and the truce teams are turned back at the lines.",
+  "de": "Die Waffenruhe steht kurz vor dem Scheitern. Beide Armeen sind in Bewegung, und die Waffenruhe-Kommissionen werden an den Linien abgewiesen."
+ },
+ "je_te_china_1946_truce_status_low": {
+  "en": "The truce holds along most of the line. The two sides have begun to talk about one government.",
+  "de": "Die Waffenruhe hält fast an der gesamten Linie. Beide Seiten haben begonnen, über eine gemeinsame Regierung zu sprechen."
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "de": "Zwei Länder"
+ },
+ "je_te_china_1946_truce_two_conclusion": {
+  "en": "The two sides agreed to be two countries.",
+  "de": "Beide Seiten haben sich darauf geeinigt, zwei Länder zu sein."
+ },
+ "je_te_china_1946_truce_two_effect_tt": {
+  "en": "Each side drops its claims on the other, and a five-year truce begins.",
+  "de": "Jede Seite gibt ihre Ansprüche auf die andere auf, und eine fünfjährige Waffenruhe beginnt."
+ },
+ "je_te_china_1946_truce_two_tt": {
+  "en": "Both sides accept a line between them",
+  "de": "Beide Seiten akzeptieren eine Linie zwischen sich"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "de": "Der Chinesische Bürgerkrieg"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "de": "Kein Sieger"
+ },
+ "je_te_china_1946_war_armistice_conclusion": {
+  "en": "The war ended without a winner.",
+  "de": "Der Krieg endete ohne Sieger."
+ },
+ "je_te_china_1946_war_armistice_effect_tt": {
+  "en": "Nothing is settled. Each side keeps its claims.",
+  "de": "Nichts ist geregelt. Jede Seite behält ihre Ansprüche."
+ },
+ "je_te_china_1946_war_armistice_tt": {
+  "en": "The war ends without a winner while neither army holds the other side's land",
+  "de": "Der Krieg endet ohne Sieger, während keine Armee Land der anderen Seite hält"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "de": "Die Kommunisten siegen"
+ },
+ "je_te_china_1946_war_communists_conclusion": {
+  "en": "The Communists won the civil war.",
+  "de": "Die Kommunisten haben den Bürgerkrieg gewonnen."
+ },
+ "je_te_china_1946_war_communists_effect_tt": {
+  "en": "Communist China takes all of China except Formosa. Without Formosa, the Nationalists are annexed.",
+  "de": "Kommunistisches China übernimmt ganz China außer Formosa. Ohne Formosa werden die Nationalisten annektiert."
+ },
+ "je_te_china_1946_war_communists_tt": {
+  "en": "The Nationalists are defeated",
+  "de": "Die Nationalisten sind besiegt"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "de": "Eine der beiden Regierungen steht nicht mehr auf eigenen Füßen."
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "de": "Die Nationalisten siegen"
+ },
+ "je_te_china_1946_war_nationalists_conclusion": {
+  "en": "The Nationalists won the civil war.",
+  "de": "Die Nationalisten haben den Bürgerkrieg gewonnen."
+ },
+ "je_te_china_1946_war_nationalists_effect_tt": {
+  "en": "Nationalist China annexes Communist China.",
+  "de": "Nationalchina annektiert Kommunistisches China."
+ },
+ "je_te_china_1946_war_nationalists_tt": {
+  "en": "The Communists are defeated",
+  "de": "Die Kommunisten sind besiegt"
+ },
+ "je_te_china_1946_war_reason": {
+  "en": "The Nationalists and the Communists are fighting for all of China.\\n\\nThe Nationalist armies hold more ground than they can guard. Their #b overstretch#! stands at #v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#! of 10 and rises by 1 every four months of war. Each point weakens their army and lowers the government's legitimacy. American aid and a smaller army reduce it.\\n\\nThe Communists draw recruits from the villages, which helps their army on the defense. While the Nationalists occupy less than #v 25%#! of their land, they also regain #v 10#! war support a month. Land reform and Soviet arms make it stronger on the attack.",
+  "de": "Nationalisten und Kommunisten kämpfen um ganz China.\\n\\nDie nationalistischen Armeen halten mehr Land, als sie bewachen können. Ihre #b Überdehnung#! liegt bei #v [GetGlobalVariable('te_china_1946_overstretch').GetValue|0]#! von 10 und steigt alle vier Kriegsmonate um 1. Jeder Punkt schwächt ihre Armee und senkt die Legitimität der Regierung. Amerikanische Hilfe und eine kleinere Armee verringern sie.\\n\\nDie Kommunisten ziehen Rekruten aus den Dörfern, was ihrer Armee in der Verteidigung hilft. Solange die Nationalisten weniger als #v 25%#! ihres Landes besetzt halten, gewinnen sie zudem #v 10#! Kriegswillen pro Monat zurück. Landreform und sowjetische Waffen machen sie im Angriff stärker."
+ },
+ "je_te_china_1946_war_status_communists_lose": {
+  "en": "The Nationalists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "de": "Nach #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! Kriegsmonaten haben die Nationalisten die Oberhand."
+ },
+ "je_te_china_1946_war_status_even": {
+  "en": "Neither side has gained much ground after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "de": "Nach #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! Kriegsmonaten hat keine Seite viel Boden gewonnen."
+ },
+ "je_te_china_1946_war_status_nationalists_lose": {
+  "en": "The Communists have the upper hand after #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! months of war.",
+  "de": "Nach #v [GetGlobalVariable('te_china_1946_war_months').GetValue|0]#! Kriegsmonaten haben die Kommunisten die Oberhand."
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "de": "Zwei Länder"
+ },
+ "je_te_china_1946_war_two_conclusion": {
+  "en": "A line across China divides the two sides.",
+  "de": "Eine Linie quer durch China trennt die beiden Seiten."
+ },
+ "je_te_china_1946_war_two_effect_tt": {
+  "en": "Each side keeps what its armies hold and drops its claims on the other. A five-year truce begins.",
+  "de": "Jede Seite behält, was ihre Armeen halten, und gibt ihre Ansprüche auf die andere auf. Eine fünfjährige Waffenruhe beginnt."
+ },
+ "je_te_china_1946_war_two_tt": {
+  "en": "Both sides accept the line their armies hold, or the war ends without a winner while one army holds the other side's land",
+  "de": "Beide Seiten akzeptieren die Linie, die ihre Armeen halten, oder der Krieg endet ohne Sieger, während eine Armee Land der anderen Seite hält"
+ },
+ "te_china_1946.1.a": {
+  "en": "Accept it, and let our own committee revise the details.",
+  "de": "Annehmen, und unser eigener Ausschuss überarbeitet die Einzelheiten."
+ },
+ "te_china_1946.1.b": {
+  "en": "Accept it as it stands. The country needs a government.",
+  "de": "Unverändert annehmen. Das Land braucht eine Regierung."
+ },
+ "te_china_1946.1.c": {
+  "en": "The party has governed since 1928. It will go on governing.",
+  "de": "Die Partei regiert seit 1928. Sie wird weiter regieren."
+ },
+ "te_china_1946.1.d": {
+  "en": "The Political Consultative Conference has finished its work. A State Council of forty would govern until a constitution is in force, and half its seats would go to other parties. A cabinet would answer to an elected parliament, and the provinces would write constitutions of their own. The Communists have accepted. Our own party's older members say the conference has given away what the party fought for.",
+  "de": "Die Politische Konsultativkonferenz hat ihre Arbeit beendet. Bis eine Verfassung in Kraft ist, würde ein Staatsrat von vierzig Mitgliedern regieren, und die Hälfte seiner Sitze ginge an andere Parteien. Ein Kabinett wäre einem gewählten Parlament verantwortlich, und die Provinzen würden sich eigene Verfassungen geben. Die Kommunisten haben angenommen. Die älteren Mitglieder unserer eigenen Partei sagen, die Konferenz habe preisgegeben, wofür die Partei gekämpft hat."
+ },
+ "te_china_1946.1.f": {
+  "en": "Remarks written down at a meeting of the party's central committee.\\n\\n\\\"The provinces will have constitutions. Then we shall have as many countries as provinces.\\\"\\n\\n\\\"My district has been taxed by three armies in eight years. They would accept a council of four hundred.\\\"\\n\\n\\\"Who counted the votes? I was in Chongqing the whole month and nobody asked me.\\\"\\n\\n\\\"Let the resolutions stand, and let the committee that drafts the constitution read them in the right spirit.\\\"",
+  "de": "Bemerkungen, notiert auf einer Sitzung des Zentralkomitees der Partei.\\n\\n„Die Provinzen bekommen Verfassungen. Dann haben wir so viele Länder wie Provinzen.“\\n\\n„Mein Bezirk ist in acht Jahren von drei Armeen besteuert worden. Die Leute nähmen auch einen Rat von vierhundert.“\\n\\n„Wer hat die Stimmen gezählt? Ich war den ganzen Monat in Chongqing, und niemand hat mich gefragt.“\\n\\n„Man lasse die Beschlüsse stehen und lasse den Ausschuss, der die Verfassung entwirft, sie im richtigen Geist lesen.“"
+ },
+ "te_china_1946.1.t": {
+  "en": "A Council of Forty",
+  "de": "Ein Rat der Vierzig"
+ },
+ "te_china_1946.10.a": {
+  "en": "We will keep the truce, but not give up the army.",
+  "de": "Wir halten die Waffenruhe, aber die Armee geben wir nicht her."
+ },
+ "te_china_1946.10.b": {
+  "en": "Accept. One government for one country.",
+  "de": "Annehmen. Eine Regierung für ein Land."
+ },
+ "te_china_1946.10.d": {
+  "en": "The Nationalists offer us a place in the government. We would have ministries, seats on the State Council and officers in a national army. In return our army and our governments in the villages would come under theirs. Some of us have waited for this since the war with Japan. Others remember 1927, when the last partnership ended with our members shot in the streets of Shanghai.",
+  "de": "Die Nationalisten bieten uns einen Platz in der Regierung an. Wir bekämen Ministerien, Sitze im Staatsrat und Offiziere in einer Nationalarmee. Dafür kämen unsere Armee und unsere Verwaltungen in den Dörfern unter die ihren. Manche von uns warten darauf seit dem Krieg gegen Japan. Andere erinnern sich an 1927, als die letzte Partnerschaft damit endete, dass unsere Mitglieder in den Straßen von Schanghai erschossen wurden."
+ },
+ "te_china_1946.10.f": {
+  "en": "I have packed for the capital twice. The first time my wife unpacked the bag, and the second time I did it myself. Here is what I would say if they asked me. In the city I could speak in the open, and print what I liked until somebody closed the press. Here I sleep in my boots, but nobody can close anything. My daughter is six and has never seen a tram. I would vote to go. I would also like to know who guards the house.",
+  "de": "Ich habe zweimal für die Hauptstadt gepackt. Beim ersten Mal hat meine Frau die Tasche ausgepackt, beim zweiten Mal ich selbst. Folgendes würde ich sagen, wenn man mich fragte. In der Stadt könnte ich offen reden und drucken, was mir gefällt, bis jemand die Presse schließt. Hier schlafe ich in Stiefeln, aber niemand kann irgendetwas schließen. Meine Tochter ist sechs und hat noch nie eine Straßenbahn gesehen. Ich würde dafür stimmen zu gehen. Ich wüsste auch gern, wer das Haus bewacht."
+ },
+ "te_china_1946.10.t": {
+  "en": "Seats in the Government",
+  "de": "Sitze in der Regierung"
+ },
+ "te_china_1946.11.a": {
+  "en": "Attack before they do.",
+  "de": "Angreifen, ehe sie es tun."
+ },
+ "te_china_1946.11.b": {
+  "en": "Order everyone back. We will not start this.",
+  "de": "Alle zurückbefehlen. Wir fangen nicht an."
+ },
+ "te_china_1946.11.d": {
+  "en": "The truce teams have stopped reporting. Our garrisons along the line are under fire, and in several places they fired first. [SCOPE.sCountry('te_china_other').GetName] accuses us of preparing an attack, and our intelligence officers say it is preparing its own. The general staff wants permission to move tonight. It is still possible to order everyone back ten kilometers and say so on the radio.",
+  "de": "Die Waffenruhe-Kommissionen melden sich nicht mehr. Unsere Garnisonen an der Linie liegen unter Feuer, und mancherorts haben sie zuerst geschossen. [SCOPE.sCountry('te_china_other').GetAltName('NOM')|U] wirft uns vor, einen Angriff vorzubereiten, und unsere Nachrichtenoffiziere sagen, dort werde selbst einer vorbereitet. Der Generalstab will die Erlaubnis, noch heute Nacht vorzurücken. Noch ist es möglich, alle zehn Kilometer zurückzubefehlen und das im Radio zu verkünden."
+ },
+ "te_china_1946.11.f": {
+  "en": "0410. Two companies crossing at the ford. Not ours.\\n0425. They say they are returning fire from the hill.\\n0440. Asked battalion who is on the hill. Battalion says nobody is on the hill.\\n0455. The truce officer wants a car. There is no car.\\n0510. The hill is on fire.\\n0530. Regiment asks for the time of the first shot, for the report. I have written 0400. The man before me had written 0350, about a different ford.",
+  "de": "0410. Zwei Kompanien setzen an der Furt über. Nicht unsere.\\n0425. Sie sagen, sie erwiderten Feuer vom Hügel.\\n0440. Beim Bataillon gefragt, wer auf dem Hügel ist. Bataillon sagt, niemand ist auf dem Hügel.\\n0455. Der Waffenruhe-Offizier will einen Wagen. Es gibt keinen Wagen.\\n0510. Der Hügel brennt.\\n0530. Regiment verlangt für den Bericht die Uhrzeit des ersten Schusses. Ich habe 0400 geschrieben. Mein Vorgänger hatte 0350 geschrieben, zu einer anderen Furt."
+ },
+ "te_china_1946.11.t": {
+  "en": "The Truce Fails",
+  "de": "Die Waffenruhe scheitert"
+ },
+ "te_china_1946.12.a": {
+  "en": "Send the truce team, and let both sides see its report.",
+  "de": "Die Kommission hinschicken und beide Seiten ihren Bericht sehen lassen."
+ },
+ "te_china_1946.12.b": {
+  "en": "Leave it to the officers on the spot.",
+  "de": "Es den Offizieren vor Ort überlassen."
+ },
+ "te_china_1946.12.c": {
+  "en": "Burn one of theirs.",
+  "de": "Einen von ihren verbrennen."
+ },
+ "te_china_1946.12.d": {
+  "en": "A supply train has been stopped and burned at a small station on the truce line. The guards were ours. [SCOPE.sCountry('te_china_other').GetName] says the train was carrying ammunition, which the truce forbids. We say it was carrying rice. The truce team is two days away by road, and the officers on the spot have guns trained on the other end of the platform.",
+  "de": "Auf einer kleinen Station an der Waffenruhelinie ist ein Versorgungszug angehalten und verbrannt worden. Die Wachmannschaft war unsere. [SCOPE.sCountry('te_china_other').GetAltName('NOM')|U] sagt, der Zug habe Munition geladen, was die Waffenruhe verbietet. Wir sagen, er hatte Reis geladen. Die Waffenruhe-Kommission ist zwei Tagesreisen auf der Straße entfernt, und die Offiziere vor Ort haben Gewehre auf das andere Ende des Bahnsteigs gerichtet."
+ },
+ "te_china_1946.12.f": {
+  "en": "Statement of the stationmaster. It was the evening goods train and it was eleven hours late, so it was the morning goods train. I put the signal up. Some men put it down. I put it up again, and one of them asked me politely to go and sit in the ticket office. From there I heard shouting, then shooting, then nothing. I did not see what was in the wagons. It burned blue at first. I would like to be paid for the signal lamp.",
+  "de": "Aussage des Stationsvorstehers. Es war der Abendgüterzug, und er hatte elf Stunden Verspätung, also war es der Morgengüterzug. Ich stellte das Signal auf Fahrt. Einige Männer stellten es zurück. Ich stellte es wieder auf Fahrt, und einer bat mich höflich, mich in den Fahrkartenschalter zu setzen. Von dort hörte ich Geschrei, dann Schüsse, dann nichts. Was in den Waggons war, habe ich nicht gesehen. Es brannte zuerst blau. Ich hätte gern die Signallampe ersetzt."
+ },
+ "te_china_1946.12.t": {
+  "en": "Shots at a Railway Town",
+  "de": "Schüsse in einer Bahnstadt"
+ },
+ "te_china_1946.13.a": {
+  "en": "Send them back to their barracks.",
+  "de": "Sie in die Kasernen zurückschicken."
+ },
+ "te_china_1946.13.b": {
+  "en": "Keep them where they are. We may need them.",
+  "de": "Sie lassen, wo sie sind. Wir könnten sie brauchen."
+ },
+ "te_china_1946.13.d": {
+  "en": "The attack will not take place. The orders were countermanded while the divisions were still on the roads, and both headquarters have agreed that the truce runs for another year. The front is quiet. Whole divisions are camped where they were told to stop, and the general staff asks what they are to do there.",
+  "de": "Der Angriff findet nicht statt. Die Befehle wurden widerrufen, während die Divisionen noch auf den Straßen waren, und beide Hauptquartiere haben vereinbart, dass die Waffenruhe ein weiteres Jahr gilt. An der Front ist es ruhig. Ganze Divisionen lagern dort, wo man sie haltmachen ließ, und der Generalstab fragt, was sie dort tun sollen."
+ },
+ "te_china_1946.13.f": {
+  "en": "The column had been walking for two nights when the order came to turn around. Nobody explained it. The cook had already thrown away the big pot, to go faster, and now sent two men back along the road to look for it. A sergeant sat down on a milestone and took his boots off for the first time since Tuesday. Toward morning it rained, and they lay under the trucks and listened to the drivers arguing over whose fuel it was.",
+  "de": "Die Kolonne war zwei Nächte marschiert, als der Befehl zum Umkehren kam. Niemand erklärte ihn. Der Koch hatte den großen Kessel schon weggeworfen, um schneller voranzukommen, und schickte nun zwei Mann die Straße zurück, ihn zu suchen. Ein Feldwebel setzte sich auf einen Meilenstein und zog zum ersten Mal seit Dienstag die Stiefel aus. Gegen Morgen regnete es, und sie lagen unter den Lastwagen und hörten den Fahrern zu, die stritten, wessen Benzin es gewesen sei."
+ },
+ "te_china_1946.13.t": {
+  "en": "The Attack Called Off",
+  "de": "Der Angriff wird abgeblasen"
+ },
+ "te_china_1946.2.a": {
+  "en": "Sign. The list of our units can wait.",
+  "de": "Unterzeichnen. Die Liste unserer Einheiten kann warten."
+ },
+ "te_china_1946.2.b": {
+  "en": "Sign, and send the first divisions to the joint camps.",
+  "de": "Unterzeichnen und die ersten Divisionen in die gemeinsamen Lager schicken."
+ },
+ "te_china_1946.2.c": {
+  "en": "An army that is handed over is a party that is handed over.",
+  "de": "Wer die Armee aus der Hand gibt, gibt die Partei aus der Hand."
+ },
+ "te_china_1946.2.d": {
+  "en": "An agreement on the armies is ready to sign. Within a year the government would cut its army to ninety divisions and we would cut ours to eighteen. Six months later there would be fifty and ten, mixed in the same army groups and wearing the same uniform. The American envoy wants a list of our units within three weeks.",
+  "de": "Ein Abkommen über die Armeen liegt unterschriftsreif vor. Binnen eines Jahres würde die Regierung ihre Armee auf neunzig Divisionen verringern und wir unsere auf achtzehn. Sechs Monate später wären es fünfzig und zehn, gemischt in denselben Heeresgruppen und in derselben Uniform. Der amerikanische Gesandte verlangt binnen drei Wochen eine Liste unserer Einheiten."
+ },
+ "te_china_1946.2.f": {
+  "en": "To all regional commanders. You will have heard that the army is to be reduced. Until you receive an order with today's cipher, the following applies. Units keep their present numbers and their present officers. Militia are not units and need not be reported. Rifles taken from the Japanese are to be counted, and the count sent here and nowhere else. If a truce team visits, give it tea, show it the parade ground, and note the questions it asks.",
+  "de": "An alle Regionalkommandeure. Ihr werdet gehört haben, dass die Armee verringert werden soll. Bis ein Befehl mit der Chiffre von heute eintrifft, gilt Folgendes. Die Einheiten behalten ihre jetzigen Nummern und ihre jetzigen Offiziere. Miliz ist keine Einheit und braucht nicht gemeldet zu werden. Die von den Japanern erbeuteten Gewehre sind zu zählen, und die Zahl ist hierher zu melden und nirgendwo sonst. Kommt eine Waffenruhe-Kommission, so gebt ihr Tee, zeigt ihr den Exerzierplatz und notiert, welche Fragen sie stellt."
+ },
+ "te_china_1946.2.t": {
+  "en": "Sixty Divisions",
+  "de": "Sechzig Divisionen"
+ },
+ "te_china_1946.20.a": {
+  "en": "Send the arms, and officers to count them.",
+  "de": "Die Waffen schicken, und Offiziere, die sie zählen."
+ },
+ "te_china_1946.20.b": {
+  "en": "No more. We cannot win this war for them.",
+  "de": "Nichts mehr. Diesen Krieg können wir nicht für sie gewinnen."
+ },
+ "te_china_1946.20.c": {
+  "en": "No arms. Tell them to look for a settlement.",
+  "de": "Keine Waffen. Sie sollen eine Regelung suchen."
+ },
+ "te_china_1946.20.d": {
+  "en": "The Nationalists have asked for arms, ammunition and credit to carry on their war. Our military mission reports that they lose equipment faster than we could ship it, and that some of it is captured with the crates unopened. Their friends in Washington say that a refusal would hand China to the Communists. The bill has to go forward this week or wait for the next session.",
+  "de": "Die Nationalisten haben um Waffen, Munition und Kredit gebeten, um ihren Krieg weiterzuführen. Unsere Militärmission berichtet, dass sie Ausrüstung schneller verlieren, als wir sie verschiffen könnten, und dass ein Teil davon in noch ungeöffneten Kisten erbeutet wird. Ihre Freunde in Washington sagen, eine Ablehnung würde China den Kommunisten ausliefern. Die Vorlage muss diese Woche eingebracht werden oder auf die nächste Sitzungsperiode warten."
+ },
+ "te_china_1946.20.f": {
+  "en": "\\\"You will hear that they are corrupt. Some are. You will hear that they are tired, and they have been at war longer than any of us. I was there. I saw a battalion hold a rail yard for nine days on rice and hot water. I also saw their pay arrive in a truck and leave in the colonel's car. If you vote for this bill, vote for people to go with it and count. If you vote against it, please do not tell me it is to save money.\\\"",
+  "de": "„Sie werden hören, sie seien korrupt. Manche sind es. Sie werden hören, sie seien müde, und sie sind länger im Krieg als jeder von uns. Ich war dort. Ich habe gesehen, wie ein Bataillon neun Tage lang bei Reis und heißem Wasser einen Güterbahnhof hielt. Ich habe auch gesehen, wie ihr Sold in einem Lastwagen ankam und im Wagen des Obersts wieder verschwand. Wenn Sie für diese Vorlage stimmen, dann stimmen Sie dafür, dass Leute mitfahren und nachzählen. Wenn Sie dagegen stimmen, sagen Sie mir bitte nicht, es geschehe, um Geld zu sparen.“"
+ },
+ "te_china_1946.20.t": {
+  "en": "The China Bill",
+  "de": "Die China-Vorlage"
+ },
+ "te_china_1946.21.a": {
+  "en": "Give them what they ask for, and say nothing.",
+  "de": "Ihnen geben, was sie verlangen, und nichts sagen."
+ },
+ "te_china_1946.21.b": {
+  "en": "Keep to the treaty. We deal with the government.",
+  "de": "Beim Vertrag bleiben. Wir verhandeln mit der Regierung."
+ },
+ "te_china_1946.21.c": {
+  "en": "Advise them to stop at the Yangtze.",
+  "de": "Ihnen raten, am Jangtse haltzumachen."
+ },
+ "te_china_1946.21.d": {
+  "en": "The Chinese Communists have sent a list: shells, locomotives, telephone wire, instructors. Our treaty is with the Nationalist government, and it promises them our support and nobody else. The staff points out that the depots are close to the border and that nobody would see the trains. The diplomats think a China divided at the Yangtze would be easier to live with than either side's victory.",
+  "de": "Die chinesischen Kommunisten haben eine Liste geschickt: Granaten, Lokomotiven, Telefondraht, Ausbilder. Unser Vertrag besteht mit der nationalistischen Regierung, und er verspricht ihr unsere Unterstützung und niemandem sonst. Der Stab weist darauf hin, dass die Depots nahe der Grenze liegen und niemand die Züge sehen würde. Die Diplomaten meinen, mit einem am Jangtse geteilten China ließe sich leichter leben als mit dem Sieg einer der beiden Seiten."
+ },
+ "te_china_1946.21.f": {
+  "en": "Report on talks with the Chinese delegation. They were shown the tractor works and the ballet. They praised both and asked about locomotives. At dinner they asked about locomotives again. I explained that we are bound by a treaty. The head of the delegation said they understood treaties, having been the subject of several. They asked whether locomotives that had been written off as scrap would fall under it. I promised to find out what we write off.",
+  "de": "Bericht über die Gespräche mit der chinesischen Delegation. Man zeigte ihr das Traktorenwerk und das Ballett. Sie lobte beides und fragte nach Lokomotiven. Beim Abendessen fragte sie wieder nach Lokomotiven. Ich erklärte, dass wir durch einen Vertrag gebunden sind. Der Leiter der Delegation sagte, sie verstünden etwas von Verträgen, da sie Gegenstand mehrerer gewesen seien. Sie fragten, ob als Schrott ausgemusterte Lokomotiven darunter fielen. Ich versprach herauszufinden, was wir ausmustern."
+ },
+ "te_china_1946.21.t": {
+  "en": "What the Comrades Ask For",
+  "de": "Was die Genossen verlangen"
+ },
+ "te_china_1946.22.a": {
+  "en": "Issue the new currency. Everyone hands in gold.",
+  "de": "Die neue Währung ausgeben. Jeder liefert sein Gold ab."
+ },
+ "te_china_1946.22.b": {
+  "en": "Disband the divisions we cannot pay.",
+  "de": "Die Divisionen auflösen, die wir nicht bezahlen können."
+ },
+ "te_china_1946.22.c": {
+  "en": "Keep printing. The war comes first.",
+  "de": "Weiterdrucken. Der Krieg geht vor."
+ },
+ "te_china_1946.22.d": {
+  "en": "The war costs far more than our taxes bring in, and the printing presses have made up the difference. Shopkeepers change their prices between morning and evening. Officials are paid by the sack, in rice, because their salaries are worth less by the time they reach the market. The finance ministry proposes a new currency backed by gold, which people would have to hand in. The army is asked whether it could manage with fewer divisions.",
+  "de": "Der Krieg kostet weit mehr, als unsere Steuern einbringen, und die Druckerpressen haben die Differenz ausgeglichen. Die Ladenbesitzer ändern ihre Preise zwischen Morgen und Abend. Beamte werden sackweise in Reis bezahlt, weil ihr Gehalt weniger wert ist, wenn sie auf dem Markt ankommen. Das Finanzministerium schlägt eine neue, durch Gold gedeckte Währung vor, wofür die Leute ihr Gold abliefern müssten. Die Armee wird gefragt, ob sie auch mit weniger Divisionen auskäme."
+ },
+ "te_china_1946.22.f": {
+  "en": "Market gate, prices of rice for one peck, chalked up by the same hand.\\n\\nEight o'clock: 41,000.\\nTen o'clock: 44,000.\\nNoon: 52,000. Noodles, no price, ask inside.\\nTwo o'clock: 52,000, teachers' coupons not accepted.\\nFour o'clock: 60,000 or one egg to seven cups.\\nFive o'clock: closed.\\nOn the shutter, in pencil: rice Thursday, bring a wheelbarrow for the money, not for the rice.",
+  "de": "Markttor, Preise für ein Peck Reis, von derselben Hand mit Kreide angeschrieben.\\n\\nAcht Uhr: 41.000.\\nZehn Uhr: 44.000.\\nMittag: 52.000. Nudeln, kein Preis, drinnen fragen.\\nZwei Uhr: 52.000, Lehrermarken werden nicht angenommen.\\nVier Uhr: 60.000 oder ein Ei für sieben Schalen.\\nFünf Uhr: geschlossen.\\nAuf dem Fensterladen, mit Bleistift: Donnerstag Reis, Schubkarre mitbringen, für das Geld, nicht für den Reis."
+ },
+ "te_china_1946.22.t": {
+  "en": "The Price of Rice",
+  "de": "Der Preis des Reises"
+ },
+ "te_china_1946.23.a": {
+  "en": "Give the garrison its terms, and take it in.",
+  "de": "Der Garnison ihre Bedingungen gewähren und sie aufnehmen."
+ },
+ "te_china_1946.23.b": {
+  "en": "Unconditional surrender, or we storm the city.",
+  "de": "Bedingungslose Kapitulation, oder wir stürmen die Stadt."
+ },
+ "te_china_1946.23.d": {
+  "en": "One of the enemy's garrisons is cut off in a large city, with little food and a great many civilians. Its general has sent a relative through the lines. The garrison would lay down its arms if the soldiers were taken into our army or sent home, and if the walls and the old quarters were left standing. Our commanders on the spot think they could take the city by storm.",
+  "de": "Eine Garnison des Feindes ist in einer großen Stadt abgeschnitten, mit wenig Verpflegung und sehr vielen Zivilisten. Ihr General hat einen Verwandten durch die Linien geschickt. Die Garnison würde die Waffen niederlegen, wenn die Soldaten in unsere Armee übernommen oder nach Hause geschickt würden und wenn die Mauern und die alten Viertel stehen blieben. Unsere Kommandeure vor Ort meinen, sie könnten die Stadt im Sturm nehmen."
+ },
+ "te_china_1946.23.f": {
+  "en": "Cousin. The letter is sewn into the quilt, so please do not wash it. You ask how we are. The professors have asked the general to spare the library, and the general has asked the professors whether they have any coal. We are eating the horses of the third squadron. The airfield is now on the old parade ground, and they cut down the trees for it. If your people mean what they said about the soldiers, tell the man who brings this. He is reliable and he likes sweets.",
+  "de": "Lieber Vetter. Der Brief ist in die Steppdecke eingenäht, also wasch sie bitte nicht. Du fragst, wie es uns geht. Die Professoren haben den General gebeten, die Bibliothek zu verschonen, und der General hat die Professoren gefragt, ob sie Kohle haben. Wir essen die Pferde der dritten Schwadron. Der Flugplatz liegt jetzt auf dem alten Exerzierplatz, und dafür haben sie die Bäume gefällt. Wenn deine Leute ernst meinen, was sie über die Soldaten sagten, dann sag es dem Mann, der dies überbringt. Er ist zuverlässig und mag Süßigkeiten."
+ },
+ "te_china_1946.23.t": {
+  "en": "Terms for a City",
+  "de": "Bedingungen für eine Stadt"
+ },
+ "te_china_1946.24.a": {
+  "en": "Fight on. No line, no terms.",
+  "de": "Weiterkämpfen. Keine Linie, keine Bedingungen."
+ },
+ "te_china_1946.24.b": {
+  "en": "Ask for a line between two countries.",
+  "de": "Um eine Linie zwischen zwei Ländern bitten."
+ },
+ "te_china_1946.24.c": {
+  "en": "Cross to Formosa with what we can carry.",
+  "de": "Mit allem, was wir tragen können, nach Formosa übersetzen."
+ },
+ "te_china_1946.24.d": {
+  "en": "The war is not being won. The general staff has marked on the map what can still be held, and the member for finance has marked what can still be paid for. They are not the same places. Some in the government want to ask [SCOPE.sCountry('te_china_other').GetName] for a line between two countries while there is something to put on our side of it. Others say that whoever asks first will have no army left by the time the answer comes.",
+  "de": "Der Krieg wird nicht gewonnen. Der Generalstab hat auf der Karte markiert, was noch zu halten ist, und das Mitglied für Finanzen hat markiert, was noch zu bezahlen ist. Es sind nicht dieselben Orte. Manche in der Regierung wollen [SCOPE.sCountry('te_china_other').GetAltName('AKK')] um eine Linie zwischen zwei Ländern bitten, solange es noch etwas gibt, das auf unsere Seite davon fällt. Andere sagen, wer zuerst fragt, habe keine Armee mehr, wenn die Antwort kommt."
+ },
+ "te_china_1946.24.f": {
+  "en": "The packing began on the second floor. The clerks were told it was a routine inventory. By noon the corridor was full of crates marked with numbers, and by three they had run out of numbers and were using the names of flowers. Somebody had to decide about the portraits. Somebody else came with a list of families and a list of seats on aircraft, and sat for some time with the two sheets side by side. Downstairs the switchboard was still putting calls through.",
+  "de": "Das Packen begann im zweiten Stock. Den Schreibern sagte man, es sei eine gewöhnliche Bestandsaufnahme. Gegen Mittag stand der Gang voller Kisten mit Nummern, und um drei waren die Nummern aufgebraucht, und man nahm Blumennamen. Jemand musste über die Porträts entscheiden. Jemand anderes kam mit einer Liste von Familien und einer Liste der Sitzplätze in Flugzeugen und saß eine Weile da, die beiden Blätter nebeneinander. Unten stellte die Vermittlung noch immer Gespräche durch."
+ },
+ "te_china_1946.24.t": {
+  "en": "What Can Still Be Held",
+  "de": "Was noch zu halten ist"
+ },
+ "te_china_1946.25.a": {
+  "en": "Refuse. We finish this.",
+  "de": "Ablehnen. Wir bringen das zu Ende."
+ },
+ "te_china_1946.25.b": {
+  "en": "Accept. The war stops where we stand.",
+  "de": "Annehmen. Der Krieg endet, wo wir stehen."
+ },
+ "te_china_1946.25.d": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] has asked for terms. The war would stop where the armies stand today, and there would be two countries with a border between them. Our army is tired, but it has not been beaten. The commanders are divided. Some want to finish the war and some would be glad to go home. Several foreign embassies have said that they would welcome a line.",
+  "de": "[SCOPE.sCountry('te_china_other').GetAltName('NOM')|U] hat um Bedingungen gebeten. Der Krieg würde dort enden, wo die Armeen heute stehen, und es gäbe zwei Länder mit einer Grenze dazwischen. Unsere Armee ist müde, aber nicht geschlagen. Die Kommandeure sind uneins. Manche wollen den Krieg zu Ende führen, andere gingen gern nach Hause. Mehrere ausländische Botschaften haben erklärt, sie würden eine Linie begrüßen."
+ },
+ "te_china_1946.25.f": {
+  "en": "To the men of the crossing detachment. Each boat takes twenty and is rowed by two. If a rower is hit, the man behind takes the oar. Do not stand. Do not fire from the boat unless ordered. Keep rifles out of the bilge. The current is strongest after the second marker, so steer for the burned warehouse and you will land at the brickworks. Crews who own their boats will be paid for them. Until the order is given, you are fishermen.",
+  "de": "An die Männer des Übersetzkommandos. Jedes Boot fasst zwanzig und wird von zweien gerudert. Wird ein Ruderer getroffen, übernimmt der Hintermann das Ruder. Nicht aufstehen. Nur auf Befehl vom Boot aus schießen. Gewehre aus dem Bilgenwasser halten. Die Strömung ist hinter der zweiten Boje am stärksten, also haltet auf das ausgebrannte Lagerhaus zu, dann landet ihr bei der Ziegelei. Besatzungen mit eigenem Boot werden dafür bezahlt. Bis der Befehl kommt, seid ihr Fischer."
+ },
+ "te_china_1946.25.t": {
+  "en": "At the River",
+  "de": "Am Fluss"
+ },
+ "te_china_1946.3.a": {
+  "en": "Leave the villages and the depots to the Communists.",
+  "de": "Die Dörfer und die Depots den Kommunisten überlassen."
+ },
+ "te_china_1946.3.b": {
+  "en": "Hold the cities until the Nationalists arrive, as the treaty says.",
+  "de": "Die Städte halten, bis die Nationalisten eintreffen, wie es der Vertrag verlangt."
+ },
+ "te_china_1946.3.c": {
+  "en": "Leave on the date. The Chinese can sort it out among themselves.",
+  "de": "Zum Termin abziehen. Die Chinesen können das unter sich ausmachen."
+ },
+ "te_china_1946.3.d": {
+  "en": "Our troops in the Northeast of China are to go home this spring. The treaty we signed in August promises the region to the Nationalist government, whose divisions are still landing at the ports. Communist troops are already in the villages. The arms of the surrendered Japanese army lie in depots along the railway, and the commanders there ask who is to have the keys.",
+  "de": "Unsere Truppen im Nordosten Chinas sollen in diesem Frühjahr heimkehren. Der Vertrag, den wir im August unterzeichnet haben, verspricht die Region der nationalistischen Regierung, deren Divisionen noch in den Häfen an Land gehen. Kommunistische Truppen sind bereits in den Dörfern. Die Waffen der kapitulierten japanischen Armee liegen in Depots entlang der Eisenbahn, und die Kommandanten dort fragen, wer die Schlüssel bekommen soll."
+ },
+ "te_china_1946.3.f": {
+  "en": "Depot 14, contents as checked on taking over from the Japanese.\\n\\nRifles, 11,200, crated. Rifles, loose, not counted.\\nLight machine guns, 640.\\nMountain guns, 31, with sights. Mountain guns, 9, without.\\nHorse blankets, one shed.\\nField telephones, 212. Wire, about 90 kilometers.\\nBoots, left, 3,000. Boots, right, 2,950.\\n\\nGuard: one platoon, to be relieved on the 9th. The local comrades have sent carts twice. I have told them I need it in writing.",
+  "de": "Depot 14, Bestand, geprüft bei der Übernahme von den Japanern.\\n\\nGewehre, 11.200, in Kisten. Gewehre, lose, nicht gezählt.\\nLeichte Maschinengewehre, 640.\\nGebirgsgeschütze, 31, mit Visier. Gebirgsgeschütze, 9, ohne.\\nPferdedecken, ein Schuppen.\\nFeldfernsprecher, 212. Draht, etwa 90 Kilometer.\\nStiefel, links, 3.000. Stiefel, rechts, 2.950.\\n\\nWache: ein Zug, Ablösung am 9. Die Genossen aus der Gegend haben zweimal Karren geschickt. Ich habe ihnen gesagt, ich brauche das schriftlich."
+ },
+ "te_china_1946.3.t": {
+  "en": "The Red Army Goes Home",
+  "de": "Die Rote Armee zieht heim"
+ },
+ "te_china_1946.31.a": {
+  "en": "We won this war. We will govern the country.",
+  "de": "Wir haben diesen Krieg gewonnen. Wir werden das Land regieren."
+ },
+ "te_china_1946.31.b": {
+  "en": "Give the other parties seats in the new government.",
+  "de": "Den anderen Parteien Sitze in der neuen Regierung geben."
+ },
+ "te_china_1946.31.d": {
+  "en": "The civil war is over, and we govern the mainland of China. The ministries are being set up in Beijing in buildings that still have the old signs on them. Smaller parties that opposed the Nationalists have asked what part they will have. Within our own party the view is that they may have seats, titles and an office, and also the view that they should have none.",
+  "de": "Der Bürgerkrieg ist vorbei, und wir regieren das chinesische Festland. In Peking werden die Ministerien in Gebäuden eingerichtet, an denen noch die alten Schilder hängen. Kleinere Parteien, die gegen die Nationalisten standen, haben gefragt, welche Rolle sie spielen werden. In unserer eigenen Partei gibt es die Ansicht, sie könnten Sitze, Titel und ein Büro bekommen, und auch die Ansicht, sie sollten nichts bekommen."
+ },
+ "te_china_1946.31.f": {
+  "en": "The square was full before it was light. People had come in by train in the night and slept against the walls. When the loudspeakers came on, there was a great deal of noise and very little of the speech could be heard at the back, so those in front passed it over their shoulders a sentence at a time. A boy on a lamp post called out what he could see: flags, some men on the gate, one of them reading from a paper. He was asked who. He said he could not tell, they were all in the same coat.",
+  "de": "Der Platz war voll, noch ehe es hell war. Die Leute waren nachts mit dem Zug gekommen und hatten an den Mauern geschlafen. Als die Lautsprecher angingen, gab es viel Lärm, und hinten war von der Rede kaum etwas zu hören, also gaben die vorne sie Satz für Satz über die Schulter weiter. Ein Junge auf einem Laternenmast rief, was er sehen konnte: Fahnen, einige Männer auf dem Tor, einer davon las von einem Blatt. Man fragte ihn, wer. Er sagte, das könne er nicht erkennen, sie trügen alle den gleichen Mantel."
+ },
+ "te_china_1946.31.t": {
+  "en": "The Gate of Heavenly Peace",
+  "de": "Das Tor des Himmlischen Friedens"
+ },
+ "te_china_1946.32.a": {
+  "en": "We are the government of China, wherever we are.",
+  "de": "Wir sind die Regierung Chinas, wo immer wir sind."
+ },
+ "te_china_1946.32.b": {
+  "en": "This island is our country now. Govern it well.",
+  "de": "Diese Insel ist jetzt unser Land. Regieren wir sie gut."
+ },
+ "te_china_1946.32.d": {
+  "en": "We have lost the mainland. What could be brought across the strait is here: part of the army, crates from the museums and the archives of ministries that no longer have a country to run. The island had its own quarrels with us before we came. The army wants to know whether it is here to defend Formosa or to go back.",
+  "de": "Wir haben das Festland verloren. Was über die Meerenge gebracht werden konnte, ist hier: ein Teil der Armee, Kisten aus den Museen und die Akten von Ministerien, die kein Land mehr zu verwalten haben. Die Insel hatte schon ihren eigenen Streit mit uns, bevor wir kamen. Die Armee will wissen, ob sie hier ist, um Formosa zu verteidigen oder um zurückzukehren."
+ },
+ "te_china_1946.32.f": {
+  "en": "Rules of the house, Block C, for officials and families newly arrived.\\n\\n1. One family to a room. The corridor is not a room.\\n2. Cooking stoves to be lit outdoors only.\\n3. Trunks are to be labeled with the owner's name and home province.\\n4. The landlady speaks Taiwanese and Japanese. Please be patient, and do not shout.\\n5. Leases are for six months. Those who expect to go home sooner may pay by the month.\\n6. No maps on the walls. The damp gets behind them.",
+  "de": "Hausordnung, Block C, für neu eingetroffene Beamte und Familien.\\n\\n1. Ein Zimmer je Familie. Der Flur ist kein Zimmer.\\n2. Kochöfen nur im Freien anzünden.\\n3. Koffer sind mit Namen und Heimatprovinz des Besitzers zu beschriften.\\n4. Die Wirtin spricht Taiwanisch und Japanisch. Bitte haben Sie Geduld und schreien Sie nicht.\\n5. Mietverträge laufen sechs Monate. Wer früher heimzukehren erwartet, kann monatlich zahlen.\\n6. Keine Landkarten an den Wänden. Dahinter setzt sich die Feuchtigkeit fest."
+ },
+ "te_china_1946.32.t": {
+  "en": "The Government in Taipei",
+  "de": "Die Regierung in Taipeh"
+ },
+ "te_china_1946.33.a": {
+  "en": "Find everyone who served them.",
+  "de": "Alle finden, die ihnen gedient haben."
+ },
+ "te_china_1946.33.b": {
+  "en": "Pardon them. The war is over.",
+  "de": "Sie begnadigen. Der Krieg ist vorbei."
+ },
+ "te_china_1946.33.d": {
+  "en": "The Communist armies have surrendered, and our troops are in the last of their base areas. The leadership is dead, captured or across a border. That leaves the people who served them: county clerks, teachers, militia, and a great many farmers who were given land. The landlords are coming back to claim it. The police have asked for lists, and the governors have asked for a pardon.",
+  "de": "Die kommunistischen Armeen haben kapituliert, und unsere Truppen stehen im letzten ihrer Stützpunktgebiete. Die Führung ist tot, gefangen oder über die Grenze. Bleiben die Leute, die ihnen gedient haben: Kreisschreiber, Lehrer, Miliz und sehr viele Bauern, denen man Land gegeben hat. Die Grundbesitzer kommen zurück, um es zu fordern. Die Polizei hat um Listen gebeten, und die Gouverneure haben um Begnadigung gebeten."
+ },
+ "te_china_1946.33.f": {
+  "en": "\\\"I was their schoolteacher for five years. Yes, I taught from their book. It had arithmetic in it. Before that I taught from yours, and before that from my father's. The children who learned to write their names here did it with a stick in the sand, because there was no paper under anybody. You may put me on the list. I would ask you to write beside my name that there are forty-one pupils, and that the stove is mine and should stay.\\\"",
+  "de": "„Ich war fünf Jahre lang ihr Schullehrer. Ja, ich habe aus ihrem Buch unterrichtet. Es stand Rechnen darin. Vorher habe ich aus eurem unterrichtet und davor aus dem meines Vaters. Die Kinder, die hier ihren Namen schreiben gelernt haben, taten es mit einem Stock im Sand, denn Papier hatte keiner. Ihr könnt mich auf die Liste setzen. Ich bitte nur, neben meinen Namen zu schreiben, dass es einundvierzig Schüler sind und dass der Ofen mir gehört und stehen bleiben soll.“"
+ },
+ "te_china_1946.33.t": {
+  "en": "The Last Base Falls",
+  "de": "Der letzte Stützpunkt fällt"
+ },
+ "te_china_1946.34.a": {
+  "en": "The civil war is over. We take no part in it.",
+  "de": "Der Bürgerkrieg ist vorbei. Wir mischen uns nicht ein."
+ },
+ "te_china_1946.34.b": {
+  "en": "Sign a treaty. We will defend the island.",
+  "de": "Einen Vertrag unterzeichnen. Wir verteidigen die Insel."
+ },
+ "te_china_1946.34.d": {
+  "en": "The Nationalist government of China has fled to Formosa. It asks us for a treaty and for ships in the strait. The chiefs of staff think the island useful and doubt that it can be held for long without us. The diplomats would like to keep a door open to the new rulers of the mainland, and say that a promise to the losing side of a civil war would close it.",
+  "de": "Die nationalistische Regierung Chinas ist nach Formosa geflohen. Sie bittet uns um einen Vertrag und um Schiffe in der Meerenge. Die Stabschefs halten die Insel für nützlich und bezweifeln, dass sie ohne uns lange zu halten ist. Die Diplomaten würden den neuen Herren des Festlands gern eine Tür offen halten und sagen, ein Versprechen an die Verlierer eines Bürgerkriegs würde sie zuschlagen."
+ },
+ "te_china_1946.34.f": {
+  "en": "Three opinions from the same week's letters to an editor.\\n\\nFrom a missionary, retired: we abandoned a whole people, and we can at least stand by the few who got away.\\n\\nFrom a farmer: my boy has been home from the Pacific for three years. I know where Formosa is because he showed me on the globe, and I do not want him to see it again.\\n\\nFrom an importer of tea: whoever governs China will want to sell tea.",
+  "de": "Drei Meinungen aus den Leserbriefen derselben Woche.\\n\\nEin Missionar im Ruhestand: Wir haben ein ganzes Volk im Stich gelassen, und wir können wenigstens den wenigen beistehen, die davongekommen sind.\\n\\nEin Farmer: Mein Junge ist seit drei Jahren aus dem Pazifik zurück. Ich weiß, wo Formosa liegt, weil er es mir auf dem Globus gezeigt hat, und ich will nicht, dass er es noch einmal sieht.\\n\\nEin Teeimporteur: Wer immer China regiert, wird Tee verkaufen wollen."
+ },
+ "te_china_1946.34.t": {
+  "en": "The Island and the Strait",
+  "de": "Die Insel und die Meerenge"
+ },
+ "te_china_1946.35.a": {
+  "en": "Open offices on the other side. We have to live together.",
+  "de": "Büros auf der anderen Seite eröffnen. Wir müssen miteinander leben."
+ },
+ "te_china_1946.35.b": {
+  "en": "Keep the border shut.",
+  "de": "Die Grenze geschlossen halten."
+ },
+ "te_china_1946.35.d": {
+  "en": "The agreement is signed. [SCOPE.sCountry('te_china_other').GetName] and our own country are now neighbors, and commissioners from both sides are walking the border with paint and stakes. Families have three months to choose a side. The post does not cross, and neither do the trains. Our officials ask whether to open offices on the other side or to keep the border shut until people are used to it.",
+  "de": "Das Abkommen ist unterzeichnet. [SCOPE.sCountry('te_china_other').GetAltName('NOM')|U] und unser eigenes Land sind nun Nachbarn, und Kommissare beider Seiten schreiten die Grenze mit Farbe und Pflöcken ab. Die Familien haben drei Monate, sich für eine Seite zu entscheiden. Die Post geht nicht hinüber, die Züge auch nicht. Unsere Beamten fragen, ob sie auf der anderen Seite Büros eröffnen oder die Grenze geschlossen halten sollen, bis sich die Leute daran gewöhnt haben."
+ },
+ "te_china_1946.35.f": {
+  "en": "Notice at a border station. Travelers may cross on foot between eight and four. Bring this form, completed, with a photograph. Permitted: clothing, bedding, one bicycle, cooking pots, medicines, tools of a trade. Not permitted: gold above two ounces, maps, seed grain, newspapers. Coffins may be carried across with a doctor's note. Children under ten do not need a photograph. The form may be obtained at the other station.",
+  "de": "Aushang an einer Grenzstation. Reisende dürfen zwischen acht und vier Uhr zu Fuß passieren. Dieses Formular ausgefüllt und mit Lichtbild mitbringen. Erlaubt: Kleidung, Bettzeug, ein Fahrrad, Kochtöpfe, Arzneien, Handwerkszeug. Nicht erlaubt: mehr als zwei Unzen Gold, Landkarten, Saatgetreide, Zeitungen. Särge dürfen mit ärztlicher Bescheinigung hinübergetragen werden. Kinder unter zehn brauchen kein Lichtbild. Das Formular ist an der anderen Station erhältlich."
+ },
+ "te_china_1946.35.t": {
+  "en": "Two Chinas",
+  "de": "Zwei China"
+ },
+ "te_china_1946.36.a": {
+  "en": "Give them real ministries. We made a promise.",
+  "de": "Ihnen echte Ministerien geben. Wir haben es versprochen."
+ },
+ "te_china_1946.36.b": {
+  "en": "Give them titles. The work stays with us.",
+  "de": "Ihnen Titel geben. Die Arbeit bleibt bei uns."
+ },
+ "te_china_1946.36.d": {
+  "en": "The Communists have accepted our offer, and there is one government in China. Their troops are to be mustered into the national army, and their county offices answer to ours. They were promised ministries. Our own party would like those to be the ones without money or police. The Communists expect Agriculture and the Interior, and have sent people to the capital to ask where their desks are.",
+  "de": "Die Kommunisten haben unser Angebot angenommen, und China hat eine einzige Regierung. Ihre Truppen sollen in die Nationalarmee eingegliedert werden, und ihre Kreisämter unterstehen den unseren. Man hat ihnen Ministerien versprochen. Unsere eigene Partei hätte gern, dass es die ohne Geld und ohne Polizei sind. Die Kommunisten erwarten Landwirtschaft und Inneres und haben Leute in die Hauptstadt geschickt, die fragen, wo ihre Schreibtische stehen."
+ },
+ "te_china_1946.36.f": {
+  "en": "\\\"They have given us the third floor. It has a good view.\\\"\\n\\n\\\"Is that the comrade who burned my uncle's tax office? He is very polite.\\\"\\n\\n\\\"We are to share a typist. She takes our letters in the morning and theirs after lunch, and she says the letters are much alike.\\\"\\n\\n\\\"My minister says to call them 'gentlemen' until further notice.\\\"\\n\\n\\\"I fought these people for ten years. Pass the vinegar.\\\"",
+  "de": "„Man hat uns den dritten Stock gegeben. Schöne Aussicht.“\\n\\n„Ist das der Genosse, der das Steueramt meines Onkels angezündet hat? Er ist sehr höflich.“\\n\\n„Wir sollen uns eine Schreibkraft teilen. Vormittags nimmt sie unsere Briefe auf und nach dem Essen deren, und sie sagt, die Briefe seien einander sehr ähnlich.“\\n\\n„Mein Minister sagt, wir sollen sie bis auf Weiteres ‚die Herren‘ nennen.“\\n\\n„Ich habe zehn Jahre gegen diese Leute gekämpft. Reichen Sie mir den Essig.“"
+ },
+ "te_china_1946.36.t": {
+  "en": "One Government",
+  "de": "Eine Regierung"
+ },
+ "te_china_1946.37.a": {
+  "en": "Repair the railway, and see who uses it.",
+  "de": "Die Eisenbahn instand setzen und sehen, wer sie nutzt."
+ },
+ "te_china_1946.37.b": {
+  "en": "Use the time. The war is not settled.",
+  "de": "Die Zeit nutzen. Der Krieg ist nicht entschieden."
+ },
+ "te_china_1946.37.d": {
+  "en": "The war in China has ended without a victor. There is no treaty between us and [SCOPE.sCountry('te_china_other').GetName], only an end to the shooting, and each side still says that it governs the whole country. Prisoners are being sent home. The railway across the line has been cut, and somebody has to decide whether it is worth repairing.",
+  "de": "Der Krieg in China ist ohne Sieger zu Ende gegangen. Zwischen uns und [SCOPE.sCountry('te_china_other').GetAltName('DAT')] gibt es keinen Vertrag, nur ein Ende der Schießerei, und jede Seite sagt noch immer, sie regiere das ganze Land. Die Gefangenen werden heimgeschickt. Die Eisenbahn ist an der Linie unterbrochen, und jemand muss entscheiden, ob es sich lohnt, sie instand zu setzen."
+ },
+ "te_china_1946.37.f": {
+  "en": "He had walked from the prisoners' camp with a paper that said he was free, and for most of the way nobody asked to see it. The fields were planted right up to the wire. At his own village a girl he did not know was drawing water. He asked for the house by his father's name, and she said there had been a family like that. He sat on the edge of the well for a while. Then he asked who had the ox now, and whether they needed help with the beans.",
+  "de": "Er war aus dem Gefangenenlager zu Fuß gekommen, mit einem Papier, auf dem stand, er sei frei, und den größten Teil des Weges wollte es niemand sehen. Die Felder waren bis an den Stacheldraht bestellt. In seinem eigenen Dorf holte ein Mädchen Wasser, das er nicht kannte. Er fragte unter dem Namen seines Vaters nach dem Haus, und sie sagte, so eine Familie habe es gegeben. Er saß eine Weile auf dem Brunnenrand. Dann fragte er, wer jetzt den Ochsen habe und ob sie Hilfe bei den Bohnen brauchten."
+ },
+ "te_china_1946.37.t": {
+  "en": "No One Has Won",
+  "de": "Niemand hat gesiegt"
+ },
+ "te_china_1946.38.a": {
+  "en": "Leave things as they are, and say so.",
+  "de": "Alles so lassen und es auch sagen."
+ },
+ "te_china_1946.38.b": {
+  "en": "We still claim all of China, and say that too.",
+  "de": "Wir beanspruchen weiter ganz China und sagen auch das."
+ },
+ "te_china_1946.38.d": {
+  "en": "The truce was meant to last for months, and it has now lasted for five years. The teams that watched it have gone home. [SCOPE.sCountry('te_china_other').GetName] and our own country each still claim all of China, but their officials know one another by name, and the line between them has customs posts and tea stalls. Our diplomats suggest saying in public that we mean to leave it so.",
+  "de": "Die Waffenruhe sollte Monate dauern, und nun hält sie seit fünf Jahren. Die Kommissionen, die sie überwacht haben, sind heimgekehrt. [SCOPE.sCountry('te_china_other').GetAltName('NOM')|U] und unser eigenes Land beanspruchen noch immer ganz China, doch ihre Beamten kennen einander beim Namen, und an der Linie zwischen ihnen stehen Zollposten und Teestände. Unsere Diplomaten regen an, öffentlich zu erklären, dass wir es dabei belassen wollen."
+ },
+ "te_china_1946.38.f": {
+  "en": "Diary of a truce officer, last pages. Tuesday. Handed in the jeep. They wanted the spare wheel, which was stolen in our first winter, and I signed for it. Wednesday. Lunch with both liaison officers. They have been arguing about the same culvert since I came. One of them has a son now. Thursday. Packed. I counted my reports: 1,140. Friday. Walked down to the culvert to have a look at it. It is quite an ordinary culvert.",
+  "de": "Tagebuch eines Waffenruhe-Offiziers, letzte Seiten. Dienstag. Den Jeep abgegeben. Sie wollten das Reserverad, das in unserem ersten Winter gestohlen wurde, und ich habe dafür unterschrieben. Mittwoch. Mittagessen mit beiden Verbindungsoffizieren. Sie streiten über denselben Durchlass, seit ich da bin. Einer von ihnen hat jetzt einen Sohn. Donnerstag. Gepackt. Meine Berichte gezählt: 1.140. Freitag. Zum Durchlass hinuntergegangen, um ihn mir anzusehen. Es ist ein ganz gewöhnlicher Durchlass."
+ },
+ "te_china_1946.38.t": {
+  "en": "Five Years of Truce",
+  "de": "Fünf Jahre Waffenruhe"
+ },
+ "te_china_1946.4.a": {
+  "en": "Break through. The Northeast is ours by treaty.",
+  "de": "Durchbrechen. Der Nordosten gehört uns laut Vertrag."
+ },
+ "te_china_1946.4.b": {
+  "en": "Stop here. We have more line than we can guard already.",
+  "de": "Hier haltmachen. Wir haben schon mehr Strecke, als wir bewachen können."
+ },
+ "te_china_1946.4.c": {
+  "en": "Offer to run the Northeast jointly.",
+  "de": "Anbieten, den Nordosten gemeinsam zu verwalten."
+ },
+ "te_china_1946.4.d": {
+  "en": "Our best divisions have come up the railway from the coast into the Northeast. Communist troops followed the Red Army out of its garrisons and are dug in at Siping, across the line to Changchun. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can break through. The American envoy asks us to stop where we are.",
+  "de": "Unsere besten Divisionen sind mit der Eisenbahn von der Küste in den Nordosten vorgerückt. Kommunistische Truppen sind der Roten Armee aus ihren Garnisonen heraus gefolgt und haben sich bei Siping eingegraben, quer zur Strecke nach Changchun. Die Waffenruhe erfasst diese Region nicht eindeutig, und jede Seite sagt, die andere habe sie gebrochen. Die Generäle sind überzeugt, durchbrechen zu können. Der amerikanische Gesandte bittet uns, dort haltzumachen, wo wir sind."
+ },
+ "te_china_1946.4.d_handed": {
+  "en": "Our divisions have taken over the cities of the Northeast from the Red Army, as the treaty said. The Communists hold the country around them and are dug in at Siping, across the railway between two of our garrisons. The truce does not cover this region clearly, and each side says the other has broken it. The generals are certain they can clear the line. The American envoy asks us to stop where we are.",
+  "de": "Unsere Divisionen haben die Städte des Nordostens von der Roten Armee übernommen, wie es der Vertrag vorsah. Die Kommunisten halten das Land ringsum und haben sich bei Siping eingegraben, quer zur Eisenbahn zwischen zwei unserer Garnisonen. Die Waffenruhe erfasst diese Region nicht eindeutig, und jede Seite sagt, die andere habe sie gebrochen. Die Generäle sind überzeugt, die Strecke freikämpfen zu können. Der amerikanische Gesandte bittet uns, dort haltzumachen, wo wir sind."
+ },
+ "te_china_1946.4.f": {
+  "en": "From an engineer on the Siping line. We have relaid the same four kilometers three times. The rails go at night, and the sleepers go with them, because people here need firewood. In the morning the colonel asks when the armored train can pass. I tell him noon. He has a map with an arrow on it that reaches Harbin. I have the names of eleven bridges between here and there, and I have written to ask how many are standing.",
+  "de": "Von einem Ingenieur an der Strecke bei Siping. Dieselben vier Kilometer haben wir dreimal neu verlegt. Die Schienen verschwinden nachts, und die Schwellen mit ihnen, weil die Leute hier Brennholz brauchen. Am Morgen fragt der Oberst, wann der Panzerzug durchkann. Ich sage ihm: mittags. Er hat eine Karte mit einem Pfeil, der bis Harbin reicht. Ich habe die Namen von elf Brücken zwischen hier und dort und habe schriftlich angefragt, wie viele davon noch stehen."
+ },
+ "te_china_1946.4.t": {
+  "en": "North of Siping",
+  "de": "Nördlich von Siping"
+ },
+ "te_china_1946.5.a": {
+  "en": "Divide the land. The villages will fight for it.",
+  "de": "Das Land aufteilen. Die Dörfer werden dafür kämpfen."
+ },
+ "te_china_1946.5.b": {
+  "en": "Keep to the program. We need the landlords quiet for now.",
+  "de": "Beim Programm bleiben. Die Grundbesitzer müssen vorerst stillhalten."
+ },
+ "te_china_1946.5.d": {
+  "en": "In the villages we govern, meetings have begun to go beyond our program. The program cuts rents and interest and leaves the land with its owners. The meetings add up what a landlord has taken over the years, and take the fields in payment. Our local committees want to know whether to lead this or stop it. The landlords' sons are leaving for the Nationalist cities.",
+  "de": "In den Dörfern, die wir regieren, gehen die Versammlungen inzwischen über unser Programm hinaus. Das Programm senkt Pacht und Zinsen und lässt das Land seinen Eigentümern. Die Versammlungen rechnen zusammen, was ein Grundbesitzer im Lauf der Jahre genommen hat, und nehmen die Felder als Bezahlung. Unsere örtlichen Komitees wollen wissen, ob sie das anführen oder unterbinden sollen. Die Söhne der Grundbesitzer setzen sich in die nationalistischen Städte ab."
+ },
+ "te_china_1946.5.f": {
+  "en": "The meeting went on until the lamp was out of oil. An old woman stood at the front with a cord in her hands and a knot in it for every bad year. She untied them one at a time and said what each had cost: a mule, the roof beams, a daughter sent away to a family in the next county. The man she was speaking to looked at the floor. Two boys at the back were writing it all down on the back of a grain receipt.",
+  "de": "Die Versammlung dauerte, bis die Lampe kein Öl mehr hatte. Eine alte Frau stand vorn, in den Händen eine Schnur mit einem Knoten für jedes schlechte Jahr. Sie löste einen nach dem anderen und sagte, was jeder gekostet hatte: ein Maultier, die Dachbalken, eine Tochter, fortgegeben an eine Familie im Nachbarkreis. Der Mann, zu dem sie sprach, sah auf den Boden. Zwei Jungen hinten schrieben alles auf die Rückseite einer Getreidequittung."
+ },
+ "te_china_1946.5.t": {
+  "en": "Settling Accounts",
+  "de": "Alte Rechnungen"
+ },
+ "te_china_1946.6.a": {
+  "en": "Hold back the arms until they keep the truce.",
+  "de": "Die Waffen zurückhalten, bis sie die Waffenruhe einhalten."
+ },
+ "te_china_1946.6.b": {
+  "en": "Arm the Nationalists. They are the government.",
+  "de": "Die Nationalisten bewaffnen. Sie sind die Regierung."
+ },
+ "te_china_1946.6.c": {
+  "en": "Send more officers. The truce teams work where they are.",
+  "de": "Mehr Offiziere schicken. Wo die Kommissionen sind, wirken sie."
+ },
+ "te_china_1946.6.d": {
+  "en": "Our envoy in China brought the two sides to a truce in January and has spent the spring trying to keep it. The envoy now reports that the Nationalist generals expect to win a war within months, and expect us to supply them whatever they do. Our ships are still unloading arms for them. The Communists say a mediator cannot also be a quartermaster.",
+  "de": "Unser Gesandter in China hat die beiden Seiten im Januar zu einer Waffenruhe gebracht und den ganzen Frühling versucht, sie zu bewahren. Nun berichtet er, die nationalistischen Generäle rechneten damit, einen Krieg binnen Monaten zu gewinnen, und erwarteten, dass wir sie beliefern, was immer sie tun. Unsere Schiffe entladen noch immer Waffen für sie. Die Kommunisten sagen, ein Vermittler könne nicht zugleich der Quartiermeister sein."
+ },
+ "te_china_1946.6.e": {
+  "en": "Bring our envoy home. We have done what we can.",
+  "de": "Unseren Gesandten heimholen. Wir haben getan, was wir konnten."
+ },
+ "te_china_1946.6.f": {
+  "en": "To the President. I was told on Monday that the government cannot stop its generals, on Tuesday that the Communists cannot answer for their own, and on Wednesday, by both, that the other had asked for the delay. I have moved between the two houses forty times this month. What I can still use is the shipping list. If the next convoy is held in port, they will ask me why, and I would like to have your answer ready.",
+  "de": "An den Präsidenten. Am Montag sagte man mir, die Regierung könne ihre Generäle nicht aufhalten, am Dienstag, die Kommunisten könnten für ihre nicht einstehen, und am Mittwoch sagten beide, die jeweils andere Seite habe um den Aufschub gebeten. Ich bin diesen Monat vierzigmal zwischen den beiden Häusern hin und her gegangen. Was ich noch in der Hand habe, ist die Verschiffungsliste. Wird der nächste Geleitzug im Hafen festgehalten, wird man mich fragen, warum, und ich hätte Ihre Antwort gern bereit."
+ },
+ "te_china_1946.6.t": {
+  "en": "A Letter from China",
+  "de": "Ein Brief aus China"
+ },
+ "te_china_1946.7.a": {
+  "en": "Attack. The generals have waited long enough.",
+  "de": "Angreifen. Die Generäle haben lange genug gewartet."
+ },
+ "te_china_1946.7.b": {
+  "en": "Offer them another year of truce.",
+  "de": "Ihnen ein weiteres Jahr Waffenruhe anbieten."
+ },
+ "te_china_1946.7.c": {
+  "en": "Offer them a line, and let each govern its own side.",
+  "de": "Ihnen eine Linie anbieten, und jeder regiert seine Seite."
+ },
+ "te_china_1946.7.d": {
+  "en": "The truce ends in a week. The general staff has a plan ready: open the railways, take the Communist towns one after another, and finish within months. The treasury has asked what it will cost and has not had an answer. Any other course has to be put to the Communists, who will want to know in writing what we mean by it.",
+  "de": "Die Waffenruhe endet in einer Woche. Der Generalstab hat einen Plan bereit: die Eisenbahnen öffnen, die kommunistischen Städte eine nach der anderen nehmen und in wenigen Monaten fertig sein. Das Schatzamt hat gefragt, was das kosten wird, und keine Antwort erhalten. Jeder andere Weg muss den Kommunisten vorgelegt werden, die schriftlich werden wissen wollen, was wir damit meinen."
+ },
+ "te_china_1946.7.e": {
+  "en": "Offer them seats in the government.",
+  "de": "Ihnen Sitze in der Regierung anbieten."
+ },
+ "te_china_1946.7.f": {
+  "en": "Minutes, item 4. The Chief of Staff repeated that three months would be enough, six at the outside. Asked what the army would do with the towns once it had them, the Chief of Staff said that it would garrison them. Asked with what, the Chief of Staff referred to Appendix C. The member for finance asked for a copy of Appendix C. The member for communications said that no trains had run north of the river since Thursday. Item 4 to be continued.",
+  "de": "Protokoll, Punkt 4. Der Stabschef wiederholte, drei Monate würden genügen, höchstens sechs. Befragt, was die Armee mit den Städten tun werde, sobald sie sie habe, erklärte der Stabschef, sie werde Garnisonen hineinlegen. Befragt, womit, verwies der Stabschef auf Anhang C. Das Mitglied für Finanzen bat um eine Abschrift von Anhang C. Das Mitglied für Verkehr erklärte, seit Donnerstag seien nördlich des Flusses keine Züge mehr gefahren. Punkt 4 wird vertagt."
+ },
+ "te_china_1946.7.t": {
+  "en": "The Term Runs Out",
+  "de": "Die Frist läuft ab"
+ },
+ "te_china_1946.8.a": {
+  "en": "Accept. Time is on our side.",
+  "de": "Annehmen. Die Zeit arbeitet für uns."
+ },
+ "te_china_1946.8.b": {
+  "en": "Refuse, and strike before they are ready.",
+  "de": "Ablehnen und zuschlagen, ehe sie bereit sind."
+ },
+ "te_china_1946.8.d": {
+  "en": "The Nationalists have offered to extend the truce for a year. The armies would stay where they are, and the truce teams would go on with their work. Our commanders think the Nationalists need the time to move divisions north. They add that we could use it as well, since half our recruits have never fired a rifle.",
+  "de": "Die Nationalisten haben angeboten, die Waffenruhe um ein Jahr zu verlängern. Die Armeen blieben, wo sie sind, und die Waffenruhe-Kommissionen würden weiterarbeiten. Unsere Kommandeure meinen, die Nationalisten brauchten die Zeit, um Divisionen nach Norden zu verlegen. Sie fügen hinzu, dass auch wir sie nutzen könnten, denn die Hälfte unserer Rekruten hat noch nie ein Gewehr abgefeuert."
+ },
+ "te_china_1946.8.f": {
+  "en": "Things a truce year is good for, from the notebook of a county secretary. One harvest, perhaps two. A school, if the roof can be found. Shoes: every household makes one pair for the army. Reading, for the militia, three characters a day. The bridge. Getting the wounded home from the caves, those who can be moved. Teaching Little Chen to keep accounts, so that somebody can when I am posted. Seed.",
+  "de": "Wozu ein Jahr Waffenruhe gut ist, aus dem Notizbuch eines Kreissekretärs. Eine Ernte, vielleicht zwei. Eine Schule, falls sich das Dach auftreiben lässt. Schuhe: jeder Haushalt macht ein Paar für die Armee. Lesen, für die Miliz, drei Zeichen am Tag. Die Brücke. Die Verwundeten aus den Höhlen nach Hause bringen, soweit man sie bewegen kann. Dem kleinen Chen das Rechnungsführen beibringen, damit es jemand kann, wenn ich versetzt werde. Saatgut."
+ },
+ "te_china_1946.8.t": {
+  "en": "Another Year",
+  "de": "Ein weiteres Jahr"
+ },
+ "te_china_1946.9.a": {
+  "en": "There is one China. Give us three months and ask again.",
+  "de": "Es gibt nur ein China. Gebt uns drei Monate und fragt dann wieder."
+ },
+ "te_china_1946.9.b": {
+  "en": "Accept the line. It is better than a war.",
+  "de": "Die Linie annehmen. Das ist besser als ein Krieg."
+ },
+ "te_china_1946.9.d": {
+  "en": "The proposal from [SCOPE.sCountry('te_china_other').GetName] is on the table. Two governments would each keep what they hold today, with a border between them. Neither would claim the other's land. It would end the danger of war. It would also mean telling the country that there are now two Chinas, and no leader on either side has ever said that in public.",
+  "de": "Der Vorschlag [SCOPE.sCountry('te_china_other').GetAltName('GEN')] liegt auf dem Tisch. Zwei Regierungen würden jeweils behalten, was sie heute halten, mit einer Grenze dazwischen. Keine würde das Land der anderen beanspruchen. Die Kriegsgefahr wäre gebannt. Es hieße aber auch, dem Land zu sagen, dass es jetzt zwei China gibt, und das hat noch kein Führer auf irgendeiner Seite öffentlich ausgesprochen."
+ },
+ "te_china_1946.9.f": {
+  "en": "\\\"My shop is on the north side of the street. My brother has the south side. The officer with the map says the line follows the street, as that is easiest to paint. I asked him who will own the well, which is in the middle. He looked at the map for a long time. He said a commission would come. I have told my brother to buy a second bucket. My mother says she is not going to show a paper to eat dinner with her son.\\\"",
+  "de": "„Mein Laden liegt auf der Nordseite der Straße. Mein Bruder hat die Südseite. Der Offizier mit der Karte sagt, die Linie folge der Straße, weil die sich am leichtesten anstreichen lässt. Ich fragte ihn, wem der Brunnen gehören wird, der in der Mitte steht. Er sah lange auf die Karte. Er sagte, es werde eine Kommission kommen. Ich habe meinem Bruder gesagt, er soll einen zweiten Eimer kaufen. Meine Mutter sagt, sie zeigt keinem ein Papier, um mit ihrem Sohn zu Abend zu essen.“"
+ },
+ "te_china_1946.9.t": {
+  "en": "A Line on the Map",
+  "de": "Eine Linie auf der Karte"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "de": "Amerikanische Waffen"
+ },
+ "te_china_1946_american_arms_desc": {
+  "en": "The United States is supplying our armies.",
+  "de": "Die Vereinigten Staaten versorgen unsere Armeen."
+ },
+ "te_china_1946_amnesty": {
+  "en": "Amnesty",
+  "de": "Amnestie"
+ },
+ "te_china_1946_amnesty_desc": {
+  "en": "We have pardoned those who served the other side in the civil war.",
+  "de": "Wir haben diejenigen begnadigt, die im Bürgerkrieg der anderen Seite gedient haben."
+ },
+ "te_china_1946_armies_forward": {
+  "en": "Armies Moved Forward",
+  "de": "Vorgerückte Armeen"
+ },
+ "te_china_1946_armies_forward_desc": {
+  "en": "We have moved our best divisions up to the line.",
+  "de": "Wir haben unsere besten Divisionen an die Linie herangeführt."
+ },
+ "te_china_1946_arms_given": {
+  "en": "Arms for China",
+  "de": "Waffen für China"
+ },
+ "te_china_1946_arms_given_desc": {
+  "en": "We are supplying one of the armies in China.",
+  "de": "Wir beliefern eine der Armeen in China."
+ },
+ "te_china_1946_arms_stopped": {
+  "en": "American Arms Stopped",
+  "de": "Amerikanische Waffen gestoppt"
+ },
+ "te_china_1946_arms_stopped_desc": {
+  "en": "The United States has stopped the shipment of arms to us.",
+  "de": "Die Vereinigten Staaten haben die Waffenlieferungen an uns eingestellt."
+ },
+ "te_china_1946_arms_there_tt": {
+  "en": "This army is not receiving our arms already",
+  "de": "Diese Armee erhält noch keine Waffen von uns"
+ },
+ "te_china_1946_army_cut": {
+  "en": "Divisions Disbanded",
+  "de": "Divisionen aufgelöst"
+ },
+ "te_china_1946_army_cut_desc": {
+  "en": "We have disbanded divisions we could not pay.",
+  "de": "Wir haben Divisionen aufgelöst, die wir nicht bezahlen konnten."
+ },
+ "te_china_1946_army_merging_tt": {
+  "en": "The two armies begin to merge. Strain on the truce falls by 2 more each month and no longer rises faster as the truce ages, and the Communists are more willing to share a government.",
+  "de": "Die beiden Armeen beginnen zu verschmelzen. Die Belastung der Waffenruhe sinkt jeden Monat um 2 zusätzlich und steigt mit zunehmender Dauer der Waffenruhe nicht mehr schneller, und die Kommunisten sind eher bereit, eine Regierung zu teilen."
+ },
+ "te_china_1946_attack_tt": {
+  "en": "The truce ends and we demand all of China. War breaks out within days.",
+  "de": "Die Waffenruhe endet, und wir fordern ganz China. In wenigen Tagen bricht der Krieg aus."
+ },
+ "te_china_1946_coalition": {
+  "en": "A Shared Government",
+  "de": "Gemeinsame Regierung"
+ },
+ "te_china_1946_coalition_desc": {
+  "en": "The Nationalists and the Communists have joined in one government.",
+  "de": "Nationalisten und Kommunisten haben sich zu einer Regierung zusammengeschlossen."
+ },
+ "te_china_1946_cross_tt": {
+  "en": "The war ends. We keep Formosa and nothing else, and the Communists take the rest of China.",
+  "de": "Der Krieg endet. Wir behalten Formosa und sonst nichts, und die Kommunisten nehmen das übrige China."
+ },
+ "te_china_1946_give_up_claims_tt": {
+  "en": "We drop our claims on the mainland.",
+  "de": "Wir geben unsere Ansprüche auf das Festland auf."
+ },
+ "te_china_1946_gold_called_in": {
+  "en": "Gold Called In",
+  "de": "Gold eingezogen"
+ },
+ "te_china_1946_gold_called_in_desc": {
+  "en": "We have issued a new currency and ordered everyone to exchange gold and silver for it.",
+  "de": "Wir haben eine neue Währung ausgegeben und jeden angewiesen, Gold und Silber dagegen einzutauschen."
+ },
+ "te_china_1946_halt_advised_tt": {
+  "en": "The Communists are more willing to accept a line between two countries.",
+  "de": "Die Kommunisten sind eher bereit, eine Linie zwischen zwei Ländern zu akzeptieren."
+ },
+ "te_china_1946_hand_over_arms_button": {
+  "en": "Send Arms to the Communists",
+  "de": "Waffen an die Kommunisten"
+ },
+ "te_china_1946_hand_over_arms_button_desc": {
+  "en": "We supply the Communist armies for a year.",
+  "de": "Wir versorgen die kommunistischen Armeen für ein Jahr."
+ },
+ "te_china_1946_held_line_tt": {
+  "en": "The war ends. Each side keeps the land its armies hold and drops its claims on the other. A five-year truce begins.",
+  "de": "Der Krieg endet. Jede Seite behält das Land, das ihre Armeen halten, und gibt ihre Ansprüche auf die andere auf. Eine fünfjährige Waffenruhe beginnt."
+ },
+ "te_china_1946_holds_ground_tt": {
+  "en": "Each side still controls some of its own land",
+  "de": "Jede Seite kontrolliert noch einen Teil ihres eigenen Landes"
+ },
+ "te_china_1946_japanese_arms": {
+  "en": "Japanese Depots",
+  "de": "Japanische Depots"
+ },
+ "te_china_1946_japanese_arms_desc": {
+  "en": "Our troops have taken over the arms the Japanese army left in the Northeast.",
+  "de": "Unsere Truppen haben die Waffen übernommen, die die japanische Armee im Nordosten zurückgelassen hat."
+ },
+ "te_china_1946_keep_claims_tt": {
+  "en": "We keep our claims on the mainland.",
+  "de": "Wir halten an unseren Ansprüchen auf das Festland fest."
+ },
+ "te_china_1946_land_divided": {
+  "en": "Land for the Tillers",
+  "de": "Land für die Bauern"
+ },
+ "te_china_1946_land_divided_desc": {
+  "en": "We have divided the landlords' fields among the people who farm them.",
+  "de": "Wir haben die Felder der Grundbesitzer unter denen verteilt, die sie bestellen."
+ },
+ "te_china_1946_line_asked_tt": {
+  "en": "We have not offered a line in the last ten months",
+  "de": "Wir haben in den letzten zehn Monaten keine Linie angeboten"
+ },
+ "te_china_1946_lose_heart_tt": {
+  "en": "[SCOPE.sCountry('te_china_other').GetName] loses #v 10#! war support in the civil war",
+  "de": "[SCOPE.sCountry('te_china_other').GetAltName('NOM')|U] verliert #v 10#! Kriegswillen im Bürgerkrieg"
+ },
+ "te_china_1946_mediator_gone_tt": {
+  "en": "The American mission in China ends. Strain on the truce rises by 1 more each month.",
+  "de": "Die amerikanische Mission in China endet. Die Belastung der Waffenruhe steigt jeden Monat um 1 zusätzlich."
+ },
+ "te_china_1946_mediator_tt": {
+  "en": "We have not ended our mission in China",
+  "de": "Wir haben unsere Mission in China nicht beendet"
+ },
+ "te_china_1946_move_forward_button": {
+  "en": "Move the Armies Up",
+  "de": "Armeen vorrücken"
+ },
+ "te_china_1946_move_forward_button_desc": {
+  "en": "We bring divisions up to the truce line for a year. We can move our armies along the line once every six months.",
+  "de": "Wir führen für ein Jahr Divisionen an die Waffenruhelinie heran. Wir können unsere Armeen entlang der Linie alle sechs Monate einmal bewegen."
+ },
+ "te_china_1946_moved_tt": {
+  "en": "We have not moved our armies along the line in the last six months",
+  "de": "Wir haben unsere Armeen in den letzten sechs Monaten nicht entlang der Linie bewegt"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "de": "Nationalchina"
+ },
+ "te_china_1946_name_island_AKK": {
+  "en": "Nationalist China",
+  "de": "Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_DAT": {
+  "en": "Nationalist China",
+  "de": "Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_GEN": {
+  "en": "Nationalist China",
+  "de": "Nationalchinas",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_IN": {
+  "en": "Nationalist China",
+  "de": "in Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_NACH": {
+  "en": "Nationalist China",
+  "de": "nach Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_NOM": {
+  "en": "Nationalist China",
+  "de": "Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_VON": {
+  "en": "Nationalist China",
+  "de": "von Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_adj": {
+  "en": "Nationalist Chinese",
+  "de": "Nationalchinesisch"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "de": "China"
+ },
+ "te_china_1946_name_mainland_AKK": {
+  "en": "China",
+  "de": "China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_DAT": {
+  "en": "China",
+  "de": "China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_GEN": {
+  "en": "China",
+  "de": "Chinas",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_IN": {
+  "en": "China",
+  "de": "in China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_NACH": {
+  "en": "China",
+  "de": "nach China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_NOM": {
+  "en": "China",
+  "de": "China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_VON": {
+  "en": "China",
+  "de": "von China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_adj": {
+  "en": "Chinese",
+  "de": "Chinesisch"
+ },
+ "te_china_1946_no_terms": {
+  "en": "Both Claim All of China",
+  "de": "Beide beanspruchen ganz China"
+ },
+ "te_china_1946_no_terms_desc": {
+  "en": "Neither government recognizes the other, so neither expects a peace short of victory.",
+  "de": "Keine der beiden Regierungen erkennt die andere an, also erwartet keine einen Frieden ohne den Sieg."
+ },
+ "te_china_1946_offer_government_tt": {
+  "en": "We offer the Communists a share of the government. If they accept, their country joins ours.",
+  "de": "Wir bieten den Kommunisten eine Beteiligung an der Regierung an. Nehmen sie an, schließt sich ihr Land dem unseren an."
+ },
+ "te_china_1946_offer_line_button": {
+  "en": "Offer a Line",
+  "de": "Eine Linie anbieten"
+ },
+ "te_china_1946_offer_line_button_desc": {
+  "en": "We offer to end the war along the line the two armies hold. We can offer this once every ten months.",
+  "de": "Wir bieten an, den Krieg entlang der Linie zu beenden, die die beiden Armeen halten. Dieses Angebot können wir alle zehn Monate einmal machen."
+ },
+ "te_china_1946_offer_line_tt": {
+  "en": "We offer the other side a line between two countries. They answer within days.",
+  "de": "Wir bieten der anderen Seite eine Linie zwischen zwei Ländern an. Sie antwortet innerhalb weniger Tage."
+ },
+ "te_china_1946_offer_year_tt": {
+  "en": "We offer the Communists another year of truce. They answer within days.",
+  "de": "Wir bieten den Kommunisten ein weiteres Jahr Waffenruhe an. Sie antworten innerhalb weniger Tage."
+ },
+ "te_china_1946_offices_open": {
+  "en": "Offices on the Other Side",
+  "de": "Büros auf der anderen Seite"
+ },
+ "te_china_1946_offices_open_desc": {
+  "en": "Our officials have desks in the other China, and theirs have desks here.",
+  "de": "Unsere Beamten haben Schreibtische im anderen China, und dessen Beamte haben Schreibtische hier."
+ },
+ "te_china_1946_on_the_strait": {
+  "en": "Garrison on the Strait",
+  "de": "Garnison an der Meerenge"
+ },
+ "te_china_1946_on_the_strait_desc": {
+  "en": "What is left of our armies is dug in on Formosa.",
+  "de": "Was von unseren Armeen übrig ist, hat sich auf Formosa eingegraben."
+ },
+ "te_china_1946_one_government_tt": {
+  "en": "Our country joins [SCOPE.sCountry('te_china_other').GetName], with all its land. A player continues as the united country.",
+  "de": "Unser Land schließt sich [SCOPE.sCountry('te_china_other').GetAltName('DAT')] an, mit all seinem Land. Ein Spieler führt das vereinte Land weiter."
+ },
+ "te_china_1946_overstretched": {
+  "en": "Overstretched Armies",
+  "de": "Überdehnte Armeen"
+ },
+ "te_china_1946_overstretched_desc": {
+  "en": "Our divisions guard more cities and railways than they can hold, and the villages between them belong to the enemy.",
+  "de": "Unsere Divisionen bewachen mehr Städte und Eisenbahnen, als sie halten können, und die Dörfer dazwischen gehören dem Feind."
+ },
+ "te_china_1946_parties_in": {
+  "en": "Room for Other Parties",
+  "de": "Platz für andere Parteien"
+ },
+ "te_china_1946_parties_in_desc": {
+  "en": "We have given other parties a place in public life after the settlement in China.",
+  "de": "Nach der Regelung in China haben wir anderen Parteien einen Platz im öffentlichen Leben eingeräumt."
+ },
+ "te_china_1946_peasants_join": {
+  "en": "Peasants at the Front",
+  "de": "Bauern an der Front"
+ },
+ "te_china_1946_peasants_join_desc": {
+  "en": "The villages behind our lines send their sons to the army and carry its grain. More of them come with each month of the war.",
+  "de": "Die Dörfer hinter unseren Linien schicken ihre Söhne zur Armee und tragen ihr das Getreide zu. Mit jedem Kriegsmonat werden es mehr."
+ },
+ "te_china_1946_press_for_line_tt": {
+  "en": "We ask the Nationalists to offer a line between two countries. They decide within weeks.",
+  "de": "Wir bitten die Nationalisten, eine Linie zwischen zwei Ländern anzubieten. Sie entscheiden innerhalb weniger Wochen."
+ },
+ "te_china_1946_prices_run": {
+  "en": "Money by the Bundle",
+  "de": "Geld im Bündel"
+ },
+ "te_china_1946_prices_run_desc": {
+  "en": "We pay for the war by printing money.",
+  "de": "Wir bezahlen den Krieg, indem wir Geld drucken."
+ },
+ "te_china_1946_pull_back_button": {
+  "en": "Pull the Armies Back",
+  "de": "Armeen zurückziehen"
+ },
+ "te_china_1946_pull_back_button_desc": {
+  "en": "We withdraw our forward divisions from the truce line. We can move our armies along the line once every six months.",
+  "de": "Wir ziehen unsere vorgeschobenen Divisionen von der Waffenruhelinie zurück. Wir können unsere Armeen entlang der Linie alle sechs Monate einmal bewegen."
+ },
+ "te_china_1946_purge": {
+  "en": "The Reckoning",
+  "de": "Die Abrechnung"
+ },
+ "te_china_1946_purge_desc": {
+  "en": "Our police are looking for those who served the other side in the civil war.",
+  "de": "Unsere Polizei sucht diejenigen, die im Bürgerkrieg der anderen Seite gedient haben."
+ },
+ "te_china_1946_renew_12_tt": {
+  "en": "The truce runs for 12 more months.",
+  "de": "Die Waffenruhe gilt für 12 weitere Monate."
+ },
+ "te_china_1946_renew_3_tt": {
+  "en": "The truce runs for 3 more months.",
+  "de": "Die Waffenruhe gilt für 3 weitere Monate."
+ },
+ "te_china_1946_renew_6_tt": {
+  "en": "The truce runs for 6 more months.",
+  "de": "Die Waffenruhe gilt für 6 weitere Monate."
+ },
+ "te_china_1946_rents_cut": {
+  "en": "Rents Cut",
+  "de": "Gesenkte Pachten"
+ },
+ "te_china_1946_rents_cut_desc": {
+  "en": "We have cut rents and interest and left the land with its owners.",
+  "de": "Wir haben Pacht und Zinsen gesenkt und das Land seinen Eigentümern gelassen."
+ },
+ "te_china_1946_ship_arms_button": {
+  "en": "Ship Arms to the Nationalists",
+  "de": "Waffen an die Nationalisten"
+ },
+ "te_china_1946_ship_arms_button_desc": {
+  "en": "We supply the Nationalist armies for a year.",
+  "de": "Wir versorgen die nationalistischen Armeen für ein Jahr."
+ },
+ "te_china_1946_soviet_arms": {
+  "en": "Soviet Arms",
+  "de": "Sowjetische Waffen"
+ },
+ "te_china_1946_soviet_arms_desc": {
+  "en": "The Soviet Union is supplying our armies.",
+  "de": "Die Sowjetunion versorgt unsere Armeen."
+ },
+ "te_china_1946_strain_add_10": {
+  "en": "Strain on the truce rises by #N 10#!",
+  "de": "Belastung der Waffenruhe steigt um #N 10#!"
+ },
+ "te_china_1946_strain_add_15": {
+  "en": "Strain on the truce rises by #N 15#!",
+  "de": "Belastung der Waffenruhe steigt um #N 15#!"
+ },
+ "te_china_1946_strain_add_20": {
+  "en": "Strain on the truce rises by #N 20#!",
+  "de": "Belastung der Waffenruhe steigt um #N 20#!"
+ },
+ "te_china_1946_strain_add_25": {
+  "en": "Strain on the truce rises by #N 25#!",
+  "de": "Belastung der Waffenruhe steigt um #N 25#!"
+ },
+ "te_china_1946_strain_add_5": {
+  "en": "Strain on the truce rises by #N 5#!",
+  "de": "Belastung der Waffenruhe steigt um #N 5#!"
+ },
+ "te_china_1946_strain_bar": {
+  "en": "Strain on the Truce",
+  "de": "Belastung der Waffenruhe"
+ },
+ "te_china_1946_strain_bar_desc": {
+  "en": "Strain: #v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#! of 100, changing by #v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#! each month",
+  "de": "Belastung: #v [GetGlobalVariable('te_china_1946_strain').GetValue|0]#! von 100, monatliche Änderung: #v [GetPlayer.MakeScope.ScriptValue('te_china_1946_strain_monthly')|=-0]#!"
+ },
+ "te_china_1946_strain_subtract_10": {
+  "en": "Strain on the truce falls by #P 10#!",
+  "de": "Belastung der Waffenruhe sinkt um #P 10#!"
+ },
+ "te_china_1946_strain_subtract_15": {
+  "en": "Strain on the truce falls by #P 15#!",
+  "de": "Belastung der Waffenruhe sinkt um #P 15#!"
+ },
+ "te_china_1946_strain_subtract_20": {
+  "en": "Strain on the truce falls by #P 20#!",
+  "de": "Belastung der Waffenruhe sinkt um #P 20#!"
+ },
+ "te_china_1946_strain_subtract_25": {
+  "en": "Strain on the truce falls by #P 25#!",
+  "de": "Belastung der Waffenruhe sinkt um #P 25#!"
+ },
+ "te_china_1946_strain_subtract_5": {
+  "en": "Strain on the truce falls by #P 5#!",
+  "de": "Belastung der Waffenruhe sinkt um #P 5#!"
+ },
+ "te_china_1946_stretch_add_1": {
+  "en": "The Nationalists' overstretch rises by #v 1#!",
+  "de": "Die Überdehnung der Nationalisten steigt um #v 1#!"
+ },
+ "te_china_1946_stretch_add_2": {
+  "en": "The Nationalists' overstretch rises by #v 2#!",
+  "de": "Die Überdehnung der Nationalisten steigt um #v 2#!"
+ },
+ "te_china_1946_stretch_subtract_1": {
+  "en": "The Nationalists' overstretch falls by #v 1#!",
+  "de": "Die Überdehnung der Nationalisten sinkt um #v 1#!"
+ },
+ "te_china_1946_stretch_subtract_2": {
+  "en": "The Nationalists' overstretch falls by #v 2#!",
+  "de": "Die Überdehnung der Nationalisten sinkt um #v 2#!"
+ },
+ "te_china_1946_teams_out_tt": {
+  "en": "We have no extra truce teams in China",
+  "de": "Wir haben keine zusätzlichen Waffenruhe-Kommissionen in China"
+ },
+ "te_china_1946_truce_open_tt": {
+  "en": "The truce holds, and no attack has been ordered",
+  "de": "Die Waffenruhe hält, und kein Angriff ist befohlen"
+ },
+ "te_china_1946_truce_teams": {
+  "en": "Truce Teams in China",
+  "de": "Waffenruhe-Kommissionen in China"
+ },
+ "te_china_1946_truce_teams_button": {
+  "en": "Send More Truce Teams",
+  "de": "Mehr Kommissionen entsenden"
+ },
+ "te_china_1946_truce_teams_button_desc": {
+  "en": "We send more officers and aircraft to the truce headquarters in Beiping for a year.",
+  "de": "Wir schicken für ein Jahr zusätzliche Offiziere und Flugzeuge an das Waffenruhe-Hauptquartier in Beiping."
+ },
+ "te_china_1946_truce_teams_desc": {
+  "en": "Our officers and aircraft are serving with the truce teams in China.",
+  "de": "Unsere Offiziere und Flugzeuge dienen bei den Waffenruhe-Kommissionen in China."
+ },
+ "te_china_1946_two_countries_tt": {
+  "en": "Each side keeps the land it governs and drops its claims on the other. The rivalry between them ends, and a five-year truce begins.",
+  "de": "Jede Seite behält das Land, das sie regiert, und gibt ihre Ansprüche auf die andere auf. Die Rivalität zwischen ihnen endet, und eine fünfjährige Waffenruhe beginnt."
+ },
+ "te_china_1946_victory": {
+  "en": "Victor in the Civil War",
+  "de": "Sieger im Bürgerkrieg"
+ },
+ "te_china_1946_victory_desc": {
+  "en": "We have won the Chinese Civil War.",
+  "de": "Wir haben den Chinesischen Bürgerkrieg gewonnen."
+ },
+ "te_china_1946_villages_armed": {
+  "en": "Armed Villages",
+  "de": "Bewaffnete Dörfer"
+ },
+ "te_china_1946_villages_armed_desc": {
+  "en": "The villages behind our lines supply our army with recruits, porters and news of the enemy.",
+  "de": "Die Dörfer hinter unseren Linien versorgen unsere Armee mit Rekruten, Trägern und Nachrichten über den Feind."
+ },
+ "te_china_1946_war_name": {
+  "en": "Chinese Civil War",
+  "de": "Chinesischer Bürgerkrieg"
+ },
+ "te_china_1946_war_on_tt": {
+  "en": "The Chinese Civil War is being fought",
+  "de": "Der Chinesische Bürgerkrieg ist im Gange"
+ },
+ "war_goal_te_china_1946_rule": {
+  "en": "Rule over China, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "de": "Herrschaft über China, [WAR_GOAL_DRAFT.GetTarget.GetAltName('VON')]"
+ },
+ "war_goal_te_china_1946_rule_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] governs all of China. If [WAR_GOAL_DRAFT.GetTarget.GetName] is the Nationalist side, it keeps Formosa.",
+  "de": "[WAR_GOAL_DRAFT.GetHolder.GetAltName('NOM')|U] regiert ganz China. Falls [WAR_GOAL_DRAFT.GetTarget.GetAltName('NOM')] die nationalistische Seite ist, behält sie Formosa."
+ },
+ "war_goal_te_china_1946_rule_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them rule all of China.",
+  "de": "Versuchen, [WAR_GOAL_DRAFT.GetHolder.GetAltName('AKK')] auf unsere Seite zu ziehen, indem wir bei der Herrschaft über ganz China helfen."
+ },
+ "war_goal_te_china_1946_rule_type_desc": {
+  "en": "The winner governs all of China. If the Nationalists lose, they keep Formosa. If a side gives way before the fighting starts, the truce is restored instead. Holding land does not enforce this goal. Only a capitulation or a peace does.",
+  "de": "Der Sieger regiert ganz China. Verlieren die Nationalisten, behalten sie Formosa. Gibt eine Seite vor Beginn der Kämpfe nach, wird stattdessen die Waffenruhe wiederhergestellt. Die Besetzung von Land setzt dieses Ziel nicht durch. Das tun nur eine Kapitulation oder ein Friedensschluss."
+ },
+ "war_goal_te_china_1946_rule_type_name": {
+  "en": "Rule over China",
+  "de": "Herrschaft über China"
+ }
+}

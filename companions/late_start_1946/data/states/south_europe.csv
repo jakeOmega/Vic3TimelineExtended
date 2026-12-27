@@ -1,0 +1,65 @@
+state,owner,splits,claims,sources,note
+LOMBARDY,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+PIEDMONT,ITA,,,sovereign_states_1940s;france_territory,"France wanted Tende and La Brigue, which are smaller than a province"
+SARDINIA,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+MALTA,GBR*,,,sovereign_states_1940s,A Crown colony
+UMBRIA,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+CORSICA,FRA,,,france_territory,
+CAMPANIA,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+CALABRIA,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+APULIA,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+ABRUZZO,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+SAVOY,FRA,,,france_territory,
+EMILIA,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+TUSCANY,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+ROMAGNA,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+LAZIO,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+VENETIA,ITA,,,sovereign_states_1940s;hansard_amg_italy,"Udine stayed under Allied Military Government when the rest of northern Italy was handed back on December 31, 1945. It is shown as Italian: it was kept for military reasons and not as disputed land"
+SICILY,ITA,,,sovereign_states_1940s;hansard_amg_italy,
+NEW_CASTILE,SPA,,,provinces_of_spain,
+GALICIA,SPA,,,provinces_of_spain,
+ASTURIAS,SPA,,,provinces_of_spain,
+OLD_CASTILE,SPA,,,provinces_of_spain,
+BASQUE_COUNTRY,SPA,,,provinces_of_spain,
+ARAGON,SPA,,,provinces_of_spain,
+CATALONIA,SPA,,,provinces_of_spain,
+BALEARIC_ISLANDS,SPA,,,provinces_of_spain,
+LOWER_ANDALUSIA,SPA,,,provinces_of_spain,
+UPPER_ANDALUSIA,SPA,old:GBR>GBR*,,provinces_of_spain;sovereign_states_1940s;gibraltar,"Gibraltar is a Crown colony. No Spanish claim is given: it was ceded by the Treaty of Utrecht, and Franco renewed the claim only in the 1950s"
+EXTREMADURA,SPA,,,provinces_of_spain;portugal_spain_border,"Portugal disputes Olivenza, which is smaller than a province"
+VALENCIA,SPA,,,provinces_of_spain,
+BEIRA,POR,,,portugal_spain_border,
+ESTREMADURA,POR,,,portugal_spain_border,
+ALENTEJO,POR,,,portugal_spain_border,
+CAPE_VERDE,POR*,,,sovereign_states_1940s,
+CANARY_ISLANDS,SPA,,,provinces_of_spain,
+AZORES,POR,,,azores,
+MADEIRA,POR,,,portugal_spain_border,
+EASTERN_THRACE,TUR,,,greece_turkey_border;frus_turkey_demands,"In June 1945 the USSR asked for bases on the Straits, which is not a claim to the land"
+DOBRUDJA,ROM,lat<43.85>BUL,,treaty_of_craiova;paris_treaties_1947,"Southern Dobrudja has been Bulgarian since the 1940 Treaty of Craiova, which closes the dispute"
+ALBANIA,ALB,,GRE,sovereign_states_1940s;frus_greek_claims,"Northern Epirus: the Greek memorandum of March 2, 1945 to the United States expected to claim it"
+BOSNIA,YUG,,,yugoslavia,
+NORTHERN_THRACE,BUL,,GRE,paris_treaties_1947;frus_greek_claims;frus_greek_bulgaria,"Greece asked for a better strategic frontier with Bulgaria on March 2, 1945. It named no line until the memorandum of April 1946"
+BULGARIA,BUL,,,paris_treaties_1947,
+SLOVENIA,YUG,,,yugoslavia,
+DALMATIA,YUG,,,yugoslavia;frus_italian_claim,"Italy asked only for guarantees for Zara's Italians, not for the land"
+CROATIA,YUG,,,yugoslavia,
+SLAVONIA,YUG,,,yugoslavia,
+ISTRIA,YUG*,"near:14.1,45.6>TRE; near:13.5,46.1>TRE",YUG;ITA,belgrade_agreement;morgan_line;frus_morgan_line;frus_yugoslav_claim;frus_italian_claim,"Venezia Giulia, split by the Morgan line of June 1945. TRE stands for Zone A (Trieste, Gorizia), under Allied Military Government; Yugoslavia ran Zone B under its army. Pola was in Zone A but its province is mostly Zone B. In September 1945 Yugoslavia claimed all of it, and Italy the land west of the Wilson line"
+MONTENEGRO,YUG,,,yugoslavia,
+WESTERN_SERBIA,YUG,,,yugoslavia,
+EASTERN_SERBIA,YUG,,,yugoslavia,
+KOSOVO,YUG,,,yugoslavia,
+CRETE,GRE,,,greece,
+WEST_AEGEAN_ISLANDS,GRE,,,greece,
+EAST_AEGEAN_ISLANDS,GRE,"near:27.27,36.36>GBR*",GRE,greece;dodecanese;dodecanese_british;frus_dragoumis,"The Dodecanese were under British military administration from May 1945 until 1947, and claimed by Greece"
+ATTICA,GRE,,,greece,
+THESSALIA,GRE,,,greece,
+SKOPIA,YUG,,,yugoslavia,
+MACEDONIA,GRE,,,greece,
+WESTERN_THRACE,GRE,,,greece;greece_turkey_border;frus_bulgarian_thrace,No Bulgarian claim is given: Bulgaria's memorandum asking for Thrace is of April 1946
+IONIAN_ISLANDS,GRE,,,greece,
+PELOPONNESE,GRE,,,greece,
+MURCIA,SPA,,,provinces_of_spain,
+LEON,SPA,,,provinces_of_spain,
+ENTRE_DOURO_E_MINHO,POR,,,portugal_spain_border,

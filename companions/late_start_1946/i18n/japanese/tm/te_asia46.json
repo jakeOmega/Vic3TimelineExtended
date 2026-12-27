@@ -1,0 +1,2342 @@
+{
+ "MLY": {
+  "en": "Malaya",
+  "ja": "マラヤ"
+ },
+ "MLY_ADJ": {
+  "en": "Malayan",
+  "ja": "マラヤ"
+ },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "ja": "カシミール戦争"
+ },
+ "dp_te_asia46_kashmir_war_desc": {
+  "en": "India and Pakistan each say that Kashmir is theirs.",
+  "ja": "インドとパキスタンは、それぞれカシミールは自国のものだと主張しています。"
+ },
+ "je_te_asia46_kashmir": {
+  "en": "Kashmir",
+  "ja": "カシミール"
+ },
+ "je_te_asia46_kashmir_line_conclusion_desc": {
+  "en": "A line divides Kashmir. Neither side calls it a border.",
+  "ja": "境界線がカシミールを分割しています。どちらの側もそれを国境とは呼びません。"
+ },
+ "je_te_asia46_kashmir_other_conclusion_desc": {
+  "en": "The quarrel over Kashmir ended in another way.",
+  "ja": "カシミールをめぐる争いは、別の形で終わりました。"
+ },
+ "je_te_asia46_kashmir_ours_conclusion_desc": {
+  "en": "All of Kashmir is ours.",
+  "ja": "カシミール全土が我が国のものです。"
+ },
+ "je_te_asia46_kashmir_reason": {
+  "en": "India and Pakistan both claim Kashmir. While they fight over it in the hills, the bar shows India's hold on the state. In a month it moves by 2 points for each step between India's effort and Pakistan's, and by 1 point in winter, when the passes are shut. A cease-fire draws a line that depends on the bar.",
+  "ja": "インドとパキスタンはともにカシミールの領有を主張しています。両国が丘陵で争っている間、バーはインドの藩王国支配を示します。支配は毎月、インドとパキスタンの投入の差1段階につき2ポイント動き、峠が閉ざされる冬は1ポイント動きます。停戦の際は、バーに応じた境界線が引かれます。"
+ },
+ "je_te_asia46_kashmir_status_asked": {
+  "en": "A cease-fire was offered within the last eight months. India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "ja": "過去8か月以内に停戦が提案されました。インドの投入は#v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!、パキスタンの投入は#v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!です。"
+ },
+ "je_te_asia46_kashmir_status_start": {
+  "en": "India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "ja": "インドの投入は#v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!、パキスタンの投入は#v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!です。"
+ },
+ "je_te_asia46_kashmir_status_vote": {
+  "en": "The fighting has stopped, and Kashmir is getting ready to vote. The winner takes all of it.",
+  "ja": "戦闘は停止し、カシミールは投票の準備を進めています。勝者が全土を得ます。"
+ },
+ "je_te_asia46_kashmir_status_war": {
+  "en": "India and Pakistan are at war. The bar no longer counts, and the peace decides who gets Kashmir.",
+  "ja": "インドとパキスタンは戦争中です。バーはもはや意味を持たず、誰がカシミールを得るかは講和で決まります。"
+ },
+ "je_te_asia46_kashmir_theirs_conclusion_desc": {
+  "en": "Kashmir has gone to the other side.",
+  "ja": "カシミールは相手側のものとなりました。"
+ },
+ "je_te_asia46_malaya": {
+  "en": "The Malayan Emergency",
+  "ja": "マラヤ非常事態"
+ },
+ "je_te_asia46_malaya_handed_conclusion_desc": {
+  "en": "Malaya is independent, and the Emergency is its own affair now.",
+  "ja": "マラヤは独立し、非常事態は今やマラヤ自身の問題です。"
+ },
+ "je_te_asia46_malaya_lost_conclusion_desc": {
+  "en": "The guerrillas have marched into Kuala Lumpur.",
+  "ja": "ゲリラがクアラルンプールへ進軍してきました。"
+ },
+ "je_te_asia46_malaya_other_conclusion_desc": {
+  "en": "The Emergency ended in another way.",
+  "ja": "非常事態は別の形で終わりました。"
+ },
+ "je_te_asia46_malaya_reason": {
+  "en": "Communist guerrillas fight the government of Malaya from the jungle. The bar shows the government's hold on the country. At 95 it has won, and at 5 it is about to lose. Each month the hold falls by 2 and rises by 1 for each step of effort. Guarded villages, citizenship, a date for independence and good government raise it faster. A Communist China across the sea lowers it by 1, and from 1960 on the guerrillas run out of men and it rises by 1.",
+  "ja": "共産ゲリラがジャングルからマラヤの政府と戦っています。バーは政府のマラヤ支配を示します。95で政府の勝利となり、5では敗北寸前です。支配は毎月2低下し、投入1段階につき1上昇します。監視下の村、市民権、独立の期日、善政により上昇が速まります。海の向こうに共産中国があると1低下し、1960年以降はゲリラの兵が尽きて1上昇します。"
+ },
+ "je_te_asia46_malaya_settled_conclusion_desc": {
+  "en": "The guerrillas have come out of the jungle, and their party is legal.",
+  "ja": "ゲリラは密林から出てきました。その党は合法となっています。"
+ },
+ "je_te_asia46_malaya_status_high": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas are short of rice and lose more men than they can find.",
+  "ja": "取り組みの度合いは#v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!です。ゲリラは米が尽きかけ、補充できないほどの兵を失っています。"
+ },
+ "je_te_asia46_malaya_status_low": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas move as they like in most of the country.",
+  "ja": "取り組みの度合いは#v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!です。ゲリラは国内の大半を思いのままに動き回っています。"
+ },
+ "je_te_asia46_malaya_status_start": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Neither side is winning yet.",
+  "ja": "取り組みの度合いは#v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!です。まだどちらも優勢ではありません。"
+ },
+ "je_te_asia46_malaya_won_conclusion_desc": {
+  "en": "The guerrillas are beaten, and the Emergency is over.",
+  "ja": "ゲリラは打ち破られ、非常事態は終わりました。"
+ },
+ "je_te_asia46_occupation": {
+  "en": "The Occupation of Japan",
+  "ja": "日本占領"
+ },
+ "je_te_asia46_occupation_other_conclusion_desc": {
+  "en": "The occupation ended without a treaty.",
+  "ja": "占領は条約なしに終わりました。"
+ },
+ "je_te_asia46_occupation_peace_conclusion_desc": {
+  "en": "The peace treaty has taken effect, and Japan governs itself.",
+  "ja": "講和条約が発効し、日本は自らを統治しています。"
+ },
+ "je_te_asia46_occupation_reason": {
+  "en": "American officers have governed Japan through its own ministers since the surrender of 1945. The occupation ends when the two have signed a peace treaty and it has taken effect. The question comes before the United States in 1951, and either side can bring it up from 1947.",
+  "ja": "1945年の降伏以来、アメリカの将校が日本の大臣を通じて日本を統治してきました。占領は、両国が講和条約に署名し、それが発効した時に終わります。この問題は1951年にアメリカに提起され、1947年からはどちらの側も持ち出すことができます。"
+ },
+ "je_te_asia46_occupation_refused_conclusion_desc": {
+  "en": "The Americans have told us that their army will stay and that there will be no treaty.",
+  "ja": "アメリカは我が国に、アメリカ軍は駐留を続け、条約はないと通告しました。"
+ },
+ "je_te_asia46_occupation_status_later": {
+  "en": "The peace treaty has been put off for now.",
+  "ja": "講和条約は当面延期されています。"
+ },
+ "je_te_asia46_occupation_status_peace": {
+  "en": "The occupation has been told to finish, and a treaty is being drafted.",
+  "ja": "占領を終えるよう指示が下り、条約が起草されています。"
+ },
+ "je_te_asia46_occupation_status_rebuild": {
+  "en": "The occupation is there to get Japan's industry going again.",
+  "ja": "占領の目的は、日本の産業を立て直すことです。"
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "ja": "占領は改革を続け、大企業を解体します。"
+ },
+ "je_te_asia46_occupation_status_signed": {
+  "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
+  "ja": "講和条約は署名されました。署名の約7か月後、十分な数の政府が批准すると発効します。"
+ },
+ "je_te_asia46_occupation_status_start": {
+  "en": "The occupation is at work on Japan's laws, its land and its great companies.",
+  "ja": "占領当局は、日本の法律、土地、大企業の改革に取り組んでいます。"
+ },
+ "je_te_asia46_occupation_stays_conclusion_desc": {
+  "en": "We have told Japan that our army will stay and that there will be no treaty.",
+  "ja": "我が国は日本に、我が軍は駐留を続け、条約はないと通告しました。"
+ },
+ "te_asia46.1.a": {
+  "en": "Hand them our draft, and give them a few days.",
+  "ja": "我々の草案を渡し、数日の猶予を与える。"
+ },
+ "te_asia46.1.b": {
+  "en": "It is their constitution. Let the cabinet write it.",
+  "ja": "彼らの憲法だ。内閣に書かせよう。"
+ },
+ "te_asia46.1.c": {
+  "en": "No emperor at all. Japan will be a republic.",
+  "ja": "天皇は一切なし。日本は共和国となる。"
+ },
+ "te_asia46.1.d": {
+  "en": "Japan's cabinet has sent us its changes to the constitution of 1889. The emperor would still stand above the law, and the army's old rights are struck out in one line that could be put back in another. General MacArthur's staff have written a draft of their own in a week. Parliament would be the highest power, the emperor a symbol, and women the equals of men, and one article gives up war. The generals' lawyers are not sure that an occupying army may do this.",
+  "ja": "日本の内閣が、1889年の憲法の改正案を送ってきました。天皇は依然として法の上に立ち、軍の旧来の特権は一行削られただけで、別の条文でいつでも戻せます。マッカーサー元帥の幕僚は、一週間で独自の草案を書き上げました。そこでは議会が最高の権力となり、天皇は象徴、女性は男性と平等で、ある条文は戦争を放棄しています。将軍の法律顧問たちは、占領軍がこのようなことをしてよいのか自信がありません。"
+ },
+ "te_asia46.1.f": {
+  "en": "The ballroom on the sixth floor had been cut up with screens, and behind each screen three or four officers were writing a chapter. The youngest of them had grown up in Tokyo. On Monday she had taken a jeep around the city's libraries and signed for every constitution that they had, from a different library each time so that nobody would ask why. By Thursday the Weimar one had coffee on it. \\\"How many rights can a woman have before the colonel notices?\\\" said the man at the next desk. She was typing and did not look up. \\\"I have got to twenty-one,\\\" she said.",
+  "ja": "六階の舞踏室は衝立で仕切られ、どの衝立の陰でも三、四人の将校が一章ずつ書いていた。その中で一番若い彼女は、東京で育った。月曜、彼女はジープで市内の図書館を回り、そこにある憲法という憲法を借り出した。理由を聞かれないよう、毎回別の図書館で。木曜には、ワイマール憲法にコーヒーの染みがついていた。「大佐が気づくまでに、女性はいくつ権利を持てるかな」と隣の机の男が言った。彼女はタイプを打つ手を止めず、顔も上げなかった。「二十一まで来たわ」と彼女は言った。"
+ },
+ "te_asia46.1.t": {
+  "en": "A Constitution for Japan",
+  "ja": "日本の憲法"
+ },
+ "te_asia46.10.a": {
+  "en": "Take every order they have, day shift and night shift.",
+  "ja": "注文はすべて受けろ。昼夜二交代だ。"
+ },
+ "te_asia46.10.b": {
+  "en": "Share the orders out among the small workshops.",
+  "ja": "注文は町工場に分けて回す。"
+ },
+ "te_asia46.10.c": {
+  "en": "Trucks and blankets, yes. No shells and no napalm.",
+  "ja": "トラックと毛布はよい。砲弾とナパームは断る。"
+ },
+ "te_asia46.10.d": {
+  "en": "The armies in Korea need trucks, sandbags, blankets, barbed wire and shells, and we are the nearest country that makes them. American officers are going from factory to factory with order forms, and they pay in dollars. The motor works were about to close last month, and now they are hiring. The unions say that the men are on double shifts for the same pay. Some of the orders are for napalm tanks, and the workers know what those are for.",
+  "ja": "朝鮮の軍隊はトラック、土嚢、毛布、有刺鉄線、砲弾を必要としており、それらを作る最も近い国が我が国です。アメリカの将校が注文書を手に工場を回り、支払いはドルです。先月つぶれかけていたモーター工場は、今や人を雇っています。組合は、労働者が同じ賃金で二交代分働かされていると訴えています。注文の中にはナパーム弾のタンクもあり、労働者はその用途を知っています。"
+ },
+ "te_asia46.10.f": {
+  "en": "Remarks heard at the gate of a motor works in Aichi, at the change of shift.\\n\\n\\\"Last spring they called out the names of the ones who were to go. Now they stop you in the street and ask if your cousin can weld.\\\"\\n\\n\\\"A thousand trucks. I have never seen a thousand of anything.\\\"\\n\\n\\\"My cousin's husband is in Pusan. He writes that it rains, and that the trucks are good.\\\"\\n\\n\\\"I will sleep on Sunday.\\\"\\n\\n\\\"The shop has fish again. She asked if I wanted the head as well, and I took it.\\\"",
+  "ja": "愛知のモーター工場の門で、交代時間に聞かれた言葉。\\n\\n「去年の春は、辞めさせる者の名前を呼び上げていた。今は道で呼び止めて、従兄弟は溶接ができるかと聞いてくる」\\n\\n「トラック千台だと。千個もある物なんて見たことがない」\\n\\n「従姉の亭主は釜山にいる。雨ばかりだが、トラックはいいと書いてくる」\\n\\n「日曜は寝る」\\n\\n「店にまた魚が並んでる。頭もいるかと聞かれたから、もらった」"
+ },
+ "te_asia46.10.t": {
+  "en": "Orders from Korea",
+  "ja": "朝鮮からの注文"
+ },
+ "te_asia46.11.a": {
+  "en": "Peace, with a pact and our bases.",
+  "ja": "講和する。協定と基地を添えて。"
+ },
+ "te_asia46.11.b": {
+  "en": "Peace, and we take our soldiers home.",
+  "ja": "講和し、兵は本国へ引き揚げる。"
+ },
+ "te_asia46.11.c": {
+  "en": "Not yet. Two more years.",
+  "ja": "まだ早い。あと二年だ。"
+ },
+ "te_asia46.11.d": {
+  "en": "Our army still governs Japan. Our diplomats say that people who are kept waiting for peace too long begin to hate the guest. They have a draft that asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ja": "我が軍はいまも日本を統治しています。外交官たちは、講和を長く待たされた国民は客を憎み始めると言います。彼らの草案は賠償を求めず、日本の貿易にも制限を設けません。統合参謀本部は、基地が残り、条約と併せて協定が結ばれなければ署名しないでしょう。モスクワと日本の一部の政治家は、外国兵のいない中立の日本を望んでいます。どう決まろうと、沖縄は我々の手に残ります。"
+ },
+ "te_asia46.11.d_again": {
+  "en": "We put off peace with Japan once and said that we would come back to it. Since then there has been a meeting outside our headquarters every week. The draft has not changed. It asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Others would leave Japan neutral, with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ja": "我々は一度日本との講和を先送りし、改めて取り組むと言いました。それ以来、総司令部の前では毎週集会が開かれています。草案は変わっていません。賠償を求めず、日本の貿易にも制限を設けません。統合参謀本部は、基地が残り、条約と併せて協定が結ばれなければ署名しないでしょう。外国兵を置かない中立の日本にすべきだという者もいます。どう決まろうと、沖縄は我々の手に残ります。"
+ },
+ "te_asia46.11.d_korea": {
+  "en": "Our army still governs Japan, and our planes fly to Korea from its airfields. Our diplomats say that this is the time to make peace, while Japan has a reason to want us there. Their draft asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "ja": "我が軍はいまも日本を統治し、我が軍機は日本の飛行場から朝鮮へ飛んでいます。外交官たちは、日本が我々にいてほしいと思う理由がある今こそ、講和の時だと言います。彼らの草案は賠償を求めず、日本の貿易にも制限を設けません。統合参謀本部は、基地が残り、条約と併せて協定が結ばれなければ署名しないでしょう。モスクワと日本の一部の政治家は、外国兵のいない中立の日本を望んでいます。どう決まろうと、沖縄は我々の手に残ります。"
+ },
+ "te_asia46.11.e": {
+  "en": "Never. Japan stays under our command.",
+  "ja": "断じてない。日本は我々の指揮下にとどまる。"
+ },
+ "te_asia46.11.f": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nThe two Chinas each say that they will come if the other does not. The British will invite neither, and we have agreed.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "ja": "サンフランシスコのオペラハウスの席次に関する覚書（実現した場合）：\\n\\n各国代表団は英語のアルファベット順に着席する。イタリアが来れば、日本はイタリアとラオスの間となるが、これは未定である。\\n二つの中国は、相手が来なければ出席すると、それぞれ述べている。イギリスはどちらも招かない意向で、我々も同意した。\\nインドは、出席せず独自に講和すると書面で伝えてきた。\\n日本の演説は部屋の長さほどもある巻紙に書かれており、日本語で読み上げられる。裏方には片づけないよう伝えること。\\n金曜にはオペラの公演があり、舞台装置はそれまでに戻さねばならない。"
+ },
+ "te_asia46.11.f_one_china": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nChina says that it will bring sixty people. We have written back that there are forty chairs.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "ja": "サンフランシスコのオペラハウスの席次に関する覚書（実現した場合）：\\n\\n各国代表団は英語のアルファベット順に着席する。イタリアが来れば、日本はイタリアとラオスの間となるが、これは未定である。\\n中国は六十人を連れてくると言っている。椅子は四十脚だと返書した。\\nインドは、出席せず独自に講和すると書面で伝えてきた。\\n日本の演説は部屋の長さほどもある巻紙に書かれており、日本語で読み上げられる。裏方には片づけないよう伝えること。\\n金曜にはオペラの公演があり、舞台装置はそれまでに戻さねばならない。"
+ },
+ "te_asia46.11.t": {
+  "en": "A Treaty with Japan",
+  "ja": "日本との条約"
+ },
+ "te_asia46.12.a": {
+  "en": "Sign both. We will have our country back.",
+  "ja": "両方に署名する。祖国を取り戻すのだ。"
+ },
+ "te_asia46.12.b": {
+  "en": "Sign the peace and a pact, but no bases on our soil.",
+  "ja": "講和と協定には署名する。だが国土に基地は置かせない。"
+ },
+ "te_asia46.12.c": {
+  "en": "Peace with everyone, or no peace yet.",
+  "ja": "すべての国との講和でなければ、まだ講和しない。"
+ },
+ "te_asia46.12.d": {
+  "en": "The Americans are ready to make peace. Their treaty would end the occupation, ask for no reparations, and take away nothing that we have not lost already. There is a second paper to sign the same day. It lets them keep their soldiers in Japan, and it does not quite say that they must defend us. The Socialists have split over it. Some of our professors want no peace at all until the Soviet Union and China will sign one too.",
+  "ja": "アメリカは講和の用意を整えました。その条約は占領を終わらせ、賠償を求めず、すでに失ったもの以外は何も奪いません。同じ日に署名する文書がもう一つあります。これはアメリカが日本に軍隊を駐留させることを認めるもので、我が国を防衛する義務があるとは明言していません。社会主義者はこれをめぐって分裂しました。一部の学者は、ソビエト連邦と中国も署名するまで、いかなる講和も望まないとしています。"
+ },
+ "te_asia46.12.f": {
+  "en": "The prime minister had asked for the text to be read aloud, and a secretary was reading it. At the second article somebody in the corridor dropped a tray. The secretary waited and went on. Formosa, the Kuriles, the southern half of Sakhalin. At each name the oldest of the ministers nodded slightly, as if somebody were being introduced to him. \\\"And the other one?\\\" said the prime minister. The secretary held it up. It was a single sheet with five articles on it. \\\"I will sign that one by myself,\\\" said the prime minister.",
+  "ja": "首相が本文を読み上げるよう求め、秘書官が読んでいた。第二条で、廊下の誰かが盆を落とした。秘書官は待ってから続けた。台湾、千島列島、樺太の南半分。地名が挙がるたびに、最年長の大臣は、誰かを紹介されたかのように小さくうなずいた。「で、もう一つのほうは」と首相が言った。秘書官はそれを掲げた。五か条を記した一枚の紙だった。「それは私一人で署名する」と首相は言った。"
+ },
+ "te_asia46.12.t": {
+  "en": "Two Treaties",
+  "ja": "二つの条約"
+ },
+ "te_asia46.13.a": {
+  "en": "Say what is wrong with it, and walk out.",
+  "ja": "条約の誤りを指摘して、退場する。"
+ },
+ "te_asia46.13.b": {
+  "en": "Sign. The islands are ours in any case.",
+  "ja": "署名する。いずれにせよ島々は我が国のものだ。"
+ },
+ "te_asia46.13.c": {
+  "en": "Refuse, and tell Tokyo what neutrality could bring.",
+  "ja": "署名を拒み、中立がもたらすものを東京に説く。"
+ },
+ "te_asia46.13.d": {
+  "en": "The Americans have a treaty with Japan ready to sign, and they have asked us to come and sign it as well. It does not say that southern Sakhalin and the Kuriles are ours, only that Japan gives them up. China has not been asked at all. If we stay away nobody will hear our objections. If we go, the rules of procedure have been written so that no amendment can be moved.",
+  "ja": "アメリカは署名を待つばかりの対日条約を用意し、我々にも来て署名するよう求めています。条約には南樺太と千島列島が我が国のものだとは書かれておらず、日本が放棄するとだけあります。中国はそもそも招かれていません。欠席すれば、我々の異議は誰にも聞かれません。出席しても、いかなる修正案も提出できないように議事規則が作られています。"
+ },
+ "te_asia46.13.f": {
+  "en": "To the ministry, from the delegation. We were met at the station by a band and by a large number of men in the same hat. The hall is an opera house. I asked for the floor on the first morning and was given it for one hour, and I used the hour. I moved that China be invited, and the chair ruled that the motion was out of order. I asked under which rule, and the chair read me the rule. It was adopted yesterday. The Poles and the Czechoslovaks spoke after me and were very good. Please advise by tonight if we are to be in our seats when the pens are handed out.",
+  "ja": "代表団より本省へ。駅では楽隊と、同じ帽子をかぶった大勢の男たちの出迎えを受けた。会場はオペラハウスである。初日の朝に発言を求め、一時間を与えられ、その一時間を使い切った。中国の招請を動議したが、議長は動議を規則違反として退けた。どの規則かと尋ねると、議長はその規則を読み上げた。昨日採択されたものである。続いて発言したポーランドとチェコスロバキアは大変立派であった。ペンが配られる際に着席しているべきか、今夜中にご指示ありたい。"
+ },
+ "te_asia46.13.t": {
+  "en": "The Conference on Japan",
+  "ja": "対日講和会議"
+ },
+ "te_asia46.14.a": {
+  "en": "Let the purged men come back to work.",
+  "ja": "追放された者たちを仕事に戻す。"
+ },
+ "te_asia46.14.b": {
+  "en": "Open the ports. We will live by trade.",
+  "ja": "港を開け。貿易で生きるのだ。"
+ },
+ "te_asia46.14.c": {
+  "en": "Make it a holiday, and send a wreath to Hiroshima.",
+  "ja": "祝日とし、広島に花輪を送る。"
+ },
+ "te_asia46.14.d": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed. The Americans keep their bases under the pact that we signed, and they keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ja": "条約が発効し、日本は再び自らを治めます。占領軍の総司令部は閉鎖されました。アメリカは我々が署名した協定に基づいて基地を維持し、百万人近い同胞が暮らす沖縄も手放しません。降伏後に公職追放された数万の人々が復職を求めており、中にはきわめて有能だった者もいます。"
+ },
+ "te_asia46.14.d_neutral": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The last American troopship has sailed, and no country has promised to defend us. The Americans keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ja": "条約が発効し、日本は再び自らを治めます。最後のアメリカ軍輸送船は出港し、我が国の防衛を約束した国はありません。百万人近い同胞が暮らす沖縄は、アメリカが手放しません。降伏後に公職追放された数万の人々が復職を求めており、中にはきわめて有能だった者もいます。"
+ },
+ "te_asia46.14.d_pact": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed, and the American soldiers are leaving. We have a pact with them and no bases. They keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "ja": "条約が発効し、日本は再び自らを治めます。占領軍の総司令部は閉鎖され、アメリカ兵は去りつつあります。アメリカとは協定を結びましたが、基地はありません。百万人近い同胞が暮らす沖縄は、彼らが手放しません。降伏後に公職追放された数万の人々が復職を求めており、中にはきわめて有能だった者もいます。"
+ },
+ "te_asia46.14.f": {
+  "en": "At half past ten in the evening the announcer said that the treaty was now in force, and the orchestra played the anthem. In the bar behind the station nobody was sure if one stood up for it. An old man did, and then sat down again. The owner reached up and turned over the sign on the wall that said which nights were for Allied personnel. The other side of it was an advertisement for soy sauce from before the war. \\\"Leave that up,\\\" somebody said. \\\"Is it still a yen?\\\" \\\"It says ten sen.\\\" They looked at it for a while and went on with their drinks.",
+  "ja": "夜の十時半、アナウンサーが条約の発効を告げ、楽団が国歌を演奏した。駅裏の酒場では、立つべきものかどうか誰にも分からなかった。一人の老人が立ち、それからまた座った。主人は手を伸ばして、連合軍要員の利用できる晩を記した壁の札を裏返した。裏は戦前の醤油の広告だった。「そのままにしといてくれ」と誰かが言った。「まだ一円かい」「十銭と書いてある」。彼らはしばらくそれを眺め、また飲み始めた。"
+ },
+ "te_asia46.14.t": {
+  "en": "The Occupation Ends",
+  "ja": "占領の終わり"
+ },
+ "te_asia46.15.a": {
+  "en": "The police did their duty. Clear the plaza.",
+  "ja": "警察は職務を果たした。広場から排除せよ。"
+ },
+ "te_asia46.15.b": {
+  "en": "Open the plaza to them, and hear what they want.",
+  "ja": "広場を彼らに開き、言い分を聞く。"
+ },
+ "te_asia46.15.c": {
+  "en": "Bring in the law against subversive groups.",
+  "ja": "破壊的団体を取り締まる法律を持ち出す。"
+ },
+ "te_asia46.15.d": {
+  "en": "Three days after the occupation ended, a crowd carrying placards against the American bases pushed past the police line and onto the plaza in front of the Imperial Palace. The police had forbidden the plaza to them. The police have used tear gas and pistols. Two people are dead, hundreds are hurt, and along the moat American cars are burning upside down. The marchers called it the People's Plaza. The government's lawyers have a law against subversive groups ready in a drawer.",
+  "ja": "占領終了の三日後、米軍基地反対のプラカードを掲げた群衆が警官隊の列を押し破り、皇居前の広場になだれ込みました。警察は広場の使用を禁じていました。警察は催涙ガスと拳銃を使いました。死者は2人、負傷者は数百人に上り、お堀端ではアメリカの車がひっくり返されて燃えています。デモ隊はそこを人民広場と呼んでいました。政府の法律顧問は、破壊的団体を取り締まる法案を引き出しに用意しています。"
+ },
+ "te_asia46.15.f": {
+  "en": "Statements taken in the evening.\\n\\n\\\"I had a flag, and then I had a stick with no flag on it. I do not remember in between.\\\"\\n\\n\\\"I am a policeman, and I also have a union card. Which one do you want to see?\\\"\\n\\n\\\"We only wanted to eat our lunch there. It is the only grass in the middle of Tokyo.\\\"\\n\\n\\\"The car was a Buick. It took nine of us to turn it over.\\\"\\n\\n\\\"I sell balloons. I have sold balloons on that corner since the war, and I would like to know who pays.\\\"",
+  "ja": "その晩に取られた供述。\\n\\n「旗を持っていたのに、気がついたら旗のない棒を持っていた。その間のことは覚えていない」\\n\\n「私は警官ですが、組合員証も持っています。どちらをご覧になりますか」\\n\\n「あそこで弁当を食べたかっただけです。東京の真ん中で草があるのは、あそこだけですから」\\n\\n「車はビュイックだった。ひっくり返すのに九人がかりだった」\\n\\n「私は風船売りです。戦後ずっとあの角で風船を売ってきました。誰が弁償してくれるのか知りたいんです」"
+ },
+ "te_asia46.15.t": {
+  "en": "The Crowd on the Plaza",
+  "ja": "広場の群衆"
+ },
+ "te_asia46.17.a": {
+  "en": "Let the sentences stand.",
+  "ja": "判決をそのまま執行させる。"
+ },
+ "te_asia46.17.b": {
+  "en": "Prison is enough. There will be no hangings.",
+  "ja": "投獄で十分だ。絞首刑は行わない。"
+ },
+ "te_asia46.17.c": {
+  "en": "The emperor should answer for it as well.",
+  "ja": "天皇もまた責任を問われるべきだ。"
+ },
+ "te_asia46.17.d": {
+  "en": "The tribunal in Tokyo has found all twenty-five of the men before it guilty. Seven are to hang, among them General Tojo, who was prime minister on the day of Pearl Harbor. The judge from India would have acquitted every one of them, because no law against such a war existed when they made it. General MacArthur may lower the sentences but not raise them. The emperor was never charged, and two of the judges have written that he should have been named.",
+  "ja": "東京の法廷は、被告25人全員に有罪を言い渡しました。うち7人は絞首刑で、真珠湾の日の首相であった東条大将も含まれます。インドの判事は全員を無罪としたでしょう。そのような戦争を禁じる法は、彼らが戦争を起こした時には存在しなかったからです。マッカーサー元帥は減刑はできても、刑を重くすることはできません。天皇は起訴されず、二人の判事は、その名を挙げるべきだったと記しています。"
+ },
+ "te_asia46.17.f": {
+  "en": "Letters received at headquarters in the week after the verdict, sorted by the mail room:\\n\\nFrom American mothers, forty-four. Most of them give a name and the place where he was lost.\\nFrom Japanese citizens asking for mercy, three hundred and six. Many are written in blood, or say that they are.\\nFrom Japanese citizens asking for the hangings to be quick, nineteen.\\nFrom Manila, one, with nine hundred signatures.\\nFrom a school in Nagano, a drawing of General MacArthur with a dove. We do not know which pile it goes in.",
+  "ja": "判決の翌週に総司令部に届いた手紙。郵便室の仕分けによる：\\n\\nアメリカの母親たちから、四十四通。大半は名前と、息子を失った場所を記している。\\n助命を求める日本国民から、三百六通。多くは血で書かれているか、そう称している。\\n絞首を速やかに行うよう求める日本国民から、十九通。\\nマニラから一通、九百人の署名つき。\\n長野のある学校から、鳩を抱いたマッカーサー元帥の絵。どの山に入れるべきか分からない。"
+ },
+ "te_asia46.17.t": {
+  "en": "The Verdict in Tokyo",
+  "ja": "東京の判決"
+ },
+ "te_asia46.18.a": {
+  "en": "He is right. Start on a treaty.",
+  "ja": "もっともだ。条約に着手せよ。"
+ },
+ "te_asia46.18.b": {
+  "en": "Give the ministries more to do, and name no year.",
+  "ja": "各省の仕事は増やすが、年は明言しない。"
+ },
+ "te_asia46.18.c": {
+  "en": "The date is ours to choose.",
+  "ja": "期日は我々が決める。"
+ },
+ "te_asia46.18.d": {
+  "en": "The Japanese government has sent an envoy to ask when the occupation will end. The envoy says that Japan has kept every condition of the surrender, and that a parliament which needs a colonel's stamp on each law teaches people little about parliaments. The army thinks that it could hand over much of the daily work to the ministries now, and keep the last word for itself.",
+  "ja": "日本政府が使者を送り、占領はいつ終わるのかと尋ねてきました。使者は、日本は降伏条件をすべて守ってきたし、法律のたびに大佐の判を要する議会では、国民は議会というものをほとんど学べないと言います。軍は、日常業務の多くを今すぐ各省に引き渡し、最終決定権は手元に残せると考えています。"
+ },
+ "te_asia46.18.f": {
+  "en": "Record of a conversation, for the desk. He had flown by way of Wake and Honolulu, and apologized for his collar. He put a small book on the table and said that it held each directive which they had received since the surrender, with the date on which it was carried out. I looked up one that I remembered, on the milling of flour, and it was there. I said that I could promise nothing. He replied that he had not come for a promise and would be content with a year. When he stood up to go he left the book behind. I had it sent to his hotel, and it has come back to me by messenger.",
+  "ja": "会談記録（担当部署用）。氏はウェーク島とホノルルを経由して飛んで来て、襟の汚れを詫びた。小さな帳面を机に置き、降伏以来受けた指令がすべて、実行した日付とともに記してあると述べた。覚えていた製粉に関する指令を引いてみると、載っていた。私は何も約束できないと述べた。氏は、約束を求めて来たのではなく、年だけでも分かれば満足だと答えた。辞去する際、帳面を置いていった。宿に届けさせたところ、使いの者の手で私のもとへ戻ってきた。"
+ },
+ "te_asia46.18.t": {
+  "en": "Tokyo Asks for a Date",
+  "ja": "東京が期日を求める"
+ },
+ "te_asia46.2.a": {
+  "en": "Take it as it stands. It may save the throne.",
+  "ja": "そのまま受け入れる。皇位を救えるかもしれない。"
+ },
+ "te_asia46.2.b": {
+  "en": "Take it, with a few words changed about defense.",
+  "ja": "受け入れる。ただし防衛については字句を少し改める。"
+ },
+ "te_asia46.2.c": {
+  "en": "Send it back. We were not defeated by a typing pool.",
+  "ja": "突き返せ。タイプ室に負けた覚えはない。"
+ },
+ "te_asia46.2.d": {
+  "en": "The Americans came to the foreign minister's house this morning and laid a constitution on the table. They had read ours and called it unacceptable. Theirs takes all power from the throne and gives it to parliament, and it says that Japan will never keep an army. They hinted that the emperor's own safety may depend on it, since some of the Allies want him in the dock. They expect our answer within days.",
+  "ja": "今朝、アメリカ人が外務大臣の官邸を訪れ、机の上に憲法草案を置いていきました。彼らは我々の案を読み、受け入れられないと言いました。彼らの案は天皇からすべての権力を取り上げて議会に与え、日本は軍隊を決して持たないと定めています。連合国の中には天皇を被告席に立たせたい国もあるため、陛下ご自身の安全はこれにかかっているかもしれないと、彼らはほのめかしました。数日のうちに返答を求めています。"
+ },
+ "te_asia46.2.f": {
+  "en": "Translator's notes on the American text, for the cabinet's committee:\\n\\n\\\"Symbol.\\\" We have no word for this in law. In the draft we have used the one for a badge or an emblem.\\n\\\"The people.\\\" They mean everyone, the emperor's subjects and the emperor's own cousins alike. The old text has no such word either.\\n\\\"Shall be forever renounced.\\\" I asked if forever could be softened. The colonel said that it was the general's favorite word.\\nThe pages are numbered in pencil and one chapter is in a different typeface. It was finished in a hurry, and we could say so.",
+  "ja": "アメリカ側原文に関する翻訳者の覚書（内閣の委員会宛て）：\\n\\n「Symbol」。法律用語にこれに当たる言葉はありません。草案では、記章や紋章を指す語を用いました。\\n「The people」。天皇の臣民も、天皇の従兄弟たちも、等しくすべての人を指します。旧憲法の文にもこれに当たる言葉はありません。\\n「永久に放棄する」。「永久に」を和らげられないか尋ねました。大佐は、将軍のお気に入りの言葉だと言いました。\\nページ番号は鉛筆書きで、一章だけ活字の書体が違います。急いで仕上げたものであり、そう指摘することも可能です。"
+ },
+ "te_asia46.2.t": {
+  "en": "The Garden of the Foreign Minister",
+  "ja": "外務大臣官邸の庭"
+ },
+ "te_asia46.20.a": {
+  "en": "Let them go through, and let them have the trucks.",
+  "ja": "通してやれ。トラックも与える。"
+ },
+ "te_asia46.20.b": {
+  "en": "Turn them back, and ask India to hold a vote.",
+  "ja": "引き返させ、インドに住民投票を求める。"
+ },
+ "te_asia46.20.c": {
+  "en": "Send the army. Kashmir is the K in our name.",
+  "ja": "軍を送れ。カシミールは我が国名のKだ。"
+ },
+ "te_asia46.20.d": {
+  "en": "The maharaja of Kashmir is a Hindu, and three in four of his subjects are Muslims. He has joined neither India nor us, and he is waiting to see if he can be a country by himself. In Poonch, in the west of his state, former soldiers have risen against his taxes and are being shot at by his troops. Several thousand Pathan tribesmen have gathered at the border and say that they are going to help. They have rifles. They have asked us for trucks and petrol.",
+  "ja": "カシミールのマハラジャはヒンドゥー教徒ですが、臣民の四人に三人はイスラム教徒です。彼はインドにも我が国にも加わらず、単独で国になれないか様子を見ています。藩王国西部のプーンチでは、元兵士たちが彼の課税に反乱を起こし、藩王国軍に銃撃されています。数千人のパターン人部族民が国境に集まり、助けに行くと言っています。小銃は持っています。彼らは我々にトラックとガソリンを求めています。"
+ },
+ "te_asia46.20.f": {
+  "en": "Entries in the fuel book of the depot at Abbottabad:\\n\\nForty drums, for a wedding party.\\nForty drums, for the same wedding party.\\nEleven trucks, lent to a contractor who gave no address. He was a major when I knew him.\\nOne staff car, for a gentleman who asked how far it is to Srinagar and if the bridge at Domel is wide enough for two trucks.\\nNo payment received for any of the above. The contractor says that it will be made in Srinagar.",
+  "ja": "アボタバードの補給所の燃料台帳の記載：\\n\\nドラム缶四十本、婚礼の一行に。\\nドラム缶四十本、同じ婚礼の一行に。\\nトラック十一台、住所を言わなかった請負業者に貸与。知り合った頃は少佐だった男。\\n幕僚車一台、スリナガルまでの距離と、ドメルの橋がトラック二台分の幅があるかを尋ねた紳士に。\\n上記いずれも代金未収。請負業者は、支払いはスリナガルで行うと言っている。"
+ },
+ "te_asia46.20.t": {
+  "en": "Trucks on the Abbottabad Road",
+  "ja": "アボタバード街道のトラック"
+ },
+ "te_asia46.21.a": {
+  "en": "Accept his letter and fly in the first battalion.",
+  "ja": "書簡を受け入れ、第一大隊を空輸する。"
+ },
+ "te_asia46.21.b": {
+  "en": "Accept, but ask the people before we send an army.",
+  "ja": "受け入れる。だが軍を送る前に住民に問う。"
+ },
+ "te_asia46.21.c": {
+  "en": "The raiders come from Pakistan, and so will our answer.",
+  "ja": "侵入者がパキスタンから来るなら、我々の返答もそこへ向かう。"
+ },
+ "te_asia46.21.d": {
+  "en": "Tribesmen from Pakistan are in Kashmir and are burning the towns on the road to Srinagar. The maharaja's own army has gone over to them or gone home. He has left his capital by night and sent us a letter in which Kashmir joins India, and he begs for soldiers. The only good road into the valley runs through Pakistan, so the first of them would have to go by air. Our governor-general advises us to accept, and to say in the same breath that the people will be asked once the raiders are gone.",
+  "ja": "パキスタンから来た部族民がカシミールに入り、スリナガルへ向かう道沿いの町々を焼いています。マハラジャの軍は、彼らに寝返るか、家に帰ってしまいました。彼は夜のうちに首都を脱出し、カシミールをインドに帰属させる書簡を我々に送り、兵を送ってほしいと懇願しています。谷へ通じる唯一のまともな道はパキスタンを通るため、第一陣は空路で向かわねばなりません。総督は、帰属を受け入れ、同時に、侵入者が去り次第住民の意思を問うと表明するよう助言しています。"
+ },
+ "te_asia46.21.f": {
+  "en": "The pilot had flown over Srinagar twice and drew the strip for the colonel on the back of a menu. \\\"It's grass, with poplars at this end. I can't tell you who is on it. The last man I saw there was waving a turban.\\\"\\n\\n\\\"At you, or us?\\\" asked the colonel.\\n\\n\\\"He was the airfield's cook. At least he was last week.\\\"\\n\\nOut on the tarmac at Delhi they were unscrewing the seats, so that the men could sit on their packs. Most of them had not been in an airplane before. The colonel asked how the pilot would know from the air if the wrong people were on the strip. \\\"If there are people on it I don't land,\\\" said the pilot. The colonel turned the menu over and read it.",
+  "ja": "操縦士はスリナガルの上空を二度飛び、メニューの裏に滑走路の絵を描いて大佐に見せた。「草地で、こちらの端にポプラがあります。誰がいるかは分かりません。最後に見た男はターバンを振っていました」\\n\\n「君にか、我々にか」と大佐が尋ねた。\\n\\n「飛行場の料理番でした。少なくとも先週までは」\\n\\nデリーの駐機場では、兵士が背嚢に腰かけられるように、座席を取り外していた。ほとんどの兵は飛行機に乗ったことがなかった。大佐は、滑走路にいるのがまずい連中かどうか、空からどうやって分かるのかと尋ねた。「人がいたら降りません」と操縦士は言った。大佐はメニューを裏返して読んだ。"
+ },
+ "te_asia46.21.t": {
+  "en": "The Maharaja's Letter",
+  "ja": "マハラジャの書簡"
+ },
+ "te_asia46.22.a": {
+  "en": "Agreed. Kashmir will vote in a year's time.",
+  "ja": "よろしい。カシミールは1年後に投票する。"
+ },
+ "te_asia46.22.b": {
+  "en": "The maharaja has signed. Kashmir is Indian.",
+  "ja": "マハラジャは署名した。カシミールはインドのものだ。"
+ },
+ "te_asia46.22.c": {
+  "en": "Divide it by districts, as we divided the Punjab.",
+  "ja": "パンジャーブを分けたように、地区ごとに分割する。"
+ },
+ "te_asia46.22.d": {
+  "en": "Pakistan says that it has turned back several thousand tribesmen who meant to march on Kashmir. In return it asks that the people of Kashmir vote on which of us to join. The maharaja, who is a Hindu, would sooner sign his state over to us today. Three in four of his subjects are Muslims, but the largest party in the valley is a friend of the Congress and has no love for the landlords who run Pakistan. A third way would be to divide the state by districts and be done with it.",
+  "ja": "パキスタンは、カシミールへ進軍するつもりだった数千人の部族民を引き返させたと言っています。その見返りとして、カシミールの人々がどちらの国に加わるかを投票で決めることを求めています。ヒンドゥー教徒のマハラジャは、今日にでも自分の藩王国を我が国に引き渡したいと考えています。臣民の4人に3人はムスリムですが、渓谷の最大政党は国民会議派の友で、パキスタンを動かす地主たちに好意を持っていません。第3の道は、藩王国を地区ごとに分割して決着をつけることです。"
+ },
+ "te_asia46.22.f": {
+  "en": "To the prime minister, from a friend in Srinagar. You ask me how they would vote. The boatmen would vote for Sheikh Abdullah, and he would vote for you, today. The man who sells me paper has a cousin in Rawalpindi and says that he will not vote for a frontier across his own family. In Gilgit nobody has heard of either of us. In Jammu they would vote for you twice. I went to the shrine on Friday and listened, and they were talking about the price of salt, which has doubled since the road was closed. If you hold it, hold it before the winter, or let the salt through first.",
+  "ja": "首相閣下へ、スリナガルの一友人より。人々がどう投票するかとのお尋ねですね。船頭たちはシェイク・アブドゥッラーに投票するでしょうし、彼は今日ならあなたに投票するでしょう。私に紙を売る男にはラーワルピンディーに従兄弟がいて、自分の家族の間に国境を引くことには票を入れないと言っています。ギルギットでは、あなたのことも私のことも誰も聞いたことがありません。ジャンムーでは、皆があなたに2回投票するでしょう。金曜に廟へ行って耳を傾けましたが、話題は塩の値段でした。道が閉ざされてから2倍になったのです。投票をなさるなら、冬の前に。さもなくば、まず塩を通してください。"
+ },
+ "te_asia46.22.t": {
+  "en": "Karachi Proposes a Vote",
+  "ja": "カラチが住民投票を提案"
+ },
+ "te_asia46.23.a": {
+  "en": "Send the battalions in, and say that we have.",
+  "ja": "大隊を送り込み、送ったと公言する。"
+ },
+ "te_asia46.23.b": {
+  "en": "Send guns and money, and keep the battalions back.",
+  "ja": "砲と金を送り、大隊は控える。"
+ },
+ "te_asia46.23.c": {
+  "en": "Enough. Tell India that we would talk about a cease-fire.",
+  "ja": "もう十分だ。停戦を話し合うとインドに伝えよ。"
+ },
+ "te_asia46.23.d": {
+  "en": "The tribesmen in Kashmir have gone home with what they could carry, or are asking when they may. The Indians are bringing up guns for their next push, and refugees are crossing to our side of the border. Our commander-in-chief advises us to put battalions of our own into the hills before the Indians reach the canals that water the Punjab. We have said for months that we have no soldiers there. A number of our officers happen to be on leave in the district.",
+  "ja": "カシミールの部族民は、持てるだけの物を持って帰郷したか、いつ帰れるのかと尋ねています。インド軍は次の攻勢に向けて砲を運び上げており、難民が国境を越えて我が国側へ入ってきています。総司令官は、インド軍がパンジャーブを潤す運河に達する前に、我が軍の大隊を丘へ送るよう進言しています。我が国はこの数か月、そこに兵はいないと言い続けてきました。たまたま、何人もの我が軍の将校がその地方で休暇中です。"
+ },
+ "te_asia46.23.f": {
+  "en": "\\\"The colonel says that we are on leave. All of us, the whole battalion, with the mortars. He says that if we are taken we are to say we were visiting relatives. I said to him, sir, I am from Jhelum, I have no relatives here. He said that a man always has more relatives than he thinks. It snowed on us in the night, and they had given us socks for the plains. I do not mind the leave so much. I would like to know if they will count it against my real one, because my sister is to be married.\\\"",
+  "ja": "「大佐は、我々は休暇中だと言う。全員だ、大隊まるごと、迫撃砲も一緒に。捕まったら親戚を訪ねていたと言え、と。私は言った。大佐、私はジェルムの出です、ここに親戚はおりません。大佐は、人には自分で思うより多くの親戚がいるものだ、と言った。夜には雪が降り、支給されたのは平地用の靴下だった。休暇そのものは構わない。ただ、本当の休暇から引かれるのかは知りたい。妹が嫁に行くのだから。」"
+ },
+ "te_asia46.23.t": {
+  "en": "Regulars in the Hills",
+  "ja": "丘の正規兵"
+ },
+ "te_asia46.24.a": {
+  "en": "Send it. The world should judge.",
+  "ja": "送ろう。世界に裁いてもらう。"
+ },
+ "te_asia46.24.b": {
+  "en": "This is our house. Send more troops.",
+  "ja": "ここは我が家だ。兵を増派せよ。"
+ },
+ "te_asia46.24.c": {
+  "en": "Write to Karachi, and leave New York out of it.",
+  "ja": "カラチに書き送り、ニューヨークは関わらせない。"
+ },
+ "te_asia46.24.d": {
+  "en": "The fighting in Kashmir has settled into the hills. The raiders have their camps, trucks and hospitals on Pakistan's side of the border. The governor-general urges us to take the quarrel to the United Nations and ask it to make Pakistan stop. The army chiefs would rather strike at the camps, which would mean war with Pakistan itself. Others say that a council of foreigners will spend a week on our complaint and a year on Pakistan's.",
+  "ja": "カシミールの戦いは丘陵地帯で膠着しています。襲撃者たちは国境のパキスタン側に野営地、トラック、病院を持っています。総督は、この紛争を国際連合に持ち込み、パキスタンをやめさせるよう求めるべきだと強く勧めています。軍の首脳は野営地を叩きたいと考えていますが、それはパキスタンそのものとの戦争を意味します。外国人の評議会は、我が国の訴えには1週間、パキスタンの訴えには1年をかけるだろうと言う者もいます。"
+ },
+ "te_asia46.24.f": {
+  "en": "Draft of the complaint, with the prime minister's corrections:\\n\\n\\\"Pakistan has been guilty of\\\" is struck out. Written above it: \\\"Pakistan should be asked to\\\".\\nThe number of raiders is given as nineteen thousand. In the margin: \\\"Who counted?\\\"\\nA paragraph on the burned convent at Baramulla has been moved from page four to page one.\\nThe promise that the people of Kashmir will decide their own future is underlined, and beside it are two initials, one of which has been crossed out.\\nThe last line gives us the right to act in our own defense if the Council does nothing. No correction.",
+  "ja": "提訴状の草案、首相の訂正入り：\\n\\n「パキスタンは罪を犯した」は抹消。その上に「パキスタンに求めるべきである」と記入。\\n襲撃者の数は1万9000人とある。欄外に「誰が数えた？」\\nバーラームーラーの焼かれた修道院に関する段落は、4ページ目から1ページ目へ移された。\\nカシミールの人々が自らの将来を決めるという約束には下線が引かれ、脇に2つの頭文字があり、片方は消されている。\\n最後の行は、理事会が何もしない場合に自衛のため行動する権利を我が国に認めている。訂正なし。"
+ },
+ "te_asia46.24.t": {
+  "en": "A Letter to Lake Success",
+  "ja": "レイクサクセスへの書簡"
+ },
+ "te_asia46.25.a": {
+  "en": "Pay the money, and pay it tonight.",
+  "ja": "金を払え、今夜のうちに。"
+ },
+ "te_asia46.25.b": {
+  "en": "Pay it, and give him his peace in Delhi, street by street.",
+  "ja": "支払い、デリーの通り一本一本に彼の望む平和を取り戻す。"
+ },
+ "te_asia46.25.c": {
+  "en": "Not one rupee while they are shooting at us.",
+  "ja": "撃ってくる間は、1ルピーも払わぬ。"
+ },
+ "te_asia46.25.d": {
+  "en": "When India was divided, so was its cash. We still owe Pakistan 550 million rupees, and the cabinet is holding the money back for as long as there is fighting in Kashmir, because it would buy rifles. Mahatma Gandhi has begun to fast. He says that he wants peace between Hindus and Muslims in Delhi, where mosques have been occupied by refugees with nowhere else to go. His doctors are worried about his kidneys. He has told visitors that a debt is a debt.",
+  "ja": "インドが分割されたとき、現金も分けられました。我が国はなおパキスタンに5億5000万ルピーの支払い義務がありますが、内閣はカシミールで戦闘が続く限りその金を留め置いています。ライフル銃の購入に使われるからです。マハトマ・ガンディーが断食を始めました。彼はデリーのヒンドゥー教徒とムスリムの和解を望むと言っています。デリーでは、ほかに行き場のない難民がモスクを占拠しています。医師たちは彼の腎臓を心配しています。彼は訪問者に、借りは借りだと語りました。"
+ },
+ "te_asia46.25.f": {
+  "en": "Remarks heard in Delhi during the fast.\\n\\n\\\"He is seventy-eight. My grandfather was seventy-eight, and we did not let him miss a meal.\\\"\\n\\n\\\"I came from Lahore with what I had on. I sleep in a mosque. Where does he want me to sleep?\\\"\\n\\n\\\"They will buy guns with it, and the guns will be pointed at my son.\\\"\\n\\n\\\"The rickshaw men have signed a paper that they will not fight. I saw it. Those who can't write put their thumbs.\\\"\\n\\n\\\"He drinks hot water with a little salt. It is in the newspaper every day, how much.\\\"",
+  "ja": "断食の間にデリーで聞かれた声。\\n\\n「あの方は78歳だ。うちの祖父も78だったが、一食だって抜かせはしなかった。」\\n\\n「私は着の身着のままでラホールから来た。モスクで寝ている。あの人はどこで寝ろと言うのか。」\\n\\n「連中はその金で銃を買う。銃口は私の息子に向くんだ。」\\n\\n「人力車の車夫たちが、争わないと誓う紙に署名した。この目で見た。字の書けない者は親指を押していた。」\\n\\n「塩を少し入れた湯を飲んでおられる。どれだけ飲んだか、毎日新聞に出ている。」"
+ },
+ "te_asia46.25.t": {
+  "en": "Fifty-Five Crore",
+  "ja": "5億5000万ルピー"
+ },
+ "te_asia46.26.a": {
+  "en": "Thirty men in plain clothes, and nobody is searched.",
+  "ja": "私服の30人を置き、身体検査はしない。"
+ },
+ "te_asia46.26.b": {
+  "en": "Search everyone at the gate, whatever he says.",
+  "ja": "何と言われようと、門で全員を調べる。"
+ },
+ "te_asia46.26.c": {
+  "en": "Get him out of Delhi. Pakistan has asked him to visit.",
+  "ja": "デリーから連れ出す。パキスタンが訪問を招いている。"
+ },
+ "te_asia46.26.d": {
+  "en": "A bomb went off today at the back of the garden where Mahatma Gandhi holds his evening prayers. Nobody was hurt. The young man who lit it is in custody, and he has told the police that there are others, and that they will come again. They are Hindus who think that the Mahatma has given too much to the Muslims. Several hundred people come to the prayers each day and nobody is searched. He has forbidden it. He says that a man of prayer has God for a guard.",
+  "ja": "今日、マハトマ・ガンディーが夕べの祈りを行う庭の奥で爆弾が爆発しました。けが人はいません。火をつけた若い男は拘束されており、警察に、仲間がほかにもいてまた来ると話しています。彼らは、マハトマがムスリムに譲りすぎたと考えるヒンドゥー教徒です。祈りには毎日数百人が集まりますが、誰も身体検査を受けません。彼が禁じているのです。祈る者には神という護衛がいる、と彼は言います。"
+ },
+ "te_asia46.26.f": {
+  "en": "The superintendent had brought a plan of the garden. Gandhi was spinning and went on with it. \\\"Here is the gate, and here is the wall,\\\" said the superintendent. \\\"We should like a man at each, and we should like to look inside the coats.\\\" \\\"It is winter,\\\" said Gandhi. \\\"They will be cold.\\\" \\\"Only those we do not know, Bapu.\\\" \\\"And which of them do you know?\\\" The thread broke, and he bent to join it. The superintendent waited, and folded the plan along its creases. \\\"You may come yourself,\\\" said Gandhi. \\\"Without the hat. You could sit with the others and sing.\\\"",
+  "ja": "警視は庭の見取り図を持参していた。ガンディーは糸を紡いでおり、手を止めなかった。「ここが門で、ここが塀です」と警視は言った。「それぞれに1人ずつ置き、上着の中を改めたいのです。」「冬ですよ」とガンディーは言った。「寒がるでしょう。」「知らない顔の者だけです、バープー。」「では、どの顔をご存じなのかな。」糸が切れ、彼は身をかがめてつないだ。警視は待ち、図面を折り目に沿って畳んだ。「あなたご自身は来てもいいですよ」とガンディーは言った。「帽子はなしで。皆と一緒に座って歌えばいい。」"
+ },
+ "te_asia46.26.t": {
+  "en": "A Bomb in the Garden",
+  "ja": "庭の爆弾"
+ },
+ "te_asia46.27.a": {
+  "en": "Ban the volunteers and arrest their leaders.",
+  "ja": "義勇団を禁止し、指導者を逮捕する。"
+ },
+ "te_asia46.27.b": {
+  "en": "Let the courts deal with the man, and let the country mourn.",
+  "ja": "男は法廷に任せ、国には喪に服させる。"
+ },
+ "te_asia46.27.c": {
+  "en": "He asked us for peace with Pakistan. We will begin with that.",
+  "ja": "彼はパキスタンとの和平を求めた。それから始めよう。"
+ },
+ "te_asia46.27.d": {
+  "en": "Mahatma Gandhi was ten minutes late for prayers this evening and was crossing the lawn with a hand on the shoulder of each of his grandnieces. A man stepped out of the crowd, bowed to him, and shot him three times. He died within the half hour. The man is a Hindu, the editor of a small newspaper in Poona. He used to belong to a body of volunteers that drills with staves in many of our towns. Crowds are gathering in the dark, and somebody has to tell them who did it before they start to guess.",
+  "ja": "今晩、マハトマ・ガンディーは祈りに10分遅れ、姪孫の2人の肩にそれぞれ手を置いて芝生を横切っていました。1人の男が群衆から進み出て、彼に頭を下げ、3発撃ちました。彼は30分もたたずに亡くなりました。男はヒンドゥー教徒で、プーナの小さな新聞の編集者です。かつては、多くの町で棒術の訓練をしている義勇団の一員でした。暗闇の中で群衆が集まりつつあります。人々が憶測を始める前に、誰かが犯人を伝えなければなりません。"
+ },
+ "te_asia46.27.f": {
+  "en": "All India Radio, order of announcements for tonight:\\n\\nSay in the first sentence that the man was a Hindu. Say it again in the last. Every station must do this, and nobody is to wait for a better wording.\\nNo music.\\nThe prime minister will speak when he can. He has no text. Do not ask him for one.\\nThe procession leaves at half past eleven tomorrow. The route is five miles, and the gun carriage is to be drawn by men and not by an engine.\\nThose who telephone to ask if it is true should be told yes.",
+  "ja": "全インド放送、今夜の告知の順序：\\n\\n最初の一文で、犯人はヒンドゥー教徒だったと伝えること。最後の一文でもう一度伝えること。全局が必ずこれを行い、よりよい言い回しを待ってはならない。\\n音楽は流さない。\\n首相は話せるようになり次第、話す。原稿はない。求めないこと。\\n葬列は明日11時半に出発する。道のりは5マイル、砲車はエンジンではなく人の手で引く。\\n本当かと電話で尋ねる者には、本当だと答えること。"
+ },
+ "te_asia46.27.t": {
+  "en": "On the Way to Prayers",
+  "ja": "祈りへの道すがら"
+ },
+ "te_asia46.28.a": {
+  "en": "Try him, and shut the movement down.",
+  "ja": "裁判にかけ、運動を解散させる。"
+ },
+ "te_asia46.28.b": {
+  "en": "Try him, and let the Mahatma speak to the court.",
+  "ja": "裁判にかけ、マハトマに法廷で語らせる。"
+ },
+ "te_asia46.28.d": {
+  "en": "A man was stopped at Mahatma Gandhi's evening prayers with a loaded Beretta under his coat. He is the editor of a small newspaper in Poona, and he had come with the people who set off the bomb ten days ago. The Mahatma has been told. He asked if the man had eaten. He wants him set free and sent to him to talk. The police want the whole of the volunteer movement he once belonged to shut down.",
+  "ja": "マハトマ・ガンディーの夕べの祈りで、上着の下に装填済みのベレッタを持った男が取り押さえられました。男はプーナの小さな新聞の編集者で、10日前に爆弾を爆発させた者たちと一緒に来ていました。マハトマには知らせてあります。彼は、その男は食事をしたのかと尋ねました。男を釈放し、話をするために自分のもとへよこしてほしいと望んでいます。警察は、男がかつて属していた義勇団の運動全体を解散させたいと考えています。"
+ },
+ "te_asia46.28.f": {
+  "en": "\\\"I was sitting where you told me to sit, sir, by the hedge. I'd left my hat as you said. He had his hands together like everybody else, but he held them low, and his coat was good, and he was looking at the path and not at the platform. I asked him for the time. He said that he had no watch. And I could see the strap of it. So I sat down against him, rather heavily, and I felt the thing in his pocket, and I put my arm around his shoulders as if we were cousins. We sat like that until the hymn was over. He was shaking, or else I was.\\\"",
+  "ja": "「お言いつけのとおり、生け垣のそばに座っておりました。帽子も仰せのとおり置いてきました。男はほかの皆と同じように手を合わせていましたが、その位置が低く、上着は上等で、演壇ではなく小道を見ていました。時間を尋ねました。時計は持っていないと言う。なのに革帯が見えている。そこで私はどっしりと男にもたれて座り、ポケットの中の物を感じたので、従兄弟同士のように肩に腕を回しました。賛歌が終わるまで、そのまま座っていました。震えていたのは男か、さもなければ私です。」"
+ },
+ "te_asia46.28.t": {
+  "en": "A Pistol under a Coat",
+  "ja": "上着の下の拳銃"
+ },
+ "te_asia46.29.a": {
+  "en": "Cease fire where we stand.",
+  "ja": "現在地で停戦する。"
+ },
+ "te_asia46.29.b": {
+  "en": "Cease fire, and name a year for the vote.",
+  "ja": "停戦し、投票の年を定める。"
+ },
+ "te_asia46.29.c": {
+  "en": "Refuse. We can still win this.",
+  "ja": "拒否する。まだ勝てる。"
+ },
+ "te_asia46.29.d": {
+  "en": "The fighting in Kashmir costs us more each month than we gain by it. Pakistan would stop shooting where the two armies stand, and so would our own officers. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn. We have said in public that Kashmir will be asked what it wants.",
+  "ja": "カシミールの戦いは、得るものよりも毎月の代償のほうが大きくなっています。パキスタンは両軍の現在地で撃ち合いをやめる用意があり、我が軍の将校たちも同じです。線を引けば、渓谷とラダックは我が国側に残り、ギルギット周辺の山々は手放すことになります。ただし、線を引く前にどちらかが相手を大きく上回れば話は別です。我が国は公に、カシミールの人々の意思を問うと述べてきました。"
+ },
+ "te_asia46.29.d_un": {
+  "en": "The United Nations has a commission in the field, and its paper is on our table. It asks for a cease-fire where the two armies stand. After that Pakistan would take its men out, we would take out most of ours, and Kashmir would vote. Our officers want the cease-fire, since each hill costs more than the last. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn.",
+  "ja": "国際連合の委員会が現地に入っており、その文書が机の上にあります。両軍の現在地での停戦を求めています。その後、パキスタンは兵を引き揚げ、我が国は大半を引き揚げ、カシミールは投票を行います。我が軍の将校は停戦を望んでいます。丘を一つ取るたびに代償が増すからです。線を引けば、渓谷とラダックは我が国側に残り、ギルギット周辺の山々は手放すことになります。ただし、線を引く前にどちらかが相手を大きく上回れば話は別です。"
+ },
+ "te_asia46.29.f": {
+  "en": "Notes by a member of the map party, on tracing paper:\\n\\nFrom Manawar north to Keran the line can be walked in places. We walked it.\\nEast of Keran it goes from peak to peak. Neither side has been on the peaks.\\nAt one village the line passes between the houses and the well. Both majors looked at this for some time. We have moved it by the width of a pencil.\\nAfter point NJ 9842 there is only ice. The officers have written \\\"thence north to the glaciers\\\", and we have packed the instruments.",
+  "ja": "地図班員の覚え書き、トレーシングペーパーに：\\n\\nマナワルから北へケランまでは、所々線の上を歩ける。我々は歩いた。\\nケランより東では、線は峰から峰へと渡る。どちらの軍も峰に登ったことはない。\\nある村では、線が家々と井戸の間を通る。両軍の少佐はこれをしばらく眺めていた。鉛筆の幅ほど動かした。\\n地点NJ 9842から先は氷しかない。将校たちは「ここより北、氷河へ」と書き、我々は測量器具をしまった。"
+ },
+ "te_asia46.29.t": {
+  "en": "A Line across Kashmir",
+  "ja": "カシミールを横切る線"
+ },
+ "te_asia46.3.a": {
+  "en": "Print it. Let the people see what was refused.",
+  "ja": "掲載せよ。何が拒まれたのか、国民に見せるのだ。"
+ },
+ "te_asia46.3.b": {
+  "en": "Give them their army clause, and keep the rest.",
+  "ja": "軍隊の条項は認め、ほかは残す。"
+ },
+ "te_asia46.3.c": {
+  "en": "Let them have their old one, with the mending.",
+  "ja": "繕った古い憲法を持たせてやる。"
+ },
+ "te_asia46.3.d": {
+  "en": "The Japanese cabinet has sent our draft back with a polite letter. The letter says that a rose of the west, planted in Japan, may lose its scent. We could print the draft in every newspaper and let the country read what its ministers have refused. That would probably carry it, and everybody would know whose constitution it was. The cabinet would settle for one that keeps the elected parliament and leaves the door open to an army.",
+  "ja": "日本の内閣が、丁重な書簡を添えて我々の草案を送り返してきました。書簡には、西洋の薔薇は日本に植えれば香りを失うかもしれない、とあります。草案を全新聞に掲載し、大臣たちが何を拒んだのかを国民に読ませることもできます。そうすればおそらく通るでしょうが、誰の憲法かは皆に知れ渡ります。内閣は、公選の議会は残しつつ、軍隊への道を閉ざさない案なら折り合うでしょう。"
+ },
+ "te_asia46.3.f": {
+  "en": "Memorandum from the Government Section, for the general's signature or his wastebasket. The cabinet has met four times. Eleven ministers are against us, two are for us, and the rest look at the floor. Our liaison officer says that they were less troubled by the clause on war than by the one on the nobility. I have the draft set in type, in Japanese, at a printer's that belongs to nobody in politics. He can deliver to all the Tokyo papers by six in the morning. If we wish to talk to the cabinet again, he will need to be told by midnight, and paid either way.",
+  "ja": "民政局からの覚書。将軍の署名か、屑かごへ。内閣は四回会合しました。十一人の大臣が反対、二人が賛成、残りは床を見ています。連絡将校によれば、彼らは戦争の条項より貴族の条項のほうに動揺していたそうです。草案は、政治と無縁の印刷屋で、日本語の活字に組んであります。朝六時までに東京の全新聞社へ届けられます。内閣ともう一度話し合うのであれば、印刷屋には真夜中までに知らせる必要があり、いずれにせよ代金は払わねばなりません。"
+ },
+ "te_asia46.3.t": {
+  "en": "Tokyo Says No",
+  "ja": "東京の拒絶"
+ },
+ "te_asia46.30.a": {
+  "en": "Agreed. We hold what we hold.",
+  "ja": "よろしい。今持っているものを保持する。"
+ },
+ "te_asia46.30.b": {
+  "en": "Withdraw, and let Kashmir vote.",
+  "ja": "撤退し、カシミールに投票させる。"
+ },
+ "te_asia46.30.c": {
+  "en": "Not yet. Send more men.",
+  "ja": "まだだ。兵を増派せよ。"
+ },
+ "te_asia46.30.d": {
+  "en": "India would stop shooting in Kashmir where the two armies stand. We would keep the mountains around Gilgit and the hills west of Poonch, and more or less than that if the fighting has gone very well or very badly for us. We would not have the valley, which is what most of our people think of when they say Kashmir. India still talks of a vote some day but will put no year to it. The army is short of shells, and it says so in writing.",
+  "ja": "インドは、両軍の現在地でカシミールの撃ち合いをやめる用意があります。我が国はギルギット周辺の山々とプーンチ西方の丘陵を保持し、戦況が我が方に大きく有利か不利であれば、それより多くか少なくなります。我が国民の多くがカシミールと聞いて思い浮かべる渓谷は、手に入りません。インドは今も、いつか投票をすると言いますが、年は示そうとしません。軍は砲弾が不足しており、書面でそう述べています。"
+ },
+ "te_asia46.30.d_vote": {
+  "en": "India would stop shooting in Kashmir and has said that its people will vote. For that we would have to take all our men out first, and the tribesmen as well, and trust the Indians to thin out their own. Or we could take the cease-fire alone and keep the ground that we stand on, which is the mountains around Gilgit and the hills west of Poonch. The army is short of shells, and it says so in writing.",
+  "ja": "インドはカシミールの撃ち合いをやめる用意があり、住民に投票させると言っています。そのためには、まず我が国が部族民も含めて全兵力を引き揚げ、インドも兵を減らすと信じなければなりません。あるいは停戦だけを受け入れ、現在の地、つまりギルギット周辺の山々とプーンチ西方の丘陵を保つこともできます。軍は砲弾が不足しており、書面でそう述べています。"
+ },
+ "te_asia46.30.f": {
+  "en": "One minute before midnight the battery on the ridge fired everything that it had left, so as not to have to carry it down. Then it was the hour, and the lieutenant blew his whistle, though nobody could have failed to notice. They could hear water. A little later there was a cough on the other side of the ravine, quite close, and someone called out in Punjabi to ask which village they were from. \\\"Don't answer,\\\" said the lieutenant. The sergeant had cupped his hands already. He shouted the name of it. After a pause the voice said that it knew the place, and that there used to be a good sweet shop.",
+  "ja": "零時の1分前、尾根の砲台は、担いで下ろさずに済むようにと、残りの砲弾をすべて撃ち尽くした。そして時刻となり、中尉が笛を吹いた。気づかない者などいるはずもなかったが。水の音が聞こえた。しばらくして、谷の向こうのごく近くで咳がし、誰かがパンジャーブ語でどの村の出かと呼びかけてきた。「答えるな」と中尉は言った。軍曹はすでに両手を口に当てていた。彼は村の名を叫んだ。間を置いて、声は、その村なら知っている、昔いい菓子屋があった、と言った。"
+ },
+ "te_asia46.30.t": {
+  "en": "Cease-Fire",
+  "ja": "停戦"
+ },
+ "te_asia46.31.a": {
+  "en": "Bring them out. Kashmir is lost.",
+  "ja": "連れ出せ。カシミールは失われた。"
+ },
+ "te_asia46.31.b": {
+  "en": "Attack Pakistan. The road to Kashmir runs through Lahore.",
+  "ja": "パキスタンを攻撃せよ。カシミールへの道はラホールを通る。"
+ },
+ "te_asia46.31.c": {
+  "en": "Fly in every man who can hold a rifle.",
+  "ja": "銃を持てる者を一人残らず空輸せよ。"
+ },
+ "te_asia46.31.d": {
+  "en": "We are losing Kashmir. The airfield is under fire, and Srinagar has been without light since the power station was taken. The general there says that he can hold the city for a week, or bring out his men and as many of the people as will come over the Banihal pass on foot. If we want to keep the state we would have to throw in everything that can be flown, or carry the war into Pakistan itself.",
+  "ja": "我が国はカシミールを失いつつあります。飛行場は砲火にさらされ、スリナガルは発電所を奪われて以来、明かりがありません。現地の将軍は、1週間なら市を保てる、あるいは部下と、徒歩でバニハール峠を越える住民をできるだけ多く連れ出せる、と言っています。この藩王国を保持したいなら、空輸できるものをすべて投入するか、戦争をパキスタン本国に持ち込むしかありません。"
+ },
+ "te_asia46.31.f": {
+  "en": "To headquarters, from the brigade at Srinagar. The population has started for the pass, with bedding. I have put a company at the bridge to keep the carts to the left. The hospital has asked me if it is to go or to stay, and I have no orders on the hospital. There is flour for nine days. The bank manager came with the state's silver in two ammunition boxes and asked for a receipt, and I gave him one. The enemy is three miles off and has the high ground on both sides. Request orders on the hospital by six o'clock.",
+  "ja": "司令部へ、スリナガル旅団より。住民は寝具を抱えて峠へ向かい始めた。橋に1個中隊を置き、荷車を左側に寄せさせている。病院は撤退か残留かを問うてきたが、病院に関する命令はない。小麦粉は9日分。銀行の支配人が藩王国の銀を弾薬箱2つに詰めて現れ、受領書を求めたので渡した。敵は3マイル先にあり、両側の高地を押さえている。6時までに病院に関する命令を乞う。"
+ },
+ "te_asia46.31.t": {
+  "en": "The Road Out of Srinagar",
+  "ja": "スリナガルからの道"
+ },
+ "te_asia46.32.a": {
+  "en": "Send the men home for the planting.",
+  "ja": "兵を種まきに帰らせる。"
+ },
+ "te_asia46.32.b": {
+  "en": "Keep the army where it is. This isn't over.",
+  "ja": "軍はそのまま置く。まだ終わっていない。"
+ },
+ "te_asia46.32.d": {
+  "en": "The question of Kashmir is closed, and it has gone against us. The other side has the state. Our soldiers are back behind the old border, and there are refugees in every town within a day's walk of it.",
+  "ja": "カシミール問題は決着し、我が国に不利な結果となりました。藩王国は相手側のものです。我が軍は旧国境の後方に戻り、そこから歩いて1日以内の町はどこも難民であふれています。"
+ },
+ "te_asia46.32.d_line": {
+  "en": "The shooting in Kashmir has stopped, and there is a line on the map where the two armies stood. Neither government calls it a border. Families have a cousin on the other side, or a field, and the officers on both sides are building shelters that will last more than one winter.",
+  "ja": "カシミールの撃ち合いはやみ、地図には両軍が対峙していた場所に線が引かれています。どちらの政府もそれを国境とは呼びません。向こう側に従兄弟や畑を持つ家族がおり、両軍の将校は一冬では終わらない宿営を建てています。"
+ },
+ "te_asia46.32.d_ours": {
+  "en": "The question of Kashmir is closed, and the state is ours. Our administrators are moving into the offices at Srinagar. The other side has not said that it accepts this, and its newspapers print maps that do not show it.",
+  "ja": "カシミール問題は決着し、藩王国は我が国のものとなりました。我が国の行政官がスリナガルの庁舎に入っています。相手側はこれを認めるとは言っておらず、その新聞はそう描かれていない地図を載せています。"
+ },
+ "te_asia46.32.d_vote_india": {
+  "en": "Kashmir has voted, and it has chosen India. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "ja": "カシミールは投票し、インドを選びました。投票箱は両国の監視員の前で開けられ、いくつかの地区では、どちらの予想よりも接戦でした。"
+ },
+ "te_asia46.32.d_vote_pakistan": {
+  "en": "Kashmir has voted, and it has chosen Pakistan. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "ja": "カシミールは投票し、パキスタンを選びました。投票箱は両国の監視員の前で開けられ、いくつかの地区では、どちらの予想よりも接戦でした。"
+ },
+ "te_asia46.32.f": {
+  "en": "Heard at the bus stand in Sialkot and at the bus stand in Pathankot, in the same week.\\n\\n\\\"It used to be four hours to Jammu. I have been asked for a paper that my father never had.\\\"\\n\\n\\\"I am demobilized. I have a blanket, a tin of ghee and a letter to say that I am brave.\\\"\\n\\n\\\"They will want the schoolhouse for another year. It is full of sergeants.\\\"\\n\\n\\\"The apples came down this autumn. I do not ask from where.\\\"",
+  "ja": "同じ週に、シアールコートの停留所とパターンコートの停留所で聞かれた声。\\n\\n「昔はジャンムーまで4時間だった。今は父が持ったこともない書類を出せと言われる。」\\n\\n「除隊した。手元にあるのは毛布1枚、ギー1缶、そして私が勇敢だという手紙だ。」\\n\\n「校舎はもう1年使うそうだ。軍曹でいっぱいだよ。」\\n\\n「この秋はリンゴが下りてきた。どこからとは聞かない。」"
+ },
+ "te_asia46.32.f_line": {
+  "en": "Items brought before the two local commanders at their Friday meeting on the bridge:\\n\\nThree goats, which crossed on Tuesday. Returned.\\nA schoolmaster, who crossed on Wednesday and had meant to. Not returned.\\nA complaint that the other side plays its loudspeaker during the evening prayer. The other side will turn it around.\\nLetters, one sack from each side, to be exchanged unread. Both commanders gave their word on it and both smiled.\\nThe mill wheel at Teetwal, which is on one bank while its millstones are on the other.",
+  "ja": "金曜の橋の上の会合で、双方の現地指揮官に持ち込まれた案件：\\n\\nヤギ3頭、火曜に越境。返還。\\n教師1名、水曜に越境、本人にそのつもりあり。返還せず。\\n夕べの祈りの最中に相手側が拡声器を鳴らすとの苦情。相手側は向きを変える。\\n手紙、双方から1袋ずつ、未開封で交換。両指揮官はそう約束し、そろって微笑んだ。\\nティトワールの水車。車輪は一方の岸に、石臼はもう一方の岸にある。"
+ },
+ "te_asia46.32.t": {
+  "en": "After Kashmir",
+  "ja": "カシミールの後"
+ },
+ "te_asia46.33.a": {
+  "en": "Ask for a line, and save Gilgit.",
+  "ja": "境界線を求め、ギルギットを救う。"
+ },
+ "te_asia46.33.b": {
+  "en": "It is over. Kashmir is India's.",
+  "ja": "終わりだ。カシミールはインドのものだ。"
+ },
+ "te_asia46.33.c": {
+  "en": "Then it will be a real war, on the plains.",
+  "ja": "ならば平原で、本物の戦争だ。"
+ },
+ "te_asia46.33.d": {
+  "en": "We have lost the fight for Kashmir. The Indians hold the valley and Poonch, their light tanks have been over the high passes, and what is left of our side is a few thousand men around Gilgit and a road full of refugees. If we ask for a line now we may keep the far north, where the scouts went over to us by themselves. The army says that a full war could still turn it around. The finance minister has asked the army to say how.",
+  "ja": "カシミールの戦いに敗れました。インド軍は渓谷とプーンチを握り、軽戦車は高い峠を越え、我が方に残るのはギルギット周辺の数千の兵と、難民であふれる道だけです。今、境界線を求めれば、斥候隊が自ら我が方についた最北部は保てるかもしれません。軍は全面戦争なら形勢を覆せると言います。蔵相は軍に、どうやってか示すよう求めました。"
+ },
+ "te_asia46.33.f": {
+  "en": "Remarks heard in a refugee camp near Muzaffarabad.\\n\\n\\\"We were eleven when we left. I will not count today.\\\"\\n\\n\\\"The gentleman wrote our names and asked what we had owned. I told him about the walnut trees. He asked what they were worth. I said, to whom?\\\"\\n\\n\\\"There is milk for the ones under five. Mine was five last week, and I have told them that he is four.\\\"\\n\\n\\\"The tribesmen went home in our bus.\\\"\\n\\n\\\"I keep the key. It is a big iron one. It is heavy, and I keep it.\\\"",
+  "ja": "ムザッファラーバード近くの難民キャンプで聞かれた声。\\n\\n「出たときは11人だった。今日は数えないことにする。」\\n\\n「役人の旦那は我々の名前を書き、何を持っていたかと尋ねた。クルミの木の話をすると、いくらの値打ちかと聞く。誰にとっての、と言ってやった。」\\n\\n「5歳未満の子にはミルクがある。うちの子は先週5歳になったが、4歳だと言ってある。」\\n\\n「部族の連中は、うちのバスで帰っていったよ。」\\n\\n「鍵は持っている。大きな鉄の鍵だ。重いが、持っている。」"
+ },
+ "te_asia46.33.t": {
+  "en": "Back over the Passes",
+  "ja": "峠の向こうへ"
+ },
+ "te_asia46.4.a": {
+  "en": "Buy the land and sell it to whoever plows it.",
+  "ja": "土地を買い上げ、耕す者に売る。"
+ },
+ "te_asia46.4.b": {
+  "en": "Cap the rents. That will do for now.",
+  "ja": "小作料に上限を設ける。当面はそれでよい。"
+ },
+ "te_asia46.4.c": {
+  "en": "Leave the land with the families who own it.",
+  "ja": "土地は持ち主の家に残す。"
+ },
+ "te_asia46.4.d": {
+  "en": "Nearly half of our farmland is worked by tenants, who pay up to half of the rice they grow as rent. The Americans want the state to buy the land of every landlord who does not live beside it, and to sell it to the people who work it. The owners would be paid in bonds at last year's prices, and prices rise every month. The landlords' friends in parliament offer a law that caps the rent and leaves the land where it is.",
+  "ja": "我が国の農地の半分近くは小作人が耕し、収穫した米の半分に及ぶ小作料を納めています。アメリカは、国が不在地主の土地をすべて買い上げ、耕作者に売り渡すことを望んでいます。地主には前年の価格で公債が支払われますが、物価は毎月上がっています。議会にいる地主の味方は、小作料に上限を設け、土地はそのままにする法案を出しています。"
+ },
+ "te_asia46.4.f": {
+  "en": "\\\"I went to the temple, and the priest had the map of the village on the floor. All the fields. He had a red pencil for the ones that would be sold if the law comes. The master's son was there, and he sat down beside me on the mat, which I had not seen him do before. He asked me how the lower field drained. I have worked it for thirty-one years, and his father never asked me that. I said it drains badly at the north end and you have to open the ditch before the rains. He wrote it down. I think he wanted something to do with his hands.\\\"",
+  "ja": "「寺に行ったら、住職が村の地図を床に広げていた。田んぼが全部載っていた。法律が通れば売られる田には、赤鉛筆で印をつけるんだそうだ。地主の若旦那も来ていて、ござの上でおれの隣に座った。そんなことをするのは初めて見た。下の田の水はけはどうか、と聞かれた。おれは三十一年あそこを耕してきたが、あの人の親父には一度も聞かれたことがない。北の端の水はけが悪いから、雨の前に溝を開けにゃならんと言った。若旦那はそれを書き留めた。何か手を動かしていたかったんだろう。」"
+ },
+ "te_asia46.4.t": {
+  "en": "Land for the Tenants",
+  "ja": "小作人に土地を"
+ },
+ "te_asia46.40.a": {
+  "en": "Give him his year. Sign the standstill.",
+  "ja": "1年を与える。現状維持協定に署名する。"
+ },
+ "te_asia46.40.b": {
+  "en": "He signs the accession now, like all the others.",
+  "ja": "他の藩王と同じく、今すぐ帰属に署名させる。"
+ },
+ "te_asia46.40.c": {
+  "en": "Let him have his country, under our protection.",
+  "ja": "我が国の保護の下、彼の国を認める。"
+ },
+ "te_asia46.40.d": {
+  "en": "The Nizam of Hyderabad is said to be the richest man in the world, and his state in the middle of our country is as large as many a kingdom. He is a Muslim, and most of his people are Hindus. He will not join India. He wants to be a country of his own, with an ambassador in London. His lawyers offer us a year in which everything stays as it is. A militia called the Razakars marches in his streets and says that the flag of Hyderabad will fly over Delhi one day.",
+  "ja": "ハイデラバードのニザームは世界一の富豪と言われ、我が国の真ん中にあるその藩王国は、多くの王国に劣らぬ広さです。彼はムスリムで、臣民の大半はヒンドゥー教徒です。彼はインドに加わろうとしません。ロンドンに大使を置く、独立した自分の国を望んでいます。彼の法律家たちは、すべてを現状のままにする1年間を提案しています。ラザーカールと呼ばれる民兵が彼の街を行進し、いつの日かハイデラバードの旗がデリーに翻ると言っています。"
+ },
+ "te_asia46.40.f": {
+  "en": "To the States Department, from our man in Hyderabad. I was received for eleven minutes. He wore a fez with a stain on it and a pair of slippers that I would not have given to a servant, and on the desk there was a lump the size of an egg under a sheet of newspaper. I am told that it is a diamond. I said what I had been told to say, that no part of India can be a foreign country. He replied that his house had ruled there since before Delhi was British, and asked if I would take tea. There was one cup. He drank it, and I left.",
+  "ja": "藩王国省へ、ハイデラバード駐在員より。私は11分間、謁見を許された。彼は染みのついたトルコ帽をかぶり、私なら召使いにも与えないような上履きを履き、机の上には卵ほどの大きさの塊が新聞紙の下に置かれていた。ダイヤモンドだという。私は指示されたとおり、インドのどの一部も外国にはなりえないと述べた。彼は、我が家はデリーがイギリス領になる前からここを治めていると答え、茶はいかがかと尋ねた。茶碗は1つだった。彼がそれを飲み、私は辞した。"
+ },
+ "te_asia46.40.t": {
+  "en": "His Exalted Highness",
+  "ja": "至高なる殿下"
+ },
+ "te_asia46.41.a": {
+  "en": "Send in the army and call it a police action.",
+  "ja": "軍を送り込み、警察アクションと呼ぶ。"
+ },
+ "te_asia46.41.b": {
+  "en": "Close every road and railway, and wait.",
+  "ja": "道路も鉄道もすべて封鎖して待つ。"
+ },
+ "te_asia46.41.c": {
+  "en": "Tell him to put it to his people in a vote.",
+  "ja": "住民投票にかけるよう彼に告げる。"
+ },
+ "te_asia46.41.d": {
+  "en": "The standstill with Hyderabad has brought us nothing. The Nizam has lent money to Pakistan, bought rifles that arrive by night from Karachi, and taken his case to the United Nations. The Razakars burn villages that fly our flag, and in the east of the state the Communists have driven out the landlords and hand out their land. We have an armored division at Sholapur. The generals say that it would take them two weeks at the most. They have named the plan after the game of polo, since the Nizam has more polo grounds than anyone in India.",
+  "ja": "ハイデラバードとの現状維持協定は、我が国に何ももたらしませんでした。ニザームはパキスタンに金を貸し、夜にカラチから届くライフルを買い、国際連合に訴え出ました。ラザーカールは我が国の旗を掲げる村々を焼き、藩王国の東部では共産主義者が地主を追い出して土地を配っています。ショーラープルには機甲師団がいます。将軍たちは、長くても2週間で片づくと言います。ニザームがインドの誰よりも多くのポロ競技場を持っていることから、作戦はポロにちなんで名づけられています。"
+ },
+ "te_asia46.41.e": {
+  "en": "Let the Nizam have his country, under our protection.",
+  "ja": "我が国の保護の下、ニザームの国を認める。"
+ },
+ "te_asia46.41.f": {
+  "en": "\\\"My wife's brother came over the river with two buffalo and the clock. He says that the Razakars come for a subscription, and if you have paid they give you a receipt, and the next lot does not honor the receipt. He says that the other ones come at night, the red ones, and they give you your landlord's field, and in the morning the police come and ask who gave you that field. He asked me which country he is standing in. I said this is India. He said good, and could he have some tea, and he set the clock by ours. It was forty minutes different.\\\"",
+  "ja": "「家内の兄が水牛2頭と時計を持って川を渡ってきた。兄が言うには、ラザーカールは寄付を集めに来て、払えば受領書をくれるが、次に来る連中はその受領書を認めないそうだ。夜には別の連中が来る。赤い連中で、地主の畑をくれる。すると朝には警察が来て、誰がその畑をくれたのかと聞く。兄は、今自分はどこの国に立っているのかと尋ねた。ここはインドだと私は言った。兄はそれは結構、お茶をもらえるかと言い、時計をうちの時刻に合わせた。40分ずれていた。」"
+ },
+ "te_asia46.41.t": {
+  "en": "The Year Runs Out",
+  "ja": "1年の期限が尽きる"
+ },
+ "te_asia46.42.a": {
+  "en": "File it. Printing it would start it all again.",
+  "ja": "しまい込め。公表すればすべてがまた始まる。"
+ },
+ "te_asia46.42.b": {
+  "en": "Print it, and put the men on trial.",
+  "ja": "公表し、関わった者を裁判にかける。"
+ },
+ "te_asia46.42.c": {
+  "en": "Keep it to ourselves, and send seed, tents and doctors.",
+  "ja": "内々に留め、種もみと天幕と医師を送る。"
+ },
+ "te_asia46.42.d": {
+  "en": "Hyderabad fell to our army in five days, and the Nizam has said on the radio that he is glad. Since then letters have been coming in from the western districts. The prime minister sent a small mission of his own friends to look. They have come back and say that tens of thousands of Muslims were killed in the weeks afterward by their neighbors, and that in some places soldiers and policemen took part. Their report has not been printed. It is in one copy, on our table.",
+  "ja": "ハイデラバードは5日で我が軍の手に落ち、ニザームはラジオで喜ばしいと述べました。それ以来、西部の地区から手紙が届き続けています。首相は友人からなる小さな調査団を視察に送りました。彼らは戻り、その後の数週間で何万人ものムスリムが隣人に殺され、場所によっては兵士や警官も加担したと述べています。報告書は印刷されていません。1部だけが、この机の上にあります。"
+ },
+ "te_asia46.42.f": {
+  "en": "From the mission's notebooks:\\n\\nAt the first village we asked for the headman, and a boy of fourteen came.\\nThe wells at three places are not to be used. We were told so by people who would not say why.\\nA police inspector gave us figures for his district. He then asked us to forget who had given them to us.\\nIn one town the Hindu cloth merchants had hidden four hundred people in their warehouse for nine days and fed them. They asked us to write that down as well, and we have.\\nWomen ask us where the men were taken. We have a list of names for this. It is on both sides of the paper.",
+  "ja": "調査団の手帳より：\\n\\n最初の村で村長を呼ぶと、14歳の少年が来た。\\n3か所の井戸は使ってはならない。理由を言おうとしない人々から、そう聞かされた。\\n警部が担当地区の数字を教えてくれた。それから、誰が教えたかは忘れてほしいと頼んだ。\\nある町では、ヒンドゥー教徒の布地商たちが400人を倉庫に9日間かくまい、食事を与えた。それも書き留めてほしいと頼まれ、そうした。\\n女たちは、男たちはどこへ連れて行かれたのかと尋ねる。これには名簿がある。紙の表も裏も埋まっている。"
+ },
+ "te_asia46.42.t": {
+  "en": "Reports from the Districts",
+  "ja": "各地区からの報告"
+ },
+ "te_asia46.43.a": {
+  "en": "Clear the villages, and put the owners back.",
+  "ja": "村を掃討し、持ち主を戻す。"
+ },
+ "te_asia46.43.b": {
+  "en": "Abolish the great estates. The tenants keep the fields.",
+  "ja": "大所領を廃止する。畑は小作人のものだ。"
+ },
+ "te_asia46.43.c": {
+  "en": "Pardon the rebels, and let their party stand for election.",
+  "ja": "反乱者を恩赦し、彼らの党を選挙に出させる。"
+ },
+ "te_asia46.43.d": {
+  "en": "In Telangana, the eastern part of Hyderabad, tenants led by the Communists have thrown out the landlords and run the villages themselves. They have burned the records of debt and shared out about a million acres. Almost half of the land in the state used to belong to nobles who held it from the Nizam. The army wants to clear the forests village by village. The revenue officers say that people would come out by themselves if they could keep the fields.",
+  "ja": "ハイデラバード東部のテランガーナでは、共産主義者に率いられた小作人が地主を追い出し、村を自ら運営しています。彼らは債務の帳簿を焼き、約100万エーカーの土地を分け合いました。藩王国の土地の半分近くは、ニザームから土地を与えられた貴族のものでした。軍は村を一つずつ回って森を掃討したいと考えています。徴税官たちは、畑を持ち続けられるなら人々は自分から出てくるだろうと言っています。"
+ },
+ "te_asia46.43.f": {
+  "en": "The landlord's house had been a school for a year. On the wall of the best room somebody had drawn a cow with chalk and written the word for it underneath, and then a plow, and then a landlord, and the landlord was very like. The lieutenant looked at him. \\\"Who is the teacher here?\\\" An old woman said that the teacher had gone to the forest. \\\"When will she be back?\\\" \\\"That depends upon you,\\\" said the old woman. She had sat down on the step. She asked him if it was true that in Delhi they had made a law about the land, and he said that he had not heard of one yet.",
+  "ja": "地主の屋敷は1年前から学校になっていた。一番いい部屋の壁には、誰かがチョークで牛を描いて下にその名を書き、次に鋤を、次に地主を描いていた。地主はたいそうよく似ていた。中尉はそれを眺めた。「ここの先生は誰だ。」老婆が、先生は森へ行ったと言った。「いつ戻る。」「それはあんた次第だよ」と老婆は言った。老婆は段に腰を下ろしていた。デリーで土地の法律ができたというのは本当かと尋ねられ、彼は、そんな話はまだ聞いていないと答えた。"
+ },
+ "te_asia46.43.t": {
+  "en": "Three Thousand Villages",
+  "ja": "3000の村"
+ },
+ "te_asia46.44.a": {
+  "en": "Protest at the United Nations, in the strongest words.",
+  "ja": "国際連合で、最も強い言葉で抗議する。"
+ },
+ "te_asia46.44.b": {
+  "en": "If they may take Hyderabad, we may press on in Kashmir.",
+  "ja": "彼らがハイデラバードを取るなら、我々はカシミールを押し進める。"
+ },
+ "te_asia46.44.c": {
+  "en": "Lahore could be next. Give every village a home guard.",
+  "ja": "次はラホールかもしれぬ。どの村にも郷土防衛隊を。"
+ },
+ "te_asia46.44.d": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that the same reasoning would give Kashmir to us.",
+  "ja": "インド軍がハイデラバードに進軍しました。5日かかりました。ニザームの国は国際連合に助けを求めていましたが、理事会はこの問題を翌週の議題としていました。カラチのインド高等弁務官事務所の前には、我が国も進軍すべきだと求める群衆が集まっています。ハイデラバードは、我が国の一番近い兵士からでも700マイル離れています。法律家たちは、インドは支配者の意向にかかわらず住民がヒンドゥー教徒だからという理由でそこを取ったのであり、同じ理屈ならカシミールは我が国のものになると指摘しています。"
+ },
+ "te_asia46.44.d_ours": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that by the same reasoning nobody can complain that Kashmir is ours.",
+  "ja": "インド軍がハイデラバードに進軍しました。5日かかりました。ニザームの国は国際連合に助けを求めていましたが、理事会はこの問題を翌週の議題としていました。カラチのインド高等弁務官事務所の前には、我が国も進軍すべきだと求める群衆が集まっています。ハイデラバードは、我が国の一番近い兵士からでも700マイル離れています。法律家たちは、インドは支配者の意向にかかわらず住民がヒンドゥー教徒だからという理由でそこを取ったのであり、同じ理屈なら、カシミールが我が国のものであることに誰も文句は言えないと指摘しています。"
+ },
+ "te_asia46.44.f": {
+  "en": "Remarks heard in the crowd on Victoria Road, Karachi.\\n\\n\\\"Five days. My brother's wedding was longer.\\\"\\n\\n\\\"The Nizam lent us money. My uncle is in the State Bank, and he says that it is still in London and that they will argue over it until we are all dead.\\\"\\n\\n\\\"What is a Nizam to me? I want to know who is watching Lahore.\\\"\\n\\n\\\"Somebody has brought stones. I have asked him to put them down. There are children here.\\\"",
+  "ja": "カラチのヴィクトリア通りの群衆の中で聞かれた声。\\n\\n「5日だと。弟の結婚式のほうが長かった。」\\n\\n「ニザームは我が国に金を貸してくれた。叔父は国家銀行にいるが、金はまだロンドンにあって、皆が死ぬまで揉め続けるだろうと言っている。」\\n\\n「ニザームが俺の何だというんだ。ラホールを誰が見張っているのかを知りたい。」\\n\\n「石を持ってきた者がいる。置けと言った。ここには子供がいるんだ。」"
+ },
+ "te_asia46.44.t": {
+  "en": "News from the Deccan",
+  "ja": "デカンからの知らせ"
+ },
+ "te_asia46.45.a": {
+  "en": "Accept. Let the trains in on Wednesday.",
+  "ja": "受け入れる。水曜に列車を入れよ。"
+ },
+ "te_asia46.45.b": {
+  "en": "Too late. The army goes in.",
+  "ja": "遅すぎた。軍を入れる。"
+ },
+ "te_asia46.45.d": {
+  "en": "For eight months nothing has gone into Hyderabad by road or rail except medicine. The Nizam has written to us in his own hand. He will join India if he may keep his title, his palaces and an allowance, and he has had the leader of the Razakars locked up as a sign of good will. There is hunger in the villages by now, and it was we who closed the roads. The army still has its plan and would rather have a victory.",
+  "ja": "この8か月、道路でも鉄道でも、ハイデラバードには医薬品以外何も入っていません。ニザームが自筆で手紙をよこしました。称号と宮殿と手当を保てるならインドに加わるとのことで、善意の証しとしてラザーカールの指導者を投獄しました。村々はもはや飢えており、道を閉ざしたのは我々です。軍は作戦をまだ手元に置いており、勝利のほうを望んでいます。"
+ },
+ "te_asia46.45.f": {
+  "en": "Terms proposed by His Exalted Highness, in his own hand and numbered by him:\\n\\nThe title, for his lifetime.\\nThe palaces, except those that leak.\\nAn allowance of five million rupees a year. This has been altered from four, and we think that he did it while the ink was wet.\\nThe salute of twenty-one guns, to be fired on his birthday at the state's expense.\\nHe asks that the trains be let in from Wednesday. He would be obliged for some cigarettes with the first one, of the cheap kind.",
+  "ja": "至高なる殿下が提示する条件、自筆にて番号を付す：\\n\\n称号、終身。\\n宮殿、雨漏りするものを除く。\\n手当、年500万ルピー。これは400万から書き直されており、インクが乾かぬうちに直したものと思われる。\\n21発の礼砲、誕生日に藩王国の費用で撃つこと。\\n水曜から列車を入れてほしい。最初の列車で煙草を、安い銘柄のものを、いくらか届けてもらえればありがたい。"
+ },
+ "te_asia46.45.t": {
+  "en": "The Nizam Writes Again",
+  "ja": "ニザーム、再び筆を執る"
+ },
+ "te_asia46.5.a": {
+  "en": "Forbid it. The general will put it in writing.",
+  "ja": "禁止する。元帥が文書で命じるだろう。"
+ },
+ "te_asia46.5.b": {
+  "en": "They have the right. Feed the cities by truck.",
+  "ja": "彼らには権利がある。都市にはトラックで食糧を運ぶ。"
+ },
+ "te_asia46.5.c": {
+  "en": "Tell the cabinet to find the money tonight.",
+  "ja": "今夜中に金を工面するよう内閣に伝えよ。"
+ },
+ "te_asia46.5.d": {
+  "en": "The unions of Japan have called a general strike. The railwaymen, the teachers, the post office and the clerks of the ministries would stop work together, more than two million people in all. Their wages buy less each week, and the cabinet has offered them a third of what they asked for. We gave them the right to strike ourselves. If the trains stop, the food we ship in will not reach the cities.",
+  "ja": "日本の労働組合がゼネストを指令しました。国鉄職員、教師、郵便局員、各省の事務員が一斉に仕事を止め、その数は200万人を超えます。賃金で買えるものは週ごとに減り、内閣の回答は要求の三分の一でした。ストライキの権利は、我々自身が与えたものです。列車が止まれば、我々が船で運び込む食糧は都市に届きません。"
+ },
+ "te_asia46.5.f": {
+  "en": "Items found on the desk of the railway workers' branch at Shinagawa:\\n\\nA list of the men who will put out the fires in the engines, with the hour for each shed.\\nA smaller list of the two trains that will run whatever happens. One is the rice train, and the other carries American mail.\\nA page of sums, showing a guard's monthly pay and what a sack of sweet potatoes costs. The sums have been done twice in different hands and agree.\\nAn envelope of coins for the families of men who are arrested.",
+  "ja": "品川の鉄道労働組合支部の机で見つかった品々：\\n\\n機関車の火を落とす者の名簿。車庫ごとの時刻入り。\\n何があっても走らせる二本の列車を記した短い一覧。一本は米の列車、もう一本はアメリカの郵便を運ぶ。\\n車掌の月給と、さつま芋一俵の値段を示す計算の紙。計算は二人の手で二度行われ、答えは一致している。\\n逮捕された者の家族に渡す、硬貨の入った封筒。"
+ },
+ "te_asia46.5.t": {
+  "en": "Everybody Out on Saturday",
+  "ja": "土曜日は総出で"
+ },
+ "te_asia46.50.a": {
+  "en": "Give the sultans back their thrones, in a federation.",
+  "ja": "連邦の形で、スルタンに王座を返す。"
+ },
+ "te_asia46.50.b": {
+  "en": "Keep the union. Whoever is born there belongs there.",
+  "ja": "連合を保つ。そこに生まれた者はそこの人間だ。"
+ },
+ "te_asia46.50.c": {
+  "en": "Let them settle it themselves, and promise them a country.",
+  "ja": "彼ら自身に決めさせ、国を約束する。"
+ },
+ "te_asia46.50.d": {
+  "en": "In April we joined the nine Malay states and two of our own settlements into one Malayan Union. The sultans signed away their thrones, and anyone born in the country may become a citizen, the Chinese and the Indians too. The Malays had not protested against anything for seventy years. Now their men wear white for mourning, their women are speaking at meetings, and the sultans stayed away when our governor was sworn in. They want the states and the rulers back. The Chinese, who did most of the fighting against Japan, are waiting to see if we keep our word to them.",
+  "ja": "4月、我が国はマレーの9つの州と我が国の海峡植民地のうち2つを合わせ、一つのマラヤ連合としました。スルタンたちは署名して王座を手放し、国内で生まれた者は中国人もインド人も市民になれるようになりました。マレー人は70年間、何にも抗議したことがありませんでした。今、男たちは喪の白を身に着け、女たちは集会で演説し、スルタンたちは我が国の総督の就任宣誓を欠席しました。彼らは州と君主の復活を求めています。対日戦の大半を担った中国人は、我が国が約束を守るかどうかを見守っています。"
+ },
+ "te_asia46.50.f": {
+  "en": "\\\"Seven days of white, they said, as for a death. My mother wore it, and she has never in her life gone out of the front gate without my father. She stood on a chair in the school at Batu Pahat and she spoke. I did not know that she had so much to say. She said that the Sultan had been asked to sign in one evening, with a pen that was handed to him, and that nobody had read it to him in Malay. My father held the chair. Afterward they walked home on two sides of the road, because he wanted to think.\\\"",
+  "ja": "「7日間の白だ、と皆は言った。死者を悼むように。母もそれを身に着けた。父の付き添いなしに表門を出たことなど一度もない人だ。その母がバトゥ・パハの学校で椅子の上に立ち、演説した。母にあれほど言いたいことがあるとは知らなかった。母は言った。スルタンは一晩で署名を迫られ、手渡されたペンで書かされ、誰もマレー語で読み聞かせてはくれなかった、と。父は椅子を押さえていた。帰り道、二人は道の両側に分かれて歩いた。父が考え事をしたかったからだ。」"
+ },
+ "te_asia46.50.t": {
+  "en": "White Armbands",
+  "ja": "白い腕章"
+ },
+ "te_asia46.51.a": {
+  "en": "Declare an emergency and send battalions.",
+  "ja": "非常事態を宣言し、大隊を送る。"
+ },
+ "te_asia46.51.b": {
+  "en": "Leave it to the police, and talk to the unions.",
+  "ja": "警察に任せ、組合と話し合う。"
+ },
+ "te_asia46.51.c": {
+  "en": "Send every brigade that we can spare.",
+  "ja": "割ける旅団をすべて送る。"
+ },
+ "te_asia46.51.d": {
+  "en": "Three British planters were shot at their desks this morning near Sungai Siput. Strikes, fires and killings have gone on in Malaya for months, and the police now say that the Communist Party has taken its men into the jungle. We armed many of them ourselves in 1943 to fight the Japanese. Malaya's rubber and tin earn more dollars than anything else we sell. The planters want an emergency declared today. The insurers have told them not to call it a war, since the policies do not cover one.",
+  "ja": "今朝、スンガイ・シプット近くで、イギリス人の農園主3人が机に向かったまま射殺されました。マラヤではこの数か月ストライキと放火と殺人が続いており、警察は今や、共産党が部下をジャングルに入れたと述べています。その多くは、1943年に日本と戦うために我々自身が武器を与えた者たちです。マラヤのゴムと錫は、我が国が売る他の何よりも多くのドルを稼ぎます。農園主たちは今日中の非常事態宣言を求めています。保険会社は、保険は戦争を対象外としているので戦争と呼ばないようにと彼らに伝えました。"
+ },
+ "te_asia46.51.f": {
+  "en": "Notice from the manager of an estate in Perak to his assistants:\\n\\nThe tappers' roll is to be called at six and not at half past five, when it is light enough to see who is there.\\nNo one is to ride the same track two mornings together.\\nThe wages will not be fetched from Ipoh on Fridays. The day will be told to you on the day.\\nThe revolver in the office safe is for whoever is in the office. Please learn how the catch works before you need it.\\nMrs. Tennant's tennis party will take place.",
+  "ja": "ペラ州のある農園の支配人から副支配人各位への通達：\\n\\n樹液採取人の点呼は、5時半ではなく、人の顔が見分けられる6時に行うこと。\\n同じ道を2日続けて馬や車で通らないこと。\\n賃金は金曜にイポーから受け取るのをやめる。受取日は当日に知らせる。\\n事務所の金庫の拳銃は、事務所にいる者の使用とする。必要になる前に安全装置の扱いを覚えておくこと。\\nテナント夫人のテニス会は予定どおり開催する。"
+ },
+ "te_asia46.51.t": {
+  "en": "Three Planters at Sungai Siput",
+  "ja": "スンガイ・シプットの農園主3人"
+ },
+ "te_asia46.52.a": {
+  "en": "They were shot trying to escape. That is the report.",
+  "ja": "逃亡を図って射殺された。それが報告だ。"
+ },
+ "te_asia46.52.b": {
+  "en": "Hold a public inquiry, and let the women speak.",
+  "ja": "公開調査を行い、女たちに語らせる。"
+ },
+ "te_asia46.52.c": {
+  "en": "Pay the families, and say as little as we can.",
+  "ja": "遺族に金を払い、なるべく何も言わない。"
+ },
+ "te_asia46.52.d": {
+  "en": "A patrol of the Scots Guards has shot twenty-four Chinese rubber tappers in a village called Batang Kali. The first report said that they were bandits who tried to escape. No weapon was found. The village has been burned. The women, who were put on a truck before the shooting, say that the men had been locked up in one hut all night. The high commissioner's lawyers advise that nothing be said that would make soldiers think twice.",
+  "ja": "スコッツガーズの巡察隊が、バタン・カリという村で中国人のゴム樹液採取人24人を射殺しました。最初の報告は、彼らは匪賊で逃亡を図ったというものでした。武器は見つかりませんでした。村は焼かれました。射殺の前にトラックに乗せられた女たちは、男たちは一晩中一つの小屋に閉じ込められていたと言っています。高等弁務官の法律顧問は、兵士をためらわせるようなことは何も言わないよう助言しています。"
+ },
+ "te_asia46.52.f": {
+  "en": "Statement of a tapper's wife, taken in Cantonese and read back to her: \\\"They were young. One of them gave my small one a biscuit. They asked us about the men in the jungle, and we said that we sell them nothing. In the morning they told us to get onto the lorry with what we could hold. I held the child and the lamp. The lorry went a little way, and then we heard it. The driver did not stop. I went back after a week with my brother, and I knew him by his belt. Please write that he had been paid on the Saturday and that the money was in the belt.\\\"",
+  "ja": "樹液採取人の妻の供述、広東語で聴取し本人に読み聞かせたもの：「若い兵隊さんでした。1人はうちの小さい子にビスケットをくれました。ジャングルの男たちのことを聞かれ、何も売っていないと答えました。朝になって、持てる物を持ってトラックに乗れと言われました。私は子供とランプを抱えました。トラックが少し走ったところで、音が聞こえました。運転手は止まりませんでした。1週間後に兄と戻り、帯で夫だと分かりました。土曜に給金をもらったばかりで、その金が帯に入っていたと書いてください。」"
+ },
+ "te_asia46.52.t": {
+  "en": "Batang Kali",
+  "ja": "バタン・カリ"
+ },
+ "te_asia46.53.a": {
+  "en": "Move them all, and put up the wire.",
+  "ja": "全員を移し、鉄条網を張る。"
+ },
+ "te_asia46.53.b": {
+  "en": "Move them, with land titles, a clinic and a school.",
+  "ja": "土地の権利と診療所と学校を付けて移す。"
+ },
+ "te_asia46.53.c": {
+  "en": "Leave them be, and send more patrols.",
+  "ja": "放っておけばいい。巡察を増やせ。"
+ },
+ "te_asia46.53.d": {
+  "en": "Half a million Chinese live along the edge of Malaya's jungle on land that they have no title to. The guerrillas take rice, money and recruits from them, by asking or by other means. General Briggs wants to move all of them, within two years, into new villages with wire, lights and a police post, so that the men in the jungle have nobody to ask. It has never been tried on this scale. The villages could be camps, or they could be villages, and the second costs three times as much.",
+  "ja": "50万人の中国人が、マラヤのジャングルの縁で、権利のない土地に暮らしています。ゲリラは彼らから、頼むなりほかの手段なりで、米と金と新兵を得ています。ブリッグス将軍は、2年以内に全員を鉄条網と照明と警察の詰所を備えた新村へ移し、ジャングルの男たちが頼れる相手をなくそうとしています。この規模で試みられたことはありません。新村は収容所にもなれば村にもなり、後者は費用が3倍かかります。"
+ },
+ "te_asia46.53.f": {
+  "en": "Dear Margaret, we did our first one on Tuesday, four hundred people. The lorries came out of the mist at five, and an officer read a paper to them in the wrong kind of Chinese. They were very quick. One old boy took his roof with him. Everyone has a number on a stick to show them where to build, and by dark there were fires at most of the sticks and somebody was frying something. A woman pulled my sleeve and walked me along to the wire and pointed at her pepper vines, two miles away on the hill. I said that she could go in daylight. I don't know if she can. I have written to ask.",
+  "ja": "マーガレットへ。火曜に最初の移住をやった。400人だ。5時にトラックが霧の中から現れ、将校が違う種類の中国語で布告を読み上げた。皆の手際は実に早かった。ある老人は屋根を持ってきた。どこに建てるかを示す番号札の杭が一人一人に割り当てられ、日が暮れる頃にはほとんどの杭のそばに火がともり、誰かが何かを炒めていた。一人の女が私の袖を引いて鉄条網まで連れて行き、2マイル先の丘にある胡椒畑を指さした。昼間なら行けると答えた。本当に行けるのかは知らない。手紙で問い合わせたところだ。"
+ },
+ "te_asia46.53.t": {
+  "en": "General Briggs's Plan",
+  "ja": "ブリッグス将軍の計画"
+ },
+ "te_asia46.54.a": {
+  "en": "Send one general, with the army and the government under him.",
+  "ja": "将軍を1人送り、軍も政府もその下に置く。"
+ },
+ "te_asia46.54.b": {
+  "en": "Send a civilian, with citizenship for the Chinese in his bag.",
+  "ja": "中国人への市民権を鞄に入れた文官を送る。"
+ },
+ "te_asia46.54.c": {
+  "en": "It isn't worth it. Start bringing battalions home.",
+  "ja": "割に合わない。大隊の引き揚げを始める。"
+ },
+ "te_asia46.54.d": {
+  "en": "The high commissioner of Malaya was on his way up to Fraser's Hill for the weekend when his car was ambushed at a bend. He got out, shut the door on his wife, and walked toward the guns, so that they would fire at him and not at the car. He is dead. The police, the army and the civil government in Kuala Lumpur each blame one another. The planters say that nobody is in charge. The colonial secretary asks who is to go out next, and with what powers.",
+  "ja": "マラヤの高等弁務官が週末を過ごすためフレイザーズ・ヒルへ向かう途中、曲がり角で車が待ち伏せに遭いました。彼は車を降り、妻を中に残して扉を閉め、銃が車ではなく自分に向くように、銃声の方へ歩いていきました。彼は死亡しました。クアラルンプールの警察、軍、文民政府は互いに責任を押し付け合っています。農園主たちは、指揮を執る者がいないと言っています。植民地大臣は、次に誰を、どんな権限を与えて送るのかと問うています。"
+ },
+ "te_asia46.54.f": {
+  "en": "From the inquiry into the ambush:\\n\\nThe armored car that should have followed had stopped with the wireless van, which had boiled over.\\nThe party of guerrillas had waited two days for any convoy. They had not known who was in this one.\\nThirty-five holes were counted in the Rolls-Royce. The rear seat had none.\\nIt was usual to fly a flag on the car. It was flying.\\nThe post for his successor has been offered to two men, and both have asked for a week.",
+  "ja": "待ち伏せ事件の調査報告より：\\n\\n後続するはずの装甲車は、沸騰した無線車と一緒に停まっていた。\\nゲリラの一隊は2日間、どれでもよいから車列が来るのを待っていた。今回の車に誰が乗っているかは知らなかった。\\nロールス・ロイスには35の穴が数えられた。後部座席には1つもなかった。\\n車には旗を掲げるのが通例であった。掲げていた。\\n後任の職は2人に打診され、2人とも1週間の猶予を求めた。"
+ },
+ "te_asia46.54.t": {
+  "en": "The Road to Fraser's Hill",
+  "ja": "フレイザーズ・ヒルへの道"
+ },
+ "te_asia46.55.a": {
+  "en": "Half the rice, and two hours a day to buy it.",
+  "ja": "米は半分、買いに出るのは1日2時間。"
+ },
+ "te_asia46.55.b": {
+  "en": "Citizenship for everyone who was born there.",
+  "ja": "そこで生まれた者全員に市民権を。"
+ },
+ "te_asia46.55.c": {
+  "en": "Offer good money for good information.",
+  "ja": "有力な情報には十分な金を出す。"
+ },
+ "te_asia46.55.d": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. Another is to give the Chinese born in Malaya its citizenship, so that they have something to lose by keeping silent. The police would sooner pay.",
+  "ja": "ゲリラがタンジョン・マリムの町外れで修理班を待ち伏せし、12人を殺害しました。この町での襲撃は3か月で5度目ですが、町の誰も何も見ず、何も聞いていません。ある案は、全員を1日22時間屋内に留め、米の配給を半分にし、各世帯に紙を配って、知っていることを無記名で書けるようにするというものです。別の案は、マラヤ生まれの中国人に市民権を与え、黙っていれば失うものができるようにするというものです。警察は金を払うほうを望んでいます。"
+ },
+ "te_asia46.55.d_citizens": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. The Chinese born in Malaya have their citizenship now, but in this town it has loosened nobody's tongue. The police would sooner pay for what people know.",
+  "ja": "ゲリラがタンジョン・マリムの町外れで修理班を待ち伏せし、12人を殺害しました。この町での襲撃は3か月で5度目ですが、町の誰も何も見ず、何も聞いていません。ある案は、全員を1日22時間屋内に留め、米の配給を半分にし、各世帯に紙を配って、知っていることを無記名で書けるようにするというものです。マラヤ生まれの中国人はすでに市民権を持っていますが、この町では誰の口も緩んでいません。警察は人々の知っていることに金を払うほうを望んでいます。"
+ },
+ "te_asia46.55.f": {
+  "en": "Boxes for the use of the town, as ordered from the public works carpenter at Tanjong Malim, if the order is confirmed:\\n\\nSix, in teak, with a slot that takes one folded sheet and will not take a hand.\\nLocks, each different. One key for each lock, and all the keys to one officer.\\nNo number, mark or color on the box that shows which street it is for.\\nThe schoolmaster has been asked what people will write with. Most of them own no pencil, and one that was given out by the police would be a joke.\\nThe carpenter is from the town. He says that he knows nothing, and that the boxes will be ready on Friday.",
+  "ja": "町で使う投書箱、タンジョン・マリムの公共事業局の大工に発注、ただし発注が確定した場合：\\n\\nチーク材で6個、折った紙1枚が入り手は入らない差し入れ口を付ける。\\n錠はすべて異なるもの。錠ごとに鍵1本、鍵はすべて1人の将校が持つ。\\nどの通りの箱かを示す番号も印も色も付けない。\\n人々が何で書くのかを校長に尋ねた。ほとんどの者は鉛筆を持っておらず、警察が配った鉛筆では笑い話になる。\\n大工はこの町の者である。何も知らないと言い、箱は金曜にできると言っている。"
+ },
+ "te_asia46.55.t": {
+  "en": "The Town That Would Not Talk",
+  "ja": "口を閉ざす町"
+ },
+ "te_asia46.56.a": {
+  "en": "Ministers of their own now, and independence in two years.",
+  "ja": "今は自前の大臣を、2年後に独立を。"
+ },
+ "te_asia46.56.b": {
+  "en": "They won. Give them their country this month.",
+  "ja": "彼らの勝ちだ。今月中に国を与える。"
+ },
+ "te_asia46.56.c": {
+  "en": "When the fighting is over, and not before.",
+  "ja": "戦いが終わってからだ。それまではない。"
+ },
+ "te_asia46.56.d": {
+  "en": "Malaya has voted for the first time, and an alliance of the Malay, Chinese and Indian parties has won all but one of the elected seats. Its leader is Tunku Abdul Rahman, a sultan's son who failed his law examinations in London for years and enjoyed himself there. He now wants a date for independence, and says that a country with a date would have no use for men in the jungle. Our companies own most of the tin and much of the rubber.",
+  "ja": "マラヤで初の投票が行われ、マレー人、中国人、インド人の政党の連合が、選挙議席を1つを除いてすべて獲得しました。指導者のトゥンク・アブドゥル・ラーマンはスルタンの息子で、ロンドンで何年も法律の試験に落ち続けながら、楽しく過ごしていました。今、彼は独立の期日を求め、期日のある国にはジャングルの男たちなど無用だと言っています。錫の大半とゴムの多くは、我が国の企業が所有しています。"
+ },
+ "te_asia46.56.d_again": {
+  "en": "We told Malaya's ministers that they would have a date for independence when the Emergency was over, and it is over. Tunku Abdul Rahman has come to London to remind us. His alliance of the Malay, Chinese and Indian parties won all but one of the elected seats, and he says that his voters have been patient. Our companies still own most of the tin and much of the rubber.",
+  "ja": "我が国はマラヤの大臣たちに、非常事態が終われば独立の期日を示すと伝えました。そして非常事態は終わりました。トゥンク・アブドゥル・ラーマンがそれを思い出させにロンドンへ来ています。彼のマレー人、中国人、インド人の政党の連合は、選挙議席を1つを除いてすべて獲得し、支持者たちはよく辛抱したと彼は言います。錫の大半とゴムの多くは、今も我が国の企業が所有しています。"
+ },
+ "te_asia46.56.e": {
+  "en": "No. Malaya stays British.",
+  "ja": "否。マラヤはイギリス領のままだ。"
+ },
+ "te_asia46.56.f": {
+  "en": "Remarks heard on the night of the count at the Selangor Club and outside it.\\n\\n\\\"He plays a decent hand of poker. One could do worse.\\\"\\n\\n\\\"I voted. My thumb is still blue. I am showing it to everybody.\\\"\\n\\n\\\"Four years, they say. My father-in-law said four years in 1946, but he was talking about the drains.\\\"\\n\\n\\\"What becomes of my pension?\\\"\\n\\n\\\"They have three parties in one car, and they haven't hit a tree yet.\\\"",
+  "ja": "開票の夜、セランゴール・クラブの中と外で聞かれた声。\\n\\n「ポーカーの腕は悪くない。もっとひどい男はいくらでもいる。」\\n\\n「投票したぞ。親指がまだ青い。みんなに見せて回っている。」\\n\\n「4年だそうだ。義父も1946年に4年と言っていたが、あれは下水の話だった。」\\n\\n「私の年金はどうなる？」\\n\\n「3つの党が1台の車に乗って、まだ木にぶつかっていない。」"
+ },
+ "te_asia46.56.f_again": {
+  "en": "The delegation had been told to bring overcoats, and one of its members had borrowed his from a taller man. They waited in a corridor under a painting of a sea battle. A messenger came by with a coal scuttle and asked if they were for the Minister.\\n\\n\\\"We were told to come back when it was finished,\\\" said the man in the long coat.\\n\\n\\\"When what was finished, sir?\\\"\\n\\n\\\"The war. It is finished.\\\"\\n\\nThe messenger thought about it, put down the scuttle and went to see if there were more chairs.",
+  "ja": "代表団は外套を持参するよう言われており、団員の1人は背の高い男から借りてきていた。一行は海戦の絵の下の廊下で待った。石炭入れを持った使い走りが通りかかり、大臣にご用ですかと尋ねた。\\n\\n「終わったら戻って来いと言われたのです」と長い外套の男が言った。\\n\\n「何が終わったらですか。」\\n\\n「戦争です。終わりました。」\\n\\n使い走りは少し考え、石炭入れを置いて、椅子がほかにないか見に行った。"
+ },
+ "te_asia46.56.t": {
+  "en": "Fifty-One Seats of Fifty-Two",
+  "ja": "52議席中51議席"
+ },
+ "te_asia46.56.t_again": {
+  "en": "The Fighting Is Over",
+  "ja": "戦闘は終わった"
+ },
+ "te_asia46.57.a": {
+  "en": "No party and no pardon without questions. Take him back.",
+  "ja": "党も、尋問なしの赦免も認めない。送り返せ。"
+ },
+ "te_asia46.57.b": {
+  "en": "Let them come out, and let them stand for election.",
+  "ja": "出てこさせ、選挙に立たせる。"
+ },
+ "te_asia46.57.c": {
+  "en": "Arrest him at the edge of the jungle.",
+  "ja": "ジャングルの縁で逮捕する。"
+ },
+ "te_asia46.57.d": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and the British gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "ja": "チン・ペンが話し合いのためジャングルから出てきました。前の書記長が資金を持ち逃げして以来、マラヤの共産主義者を率いてきた人物で、1945年にはイギリスから勲章を授けられています。彼の部下は月ごとに減り、飢えています。党が合法となり、部下が尋問を受けずに家に帰れるなら、武器を置くとのことです。提示されている恩赦は、そのどちらも認めていません。彼は安全通行の約束の下で来ており、校舎の周りには400人の警官がいます。"
+ },
+ "te_asia46.57.d_gbr": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and we gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "ja": "チン・ペンが話し合いのためジャングルから出てきました。前の書記長が資金を持ち逃げして以来、マラヤの共産主義者を率いてきた人物で、1945年には我が国が勲章を授けています。彼の部下は月ごとに減り、飢えています。党が合法となり、部下が尋問を受けずに家に帰れるなら、武器を置くとのことです。提示されている恩赦は、そのどちらも認めていません。彼は安全通行の約束の下で来ており、校舎の周りには400人の警官がいます。"
+ },
+ "te_asia46.57.f": {
+  "en": "They had put a blue cloth over the school tables. He wore a khaki shirt that someone had ironed badly and drank his orange squash in one go, and the major who had been in the jungle with him in the war pushed over his own glass. \\\"You have got thin, John,\\\" he said. \\\"You have got fat,\\\" said Chin Peng. They talked about a man called Itu, who had died. Then the door opened and the ministers came in, and everybody stood. \\\"Is it to be in English?\\\" somebody asked. It was, and he spoke slowly and corrected himself. By four o'clock they had come to the word surrender, and they did not get past it.",
+  "ja": "学校の机には青い布が掛けられていた。彼は誰かが下手にアイロンをかけたカーキ色のシャツを着て、オレンジの飲み物を一息で飲み干した。戦時中に彼とジャングルにいた少佐が、自分のグラスを差し出した。「痩せたな、ジョン」と少佐は言った。「君は太った」とチン・ペンは言った。二人は、死んだイトゥという男の話をした。やがて扉が開いて大臣たちが入り、全員が立ち上がった。「英語でやるのか」と誰かが尋ねた。英語だった。彼はゆっくり話し、言い直しもした。4時までに話は降伏という言葉に行き着き、その先へは進まなかった。"
+ },
+ "te_asia46.57.t": {
+  "en": "Tea at Baling",
+  "ja": "バリンでのお茶"
+ },
+ "te_asia46.58.a": {
+  "en": "It is over. Let them have it.",
+  "ja": "終わりだ。くれてやれ。"
+ },
+ "te_asia46.58.b": {
+  "en": "Send everything, once, and hold on.",
+  "ja": "一度だけ、すべてを送り、持ちこたえる。"
+ },
+ "te_asia46.58.c": {
+  "en": "Talk to them, and give them places in the government.",
+  "ja": "話し合い、政府に席を与える。"
+ },
+ "te_asia46.58.d": {
+  "en": "The government of Malaya now holds the big towns, the railway by daylight and not much else. The estates have been abandoned one after another, and the tin dredges stand still. The police no longer answer from a third of their posts. The commanders say that they could hold on if they had everything that can be spared from elsewhere, and that this will not work a second time. The guerrillas have let it be known that they would talk, and that they would expect to be ministers.",
+  "ja": "マラヤの政府が今保っているのは、大きな町と昼間の鉄道くらいです。農園は次々に放棄され、錫の浚渫船は止まっています。警察署の3分の1は、もはや応答しません。指揮官たちは、他所から割けるものをすべて得られれば持ちこたえられるが、二度目は通用しないと言っています。ゲリラは、話し合いに応じるつもりであり、その際は大臣の座を期待していると伝えてきました。"
+ },
+ "te_asia46.58.f": {
+  "en": "Last entries in the station book at Kuala Kubu:\\n\\n0610. Mail for Ipoh not arrived.\\n0800. Ipoh asks where the mail is.\\n1115. Line dead north of us.\\n1300. Two hundred people on the platform for Kuala Lumpur. Have told them there is no train. They are staying.\\n1540. A train. It is the armored one, and it has no driver for the return. Mr. Pillai says that he drove a sugar engine once.\\n1605. Left with all aboard. Points set, lamps out, key under the usual stone.",
+  "ja": "クアラクブ駅の日誌、最後の記載：\\n\\n0610。イポー行き郵便、未着。\\n0800。イポーが郵便はどこかと照会。\\n1115。北方向の回線不通。\\n1300。クアラルンプール行きのホームに200人。列車はないと伝えた。帰らない。\\n1540。列車着。装甲列車で、帰りの機関士がいない。ピライ氏が、昔、製糖工場の機関車を運転したことがあると言う。\\n1605。全員を乗せて発車。転てつ器切り替え済み、灯火消灯、鍵はいつもの石の下。"
+ },
+ "te_asia46.58.t": {
+  "en": "The Roads Are Cut",
+  "ja": "道は断たれた"
+ },
+ "te_asia46.59.a": {
+  "en": "End the Emergency tonight, curfew, passes and all.",
+  "ja": "今夜、非常事態を終える。外出禁止も通行証もすべて。"
+ },
+ "te_asia46.59.b": {
+  "en": "Keep the emergency laws. We may need them.",
+  "ja": "非常事態法は残す。必要になるかもしれぬ。"
+ },
+ "te_asia46.59.d": {
+  "en": "The guerrillas in Malaya are beaten. A few hundred are left in the hills on the border with Siam, and their last large unit has come out of the swamps of Johore with its hands up. Most of the country is marked white on the police maps, which means no curfew and no rationing. The laws of the Emergency still let a man be held for two years without a trial. The police would like to keep them for a while.",
+  "ja": "マラヤのゲリラは敗れました。シャムとの国境の丘陵に数百人が残るのみで、最後の大部隊は両手を上げてジョホールの湿地から出てきました。国土の大半は警察の地図で白く塗られています。外出禁止も配給もないという意味です。非常事態の法律は、今も裁判なしで2年間の拘束を認めています。警察はもうしばらく残したいと考えています。"
+ },
+ "te_asia46.59.f": {
+  "en": "\\\"I sold them rice. I may say it now, I suppose. Four years. They came to the wire at the corner where the lamp was broken, and I pushed it through in a bicycle tube. It wasn't politics. One of them was my cousin's boy, and the other had a gun. The lamp was mended, and then I stopped. Last week they took the wire down, and the men who took it down gave it to anyone who wanted it, for the chickens. So I have got the same wire. It goes around my chickens. The boy came out in March. He is very yellow, and he will not sleep under a roof.\\\"",
+  "ja": "「米は俺が売っていた。もう言ってもいいだろう。4年だ。連中は電灯の壊れた角の鉄条網に来て、俺は自転車のチューブに詰めて押し込んでやった。政治じゃない。1人は従兄弟の息子で、もう1人は銃を持っていた。電灯が直されて、それでやめた。先週、鉄条網が外されて、外した連中は欲しい者に鶏小屋用にと配っていた。だから俺は同じ鉄条網を持っている。鶏の周りに張ってある。あの子は3月に出てきた。顔が真っ黄色で、屋根の下では眠ろうとしない。」"
+ },
+ "te_asia46.59.t": {
+  "en": "White Areas",
+  "ja": "白色地域"
+ },
+ "te_asia46.6.a": {
+  "en": "Hold an election this spring, and let them vote on us.",
+  "ja": "この春に選挙を行い、我々の信を問う。"
+ },
+ "te_asia46.6.b": {
+  "en": "The companies may let the organizers go.",
+  "ja": "会社は活動家を解雇してよい。"
+ },
+ "te_asia46.6.c": {
+  "en": "Give each works a council where both sides sit.",
+  "ja": "各社に労使双方が席につく協議会を設ける。"
+ },
+ "te_asia46.6.d": {
+  "en": "The Americans have forbidden the general strike a few hours before it was to begin. The head of the strike committee was taken to the radio station and read out the order himself. He was in tears, and he ended by telling the workers to take one step back and two forward. The trains are running this morning. The unions blame the cabinet, and the employers think that the moment has come to be rid of the organizers.",
+  "ja": "アメリカは、ゼネスト開始の数時間前にこれを禁止しました。闘争委員会の議長は放送局へ連れて行かれ、自ら中止指令を読み上げました。彼は涙を流し、一歩退却、二歩前進だと労働者に呼びかけて締めくくりました。今朝、列車は走っています。組合は内閣を責め、経営者は活動家を追い出す好機が来たと考えています。"
+ },
+ "te_asia46.6.f": {
+  "en": "\\\"I was in the shed with my hand on the rake, and somebody shouted to be quiet for the radio. It was his voice, but he sounded as if he had a cold. When he said the word obey, old Mori took off his cap and put it on again. Nobody said anything about it. Then the foreman looked at the clock, and it was twenty to ten, and the Osaka goods was due out at ten. So we built the fire up again. It takes three hours to do it properly. We did it in the time we had.\\\"",
+  "ja": "「車庫で火かき棒を握っていたら、ラジオを聞くから静かにしろと誰かが怒鳴った。あの人の声だったが、風邪をひいたように聞こえた。『従う』という言葉が出たとき、森のじいさんは帽子を脱いで、またかぶった。誰も何も言わなかった。それから職長が時計を見ると、十時二十分前で、大阪行きの貨物は十時発だった。だから火をもう一度おこした。ちゃんとやれば三時間かかる仕事だ。おれたちはある時間でやった。」"
+ },
+ "te_asia46.6.t": {
+  "en": "One Step Back",
+  "ja": "一歩退却"
+ },
+ "te_asia46.60.a": {
+  "en": "One people. Three parties will share the government.",
+  "ja": "1つの民族。3つの党が政府を分かち合う。"
+ },
+ "te_asia46.60.b": {
+  "en": "The land was Malay first, and the law will say so.",
+  "ja": "この土地はまずマレー人のものだ。法律にそう記す。"
+ },
+ "te_asia46.60.c": {
+  "en": "Land for the landless. Clear the jungle and plant it.",
+  "ja": "土地なき者に土地を。ジャングルを拓いて植える。"
+ },
+ "te_asia46.60.d": {
+  "en": "Malaya is independent. Seven times this morning the prime minister called out the word for freedom, and seven times the crowd called it back. The country lives by rubber and tin, whose prices are set in London and New York. A little more than two in five of its people are Malays and about as many are Chinese, and the constitution has to say who may own land, who may join the civil service and which language goes on the stamps.",
+  "ja": "マラヤは独立しました。今朝、首相は自由を意味する言葉を7回叫び、群衆は7回それに応えました。この国はゴムと錫で生きており、その値段はロンドンとニューヨークで決まります。国民の5人に2人強がマレー人、ほぼ同じ数が中国人で、憲法は誰が土地を持てるのか、誰が公務員になれるのか、切手にどの言語を載せるのかを定めなければなりません。"
+ },
+ "te_asia46.60.f": {
+  "en": "It had rained since four in the morning, and the grass of the new stadium was under water. The band had been told to play whatever happened. A boy of nine was sitting on his uncle's shoulders with a paper flag, and the red had run into the white. \\\"How many times is he going to shout it?\\\" he asked. \\\"I don't know,\\\" said his uncle. \\\"Until they are sure.\\\" The man in front of them wore a songkok wrapped in a plastic bag. He turned around to say that it would be seven. He had been at the rehearsal, he said, and it had been seven there too, but nobody had answered.",
+  "ja": "朝の4時から雨が降り続き、新しい競技場の芝は水に沈んでいた。楽隊は何があっても演奏せよと命じられていた。9歳の男の子が紙の旗を持って叔父の肩に乗っていた。旗の赤は白に流れ込んでいた。「あの人は何回叫ぶの」と子供は聞いた。「分からん」と叔父は言った。「みんなが確かだと思うまでだろう。」前の男はビニール袋で包んだソンコ帽をかぶっていた。男は振り向いて、7回だと言った。予行演習にも出たが、そのときも7回だった、ただし誰も応えなかった、と。"
+ },
+ "te_asia46.60.t": {
+  "en": "Merdeka",
+  "ja": "ムルデカ"
+ },
+ "te_asia46.7.a": {
+  "en": "Get the factories going. Japan should be our workshop in Asia.",
+  "ja": "工場を動かせ。日本はアジアにおける我々の工場となる。"
+ },
+ "te_asia46.7.b": {
+  "en": "Finish what we began, and break up the trusts.",
+  "ja": "始めたことをやり遂げ、トラストを解体する。"
+ },
+ "te_asia46.7.c": {
+  "en": "Neither. It is time to make peace and go home.",
+  "ja": "どちらでもない。講和して帰る時だ。"
+ },
+ "te_asia46.7.d": {
+  "en": "We came to Japan to take away its power to make war, and to break up the great companies that had supplied it. That has cost us a grant of food and raw material every year, and Japan still cannot pay its way. The planning staff at the State Department want to stop breaking companies up and to get the factories going, so that Japan can stand on its own against the Soviet Union. The officers who wrote the reforms say that we would be putting the old owners back in their chairs.",
+  "ja": "我々が日本に来たのは、戦争をする力を奪い、それを支えた大企業を解体するためでした。そのせいで毎年、食糧と原料の援助に費用がかかり、日本はなお自立できていません。国務省の政策企画担当者は、企業の解体をやめて工場を動かし、日本がソビエト連邦に対して自力で立てるようにすべきだと考えています。改革を起草した将校たちは、それでは旧経営者を元の椅子に戻すことになると言います。"
+ },
+ "te_asia46.7.f": {
+  "en": "Remarks heard in the officers' mess of the Dai-Ichi building.\\n\\n\\\"There were three hundred and twenty-five companies on my list in February. I am told that I may keep eleven.\\\"\\n\\n\\\"My wife's brother makes looms in Lowell. He would like to know whose side we are on.\\\"\\n\\n\\\"You can't have a poor ally. You can have a poor enemy, and that works for about ten years.\\\"\\n\\n\\\"I have spent two years teaching them about trusts, and they took very good notes.\\\"",
+  "ja": "第一生命ビルの将校食堂で聞かれた言葉。\\n\\n「二月には、私の名簿に三百二十五社あった。残してよいのは十一社だそうだ」\\n\\n「妻の兄がローウェルで織機を作っている。我々はどっちの味方なのか知りたいそうだ」\\n\\n「貧しい味方は持てない。貧しい敵なら持てる。それで十年ほどはうまくいく」\\n\\n「二年間、彼らにトラストについて教えてきた。実に熱心にノートを取っていたよ」"
+ },
+ "te_asia46.7.t": {
+  "en": "What the Occupation Is For",
+  "ja": "占領は何のためか"
+ },
+ "te_asia46.8.a": {
+  "en": "Balance the books this year, all of it.",
+  "ja": "今年中に、帳尻をすべて合わせる。"
+ },
+ "te_asia46.8.b": {
+  "en": "Balance them over three years.",
+  "ja": "三年かけて均衡させる。"
+ },
+ "te_asia46.8.c": {
+  "en": "Thank the banker and keep the loans flowing.",
+  "ja": "銀行家には礼を言い、融資は続ける。"
+ },
+ "te_asia46.8.d": {
+  "en": "Prices in Japan have risen without a stop since the surrender. The Americans have sent us a banker from Detroit, and he says that our economy walks on two stilts, one of American aid and one of subsidies, and that both must be sawn off. He wants the budget balanced this year, the state bank's loans to industry stopped, and one rate for the yen, 360 to the dollar. The railways alone would have to let go of nearly a hundred thousand people.",
+  "ja": "降伏以来、日本の物価は上がり続けています。アメリカはデトロイトの銀行家を送り込んできました。彼によれば、我が国の経済はアメリカの援助と補助金という二本の竹馬に乗っており、両方とも切り落とさねばなりません。今年中に予算を均衡させ、国家銀行による産業への融資を止め、円の為替レートを1ドル360円の一本にせよというのです。鉄道だけでも10万人近くを整理することになります。"
+ },
+ "te_asia46.8.f": {
+  "en": "To my brother in Sendai. The new minister read out the budget on Monday, and it was the first I have ever seen with more on the left side of the page than on the right. We in the bureau went out and had a drink on it. On Tuesday the list came down for our own building. I have been spared, since I am needed to write the letters to the others. The rate is to be 360, and a shipper whom I know here did not even complain. He said that for three years every parcel had its own rate and he had needed a man only for that. The man is on the list too. Please keep the radishes for us.",
+  "ja": "仙台の兄さんへ。月曜に新しい大臣が予算を読み上げましたが、紙の左側が右側より多い予算を見たのは初めてです。局の者たちで、それを祝して一杯やりに出ました。火曜には、我々の庁舎の分の名簿が下りてきました。私はほかの人たちへの通知を書く役が要るので、残されました。レートは三百六十円になるそうですが、ここで知り合いの船荷業者は文句も言いませんでした。三年間、荷物ごとにレートが違い、そのためだけに一人雇っていたそうです。その人も名簿に載っています。大根は取っておいてください。"
+ },
+ "te_asia46.8.t": {
+  "en": "The Banker from Detroit",
+  "ja": "デトロイトから来た銀行家"
+ },
+ "te_asia46.9.a": {
+  "en": "Raise the reserve. They are policemen if we say so.",
+  "ja": "予備隊を創設する。我々が警察と言えば警察だ。"
+ },
+ "te_asia46.9.b": {
+  "en": "Japan has had enough of uniforms. We decline.",
+  "ja": "制服はもうたくさんだ。お断りする。"
+ },
+ "te_asia46.9.c": {
+  "en": "If we need an army, we should call it one.",
+  "ja": "軍隊が必要なら、軍隊と呼ぶべきだ。"
+ },
+ "te_asia46.9.d": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. The recruiting offices expect five men for every place. The left calls it an army with its cap on backward.",
+  "ja": "日本を守っていたアメリカの師団はよそで必要となり、総司令部は、75,000人の日本人にその兵営を引き継がせたいとしています。名称は警察予備隊です。兵舎で暮らし、アメリカ製のカービン銃を携え、大隊ごとに訓練を行い、訓練に使う戦車は特車と呼ばれます。募集事務所は、定員の五倍の応募を見込んでいます。左派は、帽子を後ろ前にかぶった軍隊だと言っています。"
+ },
+ "te_asia46.9.d_const": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. Article 9 of our constitution says that Japan will never keep land, sea or air forces. The left asks how a policeman comes to need a tank.",
+  "ja": "日本を守っていたアメリカの師団はよそで必要となり、総司令部は、75,000人の日本人にその兵営を引き継がせたいとしています。名称は警察予備隊です。兵舎で暮らし、アメリカ製のカービン銃を携え、大隊ごとに訓練を行い、訓練に使う戦車は特車と呼ばれます。我が憲法の第9条は、日本は陸海空軍を決して保持しないと定めています。左派は、警察官になぜ戦車が要るのかと問うています。"
+ },
+ "te_asia46.9.f": {
+  "en": "Instructions to recruiting stations:\\n\\nApplicants are to be addressed as policemen, and the word soldier is not to be used.\\nMen who held a commission in the old army are not to be taken for the present. If one applies, take his address.\\nThe boots supplied are American. If they do not fit, two pairs of socks may be issued.\\nReporters will ask what the reserve is for. It is for keeping order at home.\\nThe retirement grant after two years' service is 60,000 yen. This is to be put on the poster in larger type than the rest.",
+  "ja": "募集所への指示：\\n\\n応募者は警察官と呼ぶこと。兵隊という言葉は使わない。\\n旧軍で将校であった者は、当分の間採用しない。応募があれば住所を控えておくこと。\\n支給する靴はアメリカ製である。足に合わない場合は、靴下を二足支給してよい。\\n記者は予備隊の目的を尋ねるであろう。国内の治安維持のためである。\\n二年勤務後の退職金は六万円。ポスターには、ほかの文字より大きな活字で記載すること。"
+ },
+ "te_asia46.9.t": {
+  "en": "Seventy-Five Thousand Policemen",
+  "ja": "7万5千人の警察官"
+ },
+ "te_asia46_april_election": {
+  "en": "An Election in the Spring",
+  "ja": "春の選挙"
+ },
+ "te_asia46_april_election_desc": {
+  "en": "The government has asked the voters what they think of it.",
+  "ja": "政府は、自らをどう思うかを有権者に問いました。"
+ },
+ "te_asia46_army_in_the_passes": {
+  "en": "Battalions in the Mountains",
+  "ja": "山岳の大隊"
+ },
+ "te_asia46_army_in_the_passes_desc": {
+  "en": "Our army fights above the snow line, and all its supplies go up by mule.",
+  "ja": "我が軍は雪線より上で戦っており、補給物資はすべてラバで運び上げています。"
+ },
+ "te_asia46_army_on_the_line": {
+  "en": "An Army on the Line",
+  "ja": "境界線の軍"
+ },
+ "te_asia46_army_on_the_line_desc": {
+  "en": "Our divisions have dug in for good along the line through Kashmir.",
+  "ja": "我が師団は、カシミールを貫く境界線に沿って腰を据えて塹壕を掘りました。"
+ },
+ "te_asia46_balanced_budget": {
+  "en": "A Balanced Budget",
+  "ja": "均衡予算"
+ },
+ "te_asia46_balanced_budget_desc": {
+  "en": "The government spends no more than it takes in, and has let go of everyone it could not pay.",
+  "ja": "政府は収入以上の支出をせず、給料を払えない者は全員解雇しました。"
+ },
+ "te_asia46_budget_by_steps": {
+  "en": "A Budget in Three Steps",
+  "ja": "三段階の予算"
+ },
+ "te_asia46_budget_by_steps_desc": {
+  "en": "The government cuts its spending a little each year.",
+  "ja": "政府は毎年少しずつ支出を削減します。"
+ },
+ "te_asia46_camps_and_seed": {
+  "en": "Seed, Tents and Doctors",
+  "ja": "種子と天幕と医師"
+ },
+ "te_asia46_camps_and_seed_desc": {
+  "en": "The army runs relief camps in the districts where people were driven out.",
+  "ja": "軍は、住民が追い出された地区で救援キャンプを運営しています。"
+ },
+ "te_asia46_constitution_with_a_door": {
+  "en": "A Constitution with a Door in It",
+  "ja": "扉のある憲法"
+ },
+ "te_asia46_constitution_with_a_door_desc": {
+  "en": "The constitution gives power to parliament, and a few words in it leave room for an army.",
+  "ja": "憲法は議会に権力を与えており、そのいくつかの文言が軍を持つ余地を残しています。"
+ },
+ "te_asia46_easy_credit": {
+  "en": "Easy Credit",
+  "ja": "金融緩和"
+ },
+ "te_asia46_easy_credit_desc": {
+  "en": "The state bank goes on lending to industry, and prices go on rising.",
+  "ja": "国家銀行は産業への融資を続け、物価は上がり続けています。"
+ },
+ "te_asia46_emergency_powers": {
+  "en": "Emergency Laws",
+  "ja": "非常時法"
+ },
+ "te_asia46_emergency_powers_desc": {
+  "en": "The police may still hold a suspect for two years without a trial.",
+  "ja": "警察は今も、容疑者を裁判なしで2年間拘束できます。"
+ },
+ "te_asia46_emperor_accused": {
+  "en": "The Emperor Accused",
+  "ja": "訴追された天皇"
+ },
+ "te_asia46_emperor_accused_desc": {
+  "en": "The tribunal's judgment names the emperor among those who are guilty of the war.",
+  "ja": "法廷の判決は、戦争の罪を負う者の中に天皇の名を挙げています。"
+ },
+ "te_asia46_end_in_sight": {
+  "en": "An End in Sight",
+  "ja": "見えてきた終わり"
+ },
+ "te_asia46_end_in_sight_desc": {
+  "en": "The Americans have said that they will make peace and go home.",
+  "ja": "アメリカは、講和を結んで引き揚げると表明しました。"
+ },
+ "te_asia46_estates_attacked": {
+  "en": "Estates under Attack",
+  "ja": "襲撃される農園"
+ },
+ "te_asia46_estates_attacked_desc": {
+  "en": "Guerrillas slash the rubber trees, burn the smokehouses and shoot at the tin dredges.",
+  "ja": "ゲリラがゴムの木を切りつけ、燻製小屋を焼き、錫の浚渫船に発砲しています。"
+ },
+ "te_asia46_farmers_go_home": {
+  "en": "Soldiers Home for the Planting",
+  "ja": "田植えに帰る兵士"
+ },
+ "te_asia46_farmers_go_home_desc": {
+  "en": "Men who fought in Kashmir are back in their fields.",
+  "ja": "カシミールで戦った男たちが自分の畑に戻っています。"
+ },
+ "te_asia46_friend_of_neutral_japan": {
+  "en": "A Friend of Neutral Japan",
+  "ja": "中立日本の友"
+ },
+ "te_asia46_friend_of_neutral_japan_desc": {
+  "en": "We tell Asia that Japan could have had peace without foreign bases.",
+  "ja": "日本は外国の基地なしで講和できたはずだと、アジアに訴えます。"
+ },
+ "te_asia46_general_strike": {
+  "en": "The General Strike",
+  "ja": "ゼネスト"
+ },
+ "te_asia46_general_strike_desc": {
+  "en": "Trains, post offices, schools and mines have stopped all over Japan.",
+  "ja": "日本中で鉄道、郵便局、学校、鉱山が止まりました。"
+ },
+ "te_asia46_holiday_for_peace": {
+  "en": "A Wreath for Hiroshima",
+  "ja": "広島への花輪"
+ },
+ "te_asia46_holiday_for_peace_desc": {
+  "en": "We marked the end of the occupation by speaking for peace.",
+  "ja": "我々は平和を訴えて占領の終わりを記念しました。"
+ },
+ "te_asia46_home_guard": {
+  "en": "A Home Guard in Every Village",
+  "ja": "全村に郷土防衛隊"
+ },
+ "te_asia46_home_guard_desc": {
+  "en": "Volunteers drill with sticks and old rifles in case India's army marches on us.",
+  "ja": "インド軍が進撃してくる場合に備え、志願者が棒と古い小銃で訓練しています。"
+ },
+ "te_asia46_imposed_constitution": {
+  "en": "The Occupiers’ Constitution",
+  "ja": "占領者の憲法"
+ },
+ "te_asia46_imposed_constitution_desc": {
+  "en": "Everybody knows that the constitution was written in English and that our ministers refused it.",
+  "ja": "憲法が英語で書かれ、我が国の大臣たちがそれを拒んだことは誰もが知っています。"
+ },
+ "te_asia46_jungle_brigades": {
+  "en": "Brigades in the Jungle",
+  "ja": "密林の旅団"
+ },
+ "te_asia46_jungle_brigades_desc": {
+  "en": "More soldiers patrol the jungle of Malaya than the budget foresaw.",
+  "ja": "予算の想定を超える数の兵士がマラヤの密林を巡回しています。"
+ },
+ "te_asia46_kashmir_bar": {
+  "en": "India's Hold on Kashmir",
+  "ja": "インドのカシミール支配"
+ },
+ "te_asia46_kashmir_bar_desc": {
+  "en": "The bar shows how much of Kashmir India holds, from 0 to 100. Its effort raises the bar, and Pakistan's effort lowers it.",
+  "ja": "このバーは、インドがカシミールをどれだけ支配しているかを0から100で示します。インドの取り組みはバーを上げ、パキスタンの取り組みは下げます。"
+ },
+ "te_asia46_kashmir_less_button": {
+  "en": "Bring Men Home from Kashmir",
+  "ja": "カシミールから兵を引き揚げる"
+ },
+ "te_asia46_kashmir_less_button_desc": {
+  "en": "We take a brigade out of the hills. After this we cannot change our effort for five months.",
+  "ja": "1個旅団を山地から引き揚げます。この後5か月間は、取り組みの度合いを変更できません。"
+ },
+ "te_asia46_kashmir_more_button": {
+  "en": "Send More Men to Kashmir",
+  "ja": "カシミールに増派する"
+ },
+ "te_asia46_kashmir_more_button_desc": {
+  "en": "We put another brigade into the hills. After this we cannot change our effort for five months.",
+  "ja": "もう1個旅団を山地に投入します。この後5か月間は、取り組みの度合いを変更できません。"
+ },
+ "te_asia46_kashmir_talks_button": {
+  "en": "Offer a Cease-Fire",
+  "ja": "停戦を申し入れる"
+ },
+ "te_asia46_kashmir_talks_button_desc": {
+  "en": "We offer to stop shooting where the two armies stand.",
+  "ja": "両軍が現在いる位置で撃ち合いをやめることを申し入れます。"
+ },
+ "te_asia46_kashmir_war_name": {
+  "en": "War over Kashmir",
+  "ja": "カシミール戦争"
+ },
+ "te_asia46_land_to_the_tiller": {
+  "en": "Land to the Tiller",
+  "ja": "土地は耕す者の手に"
+ },
+ "te_asia46_land_to_the_tiller_desc": {
+  "en": "The state has bought the landlords' fields and sold them to the people who plow them.",
+  "ja": "国は地主の田畑を買い上げ、それを耕す者に売り渡しました。"
+ },
+ "te_asia46_malay_places": {
+  "en": "Places Kept for Malays",
+  "ja": "マレー人の留保枠"
+ },
+ "te_asia46_malay_places_desc": {
+  "en": "The constitution keeps land and most posts in the civil service for Malays.",
+  "ja": "憲法は、土地と公務員の職の大半をマレー人に留保しています。"
+ },
+ "te_asia46_malay_regiment": {
+  "en": "Malay Regiment",
+  "ja": "マレー連隊"
+ },
+ "te_asia46_malaya_amnesty_button": {
+  "en": "Offer an Amnesty",
+  "ja": "恩赦を申し出る"
+ },
+ "te_asia46_malaya_amnesty_button_desc": {
+  "en": "Aircraft drop safe-conduct passes over the jungle for anyone who wants to come out.",
+  "ja": "密林から出たいすべての者に向けて、航空機が安全通行証を投下します。"
+ },
+ "te_asia46_malaya_bar": {
+  "en": "The Government's Hold on Malaya",
+  "ja": "政府のマラヤ支配"
+ },
+ "te_asia46_malaya_bar_desc": {
+  "en": "The bar shows how much of Malaya the government holds, from 0 to 100.",
+  "ja": "このバーは、政府がマラヤをどれだけ支配しているかを0から100で示します。"
+ },
+ "te_asia46_malaya_less_button": {
+  "en": "Bring Battalions Home",
+  "ja": "大隊を帰国させる"
+ },
+ "te_asia46_malaya_less_button_desc": {
+  "en": "We leave more of the work to the police. After this we cannot change our effort for eight months.",
+  "ja": "任務のより多くを警察に任せます。この後8か月間は、取り組みの度合いを変更できません。"
+ },
+ "te_asia46_malaya_more_button": {
+  "en": "Send More Battalions",
+  "ja": "大隊を増派する"
+ },
+ "te_asia46_malaya_more_button_desc": {
+  "en": "We send more troops into the jungle. After this we cannot change our effort for eight months.",
+  "ja": "密林にさらに部隊を送ります。この後8か月間は、取り組みの度合いを変更できません。"
+ },
+ "te_asia46_malaya_promise_button": {
+  "en": "Promise Independence",
+  "ja": "独立を約束する"
+ },
+ "te_asia46_malaya_promise_button_desc": {
+  "en": "We tell Malaya that it will govern itself, and take that argument away from the guerrillas.",
+  "ja": "マラヤはいずれ自ら統治することになると伝え、ゲリラからその大義を奪います。"
+ },
+ "te_asia46_men_out_of_the_jungle": {
+  "en": "Men out of the Jungle",
+  "ja": "密林を出た男たち"
+ },
+ "te_asia46_men_out_of_the_jungle_desc": {
+  "en": "Former guerrillas sit on town councils beside the policemen who hunted them.",
+  "ja": "元ゲリラが、かつて自分たちを追った警官と並んで町議会に座っています。"
+ },
+ "te_asia46_name_abdul_rahman": {
+  "en": "Abdul Rahman",
+  "ja": "アブドゥル・ラーマン"
+ },
+ "te_asia46_name_chin": {
+  "en": "Chin",
+  "ja": "チン"
+ },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "ja": "ハーン"
+ },
+ "te_asia46_name_osman_ali": {
+  "en": "Osman Ali",
+  "ja": "オスマン・アリー"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "ja": "彭"
+ },
+ "te_asia46_name_tunku": {
+  "en": "Tunku",
+  "ja": "トゥンク"
+ },
+ "te_asia46_nation_in_mourning": {
+  "en": "A Nation in Mourning",
+  "ja": "喪に服す国"
+ },
+ "te_asia46_nation_in_mourning_desc": {
+  "en": "Millions lined the river as Gandhi's ashes were given to the water.",
+  "ja": "ガンディーの遺灰が水に流されるとき、何百万もの人々が川岸に並びました。"
+ },
+ "te_asia46_new_army": {
+  "en": "A New Army",
+  "ja": "新しい軍隊"
+ },
+ "te_asia46_new_army_desc": {
+  "en": "Japan has an army again, and calls it one.",
+  "ja": "日本は再び軍隊を持ち、それを軍隊と呼んでいます。"
+ },
+ "te_asia46_nizams_army": {
+  "en": "Hyderabad State Forces",
+  "ja": "ハイデラバード藩王国軍"
+ },
+ "te_asia46_nizams_writ": {
+  "en": "The Nizam’s Writ",
+  "ja": "ニザームの統治権"
+ },
+ "te_asia46_nizams_writ_desc": {
+  "en": "For a year Hyderabad keeps its own laws, coins and customs posts.",
+  "ja": "1年間、ハイデラバードは独自の法律、貨幣、税関を維持します。"
+ },
+ "te_asia46_no_soldiers": {
+  "en": "No More Soldiers",
+  "ja": "兵士はもういらない"
+ },
+ "te_asia46_no_soldiers_desc": {
+  "en": "We told the Americans that Japan raises no troops for anyone.",
+  "ja": "日本は誰のためにも兵を募らないと、アメリカに伝えました。"
+ },
+ "te_asia46_old_constitution": {
+  "en": "The Old Constitution, Mended",
+  "ja": "手直しした旧憲法"
+ },
+ "te_asia46_old_constitution_desc": {
+  "en": "Japan's cabinet has patched the constitution of 1889, and the parties of the left call it a fraud.",
+  "ja": "日本の内閣は1889年の憲法につぎを当てましたが、左派政党はそれを欺瞞と呼んでいます。"
+ },
+ "te_asia46_one_man_in_charge": {
+  "en": "One Man in Charge",
+  "ja": "全権を握る一人"
+ },
+ "te_asia46_one_man_in_charge_desc": {
+  "en": "One general commands the army, the police and the government in Malaya.",
+  "ja": "一人の将軍がマラヤの軍、警察、政府を指揮しています。"
+ },
+ "te_asia46_open_for_trade": {
+  "en": "Open for Trade",
+  "ja": "貿易に開かれた国"
+ },
+ "te_asia46_open_for_trade_desc": {
+  "en": "Our merchants sell abroad under their own flag again.",
+  "ja": "我が国の商人は、再び自国の旗の下で外国に品を売っています。"
+ },
+ "te_asia46_open_talks_button": {
+  "en": "Start on a Peace Treaty",
+  "ja": "講和条約の検討を始める"
+ },
+ "te_asia46_open_talks_button_desc": {
+  "en": "We decide now what a peace with Japan should look like, without waiting for 1951.",
+  "ja": "1951年を待たず、日本との講和がどうあるべきかを今決めます。"
+ },
+ "te_asia46_orders_shared_out": {
+  "en": "Work for Small Shops",
+  "ja": "町工場に仕事を"
+ },
+ "te_asia46_orders_shared_out_desc": {
+  "en": "Thousands of family workshops sew and weld for the armies in Korea.",
+  "ja": "何千もの家内工場が、朝鮮の軍隊のために縫い物と溶接をしています。"
+ },
+ "te_asia46_peace_constitution": {
+  "en": "The Peace Constitution",
+  "ja": "平和憲法"
+ },
+ "te_asia46_peace_constitution_desc": {
+  "en": "Parliament is the highest power, and Japan has given up war.",
+  "ja": "議会は最高の権力であり、日本は戦争を放棄しました。"
+ },
+ "te_asia46_peace_in_delhi": {
+  "en": "Peace in Delhi",
+  "ja": "デリーの平和"
+ },
+ "te_asia46_peace_in_delhi_desc": {
+  "en": "Committees of Hindus, Sikhs and Muslims walk the streets of Delhi together every evening.",
+  "ja": "ヒンドゥー教徒、シク教徒、ムスリムの委員会が、毎晩そろってデリーの通りを歩いています。"
+ },
+ "te_asia46_plaza_cleared": {
+  "en": "The Plaza Cleared",
+  "ja": "一掃された広場"
+ },
+ "te_asia46_plaza_cleared_desc": {
+  "en": "Many people remember who was hurt in front of the palace.",
+  "ja": "皇居前で誰が傷ついたかを、多くの人が覚えています。"
+ },
+ "te_asia46_police_reserve": {
+  "en": "The Police Reserve",
+  "ja": "警察予備隊"
+ },
+ "te_asia46_police_reserve_desc": {
+  "en": "75,000 men live in barracks, drill with carbines and are called policemen.",
+  "ja": "75,000人が兵舎で暮らし、カービン銃で訓練し、警察官と呼ばれています。"
+ },
+ "te_asia46_powers_returned": {
+  "en": "Powers Given Back",
+  "ja": "返された権限"
+ },
+ "te_asia46_powers_returned_desc": {
+  "en": "The ministries in Tokyo can pass most laws without an American stamp.",
+  "ja": "東京の各省は、アメリカの判子なしでほとんどの法律を通せます。"
+ },
+ "te_asia46_press_for_peace_button": {
+  "en": "Ask Washington for a Date",
+  "ja": "ワシントンに期日を尋ねる"
+ },
+ "te_asia46_press_for_peace_button_desc": {
+  "en": "We send an envoy to ask when the occupation will end.",
+  "ja": "占領がいつ終わるのかを尋ねるため、使節を送ります。"
+ },
+ "te_asia46_purged_men_return": {
+  "en": "The Purged Men Return",
+  "ja": "追放者の復帰"
+ },
+ "te_asia46_purged_men_return_desc": {
+  "en": "Officials who were barred after the surrender are back at their desks.",
+  "ja": "降伏後に公職を追われた役人が、自分の机に戻っています。"
+ },
+ "te_asia46_quiet_yards": {
+  "en": "Quiet Yards",
+  "ja": "静かな構内"
+ },
+ "te_asia46_quiet_yards_desc": {
+  "en": "The companies have dismissed the men who organized the strike.",
+  "ja": "会社はストライキを組織した者を解雇しました。"
+ },
+ "te_asia46_rents_capped": {
+  "en": "A Cap on Rents",
+  "ja": "小作料の上限"
+ },
+ "te_asia46_rents_capped_desc": {
+  "en": "The law says how much of the rice a landlord may take.",
+  "ja": "地主が米をどれだけ取れるかは、法律で定められています。"
+ },
+ "te_asia46_roads_closed": {
+  "en": "The Roads Are Closed",
+  "ja": "道路封鎖"
+ },
+ "te_asia46_roads_closed_desc": {
+  "en": "India lets no food, fuel or salt into Hyderabad.",
+  "ja": "インドは食料も燃料も塩も、ハイデラバードに入れません。"
+ },
+ "te_asia46_searches_in_delhi": {
+  "en": "Searches at the Gate",
+  "ja": "門での身体検査"
+ },
+ "te_asia46_searches_in_delhi_desc": {
+  "en": "The police search everyone who comes to Gandhi's prayers, and his followers complain.",
+  "ja": "警察はガンディーの祈りの集いに来る者全員を検査しており、信奉者たちは不満を述べています。"
+ },
+ "te_asia46_soldiers_in_the_villages": {
+  "en": "Soldiers in the Villages",
+  "ja": "村々の兵士"
+ },
+ "te_asia46_soldiers_in_the_villages_desc": {
+  "en": "The army is searching the villages of Telangana one after another.",
+  "ja": "軍はテランガーナの村々を一つずつ捜索しています。"
+ },
+ "te_asia46_special_orders": {
+  "en": "Special Orders",
+  "ja": "特需"
+ },
+ "te_asia46_special_orders_desc": {
+  "en": "Our factories work day and night for the armies in Korea.",
+  "ja": "我が国の工場は、朝鮮の軍隊のために昼夜を問わず稼働しています。"
+ },
+ "te_asia46_subversion_law": {
+  "en": "The Law against Subversion",
+  "ja": "破壊活動防止法"
+ },
+ "te_asia46_subversion_law_desc": {
+  "en": "The government may dissolve a group that it thinks is planning violence.",
+  "ja": "政府は、暴力を企てていると判断した団体を解散させることができます。"
+ },
+ "te_asia46_three_parties": {
+  "en": "Three Parties, One Government",
+  "ja": "三党、一つの政府"
+ },
+ "te_asia46_three_parties_desc": {
+  "en": "Malay, Chinese and Indian ministers sit in one cabinet.",
+  "ja": "マレー人、中国人、インド人の大臣が一つの内閣に座っています。"
+ },
+ "te_asia46_treaty_japan": {
+  "en": "Japanese-American Security Treaty",
+  "ja": "日米安全保障条約"
+ },
+ "te_asia46_treaty_malaya": {
+  "en": "Anglo-Malayan Defence Agreement",
+  "ja": "イギリス・マラヤ防衛協定"
+ },
+ "te_asia46_troops_come_home": {
+  "en": "Troops Come Home",
+  "ja": "帰国する部隊"
+ },
+ "te_asia46_troops_come_home_desc": {
+  "en": "Battalions are coming back from Malaya.",
+  "ja": "大隊がマラヤから引き揚げてきています。"
+ },
+ "te_asia46_trucks_and_blankets": {
+  "en": "Trucks and Blankets",
+  "ja": "トラックと毛布"
+ },
+ "te_asia46_trucks_and_blankets_desc": {
+  "en": "Our factories supply the armies in Korea with everything except shells.",
+  "ja": "我が国の工場は、砲弾以外のあらゆるものを朝鮮の軍隊に供給しています。"
+ },
+ "te_asia46_trusts_broken": {
+  "en": "The Trusts Broken Up",
+  "ja": "解体された財閥"
+ },
+ "te_asia46_trusts_broken_desc": {
+  "en": "The great companies have been split into hundreds of smaller ones, which are still finding their feet.",
+  "ja": "大企業は何百もの小さな会社に分割され、各社はまだ足元を固めている最中です。"
+ },
+ "te_asia46_tt_360_yen": {
+  "en": "The yen gets a fixed rate against the dollar, 360 to 1.",
+  "ja": "円はドルに対し、360対1の固定相場となります。"
+ },
+ "te_asia46_tt_accede_now": {
+  "en": "Hyderabad joins India under threat. The question is closed.",
+  "ja": "ハイデラバードは脅しを受けてインドに加わります。問題は決着します。"
+ },
+ "te_asia46_tt_accession_army": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 3 and Pakistan's at 2. Each step costs us 0.03% of our yearly GDP a month.",
+  "ja": "カシミールで戦闘が始まります。ジャーナル記事にインドのカシミール支配が表示され、45から始まります。我が国の投入は3、パキスタンの投入は2から始まります。投入1段階につき、毎月、年間GDPの0.03%の費用がかかります。"
+ },
+ "te_asia46_tt_accession_vote": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 1 and Pakistan's at 2. Pakistan may later agree to a vote.",
+  "ja": "カシミールで戦闘が始まります。ジャーナル記事にインドのカシミール支配が表示され、45から始まります。我が国の投入は1、パキスタンの投入は2から始まります。パキスタンは後に投票に同意する可能性があります。"
+ },
+ "te_asia46_tt_after_the_war": {
+  "en": "The question comes back when the Emergency is over.",
+  "ja": "この問題は、非常事態が終わった時に再び提起されます。"
+ },
+ "te_asia46_tt_all_kashmir_ours": {
+  "en": "All of Kashmir is ours, and the question is closed.",
+  "ja": "カシミール全土が我が国のものとなり、問題は決着します。"
+ },
+ "te_asia46_tt_all_kashmir_theirs": {
+  "en": "India keeps all of Kashmir, and the question is closed.",
+  "ja": "インドがカシミール全土を保持し、問題は決着します。"
+ },
+ "te_asia46_tt_amnesty_wait": {
+  "en": "There has been no amnesty within the last two years.",
+  "ja": "過去2年以内に恩赦が行われていない。"
+ },
+ "te_asia46_tt_army_to_hyderabad": {
+  "en": "Our army takes Hyderabad within a week. The question is closed.",
+  "ja": "我が軍は1週間以内にハイデラバードを占領します。問題は決着します。"
+ },
+ "te_asia46_tt_button_wait": {
+  "en": "We have not changed our effort lately.",
+  "ja": "最近、投入を変更していない。"
+ },
+ "te_asia46_tt_cease_fire": {
+  "en": "Pakistan is asked to accept a line. If it does, the fighting ends.",
+  "ja": "パキスタンに境界線の受け入れを求めます。受け入れれば戦闘は終わります。"
+ },
+ "te_asia46_tt_cease_fire_and_vote": {
+  "en": "Pakistan is asked to accept a line, or to withdraw so that Kashmir can vote.",
+  "ja": "パキスタンに、境界線を受け入れるか、カシミールが投票できるよう撤退するかを求めます。"
+ },
+ "te_asia46_tt_citizens": {
+  "en": "The Chinese and Indians born in Malaya become citizens. The government's hold on it gains 0.5 a month, unless they had this already.",
+  "ja": "マラヤで生まれた中国人とインド人は市民になります。まだ市民になっていなければ、政府のマラヤ支配は毎月0.5上昇します。"
+ },
+ "te_asia46_tt_date_1957": {
+  "en": "Malaya becomes independent in two years. Until then the government's hold on it gains 0.5 a month from the promise, unless it had one already.",
+  "ja": "マラヤは2年後に独立します。それまで、まだ約束がなければ、約束により政府のマラヤ支配は毎月0.5上昇します。"
+ },
+ "te_asia46_tt_date_promised": {
+  "en": "We promise Malaya its independence and name no year. The government's hold gains 0.5 a month from this while a rising lasts.",
+  "ja": "マラヤに独立を約束し、年は明示しません。蜂起が続く間、これにより政府の支配は毎月0.5上昇します。"
+ },
+ "te_asia46_tt_draft_published": {
+  "en": "Japan adopts our draft, and everybody knows who wrote it.",
+  "ja": "日本は我が国の草案を採用し、誰が書いたのかは皆の知るところとなります。"
+ },
+ "te_asia46_tt_draft_refused": {
+  "en": "The United States decides whether to publish its draft over our heads, to compromise or to give way.",
+  "ja": "アメリカは、我が国の頭越しに草案を公表するか、妥協するか、譲歩するかを決定します。"
+ },
+ "te_asia46_tt_draft_sent": {
+  "en": "Japan's government gets our draft and gives its answer within two weeks.",
+  "ja": "日本政府は我が国の草案を受け取り、2週間以内に回答します。"
+ },
+ "te_asia46_tt_effort_least": {
+  "en": "Our effort in Kashmir is above 1.",
+  "ja": "我が国のカシミールへの投入が1を超えている。"
+ },
+ "te_asia46_tt_effort_most": {
+  "en": "Our effort in Kashmir is below 4.",
+  "ja": "我が国のカシミールへの投入が4未満である。"
+ },
+ "te_asia46_tt_emergency_1": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 1. The unions are listened to, and the hold gains 0.5 a month from this.",
+  "ja": "ジャーナル記事に政府のマラヤ支配が表示され、40から始まります。我が国の投入は1から始まります。組合の声に耳を傾けることで、支配は毎月0.5上昇します。"
+ },
+ "te_asia46_tt_emergency_2": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 2.",
+  "ja": "ジャーナル記事に政府のマラヤ支配が表示され、40から始まります。我が国の投入は2から始まります。"
+ },
+ "te_asia46_tt_emergency_3": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 3.",
+  "ja": "ジャーナル記事に政府のマラヤ支配が表示され、40から始まります。我が国の投入は3から始まります。"
+ },
+ "te_asia46_tt_emperor_answers": {
+  "en": "The emperor is named in the judgment. He keeps his throne.",
+  "ja": "天皇は判決の中で名指しされます。天皇は皇位を保ちます。"
+ },
+ "te_asia46_tt_federation": {
+  "en": "The sultans get their states back in a Federation of Malaya. Few of the Chinese can become citizens.",
+  "ja": "スルタンはマラヤ連邦の下で自らの州を取り戻します。市民になれる中国人はわずかです。"
+ },
+ "te_asia46_tt_from_1947": {
+  "en": "It is March 1947 or later.",
+  "ja": "1947年3月以降である。"
+ },
+ "te_asia46_tt_garden_20": {
+  "en": "The chance that he is killed is 20%.",
+  "ja": "彼が殺される確率は20%です。"
+ },
+ "te_asia46_tt_garden_40": {
+  "en": "The chance that he is killed is 40%.",
+  "ja": "彼が殺される確率は40%です。"
+ },
+ "te_asia46_tt_garden_70": {
+  "en": "The chance that he is killed is 70%.",
+  "ja": "彼が殺される確率は70%です。"
+ },
+ "te_asia46_tt_hearts": {
+  "en": "The new man has the powers to put clinics, schools and patrols under one plan. The government's hold on Malaya gains 0.5 a month, unless it has this already.",
+  "ja": "後任者は、診療所、学校、巡察を一つの計画の下に置く権限を持ちます。まだ得ていなければ、政府のマラヤ支配は毎月0.5上昇します。"
+ },
+ "te_asia46_tt_hold_down_3": {
+  "en": "India's hold on Kashmir falls by 3.",
+  "ja": "インドのカシミール支配が3低下します。"
+ },
+ "te_asia46_tt_hold_out": {
+  "en": "We sign nothing. The United States is asked again in a year.",
+  "ja": "我が国は何にも署名しません。アメリカには1年後に改めて問われます。"
+ },
+ "te_asia46_tt_hyderabad_protected": {
+  "en": "Hyderabad becomes a country of its own under the Nizam, as our protectorate.",
+  "ja": "ハイデラバードはニザームの下で独立した国となり、我が国の保護国となります。"
+ },
+ "te_asia46_tt_hyderabad_votes": {
+  "en": "Hyderabad votes to join India. The question is closed.",
+  "ja": "ハイデラバードはインドへの加入を投票で決めます。問題は決着します。"
+ },
+ "te_asia46_tt_india_effort_down": {
+  "en": "India's effort in Kashmir falls by 1 step.",
+  "ja": "インドのカシミールへの投入が1段階下がります。"
+ },
+ "te_asia46_tt_india_effort_up": {
+  "en": "India's effort in Kashmir rises by 1 step, to 4 at most. Each step costs India 0.03% of its yearly GDP a month.",
+  "ja": "インドのカシミールへの投入が1段階上がります（最大4）。投入1段階につき、インドは毎月、年間GDPの0.03%を費やします。"
+ },
+ "te_asia46_tt_japan_stays": {
+  "en": "Japan stays our subject. The question does not come back.",
+  "ja": "日本は我が国の従属国のままとなります。この問題は二度と提起されません。"
+ },
+ "te_asia46_tt_kashmir_asked": {
+  "en": "Nobody has offered a cease-fire within the last eight months.",
+  "ja": "過去8か月以内に、誰も停戦を提案していない。"
+ },
+ "te_asia46_tt_kashmir_by_districts": {
+  "en": "A line divides Kashmir. Pakistan gets the far north, the west and Skardu, and we keep the Valley, Jammu and Ladakh. The two countries keep a truce for five years.",
+  "ja": "境界線がカシミールを分割します。パキスタンは最北部、西部、スカルドゥを得て、我が国は渓谷、ジャンムー、ラダックを保持します。両国は5年間の停戦協定を守ります。"
+ },
+ "te_asia46_tt_kashmir_divided": {
+  "en": "A line divides Kashmir.",
+  "ja": "境界線がカシミールを分割している。"
+ },
+ "te_asia46_tt_kashmir_line": {
+  "en": "A line divides Kashmir. Pakistan gets the far north. It also gets the west and Skardu if India's hold is below 75, and the Valley as well if it is below 35. The two countries keep a truce for five years.",
+  "ja": "境界線がカシミールを分割します。パキスタンは最北部を得ます。インドの支配が75未満の場合は西部とスカルドゥも得て、35未満の場合は渓谷も得ます。両国は5年間の停戦協定を守ります。"
+ },
+ "te_asia46_tt_kashmir_lost": {
+  "en": "Pakistan gets all of Kashmir, and the question is closed.",
+  "ja": "パキスタンがカシミール全土を得て、問題は決着します。"
+ },
+ "te_asia46_tt_kashmir_ours": {
+  "en": "Kashmir is ours.",
+  "ja": "カシミールは我が国のものだ。"
+ },
+ "te_asia46_tt_kashmir_six_months": {
+  "en": "The fighting has gone on for six months.",
+  "ja": "戦闘が6か月続いている。"
+ },
+ "te_asia46_tt_kashmir_theirs": {
+  "en": "Kashmir belongs to the other side.",
+  "ja": "カシミールは相手側のものだ。"
+ },
+ "te_asia46_tt_kashmir_war": {
+  "en": "War breaks out between India and Pakistan. The winner takes all of Kashmir. If they make peace with nothing settled, a line divides it.",
+  "ja": "インドとパキスタンの間で戦争が勃発します。勝者がカシミール全土を得ます。何も決着せずに講和した場合は、境界線で分割されます。"
+ },
+ "te_asia46_tt_last_stand": {
+  "en": "The fighting goes on. India's hold starts again at 15, and its effort is 4. This can be done once.",
+  "ja": "戦闘は続きます。インドの支配は15から再開し、インドの投入は4となります。これは1回のみ可能です。"
+ },
+ "te_asia46_tt_line_peace": {
+  "en": "The occupation is to end soon. A peace treaty comes before us from September 1948, three years ahead of time.",
+  "ja": "占領は間もなく終わります。講和条約は、3年前倒しとなる1948年9月から我が国に提起されます。"
+ },
+ "te_asia46_tt_line_rebuild": {
+  "en": "The occupation is now there to rebuild Japan's industry. We will ask its government to balance the budget next year.",
+  "ja": "占領の目的は日本の産業の再建となります。日本政府には来年の予算の均衡を求めます。"
+ },
+ "te_asia46_tt_line_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "ja": "占領は改革を続け、大企業を解体します。"
+ },
+ "te_asia46_tt_malaya_effort_down": {
+  "en": "The effort in Malaya falls by 1 step. The government's hold gains 1 a month less.",
+  "ja": "マラヤへの投入が1段階下がります。政府の支配の毎月の上昇が1少なくなります。"
+ },
+ "te_asia46_tt_malaya_effort_least": {
+  "en": "The effort is above 1.",
+  "ja": "投入が1を超えている。"
+ },
+ "te_asia46_tt_malaya_effort_most": {
+  "en": "The effort is below 3.",
+  "ja": "投入が3未満である。"
+ },
+ "te_asia46_tt_malaya_effort_up": {
+  "en": "The effort in Malaya rises by 1 step, to 3 at most. The government's hold gains 1 a month for each step. A step costs Britain 0.01% of its yearly GDP a month, and an independent Malaya 0.05%.",
+  "ja": "マラヤへの投入が1段階上がります（最大3）。政府の支配は1段階につき毎月1上昇します。1段階の費用は、イギリスは毎月年間GDPの0.01%、独立したマラヤは0.05%です。"
+ },
+ "te_asia46_tt_malaya_fell": {
+  "en": "The guerrillas have won.",
+  "ja": "ゲリラが勝利した。"
+ },
+ "te_asia46_tt_malaya_free": {
+  "en": "Malaya becomes an independent country, with Singapore. It has a defensive pact with us, and it goes on fighting the Emergency if that has not ended.",
+  "ja": "マラヤはシンガポールを含む独立国となります。我が国と防衛協定を結び、非常事態が終わっていなければ戦いを続けます。"
+ },
+ "te_asia46_tt_malaya_handed": {
+  "en": "Malaya is independent and fights on by itself.",
+  "ja": "マラヤは独立し、自ら戦い続けている。"
+ },
+ "te_asia46_tt_malaya_last_stand": {
+  "en": "The fighting goes on. The government's hold starts again at 20, and the effort is 3. This can be done once.",
+  "ja": "戦闘は続きます。政府の支配は20から再開し、投入は3となります。これは1回のみ可能です。"
+ },
+ "te_asia46_tt_malaya_lost": {
+  "en": "The guerrillas win. Malaya is an independent country governed by its Communist Party.",
+  "ja": "ゲリラが勝利します。マラヤは共産党が統治する独立国となります。"
+ },
+ "te_asia46_tt_malaya_settled": {
+  "en": "The fighting ends. The Communist Party of Malaya is legal, and its men go home.",
+  "ja": "戦闘は終わります。マラヤ共産党は合法となり、その兵は家に帰ります。"
+ },
+ "te_asia46_tt_malaya_stays": {
+  "en": "Malaya stays ours. The question does not come back.",
+  "ja": "マラヤは我が国のもののままです。この問題は二度と提起されません。"
+ },
+ "te_asia46_tt_malaya_talked": {
+  "en": "The guerrillas have come out of the jungle under an agreement.",
+  "ja": "ゲリラは合意の下でジャングルから出てきた。"
+ },
+ "te_asia46_tt_malaya_up_12": {
+  "en": "The guerrillas lose their leader. The government's hold on Malaya rises by 12.",
+  "ja": "ゲリラは指導者を失います。政府のマラヤ支配が12上昇します。"
+ },
+ "te_asia46_tt_malaya_up_2": {
+  "en": "The government's hold on Malaya rises by 2.",
+  "ja": "政府のマラヤ支配が2上昇します。"
+ },
+ "te_asia46_tt_malaya_up_4": {
+  "en": "The government's hold on Malaya rises by 4.",
+  "ja": "政府のマラヤ支配が4上昇します。"
+ },
+ "te_asia46_tt_malaya_up_6": {
+  "en": "The talks fail, and many guerrillas give up. The government's hold on Malaya rises by 6.",
+  "ja": "会談は決裂し、多くのゲリラが投降します。政府のマラヤ支配が6上昇します。"
+ },
+ "te_asia46_tt_malaya_won": {
+  "en": "The guerrillas are beaten.",
+  "ja": "ゲリラは敗れた。"
+ },
+ "te_asia46_tt_malaya_year": {
+  "en": "The Emergency has gone on for a year.",
+  "ja": "非常事態が1年続いている。"
+ },
+ "te_asia46_tt_nizam_signs": {
+  "en": "Hyderabad joins India, and the Nizam keeps his title. The question is closed.",
+  "ja": "ハイデラバードはインドに加わり、ニザームは称号を保ちます。問題は決着します。"
+ },
+ "te_asia46_tt_no_date_yet": {
+  "en": "Malaya has not been promised its independence.",
+  "ja": "マラヤに独立が約束されていない。"
+ },
+ "te_asia46_tt_no_throne": {
+  "en": "Japan becomes a republic, and Hirohito is no longer its ruler.",
+  "ja": "日本は共和国となり、裕仁は統治者ではなくなります。"
+ },
+ "te_asia46_tt_not_asked": {
+  "en": "No treaty is on the table yet.",
+  "ja": "まだ条約は議題に上っていない。"
+ },
+ "te_asia46_tt_note_to_washington": {
+  "en": "The United States is asked to name a date. It may start on a treaty, give our ministries more to do, or refuse.",
+  "ja": "アメリカに期日の明示を求めます。アメリカは条約の起草を始めるか、我が国の省庁の権限を拡大するか、拒否することがあります。"
+ },
+ "te_asia46_tt_occupation_no_end": {
+  "en": "The United States has said that the occupation will not end.",
+  "ja": "アメリカは占領を終わらせないと表明した。"
+ },
+ "te_asia46_tt_occupation_over": {
+  "en": "The peace treaty has taken effect.",
+  "ja": "講和条約が発効した。"
+ },
+ "te_asia46_tt_occupation_stays": {
+  "en": "Japan stays under our rule for good.",
+  "ja": "日本は恒久的に我が国の統治下にある。"
+ },
+ "te_asia46_tt_offer_to_india": {
+  "en": "India is offered a cease-fire.",
+  "ja": "インドに停戦を提案します。"
+ },
+ "te_asia46_tt_offer_to_pakistan": {
+  "en": "Pakistan is offered a cease-fire.",
+  "ja": "パキスタンに停戦を提案します。"
+ },
+ "te_asia46_tt_pakistan_effort_down": {
+  "en": "Pakistan's effort in Kashmir falls by 1 step.",
+  "ja": "パキスタンのカシミールへの投入が1段階下がります。"
+ },
+ "te_asia46_tt_pakistan_effort_up": {
+  "en": "Pakistan's effort in Kashmir rises by 1 step, to 4 at most. Each step costs Pakistan 0.06% of its yearly GDP a month.",
+  "ja": "パキスタンのカシミールへの投入が1段階上がります（最大4）。投入1段階につき、パキスタンは毎月、年間GDPの0.06%を費やします。"
+ },
+ "te_asia46_tt_pakistan_mourns": {
+  "en": "Shops in Karachi and Lahore close for a day of mourning.",
+  "ja": "カラチとラホールの商店が、追悼のため1日休業します。"
+ },
+ "te_asia46_tt_peace_put_off": {
+  "en": "The question comes back in two years. This can be done once.",
+  "ja": "この問題は2年後に再び提起されます。これは1回のみ可能です。"
+ },
+ "te_asia46_tt_peace_with_bases": {
+  "en": "Japan is asked to sign a peace treaty and a security treaty. If it signs both, it becomes independent about seven months later. We then have a defensive pact with it and keep our bases there.",
+  "ja": "日本に講和条約と安全保障条約への署名を求めます。両方に署名すれば、日本は約7か月後に独立します。その後、我が国は日本と防衛協定を結び、基地を維持します。"
+ },
+ "te_asia46_tt_peace_without_bases": {
+  "en": "Japan becomes independent in about seven months. We have no pact with it and no bases there.",
+  "ja": "日本は約7か月後に独立します。我が国は日本と協定を結ばず、基地も置きません。"
+ },
+ "te_asia46_tt_pressed_lately": {
+  "en": "We have not asked within the last year.",
+  "ja": "過去1年以内に要請していない。"
+ },
+ "te_asia46_tt_raiders": {
+  "en": "The tribesmen cross into Kashmir. India decides whether to fight for it.",
+  "ja": "部族民がカシミールへ越境します。インドはカシミールのために戦うかどうかを決定します。"
+ },
+ "te_asia46_tt_report_filed": {
+  "en": "Nobody outside the cabinet hears of the report.",
+  "ja": "内閣の外には、報告書のことは誰にも知られません。"
+ },
+ "te_asia46_tt_roads_closed": {
+  "en": "Nothing goes in or out of Hyderabad. The Nizam gives his answer in eight months.",
+  "ja": "ハイデラバードへの出入りは一切できなくなります。ニザームは8か月後に回答します。"
+ },
+ "te_asia46_tt_shame": {
+  "en": "The government's hold on Malaya loses 0.5 a month for as long as the Emergency lasts.",
+  "ja": "非常事態が続く限り、政府のマラヤ支配は毎月0.5低下します。"
+ },
+ "te_asia46_tt_shame_short": {
+  "en": "The government's hold on Malaya loses 0.5 a month for 18 months.",
+  "ja": "政府のマラヤ支配は、18か月の間、毎月0.5低下します。"
+ },
+ "te_asia46_tt_sign_both": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army may stay on our soil.",
+  "ja": "我が国は約7か月後に独立します。その後、アメリカと防衛協定を結び、アメリカ軍は我が国の領土に駐留できます。"
+ },
+ "te_asia46_tt_sign_without_bases": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army goes home.",
+  "ja": "我が国は約7か月後に独立します。その後、アメリカと防衛協定を結び、アメリカ軍は本国へ帰ります。"
+ },
+ "te_asia46_tt_standstill": {
+  "en": "Hyderabad's laws and taxes stay the Nizam's for a year. We then decide about it again.",
+  "ja": "ハイデラバードの法律と税は、1年間ニザームのもとに残ります。その後、改めて決定します。"
+ },
+ "te_asia46_tt_strike_banned": {
+  "en": "The strike does not take place. Japan's government decides what the unions get in its stead.",
+  "ja": "ストライキは実施されません。代わりに組合が何を得るかは日本政府が決定します。"
+ },
+ "te_asia46_tt_talks_begin": {
+  "en": "A peace treaty with Japan comes before the United States within weeks.",
+  "ja": "数週間以内に、日本との講和条約がアメリカに提起されます。"
+ },
+ "te_asia46_tt_un_commission": {
+  "en": "The United Nations sends a commission. It brings a cease-fire to both sides after 13 months of fighting, where they would otherwise tire after 20.",
+  "ja": "国際連合が委員会を派遣します。委員会により、戦闘が13か月続いた時点で双方に停戦がもたらされます。委員会がなければ、双方が疲弊するのは20か月後です。"
+ },
+ "te_asia46_tt_union_of_citizens": {
+  "en": "Everybody born in Malaya can become a citizen. If a rising comes, the government's hold gains 0.5 a month from this.",
+  "ja": "マラヤで生まれた者は誰でも市民になれます。蜂起が起きた場合、これにより政府の支配は毎月0.5上昇します。"
+ },
+ "te_asia46_tt_villages": {
+  "en": "Half a million people are moved into guarded villages. The government's hold on Malaya gains 1 a month.",
+  "ja": "50万人が監視下の村へ移されます。政府のマラヤ支配は毎月1上昇します。"
+ },
+ "te_asia46_tt_villages_and_hearts": {
+  "en": "Half a million people are moved into villages of their own. The government's hold on Malaya gains 1.5 a month.",
+  "ja": "50万人が自分たちの村へ移されます。政府のマラヤ支配は毎月1.5上昇します。"
+ },
+ "te_asia46_tt_vote_asked": {
+  "en": "India decides whether Kashmir votes, joins India or is divided.",
+  "ja": "インドは、カシミールが投票するか、インドに加わるか、分割されるかを決定します。"
+ },
+ "te_asia46_tt_vote_in_a_year": {
+  "en": "Kashmir votes in a year, and the winner takes all of it. Pakistan's chance is 60% and India's is 40%.",
+  "ja": "カシミールは1年後に投票し、勝者が全土を得ます。勝つ確率はパキスタンが60%、インドが40%です。"
+ },
+ "te_asia46_volunteers_banned": {
+  "en": "The Volunteers Banned",
+  "ja": "義勇団の禁止"
+ },
+ "te_asia46_volunteers_banned_desc": {
+  "en": "The government has banned the Hindu volunteer movement and is holding its leaders.",
+  "ja": "政府はヒンドゥー教徒の義勇団運動を禁止し、指導者を拘束しています。"
+ },
+ "te_asia46_wages_raised": {
+  "en": "Higher Wages",
+  "ja": "賃上げ"
+ },
+ "te_asia46_wages_raised_desc": {
+  "en": "The railwaymen, teachers and clerks got a good part of what they asked for.",
+  "ja": "鉄道員、教師、事務員は、要求の大部分を勝ち取りました。"
+ },
+ "te_asia46_watching_the_polls": {
+  "en": "Watching the Polls",
+  "ja": "投票の監視"
+ },
+ "te_asia46_watching_the_polls_desc": {
+  "en": "Our officials run the vote in Hyderabad and count it twice.",
+  "ja": "我が国の役人がハイデラバードの投票を取り仕切り、票を二度数えます。"
+ },
+ "te_asia46_works_councils": {
+  "en": "Works Councils",
+  "ja": "労使協議会"
+ },
+ "te_asia46_works_councils_desc": {
+  "en": "Managers and workers sit down together once a week.",
+  "ja": "経営者と労働者が週に一度、同じ席に着きます。"
+ },
+ "te_asia46_workshop_of_asia": {
+  "en": "The Workshop of Asia",
+  "ja": "アジアの工場"
+ },
+ "te_asia46_workshop_of_asia_desc": {
+  "en": "American cotton, coal and credit go to Japan's factories.",
+  "ja": "アメリカの綿花、石炭、信用が日本の工場に送られています。"
+ },
+ "war_goal_te_asia46_all_kashmir": {
+  "en": "All of Kashmir, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ja": "[WAR_GOAL_DRAFT.GetTarget.GetName]からのカシミール全土"
+ },
+ "war_goal_te_asia46_all_kashmir_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] gets all of Kashmir.",
+  "ja": "[WAR_GOAL_DRAFT.GetHolder.GetName]がカシミール全土を得ます。"
+ },
+ "war_goal_te_asia46_all_kashmir_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to take Kashmir.",
+  "ja": "[WAR_GOAL_DRAFT.GetHolder.GetName]がカシミールを獲得するのを支援することで、我が方に加わるよう説得する。"
+ },
+ "war_goal_te_asia46_all_kashmir_type_desc": {
+  "en": "The winner gets all of Kashmir. It also gets Kashmir if the other side gives way before the fighting starts.",
+  "ja": "勝者はカシミール全土を得ます。戦闘開始前に相手側が譲歩した場合も、カシミールを得ます。"
+ },
+ "war_goal_te_asia46_all_kashmir_type_name": {
+  "en": "All of Kashmir",
+  "ja": "カシミール全土"
+ }
+}

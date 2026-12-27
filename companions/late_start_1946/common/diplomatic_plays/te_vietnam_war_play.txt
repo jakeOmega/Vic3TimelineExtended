@@ -1,0 +1,24 @@
+﻿# The war between France and Vietnam, opened only by te_vietnam_open_war. The shape is the main mod's
+# dp_te_independence_war: the weaker side opens it with a goal of its own, France's is added as its primary demand, and
+# nobody adds more. A side that backs down should grant the other's demand.
+dp_te_vietnam_war = {
+	war_goal = te_vietnam_expel_france
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+	add_infamy_for_starting_target_wargoals = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	texture = "gfx/interface/icons/war_goals/independence.dds"
+	selectable_in_lens = { always = no }
+
+	possible = {
+		c:VNM ?= this
+		c:FRA ?= scope:target_country
+	}
+
+	ai_acceptance_max = 0
+
+	on_weekly_pulse = { }
+	on_war_begins = { }
+	on_war_end = { }
+}

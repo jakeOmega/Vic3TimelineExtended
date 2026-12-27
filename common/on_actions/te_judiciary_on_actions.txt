@@ -173,8 +173,10 @@ te_jud_law_activated = {
 		# (.8, no trigger) reads the score and the paper court a fortnight
 		# on; nothing here may (ROOT is the law), and .34's own trigger,
 		# false today while the new law's modifiers lag, would drop it (#1596).
+		# Not for a regime that history put there on the start date.
 		if = {
 			limit = {
+				te_past_start_date = yes
 				OR = {
 					type = law_type:law_autocracy
 					type = law_type:law_bakufu

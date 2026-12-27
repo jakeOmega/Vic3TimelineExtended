@@ -1,0 +1,82 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md). None of these needs a scope.
+
+# France, Vietnam and a French Indochina are still what the talks are about. Vietnam under anyone, France included, isn't
+te_vietnam_parties_stand = {
+	c:FRA ?= {
+		is_country_alive = yes
+		is_subject = no
+	}
+	c:VNM ?= {
+		is_country_alive = yes
+		is_subject = no
+	}
+	OR = {
+		c:INC ?= { is_subject_of = c:FRA }
+		c:DAI ?= { is_subject_of = c:FRA }
+		# France gave up the south and keeps nothing else
+		has_global_variable = te_vietnam_south_voted
+	}
+}
+
+te_vietnam_fighting = {
+	exists = c:FRA
+	exists = c:VNM
+	c:VNM = { has_war_with = c:FRA }
+}
+
+# The play that opens the war, before the war breaks out
+te_vietnam_play_on = {
+	c:VNM ?= {
+		any_diplomatic_play = {
+			is_diplomatic_play_type = dp_te_vietnam_war
+			initiator ?= c:VNM
+		}
+	}
+}
+
+# Whoever holds the south for France
+te_vietnam_south_is_french = {
+	OR = {
+		exists = c:DAI
+		exists = s:STATE_MEKONG.region_state:INC
+	}
+}
+
+# Country scope (France or Vietnam, at war): its war support in this war is down to 25
+te_vietnam_tired = {
+	exists = c:FRA
+	exists = c:VNM
+	save_temporary_scope_as = te_vietnam_asked
+	any_scope_war = {
+		is_war_participant = c:FRA
+		is_war_participant = c:VNM
+		has_war_support = {
+			target = scope:te_vietnam_asked
+			value <= 25
+		}
+	}
+}
+
+# Country scope: the Communists or their unions sit in the cabinet
+te_vietnam_left_in_office = {
+	any_interest_group = {
+		is_in_government = yes
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_communist_leader
+		}
+	}
+}
+
+te_vietnam_generals_in_office = {
+	any_interest_group = {
+		is_in_government = yes
+		is_interest_group_type = ig_armed_forces
+	}
+}
+
+# Any scope: nobody has asked for a conference in the last year (te_vietnam_propose)
+te_vietnam_may_propose = {
+	NOT = { has_global_variable = te_vietnam_asked }
+	NOT = { has_global_variable = te_vietnam_rested }
+}

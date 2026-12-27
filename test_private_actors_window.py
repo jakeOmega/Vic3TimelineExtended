@@ -314,10 +314,11 @@ TERMS = {
     "pv_privilege": (None, ("te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
     "pv_liability": (None, ("te_pa_gen_pv_ovs_neg_favor",)),
     "pv_entr": (None, ("te_pa_favor_rest", "te_pa_fv_rest_most", "te_pa_pv_entr_price", "te_pa_pv_fallout_per_point",
-                       "te_pa_bd_entr_most", "te_pa_pv_clout_ceiling", "te_pa_pv_clout_conn", "te_pa_pv_line")),
+                       "te_pa_bd_entr_most", "te_pa_pv_clout_ceiling", "te_pa_pv_clout_conn")),
     # the owner, 2026-12-08: Entrenchment's tenure and the state at its line were named inline in four texts
     "pv_tenure": (None, ("te_pa_pv_tf_entr_rise", "te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
-    "pv_entitled": (None, ("te_pa_pv_line", "te_pa_pv_om_law_extra")),
+    "pv_entitled": (None, ("te_pa_pv_line", "te_pa_pv_om_law_extra", "te_pa_pv_ent_liab", "te_pa_pv_ent_full",
+                            "te_pa_pt_mv_support", "te_pa_pv_om_brave_most")),
     "pv_burden": (None, ("te_pa_ml_burden_least", "te_pa_ml_burden_most")),
     # the grant picker (the owner, 2026-12-08: "negotiate and imposed as concepts, so players know that they apply when
     # you do/don't have favors"): a liability's two modes, its popup's column heads
@@ -445,7 +446,7 @@ TERMS = {
 TERM_NAMES = {"pledge": "Pledge", "rest_level": "Resting Level", "strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
               "hold": "Hold", "main_type": "Main Building Type", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
-              "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
+              "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitlement", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
               "pv_rsg": "Regulatory Autonomy", "pv_ext": "Overseas Charter", "pv_tax": "Tax Exemption",
               "pv_llc": "Limited Liability", "pv_oversight": "Special Oversight", "pv_gold": "State Golden Share", "pv_ip": "Compulsory IP Licensing",

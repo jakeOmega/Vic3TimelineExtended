@@ -1,0 +1,30 @@
+tag,specialties,note
+USA,cinema=1;music=0.8;industry=1;science=0.8,Hollywood and swing went everywhere the troops did; the arsenal of 1945
+GBR,language=1;finance=0.8;science=0.8;sport=0.5,English from the Empire and the sterling area; football and cricket
+FRA,fashion=1;cuisine=1;art=1,Paris
+RUS,ideology=1;martial=0.8;art=0.5,"Communism, the victory of 1945, and the ballet and the novel"
+ITA,art=1;faith=1,The Renaissance and Rome
+SPA,faith=0.5;art=0.5,
+AUS,art=0.6,Vienna's opera and orchestras
+SWI,finance=1;tourism=0.6;prosperity=0.6,Untouched by the war
+SWE,science=0.6;prosperity=0.6,The prizes and the welfare state
+DEN,science=0.4;prosperity=0.4,Copenhagen's physics
+NOR,sport=0.4,Winter sports
+NET,commerce=0.6;art=0.5,
+GRE,tourism=0.3,Antiquity; the visitors were few in 1946
+IRE,language=0.4;faith=0.4,Its writers and its missionaries
+CZH,industry=0.5,Skoda and Bata
+CAN,prosperity=0.4;industry=0.3,
+AST,sport=0.5,
+ARG,sport=0.4;cuisine=0.4,Football and beef
+URU,sport=0.5,Olympic champions of 1924 and 1928 and the first World Cup
+BRZ,sport=0.4,Football; music would fit too but needs Mass Media
+MEX,cinema=0.5;art=0.4,The golden age of its cinema and the muralists
+CUB,tourism=0.4,Havana
+HND,faith=0.8;cinema=0.3,Bombay's studios
+CHI,cuisine=0.6;art=0.5,
+JAP,art=0.4,
+EGY,cinema=0.5;tourism=0.4,The studios of the Arab world and the pyramids
+ARA,faith=1,The holy cities
+TIB,faith=0.8,
+PER,art=0.4,

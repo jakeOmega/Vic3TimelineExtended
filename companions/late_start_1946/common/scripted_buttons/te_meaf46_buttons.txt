@@ -1,0 +1,314 @@
+﻿# The Middle East and Africa (docs/middle_east_africa_method.md). The AI presses none: the events ask it
+
+# Egypt and Israel, in the war of 1948
+te_meaf46_armistice_button = {
+	name = "te_meaf46_armistice_button"
+	desc = "te_meaf46_armistice_button_desc"
+
+	visible = {
+		te_meaf46_side_in_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_four_months
+			te_meaf46_months_now >= 4
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_asked_lately
+			NOT = { has_global_variable = te_meaf46_palestine_asked }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_meaf46_tt_offers_line
+			te_meaf46_ask_other = yes
+		}
+	}
+}
+
+# Egypt: a second raid brings Britain to the table
+te_meaf46_raid_button = {
+	name = "te_meaf46_raid_button"
+	desc = "te_meaf46_raid_button_desc"
+
+	visible = {
+		c:EGY ?= this
+		te_meaf46_british_in_egypt = yes
+		NOT = { has_global_variable = te_meaf46_base_ends }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_raided_lately
+			NOT = { has_variable = te_meaf46_raided_lately }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		add_treasury = { value = gdp multiply = -0.001 }
+		custom_tooltip = {
+			text = te_meaf46_tt_raid
+			hidden_effect = {
+				set_variable = { name = te_meaf46_raided_lately value = 1 days = 240 }
+				c:GBR = { add_modifier = { name = te_meaf46_canal_raids months = 8 } }
+				if = {
+					limit = {
+						has_variable = te_meaf46_raided_once
+						NOT = { has_global_variable = te_meaf46_sent_39 }
+					}
+					te_meaf46_send = { N = 39 EVENT = te_meaf46.39 TAG = GBR DAYS = 20 }
+				}
+				set_variable = te_meaf46_raided_once
+			}
+		}
+		te_meaf46_relations = { TAG = GBR VALUE = -15 }
+	}
+}
+
+# Britain: the talks of 1954, sooner
+te_meaf46_leave_button = {
+	name = "te_meaf46_leave_button"
+	desc = "te_meaf46_leave_button_desc"
+
+	visible = {
+		c:GBR ?= this
+		te_meaf46_british_in_egypt = yes
+		NOT = { has_global_variable = te_meaf46_base_ends }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_base_not_asked
+			NOT = { has_global_variable = te_meaf46_sent_39 }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_meaf46_tt_base_talks
+			te_meaf46_send = { N = 39 EVENT = te_meaf46.39 TAG = GBR DAYS = 10 }
+		}
+	}
+}
+
+# Britain, in Kenya
+te_meaf46_amnesty_button = {
+	name = "te_meaf46_amnesty_button"
+	desc = "te_meaf46_amnesty_button_desc"
+
+	visible = {
+		te_meaf46_forest_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_once_a_year
+			NOT = { has_variable = te_meaf46_kenya_pressed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		set_variable = { name = te_meaf46_kenya_pressed value = 1 days = 365 }
+		custom_tooltip = {
+			text = te_meaf46_tt_forest_less
+			te_meaf46_forest_by = { BY = -5 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+}
+
+# Britain, in Kenya
+te_meaf46_brigade_button = {
+	name = "te_meaf46_brigade_button"
+	desc = "te_meaf46_brigade_button_desc"
+
+	visible = {
+		te_meaf46_forest_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_once_a_year
+			NOT = { has_variable = te_meaf46_kenya_pressed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		set_variable = { name = te_meaf46_kenya_pressed value = 1 days = 365 }
+		add_treasury = { value = gdp multiply = -0.001 }
+		custom_tooltip = {
+			text = te_meaf46_tt_forest_less_6
+			te_meaf46_forest_by = { BY = -6 }
+		}
+	}
+}
+
+# France
+te_meaf46_talks_button = {
+	name = "te_meaf46_talks_button"
+	desc = "te_meaf46_talks_button_desc"
+
+	visible = {
+		c:FRA ?= this
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_maghreb_not_asked
+			NOT = { has_global_variable = te_meaf46_maghreb_asked }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_maghreb_not_later
+			NOT = { has_global_variable = te_meaf46_maghreb_later }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_meaf46_tt_maghreb_talks
+			te_meaf46_ask_about_maghreb = { DAYS = 2 }
+		}
+	}
+}
+
+# Morocco and Tunisia
+te_meaf46_un_button = {
+	name = "te_meaf46_un_button"
+	desc = "te_meaf46_un_button_desc"
+
+	visible = {
+		NOT = { c:FRA ?= this }
+		is_subject_of = c:FRA
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_once_a_year
+			NOT = { has_variable = te_meaf46_un_pressed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		set_variable = { name = te_meaf46_un_pressed value = 1 days = 365 }
+		add_liberty_desire = 10
+		te_meaf46_relations = { TAG = FRA VALUE = -15 }
+		custom_tooltip = {
+			text = te_meaf46_tt_un_case
+			c:FRA = { add_modifier = { name = te_meaf46_un_debate months = 6 } }
+		}
+	}
+}
+
+# France, in Algeria: de Gaulle's offer of October 1958 to fighters who came in
+te_meaf46_braves_button = {
+	name = "te_meaf46_braves_button"
+	desc = "te_meaf46_braves_button_desc"
+
+	visible = {
+		te_meaf46_algeria_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_once_a_year
+			NOT = { has_variable = te_meaf46_algeria_pressed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		set_variable = { name = te_meaf46_algeria_pressed value = 1 days = 365 }
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_5
+			te_meaf46_fln_by = { BY = -5 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_2
+			te_meaf46_patience_by = { BY = 2 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+}
+
+# France, in Algeria
+te_meaf46_sweep_button = {
+	name = "te_meaf46_sweep_button"
+	desc = "te_meaf46_sweep_button_desc"
+
+	visible = {
+		te_meaf46_algeria_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_once_a_year
+			NOT = { has_variable = te_meaf46_algeria_pressed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		set_variable = { name = te_meaf46_algeria_pressed value = 1 days = 365 }
+		add_treasury = { value = gdp multiply = -0.001 }
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_8
+			te_meaf46_fln_by = { BY = -8 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_4
+			te_meaf46_patience_by = { BY = -4 }
+		}
+	}
+}
+
+# France, in Algeria: the talks of 1962, sooner
+te_meaf46_evian_button = {
+	name = "te_meaf46_evian_button"
+	desc = "te_meaf46_evian_button_desc"
+
+	visible = {
+		te_meaf46_algeria_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_a_year
+			NOT = { has_global_variable = te_meaf46_algeria_young }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_not_asked
+			NOT = { has_global_variable = te_meaf46_sent_124 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_no_break
+			NOT = { has_global_variable = te_meaf46_alg_talks_off }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_talks
+			te_meaf46_ask_about_algeria = yes
+		}
+	}
+}

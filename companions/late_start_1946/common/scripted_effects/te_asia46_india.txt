@@ -1,0 +1,509 @@
+﻿# India and Pakistan, 1947 to 1949 (docs/asia_method.md). What it keeps, all global variables:
+#   te_asia46_partition_seen     India and Pakistan both stand; te_asia46_partition_fresh for the first two months
+#   te_asia46_kashmir            1 contested, 2 a vote has been set, 3 closed, 4 a war of the two countries
+#   te_asia46_kashmir_hold       0 to 100, India's hold on Kashmir while it is contested
+#   te_asia46_kashmir_india, _pakistan   what each side puts into it, 1 to 4
+#   te_asia46_kashmir_months     months since the first shots
+#   te_asia46_kashmir_un         the United Nations has a commission on it
+#   te_asia46_kashmir_asked      a cease-fire was offered lately
+#   te_asia46_vote_offered       India has said that Kashmir will vote; te_asia46_vote_waits until the day
+#   te_asia46_kashmir_stood      India has made its last stand, and can't again
+#   te_asia46_kashmir_fought     the war of the two has begun; te_asia46_kashmir_won, who won it (as below)
+#   te_asia46_kashmir_result     1 India has it, 2 Pakistan has it, 3 a line, 4 it voted for India, 5 for Pakistan, 6 neither
+#   te_asia46_standstill_new     the standstill with Hyderabad still has months to run
+#   te_asia46_hyderabad          1 standstill, 2 taken by the army, 3 its roads are closed, 4 it joined, 5 a protectorate
+
+# ---- Kashmir ----
+
+# Any scope: the shooting starts, and each side's entry
+te_asia46_kashmir_begin = {
+	set_global_variable = { name = te_asia46_kashmir value = 1 }
+	set_global_variable = { name = te_asia46_kashmir_hold value = 45 }
+	set_global_variable = { name = te_asia46_kashmir_months value = 0 }
+	set_global_variable = { name = te_asia46_kashmir_india value = $INDIA$ }
+	set_global_variable = { name = te_asia46_kashmir_pakistan value = $PAKISTAN$ }
+	c:HND = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
+	c:PAK = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
+	debug_log = "TE_LATE_START Kashmir: the fighting begins [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope. SIDE is india or pakistan
+te_asia46_kashmir_effort_up = {
+	change_global_variable = { name = te_asia46_kashmir_$SIDE$ add = 1 }
+	clamp_global_variable = { name = te_asia46_kashmir_$SIDE$ min = 1 max = 4 }
+}
+
+te_asia46_kashmir_effort_down = {
+	change_global_variable = { name = te_asia46_kashmir_$SIDE$ subtract = 1 }
+	clamp_global_variable = { name = te_asia46_kashmir_$SIDE$ min = 1 max = 4 }
+}
+
+# Any scope: a cease-fire is put to TAG
+te_asia46_kashmir_ask = {
+	set_global_variable = { name = te_asia46_kashmir_asked value = 1 days = 240 }
+	c:$TAG$ ?= { trigger_event = { id = $EVENT$ days = 9 popup = yes } }
+}
+
+# Any scope: both have agreed to a vote, a year from now
+te_asia46_kashmir_vote_is_set = {
+	set_global_variable = { name = te_asia46_kashmir value = 2 }
+	set_global_variable = { name = te_asia46_vote_waits value = 1 days = 365 }
+	c:HND = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
+	c:PAK = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
+}
+
+# Any scope. Three Kashmiris in four were Muslims, but the largest party of the Valley stood with India. A guess
+te_asia46_kashmir_votes = {
+	random_list = {
+		60 = { te_asia46_kashmir_close = { RESULT = 5 } }
+		40 = { te_asia46_kashmir_close = { RESULT = 4 } }
+	}
+}
+
+# Any scope: it is over. The news goes to both
+te_asia46_kashmir_close = {
+	set_global_variable = { name = te_asia46_kashmir value = 3 }
+	set_global_variable = { name = te_asia46_kashmir_result value = $RESULT$ }
+	te_asia46_kashmir_hand_over = yes
+	te_asia46_kashmir_end = yes
+}
+
+te_asia46_kashmir_hand_over = {
+	if = {
+		limit = {
+			exists = c:PAK
+			OR = {
+				global_var:te_asia46_kashmir_result ?= 2
+				global_var:te_asia46_kashmir_result ?= 5
+			}
+		}
+		c:HND ?= {
+			every_scope_state = {
+				limit = { state_region = s:STATE_KASHMIR }
+				set_state_owner = c:PAK
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			exists = c:HND
+			OR = {
+				global_var:te_asia46_kashmir_result ?= 1
+				global_var:te_asia46_kashmir_result ?= 4
+			}
+		}
+		c:PAK ?= {
+			every_scope_state = {
+				limit = { state_region = s:STATE_KASHMIR }
+				set_state_owner = c:HND
+			}
+		}
+	}
+}
+
+te_asia46_kashmir_end = {
+	if = {
+		limit = { te_asia46_two_dominions = yes }
+		c:HND = {
+			te_ecw_drop_modifier = { NAME = te_asia46_army_in_the_passes }
+			create_bidirectional_truce = { country = c:PAK months = 60 }
+			trigger_event = { id = te_asia46.32 days = 3 popup = yes }
+		}
+		c:PAK = {
+			te_ecw_drop_modifier = { NAME = te_asia46_army_in_the_passes }
+			trigger_event = { id = te_asia46.32 days = 3 popup = yes }
+		}
+	}
+	te_ecw_forget = { NAME = te_asia46_kashmir_asked }
+	te_ecw_forget = { NAME = te_asia46_kashmir_un }
+	te_ecw_forget = { NAME = te_asia46_vote_offered }
+	te_ecw_forget = { NAME = te_asia46_vote_waits }
+	debug_log = "TE_LATE_START Kashmir closed result=[GetGlobalVariable('te_asia46_kashmir_result').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope: a line across Kashmir. Pakistan keeps the far north whatever happens, since Gilgit's scouts went over by
+# themselves. Between 35 and 74 of 100 for India, or without a contest, it is the line of 1949. Below that Pakistan has the
+# Valley too, from 75 nothing but the far north
+te_asia46_kashmir_draw_line = {
+	if = {
+		limit = {
+			te_asia46_kashmir_whole = yes
+			has_global_variable = te_asia46_kashmir_hold
+			global_var:te_asia46_kashmir_hold < 35
+		}
+		s:STATE_KASHMIR = {
+			set_owner_of_provinces = {
+				country = c:PAK
+				provinces = { x1F1AF7 xF48515 x963360 x150D2C x37C3E4 xF8D822 x504561 x5A0252 x00161D xB4AA65 x15F552 x2FF385 x6326A6 x2969A3 x07D342 xCDB7DB x808216 x964219 x874936 x3FDA5A }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			te_asia46_kashmir_whole = yes
+			has_global_variable = te_asia46_kashmir_hold
+			global_var:te_asia46_kashmir_hold >= 75
+		}
+		s:STATE_KASHMIR = {
+			set_owner_of_provinces = {
+				country = c:PAK
+				provinces = { x1F1AF7 xF48515 x963360 x150D2C x37C3E4 xF8D822 x504561 x5A0252 x00161D xB4AA65 x15F552 x2FF385 }
+			}
+		}
+	}
+	else_if = {
+		limit = { te_asia46_kashmir_whole = yes }
+		s:STATE_KASHMIR = {
+			set_owner_of_provinces = {
+				country = c:PAK
+				provinces = { x1F1AF7 xF48515 x963360 x150D2C x37C3E4 xF8D822 x504561 x5A0252 x00161D xB4AA65 x15F552 x2FF385 x6326A6 x2969A3 x07D342 xCDB7DB x808216 x964219 }
+			}
+		}
+	}
+	if = {
+		limit = { c:PAK ?= { any_scope_state = { state_region = s:STATE_KASHMIR } } }
+		c:PAK = {
+			random_scope_state = {
+				limit = { state_region = s:STATE_KASHMIR }
+				set_state_type = incorporated
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_kashmir_line"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_kashmir_line (Pakistan holds nothing in Kashmir after the line was drawn)"
+	}
+	te_asia46_kashmir_close = { RESULT = 3 }
+}
+
+# Any scope. The play becomes a war the next day (te_asia46.34). Its goal decides Kashmir (te_asia46_kashmir_won), and the
+# monthly pulse settles it once the shooting has stopped
+te_asia46_kashmir_open_war = {
+	set_global_variable = { name = te_asia46_kashmir value = 4 }
+	set_global_variable = { name = te_asia46_kashmir_months value = 0 }
+	c:HND = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
+	c:PAK = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
+	# This war has its own ending: the main mod's cease-fire lines draw no line in it
+	c:PAK = { set_variable = { name = te_cfl_own_script value = 1 days = 2190 } }
+	c:$ATTACKER$ = {
+		if = {
+			limit = { has_truce_with = c:$DEFENDER$ }
+			end_truce = c:$DEFENDER$
+		}
+		create_diplomatic_play = {
+			name = te_asia46_kashmir_war_name
+			type = dp_te_asia46_kashmir_war
+			target_country = c:$DEFENDER$
+			escalation = 80
+			add_war_goal = {
+				holder = c:$DEFENDER$
+				type = te_asia46_all_kashmir
+				target_country = c:$ATTACKER$
+				primary_demand = yes
+			}
+		}
+		trigger_event = { id = te_asia46.34 days = 1 }
+	}
+}
+
+# ROOT, a country at war for Kashmir, has had its way (the war goal)
+te_asia46_kashmir_goal_met = {
+	if = {
+		limit = { c:HND ?= this }
+		set_global_variable = { name = te_asia46_kashmir_won value = 1 }
+	}
+	else = {
+		set_global_variable = { name = te_asia46_kashmir_won value = 2 }
+	}
+}
+
+# Any scope, each month while the two are at war
+te_asia46_kashmir_war_month = {
+	if = {
+		limit = { te_asia46_dominions_fight = yes }
+		change_global_variable = { name = te_asia46_kashmir_months add = 1 }
+		if = {
+			limit = { NOT = { has_global_variable = te_asia46_kashmir_fought } }
+			set_global_variable = te_asia46_kashmir_fought
+			debug_log = "TE_SELF_CHECK OK late_start_kashmir_war date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	# The play is still on
+	else_if = {
+		limit = { c:HND ?= { is_diplomatic_play_enemy_of = c:PAK } }
+	}
+	else_if = {
+		limit = { global_var:te_asia46_kashmir_won ?= 1 }
+		te_asia46_kashmir_close = { RESULT = 1 }
+	}
+	else_if = {
+		limit = { global_var:te_asia46_kashmir_won ?= 2 }
+		te_asia46_kashmir_close = { RESULT = 2 }
+	}
+	# They made peace with nothing settled: the line of 1949
+	else = {
+		if = {
+			limit = { NOT = { has_global_variable = te_asia46_kashmir_fought } }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_kashmir_war (an attack was ordered, and neither a war nor a play came of it) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		te_asia46_kashmir_draw_line = yes
+	}
+}
+
+# Any scope, each month while it is contested
+te_asia46_kashmir_contest_month = {
+	change_global_variable = { name = te_asia46_kashmir_months add = 1 }
+	change_global_variable = { name = te_asia46_kashmir_hold add = te_asia46_kashmir_change }
+	clamp_global_variable = { name = te_asia46_kashmir_hold min = 0 max = 100 }
+	c:HND = {
+		add_treasury = {
+			value = gdp
+			multiply = global_var:te_asia46_kashmir_india
+			multiply = -0.0003
+		}
+		te_ecw_show_bar = { JE = je_te_asia46_kashmir BAR = te_asia46_kashmir_bar VALUE = te_asia46_kashmir_hold }
+	}
+	c:PAK = {
+		add_treasury = {
+			value = gdp
+			multiply = global_var:te_asia46_kashmir_pakistan
+			multiply = -0.0006
+		}
+		te_ecw_show_bar = { JE = je_te_asia46_kashmir BAR = te_asia46_kashmir_bar VALUE = te_asia46_kashmir_hold }
+	}
+	debug_log = "TE_LATE_START Kashmir, India's hold [GetGlobalVariable('te_asia46_kashmir_hold').GetValue|1] after [GetGlobalVariable('te_asia46_kashmir_months').GetValue|0] months, efforts [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0] and [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]"
+	if = {
+		limit = {
+			global_var:te_asia46_kashmir_hold <= 5
+			NOT = { has_global_variable = te_asia46_kashmir_at_the_end }
+		}
+		set_global_variable = { name = te_asia46_kashmir_at_the_end value = 1 days = 60 }
+		c:HND = { trigger_event = { id = te_asia46.31 days = 2 popup = yes } }
+	}
+	else_if = {
+		limit = {
+			global_var:te_asia46_kashmir_hold >= 95
+			NOT = { has_global_variable = te_asia46_kashmir_at_the_end }
+		}
+		set_global_variable = { name = te_asia46_kashmir_at_the_end value = 1 days = 60 }
+		c:PAK = { trigger_event = { id = te_asia46.33 days = 2 popup = yes } }
+	}
+	# The Commission's cease-fire began on the first night of 1949. Without it, exhaustion takes longer
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_asia46_kashmir_asked }
+			OR = {
+				global_var:te_asia46_kashmir_months >= 20
+				AND = {
+					has_global_variable = te_asia46_kashmir_un
+					global_var:te_asia46_kashmir_months >= 13
+				}
+			}
+		}
+		te_asia46_kashmir_ask = { TAG = HND EVENT = te_asia46.29 }
+	}
+}
+
+# ---- Hyderabad ----
+
+# Scope: India. The Nizam's country, under India's protection
+te_asia46_found_hyderabad = {
+	create_country = {
+		tag = HYD
+		origin = c:HND
+		state = s:STATE_HYDERABAD.region_state:HND
+	}
+	hidden_effect = {
+		c:HYD ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			te_ecw_seat_heir = { WHO = te_asia46_HYD_osman_ali_khan }
+			te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
+			te_enact_law_checked = { LAW = law_type:law_autocracy AS = te_enact_law_2 }
+			# Some 22,000 state troops in 1948
+			create_military_formation = {
+				type = army
+				hq_region = sr:region_south_india
+				name = te_asia46_nizams_army
+				combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_HYDERABAD count = 4 }
+			}
+			# Its share of India's debt
+			trigger_event = { id = te_late_start.34 days = 1 }
+		}
+		if = {
+			limit = { exists = c:HYD }
+			create_diplomatic_pact = {
+				country = c:HYD
+				type = protectorate
+			}
+		}
+	}
+}
+
+# Scope: India. September 13 to 18, 1948
+te_asia46_take_hyderabad = {
+	random_scope_state = {
+		limit = { state_region = s:STATE_HYDERABAD }
+		te_ecw_drop_modifier = { NAME = te_asia46_nizams_writ }
+		te_ecw_drop_modifier = { NAME = te_asia46_roads_closed }
+		add_radicals_in_state = { value = 0.2 }
+	}
+	change_infamy = 2
+	te_asia46_relations = { TAG = PAK VALUE = -20 }
+	te_asia46_relations = { TAG = GBR VALUE = -10 }
+	hidden_effect = {
+		set_global_variable = { name = te_asia46_hyderabad value = 2 }
+		trigger_event = { id = te_asia46.42 days = 75 popup = yes }
+		c:PAK ?= { trigger_event = { id = te_asia46.44 days = 3 popup = yes } }
+	}
+}
+
+# ---- Each month ----
+
+te_asia46_india_month = {
+	if = {
+		limit = {
+			te_asia46_two_dominions = yes
+			NOT = { has_global_variable = te_asia46_partition_seen }
+		}
+		set_global_variable = te_asia46_partition_seen
+		set_global_variable = { name = te_asia46_partition_fresh value = 1 days = 80 }
+	}
+	if = {
+		limit = { global_var:te_asia46_kashmir ?= 4 }
+		if = {
+			limit = {
+				exists = c:HND
+				exists = c:PAK
+			}
+			te_asia46_kashmir_war_month = yes
+		}
+		else = { te_asia46_kashmir_close = { RESULT = 6 } }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				global_var:te_asia46_kashmir ?= 1
+				global_var:te_asia46_kashmir ?= 2
+			}
+			te_asia46_dominions_fight = yes
+		}
+		set_global_variable = { name = te_asia46_kashmir value = 4 }
+		te_asia46_kashmir_war_month = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				global_var:te_asia46_kashmir ?= 1
+				global_var:te_asia46_kashmir ?= 2
+			}
+			te_asia46_kashmir_stands = no
+		}
+		te_asia46_kashmir_close = { RESULT = 6 }
+	}
+	else_if = {
+		limit = { te_asia46_kashmir_contested = yes }
+		te_asia46_kashmir_contest_month = yes
+	}
+	else_if = {
+		limit = {
+			global_var:te_asia46_kashmir ?= 2
+			NOT = { has_global_variable = te_asia46_vote_waits }
+		}
+		te_asia46_kashmir_votes = yes
+	}
+	te_asia46_india_news = yes
+}
+
+# What Delhi and Karachi have to decide, each once
+te_asia46_india_news = {
+	if = {
+		limit = {
+			game_date >= 1947.9.1
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_asia46_sent_20 }
+			has_global_variable = te_asia46_partition_seen
+			NOT = { has_global_variable = te_asia46_partition_fresh }
+			te_asia46_kashmir_is_open = yes
+		}
+		te_asia46_send = { N = 20 TAG = PAK EVENT = te_asia46.20 DAYS = 18 }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.9.1
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_asia46_sent_24 }
+			te_asia46_kashmir_contested = yes
+			global_var:te_asia46_kashmir_months >= 2
+		}
+		te_asia46_send = { N = 24 TAG = HND EVENT = te_asia46.24 DAYS = 1 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.1.1
+			game_date < 1949.1.1
+			NOT = { has_global_variable = te_asia46_sent_25 }
+			te_asia46_kashmir_contested = yes
+			global_var:te_asia46_kashmir_months >= 2
+			te_asia46_india_has_gandhi = yes
+		}
+		te_asia46_send = { N = 25 TAG = HND EVENT = te_asia46.25 DAYS = 12 }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.9.1
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_asia46_sent_23 }
+			te_asia46_kashmir_contested = yes
+			global_var:te_asia46_kashmir_months >= 6
+		}
+		te_asia46_send = { N = 23 TAG = PAK EVENT = te_asia46.23 DAYS = 6 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.1.1
+			game_date < 1949.1.1
+			NOT = { has_global_variable = te_asia46_sent_26 }
+			te_asia46_two_dominions = yes
+			NOT = { has_global_variable = te_asia46_partition_fresh }
+			te_asia46_india_has_gandhi = yes
+		}
+		te_asia46_send = { N = 26 TAG = HND EVENT = te_asia46.26 DAYS = 19 }
+	}
+	if = {
+		limit = {
+			game_date >= 1947.10.1
+			game_date < 1952.1.1
+			NOT = { has_global_variable = te_asia46_sent_40 }
+			NOT = { has_global_variable = te_asia46_partition_fresh }
+			c:HND ?= { te_asia46_india_holds_hyderabad = yes }
+		}
+		te_asia46_send = { N = 40 TAG = HND EVENT = te_asia46.40 DAYS = 26 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.9.1
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_asia46_sent_41 }
+			global_var:te_asia46_hyderabad ?= 1
+			NOT = { has_global_variable = te_asia46_standstill_new }
+			c:HND ?= { te_asia46_india_holds_hyderabad = yes }
+		}
+		te_asia46_send = { N = 41 TAG = HND EVENT = te_asia46.41 DAYS = 11 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.11.1
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_asia46_sent_43 }
+			OR = {
+				global_var:te_asia46_hyderabad ?= 2
+				global_var:te_asia46_hyderabad ?= 4
+			}
+			c:HND ?= { te_asia46_india_holds_hyderabad = yes }
+		}
+		te_asia46_send = { N = 43 TAG = HND EVENT = te_asia46.43 DAYS = 20 }
+	}
+}

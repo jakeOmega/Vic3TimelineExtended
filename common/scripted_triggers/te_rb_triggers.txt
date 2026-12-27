@@ -455,11 +455,11 @@ te_rb_lb_bars_mr = {
 }
 
 # ---------------------------------------------------------------------------
-# Slice c3c: Entitled (spec § 3.4). Container actor scope, a bloc: its privileges' Entrenchment has reached the line
-# (te_pa_pv_line), as a firm's or an organization's overmighty turn reads it.
+# Slice c3c: Entitled (spec § 3.4). Container actor scope, a bloc: its Entitlement has reached the share
+# (te_pa_pv_line) from which it demands a permanent settlement; its Caucus's drag scales with Entitlement instead.
 # ---------------------------------------------------------------------------
 te_rb_entitled = {
-	te_pa_gen_pv_entr_value >= te_pa_pv_line
+	te_pa_pv_entitle_value >= te_pa_pv_line
 }
 # Container actor scope, a bloc at its turn: it demands a permanent fiscal settlement. Entitled, holding none yet, not
 # under Federal Receivership, and its last demand te_rb_ent_ask_years or more ago.

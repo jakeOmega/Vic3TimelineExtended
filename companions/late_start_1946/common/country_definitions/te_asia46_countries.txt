@@ -1,0 +1,11 @@
+﻿# The country that te_asia46_new_malaya founds on British Malaya (docs/asia_method.md). Vanilla has only its sultanates
+MLY = { # Malaya
+	color = { 214 168 52 }
+
+	country_type = recognized
+
+	tier = kingdom
+
+	cultures = { malay min yue hakka tamil }
+	capital = STATE_MALAYA
+}

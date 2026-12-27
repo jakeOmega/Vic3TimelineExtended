@@ -1,0 +1,29 @@
+﻿# The Middle East and Africa, 1946 to 1965 (docs/middle_east_africa_method.md). Each event is sent once, and only while the world still
+# has what it is about
+
+on_monthly_pulse = {
+	on_actions = {
+		te_meaf46_monthly
+	}
+}
+
+te_meaf46_monthly = {
+	trigger = {
+		game_date >= 1946.9.20
+		OR = {
+			game_date < 1966.1.1
+			te_meaf46_algeria_war = yes
+		}
+	}
+	effect = {
+		te_meaf46_palestine_month = yes
+		te_meaf46_aftermath_month = yes
+		te_meaf46_egypt_month = yes
+		te_meaf46_libya_month = yes
+		te_meaf46_south_africa_month = yes
+		te_meaf46_gold_coast_month = yes
+		te_meaf46_kenya_month = yes
+		te_meaf46_maghreb_month = yes
+		te_meaf46_algeria_month = yes
+	}
+}
