@@ -177,13 +177,13 @@ with its gold reserve almost full.
 
 ### Trade and migration
 
-Belgium, Denmark, Luxembourg, the Netherlands, Norway, Sweden, Switzerland and
+Belgium, Denmark, Finland, Luxembourg, the Netherlands, Norway, Sweden, Switzerland and
 Saudi Arabia open with Free Trade, as do the Gulf sheikhdoms. Nearly everyone
 else has Protectionism.
 
 Most countries open with Migration Controls or a stricter law, so the great
 movements of people go to few places. Britain and France keep Border Inspection.
-Canada and Australia draw more settlers until 1961, less each year.
+Canada and Australia draw somewhat more settlers until 1961, fewer each year.
 
 Investors in the United States put less aside for new buildings than those
 elsewhere. The gap is 40% at first and closes over forty years.

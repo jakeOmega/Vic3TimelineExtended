@@ -82,7 +82,8 @@ te_late_start_trading_nation = {
 
 # On Arabia for twenty years (te_late_start_keep_trade_clerks). In both long games of December 27, 2026 its four wells made 470 oil a
 # week in April 1946 and its trade center sold 108 to 171, so oil fetched 10 to 18 there against 49 abroad and the wells closed.
-# Each trade carries twice as much and the center can change ten more a week
+# Each trade carries twice as much and the center can change ten more a week. By itself that didn't save them: imports took the room.
+# So the United States buys half the oil by treaty (te_late_start_treaty_arabian_oil)
 te_late_start_oil_tankers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_trade_quantity_mult = 1.5

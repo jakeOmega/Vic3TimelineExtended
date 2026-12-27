@@ -301,7 +301,7 @@ te_late_start.4 = {
 			limit = { exists = c:PAK }
 			change_relations = { country = c:PAK value = 30 }
 		}
-		ai_chance = { base = 20 }
+		ai_chance = { base = 40 }
 	}
 
 	option = {

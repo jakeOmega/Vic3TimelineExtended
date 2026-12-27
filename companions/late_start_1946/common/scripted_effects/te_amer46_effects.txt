@@ -18,7 +18,8 @@
 # Country scope
 te_amer46_joins = {
 	if = {
-		limit = { ig:$IG$ ?= { is_in_government = no } }
+		# One in revolt can't join: Bolivia's in April 1952, in the third long game of December 27, 2026
+		limit = { ig:$IG$ ?= { is_in_government = no is_insurrectionary = no } }
 		ig:$IG$ ?= { add_ruling_interest_group = yes }
 	}
 }

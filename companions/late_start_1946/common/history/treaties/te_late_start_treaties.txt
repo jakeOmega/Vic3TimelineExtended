@@ -382,6 +382,36 @@ TREATIES = {
 			}
 		}
 	}
+	# The American navy bought its fuel from Aramco's wells after the war (from memory). In three long games of December 27, 2026
+	# those wells made 470 oil a week, Arabia's own trade center found buyers for 171 at the most, and by 1948 they had closed.
+	# This buys half, which Arabia's treasury pays for, and the dollars pay it back
+	create_treaty = {
+		name = te_late_start_treaty_arabian_oil
+		first_country = c:USA
+		second_country = c:ARA
+		is_draft = no
+		entered_into_force_on = 1945.12.1
+		binding_period = { years = 15 }
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = c:ARA
+				target_country = c:USA
+				inputs = {
+					{ goods = g:oil }
+					{ quantity = 250 }
+				}
+			}
+			{
+				article = money_transfer
+				source_country = c:USA
+				target_country = c:ARA
+				inputs = {
+					{ quantity = 12000 }
+				}
+			}
+		}
+	}
 	create_treaty = {
 		name = te_late_start_treaty_austrian_transit
 		first_country = c:ITA
