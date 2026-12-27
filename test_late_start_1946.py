@@ -1117,6 +1117,20 @@ class SettlementsTest(unittest.TestCase):
             seats = set(re.findall(rf'"building_financial_district" country = "c:{tag}" levels = \d+ region = "STATE_(\w+)"', files))
             self.assertEqual(seats, {seat}, tag)
 
+    def test_iran_answers_the_promise_of_northern_oil(self):
+        """Only the bargain makes the promise, each answer settles it, and Moscow hears of each."""
+        def event(n):
+            return self.events.split(f"\nte_late_start.{n} = {{")[1].split("\n}")[0]
+        promise = "set_global_variable = { name = te_late_start_north_oil value = 1 }"
+        self.assertEqual(1, self.events.count(promise))
+        self.assertIn(promise, event(1).split("name = te_late_start.1.e")[1].split("\n\t}")[0])
+        self.assertEqual(2, event(1).count("te_late_start_leave_iran = yes"))
+        self.assertRegex(self.pulse, r"te_late_start_north_oil_waits = yes[\s\S]{0,120}id = te_late_start\.36 ")
+        answers = re.findall(r"te_late_start_north_oil value = (\d) \}\s+c:RUS \?= \{ trigger_event = \{ id = te_late_start\.(\d+)", event(36))
+        self.assertEqual([("3", "37"), ("2", "38"), ("4", "37")], answers)
+        fifties = (MOD / "events/te_ecw_fifties_events.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_late_start_close_northern_company = yes", fifties.split("\nte_ecw.76 = {")[1].split("\n}")[0])
+
     def test_trieste_keeps_its_garrison_until_the_question_returns(self):
         """Freed in 1947, the city had an uprising in 1951 that still stood in January 1956 (the long game D)."""
         first, second = (self.events.split(f"\nte_late_start.{n} = {{")[1].split("\n}")[0] for n in (3, 35))

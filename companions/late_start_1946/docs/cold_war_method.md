@@ -104,6 +104,15 @@ effect that nationalizes a building; a field of more than 24 levels keeps its ow
 the quarrel is settled. Iran is asked again after ten months, and the United States about a coup after 26, only if Mosaddegh
 is alive, his party governs and Iran still has a shah to sign the decree. A coup works three times in five, and a failed one can make Iran a republic.
 
+**The oil of the north.** Moscow really left Iran in 1946 for a promise: 51% of a joint company for fifty years, half and half
+after the first 25, if parliament agreed. So that is the first answer of `te_late_start.1`, with 16 of the 20 parts of the AI's
+odds that leaving had, and a plain withdrawal keeps 4. On October 22, 1947 Iran's parliament answers (`.36`): void 16, granted
+2 (+4 at relations of 30, +16 in Moscow's bloc), drilled by Iran itself 3. The Soviet Union then sends a note 14, maneuvers 2 or
+lets it go 2 (`.37`), or, if Iran kept its word, sends engineers 10 or organizers with them 6 (`.38`). The company brings
+modifiers for ten years and no wells, since none paid there. A company at work changes what `.72` and `.75` say, adds 4 to the
+odds that the United States backs the coup, and is closed by a shah who takes power in `.76`. The variable
+`te_late_start_north_oil` is 1 promised, 2 granted, 3 refused or closed, 4 drilled by Iran.
+
 **Stalin.** Sending for doctors saves him three times in ten. Whoever follows him is a real person made for it, and matters:
 Beria may offer East Germany for sale. Either Korea offers and takes an armistice more readily once he is dead. The
 Eastern bloc's hold of 1946 (`te_late_start_red_army`) begins to fade when he stops ruling, over five years, and so does
@@ -169,6 +178,12 @@ the [French vote on German soldiers](https://time.com/archive/6798518/france-rel
 [Soviet grain for Prague](https://history.state.gov/historicaldocuments/frus1947v04/d179), the
 [terms of American aid](https://www.congress.gov/crs_external_products/R/PDF/R45079/R45079.3.pdf) and
 [June 1953](https://digitalarchive.wilsoncenter.org/essays/east-german-uprising).
+
+For Iran's northern oil, read on December 27, 2026: the
+[terms of April 1946](https://digitalarchive.wilsoncenter.org/document/message-prime-minister-ahmad-qavam-ambassador-sadchikov-about-joint-oil-company),
+the [communiqué on the troops](https://history.state.gov/historicaldocuments/frus1946v07/d301), the
+[vote of October 22, 1947](https://history.state.gov/historicaldocuments/frus1947v05/d685), 102 to 2, and the
+[notes that followed](https://history.state.gov/historicaldocuments/frus1947v05/d696).
 
 ## Not tried in the game
 

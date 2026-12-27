@@ -542,7 +542,15 @@ te_ecw.72 = {
 	placement = ROOT
 
 	title = te_ecw.72.t
-	desc = te_ecw.72.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.72.d_north
+				trigger = { te_late_start_north_oil_shared = yes }
+			}
+			desc = te_ecw.72.d
+		}
+	}
 	flavor = te_ecw.72.f
 
 	event_image = { texture = "gfx/event_pictures/oil_spill_disaster.dds" }
@@ -795,7 +803,15 @@ te_ecw.75 = {
 	placement = ROOT
 
 	title = te_ecw.75.t
-	desc = te_ecw.75.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.75.d_north
+				trigger = { te_late_start_north_oil_shared = yes }
+			}
+			desc = te_ecw.75.d
+		}
+	}
 	flavor = te_ecw.75.f
 
 	event_image = { texture = "gfx/event_pictures/espionage_dead_drop.dds" }
@@ -838,6 +854,10 @@ te_ecw.75 = {
 			modifier = {
 				trigger = { var:te_ecw_us_line ?= 3 }
 				add = -12
+			}
+			modifier = {
+				trigger = { te_late_start_north_oil_shared = yes }
+				add = 4
 			}
 		}
 	}
@@ -922,6 +942,17 @@ te_ecw.76 = {
 		if = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { te_late_start_north_oil_shared = yes }
+			custom_tooltip = {
+				text = te_late_start_north_closed
+				te_late_start_close_northern_company = yes
+			}
+			if = {
+				limit = { exists = c:RUS }
+				change_relations = { country = c:RUS value = -20 }
+			}
 		}
 		add_modifier = { name = te_ecw_shah_rules months = 60 }
 		ai_chance = { base = 16 }

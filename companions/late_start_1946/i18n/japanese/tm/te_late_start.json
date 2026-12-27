@@ -20,12 +20,16 @@
   "ja": "石油協定が結ばれるまで軍はとどまる。"
  },
  "te_late_start.1.d": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
-  "ja": "1942年にイラン、イギリスと結んだ条約により、我が軍は終戦から6か月以内にイランから撤退することになっています。イギリス軍は撤退中です。我が軍は今も北部を押さえ、その背後にはタブリーズとマハーバードの政府があります。テヘランはこれを反徒と呼んでいます。我々が去れば、二つの政府は単独でイラン軍と向き合うことになります。とどまれば、テヘランはこの問題を国際連合に持ち込むでしょう。"
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations. Iran's prime minister has told our ambassador that a joint company for the oil of the north could be arranged once the troops are gone, if parliament agrees to it.",
+  "ja": "1942年にイラン、イギリスと結んだ条約により、我が軍は終戦から6か月以内にイランから撤退することになっています。イギリス軍は撤退中です。我が軍は今も北部を押さえ、その背後にはタブリーズとマハーバードの政府があります。テヘランはこれを反徒と呼んでいます。我々が去れば、二つの政府は単独でイラン軍と向き合うことになります。とどまれば、テヘランはこの問題を国際連合に持ち込むでしょう。イランの首相は我が大使に、軍が去った後、議会が同意すれば、北部の石油のための合弁会社を設けられると伝えてきました。"
  },
  "te_late_start.1.d_alone": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
-  "ja": "1942年にイラン、イギリスと結んだ条約により、我が軍は終戦から6か月以内にイランから撤退することになっています。イギリス軍は撤退中です。我が軍は今も北部を押さえていますが、その後ろ盾を得ていたタブリーズの政府はもうありません。テヘランは撤退の期日を求めており、我々がとどまれば国際連合に持ち込むでしょう。石油省は、イランがカスピ海沿岸の油田の契約に調印するまで、軍を駐留させたいと考えています。"
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian. Iran's prime minister offers to promise a joint company now, and says that parliament would have to vote on it later.",
+  "ja": "1942年にイラン、イギリスと結んだ条約により、我が軍は終戦から6か月以内にイランから撤退することになっています。イギリス軍は撤退中です。我が軍は今も北部を押さえていますが、その後ろ盾を得ていたタブリーズの政府はもうありません。テヘランは撤退の期日を求めており、我々がとどまれば国際連合に持ち込むでしょう。石油省は、イランがカスピ海沿岸の油田の契約に調印するまで、軍を駐留させたいと考えています。イランの首相は合弁会社を今すぐ約束すると申し出ており、後で議会の採決が必要になると言っています。"
+ },
+ "te_late_start.1.e": {
+  "en": "The troops go home, and we get a share of the oil.",
+  "ja": "軍は帰国させる。その代わり、石油の分け前をもらう。"
  },
  "te_late_start.1.f": {
   "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
@@ -459,6 +463,74 @@
   "en": "The Memorandum of London",
   "ja": "ロンドン覚書"
  },
+ "te_late_start.36.a": {
+  "en": "The paper is void. No foreigner gets the north.",
+  "ja": "あの文書は無効だ。北部はどの外国人にも渡さない。"
+ },
+ "te_late_start.36.b": {
+  "en": "We gave our word to a neighbor. Vote for it.",
+  "ja": "隣国に約束したのだ。賛成票を投じよう。"
+ },
+ "te_late_start.36.c": {
+  "en": "We will drill there ourselves, and sell them the oil.",
+  "ja": "我々が自分で掘り、石油は彼らに売る。"
+ },
+ "te_late_start.36.d": {
+  "en": "In 1946 the government promised the Soviet Union a joint company for the oil of the north, and Soviet troops left the country. The company would run for fifty years, and for the first half of them 51 shares in every hundred would be Soviet. A law of 1944 says that no minister may grant oil to a foreigner without parliament, so the promise means nothing until the deputies vote. The Soviet ambassador comes to ask about it every week. Several deputies want to declare the whole paper void, and to look for the oil ourselves.",
+  "ja": "1946年、政府は北部の石油のための合弁会社をソビエト連邦に約束し、ソ連軍は国を去りました。会社の期間は50年で、その前半は100株のうち51株がソ連のものになります。1944年の法律により、大臣は議会を通さずに石油を外国人に与えることができないため、議員が採決するまで、この約束には何の効力もありません。ソ連大使は毎週その件を尋ねに来ます。一部の議員は、文書全体を無効とし、石油は自分たちで探すべきだと主張しています。"
+ },
+ "te_late_start.36.f": {
+  "en": "To our deputy, from the owner of a rice field near Sari. Two summers ago some men with a tripod paid me for a night's lodging and for one mulberry tree, which stood in front of the thing they were looking at. They left an iron pipe in the lower field and told me not to move it. I have plowed around it twice since then. The teacher says that you are going to vote on the company. I would like to know whether the pipe belongs to me, to the government or to them. My son wants it for the well.",
+  "ja": "我らの議員殿。サーリー近くの田の持ち主より。おととしの夏、三脚を持った男たちが、一晩の宿代と桑の木一本の代金を払っていきました。その木が、彼らの見ようとしていたものの前に立っていたのです。下の田に鉄の管を一本残し、動かすなと言いました。それから二度、その周りをよけて耕しました。先生の話では、会社のことで採決があるそうですね。あの管は私のものか、政府のものか、あの人たちのものか、教えてください。息子が井戸に使いたがっています。"
+ },
+ "te_late_start.36.t": {
+  "en": "Fifty-One Shares in a Hundred",
+  "ja": "百株のうち五十一株"
+ },
+ "te_late_start.37.a": {
+  "en": "Send the note, and let Radio Baku say the rest.",
+  "ja": "覚書を送れ。残りはバクー放送に言わせよう。"
+ },
+ "te_late_start.37.b": {
+  "en": "Hold the maneuvers on the Iranian border.",
+  "ja": "演習はイラン国境で行う。"
+ },
+ "te_late_start.37.c": {
+  "en": "Drop it. If they find oil, we will buy it.",
+  "ja": "もうよい。石油が出たら買おう。"
+ },
+ "te_late_start.37.d": {
+  "en": "Iran's parliament has refused us the oil company that we were promised in 1946. Our troops left the country on the strength of that promise. The deputies say that no foreign company may look for oil in the north, and that we may buy whatever Iran finds there by itself. A British company goes on pumping the oil of the south. The foreign ministry has drafted a note that calls this a hostile act. The general staff points out that the border along the Aras is a good place for maneuvers.",
+  "ja": "イラン議会は、1946年に約束された石油会社を我々に認めませんでした。我が軍はその約束を信じてイランを去ったのです。議員たちは、北部で石油を探すことはどの外国企業にも許さず、イランが自力で見つけたものなら買ってよいと言っています。南部ではイギリスの会社が石油を汲み上げ続けています。外務省は、これを敵対行為と呼ぶ覚書を起草しました。参謀本部は、アラス川沿いの国境は演習に適した場所だと指摘しています。"
+ },
+ "te_late_start.37.f": {
+  "en": "Corrections to tonight's Persian broadcast from Baku:\\n\\nPage 1. For \\\"bandits\\\" read \\\"certain deputies\\\".\\nPage 2. The poem is cut. The poet voted against us.\\nPage 2, below. The British company in the south has 60,000 workers, not 600,000.\\nPage 3. The announcer will say the prime minister's name as they say it in Tehran. Last week we had letters.\\nPage 4. The tractors from Stalingrad stay in. Read this part slowly.\\nThe concert afterward is to be tar and drum, and no opera.",
+  "ja": "今夜のバクー発ペルシア語放送、原稿の訂正：\\n\\n1ページ。「匪賊」は「一部の議員」と読むこと。\\n2ページ。詩は削除。詩人は反対票を投じた。\\n2ページ下。南部のイギリス企業の労働者は6万人であり、60万人ではない。\\n3ページ。アナウンサーは首相の名をテヘランでの言い方で読むこと。先週、投書が来た。\\n4ページ。スターリングラードのトラクターは残す。この部分はゆっくり読むこと。\\n続く演奏会はタールと太鼓とし、オペラは流さない。"
+ },
+ "te_late_start.37.t": {
+  "en": "Null and Void",
+  "ja": "無効"
+ },
+ "te_late_start.38.a": {
+  "en": "Engineers only. What we want there is oil.",
+  "ja": "技師だけでよい。欲しいのは石油だ。"
+ },
+ "te_late_start.38.b": {
+  "en": "Add the names. Somebody has to organize a union.",
+  "ja": "その名前を加えろ。誰かが組合を作らねばならん。"
+ },
+ "te_late_start.38.d": {
+  "en": "Iran's parliament has voted for the oil company that its government promised us in 1946. For the first 25 years 51 shares in every hundred are ours. Iran gives the land, and we give the machines and the engineers. Iranian police will guard the wells, and most of the men who work on them will be Iranian too. The oil ministry has a list of geologists ready to leave. The security ministry would like to add some names of its own to it.",
+  "ja": "イラン議会は、同国政府が1946年に約束した石油会社を承認しました。最初の25年間は100株のうち51株が我々のものです。イランが土地を、我々が機械と技師を出します。油井の警備はイランの警察が受け持ち、そこで働く者もほとんどがイラン人になります。石油省には、いつでも出発できる地質学者の名簿があります。国家保安省は、そこに自分たちの名前をいくつか加えたいと言っています。"
+ },
+ "te_late_start.38.f": {
+  "en": "For the first train to Julfa:\\n\\nDrill pipe, 1,200 meters.\\nOne steam boiler. It leaks at the second seam, and the crew knows.\\nCement, forty tons, under canvas.\\nMaps of the coast, Persian and Russian. They don't agree about the rivers.\\nQuinine for sixty people.\\nTents, twelve.\\nOne samovar, entered by the drillers as laboratory equipment.\\nFelt boots, sixty pairs. Struck out by the geologist, who has been to Mazandaran, and replaced with mosquito nets.",
+  "ja": "ジュルファー行き第一列車の積荷：\\n\\n掘削管、1,200メートル。\\n蒸気ボイラー1基。二番目の継ぎ目から漏れるが、班員は承知。\\nセメント40トン、帆布で覆うこと。\\n海岸の地図、ペルシア語版とロシア語版。川の位置が食い違う。\\nキニーネ、60人分。\\nテント12張。\\nサモワール1台。掘削員が実験器具として記入。\\nフェルトの長靴60足。マーザンダラーンへ行ったことのある地質学者が線を引いて消し、蚊帳に変更。"
+ },
+ "te_late_start.38.t": {
+  "en": "Engineers for the Caspian",
+  "ja": "カスピ海へ行く技師"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "ja": "インドとパキスタンの二国に、できるだけ早く。"
@@ -623,6 +695,14 @@
   "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
   "ja": "アメリカの軍隊、ドル、外交官はかつてないほど多くの国に及んでおり、ワシントンはそのうちのいくつかの国に約束を与えている。"
  },
+ "te_late_start_army_on_the_aras": {
+  "en": "Maneuvers on the Aras",
+  "ja": "アラス川の演習"
+ },
+ "te_late_start_army_on_the_aras_desc": {
+  "en": "Soviet divisions are camped on the other side of the river.",
+  "ja": "川の向こう岸にソ連軍の師団が野営しています。"
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "ja": "退けられた将軍たち"
@@ -634,6 +714,18 @@
  "te_late_start_asked_again_tt": {
   "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
   "ja": "当該の国が現在の場所に存続していれば、約2年後にもう一度問われます。その時の回答が最終となります。"
+ },
+ "te_late_start_autumn_maneuvers": {
+  "en": "Divisions on Iran’s Border",
+  "ja": "イラン国境の師団"
+ },
+ "te_late_start_autumn_maneuvers_desc": {
+  "en": "Our divisions are on maneuvers along the Aras, and their supplies come a long way by rail.",
+  "ja": "我が軍の師団がアラス川沿いで演習しており、補給品は遠くから鉄道で運ばれてきます。"
+ },
+ "te_late_start_baku_speaks": {
+  "en": "Radio Baku calls on the Iranians to get rid of their government. 2% of Iran's people become radicals.",
+  "ja": "バクー放送がイラン国民に、政府を追い払うよう呼びかけます。イランの人口の2%が急進派になります。"
  },
  "te_late_start_base_dollars": {
   "en": "Dollars from the Air Base",
@@ -851,6 +943,14 @@
   "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
   "ja": "我が国は1951年12月から50年間、毎年借入額の3.7%を返済します。1947年7月からは、ポンドを稼いだ者は誰でもドルに交換できるようになります。"
  },
+ "te_late_start_men_in_the_north": {
+  "en": "Union Men on the Caspian",
+  "ja": "カスピ海の組合活動家"
+ },
+ "te_late_start_men_in_the_north_desc": {
+  "en": "Some of the names on the list of engineers belong to other professions.",
+  "ja": "技師の名簿には、別の職業の者の名前もいくつか入っています。"
+ },
  "te_late_start_nato_decline": {
   "en": "We stay out of NATO.",
   "ja": "我が国はNATOに加盟しません。"
@@ -903,6 +1003,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "ja": "ニューファンドランドはイギリスの植民地にとどまります。"
  },
+ "te_late_start_no_concessions": {
+  "en": "No Oil for Foreigners",
+  "ja": "外国人に石油は渡さない"
+ },
+ "te_late_start_no_concessions_desc": {
+  "en": "Parliament has refused the Soviet Union the oil of the north.",
+  "ja": "議会は、北部の石油をソビエト連邦に渡すことを拒みました。"
+ },
  "te_late_start_no_strings": {
   "en": "Protected, Not Enlisted",
   "ja": "保護はあれど加盟はなし"
@@ -910,6 +1018,42 @@
  "te_late_start_no_strings_desc": {
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "ja": "より強い国がこの国の防衛を約束し、見返りに勢力ブロックへの加盟を求めていない。"
+ },
+ "te_late_start_north_closed": {
+  "en": "Iran closes the Soviet company in the north.",
+  "ja": "イランが北部のソ連の会社を閉鎖します。"
+ },
+ "te_late_start_north_kept": {
+  "en": "The Soviet Union gets 51% of a company for our northern oil.",
+  "ja": "ソビエト連邦が、我が国北部の石油を扱う会社の株式の51%を得ます。"
+ },
+ "te_late_start_north_ours": {
+  "en": "The promise of 1946 is void. Our own engineers look for the oil, and the Soviet Union may buy what they find. It decides how to answer.",
+  "ja": "1946年の約束は無効になります。我が国の技師が石油を探し、見つかった石油はソビエト連邦も買うことができます。ソビエト連邦がどう応じるかを決めます。"
+ },
+ "te_late_start_north_promised": {
+  "en": "Iran promises us 51% of a company for its northern oil. Its parliament votes on the promise in October 1947.",
+  "ja": "イランは北部の石油を扱う会社の株式の51%を我々に約束します。イラン議会は1947年10月にこの約束を採決します。"
+ },
+ "te_late_start_north_refused": {
+  "en": "The promise of 1946 is void. The Soviet Union decides how to answer.",
+  "ja": "1946年の約束は無効になります。ソビエト連邦がどう応じるかを決めます。"
+ },
+ "te_late_start_northern_company": {
+  "en": "The Caspian Oil Company",
+  "ja": "カスピ海石油会社"
+ },
+ "te_late_start_northern_company_desc": {
+  "en": "We hold 51 shares in every hundred of a company that looks for oil in northern Iran.",
+  "ja": "イラン北部で石油を探す会社の株を、我々は100株のうち51株持っています。"
+ },
+ "te_late_start_oil_refused": {
+  "en": "Refused in Tehran",
+  "ja": "テヘランの拒絶"
+ },
+ "te_late_start_oil_refused_desc": {
+  "en": "We took our troops out of Iran for a promise of oil, and Iran's parliament broke it.",
+  "ja": "我々は石油の約束と引き換えにイランから軍を引き揚げましたが、イラン議会がその約束を破りました。"
  },
  "te_late_start_oil_tankers": {
   "en": "Tankers at Ras Tanura",
@@ -926,6 +1070,18 @@
  "te_late_start_order_in_india_desc": {
   "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
   "ja": "連盟は民衆に街頭へ出るよう呼びかけ、イギリス軍の大隊が彼らと国民会議派の間に立っています。"
+ },
+ "te_late_start_organizers_sent": {
+  "en": "Our people start unions along the Caspian. 3% of Iran's people become radicals.",
+  "ja": "我々の仲間がカスピ海沿岸で労働組合を作ります。イランの人口の3%が急進派になります。"
+ },
+ "te_late_start_own_survey": {
+  "en": "Our Own Drillers",
+  "ja": "自前の掘削班"
+ },
+ "te_late_start_own_survey_desc": {
+  "en": "Iranian engineers are looking for oil along the Caspian.",
+  "ja": "イランの技師がカスピ海沿岸で石油を探しています。"
  },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
@@ -994,6 +1150,14 @@
  "te_late_start_settlers_wanted_desc": {
   "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
   "ja": "政府はヨーロッパから来る家族の渡航費の一部を負担し、受け入れ先の国を待つ難民のいる収容所に係官を派遣している。"
+ },
+ "te_late_start_shared_north": {
+  "en": "The Joint Company in the North",
+  "ja": "北部の合弁会社"
+ },
+ "te_late_start_shared_north_desc": {
+  "en": "Soviet engineers and machines are at work along the Caspian, on Iranian land.",
+  "ja": "ソ連の技師と機械が、カスピ海沿岸のイランの土地で働いています。"
  },
  "te_late_start_spending_at_last": {
   "en": "Spending at Last",
@@ -1250,6 +1414,10 @@
  "te_late_start_trieste_stays": {
   "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
   "ja": "トリエステは引き続き我が国の統治下に置かれます。イタリアとユーゴスラビアは請求権を保持します。"
+ },
+ "te_late_start_troops_on_the_aras": {
+  "en": "Our divisions camp on the border. For two years Iran has:\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]",
+  "ja": "我が軍の師団が国境で野営します。イランは2年間次の効果を受けます：\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]"
  },
  "te_late_start_victorious_and_broke": {
   "en": "Victorious and Broke",
