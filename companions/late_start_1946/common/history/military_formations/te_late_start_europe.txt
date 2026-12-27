@@ -15,32 +15,32 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KHARKOV count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MINSK count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MINSK count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_MINSK count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MINSK count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MINSK count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MINSK count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MOSCOW count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MOSCOW count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_MOSCOW count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MOSCOW count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_MOSCOW count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MOSCOW count = 8 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MOSCOW count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_NIZHNY_NOVGOROD count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_NIZHNY_NOVGOROD count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_NIZHNY_NOVGOROD count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_NIZHNY_NOVGOROD count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIZHNY_NOVGOROD count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NIZHNY_NOVGOROD count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_PERM count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PERM count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_PERM count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PERM count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PERM count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PERM count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_PERM count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PERM count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PERM count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ROSTOV count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ROSTOV count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ROSTOV count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_ROSTOV count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ROSTOV count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ROSTOV count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ROSTOV count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_SAMARA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_SAMARA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_SAMARA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_SAMARA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SAMARA count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SAMARA count = 7 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SAMARA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_SARATOV count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_SARATOV count = 1 }
@@ -49,8 +49,9 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SARATOV count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_URAL count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_URAL count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_URAL count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_URAL count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_URAL count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_URAL count = 3 }
 			save_scope_as = te_late_start_RUS_0
 		}
 		create_character = { template = te_late_start_RUS_georgy_zhukov save_scope_as = te_late_start_RUS_0_commander }
@@ -80,8 +81,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MOSCOW count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MOSCOW count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ORYOL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ORYOL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ORYOL count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ORYOL count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ORYOL count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_RYAZAN count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_RYAZAN count = 1 }
@@ -106,16 +106,16 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TOMSK count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TOMSK count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_TULA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TULA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_TULA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TULA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TULA count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TULA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TVER count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TVER count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TVER count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_UFA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_UFA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_UFA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_UFA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_UFA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_YAROSLAVL count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_YAROSLAVL count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_YAROSLAVL count = 1 }
@@ -346,45 +346,45 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_western_europe
 			name = te_late_start_home_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_EAST_ANGLIA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_EAST_ANGLIA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_EAST_ANGLIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EAST_ANGLIA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EAST_ANGLIA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_HIGHLANDS count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HIGHLANDS count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_HOME_COUNTIES count = 9 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_HOME_COUNTIES count = 8 }
 			combat_unit = { type = unit_type:combat_unit_type_combined_arms_marines state_region = s:STATE_HOME_COUNTIES count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_HOME_COUNTIES count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_HOME_COUNTIES count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HOME_COUNTIES count = 11 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HOME_COUNTIES count = 12 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HOME_COUNTIES count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_LANCASHIRE count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_LANCASHIRE count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_LANCASHIRE count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_LANCASHIRE count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LANCASHIRE count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_LANCASHIRE count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_LANCASHIRE count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_LOWLANDS count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_LOWLANDS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_LOWLANDS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LOWLANDS count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LOWLANDS count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_LOWLANDS count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MIDLANDS count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MIDLANDS count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MIDLANDS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_MIDLANDS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MIDLANDS count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MIDLANDS count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MIDLANDS count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MIDLANDS count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ULSTER count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ULSTER count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ULSTER count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_WALES count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_WALES count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WALES count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_WALES count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_WALES count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_WEST_COUNTRY count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_WEST_COUNTRY count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_WEST_COUNTRY count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WEST_COUNTRY count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_YORKSHIRE count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_combined_arms_marines state_region = s:STATE_YORKSHIRE count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_YORKSHIRE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YORKSHIRE count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YORKSHIRE count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YORKSHIRE count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YORKSHIRE count = 2 }
 			save_scope_as = te_late_start_GBR_8
 		}
 		create_character = { template = te_late_start_GBR_viscount_alanbrooke save_scope_as = te_late_start_GBR_8_commander on_created = { te_late_start_lives_on = { DAYS = 6271 } } }

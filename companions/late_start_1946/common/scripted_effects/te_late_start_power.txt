@@ -1152,7 +1152,7 @@ te_late_start_power_on = {
 	s:STATE_ALABAMA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
-	s:STATE_MISSISSIPPI.region_state:USA ?= {
+	s:STATE_ARKANSAS.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
 	s:STATE_PUERTO_RICO.region_state:USA ?= {

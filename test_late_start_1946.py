@@ -869,6 +869,20 @@ class PeopleTest(unittest.TestCase):
             if tag == "RUS":        # enough for the main mod's combined arms bonuses
                 self.assertGreaterEqual(army[light], 0.05 * sum(army.values()), name)
 
+    def test_no_modern_army_opens_short_of_infantry(self):
+        """The main mod's minimum with Combined Arms is 40% infantry and marines; the engine wants half, heavy tanks included."""
+        for group in ("americas", "europe", "east_asia", "south_asia_pacific"):
+            for row in self.people.build_nations.read_rows("forces", group):
+                if row["kind"] != "army":
+                    continue
+                army = {}
+                for (_, unit), n in self.people.battalions(row).items():
+                    army[unit] = army.get(unit, 0) + n
+                foot = sum(n for unit, n in army.items() if "infantry" in unit or "marines" in unit)
+                total = sum(army.values())
+                self.assertGreaterEqual(foot, 0.4 * total, row["name"])
+                self.assertGreaterEqual(foot + army.get("combat_unit_type_heavy_tank", 0), 0.5 * total, row["name"])
+
     def test_mistakes_in_a_fleet(self):
         fleet = self.ARMY | {"kind": "fleet", "men": "", "mix": "", "raised": "", "ships": "fleet_carrier=1;escort=12"}
         self.assertEqual([], self.people.force_problems(fleet))
