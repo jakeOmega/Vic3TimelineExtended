@@ -13940,6 +13940,8 @@
  te_lum_offer_head_star:0 "Offer [Character.GetFullName] a Contract"
  te_lum_offer_sgui:0 "Make an Offer"
  te_lum_offer_tt:0 "#header [Character.GetCustom('te_lum_offer_head')]#!\nChance to accept: #v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).ScriptValue('te_lum_offer_chance')|0]%#!\n#v 50%#! to start, plus #v 2%#! for each point that we appeal to them more than home does (#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).ScriptValue('te_lum_appeal_offer')|0]#! against #v [Character.MakeScope.Var('te_lum_h_all').GetValue|0]#!). It is never below 5% or above 95%.\n\nIf they accept:\n[GetPlayer.GetCustom('te_lum_pay_line')]\n[Character.GetFullName] moves here: [Character.GetCustom('te_lum_effect_line')].\n\nIf they refuse, nothing is paid, and we cannot ask them again for five years."
+ te_lum_ours_header:0 "$te_lum_ours$: #v [Country.MakeScope.ScriptValue('te_lum_all_kinds')|0]#![Country.GetCustom('te_lum_ours_leaving_line')]"
+ te_lum_ours_leaving:0 " (#N Someone Is Leaving#!)"
  te_lum_ov_art_cap:0 "Artists: #v [Country.MakeScope.ScriptValue('te_lum_n_art_value')|0]#!"
  te_lum_ov_art_fig:0 "$building_group_bg_arts_throughput_add$"
  te_lum_ov_art_tt:0 "#header Artists#!\nEach artist who lives in a country gives it #P +5%#! $building_group_bg_arts_throughput_add$. One who is kept in by $law_closed_borders$ gives half. A [concept_te_world_prize] winner gives double."

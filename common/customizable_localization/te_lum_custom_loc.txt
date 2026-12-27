@@ -211,6 +211,20 @@ te_lum_field_line = {
 	}
 }
 
+# On the header of the list of ours, which may be folded: whether one is leaving.
+te_lum_ours_leaving_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_lum_alert }
+		localization_key = te_lum_ours_leaving
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+
 # How settled they are.
 # Where they come from, which a character without a home state cannot say.
 te_lum_kind_line = {
