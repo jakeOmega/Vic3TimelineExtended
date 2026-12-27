@@ -1419,7 +1419,7 @@ class ScriptTest(unittest.TestCase):
         """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
         script = "\n".join(self.text.values())
         calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
-        self.assertEqual(["austria", "bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        self.assertEqual(["bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
         # A button may bring a question back sooner (te_meaf46_raid_button)
         pulses = "\n".join(text for name, text in self.text.items() if "_buttons" not in str(name))
         for what, sent in calls:

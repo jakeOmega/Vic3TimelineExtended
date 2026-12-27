@@ -4,6 +4,7 @@
 on_monthly_pulse = {
 	on_actions = {
 		te_ecw_fifties_month
+		te_ecw_austria_pulse
 	}
 }
 
@@ -58,29 +59,10 @@ te_ecw_fifties_month = {
 			set_global_variable = te_ecw_sent_84
 			c:USA = { trigger_event = { id = te_ecw.84 days = 22 popup = yes } }
 		}
-
-		# Moscow invited the Austrian chancellor in April 1955. Two powers on good terms can settle it sooner
-		if = {
-			limit = {
-				OR = {
-					game_date < 1958.1.1
-					has_global_variable = te_late_start_refused_austria
-				}
-				NOT = { has_global_variable = te_ecw_sent_87 }
-				NOT = { has_global_variable = te_late_start_later_austria }
-				c:AUS ?= { te_ecw_austria_waits = yes }
-				te_ecw_powers_at_war = no
-				OR = {
-					game_date >= 1955.4.1
-					has_global_variable = te_late_start_refused_austria
-					AND = {
-						game_date >= 1947.6.1
-						te_ecw_is_calm = yes
-					}
-				}
-			}
-			set_global_variable = te_ecw_sent_87
-			c:RUS = { trigger_event = { id = te_ecw.87 days = 10 popup = yes } }
-		}
 	}
+}
+
+# No last date: the Soviet Union can stay as long as it likes
+te_ecw_austria_pulse = {
+	effect = { te_ecw_austria_month = yes }
 }

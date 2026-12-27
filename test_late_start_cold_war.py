@@ -189,6 +189,39 @@ class ColdWarTest(unittest.TestCase):
         self.assertIn("set_character_immortal = no",
                       self.text["effects"].split("te_ecw_stalin_rules_no_more = {")[1].split("\n}")[0])
 
+    def body(self, name: str) -> str:
+        return re.search(rf"^{name} = \{{(.*?)^\}}", self.all, re.M | re.S)[1]
+
+    def test_the_occupation_of_austria_ends_on_every_road(self):
+        """By each answer to the treaty, or without one as soon as Austria or a power drops out."""
+        ends = self.body("te_ecw_occupation_ends")
+        for left in ("te_ecw_four_powers", "te_ecw_still_occupied", "te_ecw_zone_in_austria", "te_ecw_road_to_vienna", "te_ecw_occupied"):
+            self.assertRegex(ends, rf"(NAME|remove_modifier) = {left}\b")
+        for tag in ("USA", "GBR", "RUS", "FRA"):
+            self.assertIn(f"te_ls_leave_treaties = {{ WITH = c:{tag} ARTICLE = military_access }}", ends)
+        options = re.findall(r"^\toption = \{(.*?)^\t\}", self.events["te_ecw.88"], re.M | re.S)
+        self.assertEqual(3, sum("te_ecw_occupation_ends = yes" in option for option in options))
+        self.assertIn("te_ecw_occupation_ends = yes", self.body("te_ecw_austria_month").split("else_if")[1])
+
+    def test_moscow_is_asked_about_austria_for_as_long_as_it_stays(self):
+        month = self.body("te_ecw_austria_month")
+        stays = self.body("te_ecw_stays_in_austria")
+        self.assertNotIn("game_date < 195", month)
+        self.assertIn("remove_global_variable = te_ecw_sent_87", stays)
+        self.assertIn("name = te_late_start_later_austria value = yes days = 730", stays)
+        self.assertIn("NOT = { has_global_variable = te_late_start_later_austria }", month)
+        self.assertIn("te_ecw_stays_in_austria = yes", self.events["te_ecw.87"])
+
+    def test_nato_asks_austria_only_once_it_may_join(self):
+        """What keeps it out of a bloc still counts on the day the modifier goes."""
+        self.assertIn("id = te_ecw.93 days = 2", self.events["te_ecw.88"])
+        self.assertNotIn("te_late_start_invite_to_nato", self.events["te_ecw.88"])
+
+    def test_the_texts_give_what_austria_pays(self):
+        rate = float(re.search(r"multiply = ([\d.]+)", self.body("te_ecw_zone_payment"))[1])
+        for modifier in ("te_ecw_four_powers", "te_ecw_zone_in_austria"):
+            self.assertIn(f"{rate:.1%} of Austria's yearly GDP", self.loc[f"{modifier}_desc"])
+
     def test_the_italian_vote_follows_the_campaign(self):
         real = self.front_wins("italy_american", "italy_soviet", "campaign ?= 1", "te_ecw_prague", "te_ecw_joined")
         alone = self.front_wins("campaign ?= 3")

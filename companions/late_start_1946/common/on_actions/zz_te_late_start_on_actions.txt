@@ -113,6 +113,7 @@ te_late_start_selfcheck_start = {
 		c:GUK ?= { te_ls_no_army = yes }
 		c:GFR ?= { te_ls_no_army = yes }
 		c:GSV ?= { te_ls_watch_germany = yes }
+		c:AUS ?= { te_ecw_occupation_begins = yes }
 		c:AST ?= { te_late_start_statute_of_westminster = yes }
 		c:CAN ?= { te_late_start_statute_of_westminster = yes }
 		c:NZL ?= { te_late_start_statute_of_westminster = yes }

@@ -292,6 +292,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
+| `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
@@ -322,6 +323,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **The occupation of Austria** (from December 27, unplayed). `TE_LATE_START Austria:` lines say when Moscow stays or the
+  occupation ends without a treaty. Does Austria's income still keep pace with the real one, does the AI leave within a few years of
+  Stalin's death, and do the four treaties of military access go when the occupation does?
 - **The truces after the war** (from December 27, unplayed). In January 1950 East and West Germany should still have theirs. A
   truce also ends covert work between the two, so the Soviet Union can't work against Italy or Finland, nor the United States
   against Hungary, Romania or Bulgaria, before September 1950: does the spying of those years look too thin?

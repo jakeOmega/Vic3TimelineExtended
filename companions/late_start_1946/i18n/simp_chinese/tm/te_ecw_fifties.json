@@ -624,12 +624,12 @@
   "zh": "我们不撤离任何地方。客气地告诉他们。"
  },
  "te_ecw.87.d": {
-  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
-  "zh": "自1945年以来，我们在奥地利东部一直驻有军队，其余地区则驻着美军、英军和法军。该国有自己的民选政府，希望我们大家都回家去。我们一直在开采它的石油、经营它的工厂。奥地利人说，如果我们撤走，他们会像瑞士人那样保持中立。这样，在德国和意大利的西方军队之间就会隔着两个中立国。我们还从来没有撤离过任何地方。"
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories, and the general staff says that the road there is its reason for keeping troops in Hungary and Romania. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "zh": "自1945年以来，我们在奥地利东部一直驻有军队，其余地区则驻着美军、英军和法军。该国有自己的民选政府，希望我们大家都回家去。我们一直在开采它的石油、经营它的工厂，总参谋部说，通往那里的道路正是它在匈牙利和罗马尼亚驻军的理由。奥地利人说，如果我们撤走，他们会像瑞士人那样保持中立。这样，在德国和意大利的西方军队之间就会隔着两个中立国。我们还从来没有撤离过任何地方。"
  },
  "te_ecw.87.d_again": {
-  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
-  "zh": "奥地利人又来了。两年前我们告诉他们，我军将继续驻留在他们国家的东部。他们的提议没有变：如果四国军队全部回国，奥地利将像瑞士人那样保持中立。外交部认为，在德国和意大利的西方军队之间有两个中立国，比一支驻军更有价值。总参谋部想保住通往维也纳的道路。总理说，不会有第三次来访了。"
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna.",
+  "zh": "奥地利人又来了。两年前我们告诉他们，我军将继续驻留在他们国家的东部。他们的提议没有变：如果四国军队全部回国，奥地利将像瑞士人那样保持中立。外交部认为，在德国和意大利的西方军队之间有两个中立国，比一支驻军更有价值。总参谋部想保住通往维也纳的道路。"
  },
  "te_ecw.87.f": {
   "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
@@ -690,6 +690,22 @@
  "te_ecw.91.t": {
   "en": "Four Divisions on the Rhine",
   "zh": "莱茵河上的四个师"
+ },
+ "te_ecw.94.a": {
+  "en": "Then we will speak for ourselves.",
+  "zh": "那我们就自己替自己说话。"
+ },
+ "te_ecw.94.d": {
+  "en": "The Allied Council, which watched over Austria for the four powers, has stopped meeting. The powers can no longer agree on who should answer for the country. Nobody has signed a treaty. Their troops are leaving all the same, and from now on our government decides alone where Austria stands.",
+  "zh": "代表四大国监管奥地利的盟国委员会已不再开会。各国对该由谁为这个国家负责再也无法达成一致。没有人签署条约。他们的军队还是要撤走，从今以后，奥地利的立场由我国政府独自决定。"
+ },
+ "te_ecw.94.f": {
+  "en": "\\\"They took the four flags down on Thursday and nobody came for them, so I folded them and put them in the linen cupboard. There were forty chairs, and the list says thirty-eight. One of the interpreters, the tall one, wanted to know where to hand in her pass. I said I didn't know. It had four stamps on it, one from each of them, and you needed all four to get up the stairs. She asked if I wanted it. I have it here. They told me to leave the heating on until somebody says otherwise.\\\"",
+  "zh": "“星期四他们把四面旗降了下来，没人来取，我就叠好放进了被单柜。椅子有四十把，清单上写的是三十八把。有个女翻译，高个子的那个，想知道通行证该交到哪里。我说我不知道。上面有四个章，一国一个，四个都齐了才能上楼梯。她问我要不要。现在就在我这儿。他们叫我把暖气开着，等有人另有吩咐再说。”"
+ },
+ "te_ecw.94.t": {
+  "en": "The Allied Council Closes",
+  "zh": "盟国委员会关门"
  },
  "te_ecw_abadan_lost": {
   "en": "The Refinery Lost",
@@ -818,6 +834,14 @@
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
   "zh": "我们的炸弹成功了，本国还很少有人知道。"
+ },
+ "te_ecw_four_powers": {
+  "en": "Four-Power Occupation",
+  "zh": "四国占领"
+ },
+ "te_ecw_four_powers_desc": {
+  "en": "American, British, French and Soviet troops occupy Austria. The Soviet Union runs the oilfields and many of the factories in its zone, and each month it takes 0.1% of Austria's yearly GDP.",
+  "zh": "美国、英国、法国和苏联的军队占领着奥地利。苏联经营着其占领区内的油田和许多工厂，每月拿走奥地利年度GDP的0.1%。"
  },
  "te_ecw_full_powers": {
   "en": "Full Powers",
@@ -1075,6 +1099,14 @@
   "en": "The defense budget has grown several times over.",
   "zh": "国防预算已增长了好几倍。"
  },
+ "te_ecw_road_to_vienna": {
+  "en": "The Road to Vienna",
+  "zh": "通往维也纳的道路"
+ },
+ "te_ecw_road_to_vienna_desc": {
+  "en": "The Soviet Union keeps troops along the road to its zone in Austria.",
+  "zh": "苏联在通往其奥地利占领区的道路沿线驻有军队。"
+ },
  "te_ecw_ruhr_held": {
   "en": "The Ruhr Under Control",
   "zh": "管制下的鲁尔"
@@ -1136,8 +1168,8 @@
   "zh": "吉普车上的四国兵"
  },
  "te_ecw_still_occupied_desc": {
-  "en": "Soldiers of four powers still patrol Vienna together.",
-  "zh": "四大国的士兵仍在维也纳联合巡逻。"
+  "en": "Moscow has refused to leave. Soldiers of four powers still patrol Vienna together.",
+  "zh": "莫斯科拒绝撤走。四大国的士兵仍在维也纳联合巡逻。"
  },
  "te_ecw_super": {
   "en": "The Super",
@@ -1171,6 +1203,10 @@
   "en": "Our tanks fired on a strike.",
   "zh": "我们的坦克向罢工者开了火。"
  },
+ "te_ecw_tt_austria_given_up": {
+  "en": "When the occupation ends, we lose Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it loses this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]",
+  "zh": "占领结束时，我们将失去奥地利每月的付款以及：\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\n如果我们领导一个国家集团，该集团将失去：\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]"
+ },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
   "zh": "我们不加入任何列强的集团。"
@@ -1180,8 +1216,8 @@
   "zh": "我们可以加入北约，也可以置身其外。"
  },
  "te_ecw_tt_austria_occupied": {
-  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
-  "zh": "在五年内，奥地利有：\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+  "en": "The occupation goes on. We keep Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it keeps this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nAustria still can't join a power bloc or an alliance. For two years it also has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\nWhile we stay, tension with the United States settles #b 5#! points higher. We will be asked again in about two years.",
+  "zh": "占领继续。我们保留奥地利每月的付款以及：\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\n如果我们领导一个国家集团，该集团保留：\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\n奥地利仍然不能加入国家集团或同盟。在两年内，它还有：\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\n只要我们留驻，与美国的紧张度就会稳定在高出#b 5#!点的水平。大约两年后，我们会再次被问及此事。"
  },
  "te_ecw_tt_austria_offer": {
   "en": "Austria is free to decide where it stands.",
@@ -1258,6 +1294,10 @@
  "te_ecw_tt_heir_malenkov": {
   "en": "Georgy Malenkov becomes our leader.",
   "zh": "格奥尔基·马林科夫成为我国领导人。"
+ },
+ "te_ecw_tt_occupation_ends": {
+  "en": "The occupation ends. We stop paying the Soviet Union each month. We may join power blocs and alliances again.",
+  "zh": "占领结束。我们不再每月向苏联付款。我们可以重新加入国家集团和同盟。"
  },
  "te_ecw_tt_oil_boycott": {
   "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
@@ -1462,5 +1502,13 @@
  "te_ecw_word_broken_desc": {
   "en": "We told Moscow that we would be neutral, and changed our minds.",
   "zh": "我们告诉莫斯科将保持中立，后来又改了主意。"
+ },
+ "te_ecw_zone_in_austria": {
+  "en": "The Soviet Zone of Austria",
+  "zh": "奥地利苏占区"
+ },
+ "te_ecw_zone_in_austria_desc": {
+  "en": "Our troops hold eastern Austria and its oilfields. Each month we take 0.1% of Austria's yearly GDP.",
+  "zh": "我军控制着奥地利东部及其油田。我们每月拿走奥地利年度GDP的0.1%。"
  }
 }

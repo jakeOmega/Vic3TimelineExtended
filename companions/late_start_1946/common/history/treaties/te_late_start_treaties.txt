@@ -412,6 +412,83 @@ TREATIES = {
 			}
 		}
 	}
+	# The control agreement of July 4, 1945 gave each of the four its zone. te_ecw_occupation_ends takes the four treaties away
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:USA
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:USA }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:GBR
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:RUS
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:FRA
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:FRA }
+			}
+		}
+	}
 	create_treaty = {
 		name = te_late_start_treaty_austrian_transit
 		first_country = c:ITA

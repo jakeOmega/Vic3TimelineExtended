@@ -1759,6 +1759,7 @@ te_ecw.87 = {
 			text = te_ecw_tt_austria_offer
 			c:AUS ?= { trigger_event = { id = te_ecw.88 days = 30 popup = yes } }
 		}
+		custom_tooltip = te_ecw_tt_austria_given_up
 		te_ecw_lower_tension = { BY = 10 }
 		if = {
 			limit = { exists = c:AUS }
@@ -1789,6 +1790,7 @@ te_ecw.87 = {
 			c:AUS ?= { add_modifier = { name = te_ecw_oil_for_moscow months = 120 } }
 			c:AUS ?= { trigger_event = { id = te_ecw.88 days = 30 popup = yes } }
 		}
+		custom_tooltip = te_ecw_tt_austria_given_up
 		te_ecw_lower_tension = { BY = 5 }
 		if = {
 			limit = { exists = c:AUS }
@@ -1808,15 +1810,8 @@ te_ecw.87 = {
 		name = te_ecw.87.c
 		custom_tooltip = {
 			text = te_ecw_tt_austria_occupied
-			c:AUS ?= {
-				if = {
-					limit = { has_modifier = te_ecw_still_occupied }
-					remove_modifier = te_ecw_still_occupied
-				}
-				add_modifier = { name = te_ecw_still_occupied months = 60 }
-			}
+			te_ecw_stays_in_austria = yes
 		}
-		te_late_start_ask_once_more = { WHAT = austria SENT = te_ecw_sent_87 }
 		te_ecw_raise_tension = { BY = 5 }
 		if = {
 			limit = { exists = c:AUS }
@@ -1856,17 +1851,13 @@ te_ecw.88 = {
 		te_ecw_austria_waits = yes
 	}
 
-	# From a first refusal two years ago (te_ecw.87)
-	immediate = {
-		if = {
-			limit = { has_modifier = te_ecw_still_occupied }
-			remove_modifier = te_ecw_still_occupied
-		}
-	}
-
 	option = {
 		name = te_ecw.88.a
 		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_occupation_ends
+			te_ecw_occupation_ends = yes
+		}
 		custom_tooltip = {
 			text = te_ecw_tt_austria_neutral
 			set_variable = te_ecw_neutral
@@ -1890,8 +1881,12 @@ te_ecw.88 = {
 			te_late_start_nato_stands = yes
 		}
 		custom_tooltip = {
+			text = te_ecw_tt_occupation_ends
+			te_ecw_occupation_ends = yes
+		}
+		custom_tooltip = {
 			text = te_ecw_tt_austria_west
-			te_late_start_invite_to_nato = { TAG = AUS }
+			trigger_event = { id = te_ecw.93 days = 2 }
 		}
 		te_ecw_raise_tension = { BY = 10 }
 		if = {
@@ -1908,6 +1903,10 @@ te_ecw.88 = {
 
 	option = {
 		name = te_ecw.88.c
+		custom_tooltip = {
+			text = te_ecw_tt_occupation_ends
+			te_ecw_occupation_ends = yes
+		}
 		custom_tooltip = te_ecw_tt_austria_no_word
 		if = {
 			limit = { exists = c:RUS }
@@ -2048,5 +2047,37 @@ te_ecw.91 = {
 				add = 6
 			}
 		}
+	}
+}
+
+# Austria, two days after it was freed: the modifier that kept it out of every bloc has gone by then
+te_ecw.93 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_late_start_invite_to_nato = { TAG = AUS }
+	}
+}
+
+# Austria: the occupation has ended with no treaty (te_ecw_austria_month)
+te_ecw.94 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.94.t
+	desc = te_ecw.94.d
+	flavor = te_ecw.94.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ecw.94.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_occupation_ends
 	}
 }

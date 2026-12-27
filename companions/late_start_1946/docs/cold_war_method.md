@@ -4,7 +4,7 @@ The war in Greece and the Truman Doctrine, the Marshall Plan, the Berlin blockad
 brief of December 24, 2026: plenty of events for the first five to ten years and the mod's systems after that, no
 railroading, sanity checks and alternatives throughout, journal entries where they fit.
 
-Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.92`): the first three chains in
+Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.94`): the first three chains in
 `te_ecw_*`, then the shorter quarrels in `te_ecw_quarrels_*`, Korea in
 `te_ecw_korea_*` and the last five chains in `te_ecw_fifties_*`. The header of each file in
 `common/scripted_effects/` lists its variables. `test_late_start_cold_war.py` checks that each event is
@@ -13,8 +13,8 @@ sent, each text exists, and that both contests below run as history did on the s
 ## How it holds together
 
 **Tension** (`te_ecw_tension`, 0 to 100, from 30 in February 1946) moves a point a month toward a level read from the game:
-30, less a quarter of US-Soviet relations, plus 10 for NATO, 20 for a blockade, 10 for armed partisans in Greece, 15 for war in Korea and 5 once
-both powers have the bomb. Choices move it by 5 to 20. Three things read it:
+30, less a quarter of US-Soviet relations, plus 10 for NATO, 20 for a blockade, 10 for armed partisans in Greece, 15 for war in Korea, 5 once
+both powers have the bomb and 5 while Moscow stays in Austria after being asked to leave. Choices move it by 5 to 20. Three things read it:
 
 - **NATO** (`te_late_start.10`) isn't offered while tension is below 25. It waits, up to the end of 1955.
 - **The AI** weighs harder answers more when it is high, and offers or accepts one neutral Germany (`te_late_start.6`, `.7`)
@@ -46,13 +46,13 @@ option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being o
 | Stalin's death (`.78` to `.80`) | March 1953 **while he is alive and rules**, and again each March if he recovers; or the month after he dies of anything else | he is overthrown (no event: he is somebody else's prisoner) |
 | The Berlin rising (`.81` to `.83`) | a hundred days after his death, whenever that was, from 1950, with East Germany a Soviet subject | each answer |
 | West Germany's army (`.84` to `.86`, `.91`) | October 1954 to 1957, West Germany still under the Occupation Statute. Without NATO the choice is an American pact or an unarmed Germany | The statute has ended, or there is one Germany |
-| Austria (`.87`, `.88`) | April 1955 to 1957, or any time from June 1947 while tension is below 25; Austria free, not Communist and not in NATO | each answer |
+| Austria (`.87`, `.88`, `.94`) | April 1955 or later, or any time from June 1947 while tension is below 25; Austria occupied, and the powers at peace | the treaty; or, without one, Austria is a subject, gone or Communist, is at war with either power, or either power is a subject or gone |
 
-**Asked once more.** Five refusals come back once, two years on, if the same checks still hold: Palestine
-(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`), West Germany's sovereignty (`.84`) and
-Austria (`.87`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
+**Asked once more.** Four refusals come back once, two years on, if the same checks still hold: Palestine
+(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`) and West Germany's sovereignty (`.84`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
 `te_late_start_settlements.txt` does it, and the second question ignores the last date in the table above. Two years is a
-choice, as is asking only twice.
+choice, as is asking only twice. Austria (`.87`) comes back every two years for as long as Moscow stays, since a final no
+would leave an occupation that nothing could end.
 
 A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
 and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's
@@ -124,7 +124,7 @@ refused (`.91`). Without NATO it can be freed with an American defensive pact, s
 
 - The coup in Iran, Beria and a neutral Germany are all possible for the AI, the last two rarely unless tension is low.
 - The Warsaw Pact is 10 cohesion and a modifier on the bloc that already exists, not a new bloc.
-- Austria's neutrality is a promise with a modifier. Nothing in the engine stops it from joining a bloc later.
+- Austria's neutrality is a promise with a modifier: 500 leverage resistance for ten years. Nothing stops it from joining a bloc after that.
 - The Soviet Union takes no land in the Straits quarrel: its worst outcome for Turkey is a treaty of military access.
 - A Czechoslovakia that turns the Communists out may be threatened with a play to change its government. The AI hardly ever
   does it.
@@ -152,6 +152,40 @@ Churchill's and Marshall's lines, which are quoted.
 - Whether `leave_power_bloc` frees Yugoslavia at once, so that `te_ecw.42` and `.43` find it outside.
 - Whether wells built again by effect belong to Iran (`late_start_iran_oil`), and whether the man chosen in `te_ecw.79` rules
   after `create_character` (`late_start_stalins_heir`).
+
+## Austria under four powers
+
+Asked for by the owner on December 27, 2026. Austria stays one country, as it was: one government, elected in November 1945, for all
+four zones. What the map can't show is `te_ecw_four_powers`, on Austria from the first day, and four treaties of military
+access. The global variable `te_ecw_occupied` is the occupation, and `te_ecw_austria_month` keeps it.
+
+**What Moscow gets, and what it gives up by leaving.** A player had no reason to refuse the treaty before: refusing cost
+relations and tension and brought nothing.
+
+| | While it stays | Once it leaves |
+|---|---|---|
+| Money | 0.1% of Austria's yearly GDP a month | nothing, or `te_ecw_austrian_oil` for ten years (`.87.b`) |
+| Oil | 3% on its own wells | nothing |
+| Eastern bloc | 5 cohesion | nothing |
+| NATO | Austria can't join | Austria may, though the AI hardly ever does |
+| Tension | 5 higher after a refusal, and 5 more at each | 10 lower (`.87.a`) or 5 (`.87.b`) |
+| Garrison | 1% on military goods | `te_ecw_leaves_austria`, two years |
+
+The Soviet works made not more than 5% of Austria's output and paid it no taxes, and about $1.07 billion of their profits went east in
+nine years. 1.2% of GDP a year is below that, because Austria's buildings were sized for its income of 1946. An Austria in default pays
+nothing. The cohesion stands for the peace treaties of 1947, which let the Soviet Union keep troops in Hungary and Romania to guard its
+lines to Austria. That ground went in May 1955, the month of the Warsaw Treaty (`te_ecw.86`, 10 cohesion).
+
+**No bloc, no alliance.** `country_disallow_aggressive_plays_bool` ends alliances and defensive pacts. Nothing in the
+game reads `country_cannot_join_power_bloc_bool`, so 1,000 leverage resistance does that work: joining, being invited and the
+treaty article all ask for leverage. West Germany's statute had the same gap and has the same line now. Script that joins a bloc
+doesn't ask, and NATO's invitation (`te_ecw.93`) comes two days after the modifier goes.
+
+Sources, read on December 27, 2026: [Allied-occupied Austria](https://en.wikipedia.org/wiki/Allied-occupied_Austria),
+[Administration for Soviet Property in Austria](https://en.wikipedia.org/wiki/Administration_for_Soviet_Property_in_Austria),
+[Austrian State Treaty](https://en.wikipedia.org/wiki/Austrian_State_Treaty) and, for the lines to Austria,
+[Military occupations by the Soviet Union](https://en.wikipedia.org/wiki/Military_occupations_by_the_Soviet_Union). The figures
+in the table are picks.
 
 ## Germany and the powers that beat it
 

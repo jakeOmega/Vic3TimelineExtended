@@ -624,12 +624,12 @@
   "ja": "我々は撤退などしない。丁重にそう伝えよ。"
  },
  "te_ecw.87.d": {
-  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
-  "ja": "我々は1945年以来、オーストリア東部に部隊を置いており、残りの地域にはアメリカ、イギリス、フランスがいます。この国は選挙で選ばれた自らの政府を持ち、その政府は我々全員に帰ってほしいと望んでいます。我々はその石油を汲み上げ、工場を動かしてきました。オーストリア側は、我々が去ればスイスのように中立を保つと言っています。そうなれば、ドイツとイタリアにいる西側の軍の間に、二つの中立国が横たわることになります。我々はこれまで、どこからも撤退したことがありません。"
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories, and the general staff says that the road there is its reason for keeping troops in Hungary and Romania. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "ja": "我々は1945年以来、オーストリア東部に部隊を置いており、残りの地域にはアメリカ、イギリス、フランスがいます。この国は選挙で選ばれた自らの政府を持ち、その政府は我々全員に帰ってほしいと望んでいます。我々はその石油を汲み上げ、工場を動かしてきました。参謀本部は、そこへ通じる道こそハンガリーとルーマニアに部隊を置く理由だと言っています。オーストリア側は、我々が去ればスイスのように中立を保つと言っています。そうなれば、ドイツとイタリアにいる西側の軍の間に、二つの中立国が横たわることになります。我々はこれまで、どこからも撤退したことがありません。"
  },
  "te_ecw.87.d_again": {
-  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
-  "ja": "オーストリア側がまた来ています。2年前、我々は部隊を同国の東部に残すと伝えました。彼らの提案は変わっていません。4か国の軍がすべて引き揚げれば、オーストリアはスイスのように中立を保つというものです。外務省は、ドイツとイタリアにいる西側の軍の間に二つの中立国があることは、駐留軍より価値があると考えています。参謀本部はウィーンへの道を確保しておきたがっています。首相は、三度目の訪問はないと言っています。"
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna.",
+  "ja": "オーストリア側がまた来ています。2年前、我々は部隊を同国の東部に残すと伝えました。彼らの提案は変わっていません。4か国の軍がすべて引き揚げれば、オーストリアはスイスのように中立を保つというものです。外務省は、ドイツとイタリアにいる西側の軍の間に二つの中立国があることは、駐留軍より価値があると考えています。参謀本部はウィーンへの道を確保しておきたがっています。"
  },
  "te_ecw.87.f": {
   "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
@@ -690,6 +690,22 @@
  "te_ecw.91.t": {
   "en": "Four Divisions on the Rhine",
   "ja": "ライン川の4個師団"
+ },
+ "te_ecw.94.a": {
+  "en": "Then we will speak for ourselves.",
+  "ja": "ならば自分たちの口で語ろう。"
+ },
+ "te_ecw.94.d": {
+  "en": "The Allied Council, which watched over Austria for the four powers, has stopped meeting. The powers can no longer agree on who should answer for the country. Nobody has signed a treaty. Their troops are leaving all the same, and from now on our government decides alone where Austria stands.",
+  "ja": "四大国に代わってオーストリアを監督してきた連合国理事会が、開かれなくなりました。この国に誰が責任を負うのか、四大国はもはや合意できません。条約には誰も署名していません。それでも各国の部隊は引き揚げつつあり、これからはオーストリアの立場を我が国の政府だけで決めます。"
+ },
+ "te_ecw.94.f": {
+  "en": "\\\"They took the four flags down on Thursday and nobody came for them, so I folded them and put them in the linen cupboard. There were forty chairs, and the list says thirty-eight. One of the interpreters, the tall one, wanted to know where to hand in her pass. I said I didn't know. It had four stamps on it, one from each of them, and you needed all four to get up the stairs. She asked if I wanted it. I have it here. They told me to leave the heating on until somebody says otherwise.\\\"",
+  "ja": "「木曜に旗を4本とも降ろしたのに、誰も取りに来ないから、畳んでリネン棚にしまっておいた。椅子は40脚あって、目録には38とある。通訳の一人、背の高い人が、通行証はどこに返せばいいのかと聞いてきた。知らないと答えた。判が四つ、それぞれの国のが一つずつ押してあって、四つそろわないと階段を上がれなかった。いりますか、とあの人は言った。ここに持っている。私は、誰かが別のことを言うまで暖房はつけておくようにと言われている」"
+ },
+ "te_ecw.94.t": {
+  "en": "The Allied Council Closes",
+  "ja": "連合国理事会の閉鎖"
  },
  "te_ecw_abadan_lost": {
   "en": "The Refinery Lost",
@@ -818,6 +834,14 @@
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
   "ja": "我が国の爆弾は成功しましたが、国内でもそれを知る者はまだわずかです。"
+ },
+ "te_ecw_four_powers": {
+  "en": "Four-Power Occupation",
+  "ja": "四か国占領"
+ },
+ "te_ecw_four_powers_desc": {
+  "en": "American, British, French and Soviet troops occupy Austria. The Soviet Union runs the oilfields and many of the factories in its zone, and each month it takes 0.1% of Austria's yearly GDP.",
+  "ja": "アメリカ、イギリス、フランス、ソ連の部隊がオーストリアを占領している。ソ連は自国の占領地区の油田と多くの工場を動かし、毎月オーストリアの年間GDPの0.1%を取り立てている。"
  },
  "te_ecw_full_powers": {
   "en": "Full Powers",
@@ -1075,6 +1099,14 @@
   "en": "The defense budget has grown several times over.",
   "ja": "国防予算は数倍に膨れ上がりました。"
  },
+ "te_ecw_road_to_vienna": {
+  "en": "The Road to Vienna",
+  "ja": "ウィーンへの道"
+ },
+ "te_ecw_road_to_vienna_desc": {
+  "en": "The Soviet Union keeps troops along the road to its zone in Austria.",
+  "ja": "ソ連は、オーストリアの自国占領地区へ通じる道沿いに部隊を置いている。"
+ },
  "te_ecw_ruhr_held": {
   "en": "The Ruhr Under Control",
   "ja": "管理下のルール"
@@ -1136,8 +1168,8 @@
   "ja": "ジープの四人"
  },
  "te_ecw_still_occupied_desc": {
-  "en": "Soldiers of four powers still patrol Vienna together.",
-  "ja": "四大国の兵士が今もそろってウィーンを巡回している。"
+  "en": "Moscow has refused to leave. Soldiers of four powers still patrol Vienna together.",
+  "ja": "モスクワは撤退を拒んだ。四大国の兵士が今もそろってウィーンを巡回している。"
  },
  "te_ecw_super": {
   "en": "The Super",
@@ -1171,6 +1203,10 @@
   "en": "Our tanks fired on a strike.",
   "ja": "我々の戦車がストライキに発砲した。"
  },
+ "te_ecw_tt_austria_given_up": {
+  "en": "When the occupation ends, we lose Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it loses this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]",
+  "ja": "占領が終わると、我々はオーストリアからの毎月の支払いと以下の効果を失います：\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\n我々が勢力ブロックを率いている場合、そのブロックは以下の効果を失います：\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]"
+ },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
   "ja": "列強のいかなる勢力ブロックにも加わりません。"
@@ -1180,8 +1216,8 @@
   "ja": "NATOに加盟することも、加盟しないこともできます。"
  },
  "te_ecw_tt_austria_occupied": {
-  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
-  "ja": "5年間、オーストリアに以下の効果があります：\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+  "en": "The occupation goes on. We keep Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it keeps this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nAustria still can't join a power bloc or an alliance. For two years it also has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\nWhile we stay, tension with the United States settles #b 5#! points higher. We will be asked again in about two years.",
+  "ja": "占領が続きます。我々はオーストリアからの毎月の支払いと以下の効果を維持します：\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\n我々が勢力ブロックを率いている場合、そのブロックは以下の効果を維持します：\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nオーストリアは引き続き勢力ブロックにも同盟にも加われません。さらに2年間、オーストリアに以下の効果があります：\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\n我々が留まる限り、アメリカとの緊張度は#b 5#!ポイント高い水準に落ち着きます。約2年後に再び問われます。"
  },
  "te_ecw_tt_austria_offer": {
   "en": "Austria is free to decide where it stands.",
@@ -1258,6 +1294,10 @@
  "te_ecw_tt_heir_malenkov": {
   "en": "Georgy Malenkov becomes our leader.",
   "ja": "ゲオルギー・マレンコフが我が国の指導者になります。"
+ },
+ "te_ecw_tt_occupation_ends": {
+  "en": "The occupation ends. We stop paying the Soviet Union each month. We may join power blocs and alliances again.",
+  "ja": "占領が終わります。ソ連への毎月の支払いがなくなります。再び勢力ブロックや同盟に加われるようになります。"
  },
  "te_ecw_tt_oil_boycott": {
   "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
@@ -1462,5 +1502,13 @@
  "te_ecw_word_broken_desc": {
   "en": "We told Moscow that we would be neutral, and changed our minds.",
   "ja": "我々はモスクワに中立を約束しておきながら、考えを変えた。"
+ },
+ "te_ecw_zone_in_austria": {
+  "en": "The Soviet Zone of Austria",
+  "ja": "オーストリアのソ連占領地区"
+ },
+ "te_ecw_zone_in_austria_desc": {
+  "en": "Our troops hold eastern Austria and its oilfields. Each month we take 0.1% of Austria's yearly GDP.",
+  "ja": "我が軍はオーストリア東部とその油田を押さえている。毎月、オーストリアの年間GDPの0.1%を取り立てている。"
  }
 }

@@ -156,11 +156,13 @@ te_late_start_defeated_country = {
 }
 
 # West Germany from its founding until America has decided about its army (te_ls_statute_begins, te_ls_statute_ends). The
-# Occupation Statute of 1949 kept disarmament, foreign affairs and atomic research for the three powers
+# Occupation Statute of 1949 kept disarmament, foreign affairs and atomic research for the three powers. Nothing in the game
+# reads country_cannot_join_power_bloc_bool: the leverage resistance is what keeps it out of a bloc
 te_ls_occupation_statute = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_disallow_aggressive_plays_bool = yes
 	country_cannot_join_power_bloc_bool = yes
+	country_leverage_resistance_add = 1000
 	country_nuclear_program_pause_bool = yes
 	state_conscription_rate_mult = -0.75
 }
