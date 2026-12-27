@@ -1104,7 +1104,7 @@ nuclear_strike_pm_restore = {
 }
 
 # Called from state scope with scope:curr_culture set (the persecuted minority).
-# Picks one foreign state (a country of their own nation first, then the highest pull: te_demog_rf_expulsion_pull; owner accepts
+# Picks one foreign state (their homeland in a country of their own nation first, then the highest pull: te_demog_rf_expulsion_pull; owner accepts
 # the culture, not closed-borders) and moves every matching pop in this state there.
 # Posts the violence_against_minorities notification once per state per yearly pulse.
 #

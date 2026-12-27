@@ -204,11 +204,21 @@ the doubles:
 - **Austria and Denmark** grew steadily: Austria from 7.0 to 15.2 million of GDP and Denmark from 7.7 to 20.4, with 4.35 million people.
 - **Arabia's** four wells and both oil articles lasted to the end.
 - **NATO** wasn't founded: the United States took one of the other two answers (3 chances in 23), so the hold on Market Unification hasn't been seen at work. The log names the answer now.
-- **Expelled Germans** still passed the zones by: 237,000 went to Luxembourg, which has the highest pull. `trigger_mass_migration` tries a country of their own nation first now.
+- **Expelled Germans** still passed the zones by: 237,000 went to Luxembourg, which has the highest pull (see game L).
 - **The flu pandemic** of vanilla (`plague.1`) broke out in late 1949 and reached 131 states by 1951, and in the worst the census read a life expectancy near zero (`demog_runaway`).
   It waits for 1957 now (`te_late_start_flu_may_come`).
 - **Iceland and Luxembourg** went bankrupt once each, in 1952 and 1950.
+- Incomes against America's in January 1955, as a ratio to the real 1946 figure: Britain 1.14, France 1.23, Italy 1.44, West Germany 1.41, Japan 0.94, the Soviet Union 0.87, Austria 0.85,
+  the Netherlands 1.02, Belgium 0.79, Switzerland 1.12, Norway 0.86, Hungary 0.83, India 0.98, Canada 1.13, Australia 1.09. Behind: Sweden 0.61, Denmark 0.63, Finland 0.48, Communist
+  China 0.64, the Dominican Republic 0.31, Arabia 0.35. Luxembourg (0.07) and Iceland (0.05) are far too poor from 1948 on in every one of these games.
+- **History:** the Communists won China in October 1948, Korea became one neutral country by event in April 1948, France left Vietnam in May 1949 and Algeria's war was still on at the end.
 - Not looked into: 2.1 million people left East Germany and 40,000 left Iceland during 1954.
+
+**The short game L** (build 041e72a2, the same day, to January 1949, no crash, 211 self-checks OK) checked the last two fixes:
+
+- **The flu** was held back in every save. That it may come from 1957 is unplayed.
+- **Expelled Germans**, 237,000 of them, still went to Luxembourg, though its rule now put a country of their own nation first: German is one of Luxembourg's own cultures. A state must be
+  their homeland as well now (`te_demog_rf_expulsion_pull`), unplayed. Look for "TE_INFO expulsion" with German people going to the zones. Hungarians went to Hungary, as they should.
 
 Still open after the twenty-fourth:
 

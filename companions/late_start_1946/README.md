@@ -12,8 +12,8 @@ lacks, so the build copies the English into the ten other languages every time. 
 commit another language's folder. Translations into six of them are in `i18n/`.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. More than thirty test games (December 23 to 25, 2026), nearly
-all played by the AI, ran without a crash, six of them to January 1956.
+events for the settlements that were still open and for NATO. More than thirty-five test games (December 23 to 27, 2026), nearly
+all played by the AI, ran without a crash, eleven of them to January 1956.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The

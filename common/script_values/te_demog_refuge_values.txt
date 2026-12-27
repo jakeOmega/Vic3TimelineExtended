@@ -92,12 +92,16 @@ te_demog_rf_welcome = {
 }
 
 # State scope: a state's place in the order for people of scope:curr_culture expelled from another country
-# (trigger_mass_migration): a country of their own nation before any other, then by its pull. Without the first, Germans
-# expelled from Poland in 1948 went to Luxembourg, the richest state open to them.
+# (trigger_mass_migration): their homeland in a country of their own nation before any other, then by its pull. Without
+# the first, Germans expelled from Poland in 1948 went to Luxembourg, the state open to them that pulled most. The nation
+# alone isn't enough, for German is one of Luxembourg's own cultures.
 te_demog_rf_expulsion_pull = {
 	value = migration_attraction_script_value
 	if = {
-		limit = { owner = { country_has_primary_culture = scope:curr_culture } }
+		limit = {
+			owner = { country_has_primary_culture = scope:curr_culture }
+			state_region = { is_homeland = scope:curr_culture }
+		}
 		add = 100000
 	}
 }

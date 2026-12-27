@@ -217,7 +217,7 @@ Several of the main mod's systems open with a history behind them.
 | Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free |
 
 The base game's journal entries and events about the nineteenth century are
-closed.
+closed. Its flu pandemic can't break out before 1957.
 
 ## How the dated events work
 
@@ -1059,6 +1059,9 @@ already have the technology for them:
 - the Balkan Federation
 - Germany, Italy and Yugoslavia
 
+It may not give its power bloc Market Unification either, which would put all of NATO in one
+market.
+
 Nor may it take in a whole country of its own nation, by a voluntary union or by a war
 to reunify the two. West Germany leaves Austria alone, for example.
 
@@ -1105,15 +1108,15 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played six test games to January 1956 without a crash. In the last three no great
-power fought another. Nobody has yet played it by hand for long. These things were off in one or more of the last three:
+The AI has played eleven test games to January 1956 without a crash. Nobody has yet
+played it by hand for long. These things were off in one or more of them:
 
-- The Communists lost China's civil war in every test game that had one and didn't end in a line. Their
-  armies now recruit much faster, which no game has shown yet. In the newest game the two sides formed one government.
-- Most countries fall behind the United States during the 1950s, when Western Europe should be catching up.
-  Small rich ones, such as Sweden and Switzerland, fall furthest.
-- Japan can grow far too rich on American-owned factories.
-- Iran may fail to take over its oil wells in 1951. That should be fixed, but no game has shown it yet.
+- Luxembourg and Iceland grow poor within two years and may go bankrupt.
+- Sweden, Denmark and Finland fall behind the United States during the 1950s. Most other countries of
+  Western Europe keep up with it.
+- The United States grows faster than it did in fact.
+- Germans expelled from Poland and Czechoslovakia crowded into Luxembourg. That should be fixed, but no game
+  has shown it yet.
 - Trieste had a civil war from 1951 that neither side could win. British troops now stay there until 1954,
   if Britain keeps the city.
 - Mongolia changed rulers too early.
@@ -1122,7 +1125,8 @@ power fought another. Nobody has yet played it by hand for long. These things we
 - Many ports stand empty, because every coastal state has one and trade needs fewer.
 - Many people are out of work in the first weeks of 1946, and hardly anybody is from 1948 on. In the
   United States and Italy that is fewer than there should be.
-- The economies of both Chinas stood still after 1948.
+- The economies of both Chinas hardly grew after 1948.
 
-The war in Algeria was still going on when the newest game ended. No test game has shown the demand that Germany give up Austria, or
-anything after January 1956.
+China's civil war has ended every way: in some games the Communists won it, in others the Nationalists did
+or it stopped at a line. The war in Algeria was still going on when the newest long game ended. No test
+game has shown the demand that Germany give up Austria, or anything after January 1956.

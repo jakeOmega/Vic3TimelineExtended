@@ -592,7 +592,8 @@ class TestFlight(unittest.TestCase):
 
     def test_the_expelled_go_to_their_own_nation_first(self):
         pull = _block(_text("common/script_values/te_demog_refuge_values.txt"), "te_demog_rf_expulsion_pull")
-        self.assertRegex(pull, r"country_has_primary_culture = scope:curr_culture \} \}\s*add = 100000")
+        self.assertRegex(pull, r"country_has_primary_culture = scope:curr_culture \}\s*"
+                               r"state_region = \{ is_homeland = scope:curr_culture \}\s*\}\s*add = 100000")
 
 
 class TestRebook(unittest.TestCase):
