@@ -392,7 +392,7 @@ a yellow Soft Power Full alert shows at the top of the screen once the stock has
 no room for another month's income, and a click on it opens this section.
 
 Soft Power pays for acts. Each lasts five years, and you can run one of each
-at a time. Acts aimed at a country are launched from that country's
+at a time; the section shows the months left before you can begin it again. Acts aimed at a country are launched from that country's
 diplomatic actions; their cost is the base below divided by your Reach into
 the target (a shared language makes them much cheaper), and 25% less where
 you have a Cultural Institute.
