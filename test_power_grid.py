@@ -672,6 +672,9 @@ class BalancingTest(unittest.TestCase):
         self.assertLess(self.price_at_ratio(lo), 0.95)
         self.assertIn("te_grid_chk_station_share_value >= 0.5", sender)
         above = _top_level(triggers, "te_grid_chk_price_above_base")
+        # Only once its markup is read: a monopoly's price was a false BROKEN (two games, 2026-12-27).
+        for check in (sender, above):
+            self.assertIn("has_variable = te_grid_price_markup", check)
         lo, hi = (float(x) for x in re.findall(r"te_grid_chk_now_ratio_value [<>]= ([\d.]+)", above))
         for x in (lo, hi):
             alternative = 1 + self.RANGE * (1 - x) / (self.FACTOR - 1)

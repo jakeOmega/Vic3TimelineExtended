@@ -581,7 +581,7 @@ te_demog_on_top_cause_scale = {
 # A walk under te_demog_k_rate_bare_min (less than one person at the curves' lowest, 80 births or 100 deaths a month per
 # 100,000) has nothing to fit M to, and leaves the terms as they are, as a seed does.
 # The census's guards (#1476): under Full, a state whose census's own figures are out of range
-# (te_demog_census_out_of_range: its people's sum wrapped or past half a billion, life expectancy under 5, a model rate
+# (te_demog_census_out_of_range: its people's sum wrapped or past half a billion, its own life expectancy under 5, a model rate
 # below 0, or known kills of a third or more of its people in the step's window, the local te_dg_kill_share that
 # te_demog_state_census sets) has its terms cleared (te_demog_rates_clear), so the engine's own rates run there, as under
 # Display only, rather than terms set from nonsense: Sindh's model death rate of -474 per 1,000 put its deaths term at

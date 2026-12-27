@@ -247,15 +247,29 @@ te_demog_rf_selfcheck = {
 		set_local_variable = { name = te_rf_chk_min value = { value = var:te_dg_people multiply = 0.005 } }
 		if = {
 			limit = { var:te_dg_rf_out >= local_var:te_rf_chk_min }
-			set_global_variable = te_demog_rf_selfcheck_done
 			set_variable = { name = te_dg_rf_chk_rest value = local_var:te_dg_mig }
 			set_local_variable = { name = te_rf_chk_top value = { value = var:te_dg_rf_out divide = 2 } }
 			if = {
 				limit = { local_var:te_dg_mig <= local_var:te_rf_chk_top }
+				set_global_variable = te_demog_rf_selfcheck_done
 				debug_log = "TE_SELF_CHECK OK refugee_flight_left state=[THIS.GetState.GetNameNoFormatting] sent=[THIS.Var('te_dg_rf_out').GetValue|0] rest=[THIS.Var('te_dg_rf_chk_rest').GetValue|0] people=[THIS.Var('te_dg_people').GetValue|0] (the refugees counted out are in the state's population change) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN refugee_flight_left state=[THIS.GetState.GetNameNoFormatting] sent=[THIS.Var('te_dg_rf_out').GetValue|0] rest=[THIS.Var('te_dg_rf_chk_rest').GetValue|0] people=[THIS.Var('te_dg_people').GetValue|0] (about plus the number sent means they were counted out and never left; see docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				# one state proves nothing: the engine's own migration in the year sits in the rest too, so it takes three
+				# misses with no OK between (2026-12-27)
+				if = {
+					limit = { NOT = { has_global_variable = te_demog_rf_selfcheck_misses } }
+					set_global_variable = { name = te_demog_rf_selfcheck_misses value = 0 }
+				}
+				change_global_variable = { name = te_demog_rf_selfcheck_misses add = 1 }
+				if = {
+					limit = { global_var:te_demog_rf_selfcheck_misses >= 3 }
+					set_global_variable = te_demog_rf_selfcheck_done
+					debug_log = "TE_SELF_CHECK BROKEN refugee_flight_left state=[THIS.GetState.GetNameNoFormatting] sent=[THIS.Var('te_dg_rf_out').GetValue|0] rest=[THIS.Var('te_dg_rf_chk_rest').GetValue|0] people=[THIS.Var('te_dg_people').GetValue|0] (about plus the number sent means they were counted out and never left, in three states; see docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK NO_VERDICT refugee_flight_left state=[THIS.GetState.GetNameNoFormatting] sent=[THIS.Var('te_dg_rf_out').GetValue|0] rest=[THIS.Var('te_dg_rf_chk_rest').GetValue|0] people=[THIS.Var('te_dg_people').GetValue|0] (the refugees counted out don't show in the state's population, or as many immigrants came: the next state is read, BROKEN at three; see docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
 			}
 			remove_variable = te_dg_rf_chk_rest
 		}

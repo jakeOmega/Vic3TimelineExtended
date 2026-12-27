@@ -58,3 +58,23 @@ ch_championed_movement = {
 	political_movement_radicalism_add = 0.05
 	political_movement_pop_attraction_mult = 0.2
 }
+
+# National Conversation, on the enactment it was called for: the multiplier is
+# the percentage points (ch_soft_power_conversation).
+ch_national_conversation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_law_enactment_success_add = 0.01
+}
+
+# Name a World Treasure, on the monument's state for good. The cultural pull is
+# script (ch_treasure_pull), counted wherever the state goes.
+ch_world_treasure = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_tourism_industry_throughput_add = 0.25
+}
+
+# Offer Mediation, on the mediator once the two make peace.
+ch_peacemaker = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}

@@ -3,8 +3,7 @@
 # See common/script_values/ch_soft_power_values.txt.
 # ============================================================================
 
-# Can the country take the act on itself $ACT$ (renaissance, rehabilitation,
-# rally)? Every condition is a custom_tooltip, for the button's hover.
+# Can the country take the act on itself $ACT$ (see ch_soft_power_act)? Every condition is a custom_tooltip, for the button's hover.
 ch_possible_soft_power_act = {
 	custom_tooltip = {
 		text = ch_act_$ACT$_cost_tt
@@ -52,6 +51,81 @@ ch_act_accord_extra = {
 		text = ch_act_mandate_room_tt
 		power_bloc ?= { num_mandates < ch_accord_mandate_max }
 	}
+}
+
+# Spread the Language: we speak the lingua franca, or the language of the power
+# that leads the world, which is the one that would take its place.
+ch_act_language_extra = {
+	custom_tooltip = {
+		text = ch_act_language_speaker_tt
+		OR = {
+			ch_speaks_lingua_franca = yes
+			AND = {
+				exists = global_var:ch_rank_1
+				OR = {
+					this = global_var:ch_rank_1
+					any_primary_culture = { shares_language_trait_with_any_primary_culture = global_var:ch_rank_1 }
+				}
+			}
+		}
+	}
+}
+
+ch_act_conversation_extra = {
+	custom_tooltip = {
+		text = ch_act_enacting_tt
+		enacting_any_law = yes
+	}
+}
+
+ch_act_treasure_extra = {
+	custom_tooltip = {
+		text = ch_act_monument_tt
+		any_scope_state = { ch_treasure_candidate = yes }
+	}
+}
+
+ch_act_campaign_extra = {
+	always = yes
+}
+
+# A state with a monument that is not a World Treasure yet. Scope: state.
+ch_treasure_candidate = {
+	state_has_building_group_levels = { type = bg_monuments value >= 1 }
+	NOT = { has_modifier = ch_world_treasure }
+	any_scope_building = {
+		is_building_group = bg_monuments
+		NOT = { is_building_type = building_power_bloc_statue }
+		level >= 1
+	}
+}
+
+# Is there anything for a campaign to move? $CAUSE$ is colonial or nuclear.
+ch_campaign_cause_open = {
+	ch_campaign_cause_open_$CAUSE$ = yes
+}
+
+ch_campaign_cause_open_colonial = {
+	custom_tooltip = {
+		text = ch_campaign_decol_on_tt
+		has_game_rule = decolonization_enabled
+	}
+}
+
+ch_campaign_cause_open_nuclear = {
+	custom_tooltip = {
+		text = ch_campaign_bomb_exists_tt
+		has_game_rule = nuclear_weapons_enabled
+		has_global_variable = nd_taboo
+	}
+}
+
+# Does our institute hide our operations in $TARGET$? The act's clock runs and
+# the institute stands. Scope: the operator country.
+ch_cover_in = {
+	has_variable = ch_act_cover_target
+	var:ch_act_cover_target ?= $TARGET$
+	has_diplomatic_pact = { who = $TARGET$ type = ch_cultural_institute_action is_initiator = yes }
 }
 
 # The conditions every act aimed at scope:target_country shares, in a

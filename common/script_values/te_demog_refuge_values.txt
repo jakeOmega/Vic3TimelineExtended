@@ -95,8 +95,23 @@ te_demog_rf_welcome = {
 # (trigger_mass_migration): their homeland in a country of their own nation before any other, then by its pull. Without
 # the first, Germans expelled from Poland in 1948 went to Luxembourg, the state open to them that pulled most. The nation
 # alone isn't enough, for German is one of Luxembourg's own cultures.
+# The pull is divided by 1 + 20 x the group (local te_dg_expelled) and the refugees taken in since the last census, over
+# the state's people: halved at a twentieth of them, as te_demog_rf_state_score's. A small state can still be chosen, but
+# only where it pulls many times as hard: Luxembourg's 330,000 people were sent groups of 73,000 to 587,000 (2026-12-27).
 te_demog_rf_expulsion_pull = {
 	value = migration_attraction_script_value
+	min = 0
+	divide = {
+		value = local_var:te_dg_expelled
+		min = 0
+		if = {
+			limit = { has_variable = te_dg_rf_i }
+			add = var:te_dg_rf_i
+		}
+		multiply = 20
+		divide = { value = state_population min = 1 }
+		add = 1
+	}
 	if = {
 		limit = {
 			owner = { country_has_primary_culture = scope:curr_culture }

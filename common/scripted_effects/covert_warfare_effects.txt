@@ -346,6 +346,12 @@ covert_op_refresh_detection = {
 					}
 				}
 			}
+			# Our Cultural Institute there, while it serves as cover.
+			set_variable = { name = iw_cover_staging value = 0 }
+			if = {
+				limit = { ch_cover_in = { TARGET = scope:iw_det_tgt } }
+				set_variable = { name = iw_cover_staging value = 1 }
+			}
 			set_variable = { name = iw_detect_staging value = covert_operation_detection_chance }
 			# The terms of that chance, for the row's breakdown (COV-5), from the
 			# same values covert_operation_detection_chance adds, so the table
@@ -353,6 +359,7 @@ covert_op_refresh_detection = {
 			set_variable = { name = iw_det_ci_staging value = target_counterintelligence_penalty }
 			set_variable = { name = iw_det_their_net_staging value = covert_net_catch_penalty }
 			set_variable = { name = iw_det_net_staging value = covert_net_detect_reduction }
+			set_variable = { name = iw_det_cover_staging value = ch_cover_detect_points }
 			set_variable = { name = iw_det_prio_staging value = covert_op_priority_detect_penalty }
 			set_variable = { name = iw_det_fund_staging value = covert_ops_funding_detection_reduction_display }
 			set_variable = { name = iw_det_tgt_fund_staging value = covert_target_funding_counter }
@@ -374,6 +381,7 @@ covert_op_refresh_detection = {
 		set_variable = { name = iw_det_ci value = scope:iw_operator.var:iw_det_ci_staging }
 		set_variable = { name = iw_det_their_net value = scope:iw_operator.var:iw_det_their_net_staging }
 		set_variable = { name = iw_det_net value = scope:iw_operator.var:iw_det_net_staging }
+		set_variable = { name = iw_det_cover value = scope:iw_operator.var:iw_det_cover_staging }
 		set_variable = { name = iw_det_prio value = scope:iw_operator.var:iw_det_prio_staging }
 		set_variable = { name = iw_det_fund value = scope:iw_operator.var:iw_det_fund_staging }
 		set_variable = { name = iw_det_tgt_fund value = scope:iw_operator.var:iw_det_tgt_fund_staging }
@@ -391,6 +399,8 @@ covert_op_refresh_detection = {
 		remove_variable = iw_det_ci_staging
 		remove_variable = iw_det_their_net_staging
 		remove_variable = iw_det_net_staging
+		remove_variable = iw_cover_staging
+		remove_variable = iw_det_cover_staging
 		remove_variable = iw_det_prio_staging
 		remove_variable = iw_det_fund_staging
 		remove_variable = iw_det_tgt_fund_staging
@@ -773,6 +783,17 @@ covert_refresh_priority_cost = {
 			else = {
 				scope:iw_cost_operator = {
 					set_variable = { name = iw_priority_cost_sum value = { value = var:iw_priority_cost_sum add = 1 } }
+				}
+			}
+			# An operation behind our Cultural Institute saves part of a share
+			# (the Soft Power act Institute as Cover).
+			if = {
+				limit = {
+					var:iw_target ?= { save_temporary_scope_as = iw_cost_target }
+					scope:iw_cost_operator = { ch_cover_in = { TARGET = scope:iw_cost_target } }
+				}
+				scope:iw_cost_operator = {
+					set_variable = { name = iw_priority_cost_sum value = { value = var:iw_priority_cost_sum subtract = ch_cover_upkeep_saving } }
 				}
 			}
 		}

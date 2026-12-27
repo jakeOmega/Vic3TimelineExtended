@@ -37,7 +37,7 @@ CHECK = "te_debug_demog_runaway_selfcheck"
 POP = 1_000_000.0
 EB0, ED0 = 475.0 * POP, 430.0 * POP     # the walk's bare births and deaths, a month x 100,000
 # the census's own figures at a sane step: Jiangxi's (test_demographics_runaway_check.SANE)
-IN_RANGE = {"te_dg_walk_pop": POP, "te_dg_e0": 40.0}
+IN_RANGE = {"te_dg_walk_pop": POP, "te_dg_e0_own": 40.0}
 
 
 def _refresh_engine(full=True, stepped=1.0, cbr=38.0, cdr=31.0, eb0=EB0, ed0=ED0, census=None, console=False,
@@ -191,19 +191,19 @@ class TestTheGuardInTheRefresh(unittest.TestCase):
     def test_sindhs_collapsed_life_table(self):
         """The 1923 save's figures: life expectancy 0.5 and a model death rate of -474 per 1,000. The deaths term went to
         its floor (the engine killed nobody); now the terms clear, and the engine's own rates run."""
-        eng = self.refresh(cbr=0.0, cdr=-473.61, census={"te_dg_walk_pop": 20e6, "te_dg_e0": 0.5})
+        eng = self.refresh(cbr=0.0, cdr=-473.61, census={"te_dg_walk_pop": 20e6, "te_dg_e0_own": 0.5})
         self.assert_cleared(eng, 2)
 
     def test_a_wrapped_sum(self):
         """East Bengal: the walk's people read below 0, and its bare sums with them. The refresh used to skip a walk
         under the bare minimum and leave last step's terms in force; now they come off."""
-        eng = self.refresh(eb0=-2.7e13, ed0=-2.4e13, census={"te_dg_walk_pop": -5.7e13, "te_dg_e0": 0.5})
+        eng = self.refresh(eb0=-2.7e13, ed0=-2.4e13, census={"te_dg_walk_pop": -5.7e13, "te_dg_e0_own": 0.5})
         self.assert_cleared(eng, 1)
 
     def test_half_a_billion(self):
-        eng = self.refresh(census={"te_dg_walk_pop": 5e8 + 1, "te_dg_e0": 40.0})
+        eng = self.refresh(census={"te_dg_walk_pop": 5e8 + 1, "te_dg_e0_own": 40.0})
         self.assert_cleared(eng, 1)
-        eng = self.refresh(census={"te_dg_walk_pop": 5e8, "te_dg_e0": 40.0})
+        eng = self.refresh(census={"te_dg_walk_pop": 5e8, "te_dg_e0_own": 40.0})
         self.assertNotIn("te_dg_rate_guard", eng.vars)
         self.assertIn("te_dg_mb", eng.vars)
 
@@ -213,12 +213,12 @@ class TestTheGuardInTheRefresh(unittest.TestCase):
                 self.assert_cleared(self.refresh(**kw), 3)
 
     def test_the_first_bound_that_holds(self):
-        eng = self.refresh(cdr=-473.61, census={"te_dg_walk_pop": 1.19e9, "te_dg_e0": 0.5})
+        eng = self.refresh(cdr=-473.61, census={"te_dg_walk_pop": 1.19e9, "te_dg_e0_own": 0.5})
         self.assert_cleared(eng, 1)
 
     def test_a_seed_out_of_range_clears_too(self):
         """A seed leaves in-range terms as they were; out of range they come off as at a step."""
-        eng = _refresh_engine(stepped=0.0, census={"te_dg_walk_pop": POP, "te_dg_e0": 0.5})
+        eng = _refresh_engine(stepped=0.0, census={"te_dg_walk_pop": POP, "te_dg_e0_own": 0.5})
         del eng.vars["te_dg_cbr_model"], eng.vars["te_dg_cdr_model"]
         _terms_in_force(eng)
         eng.call("te_demog_rates_refresh")
@@ -236,17 +236,26 @@ class TestTheGuardInTheRefresh(unittest.TestCase):
         self.assertNotIn("te_dg_rate_guard", eng.vars)
         self.assertIn("te_dg_mb", eng.vars)
 
+    def test_a_deadly_flu_keeps_the_terms(self):
+        """The year's life expectancy counts the deaths on top; the guard reads the model's own, stored before them
+        (2026-12-27: vanilla's flu had cleared the terms of 38 sane states)."""
+        eng = self.refresh(census={"te_dg_walk_pop": POP, "te_dg_e0": 1.0, "te_dg_e0_own": 33.0})
+        self.assertNotIn("te_dg_rate_guard", eng.vars)
+        self.assertIn("te_dg_mb", eng.vars)
+        prepare = _block(_text(ROOT / "common/scripted_effects/te_demog_effects.txt"), "te_demog_prepare")
+        self.assertLess(prepare.index("te_demog_life_table = yes"), prepare.index("name = te_dg_e0_own value = var:te_dg_e0"))
+
     def test_the_census_takes_over_again_once_back_in_range(self):
-        eng = self.refresh(census={"te_dg_walk_pop": POP, "te_dg_e0": 0.5})
+        eng = self.refresh(census={"te_dg_walk_pop": POP, "te_dg_e0_own": 0.5})
         self.assertEqual(eng.vars["te_dg_rate_guard"], 2)
-        eng.vars["te_dg_e0"] = 30.0
+        eng.vars["te_dg_e0_own"] = 30.0
         eng.call("te_demog_rates_refresh")
         self.assertNotIn("te_dg_rate_guard", eng.vars)
         self.assertIn("te_dg_mb", eng.vars)
         self.assertTrue(eng.modifiers)
 
     def test_outside_full_the_verdict_goes(self):
-        eng = _refresh_engine(full=False, census={"te_dg_walk_pop": POP, "te_dg_e0": 0.5})
+        eng = _refresh_engine(full=False, census={"te_dg_walk_pop": POP, "te_dg_e0_own": 0.5})
         eng.vars["te_dg_rate_guard"] = 2.0
         eng.call("te_demog_rates_refresh")
         self.assertNotIn("te_dg_rate_guard", eng.vars)
@@ -264,7 +273,7 @@ class TestTheGuardInTheRefresh(unittest.TestCase):
                 self.assertIn("te_dg_mb", eng.vars)
 
     def test_the_kills_guard_comes_last(self):
-        eng = self.refresh(kill_share=0.9, census={"te_dg_walk_pop": POP, "te_dg_e0": 0.5})
+        eng = self.refresh(kill_share=0.9, census={"te_dg_walk_pop": POP, "te_dg_e0_own": 0.5})
         self.assert_cleared(eng, 2)
         self.assert_cleared(self.refresh(kill_share=0.9, cdr=-0.5), 3)
 
@@ -373,7 +382,7 @@ class TestTheTripwireSeesAGuardedState(unittest.TestCase):
         self.assertEqual(eng.vars["te_dg_chk_runaway"], 8)
         self.assertEqual(len(lines), 1)
         # a small state's short life table too: its rates say nothing on their own, but the guard held
-        small = {**self.guarded(SANE, 2), "te_dg_walk_pop": 9_000.0, "te_dg_walk_pop_prev": 9_100.0, "te_dg_e0": 0.5}
+        small = {**self.guarded(SANE, 2), "te_dg_walk_pop": 9_000.0, "te_dg_walk_pop_prev": 9_100.0, "te_dg_e0_own": 0.5}
         eng, lines = self.tripwire(small)
         self.assertEqual(eng.vars["te_dg_chk_runaway"], 8)
 
@@ -388,7 +397,7 @@ class TestTheTripwireSeesAGuardedState(unittest.TestCase):
         self.assertEqual(lines, [])
 
     def test_the_kills_guard_with_another_sign_prints_its_code(self):
-        state = {**self.guarded(SANE, 4), "te_dg_e0": 0.5}
+        state = {**self.guarded(SANE, 4), "te_dg_e0_own": 0.5}
         eng, lines = self.tripwire(state)
         self.assertEqual(eng.vars["te_dg_chk_runaway"], 4)
         self.assertEqual(len(lines), 1)

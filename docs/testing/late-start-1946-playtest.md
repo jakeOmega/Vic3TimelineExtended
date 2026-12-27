@@ -189,7 +189,7 @@ the doubles:
 - **Canada** had 15.3 million people in 1955 (about right) and Australia 10.0 million (a million over).
 - **Britain** lost its steel, engines, chemicals and cars: on December 31, 1946 its economic system became Extraction Economy, which vanilla keeps to subjects.
   The second answer to the mines event (`te_amer46.56`, 5 chances in 28) enacted Factory Councils, which Interventionism forbids, and the main mod's law sweep put that law in its place.
-  The answer no longer changes a law, nor does Bolivia's (`te_amer46.19`), and the sweep keeps the law to subjects (`ENACTMENT_GATES`, `gen_law_consistency.py`).
+  The answer no longer changes a law, nor does Bolivia's (`te_amer46.19`), and the sweep never hands the law out (`NEVER_REPLACEMENT`, `gen_law_consistency.py`).
 - **NATO became one market.** Nine days after its founding the AI gave it Market Unification: 27 countries shared America's market by July 1949 and 49 by 1955, against one to three in
   G, H and I. So about 800,000 Danes left, mostly for Belgium, and Austria, outside it, stopped trading and lost two thirds of its GDP. J's figures after April 1949 don't compare with the
   other games'. No AI may take that principle before 1966 now (`te_ai_may_unify_markets`).

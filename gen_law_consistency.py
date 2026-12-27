@@ -292,18 +292,6 @@ VARIANT_CANDIDATE_GATES = {
     "law_colonial_administration": ["country_is_colonial_or_company = yes"],
 }
 
-# ── Enactment gates ─────────────────────────────────────────────────────────
-#
-# activate_law ignores a law's `can_enact` as it ignores its technologies, so a
-# standard law that vanilla keeps to one kind of country needs that condition
-# as a gate, or the walk hands it to anybody. Extraction Economy is for
-# subjects, and it dismantles the holder's heavy industry: a great power given
-# it lost its steel, chemicals, engines and cars at once.
-# Source-of-truth: vanilla `can_enact` blocks in common/laws/*.txt.
-ENACTMENT_GATES = {
-    "law_extraction_economy": ["is_subject = yes"],
-}
-
 # ── Carrier laws ─────────────────────────────────────────────────────────────
 #
 # Carrier laws exist only to hold amendments (the tax-code probe harness's debug
@@ -317,8 +305,11 @@ CARRIER_LAW_DENYLIST = {"law_te_probe_carrier", "law_te_tax_code"}
 
 # Real laws the sweep never hands out, though it still moves a country off them when they turn invalid. Confessional
 # Citizenship is meant to be rare (owner, 2026-12-23), and most groups oppose it, but its progressiveness ties it with
-# Subjecthood and Proprietary Citizenship, so a country losing either was given it.
-NEVER_REPLACEMENT = {"law_confessional_citizenship"}
+# Subjecthood and Proprietary Citizenship, so a country losing either was given it. Extraction Economy and Industry
+# Banned remove the holder's steel, chemicals, engines and cars as they activate. They sit first beside Traditionalism,
+# and vanilla keeps Extraction Economy to subjects (its `can_enact`, which activate_law ignores): Britain lost its steel
+# to it at a stroke, and so did Haiti (two games from 1946, 2026-12-27).
+NEVER_REPLACEMENT = {"law_confessional_citizenship", "law_extraction_economy", "law_industry_banned"}
 
 OUTPUT_PATH = os.path.join(
     mod_path, "common", "scripted_effects", "extra_law_consistency_generated.txt"
@@ -719,11 +710,12 @@ def _validity_clause(law_id, law, indent):
 
     For variants with an entry in VARIANT_CANDIDATE_GATES, the gate clauses
     are prepended so the candidate only fires for the country/condition the
-    variant is flavored for. A law in ENACTMENT_GATES gets its gate likewise.
+    variant is flavored for.
     """
     lines = []
-    for gates in (VARIANT_CANDIDATE_GATES, ENACTMENT_GATES):
-        for gate_line in gates.get(law_id, []):
+    gate = VARIANT_CANDIDATE_GATES.get(law_id)
+    if gate:
+        for gate_line in gate:
             lines.append(f"{indent}{gate_line}")
     if law["unlocking_laws"]:
         body = "\n".join(

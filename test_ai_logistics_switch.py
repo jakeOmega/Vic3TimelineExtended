@@ -60,6 +60,15 @@ class LogisticsSwitchTest(unittest.TestCase):
         self.assertLess(churn.index("max = var:te_mil_naval_last_removed"),
                         churn.index("name = te_mil_naval_last_removed value"))
 
+    def test_a_country_that_builds_the_trim_back_is_left_alone(self):
+        # 112 of 204 trimmed levels were built back in seven countries by 1953: five years off after such a trim.
+        trim = " ".join(block(text(HOOK), "te_mil_naval_trim").split())
+        back_off = ("limit = { var:te_mil_naval_rebuilt >= local_var:te_mil_trim_half } "
+                    "set_variable = { name = te_mil_naval_trim_cooldown days = 1825 }")
+        self.assertIn("name = te_mil_trim_half value = { value = var:te_mil_naval_last_removed divide = 2 }", trim)
+        self.assertLess(trim.index("name = te_mil_naval_trim_cooldown days = 90"), trim.index(back_off))
+        self.assertLess(trim.index(back_off), trim.index("name = te_mil_naval_last_removed value"))
+
 
 if __name__ == "__main__":
     unittest.main()
