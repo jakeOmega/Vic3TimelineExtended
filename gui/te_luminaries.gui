@@ -562,6 +562,46 @@ types te_luminaries_types
 					}
 				}
 			}
+			### Above the list, so a long one can't push them off the screen (owner, 2026-12-27).
+			### Never for an observer or another country's page: the window is the player's.
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+
+				widget = {
+					size = { 480 42 }
+
+					button = {
+						using = default_button_action
+						size = { 234 34 }
+						parentanchor = left|vcenter
+						tooltip = "te_lum_find_tt"
+						onclick = "[GetVariableSystem.Set('te_popup', 'luminaries')]"
+
+						textbox = {
+							size = { 100% 100% }
+							align = center|nobaseline
+							using = te_nation_fontsize_row
+							text = "te_lum_find"
+						}
+					}
+					button = {
+						using = default_button_action
+						size = { 234 34 }
+						parentanchor = right|vcenter
+						tooltip = "te_we_open_tt"
+						onclick = "[GetVariableSystem.Clear('te_we_page')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'world_events')]"
+
+						textbox = {
+							size = { 100% 100% }
+							align = center|nobaseline
+							using = te_nation_fontsize_row
+							text = "te_we_open"
+						}
+					}
+				}
+			}
 			### Ours: open until closed (te_lum_ours_closed), so a country with many can fold them away.
 			te_nation_subheader = {
 				visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_lum_mine') )]"
@@ -674,46 +714,6 @@ types te_luminaries_types
 					item = {
 						te_lum_card = {
 							datacontext = "[Scope.GetCharacter]"
-						}
-					}
-				}
-			}
-			### Never for an observer or another country's page: the window is the player's.
-			flowcontainer = {
-				using = te_own_country_only
-				direction = vertical
-
-				### A slot of a fixed size, so cards that grow above it push it down (gotcha #52).
-				widget = {
-					size = { 480 42 }
-
-					button = {
-						using = default_button_action
-						size = { 234 34 }
-						parentanchor = left|vcenter
-						tooltip = "te_lum_find_tt"
-						onclick = "[GetVariableSystem.Set('te_popup', 'luminaries')]"
-
-						textbox = {
-							size = { 100% 100% }
-							align = center|nobaseline
-							using = te_nation_fontsize_row
-							text = "te_lum_find"
-						}
-					}
-					button = {
-						using = default_button_action
-						size = { 234 34 }
-						parentanchor = right|vcenter
-						tooltip = "te_we_open_tt"
-						onclick = "[GetVariableSystem.Clear('te_we_page')]"
-						onclick = "[GetVariableSystem.Set('te_popup', 'world_events')]"
-
-						textbox = {
-							size = { 100% 100% }
-							align = center|nobaseline
-							using = te_nation_fontsize_row
-							text = "te_we_open"
 						}
 					}
 				}

@@ -483,6 +483,17 @@ class TestPublicBonus(unittest.TestCase):
             for v in set(fields.values()):
                 self.assertIn(f"#G {v * 100:+g}%#!", line)
 
+    def test_the_stars_hover_gives_the_effect_in_force(self):
+        """The share held times the modifier's own figure, a line for each effect."""
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for a, fields in self.FULL.items():
+            line = re.search(rf"(?m)^ te_demog_sk_star_{a}:0 .*$", loc).group(0)
+            shown = re.findall(rf"Multiply_CFixedPoint\( Country\.MakeScope\.Var\('te_dg_skb_{a}'\)\.GetValue, "
+                               r"'\(CFixedPoint\)([-\d.]+)' \)", line)
+            self.assertEqual({float(v) for v in shown}, set(fields.values()), a)
+            for v in set(fields.values()):
+                self.assertIn(f"{v * 100:+g}%", line.split("of the full")[1])
+
     def test_starts_at_one_and_is_full_at_four(self):
         self.assertEqual([self.share([(s, 1)]) for s in (0.5, 1, 2.5, 4, 9)], [0, 0, 0.5, 1, 1])
         self.assertAlmostEqual(self.share([(9, 100), (0.2, 300)]), 0.25)     # a brilliant capital, a neglected country

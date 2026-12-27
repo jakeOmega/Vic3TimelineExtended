@@ -681,6 +681,18 @@ class SkillsSectionTest(unittest.TestCase):
                                      rf"{scope}\.MakeScope\.Var\('te_dg_sk_{skill}'\)\.GetValue \) \), "
                                      rf"'\(CFixedPoint\)0\.01' \), '\w+_av_{skill}', '\w+_now_{skill}'")
 
+    def test_a_star_marks_each_skill_of_the_country_that_gives_a_bonus(self):
+        """The country's bonuses (te_demog_sk_public_<skill>): the state panel has none to mark."""
+        for scope, body in self.hosts.items():
+            for skill, cell in zip(SKILLS, _instances(body, "te_demog_sk_cell")):
+                with self.subTest(scope=scope, skill=skill):
+                    if scope == "State":
+                        self.assertNotIn("te_demog_sk_star", cell)
+                        continue
+                    star = _override(cell, "star")
+                    self.assertIn(f"Var('te_dg_skb_{skill}').GetValue, '(CFixedPoint)0.02' )", star)
+                    self.assertIn(f'tooltip = "te_demog_sk_star_{skill}"', star)
+
     def test_each_profession_stands_in_its_strata_with_its_heaviest_skills(self):
         for scope, body in self.hosts.items():
             groups = re.split(r'text = "POP_(\w+)_STRATA"', body)[1:]
