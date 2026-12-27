@@ -36,3 +36,14 @@ te_late_start_call_for_settlers = {
 		add_modifier = { name = te_late_start_settlers_wanted months = 180 is_decaying = yes }
 	}
 }
+
+# A day in: two treasuries too small for a government of the game's size. American airmen spent their pay in Iceland, and Belgium and
+# Luxembourg, one customs area since 1922, shared what its customs brought in
+te_late_start_pay_small_states = {
+	c:ICL ?= {
+		add_modifier = { name = te_late_start_base_dollars years = 20 }
+	}
+	c:LUX ?= {
+		add_modifier = { name = te_late_start_customs_share years = 20 }
+	}
+}

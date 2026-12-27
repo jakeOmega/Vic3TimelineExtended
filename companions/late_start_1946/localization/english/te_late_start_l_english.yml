@@ -301,3 +301,7 @@
  te_late_start_settlers_wanted_desc:0 "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to."
  te_late_start_oil_tankers:0 "Tankers at Ras Tanura"
  te_late_start_oil_tankers_desc:0 "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States."
+ te_late_start_base_dollars:0 "Dollars from the Air Base"
+ te_late_start_base_dollars_desc:0 "American airmen and builders at Keflavík spend their pay here, and the treasury takes its part."
+ te_late_start_customs_share:0 "A Share of the Customs"
+ te_late_start_customs_share_desc:0 "Belgium and Luxembourg have been one customs area since 1922, and Luxembourg gets its share of the duties collected at Antwerp."

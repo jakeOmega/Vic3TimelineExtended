@@ -21,3 +21,16 @@ te_late_start_settlers_wanted = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_migration_pull_mult = 0.5
 }
+
+# On Iceland and Luxembourg for twenty years (te_late_start_pay_small_states). In the third long game of December 27, 2026 both lost
+# money from the first week, mostly on paper and telephones for two levels of offices: Iceland took in 1,900 a week in April 1946 and
+# spent 3,800, Luxembourg 2,900 and 6,300. Both went bankrupt again and again
+te_late_start_base_dollars = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 2000
+}
+
+te_late_start_customs_share = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 3000
+}

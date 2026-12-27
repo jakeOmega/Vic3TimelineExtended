@@ -306,6 +306,7 @@ te_late_start.4 = {
 
 	option = {
 		name = te_late_start.4.b
+		hidden_effect = { debug_log = "TE_LATE_START India dominion [TimeKeeper.GetCurrentDate.GetString]" }
 		custom_tooltip = te_late_start_india_dominion
 		c:HND = {
 			change_subject_type = subject_type_dominion
@@ -321,6 +322,7 @@ te_late_start.4 = {
 
 	option = {
 		name = te_late_start.4.c
+		hidden_effect = { debug_log = "TE_LATE_START India put off [TimeKeeper.GetCurrentDate.GetString]" }
 		custom_tooltip = te_late_start_india_wait
 		# The question comes back in a year. In the twentieth test game a refusal counted as an answer, and a month later the
 		# AI's yearly review of its colonies freed India whole

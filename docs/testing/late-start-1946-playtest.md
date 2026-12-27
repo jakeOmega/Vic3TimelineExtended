@@ -168,6 +168,20 @@ the doubles:
 - **Arabia's wells** closed: its trade center could sell a quarter of their oil. Its trades now carry twice as much (`te_late_start_oil_tankers`).
 - Germans expelled from Czechoslovakia and Poland all went to Luxembourg, 103,000 in November 1948: the main mod sends each group to one state, whatever its size. Not changed here.
 
+**The long game I** (build 83168230, the same day, to January 1956, no crash, 257 self-checks OK) played the second round:
+
+- **Free trade works.** The trade centers of Denmark, Belgium, the Netherlands, Norway, Sweden and Switzerland still had their staff and money in 1955, and Switzerland reached 0.90 of its
+  real place. Finland, without free trade, faded again (0.40), so it has it now too.
+- **No treaty gave construction**, and the Dominican Republic stayed solvent (1.08).
+- **Settlers overshot:** Canada took in 3.25 million and Australia 2.06 million. The mass-migration half is gone and the pull is 0.5.
+- **America** grew 67% a head from 1948 to 1955. Its investment is now about a sixth of GDP at the end and its firms own 616 levels abroad, not 2,169, but holding investment back doesn't slow
+  it: small farmers moving into jobs and new technology do that. Left as it is.
+- **Arabia's wells** closed again. The United States now buys half their oil by treaty and pays for it (`te_late_start_treaty_arabian_oil`).
+- **Iceland and Luxembourg** went bankrupt again and again: two levels of offices buy more paper and telephones than they raise in taxes. Each has a yearly income now
+  (`te_late_start_base_dollars`, `te_late_start_customs_share`). Luxembourg's steel mill still can't pay for its coal and iron.
+- **India** became a dominion again, whole, on 2 chances in 23. The partition's weight is 40 now, not 20.
+- **Bolivia's** revolution of 1952 put a group in revolt into government, an error in the log. `te_amer46_joins` skips one now.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72

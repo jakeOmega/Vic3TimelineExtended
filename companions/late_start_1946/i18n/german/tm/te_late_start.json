@@ -635,6 +635,14 @@
   "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
   "de": "Man wird uns in etwa zwei Jahren noch einmal fragen, falls das betreffende Land dann noch dort steht, wo es heute steht. Diese Antwort ist dann endgültig."
  },
+ "te_late_start_base_dollars": {
+  "en": "Dollars from the Air Base",
+  "de": "Dollars vom Luftstützpunkt"
+ },
+ "te_late_start_base_dollars_desc": {
+  "en": "American airmen and builders at Keflavík spend their pay here, and the treasury takes its part.",
+  "de": "Amerikanische Flieger und Bauarbeiter geben in Keflavík ihren Sold aus, und die Staatskasse bekommt ihren Teil."
+ },
  "te_late_start_bloc_commonwealth": {
   "en": "The British Commonwealth",
   "de": "Britisches Commonwealth"
@@ -658,6 +666,14 @@
  "te_late_start_caspian_garrison_desc": {
   "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
   "de": "Unsere Garnison ist über den im Vertrag genannten Termin hinaus in Nordiran geblieben."
+ },
+ "te_late_start_customs_share": {
+  "en": "A Share of the Customs",
+  "de": "Ein Anteil an den Zöllen"
+ },
+ "te_late_start_customs_share_desc": {
+  "en": "Belgium and Luxembourg have been one customs area since 1922, and Luxembourg gets its share of the duties collected at Antwerp.",
+  "de": "Belgien und Luxemburg sind seit 1922 ein gemeinsames Zollgebiet, und Luxemburg erhält seinen Anteil an den in Antwerpen erhobenen Zöllen."
  },
  "te_late_start_czech_all": {
   "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
