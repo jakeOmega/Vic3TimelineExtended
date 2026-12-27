@@ -16560,8 +16560,8 @@
   "ja": "[INITIATOR_COUNTRY.GetName]は[TARGET_COUNTRY.GetName]に技術禁輸を課しました。"
  },
  "te_rc_technology_embargo_desc": {
-  "en": "Cuts another [concept_country]'s [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation], times 50 at $principle_group_technology_controls$ III, 75 at IV or 100 at V, in percent. The cut is at most 50%. A bloc with 40% of the world's innovation cuts it by 20%, 30% or 40%. Only one country can be embargoed at a time.",
-  "ja": "他の[concept_country]の[concept_technology_spread]を、ブロックが世界の毎週の[concept_innovation]に占める割合に、$principle_group_technology_controls$のIIIでは50、IVでは75、Vでは100を掛けた百分率だけ削減します。削減は最大50%です。世界の革新の40%を持つブロックは、20%、30%、または40%削減します。同時に禁輸できる国は1か国のみです。"
+  "en": "Cuts another [concept_country]'s [concept_technology_spread] by at most 50%. The cut grows with the bloc's share of the world's weekly [concept_innovation] and with its tier of $principle_group_technology_controls$.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] Only one country can be embargoed at a time.",
+  "ja": "他の[concept_country]の[concept_technology_spread]を最大50%削減します。削減幅は、世界の毎週の[concept_innovation]に占めるブロックの割合と、$principle_group_technology_controls$の段階に応じて大きくなります。[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')]同時に禁輸できる国は1か国のみです。"
  },
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",

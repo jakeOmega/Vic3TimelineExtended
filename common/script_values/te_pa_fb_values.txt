@@ -5,6 +5,18 @@
 # that in dues (te_pa_ma_dues_share 0.0025 x 0.1).
 te_pa_fb_gdp_share = 0.00025
 
+# Country scope, the operator, scope:target_country set (the two launch tooltips): what the operation will move a year at
+# an effect multiplier of 1, and at 4 (fully operational, priority 3).
+te_pa_fb_launch_year = {
+	value = scope:target_country.gdp
+	multiply = te_pa_fb_gdp_share
+}
+te_pa_fb_launch_year_max = {
+	value = te_pa_fb_launch_year
+	multiply = covert_op_phase_full_mult
+	multiply = covert_op_priority_3_effect_mult
+}
+
 # Political movement scope, a current backing: the Funds it brings a year, the host's GDP x te_pa_fb_gdp_share x the
 # operation's effect multiplier as last written (te_pa_fb_mult; 1 to 4).
 te_pa_fb_funds_year = {

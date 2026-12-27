@@ -9212,20 +9212,20 @@
   "ru": "Движение, которое поднимает там наша политическая модель, получает поддержку на пять лет."
  },
  "ch_act_champion_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to champion the movement. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ru": "Мы тратим [Concept('concept_ch_soft_power','мягкую силу')] на поддержку движения. Стоимость — базовая, делённая на наш [Concept('concept_ch_reach','охват')] в этой стране, и на 25% ниже там, где у нас есть [Concept('concept_ch_institute','культурный институт')]."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [concept_ch_soft_power] to champion the movement. The base cost is #v [SCOPE.ScriptValue('ch_cost_champion')|0]#!.\\n$ch_act_reach_tt$",
+  "ru": "Мы тратим #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')] на поддержку движения. Базовая стоимость — #v [SCOPE.ScriptValue('ch_cost_champion')|0]#!.\\n$ch_act_reach_tt$"
  },
  "ch_act_champion_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимой здесь [Concept('concept_ch_soft_power','мягкой силы')]"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [concept_ch_soft_power] needed",
+  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимых #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')]"
  },
  "ch_act_charm_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to begin the Charm Offensive. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ru": "Мы тратим [Concept('concept_ch_soft_power','мягкую силу')], чтобы начать «Кампанию обаяния». Стоимость — базовая, делённая на наш [Concept('concept_ch_reach','охват')] в этой стране, и на 25% ниже там, где у нас есть [Concept('concept_ch_institute','культурный институт')]."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [concept_ch_soft_power] to begin the Charm Offensive. The base cost is #v [SCOPE.ScriptValue('ch_cost_charm')|0]#!.\\n$ch_act_reach_tt$",
+  "ru": "Мы тратим #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')] на запуск «Кампании обаяния». Базовая стоимость — #v [SCOPE.ScriptValue('ch_cost_charm')|0]#!.\\n$ch_act_reach_tt$"
  },
  "ch_act_charm_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимой здесь [Concept('concept_ch_soft_power','мягкой силы')]"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [concept_ch_soft_power] needed",
+  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимых #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')]"
  },
  "ch_act_court_effect_tt": {
   "en": "Our power bloc gains 100 leverage over them.",
@@ -9240,12 +9240,12 @@
   "ru": "Они не входят в наш силовой блок"
  },
  "ch_act_court_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to court them. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ru": "Мы тратим [Concept('concept_ch_soft_power','мягкую силу')], чтобы заручиться их поддержкой. Стоимость — базовая, делённая на наш [Concept('concept_ch_reach','охват')] в этой стране, и на 25% ниже там, где у нас есть [Concept('concept_ch_institute','культурный институт')]."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [concept_ch_soft_power] to court them. The base cost is #v [SCOPE.ScriptValue('ch_cost_court')|0]#!.\\n$ch_act_reach_tt$",
+  "ru": "Мы тратим #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')] на то, чтобы заручиться их поддержкой. Базовая стоимость — #v [SCOPE.ScriptValue('ch_cost_court')|0]#!.\\n$ch_act_reach_tt$"
  },
  "ch_act_court_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимой здесь [Concept('concept_ch_soft_power','мягкой силы')]"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [concept_ch_soft_power] needed",
+  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимых #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')]"
  },
  "ch_act_festival_cost_tt": {
   "en": "We have 200 [concept_ch_soft_power]",
@@ -9260,12 +9260,12 @@
   "ru": "Мы состоим в [Concept('concept_power_bloc','блоке государств')]"
  },
  "ch_act_institute_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to open the institute: 100, divided by our [concept_ch_reach] into them.",
-  "ru": "Мы тратим [Concept('concept_ch_soft_power','мягкую силу')] на открытие института: 100, делённые на наш [Concept('concept_ch_reach','охват')] в этой стране."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [concept_ch_soft_power] to open the institute. The base cost is #v [SCOPE.ScriptValue('ch_cost_institute')|0]#!.\\n$ch_act_reach_tt$",
+  "ru": "Мы тратим #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')] на открытие института. Базовая стоимость — #v [SCOPE.ScriptValue('ch_cost_institute')|0]#!.\\n$ch_act_reach_tt$"
  },
  "ch_act_institute_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимой здесь [Concept('concept_ch_soft_power','мягкой силы')]"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [concept_ch_soft_power] needed",
+  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимых #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')]"
  },
  "ch_act_mandate_room_tt": {
   "en": "Our [concept_power_bloc] holds fewer than #v 5#! [concept_power_bloc_mandate]s",
@@ -9287,6 +9287,14 @@
   "en": "We rally the Assembly. It costs 150 [concept_ch_soft_power] and lasts five years.",
   "ru": "Мы сплачиваем ассамблею. Это стоит 150 ед. [Concept('concept_ch_soft_power','мягкой силы')] и длится пять лет."
  },
+ "ch_act_reach_institute_tt": {
+  "en": " Our [Concept('concept_ch_institute','Cultural Institute')] there takes another #G 25%#! off.",
+  "ru": " Наш [Concept('concept_ch_institute','культурный институт')] там снижает стоимость ещё на #G 25%#!."
+ },
+ "ch_act_reach_tt": {
+  "en": "Our [concept_ch_reach] into them is #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!. The higher it is, the less our acts there cost.[SelectLocalization(GreaterThan_CFixedPoint(SCOPE.ScriptValue('ch_institute_here_display'), '(CFixedPoint)0'), 'ch_act_reach_institute_tt', 'te_tt_blank')]",
+  "ru": "Наш [Concept('concept_ch_reach','охват')] в этой стране — #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!. Чем он выше, тем дешевле наши акты там.[SelectLocalization(GreaterThan_CFixedPoint(SCOPE.ScriptValue('ch_institute_here_display'), '(CFixedPoint)0'), 'ch_act_reach_institute_tt', 'te_tt_blank')]"
+ },
  "ch_act_rehabilitation_cost_tt": {
   "en": "We have 300 [concept_ch_soft_power]",
   "ru": "У нас есть 300 ед. [Concept('concept_ch_soft_power','мягкой силы')]"
@@ -9304,12 +9312,12 @@
   "ru": "Начинается культурный ренессанс. Он стоит 250 ед. [Concept('concept_ch_soft_power','мягкой силы')] и длится пять лет."
  },
  "ch_act_scholarships_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to fund the Scholarships. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ru": "Мы тратим [Concept('concept_ch_soft_power','мягкую силу')] на финансирование стипендий. Стоимость — базовая, делённая на наш [Concept('concept_ch_reach','охват')] в этой стране, и на 25% ниже там, где у нас есть [Concept('concept_ch_institute','культурный институт')]."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [concept_ch_soft_power] to fund the Scholarships. The base cost is #v [SCOPE.ScriptValue('ch_cost_scholarships')|0]#!.\\n$ch_act_reach_tt$",
+  "ru": "Мы тратим #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')] на финансирование стипендий. Базовая стоимость — #v [SCOPE.ScriptValue('ch_cost_scholarships')|0]#!.\\n$ch_act_reach_tt$"
  },
  "ch_act_scholarships_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимой здесь [Concept('concept_ch_soft_power','мягкой силы')]"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [concept_ch_soft_power] needed",
+  "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! из необходимых #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [Concept('concept_ch_soft_power','мягкой силы')]"
  },
  "ch_act_status_waiting": {
   "en": "#lore Waiting#!",
@@ -9564,8 +9572,8 @@
   "ru": "Институт закрывается."
  },
  "ch_institute_effect_tt": {
-  "en": "[GetPlayer.GetCustom('te_cultural_institute_name')], while it stands: +0.4 [concept_ch_reach] into them, 3% on our Pull Multiplier, slowly improving relations, and our other acts here cost 25% less.",
-  "ru": "[GetPlayer.GetCustom('te_cultural_institute_name')] — пока институт работает: +0,4 к [Concept('concept_ch_reach','охвату')] в этой стране, 3% к нашему множителю притяжения, медленно улучшающиеся отношения, а наши остальные акты здесь стоят на 25% дешевле."
+  "en": "[GetPlayer.GetCustom('te_cultural_institute_name')], while it stands:\\n• Our [concept_ch_reach] into them rises from #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#! to #G ×[SCOPE.ScriptValue('ch_institute_reach_after_display')|2]#!\\n• Our other [concept_ch_soft_power] acts there cost #G [SCOPE.ScriptValue('ch_institute_saving_display')|0]%#! less\\n• Our Pull Multiplier rises by #G 3%#!\\n• Our relations slowly improve",
+  "ru": "[GetPlayer.GetCustom('te_cultural_institute_name')] — пока институт работает:\\n• Наш [Concept('concept_ch_reach','охват')] в этой стране растёт с #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#! до #G ×[SCOPE.ScriptValue('ch_institute_reach_after_display')|2]#!\\n• Другие наши акты [Concept('concept_ch_soft_power','мягкой силы')] там стоят на #G [SCOPE.ScriptValue('ch_institute_saving_display')|0]%#! дешевле\\n• Наш множитель притяжения растёт на #G 3%#!\\n• Наши отношения медленно улучшаются"
  },
  "ch_institute_host_open_tt": {
   "en": "They are not running Cultural Protectionism",
@@ -12919,6 +12927,10 @@
   "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization receives money from abroad each quarter: 0.025% of its country's GDP a year at priority 1, up to four times that when fully operational at priority 3. Its militancy rises by 3 for each such step, at most 12.",
   "ru": "С месяца [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], когда операция на этапе #bold;yellow Становление#!, организация получает деньги из-за рубежа каждый квартал: 0,025% ВВП её страны в год при приоритете 1, до четырёхкратного размера на полной готовности при приоритете 3. Её воинственность растёт на 3 за каждую такую ступень, не более чем на 12."
  },
+ "covert_fund_org_launch_tt": {
+  "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization receives @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! a year from abroad, paid each quarter. Its militancy rises by #v 3#!.\\nWhen the operation is fully operational at priority 3, the organization receives @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! a year and its militancy rises by #v 12#!.",
+  "ru": "С месяца [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], когда операция на этапе #bold;yellow Становление#!, организация получает из-за рубежа @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! в год с выплатой каждый квартал. Её воинственность растёт на #v 3#!.\\nКогда операция в полной готовности при приоритете 3, организация получает @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! в год, а её воинственность растёт на #v 12#!."
+ },
  "covert_ideological_subversion_action": {
   "en": "Covert: $iw_op_name_ideological_subversion$",
   "ru": "Тайная операция: $iw_op_name_ideological_subversion$"
@@ -13398,6 +13410,10 @@
  "covert_undermine_org_extra_tt": {
   "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization loses money each quarter: 0.025% of its country's GDP a year at priority 1, up to four times that when fully operational at priority 3. Its open body (its network once underground) takes 5 pressure a quarter for each such step, and its chance of having its secrets uncovered rises by 5 for each step, at most 20.",
   "ru": "С месяца [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], когда операция на этапе #bold;yellow Становление#!, организация теряет деньги каждый квартал: 0,025% ВВП её страны в год при приоритете 1, до четырёхкратного размера на полной готовности при приоритете 3. Её открытая часть (бывшая тайная сеть) получает 5 давления в квартал за каждую такую ступень, а вероятность раскрытия её тайн растёт на 5 за каждую ступень, не более чем на 20."
+ },
+ "covert_undermine_org_launch_tt": {
+  "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization loses @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! a year, taken each quarter. Its open body (its network once underground) takes #v 5#! pressure a quarter. Its chance of having its secrets uncovered rises by #v 5#!.\\nWhen the operation is fully operational at priority 3, the organization loses @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! a year, the pressure is #v 20#! and the chance rises by #v 20#!.",
+  "ru": "С месяца [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], когда операция на этапе #bold;yellow Становление#!, организация теряет @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! в год, по частям каждый квартал. Её открытая часть (в подполье — её сеть) получает #v 5#! давления в квартал. Вероятность раскрытия её тайн растёт на #v 5#!.\\nКогда операция в полной готовности при приоритете 3, организация теряет @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! в год, давление составляет #v 20#!, а вероятность растёт на #v 20#!."
  },
  "covert_warfare_unlock_early_tt": {
   "en": "$central_archives$, or an [Concept('concept_operation_slots', 'operation slot')] beyond what your rank grants, from $mainframe_computers$, $computer_networks$, $cyber_warfare$, $quantum_computing$ or $law_ministry_of_intelligence_and_security$",
@@ -24696,8 +24712,8 @@
   "ru": "Десять лет арсенал врага подтачивает нашу поддержку войны вдвое медленнее"
  },
  "nd_taboo_tt_strike_answer": {
-  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo, now #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!, still falls — by half what a first use would cost it.",
-  "ru": "Ответ на ядерный удар: #G без#! [Concept('concept_infamy','дурной славы')]. Ядерное табу (сейчас #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!) всё равно падает — на половину того, во сколько обошлось бы первое применение."
+  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo still falls, by #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_strategic')|1]#! from #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. A first use would cost it twice as much.",
+  "ru": "Ответ на ядерный удар: #G без#! [Concept('concept_infamy','дурной славы')]. Ядерное табу всё равно падает на #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_strategic')|1]#! с уровня #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. Первое применение обошлось бы ему вдвое дороже."
  },
  "nd_taboo_tt_strike_first_use": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#! with every country but theirs. The nuclear taboo stands at #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!: the higher it stands, the more the world recoils.",
@@ -24706,6 +24722,10 @@
  "nd_taboo_tt_strike_first_use_breaker": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#! with every country except theirs. We are a [concept_taboo_breaker], so the world judges our use by a taboo of #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_price_value')|0]#!, not the #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#! it stands at now.",
   "ru": "Если удар пройдёт: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! ед. [concept_infamy|l], а отношения со всеми странами, кроме их страны, изменятся на #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#!. Мы — [concept_taboo_breaker|l], поэтому мир судит о нашем применении по табу в #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_price_value')|0]#!, а не по тому, на каком уровне оно стоит сейчас: #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!."
+ },
+ "nd_taboo_tt_tactical_answer": {
+  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo still falls, by #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_tactical')|1]#! from #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. A first use would cost it twice as much.",
+  "ru": "Ответ на ядерный удар: #G без#! [Concept('concept_infamy','дурной славы')]. Ядерное табу всё равно падает на #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_tactical')|1]#! с уровня #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. Первое применение обошлось бы ему вдвое дороже."
  },
  "nd_taboo_tt_tactical_first_use": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_tactical')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_tactical')|0]#! with every country but theirs. The nuclear taboo stands at #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!: the higher it stands, the more the world recoils.",
@@ -67998,6 +68018,10 @@
  "te_rc_technology_embargo_not_member_tt": {
   "en": "The target is not a member of our [concept_power_bloc]",
   "ru": "Цель не является членом нашего [Concept('concept_power_bloc','силового блока')]"
+ },
+ "te_rc_technology_embargo_now_tt": {
+  "en": " An embargo of ours would now cut it by #v [GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points')|1]%#!.",
+  "ru": " Наше эмбарго сейчас сократило бы его на #v [GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points')|1]%#!."
  },
  "te_rc_technology_embargo_one_tt": {
   "en": "We have no other $te_rc_technology_embargo$ in place",

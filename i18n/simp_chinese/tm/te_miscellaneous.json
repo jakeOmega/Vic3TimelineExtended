@@ -9208,20 +9208,20 @@
   "zh": "我们的政治模式在当地助推的运动，在五年内获得支持。"
  },
  "ch_act_champion_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to champion the movement. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "zh": "我们花费[concept_ch_soft_power]来扶持该运动。花费为基础花费除以我们对其的[concept_ch_reach]，在我们设有[Concept('concept_ch_institute','文化机构')]的地方再减少25%。"
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [concept_ch_soft_power] to champion the movement. The base cost is #v [SCOPE.ScriptValue('ch_cost_champion')|0]#!.\\n$ch_act_reach_tt$",
+  "zh": "我们花费#v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#!点[concept_ch_soft_power]来扶持该运动。基础花费为#v [SCOPE.ScriptValue('ch_cost_champion')|0]#!点。\\n$ch_act_reach_tt$"
  },
  "ch_act_champion_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "zh": "此处所需的[concept_ch_soft_power]，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [concept_ch_soft_power] needed",
+  "zh": "所需的#v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#!点[concept_ch_soft_power]中，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
  },
  "ch_act_charm_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to begin the Charm Offensive. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "zh": "我们花费[concept_ch_soft_power]来发起魅力攻势。花费为基础花费除以我们对其的[concept_ch_reach]，在我们设有[Concept('concept_ch_institute','文化机构')]的地方再减少25%。"
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [concept_ch_soft_power] to begin the Charm Offensive. The base cost is #v [SCOPE.ScriptValue('ch_cost_charm')|0]#!.\\n$ch_act_reach_tt$",
+  "zh": "我们花费#v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#!点[concept_ch_soft_power]来发起魅力攻势。基础花费为#v [SCOPE.ScriptValue('ch_cost_charm')|0]#!点。\\n$ch_act_reach_tt$"
  },
  "ch_act_charm_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "zh": "此处所需的[concept_ch_soft_power]，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [concept_ch_soft_power] needed",
+  "zh": "所需的#v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#!点[concept_ch_soft_power]中，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
  },
  "ch_act_court_effect_tt": {
   "en": "Our power bloc gains 100 leverage over them.",
@@ -9236,12 +9236,12 @@
   "zh": "它不在我们的国家集团中"
  },
  "ch_act_court_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to court them. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "zh": "我们花费[concept_ch_soft_power]来拉拢它。花费为基础花费除以我们对其的[concept_ch_reach]，在我们设有[Concept('concept_ch_institute','文化机构')]的地方再减少25%。"
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [concept_ch_soft_power] to court them. The base cost is #v [SCOPE.ScriptValue('ch_cost_court')|0]#!.\\n$ch_act_reach_tt$",
+  "zh": "我们花费#v [SCOPE.ScriptValue('ch_cost_court_target')|0]#!点[concept_ch_soft_power]来拉拢它。基础花费为#v [SCOPE.ScriptValue('ch_cost_court')|0]#!点。\\n$ch_act_reach_tt$"
  },
  "ch_act_court_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "zh": "此处所需的[concept_ch_soft_power]，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [concept_ch_soft_power] needed",
+  "zh": "所需的#v [SCOPE.ScriptValue('ch_cost_court_target')|0]#!点[concept_ch_soft_power]中，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
  },
  "ch_act_festival_cost_tt": {
   "en": "We have 200 [concept_ch_soft_power]",
@@ -9256,12 +9256,12 @@
   "zh": "我们在一个[concept_power_bloc]中"
  },
  "ch_act_institute_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to open the institute: 100, divided by our [concept_ch_reach] into them.",
-  "zh": "我们花费[concept_ch_soft_power]来开设文化机构：100点，除以我们对其的[concept_ch_reach]。"
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [concept_ch_soft_power] to open the institute. The base cost is #v [SCOPE.ScriptValue('ch_cost_institute')|0]#!.\\n$ch_act_reach_tt$",
+  "zh": "我们花费#v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#!点[concept_ch_soft_power]来开设文化机构。基础花费为#v [SCOPE.ScriptValue('ch_cost_institute')|0]#!点。\\n$ch_act_reach_tt$"
  },
  "ch_act_institute_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "zh": "此处所需的[concept_ch_soft_power]，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [concept_ch_soft_power] needed",
+  "zh": "所需的#v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#!点[concept_ch_soft_power]中，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
  },
  "ch_act_mandate_room_tt": {
   "en": "Our [concept_power_bloc] holds fewer than #v 5#! [concept_power_bloc_mandate]s",
@@ -9283,6 +9283,14 @@
   "en": "We rally the Assembly. It costs 150 [concept_ch_soft_power] and lasts five years.",
   "zh": "我们召集议会。它花费150点[concept_ch_soft_power]，持续五年。"
  },
+ "ch_act_reach_institute_tt": {
+  "en": " Our [Concept('concept_ch_institute','Cultural Institute')] there takes another #G 25%#! off.",
+  "zh": "我们在当地的[Concept('concept_ch_institute','文化机构')]使花费再减少#G 25%#!。"
+ },
+ "ch_act_reach_tt": {
+  "en": "Our [concept_ch_reach] into them is #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!. The higher it is, the less our acts there cost.[SelectLocalization(GreaterThan_CFixedPoint(SCOPE.ScriptValue('ch_institute_here_display'), '(CFixedPoint)0'), 'ch_act_reach_institute_tt', 'te_tt_blank')]",
+  "zh": "我们对其的[concept_ch_reach]为#v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!。该值越高，我们在当地的行动花费越少。[SelectLocalization(GreaterThan_CFixedPoint(SCOPE.ScriptValue('ch_institute_here_display'), '(CFixedPoint)0'), 'ch_act_reach_institute_tt', 'te_tt_blank')]"
+ },
  "ch_act_rehabilitation_cost_tt": {
   "en": "We have 300 [concept_ch_soft_power]",
   "zh": "我们拥有300点[concept_ch_soft_power]"
@@ -9300,12 +9308,12 @@
   "zh": "文化复兴开始。它花费250点[concept_ch_soft_power]，持续五年。"
  },
  "ch_act_scholarships_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to fund the Scholarships. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "zh": "我们花费[concept_ch_soft_power]来资助奖学金。花费为基础花费除以我们对其的[concept_ch_reach]，在我们设有[Concept('concept_ch_institute','文化机构')]的地方再减少25%。"
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [concept_ch_soft_power] to fund the Scholarships. The base cost is #v [SCOPE.ScriptValue('ch_cost_scholarships')|0]#!.\\n$ch_act_reach_tt$",
+  "zh": "我们花费#v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#!点[concept_ch_soft_power]来资助奖学金。基础花费为#v [SCOPE.ScriptValue('ch_cost_scholarships')|0]#!点。\\n$ch_act_reach_tt$"
  },
  "ch_act_scholarships_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "zh": "此处所需的[concept_ch_soft_power]，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [concept_ch_soft_power] needed",
+  "zh": "所需的#v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#!点[concept_ch_soft_power]中，我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#!点"
  },
  "ch_act_status_waiting": {
   "en": "#lore Waiting#!",
@@ -9560,8 +9568,8 @@
   "zh": "文化机构关闭。"
  },
  "ch_institute_effect_tt": {
-  "en": "[GetPlayer.GetCustom('te_cultural_institute_name')], while it stands: +0.4 [concept_ch_reach] into them, 3% on our Pull Multiplier, slowly improving relations, and our other acts here cost 25% less.",
-  "zh": "[GetPlayer.GetCustom('te_cultural_institute_name')]存续期间：对其的[concept_ch_reach]+0.4，我们的吸引力倍率+3%，关系缓慢改善，且我们在当地的其他行动花费减少25%。"
+  "en": "[GetPlayer.GetCustom('te_cultural_institute_name')], while it stands:\\n• Our [concept_ch_reach] into them rises from #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#! to #G ×[SCOPE.ScriptValue('ch_institute_reach_after_display')|2]#!\\n• Our other [concept_ch_soft_power] acts there cost #G [SCOPE.ScriptValue('ch_institute_saving_display')|0]%#! less\\n• Our Pull Multiplier rises by #G 3%#!\\n• Our relations slowly improve",
+  "zh": "[GetPlayer.GetCustom('te_cultural_institute_name')]存续期间：\\n• 我们对其的[concept_ch_reach]从#v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!升至#G ×[SCOPE.ScriptValue('ch_institute_reach_after_display')|2]#!\\n• 我们在当地的其他[concept_ch_soft_power]行动花费减少#G [SCOPE.ScriptValue('ch_institute_saving_display')|0]%#!\\n• 我们的吸引力倍率提高#G 3%#!\\n• 我们的关系缓慢改善"
  },
  "ch_institute_host_open_tt": {
   "en": "They are not running Cultural Protectionism",
@@ -12915,6 +12923,10 @@
   "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization receives money from abroad each quarter: 0.025% of its country's GDP a year at priority 1, up to four times that when fully operational at priority 3. Its militancy rises by 3 for each such step, at most 12.",
   "zh": "自第[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]个月起，即行动进入#bold;yellow 建立#!阶段时，该组织每季度从海外获得资金：优先级1时每年相当于其所在国GDP的0.025%，优先级3全面运作时最高可达四倍。每一级这样的资助，都会使其激进程度上升3，至多上升12。"
  },
+ "covert_fund_org_launch_tt": {
+  "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization receives @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! a year from abroad, paid each quarter. Its militancy rises by #v 3#!.\\nWhen the operation is fully operational at priority 3, the organization receives @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! a year and its militancy rises by #v 12#!.",
+  "zh": "自第[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]个月起，即行动进入#bold;yellow 建立#!阶段时，该组织每年从海外获得@money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#!，按季度支付。其激进程度上升#v 3#!。\\n当行动以优先级3全面运作时，该组织每年获得@money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#!，其激进程度上升#v 12#!。"
+ },
  "covert_ideological_subversion_action": {
   "en": "Covert: $iw_op_name_ideological_subversion$",
   "zh": "秘密行动：$iw_op_name_ideological_subversion$"
@@ -13394,6 +13406,10 @@
  "covert_undermine_org_extra_tt": {
   "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization loses money each quarter: 0.025% of its country's GDP a year at priority 1, up to four times that when fully operational at priority 3. Its open body (its network once underground) takes 5 pressure a quarter for each such step, and its chance of having its secrets uncovered rises by 5 for each step, at most 20.",
   "zh": "自第[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]个月起，即行动进入#bold;yellow 建立#!阶段时，该组织每季度流失资金：优先级1时每年相当于其所在国GDP的0.025%，优先级3全面运作时最高可达四倍。每一级这样的削弱，都会使其公开团体（转入地下后则为其网络）每季度承受5点压力，并使其秘密被揭露的几率上升5，至多上升20。"
+ },
+ "covert_undermine_org_launch_tt": {
+  "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization loses @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! a year, taken each quarter. Its open body (its network once underground) takes #v 5#! pressure a quarter. Its chance of having its secrets uncovered rises by #v 5#!.\\nWhen the operation is fully operational at priority 3, the organization loses @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! a year, the pressure is #v 20#! and the chance rises by #v 20#!.",
+  "zh": "自第[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]个月起，即行动进入#bold;yellow 建立#!阶段时，该组织每年损失@money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#!，按季度扣除。其公开团体（转入地下后则为其网络）每季度承受#v 5#!点压力。其秘密被揭露的几率上升#v 5#!。\\n当行动以优先级3全面运作时，该组织每年损失@money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#!，压力为#v 20#!点，几率上升#v 20#!。"
  },
  "covert_warfare_unlock_early_tt": {
   "en": "$central_archives$, or an [Concept('concept_operation_slots', 'operation slot')] beyond what your rank grants, from $mainframe_computers$, $computer_networks$, $cyber_warfare$, $quantum_computing$ or $law_ministry_of_intelligence_and_security$",
@@ -24624,8 +24640,8 @@
   "zh": "十年内，敌国的核武库对我们战争支持度的消耗速度减半"
  },
  "nd_taboo_tt_strike_answer": {
-  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo, now #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!, still falls — by half what a first use would cost it.",
-  "zh": "对核打击的回应：#G 不会#!产生[concept_infamy]。核禁忌现为#v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!，仍会下降——降幅为首次使用时的一半。"
+  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo still falls, by #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_strategic')|1]#! from #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. A first use would cost it twice as much.",
+  "zh": "对核打击的回应：#G 不会#!产生[concept_infamy]。核禁忌仍会下降#R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_strategic')|1]#!，现为#v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!。首次使用造成的下降是其两倍。"
  },
  "nd_taboo_tt_strike_first_use": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#! with every country but theirs. The nuclear taboo stands at #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!: the higher it stands, the more the world recoils.",
@@ -24634,6 +24650,10 @@
  "nd_taboo_tt_strike_first_use_breaker": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#! with every country except theirs. We are a [concept_taboo_breaker], so the world judges our use by a taboo of #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_price_value')|0]#!, not the #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#! it stands at now.",
   "zh": "若突破防御：#R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#![concept_infamy]，且与除对方以外的每个国家的关系#R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#!。我们是[concept_taboo_breaker]，因此世界将按#v [GetPlayer.MakeScope.ScriptValue('nd_taboo_price_value')|0]#!的核禁忌来评判我们的使用，而不是它现在的#v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!。"
+ },
+ "nd_taboo_tt_tactical_answer": {
+  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo still falls, by #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_tactical')|1]#! from #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. A first use would cost it twice as much.",
+  "zh": "对核打击的回应：#G 不会#!产生[concept_infamy]。核禁忌仍会下降#R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_tactical')|1]#!，现为#v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!。首次使用造成的下降是其两倍。"
  },
  "nd_taboo_tt_tactical_first_use": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_tactical')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_tactical')|0]#! with every country but theirs. The nuclear taboo stands at #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!: the higher it stands, the more the world recoils.",
@@ -67790,6 +67810,10 @@
  "te_rc_technology_embargo_not_member_tt": {
   "en": "The target is not a member of our [concept_power_bloc]",
   "zh": "目标不是我们[concept_power_bloc]的成员"
+ },
+ "te_rc_technology_embargo_now_tt": {
+  "en": " An embargo of ours would now cut it by #v [GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points')|1]%#!.",
+  "zh": "我们的禁运目前会将其削减#v [GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points')|1]%#!。"
  },
  "te_rc_technology_embargo_one_tt": {
   "en": "We have no other $te_rc_technology_embargo$ in place",

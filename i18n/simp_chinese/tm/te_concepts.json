@@ -16560,8 +16560,8 @@
   "zh": "[INITIATOR_COUNTRY.GetName]已对[TARGET_COUNTRY.GetName]实施科技禁运。"
  },
  "te_rc_technology_embargo_desc": {
-  "en": "Cuts another [concept_country]'s [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation], times 50 at $principle_group_technology_controls$ III, 75 at IV or 100 at V, in percent. The cut is at most 50%. A bloc with 40% of the world's innovation cuts it by 20%, 30% or 40%. Only one country can be embargoed at a time.",
-  "zh": "按集团占全球每周[concept_innovation]的份额，乘以$principle_group_technology_controls$三级时的50、四级时的75或五级时的100（百分比），削减另一个[concept_country]的[concept_technology_spread]。削减幅度至多50%。占全球创新40%的集团，削减幅度为20%、30%或40%。同一时间只能禁运一个国家。"
+  "en": "Cuts another [concept_country]'s [concept_technology_spread] by at most 50%. The cut grows with the bloc's share of the world's weekly [concept_innovation] and with its tier of $principle_group_technology_controls$.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] Only one country can be embargoed at a time.",
+  "zh": "削减另一个[concept_country]的[concept_technology_spread]，至多50%。集团占全球每周[concept_innovation]的份额越大、$principle_group_technology_controls$的等级越高，削减幅度就越大。[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')]同一时间只能禁运一个国家。"
  },
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",

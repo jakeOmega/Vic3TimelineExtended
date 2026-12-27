@@ -173,6 +173,21 @@ class BlocActTests(unittest.TestCase):
         self.assertIn("state_migration_pull_mult = 0.25", block(mods, "ch_festival_capital"))
 
 
+class CostTextTests(unittest.TestCase):
+    """An act's tooltips print the Soft Power it will cost, not the formula (owner, 2026-12-27)."""
+
+    def test_each_act_prints_the_cost_it_charges(self):
+        actions = read(ACTIONS)
+        loc = read(ROOT / "localization/english/te_miscellaneous_l_english.yml")
+        for key in ("institute", "charm", "champion", "scholarships", "court"):
+            cost = f"ch_cost_{key}_target"
+            self.assertIn(f"change_variable = {{ name = ch_soft_power subtract = {cost} }}", actions)
+            for tooltip in (f"ch_act_{key}_pay_tt", f"ch_act_{key}_target_cost_tt"):
+                line = re.search(rf'(?m)^ {tooltip}:0 "(.*)"', loc).group(1)
+                self.assertIn(f"[SCOPE.ScriptValue('{cost}')|0]", line, tooltip)
+                self.assertNotIn("divided", line, tooltip)
+
+
 class InstituteTests(unittest.TestCase):
     def test_an_institute_is_a_pact_that_takes_influence(self):
         body = block(read(ACTIONS), INSTITUTE)

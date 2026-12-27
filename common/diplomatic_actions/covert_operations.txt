@@ -3514,7 +3514,7 @@ covert_fund_org_action = {
 
 	accept_effect = {
 		custom_tooltip = {
-			text = covert_fund_org_extra_tt
+			text = covert_fund_org_launch_tt
 		}
 		covert_op_launch_summary = yes
 		if = {
@@ -3700,7 +3700,7 @@ covert_undermine_org_action = {
 
 	accept_effect = {
 		custom_tooltip = {
-			text = covert_undermine_org_extra_tt
+			text = covert_undermine_org_launch_tt
 		}
 		covert_op_launch_summary = yes
 		if = {
