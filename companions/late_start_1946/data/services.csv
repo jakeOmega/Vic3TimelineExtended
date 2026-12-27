@@ -1,7 +1,7 @@
 tag,schools,health,police,home,pensions,safety,war,foreign,commerce,labor,bank,intelligence,propaganda,culture,colonial,treasury,sources,note
 USA,,3,3,3,2,3,3,4,2,2,3,2,,,,100,gmd_debt;wgc_gold;owid_social;stlouis_debt,Debt of 122% of GDP but owed at home; the Treasury held 63% of the world's gold and the world owed it money. Social Security paid few pensions yet. The wartime spy service closed in October 1945
 GBR,,3,3,3,3,3,3,4,2,3,3,3,,,2,-70,gmd_debt;stlouis_debt;sterling_balances;owid_social,"Debt of 268% of GDP, and £3.4 billion of sterling owed abroad. The National Health Service came in 1948, so health is the wartime service"
-RUS,,3,3,4,,,3,2,,,2,3,2,2,,50,,No debt figure: little was owed abroad and bonds at home were half compulsory. The gold share is a guess. It could not staff more than this: it already needs the most offices of any country but China
+RUS,,3,3,4,,,3,1,,,2,3,2,2,,50,,No debt figure: little was owed abroad and bonds at home were half compulsory. The gold share is a guess. It could not staff more than this: it already needs the most offices of any country but China. Total War allows its foreign ministry only one level
 FRA,,3,3,2,2,2,2,2,2,2,2,2,,,2,-20,gmd_debt;wgc_gold;owid_social,"Debt of 69% of GDP after inflation, against 1,378 tonnes of gold. Social security was founded in October 1945"
 CHI,,,,,,,,,,,,,,,,50,,"The government spent far more than it raised and printed the rest, yet ended the war with large dollar and gold holdings. From memory. Its offices can't carry even one level of every service, so none starts higher"
 JAP,,2,2,2,,,,,,,2,,,,,-25,gmd_debt,War debt fell from 199% of GDP in 1944 to 52% in 1946 by inflation; foreign bonds unpaid and reparations expected. The military police was dissolved

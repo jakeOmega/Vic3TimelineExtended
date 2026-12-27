@@ -6,9 +6,9 @@ te_late_start_add_farmland = {
 	s:STATE_ABU_DHABI = { add_arable_land = 11 }
 	s:STATE_ACEH = { add_arable_land = 37 }
 	s:STATE_ADANA = { add_arable_land = 25 }
-	s:STATE_AKMOLINSK = { add_arable_land = 10 }
+	s:STATE_AKMOLINSK = { add_arable_land = 9 }
 	s:STATE_ALEPPO = { add_arable_land = 17 }
-	s:STATE_ALTAI = { add_arable_land = 49 }
+	s:STATE_ALTAI = { add_arable_land = 50 }
 	s:STATE_AMHARA = { add_arable_land = 142 }
 	s:STATE_ANHALT = { add_arable_land = 33 }
 	s:STATE_ANKARA = { add_arable_land = 34 }
@@ -48,7 +48,7 @@ te_late_start_add_farmland = {
 	s:STATE_CENTRAL_PROVINCES = { add_arable_land = 94 }
 	s:STATE_CEYLON = { add_arable_land = 109 }
 	s:STATE_CHAD = { add_arable_land = 5 }
-	s:STATE_CHERSON = { add_arable_land = 23 }
+	s:STATE_CHERSON = { add_arable_land = 25 }
 	s:STATE_CHIANG_MAI = { add_arable_land = 34 }
 	s:STATE_CHONGQING = { add_arable_land = 52 }
 	s:STATE_CHUVASHIA = { add_arable_land = 5 }
@@ -114,12 +114,12 @@ te_late_start_add_farmland = {
 	s:STATE_KANTO = { add_arable_land = 107 }
 	s:STATE_KARS = { add_arable_land = 33 }
 	s:STATE_KASAI = { add_arable_land = 7 }
-	s:STATE_KIEV = { add_arable_land = 46 }
+	s:STATE_KIEV = { add_arable_land = 47 }
 	s:STATE_KOLA = { add_arable_land = 2 }
 	s:STATE_KONYA = { add_arable_land = 24 }
 	s:STATE_KORDOFAN = { add_arable_land = 16 }
 	s:STATE_KURNOOL = { add_arable_land = 13 }
-	s:STATE_KURSK = { add_arable_land = 36 }
+	s:STATE_KURSK = { add_arable_land = 38 }
 	s:STATE_KYUSHU = { add_arable_land = 31 }
 	s:STATE_LANCASHIRE = { add_arable_land = 1 }
 	s:STATE_LESSER_POLAND = { add_arable_land = 14 }
@@ -139,10 +139,10 @@ te_late_start_add_farmland = {
 	s:STATE_MAZOVIA = { add_arable_land = 11 }
 	s:STATE_MECKLENBURG = { add_arable_land = 27 }
 	s:STATE_MEKONG = { add_arable_land = 91 }
-	s:STATE_MIDDLE_EGYPT = { add_arable_land = 63 }
+	s:STATE_MIDDLE_EGYPT = { add_arable_land = 64 }
 	s:STATE_MINAS_GERAIS = { add_arable_land = 45 }
 	s:STATE_MOCAMBIQUE = { add_arable_land = 231 }
-	s:STATE_MOSCOW = { add_arable_land = 87 }
+	s:STATE_MOSCOW = { add_arable_land = 86 }
 	s:STATE_MOSUL = { add_arable_land = 8 }
 	s:STATE_MURCIA = { add_arable_land = 3 }
 	s:STATE_NAKHON_RATCHASIMA = { add_arable_land = 79 }
@@ -150,13 +150,13 @@ te_late_start_add_farmland = {
 	s:STATE_NEW_CASTILE = { add_arable_land = 7 }
 	s:STATE_NIGERIA = { add_arable_land = 33 }
 	s:STATE_NIGER_DELTA = { add_arable_land = 108 }
-	s:STATE_NIZHNY_NOVGOROD = { add_arable_land = 9 }
+	s:STATE_NIZHNY_NOVGOROD = { add_arable_land = 8 }
 	s:STATE_NORTHERN_ANHUI = { add_arable_land = 157 }
 	s:STATE_NORTHERN_MANCHURIA = { add_arable_land = 154 }
 	s:STATE_NORTHERN_THRACE = { add_arable_land = 34 }
 	s:STATE_NORTHERN_TRANSYLVANIA = { add_arable_land = 13 }
 	s:STATE_NORTH_CAMEROON = { add_arable_land = 30 }
-	s:STATE_NORTH_CAUCASUS = { add_arable_land = 10 }
+	s:STATE_NORTH_CAUCASUS = { add_arable_land = 9 }
 	s:STATE_NORTH_RHINE = { add_arable_land = 77 }
 	s:STATE_NORTH_SUMATRA = { add_arable_land = 28 }
 	s:STATE_OMAN = { add_arable_land = 33 }
@@ -184,7 +184,7 @@ te_late_start_add_farmland = {
 	s:STATE_SANTO_DOMINGO = { add_arable_land = 4 }
 	s:STATE_SAN_SALVADOR = { add_arable_land = 22 }
 	s:STATE_SAO_PAULO = { add_arable_land = 17 }
-	s:STATE_SARATOV = { add_arable_land = 12 }
+	s:STATE_SARATOV = { add_arable_land = 1 }
 	s:STATE_SARDINIA = { add_arable_land = 9 }
 	s:STATE_SARIWON = { add_arable_land = 2 }
 	s:STATE_SAXONY = { add_arable_land = 67 }
@@ -192,12 +192,12 @@ te_late_start_add_farmland = {
 	s:STATE_SEMIRECHE = { add_arable_land = 4 }
 	s:STATE_SENEGAL = { add_arable_land = 36 }
 	s:STATE_SEOUL = { add_arable_land = 36 }
-	s:STATE_SHANDONG = { add_arable_land = 1960 }
+	s:STATE_SHANDONG = { add_arable_land = 1957 }
 	s:STATE_SHANXI = { add_arable_land = 120 }
 	s:STATE_SHAOZHOU = { add_arable_land = 15 }
 	s:STATE_SHENGJING = { add_arable_land = 741 }
 	s:STATE_SHIKOKU = { add_arable_land = 5 }
-	s:STATE_SICHUAN = { add_arable_land = 103 }
+	s:STATE_SICHUAN = { add_arable_land = 104 }
 	s:STATE_SICILY = { add_arable_land = 30 }
 	s:STATE_SINDH = { add_arable_land = 93 }
 	s:STATE_SKOPIA = { add_arable_land = 1 }

@@ -88,6 +88,11 @@ While Stalin rules, the Red Army's presence holds the Eastern Bloc together
 with 45 points of cohesion and makes outsiders far less willing to join. The
 bonus fades over five years once he is gone, so expect the bloc to loosen then.
 
+The Soviet Union opens with the Total War law, its economy still geared to the
+war. It pays no infamy for that, and gets none taken off if it gives the law up
+for Traditional Rules of War. The United States, Britain and France open with War
+Crimes Forbidden.
+
 Relations between the United States and the Soviet Union start at 0. They won the
 war together and haven't fallen out yet. Countries of one camp start on good terms:
 the western Allies, the Commonwealth's Dominions, Moscow's friends, the American
