@@ -762,6 +762,7 @@ te_late_start.10 = {
 
 	option = {
 		name = te_late_start.10.a
+		hidden_effect = { debug_log = "TE_LATE_START NATO: the United States founds the alliance date=[TimeKeeper.GetCurrentDate.GetString]" }
 		default_option = yes
 		custom_tooltip = te_late_start_nato_found
 		custom_tooltip = te_late_start_nato_invited
@@ -776,6 +777,7 @@ te_late_start.10 = {
 
 	option = {
 		name = te_late_start.10.b
+		hidden_effect = { debug_log = "TE_LATE_START NATO: the United States offers Britain and France pacts date=[TimeKeeper.GetCurrentDate.GetString]" }
 		trigger = {
 			c:GBR ?= { is_subject = no }
 			c:FRA ?= { is_subject = no }
@@ -798,6 +800,7 @@ te_late_start.10 = {
 
 	option = {
 		name = te_late_start.10.c
+		hidden_effect = { debug_log = "TE_LATE_START NATO: the United States stays out date=[TimeKeeper.GetCurrentDate.GetString]" }
 		custom_tooltip = te_late_start_nato_none
 		if = {
 			limit = { exists = c:RUS }

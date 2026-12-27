@@ -76,6 +76,10 @@ GLOBAL = {
 		set_variable = { name = is_world_first_nuclear_power value = yes }
 	}
 	set_global_variable = { name = world_first_nuclear_weapon value = yes }
+	# Vanilla's flu pandemic (plague.1) waits for 1957 (te_late_start_flu_may_come): in the fifth long game of December 27,
+	# 2026 it broke out in 1949 and reached 131 states
+	set_global_variable = spanish_flu
+	set_global_variable = te_late_start_flu_waits
 	# First Past the Post, marked as in force so that parties form with it (te_fptp_effects.txt). The first monthly
 	# pulse ranks each country's parties.
 	te_late_start_first_past_the_post = { TAG = USA }

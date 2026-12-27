@@ -198,6 +198,18 @@ the doubles:
 - `late_start_iran_oil` read BROKEN wrongly: Iran's own oil company had bought 5 of the 7 levels from the state. It counts them now.
 - Unexplained: Finland's trade faded again by 1955.
 
+**The long game K** (build 58441bd9, the same day, to January 1956, no crash, 234 self-checks OK) played the fourth round:
+
+- **Britain** kept Interventionism and its steel (86 levels in 1948, 168 in 1955) and stood at 1.14 of its real place in 1955. No country took up Extraction Economy.
+- **Austria and Denmark** grew steadily: Austria from 7.0 to 15.2 million of GDP and Denmark from 7.7 to 20.4, with 4.35 million people.
+- **Arabia's** four wells and both oil articles lasted to the end.
+- **NATO** wasn't founded: the United States took one of the other two answers (3 chances in 23), so the hold on Market Unification hasn't been seen at work. The log names the answer now.
+- **Expelled Germans** still passed the zones by: 237,000 went to Luxembourg, which has the highest pull. `trigger_mass_migration` tries a country of their own nation first now.
+- **The flu pandemic** of vanilla (`plague.1`) broke out in late 1949 and reached 131 states by 1951, and in the worst the census read a life expectancy near zero (`demog_runaway`).
+  It waits for 1957 now (`te_late_start_flu_may_come`).
+- **Iceland and Luxembourg** went bankrupt once each, in 1952 and 1950.
+- Not looked into: 2.1 million people left East Germany and 40,000 left Iceland during 1954.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72

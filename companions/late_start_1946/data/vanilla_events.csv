@@ -2235,7 +2235,7 @@ lobby_proposal.2,… Demands Action,soi_events/00_lobbies_events_04.txt,lobbies_
 lobby_proposal.3,… Offers Opportunity,soi_events/00_lobbies_events_04.txt,lobbies_proposals_half_yearly_events,any,keep,Generic; judged with its batch,
 lobby_proposal.4,… Offers Opportunity,soi_events/00_lobbies_events_04.txt,lobbies_proposals_half_yearly_events,any,keep,Generic; judged with its batch,
 south_america.5,Victorious Ragamuffins,south_america_events.txt,entry ragamuffin_war,,already off,Entry closed: ragamuffin_war,
-plague.1,The … Flu,spanish_flu_events.txt,on_decade_pulse_country,any,keep,A flu pandemic; reads well for 1957,
+plague.1,The … Flu,spanish_flu_events.txt,on_decade_pulse_country,any,keep,A flu pandemic; reads well for 1957, and waits for that year (te_late_start_flu_may_come),
 plague.2,The … Flu Spreads,spanish_flu_events.txt,entry je_spanish_flu,any,follows the entry,Only je_spanish_flu can fire it. Entry inventory: keep,
 plague.3,A New Wave of … Flu,spanish_flu_events.txt,on_decade_pulse_country; entry je_spanish_flu,,keep,Generic; judged with its batch,
 plague.4,The … Flu,spanish_flu_events.txt,on_decade_pulse_country,any,keep,Generic; judged with its batch,

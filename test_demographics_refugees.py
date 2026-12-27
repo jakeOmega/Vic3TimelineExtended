@@ -588,6 +588,11 @@ class TestFlight(unittest.TestCase):
         body = _block(_text(EXTRA_EFFECTS), "trigger_mass_migration")
         self.assertEqual(body.count("te_demog_rf_state_open = yes"), 2)
         self.assertLess(body.index("save_temporary_scope_as = te_rf_owner"), body.index("te_demog_rf_state_open"))
+        self.assertIn("order_by = te_demog_rf_expulsion_pull", body)
+
+    def test_the_expelled_go_to_their_own_nation_first(self):
+        pull = _block(_text("common/script_values/te_demog_refuge_values.txt"), "te_demog_rf_expulsion_pull")
+        self.assertRegex(pull, r"country_has_primary_culture = scope:curr_culture \} \}\s*add = 100000")
 
 
 class TestRebook(unittest.TestCase):
