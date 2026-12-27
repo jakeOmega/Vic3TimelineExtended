@@ -3750,5 +3750,33 @@
  "te_amer46_yalu_bombed_desc": {
   "en": "Our bombers are hitting bases inside China.",
   "ru": "Наши бомбардировщики наносят удары по базам на территории Китая."
+ },
+ "te_amer46_tt_mc_rises": {
+  "en": "Senator McCarthy becomes an [concept_agitator].",
+  "ru": "Сенатор Маккарти: новая роль — [concept_agitator]."
+ },
+ "te_amer46_tt_mc_answered": {
+  "en": "Senator McCarthy doesn't become an [concept_agitator].",
+  "ru": "Сенатор Маккарти не получит роль «[concept_agitator]»."
+ },
+ "te_amer46_tt_mc_leaves": {
+  "en": "Senator McCarthy is no longer an [concept_agitator].",
+  "ru": "Сенатор Маккарти теряет роль «[concept_agitator]»."
+ },
+ "te_amer46_name_joseph": {
+  "en": "Joseph",
+  "ru": "Джозеф"
+ },
+ "te_amer46_name_mccarthy": {
+  "en": "McCarthy",
+  "ru": "Маккарти"
+ },
+ "character_role_te_amer46_senator": {
+  "en": "Senator",
+  "ru": "Сенатор"
+ },
+ "character_role_te_amer46_senator_title": {
+  "en": "Senator",
+  "ru": "Сенатор"
  }
 }

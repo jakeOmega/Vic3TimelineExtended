@@ -512,6 +512,10 @@ Once a year you can Defend the Accused, for 10 less and some legitimacy, or Publ
 List, for 10 more and a gain in legitimacy. The surest cure is a calmer world. The scare ends
 once fear is at 20 or less, from 1950 on, or in 1957.
 
+From February 1950, if fear is at 30 or more, Senator McCarthy speaks in Wheeling. Unless you
+answer him the same night, he becomes an agitator. He stays until the Senate has dealt
+with him, late in 1954 if you let the country watch the hearings, or until the scare ends.
+
 ### The Occupation of Japan
 
 Japan stays an American subject until a peace treaty takes effect, about seven months

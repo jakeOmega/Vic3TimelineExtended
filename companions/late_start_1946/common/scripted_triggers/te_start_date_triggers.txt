@@ -106,3 +106,9 @@ te_ai_may_unify_markets = {
 te_society_changes_are_news = {
 	always = yes
 }
+
+# Character scope, an agitator. The main mod asks this before Grant Leadership is offered. Not for Senator McCarthy, whose role
+# (common/character_roles/te_amer46_roles.txt) keeps him from leading a group, so the button would do nothing.
+te_may_be_given_leadership = {
+	NOT = { has_role = character_role_te_amer46_senator }
+}

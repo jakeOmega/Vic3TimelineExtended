@@ -66,3 +66,9 @@ te_ai_may_unify_markets = {
 te_society_changes_are_news = {
 	always = yes
 }
+
+# Character scope, an agitator. May they be given the leadership of an interest group (Grant Leadership,
+# common/character_interactions/te_vanilla_women_in_office.txt)? A companion mod says no for somebody whose story it tells.
+te_may_be_given_leadership = {
+	always = yes
+}
