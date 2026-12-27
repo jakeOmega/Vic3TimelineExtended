@@ -1,0 +1,418 @@
+{
+ "ABU_FLAVOR_TEXT": {
+  "en": "Seven sheikhdoms on the Persian Gulf leave their foreign affairs to Britain by treaty. Cultured pearls from Japan ruined the pearl trade before the war, and most families live by dates, fishing and a little commerce. Oil companies have paid for the right to search, and have found nothing so far. Will the sheikhdoms stay separate if they do?",
+  "ja": "ペルシア湾の7つの首長国は、条約によって外交をイギリスに委ねている。戦前に日本の養殖真珠が真珠貿易を破壊し、ほとんどの家族はナツメヤシと漁業、わずかな商いで暮らしている。石油会社は探査の権利に金を払ったが、まだ何も見つけていない。もし見つかっても、首長国は別々のままでいるのだろうか？"
+ },
+ "AFG_FLAVOR_TEXT": {
+  "en": "Afghanistan stayed neutral in the war and sold its lambskins and wool abroad. King Zahir Shah reigns, and his uncles govern. Britain is preparing to leave India, and Kabul wants a say in the future of the Pashtuns on the other side of the Durand Line. Will that border be drawn again when the British go?",
+  "ja": "アフガニスタンは戦争で中立を守り、子羊の毛皮と羊毛を国外に売った。国王ザーヒル・シャーが君臨し、叔父たちが統治している。イギリスはインドを去る準備を進めており、カーブルはデュアランド線の向こう側に住むパシュトゥーン人の将来に発言権を求めている。イギリスが去るとき、この国境は引き直されるのだろうか？"
+ },
+ "ALB_FLAVOR_TEXT": {
+  "en": "Enver Hoxha's partisans took Albania back from the Germans, and in December won an election with only one list. They are sharing out the land of the great estates. Greece claims the south of the country, and Yugoslavia treats its small ally as a junior partner. Can Albania stay its own master?",
+  "ja": "エンヴェル・ホッジャのパルチザンはドイツ軍からアルバニアを奪い返し、12月には候補者名簿が一つしかない選挙で勝利した。彼らは大地主の土地を分配している。ギリシャは南部の領有を主張し、ユーゴスラビアはこの小さな同盟国を格下の相手として扱っている。アルバニアは自らの主人であり続けられるだろうか？"
+ },
+ "ARA_FLAVOR_TEXT": {
+  "en": "Ibn Saud conquered most of Arabia in thirty years and gave the kingdom his family's name. The war kept away the pilgrims who paid for it, and British and American money filled the gap. In February 1945 he met President Roosevelt aboard a warship. American engineers have opened a refinery on the Gulf, and the oil money is about to come. What will he do with it?",
+  "ja": "イブン・サウードは30年でアラビアの大半を征服し、王国に自らの一族の名を付けた。戦争で王国の財政を支える巡礼者が途絶え、その穴をイギリスとアメリカの金が埋めた。1945年2月には軍艦の上でルーズベルト大統領と会見した。アメリカの技術者がペルシア湾岸に製油所を開き、石油の金がまもなく入ってくる。彼はそれを何に使うのだろうか？"
+ },
+ "ARG_FLAVOR_TEXT": {
+  "en": "Argentina sold beef and wheat all through the war and has the gold to show for it. The military government has called an election for February. Colonel Juan Perón is running with the unions behind him, against nearly every other party and the open dislike of the United States. What will he do with the gold if he wins?",
+  "ja": "アルゼンチンは戦争の間じゅう牛肉と小麦を売り、その証しとして金を蓄えている。軍事政権は2月に選挙を行うと発表した。フアン・ペロン大佐は労働組合を後ろ盾に立候補し、ほぼすべての他党と、アメリカのあからさまな反感を敵に回している。勝てば、彼はその金をどうするのだろうか？"
+ },
+ "AST_FLAVOR_TEXT": {
+  "en": "Japan bombed Darwin and came close to Port Moresby before it was turned back, and Australia has learned that Britain can't always defend it. Ben Chifley's Labor government plans full employment, public works and a great wave of settlers from Britain and Europe. The White Australia policy still shuts out everyone else. Can Australia fill a continent on those terms?",
+  "ja": "日本はダーウィンを爆撃し、ポートモレスビーの近くまで迫ってから押し戻された。オーストラリアは、イギリスがいつも守ってくれるわけではないと知った。ベン・チフリーの労働党政権は、完全雇用と公共事業、そしてイギリスとヨーロッパからの大規模な移民を計画している。白豪主義は今もそれ以外のすべての人を締め出している。その条件で、オーストラリアは一つの大陸を満たせるだろうか？"
+ },
+ "AUS_FLAVOR_TEXT": {
+  "en": "Austria is a republic again after seven years as part of Germany. Four armies occupy it, but the government elected in November is its own. Leopold Figl's coalition of conservatives and Socialists has to feed the country and persuade the Allies that Austria is a liberated country, not a defeated one. How long will the armies stay?",
+  "ja": "オーストリアは7年間ドイツの一部だったのち、再び共和国となった。4か国の軍隊に占領されているが、11月に選ばれた政府は自国のものだ。レオポルト・フィグルが率いる保守派と社会主義者の連立政権は、国民を食べさせ、オーストリアは敗戦国ではなく解放された国だと連合国に納得させなければならない。軍隊はいつまで留まるのだろうか？"
+ },
+ "AZB_FLAVOR_TEXT": {
+  "en": "The Democratic Party of Jafar Pishevari took over Tabriz in December, and Soviet troops kept the Iranian army away. The new government says it wants self-rule within Iran. It is giving out land, letting women vote and teaching in Azerbaijani. The Allies' treaty says that the Soviet troops must leave by March 2. Can it last without them?",
+  "ja": "ジャアファル・ピーシェヴァリーの民主党は12月にタブリーズを掌握し、ソ連軍がイラン軍を近づけなかった。新政府は、イランの中での自治を求めていると言う。土地を分け与え、女性に投票を認め、アゼルバイジャン語で教育を行っている。連合国の条約では、ソ連軍は3月2日までに去らなければならない。彼らなしで、この政府は続くのだろうか？"
+ },
+ "BEL_FLAVOR_TEXT": {
+  "en": "Belgium was freed quickly, its port at Antwerp could be used at once, and the copper and uranium of the Congo have left it in credit. The shops are filling sooner than in neighboring countries. King Leopold III, who surrendered in 1940 and stayed, is now in Switzerland, and Belgians are split over his return. Can the country agree on its king?",
+  "ja": "ベルギーは早くに解放され、アントワープの港はすぐに使うことができ、コンゴの銅とウランのおかげで貸し手の側にいる。店の棚は近隣の国々よりも早く埋まりつつある。1940年に降伏して国に残った国王レオポルド3世は今スイスにおり、その帰国をめぐってベルギー人は割れている。この国は自らの国王について合意できるだろうか？"
+ },
+ "BHN_FLAVOR_TEXT": {
+  "en": "Bahrain struck oil in 1932, before anyone else on the Arab side of the Gulf, and has a refinery, schools and a hospital to show for it. Pearl diving, which once employed most of its men, is dying out. Sheikh Salman rules with a British adviser at his side, and Iran claims the islands. What will Bahrain live on when its small oil field runs down?",
+  "ja": "バーレーンは1932年、湾岸のアラブ側でどこよりも早く石油を掘り当て、その成果として製油所と学校と病院を持っている。かつて男たちの大半が働いた真珠採りは、消えつつある。シェイク・サルマーンはイギリス人の顧問を傍らに置いて統治し、イランはこの島々の領有を主張している。小さな油田が尽きたとき、バーレーンは何で生きていくのだろうか？"
+ },
+ "BHU_FLAVOR_TEXT": {
+  "en": "Bhutan is closed to nearly all foreigners. King Jigme Wangchuck is the second of his line, and a treaty leaves his foreign relations to British India. There are no motor roads, taxes are paid in grain and labor, and serfs work the land of the great houses. When the British leave India, who will Bhutan have to deal with?",
+  "ja": "ブータンはほとんどすべての外国人に門を閉ざしている。国王ジグミ・ワンチュクは王朝の2代目で、条約により対外関係はイギリス領インドに委ねられている。自動車の通れる道はなく、税は穀物と労役で納められ、農奴が名家の土地を耕している。イギリスがインドを去ったら、ブータンは誰を相手にすることになるのだろうか？"
+ },
+ "BOL_FLAVOR_TEXT": {
+  "en": "Bolivia lives by its tin, and three companies own most of it. Major Villarroel took power in 1943 with a group of young officers and the MNR, and has promised rights to the miners and the Indian farmhands. The mine owners, the landlords and the parties of the left all want him gone. Will he last long enough to keep his promises?",
+  "ja": "ボリビアは錫で生きており、その大半を3つの会社が所有している。ビジャロエル少佐は1943年に青年将校の一団とMNRとともに権力を握り、鉱夫と先住民の農場労働者に権利を約束した。鉱山主も地主も左派の諸政党も、皆が彼を追い出したがっている。約束を果たせるまで、彼は持ちこたえられるだろうか？"
+ },
+ "BRZ_FLAVOR_TEXT": {
+  "en": "In October the army removed Getúlio Vargas after fifteen years in power. General Dutra won the election that followed and takes office at the end of January, with a new constitution to be written. Brazil sent a division to fight in Italy and is finishing its first great steel works at Volta Redonda. Can it become an industrial country, and stay a democracy?",
+  "ja": "10月、軍は15年にわたり権力の座にあったジェトゥリオ・ヴァルガスを退陣させた。続く選挙に勝ったドゥトラ将軍が1月末に就任し、新しい憲法もこれから書かれる。ブラジルは1個師団をイタリアの戦場に送り、ヴォルタ・レドンダでは初の大製鉄所を完成させようとしている。工業国になり、しかも民主主義国であり続けられるだろうか？"
+ },
+ "BUL_FLAVOR_TEXT": {
+  "en": "Bulgaria changed sides in September 1944, when the Red Army crossed the border. Its king, Simeon II, is eight years old, and the Fatherland Front rules with the Communists in the chief posts. Much of the old leadership was shot last year. The opposition stayed out of the November election and still speaks up. How long will it be allowed to?",
+  "ja": "ブルガリアは1944年9月、赤軍が国境を越えたときに陣営を変えた。国王シメオン2世は8歳で、主要な地位を共産主義者が占める祖国戦線が統治している。かつての指導層の多くは昨年銃殺された。野党は11月の選挙に加わらず、今も声を上げている。それはいつまで許されるのだろうか？"
+ },
+ "BUR_FLAVOR_TEXT": {
+  "en": "Armies fought their way across Burma twice, and its railways, oil wells and river boats are wrecked. The British governor is back from exile with a plan for three years of direct rule. Aung San, who fought beside the Japanese and then against them, leads a movement that won't wait so long. The hill peoples want promises of their own. Can Burma be one country?",
+  "ja": "軍隊は二度にわたって戦いながらビルマを横切り、鉄道も油井も川船も破壊された。亡命から戻ったイギリスの総督は、3年間の直接統治という計画を携えている。はじめは日本軍とともに、のちには日本軍と戦ったアウンサンは、それほど長くは待たない運動を率いている。山地の諸民族は、自分たちへの約束を求めている。ビルマは一つの国になれるだろうか？"
+ },
+ "CAN_FLAVOR_TEXT": {
+  "en": "Canada put more than a million people in uniform and built factories it did not have in 1939. Mackenzie King, prime minister for most of the past twenty-five years, now has to find them homes and work. Britain can no longer pay in dollars for Canadian wheat, and the United States is close and rich. Which of the two will Canada lean on?",
+  "ja": "カナダは100万人を超える人々に軍服を着せ、1939年にはなかった工場を建てた。過去25年のほとんどを首相として過ごしたマッケンジー・キングは、今や彼らに住まいと仕事を見つけなければならない。イギリスはもうカナダの小麦の代金をドルで払えず、アメリカは近くて豊かだ。カナダはどちらに寄りかかるのだろうか？"
+ },
+ "CEY_FLAVOR_TEXT": {
+  "en": "Every adult in Ceylon has had the vote since 1931, and its ministers already run most home affairs. A British commission has drawn up a constitution with more self-government, and D. S. Senanayake is asking London for full dominion status. Tea and rubber earn the money. Tamils in the north and on the tea estates fear a Sinhalese majority. Will independence bring them in?",
+  "ja": "セイロンでは1931年からすべての成人が選挙権を持ち、内政の大半はすでに自国の大臣が担っている。イギリスの委員会は自治を広げる憲法を起草し、D・S・セーナーナーヤカはロンドンに完全な自治領の地位を求めている。収入を稼ぐのは茶とゴムだ。北部と茶園のタミル人は、多数派のシンハラ人を恐れている。独立は彼らを迎え入れるのだろうか？"
+ },
+ "CHI_FLAVOR_TEXT": {
+  "en": "China has won the war it began fighting in 1937, at a cost of many millions of dead. Chiang Kai-shek's Nationalists hold the big cities and the Communists much of the northern countryside. An American envoy, General Marshall, is working for a truce, and the paper money buys less every week. Will China be rebuilt, or fight itself?",
+  "ja": "中国は1937年に始めた戦争に勝ったが、何百万、何千万もの命を失った。蒋介石の国民党は大都市を、共産党は北部の農村の多くを押さえている。アメリカの特使マーシャル将軍が停戦に向けて動き、紙幣で買えるものは週ごとに減っていく。中国は再建されるのか、それとも自らと戦うのだろうか？"
+ },
+ "CHL_FLAVOR_TEXT": {
+  "en": "Chile sells copper and nitrates, mostly to the United States, and their price decides its budget. The Radicals have governed since 1938, and their development corporation is building power stations and planning a steel works. President Ríos is gravely ill, and the Radicals, Socialists and Communists who elected him are quarreling. Who will hold them together?",
+  "ja": "チリは銅と硝石を主にアメリカへ売り、その価格が国の予算を決めている。1938年から急進党が政権を担い、その開発公社が発電所を建て、製鉄所を計画している。リオス大統領は重い病にあり、彼を当選させた急進党と社会党と共産党は争っている。誰が彼らを一つにまとめるのだろうか？"
+ },
+ "CLM_FLAVOR_TEXT": {
+  "en": "Liberals have held the presidency of Colombia since 1930, but President López resigned last summer and a caretaker sits in his place. The country votes in May, and the party has two candidates, because Jorge Eliécer Gaitán will not stand aside. Coffee pays for nearly everything Colombia buys abroad. Can the Liberals keep power while they are divided?",
+  "ja": "コロンビアでは1930年から自由党が大統領の座を占めてきたが、昨年の夏にロペス大統領が辞任し、今は暫定の大統領がその席にいる。国は5月に投票を行うが、ホルヘ・エリエセル・ガイタンが退こうとしないため、党には候補者が2人いる。コロンビアが国外で買うもののほとんどは、コーヒーが支払っている。割れたままの自由党は権力を保てるだろうか？"
+ },
+ "COS_FLAVOR_TEXT": {
+  "en": "President Picado governs Costa Rica with an unusual alliance: the followers of his predecessor, Calderón, the Communist unions and the blessing of the Catholic archbishop. It gave the country social insurance and a labor code. The opposition says that the election of 1944 was stolen, and is preparing for the next one in 1948. Will both sides accept the result?",
+  "ja": "ピカド大統領は風変わりな同盟によってコスタリカを治めている。前任者カルデロンの支持者、共産党系の労働組合、そしてカトリック大司教の祝福である。この同盟は国に社会保険と労働法典をもたらした。野党は1944年の選挙は盗まれたと言い、次の1948年の選挙に備えている。双方は結果を受け入れるのだろうか？"
+ },
+ "CUB_FLAVOR_TEXT": {
+  "en": "Sugar is most of what Cuba sells, and the United States buys it at a price settled in Washington. President Grau was elected in 1944 on a promise of honest government, and the unions and armed gangs that support his party want their share. Fulgencio Batista, who ruled before him, is living abroad. Can Cuba's constitution of 1940 be made to work?",
+  "ja": "キューバが売るものの大半は砂糖で、アメリカがワシントンで決まる価格でそれを買っている。グラウ大統領は1944年に清廉な政治を約束して当選し、与党を支える労働組合と武装した一味は分け前を求めている。以前の支配者フルヘンシオ・バティスタは国外で暮らしている。キューバの1940年憲法を機能させることはできるのだろうか？"
+ },
+ "CZH_FLAVOR_TEXT": {
+  "en": "Edvard Beneš is president of Czechoslovakia again. He governs with a National Front of all the legal parties, the Communists among them, which has taken the banks, the mines and the big factories into public ownership. Some three million Germans are being expelled, and a free election is due this year. Can one country keep friends in both Moscow and the West?",
+  "ja": "エドヴァルド・ベネシュは再びチェコスロバキアの大統領となった。共産党を含むすべての合法政党からなる国民戦線とともに統治し、銀行、鉱山、大工場を公有とした。およそ300万人のドイツ人が追放されつつあり、今年は自由選挙が行われる予定だ。一つの国がモスクワと西側の両方に友人を持ち続けられるだろうか？"
+ },
+ "DEI_FLAVOR_TEXT": {
+  "en": "The Dutch have come back to the Indies behind British and Australian troops. They hold the outer islands and a few ports on Java, while most of Java and Sumatra follows the republic that Sukarno declared in August. The governor, Hubertus van Mook, is ready to offer a place in a commonwealth. Can the Dutch keep the Indies by talking, or only by force?",
+  "ja": "オランダ人はイギリス軍とオーストラリア軍の後ろについて東インドに戻ってきた。外側の島々とジャワのいくつかの港を押さえているが、ジャワとスマトラの大半は、スカルノが8月に宣言した共和国に従っている。総督フベルトゥス・ファン・モークは、連邦の中の地位を与える用意がある。オランダは話し合いで東インドを保てるのか、それとも力によるしかないのだろうか？"
+ },
+ "DEN_FLAVOR_TEXT": {
+  "en": "Denmark came out of the occupation with its farms and towns almost whole. It has butter and bacon to sell and needs Britain to pay a fair price for them. More than two hundred thousand German refugees are in its camps, and some Danes want South Schleswig back. Neutrality did not save the country in 1940. What will protect it now?",
+  "ja": "デンマークは、農場も町もほとんど無傷で占領を抜け出した。売るべきバターとベーコンがあり、イギリスに公正な値段を払ってもらう必要がある。収容所には20万人を超えるドイツ人難民がおり、南シュレースヴィヒを取り戻したいと考えるデンマーク人もいる。1940年、中立は国を救わなかった。今度は何が国を守るのだろうか？"
+ },
+ "DOM_FLAVOR_TEXT": {
+  "en": "Rafael Trujillo has ruled the Dominican Republic since 1930 and has given its capital his own name. A large part of the country's business belongs to him and his family. Cuba, Guatemala and Venezuela shelter the people he has driven out, and he keeps an army large enough to meet them. How long can he hold on while dictators fall around him?",
+  "ja": "ラファエル・トルヒーヨは1930年からドミニカ共和国を支配し、首都に自らの名を付けた。国の事業の大きな部分が、彼とその一族のものである。キューバ、グアテマラ、ベネズエラは彼に追われた人々をかくまい、彼はそれを迎え撃てるだけの軍隊を抱えている。周りで独裁者が倒れていく中、彼はいつまで持ちこたえられるだろうか？"
+ },
+ "ECU_FLAVOR_TEXT": {
+  "en": "Ecuador lost a war to Peru in 1941 and signed away most of the Amazon land it claimed at Rio the next year. A rising in 1944 brought back President Velasco Ibarra, who has since fallen out with the left that carried him in and with the constitution it wrote. Can he govern without them?",
+  "ja": "エクアドルは1941年にペルーとの戦争に敗れ、翌年リオで、領有を主張していたアマゾンの土地の大半を手放す署名をした。1944年の蜂起で返り咲いたベラスコ・イバラ大統領は、その後、自分を担ぎ上げた左派とも、左派が書いた憲法とも仲たがいした。それらなしに、彼は統治できるだろうか？"
+ },
+ "EGY_FLAVOR_TEXT": {
+  "en": "Egypt housed and supplied the armies that fought in its desert, and Britain owes it hundreds of millions of pounds. A treaty of 1936 still keeps British troops in Cairo and along the canal, and Egypt has just asked for a new one. King Farouk picks his own ministers, and most farming families have little land or none. Who will get the British out first, the king or the street?",
+  "ja": "エジプトは自国の砂漠で戦った軍隊に宿と物資を与え、イギリスは数億ポンドの借りを負っている。1936年の条約により、今もイギリス軍がカイロと運河沿いに駐留しており、エジプトは新しい条約を求めたばかりだ。ファルーク国王は大臣を自ら選び、農家のほとんどは土地をわずかしか、あるいはまったく持たない。イギリス人を先に追い出すのは国王か、それとも街頭の民衆だろうか？"
+ },
+ "ELS_FLAVOR_TEXT": {
+  "en": "Coffee grows on the hillsides of El Salvador, and a few families own most of it. A general strike brought down the dictator Martínez in 1944, but another general, Castaneda Castro, was elected last year without a real opponent. Some of the younger officers want reform. Will the coffee planters allow any?",
+  "ja": "エルサルバドルの山腹にはコーヒーが育ち、その大半を少数の家族が所有している。1944年、ゼネストが独裁者マルティネスを倒したが、昨年は別の将軍カスタネダ・カストロが、対抗馬らしい対抗馬もないまま選ばれた。若い将校の中には改革を望む者もいる。コーヒー農園主たちは、それを少しでも許すのだろうか？"
+ },
+ "EOT_FLAVOR_TEXT": {
+  "en": "Emir Abdullah has ruled Transjordan under a British mandate since 1921. Britain pays for his Arab Legion, one of the best trained armies in the Arab world, and British officers command it. He expects independence as the reward for his loyalty in the war, and his ambitions reach to Syria and Palestine. How far will Britain let him go?",
+  "ja": "アミール・アブドゥッラーは1921年から、イギリスの委任統治の下でトランスヨルダンを治めている。アラブ世界で最もよく訓練された軍隊の一つであるアラブ軍団は、イギリスが費用を払い、イギリス人将校が指揮する。彼は戦争中の忠誠の報いとして独立を期待し、その野心はシリアとパレスチナにまで及んでいる。イギリスは彼をどこまで行かせるのだろうか？"
+ },
+ "ETH_FLAVOR_TEXT": {
+  "en": "Haile Selassie has been back on his throne since 1941, when British and Ethiopian troops drove the Italians out. He is building ministries, courts and an army for a country that still lives by its harvests. Ethiopia has no port of its own, and claims Eritrea, which Britain has governed since the Italians lost it. Will the emperor get his coast?",
+  "ja": "ハイレ・セラシエは、イギリス軍とエチオピア軍がイタリア軍を追い出した1941年に帝位へ戻った。今も収穫で生きる国のために、省庁と裁判所と軍隊を築いている。エチオピアには自らの港がなく、イタリアが失って以来イギリスが統治しているエリトリアの領有を主張している。皇帝は海岸を手に入れられるだろうか？"
+ },
+ "FIN_FLAVOR_TEXT": {
+  "en": "Finland fought the Soviet Union twice and was never occupied. It has lost a tenth of its land, has some four hundred thousand people to resettle, and owes Moscow reparations in ships and machines. President Mannerheim is in poor health, and Prime Minister Paasikivi believes that Finland's safety lies in Moscow's trust. How much will that trust cost?",
+  "ja": "フィンランドはソビエト連邦と二度戦い、一度も占領されなかった。国土の10分の1を失い、およそ40万人を移住させねばならず、モスクワには船と機械で賠償を払う義務がある。マンネルヘイム大統領は健康がすぐれず、パーシキヴィ首相はフィンランドの安全はモスクワの信頼にあると信じている。その信頼は、どれほど高くつくのだろうか？"
+ },
+ "FRA_FLAVOR_TEXT": {
+  "en": "Charles de Gaulle heads a provisional government of Communists, Socialists and Christian Democrats, and quarrels with them while an assembly writes a new constitution. Bread is rationed again, and the big banks now belong to the state. Vietnam has declared its independence, and a rising in Algeria last May was put down with thousands of dead. Will France keep its empire, and at what price?",
+  "ja": "シャルル・ド・ゴールは、共産党、社会党、キリスト教民主主義者からなる臨時政府を率い、議会が新しい憲法を書く間、彼らと言い争っている。パンは再び配給となり、大銀行は今や国のものだ。ベトナムは独立を宣言し、昨年5月のアルジェリアの蜂起は数千人の死者を出して鎮圧された。フランスは帝国を保てるのか、そしてどれほどの代償を払うのだろうか？"
+ },
+ "GBR_FLAVOR_TEXT": {
+  "en": "Britain has won the war and can hardly pay for the peace. An American loan is meant to see it through while Clement Attlee's Labour government brings in a national health service and takes over coal, the railways and steel. India has been promised its freedom, and Palestine is close to revolt. How much of the empire can Britain keep, and does it want to?",
+  "ja": "イギリスは戦争に勝ったが、平和の費用をほとんど払えない。クレメント・アトリーの労働党政権が国民保健サービスを導入し、石炭と鉄道と鉄鋼を引き取る間を、アメリカの借款で乗り切るつもりだ。インドには自由が約束され、パレスチナは反乱の寸前にある。イギリスは帝国をどれだけ保てるのか、そもそも保ちたいのだろうか？"
+ },
+ "GENERIC_FLAVOR_TEXT": {
+  "en": "The war that ended in 1945 brought down governments and empires in every part of the world. New countries are being founded, old ones are looking for protectors, and the victors no longer agree with one another. Where will this country stand among them?",
+  "ja": "1945年に終わった戦争は、世界のあらゆる場所で政府と帝国を倒した。新しい国が生まれ、古い国は庇護者を探し、戦勝国どうしの足並みはもうそろっていない。その中で、この国はどこに立つのだろうか？"
+ },
+ "GFR_FLAVOR_TEXT": {
+  "en": "The smallest of Germany's three western zones runs along the Rhine from the Palatinate to the Swiss border, and takes in the Saar. France lives off its food, takes its coal and timber, and objects to every plan that would make one Germany again. The towns are hungry. Will the French Zone be kept apart, or join the others?",
+  "ja": "ドイツ西側の3つの占領地区のうち最も小さいこの地区は、プファルツからスイス国境までライン川に沿って延び、ザールを含む。フランスはここの食料で暮らし、石炭と木材を持ち去り、ドイツを再び一つにするどんな計画にも反対している。町は飢えている。フランス占領地区は切り離されたままなのか、それとも他の地区に加わるのだろうか？"
+ },
+ "GRE_FLAVOR_TEXT": {
+  "en": "Famine and occupation killed hundreds of thousands of Greeks, and in December 1944 the government and the Communist-led resistance fought each other in Athens. British troops now keep the peace and Britain pays the bills. An election is planned for March. Armed royalists hunt the old partisans in the villages, and some have gone back to the mountains. Can a second war be stopped?",
+  "ja": "飢饉と占領は数十万のギリシャ人の命を奪い、1944年12月には政府と共産党が率いる抵抗勢力がアテネで戦った。今はイギリス軍が治安を守り、イギリスが勘定を払っている。選挙は3月に予定されている。武装した王党派が村々で元パルチザンを狩り立て、山に戻った者もいる。二度目の戦争は止められるだろうか？"
+ },
+ "GSV_FLAVOR_TEXT": {
+  "en": "The Soviet Zone is the east of what is left of Germany, with Berlin in the middle of it. The great estates were broken up last autumn, and Soviet crews are taking factories apart for reparations. The Communists are pressing the Social Democrats to join them in one party. Will this be part of a united Germany, or a country of its own?",
+  "ja": "ソ連占領地区は、ドイツに残された土地の東部であり、その真ん中にベルリンがある。昨年の秋に大農場が解体され、ソ連の作業隊が賠償として工場を取り外している。共産党は社会民主党に、一つの党に合同するよう迫っている。ここは統一ドイツの一部になるのか、それとも独自の国になるのだろうか？"
+ },
+ "GUA_FLAVOR_TEXT": {
+  "en": "Guatemala threw out its dictators in 1944, and a teacher, Juan José Arévalo, is president under a new constitution. He wants schools, social insurance and a labor code. The United Fruit Company grows the country's bananas and has a hand in its railway and its chief port. How far can reform go before it meets the company?",
+  "ja": "グアテマラは1944年に独裁者を追い払い、教師だったフアン・ホセ・アレバロが新しい憲法の下で大統領となっている。彼は学校と社会保険と労働法典を求めている。ユナイテッド・フルーツ社はこの国のバナナを育て、鉄道と主要な港にも関わっている。改革は、この会社にぶつかるまでどこまで進めるのだろうか？"
+ },
+ "GUK_FLAVOR_TEXT": {
+  "en": "The British Zone has the Ruhr, with its coal and steel, and some of the most heavily bombed cities in Europe. It can't feed itself, and Britain, which rations food at home, is paying for German bread. Social Democrats and the new Christian Democrats are getting ready for the first elections. Who will own the Ruhr, and what will it be allowed to make?",
+  "ja": "イギリス占領地区には、石炭と鉄鋼を産するルールと、ヨーロッパで最も激しく爆撃された都市のいくつかがある。自らを養うことはできず、本国でも食料を配給しているイギリスが、ドイツ人のパン代を払っている。社会民主党と新しいキリスト教民主主義者は、最初の選挙の準備を進めている。ルールは誰のものになり、何を作ることを許されるのだろうか？"
+ },
+ "GUS_FLAVOR_TEXT": {
+  "en": "The American Zone holds Bavaria, Hesse and the north of Württemberg and Baden. The Army governs through German ministers it appointed, and the first towns elect their councils this month. The trial of the Nazi leaders opened at Nuremberg in November. Food and housing are short, and trains of expelled Germans arrive from the east. When will Germans govern themselves again?",
+  "ja": "アメリカ占領地区は、バイエルンとヘッセン、そしてヴュルテンベルクとバーデンの北部からなる。軍は自ら任命したドイツ人の大臣を通じて統治し、今月には最初の町々が議会を選ぶ。11月にはニュルンベルクでナチス指導者の裁判が始まった。食料と住宅は足りず、東からは追放されたドイツ人を乗せた列車が着く。ドイツ人が再び自らを治めるのはいつだろうか？"
+ },
+ "HAI_FLAVOR_TEXT": {
+  "en": "President Lescot governs Haiti with a small light-skinned elite and has extended his own term. During the war farmers were driven off their land for rubber plantations that have since failed. Students in Port-au-Prince are calling for his resignation in their newspaper. Will the army stand by him?",
+  "ja": "レスコ大統領は、肌の色の薄い少数のエリートとともにハイチを治め、自らの任期を延ばした。戦争中、農民はゴム農園のために土地を追われたが、その農園はすでに失敗している。ポルトープランスの学生たちは、自分たちの新聞で彼の辞任を求めている。軍は彼の側に立つのだろうか？"
+ },
+ "HND_FLAVOR_TEXT": {
+  "en": "Britain has said that India will govern itself, and has not settled to whom it will hand over. The Congress wants one country. Muhammad Ali Jinnah's Muslim League wants Pakistan, and has just won every Muslim seat in the central assembly. A famine killed millions in Bengal in 1943, and food is short again. Will India be one country or two?",
+  "ja": "イギリスはインドが自らを治めることになると述べたが、誰に引き渡すかはまだ決めていない。国民会議は一つの国を望んでいる。ムハンマド・アリー・ジンナーのムスリム連盟はパキスタンを望み、中央議会のムスリム議席をすべて獲得したばかりだ。1943年にはベンガルの飢饉で数百万人が死に、食料は再び足りない。インドは一つの国になるのか、それとも二つになるのだろうか？"
+ },
+ "HON_FLAVOR_TEXT": {
+  "en": "Tiburcio Carías has been president of Honduras since 1933 and has twice had his term extended without an election. American banana companies own the plantations and railways of the north coast. His opponents are in prison or abroad, and two neighboring countries have just removed dictators of their own. Can Carías outlast them?",
+  "ja": "ティブルシオ・カリアスは1933年からホンジュラスの大統領を務め、二度、選挙なしに任期を延ばしている。北海岸の農園と鉄道はアメリカのバナナ会社のものだ。反対派は獄中か国外におり、隣の2つの国は自らの独裁者を追い払ったばかりだ。カリアスは彼らより長く持ちこたえられるだろうか？"
+ },
+ "HUN_FLAVOR_TEXT": {
+  "en": "The Smallholders won a free election in Hungary in November with 57 percent of the vote. The Red Army is still in the country, the Communists sit in the government, and reparations have to be paid. The throne is empty and a republic is expected. The pengő loses value by the day. Will the election still count when the money is worth nothing?",
+  "ja": "小農業者党は11月、ハンガリーの自由選挙で57パーセントの票を得て勝利した。赤軍は今も国内におり、共産党は政府に席を占め、賠償も払わなければならない。王座は空で、共和国になると見られている。ペンゲーの価値は日ごとに下がっていく。金が無価値になったとき、選挙にはまだ意味があるのだろうか？"
+ },
+ "ICL_FLAVOR_TEXT": {
+  "en": "Iceland ended its union with Denmark in 1944 and became a republic while American troops were guarding it. Their bases brought roads, work and savings, which the government is spending on new trawlers. Washington has asked to keep bases here for the long term. What should a country of 130,000 people with no army answer?",
+  "ja": "アイスランドは1944年、アメリカ軍に守られている間にデンマークとの連合を終え、共和国となった。彼らの基地は道路と仕事と貯えをもたらし、政府はそれを新しいトロール船に使っている。ワシントンは、ここに長期にわたって基地を保ちたいと求めてきた。軍隊を持たない人口13万人の国は、どう答えるべきだろうか？"
+ },
+ "IDN_FLAVOR_TEXT": {
+  "en": "Sukarno and Hatta declared Indonesia independent two days after Japan surrendered. The republic holds most of Java and Sumatra with an army of young volunteers, and no other country has recognized it. In November they fought the British for three weeks at Surabaya. Prime Minister Sjahrir wants to talk, and many of the fighters don't. What will the Dutch agree to?",
+  "ja": "スカルノとハッタは、日本の降伏の2日後にインドネシアの独立を宣言した。共和国は若い義勇兵の軍隊でジャワとスマトラの大半を押さえているが、承認した国はまだ一つもない。11月にはスラバヤで3週間にわたってイギリス軍と戦った。シャフリル首相は話し合いを望み、戦う者の多くは望んでいない。オランダは何に同意するのだろうか？"
+ },
+ "IMO_FLAVOR_TEXT": {
+  "en": "The interior of Oman obeys an Imam, Muhammad al-Khalili, chosen by the scholars and tribal leaders of the Ibadi faith. The Treaty of Seeb of 1920 keeps the Sultan in Muscat out of its affairs. The tribes live by dates and herding. The Sultan has given an oil company leave to search here without asking the Imam. Can the Imamate keep both of them out?",
+  "ja": "オマーンの内陸部は、イバード派の学者と部族の長たちに選ばれたイマーム、ムハンマド・アル＝ハリーリーに従っている。1920年のシーブ条約により、マスカットのスルタンはその内政に関われない。諸部族はナツメヤシと牧畜で暮らしている。スルタンはイマームに断りなく、石油会社にここでの探査を許した。イマーム国は両者を締め出しておけるだろうか？"
+ },
+ "INC_FLAVOR_TEXT": {
+  "en": "The French came back to Saigon behind British troops, and mean to rule Indochina as a federation under their own high commissioner. In Hanoi Ho Chi Minh has declared Vietnam independent. The rice fields and rubber estates of the south need workers and peace. Will France talk to Hanoi, or send an army?",
+  "ja": "フランス人はイギリス軍の後ろについてサイゴンに戻り、インドシナを自らの高等弁務官の下の連邦として治めるつもりだ。ハノイではホー・チ・ミンがベトナムの独立を宣言した。南部の水田とゴム農園には、働き手と平和が必要だ。フランスはハノイと話し合うのか、それとも軍隊を送るのだろうか？"
+ },
+ "IRE_FLAVOR_TEXT": {
+  "en": "Ireland stayed neutral in the war, and has few friends among the victors. Éamon de Valera has governed since 1932 on the promise of full independence and an end to partition. The farms can't employ everyone, and tens of thousands of people leave each year to work in Britain. Can Ireland give them a reason to stay?",
+  "ja": "アイルランドは戦争で中立を守り、戦勝国の中に友人は少ない。エイモン・デ・ヴァレラは、完全な独立と南北分断の終わりを約束して1932年から政権を担っている。農場は全員を雇うことができず、毎年何万人もの人々がイギリスへ働きに出る。アイルランドは彼らに留まる理由を与えられるだろうか？"
+ },
+ "IRQ_FLAVOR_TEXT": {
+  "en": "Iraq's king is ten years old, and his uncle Abd al-Ilah rules for him. In 1941 a British army removed a government that leaned toward Germany, and British air bases are still here. The sheikhs own most of the land, oil from Kirkuk pays for the state, and Mustafa Barzani's Kurdish rebels have crossed into Iran. Will Iraqis put up with the British for much longer?",
+  "ja": "イラクの国王は10歳で、母方のおじアブドゥル・イラーフが代わって統治している。1941年にはドイツに傾いた政府をイギリス軍が排除し、イギリスの空軍基地は今もここにある。土地の大半はシェイクたちのもので、国の費用はキルクークの石油が支え、ムスタファ・バルザーニーのクルド人反乱軍は国境を越えてイランに入った。イラク人はあとどれだけイギリス人に耐えるのだろうか？"
+ },
+ "ITA_FLAVOR_TEXT": {
+  "en": "Italy lost the war, changed sides and became its battlefield. Alcide De Gasperi leads a cabinet of the parties that resisted Fascism, Communists and Catholics together. This year Italians, women now among the voters, will choose between the king and a republic. A peace treaty will settle Trieste, the colonies and the fleet. What will Italy have left?",
+  "ja": "イタリアは戦争に敗れ、陣営を変え、その戦場となった。アルチーデ・デ・ガスペリは、ファシズムに抵抗した諸政党からなる、共産党とカトリックが同席する内閣を率いている。今年イタリア人は、新たに有権者となった女性たちとともに、国王か共和国かを選ぶ。講和条約がトリエステと植民地と艦隊の行方を決めるだろう。イタリアには何が残るのだろうか？"
+ },
+ "JAP_FLAVOR_TEXT": {
+  "en": "Japan has surrendered, lost its empire and is governed under the orders of General MacArthur. Its cities are burnt out, two of them by atomic bombs, and food is short. This New Year's Day the emperor has told the nation that he is not a god. The Americans want a new constitution and no army. What kind of country will be left when they go?",
+  "ja": "日本は降伏して帝国を失い、マッカーサー元帥の命令の下で統治されている。都市は焼け野原となり、そのうち二つは原子爆弾によるもので、食料も足りない。この元日、天皇は自らが神ではないと国民に告げた。アメリカは新しい憲法を求め、軍隊は持たせないつもりだ。彼らが去るとき、どのような国が残っているのだろうか？"
+ },
+ "KUR_FLAVOR_TEXT": {
+  "en": "In Mahabad, in the northwest of Iran, Qazi Muhammad and his Kurdish Democratic Party are about to proclaim a republic. Mustafa Barzani has brought his fighters from Iraq, and the tribal chiefs supply the rest of the army. The Soviet Union has promised help, and its troops are due to leave Iran by March 2. Can a Kurdish state live without them?",
+  "ja": "イラン北西部のマハーバードで、カーズィー・ムハンマドと彼のクルド民主党が、まもなく共和国を宣言しようとしている。ムスタファ・バルザーニーはイラクから戦士を連れてきており、軍の残りは部族の長たちが出している。ソビエト連邦は援助を約束したが、その軍隊は3月2日までにイランを去ることになっている。クルド人の国家は彼らなしで生きられるだろうか？"
+ },
+ "KUW_FLAVOR_TEXT": {
+  "en": "Kuwait has known since 1938 that it sits on a great oil field. The war stopped the work and the wells were sealed, but the first cargo is expected this year. Sheikh Ahmad rules with the merchant families, whose elected council he closed in 1939. The town still lives behind a wall by shipping and trade. Who will share in the oil?",
+  "ja": "クウェートは1938年から、自らが大油田の上にあることを知っている。戦争で工事は止まり、油井は封じられたが、最初の積み荷は今年出ると見込まれている。シェイク・アフマドは商家の一族たちとともに統治しているが、彼らの選んだ議会を1939年に閉じた。町は今も城壁の内側で、海運と交易によって暮らしている。石油の分け前にあずかるのは誰だろうか？"
+ },
+ "LAO_FLAVOR_TEXT": {
+  "en": "When Japan surrendered, the princes and officials of the Lao Issara declared Laos independent and removed the king, who wanted the French to return. They govern from Vientiane with few soldiers and little money. The French are already back in the south. Can Laos stay free without a friend?",
+  "ja": "日本が降伏すると、ラオ・イサラの王族と官吏たちはラオスの独立を宣言し、フランスの復帰を望んだ国王を退位させた。彼らはわずかな兵士とわずかな金で、ビエンチャンから統治している。南部にはすでにフランス軍が戻っている。ラオスは友人なしで自由でいられるだろうか？"
+ },
+ "LEB_FLAVOR_TEXT": {
+  "en": "Lebanon ended the French mandate in 1943, and French troops have still not left. By an unwritten pact its religions share the offices of state: the president is a Maronite Christian and the prime minister a Sunni Muslim. Beirut has the port, the banks and the schools of the region. Will the pact hold if its neighbors go to war?",
+  "ja": "レバノンは1943年にフランスの委任統治を終わらせたが、フランス軍はまだ去っていない。不文の協約により、諸宗派が国の要職を分け合っている。大統領はマロン派キリスト教徒、首相はスンナ派ムスリムである。ベイルートにはこの地域の港と銀行と学校がある。隣国が戦争を始めても、協約は持ちこたえるだろうか？"
+ },
+ "LIB_FLAVOR_TEXT": {
+  "en": "Liberia was founded by Black Americans, many of them freed from slavery, and their descendants in the True Whig Party have governed it since 1878. Rubber from the Firestone plantations pays most of its bills. President Tubman is opening the country to foreign companies, and the vote to men of the interior who pay tax on their huts. How far will he let the interior into the government?",
+  "ja": "リベリアは、多くが奴隷の身から解放されたアメリカの黒人によって建国され、その子孫が真正ホイッグ党を通じて1878年から治めている。国の費用のほとんどは、ファイアストン農園のゴムが払っている。タブマン大統領は外国企業に国を開き、小屋税を納める内陸の男たちに選挙権を開いている。彼は内陸の人々をどこまで政府に入れるのだろうか？"
+ },
+ "LUX_FLAVOR_TEXT": {
+  "en": "The battle of the Ardennes wrecked the north of Luxembourg a year ago, and many of the young men forced into the German army are still missing. The steel works are whole. The grand duchess is home, neutrality has failed twice, and a customs union with Belgium and the Netherlands has been signed. Where should so small a country look for safety?",
+  "ja": "1年前のアルデンヌの戦いはルクセンブルクの北部を破壊し、ドイツ軍に強制的に入れられた若者の多くは今も行方がわからない。製鉄所は無傷だ。女大公は帰国し、中立は二度失敗し、ベルギーおよびオランダとの関税同盟が調印された。これほど小さな国は、どこに安全を求めるべきだろうか？"
+ },
+ "MEX_FLAVOR_TEXT": {
+  "en": "Mexico took over its oil in 1938 and has shared out much of its farmland among the villages. The war brought orders for its mines and mills and sent workers north to American farms. In July the ruling party's candidate, Miguel Alemán, stands for president with a plan for industry. Will the villages share in what it earns?",
+  "ja": "メキシコは1938年に石油を国のものとし、農地の多くを村々に分け与えた。戦争は鉱山と工場に注文をもたらし、労働者を北のアメリカの農場へ送り出した。7月には与党の候補ミゲル・アレマンが、工業化の計画を掲げて大統領選に臨む。工業の稼ぎに、村々もあずかれるのだろうか？"
+ },
+ "MGL_FLAVOR_TEXT": {
+  "en": "In October Mongolians voted to confirm the independence they have had in practice since 1921, and China has promised to accept the result. Marshal Choibalsan rules with Soviet help. The monasteries have been destroyed, and most of the people are herders. How independent can a country be with the Soviet Union for its only partner?",
+  "ja": "10月、モンゴル人は1921年から事実上手にしていた独立を投票で確認し、中国はその結果を受け入れると約束した。チョイバルサン元帥はソ連の助けを得て統治している。僧院は破壊され、国民の大半は牧民である。ソビエト連邦だけを相手とする国は、どこまで独立していられるのだろうか？"
+ },
+ "MLD_FLAVOR_TEXT": {
+  "en": "The Maldives are a sultanate under British protection, more than a thousand coral islands that live by fish and coconuts. The sultan chosen last year lives abroad, and a small circle of officials governs in his name. The war cut off the rice ships, and people went hungry. The British built a base on Addu Atoll that they no longer need. Is there still a use for a sultan?",
+  "ja": "モルディブはイギリスの保護下にあるスルタン国で、千を超えるサンゴ礁の島々が魚とココナッツで暮らしている。昨年選ばれたスルタンは国外に住み、少数の役人がその名において統治している。戦争で米を運ぶ船が途絶え、人々は飢えた。イギリスはアッドゥ環礁に基地を築いたが、もう必要としていない。スルタンにはまだ使い道があるのだろうか？"
+ },
+ "MOR_FLAVOR_TEXT": {
+  "en": "Morocco has been a French protectorate since 1912, with the north under Spain. Moroccan soldiers fought for France in Italy and on the Rhine. The new Istiqlal party asked for independence in 1944, and its leaders were arrested. Sultan Mohammed V listens to them, while the settlers and the great chiefs hold to France. Which side will the Sultan choose in public?",
+  "ja": "モロッコは1912年からフランスの保護領で、北部はスペインの下にある。モロッコ人兵士はイタリアとライン川でフランスのために戦った。新しいイスティクラール党は1944年に独立を求め、指導者たちは逮捕された。スルタン・ムハンマド5世は彼らに耳を傾け、入植者と大首長たちはフランスにしがみついている。スルタンは公の場でどちらの側を選ぶのだろうか？"
+ },
+ "NEP_FLAVOR_TEXT": {
+  "en": "The Rana family has held the office of prime minister by inheritance for a century, and the king is a figurehead in his palace. Great numbers of Gurkhas fought for Britain in the war and are now coming home. The Ranas have always leaned on the British in India, and the British are preparing to leave. Who will govern Nepal without them?",
+  "ja": "ラナ家は1世紀にわたって首相の職を世襲し、国王は宮殿の中のお飾りである。大勢のグルカ兵が戦争でイギリスのために戦い、今、故郷へ帰りつつある。ラナ家は常にインドのイギリス人を頼りとしてきたが、そのイギリス人は去る準備をしている。彼らなしで、誰がネパールを治めるのだろうか？"
+ },
+ "NET_FLAVOR_TEXT": {
+  "en": "The last winter of the occupation starved the Dutch cities, and the sea was let in over whole polders. Ports, bridges and railways have to be rebuilt. On the other side of the world Indonesia has declared itself a republic, and most people in the Netherlands believe the country can't recover without the Indies. Can The Hague pay for a war to get them back?",
+  "ja": "占領の最後の冬はオランダの都市を飢えさせ、干拓地がいくつも丸ごと海水に沈められた。港も橋も鉄道も建て直さなければならない。世界の反対側ではインドネシアが共和国を宣言し、オランダ人の多くは東インドなしに国は立ち直れないと信じている。ハーグは、それを取り戻す戦争の費用を払えるのだろうか？"
+ },
+ "NEW_FLAVOR_TEXT": {
+  "en": "Newfoundland ran out of money in the 1930s and gave up its parliament, and a commission sent from London has governed it since 1934. American and Canadian bases brought work during the war, and the treasury is full again. Britain has announced that an elected convention will discuss the future. Will Newfoundland govern itself, keep the commission or join Canada?",
+  "ja": "ニューファンドランドは1930年代に資金が尽きて議会を手放し、1934年からはロンドンから送られた委員会が治めている。戦争中はアメリカとカナダの基地が仕事をもたらし、国庫は再び満ちている。イギリスは、選挙で選ばれた国民会議が将来を話し合うと発表した。ニューファンドランドは自らを治めるのか、委員会を残すのか、それともカナダに加わるのだろうか？"
+ },
+ "NIC_FLAVOR_TEXT": {
+  "en": "Anastasio Somoza seized Nicaragua in 1936 with the National Guard, which he still commands, and has grown rich in office. Protests in 1944 made him promise not to run again, and Washington wants him to keep his word. The election is due in 1947. Will he really leave?",
+  "ja": "アナスタシオ・ソモサは1936年、今も指揮する国家警備隊を使ってニカラグアを奪い、権力の座で富を築いた。1944年の抗議により、彼は再出馬しないと約束させられ、ワシントンは約束を守るよう望んでいる。選挙は1947年に予定されている。彼は本当に去るのだろうか？"
+ },
+ "NKO_FLAVOR_TEXT": {
+  "en": "Soviet troops entered Korea north of the 38th parallel in August and govern through people's committees. Kim Il Sung, who came home with them, leads the Communists here. The north has the dams, mines and chemical works that Japan built, and the south has most of the rice. Will the two halves be put together again, and by whom?",
+  "ja": "ソ連軍は8月に北緯38度線以北の朝鮮に入り、人民委員会を通じて統治している。彼らとともに帰国した金日成が、ここの共産主義者を率いている。北には日本が建てたダムと鉱山と化学工場があり、南には米の大半がある。二つの半分は再び一つになるのか、そしてそれを成すのは誰だろうか？"
+ },
+ "NOR_FLAVOR_TEXT": {
+  "en": "Norway lost half its merchant fleet in the war, and the retreating Germans burned its far north. The Labour Party won a majority in October, and Einar Gerhardsen means to rebuild the country by plan. The Soviet troops who freed the north have gone home. Can Norway stay on good terms with all of the victors?",
+  "ja": "ノルウェーは戦争で商船隊の半分を失い、退却するドイツ軍は最北部を焼き払った。労働党は10月に過半数を獲得し、エイナル・ゲルハルドセンは計画に基づいて国を再建するつもりだ。北部を解放したソ連軍は国へ帰った。ノルウェーはすべての戦勝国と良い関係を保てるだろうか？"
+ },
+ "NZL_FLAVOR_TEXT": {
+  "en": "New Zealanders fought in Greece, North Africa, Italy and the Pacific. Peter Fraser's Labour government has built state houses and brought in free hospitals and pensions, and Britain buys all the butter, lamb and wool that the farms can send. The war showed that New Zealand's safety depends on the United States as well. Can it have both as friends?",
+  "ja": "ニュージーランド人はギリシャ、北アフリカ、イタリア、太平洋で戦った。ピーター・フレイザーの労働党政権は公営住宅を建て、無料の病院と年金を導入し、イギリスは農場が送れるだけのバターと子羊肉と羊毛をすべて買っている。戦争は、ニュージーランドの安全がアメリカにもかかっていることを示した。両国をともに友人にできるだろうか？"
+ },
+ "OMA_FLAVOR_TEXT": {
+  "en": "Sultan Said bin Taimur holds Muscat, the coast and Dhofar, while the interior obeys an Imam of its own. The state was deep in debt when he inherited it in 1932, and hard saving and British payments have cleared it. His treaties tie him closely to Britain. He wants the interior back, and any oil that lies under it. Can he take it?",
+  "ja": "スルタン・サイード・ビン・タイムールはマスカットと海岸とドファールを押さえているが、内陸部は独自のイマームに従っている。1932年に継いだとき国は借金に沈んでいたが、厳しい倹約とイギリスからの支払いで返し終えた。彼の条約は、国をイギリスに固く結び付けている。彼は内陸部と、その下に眠るかもしれない石油を取り戻したい。それを手にできるだろうか？"
+ },
+ "PCN_FLAVOR_TEXT": {
+  "en": "From Yan'an the Chinese Communists govern tens of millions of people in the villages of the north, and their troops have hurried into Manchuria. They have a large army, few cities and hardly any industry. Mao Zedong has been to Chongqing to talk with Chiang Kai-shek, while both sides moved their armies. Is there room in China for two governments?",
+  "ja": "中国共産党は延安から北部の村々に住む数千万人を治め、その軍隊は満州へと急いだ。大きな軍隊を持つが、都市は少なく、工業はほとんどない。毛沢東は重慶へ赴いて蒋介石と話し合ったが、その間も双方は軍を動かしていた。中国に二つの政府の居場所はあるのだろうか？"
+ },
+ "PER_FLAVOR_TEXT": {
+  "en": "Britain and the Soviet Union occupied Iran in 1941 to open a road to Russia, and sent its shah into exile. His young son Mohammad Reza has the throne and little power. Soviet troops are still in the north, where Tabriz has set up a government of its own. The oil of Abadan earns more for its British owners than for Iran. Can Tehran get its country back?",
+  "ja": "イギリスとソビエト連邦は1941年、ロシアへの道を開くためにイランを占領し、シャーを亡命させた。その若い息子モハンマド・レザーは王座にあるが、権力はほとんどない。ソ連軍は今も北部におり、そこではタブリーズが独自の政府を立てている。アーバーダーンの石油は、イランよりもイギリス人の所有者に多くの利益をもたらしている。テヘランは自分の国を取り戻せるだろうか？"
+ },
+ "PEU_FLAVOR_TEXT": {
+  "en": "President Bustamante was elected in 1945 with the votes of APRA, a mass party that Peru's governments had banned for years. APRA leads in Congress and wants more than he will give. The sugar and cotton planters of the coast distrust them both, and so does the army. Can he govern between them?",
+  "ja": "ブスタマンテ大統領は1945年、ペルーの歴代政府が長年禁じてきた大衆政党、アプラ党の票で当選した。アプラ党は議会で優位に立ち、彼が与えようとする以上のものを求めている。海岸部の砂糖と綿花の農園主は両者を信用せず、軍も同じだ。彼はその間で統治できるだろうか？"
+ },
+ "PHI_FLAVOR_TEXT": {
+  "en": "Manila was destroyed in the fighting of 1945, and Washington has promised the Philippines independence on July 4 of this year. Before that comes an election between President Osmeña and Manuel Roxas. The Huk guerrillas, who fought the Japanese, want land for the tenants of Luzon. American money and trade are needed to rebuild. How independent will the new country be?",
+  "ja": "マニラは1945年の戦闘で破壊され、ワシントンは今年7月4日のフィリピン独立を約束した。その前に、オスメニャ大統領とマヌエル・ロハスが争う選挙がある。日本軍と戦ったフク団のゲリラは、ルソンの小作人のために土地を求めている。再建にはアメリカの資金と貿易が必要だ。新しい国は、どれほど独立しているのだろうか？"
+ },
+ "PNM_FLAVOR_TEXT": {
+  "en": "The canal cuts Panama in two, and the United States governs the ten-mile strip along it. American troops still hold more than a hundred sites outside the strip, lent for the length of the war. An assembly elected last year is writing a new constitution. Will Panama ask for its land back?",
+  "ja": "運河はパナマを二つに切り裂き、それに沿った幅10マイルの帯状の土地はアメリカが統治している。アメリカ軍はその外側でも、戦争の間だけという約束で借りた100か所を超える用地を今も占めている。昨年選ばれた議会が新しい憲法を書いている。パナマは土地を返すよう求めるのだろうか？"
+ },
+ "POL_FLAVOR_TEXT": {
+  "en": "Poland lost about a sixth of its people, and has been moved west: the Soviet Union keeps the east, and Poland has German land up to the Oder and the Neisse. Millions of people are on the move. Communists hold the key posts in the government, and Stanisław Mikołajczyk, back from London, leads the largest party. Will Poland get the free election it was promised at Yalta?",
+  "ja": "ポーランドは国民のおよそ6分の1を失い、国ごと西へ移された。ソビエト連邦が東部を手元に置き、ポーランドはオーデル川とナイセ川までのドイツの土地を得た。何百万もの人々が移動している。政府の要職は共産主義者が握り、ロンドンから戻ったスタニスワフ・ミコワイチクが最大の党を率いている。ポーランドはヤルタで約束された自由選挙を得られるだろうか？"
+ },
+ "POR_FLAVOR_TEXT": {
+  "en": "António Salazar kept Portugal neutral, sold tungsten to both sides and let the Allies use bases in the Azores. In the autumn he allowed the opposition a few weeks of open meetings, then held an election with only his own list. Portugal holds colonies from Angola to Macau, and most of its people are poor. Can the regime outlive the age of dictators?",
+  "ja": "アントニオ・サラザールはポルトガルの中立を保ち、タングステンを両陣営に売り、連合国にアゾレス諸島の基地を使わせた。秋には野党に数週間の公開集会を許し、その後、自らの候補者名簿しかない選挙を行った。ポルトガルはアンゴラからマカオまで植民地を持ち、国民の大半は貧しい。この体制は独裁者の時代を越えて生き残れるだろうか？"
+ },
+ "PRG_FLAVOR_TEXT": {
+  "en": "General Morínigo has ruled Paraguay since 1940 with the army and without parties. The country still carries the losses of the Chaco War, which it won from Bolivia in 1935. With the Axis beaten, his officers are divided over whether to let the parties return. Can they come back without a civil war?",
+  "ja": "モリニゴ将軍は1940年から、政党なしに軍とともにパラグアイを支配している。国は、1935年にボリビアに勝ったチャコ戦争の損失を今も負っている。枢軸国が敗れ、政党の復帰を許すかどうかをめぐって将校たちは割れている。政党は内戦なしに戻ってこられるだろうか？"
+ },
+ "QTR_FLAVOR_TEXT": {
+  "en": "Oil was found at Dukhan in 1940, and then the war closed the wells. The pearl trade had already failed, and many people have left Qatar to find work elsewhere. Sheikh Abdullah Al Thani, now in his sixties, rules under a British treaty and has handed much of the work to his son. When will the drillers come back, and who will be left to see it?",
+  "ja": "1940年にドゥハーンで石油が見つかったが、その後、戦争で油井は閉じられた。真珠貿易はすでに破綻しており、多くの人が仕事を求めてカタールを離れた。今や60代のシェイク・アブドゥッラー・アール・サーニーは、イギリスとの条約の下で統治し、仕事の多くを息子に任せている。掘削技師たちはいつ戻り、それを見届ける者は誰が残っているのだろうか？"
+ },
+ "RHS_FLAVOR_TEXT": {
+  "en": "Some eighty thousand white settlers rule Southern Rhodesia, a British colony that has governed itself since 1923. The war built up its factories and sold its tobacco, and more settlers are expected from Britain. The African majority is some twenty times larger and has almost no vote. Can a colony go on like this while the empire around it changes?",
+  "ja": "およそ8万人の白人入植者が、1923年から自治を行うイギリス植民地、南ローデシアを支配している。戦争は工場を育て、タバコを売りさばき、イギリスからさらに入植者が来ると見込まれている。多数派のアフリカ人は白人のおよそ20倍いるが、選挙権はほとんどない。周りの帝国が変わっていく中で、植民地はこのまま続けられるのだろうか？"
+ },
+ "ROM_FLAVOR_TEXT": {
+  "en": "Romania fought the war beside Germany until August 1944 and beside the Soviet Union after that, with heavy losses on both sides. King Michael, who led the change, wants Petru Groza's Communist-backed government gone and has stopped signing its laws. Reparations go east by the trainload, and prices are running wild. Can a king stand up to Moscow?",
+  "ja": "ルーマニアは1944年8月までドイツとともに、その後はソビエト連邦とともに戦い、どちらの側でも大きな損害を出した。この転換を率いた国王ミハイは、共産党が後押しするペトル・グローザ政府の退陣を望み、その法律に署名するのをやめた。賠償の品は列車に積まれて次々と東へ送られ、物価は手が付けられない。一人の国王がモスクワに立ち向かえるだろうか？"
+ },
+ "RUS_FLAVOR_TEXT": {
+  "en": "The Soviet Union carried the heaviest part of the war against Germany and lost more than twenty million people. Its western republics are in ruins. Joseph Stalin has the largest army in Europe, friendly governments from Poland to Bulgaria, and scientists at work on an atomic bomb. The alliance with Britain and the United States is wearing thin. Will he settle for what he holds?",
+  "ja": "ソビエト連邦はドイツとの戦争で最も重い役割を担い、2000万人を超える人々を失った。西部の共和国は廃墟となっている。ヨシフ・スターリンの手には、ヨーロッパ最大の軍隊と、ポーランドからブルガリアまでの友好的な政府、そして原子爆弾に取り組む科学者たちがある。イギリスやアメリカとの同盟はほころび始めている。彼は今あるもので満足するのだろうか？"
+ },
+ "SAF_FLAVOR_TEXT": {
+  "en": "Jan Smuts took South Africa into the war and helped write the Charter of the United Nations. At home, the African majority is moving to the cities and has no say in the laws that divide the country by race. The National Party wants those laws made stricter, and an election is due by 1948. Which way will South Africa turn?",
+  "ja": "ヤン・スマッツは南アフリカを戦争へと導き、国際連合憲章の起草を助けた。国内では、多数派のアフリカ人が都市へ移り住んでいるが、国を人種で分ける法律に発言権を持たない。国民党はそうした法律をさらに厳しくしたがっており、1948年までに選挙が行われる。南アフリカはどちらへ向かうのだろうか？"
+ },
+ "SIA_FLAVOR_TEXT": {
+  "en": "Siam has taken back its old name, and the government that sided with Japan is gone. The Free Thai, who worked with the Allies, are signing a peace with Britain this New Year's Day, to be paid for in rice. France wants the land that Siam took in Laos and Cambodia in 1941. What will Siam give up to be forgiven?",
+  "ja": "シャムは昔の名を取り戻し、日本に味方した政府は姿を消した。連合国と協力した自由タイは、この元日にイギリスとの講和に調印しており、その代償は米で支払われる。フランスは、1941年にシャムがラオスとカンボジアで奪った土地を求めている。許されるために、シャムは何を手放すのだろうか？"
+ },
+ "SKO_FLAVOR_TEXT": {
+  "en": "American troops govern Korea south of the 38th parallel, after thirty-five years of Japanese rule. The news that the Allies mean to put Korea under a trusteeship has brought angry crowds into the streets of Seoul. Syngman Rhee is home from exile, and dozens of parties are competing. Most farmers here are tenants. Who will speak for Korea?",
+  "ja": "35年にわたる日本の支配ののち、アメリカ軍が北緯38度線以南の朝鮮を統治している。連合国が朝鮮を信託統治の下に置くつもりだという知らせに、怒った群衆がソウルの通りにあふれた。李承晩は亡命から帰国し、何十もの政党が競い合っている。ここの農民の大半は小作人である。誰が朝鮮を代表して語るのだろうか？"
+ },
+ "SPA_FLAVOR_TEXT": {
+  "en": "Francisco Franco won Spain's civil war with German and Italian help and kept out of the world war. Now those friends are gone, the United Nations will not have him, and exiles across the French border hope that the Allies will remove him. Food is rationed, the last harvest failed, and there is no money for imports. Can Spain live alone?",
+  "ja": "フランシスコ・フランコはドイツとイタリアの助けでスペイン内戦に勝ち、世界大戦には加わらなかった。今やその友人たちは消え、国際連合は彼を受け入れず、フランス国境の向こうの亡命者たちは連合国が彼を除いてくれると期待している。食料は配給制で、昨年は凶作となり、輸入する金もない。スペインは独りで生きられるだろうか？"
+ },
+ "SUD_FLAVOR_TEXT": {
+  "en": "On paper Britain and Egypt own the Sudan together. In practice British officials govern it, and run the south almost as a separate country. Cairo wants the Sudan united with Egypt. Educated Sudanese are split between that union and independence, each with the backing of one of the two great religious orders. Which will they choose, if anyone asks them?",
+  "ja": "書類の上では、スーダンはイギリスとエジプトが共同で所有している。実際にはイギリス人官吏が治め、南部をほとんど別の国のように運営している。カイロはスーダンとエジプトの統合を望んでいる。教育を受けたスーダン人は、その統合と独立との間で割れ、それぞれに二大教団の一方が付いている。もし誰かが尋ねるなら、彼らはどちらを選ぶのだろうか？"
+ },
+ "SWE_FLAVOR_TEXT": {
+  "en": "Sweden stayed out of the war, and its factories, forests and iron mines are whole in a Europe that needs everything they make. Per Albin Hansson's Social Democrats now govern alone and plan better pensions and longer schooling. Sweden is lending to its neighbors and means to stay neutral. Will that be possible if Europe divides?",
+  "ja": "スウェーデンは戦争に加わらず、その産物すべてを必要とするヨーロッパにあって、工場も森林も鉄鉱山も無傷である。ペール・アルビン・ハンソンの社会民主党は今や単独で政権を担い、より良い年金とより長い学校教育を計画している。スウェーデンは近隣諸国に金を貸し、中立を守るつもりだ。ヨーロッパが割れても、それは可能だろうか？"
+ },
+ "SWI_FLAVOR_TEXT": {
+  "en": "Switzerland did not fight, and its factories, railways and banks are untouched. The victors remember that it bought Germany's gold, and Swiss money in the United States is still frozen. Its four main parties share the government. How much will Switzerland pay to be on good terms with the victors, and can it stay neutral?",
+  "ja": "スイスは戦わず、工場も鉄道も銀行も手つかずである。戦勝国はスイスがドイツの金を買ったことを覚えており、アメリカにあるスイスの資金は今も凍結されている。4つの主要政党が政権を分け合っている。戦勝国と良い関係を結ぶために、スイスはどれだけ払うのか、そして中立を守れるのだろうか？"
+ },
+ "SYR_FLAVOR_TEXT": {
+  "en": "French guns shelled Damascus in May, and Britain stepped in to stop them. Syria has its own president, Shukri al-Quwatli, and expects the last foreign soldiers to leave this year. Landowners and city notables run his National Bloc, and the army is small and new. Emir Abdullah of Transjordan speaks of a Greater Syria under his own crown. Can Syria hold together?",
+  "ja": "5月、フランスの大砲がダマスカスを砲撃し、イギリスが割って入って止めた。シリアには自らの大統領シュクリー・アル＝クーワトリーがおり、最後の外国兵は今年去ると見込まれている。彼の国民ブロックを動かすのは地主と都市の名士で、軍は小さく、できたばかりだ。トランスヨルダンのアミール・アブドゥッラーは、自らが王冠を戴く大シリアを語っている。シリアは一つにまとまっていられるだろうか？"
+ },
+ "TAN_FLAVOR_TEXT": {
+  "en": "Tangier belongs to the Sultan of Morocco and is run by a committee of foreign powers. Spain seized it in 1940 and had to give it back in October. Taxes are low, any currency can be exchanged, and bankers, smugglers and spies all have business here. How long will the powers agree to share it?",
+  "ja": "タンジールはモロッコのスルタンのもので、外国列強の委員会が運営している。スペインは1940年にここを奪い、10月に返さざるを得なかった。税は低く、どの通貨も両替でき、銀行家も密輸業者もスパイも皆ここに用がある。列強はいつまで、ここを分け合うことに同意するのだろうか？"
+ },
+ "TIB_FLAVOR_TEXT": {
+  "en": "Tibet has governed itself since 1912, though no great power has recognized it. The Dalai Lama is ten years old, and the regent Taktra governs with the monasteries and the noble families. The former regent, Reting, wants his office back. The army is small, and both of China's governments count Tibet as their land. Will Tibet be ready when China has settled its own quarrel?",
+  "ja": "チベットは1912年から自らを治めているが、承認した列強は一つもない。ダライ・ラマは10歳で、摂政タクタが僧院と貴族の家々とともに統治している。前の摂政レティンは職を取り戻したがっている。軍は小さく、中国の二つの政府はどちらもチベットを自らの土地と見なしている。中国が自らの争いに決着をつけたとき、チベットの備えはできているだろうか？"
+ },
+ "TNG_FLAVOR_TEXT": {
+  "en": "Queen Sālote Tupou III has ruled Tonga since 1918, under a treaty that leaves foreign affairs to Britain. The land belongs to the crown, and every man has a right to a plot of his own. American and New Zealand troops came and went in the war. Copra is nearly all that Tonga sells, and the population is growing. What happens when the plots run out?",
+  "ja": "女王サローテ・トゥポウ3世は1918年から、外交をイギリスに委ねる条約の下でトンガを治めている。土地は王冠のもので、男は誰でも自分の区画を持つ権利がある。戦争中はアメリカ軍とニュージーランド軍がやって来て、去っていった。トンガが売るもののほとんどはコプラで、人口は増えている。区画が尽きたら、どうなるのだろうか？"
+ },
+ "TRE_FLAVOR_TEXT": {
+  "en": "Trieste is a mostly Italian port with Slovene villages around it, and both Italy and Yugoslavia claim it. Tito's army took the city in May and held it for forty days. British and American troops govern it now, and the great powers are to decide where the border runs. Which country will Trieste belong to?",
+  "ja": "トリエステはイタリア人が多数を占める港で、周りにはスロベニア人の村々があり、イタリアとユーゴスラビアがともに領有を主張している。チトーの軍隊は5月に市を占領し、40日間保持した。今はイギリス軍とアメリカ軍が統治し、国境をどこに引くかは列強が決めることになっている。トリエステはどちらの国のものになるのだろうか？"
+ },
+ "TUN_FLAVOR_TEXT": {
+  "en": "Tunisia was a battlefield in 1943, and the French then deposed its popular Bey, Moncef. Habib Bourguiba, who leads the Neo Destour party, has slipped away to Cairo to find support abroad. French and Italian settlers hold much of the best land, and Tunisian workers are about to form a union federation of their own. Will France offer Tunisia anything?",
+  "ja": "チュニジアは1943年に戦場となり、その後フランスは人気のあったベイ、モンセフを退位させた。ネオ・ドゥストゥール党を率いるハビーブ・ブルギーバは、国外で支援を得るためにカイロへ密かに逃れた。最良の土地の多くはフランス人とイタリア人の入植者が持ち、チュニジアの労働者は自らの労働組合連合を作ろうとしている。フランスはチュニジアに何かを差し出すのだろうか？"
+ },
+ "TUR_FLAVOR_TEXT": {
+  "en": "Turkey kept a large army under arms and stayed neutral until the last months of the war. The Soviet Union now wants bases on the Straits and land in the east. President İnönü has ruled with a single party and has promised to let others stand, and four of its former members are founding one this month. Can Turkey face Moscow and hold a free election at the same time?",
+  "ja": "トルコは大軍を維持し、戦争の最後の数か月まで中立を守った。今、ソビエト連邦は両海峡の基地と東部の土地を求めている。イノニュ大統領は一つの党で統治してきたが、他の党の立候補を認めると約束し、元党員4人が今月新しい党を作ろうとしている。トルコはモスクワに立ち向かいながら、同時に自由選挙を行えるだろうか？"
+ },
+ "URU_FLAVOR_TEXT": {
+  "en": "Uruguay had an eight-hour day, a secular state and old-age pensions before much of Europe, and sales of wool and meat pay for them. The Colorado Party has governed for eighty years, and an election is due in November. What will Uruguay do if the world stops paying wartime prices?",
+  "ja": "ウルグアイは8時間労働、世俗国家、老齢年金をヨーロッパの多くの国より早く手にし、その費用を羊毛と肉の売り上げで賄っている。コロラド党は80年にわたって政権を担い、11月には選挙が行われる予定だ。世界が戦時の価格を払わなくなったら、ウルグアイはどうするのだろうか？"
+ },
+ "USA_FLAVOR_TEXT": {
+  "en": "The United States came out of the war with the world's strongest industry and its only atomic bombs. Harry Truman has been president for less than nine months. Millions of soldiers want to come home, prices are still held down by law, and there are occupations to run in Germany and Japan. Will America lead the world it helped to free, or go home?",
+  "ja": "アメリカ合衆国は、世界最強の工業と世界で唯一の原子爆弾を手に戦争を終えた。ハリー・トルーマンが大統領になって、まだ9か月に満たない。何百万人もの兵士が帰国を望み、物価は今も法律で抑えられ、ドイツと日本では占領を担わなければならない。アメリカは自らが解放を助けた世界を導くのか、それとも家に帰るのだろうか？"
+ },
+ "VNM_FLAVOR_TEXT": {
+  "en": "Ho Chi Minh declared Vietnam's independence in Hanoi on September 2, and no other country has recognized it. A famine killed hundreds of thousands of people in the north last winter and spring. Chinese troops occupy the north, the French are back in the south, and the first election is five days away. Can Vietnam win its independence by talking?",
+  "ja": "ホー・チ・ミンは9月2日にハノイでベトナムの独立を宣言したが、承認した国はまだ一つもない。昨年の冬から春にかけて、北部では飢饉で数十万人が死んだ。北部は中国軍が占領し、南部にはフランスが戻り、最初の選挙は5日後に迫っている。ベトナムは話し合いで独立を勝ち取れるだろうか？"
+ },
+ "VNZ_FLAVOR_TEXT": {
+  "en": "Young officers and the Democratic Action party overthrew Venezuela's government in October. Rómulo Betancourt heads the junta, which has promised every adult a vote and the country a larger share of its oil. No country exports more oil, and most Venezuelans see little of the money. Will the officers accept what the voters choose?",
+  "ja": "10月、青年将校と民主行動党がベネズエラの政府を倒した。ロムロ・ベタンクールが率いる軍事評議会は、すべての成人に選挙権を、国には石油のより大きな取り分を約束した。これほど石油を輸出する国はほかにないが、ベネズエラ人の大半はその金をほとんど目にしない。将校たちは有権者の選択を受け入れるだろうか？"
+ },
+ "XIN_FLAVOR_TEXT": {
+  "en": "The peoples of the Ili valley rose against Chinese rule in November 1944 with Soviet arms behind them, and proclaimed the East Turkestan Republic. It holds three districts of Xinjiang up to the Manas River, where the front has stood since September. Moscow now wants quiet, and an agreement with China is to be signed tomorrow. What will the republic get for its three districts?",
+  "ja": "イリ渓谷の諸民族は1944年11月、ソ連の武器を後ろ盾に中国の支配に対して立ち上がり、東トルキスタン共和国を宣言した。共和国は新疆の3つの地区をマナス川まで押さえ、戦線は9月からそこで止まっている。モスクワは今や静けさを望み、明日には中国との協定が調印される予定だ。共和国は3つの地区と引き換えに何を得るのだろうか？"
+ },
+ "YEM_FLAVOR_TEXT": {
+  "en": "Imam Yahya has ruled Yemen since the Ottomans left, and keeps it closed to foreigners and new ideas. He is in his seventies and approves the smallest expense himself. His son Ahmad commands in the south, and reformers in Aden have founded the Free Yemeni movement. Aden is British, and the Imam says it is his. Who will rule after him?",
+  "ja": "イマーム・ヤフヤーはオスマン人が去ってからイエメンを支配し、外国人にも新しい考えにも国を閉ざしている。70代の彼は、どんなに小さな支出も自ら承認する。息子アフマドは南部で指揮を執り、アデンでは改革派が自由イエメン人運動を起こした。アデンはイギリス領だが、イマームは自分のものだと言う。彼の後は誰が治めるのだろうか？"
+ },
+ "YUG_FLAVOR_TEXT": {
+  "en": "Josip Broz Tito's partisans fought the occupiers and other Yugoslavs, and freed much of the country themselves. Around a million people died. The king has been deposed, and a federation of six republics was proclaimed in November. Tito is close to Moscow, wants Trieste, and is used to deciding for himself. How long will Stalin put up with that?",
+  "ja": "ヨシップ・ブロズ・チトーのパルチザンは占領軍とも他のユーゴスラビア人とも戦い、国の多くを自らの手で解放した。およそ100万人が死んだ。国王は廃位され、11月には6つの共和国からなる連邦が宣言された。チトーはモスクワに近く、トリエステを求め、自分で決めることに慣れている。スターリンはそれをいつまで我慢するのだろうか？"
+ }
+}
