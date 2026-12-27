@@ -10,6 +10,8 @@
 # building's levels: scripting_best_practices.md § Building Lifecycle Effect Gotchas), when the rest give the crews
 # needed and a tenth more while it rehires, and the new level is 200 or under
 # (te_construction_market_build_specified_level's reach).
+# A country that built back half or more of what its last trim took is left alone for five years: it wants the levels,
+# and trimming them again only spends its construction (churn 112 of 204 levels in seven countries by 1953, 2026-12-27).
 # A player's buildings are the player's.
 #
 # The logistics switch (te_mil_logistics_switch, te_military_staffing_effects.txt). Once a year an AI country puts its
@@ -214,6 +216,12 @@ te_mil_naval_trim = {
 						max = local_var:te_mil_trim_removed
 						max = var:te_mil_naval_last_removed
 					}
+				}
+				# built back: no more trims for five years (read before te_mil_naval_last_removed is this trim's)
+				set_local_variable = { name = te_mil_trim_half value = { value = var:te_mil_naval_last_removed divide = 2 } }
+				if = {
+					limit = { var:te_mil_naval_rebuilt >= local_var:te_mil_trim_half }
+					set_variable = { name = te_mil_naval_trim_cooldown days = 1825 }
 				}
 			}
 			# The trim's line, from country variables (a loc string's ScriptValue is not known to see local ones).

@@ -305,8 +305,11 @@ CARRIER_LAW_DENYLIST = {"law_te_probe_carrier", "law_te_tax_code"}
 
 # Real laws the sweep never hands out, though it still moves a country off them when they turn invalid. Confessional
 # Citizenship is meant to be rare (owner, 2026-12-23), and most groups oppose it, but its progressiveness ties it with
-# Subjecthood and Proprietary Citizenship, so a country losing either was given it.
-NEVER_REPLACEMENT = {"law_confessional_citizenship"}
+# Subjecthood and Proprietary Citizenship, so a country losing either was given it. Extraction Economy and Industry
+# Banned remove the holder's steel, chemicals, engines and cars as they activate. They sit first beside Traditionalism,
+# and vanilla keeps Extraction Economy to subjects (its `can_enact`, which activate_law ignores): Britain lost its steel
+# to it at a stroke, and so did Haiti (two games from 1946, 2026-12-27).
+NEVER_REPLACEMENT = {"law_confessional_citizenship", "law_extraction_economy", "law_industry_banned"}
 
 OUTPUT_PATH = os.path.join(
     mod_path, "common", "scripted_effects", "extra_law_consistency_generated.txt"
@@ -382,7 +385,10 @@ def _string_value(v):
 
 
 def _law_id_list(v):
-    """Extract list of law_* identifiers from an unlocking/disallowing block."""
+    """Extract list of law_* identifiers from an unlocking/disallowing block.
+
+    A law may write the block twice (vanilla's Extraction Economy does); the
+    parser then folds both into a list, and every law of either counts."""
     v = _string_value(v)
     if v is None:
         return []
@@ -394,6 +400,8 @@ def _law_id_list(v):
             item = _string_value(item)
             if isinstance(item, str) and item.startswith("law_"):
                 out.append(item)
+            elif isinstance(item, list):
+                out.extend(lid for lid in _law_id_list(item) if lid not in out)
             elif isinstance(item, dict):
                 # Rare: parser folded a list into a single-key dict pseudo-list
                 for key in item:

@@ -42,6 +42,10 @@ does in `debug_log`; the branch that fired is the answer. Since #1729 (2026-11-2
 `decol_iw_talks_peace` lines print the rebels from inside their own scope (`THIS`); the metropole in the latter
 is still a saved scope's name and may print blank.
 
+**2026-12-27: BROKEN once** (Ryukyu, 30 June 1954, in a game from 1946). A territory of some 584,000 people with no
+Barracks had no army two months in, where larger ones have. Left alone: it is one tiny country, and no script here or in
+vanilla seeds an army in a region known only at run time. If it comes back for a larger territory, seed as above.
+
 **Readings.** 2026-10-24, the owner's game on `dd43038d`: `decol_iw_war_started` logged **BROKEN** on July 28, 1969, and no OK line in any generation. No secession began in the month before, so it was a territory's Fight (record kind 1), not a secession's record, and an AI empire's: the player (Byzantium) chose no Fight, and none of the 38 decolonized countries in the game's 1978 save names Byzantium as its former overlord. The play created the day after the rebels formed never became a war in 30 days, and nothing in `debug.log` or `error.log` names `create_diplomatic_play`, `dp_te_colonial_war` or `te_colonial_reconquest`. The blank `metropole=` and `rebels=` are the known blank of a saved scope's name in `debug_log` (`scripting_best_practices.md`), not a finding. The fallback was built on 2026-10-25: the rebels open the play against us, at escalation 80, with our reconquest as our primary demand, and the check is re-armed (`_v2`) with a `reason=` for each way it can fail.
 
 ## Wars of independence (2026-10-24)

@@ -780,7 +780,8 @@ RATE_BARE_MIN = 80.0
 # RATE_GUARD_PEOPLE_MAX: four times the largest sane state (128 million, 2020), and below the first of the census's sums
 # to wrap at the script's fixed-point limit (about 9.2e13): a seed's normalization, people x 100,000, at 9.2e8.
 RATE_GUARD_PEOPLE_MAX = 500_000_000
-# RATE_GUARD_E0_MIN: sane states read 26 or more; a life table this short has all but its adults dying.
+# RATE_GUARD_E0_MIN: sane states read 26 or more; a life table this short has all but its adults dying. Read on the
+# model's own figure (te_dg_e0_own): with the deaths on top, vanilla's flu takes a sane state under it (2026-12-27).
 RATE_GUARD_E0_MIN = 5.0
 # RATE_GUARD_KILLS_SHARE (owner, 2026-11-19), the fourth guard: a census a year on whose window holds the mod's own known
 # kills (te_demog_note_kills: nuclear strikes, the Violent Hostility pulse, Internal Resettlement's transit dead) of this
