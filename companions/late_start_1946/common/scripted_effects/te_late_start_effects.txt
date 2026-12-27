@@ -246,11 +246,12 @@ te_late_start_log_ports = {
 	}
 }
 
-# With each census: the construction sectors of every country with five or more, and how many build on each method.
+# With each census: the construction sectors of every country with five or more, how many build on each method, and what its
+# investment pool holds and takes in a week.
 te_late_start_log_builders = {
 	every_country = {
 		limit = { te_late_start_levels_construction >= 5 }
-		debug_log = "TE_LATE_START builders [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] levels=[THIS.ScriptValue('te_late_start_levels_construction')|0] staffed=[THIS.ScriptValue('te_late_start_staffed_construction')|1] wood=[THIS.ScriptValue('te_aip_cs_pm_wooden')|0] iron=[THIS.ScriptValue('te_aip_cs_pm_iron_frame')|0] steel=[THIS.ScriptValue('te_aip_cs_pm_steel_frame')|0] arc=[THIS.ScriptValue('te_aip_cs_pm_arc_welded')|0]"
+		debug_log = "TE_LATE_START builders [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] levels=[THIS.ScriptValue('te_late_start_levels_construction')|0] staffed=[THIS.ScriptValue('te_late_start_staffed_construction')|1] wood=[THIS.ScriptValue('te_aip_cs_pm_wooden')|0] iron=[THIS.ScriptValue('te_aip_cs_pm_iron_frame')|0] steel=[THIS.ScriptValue('te_aip_cs_pm_steel_frame')|0] arc=[THIS.ScriptValue('te_aip_cs_pm_arc_welded')|0] pool=[THIS.ScriptValue('te_late_start_pool_held')|0] pool_income=[THIS.ScriptValue('te_late_start_pool_income')|0]"
 	}
 	# Once, in January 1950: does the AI go by profit (common/production_method_groups/13_construction.txt)? It had China's
 	# sectors on steel frames and half empty by then in the twenty-fifth game. Silent if China has few or a player

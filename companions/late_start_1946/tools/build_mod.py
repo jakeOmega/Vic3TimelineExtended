@@ -30,6 +30,7 @@ import gen_non_english_loc as loc  # noqa: E402
 
 SHIPPED = (".metadata", "common", "events", "localization")
 METADATA = os.path.join(".metadata", "metadata.json")
+THUMBNAIL = "thumbnail.png"  # the main mod's, with a ribbon
 
 
 class BuildError(ValueError):
@@ -72,6 +73,8 @@ def build(out: str) -> int:
             os.makedirs(os.path.dirname(target), exist_ok=True)
             shutil.copy2(os.path.join(MOD, rel), target)
             planned.add(rel)
+    shutil.copy2(os.path.join(MOD, THUMBNAIL), os.path.join(out, THUMBNAIL))
+    planned.add(THUMBNAIL)
     english = os.path.join(MOD, "localization", "english")
     loc.build(english_dir=english, out_dir=os.path.join(out, "localization"), overlays=load_overlays())
     for rel in loc.iter_english_files(english):

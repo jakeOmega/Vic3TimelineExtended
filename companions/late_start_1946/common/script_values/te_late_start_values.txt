@@ -74,6 +74,9 @@ te_late_start_budget_income = { value = income }
 te_late_start_budget_expenses = { value = total_expenses }
 te_late_start_budget_made = { value = produced_bureaucracy }
 te_late_start_budget_used = { value = bureaucracy_usage }
+te_late_start_pool_held = { value = investment_pool }
+# A week's, before what the pool spends
+te_late_start_pool_income = { value = investment_pool_gross_income }
 
 # The average person's wealth level
 te_late_start_census_wealth = {

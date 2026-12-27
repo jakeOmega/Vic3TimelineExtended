@@ -5,6 +5,7 @@ A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scri
 
 How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
 same change.
+The draft of its Workshop page, and what to do before the first upload: [docs/workshop_description.md](docs/workshop_description.md).
 
 The repository holds the English text only, as for the main mod. The game shows raw keys for text the player's language
 lacks, so the build copies the English into the ten other languages every time. Don't copy this folder by hand, and never

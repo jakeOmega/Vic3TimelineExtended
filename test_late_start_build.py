@@ -52,7 +52,7 @@ class BuildModTests(unittest.TestCase):
     def test_it_ships_what_the_game_reads_and_nothing_else(self):
         with tempfile.TemporaryDirectory() as out:
             build_mod.build(out)
-            self.assertEqual(sorted(os.listdir(out)), sorted(build_mod.SHIPPED))
+            self.assertEqual(sorted(os.listdir(out)), sorted((*build_mod.SHIPPED, build_mod.THUMBNAIL)))
 
     def test_a_second_build_removes_what_is_gone(self):
         with tempfile.TemporaryDirectory() as out:
