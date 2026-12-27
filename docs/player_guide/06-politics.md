@@ -1183,8 +1183,8 @@ faith is settled, each pleases one interest group, angers another and helps a
 political movement. Each origin favors some doctrines and sits awkwardly with
 others, as the buttons show.
 
-Readiness then grows from 0 to 100. It measures how prepared the government is,
-not how many people believe. It gains 3 a month before adjustments, and always
+Readiness then grows from 0 to 100. It measures how prepared the government is
+to make the new faith official. It gains 3 a month before adjustments, and always
 between 1 and 8. Freedom of Conscience, doctrines an active movement shares and
 favored doctrines speed it. A state church, State Atheism, unhappy Devout out of
 government, awkward doctrines and leaving the old tradition slow it.
