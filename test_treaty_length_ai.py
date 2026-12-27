@@ -249,11 +249,15 @@ class ArticlePatternTest(unittest.TestCase):
         with open(os.path.join(ROOT, "common", "treaty_articles", "13_goods_transfer.txt"), encoding="utf-8-sig") as f:
             text = f.read()
         ban = "NOT = { this = g:construction }"
+        guard = "is_country_alive = yes"
         self.assertEqual(text.count(ban), 2)
+        self.assertEqual(text.count(guard), 2)
         mine = ParadoxFileParser()
         path = os.path.join(tempfile.mkdtemp(), "article.txt")
         with open(path, "w", encoding="utf-8-sig") as f:
-            f.write(text.replace(ban, ""))
+            reach = "is_market_reachable_for_trade = scope:article.target_country.market"
+            text = text.replace(f"AND = {{ {guard} {reach} }}", reach)
+            f.write(text.replace(ban, "").replace(guard, ""))
         mine.parse_file(path)
         with open(os.path.join(VANILLA, "treaty_articles.json"), encoding="utf-8") as f:
             vanilla = json.load(f)
