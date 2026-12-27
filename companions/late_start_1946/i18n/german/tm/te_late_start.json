@@ -691,6 +691,45 @@
   "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
   "de": "Italien hat den Krieg und seine Kolonien verloren. Es wird Jahre dauern, bis andere Regierungen es wieder als ebenbürtig behandeln."
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "de": "Dominikanische Republik"
+ },
+ "te_late_start_dominican_republic_AKK": {
+  "en": "Dominican Republic",
+  "de": "die Dominikanische Republik",
+  "base": "te_late_start_dominican_republic"
+ },
+ "te_late_start_dominican_republic_DAT": {
+  "en": "Dominican Republic",
+  "de": "der Dominikanischen Republik",
+  "base": "te_late_start_dominican_republic"
+ },
+ "te_late_start_dominican_republic_GEN": {
+  "en": "Dominican Republic",
+  "de": "der Dominikanischen Republik",
+  "base": "te_late_start_dominican_republic"
+ },
+ "te_late_start_dominican_republic_IN": {
+  "en": "Dominican Republic",
+  "de": "in der Dominikanischen Republik",
+  "base": "te_late_start_dominican_republic"
+ },
+ "te_late_start_dominican_republic_NACH": {
+  "en": "Dominican Republic",
+  "de": "in die Dominikanische Republik",
+  "base": "te_late_start_dominican_republic"
+ },
+ "te_late_start_dominican_republic_NOM": {
+  "en": "Dominican Republic",
+  "de": "die Dominikanische Republik",
+  "base": "te_late_start_dominican_republic"
+ },
+ "te_late_start_dominican_republic_VON": {
+  "en": "Dominican Republic",
+  "de": "von der Dominikanischen Republik",
+  "base": "te_late_start_dominican_republic"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "de": "Ostdeutschland"
@@ -733,6 +772,49 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "de": "Ostdeutsch"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "de": "Ostturkestan"
+ },
+ "te_late_start_east_turkestan_AKK": {
+  "en": "East Turkestan",
+  "de": "Ostturkestan",
+  "base": "te_late_start_east_turkestan"
+ },
+ "te_late_start_east_turkestan_DAT": {
+  "en": "East Turkestan",
+  "de": "Ostturkestan",
+  "base": "te_late_start_east_turkestan"
+ },
+ "te_late_start_east_turkestan_GEN": {
+  "en": "East Turkestan",
+  "de": "Ostturkestans",
+  "base": "te_late_start_east_turkestan"
+ },
+ "te_late_start_east_turkestan_IN": {
+  "en": "East Turkestan",
+  "de": "in Ostturkestan",
+  "base": "te_late_start_east_turkestan"
+ },
+ "te_late_start_east_turkestan_NACH": {
+  "en": "East Turkestan",
+  "de": "nach Ostturkestan",
+  "base": "te_late_start_east_turkestan"
+ },
+ "te_late_start_east_turkestan_NOM": {
+  "en": "East Turkestan",
+  "de": "Ostturkestan",
+  "base": "te_late_start_east_turkestan"
+ },
+ "te_late_start_east_turkestan_VON": {
+  "en": "East Turkestan",
+  "de": "von Ostturkestan",
+  "base": "te_late_start_east_turkestan"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "de": "Ostturkestanisch"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",

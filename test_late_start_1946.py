@@ -37,6 +37,7 @@ BY_HAND = (
     "common/character_templates/te_vietnam_characters.txt",
     "localization/english/te_late_start_vietnam_l_english.yml",
     "localization/english/te_late_start_l_english.yml",
+    "localization/english/replace/te_late_start_country_intros_l_english.yml",
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml",
@@ -829,6 +830,22 @@ class PeopleTest(unittest.TestCase):
             found = self.people.force_problems(self.ARMY | {column: value})
             self.assertTrue(any(said in line for line in found), (column, found))
 
+    def test_the_powers_field_both_kinds_of_tank(self):
+        """Both unlock with one technology, so an army has light ones only where its row says so."""
+        found = {}
+        for group in ("americas", "europe"):
+            for row in self.people.build_nations.read_rows("forces", group):
+                if row["kind"] == "army":
+                    for (_, unit), n in self.people.battalions(row).items():
+                        army = found.setdefault((row["tag"], row["name"]), {})
+                        army[unit] = army.get(unit, 0) + n
+        light, heavy = "combat_unit_type_light_tanks", "combat_unit_type_heavy_tank"
+        for tag in ("RUS", "USA", "GBR", "FRA"):
+            self.assertTrue(any(a.get(light) and a.get(heavy) for (t, _), a in found.items() if t == tag), tag)
+        for (tag, name), army in found.items():
+            if tag == "RUS":        # enough for the main mod's combined arms bonuses
+                self.assertGreaterEqual(army[light], 0.05 * sum(army.values()), name)
+
     def test_mistakes_in_a_fleet(self):
         fleet = self.ARMY | {"kind": "fleet", "men": "", "mix": "", "raised": "", "ships": "fleet_carrier=1;escort=12"}
         self.assertEqual([], self.people.force_problems(fleet))
@@ -1347,6 +1364,21 @@ class ScriptTest(unittest.TestCase):
             known |= set(re.findall(r"^(geographic_region_\w+)", path.read_text(encoding="utf-8-sig"), re.M))
         for name, text in self.text.items():
             self.assertEqual(set(), set(re.findall(r"\bgeographic_region_\w+", text)) - known, name)
+
+    def test_every_country_has_an_intro_of_its_own(self):
+        """The country selection screen shows vanilla's paragraph about 1836 for a tag that has none here."""
+        path = MOD / "localization" / "english" / "replace" / "te_late_start_country_intros_l_english.yml"
+        text = path.read_text(encoding="utf-8-sig")
+        intros = dict(re.findall(r'^ (\w+)_FLAVOR_TEXT: "(.+)"$', text, re.M))
+        self.assertEqual(len(re.findall(r"_FLAVOR_TEXT:", text)), len(intros))
+        owners = set()
+        for table in (MOD / "data" / "states").glob("*.csv"):
+            with table.open(encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    parts = [row["owner"], *(part.rsplit(">", 1)[1] for part in row["splits"].split(";") if ">" in part)]
+                    owners.update(part.strip().strip("*") for part in parts)
+        self.assertGreater(len(owners), 90)
+        self.assertEqual(owners | {"GENERIC"}, set(intros))
 
     def test_no_dollar_sign_in_the_text(self):
         """The game reads one as the start of $another_key$."""

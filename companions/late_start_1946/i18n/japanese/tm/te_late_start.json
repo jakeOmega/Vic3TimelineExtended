@@ -691,6 +691,10 @@
   "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
   "ja": "イタリアは戦争に敗れ、植民地を失った。各国政府が再び対等に扱うようになるまでには、何年もかかるだろう。"
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "ja": "ドミニカ共和国"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ja": "東ドイツ"
@@ -698,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "ja": "東ドイツ"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "ja": "東トルキスタン"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "ja": "東トルキスタン"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",

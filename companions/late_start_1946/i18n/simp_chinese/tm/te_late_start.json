@@ -691,6 +691,10 @@
   "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
   "zh": "意大利输掉了战争，也失去了殖民地。各国政府要过许多年才会重新平等对待它。"
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "zh": "多米尼加共和国"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "zh": "东德"
@@ -698,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "zh": "东德"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "zh": "东突厥斯坦"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "zh": "东突厥斯坦"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",

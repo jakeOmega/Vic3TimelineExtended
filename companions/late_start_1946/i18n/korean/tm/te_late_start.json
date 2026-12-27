@@ -691,6 +691,10 @@
   "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
   "ko": "이탈리아는 전쟁에서 지고 식민지를 잃었습니다. 다른 나라 정부들이 이탈리아를 다시 동등하게 대하기까지는 여러 해가 걸릴 것입니다."
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "ko": "도미니카 공화국"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ko": "동독"
@@ -698,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "ko": "동독"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "ko": "동투르키스탄"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "ko": "동투르키스탄"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",

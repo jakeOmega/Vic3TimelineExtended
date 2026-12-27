@@ -691,6 +691,10 @@
   "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
   "ru": "Италия проиграла войну и потеряла колонии. Пройдут годы, прежде чем другие правительства снова станут обращаться с ней как с равной."
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "ru": "Доминиканская Республика"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ru": "Восточная Германия"
@@ -698,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "ru": "восточногерманский"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "ru": "Восточный Туркестан"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "ru": "восточнотуркестанский"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",

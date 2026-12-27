@@ -691,6 +691,10 @@
   "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
   "es": "Italia perdió la guerra y sus colonias. Los demás gobiernos tardarán años en volver a tratarla como a una igual."
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "es": "República Dominicana"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "es": "Alemania Oriental"
@@ -698,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "es": "alemán oriental"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "es": "Turquestán Oriental"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "es": "turquestano oriental"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
