@@ -1158,8 +1158,8 @@ types te_pa_ca_types
 
 			te_pa_line = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
-				tooltip = "te_pa_ca_crim_auto_tt"
-				text = "te_pa_ca_crim_auto"
+				tooltip = "te_crim_auto_tt"
+				text = "te_crim_auto"
 			}
 		}
 		te_pa_line = {

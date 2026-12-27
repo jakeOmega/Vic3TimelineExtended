@@ -3877,6 +3877,7 @@
  te_cred_dl_receiver_3_desc:0 "$te_cred_dl_receiver_2_desc$"
  te_cred_dl_receiver_4_desc:0 "$te_cred_dl_receiver_2_desc$"
  te_cred_dl_receiver_5_desc:0 "$te_cred_dl_receiver_2_desc$"
+ te_crim_auto:0 "Crackdown: #v automatic#!"
  te_crim_courts_cowed_desc:0 "A judge was killed and the case against his killers was dropped. No one expects the courts to stand up to a criminal network now."
  te_crim_cover_up_desc:0 "Officials who took a criminal network's money keep their posts, and others learn from it."
  te_crim_judge_guard_desc:0 "Soldiers guard the court that hears the case against a criminal network."
