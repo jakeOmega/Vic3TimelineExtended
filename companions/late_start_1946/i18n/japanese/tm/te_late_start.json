@@ -683,6 +683,10 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "ja": "1946年3月から11月にかけて、約65万人のドイツ人がアメリカ占領地区へ、40万人がソ連占領地区へ去ります。100万人以上が残ります。"
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "ja": "ドミニカ共和国"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ja": "東ドイツ"
@@ -690,6 +694,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "ja": "東ドイツ"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "ja": "東トルキスタン"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "ja": "東トルキスタン"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",

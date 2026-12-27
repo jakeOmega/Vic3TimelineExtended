@@ -41,6 +41,11 @@ all played by the AI, ran without a crash, eleven of them to January 1956.
 
 `data/capitals.csv` gives every country's capital, because many definitions have none or the one of 1836.
 
+The paragraph about each country on the selection screen is `<TAG>_FLAVOR_TEXT`, in
+`localization/english/replace/te_late_start_country_intros_l_english.yml`, true on January 1, 1946. A country new to the map
+needs one. `common/dynamic_country_names/te_late_start_vanilla_country_names.txt` mends the names vanilla gets wrong for that
+year: that screen names countries before ranks are worked out, so a name that waits for a rank isn't there yet.
+
 ## People and buildings
 
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
