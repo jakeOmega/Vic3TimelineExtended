@@ -289,8 +289,8 @@ class OursListTest(unittest.TestCase):
         listed = gui.index("datamodel = \"[Country.MakeScope.GetList('te_lum_mine')]\"")
         window = gui.index("GetVariableSystem.Set('te_popup', 'luminaries')")
         self.assertLess(fold, listed)
-        self.assertLess(listed, window)
-        between = gui[gui.rindex("flowcontainer = {", 0, fold):gui.index("### Never for an observer", listed)]
+        self.assertLess(window, header)  # above the list, however long it is (owner, 2026-12-27)
+        between = gui[gui.rindex("flowcontainer = {", 0, fold):gui.index("### Who left us", listed)]
         self.assertEqual(between.count("{"), between.count("}"))
         self.assertIn("te_lum_ours_leaving_line", LOC["te_lum_ours_header"])
 
