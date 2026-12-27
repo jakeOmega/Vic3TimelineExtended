@@ -534,3 +534,194 @@ te_ecw_free_west_germany = {
 		debug_log = "TE_LATE_START West Germany sovereign date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
+
+# ---- Austria under the four powers ----
+# The global variable te_ecw_occupied is the occupation. Its modifiers, on Austria and on Moscow, are put back each month if a
+# revolution has taken them. It ends by the treaty (te_ecw.88), or without one as soon as te_ecw_austria_waits is false.
+
+# Scope: Austria, as the game opens
+te_ecw_occupation_begins = {
+	set_global_variable = te_ecw_occupied
+	# Its gendarmes are ten battalions, and it had no army until 1955. For the AI
+	set_variable = { name = te_ai_army_ceiling value = 10 }
+	te_ecw_occupation_stands = yes
+}
+
+# Scope: Austria
+te_ecw_occupation_stands = {
+	if = {
+		limit = { NOT = { has_modifier = te_ecw_four_powers } }
+		add_modifier = { name = te_ecw_four_powers }
+	}
+	c:RUS ?= {
+		if = {
+			limit = { NOT = { has_modifier = te_ecw_zone_in_austria } }
+			add_modifier = { name = te_ecw_zone_in_austria }
+		}
+		if = {
+			limit = {
+				is_power_bloc_leader = yes
+				power_bloc = { NOT = { has_modifier = te_ecw_road_to_vienna } }
+			}
+			power_bloc = { add_modifier = { name = te_ecw_road_to_vienna } }
+		}
+	}
+}
+
+# Any scope, monthly
+te_ecw_austria_month = {
+	if = {
+		limit = {
+			c:AUS ?= { te_ecw_austria_waits = yes }
+		}
+		c:AUS = {
+			te_ecw_occupation_stands = yes
+			if = {
+				limit = { in_default = no }
+				set_global_variable = { name = te_ecw_zone_pays value = te_ecw_zone_payment }
+				add_treasury = {
+					value = global_var:te_ecw_zone_pays
+					multiply = -1
+				}
+				c:RUS = { add_treasury = global_var:te_ecw_zone_pays }
+			}
+		}
+	}
+	# Annexed, a subject, Communist, at war with one of the two, or one of the two is gone
+	else_if = {
+		limit = {
+			has_global_variable = te_ecw_occupied
+		}
+		every_country = {
+			limit = {
+				has_modifier = te_ecw_four_powers
+				is_subject = no
+				is_at_war = no
+			}
+			trigger_event = { id = te_ecw.94 days = 3 popup = yes }
+		}
+		te_ecw_occupation_ends = yes
+		debug_log = "TE_LATE_START Austria: the occupation ended without a treaty date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	if = {
+		limit = {
+			game_date >= 1947.1.1
+			game_date < 1947.2.1
+		}
+		te_ecw_check_austria = yes
+	}
+	# Moscow invited the Austrian chancellor in April 1955. Two powers on good terms can settle it sooner. A refusal brings the
+	# question back every two years
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_ecw_sent_87 }
+			NOT = { has_global_variable = te_late_start_later_austria }
+			c:AUS ?= { te_ecw_austria_waits = yes }
+			te_ecw_powers_at_war = no
+			OR = {
+				game_date >= 1955.4.1
+				has_global_variable = te_late_start_refused_austria
+				AND = {
+					game_date >= 1947.6.1
+					te_ecw_is_calm = yes
+				}
+			}
+		}
+		set_global_variable = te_ecw_sent_87
+		c:RUS = { trigger_event = { id = te_ecw.87 days = 10 popup = yes } }
+	}
+}
+
+# Any scope, once. Nothing but script can end the occupation before June 1947
+te_ecw_check_austria = {
+	if = {
+		limit = {
+			has_global_variable = te_ecw_zone_pays
+			global_var:te_ecw_zone_pays > 0
+			c:AUS ?= {
+				te_ecw_austria_waits = yes
+				has_modifier = te_ecw_four_powers
+				is_in_power_bloc = no
+				NOT = {
+					any_scope_treaty = {
+						any_scope_article = {
+							OR = {
+								has_type = alliance
+								has_type = defensive_pact
+							}
+						}
+					}
+				}
+			}
+			c:RUS ?= {
+				has_modifier = te_ecw_zone_in_austria
+				trigger_if = {
+					limit = { is_power_bloc_leader = yes }
+					power_bloc = { has_modifier = te_ecw_road_to_vienna }
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_austria pays=[GetGlobalVariable('te_ecw_zone_pays').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_austria (in January 1947 Austria should be occupied, in no bloc or alliance, and paying the Soviet Union each month; or its treasury was empty last month)"
+	}
+}
+
+# Any scope: the armies go home. Austria may be gone already, or have become another country with its modifiers
+te_ecw_occupation_ends = {
+	every_country = {
+		limit = { has_modifier = te_ecw_four_powers }
+		te_ecw_drop_modifier = { NAME = te_ecw_four_powers }
+		te_ecw_drop_modifier = { NAME = te_ecw_still_occupied }
+		te_ls_may_have_army = yes
+		te_ls_leave_treaties = { WITH = c:USA ARTICLE = military_access }
+		te_ls_leave_treaties = { WITH = c:GBR ARTICLE = military_access }
+		te_ls_leave_treaties = { WITH = c:RUS ARTICLE = military_access }
+		te_ls_leave_treaties = { WITH = c:FRA ARTICLE = military_access }
+	}
+	every_country = {
+		limit = { has_modifier = te_ecw_zone_in_austria }
+		remove_modifier = te_ecw_zone_in_austria
+	}
+	every_power_bloc = {
+		limit = { has_modifier = te_ecw_road_to_vienna }
+		remove_modifier = te_ecw_road_to_vienna
+	}
+	te_ecw_forget = { NAME = te_ecw_occupied }
+	te_ecw_forget = { NAME = te_ecw_zone_pays }
+}
+
+# Scope: the Soviet Union, which stays. te_ecw_austria_month asks again
+te_ecw_stays_in_austria = {
+	set_global_variable = te_late_start_refused_austria
+	set_global_variable = { name = te_late_start_later_austria value = yes days = 730 }
+	remove_global_variable = te_ecw_sent_87
+	debug_log = "TE_LATE_START Austria: Moscow stays date=[TimeKeeper.GetCurrentDate.GetString]"
+	c:AUS ?= {
+		te_ecw_drop_modifier = { NAME = te_ecw_still_occupied }
+		add_modifier = { name = te_ecw_still_occupied months = 24 }
+	}
+}
+
+# Any scope: the strikers in East Germany got what they wanted, and the neighbors heard of it
+te_ecw_strikes_pay = {
+	c:POL ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+	c:CZH ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+	c:HUN ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+}

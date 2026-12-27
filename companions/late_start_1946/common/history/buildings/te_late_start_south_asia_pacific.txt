@@ -5048,7 +5048,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:NZL" levels = 6 region = "STATE_NORTH_ISLAND" }
+					building = { type = "building_financial_district" country = "c:NZL" levels = 5 region = "STATE_NORTH_ISLAND" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_coal-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -5078,7 +5078,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:IDN" levels = 8 region = "STATE_CENTRAL_JAVA" }
+					building = { type = "building_financial_district" country = "c:IDN" levels = 9 region = "STATE_CENTRAL_JAVA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -6207,7 +6207,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:NZL" levels = 1 region = "STATE_SOUTH_ISLAND" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_wheat_farm"

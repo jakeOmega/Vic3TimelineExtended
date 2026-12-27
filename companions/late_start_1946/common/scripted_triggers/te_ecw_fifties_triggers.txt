@@ -132,10 +132,13 @@ te_ecw_west_germany_waits = {
 	}
 }
 
-# Scope: Austria, with four armies in it, which the map doesn't show
+# Scope: Austria, still held by the four powers. When this stops being true the occupation ends without a treaty
 te_ecw_austria_waits = {
-	exists = c:USA
-	exists = c:RUS
+	has_global_variable = te_ecw_occupied
+	c:USA ?= { is_subject = no }
+	c:RUS ?= { is_subject = no }
+	NOT = { has_war_with = c:USA }
+	NOT = { has_war_with = c:RUS }
 	is_subject = no
 	is_revolutionary = no
 	te_ecw_is_communist = no

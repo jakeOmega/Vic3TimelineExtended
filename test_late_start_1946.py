@@ -27,8 +27,9 @@ MOD = REPO / "companions" / "late_start_1946"
 ECONOMY = ("pops", "population", "buildings", "production_methods")
 # Written by hand, unlike everything else in the history and localization folders
 BY_HAND = (
-    "common/history/extra_history.txt",
+    "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
+    "common/history/diplomacy/te_late_start_truces.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
@@ -37,6 +38,7 @@ BY_HAND = (
     "common/character_templates/te_vietnam_characters.txt",
     "localization/english/te_late_start_vietnam_l_english.yml",
     "localization/english/te_late_start_l_english.yml",
+    "localization/english/replace/te_late_start_country_intros_l_english.yml",
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml",
@@ -765,6 +767,28 @@ class MergedCulturesTest(unittest.TestCase):
         self.assertEqual(("afro_american", ""), people.people_of("afro_american", ""))
 
 
+class TruceTest(unittest.TestCase):
+    """The truces of the war just over (te_late_start_truces.txt)."""
+
+    def test_each_pair_once_and_no_subject_with_its_own_overlord(self):
+        folder = MOD / "common/history/diplomacy"
+        text = {p.name: p.read_text(encoding="utf-8-sig") for p in folder.glob("*.txt")}
+        pairs = []
+        for name in ("te_late_start_relations.txt", "te_late_start_truces.txt"):
+            for tag, block in re.findall(r"^\tc:(\w+) \?= \{\n(.*?)^\t\}", text[name], re.M | re.S):
+                pairs += [frozenset((tag, other)) for other in re.findall(r"create_bidirectional_truce = \{ country = c:(\w+)", block)]
+        self.assertGreater(len(pairs), 80)
+        self.assertEqual(len(pairs), len(set(pairs)))
+        subjects = set()
+        for name, script in text.items():
+            if "subjects" in name:
+                for tag, block in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", script, re.M | re.S):
+                    subjects |= {frozenset((tag, other)) for other in re.findall(r"country = c:(\w+)", block)}
+        self.assertIn(frozenset(("USA", "JAP")), subjects)
+        self.assertEqual(set(), subjects & set(pairs))
+        self.assertIn(frozenset(("FIN", "RUS")), pairs)
+
+
 class PeopleTest(unittest.TestCase):
     """The tables of leaders and forces hold together, and each mistake in a row is reported."""
 
@@ -828,6 +852,22 @@ class PeopleTest(unittest.TestCase):
                                     ("mix", "cavalry=5", "no kind of unit"), ("kind", "navy", "not army or fleet")):
             found = self.people.force_problems(self.ARMY | {column: value})
             self.assertTrue(any(said in line for line in found), (column, found))
+
+    def test_the_powers_field_both_kinds_of_tank(self):
+        """Both unlock with one technology, so an army has light ones only where its row says so."""
+        found = {}
+        for group in ("americas", "europe"):
+            for row in self.people.build_nations.read_rows("forces", group):
+                if row["kind"] == "army":
+                    for (_, unit), n in self.people.battalions(row).items():
+                        army = found.setdefault((row["tag"], row["name"]), {})
+                        army[unit] = army.get(unit, 0) + n
+        light, heavy = "combat_unit_type_light_tanks", "combat_unit_type_heavy_tank"
+        for tag in ("RUS", "USA", "GBR", "FRA"):
+            self.assertTrue(any(a.get(light) and a.get(heavy) for (t, _), a in found.items() if t == tag), tag)
+        for (tag, name), army in found.items():
+            if tag == "RUS":        # enough for the main mod's combined arms bonuses
+                self.assertGreaterEqual(army[light], 0.05 * sum(army.values()), name)
 
     def test_mistakes_in_a_fleet(self):
         fleet = self.ARMY | {"kind": "fleet", "men": "", "mix": "", "raised": "", "ships": "fleet_carrier=1;escort=12"}
@@ -1116,6 +1156,20 @@ class SystemsTest(unittest.TestCase):
         cls.known = {tag: nations.nation_techs(row) for tag, row in cls.rows.items()}
         cls.laws = {tag: nations.nation_laws(row) for tag, row in cls.rows.items()}
 
+    def test_three_countries_have_their_standing(self):
+        """The Soviet Union opens above Britain, and Italy below a major power (docs/systems_method.md, "Standing")."""
+        history = (MOD / "common/history/countries/zz_te_late_start_standing.txt").read_text(encoding="utf-8-sig")
+        modifiers = (MOD / "common/static_modifiers/te_late_start_modifiers.txt").read_text(encoding="utf-8-sig")
+        given = dict(re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = (\w+) months", history))
+        mult = {tag: float(re.search(rf"^{name} = \{{.*?country_prestige_mult = ([-\d.]+)", modifiers, re.M | re.S)[1])
+                for tag, name in given.items()}
+        self.assertEqual({"RUS", "GBR", "ITA"}, set(mult))
+        # The first day of Jake's game of December 27, 2026: prestige, and what technology adds to it
+        after = {tag: seen / (1 + tech) * (1 + tech + mult[tag])
+                 for tag, seen, tech in (("RUS", 3548, 0.5), ("GBR", 3956, 0.5), ("ITA", 627, 0.3))}
+        self.assertGreater(after["RUS"], 1.05 * after["GBR"])
+        self.assertLess(after["ITA"], 0.9 * 576)  # a major power needs 2.5 times the average, and keeps its rank at 0.9 of that
+
     def test_the_start_date_file_has_every_trigger_of_the_file_it_replaces(self):
         path = "common/scripted_triggers/te_start_date_triggers.txt"
         main, ours = ((root / path).read_text(encoding="utf-8-sig") for root in (REPO, MOD))
@@ -1334,6 +1388,21 @@ class ScriptTest(unittest.TestCase):
         for name, text in self.text.items():
             self.assertEqual(set(), set(re.findall(r"\bgeographic_region_\w+", text)) - known, name)
 
+    def test_every_country_has_an_intro_of_its_own(self):
+        """The country selection screen shows vanilla's paragraph about 1836 for a tag that has none here."""
+        path = MOD / "localization" / "english" / "replace" / "te_late_start_country_intros_l_english.yml"
+        text = path.read_text(encoding="utf-8-sig")
+        intros = dict(re.findall(r'^ (\w+)_FLAVOR_TEXT: "(.+)"$', text, re.M))
+        self.assertEqual(len(re.findall(r"_FLAVOR_TEXT:", text)), len(intros))
+        owners = set()
+        for table in (MOD / "data" / "states").glob("*.csv"):
+            with table.open(encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    parts = [row["owner"], *(part.rsplit(">", 1)[1] for part in row["splits"].split(";") if ">" in part)]
+                    owners.update(part.strip().strip("*") for part in parts)
+        self.assertGreater(len(owners), 90)
+        self.assertEqual(owners | {"GENERIC"}, set(intros))
+
     def test_no_dollar_sign_in_the_text(self):
         """The game reads one as the start of $another_key$."""
         for path in (MOD / "localization" / "english").glob("*.yml"):
@@ -1350,7 +1419,7 @@ class ScriptTest(unittest.TestCase):
         """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
         script = "\n".join(self.text.values())
         calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
-        self.assertEqual(["austria", "bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        self.assertEqual(["bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
         # A button may bring a question back sooner (te_meaf46_raid_button)
         pulses = "\n".join(text for name, text in self.text.items() if "_buttons" not in str(name))
         for what, sent in calls:

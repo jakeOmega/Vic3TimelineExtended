@@ -91,6 +91,37 @@ the Philippines at 2.6 points, and Britain gets 0.3 for rationing.
 This touches the economy a little: buildings aim their wages at two thirds of what workers expect, and people below their
 expectations turn radical, or to the Trade Unions and the Petty Bourgeoisie.
 
+## Standing
+
+Prestige adds up a country's economy, its subjects', its army, its fleet, its monuments, and what it makes more of than
+others. On January 1, 1946 that put Britain at 3,956 and the Soviet Union at 3,548, and made Italy (627) a major power. The
+economies are right: without its colonies Britain's was about as large as the Soviet Union's in 1946 [9], and the game's
+Britain has its colonies too. What prestige can't see is that Moscow had Eastern Europe, that Britain couldn't pay for its
+empire, and that Italy had lost. So each of the three gets a percentage of its prestige (`zz_te_late_start_standing.txt`):
+
+| Country | Modifier | Prestige | Until |
+|---|---|---|---|
+| Soviet Union | `te_late_start_took_berlin` | +25% | January 1956 |
+| Britain | `te_late_start_victorious_and_broke` | -10%, fading | January 1951 |
+| Italy | `te_late_start_defeated_country` | -30%, fading | January 1956 |
+
+These add to the percentages of technology (+50% for the two powers with a nuclear program, +30% for Italy) and of monuments,
+so they move the total by less. Worked out from the saves of games G to L, not played:
+
+| | January 1, before | After | February, before | After |
+|---|---|---|---|---|
+| Soviet Union | 3,548 | about 4,100 | 5,600 to 6,200 | about 6,500 to 7,200 |
+| Britain | 3,956 | about 3,700 | 5,700 to 6,800 | about 5,400 to 6,300 |
+| Italy | 627 | about 480 | 1,000 to 1,100 | about 780 to 870 |
+
+A major power needs 2.5 times the average prestige, about 580 on the first day and 1,090 in April. Italy was barely above that,
+with a fleet that counts for more than France's and more monuments than any country but Egypt. It should pass the line again in the 1950s.
+Everybody's prestige rises in the first weeks, once monuments count and the first goods are made.
+
+**The list on the first day is out of order.** China stands sixth with a great power's medal. The likely cause is that the
+game ranks everyone before the start's history makes China a recognized country, which it isn't in 1836. By April 1 it was
+fourth or fifth in games I to K.
+
 ## Sources
 
 1. Wikipedia, Elizabeth Bentley: https://en.wikipedia.org/wiki/Elizabeth_Bentley

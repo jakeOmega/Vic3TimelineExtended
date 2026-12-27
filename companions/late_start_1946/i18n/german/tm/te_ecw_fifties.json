@@ -624,12 +624,12 @@
   "de": "Wir ziehen nirgends ab. Ihnen das freundlich sagen."
  },
  "te_ecw.87.d": {
-  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
-  "de": "Seit 1945 stehen unsere Truppen im Osten Österreichs, neben den Amerikanern, Briten und Franzosen im übrigen Land. Das Land hat eine eigene gewählte Regierung, die gern hätte, dass wir alle heimgehen. Wir haben sein Öl gefördert und seine Fabriken betrieben. Die Österreicher sagen, sie würden wie die Schweizer neutral bleiben, wenn wir abzögen. Dann lägen zwei neutrale Länder zwischen den westlichen Armeen in Deutschland und in Italien. Wir sind noch nie irgendwo abgezogen."
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories, and the general staff says that the road there is its reason for keeping troops in Hungary and Romania. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "de": "Seit 1945 stehen unsere Truppen im Osten Österreichs, neben den Amerikanern, Briten und Franzosen im übrigen Land. Das Land hat eine eigene gewählte Regierung, die gern hätte, dass wir alle heimgehen. Wir haben sein Öl gefördert und seine Fabriken betrieben, und der Generalstab sagt, die Straße dorthin sei sein Grund, Truppen in Ungarn und Rumänien zu halten. Die Österreicher sagen, sie würden wie die Schweizer neutral bleiben, wenn wir abzögen. Dann lägen zwei neutrale Länder zwischen den westlichen Armeen in Deutschland und in Italien. Wir sind noch nie irgendwo abgezogen."
  },
  "te_ecw.87.d_again": {
-  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
-  "de": "Die Österreicher sind wieder da. Vor zwei Jahren haben wir ihnen gesagt, dass unsere Truppen im Osten ihres Landes bleiben. Ihr Angebot hat sich nicht geändert: Gehen alle vier Armeen heim, bleibt Österreich wie die Schweiz neutral. Das Außenministerium meint, zwei neutrale Länder zwischen den westlichen Armeen in Deutschland und in Italien seien mehr wert als eine Garnison. Der Generalstab möchte seine Straße nach Wien behalten. Der Kanzler sagt, einen dritten Besuch werde es nicht geben."
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna.",
+  "de": "Die Österreicher sind wieder da. Vor zwei Jahren haben wir ihnen gesagt, dass unsere Truppen im Osten ihres Landes bleiben. Ihr Angebot hat sich nicht geändert: Gehen alle vier Armeen heim, bleibt Österreich wie die Schweiz neutral. Das Außenministerium meint, zwei neutrale Länder zwischen den westlichen Armeen in Deutschland und in Italien seien mehr wert als eine Garnison. Der Generalstab möchte seine Straße nach Wien behalten."
  },
  "te_ecw.87.f": {
   "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
@@ -690,6 +690,22 @@
  "te_ecw.91.t": {
   "en": "Four Divisions on the Rhine",
   "de": "Vier Divisionen am Rhein"
+ },
+ "te_ecw.94.a": {
+  "en": "Then we will speak for ourselves.",
+  "de": "Dann sprechen wir für uns selbst."
+ },
+ "te_ecw.94.d": {
+  "en": "The Allied Council, which watched over Austria for the four powers, has stopped meeting. The powers can no longer agree on who should answer for the country. Nobody has signed a treaty. Their troops are leaving all the same, and from now on our government decides alone where Austria stands.",
+  "de": "Der Alliierte Rat, der im Namen der vier Mächte über Österreich wachte, tritt nicht mehr zusammen. Die Mächte können sich nicht mehr einigen, wer für das Land verantwortlich sein soll. Niemand hat einen Vertrag unterzeichnet. Ihre Truppen ziehen trotzdem ab, und von nun an entscheidet unsere Regierung allein, wo Österreich steht."
+ },
+ "te_ecw.94.f": {
+  "en": "\\\"They took the four flags down on Thursday and nobody came for them, so I folded them and put them in the linen cupboard. There were forty chairs, and the list says thirty-eight. One of the interpreters, the tall one, wanted to know where to hand in her pass. I said I didn't know. It had four stamps on it, one from each of them, and you needed all four to get up the stairs. She asked if I wanted it. I have it here. They told me to leave the heating on until somebody says otherwise.\\\"",
+  "de": "„Am Donnerstag haben sie die vier Fahnen eingeholt, und keiner ist sie holen gekommen, also habe ich sie zusammengelegt und in den Wäscheschrank getan. Es waren vierzig Stühle, und auf der Liste stehen achtunddreißig. Eine von den Dolmetscherinnen, die große, wollte wissen, wo sie ihren Ausweis abgeben soll. Ich habe gesagt, das weiß ich nicht. Vier Stempel waren drauf, von jedem einer, und man hat alle vier gebraucht, um die Treppe hinaufzukommen. Sie hat gefragt, ob ich ihn haben will. Ich habe ihn hier. Mir haben sie gesagt, ich soll die Heizung anlassen, bis jemand etwas anderes sagt.“"
+ },
+ "te_ecw.94.t": {
+  "en": "The Allied Council Closes",
+  "de": "Der Alliierte Rat schließt"
  },
  "te_ecw_abadan_lost": {
   "en": "The Refinery Lost",
@@ -818,6 +834,14 @@
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
   "de": "Unsere Bombe funktioniert, und nur wenige unserer eigenen Leute wissen es bisher."
+ },
+ "te_ecw_four_powers": {
+  "en": "Four-Power Occupation",
+  "de": "Viermächtebesatzung"
+ },
+ "te_ecw_four_powers_desc": {
+  "en": "American, British, French and Soviet troops occupy Austria. The Soviet Union runs the oilfields and many of the factories in its zone, and each month it takes 0.1% of Austria's yearly GDP.",
+  "de": "Amerikanische, britische, französische und sowjetische Truppen halten Österreich besetzt. Die Sowjetunion betreibt die Ölfelder und viele der Fabriken in ihrer Zone, und jeden Monat nimmt sie sich 0,1% von Österreichs jährlichem BIP."
  },
  "te_ecw_full_powers": {
   "en": "Full Powers",
@@ -1075,6 +1099,14 @@
   "en": "The defense budget has grown several times over.",
   "de": "Der Verteidigungshaushalt ist auf ein Vielfaches gewachsen."
  },
+ "te_ecw_road_to_vienna": {
+  "en": "The Road to Vienna",
+  "de": "Die Straße nach Wien"
+ },
+ "te_ecw_road_to_vienna_desc": {
+  "en": "The Soviet Union keeps troops along the road to its zone in Austria.",
+  "de": "Die Sowjetunion hat Truppen entlang der Straße zu ihrer Zone in Österreich stehen."
+ },
  "te_ecw_ruhr_held": {
   "en": "The Ruhr Under Control",
   "de": "Das Ruhrgebiet unter Kontrolle"
@@ -1136,8 +1168,8 @@
   "de": "Die Vier im Jeep"
  },
  "te_ecw_still_occupied_desc": {
-  "en": "Soldiers of four powers still patrol Vienna together.",
-  "de": "Noch immer fahren Soldaten der vier Mächte gemeinsam Streife durch Wien."
+  "en": "Moscow has refused to leave. Soldiers of four powers still patrol Vienna together.",
+  "de": "Moskau hat sich geweigert abzuziehen. Noch immer fahren Soldaten der vier Mächte gemeinsam Streife durch Wien."
  },
  "te_ecw_super": {
   "en": "The Super",
@@ -1171,6 +1203,10 @@
   "en": "Our tanks fired on a strike.",
   "de": "Unsere Panzer haben auf Streikende geschossen."
  },
+ "te_ecw_tt_austria_given_up": {
+  "en": "When the occupation ends, we lose Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it loses this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]",
+  "de": "Wenn die Besatzung endet, verlieren wir Österreichs monatliche Zahlungen und dies:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nWenn wir einen Machtblock anführen, verliert er dies:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]"
+ },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
   "de": "Wir halten uns aus jedem Block der Großmächte heraus."
@@ -1180,8 +1216,8 @@
   "de": "Wir dürfen der NATO beitreten oder draußen bleiben."
  },
  "te_ecw_tt_austria_occupied": {
-  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
-  "de": "Fünf Jahre lang hat Österreich:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+  "en": "The occupation goes on. We keep Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it keeps this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nAustria still can't join a power bloc or an alliance. For two years it also has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\nWhile we stay, tension with the United States settles #b 5#! points higher. We will be asked again in about two years.",
+  "de": "Die Besatzung geht weiter. Wir behalten Österreichs monatliche Zahlungen und dies:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nWenn wir einen Machtblock anführen, behält er dies:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nÖsterreich kann weiterhin keinem Machtblock und keinem Bündnis beitreten. Zwei Jahre lang hat es außerdem:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\nSolange wir bleiben, pendelt sich die Spannung mit den Vereinigten Staaten #b 5#! Punkte höher ein. In etwa zwei Jahren werden wir erneut gefragt."
  },
  "te_ecw_tt_austria_offer": {
   "en": "Austria is free to decide where it stands.",
@@ -1258,6 +1294,10 @@
  "te_ecw_tt_heir_malenkov": {
   "en": "Georgy Malenkov becomes our leader.",
   "de": "Georgi Malenkow wird unser Führer."
+ },
+ "te_ecw_tt_occupation_ends": {
+  "en": "The occupation ends. We stop paying the Soviet Union each month. We may join power blocs and alliances again.",
+  "de": "Die Besatzung endet. Wir zahlen der Sowjetunion nichts mehr. Wir dürfen wieder Machtblöcken und Bündnissen beitreten."
  },
  "te_ecw_tt_oil_boycott": {
   "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
@@ -1462,5 +1502,33 @@
  "te_ecw_word_broken_desc": {
   "en": "We told Moscow that we would be neutral, and changed our minds.",
   "de": "Wir haben Moskau gesagt, wir würden neutral sein, und es uns dann anders überlegt."
+ },
+ "te_ecw_zone_in_austria": {
+  "en": "The Soviet Zone of Austria",
+  "de": "Sowjetische Zone in Österreich"
+ },
+ "te_ecw_zone_in_austria_desc": {
+  "en": "Our troops hold eastern Austria and its oilfields. Each month we take 0.1% of Austria's yearly GDP.",
+  "de": "Unsere Truppen halten den Osten Österreichs und seine Ölfelder. Jeden Monat nehmen wir uns 0,1% von Österreichs jährlichem BIP."
+ },
+ "te_ecw_secret_towns": {
+  "en": "Secret Towns on the Map",
+  "de": "Geheime Städte auf der Karte"
+ },
+ "te_ecw_secret_towns_desc": {
+  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
+  "de": "Die Inspektoren haben unsere geschlossenen Städte gesehen und gezählt, wie wenige Bomben wir haben."
+ },
+ "te_ecw_tied_to_the_west": {
+  "en": "Tied to the West",
+  "de": "An den Westen gebunden"
+ },
+ "te_ecw_tied_to_the_west_desc": {
+  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
+  "de": "Die Opposition sagt, wir hätten das andere Deutschland für einen Platz am französischen Tisch aufgegeben."
+ },
+ "te_ecw_tt_strikes_pay": {
+  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
+  "de": "Polen, die Tschechoslowakei und Ungarn hören, dass Streiks sich lohnen. In jedem dieser Länder werden 5% der Bevölkerung zu Radikalen, wenn es zu unserem Lager gehört."
  }
 }

@@ -48,6 +48,7 @@ After the twenty-fifth, for the next long game:
 
 | Seen before | Changed |
 |---|---|
+| Britain opened with more prestige than the Soviet Union and Italy as a major power, above China in the list (Jake's game of December 27) | Three percentages (`docs/systems_method.md`, "Standing"). The census lines give `prestige=`: the Soviet Union should be second from the first day to 1948 at least, and Italy a minor power until about 1950 |
 | Vietnam's talks closed with French terms in October and November 1946 (24th, 25th). In the 24th Hanoi's AI backed down while its play still ran | The play becomes a war the next day (`te_late_start.32`), and the AI gives way to the ultimatum less often. Look for `late_start_vietnam_war`, then the monthly `Vietnam month=` lines: does the war last two years or more, and who gives in? If Hanoi still gives in within a year, raise the limits in `te_vietnam_hills_hold`; if neither side ever does, look for te_vietnam.15 from month 48 |
 | The Communists had won no war in China: the Nationalists won the 23rd in April 1949 and the 25th in May 1948, and the 24th ended in a line | Armed Villages gives 30% on attack and 75% on defense, and they regain war support up to 40% occupied. They should win about as often as not, after two years or more. If they win every time and early, go halfway back |
 
@@ -270,6 +271,8 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_friend_joins` | A country that chose war for a friend (`te_pact46.50`) is in it a month later | `join_war` as in Korea and Palestine; BROKEN also comes if the war ended within the month |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
+| `late_start_truces` | On January 28, a few of the five-year truces between the defeated and their enemies stand, three of them a subject's | `common/history/diplomacy/te_late_start_truces.txt`; if only subjects lack theirs, the game refuses them |
+| `late_start_german_truces` | In January 1950, both Germanys still have their truce with Poland | Give the truces again in `te_late_start_two_germanies` |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
 | `late_start_towns` | On January 28, town centers in ten French states or more run trams | `te_late_start_run_towns` found no town centers, or can't read their methods, on the first day: call it from `te_late_start.20` instead |
@@ -290,6 +293,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
+| `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
@@ -320,6 +324,18 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **The occupation of Austria** (from December 27, unplayed). `TE_LATE_START Austria:` lines say when Moscow stays or the
+  occupation ends without a treaty. Does Austria's income still keep pace with the real one, does the AI leave within a few years of
+  Stalin's death, and do the four treaties of military access go when the occupation does?
+- **The truces after the war** (from December 27, unplayed). In January 1950 East and West Germany should still have theirs. A
+  truce also ends covert work between the two, so the Soviet Union can't work against Italy or Finland, nor the United States
+  against Hungary, Romania or Bulgaria, before September 1950: does the spying of those years look too thin?
+- **The Soviet Union's Total War** (from December 27, unplayed). It should open 1946 with no infamy from the law. At peace the
+  AI prefers every other law of the group: `TE_LATE_START the Soviet Union no longer has Total War` dates the change. Its plays
+  escalate 25% faster. The guards of `te_late_start_conquest.txt` drop plans before a play starts, so they should hold: does
+  the Soviet AI attack Denmark, Sweden, Finland, Turkey or Iran before 1956 more often than in games G to K?
+- **Light tanks** (from December 27, unplayed). Every Soviet army opens with 5% of them or more. Once a month has passed, do its
+  generals have all six combined arms traits? If the AI recruits other battalions the share falls below 5% again.
 - **Growth in the first year.** In the seventh game American GDP rose from 688M in February 1946 to 939M in July 1947.
   Peasants rise in every big country's first year as its subsistence farms fill.
 - **Incomes against the US.** On average over the ninth, eleventh, twelfth and thirteenth games, by July 1947: Britain 1.14,

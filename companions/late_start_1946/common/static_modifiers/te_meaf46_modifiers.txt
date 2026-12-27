@@ -257,6 +257,16 @@ te_meaf46_canal_garrison = {
 	country_prestige_mult = 0.02
 }
 
+te_meaf46_hand_on_cairo = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_meaf46_order_on_the_canal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.03
+}
+
 te_meaf46_egypt_given_up = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.05
@@ -284,6 +294,7 @@ te_meaf46_joint_command = {
 te_meaf46_canal_siege = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	country_military_goods_cost_mult = 0.03
+	country_prestige_mult = -0.02
 }
 
 te_meaf46_behind_the_wire = {
@@ -352,7 +363,14 @@ te_meaf46_two_heads = {
 te_meaf46_brotherhood_banned = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
 	country_authority_cost_add = 50
-	state_turmoil_effects_mult = -0.05
+	state_turmoil_effects_mult = -0.1
+	country_legitimacy_base_add = 5
+}
+
+te_meaf46_brotherhood_spared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.1
+	country_legitimacy_base_add = -3
 }
 
 te_meaf46_pardon = {

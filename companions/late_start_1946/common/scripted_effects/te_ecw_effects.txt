@@ -330,6 +330,7 @@ te_ecw_start_aid = {
 # Country scope
 te_ecw_leave_program = {
 	remove_variable = te_ecw_joined
+	te_ecw_drop_modifier = { NAME = te_ecw_americans_at_the_accounts }
 	te_ecw_drop_modifier = { NAME = te_ecw_aid_to_industry }
 	te_ecw_drop_modifier = { NAME = te_ecw_aid_to_homes }
 	te_ecw_drop_modifier = { NAME = te_ecw_aid_to_debts }
@@ -557,6 +558,24 @@ te_ecw_lift_blockade = {
 te_ecw_leave_berlin = {
 	te_ecw_end_blockade = { RESULT = 2 }
 	te_ecw_add_score = { BY = -10 }
+}
+
+# Any scope: the western powers and their mark stay in the city, and whoever wants to leave the Soviet zone can walk across.
+# It is what Moscow could hope to end by closing the roads
+te_ecw_open_the_city = {
+	if = {
+		limit = {
+			has_global_variable = te_ecw_mark_in_berlin
+			exists = c:GSV
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_open_city
+			c:GSV = {
+				te_ecw_drop_modifier = { NAME = te_ecw_open_city }
+				add_modifier = { name = te_ecw_open_city months = 60 }
+			}
+		}
+	}
 }
 
 # Any scope, each month

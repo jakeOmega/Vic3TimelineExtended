@@ -58,6 +58,10 @@ Nothing is sent after 1954.
 - The grants are a share of the receiver's yearly output (a tenth, a twentieth for Burma), chosen by hand.
 - Kachin is mostly Burmese in the game's borders, so only the Shan states can stay British.
 - The Karen country is Tenasserim, the one state where the Karen are a large share and the capital isn't.
+- One India (`te_late_start.4`) leaves British battalions between the League and the Congress: 5% dearer arms and 5% less
+  influence for three years. Newfoundland (`te_late_start.19`) costs Canada 0.4% of a year's output, for the
+  [grants of the Terms of Union](https://justice.gc.ca/eng/rp-pr/csj-sjc/constitution/lawreg-loireg/p1t212.html), $42.75 million
+  over twelve years, and the debt it takes over. Both sizes are judgments.
 - U Nu and Ne Win are made by the event, since neither is in Burma at the start.
 
 ## Sources

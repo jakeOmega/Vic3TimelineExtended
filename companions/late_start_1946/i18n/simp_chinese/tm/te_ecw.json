@@ -440,8 +440,8 @@
   "zh": "召集四大国会商，道路照常开放。"
  },
  "te_ecw.20.d": {
-  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
-  "zh": "西方列强在德国西部占领区以及柏林属于它们的部分推行了新马克，而那部分柏林深处我们的占领区腹地。如今两种货币在一座城市的中央相遇。西半城吃的和烧的一切都要穿过我们的占领区，而有关安排从未落在纸上。卡尔斯霍斯特的元帅随时可以报告铁路桥需要维修。美国人在城里只有一支小小的驻军。"
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city, and anyone in our zone who wants to leave need only take a streetcar. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "zh": "西方列强在德国西部占领区以及柏林属于它们的部分推行了新马克，而那部分柏林深处我们的占领区腹地。如今两种货币在一座城市的中央相遇，而我们占领区里想离开的人，只需搭上一辆有轨电车。西半城吃的和烧的一切都要穿过我们的占领区，而有关安排从未落在纸上。卡尔斯霍斯特的元帅随时可以报告铁路桥需要维修。美国人在城里只有一支小小的驻军。"
  },
  "te_ecw.20.d_zones": {
   "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
@@ -859,6 +859,14 @@
   "en": "American aid is paying for power stations, rolling mills and machine tools.",
   "zh": "美国援助正在为发电站、轧钢厂和机床付账。"
  },
+ "te_ecw_americans_at_the_accounts": {
+  "en": "Americans at the Accounts",
+  "zh": "查账的美国人"
+ },
+ "te_ecw_americans_at_the_accounts_desc": {
+  "en": "An American office in our capital looks at our accounts and has a say in how the aid is spent.",
+  "zh": "一个美国办事处设在我国首都，查阅我们的账目，援助怎么花它也有发言权。"
+ },
  "te_ecw_arms_over_the_border": {
   "en": "Arms for the Partisans",
   "zh": "给游击队的武器"
@@ -898,6 +906,14 @@
  "te_ecw_berlin_left_desc": {
   "en": "The western powers have left Berlin.",
   "zh": "西方列强已经撤出柏林。"
+ },
+ "te_ecw_berlin_left_out": {
+  "en": "Berlin Left Out",
+  "zh": "被撇下的柏林"
+ },
+ "te_ecw_berlin_left_out_desc": {
+  "en": "Our part of Berlin lives on money that the Soviets print, and the Berliners wonder how long we mean to stay.",
+  "zh": "我们管辖的那部分柏林靠苏联人印的钱过日子，柏林人不知道我们还打算待多久。"
  },
  "te_ecw_berlin_won": {
   "en": "All of Berlin",
@@ -970,6 +986,14 @@
  "te_ecw_doctrine_desc": {
   "en": "We have promised to support free peoples who resist being taken over.",
   "zh": "我们已承诺支持抵抗征服的自由人民。"
+ },
+ "te_ecw_dollars_well_spent": {
+  "en": "Dollars Well Spent",
+  "zh": "花得值的美元"
+ },
+ "te_ecw_dollars_well_spent_desc": {
+  "en": "Europe is being fed and rebuilt with our money, and its governments listen to us.",
+  "zh": "欧洲靠我们的钱吃饭和重建，各国政府也听我们的话。"
  },
  "te_ecw_eastern_mark": {
   "en": "A Mark for the East",
@@ -1071,6 +1095,14 @@
   "en": "Open the roads, railways and canals again.",
   "zh": "重新开放公路、铁路和运河。"
  },
+ "te_ecw_londons_client": {
+  "en": "London’s Client",
+  "zh": "伦敦的食客"
+ },
+ "te_ecw_londons_client_desc": {
+  "en": "The British pay our army, and everyone in the Balkans knows it.",
+  "zh": "我们的军队由英国人出钱供养，巴尔干人人皆知。"
+ },
  "te_ecw_more_aircraft_button": {
   "en": "Send More Aircraft",
   "zh": "增派飞机"
@@ -1126,6 +1158,14 @@
  "te_ecw_old_money_desc": {
   "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
   "zh": "店主把货物藏在柜台下面，只肯换香烟。"
+ },
+ "te_ecw_open_city": {
+  "en": "The Way Out Through Berlin",
+  "zh": "取道柏林的出路"
+ },
+ "te_ecw_open_city_desc": {
+  "en": "Doctors, engineers and skilled workers leave by way of West Berlin, and few of them come back.",
+  "zh": "医生、工程师和熟练工人取道西柏林离去，很少有人回来。"
  },
  "te_ecw_own_counsel": {
   "en": "Our Own Counsel",
@@ -1206,6 +1246,14 @@
  "te_ecw_soldiers_home_desc": {
   "en": "We have brought our divisions back from Europe and discharged them.",
   "zh": "我们已将各师从欧洲撤回并遣散。"
+ },
+ "te_ecw_soviet_grain": {
+  "en": "Soviet Grain",
+  "zh": "苏联的粮食"
+ },
+ "te_ecw_soviet_grain_desc": {
+  "en": "Trains of wheat and fodder are coming in from the Soviet Union.",
+  "zh": "一列列满载小麦和饲料的火车正从苏联驶来。"
  },
  "te_ecw_stands_apart": {
   "en": "A Communism of Our Own",
@@ -1354,6 +1402,10 @@
  "te_ecw_tt_blockade_lifted_effect": {
   "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
   "zh": "西方列强留在柏林。我们在三年内损失威望，我们的国家集团则靠得更紧。"
+ },
+ "te_ecw_tt_blockade_stakes": {
+  "en": "If we open the roads again while the western powers are still in the city, East Germany will have for five years:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "zh": "如果西方列强仍留在城内时我们就重新开放道路，东德将在五年内有：\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_blockade_won_effect": {
   "en": "All of Berlin is ours. We gain prestige for five years.",
@@ -1554,6 +1606,10 @@
  "te_ecw_tt_offensive_wait": {
   "en": "We have not begun an offensive in the last year",
   "zh": "我们在过去一年内没有发动过攻势"
+ },
+ "te_ecw_tt_open_city": {
+  "en": "The way west through Berlin stays open. For five years East Germany has:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "zh": "经柏林前往西方的路依然敞开。在五年内，东德有：\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_out_of_the_bloc": {
   "en": "We leave the Soviet Union's power bloc.",

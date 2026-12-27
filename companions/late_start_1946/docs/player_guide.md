@@ -88,6 +88,17 @@ While Stalin rules, the Red Army's presence holds the Eastern Bloc together
 with 45 points of cohesion and makes outsiders far less willing to join. The
 bonus fades over five years once he is gone, so expect the bloc to loosen then.
 
+Every defeated country has a truce until September 1950 with those that had been
+at war with it: Italy, Japan, Austria, Hungary, Romania, Bulgaria, Finland, Siam and the
+German zones. A country under one of the victors has none with that victor. A truce also
+rules out covert operations between the two. The United
+States, Britain and France each have a truce with the Soviet Union until January 1949.
+
+The Soviet Union opens with the Total War law, its economy still geared to the
+war. It pays no infamy for that, and gets none taken off if it gives the law up
+for Traditional Rules of War. The United States, Britain and France open with War
+Crimes Forbidden.
+
 Relations between the United States and the Soviet Union start at 0. They won the
 war together and haven't fallen out yet. Countries of one camp start on good terms:
 the western Allies, the Commonwealth's Dominions, Moscow's friends, the American
@@ -131,6 +142,14 @@ never for a revolt or where a pact, a guarantee or NATO already calls the partne
 
 From December 1950 NATO takes over the guarantees of Brussels for its members. Britain
 can also offer France an alliance against anyone, which is an ordinary defensive pact.
+
+### Standing in the world
+
+Three countries' prestige is adjusted for what economies, armies and fleets don't show.
+The Soviet Union has 25% more until January 1956, for the army that took Berlin. Britain
+has 10% less, which fades by January 1951, because it can't pay for its empire. Italy
+has 30% less, which fades by January 1956, because it lost the war. The United States
+opens far ahead of everyone, and the Soviet Union opens second and Britain third.
 
 ### War damage
 
@@ -281,6 +300,7 @@ world:
 | NATO stands | +10 |
 | Arms for the Greek partisans | +10 |
 | Both have the bomb | +5 |
+| Moscow was asked to leave Austria and stayed | +5 |
 
 Two buttons move it. Propose Talks takes off 10 points and adds 10 relations.
 Show Our Strength adds 5 points, costs 10 relations and raises army costs, and
@@ -436,6 +456,11 @@ leave the city. As the United States, use Send More Aircraft whenever it is
 ready, every 75 days: one step alone can't feed the city. Stop Goods for the
 East lowers the 80 to 65. As the Soviet Union, you can Send Fighters Into the
 Corridors once every nine months and Lift the Blockade at any time.
+
+What the Soviet Union can win is a closed door. If the western powers bring their
+mark into Berlin and stay, people leave East Germany through the city: it has 5 less
+legitimacy and builds 3% slower for five years. That happens if you never close the roads,
+and also if you open them again. If the stocks run out, the way through Berlin is shut.
 
 ### The Korean War
 
@@ -708,7 +733,7 @@ are few and your towns still damaged.
 | March 1953 | The Dacha at Kuntsevo | Whether to send for doctors |
 | After Stalin's death | The Hall of Columns | Malenkov, Khrushchev or Beria |
 | A hundred days later | The Stalinallee Walks Out | How to meet the rising in East Germany |
-| April 1955 | A Chancellor in Moscow | Whether to leave Austria |
+| April 1955, and every two years while you stay | A Chancellor in Moscow | Whether to leave Austria, and at what price |
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
 
 First Lightning follows your nuclear program, not the calendar, so more funding
@@ -717,7 +742,23 @@ back each March while he lives. Until March 1953 he returns to office if an elec
 unseats him, as long as you keep the council republic and single-party rule. The
 quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he defies you and
 you cut off his trade, you also renounce your pact with Yugoslavia, and the two of you
-have a truce of six years.
+have a truce of six years. If you spare him instead, your bloc loses 15 cohesion.
+Giving way to the strikers in East Germany costs it 10.
+
+Your zone in Austria is worth keeping for a while. As long as your troops are there you have
+3% more output from your oil wells, 5 points of cohesion in your bloc and 0.1% of Austria's yearly GDP each month, and
+Austria can't join NATO. The garrison costs you 1% on military goods. When you are asked to leave
+you have three answers.
+
+| Answer | What follows |
+|---|---|
+| Leave free | You lose all of that. Tension falls by 10, relations with Austria and the United States improve, and for two years you have 8% more influence and cheaper military goods |
+| Leave for oil | The same loss. Tension falls by 5, and you have a small trade bonus for ten years |
+| Stay | You keep all of it. Tension rises by 5 at once and settles 5 higher for as long as you stay, and Austria and the United States like you less. You are asked again two years later, as often as you refuse |
+
+Tension is what the choice turns on. If you want one neutral Germany or no NATO, leave early.
+If NATO already stands and your bloc is loose, staying costs you little. The AI usually leaves
+once Stalin is dead.
 
 ### Britain
 
@@ -817,13 +858,21 @@ These countries mostly answer for themselves in stories that others begin.
 | Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
 | Italy | March 1948 | The Eighteenth of April | How to fight the election |
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
-| Austria | 1955 | Austria Is Free | Neutrality, NATO, or no promise, if Moscow leaves |
+| Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
 | Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
 
 The Popular Front in Italy wins about once in fifteen campaigns if everyone does
 what they did, and three times in five if nobody interferes. If it governs, Italy
 isn't asked into NATO.
+
+Austria is one country with its own government, and American, British, French and Soviet troops
+occupy it. Until they leave it has 5 less legitimacy and 5% less trade capacity, pays the Soviet
+Union 0.1% of its yearly GDP each month, and can't start a diplomatic play, form an alliance or join
+a power bloc. All four powers may move troops through it, and all four guarantee it. The occupation
+ends when Moscow agrees to a treaty: in 1955, from June 1947 if tension is below 25, or
+years later if it refuses. It also ends, without a treaty, if Austria turns Communist, loses its independence or is
+at war with the United States or the Soviet Union.
 
 ### Germany
 
@@ -1130,4 +1179,4 @@ played it by hand for long. These things were off in one or more of them:
 
 China's civil war has ended every way: in some games the Communists won it, in others the Nationalists did
 or it stopped at a line. The war in Algeria was still going on when the newest long game ended. No test
-game has shown the demand that Germany give up Austria, or anything after January 1956.
+game has shown the occupation of Austria, the demand that Germany give up Austria, or anything after January 1956.

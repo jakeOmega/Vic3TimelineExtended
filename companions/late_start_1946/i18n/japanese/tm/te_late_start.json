@@ -683,6 +683,18 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "ja": "1946年3月から11月にかけて、約65万人のドイツ人がアメリカ占領地区へ、40万人がソ連占領地区へ去ります。100万人以上が残ります。"
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "ja": "敗戦国"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "ja": "イタリアは戦争に敗れ、植民地を失った。各国政府が再び対等に扱うようになるまでには、何年もかかるだろう。"
+ },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "ja": "ドミニカ共和国"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ja": "東ドイツ"
@@ -690,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "ja": "東ドイツ"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "ja": "東トルキスタン"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "ja": "東トルキスタン"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -899,6 +919,14 @@
   "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
   "ja": "アラビアン・アメリカン石油会社はラスタヌラに製油所とタンカー用の積出港を建設した。ヨーロッパやアメリカから石油を積みに船がやって来る。"
  },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "ja": "インドの秩序維持"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "ja": "連盟は民衆に街頭へ出るよう呼びかけ、イギリス軍の大隊が彼らと国民会議派の間に立っています。"
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ja": "アメリカとの協定はありません。"
@@ -1007,6 +1035,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "ja": "1940年、ハワイの有権者の3人に2人が州への昇格を求めた。プエルトリコ人の多くは、自分たちの知事を選挙で選びたいと望んでいる。"
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "ja": "ベルリンを落とした軍隊"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "ja": "ソビエト連邦はドイツ軍を打ち破り、ベルリン、ウィーン、ワルシャワに部隊を置いている。モスクワ抜きでは、ヨーロッパの何事も決着しない。"
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "ja": "机に戻った事務員"
@@ -1058,6 +1094,10 @@
  "te_late_start_treaty_arabian_oil": {
   "en": "Oil for the American Navy",
   "ja": "アメリカ海軍への石油"
+ },
+ "te_late_start_treaty_austrian_control": {
+  "en": "The Control Agreement for Austria",
+  "ja": "オーストリア管理協定"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",
@@ -1210,6 +1250,14 @@
  "te_late_start_trieste_stays": {
   "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
   "ja": "トリエステは引き続き我が国の統治下に置かれます。イタリアとユーゴスラビアは請求権を保持します。"
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "ja": "勝利と破産"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "ja": "6年にわたる戦争で、イギリスの資金は底をついた。守ると約束したものすべての費用を払えないことを、各国政府は知っている。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

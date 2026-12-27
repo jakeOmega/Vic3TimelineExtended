@@ -76,6 +76,10 @@ te_late_start_count_ties = {
 		te_late_start_count_tie = { FIRST = USA SECOND = CHI ARTICLE = military_assistance }
 		te_late_start_count_tie = { FIRST = GBR SECOND = GRE ARTICLE = military_assistance }
 		te_late_start_count_tie = { FIRST = USA SECOND = ICL ARTICLE = guarantee_independence }
+		te_late_start_count_tie = { FIRST = USA SECOND = AUS ARTICLE = military_access }
+		te_late_start_count_tie = { FIRST = GBR SECOND = AUS ARTICLE = military_access }
+		te_late_start_count_tie = { FIRST = RUS SECOND = AUS ARTICLE = military_access }
+		te_late_start_count_tie = { FIRST = FRA SECOND = AUS ARTICLE = military_access }
 	}
 }
 

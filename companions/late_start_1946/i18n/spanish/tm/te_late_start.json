@@ -683,6 +683,18 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "es": "De marzo a noviembre de 1946, cerca de 650 000 alemanes parten hacia la zona estadounidense y 400 000 hacia la soviética. Se quedan más de un millón."
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "es": "Un país derrotado"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "es": "Italia perdió la guerra y sus colonias. Los demás gobiernos tardarán años en volver a tratarla como a una igual."
+ },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "es": "República Dominicana"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "es": "Alemania Oriental"
@@ -690,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "es": "alemán oriental"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "es": "Turquestán Oriental"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "es": "turquestano oriental"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -899,6 +919,14 @@
   "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
   "es": "La Arabian American Oil Company ha construido una refinería y una terminal petrolera en Ras Tanura, y llegan barcos de Europa y de Estados Unidos a por el petróleo."
  },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "es": "Mantener el orden en India"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "es": "La Liga ha llamado a los suyos a la calle, y los batallones británicos se interponen entre ellos y el Congreso."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "es": "No hay ningún pacto con Estados Unidos."
@@ -1007,6 +1035,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "es": "En 1940, dos de cada tres votantes de Hawái pidieron convertirse en estado. Los puertorriqueños quieren, en su mayoría, elegir a su propio gobernador."
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "es": "El ejército que tomó Berlín"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "es": "La Unión Soviética destrozó al ejército alemán y tiene tropas en Berlín, Viena y Varsovia. En Europa no se puede resolver nada sin Moscú."
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "es": "Los oficinistas vuelven a su mesa"
@@ -1058,6 +1094,10 @@
  "te_late_start_treaty_arabian_oil": {
   "en": "Oil for the American Navy",
   "es": "Petróleo para la Marina estadounidense"
+ },
+ "te_late_start_treaty_austrian_control": {
+  "en": "The Control Agreement for Austria",
+  "es": "Acuerdo de control sobre Austria"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",
@@ -1210,6 +1250,14 @@
  "te_late_start_trieste_stays": {
   "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
   "es": "Trieste sigue bajo nuestro gobierno. Italia y Yugoslavia mantienen sus reivindicaciones."
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "es": "Victoriosa y arruinada"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "es": "Seis años de guerra agotaron el dinero de Gran Bretaña. Los demás gobiernos saben que no puede pagar todo lo que ha prometido defender."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

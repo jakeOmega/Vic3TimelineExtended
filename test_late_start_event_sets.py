@@ -14,6 +14,43 @@ APART = {
     "te_meaf46_volunteers": "Egypt, and the Arab state that is asked after it",
 }
 
+# The answer that had no price, or no reason to give it, before the review of December 27, 2026, and what it brings now.
+# docs/*_method.md say why
+WEIGHED = {
+    "te_ecw.3": {"a": ["te_ecw_londons_client"]},
+    "te_ecw.12": {"a": ["te_ecw_dollars_well_spent"], "b": ["te_ecw_dollars_well_spent"]},
+    "te_ecw.14": {"a": ["te_ecw_americans_at_the_accounts"]},
+    "te_ecw.15": {"a": ["te_ecw_soviet_grain"]},
+    "te_ecw.19": {"b": ["te_ecw_berlin_left_out"]},
+    "te_ecw.40": {"b": ["add_cohesion_number = -15"]},
+    "te_ecw.42": {"a": ["add_cohesion_number = 5"], "b": ["add_cohesion_number = 5"]},
+    "te_ecw.66": {"b": ["te_ecw_secret_towns", "ig_armed_forces"]},
+    "te_ecw.67": {"a": ["ig_industrialists", "ig_armed_forces"]},
+    "te_ecw.68": {"a": ["te_ecw_tied_to_the_west", "ig_trade_unions"], "b": ["te_ecw_tied_to_the_west", "ig_trade_unions"]},
+    "te_ecw.69": {"a": ["ig_industrialists", "add_radicals"]},
+    "te_ecw.70": {"b": ["ig_trade_unions", "add_cohesion_number = -5"]},
+    "te_ecw.81": {"a": ["add_cohesion_number = 3"], "b": ["add_cohesion_number = -10", "te_ecw_strikes_pay = yes"]},
+    "te_ecw.85": {"a": ["ig_trade_unions", "ig_armed_forces", "add_radicals"], "b": ["ig_trade_unions"]},
+    "te_late_start.4": {"b": ["te_late_start_order_in_india"]},
+    "te_late_start.19": {"a": ["add_treasury"]},
+    "te_china_1946.12": {"a": ["ig_armed_forces"]},
+    "te_meaf46.13": {"a": ["ig_armed_forces"]},
+    "te_meaf46.30": {"c": ["te_meaf46_hand_on_cairo"]},
+    "te_meaf46.32": {"a": ["te_meaf46_order_on_the_canal", "ig_armed_forces"]},
+    "te_meaf46.38": {"b": ["te_meaf46_brotherhood_spared"]},
+    "te_meaf46.64": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_petty_bourgeoisie"]},
+    "te_meaf46.66": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"]},
+    "te_meaf46.70": {"b": ["add_treasury", "ig_armed_forces"]},
+    "te_meaf46.80": {"b": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.84": {"c": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.92": {"a": ["ig_landowners"], "b": ["ig_landowners", "te_amer46_majority_falls"]},
+    "te_meaf46.94": {"a": ["ig_landowners", "ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.95": {"a": ["ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
+    "te_meaf46.97": {"a": ["ig_landowners", "ig_armed_forces", "te_amer46_majority_falls"], "c": ["ig_armed_forces"]},
+    "te_amer46.6": {"a": ["ig_trade_unions"]},
+    "te_amer46.16": {"a": ["ig_trade_unions"], "b": ["ig_trade_unions"]},
+}
+
 
 def read(path: Path) -> str:
     return re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
@@ -60,6 +97,23 @@ class EventSetsTest(unittest.TestCase):
                 checked += 1
                 self.assertEqual([], sorted({name for name, drops in found if not drops}), f"{modifier} of {country} isn't dropped first")
         self.assertGreater(checked, 15)
+
+    def test_the_better_answer_keeps_its_price(self):
+        for event, answers in WEIGHED.items():
+            for letter, weighs in answers.items():
+                with self.subTest(event=event, answer=letter):
+                    [option] = [o for o in options(self.events[event]) if re.search(rf"name = {re.escape(event)}\.{letter}\b", o)]
+                    for what in weighs:
+                        self.assertIn(what, option)
+
+    def test_roads_opened_again_leave_the_way_out_through_berlin(self):
+        """Closing the roads has a prize only if every way of opening them, the entry's button included, gives it up."""
+        for event, letter in (("te_ecw.20", "b"), ("te_ecw.20", "c"), ("te_ecw.24", "a")):
+            [option] = [o for o in options(self.events[event]) if f"name = {event}.{letter}" in o]
+            self.assertIn("te_ecw_open_the_city = yes", option)
+        buttons = read(MOD / "common/scripted_buttons/te_ecw_buttons.txt")
+        button = re.search(r"^te_ecw_lift_blockade_button = \{.*?^\}", buttons, re.M | re.S)[0]
+        self.assertIn("te_ecw_open_the_city = yes", button)
 
     def test_nothing_begins_after_1955(self):
         """No story of the American set opens later. The others may end one that began earlier."""

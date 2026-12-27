@@ -72,6 +72,10 @@ The officers' reasons are a lost war, the British army, Ismailia, estates worked
 Cairo. An Egypt that won its war and got the British out isn't likely to see them. When the British leave, the pact that lets
 them station troops ends with them.
 
+Britain's army in Cairo keeps a hold on the king's ministers (5% more influence for five years) and gives the officers a
+grievance. Storming the barracks at Ismailia restores order on the canal (3% more prestige for two years), and a siege costs
+2% while it lasts. A broken Brotherhood gives Nasser 5 legitimacy, and one left alone keeps its hidden arms for five years.
+
 ## Libya, South Africa, the Gold Coast, Kenya
 
 | Event | When | Answers, history first |
@@ -96,6 +100,8 @@ them station troops ends with them.
 - **Kenya's bar** moves by +1 a month, less 1 for each of: a land commission, the home guard, Anvil, the villages, and a half
   for Kenyatta's arrest. On the real course it reaches 0 about the end of 1955.
 - **The election of 1948** counts as won if the game's own has already put the National Party's groups in office.
+- **Who is pleased, who is not.** Afrikaner shopkeepers and farmers like apartheid and the arrests. Settlers and officers resent a
+  land commission in Kenya, and like the emergency's powers kept.
 
 ## Tunisia and Morocco
 
@@ -109,6 +115,9 @@ them station troops ends with them.
 | `.96` Home rule | June 1955 | Bourguiba 13; Ben Youssef 4 |
 | `.97` The Sultan's return | November 1955 | He returns 14; a throne council 3; troops 3 |
 | `.98` Both protectorates | March 1956, or by the button | Both free 15, and the Sultan comes home if still in exile; put off for 400 days 4 (+3 while Vietnam's war goes on); never 1 |
+
+Settlers' friends sat in every French cabinet of these years, so home rule in `.92` and the Sultan's return in `.97` cost the
+Fourth Republic 10 of its majority, and landowners and the army take sides on each answer.
 
 ## Algeria
 
@@ -212,6 +221,9 @@ English Wikipedia unless named otherwise, read December 24, 2026.
   [the military aspects of the war](https://www.cheminsdememoire.gouv.fr/en/node/8647);
   [Mollet in Algiers](https://www.historytoday.com/archive/france-1956-decisive-moment). From memory: the airplanes and the
   seventy dead at Sakiet, the 5,000 volts, the shots at Batna, Khenchela and Arris, Abbas's trade, the shouts of "enough" in 1962
+- The costs of each answer, read December 27, 2026: [the note on Tunisia](https://history.state.gov/historicaldocuments/frus1951v05/d784),
+  whose French majority might have split; [Morocco in 1955](https://time.com/archive/6828149/morocco-violence-vacillation);
+  [the shots at Nasser](https://en.wikipedia.org/wiki/Attempted_assassination_of_Gamal_Abdel_Nasser)
 
 The scenes, letters and remarks in the flavor texts are invented, except for six signed quotations: el-Nahas, Malan, the
 Freedom Charter, Mendès France and two by de Gaulle.

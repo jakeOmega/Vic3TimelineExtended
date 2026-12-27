@@ -683,6 +683,18 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "zh": "1946年3月至11月，约65万德意志人前往美占区，40万人前往苏占区。一百多万人留下。"
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "zh": "战败国"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "zh": "意大利输掉了战争，也失去了殖民地。各国政府要过许多年才会重新平等对待它。"
+ },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "zh": "多米尼加共和国"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "zh": "东德"
@@ -690,6 +702,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "zh": "东德"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "zh": "东突厥斯坦"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "zh": "东突厥斯坦"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -899,6 +919,14 @@
   "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
   "zh": "阿拉伯美国石油公司在拉斯坦努拉建成了炼油厂和油轮码头，来自欧洲和美国的船只前来装运石油。"
  },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "zh": "维持印度的秩序"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "zh": "联盟号召其民众走上街头，英国的几个营站在他们与国大党之间。"
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "zh": "与美国之间没有订立条约。"
@@ -1007,6 +1035,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "zh": "1940年，三个夏威夷选民中有两个要求成为一个州。波多黎各人多半想自己选举总督。"
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "zh": "攻克柏林的军队"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "zh": "苏联击溃了德国军队，并在柏林、维也纳和华沙驻有部队。没有莫斯科，欧洲的任何问题都无法解决。"
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "zh": "职员重返办公桌"
@@ -1058,6 +1094,10 @@
  "te_late_start_treaty_arabian_oil": {
   "en": "Oil for the American Navy",
   "zh": "供应美国海军的石油"
+ },
+ "te_late_start_treaty_austrian_control": {
+  "en": "The Control Agreement for Austria",
+  "zh": "对奥管制协定"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",
@@ -1210,6 +1250,14 @@
  "te_late_start_trieste_stays": {
   "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
   "zh": "的里雅斯特仍由我们管理。意大利和南斯拉夫保留各自的宣称。"
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "zh": "胜利而破产"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "zh": "六年战争耗尽了英国的钱财。各国政府都知道，它无力为承诺保卫的一切买单。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

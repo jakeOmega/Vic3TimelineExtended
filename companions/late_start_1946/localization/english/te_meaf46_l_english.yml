@@ -935,6 +935,10 @@
  te_meaf46_ships_admitted_desc:0 "A hundred thousand Jewish refugees a year may land." # REVIEWED 2026-12-24 (faith_scene): only Palestine gets it, and the people named are real
  te_meaf46_canal_garrison:0 "The Canal Garrison"
  te_meaf46_canal_garrison_desc:0 "A large British army sits in the desert beside the Suez Canal."
+ te_meaf46_hand_on_cairo:0 "A Hand on Cairo"
+ te_meaf46_hand_on_cairo_desc:0 "British soldiers are quartered ten minutes from the king's palace, and his ministers remember it."
+ te_meaf46_order_on_the_canal:0 "Order on the Canal"
+ te_meaf46_order_on_the_canal_desc:0 "The police of Ismailia have been disarmed, and the sniping on the canal has stopped."
  te_meaf46_egypt_given_up:0 "Out of Egypt"
  te_meaf46_egypt_given_up_desc:0 "The army left Egypt after some seventy years."
  te_meaf46_canal_struggle:0 "The Struggle for the Canal"
@@ -969,6 +973,8 @@
  te_meaf46_two_heads_desc:0 "Naguib and Nasser both give orders."
  te_meaf46_brotherhood_banned:0 "The Brotherhood Banned"
  te_meaf46_brotherhood_banned_desc:0 "Thousands of members of the Muslim Brotherhood are in prison." # REVIEWED 2026-12-24 (faith_scene): only Egypt gets it, and the people named are real
+ te_meaf46_brotherhood_spared:0 "A Brotherhood with Guns"
+ te_meaf46_brotherhood_spared_desc:0 "The Brotherhood still has its branches, its hidden arms and its doubts about the officers."
  te_meaf46_pardon:0 "The Pardon"
  te_meaf46_pardon_desc:0 "Nasser pardoned the man who shot at him."
  te_meaf46_right_of_return:0 "The Right to Come Back"

@@ -218,6 +218,8 @@ te_ecw.66 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = 30 }
 		}
+		add_modifier = { name = te_ecw_secret_towns months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -262,6 +264,8 @@ te_ecw.67 = {
 			te_ecw_ask_neighbors = yes
 		}
 		te_ecw_german_relations = { VALUE = 20 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -329,6 +333,8 @@ te_ecw.68 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = 25 }
 		}
+		add_modifier = { name = te_ecw_tied_to_the_west months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 20 }
 	}
 
@@ -343,6 +349,8 @@ te_ecw.68 = {
 			change_relations = { country = c:FRA value = 5 }
 		}
 		add_modifier = { name = te_ecw_ruhr_unbound months = 48 }
+		add_modifier = { name = te_ecw_tied_to_the_west months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 7 }
 	}
 
@@ -398,6 +406,8 @@ te_ecw.69 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = 15 }
 		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = small_radicals pop_type = laborers }
 		ai_chance = { base = 18 }
 	}
 
@@ -454,6 +464,11 @@ te_ecw.70 = {
 			change_relations = { country = c:FRA value = 25 }
 		}
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -5 }
+		}
 		ai_chance = { base = 2 }
 	}
 
@@ -1221,6 +1236,10 @@ te_ecw.81 = {
 		}
 		te_ecw_raise_tension = { BY = 5 }
 		add_modifier = { name = te_ecw_tanks_sent months = 36 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 3 }
+		}
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -1241,6 +1260,14 @@ te_ecw.81 = {
 			}
 		}
 		add_modifier = { name = te_ecw_party_unsure months = 12 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -10 }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_strikes_pay
+			te_ecw_strikes_pay = yes
+		}
 		ai_chance = { base = 6 }
 	}
 
@@ -1586,6 +1613,9 @@ te_ecw.85 = {
 			change_relations = { country = c:USA value = 10 }
 		}
 		add_modifier = { name = te_ecw_paris_agreements months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = small_radicals }
 		ai_chance = { base = 18 }
 	}
 
@@ -1601,6 +1631,7 @@ te_ecw.85 = {
 			text = te_ecw_tt_paris_british
 			c:GBR ?= { trigger_event = { id = te_ecw.91 days = 10 popup = yes } }
 		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 8 }
 	}
 
@@ -1759,6 +1790,7 @@ te_ecw.87 = {
 			text = te_ecw_tt_austria_offer
 			c:AUS ?= { trigger_event = { id = te_ecw.88 days = 30 popup = yes } }
 		}
+		custom_tooltip = te_ecw_tt_austria_given_up
 		te_ecw_lower_tension = { BY = 10 }
 		if = {
 			limit = { exists = c:AUS }
@@ -1789,6 +1821,7 @@ te_ecw.87 = {
 			c:AUS ?= { add_modifier = { name = te_ecw_oil_for_moscow months = 120 } }
 			c:AUS ?= { trigger_event = { id = te_ecw.88 days = 30 popup = yes } }
 		}
+		custom_tooltip = te_ecw_tt_austria_given_up
 		te_ecw_lower_tension = { BY = 5 }
 		if = {
 			limit = { exists = c:AUS }
@@ -1808,15 +1841,8 @@ te_ecw.87 = {
 		name = te_ecw.87.c
 		custom_tooltip = {
 			text = te_ecw_tt_austria_occupied
-			c:AUS ?= {
-				if = {
-					limit = { has_modifier = te_ecw_still_occupied }
-					remove_modifier = te_ecw_still_occupied
-				}
-				add_modifier = { name = te_ecw_still_occupied months = 60 }
-			}
+			te_ecw_stays_in_austria = yes
 		}
-		te_late_start_ask_once_more = { WHAT = austria SENT = te_ecw_sent_87 }
 		te_ecw_raise_tension = { BY = 5 }
 		if = {
 			limit = { exists = c:AUS }
@@ -1856,17 +1882,13 @@ te_ecw.88 = {
 		te_ecw_austria_waits = yes
 	}
 
-	# From a first refusal two years ago (te_ecw.87)
-	immediate = {
-		if = {
-			limit = { has_modifier = te_ecw_still_occupied }
-			remove_modifier = te_ecw_still_occupied
-		}
-	}
-
 	option = {
 		name = te_ecw.88.a
 		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_occupation_ends
+			te_ecw_occupation_ends = yes
+		}
 		custom_tooltip = {
 			text = te_ecw_tt_austria_neutral
 			set_variable = te_ecw_neutral
@@ -1890,8 +1912,12 @@ te_ecw.88 = {
 			te_late_start_nato_stands = yes
 		}
 		custom_tooltip = {
+			text = te_ecw_tt_occupation_ends
+			te_ecw_occupation_ends = yes
+		}
+		custom_tooltip = {
 			text = te_ecw_tt_austria_west
-			te_late_start_invite_to_nato = { TAG = AUS }
+			trigger_event = { id = te_ecw.93 days = 2 }
 		}
 		te_ecw_raise_tension = { BY = 10 }
 		if = {
@@ -1908,6 +1934,10 @@ te_ecw.88 = {
 
 	option = {
 		name = te_ecw.88.c
+		custom_tooltip = {
+			text = te_ecw_tt_occupation_ends
+			te_ecw_occupation_ends = yes
+		}
 		custom_tooltip = te_ecw_tt_austria_no_word
 		if = {
 			limit = { exists = c:RUS }
@@ -2048,5 +2078,37 @@ te_ecw.91 = {
 				add = 6
 			}
 		}
+	}
+}
+
+# Austria, two days after it was freed: the modifier that kept it out of every bloc has gone by then
+te_ecw.93 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_late_start_invite_to_nato = { TAG = AUS }
+	}
+}
+
+# Austria: the occupation has ended with no treaty (te_ecw_austria_month)
+te_ecw.94 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.94.t
+	desc = te_ecw.94.d
+	flavor = te_ecw.94.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ecw.94.a
+		default_option = yes
+		custom_tooltip = te_ecw_tt_occupation_ends
 	}
 }

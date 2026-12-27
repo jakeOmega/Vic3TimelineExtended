@@ -18,6 +18,17 @@ te_ls_germany_month = {
 		te_ls_log_guarantee = { TAG = USA }
 		te_ls_log_guarantee = { TAG = GBR }
 		te_ls_log_guarantee = { TAG = FRA }
+		# The truces of the war just over (te_late_start_truces.txt) should outlast the merger and independence, to September 1950
+		if = {
+			limit = {
+				c:GUS = { has_truce_with = c:POL }
+				c:GSV ?= { has_truce_with = c:POL }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_german_truces"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_german_truces (one of the two Germanys has lost its truce with Poland, or East Germany is gone: give the truces again as each is founded)"
+		}
 		if = {
 			limit = {
 				c:GUS = {
