@@ -1,0 +1,418 @@
+{
+ "ABU_FLAVOR_TEXT": {
+  "en": "Seven sheikhdoms on the Persian Gulf leave their foreign affairs to Britain by treaty. Cultured pearls from Japan ruined the pearl trade before the war, and most families live by dates, fishing and a little commerce. Oil companies have paid for the right to search, and have found nothing so far. Will the sheikhdoms stay separate if they do?",
+  "ko": "페르시아만의 일곱 토후국은 조약에 따라 외교를 영국에 맡기고 있습니다. 전쟁 전에 일본의 양식 진주가 진주 무역을 망쳐 놓았고, 대부분의 가정은 대추야자와 고기잡이, 약간의 장사로 살아갑니다. 석유 회사들이 탐사권을 사들였지만 아직 아무것도 찾지 못했습니다. 석유가 나온다면 토후국들은 계속 따로 남아 있을까요?"
+ },
+ "AFG_FLAVOR_TEXT": {
+  "en": "Afghanistan stayed neutral in the war and sold its lambskins and wool abroad. King Zahir Shah reigns, and his uncles govern. Britain is preparing to leave India, and Kabul wants a say in the future of the Pashtuns on the other side of the Durand Line. Will that border be drawn again when the British go?",
+  "ko": "아프가니스탄은 전쟁에서 중립을 지키며 새끼 양 가죽과 양모를 외국에 팔았습니다. 자히르 샤 국왕이 왕위에 있지만 다스리는 것은 삼촌들입니다. 영국은 인도를 떠날 준비를 하고 있고, 카불은 듀랜드 라인 건너편 파슈툰인의 미래에 발언권을 원합니다. 영국인이 떠나면 그 국경은 다시 그어질까요?"
+ },
+ "ALB_FLAVOR_TEXT": {
+  "en": "Enver Hoxha's partisans took Albania back from the Germans, and in December won an election with only one list. They are sharing out the land of the great estates. Greece claims the south of the country, and Yugoslavia treats its small ally as a junior partner. Can Albania stay its own master?",
+  "ko": "엔베르 호자의 빨치산은 독일군에게서 알바니아를 되찾았고, 12월에는 후보 명부가 하나뿐인 선거에서 이겼습니다. 이들은 대지주의 땅을 나누어 주고 있습니다. 그리스는 남부의 영유권을 주장하고, 유고슬라비아는 이 작은 동맹을 아랫사람처럼 대합니다. 알바니아는 스스로의 주인으로 남을 수 있을까요?"
+ },
+ "ARA_FLAVOR_TEXT": {
+  "en": "Ibn Saud conquered most of Arabia in thirty years and gave the kingdom his family's name. The war kept away the pilgrims who paid for it, and British and American money filled the gap. In February 1945 he met President Roosevelt aboard a warship. American engineers have opened a refinery on the Gulf, and the oil money is about to come. What will he do with it?",
+  "ko": "이븐 사우드는 30년에 걸쳐 아라비아 대부분을 정복하고 왕국에 자기 가문의 이름을 붙였습니다. 전쟁으로 왕국의 재정을 대던 순례자의 발길이 끊겼고, 영국과 미국의 돈이 그 빈자리를 메웠습니다. 1945년 2월에는 군함 위에서 루스벨트 대통령을 만났습니다. 미국 기술자들이 만의 해안에 정유소를 열었고, 곧 석유 대금이 들어올 것입니다. 그는 그 돈으로 무엇을 할까요?"
+ },
+ "ARG_FLAVOR_TEXT": {
+  "en": "Argentina sold beef and wheat all through the war and has the gold to show for it. The military government has called an election for February. Colonel Juan Perón is running with the unions behind him, against nearly every other party and the open dislike of the United States. What will he do with the gold if he wins?",
+  "ko": "아르헨티나는 전쟁 내내 쇠고기와 밀을 팔았고, 그 증거로 금을 쌓아 두었습니다. 군사 정부는 2월에 선거를 치르기로 했습니다. 후안 페론 대령은 노동조합을 등에 업고 출마하여, 거의 모든 다른 정당과 미국의 노골적인 반감에 맞서고 있습니다. 그가 이긴다면 그 금으로 무엇을 할까요?"
+ },
+ "AST_FLAVOR_TEXT": {
+  "en": "Japan bombed Darwin and came close to Port Moresby before it was turned back, and Australia has learned that Britain can't always defend it. Ben Chifley's Labor government plans full employment, public works and a great wave of settlers from Britain and Europe. The White Australia policy still shuts out everyone else. Can Australia fill a continent on those terms?",
+  "ko": "일본은 다윈을 폭격하고 포트모르즈비 가까이까지 왔다가 밀려났으며, 호주는 영국이 언제나 지켜 줄 수는 없다는 것을 배웠습니다. 벤 치플리의 노동당 정부는 완전 고용과 공공사업, 그리고 영국과 유럽에서 올 대규모 이민을 계획하고 있습니다. 백호주의 정책은 여전히 그 밖의 모든 사람을 막고 있습니다. 그런 조건으로 호주가 대륙 하나를 채울 수 있을까요?"
+ },
+ "AUS_FLAVOR_TEXT": {
+  "en": "Austria is a republic again after seven years as part of Germany. Four armies occupy it, but the government elected in November is its own. Leopold Figl's coalition of conservatives and Socialists has to feed the country and persuade the Allies that Austria is a liberated country, not a defeated one. How long will the armies stay?",
+  "ko": "오스트리아는 7년 동안 독일의 일부였다가 다시 공화국이 되었습니다. 네 나라의 군대가 점령하고 있지만, 11월에 선출된 정부는 스스로의 것입니다. 보수파와 사회주의자로 이루어진 레오폴트 피글의 연립 정부는 나라를 먹여 살리고, 오스트리아가 패전국이 아니라 해방된 나라임을 연합국에 납득시켜야 합니다. 군대는 얼마나 오래 머무를까요?"
+ },
+ "AZB_FLAVOR_TEXT": {
+  "en": "The Democratic Party of Jafar Pishevari took over Tabriz in December, and Soviet troops kept the Iranian army away. The new government says it wants self-rule within Iran. It is giving out land, letting women vote and teaching in Azerbaijani. The Allies' treaty says that the Soviet troops must leave by March 2. Can it last without them?",
+  "ko": "자파르 피셰바리의 민주당은 12월에 타브리즈를 장악했고, 소련군은 이란군이 다가오지 못하게 막았습니다. 새 정부는 이란 안에서의 자치를 원한다고 말합니다. 땅을 나누어 주고, 여성의 투표를 허용하고, 아제르바이잔어로 가르치고 있습니다. 연합국의 조약에 따르면 소련군은 3월 2일까지 떠나야 합니다. 그들 없이도 이 정부가 버틸 수 있을까요?"
+ },
+ "BEL_FLAVOR_TEXT": {
+  "en": "Belgium was freed quickly, its port at Antwerp could be used at once, and the copper and uranium of the Congo have left it in credit. The shops are filling sooner than in neighboring countries. King Leopold III, who surrendered in 1940 and stayed, is now in Switzerland, and Belgians are split over his return. Can the country agree on its king?",
+  "ko": "벨기에는 빠르게 해방되었고, 안트베르펜 항구는 곧바로 쓸 수 있었으며, 콩고의 구리와 우라늄 덕분에 받을 돈이 있는 나라가 되었습니다. 상점은 이웃 나라들보다 빨리 채워지고 있습니다. 1940년에 항복하고 나라에 남았던 국왕 레오폴드 3세는 지금 스위스에 있고, 벨기에인들은 그의 귀환을 두고 갈라져 있습니다. 이 나라는 자기 국왕을 두고 합의할 수 있을까요?"
+ },
+ "BHN_FLAVOR_TEXT": {
+  "en": "Bahrain struck oil in 1932, before anyone else on the Arab side of the Gulf, and has a refinery, schools and a hospital to show for it. Pearl diving, which once employed most of its men, is dying out. Sheikh Salman rules with a British adviser at his side, and Iran claims the islands. What will Bahrain live on when its small oil field runs down?",
+  "ko": "바레인은 1932년, 걸프의 아랍 쪽에서는 누구보다 먼저 석유를 찾아냈고, 그 덕에 정유소와 학교와 병원을 갖추었습니다. 한때 대부분의 남자가 일했던 진주잡이는 사라져 가고 있습니다. 셰이크 살만은 영국인 고문을 곁에 두고 다스리며, 이란은 이 섬들의 영유권을 주장합니다. 작은 유전이 바닥나면 바레인은 무엇으로 살아갈까요?"
+ },
+ "BHU_FLAVOR_TEXT": {
+  "en": "Bhutan is closed to nearly all foreigners. King Jigme Wangchuck is the second of his line, and a treaty leaves his foreign relations to British India. There are no motor roads, taxes are paid in grain and labor, and serfs work the land of the great houses. When the British leave India, who will Bhutan have to deal with?",
+  "ko": "부탄은 거의 모든 외국인에게 닫혀 있습니다. 국왕 지그메 왕축은 왕조의 두 번째 임금이며, 조약에 따라 대외 관계는 영국령 인도에 맡겨져 있습니다. 자동차가 다닐 길은 없고, 세금은 곡식과 노역으로 내며, 농노들이 명문가의 땅을 일굽니다. 영국인이 인도를 떠나면 부탄은 누구를 상대해야 할까요?"
+ },
+ "BOL_FLAVOR_TEXT": {
+  "en": "Bolivia lives by its tin, and three companies own most of it. Major Villarroel took power in 1943 with a group of young officers and the MNR, and has promised rights to the miners and the Indian farmhands. The mine owners, the landlords and the parties of the left all want him gone. Will he last long enough to keep his promises?",
+  "ko": "볼리비아는 주석으로 살아가며, 그 대부분을 세 회사가 가지고 있습니다. 비야로엘 소령은 1943년에 젊은 장교들과 MNR과 함께 권력을 잡고, 광부와 원주민 농장 일꾼들에게 권리를 약속했습니다. 광산주도, 지주도, 좌파 정당들도 모두 그가 물러나기를 바랍니다. 그는 약속을 지킬 만큼 오래 버틸 수 있을까요?"
+ },
+ "BRZ_FLAVOR_TEXT": {
+  "en": "In October the army removed Getúlio Vargas after fifteen years in power. General Dutra won the election that followed and takes office at the end of January, with a new constitution to be written. Brazil sent a division to fight in Italy and is finishing its first great steel works at Volta Redonda. Can it become an industrial country, and stay a democracy?",
+  "ko": "10월에 군부는 15년 동안 권좌에 있던 제툴리우 바르가스를 몰아냈습니다. 뒤이은 선거에서 이긴 두트라 장군이 1월 말에 취임하며, 새 헌법도 써야 합니다. 브라질은 사단 하나를 이탈리아 전선에 보냈고, 볼타헤돈다에서 첫 대형 제철소를 완공해 가고 있습니다. 공업국이 되면서 민주주의도 지킬 수 있을까요?"
+ },
+ "BUL_FLAVOR_TEXT": {
+  "en": "Bulgaria changed sides in September 1944, when the Red Army crossed the border. Its king, Simeon II, is eight years old, and the Fatherland Front rules with the Communists in the chief posts. Much of the old leadership was shot last year. The opposition stayed out of the November election and still speaks up. How long will it be allowed to?",
+  "ko": "불가리아는 1944년 9월 붉은 군대가 국경을 넘었을 때 편을 바꾸었습니다. 국왕 시메온 2세는 여덟 살이고, 공산당이 요직을 차지한 조국 전선이 나라를 다스립니다. 옛 지도층의 상당수는 지난해 총살당했습니다. 야당은 11월 선거에 참여하지 않았고 아직도 목소리를 냅니다. 언제까지 그럴 수 있을까요?"
+ },
+ "BUR_FLAVOR_TEXT": {
+  "en": "Armies fought their way across Burma twice, and its railways, oil wells and river boats are wrecked. The British governor is back from exile with a plan for three years of direct rule. Aung San, who fought beside the Japanese and then against them, leads a movement that won't wait so long. The hill peoples want promises of their own. Can Burma be one country?",
+  "ko": "군대가 두 번이나 싸우며 버마를 가로질렀고, 철도와 유정과 강배는 부서졌습니다. 망명에서 돌아온 영국 총독은 3년간의 직접 통치 계획을 가져왔습니다. 처음에는 일본군과 함께, 나중에는 일본군에 맞서 싸운 아웅 산이 그렇게 오래 기다리지 않을 운동을 이끌고 있습니다. 산지 민족들은 자신들을 위한 약속을 원합니다. 버마는 한 나라가 될 수 있을까요?"
+ },
+ "CAN_FLAVOR_TEXT": {
+  "en": "Canada put more than a million people in uniform and built factories it did not have in 1939. Mackenzie King, prime minister for most of the past twenty-five years, now has to find them homes and work. Britain can no longer pay in dollars for Canadian wheat, and the United States is close and rich. Which of the two will Canada lean on?",
+  "ko": "캐나다는 100만 명이 넘는 사람에게 군복을 입혔고 1939년에는 없던 공장들을 지었습니다. 지난 25년 대부분을 총리로 지낸 매켄지 킹은 이제 그들에게 집과 일자리를 찾아 주어야 합니다. 영국은 더 이상 캐나다 밀값을 달러로 치를 수 없고, 미국은 가깝고 부유합니다. 캐나다는 둘 중 어느 쪽에 기댈까요?"
+ },
+ "CEY_FLAVOR_TEXT": {
+  "en": "Every adult in Ceylon has had the vote since 1931, and its ministers already run most home affairs. A British commission has drawn up a constitution with more self-government, and D. S. Senanayake is asking London for full dominion status. Tea and rubber earn the money. Tamils in the north and on the tea estates fear a Sinhalese majority. Will independence bring them in?",
+  "ko": "실론에서는 1931년부터 모든 성인이 투표권을 가졌고, 이미 현지 장관들이 내정 대부분을 맡고 있습니다. 영국의 위원회가 자치를 넓힌 헌법을 마련했고, D. S. 세나나야케는 런던에 완전한 자치령 지위를 요구하고 있습니다. 돈은 차와 고무가 벌어들입니다. 북부와 차 농장의 타밀인들은 신할라인 다수를 두려워합니다. 독립은 그들도 품을까요?"
+ },
+ "CHI_FLAVOR_TEXT": {
+  "en": "China has won the war it began fighting in 1937, at a cost of many millions of dead. Chiang Kai-shek's Nationalists hold the big cities and the Communists much of the northern countryside. An American envoy, General Marshall, is working for a truce, and the paper money buys less every week. Will China be rebuilt, or fight itself?",
+  "ko": "중국은 1937년에 시작한 전쟁에서 이겼지만 수백만을 훨씬 넘는 목숨을 잃었습니다. 장제스의 국민당은 대도시를, 공산당은 북부 농촌의 상당 부분을 차지하고 있습니다. 미국의 특사 마셜 장군이 휴전을 위해 애쓰고 있고, 지폐로 살 수 있는 것은 매주 줄어듭니다. 중국은 다시 세워질까요, 아니면 스스로와 싸울까요?"
+ },
+ "CHL_FLAVOR_TEXT": {
+  "en": "Chile sells copper and nitrates, mostly to the United States, and their price decides its budget. The Radicals have governed since 1938, and their development corporation is building power stations and planning a steel works. President Ríos is gravely ill, and the Radicals, Socialists and Communists who elected him are quarreling. Who will hold them together?",
+  "ko": "칠레는 구리와 초석을 주로 미국에 팔며, 그 가격이 나라의 예산을 정합니다. 1938년부터 급진당이 집권해 왔고, 이들의 개발 공사는 발전소를 짓고 제철소를 계획하고 있습니다. 리오스 대통령은 병이 깊고, 그를 뽑아 준 급진당과 사회당과 공산당은 다투고 있습니다. 누가 이들을 하나로 묶을까요?"
+ },
+ "CLM_FLAVOR_TEXT": {
+  "en": "Liberals have held the presidency of Colombia since 1930, but President López resigned last summer and a caretaker sits in his place. The country votes in May, and the party has two candidates, because Jorge Eliécer Gaitán will not stand aside. Coffee pays for nearly everything Colombia buys abroad. Can the Liberals keep power while they are divided?",
+  "ko": "자유당은 1930년부터 콜롬비아의 대통령직을 지켜 왔지만, 지난해 여름 로페스 대통령이 사임하여 임시 대통령이 그 자리에 있습니다. 5월에 투표가 있는데, 호르헤 엘리에세르 가이탄이 물러서지 않아 자유당에는 후보가 둘입니다. 콜롬비아가 외국에서 사는 거의 모든 것은 커피가 값을 치릅니다. 갈라진 자유당이 권력을 지킬 수 있을까요?"
+ },
+ "COS_FLAVOR_TEXT": {
+  "en": "President Picado governs Costa Rica with an unusual alliance: the followers of his predecessor, Calderón, the Communist unions and the blessing of the Catholic archbishop. It gave the country social insurance and a labor code. The opposition says that the election of 1944 was stolen, and is preparing for the next one in 1948. Will both sides accept the result?",
+  "ko": "피카도 대통령은 보기 드문 동맹으로 코스타리카를 다스립니다. 전임자 칼데론의 추종자들, 공산당 계열 노동조합, 그리고 가톨릭 대주교의 축복입니다. 이 동맹은 나라에 사회 보험과 노동법을 안겨 주었습니다. 야당은 1944년 선거를 도둑맞았다고 말하며 1948년의 다음 선거를 준비하고 있습니다. 양쪽 모두 결과를 받아들일까요?"
+ },
+ "CUB_FLAVOR_TEXT": {
+  "en": "Sugar is most of what Cuba sells, and the United States buys it at a price settled in Washington. President Grau was elected in 1944 on a promise of honest government, and the unions and armed gangs that support his party want their share. Fulgencio Batista, who ruled before him, is living abroad. Can Cuba's constitution of 1940 be made to work?",
+  "ko": "쿠바가 파는 것은 대부분 설탕이며, 미국은 워싱턴에서 정한 가격으로 그것을 사들입니다. 그라우 대통령은 1944년에 깨끗한 정부를 약속하고 당선되었는데, 그의 당을 떠받치는 노동조합과 무장 조직들은 제 몫을 원합니다. 그에 앞서 쿠바를 다스린 풀헨시오 바티스타는 외국에서 지내고 있습니다. 쿠바의 1940년 헌법을 제대로 돌아가게 할 수 있을까요?"
+ },
+ "CZH_FLAVOR_TEXT": {
+  "en": "Edvard Beneš is president of Czechoslovakia again. He governs with a National Front of all the legal parties, the Communists among them, which has taken the banks, the mines and the big factories into public ownership. Some three million Germans are being expelled, and a free election is due this year. Can one country keep friends in both Moscow and the West?",
+  "ko": "에드바르트 베네시가 다시 체코슬로바키아의 대통령이 되었습니다. 그는 공산당을 포함한 모든 합법 정당의 국민 전선과 함께 나라를 다스리며, 국민 전선은 은행과 광산과 큰 공장을 공유화했습니다. 약 300만 명의 독일인이 추방되고 있고, 올해에는 자유선거가 예정되어 있습니다. 한 나라가 모스크바와 서방 모두에 친구를 둘 수 있을까요?"
+ },
+ "DEI_FLAVOR_TEXT": {
+  "en": "The Dutch have come back to the Indies behind British and Australian troops. They hold the outer islands and a few ports on Java, while most of Java and Sumatra follows the republic that Sukarno declared in August. The governor, Hubertus van Mook, is ready to offer a place in a commonwealth. Can the Dutch keep the Indies by talking, or only by force?",
+  "ko": "네덜란드인들은 영국군과 호주군의 뒤를 따라 동인도로 돌아왔습니다. 이들은 바깥쪽 섬들과 자바의 항구 몇 곳을 차지하고 있지만, 자바와 수마트라 대부분은 수카르노가 8월에 선포한 공화국을 따릅니다. 총독 휘베르튀스 판 모크는 연방 안의 한 자리를 내줄 준비가 되어 있습니다. 네덜란드는 대화로 동인도를 지킬 수 있을까요, 아니면 힘으로만 가능할까요?"
+ },
+ "DEN_FLAVOR_TEXT": {
+  "en": "Denmark came out of the occupation with its farms and towns almost whole. It has butter and bacon to sell and needs Britain to pay a fair price for them. More than two hundred thousand German refugees are in its camps, and some Danes want South Schleswig back. Neutrality did not save the country in 1940. What will protect it now?",
+  "ko": "덴마크는 농장과 도시가 거의 온전한 채로 점령에서 벗어났습니다. 팔 버터와 베이컨이 있고, 영국이 제값을 치러 주어야 합니다. 수용소에는 20만 명이 넘는 독일인 난민이 있고, 일부 덴마크인은 남슐레스비히를 되찾고 싶어 합니다. 1940년에 중립은 나라를 구하지 못했습니다. 이제는 무엇이 나라를 지켜 줄까요?"
+ },
+ "DOM_FLAVOR_TEXT": {
+  "en": "Rafael Trujillo has ruled the Dominican Republic since 1930 and has given its capital his own name. A large part of the country's business belongs to him and his family. Cuba, Guatemala and Venezuela shelter the people he has driven out, and he keeps an army large enough to meet them. How long can he hold on while dictators fall around him?",
+  "ko": "라파엘 트루히요는 1930년부터 도미니카 공화국을 지배해 왔고, 수도에 자기 이름을 붙였습니다. 나라의 사업 상당 부분이 그와 그의 가족 것입니다. 쿠바와 과테말라와 베네수엘라는 그가 몰아낸 사람들을 숨겨 주고, 그는 그들을 맞아 싸울 만큼 큰 군대를 거느립니다. 주변의 독재자들이 쓰러지는 동안 그는 얼마나 버틸 수 있을까요?"
+ },
+ "ECU_FLAVOR_TEXT": {
+  "en": "Ecuador lost a war to Peru in 1941 and signed away most of the Amazon land it claimed at Rio the next year. A rising in 1944 brought back President Velasco Ibarra, who has since fallen out with the left that carried him in and with the constitution it wrote. Can he govern without them?",
+  "ko": "에콰도르는 1941년에 페루와의 전쟁에서 지고, 이듬해 리우에서 영유권을 주장하던 아마존 땅 대부분을 넘기는 서명을 했습니다. 1944년의 봉기로 벨라스코 이바라 대통령이 돌아왔지만, 그는 그 뒤로 자신을 밀어 올린 좌파와도, 그들이 쓴 헌법과도 틀어졌습니다. 그것들 없이 나라를 다스릴 수 있을까요?"
+ },
+ "EGY_FLAVOR_TEXT": {
+  "en": "Egypt housed and supplied the armies that fought in its desert, and Britain owes it hundreds of millions of pounds. A treaty of 1936 still keeps British troops in Cairo and along the canal, and Egypt has just asked for a new one. King Farouk picks his own ministers, and most farming families have little land or none. Who will get the British out first, the king or the street?",
+  "ko": "이집트는 자기 사막에서 싸운 군대들에게 숙소와 물자를 대 주었고, 영국은 이집트에 수억 파운드를 빚지고 있습니다. 1936년의 조약에 따라 영국군이 아직도 카이로와 운하 일대에 머물러 있으며, 이집트는 막 새 조약을 요구했습니다. 파루크 국왕은 장관을 직접 고르고, 농가 대부분은 땅이 적거나 아예 없습니다. 누가 먼저 영국인을 내보낼까요, 국왕일까요, 거리의 민중일까요?"
+ },
+ "ELS_FLAVOR_TEXT": {
+  "en": "Coffee grows on the hillsides of El Salvador, and a few families own most of it. A general strike brought down the dictator Martínez in 1944, but another general, Castaneda Castro, was elected last year without a real opponent. Some of the younger officers want reform. Will the coffee planters allow any?",
+  "ko": "엘살바도르의 산비탈에는 커피가 자라고, 그 대부분을 몇몇 가문이 가지고 있습니다. 1944년 총파업이 독재자 마르티네스를 무너뜨렸지만, 지난해 또 다른 장군 카스타네다 카스트로가 이렇다 할 상대 없이 당선되었습니다. 젊은 장교 중 일부는 개혁을 원합니다. 커피 농장주들이 조금이라도 허락할까요?"
+ },
+ "EOT_FLAVOR_TEXT": {
+  "en": "Emir Abdullah has ruled Transjordan under a British mandate since 1921. Britain pays for his Arab Legion, one of the best trained armies in the Arab world, and British officers command it. He expects independence as the reward for his loyalty in the war, and his ambitions reach to Syria and Palestine. How far will Britain let him go?",
+  "ko": "에미르 압둘라는 1921년부터 영국의 위임 통치 아래 트란스요르단을 다스려 왔습니다. 아랍 세계에서 가장 잘 훈련된 군대 가운데 하나인 아랍 군단은 영국이 비용을 대고 영국 장교들이 지휘합니다. 그는 전쟁 중에 지킨 충성의 보답으로 독립을 기대하며, 그의 야심은 시리아와 팔레스타인까지 뻗어 있습니다. 영국은 그를 어디까지 가게 둘까요?"
+ },
+ "ETH_FLAVOR_TEXT": {
+  "en": "Haile Selassie has been back on his throne since 1941, when British and Ethiopian troops drove the Italians out. He is building ministries, courts and an army for a country that still lives by its harvests. Ethiopia has no port of its own, and claims Eritrea, which Britain has governed since the Italians lost it. Will the emperor get his coast?",
+  "ko": "하일레 셀라시에는 영국군과 에티오피아군이 이탈리아군을 몰아낸 1941년부터 다시 제위에 앉아 있습니다. 그는 여전히 수확으로 살아가는 나라를 위해 부처와 법원과 군대를 세우고 있습니다. 에티오피아는 자기 항구가 없으며, 이탈리아가 잃은 뒤로 영국이 다스려 온 에리트레아의 영유권을 주장합니다. 황제는 해안을 얻을 수 있을까요?"
+ },
+ "FIN_FLAVOR_TEXT": {
+  "en": "Finland fought the Soviet Union twice and was never occupied. It has lost a tenth of its land, has some four hundred thousand people to resettle, and owes Moscow reparations in ships and machines. President Mannerheim is in poor health, and Prime Minister Paasikivi believes that Finland's safety lies in Moscow's trust. How much will that trust cost?",
+  "ko": "핀란드는 소련과 두 번 싸웠고 한 번도 점령당하지 않았습니다. 국토의 10분의 1을 잃었고, 약 40만 명을 새로 정착시켜야 하며, 모스크바에 배와 기계로 배상해야 합니다. 만네르헤임 대통령은 건강이 좋지 않고, 파시키비 총리는 핀란드의 안전이 모스크바의 신뢰에 달려 있다고 믿습니다. 그 신뢰의 값은 얼마나 될까요?"
+ },
+ "FRA_FLAVOR_TEXT": {
+  "en": "Charles de Gaulle heads a provisional government of Communists, Socialists and Christian Democrats, and quarrels with them while an assembly writes a new constitution. Bread is rationed again, and the big banks now belong to the state. Vietnam has declared its independence, and a rising in Algeria last May was put down with thousands of dead. Will France keep its empire, and at what price?",
+  "ko": "샤를 드골은 공산당, 사회당, 기독교 민주당으로 이루어진 임시 정부를 이끌며, 의회가 새 헌법을 쓰는 동안 그들과 다투고 있습니다. 빵은 다시 배급되고, 큰 은행들은 이제 국가의 것입니다. 베트남은 독립을 선언했고, 지난해 5월 알제리의 봉기는 수천 명의 죽음과 함께 진압되었습니다. 프랑스는 제국을 지킬까요, 그 대가는 얼마일까요?"
+ },
+ "GBR_FLAVOR_TEXT": {
+  "en": "Britain has won the war and can hardly pay for the peace. An American loan is meant to see it through while Clement Attlee's Labour government brings in a national health service and takes over coal, the railways and steel. India has been promised its freedom, and Palestine is close to revolt. How much of the empire can Britain keep, and does it want to?",
+  "ko": "영국은 전쟁에서 이겼지만 평화의 비용은 거의 감당하지 못합니다. 클레멘트 애틀리의 노동당 정부가 국민보건서비스를 도입하고 석탄과 철도와 철강을 인수하는 동안, 미국의 차관으로 버틸 생각입니다. 인도는 자유를 약속받았고, 팔레스타인은 반란 직전입니다. 영국은 제국을 얼마나 지킬 수 있을까요, 그리고 지키고 싶기는 할까요?"
+ },
+ "GENERIC_FLAVOR_TEXT": {
+  "en": "The war that ended in 1945 brought down governments and empires in every part of the world. New countries are being founded, old ones are looking for protectors, and the victors no longer agree with one another. Where will this country stand among them?",
+  "ko": "1945년에 끝난 전쟁은 세계 곳곳에서 정부와 제국을 무너뜨렸습니다. 새 나라들이 세워지고, 옛 나라들은 보호자를 찾고 있으며, 승전국들은 더 이상 뜻이 맞지 않습니다. 이 나라는 그 사이에서 어디에 서게 될까요?"
+ },
+ "GFR_FLAVOR_TEXT": {
+  "en": "The smallest of Germany's three western zones runs along the Rhine from the Palatinate to the Swiss border, and takes in the Saar. France lives off its food, takes its coal and timber, and objects to every plan that would make one Germany again. The towns are hungry. Will the French Zone be kept apart, or join the others?",
+  "ko": "독일의 서쪽 세 점령 지구 가운데 가장 작은 이곳은 팔츠에서 스위스 국경까지 라인강을 따라 뻗어 있으며 자르를 포함합니다. 프랑스는 이곳의 식량으로 살아가고, 석탄과 목재를 가져가며, 독일을 다시 하나로 만들려는 모든 계획에 반대합니다. 도시들은 굶주리고 있습니다. 프랑스 점령 지구는 따로 남을까요, 아니면 다른 지구들과 합쳐질까요?"
+ },
+ "GRE_FLAVOR_TEXT": {
+  "en": "Famine and occupation killed hundreds of thousands of Greeks, and in December 1944 the government and the Communist-led resistance fought each other in Athens. British troops now keep the peace and Britain pays the bills. An election is planned for March. Armed royalists hunt the old partisans in the villages, and some have gone back to the mountains. Can a second war be stopped?",
+  "ko": "기근과 점령으로 그리스인 수십만 명이 목숨을 잃었고, 1944년 12월에는 정부와 공산당이 이끄는 저항 세력이 아테네에서 서로 싸웠습니다. 지금은 영국군이 평화를 지키고 영국이 비용을 댑니다. 선거는 3월로 계획되어 있습니다. 무장한 왕당파가 마을에서 옛 빨치산을 쫓고 있고, 일부는 다시 산으로 들어갔습니다. 두 번째 전쟁을 막을 수 있을까요?"
+ },
+ "GSV_FLAVOR_TEXT": {
+  "en": "The Soviet Zone is the east of what is left of Germany, with Berlin in the middle of it. The great estates were broken up last autumn, and Soviet crews are taking factories apart for reparations. The Communists are pressing the Social Democrats to join them in one party. Will this be part of a united Germany, or a country of its own?",
+  "ko": "소련 점령 지구는 독일에 남은 땅의 동쪽이며, 그 한가운데에 베를린이 있습니다. 지난해 가을 대농장들이 쪼개졌고, 소련 작업반이 배상으로 공장을 뜯어내고 있습니다. 공산당은 사회민주당에 한 당으로 합치자고 압박하고 있습니다. 이곳은 통일된 독일의 일부가 될까요, 아니면 독자적인 나라가 될까요?"
+ },
+ "GUA_FLAVOR_TEXT": {
+  "en": "Guatemala threw out its dictators in 1944, and a teacher, Juan José Arévalo, is president under a new constitution. He wants schools, social insurance and a labor code. The United Fruit Company grows the country's bananas and has a hand in its railway and its chief port. How far can reform go before it meets the company?",
+  "ko": "과테말라는 1944년에 독재자들을 몰아냈고, 교사 출신인 후안 호세 아레발로가 새 헌법 아래 대통령이 되었습니다. 그는 학교와 사회 보험과 노동법을 원합니다. 유나이티드 프루트 컴퍼니는 이 나라의 바나나를 기르고, 철도와 주요 항구에도 손을 뻗고 있습니다. 개혁은 이 회사와 부딪히기 전까지 얼마나 나아갈 수 있을까요?"
+ },
+ "GUK_FLAVOR_TEXT": {
+  "en": "The British Zone has the Ruhr, with its coal and steel, and some of the most heavily bombed cities in Europe. It can't feed itself, and Britain, which rations food at home, is paying for German bread. Social Democrats and the new Christian Democrats are getting ready for the first elections. Who will own the Ruhr, and what will it be allowed to make?",
+  "ko": "영국 점령 지구에는 석탄과 철강이 나는 루르, 그리고 유럽에서 가장 심하게 폭격당한 도시 몇 곳이 있습니다. 이곳은 스스로를 먹여 살릴 수 없어서, 본국에서도 식량을 배급하는 영국이 독일인의 빵값을 대고 있습니다. 사회민주당과 새로 생긴 기독교 민주당은 첫 선거를 준비하고 있습니다. 루르는 누구의 것이 되고, 무엇을 만들도록 허락받을까요?"
+ },
+ "GUS_FLAVOR_TEXT": {
+  "en": "The American Zone holds Bavaria, Hesse and the north of Württemberg and Baden. The Army governs through German ministers it appointed, and the first towns elect their councils this month. The trial of the Nazi leaders opened at Nuremberg in November. Food and housing are short, and trains of expelled Germans arrive from the east. When will Germans govern themselves again?",
+  "ko": "미국 점령 지구는 바이에른과 헤센, 그리고 뷔르템베르크와 바덴의 북부를 포함합니다. 미군은 직접 임명한 독일인 장관들을 통해 다스리고, 이달에는 첫 소도시들이 의회를 뽑습니다. 11월에는 뉘른베르크에서 나치 지도자들의 재판이 열렸습니다. 식량과 집이 모자라고, 동쪽에서는 추방된 독일인을 실은 열차가 도착합니다. 독일인은 언제 다시 스스로를 다스리게 될까요?"
+ },
+ "HAI_FLAVOR_TEXT": {
+  "en": "President Lescot governs Haiti with a small light-skinned elite and has extended his own term. During the war farmers were driven off their land for rubber plantations that have since failed. Students in Port-au-Prince are calling for his resignation in their newspaper. Will the army stand by him?",
+  "ko": "레스코 대통령은 피부색이 옅은 소수 엘리트와 함께 아이티를 다스리며, 자기 임기를 스스로 늘렸습니다. 전쟁 중에 농민들은 고무 농장 때문에 땅에서 쫓겨났는데, 그 농장들은 이미 실패했습니다. 포르토프랭스의 학생들은 자신들의 신문에서 그의 사임을 요구하고 있습니다. 군대는 그의 편에 설까요?"
+ },
+ "HND_FLAVOR_TEXT": {
+  "en": "Britain has said that India will govern itself, and has not settled to whom it will hand over. The Congress wants one country. Muhammad Ali Jinnah's Muslim League wants Pakistan, and has just won every Muslim seat in the central assembly. A famine killed millions in Bengal in 1943, and food is short again. Will India be one country or two?",
+  "ko": "영국은 인도가 스스로 다스리게 될 것이라고 말했지만, 누구에게 넘길지는 정하지 않았습니다. 국민 회의는 하나의 나라를 원합니다. 무함마드 알리 진나의 무슬림 연맹은 파키스탄을 원하며, 막 중앙 의회의 무슬림 의석을 모두 차지했습니다. 1943년에는 벵골의 기근으로 수백만 명이 죽었고, 식량은 다시 모자랍니다. 인도는 한 나라가 될까요, 두 나라가 될까요?"
+ },
+ "HON_FLAVOR_TEXT": {
+  "en": "Tiburcio Carías has been president of Honduras since 1933 and has twice had his term extended without an election. American banana companies own the plantations and railways of the north coast. His opponents are in prison or abroad, and two neighboring countries have just removed dictators of their own. Can Carías outlast them?",
+  "ko": "티부르시오 카리아스는 1933년부터 온두라스의 대통령이며, 선거 없이 두 번 임기를 늘렸습니다. 북부 해안의 농장과 철도는 미국 바나나 회사들의 것입니다. 그의 반대자들은 감옥이나 외국에 있고, 이웃한 두 나라는 막 자기 독재자를 몰아냈습니다. 카리아스는 그들보다 오래 버틸 수 있을까요?"
+ },
+ "HUN_FLAVOR_TEXT": {
+  "en": "The Smallholders won a free election in Hungary in November with 57 percent of the vote. The Red Army is still in the country, the Communists sit in the government, and reparations have to be paid. The throne is empty and a republic is expected. The pengő loses value by the day. Will the election still count when the money is worth nothing?",
+  "ko": "소농당은 11월 헝가리의 자유선거에서 57퍼센트를 얻어 이겼습니다. 붉은 군대는 아직 이 나라에 있고, 공산당은 정부에 자리를 잡고 있으며, 배상금도 치러야 합니다. 왕좌는 비어 있고 공화국이 들어설 것으로 보입니다. 펭괴의 가치는 날마다 떨어집니다. 돈이 휴지 조각이 되어도 선거는 여전히 의미가 있을까요?"
+ },
+ "ICL_FLAVOR_TEXT": {
+  "en": "Iceland ended its union with Denmark in 1944 and became a republic while American troops were guarding it. Their bases brought roads, work and savings, which the government is spending on new trawlers. Washington has asked to keep bases here for the long term. What should a country of 130,000 people with no army answer?",
+  "ko": "아이슬란드는 미군이 지키고 있던 1944년에 덴마크와의 연합을 끝내고 공화국이 되었습니다. 미군 기지는 도로와 일자리와 저축을 가져왔고, 정부는 그 돈으로 새 트롤선을 사들이고 있습니다. 워싱턴은 이곳에 오랫동안 기지를 두게 해 달라고 요청했습니다. 군대도 없는 인구 13만 명의 나라는 어떻게 답해야 할까요?"
+ },
+ "IDN_FLAVOR_TEXT": {
+  "en": "Sukarno and Hatta declared Indonesia independent two days after Japan surrendered. The republic holds most of Java and Sumatra with an army of young volunteers, and no other country has recognized it. In November they fought the British for three weeks at Surabaya. Prime Minister Sjahrir wants to talk, and many of the fighters don't. What will the Dutch agree to?",
+  "ko": "수카르노와 하타는 일본이 항복한 지 이틀 뒤에 인도네시아의 독립을 선언했습니다. 공화국은 젊은 의용병의 군대로 자바와 수마트라 대부분을 차지하고 있으며, 이를 승인한 나라는 아직 없습니다. 11월에는 수라바야에서 3주 동안 영국군과 싸웠습니다. 샤흐리르 총리는 대화를 원하지만, 많은 전사들은 원하지 않습니다. 네덜란드는 무엇에 동의할까요?"
+ },
+ "IMO_FLAVOR_TEXT": {
+  "en": "The interior of Oman obeys an Imam, Muhammad al-Khalili, chosen by the scholars and tribal leaders of the Ibadi faith. The Treaty of Seeb of 1920 keeps the Sultan in Muscat out of its affairs. The tribes live by dates and herding. The Sultan has given an oil company leave to search here without asking the Imam. Can the Imamate keep both of them out?",
+  "ko": "오만의 내륙은 이바디파의 학자와 부족장들이 뽑은 이맘 무함마드 알할릴리를 따릅니다. 1920년의 시브 조약에 따라 무스카트의 술탄은 내륙의 일에 관여하지 못합니다. 부족들은 대추야자와 목축으로 살아갑니다. 술탄은 이맘에게 묻지도 않고 석유 회사에 이곳을 탐사할 허가를 내주었습니다. 이맘국은 둘 다 막아 낼 수 있을까요?"
+ },
+ "INC_FLAVOR_TEXT": {
+  "en": "The French came back to Saigon behind British troops, and mean to rule Indochina as a federation under their own high commissioner. In Hanoi Ho Chi Minh has declared Vietnam independent. The rice fields and rubber estates of the south need workers and peace. Will France talk to Hanoi, or send an army?",
+  "ko": "프랑스인들은 영국군의 뒤를 따라 사이공으로 돌아왔고, 자신들의 고등판무관 아래 인도차이나를 연방으로 다스리려 합니다. 하노이에서는 호찌민이 베트남의 독립을 선언했습니다. 남부의 논과 고무 농장에는 일손과 평화가 필요합니다. 프랑스는 하노이와 대화할까요, 아니면 군대를 보낼까요?"
+ },
+ "IRE_FLAVOR_TEXT": {
+  "en": "Ireland stayed neutral in the war, and has few friends among the victors. Éamon de Valera has governed since 1932 on the promise of full independence and an end to partition. The farms can't employ everyone, and tens of thousands of people leave each year to work in Britain. Can Ireland give them a reason to stay?",
+  "ko": "아일랜드는 전쟁에서 중립을 지켰고, 승전국 중에는 친구가 적습니다. 에이먼 데 벌레라는 완전한 독립과 분단의 종식을 약속하며 1932년부터 집권해 왔습니다. 농장은 모두에게 일자리를 줄 수 없어, 해마다 수만 명이 영국으로 일하러 떠납니다. 아일랜드는 그들에게 머무를 이유를 줄 수 있을까요?"
+ },
+ "IRQ_FLAVOR_TEXT": {
+  "en": "Iraq's king is ten years old, and his uncle Abd al-Ilah rules for him. In 1941 a British army removed a government that leaned toward Germany, and British air bases are still here. The sheikhs own most of the land, oil from Kirkuk pays for the state, and Mustafa Barzani's Kurdish rebels have crossed into Iran. Will Iraqis put up with the British for much longer?",
+  "ko": "이라크의 국왕은 열 살이고, 외삼촌 압둘일라가 대신 다스립니다. 1941년에 영국군이 독일에 기울던 정부를 몰아냈고, 영국 공군 기지는 아직 이곳에 있습니다. 땅은 대부분 셰이크들의 것이고, 나라 살림은 키르쿠크의 석유가 대며, 무스타파 바르자니의 쿠르드 반군은 이란으로 넘어갔습니다. 이라크인들은 영국인을 얼마나 더 참아 줄까요?"
+ },
+ "ITA_FLAVOR_TEXT": {
+  "en": "Italy lost the war, changed sides and became its battlefield. Alcide De Gasperi leads a cabinet of the parties that resisted Fascism, Communists and Catholics together. This year Italians, women now among the voters, will choose between the king and a republic. A peace treaty will settle Trieste, the colonies and the fleet. What will Italy have left?",
+  "ko": "이탈리아는 전쟁에서 지고, 편을 바꾸고, 싸움터가 되었습니다. 알치데 데 가스페리는 파시즘에 저항한 정당들의 내각을 이끌며, 여기에는 공산당과 가톨릭 세력이 함께 있습니다. 올해 이탈리아인들은 이제 유권자가 된 여성들과 함께 국왕과 공화국 중 하나를 고릅니다. 평화 조약이 트리에스테와 식민지와 함대의 운명을 정할 것입니다. 이탈리아에는 무엇이 남을까요?"
+ },
+ "JAP_FLAVOR_TEXT": {
+  "en": "Japan has surrendered, lost its empire and is governed under the orders of General MacArthur. Its cities are burnt out, two of them by atomic bombs, and food is short. This New Year's Day the emperor has told the nation that he is not a god. The Americans want a new constitution and no army. What kind of country will be left when they go?",
+  "ko": "일본은 항복하여 제국을 잃었고, 맥아더 장군의 명령에 따라 통치되고 있습니다. 도시들은 불타 버렸고, 그중 두 곳은 원자 폭탄에 당했으며, 식량은 모자랍니다. 올해 1월 1일에 천황은 자신이 신이 아니라고 국민에게 말했습니다. 미국인들은 새 헌법을 원하고 군대는 원하지 않습니다. 그들이 떠날 때 어떤 나라가 남아 있을까요?"
+ },
+ "KUR_FLAVOR_TEXT": {
+  "en": "In Mahabad, in the northwest of Iran, Qazi Muhammad and his Kurdish Democratic Party are about to proclaim a republic. Mustafa Barzani has brought his fighters from Iraq, and the tribal chiefs supply the rest of the army. The Soviet Union has promised help, and its troops are due to leave Iran by March 2. Can a Kurdish state live without them?",
+  "ko": "이란 북서부의 마하바드에서 카지 무함마드와 그의 쿠르드 민주당이 곧 공화국을 선포하려 합니다. 무스타파 바르자니는 이라크에서 전사들을 데려왔고, 나머지 군대는 부족장들이 댑니다. 소련은 도움을 약속했지만, 소련군은 3월 2일까지 이란을 떠나기로 되어 있습니다. 쿠르드인의 나라는 그들 없이 살아남을 수 있을까요?"
+ },
+ "KUW_FLAVOR_TEXT": {
+  "en": "Kuwait has known since 1938 that it sits on a great oil field. The war stopped the work and the wells were sealed, but the first cargo is expected this year. Sheikh Ahmad rules with the merchant families, whose elected council he closed in 1939. The town still lives behind a wall by shipping and trade. Who will share in the oil?",
+  "ko": "쿠웨이트는 1938년부터 자신이 거대한 유전 위에 앉아 있다는 것을 알고 있습니다. 전쟁으로 작업이 멈추고 유정은 봉인되었지만, 첫 선적은 올해로 예상됩니다. 셰이크 아마드는 상인 가문들과 함께 다스리는데, 그들이 뽑은 의회를 1939년에 닫았습니다. 도시는 아직도 성벽 안에서 해운과 교역으로 살아갑니다. 석유는 누가 나누어 가질까요?"
+ },
+ "LAO_FLAVOR_TEXT": {
+  "en": "When Japan surrendered, the princes and officials of the Lao Issara declared Laos independent and removed the king, who wanted the French to return. They govern from Vientiane with few soldiers and little money. The French are already back in the south. Can Laos stay free without a friend?",
+  "ko": "일본이 항복하자 라오 이사라의 왕족과 관리들은 라오스의 독립을 선언하고, 프랑스가 돌아오기를 바라던 국왕을 물러나게 했습니다. 이들은 적은 병사와 적은 돈으로 비엔티안에서 다스리고 있습니다. 남부에는 이미 프랑스군이 돌아와 있습니다. 라오스는 친구 하나 없이 자유로울 수 있을까요?"
+ },
+ "LEB_FLAVOR_TEXT": {
+  "en": "Lebanon ended the French mandate in 1943, and French troops have still not left. By an unwritten pact its religions share the offices of state: the president is a Maronite Christian and the prime minister a Sunni Muslim. Beirut has the port, the banks and the schools of the region. Will the pact hold if its neighbors go to war?",
+  "ko": "레바논은 1943년에 프랑스의 위임 통치를 끝냈지만, 프랑스군은 아직도 떠나지 않았습니다. 불문의 협약에 따라 여러 종교가 국가의 직책을 나누어 맡아, 대통령은 마론파 기독교인이고 총리는 수니파 무슬림입니다. 베이루트에는 이 지역의 항구와 은행과 학교가 있습니다. 이웃들이 전쟁에 나서도 협약은 지켜질까요?"
+ },
+ "LIB_FLAVOR_TEXT": {
+  "en": "Liberia was founded by Black Americans, many of them freed from slavery, and their descendants in the True Whig Party have governed it since 1878. Rubber from the Firestone plantations pays most of its bills. President Tubman is opening the country to foreign companies, and the vote to men of the interior who pay tax on their huts. How far will he let the interior into the government?",
+  "ko": "라이베리아는 노예 신분에서 풀려난 이가 많았던 미국 흑인들이 세웠고, 진정 휘그당에 모인 그 후손들이 1878년부터 다스려 왔습니다. 나라 비용의 대부분은 파이어스톤 농장의 고무가 댑니다. 터브먼 대통령은 외국 회사에 나라를 열고, 오두막세를 내는 내륙 남자들에게 투표권을 열어 주고 있습니다. 그는 내륙 사람들을 정부 안으로 어디까지 들일까요?"
+ },
+ "LUX_FLAVOR_TEXT": {
+  "en": "The battle of the Ardennes wrecked the north of Luxembourg a year ago, and many of the young men forced into the German army are still missing. The steel works are whole. The grand duchess is home, neutrality has failed twice, and a customs union with Belgium and the Netherlands has been signed. Where should so small a country look for safety?",
+  "ko": "1년 전 아르덴 전투가 룩셈부르크 북부를 폐허로 만들었고, 독일군에 강제로 끌려간 젊은이 가운데 많은 수가 아직 실종 상태입니다. 제철소는 온전합니다. 여대공은 돌아왔고, 중립은 두 번 실패했으며, 벨기에와 네덜란드와의 관세 동맹이 체결되었습니다. 이렇게 작은 나라는 어디에서 안전을 찾아야 할까요?"
+ },
+ "MEX_FLAVOR_TEXT": {
+  "en": "Mexico took over its oil in 1938 and has shared out much of its farmland among the villages. The war brought orders for its mines and mills and sent workers north to American farms. In July the ruling party's candidate, Miguel Alemán, stands for president with a plan for industry. Will the villages share in what it earns?",
+  "ko": "멕시코는 1938년에 석유를 국가의 것으로 만들었고, 농지의 상당 부분을 마을들에 나누어 주었습니다. 전쟁은 광산과 공장에 주문을 가져왔고, 노동자들을 북쪽 미국 농장으로 보냈습니다. 7월에는 여당 후보 미겔 알레만이 공업화 계획을 들고 대통령 선거에 나섭니다. 공업이 버는 돈을 마을들도 나누어 가질까요?"
+ },
+ "MGL_FLAVOR_TEXT": {
+  "en": "In October Mongolians voted to confirm the independence they have had in practice since 1921, and China has promised to accept the result. Marshal Choibalsan rules with Soviet help. The monasteries have been destroyed, and most of the people are herders. How independent can a country be with the Soviet Union for its only partner?",
+  "ko": "10월에 몽골인들은 1921년부터 사실상 누려 온 독립을 투표로 확인했고, 중국은 그 결과를 받아들이겠다고 약속했습니다. 초이발상 원수는 소련의 도움을 받아 다스립니다. 사원은 파괴되었고, 국민 대부분은 유목민입니다. 유일한 상대가 소련인 나라는 얼마나 독립적일 수 있을까요?"
+ },
+ "MLD_FLAVOR_TEXT": {
+  "en": "The Maldives are a sultanate under British protection, more than a thousand coral islands that live by fish and coconuts. The sultan chosen last year lives abroad, and a small circle of officials governs in his name. The war cut off the rice ships, and people went hungry. The British built a base on Addu Atoll that they no longer need. Is there still a use for a sultan?",
+  "ko": "몰디브는 영국의 보호를 받는 술탄국으로, 천 개가 넘는 산호섬이 물고기와 코코넛으로 살아갑니다. 지난해 뽑힌 술탄은 외국에 살고, 소수의 관리들이 그의 이름으로 다스립니다. 전쟁으로 쌀을 실은 배가 끊겨 사람들이 굶주렸습니다. 영국이 아두 환초에 지은 기지는 이제 쓸모가 없어졌습니다. 술탄은 아직 쓸모가 있을까요?"
+ },
+ "MOR_FLAVOR_TEXT": {
+  "en": "Morocco has been a French protectorate since 1912, with the north under Spain. Moroccan soldiers fought for France in Italy and on the Rhine. The new Istiqlal party asked for independence in 1944, and its leaders were arrested. Sultan Mohammed V listens to them, while the settlers and the great chiefs hold to France. Which side will the Sultan choose in public?",
+  "ko": "모로코는 1912년부터 프랑스의 보호령이고, 북부는 에스파냐 아래에 있습니다. 모로코 병사들은 이탈리아와 라인강에서 프랑스를 위해 싸웠습니다. 새로 생긴 이스티클랄당은 1944년에 독립을 요구했고, 지도자들은 체포되었습니다. 술탄 무함마드 5세는 그들의 말에 귀를 기울이고, 정착민과 대족장들은 프랑스에 매달립니다. 술탄은 공개적으로 어느 편을 고를까요?"
+ },
+ "NEP_FLAVOR_TEXT": {
+  "en": "The Rana family has held the office of prime minister by inheritance for a century, and the king is a figurehead in his palace. Great numbers of Gurkhas fought for Britain in the war and are now coming home. The Ranas have always leaned on the British in India, and the British are preparing to leave. Who will govern Nepal without them?",
+  "ko": "라나 가문은 한 세기 동안 총리직을 세습해 왔고, 국왕은 궁전 안의 허수아비입니다. 수많은 구르카인이 전쟁에서 영국을 위해 싸웠고 이제 고향으로 돌아오고 있습니다. 라나 가문은 늘 인도의 영국인에게 기대어 왔는데, 그 영국인들이 떠날 준비를 하고 있습니다. 그들이 없으면 누가 네팔을 다스릴까요?"
+ },
+ "NET_FLAVOR_TEXT": {
+  "en": "The last winter of the occupation starved the Dutch cities, and the sea was let in over whole polders. Ports, bridges and railways have to be rebuilt. On the other side of the world Indonesia has declared itself a republic, and most people in the Netherlands believe the country can't recover without the Indies. Can The Hague pay for a war to get them back?",
+  "ko": "점령의 마지막 겨울은 네덜란드 도시들을 굶주리게 했고, 간척지 여러 곳이 통째로 바닷물에 잠겼습니다. 항구와 다리와 철도를 다시 지어야 합니다. 지구 반대편에서는 인도네시아가 스스로 공화국임을 선언했고, 네덜란드인 대부분은 동인도 없이는 나라가 회복할 수 없다고 믿습니다. 헤이그는 그곳을 되찾을 전쟁의 비용을 댈 수 있을까요?"
+ },
+ "NEW_FLAVOR_TEXT": {
+  "en": "Newfoundland ran out of money in the 1930s and gave up its parliament, and a commission sent from London has governed it since 1934. American and Canadian bases brought work during the war, and the treasury is full again. Britain has announced that an elected convention will discuss the future. Will Newfoundland govern itself, keep the commission or join Canada?",
+  "ko": "뉴펀들랜드는 1930년대에 돈이 바닥나 의회를 포기했고, 1934년부터 런던에서 보낸 위원회가 다스려 왔습니다. 전쟁 중에 미국과 캐나다의 기지가 일자리를 가져왔고, 국고는 다시 가득 찼습니다. 영국은 선출된 국민 회의가 앞날을 논의할 것이라고 발표했습니다. 뉴펀들랜드는 스스로 다스릴까요, 위원회를 유지할까요, 아니면 캐나다에 합류할까요?"
+ },
+ "NIC_FLAVOR_TEXT": {
+  "en": "Anastasio Somoza seized Nicaragua in 1936 with the National Guard, which he still commands, and has grown rich in office. Protests in 1944 made him promise not to run again, and Washington wants him to keep his word. The election is due in 1947. Will he really leave?",
+  "ko": "아나스타시오 소모사는 1936년에 지금도 자신이 지휘하는 국가방위대로 니카라과를 장악했고, 권좌에서 부자가 되었습니다. 1944년의 시위로 그는 다시 출마하지 않겠다고 약속했고, 워싱턴은 그가 약속을 지키기를 바랍니다. 선거는 1947년에 예정되어 있습니다. 그는 정말로 떠날까요?"
+ },
+ "NKO_FLAVOR_TEXT": {
+  "en": "Soviet troops entered Korea north of the 38th parallel in August and govern through people's committees. Kim Il Sung, who came home with them, leads the Communists here. The north has the dams, mines and chemical works that Japan built, and the south has most of the rice. Will the two halves be put together again, and by whom?",
+  "ko": "소련군은 8월에 북위 38도선 이북의 한국에 들어와 인민위원회를 통해 다스리고 있습니다. 그들과 함께 돌아온 김일성이 이곳의 공산당을 이끕니다. 북쪽에는 일본이 지은 댐과 광산과 화학 공장이 있고, 쌀은 대부분 남쪽에 있습니다. 두 반쪽은 다시 합쳐질까요, 그렇다면 누가 합칠까요?"
+ },
+ "NOR_FLAVOR_TEXT": {
+  "en": "Norway lost half its merchant fleet in the war, and the retreating Germans burned its far north. The Labour Party won a majority in October, and Einar Gerhardsen means to rebuild the country by plan. The Soviet troops who freed the north have gone home. Can Norway stay on good terms with all of the victors?",
+  "ko": "노르웨이는 전쟁에서 상선단의 절반을 잃었고, 물러나던 독일군은 최북단을 불태웠습니다. 노동당은 10월에 과반을 얻었고, 에이나르 게르하르센은 계획에 따라 나라를 재건하려 합니다. 북부를 해방한 소련군은 돌아갔습니다. 노르웨이는 모든 승전국과 좋은 관계를 유지할 수 있을까요?"
+ },
+ "NZL_FLAVOR_TEXT": {
+  "en": "New Zealanders fought in Greece, North Africa, Italy and the Pacific. Peter Fraser's Labour government has built state houses and brought in free hospitals and pensions, and Britain buys all the butter, lamb and wool that the farms can send. The war showed that New Zealand's safety depends on the United States as well. Can it have both as friends?",
+  "ko": "뉴질랜드인들은 그리스, 북아프리카, 이탈리아, 태평양에서 싸웠습니다. 피터 프레이저의 노동당 정부는 공영 주택을 짓고 무료 병원과 연금을 도입했으며, 영국은 농장이 보낼 수 있는 버터와 양고기와 양모를 모두 사들입니다. 전쟁은 뉴질랜드의 안전이 미국에도 달려 있음을 보여 주었습니다. 두 나라 모두와 친구가 될 수 있을까요?"
+ },
+ "OMA_FLAVOR_TEXT": {
+  "en": "Sultan Said bin Taimur holds Muscat, the coast and Dhofar, while the interior obeys an Imam of its own. The state was deep in debt when he inherited it in 1932, and hard saving and British payments have cleared it. His treaties tie him closely to Britain. He wants the interior back, and any oil that lies under it. Can he take it?",
+  "ko": "술탄 사이드 빈 타이무르는 무스카트와 해안과 도파르를 차지하고 있고, 내륙은 따로 이맘을 따릅니다. 1932년에 그가 물려받았을 때 나라는 빚더미에 앉아 있었지만, 혹독한 절약과 영국의 지급금으로 다 갚았습니다. 그의 조약들은 그를 영국에 단단히 묶어 둡니다. 그는 내륙과 그 아래 묻혀 있을지 모를 석유를 되찾고 싶어 합니다. 그것을 손에 넣을 수 있을까요?"
+ },
+ "PCN_FLAVOR_TEXT": {
+  "en": "From Yan'an the Chinese Communists govern tens of millions of people in the villages of the north, and their troops have hurried into Manchuria. They have a large army, few cities and hardly any industry. Mao Zedong has been to Chongqing to talk with Chiang Kai-shek, while both sides moved their armies. Is there room in China for two governments?",
+  "ko": "중국 공산당은 옌안에서 북부 농촌의 수천만 명을 다스리고 있으며, 그 군대는 서둘러 만주로 들어갔습니다. 큰 군대가 있지만 도시는 적고 공업은 거의 없습니다. 마오쩌둥은 충칭에 가서 장제스와 회담했고, 그사이 양쪽은 군대를 움직였습니다. 중국에 두 정부가 있을 자리가 있을까요?"
+ },
+ "PER_FLAVOR_TEXT": {
+  "en": "Britain and the Soviet Union occupied Iran in 1941 to open a road to Russia, and sent its shah into exile. His young son Mohammad Reza has the throne and little power. Soviet troops are still in the north, where Tabriz has set up a government of its own. The oil of Abadan earns more for its British owners than for Iran. Can Tehran get its country back?",
+  "ko": "영국과 소련은 1941년에 러시아로 가는 길을 열려고 이란을 점령하고 샤를 망명 보냈습니다. 그의 젊은 아들 모하마드 레자는 왕좌에 있지만 권력은 거의 없습니다. 소련군은 아직 북부에 있고, 그곳에서 타브리즈는 독자적인 정부를 세웠습니다. 아바단의 석유는 이란보다 영국인 소유주들에게 더 많은 돈을 벌어 줍니다. 테헤란은 나라를 되찾을 수 있을까요?"
+ },
+ "PEU_FLAVOR_TEXT": {
+  "en": "President Bustamante was elected in 1945 with the votes of APRA, a mass party that Peru's governments had banned for years. APRA leads in Congress and wants more than he will give. The sugar and cotton planters of the coast distrust them both, and so does the army. Can he govern between them?",
+  "ko": "부스타만테 대통령은 1945년에 페루의 역대 정부가 여러 해 금지했던 대중 정당 APRA의 표로 당선되었습니다. APRA는 의회를 주도하며 그가 주려는 것보다 더 많은 것을 원합니다. 해안의 설탕과 목화 농장주들은 양쪽을 모두 믿지 않으며, 군부도 마찬가지입니다. 그는 그 사이에서 나라를 다스릴 수 있을까요?"
+ },
+ "PHI_FLAVOR_TEXT": {
+  "en": "Manila was destroyed in the fighting of 1945, and Washington has promised the Philippines independence on July 4 of this year. Before that comes an election between President Osmeña and Manuel Roxas. The Huk guerrillas, who fought the Japanese, want land for the tenants of Luzon. American money and trade are needed to rebuild. How independent will the new country be?",
+  "ko": "마닐라는 1945년의 전투로 파괴되었고, 워싱턴은 올해 7월 4일에 필리핀의 독립을 약속했습니다. 그 전에 오스메냐 대통령과 마누엘 로하스가 맞붙는 선거가 있습니다. 일본군과 싸웠던 후크단 게릴라는 루손의 소작농을 위한 땅을 원합니다. 재건에는 미국의 돈과 무역이 필요합니다. 새 나라는 얼마나 독립적일까요?"
+ },
+ "PNM_FLAVOR_TEXT": {
+  "en": "The canal cuts Panama in two, and the United States governs the ten-mile strip along it. American troops still hold more than a hundred sites outside the strip, lent for the length of the war. An assembly elected last year is writing a new constitution. Will Panama ask for its land back?",
+  "ko": "운하는 파나마를 둘로 가르고, 그 양옆의 폭 10마일짜리 땅은 미국이 다스립니다. 미군은 그 바깥에서도 전쟁 동안만 빌린 백 곳이 넘는 부지를 아직 차지하고 있습니다. 지난해 선출된 의회가 새 헌법을 쓰고 있습니다. 파나마는 땅을 돌려 달라고 요구할까요?"
+ },
+ "POL_FLAVOR_TEXT": {
+  "en": "Poland lost about a sixth of its people, and has been moved west: the Soviet Union keeps the east, and Poland has German land up to the Oder and the Neisse. Millions of people are on the move. Communists hold the key posts in the government, and Stanisław Mikołajczyk, back from London, leads the largest party. Will Poland get the free election it was promised at Yalta?",
+  "ko": "폴란드는 국민의 약 6분의 1을 잃었고 서쪽으로 옮겨졌습니다. 소련은 동부를 계속 차지하고, 폴란드는 오데르강과 나이세강까지의 독일 땅을 얻었습니다. 수백만 명이 이동하고 있습니다. 정부의 요직은 공산당이 쥐고 있고, 런던에서 돌아온 스타니스와프 미코와이치크가 가장 큰 정당을 이끕니다. 폴란드는 얄타에서 약속받은 자유선거를 치를 수 있을까요?"
+ },
+ "POR_FLAVOR_TEXT": {
+  "en": "António Salazar kept Portugal neutral, sold tungsten to both sides and let the Allies use bases in the Azores. In the autumn he allowed the opposition a few weeks of open meetings, then held an election with only his own list. Portugal holds colonies from Angola to Macau, and most of its people are poor. Can the regime outlive the age of dictators?",
+  "ko": "안토니우 살라자르는 포르투갈의 중립을 지키며 양쪽에 텅스텐을 팔고, 연합국이 아조레스 제도의 기지를 쓰게 해 주었습니다. 가을에는 야당에 몇 주 동안 공개 집회를 허용하더니, 자기 명부만 있는 선거를 치렀습니다. 포르투갈은 앙골라에서 마카오까지 식민지를 가지고 있고, 국민은 대부분 가난합니다. 이 정권은 독재자의 시대보다 오래 살아남을까요?"
+ },
+ "PRG_FLAVOR_TEXT": {
+  "en": "General Morínigo has ruled Paraguay since 1940 with the army and without parties. The country still carries the losses of the Chaco War, which it won from Bolivia in 1935. With the Axis beaten, his officers are divided over whether to let the parties return. Can they come back without a civil war?",
+  "ko": "모리니고 장군은 1940년부터 군대에 기대어 정당 없이 파라과이를 다스려 왔습니다. 나라는 1935년에 볼리비아를 이긴 차코 전쟁의 손실을 아직도 안고 있습니다. 추축국이 패한 지금, 그의 장교들은 정당의 복귀를 허용할지를 두고 갈라져 있습니다. 정당들은 내전 없이 돌아올 수 있을까요?"
+ },
+ "QTR_FLAVOR_TEXT": {
+  "en": "Oil was found at Dukhan in 1940, and then the war closed the wells. The pearl trade had already failed, and many people have left Qatar to find work elsewhere. Sheikh Abdullah Al Thani, now in his sixties, rules under a British treaty and has handed much of the work to his son. When will the drillers come back, and who will be left to see it?",
+  "ko": "1940년에 두칸에서 석유가 발견되었지만, 곧 전쟁으로 유정이 닫혔습니다. 진주 무역은 이미 무너졌고, 많은 사람이 일자리를 찾아 카타르를 떠났습니다. 이제 60대인 셰이크 압둘라 알 사니는 영국과의 조약 아래 다스리며, 일의 상당 부분을 아들에게 넘겼습니다. 시추 기술자들은 언제 돌아오고, 누가 남아서 그것을 보게 될까요?"
+ },
+ "RHS_FLAVOR_TEXT": {
+  "en": "Some eighty thousand white settlers rule Southern Rhodesia, a British colony that has governed itself since 1923. The war built up its factories and sold its tobacco, and more settlers are expected from Britain. The African majority is some twenty times larger and has almost no vote. Can a colony go on like this while the empire around it changes?",
+  "ko": "약 8만 명의 백인 정착민이 1923년부터 자치를 해 온 영국 식민지 남로디지아를 지배합니다. 전쟁은 공장을 키우고 담배를 팔아 주었으며, 영국에서 더 많은 정착민이 올 것으로 보입니다. 다수인 아프리카인은 스무 배쯤 많지만 투표권이 거의 없습니다. 주위의 제국이 변하는 동안 식민지는 이대로 계속될 수 있을까요?"
+ },
+ "ROM_FLAVOR_TEXT": {
+  "en": "Romania fought the war beside Germany until August 1944 and beside the Soviet Union after that, with heavy losses on both sides. King Michael, who led the change, wants Petru Groza's Communist-backed government gone and has stopped signing its laws. Reparations go east by the trainload, and prices are running wild. Can a king stand up to Moscow?",
+  "ko": "루마니아는 1944년 8월까지는 독일 편에서, 그 뒤로는 소련 편에서 싸웠고, 양쪽 모두에서 큰 손실을 입었습니다. 그 전환을 이끈 국왕 미하이는 공산당이 뒷받침하는 페트루 그로자 정부가 물러나기를 바라며, 법률에 서명하기를 멈추었습니다. 배상 물자는 열차에 실려 줄줄이 동쪽으로 가고, 물가는 걷잡을 수 없습니다. 국왕 한 사람이 모스크바에 맞설 수 있을까요?"
+ },
+ "RUS_FLAVOR_TEXT": {
+  "en": "The Soviet Union carried the heaviest part of the war against Germany and lost more than twenty million people. Its western republics are in ruins. Joseph Stalin has the largest army in Europe, friendly governments from Poland to Bulgaria, and scientists at work on an atomic bomb. The alliance with Britain and the United States is wearing thin. Will he settle for what he holds?",
+  "ko": "소련은 독일과의 전쟁에서 가장 무거운 몫을 짊어졌고 2천만 명이 넘는 사람을 잃었습니다. 서쪽의 공화국들은 폐허가 되었습니다. 이오시프 스탈린에게는 유럽에서 가장 큰 군대와 폴란드에서 불가리아까지 이어지는 우호적인 정부들, 그리고 원자 폭탄을 만들고 있는 과학자들이 있습니다. 영국과 미국과의 동맹은 닳아 가고 있습니다. 그는 지금 가진 것에 만족할까요?"
+ },
+ "SAF_FLAVOR_TEXT": {
+  "en": "Jan Smuts took South Africa into the war and helped write the Charter of the United Nations. At home, the African majority is moving to the cities and has no say in the laws that divide the country by race. The National Party wants those laws made stricter, and an election is due by 1948. Which way will South Africa turn?",
+  "ko": "얀 스뫼츠는 남아프리카를 전쟁으로 이끌었고 국제 연합 헌장을 쓰는 데 힘을 보탰습니다. 국내에서는 다수인 아프리카인이 도시로 옮겨 오고 있지만, 나라를 인종으로 가르는 법에 아무런 발언권이 없습니다. 국민당은 그 법을 더 엄격하게 만들려 하고, 1948년까지는 선거가 치러져야 합니다. 남아프리카는 어느 쪽으로 돌아설까요?"
+ },
+ "SIA_FLAVOR_TEXT": {
+  "en": "Siam has taken back its old name, and the government that sided with Japan is gone. The Free Thai, who worked with the Allies, are signing a peace with Britain this New Year's Day, to be paid for in rice. France wants the land that Siam took in Laos and Cambodia in 1941. What will Siam give up to be forgiven?",
+  "ko": "시암은 옛 이름을 되찾았고, 일본 편에 섰던 정부는 사라졌습니다. 연합국과 함께 일했던 자유 타이는 올해 1월 1일에 영국과 평화 조약을 맺으며, 그 대가는 쌀로 치릅니다. 프랑스는 1941년에 시암이 라오스와 캄보디아에서 차지한 땅을 원합니다. 용서받기 위해 시암은 무엇을 내놓을까요?"
+ },
+ "SKO_FLAVOR_TEXT": {
+  "en": "American troops govern Korea south of the 38th parallel, after thirty-five years of Japanese rule. The news that the Allies mean to put Korea under a trusteeship has brought angry crowds into the streets of Seoul. Syngman Rhee is home from exile, and dozens of parties are competing. Most farmers here are tenants. Who will speak for Korea?",
+  "ko": "35년에 걸친 일본의 지배가 끝난 뒤, 미군이 북위 38도선 이남의 한국을 다스리고 있습니다. 연합국이 한국을 신탁통치 아래 두려 한다는 소식에 성난 군중이 서울 거리로 쏟아져 나왔습니다. 이승만은 망명에서 돌아왔고, 수십 개의 정당이 겨루고 있습니다. 이곳의 농민은 대부분 소작농입니다. 누가 한국을 대변하게 될까요?"
+ },
+ "SPA_FLAVOR_TEXT": {
+  "en": "Francisco Franco won Spain's civil war with German and Italian help and kept out of the world war. Now those friends are gone, the United Nations will not have him, and exiles across the French border hope that the Allies will remove him. Food is rationed, the last harvest failed, and there is no money for imports. Can Spain live alone?",
+  "ko": "프란시스코 프랑코는 독일과 이탈리아의 도움으로 에스파냐 내전에서 이기고 세계 대전에는 끼어들지 않았습니다. 이제 그 친구들은 사라졌고, 국제 연합은 그를 받아 주지 않으며, 프랑스 국경 너머의 망명자들은 연합국이 그를 몰아내 주기를 바랍니다. 식량은 배급되고, 지난 수확은 흉작이었으며, 수입할 돈도 없습니다. 에스파냐는 홀로 살아갈 수 있을까요?"
+ },
+ "SUD_FLAVOR_TEXT": {
+  "en": "On paper Britain and Egypt own the Sudan together. In practice British officials govern it, and run the south almost as a separate country. Cairo wants the Sudan united with Egypt. Educated Sudanese are split between that union and independence, each with the backing of one of the two great religious orders. Which will they choose, if anyone asks them?",
+  "ko": "서류상으로 수단은 영국과 이집트가 함께 소유합니다. 실제로는 영국인 관리들이 다스리며, 남부는 거의 다른 나라처럼 운영합니다. 카이로는 수단을 이집트와 합치고 싶어 합니다. 교육받은 수단인들은 그 통합과 독립 사이에서 갈라져 있고, 양쪽에는 두 큰 종교 교단이 하나씩 뒤를 받치고 있습니다. 누군가 물어본다면 그들은 어느 쪽을 고를까요?"
+ },
+ "SWE_FLAVOR_TEXT": {
+  "en": "Sweden stayed out of the war, and its factories, forests and iron mines are whole in a Europe that needs everything they make. Per Albin Hansson's Social Democrats now govern alone and plan better pensions and longer schooling. Sweden is lending to its neighbors and means to stay neutral. Will that be possible if Europe divides?",
+  "ko": "스웨덴은 전쟁에 끼지 않았고, 무엇이든 필요한 유럽에서 공장과 숲과 철광이 온전히 남아 있습니다. 페르 알빈 한손의 사회민주당은 이제 단독으로 집권하며 더 나은 연금과 더 긴 학교 교육을 계획하고 있습니다. 스웨덴은 이웃 나라들에 돈을 빌려주고 있고 중립을 지킬 생각입니다. 유럽이 갈라져도 그럴 수 있을까요?"
+ },
+ "SWI_FLAVOR_TEXT": {
+  "en": "Switzerland did not fight, and its factories, railways and banks are untouched. The victors remember that it bought Germany's gold, and Swiss money in the United States is still frozen. Its four main parties share the government. How much will Switzerland pay to be on good terms with the victors, and can it stay neutral?",
+  "ko": "스위스는 싸우지 않았고, 공장과 철도와 은행은 그대로입니다. 승전국들은 스위스가 독일의 금을 사들인 것을 기억하며, 미국에 있는 스위스의 돈은 아직 동결되어 있습니다. 네 주요 정당이 정부를 함께 꾸립니다. 스위스는 승전국들과 잘 지내기 위해 얼마를 치를까요, 그리고 중립을 지킬 수 있을까요?"
+ },
+ "SYR_FLAVOR_TEXT": {
+  "en": "French guns shelled Damascus in May, and Britain stepped in to stop them. Syria has its own president, Shukri al-Quwatli, and expects the last foreign soldiers to leave this year. Landowners and city notables run his National Bloc, and the army is small and new. Emir Abdullah of Transjordan speaks of a Greater Syria under his own crown. Can Syria hold together?",
+  "ko": "5월에 프랑스군의 대포가 다마스쿠스를 포격했고, 영국이 나서서 멈추게 했습니다. 시리아에는 자기 대통령 슈크리 알쿠와틀리가 있으며, 마지막 외국 군인들이 올해 떠나리라 기대합니다. 지주와 도시 명사들이 그의 국민 블록을 이끌고, 군대는 작고 새로 생겼습니다. 트란스요르단의 에미르 압둘라는 자신이 왕관을 쓰는 대시리아를 이야기합니다. 시리아는 하나로 버틸 수 있을까요?"
+ },
+ "TAN_FLAVOR_TEXT": {
+  "en": "Tangier belongs to the Sultan of Morocco and is run by a committee of foreign powers. Spain seized it in 1940 and had to give it back in October. Taxes are low, any currency can be exchanged, and bankers, smugglers and spies all have business here. How long will the powers agree to share it?",
+  "ko": "탕헤르는 모로코 술탄의 것이며 외국 열강의 위원회가 운영합니다. 에스파냐는 1940년에 이곳을 빼앗았다가 10월에 돌려주어야 했습니다. 세금은 낮고 어떤 통화든 바꿀 수 있으며, 은행가와 밀수꾼과 첩자가 모두 이곳에 볼일이 있습니다. 열강은 언제까지 이곳을 나누어 갖는 데 동의할까요?"
+ },
+ "TIB_FLAVOR_TEXT": {
+  "en": "Tibet has governed itself since 1912, though no great power has recognized it. The Dalai Lama is ten years old, and the regent Taktra governs with the monasteries and the noble families. The former regent, Reting, wants his office back. The army is small, and both of China's governments count Tibet as their land. Will Tibet be ready when China has settled its own quarrel?",
+  "ko": "티베트는 1912년부터 스스로 다스려 왔지만, 승인한 열강은 하나도 없습니다. 달라이 라마는 열 살이고, 섭정 탁트라가 사원과 귀족 가문들과 함께 다스립니다. 이전 섭정 레팅은 자리를 되찾고 싶어 합니다. 군대는 작고, 중국의 두 정부는 모두 티베트를 자기 땅으로 여깁니다. 중국이 자기 다툼을 매듭지었을 때 티베트는 준비되어 있을까요?"
+ },
+ "TNG_FLAVOR_TEXT": {
+  "en": "Queen Sālote Tupou III has ruled Tonga since 1918, under a treaty that leaves foreign affairs to Britain. The land belongs to the crown, and every man has a right to a plot of his own. American and New Zealand troops came and went in the war. Copra is nearly all that Tonga sells, and the population is growing. What happens when the plots run out?",
+  "ko": "여왕 살로테 투포우 3세는 1918년부터 외교를 영국에 맡기는 조약 아래 통가를 다스려 왔습니다. 땅은 왕실의 것이고, 모든 남자는 자기 몫의 땅을 가질 권리가 있습니다. 전쟁 중에는 미군과 뉴질랜드군이 왔다가 떠났습니다. 통가가 파는 것은 거의 코프라뿐이고, 인구는 늘고 있습니다. 나누어 줄 땅이 떨어지면 어떻게 될까요?"
+ },
+ "TRE_FLAVOR_TEXT": {
+  "en": "Trieste is a mostly Italian port with Slovene villages around it, and both Italy and Yugoslavia claim it. Tito's army took the city in May and held it for forty days. British and American troops govern it now, and the great powers are to decide where the border runs. Which country will Trieste belong to?",
+  "ko": "트리에스테는 주로 이탈리아인이 사는 항구이고 주위에는 슬로베니아인 마을들이 있으며, 이탈리아와 유고슬라비아가 모두 영유권을 주장합니다. 티토의 군대는 5월에 도시를 점령해 40일 동안 차지했습니다. 지금은 영국군과 미군이 다스리고 있고, 국경이 어디로 지날지는 열강이 정하게 됩니다. 트리에스테는 어느 나라의 것이 될까요?"
+ },
+ "TUN_FLAVOR_TEXT": {
+  "en": "Tunisia was a battlefield in 1943, and the French then deposed its popular Bey, Moncef. Habib Bourguiba, who leads the Neo Destour party, has slipped away to Cairo to find support abroad. French and Italian settlers hold much of the best land, and Tunisian workers are about to form a union federation of their own. Will France offer Tunisia anything?",
+  "ko": "튀니지는 1943년에 싸움터였고, 그 뒤 프랑스는 인기 있던 베이 몽세프를 폐위했습니다. 네오 데스투르당을 이끄는 하비브 부르기바는 외국의 지지를 얻으려고 몰래 카이로로 빠져나갔습니다. 좋은 땅의 상당 부분은 프랑스인과 이탈리아인 정착민이 가지고 있고, 튀니지 노동자들은 곧 자신들의 노동조합 연맹을 만들려 합니다. 프랑스는 튀니지에 무언가를 내놓을까요?"
+ },
+ "TUR_FLAVOR_TEXT": {
+  "en": "Turkey kept a large army under arms and stayed neutral until the last months of the war. The Soviet Union now wants bases on the Straits and land in the east. President İnönü has ruled with a single party and has promised to let others stand, and four of its former members are founding one this month. Can Turkey face Moscow and hold a free election at the same time?",
+  "ko": "터키는 대군을 유지하며 전쟁의 마지막 몇 달까지 중립을 지켰습니다. 이제 소련은 해협의 기지와 동부의 땅을 원합니다. 이뇌뉘 대통령은 하나의 정당으로 다스려 왔지만 다른 정당의 출마를 허용하겠다고 약속했고, 옛 당원 네 사람이 이달에 새 정당을 만들고 있습니다. 터키는 모스크바에 맞서면서 동시에 자유선거를 치를 수 있을까요?"
+ },
+ "URU_FLAVOR_TEXT": {
+  "en": "Uruguay had an eight-hour day, a secular state and old-age pensions before much of Europe, and sales of wool and meat pay for them. The Colorado Party has governed for eighty years, and an election is due in November. What will Uruguay do if the world stops paying wartime prices?",
+  "ko": "우루과이는 유럽의 많은 나라보다 먼저 8시간 노동제와 세속 국가와 노령 연금을 갖추었고, 그 비용은 양모와 고기를 팔아 댑니다. 콜로라도당은 80년 동안 집권해 왔고, 11월에 선거가 예정되어 있습니다. 세계가 전시 가격을 더 이상 치르지 않으면 우루과이는 어떻게 할까요?"
+ },
+ "USA_FLAVOR_TEXT": {
+  "en": "The United States came out of the war with the world's strongest industry and its only atomic bombs. Harry Truman has been president for less than nine months. Millions of soldiers want to come home, prices are still held down by law, and there are occupations to run in Germany and Japan. Will America lead the world it helped to free, or go home?",
+  "ko": "미국은 세계에서 가장 강한 공업과 세계에서 하나뿐인 원자 폭탄을 가지고 전쟁을 마쳤습니다. 해리 트루먼은 대통령이 된 지 아홉 달도 되지 않았습니다. 수백만 명의 군인이 집에 가고 싶어 하고, 물가는 아직 법으로 눌려 있으며, 독일과 일본에서는 점령을 맡아야 합니다. 미국은 해방을 도운 세계를 이끌까요, 아니면 집으로 돌아갈까요?"
+ },
+ "VNM_FLAVOR_TEXT": {
+  "en": "Ho Chi Minh declared Vietnam's independence in Hanoi on September 2, and no other country has recognized it. A famine killed hundreds of thousands of people in the north last winter and spring. Chinese troops occupy the north, the French are back in the south, and the first election is five days away. Can Vietnam win its independence by talking?",
+  "ko": "호찌민은 9월 2일 하노이에서 베트남의 독립을 선언했지만, 이를 승인한 나라는 아직 없습니다. 지난겨울과 봄에 북부에서는 기근으로 수십만 명이 죽었습니다. 북부는 중국군이 점령하고 있고, 남부에는 프랑스가 돌아왔으며, 첫 선거는 닷새 앞으로 다가왔습니다. 베트남은 대화로 독립을 얻을 수 있을까요?"
+ },
+ "VNZ_FLAVOR_TEXT": {
+  "en": "Young officers and the Democratic Action party overthrew Venezuela's government in October. Rómulo Betancourt heads the junta, which has promised every adult a vote and the country a larger share of its oil. No country exports more oil, and most Venezuelans see little of the money. Will the officers accept what the voters choose?",
+  "ko": "10월에 젊은 장교들과 민주행동당이 베네수엘라 정부를 무너뜨렸습니다. 로물로 베탕쿠르가 이끄는 평의회는 모든 성인에게 투표권을, 나라에는 석유의 더 큰 몫을 약속했습니다. 이보다 석유를 많이 수출하는 나라는 없지만, 베네수엘라인 대부분은 그 돈을 거의 보지 못합니다. 장교들은 유권자의 선택을 받아들일까요?"
+ },
+ "XIN_FLAVOR_TEXT": {
+  "en": "The peoples of the Ili valley rose against Chinese rule in November 1944 with Soviet arms behind them, and proclaimed the East Turkestan Republic. It holds three districts of Xinjiang up to the Manas River, where the front has stood since September. Moscow now wants quiet, and an agreement with China is to be signed tomorrow. What will the republic get for its three districts?",
+  "ko": "이리 계곡의 여러 민족은 1944년 11월 소련의 무기를 등에 업고 중국의 지배에 맞서 일어나 동투르키스탄 공화국을 선포했습니다. 공화국은 마나스강까지 신장의 세 구역을 차지하고 있으며, 전선은 9월부터 그곳에 멈춰 있습니다. 모스크바는 이제 조용해지기를 바라고, 내일 중국과의 협정이 체결될 예정입니다. 공화국은 세 구역의 대가로 무엇을 얻을까요?"
+ },
+ "YEM_FLAVOR_TEXT": {
+  "en": "Imam Yahya has ruled Yemen since the Ottomans left, and keeps it closed to foreigners and new ideas. He is in his seventies and approves the smallest expense himself. His son Ahmad commands in the south, and reformers in Aden have founded the Free Yemeni movement. Aden is British, and the Imam says it is his. Who will rule after him?",
+  "ko": "이맘 야흐야는 오스만인이 떠난 뒤로 예멘을 다스려 왔고, 외국인과 새로운 사상에 나라를 닫아 두고 있습니다. 70대인 그는 가장 작은 지출까지 직접 승인합니다. 아들 아마드는 남부에서 군대를 지휘하고, 아덴의 개혁가들은 자유 예멘인 운동을 세웠습니다. 아덴은 영국 땅이지만 이맘은 자기 것이라고 말합니다. 그의 뒤는 누가 이을까요?"
+ },
+ "YUG_FLAVOR_TEXT": {
+  "en": "Josip Broz Tito's partisans fought the occupiers and other Yugoslavs, and freed much of the country themselves. Around a million people died. The king has been deposed, and a federation of six republics was proclaimed in November. Tito is close to Moscow, wants Trieste, and is used to deciding for himself. How long will Stalin put up with that?",
+  "ko": "요시프 브로즈 티토의 빨치산은 점령군과도, 다른 유고슬라비아인과도 싸웠고, 나라의 상당 부분을 스스로 해방했습니다. 약 100만 명이 죽었습니다. 국왕은 폐위되었고, 11월에는 여섯 공화국의 연방이 선포되었습니다. 티토는 모스크바와 가깝고, 트리에스테를 원하며, 스스로 결정하는 데 익숙합니다. 스탈린은 그것을 얼마나 오래 참아 줄까요?"
+ }
+}
