@@ -7290,3 +7290,11 @@ An `=` followed by a script-value block is not a comparison when its left side i
 ## A Timed Lock Behind `on_monthly_pulse_country` Runs More Than Once a Month
 
 The country pulse falls on a different day for each country, so "the first country to take a 25-day global lock" comes round every 25 to 26 days, not every month. World Events counted about fourteen months a year this way. Put a job for the world on `on_monthly_pulse`, which has no scope and fires once a month; a lock on the country pulse is only for work that may safely repeat.
+
+## Script Can't Read How Long a Timed Variable Has Left
+
+`has_variable` says that a `set_variable = { … days = N }` is still there, and nothing in script or loc gives the days remaining. To print a cooldown, store the end day beside the variable for the same number of days (`set_variable = { name = x_ends value = <game_date + N> days = N }`) and work out the time left as `x_ends` less `game_date` in a script value, times 12 and over 365 for months, with `ceiling = yes` and `min = 0`. Show nothing while the end day is missing, since a cooldown begun in an older save has none. Example: `ch_act_end_day`, `ch_act_<key>_ends` and `ch_act_<key>_months_left` (`common/script_values/ch_soft_power_values.txt`, PR #3180; not yet seen in game). See also § "`set_variable` Takes `value = game_date` …".
+
+## A Script Value Read From Loc Sees One Country: Multiply Two Reads for a Figure That Needs Both
+
+`X.MakeScope.ScriptValue('v')` evaluates `v` on `X` alone, so one value can't combine two treaty partners, or a partner and the amount on the slider. Give each country a per-unit value and combine them in loc: `[Multiply_CFixedPoint( ArticleDraft.GetQuantity, ArticleDraft.GetSecondOrTarget.MakeScope.ScriptValue('te_ta_show_gdp_bp') )|K]`. The accessors differ between a draft (`ArticleDraft`, `GetFirstOrSource`, `GetSecondOrTarget`) and a signed article (`Article`, `GetFirstOrSourceCountry`, `GetSecondOrTargetCountry`), so each text needs both forms. They are readable in the quantity field and the article's rows, not in `_effects_desc`. A diplomatic action needs none of this: there `SCOPE.ScriptValue` reads from the acting country and the value may read `scope:target_country`. From PR #3181 (`docs/systems/mod_systems/treaties.md` § Negotiated Amounts); not yet seen in game.

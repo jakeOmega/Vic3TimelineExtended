@@ -45,6 +45,11 @@ A sentence states one fact or one rule. Where a draft joins two with "and", ";",
 > **Before** (`concept_te_pa_org_goal_demand_desc`): An organization with this aim wants the law its movement most desires, if it is a law an organization may ask the state to pledge, which no law on citizenship, minority rights, language or religion is.
 > **After:** An organization with this aim wants the law its movement most desires, as long as the state can be asked to pledge it. No law on citizenship, minority rights, language or religion can be pledged.
 
+**Say what the thing is, not what it isn't** (owner, 2026-12-27). A text that rules out a misreading ("not how many believe") makes sense only to someone who had it, or who was there when it was reported. When a text has been misread, change the words that misled; don't add a denial. An exception the player needs in order to plan is not a denial, and stays ("excluding occupied colonies").
+
+> **Before** (`te_cr_readiness_bar_desc`): How prepared the government is, not how many believe
+> **After:** How prepared the government is to adopt the new faith
+
 Vanilla uses no semicolon in a tooltip and two in 627 concepts. Use a full stop. A dash is rarer still (`loc_style_guide.md` § "Punctuation and formatting").
 
 ## 2. Subject first, and spelled out
@@ -59,6 +64,8 @@ Each sentence opens on its subject, named: "the organization", "the firm", "the 
 The first sentence of a tooltip or concept never opens on "It": the reader has not met the thing yet. A tooltip's header names it; the body's first sentence names it again or opens on what it does.
 
 **One noun for one thing, and the narrowest noun that is true.** Name the kind the rule is true of and keep the name through the text: "the organization" and then "the organization", not "the actor" and then "the movement". Use the wide word ("the actor") only where a firm and an organization both do it, and put an effect that belongs to one kind in a line that names the kind. A second noun makes the player suppose a second thing, and a wide noun hides that an effect is one kind's. In `concept_te_pa_pv_entr_desc` Boldness is a firm's and an open body an organization's, so "The actor becomes bolder" would have been wrong for half its readers; the bullets say "A firm's Boldness" and "An organization's Open Body ceiling".
+
+**A quantity the game already names keeps that name** (owner, 2026-12-27). A pioneer event said their "fame starts again at its height" and meant the Prestige they bring. The owner asked "what is fame, what was its height, and why do I care?" Write Prestige, with the figure now and the figure after. A colorful synonym for a mechanic reads as a second mechanic.
 
 ## 3. A condition is a clause, with a verb
 
@@ -79,6 +86,8 @@ A condition is a clause: "When …", "While …", "If …", "Once …", "unless 
 > **After:** If the government keeps the pledge, the organization's Favor rises by N. If the government breaks it, the organization's Favor falls by N and its Grievance rises by N.
 
 A list of conditions is a list, one to a line, under a lead-in that ends in a colon ("The organization wants recognition while all of these hold:"), not a sentence of "and … and … unless".
+
+**What unlocks a thing is that list, with where we stand** (owner, 2026-12-26). Each condition is a line marked met or not, with our figure: "Fewer than 15 million people (now 36M)". A contest names who leads and by how much: "The most financial districts: held by France with 123, and we have 45". What the thing gives can be read before it is unlocked. Where that would make the list too long, make the thing a concept that holds its bonuses, so its name in the list is the hover (the specialty forms, `concept_ch_spv_<form>`).
 
 ## 4. Give the figure plainly
 
@@ -243,3 +252,4 @@ What no pattern can judge, and the writer must: whether a sentence holds one ide
 9. For a concept: does the first sentence say what the thing is, with a verb, and keep what it stands for? Is it a fragment and a colon? (Rule 11.)
 10. Is each noun the narrowest one the sentence is true of? "The actor" only where a firm and an organization both do it. (Rule 2.)
 11. Are three or more effects a list, and is every fraction a numeral, "25%" not "a quarter"? (Rules 4 and 11.)
+12. Would a player who never saw the last version, or the bug report, wonder why a sentence is there? Cut it. (Rule 1.)
