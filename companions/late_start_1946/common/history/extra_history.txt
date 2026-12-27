@@ -190,6 +190,15 @@ GLOBAL = {
 	}
 	# No kings left to restore: closes the royalist movements
 	c:FRA ?= { set_variable = monarchy_stamped_out_var }
+	# Which language the schools teach (je_vernacular_policy, On the Status of the Regional Tongues): settled in France since
+	# the 1880s and in Spain since 1939
+	c:FRA ?= { set_variable = je_vernacular_policy_var }
+	c:SPA ?= { set_variable = je_vernacular_policy_var }
+	# The Nativity facade of the Sagrada Família was finished by 1930: the entry opens at the Passion facade
+	c:SPA ?= {
+		set_variable = accepted_sagrada_familia_project
+		set_variable = sagrada_familia_stage_complete_1_var
+	}
 	c:POR ?= {
 		set_variable = monarchy_stamped_out_var
 		set_variable = against_iberian_unification

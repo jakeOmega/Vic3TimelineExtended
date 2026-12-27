@@ -188,6 +188,25 @@ class DayOneTest(unittest.TestCase):
                 if re.search(rf"type = amendment_langreform_({kinds})\b", m[2])}
         self.assertEqual(self.having("law_state_led_language_reform"), told)
 
+    def test_the_laws_of_loading_announce_no_king(self):
+        """Every country holds a monarchy for a moment as the game loads, and vanilla asks France and Spain for a king then."""
+        for tag in ("FRA", "SPA"):
+            self.assertNotIn("law_type:law_monarchy", self.countries[tag])
+        retired = events()
+        self.assertIn("\ttrigger = {\n\t\tte_past_start_date = yes\n\t}", retired["french_pretenders.7"])
+        entry = read(MOD / "common/journal_entries/te_late_start_retired_entries.txt").split("REPLACE:je_spain_provisional_government = {")[1]
+        self.assertRegex(entry, r"flags = \{ hidden invalid_outcome \}[^}]*trigger = \{\s*always = yes")
+
+    def test_settled_questions_are_not_asked(self):
+        extra = read(MOD / "common/history/extra_history.txt")
+        for tag in ("FRA", "SPA"):
+            self.assertIn(f"c:{tag} ?= {{ set_variable = je_vernacular_policy_var }}", extra)
+        # The Sagrada Familia's second stage needs the first one standing, its mark, and no question whether to begin
+        self.assertIn('building = "building_sagrada_familia_cathedral_1"', read(MOD / "common/history/buildings/te_late_start_landmarks.txt"))
+        self.assertIn("set_variable = sagrada_familia_stage_complete_1_var", extra)
+        self.assertRegex(events()["sagrada_familia.1"], r"trigger = \{\s*always = no")
+        self.assertRegex(events()["communism.10"], r"trigger = \{\s*always = no")
+
 
 if __name__ == "__main__":
     unittest.main()

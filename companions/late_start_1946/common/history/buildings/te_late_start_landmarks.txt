@@ -320,6 +320,20 @@ BUILDINGS = {
 			}
 		}
 	}
+	# The Nativity facade, finished by 1930. The rest is the entry's work
+	s:STATE_CATALONIA = {
+		region_state:SPA = {
+			if = {
+				limit = { has_dlc_feature = ip4_content }
+				create_building = {
+					building = "building_sagrada_familia_cathedral_1"
+					add_ownership = { country = { country = "c:SPA" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_default_building_sagrada_familia_cathedral_1" }
+				}
+			}
+		}
+	}
 	s:STATE_ESTREMADURA = {
 		region_state:POR = {
 			if = {

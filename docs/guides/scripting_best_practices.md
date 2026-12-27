@@ -7319,6 +7319,12 @@ player in 1946 got the same question eleven times on day one. `force_resource_di
 `on_resource_discovered` as well (vanilla's Oil!, Rubber Rush and Gold Rush!); set the variable vanilla uses as that event's
 cooldown just before it, since a timed variable set in history counts from the start date.
 
+Before history runs, every country gets the first law it may hold in each group, and that law's `on_activate` runs with the
+date already on the start date (§ A Law Group's First Law Is Every Country's Law at Setup). In another start vanilla's
+`game_date > 1836.1.1` guards are true then: France, whose history makes it a republic, was asked on January 1, 1946 which
+dynasty should have its restored crown (`law_monarchy`, `french_pretenders.7`). No variable can stop it, since history comes
+later; override the event or entry with a `te_past_start_date` test.
+
 ## A character's day of natural death is drawn when he is made; `set_character_immortal = yes` holds it off
 
 The save carries `death_date` with `is_natural_death=yes` from the first month, about 75 years after the birth date with five
