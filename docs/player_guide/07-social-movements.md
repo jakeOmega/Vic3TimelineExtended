@@ -741,13 +741,13 @@ if it holds Guaranteed Representation. A No to a Demand bars that law for
 twenty years to every firm and organization, as in [Petitions and the state's actions](03-economy.md#petitions-and-the-states-actions):
 its other backers gain Grievance and those against it gain Favor.
 
-An organization your privileges have made Entitled (see [Privileges and
-liabilities](03-economy.md#privileges-and-liabilities)) stops moderating. In
-citizenship or minority rights its Demand is the far end of its cause, not the
-next step, and in talks it refuses any counter that drops that Demand. Every
-movement that opposes the Demand grows more radical each quarter, the more so
-the further past the line the organization is. You are told the first time a
-movement is pushed this way, and its ledger records it.
+Your privileges raise an organization's Entitlement (see [Privileges and
+liabilities](03-economy.md#privileges-and-liabilities)). The higher it is, the
+less willing the organization is in talks to accept a counter that drops its
+Demand, and at 100% it refuses. Every movement that opposes the Demand has up to
+15% more activism while it lasts. From 50%, a Demand in citizenship or minority
+rights is the far end of its cause, not the next step. You are told the first
+time a movement is pushed hard this way, and its ledger records it.
 
 ### Answering an organization
 

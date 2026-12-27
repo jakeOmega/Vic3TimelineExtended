@@ -1054,6 +1054,8 @@ colonial_empire_je_cleanup_effect = {
 	remove_variable = colonial_empire_d_overreach
 	remove_variable = colonial_empire_d_gp
 	remove_variable = colonial_empire_d_acceptance
+	remove_variable = colonial_empire_acceptance_lowering
+	remove_variable = colonial_empire_acceptance_raising
 	remove_variable = colonial_empire_condemner_share
 	remove_variable = colonial_empire_supporter_share
 	remove_variable = colonial_empire_pressure_level
@@ -1070,6 +1072,8 @@ colonial_empire_je_cleanup_effect = {
 		remove_variable = te_jmap_ce_colony
 	}
 	# The holdings lists and the great-power table's rows.
+	clear_variable_list = colonial_empire_acceptance_states
+	every_scope_state = { colonial_acceptance_clear_state = yes }
 	clear_variable_list = colonial_empire_blocs
 	clear_variable_list = colonial_empire_subject_capitals
 	colonial_empire_clear_gp_rows = yes

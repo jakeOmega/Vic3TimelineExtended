@@ -1650,7 +1650,7 @@ te_crim_lb_cmd_lift = {
 # Step 4c: the stall and Entitled's demand
 # ---------------------------------------------------------------------------
 # Against reforms that hurt it (te_crim_reform_hurts) a network uses the firms' stall (te_pa_do_stall): it spends
-# te_crim_stall_cost of its Bought Officials for one enactment setback, at most once in te_crim_stall_months (half that
+# te_crim_stall_cost of its Bought Officials for one enactment setback, at most once in te_crim_stall_months (down to half that
 # once Entitled), and the country's te_pa_stall_law/_month keep a law to one setback a year from firms and network
 # together. Its line (926) names the law, and the state sees it only once its Bought Officials are known.
 # An Entitled network (te_crim_entitled) holding an Informal Truce demands, once in te_crim_ent_ask_years, that the Truce

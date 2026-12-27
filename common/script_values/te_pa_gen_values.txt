@@ -43256,10 +43256,10 @@ te_pa_gen_odf_multicultural_citizenship_widen = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_official_nationality } } } } value = 172 }
 }
 
-# Scope: a political movement, an organization. The privileges spec § 8.2: past the overmighty line, where its
-# Demand (te_pa_org_demand) is a law of a breadth ladder its type has a way on (ORG_DEMAND_LADDERS), the
-# ladder's farthest law its way that its ideology does not oppose and its country could move to, by number in
-# ORG_DEMAND_LAWS; 0 otherwise (te_pa_orgv_turn keeps its Demand then). The ideology is read as
+# Scope: a political movement, an organization. The privileges spec § 8.2: from te_pa_pv_line of Entitlement,
+# where its Demand (te_pa_org_demand) is a law of a breadth ladder its type has a way on (ORG_DEMAND_LADDERS),
+# the ladder's farthest law its way that its ideology does not oppose and its country could move to, by number
+# in ORG_DEMAND_LAWS; 0 otherwise (te_pa_orgv_turn keeps its Demand then). The ideology is read as
 # te_pa_gen_od_best reads it.
 te_pa_gen_od_far = {
 	value = 0
@@ -46399,6 +46399,55 @@ te_pa_gen_pv_priv_w = {
 		if = { limit = { has_variable = te_pa_pv_dna } add = 1 }
 	}
 }
+# Actor scope. Its liabilities' weights, imposed or agreed: each takes off part of its Entitlement
+# (te_pa_pv_entitle_value; the owner, 2026-12-27).
+te_pa_gen_pv_liab_w = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { has_variable = te_pa_pv_ovs } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_gold } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ip } add = 1 }
+		if = { limit = { has_variable = te_pa_levy } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_scr } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_util } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_lcd } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pol } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { has_variable = te_pa_pv_ovo } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_thr } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_pob } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_asm } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_frz } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_inj } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_neu } add = 1 }
+		if = { limit = { has_variable = te_pa_org_banned } add = 2 }
+	}
+	else_if = {
+		limit = { te_rb_is_bloc = yes }
+		if = { limit = { has_variable = te_pa_pv_icp } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_rcl } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_cgr } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_rcv } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_rap } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_apg } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_gfd } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_ufm } add = 1 }
+	}
+	else_if = {
+		limit = { te_crim_is_net = yes }
+		if = { limit = { has_variable = te_pa_pv_stf } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_afo } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_wit } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_mcr } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_aml } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_cus } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_csp } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_acc } add = 1 }
+	}
+}
 te_pa_gen_pv_held_n = {
 	value = 0
 	if = {
@@ -46615,10 +46664,10 @@ te_pa_gen_pv_up_legit_value = {
 
 te_pa_gen_pvp_e_p1 = { value = te_pa_gen_pv_entr_value add = 1 }
 te_pa_gen_pvp_b_p1 = { value = te_pa_gen_pv_burden_value add = 1 }
-te_pa_gen_pvp_ent_p1 = { value = te_pa_gen_pvp_e_p1 multiply = te_pa_pv_size_factor_value }
+te_pa_gen_pvp_lw_p1 = { value = te_pa_gen_pv_liab_w add = 1 }
 te_pa_gen_pvp_e_p2 = { value = te_pa_gen_pv_entr_value add = 2 }
 te_pa_gen_pvp_b_p2 = { value = te_pa_gen_pv_burden_value add = 2 }
-te_pa_gen_pvp_ent_p2 = { value = te_pa_gen_pvp_e_p2 multiply = te_pa_pv_size_factor_value }
+te_pa_gen_pvp_lw_p2 = { value = te_pa_gen_pv_liab_w add = 2 }
 # te_pa_bd_entr_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p1.
 te_pa_gen_pvp_bd_entr_p1 = {
 	value = te_pa_gen_pvp_e_p1
@@ -46804,6 +46853,50 @@ te_pa_gen_pvp_bmil_p2 = {
 		limit = { te_pa_gen_pvp_b_p2 >= 1 }
 		value = te_pa_ml_burden_least
 	}
+}
+# te_pa_pv_entitle_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p1.
+te_pa_gen_pvp_ent_p1 = {
+	value = te_pa_gen_pv_liab_w
+	multiply = te_pa_pv_ent_liab
+	multiply = -1
+	add = te_pa_gen_pvp_e_p1
+	min = 0
+	multiply = te_pa_pv_size_factor_value
+	divide = te_pa_pv_ent_full
+	max = 1
+}
+# te_pa_pv_entitle_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p2.
+te_pa_gen_pvp_ent_p2 = {
+	value = te_pa_gen_pv_liab_w
+	multiply = te_pa_pv_ent_liab
+	multiply = -1
+	add = te_pa_gen_pvp_e_p2
+	min = 0
+	multiply = te_pa_pv_size_factor_value
+	divide = te_pa_pv_ent_full
+	max = 1
+}
+# te_pa_pv_entitle_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_lw_p1.
+te_pa_gen_pvp_entl_p1 = {
+	value = te_pa_gen_pvp_lw_p1
+	multiply = te_pa_pv_ent_liab
+	multiply = -1
+	add = te_pa_gen_pv_entr_value
+	min = 0
+	multiply = te_pa_pv_size_factor_value
+	divide = te_pa_pv_ent_full
+	max = 1
+}
+# te_pa_pv_entitle_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_lw_p2.
+te_pa_gen_pvp_entl_p2 = {
+	value = te_pa_gen_pvp_lw_p2
+	multiply = te_pa_pv_ent_liab
+	multiply = -1
+	add = te_pa_gen_pv_entr_value
+	min = 0
+	multiply = te_pa_pv_size_factor_value
+	divide = te_pa_pv_ent_full
+	max = 1
 }
 te_pa_gen_pvp_gfv_charter = { value = 0 if = { limit = { OR = { NOT = { has_variable = te_pa_fv_charter_month } var:te_pa_fv_charter_month <= te_pa_fv_again_cut } } value = te_pa_favor_charter } }
 te_pa_gen_pvp_part15_charter = { value = te_pa_gen_pv_charter_weight multiply = { value = 1 add = te_pa_pv_tf_entr_rise } }
@@ -47008,12 +47101,15 @@ te_pa_gen_pvr_bd_entr = { value = 0 var:te_pa_r_firm ?= { add = te_pa_bd_entr_va
 te_pa_gen_pvr_rest = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_rest_value } }
 te_pa_gen_pvr_bgriev = { value = 0 var:te_pa_r_firm ?= { add = te_pa_pv_burden_griev_value } }
 te_pa_gen_pvr_bmil = { value = 0 var:te_pa_r_firm ?= { add = te_pa_ml_burden_value } }
+te_pa_gen_pvr_ent = { value = 0 var:te_pa_r_firm ?= { add = te_pa_pv_entitle_value } }
 te_pa_gen_pvr_e_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_e_p1 } }
 te_pa_gen_pvr_e_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_e_p2 } }
 te_pa_gen_pvr_b_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_b_p1 } }
 te_pa_gen_pvr_b_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_b_p2 } }
 te_pa_gen_pvr_ent_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_ent_p1 } }
 te_pa_gen_pvr_ent_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_ent_p2 } }
+te_pa_gen_pvr_entl_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_entl_p1 } }
+te_pa_gen_pvr_entl_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_entl_p2 } }
 te_pa_gen_pvr_bd_entr_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bd_entr_p1 } }
 te_pa_gen_pvr_bd_entr_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bd_entr_p2 } }
 te_pa_gen_pvr_rest_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rest_p1 } }
