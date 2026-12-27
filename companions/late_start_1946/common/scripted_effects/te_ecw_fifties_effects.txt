@@ -703,3 +703,25 @@ te_ecw_stays_in_austria = {
 		add_modifier = { name = te_ecw_still_occupied months = 24 }
 	}
 }
+
+# Any scope: the strikers in East Germany got what they wanted, and the neighbors heard of it
+te_ecw_strikes_pay = {
+	c:POL ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+	c:CZH ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+	c:HUN ?= {
+		if = {
+			limit = { te_ecw_in_moscows_camp = yes }
+			add_radicals = { value = 0.05 }
+		}
+	}
+}

@@ -317,6 +317,7 @@ te_late_start.4 = {
 			limit = { exists = c:HND }
 			change_relations = { country = c:HND value = 20 }
 		}
+		add_modifier = { name = te_late_start_order_in_india months = 36 }
 		ai_chance = { base = 2 }
 	}
 
@@ -1215,6 +1216,7 @@ te_late_start.19 = {
 		default_option = yes
 		annex_with_incorporation = c:NEW
 		te_late_start_unrest_in_newfoundland = yes
+		add_treasury = { value = gdp multiply = -0.004 }
 		ai_chance = { base = 20 }
 	}
 

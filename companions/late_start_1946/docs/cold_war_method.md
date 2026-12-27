@@ -120,6 +120,24 @@ council republic or single-party rule.
 the start's own invitation, unless France refused, or made it wait on the British staying on the Rhine and Britain
 refused (`.91`). Without NATO it can be freed with an American defensive pact, signed the day after.
 
+**What each answer costs.** A review of December 27, 2026 read every choice of the start and changed those with one answer
+that was simply better. AI weights stayed as they were. Each cost or gain is a reason that people gave at the time, and its
+size is a judgment.
+
+| Event | What it weighs now |
+|---|---|
+| `.3` British help | 3% less prestige for two years: Greece is seen as London's client |
+| `.12` Aid for Europe | The full program, for all or for the west, brings the United States 5% more influence for 56 months |
+| `.14` Washington's offer | Americans look at the accounts: 3% less influence for four years, gone if the country leaves |
+| `.15` Moscow objects | Leaving brings Soviet grain for two years |
+| `.19` The new mark | Leaving Berlin out costs 5% prestige for three years |
+| `.20`, `.24` and the entry's button | With the western mark in the city, leaving or opening the roads keeps the way out through Berlin open: East Germany has 5 less legitimacy and builds 3% slower for five years. This is what the blockade could win |
+| `.40`, `.42` Tito | Sparing him costs the bloc 15 cohesion (5 before), and answering his defiance brings 5 |
+| `.66` The inspectors | The Soviet Union shows how few bombs it has: less prestige and legitimacy for five years, and an angry army |
+| `.67` to `.70` Coal and steel | Steelmakers dislike the pool in France and its smaller partners, unions and those who want one Germany in West Germany. A Britain that joins angers its unions, and its bloc loses 5 cohesion |
+| `.81` June 17 | Giving way costs the bloc 10 cohesion and makes 5% of Poles, Czechs, Slovaks and Hungarians radical. Tanks bring 3 |
+| `.85` Germans in uniform | Agreeing angers French unions, the army for a while, and the street |
+
 ## Defaults picked for the owner to change
 
 - The coup in Iran, Beria and a neutral Germany are all possible for the AI, the last two rarely unless tension is low.
@@ -140,6 +158,17 @@ written from memory, dates included: the Straits, Prague, Italy, Tito, Korea and
 no less is quoted. Also from memory: the British note of February 21, 1947, the
 $400 million of March 12, and the details of the Long Telegram. The people who speak in the flavor texts are invented, apart from
 Churchill's and Marshall's lines, which are quoted.
+
+For the costs of each answer, read on December 27, 2026: the two currencies of Berlin
+([June 1948](https://history.state.gov/historicaldocuments/frus1948v02/d552)), the
+[2.7 million who left East Germany](https://www.bpb.de/themen/deutsche-teilung/ddr-kompakt/521542/fluchtbewegung/), the
+[votes on coal and steel](https://www.cvce.eu/content/publication/1997/10/13/f0f68935-5ee7-49a2-8dac-418932a47545/publishable_en.pdf),
+[Britain's reasons to stay out](https://www.cvce.eu/content/publication/2009/7/6/8737a230-6924-4905-8004-dee4385ad38e/publishable_en.pdf),
+the [French vote on German soldiers](https://time.com/archive/6798518/france-reluctant-yes), the
+[Soviet view of the Baruch Plan](https://www.wilsoncenter.org/blog-post/soviet-union-and-baruch-plan),
+[Soviet grain for Prague](https://history.state.gov/historicaldocuments/frus1947v04/d179), the
+[terms of American aid](https://www.congress.gov/crs_external_products/R/PDF/R45079/R45079.3.pdf) and
+[June 1953](https://digitalarchive.wilsoncenter.org/essays/east-german-uprising).
 
 ## Not tried in the game
 

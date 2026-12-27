@@ -919,6 +919,14 @@
   "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
   "ja": "アラビアン・アメリカン石油会社はラスタヌラに製油所とタンカー用の積出港を建設した。ヨーロッパやアメリカから石油を積みに船がやって来る。"
  },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "ja": "インドの秩序維持"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "ja": "連盟は民衆に街頭へ出るよう呼びかけ、イギリス軍の大隊が彼らと国民会議派の間に立っています。"
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ja": "アメリカとの協定はありません。"

@@ -746,6 +746,7 @@ te_china_1946.12 = {
 		default_option = yes
 		te_china_1946_strain = { WAY = subtract N = 10 }
 		change_relations = { country = scope:te_china_other value = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = 365 }
 		ai_chance = {
 			base = 10
 		}

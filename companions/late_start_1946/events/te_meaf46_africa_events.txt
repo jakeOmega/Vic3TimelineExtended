@@ -236,6 +236,8 @@ te_meaf46.64 = {
 		te_meaf46_relations = { TAG = HND VALUE = -30 }
 		te_meaf46_relations = { TAG = GBR VALUE = -10 }
 		te_meaf46_relations = { TAG = USA VALUE = -5 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 14 }
 	}
 
@@ -248,6 +250,7 @@ te_meaf46.64 = {
 		add_modifier = { name = te_meaf46_pass_books months = 60 }
 		add_radicals = { value = medium_radicals }
 		te_meaf46_relations = { TAG = HND VALUE = -15 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 3 }
 	}
 
@@ -339,6 +342,8 @@ te_meaf46.66 = {
 		add_modifier = { name = te_meaf46_names_taken months = 48 }
 		add_radicals = { value = medium_radicals }
 		te_meaf46_relations = { TAG = HND VALUE = -10 }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 13 }
 	}
 
@@ -456,6 +461,8 @@ te_meaf46.70 = {
 			add_loyalists_in_state = { value = 0.15 }
 		}
 		add_modifier = { name = te_meaf46_fair_prices months = 24 }
+		add_treasury = { value = gdp multiply = -0.0005 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		ai_chance = {
 			base = 4
 			modifier = {
@@ -755,7 +762,8 @@ te_meaf46.80 = {
 			limit = { state_region = s:STATE_RIFT_VALLEY }
 			add_loyalists_in_state = { value = 0.1 }
 		}
-		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 4 }
 	}
 
@@ -1001,6 +1009,8 @@ te_meaf46.84 = {
 			add_modifier = { name = te_meaf46_wire_and_huts months = 48 }
 			add_radicals_in_state = { value = 0.1 }
 		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 4 }
 	}
 }

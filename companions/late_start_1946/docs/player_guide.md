@@ -456,6 +456,11 @@ ready, every 75 days: one step alone can't feed the city. Stop Goods for the
 East lowers the 80 to 65. As the Soviet Union, you can Send Fighters Into the
 Corridors once every nine months and Lift the Blockade at any time.
 
+What the Soviet Union can win is a closed door. If the western powers bring their
+mark into Berlin and stay, people leave East Germany through the city: it has 5 less
+legitimacy and builds 3% slower for five years. That happens if you never close the roads,
+and also if you open them again. If the stocks run out, the way through Berlin is shut.
+
 ### The Korean War
 
 Once both Koreas are independent, the north asks itself each spring from 1950 to
@@ -736,7 +741,8 @@ back each March while he lives. Until March 1953 he returns to office if an elec
 unseats him, as long as you keep the council republic and single-party rule. The
 quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he defies you and
 you cut off his trade, you also renounce your pact with Yugoslavia, and the two of you
-have a truce of six years.
+have a truce of six years. If you spare him instead, your bloc loses 15 cohesion.
+Giving way to the strikers in East Germany costs it 10.
 
 Your zone in Austria is worth keeping for a while. As long as your troops are there you have
 3% more output from your oil wells, 5 points of cohesion in your bloc and 0.1% of Austria's yearly GDP each month, and

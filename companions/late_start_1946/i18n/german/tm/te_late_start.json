@@ -1024,6 +1024,14 @@
   "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
   "de": "Die Arabian American Oil Company hat in Ras Tanura eine Raffinerie und einen Tankerhafen gebaut, und Schiffe holen das Öl für Europa und die Vereinigten Staaten ab."
  },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "de": "Ordnung halten in Indien"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "de": "Die Liga hat ihre Anhänger auf die Straße gerufen, und britische Bataillone stehen zwischen ihnen und dem Kongress."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "de": "Es gibt keinen Pakt mit den Vereinigten Staaten."

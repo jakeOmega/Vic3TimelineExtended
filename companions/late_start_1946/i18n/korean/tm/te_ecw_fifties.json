@@ -1131,6 +1131,14 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "ko": "우리 관리들이 루르의 석탄을 배분하는 위원회에 참여합니다."
  },
+ "te_ecw_secret_towns": {
+  "en": "Secret Towns on the Map",
+  "ko": "지도에 오른 비밀 도시"
+ },
+ "te_ecw_secret_towns_desc": {
+  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
+  "ko": "사찰단이 우리의 폐쇄 도시를 보았고, 우리 폭탄이 얼마나 적은지 세어 갔습니다."
+ },
  "te_ecw_shah_rules": {
   "en": "The Shah Rules",
   "ko": "샤의 통치"
@@ -1202,6 +1210,14 @@
  "te_ecw_tanks_sent_desc": {
   "en": "Our tanks fired on a strike.",
   "ko": "우리 전차가 파업 현장에 발포했습니다."
+ },
+ "te_ecw_tied_to_the_west": {
+  "en": "Tied to the West",
+  "ko": "서방에 묶인 나라"
+ },
+ "te_ecw_tied_to_the_west_desc": {
+  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
+  "ko": "야당은 우리가 프랑스의 식탁에 앉으려고 또 하나의 독일을 포기했다고 말합니다."
  },
  "te_ecw_tt_austria_given_up": {
   "en": "When the occupation ends, we lose Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it loses this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]",
@@ -1462,6 +1478,10 @@
  "te_ecw_tt_stalin_lives": {
   "en": "Stalin lives, and rules. He will be a year older next March.",
   "ko": "스탈린은 살아서 통치합니다. 내년 3월이면 한 살 더 먹게 됩니다."
+ },
+ "te_ecw_tt_strikes_pay": {
+  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
+  "ko": "폴란드, 체코슬로바키아, 헝가리가 파업이 통한다는 소식을 듣습니다. 우리 진영에 속한 나라마다 인구의 5%가 급진파가 됩니다."
  },
  "te_ecw_tt_super": {
   "en": "Our laboratories start on a hydrogen bomb.",

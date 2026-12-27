@@ -2495,6 +2495,14 @@
   "en": "Thousands of members of the Muslim Brotherhood are in prison.",
   "zh": "数千名穆斯林兄弟会成员身陷囹圄。"
  },
+ "te_meaf46_brotherhood_spared": {
+  "en": "A Brotherhood with Guns",
+  "zh": "有枪的兄弟会"
+ },
+ "te_meaf46_brotherhood_spared_desc": {
+  "en": "The Brotherhood still has its branches, its hidden arms and its doubts about the officers.",
+  "zh": "兄弟会仍有自己的支部、藏匿的武器，以及对军官们的疑虑。"
+ },
  "te_meaf46_cabinet_resigned": {
   "en": "The Cabinet Resigned",
   "zh": "内阁辞职"
@@ -2850,6 +2858,14 @@
  "te_meaf46_guns_quiet_desc": {
   "en": "The armistice in Palestine holds.",
   "zh": "巴勒斯坦的停战协定仍然有效。"
+ },
+ "te_meaf46_hand_on_cairo": {
+  "en": "A Hand on Cairo",
+  "zh": "按住开罗的手"
+ },
+ "te_meaf46_hand_on_cairo_desc": {
+  "en": "British soldiers are quartered ten minutes from the king's palace, and his ministers remember it.",
+  "zh": "英国士兵就驻扎在离王宫十分钟路程的地方，国王的大臣们没有忘记这一点。"
  },
  "te_meaf46_harkis_brought": {
   "en": "The Harkis Brought Home",
@@ -3314,6 +3330,14 @@
  "te_meaf46_open_frontier_desc": {
   "en": "The FLN's columns come and go over Algeria's borders.",
   "zh": "民族解放阵线的队伍在阿尔及利亚边境上来去自如。"
+ },
+ "te_meaf46_order_on_the_canal": {
+  "en": "Order on the Canal",
+  "zh": "运河上的秩序"
+ },
+ "te_meaf46_order_on_the_canal_desc": {
+  "en": "The police of Ismailia have been disarmed, and the sniping on the canal has stopped.",
+  "zh": "伊斯梅利亚的警察已被缴械，运河沿线的冷枪也停了。"
  },
  "te_meaf46_overseas_volunteers": {
   "en": "Volunteers from Overseas",
