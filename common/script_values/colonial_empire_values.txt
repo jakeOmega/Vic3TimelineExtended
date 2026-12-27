@@ -713,8 +713,8 @@ colonial_state_sol_qualifying_floor = {
 # with a matching `desc` key. The full old-term -> leaf mapping is tabulated
 # in docs/systems/mod_systems/decolonization.md § Stability Bar Formula.
 #
-# The bar's 25th and last line, the monthly cap, is not one of these leaves: it
-# clamps the sum of all 26 (see the MONTHLY CAP section after the group sums).
+# The bar's last line, the monthly cap, is not one of these leaves: it
+# clamps the sum of all 27 (see the MONTHLY CAP section after the group sums).
 #
 # Every leaf returns 0 when its gate is false (the gate moved from the bar's
 # enclosing `if` into the leaf), so the bar's `add` lines are unconditional.
@@ -976,15 +976,24 @@ colonial_stability_term_colonial_interest = {
 	value = te_pa_ce_imp_country
 }
 
+# --- World Campaigns (Cultural Hegemony's Soft Power, 2026-12-27) ---
+# The countries that campaign against colonialism, less those that campaign for
+# the empires, each at its share of world culture, within +-0.75
+# (ch_campaign_colonial_effect, ch_soft_power_values.txt). The same for every
+# empire. O(1): a global the month's pass wrote.
+colonial_stability_term_campaigns = {
+	value = ch_campaign_colonial_effect
+}
+
 # ============================================================================
 # COLONIAL STABILITY DRIFT — GROUP SUMS
 #
 # Display-only aggregation of the leaves above, one per row of the widget's
 # "Colonial Stability" panel. The BAR does not read these (it reads the leaves
 # individually so its hover keeps per-term granularity) -- these exist so the
-# widget can show eleven signed rows without re-deriving anything.
+# widget can show twelve signed rows without re-deriving anything.
 #
-# SCOPE: country. Eight of the eleven are O(1) modifier / flag / law reads and the
+# SCOPE: country. Nine of the twelve are O(1) modifier / flag / law reads and the
 # widget reads them live; the three that iterate (overreach, gp, acceptance)
 # are snapshotted into variables by colonial_empire_refresh_display because the
 # widget re-evaluates every frame.
@@ -1055,7 +1064,12 @@ colonial_stability_drift_actors = {
 	add = colonial_stability_term_colonial_interest
 }
 
-# Sum of all 26 leaves before the monthly cap: what the bar would move by if
+# World Campaigns. O(1), read live like the eight above.
+colonial_stability_drift_campaigns = {
+	value = colonial_stability_term_campaigns
+}
+
+# Sum of all 27 leaves before the monthly cap: what the bar would move by if
 # nothing limited it. Iterates (it contains the three snapshotted groups).
 colonial_stability_drift_uncapped = {
 	value = colonial_stability_drift_base
@@ -1069,6 +1083,7 @@ colonial_stability_drift_uncapped = {
 	add = colonial_stability_drift_domestic
 	add = colonial_stability_drift_support
 	add = colonial_stability_drift_actors
+	add = colonial_stability_drift_campaigns
 }
 
 # ============================================================================
@@ -1137,6 +1152,7 @@ colonial_stability_drift_uncapped_display = {
 	add = colonial_stability_drift_domestic
 	add = colonial_stability_drift_support
 	add = colonial_stability_drift_actors
+	add = colonial_stability_drift_campaigns
 	if = {
 		limit = { has_variable = colonial_empire_d_overreach }
 		add = var:colonial_empire_d_overreach
@@ -1548,6 +1564,9 @@ colonial_pillar_support_max = 0.5
 # (te_pa_ce_imp_cap, +0.5).
 colonial_pillar_actors_min = -1
 colonial_pillar_actors_max = 0.5
+# World Campaigns: ch_campaign_colonial_cap either way.
+colonial_pillar_campaigns_min = -0.75
+colonial_pillar_campaigns_max = 0.75
 
 # The three groups that iterate are read from the monthly snapshot, guarded
 # (the rows are behind colonial_empire_display_ready as well).
@@ -1665,6 +1684,20 @@ colonial_empire_disp_pillar_actors_pos = {
 colonial_empire_disp_pillar_actors_neg = {
 	value = colonial_stability_drift_actors
 	divide = colonial_pillar_actors_min
+	multiply = -1
+	min = -1
+	max = 0
+}
+
+colonial_empire_disp_pillar_campaigns_pos = {
+	value = colonial_stability_drift_campaigns
+	divide = colonial_pillar_campaigns_max
+	min = 0
+	max = 1
+}
+colonial_empire_disp_pillar_campaigns_neg = {
+	value = colonial_stability_drift_campaigns
+	divide = colonial_pillar_campaigns_min
 	multiply = -1
 	min = -1
 	max = 0

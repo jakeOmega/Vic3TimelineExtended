@@ -120,3 +120,11 @@ Slices 4 and 5 of the same spec. Built offline; none of it has been seen in game
 | **A boycott.** As a rival of a host, press Call a Boycott on its card in the World Events window. | 10 Soft Power and 20 relations go; the status line says "(boycotted)"; bloc members on poor terms with the host follow; the host's spike is lower in its year. | The row never shows: `IsShown` with an `op` scope did not reach `is_shown`; give each event its own shown-gate scripted GUI. |
 | **Standing instruction.** Set Never and Modest Bid on a card of the World Events window. | Under Never no alert comes; under Modest Bid a bid is placed without one. | |
 | **Another country's tab.** Open the Cultural Hegemony tab of another country. | The World Events section shows its lines and no Open World Events button. | |
+
+## The six Soft Power acts of 2026-12-27
+
+| Check | Expect | If it fails |
+|---|---|---|
+| Offer Mediation between two AI countries at war, then let them make peace within two years | Both war support breakdowns show "Foreign mediation" at −0.5. In the month after the peace, "A Peace We Brokered", +100 Soft Power, and neither country keeps `ch_mediated_with` | Read `ch_soft_power_monthly`'s mediation block: `has_war_with = PREV.var:ch_mediation_foe` is the untried read |
+| Institute as Cover, then get an operation there caught | The institute closes, both sides get a notice, and Soft Power falls by at most 200 | `covert_warfare.1`'s `after` |
+| Watch the host's notice when cover begins | It speaks of staff at the institute, never of covert operations | Reword `ch_institute_cover_action_action_notification_desc` |

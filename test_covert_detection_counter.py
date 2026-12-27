@@ -45,6 +45,7 @@ from test_covert_op_registry import _loc, _top_level_block
 
 ROOT = Path(__file__).resolve().parent
 VALUES = ROOT / "common/script_values/covert_warfare_script_values.txt"
+SOFT_POWER_VALUES = ROOT / "common/script_values/ch_soft_power_values.txt"
 EFFECTS = ROOT / "common/scripted_effects/covert_warfare_effects.txt"
 WIDGET = ROOT / "gui/journal_entry_widgets/covert_operations_widget.gui"
 
@@ -151,6 +152,8 @@ class Evaluator:
 
     def __init__(self, path=VALUES, overrides=None):
         self.defs = top_level(path)
+        # Institute as Cover's term (Cultural Hegemony's Soft Power), 0 without its staging.
+        self.defs.update({k: v for k, v in top_level(SOFT_POWER_VALUES).items() if k.startswith("ch_cover_detect")})
         self.overrides = dict(overrides or {})
 
     def value(self, name, c):
@@ -522,6 +525,14 @@ class StagingTests(unittest.TestCase):
         self.assertAlmostEqual(ev.value("covert_detection_efficiency_factor", c), 1.0)
         self.assertAlmostEqual(ev.value("covert_operation_detection_chance", c), 10 - 8)
 
+    def test_our_institute_hides_five_points(self):
+        """Institute as Cover (Cultural Hegemony's Soft Power): off the raw score, before efficiency."""
+        ev = Evaluator()
+        c = operator(funding=1, eff=0, ic=100, target_ic=100)
+        before = ev.value("covert_operation_detection_chance", c)
+        c.vars["iw_cover_staging"] = 1
+        self.assertAlmostEqual(before - ev.value("covert_operation_detection_chance", c), 5)
+
     def test_breakdown_rows_recompose_the_chance(self):
         """The row's table: base - stealth + their funding - our network + ci + their network + priority, times the
         factor. Each term from its own staged value, summed, equals the chance (inside the floor and ceiling)."""
@@ -534,6 +545,7 @@ class StagingTests(unittest.TestCase):
                      - ev.value("covert_ops_funding_detection_reduction_display", c)
                      + ev.value("covert_target_funding_counter", c)
                      - ev.value("covert_net_detect_reduction", c)
+                     - ev.value("ch_cover_detect_points", c)
                      + ev.value("target_counterintelligence_penalty", c)
                      + ev.value("covert_net_catch_penalty", c)
                      + ev.value("covert_op_priority_detect_penalty", c)) * ev.value("covert_detection_efficiency_factor", c)
@@ -554,7 +566,7 @@ class DisplayTests(unittest.TestCase):
         self.assertNotIn("covert_detection_efficiency_pct_display", table)
         # A container refreshed before the newest term has the older ones but not it: it shows the pending text
         # until the next refresh rather than a 0 that is not in its chance.
-        self.assertIn("HasVariable('iw_our_eff')", self.loc["je_iw_op_row_detection_tt"])
+        self.assertIn("HasVariable('iw_det_cover')", self.loc["je_iw_op_row_detection_tt"])
 
     def test_each_row_line_reads_its_own_term(self):
         """Each label of the breakdown sits on the line that prints its own variable, and on no other."""
@@ -566,6 +578,7 @@ class DisplayTests(unittest.TestCase):
             "Our network there:": "GetVariableValue('iw_det_net')",
             "[concept_funding_stealth]:": "GetVariableValue('iw_det_fund')",
             "Their [concept_covert_funding]:": "GetVariableValue('iw_det_tgt_fund')",
+            "Our Cultural Institute as cover:": "GetVariableValue('iw_det_cover')",
             "Priority:": "GetVariableValue('iw_det_prio')",
             "[concept_covert_efficiency]:": "GetVariableValue('iw_det_eff')",
         }

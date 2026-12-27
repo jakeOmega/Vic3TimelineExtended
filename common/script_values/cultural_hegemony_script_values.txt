@@ -95,6 +95,8 @@ ch_reach_floor = 0.1
 ch_lf_progress_max = 30
 ch_lf_step_up = 0.5
 ch_lf_step_down = -0.25
+ch_lf_campaign_step_up = 0.5
+ch_lf_campaign_step_down = 0.25
 ch_lf_reach_per_point = 0.01
 # Steepness of the Möbius diminishing-returns curve applied above the threshold.
 # Equals 50/1139, chosen so f(100) = 50 with f(33) = 33 and f'(33) = 1 (C¹-continuous).
@@ -639,6 +641,11 @@ cultural_pull_from_monuments = {
 				}
 				add = cultural_pull_monument_bonus
 			}
+			# A monument named a World Treasure (the Soft Power act)
+			if = {
+				limit = { has_modifier = ch_world_treasure }
+				add = ch_treasure_pull
+			}
 		}
 	}
 	add = cultural_pull_from_grand_monuments
@@ -933,6 +940,78 @@ ch_lf_progress_display = {
 	multiply = 10
 	round = yes
 	divide = 10
+}
+
+# The lingua franca's next step at a census: ch_lf_step_up while the leading
+# power speaks it, ch_lf_step_down while it doesn't. The Soft Power act Spread
+# Our Language adds ch_lf_campaign_step_up while the leader speaks it and a
+# speaker campaigns; under another language, a speaker's campaign holds the
+# decline off and one for the leader's language doubles it. However many
+# campaign, each side counts once (ch_campaign_monthly counts them). Scope-free.
+ch_lf_step = {
+	value = 0
+	if = {
+		limit = { ch_leader_speaks_lingua_franca = yes }
+		add = ch_lf_step_up
+		if = {
+			limit = {
+				has_global_variable = ch_lf_campaigns
+				global_var:ch_lf_campaigns >= 1
+			}
+			add = ch_lf_campaign_step_up
+		}
+	}
+	else = {
+		add = ch_lf_step_down
+		if = {
+			limit = {
+				has_global_variable = ch_lf_campaigns
+				global_var:ch_lf_campaigns >= 1
+			}
+			add = ch_lf_campaign_step_down
+		}
+		if = {
+			limit = {
+				has_global_variable = ch_lf_rival_campaigns
+				global_var:ch_lf_rival_campaigns >= 1
+			}
+			subtract = ch_lf_campaign_step_down
+		}
+	}
+}
+
+# A year is two censuses. At either end of the scale it stands still.
+ch_lf_year_display = {
+	value = ch_lf_step
+	multiply = 2
+	if = {
+		limit = {
+			has_global_variable = ch_lf_progress
+			OR = {
+				AND = {
+					global_var:ch_lf_progress >= ch_lf_progress_max
+					ch_lf_step > 0
+				}
+				AND = {
+					global_var:ch_lf_progress <= 0
+					ch_lf_step < 0
+				}
+			}
+		}
+		multiply = 0
+	}
+}
+
+ch_lf_reach_display = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_lf_progress }
+		add = global_var:ch_lf_progress
+		multiply = ch_lf_reach_per_point
+	}
+	multiply = 100
+	round = yes
+	divide = 100
 }
 
 ch_audience_pct_display = {

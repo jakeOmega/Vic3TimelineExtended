@@ -159,7 +159,9 @@ point each year while the leading power speaks it, up to 30, and each point
 adds 0.01 to the Reach of every power that speaks it, everywhere. A new leader
 that speaks the same language inherits it. Under a leader of another language
 it loses half a point a year, and at zero the new leader's language takes its
-place. Hover the Benchmark icon for your benchmark power, its share and its
+place. The Cultural Hegemony tab names the language under Top Cultural Powers,
+with its strength and its pace, and the Spread the Language act changes that
+pace. Hover the Benchmark icon for your benchmark power, its share and its
 Reach into your country.
 
 Tier V of the Education
@@ -405,8 +407,23 @@ you have a Cultural Institute.
 | Cultural Renaissance | Yourself | 250 | The Foreign Cultural Benchmark costs half the legitimacy, and Establishment in your specialties rises twice as fast. |
 | Rehabilitation | Yourself | 300 | Up to 10 infamy goes at once, and infamy decays 25% faster. Not while at war. |
 | Rally the Assembly | Yourself | 150 | Your lobbying at the United Nations is 30% more effective. Needs the United Nations rule. |
+| Spread the Language | The world | 250 | The [Lingua Franca](#legitimacy-pressure-on-trailing-countries) you speak gains another point a year while the leading power speaks it too, and stops weakening while it doesn't. If you speak the leading power's language and the world still speaks another, the old one fades twice as fast. |
+| National Conversation | Yourself | 200 | The law you are enacting gains 5% enactment success, and 3% more for each other country among the five leading cultural powers that already has it. Ends with that enactment. |
+| Name a World Treasure | Yourself | 250 | The state with your finest monuments, of those not named yet, holds a World Treasure for good: 25% more tourism throughput and a lasting gain in cultural pull that grows with world culture. Whoever takes the state takes the treasure. The next waits ten years. |
+| World Campaign | The world | 250 | You campaign against colonialism, in defense of empire, to ban the bomb or for deterrence. See below. |
+| Institute as Cover | A country with your Cultural Institute | 100 | Your covert operations there are harder to detect (5 points) and a little cheaper to run. If one is caught, the institute closes, relations fall by 20 and you lose up to 200 Soft Power. |
+| Offer Mediation | A country at war, in a war you are not fighting | 200 | For up to two years, it and the most prestigious country at war with it each lose 0.5 war support a week. If they make peace in that time, you get 100 Soft Power back and 5% more prestige for five years. |
 | Bloc Cultural Festival | Your power bloc | 200 | Your bloc's mandate progress is 25% faster, and your capital draws 25% more migrants for two years. Any bloc member; another member's festival restarts the five years instead of adding to them. |
 | Cultural Accord | Your power bloc | 400 | Your bloc gains a mandate at once, while it holds fewer than 5. You must lead the bloc, and the next Accord waits ten years. |
+
+A **World Campaign** is as strong as your share of world culture, and campaigns
+add up: every country's counts, and the opposite cause subtracts. Against
+colonialism or for the empires, each 10 points of cultural share moves the
+monthly stability of every [colonial empire](12-decolonization.md#what-moves-colonial-stability)
+by 0.2, at most 0.75. On the bomb, each 10 points moves the target of the
+[nuclear taboo](14-nuclear.md#what-moves-the-nuclear-taboo) by 3, at most 10.
+You can serve one cause at a time, and the Soft Power section shows what all
+the campaigns together do now.
 
 A **Cultural Institute** is opened in another country and stands until you
 close it. Yours may carry a writer's name from your language, such as the Goethe
