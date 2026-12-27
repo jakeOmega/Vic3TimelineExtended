@@ -1243,6 +1243,7 @@ types treaty_panel_types
 	# `quantity` input (nuclear_arms_limitation's warhead ceiling).
 	type quantity_generic_article = widget {
 		visible = "[And(Article.RequiresInput('quantity'), Not(Or(Or(Article.HasType('bankroll'), Article.HasType('money_transfer')), Article.RequiresInput('goods'))))]"
+		tooltip = "TE_ARTICLE_QUANTITY_WORTH_SIGNED"
 		size = { 110 30 }
 
 		flowcontainer = {
@@ -1253,7 +1254,7 @@ types treaty_panel_types
 				parentanchor = vcenter
 				autoresize = yes
 				align = nobaseline
-				max_width = 40
+				max_width = 52
 				using = elide_fontsize_min
 				text = "TE_TREATY_SELECTED_QUANTITY"
 
@@ -1266,9 +1267,9 @@ types treaty_panel_types
 				parentanchor = vcenter
 				autoresize = yes
 				align = nobaseline
-				max_width = 65
+				max_width = 54
 				using = elide_fontsize_min
-				text = "TE_ARTICLE_QUANTITY_UNIT_SIGNED"
+				text = "TE_ARTICLE_QUANTITY_ROW_UNIT_SIGNED"
 
 				block "text_format" {
 					default_format = "#black"
