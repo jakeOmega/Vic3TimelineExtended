@@ -147,7 +147,7 @@ class LoanTests(unittest.TestCase):
 
 class TextTests(unittest.TestCase):
     def test_figures_match_the_script(self):
-        self.assertIn(f"1/{_value('te_ln_months'):.0f}", LOC["te_government_loan_effects_desc"])
+        self.assertIn(f"over #v {_value('te_ln_months') / 12:.0f}#! years", LOC["te_government_loan_effects_desc"])
         self.assertIn(f"{_value('te_ln_lent_share_max') * 100:.0f}%", LOC["te_ln_lender_room_tt"])
         self.assertIn(f"{_value('te_ln_aid_debt_ceiling') * 100:.0f}%", LOC["te_ln_donor_can_pay_tt"])
         self.assertIn(f"{_value('te_ln_program_share_max') * 100:.0f}%", LOC["te_decision_aid_program_tt"])

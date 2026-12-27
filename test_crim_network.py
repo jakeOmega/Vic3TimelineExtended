@@ -362,6 +362,22 @@ class ActionsTest(unittest.TestCase):
         self.assertIn("var:te_crim_cbo_known ?= 1", quarter)
         self.assertIn("is_ai = yes", effects["te_crim_quarter"])
 
+    def test_crackdown(self):
+        """A player's Restrained posture acts by itself, each action only with the authority its modifier takes."""
+        quarter = top_level(EFFECTS)["te_crim_quarter"]
+        body = quarter[quarter.index("var:te_pa_posture ?= -1"):]
+        order = [body.index(f"te_crim_sa_{a} = yes") for a in ("purge", "tf", "raid", "pros")]
+        self.assertEqual(order, sorted(order))
+        self.assertLess(quarter.index("is_ai = yes"), quarter.index("var:te_pa_posture ?= -1"))
+        values = bare(text(ACT_VALUES))
+        statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
+        for value, modifier in (("tf_base", "te_crim_task_force"), ("raid_auth", "te_crim_raid"),
+                                ("pros_auth", "te_crim_prosecution")):
+            with self.subTest(modifier=modifier):
+                need = re.search(rf"^te_crim_auto_{value} = (\d+)", values, re.M).group(1)
+                cost = re.search(rf"^{modifier} = \{{[^}}]*country_authority_cost_add = (\d+)", statics, re.M).group(1)
+                self.assertEqual(need, cost)
+
     def test_buttons(self):
         sguis = top_level(SGUIS)
         triggers = top_level(TRIGGERS)
