@@ -52,6 +52,8 @@ The Skills section's six skills: 44 px in a skill's cell, 24 px beside a profess
 | Commerce | `gfx/interface/icons/demographics_icons/skill_commerce.dds` | a leather coin purse spilling gold coins | `gfx/interface/icons/demographics_icons/skill_commerce.dds` |
 | Command | `gfx/interface/icons/demographics_icons/skill_command.dds` | an officer's dark red cap with gold braid | `gfx/interface/icons/demographics_icons/skill_command.dds` |
 
+The star on a skill's cell (`te_demog_sk_star`, 22 px, top left) is `gfx/interface/icons/demographics_icons/skilled_public.dds`, drawn by `scripts/image_pipeline/gen_skilled_public_star.py`: flat gold with a dark edge, to read at that size.
+
 ## History pips
 
 Drawn above a census year's bars in every History chart, top to bottom, and again in the key above the charts. Each chart keeps a 36 px lane for them over its bars (its frame 132 tall, the bars' 96 px at its foot), so a pip never covers the top of a bar (owner, 2026-10-22). War and Famine are FLUX silhouettes embossed in their colour; the event's disc is drawn.

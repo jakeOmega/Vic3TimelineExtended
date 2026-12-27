@@ -6660,8 +6660,8 @@
   "zh": "一个外国委员会接管违约的[concept_country]的收入，并优先偿付其债权人。债务得以可信地偿还，借款也更便宜——代价是每月的汇款和政府的地位。"
  },
  "debt_receivership_effects_desc": {
-  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays a share of its GDP every month#! to the receiver, #R 0.05% to 0.3%#! as agreed (#R 0.1%#! by default). The share is up to #R 0.15 percentage points#! higher for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
-  "zh": "#b 债务国：#!\\n• 债务负担风险溢价降低，效果与最后贷款人担保相同。减免幅度会随其过往的担保兑付次数而缩小。\\n• 每月向托管方#R 支付其GDP的一定份额#!，按约定为#R 0.05%至0.3%#!（默认#R 0.1%#!）。若托管方领导着采用$principle_group_conditionality$的$identity_creditors_consortium$，该份额最多再高#R 0.15个百分点#!。违约时#R 得不到救助#!。\\n#b 托管方：#!\\n• 收取每月的付款。\\n• 承担的风险溢价等于债务国的节省额#v ×债务国GDP÷托管方GDP#!。\\n#b 终止条件：#!债务国连续#v 12个月#!信贷使用量低于信贷上限的#v 25%#!且未处于违约状态（采用$principle_group_conditionality$时最长#v 36个月#!），或托管方违约。"
+  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays a share of its GDP every month#! to the receiver, #R 0.05% to 0.3%#! as agreed (#R 0.1%#! by default). The share is up to #R 0.15 percentage points#! higher for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on part of the debtor’s risk premium, less the larger its economy is beside the debtor’s. The treaty draft shows how much.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
+  "zh": "#b 债务国：#!\\n• 债务负担风险溢价降低，效果与最后贷款人担保相同。减免幅度会随其过往的担保兑付次数而缩小。\\n• 每月向托管方#R 支付其GDP的一定份额#!，按约定为#R 0.05%至0.3%#!（默认#R 0.1%#!）。若托管方领导着采用$principle_group_conditionality$的$identity_creditors_consortium$，该份额最多再高#R 0.15个百分点#!。违约时#R 得不到救助#!。\\n#b 托管方：#!\\n• 收取每月的付款。\\n• 承担债务国的部分风险溢价，自身经济规模相对债务国越大，承担越少。条约草案会显示具体数值。\\n#b 终止条件：#!债务国连续#v 12个月#!信贷使用量低于信贷上限的#v 25%#!且未处于违约状态（采用$principle_group_conditionality$时最长#v 36个月#!），或托管方违约。"
  },
  "decol_arms_leak_modifier_desc": {
   "en": "The rifles and money a foreign power poured into a war of independence did not all go home when the fighting stopped. Bandits, smugglers and militias still carry them here.",
@@ -6968,8 +6968,8 @@
   "zh": "教育援助是一种[concept_diplomatic_action]，允许一国向另一国提供教育援助，代价是[concept_bureaucracy]，可提高目标国的[concept_education_access]。"
  },
  "education_aid_effects_desc": {
-  "en": "• Increases [concept_education_access] in the target country by #v 5%#! for each aid level and #v 5%#! more: #v 10%#! at level 1, #v 30%#! at level 5.\\n• Source country pays #v 10%#! more for its school [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
-  "zh": "• 每级援助使目标国的[concept_education_access]提高#v 5%#!，另加#v 5%#!：1级为#v 10%#!，5级为#v 30%#!。\\n• 来源国每级援助的学校[concept_institution]支出增加#v 10%#!。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
+  "en": "• Increases [concept_education_access] in the target country by #v 5%#! for each aid level and #v 5%#! more: #v 10%#! at level 1, #v 30%#! at level 5.\\n• Source country pays #v 10%#! more for its school [concept_institution] for each level. The treaty draft shows what that comes to.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "zh": "• 每级援助使目标国的[concept_education_access]提高#v 5%#!，另加#v 5%#!：1级为#v 10%#!，5级为#v 30%#!。\\n• 来源国每级援助的学校[concept_institution]支出增加#v 10%#!。条约草案会显示具体数值。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
  },
  "education_breakthrough_modifier": {
   "en": "Education Initiative Success",
@@ -8120,8 +8120,8 @@
   "zh": "医疗援助是一种[concept_diplomatic_action]，允许一国向另一国提供医疗援助，代价是[concept_bureaucracy]，可扩大[concept_health_care_access]，降低死亡率，并提高目标国的[concept_sol]。"
  },
  "healthcare_aid_effects_desc": {
-  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
-  "zh": "• 扩大目标国的[concept_health_care_access]，加快医学的传播，并改善[concept_sol]。若人口普查未设定出生与死亡，援助改为降低死亡率。\\n• 1级以上的每个援助等级增加1级效果的#v 50%#!：1级提供#v +1#! [concept_sol]，5级提供#v +3#!。\\n• 来源国每级援助的卫生系统支出增加#v 10%#!。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
+  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level. The treaty draft shows what that comes to.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "zh": "• 扩大目标国的[concept_health_care_access]，加快医学的传播，并改善[concept_sol]。若人口普查未设定出生与死亡，援助改为降低死亡率。\\n• 1级以上的每个援助等级增加1级效果的#v 50%#!：1级提供#v +1#! [concept_sol]，5级提供#v +3#!。\\n• 来源国每级援助的卫生系统支出增加#v 10%#!。条约草案会显示具体数值。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
  },
  "heir_ed_grand_tour_cost_desc": {
   "en": "The [concept_heir] is traveling between foreign courts, which takes [concept_influence] to arrange.",
@@ -9044,8 +9044,8 @@
   "zh": "一个[concept_country]为另一国的债务担保。受保方在债务沉重时借款便宜得多。若受保方违约，担保方必须出钱，否则就要背上拒绝兑付的名声。"
  },
  "lender_of_last_resort_effects_desc": {
-  "en": "The treaty sets the cover, from #v 25%#! to #v 100%#!. The figures below are for full cover. A smaller cover reduces the relief, the softer panics, the guarantor's risk premium and the payment on a call in proportion. The price of a refusal stays the same.\\n#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on risk premium equal to the borrower’s saving #v × borrower GDP ÷ guarantor GDP#!.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
-  "zh": "担保范围由条约设定，从#v 25%#!到#v 100%#!。下列数字为全额担保时的数值。较小的担保范围会按比例减少减免、恐慌缓和程度、担保方的风险溢价和兑付时的支付额。拒绝兑付的代价不变。\\n#b 受保借款方：#!\\n• 债务负担风险溢价#G 减半#!，输入型金融恐慌的严重程度降低#v 20%#!。在#v 1 / 2 / 3#!次担保兑付后，溢价减免降至#v 35% / 20% / 0%#!。十年平安无事可抹去一次兑付记录。\\n#b 担保方：#!\\n• 承担的风险溢价等于借款方的节省额#v ×借款方GDP÷担保方GDP#!。\\n• 在发生担保兑付时，选择支付#v 借款方GDP的5%#!（此前每多一次兑付便提高#v 2.5个百分点#!，最高#v 15%#!），或拒绝。\\n• #R 拒绝#!会终止条约，增加#R 5#!点[concept_infamy]，增加#R 0.5个百分点#!的结构性风险溢价，并使[concept_prestige]降低#R 10%#!，持续#v 5年#!。同时中止其其他担保的溢价减免#v 5年#!，并使与借款方的关系下降#R 40#!。\\n• 重复兑付会使借款方的救助冷却期每次延长五年。\\n#b 终止条件：#!担保方失去国家银行或违约，或任一国对另一国宣战或驱逐其外交官。"
+  "en": "The treaty sets the cover, from #v 25%#! to #v 100%#!. The figures below are for full cover. A smaller cover reduces the relief, the softer panics, the guarantor's risk premium and the payment on a call in proportion. The price of a refusal stays the same.\\n#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on part of the borrower’s risk premium, less the larger its economy is beside the borrower’s. The treaty draft shows how much.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
+  "zh": "担保范围由条约设定，从#v 25%#!到#v 100%#!。下列数字为全额担保时的数值。较小的担保范围会按比例减少减免、恐慌缓和程度、担保方的风险溢价和兑付时的支付额。拒绝兑付的代价不变。\\n#b 受保借款方：#!\\n• 债务负担风险溢价#G 减半#!，输入型金融恐慌的严重程度降低#v 20%#!。在#v 1 / 2 / 3#!次担保兑付后，溢价减免降至#v 35% / 20% / 0%#!。十年平安无事可抹去一次兑付记录。\\n#b 担保方：#!\\n• 承担借款方的部分风险溢价，自身经济规模相对借款方越大，承担越少。条约草案会显示具体数值。\\n• 在发生担保兑付时，选择支付#v 借款方GDP的5%#!（此前每多一次兑付便提高#v 2.5个百分点#!，最高#v 15%#!），或拒绝。\\n• #R 拒绝#!会终止条约，增加#R 5#!点[concept_infamy]，增加#R 0.5个百分点#!的结构性风险溢价，并使[concept_prestige]降低#R 10%#!，持续#v 5年#!。同时中止其其他担保的溢价减免#v 5年#!，并使与借款方的关系下降#R 40#!。\\n• 重复兑付会使借款方的救助冷却期每次延长五年。\\n#b 终止条件：#!担保方失去国家银行或违约，或任一国对另一国宣战或驱逐其外交官。"
  },
  "lgbtq_backlash_ig_modifier_desc": {
   "en": "The [concept_interest_group]'s influence has been weakened by their opposition to popular rights.",
@@ -11812,8 +11812,8 @@
   "zh": "安全援助是一项[concept_diplomatic_action]，允许一国以[concept_bureaucracy]为代价向另一国提供安全援助，降低[concept_turmoil]在目标国的影响。"
  },
  "security_aid_effects_desc": {
-  "en": "• Reduces [concept_turmoil] effects in the target country by #v 10%#! for each aid level and #v 10%#! more: #v 20%#! at level 1, #v 60%#! at level 5.\\n• Reduces [concept_liberty_desire] in the target country.\\n• Source country pays #v 10%#! more for its police [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
-  "zh": "• 每级援助使目标国的[concept_turmoil]效果降低#v 10%#!，另加#v 10%#!：1级为#v 20%#!，5级为#v 60%#!。\\n• 降低目标国的[concept_liberty_desire]。\\n• 来源国每级援助的警察[concept_institution]支出增加#v 10%#!。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
+  "en": "• Reduces [concept_turmoil] effects in the target country by #v 10%#! for each aid level and #v 10%#! more: #v 20%#! at level 1, #v 60%#! at level 5.\\n• Reduces [concept_liberty_desire] in the target country.\\n• Source country pays #v 10%#! more for its police [concept_institution] for each level. The treaty draft shows what that comes to.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "zh": "• 每级援助使目标国的[concept_turmoil]效果降低#v 10%#!，另加#v 10%#!：1级为#v 20%#!，5级为#v 60%#!。\\n• 降低目标国的[concept_liberty_desire]。\\n• 来源国每级援助的警察[concept_institution]支出增加#v 10%#!。条约草案会显示具体数值。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
  },
  "security_dependency_modifier": {
   "en": "Security Dependency",
@@ -14280,8 +14280,8 @@
   "zh": "一家央行随时准备把自己的储备借给另一家。受援方借款更便宜，货币也更稳定。提供方承担部分风险。"
  },
  "swap_line_effects_desc": {
-  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to the line's size, #v 0.5% to 5% of GDP#! as agreed (#v 2%#! by default). War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium rises by #v 1 percentage point × recipient GDP ÷ provider GDP#!, scaled by the line's size against 2%.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
-  "zh": "#b 受援方：#!\\n• 在金本位或货币挂钩下，每月风险溢价#G −1个百分点#!，挂钩信心#G +2#!。恐慌时，借入黄金按正常速度而非双倍速度流失。\\n• 金融危机期间，每月向提供方借入#v 相当于其GDP的0.1%#!，上限为额度规模，即按约定为#v GDP的0.5%至5%#!（默认为#v 2%#!）。仅有战争不会触发借款。\\n• 危机结束后，每月偿还#v GDP的0.1%#!，免息。#R 额度终止时，任何余额须一次性还清。#!\\n#b 提供方：#!为这些贷款出资。提供方的风险溢价上升#v 1个百分点 × 受援方GDP ÷ 提供方GDP#!，并按额度规模相对于2%的比例缩放。\\n#b 终止条件：#!提供方失去国家银行，或任一国对另一国宣战或驱逐对方外交官。"
+  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to the line's size, #v 0.5% to 5% of GDP#! as agreed (#v 2%#! by default). War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium also rises, more for a larger line and less for a larger provider. The treaty draft shows by how much.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
+  "zh": "#b 受援方：#!\\n• 在金本位或货币挂钩下，每月风险溢价#G −1个百分点#!，挂钩信心#G +2#!。恐慌时，借入黄金按正常速度而非双倍速度流失。\\n• 金融危机期间，每月向提供方借入#v 相当于其GDP的0.1%#!，上限为额度规模，即按约定为#v GDP的0.5%至5%#!（默认为#v 2%#!）。仅有战争不会触发借款。\\n• 危机结束后，每月偿还#v GDP的0.1%#!，免息。#R 额度终止时，任何余额须一次性还清。#!\\n#b 提供方：#!为这些贷款出资。提供方的风险溢价也会上升，额度越大升幅越大，提供方经济规模越大升幅越小。条约草案会显示具体数值。\\n#b 终止条件：#!提供方失去国家银行，或任一国对另一国宣战或驱逐对方外交官。"
  },
  "tactical_nuke_aftermath": {
   "en": "Tactical [concept_nuclear_strike] Aftermath",
@@ -14648,8 +14648,8 @@
   "zh": "旧信仰的保护国向仍追随旧信仰的人寄送金钱和印刷品。"
  },
  "te_cr_readiness_bar_desc": {
-  "en": "How prepared the government is, not how many believe",
-  "zh": "衡量政府准备得如何，而非有多少人信仰"
+  "en": "How prepared the government is to adopt the new faith",
+  "zh": "衡量政府为采纳新信仰做了多少准备"
  },
  "te_cr_reconciled": {
   "en": "Return to the Old Faith",
@@ -15108,8 +15108,8 @@
   "zh": "一国政府向另一国政府借出一笔款项。借款国在二十年内连本带息偿还。"
  },
  "te_government_loan_effects_desc": {
-  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back #v 1/240#! of the sum each month, with interest. The yearly interest is the source country's own interest rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. It never changes.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
-  "zh": "• 条约生效时，全部款项从来源国的国库转入目标国的国库。\\n• 此后目标国每月偿还总额的#v 1/240#!，并支付利息。年利率为来源国自身的利率加#v 1#!个百分点，最低#v 2%#!，最高#v 9%#!。利率永不变动。\\n• 即使条约终止，债务依然存在。\\n• 目标国处于[concept_default]状态时不支付任何款项，利息计入债务。\\n• 两国交战期间，不支付任何款项，也不计利息。"
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back the sum in equal monthly parts over #v 20#! years, with interest. The interest rate is set at signing and never changes: the source country's own rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. The treaty draft shows the rate and the first payment.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "zh": "• 条约生效时，全部款项从来源国的国库转入目标国的国库。\\n• 此后目标国在#v 20#!年内每月等额偿还本金，并支付利息。利率在签署时确定且永不变动：来源国自身的利率加#v 1#!个百分点，最低#v 2%#!，最高#v 9%#!。条约草案会显示利率和首次付款。\\n• 即使条约终止，债务依然存在。\\n• 目标国处于[concept_default]状态时不支付任何款项，利息计入债务。\\n• 两国交战期间，不支付任何款项，也不计利息。"
  },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",

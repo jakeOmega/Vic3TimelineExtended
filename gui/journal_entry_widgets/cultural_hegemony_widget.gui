@@ -2125,7 +2125,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_renaissance_months_left'), '(CFixedPoint)0' ), 'ch_act_left_renaissance', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2147,7 +2147,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_rehabilitation_months_left'), '(CFixedPoint)0' ), 'ch_act_left_rehabilitation', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2169,7 +2169,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_conversation_months_left'), '(CFixedPoint)0' ), 'ch_act_left_conversation', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2191,7 +2191,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_treasure_months_left'), '(CFixedPoint)0' ), 'ch_act_left_treasure', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2216,7 +2216,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_language_months_left'), '(CFixedPoint)0' ), 'ch_act_left_language', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2239,7 +2239,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_rally_months_left'), '(CFixedPoint)0' ), 'ch_act_left_rally', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2265,7 +2265,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_campaign_months_left'), '(CFixedPoint)0' ), 'ch_act_left_campaign', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2288,7 +2288,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_campaign_months_left'), '(CFixedPoint)0' ), 'ch_act_left_campaign', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2322,7 +2322,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_campaign_months_left'), '(CFixedPoint)0' ), 'ch_act_left_campaign', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2345,7 +2345,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_campaign_months_left'), '(CFixedPoint)0' ), 'ch_act_left_campaign', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2381,7 +2381,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_festival_months_left'), '(CFixedPoint)0' ), 'ch_act_left_festival', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2403,7 +2403,7 @@ types cultural_hegemony_widget_types
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
 							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
-							text = "ch_act_btn_begin"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_accord_months_left'), '(CFixedPoint)0' ), 'ch_act_left_accord', 'ch_act_btn_begin' )]"
 						}
 					}
 				}
@@ -2465,6 +2465,18 @@ types cultural_hegemony_widget_types
 				align = left|nobaseline
 				using = ch_fontsize_row
 				text = "je_ch_softpower_running_mediation"
+			}
+			### Its mission is over (two years, or a peace) and its clock still runs.
+			textbox = {
+				visible = "[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_mediation_months_left'), '(CFixedPoint)0' ), Not( GetScriptedGui('ch_act_mediation_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_waiting_mediation"
 			}
 			textbox = {
 				visible = "[GetScriptedGui('ch_act_cover_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"

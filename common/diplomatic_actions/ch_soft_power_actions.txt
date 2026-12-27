@@ -179,6 +179,7 @@ ch_charm_offensive_action = {
 			text = ch_act_charm_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_charm_target }
 			set_variable = { name = ch_act_charm_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_charm_ends value = ch_act_end_day days = ch_act_days }
 		}
 		change_relations = {
 			country = scope:target_country
@@ -245,6 +246,7 @@ ch_champion_movement_action = {
 			text = ch_act_champion_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_champion_target }
 			set_variable = { name = ch_act_champion_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_champion_ends value = ch_act_end_day days = ch_act_days }
 		}
 		custom_tooltip = {
 			text = ch_act_champion_effect_tt
@@ -316,6 +318,7 @@ ch_scholarships_action = {
 			text = ch_act_scholarships_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_scholarships_target }
 			set_variable = { name = ch_act_scholarships_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_scholarships_ends value = ch_act_end_day days = ch_act_days }
 		}
 		scope:target_country = {
 			if = {
@@ -393,6 +396,7 @@ ch_court_bloc_member_action = {
 			text = ch_act_court_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_court_target }
 			set_variable = { name = ch_act_court_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_court_ends value = ch_act_end_day days = ch_act_days }
 		}
 		custom_tooltip = {
 			text = ch_act_court_effect_tt
@@ -466,6 +470,7 @@ ch_institute_cover_action = {
 			text = ch_act_cover_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_cover_target }
 			set_variable = { name = ch_act_cover_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_cover_ends value = ch_act_end_day days = ch_act_days }
 		}
 		custom_tooltip = { text = ch_act_cover_effect_tt }
 	}
@@ -533,6 +538,7 @@ ch_offer_mediation_action = {
 			text = ch_act_mediation_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_mediation_target }
 			set_variable = { name = ch_act_mediation_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_mediation_ends value = ch_act_end_day days = ch_act_days }
 		}
 		custom_tooltip = {
 			text = ch_act_mediation_effect_tt

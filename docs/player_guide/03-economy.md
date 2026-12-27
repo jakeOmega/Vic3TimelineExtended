@@ -2459,7 +2459,11 @@ it. A Raid cuts located holdings by half but unlocated ones by only 15%, and
 a raid on a located Organized or Armed network breaks it down a stage.
 Militarized Police hit harder but raise its Heat. An Anti-Corruption Purge
 cuts its Bought Officials, deeply once they are known, at a cost in approval
-with your governing interest groups. Each year its Exposure adds to the search
+with your governing interest groups. While your posture toward the network is
+Restrained, your government uses these actions by itself, at most one a quarter
+and only with the authority to spare. It raids and prosecutes only located
+holdings of strength 10 or more, and doesn't raid during an Informal Truce.
+Each year its Exposure adds to the search
 for its Bought Officials. Exposure rises with a Ministry of Intelligence, weak
 privacy rights, a secret police, an open task force and its Heat. Open
 government speeds the search. Punishing criminal justice also raises

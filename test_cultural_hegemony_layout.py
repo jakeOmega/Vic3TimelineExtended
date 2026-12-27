@@ -809,6 +809,10 @@ DYNAMIC_LABELS = (
        ("je_ch_ov_prog_running", 154, "overview", ("3", "3")), ("je_ch_ov_prog_funding", 154, "overview", ("10", "10")),
        ("je_ch_ov_bonus_strength", 154, "overview", ("100.0",))]
     + [(f"je_ch_widget_models_share_{m}", 60, "row", ("100.0",)) for m in MODEL_KEYS]
+    # A Soft Power act's button while its clock runs, ten years at most.
+    + [(f"ch_act_left_{a}", 112, "large", ("120",)) for a in
+       ("renaissance", "rehabilitation", "rally", "festival", "accord", "language", "conversation", "treasure",
+        "campaign")]
 )
 
 

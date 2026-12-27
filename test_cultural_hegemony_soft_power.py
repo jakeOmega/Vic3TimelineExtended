@@ -115,6 +115,35 @@ class ActTests(unittest.TestCase):
             self.assertRegex(read(VALUES), rf"(?m)^ch_cost_{name} = \d+$")
             self.assertIn(f"'(CFixedPoint){op}'", re.search(r"(?ms)^\ttype te_ch_sec_softpower = .*?^\t\}", read(WIDGET)).group(0))
 
+    def test_the_panel_prints_the_time_left_on_each_act(self):
+        """Every act stores the day its clock ends for as long as the clock runs, and the panel reads it."""
+        values, actions, effects = read(VALUES), read(ACTIONS), read(EFFECTS)
+        section = re.search(r"(?ms)^\ttype te_ch_sec_softpower = .*?^\t\}", read(WIDGET)).group(0)
+        loc = read(ROOT / "localization/english/te_journal_entries_l_english.yml")
+        self.assertIn("set_variable = { name = ch_act_$ACT$_ends value = ch_act_end_day days = ch_act_days }",
+                      block(effects, "ch_soft_power_act"))
+        for name in ("accord", "treasure"):   # their own, longer clocks
+            self.assertIn(f"set_variable = {{ name = ch_act_{name}_ends value = ch_act_{name}_end_day days = ch_act_{name}_days }}",
+                          block(effects, f"ch_soft_power_{name}"))
+            self.assertIn(f"add = ch_act_{name}_days", block(values, f"ch_act_{name}_end_day"))
+        for name in SELF_ACTS + ("campaign",):
+            with self.subTest(act=name):
+                left = block(values, f"ch_act_{name}_months_left")
+                self.assertIn(f"has_variable = ch_act_{name}\n", left)
+                self.assertIn(f"add = var:ch_act_{name}_ends", left)
+                button = (f"text = \"[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('ch_act_{name}"
+                          f"_months_left'), '(CFixedPoint)0' ), 'ch_act_left_{name}', 'ch_act_btn_begin' )]\"")
+                self.assertEqual(section.count(button), len(CAUSES) if name == "campaign" else 1)
+        for key, action in TARGET_ACTS.items():
+            with self.subTest(act=key):
+                self.assertIn(f"set_variable = {{ name = ch_act_{key}_ends value = ch_act_end_day days = ch_act_days }}",
+                              block(actions, action))
+                self.assertIn(f"has_variable = ch_act_{key}_target\n", block(values, f"ch_act_{key}_months_left"))
+                self.assertRegex(loc, rf"(?m)^ je_ch_softpower_running_{key}:0 .*'ch_act_left_{key}', 'te_tt_blank'")
+        # each button names the act its op begins
+        for op, name in enumerate(SELF_ACTS + ("campaign",) * len(CAUSES), 1):
+            self.assertRegex(section, rf"tooltip = [^\n]*'\(CFixedPoint\){op}'[^\n]*\n\t+text = [^\n]*'ch_act_left_{name}'")
+
     def test_rehabilitation_does_the_same_for_the_player_and_the_ai(self):
         """Its infamy cut and modifier are written at both callers (two scripted effects fewer)."""
         cut = "change_infamy = ch_rehabilitation_infamy_change\n"
