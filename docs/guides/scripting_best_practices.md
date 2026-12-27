@@ -7333,3 +7333,14 @@ him needs `set_character_immortal = yes`, as vanilla's history files give Franci
 `set_character_immortal = no` just before a `kill_character` or when he falls from office. One who stops being immortal past
 his day lives 30 to 180 days more (`GUARANTEED_SURVIVABILITY_DAYS_*`). Stalin died in March 1950 in a 1946 test game this way. The 1946
 start keeps everyone born by 1892 this way until the year they really died (`te_late_start_lives_on`).
+
+## `country_cannot_join_power_bloc_bool` Does Nothing: `country_leverage_resistance_add` Keeps a Country Out of Blocs
+
+Nothing in vanilla or the mod reads the bool (1.15.3); it only tells the player. Joining, being invited and the treaty article all ask for
+leverage, so a large `country_leverage_resistance_add` (1,000 in the 1946 start's `te_ecw_four_powers`) does the work. Script that puts a
+country in a bloc doesn't ask for leverage and still can. Found on 2026-12-27; not yet watched in a game.
+
+## A Define the Engine Refuses Takes What Follows in Its Block With It
+
+One bad line in a `common/defines/` block loses the later lines of the same block, and they stay at vanilla's value. Seen while building the
+1946 start. After adding a define, read back one that stands after it.

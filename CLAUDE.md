@@ -26,6 +26,7 @@ The repo lives in WSL; the engine reads files from a Windows-side mod folder (se
 | GUI | `.claude/rules/gui.md`, then `docs/guides/gui_style_guide.md` | a file under `gui/` |
 | Python tooling, tests | `.claude/rules/python.md` | a `.py` file |
 | Docs, the player guide | `.claude/rules/docs.md` | a file under `docs/` |
+| The 1946 start, a companion mod | `.claude/rules/late_start_1946.md`, then `companions/late_start_1946/README.md` | a file under `companions/late_start_1946/` |
 | Vanilla references | `docs/vanilla/CLAUDE.md` | a file under `docs/vanilla/` |
 | Branches, stacked PRs, worktrees, multi-agent waves, play-testing unmerged work | `docs/guides/git_workflow.md` | never on its own: read it before any of these |
 | Writing or rewriting in-game text | the `event-text` skill, which follows `docs/guides/loc_style_guide.md` (and `tooltip_style_guide.md` for tooltips and concepts) | on request |
