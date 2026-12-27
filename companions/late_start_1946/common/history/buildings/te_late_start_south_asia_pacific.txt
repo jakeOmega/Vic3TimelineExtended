@@ -278,6 +278,7 @@ BUILDINGS = {
 	}
 	s:STATE_ASSAM = {
 		region_state:HND = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -2329,6 +2330,7 @@ BUILDINGS = {
 	}
 	s:STATE_EAST_BORNEO = {
 		region_state:DEI = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -3604,6 +3606,7 @@ BUILDINGS = {
 	}
 	s:STATE_MADRAS = {
 		region_state:HND = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -4203,6 +4206,7 @@ BUILDINGS = {
 	}
 	s:STATE_MINDANAO = {
 		region_state:PHI = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -4311,6 +4315,7 @@ BUILDINGS = {
 	}
 	s:STATE_MYSORE = {
 		region_state:HND = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -4451,6 +4456,7 @@ BUILDINGS = {
 	}
 	s:STATE_NEW_SOUTH_WALES = {
 		region_state:AST = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
@@ -4781,6 +4787,7 @@ BUILDINGS = {
 	}
 	s:STATE_NORTH_BORNEO = {
 		region_state:GBR = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -6294,6 +6301,7 @@ BUILDINGS = {
 	}
 	s:STATE_SOUTH_SUMATRA = {
 		region_state:IDN = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -6784,6 +6792,7 @@ BUILDINGS = {
 	}
 	s:STATE_TRAVANCORE = {
 		region_state:HND = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -7372,6 +7381,7 @@ BUILDINGS = {
 	}
 	s:STATE_WESTERN_AUSTRALIA = {
 		region_state:AST = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -7827,6 +7837,7 @@ BUILDINGS = {
 	}
 	s:STATE_WEST_JAVA = {
 		region_state:DEI = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig

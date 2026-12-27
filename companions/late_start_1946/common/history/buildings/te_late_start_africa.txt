@@ -2,6 +2,7 @@
 BUILDINGS = {
 	s:STATE_AMHARA = {
 		region_state:ETH = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -432,6 +433,7 @@ BUILDINGS = {
 			}
 		}
 		region_state:FRA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -756,6 +758,7 @@ BUILDINGS = {
 	}
 	s:STATE_EAST_ANGOLA = {
 		region_state:POR = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -1012,6 +1015,7 @@ BUILDINGS = {
 	}
 	s:STATE_EQUATORIA = {
 		region_state:SUD = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -1076,6 +1080,7 @@ BUILDINGS = {
 	}
 	s:STATE_GABON = {
 		region_state:FRA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -2049,6 +2054,7 @@ BUILDINGS = {
 	}
 	s:STATE_MOCAMBIQUE = {
 		region_state:POR = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -2455,6 +2461,7 @@ BUILDINGS = {
 	}
 	s:STATE_NORTHERN_CAPE = {
 		region_state:SAF = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -2524,6 +2531,7 @@ BUILDINGS = {
 	}
 	s:STATE_NORTH_ANGOLA = {
 		region_state:POR = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -3362,6 +3370,7 @@ BUILDINGS = {
 			}
 		}
 		region_state:SAF = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -3536,6 +3545,7 @@ BUILDINGS = {
 	}
 	s:STATE_UBANGI_SHARI = {
 		region_state:FRA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -3704,6 +3714,7 @@ BUILDINGS = {
 	}
 	s:STATE_VRYSTAAT = {
 		region_state:SAF = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field

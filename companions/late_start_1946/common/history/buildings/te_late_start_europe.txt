@@ -234,6 +234,7 @@ BUILDINGS = {
 	}
 	s:STATE_AKTOBE = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -807,6 +808,7 @@ BUILDINGS = {
 	}
 	s:STATE_AMUR = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -1408,6 +1410,7 @@ BUILDINGS = {
 	}
 	s:STATE_ARKHANGELSK = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -4744,6 +4747,7 @@ BUILDINGS = {
 	}
 	s:STATE_BURYATIA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -5838,6 +5842,7 @@ BUILDINGS = {
 	}
 	s:STATE_CHELYABINSK = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -6352,6 +6357,7 @@ BUILDINGS = {
 	}
 	s:STATE_CHUVASHIA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -7736,6 +7742,7 @@ BUILDINGS = {
 	}
 	s:STATE_EAST_ANGLIA = {
 		region_state:GBR = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -11359,6 +11366,7 @@ BUILDINGS = {
 	}
 	s:STATE_HANNOVER = {
 		region_state:GUK = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -13502,6 +13510,7 @@ BUILDINGS = {
 	}
 	s:STATE_KAZAN = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -14126,6 +14135,7 @@ BUILDINGS = {
 	}
 	s:STATE_KOLYMA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -14239,6 +14249,7 @@ BUILDINGS = {
 	}
 	s:STATE_KRASNOYARSK = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -14544,6 +14555,7 @@ BUILDINGS = {
 	}
 	s:STATE_LANCASHIRE = {
 		region_state:GBR = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -17869,6 +17881,7 @@ BUILDINGS = {
 	}
 	s:STATE_MOLDAVIA = {
 		region_state:ROM = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -18638,6 +18651,7 @@ BUILDINGS = {
 	}
 	s:STATE_NENETSIA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -19852,6 +19866,7 @@ BUILDINGS = {
 	}
 	s:STATE_NORTH_CAUCASUS = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -20232,6 +20247,7 @@ BUILDINGS = {
 	}
 	s:STATE_OB = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -21071,6 +21087,7 @@ BUILDINGS = {
 	}
 	s:STATE_PERM = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -24731,6 +24748,7 @@ BUILDINGS = {
 	}
 	s:STATE_STAVROPOL = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -24919,6 +24937,7 @@ BUILDINGS = {
 	}
 	s:STATE_SURGUT = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -25724,6 +25743,7 @@ BUILDINGS = {
 	}
 	s:STATE_TOBOLSK = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -26823,6 +26843,7 @@ BUILDINGS = {
 	}
 	s:STATE_UFA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -27915,6 +27936,7 @@ BUILDINGS = {
 	}
 	s:STATE_URAL = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -28060,6 +28082,7 @@ BUILDINGS = {
 	}
 	s:STATE_URALSK = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -28879,6 +28902,7 @@ BUILDINGS = {
 	}
 	s:STATE_VOLOGDA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -28943,6 +28967,7 @@ BUILDINGS = {
 	}
 	s:STATE_VYATKA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -29251,6 +29276,7 @@ BUILDINGS = {
 	}
 	s:STATE_WALLACHIA = {
 		region_state:ROM = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig

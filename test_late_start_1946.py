@@ -1253,7 +1253,7 @@ class SystemsTest(unittest.TestCase):
         """The game keeps the copy it reads last: a folder's files come before those beside it, and those run from Z to A."""
         stubs = [p for p in (MOD / "events").rglob("*.txt") if "retired_events" in p.name]
         self.assertEqual([MOD / "events/00_te_late_start_retired_events.txt"], stubs)
-        self.assertEqual(20, stubs[0].read_text(encoding="utf-8-sig").count("always = no"))
+        self.assertEqual(22, stubs[0].read_text(encoding="utf-8-sig").count("always = no"))
 
     def test_remembered_living_standards_follow_the_incomes(self):
         with (MOD / "data" / "prewar_incomes.csv").open(encoding="utf-8") as f:

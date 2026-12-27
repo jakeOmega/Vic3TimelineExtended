@@ -740,7 +740,7 @@ commander_events.5,War of Progress,commander_events.txt,on_yearly_events,BHN ETH
 commander_events.6,General's Misfired Cannon,commander_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 commander_events.7,The Beardless Hero,commander_events.txt,on_battle_won,any,optional,A folk-tale woman soldier; harmless,stub: redefine the event so it never fires
 communism.1,A World to Win,communism.txt,entry je_communism_1,any,follows the entry,Only je_communism_1 can fire it. Entry inventory: keep,
-communism.2,The Dictatorship of the Proletariat,communism.txt,"entry je_communism_1, je_communism_2; law law_council_republic",any,keep,Generic; judged with its batch,
+communism.2,The Dictatorship of the Proletariat,communism.txt,"entry je_communism_1, je_communism_2; law law_council_republic",any,keep,The five council republics skip it at the start and have State and Revolution from the first day; a revolution in play still brings it,
 communism.3,The Vanguard Advances,communism.txt,entry je_extraordinary_commission,75 countries,follows the entry,Only je_extraordinary_commission can fire it. Entry inventory: keep,
 communism.4,The Conquest of Bread,communism.txt,entry je_anarchy,any,follows the entry,Only je_anarchy can fire it. Entry inventory: keep,
 communism.5,The Red Terror,communism.txt,entry je_extraordinary_commission,any,follows the entry,Only je_extraordinary_commission can fire it. Entry inventory: keep,
@@ -748,7 +748,7 @@ communism.6,Our Revolution,communism.txt,entry je_social_revolution,any,follows 
 communism.7,Socialist Demagogue,communism.txt,on_yearly_events; entry je_communism_1,any,keep,Generic; judged with its batch,
 communism.8,The Red Army,communism.txt,on_monthly_pulse_country,,keep,Generic; judged with its batch,
 communism.9,The Means of Production,communism.txt,on_yearly_events,,keep,Generic; judged with its batch,
-communism.10,Oppressor and Oppressed,communism.txt,entry je_communism_1,any,follows the entry,Only je_communism_1 can fire it. Entry inventory: keep,
+communism.10,Oppressor and Oppressed,communism.txt,entry je_communism_1,any,disable,The workers' first movement; the entry still opens,stub: redefine the event so it never fires
 communism.11,Firebreak,communism.txt,entry je_communism_1,any,follows the entry,Only je_communism_1 can fire it. Entry inventory: keep,
 communism.12,Sabotage and Wrecking,communism.txt,entry je_five_year_plan,any,follows the entry,Only je_five_year_plan can fire it. Entry inventory: keep,
 communism.13,,communism.txt,entry je_five_year_plan,any,follows the entry,Only je_five_year_plan can fire it. Entry inventory: keep,
@@ -1010,7 +1010,7 @@ french_pretenders.3,A House Divided,french_pretenders.txt,on_yearly_events,any,k
 french_pretenders.4,The Real Country,french_pretenders.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 french_pretenders.5,Pretenders to the Throne,french_pretenders.txt,entry je_divided_monarchists,any,follows the entry,Only je_divided_monarchists can fire it. Entry inventory: can't open,
 french_pretenders.6,The Provisional Government,french_pretenders.txt,entry je_divided_monarchists,any,follows the entry,Only je_divided_monarchists can fire it. Entry inventory: can't open,
-french_pretenders.7,The New Monarchy,french_pretenders.txt,"law law_monarchy, law_social_monarchy",any,keep,Generic; judged with its batch,
+french_pretenders.7,The New Monarchy,french_pretenders.txt,"law law_monarchy, law_social_monarchy",FRA,keep,Fired on the first day: as the game loads France holds a monarchy for a moment. A copy waits for the start date to pass (retired events),
 french_pretenders.10,The Enduring House of …,french_pretenders.txt,entry je_divided_monarchists,any,follows the entry,Only je_divided_monarchists can fire it. Entry inventory: can't open,
 french_pretenders.11,,french_pretenders.txt,entry je_divided_monarchists,any,follows the entry,Only je_divided_monarchists can fire it. Entry inventory: can't open,
 french_pretenders_pulse.1,The … World,french_pretenders_pulse.txt,entry je_cement_the_rightful_dynasty,any,follows the entry,Only je_cement_the_rightful_dynasty can fire it. Entry inventory: can't open,
@@ -1153,7 +1153,7 @@ manila_cathedral.3,,iberia_events/ip4_monument_events.txt,on_harvest_condition_s
 manila_cathedral.4,,iberia_events/ip4_monument_events.txt,on_building_built,any,keep,Generic; judged with its batch,
 pena_palace.1,Glorious Eden,iberia_events/ip4_monument_events.txt,entry je_pena_palace,any,follows the entry,Only je_pena_palace can fire it. Entry inventory: disable,
 pena_palace.2,The Jewel of Sintra,iberia_events/ip4_monument_events.txt,entry je_pena_palace,any,follows the entry,Only je_pena_palace can fire it. Entry inventory: disable,
-sagrada_familia.1,Modernist Architecture,iberia_events/ip4_monument_events.txt,entry je_sagrada_familia,any,follows the entry,Only je_sagrada_familia can fire it. Entry inventory: keep,
+sagrada_familia.1,Modernist Architecture,iberia_events/ip4_monument_events.txt,entry je_sagrada_familia,any,disable,Gaudi's design is approved. The first facade stands at the start,stub: redefine the event so it never fires
 sagrada_familia.2,Nativity Facade,iberia_events/ip4_monument_events.txt,on_building_built,any,keep,Generic; judged with its batch,
 sagrada_familia.3,Unfinished Masterpiece,iberia_events/ip4_monument_events.txt,on_building_built,any,keep,Generic; judged with its batch,
 sagrada_familia.4,"The End, for Now",iberia_events/ip4_monument_events.txt,entry je_sagrada_familia,any,follows the entry,Only je_sagrada_familia can fire it. Entry inventory: keep,
@@ -1260,9 +1260,9 @@ two_spains.2,The Most Exalted,iberia_events/two_spains_events.txt,entry je_the_t
 two_spains.3,The Spirit of Don Carlos,iberia_events/two_spains_events.txt,entry je_the_two_spains,any,follows the entry,Only je_the_two_spains can fire it. Entry inventory: disable,
 two_spains.4,The Glorious Revolution,iberia_events/two_spains_events.txt,"coup_monthly_events; entry je_ip4_coup; diplomatic action orchestrate_coup; character action arrange_accident, exile_character, retire_commander",any,keep,Generic; judged with its batch,
 two_spains.41,The Glorious Revolution,iberia_events/two_spains_events.txt,,,already off,Nothing fires it (a test or leftover),
-vernacular_events.1,On the Status of the Regional Tongues,iberia_events/vernacular_events.txt,entry je_vernacular_policy,any,follows the entry,Only je_vernacular_policy can fire it. Entry inventory: keep,
-vernacular_events.2,"In …, One Speaks …",iberia_events/vernacular_events.txt,entry je_vernacular_policy,any,follows the entry,Only je_vernacular_policy can fire it. Entry inventory: keep,
-vernacular_events.3,A Realm of Many Tongues,iberia_events/vernacular_events.txt,entry je_vernacular_policy,any,follows the entry,Only je_vernacular_policy can fire it. Entry inventory: keep,
+vernacular_events.1,On the Status of the Regional Tongues,iberia_events/vernacular_events.txt,entry je_vernacular_policy,any,already off,Entry closed: je_vernacular_policy,
+vernacular_events.2,"In …, One Speaks …",iberia_events/vernacular_events.txt,entry je_vernacular_policy,any,already off,Entry closed: je_vernacular_policy,
+vernacular_events.3,A Realm of Many Tongues,iberia_events/vernacular_events.txt,entry je_vernacular_policy,any,already off,Entry closed: je_vernacular_policy,
 ig_leaders.1,The Gamble: Success,ig_leaders.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 ig_leaders.2,The Gamble: Failure,ig_leaders.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 ig_leaders.3,The Grand Plan Pays Off,ig_leaders.txt,elections_monthly_events,any,keep,Generic; judged with its batch,
@@ -1863,7 +1863,7 @@ obligation_events.3,"Feared, but Not Loved",obligation_events.txt,on_yearly_even
 obligation_events.4,A Kinder Image,obligation_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 obligation_events.5,… Talent,obligation_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 obligation_events.6,A … in Demand,obligation_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
-oil_rush.1,Oil!,oil_rush_events.txt,on_resource_discovered,,keep,Generic; judged with its batch,
+oil_rush.1,Oil!,oil_rush_events.txt,on_resource_discovered,,keep,Not for the fields of 1946 (te_late_start_old_finds); a field found in play still brings it,
 oil_rush.2,Oil Rush Subsides,oil_rush_events.txt,on_resource_discovered,any,keep,Generic; judged with its batch,
 oil_rush.3,Wild Wells,oil_rush_events.txt,on_yearly_pulse_state,,keep,Generic; judged with its batch,
 oil_rush.4,The … Pipeline,oil_rush_events.txt,on_yearly_pulse_state,,keep,Generic; judged with its batch,
@@ -2320,7 +2320,7 @@ production_tech_events.501,Railroad Boom,tech_events/production_tech_events.txt,
 production_tech_events.600,The Mechanization of Farming,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,"Marks the first use of a technology. The 1946 countries start with theirs researched, so this fires as news for decades-old things, one after another",pool: close tech_monthly_events
 production_tech_events.601,The Atmospheric Engine,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,Atmospheric engines in the mines,pool: close tech_monthly_events
 production_tech_events.700,The Engines of Progress,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,Steam engines become an industry,pool: close tech_monthly_events
-rubber_events.1,Rubber Rush,tech_events/rubber_events.txt,on_resource_discovered,,keep,Generic; judged with its batch,
+rubber_events.1,Rubber Rush,tech_events/rubber_events.txt,on_resource_discovered,,keep,Not for the plantations of 1946 (te_late_start_old_finds); a find in play still brings it,
 rubber_events.2,,tech_events/rubber_events.txt,on_resource_discovered,,keep,Generic; judged with its batch,
 dan_society_tech_events.1,Filing Cabinets,tech_events/society_tech_events.txt,tech_monthly_events,,disable,Filing cabinets reach the civil service,pool: close tech_monthly_events
 dt_society_events.1,The Philosophy Department,tech_events/society_tech_events.txt,tech_monthly_events,any,disable,"Marks the first use of a technology. The 1946 countries start with theirs researched, so this fires as news for decades-old things, one after another",pool: close tech_monthly_events

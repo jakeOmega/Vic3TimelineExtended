@@ -232,6 +232,7 @@ Several of the main mod's systems open with a history behind them.
 | Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands |
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
+| State and Revolution | The Soviet Union, Mongolia, Yugoslavia, Albania and Communist China have the entry from the first day; the last three have Social Revolution too |
 | Culture merges | The American, German, Italian and French merges are complete |
 | Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free |
 
