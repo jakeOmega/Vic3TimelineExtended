@@ -15,6 +15,7 @@ PARTS = {
     "buttons": "common/scripted_buttons",
     "bars": "common/scripted_progress_bars",
     "people": "common/character_templates",
+    "roles": "common/character_roles",
 }
 
 
@@ -84,6 +85,8 @@ class AmericasTest(unittest.TestCase):
             used |= {entry, f"{entry}_reason"}
         for modifier in names(self.text["modifiers"]):
             used |= {modifier, f"{modifier}_desc"}
+        for role in names(self.text["roles"]):
+            used |= {role, f"{role}_title"}
         self.assertEqual(set(), used - set(self.loc))
         self.assertEqual(set(), set(self.loc) - used)
 
@@ -97,6 +100,7 @@ class AmericasTest(unittest.TestCase):
         self.assertEqual(set(), set(re.findall(r"(?:has_modifier|NAME) = (te_amer46_\w+)", self.all)) - defined["modifiers"] - {"te_amer46_fear", "te_amer46_majority"})
         self.assertEqual(defined["entries"], set(re.findall(r"JE = (je_te_amer46_\w+)", self.all)))
         self.assertEqual(defined["buttons"], set(re.findall(r"scripted_button = (\w+)", self.text["entries"])))
+        self.assertEqual(defined["roles"], set(re.findall(r"add_character_role = (\w+)", self.all)))
         self.assertEqual(defined["bars"], set(re.findall(r"scripted_progress_bar = (\w+)", self.text["entries"])))
 
     def test_every_person_named_is_defined(self):
@@ -129,6 +133,28 @@ class AmericasTest(unittest.TestCase):
         for name, body in self.events.items():
             for who in re.findall(r"te_amer46_(?:dies|goes_abroad) = \{ WHO = (\w+)", body):
                 self.assertIn(f"has_template = {who}", block(body, "\n\ttrigger = {"), name)
+
+    def test_mccarthy_comes_and_goes(self):
+        """An agitator after Wheeling unless the president answers, who leaves with the Senate's vote or with the scare."""
+        him = "has_template = te_amer46_USA_joseph_mccarthy"
+        options = re.findall(r"^\toption = \{(.*?)^\t\}", self.events["te_amer46.47"], re.M | re.S)
+        self.assertEqual([True, False, True], ["te_amer46_mccarthy_rises = yes" in o for o in options])
+        for name in ("te_amer46.50", "te_amer46.51"):
+            self.assertIn(him, block(self.events[name], "\n\ttrigger = {"), "he may be dead or abroad")
+        self.assertEqual(2, self.events["te_amer46.51"].count("te_amer46_mccarthy_leaves = yes"))
+        month = block(self.text["effects"], "\nte_amer46_fear_month = {")
+        self.assertIn("te_amer46_mccarthy_leaves = yes", month[month.index("te_ecw_forget"):], "nobody is left behind when the entry ends")
+        self.assertIn("is_agitator = yes", block(self.text["people"], "te_amer46_USA_joseph_mccarthy = {"))
+
+    def test_mccarthy_leads_no_interest_group(self):
+        """The engine picks leaders among those in the country, real people first."""
+        role = "character_role_te_amer46_senator"
+        self.assertIn("can_be_interest_group_leader = no", block(self.text["roles"], f"{role} = {{"))
+        self.assertIn(f"add_character_role = {role}", block(self.text["effects"], "te_amer46_mccarthy_rises = {"))
+        hook = "te_may_be_given_leadership"
+        path = "common/scripted_triggers/te_start_date_triggers.txt"
+        self.assertIn(f"NOT = {{ has_role = {role} }}", block((MOD / path).read_text(encoding="utf-8-sig"), f"\n{hook} = {{"))
+        self.assertIn("always = yes", block((MOD.parent.parent / path).read_text(encoding="utf-8-sig"), f"\n{hook} = {{"))
 
     # ---- The two figures that run by the month ----
 

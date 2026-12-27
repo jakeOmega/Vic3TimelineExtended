@@ -3750,5 +3750,33 @@
  "te_amer46_yalu_bombed_desc": {
   "en": "Our bombers are hitting bases inside China.",
   "ja": "我が爆撃機は中国領内の基地を攻撃しています。"
+ },
+ "te_amer46_tt_mc_rises": {
+  "en": "Senator McCarthy becomes an [concept_agitator].",
+  "ja": "マッカーシー上院議員が[concept_agitator]になります。"
+ },
+ "te_amer46_tt_mc_answered": {
+  "en": "Senator McCarthy doesn't become an [concept_agitator].",
+  "ja": "マッカーシー上院議員は[concept_agitator]になりません。"
+ },
+ "te_amer46_tt_mc_leaves": {
+  "en": "Senator McCarthy is no longer an [concept_agitator].",
+  "ja": "マッカーシー上院議員は[concept_agitator]ではなくなります。"
+ },
+ "te_amer46_name_joseph": {
+  "en": "Joseph",
+  "ja": "ジョセフ"
+ },
+ "te_amer46_name_mccarthy": {
+  "en": "McCarthy",
+  "ja": "マッカーシー"
+ },
+ "character_role_te_amer46_senator": {
+  "en": "Senator",
+  "ja": "上院議員"
+ },
+ "character_role_te_amer46_senator_title": {
+  "en": "Senator",
+  "ja": "上院議員"
  }
 }

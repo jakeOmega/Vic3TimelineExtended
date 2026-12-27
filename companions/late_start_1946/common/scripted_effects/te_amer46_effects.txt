@@ -8,7 +8,9 @@
 #   te_amer46_cub           1 Chibás is dead, 2 he lived, 3 Batista rules, 4 Batista was stopped or bought
 #   te_amer46_gua           1 Árbenz has the army, 2 Arana has the cabinet, 3 to 5 which reform; _gua_plan 1 a plan, 2 it runs, 3 dropped,
 #                        4 it failed
-#   te_amer46_fear          0 to 100, the Red Scare, from the loyalty order until the entry ends; _mccarthy 1 to 4
+#   te_amer46_fear          0 to 100, the Red Scare, from the loyalty order until the entry ends
+#   te_amer46_mccarthy      1 he is an agitator, 2 the president answered him and nobody followed him, 3 the hearings are on the air,
+#                        4 the Senate has condemned him, or he died or went abroad first
 #   te_amer46_program       0 to 4, the measures of Britain's government of 1945
 #   te_amer46_majority      0 to 100, what is left of the French government's majority; _crises, how many have fallen
 #   te_amer46_degaulle      1 he left, 2 he stayed, 3 he is president; _pcf 1 the Communists are out, 2 they stayed
@@ -191,6 +193,32 @@ te_amer46_fear_falls = {
 	}
 }
 
+# Scope: the United States, once. The role keeps him from leading an interest group (common/character_roles/te_amer46_roles.txt)
+te_amer46_mccarthy_rises = {
+	custom_tooltip = {
+		text = te_amer46_tt_mc_rises
+		set_global_variable = { name = te_amer46_mccarthy value = 1 }
+		create_character = {
+			template = te_amer46_USA_joseph_mccarthy
+			on_created = { add_character_role = character_role_te_amer46_senator }
+		}
+		set_global_variable = te_amer46_mccarthy_came
+	}
+}
+
+# Any scope. Wherever he is: a civil war may have put him in the other America. He goes unseen, as those who leave office do
+te_amer46_mccarthy_leaves = {
+	custom_tooltip = {
+		text = te_amer46_tt_mc_leaves
+		set_global_variable = { name = te_amer46_mccarthy value = 4 }
+		every_character = {
+			limit = { has_template = te_amer46_USA_joseph_mccarthy }
+			kill_character = { hidden = yes }
+		}
+		set_global_variable = { name = te_amer46_mccarthy_went value = 0 }
+	}
+}
+
 # Any scope, each month: a point toward where the news would have it, the bar, and what a great fear does
 te_amer46_fear_month = {
 	if = {
@@ -199,6 +227,17 @@ te_amer46_fear_month = {
 			c:USA ?= { has_journal_entry = je_te_amer46_red_scare }
 		}
 		c:USA = {
+			# He died or was sent abroad before the Senate got to him
+			if = {
+				limit = {
+					OR = {
+						global_var:te_amer46_mccarthy ?= 1
+						global_var:te_amer46_mccarthy ?= 3
+					}
+					NOT = { any_scope_character = { has_template = te_amer46_USA_joseph_mccarthy } }
+				}
+				set_global_variable = { name = te_amer46_mccarthy value = 4 }
+			}
 			set_global_variable = { name = te_amer46_fear_target value = te_amer46_fear_heads_for }
 			if = {
 				limit = { global_var:te_amer46_fear < global_var:te_amer46_fear_target }
@@ -226,6 +265,10 @@ te_amer46_fear_month = {
 	else_if = {
 		limit = { has_global_variable = te_amer46_fear }
 		te_ecw_forget = { NAME = te_amer46_fear }
+		if = {
+			limit = { any_character = { has_template = te_amer46_USA_joseph_mccarthy } }
+			te_amer46_mccarthy_leaves = yes
+		}
 		c:USA ?= { te_ecw_drop_modifier = { NAME = te_amer46_great_fear } }
 	}
 }
@@ -353,6 +396,45 @@ te_amer46_self_checks = {
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK OK late_start_amer46_exile date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	# McCarthy is an agitator and can't lead an interest group
+	if = {
+		limit = { has_global_variable = te_amer46_mccarthy_came }
+		remove_global_variable = te_amer46_mccarthy_came
+		if = {
+			limit = {
+				c:USA ?= {
+					any_scope_character = {
+						has_template = te_amer46_USA_joseph_mccarthy
+						has_role_of_type = agitator
+						has_role = character_role_te_amer46_senator
+						is_interest_group_leader = no
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_amer46_mccarthy date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_amer46_mccarthy (he should be an agitator with a seat in the Senate, and lead no group) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	# A month after he leaves he is nowhere. The count skips the pulse that may have taken him
+	if = {
+		limit = { has_global_variable = te_amer46_mccarthy_went }
+		if = {
+			limit = { global_var:te_amer46_mccarthy_went = 0 }
+			set_global_variable = { name = te_amer46_mccarthy_went value = 1 }
+		}
+		else = {
+			remove_global_variable = te_amer46_mccarthy_went
+			if = {
+				limit = { any_character = { has_template = te_amer46_USA_joseph_mccarthy } }
+				debug_log = "TE_SELF_CHECK BROKEN late_start_amer46_mccarthy_gone (he is still somewhere) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK late_start_amer46_mccarthy_gone date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
 		}
 	}
 	# A leader made by create_character holds the office

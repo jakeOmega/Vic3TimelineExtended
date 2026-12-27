@@ -1,4 +1,5 @@
 ﻿# People who take office in the te_amer46 events and aren't in the country on January 1, 1946. te_amer46_seats_new makes them.
+# The last one takes no office: te_amer46_mccarthy_rises makes him an agitator.
 
 # Eduardo Lonardi led the rising of September 1955
 te_amer46_ARG_eduardo_lonardi = {
@@ -76,4 +77,19 @@ te_amer46_FRA_felix_gouin = {
 	ideology = ideology_reformer
 	home_region = STATE_PROVENCE
 	traits = { compliant experienced_political_operator }
+}
+
+# Joseph McCarthy senator for Wisconsin from 1947 until his death on May 2, 1957
+te_amer46_USA_joseph_mccarthy = {
+	first_name = te_amer46_name_joseph
+	last_name = te_amer46_name_mccarthy
+	historical = yes
+	birth_date = 1908.11.14
+	is_agitator = yes
+	culture = cu:cm_american
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_authoritarian
+	home_region = STATE_WISCONSIN
+	traits = { reckless demagogue }
 }
