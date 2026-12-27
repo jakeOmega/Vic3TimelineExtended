@@ -353,6 +353,7 @@ KEEP_IN_LIST = {
 # Where the rest land. Listing them would cost a section's filter a comparison each and
 # show nothing.
 NOT_ON_COUNTRY = {
+    "te_infantry_short_modifier": "the general of an army under its infantry minimum, a character",
     "te_cr_prophet_renown": "the prophet, a character",
     "banking_*": "je_banking_cycle", "cooperative_*": "je_banking_cycle",
     "planning_*": "je_banking_cycle",

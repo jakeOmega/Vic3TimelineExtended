@@ -10,6 +10,8 @@
 #      held only the borrow / lending settings and the two gates were plain IsArmy (re-read 2026-11-11)
 #   3. the Raise Conscripts and Mobilize icons are not disabled by IsValid(...) (two `enabled` lines removed)
 #   4. the name-units-after-state buttons read STATE_NAME: vanilla's STATE key doesn't exist (#635)
+#   5. army unit list: te_army_infantry_rules above the unit groups, the two infantry shares an army is held to
+#      (te_infantry_minimum_widgets.gui)
 @panel_width_minus_30 = 510
 @panel_width_minus_20 = 520
 @panel_width_minus_10 = 530			# used to be 450
@@ -2848,6 +2850,11 @@ types military_formation_panel_types
 					fleet_formation_entry = {}
 				}
 			}
+		}
+
+		te_army_infantry_rules = {
+			visible = "[And(MilitaryFormation.IsArmy, GreaterThan_int32(MilitaryFormation.GetNumCombatUnits, '(int32)0'))]"
+			parentanchor = hcenter
 		}
 
 		dynamicgridbox = {

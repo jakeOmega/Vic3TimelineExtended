@@ -1,0 +1,19 @@
+﻿# ============================================================================
+# MILITARY: an army under its infantry minimum
+# ============================================================================
+# Vanilla's low_organization_idle pattern: an army scope, a line in the
+# briefcase, a click that opens the army. `valid` runs on drawn frames, so it
+# reads the variable the monthly pass leaves (apply_combined_arms_bonuses) and
+# counts nothing. Text keys: te_notifications_l_english.yml.
+te_infantry_short_alert = {
+	texture = "gfx/interface/icons/alert_icons/organization_alert.dds"
+	script_context = player_military_formation
+
+	valid = {
+		has_variable = te_infantry_short
+	}
+
+	type = angry_important_action
+	color = yellow
+	open_panel = military_formation
+}
