@@ -281,6 +281,20 @@ class FieldTraitTest(unittest.TestCase):
             self.assertIn(f"${kind}$", LOC[f"te_lum_field_gives_{name}"])
 
 
+class OursListTest(unittest.TestCase):
+    def test_the_list_folds_and_its_header_still_says_who_is_leaving(self):
+        gui = (ROOT / "gui/te_luminaries.gui").read_text(encoding="utf-8-sig")
+        header = gui.index('text = "te_lum_ours_header"')
+        fold = gui.index("Not( GetVariableSystem.Exists('te_lum_ours_closed') )", header)
+        listed = gui.index("datamodel = \"[Country.MakeScope.GetList('te_lum_mine')]\"")
+        window = gui.index("GetVariableSystem.Set('te_popup', 'luminaries')")
+        self.assertLess(fold, listed)
+        self.assertLess(listed, window)
+        between = gui[gui.rindex("flowcontainer = {", 0, fold):gui.index("### Never for an observer", listed)]
+        self.assertEqual(between.count("{"), between.count("}"))
+        self.assertIn("te_lum_ours_leaving_line", LOC["te_lum_ours_header"])
+
+
 class PublicStandTest(unittest.TestCase):
     EVENTS = script("events/te_lum_stand_events.txt")
 

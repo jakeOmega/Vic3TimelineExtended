@@ -107,6 +107,9 @@ Explorers (job 31), aviators (32) and astronauts (33), role `character_role_te_p
 is `te_lum_b_pio`, laid as `te_lum_pioneers`, 1% a point. Each astronaut adds +3% Space Race progress for life
 (`te_lum_astronauts`). They have no field term, and ties to home count 40, so only bad treatment loses one.
 
+**The list of ours** folds away under its header (`te_lum_ours_closed`, open until closed), which still gives their number
+and says when one is leaving.
+
 **The overview** names the deeds open to the country (`te_lum_deed_*`), which repeat the `is_shown` of vanilla's
 expedition decisions: check them when vanilla changes those.
 

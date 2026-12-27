@@ -562,9 +562,29 @@ types te_luminaries_types
 					}
 				}
 			}
+			### Ours: open until closed (te_lum_ours_closed), so a country with many can fold them away.
 			te_nation_subheader = {
+				visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_lum_mine') )]"
 				blockoverride "subheader_text" {
 					text = "te_lum_ours"
+				}
+			}
+			section_header_button = {
+				visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_lum_mine') ) )]"
+				blockoverride "layout" {
+					size = { 480 34 }
+				}
+				blockoverride "left_text" {
+					text = "te_lum_ours_header"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('te_lum_ours_closed')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[GetVariableSystem.Exists('te_lum_ours_closed')]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[Not(GetVariableSystem.Exists('te_lum_ours_closed'))]"
 				}
 			}
 			te_nation_row = {
@@ -572,83 +592,89 @@ types te_luminaries_types
 				text = "te_lum_none"
 			}
 			flowcontainer = {
-				using = te_own_country_only
+				visible = "[Not( GetVariableSystem.Exists('te_lum_ours_closed') )]"
 				direction = vertical
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_lum_all_kinds'), '(CFixedPoint)1' )]"
-					direction = horizontal
-					spacing = 6
-					margin_bottom = 4
-					textbox = {
-						size = { 126 28 }
-						align = left|nobaseline
-						using = te_nation_fontsize_row
-						text = "te_lum_sort_by"
-					}
-					te_lum_view_button = {
-						blockoverride "view_size" {
-							size = { 110 28 }
+					using = te_own_country_only
+					direction = vertical
+					ignoreinvisible = yes
+
+					flowcontainer = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_lum_all_kinds'), '(CFixedPoint)1' )]"
+						direction = horizontal
+						spacing = 6
+						margin_bottom = 4
+						textbox = {
+							size = { 126 28 }
+							align = left|nobaseline
+							using = te_nation_fontsize_row
+							text = "te_lum_sort_by"
 						}
-						blockoverride "view_datacontext" {
-							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 110 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)1' )]"
+								tooltip = "[Concatenate( Localize('te_lum_sort_risk_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_sort_risk"
+							}
 						}
-						blockoverride "view_click" {
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
-							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)1' )]"
-							tooltip = "[Concatenate( Localize('te_lum_sort_risk_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End ) )]"
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 110 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)2' )]"
+								tooltip = "[Concatenate( Localize('te_lum_sort_kind_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_sort_kind"
+							}
 						}
-						blockoverride "view_text" {
-							text = "te_lum_sort_risk"
-						}
-					}
-					te_lum_view_button = {
-						blockoverride "view_size" {
-							size = { 110 28 }
-						}
-						blockoverride "view_datacontext" {
-							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
-						}
-						blockoverride "view_click" {
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
-							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)2' )]"
-							tooltip = "[Concatenate( Localize('te_lum_sort_kind_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End ) )]"
-						}
-						blockoverride "view_text" {
-							text = "te_lum_sort_kind"
-						}
-					}
-					te_lum_view_button = {
-						blockoverride "view_size" {
-							size = { 110 28 }
-						}
-						blockoverride "view_datacontext" {
-							datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
-						}
-						blockoverride "view_click" {
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
-							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)3' )]"
-							tooltip = "[Concatenate( Localize('te_lum_sort_new_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End ) )]"
-						}
-						blockoverride "view_text" {
-							text = "te_lum_sort_new"
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 110 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_msort_now'), '(CFixedPoint)3' )]"
+								tooltip = "[Concatenate( Localize('te_lum_sort_new_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_sort_new"
+							}
 						}
 					}
 				}
-			}
-			flowcontainer = {
-				datamodel = "[Country.MakeScope.GetList('te_lum_mine')]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 6
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_lum_mine')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
 
-				item = {
-					te_lum_card = {
-						datacontext = "[Scope.GetCharacter]"
+					item = {
+						te_lum_card = {
+							datacontext = "[Scope.GetCharacter]"
+						}
 					}
 				}
 			}
