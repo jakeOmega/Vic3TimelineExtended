@@ -9118,7 +9118,7 @@ te_rb_cohesion = {
 	political_movement_radicalism_add = -0.10
 }
 # Regional Blocs, slice c3c: an Entitled bloc's Caucus blocks reforms in the legislature (country, te_rb_drag_refresh,
-# x the sum of its Entitled blocs' Caucus strengths over 100). Figure: te_rb_ent_law (test_rb_effects_card.py).
+# x the sum of its blocs' Caucus strengths over 100 times their Entitlement). Figure: te_rb_ent_law (test_rb_effects_card.py).
 te_rb_entitled_caucus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_law_enactment_success_add = -0.05

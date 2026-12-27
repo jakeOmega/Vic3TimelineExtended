@@ -735,9 +735,9 @@ te_pa_org.10 = {
 					te_pa_org_talks_counterable = yes
 				}
 				te_pa_org_talks_counter = { A = 1 }
-				# The privileges spec § 8.2: an overmighty organization will refuse it (te_pa_org_talks_answer_value).
+				# The privileges spec § 8.2: the more Entitled, the less it is worth to it (te_pa_org_talks_answer_value).
 				if = {
-					limit = { te_pa_pv_overmighty = yes }
+					limit = { te_pa_pv_entitle_value > 0 }
 					custom_tooltip = te_pa_pv_om_talks_tt
 				}
 			}
@@ -927,9 +927,9 @@ te_pa_org.11 = {
 					te_pa_org_talks_counterable = yes
 				}
 				te_pa_org_talks_counter = { A = 1 }
-				# The privileges spec § 8.2: an overmighty organization will refuse it (te_pa_org_talks_answer_value).
+				# The privileges spec § 8.2: the more Entitled, the less it is worth to it (te_pa_org_talks_answer_value).
 				if = {
-					limit = { te_pa_pv_overmighty = yes }
+					limit = { te_pa_pv_entitle_value > 0 }
 					custom_tooltip = te_pa_pv_om_talks_tt
 				}
 			}

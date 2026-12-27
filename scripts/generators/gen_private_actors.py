@@ -4767,7 +4767,7 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
 
 
 def _od_far_blocks(plan: Plan, laws: dict) -> list:
-    """The privileges spec § 8.2: past the overmighty line an organization's Demand on a breadth ladder its type has a
+    """The privileges spec § 8.2: from te_pa_pv_line of Entitlement an organization's Demand on a breadth ladder its type has a
     way on is the ladder's far end, not the next rung (od_far_candidates). Each (ideology, group, way)'s value, and
     te_pa_gen_od_far, which reads the one for the group its Demand is in."""
     blocks = []
@@ -4776,7 +4776,7 @@ def _od_far_blocks(plan: Plan, laws: dict) -> list:
     for n, key, _law in org_demand_laws(plan):
         by_group.setdefault((plan.od_groups or {}).get(key), []).append(n)
     lines = _comment(
-        "Scope: a political movement, an organization. The privileges spec § 8.2: past the overmighty line, where its "
+        "Scope: a political movement, an organization. The privileges spec § 8.2: from te_pa_pv_line of Entitlement, where its "
         "Demand (te_pa_org_demand) is a law of a breadth ladder its type has a way on (ORG_DEMAND_LADDERS), the "
         "ladder's farthest law its way that its ideology does not oppose and its country could move to, by number in "
         "ORG_DEMAND_LAWS; 0 otherwise (te_pa_orgv_turn keeps its Demand then). The ideology is read as "
@@ -7150,6 +7150,12 @@ def render_pv_values(plan: Plan) -> str:
               *_pv_by_kind(lambda k: [f"if = {{ limit = {{ has_variable = {g.var} }} add = {g.weight} }}"
                                       for g in priv(k)]),
               "}"]
+    lines += _comment("Actor scope. Its liabilities' weights, imposed or agreed: each takes off part of its Entitlement "
+                      "(te_pa_pv_entitle_value; the owner, 2026-12-27).")
+    lines += ["te_pa_gen_pv_liab_w = {",
+              *_pv_by_kind(lambda k: [f"if = {{ limit = {{ has_variable = {g.var} }} add = {g.weight} }}"
+                                      for g in liab(k)]),
+              "}"]
     lines += ["te_pa_gen_pv_held_n = {",
               *_pv_by_kind(lambda k: [f"if = {{ limit = {{ has_variable = {g.var} }} add = 1 }}"
                                       for g in cfg.PV_GRANTS if g.kind == k]),
@@ -7182,6 +7188,11 @@ PV_PICKER_CURVES = (
      "te_pa_gen_pvp_b"),
     ("bmil", "common/script_values/te_pa_org_values.txt", "te_pa_ml_burden_value", "te_pa_gen_pv_burden_value",
      "te_pa_gen_pvp_b"),
+    # Entitlement with one more privilege (ent), and with one more liability, imposed or agreed (entl)
+    ("ent", "common/script_values/te_pa_pv_values.txt", "te_pa_pv_entitle_value", "te_pa_gen_pv_entr_value",
+     "te_pa_gen_pvp_e"),
+    ("entl", "common/script_values/te_pa_pv_values.txt", "te_pa_pv_entitle_value", "te_pa_gen_pv_liab_w",
+     "te_pa_gen_pvp_lw"),
 )
 PV_PICKER_PREAMBLE = """\
 # The grant picker (private_actors_config.PV_PICKER; docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md § 6):
@@ -7218,8 +7229,7 @@ def render_pv_picker_values(root: Path = ROOT) -> str:
     for n in (1, 2):
         lines += [f"te_pa_gen_pvp_e_p{n} = {{ value = te_pa_gen_pv_entr_value add = {n} }}",
                   f"te_pa_gen_pvp_b_p{n} = {{ value = te_pa_gen_pv_burden_value add = {n} }}",
-                  # Entitlement with it (te_pa_pv_entitle_value: Entrenchment x size), which the Entitled row reads
-                  f"te_pa_gen_pvp_ent_p{n} = {{ value = te_pa_gen_pvp_e_p{n} multiply = te_pa_pv_size_factor_value }}"]
+                  f"te_pa_gen_pvp_lw_p{n} = {{ value = te_pa_gen_pv_liab_w add = {n} }}"]
     for stem, rel, value, given, shifted in PV_PICKER_CURVES:
         body = _source_block(root, rel, value)
         for n in (1, 2):
@@ -7255,8 +7265,9 @@ def render_pv_picker_values(root: Path = ROOT) -> str:
               _pvr("imp_appr", "te_pa_sa_backers_pts"),
               _pvr("e", "te_pa_gen_pv_entr_value"), _pvr("b", "te_pa_gen_pv_burden_value"),
               _pvr("bd_entr", "te_pa_bd_entr_value"), _pvr("rest", "te_pa_fv_rest_value"),
-              _pvr("bgriev", "te_pa_pv_burden_griev_value"), _pvr("bmil", "te_pa_ml_burden_value")]
-    for stem in ("e", "b", "ent", "bd_entr", "rest", "bgriev", "bmil"):
+              _pvr("bgriev", "te_pa_pv_burden_griev_value"), _pvr("bmil", "te_pa_ml_burden_value"),
+              _pvr("ent", "te_pa_pv_entitle_value")]
+    for stem in ("e", "b", "ent", "entl", "bd_entr", "rest", "bgriev", "bmil"):
         lines += [_pvr(f"{stem}_p{n}", f"te_pa_gen_pvp_{stem}_p{n}") for n in (1, 2)]
     for g in cfg.PV_GRANTS:
         lines += [_pvr(f"upk_{g.id}_{axis}", f"te_pa_gen_pv_upk_{g.id}_{axis}") for axis in _pv_axes(g)]
@@ -7426,8 +7437,7 @@ def _pv_any(terms: list) -> str:
     return out
 
 
-# The hover on a privilege's "past the line" row, by kind: what an actor past te_pa_pv_line does (a firm's and an
-# organization's overmighty turn, a bloc's Entitled).
+# The hover on a grant's Entitlement row, by kind: what it is and what it does.
 PV_OVER_TT = {"firm": "te_pa_pv_card_om_tt", "org": "te_pa_pv_card_om_org_tt", "ca": "te_pa_pv_card_om_org_tt",
               "bloc": "te_rb_pv_card_om_tt", "crim": "te_crim_pv_card_om_tt"}
 
@@ -7475,10 +7485,7 @@ def _pv_section(g, pick) -> list:
         off += _pv_row("te_pa_pvg_l_entr", f"te_pa_pvgen_w{g.weight}_entr_v", f"te_pa_pvgen_{g.id}_entr_tt", indent=j)
         if firm:
             off += _pv_row("te_pa_pvg_l_bold", f"te_pa_pvgen_w{g.weight}_bold_v", "te_pa_pvg_bold_tt", indent=j)
-        off += _pv_row("te_pa_pvg_l_over", "te_pa_pvg_over_v", PV_OVER_TT[g.kind],
-                       visible="GreaterThanOrEqualTo_CFixedPoint( "
-                               f"{_sv(f'te_pa_gen_pvr_ent_p{g.weight}')}, "
-                               "GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )", indent=j)
+        off += _pv_row("te_pa_pvg_l_over", f"te_pa_pvgen_w{g.weight}_ent_v", PV_OVER_TT[g.kind], indent=j)
         off += _pv_row("te_pa_pvg_l_rv_later", f"te_pa_pvgen_{g.id}_rv_v", f"te_pa_pvgen_{g.id}_rv_tt", indent=j)
         off += _pv_hand_rows(g, pick.age_rows, j)
         off += [f"{j}te_pa_pv_buttons = {{", f'{j}\tblockoverride "buttons" {{']
@@ -7498,6 +7505,9 @@ def _pv_section(g, pick) -> list:
                        {"bloc": "te_rb_pvg_liab_ages_tt", "crim": "te_crim_pvg_liab_ages_tt"}.get(
                            g.kind, "te_pa_pvg_liab_ages_tt"), kind="te_pa_pv_brow",
                        indent=b)
+        # what it takes off the actor's Entitlement in either mode, while there is any to take
+        off += _pv_row("te_pa_pvg_l_over", f"te_pa_pvgen_w{g.weight}_entl_v", PV_OVER_TT[g.kind],
+                       visible=_gt0(_sv("te_pa_gen_pvr_ent")), kind="te_pa_pv_brow", indent=b)
         off += _pv_hand_rows(g, pick.age_rows, b, kind="te_pa_pv_brow")
         off += [f"{j}\t}}", f"{j}}}"]
         off += [f"{j}te_pa_pv_columns = {{", f'{j}\tblockoverride "columns" {{']
@@ -7868,12 +7878,16 @@ def pv_picker_loc_entries() -> dict:
     for w in (1, 2):
         if w in priv:
             put(f"te_pa_pvgen_w{w}_entr_v", f"#v [{_sv('te_pa_gen_pvr_e')}|1]#! → #v [{_sv(f'te_pa_gen_pvr_e_p{w}')}|1]#!")
+            put(f"te_pa_pvgen_w{w}_ent_v",
+                f"#v [{_sv('te_pa_gen_pvr_ent')}|%0]#! → #v [{_sv(f'te_pa_gen_pvr_ent_p{w}')}|%0]#!")
         if w in firm_priv:
             put(f"te_pa_pvgen_w{w}_bold_v", f"[{_sv('te_pa_gen_pvr_bd_entr')}|=-0] → [{_sv(f'te_pa_gen_pvr_bd_entr_p{w}')}|=-0]")
         if w in priv:
             put(f"te_pa_pvgen_w{w}_rest_v", f"#v [{_sv('te_pa_gen_pvr_rest')}|0]#! → #v [{_sv(f'te_pa_gen_pvr_rest_p{w}')}|0]#!")
         if w in liab:
             put(f"te_pa_pvgen_w{w}_burden_v", f"#v [{_sv('te_pa_gen_pvr_b')}|0]#! → #v [{_sv(f'te_pa_gen_pvr_b_p{w}')}|0]#!")
+            put(f"te_pa_pvgen_w{w}_entl_v",
+                f"#v [{_sv('te_pa_gen_pvr_ent')}|%0]#! → #v [{_sv(f'te_pa_gen_pvr_entl_p{w}')}|%0]#!")
         if w in firm_liab:
             put(f"te_pa_pvgen_w{w}_bgriev_v", f"[{_sv('te_pa_gen_pvr_bgriev')}|=-1] → [{_sv(f'te_pa_gen_pvr_bgriev_p{w}')}|=-1]")
         if w in org_liab:
@@ -7950,7 +7964,7 @@ def render_pv_row_copy() -> list:
     its kind (_pv_kind_test), and a grant of the other kind is set to 0 unread (#2499): Public Funding's upkeep reads a
     political movement's support and is_being_suppressed, which a firm's sync evaluated on the company."""
     fields = [("te_pa_r_pv_e", "te_pa_gen_pv_entr_value"), ("te_pa_r_pv_b", "te_pa_gen_pv_burden_value"),
-              # Entitlement (Entrenchment x size), which the card's Entitled line reads, and the size it multiplies by
+              # Entitlement (0 to 1), which the card's line shows, and the size it multiplies by
               ("te_pa_r_pv_ent", "te_pa_pv_entitle_value"), ("te_pa_r_pv_sz", "te_pa_pv_size_factor_value"),
               ("te_pa_r_pv_n", "te_pa_gen_pv_held_n"), ("te_pa_r_pv_priv_n", "te_pa_gen_pv_priv_n"),
               # Favor's resting level (§ 5.4), which its row's Favor hover names

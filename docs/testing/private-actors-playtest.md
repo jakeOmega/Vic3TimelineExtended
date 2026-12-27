@@ -1127,14 +1127,16 @@ pledge", and § Politics at Home, "The pledge's journal entry").
 1377. **A stop.** Let the works' state change hands (release it, or lose it in a war): line 265 with the sum back, the
       Funds and the pool up by the unspent share, the headquarters' modifiers gone.
 
-### Entitlement counts size (items 1384 to 1386; 2026-12-16)
+### Entitlement is a share (items 1386 and 1409; 2026-12-27)
 
-The owner, 2026-12-16: a weak firm and one that dominates the economy should not act equally entitled. The Entitled line
-now reads Entitlement, Entrenchment times the actor's size (`te_pa_pv_entitle_value`; size `te_pa_pv_size_factor_value`,
-a firm's share of the country's building levels over 2%, an organization's support over 10%, held to 0.5-2).
+The owner, 2026-12-27: gradual rather than one line. Entitlement (`te_pa_pv_entitle_value`, 0 to 1) is Entrenchment, less
+half its liabilities' weights, times size, over 8.
 
-1386. **The AI.** In an AI country after a few decades, no firm or organization shows the Entitled line, and its largest
-      firms hold at most one weight-1 privilege each (the AI's cap is 3 divided by size).
+1386. **The AI.** In an AI country after a few decades, no firm or organization shows 50% Entitlement or more, and its
+      largest firms hold at most one weight-1 privilege each (the AI's cap is 3 divided by size).
+1409. **The movement a firm braves.** The support that stops a petition is a value saved inside a trigger. In debug.log's
+      errors nothing names `te_pa_want_brave`, and a firm at 50% Entitlement whose wanted law a movement of 10 to 30%
+      support and 25% activism opposes does petition, while one with no privileges doesn't.
 
 ### Who resents a grant, named (items 1391 to 1394; 2026-12-17)
 

@@ -695,18 +695,18 @@ te_pa_pv_can_unrsv_row = {
 }
 
 # ---------------------------------------------------------------------------
-# The overmighty line (§ 8; package 5)
+# Entitlement and what begins at its line (§ 8; package 5)
 # ---------------------------------------------------------------------------
 
-# Actor scope, a firm or an organization: past the overmighty line, its Entitlement (Entrenchment x size,
-# te_pa_pv_entitle_value) at te_pa_pv_line or more.
+# Actor scope: its Entitlement (te_pa_pv_entitle_value, 0 to 1) at te_pa_pv_line or more, where the effects that can't be
+# partial begin.
 te_pa_pv_overmighty = {
 	te_pa_pv_entitle_value >= te_pa_pv_line
 }
-# A firm past the line: the frame's firm-only effects (§ 8.1) test the kind first.
+# A firm with any Entitlement: the frame's firm-only effects (§ 8.1) test the kind first.
 te_pa_pv_om_firm = {
 	te_pa_is_ma = no
-	te_pa_pv_overmighty = yes
+	te_pa_pv_entitle_value > 0
 }
 
 # ---------------------------------------------------------------------------
