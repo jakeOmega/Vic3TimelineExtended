@@ -96,7 +96,7 @@ State the number the player will see, or the plain operation on it. Vanilla says
 | 50% faster | half again as fast |
 | 1 Cultural Pull, and Cultural Pull 5% higher | flat Cultural Pull, 5% more of it |
 
-**The game does the arithmetic, not the player** (owner, 2026-12-27). Never print a rule for working out a cost ("100, divided by our Reach into them"): print the result, and beside it any input the player can't look up elsewhere. In a diplomatic action's `custom_tooltip`, `[SCOPE.ScriptValue('x')|0]` reads a script value from the acting country, and the value may read `scope:target_country`, as vanilla's `upset_every_princely_state_variable_liberty_desire_tt` does. Print the same script value the effect charges, so the two can't differ (`ch_act_charm_pay_tt`).
+**The game does the arithmetic, not the player** (owner, 2026-12-27). Never print a rule for working out a cost ("100, divided by our Reach into them"): print the result, and beside it any input the player can't look up elsewhere. In a diplomatic action's `custom_tooltip`, `[SCOPE.ScriptValue('x')|0]` reads a script value from the acting country, and the value may read `scope:target_country`, as vanilla's `upset_every_princely_state_variable_liberty_desire_tt` does. Print the same script value the effect charges, so the two can't differ (`ch_act_charm_pay_tt`). In a treaty article, the amount and both countries are readable only beside the quantity field, so the figure goes there and not in `_effects_desc` (`docs/systems/mod_systems/treaties.md` § Negotiated Amounts).
 
 > **Before** (`ch_act_institute_pay_tt`): We spend Soft Power to open the institute: 100, divided by our Reach into them.
 > **After:** We spend 167 Soft Power to open the institute. The base cost is 100.
