@@ -67,7 +67,7 @@ def main() -> int:
     real = real_income()
     for date, countries in read(sys.argv[1:]).items():
         print(f"\n{date}\n{'':4}{'people':>8}{'gdp':>9}{'a head':>8}{'real':>7}{'off':>6}{'wealth':>8}{'sol':>6}"
-              f"{'poor':>6}{'middle':>7}{'rich':>6}{'idle':>6}{'peasants':>9}")
+              f"{'poor':>6}{'middle':>7}{'rich':>6}{'idle':>6}{'peasants':>9}{'prestige':>9}")
         us, us_real = countries.get("USA"), real["USA"][1]
         for tag, c in sorted(countries.items(), key=lambda entry: -entry[1].get("gdp", 0)):
             if not c.get("pop"):
@@ -76,7 +76,7 @@ def main() -> int:
             off = (head / (us["gdp"] / us["pop"])) / (real[tag][1] / us_real) if us and us.get("gdp") and tag in real else 0
             print(f"{tag:4}{c['pop'] / 1e6:7.1f}m{c.get('gdp', 0) / 1e6:8.1f}m{head:8.2f}{real.get(tag, (0, 0))[1]:7.0f}{off:6.2f}"
                   + "".join(f"{c.get(k, 0):{w}.1f}" for k, w in (("wealth", 8), ("sol", 6), ("poor", 6), ("middle", 7), ("rich", 6)))
-                  + f"{c.get('idle', 0):6.0%}{c.get('peasants', 0):9.0%}")
+                  + f"{c.get('idle', 0):6.0%}{c.get('peasants', 0):9.0%}{c.get('prestige', 0):9.0f}")
     for date, countries in read_markets(sys.argv[1:]).items():
         print(f"\nMarkets, {date}")
         for tag, c in countries.items():

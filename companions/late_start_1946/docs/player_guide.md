@@ -143,6 +143,14 @@ never for a revolt or where a pact, a guarantee or NATO already calls the partne
 From December 1950 NATO takes over the guarantees of Brussels for its members. Britain
 can also offer France an alliance against anyone, which is an ordinary defensive pact.
 
+### Standing in the world
+
+Three countries' prestige is adjusted for what economies, armies and fleets don't show.
+The Soviet Union has 25% more until January 1956, for the army that took Berlin. Britain
+has 10% less, which fades by January 1951, because it can't pay for its empire. Italy
+has 30% less, which fades by January 1956, because it lost the war. The United States
+opens far ahead of everyone, and the Soviet Union opens second and Britain third.
+
 ### War damage
 
 The states the war was fought over open with devastation: Okinawa at 60, the west

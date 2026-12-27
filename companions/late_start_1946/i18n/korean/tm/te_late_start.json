@@ -683,6 +683,14 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "ko": "1946년 3월부터 11월까지 약 65만 명의 독일인이 미국 점령 지구로, 40만 명이 소련 점령 지구로 떠납니다. 100만 명 이상이 남습니다."
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "ko": "패전국"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "ko": "이탈리아는 전쟁에서 지고 식민지를 잃었습니다. 다른 나라 정부들이 이탈리아를 다시 동등하게 대하기까지는 여러 해가 걸릴 것입니다."
+ },
  "te_late_start_dominican_republic": {
   "en": "Dominican Republic",
   "ko": "도미니카 공화국"
@@ -1019,6 +1027,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "ko": "1940년에 하와이 유권자 셋 중 둘이 주가 되기를 청했습니다. 푸에르토리코인 대부분은 자기 지사를 직접 뽑기를 원합니다."
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "ko": "베를린을 함락한 군대"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "ko": "소련은 독일군을 무너뜨렸고 베를린, 빈, 바르샤바에 군대를 두고 있습니다. 모스크바 없이는 유럽의 어떤 일도 해결할 수 없습니다."
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "ko": "책상으로 돌아온 직원들"
@@ -1222,6 +1238,14 @@
  "te_late_start_trieste_stays": {
   "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
   "ko": "트리에스테는 계속 우리의 통치 아래 남습니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다."
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "ko": "승리했지만 빈털터리"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "ko": "6년간의 전쟁으로 영국의 자금이 바닥났습니다. 다른 나라 정부들은 영국이 지키겠다고 약속한 모든 것의 비용을 감당할 수 없음을 알고 있습니다."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

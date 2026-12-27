@@ -683,6 +683,14 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "ru": "С марта по ноябрь 1946 года около 650 тыс. немцев уезжают в американскую зону и 400 тыс. — в советскую. Более миллиона остаются."
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "ru": "Побеждённая страна"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "ru": "Италия проиграла войну и потеряла колонии. Пройдут годы, прежде чем другие правительства снова станут обращаться с ней как с равной."
+ },
  "te_late_start_dominican_republic": {
   "en": "Dominican Republic",
   "ru": "Доминиканская Республика"
@@ -1019,6 +1027,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "ru": "В 1940 году двое из трёх гавайских избирателей просили сделать их штатом. Пуэрториканцы в большинстве хотят сами избирать своего губернатора."
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "ru": "Армия, взявшая Берлин"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "ru": "Советский Союз разгромил немецкую армию, и его войска стоят в Берлине, Вене и Варшаве. Ни один вопрос в Европе нельзя решить без Москвы."
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "ru": "Клерки снова за столами"
@@ -1222,6 +1238,14 @@
  "te_late_start_trieste_stays": {
   "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
   "ru": "Триест остаётся под нашим управлением. Италия и Югославия сохраняют свои претензии."
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "ru": "Победа и пустая казна"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "ru": "Шесть лет войны истощили казну Великобритании. Другие правительства знают, что она не может оплатить всё, что обещала защищать."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",
