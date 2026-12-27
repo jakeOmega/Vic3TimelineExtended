@@ -12664,6 +12664,17 @@ types article_input_types
 					text = "TE_ARTICLE_QUANTITY_UNIT"
 				}
 			}
+
+			# What the amount comes to for these two countries, following the
+			# slider. Empty for an article whose amount already says it.
+			textbox = {
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				align = hcenter|nobaseline
+				max_width = 380
+				text = "TE_ARTICLE_QUANTITY_WORTH"
+			}
 		}
 	}
 

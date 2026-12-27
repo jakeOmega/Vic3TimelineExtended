@@ -7165,6 +7165,18 @@ types te_demographics_widgets
 		}
 		### The skill's map, in the corner beside the icon (te_jmap_skill_map_button, gui/te_map_widgets.gui).
 		block "map_button" {}
+		### Country only: a star in the other corner while the skill gives a bonus (te_demog_sk_star).
+		block "star" {}
+	}
+
+	### A skill's gold star: a skilled public's bonus is in force, and the hover says what it gives now (owner, 2026-12-27).
+	### Shown from a fiftieth of the full bonus, so that the smallest, Commerce's +3%, never reads +0.0%. The instance
+	### sets "visible" and the tooltip.
+	type te_demog_sk_star = icon {
+		size = { 22 22 }
+		parentanchor = top|left
+		position = { 8 8 }
+		texture = "gfx/interface/icons/demographics_icons/skilled_public.dds"
 	}
 
 	### A profession's row: its name, the icons of the (at most three) skills it draws on, the heaviest first, and the
@@ -7311,6 +7323,12 @@ types te_demographics_widgets
 						blockoverride "map_button" {
 							te_jmap_skill_letters_map_button = {}
 						}
+						blockoverride "star" {
+							te_demog_sk_star = {
+								visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.Var('te_dg_skb_letters').GetValue, '(CFixedPoint)0.02' )]"
+								tooltip = "te_demog_sk_star_letters"
+							}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_letters = {
 								blockoverride "size" {
@@ -7331,6 +7349,12 @@ types te_demographics_widgets
 						blockoverride "map_button" {
 							te_jmap_skill_science_map_button = {}
 						}
+						blockoverride "star" {
+							te_demog_sk_star = {
+								visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.Var('te_dg_skb_science').GetValue, '(CFixedPoint)0.02' )]"
+								tooltip = "te_demog_sk_star_science"
+							}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_science = {
 								blockoverride "size" {
@@ -7350,6 +7374,12 @@ types te_demographics_widgets
 						tooltip = "te_demog_sk_atl_mechanics"
 						blockoverride "map_button" {
 							te_jmap_skill_mechanics_map_button = {}
+						}
+						blockoverride "star" {
+							te_demog_sk_star = {
+								visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.Var('te_dg_skb_mechanics').GetValue, '(CFixedPoint)0.02' )]"
+								tooltip = "te_demog_sk_star_mechanics"
+							}
 						}
 						blockoverride "icon" {
 							te_demog_sk_icon_mechanics = {
@@ -7376,6 +7406,12 @@ types te_demographics_widgets
 						blockoverride "map_button" {
 							te_jmap_skill_crafts_map_button = {}
 						}
+						blockoverride "star" {
+							te_demog_sk_star = {
+								visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.Var('te_dg_skb_crafts').GetValue, '(CFixedPoint)0.02' )]"
+								tooltip = "te_demog_sk_star_crafts"
+							}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_crafts = {
 								blockoverride "size" {
@@ -7396,6 +7432,12 @@ types te_demographics_widgets
 						blockoverride "map_button" {
 							te_jmap_skill_commerce_map_button = {}
 						}
+						blockoverride "star" {
+							te_demog_sk_star = {
+								visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.Var('te_dg_skb_commerce').GetValue, '(CFixedPoint)0.02' )]"
+								tooltip = "te_demog_sk_star_commerce"
+							}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_commerce = {
 								blockoverride "size" {
@@ -7415,6 +7457,12 @@ types te_demographics_widgets
 						tooltip = "te_demog_sk_atl_command"
 						blockoverride "map_button" {
 							te_jmap_skill_command_map_button = {}
+						}
+						blockoverride "star" {
+							te_demog_sk_star = {
+								visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.Var('te_dg_skb_command').GetValue, '(CFixedPoint)0.02' )]"
+								tooltip = "te_demog_sk_star_command"
+							}
 						}
 						blockoverride "icon" {
 							te_demog_sk_icon_command = {
