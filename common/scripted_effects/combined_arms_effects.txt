@@ -4,6 +4,9 @@
 # on the trait) when at least 5% of the formation belongs to that group AND the formation
 # has 2+ qualifying groups. Traits are per-general (per-formation), so each army benefits
 # independently based on its own composition.
+# The same pass applies the infantry minimum (te_infantry_minimum): an army under it puts
+# te_infantry_short_modifier on its general, scaled by the shortfall, and holds the variable
+# te_infantry_short, which the top-bar alert reads.
 # Called from on_monthly_pulse_country via combined_arms_update_on_action.
 
 apply_combined_arms_bonuses = {
@@ -16,7 +19,12 @@ apply_combined_arms_bonuses = {
 		remove_trait = trait_combined_arms_armor
 		remove_trait = trait_combined_arms_air_superiority
 		remove_trait = trait_combined_arms_full_spectrum
+		if = {
+			limit = { has_modifier = te_infantry_short_modifier }
+			remove_modifier = te_infantry_short_modifier
+		}
 	}
+	set_local_variable = { name = ca_infantry_min value = te_infantry_minimum }
 
 	# Step 2: For each army formation, evaluate composition and apply traits to its general.
 	every_military_formation = {
@@ -118,8 +126,42 @@ apply_combined_arms_bonuses = {
 			}
 		}
 
+		# ---- Infantry minimum ----
+		# ca_short: the part of the minimum that is missing, 0 (met) to 1 (no infantry).
+		set_local_variable = { name = ca_short value = 0 }
+		if = {
+			limit = {
+				local_var:ca_total >= 1
+				local_var:ca_infantry_min > 0
+			}
+			set_local_variable = {
+				name = ca_short
+				value = {
+					value = local_var:ca_infantry
+					divide = local_var:ca_total
+					divide = local_var:ca_infantry_min
+					multiply = -1
+					add = 1
+					min = 0
+				}
+			}
+		}
+		if = {
+			limit = { local_var:ca_short > 0 }
+			set_variable = { name = te_infantry_short value = 1 }
+		}
+		else_if = {
+			limit = { has_variable = te_infantry_short }
+			remove_variable = te_infantry_short
+		}
+		te_tanks_default_selfcheck = yes
+
 		# ---- Apply traits to this formation's general ----
 		every_scope_general = {
+			if = {
+				limit = { local_var:ca_short > 0 }
+				add_modifier = { name = te_infantry_short_modifier multiplier = local_var:ca_short }
+			}
 			# Infantry Screen: defense bonus
 			if = {
 				limit = {
@@ -164,6 +206,41 @@ apply_combined_arms_bonuses = {
 			if = {
 				limit = { local_var:ca_groups >= 5 }
 				add_trait = trait_combined_arms_full_spectrum
+			}
+		}
+	}
+}
+
+# TEMPORARY self-check TE_SELF_CHECK tanks_default_units: does the engine take default_group = yes on the mod's Heavy
+# Tanks? Scope: an army, inside apply_combined_arms_bonuses (its ca_ locals). It reads only armies the answer decides:
+# infantry and marines alone are under half, with Heavy Tanks they are half or more. Full target organization there
+# means the tanks count. A lower one can have another cause (command limit, supply), so BROKEN takes 20 such reads with
+# no full one. docs/testing/infantry-minimum-playtest.md has the fallback.
+te_tanks_default_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_tanks_default_done }
+			local_var:ca_tanks >= 1
+			local_var:ca_has_tanks >= 1
+			local_var:ca_total >= 10
+			local_var:ca_total > { value = local_var:ca_infantry multiply = 2 }
+			local_var:ca_total <= { value = local_var:ca_infantry add = local_var:ca_tanks multiply = 2 }
+		}
+		if = {
+			limit = { organization_target >= 100 }
+			set_global_variable = { name = te_tanks_default_done value = 1 }
+			debug_log = "TE_SELF_CHECK OK tanks_default_units (an army under half infantry, but over it with Heavy Tanks, has a full organization target)"
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_global_variable = te_tanks_default_misses } }
+				set_global_variable = { name = te_tanks_default_misses value = 0 }
+			}
+			change_global_variable = { name = te_tanks_default_misses add = 1 }
+			if = {
+				limit = { global_var:te_tanks_default_misses >= 20 }
+				set_global_variable = { name = te_tanks_default_done value = 1 }
+				debug_log = "TE_SELF_CHECK BROKEN tanks_default_units (20 readings of armies under half infantry, but over it with Heavy Tanks, and none had a full organization target)"
 			}
 		}
 	}

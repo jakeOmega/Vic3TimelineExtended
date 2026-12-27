@@ -87,6 +87,8 @@ TAB_CLICKS = {
 }
 # The mod's alerts that have no click here: each opens a tab of the mod's own on a vanilla panel through open_panel.
 OWN_TAB_PANELS = {"military|te_nuclear", "military|te_covert", "budget|te_banking"}
+# Alerts about something the mod added to the panel they open: the army panel shows the infantry minimum.
+MOD_ADDITIONS = {"te_infantry_short_alert": "military_formation"}
 
 
 def squeeze(value: str) -> str:
@@ -297,7 +299,9 @@ class ClickTest(unittest.TestCase):
         named = {n for click in CLICKS for n in self.names(click)}
         for name, fields in self.types.items():
             with self.subTest(alert=name):
-                if name not in named:
+                if name in MOD_ADDITIONS:
+                    self.assertEqual(fields.get("open_panel"), MOD_ADDITIONS[name])
+                elif name not in named:
                     self.assertIn(fields.get("open_panel"), OWN_TAB_PANELS,
                                   "an alert whose click opens a vanilla panel: lead it to the mod's own window in "
                                   "gui/00_te_alert_clicks.gui (and CLICKS here), or to a mod tab of the panel")

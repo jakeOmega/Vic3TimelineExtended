@@ -39,6 +39,28 @@ large it is, and a formation without a general earns nothing at all.
 
 ![A general's traits with all six Combined Arms traits. The formation fields all five groups, so the general has Full Spectrum Dominance as well as one trait for each group.](images/combined_arms_full_spectrum.png)
 
+## How much infantry an army needs
+
+As in the base game, an army loses organization once its special battalions
+outnumber its default ones. Infantry and marines are default units, and so are
+the mod's Heavy Tanks, so the more armor you field, the less infantry you need.
+Artillery, cavalry and aircraft are special.
+
+From Combined Arms on, infantry and marines alone must also make up a minimum
+share of the army, which falls as you research:
+
+| Technology (era) | Infantry and marines, at least |
+|---|---|
+| Combined Arms (6) | 40% |
+| Guided Missiles (7) | 30% |
+| Network Centric Warfare (9) | 25% |
+| Autonomous Weapons (11) | 20% |
+
+Below the minimum, the army's general gets Too Little Infantry, which cuts
+offense, defense and recovery. The penalty grows with the shortfall, up to −37.5%
+offense and defense with no infantry at all, and is updated every month. The army
+panel shows both shares above the list of battalions, in red when one is too low.
+
 ## New combat units
 
 Every unit line runs past the base game's last tier, and the new units appear in
