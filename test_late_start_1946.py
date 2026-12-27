@@ -27,7 +27,7 @@ MOD = REPO / "companions" / "late_start_1946"
 ECONOMY = ("pops", "population", "buildings", "production_methods")
 # Written by hand, unlike everything else in the history and localization folders
 BY_HAND = (
-    "common/history/extra_history.txt",
+    "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
@@ -1115,6 +1115,20 @@ class SystemsTest(unittest.TestCase):
         cls.rows = {r["tag"]: r for p in (MOD / "data" / "nations").glob("*.csv") for r in load_tool().read_table(p)}
         cls.known = {tag: nations.nation_techs(row) for tag, row in cls.rows.items()}
         cls.laws = {tag: nations.nation_laws(row) for tag, row in cls.rows.items()}
+
+    def test_three_countries_have_their_standing(self):
+        """The Soviet Union opens above Britain, and Italy below a major power (docs/systems_method.md, "Standing")."""
+        history = (MOD / "common/history/countries/zz_te_late_start_standing.txt").read_text(encoding="utf-8-sig")
+        modifiers = (MOD / "common/static_modifiers/te_late_start_modifiers.txt").read_text(encoding="utf-8-sig")
+        given = dict(re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = (\w+) months", history))
+        mult = {tag: float(re.search(rf"^{name} = \{{.*?country_prestige_mult = ([-\d.]+)", modifiers, re.M | re.S)[1])
+                for tag, name in given.items()}
+        self.assertEqual({"RUS", "GBR", "ITA"}, set(mult))
+        # The first day of Jake's game of December 27, 2026: prestige, and what technology adds to it
+        after = {tag: seen / (1 + tech) * (1 + tech + mult[tag])
+                 for tag, seen, tech in (("RUS", 3548, 0.5), ("GBR", 3956, 0.5), ("ITA", 627, 0.3))}
+        self.assertGreater(after["RUS"], 1.05 * after["GBR"])
+        self.assertLess(after["ITA"], 0.9 * 576)  # a major power needs 2.5 times the average, and keeps its rank at 0.9 of that
 
     def test_the_start_date_file_has_every_trigger_of_the_file_it_replaces(self):
         path = "common/scripted_triggers/te_start_date_triggers.txt"

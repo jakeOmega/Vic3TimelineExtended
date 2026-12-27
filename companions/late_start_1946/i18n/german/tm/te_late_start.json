@@ -683,6 +683,14 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "de": "Von März bis November 1946 gehen etwa 650.000 Deutsche in die amerikanische Zone und 400.000 in die sowjetische Zone. Mehr als eine Million bleibt."
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "de": "Ein besiegtes Land"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "de": "Italien hat den Krieg und seine Kolonien verloren. Es wird Jahre dauern, bis andere Regierungen es wieder als ebenbürtig behandeln."
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "de": "Ostdeutschland"
@@ -1042,6 +1050,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "de": "1940 wollten zwei von drei Wählern auf Hawaii ein Bundesstaat werden. Die Puerto-Ricaner wollen mehrheitlich ihren eigenen Gouverneur wählen."
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "de": "Die Armee, die Berlin nahm"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "de": "Die Sowjetunion hat das deutsche Heer zerschlagen und hat Truppen in Berlin, Wien und Warschau. In Europa lässt sich nichts ohne Moskau regeln."
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "de": "Die Kontoristen sind zurück"
@@ -1245,6 +1261,14 @@
  "te_late_start_trieste_stays": {
   "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
   "de": "Triest bleibt unter unserer Verwaltung. Italien und Jugoslawien halten ihre Ansprüche aufrecht."
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "de": "Siegreich und pleite"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "de": "Sechs Jahre Krieg haben Großbritanniens Geld aufgebraucht. Andere Regierungen wissen, dass es nicht für alles zahlen kann, was es zu verteidigen versprochen hat."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

@@ -48,6 +48,7 @@ After the twenty-fifth, for the next long game:
 
 | Seen before | Changed |
 |---|---|
+| Britain opened with more prestige than the Soviet Union and Italy as a major power, above China in the list (Jake's game of December 27) | Three percentages (`docs/systems_method.md`, "Standing"). The census lines give `prestige=`: the Soviet Union should be second from the first day to 1948 at least, and Italy a minor power until about 1950 |
 | Vietnam's talks closed with French terms in October and November 1946 (24th, 25th). In the 24th Hanoi's AI backed down while its play still ran | The play becomes a war the next day (`te_late_start.32`), and the AI gives way to the ultimatum less often. Look for `late_start_vietnam_war`, then the monthly `Vietnam month=` lines: does the war last two years or more, and who gives in? If Hanoi still gives in within a year, raise the limits in `te_vietnam_hills_hold`; if neither side ever does, look for te_vietnam.15 from month 48 |
 | The Communists had won no war in China: the Nationalists won the 23rd in April 1949 and the 25th in May 1948, and the 24th ended in a line | Armed Villages gives 30% on attack and 75% on defense, and they regain war support up to 40% occupied. They should win about as often as not, after two years or more. If they win every time and early, go halfway back |
 
