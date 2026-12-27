@@ -116,6 +116,14 @@ ch_soft_power_cap = {
 	min = ch_soft_power_cap_min
 }
 
+# What next month's income would put over the cap, and so lose: above zero once
+# the stock has no room for a whole month (the ch_soft_power_full alert).
+ch_soft_power_overflow = {
+	value = ch_soft_power_value
+	add = ch_soft_power_income
+	subtract = ch_soft_power_cap
+}
+
 ch_soft_power_display = {
 	value = ch_soft_power_value
 	round = yes

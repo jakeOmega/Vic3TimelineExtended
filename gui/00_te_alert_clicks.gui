@@ -89,6 +89,7 @@ types te_alert_clicks {
 		te_alert_click_nation_tab = {}
 		te_alert_click_world_events = {}
 		te_alert_click_ch_picker = {}
+		te_alert_click_ch_softpower = {}
 		te_alert_click_organizations = {}
 		### END MOD ###
 	}
@@ -253,6 +254,16 @@ types te_alert_clicks {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_ch_slot_empty_name' ) ) )]"
 		onclick = "[GetScriptedGui('ch_specialty_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)998' ) ).End )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'ch_sp_picker' )]"
+	}
+
+	### Soft Power Full: the Cultural Hegemony tab, with its Soft Power section
+	### opened if it was folded (its header's Toggle, ch_softpower_closed). The
+	### alert needs the entry, which opens the tab.
+	type te_alert_click_ch_softpower = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_ch_soft_power_full_name' ) ) )]"
+		onclick = "[GetVariableSystem.Clear('ch_softpower_closed')]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'cultural_hegemony' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}
 
 	### Vote Open: the Organizations window, at the organization last shown.
