@@ -33,7 +33,7 @@ often the stronger, must attack or pull back.
 The buttons move it by 10 or 15. The AI sees nothing to defuse below 40 (truce teams: 50). In the first version it pulled back
 at any strain, and two sides doing so twice a year outran the monthly rise for good.
 
-Letting the truce teams through (`.12`) calms things and annoys the side's own army for a year.
+Sending the truce team to the burned train (`.12`) calms things and annoys the side's own army for a year.
 
 **The term** is six months, as at the start. A week before it ends the Nationalists attack, or offer another year, a
 line between two countries, or (strain 35 or less) one government. The Communists answer. A renewed truce that is

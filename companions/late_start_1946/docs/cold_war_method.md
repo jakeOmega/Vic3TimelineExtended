@@ -134,7 +134,7 @@ size is a judgment.
 | `.20`, `.24` and the entry's button | With the western mark in the city, leaving or opening the roads keeps the way out through Berlin open: East Germany has 5 less legitimacy and builds 3% slower for five years. This is what the blockade could win |
 | `.40`, `.42` Tito | Sparing him costs the bloc 15 cohesion (5 before), and answering his defiance brings 5 |
 | `.66` The inspectors | The Soviet Union shows how few bombs it has: less prestige and legitimacy for five years, and an angry army |
-| `.67` to `.70` Coal and steel | Steelmakers dislike the pool in France and Belgium, unions and those who want one Germany in West Germany. A Britain that joins angers its unions, and its bloc loses 5 cohesion |
+| `.67` to `.70` Coal and steel | Steelmakers dislike the pool in France and its smaller partners, unions and those who want one Germany in West Germany. A Britain that joins angers its unions, and its bloc loses 5 cohesion |
 | `.81` June 17 | Giving way costs the bloc 10 cohesion and makes 5% of Poles, Czechs, Slovaks and Hungarians radical. Tanks bring 3 |
 | `.85` Germans in uniform | Agreeing angers French unions, the army for a while, and the street |
 
