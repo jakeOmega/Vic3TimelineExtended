@@ -242,6 +242,44 @@ class PioneerTest(unittest.TestCase):
         self.assertIn("te_lum_in_office = yes", block(EFFECTS, "te_lum_offer_answer"))
 
 
+class FieldTraitTest(unittest.TestCase):
+    TRAITS = (ROOT / "common/character_traits/te_luminary_traits.txt").read_text(encoding="utf-8-sig")
+    WORDS = block(script("common/customizable_localization/te_lum_custom_loc.txt"), "te_lum_job_word")
+    JOBS = {name: job for job, name in re.findall(r"te_lum_job \?= (\d+) \} localization_key = te_lum_job_(\w+)",
+                                                  re.sub(r"\s+", " ", WORDS))}
+
+    def test_every_field_has_a_trait_with_its_icon_and_text(self):
+        self.assertEqual(len(self.JOBS), 19)
+        self.assertEqual(set(re.findall(r"(?m)^te_lum_trait_(\w+) = \{", self.TRAITS)), set(self.JOBS))
+        given = dict(re.findall(r"JOB = (\d+) K = (\w+)", block(EFFECTS, "te_lum_trait_give")))
+        self.assertEqual({name: job for job, name in given.items()}, self.JOBS)
+        cleared = set(re.findall(r"remove_trait = te_lum_trait_(\w+)", block(EFFECTS, "te_lum_trait_clear")))
+        self.assertEqual(cleared, set(self.JOBS))
+        for name in self.JOBS:
+            icon = f"gfx/interface/icons/character_trait_icons/te_lum_trait_{name}.dds"
+            self.assertIn(icon, self.TRAITS)
+            self.assertTrue((ROOT / icon).exists(), icon)
+            self.assertEqual(LOC[f"te_lum_trait_{name}"], "Luminary: " + LOC[f"te_lum_job_{name}"])
+
+    def test_each_field_gives_what_its_text_says(self):
+        """The astronaut's is te_lum_astronauts, which every reader of the Space Race already has."""
+        modifiers = script("common/static_modifiers/extra_modifiers.txt")
+        fields = set(self.JOBS) - {"astronaut"}
+        for reader, pattern in (("te_lum_field_count", r"K = (\w+)"), ("te_lum_field_bonuses", r"K = (\w+)"),
+                                ("te_lum_field_forget", r"te_lum_fd_(\w+)")):
+            self.assertEqual(set(re.findall(pattern, block(EFFECTS, reader))), fields)
+        sizes = dict(re.findall(r"te_lum_job \?= (\d+) \} value = (-?\d+)",
+                                re.sub(r"\s+", " ", block(VALUES, "te_lum_field_size"))))
+        for name in fields:
+            kind, value = re.search(r"(\w+_(?:mult|add)) = (-?[\d.]+)", block(modifiers, f"te_lum_field_{name}")).groups()
+            whole = name == "athlete"
+            size = int(value) if whole else round(float(value) * 100)
+            self.assertEqual(int(sizes[self.JOBS[name]]), size, name)
+            figure = f"{size:+d}{'' if whole else '%'}#! ${kind}$"
+            self.assertIn(figure, LOC[f"te_lum_trait_{name}_desc"])
+            self.assertIn(f"${kind}$", LOC[f"te_lum_field_gives_{name}"])
+
+
 class PublicStandTest(unittest.TestCase):
     EVENTS = script("events/te_lum_stand_events.txt")
 
@@ -301,9 +339,14 @@ class PulseTest(unittest.TestCase):
         """A multiplier is read against ROOT, and the global pulses have none."""
         names = re.findall(r"(?m)^(\w+) = \{", EFFECTS)
         adds = [n for n in names if "add_modifier = {" in block(EFFECTS, n)]
-        self.assertEqual(adds, ["te_lum_bonus"])
+        self.assertEqual(adds, ["te_lum_bonus", "te_lum_field_bonus"])
         self.assertEqual([n for n in names if re.search(r"te_lum_bonus = \{ K", block(EFFECTS, n))],
                          ["te_lum_country_month"])
+        # The teardown calls it with nothing counted, so it only takes the old ones off.
+        self.assertEqual([n for n in names if "te_lum_field_bonuses = yes" in block(EFFECTS, n)],
+                         ["te_lum_country_month", "te_lum_country_teardown"])
+        teardown = block(EFFECTS, "te_lum_country_teardown")
+        self.assertLess(teardown.index("te_lum_field_forget = yes"), teardown.index("te_lum_field_bonuses = yes"))
         self.assertEqual(ON_ACTIONS.count("te_lum_country_month = yes"), 1)
         self.assertIn("te_lum_country_month = yes", block(ON_ACTIONS, "te_lum_country_month_on_action"))
 

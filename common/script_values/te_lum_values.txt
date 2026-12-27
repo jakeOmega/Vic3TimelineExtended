@@ -587,6 +587,101 @@ te_lum_star_shown = {
 	}
 }
 
+# ---- the fields -------------------------------------------------------------
+# What one counts for where they live, as te_lum_count_one has it (character scope).
+te_lum_worth = {
+	value = 1
+	if = {
+		limit = { var:te_lum_state ?= 3 }
+		value = 0.5
+	}
+	else_if = {
+		limit = { has_variable = te_wp_won }
+		value = 2
+	}
+}
+# A field's bonus for the text: te_lum_field_<field>'s figure, in percent where
+# it is one, twice it for a laureate (character scope).
+te_lum_field_size = {
+	value = 0
+	if = {
+		limit = { var:te_lum_job ?= 1 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 2 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 3 }
+		value = 3
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 4 }
+		value = 3
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 5 }
+		value = -1
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 6 }
+		value = 2
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 11 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 12 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 13 }
+		value = 2
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 14 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 15 }
+		value = 2
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 16 }
+		value = -5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 17 }
+		value = 3
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 21 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 22 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 23 }
+		value = 1
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 31 }
+		value = 5
+	}
+	else_if = {
+		limit = { var:te_lum_job ?= 32 }
+		value = 5
+	}
+	if = {
+		limit = { has_variable = te_wp_won }
+		multiply = 2
+	}
+}
+
 # ---- the pioneers -----------------------------------------------------------
 # Expeditions of the base game this country has completed, so that a rise says
 # that the one now over succeeded. The western frontier has three, on one
