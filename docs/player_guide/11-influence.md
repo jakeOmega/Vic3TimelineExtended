@@ -560,8 +560,8 @@ Now and then one speaks up in public. Pacifist and humanitarian scientists
 petition against a nuclear program, jingoists press for one, some lend their name
 to an ugly movement, and a banned writer may be read abroad. In wartime a star may offer to tour the
 front or refuse the draft, and an athlete may refuse to compete when you host the
-Games or the Cup and discriminate against their people. A pioneer whose fame has half faded asks you
-to pay for another attempt, which makes them famous again. How you answer moves
+Games or the Cup and discriminate against their people. A pioneer whose prestige bonus has half
+faded asks you to pay for another attempt, which brings it back to +5%. How you answer moves
 the program, the movement or the war, and changes how much the luminary wants to stay.
 
 ## The Covert Warfare journal entry

@@ -141,7 +141,7 @@ speaking up. One takes at most two stands in a career (`te_lum_st_n`), and a cou
 | `.5` | A film star or singer who is no pacifist, at war | Send them on tour (10% less war support lost to casualties until the peace, 5% chance they are killed), keep them home (Armed Forces) |
 | `.6` | A pacifist or humanitarian star, at war | Excuse them (5% more war support lost to casualties until the peace), bring charges (radicals, hurt) |
 | `.7` | An athlete whose culture we discriminate against, while the Games or the Cup are ours | Promise changes (their culture's acceptance +5 in each state it has a community in, fading, Petty Bourgeoisie), let them stay away (-3% prestige), bar them (their people's radicals, hurt) |
-| `.8` | A pioneer whose fame has half faded (five years) | Pay for the next attempt (two university levels: their fame starts again, and an astronaut brings +10% Space Race progress for five years), decline (nothing) |
+| `.8` | A pioneer whose fame has half faded (five years) | Pay for the next attempt (two university levels: their Prestige goes back to +5%, and the option gives it now, after and once faded, and an astronaut brings +10% Space Race progress for five years), decline (nothing) |
 
 An answer they take well or badly is stored on them (`te_lum_st_c`, `te_lum_st_v`) and is the appeal term
 `te_lum_t_stand`; the term can be the biggest reason they leave (`te_lum_why` 6). The modifiers last five years, under
