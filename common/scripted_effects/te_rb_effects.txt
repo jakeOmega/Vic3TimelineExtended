@@ -7,12 +7,13 @@
 # A bloc is a container actor of type 2 (te_pa_ca_effects.txt; te_rb_is_bloc) held in one of its country's five
 # slots: the country variable te_rb_b<n> names the container, the container's te_rb_n its slot. The geography is the
 # country's yearly refresh (te_rb_refresh, from te_pa_monthly through te_rb_country_month): read each state's
-# profile, end the blocs under the floor or past the cap, displace the weakest by a larger distant region, seed up
-# to the cap, assign every state (synchronously: each reads last pass's membership, then all move), move anchors,
-# color, store. Everything the map or a page reads is stored here ("stored reads only", spec § 2.5).
+# profile, end the blocs under the floor or past the cap, displace the weakest by a larger distant region,
+# split an oversized one's far region off, seed up to the cap, assign every state (synchronously: each reads last
+# pass's membership, then all move), move anchors, color, store. Everything the map or a page reads is stored here ("stored reads only", spec § 2.5).
 #
 # Country variables: te_rb_b1 to te_rb_b5 (the slots), te_rb_count (blocs held), te_rb_in (months to the next
-# refresh), te_rb_yr (refreshes run), te_rb_disp_n (refreshes a challenger has led), te_rb_ease (the geographic
+# refresh), te_rb_yr (refreshes run), te_rb_disp_n (refreshes a challenger has led), te_rb_split_n (refreshes a
+# far region has led), te_rb_split_no (the refresh before which no bloc splits again), te_rb_ease (the geographic
 # factor), te_rb_pop_tot, te_rb_gdp_tot, te_rb_w_tot (the sums), te_rb_nm_<share> and te_rb_sp_<share> (each share's
 # national mean and spread), and each slot's copies the states read: te_rb_m<n>_<share> (its means) and te_rb_cu<n>
 # (its anchor's culture).
@@ -239,6 +240,7 @@ te_rb_refresh = {
 	te_rb_each = { DO = te_rb_means }
 	te_rb_each = { DO = te_rb_anchor_rings }
 	te_rb_displace_check = yes
+	te_rb_split_check = yes
 	if = {
 		limit = { var:te_rb_yr = 1 }
 		te_rb_seed_historic = yes
@@ -381,6 +383,14 @@ te_rb_profile_all = {
 	set_local_variable = { name = te_rb_s_slv value = 0 }
 	every_scope_state = {
 		set_variable = { name = te_rb_w value = te_rb_weight_now }
+		# its place, read once: a state's distance to an anchor (te_rb_dist_read) needs it at the first refresh
+		if = {
+			limit = {
+				NOT = { has_variable = te_rb_gy }
+				NOT = { has_variable = te_rb_g_none }
+			}
+			te_rb_geo_read = yes
+		}
 		set_variable = { name = te_rb_p_agr value = te_rb_share_agr }
 		set_variable = { name = te_rb_p_ind value = te_rb_share_ind }
 		set_variable = { name = te_rb_p_urb value = te_rb_share_urb }
@@ -1117,6 +1127,193 @@ te_rb_displace_check = {
 	}
 }
 
+# Country scope: at the cap, an oversized bloc's far region splits off (owner, 2026-12-27: his Italy's fifth bloc held
+# 57 of its 99 states, since touching a bloc's edge outweighs all else and no single state outweighs the weakest
+# bloc's anchor, te_rb_displace_check). Oversized is te_rb_split_over times the mean bloc's states. Of its
+# te_rb_split_cands heaviest members that may seed, the one whose region (the members nearer to it than to the bloc's
+# anchor) weighs most would be the new seat; at te_rb_split_ratio times the weakest bloc's weight, at
+# te_rb_split_checks refreshes running, the weakest having stood te_rb_disp_tenure, the weakest ends (725) and the
+# region leaves whole as a bloc in its slot. Then none splits for te_rb_split_wait refreshes. The model's split().
+te_rb_split_check = {
+	clear_saved_scope = te_rb_big
+	clear_saved_scope = te_rb_sp_seat
+	set_local_variable = { name = te_rb_sp_most value = 0 }
+	set_local_variable = { name = te_rb_sp_need value = 0 }
+	set_local_variable = { name = te_rb_sp_big_n value = 0 }
+	set_local_variable = { name = te_rb_sp_held value = 0 }
+	if = {
+		limit = {
+			var:te_rb_count > 1
+			var:te_rb_count >= te_rb_cap_value
+			trigger_if = {
+				limit = { has_variable = te_rb_split_no }
+				var:te_rb_yr >= var:te_rb_split_no
+			}
+		}
+		te_rb_weakest = yes
+		te_rb_each = { DO = te_rb_split_big }
+	}
+	if = {
+		limit = {
+			exists = scope:te_rb_big
+			exists = scope:te_rb_weak
+			NOT = { scope:te_rb_big = scope:te_rb_weak }
+			scope:te_rb_weak.var:te_rb_since >= te_rb_disp_tenure
+			scope:te_rb_big.var:te_rb_anchor ?= { has_variable = te_rb_gy }
+		}
+		# its states x the blocs held, against te_rb_split_over x every bloc's states
+		change_local_variable = { name = te_rb_sp_big_n multiply = var:te_rb_count }
+		change_local_variable = { name = te_rb_sp_held multiply = te_rb_split_over }
+		if = {
+			limit = { local_var:te_rb_sp_big_n >= local_var:te_rb_sp_held }
+			set_local_variable = { name = te_rb_sp_need value = scope:te_rb_weak.var:te_rb_w_sum }
+			change_local_variable = { name = te_rb_sp_need multiply = te_rb_split_ratio }
+			set_local_variable = { name = te_rb_sp_slot value = scope:te_rb_big.var:te_rb_n }
+			scope:te_rb_big.var:te_rb_anchor = { save_scope_as = te_rb_dist_to }
+			every_scope_state = {
+				limit = {
+					var:te_rb_slot ?= local_var:te_rb_sp_slot
+					has_variable = te_rb_gy
+				}
+				te_rb_dist_read = yes
+				set_variable = { name = te_rb_sp_own value = local_var:te_rb_dist }
+			}
+			ordered_scope_state = {
+				limit = {
+					has_variable = te_rb_sp_own
+					te_rb_seed_ok = yes
+				}
+				order_by = var:te_rb_w
+				# te_rb_split_cands, a literal
+				min = 0
+				max = 10
+				check_range_bounds = no
+				save_scope_as = te_rb_dist_to
+				set_local_variable = { name = te_rb_sp_w value = 0 }
+				scope:te_rb_home = {
+					every_scope_state = {
+						limit = { has_variable = te_rb_sp_own }
+						te_rb_dist_read = yes
+						if = {
+							limit = { local_var:te_rb_dist < var:te_rb_sp_own }
+							change_local_variable = { name = te_rb_sp_w add = var:te_rb_w }
+						}
+					}
+				}
+				if = {
+					limit = { local_var:te_rb_sp_w > local_var:te_rb_sp_most }
+					set_local_variable = { name = te_rb_sp_most value = local_var:te_rb_sp_w }
+					save_scope_as = te_rb_sp_seat
+				}
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = te_rb_split_n } }
+		set_variable = { name = te_rb_split_n value = 0 }
+	}
+	if = {
+		limit = {
+			exists = scope:te_rb_sp_seat
+			local_var:te_rb_sp_most >= local_var:te_rb_sp_need
+		}
+		change_variable = { name = te_rb_split_n add = 1 }
+	}
+	else = {
+		set_variable = { name = te_rb_split_n value = 0 }
+	}
+	if = {
+		limit = { var:te_rb_split_n >= te_rb_split_checks }
+		set_variable = { name = te_rb_split_n value = 0 }
+		set_variable = { name = te_rb_split_no value = var:te_rb_yr }
+		change_variable = { name = te_rb_split_no add = te_rb_split_wait }
+		# the oversized bloc's states before, for the self-check rb_split_moves
+		set_variable = { name = te_rb_split_was value = scope:te_rb_big.var:te_rb_states_n }
+		scope:te_rb_weak = { te_rb_end = { VERB = 725 } }
+		scope:te_rb_sp_seat = {
+			save_scope_as = te_rb_seed
+			save_scope_as = te_rb_dist_to
+		}
+		clear_saved_scope = te_pa_ca_new
+		te_rb_make = yes
+		# the region moves whole: left to the assignment, the new bloc's core is its anchor alone and its members'
+		# stickiness holds them where they were
+		if = {
+			limit = { exists = scope:te_pa_ca_new }
+			set_local_variable = { name = te_rb_sp_slot value = scope:te_pa_ca_new.var:te_rb_n }
+			every_scope_state = {
+				limit = {
+					has_variable = te_rb_sp_own
+					NOT = { this = scope:te_rb_seed }
+				}
+				te_rb_dist_read = yes
+				if = {
+					limit = { local_var:te_rb_dist < var:te_rb_sp_own }
+					set_variable = { name = te_rb_slot value = local_var:te_rb_sp_slot }
+					scope:te_rb_big = { change_variable = { name = te_rb_leaves add = 1 } }
+				}
+			}
+			scope:te_rb_big = { change_variable = { name = te_rb_leaves add = 1 } }
+		}
+		te_rb_each = { DO = te_rb_means }
+		te_rb_each = { DO = te_rb_anchor_rings }
+		set_local_variable = { name = te_rb_changed value = 1 }
+	}
+	every_scope_state = {
+		limit = { has_variable = te_rb_sp_own }
+		remove_variable = te_rb_sp_own
+	}
+}
+
+# Country scope, te_rb_split_check: the bloc of most states, as scope:te_rb_big (the first such slot on a tie), its
+# states local te_rb_sp_big_n, and every bloc's states summed, local te_rb_sp_held.
+te_rb_split_big = {
+	var:te_rb_b$N$ = {
+		change_local_variable = { name = te_rb_sp_held add = var:te_rb_states_n }
+		if = {
+			limit = { var:te_rb_states_n > local_var:te_rb_sp_big_n }
+			set_local_variable = { name = te_rb_sp_big_n value = var:te_rb_states_n }
+			save_scope_as = te_rb_big
+		}
+	}
+}
+
+# State scope, scope:te_rb_dist_to a state, both with a place (te_rb_geo_read): local te_rb_dist, the degrees between
+# them: the larger of north-south and east-west (at the mean of the two latitudes, the short way round) plus 0.4 of the
+# smaller, since script has no square root. The model's distance().
+te_rb_dist_read = {
+	set_local_variable = { name = te_rb_dist value = var:te_rb_gy }
+	change_local_variable = { name = te_rb_dist subtract = scope:te_rb_dist_to.var:te_rb_gy }
+	if = {
+		limit = { local_var:te_rb_dist < 0 }
+		change_local_variable = { name = te_rb_dist multiply = -1 }
+	}
+	set_local_variable = { name = te_rb_dist_x value = var:te_rb_gx }
+	change_local_variable = { name = te_rb_dist_x subtract = scope:te_rb_dist_to.var:te_rb_gx }
+	if = {
+		limit = { local_var:te_rb_dist_x < 0 }
+		change_local_variable = { name = te_rb_dist_x multiply = -1 }
+	}
+	if = {
+		limit = { local_var:te_rb_dist_x > 180 }
+		change_local_variable = { name = te_rb_dist_x multiply = -1 }
+		change_local_variable = { name = te_rb_dist_x add = 360 }
+	}
+	set_local_variable = { name = te_rb_dist_c value = var:te_rb_gc }
+	change_local_variable = { name = te_rb_dist_c add = scope:te_rb_dist_to.var:te_rb_gc }
+	change_local_variable = { name = te_rb_dist_x multiply = local_var:te_rb_dist_c }
+	change_local_variable = { name = te_rb_dist_x multiply = 0.5 }
+	if = {
+		limit = { local_var:te_rb_dist_x > local_var:te_rb_dist }
+		change_local_variable = { name = te_rb_dist multiply = 0.4 }
+		change_local_variable = { name = te_rb_dist add = local_var:te_rb_dist_x }
+	}
+	else = {
+		change_local_variable = { name = te_rb_dist_x multiply = 0.4 }
+		change_local_variable = { name = te_rb_dist add = local_var:te_rb_dist_x }
+	}
+}
+
 # ---------------------------------------------------------------------------
 # Assignment
 # ---------------------------------------------------------------------------
@@ -1132,6 +1329,7 @@ te_rb_assign_pass = {
 		set_local_variable = { name = te_rb_best_n value = 0 }
 		set_local_variable = { name = te_rb_sec value = -1000 }
 		set_local_variable = { name = te_rb_sec_n value = 0 }
+		te_rb_sea_read = yes
 		te_rb_score = { N = 1 }
 		te_rb_score = { N = 2 }
 		te_rb_score = { N = 3 }
@@ -1227,6 +1425,36 @@ te_rb_core_pass = {
 	}
 }
 
+# State scope, te_rb_assign_pass: how far each bloc's anchor lies whose rings do not reach it (te_rb_ring_<N> unset: a
+# state overseas, or more than te_rb_ring_max rings off), local te_rb_sd_<N>, and the nearest, te_rb_sd_near. 0 for a
+# bloc that reaches it, an empty slot and an anchor or state with no place, which te_rb_score then lets be.
+te_rb_sea_read = {
+	set_local_variable = { name = te_rb_sd_near value = 1000 }
+	te_rb_sea_one = { N = 1 }
+	te_rb_sea_one = { N = 2 }
+	te_rb_sea_one = { N = 3 }
+	te_rb_sea_one = { N = 4 }
+	te_rb_sea_one = { N = 5 }
+}
+te_rb_sea_one = {
+	set_local_variable = { name = te_rb_sd_$N$ value = 0 }
+	if = {
+		limit = {
+			has_variable = te_rb_gy
+			NOT = { has_variable = te_rb_ring_$N$ }
+			owner = { has_variable = te_rb_b$N$ }
+			owner.var:te_rb_b$N$.var:te_rb_anchor ?= { has_variable = te_rb_gy }
+		}
+		owner.var:te_rb_b$N$.var:te_rb_anchor = { save_scope_as = te_rb_dist_to }
+		te_rb_dist_read = yes
+		set_local_variable = { name = te_rb_sd_$N$ value = local_var:te_rb_dist }
+		if = {
+			limit = { local_var:te_rb_dist < local_var:te_rb_sd_near }
+			set_local_variable = { name = te_rb_sd_near value = local_var:te_rb_dist }
+		}
+	}
+}
+
 # State scope, te_rb_assign_pass: its affinity for bloc N by term (geography, profile, culture, stickiness), kept as
 # the best or second best so far (locals te_rb_best, _sec, their slots and their terms). An unincorporated state reads
 # only a bloc that reaches it over its country's land (te_rb_ring_<N>, from the bloc's core): one that none reaches, an
@@ -1245,6 +1473,22 @@ te_rb_score = {
 		set_local_variable = { name = te_rb_x_prof value = te_rb_pd_$N$ }
 		change_local_variable = { name = te_rb_x_prof multiply = te_rb_prof }
 		change_local_variable = { name = te_rb_x_prof multiply = -1 }
+		# no ring of the bloc's reaches it: less for each degree its anchor lies past the nearest such bloc's
+		if = {
+			limit = {
+				NOT = { has_variable = te_rb_ring_$N$ }
+				local_var:te_rb_sd_$N$ > local_var:te_rb_sd_near
+			}
+			set_local_variable = { name = te_rb_sea value = local_var:te_rb_sd_$N$ }
+			change_local_variable = { name = te_rb_sea subtract = local_var:te_rb_sd_near }
+			change_local_variable = { name = te_rb_sea multiply = te_rb_sea_step }
+			if = {
+				limit = { local_var:te_rb_sea > te_rb_sea_max }
+				set_local_variable = { name = te_rb_sea value = te_rb_sea_max }
+			}
+			change_local_variable = { name = te_rb_sea multiply = owner.var:te_rb_ease }
+			change_local_variable = { name = te_rb_x_geo subtract = local_var:te_rb_sea }
+		}
 		te_rb_aff_culture = { N = $N$ }
 		set_local_variable = { name = te_rb_x_stick value = 0 }
 		if = {
@@ -3631,6 +3875,27 @@ te_rb_state_clear = {
 # ---------------------------------------------------------------------------
 
 te_rb_self_checks = {
+	# a split this refresh (te_rb_split_check): the oversized bloc's region left it and the assignment left it gone
+	if = {
+		limit = { has_variable = te_rb_split_was }
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_rb_sc_split_done }
+				exists = scope:te_rb_big
+			}
+			set_global_variable = te_rb_sc_split_done
+			set_variable = { name = te_rb_split_now value = scope:te_rb_big.var:te_rb_states_n }
+			if = {
+				limit = { var:te_rb_split_now < var:te_rb_split_was }
+				debug_log = "TE_SELF_CHECK OK rb_split_moves country=[THIS.GetCountry.GetTagName] before=[THIS.GetCountry.MakeScope.Var('te_rb_split_was').GetValue|0] after=[THIS.GetCountry.MakeScope.Var('te_rb_split_now').GetValue|0] (an oversized bloc's far region left it) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN rb_split_moves country=[THIS.GetCountry.GetTagName] before=[THIS.GetCountry.MakeScope.Var('te_rb_split_was').GetValue|0] after=[THIS.GetCountry.MakeScope.Var('te_rb_split_now').GetValue|0] (an oversized bloc split and kept its states; fallback: te_rb_split_over to 99) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_variable = te_rb_split_now
+		}
+		remove_variable = te_rb_split_was
+	}
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_rb_sc_ring_done }

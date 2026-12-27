@@ -25,6 +25,12 @@ te_rb_geo_ring_step = 10
 # a state out of the core's reach
 te_rb_geo_none = -40
 
+# geography lost, by a state no ring of a bloc's reaches, for each degree the bloc's anchor lies beyond the nearest such bloc's (Iberia joined a bloc on the Danube; owner, 2026-12-27)
+te_rb_sea_step = 2
+
+# the most a farther anchor costs such a state
+te_rb_sea_max = 40
+
 # the core fill's passes out from the anchor through members
 te_rb_core_max = 10
 
@@ -201,6 +207,21 @@ te_rb_disp_checks = 2
 
 # refreshes the weakest bloc must have stood before it can be displaced
 te_rb_disp_tenure = 4
+
+# a bloc of this many times the mean bloc's states is oversized
+te_rb_split_over = 2
+
+# its far region (the members nearer a new seat than its anchor) splits off at this times the weakest bloc's weight, taking that bloc's slot
+te_rb_split_ratio = 1.25
+
+# refreshes running the far region must lead
+te_rb_split_checks = 2
+
+# refreshes after a split before the country's next
+te_rb_split_wait = 15
+
+# its heaviest members that may seed, weighed as the new seat
+te_rb_split_cands = 10
 
 # an open holding is held at least at this strength (open by default, as an organization's body)
 te_rb_h_floor = 5

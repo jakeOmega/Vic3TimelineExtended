@@ -2186,7 +2186,12 @@ bloc's largest state, its **anchor**. A state tends to stay where it was. An uni
 weight, only one that reaches it over your land, and never anchors one, so an
 overseas colony belongs to no bloc. A bloc that stays below 4% of the country's weight
 (its people and wealth), or holds a single state, for two years dissolves, and a new one forms where a region has
-drifted away from every bloc, but only if it would hold at least 5% of the weight. The
+drifted away from every bloc, but only if it would hold at least 5% of the weight. Once
+you hold all the blocs you can, one with at least twice the average number of
+states can split: if its far end outweighs your weakest bloc by a quarter for
+two years, that end leaves as a bloc of its own and the weakest dissolves. After
+a split, at least 15 years pass before the next. An incorporated state overseas
+favors the blocs whose anchors lie nearest. The
 page's Weight line shows where a bloc stands. The 1836 United States, for one, settles into a northern, a southern and a
 western bloc.
 
