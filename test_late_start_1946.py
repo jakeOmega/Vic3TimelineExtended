@@ -29,6 +29,7 @@ ECONOMY = ("pops", "population", "buildings", "production_methods")
 BY_HAND = (
     "common/history/extra_history.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
+    "common/history/diplomacy/te_late_start_truces.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
@@ -764,6 +765,28 @@ class MergedCulturesTest(unittest.TestCase):
         self.assertEqual(("cm_german", "protestant"), people.people_of("south_german", "protestant"))
         self.assertEqual(("cm_german", ""), people.people_of("north_german", ""))
         self.assertEqual(("afro_american", ""), people.people_of("afro_american", ""))
+
+
+class TruceTest(unittest.TestCase):
+    """The truces of the war just over (te_late_start_truces.txt)."""
+
+    def test_each_pair_once_and_no_subject_with_its_own_overlord(self):
+        folder = MOD / "common/history/diplomacy"
+        text = {p.name: p.read_text(encoding="utf-8-sig") for p in folder.glob("*.txt")}
+        pairs = []
+        for name in ("te_late_start_relations.txt", "te_late_start_truces.txt"):
+            for tag, block in re.findall(r"^\tc:(\w+) \?= \{\n(.*?)^\t\}", text[name], re.M | re.S):
+                pairs += [frozenset((tag, other)) for other in re.findall(r"create_bidirectional_truce = \{ country = c:(\w+)", block)]
+        self.assertGreater(len(pairs), 80)
+        self.assertEqual(len(pairs), len(set(pairs)))
+        subjects = set()
+        for name, script in text.items():
+            if "subjects" in name:
+                for tag, block in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", script, re.M | re.S):
+                    subjects |= {frozenset((tag, other)) for other in re.findall(r"country = c:(\w+)", block)}
+        self.assertIn(frozenset(("USA", "JAP")), subjects)
+        self.assertEqual(set(), subjects & set(pairs))
+        self.assertIn(frozenset(("FIN", "RUS")), pairs)
 
 
 class PeopleTest(unittest.TestCase):

@@ -88,6 +88,12 @@ While Stalin rules, the Red Army's presence holds the Eastern Bloc together
 with 45 points of cohesion and makes outsiders far less willing to join. The
 bonus fades over five years once he is gone, so expect the bloc to loosen then.
 
+Every defeated country has a truce until September 1950 with those that had been
+at war with it: Italy, Japan, Austria, Hungary, Romania, Bulgaria, Finland, Siam and the
+German zones. A country under one of the victors has none with that victor. A truce also
+rules out covert operations between the two. The United
+States, Britain and France each have a truce with the Soviet Union until January 1949.
+
 The Soviet Union opens with the Total War law, its economy still geared to the
 war. It pays no infamy for that, and gets none taken off if it gives the law up
 for Traditional Rules of War. The United States, Britain and France open with War

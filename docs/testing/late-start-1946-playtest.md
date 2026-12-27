@@ -269,6 +269,8 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_friend_joins` | A country that chose war for a friend (`te_pact46.50`) is in it a month later | `join_war` as in Korea and Palestine; BROKEN also comes if the war ended within the month |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
+| `late_start_truces` | On January 28, a few of the five-year truces between the defeated and their enemies stand, three of them a subject's | `common/history/diplomacy/te_late_start_truces.txt`; if only subjects lack theirs, the game refuses them |
+| `late_start_german_truces` | In January 1950, both Germanys still have their truce with Poland | Give the truces again in `te_late_start_two_germanies` |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
 | `late_start_towns` | On January 28, town centers in ten French states or more run trams | `te_late_start_run_towns` found no town centers, or can't read their methods, on the first day: call it from `te_late_start.20` instead |
@@ -319,6 +321,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **The truces after the war** (from December 27, unplayed). In January 1950 East and West Germany should still have theirs. A
+  truce also ends covert work between the two, so the Soviet Union can't work against Italy or Finland, nor the United States
+  against Hungary, Romania or Bulgaria, before September 1950: does the spying of those years look too thin?
 - **The Soviet Union's Total War** (from December 27, unplayed). It should open 1946 with no infamy from the law. At peace the
   AI prefers every other law of the group: `TE_LATE_START the Soviet Union no longer has Total War` dates the change. Its plays
   escalate 25% faster. The guards of `te_late_start_conquest.txt` drop plans before a play starts, so they should hold: does

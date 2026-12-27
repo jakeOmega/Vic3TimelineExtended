@@ -252,6 +252,20 @@ te_late_start_selfcheck_month = {
 			}
 			if = {
 				limit = {
+					c:ITA ?= { has_truce_with = c:FRA }
+					c:FRA ?= { has_truce_with = c:ITA }
+					c:JAP ?= { has_truce_with = c:CHI }
+					c:FIN ?= { has_truce_with = c:RUS }
+					c:GUS ?= { has_truce_with = c:POL }
+					c:GSV ?= { has_truce_with = c:FRA }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_truces"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_truces (Italy and Finland should have a truce with France and the Soviet Union, and the subjects Japan and the American and Soviet zones with China, Poland and France: history/diplomacy/te_late_start_truces.txt was not read, or the game gives a subject no truce)"
+			}
+			if = {
+				limit = {
 					c:USA ?= { scaled_gold_reserves > 0.75 }
 					c:GBR ?= { scaled_debt > 0.5 scaled_debt < 0.9 }
 				}
