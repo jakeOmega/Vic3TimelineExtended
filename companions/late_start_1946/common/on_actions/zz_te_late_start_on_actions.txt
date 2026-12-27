@@ -678,6 +678,17 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_2
 			c:PER = { trigger_event = { id = te_late_start.2 popup = yes } }
 		}
+		# Parliament voted on the company for the northern oil on October 22, 1947
+		if = {
+			limit = {
+				game_date >= 1947.10.1
+				game_date < 1951.1.1
+				NOT = { has_global_variable = te_late_start_sent_36 }
+				te_late_start_north_oil_waits = yes
+			}
+			set_global_variable = te_late_start_sent_36
+			c:PER = { trigger_event = { id = te_late_start.36 days = 21 popup = yes } }
+		}
 		if = {
 			limit = {
 				game_date >= 1947.1.20

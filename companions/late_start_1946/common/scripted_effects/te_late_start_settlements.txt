@@ -613,3 +613,13 @@ te_late_start_ask_once_more = {
 		custom_tooltip = te_late_start_refused_for_good_tt
 	}
 }
+
+# Any scope: Iran takes the northern oil back from the Soviet company
+te_late_start_close_northern_company = {
+	set_global_variable = { name = te_late_start_north_oil value = 3 }
+	c:PER ?= { te_ecw_drop_modifier = { NAME = te_late_start_shared_north } }
+	c:RUS ?= {
+		te_ecw_drop_modifier = { NAME = te_late_start_northern_company }
+		te_ecw_drop_modifier = { NAME = te_late_start_men_in_the_north }
+	}
+}

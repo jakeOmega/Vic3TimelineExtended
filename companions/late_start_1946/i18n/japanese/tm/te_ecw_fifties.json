@@ -243,6 +243,10 @@
   "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The crowds outside want the same.",
   "ja": "イギリスの会社が我が国の石油を汲み上げ、アーバーダーンで精製しています。昨年、同社がロンドンに納めた税金は、我が国に支払った石油代を上回りました。アメリカはサウジアラビアで利益を折半することに同意しています。同社の社員は、専用の映画館とバスのある柵の内側で暮らしています。議会では、ある老議員率いる委員会が、全事業の接収を議決しました。外の群衆も同じことを求めています。"
  },
+ "te_ecw.72.d_north": {
+  "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The company in the north, where the Soviet Union has the larger share, is not in the bill. The crowds outside want the same.",
+  "ja": "イギリスの会社が我が国の石油を汲み上げ、アーバーダーンで精製しています。昨年、同社がロンドンに納めた税金は、我が国に支払った石油代を上回りました。アメリカはサウジアラビアで利益を折半することに同意しています。同社の社員は、専用の映画館とバスのある柵の内側で暮らしています。議会では、ある老議員率いる委員会が、全事業の接収を議決しました。ソビエト連邦が過半を握る北部の会社は、法案に入っていません。外の群衆も同じことを求めています。"
+ },
  "te_ecw.72.f": {
   "en": "\\\"In Kaghazabad the houses are made of oil drums, beaten flat. In summer you can't touch the wall. We had one tap. On the other side of the canal there were lawns, and the water came out of a pipe onto the grass and turned around and around. My brother and I used to go and look at it. A man in white shorts came over and I thought that he was going to shout. He asked us if we were lost. He was quite kind. I have thought about that more than about any of the others.\\\"",
   "ja": "「カーガザーバードの家は、ドラム缶を叩いて平らにしたものでできている。夏は壁に触れない。水道の蛇口は一つだけだった。運河の向こう側には芝生があって、管から出た水が草の上にまかれ、くるくる、くるくる回っていた。兄と二人でよく見に行ったものだ。白い半ズボンの男がやって来たので、怒鳴られると思った。迷子かい、と聞かれた。とても親切な人だった。ほかの誰よりも、あの人のことを考えてきた」"
@@ -326,6 +330,10 @@
  "te_ecw.75.d": {
   "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The British say that he is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
   "ja": "イランの石油は2年以上も閉じ込められたままで、イランの首相は和解に応じません。イギリスは、彼が共産主義者に扉を開こうとしており、その党は国内で最もよく組織されていると言います。彼らには首相を排除する計画があります。シャーが勅令で解任し、ある将軍が後を引き継ぎ、金で雇った群衆に歓呼させるというものです。首相がイギリス大使館を閉鎖したため、自分たちでは実行できません。そこで我々にやってほしいのです。"
+ },
+ "te_ecw.75.d_north": {
+  "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The Soviet Union has an oil company of its own in the north. The British say that the prime minister is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
+  "ja": "イランの石油は2年以上も閉じ込められたままで、イランの首相は和解に応じません。ソビエト連邦は北部に自分の石油会社を持っています。イギリスは、首相が共産主義者に扉を開こうとしており、その党は国内で最もよく組織されていると言います。彼らには首相を排除する計画があります。シャーが勅令で解任し、ある将軍が後を引き継ぎ、金で雇った群衆に歓呼させるというものです。首相がイギリス大使館を閉鎖したため、自分たちでは実行できません。そこで我々にやってほしいのです。"
  },
  "te_ecw.75.f": {
   "en": "\\\"So this is how we get rid of that madman,\\\" the secretary said, and picked up the paper. It was twenty-two pages. He went around the table. He asked each of us and we each said yes, or said something that could be written down as yes. The ambassador said that we had no choice. I've thought about his voice since. I had flown in for it, I hadn't slept, and I remember that there was a dish of mints and that somebody was taking the paper off one very slowly so as not to make a noise.",

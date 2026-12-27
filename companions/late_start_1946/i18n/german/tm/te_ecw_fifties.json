@@ -243,6 +243,10 @@
   "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The crowds outside want the same.",
   "de": "Eine britische Gesellschaft fördert unser Öl und verarbeitet es in Abadan. Voriges Jahr hat sie London mehr an Steuern gezahlt als uns für das Öl. Die Amerikaner haben sich bereit erklärt, ihre Gewinne in Saudi-Arabien halbe-halbe zu teilen. Die Männer der Gesellschaft leben hinter einem Zaun mit eigenem Kino und eigenen Bussen. Im Parlament hat ein Ausschuss unter einem alten Abgeordneten dafür gestimmt, alles zu übernehmen. Die Menge draußen will dasselbe."
  },
+ "te_ecw.72.d_north": {
+  "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The company in the north, where the Soviet Union has the larger share, is not in the bill. The crowds outside want the same.",
+  "de": "Eine britische Gesellschaft fördert unser Öl und verarbeitet es in Abadan. Voriges Jahr hat sie London mehr an Steuern gezahlt als uns für das Öl. Die Amerikaner haben sich bereit erklärt, ihre Gewinne in Saudi-Arabien halbe-halbe zu teilen. Die Männer der Gesellschaft leben hinter einem Zaun mit eigenem Kino und eigenen Bussen. Im Parlament hat ein Ausschuss unter einem alten Abgeordneten dafür gestimmt, alles zu übernehmen. Die Gesellschaft im Norden, an der die Sowjetunion den größeren Anteil hat, steht nicht im Gesetzentwurf. Die Menge draußen will dasselbe."
+ },
  "te_ecw.72.f": {
   "en": "\\\"In Kaghazabad the houses are made of oil drums, beaten flat. In summer you can't touch the wall. We had one tap. On the other side of the canal there were lawns, and the water came out of a pipe onto the grass and turned around and around. My brother and I used to go and look at it. A man in white shorts came over and I thought that he was going to shout. He asked us if we were lost. He was quite kind. I have thought about that more than about any of the others.\\\"",
   "de": "„In Kaghazabad sind die Häuser aus flachgeklopften Ölfässern. Im Sommer kann man die Wand nicht anfassen. Wir hatten einen Wasserhahn. Auf der anderen Seite des Kanals gab es Rasenflächen, und das Wasser kam aus einem Rohr auf das Gras und drehte sich immer im Kreis. Mein Bruder und ich sind oft hingegangen und haben es angeschaut. Ein Mann in weißen Shorts kam herüber, und ich dachte, er würde schreien. Er fragte uns, ob wir uns verlaufen hätten. Er war ganz freundlich. Daran habe ich öfter gedacht als an alle anderen.“"
@@ -326,6 +330,10 @@
  "te_ecw.75.d": {
   "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The British say that he is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
   "de": "Irans Öl sitzt seit mehr als zwei Jahren fest, und der Premierminister will sich nicht einigen. Die Briten sagen, er öffne den Kommunisten die Tür, deren Partei die bestorganisierte im Land ist. Sie haben einen Plan, ihn loszuwerden. Der Schah würde ihn per Erlass absetzen, ein General würde übernehmen, und Menschenmengen würden fürs Jubeln bezahlt. Selbst können sie es nicht ausführen, denn er hat ihre Botschaft geschlossen. Sie möchten, dass wir es tun."
+ },
+ "te_ecw.75.d_north": {
+  "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The Soviet Union has an oil company of its own in the north. The British say that the prime minister is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
+  "de": "Irans Öl sitzt seit mehr als zwei Jahren fest, und der Premierminister will sich nicht einigen. Die Sowjetunion hat im Norden eine eigene Ölgesellschaft. Die Briten sagen, der Premierminister öffne den Kommunisten die Tür, deren Partei die bestorganisierte im Land ist. Sie haben einen Plan, ihn loszuwerden. Der Schah würde ihn per Erlass absetzen, ein General würde übernehmen, und Menschenmengen würden fürs Jubeln bezahlt. Selbst können sie es nicht ausführen, denn er hat ihre Botschaft geschlossen. Sie möchten, dass wir es tun."
  },
  "te_ecw.75.f": {
   "en": "\\\"So this is how we get rid of that madman,\\\" the secretary said, and picked up the paper. It was twenty-two pages. He went around the table. He asked each of us and we each said yes, or said something that could be written down as yes. The ambassador said that we had no choice. I've thought about his voice since. I had flown in for it, I hadn't slept, and I remember that there was a dish of mints and that somebody was taking the paper off one very slowly so as not to make a noise.",
@@ -1131,6 +1139,14 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "de": "Unsere Beamten sitzen in dem Gremium, das die Ruhrkohle verteilt."
  },
+ "te_ecw_secret_towns": {
+  "en": "Secret Towns on the Map",
+  "de": "Geheime Städte auf der Karte"
+ },
+ "te_ecw_secret_towns_desc": {
+  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
+  "de": "Die Inspektoren haben unsere geschlossenen Städte gesehen und gezählt, wie wenige Bomben wir haben."
+ },
  "te_ecw_shah_rules": {
   "en": "The Shah Rules",
   "de": "Der Schah herrscht"
@@ -1202,6 +1218,14 @@
  "te_ecw_tanks_sent_desc": {
   "en": "Our tanks fired on a strike.",
   "de": "Unsere Panzer haben auf Streikende geschossen."
+ },
+ "te_ecw_tied_to_the_west": {
+  "en": "Tied to the West",
+  "de": "An den Westen gebunden"
+ },
+ "te_ecw_tied_to_the_west_desc": {
+  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
+  "de": "Die Opposition sagt, wir hätten das andere Deutschland für einen Platz am französischen Tisch aufgegeben."
  },
  "te_ecw_tt_austria_given_up": {
   "en": "When the occupation ends, we lose Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it loses this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]",
@@ -1463,6 +1487,10 @@
   "en": "Stalin lives, and rules. He will be a year older next March.",
   "de": "Stalin lebt und regiert. Im nächsten März ist er ein Jahr älter."
  },
+ "te_ecw_tt_strikes_pay": {
+  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
+  "de": "Polen, die Tschechoslowakei und Ungarn hören, dass Streiks sich lohnen. In jedem dieser Länder werden 5% der Bevölkerung zu Radikalen, wenn es zu unserem Lager gehört."
+ },
  "te_ecw_tt_super": {
   "en": "Our laboratories start on a hydrogen bomb.",
   "de": "Unsere Laboratorien beginnen mit einer Wasserstoffbombe."
@@ -1510,25 +1538,5 @@
  "te_ecw_zone_in_austria_desc": {
   "en": "Our troops hold eastern Austria and its oilfields. Each month we take 0.1% of Austria's yearly GDP.",
   "de": "Unsere Truppen halten den Osten Österreichs und seine Ölfelder. Jeden Monat nehmen wir uns 0,1% von Österreichs jährlichem BIP."
- },
- "te_ecw_secret_towns": {
-  "en": "Secret Towns on the Map",
-  "de": "Geheime Städte auf der Karte"
- },
- "te_ecw_secret_towns_desc": {
-  "en": "The inspectors have seen our closed cities and counted how few bombs we have.",
-  "de": "Die Inspektoren haben unsere geschlossenen Städte gesehen und gezählt, wie wenige Bomben wir haben."
- },
- "te_ecw_tied_to_the_west": {
-  "en": "Tied to the West",
-  "de": "An den Westen gebunden"
- },
- "te_ecw_tied_to_the_west_desc": {
-  "en": "The opposition says that we have given up the other Germany for a place at the French table.",
-  "de": "Die Opposition sagt, wir hätten das andere Deutschland für einen Platz am französischen Tisch aufgegeben."
- },
- "te_ecw_tt_strikes_pay": {
-  "en": "Poland, Czechoslovakia and Hungary hear that strikes pay. 5% of the people of each become radicals, if the country is in our camp.",
-  "de": "Polen, die Tschechoslowakei und Ungarn hören, dass Streiks sich lohnen. In jedem dieser Länder werden 5% der Bevölkerung zu Radikalen, wenn es zu unserem Lager gehört."
  }
 }

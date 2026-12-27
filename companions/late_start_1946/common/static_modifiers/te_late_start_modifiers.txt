@@ -191,3 +191,49 @@ te_late_start_order_in_india = {
 	country_military_goods_cost_mult = 0.05
 	country_influence_mult = -0.05
 }
+
+# The oil of northern Iran, promised in 1946 (te_late_start.36 to .38)
+te_late_start_no_concessions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_late_start_shared_north = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.03
+	country_legitimacy_base_add = -5
+}
+
+te_late_start_own_survey = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_legitimacy_base_add = 3
+	state_construction_mult = -0.01
+}
+
+te_late_start_oil_refused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}
+
+te_late_start_army_on_the_aras = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	state_trade_capacity_mult = -0.03
+}
+
+te_late_start_autumn_maneuvers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.03
+}
+
+te_late_start_northern_company = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.02
+	country_influence_mult = 0.03
+	country_prestige_mult = 0.03
+}
+
+te_late_start_men_in_the_north = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_influence_mult = 0.05
+}

@@ -48,9 +48,48 @@ te_late_start.1 = {
 		exists = c:PER
 	}
 
+	# What was agreed: the troops for a promise, which Iran's parliament answers in te_late_start.36
+	option = {
+		name = te_late_start.1.e
+		default_option = yes
+		set_global_variable = te_late_start_iran_evacuated
+		te_late_start_leave_iran = yes
+		if = {
+			limit = { exists = c:AZB }
+			custom_tooltip = te_late_start_iran_leave
+		}
+		else = {
+			custom_tooltip = te_late_start_iran_leave_alone
+		}
+		custom_tooltip = {
+			text = te_late_start_north_promised
+			set_global_variable = { name = te_late_start_north_oil value = 1 }
+		}
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 10 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 5 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 5 }
+		}
+		if = {
+			limit = { exists = c:AZB }
+			change_relations = { country = c:AZB value = -20 }
+		}
+		if = {
+			limit = { exists = c:KUR }
+			change_relations = { country = c:KUR value = -20 }
+		}
+		ai_chance = { base = 16 }
+	}
+
 	option = {
 		name = te_late_start.1.a
-		default_option = yes
 		set_global_variable = te_late_start_iran_evacuated
 		te_late_start_leave_iran = yes
 		if = {
@@ -80,7 +119,7 @@ te_late_start.1 = {
 		else = {
 			custom_tooltip = te_late_start_iran_leave_alone
 		}
-		ai_chance = { base = 20 }
+		ai_chance = { base = 4 }
 	}
 
 	option = {
@@ -1909,5 +1948,238 @@ te_late_start.35 = {
 		custom_tooltip = te_late_start_trieste_stays
 		change_relations = { country = c:ITA value = -20 }
 		ai_chance = { base = 2 }
+	}
+}
+
+te_late_start.36 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.36.t
+	desc = te_late_start.36.d
+	flavor = te_late_start.36.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-27 (delayed_trigger): its sender tests all of it three weeks before; cancels if it changed since
+		c:PER ?= this
+		te_late_start_north_oil_waits = yes
+	}
+
+	option = {
+		name = te_late_start.36.a
+		default_option = yes
+		hidden_effect = { debug_log = "TE_LATE_START Iran northern oil refused [TimeKeeper.GetCurrentDate.GetString]" }
+		custom_tooltip = {
+			text = te_late_start_north_refused
+			set_global_variable = { name = te_late_start_north_oil value = 3 }
+			c:RUS ?= { trigger_event = { id = te_late_start.37 days = 21 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_late_start_no_concessions months = 24 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_late_start.36.b
+		hidden_effect = { debug_log = "TE_LATE_START Iran northern oil granted [TimeKeeper.GetCurrentDate.GetString]" }
+		custom_tooltip = {
+			text = te_late_start_north_kept
+			set_global_variable = { name = te_late_start_north_oil value = 2 }
+			c:RUS ?= { trigger_event = { id = te_late_start.38 days = 21 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_late_start_shared_north months = 120 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:RUS ?= { relations:root >= 30 } }
+				add = 4
+			}
+			modifier = {
+				trigger = { te_ecw_in_moscows_camp = yes }
+				add = 16
+			}
+		}
+	}
+
+	option = {
+		name = te_late_start.36.c
+		hidden_effect = { debug_log = "TE_LATE_START Iran northern oil kept for Iran [TimeKeeper.GetCurrentDate.GetString]" }
+		custom_tooltip = {
+			text = te_late_start_north_ours
+			set_global_variable = { name = te_late_start_north_oil value = 4 }
+			c:RUS ?= { trigger_event = { id = te_late_start.37 days = 21 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_treasury = { value = gdp multiply = -0.002 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_late_start_own_survey months = 60 }
+		ai_chance = { base = 3 }
+	}
+}
+
+te_late_start.37 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.37.t
+	desc = te_late_start.37.d
+	flavor = te_late_start.37.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-27 (delayed_trigger): [2 calls] holds when queued; cancels if Iran is gone or a war came in the three weeks
+		c:RUS ?= this
+		exists = c:PER
+		NOT = { has_war_with = c:PER }
+	}
+
+	option = {
+		name = te_late_start.37.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_late_start_baku_speaks
+			c:PER ?= { add_radicals = { value = small_radicals } }
+		}
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -5 }
+		}
+		add_modifier = { name = te_late_start_oil_refused months = 24 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_late_start.37.b
+		custom_tooltip = {
+			text = te_late_start_troops_on_the_aras
+			c:PER ?= { add_modifier = { name = te_late_start_army_on_the_aras months = 24 } }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = -40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		add_modifier = { name = te_late_start_autumn_maneuvers months = 24 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_late_start.37.c
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 25 }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		add_modifier = { name = te_late_start_oil_refused months = 36 }
+		ai_chance = {
+			base = 2
+			# Iran looks for the oil itself and has offered to sell it
+			modifier = {
+				trigger = { global_var:te_late_start_north_oil ?= 4 }
+				add = 8
+			}
+		}
+	}
+}
+
+te_late_start.38 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.38.t
+	desc = te_late_start.38.d
+	flavor = te_late_start.38.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_monopoly.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-27 (delayed_trigger): holds when queued; cancels if Iran is gone
+		c:RUS ?= this
+		exists = c:PER
+		global_var:te_late_start_north_oil ?= 2
+	}
+
+	option = {
+		name = te_late_start.38.a
+		default_option = yes
+		add_treasury = { value = gdp multiply = -0.0005 }
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 10 }
+		}
+		add_modifier = { name = te_late_start_northern_company months = 120 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_late_start.38.b
+		add_treasury = { value = gdp multiply = -0.0005 }
+		custom_tooltip = {
+			text = te_late_start_organizers_sent
+			c:PER ?= { add_radicals = { value = 0.03 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		add_modifier = { name = te_late_start_northern_company months = 120 }
+		add_modifier = { name = te_late_start_men_in_the_north months = 60 }
+		ai_chance = { base = 6 }
 	}
 }

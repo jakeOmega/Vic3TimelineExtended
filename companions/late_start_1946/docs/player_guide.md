@@ -484,7 +484,8 @@ does, Britain can refuse to let anyone buy the oil. The boycott cuts Iran's oil
 output by 70% until the quarrel is settled. After six months Iran can Settle for
 Half and Britain can Let Abadan Go. A boycott that lasts 54 months ends in
 Iran's favor. Before that, the United States may be asked to back a coup in Tehran,
-which works three times in five.
+which works three times in five. If a Soviet company works in Iran's north, the
+United States is likelier to agree, and a shah who takes power can close it.
 
 ### The Fourth Republic
 
@@ -717,11 +718,12 @@ are few and your towns still damaged.
 
 | When | Event | What you decide |
 |---|---|---|
-| March 1946 | The Date in the Iran Treaty | Leave northern Iran, or take its two breakaway governments as protectorates |
+| March 1946 | The Date in the Iran Treaty | Leave northern Iran, with or without a promise of its oil, or take its two breakaway governments as protectorates |
 | March 1946 | A Speech in Missouri | How to answer Churchill |
 | April 1946 | The Red Army Goes Home | Who gets Manchuria's cities, villages and arms depots |
 | August 1946 | Bases on the Bosporus | Whether to press Turkey over the Straits |
 | June 1947 | Invited to Paris | Whether you and your allies may take American money |
+| November 1947 | Null and Void, or Engineers for the Caspian | How to take a broken promise of oil, or whom to send if Iran keeps it |
 | Three months into China's war | What the Comrades Ask For | Arms for the Chinese Communists |
 | February 1948 | The President in Prague | What to do if Czechoslovakia turns its Communists out |
 | March 1948 | The Comrades in Rome | Money for the Italian left |
@@ -932,6 +934,7 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Transjordan | May 1946 | A Crown in Amman | What sort of king the emir will be |
 | Turkey | August 1946 | A Note from Moscow | Refuse Soviet bases, accept them, or offer talks |
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
+| Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
 | Turkey | Spring 1947 | Money for the Straits | Whether to take an American grant |
 | Egypt | May 1948 | The Mandate Ends | Invade Israel, send volunteers, or stay out |
 | Syria, Lebanon, Iraq, Saudi Arabia | May 1948 | The Border Tonight | Whether to join Egypt's war |

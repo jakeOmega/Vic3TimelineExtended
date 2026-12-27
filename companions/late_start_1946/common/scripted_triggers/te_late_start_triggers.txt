@@ -215,3 +215,18 @@ te_late_start_superpowers_opposed = {
 		}
 	}
 }
+
+# Any scope: Soviet troops left Iran for a promise of oil, and Iran's parliament has not voted on it
+te_late_start_north_oil_waits = {
+	global_var:te_late_start_north_oil ?= 1
+	exists = c:RUS
+	c:PER ?= {
+		is_subject = no
+		NOT = { has_war_with = c:RUS }
+	}
+}
+
+# Any scope: the Soviet company for Iran's northern oil is at work
+te_late_start_north_oil_shared = {
+	global_var:te_late_start_north_oil ?= 2
+}
