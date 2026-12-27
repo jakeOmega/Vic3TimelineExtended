@@ -208,6 +208,14 @@ class PioneerTest(unittest.TestCase):
         for figure in ("+10%", "+2%", "+6%"):
             self.assertIn(figure, LOC["te_lum_effect_astro_first"])
 
+    def test_the_next_attempt_gives_the_figures_and_no_fame(self):
+        for figure in ("now", "top", "floor"):
+            self.assertIn(f"ScriptValue('te_lum_fame_{figure}')", LOC["te_lum_stand_fame_tt"])
+        for figure in ("now", "floor"):
+            self.assertIn(f"ScriptValue('te_lum_fame_{figure}')", LOC["te_lum_stand_thanks_tt"])
+        for key in ("te_lum_stand_fame_tt", "te_lum_stand_thanks_tt", "te_lum_ov_pio_tt", "character_role_te_pioneer_desc"):
+            self.assertNotRegex(LOC[key].lower(), r"\bfame\b(?!_)|\bheight\b", key)
+
     def test_a_yearly_chance_behind_a_one_percent_roll_stays_under_100(self):
         self.assertLessEqual(constant("te_lum_fly_max") / 0.12, 100)
 

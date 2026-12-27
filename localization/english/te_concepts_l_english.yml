@@ -663,7 +663,7 @@
  ch_world_exposition_cost_desc:0 "Sustained spending on touring shows, foreign cultural centers, and sponsored translations."
  ch_world_exposition_desc:0 "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs."
  character_role_te_artist_desc:0 "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in."
- character_role_te_pioneer_desc:0 "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years."
+ character_role_te_pioneer_desc:0 "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, by less as the years pass."
  character_role_te_scientist_desc:0 "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in."
  character_role_te_star_desc:0 "A [concept_te_luminary] of film, music or sport. They raise the $country_mass_migration_attraction_mult$ and the $country_cultural_pull_mult$ of the country they live in."
  cheaty:0 "Debug Boost"

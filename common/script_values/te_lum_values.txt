@@ -674,6 +674,16 @@ te_lum_fame_now = {
 	min = te_lum_fame_old
 	multiply = te_lum_pio_times
 }
+# What they give right after a deed, and once it has faded, for the event that
+# offers the next attempt.
+te_lum_fame_top = {
+	value = te_lum_fame_new
+	multiply = te_lum_pio_times
+}
+te_lum_fame_floor = {
+	value = te_lum_fame_old
+	multiply = te_lum_pio_times
+}
 te_lum_fame_lost = {
 	value = te_lum_fame_new
 	subtract = te_lum_fame_old
