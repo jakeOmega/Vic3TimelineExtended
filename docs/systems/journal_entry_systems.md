@@ -1702,7 +1702,7 @@ Players only, behind the Custom Religion Allowed rule. A founding of 10 to 20 ye
 Pages 1 to 4 keep the numbers the old four-step wizard gave them, so the pick buttons' gates didn't change.
 
 ### Rules to keep
-- **Readiness is not a count of believers.** It measures how prepared the government is, and the bar and the status text say so. Believers are pops: `te_cr_following` is their share, counted once a month.
+- **Readiness is not a count of believers.** It measures how prepared the government is to make the new faith official, and the bar and the status text say that, without adding what it isn't (owner, 2026-12-27: the disclaimer read oddly). Believers are pops: `te_cr_following` is their share, counted once a month.
 - **The commitment's effects are scaling modifiers on the entry** (`te_cr_view_*` for interest groups, `te_cr_cause_*` for movements, and three for the origins), read from variables `te_cr_commit_doctrine` books. They end with the variables, through `te_cr_clear_commitment`. Never add or remove them by script.
 - **A doctrine's supporters, opponents, movement and origins sit in one row**, its `te_cr_commit_doctrine` call. The pick button's preview repeats the origins and `TE_CR_DOCTRINE_*_TT` the rest; `test_custom_religion_founding.py` compares them.
 - **What lasts goes through `te_cr_refresh_standing`** and nowhere else: the founder's authority, the national church, the plural settlement, the popular church's legitimacy, and the two variants that replace one of them. It runs at the break, at each ending, on a new ruler, yearly, and for a civil war's winner.
