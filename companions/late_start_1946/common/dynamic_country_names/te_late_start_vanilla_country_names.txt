@@ -1,0 +1,114 @@
+﻿# Vanilla and main mod countries whose name in 1946 their own files would get wrong. All keys but the last
+# two countries' are vanilla's, so they come translated.
+#
+# The country selection screen names countries before ranks are worked out. Vanilla's Soviet Union waits for great power
+# rank, so that screen said "Russian Soviet Republic" until the game had run. The date test covers whatever else isn't
+# ready there, as vanilla does for the Tokugawa Shogunate. From February on the name needs the other republics.
+INJECT:RUS = {
+	dynamic_country_name = {
+		name = dyn_c_soviet_union
+		adjective = dyn_c_soviet_union_adj
+		is_main_tag_only = yes
+		priority = 26
+		trigger = {
+			coa_def_communist_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					game_date < 1946.2.1
+					any_scope_state = {
+						state_region = {
+							NOT = { is_homeland = cu:russian }
+						}
+						count >= 15
+					}
+				}
+			}
+		}
+	}
+}
+
+# Vanilla calls it the Cape of Good Hope until the Struggle for the Highveld is won, which can't happen here
+INJECT:SAF = {
+	dynamic_country_name = {
+		name = dyn_c_union_of_south_africa
+		adjective = dyn_c_union_of_south_africa_adj
+		is_main_tag_only = yes
+		priority = 2
+		trigger = {
+			exists = scope:actor
+			NOT = { coa_def_republic_flag_trigger = yes }
+		}
+	}
+}
+
+# Vanilla keeps "Persia" for an unrecognized country
+INJECT:PER = {
+	dynamic_country_name = {
+		name = dyn_c_iran
+		adjective = dyn_c_iran_adj
+		is_main_tag_only = yes
+		priority = 2
+		trigger = {
+			exists = scope:actor
+		}
+	}
+}
+
+# Not for another Arab country that forms Arabia later
+ARA = {
+	dynamic_country_name = {
+		name = dyn_c_saudi_arabia
+		adjective = dyn_c_saudi_arabia_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					game_date < 1946.2.1
+					capital ?= { state_region = s:STATE_NEJD }
+				}
+			}
+		}
+	}
+}
+
+# "Sri Lanka" once it is a republic
+CEY = {
+	dynamic_country_name = {
+		name = BCE
+		adjective = BCE_ADJ
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+			NOT = { coa_def_republic_flag_trigger = yes }
+		}
+	}
+}
+
+DOM = {
+	dynamic_country_name = {
+		name = te_late_start_dominican_republic
+		adjective = DOM_ADJ
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+		}
+	}
+}
+
+# "Uyghuristan" in vanilla
+INJECT:XIN = {
+	dynamic_country_name = {
+		name = te_late_start_east_turkestan
+		adjective = te_late_start_east_turkestan_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			exists = scope:actor
+			NOT = { has_global_variable = china_shatters }
+		}
+	}
+}

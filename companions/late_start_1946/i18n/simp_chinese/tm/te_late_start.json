@@ -683,6 +683,10 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "zh": "1946年3月至11月，约65万德意志人前往美占区，40万人前往苏占区。一百多万人留下。"
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "zh": "多米尼加共和国"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "zh": "东德"
@@ -690,6 +694,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "zh": "东德"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "zh": "东突厥斯坦"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "zh": "东突厥斯坦"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",

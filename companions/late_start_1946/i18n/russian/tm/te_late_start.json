@@ -683,6 +683,10 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "ru": "С марта по ноябрь 1946 года около 650 тыс. немцев уезжают в американскую зону и 400 тыс. — в советскую. Более миллиона остаются."
  },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "ru": "Доминиканская Республика"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ru": "Восточная Германия"
@@ -690,6 +694,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "ru": "восточногерманский"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "ru": "Восточный Туркестан"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "ru": "восточнотуркестанский"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
