@@ -96,6 +96,12 @@ State the number the player will see, or the plain operation on it. Vanilla says
 | 50% faster | half again as fast |
 | 1 Cultural Pull, and Cultural Pull 5% higher | flat Cultural Pull, 5% more of it |
 
+**The game does the arithmetic, not the player** (owner, 2026-12-27). Never print a rule for working out a cost ("100, divided by our Reach into them"): print the result, and beside it any input the player can't look up elsewhere. In a diplomatic action's `custom_tooltip`, `[SCOPE.ScriptValue('x')|0]` reads a script value from the acting country, and the value may read `scope:target_country`, as vanilla's `upset_every_princely_state_variable_liberty_desire_tt` does. Print the same script value the effect charges, so the two can't differ (`ch_act_charm_pay_tt`).
+
+> **Before** (`ch_act_institute_pay_tt`): We spend Soft Power to open the institute: 100, divided by our Reach into them.
+> **After:** We spend 167 Soft Power to open the institute. The base cost is 100.
+> Our Reach into them is ×0.60. The higher it is, the less our acts there cost.
+
 **"By" or "to".** "By" gives the change, "to" gives the result. For a half they agree; for anything else they do not: "reduced by 20%" leaves 80%, "reduced to 20%" leaves 20%. Write the one the player needs to plan, and when both matter give both: "reduced by 30%, to 70% of its base".
 
 **A fraction is a figure.** Write 25%, 33% and 10% of GDP, not "a quarter", "a third" and "a tenth of GDP". Half and double (halved, twice) are the only fractions that stay words, since a reader takes them in at once (owner, 2026-12-08). Vanilla's rules text has one spelled fraction in 100,972 texts, and the mod's has 194. "The firm's quarters" are a unit of time, not a fraction, and stay.

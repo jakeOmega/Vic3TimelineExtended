@@ -16560,8 +16560,8 @@
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 기술 금수를 부과했습니다."
  },
  "te_rc_technology_embargo_desc": {
-  "en": "Cuts another [concept_country]'s [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation], times 50 at $principle_group_technology_controls$ III, 75 at IV or 100 at V, in percent. The cut is at most 50%. A bloc with 40% of the world's innovation cuts it by 20%, 30% or 40%. Only one country can be embargoed at a time.",
-  "ko": "다른 [concept_country]의 [concept_technology_spread]를 세계 주간 [concept_innovation]에서 블록이 차지하는 비중에 $principle_group_technology_controls$ III에서는 50, IV에서는 75, V에서는 100을 곱한 값(%)만큼 감소시킵니다. 감소량은 최대 50%입니다. 세계 혁신의 40%를 가진 블록은 20%, 30% 또는 40%를 감소시킵니다. 금수는 한 번에 한 국가에만 부과할 수 있습니다."
+  "en": "Cuts another [concept_country]'s [concept_technology_spread] by at most 50%. The cut grows with the bloc's share of the world's weekly [concept_innovation] and with its tier of $principle_group_technology_controls$.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] Only one country can be embargoed at a time.",
+  "ko": "다른 [concept_country]의 [concept_technology_spread]를 최대 50% 감소시킵니다. 감소량은 세계 주간 [concept_innovation]에서 블록이 차지하는 비중과 $principle_group_technology_controls$ 단계가 높을수록 커집니다.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] 금수는 한 번에 한 국가에만 부과할 수 있습니다."
  },
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",

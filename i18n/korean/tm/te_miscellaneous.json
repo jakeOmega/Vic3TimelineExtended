@@ -9208,20 +9208,20 @@
   "ko": "자국의 정치 모델이 그곳에서 일으킨 운동이 5년 동안 지지를 얻습니다."
  },
  "ch_act_champion_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to champion the movement. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ko": "[concept_ch_soft_power]를 써서 운동을 후원합니다. 비용은 기본 비용을 해당국에 대한 우리의 [concept_ch_reach]으로 나눈 값이며, [Concept('concept_ch_institute','문화원')]이 있는 곳에서는 25% 줄어듭니다."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [concept_ch_soft_power] to champion the movement. The base cost is #v [SCOPE.ScriptValue('ch_cost_champion')|0]#!.\\n$ch_act_reach_tt$",
+  "ko": "[concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#!을(를) 써서 운동을 후원합니다. 기본 비용은 #v [SCOPE.ScriptValue('ch_cost_champion')|0]#!입니다.\\n$ch_act_reach_tt$"
  },
  "ch_act_champion_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ko": "이곳에 필요한 [concept_ch_soft_power] 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! [concept_ch_soft_power] needed",
+  "ko": "필요한 [concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_champion_target')|0]#! 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
  },
  "ch_act_charm_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to begin the Charm Offensive. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ko": "[concept_ch_soft_power]를 써서 매력 공세를 시작합니다. 비용은 기본 비용을 해당국에 대한 우리의 [concept_ch_reach]으로 나눈 값이며, [Concept('concept_ch_institute','문화원')]이 있는 곳에서는 25% 줄어듭니다."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [concept_ch_soft_power] to begin the Charm Offensive. The base cost is #v [SCOPE.ScriptValue('ch_cost_charm')|0]#!.\\n$ch_act_reach_tt$",
+  "ko": "[concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#!을(를) 써서 매력 공세를 시작합니다. 기본 비용은 #v [SCOPE.ScriptValue('ch_cost_charm')|0]#!입니다.\\n$ch_act_reach_tt$"
  },
  "ch_act_charm_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ko": "이곳에 필요한 [concept_ch_soft_power] 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! [concept_ch_soft_power] needed",
+  "ko": "필요한 [concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_charm_target')|0]#! 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
  },
  "ch_act_court_effect_tt": {
   "en": "Our power bloc gains 100 leverage over them.",
@@ -9236,12 +9236,12 @@
   "ko": "해당국이 우리 세력 블록에 속하지 않음"
  },
  "ch_act_court_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to court them. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ko": "[concept_ch_soft_power]를 써서 해당국을 포섭합니다. 비용은 기본 비용을 해당국에 대한 우리의 [concept_ch_reach]으로 나눈 값이며, [Concept('concept_ch_institute','문화원')]이 있는 곳에서는 25% 줄어듭니다."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [concept_ch_soft_power] to court them. The base cost is #v [SCOPE.ScriptValue('ch_cost_court')|0]#!.\\n$ch_act_reach_tt$",
+  "ko": "[concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#!을(를) 써서 해당국을 포섭합니다. 기본 비용은 #v [SCOPE.ScriptValue('ch_cost_court')|0]#!입니다.\\n$ch_act_reach_tt$"
  },
  "ch_act_court_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ko": "이곳에 필요한 [concept_ch_soft_power] 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! [concept_ch_soft_power] needed",
+  "ko": "필요한 [concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_court_target')|0]#! 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
  },
  "ch_act_festival_cost_tt": {
   "en": "We have 200 [concept_ch_soft_power]",
@@ -9256,12 +9256,12 @@
   "ko": "[concept_power_bloc]에 속해 있음"
  },
  "ch_act_institute_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to open the institute: 100, divided by our [concept_ch_reach] into them.",
-  "ko": "[concept_ch_soft_power]를 써서 문화원을 엽니다. 비용은 100을 해당국에 대한 우리의 [concept_ch_reach]으로 나눈 값입니다."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [concept_ch_soft_power] to open the institute. The base cost is #v [SCOPE.ScriptValue('ch_cost_institute')|0]#!.\\n$ch_act_reach_tt$",
+  "ko": "[concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#!을(를) 써서 문화원을 엽니다. 기본 비용은 #v [SCOPE.ScriptValue('ch_cost_institute')|0]#!입니다.\\n$ch_act_reach_tt$"
  },
  "ch_act_institute_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ko": "이곳에 필요한 [concept_ch_soft_power] 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! [concept_ch_soft_power] needed",
+  "ko": "필요한 [concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_institute_target')|0]#! 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
  },
  "ch_act_mandate_room_tt": {
   "en": "Our [concept_power_bloc] holds fewer than #v 5#! [concept_power_bloc_mandate]s",
@@ -9283,6 +9283,14 @@
   "en": "We rally the Assembly. It costs 150 [concept_ch_soft_power] and lasts five years.",
   "ko": "총회를 결집합니다. 150 [concept_ch_soft_power]가 들며 5년 동안 이어집니다."
  },
+ "ch_act_reach_institute_tt": {
+  "en": " Our [Concept('concept_ch_institute','Cultural Institute')] there takes another #G 25%#! off.",
+  "ko": " 그곳에 있는 우리 [Concept('concept_ch_institute','문화원')] 덕분에 비용이 #G 25%#! 더 줄어듭니다."
+ },
+ "ch_act_reach_tt": {
+  "en": "Our [concept_ch_reach] into them is #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!. The higher it is, the less our acts there cost.[SelectLocalization(GreaterThan_CFixedPoint(SCOPE.ScriptValue('ch_institute_here_display'), '(CFixedPoint)0'), 'ch_act_reach_institute_tt', 'te_tt_blank')]",
+  "ko": "해당국에 대한 우리의 [concept_ch_reach]은 #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!입니다. 높을수록 그곳에서 우리의 활동 비용이 줄어듭니다.[SelectLocalization(GreaterThan_CFixedPoint(SCOPE.ScriptValue('ch_institute_here_display'), '(CFixedPoint)0'), 'ch_act_reach_institute_tt', 'te_tt_blank')]"
+ },
  "ch_act_rehabilitation_cost_tt": {
   "en": "We have 300 [concept_ch_soft_power]",
   "ko": "[concept_ch_soft_power] 300 보유"
@@ -9300,12 +9308,12 @@
   "ko": "문화 르네상스가 시작됩니다. 250 [concept_ch_soft_power]가 들며 5년 동안 이어집니다."
  },
  "ch_act_scholarships_pay_tt": {
-  "en": "We spend [concept_ch_soft_power] to fund the Scholarships. The cost is the base cost divided by our [concept_ch_reach] into them, and 25% less where we have a [Concept('concept_ch_institute','Cultural Institute')].",
-  "ko": "[concept_ch_soft_power]를 써서 장학 사업에 자금을 댑니다. 비용은 기본 비용을 해당국에 대한 우리의 [concept_ch_reach]으로 나눈 값이며, [Concept('concept_ch_institute','문화원')]이 있는 곳에서는 25% 줄어듭니다."
+  "en": "We spend #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [concept_ch_soft_power] to fund the Scholarships. The base cost is #v [SCOPE.ScriptValue('ch_cost_scholarships')|0]#!.\\n$ch_act_reach_tt$",
+  "ko": "[concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#!을(를) 써서 장학 사업에 자금을 댑니다. 기본 비용은 #v [SCOPE.ScriptValue('ch_cost_scholarships')|0]#!입니다.\\n$ch_act_reach_tt$"
  },
  "ch_act_scholarships_target_cost_tt": {
-  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the [concept_ch_soft_power] needed here",
-  "ko": "이곳에 필요한 [concept_ch_soft_power] 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
+  "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! of the #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! [concept_ch_soft_power] needed",
+  "ko": "필요한 [concept_ch_soft_power] #v [SCOPE.ScriptValue('ch_cost_scholarships_target')|0]#! 중 #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_display')|0]#! 보유"
  },
  "ch_act_status_waiting": {
   "en": "#lore Waiting#!",
@@ -9560,8 +9568,8 @@
   "ko": "문화원이 문을 닫습니다."
  },
  "ch_institute_effect_tt": {
-  "en": "[GetPlayer.GetCustom('te_cultural_institute_name')], while it stands: +0.4 [concept_ch_reach] into them, 3% on our Pull Multiplier, slowly improving relations, and our other acts here cost 25% less.",
-  "ko": "[GetPlayer.GetCustom('te_cultural_institute_name')], 유지되는 동안: 해당국에 대한 [concept_ch_reach] +0.4, 우리의 흡인력 배율 3%, 관계 서서히 개선, 이곳에서의 다른 활동 비용 25% 감소."
+  "en": "[GetPlayer.GetCustom('te_cultural_institute_name')], while it stands:\\n• Our [concept_ch_reach] into them rises from #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#! to #G ×[SCOPE.ScriptValue('ch_institute_reach_after_display')|2]#!\\n• Our other [concept_ch_soft_power] acts there cost #G [SCOPE.ScriptValue('ch_institute_saving_display')|0]%#! less\\n• Our Pull Multiplier rises by #G 3%#!\\n• Our relations slowly improve",
+  "ko": "[GetPlayer.GetCustom('te_cultural_institute_name')], 유지되는 동안:\\n• 해당국에 대한 우리의 [concept_ch_reach]이 #v ×[SCOPE.ScriptValue('ch_reach_into_target_display')|2]#!에서 #G ×[SCOPE.ScriptValue('ch_institute_reach_after_display')|2]#!(으)로 상승\\n• 그곳에서 우리의 다른 [concept_ch_soft_power] 활동 비용 #G [SCOPE.ScriptValue('ch_institute_saving_display')|0]%#! 감소\\n• 우리의 흡인력 배율 #G 3%#! 상승\\n• 관계 서서히 개선"
  },
  "ch_institute_host_open_tt": {
   "en": "They are not running Cultural Protectionism",
@@ -12915,6 +12923,10 @@
   "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization receives money from abroad each quarter: 0.025% of its country's GDP a year at priority 1, up to four times that when fully operational at priority 3. Its militancy rises by 3 for each such step, at most 12.",
   "ko": "[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]개월째에 공작이 #bold;yellow 구축 중#! 단계가 되면, 그때부터 조직이 분기마다 해외에서 자금을 받습니다. 우선순위 1에서는 연간 해당 국가 GDP의 0.025%이며, 우선순위 3에서 완전 가동하면 그 4배까지 늘어납니다. 이 단계가 하나 오를 때마다 조직의 과격도가 3씩, 최대 12까지 상승합니다."
  },
+ "covert_fund_org_launch_tt": {
+  "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization receives @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! a year from abroad, paid each quarter. Its militancy rises by #v 3#!.\\nWhen the operation is fully operational at priority 3, the organization receives @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! a year and its militancy rises by #v 12#!.",
+  "ko": "[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]개월째에 공작이 #bold;yellow 구축 중#! 단계가 되면, 그때부터 조직이 해외에서 연간 @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#!을(를) 분기마다 나누어 받습니다. 과격도는 #v 3#! 상승합니다.\\n공작이 우선순위 3에서 완전 가동하면 조직은 연간 @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#!을(를) 받고 과격도는 #v 12#! 상승합니다."
+ },
  "covert_ideological_subversion_action": {
   "en": "Covert: $iw_op_name_ideological_subversion$",
   "ko": "비밀 공작: $iw_op_name_ideological_subversion$"
@@ -13394,6 +13406,10 @@
  "covert_undermine_org_extra_tt": {
   "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization loses money each quarter: 0.025% of its country's GDP a year at priority 1, up to four times that when fully operational at priority 3. Its open body (its network once underground) takes 5 pressure a quarter for each such step, and its chance of having its secrets uncovered rises by 5 for each step, at most 20.",
   "ko": "[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]개월째에 공작이 #bold;yellow 구축 중#! 단계가 되면, 그때부터 조직이 분기마다 자금을 잃습니다. 우선순위 1에서는 연간 해당 국가 GDP의 0.025%이며, 우선순위 3에서 완전 가동하면 그 4배까지 늘어납니다. 이 단계가 하나 오를 때마다 공개 조직(지하화한 경우에는 조직망)은 분기마다 압박 5를 받고, 비밀이 드러날 확률이 5씩, 최대 20까지 증가합니다."
+ },
+ "covert_undermine_org_launch_tt": {
+  "en": "From month [GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0], when the operation is #bold;yellow Establishing#!, the organization loses @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#! a year, taken each quarter. Its open body (its network once underground) takes #v 5#! pressure a quarter. Its chance of having its secrets uncovered rises by #v 5#!.\\nWhen the operation is fully operational at priority 3, the organization loses @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#! a year, the pressure is #v 20#! and the chance rises by #v 20#!.",
+  "ko": "[GetPlayer.MakeScope.ScriptValue('covert_op_phase_2_month')|0]개월째에 공작이 #bold;yellow 구축 중#! 단계가 되면, 그때부터 조직이 연간 @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year')|K]#!을(를) 분기마다 나누어 잃습니다. 공개 조직(지하화한 경우에는 조직망)은 분기마다 압박 #v 5#!를 받습니다. 비밀이 드러날 확률은 #v 5#! 증가합니다.\\n공작이 우선순위 3에서 완전 가동하면 조직은 연간 @money!#v [SCOPE.ScriptValue('te_pa_fb_launch_year_max')|K]#!을(를) 잃고, 압박은 #v 20#!이 되며, 확률은 #v 20#! 증가합니다."
  },
  "covert_warfare_unlock_early_tt": {
   "en": "$central_archives$, or an [Concept('concept_operation_slots', 'operation slot')] beyond what your rank grants, from $mainframe_computers$, $computer_networks$, $cyber_warfare$, $quantum_computing$ or $law_ministry_of_intelligence_and_security$",
@@ -24624,8 +24640,8 @@
   "ko": "10년 동안 적의 핵전력이 우리의 전쟁 지지를 깎는 속도가 절반이 됨"
  },
  "nd_taboo_tt_strike_answer": {
-  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo, now #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!, still falls — by half what a first use would cost it.",
-  "ko": "핵 공격에 대한 응수: [concept_infamy] #G 없음#!. 현재 #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!인 핵 금기는 그래도 선제 사용이 끼칠 피해의 절반만큼 약해집니다."
+  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo still falls, by #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_strategic')|1]#! from #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. A first use would cost it twice as much.",
+  "ko": "핵 공격에 대한 응수: [concept_infamy] #G 없음#!. 핵 금기는 그래도 현재 #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!에서 #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_strategic')|1]#!만큼 약해집니다. 선제 사용이라면 그 두 배만큼 약해집니다."
  },
  "nd_taboo_tt_strike_first_use": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#! with every country but theirs. The nuclear taboo stands at #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!: the higher it stands, the more the world recoils.",
@@ -24634,6 +24650,10 @@
  "nd_taboo_tt_strike_first_use_breaker": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#! with every country except theirs. We are a [concept_taboo_breaker], so the world judges our use by a taboo of #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_price_value')|0]#!, not the #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#! it stands at now.",
   "ko": "공격이 명중하면: [concept_infamy] #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_strategic')|0]#!, 상대를 제외한 모든 국가와의 관계 #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_strategic')|0]#!. 우리는 [concept_taboo_breaker]이므로, 세계는 현재의 #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!(이)가 아니라 #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_price_value')|0]#!의 금기를 기준으로 우리의 사용을 심판합니다."
+ },
+ "nd_taboo_tt_tactical_answer": {
+  "en": "An answer to a nuclear strike: #G no#! [concept_infamy]. The nuclear taboo still falls, by #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_tactical')|1]#! from #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!. A first use would cost it twice as much.",
+  "ko": "핵 공격에 대한 응수: [concept_infamy] #G 없음#!. 핵 금기는 그래도 현재 #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!에서 #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_answer_loss_tactical')|1]#!만큼 약해집니다. 선제 사용이라면 그 두 배만큼 약해집니다."
  },
  "nd_taboo_tt_tactical_first_use": {
   "en": "If it gets through: #R +[GetPlayer.MakeScope.ScriptValue('nd_taboo_infamy_tactical')|0]#! [concept_infamy], and relations #R [GetPlayer.MakeScope.ScriptValue('nd_taboo_world_relations_tactical')|0]#! with every country but theirs. The nuclear taboo stands at #v [GetPlayer.MakeScope.ScriptValue('nd_taboo_value')|0]#!: the higher it stands, the more the world recoils.",
@@ -67550,6 +67570,10 @@
  "te_rc_technology_embargo_not_member_tt": {
   "en": "The target is not a member of our [concept_power_bloc]",
   "ko": "대상이 우리 [concept_power_bloc]의 회원국이 아님"
+ },
+ "te_rc_technology_embargo_now_tt": {
+  "en": " An embargo of ours would now cut it by #v [GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points')|1]%#!.",
+  "ko": " 지금 우리가 금수를 부과하면 #v [GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points')|1]%#! 감소합니다."
  },
  "te_rc_technology_embargo_one_tt": {
   "en": "We have no other $te_rc_technology_embargo$ in place",

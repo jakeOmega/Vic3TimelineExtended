@@ -334,6 +334,21 @@ nd_taboo_infamy_tactical = {
 	multiply = nd_taboo_infamy_tactical_per_point
 }
 
+# What the score loses at once to an answer to a nuclear strike, one warhead,
+# for the strike previews (nd_taboo_tt_strike_answer, nd_taboo_tt_tactical_answer).
+nd_taboo_answer_loss_strategic = {
+	value = nd_taboo_shock_strategic
+	multiply = nd_taboo_retaliation_factor
+	multiply = -1
+	max = nd_taboo_value
+}
+nd_taboo_answer_loss_tactical = {
+	value = nd_taboo_shock_tactical
+	multiply = nd_taboo_retaliation_factor
+	multiply = -1
+	max = nd_taboo_value
+}
+
 # A public ultimatum, going public, an offensive doctrine.
 nd_taboo_infamy_threat = {
 	value = nd_taboo_value

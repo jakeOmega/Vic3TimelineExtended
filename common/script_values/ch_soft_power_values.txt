@@ -240,6 +240,44 @@ ch_reach_into_target_display = {
 	divide = 100
 }
 
+# For the acts' tooltips, which print what the player pays and why. SCOPE.ScriptValue in a diplomatic action's
+# custom_tooltip sees root and scope:target_country, as vanilla's upset_every_princely_state lines do.
+# 1 with an institute of ours there, 0 without.
+ch_institute_here_display = {
+	value = 0
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		add = 1
+	}
+}
+
+# Before the institute opens: our reach there once it stands, and how many
+# percent less the other acts there then cost.
+ch_institute_reach_after_display = {
+	value = ch_reach_into_target
+	add = ch_institute_reach
+	multiply = 100
+	round = yes
+	divide = 100
+}
+
+ch_institute_saving_display = {
+	value = ch_reach_into_target
+	divide = {
+		value = ch_reach_into_target
+		add = ch_institute_reach
+	}
+	multiply = ch_cost_institute_discount
+	multiply = -100
+	add = 100
+	round = yes
+}
+
 ch_cost_institute_target = {
 	value = ch_cost_institute
 	divide = ch_reach_into_target

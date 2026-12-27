@@ -16564,8 +16564,8 @@
   "es": "[INITIATOR_COUNTRY.GetName] ha sometido a [TARGET_COUNTRY.GetName] a un embargo tecnológico."
  },
  "te_rc_technology_embargo_desc": {
-  "en": "Cuts another [concept_country]'s [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation], times 50 at $principle_group_technology_controls$ III, 75 at IV or 100 at V, in percent. The cut is at most 50%. A bloc with 40% of the world's innovation cuts it by 20%, 30% or 40%. Only one country can be embargoed at a time.",
-  "es": "Recorta, en otro [concept_country|l], su [concept_technology_spread|l] en la cuota del bloque de la [concept_innovation|l] semanal del mundo, multiplicada por 50 con $principle_group_technology_controls$ III, 75 con IV o 100 con V, en porcentaje. El recorte es como máximo del 50%. Un bloque con el 40% de la innovación mundial lo reduce un 20%, un 30% o un 40%. Solo se puede embargar a un país a la vez."
+  "en": "Cuts another [concept_country]'s [concept_technology_spread] by at most 50%. The cut grows with the bloc's share of the world's weekly [concept_innovation] and with its tier of $principle_group_technology_controls$.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] Only one country can be embargoed at a time.",
+  "es": "Recorta, en otro [concept_country|l], su [concept_technology_spread|l] en un 50% como máximo. El recorte crece con la cuota del bloque en la [concept_innovation|l] semanal del mundo y con su nivel de $principle_group_technology_controls$.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] Solo se puede embargar a un país a la vez."
  },
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",

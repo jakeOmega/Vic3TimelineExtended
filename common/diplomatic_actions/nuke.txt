@@ -313,7 +313,7 @@ tactical_nuke_diplo_action = {
 		# What success will cost (the nuclear taboo, nuclear_taboo_values.txt).
 		if = {
 			limit = { nd_was_struck_by = { ENEMY = scope:target_country } }
-			custom_tooltip = nd_taboo_tt_strike_answer
+			custom_tooltip = nd_taboo_tt_tactical_answer
 		}
 		else = {
 			# A taboo-breaker pays by the taboo before its run (nd_taboo_price_value).
