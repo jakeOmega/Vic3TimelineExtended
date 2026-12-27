@@ -74,11 +74,18 @@ Example: the overview's first row and the agency icons in `gui/journal_entry_wid
 - A good or bad number is coloured (`#G`/`#R`), and a trend gets an arrow icon rather than a sentence. The same convention holds everywhere: green is good for the player and red is bad, whatever the direction. *(play-test, 2026-12-02)* A signed figure's `|+` colours a rise green, so a figure the player would rather see fall takes `|=-` (a rise red): an organization's militancy terms were drawn with `|+1`, and the terms that raise it read as good news.
 - *(play-test)* **The parts of a total are bars**, like the UN's authority pillars: one row per component, with a label, a fixed-width bar over an approximate range and a signed value. Examples are the parts of cultural pull and the terms moving colonial stability.
 
+- *(owner, 2026-12-27)* **A total made of many places says which places.** Colonial Acceptance moved stability by one figure, and with many territories the player couldn't tell which ones to act on. List the contributors under the total, largest effect first, each with its own signed share, and fold the rest behind Show More (Acceptance by State, `te_ce_acceptance_list`). The rows must add up to the total, so give them a list of their own where an existing table counts different things.
+- *(owner, 2026-12-27)* **A bonus in force is marked on the thing that gives it**, with the effect we have now on hover: the gold star on a skill that gives a skilled public's bonus. A line inside a long tooltip is not enough.
+- *(owner, 2026-12-27)* **A limit with a penalty shows beside the figure it limits**, before the player crosses it: "Infantry and Marines: 34% (at least 40%)", red with vanilla's warning icon when short.
+
 ### 6. Buttons carry their own reasons
 
 - A button sits **beside the item it acts on** or **centred** under it, never flush left under a wide block.
 - A button that can't be pressed is greyed, and its tooltip lists the failing condition (`IsValidTooltip`, concatenated with the effect preview, gotcha #16). The row's text does not repeat that reason. `button_reason_audit.py` flags a button with no `IsValidTooltip`, and a condition that would print as raw script.
 - Something true of every row is said **once, above the rows**. For example, "another delegation holds the floor" greys all eighteen proposal buttons but is printed once.
+
+- *(owner, 2026-12-27)* **A cooldown shows its time left on the page itself.** The button reads "38 months" in place of its verb until it can be used again; a modifier on another screen that carries the same date is not enough (the Soft Power acts; how script can know the time left: `scripting_best_practices.md` § "Script Can't Read How Long a Timed Variable Has Left").
+- *(owner, 2026-12-27)* **Buttons go above a list that can grow, not below it.** Find Talent Abroad and Open World Events sat under the luminaries, and a powerful country's list pushed them off the screen. Such a list also folds from its header, which keeps its count.
 
 ### 7. Sections
 
