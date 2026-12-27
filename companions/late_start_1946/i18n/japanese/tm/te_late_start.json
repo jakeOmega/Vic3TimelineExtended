@@ -875,6 +875,14 @@
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "ja": "より強い国がこの国の防衛を約束し、見返りに勢力ブロックへの加盟を求めていない。"
  },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "ja": "ラスタヌラのタンカー"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "ja": "アラビアン・アメリカン石油会社はラスタヌラに製油所とタンカー用の積出港を建設した。ヨーロッパやアメリカから石油を積みに船がやって来る。"
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ja": "アメリカとの協定はありません。"
@@ -934,6 +942,14 @@
  "te_late_start_refused_for_good_tt": {
   "en": "This answer is final. We will not be asked again.",
   "ja": "この回答は最終です。再び問われることはありません。"
+ },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "ja": "入植者募集"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "ja": "政府はヨーロッパから来る家族の渡航費の一部を負担し、受け入れ先の国を待つ難民のいる収容所に係官を派遣している。"
  },
  "te_late_start_spending_at_last": {
   "en": "Spending at Last",

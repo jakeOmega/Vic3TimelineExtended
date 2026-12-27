@@ -8,6 +8,7 @@ te_late_start_land.1 = {
 
 	immediate = {
 		te_late_start_hold_american_workforce = yes
+		te_late_start_call_for_settlers = yes
 		trigger_event = { id = te_late_start_land.2 days = 1 }
 	}
 }

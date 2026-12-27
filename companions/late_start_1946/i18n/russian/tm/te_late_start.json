@@ -875,6 +875,14 @@
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "ru": "Более сильная страна обещала защищать эту и не просила её взамен вступить в силовой блок."
  },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "ru": "Танкеры в Рас-Тануре"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "ru": "Арабо-американская нефтяная компания построила в Рас-Тануре нефтеперерабатывающий завод и танкерный терминал, и за нефтью приходят суда из Европы и Соединённых Штатов."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ru": "Пакта с Соединёнными Штатами нет."
@@ -934,6 +942,14 @@
  "te_late_start_refused_for_good_tt": {
   "en": "This answer is final. We will not be asked again.",
   "ru": "Этот ответ окончательный. Нас больше не спросят."
+ },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "ru": "Требуются переселенцы"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "ru": "Правительство оплачивает семьям из Европы часть проезда, а его чиновники объезжают лагеря, где беженцы ждут страну, которая их примет."
  },
  "te_late_start_spending_at_last": {
   "en": "Spending at Last",

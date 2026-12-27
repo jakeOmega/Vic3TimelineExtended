@@ -5,11 +5,19 @@ te_late_start_home_and_college = {
 	state_working_adult_ratio_add = -0.04
 }
 
-# On the United States, fading over twenty years (te_late_start_hold_american_workforce). In the long game of December 27, 2026
-# its investors put 14% of its GDP into new buildings in 1948, 17% in 1951 and 26% in 1955, and its income a head grew 56% from
-# 1948 to 1955, against 20% in fact (Maddison, 1990 dollars: 9,065 to 10,897). This takes 54% of what they put aside in 1948,
-# 45% in 1951 and 33% in 1955, for about a sixth of GDP
+# On the United States, fading over forty years (te_late_start_hold_american_workforce). In the first long game of December 27, 2026
+# its investors put 14% of its GDP into new buildings in 1948, 17% in 1951 and 26% in 1955, where a steady sixth is about right. In the
+# second, -0.6 fading over twenty left 3.5%, 5.6% and 15.3%, so it bit hardest when it was needed least. This is about -0.38 in 1948
+# and -0.31 in 1955
 te_late_start_spending_at_last = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_weekly_investment_pool_mult = -0.6
+	country_weekly_investment_pool_mult = -0.4
+}
+
+# On Canada and Australia, fading over fifteen years (te_late_start_call_for_settlers). In fact each took in about a million people from
+# Europe from 1947 to 1955 (from memory), many with their passage paid. In the second long game Canada lost 974,000 and Australia 214,000
+te_late_start_settlers_wanted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_mass_migration_attraction_mult = 1
+	state_migration_pull_mult = 0.75
 }

@@ -875,6 +875,14 @@
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "zh": "一个更强大的国家承诺保卫该国，且没有要求它以加入国家集团作为回报。"
  },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "zh": "拉斯坦努拉的油轮"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "zh": "阿拉伯美国石油公司在拉斯坦努拉建成了炼油厂和油轮码头，来自欧洲和美国的船只前来装运石油。"
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "zh": "与美国之间没有订立条约。"
@@ -934,6 +942,14 @@
  "te_late_start_refused_for_good_tt": {
   "en": "This answer is final. We will not be asked again.",
   "zh": "这一答复是最终答复。不会再问我们了。"
+ },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "zh": "招募移民"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "zh": "政府为来自欧洲的家庭支付部分船费，官员们也走访难民营，那里的难民正等待一个可以前往的国家。"
  },
  "te_late_start_spending_at_last": {
   "en": "Spending at Last",

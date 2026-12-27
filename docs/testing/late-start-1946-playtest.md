@@ -140,6 +140,34 @@ the doubles:
 - One-party rulers: İnönü and Hoxha stayed. Choibalsan still went, in December 1946.
 - The eleven systems' lines went to their own threads and are not in the repository.
 
+**The long game G** (build d9fd8188, December 27, 2026: main to PR 3172, all eleven new systems off, to January 1956, no crash, 262 self-checks OK) showed:
+
+- **Iran took its oil** in May 1951. **China's** war ended in a cease-fire line in January 1949, after 24 months, with both Chinas alive in 1955. Korea's war ran from
+  June 1950 to February 1951, France left Vietnam in September 1948, and West Germany became sovereign on May 1, 1955. Trieste went to Italy in 1947 once more, so the
+  garrison of 1954 is still unplayed. Hungary had a civil war in 1951 and 1952 and never recovered.
+- **Britain, France, Italy, the Soviet Union and Canada** stood within about a fifth of their real 1946 income beside America's in 1955. But America itself grew too fast: 56% a
+  head from 1948 to 1955 against 20% in fact, because its investors put 14% of GDP into new buildings in 1948 and 26% in 1955, at home and in 2,169 levels abroad. Its investment is
+  now held back by a modifier that fades over 20 years (`te_late_start_spending_at_last`).
+- **India** stood at three quarters of its real place in 1955, after a fall at the partition: its private owners and its trade center all stood in East Bengal and went to Pakistan. Portugal's stood in
+  Mozambique. `SEATS` in `tools/build_economy.py` puts both at home.
+- **Denmark, Chile, New Zealand and Luxembourg** took in mass migrations (1.35 million people in Denmark by 1955) and grew poor. Western countries now start with Migration Controls,
+  New Zealand with National Quotas (`companions/late_start_1946/docs/nations_method.md`).
+- **Small traders:** the trade centers of Belgium, Denmark, Finland and Switzerland ran out of cash and closed.
+
+**The long game H** (build 990ae1c3, the same day, to January 1956, no crash, 259 self-checks OK) played the first fixes:
+
+- **Migrants:** none to speak of in Denmark, Chile and Qatar. The Maldives still grew fivefold, all from Ceylon, and now have closed borders. Canada lost 974,000 people and Australia
+  214,000, mostly to Britain and New Zealand. Both now draw settlers for fifteen years (`te_late_start_settlers_wanted`).
+- **Income beside America's in 1955**, against the real ratio of 1946: Britain 1.16, France 1.02, Italy 1.19, Japan 1.18, the Soviet Union 0.97, India 1.07, the Netherlands 1.12, West Germany 1.42,
+  Sweden 0.58, Denmark 0.44, Finland 0.32.
+- **America** still grew 59% a head from 1948 to 1955, though it put only 3.5% of GDP into new buildings in 1948 and 15.3% in 1955. The hold-back bit too early, and now fades over forty years.
+- **China:** the Communists won the mainland in 1948, for the first time in any game. **India** stayed whole as a dominion, so its owners' new seats haven't been through a partition.
+- **Small traders** lasted a little longer. Tariffs took 13 to 32% of what their centers earned, so Belgium, Denmark, Luxembourg, the Netherlands, Norway, Sweden and Switzerland start with free
+  trade, and five of them have an advantage abroad (`te_late_start_trading_nation`).
+- **Construction by treaty** bankrupted the Dominican Republic, Costa Rica and Albania, about 10,000 a week each. Treaties can't promise it any more (`common/treaty_articles/13_goods_transfer.txt`).
+- **Arabia's wells** closed: its trade center could sell a quarter of their oil. Its trades now carry twice as much (`te_late_start_oil_tankers`).
+- Germans expelled from Czechoslovakia and Poland all went to Luxembourg, 103,000 in November 1948: the main mod sends each group to one state, whatever its size. Not changed here.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72

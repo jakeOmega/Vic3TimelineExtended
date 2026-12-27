@@ -33,4 +33,10 @@ te_late_start_keep_trade_clerks = {
 			years = 20
 		}
 	}
+	c:ARA ?= {
+		add_modifier = {
+			name = te_late_start_oil_tankers
+			years = 20
+		}
+	}
 }

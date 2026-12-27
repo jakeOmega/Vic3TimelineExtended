@@ -910,6 +910,14 @@
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "de": "Ein stärkeres Land hat versprochen, dieses zu verteidigen, und nicht verlangt, dass es dafür einem Machtblock beitritt."
  },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "de": "Tanker in Ras Tanura"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "de": "Die Arabian American Oil Company hat in Ras Tanura eine Raffinerie und einen Tankerhafen gebaut, und Schiffe holen das Öl für Europa und die Vereinigten Staaten ab."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "de": "Es gibt keinen Pakt mit den Vereinigten Staaten."
@@ -969,6 +977,14 @@
  "te_late_start_refused_for_good_tt": {
   "en": "This answer is final. We will not be asked again.",
   "de": "Diese Antwort ist endgültig. Man wird uns nicht noch einmal fragen."
+ },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "de": "Siedler gesucht"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "de": "Die Regierung bezahlt Familien aus Europa einen Teil der Überfahrt, und ihre Beamten besuchen die Lager, in denen Flüchtlinge auf ein Land warten, das sie aufnimmt."
  },
  "te_late_start_spending_at_last": {
   "en": "Spending at Last",

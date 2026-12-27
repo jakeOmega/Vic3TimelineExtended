@@ -71,13 +71,22 @@ te_late_start_trade_clerks = {
 	building_job_attractiveness_mult = 5
 }
 
-# On five small countries of Europe for twenty years (te_late_start_keep_trade_clerks). In the long game of December 27, 2026
-# their trade centers ran out of cash and closed between 1948 and 1955: a level earned 50 to 103 a week, against 121 to 130 in
-# the Netherlands and Flanders, whose centers kept their staff. Half as much trade again for the same clerks and ships makes
-# up the difference
+# On five small countries of Europe for twenty years (te_late_start_keep_trade_clerks). In the first long game of December 27, 2026
+# their trade centers ran out of cash and closed between 1948 and 1955. In the second, half as much capacity for the same clerks
+# only spread the same income over more goods (29 a week for each in Denmark, not 48), so this wins them sales abroad instead. Tariffs
+# took 13 to 32% of what the centers of Belgium, Denmark, the Netherlands and Switzerland earned, so those start with free trade
 te_late_start_trading_nation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	state_trade_capacity_mult = 0.5
+	state_trade_advantage_mult = 0.25
+}
+
+# On Arabia for twenty years (te_late_start_keep_trade_clerks). In both long games of December 27, 2026 its four wells made 470 oil a
+# week in April 1946 and its trade center sold 108 to 171, so oil fetched 10 to 18 there against 49 abroad and the wells closed.
+# Each trade carries twice as much and the center can change ten more a week
+te_late_start_oil_tankers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_quantity_mult = 1.5
+	state_weekly_trades_add = 10
 }
 
 # On Israel for its first ten years. American Jews' campaigns sent it 147, 102, 87 and 79 million dollars from 1948 to 1951

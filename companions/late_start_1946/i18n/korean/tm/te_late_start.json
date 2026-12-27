@@ -875,6 +875,14 @@
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "ko": "더 강한 국가가 이 나라를 방위하겠다고 약속하면서, 그 대가로 세력 블록에 가입하라고 요구하지는 않았습니다."
  },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "ko": "라스타누라의 유조선"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "ko": "아라비안 아메리칸 석유 회사가 라스타누라에 정유소와 유조선 터미널을 지었고, 유럽과 미국에서 석유를 실으러 배들이 옵니다."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ko": "미국과의 조약은 없습니다."
@@ -934,6 +942,14 @@
  "te_late_start_refused_for_good_tt": {
   "en": "This answer is final. We will not be asked again.",
   "ko": "이 답은 최종적입니다. 다시는 질문을 받지 않습니다."
+ },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "ko": "정착민 모집"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "ko": "정부는 유럽에서 오는 가족의 뱃삯 일부를 부담하며, 관리들은 갈 나라를 기다리는 난민들이 머무는 수용소를 찾아갑니다."
  },
  "te_late_start_spending_at_last": {
   "en": "Spending at Last",
