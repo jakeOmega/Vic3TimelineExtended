@@ -70,6 +70,17 @@ Checked for all 103 countries on December 25, 2026. These were left as the neare
 - **Finland** had no sickness insurance until the 1960s, but towns and the state ran its hospitals, so it keeps public
   health insurance.
 
+**Laws that announce themselves.** History's `activate_law` fires the hooks of a law passed in play, so a law that is years old
+can greet the player as news. Two do, and are kept quiet: the council republic (The Dictatorship of the Proletariat;
+`tools/build_nations.py` wraps it in vanilla's own exception, and `te_late_start_settled_revolutions` adds State and
+Revolution, which only that event opens) and language reform (its kind of reform is set in `extra_history.txt`). A new council
+republic or language reform needs its line in each place; `test_late_start_event_sets.py` says which is missing. Sources for
+the reforms: [Mongolia](https://en.wikipedia.org/wiki/Mongolian_Cyrillic_alphabet),
+[Vietnam](https://tapchilichsudang.vn/phong-trao-binh-dan-hoc-vu-1945-1946.html),
+[the Soviet Union](https://axl.cefan.ulaval.ca/europe/urss-decret-1938.htm),
+[Communist China](https://en.wikipedia.org/wiki/Latinxua_Sin_Wenz). Turkey's and Indonesia's, and the Soviet spelling reform of
+1918, are from general knowledge.
+
 **Migration laws decide who grows.** The game sends mass migrations of hundreds of thousands to whichever country takes them. With Border Inspection and Cultural Exclusion nobody is turned away, and in the long game of December 27, 2026 Denmark took in 1.35 million people by 1955 and Chile 1.98 million. So both western profiles have Migration Controls, and Border Inspection is given by name to the countries that did let people in (Britain, France).
 
 ## Technology

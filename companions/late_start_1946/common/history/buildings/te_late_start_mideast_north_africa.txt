@@ -38,6 +38,7 @@ BUILDINGS = {
 			}
 		}
 		region_state:BHN = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -714,6 +715,7 @@ BUILDINGS = {
 	}
 	s:STATE_ASTRAKHAN = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -862,6 +864,7 @@ BUILDINGS = {
 	}
 	s:STATE_AZERBAIJAN = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -934,6 +937,7 @@ BUILDINGS = {
 	}
 	s:STATE_BAGHDAD = {
 		region_state:IRQ = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -1232,6 +1236,7 @@ BUILDINGS = {
 	}
 	s:STATE_BASRA = {
 		region_state:IRQ = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -1295,6 +1300,7 @@ BUILDINGS = {
 			}
 		}
 		region_state:KUW = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -2103,6 +2109,7 @@ BUILDINGS = {
 	}
 	s:STATE_FARS = {
 		region_state:PER = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -3667,6 +3674,7 @@ BUILDINGS = {
 	}
 	s:STATE_KHORASAN = {
 		region_state:PER = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -3787,6 +3795,7 @@ BUILDINGS = {
 	}
 	s:STATE_KHUZESTAN = {
 		region_state:PER = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -4248,6 +4257,7 @@ BUILDINGS = {
 	}
 	s:STATE_KUBAN = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -4384,6 +4394,7 @@ BUILDINGS = {
 	}
 	s:STATE_LARISTAN = {
 		region_state:PER = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -4985,6 +4996,7 @@ BUILDINGS = {
 	}
 	s:STATE_LURISTAN = {
 		region_state:PER = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -5309,6 +5321,7 @@ BUILDINGS = {
 	}
 	s:STATE_MATRUH = {
 		region_state:EGY = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -5369,6 +5382,7 @@ BUILDINGS = {
 	}
 	s:STATE_MAZANDARAN = {
 		region_state:PER = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -5653,6 +5667,7 @@ BUILDINGS = {
 	}
 	s:STATE_MOSUL = {
 		region_state:IRQ = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -5749,6 +5764,7 @@ BUILDINGS = {
 	}
 	s:STATE_NEJD = {
 		region_state:ARA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -6147,6 +6163,7 @@ BUILDINGS = {
 	}
 	s:STATE_PERSIAN_KURDISTAN = {
 		region_state:PER = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -6243,6 +6260,7 @@ BUILDINGS = {
 	}
 	s:STATE_SAMARA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -6443,6 +6461,7 @@ BUILDINGS = {
 	}
 	s:STATE_SARATOV = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -6591,6 +6610,7 @@ BUILDINGS = {
 	}
 	s:STATE_SINAI = {
 		region_state:EGY = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -7461,6 +7481,7 @@ BUILDINGS = {
 	}
 	s:STATE_TURKMENIA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig

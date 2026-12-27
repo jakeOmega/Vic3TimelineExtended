@@ -46,6 +46,7 @@ FARMS = {f"building_{b}" for b in (
     "silk_plantation").split()}
 WILD = {f"building_{b}" for b in "logging_camp rubber_plantation fishing_wharf".split()}
 MINES = {f"building_{b}" for b in "coal_mine iron_mine lead_mine sulfur_mine gold_mine copper_mine oil_rig".split()}
+RUSHES = {"building_oil_rig", "building_rubber_plantation"}     # like gold, finding these starts a rush (te_late_start_old_finds)
 FACTORIES = {f"building_{b}" for b in (
     "food_industry textile_mill furniture_manufactory glassworks tooling_workshop paper_mill chemical_plant "
     "explosives_factory synthetics_plant steel_mill motor_industry automotive_industry electrics_industry shipyard "
@@ -1497,8 +1498,11 @@ def outputs() -> dict[Path, str]:
                 continue
             everything[tag, s] = sites[s]
             lines = [head]
-            lines += [f"\t\t\tforce_resource_discovery = {b.building}" for b in sites[s]
-                      if b.building in regions()[s]["hidden"] for _ in range(4)]
+            hidden = [b.building for b in sites[s] if b.building in regions()[s]["hidden"]]
+            gold = regions()[s]["gold fields"] and any(b.building == "building_gold_mine" and b.levels for b in sites[s])
+            if gold or RUSHES & set(hidden):
+                lines.append("\t\t\towner = { te_late_start_old_finds = yes }")
+            lines += [f"\t\t\tforce_resource_discovery = {b}" for b in hidden for _ in range(4)]
             if regions()[s]["gold fields"] and (mines := sum(b.levels for b in sites[s] if b.building == "building_gold_mine")):
                 # The game digs up gold fields before mines: find them all, then use up two or more at a time
                 lines += ["\t\t\tforce_resource_discovery = building_gold_field"] * 4

@@ -7313,6 +7313,12 @@ day. Test `te_past_start_date = yes` (or `te_past_start_months = yes`, two month
 (`companions/late_start_1946`) replaces that file. With the literal date, every 1946 law counted as enacted in play while
 history was still setting the others, and the consistency sweep would have replaced some of them.
 
+The same goes for `on_law_activated` handlers that send an event: they run once for **every** law history sets, in whatever
+order, so test the law's own `type` too. The language reform hook tested only that the country had the law, and a Soviet
+player in 1946 got the same question eleven times on day one. `force_resource_discovery` in history fires
+`on_resource_discovered` as well (vanilla's Oil!, Rubber Rush and Gold Rush!); set the variable vanilla uses as that event's
+cooldown just before it, since a timed variable set in history counts from the start date.
+
 ## A character's day of natural death is drawn when he is made; `set_character_immortal = yes` holds it off
 
 The save carries `death_date` with `is_natural_death=yes` from the first month, about 75 years after the birth date with five

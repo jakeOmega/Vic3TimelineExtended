@@ -210,3 +210,71 @@ te_late_start_selfcheck_expectations = {
 		debug_log = "TE_LATE_START expectations [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] sol=[THIS.ScriptValue('te_late_start_actual_living')|2] expected=[THIS.ScriptValue('te_late_start_expected_living')|2] remembered=[THIS.ScriptValue('te_late_start_remembered_living')|2]"
 	}
 }
+
+# Country scope, called from history/buildings before a state's oil, rubber or gold is found: these are fields and
+# plantations at work for years, so vanilla's Oil!, Rubber Rush and Gold Rush! (on_resource_discovered) stay away. Each
+# variable is the wait vanilla itself sets after a rush. They lapse by February, and a field found during the game brings
+# its rush as ever.
+te_late_start_old_finds = {
+	set_variable = { name = oil_rush_active days = 31 }
+	set_variable = { name = rubber_rush_event_var days = 31 }
+	set_variable = { name = goldrush_active days = 31 }
+}
+
+# No scope, as the campaign opens. History keeps vanilla's The Dictatorship of the Proletariat (communism.2) from the five
+# council republics, whose revolutions were over (build_nations.py). That event is also the only way to State and
+# Revolution, which holds the Five-Year Plans and the choice between spreading the revolution and securing it, so each gets
+# the entry here, without the event's anti-communist movement and new ideology for the unions' leader. Social Revolution is
+# for the three that were still remaking their societies; in the Soviet Union and Mongolia that was the work of the 1920s
+# and 1930s.
+te_late_start_settled_revolutions = {
+	te_late_start_settled_revolution = { TAG = RUS }
+	te_late_start_settled_revolution = { TAG = MGL }
+	te_late_start_settled_revolution = { TAG = YUG }
+	te_late_start_settled_revolution = { TAG = ALB }
+	te_late_start_settled_revolution = { TAG = PCN }
+	te_late_start_social_revolution = { TAG = YUG }
+	te_late_start_social_revolution = { TAG = ALB }
+	te_late_start_social_revolution = { TAG = PCN }
+	if = {
+		limit = {
+			c:RUS ?= {
+				has_journal_entry = je_state_and_revolution
+				NOT = { has_journal_entry = je_social_revolution }
+				NOT = { has_variable = rcw_russian_faction }
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_settled_revolutions"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_settled_revolutions (the Soviet Union should have State and Revolution, not Social Revolution, and not the mark history sets around its council republic: add_journal_entry failed as the campaign opened, or The Dictatorship of the Proletariat came after all)"
+	}
+}
+
+te_late_start_settled_revolution = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_law_or_variant = law_type:law_council_republic
+				NOT = { has_journal_entry = je_state_and_revolution }
+			}
+		}
+		c:$TAG$ = {
+			# What the event's second answer sets: later leaders of the unions are Leninists too
+			ig:ig_trade_unions ?= { set_variable = chose_vanguardism }
+			add_journal_entry = { type = je_state_and_revolution }
+		}
+	}
+}
+
+te_late_start_social_revolution = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_law_or_variant = law_type:law_council_republic
+				NOT = { has_journal_entry = je_social_revolution }
+			}
+		}
+		c:$TAG$ = { add_journal_entry = { type = je_social_revolution } }
+	}
+}

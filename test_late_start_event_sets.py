@@ -138,6 +138,56 @@ class EventSetsTest(unittest.TestCase):
         for who in ("te_late_start_GUK_konrad_adenauer", "te_meaf46_SYR_hashim_al_atassi"):
             self.assertRegex(effects, rf"template = {who}\s+on_created = \{{[^{{}}]*te_late_start_lives_on = \{{ DAYS = \d+ \}}")
 
+class DayOneTest(unittest.TestCase):
+    """History's activate_law and force_resource_discovery fire the same hooks as play, so what they set must not be told as
+    news. The Soviet player of December 27, 2026 had eleven language questions, an oil rush and a revolution on day one."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.countries = {}
+        for path in sorted((MOD / "common/history/countries").glob("*.txt")):
+            for m in re.finditer(r"^\tc:(\w+) \?= \{\n(.*?)^\t\}", read(path), re.M | re.S):
+                cls.countries[m[1]] = cls.countries.get(m[1], "") + m[2]
+        cls.systems = read(MOD / "common/scripted_effects/te_late_start_systems.txt")
+
+    def having(self, law: str) -> set[str]:
+        return {tag for tag, body in self.countries.items() if f"law_type:{law}\n" in body}
+
+    def test_no_council_republic_rises_on_the_first_day(self):
+        republics = self.having("law_council_republic")
+        self.assertIn("RUS", republics)
+        for tag in republics:
+            with self.subTest(tag):
+                self.assertRegex(self.countries[tag], r"set_variable = rcw_russian_faction\n"
+                                 r"\t\tactivate_law = law_type:law_council_republic\n\t\tremove_variable = rcw_russian_faction\n")
+        settled = set(re.findall(r"te_late_start_settled_revolution = \{ TAG = (\w+) \}", self.systems))
+        self.assertEqual(republics, settled, "each gets State and Revolution, which the event would have brought")
+        self.assertLessEqual(set(re.findall(r"te_late_start_social_revolution = \{ TAG = (\w+) \}", self.systems)), republics)
+        self.assertIn("te_late_start_settled_revolutions = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
+
+    def test_old_fields_start_no_rush(self):
+        """Oil!, Rubber Rush and Gold Rush! each wait while the country has the variable of an earlier one."""
+        rushes = ("building_oil_rig", "building_rubber_plantation", "building_gold_field")
+        checked = 0
+        for path in (MOD / "common/history/buildings").glob("*.txt"):
+            for region in re.split(r"\n\t\tregion_state:", read(path))[1:]:
+                found = [region.find(f"force_resource_discovery = {b}\n") for b in rushes]
+                if first := [at for at in found if at >= 0]:
+                    checked += 1
+                    self.assertIn("owner = { te_late_start_old_finds = yes }", region[:min(first)], f"{path.name}: {region[:40]}")
+        self.assertGreater(checked, 80)
+        effect = self.systems.split("te_late_start_old_finds = {")[1].split("\n}")[0]
+        for variable in ("oil_rush_active", "rubber_rush_event_var", "goldrush_active"):
+            self.assertIn(f"set_variable = {{ name = {variable} days = 31 }}", effect)
+
+    def test_every_language_reform_says_what_it_reforms(self):
+        """Without a kind of reform, the yearly pool would ask for one (extra_law_events.25)."""
+        kinds = "|".join(("national_script", "simplification", "revival"))
+        extra = read(MOD / "common/history/extra_history.txt")
+        told = {m[1] for m in re.finditer(r"\n\tc:(\w+) \?= \{\n(.*?)\n\t\}", extra, re.S)
+                if re.search(rf"type = amendment_langreform_({kinds})\b", m[2])}
+        self.assertEqual(self.having("law_state_led_language_reform"), told)
+
 
 if __name__ == "__main__":
     unittest.main()

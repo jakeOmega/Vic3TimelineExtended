@@ -822,6 +822,7 @@ BUILDINGS = {
 	}
 	s:STATE_CHIANG_MAI = {
 		region_state:SIA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -2507,6 +2508,7 @@ BUILDINGS = {
 	}
 	s:STATE_HOKUSHINETSU = {
 		region_state:JAP = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -4790,6 +4792,7 @@ BUILDINGS = {
 	}
 	s:STATE_OUTER_MANCHURIA = {
 		region_state:RUS = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -7730,6 +7733,7 @@ BUILDINGS = {
 	}
 	s:STATE_TONKIN = {
 		region_state:VNM = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation

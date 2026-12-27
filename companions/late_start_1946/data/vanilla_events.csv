@@ -740,7 +740,7 @@ commander_events.5,War of Progress,commander_events.txt,on_yearly_events,BHN ETH
 commander_events.6,General's Misfired Cannon,commander_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 commander_events.7,The Beardless Hero,commander_events.txt,on_battle_won,any,optional,A folk-tale woman soldier; harmless,stub: redefine the event so it never fires
 communism.1,A World to Win,communism.txt,entry je_communism_1,any,follows the entry,Only je_communism_1 can fire it. Entry inventory: keep,
-communism.2,The Dictatorship of the Proletariat,communism.txt,"entry je_communism_1, je_communism_2; law law_council_republic",any,keep,Generic; judged with its batch,
+communism.2,The Dictatorship of the Proletariat,communism.txt,"entry je_communism_1, je_communism_2; law law_council_republic",any,keep,The five council republics skip it at the start and have State and Revolution from the first day; a revolution in play still brings it,
 communism.3,The Vanguard Advances,communism.txt,entry je_extraordinary_commission,75 countries,follows the entry,Only je_extraordinary_commission can fire it. Entry inventory: keep,
 communism.4,The Conquest of Bread,communism.txt,entry je_anarchy,any,follows the entry,Only je_anarchy can fire it. Entry inventory: keep,
 communism.5,The Red Terror,communism.txt,entry je_extraordinary_commission,any,follows the entry,Only je_extraordinary_commission can fire it. Entry inventory: keep,
@@ -1863,7 +1863,7 @@ obligation_events.3,"Feared, but Not Loved",obligation_events.txt,on_yearly_even
 obligation_events.4,A Kinder Image,obligation_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 obligation_events.5,… Talent,obligation_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
 obligation_events.6,A … in Demand,obligation_events.txt,on_yearly_events,any,keep,Generic; judged with its batch,
-oil_rush.1,Oil!,oil_rush_events.txt,on_resource_discovered,,keep,Generic; judged with its batch,
+oil_rush.1,Oil!,oil_rush_events.txt,on_resource_discovered,,keep,Not for the fields of 1946 (te_late_start_old_finds); a field found in play still brings it,
 oil_rush.2,Oil Rush Subsides,oil_rush_events.txt,on_resource_discovered,any,keep,Generic; judged with its batch,
 oil_rush.3,Wild Wells,oil_rush_events.txt,on_yearly_pulse_state,,keep,Generic; judged with its batch,
 oil_rush.4,The … Pipeline,oil_rush_events.txt,on_yearly_pulse_state,,keep,Generic; judged with its batch,
@@ -2320,7 +2320,7 @@ production_tech_events.501,Railroad Boom,tech_events/production_tech_events.txt,
 production_tech_events.600,The Mechanization of Farming,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,"Marks the first use of a technology. The 1946 countries start with theirs researched, so this fires as news for decades-old things, one after another",pool: close tech_monthly_events
 production_tech_events.601,The Atmospheric Engine,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,Atmospheric engines in the mines,pool: close tech_monthly_events
 production_tech_events.700,The Engines of Progress,tech_events/production_tech_events.txt,tech_monthly_events,any,disable,Steam engines become an industry,pool: close tech_monthly_events
-rubber_events.1,Rubber Rush,tech_events/rubber_events.txt,on_resource_discovered,,keep,Generic; judged with its batch,
+rubber_events.1,Rubber Rush,tech_events/rubber_events.txt,on_resource_discovered,,keep,Not for the plantations of 1946 (te_late_start_old_finds); a find in play still brings it,
 rubber_events.2,,tech_events/rubber_events.txt,on_resource_discovered,,keep,Generic; judged with its batch,
 dan_society_tech_events.1,Filing Cabinets,tech_events/society_tech_events.txt,tech_monthly_events,,disable,Filing cabinets reach the civil service,pool: close tech_monthly_events
 dt_society_events.1,The Philosophy Department,tech_events/society_tech_events.txt,tech_monthly_events,any,disable,"Marks the first use of a technology. The 1946 countries start with theirs researched, so this fires as news for decades-old things, one after another",pool: close tech_monthly_events

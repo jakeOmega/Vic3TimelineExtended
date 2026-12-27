@@ -146,6 +146,7 @@ BUILDINGS = {
 	}
 	s:STATE_ALASKA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -219,6 +220,7 @@ BUILDINGS = {
 	}
 	s:STATE_ALBERTA = {
 		region_state:CAN = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -335,6 +337,7 @@ BUILDINGS = {
 	}
 	s:STATE_ANTIOQUIA = {
 		region_state:CLM = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -583,6 +586,7 @@ BUILDINGS = {
 	}
 	s:STATE_ANTOFAGASTA = {
 		region_state:CHL = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
@@ -1594,6 +1598,7 @@ BUILDINGS = {
 	}
 	s:STATE_BOLIVAR = {
 		region_state:VNZ = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -2167,6 +2172,7 @@ BUILDINGS = {
 	}
 	s:STATE_CAJAMARCA = {
 		region_state:PEU = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -2979,6 +2985,7 @@ BUILDINGS = {
 	}
 	s:STATE_COLORADO = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -3516,6 +3523,7 @@ BUILDINGS = {
 	}
 	s:STATE_CUNDINAMARCA = {
 		region_state:CLM = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -4392,6 +4400,7 @@ BUILDINGS = {
 	}
 	s:STATE_FLORIDA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -4922,6 +4931,7 @@ BUILDINGS = {
 			}
 		}
 		region_state:GUA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -5138,6 +5148,7 @@ BUILDINGS = {
 	}
 	s:STATE_GUAVIARE = {
 		region_state:CLM = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -5220,6 +5231,7 @@ BUILDINGS = {
 			}
 		}
 		region_state:FRA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -6701,6 +6713,7 @@ BUILDINGS = {
 	}
 	s:STATE_JALISCO = {
 		region_state:MEX = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -7061,6 +7074,7 @@ BUILDINGS = {
 	}
 	s:STATE_KANSAS = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -8097,6 +8111,7 @@ BUILDINGS = {
 	}
 	s:STATE_LOUISIANA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -9194,6 +9209,7 @@ BUILDINGS = {
 	}
 	s:STATE_MEXICO = {
 		region_state:MEX = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -10025,6 +10041,7 @@ BUILDINGS = {
 	}
 	s:STATE_MIRANDA = {
 		region_state:VNZ = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -10310,6 +10327,7 @@ BUILDINGS = {
 	}
 	s:STATE_MISSOURI = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -10558,6 +10576,7 @@ BUILDINGS = {
 	}
 	s:STATE_MONTANA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -10654,6 +10673,7 @@ BUILDINGS = {
 	}
 	s:STATE_NEBRASKA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -12075,6 +12095,7 @@ BUILDINGS = {
 	}
 	s:STATE_NORTH_DAKOTA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -12259,6 +12280,7 @@ BUILDINGS = {
 	}
 	s:STATE_OHIO = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -12541,6 +12563,7 @@ BUILDINGS = {
 	}
 	s:STATE_OKLAHOMA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -12645,6 +12668,7 @@ BUILDINGS = {
 	}
 	s:STATE_ONTARIO = {
 		region_state:CAN = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
@@ -13402,6 +13426,7 @@ BUILDINGS = {
 	}
 	s:STATE_PASTAZA = {
 		region_state:PEU = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -13502,6 +13527,7 @@ BUILDINGS = {
 	}
 	s:STATE_PATAGONIA = {
 		region_state:ARG = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -13590,6 +13616,7 @@ BUILDINGS = {
 	}
 	s:STATE_PENNSYLVANIA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -14832,6 +14859,7 @@ BUILDINGS = {
 	}
 	s:STATE_RIO_GRANDE = {
 		region_state:MEX = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -15472,6 +15500,7 @@ BUILDINGS = {
 	}
 	s:STATE_SANTA_FE = {
 		region_state:ARG = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -16657,6 +16686,7 @@ BUILDINGS = {
 	}
 	s:STATE_SONORA = {
 		region_state:MEX = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
@@ -16894,6 +16924,7 @@ BUILDINGS = {
 	}
 	s:STATE_SOUTH_DAKOTA = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -17287,6 +17318,7 @@ BUILDINGS = {
 	}
 	s:STATE_TEXAS = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -17856,6 +17888,7 @@ BUILDINGS = {
 	}
 	s:STATE_UTAH = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
 			force_resource_discovery = building_copper_mine
@@ -17940,6 +17973,7 @@ BUILDINGS = {
 	}
 	s:STATE_VERACRUZ = {
 		region_state:MEX = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -18660,6 +18694,7 @@ BUILDINGS = {
 	}
 	s:STATE_WESTERN_CUBA = {
 		region_state:CUB = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
 			force_resource_discovery = building_rubber_plantation
@@ -19560,6 +19595,7 @@ BUILDINGS = {
 	}
 	s:STATE_WYOMING = {
 		region_state:USA = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
@@ -19692,6 +19728,7 @@ BUILDINGS = {
 	}
 	s:STATE_YUKON_TERRITORY = {
 		region_state:CAN = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
 			force_resource_discovery = building_gold_field
@@ -19797,6 +19834,7 @@ BUILDINGS = {
 	}
 	s:STATE_ZULIA = {
 		region_state:VNZ = {
+			owner = { te_late_start_old_finds = yes }
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
