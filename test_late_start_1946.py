@@ -829,6 +829,22 @@ class PeopleTest(unittest.TestCase):
             found = self.people.force_problems(self.ARMY | {column: value})
             self.assertTrue(any(said in line for line in found), (column, found))
 
+    def test_the_powers_field_both_kinds_of_tank(self):
+        """Both unlock with one technology, so an army has light ones only where its row says so."""
+        found = {}
+        for group in ("americas", "europe"):
+            for row in self.people.build_nations.read_rows("forces", group):
+                if row["kind"] == "army":
+                    for (_, unit), n in self.people.battalions(row).items():
+                        army = found.setdefault((row["tag"], row["name"]), {})
+                        army[unit] = army.get(unit, 0) + n
+        light, heavy = "combat_unit_type_light_tanks", "combat_unit_type_heavy_tank"
+        for tag in ("RUS", "USA", "GBR", "FRA"):
+            self.assertTrue(any(a.get(light) and a.get(heavy) for (t, _), a in found.items() if t == tag), tag)
+        for (tag, name), army in found.items():
+            if tag == "RUS":        # enough for the main mod's combined arms bonuses
+                self.assertGreaterEqual(army[light], 0.05 * sum(army.values()), name)
+
     def test_mistakes_in_a_fleet(self):
         fleet = self.ARMY | {"kind": "fleet", "men": "", "mix": "", "raised": "", "ships": "fleet_carrier=1;escort=12"}
         self.assertEqual([], self.people.force_problems(fleet))

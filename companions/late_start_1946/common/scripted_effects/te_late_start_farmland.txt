@@ -48,7 +48,7 @@ te_late_start_add_farmland = {
 	s:STATE_CENTRAL_PROVINCES = { add_arable_land = 94 }
 	s:STATE_CEYLON = { add_arable_land = 109 }
 	s:STATE_CHAD = { add_arable_land = 5 }
-	s:STATE_CHERSON = { add_arable_land = 22 }
+	s:STATE_CHERSON = { add_arable_land = 23 }
 	s:STATE_CHIANG_MAI = { add_arable_land = 34 }
 	s:STATE_CHONGQING = { add_arable_land = 52 }
 	s:STATE_CHUVASHIA = { add_arable_land = 5 }
@@ -121,7 +121,7 @@ te_late_start_add_farmland = {
 	s:STATE_KURNOOL = { add_arable_land = 13 }
 	s:STATE_KURSK = { add_arable_land = 36 }
 	s:STATE_KYUSHU = { add_arable_land = 31 }
-	s:STATE_LANCASHIRE = { add_arable_land = 2 }
+	s:STATE_LANCASHIRE = { add_arable_land = 1 }
 	s:STATE_LESSER_POLAND = { add_arable_land = 14 }
 	s:STATE_LIMA = { add_arable_land = 17 }
 	s:STATE_LINDI = { add_arable_land = 11 }
@@ -142,7 +142,7 @@ te_late_start_add_farmland = {
 	s:STATE_MIDDLE_EGYPT = { add_arable_land = 63 }
 	s:STATE_MINAS_GERAIS = { add_arable_land = 45 }
 	s:STATE_MOCAMBIQUE = { add_arable_land = 231 }
-	s:STATE_MOSCOW = { add_arable_land = 86 }
+	s:STATE_MOSCOW = { add_arable_land = 87 }
 	s:STATE_MOSUL = { add_arable_land = 8 }
 	s:STATE_MURCIA = { add_arable_land = 3 }
 	s:STATE_NAKHON_RATCHASIMA = { add_arable_land = 79 }
