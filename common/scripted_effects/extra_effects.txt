@@ -1104,7 +1104,8 @@ nuclear_strike_pm_restore = {
 }
 
 # Called from state scope with scope:curr_culture set (the persecuted minority).
-# Picks one foreign state (highest migration_attraction_script_value, owner accepts
+# Picks one foreign state (their homeland in a country of their own nation first, then the highest pull for its room:
+# te_demog_rf_expulsion_pull; owner accepts
 # the culture, not closed-borders) and moves every matching pop in this state there.
 # Posts the violence_against_minorities notification once per state per yearly pulse.
 #
@@ -1125,20 +1126,25 @@ trigger_mass_migration = {
 				te_demog_rf_state_open = yes
 			}
 		}
+		# how many go, which the choice of state weighs against its people
+		set_local_variable = { name = te_dg_expelled value = 0 }
+		every_scope_pop = {
+			limit = { culture = scope:curr_culture }
+			change_local_variable = { name = te_dg_expelled add = total_size }
+		}
+		change_local_variable = { name = te_dg_expelled multiply = $POP_RATIO$ }
 		ordered_state = {
 			limit = {
 				te_demog_rf_state_open = yes
 			}
-			order_by = migration_attraction_script_value
+			order_by = te_demog_rf_expulsion_pull
 			position = 0
 
 			save_scope_as = migration_target
 		}
 
-		set_local_variable = { name = te_dg_expelled value = 0 }
 		every_scope_pop = {
 			limit = { culture = scope:curr_culture }
-			change_local_variable = { name = te_dg_expelled add = total_size }
 			move_partial_pop = {
 				state = scope:migration_target
 				population_ratio = $POP_RATIO$
@@ -1146,7 +1152,6 @@ trigger_mass_migration = {
 		}
 		if = {
 			limit = { local_var:te_dg_expelled > 0 }
-			change_local_variable = { name = te_dg_expelled multiply = $POP_RATIO$ }
 			te_demog_note_expelled = { SIDE = o NAME = te_dg_rs_out }
 			scope:migration_target = {
 				te_demog_note_expelled = { SIDE = i NAME = te_dg_rs_in }

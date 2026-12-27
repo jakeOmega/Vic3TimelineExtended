@@ -289,12 +289,16 @@ class TheSelfCheck(unittest.TestCase):
         self.assertLess(start, ok)
         self.assertIn("if = { limit = { global_var:te_ai_conscript_sc_after >= 1 "
                       "global_var:te_ai_conscript_sc_after_stale = 0 } set_global_variable = te_ai_conscript_sc_done_v2 debug_log = \"TE_SELF_CHECK OK", verdict)
-        self.assertIn("else_if = { limit = { global_var:te_ai_conscript_sc_after = 0 } "
+        # A stale rebuild is the start's old defaults, which the trial catches, and one country without a center (Mongolia,
+        # 1948) is not the AI's habit: BROKEN only at the fifth miss.
+        self.assertIn("change_global_variable = { name = te_ai_conscript_sc_misses add = 1 } "
+                      "if = { limit = { global_var:te_ai_conscript_sc_after = 0 "
+                      "global_var:te_ai_conscript_sc_misses >= 5 } "
                       "set_global_variable = te_ai_conscript_sc_done_v2 "
                       "debug_log = \"TE_SELF_CHECK BROKEN ai_conscript_refresh no_center", verdict)
-        # A stale rebuild is the start's old defaults, which the trial catches: BROKEN only at the fifth.
-        self.assertIn("change_global_variable = { name = te_ai_conscript_sc_misses add = 1 } "
-                      "if = { limit = { global_var:te_ai_conscript_sc_misses >= 5 } "
+        self.assertIn("else_if = { limit = { global_var:te_ai_conscript_sc_after = 0 } "
+                      "debug_log = \"TE_SELF_CHECK NO_VERDICT ai_conscript_refresh no_center", verdict)
+        self.assertIn("else_if = { limit = { global_var:te_ai_conscript_sc_misses >= 5 } "
                       "set_global_variable = te_ai_conscript_sc_done_v2 "
                       "debug_log = \"TE_SELF_CHECK BROKEN ai_conscript_refresh stale", verdict)
         self.assertIn("else = { debug_log = \"TE_SELF_CHECK NO_VERDICT ai_conscript_refresh stale", verdict)

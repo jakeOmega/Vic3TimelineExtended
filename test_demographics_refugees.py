@@ -584,10 +584,42 @@ class TestFlight(unittest.TestCase):
         self.assertRegex(body, r"local_var:te_pt_share >= 1\s*NOT = \{ is_pop_type = slaves \}")
         self.assertRegex(body, r"population = \{ value = local_var:te_dg_expelled \}")
 
+    def test_the_flight_check_needs_three_misses(self):
+        """The engine's own immigrants fill the rest too (Warmia, 1948), so one state is no verdict."""
+        body = " ".join(_block(_text(ROOT / "common/scripted_effects/te_demog_refuge_effects.txt"),
+                               "te_demog_rf_selfcheck").split())
+        self.assertIn("if = { limit = { global_var:te_demog_rf_selfcheck_misses >= 3 } "
+                      "set_global_variable = te_demog_rf_selfcheck_done debug_log = \"TE_SELF_CHECK BROKEN", body)
+        self.assertIn("else = { debug_log = \"TE_SELF_CHECK NO_VERDICT refugee_flight_left", body)
+
     def test_expulsions_choose_by_the_same_rule(self):
         body = _block(_text(EXTRA_EFFECTS), "trigger_mass_migration")
         self.assertEqual(body.count("te_demog_rf_state_open = yes"), 2)
         self.assertLess(body.index("save_temporary_scope_as = te_rf_owner"), body.index("te_demog_rf_state_open"))
+        self.assertIn("order_by = te_demog_rf_expulsion_pull", body)
+
+    def test_the_expelled_are_weighed_against_the_states_room(self):
+        """Luxembourg (330,000 people) was sent 587,000 Germans at once (2026-12-27): the group is counted before the
+        state is chosen, and the pull falls with it as te_demog_rf_state_score's does."""
+        body = _block(_text(EXTRA_EFFECTS), "trigger_mass_migration")
+        choice = body.index("ordered_state = {")
+        for part in ("add = total_size", "name = te_dg_expelled multiply = $POP_RATIO$"):
+            self.assertEqual(body.count(part), 1)
+            self.assertLess(body.index(part), choice)
+        values = _text("common/script_values/te_demog_refuge_values.txt")
+        pull, score = (" ".join(_block(values, name).split()) for name in
+                       ("te_demog_rf_expulsion_pull", "te_demog_rf_state_score"))
+        self.assertIn("value = local_var:te_dg_expelled min = 0 if = { limit = { has_variable = te_dg_rf_i } "
+                      "add = var:te_dg_rf_i }", pull)
+        room = "multiply = 20 divide = { value = state_population min = 1 } add = 1"
+        self.assertIn(room, pull)
+        self.assertIn(room, score)
+
+    def test_the_expelled_go_to_their_own_nation_first(self):
+        pull = _block(_text("common/script_values/te_demog_refuge_values.txt"), "te_demog_rf_expulsion_pull")
+        self.assertLess(pull.index("multiply = 20"), pull.index("add = 100000"), "room doesn't weigh against home")
+        self.assertRegex(pull, r"country_has_primary_culture = scope:curr_culture \}\s*"
+                               r"state_region = \{ is_homeland = scope:curr_culture \}\s*\}\s*add = 100000")
 
 
 class TestRebook(unittest.TestCase):

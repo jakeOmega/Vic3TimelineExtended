@@ -448,6 +448,9 @@ MEDICINE_RESEED_DIGESTS = {
         "b324a2667567009a9d75059379a7265eb153aceae5121a1518201b31198a7d4f",
 }
 REACH_VARS = {"te_dg_in_reach"}
+# The model's own life expectancy, kept before the deaths on top for the census's second guard (2026-12-27): a copy, so
+# every recorded number stays as it was
+OWN_E0_VARS = {"te_dg_e0_own"}
 
 
 def _ring300(name):
@@ -614,7 +617,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
             recorded = {_ring300(name) for name in rec["vars"]}
             self.assertEqual(set(now["vars"]) - recorded - NEW_VARS - STEP3_VARS - STEP4_NEW_VARS - PHASE3_VARS
                              - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS
-                             - REACH_VARS - CONTRACEPTION_VARS,
+                             - REACH_VARS - CONTRACEPTION_VARS - OWN_E0_VARS,
                              set(), case)
             self.assertEqual(set(now["modifiers"]) - set(rec["modifiers"]) - NEW_MODIFIERS, set(), case)
 

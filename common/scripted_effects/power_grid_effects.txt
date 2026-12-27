@@ -3113,6 +3113,7 @@ te_grid_chk_record_price_effect = {
 	# Times the state's markup from the last run (this run's is read later), so
 	# the check holds the markup steady from one month to the next as well.
 	change_global_variable = { name = te_grid_chk_elec_model multiply = te_grid_markup_value }
+	debug_log = "TE_INFO grid_price_state [THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] markup=[THIS.Var('te_grid_price_markup').GetValue|3] (the state the next grid_price line read)"
 	clamp_global_variable = { name = te_grid_chk_elec_model min = 0 max = te_grid_price_ceiling }
 	set_global_variable = { name = te_grid_chk_elec_now value = te_grid_chk_price_now_value }
 	set_global_variable = { name = te_grid_chk_elec_share value = te_grid_chk_station_share_value }
