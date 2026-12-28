@@ -9,22 +9,23 @@ Logged once a game to `debug.log`.
 
 | Self-check | When it logs | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `aw_losses` | the second month of a country's raids | a barracks carries the extra aeroplanes bought for losses | the building doesn't read a script-added `goods_input_aeroplanes_mult` | drop `te_aw_losses_modifier` and add its cost to `te_aw_sortie_price` |
+| `aw_base_goods` | a month after a country with new bases was told what they buy | an Air Base carries the extra aeroplanes of forming wings | the building doesn't read a script-added `goods_input_aeroplanes_mult` | bill wings by `add_treasury` from `te_aw_cost_week`, and drop the `te_aw_buys_*` modifiers |
 
 ## To look at
 
-1. **Losses reach the market.** With OK logged, compare a barracks' aeroplanes bought a week before the raids and two
-   months into them at effort 3. The modifier can sit on the building without changing what it buys.
-2. **Reach across water.** As Britain at war with Germany alone, before jets: which German states can be hit. None means
+1. **The bill reaches the market.** With OK logged, read an Air Base's goods while its wing forms (about 40 aeroplanes a
+   week at full staff), when it stands by (4), and when it raids (27 ammunition, 29 oil). The modifier can sit on the
+   building without changing what it buys.
+2. **A shortage slows a base.** With aeroplanes short in the market, the entry's supply line appears and wings form more
+   slowly. If it never does, `state_te_aw_base_add` doesn't follow goods shortages.
+3. **Reach across water.** As Britain at war with Germany alone, before jets: which German states can be hit. None means
    `has_strategic_adjacency` doesn't count a sea, and Britain needs an ally on the continent.
-3. **What the AI does.** Over a few wars after 1940 in an unattended run, count the orders. All Home Defense means the
-   thresholds in `te_aw_ai_choose` are too strict.
-4. **War support in a long campaign.** The line on the bombed country turns from negative to positive in about the ninth month.
-5. **The end.** After the peace, and after switching the rule off mid-war: no entry, no Bombers Away, no barracks with
-   Aircraft Lost. Damaged states recover within about a year, at once with the rule off.
+4. **What the AI does.** Over a few wars after 1940 in an unattended run: wings for each ten battalions in peace, the
+   orders given, the doctrine after jets, and the fuel the late bases burn. All Home Defense means the thresholds in
+   `te_aw_ai_choose` are too strict.
+5. **The end.** After the peace: wings kept, orders cleared. After switching the rule off mid-war: no entry, no wings, no
+   Modern Aircraft; the bases' own modifiers gone in two months, damaged states at the next pulse.
 6. **Speed.** Month ticks in a world war with most great powers bombing, against the same save with the rule off.
-7. **The dead.** At effort 3 against a strong defense, the entry's count of our own dead rises each month, and soldiers and
-   officers in the Air Base states fall by about as many. An Air Base is never emptied for long: it hires a tenth of its
-   jobs a week.
-8. **The AI's bases.** In an unattended run with the rule on, AI countries with aircraft hold about one level for each ten
-   battalions in peace, and stop there.
+7. **The dead.** The entry's count of aircrew rises by about 300 a lost wing, and soldiers and officers in the Air Base
+   states fall by about as many.
+8. **A lost state.** A state with bases ceded in a peace takes its wings from the count at the next month.

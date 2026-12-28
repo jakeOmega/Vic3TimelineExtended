@@ -1,5 +1,5 @@
 ﻿# Strategic air war (docs/systems/mod_systems/air_war.md). A player's orders; the
-# AI's are given in its month (te_aw_ai_choose), so it never presses these. The
+# AI's are given in its month (te_aw_ai_choose, te_aw_ai_peace), so it never presses these. The
 # order in force is named in the status, so its button is hidden.
 
 te_aw_home_button = {
@@ -20,7 +20,10 @@ te_aw_home_button = {
 
 	effect = {
 		custom_tooltip = te_aw_home_button_tt
-		hidden_effect = { te_aw_order = { KIND = 0 } }
+		hidden_effect = {
+			te_aw_order = { KIND = 0 }
+			set_variable = { name = te_aw_effort value = 0 }
+		}
 	}
 }
 
@@ -43,7 +46,10 @@ te_aw_industry_button = {
 
 	effect = {
 		custom_tooltip = te_aw_industry_button_tt
-		hidden_effect = { te_aw_order = { KIND = 1 } }
+		hidden_effect = {
+			te_aw_order = { KIND = 1 }
+			trigger_event = { id = te_aw.3 }
+		}
 	}
 }
 
@@ -66,7 +72,10 @@ te_aw_rail_button = {
 
 	effect = {
 		custom_tooltip = te_aw_rail_button_tt
-		hidden_effect = { te_aw_order = { KIND = 2 } }
+		hidden_effect = {
+			te_aw_order = { KIND = 2 }
+			trigger_event = { id = te_aw.3 }
+		}
 	}
 }
 
@@ -92,7 +101,10 @@ te_aw_cities_button = {
 
 	effect = {
 		custom_tooltip = te_aw_cities_button_tt
-		hidden_effect = { te_aw_order = { KIND = 3 } }
+		hidden_effect = {
+			te_aw_order = { KIND = 3 }
+			trigger_event = { id = te_aw.3 }
+		}
 	}
 }
 
@@ -101,7 +113,7 @@ te_aw_more_button = {
 	desc = "TE_AW_MORE_BUTTON_DESC"
 
 	visible = {
-		te_aw_is_bombing = yes
+		te_aw_has_bases = yes
 		te_aw_effort_now < te_aw_effort_max
 	}
 
@@ -124,8 +136,8 @@ te_aw_less_button = {
 	desc = "TE_AW_LESS_BUTTON_DESC"
 
 	visible = {
-		te_aw_is_bombing = yes
-		te_aw_effort_now > 1
+		te_aw_has_bases = yes
+		te_aw_effort_now > te_aw_effort_least
 	}
 
 	ai_chance = {
@@ -138,7 +150,7 @@ te_aw_less_button = {
 
 	effect = {
 		custom_tooltip = te_aw_less_button_tt
-		hidden_effect = { set_variable = { name = te_aw_effort value = { value = te_aw_effort_now subtract = 1 min = 1 } } }
+		hidden_effect = { set_variable = { name = te_aw_effort value = { value = te_aw_effort_now subtract = 1 min = 0 } } }
 	}
 }
 
@@ -161,6 +173,40 @@ te_aw_next_enemy_button = {
 
 	effect = {
 		custom_tooltip = te_aw_next_enemy_button_tt
-		hidden_effect = { te_aw_next_enemy = yes }
+		hidden_effect = {
+			te_aw_next_enemy = yes
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_doctrine_button = {
+	name = "TE_AW_DOCTRINE_BUTTON"
+	desc = "TE_AW_DOCTRINE_BUTTON_DESC"
+
+	visible = {
+		te_aw_has_bases = yes
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_aw_not_retraining_tt
+			NOT = { has_variable = te_aw_retraining }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { has_variable = te_aw_multirole }
+			custom_tooltip = te_aw_doctrine_specialized_tt
+		}
+		else = {
+			custom_tooltip = te_aw_doctrine_multirole_tt
+		}
+		hidden_effect = { te_aw_change_doctrine = yes }
 	}
 }

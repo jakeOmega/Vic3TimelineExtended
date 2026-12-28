@@ -1,8 +1,14 @@
-﻿# The Air Base's one method (docs/systems/mod_systems/air_war.md). state_te_aw_base_add is script-only and read by
-# te_aw_base_capacity over every state the country owns. Never grant it from a
+﻿# The Air Base's methods (docs/systems/mod_systems/air_war.md). state_te_aw_base_add
+# is script-only and read by te_aw_supplied over every state the country owns, so
+# a base short of people or goods counts for less. Never grant it from a
 # country-level source: a state's modifier: read includes the country's, so it
-# would count once a state. No goods: the raids pay for their own fuel and bombs
-# (te_aw_sortie_cost), so a base costs its wages and people.
+# would count once a state.
+#
+# The goods are what one wing standing by buys, and are LOAD-BEARING: the monthly
+# pulse (te_aw_refresh_bases) turns them up while wings form or raid, with _mult
+# modifiers that need a line to work on. A raid's advanced materials or antimatter
+# are a line too, which the pulse turns off while nothing raids.
+# Script moves the bases to the next crew when its technology is learned (te_aw_set_crews).
 pm_air_base = {
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
 
@@ -11,15 +17,144 @@ pm_air_base = {
 	}
 
 	building_modifiers = {
+		workforce_scaled = {
+			goods_input_aeroplanes_add = 4
+			goods_input_ammunition_add = 2
+			goods_input_radios_add = 2
+		}
 		level_scaled = {
-			building_employment_soldiers_add = 800
-			building_employment_officers_add = 200
+			building_employment_soldiers_add = 200
+			building_employment_officers_add = 100
+			building_employment_machinists_add = 600
+			building_employment_engineers_add = 100
 		}
 	}
 
 	state_modifiers = {
 		workforce_scaled = {
-			state_te_aw_base_add = 5
+			state_te_aw_base_add = 1
+		}
+	}
+}
+
+pm_air_base_jets = {
+	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+
+	unlocking_technologies = {
+		jet_engine_technology
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_aeroplanes_add = 4
+			goods_input_ammunition_add = 2
+			goods_input_radios_add = 2
+		}
+		level_scaled = {
+			building_employment_soldiers_add = 200
+			building_employment_officers_add = 100
+			building_employment_machinists_add = 400
+			building_employment_engineers_add = 300
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_aw_base_add = 1
+		}
+	}
+}
+
+pm_air_base_stealth = {
+	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+
+	unlocking_technologies = {
+		stealth_technology
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_aeroplanes_add = 4
+			goods_input_ammunition_add = 2
+			goods_input_radios_add = 2
+		}
+		level_scaled = {
+			building_employment_soldiers_add = 200
+			building_employment_officers_add = 100
+			building_employment_machinists_add = 200
+			building_employment_engineers_add = 500
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_aw_base_add = 1
+		}
+	}
+}
+
+# ---- Fuel ----
+
+pm_air_base_fuel_oil = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.70 # AUTO-GENERATED: industrial emissions
+		}
+	}
+
+	texture = "gfx/interface/icons/production_method_icons/simple_oil_extraction_plus.dds"
+
+	unlocking_technologies = {
+		bombing_aircraft
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_oil_add = 4
+		}
+	}
+}
+
+pm_air_base_fuel_hydrogen = {
+	texture = "gfx/interface/icons/production_method_icons/pm_hydrogen_fuel_cell_engines.dds"
+
+	unlocking_technologies = {
+		electric_vehicles
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 6
+		}
+	}
+}
+
+pm_air_base_fuel_microfusion = {
+	texture = "gfx/interface/icons/production_method_icons/pm_fusion_ssto_craft.dds"
+
+	unlocking_technologies = {
+		fusion_batteries
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 10
+			goods_input_advanced_materials_add = 0.1
+		}
+	}
+}
+
+pm_air_base_fuel_antimatter = {
+	texture = "gfx/interface/icons/production_method_icons/pm_antimatter_engine.dds"
+
+	unlocking_technologies = {
+		antimatter_production
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_electricity_add = 5
+			goods_input_antimatter_add = 0.1
 		}
 	}
 }

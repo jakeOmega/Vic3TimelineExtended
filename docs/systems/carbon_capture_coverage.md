@@ -93,6 +93,7 @@ Electricity producers pay energy costs as reduced output; other sources buy elec
 
 | Building | Method | Reason |
 |---|---|---|
+| `building_air_base` | `pm_air_base_fuel_oil` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_airport` | `pm_airport` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_anglo_persian_abadan_refinery` | `pm_anglo_persian_abadan_refinery` | Oil is refinery/feedstock or storage inventory, not a capturable combustion stream. |
 | `building_banana_plantation` | `pm_mechanical_harvesters_plantation` | Dispersed agricultural machinery. |
