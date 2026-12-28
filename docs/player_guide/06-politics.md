@@ -422,6 +422,12 @@ far this year and what moves it.
 | Auxiliary Fleet | Navy Model | Predictive Logistics | A navy that carries the army: ships reach 50% farther from port, naval invasions go better, ships carry 30% more marines and supply ships 30% more supply, supply ships build faster and capital ships slower. Coastal countries only. |
 | Legislated Tax Code | Taxation | The Legislated Tax Code game rule (off by default), except under its Light Tax Code setting | Replaces the five taxation laws: every rate is set by a tax bill. See [Taxation (experimental)](05-tax-code.md). |
 
+The base game's Collectivized Agriculture has one line from the mod: peasants buy
+15% of what they need on the market instead of 5%. The law closes the manor
+houses and pays the farms' profits to the peasants, so your shops lose their
+richest customers, and prices for services and luxuries drop. The extra buying
+makes up for part of that.
+
 Under Sectoral Bargaining, inflation of 8% or a banking-cycle panic or downturn
 can bring the employers to you for a wage pact, at most once in ten years. Broker
 it, and for five years wages hold prices down slightly instead of pushing them up,
