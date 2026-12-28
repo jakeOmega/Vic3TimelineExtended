@@ -1,23 +1,35 @@
 # Rebellions, Arm the Rebels, garrisons, Resistance: a first look
 
-One game on the laptop, about 40 minutes, Great Britain in 1836. Not run yet. It answers: do the panels draw and read well, does
+**First run, 2026-12-28 07:49 to 08:16 UTC:** steps 1 to 6 done; no garrison was built, arms made no difference, `rr_abroad` started 67
+rebellions instead of 2, and the Claude app's window came up over the game before step 7. The mod and the scripts are changed since.
+Run it again whole, from a commit that holds the changes, with the Claude app minimized before `start`.
+
+One game on the laptop, about 40 minutes, Great Britain in 1836. It answers: do the panels draw and read well, does
 arming rebels work from the diplomatic menu, does the standing order build a garrison, does the Popups window work, and
 does the log hold an error of ours?
-It doesn't show how often rebellions come, or what the AI does with any of it.
+Occupation stays off. It doesn't show how often rebellions come, or what the AI does with any of it.
 
-**Before:** the coordinator's word that the laptop is ours, no game open, nobody using it, the wall charger in, Steam signed in, 6 GB
-of memory free, nothing else running in WSL. About 9 GB of disk is free: check it before the launch and stop under 5. Leave
-the pending Windows update alone. Late start's saves stay as they are. Read `.claude/skills/game-qa/SKILL.md` first. A `held` or a
-refusal that the reply's `next` does not settle: stop and report. Nothing is deployed.
+**Before:** the coordinator's word that the laptop is ours, no game open, nobody using it, the wall charger in, Steam signed in, and
+nothing else running in WSL. Read `.claude/skills/game-qa/SKILL.md` first. A `held` or a refusal that the reply's `next` does not
+settle: stop and report. Nothing is deployed, so the installed mod stays as it is.
+
+- **Memory** (after the restart): Windows' commit limit about 55 GB, 6 GB of RAM free. A limit near 37 GB can't hold this save: stop.
+- **Disk:** about 9 GB free. The variant takes 0.15 GB for script and text, plus the pictures that differ, and the snapshot copies the
+  autosaves. Read the free space before the build, after it and before `start`: under 6 GB, don't start. Under 4 GB during the
+  game, `stop`. No autosaves are needed, so nothing here saves by hand.
+- **Late start's saves** are neither loaded, copied, renamed nor deleted, and `prune` isn't run. Before `start` and after `stop`, write
+  the name, size and time of every file in `save games/` to a list outside it, and compare the two: only this session's own may differ.
+  The harness puts the autosaves back itself.
 
 ## Prepare (no game)
 
-In the QA checkout, clean, on a commit with this folder:
+In the QA checkout, clean, on `main` with the order that pays for garrisons itself (`te_gar_level_price` is in `te_garrison_values.txt`):
 
     P=docs/testing/probes/rebellions_proxy_2026_12_28
     V=/mnt/c/vic3te-data/variants
     .venv/bin/python scripts/analysis/qa_build_variant.py $V/rr_build --switches $V/rr_switches --on te_reb_on --on te_proxy_war_on
     cp docs/testing/probes/new_features_2026_12_24/te_qa_open_je.gui gui/
+    du -sh $V/rr_build $V/rr_switches ; df -h /mnt/c
     python3 -m game_qa doctor
 
 ## Run
@@ -29,7 +41,7 @@ In the QA checkout, clean, on a commit with this folder:
     python3 -m game_qa enter-game
 
 1. `run-setup rr_home`, `run-setup rr_abroad`, `advance 35`, `events`, `run-setup rr_list`.
-2. `read "te_reb_on" "te_proxy_war_on" "te_gar_on" "has_journal_entry = je_te_rebellions" "te_gar_all_need" "te_gar_all_have"`.
+2. `read "te_reb_on = yes" "te_proxy_war_on = yes" "te_gar_on = yes" "has_journal_entry = je_te_rebellions" "te_gar_all_need" "te_gar_all_have"`.
 3. `gui-show te_qa_open_je --context je:je_te_rebellions`, `hover 0.1 0.98`, `crop --settle --label rebellions`. Look for: the
    four answers with a forecast under each, the Garrisons section with two states, a figure and the standing order, no blank
    and no raw key. Scroll with `wheel` for the rest. Hover one answer, one garrison row and the order, and crop each tooltip.
@@ -37,13 +49,14 @@ In the QA checkout, clean, on a commit with this folder:
    Arm the Rebels. Crop its tooltip and the confirmation. Confirm it. If the menu can't be worked in five minutes, say so and go on.
    Then `read "has_variable = te_px_rb_against" "te_px_rebels_on"` (yes, yes).
 5. `advance 65`, `events`, `run-setup rr_list`. The months of the arms go up, that rebellion's Ground Held too, and the garrisons
-   have soldiers or are being built. Crop the panel again.
+   have soldiers. Crop the panel again (`je:je_te_rebellions`). `rr_list`'s `abroad` and `push` say what the arms add: over 0 in the
+   armed rebellion, 0 in the other, and the armed one falls more slowly.
 6. `advance 120`, `events`, `run-setup rr_list`, `selfchecks`. `gar_order_builds` should read OK by now.
 7. Popups: `view set:te_popup=popup_settings`, crop: two rows of three buttons, Popup pressed in both. Click Notification in
    the second row and `read "var:te_pop_reb_start = 1"` (yes). Crop the window's button beside Map Room too.
 8. Resistance: if `rr_list` names a country with it, `tag` to that country, then `gui-show te_qa_open_je --context
    je:je_te_resistance` and crop. If none does, leave it: it needs a tenth of a country occupied.
-9. `selfchecks`, `stop`. Remove `gui/te_qa_open_je.gui`.
+9. `selfchecks`, `stop`. Compare the list of saves. Remove `gui/te_qa_open_je.gui` and the two variant folders.
 
 ## Read
 

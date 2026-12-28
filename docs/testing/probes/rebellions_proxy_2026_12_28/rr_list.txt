@@ -3,7 +3,7 @@ every_country = {
 	limit = { te_px_has_rebels = yes }
 	every_scope_state = {
 		limit = { te_reb_is_seat = yes }
-		debug_log = "TE_QA_RR seat [THIS.GetState.GetName] of [THIS.GetState.GetOwner.GetNameNoFormatting] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue|1] months=[THIS.GetState.MakeScope.Var('te_reb_months').GetValue|0]"
+		debug_log = "TE_QA_RR seat [THIS.GetState.GetName] of [THIS.GetState.GetOwner.GetNameNoFormatting] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue|1] months=[THIS.GetState.MakeScope.Var('te_reb_months').GetValue|0] heading=[THIS.GetState.MakeScope.ScriptValue('te_reb_heading')|1] abroad=[THIS.GetState.MakeScope.Var('te_reb_abroad').GetValue|1] push=[THIS.GetState.MakeScope.ScriptValue('te_reb_push')|2]"
 	}
 }
 every_country = {

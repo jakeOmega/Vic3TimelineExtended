@@ -131,6 +131,7 @@ te_px_ai_wants_to_arm = {
 		has_attitude = { who = $CLIENT$ attitude = belligerent }
 	}
 	$CLIENT$ = {
+		NOT = { has_variable = te_px_declined }
 		trigger_if = {
 			limit = { has_variable = te_px_backers }
 			var:te_px_backers < te_px_ai_max_backers

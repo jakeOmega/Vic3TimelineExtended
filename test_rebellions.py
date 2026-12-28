@@ -298,10 +298,15 @@ class ModelTests(unittest.TestCase):
         self.assertIn(f"multiply = {model.ANGER}\n", _block(VALUES, "te_reb_h_anger"))
         self.assertIn(f"multiply = {model.ARMS}\n", _block(VALUES, "te_reb_arms_now"))
         pace = _block(VALUES, "te_reb_next")
-        self.assertIn(f"min = -{model.DOWN}\n", pace)
+        self.assertRegex(pace, rf"min = \{{\s+value = -{model.DOWN}\s+add = te_reb_push\s")
         self.assertIn(f"max = {model.UP}\n", pace)
+        for name, rate in (("te_reb_push", model.PUSH), ("te_reb_fc_push", model.PUSH),
+                           ("te_reb_fc_push_half", model.PUSH / 2)):
+            self.assertRegex(_block(VALUES, name), rf"multiply = {rate:g}\s+max = {model.PUSH_MOST}\s")
         for name, size in (("columns", model.OFF_COLUMNS), ("villages", model.OFF_VILLAGES)):
             self.assertRegex(_block(VALUES, f"te_reb_off_{name}"), rf"multiply = {size}\s+add = {model.OFF_BASE}\s")
+        self.assertRegex(_block(VALUES, "te_reb_villages_anger"),
+                         rf"value = te_reb_fc_push\s+multiply = {model.AI_PUSH}\s")
         tired = _block(VALUES, "te_reb_h_tired")
         self.assertIn(f"subtract = {model.TIRED_FROM}\n", tired)
         self.assertIn(f"multiply = -{model.TIRED}\n", tired)

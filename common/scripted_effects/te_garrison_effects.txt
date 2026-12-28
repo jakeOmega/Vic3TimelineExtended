@@ -6,9 +6,9 @@
 #   te_gar_holder    whose state it was when it was asked: another owner starts afresh
 #   te_gar_people    its unwilling people    te_gar_need   levels it needs
 #   te_gar_built     the order built here, and may take down
-#   te_gar_cut_to    the level last month's cut asked for (te_gar_self_check)
-# Timed on a state: te_gar_was, who owned it in a war (te_gar_watch_land); te_gar_first, a
-# first level is on its way; te_gar_settling, hiring again; te_gar_cut, cut lately.
+#   te_gar_set_to    the levels the order asked for last month, and te_gar_cut, that it was
+#                    a cut (te_gar_self_check)
+# Timed on a state: te_gar_was, who owned it in a war (te_gar_watch_land).
 # On a country: te_gar_order_off, te_gar_list (the panel's states), and the timed
 # te_gar_watch, an enemy of a country whose land was noted.
 #
@@ -148,75 +148,62 @@ te_gar_fade = {
 	}
 }
 
-# Whether the engine did what the order asked, once a game each. Scope: state;
-# scope:te_gar_us.
+# Whether the engine did what last month's order asked: once a game for more, once for
+# fewer. Scope: state.
 te_gar_self_check = {
 	if = {
-		limit = {
-			NOT = { has_global_variable = te_gar_checked_build }
-			has_variable = te_gar_built
-			NOT = { has_variable = te_gar_cut_to }
-		}
+		limit = { has_variable = te_gar_set_to }
 		if = {
-			limit = { has_building = building_garrison }
-			set_global_variable = te_gar_checked_build
-			debug_log = "TE_SELF_CHECK OK gar_order_builds state=[THIS.GetState.GetName] soldiers=[THIS.GetState.MakeScope.ScriptValue('te_gar_soldiers')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			limit = { has_variable = te_gar_cut }
+			te_gar_check = { NAME = gar_order_cuts }
+			remove_variable = te_gar_cut
 		}
-		else_if = {
-			limit = { NOT = { has_variable = te_gar_first } }
-			set_global_variable = te_gar_checked_build
-			debug_log = "TE_SELF_CHECK BROKEN gar_order_builds state=[THIS.GetState.GetName] (a year after start_building_construction there is no garrison) date=[TimeKeeper.GetCurrentDate.GetString]"
+		else = {
+			te_gar_check = { NAME = gar_order_builds }
 		}
+		remove_variable = te_gar_set_to
 	}
+}
+te_gar_check = {
 	if = {
-		limit = { has_variable = te_gar_cut_to }
+		limit = { NOT = { has_global_variable = te_$NAME$_checked } }
+		set_global_variable = te_$NAME$_checked
 		if = {
-			limit = { NOT = { has_global_variable = te_gar_checked_cut } }
-			set_global_variable = te_gar_checked_cut
-			if = {
-				limit = { te_gar_levels = var:te_gar_cut_to }
-				debug_log = "TE_SELF_CHECK OK gar_cut_rebuilds state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN gar_cut_rebuilds state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] asked=[THIS.GetState.MakeScope.Var('te_gar_cut_to').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
+			limit = { te_gar_levels = var:te_gar_set_to }
+			debug_log = "TE_SELF_CHECK OK $NAME$ state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] soldiers=[THIS.GetState.MakeScope.ScriptValue('te_gar_soldiers')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
-		remove_variable = te_gar_cut_to
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN $NAME$ state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] asked=[THIS.GetState.MakeScope.Var('te_gar_set_to').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 	}
 }
 
 # ---- The standing order. Scope: state; scope:te_gar_us, its owner ----
-# Three levels a month at most. A cut lays the garrison off and hires it again, since script
-# can't take levels away, so it waits until a quarter of the levels, two at least, are spare,
-# and two years between cuts.
+# It raises the levels itself and pays their construction's price from the treasury. It
+# doesn't use the construction queue: in the first test game (2026-12-28) 34 states waited
+# half a year there and got nothing. An owner's levels are set, not added
+# (extended_timeline_build_specified_building_level), so the soldiers already there stay.
 te_gar_follow_order = {
 	te_gar_self_check = yes
 	if = {
 		limit = {
-			te_gar_missing > 0
-			scope:te_gar_us = { te_gar_can_pay = yes }
-			OR = {
-				has_building = building_garrison
-				NOT = { has_variable = te_gar_first }
-			}
+			te_gar_adds > 0
+			te_gar_can_pay = yes
 		}
 		if = {
 			limit = { NOT = { has_building = building_garrison } }
-			set_variable = { name = te_gar_first days = 365 }
 			set_variable = te_gar_built
-			start_building_construction = building_garrison
 		}
-		else = {
-			start_building_construction = building_garrison
-			if = {
-				limit = { te_gar_missing >= 2 }
-				start_building_construction = building_garrison
-			}
-			if = {
-				limit = { te_gar_missing >= 3 }
-				start_building_construction = building_garrison
+		save_scope_as = te_gar_here
+		scope:te_gar_us = {
+			add_treasury = {
+				value = scope:te_gar_here.te_gar_adds_price
+				multiply = -1
 			}
 		}
+		set_variable = { name = te_gar_set_to value = te_gar_levels }
+		change_variable = { name = te_gar_set_to add = te_gar_adds }
+		te_gar_set_levels = yes
 	}
 	else_if = {
 		limit = {
@@ -228,6 +215,7 @@ te_gar_follow_order = {
 		remove_variable = te_gar_built
 	}
 	else_if = {
+		# a quarter to spare, two levels at least: what it needs moves a little each month
 		limit = {
 			has_variable = te_gar_built
 			has_building = building_garrison
@@ -237,19 +225,18 @@ te_gar_follow_order = {
 				multiply = 0.25
 			}
 			te_gar_levels_coming = te_gar_levels
-			NOT = { has_variable = te_gar_cut }
-			# the most extended_timeline_build_specified_building_level can build
-			var:te_gar_need <= 200
+			var:te_gar_need <= te_gar_most
 		}
-		set_variable = { name = te_gar_cut days = 730 }
-		set_variable = { name = te_gar_settling days = 120 }
-		set_variable = { name = te_gar_cut_to value = var:te_gar_need }
-		remove_building = building_garrison
-		extended_timeline_build_specified_building_level = {
-			SPEC_TYPE = building_garrison
-			SPEC_LEVEL = var:te_gar_need
-			SPEC_OWNER = owner
-		}
+		set_variable = te_gar_cut
+		set_variable = { name = te_gar_set_to value = var:te_gar_need }
+		te_gar_set_levels = yes
+	}
+}
+te_gar_set_levels = {
+	extended_timeline_build_specified_building_level = {
+		SPEC_TYPE = building_garrison
+		SPEC_LEVEL = var:te_gar_set_to
+		SPEC_OWNER = owner
 	}
 }
 
