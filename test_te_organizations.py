@@ -302,6 +302,11 @@ class VotesTest(unittest.TestCase):
         for name in ("te_io_row_forecast_fill", "te_io_page_forecast"):
             self.assertIn("set_variable = { name = te_io_mt value = 0 }", block(EFFECTS, name), name)
 
+    def test_the_pages_forecast_comes_after_the_rows(self):
+        """A row's forecast clears the organization's te_io_fy on its way out."""
+        shown = block(EFFECTS, "te_io_show")
+        self.assertGreater(shown.index("te_io_page_forecast = yes"), shown.rindex("te_io_rows_odds"))
+
     def test_the_record_goes_with_its_organization(self):
         for name in ("te_io_dissolve", "te_io_teardown"):
             self.assertIn("te_io_list_empty = { L = te_io_hl }", block(EFFECTS, name), name)

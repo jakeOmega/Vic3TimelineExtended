@@ -1632,7 +1632,6 @@ te_io_show = {
 				te_io_rows_members = { MAX = 12 }
 			}
 		}
-		te_io_page_forecast = yes
 		scope:te_io_pl = { save_scope_as = te_io_c }
 		set_variable = { name = te_io_nc value = 0 }
 		set_variable = { name = te_io_nh value = 0 }
@@ -1694,8 +1693,10 @@ te_io_show = {
 				}
 				clear_variable_list = te_io_asking
 			}
-			scope:te_io_pl = { save_scope_as = te_io_c }
 		}
+		# After the rows, whose own forecasts pass through the same variables.
+		te_io_page_forecast = yes
+		scope:te_io_pl = { save_scope_as = te_io_c }
 	}
 }
 # The page's own forecast: of the motion before the members, or of a closer charter
