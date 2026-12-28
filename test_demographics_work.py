@@ -745,12 +745,20 @@ class TestWorkTermSelfChecks(unittest.TestCase):
         self.assertAlmostEqual(f["needed"], 0.04)
         self.assertGreaterEqual(f["engine_moved"], f["half_move"])
 
-    def test_the_scale_check_ignores_a_figure_still_at_the_base(self):
-        """A 1946 start's new pops hold the define's base (0.3), which sat on per_dependents (0.298) by chance."""
+    def test_the_scale_check_ignores_a_figure_climbing_from_the_base(self):
+        """A new game's pops start at the define's base and climb to the set ratio, past per_dependents: false BROKENs at
+        0.300 (1946 start), 0.249 and 0.260 (2026 starts). On the dependents' scale 1836 would read 0.20: still judged."""
+        for engine, judged in ((0.300, False), (0.249, False), (0.260, False), (0.203, True)):
+            with self.subTest(engine=engine):
+                eng = _Engine({})
+                eng.values.update(_raw_blocks([DEBUG_VALUES]))
+                eng.vars.update(te_dg_wf_engine=engine)
+                under = eng.value(eng._tree(eng.values, "te_debug_demog_wf_under_base"))
+                self.assertEqual(under > 0.01, judged)
         body = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_wf_term_checks")
         gate = " ".join(body.split("te_demog_selfcheck_wf_scale_done value = yes", 1)[0].split())
         self.assertIn("te_debug_demog_wf_people_gap <= 0.03 AND = { te_debug_demog_wf_dependents_gap <= 0.03 "
-                      "te_debug_demog_wf_base_gap > 0.01 }", gate)
+                      "te_debug_demog_wf_under_base > 0.01 }", gate)
 
     def _pull(self, e0, engine, pred):
         """workforce_pull_births's figures in a capital marked a year ago at e0 with a predicted move pred."""
