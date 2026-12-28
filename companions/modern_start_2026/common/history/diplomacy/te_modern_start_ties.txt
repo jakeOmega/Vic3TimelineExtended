@@ -13,8 +13,12 @@ DIPLOMACY = {
 		set_relations = { country = c:YEM value = -20 }
 	}
 	c:ALB ?= {
+		set_relations = { country = c:CRO value = 30 }
+		set_relations = { country = c:FIN value = 30 }
 		set_relations = { country = c:KOS value = 80 }
 		set_relations = { country = c:MKD value = 20 }
+		set_relations = { country = c:MON value = 30 }
+		set_relations = { country = c:SWE value = 30 }
 	}
 	c:ALD ?= {
 		set_relations = { country = c:FRA value = -40 }
@@ -73,6 +77,7 @@ DIPLOMACY = {
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:BEL ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:BUL value = 40 }
 		set_relations = { country = c:CRO value = 40 }
 		set_relations = { country = c:CYP value = 40 }
@@ -82,13 +87,17 @@ DIPLOMACY = {
 		set_relations = { country = c:FIN value = 40 }
 		set_relations = { country = c:GRE value = 40 }
 		set_relations = { country = c:HUN value = 10 }
+		set_relations = { country = c:ICL value = 30 }
 		set_relations = { country = c:IRE value = 40 }
 		set_relations = { country = c:ITA value = 40 }
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
+		set_relations = { country = c:NOR value = 30 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
 		set_relations = { country = c:ROM value = 40 }
@@ -96,6 +105,7 @@ DIPLOMACY = {
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:BHT ?= {
 		set_relations = { country = c:ABU value = 50 }
@@ -114,6 +124,7 @@ DIPLOMACY = {
 		set_relations = { country = c:TUR value = -30 }
 	}
 	c:BUL ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:CRO value = 40 }
 		set_relations = { country = c:CYP value = 40 }
 		set_relations = { country = c:CZE value = 40 }
@@ -127,7 +138,9 @@ DIPLOMACY = {
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -142,6 +155,37 @@ DIPLOMACY = {
 	}
 	c:CAM ?= {
 		set_relations = { country = c:SIA value = -60 }
+	}
+	c:CAN ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:BEL value = 30 }
+		set_relations = { country = c:BUL value = 30 }
+		set_relations = { country = c:CRO value = 30 }
+		set_relations = { country = c:CZE value = 30 }
+		set_relations = { country = c:DEN value = 30 }
+		set_relations = { country = c:EST value = 30 }
+		set_relations = { country = c:FIN value = 30 }
+		set_relations = { country = c:FRA value = 30 }
+		set_relations = { country = c:GER value = 30 }
+		set_relations = { country = c:GRE value = 30 }
+		set_relations = { country = c:HUN value = 30 }
+		set_relations = { country = c:ICL value = 30 }
+		set_relations = { country = c:ITA value = 30 }
+		set_relations = { country = c:LAT value = 30 }
+		set_relations = { country = c:LIT value = 30 }
+		set_relations = { country = c:LUX value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
+		set_relations = { country = c:NET value = 30 }
+		set_relations = { country = c:NOR value = 30 }
+		set_relations = { country = c:POL value = 30 }
+		set_relations = { country = c:POR value = 30 }
+		set_relations = { country = c:ROM value = 30 }
+		set_relations = { country = c:SLO value = 30 }
+		set_relations = { country = c:SLV value = 30 }
+		set_relations = { country = c:SPA value = 30 }
+		set_relations = { country = c:SWE value = 30 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:CHI ?= {
 		set_relations = { country = c:ABU value = 40 }
@@ -190,7 +234,9 @@ DIPLOMACY = {
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -228,6 +274,7 @@ DIPLOMACY = {
 		set_relations = { country = c:TNC value = -60 }
 	}
 	c:CZE ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:DEN value = 40 }
 		set_relations = { country = c:EST value = 40 }
 		set_relations = { country = c:FIN value = 40 }
@@ -238,7 +285,9 @@ DIPLOMACY = {
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -249,17 +298,22 @@ DIPLOMACY = {
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:DEN ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:EST value = 40 }
 		set_relations = { country = c:FIN value = 40 }
 		set_relations = { country = c:GRE value = 40 }
 		set_relations = { country = c:HUN value = 10 }
+		set_relations = { country = c:ICL value = 30 }
 		set_relations = { country = c:IRE value = 40 }
 		set_relations = { country = c:ITA value = 40 }
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
+		set_relations = { country = c:NOR value = 30 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
 		set_relations = { country = c:ROM value = 40 }
@@ -267,6 +321,7 @@ DIPLOMACY = {
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:EGY ?= {
 		set_relations = { country = c:ERI value = 40 }
@@ -276,6 +331,7 @@ DIPLOMACY = {
 		set_relations = { country = c:SUD value = 50 }
 	}
 	c:EST ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:FIN value = 40 }
 		set_relations = { country = c:GRE value = 40 }
 		set_relations = { country = c:HUN value = 10 }
@@ -284,7 +340,9 @@ DIPLOMACY = {
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -319,6 +377,7 @@ DIPLOMACY = {
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:FRA ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:AUS value = 40 }
 		set_relations = { country = c:BEL value = 40 }
 		set_relations = { country = c:BUL value = 40 }
@@ -331,16 +390,20 @@ DIPLOMACY = {
 		set_relations = { country = c:GBR value = 60 }
 		set_relations = { country = c:GRE value = 40 }
 		set_relations = { country = c:HUN value = 10 }
+		set_relations = { country = c:ICL value = 30 }
 		set_relations = { country = c:IRE value = 40 }
 		set_relations = { country = c:ITA value = 40 }
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
 		set_relations = { country = c:MAL value = -50 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:MOS value = -50 }
 		set_relations = { country = c:NER value = -60 }
 		set_relations = { country = c:NET value = 40 }
+		set_relations = { country = c:NOR value = 30 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
 		set_relations = { country = c:ROM value = 40 }
@@ -348,29 +411,53 @@ DIPLOMACY = {
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:GBR ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:ARG value = -20 }
 		set_relations = { country = c:AST value = 80 }
+		set_relations = { country = c:BEL value = 30 }
+		set_relations = { country = c:BUL value = 30 }
 		set_relations = { country = c:CAN value = 80 }
+		set_relations = { country = c:CRO value = 30 }
+		set_relations = { country = c:CZE value = 30 }
 		set_relations = { country = c:DEN value = 60 }
 		set_relations = { country = c:EST value = 60 }
 		set_relations = { country = c:FIN value = 60 }
+		set_relations = { country = c:GRE value = 30 }
+		set_relations = { country = c:HUN value = 30 }
+		set_relations = { country = c:ICL value = 30 }
 		set_relations = { country = c:IRE value = 50 }
+		set_relations = { country = c:ITA value = 30 }
+		set_relations = { country = c:LAT value = 30 }
+		set_relations = { country = c:LIT value = 30 }
+		set_relations = { country = c:LUX value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 60 }
 		set_relations = { country = c:NOR value = 70 }
 		set_relations = { country = c:NZL value = 80 }
 		set_relations = { country = c:POL value = 60 }
+		set_relations = { country = c:POR value = 30 }
+		set_relations = { country = c:ROM value = 30 }
+		set_relations = { country = c:SLO value = 30 }
+		set_relations = { country = c:SLV value = 30 }
+		set_relations = { country = c:SPA value = 30 }
 		set_relations = { country = c:SWE value = 60 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:GEO ?= {
 		set_relations = { country = c:ABK value = -70 }
 		set_relations = { country = c:AZB value = 30 }
 	}
 	c:GER ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:GBR value = 60 }
 		set_relations = { country = c:ISR value = 50 }
 		set_relations = { country = c:JAP value = 40 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NOR value = 60 }
 		set_relations = { country = c:PER value = -40 }
 		set_relations = { country = c:RUS value = -60 }
@@ -379,13 +466,16 @@ DIPLOMACY = {
 		set_relations = { country = c:USA value = 40 }
 	}
 	c:GRE ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:HUN value = 10 }
 		set_relations = { country = c:IRE value = 40 }
 		set_relations = { country = c:ITA value = 40 }
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -396,12 +486,15 @@ DIPLOMACY = {
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:HUN ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:IRE value = 10 }
 		set_relations = { country = c:ITA value = 10 }
 		set_relations = { country = c:LAT value = 10 }
 		set_relations = { country = c:LIT value = 10 }
 		set_relations = { country = c:LUX value = 10 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 10 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 10 }
 		set_relations = { country = c:POL value = 10 }
 		set_relations = { country = c:POR value = 10 }
@@ -410,6 +503,30 @@ DIPLOMACY = {
 		set_relations = { country = c:SLV value = 10 }
 		set_relations = { country = c:SPA value = 10 }
 		set_relations = { country = c:SWE value = 10 }
+	}
+	c:ICL ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:BUL value = 30 }
+		set_relations = { country = c:CRO value = 30 }
+		set_relations = { country = c:CZE value = 30 }
+		set_relations = { country = c:EST value = 30 }
+		set_relations = { country = c:FIN value = 30 }
+		set_relations = { country = c:GER value = 30 }
+		set_relations = { country = c:GRE value = 30 }
+		set_relations = { country = c:HUN value = 30 }
+		set_relations = { country = c:ITA value = 30 }
+		set_relations = { country = c:LAT value = 30 }
+		set_relations = { country = c:LIT value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
+		set_relations = { country = c:POL value = 30 }
+		set_relations = { country = c:POR value = 30 }
+		set_relations = { country = c:ROM value = 30 }
+		set_relations = { country = c:SLO value = 30 }
+		set_relations = { country = c:SLV value = 30 }
+		set_relations = { country = c:SPA value = 30 }
+		set_relations = { country = c:SWE value = 30 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:IDN ?= {
 		set_relations = { country = c:MLY value = 30 }
@@ -453,10 +570,13 @@ DIPLOMACY = {
 		set_relations = { country = c:TUR value = -50 }
 	}
 	c:ITA ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:LAT value = 40 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -465,6 +585,7 @@ DIPLOMACY = {
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:JAP ?= {
 		set_relations = { country = c:AST value = 60 }
@@ -479,9 +600,12 @@ DIPLOMACY = {
 		set_relations = { country = c:RWD value = -70 }
 	}
 	c:LAT ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:LIT value = 40 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -495,8 +619,11 @@ DIPLOMACY = {
 		set_relations = { country = c:LBE value = -60 }
 	}
 	c:LIT ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:LUX value = 40 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
@@ -507,8 +634,13 @@ DIPLOMACY = {
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:LUX ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:ICL value = 30 }
+		set_relations = { country = c:MKD value = 30 }
 		set_relations = { country = c:MLT value = 40 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:NET value = 40 }
+		set_relations = { country = c:NOR value = 30 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
 		set_relations = { country = c:ROM value = 40 }
@@ -516,6 +648,7 @@ DIPLOMACY = {
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:MAL ?= {
 		set_relations = { country = c:MOS value = 80 }
@@ -523,6 +656,10 @@ DIPLOMACY = {
 	}
 	c:MEX ?= {
 		set_relations = { country = c:ECU value = -40 }
+	}
+	c:MKD ?= {
+		set_relations = { country = c:FIN value = 30 }
+		set_relations = { country = c:SWE value = 30 }
 	}
 	c:MLT ?= {
 		set_relations = { country = c:NET value = 40 }
@@ -537,6 +674,11 @@ DIPLOMACY = {
 	c:MLY ?= {
 		set_relations = { country = c:SGP value = 40 }
 	}
+	c:MON ?= {
+		set_relations = { country = c:FIN value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:SWE value = 30 }
+	}
 	c:MOR ?= {
 		set_relations = { country = c:FRA value = 50 }
 		set_relations = { country = c:SAH value = -90 }
@@ -550,6 +692,11 @@ DIPLOMACY = {
 		set_relations = { country = c:BEN value = -40 }
 	}
 	c:NET ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:ICL value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
+		set_relations = { country = c:NOR value = 30 }
 		set_relations = { country = c:POL value = 40 }
 		set_relations = { country = c:POR value = 40 }
 		set_relations = { country = c:ROM value = 40 }
@@ -557,9 +704,34 @@ DIPLOMACY = {
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:NKO ?= {
 		set_relations = { country = c:JAP value = -60 }
+	}
+	c:NOR ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:BUL value = 30 }
+		set_relations = { country = c:CRO value = 30 }
+		set_relations = { country = c:CZE value = 30 }
+		set_relations = { country = c:EST value = 30 }
+		set_relations = { country = c:FIN value = 30 }
+		set_relations = { country = c:GRE value = 30 }
+		set_relations = { country = c:HUN value = 30 }
+		set_relations = { country = c:ICL value = 30 }
+		set_relations = { country = c:ITA value = 30 }
+		set_relations = { country = c:LAT value = 30 }
+		set_relations = { country = c:LIT value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
+		set_relations = { country = c:POL value = 30 }
+		set_relations = { country = c:POR value = 30 }
+		set_relations = { country = c:ROM value = 30 }
+		set_relations = { country = c:SLO value = 30 }
+		set_relations = { country = c:SLV value = 30 }
+		set_relations = { country = c:SPA value = 30 }
+		set_relations = { country = c:SWE value = 30 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:PAK ?= {
 		set_relations = { country = c:AFG value = -60 }
@@ -581,6 +753,9 @@ DIPLOMACY = {
 		set_relations = { country = c:VNZ value = 50 }
 	}
 	c:POL ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:POR value = 40 }
 		set_relations = { country = c:ROM value = 40 }
 		set_relations = { country = c:SLO value = 40 }
@@ -589,13 +764,20 @@ DIPLOMACY = {
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:POR ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:ROM value = 40 }
 		set_relations = { country = c:SLO value = 40 }
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
+		set_relations = { country = c:TUR value = 30 }
 	}
 	c:ROM ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:SLO value = 40 }
 		set_relations = { country = c:SLV value = 40 }
 		set_relations = { country = c:SPA value = 40 }
@@ -672,10 +854,16 @@ DIPLOMACY = {
 		set_relations = { country = c:NKO value = -60 }
 	}
 	c:SLO ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:SLV ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:SLO value = 40 }
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
@@ -684,6 +872,9 @@ DIPLOMACY = {
 		set_relations = { country = c:SOL value = -60 }
 	}
 	c:SPA ?= {
+		set_relations = { country = c:ALB value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:SWE value = 40 }
 	}
 	c:SUD ?= {
@@ -699,17 +890,34 @@ DIPLOMACY = {
 		set_relations = { country = c:SDF value = -50 }
 	}
 	c:TUR ?= {
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:ARM value = -10 }
 		set_relations = { country = c:AZB value = 90 }
+		set_relations = { country = c:BUL value = 30 }
+		set_relations = { country = c:CRO value = 30 }
 		set_relations = { country = c:CYP value = -60 }
+		set_relations = { country = c:CZE value = 30 }
+		set_relations = { country = c:EST value = 30 }
+		set_relations = { country = c:FIN value = 30 }
+		set_relations = { country = c:GER value = 30 }
 		set_relations = { country = c:GRE value = -20 }
 		set_relations = { country = c:HUN value = 40 }
 		set_relations = { country = c:KAZ value = 40 }
+		set_relations = { country = c:LAT value = 30 }
 		set_relations = { country = c:LBY value = 60 }
+		set_relations = { country = c:LIT value = 30 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:PAL value = 40 }
+		set_relations = { country = c:POL value = 30 }
 		set_relations = { country = c:QTR value = 70 }
+		set_relations = { country = c:ROM value = 30 }
 		set_relations = { country = c:SDF value = -80 }
+		set_relations = { country = c:SLO value = 30 }
+		set_relations = { country = c:SLV value = 30 }
 		set_relations = { country = c:SOM value = 60 }
+		set_relations = { country = c:SPA value = 30 }
+		set_relations = { country = c:SWE value = 30 }
 		set_relations = { country = c:SYR value = 60 }
 		set_relations = { country = c:TNC value = 90 }
 	}
@@ -744,6 +952,7 @@ DIPLOMACY = {
 	c:USA ?= {
 		set_relations = { country = c:ABU value = 50 }
 		set_relations = { country = c:AFG value = -30 }
+		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:ARA value = 50 }
 		set_relations = { country = c:ARG value = 60 }
 		set_relations = { country = c:AST value = 70 }
@@ -751,10 +960,13 @@ DIPLOMACY = {
 		set_relations = { country = c:BHN value = 50 }
 		set_relations = { country = c:BHT value = 20 }
 		set_relations = { country = c:BRZ value = -10 }
+		set_relations = { country = c:BUL value = 30 }
 		set_relations = { country = c:CAN value = 40 }
 		set_relations = { country = c:CHI value = -30 }
 		set_relations = { country = c:CLM value = -20 }
+		set_relations = { country = c:CRO value = 30 }
 		set_relations = { country = c:CUB value = -60 }
+		set_relations = { country = c:CZE value = 30 }
 		set_relations = { country = c:DEN value = 20 }
 		set_relations = { country = c:ECU value = 40 }
 		set_relations = { country = c:EGY value = 40 }
@@ -768,6 +980,7 @@ DIPLOMACY = {
 		set_relations = { country = c:GUY value = 40 }
 		set_relations = { country = c:HOU value = -60 }
 		set_relations = { country = c:HUN value = 50 }
+		set_relations = { country = c:ICL value = 30 }
 		set_relations = { country = c:ISR value = 80 }
 		set_relations = { country = c:ITA value = 50 }
 		set_relations = { country = c:JAP value = 70 }
@@ -775,7 +988,10 @@ DIPLOMACY = {
 		set_relations = { country = c:KUW value = 50 }
 		set_relations = { country = c:LAT value = 50 }
 		set_relations = { country = c:LIT value = 50 }
+		set_relations = { country = c:LUX value = 30 }
 		set_relations = { country = c:MEX value = 20 }
+		set_relations = { country = c:MKD value = 30 }
+		set_relations = { country = c:MON value = 30 }
 		set_relations = { country = c:MOR value = 50 }
 		set_relations = { country = c:NET value = 50 }
 		set_relations = { country = c:NIC value = -50 }
@@ -794,6 +1010,8 @@ DIPLOMACY = {
 		set_relations = { country = c:SGP value = 40 }
 		set_relations = { country = c:SIA value = 40 }
 		set_relations = { country = c:SKO value = 70 }
+		set_relations = { country = c:SLO value = 30 }
+		set_relations = { country = c:SLV value = 30 }
 		set_relations = { country = c:SPA value = 20 }
 		set_relations = { country = c:SWE value = 50 }
 		set_relations = { country = c:TUR value = 30 }

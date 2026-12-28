@@ -140,6 +140,7 @@ def organization_effects() -> str:
                   f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}",
                   f"\t\t\tset_variable = {{ name = te_io_hy value = {HELD_UNTIL} }}", f"\t\t\tset_variable = {{ name = te_io_d value = {row['level']} }}",
                   f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}",
+                  *([f"\t\t\tset_variable = {{ name = te_modern_start_readiness value = {row['readiness']} }}"] if int(row["readiness"]) else []),
                   f"\t\t\tadd_to_variable_list = {{ name = te_io_l target = c:{row['founder']} }}", "\t\t}",
                   *(f"\t\tc:{tag} ?= {{ te_modern_start_take_seat = {{ CODE = {row['code']} }} }}" for tag in members),
                   *(f"\t\tc:{tag} ?= {{ te_modern_start_may_take_seat = yes }}" for tag in row["may_join"].split()),

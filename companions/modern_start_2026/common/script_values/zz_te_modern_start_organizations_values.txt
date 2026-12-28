@@ -1,0 +1,49 @@
+﻿# A copy of a script value of the main mod's te_io_values.txt with one term added. Of two script values with one name the game
+# keeps the one it reads last, so this file's name has to sort after that one's. test_modern_start_organizations.py fails when the
+# main mod's changes
+
+# Country scope: the chance in a hundred that an AI member of scope:te_io_o answers when scope:te_io_target is attacked
+te_io_call_chance = {
+	value = 10
+	add = {
+		value = "relations(scope:te_io_target)"
+		multiply = 0.4
+	}
+	subtract = {
+		value = "relations(scope:te_io_att)"
+		multiply = 0.4
+	}
+	add = {
+		value = scope:te_io_o.var:te_io_d
+		subtract = 1
+		multiply = 30
+	}
+	if = {
+		limit = { scope:te_io_o.var:te_io_ad ?= scope:te_io_att }
+		add = 30
+	}
+	# A small country far away has little to send.
+	if = {
+		limit = {
+			country_rank < rank_value:great_power
+			NOT = { te_io_region = scope:te_io_target.te_io_region }
+		}
+		add = -25
+	}
+	if = {
+		limit = { is_at_war = yes }
+		add = -25
+	}
+	# Added: how ready an organization of this start's keeps its members (data/systems/organizations.csv)
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_modern_start_readiness } }
+		add = scope:te_io_o.var:te_modern_start_readiness
+	}
+	min = 2
+	max = 95
+}
+
+# Country scope, for the log: authority left after what is spent
+te_modern_start_authority_left = {
+	value = authority
+}
