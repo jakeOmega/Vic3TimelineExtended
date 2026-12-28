@@ -731,7 +731,9 @@ outside any bloc, or anyone. The page lists the countries that would join today,
 and you need at least two. Relations count most. For defense, a country also
 looks at its rivals: one it shares with you draws it in, and one already in the
 group keeps it out. An outsider to the circle can still apply, but the members
-are much less likely to have it.
+are much less likely to have it. Two countries can't join the same organization
+while one has an embargo on the other. If the embargo comes later, an AI member
+under it soon leaves.
 
 **Votes.** One motion stands at a time, for up to three months, and an alert
 tells you when your vote is awaited. Admitting a country and loosening the

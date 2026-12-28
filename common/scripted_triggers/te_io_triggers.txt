@@ -184,9 +184,37 @@ te_io_outsider = {
 	}
 }
 
-# No member of scope:te_io_o is a rival of the country in scope, whichever declared
-# it. Scope: country.
+# A member of scope:te_io_o has an embargo on the country in scope. Scope: country.
+te_io_embargo_on = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		any_in_list = {
+			variable = te_io_m
+			has_diplomatic_pact = { who = scope:te_io_tc type = embargo is_initiator = yes }
+		}
+	}
+}
+# An embargo stands between the country in scope and a member, whichever laid it.
+# Scope: country.
+te_io_embargoed = {
+	save_temporary_scope_as = te_io_tc
+	OR = {
+		te_io_embargo_on = yes
+		scope:te_io_o = {
+			any_in_list = {
+				variable = te_io_m
+				scope:te_io_tc = {
+					has_diplomatic_pact = { who = prev type = embargo is_initiator = yes }
+				}
+			}
+		}
+	}
+}
+
+# No member of scope:te_io_o is a rival of the country in scope or under an embargo
+# with it, whichever declared it. Scope: country.
 te_io_seat_clear = {
+	te_io_embargoed = no
 	NOT = { any_rival_country = { te_io_outsider = no } }
 	NOT = { any_rivaling_country = { te_io_outsider = no } }
 }
@@ -357,9 +385,10 @@ te_io_call_stands = {
 }
 # The member in scope can be asked to stand with scope:te_io_target against
 # scope:te_io_att. Not one that is bound to the attacker, whose answer would be no
-# fault of its own; nor one bound to the target by treaty, which that calls
-# already; nor a great power in the World War's opening play, which sorts them
-# into sides itself. Scope: country.
+# fault of its own; nor a great power in the World War's opening play, which sorts them
+# into sides itself. One bound to the target by treaty is asked like the rest: the
+# treaty alone left America out of a war for Estonia (the 2026 start's first game),
+# and one it has brought in already is a participant. Scope: country.
 te_io_callable = {
 	save_temporary_scope_as = te_io_tc
 	is_subject = no
@@ -382,8 +411,6 @@ te_io_callable = {
 			}
 		}
 	}
-	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_target } }
-	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_target } }
 	scope:te_io_att = {
 		NOT = { is_subject_of = scope:te_io_tc }
 	}
