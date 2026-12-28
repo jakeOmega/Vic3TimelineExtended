@@ -23,6 +23,7 @@ te_px.10 = {
 			}
 			every_country = {
 				limit = { te_px_has_stake_in = { ORIGIN = scope:te_px_origin } }
+				set_variable = { name = te_px_asked days = 365 }
 				trigger_event = { id = te_px.1 }
 			}
 		}
@@ -69,6 +70,10 @@ te_px.1 = {
 				factor = 0
 			}
 			modifier = {
+				trigger = { var:te_px_patron ?= scope:te_px_origin }
+				factor = 0
+			}
+			modifier = {
 				trigger = { gold_reserves < te_px_ai_reserve }
 				factor = 0
 			}
@@ -97,6 +102,11 @@ te_px.1 = {
 			modifier = {
 				trigger = { country_has_opposed_ideology = { TARGET = scope:te_px_rebels } }
 				factor = 0.25
+			}
+			modifier = {
+				# it armed them before the war
+				trigger = { var:te_px_patron ?= scope:te_px_origin }
+				add = 12
 			}
 			modifier = {
 				trigger = { gold_reserves < te_px_ai_reserve }
@@ -273,6 +283,159 @@ te_px.3 = {
 				days = 365
 			}
 			post_notification = te_px_demand_refused_notice
+		}
+	}
+}
+
+# Crates in the Hills: a government hears who arms its rebels.
+# ROOT = the government; scope:te_px_backer, scope:te_px_rb_seat.
+te_px.4 = {
+	type = country_event
+	placement = scope:te_px_rb_seat
+
+	event_image = { video = "votp_conspiring" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_px.4.t
+	desc = te_px.4.d
+	flavor = te_px.4.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-28 (delayed_trigger): cancels: te_px_rb_begin sets the record before it queues this; cancels if the arms stop or the rebellion ends within the month
+		scope:te_px_backer ?= {
+			var:te_px_rb_against ?= ROOT
+			te_px_rb_runs = yes
+		}
+	}
+
+	option = {
+		name = te_px.4.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		change_relations = {
+			country = scope:te_px_backer
+			value = -15
+		}
+		scope:te_px_backer = { change_infamy = 1 }
+	}
+
+	option = {
+		name = te_px.4.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { country_rank >= scope:te_px_backer.country_rank }
+				add = 3
+			}
+			modifier = {
+				trigger = { country_rank < scope:te_px_backer.country_rank }
+				factor = 0.25
+			}
+		}
+		custom_tooltip = te_px.4.b_tt
+		scope:te_px_backer = {
+			trigger_event = { id = te_px.5 days = 3 }
+		}
+	}
+
+	option = {
+		name = te_px.4.c
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						net_fixed_income < 0
+					}
+				}
+				factor = 0
+			}
+		}
+		custom_tooltip = {
+			text = te_px.4.c_tt
+			set_variable = { name = te_px_rb_watch days = te_px_hunt_days }
+		}
+	}
+}
+
+# Told to Stop, by a government whose rebels we arm. ROOT = the backer; scope:te_px_rb_t.
+te_px.5 = {
+	type = country_event
+	placement = scope:te_px_rb_t
+
+	event_image = { video = "africa_diplomats_negotiating" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_px.5.t
+	desc = te_px.5.d
+	flavor = te_px.5.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-28 (delayed_trigger): cancels: .4 fires only while the arms flow; cancels if they stop in the three days
+		var:te_px_rb_against ?= scope:te_px_rb_t
+		te_px_rb_runs = yes
+	}
+
+	option = {
+		name = te_px.5.a
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { country_rank < scope:te_px_rb_t.country_rank }
+				add = 4
+			}
+		}
+		custom_tooltip = te_px.5.a_tt
+		remove_modifier_if_exists_effect = { MODIFIER = te_px_yielded_modifier }
+		add_modifier = {
+			name = te_px_yielded_modifier
+			days = 365
+		}
+		hidden_effect = {
+			set_variable = { name = te_px_barred days = te_px_barred_days }
+			te_px_rb_end_quietly = yes
+			scope:te_px_rb_t = { post_notification = te_px_rebels_dropped_notice }
+		}
+	}
+
+	option = {
+		name = te_px.5.b
+		default_option = yes
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:te_px_rb_t type = rivalry } }
+				add = 3
+			}
+		}
+		change_relations = {
+			country = scope:te_px_rb_t
+			value = -30
+		}
+		custom_tooltip = {
+			text = te_px.5.b_tt
+			var:te_px_rb_mv ?= {
+				var:te_reb_seat ?= {
+					change_variable = { name = te_reb_act_event add = -4 }
+				}
+			}
+		}
+		scope:te_px_rb_t = {
+			remove_modifier_if_exists_effect = { MODIFIER = te_px_defied_modifier }
+			add_modifier = {
+				name = te_px_defied_modifier
+				days = 365
+			}
+			post_notification = te_px_rebels_kept_notice
 		}
 	}
 }

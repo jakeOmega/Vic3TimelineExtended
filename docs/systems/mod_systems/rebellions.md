@@ -32,7 +32,7 @@ activism × 20 + fighters + ground + from abroad + arms from an earlier war − 
 
 - **Fighters** (`te_reb_arms_now`): the organization's armed wing × 0.75. Without one, at most 25: the people's or faith's share of the seat × 30, or for the rest the movement's support × 150.
 - **Ground** is 15, 10, 5 or 0, from `te_reb_ground_generated.txt`. A state cannot iterate its provinces, so `scripts/generators/gen_rebellion_ground.py` works it out from the terrain file.
-- **From abroad** is read and never offered: 5 for a country that runs Support Separatism on this people, 5 more if one borders us, and 5 for a covert operation that funds the organization. The panel says when a source is unknown.
+- **From abroad** is what other systems send: 5 for a country that runs Support Separatism on this people, 5 more if one borders us, and 5 for a covert operation that funds the organization. The panel says when a source is unknown. Countries that arm it openly add up to 20 ([Proxy Warfare](proxy_war.md), Arm the Rebels).
 
 At 40 it has a 10% chance a month to reach a neighboring state where its people live, at most four states. Under 25 it falls back to its seat. Its states carry `te_reb_rising_modifier` × 1 to 4, with no tax penalty: obstinance and the organizations' own verbs are that.
 
