@@ -62,18 +62,19 @@ te_reb_its_share = {
 }
 
 # ---- The start (state; scope:te_reb_mv) ----
-# The half-yearly chance, 10 to 40: 10 at activism 0.5, 30 at 1, up to 10 for cover.
+# The half-yearly chance, 20 to 60: 20 at activism 0.5, 50 at 1, up to 10 for cover. It was
+# 10 to 40 until three test games had two to four rebellions a decade in the whole world.
 te_reb_start_chance = {
 	value = scope:te_reb_mv.political_movement_radicalism
 	subtract = 0.5
-	multiply = 40
-	add = 10
+	multiply = 60
+	add = 20
 	add = {
 		value = te_reb_ground_now
 		multiply = 0.67
 	}
-	min = 10
-	max = 40
+	min = 20
+	max = 60
 }
 
 # ---- Ground Held (seat) ----
@@ -522,6 +523,268 @@ te_reb_villages_anger = {
 	multiply = 0.0015
 	add = te_reb_base_anger
 	add = 0.1
+}
+
+# ---- The forecast (seat): where each answer leaves things two years on ----
+# What the panel says under each answer: te_reb_fc_v_*, 3 a civil war looms, 2 the army has
+# beaten it, 1 its people are calm, 0 it goes on. An estimate from today's figures: it can't
+# see a Sweep, a new backer or a law. scripts/analysis/rebellion_model.py has the same sum
+# (forecast), and test_rebellions.py tries it against the month-by-month model.
+te_reb_fc_drive = {
+	value = te_reb_h_anger
+	add = var:te_reb_arms
+	add = var:te_reb_ground
+	add = te_reb_h_leftover
+	subtract = {
+		value = var:te_reb_months
+		subtract = 12
+		min = 0
+		multiply = 0.25
+	}
+}
+
+te_reb_fc_held_hold = {
+	value = te_reb_fc_drive
+	add = var:te_reb_abroad
+	subtract = 10
+	min = {
+		value = var:te_reb_held
+		subtract = 36
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_hold = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_hold
+		multiply = 0.0015
+	}
+	min = 0
+	max = 1
+}
+te_reb_fc_v_hold = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_hold >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_hold <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_hold < 0.4 }
+		add = 1
+	}
+}
+
+te_reb_fc_held_columns = {
+	value = te_reb_fc_drive
+	add = var:te_reb_abroad
+	subtract = te_reb_off_columns
+	add = 3.6
+	min = {
+		value = var:te_reb_held
+		subtract = 36
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_columns = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_columns
+		multiply = 0.0015
+	}
+	add = 0.06
+	add = {
+		value = te_reb_fc_months_columns
+		multiply = 0.00500
+	}
+	min = 0
+	max = 1
+}
+# Months under it by then: fewer where the army has beaten it sooner.
+te_reb_fc_months_columns = {
+	value = 24
+	if = {
+		limit = { te_reb_fc_held_columns <= 10 }
+		value = var:te_reb_held
+		subtract = 10
+		divide = 1.5
+		add = 3
+		min = {
+			value = 12
+			subtract = var:te_reb_months
+		}
+	}
+	if = {
+		limit = { te_reb_columns = yes }
+		add = te_reb_since_now
+	}
+	min = 0
+	max = 24
+}
+te_reb_fc_v_columns = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_columns >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_columns <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_columns < 0.4 }
+		add = 1
+	}
+}
+
+te_reb_fc_held_villages = {
+	value = te_reb_fc_drive
+	add = {
+		value = var:te_reb_abroad
+		multiply = 0.5
+	}
+	subtract = te_reb_off_villages
+	add = 2
+	min = {
+		value = var:te_reb_held
+		subtract = 21
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_villages = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_villages
+		multiply = 0.0015
+	}
+	add = 0.03
+	add = {
+		value = te_reb_fc_months_villages
+		multiply = 0.00292
+	}
+	min = 0
+	max = 1
+}
+# Months under it by then: fewer where the army has beaten it sooner.
+te_reb_fc_months_villages = {
+	value = 24
+	if = {
+		limit = { te_reb_fc_held_villages <= 10 }
+		value = var:te_reb_held
+		subtract = 10
+		divide = 1.5
+		add = 13
+		min = {
+			value = 12
+			subtract = var:te_reb_months
+		}
+	}
+	if = {
+		limit = { te_reb_villages = yes }
+		add = te_reb_since_now
+	}
+	min = 0
+	max = 24
+}
+te_reb_fc_v_villages = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_villages >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_villages <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_villages < 0.4 }
+		add = 1
+	}
+}
+
+te_reb_fc_held_relief = {
+	value = te_reb_fc_drive
+	add = var:te_reb_abroad
+	subtract = 10
+	add = -5
+	min = {
+		value = var:te_reb_held
+		subtract = 36
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_relief = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_relief
+		multiply = 0.0015
+	}
+	add = -0.05
+	add = {
+		value = te_reb_fc_months_relief
+		multiply = -0.00833
+	}
+	min = 0
+	max = 1
+}
+# Months under it by then: fewer where the army has beaten it sooner.
+te_reb_fc_months_relief = {
+	value = 24
+	if = {
+		limit = { te_reb_fc_held_relief <= 10 }
+		value = var:te_reb_held
+		subtract = 10
+		divide = 1.5
+		add = 3
+		min = {
+			value = 12
+			subtract = var:te_reb_months
+		}
+	}
+	if = {
+		limit = { te_reb_relieves = yes }
+		add = te_reb_since_now
+	}
+	min = 0
+	max = 24
+}
+te_reb_fc_v_relief = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_relief >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_relief <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_relief < 0.4 }
+		add = 1
+	}
 }
 
 # ---- The panel ----

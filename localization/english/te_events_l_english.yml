@@ -9473,5 +9473,8 @@
  te_fai_events_pause_tt:0 "Our AI posture becomes #v $te_fai_pause_button$#!."
  te_fai_events_safety_tt:0 "Our AI posture becomes #v $te_fai_safety_button$#!."
  te_prc_loosen_event_tt:0 "Our [concept_te_price_controls] become one stage looser. We can't change the stage again for three months, or for a year if they end."
+ te_reb_fc_event_columns:0 "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!."
+ te_reb_fc_event_hold:0 "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!."
+ te_reb_fc_event_relief:0 "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!."
  te_we_col_event:0 "Event"
  te_wr_event_t:0 "[ScriptContainer.GetCustom('te_wr_event')]"

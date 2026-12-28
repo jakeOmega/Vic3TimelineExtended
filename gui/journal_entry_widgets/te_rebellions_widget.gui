@@ -60,6 +60,14 @@ types te_reb_widget_types
 		}
 	}
 
+	### An answer's forecast, under its button.
+	type te_reb_answer_word = textbox {
+		size = { 114 22 }
+		align = center|nobaseline
+		elide = right
+		fontsize = 15
+	}
+
 	### One rebellion. The hosting item sets its State.
 	type te_reb_card = flowcontainer {
 		direction = vertical
@@ -206,6 +214,29 @@ types te_reb_widget_types
 				blockoverride "answer_name" {
 					text = "te_reb_answer_relief"
 				}
+			}
+		}
+
+		### Under each answer, where it leaves things two years on (te_reb_fc_v_*).
+		flowcontainer = {
+			direction = horizontal
+			spacing = 5
+
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_hold"
+				tooltip = "te_reb_fc_hold_tt"
+			}
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_columns"
+				tooltip = "te_reb_fc_columns_tt"
+			}
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_villages"
+				tooltip = "te_reb_fc_villages_tt"
+			}
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_relief"
+				tooltip = "te_reb_fc_relief_tt"
 			}
 		}
 

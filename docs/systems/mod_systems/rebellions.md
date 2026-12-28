@@ -16,10 +16,10 @@ The movement is matched itself, never by type. A month that finds it gone closes
 
 ## How One Starts
 
-Twice a year (`te_reb_look_over`) each movement that may rise (`te_reb_may_rise`) picks a seat and rolls 10% to 40% by its activism and the seat's ground (`te_reb_start_chance`). At most two in a country, one a movement.
+Twice a year (`te_reb_look_over`) each movement that may rise (`te_reb_may_rise`) picks a seat and rolls 20% to 60% by its activism and the seat's ground (`te_reb_start_chance`; 10% to 40% until 2026-12-28, when the test games' two to four rebellions a decade in the whole world were judged too few). At most two in a country, one a movement.
 
 - Its kind fights (`te_reb_kind_fights`): peoples, faiths, national causes, land, the revolutionary left, radicals, the radical and dynastic right.
-- With an organization (Private Actors): it is Armed, its armed wing has 5, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 65% at two looks running.
+- With an organization (Private Actors): it is Armed, its armed wing has 5, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 60% at two looks running (65% until 2026-12-28).
 - None of its own in the last five years: kept on its states, on the movement, and by kind on the country for kinds with no people or faith.
 
 The seat is the capital only in a country with no other state. For a people it is a homeland where they are 20%, for a faith a state where it is 20%, by share, obstinance, turmoil and cover (`te_reb_seat_score`). For the rest it is a state 40% of whose people live off the land, by turmoil and cover, because script cannot read a movement's support by state.
@@ -50,6 +50,10 @@ At 40 it has a 10% chance a month to reach a neighboring state where its people 
 **The Army's Reach** (30% to 100%) sets half the army against 20 soldiers for every 1,000 people in all our rebel states, and a war elsewhere halves it. The share of our people is held to 5% to 50%.
 
 The AI waits until the third month and then keeps an answer three years (`te_reb_ai_month`). It judges by the activism there would be without the rebellion, or its own answer would talk it out of itself: Columns if they would bring the heading to 5, Relief at 65% or less (72% with an organization) and only with 50 authority to spare (`te_reb_ai_can_relieve`), Guarded Villages if the movement would stay under 97%, else Hold the Towns.
+
+## The Forecast
+
+Under each answer the panel says where it leaves things two years on: Goes on, Calms down, Beaten or Risks civil war (`te_reb_fc_v_*`), with the Ground Held and activism behind it in the tooltip. The Rising's options say the same figures. It is one sum from today's figures, not a run of the months: it can't see a Sweep, a new backer or a law, and it warns of a civil war from 98% activism. `forecast` in `rebellion_model.py` is the same sum, and `test_rebellions.py` holds it to the month-by-month model.
 
 ## How One Ends
 
