@@ -13,5 +13,5 @@ literal `texture = "…"` lines in the overview, the four orders and the rows of
 | Railways | a rail yard | the order and a bombed state's row | `gfx/interface/icons/building_icons/building_generic_rail_nexus.dds` |
 | Cities | the Basic Housing house | the order, a bombed state's row and Killed by Raids | `gfx/interface/icons/goods_icons/basic_housing.dds` |
 
-They are the mod's own art and may stay. The placeholder is the Air Base itself, which uses the Military Base's icon until
-one is rendered.
+They are the mod's own art and may stay. The Air Base building has an icon of its own since 2026-12-28
+(`gfx/interface/icons/building_icons/building_air_base.dds`).

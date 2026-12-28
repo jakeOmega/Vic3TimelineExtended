@@ -160,6 +160,6 @@ tactical nuclear strike halves them. A state collapse leaves them, since its tex
 ## What Was Left Out
 
 - Air Bases as a target, and wings formed from the Strategic Reserve's aeroplanes (both the owner's choice for now).
-- Airmen as a pop type (#3118), and an Air Base icon of its own: it borrows the Military Base's.
+- Airmen as a pop type (#3118).
 - Choosing single states as targets: the raids pick the best in reach.
 - Bombing a country we are not at war with.
