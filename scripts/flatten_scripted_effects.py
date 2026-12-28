@@ -55,6 +55,11 @@ KEEP: frozenset[str] = frozenset({
     "te_demog_start_ring",
     "sr_restore_milestone_rewards",
     "gw_snapshot_country_emissions_effect",
+    # What a start date makes its organizations with (docs/systems/mod_systems/organizations.md).
+    "te_io_store_make",
+    "te_io_draft",
+    "te_io_join",
+    "te_io_activate",
 })
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
