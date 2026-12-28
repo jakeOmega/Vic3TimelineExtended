@@ -12,6 +12,15 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 - **Vanilla content that names the old laws:** the ethno-nationalist entry takes National Quotas too (`te_vanilla_ethno_nationalist.txt`), the Freedom of Movement principle's AI weight reads it, and Border Inspection and National Quotas close China's states to missionaries as Migration Controls does. Left alone: vanilla's six events about enacting a migration law, `law_events_01`'s about laws that hurt minorities, and the exile's request (`exiles_events.7`) name only vanilla's laws, so they don't come up under the mod's; liberalism's last goal still wants No Migration Controls.
 - **Skill and families:** the laws also set how skilled the arrivals are, and Guest Workers and Selective Immigration how many come as families, and other laws set how skilled the people who leave are: `demographics.md` § "Migration laws".
 
+## What Collectivized Peasants Buy
+
+- **What (2026-12-28):** Collectivized Agriculture carries `state_peasants_consumption_multiplier_add = 0.1` (`common/laws/te_peasant_market_law_injections.txt`), so peasants buy 15% of what they need on the market instead of vanilla's 5%, in every start.
+- **Why:** the law removes the manor houses and pays the farms' profits to the peasants, who bought no more for it. In the long 1946 game M, Communist China's weekly sales fell from £9.0 to £7.2 million within two months of the law. £0.84 million of that was its town centers' services, whose price went from about £20 to almost nothing (`PRICE_RANGE` lets a price fall to a thousandth of its base). The Soviet Union, Czechoslovakia and Yugoslavia, under the same law, sold services at £4 to £12, and countries under other land laws at what their supply and demand gave.
+- **Why 10 points:** farm profits came to 11% to 14% of what peasants use in those four countries. A peasant's budget pays for all of it either way, so the line costs them nothing directly; they pay through higher prices.
+- **Expected, by the price formula on that save:** China's weekly sales about £1.1 million higher, so a fall in GDP of about a tenth instead of a third; Yugoslavia +7%, the Soviet Union +3%, Czechoslovakia +2%. The rest of China's fall is home workshops, which vanilla closes under this law (clothes, furniture and liquor give way to grain, fabric and wood).
+- **Not done:** Peasant Proprietorship and Homesteading pay peasants a smaller part of the profits (4% to 11% of what they use) and keep the 5%.
+- **1946 start:** `COLLECTIVE_SPENDING` in `build_economy.py` is the same 15%; change both together (`test_peasant_market.py`).
+
 ## Migration Crowding
 
 - **Purpose:** Reduces migration pull to heavily populated states. Prevents unrealistic population concentrations.

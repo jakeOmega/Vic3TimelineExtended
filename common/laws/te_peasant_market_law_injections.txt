@@ -1,0 +1,12 @@
+﻿# What the farmers of a collectivized country buy on the market. Peasants buy 5% of what they need there and grow the
+# rest (vanilla's consumption_mult in common/pop_types/peasants.txt), whatever they earn. Under this law the farms pay
+# their profits to them instead of to landowners, who had spent them, so the money left the economy: in the 1961 test
+# game Communist China's GDP fell by a third in the quarter it passed (February 1956). The profits came to 11% to 14% of
+# what the peasants of China, the Soviet Union, Yugoslavia and Czechoslovakia live on, so they buy 10 points more, 15%.
+# The modifier adds to the 5%, as vanilla's droughts and floods do (docs/vanilla/vanilla_economy_reference.md, "Pop needs
+# and substitution"). It takes nothing from their budget, which pays for all they use either way.
+INJECT:law_collectivized_agriculture = {
+	modifier = {
+		state_peasants_consumption_multiplier_add = 0.1
+	}
+}

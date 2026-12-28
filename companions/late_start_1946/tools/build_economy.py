@@ -76,6 +76,7 @@ MODERN = 7000               # the income a person, in 1990 dollars, from which n
 AMERICAN = 6.48             # what an American's work is worth a year at full employment, in the game's money
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
 PEASANT_SPENDING = 0.05     # the part of what they need that peasants buy (vanilla's consumption_mult)
+COLLECTIVE_SPENDING = 0.15  # and on collective farms, whose profits are theirs (te_peasant_market_law_injections.txt)
 RICH = 45                   # the wealth of landowners and capitalists: 43 in China to 53 in America in the sixth game
 PLOT = 0.23                 # and what a peasant grows and sells
 WORKING = 0.30              # the share of people who work on day one (WORKING_ADULT_RATIO_BASE in zz_te_late_start_defines.txt)
@@ -580,7 +581,8 @@ def offices(t: Territory) -> list[tuple[str, float, Recipe]]:
 
 def buys(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     """The goods a territory's people would buy, given how well each good is supplied (0 to 1)."""
-    workers = t.workforce * (1 - t.farm * (1 - t.market_farm) * (1 - PEASANT_SPENDING))
+    spend = COLLECTIVE_SPENDING if "law_collectivized_agriculture" in t.laws else PEASANT_SPENDING
+    workers = t.workforce * (1 - t.farm * (1 - t.market_farm) * (1 - spend))
     family = (1 + 0.5 * (1 - WORKING) / WORKING) / 10000
     spending: dict[str, float] = defaultdict(float)
     for number, wealth in ((workers, t.wealth), (t.rich, RICH)):

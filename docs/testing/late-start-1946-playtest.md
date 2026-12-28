@@ -258,6 +258,8 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
   games H and K in 1948.
 - **Communist China's GDP fell by a third in one quarter,** from 273 to 186 million, when Collectivized Agriculture passed in February 1956: all 13,246 manor houses went, with their owners' spending. It stood at
   199 million in January 1961, with 91% peasants, 37% of all building levels staffed, and a new war against Formosa since August 1960.
+  Cause, from the saves of January and April 1956: the farms' profits (£1.2 million a week) went from landlords and clergy, who spent them, to peasants, who buy only 5% of what they need.
+  Services fell from about £20 to almost nothing. Changed the same day: peasants under the law buy 15% (`docs/systems/mod_systems/pops_and_migration.md`, "What Collectivized Peasants Buy"). Unplayed.
 - **America** has run a deficit since 1954 and owed 1,316 million in January 1961. Its credit limit then printed as -2,147,395,419, an overflow of the figure in the log at least.
 - **NATO** wasn't founded: America took "stay out" at 1 chance in 23 (`te_ecw_us_line` was 1, the firm line).
 - **Stamp Out Monarchism** (`je_abolish_monarchy`) is open on day one for France and Nationalist China, both long republics. The inventory keeps it for Italy and Bulgaria. Fixed the same day: every country
@@ -265,7 +267,8 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
 - **Script errors** not in game F: 6,384 lines from `un_ladder_effects.txt`, all on December 13, 1958 (`remove_modifier` of modifiers nobody has); 222 from `ch_specialty_variant_triggers.txt:321` (`has_law_or_variant` given a
   variant). `read_census.py` keeps the last of two countries with one tag, so rebels can hide the country they left.
 
-For the next long game, against M: Britain's stability bar (19 from 1950, no jump when its citizenship law changes, 0 about 1957), Corsica still French in 1961, and `late_start_no_old_kings`.
+For the next long game, against M: Britain's stability bar (19 from 1950, no jump when its citizenship law changes, 0 about 1957), Corsica still French in 1961, `late_start_no_old_kings`, and
+a country's GDP in the quarter after it passes Collectivized Agriculture (expect a fall of about a tenth, not a third).
 
 Still open after the twenty-fourth:
 
