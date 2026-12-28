@@ -6,14 +6,17 @@ power bloc. The table is `data/systems/organizations.csv`; `tools/build_systems.
 `te_modern_start_organizations_table.txt` from it, by the main mod's recipe for a start date. First played in the twentieth test
 game, January to December 2026: see "What the first game showed".
 
-| Organization | Purpose | Charter | Members on January 1, 2026 | May join |
+| Organization | Purpose | Shared authority | Members on January 1, 2026 | May join |
 |---|---|---|---|---|
-| NATO | Defense | Level 3 | 32 [1] | the same |
-| CSTO | Defense | Level 2 | 5: Russia, Belarus, Kazakhstan, Kyrgyzstan, Tajikistan. Armenia froze its part in 2024 and stays out [2] | the same |
-| ASEAN | Consultation | Level 1 | 11, with East Timor since October 2025 [3] | the same |
-| African Union | Consultation | Level 1 | 48, the Sahrawi Republic among them [4] | those, and the seven that were suspended after coups: Burkina Faso, Guinea, Guinea-Bissau, Madagascar, Mali, Niger and Sudan |
+| NATO | Defense | 50 from each member | 32 [1] | the same |
+| CSTO | Defense | 25 | 5: Russia, Belarus, Kazakhstan, Kyrgyzstan, Tajikistan. Armenia froze its part in 2024 and stays out [2] | the same |
+| ASEAN | Consultation | None | 11, with East Timor since October 2025 [3] | the same |
+| African Union | Consultation | None | 48, the Sahrawi Republic among them [4] | those, and the seven that were suspended after coups: Burkina Faso, Guinea, Guinea-Bissau, Madagascar, Mali, Niger and Sudan |
 
 Any other country may still apply and is much less welcome.
+
+The main mod turned its charter into rules on December 28. `level` in the table is still read (`te_io_charter_end`): 1 to 3 are the rule
+Shared Authority at none, 25 and 50, and from 2 on staying out of a call costs what it did. Where this file says charter level, read that.
 
 ## Choices
 
@@ -26,7 +29,7 @@ Jake agreed to these on December 27, 2026, from the
   member that attacks another loses its seat, and so does one that loses its own foreign policy.
 - **NATO's allies answer a call with near-certain odds, 95% at best.** Charter level 3 costs each member 50 authority and alone gives
   70% to two countries at 0 with each other and with the attacker, and 45% to a small power on another continent. So the table's
-  `readiness` adds 50 for NATO: 95% for every pair at the start but Greece and Turkey, 87%. Bad relations with the victim, good ones
+  `readiness` adds 80 for NATO (50 until December 28, when level 3 came to give 30 points of its own instead of 60): 95% for every pair at the start but Greece and Turkey, 87%. Bad relations with the victim, good ones
   with the attacker or a war of its own still lower it. The CSTO has none.
   The main mod's `te_io_call_chance` reads it as `te_io_rd`.
 - **NATO members begin at 30 with each other** where `data/ties/relations.csv` and the EU's figure don't cover them
