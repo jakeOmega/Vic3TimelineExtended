@@ -1,0 +1,220 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: asking a member for its vote
+# (docs/systems/mod_systems/organizations.md, § Votes)
+# ============================================================================
+# While a motion stays open, a member may ask another that hasn't voted to vote for it, or
+# against it, and owes it an obligation if it agrees. The vote is cast on the spot. Which
+# motion: te_io_aq, that of the last organization with a player in it whose vote opened, or
+# for a player the one whose page is shown. Each member is asked once a vote, by whoever comes
+# first. The window's rows ask an AI member the same (te_io_ask_sgui), by this accept_score.
+# Built on un_lobbying.txt, whose header has the scopes: ROOT is the asker everywhere but in
+# accept_score.
+# ============================================================================
+
+te_io_ask_vote_for_action = {
+	# Borrowed until its own is rendered: the United Nations' pledge asks the same thing.
+	texture = "gfx/interface/icons/diplomatic_action_icons/un_secure_commitment_action.dds"
+	groups = {
+		general
+	}
+
+	requires_approval = yes
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	should_notify_third_parties = no
+
+	# We take an obligation on for the vote; spending one to force it would trade favor for favor.
+	can_use_obligations = no
+
+	selectable = {
+		te_io_on = yes
+		has_variable = te_io_aq
+	}
+
+	potential = {
+		te_io_ask_open = { C = target_country }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_io_ask_open_tt
+			te_io_ask_open = { C = target_country }
+		}
+		custom_tooltip = {
+			text = te_io_ask_fresh_tt
+			te_io_ask_fresh = { C = target_country }
+		}
+		custom_tooltip = {
+			text = te_io_ask_no_debt_tt
+			NOT = { owes_obligation_to = scope:target_country }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = te_io_ask_struck_for_tt
+			te_io_ask_struck = { L = te_io_vy N = te_io_y }
+		}
+	}
+
+	decline_effect = {
+		te_io_ask_refused = yes
+	}
+
+	ai = {
+		check_acceptance_for_will_propose = yes
+
+		# Only while a vote stays open, which it does only beside a player.
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = { has_variable = te_io_aq }
+				add = 0.05
+			}
+		}
+
+		will_propose = {
+			NOT = { has_diplomatic_pact = { who = scope:target_country type = rivalry } }
+			te_io_ask_worth_yes = yes
+		}
+
+		propose_score = {
+			value = 10
+		}
+
+		# ROOT is the country asked, scope:actor the asker.
+		accept_score = {
+			value = 0
+			add = {
+				desc = "te_io_ask_ai_base"
+				value = -20
+			}
+			add = {
+				desc = "te_io_ask_ai_obligation"
+				value = 40
+			}
+			add = {
+				desc = "te_io_ask_ai_view"
+				value = te_io_ask_view
+			}
+			add = {
+				desc = "te_io_ask_ai_relations"
+				value = "relations(scope:actor)"
+				multiply = 0.4
+				round = yes
+			}
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:actor type = rivalry } }
+				add = {
+					desc = "te_io_ask_ai_rivalry"
+					value = -60
+				}
+			}
+		}
+	}
+}
+
+te_io_ask_vote_against_action = {
+	# Borrowed until its own is rendered: the United Nations' pledge asks the same thing.
+	texture = "gfx/interface/icons/diplomatic_action_icons/un_secure_commitment_against_action.dds"
+	groups = {
+		general
+	}
+
+	requires_approval = yes
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	should_notify_third_parties = no
+
+	# We take an obligation on for the vote; spending one to force it would trade favor for favor.
+	can_use_obligations = no
+
+	selectable = {
+		te_io_on = yes
+		has_variable = te_io_aq
+	}
+
+	potential = {
+		te_io_ask_open = { C = target_country }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_io_ask_open_tt
+			te_io_ask_open = { C = target_country }
+		}
+		custom_tooltip = {
+			text = te_io_ask_fresh_tt
+			te_io_ask_fresh = { C = target_country }
+		}
+		custom_tooltip = {
+			text = te_io_ask_no_debt_tt
+			NOT = { owes_obligation_to = scope:target_country }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = te_io_ask_struck_against_tt
+			te_io_ask_struck = { L = te_io_vn N = te_io_x }
+		}
+	}
+
+	decline_effect = {
+		te_io_ask_refused = yes
+	}
+
+	ai = {
+		check_acceptance_for_will_propose = yes
+
+		# Only while a vote stays open, which it does only beside a player.
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = { has_variable = te_io_aq }
+				add = 0.05
+			}
+		}
+
+		will_propose = {
+			NOT = { has_diplomatic_pact = { who = scope:target_country type = rivalry } }
+			te_io_ask_worth_no = yes
+		}
+
+		propose_score = {
+			value = 10
+		}
+
+		# ROOT is the country asked, scope:actor the asker.
+		accept_score = {
+			value = 0
+			add = {
+				desc = "te_io_ask_ai_base"
+				value = -20
+			}
+			add = {
+				desc = "te_io_ask_ai_obligation"
+				value = 40
+			}
+			add = {
+				desc = "te_io_ask_ai_view"
+				value = te_io_ask_view_no
+			}
+			add = {
+				desc = "te_io_ask_ai_relations"
+				value = "relations(scope:actor)"
+				multiply = 0.4
+				round = yes
+			}
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:actor type = rivalry } }
+				add = {
+					desc = "te_io_ask_ai_rivalry"
+					value = -60
+				}
+			}
+		}
+	}
+}

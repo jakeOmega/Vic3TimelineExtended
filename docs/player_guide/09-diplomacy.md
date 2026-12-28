@@ -120,6 +120,7 @@ armed forces.
 | Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a battalion limit, from a tenth of its army to all of it. After a year's grace, an army over the limit adds infamy every month of peace, 1 a month at twice the limit and at most 1.5, until infamy reaches 50; downsize barracks to comply. A stricter limit costs more infamy as a war goal. |
 | Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
+| Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. |
 | Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
 The requirements on Minority Protection, Religious Mission Rights and Joint
@@ -781,8 +782,8 @@ emblems.
 **Votes.** One motion stands at a time, for up to three months, and an alert
 tells you when your vote is awaited. Admitting a country and loosening the
 charter need more votes for than against. Deepening the charter, expelling a
-member, acting against a country and changing a rule need two votes for each one
-against.
+member, acting against a country, embargoing one and changing a rule need two votes for
+each one against.
 
 The other members vote in the motion's last month. Until then the page shows how
 each leans, and hovering a member lists what moves it: relations with the country
@@ -792,12 +793,25 @@ country, or read the line under the charter's buttons, to see how the vote would
 go today. A country remembers a vote about itself: 5 better relations with each
 member that voted its way, 5 worse with the rest.
 
+You can also buy votes. **Ask for a Vote**, in a fellow member's diplomatic actions
+or on its row of the page, has it vote your way at once, and you owe it an
+obligation. Each member can be asked once in a vote. To get into an organization,
+sign a treaty with **Support for Entry** with its members first: their votes are then yours
+when the motion opens. Where only the founder invites, the founder's promise is enough to join.
+
 **Acting against a country** is what a group can do that you can't do alone. The
 target is an outsider that some member has as a rival or is at war with. For
 five years it loses maneuvers and faces members readier to fight it (defense),
 trade advantage (trade) or prestige (consultation), and every member's relations
 with it fall by 15. Weigh that before you vote for it against a friend, and
 expect the same if you make rivals inside a strong organization.
+
+**Embargoing a country together** is open to trade and defense organizations,
+against the same targets. Each member that votes for it loses 30 relations with the target and
+embargoes it, if relations are then Poor or worse. Its seat costs less influence, by half
+of what the embargo costs. Members that vote against stay out, and lose 10
+relations with each that takes part, as does anyone who drops out later. A
+majority can lift it, and AI members tire of it over the years.
 
 **The charter** has three levels. Each one past the first adds the full bonus
 again and takes 25 authority from every member. The second needs Multilateral
