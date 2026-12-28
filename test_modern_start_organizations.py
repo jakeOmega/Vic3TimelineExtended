@@ -74,9 +74,9 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         self.assertIn(f"namespace = {event}\n", read(MOD / "events/te_modern_start_organizations_events.txt"))
 
     def test_nato_is_readier_than_the_charter_makes_it(self):
-        self.assertEqual({"nato": "50", "csto": "0", "asean": "0", "african_union": "0"},
+        self.assertEqual({"nato": "80", "csto": "0", "asean": "0", "african_union": "0"},
                          {key: row["readiness"] for key, row in self.rows.items()})
-        self.assertEqual(1, self.table.count("name = te_io_rd value = 50"))
+        self.assertEqual(1, self.table.count("name = te_io_rd value = 80"))
         self.assertIn("var:te_io_rd", block(read(REPO / "common/script_values/te_io_values.txt"), "te_io_call_chance"))
 
     def test_no_two_members_have_an_embargo_between_them(self):
