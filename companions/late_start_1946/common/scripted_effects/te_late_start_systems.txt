@@ -211,8 +211,9 @@ te_late_start_selfcheck_expectations = {
 	}
 }
 
-# Country scope, called from history/buildings before a state's oil, rubber or gold is found: these are fields and
-# plantations at work for years, so vanilla's Oil!, Rubber Rush and Gold Rush! (on_resource_discovered) stay away. Each
+# Country scope, called from history/buildings for every owner of a state before anything is found in it, because the game
+# tells each owner of a split state of a find in any part: Portugal's rubber in Mozambique gave Britain a Rubber Rush in its
+# strip there. These are fields and plantations at work for years, so vanilla's Oil!, Rubber Rush and Gold Rush! (on_resource_discovered) stay away. Each
 # variable is the wait vanilla itself sets after a rush. They lapse by February, and a field found during the game brings
 # its rush as ever.
 te_late_start_old_finds = {

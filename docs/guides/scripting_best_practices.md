@@ -7317,7 +7317,10 @@ The same goes for `on_law_activated` handlers that send an event: they run once 
 order, so test the law's own `type` too. The language reform hook tested only that the country had the law, and a Soviet
 player in 1946 got the same question eleven times on day one. `force_resource_discovery` in history fires
 `on_resource_discovered` as well (vanilla's Oil!, Rubber Rush and Gold Rush!); set the variable vanilla uses as that event's
-cooldown just before it, since a timed variable set in history counts from the start date.
+cooldown just before it, since a timed variable set in history counts from the start date. The hook runs for **every
+owner's part of a split state**, whoever made the find, and the rush events test what the state could grow or hold, not what
+was found. Set the variable for every owner before the first find anywhere in the state. Read from a 1946 save on December
+28, 2026: Portugal's rubber in Mozambique started a rush in the British strip, France's in Guiana one in Dutch Suriname.
 
 Before history runs, every country gets the first law it may hold in each group, and that law's `on_activate` runs with the
 date already on the start date (§ A Law Group's First Law Is Every Country's Law at Setup). In another start vanilla's
