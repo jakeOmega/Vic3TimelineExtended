@@ -136,6 +136,19 @@ je_heir_education = {
 		}
 	}
 
+	# The engine moves the bar by its average month too (heir_education_values.txt): back to the
+	# lessons learned.
+	on_weekly_pulse = {
+		effect = {
+			if = {
+				limit = { has_variable = heir_ed_total }
+				scope:journal_entry = {
+					set_bar_progress = { name = heir_education_progress_bar value = root.var:heir_ed_total }
+				}
+			}
+		}
+	}
+
 	# If the heir changes (dies, replaced), detect and reset
 	on_monthly_pulse = {
 		effect = {

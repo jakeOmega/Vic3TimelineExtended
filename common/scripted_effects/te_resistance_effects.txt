@@ -11,6 +11,7 @@
 #   te_ins_posture_lock timed              te_ins_burden       0 to 1, on its army
 #   te_ins_worst        the highest Resistance it faces
 #   te_ins_worst_in     the country that has it
+#   te_ins_go_<posture> the burden each posture would lead to, for the buttons' comparison
 # On its states while Resistance is high: te_ins_mark and te_ins_mark_of (timed).
 # On its enemies: te_ins_watch (timed), whose holder looks for marked states it
 # now owns.
@@ -170,6 +171,9 @@ te_ins_refresh_occupier = {
 	save_scope_as = te_ins_o
 	te_ins_drop_occupier_modifiers = yes
 	set_variable = { name = te_ins_burden value = te_ins_burden_now }
+	set_variable = { name = te_ins_go_garrison value = te_ins_burden_if_garrison }
+	set_variable = { name = te_ins_go_pacification value = te_ins_burden_if_pacification }
+	set_variable = { name = te_ins_go_reprisals value = te_ins_burden_if_reprisals }
 	set_variable = { name = te_ins_worst value = 0 }
 	ordered_enemy_in_war = {
 		limit = {
@@ -231,6 +235,9 @@ te_ins_end_occupier = {
 	remove_variable = te_ins_burden
 	remove_variable = te_ins_worst
 	remove_variable = te_ins_worst_in
+	remove_variable = te_ins_go_garrison
+	remove_variable = te_ins_go_pacification
+	remove_variable = te_ins_go_reprisals
 }
 
 # A posture chosen. $POSTURE$ is 0, 1 or 2. Choosing the one its law already sets changes
@@ -242,6 +249,43 @@ te_ins_take_posture = {
 	}
 	set_variable = { name = te_ins_posture value = $POSTURE$ }
 	te_ins_refresh_occupier = yes
+}
+
+# A button's tooltip: where $NAME$ would take Resistance, then what it would change against the
+# posture in force, whichever that is. Scope: the occupier.
+te_ins_posture_tooltip = {
+	custom_tooltip = te_ins_$NAME$_button_tt
+	if = {
+		limit = { te_ins_posture_now = $POSTURE$ }
+		custom_tooltip = te_ins_$NAME$_now_tt
+		if = {
+			limit = { NOT = { has_variable = te_ins_posture } }
+			custom_tooltip = te_ins_posture_keep_tt
+		}
+	}
+	else = {
+		if = {
+			limit = { te_ins_posture_now = 0 }
+			custom_tooltip = te_ins_vs_garrison_tt
+		}
+		else_if = {
+			limit = { te_ins_posture_now = 1 }
+			custom_tooltip = te_ins_vs_pacification_tt
+		}
+		else = {
+			custom_tooltip = te_ins_vs_reprisals_tt
+		}
+		custom_tooltip = te_ins_$NAME$_change_tt
+		if = {
+			limit = { te_ins_posture_now = 1 }
+			custom_tooltip = te_ins_vs_pacification_saves_tt
+		}
+		else_if = {
+			limit = { te_ins_posture_now = 2 }
+			custom_tooltip = te_ins_vs_reprisals_saves_tt
+		}
+		custom_tooltip = te_ins_posture_wait_tt
+	}
 }
 
 # The day after a peace (te_px.11), rather than the next month: what the war cost ends with

@@ -300,6 +300,172 @@ te_ins_reprisals_infamy = {
 	}
 }
 
+# ---- The buttons' comparison: each posture against the one in force. SCOPE: the occupier ----
+# The burden once every country it occupies has reached the level that posture takes it to.
+# SCOPE: any; scope:te_ins_o. Kept on the occupier by te_ins_refresh_occupier.
+te_ins_burden_if_garrison = {
+	value = 0
+	every_country = {
+		limit = {
+			var:te_ins_occupier ?= scope:te_ins_o
+			has_variable = te_ins_level
+		}
+		add = {
+			value = te_ins_if_garrison
+			multiply = te_ins_size
+		}
+	}
+	divide = 100
+	max = 1
+}
+te_ins_burden_if_pacification = {
+	value = 0
+	every_country = {
+		limit = {
+			var:te_ins_occupier ?= scope:te_ins_o
+			has_variable = te_ins_level
+		}
+		add = {
+			value = te_ins_if_pacification
+			multiply = te_ins_size
+		}
+	}
+	divide = 100
+	max = 1
+}
+te_ins_burden_if_reprisals = {
+	value = 0
+	every_country = {
+		limit = {
+			var:te_ins_occupier ?= scope:te_ins_o
+			has_variable = te_ins_level
+		}
+		add = {
+			value = te_ins_if_reprisals
+			multiply = te_ins_size
+		}
+	}
+	divide = 100
+	max = 1
+}
+# The posture in force, by the same two figures.
+te_ins_burden_if_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_go_garrison }
+		value = var:te_ins_go_garrison
+		if = {
+			limit = { te_ins_pacifies = yes }
+			value = var:te_ins_go_pacification
+		}
+		else_if = {
+			limit = { te_ins_takes_reprisals = yes }
+			value = var:te_ins_go_reprisals
+		}
+	}
+}
+te_ins_d_level_garrison = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_if_garrison
+		subtract = var:te_ins_worst_in.te_ins_target
+	}
+}
+te_ins_d_war_support_garrison = {
+	value = te_ins_d_level_garrison
+	divide = 100
+	multiply = te_ins_war_support_full
+}
+te_ins_d_supply_garrison = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_go_garrison }
+		value = var:te_ins_go_garrison
+		subtract = te_ins_burden_if_now
+		multiply = te_ins_strain_supply_full
+	}
+}
+te_ins_d_morale_garrison = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_go_garrison }
+		value = var:te_ins_go_garrison
+		subtract = te_ins_burden_if_now
+		multiply = te_ins_strain_morale_full
+	}
+}
+te_ins_d_level_pacification = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_if_pacification
+		subtract = var:te_ins_worst_in.te_ins_target
+	}
+}
+te_ins_d_war_support_pacification = {
+	value = te_ins_d_level_pacification
+	divide = 100
+	multiply = te_ins_war_support_full
+}
+te_ins_d_supply_pacification = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_go_pacification }
+		value = var:te_ins_go_pacification
+		subtract = te_ins_burden_if_now
+		multiply = te_ins_strain_supply_full
+	}
+}
+te_ins_d_morale_pacification = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_go_pacification }
+		value = var:te_ins_go_pacification
+		subtract = te_ins_burden_if_now
+		multiply = te_ins_strain_morale_full
+	}
+}
+te_ins_d_level_reprisals = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_if_reprisals
+		subtract = var:te_ins_worst_in.te_ins_target
+	}
+}
+te_ins_d_war_support_reprisals = {
+	value = te_ins_d_level_reprisals
+	divide = 100
+	multiply = te_ins_war_support_full
+}
+te_ins_d_supply_reprisals = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_go_reprisals }
+		value = var:te_ins_go_reprisals
+		subtract = te_ins_burden_if_now
+		multiply = te_ins_strain_supply_full
+	}
+}
+te_ins_d_morale_reprisals = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_go_reprisals }
+		value = var:te_ins_go_reprisals
+		subtract = te_ins_burden_if_now
+		multiply = te_ins_strain_morale_full
+	}
+}
+# The floor past reprisals left there, for the text.
+te_ins_w_floor = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_floor_now
+	}
+}
+
 # ---- After the war ----
 te_ins_bitter_days = 1825
 te_ins_mark_days = 90

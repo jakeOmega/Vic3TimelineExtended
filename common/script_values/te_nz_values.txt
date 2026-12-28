@@ -45,51 +45,89 @@ te_nz_who_levels = {
 # Country scope, 0 to 100: how strongly the country wants foreign property in its own hands. A player reads it on the
 # entry's bar; an AI acts on it.
 te_nz_pressure_value = {
+	value = te_nz_t_share
+	add = te_nz_t_law
+	add = te_nz_t_unions
+	add = te_nz_t_industrialists
+	add = te_nz_t_radicals
+	add = te_nz_t_nationalism
+	add = te_nz_t_socialism
+	add = te_nz_t_empires
+	add = te_nz_t_rest
+	min = 0
+	max = 100
+}
+te_nz_t_share = {
 	value = te_nz_v_share
 	multiply = 150
 	max = 45
+}
+te_nz_t_law = {
+	value = 0
 	if = {
 		limit = { has_law_or_variant = law_type:law_command_economy }
-		add = 30
+		value = 30
 	}
 	else_if = {
 		limit = { has_law_or_variant = law_type:law_cooperative_ownership }
-		add = 25
+		value = 25
 	}
 	else_if = {
 		limit = { has_law_or_variant = law_type:law_interventionism }
-		add = 5
+		value = 5
 	}
 	else_if = {
 		limit = { has_law_or_variant = law_type:law_laissez_faire }
-		subtract = 25
+		value = -25
 	}
 	else_if = {
 		limit = { has_law_or_variant = law_type:law_traditionalism }
-		subtract = 15
+		value = -15
 	}
+}
+te_nz_t_unions = {
+	value = 0
 	if = {
 		limit = { ig:ig_trade_unions ?= { is_in_government = yes } }
-		add = 10
+		value = 10
 	}
+}
+te_nz_t_industrialists = {
+	value = 0
 	if = {
 		limit = { ig:ig_industrialists ?= { is_in_government = yes } }
-		subtract = 10
+		value = -10
 	}
-	add = { value = radical_fraction multiply = 40 max = 15 }
+}
+te_nz_t_radicals = {
+	value = radical_fraction
+	multiply = 40
+	max = 15
+}
+te_nz_t_nationalism = {
+	value = 0
 	if = {
 		limit = { has_technology_researched = nationalism }
-		add = 5
+		value = 5
 	}
+}
+te_nz_t_socialism = {
+	value = 0
 	if = {
 		limit = { has_technology_researched = socialism }
-		add = 5
+		value = 5
 	}
-	# Once empires are breaking up, foreign ownership reads as the last of them.
+}
+# Once empires are breaking up, foreign ownership reads as the last of them.
+te_nz_t_empires = {
+	value = 0
 	if = {
 		limit = { decol_era_begun = yes }
-		add = 10
+		value = 10
 	}
+}
+te_nz_t_rest = {
+	value = 0
 	if = {
 		limit = {
 			OR = {
@@ -97,10 +135,30 @@ te_nz_pressure_value = {
 				has_variable = te_nz_deal
 			}
 		}
-		subtract = 25
+		value = -25
 	}
-	min = 0
-	max = 100
+}
+# The bar's breakdown (te_nz_pressure_bar): the terms above, where the demand stands now, and
+# what its limits, 0 and 100, change.
+te_nz_t_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_pressure }
+		value = var:te_nz_pressure
+		multiply = -1
+	}
+}
+te_nz_t_limit = {
+	value = te_nz_pressure_value
+	subtract = te_nz_t_share
+	subtract = te_nz_t_law
+	subtract = te_nz_t_unions
+	subtract = te_nz_t_industrialists
+	subtract = te_nz_t_radicals
+	subtract = te_nz_t_nationalism
+	subtract = te_nz_t_socialism
+	subtract = te_nz_t_empires
+	subtract = te_nz_t_rest
 }
 # At this pressure a player's country demands it of the government (te_nationalization.20), at most every eight years.
 te_nz_demand_from = 60

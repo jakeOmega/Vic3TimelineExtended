@@ -112,6 +112,18 @@ je_te_foreign_property = {
 		value = { value = te_nz_distrust_now }
 	}
 
+	# The engine moves the bar by its breakdown too: back to the demand.
+	on_weekly_pulse = {
+		effect = {
+			if = {
+				limit = { has_variable = te_nz_pressure }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_nz_pressure_bar value = root.var:te_nz_pressure }
+				}
+			}
+		}
+	}
+
 	on_monthly_pulse = {
 		effect = {
 			if = {

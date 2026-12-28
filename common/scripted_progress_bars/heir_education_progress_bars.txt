@@ -3,4 +3,39 @@
 	min_value = 0
 	max_value = 20
 	default_green = yes
+
+	monthly_progress = {
+		add = {
+			desc = "heir_ed_b_admin_tt"
+			value = owner.heir_ed_b_admin
+		}
+		add = {
+			desc = "heir_ed_b_diplo_tt"
+			value = owner.heir_ed_b_diplo
+		}
+		add = {
+			desc = "heir_ed_b_military_tt"
+			value = owner.heir_ed_b_military
+		}
+		add = {
+			desc = "heir_ed_b_progressive_tt"
+			value = owner.heir_ed_b_progressive
+		}
+		add = {
+			desc = "heir_ed_b_conservative_tt"
+			value = owner.heir_ed_b_conservative
+		}
+		add = {
+			desc = "heir_ed_b_radical_tt"
+			value = owner.heir_ed_b_radical
+		}
+		add = {
+			desc = "heir_ed_b_moderate_tt"
+			value = owner.heir_ed_b_moderate
+		}
+		add = {
+			desc = "heir_ed_b_regressive_tt"
+			value = owner.heir_ed_b_regressive
+		}
+	}
 }

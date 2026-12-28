@@ -9,7 +9,7 @@
 #   te_px_region   that capital's state region, for a state the peace merged away
 #   te_px_months   months paid             te_px_weight  its weight this month
 #   te_px_pay      this month's payment    te_px_barred  timed: broke off
-# On the client: te_px_backers, te_px_arms_weight, te_px_arms_mult, and the
+# On the client: te_px_backers, te_px_from_1 to 3 (the largest senders), te_px_arms_weight, te_px_arms_mult, and the
 # timed te_px_hunted and te_px_declined (it refused an offer: no AI asks for a year). On the enemy: te_px_heard (timed: one "Foreign Arms" a
 # year), te_px_hunting (timed: whose convoys it hunts), te_px_refused (timed:
 # whose backer refused it, read by the war support value).
@@ -104,6 +104,7 @@ te_px_refresh_client = {
 		set_variable = { name = te_px_backers value = te_px_backers_now }
 		set_variable = { name = te_px_arms_weight value = te_px_weight_sum }
 		set_variable = { name = te_px_arms_mult value = 0 }
+		te_px_name_senders = yes
 		if = {
 			limit = {
 				# has_variable: a tooltip walks this before the writes above run
@@ -121,6 +122,50 @@ te_px_refresh_client = {
 				name = te_px_foreign_arms_modifier
 				months = 2
 				multiplier = var:te_px_arms_mult
+			}
+		}
+	}
+}
+
+# The three that send the most, largest first, for the text of Resistance.
+# Scope: the client, which is scope:te_px_c.
+te_px_name_senders = {
+	remove_variable = te_px_from_1
+	remove_variable = te_px_from_2
+	remove_variable = te_px_from_3
+	if = {
+		limit = { te_px_backers_now >= 1 }
+		ordered_country = {
+			limit = { var:te_px_client ?= scope:te_px_c }
+			order_by = var:te_px_weight
+			position = 0
+			save_scope_as = te_px_sender
+			scope:te_px_c = {
+				set_variable = { name = te_px_from_1 value = scope:te_px_sender }
+			}
+		}
+	}
+	if = {
+		limit = { te_px_backers_now >= 2 }
+		ordered_country = {
+			limit = { var:te_px_client ?= scope:te_px_c }
+			order_by = var:te_px_weight
+			position = 1
+			save_scope_as = te_px_sender
+			scope:te_px_c = {
+				set_variable = { name = te_px_from_2 value = scope:te_px_sender }
+			}
+		}
+	}
+	if = {
+		limit = { te_px_backers_now >= 3 }
+		ordered_country = {
+			limit = { var:te_px_client ?= scope:te_px_c }
+			order_by = var:te_px_weight
+			position = 2
+			save_scope_as = te_px_sender
+			scope:te_px_c = {
+				set_variable = { name = te_px_from_3 value = scope:te_px_sender }
 			}
 		}
 	}

@@ -96,7 +96,8 @@ enemies and ends with the war, or once the land is clear and it has fallen to no
   for the month. The page says the war is over until it closes (owner, 2026-12-28).
 - **Each bar's hover is its breakdown** (owner, 2026-12-28): the bars' `monthly_progress` lines are the terms above, what past
   reprisals hold it up by, minus the present level, and what the monthly limit takes off. They add up to `te_ins_step`. The
-  occupier's read the country whose Resistance is highest (`te_ins_w_*`). The engine moves the bar by them as well, so each
+  occupier's read the country whose Resistance is highest (`te_ins_w_*`). The arms line names the three largest
+  senders (`te_px_from_1` to `_3`, written by `te_px_name_senders`). The engine moves the bar by them as well, so each
   entry's weekly pulse sets it back to the level.
 - **The occupier is the enemy with the largest army**, recounted monthly. Script can't cheaply read who holds which province,
   so only that enemy's posture counts and only it pays.
@@ -111,7 +112,9 @@ enemies and ends with the war, or once the land is clear and it has fallen to no
 - **Postures.** The occupier's choice stands in every later war (`te_ins_posture` is never cleared). Until it chooses, its
   rules of war decide: Total War takes reprisals, Humanitarian Regulations pacify unless it is in default, any other law
   garrisons. A posture counts only while the entry is open, so it is always paid for. All three buttons
-  show, each with the level it would take Resistance to, and the one in force is pressed; choosing the one the law already
+  show, each with the level it would take Resistance to, and the one in force is pressed. The others' tooltips compare
+  them with the one in force, whichever that is (owner, 2026-12-28; `te_ins_posture_tooltip`): Resistance, war support,
+  supplies, morale, money, authority, infamy. The burden each would lead to is kept in `te_ins_go_*`; choosing the one the law already
   sets keeps it for later wars and starts no wait. A change waits six months for the next. Pacification costs
   0.05% of GDP a month and 100 authority. Reprisals cost 1 infamy a month (2 under Humanitarian Regulations or Limited War)
   and raise the floor Resistance can't fall under by 5 every six months, to at most 50.

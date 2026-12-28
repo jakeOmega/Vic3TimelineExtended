@@ -10,4 +10,51 @@ te_nz_pressure_bar = {
 	start_value = 0
 	min_value = 0
 	max_value = 100
+
+	monthly_progress = {
+		add = {
+			desc = "te_nz_t_share_tt"
+			value = owner.te_nz_t_share
+		}
+		add = {
+			desc = "te_nz_t_law_tt"
+			value = owner.te_nz_t_law
+		}
+		add = {
+			desc = "te_nz_t_unions_tt"
+			value = owner.te_nz_t_unions
+		}
+		add = {
+			desc = "te_nz_t_industrialists_tt"
+			value = owner.te_nz_t_industrialists
+		}
+		add = {
+			desc = "te_nz_t_radicals_tt"
+			value = owner.te_nz_t_radicals
+		}
+		add = {
+			desc = "te_nz_t_nationalism_tt"
+			value = owner.te_nz_t_nationalism
+		}
+		add = {
+			desc = "te_nz_t_socialism_tt"
+			value = owner.te_nz_t_socialism
+		}
+		add = {
+			desc = "te_nz_t_empires_tt"
+			value = owner.te_nz_t_empires
+		}
+		add = {
+			desc = "te_nz_t_rest_tt"
+			value = owner.te_nz_t_rest
+		}
+		add = {
+			desc = "te_nz_t_now_tt"
+			value = owner.te_nz_t_now
+		}
+		add = {
+			desc = "te_nz_t_limit_tt"
+			value = owner.te_nz_t_limit
+		}
+	}
 }
