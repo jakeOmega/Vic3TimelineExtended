@@ -250,6 +250,19 @@ class MapTest(unittest.TestCase):
         for n in range(1, 13):
             self.assertRegex(colors, rf"\bte_jmap_rb_{n}\s*=")
 
+    def test_the_dissolving_line_gives_the_reason_that_holds(self):
+        """A bloc of one state at 38% of the weight read "38% of the country's weight, under 4%" (2026-12-28)."""
+        gui = text(ROOT / "gui/te_pa_ca.gui")
+        less = ("LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_share'), "
+                "ScriptContainer.MakeScope.ScriptValue('te_rb_floor') )")
+        lines = dict((k, v) for v, k in re.findall(
+            r'visible = "([^"\n]*)"\s+tooltip = "te_pa_ca_rb_under_floor_tt"\s+text = "(\w+)"', gui))
+        self.assertEqual(set(lines), {"te_pa_ca_rb_under_floor", "te_pa_ca_rb_under_floor_one"})
+        self.assertIn(less, lines["te_pa_ca_rb_under_floor"])
+        self.assertNotIn("te_pa_r_rb_states_n", lines["te_pa_ca_rb_under_floor"])
+        self.assertIn("Not( " + less + " )", lines["te_pa_ca_rb_under_floor_one"])
+        self.assertIn("te_pa_r_rb_states_n", lines["te_pa_ca_rb_under_floor_one"])
+
     def test_the_bloc_page_opens_the_map(self):
         widgets = text(ROOT / "gui/te_map_widgets.gui")
         self.assertIn("te_jmap_pick_regional_blocs_sgui", widgets)
