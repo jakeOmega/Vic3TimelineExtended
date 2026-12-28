@@ -132,6 +132,32 @@ te_io_strength = {
 	min = 0.5
 	max = 3
 }
+# The rule its motion would change, or 0; and what that does to its strength, in points of
+# percent, within the bounds above. Scope: organization.
+te_io_prop = {
+	value = 0
+	if = {
+		limit = {
+			var:te_io_mt ?= 6
+			has_variable = te_io_mr
+		}
+		value = var:te_io_mr
+	}
+}
+te_io_show_gain = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_mg }
+		add = {
+			value = te_io_strength_raw
+			add = var:te_io_mg
+			min = 0.5
+			max = 3
+		}
+		subtract = te_io_strength
+		multiply = 100
+	}
+}
 te_io_show_strength = {
 	value = te_io_strength
 	multiply = 100

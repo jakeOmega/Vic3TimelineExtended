@@ -604,7 +604,10 @@ te_io_rule_sgui = {
 			}
 			else_if = {
 				limit = {
-					scope:te_io_o = { te_io_idle = yes }
+					scope:te_io_o = {
+						te_io_idle = yes
+						te_io_rule_stands = no
+					}
 				}
 				save_scope_as = te_io_c
 				save_scope_as = te_io_mover

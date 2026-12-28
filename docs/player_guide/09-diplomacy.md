@@ -768,6 +768,10 @@ described below.
 | Keeping the peace (consultation) | Not asked, or members gain 15% or 30% more infamy |
 | Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
 
+Show Rules on an organization's page lists the rules it has, whether or not you
+are in it. Hover one to see what it does. A motion to change a rule names it, with
+the setting it has, the one proposed and the change in strength.
+
 **Strength.** The rules set how strong an organization is, from 50% to 300%, and
 its bonuses grow with it. The usual rules give 100%. Hover a choice to see what
 it adds or takes away.

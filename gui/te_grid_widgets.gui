@@ -934,7 +934,7 @@ types te_grid_widget_types
 			fixedgridbox = {
 				addcolumn = 30
 				addrow = 24
-				maxhorizontalslots = 12
+				datamodel_wrap = 12
 				flipdirection = yes
 				datamodel = "[State.MakeScope.GetList('te_grid_rec_capitals')]"
 
