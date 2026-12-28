@@ -48,16 +48,32 @@ te_cm_census_culture = {
 	set_global_variable = { name = te_cm_home_$CULTURE$ value = local_var:te_cm_cc_sum }
 }
 
-# Any scope. $CULTURE$ = a culture id; $RESULT$ = the result of the merge it has joined.
+# Any scope. $CULTURE$ = a culture id; $MERGE$ = the merge it has joined; $RESULT$ = that merge's result.
 # The same single walk as te_cm_census_culture for a part that has joined: it sets
 # te_cm_home_<c> (the part's pops that remain) and te_cm_home_r_<c> (the result's pops
 # in the same states, the world over). Task 6's dominance reads the two without walking
 # again, and te_cm_census_part's hold counts part + result on both sides. A culture
 # with no owned homeland state is counted in the world for both.
+# And te_cm_home_o_<c>, the other cultures the same merge is still converting there, for the dominance alone
+# (owner, 2026-12-28): their converts count for the result, so without them Serbs and Croats who had become
+# Yugoslav switched the Bosniaks years before most of Bosnia had converted. Only in the states of countries that
+# convert for the merge (te_cm_converted_<m>), since the others' pops there would stand against the result for
+# good. The list te_cm_parts_<m> holds the merge's joined cultures (te_cm_join_part); a switched one has no pops,
+# so it stays on. A culture joined before the list existed (a save from before December 28, 2026) is added here.
 te_cm_census_culture_joined = {
+	if = {
+		limit = {
+			has_global_variable_list = te_cm_parts_$MERGE$
+			is_target_in_global_variable_list = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ }
+		}
+	}
+	else = {
+		add_to_global_variable_list = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ }
+	}
 	set_local_variable = { name = te_cm_cc_states value = 0 }
 	set_local_variable = { name = te_cm_cc_sum value = 0 }
 	set_local_variable = { name = te_cm_cc_res value = 0 }
+	set_local_variable = { name = te_cm_cc_oth value = 0 }
 	cu:$CULTURE$ = {
 		every_scope_homeland_state = {
 			limit = { exists = owner }
@@ -69,6 +85,16 @@ te_cm_census_culture_joined = {
 			every_scope_pop = {
 				limit = { culture = cu:$RESULT$ }
 				change_local_variable = { name = te_cm_cc_res add = total_size }
+			}
+			if = {
+				limit = { owner = { has_variable = te_cm_converted_$MERGE$ } }
+				every_scope_pop = {
+					limit = {
+						NOT = { culture = cu:$CULTURE$ }
+						culture = { is_target_in_global_variable_list = { name = te_cm_parts_$MERGE$ target = this } }
+					}
+					change_local_variable = { name = te_cm_cc_oth add = total_size }
+				}
 			}
 		}
 	}
@@ -93,6 +119,7 @@ te_cm_census_culture_joined = {
 	}
 	set_global_variable = { name = te_cm_home_$CULTURE$ value = local_var:te_cm_cc_sum }
 	set_global_variable = { name = te_cm_home_r_$CULTURE$ value = local_var:te_cm_cc_res }
+	set_global_variable = { name = te_cm_home_o_$CULTURE$ value = local_var:te_cm_cc_oth }
 }
 
 # State or country scope: adds the part's pops here to the census_part sums. $CULTURE$,
@@ -505,6 +532,7 @@ te_cm_start_merge = {
 te_cm_join_part = {
 	set_global_variable = { name = te_cm_joined_$MERGE$_$CULTURE$ value = 1 }
 	set_global_variable = { name = te_cm_in_$CULTURE$ value = $INDEX$ }
+	add_to_global_variable_list = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ }
 	if = {
 		limit = { global_var:te_cm_state_$MERGE$ ?= 2 }
 		set_global_variable = { name = te_cm_by_$CULTURE$ value = this }
@@ -537,6 +565,17 @@ te_cm_unjoin_part = {
 		every_country = {
 			limit = { has_variable = te_cm_brought_$MERGE$_$CULTURE$ }
 			remove_variable = te_cm_brought_$MERGE$_$CULTURE$
+		}
+		if = {
+			limit = {
+				has_global_variable_list = te_cm_parts_$MERGE$
+				is_target_in_global_variable_list = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ }
+			}
+			remove_list_global_variable = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ }
+		}
+		if = {
+			limit = { has_global_variable = te_cm_home_o_$CULTURE$ }
+			remove_global_variable = te_cm_home_o_$CULTURE$
 		}
 		# The result's pops in the homeland, which only the joined walk writes: a later join, into this merge or
 		# another, would read this merge's old count at its first dominance, before the walk has run for it.
@@ -761,10 +800,11 @@ te_cm_convert_part = {
 	}
 }
 
-# Any scope. Sets the global te_cm_dom_<m>_<c>, the result's share of the result's and the part's
-# pops living in the part's homeland states: the numbers te_cm_census_culture_joined stored at the
-# census, te_cm_home_<c> (the part's pops that remain) and te_cm_home_r_<c> (the result's pops in
-# the same states, the world over), so no second walk is made (R22). $MERGE$ = a merge key,
+# Any scope. Sets the global te_cm_dom_<m>_<c>, the result's share of the pops of the result, the part
+# and the merge's other unswitched parts living in the part's homeland states: the numbers
+# te_cm_census_culture_joined stored at the census, te_cm_home_<c> (the part's pops that remain),
+# te_cm_home_r_<c> (the result's pops in the same states, the world over) and te_cm_home_o_<c> (the
+# other parts'), so no second walk is made (R22). $MERGE$ = a merge key,
 # $CULTURE$ = a joined part. Run by te_cmg_dominance_all at the end of the census, which is after
 # the walks. te_cm_home_r_<c> first exists at the census after the part joined, so it is read
 # guarded; a figure that doesn't exist counts as nothing.
@@ -785,6 +825,11 @@ te_cm_census_dominance = {
 	}
 	set_local_variable = { name = te_cm_dm_total value = local_var:te_cm_dm_part }
 	change_local_variable = { name = te_cm_dm_total add = local_var:te_cm_dm_res }
+	# The other cultures the merge is still converting there stand against the result too.
+	if = {
+		limit = { has_global_variable = te_cm_home_o_$CULTURE$ }
+		change_local_variable = { name = te_cm_dm_total add = global_var:te_cm_home_o_$CULTURE$ }
+	}
 	if = {
 		limit = {
 			NOT = { any_country = { culture_percent_country = { target = cu:$CULTURE$ value > 0 } } }

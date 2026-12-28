@@ -237,3 +237,11 @@ te_late_start_men_in_the_north = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
 	country_influence_mult = 0.05
 }
+
+# On Yugoslavia, fading over 30 years (zz_te_late_start_war_memories.txt). About a million Yugoslavs died in the war, many at
+# each other's hands. Its three core cultures share most of their homelands, so without this and the main mod's penalties
+# for its two federal laws the Yugoslav merge would be over by about 1960 (docs/systems_method.md, "Yugoslavia")
+te_late_start_war_memories = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_culture_merge_speed_mult = -0.6
+}

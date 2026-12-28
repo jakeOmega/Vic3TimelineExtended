@@ -1435,6 +1435,14 @@
   "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
   "ko": "6년간의 전쟁으로 영국의 자금이 바닥났습니다. 다른 나라 정부들은 영국이 지키겠다고 약속한 모든 것의 비용을 감당할 수 없음을 알고 있습니다."
  },
+ "te_late_start_war_memories": {
+  "en": "Memories of the War",
+  "ko": "전쟁의 기억"
+ },
+ "te_late_start_war_memories_desc": {
+  "en": "The Ustaše killed Serbs by the hundred thousand, Chetniks burned Muslim villages, and in 1945 the Partisans shot their prisoners. Those who saw it will not soon call each other one people.",
+  "ko": "우스타샤는 세르비아인 수십만 명을 죽였고, 체트니크는 무슬림 마을을 불태웠으며, 1945년에는 빨치산이 포로들을 총살했다. 그것을 본 이들이 서로를 한 민족이라 부르기까지는 오랜 시간이 걸릴 것이다."
+ },
  "te_late_start_west_germany": {
   "en": "West Germany",
   "ko": "서독"

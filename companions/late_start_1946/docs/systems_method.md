@@ -129,6 +129,25 @@ Everybody's prestige rises in the first weeks, once monuments count and the firs
 game ranks everyone before the start's history makes China a recognized country, which it isn't in 1836. By April 1 it was
 fourth or fifth in games I to K.
 
+## Yugoslavia
+
+Yugoslavia opens with everything its culture merge needs except, at times, a small enough gap in living standards between Croats and
+Bosniaks. The owner asked on December 28, 2026, that it be hard for the first generation. `te_late_start_war_memories` takes 60%
+from its Culture Merge Speed and fades over 30 years (`zz_te_late_start_war_memories.txt`). A civil war's winner gets the rest of it
+back. The main mod's Federal System (-20%) and Multilingual Federalism (-35%) do the rest, against +30% from its schools, radio,
+film and Ministry of Culture and 10% more once it learns Mass Propaganda.
+
+Worked out from the start's pops, homelands and literacy by the test `YugoslavMergeTest`, not played. Years from the start of the
+merge to the last switch, with Slovenes in the merge or not:
+
+| Yugoslavia | Years |
+|---|---|
+| Without the penalties and the main mod's new count of mixed homelands | 11 to 14 |
+| As it starts | 38 to 44 |
+| Unitary State from 1950 and a third level of the Ministry of Culture | 30 to 34 |
+| Both federal laws gone in 1950 and a third level | 24 to 27 |
+| Devolved Administration instead of Federal System | 48 to 55 |
+
 ## Sources
 
 1. Wikipedia, Elizabeth Bentley: https://en.wikipedia.org/wiki/Elizabeth_Bentley

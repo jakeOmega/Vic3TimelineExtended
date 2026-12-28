@@ -1540,6 +1540,14 @@
   "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
   "de": "Sechs Jahre Krieg haben Großbritanniens Geld aufgebraucht. Andere Regierungen wissen, dass es nicht für alles zahlen kann, was es zu verteidigen versprochen hat."
  },
+ "te_late_start_war_memories": {
+  "en": "Memories of the War",
+  "de": "Erinnerungen an den Krieg"
+ },
+ "te_late_start_war_memories_desc": {
+  "en": "The Ustaše killed Serbs by the hundred thousand, Chetniks burned Muslim villages, and in 1945 the Partisans shot their prisoners. Those who saw it will not soon call each other one people.",
+  "de": "Die Ustascha ermordete Hunderttausende Serben, Tschetniks brannten muslimische Dörfer nieder, und 1945 erschossen die Partisanen ihre Gefangenen. Wer das gesehen hat, wird den anderen so bald nicht zum eigenen Volk zählen."
+ },
  "te_late_start_west_germany": {
   "en": "West Germany",
   "de": "Westdeutschland"
