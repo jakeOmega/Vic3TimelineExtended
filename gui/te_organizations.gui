@@ -2345,6 +2345,63 @@ types te_organizations_types
 
 	### The Nation tab's line, for whichever country the tab shows; the way to the
 	### window is the player's alone.
+	### The organizations a country sits in, on the Diplomacy tab of its panel (00_te_diplomatic_actions.gui).
+	### The context is the country; te_io_refresh keeps the list. A press opens the window on that page.
+	type te_io_country_list = flowcontainer {
+		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_io_in') ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		parentanchor = hcenter
+		spacing = 4
+		margin_bottom = 10
+
+		default_header = {
+			blockoverride "text" {
+				text = "te_io_title"
+			}
+		}
+		flowcontainer = {
+			parentanchor = hcenter
+			direction = vertical
+			spacing = 4
+			datamodel = "[Country.MakeScope.GetList('te_io_in')]"
+
+			item = {
+				button = {
+					datacontext = "[Scope.GetScriptContainer]"
+					using = default_button
+					size = { 520 50 }
+					tooltip = "te_io_country_item_tt"
+					onclick = "[GetScriptedGui('te_io_view_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					onclick = "[GetVariableSystem.Clear('te_io_page')]"
+					onclick = "[GetVariableSystem.Set('te_popup', 'organizations')]"
+
+					te_io_emblem = {
+						position = { 7 5 }
+					}
+					textbox = {
+						position = { 54 3 }
+						size = { 456 24 }
+						align = left|nobaseline
+						fontsize_min = 13
+						elide = right
+						using = te_nation_fontsize_row
+						text = "te_io_item_name"
+					}
+					textbox = {
+						position = { 54 26 }
+						size = { 456 20 }
+						align = left|nobaseline
+						fontsize_min = 13
+						elide = right
+						using = te_nation_fontsize_row
+						text = "te_io_item_line"
+					}
+				}
+			}
+		}
+	}
+
 	type te_nation_organizations = flowcontainer {
 		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_io_shown'), '(CFixedPoint)0' )]"
 		direction = vertical

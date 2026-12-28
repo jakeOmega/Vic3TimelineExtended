@@ -710,7 +710,8 @@ and a country can be in only one. An international organization is a standing
 group whose members each have one vote, and a country can join several, whatever
 bloc it is in.
 
-The International section of the Nation tab shows how many you belong to. The
+The International section of the Nation tab shows how many you belong to, and the
+Diplomacy tab of any country's panel lists the ones it is in. The
 button there, or the one at the foot of the Diplomacy panel's Overview, opens the
 International Organizations window, which lists the world's organizations and
 shows the chosen one's members, its terms, the motion before it, the countries
@@ -760,7 +761,8 @@ described below.
 Strict rules cost you members. A country with little say under your weighting is
 much less willing to join, and so is one facing a high price for staying out or
 leaving. Admission works both ways: a country is readier to join if the rule can
-keep out countries it dislikes, and less ready if an open door lets them in. An organization for your part of the world that answers only once home
+keep out countries it dislikes, and less ready if it has no say, because the door is open or the founder alone
+invites. An organization for your part of the world that answers only once home
 soil is occupied doesn't answer for a member's distant colonies.
 
 Subjects that come in with their overlord get the bonus but no vote. The overlord

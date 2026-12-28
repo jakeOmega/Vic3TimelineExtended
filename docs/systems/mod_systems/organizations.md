@@ -87,8 +87,8 @@ gets the defaults, which are what it always did (`te_io_rules_fill`).
 - **What a rule does to who wants in** is one part of the stance (`te_io_st_terms`), 0 under the defaults. Weight counts most: a
   country with next to no say loses 40, one with more than an even share gains up to 10 (`te_io_say`).
 - **Admission counts by whom it lets in** (the owner, 2026-12-28). For each country it dislikes (relations of -20 or worse) that the
-  organization is for and hasn't got, four at most (`te_io_unwelcome`), an open door takes 5, two votes for each against gives 3, and
-  "every member", closed, or the founder's own invitation gives 5 (`te_io_door`). A majority is 0, so the usual rules cost no look at the
+  organization is for and hasn't got, four at most (`te_io_unwelcome`), an open door takes 5, and so does the founder's invitation from everyone but the founder, since neither
+  gives them a say; two votes for each against gives 3, and "every member", closed, or the invitation to the founder itself gives 5 (`te_io_door`). A majority is 0, so the usual rules cost no look at the
   whole world. AI members vote on a new rule 1 by the difference.
 - **Subjects that come in with their overlord** (rule 9, `te_io_brought`, read from the overlord's seat and never stored) have the bonus, no
   vote, no motion and no price: the overlord pays 5 influence each, times its rank's multiple. They stand in `te_io_m` and are counted
@@ -262,6 +262,9 @@ te_io_activate = yes	# last: it writes the founding members down and opens the o
 - The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this.
 
 ## The Window
+
+The Diplomacy tab of every country's panel lists the organizations it sits in (`te_io_country_list`; the owner, 2026-12-28), from the
+country's own list `te_io_in`, which `te_io_refresh` rebuilds with its seats. A press opens the window on that page.
 
 The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's.
 

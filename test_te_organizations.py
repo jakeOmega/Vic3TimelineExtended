@@ -427,7 +427,24 @@ class ReasonsTest(unittest.TestCase):
         door = block(VALUES, "te_io_door")
         self.assertNotIn("te_io_u_1 = 2", door)
         self.assertRegex(block(VALUES, "te_io_why_door"), r"NOT = \{ te_io_door = 0 \}")
+        # An open door and another's invitation leave a country equally without a say (the owner, 2026-12-28).
+        no_say = " ".join(door.split("value = -5")[0].split())
+        self.assertIn("te_io_u_1 = 1", no_say)
+        self.assertIn("te_io_u_1 = 5 NOT = { scope:te_io_o.var:te_io_f ?= { this = scope:te_io_c } }", no_say)
         self.assertEqual(door.replace("te_io_u_1", "te_io_mv"), block(VALUES, "te_io_door_new"))
+
+
+class CountryListTest(unittest.TestCase):
+    """A country's panel lists the organizations it sits in (the owner, 2026-12-28)."""
+
+    def test_the_list_is_kept_with_its_seats(self):
+        refresh = block(EFFECTS, "te_io_refresh")
+        self.assertLess(refresh.index("clear_variable_list = te_io_in"),
+                        refresh.index("add_to_variable_list = { name = te_io_in target = scope:te_io_o }"))
+
+    def test_one_that_ends_is_off_every_list_first(self):
+        gone = block(EFFECTS, "te_io_dissolve")
+        self.assertLess(gone.index("remove_list_variable = { name = te_io_in"), gone.index("destroy_container = yes"))
 
 
 class SubjectsTest(unittest.TestCase):

@@ -636,12 +636,21 @@ te_io_unwelcome = {
 	max = 4
 }
 # What each of those is worth to it under the rule on admission: an open door lets them in,
+# and so may a founder that invites whom it likes (the owner, 2026-12-28),
 # and the harder it is to pass, or the more its own say over it, the better. A majority, the usual
 # rule, is 0. te_io_door_new asks the same of the choice a motion would make (te_io_mv).
 te_io_door = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_u_1 = 1 }
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_u_1 = 1
+				AND = {
+					scope:te_io_o.var:te_io_u_1 = 5
+					NOT = { scope:te_io_o.var:te_io_f ?= { this = scope:te_io_c } }
+				}
+			}
+		}
 		value = -5
 	}
 	else_if = {
@@ -665,7 +674,15 @@ te_io_door = {
 te_io_door_new = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_mv = 1 }
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_mv = 1
+				AND = {
+					scope:te_io_o.var:te_io_mv = 5
+					NOT = { scope:te_io_o.var:te_io_f ?= { this = scope:te_io_c } }
+				}
+			}
+		}
 		value = -5
 	}
 	else_if = {

@@ -66,7 +66,8 @@
 #   te_io_fm   list: those founding members, written by te_io_activate
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
-# bonus it has, which the rest of the mod asks after (te_io_triggers.txt); te_io_jn
+# bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
+# organizations it sits in, for its panel (te_io_country_list); te_io_jn
 # for the month after it takes a seat. Those with te_io_v_seat are looked at each
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
@@ -1023,6 +1024,15 @@ te_io_dissolve = {
 		remove_list_variable = { name = te_io_all target = scope:te_io_o }
 	}
 	scope:te_io_o = {
+		# Its members' panels stop listing it before it is gone.
+		if = {
+			limit = { has_variable_list = te_io_m }
+			every_in_list = {
+				variable = te_io_m
+				limit = { has_variable_list = te_io_in }
+				remove_list_variable = { name = te_io_in target = scope:te_io_o }
+			}
+		}
 		te_io_list_empty = { L = te_io_hl }
 		destroy_container = yes
 	}
@@ -1058,6 +1068,10 @@ te_io_refresh = {
 	te_io_forget = { N = trd }
 	te_io_forget = { N = con }
 	if = {
+		limit = { has_variable_list = te_io_in }
+		clear_variable_list = te_io_in
+	}
+	if = {
 		limit = {
 			te_io_on = yes
 			global_var:te_io_store ?= { has_variable_list = te_io_all }
@@ -1070,6 +1084,7 @@ te_io_refresh = {
 					limit = { te_io_is_member = yes }
 					scope:te_io_c = {
 						change_variable = { name = te_io_v_seat add = 1 }
+						add_to_variable_list = { name = te_io_in target = scope:te_io_o }
 						# Its overlord pays, if it came in with one.
 						if = {
 							limit = { te_io_brought = no }

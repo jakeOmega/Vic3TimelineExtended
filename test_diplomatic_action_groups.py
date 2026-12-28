@@ -20,6 +20,7 @@ ACTIONS = ROOT / "common" / "diplomatic_actions"
 
 GROUPS = ("covert", "soft_power", "nuclear", "un")
 MOD_BLOCK = re.compile(r"[ \t]*### MOD: Diplomatic action groups\n(.*?)[ \t]*### END MOD ###\n", re.S)
+ORGANIZATIONS = "\t\t### MOD: International organizations\n\t\tte_io_country_list = {}\n\t\t### END MOD ###\n\n"
 VANILLA_GENERAL = re.compile(r"\t{4}### GENERAL DIPLOMATIC ACTIONS\n.*?\n\t{4}\}\n", re.S)
 TEMPLATE = re.compile(r'^template te_da_in_(\w+) \{\n\tvisible = "\[(.*)\]"\n\}', re.M)
 KEY = re.compile(r"EqualTo_string\( DiplomaticAction\.GetType\.GetKey, '(\w+)' \)")
@@ -102,11 +103,12 @@ class DiplomaticActionGroupsTest(unittest.TestCase):
                     self.assertEqual(len(set(names[i:i + 3])), 1)
                 self.assertEqual(len(set(names)), 5)
 
-    def test_the_country_panel_type_is_vanillas_but_for_the_block(self):
+    def test_the_country_panel_type_is_vanillas_but_for_the_blocks(self):
         name = "country_panel_interactions_content"
         ours, vanilla = _type_body(self.text, name), _type_body(_read(VANILLA), name)
         self.assertEqual(len(VANILLA_GENERAL.findall(vanilla)), 1)
-        self.assertEqual(MOD_BLOCK.sub("@", ours), VANILLA_GENERAL.sub("@", vanilla))
+        self.assertEqual(ours.count(ORGANIZATIONS), 1)
+        self.assertEqual(MOD_BLOCK.sub("@", ours.replace(ORGANIZATIONS, "")), VANILLA_GENERAL.sub("@", vanilla))
 
     def test_the_fixture_is_the_installed_file(self):
         base = os.environ.get("VIC3_BASE_GAME")
