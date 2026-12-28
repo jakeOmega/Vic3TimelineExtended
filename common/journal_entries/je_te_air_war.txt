@@ -1,9 +1,9 @@
 ﻿# ============================================================================
 # THE STRATEGIC AIR WAR (docs/systems/mod_systems/air_war.md)
-# Each country that can bomb an enemy, or be bombed, has one. The monthly pulse
-# (te_air_war_effects.txt) adds it, flies the raids and carries every modifier;
-# the entry shows it and holds the orders. Its invalid outcome reads the war, the
-# rule and the variable the pulse clears, so it never outlives any of them.
+# Each country with Air Bases, or one an enemy can bomb, has one. The monthly pulse
+# (te_air_war_effects.txt) adds it, forms the wings, flies the raids and carries
+# every modifier; the entry shows it and holds the orders. Its invalid outcome reads
+# the rule and the variable the pulse clears, so it never outlives either.
 # ============================================================================
 je_te_air_war = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
@@ -34,30 +34,82 @@ je_te_air_war = {
 			}
 			triggered_desc = {
 				desc = je_te_air_war_no_reach
-				trigger = { te_aw_has_bombers = yes }
+				trigger = { te_aw_has_bombers = yes is_at_war = yes }
 			}
 			triggered_desc = {
-				desc = je_te_air_war_no_bombers
+				desc = je_te_air_war_peace
+				trigger = { te_aw_has_bases = yes }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_no_wings
 				trigger = { always = yes }
 			}
 		}
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_air_war_forces
-				trigger = { has_variable = te_aw_met }
+				desc = je_te_air_war_wings_forming
+				trigger = { te_aw_has_bases = yes te_aw_forming_now > 0.05 }
 			}
 			triggered_desc = {
-				desc = je_te_air_war_strength
-				trigger = { te_aw_has_bombers = yes }
+				desc = je_te_air_war_wings
+				trigger = { te_aw_has_bases = yes }
 			}
 		}
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_air_war_bases_short
-				trigger = { te_aw_has_bombers = yes te_aw_base_mult < 0.99 }
+				desc = je_te_air_war_supply_short
+				trigger = { te_aw_has_bases = yes te_aw_supply_share < 0.9 }
 			}
 		}
 		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_retraining
+				trigger = { has_variable = te_aw_retraining }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_multirole
+				trigger = { te_aw_has_bases = yes has_variable = te_aw_multirole }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_specialized
+				trigger = { te_aw_has_bases = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_odds
+				trigger = { te_aw_can_bomb = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_next_more
+				trigger = { te_aw_can_bomb = yes te_aw_next_count_shown > 3 has_variable = te_aw_n3 }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_next_3
+				trigger = { te_aw_can_bomb = yes te_aw_next_count_shown = 3 has_variable = te_aw_n3 }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_next_2
+				trigger = { te_aw_can_bomb = yes te_aw_next_count_shown = 2 has_variable = te_aw_n2 }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_next_1
+				trigger = { te_aw_can_bomb = yes te_aw_next_count_shown = 1 has_variable = te_aw_n1 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_met
+				trigger = { has_variable = te_aw_met te_aw_hits_shown >= 1 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_hit_more
+				trigger = { te_aw_hits_shown > 3 has_variable = te_aw_s3 }
+			}
 			triggered_desc = {
 				desc = je_te_air_war_hit_3
 				trigger = { has_variable = te_aw_s3 }
@@ -73,8 +125,8 @@ je_te_air_war = {
 		}
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_air_war_crews
-				trigger = { te_aw_crew_dead_shown > 0 }
+				desc = je_te_air_war_lost
+				trigger = { te_aw_lost_shown > 0.05 }
 			}
 		}
 		first_valid = {
@@ -92,10 +144,6 @@ je_te_air_war = {
 				desc = je_te_air_war_terror_down
 				trigger = { has_variable = te_aw_by te_aw_terror_support < 0 }
 			}
-			triggered_desc = {
-				desc = je_te_air_war_terror_up
-				trigger = { has_variable = te_aw_by te_aw_terror_support > 0 }
-			}
 		}
 	}
 
@@ -108,6 +156,7 @@ je_te_air_war = {
 	scripted_button = te_aw_more_button
 	scripted_button = te_aw_less_button
 	scripted_button = te_aw_next_enemy_button
+	scripted_button = te_aw_doctrine_button
 
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -123,7 +172,8 @@ je_te_air_war = {
 	weight = 250
 	should_be_pinned_by_default_uninvolved_or_context = yes
 
-	# Every bombed state in the world, by its worst damage. Root: the state being
+	# Every bombed state in the world, by its worst damage, over the states a player's
+	# bombers reach (te_aw_forecast marks them). Root: the state being
 	# painted (docs/systems/mod_systems/journal_map_modes.md).
 	map_color = {
 		if = {
@@ -134,6 +184,10 @@ je_te_air_war = {
 				factor = te_aw_damage_max
 			}
 		}
+		else_if = {
+			limit = { has_variable = te_aw_seen }
+			value = "te_jmap_reach_bombers"
+		}
 		else = {
 			value = "te_jmap_none"
 		}
@@ -143,6 +197,10 @@ je_te_air_war = {
 		if = {
 			limit = { te_aw_state_damaged = yes }
 			custom_tooltip_no_bullet = te_aw_map_tt
+		}
+		else_if = {
+			limit = { has_variable = te_aw_seen }
+			custom_tooltip_no_bullet = te_aw_map_reach_tt
 		}
 		else = {
 			custom_tooltip_no_bullet = te_aw_map_none_tt

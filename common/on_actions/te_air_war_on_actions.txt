@@ -23,6 +23,7 @@ te_aw_monthly_country = {
 			limit = {
 				OR = {
 					has_variable = te_aw_in
+					has_variable = te_aw_b
 					has_variable = te_aw_threat_by
 					has_variable = te_aw_by
 				}

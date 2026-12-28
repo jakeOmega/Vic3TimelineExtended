@@ -40,7 +40,7 @@ TIERS = ((1, Decimal("0.25"), "Partial Carbon Capture", "clean_energy_technologi
 ICONS = ("carbon_capture_partial", "carbon_capture_storage", "carbon_capture_advanced")
 NONE_ICON = "carbon_capture_none"
 EXCLUDED_BUILDINGS = {
-    **dict.fromkeys(("building_airport", "building_highway", "building_port", "building_railway",
+    **dict.fromkeys(("building_airport", "building_air_base", "building_highway", "building_port", "building_railway",
                     "building_fishing_wharf", "building_whaling_station", "building_logging_camp",
                     "building_suez_canal", "building_panama_canal", "building_kiel_canal",
                     "building_generic_rail_nexus", "building_white_star_albion_house"),

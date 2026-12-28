@@ -616,10 +616,10 @@ class ScriptShapeTests(unittest.TestCase):
         self.assertLess(island, gap)
         self.assertEqual(norm.count("NOT = { ce_culture_related_to_fill_country = yes }"), 1)
         self.assertIn("every_scope_state = { limit = { NOT = { var:ce_linked ?= scope:ce_fill_country } } "
-                      "if = { limit = { any_scope_culture = { NOT = { ce_culture_related_to_fill_country = yes }", norm)
+                      "if = { limit = { any_scope_culture = { ce_culture_counts_for_closeness = yes", norm)
         # The island pass marks what it joins, and step 3 clears the marks.
         self.assertIn("ce_fill_near_island = yes } ce_fill_mark = yes set_variable = ce_sea_linked", norm)
-        self.assertIn("every_scope_state = { remove_variable = ce_sea_linked remove_variable = ce_fill_tier", norm)
+        self.assertIn("every_scope_state = { remove_variable = ce_sea_linked remove_variable = ce_fill_tier remove_variable = ce_fill_natives", norm)
         # Each near pass starts the rings again, at the loop's end.
         self.assertEqual(norm.count("scope:ce_fill_country = { set_variable = ce_fill_grew }"), 2)
         self.assertIn("ce_fill_states_in_the_way = yes } ce_fill_mark = yes scope:ce_fill_country = { "
@@ -627,7 +627,7 @@ class ScriptShapeTests(unittest.TestCase):
 
     def test_the_closeness(self):
         tier = self._norm("ce_refresh_separation")
-        share = ("prev = { culture_percent_state = { target = prev value > colonial_state_indigenous_min_share } }")
+        share = "ce_culture_counts_for_closeness = yes"
         self.assertIn("if = { limit = { any_scope_culture = { NOT = { ce_culture_related_to_fill_country = "
                                "yes } %s } } set_variable = { name = ce_fill_tier value = 0 } } else_if = { limit = { "
                                "any_scope_culture = { NOT = { ce_culture_close_to_fill_country = yes } %s } } "
@@ -643,6 +643,20 @@ class ScriptShapeTests(unittest.TestCase):
                          "shares_language_trait_group_with_any_primary_culture = scope:ce_fill_country }")
         # The share the colony test's distinct people reads.
         self.assertIn("colonial_state_indigenous_min_share", _block(TRIGGERS, "colonial_state_distinct_people"))
+
+    def test_newcomers_do_not_cut_an_island_off(self):
+        """The 1946 start's test game to 1961: West Africans passed a tenth of Corsica by 1950, and it left France as a
+        colony. Where a people at home in the state is over the share, only such peoples decide its closeness."""
+        self.assertEqual(" ".join(_block(GEO_TRIGGERS, "ce_culture_counts_for_closeness").split()),
+                         "save_temporary_scope_as = ce_tier_culture prev = { "
+                         "culture_percent_state = { target = scope:ce_tier_culture value > colonial_state_indigenous_min_share } "
+                         "OR = { NOT = { has_variable = ce_fill_natives } "
+                         "state_region = { is_homeland = scope:ce_tier_culture } } }")
+        norm = self._norm("ce_refresh_separation")
+        mark = norm.index("if = { limit = { any_scope_culture = { ce_culture_counts_for_closeness = yes "
+                          "save_temporary_scope_as = ce_tier_native prev = { state_region = { is_homeland = scope:ce_tier_native } "
+                          "} } } set_variable = ce_fill_natives }")
+        self.assertLess(mark, norm.index("set_variable = { name = ce_fill_tier value = 0 }"))
 
     def test_the_near_island_test(self):
         body = " ".join(_block(GEO_TRIGGERS, "ce_fill_near_island").split())

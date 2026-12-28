@@ -1,9 +1,8 @@
-﻿# Strategic air war (docs/systems/mod_systems/air_war.md): the Air Base, whose people fly and serve the raids and
-# die on them. A government building, only while the game rule is on. A staffed
-# level serves five battalions of aircraft (te_aw_base_mult); aircraft beyond that
-# still raid, at half strength. The file's name places it after vanilla's military
-# buildings (05_zz_te_military_base.txt has the rule). bg_government, as the
-# Military Base.
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md): the Air Base. Each level
+# forms and keeps one air wing, which bombs the enemy or intercepts its bombers
+# (te_aw_form_wings). A government building, only while the game rule is on. The
+# file's name places it after vanilla's military buildings
+# (05_zz_te_military_base.txt has the rule). bg_government, as the Military Base.
 building_air_base = {
 	building_group = bg_government
 	# The Military Base's until it has its own.
@@ -17,6 +16,7 @@ building_air_base = {
 
 	production_method_groups = {
 		pmg_base_building_air_base
+		pmg_fuel_building_air_base
 	}
 
 	potential = {

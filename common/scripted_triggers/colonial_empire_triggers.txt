@@ -457,12 +457,21 @@ colonial_state_unincorporated_signal = {
 	is_incorporated = no
 }
 
-# The two acceptance terms of the bar, per state (colonial_low_acceptance_count
+# The two acceptance terms of the bar, per state (colonial_low_acceptance_weight
 # and colonial_high_acceptance_count count them; the Colonial Holdings list's
 # per-territory weight reads them one at a time). Scope: state.
 #
+# A colony whose unaccepted people drain the bar, by how many they are and how
+# unaccepted (colonial_state_low_acceptance_weight, 0 where nobody is below
+# acceptance_status_3), unless its own ministers govern it on a promised date
+# (te_self_government_triggers.txt).
+colonial_state_acceptance_weighs = {
+	te_sg_state_has_ministers = no
+	is_overseas_colonial_state = yes
+}
+
 # A colony with any severely unaccepted people (below acceptance_status_2,
-# vanilla's 20): it drains the bar.
+# vanilla's 20): it may declare independence (decol_iw_can_declare).
 colonial_state_low_acceptance_colony = {
 	is_overseas_colonial_state = yes
 	any_scope_pop = {
@@ -470,9 +479,9 @@ colonial_state_low_acceptance_colony = {
 	}
 }
 
-# Such a colony weighs on the stability bar, unless its own ministers govern it on a
-# promised date (te_self_government_triggers.txt). The bar's count and the panel's row
-# read this; a declaration of independence (decol_iw_can_declare) reads the one above.
+# Such a colony, unless its own ministers govern it on a promised date
+# (te_self_government_triggers.txt): colonial_low_acceptance_count, which the AI's
+# weights and the events read.
 colonial_state_low_acceptance_weighs = {
 	te_sg_state_has_ministers = no
 	colonial_state_low_acceptance_colony = yes

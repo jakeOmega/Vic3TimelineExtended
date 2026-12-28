@@ -727,7 +727,10 @@ concept_te_ct_foil = {
 concept_te_aw_campaign = {
 	shown_in_encyclopedia = no
 }
-concept_te_aw_strength = {
+concept_te_aw_effectiveness = {
+	shown_in_encyclopedia = no
+}
+concept_te_aw_wing = {
 	shown_in_encyclopedia = no
 }
 concept_te_ct_network = {
