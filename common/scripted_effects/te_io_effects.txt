@@ -12,7 +12,11 @@
 #   te_io_rg   the region (te_io_region), read when te_io_b is 1; te_io_rg_1 to te_io_rg_5 mark
 #              those it is for besides (te_io_region_in)
 #   te_io_f    the founder, whose heritage or empire it is
-#   te_io_nm   its name's code (te_io_name_pick)
+#   te_io_nm   its name's code (te_io_name_pick); 1000 is one built from parts:
+#   te_io_np, te_io_nb, te_io_nl   its pattern (1 to 4), body (1 to 13) and place (1 the founder,
+#              2 its capital, 3 its continent, 4 its culture, 5 the world), with te_io_ns and
+#              te_io_nu the capital and the culture it had (te_io_name_parts)
+#   te_io_em   its emblem, 1 to 16
 #   te_io_d    the charter's level, 1 to 3
 #   te_io_m    list: the members, the one record of who sits where
 #   te_io_n, te_io_sh   members, share of world GDP
@@ -64,7 +68,8 @@
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
-# te_io_nh (how many the last two would hold), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_3 (each chosen), te_io_pb, te_io_pr_1 to
+# te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
+# name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_3 (each chosen), te_io_pb, te_io_pr_1 to
 # te_io_pr_5 (continents added), te_io_p_1 to te_io_p_8 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
 # (its rows) and te_io_dx (whom the player leaves out) (the founding page), te_io_ev_* (what the latest notice is about).
 # On whoever is attacked: te_io_pa (by whom), te_io_pc (list: the organizations that have
@@ -146,6 +151,10 @@ te_io_month = {
 # One organization's month. Scope: organization, saved as te_io_o.
 te_io_org_month = {
 	te_io_rules_fill = yes
+	if = {
+		limit = { var:te_io_nm = 1000 }
+		te_io_name_capital = yes
+	}
 	if = {
 		limit = { var:te_io_am > 0 }
 		change_variable = { name = te_io_am add = -1 }
@@ -333,6 +342,10 @@ te_io_rules_fill = {
 	if = {
 		limit = { NOT = { has_variable = te_io_u_1 } }
 		te_io_rules_usual = yes
+		if = {
+			limit = { NOT = { has_variable = te_io_em } }
+			set_variable = { name = te_io_em value = var:te_io_k }
+		}
 		te_io_count = yes
 		set_variable = { name = te_io_mx value = te_io_mul_for }  # REVIEWED 2026-12-28 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
 	}
@@ -391,11 +404,19 @@ te_io_picks_forget = {
 	te_io_pick_forget = { N = 6 }
 	te_io_pick_forget = { N = 7 }
 	te_io_pick_forget = { N = 8 }
+	te_io_var_forget = { N = te_io_qn }
+	te_io_var_forget = { N = te_io_qb }
+	te_io_var_forget = { N = te_io_qp }
+	te_io_var_forget = { N = te_io_qe }
+	te_io_var_forget = { N = te_io_qu }
 }
 te_io_pick_forget = {
+	te_io_var_forget = { N = te_io_p_$N$ }
+}
+te_io_var_forget = {
 	if = {
-		limit = { has_variable = te_io_p_$N$ }
-		remove_variable = te_io_p_$N$
+		limit = { has_variable = $N$ }
+		remove_variable = $N$
 	}
 }
 
@@ -450,6 +471,12 @@ te_io_draft = {
 			te_io_weigh = yes
 			set_variable = { name = te_io_mx value = te_io_mul_for }
 			te_io_name_pick = yes
+			if = {
+				limit = {
+					scope:te_io_fo = { is_player = yes }
+				}
+				te_io_name_picked = yes
+			}
 		}
 		every_country = {
 			limit = {
@@ -576,6 +603,166 @@ te_io_name_pick = {
 				add = 10
 			}
 		}
+	}
+	te_io_name_parts = yes
+	# An AI puts its own together where no proper name is free.
+	if = {
+		limit = {
+			scope:te_io_fo = { is_player = no }
+			OR = {
+				var:te_io_nm = 110
+				var:te_io_nm = 210
+				var:te_io_nm = 310
+			}
+		}
+		te_io_name_build = yes
+	}
+}
+# The parts a name can be built from, as they fit what it is for, and its emblem: a
+# player's picks replace them (te_io_name_picked). Scope: organization, a draft.
+te_io_name_parts = {
+	set_variable = { name = te_io_np value = 1 }
+	set_variable = { name = te_io_em value = var:te_io_k }
+	set_variable = { name = te_io_nb value = 1 }
+	if = {
+		limit = { var:te_io_k = 1 }
+		set_variable = { name = te_io_nb value = 8 }
+	}
+	else_if = {
+		limit = { var:te_io_k = 2 }
+		set_variable = { name = te_io_nb value = 4 }
+	}
+	set_variable = { name = te_io_nl value = 1 }
+	if = {
+		limit = { var:te_io_b = 1 }
+		set_variable = { name = te_io_nl value = 3 }
+	}
+	else_if = {
+		limit = { var:te_io_b = 2 }
+		set_variable = { name = te_io_nl value = 4 }
+	}
+	te_io_name_capital = yes
+	if = {
+		limit = {
+			scope:te_io_fo = { has_variable = te_io_qu }
+		}
+		set_variable = { name = te_io_nu value = scope:te_io_fo.var:te_io_qu }
+	}
+	else = {
+		scope:te_io_fo = {
+			random_primary_culture = { save_scope_as = te_io_cu }
+		}
+		if = {
+			limit = { exists = scope:te_io_cu }
+			set_variable = { name = te_io_nu value = scope:te_io_cu }
+			# The page is drawn again at each click, and shouldn't change people.
+			if = {
+				limit = {
+					scope:te_io_fo = { is_player = yes }
+				}
+				scope:te_io_fo = { set_variable = { name = te_io_qu value = scope:te_io_cu } }
+			}
+		}
+	}
+}
+# The capital it is named for: the founder's as it was founded, or as it is now once
+# that state is no more. Scope: organization.
+te_io_name_capital = {
+	if = {
+		limit = {
+			NOT = { exists = var:te_io_ns }
+			var:te_io_f ?= { exists = capital }
+		}
+		set_variable = { name = te_io_ns value = var:te_io_f.capital }
+	}
+}
+te_io_name_build = {
+	set_variable = { name = te_io_nm value = 1000 }
+	random_list = {
+		40 = { set_variable = { name = te_io_np value = 1 } }
+		20 = { set_variable = { name = te_io_np value = 2 } }
+		20 = { set_variable = { name = te_io_np value = 3 } }
+		20 = {
+			trigger = { var:te_io_nl >= 3 }
+			set_variable = { name = te_io_np value = 4 }
+		}
+	}
+	random_list = {
+		25 = { set_variable = { name = te_io_nb value = 3 } }
+		25 = { set_variable = { name = te_io_nb value = 5 } }
+		25 = {
+			trigger = { NOT = { var:te_io_np = 1 } }
+			set_variable = { name = te_io_nb value = 6 }
+		}
+		25 = {
+			trigger = { NOT = { var:te_io_k = 1 } }
+			set_variable = { name = te_io_nb value = 2 }
+		}
+		25 = {
+			trigger = { var:te_io_k = 3 }
+			set_variable = { name = te_io_nb value = 1 }
+		}
+		50 = {
+			trigger = {
+				var:te_io_k = 1
+				var:te_io_np = 1
+			}
+			set_variable = { name = te_io_nb value = 9 }
+			set_variable = { name = te_io_nl value = 2 }
+		}
+	}
+	random_list = {
+		60 = { }
+		4 = { set_variable = { name = te_io_em value = 4 } }
+		4 = { set_variable = { name = te_io_em value = 5 } }
+		4 = { set_variable = { name = te_io_em value = 6 } }
+		4 = { set_variable = { name = te_io_em value = 8 } }
+		4 = { set_variable = { name = te_io_em value = 9 } }
+		4 = { set_variable = { name = te_io_em value = 10 } }
+		4 = { set_variable = { name = te_io_em value = 11 } }
+		4 = { set_variable = { name = te_io_em value = 13 } }
+		4 = { set_variable = { name = te_io_em value = 14 } }
+		4 = { set_variable = { name = te_io_em value = 16 } }
+	}
+}
+# The player's picks on the founding page, over what fits by itself.
+# Scope: organization, a draft, with scope:te_io_fo.
+te_io_name_picked = {
+	if = {
+		limit = {
+			scope:te_io_fo = { has_variable = te_io_qn }
+		}
+		set_variable = { name = te_io_nm value = 1000 }
+		set_variable = { name = te_io_np value = scope:te_io_fo.var:te_io_qn }
+	}
+	if = {
+		limit = {
+			scope:te_io_fo = {
+				has_variable = te_io_qb
+				# A pact is for defense.
+				OR = {
+					scope:te_io_o = { te_io_does = { K = 1 } }
+					NOR = {
+						var:te_io_qb = 8
+						var:te_io_qb = 9
+						var:te_io_qb = 13
+					}
+				}
+			}
+		}
+		set_variable = { name = te_io_nb value = scope:te_io_fo.var:te_io_qb }
+	}
+	if = {
+		limit = {
+			scope:te_io_fo = { has_variable = te_io_qp }
+		}
+		set_variable = { name = te_io_nl value = scope:te_io_fo.var:te_io_qp }
+	}
+	if = {
+		limit = {
+			scope:te_io_fo = { has_variable = te_io_qe }
+		}
+		set_variable = { name = te_io_em value = scope:te_io_fo.var:te_io_qe }
 	}
 }
 
@@ -1965,10 +2152,25 @@ te_io_teardown = {
 te_io_ev_set = {
 	set_variable = { name = te_io_ev_nm value = scope:te_io_o.var:te_io_nm }
 	set_variable = { name = te_io_ev_f value = scope:te_io_o.var:te_io_f }
+	set_variable = { name = te_io_ev_k value = scope:te_io_o.var:te_io_k }
+	set_variable = { name = te_io_ev_rg value = scope:te_io_o.var:te_io_rg }
+	te_io_ev_copy = { N = np }
+	te_io_ev_copy = { N = nb }
+	te_io_ev_copy = { N = nl }
+	te_io_ev_copy = { N = ns }
+	te_io_ev_copy = { N = nu }
 	set_variable = { name = te_io_ev_mt value = scope:te_io_o.var:te_io_mt }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	if = {
 		limit = { scope:te_io_o = { has_variable = te_io_mw } }
 		set_variable = { name = te_io_ev_s value = scope:te_io_o.var:te_io_mw }
+	}
+}
+te_io_ev_copy = {
+	if = {
+		limit = {
+			scope:te_io_o = { has_variable = te_io_$N$ }
+		}
+		set_variable = { name = te_io_ev_$N$ value = scope:te_io_o.var:te_io_$N$ }
 	}
 }
 te_io_tell = {

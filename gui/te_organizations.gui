@@ -20,6 +20,682 @@
 
 types te_organizations_types
 {
+	### An organization's emblem, drawn from the United Nations panel's art. te_io_em picks one.
+	type te_io_emblem = widget {
+		block "emblem_size" {
+			size = { 40 40 }
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)1' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/topic_mandate.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)2' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_icj.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)3' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_unhrc.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)4' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_itlos.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)5' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/topic_peacekeepers.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)6' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/topic_decolonization.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)7' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/topic_development_fund.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)8' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/topic_food_reserve.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)9' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_unep.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)10' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_unesco.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)11' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_iaea.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)12' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_incb.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)13' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/topic_reform.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)14' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/topic_referendum.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)15' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/un_icons/agency_unoosa.dds"
+		}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)16' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/luminaries_icons/world.dds"
+		}
+	}
+	### The founding page's name, by form, body and place, and its emblem (te_io_name_sgui). The
+	### form's buttons say the name each would give. Its context is the draft.
+	type te_io_name_button = te_lum_view_button {
+		blockoverride "view_datacontext" {
+			datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+		}
+	}
+	type te_io_name_picker = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 6
+
+			textbox = {
+				size = { 80 30 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				text = "te_io_name_form"
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 110 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' ) )]"
+					tooltip = "te_io_name_usual_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_name_usual"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 285 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_np'), '(CFixedPoint)1' ) )]"
+					tooltip = "te_io_nq_1"
+				}
+				blockoverride "view_text" {
+					text = "te_io_nq_1"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 285 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_np'), '(CFixedPoint)2' ) )]"
+					tooltip = "te_io_nq_2"
+				}
+				blockoverride "view_text" {
+					text = "te_io_nq_2"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 285 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_np'), '(CFixedPoint)3' ) )]"
+					tooltip = "te_io_nq_3"
+				}
+				blockoverride "view_text" {
+					text = "te_io_nq_3"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 285 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_np'), '(CFixedPoint)4' ) )]"
+					tooltip = "te_io_nq_4"
+				}
+				blockoverride "view_text" {
+					text = "te_io_nq_4"
+				}
+			}
+		}
+
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 6
+
+			textbox = {
+				size = { 80 30 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				text = "te_io_name_body"
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 90 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_1"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 80 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_2"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 85 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)23' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_3"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 115 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)24' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_4"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 120 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)25' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_5"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 125 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)26' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_6"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 140 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)27' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)7' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_7"
+				}
+			}
+			te_io_name_button = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
+				blockoverride "view_size" {
+					size = { 95 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)28' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)8' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_8"
+				}
+			}
+			te_io_name_button = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
+				blockoverride "view_size" {
+					size = { 70 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)29' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)9' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_9"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 115 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)30' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)10' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_10"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 80 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)11' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_11"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 75 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)12' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_12"
+				}
+			}
+			te_io_name_button = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
+				blockoverride "view_size" {
+					size = { 180 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)13' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_13"
+				}
+			}
+		}
+
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 6
+
+			textbox = {
+				size = { 80 30 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				text = "te_io_name_place"
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 150 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)41' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nl'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_place_1"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 150 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)42' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nl'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_place_2"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 150 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)43' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nl'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_place_3"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 150 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)44' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nl'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_place_4"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 150 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)45' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nl'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_place_5"
+				}
+			}
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)51' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)1' )]"
+				tooltip = "te_io_emblem_1_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/topic_mandate.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)2' )]"
+				tooltip = "te_io_emblem_2_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_icj.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)53' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)3' )]"
+				tooltip = "te_io_emblem_3_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_unhrc.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)54' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)4' )]"
+				tooltip = "te_io_emblem_4_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_itlos.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)5' )]"
+				tooltip = "te_io_emblem_5_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/topic_peacekeepers.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)56' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)6' )]"
+				tooltip = "te_io_emblem_6_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/topic_decolonization.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)57' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)7' )]"
+				tooltip = "te_io_emblem_7_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/topic_development_fund.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)58' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)8' )]"
+				tooltip = "te_io_emblem_8_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/topic_food_reserve.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)59' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)9' )]"
+				tooltip = "te_io_emblem_9_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_unep.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)60' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)10' )]"
+				tooltip = "te_io_emblem_10_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_unesco.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)61' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)11' )]"
+				tooltip = "te_io_emblem_11_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_iaea.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)62' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)12' )]"
+				tooltip = "te_io_emblem_12_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_incb.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)63' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)13' )]"
+				tooltip = "te_io_emblem_13_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/topic_reform.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)64' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)14' )]"
+				tooltip = "te_io_emblem_14_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/topic_referendum.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)65' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)15' )]"
+				tooltip = "te_io_emblem_15_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/un_icons/agency_unoosa.dds"
+				}
+			}
+			button = {
+				datacontext = "[GetScriptedGui('te_io_name_sgui')]"
+				using = default_button
+				size = { 48 48 }
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)66' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+				down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_em'), '(CFixedPoint)16' )]"
+				tooltip = "te_io_emblem_16_tt"
+
+				icon = {
+					position = { 4 4 }
+					size = { 40 40 }
+					texture = "gfx/interface/icons/luminaries_icons/world.dds"
+				}
+			}
+		}
+	}
+
 	### One organization in the list on the left: a click shows its page.
 	type te_io_list_item = widget {
 		size = { 316 50 }
@@ -31,9 +707,12 @@ types te_organizations_types
 			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
 			onclick = "[GetVariableSystem.Clear('te_io_page')]"
 
+			te_io_emblem = {
+				position = { 7 5 }
+			}
 			textbox = {
-				position = { 10 3 }
-				size = { 296 24 }
+				position = { 54 3 }
+				size = { 252 24 }
 				align = left|nobaseline
 				fontsize_min = 13
 				elide = right
@@ -41,8 +720,8 @@ types te_organizations_types
 				text = "te_io_item_name"
 			}
 			textbox = {
-				position = { 10 26 }
-				size = { 296 20 }
+				position = { 54 26 }
+				size = { 252 20 }
 				align = left|nobaseline
 				fontsize_min = 13
 				elide = right
@@ -661,14 +1340,25 @@ types te_organizations_types
 		ignoreinvisible = yes
 		spacing = 8
 
-		textbox = {
-			size = { 1396 32 }
-			align = left|nobaseline
-			fontsize_min = 13
-			elide = right
-			using = te_nation_fontsize_heading
-			default_format = "#title"
-			text = "te_io_page_name"
+		widget = {
+			size = { 1396 48 }
+
+			te_io_emblem = {
+				position = { 0 0 }
+				blockoverride "emblem_size" {
+					size = { 48 48 }
+				}
+			}
+			textbox = {
+				position = { 60 8 }
+				size = { 1336 32 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_heading
+				default_format = "#title"
+				text = "te_io_page_name"
+			}
 		}
 		textbox = {
 			autoresize = yes
@@ -1426,14 +2116,25 @@ types te_organizations_types
 					ignoreinvisible = yes
 					spacing = 8
 
-					textbox = {
-						size = { 1396 32 }
-						align = left|nobaseline
-						fontsize_min = 13
-						elide = right
-						using = te_nation_fontsize_heading
-						default_format = "#title"
-						text = "te_io_page_name"
+					widget = {
+						size = { 1396 48 }
+
+						te_io_emblem = {
+							position = { 0 0 }
+							blockoverride "emblem_size" {
+								size = { 48 48 }
+							}
+						}
+						textbox = {
+							position = { 60 8 }
+							size = { 1336 32 }
+							align = left|nobaseline
+							fontsize_min = 13
+							elide = right
+							using = te_nation_fontsize_heading
+							default_format = "#title"
+							text = "te_io_page_name"
+						}
 					}
 					textbox = {
 						autoresize = yes
@@ -1454,6 +2155,16 @@ types te_organizations_types
 						text = "te_io_sec_rules"
 					}
 					te_io_rules = {}
+					textbox = {
+						size = { 1396 28 }
+						align = left|nobaseline
+						fontsize_min = 13
+						elide = right
+						using = te_nation_fontsize_heading
+						default_format = "#title"
+						text = "te_io_sec_name"
+					}
+					te_io_name_picker = {}
 					textbox = {
 						autoresize = yes
 						multiline = yes
