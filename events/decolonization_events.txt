@@ -3947,9 +3947,9 @@ decolonization_events.201 = {
 		# The colonies go one at a time, not all at once (owner, 2026-10-24):
 		# three declarations, the territory most likely to rise first, 60 days
 		# apart, then one every three months while our stability would still
-		# fall (decol_wave_start: .77 fires .70 for each). Fight is open from
-		# the fourth. The programme-month counters the successors' legacy
-		# reads stay until the wave ends (decol_wave_end).
+		# fall (decol_wave_start: .77 fires .70 for each). The programme-month
+		# counters the successors' legacy reads stay until the wave ends
+		# (decol_wave_end).
 		custom_tooltip = {
 			text = je_colonial_empire_fail_tt
 			decol_wave_start = yes
@@ -4076,9 +4076,9 @@ decolonization_events.204 = {
 		# The colonies go one at a time, not all at once (owner, 2026-10-24):
 		# three declarations, the territory most likely to rise first, 60 days
 		# apart, then one every three months while our stability would still
-		# fall (decol_wave_start: .77 fires .70 for each). Fight is open from
-		# the fourth. The programme-month counters the successors' legacy
-		# reads stay until the wave ends (decol_wave_end).
+		# fall (decol_wave_start: .77 fires .70 for each). The programme-month
+		# counters the successors' legacy reads stay until the wave ends
+		# (decol_wave_end).
 		custom_tooltip = {
 			text = je_colonial_empire_negotiated_tt
 			decol_wave_start = yes
@@ -5782,11 +5782,6 @@ decolonization_events.406 = {
 				text = decolonization_events.406.c_slots_tt
 				scope:decol_iw_subject = { decol_iw_has_free_slot = yes }
 			}
-			# Not for a collapse's first three, as .70.c.
-			custom_tooltip = {
-				text = decolonization_events.70.c_wave_tt
-				scope:decol_iw_subject = { NOT = { has_variable = decol_wave_left } }
-			}
 		}
 		show_as_unavailable = { always = yes }
 		ai_chance = { base = 1 }
@@ -5944,7 +5939,8 @@ decolonization_events.70 = {
 
 	# Fight: the rebels form, and their play against us becomes a war in some
 	# three weeks. No gate
-	# but a free record (three wars at once).
+	# but a free record (three wars at once), in a collapse too, from its first
+	# territory (owner, 2026-12-28).
 	option = {
 		name = decolonization_events.70.c
 		highlighted_option = yes
@@ -5952,12 +5948,6 @@ decolonization_events.70 = {
 			custom_tooltip = {
 				text = decolonization_events.70.c_slots_tt
 				decol_iw_has_free_slot = yes
-			}
-			# Not for a collapse's first three: the empire has just fallen and cannot
-			# hold its territories (proposal "Decolonization 1b", 2026-12-19).
-			custom_tooltip = {
-				text = decolonization_events.70.c_wave_tt
-				NOT = { has_variable = decol_wave_left }
 			}
 		}
 		show_as_unavailable = { always = yes }
