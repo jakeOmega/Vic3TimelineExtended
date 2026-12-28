@@ -121,6 +121,8 @@ ch_monthly_pulse_on_action = {
 			limit = { has_variable = ch_entry_net_waiting }
 			remove_variable = ch_entry_net_waiting
 		}
+		# Outside the rule's gate, so switching the rule off clears it too.
+		ch_institute_loyalty_refresh = yes
 		if = {
 			limit = {
 				te_cultural_hegemony_on = yes
