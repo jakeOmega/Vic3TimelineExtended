@@ -88,7 +88,14 @@ te_ecw_parade_button = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -10 }
 		}
-		add_modifier = { name = te_ecw_parade months = 24 }
+		# Moscow's parades were for the people at home as much as for Washington, and cost them more
+		if = {
+			limit = { c:RUS ?= this }
+			add_modifier = { name = te_ecw_parade_soviet months = 24 }
+		}
+		else = {
+			add_modifier = { name = te_ecw_parade months = 24 }
+		}
 	}
 }
 

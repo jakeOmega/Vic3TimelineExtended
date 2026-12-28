@@ -220,16 +220,21 @@ class DayOneTest(unittest.TestCase):
         self.assertIn("te_late_start_settled_revolutions = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
 
     def test_old_fields_start_no_rush(self):
-        """Oil!, Rubber Rush and Gold Rush! each wait while the country has the variable of an earlier one."""
-        rushes = ("building_oil_rig", "building_rubber_plantation", "building_gold_field")
-        checked = 0
+        """Oil!, Rubber Rush and Gold Rush! each wait while the country has the variable of an earlier one. A find in one part of
+        a split state is told to the owners of the others too: one side's rubber in Mozambique once gave the other a rush there."""
+        owners = defaultdict(set)
+        for path in (MOD / "common/history/states").glob("*.txt"):
+            for m in re.finditer(r"^\ts:STATE_(\w+) = \{(.*?)^\t\}", read(path), re.M | re.S):
+                owners[m[1]] |= set(re.findall(r"country = c:(\w+)", m[2]))
+        checked = {}
         for path in (MOD / "common/history/buildings").glob("*.txt"):
-            for region in re.split(r"\n\t\tregion_state:", read(path))[1:]:
-                found = [region.find(f"force_resource_discovery = {b}\n") for b in rushes]
-                if first := [at for at in found if at >= 0]:
-                    checked += 1
-                    self.assertIn("owner = { te_late_start_old_finds = yes }", region[:min(first)], f"{path.name}: {region[:40]}")
-        self.assertGreater(checked, 80)
+            for m in re.finditer(r"^\ts:STATE_(\w+) = \{(.*?)^\t\}", read(path), re.M | re.S):
+                before, find, _ = m[2].partition("force_resource_discovery")
+                if find:
+                    checked[m[1]] = set(re.findall(r"region_state:(\w+) = \{ owner = \{ te_late_start_old_finds = yes \} \}", before))
+                    self.assertEqual(owners[m[1]], checked[m[1]], m[1])
+        self.assertGreater(len(checked), 80)
+        self.assertEqual({"INC", "VNM"}, checked["MEKONG"], "both hold a part of it, and only one has the rubber")
         effect = self.systems.split("te_late_start_old_finds = {")[1].split("\n}")[0]
         for variable in ("oil_rush_active", "rubber_rush_event_var", "goldrush_active"):
             self.assertIn(f"set_variable = {{ name = {variable} days = 31 }}", effect)
@@ -260,6 +265,56 @@ class DayOneTest(unittest.TestCase):
         self.assertIn("set_variable = sagrada_familia_stage_complete_1_var", extra)
         self.assertRegex(events()["sagrada_familia.1"], r"trigger = \{\s*always = no")
         self.assertRegex(events()["communism.10"], r"trigger = \{\s*always = no")
+
+    def test_a_country_founded_later_finds_the_old_business_done(self):
+        """Marks set only by history missed India, Israel and every other country founded or freed during play."""
+        extra = read(MOD / "common/history/extra_history.txt")
+        self.assertIn("\tevery_country = { te_late_start_old_business = yes }\n", extra)
+        effect = self.systems.split("\nte_late_start_old_business = {")[1].split("\n}")[0]
+        self.assertIn("set_variable = te_late_start_old_business_done", effect)
+        actions = read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt")
+        self.assertRegex(actions, r"on_monthly_pulse_country = \{\s*on_actions = \{[^}]*\bte_late_start_new_country\b")
+        self.assertRegex(actions, r"\nte_late_start_new_country = \{\s*trigger = \{\s*NOT = \{ has_variable = te_late_start_old_business_done \}"
+                                  r"\s*\}\s*effect = \{\s*te_late_start_old_business = yes")
+
+    def test_entries_of_the_19th_century_never_open(self):
+        """Jake, 2026-12-28: these opened in 1946, or could in a country founded later."""
+        retired = read(MOD / "common/journal_entries/te_late_start_retired_entries.txt")
+        for entry in ("je_ukraine_cultural_renaissance", "je_belarus_cultural_renaissance", "je_spanish_anarchism", "je_communism_1",
+                      "je_the_red_scare", "je_scotland_yard", "je_romanticism", "je_realism", "je_camera", "je_film",
+                      "je_liberalism_1", "je_corn_laws", "je_south_american_national_identity_emergence"):
+            body = retired.split(f"\nREPLACE:{entry} = {{")[1].split("\n}")[0]
+            for block in ("is_shown_when_inactive", "possible"):
+                self.assertRegex(body, block + r" = \{\s*always = no\s*\}", entry)
+
+    def test_francos_spain_flies_red_and_yellow(self):
+        """Vanilla flies the Falange's flag over any Spain with the Corporate State, at priority 750."""
+        self.assertTrue({"law_type:law_corporate_state", "law_type:law_autocracy"} <= set(re.findall(r"law_type:\w+", str(self.countries["SPA"]))))
+        flags = read(MOD / "common/flag_definitions/te_late_start_flags.txt")
+        self.assertRegex(flags, r"INJECT:SPA = \{\s*flag_definition = \{\s*coa = te_ls_flag_spain\s")
+        spain = flags.split("INJECT:SPA = {")[1]
+        self.assertGreater(int(re.search(r"priority = (\d+)", spain)[1]), 750)
+
+    def test_every_country_of_this_mod_has_a_flag(self):
+        """Without a flag definition or a coat of arms of its tag a country flies a random one: twelve did until 2026-12-28."""
+        flags = read(MOD / "common/flag_definitions/te_late_start_flags.txt")
+        coats = "".join(read(path) for path in sorted((MOD / "common/coat_of_arms/coat_of_arms").glob("*.txt")))
+        drawn = set(re.findall(r"^(\w+) = \{", coats, re.M))
+        given = set(re.findall(r"^(?:INJECT:)?([A-Z]{3}) = \{", flags, re.M))
+        for path in sorted((MOD / "common/country_definitions").glob("*.txt")):
+            for tag in re.findall(r"^([A-Z]{3}) = \{", read(path), re.M):
+                self.assertIn(tag, given | drawn)
+        ours = {name for name in drawn if name.startswith("te_ls_flag_")}
+        self.assertEqual(ours, set(re.findall(r"\bcoa = (te_ls_flag_\w+)", flags)))
+
+    def test_recognized_countries_do_not_earn_recognition(self):
+        """Recognizing China as the game opened came too late: its entry had opened, and only vanilla's event ends that."""
+        extra = read(MOD / "common/history/extra_history.txt")
+        block = re.search(r"\tevery_country = \{\n\t\tlimit = \{\n\t\t\tis_country_type = unrecognized\n(.*?)\n\t\}\n", extra, re.S)[1]
+        self.assertIn("set_country_type = recognized", block)
+        self.assertLessEqual({"CHI", "EGY", "ETH", "LIB", "PER", "SIA"}, set(re.findall(r"c:(\w+) \?= this", block)))
+        entry = read(MOD / "common/journal_entries/te_late_start_recognition.txt")
+        self.assertRegex(entry, r"flags = \{ hidden invalid_outcome \}[^}]*trigger = \{\s*is_country_type = recognized\s*\}")
 
 
 if __name__ == "__main__":

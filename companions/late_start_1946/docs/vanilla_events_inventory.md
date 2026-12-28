@@ -206,17 +206,17 @@ Four entries open only through an event on the disable list: `je_conference_of_l
 | `je_canada` | rework | `can_aus` 1, 2, 5, 6 |
 | `je_filipino_ethnogenesis` | rework | `philippines` 11, 12 |
 | `je_manila_cathedral` | rework | `manila_cathedral` 1, 2 |
-| `je_south_american_national_identity_emergence` | rework | `culture_south_america` 1, 4 |
-| `je_the_red_scare` | rework | `red_scare` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20 |
-| `je_scotland_yard` | optional | `scotland_yard` 1 |
-| `je_spanish_anarchism` | optional | `anarchism_events` 5, 6, 7 |
+| `je_south_american_national_identity_emergence` | closed | `culture_south_america` 1, 4 |
+| `je_the_red_scare` | closed | `red_scare` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20 |
+| `je_scotland_yard` | closed | `scotland_yard` 1 |
+| `je_spanish_anarchism` | closed | `anarchism_events` 5, 6, 7 |
 | `je_abolish_monarchy` | keep | `1848` 2 |
 | `je_anarchy` | keep | `communism` 4 |
 | `je_andean_federation` | keep | `andean_federation` 1, 2 |
 | `je_autocracy` | keep | `autocracy` 1 |
-| `je_belarus_cultural_renaissance` | keep | `cultural_renaissances_events` 6, 7, 8, 9, 10 |
+| `je_belarus_cultural_renaissance` | closed | `cultural_renaissances_events` 6, 7, 8, 9, 10 |
 | `je_central_america_migration` | keep | `sa_migration` 1, 2, 3 |
-| `je_communism_1` | keep | `communism` 1, 10, 11 |
+| `je_communism_1` | closed | `communism` 1, 10, 11 |
 | `je_earn_recognition` | keep | `earn_recognition_events` 1 |
 | `je_ethno_nationalist` | keep | `fascism_events` 6 |
 | `je_extraordinary_commission` | keep | `communism` 3, 5 |
@@ -241,7 +241,7 @@ Four entries open only through an event on the disable list: `je_conference_of_l
 | `je_strike` | keep | `strike` 1, 2, 3, 4, 8, 9 |
 | `je_suffragists` | keep | `suffragist_events` 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 |
 | `je_technocracy` | keep | `technocracy` 4 |
-| `je_ukraine_cultural_renaissance` | keep | `cultural_renaissances_events` 1, 2, 3, 4, 5 |
+| `je_ukraine_cultural_renaissance` | closed | `cultural_renaissances_events` 1, 2, 3, 4, 5 |
 | `je_urbanization_events_1` | keep | `urbanization_events` 1 |
 | `je_urbanization_events_2` | keep | `urbanization_events` 2, 4, 5, 6 |
 | `je_vernacular_policy` | keep | `vernacular_events` 1, 2, 3 |

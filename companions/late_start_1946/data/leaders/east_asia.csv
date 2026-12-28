@@ -18,9 +18,9 @@ CHI,Chongxi,Bai,general,1893.3.18,,han,sunni,armed_forces,authoritarian,innovati
 CHI,Yue,Xue,general,1896.12.26,,hakka,,armed_forces,authoritarian,brave;experienced_defensive_strategist,SHAOZHOU,wikipedia_people,The defender of Changsha
 CHI,Bufang,Ma,general,1903.7.1,,han,sunni,armed_forces,authoritarian,ruthless;experienced_cavalry_commander,GANSU,wikipedia_people,Governor of Qinghai and its Muslim cavalry. Only the year of birth is known
 PCN,Zedong,Mao,ruler;ig_leader,1893.12.26,,han,atheist,rural_folk,vanguardist,persistent;literary,HUNAN,wikipedia_people,Chairman of the party's Central Committee
-PCN,De,Zhu,ig_leader;general,1886.12.1,,han,atheist,armed_forces,communist_leader,honorable;experienced_offensive_planner,CHONGQING,wikipedia_people,Commander-in-chief of the Eighth Route Army
+PCN,De,Zhu,ig_leader;general,1886.12.1,,han,atheist,armed_forces,vanguardist,honorable;experienced_offensive_planner,CHONGQING,wikipedia_people,Commander-in-chief of the Eighth Route Army
 PCN,Shaoqi,Liu,ig_leader,1898.11.24,,han,atheist,trade_unions,vanguardist,meticulous;experienced_political_operator,HUNAN,wikipedia_people,"Mao's deputy, and the party's old labor organizer"
-PCN,Enlai,Zhou,ig_leader,1898.3.5,,han,atheist,intelligentsia,communist_leader,tactful;charismatic;masterful_diplomat,JIANGSU,wikipedia_people,The party's negotiator in Chongqing
+PCN,Enlai,Zhou,ig_leader,1898.3.5,,han,atheist,intelligentsia,vanguardist,tactful;charismatic;masterful_diplomat,JIANGSU,wikipedia_people,The party's negotiator in Chongqing
 PCN,Dingming,Li,ig_leader,1881.7.1,,han,,landowners,reformer,honorable,XIAN,,"Vice-chairman of the Yan'an region's government, a landlord who worked with the party. Only the year of birth is known"
 PCN,Yun,Chen,ig_leader,1905.6.13,,han,atheist,industrialists,state_socialist,cautious;master_bureaucrat,SUZHOU,wikipedia_people,"The party's economic planner, sent to Manchuria in 1945"
 PCN,Biao,Lin,general,1907.12.5,,han,atheist,armed_forces,vanguardist,sickly;expert_offensive_planner,EASTERN_HUBEI,wikipedia_people,Commander in the Northeast since October 1945
@@ -31,7 +31,7 @@ PCN,Rongzhen,Nie,general,1899.12.29,,han,atheist,armed_forces,communist_leader,h
 PCN,Long,He,general,1896.3.22,,han,atheist,armed_forces,communist_leader,brave;basic_offensive_planner,HUNAN,wikipedia_people,Commander of the Shanxi-Suiyuan region
 PCN,Dehuai,Peng,general,1898.10.24,,han,atheist,armed_forces,communist_leader,direct;stalwart_defender,HUNAN,wikipedia_people,"Zhu De's deputy, in Yan'an"
 MGL,Choibalsan,Khorloogiin,ruler;ig_leader;general,1895.2.8,,mongol,atheist,armed_forces,vanguardist,ruthless;experienced_political_operator,URGA,choibalsan;wikipedia_people,"Prime minister and marshal. The game shows Mongolian names last name first, so the father's name is in that column"
-MGL,Tsedenbal,Yumjaagiin,ig_leader,1916.9.17,,mongol,atheist,intelligentsia,communist_leader,compliant;basic_political_operator,ULIASTAI,wikipedia_people,General secretary of the party
+MGL,Tsedenbal,Yumjaagiin,ig_leader,1916.9.17,,mongol,atheist,intelligentsia,vanguardist,compliant;basic_political_operator,ULIASTAI,wikipedia_people,General secretary of the party
 JAP,Hirohito,Emperor,ruler,1901.4.29,,japanese,shinto,landowners,royalist,reserved;erudite,KANTO,wikipedia_people,"On January 1, 1946 itself he told his people that he was no living god. MacArthur held the power above him"
 JAP,Akihito,Crown Prince,heir,1933.12.23,,japanese,shinto,landowners,child,trait_child,KANTO,wikipedia_people,Aged twelve
 JAP,Kijuro,Shidehara,ig_leader,1872.9.13,,japanese,,landowners,liberal_leader,honorable;experienced_diplomat;sickly,KANSAI,shidehara_cabinet;wikipedia_people,"Prime minister since October 1945. He stands for the old parliamentary right, whose Progressive Party he later led"
@@ -50,7 +50,7 @@ SKO,Ku,Kim,ig_leader,1876.8.29,,korean,,armed_forces,sovereignist_leader,brave;f
 NKO,Ivan,Chistyakov,ruler,1900.9.27,,russian,atheist,armed_forces,vanguardist,brave;experienced_offensive_planner,TVER,chistyakov;wikipedia_people,"Commander of the Soviet 25th Army, who ran the north; Terenty Shtykov had the political say"
 NKO,Il-sung,Kim,ig_leader,1912.4.15,,korean,atheist,trade_unions,vanguardist,ambitious;ruthless;experienced_political_operator,PYONGYANG,wikipedia_people,Head of the Communists' northern bureau since December 1945
 NKO,Man-sik,Cho,ig_leader,1883.2.1,,korean,protestant,petty_bourgeoisie,sovereignist_leader,honorable;pious,PYONGYANG,wikipedia_people,"Leader of the Democratic Party. The Soviets arrested him on January 5, 1946 for opposing trusteeship"
-NKO,Tu-bong,Kim,ig_leader,1889.2.16,,korean,atheist,intelligentsia,communist_leader,erudite,BUSAN,kim_tu_bong;wikipedia_people,"Linguist and head of the Korean independence league, back from Yan'an in December 1945"
+NKO,Tu-bong,Kim,ig_leader,1889.2.16,,korean,atheist,intelligentsia,vanguardist,erudite,BUSAN,kim_tu_bong;wikipedia_people,"Linguist and head of the Korean independence league, back from Yan'an in December 1945"
 NKO,Yong-gon,Choe,general,1900.6.21,,korean,atheist,armed_forces,communist_leader,persistent;basic_defensive_strategist,PYONGYANG,wikipedia_people,"Built the north's security forces, and later commanded its army"
 VNM,Chi Minh,Ho,ruler;ig_leader,1890.5.19,,vietnamese,atheist,intelligentsia,communist_leader,charismatic;tactful;masterful_diplomat,ANNAM,wikipedia_people,President of the provisional government
 VNM,Nguyen Giap,Vo,ig_leader;general,1911.8.25,,vietnamese,atheist,armed_forces,communist_leader,persistent;innovative;experienced_offensive_planner,ANNAM,wikipedia_people,Minister of the interior and founder of the army

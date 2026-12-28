@@ -81,6 +81,23 @@ the reforms: [Mongolia](https://en.wikipedia.org/wiki/Mongolian_Cyrillic_alphabe
 [Communist China](https://en.wikipedia.org/wiki/Latinxua_Sin_Wenz). Turkey's and Indonesia's, and the Soviet spelling reform of
 1918, are from general knowledge.
 
+**Communist parties in power.** In the owner's game of December 27, 2026, played by the AI, the Soviet Union took Cooperative
+Ownership in July 1949, began to enact Anarchy in October 1951 and had it by August 1953. The save showed three causes, and
+Tito's fall in October 1949 (game C), after his AI passed Labour Suffrage, had the first of them too:
+
+- The ideology `communist_leader` dislikes Single-Party State, puts Anarchy above it and prefers Labour Suffrage to both.
+  `vanguardist` is the one that wants the party to rule. So the Soviet leaders and commanders of `data/leaders/` are Vanguardists, and so
+  are the heads of the parties that ruled or came to rule alone: Tito, Zhou Enlai, Zhu De, Tsedenbal, Kim Tu-bong, Pieck, Sokolovsky,
+  Gottwald, Malenkov and Khrushchev. Kardelj, who argued for workers' self-management, stays a Communist, and so does Beria,
+  who wanted to rule through the ministries.
+- The game draws the next leader of an interest group from everybody. By 1952 an Anarchist led the Soviet unions, which is what the AI
+  needs to enact Anarchy. Until 1966 such a party fills those posts (`te_late_start_party_appoints`): 85% Vanguardists, 15% Communists.
+- In a Council Republic the AI gives Cooperative Ownership 400 and Command Economy 250. Until 1966 the AI doesn't take it while a
+  Vanguardist rules a one-party state (`te_late_start_keeps_the_plan`). Yugoslavia may from June 1950, if it has left Moscow's bloc.
+
+The way out stays open: a Communist at the head of the unions or the state, Beria's among them, a revolution, or a player. The Red
+Army no longer opens with the Tsarist views that vanilla gives Russia's army in any campaign.
+
 **Migration laws decide who grows.** The game sends mass migrations of hundreds of thousands to whichever country takes them. With Border Inspection and Cultural Exclusion nobody is turned away, and in the long game of December 27, 2026 Denmark took in 1.35 million people by 1955 and Chile 1.98 million. So both western profiles have Migration Controls, and Border Inspection is given by name to the countries that did let people in (Britain, France).
 
 ## Technology

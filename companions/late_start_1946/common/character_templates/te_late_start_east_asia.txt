@@ -270,7 +270,7 @@ te_late_start_PCN_de_zhu = {
 	culture = cu:han
 	religion = rel:atheist
 	interest_group = ig_armed_forces
-	ideology = ideology_communist_leader
+	ideology = ideology_vanguardist
 	home_region = STATE_CHONGQING
 	traits = { honorable experienced_offensive_planner }
 }
@@ -296,7 +296,7 @@ te_late_start_PCN_enlai_zhou = {
 	culture = cu:han
 	religion = rel:atheist
 	interest_group = ig_intelligentsia
-	ideology = ideology_communist_leader
+	ideology = ideology_vanguardist
 	home_region = STATE_JIANGSU
 	traits = { tactful charismatic masterful_diplomat }
 }
@@ -456,7 +456,7 @@ te_late_start_MGL_tsedenbal_yumjaagiin = {
 	culture = cu:mongol
 	religion = rel:atheist
 	interest_group = ig_intelligentsia
-	ideology = ideology_communist_leader
+	ideology = ideology_vanguardist
 	home_region = STATE_ULIASTAI
 	traits = { compliant basic_political_operator }
 }
@@ -698,7 +698,7 @@ te_late_start_NKO_tu_bong_kim = {
 	culture = cu:korean
 	religion = rel:atheist
 	interest_group = ig_intelligentsia
-	ideology = ideology_communist_leader
+	ideology = ideology_vanguardist
 	home_region = STATE_BUSAN
 	traits = { erudite }
 }
