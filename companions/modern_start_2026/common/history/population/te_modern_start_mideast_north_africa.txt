@@ -2,7 +2,7 @@
 POPULATION = {
 	s:STATE_ABU_DHABI = {
 		region_state:ABU = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
-		region_state:QTR = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
+		region_state:QTR = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.98 } }
 		region_state:BHN = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 	}
 	s:STATE_ADANA = {
@@ -23,7 +23,7 @@ POPULATION = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
 	}
 	s:STATE_ARMENIA = {
-		region_state:AZB = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.98 } }
+		region_state:AZB = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 		region_state:ARM = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
 	}
 	s:STATE_ASTRAKHAN = {
@@ -33,7 +33,7 @@ POPULATION = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.97 } }
 	}
 	s:STATE_AZERBAIJAN = {
-		region_state:AZB = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.98 } }
+		region_state:AZB = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_BAGHDAD = {
 		region_state:IRQ = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.84 } }
@@ -85,7 +85,7 @@ POPULATION = {
 		region_state:SUD = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.54 } }
 	}
 	s:STATE_EASTERN_HIMALAYAS = {
-		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }
+		region_state:BHT = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.78 } }
 		region_state:BHU = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.65 } }
 	}
 	s:STATE_EASTERN_MALI = {
@@ -288,7 +288,7 @@ POPULATION = {
 		region_state:EOT = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
 	}
 	s:STATE_TRIPOLI = {
-		region_state:LBY = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.94 } }
+		region_state:LBY = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
 		region_state:LBE = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.93 } }
 	}
 	s:STATE_TUNISIA = {
@@ -304,7 +304,7 @@ POPULATION = {
 		region_state:PER = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.89 } }
 	}
 	s:STATE_UZBEKIA = {
-		region_state:KAZ = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:KAZ = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 		region_state:UZB = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.98 } }
 	}
 	s:STATE_WESTERN_MALI = {

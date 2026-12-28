@@ -78,7 +78,12 @@ BURNT = ("electricity_coal", "electricity_gas", "electricity_oil")
 # The poorer a country, the older the methods it may also use, by the income a person in 1990 dollars. India knows how the
 # newest mills work, but on them alone they would employ a third of its people. The AI moves buildings to newer methods: with
 # rich countries two steps behind (2, 0), the factories of the fifteenth test game made a third more by the end of its first year
-OLDER = ((7000, (5, 3, 1, 0)), (16000, (3, 1, 0)), (math.inf, (1, 0)))
+OLDER = ((16000, (3, 1, 0)), (math.inf, (1, 0)))
+# A plantation's newest method makes ten times as much a level as its oldest, so the AI turned to it at once: that and India's and China's
+# oldest factories made two fifths of what world output grew by from February to July in the nineteenth test game
+GRAINS = tuple(f"building_{b}" for b in "rye_farm wheat_farm rice_farm maize_farm millet_farm".split())
+GRAIN_SHARE = 0.6           # the least part of a grain's real share of the harvest (data/crops.csv) that a plan keeps
+PLANTATIONS = {b for b in FARMS if b.endswith("plantation")}
 AMERICAN = 4.1              # sets what an income is worth in the game's money, so that America reaches its own at full employment
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
 SPENT = 0.75                # the part of what a country's buildings add that its people spend: 0.44 to 0.79 in the fourth test game
@@ -114,7 +119,7 @@ CONTROL_ROOM = 1            # the most machines a plant that burns fuel starts w
                             # 1,100 a level a week to save some 500 in wages. In the eighteenth test game a sixth of the plants that had them
                             # went back to manual work by June, with four times the staff to find, and the rest kept 78% of theirs;
                             # plants with centralized control kept 97%
-                            # Reactors and wind farms are few in a state and start on manual work, 1,000 jobs a level instead of 260: a
+                            # Reactors, wind farms and data networks are few in a state and start on manual work, 1,000 jobs a level instead of 260: a
                             # workplace that has under 10,000 jobs in a state hires badly, whatever it pays. By June of the eighteenth test
                             # game China's stood at 66% staff under 1,000 jobs, 80% under 10,000 and 97% above
 NEWEST_TRAIN = "pm_centralized_traffic_control"     # for the same reason: 500 jobs a level, where the newest has 100
@@ -245,6 +250,8 @@ def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: flo
     richest may run farms, mines and factories a step behind that too, which takes more hands for the same output."""
     worked = building in FARMS | WILD | MINES | FACTORIES
     steps = next(steps for most, steps in OLDER if gdp < most) if worked else (0,)
+    if building in PLANTATIONS:
+        steps = (1, 0)
     found = {r.methods: r for behind in steps for r in ways(building, techs, laws, gdp, behind)}
     return [r for r in found.values() if any(v > 0 for v in r.goods.values())][-64:]
 
@@ -293,7 +300,7 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
                 at = max(0, round((len(allowed) - 1) * min(1.0, gdp / 9000)) - behind)
                 if building == "building_power_plant":
                     at = min(at, CONTROL_ROOM)
-                elif building in ("building_nuclear_plant", "building_renewable_energy_plant"):
+                elif building in ("building_nuclear_plant", "building_renewable_energy_plant", "building_network_infrastructure"):
                     at = 0
                 elif building == "building_construction_sector":
                     at = min(at, TOWER_CRANES)
@@ -903,9 +910,17 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         few = build_companies.needed()[members[0].owner, building.removeprefix("building_")]
         mined[building] = max(levels, few)      # a company's own works count
         floors.append((own, 0.9 * levels))
-    kept = lil_matrix((len(floors), n))
+    grains = {crop: v for crop, v in grain_shares().get(members[0].owner, {}).items() if any(kinds.get(crop, []))}
+    grains = {crop: v / sum(grains.values()) for crop, v in grains.items()}         # no state of China's may grow maize
+    sown = [i for crop in GRAINS for own in kinds.get(crop, []) for i in own]
+    grown = {crop: [i for own in kinds[crop] for i in own] for crop in grains}
+    kept = lil_matrix((len(floors) + len(grown), n))
     for k, (own, _) in enumerate(floors):
         kept[k, own] = -1
+    for k, (crop, own) in enumerate(grown.items(), len(floors)):      # each grain at least part of its real share of the grain farms
+        kept[k, sown] = GRAIN_SHARE * grains[crop]
+        kept[k, own] = GRAIN_SHARE * grains[crop] - 1
+    floors += [(own, 0.0) for own in grown.values()]
     # The workers left once soldiers, officials and teachers have theirs
     staff, workers = lil_matrix((m, n)), np.zeros(m)
     for j, t in enumerate(members):
@@ -997,6 +1012,16 @@ def measured() -> dict[str, float]:
         off = math.sqrt(float(r["february"]) * float(r["july"]))
         found[r["tag"]] = min(1.5, max(0.6, float(r["used"]) * off ** -0.7))
     return found
+
+
+@cache
+def grain_shares() -> dict[str, dict[str, float]]:
+    """{country: {grain farm: its part of the country's grain harvest}}, from data/crops.csv, for the countries whose plan would
+    otherwise go from one grain to another with every small change"""
+    tonnes: dict[str, dict[str, float]] = defaultdict(dict)
+    for r in build_map.read_table(DATA / "crops.csv"):
+        tonnes[r["tag"]][f"building_{r['crop']}"] = float(r["tonnes"])
+    return {tag: {crop: v / sum(crops.values()) for crop, v in crops.items()} for tag, crops in tonnes.items()}
 
 
 @cache

@@ -37,8 +37,15 @@ countries, since the Congo is too poor in the plan to run more mines.
   everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
   No plan has them now. In the eighteenth test game the towns of Britain, France and Italy had them, found 46% of the staff that takes, against
   80 to 98% elsewhere, and these three made the least of what was planned for them.
-- **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`).
-  On the newest alone the plan has work for 68% of America's workers, and with the one before it for 83%.
+- **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`), and
+  plantations nowhere more than one step back (`PLANTATIONS`). On the newest alone the plan has work for 68% of America's workers, and with the one before it
+  for 83%. From February to July of the nineteenth test game two fifths of the growth in world output was buildings turning to newer methods, most of it in
+  India and China, whose sugar, tea and mills had started on the oldest.
+- **Small workplaces.** The game hires badly for a building type that has few jobs in a state, whatever it pays: in June of the eighteenth test game
+  China's stood at 66% staff under 1,000 jobs, 80% under 10,000 and 97% above. So the types that are few in a state don't start on
+  their most automated method: railways (`NEWEST_TRAIN`), reactors, wind farms and data networks, and builders (`TOWER_CRANES`).
+- **Grains.** `data/crops.csv` holds the rice, wheat and maize harvests of China and India, and each crop keeps at least 0.6 of its real part of the
+  grain farms (`GRAIN_SHARE`). Without that the plan changed between all rice and mostly wheat with every small edit.
 - **The opening day.** While the game works out January 1 no power plant has run, so it takes every method that requires electricity or
   digital access out of use: in the tenth test game world GDP read 11,603M on January 1 and 21,424M a day later, and the first prices and trade
   came from a world on its oldest machines. The methods used here are therefore copied without `required_input_goods`
@@ -50,9 +57,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
 - **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
-  February and June of the eighteenth test game. Russia stood at 1.08, China and India at 1.05, the United States at 1.00, Germany at 0.94,
-  Britain at 0.88, Italy at 0.88 and France at 0.87. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
-  of 1.5. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
+  February and July of the nineteenth and twentieth test games, averaged. China and India stood at 1.01 and 1.03, Russia at 1.04, the United States at 1.01,
+  Germany at 0.95, France at 0.93, Italy at 0.92, Britain at 0.89 and Taiwan at 0.89. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
+  of 1.5. Those two games had the same economy and still differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
   what people buy, not the number of workers, held their plans back.
 - **Growth in the first year.** World output grew 22% from February to December in the fifteenth test game and 11.8% from February to August in

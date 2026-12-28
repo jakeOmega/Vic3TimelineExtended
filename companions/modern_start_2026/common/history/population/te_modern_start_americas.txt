@@ -23,10 +23,10 @@ POPULATION = {
 		region_state:CLM = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.95 } }
 	}
 	s:STATE_ANTOFAGASTA = {
-		region_state:CHL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
+		region_state:CHL = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
 	}
 	s:STATE_ARAUCANIA = {
-		region_state:CHL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
+		region_state:CHL = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
 		region_state:ARG = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.98 } }
 	}
 	s:STATE_AREQUIPA = {
@@ -67,7 +67,7 @@ POPULATION = {
 		region_state:ARG = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.98 } }
 	}
 	s:STATE_CAJAMARCA = {
-		region_state:ECU = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.94 } }
+		region_state:ECU = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
 		region_state:PEU = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.94 } }
 	}
 	s:STATE_CALIFORNIA = {
@@ -119,7 +119,7 @@ POPULATION = {
 		region_state:CUB = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.98 } }
 	}
 	s:STATE_ECUADOR = {
-		region_state:ECU = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.94 } }
+		region_state:ECU = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
 	}
 	s:STATE_FLORIDA = {
 		region_state:USA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
@@ -132,7 +132,7 @@ POPULATION = {
 	}
 	s:STATE_GUATEMALA = {
 		region_state:GUA = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.82 } }
-		region_state:BLZ = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.88 } }
+		region_state:BLZ = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.88 } }
 	}
 	s:STATE_GUAVIARE = {
 		region_state:CLM = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.95 } }
@@ -152,7 +152,7 @@ POPULATION = {
 		region_state:USA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 	}
 	s:STATE_HONDURAS = {
-		region_state:HON = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.88 } }
+		region_state:HON = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.88 } }
 	}
 	s:STATE_ICA = {
 		region_state:PEU = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.94 } }
@@ -195,7 +195,7 @@ POPULATION = {
 		region_state:PEU = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.94 } }
 	}
 	s:STATE_LOS_RIOS = {
-		region_state:CHL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
+		region_state:CHL = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
 	}
 	s:STATE_LOUISIANA = {
 		region_state:USA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
@@ -360,7 +360,7 @@ POPULATION = {
 		region_state:ARG = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.98 } }
 	}
 	s:STATE_SANTIAGO = {
-		region_state:CHL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
+		region_state:CHL = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
 	}
 	s:STATE_SANTO_DOMINGO = {
 		region_state:DOM = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.94 } }
@@ -390,7 +390,7 @@ POPULATION = {
 		region_state:USA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 	}
 	s:STATE_TARAPACA = {
-		region_state:CHL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
+		region_state:CHL = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
 	}
 	s:STATE_TENNESSEE = {
 		region_state:USA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
