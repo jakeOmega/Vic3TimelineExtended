@@ -440,3 +440,55 @@ te_px.5 = {
 		}
 	}
 }
+
+# An Offer of Arms: a player's side in a civil war, whom a great power wants to arm (te_px.1).
+# ROOT = the client; scope:te_px_backer.
+te_px.6 = {
+	type = country_event
+	placement = scope:te_px_backer
+
+	event_image = { video = "africa_diplomats_negotiating" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_px.6.t
+	desc = te_px.6.d
+	flavor = te_px.6.f
+
+	duration = 3
+
+	trigger = {
+		scope:te_px_backer ?= {
+			is_country_alive = yes
+			te_px_may_arm = { CLIENT = ROOT }
+		}
+	}
+
+	option = {
+		name = te_px.6.a
+		ai_chance = { base = 1 }
+		custom_tooltip = te_px.6.a_tt
+		hidden_effect = {
+			scope:te_px_backer = {
+				if = {
+					limit = { te_px_may_arm = { CLIENT = ROOT } }
+					te_px_arm = { CLIENT = ROOT }
+				}
+				post_notification = te_px_offer_taken_notice
+			}
+		}
+	}
+
+	option = {
+		name = te_px.6.b
+		default_option = yes
+		ai_chance = { base = 0 }
+		custom_tooltip = te_px.6.b_tt
+		hidden_effect = {
+			set_variable = { name = te_px_declined days = 365 }
+			scope:te_px_backer = { post_notification = te_px_offer_refused_notice }
+		}
+	}
+}

@@ -92,19 +92,24 @@ types te_reb_widget_types
 					FancyTooltip_PoliticalMovement = {}
 				}
 			}
-			te_ct_text = {
-				minimumsize = { 262 -1 }
-				maximumsize = { 262 -1 }
-				fontsize = 19
-				default_format = "#b"
-				text = "te_reb_card_name"
-			}
-			te_ct_text = {
-				minimumsize = { 162 -1 }
-				maximumsize = { 162 -1 }
-				align = right|nobaseline
-				text = "te_reb_card_seat"
-				tooltip = "te_reb_seat_tt"
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				parentanchor = vcenter
+
+				te_ct_text = {
+					minimumsize = { 432 -1 }
+					maximumsize = { 432 -1 }
+					fontsize = 19
+					default_format = "#b"
+					text = "te_reb_card_name"
+				}
+				te_ct_text = {
+					minimumsize = { 432 -1 }
+					maximumsize = { 432 -1 }
+					text = "te_reb_card_seat"
+					tooltip = "te_reb_seat_tt"
+				}
 			}
 		}
 
@@ -259,7 +264,7 @@ types te_reb_widget_types
 		te_ct_text = {
 			minimumsize = { 170 -1 }
 			maximumsize = { 170 -1 }
-			text = "te_reb_card_seat"
+			text = "te_gar_row_state"
 		}
 		te_ct_text = {
 			minimumsize = { 160 -1 }

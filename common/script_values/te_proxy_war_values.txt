@@ -26,6 +26,46 @@ te_px_pay_now = {
 	min = 0
 }
 
+# The pact's cost in influence (te_px_arms_action), asked for when the offer is made.
+te_px_pact_influence = 50
+
+# ---- Send Arms: would an AI take them? (te_px_offer_action's accept_score) ----
+# Scope: the client. Arms are an obligation in the end, so a country that doesn't need them
+# says no to all but a friend.
+te_px_take_base = -10
+te_px_enemy_army = {
+	value = 0
+	ordered_enemy_in_war = {
+		order_by = army_power_projection
+		max = 1
+		check_range_bounds = no
+		add = army_power_projection
+	}
+}
+te_px_take_need = {
+	value = 0
+	if = {
+		limit = { army_power_projection < te_px_enemy_army }
+		add = 30
+	}
+	if = {
+		limit = {
+			army_power_projection < {
+				value = te_px_enemy_army
+				multiply = 0.5
+			}
+		}
+		add = 20
+	}
+}
+te_px_take_backers = {
+	value = 0
+	if = {
+		limit = { has_variable = te_px_backers }
+		value = var:te_px_backers
+	}
+}
+
 # ---- Send Arms: the arms ----
 # One multiplier's offense and defense (te_px_foreign_arms_modifier).
 te_px_arms_unit = 0.1

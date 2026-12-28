@@ -1,22 +1,25 @@
 ﻿# ============================================================================
 # SEND ARMS (docs/systems/mod_systems/proxy_war.md)
-# A public, one-sided pact from a country outside a war to a country in it:
-# money and Foreign Arms for the client while its war with the enemy named at
-# the start runs. The record, the pulse and the settlement are in
-# te_proxy_war_effects.txt; the numbers in te_proxy_war_values.txt.
-# No approval is asked, since an approval pact is forced for a year and could
-# outlast the war; the client can break it instead.
+# A country outside a war offers a country in it money and Foreign Arms, for as long as its
+# war with the enemy named at the start runs. The other side accepts or refuses, since it
+# will owe an obligation for them (owner, 2026-12-28).
+# Two actions: te_px_offer_action is the one in the menu, and asks. Accepted, it makes the
+# pact te_px_arms_action, which no menu shows. One action can't do both: a pact that needs
+# approval is forced for a year (PACT_REQUIRES_APPROVAL_MIN_FORCED_MONTHS), so it could
+# outlast the war and the client couldn't send the arms back.
+# The record, the pulse and the settlement are in te_proxy_war_effects.txt; the numbers in
+# te_proxy_war_values.txt.
 # ============================================================================
-te_px_arms_action = {
+te_px_offer_action = {
 	texture = "gfx/interface/icons/diplomatic_action_icons/covert_military_espionage_action.dds"
 	groups = {
 		general
 	}
-	requires_approval = no
+	requires_approval = yes
 	show_confirmation_box = yes
 	show_effect_in_tooltip = yes
 	is_hostile = no
-	should_notify_third_parties = yes
+	should_notify_third_parties = no
 
 	selectable = {
 		te_proxy_war_on = yes
@@ -45,6 +48,10 @@ te_px_arms_action = {
 			text = te_px_need_no_friend_tt
 			te_px_no_friend_against = { CLIENT = scope:target_country }
 		}
+		custom_tooltip = {
+			text = te_px_need_influence_tt
+			influence >= te_px_pact_influence
+		}
 	}
 
 	accept_effect = {
@@ -52,9 +59,139 @@ te_px_arms_action = {
 		custom_tooltip = te_px_arms_effect_us_tt
 		custom_tooltip = te_px_arms_effect_after_tt
 		hidden_effect = {
-			scope:target_country = { save_scope_as = te_px_c }
-			te_px_begin = yes
+			# the offer may have waited some days
+			if = {
+				limit = { te_px_may_arm = { CLIENT = scope:target_country } }
+				te_px_arm = { CLIENT = scope:target_country }
+			}
 		}
+	}
+
+	# An AI doesn't offer again for a year.
+	decline_effect = {
+		hidden_effect = {
+			scope:target_country = {
+				set_variable = { name = te_px_declined days = 365 }
+			}
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			te_px_ai_wants_to_arm = { CLIENT = scope:target_country }
+		}
+
+		propose_score = {
+			value = 10
+			if = {
+				limit = {
+					NOT = { country_has_opposed_ideology = { TARGET = scope:target_country } }
+				}
+				add = 10
+			}
+			if = {
+				limit = { country_rank >= rank_value:great_power }
+				add = 5
+			}
+		}
+
+		# Scope: the client; scope:actor, the backer. Its need of arms against what it thinks
+		# of the giver and what it will owe.
+		accept_score = {
+			value = 0
+			add = {
+				desc = "TE_PX_ACCEPT_BASE"
+				value = te_px_take_base
+			}
+			if = {
+				limit = { te_px_take_need > 0 }
+				add = {
+					desc = "TE_PX_ACCEPT_NEED"
+					value = te_px_take_need
+				}
+			}
+			if = {
+				limit = { scope:actor.relations:root >= relations_threshold:friendly }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = 30
+				}
+			}
+			else_if = {
+				limit = { scope:actor.relations:root >= relations_threshold:amicable }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = 15
+				}
+			}
+			else_if = {
+				limit = { scope:actor.relations:root <= relations_threshold:hostile }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = -80
+				}
+			}
+			else_if = {
+				limit = { scope:actor.relations:root <= relations_threshold:cold }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = -40
+				}
+			}
+			else_if = {
+				limit = { scope:actor.relations:root <= relations_threshold:poor }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					value = -20
+				}
+			}
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:actor type = rivalry } }
+				add = {
+					desc = "TE_PX_ACCEPT_RIVAL"
+					value = -100
+				}
+			}
+			if = {
+				limit = { country_has_opposed_ideology = { TARGET = scope:actor } }
+				add = {
+					desc = "TE_PX_ACCEPT_OPPOSED"
+					value = -15
+				}
+			}
+			if = {
+				limit = { te_px_take_backers >= te_px_ai_max_backers }
+				add = {
+					desc = "TE_PX_ACCEPT_ARMED"
+					value = -30
+				}
+			}
+		}
+	}
+}
+
+# The pact itself. Script makes it (te_px_arm), so no menu offers it, as vanilla's raiding_pact.
+te_px_arms_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/covert_military_espionage_action.dds"
+	groups = {
+		general
+	}
+	requires_approval = no
+	is_hostile = no
+	show_in_lens = no
+	should_notify_third_parties = yes
+
+	selectable = {
+		always = no
+	}
+
+	potential = {
+		te_proxy_war_on = yes
+		scope:target_country = { is_at_war = yes }
 	}
 
 	pact = {
@@ -107,32 +244,12 @@ te_px_arms_action = {
 	}
 
 	ai = {
-		max_influence_spending_fraction = 0.2
-
-		evaluation_chance = {
-			value = 0.05
-		}
-
 		will_propose = {
-			te_px_ai_wants_to_arm = { CLIENT = scope:target_country }
+			always = no
 		}
 
 		will_break = {
 			scaled_debt > te_px_ai_break_debt
-		}
-
-		propose_score = {
-			value = 10
-			if = {
-				limit = {
-					NOT = { country_has_opposed_ideology = { TARGET = scope:target_country } }
-				}
-				add = 10
-			}
-			if = {
-				limit = { country_rank >= rank_value:great_power }
-				add = 5
-			}
 		}
 	}
 }

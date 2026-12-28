@@ -1,11 +1,13 @@
 # A rebellion at home at 40 Ground Held, so that the panel and its four answers show; and a garrison asked for in two
 # other states, as if they had been taken in a war (te_gar_ask). ROOT: us.
 ROOT = { save_scope_as = te_qa_rr_us }
-random_political_movement = {
+ordered_political_movement = {
 	limit = {
 		te_reb_kind_fights = yes
 		NOT = { has_variable = te_reb_seat }
 	}
+	order_by = political_movement_radicalism
+	max = 1
 	save_scope_as = te_reb_mv
 }
 if = {

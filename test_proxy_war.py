@@ -33,6 +33,7 @@ EFFECTS = _read("common/scripted_effects/te_proxy_war_effects.txt")
 VALUES = _read("common/script_values/te_proxy_war_values.txt")
 MODIFIERS = _read("common/static_modifiers/te_proxy_war_modifiers.txt")
 ACTION = _block(_read("common/diplomatic_actions/te_proxy_war_actions.txt"), "te_px_arms_action")
+OFFER = _block(_read("common/diplomatic_actions/te_proxy_war_actions.txt"), "te_px_offer_action")
 REBELS_ACTION = _block(_read("common/diplomatic_actions/te_proxy_war_actions.txt"), "te_px_rebels_action")
 EVENTS = _read("events/te_proxy_war_events.txt")
 
@@ -43,7 +44,7 @@ def _value(name):
 
 class SwitchTests(unittest.TestCase):
     def test_every_way_in_reads_the_switch(self):
-        potential = ACTION[ACTION.index("potential = {"):ACTION.index("possible = {")]
+        potential = OFFER[OFFER.index("potential = {"):OFFER.index("possible = {")]
         self.assertIn("te_proxy_war_on = yes", potential)
         self.assertIn("te_proxy_war_on = yes", ACTION[ACTION.index("requirement_to_maintain"):])
         self.assertIn("te_proxy_war_on = yes", _block(TRIGGERS, "te_px_may_arm"))
@@ -69,13 +70,32 @@ class RecordTests(unittest.TestCase):
         self.assertLess(end.index("te_px_clear_record"), end.index("remove_diplomatic_pact"))
 
     def test_begin_writes_the_record_before_the_pact_and_the_event(self):
-        by_event = _block(EFFECTS, "te_px_arm_by_event")
+        by_event = _block(EFFECTS, "te_px_arm")
         self.assertLess(by_event.index("te_px_begin"), by_event.index("create_diplomatic_pact"))
         begin = _block(EFFECTS, "te_px_begin")
         self.assertLess(begin.index("name = te_px_client"), begin.index("trigger_event"))
 
     def test_one_refresh_site(self):
         self.assertEqual(EFFECTS.count("name = te_px_foreign_arms_modifier"), 1)
+
+
+class ConsentTests(unittest.TestCase):
+    """The client says yes before it is armed, since it will owe for it (owner, 2026-12-28)."""
+
+    def test_the_menu_s_action_asks(self):
+        self.assertIn("requires_approval = yes", OFFER)
+        self.assertNotRegex(OFFER, r"\spact = \{")
+        self.assertRegex(ACTION, r"selectable = \{\s+always = no\s")
+
+    def test_only_a_yes_makes_the_pact(self):
+        self.assertEqual(EFFECTS.count("te_px_begin = yes"), 1)
+        self.assertIn("te_px_begin = yes", _block(EFFECTS, "te_px_arm"))
+        self.assertIn("is_player = yes", _block(EFFECTS, "te_px_arm_by_event"))
+        self.assertEqual(EVENTS.count("te_px_arm = {"), 1)
+        self.assertIn("te_px_arm = {", _block(EVENTS, "te_px.6"))
+
+    def test_the_influence_asked_for_is_the_pact_s(self):
+        self.assertIn(f"cost = {_value('te_px_pact_influence'):g}\n", ACTION)
 
 
 class RebelsTests(unittest.TestCase):

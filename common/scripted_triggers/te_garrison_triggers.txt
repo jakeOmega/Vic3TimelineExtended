@@ -36,11 +36,18 @@ te_gar_any = {
 te_gar_order_on = {
 	NOT = { has_variable = te_gar_order_off }
 }
+# Scope: state. Its owner can pay for what the order adds: from its reserves, or by a small
+# debt while it earns more than it spends.
 te_gar_can_pay = {
-	in_default = no
-	OR = {
-		gold_reserves > 0
-		net_fixed_income > 0
+	owner = {
+		in_default = no
+		OR = {
+			gold_reserves >= prev.te_gar_adds_price
+			AND = {
+				net_fixed_income > 0
+				scaled_debt < 0.25
+			}
+		}
 	}
 }
 

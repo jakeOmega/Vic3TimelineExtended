@@ -26,7 +26,7 @@ The seat is the capital only in a country with no other state. For a people it i
 
 ## Ground Held
 
-It moves toward `te_reb_heading`, at most 2.5 a month up and 1.5 down:
+It moves toward `te_reb_heading`, at most 2.5 a month up and 1.5 down. What comes from abroad slows the fall by 0.07 a point, 1 at most (`te_reb_push`): in the first test game a fading rebellion fell at the same pace with arms and without.
 
 activism × 20 + fighters + ground + from abroad + arms from an earlier war − the answer − 3 a year after the third year
 
