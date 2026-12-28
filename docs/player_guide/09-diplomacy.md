@@ -966,3 +966,8 @@ claims](02-timeline.md#leasing-seabed-claims)). Covert operations are in [Cultur
 warfare](11-influence.md), nuclear warnings and strikes in [Nuclear
 weapons](14-nuclear.md), and UN lobbying in [The United
 Nations](10-united-nations.md).
+
+A country's panel and its right-click menu list the mod's actions in groups of
+their own: Covert Operations, Soft Power, Nuclear and Strategic, and United
+Nations. The rest stay under Diplomatic Actions, and a group with nothing to
+offer against that country isn't shown.
