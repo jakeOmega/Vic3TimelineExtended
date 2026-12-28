@@ -182,8 +182,8 @@ te_debug_demog_bench_pass = {
 
 # ---- f and g: the skew check ---------------------------------------------------
 # THIS = the capital (spec §14 Q11: how fast a working-adult ratio modifier moves a pop's
-# workforce share). One line per pop, largest first, its rank the order of this walk (a
-# pop variable for the line, removed after it), then the capital's totals and the
+# workforce share). One line per pop, largest first (a pop holds no variables, so the
+# line's place is its only rank), then the capital's totals and the
 # working-adult modifier it carries (the country's included). Option f writes these
 # lines and then adds te_demog_debug_working_adults for 60 days; option g writes them
 # again, a month or more later.
@@ -198,9 +198,7 @@ te_debug_demog_skew_lines = {
 		change_local_variable = { name = te_dg_dbg_n add = 1 }
 		change_local_variable = { name = te_dg_dbg_wf add = te_debug_demog_pop_workforce }
 		change_local_variable = { name = te_dg_dbg_size add = total_size }
-		set_variable = { name = te_dg_dbg_rank value = local_var:te_dg_dbg_n }
-		debug_log = "TE_DEMOG_SKEW pop rank=[THIS.Var('te_dg_dbg_rank').GetValue|0] size=[THIS.ScriptValue('te_debug_demog_pop_size')|0] workforce=[THIS.ScriptValue('te_debug_demog_pop_workforce')|0] dependents=[THIS.ScriptValue('te_debug_demog_pop_dependents')|0] share=[THIS.ScriptValue('te_debug_demog_pop_work_share')|5]"
-		remove_variable = te_dg_dbg_rank
+		debug_log = "TE_DEMOG_SKEW pop size=[THIS.ScriptValue('te_debug_demog_pop_size')|0] workforce=[THIS.ScriptValue('te_debug_demog_pop_workforce')|0] dependents=[THIS.ScriptValue('te_debug_demog_pop_dependents')|0] share=[THIS.ScriptValue('te_debug_demog_pop_work_share')|5]"
 	}
 	set_variable = { name = te_dg_dbg_n value = local_var:te_dg_dbg_n }
 	set_variable = { name = te_dg_dbg_wf value = local_var:te_dg_dbg_wf }
