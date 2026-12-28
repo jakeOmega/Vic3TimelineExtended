@@ -170,14 +170,21 @@ ch_soft_power_income_full = {
 	min = 0
 }
 
-# What the country earns: the full rate, times ch_soft_power_no_ministry_mult
-# without the Ministry of Culture.
-ch_soft_power_income = {
+# What the country earns before its institutes' upkeep: the full rate, times
+# ch_soft_power_no_ministry_mult without the Ministry of Culture.
+ch_soft_power_income_gross = {
 	value = ch_soft_power_income_full
 	if = {
 		limit = { NOT = { has_law = law_type:law_ministry_of_culture } }
 		multiply = ch_soft_power_no_ministry_mult
 	}
+}
+
+# What the stock gains in a month, after the institutes' upkeep: below zero when
+# we keep more than we can pay for, which takes the stock into debt.
+ch_soft_power_income = {
+	value = ch_soft_power_income_gross
+	subtract = ch_institute_upkeep
 }
 
 # Three years of the full rate, with or without the Ministry.
@@ -191,7 +198,7 @@ ch_soft_power_cap = {
 # the stock has no room for a whole month (the ch_soft_power_full alert).
 ch_soft_power_overflow = {
 	value = ch_soft_power_value
-	add = ch_soft_power_income
+	add = ch_soft_power_income_stored
 	subtract = ch_soft_power_cap
 }
 
@@ -212,9 +219,12 @@ ch_soft_power_income_display = {
 	divide = 10
 }
 
-# Institutes: two with the Ministry of Culture, one more at each of its
-# institution's levels 3 and 5.
-ch_institute_slots = {
+# Institutes kept without upkeep: two with the Ministry of Culture, one more at
+# each of its institution's levels 3 and 5. A soft limit (Jake, 2026-12-28): any
+# number may stand, and each one past these costs every institute we have
+# ch_institute_upkeep_step more Soft Power a month.
+ch_institute_upkeep_step = 0.5
+ch_institute_free = {
 	value = 0
 	if = {
 		limit = { has_law = law_type:law_ministry_of_culture }
@@ -251,6 +261,73 @@ ch_institute_count_value = {
 		}
 		add = 1
 	}
+}
+
+# Soft Power a month for all of them: the count, times the step, times the
+# number past the free ones. With 3 free: 2 at four, 5 at five, 9 at six.
+ch_institute_upkeep = {
+	value = ch_institute_count_value
+	subtract = ch_institute_free
+	min = 0
+	multiply = ch_institute_upkeep_step
+	multiply = ch_institute_count_value
+}
+
+# The same once one more stands, and the income it would leave.
+ch_institute_count_next = {
+	value = ch_institute_count_value
+	add = 1
+}
+
+ch_institute_upkeep_next = {
+	value = ch_institute_count_next
+	subtract = ch_institute_free
+	min = 0
+	multiply = ch_institute_upkeep_step
+	multiply = ch_institute_count_next
+}
+
+ch_soft_power_income_next = {
+	value = ch_soft_power_income_gross
+	subtract = ch_institute_upkeep_next
+}
+
+# The income by the upkeep the last monthly update stored (or an opening since),
+# for the alerts: they are read every frame, and the live upkeep walks our pacts.
+ch_soft_power_income_stored = {
+	value = ch_soft_power_income_gross
+	if = {
+		limit = { has_variable = ch_institute_upkeep_now }
+		subtract = var:ch_institute_upkeep_now
+	}
+}
+
+# ---- Debt (Jake, 2026-12-28) ----
+# Upkeep can take the stock below zero. ch_soft_power_debt_penalty grows with
+# the debt, to its full size at a year's income before upkeep; there the newest
+# institute closes, one a month (ch_soft_power_close_newest).
+ch_soft_power_debt = {
+	value = ch_soft_power_value
+	multiply = -1
+	min = 0
+}
+
+ch_soft_power_debt_limit = {
+	value = ch_soft_power_income_gross
+	min = 1
+	multiply = 12
+}
+
+ch_soft_power_debt_share = {
+	value = ch_soft_power_debt
+	divide = ch_soft_power_debt_limit
+	max = 1
+}
+
+ch_soft_power_debt_percent = {
+	value = ch_soft_power_debt_share
+	multiply = 100
+	round = yes
 }
 
 # Our reach into scope:target_country, for an act's cost. Read only from a
@@ -644,7 +721,11 @@ ch_cover_detect_points = {
 ch_cover_blown_stock = {
 	value = ch_soft_power_value
 	subtract = ch_cover_blown_loss
-	min = 0
+	# never into debt, and never out of one
+	min = {
+		value = ch_soft_power_value
+		max = 0
+	}
 }
 
 # What a peace pays back: never past the cap.

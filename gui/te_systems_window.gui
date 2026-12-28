@@ -413,6 +413,17 @@ widget = {
 				}
 			}
 
+			### The sidebar's backing carried on behind the button, for the era themes: their skins
+			### draw this image (gen_era_themes.py), and the one here is transparent, since the
+			### base game's strip already reaches the button. Half the image's size, as vanilla's
+			### sidebar_skin_bg_* are.
+			icon = {
+				name = "te_systems_window_launcher_strip"
+				size = { 50 54 }
+				texture = "gfx/interface/main_hud/te_systems_window_strip.dds"
+				alwaystransparent = yes
+			}
+
 			flowcontainer = {
 				name = "te_systems_window_launcher_hover"
 				margin_right = -8 # trims the hover area for the label, as vanilla's does

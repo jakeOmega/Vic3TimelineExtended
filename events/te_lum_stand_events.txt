@@ -276,6 +276,8 @@ te_lum_stand_events.4 = {
 			limit = {
 				has_journal_entry = je_cultural_hegemony
 				has_variable = ch_soft_power
+				# the clamp must not clear a debt
+				var:ch_soft_power > 0
 			}
 			custom_tooltip = {
 				text = te_lum_stand_soft_tt

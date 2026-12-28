@@ -171,3 +171,10 @@ ch_overlord_institute_here = {
 		has_diplomatic_pact = { who = PREV type = ch_cultural_institute_action is_initiator = yes }
 	}
 }
+
+# Does scope:ch_institute_owner have an institute in this country? Scope: country.
+ch_institute_of_owner_here = {
+	scope:ch_institute_owner = {
+		has_diplomatic_pact = { who = PREV type = ch_cultural_institute_action is_initiator = yes }
+	}
+}
