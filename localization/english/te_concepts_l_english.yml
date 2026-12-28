@@ -577,7 +577,7 @@
  ch_ideological_cordon_desc:0 "Customs officers, censors and police are stretched along the border to keep a neighbor's political example out."
  ch_institute_cover_action_action_notification_desc:0 "[INITIATOR_COUNTRY.GetName] has sent more staff to its Cultural Institute in [TARGET_COUNTRY.GetName]."
  ch_institute_cover_action_desc:0 "Institute as Cover is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to hide our covert operations in a country behind our [Concept('concept_ch_institute','Cultural Institute')] there. One caught there closes the institute."
- ch_institute_loyalty:0 "Cultural Institute of Our Overlord"
+ ch_institute_loyalty:0 "Cultural Institute of the Overlord"
  ch_institute_loyalty_desc:0 "Our overlord runs a [Concept('concept_ch_institute','Cultural Institute')] here. Its classes, films and visiting lecturers have made friends among us, so fewer of us want to break away."
  ch_institutes_standing:0 "Cultural Institutes Abroad"
  ch_international_university:0 "International University Programs"
