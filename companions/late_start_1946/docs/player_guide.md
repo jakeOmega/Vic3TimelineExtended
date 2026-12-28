@@ -303,8 +303,10 @@ world:
 | Moscow was asked to leave Austria and stayed | +5 |
 
 Two buttons move it. Propose Talks takes off 10 points and adds 10 relations.
-Show Our Strength adds 5 points, costs 10 relations and raises army costs, and
-gives you prestige. Each can be used once every two years.
+Show Our Strength adds 5 points, costs 10 relations and raises army costs for two
+years. In return it gives you prestige and a happier Armed Forces and, in the
+Soviet Union, 5 legitimacy; Moscow's army costs also rise more. Each can be used
+once every two years.
 
 Tension below 25 changes what the world offers. NATO isn't proposed, the AI is far
 more willing to settle on one neutral Germany, and Austria can go free years

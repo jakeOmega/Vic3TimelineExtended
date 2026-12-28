@@ -1184,12 +1184,20 @@
   "de": "Stärke zeigen"
  },
  "te_ecw_parade_button_desc": {
-  "en": "Hold maneuvers where the other power can see them. It raises our prestige and costs our army money for two years.",
-  "de": "Manöver abhalten, wo die andere Macht sie sehen kann. Das hebt unser Prestige und kostet unsere Armee zwei Jahre lang Geld."
+  "en": "Hold maneuvers where the other power can see them. For two years they raise our prestige, please our armed forces and cost our army money.",
+  "de": "Manöver abhalten, wo die andere Macht sie sehen kann. Zwei Jahre lang heben sie unser Prestige, erfreuen unsere Streitkräfte und kosten unsere Armee Geld."
  },
  "te_ecw_parade_desc": {
   "en": "We have held maneuvers where the other power could see them.",
   "de": "Wir haben Manöver abgehalten, wo die andere Macht sie sehen konnte."
+ },
+ "te_ecw_parade_soviet": {
+  "en": "Parade on Red Square",
+  "de": "Parade auf dem Roten Platz"
+ },
+ "te_ecw_parade_soviet_desc": {
+  "en": "Our newest weapons have crossed Red Square, for our own people and the foreign attachés to see.",
+  "de": "Unsere neuesten Waffen sind über den Roten Platz gerollt, vor den Augen unseres eigenen Volkes und der ausländischen Attachés."
  },
  "te_ecw_party_unsure": {
   "en": "A Softer Line",
