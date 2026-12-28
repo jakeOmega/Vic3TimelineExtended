@@ -80,6 +80,15 @@ class DiplomaticActionGroupsTest(unittest.TestCase):
                          "sort each new General action: a te_da_in_* template and te_da_in_general in "
                          "gui/00_te_diplomatic_actions.gui, or STAYS_GENERAL here")
 
+    def test_a_covert_operation_is_hidden_until_the_agency_opens(self):
+        parser = ParadoxFileParser()
+        text = (ACTIONS / "covert_operations.txt").read_text(encoding="utf-8-sig")
+        entries = parser.parse_object(parser.tokenize("{" + text + "}"))[0]
+        self.assertEqual(set(entries), set(self.keys["covert"]))
+        for name, (_op, body) in entries.items():
+            with self.subTest(action=name):
+                self.assertEqual(body["potential"][1].get("has_journal_entry"), ("=", "je_covert_warfare"))
+
     def test_both_menus_draw_every_group_once_general_last(self):
         for path in (OURS, RIGHT_CLICK):
             with self.subTest(file=path.name):

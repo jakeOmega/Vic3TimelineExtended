@@ -610,8 +610,10 @@ repealing the law, funding falls back to Professional. Switching the rule
 from early to late closes an entry opened early, which comes back when you
 reach a source.
 
-You launch operations from another country's diplomatic actions, listed as
-"Covert: ..." with the operation's name, which is also its name on your rows.
+You launch operations from the Covert Operations group of another country's
+diplomatic actions, which appears once the journal entry is active. Each is
+listed as "Covert: ..." with the operation's name, which is also its name on
+your rows.
 Everything else is on the Covert tab
 of the Military panel, which shows the journal entry's own panels: a change made
 in one shows in the other. The tab is grayed until the journal entry is active;

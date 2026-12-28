@@ -36,6 +36,11 @@
 # services. Launch only, like the Tradecraft unlocks. test_covert_tech_gates.py
 # holds the table and checks the tooltips and descriptions against it.
 #
+# HIDDEN UNTIL THE AGENCY OPENS: each potential takes the active journal entry
+# (owner, 2026-12-28), so an 1836 country's list has no twenty grey rows. No
+# operation can start without it: funding is set only there. The Covert tab
+# says what opens the entry.
+#
 # FRIENDS: good relations no longer refuse an operation. covert_is_friend
 # (covert_warfare_triggers.txt) is a cost, not a gate: each hostile launch
 # preview warns when the target is a friend and what a catch would cost at
@@ -125,6 +130,7 @@ covert_election_interference_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -318,6 +324,7 @@ covert_financial_subversion_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -505,6 +512,7 @@ covert_infrastructure_sabotage_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -680,6 +688,7 @@ covert_comms_disruption_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -870,6 +879,7 @@ covert_industrial_espionage_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -1050,6 +1060,7 @@ covert_military_espionage_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -1219,6 +1230,7 @@ covert_influence_campaign_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 		is_power_bloc_leader = yes
 	}
 
@@ -1412,6 +1424,7 @@ covert_ideological_subversion_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -1612,6 +1625,7 @@ covert_destabilization_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -1813,6 +1827,7 @@ covert_regime_change_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -2020,6 +2035,7 @@ covert_nuclear_sabotage_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -2227,6 +2243,7 @@ covert_space_espionage_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -2399,6 +2416,7 @@ covert_cultivate_assets_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -2585,6 +2603,7 @@ covert_secure_material_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 		has_game_rule = nuclear_weapons_enabled
 	}
 
@@ -2774,6 +2793,7 @@ covert_counterintel_support_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 	}
 
 	possible = {
@@ -2938,6 +2958,7 @@ covert_incite_autonomy_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 		sr_colonies_contested_enabled = yes
 	}
 
@@ -3132,6 +3153,7 @@ covert_sabotage_colony_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 		sr_colonies_contested_enabled = yes
 	}
 
@@ -3336,6 +3358,7 @@ covert_survey_defences_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 		sr_colonies_full_enabled = yes
 	}
 
@@ -3535,6 +3558,7 @@ covert_fund_org_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 		te_pa_on = yes
 	}
 
@@ -3721,6 +3745,7 @@ covert_undermine_org_action = {
 
 	potential = {
 		te_covert_warfare_on = yes
+		has_journal_entry = je_covert_warfare
 		te_pa_on = yes
 	}
 
