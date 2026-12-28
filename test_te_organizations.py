@@ -213,7 +213,7 @@ class WordsTest(unittest.TestCase):
         """te_io_name_pick: the region, 6 for the Arab League, 7 and 8 by circle, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in (1, 2, 3) for rg in range(1, 6)} | {100 * k + 10 for k in (1, 2, 3)}
-        want |= {306, 307, 308} | set(range(901, 908))
+        want |= {306, 307, 308} | set(range(901, 908)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -281,8 +281,11 @@ class PurposesTest(unittest.TestCase):
 
     def test_nothing_asks_for_its_first_purpose_alone(self):
         """te_io_k is the first; what a purpose does is asked by te_io_does, or a second one would do nothing."""
-        for name, text in (("values", VALUES), ("effects", EFFECTS), ("guis", SGUIS)):
-            self.assertEqual(re.findall(r"te_io_k [<>=]+ \d", text), [] if name != "effects" else ["te_io_k = 3"] * 2, name)
+        effects = EFFECTS
+        for name in ("te_io_name_pick", "te_io_name_parts", "te_io_name_build"):  # the first purpose names it
+            effects = effects.replace(block(EFFECTS, name), "")
+        for name, text in (("values", VALUES), ("effects", effects), ("guis", SGUIS)):
+            self.assertEqual(re.findall(r"te_io_k [<>=]+ \d", text), [], name)
 
     def test_each_purpose_and_continent_is_copied_from_the_picks(self):
         draft = block(EFFECTS, "te_io_draft")
@@ -307,6 +310,61 @@ class PurposesTest(unittest.TestCase):
         self.assertEqual(line({1, 2}), "Europe and the Americas")
         self.assertEqual(line({2, 4, 5}), "the Americas, Asia and Oceania")
         self.assertEqual(line({1, 2, 3, 4, 5}), "Europe, the Americas, Africa, Asia and Oceania")
+
+
+class NamesTest(unittest.TestCase):
+    """A name built from a form, a body and a place, and the emblem."""
+    PLACE = {"f": "France", "ns": "Paris", "nu": "French"}
+
+    def text(self, prefix, key, var):
+        """What a key says, for te_io_np and the rest as given."""
+        def custom(m):
+            name = m.group(1)
+            for trigger, picked in re.findall(r"trigger = \{ (.*?) \}\s+localization_key = (\w+)", block(CUSTOM, name)):
+                if all(var[v] == int(n) for v, n in re.findall(rf"var:te_io_{prefix}(\w+) \?= (\d+)", trigger)):
+                    return self.text(prefix, picked, var)
+            self.fail((name, var))
+        out = re.sub(r"\$(\w+)\$", lambda m: self.text(prefix, m.group(1), var), LOC[key])
+        out = re.sub(r"\[\w+\.GetCustom\('(\w+)'\)\]", custom, out)
+        out = re.sub(rf"\[[\w.]+\('te_io_{prefix}f'\)\.GetCountry\.GetAdjectiveNoFormatting\]", "French", out)
+        return re.sub(rf"\[[\w.]+\('te_io_{prefix}(\w+)'\)[\w.]+\]", lambda m: self.PLACE[m.group(1)], out)
+
+    def test_every_name_reads(self):
+        for prefix in ("", "ev_"):
+            say = lambda form, body, place, k=1, rg=1: self.text(
+                prefix, f"te_io_{prefix}nq_{form}", {"nb": body, "nl": place, "k": k, "rg": rg})
+            self.assertEqual(say(1, 2, 3, rg=3), "African Union")
+            self.assertEqual(say(1, 9, 2), "Paris Pact")
+            self.assertEqual(say(2, 1, 3), "Council of Europe")
+            self.assertEqual(say(2, 7, 5), "Commonwealth of Nations")
+            self.assertEqual(say(2, 3, 1), "League of France")
+            self.assertEqual(say(3, 4, 3, k=2), "European Economic Community")
+            self.assertEqual(say(4, 6, 3, rg=2), "Organization of American States")
+            for form in range(1, 5):
+                for body in range(1, 14):
+                    for place in range(1, 6):
+                        self.assertNotRegex(say(form, body, place), r"[\[$]|  ")
+
+    def test_a_notice_is_told_every_part(self):
+        told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
+        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu"})
+
+    def test_the_buttons_match_their_codes(self):
+        """Every form, body, place and emblem the window offers, and an art file for each emblem."""
+        ops = {int(n) for n in re.findall(r"onclick = \"\[ScriptedGui\.Execute\( GuiScope\.SetRoot\( GetPlayer\.MakeScope \)"
+                                          r"\.AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \) \)\.AddScope\( 'te_io_o', "
+                                          r"ScriptContainer\.MakeScope \)\.End \)", GUI)}
+        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *range(51, 67)})
+        emblem = GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")]
+        art = re.findall(r"texture = \"(gfx/[^\"]+)\"", emblem)
+        self.assertEqual(len(set(art)), 16)
+
+    @unittest.skipUnless((ROOT / "gfx/interface/icons").is_dir(), "checkout has no gfx/ (CI's main job)")
+    def test_every_emblem_has_its_art(self):
+        art = set(re.findall(r'texture = "(gfx/interface/icons/(?:un|luminaries)_icons/[^"]+)"', GUI))
+        self.assertEqual(len(art), 16)
+        for path in art:
+            self.assertTrue((ROOT / path).exists(), path)
 
 
 class RulesTest(unittest.TestCase):
