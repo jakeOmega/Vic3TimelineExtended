@@ -19,7 +19,7 @@ winner's answer, and each end with its months, Rooted and Consent.
 
 1. **The question.** `te_occ.1` comes within a month of the peace, and not during the war. "Bring them home" leaves everything as it is
    without the system.
-2. **The two entries.** Each has a bar, the six terms add up to the number Consent moves toward, and no line shows a raw key.
+2. **The two entries.** Each has a bar, the seven terms add up to the number Consent moves toward, and no line shows a raw key.
 3. **The occupied country can't start a play**, and a subject still can for independence.
 4. **The money.** The garrison, the levy and the aid show in both treasuries, and none is above 1% of the occupier's GDP a
    year, the levy apart.
@@ -28,8 +28,10 @@ winner's answer, and each end with its months, Rooted and Consent.
    Accept the New Laws then appears for the occupier, and Rooted climbs again from 15 less. An AI occupier presses it soon after
    Rooted reaches 0.
 6. **The ends.** Leave Now at 0, 45 and 80 Rooted (`set_variable = { name = te_occ_rooted value = 80 }`); a subject freed and
-   kept.
-7. **The breaks.** War between the two, a revolution on each side, the switch turned off mid-game: both entries and all five modifiers are
+   kept. **A failed one** after a real Regime Change offers the old constitution, and the laws it names are those from before the war
+   (two laws equal to the winner's would mean `te_occ_remember_laws` ran too late); with Rebellions on, keeping the government starts
+   a rebellion.
+7. **The breaks.** War between the two, a revolution on each side, the switch turned off mid-game: both entries and all its modifiers are
    gone within a month.
 8. **The AI.** In an unattended run, count the occupations each decade, the courses and the endings. Regime Change is rare, so none in
    thirty years is possible. All endings the same means the base in `te_occ_t_base` needs tuning.

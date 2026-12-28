@@ -728,7 +728,7 @@ NOT_A_ROW = {
     "country_admiral_rank_impact_mult": "Joint Exercises' own line",
     "country_military_goods_cost_mult": "Joint Exercises' own line",
     # A seat in an international organization (te_io_mod_*)
-    "unit_defense_mult": "Common Defense's own line, and the Organizations window",
+    "unit_experience_gain_mult": "Common Defense's own line, and the Organizations window",
     "country_diplomatic_play_maneuvers_add": "Common Defense's own line, and the Organizations window",
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
     "state_trade_capacity_mult": "Common Trade's own line, and the Organizations window",

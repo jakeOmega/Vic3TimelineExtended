@@ -48,6 +48,7 @@ te_reb.1 = {
 				te_reb_set_answer = { N = 0 }
 			}
 		}
+		custom_tooltip = te_pop_hint_tt
 	}
 
 	option = {

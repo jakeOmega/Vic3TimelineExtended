@@ -54,6 +54,10 @@ te_io_act_sgui = {
 				text = te_io_need_no_embargo
 				te_io_embargoed = no
 			}
+			custom_tooltip = {
+				text = te_io_need_door
+				scope:te_io_o.var:te_io_u_1 <= 4
+			}
 			te_io_btn_influence = yes
 			te_io_btn_idle = yes
 		}
@@ -62,6 +66,7 @@ te_io_act_sgui = {
 			trigger_if = {
 				limit = { scope:op > 4 }
 				te_io_btn_idle = yes
+				te_io_btn_may_move = yes
 			}
 			trigger_if = {
 				limit = { scope:op = 5 }
@@ -111,7 +116,7 @@ te_io_act_sgui = {
 			}
 			else_if = {
 				limit = { scope:op = 4 }
-				te_io_part = yes
+				te_io_leave = yes
 			}
 			else_if = {
 				limit = {
@@ -119,7 +124,7 @@ te_io_act_sgui = {
 				}
 				if = {
 					limit = { scope:op = 3 }
-					te_io_motion = { M = 1 }
+					te_io_ask_in = yes
 				}
 				else_if = {
 					limit = { scope:op = 5 }
@@ -161,6 +166,30 @@ te_io_row_sgui = {
 			scope:te_io_rw.var:te_io_ro ?= { te_io_idle = yes }
 		}
 		trigger_if = {
+			limit = {
+				scope:op = 1
+				scope:te_io_rw.var:te_io_ro ?= { var:te_io_u_1 >= 5 }
+			}
+			custom_tooltip = {
+				text = te_io_need_founder
+				scope:te_io_rw.var:te_io_ro ?= {
+					var:te_io_u_1 = 5
+					var:te_io_f = scope:te_io_c
+				}
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = te_io_need_proposer
+				scope:te_io_rw.var:te_io_ro ?= {
+					trigger_if = {
+						limit = { var:te_io_u_8 = 2 }
+						var:te_io_ld ?= { this = scope:te_io_c }
+					}
+				}
+			}
+		}
+		trigger_if = {
 			limit = { scope:op = 1 }
 			custom_tooltip = {
 				text = te_io_need_willing
@@ -198,7 +227,7 @@ te_io_row_sgui = {
 				}
 				if = {
 					limit = { scope:op = 1 }
-					te_io_motion = { M = 1 }
+					te_io_ask_in = yes
 				}
 				else_if = {
 					limit = { scope:op = 3 }
@@ -267,8 +296,8 @@ te_io_more_sgui = {
 	}
 }
 
-# The founding page's choices. op: 1 opens the page; 11 to 13 the purpose, 21 to
-# 25 who it is for.
+# The founding page's choices. op: 1 opens the page; 11 to 13 a purpose, 21 to
+# 25 who it is for, 31 to 35 a continent.
 te_io_pick_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -283,7 +312,8 @@ te_io_pick_sgui = {
 		if = {
 			limit = { exists = scope:op }
 			if = {
-				limit = { NOT = { has_variable = te_io_pk } }
+				limit = { te_io_pk_count = 0 }
+				set_variable = { name = te_io_pk_3 value = 1 }
 				set_variable = { name = te_io_pk value = 3 }
 				set_variable = { name = te_io_pb value = 1 }
 			}
@@ -293,7 +323,10 @@ te_io_pick_sgui = {
 				clear_variable_list = te_io_dx
 			}
 			if = {
-				limit = { scope:op > 20 }
+				limit = {
+					scope:op > 20
+					scope:op < 30
+				}
 				set_variable = {
 					name = te_io_pb
 					value = {
@@ -302,17 +335,105 @@ te_io_pick_sgui = {
 					}
 				}
 			}
+			if = {
+				limit = { scope:op = 11 }
+				te_io_pick_kind = { K = 1 }
+			}
 			else_if = {
-				limit = { scope:op > 10 }
-				set_variable = {
-					name = te_io_pk
-					value = {
-						value = scope:op
-						subtract = 10
+				limit = { scope:op = 12 }
+				te_io_pick_kind = { K = 2 }
+			}
+			else_if = {
+				limit = { scope:op = 13 }
+				te_io_pick_kind = { K = 3 }
+			}
+			else_if = {
+				limit = { scope:op = 31 }
+				te_io_pick_region = { R = 1 }
+			}
+			else_if = {
+				limit = { scope:op = 32 }
+				te_io_pick_region = { R = 2 }
+			}
+			else_if = {
+				limit = { scope:op = 33 }
+				te_io_pick_region = { R = 3 }
+			}
+			else_if = {
+				limit = { scope:op = 34 }
+				te_io_pick_region = { R = 4 }
+			}
+			else_if = {
+				limit = { scope:op = 35 }
+				te_io_pick_region = { R = 5 }
+			}
+			te_io_draft_show = yes
+		}
+	}
+}
+
+# A rule's button: op is the rule times ten plus the choice (te_io_effects.txt lists them),
+# te_io_o the founding page's draft, where it is picked, or an organization, where a member
+# moves it.
+te_io_rule_sgui = {
+	scope = country
+	saved_scopes = { op te_io_o te_io_c }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:op
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		trigger_if = {
+			limit = { NOT = { var:te_io_dr ?= scope:te_io_o } }
+			te_io_btn_member = yes
+			te_io_btn_idle = yes
+			te_io_btn_may_move = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:op
+				exists = scope:te_io_o
+			}
+			save_scope_value_as = {
+				name = te_io_rn
+				value = {
+					value = scope:op
+					divide = 10
+					floor = yes
+				}
+			}
+			save_scope_value_as = {
+				name = te_io_rc
+				value = {
+					value = scope:op
+					subtract = {
+						value = scope:te_io_rn
+						multiply = 10
 					}
 				}
 			}
-			te_io_draft_show = yes
+			if = {
+				limit = { var:te_io_dr ?= scope:te_io_o }
+				te_io_rule_put = { P = p }
+				te_io_draft_show = yes
+			}
+			else_if = {
+				limit = {
+					scope:te_io_o = { te_io_idle = yes }
+				}
+				save_scope_as = te_io_c
+				save_scope_as = te_io_mover
+				save_scope_as = te_io_subj
+				te_io_rule_move = yes
+				root = { te_io_window = yes }
+			}
 		}
 	}
 }
@@ -407,6 +528,7 @@ te_io_found_sgui = {
 				clear_variable_list = te_io_dx
 			}
 			set_variable = { name = te_io_vo value = scope:te_io_o }
+			te_io_picks_forget = yes
 			te_io_activate = yes
 			root = { te_io_window = yes }
 		}

@@ -1889,7 +1889,7 @@ my_dangerous_sgui = {
 
 ## This Mod's GUI Files
 
-Currently 78 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 49 additive files (marked below):
+Currently 79 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 50 additive files (marked below):
 
 | File | Vanilla Panel | Purpose of Override |
 |---|---|---|
@@ -1955,6 +1955,7 @@ Currently 78 GUI files at the top of `gui/`: 29 full-file replacements of vanill
 | `te_pa_tab.gui` | (additive, type library) | The Private Actors tab's panels: the overview, the petition box, Standing Orders, the roster (a datamodel of the country's `te_pa_rows`, a row a firm on one line with an arrow to its page, or a card a firm), Politics, Abroad, What Our Firms Want, the ledger (of `te_pa_ledger_view`), the Help page's body (How Private Actors Work) and `te_pa_tab_body`, the window's Private Actors tab. Its header is the library's contract |
 | `te_pa_widgets.gui` | (additive, type library) | The Private Actors GUI library's shared templates (`te_pa_fontsize_*`) and the small types more than one of its files draws (the panel, headings, lines, cells, the cross-link arrows, the action buttons, a page's figure cells, meters, bars and marks, the drop-down); its header maps the library's seven files |
 | `te_pa_window.gui` | (additive, type library) | The Private Actors window (`te_pa_actor_popup`, which `te_popups.gui` instances: the firms at the left, a firm's page at the right) and a firm's page section by section (`te_pa_page_*`) |
+| `te_popup_settings.gui` | (additive types file) | The Popups window (`te_popup_settings_popup`, `te_popup = popup_settings`): a row for each kind of event the player can have as its popup, a notification or nothing, and the button beside Map Room that opens it. `docs/systems/mod_systems/popup_settings.md` |
 | `te_popups.gui` | (additive, scripted widget) | The mod's centred popups: one root, `te_popups`, on the popups layer, holding each picker's popup (the Space Race's colony target first) and each history chart's full-screen viewer (`te_chart_popups`, generated), shown on the client-side `te_popup` key. Registered in `gui/scripted_widgets/te_systems_window.txt`; see the popups paragraph under [Creating Standalone Panels](#creating-standalone-panels) |
 | `te_seabed_widgets.gui` | (additive, type library) | The Seabed tab's panels (Global Commons): the overview, the seabed policy buttons, the basins table, the Help page's body (How Seabed Licenses Work) and `te_seabed_tab_body`, the window's Seabed tab |
 | `te_state_panel_widgets.gui` | (additive, type library) | State-view types: the mod's tile (`te_state_tile`) and its two columns of tiles on the Overview (`te_state_tiles`), aligned label/value rows, headroom bars, the tourism card, the Grand Monument card (only where one stands; it instances the journal entry's `gm_row_status`), the Private Actors card (`te_state_pa_card`, only where the state holds a firm's holding) |

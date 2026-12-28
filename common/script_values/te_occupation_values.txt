@@ -63,6 +63,19 @@ te_occ_t_course = {
 		add = te_occ_rebuild_points
 	}
 }
+te_occ_cooperate_points = 10
+te_occ_obstruct_points = -15
+te_occ_t_stance = {
+	value = 0
+	if = {
+		limit = { te_occ_cooperates = yes }
+		add = te_occ_cooperate_points
+	}
+	else_if = {
+		limit = { te_occ_obstructs = yes }
+		add = te_occ_obstruct_points
+	}
+}
 te_occ_day_points = 10
 te_occ_t_day = {
 	value = 0
@@ -109,6 +122,7 @@ te_occ_target = {
 	value = te_occ_t_base
 	add = te_occ_t_standing
 	add = te_occ_t_course
+	add = te_occ_t_stance
 	add = te_occ_t_day
 	add = te_occ_t_war
 	add = te_occ_t_years
@@ -135,14 +149,35 @@ te_occ_rooted_now = {
 		value = var:te_occ_rooted
 	}
 }
-# A month's step: Consent / 30 while the settlement holds.
+# A month's step: Consent / 30 while the settlement holds, a quarter more under Cooperate,
+# less what a rebellion there takes.
 te_occ_rooted_step = {
 	value = te_occ_consent_now
 	divide = 30
 	if = {
+		limit = { te_occ_cooperates = yes }
+		multiply = 1.25
+	}
+	subtract = te_occ_rebels_take
+	if = {
 		limit = { te_occ_settlement_holds = no }
 		value = -4
 	}
+}
+# The ground its strongest rebellion holds, and the Rooted that takes each month: 1 at 25.
+te_occ_rebels_held = {
+	value = 0
+	ordered_scope_state = {
+		limit = { te_reb_is_seat = yes }
+		order_by = var:te_reb_held
+		max = 1
+		check_range_bounds = no
+		add = var:te_reb_held
+	}
+}
+te_occ_rebels_take = {
+	value = te_occ_rebels_held
+	divide = 25
 }
 # What an occupier that accepts changed laws gives up.
 te_occ_accept_cost = 15
@@ -181,6 +216,10 @@ te_occ_garrison_pay = {
 	}
 	divide = 100
 	multiply = te_occ_month_gdp
+	if = {
+		limit = { te_occ_obstructs = yes }
+		multiply = te_occ_obstruct_cost
+	}
 	max = te_occ_pay_cap
 }
 te_occ_punish_pay = {
@@ -202,7 +241,13 @@ te_occ_people_held = {
 			var:te_occ_power ?= scope:te_occ_v_holder
 			te_occ_stands = yes
 		}
-		add = total_population
+		add = {
+			value = total_population
+			if = {
+				limit = { te_occ_obstructs = yes }
+				multiply = te_occ_obstruct_cost
+			}
+		}
 	}
 }
 te_occ_burden_now = {
@@ -268,6 +313,13 @@ te_occ_focus_t_course = {
 		add = var:te_occ_focus.te_occ_t_course
 	}
 }
+te_occ_focus_t_stance = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_t_stance
+	}
+}
 te_occ_focus_t_day = {
 	value = 0
 	if = {
@@ -309,6 +361,39 @@ te_occ_notice_months = 12
 te_occ_longest_months = 120
 # The month in which a day is named if none has been.
 te_occ_latest_day = 108
+# Obstruct: the garrison's money and the authority x this, and this much off the longest stay
+# each month.
+te_occ_obstruct_cost = 1.5
+te_occ_wear = 0.5
+te_occ_months_worn = {
+	value = te_occ_months_now
+	if = {
+		limit = { has_variable = te_occ_worn }
+		add = var:te_occ_worn
+	}
+}
+te_occ_war_law_days = 120
+# The ground a rebellion starts with when the occupier leaves a government nobody defends.
+te_occ_rising_held = 40
+
+# ---- Rebellions (te_rebellion_values.txt) ----
+# Soldiers of the occupier's army that fight rebels in the occupied country: a quarter of it,
+# shared out over the countries it occupies. SCOPE: an occupied country.
+te_occ_helpers = {
+	value = 0
+	if = {
+		limit = { te_occ_stands = yes }
+		add = var:te_occ_power.te_occ_army_share
+	}
+}
+te_occ_army_share = {
+	value = army_size
+	multiply = 0.25
+	divide = {
+		value = te_occ_lands
+		min = 1
+	}
+}
 te_occ_too_short = 6
 te_occ_due_days = 1825
 te_occ_course_days = 180

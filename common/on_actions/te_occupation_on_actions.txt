@@ -11,6 +11,10 @@ on_monthly_pulse_country = {
 te_occ_monthly_country = {
 	effect = {
 		if = {
+			limit = { is_at_war = yes }
+			te_occ_remember_laws = yes
+		}
+		if = {
 			limit = { has_variable = te_occ_due }
 			te_occ_ask_winner = yes
 		}

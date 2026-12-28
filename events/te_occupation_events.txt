@@ -63,7 +63,10 @@ te_occ.1 = {
 		custom_tooltip = te_occ.1.b_tt
 		hidden_effect = {
 			debug_log = "TE_OCC: [THIS.GetCountry.GetNameNoFormatting] goes home date=[TimeKeeper.GetCurrentDate.GetString]"
-			scope:te_occ_l = { remove_variable = te_occ_new_bitter }
+			scope:te_occ_l = {
+				remove_variable = te_occ_new_bitter
+				te_occ_drop_old_laws = yes
+			}
 		}
 	}
 }
@@ -185,11 +188,19 @@ te_occ.4 = {
 
 	immediate = {
 		var:te_occ_ended_by ?= { save_scope_as = te_occ_p }
+		if = {
+			limit = { te_occ_old_order_waits = yes }
+			var:te_occ_back_rule = { save_scope_as = te_occ_r }
+			var:te_occ_back_vote = { save_scope_as = te_occ_v }
+		}
 	}
 
 	option = {
 		name = te_occ.4.a
 		default_option = yes
+		trigger = {
+			NOT = { var:te_occ_result ?= 1 }
+		}
 		if = {
 			limit = { var:te_occ_result ?= 3 }
 			add_modifier = {
@@ -218,17 +229,56 @@ te_occ.4 = {
 				}
 			}
 		}
-		else = {
-			add_modifier = {
-				name = te_occ_order_falls_modifier
-				days = long_modifier_time
+	}
+
+	# It failed. The government stays, and those who won't have it take up arms.
+	option = {
+		name = te_occ.4.b
+		default_option = yes
+		trigger = {
+			var:te_occ_result ?= 1
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { government_legitimacy >= 50 }
+				add = 1
 			}
-			if = {
-				limit = { exists = scope:te_occ_p }
-				change_relations = {
-					country = scope:te_occ_p
-					value = -30
-				}
+		}
+		add_modifier = {
+			name = te_occ_order_falls_modifier
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = scope:te_occ_p }
+			change_relations = {
+				country = scope:te_occ_p
+				value = -10
+			}
+		}
+		if = {
+			limit = { te_occ_has_risers = yes }
+			custom_tooltip = te_occ_opponents_rise_tt
+			hidden_effect = { trigger_event = { id = te_occ.6 } }
+		}
+	}
+
+	# It failed, and the old regime comes back.
+	option = {
+		name = te_occ.4.c
+		trigger = {
+			var:te_occ_result ?= 1
+			te_occ_old_order_waits = yes
+		}
+		ai_chance = {
+			base = 2
+		}
+		te_occ_old_order_returns = yes
+		if = {
+			limit = { exists = scope:te_occ_p }
+			change_relations = {
+				country = scope:te_occ_p
+				value = -50
 			}
 		}
 	}
@@ -328,6 +378,20 @@ te_occ.5 = {
 				scope:te_occ_l = { is_direct_subject_of = ROOT }
 			}
 			scope:te_occ_l = { add_liberty_desire = 20 }
+		}
+	}
+}
+
+# Hidden, from te_occ.4: the opponents rise. In an event of its own, since an option's tooltip
+# walks its effects and a rebellion's start reads what it has just written.
+te_occ.6 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_occ_has_risers = yes }
+			te_occ_opponents_rise = yes
 		}
 	}
 }
