@@ -1034,9 +1034,9 @@ te_io_row_forecast_fill = {
 	scope:te_io_pl = { save_scope_as = te_io_mover }
 	te_io_forecast = yes
 	scope:te_io_rw = {
-		set_variable = { name = te_io_fy value = scope:te_io_o.var:te_io_fy }  # REVIEWED 2026-12-28 (tooltip_walk): no button previews its effect; set just above
-		set_variable = { name = te_io_fn value = scope:te_io_o.var:te_io_fn }  # REVIEWED 2026-12-28 (tooltip_walk): no button previews its effect; set just above
-		set_variable = { name = te_io_fz value = scope:te_io_o.var:te_io_fz }  # REVIEWED 2026-12-28 (tooltip_walk): no button previews its effect; set just above
+		set_variable = { name = te_io_fy value = scope:te_io_o.var:te_io_fy }
+		set_variable = { name = te_io_fn value = scope:te_io_o.var:te_io_fn }
+		set_variable = { name = te_io_fz value = scope:te_io_o.var:te_io_fz }
 	}
 	scope:te_io_o = {
 		set_variable = { name = te_io_mt value = 0 }
