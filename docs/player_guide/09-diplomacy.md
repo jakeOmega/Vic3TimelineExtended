@@ -738,7 +738,8 @@ at its rivals: one it shares with you draws it in, and one already in the group
 keeps it out. An outsider to the circle can still apply, but the members are
 much less likely to have it. Two countries can't join the same organization
 while one has an embargo on the other. If the embargo comes later, an AI member
-under it soon leaves.
+under it soon leaves. An organization's page lists the members an embargo stands
+between you and.
 
 **Rules.** On the founding page you also pick the rules, which the members can
 later change by a vote. Until you choose otherwise, an organization works as
@@ -754,11 +755,17 @@ described below.
 | Attacking a member | Nothing, the seat, infamy, or both |
 | Leaving | Free, or a loss of relations, then infamy too |
 | Who proposes | Any member, or the one with the most prestige |
+| Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
 
 Strict rules cost you members. A country with little say under your weighting is
 much less willing to join, and so is one facing a high price for staying out or
-leaving. An organization for your part of the world that answers only once home
+leaving. Admission works both ways: a country is readier to join if the rule can
+keep out countries it dislikes, and less ready if an open door lets them in. An organization for your part of the world that answers only once home
 soil is occupied doesn't answer for a member's distant colonies.
+
+Subjects that come in with their overlord get the bonus but no vote. The overlord
+pays 5 influence for each, doubled for a major power and four times for a great
+one, and they leave when it does.
 
 **Name and emblem.** The page suggests a name. To build your own, pick a form (the
 buttons show the name each gives), a body such as Union or League, and a place:

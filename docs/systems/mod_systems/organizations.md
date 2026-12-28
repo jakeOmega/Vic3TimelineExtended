@@ -67,8 +67,8 @@ a bonus.
 
 ## Rules
 
-The founder picks eight rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_8`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_8`,
+The founder picks nine rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
+An organization holds them as `te_io_u_1` to `te_io_u_9`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_9`,
 and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
 gets the defaults, which are what it always did (`te_io_rules_fill`).
 
@@ -82,9 +82,19 @@ gets the defaults, which are what it always did (`te_io_rules_fill`).
 | 6 Attacking a member | Nothing, **the seat**, infamy (5 a charter level), both |
 | 7 Leaving | Free, **10 relations with each member**, 5 infamy too |
 | 8 Who proposes | **Any member**, the one with the most prestige |
+| 9 Subjects | None, **those with their own foreign policy** (dominions, protectorates, tributaries), any, any and a member's come in with it |
 
 - **What a rule does to who wants in** is one part of the stance (`te_io_st_terms`), 0 under the defaults. Weight counts most: a
   country with next to no say loses 40, one with more than an even share gains up to 10 (`te_io_say`).
+- **Admission counts by whom it lets in** (the owner, 2026-12-28). For each country it dislikes (relations of -20 or worse) that the
+  organization is for and hasn't got, four at most (`te_io_unwelcome`), an open door takes 5, two votes for each against gives 3, and
+  "every member", closed, or the founder's own invitation gives 5 (`te_io_door`). A majority is 0, so the usual rules cost no look at the
+  whole world. AI members vote on a new rule 1 by the difference.
+- **Subjects that come in with their overlord** (rule 9, `te_io_brought`, read from the overlord's seat and never stored) have the bonus, no
+  vote, no motion and no price: the overlord pays 5 influence each, times its rank's multiple. They stand in `te_io_m` and are counted
+  in `te_io_sn`, not in `te_io_n`, so an empire makes a defense no dearer and a council no stronger. `te_io_bring` seats them whenever the
+  members are counted, `te_io_seat_empty` takes them out with the overlord, and one that is freed keeps its seat with a vote. Being members,
+  they are defended. Ask `te_io_may_sit` who may sit, not `te_io_can_act`, wherever there is an organization.
 - **Votes for each vote against** are kept as `te_io_mx` with the motion (`te_io_mul_for`): 1, 2 or 1,000 for "every member".
 - **The later calls** (rule 4). A play's demands can't be read the day it opens, so `te_io_events.6` asks again a day later, and
   the month's pulse after that, while the war lasts. Each organization calls once an attack (`te_io_pc`). Home soil is an
@@ -170,6 +180,9 @@ great powers aren't asked, since that system sorts them into sides itself.
   beside those already seated is below 0, since the draft weighed the founder alone; for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+- **Each reason is a value of its own** (`te_io_why_*`) that `te_io_row` keeps where it isn't 0, and the hover has a line for each, naming
+  the countries behind it (`te_io_why_names`; the owner found the five totals vague, 2026-12-28). A new reason goes in one of the sums
+  `te_io_st_need`, `te_io_st_against` or `te_io_st_terms`, in the row, and in `te_io_why_all` with its words; the test holds them together.
 - **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
   Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
   on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
@@ -236,7 +249,7 @@ te_io_join = yes	# and so on for each member but the founder
 te_io_activate = yes	# last: it writes the founding members down and opens the organization
 ```
 
-- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_8` on it beside the rest, for example
+- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_9` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
 - **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a
   motion that a player moves and the members carry, and a player's own wish. Who leaves and returns is held no more. A
@@ -262,6 +275,6 @@ The founding page lists every willing country, each asked unless the player leav
 `te_io_dx` until another purpose or circle is picked), then up to eighteen that it is for but that wouldn't come, whose hover
 says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
-as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. Notices and events
+as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events
 can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the two events stay open
 while other notices overwrite those, so they name countries (saved scopes) and the purpose, not the organization.

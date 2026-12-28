@@ -47,8 +47,8 @@ te_io_act_sgui = {
 				te_io_outsider = yes
 			}
 			custom_tooltip = {
-				text = te_io_need_sovereign
-				te_io_can_act = yes
+				text = te_io_need_may_sit
+				te_io_may_sit = yes
 			}
 			custom_tooltip = {
 				text = te_io_need_no_embargo
@@ -63,6 +63,7 @@ te_io_act_sgui = {
 		}
 		trigger_else = {
 			te_io_btn_member = yes
+			te_io_btn_own_seat = yes
 			trigger_if = {
 				limit = { scope:op > 4 }
 				te_io_btn_idle = yes
@@ -165,6 +166,12 @@ te_io_row_sgui = {
 			text = te_io_need_idle
 			scope:te_io_rw.var:te_io_ro ?= { te_io_idle = yes }
 		}
+		custom_tooltip = {
+			text = te_io_need_own_seat
+			scope:te_io_rw.var:te_io_ro ?= {
+				NOT = { te_io_sits_under = { C = te_io_c } }
+			}
+		}
 		trigger_if = {
 			limit = {
 				scope:op = 1
@@ -207,6 +214,10 @@ te_io_row_sgui = {
 			custom_tooltip = {
 				text = te_io_need_other
 				NOT = { this = scope:te_io_rw.var:te_io_rx }
+			}
+			custom_tooltip = {
+				text = te_io_need_its_seat
+				scope:te_io_rw = { NOT = { has_variable = te_io_rb } }
 			}
 		}
 	}
@@ -465,6 +476,7 @@ te_io_rule_sgui = {
 		trigger_if = {
 			limit = { NOT = { var:te_io_dr ?= scope:te_io_o } }
 			te_io_btn_member = yes
+			te_io_btn_own_seat = yes
 			te_io_btn_idle = yes
 			te_io_btn_may_move = yes
 		}
@@ -567,6 +579,10 @@ te_io_found_sgui = {
 		custom_tooltip = {
 			text = te_io_need_sovereign
 			te_io_can_act = yes
+		}
+		custom_tooltip = {
+			text = te_io_need_may_sit
+			te_io_may_sit = yes
 		}
 		custom_tooltip = {
 			text = te_io_need_tech
