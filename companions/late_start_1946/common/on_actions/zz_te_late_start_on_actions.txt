@@ -21,6 +21,7 @@ on_monthly_pulse = {
 		te_late_start_old_age
 		te_late_start_flu_may_come
 		te_late_start_soviet_war_law
+		te_late_start_party_rule_ends
 		te_ls_germany_monthly
 	}
 }
@@ -52,6 +53,72 @@ te_late_start_soviet_war_law = {
 	effect = {
 		set_global_variable = { name = te_late_start_total_war_over value = 1 }
 		c:RUS ?= { debug_log = "TE_LATE_START the Soviet Union no longer has Total War, infamy=[THIS.GetCountry.GetInfamy|1] date=[TimeKeeper.GetCurrentDate.GetString]" }
+	}
+}
+
+# In a Communist one-party state the party fills every post. The game draws an interest group's next leader from everybody:
+# in the owner's game of December 27, 2026 an Anarchist led the Soviet unions by 1951, and the AI enacted Anarchy for him. Now
+# most are Vanguardists, and about one in seven a Communist who would open the vote to all workers. Not before February
+# 1946: the leaders of the tables are in place by then. The church and the old gentry choose their own.
+# Root: the character
+on_new_interest_group_leader = {
+	on_actions = {
+		te_late_start_party_appoints
+	}
+}
+
+te_late_start_party_appoints = {
+	trigger = {
+		game_date >= 1946.2.1
+		NOT = { has_variable = te_late_start_own_views }
+		NOT = { has_ideology = ideology:ideology_vanguardist }
+		owner ?= { te_late_start_party_state = yes }
+		interest_group ?= {
+			NOR = {
+				is_interest_group_type = ig_devout
+				is_interest_group_type = ig_landowners
+			}
+		}
+	}
+	effect = {
+		random_list = {
+			85 = { set_ideology = ideology:ideology_vanguardist }
+			15 = { set_ideology = ideology:ideology_communist_leader }
+		}
+		debug_log = "TE_LATE_START party appoints [THIS.GetCharacter.GetFullNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Dates the end of single-party rule and of the planned economy in the five council republics of 1946, once each
+te_late_start_party_rule_ends = {
+	effect = {
+		every_country = {
+			limit = {
+				OR = {
+					c:RUS ?= this
+					c:YUG ?= this
+					c:PCN ?= this
+					c:MGL ?= this
+					c:ALB ?= this
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = te_late_start_left_party_rule }
+					NOT = { has_law_or_variant = law_type:law_single_party_state }
+				}
+				set_variable = te_late_start_left_party_rule
+				debug_log = "TE_LATE_START single-party rule ended in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = te_late_start_left_the_plan }
+					has_law_or_variant = law_type:law_cooperative_ownership
+				}
+				set_variable = te_late_start_left_the_plan
+				debug_log = "TE_LATE_START Cooperative Ownership in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 	}
 }
 

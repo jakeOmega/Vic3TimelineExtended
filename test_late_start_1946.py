@@ -1470,6 +1470,50 @@ class ScriptTest(unittest.TestCase):
                 self.assertTrue("color = " in outcome or "hidden" in outcome, f"{name}: {outcome[:80]}")
 
 
+class PartyRuleTest(unittest.TestCase):
+    """Communist parties in power want to rule alone (docs/nations_method.md, "Communist parties in power")."""
+
+    COOPERATIVES = "law_cooperative_ownership"
+
+    @staticmethod
+    def leaders() -> list[dict[str, str]]:
+        found = []
+        for name in ("europe", "east_asia"):
+            with (MOD / f"data/leaders/{name}.csv").open(encoding="utf-8", newline="") as table:
+                found += csv.DictReader(table)
+        return found
+
+    def test_the_heads_of_ruling_parties_want_single_party_rule(self):
+        leaders = self.leaders()
+        self.assertEqual([], [r["last"] for r in leaders if r["tag"] == "RUS" and r["ideology"] == "communist_leader"])
+        party = {"RUS", "YUG", "ALB", "MGL", "PCN"}
+        rulers = {r["tag"]: r["ideology"] for r in leaders if r["tag"] in party and "ruler" in r["roles"].split(";")}
+        self.assertEqual({tag: "vanguardist" for tag in party}, rulers)
+
+    def test_vanilla_still_has_the_views_this_rests_on(self):
+        ideologies = json.loads((REPO / "vanilla_parsed/common/ideologies.json").read_text(encoding="utf-8"))
+        power = {name: ideologies[f"ideology_{name}"][1]["lawgroup_distribution_of_power"][1]
+                 for name in ("communist_leader", "vanguardist")}
+        self.assertEqual("disapprove", power["communist_leader"]["law_single_party_state"][1])
+        self.assertEqual("strongly_approve", power["vanguardist"]["law_single_party_state"][1])
+
+    def test_the_veto_replaces_no_other(self):
+        """INJECT would take the place of an ai_will_do that vanilla or the main mod has."""
+        laws = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))
+        self.assertNotIn("ai_will_do", laws[self.COOPERATIVES][1])
+        for path in (REPO / "common/laws").glob("*.txt"):
+            held = re.search(rf"^(?:\w+:)?{self.COOPERATIVES} = \{{.*?^\}}", path.read_text(encoding="utf-8-sig"), re.S | re.M)
+            self.assertNotIn("ai_will_do", held[0] if held else "", path.name)
+
+    def test_an_heir_keeps_his_own_views(self):
+        """The party's rule for new leaders runs as he takes the group, so the mark comes first."""
+        effects = (MOD / "common/scripted_effects/te_ecw_fifties_effects.txt").read_text(encoding="utf-8-sig")
+        seat = effects.split("te_ecw_seat_heir = {")[1].split("\n}")[0]
+        self.assertLess(seat.index("set_variable = te_late_start_own_views"), seat.index("set_as_interest_group_leader = yes"))
+        actions = (MOD / "common/on_actions/zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("NOT = { has_variable = te_late_start_own_views }", actions.split("\nte_late_start_party_appoints = {")[1].split("\n}")[0])
+
+
 class NationsTest(unittest.TestCase):
     """What a country starts with follows from its row, and each mistake in a row is reported."""
 

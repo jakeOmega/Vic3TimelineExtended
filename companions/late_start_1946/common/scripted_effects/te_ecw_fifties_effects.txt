@@ -396,6 +396,8 @@ te_ecw_seat_heir = {
 	create_character = {
 		template = $WHO$
 		on_created = {
+			# He keeps the ideology of his template (te_late_start_party_appoints)
+			set_variable = te_late_start_own_views
 			set_as_interest_group_leader = yes
 			set_character_as_ruler = yes
 		}
