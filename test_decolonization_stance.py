@@ -581,6 +581,20 @@ class PrestigeShareTest(unittest.TestCase):
         self.assertRegex(total, r"every_country = \{\s*limit = \{ country_rank >= rank_value:great_power \}\s*add = prestige\s*\}")
         self.assertIn("min = 1", total)
 
+    def test_the_first_countrys_prestige(self):
+        """The bar's prestige term (owner, 2026-12-28) divides by it, so it is
+        taken once a month. Before the first pulse the share is a half, where
+        the term is 0 (the top-bar alert reads it every frame)."""
+        body = _block(_read(ON_ACTIONS), "decol_gp_prestige_on_action", prefix=r"^")
+        self.assertIn("set_global_variable = { name = decol_top_prestige value = decol_top_prestige_now }", body)
+        top = _block(_read(VALUES), "decol_top_prestige_now", prefix=r"^")
+        self.assertRegex(top, r"ordered_country = \{\s*order_by = prestige\s*max = 1\s*check_range_bounds = no\s*add = prestige\s*\}")
+        self.assertIn("min = 1", top)
+        values = _read(_path("common", "script_values", "colonial_empire_values.txt"))
+        share = _block(values, "colonial_prestige_share", prefix=r"^")
+        self.assertRegex(share, r"if = \{\s*limit = \{ has_global_variable = decol_top_prestige \}\s*"
+                                r"divide = global_var:decol_top_prestige\s*\}\s*else = \{\s*value = 0\.5\s*\}")
+
     def test_the_lines_figure(self):
         share = _block(_read(VALUES), "decol_stance_disp_gp_share", prefix=r"^")
         self.assertRegex(share.strip(), r"^value = -1\s*if = \{\s*limit = \{ country_rank >= rank_value:great_power \}")

@@ -3,7 +3,7 @@
 Once the Decolonization technology is researched, holding colonies stops being
 free. A country with overseas colonies or colonial subjects gets the Colonial
 Empire journal entry, whose Colonial Stability bar drifts downward unless your
-rank, laws and programs hold it up. You can spend money, authority and
+prestige, laws and programs hold it up. You can spend money, authority and
 bureaucracy to slow the drift, integrate colonies into the nation, or let them
 go on your own terms before they break away. The Decolonization game rule
 controls the system; with it off, the journal entry and its events never appear,
@@ -72,9 +72,9 @@ if they leave, by the base game's secessions. Heritage traits are narrow, so a
 people you share one with doesn't make a state a colony: Ireland under Britain,
 Iceland under Denmark, Ryukyu under Japan, or a country's own islands.
 
-A great power with a few well-integrated colonies and little international
-opposition can hold on; a smaller empire condemned by the big powers usually
-can't. Two era 9 technologies, Knowledge Economy and Globalization, add −0.75
+The country with the most prestige in the world can usually hold on. One with
+less than half its prestige loses stability for that alone, and a weak power
+almost always loses its empire in the end. Two era 9 technologies, Knowledge Economy and Globalization, add −0.75
 and −1.5 a month to the drift, so holding on gets harder as the game goes on.
 Six other era 9 technologies make the colonial programs stronger, so an empire
 that pays for all three at level 3 can still hold on (see
@@ -135,7 +135,7 @@ Every section starts open:
 | Section | Starts | Shows |
 |---|---|---|
 | Colonial Holdings | Open | Your wars of independence, your territories and your colonial subjects, with buttons beside each, then Planned Full Decolonization (see below). |
-| Why Stability Is Moving | Open | A bar for each term that moves the bar: red to the left of the center line for a drain, green to the right for a gain, each on its own scale. Then Base decline, Monthly limit and Projected change. Hover a row for what it holds and its bar's scale. Below them, Acceptance by State lists the states behind the Colonial Acceptance row. |
+| Why Stability Is Moving | Open | A bar for each term that moves the bar: red to the left of the center line for a drain, green to the right for a gain, each on its own scale. Then Monthly limit and Projected change. Hover a row for what it holds and its bar's scale. Below them, Acceptance by State lists the states behind the Colonial Acceptance row. |
 | International Pressure | Open | Every great power that condemns or supports you, with its share of great-power prestige and what it does to your stability a month (hover a row for its prestige), then any escalation in force. |
 | Colonial Programs | Open | The three programs, each with its level out of 3, what it adds a month, and a minus and a plus button to lower or raise it. Hover a row for its costs. |
 | Our Stance on Colonialism | Open | Your [stance](#great-power-stances-on-colonialism), whether it is in force, your share of great-power prestige, when it can next change, and the Condemn, Stay Neutral and Support buttons. |
@@ -180,9 +180,9 @@ release.
 ### Colonial stability bands
 
 The Colonial Stability bar runs from 0 to 100 and starts at 50. Once a month it
-moves by the sum of everything acting on it, but never by more than 1.5 up or
-down, so crossing the whole bar takes at least five and a half years. Where the bar sits
-puts you in one of five bands. Each band applies a modifier to the journal
+moves by the sum of everything acting on it, but never by more than 1 up or
+down, so crossing the whole bar takes over eight years. Where the bar sits puts
+you in one of five bands. Each band applies a modifier to the journal
 entry, which follows the bar into a new band within a few days, and the lower
 three also raise your colonial subjects' liberty desire.
 
@@ -203,10 +203,9 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 
 | Row | What it contains |
 |---|---|
-| Base decline | −0.5 a month, always. |
 | Laws and events | Your Colonization, Minority Rights, Citizenship, Distribution of Power, State Power, Free Speech and Internal Security laws; Knowledge Economy and Globalization; event modifiers such as Positive Colonial Development (+1 a month) and Colonial Crisis (−1 a month) while they last. |
 | Interest Groups | Powerful Landowners +0.3 and Armed Forces +0.2; powerful Intelligentsia −0.4 and Trade Unions −0.3. |
-| Rank | +0.3 as a great power, −0.5 as anything else. |
+| Prestige | Your prestige against that of the country with the most: +2 a month if that is you, nothing at half of it, −2 with next to none, and in proportion between. |
 | Programs | Whatever your running colonial programs are worth. |
 | War and Turmoil | −0.5 while at war, a further −0.5 for each war of independence (−0.25 once its accords are signed), −1 during a revolution, and a penalty that grows with national turmoil. |
 | Overlord support | Up to +0.5 from your overlord's Support Colonial Empire, and −0.2 for each subject's empire you support (see [Freeing colonial subjects](#freeing-colonial-subjects)). |
@@ -214,15 +213,15 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | World campaigns | Countries that spend Soft Power on a World Campaign against colonialism drain every empire alike, and those that defend it add to it, at most 0.75 a month either way (see [Soft Power](11-influence.md#soft-power)). |
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
-| Colonial Acceptance | −0.4 for each colony with a severely unaccepted population, +0.5 for each overseas state where everyone is well accepted. |
-| Monthly limit | What the ±1.5 cap removed, if anything. |
+| Colonial Acceptance | Up to −0.4 for each colony, by how many severely unaccepted people it has (the full −0.4 from a million up), +0.5 for each overseas state where everyone is well accepted. |
+| Monthly limit | What the ±1 cap removed, if anything. |
 
 Under the rows, Acceptance by State shows which states make up the Colonial
 Acceptance row: how many lower stability and how many raise it, then a row for
 each with its least accepted people, their acceptance and its effect a month.
 The least accepted come first, and Show More lists those past the first eight.
-A colony lowers stability while any of its people is accepted below 20, however
-few they are; hover the row for how many. An overseas state raises it once
+A colony lowers stability by how many of its people are accepted below 20; hover
+the row for the number. One with only a few thousand of them isn't listed. An overseas state raises it once
 everyone there is accepted at 60 or more. States between the two aren't listed.
 
 Colonial Exploitation and Colonial Resettlement raise the bar; No Colonial

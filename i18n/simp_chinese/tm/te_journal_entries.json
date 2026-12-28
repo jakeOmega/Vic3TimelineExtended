@@ -935,14 +935,6 @@
   "en": "#header Private actors#!\\nUnder the Private Actors rule, read each quarter. National organizations whose people's homeland takes in a colony drain stability by their stage and strength, at most #v 1#! a month together. Organizations whose cause backs the empire, and firms based in a colony, add to it by strength and Market Power, at most #v 0.5#! together. Each one's page under Private Actors shows its part.",
   "zh": "#header 民间势力#!\\n在民间势力规则下，每季度读取一次。其人民的本土涵盖某块殖民地的全国性组织，会按其阶段和实力削减稳定度，合计每月至多#v 1#!点。主张支持帝国的组织，以及总部设在殖民地的企业，会按实力和市场势力抵消这一削减，合计至多#v 0.5#!点。民间势力下各自的页面会显示它们的作用。"
  },
- "je_colonial_empire_drift_base": {
-  "en": "Base decline",
-  "zh": "基础衰减"
- },
- "je_colonial_empire_drift_base_tt": {
-  "en": "Every colonial empire loses some stability each month as the age of empire ends.",
-  "zh": "随着帝国时代终结，每个殖民帝国每月都会损失一些稳定度。"
- },
  "je_colonial_empire_drift_cap": {
   "en": "Monthly limit",
   "zh": "每月上限"
@@ -1003,13 +995,17 @@
   "en": "What the country's running programs add, each shown on its row under Colonial Programs.",
   "zh": "该国正在运行的项目所增加的部分，各自显示在殖民项目下对应的一行。"
  },
- "je_colonial_empire_drift_rank": {
-  "en": "Rank",
-  "zh": "国际地位"
+ "je_colonial_empire_drift_prestige": {
+  "en": "Prestige",
+  "zh": "威望"
  },
- "je_colonial_empire_drift_rank_tt": {
-  "en": "A [concept_great_power] holds its colonies more easily than a lesser power.",
-  "zh": "[concept_great_power]比次一级的强国更容易守住殖民地。"
+ "je_colonial_empire_drift_prestige_tt_ours": {
+  "en": "#header Prestige#!\\nWe have #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "zh": "#header 威望#!\\n我们的[concept_prestige]是世界头号强国的#v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#!。头号强国每月获得#P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#!。其他国家落后越多，获得越少；低于一半时反而会损失稳定度，最多#N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!。"
+ },
+ "je_colonial_empire_drift_prestige_tt_theirs": {
+  "en": "#header Prestige#!\\nThe country has #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "zh": "#header 威望#!\\n该国的[concept_prestige]是世界头号强国的#v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#!。头号强国每月获得#P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#!。其他国家落后越多，获得越少；低于一半时反而会损失稳定度，最多#N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!。"
  },
  "je_colonial_empire_drift_support": {
   "en": "Overlord support",
@@ -1164,8 +1160,8 @@
   "zh": "殖民帝国如何运作"
  },
  "je_colonial_empire_how_moves": {
-  "en": "A base decline is always there. Laws, some technologies and recent events add or take away. Powerful interest groups and our rank add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies with a severely unaccepted population drain it too, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "zh": "基础衰减始终存在。法律、某些科技和近期事件会增加或扣除。强大的利益集团和我们的国际地位也会增加或扣除。战争、革命、[concept_turmoil]和[concept_colonial_overreach]会消耗进度条。人口严重不被接纳的殖民地同样会消耗它，所有人都被良好接纳的海外地区则会增加它。每月评估会统计过度扩张、列强压力和接纳度。其他各组会在其成因改变时立即变化。“稳定度为何变动”下每一行的进度条覆盖该项的常见范围，旁边的数字则是精确值。"
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many severely unaccepted people they have, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "zh": "我国与头号强国相比的[concept_prestige]会充实或消耗进度条。法律、某些科技、近期事件和强大的利益集团也会增加或扣除。战争、革命、[concept_turmoil]和[concept_colonial_overreach]会消耗进度条。殖民地会按其严重不被接纳的人口数量消耗它，所有人都被良好接纳的海外地区则会增加它。每月评估会统计过度扩张、列强压力和接纳度。其他各组会在其成因改变时立即变化。“稳定度为何变动”下每一行的进度条覆盖该项的常见范围，旁边的数字则是精确值。"
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",

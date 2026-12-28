@@ -269,3 +269,19 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 | Check | Expect | If it fails |
 |---|---|---|
 | **The AI's review.** In an observer run's log, read the `TE_INFO decol_ai_review` lines, two a review: the empire, then the subject. | One country frees or raises one subject at a time, at least six months apart, and none during its own civil war. | Many in one month: `decol_ai_review_wait_start` isn't holding. None at all by 1950: read the liberty desire of the AI empires' subjects first, then `decol_ai_may_devolve`. |
+
+## Prestige against the first country's (2026-12-28)
+
+`decolonization.md` § Stability Bar Formula: the bar's prestige term (-2 to +2 a month), acceptance by people, the monthly limit of 1, and the AI's Planned Full Decolonization for a great power the first country has left behind.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The empires' shape from 1946.** A long game of the 1946 start to 1958 or later: the `colonial_empire_d_*` variables and the bar in the saves, and the release dates. | The American bar climbs and its territories stay. Britain's, France's, the Dutch and the Belgian bar are near 20 by the early 1950s and each frees one territory every 90 days from 1956, Britain's 43 or so by the mid-1960s. | The American bar falls: read which term is under -1. An empire frees none by 1958: read its bar (under 40?) and `ce_planned_decolonization`'s weight. |
+
+### Self-checks
+
+| Name | What it checks | Where | If BROKEN |
+|---|---|---|---|
+| `decol_top_prestige` | Once a game, in the first month: no country has more prestige than the figure the term divides by. | `decol_gp_prestige_on_action`, `extra_on_actions.txt` | `ordered_country` doesn't add its first country in a script value: walk `every_country` with a `min =` instead. |

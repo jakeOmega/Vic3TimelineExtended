@@ -68,6 +68,29 @@ class TestPacingModel(unittest.TestCase):
         s = self.sim.summarize(p, territories=15, pressured=9, runs=20, planned_at_year=5)
         self.assertGreaterEqual(s["max_freed_one_day"], 10)
 
+    def _kept(self, territories, pressured, share, **kw):
+        p = self.sim.Params.from_script(share=share, **kw)
+        return self.sim.summarize(p, territories=territories, pressured=pressured, runs=100)["kept"]
+
+    def test_the_first_country_is_usually_secure_and_a_weak_one_is_not(self):
+        """Owner, 2026-12-28. The programmes and the rest at +0.65 a month in every case."""
+        first = self._kept(28, 17, 1.0, other=0.65)
+        self.assertGreaterEqual(first[40], 17)
+        self.assertEqual(self._kept(28, 0, 1.0, other=0.65)[40], 28)
+        self.assertLessEqual(self._kept(7, 4, 0.05, other=0.65)[30], 1)
+        second = self._kept(28, 17, 0.6, other=0.65)
+        third = self._kept(28, 17, 0.35, other=0.65)
+        self.assertGreater(first[40], second[40])
+        self.assertGreaterEqual(second[20], third[20])
+
+    def test_the_prestige_line_reads_the_script(self):
+        values = _read("common/script_values/colonial_empire_values.txt")
+        term = " ".join(_block(values, r"^colonial_stability_term_prestige\s*=\s*\{").split())
+        self.assertIn("value = colonial_prestige_share multiply = { value = colonial_prestige_gain "
+                      "subtract = colonial_prestige_loss } add = colonial_prestige_loss", term)
+        p = self.sim.Params.from_script(share=0.5)
+        self.assertEqual(p.drift(0), 0)
+
 
 class TestPacingScript(unittest.TestCase):
     @classmethod
@@ -120,8 +143,8 @@ class TestPacingScript(unittest.TestCase):
             total = 0
             for m in re.finditer(r"if = \{\s*limit = \{(.*?)\}\s*add = (-?\d+)", ai, re.S):
                 cond, add = m[1], int(m[2])
-                if "colonial_high_acceptance_count" in cond:
-                    continue
+                if "colonial_high_acceptance_count" in cond or "colonial_outclassed_great_power" in cond:
+                    continue  # the second: test_an_outclassed_great_power_winds_its_empire_up
                 if "NOT = { country_rank >= rank_value:great_power }" in cond:
                     total += 0 if gp else add
                 elif "country_rank >= rank_value:great_power" in cond:
@@ -131,6 +154,18 @@ class TestPacingScript(unittest.TestCase):
             return total
 
         self.assertLess(weight("ce_planned_decolonization", gp=True), weight("ce_release_colonial_territory", gp=True))
+
+    def test_an_outclassed_great_power_winds_its_empire_up(self):
+        """Owner, 2026-12-28: weak powers lose their empires almost inevitably. A great power whose prestige costs it
+        stability takes Planned Full Decolonization once the bar is under 40, as a lesser power under pressure does."""
+        ai = _block(_block(_read("common/scripted_buttons/colonial_empire_buttons.txt"),
+                           r"^ce_planned_decolonization\s*=\s*\{"), r"ai_chance\s*=\s*\{")
+        self.assertRegex(ai, r"limit = \{ colonial_outclassed_great_power = yes \}\s*add = 30\b")
+        trigger = _block(_read("common/scripted_triggers/colonial_empire_triggers.txt"),
+                         r"^colonial_outclassed_great_power\s*=\s*\{")
+        for line in ("country_rank >= rank_value:great_power", "decol_iw_bar_below_40 = yes",
+                     "colonial_stability_term_prestige < 0"):
+            self.assertIn(line, trigger)
 
 
 if __name__ == "__main__":

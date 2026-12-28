@@ -935,14 +935,6 @@
   "en": "#header Private actors#!\\nUnder the Private Actors rule, read each quarter. National organizations whose people's homeland takes in a colony drain stability by their stage and strength, at most #v 1#! a month together. Organizations whose cause backs the empire, and firms based in a colony, add to it by strength and Market Power, at most #v 0.5#! together. Each one's page under Private Actors shows its part.",
   "ru": "#header Частные акторы#!\\nПри включённом правиле «Частные акторы» учитывается раз в квартал. Национальные организации, у которых колония занимает историческую родину их народа, истощают стабильность в зависимости от стадии и силы, вместе не более чем на #v 1#! в месяц. Организации, чьё дело поддерживает империю, и компании, базирующиеся в колонии, добавляют её в зависимости от силы и Рыночной власти, вместе не более #v 0,5#!. Вклад каждой показан на её странице в окне «Частные акторы»."
  },
- "je_colonial_empire_drift_base": {
-  "en": "Base decline",
-  "ru": "Базовый спад"
- },
- "je_colonial_empire_drift_base_tt": {
-  "en": "Every colonial empire loses some stability each month as the age of empire ends.",
-  "ru": "Каждая колониальная империя ежемесячно теряет часть стабильности, поскольку эпоха империй подходит к концу."
- },
  "je_colonial_empire_drift_cap": {
   "en": "Monthly limit",
   "ru": "Месячный предел"
@@ -1003,13 +995,17 @@
   "en": "What the country's running programs add, each shown on its row under Colonial Programs.",
   "ru": "Что добавляют действующие программы страны, каждая показана в своей строке в разделе «Колониальные программы»."
  },
- "je_colonial_empire_drift_rank": {
-  "en": "Rank",
-  "ru": "Ранг"
+ "je_colonial_empire_drift_prestige": {
+  "en": "Prestige",
+  "ru": "Престиж"
  },
- "je_colonial_empire_drift_rank_tt": {
-  "en": "A [concept_great_power] holds its colonies more easily than a lesser power.",
-  "ru": "[concept_great_power] удерживает свои колонии легче, чем малая держава."
+ "je_colonial_empire_drift_prestige_tt_ours": {
+  "en": "#header Prestige#!\\nWe have #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "ru": "#header Престиж#!\\n[concept_prestige] нашей страны составляет #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! от показателя ведущей державы мира. Ведущая держава получает #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! в месяц. Любая другая получает тем меньше, чем сильнее отстаёт, а если у неё меньше половины, она теряет стабильность: до #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!."
+ },
+ "je_colonial_empire_drift_prestige_tt_theirs": {
+  "en": "#header Prestige#!\\nThe country has #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "ru": "#header Престиж#!\\n[concept_prestige] страны составляет #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! от показателя ведущей державы мира. Ведущая держава получает #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! в месяц. Любая другая получает тем меньше, чем сильнее отстаёт, а если у неё меньше половины, она теряет стабильность: до #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!."
  },
  "je_colonial_empire_drift_support": {
   "en": "Overlord support",
@@ -1164,8 +1160,8 @@
   "ru": "Как работает колониальная империя"
  },
  "je_colonial_empire_how_moves": {
-  "en": "A base decline is always there. Laws, some technologies and recent events add or take away. Powerful interest groups and our rank add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies with a severely unaccepted population drain it too, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "ru": "Базовый спад есть всегда. Законы, некоторые технологии и недавние события добавляют или отнимают. Влиятельные группы интересов и наш ранг тоже добавляют или отнимают. Война, революция, [concept_turmoil|l] и [concept_colonial_overreach|l] истощают шкалу. Колонии с сильно непринятым населением тоже её истощают, а заморские области, где все хорошо приняты, добавляют. Перенапряжение, давление великих держав и принятие учитываются при ежемесячной оценке. Остальные группы меняются сразу, как только меняется их причина. Шкала каждой строки в «Почему меняется стабильность» охватывает обычный диапазон этого слагаемого, а стоящая рядом цифра точна."
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many severely unaccepted people they have, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "ru": "Наш [concept_prestige|l] в сравнении с ведущей державой пополняет или истощает шкалу. Законы, некоторые технологии, недавние события и влиятельные группы интересов тоже добавляют или отнимают. Война, революция, [concept_turmoil|l] и [concept_colonial_overreach|l] истощают шкалу. Колонии истощают её тем сильнее, чем больше в них сильно непринятых жителей, а заморские области, где все хорошо приняты, добавляют. Перенапряжение, давление великих держав и принятие учитываются при ежемесячной оценке. Остальные группы меняются сразу, как только меняется их причина. Шкала каждой строки в «Почему меняется стабильность» охватывает обычный диапазон этого слагаемого, а стоящая рядом цифра точна."
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",

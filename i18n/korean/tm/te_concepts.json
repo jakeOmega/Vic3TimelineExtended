@@ -2959,6 +2959,10 @@
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
   "ko": "식민지의 [concept_ch_instability]이 민권 옹호자들을 급진화합니다. 그들은 제국의 약점을 변화의 기회로 봅니다."
  },
+ "colonial_prestige_tt": {
+  "en": "Our [concept_prestige] against the leading country's",
+  "ko": "1위 국가와 비교한 우리의 [concept_prestige]"
+ },
  "colonial_reparations_modifier": {
   "en": "Colonial Reparations Paid",
   "ko": "식민지 배상금 지급"

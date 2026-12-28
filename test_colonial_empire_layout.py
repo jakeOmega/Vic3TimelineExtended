@@ -80,12 +80,11 @@ RETIRED_KEYS = ["je_colonial_empire_status_summary", "je_colonial_empire_ov_pie_
                 "je_colonial_empire_pressure_quiet_tt", "je_colonial_empire_ov_legend_note",
                 "je_colonial_empire_ov_held", "je_colonial_empire_cost_invest",
                 "je_colonial_empire_cost_garrison", "je_colonial_empire_cost_assimilation"]
-# The twelve drift groups, the monthly limit and the total, and where each reads.
+# The eleven drift groups, the monthly limit and the total, and where each reads.
 # The three that iterate read the snapshot through guarded values.
-TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
-         ("laws", "ScriptValue('colonial_stability_drift_laws')"),
+TABLE = [("laws", "ScriptValue('colonial_stability_drift_laws')"),
          ("igs", "ScriptValue('colonial_stability_drift_igs')"),
-         ("rank", "ScriptValue('colonial_stability_drift_rank')"),
+         ("prestige", "ScriptValue('colonial_stability_drift_prestige')"),
          ("policies", "ScriptValue('colonial_stability_drift_policies')"),
          ("domestic", "ScriptValue('colonial_stability_drift_domestic')"),
          ("support", "ScriptValue('colonial_stability_drift_support')"),
@@ -96,9 +95,9 @@ TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
          ("acceptance", "ScriptValue('colonial_empire_disp_d_acceptance')"),
          ("cap", "ScriptValue('colonial_stability_drift_cap_display')"),
          ("total", "ScriptValue('colonial_stability_drift_total_display')")]
-# The eleven terms drawn as pillar bars; the base decline is a constant, and the
-# monthly limit and the total are sums, so those three rows have no bar.
-PILLARS = ["laws", "igs", "rank", "policies", "domestic", "support", "actors", "campaigns", "overreach", "gp", "acceptance"]
+# The eleven terms drawn as pillar bars; the monthly limit and the
+# total are sums, so those two rows have no bar.
+PILLARS = ["laws", "igs", "prestige", "policies", "domestic", "support", "actors", "campaigns", "overreach", "gp", "acceptance"]
 READY = "GetScriptedGui('colonial_empire_display_ready').IsShown"
 
 
@@ -1344,17 +1343,23 @@ class AcceptanceByStateTest(unittest.TestCase):
 
     def test_the_rows_add_up_to_the_bars_term(self):
         """The bar counts states by two triggers; each row's figure reads the
-        same two triggers and the same two constants."""
+        same two triggers and the same two constants. A low-acceptance colony
+        weighs by its severely unaccepted people (owner, 2026-12-28)."""
         term = _block(self.values, "colonial_territory_disp_weight_acceptance")
-        for trig, const, count, leaf in (
-                ("colonial_state_low_acceptance_weighs", "colonial_low_acceptance_per_colony",
-                 "colonial_low_acceptance_count", "colonial_stability_term_low_acceptance"),
-                ("colonial_state_high_acceptance", "colonial_high_acceptance_per_state",
+        by_people = r"\{\s*value = colonial_state_low_acceptance_weight\s*multiply = colonial_low_acceptance_per_colony\s*\}"
+        for trig, const, added, count, leaf in (
+                ("colonial_state_low_acceptance_weighs", "colonial_low_acceptance_per_colony", by_people,
+                 "colonial_low_acceptance_weight", "colonial_stability_term_low_acceptance"),
+                ("colonial_state_high_acceptance", "colonial_high_acceptance_per_state", "colonial_high_acceptance_per_state",
                  "colonial_high_acceptance_count", "colonial_stability_term_high_acceptance")):
             with self.subTest(trigger=trig):
-                self.assertRegex(term, rf"limit = \{{ {trig} = yes \}}\s*add = {const}")
+                self.assertRegex(term, rf"limit = \{{ {trig} = yes \}}\s*add = {added}")
+                self.assertIn(f"value = {count}", _block(self.values, leaf))
                 self.assertIn(f"limit = {{ {trig} = yes }}", _block(self.values, count))
                 self.assertIn(f"multiply = {const}", _block(self.values, leaf))
+        self.assertIn("add = colonial_state_low_acceptance_weight", _block(self.values, "colonial_low_acceptance_weight"))
+        one = " ".join(_block(self.values, "colonial_state_low_acceptance_weight").split())
+        self.assertIn("value = colonial_acceptance_severe_people divide = colonial_low_acceptance_full_people max = 1", one)
         self.assertIn("value = colonial_territory_disp_weight_acceptance", self.mark)
 
     def test_the_list_is_rebuilt_for_players_least_accepted_first(self):
@@ -2163,7 +2168,7 @@ class PrivateTest(unittest.TestCase):
         ("te_ce_sec_holdings", "te_ce_war_row = {", 3),
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_territories"', 1),   # the count
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_subjects"', 1),
-        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 14),
+        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 13),
         ("te_ce_sec_pressure", "te_ce_escalation_row = {", 2),
         ("te_ce_sec_programmes", "colonial_empire_policy_row = {", 3),
         ("te_ce_sec_stance", "te_ce_stance_line = {", 4),
@@ -2184,7 +2189,7 @@ class PrivateTest(unittest.TestCase):
             "ov_programmes_tt_theirs", "ov_legend_condemn", "ov_legend_support",
             "holdings_wars", "holdings_territories", "holdings_subjects", "holdings_territories_tt_theirs",
             "rows_own_only_ni",
-            "drift_base", "drift_laws", "drift_igs", "drift_rank", "drift_policies", "drift_domestic",
+            "drift_laws", "drift_igs", "drift_prestige", "drift_policies", "drift_domestic",
             "drift_support", "drift_overreach", "drift_gp", "drift_acceptance", "drift_cap", "drift_total",
             "pressure_header", "pressure_isolation", "pressure_consensus", "pressure_none", "pressure_none_theirs",
             "gp_head_share", "gp_head_share_tt_theirs", "gp_head_stance_tt_theirs",

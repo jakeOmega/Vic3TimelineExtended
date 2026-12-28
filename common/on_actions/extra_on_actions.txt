@@ -2355,6 +2355,24 @@ decol_gp_prestige_on_action = {
 		if = {
 			limit = { has_game_rule = decolonization_enabled }
 			set_global_variable = { name = decol_gp_prestige_total value = decol_gp_prestige_sum }
+			set_global_variable = { name = decol_top_prestige value = decol_top_prestige_now }
+			# Once a game: a wrong figure here moves every empire's stability,
+			# the AI's out of sight (docs/testing/colonial-holdings-playtest.md)
+			if = {
+				limit = { NOT = { has_global_variable = decol_top_prestige_checked } }
+				set_global_variable = decol_top_prestige_checked
+				save_scope_value_as = { name = decol_top_prestige_read value = decol_top_prestige_now }
+				if = {
+					limit = {
+						scope:decol_top_prestige_read > 1
+						NOT = { any_country = { prestige > scope:decol_top_prestige_read } }
+					}
+					debug_log = "TE_SELF_CHECK OK decol_top_prestige top=[GetGlobalVariable('decol_top_prestige').GetValue|0] (no country has more prestige than the figure colonial stability is measured against) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN decol_top_prestige top=[GetGlobalVariable('decol_top_prestige').GetValue|0] (decol_top_prestige_now did not read the most prestigious country: every empire's prestige term is wrong) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
 		}
 	}
 }

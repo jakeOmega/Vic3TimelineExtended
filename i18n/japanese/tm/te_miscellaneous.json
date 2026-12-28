@@ -11291,10 +11291,6 @@
   "en": "Cultural Assimilation Disruption",
   "ja": "文化的同化の混乱"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "ja": "基本ドリフト（帝国の自然な衰退）"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "ja": "植民地権益：組織#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#!、会社#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#!"
@@ -11371,10 +11367,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "ja": "連携した外交的孤立。非難する[Concept('concept_great_power', '列強')]が、我が国を含む列強の[concept_prestige]の33%を握っています。"
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "ja": "[concept_great_power]のランク：[concept_prestige]と資源が圧力の一部を相殺する"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "ja": "帝国を支持する[Concept('concept_great_power', '列強')]。同格の国は1国あたり[ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/月として数えられ、各国はその×0.25から×2として数えられます。これは我が国に対するその[concept_prestige]の大きさによって決まります。"
@@ -11420,16 +11412,12 @@
   "ja": "ドリフトの要因（法律、技術、最近の出来事）：[ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "ja": "受容の低い植民地州での不安（州ごと）"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "ja": "受容の低い植民地州での不安（人口に応じる）"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "ja": "植民地の軍事守備隊"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "ja": "列強未満：不安を抑え込む能力が限られる"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",

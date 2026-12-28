@@ -2959,6 +2959,10 @@
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
   "zh": "殖民地[concept_ch_instability]正在使民权倡导者激进化，他们把帝国的虚弱视为变革的机会。"
  },
+ "colonial_prestige_tt": {
+  "en": "Our [concept_prestige] against the leading country's",
+  "zh": "我国与头号强国相比的[concept_prestige]"
+ },
  "colonial_reparations_modifier": {
   "en": "Colonial Reparations Paid",
   "zh": "已支付殖民赔偿"

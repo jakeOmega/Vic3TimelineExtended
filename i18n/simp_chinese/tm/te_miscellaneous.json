@@ -11291,10 +11291,6 @@
   "en": "Cultural Assimilation Disruption",
   "zh": "文化同化中断"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "zh": "基础漂移（帝国的自然衰落）"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "zh": "殖民利益集团：#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#!个组织和#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#!家企业"
@@ -11371,10 +11367,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "zh": "协同的外交孤立。谴责的[Concept('concept_great_power', '列强')]占有列强[concept_prestige]的33%，含我们自己。"
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "zh": "[concept_great_power]地位：[concept_prestige]与资源抵消部分压力"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "zh": "支持帝国的[Concept('concept_great_power', '列强')]。每个同级列强计[ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/月，每个列强再按其[concept_prestige]相对于我们的高低，取其中×0.25至×2。"
@@ -11420,16 +11412,12 @@
   "zh": "漂移来源（法律、科技、近期事件）：[ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "zh": "低接纳度殖民地区的骚乱（每个地区）"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "zh": "低接纳度殖民地区的骚乱（按人口计）"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "zh": "殖民军事驻军"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "zh": "非列强：镇压骚乱的能力有限"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",

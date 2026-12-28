@@ -17,11 +17,17 @@ The Colonial Empire entry opens for whoever has Decolonization and a colony. Onl
 | Britain | 45 | India was promised self-government, but the rest of the empire was quiet |
 | United States | 50, the main mod's own | The Philippines had a date for independence. Its other territories weren't looking for a way out [10]: +1 a month until Hawaii's statehood in August 1959 (`te_late_start_territories`) |
 
-Stability moves at most 1.5 a month. In the nineteenth test game (to January 1954) Britain's rose to 83 by 1949, and the
+Stability moves at most 1 a month (1.5 until December 28, 2026). In the nineteenth test game (to January 1954) Britain's rose to 83 by 1949, and the
 Dutch and French bars stood near their start until then. The American one sank to 26 by 1948, since people in Hawaii, Puerto
 Rico and the Ryukyus have few rights. Hawaii rose in February 1949, and the empire fell apart in February 1951. Both
 times every other empire lost stability too, and the French one collapsed that October, freeing Volta, Algeria and Mali by
 March 1952. So the American territories are held, which should hold the rest.
+
+Since December 28, 2026 the main mod measures an empire against the country with the most prestige: +2 a month for that
+country, 0 at half its prestige, -2 with none. In the saves of games C and F Britain had 25 to 35% of America's prestige
+and France 6 to 12%. By those figures the American bar rises by about 1 a month even without `te_late_start_territories`,
+and the British, French, Dutch and Belgian ones reach 20 by the early 1950s, stay there while the AI may not free a whole
+empire, and free a territory every 90 days from 1956: Britain about 43 by 1966, France about 32 by 1964. No game has shown it yet.
 
 The AI doesn't press the main mod's button to free a colony before 1956 (`te_ai_may_free_whole_empire`): Belgium gave up the
 Congo with it within weeks of getting the entry. Its events still can, and so can a colony's own declaration below 40.
