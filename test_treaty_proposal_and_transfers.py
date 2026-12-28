@@ -34,7 +34,7 @@ def articles():
     out = {}
     for path in sorted(ARTICLES.glob('*.txt')):
         text = strip_comments(path.read_text(encoding='utf-8-sig'))
-        for m in re.finditer(r'^([A-Za-z_0-9:]+)\s*=\s*\{', text, re.M):
+        for m in re.finditer(r'^([A-Za-z_0-9]+)\s*=\s*\{', text, re.M):  # not INJECT:, part of vanilla's article
             out[m.group(1)] = block(text, m.start())
     return out
 

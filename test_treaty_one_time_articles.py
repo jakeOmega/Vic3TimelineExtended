@@ -43,7 +43,7 @@ def articles():
         parser.parse_file(str(path), apply_directives=False)
         for name, body in parser.data.items():
             body = unwrap(body)
-            if isinstance(body, dict):
+            if isinstance(body, dict) and not name.startswith("INJECT:"):
                 out[name] = [str(f) for f in unwrap(body.get("flags")) or []]
     return out
 

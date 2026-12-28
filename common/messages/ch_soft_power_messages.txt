@@ -30,3 +30,11 @@ ch_cover_blown_host = {
 	notification_type = feed
 	color = bad
 }
+
+# The debt reached a year's income (at once for the AI) and the newest institute closed. scope:ch_unpaid_host.
+ch_institute_unpaid = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

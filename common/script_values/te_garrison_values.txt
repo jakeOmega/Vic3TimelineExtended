@@ -1,0 +1,287 @@
+﻿# ============================================================================
+# GARRISONS - values (docs/systems/mod_systems/garrisons.md). Every number is a first
+# proposal. Scope: state unless it says otherwise.
+# ============================================================================
+
+# pm_garrison's soldiers and officers.
+te_gar_per_level = 1000
+# A full garrison: 10 for every 1,000 unwilling people.
+te_gar_full = 0.01
+te_gar_people_min = 10000
+
+# ---- Who is unwilling ----
+# Its people under 60 acceptance, by how far under, or its radicals where they are more.
+te_gar_accepted_at = 60
+te_gar_unwilling = {
+	value = 0
+	every_scope_pop = {
+		limit = { pop_acceptance < te_gar_accepted_at }
+		add = {
+			value = te_gar_accepted_at
+			subtract = pop_acceptance
+			divide = te_gar_accepted_at
+			max = 1
+			multiply = total_size
+		}
+	}
+	min = te_gar_angry
+}
+te_gar_angry = {
+	value = radical_fraction
+	multiply = state_population
+}
+
+# ---- What a state asks for: the largest of its reasons, 0 to 1 of a full garrison ----
+# A kept reason falls from 1 to a fifth over twenty years, and stays there while the people
+# are unwilling.
+te_gar_fade_monthly = 0.0033
+te_gar_fade_floor = 0.2
+# Reasons read live: another system adds its own share here.
+te_gar_live_share = {
+	value = 0
+}
+te_gar_share = {
+	value = te_gar_live_share
+	if = {
+		limit = { has_variable = te_gar_r_war }
+		min = var:te_gar_r_war
+	}
+	if = {
+		limit = { has_variable = te_gar_r_rose }
+		min = var:te_gar_r_rose
+	}
+	max = 1
+}
+# In soldiers. The month writes te_gar_people and te_gar_need.
+te_gar_need_soldiers = {
+	value = var:te_gar_people
+	multiply = te_gar_full
+	multiply = te_gar_share
+}
+te_gar_need_now = {
+	value = te_gar_need_soldiers
+	divide = te_gar_per_level
+	ceiling = yes
+}
+
+# ---- What it has ----
+te_gar_levels = {
+	value = 0
+	if = {
+		limit = { has_building = building_garrison }
+		add = b:building_garrison.level
+	}
+}
+te_gar_levels_coming = {
+	value = 0
+	if = {
+		# one that is only queued is a building at level 0, which has_building misses
+		limit = { exists = b:building_garrison }
+		add = b:building_garrison.level_after_queued_constructions
+	}
+}
+te_gar_soldiers = {
+	value = te_gar_levels
+	multiply = te_gar_per_level
+	if = {
+		limit = { has_building = building_garrison }
+		multiply = b:building_garrison.occupancy
+	}
+}
+te_gar_missing = {
+	value = 0
+	if = {
+		limit = { te_gar_counted = yes }
+		add = var:te_gar_need
+		subtract = te_gar_levels_coming
+		min = 0
+	}
+}
+te_gar_spare = {
+	value = te_gar_levels
+	if = {
+		limit = { te_gar_counted = yes }
+		subtract = var:te_gar_need
+	}
+	min = 0
+}
+
+# ---- The standing order ----
+# The most a garrison can be: extended_timeline_build_specified_building_level's last rung.
+te_gar_most = 200
+# What the order adds this month, three levels at most.
+te_gar_adds = {
+	value = te_gar_most
+	subtract = te_gar_levels
+	max = te_gar_missing
+	max = 3
+	min = 0
+}
+# A level's construction: little, since the cost of holding land is its upkeep (pm_garrison).
+te_gar_build_points = 10
+# Scope: country. A level's price, its construction at the market's price of a point.
+te_gar_level_price = {
+	value = te_construction_market_price
+	multiply = te_gar_build_points
+}
+te_gar_adds_price = {
+	value = te_gar_adds
+	multiply = owner.te_gar_level_price
+}
+# What the reserves must hold before the order adds them, so that they can be kept: about
+# two years of supplies.
+te_gar_adds_reserve = {
+	value = te_gar_adds_price
+	multiply = 4
+}
+
+# ---- What that means for a rebellion ----
+# 1, a state that needs a full garrison and has none, through 0, half of it, to -1, all of
+# it. What is missing counts for less as the need fades. Where nobody asked, a garrison
+# still guards: -1 at two for every 1,000 people.
+te_gar_ahead = 0.002
+te_gar_cover = {
+	value = te_gar_soldiers
+	divide = {
+		value = te_gar_need_soldiers
+		min = 1
+	}
+	max = 1
+}
+te_gar_risk = {
+	value = 0
+	if = {
+		limit = { te_gar_counted = yes }
+		add = 1
+		subtract = {
+			value = te_gar_cover
+			multiply = 2
+		}
+		if = {
+			limit = { te_gar_cover < 0.5 }
+			multiply = te_gar_share
+		}
+	}
+	else_if = {
+		limit = { has_building = building_garrison }
+		subtract = {
+			value = te_gar_soldiers
+			divide = {
+				value = state_population
+				multiply = te_gar_ahead
+				min = 1
+			}
+			max = 1
+		}
+	}
+	# an occupier's army is as good as half a garrison, until it goes home
+	if = {
+		limit = { owner ?= { te_occ_stands = yes } }
+		max = 0
+	}
+}
+# On te_reb_start_chance: 1.6 at the worst, 0.3 under a full garrison.
+te_gar_chance_mult = {
+	value = te_gar_risk
+	if = {
+		limit = { te_gar_risk > 0 }
+		multiply = 0.6
+	}
+	else = {
+		multiply = 0.7
+	}
+	add = 1
+}
+# On the ground a rebellion starts with.
+te_gar_start_ground = {
+	value = te_gar_risk
+	if = {
+		limit = { te_gar_risk > 0 }
+		multiply = 15
+	}
+	else = {
+		multiply = 10
+	}
+}
+
+# What a movement needs before it fights falls by up to 0.25 where its land is badly held,
+# and rises by up to 0.1 where all of it is well held. Scope: country; scope:te_reb_mv.
+te_gar_worst_risk = {
+	value = 0
+	ordered_scope_state = {
+		limit = { te_reb_its_land = yes }
+		order_by = te_gar_risk
+		max = 1
+		check_range_bounds = no
+		add = te_gar_risk
+	}
+}
+te_gar_ease_now = {
+	value = te_gar_worst_risk
+	if = {
+		limit = { te_gar_worst_risk > 0 }
+		multiply = 0.25
+	}
+	else = {
+		multiply = 0.1
+	}
+}
+
+# ---- The country, for the panel ----
+te_gar_all_need = {
+	value = 0
+	every_scope_state = {
+		limit = { te_gar_counted = yes }
+		add = var:te_gar_need
+	}
+	multiply = te_gar_per_level
+}
+te_gar_all_have = {
+	value = 0
+	every_scope_state = {
+		limit = { te_gar_counted = yes }
+		add = te_gar_soldiers
+	}
+}
+te_gar_order_shown = {
+	value = 1
+	if = {
+		limit = { te_gar_order_on = no }
+		value = 0
+	}
+}
+te_gar_need_shown = {
+	value = 0
+	if = {
+		limit = { te_gar_counted = yes }
+		add = var:te_gar_need
+		multiply = te_gar_per_level
+	}
+}
+# The panel's word: 0 held, 1 stretched, 2 exposed.
+te_gar_word = {
+	value = 1
+	if = {
+		limit = { te_gar_risk > 0.3 }
+		value = 2
+	}
+	else_if = {
+		limit = { te_gar_risk <= -0.6 }
+		value = 0
+	}
+}
+# A reason's share in the tooltip, in hundredths.
+te_gar_shown_war = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gar_r_war }
+		add = var:te_gar_r_war
+	}
+}
+te_gar_shown_rose = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gar_r_rose }
+		add = var:te_gar_r_rose
+	}
+}

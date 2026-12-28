@@ -13,6 +13,7 @@ untracked ones. Run it from the checkout (or worktree) being linted.
 
 ERROR (exit 1):
   - no UTF-8 BOM; unbalanced braces, quotes, [ ] or ( )
+  - a type definition with a second '=' (type x = base = {)
   - unquoted GUI expressions inside brace-vector size/position components
   - a bare loc key (text/tooltip = "key", or a quoted key argument of Localize,
     SelectLocalization, AddLocalizationIf, AddTextIf) in neither the mod's
@@ -490,6 +491,12 @@ CONSTANT_DEF = re.compile(r"^[ \t]*(@\w+)[ \t]*=", re.M)
 CONSTANT_USE = re.compile(r"@\w+")
 
 
+def doubled_type_equals(text):
+    """(line, type) of each 'type X = base = {', whose second '=' makes the definition nonsense."""
+    return [(text.count("\n", 0, m.start()) + 1, m[1])
+            for m in re.finditer(r"\btype\s+(\w+)\s*=\s*\w+\s*=\s*\{", text)]
+
+
 def undefined_constants(text):
     """(line, name) for each `@name` a file uses and doesn't define.
 
@@ -710,6 +717,9 @@ class Linter:
 
         def nostr_lineno(i):
             return nostr.count("\n", 0, i) + 1
+
+        for i, name in doubled_type_equals(nostr):
+            self.report("ERROR", path, i, f"type {name} has a second '=' after its base; write 'type {name} = <base> {{'")
 
         for m in IDENT_BRACE.finditer(nostr):
             if m.group(1) not in self.known_brace:

@@ -152,7 +152,7 @@ How the substitution actually resolves (this is the part that catches mod author
 The buy-package weighting math is the reason a mod can't just assume "if I produce more clothes, pops will buy clothes". They will buy clothes *in proportion to the clothes-vs-fabric sell-order ratio × clothes' 2× weight*, with each good's counted market share clamped by its `max_supply_share`/`min_supply_share`.
 
 - **Obsessions and taboos** raise or lower the weight of a good, and also shift spending toward or away from *every* need that lists the good (`OBSESSION_POP_NEED_EXPENSE_MULT` / `TABOO_POP_NEED_EXPENSE_MULT`, taken from or given to the pop's other needs). A need's `obsession_demand_min`/`_mult` only override `DEFAULT_OBSESSION_DEMAND_MIN`/`_MULT`; leaving them out does not exempt the need.
-- **Peasants buy only a small fraction of their buy package** (`consumption_mult` in `common/pop_types/peasants.txt`); subsistence output covers the rest. A model of a good's world demand that ignores this overstates early-game demand, when much of the world is peasants.
+- **Peasants buy only a small fraction of their buy package** (`consumption_mult` in `common/pop_types/peasants.txt`); subsistence output covers the rest. A model of a good's world demand that ignores this overstates early-game demand, when much of the world is peasants. Their weekly budget pays for the whole package all the same, so farm profits paid to peasants (worker-owned farms) mostly leave the economy, where a manor house's aristocrats and clergy would have spent them. `state_peasants_consumption_multiplier_add` adds to the 5% point for point: on a 1956 save's 146 peasant-heavy states, services sold in proportion to 0.04 of the peasants' package plus 1.2 (± 0.3) times what the state's drought or flood added.
 
 ### 5.3 Buy packages
 
@@ -327,7 +327,7 @@ Move *volume* is roughly 5 × (attraction difference) plus 1 per 100,000 pop, wi
 
 `state_migration_quota_mult` moves a state's immigration and emigration together, so it can't push a one-way flow: it sets how much moves, and attraction (`state_migration_pull_*`) sets which way. At -1 a state neither sends nor takes anybody (the growth probe of October 2026, `docs/testing/demographics-growth-probe-results-2026-10-09.md`).
 
-**A tiny part of a rich region fills up.** The engine shares a region's arable land among its owners by province, whatever the provinces are really like, and each free plot draws peasants. In the 1946 start America's Bonin Islands, a part of Kanto, went from 1,000 people to 124,000 in ten years, and Gibraltar from 20,000 to 228,000. `add_arable_land` works on the whole region, so a small part is held back by its migration, not its land (`te_late_start_few_newcomers` in `companions/late_start_1946`).
+**A tiny part of a rich region fills up.** The engine shares a region's arable land among its owners by province, whatever the provinces are really like, and each free plot draws peasants. In the 1946 start America's Bonin Islands, a part of Kanto, went from 1,000 people to 124,000 in ten years, and Gibraltar from 20,000 to 228,000. `add_arable_land` works on the whole region, so a small part is held back by its migration, not its land (`te_late_start_few_newcomers` in `companions/late_start_1946`). Two ways past a quota of -1: every other quota line adds to the same sum, so a state at -1 with Land Hunger's +0.03 still took hundreds a year, and `move_partial_pop` doesn't read the quota at all (Gibraltar, 20,000 to 62,000 by 1961).
 
 ### 8.4 Cross-power-bloc movement
 

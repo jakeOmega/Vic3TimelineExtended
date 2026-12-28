@@ -64,6 +64,8 @@ VARIANTS = ("wine_country", "classical_revival", "new_tongue", "holy_see", "holy
 KEYS.update({f"ch_spv_{v}_modifier": None for v in VARIANTS})
 # Cultural Institutes abroad, once for each standing (test_cultural_hegemony_soft_power.py).
 KEYS["ch_institutes_standing"] = None
+# Soft Power in debt, at its share of a year's income (the same file).
+KEYS["ch_soft_power_debt_penalty"] = None
 
 WRAPPERS = ("ch_program_funding_level_value_for_je", "ch_program_funding_cost_mult_for_je",
             "ch_program_funding_total_cost_mult_for_je")
@@ -131,6 +133,7 @@ class DeclarationTests(unittest.TestCase):
                 if spec is None:
                     named = (modifier.replace("_modifier", "_fit_value") if modifier.startswith("ch_sp_")
                              else "ch_institute_count_value" if modifier == "ch_institutes_standing"
+                             else "ch_soft_power_debt_share" if modifier == "ch_soft_power_debt_penalty"
                              else "cultural_hegemony_modifier_mult")
                     # a specialty with variants also reads 0 while one holds
                     self.assertEqual([(c.key, c.value) for c in value.children if c.key != "if"], [("value", named)])

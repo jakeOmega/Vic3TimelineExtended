@@ -40,6 +40,13 @@ je_te_rebellions = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = je_te_rebellions_status_garrisons
+				trigger = {
+					NOT = { any_scope_state = { te_reb_is_seat = yes } }
+					te_reb_v_campaign <= 0
+				}
+			}
+			triggered_desc = {
 				desc = je_te_rebellions_status_after
 				trigger = {
 					NOT = { any_scope_state = { te_reb_is_seat = yes } }
@@ -57,6 +64,67 @@ je_te_rebellions = {
 		conclusion_desc = je_te_rebellions_invalid_conclusion_desc
 		trigger = {
 			te_reb_stands = no
+		}
+	}
+
+	# The map while this page is open, the Map Room's 117 (docs/systems/mod_systems/journal_map_modes.md, The Systems'
+	# Maps). Root: the state being painted. test_journal_map_modes.py holds them alike.
+	map_color = {
+		if = {
+			limit = {
+				te_jmap_reb_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_reb_low"
+				max_color = "te_jmap_reb_high"
+				factor = te_jmap_reb_factor
+			}
+		}
+		else = {
+			value = "te_jmap_none"
+		}
+	}
+	map_color_second = {
+		if = {
+			limit = {
+				te_jmap_reb_helped = yes
+			}
+			value = "te_jmap_reb_help"
+		}
+	}
+	map_tooltip = {
+		if = {
+			limit = {
+				te_jmap_reb_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reb
+			if = {
+				limit = { te_jmap_reb_answer = { N = 0 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_hold
+			}
+			else_if = {
+				limit = { te_jmap_reb_answer = { N = 1 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_columns
+			}
+			else_if = {
+				limit = { te_jmap_reb_answer = { N = 2 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_villages
+			}
+			else_if = {
+				limit = { te_jmap_reb_answer = { N = 3 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_relief
+			}
+			if = {
+				limit = { te_jmap_reb_armed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_armed
+			}
+			if = {
+				limit = { te_jmap_reb_abroad_ours = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_abroad
+			}
+		}
+		else = {
+			custom_tooltip_no_bullet = te_jmap_tt_reb_none
 		}
 	}
 

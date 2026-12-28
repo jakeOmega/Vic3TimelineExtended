@@ -38,7 +38,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    second counts what economies of scale add to them (1% for each level past the first, up to 20 to 50) and what war
    damage takes (`at_scale`). Landowners and capitalists are few but buy much, at a wealth of about 45, so their number
    comes from the farms and factories they own. Peasants sell what `Territory.garden` says and buy a twentieth of what
-   they need.
+   they need, or 15% on collective farms (`COLLECTIVE_SPENDING`, as the main mod's law has it).
    Nor may its buildings, their owners' offices, its armies and its officials ask for more workers than it has: 30%
    of its people, less a tenth (`IDLE`): about 4% were out of work, and the rest go to what the game adds. With 4% Switzerland
    had more jobs than people in the test games, and its trade center lost its staff to other employers. Factories have two degrees of automation to pick from, by income.

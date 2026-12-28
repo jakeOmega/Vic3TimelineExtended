@@ -49,7 +49,8 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
    country sits in more than about four. None before Multilateral Alliances. No two rivals in one defense.
 2. Influence: a member's breakdown shows Seats in Organizations at the sum of its seats' prices, not at 1. The multiplier
    is read in a hidden event for this reason, and a wrong one logs nothing.
-3. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them.
+3. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them. At its
+   new size (2026-12-28), Show All on a council of a hundred draws every member without a hitch.
    A container as the item of a player's list is proven elsewhere; an organization's own lists of countries are not.
 4. The rule switched off mid-game: within a month the window is empty and no country holds a `te_io_mod_*` modifier.
 5. A revolution wins in a member: the new government keeps the seat, once, with its modifiers.
@@ -60,3 +61,39 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
    countries it is for read right on the page, and playing a member that isn't the founder brings no invitation on the first day.
 8. An embargo laid on a fellow member: the one it was laid on leaves within some months, and the one that laid it stays. The
    script reads the pact from the country that made it (`is_initiator = yes`); if both leave or neither does, that reading is wrong.
+9. Votes with a player in it: the AI members vote in the motion's last month and not before, roughly as the page's forecast
+   said, and the motion settles at the third month even if you voted at once. After six motions the page keeps five, and
+   nothing in `error.log` names a `te_io_past` container.
+10. The founding page: a country left out stays out when the month turns, and isn't a member once it is founded.
+11. Rules a founder picks (2026-12-28): the organization has them once it is founded, and a new founding page starts from the
+    defaults again. With votes by population or GDP the members' votes add up to about 100.
+12. The later calls: under "Land or Independence" a play that demands a state calls the members a day after it opens and one
+    that demands money never does; under "Home Soil Occupied" they are called in the month the attacker holds half of a home
+    state, and join the war.
+13. Under "And a Vote", a member that stayed out comes up for expulsion once the motion before it is settled.
+14. An organization with two purposes: a member's influence cost is the sum of both prices and it holds both `te_io_mod_*`
+    modifiers, at the strength the page shows for each.
+15. Names built from parts, above all with "Our Capital" and "Our Culture": the same in the list, on the page and in a notice, and
+    unchanged once the founder's capital has moved.
+16. Under "With Overlord" (2026-12-28), a great power with subjects: within a month they are members without a vote, its influence cost has
+    risen by 20 for each and theirs hasn't, and all of them are out when it leaves. One freed meanwhile keeps its seat and pays for it.
+17. A save where a country already sits in two defense organizations (2026-12-28): after a month it still sits in both, and each costs it
+    a quarter more than before. Over ten years the AI's second seats for one purpose stay few, and no country leaves and rejoins one
+    again and again.
+18. A save whose organizations had charters (2026-12-28): after a month each shows Shared Authority at 25 or 50 where the charter was at
+    level 2 or 3, Attacking a Member still reads Lose the Seat, and members' authority hasn't jumped.
+19. Under Tariffs "Halved" and "None", a member with Protectionism: the highest rate in its market panel falls to 25% and then 0, and its
+    tariff income with it. One that leaves has its old rates back within a month.
+20. A joint embargo (2026-12-28): the week it is carried, every member that voted for it has the embargo in its Diplomacy tab and its seat's
+    influence falls by half of what the pact costs. When it is lifted, or a member leaves, those pacts go and one a member
+    laid for itself stays. AI members do lift one within a few years, and a member without the relations for the pact isn't blamed for it.
+21. Support for Entry (2026-12-28): the AI's vote, and yours, is cast the day the motion opens. A country that a founder promised
+    can press Apply where only the founder invites. In an observer game, how many of these treaties the AI signs a decade.
+22. Ask for a Vote (2026-12-28): the reasons add up in the diplomatic action and are named, and the row's button is shut for a member that would
+    refuse there. The obligation is owed by you to it, not the other way round.
+23. Neutrality (2026-12-28): a neutral country is refused an alliance and a defensive pact with a third country, with the reason shown. Forced
+    on an allied country in a war, its alliances are gone within a week or so and nobody is charged for it.
+24. Most Favored Nation (2026-12-28) beside standing Trade Privileges: the first can't be signed in a second treaty, and the ordinary ones end if
+    both ever stand. One that leaves the organization loses the members' version and the rest of the treaty stays.
+25. Stationed Forces (2026-12-28): the country they stand in can call the one that sent them when a play opens against it, as with a guarantee.
+26. Embargoing a Member (2026-12-28): with Expulsion Vote, a member's embargo on another opens one vote and no second while it stands.

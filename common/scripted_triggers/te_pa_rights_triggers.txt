@@ -189,7 +189,7 @@ te_pa_rp_g_pact_shelter = {
 				has_type = alliance
 				has_type = defensive_pact
 				AND = {
-					has_type = guarantee_independence
+					te_md_is_guarantee = yes
 					target_country = scope:te_pa_rp_g_t
 				}
 			}

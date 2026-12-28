@@ -299,3 +299,24 @@ te_jmap_fp_choose_sgui = {
 		te_jmap_set_selector = { SEL = 93 }
 	}
 }
+
+# Organizations (119, 2026-12-28): the map button on an organization's page (te_jmap_io_map_button), rooted on the player with
+# the organization as te_io_o. It makes it the map's and picks the map; choosing again is harmless, so it is never invalid
+# on its own pick. A draft has no members to show.
+te_jmap_io_choose_sgui = {
+	scope = country
+	saved_scopes = { te_io_o }
+	is_shown = {
+		is_player = yes
+		te_io_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = {
+		exists = scope:te_io_o
+		scope:te_io_o = { has_variable_list = te_io_m }
+	}
+	effect = {
+		te_jmap_io_choose = yes
+		te_jmap_set_selector = { SEL = 119 }
+	}
+}

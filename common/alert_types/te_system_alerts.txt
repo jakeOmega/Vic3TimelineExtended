@@ -318,12 +318,45 @@ ch_soft_power_full = {
 
 	valid = {
 		has_journal_entry = je_cultural_hegemony
+		ch_soft_power_income_stored >= 0
 		ch_soft_power_overflow > 0
 	}
 
 	open_panel = journal
 	type = alert
 	color = yellow
+}
+
+# The institutes' upkeep is more than we earn, so the stock is running down; and
+# once it is below zero, the debt (Jake, 2026-12-28). Never two of the three at
+# once. The upkeep is the stored one (ch_soft_power_income_stored).
+ch_soft_power_falling = {
+	script_context = player_country
+	texture = "gfx/interface/icons/event_icons/je_cultural_hegemony.dds"
+
+	valid = {
+		has_journal_entry = je_cultural_hegemony
+		ch_soft_power_income_stored < 0
+		ch_soft_power_value >= 0
+	}
+
+	open_panel = journal
+	type = alert
+	color = yellow
+}
+
+ch_soft_power_in_debt = {
+	script_context = player_country
+	texture = "gfx/interface/icons/event_icons/je_cultural_hegemony.dds"
+
+	valid = {
+		has_journal_entry = je_cultural_hegemony
+		ch_soft_power_value < 0
+	}
+
+	open_panel = journal
+	type = alert
+	color = red
 }
 
 # ---- World Events (world_events.md) -----------------------------------------

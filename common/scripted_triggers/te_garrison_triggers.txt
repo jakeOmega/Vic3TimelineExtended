@@ -1,0 +1,77 @@
+﻿# ============================================================================
+# GARRISONS - triggers (docs/systems/mod_systems/garrisons.md)
+# ============================================================================
+
+# Scope: any. Garrisons go with Rebellions, whose risk they are about. A name of their own,
+# so that another system could turn them on by itself.
+te_gar_on = {
+	te_reb_on = yes
+}
+
+# Scope: state. Something asks for a garrison here: the one list of reasons. A reason is
+# either a share kept on the state (te_gar_ask), which fades, or a share read live
+# (te_gar_live_share), which is as large as its system says. See the document for how to
+# add one.
+te_gar_asked = {
+	OR = {
+		has_variable = te_gar_r_war
+		has_variable = te_gar_r_rose
+		te_gar_live_share > 0
+	}
+}
+
+# Scope: state. The month has counted what it needs.
+te_gar_counted = {
+	has_variable = te_gar_need
+}
+
+# Scope: country.
+te_gar_any = {
+	te_gar_on = yes
+	any_scope_state = { te_gar_counted = yes }
+}
+
+# Scope: country. The standing order, on until it is switched off: build what is asked for,
+# and take down what no longer is.
+te_gar_order_on = {
+	NOT = { has_variable = te_gar_order_off }
+}
+# Scope: state. Its owner can pay for what the order adds, and keep it: from its reserves, or by a small
+# debt while it earns more than it spends.
+te_gar_can_pay = {
+	owner = {
+		in_default = no
+		OR = {
+			gold_reserves >= prev.te_gar_adds_reserve
+			AND = {
+				net_fixed_income > 0
+				scaled_debt < 0.25
+			}
+		}
+	}
+}
+
+# Scope: country. Its debts are past keeping soldiers it can do without. The order buys on
+# credit only under half this debt (te_gar_can_pay), so what is let go isn't bought straight back.
+te_gar_cannot_afford = {
+	OR = {
+		in_default = yes
+		scaled_debt >= 0.5
+	}
+}
+
+# Scope: country. At war with another nation, where a peace can move land: no side of a
+# civil war, whose winner takes back its own country.
+te_gar_at_foreign_war = {
+	is_at_war = yes
+	is_revolutionary = no
+	is_secessionist = no
+	NOT = {
+		any_enemy_in_war = {
+			OR = {
+				is_revolutionary = yes
+				is_secessionist = yes
+			}
+		}
+	}
+}

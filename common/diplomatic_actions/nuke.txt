@@ -477,6 +477,15 @@ tactical_nuke_diplo_action = {
 						}
 					}
 					if = {
+						limit = {
+							has_building = building_air_base
+						}
+						add = {
+							value = b:building_air_base.level
+							divide = 100
+						}
+					}
+					if = {
 						limit = { owner = { has_modifier = nuclear_power }}
 						divide = 1000 # near-zero priority against nuclear-armed targets
 					}

@@ -2229,7 +2229,7 @@ te_pa_fv_mk_monthly = {
 				any_scope_article = {
 					# the type first: a mutual article (an alliance, a defensive pact) has no source or target
 					OR = {
-						has_type = trade_privilege
+						te_md_is_trade_privilege = yes
 						has_type = treaty_port
 						has_type = no_tariffs
 					}

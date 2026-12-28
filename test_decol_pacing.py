@@ -74,14 +74,22 @@ class TestPacingModel(unittest.TestCase):
 
     def test_the_first_country_is_usually_secure_and_a_weak_one_is_not(self):
         """Owner, 2026-12-28. The programmes and the rest at +0.65 a month in every case."""
-        first = self._kept(28, 17, 1.0, other=0.65)
-        self.assertGreaterEqual(first[40], 17)
-        self.assertEqual(self._kept(28, 0, 1.0, other=0.65)[40], 28)
+        self.assertEqual(self._kept(28, 17, 1.0, other=0.65)[40], 28)
         self.assertLessEqual(self._kept(7, 4, 0.05, other=0.65)[30], 1)
-        second = self._kept(28, 17, 0.6, other=0.65)
-        third = self._kept(28, 17, 0.35, other=0.65)
-        self.assertGreater(first[40], second[40])
-        self.assertGreaterEqual(second[20], third[20])
+        # An empire as large and as unaccepted as Britain's of 1952: 44 territories, 40 of them at a weight of 0.6
+        first, second, third = (self._kept(44, 40, share, other=0.65, people=0.6) for share in (1.0, 0.6, 0.35))
+        self.assertGreaterEqual(first[40], 40)
+        self.assertGreater(first[40], second[40] + 10)
+        self.assertGreater(second[40], third[40])
+
+    def test_a_law_moves_the_bar_by_degree(self):
+        """Britain's colonies in game M (owner's 1946 start), by the weight of colonial_state_low_acceptance_weight: 11.1
+        under Cultural Exclusion, 24.3 under Cultural Citizenship, 20 acceptance lower. With a line at 20 the term went
+        from 0 to -11 between the two."""
+        p = self.sim.Params.from_script()
+        before, after = 11.1 * p.low_acceptance, 24.3 * p.low_acceptance
+        self.assertLess(before, -0.5)
+        self.assertGreater(after - before, -2)
 
     def test_the_prestige_line_reads_the_script(self):
         values = _read("common/script_values/colonial_empire_values.txt")

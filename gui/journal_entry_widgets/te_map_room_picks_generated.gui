@@ -1064,9 +1064,10 @@ types te_map_room_picks_generated
 
 		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the
 		# newcomers' cultural distance, the organizations' locals, the stage each has reached, the criminal networks'
-		# rackets and political violence; then the political models the world follows, the United Nations and the
-		# colonial empires, each while its system's rule is on; and each country's Regional Blocs, what they put on
-		# their states and how far each state stands from its country, while Private Actors runs.
+		# rackets, political violence and one international organization; then the political models the world follows,
+		# one organization, the United Nations and the colonial empires, each while its system's rule is on; and each
+		# country's Regional Blocs, what they put on their states and how far each state stands from its country,
+		# while Private Actors runs.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_politics"
@@ -1175,6 +1176,16 @@ types te_map_room_picks_generated
 					onclick = "[GetScriptedGui('te_jmap_pick_political_violence_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_organizations"
+					tooltip = "te_jmap_pick_organizations_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_organizations_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)119' )]"
+					enabled = "[Or( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)119' ), GetScriptedGui('te_jmap_pick_organizations_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" # REVIEWED 2026-12-07 (missing_reason): greyed only until its map's choice is made elsewhere, which the description's last sentence names; the pick's is_valid would print the selector raw
+					onclick = "[GetScriptedGui('te_jmap_pick_organizations_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
 			}
 
 			flowcontainer = {
@@ -1249,8 +1260,8 @@ types te_map_room_picks_generated
 
 		# Military and Security: where the soldiers are, the men of fighting age and the war dead, on one row since
 		# the census shares a country's war dead out to its states by their soldiers; then devastation, the nuclear
-		# powers and the viewer's nuclear reach; and the viewer's agent networks and the occupied countries'
-		# Resistance.
+		# powers and the viewer's nuclear reach; the viewer's bomber range, its agent networks and the occupied
+		# countries' Resistance; and the rebellions and the garrisons against them.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_military"
@@ -1343,6 +1354,15 @@ types te_map_room_picks_generated
 				spacing = 4
 
 				te_jmap_pick_button = {
+					text = "te_jmap_pick_bomber_range"
+					tooltip = "te_jmap_pick_bomber_range_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_bomber_range_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_bomber_range_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_bomber_range_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
 					text = "te_jmap_pick_networks"
 					tooltip = "te_jmap_pick_networks_desc"
 					visible = "[GetScriptedGui('te_jmap_pick_networks_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1357,6 +1377,31 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_resistance_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_resistance_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_resistance_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+
+			flowcontainer = {
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_rebellions"
+					tooltip = "te_jmap_pick_rebellions_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_rebellions_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_rebellions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_rebellions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_garrisons"
+					tooltip = "te_jmap_pick_garrisons_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_garrisons_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_garrisons_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_garrisons_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}

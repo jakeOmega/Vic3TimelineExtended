@@ -9,20 +9,25 @@ te_air_war_on = {
 	has_game_rule = te_air_war_enabled
 }
 
-# Scope: country. It has bombers of its own to send.
+# Scope: country. It has air wings of its own to send.
 te_aw_has_bombers = {
 	has_technology_researched = bombing_aircraft
-	te_aw_force_now >= te_aw_force_min
+	te_aw_wings_now >= te_aw_wings_min
 }
 
-# Scope: country. Takes a turn this month: at war, with bombers or under an
-# enemy's.
+# Scope: country. It has an Air Base.
+te_aw_has_bases = {
+	any_scope_state = { has_building = building_air_base }
+}
+
+# Scope: country. Takes a turn this month: it has bases, or an enemy's bombers
+# reach it.
 te_aw_runs = {
 	te_air_war_on = yes
-	is_at_war = yes
 	NOT = { is_country_type = decentralized }
 	OR = {
-		te_aw_has_bombers = yes
+		te_aw_has_bases = yes
+		has_variable = te_aw_in
 		has_variable = te_aw_threat_by
 		has_variable = te_aw_by
 	}
@@ -31,8 +36,14 @@ te_aw_runs = {
 # Scope: country. What je_te_air_war stands on.
 te_aw_stands = {
 	te_air_war_on = yes
-	is_at_war = yes
 	has_variable = te_aw_in
+}
+
+# Scope: country. Under Multirole its wings change role in a month, once they have
+# retrained.
+te_aw_is_quick = {
+	has_variable = te_aw_multirole
+	NOT = { has_variable = te_aw_retraining }
 }
 
 # Scope: country. It has an enemy its bombers can reach.
@@ -69,6 +80,14 @@ te_aw_has_other_enemy = {
 	}
 }
 
+# Scope: state. Its Air Base burns $FUEL$ (pmg_fuel_building_air_base).
+te_aw_burns = {
+	any_scope_building = {
+		is_building_type = building_air_base
+		has_active_production_method = pm_air_base_fuel_$FUEL$
+	}
+}
+
 # Scope: country. A Rules of War law that forbids bombing cities.
 te_aw_cities_forbidden = {
 	OR = {
@@ -79,24 +98,26 @@ te_aw_cities_forbidden = {
 }
 
 # ---------------------------------------------------------------------------
-# Reach. te_aw_find_enemies lists our side (te_aw_side: us and our
-# co-belligerents) and the strategic regions it holds land in (te_aw_regions)
-# once, so a big war asks each enemy state about those two lists and not about
-# every ally.
+# Reach. te_aw_mark_side lists once where our side's bombers fly from, so a big war asks each
+# enemy state about those lists and not about every base.
 # ---------------------------------------------------------------------------
 
-# Scope: an enemy's state; scope:te_aw_a the attacker.
+# Scope: state. An Air Base bombers can fly from. An enemy holding the state stops them, though
+# the base's wings live on elsewhere.
+te_aw_can_launch = {
+	exists = b:building_air_base
+	b:building_air_base.level >= 1
+	owner = { save_temporary_scope_as = te_aw_base_owner }
+	NOT = {
+		controller ?= { has_war_with = scope:te_aw_base_owner }
+	}
+}
+
+# Scope: state, our side marked and with a base to fly from (te_aw_flies): in full range.
 te_aw_near = {
 	OR = {
 		region = { is_in_list = te_aw_regions }
-		any_neighbouring_state = {
-			owner ?= { is_in_list = te_aw_side }
-		}
-		# Across a sea.
-		AND = {
-			save_temporary_scope_as = te_aw_ts
-			scope:te_aw_a = { has_strategic_adjacency = scope:te_aw_ts }
-		}
+		is_in_list = te_aw_near_states
 	}
 }
 
@@ -130,8 +151,18 @@ te_aw_ai_war_is_stuck = {
 	}
 }
 
+# Scope: country. At war with an enemy in reach of either side.
+te_aw_ai_needs_wings = {
+	is_at_war = yes
+	OR = {
+		has_variable = te_aw_enemy
+		has_variable = te_aw_threat_by
+		has_variable = te_aw_by
+	}
+}
+
 # Scope: country. A player builds Air Bases freely; an AI government only as many
-# as its aircraft need.
+# as its army and its budget call for.
 te_aw_may_build_base = {
 	OR = {
 		is_ai = no
@@ -139,6 +170,7 @@ te_aw_may_build_base = {
 			text = te_aw_ai_base_cap_tt
 			in_default = no
 			te_aw_ai_bases_wanted >= 1
+			te_aw_ai_cost_next <= te_aw_ai_budget
 		}
 	}
 }

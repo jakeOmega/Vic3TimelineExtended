@@ -260,3 +260,110 @@ te_occ_ask_button = {
 		}
 	}
 }
+
+# Its stance (te_occ_stance). The two that aren't in force show.
+te_occ_cooperate_button = {
+	name = "TE_OCC_COOPERATE_BUTTON"
+	desc = "TE_OCC_COOPERATE_BUTTON_DESC"
+
+	visible = {
+		te_occ_stands = yes
+		NOT = { te_occ_cooperates = yes }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_occ_ai_would_cooperate = yes
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_occ_stance_lock_tt
+			NOT = { has_variable = te_occ_stance_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_occ_cooperate_button_tt
+		hidden_effect = {
+			te_occ_set_stance = { N = 1 }
+		}
+	}
+}
+
+te_occ_obstruct_button = {
+	name = "TE_OCC_OBSTRUCT_BUTTON"
+	desc = "TE_OCC_OBSTRUCT_BUTTON_DESC"
+
+	visible = {
+		te_occ_stands = yes
+		NOT = { te_occ_obstructs = yes }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_occ_ai_would_obstruct = yes
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_occ_stance_lock_tt
+			NOT = { has_variable = te_occ_stance_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_occ_obstruct_button_tt
+		hidden_effect = {
+			te_occ_set_stance = { N = 2 }
+		}
+	}
+}
+
+te_occ_wait_button = {
+	name = "TE_OCC_WAIT_BUTTON"
+	desc = "TE_OCC_WAIT_BUTTON_DESC"
+
+	visible = {
+		te_occ_stands = yes
+		OR = {
+			te_occ_cooperates = yes
+			te_occ_obstructs = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_occ_ai_would_cooperate = no
+				te_occ_ai_would_obstruct = no
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_occ_stance_lock_tt
+			NOT = { has_variable = te_occ_stance_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_occ_wait_button_tt
+		hidden_effect = {
+			te_occ_set_stance = { N = 0 }
+		}
+	}
+}

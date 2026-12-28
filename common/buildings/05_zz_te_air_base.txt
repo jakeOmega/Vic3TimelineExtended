@@ -1,13 +1,11 @@
-﻿# Strategic air war (docs/systems/mod_systems/air_war.md): the Air Base, whose people fly and serve the raids and
-# die on them. A government building, only while the game rule is on. A staffed
-# level serves five battalions of aircraft (te_aw_base_mult); aircraft beyond that
-# still raid, at half strength. The file's name places it after vanilla's military
-# buildings (05_zz_te_military_base.txt has the rule). bg_government, as the
-# Military Base.
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md): the Air Base. Each level
+# forms and keeps one air wing, which bombs the enemy or intercepts its bombers
+# (te_aw_form_wings). A government building, only while the game rule is on. The
+# file's name places it after vanilla's military buildings
+# (05_zz_te_military_base.txt has the rule). bg_government, as the Military Base.
 building_air_base = {
 	building_group = bg_government
-	# The Military Base's until it has its own.
-	icon = "gfx/interface/icons/building_icons/building_military_base.dds"
+	icon = "gfx/interface/icons/building_icons/building_air_base.dds"
 	city_type = city
 	levels_per_mesh = -1
 
@@ -17,6 +15,7 @@ building_air_base = {
 
 	production_method_groups = {
 		pmg_base_building_air_base
+		pmg_fuel_building_air_base
 	}
 
 	potential = {
@@ -27,6 +26,10 @@ building_air_base = {
 
 	can_build_government = {
 		owner ?= { te_aw_may_build_base = yes }
+		custom_tooltip = {
+			text = te_aw_no_dmz_tt
+			NOT = { has_variable = has_demilitarized_zone }
+		}
 	}
 
 	can_build_private = {
@@ -40,6 +43,29 @@ building_air_base = {
 				owner ?= { is_at_war = yes }
 			}
 			add = 2000
+		}
+		# Bombers fly from the base's state (te_aw_mark_bases), so one near a rival, or near the enemy in a war, reaches more.
+		if = {
+			limit = {
+				owner ?= {
+					is_at_war = yes
+					save_temporary_scope_as = te_aw_builder
+				}
+				OR = {
+					any_neighbouring_state = { owner ?= { has_war_with = scope:te_aw_builder } }  # REVIEWED 2026-12-28: a state's neighbors
+					any_sea_node_adjacent_state = { owner ?= { has_war_with = scope:te_aw_builder } }  # REVIEWED 2026-12-28: the states on its Sea Node
+				}
+			}
+			add = 3000
+		}
+		else_if = {
+			limit = {
+				owner ?= { save_temporary_scope_as = te_aw_builder }
+				any_neighbouring_state = {  # REVIEWED 2026-12-28: a state's neighbors
+					owner ?= { has_diplomatic_pact = { who = scope:te_aw_builder type = rivalry } }
+				}
+			}
+			add = 1000
 		}
 	}
 

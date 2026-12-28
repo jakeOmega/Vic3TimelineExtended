@@ -727,7 +727,10 @@ concept_te_ct_foil = {
 concept_te_aw_campaign = {
 	shown_in_encyclopedia = no
 }
-concept_te_aw_strength = {
+concept_te_aw_effectiveness = {
+	shown_in_encyclopedia = no
+}
+concept_te_aw_wing = {
 	shown_in_encyclopedia = no
 }
 concept_te_ct_network = {
@@ -761,6 +764,9 @@ concept_te_reb_ground = {
 	shown_in_encyclopedia = no
 }
 concept_te_reb_reach = {
+	shown_in_encyclopedia = no
+}
+concept_te_reb_garrison = {
 	shown_in_encyclopedia = no
 }
 concept_te_reb_campaign = {

@@ -2,91 +2,171 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-A country at war sends its aircraft against an enemy's industry, railways or cities, or keeps them at home. Behind the
+A country forms air wings at its Air Bases out of aeroplanes, fuel, ammunition and people. They bomb an enemy's industry,
+railways or cities, or intercept its bombers. Aircraft in armies are close air support and take no part. Behind the
 `te_air_war_rule` game rule, off by default until it has been played; every reader goes through `te_air_war_on`.
+Redesigned 2026-12-28 with the owner, who commented on the design before it was built.
 
 Files: `te_air_war_*` in `common/scripted_effects/` (its header lists every variable), `scripted_triggers/`,
-`script_values/` (every number), `scripted_buttons/`, `static_modifiers/`, `on_actions/`, `scripted_progress_bars/`;
-`common/journal_entries/je_te_air_war.txt`, `events/te_air_war_events.txt`. Every figure is a first proposal.
-`test_air_war.py` holds the figures typed in the text to the script; `docs/testing/air-war-playtest.md` lists what only
-the game can show.
+`script_values/` (every number), `scripted_guis/` (the panel's controls), `static_modifiers/`, `on_actions/`;
+`gui/journal_entry_widgets/te_air_war_widget.gui`;
+`common/buildings/05_zz_te_air_base.txt` and its methods in `te_air_base_pms.txt`;
+`common/journal_entries/je_te_air_war.txt`, `events/te_air_war_events.txt`. Every figure is a first proposal, tried only
+in a small model of the raids. `test_air_war.py` runs that model on the script's constants and holds the figures typed in
+the text to the script; `docs/testing/air-war-playtest.md` lists what only the game can show.
 
 ## The Month
 
-`te_aw_month` (country pulse) does everything for a country at war that has bombers, or that an enemy's can reach: it
-finds the enemies in reach, counts the damage to its own cities, lets the AI choose, flies the raids and refreshes the
-attacker's modifiers. The entry only shows this and holds the orders. An order counts from the next raids, and the home
-defense reads the effort *last flown* (`te_aw_flown`), so switching back and forth gains nothing and no lock is needed.
+`te_aw_month` (country pulse, so ROOT is the country) does everything for a country with an Air Base, or one an enemy's
+bombers reach: it forms the wings (`te_aw_form_wings`), and at war finds the enemies in reach, lets the AI choose, flies
+the raids (`te_aw_war_month`). Then wings change role, the bases are told what to buy, and a player's panel has its
+figures and the next raid worked out (`te_aw_note_panel`).
 
-`te_aw_state_month` (state pulse) repairs a damaged state, whoever owns it by then. `te_aw_refresh_state` is the only site
-that adds the three damage modifiers.
+`te_aw_state_month` (state pulse) repairs a damaged state, whoever owns it by then, and is the only site that adds the
+three damage modifiers. A raid only writes the variables: `add_modifier` reads its multiplier from ROOT, which in a raid
+is the attacker.
 
-## Air Strength and Defense
+## Air Wings
 
-`te_aw_force_now`: aircraft battalions, each type weighted by its offense over the first bomber's. Defense
-(`te_aw_defense_now`) is that force times its home share (1.25 with everything at home, then 0.78, 0.56 and 0.34 at
-effort 1 to 3), plus 0.2 for each Military Base level (at most 8) times the best aircraft the country knows
-(`te_aw_grade`), all times 1.25 with Radar. A Missile Defense System halves a hit in its own state.
+One wing for each Air Base level, held as two country variables, `te_aw_b` (bombers) and `te_aw_i` (interceptors), in
+parts of a wing. Every empty level forms its wing in three months, side by side. A base short of people or goods
+(`te_aw_supply_share`, from the `workforce_scaled` `state_te_aw_base_add`) forms them more slowly, and wings past what the
+bases supply waste away over two years. Closing a base or losing its state takes its wing. An occupied state's base still
+counts: the planes are pulled back (owner). Bases have no size limit.
+
+| Goods a week for each wing | Aeroplanes | Ammunition | Radios | Oil |
+|---|---|---|---|---|
+| Forming | 40 | 10 | 10 | 10 |
+| Standing by | 4 | 2 | 2 | 4 |
+| Raiding | 4 | 27 | 2 | 29 |
+
+The methods list the standing figures, and `te_aw_refresh_bases` turns each good up or down with a `goods_input_*_mult`
+modifier for the country's mix of wings (`te_aw_bill_*`). At base prices forming costs about £105,000 a wing, standing by
+£1,060 a week and raiding £3,310.
+
+A level employs 1,000: the 300 who fly (200 soldiers, 100 officers) and 700 ground crew, 600 machinists and 100
+engineers, then 400 and 300 with jets and 200 and 500 with stealth aircraft. Script moves the bases to the next crew
+(`te_aw_set_crews`). The oil method's emissions line counts the oil of standing by, not of raids.
+
+**Fuel** is a second method group: Aviation Fuel, Hydrogen Fuel (Electric Vehicles), Microfusion Engines (Microfusion
+Cells) and Antimatter Engines (Antimatter Production). The last two raise what a raid does to far states to 85% and 100%,
+averaged over the bases. The AI keeps the cheapest.
+
+## Effectiveness
+
+`te_aw_effectiveness` is 1 + `country_te_aw_effectiveness_mult`, and every rule counts wings times it: at +100%, 10 wings
+do as 20 and lose the same share. Anything can add to the modifier. Technology gives +50% (Jet Engine Technology), +75%
+(Supersonic Aircraft), +150% (Stealth Technology), +250% (Space Militarization) or +400% (Orbital Weapon Platforms), each
+replacing the last, climbing over two years (`te_aw_rearm`). Wings then buy more aeroplanes, by half the bonus. Military
+Bases get the technology bonus at the same pace.
+
+## Doctrine and Roles
+
+`te_aw_share` is the percentage of the wings that is to bomb, in steps of 5; a new country starts at 35, a country that is
+bombing keeps at least 5, and Home Defense sets 0. Wings move toward it by a twelfth
+of them a month under Specialized (the default) and at once under Multirole, whose wings buy 40% more goods, 15% with
+jets. New wings go to the role that is short. A change of doctrine keeps the slow pace for a year and costs 25% of
+effectiveness, fading over it. A raid flies with the bombers there are, not with those ordered.
+
+## Defense
+
+0.8 for each interceptor wing, times effectiveness, and 0.4 for each Military Base level (at most 12), times the
+technology bonus; neighbors on its side add half their interceptors' points (`te_aw_allies`); all times 1.25 with Radar.
 
 ## Reach
 
-`te_aw_mark_reach` writes `te_aw_rng` on each of an enemy's states: 1 when the state is next to land our side holds,
-within our strategic adjacency across a sea, or in a strategic region where our side holds land; 0.7 in the rest of a
-region it reaches so; otherwise 0, 0.4 with Jet Engine Technology and 0.7 with Supersonic Aircraft. "Our side" is every
-co-belligerent. A state our side already occupies is out. This doesn't use the nuclear system's `nd_reach` lists, which
-exist only for armed countries.
+Range counts from Air Bases, not from any land our side holds (owner, 2026-12-28). `te_aw_mark_side` lists our side's states
+with a base, "our side" being every co-belligerent, and `te_aw_mark_reach` writes `te_aw_rng` on each of an enemy's states:
+1 in a base's strategic region, next to a base's state, or on the same Sea Node; 0.7 in the rest of a region reached so;
+otherwise 0, 0.4 with Jet Engine Technology and 0.7 with Supersonic Aircraft, or more with the late fuels. With no base on
+our side nothing is in reach, whatever the technology. A base in a state the enemy holds launches nothing
+(`te_aw_can_launch`), though its wings still count. A state our side already occupies is out. This doesn't use the nuclear
+system's `nd_reach` lists, which exist only for armed countries.
+
+One effect rates a state, `te_aw_rate_reach`, and the Map Room's Bomber Range (116) asks it for every state in the world, at
+peace too, so the map and the raids can't disagree. Its button is beside the "?" at the top of the entry. The entry's own map
+is another: the damage done.
 
 ## A Raid
 
-A month's raids hit as many states as the effort, best first: GDP for industry, infrastructure for railways, people for
-cities, each times its reach and what still stands. Each hit is 0.3 × the share that gets through (force sent over force
-sent plus 0.8 × defense) × mass (the force sent at one state against 1 for each 200,000 people) × reach × technology
-(1, then 1.15, 1.3 and 1.6). Damage runs 0 to 1 for each of the three kinds and is repaired by 10% a month at war, 20%
-in peace. At full damage: manufacturing throughput −50%; infrastructure −60%; standard of living −4 and tax collection
-−25%.
+The share that gets through is wings sent ÷ (wings sent + defense). It is also the most damage a state can take, halved by
+a Missile Defense System. Bombers fill the best state first (GDP for industry, infrastructure for railways, people for
+cities, each times its reach and what still stands), one wing for each million people and at least one, then go on to the
+next. Wings left over go round again, three times at most. A full raid does 0.3 × the state's limit × reach × technology
+(1, then 1.15, 1.3 and 1.6). Damage runs 0 to 1 for each of the three kinds and is repaired by 10% a month at war, 20% in
+peace. At full damage: manufacturing throughput −50%; infrastructure −60%; standard of living −4 and tax collection −25%.
 
-A raid on industry or railways also does 30% of its damage to the city, down to 5% with Precision-Guided Munitions. A
-raid on cities does 30% of its damage to industry. City damage kills up to 0.6% of a state's people at a hit of 1,
-halved by the shelters of `te_aw.1`. The kill effect is only known to take a literal, so `te_aw_kill_people` takes the
-nearest of five steps, and tells Demographics first (`te_demog_note_kills`).
+A raid on industry or railways also does 30% of its damage to the city, down to 5% with Precision-Guided Munitions. A raid
+on cities does 30% of its damage to industry. The damage done to a city kills up to 0.6% of a state's people at 1, halved
+by the shelters of `te_aw.1`. The kill effect is only known to take a literal, so `te_aw_kill_people` takes the nearest of
+five steps, and tells Demographics first (`te_demog_note_kills`).
 
-## Air Bases
+## Losses
 
-`building_air_base` (Bombing Aircraft; hidden while the rule is off) employs 800 soldiers and 200 officers a level and
-grants `state_te_aw_base_add`, five battalions of aircraft served a staffed level. `te_aw_base_mult` runs from 0.5 with
-none served to 1 with all, and multiplies the force sent, its cost and its losses. A base has no part in the home
-defense. The AI builds levels for all its aircraft at war and half of them in peace, never more
-(`te_aw_may_build_base`).
+The attacker loses 2% of the wings sent a month plus 4% × defense ÷ wings sent, at most half. Interceptors lose half as
+many as the bombers at even odds, times wings sent ÷ defense, at most 10% of them, shared with the allies who helped.
 
-`te_aw_kill_crews` kills 100 people a month for each battalion times the loss rate, four soldiers to one officer, shared
-among the states by what their bases serve, or by barracks levels in a country with no staffed base, at most half a base
-in a month. The kill effects choose by profession, never by workplace, so some of the dead come from barracks beside a
-base; a pop type of its own is issue #3118. The dead count as war dead in the census. Its icon is the Military Base's for
-now.
+A lost wing kills the 300 who flew it (`te_aw_kill_crews`), shared among the states by base levels. The kill effects
+choose by profession, never by workplace, so some of the dead come from barracks beside a base; a pop type of its own is
+issue #3118. Ground crew survive. The dead count as war dead in the census.
 
-## What It Costs
+## What a Year of Raids Does
 
-£7,800 a month for each point of strength sent; more aeroplanes bought by the barracks for losses, which grow with the
-defense met (`te_aw_losses_modifier`); and 20% of the aircraft's offense and defense in battle for each step of effort.
-No effect takes men from a battalion, so people die through the bases (above). Raids on cities add 0.35 infamy a month for each
-step of effort and a UN aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid
-them.
+From the model in `test_air_war.py`, with no effectiveness bonus and losses replaced. The first four rows and the last
+have Radar; the first two and the last 10 Military Base levels.
 
-## Cities and War Support
+| Sent | Kept home | Defender | Through | Manufacturing, country | Worst state | Wings lost |
+|---|---|---|---|---|---|---|
+| 20 | 20 | 60 million | 44% | −11% | −20% | 17 |
+| 40 | 13 | 60 million | 69% | −27% | −31% | 18 |
+| 20 | none, 10 Military Bases | 7.5 million | 80% | −36% | −36% | 7 |
+| 20 | none, 30 Military Bases | 7.5 million | 57% | −26% | −26% | 12 |
+| 40 | nothing | 60 million | 100% | −44% | −45% | 10 |
+| 100 | nothing | 7.5 million | 100% | −45% | −45% | 24 |
+| 1 | 100 | 60 million | 1% | 0% | −0.1% | 6 |
 
-`te_aw_terror` is the city damage averaged over the bombed country's people. Its war support a beat is that times
-(−2 + 0.25 for each month of it), at most +1: the raids wear a country down for eight months and harden it after.
+## Infamy and War Support
+
+Raids on cities (and only those) add 0.39 infamy a month times the share of wings that bomb, under infamy's decay, and a
+UN aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid them.
+
+`te_aw_terror` is the city damage averaged over the bombed country's people. Its war support a beat is that times −3 at
+first, fading to −1 over a year. It never helps the bombed country.
 
 ## The AI
 
-Chosen each month in `te_aw_ai_choose`, never by the buttons. Home Defense in default, with under 3 strength, when under
+Orders are chosen each month in `te_aw_ai_choose`, never by the buttons. Home Defense in default, with no wings, when under
 20% would get through, or when a stronger enemy is bombing it. Cities only under Total War, and then only when it is
-losing or bombed itself. Railways once the war is two years old. Otherwise industry. Effort 3 when losing or under Total
-War, 1 when short of six months' cost in gold.
+losing or bombed itself. Railways once the war is two years old. Otherwise industry. It sends all its wings when losing or
+under Total War, 35% when short of half a year's raids in gold, and 65% otherwise.
+
+It wants a wing for every ten battalions in peace and every four at war with an enemy in reach of either side, out of
+default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). It puts them first in
+states next to an enemy or across a sea from one, and in peace next to a rival (the building's `ai_value`). In peace it goes back
+to 35% bombers, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).
+
+## The Panel
+
+The entry's panel follows a mock-up the owner approved on 2026-12-28
+(https://claude.ai/artifact/Vrdhd6cuyEGGTJbN7w8CgL). From the top: four figures (Air Wings, Effectiveness, Air Defense,
+Supplied), Orders, Next Raid (only while we bomb), Our Wings, Raids on Us, This War and Air Bases. A country with no base
+sees its dead of the raids and how to get a first wing. The buttons and what they set are live. Whatever has to walk
+states, such as the levels, the Military Bases or the enemy's defense, is stored at the month (`te_aw_p_*`), and the next
+raid is worked out again after each new order by the hidden `te_aw.3`. That forecast flies the raid's own rounds without
+the damage and leaves its rows on the enemy's states in timed variables. Icons: `docs/systems/air_war_gui_icons.md`.
+
+Where the build differs from the mock-up: an enemy's name brings its own flag, a bombed country's War Support has a line
+of its own beside its dead, the Air Bases section shows in war too and starts closed, and there is no Build an Air Base
+button, because nothing in the game's interface opens that list from a journal entry.
+
+## Disarmament and Nuclear Strikes
+
+A Demilitarized Zone and Forced Disarmament dismantle the bases in their states, and none can be built in a zone. A
+tactical nuclear strike halves them. A state collapse leaves them, since its texts name what it removes.
 
 ## What Was Left Out
 
-- Men lost from battalions (no effect does it), and Airmen as a pop type (#3118).
-- Air Bases as a target.
+- Air Bases as a target, and wings formed from the Strategic Reserve's aeroplanes (both the owner's choice for now).
+- Airmen as a pop type (#3118).
 - Choosing single states as targets: the raids pick the best in reach.
 - Bombing a country we are not at war with.

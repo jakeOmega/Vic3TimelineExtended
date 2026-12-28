@@ -120,6 +120,8 @@ armed forces.
 | Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a battalion limit, from a tenth of its army to all of it. After a year's grace, an army over the limit adds infamy every month of peace, 1 a month at twice the limit and at most 1.5, until infamy reaches 50; downsize barracks to comply. A stricter limit costs more infamy as a war goal. |
 | Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
+| Neutrality | International Relations | Yes | The conceding country can't be in an alliance, a defense organization or a defensive pact with anyone but the country it promised. By agreement it must leave its alliances first; a war can end them for it. Anyone can still guarantee its independence. It costs the other side 100 influence, and breaking it early 5 to 20 infamy. |
+| Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. |
 | Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
 The requirements on Minority Protection, Religious Mission Rights and Joint
@@ -710,35 +712,117 @@ and a country can be in only one. An international organization is a standing
 group whose members each have one vote, and a country can join several, whatever
 bloc it is in.
 
-The International section of the Nation tab shows how many you belong to. Click
-it for the International Organizations window, which lists the world's
-organizations and shows the chosen one's members, its terms, the motion before
-it, the countries that could join and those its members are at odds with.
+The International section of the Nation tab shows how many you belong to, and the
+Diplomacy tab of any country's panel lists the ones it is in. The
+button there, or the one at the foot of the Diplomacy panel's Overview, opens the
+International Organizations window, which lists the world's organizations and
+shows the chosen one's members, its terms, the motion before it, the countries
+that could join and those its members are at odds with. A long list opens on its
+first rows: the largest economies, or those that most want in.
 
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
-| Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Better unit defense and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
-| Trade | International Exchange Standards | 75 influence | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
-| Consultation | Multilateral Alliances | 50 influence | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
+| Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Units that train and gain experience faster, and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
+| Trade | International Exchange Standards | 75 influence, and 25 for each 100% of strength past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
+| Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
 
-A great power pays twice the influence. If you belong to several organizations
-for the same purpose, only the best one's bonus counts, so a second one costs
-influence for nothing.
+A major power pays twice the influence and a great power four times. You can
+belong to several organizations for the same purpose, if their rules allow it.
+Only the best one's bonus counts, but every duty does: two defense organizations
+mean two groups to stand with. A new seat also costs 50% more for each one you
+already hold for that purpose, and all of them then share the rise: with two,
+each costs 25% more.
 
 **Founding.** Found an Organization asks what the body is for and whom it is
-for: your part of the world, your heritage, your former empire, the countries
-outside any bloc, or anyone. The page lists the countries that would join today,
-and you need at least two. Relations count most. For defense, a country also
-looks at its rivals: one it shares with you draws it in, and one already in the
-group keeps it out. An outsider to the circle can still apply, but the members
-are much less likely to have it. Two countries can't join the same organization
+for. It can have several purposes, and members then get every bonus and pay
+every price. It can be for your continent and any others you add, your heritage,
+your former empire, the countries outside any bloc, or anyone. The page lists
+the countries that would join today, and you need at least two. Leave out any
+you don't want as first members; below them, hover the ones that wouldn't come
+to see what they lack. Relations count most. For defense, a country also looks
+at its rivals: one it shares with you draws it in, and one already in the group
+keeps it out. An outsider to the circle can still apply, but the members are
+much less likely to have it. Two countries can't join the same organization
 while one has an embargo on the other. If the embargo comes later, an AI member
-under it soon leaves.
+under it soon leaves. An organization's page lists the members an embargo stands
+between you and.
+
+**Rules.** On the founding page you also pick the rules, which the members can
+later change by a vote. Until you choose otherwise, an organization works as
+described below.
+
+| Rule | You can choose |
+|---|---|
+| Admission | Open to the countries it is for, a majority, two votes for each one against, every member, the founder's invitation, or closed |
+| Big decisions | A majority, two votes for each one against, or every member |
+| Weight of a vote | One each, by rank, by population, by GDP, or only the member with the most prestige |
+| When members are called | Any attack, one that demands land or independence, or once home soil is occupied |
+| Staying out of a call | Free, or a loss of relations, then of prestige, then a vote on expelling the member |
+| Attacking a member | Nothing, the seat, infamy, or both |
+| Embargoing a member | Nothing, a vote on expelling it, or the seat |
+| Leaving | Free, or a loss of relations, then infamy too |
+| Who proposes | Any member, or the one with the most prestige |
+| Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
+| Shared authority | None, 25 authority from every member, or 50 |
+| Tariffs (trade) | Each member its own, halved, or none |
+| Keeping the peace (consultation) | Not asked, or members gain 15% or 30% more infamy |
+| Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
+
+**Strength.** The rules set how strong an organization is, from 50% to 300%, and
+its bonuses grow with it. The usual rules give 100%. Hover a choice to see what
+it adds or takes away.
+
+| Rule | Weaker | Stronger |
+|---|---|---|
+| Shared authority | | 25 authority +50%, 50 authority +100% |
+| Leaving | Free −25% | Infamy too +25% |
+| Attacking a member | | The seat or infamy +25%, both +50% |
+| Embargoing a member | | A vote +25%, the seat +50% |
+| Other memberships | Allowed, for defense −25% | None alike +25% |
+| Staying out of a call | Free −25% | 25 relations +10%, prestige too +25%, a vote too +50% |
+| When members are called | Land or independence −25%, home soil −50% | |
+| Tariffs | | Halved +25%, none +50% |
+| Keeping the peace | | 15% infamy +25%, 30% infamy +50% |
+
+The tariff rule lowers a member's highest rates by itself, toward every country.
+A free trader gives nothing up. Sharing
+authority takes the technology for it: Multilateral Alliances or International
+Exchange Standards for 25, Intergovernmental Organizations for 50.
+
+Strict rules cost you members. A country with little say under your weighting is
+much less willing to join, and so is one facing a high price for staying out or
+leaving. Admission works both ways: a country is readier to join if the rule can
+keep out countries it dislikes, and less ready if it has no say, because the door is open or the founder alone
+invites. An organization for your part of the world that answers only once home
+soil is occupied doesn't answer for a member's distant colonies.
+
+Subjects that come in with their overlord get the bonus but no vote. The overlord
+pays 5 influence for each, doubled for a major power and four times for a great
+one, and they leave when it does.
+
+**Name and emblem.** The page suggests a name. To build your own, pick a form (the
+buttons show the name each gives), a body such as Union or League, and a place:
+your country, capital, continent, culture or the world. Then pick one of sixteen
+emblems.
 
 **Votes.** One motion stands at a time, for up to three months, and an alert
-tells you when your vote is awaited. Admitting a country and loosening the
-charter need more votes for than against. Deepening the charter, expelling a
-member and acting against a country need two votes for each one against.
+tells you when your vote is awaited. Admitting a country, or a
+change that makes the organization weaker, needs more votes for than against.
+Expelling a member, acting against a country, embargoing one and any other change
+of a rule need two votes for each one against.
+
+The other members vote in the motion's last month. Until then the page shows how
+each leans, and hovering a member lists what moves it: relations with the country
+concerned, its needs, wars and rivalries, and the cost. You have that time to
+improve relations with the undecided. Before you propose anything, hover the
+country to see how the vote would go today. A country remembers a vote about itself: 5 better relations with each
+member that voted its way, 5 worse with the rest.
+
+You can also buy votes. **Ask for a Vote**, in a fellow member's diplomatic actions
+or on its row of the page, has it vote your way at once, and you owe it an
+obligation. Each member can be asked once in a vote. To get into an organization,
+sign a treaty with **Support for Entry** with its members first: their votes are then yours
+when the motion opens. Where only the founder invites, the founder's promise is enough to join.
 
 **Acting against a country** is what a group can do that you can't do alone. The
 target is an outsider that some member has as a rival or is at war with. For
@@ -747,25 +831,38 @@ trade advantage (trade) or prestige (consultation), and every member's relations
 with it fall by 15. Weigh that before you vote for it against a friend, and
 expect the same if you make rivals inside a strong organization.
 
-**The charter** has three levels. Each one past the first adds the full bonus
-again and takes 25 authority from every member. The second needs Multilateral
-Alliances or International Exchange Standards, the third Intergovernmental
-Organizations. In a defense organization it also binds: a member that stays out
-of another's defense loses 5 relations with it at the first level, but 25
-relations and 10% of its prestige for five years at the second and third. You
+**Embargoing a country together** is open to trade and defense organizations,
+against the same targets. Each member that votes for it loses 30 relations with the target and
+embargoes it, if relations are then Poor or worse. Its seat costs less influence, by half
+of what the embargo costs. Members that vote against stay out, and lose 10
+relations with each that takes part, as does anyone who drops out later. A
+majority can lift it, and AI members tire of it over the years.
+
+**Staying out.** In a defense organization, a member that stays out of another's
+defense loses 5 relations with it, unless the rules set another price. You
 aren't asked to fight your own ally, bloc partner or subject, or a country you
 have a truce with.
+
+Members can also sign cheaper treaties with each other, under names of their own.
+They work like the ordinary ones, and end if either country leaves.
+
+| Between members | Works like | Influence | Organization for |
+|---|---|---|---|
+| Most Favored Nation | Trade Privileges | 25, not 50 | Trade |
+| Freedom of Establishment | Investment Rights, with no interest needed in the region | 10, not 25 | Trade |
+| Status of Forces Agreement | Military Access | 10, not 25 | Defense |
+| Stationed Forces | Guarantee Independence, between countries of the same rank too | 10, not 50 | Defense |
 
 Fellow members count elsewhere too. They lean toward each other's proposals at
 the [United Nations](10-united-nations.md). Members of a defense organization can sign
 a Nuclear Guarantee or Joint Military Exercises without an alliance. A trade or
-consultation charter at the third level counts as alignment for the
+consultation organization that shares 50 authority counts as alignment for the
 [regional unions](#formable-countries), so an economic community can become a
 union without a shared bloc.
 
-A member that opens a diplomatic play against another loses its seat in every
-organization they share before the others are called, and so does one that goes
-to war on the attacker's side. An organization with one member left ends. AI
+Where the rules say so, a member that opens a diplomatic play against another
+loses its seat before the others are called, and so does one that goes to war on
+the attacker's side. An organization with one member left ends. AI
 countries found, join, vote and leave by the same rules, and great powers found
 the most.
 
@@ -920,3 +1017,8 @@ claims](02-timeline.md#leasing-seabed-claims)). Covert operations are in [Cultur
 warfare](11-influence.md), nuclear warnings and strikes in [Nuclear
 weapons](14-nuclear.md), and UN lobbying in [The United
 Nations](10-united-nations.md).
+
+A country's panel and its right-click menu list the mod's actions in groups of
+their own: Covert Operations, Soft Power, Nuclear and Strategic, and United
+Nations. The rest stay under Diplomatic Actions, and a group with nothing to
+offer against that country isn't shown.

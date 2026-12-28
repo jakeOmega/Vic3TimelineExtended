@@ -270,7 +270,7 @@ te_jmap_nuke_guaranteed = {
 		save_temporary_scope_as = te_jmap_guaranteed_scope
 		any_scope_treaty = {
 			any_scope_article = {
-				has_type = guarantee_independence
+				te_md_is_guarantee = yes
 				source_country = scope:te_jmap_viewer_scope
 				target_country = scope:te_jmap_guaranteed_scope
 			}
@@ -672,5 +672,107 @@ te_jmap_ins_armed = {
 	owner ?= {
 		has_variable = te_px_backers
 		var:te_px_backers > 0
+	}
+}
+
+# Bomber Range (116, 2026-12-28): what te_jmap_store_bomber_range left on the state. State scope. A raid from the viewer's
+# side would do some of its damage here.
+te_jmap_aw_reached = {
+	te_jmap_aw_reach > 0
+}
+# An Air Base stands here that bombers on the viewer's side fly from.
+te_jmap_aw_based = {
+	has_variable = te_jmap_aw_base
+}
+# There is one anywhere.
+te_jmap_aw_flying = {
+	global_var:te_jmap_viewer ?= { has_variable = te_jmap_aw_flies }
+}
+
+# Rebellions (117, and je_te_rebellions's own page, 2026-12-28): a rebellion stands in the state (te_reb_in, its seat,
+# which holds its record). State scope.
+te_jmap_reb_here = {
+	te_reb_on = yes
+	var:te_reb_in ?= { te_reb_is_seat = yes }
+}
+te_jmap_reb_answer = {
+	var:te_reb_in ?= { var:te_reb_answer ?= $N$ }
+}
+# Another country arms it openly.
+te_jmap_reb_armed = {
+	te_jmap_reb_here = yes
+	te_jmap_reb_backers > 0
+}
+# It gets help from abroad of any kind, which only its own government is told: the backer may be a covert one.
+te_jmap_reb_abroad_ours = {
+	te_jmap_reb_here = yes
+	te_jmap_owner_is_viewer = yes
+	var:te_reb_in ?= {
+		has_variable = te_reb_abroad
+		var:te_reb_abroad > 0
+	}
+}
+te_jmap_reb_helped = {
+	OR = {
+		te_jmap_reb_armed = yes
+		te_jmap_reb_abroad_ours = yes
+	}
+}
+
+# Garrisons (118, 2026-12-28): the month has counted what the state needs (te_gar_need). State scope.
+te_jmap_gar_asked = {
+	te_gar_on = yes
+	te_gar_counted = yes
+}
+# A garrison where none is needed.
+te_jmap_gar_unasked = {
+	te_gar_on = yes
+	has_building = building_garrison
+}
+# Why it needs one: it was taken in a war, it rebelled.
+te_jmap_gar_war = {
+	has_variable = te_gar_r_war
+}
+te_jmap_gar_rose = {
+	has_variable = te_gar_r_rose
+}
+
+# Organizations (119, 2026-12-28): the state's country and the organization chosen on its page (te_jmap_io_org, a container,
+# dropped when it ends: te_jmap_io_drop). State scope. It acts against the country.
+te_jmap_io_target = {
+	owner ?= { save_temporary_scope_as = te_jmap_io_c }
+	global_var:te_jmap_io_org ?= { var:te_io_ad ?= scope:te_jmap_io_c }
+}
+te_jmap_io_member = {
+	owner ?= { save_temporary_scope_as = te_jmap_io_c }
+	global_var:te_jmap_io_org ?= {
+		has_variable_list = te_io_m
+		is_target_in_variable_list = { name = te_io_m target = scope:te_jmap_io_c }
+	}
+}
+# A subject that sits with its overlord, without a vote (te_io_sits_under).
+te_jmap_io_under = {
+	owner ?= {
+		is_subject = yes
+		save_temporary_scope_as = te_jmap_io_c
+	}
+	global_var:te_jmap_io_org ?= {
+		has_variable_list = te_io_m
+		te_io_sits_under = { C = te_jmap_io_c }
+	}
+}
+# The motion before it is about the country: KIND 1 to admit it, 4 to expel it, 5 to act against it.
+te_jmap_io_motion = {
+	owner ?= { save_temporary_scope_as = te_jmap_io_c }
+	global_var:te_jmap_io_org ?= {
+		var:te_io_mt ?= $KIND$
+		var:te_io_mw ?= scope:te_jmap_io_c
+	}
+}
+te_jmap_io_voted_on = {
+	OR = {
+		te_jmap_io_motion = { KIND = 1 }
+		te_jmap_io_motion = { KIND = 4 }
+		te_jmap_io_motion = { KIND = 5 }
 	}
 }

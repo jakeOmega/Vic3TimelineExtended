@@ -63,7 +63,7 @@ CLICKS = {
     "te_alert_click_nation_tab": {"te_lum_leaving"},
     "te_alert_click_world_events": {"te_we_bids_open"},
     "te_alert_click_ch_picker": {"ch_slot_empty"},
-    "te_alert_click_ch_softpower": {"ch_soft_power_full"},
+    "te_alert_click_ch_softpower": {"ch_soft_power_full", "ch_soft_power_falling", "ch_soft_power_in_debt"},
     "te_alert_click_organizations": {"te_io_vote_open"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
@@ -495,6 +495,8 @@ class ClickTest(unittest.TestCase):
             "ch_slot_empty": "$ch_sp_picker_title$ window",
             "ch_soft_power_full": "$je_ch_widget_softpower_header$ section on the $te_window_tab_cultural_hegemony$ "
                                   + window,
+            "ch_soft_power_falling": "$alert_ch_soft_power_full_action$",
+            "ch_soft_power_in_debt": "$alert_ch_soft_power_full_action$",
         }
         for name, action in expected.items():
             with self.subTest(alert=name):

@@ -43,6 +43,7 @@ te_reb_seat_score = {
 			}
 		}
 		add = te_reb_its_share
+		add = te_gar_risk
 		add = {
 			value = obstinance
 			multiply = 3
@@ -62,18 +63,51 @@ te_reb_its_share = {
 }
 
 # ---- The start (state; scope:te_reb_mv) ----
-# The half-yearly chance, 10 to 40: 10 at activism 0.5, 30 at 1, up to 10 for cover.
+# The half-yearly chance, 20 to 60: 20 at activism 0.5, 50 at 1, up to 10 for cover. It was
+# 10 to 40 until three test games had two to four rebellions a decade in the whole world.
 te_reb_start_chance = {
 	value = scope:te_reb_mv.political_movement_radicalism
 	subtract = 0.5
-	multiply = 40
-	add = 10
+	multiply = 60
+	add = 20
 	add = {
 		value = te_reb_ground_now
 		multiply = 0.67
 	}
-	min = 10
-	max = 40
+	min = 20
+	max = 60
+	multiply = te_gar_chance_mult
+	# an occupied country that won't accept its occupier: up to half as much again
+	if = {
+		limit = { owner ?= { te_occ_stands = yes } }
+		multiply = {
+			value = owner.te_occ_unrest
+			multiply = 0.5
+			add = 1
+		}
+	}
+}
+# What a movement without an organization needs: 0.6, and less where its land has too small a
+# garrison (te_gar_ease_now, read at each look). Scope: political movement.
+te_reb_bar = {
+	value = 0.6
+	if = {
+		limit = { has_variable = te_gar_ease }
+		subtract = var:te_gar_ease
+	}
+	if = {
+		limit = { owner ?= { te_occ_stands = yes } }
+		subtract = {
+			value = owner.te_occ_unrest
+			multiply = 0.15
+		}
+	}
+	min = 0.3
+}
+# The ground it starts with. Scope: state.
+te_reb_start_held = {
+	value = 25
+	add = te_gar_start_ground
 }
 
 # ---- Ground Held (seat) ----
@@ -185,10 +219,20 @@ te_reb_heading = {
 	min = 0
 	max = 100
 }
+# What comes from abroad also slows the fall, by up to 1 a month, so that arms show in a
+# rebellion that is fading too.
+te_reb_push = {
+	value = te_reb_h_abroad
+	multiply = 0.07
+	max = 1
+}
 te_reb_next = {
 	value = te_reb_heading
 	subtract = var:te_reb_held
-	min = -1.5
+	min = {
+		value = -1.5
+		add = te_reb_push
+	}
 	max = 2.5
 	add = var:te_reb_held
 }
@@ -312,8 +356,38 @@ te_reb_reach_now = {
 		limit = { owner = { is_at_war = yes } }
 		multiply = 0.5
 	}
+	# an occupier's soldiers fight them too
+	if = {
+		limit = { owner = { te_occ_stands = yes } }
+		add = {
+			value = owner.te_occ_helpers
+			multiply = 25000
+			divide = {
+				value = te_reb_people_all
+				min = 1
+			}
+		}
+	}
+	# garrisons in those states count whole, war or no war
+	add = {
+		value = te_reb_garrisons_all
+		multiply = 50
+		divide = {
+			value = te_reb_people_all
+			min = 1
+		}
+	}
 	min = 0.3
 	max = 1
+}
+te_reb_garrisons_all = {
+	value = 0
+	scope:te_reb_us = {
+		every_scope_state = {
+			limit = { has_variable = te_reb_in }
+			add = te_gar_soldiers
+		}
+	}
 }
 te_reb_people_all = {
 	value = 0
@@ -516,12 +590,316 @@ te_reb_if_villages = {
 	subtract = te_reb_off_villages
 	min = 0
 }
-# The activism Guarded Villages would end at.
+# The activism Guarded Villages would end at. Arms from abroad keep the ground up while the
+# villages are built, and that angers its movement too.
 te_reb_villages_anger = {
 	value = te_reb_if_villages
 	multiply = 0.0015
 	add = te_reb_base_anger
 	add = 0.1
+	add = {
+		value = te_reb_fc_push
+		multiply = 0.025
+	}
+}
+
+# ---- The forecast (seat): where each answer leaves things two years on ----
+# What the panel says under each answer: te_reb_fc_v_*, 3 a civil war looms, 2 the army has
+# beaten it, 1 its people are calm, 0 it goes on. An estimate from today's figures: it can't
+# see a Sweep, a new backer or a law. scripts/analysis/rebellion_model.py has the same sum
+# (forecast), and test_rebellions.py tries it against the month-by-month model.
+# What slows the fall (te_reb_push) under an answer that lets it in, and under Guarded
+# Villages, which stop half of it.
+te_reb_fc_push = {
+	value = var:te_reb_abroad
+	multiply = 0.07
+	max = 1
+}
+te_reb_fc_push_half = {
+	value = var:te_reb_abroad
+	multiply = 0.035
+	max = 1
+}
+te_reb_fc_drive = {
+	value = te_reb_h_anger
+	add = var:te_reb_arms
+	add = var:te_reb_ground
+	add = te_reb_h_leftover
+	subtract = {
+		value = var:te_reb_months
+		subtract = 12
+		min = 0
+		multiply = 0.25
+	}
+}
+
+te_reb_fc_held_hold = {
+	value = te_reb_fc_drive
+	add = var:te_reb_abroad
+	subtract = 10
+	min = {
+		value = var:te_reb_held
+		subtract = 36
+		add = {
+			value = te_reb_fc_push
+			multiply = 24
+		}
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_hold = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_hold
+		multiply = 0.0015
+	}
+	min = 0
+	max = 1
+}
+te_reb_fc_v_hold = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_hold >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_hold <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_hold < 0.4 }
+		add = 1
+	}
+}
+
+te_reb_fc_held_columns = {
+	value = te_reb_fc_drive
+	add = var:te_reb_abroad
+	subtract = te_reb_off_columns
+	add = 3.6
+	min = {
+		value = var:te_reb_held
+		subtract = 36
+		add = {
+			value = te_reb_fc_push
+			multiply = 24
+		}
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_columns = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_columns
+		multiply = 0.0015
+	}
+	add = 0.06
+	add = {
+		value = te_reb_fc_months_columns
+		multiply = 0.00500
+	}
+	min = 0
+	max = 1
+}
+# Months under it by then: fewer where the army has beaten it sooner.
+te_reb_fc_months_columns = {
+	value = 24
+	if = {
+		limit = { te_reb_fc_held_columns <= 10 }
+		value = var:te_reb_held
+		subtract = 10
+		divide = {
+			value = 1.5
+			subtract = te_reb_fc_push
+		}
+		add = 3
+		min = {
+			value = 12
+			subtract = var:te_reb_months
+		}
+	}
+	if = {
+		limit = { te_reb_columns = yes }
+		add = te_reb_since_now
+	}
+	min = 0
+	max = 24
+}
+te_reb_fc_v_columns = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_columns >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_columns <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_columns < 0.4 }
+		add = 1
+	}
+}
+
+te_reb_fc_held_villages = {
+	value = te_reb_fc_drive
+	add = {
+		value = var:te_reb_abroad
+		multiply = 0.5
+	}
+	subtract = te_reb_off_villages
+	add = 2
+	min = {
+		value = var:te_reb_held
+		subtract = 21
+		add = {
+			value = te_reb_fc_push_half
+			multiply = 14
+		}
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_villages = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_villages
+		multiply = 0.0015
+	}
+	add = 0.03
+	add = {
+		value = te_reb_fc_months_villages
+		multiply = 0.00292
+	}
+	min = 0
+	max = 1
+}
+# Months under it by then: fewer where the army has beaten it sooner.
+te_reb_fc_months_villages = {
+	value = 24
+	if = {
+		limit = { te_reb_fc_held_villages <= 10 }
+		value = var:te_reb_held
+		subtract = 10
+		divide = {
+			value = 1.5
+			subtract = te_reb_fc_push_half
+		}
+		add = 13
+		min = {
+			value = 12
+			subtract = var:te_reb_months
+		}
+	}
+	if = {
+		limit = { te_reb_villages = yes }
+		add = te_reb_since_now
+	}
+	min = 0
+	max = 24
+}
+te_reb_fc_v_villages = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_villages >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_villages <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_villages < 0.4 }
+		add = 1
+	}
+}
+
+te_reb_fc_held_relief = {
+	value = te_reb_fc_drive
+	add = var:te_reb_abroad
+	subtract = 10
+	add = -5
+	min = {
+		value = var:te_reb_held
+		subtract = 36
+		add = {
+			value = te_reb_fc_push
+			multiply = 24
+		}
+	}
+	max = {
+		value = var:te_reb_held
+		add = 60
+	}
+	min = 0
+	max = 100
+}
+te_reb_fc_anger_relief = {
+	value = te_reb_base_anger
+	add = {
+		value = te_reb_fc_held_relief
+		multiply = 0.0015
+	}
+	add = -0.05
+	add = {
+		value = te_reb_fc_months_relief
+		multiply = -0.00833
+	}
+	min = 0
+	max = 1
+}
+# Months under it by then: fewer where the army has beaten it sooner.
+te_reb_fc_months_relief = {
+	value = 24
+	if = {
+		limit = { te_reb_fc_held_relief <= 10 }
+		value = var:te_reb_held
+		subtract = 10
+		divide = {
+			value = 1.5
+			subtract = te_reb_fc_push
+		}
+		add = 3
+		min = {
+			value = 12
+			subtract = var:te_reb_months
+		}
+	}
+	if = {
+		limit = { te_reb_relieves = yes }
+		add = te_reb_since_now
+	}
+	min = 0
+	max = 24
+}
+te_reb_fc_v_relief = {
+	value = 0
+	if = {
+		limit = { te_reb_fc_anger_relief >= 0.98 }
+		add = 3
+	}
+	else_if = {
+		limit = { te_reb_fc_held_relief <= 10 }
+		add = 2
+	}
+	else_if = {
+		limit = { te_reb_fc_anger_relief < 0.4 }
+		add = 1
+	}
 }
 
 # ---- The panel ----

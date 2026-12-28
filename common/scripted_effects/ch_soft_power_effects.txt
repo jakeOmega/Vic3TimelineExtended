@@ -17,7 +17,24 @@ ch_soft_power_monthly = {
 			limit = { NOT = { has_variable = ch_soft_power } }
 			set_variable = { name = ch_soft_power value = 0 }
 		}
+		set_variable = { name = ch_institute_upkeep_now value = ch_institute_upkeep }
 		if = {
+			limit = { ch_soft_power_income < 0 }
+			change_variable = { name = ch_soft_power add = ch_soft_power_income }
+			# The AI closes an institute at the first debt; a player's stand
+			# until the debt is a year's income.
+			if = {
+				limit = {
+					var:ch_soft_power < 0
+					OR = {
+						is_ai = yes
+						ch_soft_power_debt >= ch_soft_power_debt_limit
+					}
+				}
+				ch_soft_power_close_newest = yes
+			}
+		}
+		else_if = {
 			limit = { var:ch_soft_power < ch_soft_power_cap }
 			change_variable = { name = ch_soft_power add = ch_soft_power_income }
 			if = {
@@ -162,6 +179,78 @@ ch_soft_power_monthly = {
 			ch_soft_power_accord = yes
 		}
 	}
+}
+
+# Too deep in debt: the newest institute closes, and we are told. The list keeps
+# the order they opened in (ch_institute_record), so the last one still standing
+# is the newest. One opened before the list existed counts as older than any on
+# it. Scope: country (the owner).
+ch_soft_power_close_newest = {
+	save_temporary_scope_as = ch_institute_owner
+	if = {
+		limit = { has_variable_list = ch_institute_hosts }
+		every_in_list = {
+			variable = ch_institute_hosts
+			limit = {
+				exists = this
+				ch_institute_of_owner_here = yes
+			}
+			save_scope_as = ch_unpaid_host
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:ch_unpaid_host } }
+		random_country = {
+			limit = { ch_institute_of_owner_here = yes }
+			save_scope_as = ch_unpaid_host
+		}
+	}
+	if = {
+		limit = { exists = scope:ch_unpaid_host }
+		remove_diplomatic_pact = { country = scope:ch_unpaid_host type = ch_cultural_institute_action }
+		post_notification = ch_institute_unpaid
+	}
+}
+
+# On opening an institute in scope:target_country: its host goes last on
+# ch_institute_hosts. The list is written again rather than edited, because
+# remove_list_variable breaks its order; hosts whose institute has closed drop
+# out on the way. Scope: country (the owner).
+ch_institute_record = {
+	save_temporary_scope_as = ch_institute_owner
+	if = {
+		limit = { has_variable_list = ch_institute_hosts_old }
+		clear_variable_list = ch_institute_hosts_old
+	}
+	if = {
+		limit = { has_variable_list = ch_institute_hosts }
+		every_in_list = {
+			variable = ch_institute_hosts
+			limit = {
+				exists = this
+				NOT = { this = scope:target_country }
+				ch_institute_of_owner_here = yes
+			}
+			save_temporary_scope_as = ch_institute_kept
+			scope:ch_institute_owner = {
+				add_to_variable_list = { name = ch_institute_hosts_old target = scope:ch_institute_kept }
+			}
+		}
+		clear_variable_list = ch_institute_hosts
+	}
+	if = {
+		limit = { has_variable_list = ch_institute_hosts_old }
+		every_in_list = {
+			variable = ch_institute_hosts_old
+			save_temporary_scope_as = ch_institute_kept
+			scope:ch_institute_owner = {
+				add_to_variable_list = { name = ch_institute_hosts target = scope:ch_institute_kept }
+			}
+		}
+		clear_variable_list = ch_institute_hosts_old
+	}
+	add_to_variable_list = { name = ch_institute_hosts target = scope:target_country }
+	set_variable = { name = ch_institute_upkeep_now value = ch_institute_upkeep_next }
 }
 
 # An act on ourselves: $ACT$ is renaissance, rehabilitation, rally, festival,
@@ -329,5 +418,27 @@ ch_campaign_monthly = {
 				change_global_variable = { name = ch_lf_rival_campaigns add = 1 }
 			}
 		}
+	}
+}
+
+# Monthly, for every country, the Cultural Hegemony rule on or off: a subject
+# whose overlord has a Cultural Institute in it wants its freedom a little
+# less. Run from the host's side, so one that is freed, passes to another
+# overlord or loses the institute drops the modifier at its next month. The one
+# place that adds or removes ch_institute_loyalty. Scope: country.
+ch_institute_loyalty_refresh = {
+	if = {
+		limit = {
+			te_cultural_hegemony_on = yes
+			ch_overlord_institute_here = yes
+		}
+		if = {
+			limit = { NOT = { has_modifier = ch_institute_loyalty } }
+			add_modifier = { name = ch_institute_loyalty }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = ch_institute_loyalty }
+		remove_modifier = ch_institute_loyalty
 	}
 }

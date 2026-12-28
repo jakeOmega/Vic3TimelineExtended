@@ -386,7 +386,7 @@ class TiesTest(unittest.TestCase):
         # read as basis 2 reads it, the host's own grant or its top overlord's (the rights track's third pass, R1)
         self.assertIn("te_pa_cn_rights_held = { HOST = scope:te_pa_cn_host HOME = scope:te_pa_home }",
                       block(text(TRIGGERS), "te_pa_cn_rights"))
-        self.assertIn("has_type = foreign_investment_rights", block(text(TRIGGERS), "te_pa_cn_rights_own"))
+        self.assertIn("te_md_is_investment_rights = yes", block(text(TRIGGERS), "te_pa_cn_rights_own"))
 
     def test_the_funds_are_the_hosts_privilege(self):
         # The Concessions track's C3: no longer a larger share kept back from the home's pool, but privilege the host

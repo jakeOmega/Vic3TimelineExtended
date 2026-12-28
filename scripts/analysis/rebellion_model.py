@@ -14,6 +14,7 @@ import argparse
 
 START = 25
 UP, DOWN = 2.5, 1.5
+PUSH, PUSH_MOST = 0.07, 1  # what comes from abroad takes off DOWN
 ANGER, ARMS = 20, 0.75
 OFF_BASE, OFF_COLUMNS, OFF_VILLAGES = 10, 45, 60
 TIRED_FROM, TIRED = 36, 0.25
@@ -26,7 +27,9 @@ SPREAD_AT, DRAW_BACK_AT = 40, 25
 BEATEN_AT, BEATEN_FOR, BEATEN_AGE = 10, 3, 12
 CALM_AT, CALM_FOR = 0.4, 6
 AI_KEEPS, AI_FROM = 36, 3
+WAR_LOOMS = 0.98  # the forecast says a civil war is a risk
 AI_RELIEF, AI_ONE_CAMPAIGN, AI_VILLAGES = 0.65, 5, 0.97
+AI_PUSH = 0.025  # what the pace from abroad adds to the activism the AI expects of villages
 # activism an answer adds at once, and after two years
 ACT = {"hold": (0, 0), "relief": (-0.05, -0.25), "columns": (0.06, 0.18), "villages": (0.03, 0.10)}
 # outside the script: the engine's drift a month, a spread rebellion's Reach, the wing's growth and a Sweep's cut
@@ -50,7 +53,11 @@ def ai_answer(base, forces, abroad, reach):
     if base <= AI_RELIEF:
         return "relief"
     villages = max(0, forces + abroad / 2 - OFF_BASE - OFF_VILLAGES * reach)
-    return "villages" if base + ACT["villages"][1] + HELD_ACT * villages < AI_VILLAGES else "hold"
+    return "villages" if base + ACT["villages"][1] + HELD_ACT * villages + AI_PUSH * push(abroad) < AI_VILLAGES else "hold"
+
+
+def push(abroad):
+    return min(PUSH_MOST, PUSH * abroad)
 
 
 def run(case, reach, answer, sweeps=False, years=12):
@@ -85,7 +92,7 @@ def run(case, reach, answer, sweeps=False, years=12):
         wing = max(0, wing - SWEEP_CUT) if sweeps and month % 24 in range(6, 12) else min(full_wing, wing + WING_GROWTH)
         help_abroad = abroad / 2 if built >= BUILD_MONTHS else abroad
         heading = clamp(drive(anger, wing, ground, month) + help_abroad - off, 0, 100)
-        held = max(0, held + clamp(heading - held, -DOWN, UP))
+        held = max(0, held + clamp(heading - held, push(help_abroad) - DOWN, UP))
         spread = held >= SPREAD_AT or (spread and held >= DRAW_BACK_AT)
         anger += clamp(base + act + HELD_ACT * held - anger, -DRIFT, DRIFT)
         if anger >= 1:
@@ -97,6 +104,30 @@ def run(case, reach, answer, sweeps=False, years=12):
         if calm >= CALM_FOR:
             return "calm", month / 12, changes
     return "held", held, changes
+
+
+def forecast(answer, anger, act, held, forces, abroad, reach, month, since=0):
+    """The panel's word on an answer (te_reb_fc_*): war, beaten, calm or lasts, two years on. forces is the drive
+    before the rebels tire; since, the months already spent under this answer."""
+    base = anger - act - HELD_ACT * held
+    at_once, after = ACT[answer]
+    off = OFF_BASE + {"columns": OFF_COLUMNS, "villages": OFF_VILLAGES}.get(answer, 0) * reach
+    help_abroad = abroad / 2 if answer == "villages" else abroad
+    down = DOWN - push(help_abroad)
+    heading = (forces - TIRED * max(0, month + FULL_AFTER - TIRED_FROM) + after * ANGER
+               + help_abroad - off)
+    months = FULL_AFTER - BUILD_MONTHS if answer == "villages" else FULL_AFTER
+    then = clamp(clamp(heading, held - down * months, held + UP * FULL_AFTER), 0, 100)
+    # a rebellion that is beaten sooner angers its movement for less long
+    needs = FULL_AFTER
+    if then <= BEATEN_AT:
+        needs = max((held - BEATEN_AT) / down + BEATEN_FOR + (BUILD_MONTHS if answer == "villages" else 0),
+                    BEATEN_AGE - month)
+    months_of_it = clamp(since + needs, 0, FULL_AFTER)
+    anger_then = base + at_once + (after - at_once) * months_of_it / FULL_AFTER + HELD_ACT * then
+    word = ("war" if anger_then >= WAR_LOOMS else "beaten" if then <= BEATEN_AT else "calm" if anger_then < CALM_AT
+            else "lasts")
+    return word, then, anger_then
 
 
 def cell(result):

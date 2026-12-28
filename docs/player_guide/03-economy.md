@@ -2556,6 +2556,12 @@ for two years at most. Laissez-Faire bars any takeover. Most other market laws
 forbid taking property for less than the full value. You can do it anyway, for up
 to 5 more infamy and 10 less legitimacy for five years.
 
+The full value is what the property would cost to build at your current price of
+construction, without Development Cost Scaling and never below the base game's
+£500 a point. Interest adds 15%. Laws and principles that change the base game's
+cost of nationalization change it too. The price is set when you give notice and
+doesn't move while a decree waits.
+
 If you don't pay in full, the owner's government can let the matter go, press
 its claim, organize a boycott that cuts your trade advantage, or open a
 diplomatic play to humiliate you. You can pay the claim, offer half of it or
@@ -2564,9 +2570,10 @@ nothing. A claim nobody settles lapses after ten years, and until then lenders
 charge you more.
 
 The base game's Nationalize button still works once an owner has no investment
-rights, but taking several of its levels without compensation brings the same
-claim. You can give the next notice five years after a takeover, once the claim
-is closed and the compensation is paid.
+rights, and charges the same construction price for property owned from outside
+your power bloc, without the interest. Taking several of its levels without
+compensation brings the same claim. You can give the next notice five years
+after a takeover, once the claim is closed and the compensation is paid.
 
 ## Tariffs for all goods at once
 

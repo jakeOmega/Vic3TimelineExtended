@@ -10,17 +10,18 @@
 #   te_px_months   months paid             te_px_weight  its weight this month
 #   te_px_pay      this month's payment    te_px_barred  timed: broke off
 # On the client: te_px_backers, te_px_arms_weight, te_px_arms_mult, and the
-# timed te_px_hunted. On the enemy: te_px_heard (timed: one "Foreign Arms" a
+# timed te_px_hunted and te_px_declined (it refused an offer: no AI asks for a year). On the enemy: te_px_heard (timed: one "Foreign Arms" a
 # year), te_px_hunting (timed: whose convoys it hunts), te_px_refused (timed:
 # whose backer refused it, read by the war support value).
+#
+# ARM THE REBELS has its own record, te_px_rb_*, described where it begins.
 #
 # The backer's monthly pulse is the one that pays, refreshes and settles; the
 # pact's own ending does the same earlier. A record is always cleared before
 # its pact is removed, so the pact's end finds nothing left to do.
 # ============================================================================
 
-# Begin. Scope: the backer; scope:te_px_c, the client, at war. From the
-# action's accept_effect and te_px.1's options.
+# Begin. Scope: the backer; scope:te_px_c, the client, at war (te_px_arm).
 te_px_begin = {
 	save_scope_as = te_px_backer
 	scope:te_px_c = {
@@ -53,11 +54,36 @@ te_px_begin = {
 	}
 }
 
-# From te_px.1: the record, then the pact, which a script's create makes
-# without running the action's accept_effect.
+# From te_px.1, where both sides asked us for arms. A player's side didn't: it is asked
+# (te_px.6). Scope: the backer.
 te_px_arm_by_event = {
+	if = {
+		limit = { $CLIENT$ = { is_player = yes } }
+		save_scope_as = te_px_backer
+		$CLIENT$ = {
+			save_scope_as = te_px_c
+			trigger_event = { id = te_px.6 popup = yes }
+		}
+	}
+	else = {
+		te_px_arm = { CLIENT = $CLIENT$ }
+	}
+}
+
+# The client has agreed: the record, then the pact, which a script's create makes without
+# running any action's accept_effect. Scope: the backer.
+te_px_arm = {
 	$CLIENT$ = { save_scope_as = te_px_c }
 	te_px_begin = yes
+	if = {
+		# the rebels it armed before the war: those months count
+		limit = {
+			has_variable = te_px_patron_months
+			var:te_px_patron ?= scope:te_px_origin
+			scope:te_px_rebels ?= { this = scope:te_px_c }
+		}
+		change_variable = { name = te_px_months add = var:te_px_patron_months }
+	}
 	create_diplomatic_pact = {
 		country = scope:te_px_c
 		type = te_px_arms_action
@@ -304,5 +330,210 @@ te_px_on_civil_war = {
 		save_scope_as = te_px_origin
 		scope:target = { save_scope_as = te_px_rebels }
 		trigger_event = { id = te_px.10 days = 30 }
+	}
+}
+
+# ============================================================================
+# ARM THE REBELS. The pact te_px_rebels_action, from a backer to a country with a rebellion.
+# The record, on the backer:
+#   te_px_rb_against  the government       te_px_rb_mv      the rebels' movement
+#   te_px_rb_state, te_px_rb_region        where the arms went, for what they leave behind
+#   te_px_rb_months   months paid          te_px_rb_weight  its weight this month
+#   te_px_rb_pay      this month's payment
+# The rebellion's own month reads the weights (te_px_rb_read) into te_reb_abroad. On the
+# government: te_px_rb_watch (timed: it guards the border). When the rebellion becomes a civil
+# war, its backers keep te_px_patron, the government, and te_px_patron_months, both timed, and
+# are asked whether to arm the uprising (te_px.1).
+# ============================================================================
+
+# Scope: the backer; scope:te_px_rb_t, the government. The strongest rebellion there.
+te_px_rb_begin = {
+	save_scope_as = te_px_backer
+	scope:te_px_rb_t = {
+		ordered_scope_state = {
+			limit = { te_reb_is_seat = yes }
+			order_by = var:te_reb_held
+			max = 1
+			save_scope_as = te_px_rb_seat
+		}
+	}
+	if = {
+		limit = { scope:te_px_rb_seat ?= { exists = var:te_reb_mv } }
+		set_variable = { name = te_px_rb_against value = scope:te_px_rb_t }
+		set_variable = { name = te_px_rb_mv value = scope:te_px_rb_seat.var:te_reb_mv }
+		set_variable = { name = te_px_rb_state value = scope:te_px_rb_seat }
+		set_variable = { name = te_px_rb_region value = scope:te_px_rb_seat.state_region }
+		set_variable = { name = te_px_rb_months value = 0 }
+		set_variable = { name = te_px_rb_weight value = te_px_rb_weight_now }
+		scope:te_px_rb_t = {
+			post_notification = te_px_rebels_armed_notice
+			if = {
+				limit = { NOT = { has_variable = te_px_heard } }
+				set_variable = { name = te_px_heard days = 365 }
+				trigger_event = { id = te_px.4 days = 30 }
+			}
+		}
+	}
+}
+
+# A backer's month. Scope: the backer.
+te_px_rb_month = {
+	save_scope_as = te_px_backer
+	var:te_px_rb_against ?= { save_scope_as = te_px_rb_t }
+	if = {
+		limit = { te_px_rebels_on = no }
+		te_px_rb_end_quietly = yes
+	}
+	else_if = {
+		limit = { te_px_rb_runs = no }
+		te_px_rb_settle = yes
+	}
+	else_if = {
+		# a revolution's winner inherits the record and not the pact
+		limit = {
+			NOT = { has_diplomatic_pact = { who = scope:te_px_rb_t type = te_px_rebels_action } }
+		}
+		te_px_rb_end_quietly = yes
+	}
+	else = {
+		change_variable = { name = te_px_rb_months add = 1 }
+		set_variable = { name = te_px_rb_state value = var:te_px_rb_mv.var:te_reb_seat }
+		set_variable = { name = te_px_rb_region value = var:te_px_rb_state.state_region }
+		set_variable = { name = te_px_rb_weight value = te_px_rb_weight_now }
+		set_variable = { name = te_px_rb_pay value = te_px_rb_pay_now }
+		add_treasury = {
+			value = var:te_px_rb_pay
+			multiply = -1
+		}
+		if = {
+			limit = { scope:te_px_rb_t.relations:root > te_px_relations_floor }
+			change_relations = {
+				country = scope:te_px_rb_t
+				value = te_px_relations_monthly
+			}
+		}
+	}
+}
+
+# What backers add to a rebellion's help from abroad. From the rebellion's own month
+# (te_reb_read_movement). Scope: seat; scope:te_reb_mv, scope:te_reb_us.
+te_px_rb_read = {
+	set_variable = { name = te_reb_backers value = 0 }
+	if = {
+		limit = {
+			te_px_rebels_on = yes
+			any_country = { var:te_px_rb_mv ?= scope:te_reb_mv }
+		}
+		every_country = {
+			limit = { var:te_px_rb_mv ?= scope:te_reb_mv }
+			save_scope_as = te_px_rb_one
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_backers add = 1 }
+				if = {
+					limit = { scope:te_px_rb_one = { is_adjacent_to_country = scope:te_reb_us } }
+					set_variable = { name = te_reb_camps days = 62 }
+				}
+			}
+		}
+		te_set_sqrt = { IN = te_px_rb_weight_sum OUT = te_reb_arms_in }
+		change_variable = { name = te_reb_arms_in multiply = te_px_rb_unit }
+		if = {
+			limit = { scope:te_reb_us = { has_variable = te_px_rb_watch } }
+			change_variable = { name = te_reb_arms_in multiply = te_px_hunted_factor }
+		}
+		change_variable = { name = te_reb_abroad add = var:te_reb_arms_in }
+		remove_variable = te_reb_arms_in
+	}
+}
+
+# The government guards its border, and pays while it has a rebellion. Scope: the government.
+te_px_rb_watch_month = {
+	if = {
+		limit = {
+			te_px_rebels_on = yes
+			te_px_has_rebels = yes
+		}
+		add_treasury = {
+			value = te_px_hunt_monthly
+			multiply = -1
+		}
+	}
+	else = {
+		remove_variable = te_px_rb_watch
+	}
+}
+
+# The rebellion is over: its arms stay in the land. Scope: the backer.
+te_px_rb_settle = {
+	var:te_px_rb_against ?= { save_scope_as = te_px_rb_t }
+	if = {
+		limit = { var:te_px_rb_months >= 1 }
+		save_scope_as = decol_stake_backer
+		set_variable = { name = decol_iw_stake_scale value = te_px_rb_stake_scale }
+		decol_leave_arms_at = { STATE = te_px_rb_state REGION = te_px_rb_region }
+		remove_variable = decol_iw_stake_scale
+		post_notification = te_px_rebels_over_notice
+	}
+	te_px_rb_end_quietly = yes
+}
+
+# The record goes before the pact, so the pact's end finds nothing to do. Scope: the backer.
+te_px_rb_end_quietly = {
+	var:te_px_rb_against ?= { save_scope_as = te_px_rb_t }
+	te_px_rb_clear = yes
+	if = {
+		limit = {
+			exists = scope:te_px_rb_t
+			has_diplomatic_pact = { who = scope:te_px_rb_t type = te_px_rebels_action }
+		}
+		remove_diplomatic_pact = {
+			country = scope:te_px_rb_t
+			type = te_px_rebels_action
+		}
+	}
+}
+
+te_px_rb_clear = {
+	remove_variable = te_px_rb_against
+	remove_variable = te_px_rb_mv
+	remove_variable = te_px_rb_state
+	remove_variable = te_px_rb_region
+	remove_variable = te_px_rb_months
+	remove_variable = te_px_rb_weight
+	remove_variable = te_px_rb_pay
+}
+
+# The pact's own end. Whichever of root and scope:target_country the engine names first, the
+# backer is the one whose record names the other. Broken off by the backer, nothing is settled.
+te_px_rb_pact_ended = {
+	if = {
+		limit = { var:te_px_rb_against ?= scope:target_country }
+		te_px_rb_pact_ended_backer = yes
+	}
+	else_if = {
+		limit = { scope:target_country = { var:te_px_rb_against ?= root } }
+		scope:target_country = { te_px_rb_pact_ended_backer = yes }
+	}
+}
+te_px_rb_pact_ended_backer = {
+	if = {
+		limit = { te_px_rb_runs = no }
+		te_px_rb_settle = yes
+	}
+	else = {
+		te_px_rb_clear = yes
+	}
+}
+
+# The rebellion has become a civil war: who armed it is asked about the uprising. From
+# te_reb_joins_uprising, before the movement lets go of its seat. Scope: seat;
+# scope:te_reb_us, the government.
+te_px_rb_follow = {
+	save_scope_as = te_px_rb_risen
+	every_country = {
+		limit = { var:te_px_rb_mv ?= scope:te_px_rb_risen.var:te_reb_mv }
+		set_variable = { name = te_px_patron value = scope:te_reb_us days = 90 }
+		set_variable = { name = te_px_patron_months value = var:te_px_rb_months days = 90 }
+		te_px_rb_end_quietly = yes
 	}
 }

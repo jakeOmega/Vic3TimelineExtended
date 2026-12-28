@@ -11,6 +11,7 @@ The Timeline Extended window (`gui/te_systems_window.gui`) draws one icon of its
 | Where | Shows | File |
 |---|---|---|
 | The sidebar button, closed and lit | A small brass hourglass whose upper bulb holds a blue globe and whose lower bulb a rising silver rocket | `gfx/interface/main_hud/te_systems_window_btn.dds` |
+| The sidebar's backing behind it | Nothing in the default look; each era theme's skin draws its own (`scripts/image_pipeline/gen_era_themes.py`) | `gfx/interface/main_hud/te_systems_window_strip.dds` |
 
 The brief asked for gold line art. Vanilla's sidebar buttons are painted objects on transparency (a book, a globe on its stand, a stack of coins), so the launcher is painted too, at their size: 76 px, the object about three quarters of the side. The rocket is small at 40 px; the hourglass and the globe carry the picture. It replaced vanilla's Journal button art, the same picture as the Journal button three slots above it.
 

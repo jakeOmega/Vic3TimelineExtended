@@ -33,6 +33,8 @@ EFFECTS = _read("common/scripted_effects/te_proxy_war_effects.txt")
 VALUES = _read("common/script_values/te_proxy_war_values.txt")
 MODIFIERS = _read("common/static_modifiers/te_proxy_war_modifiers.txt")
 ACTION = _block(_read("common/diplomatic_actions/te_proxy_war_actions.txt"), "te_px_arms_action")
+OFFER = _block(_read("common/diplomatic_actions/te_proxy_war_actions.txt"), "te_px_offer_action")
+REBELS_ACTION = _block(_read("common/diplomatic_actions/te_proxy_war_actions.txt"), "te_px_rebels_action")
 EVENTS = _read("events/te_proxy_war_events.txt")
 
 
@@ -42,7 +44,7 @@ def _value(name):
 
 class SwitchTests(unittest.TestCase):
     def test_every_way_in_reads_the_switch(self):
-        potential = ACTION[ACTION.index("potential = {"):ACTION.index("possible = {")]
+        potential = OFFER[OFFER.index("potential = {"):OFFER.index("possible = {")]
         self.assertIn("te_proxy_war_on = yes", potential)
         self.assertIn("te_proxy_war_on = yes", ACTION[ACTION.index("requirement_to_maintain"):])
         self.assertIn("te_proxy_war_on = yes", _block(TRIGGERS, "te_px_may_arm"))
@@ -68,13 +70,72 @@ class RecordTests(unittest.TestCase):
         self.assertLess(end.index("te_px_clear_record"), end.index("remove_diplomatic_pact"))
 
     def test_begin_writes_the_record_before_the_pact_and_the_event(self):
-        by_event = _block(EFFECTS, "te_px_arm_by_event")
+        by_event = _block(EFFECTS, "te_px_arm")
         self.assertLess(by_event.index("te_px_begin"), by_event.index("create_diplomatic_pact"))
         begin = _block(EFFECTS, "te_px_begin")
         self.assertLess(begin.index("name = te_px_client"), begin.index("trigger_event"))
 
     def test_one_refresh_site(self):
         self.assertEqual(EFFECTS.count("name = te_px_foreign_arms_modifier"), 1)
+
+
+class ConsentTests(unittest.TestCase):
+    """The client says yes before it is armed, since it will owe for it (owner, 2026-12-28)."""
+
+    def test_the_menu_s_action_asks(self):
+        self.assertIn("requires_approval = yes", OFFER)
+        self.assertNotRegex(OFFER, r"\spact = \{")
+        self.assertRegex(ACTION, r"selectable = \{\s+always = no\s")
+
+    def test_only_a_yes_makes_the_pact(self):
+        self.assertEqual(EFFECTS.count("te_px_begin = yes"), 1)
+        self.assertIn("te_px_begin = yes", _block(EFFECTS, "te_px_arm"))
+        self.assertIn("is_player = yes", _block(EFFECTS, "te_px_arm_by_event"))
+        self.assertEqual(EVENTS.count("te_px_arm = {"), 1)
+        self.assertIn("te_px_arm = {", _block(EVENTS, "te_px.6"))
+
+    def test_the_influence_asked_for_is_the_pact_s(self):
+        self.assertIn(f"cost = {_value('te_px_pact_influence'):g}\n", ACTION)
+
+
+class RebelsTests(unittest.TestCase):
+    """Arm the Rebels: a second pact with a record of its own."""
+
+    def test_both_switches_gate_it(self):
+        both = _block(TRIGGERS, "te_px_rebels_on")
+        self.assertIn("te_proxy_war_on = yes", both)
+        self.assertIn("te_reb_on = yes", both)
+        for part in ("selectable = {", "potential = {", "requirement_to_maintain = {"):
+            with self.subTest(part=part):
+                self.assertIn("te_px_rebels_on = yes", REBELS_ACTION[REBELS_ACTION.index(part):][:200])
+        for effect in ("te_px_rb_month", "te_px_rb_read", "te_px_rb_watch_month"):
+            with self.subTest(effect=effect):
+                self.assertIn("te_px_rebels_on", _block(EFFECTS, effect))
+
+    def test_clear_removes_the_whole_record(self):
+        written = set()
+        for name in ("te_px_rb_begin", "te_px_rb_month"):
+            written |= set(re.findall(r"set_variable = \{ name = (te_px_rb_\w+) value", _block(EFFECTS, name)))
+        cleared = set(re.findall(r"remove_variable = (te_px_rb_\w+)", _block(EFFECTS, "te_px_rb_clear")))
+        self.assertEqual(written, cleared)
+
+    def test_record_is_cleared_before_the_pact_goes(self):
+        end = _block(EFFECTS, "te_px_rb_end_quietly")
+        self.assertLess(end.index("te_px_rb_clear"), end.index("remove_diplomatic_pact"))
+
+    def test_backers_are_told_before_the_movement_lets_go(self):
+        joins = _block(_read("common/scripted_effects/te_rebellion_effects.txt"), "te_reb_joins_uprising")
+        self.assertLess(joins.index("te_px_rb_follow"), joins.index("te_reb_let_go"))
+
+    def test_the_answer_reads_arms_after_they_are_counted(self):
+        read = _block(_read("common/scripted_effects/te_rebellion_effects.txt"), "te_reb_read_movement")
+        self.assertLess(read.index("name = te_reb_abroad"), read.index("te_px_rb_read = yes"))
+
+    def test_one_arming_at_a_time(self):
+        self.assertIn("NOT = { has_variable = te_px_rb_mv }", _block(TRIGGERS, "te_px_free_to_arm"))
+        arm = _read("events/decolonization_events.txt")
+        option = arm[arm.index("name = decolonization_events.74.b"):][:700]
+        self.assertIn("NOT = { has_variable = te_px_rb_mv }", option)
 
 
 class IndependenceWarTests(unittest.TestCase):
@@ -111,6 +172,12 @@ class NumberTests(unittest.TestCase):
         self.assertIn("lose 3% [concept_prestige]", text("te_px.2.b_tt"))
         self.assertIn("country_prestige_mult = -0.03", _block(MODIFIERS, "te_px_defied_modifier"))
         self.assertIn("relations fall by 30", text("te_px.2.b_tt"))
+        self.assertIn("lose 3% [concept_prestige]", text("te_px.4.b_tt"))
+        self.assertIn("relations fall by 30", text("te_px.4.b_tt"))
+        self.assertIn("value = -30", _block(EVENTS, "te_px.5"))
+        self.assertIn("te_reb_act_event add = -4", _block(EVENTS, "te_px.5"))
+        for key in ("te_px.4.b_tt", "te_px.5.b_tt"):
+            self.assertRegex(text(key), r"falls by #[GR] 4%#!")
         self.assertIn("value = -30", _block(EVENTS, "te_px.3"))
         self.assertIn("fall by 20", text("te_px_break_tt"))
         self.assertIn("value = -20", _block(EFFECTS, "te_px_pact_ended_backer"))

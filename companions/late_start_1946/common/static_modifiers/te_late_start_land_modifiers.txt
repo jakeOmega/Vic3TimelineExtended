@@ -36,10 +36,11 @@ te_late_start_customs_share = {
 	country_tax_income_add = 5500
 }
 
-# For good, on places where hardly anybody moved in or out in these years (te_late_start_few_newcomers_places). -1 stops migration both
-# ways (docs/testing/demographics-growth-probe-results-2026-10-09.md); whatever raises the quota, such as the Greenest Grass Campaign,
-# lets some through again
+# For good, on places where hardly anybody moved in or out in these years (te_late_start_few_newcomers_places). A quota of -100% in all
+# stops migration both ways (docs/testing/demographics-growth-probe-results-2026-10-09.md). It was -1 until December 28, 2026, and the
+# main mod's Land Hunger, up to +0.3 where a few own the land, let people through: 2% to 4% of the usual flow into Gibraltar, 19% into
+# Paraguay's Chaco (the long game M). This leaves room for that, for the inheritance laws' +0.2 and for one decree or principle more
 te_late_start_few_newcomers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	state_migration_quota_mult = -1
+	state_migration_quota_mult = -1.5
 }

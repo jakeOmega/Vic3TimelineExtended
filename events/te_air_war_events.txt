@@ -1,4 +1,4 @@
-﻿# Strategic air war (docs/systems/mod_systems/air_war.md). Both come from te_aw_raid, once a war each.
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md). .1 and .2 come from te_aw_raid, once a war each.
 namespace = te_aw
 
 # The Night the Sirens Sounded: to a country bombed for the first time in this
@@ -105,5 +105,16 @@ te_aw.2 = {
 		ai_chance = { base = 5 }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+	}
+}
+
+# Hidden: a player's new order or enemy, whose next raid is worked out afresh. From
+# the panel's buttons (te_air_war_sguis.txt).
+te_aw.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_aw_forecast_again = yes
 	}
 }

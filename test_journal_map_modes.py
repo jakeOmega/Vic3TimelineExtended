@@ -65,6 +65,12 @@ SYSTEM_MAPS = (
      "te_proxy_war_on = yes"),
     (115, "common/journal_entries/je_te_resistance.txt", "je_te_occupation", "resistance", None, None,
      "te_proxy_war_on = yes"),
+    # The switched-off systems' (2026-12-28). The Air War's entry keeps a map of its own, the damage done, so its button is on
+    # Bomber Range; Rebellions' page draws its map and needs no button; the organization's button chooses it (its own test).
+    (116, None, None, "bomber_range", "aw", "gui/journal_entry_widgets/te_air_war_widget.gui", "te_air_war_on = yes"),
+    (117, "common/journal_entries/je_te_rebellions.txt", "je_te_rebellions", "rebellions", None, None, "te_reb_on = yes"),
+    (118, None, None, "garrisons", "gar", "gui/journal_entry_widgets/te_rebellions_widget.gui", "te_gar_on = yes"),
+    (119, None, None, "organizations", None, None, "te_io_on = yes"),
     # Power Grids have no entry and no game rule, as their tab has none.
     (31, None, None, "power_grids", "grid", "gui/te_grid_widgets.gui", "is_player = yes"),
 )
@@ -305,7 +311,11 @@ class CauseColorsTest(unittest.TestCase):
                              "te_jmap_ct_struck = { SIZE = major }", "te_jmap_ct_struck = { SIZE = serious }",
                              "te_jmap_ct_org_struck = yes", "te_jmap_ct_struck = { SIZE = minor }")] +
                          # Resistance: a country being sent arms (2026-12-25)
-                         ["te_jmap_selector = 115 te_jmap_in_area = yes te_jmap_ins_armed = yes"])
+                         ["te_jmap_selector = 115 te_jmap_in_area = yes te_jmap_ins_armed = yes",
+                          # Bomber Range's bases, a rebellion helped from abroad, a country voted on (2026-12-28)
+                          "te_jmap_selector = 116 te_jmap_in_area = yes te_jmap_aw_based = yes",
+                          "te_jmap_selector = 117 te_jmap_in_area = yes te_jmap_reb_helped = yes",
+                          "te_jmap_selector = 119 te_jmap_in_area = yes te_jmap_io_voted_on = yes"])
 
     def test_the_census_stores_the_runner_up(self):
         # te_dg_dc_second is the largest slice but the leader's, in te_dg_dc_lead's codes, for every slice
@@ -347,8 +357,9 @@ class MapRoomTest(unittest.TestCase):
         # 100-103 Regional Diversity, Cultural Distance, Organizations' Locals and Bloc Status (2026-12-11)
         # and 104 Illicit Activity (criminal networks, 2026-12-11); 105-106 Leading Firms and Locals by Stage (Private
         # Actors' map wave 2, 2026-12-19); 107 Political Violence, 108 Refugees, 109-114 the six
-        # skills and 115 Resistance (2026-12-25)
-        self.assertEqual(sorted(picks.values()), list(range(1, 116)), "one pick per selector")
+        # skills and 115 Resistance (2026-12-25); 116 Bomber Range, 117 Rebellions, 118 Garrisons and 119 Organizations
+        # (2026-12-28)
+        self.assertEqual(sorted(picks.values()), list(range(1, 120)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1511,10 +1522,11 @@ class CategoriesTest(unittest.TestCase):
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
                         "concessions", "firm_holdings", "firm_leads", "power_grids", "grid_flows"),
             "politics": ("turmoil", "radicals_loyalists", "discrimination", "cultural_distance", "org_locals",
-                         "local_stages", "illicit_activity", "political_violence", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
+                         "local_stages", "illicit_activity", "political_violence", "organizations", "political_models",
+                         "united_nations", "colonies", "regional_blocs", "bloc_status",
                          "regional_diversity"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
-                         "networks", "resistance"),
+                         "bomber_range", "networks", "resistance", "rebellions", "garrisons"),
             "climate": ("base_comfort", "current_comfort", "comfort_change", "building_harshness",
                         "farming_harshness", "farming_change", "extreme_heat", "emissions"),
             "land": ("tourism_appeal", "pollution", "ocean_basins", "grandeur"),
@@ -1621,10 +1633,10 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 29)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        self.assertEqual(len(stripes), 32)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
         # Nuclear Reach's submarines over the bombers, One Firm's five second kinds, a bloc's anchor, the locals' two,
         # Bloc Status's four, a criminal network's located state, Political Violence's four attacks and
-        # the arms sent to a country at war (Resistance)
+        # the arms sent to a country at war (Resistance); an Air Base, a helped rebellion, a country voted on
         self.assertEqual(stripes[0][0], ColorTest.GREY_STRIPES)
         for limit, _body in stripes:
             self.assertIn(" te_jmap_in_area = yes ", limit)

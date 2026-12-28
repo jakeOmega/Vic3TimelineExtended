@@ -17,6 +17,7 @@ te_reb_monthly_country = {
 		if = {
 			limit = { te_reb_on = no }
 			te_reb_close = yes
+			te_gar_close = yes
 			te_reb_drop_event_modifiers = yes
 		}
 		else_if = {
@@ -25,6 +26,7 @@ te_reb_monthly_country = {
 				limit = { NOT = { has_global_variable = te_reb_census_wait } }
 				te_reb_census = yes
 			}
+			te_gar_month = yes
 			# the month first: it finds a lost seat a new one among the states the look-over tidies
 			if = {
 				limit = { has_variable = te_reb_open }
@@ -32,6 +34,17 @@ te_reb_monthly_country = {
 			}
 			if = {
 				limit = { NOT = { has_variable = te_reb_look } }
+				if = {
+					limit = {
+						any_scope_state = {
+							OR = {
+								te_gar_counted = yes
+								has_building = building_garrison
+							}
+						}
+					}
+					te_gar_read_movements = yes
+				}
 				te_reb_look_over = yes
 			}
 		}

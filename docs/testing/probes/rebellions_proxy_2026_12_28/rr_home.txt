@@ -1,0 +1,38 @@
+# A rebellion at home at 40 Ground Held, so that the panel and its four answers show; and a garrison asked for in two
+# other states, as if they had been taken in a war (te_gar_ask). ROOT: us.
+ROOT = { save_scope_as = te_qa_rr_us }
+ordered_political_movement = {
+	limit = {
+		te_reb_kind_fights = yes
+		NOT = { has_variable = te_reb_seat }
+	}
+	order_by = political_movement_radicalism
+	max = 1
+	save_scope_as = te_reb_mv
+}
+if = {
+	limit = { exists = scope:te_reb_mv }
+	ordered_scope_state = {
+		limit = {
+			te_reb_can_reach = yes
+			te_reb_its_land = yes
+		}
+		order_by = state_population
+		max = 1
+		te_reb_start = { HELD = 40 }
+		debug_log = "TE_QA_RR home started"
+	}
+}
+else = {
+	debug_log = "TE_QA_RR home: no movement of a kind that fights"
+}
+ordered_scope_state = {
+	limit = {
+		is_capital = no
+		te_reb_is_seat = no
+	}
+	order_by = te_gar_unwilling
+	max = 2
+	te_gar_ask = { WHY = war SHARE = 1 }
+	debug_log = "TE_QA_RR garrison asked state=[THIS.GetState.GetName] unwilling=[THIS.GetState.MakeScope.ScriptValue('te_gar_unwilling')|0]"
+}

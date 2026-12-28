@@ -56,10 +56,11 @@ class SwitchTests(unittest.TestCase):
         self.assertIn("te_reb_stands = no", _block(ENTRY, "je_te_rebellions"))
 
     def test_nothing_else_in_the_mod_calls_in(self):
-        """While the switch is off, no other file may start a rebellion."""
+        """While the switch is off, no other file may start a rebellion. Occupation's one start reads it
+        (test_occupation.py)."""
         for folder in ("common", "events"):
             for path in (ROOT / folder).rglob("*.txt"):
-                if "te_rebel" not in path.name:
+                if "te_rebel" not in path.name and path.name != "te_occupation_effects.txt":
                     self.assertNotRegex(path.read_text(encoding="utf-8-sig"), r"\bte_reb_start = \{", str(path))
 
 
@@ -249,7 +250,8 @@ class PanelTests(unittest.TestCase):
         for number, name in enumerate(ANSWERS):
             self.assertIn(f"te_reb_set_answer = {{ N = {number} }}", _block(SGUIS, f"te_reb_answer_{name}_sgui"))
             self.assertIn(f"GetScriptedGui('te_reb_answer_{name}_sgui')", WIDGET)
-        self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(_names(SGUIS)))
+        # the garrisons' standing order is the one more
+        self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(_names(SGUIS)) + 1)
 
 
 class TextTests(unittest.TestCase):
@@ -291,14 +293,20 @@ class ModelTests(unittest.TestCase):
     """scripts/analysis/rebellion_model.py runs on the script's own figures."""
 
     def test_its_figures_are_the_script_s(self):
-        self.assertIn(f"te_reb_start = {{ HELD = {model.START} }}", _block(EFFECTS, "te_reb_consider"))
+        self.assertIn("te_reb_start = { HELD = te_reb_start_held }", _block(EFFECTS, "te_reb_consider"))
+        self.assertIn(f"value = {model.START}\n", _block(VALUES, "te_reb_start_held"))
         self.assertIn(f"multiply = {model.ANGER}\n", _block(VALUES, "te_reb_h_anger"))
         self.assertIn(f"multiply = {model.ARMS}\n", _block(VALUES, "te_reb_arms_now"))
         pace = _block(VALUES, "te_reb_next")
-        self.assertIn(f"min = -{model.DOWN}\n", pace)
+        self.assertRegex(pace, rf"min = \{{\s+value = -{model.DOWN}\s+add = te_reb_push\s")
         self.assertIn(f"max = {model.UP}\n", pace)
+        for name, rate in (("te_reb_push", model.PUSH), ("te_reb_fc_push", model.PUSH),
+                           ("te_reb_fc_push_half", model.PUSH / 2)):
+            self.assertRegex(_block(VALUES, name), rf"multiply = {rate:g}\s+max = {model.PUSH_MOST}\s")
         for name, size in (("columns", model.OFF_COLUMNS), ("villages", model.OFF_VILLAGES)):
             self.assertRegex(_block(VALUES, f"te_reb_off_{name}"), rf"multiply = {size}\s+add = {model.OFF_BASE}\s")
+        self.assertRegex(_block(VALUES, "te_reb_villages_anger"),
+                         rf"value = te_reb_fc_push\s+multiply = {model.AI_PUSH}\s")
         tired = _block(VALUES, "te_reb_h_tired")
         self.assertIn(f"subtract = {model.TIRED_FROM}\n", tired)
         self.assertIn(f"multiply = -{model.TIRED}\n", tired)
@@ -348,6 +356,49 @@ class ModelTests(unittest.TestCase):
         for case in model.CASES:
             for reach in (0.3, 0.6, 1):
                 self.assertNotEqual(model.run(case, reach, "ai")[0], "war", (case, reach))
+
+
+class ForecastTests(unittest.TestCase):
+    """The word under each answer (te_reb_fc_*)."""
+
+    def test_its_figures_are_the_model_s(self):
+        for name, (at_once, after) in model.ACT.items():
+            held, anger = _block(VALUES, f"te_reb_fc_held_{name}"), _block(VALUES, f"te_reb_fc_anger_{name}")
+            building = model.BUILD_MONTHS if name == "villages" else 0
+            self.assertIn(f"subtract = {model.DOWN * (model.FULL_AFTER - building):g}\n", held)
+            self.assertIn(f"add = {model.UP * model.FULL_AFTER:g}\n", held)
+            self.assertIn(f"multiply = {model.HELD_ACT}\n", anger)
+            if after:
+                self.assertIn(f"add = {after * model.ANGER:g}\n", held)
+                self.assertIn(f"add = {at_once:g}\n", anger)
+                self.assertIn(f"multiply = {(after - at_once) / model.FULL_AFTER:.5f}\n", anger)
+            words = _block(VALUES, f"te_reb_fc_v_{name}")
+            self.assertIn(f"te_reb_fc_anger_{name} >= {model.WAR_LOOMS}", words)
+            self.assertIn(f"te_reb_fc_held_{name} <= {model.BEATEN_AT}", words)
+            self.assertIn(f"te_reb_fc_anger_{name} < {model.CALM_AT}", words)
+
+    def test_it_agrees_with_the_months(self):
+        """It never calls a war beaten or calm, and never misses one that comes within two years."""
+        for case in model.CASES:
+            base, wing, ground, abroad = case
+            for reach in (0.3, 0.6, 1):
+                for answer in model.ACT:
+                    with self.subTest(case=case, reach=reach, answer=answer):
+                        end, years, _ = model.run(case, reach, answer)
+                        word, _, _ = model.forecast(answer, base + model.HELD_ACT * model.START, 0, model.START,
+                                                    model.ANGER * base + model.ARMS * wing + ground, abroad, reach, 0)
+                        if end == "war" and years <= 2:
+                            self.assertEqual(word, "war")
+                        if word in ("beaten", "calm"):
+                            self.assertEqual(end, word)
+                            # two years, or a slower one that the Ground Held is falling to all the while
+                            self.assertLessEqual(years, 6)
+
+    def test_every_answer_has_its_word(self):
+        for name in ANSWERS:
+            self.assertIn(f'text = "te_reb_fc_word_{name}"', WIDGET)
+            for word in range(4):
+                self.assertIn(f"ScriptValue('te_reb_fc_v_{name}'), '(CFixedPoint){word}'", TEXT[f"te_reb_fc_word_{name}"])
 
 
 class GroundTests(unittest.TestCase):

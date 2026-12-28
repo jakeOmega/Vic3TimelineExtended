@@ -1195,7 +1195,7 @@ class WideTest(unittest.TestCase):
         under Back; the side panel's stays at its right."""
         toggle_type = _type_body(self.gui, "te_systems_window_toggle")
         # the Map Room button (te_map_widgets.gui) sits just left of the toggle in both frames
-        self.assertRegex(toggle_type, r'block "toggle_lead" \{\s*expand = \{\}\s*\}\s*te_jmap_window_button = \{\}\s*'
+        self.assertRegex(toggle_type, r'block "toggle_lead" \{\s*expand = \{\}\s*\}\s*te_jmap_window_button = \{\}\s*te_pop_window_button = \{\}\s*'
                                       r'button = \{')
         button = re.search(r"(?<!\w)button = \{", toggle_type).start()
         self.assertRegex(toggle_type[_close(toggle_type, button + len("button = {") - 1):],
@@ -1641,6 +1641,7 @@ class LocTest(unittest.TestCase):
 class IconsTest(unittest.TestCase):
     LAUNCHER = "gfx/interface/main_hud/te_systems_window_btn.dds"   # the mod's own (icon pipeline)
     FADE_MASK = "gfx/interface/masks/fade_horizontal_right.dds"   # vanilla's, for the hover strip
+    BACKING = "gfx/interface/main_hud/te_systems_window_strip.dds"   # drawn by the era themes, else transparent
 
     def test_no_tab_sets_an_icon(self):
         """System tabs carry no icon, as vanilla's tabs and the mod's other
@@ -1655,10 +1656,11 @@ class IconsTest(unittest.TestCase):
         button = _named(gui, "te_systems_window_launcher_button")
         # the hover strip's fade is vanilla's mask, not the window's art
         textures = [t for t in re.findall(r'texture = "([^"]+)"', button) if t != self.FADE_MASK]
-        self.assertEqual(textures, [self.LAUNCHER] * 2)
+        self.assertEqual(textures, [self.BACKING] + [self.LAUNCHER] * 2)   # the backing first, so behind
         # ...and it is the window's only icon: the generated file's textures
         # are vanilla's full-screen frame's (test_te_fullscreen_frame.py)
-        self.assertEqual(set(re.findall(r'texture = "([^"]+)"', gui)) - {self.FADE_MASK}, {self.LAUNCHER})
+        self.assertEqual(set(re.findall(r'texture = "([^"]+)"', gui)) - {self.FADE_MASK, self.BACKING},
+                         {self.LAUNCHER})
         frame = _type_body(_read(GENERATED), "te_fullscreen_block_window")
         vanilla = _type_body(_read(os.path.join(REPO, "test_fixtures", "vanilla_gui", "block_windows.gui")),
                              "fullscreen_block_window")

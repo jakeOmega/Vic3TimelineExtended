@@ -118,3 +118,34 @@ te_late_start_check_small_places = {
 		}
 	}
 }
+
+# In January 1955. The first check passed in the long game M with 23,472 people in Gibraltar, which had 62,028 by 1961: refugees the main
+# mod sent there (te_demog_rf_state_score) and a quota Land Hunger had raised above nothing. French Guiana's 29,000 were 88,000 by 1950,
+# 56,000 of them Chinese. By births alone Gibraltar would have about 25,000 and French Guiana about 36,000
+te_late_start_check_small_places_later = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_late_start_small_places_later_checked }
+			game_date >= 1955.1.1
+			exists = s:STATE_GUAYANA.region_state:FRA
+			exists = s:STATE_UPPER_ANDALUSIA.region_state:GBR
+		}
+		set_global_variable = te_late_start_small_places_later_checked
+		if = {
+			limit = {
+				s:STATE_GUAYANA.region_state:FRA = { state_population < 45000 }
+				s:STATE_UPPER_ANDALUSIA.region_state:GBR = { state_population < 30000 }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_small_places_later"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_small_places_later (refugees or migrants still fill Gibraltar or French Guiana: read te_dg_rf_in and te_dg_net_migration on the state in a save)"
+		}
+		s:STATE_GUAYANA.region_state:FRA = {
+			debug_log = "TE_LATE_START small places in 1955: French Guiana [THIS.ScriptValue('te_late_start_state_people')|0]"
+		}
+		s:STATE_UPPER_ANDALUSIA.region_state:GBR = {
+			debug_log = "TE_LATE_START small places in 1955: Gibraltar [THIS.ScriptValue('te_late_start_state_people')|0]"
+		}
+	}
+}

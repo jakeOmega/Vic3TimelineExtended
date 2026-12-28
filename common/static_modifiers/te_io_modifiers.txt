@@ -8,8 +8,9 @@
 # The best organization for defense we sit in, times its strength (1 to 3).
 te_io_mod_def = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	unit_defense_mult = 0.02
-	country_diplomatic_play_maneuvers_add = 5
+	unit_experience_gain_mult = 0.1
+	building_training_rate_mult = 0.1
+	country_diplomatic_play_maneuvers_add = 10
 }
 
 # The best for trade, times its strength (0 to 3, more in a richer market).
@@ -33,10 +34,24 @@ te_io_mod_inf = {
 	country_influence_cost_add = 1
 }
 
-# Each level of a charter past the first, over every seat.
+# Each step of shared authority (rule 11), over every seat.
 te_io_mod_charter = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_authority_cost_add = 25
+}
+# Tariffs forgone (rule 12): a hundredth off the highest rate the trade law allows, 1 a point.
+te_io_mod_tin = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tariff_import_add = -0.01
+}
+te_io_mod_tout = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tariff_export_add = -0.01
+}
+# Keeping the peace (rule 13), once or twice.
+te_io_mod_peace = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_infamy_generation_mult = 0.15
 }
 
 # An organization acts against us (te_io_act_start), times its strength: one for
@@ -54,7 +69,7 @@ te_io_mod_xcon = {
 	country_prestige_mult = -0.03
 }
 
-# Stayed out when a charter past the first bound us to defend a member.
+# Stayed out when the rules bound us to defend a member.
 te_io_forsaken = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.1

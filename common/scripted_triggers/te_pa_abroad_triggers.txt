@@ -205,7 +205,7 @@ te_pa_cn_rights_own = {
 	$HOST$ = {
 		any_scope_treaty = {
 			any_scope_article = {
-				has_type = foreign_investment_rights
+				te_md_is_investment_rights = yes
 				source_country = $HOST$
 				target_country = $HOME$
 			}
@@ -223,7 +223,7 @@ te_pa_cn_rights_via_overlord = {
 			NOT = { this = $HOME$ }
 			any_scope_treaty = {
 				any_scope_article = {
-					has_type = foreign_investment_rights
+					te_md_is_investment_rights = yes
 					source_country = $HOST$.top_overlord
 					target_country = $HOME$
 				}

@@ -429,8 +429,18 @@ A **Cultural Institute** is opened in another country and stands until you
 close it. Yours may carry a writer's name from your language, such as the Goethe
 Institute. Each takes 50 influence while it stands, adds 3% to your Pull
 Multiplier, slowly improves relations with the host, and raises your Reach
-into it by 0.4. Only a country with the Ministry of Culture can have them: the
-law allows two, and its institution one more at each of levels 3 and 5. The host must not be at war with you, have
+into it by 0.4. In your own direct subject, it also lowers liberty desire by
+0.05 a week. Only a country with the Ministry of Culture can have them. Two
+have no upkeep, and one more at each of levels 3 and 5 of the Ministry's
+institution. You can open more, but each one past those makes every institute
+cost 0.5 more Soft Power a month: with three free, four institutes cost 2 a
+month in all, five cost 5 and six cost 9. Upkeep can take your
+stock below zero. The debt brings a penalty that grows until you owe a year's
+income before upkeep, where infamy gained is doubled, infamy decays at half
+speed and relations improve at half speed. If the debt still grows there, your
+newest institute closes each month. A yellow Soft Power Falling alert shows
+while upkeep is more than you earn, and a red Soft Power in Debt alert once you
+owe. The host must not be at war with you, have
 poor relations with you, or be running Cultural Protectionism; an institute
 closes if you go to war with the host, it enacts Cultural Protectionism, or you
 repeal the Ministry. Institutes replace the old Cultural
@@ -609,8 +619,10 @@ repealing the law, funding falls back to Professional. Switching the rule
 from early to late closes an entry opened early, which comes back when you
 reach a source.
 
-You launch operations from another country's diplomatic actions, listed as
-"Covert: ..." with the operation's name, which is also its name on your rows.
+You launch operations from the Covert Operations group of another country's
+diplomatic actions, which appears once the journal entry is active. Each is
+listed as "Covert: ..." with the operation's name, which is also its name on
+your rows.
 Everything else is on the Covert tab
 of the Military panel, which shows the journal entry's own panels: a change made
 in one shows in the other. The tab is grayed until the journal entry is active;

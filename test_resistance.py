@@ -53,7 +53,20 @@ class TeardownTests(unittest.TestCase):
         states = {"te_ins_mark", "te_ins_mark_of", "te_ins_watch"}  # timed, and the watcher's own
         cleared = set(re.findall(r"remove_variable = (te_ins_\w+)",
                                  _block(EFFECTS, "te_ins_end") + _block(EFFECTS, "te_ins_end_occupier")))
-        self.assertEqual(used - states, cleared)
+        # the posture is the occupier's standing choice, kept from war to war
+        self.assertEqual(used - states - {"te_ins_posture"}, cleared)
+
+    def test_a_posture_counts_only_while_the_occupier_pays(self):
+        for name in ("te_ins_pacifies", "te_ins_takes_reprisals"):
+            with self.subTest(trigger=name):
+                self.assertIn("has_variable = te_ins_burden", _block(TRIGGERS, name))
+        refresh = _block(EFFECTS, "te_ins_refresh_occupier")
+        self.assertLess(refresh.index("name = te_ins_burden"), refresh.index("te_ins_pacifies"))
+
+    def test_both_entries_open_at_one_level(self):
+        month = _block(EFFECTS, "te_ins_month")
+        self.assertEqual(month.count("var:te_ins_level >= te_ins_shows_from"), 2)
+        self.assertEqual(month.count("add_journal_entry"), 2)
 
     def test_civil_wars_leave_no_bitter_peace(self):
         self.assertIn("is_revolutionary = no", _block(TRIGGERS, "te_ins_foreign_war"))
@@ -85,7 +98,7 @@ class BalanceTests(unittest.TestCase):
         self.assertLess(_value("te_ins_fighting_on_full"), 5)
 
     def test_thresholds_are_in_order(self):
-        self.assertLess(_value("te_ins_occupier_from"), _value("te_ins_bitter_from"))
+        self.assertLess(_value("te_ins_shows_from"), _value("te_ins_bitter_from"))
 
     def test_reprisals_floor_is_five_in_six_months(self):
         self.assertAlmostEqual(_value("te_ins_floor_monthly") * 6, 5, places=2)
@@ -93,18 +106,11 @@ class BalanceTests(unittest.TestCase):
 
     def test_figures_in_the_text(self):
         war = _modifier("te_ins_peoples_war_modifier")
-        cost = _modifier("te_ins_peoples_war_cost_modifier")
-        text = _text("te_ins_peoples_war_button_tt")
-        for figure in (f"#G {-war['unit_provinces_lost_mult']:.0%}#!",
-                       f"#G +{war['battle_defense_owned_province_mult']:.0%}#!",
-                       f"#R {-cost['state_tax_collection_mult']:.0%}#!",
-                       f"#R {cost['state_turmoil_effects_mult']:.0%}#!"):
-            self.assertIn(figure, text)
+        self.assertEqual(-war["state_tax_collection_mult"], _value("te_ins_tax_full"))
         self.assertIn(f"#G {-_value('te_ins_pacification_points'):.0f}#! points", _text("te_ins_pacification_button_tt"))
         self.assertIn(f"#G {-_value('te_ins_reprisals_points'):.0f}#! points", _text("te_ins_reprisals_button_tt"))
         authority = _modifier("te_ins_pacification_modifier")["country_authority_cost_add"]
         self.assertIn(f"#R {authority:.0f}#! [concept_authority]", _text("te_ins_pacification_button_tt"))
-        self.assertIn(f"four by {_value('te_ins_peoples_war_mult')}", _text("je_te_resistance_terms"))
         self.assertIn(f"Resistance is {_value('te_ins_bitter_from'):.0f} or more", _text("je_te_occupation_costs"))
 
 

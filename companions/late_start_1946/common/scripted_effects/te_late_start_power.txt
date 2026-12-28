@@ -398,7 +398,7 @@ te_late_start_run_towns = {
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_free_urban_clergy }
 	}
 	c:RHS ?= {
-		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_market_stalls }
+		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_covered_markets }
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_no_street_lighting }
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_no_public_transport }
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_free_urban_clergy }

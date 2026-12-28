@@ -2286,6 +2286,120 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 116. Bomber Range (air_war.md): the viewer's own states, then every state by the share of its damage a raid from the
+		# Air Bases on the viewer's side would do there (te_jmap_store_bomber_range), on a fixed scale; any other te_jmap_none.
+		# A state with such a base striped (map_color_second).
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+				te_jmap_owner_is_viewer = yes
+			}
+			value = "te_jmap_reach_you"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+				te_jmap_aw_reached = yes
+			}
+			lerp = {
+				min_color = "te_jmap_aw_rng_low"
+				max_color = "te_jmap_aw_rng_high"
+				factor = te_jmap_aw_rng_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+			}
+			value = "te_jmap_none"
+		}
+		# 117. Rebellions (rebellions.md): each state a rebellion stands in by its Ground Held, on a fixed scale; any other
+		# te_jmap_none; one helped from abroad striped (map_color_second). je_te_rebellions draws the same map.
+		else_if = {
+			limit = {
+				te_jmap_selector = 117
+				te_jmap_reb_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_reb_low"
+				max_color = "te_jmap_reb_high"
+				factor = te_jmap_reb_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 117
+			}
+			value = "te_jmap_none"
+		}
+		# 118. Garrisons (garrisons.md): each state that needs one by how much of it stands, red at none and blue at all of
+		# it; a garrison nobody asked for green; any other te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 118
+				te_jmap_gar_asked = yes
+				te_jmap_gar_factor < 0.5
+			}
+			lerp = {
+				min_color = "te_jmap_gar_low"
+				max_color = "te_jmap_gar_mid"
+				factor = te_jmap_gar_factor_lower
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 118
+				te_jmap_gar_asked = yes
+			}
+			lerp = {
+				min_color = "te_jmap_gar_mid"
+				max_color = "te_jmap_gar_high"
+				factor = te_jmap_gar_factor_upper
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 118
+				te_jmap_gar_unasked = yes
+			}
+			value = "te_jmap_gar_extra"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 118
+			}
+			value = "te_jmap_none"
+		}
+		# 119. Organizations (organizations.md): the organization chosen on its page (te_jmap_io_org): the country it acts
+		# against, its members, the subjects that came in with one; any other te_jmap_none. The country a motion is about
+		# striped (map_color_second).
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+				te_jmap_io_target = yes
+			}
+			value = "te_jmap_io_against"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+				te_jmap_io_member = yes
+			}
+			value = "te_jmap_io_in"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+				te_jmap_io_under = yes
+			}
+			value = "te_jmap_io_subject"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -3429,6 +3543,33 @@ je_te_map_room = {
 				te_jmap_ins_armed = yes
 			}
 			value = "te_jmap_ins_arms"
+		}
+		# 116. Bomber Range: a state our side's bombers fly from.
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+				te_jmap_in_area = yes
+				te_jmap_aw_based = yes
+			}
+			value = "te_jmap_aw_base"
+		}
+		# 117. Rebellions: armed openly from abroad, or, in the viewer's own country, helped at all.
+		else_if = {
+			limit = {
+				te_jmap_selector = 117
+				te_jmap_in_area = yes
+				te_jmap_reb_helped = yes
+			}
+			value = "te_jmap_reb_help"
+		}
+		# 119. Organizations: the country a motion is about.
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+				te_jmap_in_area = yes
+				te_jmap_io_voted_on = yes
+			}
+			value = "te_jmap_io_vote"
 		}
 		else_if = {
 			limit = {
@@ -4930,6 +5071,185 @@ je_te_map_room = {
 				te_jmap_selector = 115
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_ins_none
+		}
+		# 116. Bomber Range, in the paint's order; with no base on the viewer's side, that.
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+				te_jmap_owner_is_viewer = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng_you
+			if = {
+				limit = { te_jmap_aw_based = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_rng_base
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+				te_jmap_aw_reached = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng
+			if = {
+				limit = { te_jmap_aw_based = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_rng_base
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+				te_jmap_aw_flying = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng_out
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 116
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng_no_base
+		}
+		# 117. Rebellions: the movement, its Ground Held, the government's answer and the help it gets.
+		else_if = {
+			limit = {
+				te_jmap_selector = 117
+				te_jmap_reb_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reb
+			if = {
+				limit = { te_jmap_reb_answer = { N = 0 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_hold
+			}
+			else_if = {
+				limit = { te_jmap_reb_answer = { N = 1 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_columns
+			}
+			else_if = {
+				limit = { te_jmap_reb_answer = { N = 2 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_villages
+			}
+			else_if = {
+				limit = { te_jmap_reb_answer = { N = 3 } }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_relief
+			}
+			if = {
+				limit = { te_jmap_reb_armed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_armed
+			}
+			if = {
+				limit = { te_jmap_reb_abroad_ours = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_reb_abroad
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 117
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reb_none
+		}
+		# 118. Garrisons: the soldiers there, those needed, and why.
+		else_if = {
+			limit = {
+				te_jmap_selector = 118
+				te_jmap_gar_asked = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_gar
+			if = {
+				limit = { te_jmap_gar_war = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_gar_war
+			}
+			if = {
+				limit = { te_jmap_gar_rose = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_gar_rose
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 118
+				te_jmap_gar_unasked = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_gar_extra
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 118
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_gar_none
+		}
+		# 119. Organizations: where the state's country stands, and a motion about it.
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+				te_jmap_io_target = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_io_target
+			if = {
+				limit = { te_jmap_io_motion = { KIND = 1 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_admit
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 4 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_expel
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 5 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_act
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+				te_jmap_io_member = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_io_member
+			if = {
+				limit = { te_jmap_io_motion = { KIND = 1 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_admit
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 4 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_expel
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 5 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_act
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+				te_jmap_io_under = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_io_subject
+			if = {
+				limit = { te_jmap_io_motion = { KIND = 1 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_admit
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 4 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_expel
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 5 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_act
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 119
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_io_none
+			if = {
+				limit = { te_jmap_io_motion = { KIND = 1 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_admit
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 4 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_expel
+			}
+			else_if = {
+				limit = { te_jmap_io_motion = { KIND = 5 } }
+				custom_tooltip_no_bullet = te_jmap_tt_io_act
+			}
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {

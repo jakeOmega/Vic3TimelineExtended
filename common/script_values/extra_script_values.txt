@@ -3932,6 +3932,19 @@ te_renunciation_of_war_ai_demand_weight = {
 	}
 }
 
+# Only of a country that stands with a rival of the demander's, or might (te_neutrality_worth_asking),
+# and has promised it to nobody yet.
+te_neutrality_ai_demand_weight = {
+	value = 0
+	if = {
+		limit = {
+			scope:source_country = { te_neutral_country = no }
+			te_neutrality_worth_asking = yes
+		}
+		value = 1
+	}
+}
+
 # The end of a haze the demander finds too cold (te_aerosol_injection.txt); half
 # where the warming beneath it is a degree or more above what suits it.
 end_aerosol_injection_ai_demand_weight = {

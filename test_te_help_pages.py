@@ -134,12 +134,14 @@ PAGES = [
     Page("political_violence", "te_ct_how_header", (), (), ("je_te_political_violence",)),
     # the entry is its only panel (rebellions.md)
     Page("rebellions", "te_reb_how_header", (), (), ("je_te_rebellions",)),
+    # likewise (air_war.md)
+    Page("air_war", "te_aw_how_header", (), (), ("je_te_air_war",)),
 ]
 
 # The pages of systems with no Timeline Extended window tab of their own: a vanilla
 # panel's section hosts the "?" (Page.headers), or the system's journal entry does
 # (Page.entries; Political Violence's card on the National Politics tab has one too).
-NO_TAB = {"construction_market", "political_violence", "rebellions"}
+NO_TAB = {"air_war", "construction_market", "political_violence", "rebellions"}
 
 # Each section that hosts a "?" in its header, and the gate it shows under: the
 # "?" shows only where the section does. The construction market's section
@@ -290,6 +292,12 @@ TOPICS = {
     "rebellions": [
         "te_reb_how_sub_rise", "te_reb_how_rise", "te_reb_how_sub_ground", "te_reb_how_ground",
         "te_reb_how_sub_answers", "te_reb_how_answers", "te_reb_how_sub_end", "te_reb_how_end",
+        "concept_te_reb_garrison", "te_reb_how_garrisons",
+    ],
+    "air_war": [
+        "te_aw_how_sub_wings", "te_aw_how_wings", "te_aw_how_sub_raids", "te_aw_how_raids",
+        "te_aw_how_sub_orders", "te_aw_how_orders", "te_aw_how_sub_defense", "te_aw_how_defense",
+        "te_aw_how_sub_cost", "te_aw_how_cost",
     ],
     # the section's intro, then the old How section's five numbered topics
     "construction_market": [
@@ -507,7 +515,7 @@ class ShellTest(unittest.TestCase):
         self.assertEqual(props, {"visible": '"[Not( GetMetaPlayer.IsObserver )]"', "parentanchor": "hcenter",
                                  "size": "{ 520 29 }"})
         others = [(kind, name) for kind, name, _ in row if kind != "property"]
-        self.assertEqual(others, [("widget", "te_help_button")])
+        self.assertEqual(others, [("block", "map_button"), ("widget", "te_help_button")])
         button = [inner for kind, name, inner in row if name == "te_help_button"][0]
         self.assertEqual(_children(button), [("block", "help_onclick", "")])
 

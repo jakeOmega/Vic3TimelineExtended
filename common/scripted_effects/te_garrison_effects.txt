@@ -1,0 +1,356 @@
+﻿# ============================================================================
+# GARRISONS - effects (docs/systems/mod_systems/garrisons.md)
+#
+# On a state that needs one:
+#   te_gar_r_war, te_gar_r_rose   reasons kept here: the share of a full garrison, 0 to 1
+#   te_gar_holder    whose state it was when it was asked: another owner starts afresh
+#   te_gar_people    its unwilling people    te_gar_need   levels it needs
+#   te_gar_built     the order built here, and may take down
+#   te_gar_set_to    the levels the order asked for last month, and te_gar_cut, that it was
+#                    a cut (te_gar_self_check)
+#   te_gar_had       the levels an AI's garrison was left with last month (te_gar_keep_check)
+# Timed on a state: te_gar_was, who owned it in a war (te_gar_watch_land).
+# On a country: te_gar_order_off, te_gar_list (the panel's states), and the timed
+# te_gar_watch, an enemy of a country whose land was noted.
+#
+# The country's monthly pulse does everything, before Rebellions' own.
+# ============================================================================
+
+# A reason that is kept: $WHY$ asks for $SHARE$ of a full garrison from today. Scope: state,
+# owned by whoever is asked. A new $WHY$ also needs its lines in te_gar_asked, te_gar_share,
+# te_gar_fade_all and te_gar_drop.
+te_gar_ask = {
+	set_variable = { name = te_gar_r_$WHY$ value = $SHARE$ }
+	set_variable = { name = te_gar_holder value = owner }
+	remove_variable = te_gar_had
+}
+
+# Scope: state. Nothing asks any longer.
+te_gar_drop = {
+	remove_variable = te_gar_r_war
+	remove_variable = te_gar_r_rose
+	remove_variable = te_gar_holder
+	remove_variable = te_gar_people
+	remove_variable = te_gar_need
+	remove_variable = te_gar_had
+}
+
+# Scope: country, each month while the switch is on.
+te_gar_month = {
+	save_scope_as = te_gar_us
+	if = {
+		limit = { has_variable = te_gar_watch }
+		te_gar_take_note = yes
+	}
+	if = {
+		limit = { te_gar_at_foreign_war = yes }
+		te_gar_watch_land = yes
+	}
+	every_scope_state = {
+		limit = {
+			OR = {
+				te_gar_asked = yes
+				te_gar_counted = yes
+			}
+		}
+		te_gar_state_month = yes
+	}
+	if = {
+		limit = { te_gar_any = yes }
+		# the entry and the panel are Rebellions'
+		te_reb_open_country = yes
+		te_gar_draw_list = yes
+	}
+	else_if = {
+		limit = { has_variable_list = te_gar_list }
+		clear_variable_list = te_gar_list
+	}
+	if = {
+		limit = { te_gar_order_on = yes }
+		every_scope_state = {
+			limit = {
+				OR = {
+					te_gar_missing > 0
+					has_variable = te_gar_built
+				}
+			}
+			te_gar_follow_order = yes
+		}
+	}
+}
+
+# ---- Land taken in a war ----
+# In a war between nations every state carries its owner's name for three months, and the
+# enemies look for it on their own land. Scope: country, saved as te_gar_us.
+te_gar_watch_land = {
+	every_scope_state = {
+		set_variable = { name = te_gar_was value = scope:te_gar_us days = 90 }
+	}
+	every_enemy_in_war = {
+		set_variable = { name = te_gar_watch days = 120 }
+	}
+}
+te_gar_take_note = {
+	every_scope_state = {
+		limit = {
+			has_variable = te_gar_was
+			NOT = { var:te_gar_was ?= scope:te_gar_us }
+		}
+		remove_variable = te_gar_was
+		debug_log = "TE_GAR taken state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		te_gar_ask = { WHY = war SHARE = 1 }
+		if = {
+			limit = { te_gar_unwilling >= te_gar_people_min }
+			save_scope_as = te_gar_taken
+		}
+	}
+	if = {
+		limit = { exists = scope:te_gar_taken }
+		post_notification = te_gar_taken_notice
+		clear_saved_scope = te_gar_taken
+	}
+}
+
+# ---- A state's month. Scope: state; scope:te_gar_us, its owner ----
+te_gar_state_month = {
+	if = {
+		# it changed hands without a war of the new owner's: whoever asked has gone
+		limit = {
+			has_variable = te_gar_holder
+			NOT = { var:te_gar_holder ?= scope:te_gar_us }
+		}
+		te_gar_drop = yes
+	}
+	te_gar_fade_all = yes
+	if = {
+		limit = { te_gar_asked = yes }
+		set_variable = { name = te_gar_people value = te_gar_unwilling }
+		if = {
+			limit = { var:te_gar_people < te_gar_people_min }
+			te_gar_drop = yes
+		}
+		else = {
+			set_variable = { name = te_gar_need value = te_gar_need_now }
+		}
+	}
+	else = {
+		te_gar_drop = yes
+	}
+}
+te_gar_fade_all = {
+	te_gar_fade = { WHY = war }
+	te_gar_fade = { WHY = rose }
+}
+te_gar_fade = {
+	if = {
+		limit = { has_variable = te_gar_r_$WHY$ }
+		if = {
+			limit = { var:te_gar_r_$WHY$ > te_gar_fade_floor }
+			change_variable = { name = te_gar_r_$WHY$ subtract = te_gar_fade_monthly }
+		}
+	}
+}
+
+# Whether the engine did what last month's order asked: once a game for more, once for
+# fewer. Scope: state.
+te_gar_self_check = {
+	if = {
+		limit = { has_variable = te_gar_set_to }
+		if = {
+			limit = { has_variable = te_gar_cut }
+			te_gar_check = { NAME = gar_order_cuts }
+			remove_variable = te_gar_cut
+		}
+		else = {
+			te_gar_check = { NAME = gar_order_builds }
+		}
+		remove_variable = te_gar_set_to
+	}
+}
+te_gar_check = {
+	if = {
+		limit = { NOT = { has_global_variable = te_$NAME$_checked } }
+		set_global_variable = te_$NAME$_checked
+		if = {
+			limit = { te_gar_levels = var:te_gar_set_to }
+			debug_log = "TE_SELF_CHECK OK $NAME$ state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] soldiers=[THIS.GetState.MakeScope.ScriptValue('te_gar_soldiers')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN $NAME$ state=[THIS.GetState.GetName] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] asked=[THIS.GetState.MakeScope.Var('te_gar_set_to').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Whether the AI keeps its garrisons (building_garrison's can_downsize): once a game, after
+# 200 state-months of AI garrisons. A few are lost to things that aren't the AI's doing.
+# Scope: state; scope:te_gar_us, its owner.
+te_gar_keep_check = {
+	if = {
+		limit = {
+			has_variable = te_gar_had
+			NOT = { has_global_variable = te_gar_ai_keeps_checked }
+			scope:te_gar_us = {
+				is_ai = yes
+				te_gar_cannot_afford = no
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_gar_kept_months } }
+			set_global_variable = { name = te_gar_kept_months value = 0 }
+			set_global_variable = { name = te_gar_kept_lost value = 0 }
+		}
+		change_global_variable = { name = te_gar_kept_months add = 1 }
+		if = {
+			limit = { te_gar_levels < var:te_gar_had }
+			change_global_variable = { name = te_gar_kept_lost add = 1 }
+			debug_log = "TE_GAR lost state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] had=[THIS.GetState.MakeScope.Var('te_gar_had').GetValue|0] levels=[THIS.GetState.MakeScope.ScriptValue('te_gar_levels')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = { global_var:te_gar_kept_months >= 200 }
+			set_global_variable = te_gar_ai_keeps_checked
+			if = {
+				limit = { global_var:te_gar_kept_lost <= 4 }
+				debug_log = "TE_SELF_CHECK OK gar_ai_keeps months=[GetGlobalVariable('te_gar_kept_months').GetValue|0] lost=[GetGlobalVariable('te_gar_kept_lost').GetValue|0]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN gar_ai_keeps months=[GetGlobalVariable('te_gar_kept_months').GetValue|0] lost=[GetGlobalVariable('te_gar_kept_lost').GetValue|0]"
+			}
+			remove_global_variable = te_gar_kept_months
+			remove_global_variable = te_gar_kept_lost
+		}
+	}
+	remove_variable = te_gar_had
+}
+
+# ---- The standing order. Scope: state; scope:te_gar_us, its owner ----
+# It raises the levels itself and pays their construction's price from the treasury. It
+# doesn't use the construction queue: in the first test game (2026-12-28) 34 states waited
+# half a year there and got nothing. An owner's levels are set, not added
+# (extended_timeline_build_specified_building_level), so the soldiers already there stay.
+te_gar_follow_order = {
+	te_gar_self_check = yes
+	te_gar_keep_check = yes
+	if = {
+		limit = {
+			te_gar_adds > 0
+			te_gar_can_pay = yes
+		}
+		if = {
+			limit = { NOT = { has_building = building_garrison } }
+			set_variable = te_gar_built
+		}
+		save_scope_as = te_gar_here
+		scope:te_gar_us = {
+			add_treasury = {
+				value = scope:te_gar_here.te_gar_adds_price
+				multiply = -1
+			}
+		}
+		set_variable = { name = te_gar_set_to value = te_gar_levels }
+		change_variable = { name = te_gar_set_to add = te_gar_adds }
+		te_gar_set_levels = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = te_gar_built
+			has_building = building_garrison
+			te_gar_counted = no
+		}
+		remove_building = building_garrison
+		remove_variable = te_gar_built
+	}
+	else_if = {
+		# a quarter to spare, two levels at least: what it needs moves a little each month
+		limit = {
+			has_variable = te_gar_built
+			has_building = building_garrison
+			te_gar_spare >= 2
+			te_gar_spare >= {
+				value = te_gar_levels
+				multiply = 0.25
+			}
+			te_gar_levels_coming = te_gar_levels
+			var:te_gar_need <= te_gar_most
+		}
+		set_variable = te_gar_cut
+		set_variable = { name = te_gar_set_to value = var:te_gar_need }
+		te_gar_set_levels = yes
+	}
+	# for next month's te_gar_keep_check: what was just ordered, or else what stands
+	if = {
+		limit = {
+			te_gar_counted = yes
+			scope:te_gar_us = { is_ai = yes }
+		}
+		if = {
+			limit = { has_variable = te_gar_set_to }
+			set_variable = { name = te_gar_had value = var:te_gar_set_to }
+		}
+		else_if = {
+			limit = { has_building = building_garrison }
+			set_variable = { name = te_gar_had value = te_gar_levels }
+		}
+	}
+}
+te_gar_set_levels = {
+	extended_timeline_build_specified_building_level = {
+		SPEC_TYPE = building_garrison
+		SPEC_LEVEL = var:te_gar_set_to
+		SPEC_OWNER = owner
+	}
+}
+
+# The states that need one, the worst held first. Scope: country.
+te_gar_draw_list = {
+	clear_variable_list = te_gar_list
+	ordered_scope_state = {
+		limit = { te_gar_counted = yes }
+		order_by = te_gar_risk
+		max = 8
+		check_range_bounds = no
+		save_scope_as = te_gar_listed
+		owner = {
+			add_to_variable_list = { name = te_gar_list target = scope:te_gar_listed }
+		}
+	}
+}
+
+# What each movement needs before it fights (te_reb_bar). Before the look-over. Scope:
+# country with a garrison or a need.
+te_gar_read_movements = {
+	every_political_movement = {
+		# a people or a faith: the others have no land of their own to be held badly
+		limit = {
+			OR = {
+				te_reb_kind_of_people = yes
+				te_reb_kind_of_faith = yes
+			}
+		}
+		save_scope_as = te_reb_mv
+		set_variable = { name = te_gar_ease value = scope:te_gar_us.te_gar_ease_now days = 250 }
+	}
+}
+
+# A revolution's winner continues the nation, and its states name the loser. Scope: the
+# winner (te_reb_repair_after_civil_war); scope:te_cw_loser.
+te_gar_take_over = {
+	save_scope_as = te_gar_heir
+	every_scope_state = {
+		limit = { var:te_gar_holder ?= scope:te_cw_loser }
+		set_variable = { name = te_gar_holder value = scope:te_gar_heir }
+	}
+}
+
+# The switch is off. Scope: country; safe to run twice. The buildings stay the player's.
+te_gar_close = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				te_gar_counted = yes
+				has_variable = te_gar_holder
+			}
+		}
+		te_gar_drop = yes
+	}
+	clear_variable_list = te_gar_list
+}

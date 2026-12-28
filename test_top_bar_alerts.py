@@ -36,6 +36,8 @@ ALERTS = {
     "te_lum_leaving": (SYSTEM_ALERTS, "te_lum_on", "yellow", "politics|default"),
     "ch_slot_empty": (SYSTEM_ALERTS, "has_journal_entry", "green", "journal"),
     "ch_soft_power_full": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "journal"),
+    "ch_soft_power_falling": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "journal"),
+    "ch_soft_power_in_debt": (SYSTEM_ALERTS, "has_journal_entry", "red", "journal"),
     "te_we_bids_open": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "politics|default"),
     "te_io_vote_open": (SYSTEM_ALERTS, "te_io_on", "yellow", "politics|default"),
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
@@ -332,7 +334,13 @@ class SecondFourTest(unittest.TestCase):
         valid = body(SYSTEM_ALERTS, "ch_soft_power_full")["valid"]
         self.assertEqual(valid["ch_soft_power_overflow"], (">", "0"))
         self.assertEqual(definitions()["ch_soft_power_overflow"].split(),
-                         "value = ch_soft_power_value add = ch_soft_power_income subtract = ch_soft_power_cap".split())
+                         "value = ch_soft_power_value add = ch_soft_power_income_stored subtract = ch_soft_power_cap".split())
+        # Falling, in debt and full: never two at once.
+        self.assertEqual(valid["ch_soft_power_income_stored"], (">=", "0"))
+        falling = body(SYSTEM_ALERTS, "ch_soft_power_falling")["valid"]
+        self.assertEqual(falling["ch_soft_power_income_stored"], ("<", "0"))
+        self.assertEqual(falling["ch_soft_power_value"], (">=", "0"))
+        self.assertEqual(body(SYSTEM_ALERTS, "ch_soft_power_in_debt")["valid"]["ch_soft_power_value"], ("<", "0"))
         # The three figures the monthly update itself fills and caps the stock by.
         monthly = text("common/scripted_effects/ch_soft_power_effects.txt")
         self.assertIn("change_variable = { name = ch_soft_power add = ch_soft_power_income }", monthly)

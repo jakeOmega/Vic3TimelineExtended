@@ -24,3 +24,10 @@ te_nz_law_broken = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_legitimacy_base_add = -10
 }
+
+# While the rule is on: vanilla's Nationalize button charges the price of construction for property owned from outside
+# the bloc. At strength 1, +100%; te_nz_button_refresh sets the strength.
+te_nz_button_price = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_nationalization_cost_non_members_mult = 1
+}

@@ -1,0 +1,56 @@
+﻿# Vanilla's three triggers (00_diplomacy_triggers.txt), restated to count the members' versions too:
+# an embargo can't stand beside the first two. This file sorts before vanilla's, so these win
+# (scripting_best_practices.md, Load Order).
+has_treaty_foreign_investment_rights_with = {
+	custom_description = {
+		text = has_treaty_foreign_investment_rights_with_trigger
+		subject = this # Country
+		object = $TARGET$ # Country
+
+		hidden_trigger = {
+			any_scope_treaty = {
+				binds = $TARGET$
+				any_scope_article = {
+					te_md_is_investment_rights = yes
+					source_country = $TARGET$
+				}
+			}
+		}
+	}
+}
+
+has_treaty_trade_privilege_with = {
+	custom_description = {
+		text = has_treaty_trade_privilege_with_trigger
+		subject = this # Country
+		object = $TARGET$ # Country
+
+		hidden_trigger = {
+			any_scope_treaty = {
+				binds = $TARGET$
+				any_scope_article = {
+					te_md_is_trade_privilege = yes
+					source_country = $TARGET$
+				}
+			}
+		}
+	}
+}
+
+has_treaty_guarantee_independence_with = {
+	custom_description = {
+		text = has_treaty_guarantee_independence_with_trigger
+		subject = this # Country
+		object = $TARGET$ # Country
+
+		hidden_trigger = {
+			any_scope_treaty = {
+				binds = $TARGET$
+				any_scope_article = {
+					te_md_is_guarantee = yes
+					source_country = $TARGET$
+				}
+			}
+		}
+	}
+}

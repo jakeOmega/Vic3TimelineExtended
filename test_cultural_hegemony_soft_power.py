@@ -69,7 +69,7 @@ class StockTests(unittest.TestCase):
     def test_without_the_ministry_income_halves_and_the_cap_and_acts_do_not_change(self):
         values = read(VALUES)
         self.assertRegex(values, r"(?m)^ch_soft_power_no_ministry_mult = 0\.5$")
-        self.assertRegex(block(values, "ch_soft_power_income"),
+        self.assertRegex(block(values, "ch_soft_power_income_gross"),
                          r"value = ch_soft_power_income_full\n\tif = \{\n\t\tlimit = \{ NOT = \{ has_law = law_type:law_ministry_of_culture \} \}\n"
                          r"\t\tmultiply = ch_soft_power_no_ministry_mult")
         for text in (block(values, "ch_soft_power_income_full"), block(values, "ch_soft_power_cap"),
@@ -96,6 +96,19 @@ class ActTests(unittest.TestCase):
                 cost = block(values, f"ch_cost_{key}_target")
                 self.assertRegex(cost, rf"value = ch_cost_{key}\n\tdivide = ch_reach_into_target")
                 self.assertIn("multiply = ch_cost_institute_discount", cost)
+
+    def test_the_ai_makes_no_friendly_act_toward_a_country_it_works_against(self):
+        gate = block(read(TRIGGERS), "ch_ai_hostile_to_target")
+        for attitude in ("antagonistic", "belligerent", "domineering", "rebellious"):
+            self.assertIn(f"attitude = {attitude} }}", gate)
+        self.assertIn("type = damage_relations is_initiator = yes", gate)
+        self.assertIn("type = rivalry", gate)
+        hostile = {TARGET_ACTS["champion"], TARGET_ACTS["cover"]}
+        for action in {INSTITUTE, *TARGET_ACTS.values()}:
+            with self.subTest(action=action):
+                body = block(read(ACTIONS), action)
+                chooses = body[body.index("will_propose = {"):body.index("propose_score = {")]
+                self.assertEqual("ch_ai_hostile_to_target = no" in chooses, action not in hostile)
 
     def test_each_act_on_ourselves_pays_what_its_gate_asks(self):
         gate = block(read(TRIGGERS), "ch_possible_soft_power_act")
@@ -342,7 +355,6 @@ class InstituteTests(unittest.TestCase):
     def test_an_institute_is_a_pact_that_takes_influence(self):
         body = block(read(ACTIONS), INSTITUTE)
         self.assertRegex(body, r"\tpact = \{\n\t\tcost = 50\n")
-        self.assertIn("ch_institute_count_value < ch_institute_slots", body)
         self.assertIn("change_variable = { name = ch_soft_power subtract = ch_cost_institute_target }", body)
         for kept in ("has_law = law_type:law_ministry_of_culture", "NOT = { has_war_with = scope:target_country }",
                      "NOT = { ch_active_cultural_protectionism = yes }"):
@@ -353,14 +365,84 @@ class InstituteTests(unittest.TestCase):
         self.assertIn("first_country = prev", count)
         self.assertIn(f"is_diplomatic_action_type = {INSTITUTE}", count)
 
-    def test_slots_are_two_and_one_more_at_levels_three_and_five(self):
-        slots = block(read(VALUES), "ch_institute_slots")
-        self.assertIn("add = 2", slots)
-        self.assertEqual(re.findall(r"value >= (\d)", slots), ["3", "5"])
+    def test_upkeep_rises_with_each_institute_past_the_free_ones(self):
+        """Jake, 2026-12-28: no hard limit; with 3 free, 2 a month at four, 5 at five, 9 at six."""
+        values = read(VALUES)
+        self.assertRegex(values, r"(?m)^ch_institute_upkeep_step = 0\.5$")
+
+        def run(name, count, free):
+            total = 0.0
+            for op, arg in re.findall(r"(?m)^\t(\w+) = (\S+)$", block(values, name)):
+                arg = {"ch_institute_count_value": count, "ch_institute_count_next": count + 1,
+                       "ch_institute_free": free, "ch_institute_upkeep_step": 0.5}.get(arg) if arg[0] == "c" else float(arg)
+                total = {"value": arg, "add": total + arg, "subtract": total - arg,
+                         "multiply": total * arg, "min": max(total, arg)}[op]
+            return total
+
+        self.assertEqual([run("ch_institute_upkeep", n, 3) for n in range(8)], [0, 0, 0, 0, 2, 5, 9, 14])
+        self.assertEqual([run("ch_institute_upkeep_next", n, 3) for n in range(7)], [0, 0, 0, 2, 5, 9, 14])
+        self.assertNotIn("ch_institute_free", block(read(ACTIONS), INSTITUTE), "a soft limit, never a gate")
+
+    def test_upkeep_comes_off_the_income_and_not_the_cap(self):
+        values = read(VALUES)
+        self.assertIn("value = ch_soft_power_income_gross\n\tsubtract = ch_institute_upkeep\n", block(values, "ch_soft_power_income"))
+        self.assertNotIn("upkeep", block(values, "ch_soft_power_cap"))
+
+    def test_debt_closes_the_newest_at_a_years_income_and_the_ais_at_once(self):
+        effects, values = read(EFFECTS), read(VALUES)
+        self.assertRegex(block(effects, "ch_soft_power_monthly"),
+                         r"limit = \{ ch_soft_power_income < 0 \}\s+change_variable = \{ name = ch_soft_power add = ch_soft_power_income \}"
+                         r"[^{}]*if = \{\s+limit = \{\s+var:ch_soft_power < 0\s+OR = \{\s+is_ai = yes"
+                         r"\s+ch_soft_power_debt >= ch_soft_power_debt_limit\s+\}\s+\}\s+ch_soft_power_close_newest = yes")
+        self.assertRegex(block(values, "ch_soft_power_debt_limit"), r"value = ch_soft_power_income_gross\n\tmin = 1\n\tmultiply = 12")
+        self.assertRegex(block(values, "ch_soft_power_debt_share"), r"divide = ch_soft_power_debt_limit\n\tmax = 1")
+        penalty = block(read(MODIFIERS), "ch_soft_power_debt_penalty")
+        for line in ("country_infamy_generation_mult = 1\n", "country_infamy_decay_mult = -0.5\n",
+                     "country_improve_relations_speed_mult = -0.5\n"):
+            self.assertIn(line, penalty)
+
+    def test_the_hosts_list_is_rewritten_in_order_and_never_edited(self):
+        record = block(read(EFFECTS), "ch_institute_record")
+        self.assertNotIn("remove_list_variable", record)
+        self.assertLess(record.rindex("clear_variable_list"),
+                        record.index("add_to_variable_list = { name = ch_institute_hosts target = scope:target_country }"))
+        self.assertIn("ch_institute_record = yes", block(read(ACTIONS), INSTITUTE))
+
+    def test_no_clamp_clears_a_debt(self):
+        for path in ("common/scripted_effects/ch_world_event_effects.txt", "events/te_lum_stand_events.txt"):
+            text = read(ROOT / path)
+            for at in re.finditer(r"clamp_variable = \{ name = ch_soft_power min = 0", text):
+                self.assertIn("var:ch_soft_power > 0", text[max(0, at.start() - 420):at.start()], path)
+        self.assertRegex(block(read(VALUES), "ch_cover_blown_stock"), r"min = \{\s+value = ch_soft_power_value\s+max = 0")
+
+    def test_the_ai_keeps_half_its_income(self):
+        self.assertRegex(block(read(ACTIONS), INSTITUTE),
+                         r"ch_soft_power_income_next >= \{\s+value = ch_soft_power_income_gross\s+multiply = 0\.5")
+
+    def test_free_institutes_are_two_and_one_more_at_levels_three_and_five(self):
+        """The law's and the institution's own modifier, so both show it (Jake, 2026-12-28)."""
+        free = block(read(VALUES), "ch_institute_free")
+        self.assertIn("value = modifier:country_ch_institutes_free_add\n\tfloor = yes", free)
+        law = block(read(ROOT / "common/laws/extra_laws.txt"), "law_ministry_of_culture")
+        institution = block(read(ROOT / "common/institutions/extra_institutions.txt"), "institution_ministry_of_culture")
+        base, step = (float(re.search(r"country_ch_institutes_free_add = ([\d.]+)", b).group(1)) for b in (law, institution))
+        self.assertEqual([int(base + step * level) for level in range(1, 6)], [2, 2, 3, 3, 4])
 
     def test_each_standing_institute_adds_to_the_pull_multiplier(self):
         self.assertRegex(read(JE), r"modifier = ch_institutes_standing\n\t\tvalue = \{\n\t\t\tvalue = ch_institute_count_value\n")
         self.assertRegex(block(read(MODIFIERS), "ch_institutes_standing"), r"country_cultural_pull_mult = 0\.03")
+
+    def test_an_institute_in_our_own_subject_lowers_its_liberty_desire(self):
+        self.assertIn("country_liberty_desire_add = -0.05", block(read(MODIFIERS), "ch_institute_loyalty"))
+        here = block(read(TRIGGERS), "ch_overlord_institute_here")
+        self.assertRegex(here, rf"overlord \?= \{{\s*has_diplomatic_pact = \{{ who = PREV type = {INSTITUTE} is_initiator = yes \}}")
+        refresh = block(read(EFFECTS), "ch_institute_loyalty_refresh")
+        self.assertIn("NOT = { has_modifier = ch_institute_loyalty }", refresh)
+        self.assertIn("remove_modifier = ch_institute_loyalty", refresh)
+        self.assertRegex(block(read(ACTIONS), INSTITUTE),
+                         r"is_direct_subject_of = root \} \}\n\t+custom_tooltip = \{ text = ch_institute_effect_subject_tt")
+        loc = read(ROOT / "localization/english/te_diplomacy_l_english.yml")
+        self.assertRegex(loc, r"(?m)^ ch_institute_effect_subject_tt:0 .*#G 0\.05#!")
 
     def test_the_leaders_institute_raises_its_reach_here(self):
         reach = block(read(MAIN_VALUES), "ch_reach_from_src")

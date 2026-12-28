@@ -1,0 +1,56 @@
+﻿# Popup settings (gui/te_popup_settings.gui, docs/systems/mod_systems/popup_settings.md).
+
+# The button in the Timeline Extended window.
+te_pop_button_sgui = {
+	scope = country
+	is_shown = { te_pop_any = yes }
+	ai_is_valid = { always = no }
+}
+
+te_pop_row_px_stake_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_px_stake = yes }
+	ai_is_valid = { always = no }
+}
+
+te_pop_row_reb_start_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_reb_start = yes }
+	ai_is_valid = { always = no }
+}
+
+# scope:op is the row (its tens) and the choice (its units): 0 the popup, 1 a notification,
+# 2 neither.
+te_pop_set_sgui = {
+	scope = country
+	saved_scopes = { op }
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = yes }
+	effect = {
+		if = {
+			limit = { scope:op = 10 }
+			remove_variable = te_pop_px_stake
+		}
+		else_if = {
+			limit = { scope:op = 11 }
+			set_variable = { name = te_pop_px_stake value = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 12 }
+			set_variable = { name = te_pop_px_stake value = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 20 }
+			remove_variable = te_pop_reb_start
+		}
+		else_if = {
+			limit = { scope:op = 21 }
+			set_variable = { name = te_pop_reb_start value = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 22 }
+			set_variable = { name = te_pop_reb_start value = 2 }
+		}
+	}
+}

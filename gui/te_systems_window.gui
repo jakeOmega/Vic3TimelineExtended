@@ -275,7 +275,8 @@ types te_systems_window_types
 	### toggle stays at the left all the same.
 	###
 	### The Map Room button (te_jmap_window_button, gui/te_map_widgets.gui) sits just left of the toggle in both
-	### frames: the world's maps one click from the window (owner, 2026-11-06).
+	### frames: the world's maps one click from the window (owner, 2026-11-06). Popups (te_pop_window_button,
+	### gui/te_popup_settings.gui) follows it while any of its rows shows.
 	type te_systems_window_toggle = hbox {
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = fixed
@@ -287,6 +288,7 @@ types te_systems_window_types
 		}
 
 		te_jmap_window_button = {}
+		te_pop_window_button = {}
 
 		button = {
 			using = default_button
@@ -409,6 +411,17 @@ widget = {
 					duration = 0.15
 					using = Animation_Curve_Default
 				}
+			}
+
+			### The sidebar's backing carried on behind the button, for the era themes: their skins
+			### draw this image (gen_era_themes.py), and the one here is transparent, since the
+			### base game's strip already reaches the button. Half the image's size, as vanilla's
+			### sidebar_skin_bg_* are.
+			icon = {
+				name = "te_systems_window_launcher_strip"
+				size = { 50 54 }
+				texture = "gfx/interface/main_hud/te_systems_window_strip.dds"
+				alwaystransparent = yes
 			}
 
 			flowcontainer = {

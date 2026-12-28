@@ -149,6 +149,13 @@ MAPS = [
     dict(key="skill_commerce", sel=113, gate=CENSUS),
     dict(key="skill_command", sel=114, gate=CENSUS),
     dict(key="resistance", sel=115, gate="te_proxy_war_on = yes"),
+    # Maps for the systems still switched off (2026-12-28, the owner's pick): the states the viewer's bombers reach from
+    # its side's Air Bases; the states in rebellion, by Ground Held; the garrisons, by how much of each stands; and one
+    # organization, chosen on its page in the Organizations window (`ready`)
+    dict(key="bomber_range", sel=116, gate="te_air_war_on = yes"),
+    dict(key="rebellions", sel=117, gate="te_reb_on = yes"),
+    dict(key="garrisons", sel=118, gate="te_gar_on = yes"),
+    dict(key="organizations", sel=119, gate="te_io_on = yes", ready="te_jmap_io_ready = 1"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -209,23 +216,25 @@ GROUPS = [
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; the "
-              "newcomers' cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets and political violence; then the "
+              "newcomers' cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets, political violence and one international organization; then the "
               "political models the world "
-              "follows, the United Nations and the colonial empires, each while its system's rule is on; and each "
+              "follows, one organization, the United Nations and the colonial empires, each while its system's rule is on; and each "
               "country's Regional Blocs, what they put on their states and how far each state stands from its "
               "country, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
                ["cultural_distance", "org_locals", "local_stages"],
-               ["illicit_activity", "political_violence"],
+               ["illicit_activity", "political_violence", "organizations"],
                ["political_models", "united_nations", "colonies"],
                ["regional_blocs", "bloc_status", "regional_diversity"]]),
     dict(key="military", name="Military and Security",
          note="where the soldiers are, the men of fighting age and the war dead, on one row since the census shares a "
               "country's war dead out to its states by their soldiers; then devastation, the nuclear powers and the "
-              "viewer's nuclear reach; and the viewer's agent networks and the occupied countries' Resistance",
+              "viewer's nuclear reach; the viewer's bomber range, its agent networks and the occupied countries' "
+              "Resistance; and the rebellions and the garrisons against them",
          rows=[["armed_forces", "fighting_age_men", "war_dead"],
                ["devastation", "nuclear", "nuclear_reach"],
-               ["networks", "resistance"]]),
+               ["bomber_range", "networks", "resistance"],
+               ["rebellions", "garrisons"]]),
     dict(key="climate", name="Climate",
          note="Local Climate's comfort before and after technology's relief and its change since 1836; what the "
               "climate costs building and farming, and the farms' change since 1836; extreme heat and the "

@@ -191,7 +191,7 @@ SECTIONS = {
     "international": (
         # A country's seats in international organizations (te_io_apply)
         "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_inf", "te_io_mod_charter", "te_io_mod_xdef",
-        "te_io_mod_xtrd", "te_io_mod_xcon",
+        "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -213,6 +213,8 @@ SECTIONS = {
         # given and received, and an army over its treaty limit, refreshed
         # monthly (te_treaty_amounts.1)
         "te_ta_*",
+        # The overlord's Cultural Institute in its direct subject (ch_institute_loyalty_refresh)
+        "ch_institute_loyalty",
     ),
 }
 
@@ -241,6 +243,8 @@ OPEN_ROWS = ("judicial_independence",)
 # list moved to the tab's All Modifiers section (2026-11-03), which shows every
 # modifier, so All Modifiers alone shows these. Each with its reason.
 KEEP_IN_LIST = {
+    "te_nz_button_price": "Expanded Nationalization's price for the Nationalize button, whose own tooltip shows the sum",
+    "te_aw_aircraft_modifier": "Strategic air war (off by default): the air war entry shows the wings' effectiveness",
     "nuclear_power": "spec § 6: moves to the Nuclear Program entry later; All Modifiers shows it until then",
     "covert_*": "a foreign operation's effect, while it runs: All Modifiers, among the timed ones, is where a "
                 "player looks for what is being done to them, and covert_destabilization_resist shares its name "
@@ -563,8 +567,8 @@ SOURCE_GROUPS = {
     "space": ("sr_*", "te_orbital_debris", "te_debris_*"),
     # The Antarctic station and regime, seabed policy
     "commons": ("te_antarctic_*", "un_antarctic_policy_modifier", "te_seabed_*"),
-    # Intelligence sharing
-    "foreign": ("intelligence_sharing_defense_shield_modifier",),
+    # Intelligence sharing, the overlord's Cultural Institute
+    "foreign": ("intelligence_sharing_defense_shield_modifier", "ch_institute_loyalty"),
     # Negotiated treaty aid (#544), given and received
     "treaty_aid": ("te_ta_*",),
 }
@@ -727,10 +731,13 @@ NOT_A_ROW = {
     "country_admiral_rank_impact_mult": "Joint Exercises' own line",
     "country_military_goods_cost_mult": "Joint Exercises' own line",
     # A seat in an international organization (te_io_mod_*)
-    "unit_defense_mult": "Common Defense's own line, and the Organizations window",
+    "unit_experience_gain_mult": "Common Defense's own line, and the Organizations window",
     "country_diplomatic_play_maneuvers_add": "Common Defense's own line, and the Organizations window",
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
     "state_trade_capacity_mult": "Common Trade's own line, and the Organizations window",
+    "state_tariff_import_add": "Tariffs Forgone on Imports' own line, and the Organizations window",
+    "state_tariff_export_add": "Tariffs Forgone on Exports' own line, and the Organizations window",
+    "country_infamy_generation_mult": "Pledged to Peace's own line, and the Organizations window",
     "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
     # What a luminary's field gives (te_lum_field_*)
     "building_aerospace_industry_throughput_add": _LUM_FIELD,

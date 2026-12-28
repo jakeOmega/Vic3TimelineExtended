@@ -29,6 +29,37 @@ te_io_can_act = {
 	is_secessionist = no
 }
 
+# The country may sit in scope:te_io_o, by its rule on subjects (rule 9): none of them, those
+# with a foreign policy of their own, or any. Scope: country.
+te_io_may_sit = {
+	trigger_if = {
+		limit = { scope:te_io_o.var:te_io_u_9 >= 3 }  # REVIEWED 2026-12-28 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+		is_secessionist = no
+	}
+	trigger_else = {
+		te_io_can_act = yes
+		trigger_if = {
+			limit = { scope:te_io_o.var:te_io_u_9 = 1 }  # REVIEWED 2026-12-28 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+			is_subject = no
+		}
+	}
+}
+# scope:$C$ sits, or would, with its overlord, a member, under the rule that brings a
+# member's subjects in: it has no vote, pays nothing, and comes and goes with the overlord.
+# Scope: organization.
+te_io_sits_under = {
+	var:te_io_u_9 ?= 4
+	scope:$C$ = { is_subject = yes }
+	is_target_in_variable_list = { name = te_io_m target = scope:$C$.overlord }
+}
+# The same, asked of the country in scope about scope:te_io_o.
+te_io_brought = {
+	save_temporary_scope_as = te_io_ts
+	scope:te_io_o = { te_io_sits_under = { C = te_io_ts } }
+}
+
 # scope:te_io_c is a member of scope:te_io_o.
 te_io_is_member = {
 	scope:te_io_o = {
@@ -56,7 +87,7 @@ te_io_held = {
 te_io_fits = {
 	trigger_if = {
 		limit = { scope:te_io_o.var:te_io_b = 1 }
-		te_io_region = scope:te_io_o.var:te_io_rg
+		te_io_region_in = { V = te_io_region }
 	}
 	trigger_else_if = {
 		limit = { scope:te_io_o.var:te_io_b = 2 }
@@ -89,29 +120,151 @@ te_io_fits = {
 	}
 }
 
-# The technology a purpose takes to found. Scope: country.
+# $V$ (te_io_region of a country, te_io_state_region of a state) is a part of the world
+# scope:te_io_o is for: te_io_rg, or one of those added to it.
+te_io_region_in = {
+	OR = {
+		$V$ = scope:te_io_o.var:te_io_rg
+		AND = {
+			$V$ = 1
+			scope:te_io_o = { has_variable = te_io_rg_1 }
+		}
+		AND = {
+			$V$ = 2
+			scope:te_io_o = { has_variable = te_io_rg_2 }
+		}
+		AND = {
+			$V$ = 3
+			scope:te_io_o = { has_variable = te_io_rg_3 }
+		}
+		AND = {
+			$V$ = 4
+			scope:te_io_o = { has_variable = te_io_rg_4 }
+		}
+		AND = {
+			$V$ = 5
+			scope:te_io_o = { has_variable = te_io_rg_5 }
+		}
+	}
+}
+
+# It is for one part of the world and no more. Scope: organization.
+te_io_one_region = {
+	NOR = {
+		has_variable = te_io_rg_1
+		has_variable = te_io_rg_2
+		has_variable = te_io_rg_3
+		has_variable = te_io_rg_4
+		has_variable = te_io_rg_5
+	}
+}
+
+te_io_region_on = {
+	OR = {
+		var:te_io_rg = $R$
+		has_variable = te_io_rg_$R$
+	}
+}
+# It serves more than one purpose. Scope: organization.
+te_io_many = {
+	OR = {
+		AND = {
+			te_io_does = { K = 1 }
+			te_io_does = { K = 2 }
+		}
+		AND = {
+			te_io_does = { K = 1 }
+			te_io_does = { K = 3 }
+		}
+		AND = {
+			te_io_does = { K = 2 }
+			te_io_does = { K = 3 }
+		}
+	}
+}
+
+# The organization serves purpose $K$: its first, te_io_k, or one added. Scope: organization.
+te_io_does = {
+	OR = {
+		var:te_io_k = $K$
+		has_variable = te_io_k_$K$
+	}
+}
+# It serves one that scope:te_io_o serves too. Scope: organization.
+te_io_shares_purpose = {
+	OR = {
+		AND = {
+			te_io_does = { K = 1 }
+			scope:te_io_o = { te_io_does = { K = 1 } }
+		}
+		AND = {
+			te_io_does = { K = 2 }
+			scope:te_io_o = { te_io_does = { K = 2 } }
+		}
+		AND = {
+			te_io_does = { K = 3 }
+			scope:te_io_o = { te_io_does = { K = 3 } }
+		}
+	}
+}
+
+# The technology the chosen purposes take to found. Scope: country.
 te_io_kind_open = {
 	trigger_if = {
-		limit = { var:te_io_pk = 2 }
+		limit = {
+			OR = {
+				var:te_io_pk = 2
+				has_variable = te_io_pk_2
+			}
+		}
 		has_technology_researched = international_exchange_standards
 	}
-	trigger_else = {
+	trigger_if = {
+		limit = {
+			OR = {
+				NOT = { var:te_io_pk = 2 }
+				has_variable = te_io_pk_1
+				has_variable = te_io_pk_3
+			}
+		}
 		has_technology_researched = multilateral_alliances
 	}
 }
 
-# The technology the next level of the charter takes. Scope: country, with
-# scope:te_io_o.
-te_io_depth_open = {
-	trigger_if = {
-		limit = { scope:te_io_o.var:te_io_d >= 2 }
-		has_technology_researched = intergovernmental_organizations
+# The technology that sharing authority takes, 25 and 50 (rule 11). Scope: country.
+te_io_share_open = {
+	OR = {
+		has_technology_researched = multilateral_alliances
+		has_technology_researched = international_exchange_standards
 	}
-	trigger_else = {
-		OR = {
-			has_technology_researched = multilateral_alliances
-			has_technology_researched = international_exchange_standards
-		}
+}
+te_io_share_more_open = { has_technology_researched = intergovernmental_organizations }
+# The motion before it, or being weighed, is on a rule that asks something of the members
+# besides their duties: authority, tariffs, peace. Scope: organization.
+te_io_asks = {
+	has_variable = te_io_mr
+	var:te_io_mr >= 11
+	var:te_io_mr <= 13
+}
+# It would leave the organization weaker (te_io_mg, the change in te_io_strength_raw).
+te_io_loosens = {
+	var:te_io_mt = 6
+	has_variable = te_io_mg
+	var:te_io_mg < 0
+}
+# The motion takes no more than a majority under any rule: one that leaves it weaker, or lifts
+# its embargo. Scope: organization.
+te_io_undoes = {
+	OR = {
+		var:te_io_mt = 8
+		te_io_loosens = yes
+	}
+}
+# Its trade law allows tariffs. Scope: country.
+te_io_has_tariffs = {
+	OR = {
+		has_law_or_variant = law_type:law_mercantilism
+		has_law_or_variant = law_type:law_protectionism
 	}
 }
 
@@ -121,14 +274,111 @@ te_io_idle = {
 	var:te_io_mc <= 0
 }
 
-# The founder of scope:te_io_o, a draft, already sits in one for the same purpose.
-te_io_taken = {
+# Its rule on other memberships (rule 10) lets a member sit in no other for defense.
+# Scope: organization.
+te_io_bars_defense = {
+	OR = {
+		var:te_io_u_10 ?= 2
+		var:te_io_u_10 ?= 3
+	}
+}
+# It and scope:te_io_o can't have the same member: they share a purpose for which one of
+# them wants to be the only one. Scope: organization.
+te_io_clashes = {
+	te_io_shares_purpose = yes
+	OR = {
+		var:te_io_u_10 ?= 3
+		scope:te_io_o = { var:te_io_u_10 ?= 3 }
+		AND = {
+			te_io_does = { K = 1 }
+			scope:te_io_o = { te_io_does = { K = 1 } }
+			OR = {
+				te_io_bars_defense = yes
+				scope:te_io_o = { te_io_bars_defense = yes }
+			}
+		}
+	}
+}
+# The country sits in none that clashes with scope:te_io_o, a draft perhaps. Asked of whoever
+# comes in, never of a member: a rule changed later puts nobody out. Scope: country.
+te_io_unbound = {
+	# A neutral country joins none for defense (treaties.md, Neutrality).
+	NAND = {
+		te_neutral_country = yes
+		scope:te_io_o = { te_io_does = { K = 1 } }
+	}
+	save_temporary_scope_as = te_io_tu
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				NOT = { this = scope:te_io_o }
+				te_io_clashes = yes
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tu }
+			}
+		}
+	}
+}
+# The country has its seat in scope:te_io_o, which is no draft. Scope: country.
+te_io_seated = {
+	te_io_outsider = no
 	global_var:te_io_store ?= {
 		has_variable_list = te_io_all
-		any_in_list = {
-			variable = te_io_all
-			var:te_io_k = scope:te_io_o.var:te_io_k
-			is_target_in_variable_list = { name = te_io_m target = scope:te_io_o.var:te_io_f }
+		is_target_in_variable_list = { name = te_io_all target = scope:te_io_o }
+	}
+}
+# scope:te_io_o has the better bonus for a purpose the two share. Scope: organization.
+te_io_outdone = {
+	OR = {
+		te_io_outdone_in = { K = 1 }
+		te_io_outdone_in = { K = 2 }
+		te_io_outdone_in = { K = 3 }
+	}
+}
+te_io_outdone_in = {
+	te_io_does = { K = $K$ }
+	scope:te_io_o = { te_io_does = { K = $K$ } }
+	te_io_power_$K$ < scope:te_io_o.te_io_power_$K$
+}
+# For defense: scope:te_io_c has a rival that a member of scope:te_io_o stands against too, and
+# no other member of this one does. Scope: organization.
+te_io_leaves_bare = {
+	te_io_does = { K = 1 }
+	scope:te_io_o = { te_io_does = { K = 1 } }
+	save_temporary_scope_as = te_io_tb
+	scope:te_io_c = {
+		any_rival_country = {
+			te_io_outsider = yes
+			te_io_threat_to_others = yes
+			save_temporary_scope_as = te_io_tr
+			NOT = {
+				scope:te_io_tb = {
+					any_in_list = {
+						variable = te_io_m
+						NOT = { this = scope:te_io_c }
+						OR = {
+							has_diplomatic_pact = { who = scope:te_io_tr type = rivalry }
+							has_war_with = scope:te_io_tr
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# The country sits in no organization for purpose $K$. Scope: country.
+te_io_free_for = {
+	save_temporary_scope_as = te_io_tf
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				te_io_does = { K = $K$ }
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tf }
+			}
 		}
 	}
 }
@@ -137,20 +387,119 @@ te_io_taken = {
 # before a draft: it sits in none for the purpose yet, and only a country outside any
 # bloc gathers the unaligned. Scope: country.
 te_io_pick_open = {
-	save_temporary_scope_as = te_io_tc
-	NOT = {
-		global_var:te_io_store ?= {
-			has_variable_list = te_io_all
-			any_in_list = {
-				variable = te_io_all
-				var:te_io_k = scope:te_io_tc.var:te_io_pk
-				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }
-			}
-		}
+	trigger_if = {
+		limit = { var:te_io_pk = 1 }
+		te_io_free_for = { K = 1 }
+	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 2 }
+		te_io_free_for = { K = 2 }
+	}
+	trigger_else = {
+		te_io_free_for = { K = 3 }
 	}
 	trigger_if = {
 		limit = { var:te_io_pb = 4 }
 		is_in_power_bloc = no
+	}
+}
+
+# The member in scope may put motions to scope:te_io_o (rule 8). Scope: country.
+te_io_may_move = {
+	te_io_brought = no
+	save_temporary_scope_as = te_io_tc
+	trigger_if = {
+		limit = { scope:te_io_o.var:te_io_u_8 = 2 }
+		scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_tc }
+	}
+}
+# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, and
+# its founder's guest is a member.
+te_io_walks_in = {
+	OR = {
+		AND = {
+			scope:te_io_o.var:te_io_u_1 = 1
+			scope:te_io_subj = { te_io_fits = yes }
+		}
+		AND = {
+			scope:te_io_o.var:te_io_u_1 = 5
+			scope:te_io_o.var:te_io_f = scope:te_io_mover
+		}
+		te_io_founder_pledged = { C = te_io_subj }
+	}
+}
+# The founder brings in alone, and has promised its vote for a seat for scope:$C$: a
+# treaty can stand in for its invitation.
+te_io_founder_pledged = {
+	scope:te_io_o.var:te_io_u_1 = 5
+	scope:te_io_o.var:te_io_f ?= { te_io_pledged = { C = $C$ } }
+}
+# The country is bound to vote for scope:$C$ when that one asks for a seat (the article
+# te_support_for_entry). te_io_pg marks whoever ever signed one, so the rest cost no look at
+# their treaties. Scope: country.
+te_io_pledged = {
+	has_variable = te_io_pg
+	save_temporary_scope_as = te_io_tg
+	any_scope_treaty = {
+		binds = scope:$C$
+		any_scope_article = {
+			has_type = te_support_for_entry
+			source_country = scope:te_io_tg
+		}
+	}
+}
+# The country has a vote in some organization that scope:$C$ is outside and may sit in: what a
+# promise of support can be about. Scope: country.
+te_io_can_support = {
+	save_temporary_scope_as = te_io_tg
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			has_variable = te_io_u_9
+			save_temporary_scope_as = te_io_o
+			is_target_in_variable_list = { name = te_io_m target = scope:te_io_tg }
+			NOT = { te_io_sits_under = { C = te_io_tg } }
+			NOT = { is_target_in_variable_list = { name = te_io_m target = scope:$C$ } }
+			scope:$C$ = { te_io_may_sit = yes }
+		}
+	}
+}
+# The country in scope wants into one that scope:$C$ sits in. Scope: country.
+te_io_wants_beside = {
+	save_temporary_scope_as = te_io_c
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			has_variable = te_io_u_9
+			save_temporary_scope_as = te_io_o
+			is_target_in_variable_list = { name = te_io_m target = scope:$C$ }
+			NOT = { is_target_in_variable_list = { name = te_io_m target = scope:te_io_c } }
+			scope:te_io_c = {
+				te_io_may_sit = yes
+				te_io_fits = yes
+				te_io_stance >= te_io_join_at
+			}
+		}
+	}
+}
+# The mover of a change to the rules is also whom it is about, and votes.
+# Scope: organization.
+te_io_about_itself = {
+	var:te_io_mt = 6
+}
+
+# scope:te_io_o, a draft, doesn't count the country among the willing. Scope: country.
+te_io_draft_unwilling = {
+	save_temporary_scope_as = te_io_tc
+	trigger_if = {
+		limit = { scope:te_io_o = { has_variable_list = te_io_w } }
+		NOT = {
+			scope:te_io_o = {
+				is_target_in_variable_list = { name = te_io_w target = scope:te_io_tc }
+			}
+		}
 	}
 }
 
@@ -207,6 +556,41 @@ te_io_embargoed = {
 					has_diplomatic_pact = { who = prev type = embargo is_initiator = yes }
 				}
 			}
+		}
+	}
+}
+
+# The country in scope, a member of scope:te_io_o, has an embargo on another member. The
+# organization's own embargo is on an outsider. Scope: country.
+te_io_turned = {
+	save_temporary_scope_as = te_io_tur
+	scope:te_io_o = {
+		any_in_list = {
+			variable = te_io_m
+			scope:te_io_tur = {
+				has_diplomatic_pact = { who = prev type = embargo is_initiator = yes }
+			}
+		}
+	}
+}
+# Rule 14 hasn't answered it yet. Scope: country.
+te_io_unanswered = {
+	save_temporary_scope_as = te_io_tur
+	scope:te_io_o = {
+		trigger_if = {
+			limit = { has_variable_list = te_io_tq }
+			NOT = { is_target_in_variable_list = { name = te_io_tq target = scope:te_io_tur } }
+		}
+	}
+}
+
+# An embargo stands between the country in scope and scope:$C$, whichever laid it.
+te_io_embargo_with = {
+	save_temporary_scope_as = te_io_te
+	OR = {
+		has_diplomatic_pact = { who = scope:$C$ type = embargo is_initiator = yes }
+		scope:$C$ = {
+			has_diplomatic_pact = { who = scope:te_io_te type = embargo is_initiator = yes }
 		}
 	}
 }
@@ -268,16 +652,16 @@ te_io_sits_with = {
 		var:te_io_o_con ?= { is_target_in_variable_list = { name = te_io_m target = $TARGET$ } }
 	}
 }
-# They have taken trade or consultation to the charter's third level. Read by
+# They share the most authority (rule 11) in trade or consultation. Read by
 # is_aligned_with_root, the road to a regional union.
 te_io_unites_with = {
 	OR = {
 		var:te_io_o_trd ?= {
-			var:te_io_d >= 3
+			var:te_io_u_11 ?= 3
 			is_target_in_variable_list = { name = te_io_m target = $TARGET$ }
 		}
 		var:te_io_o_con ?= {
-			var:te_io_d >= 3
+			var:te_io_u_11 ?= 3
 			is_target_in_variable_list = { name = te_io_m target = $TARGET$ }
 		}
 	}
@@ -294,7 +678,7 @@ te_io_union_ripe = {
 }
 # Scope: organization.
 te_io_union_whole = {
-	var:te_io_d >= 3
+	var:te_io_u_11 ?= 3
 	te_io_age >= 10
 	save_temporary_scope_as = te_io_to
 	NOT = {
@@ -383,6 +767,78 @@ te_io_call_stands = {
 	NOT = { has_war_with = scope:te_io_target }
 	NOT = { has_war_with = scope:te_io_att }
 }
+# The attack is one scope:te_io_o answers (rule 4): any; only one that demands land or
+# independence, by the goals held in the play; or only once the attacker holds half or more
+# of an incorporated state of the target's, in the organization's own part of the world if
+# it is for one. The first is asked as the play opens and never again: a pact joined during a
+# war doesn't bring its members into it. Scope: organization, with te_io_play, te_io_att and
+# te_io_target.
+te_io_covers = {
+	trigger_if = {
+		limit = { var:te_io_u_4 = 1 }
+		NOT = { scope:te_io_target = { has_variable = te_io_late } }
+	}
+	trigger_else_if = {
+		limit = { var:te_io_u_4 = 2 }
+		scope:te_io_att = { te_io_att_takes = yes }
+	}
+	trigger_else = {
+		scope:te_io_target = {
+			any_scope_state = {
+				is_incorporated = yes
+				te_io_state_home = yes
+				gm_state_tr_occupied_by = { WHO = scope:te_io_att }
+			}
+		}
+	}
+}
+# It has not called them over this attack yet. Scope: organization.
+te_io_uncalled = {
+	save_temporary_scope_as = te_io_to
+	trigger_if = {
+		limit = { scope:te_io_target = { has_variable_list = te_io_pc } }
+		NOT = {
+			scope:te_io_target = {
+				is_target_in_variable_list = { name = te_io_pc target = scope:te_io_to }
+			}
+		}
+	}
+}
+# Scope: state, with scope:te_io_o.
+te_io_state_home = {
+	trigger_if = {
+		limit = { scope:te_io_o.var:te_io_b = 1 }
+		te_io_region_in = { V = te_io_state_region }
+	}
+}
+# The attacker demands land of scope:te_io_target, or its independence. Held by the test
+# to the goals the UN's mandate counts as such. Scope: country.
+te_io_att_takes = {
+	OR = {
+		te_io_att_holds = { TYPE = annex_country }
+		te_io_att_holds = { TYPE = conquer_state }
+		te_io_att_holds = { TYPE = return_state }
+		te_io_att_holds = { TYPE = take_treaty_port }
+		te_io_att_holds = { TYPE = te_seize_strait }
+		te_io_att_holds = { TYPE = liberate_country }
+		te_io_att_holds = { TYPE = secession }
+		te_io_att_holds = { TYPE = unification }
+		te_io_att_holds = { TYPE = te_reunify_country }
+		te_io_att_holds = { TYPE = make_protectorate }
+		te_io_att_holds = { TYPE = make_tributary }
+		te_io_att_holds = { TYPE = make_dominion }
+		te_io_att_holds = { TYPE = make_personal_union }
+		te_io_att_holds = { TYPE = make_crown_land }
+		te_io_att_holds = { TYPE = make_chartered_company }
+		te_io_att_holds = { TYPE = release_as_subject }
+	}
+}
+te_io_att_holds = {
+	OR = {
+		play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = scope:te_io_target }
+		war_participant_has_war_goal_of_type_against = { type = $TYPE$ target = scope:te_io_target }
+	}
+}
 # The member in scope can be asked to stand with scope:te_io_target against
 # scope:te_io_att. Not one that is bound to the attacker, whose answer would be no
 # fault of its own; nor a great power in the World War's opening play, which sorts them
@@ -393,6 +849,7 @@ te_io_callable = {
 	save_temporary_scope_as = te_io_tc
 	is_subject = no
 	NOT = { this = scope:te_io_target }
+	NOT = { this = scope:te_io_att }
 	# Committed, that is: a neighbor still undecided in the play is one to ask.
 	NOT = { is_diplomatic_play_participant_with = scope:te_io_target }
 	# Nor one fighting either of them already, as te_io_call_stands has it for a player.
@@ -405,7 +862,9 @@ te_io_callable = {
 		global_var:te_io_store = {
 			any_in_list = {
 				variable = te_io_all
-				var:te_io_k = 1
+				te_io_does = { K = 1 }
+				# The one that calls may have rules that keep an attacker in it.
+				NOT = { this = scope:te_io_o }
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_att }
 			}
@@ -473,6 +932,95 @@ te_io_waits = {
 		limit = { has_variable_list = te_io_vn }
 		NOT = { is_target_in_variable_list = { name = te_io_vn target = scope:$C$ } }
 	}
+	NOT = { te_io_sits_under = { C = $C$ } }
+}
+
+# The country may ask scope:$C$ for its vote: the motion it is after (te_io_aq) is before an
+# organization both have a vote in, and that one hasn't voted. Scope: country.
+te_io_ask_open = {
+	te_io_on = yes
+	save_temporary_scope_as = te_io_ta
+	NOT = { this = scope:$C$ }
+	var:te_io_aq ?= {
+		has_tag = te_io_org
+		is_target_in_variable_list = { name = te_io_m target = scope:te_io_ta }
+		NOT = { te_io_sits_under = { C = te_io_ta } }
+		te_io_waits = { C = $C$ }
+	}
+}
+# Nobody has asked it yet in this vote. Scope: the asker.
+te_io_ask_fresh = {
+	NOT = {
+		var:te_io_aq ?= {
+			has_variable_list = te_io_kd
+			is_target_in_variable_list = { name = te_io_kd target = scope:$C$ }
+		}
+	}
+}
+# An AI country cares enough about the motion to owe scope:target_country for its vote, which
+# it wouldn't get anyway. A player's mind can't be read. Scope: the asker.
+te_io_ask_worth_yes = {
+	te_io_ask_scopes = yes
+	te_io_opinion >= 40
+	scope:target_country = {
+		save_temporary_scope_as = te_io_c
+		OR = {
+			is_player = yes
+			te_io_opinion < te_io_lean_at
+		}
+	}
+}
+te_io_ask_worth_no = {
+	te_io_ask_scopes = yes
+	te_io_opinion <= -40
+	scope:target_country = {
+		save_temporary_scope_as = te_io_c
+		OR = {
+			is_player = yes
+			te_io_opinion > te_io_lean_against
+		}
+	}
+}
+te_io_ask_scopes = {
+	save_temporary_scope_as = te_io_c
+	var:te_io_aq ?= {
+		save_temporary_scope_as = te_io_o
+		var:te_io_mt > 0
+		var:te_io_mw ?= {
+			is_country_alive = yes
+			save_temporary_scope_as = te_io_subj
+		}
+	}
+}
+
+# ---- the members' embargo ----------------------------------------------------
+# The country keeps up the embargo of scope:te_io_o (te_io_joint_start). Scope: country.
+te_io_in_joint = {
+	save_temporary_scope_as = te_io_tj
+	scope:te_io_o = {
+		has_variable_list = te_io_je
+		is_target_in_variable_list = { name = te_io_je target = scope:te_io_tj }
+	}
+}
+# One for trade or defense can lay one. Scope: organization.
+te_io_joint_kind = {
+	OR = {
+		te_io_does = { K = 1 }
+		te_io_does = { K = 2 }
+	}
+}
+# The country has a trade deal with scope:te_io_subj that an embargo can't stand beside.
+te_io_joint_deals = {
+	OR = {
+		has_treaty_trade_privilege_with = { TARGET = scope:te_io_subj }
+		has_treaty_foreign_investment_rights_with = { TARGET = scope:te_io_subj }
+	}
+}
+# The country could keep up an embargo on scope:te_io_c: the engine allows the pact, and
+# relations are Poor or worse, which the pact asks to stand.
+te_io_joint_stands = {
+	"relations(scope:te_io_c)" <= relations_threshold:poor
+	can_create_diplomatic_pact = { target = scope:te_io_c type = embargo }
 }
 
 # Scope: organization.
@@ -489,10 +1037,23 @@ te_io_btn_member = {
 		te_io_is_member = yes
 	}
 }
+# A subject that came in with its overlord neither leaves nor is expelled alone.
+te_io_btn_own_seat = {
+	custom_tooltip = {
+		text = te_io_need_own_seat
+		te_io_brought = no
+	}
+}
 te_io_btn_idle = {
 	custom_tooltip = {
 		text = te_io_need_idle
 		scope:te_io_o = { te_io_idle = yes }
+	}
+}
+te_io_btn_may_move = {
+	custom_tooltip = {
+		text = te_io_need_proposer
+		te_io_may_move = yes
 	}
 }
 te_io_btn_influence = {

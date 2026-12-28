@@ -43,3 +43,12 @@ country_ch_soft_power_income_add = {
 	decimals = 1
 	script_only = yes
 }
+
+# Cultural Institutes without upkeep: read, in whole ones, by ch_institute_free
+# (ch_soft_power_values.txt). The Ministry of Culture's law and institution carry it.
+country_ch_institutes_free_add = {
+	color = good
+	percent = no
+	decimals = 1
+	script_only = yes
+}

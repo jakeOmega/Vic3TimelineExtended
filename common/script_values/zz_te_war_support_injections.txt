@@ -271,10 +271,10 @@ war_support_from_journal_entries = {
 			desc = "WAR_SUPPORT_TE_INS_OCCUPATION"
 		}
 	}
-	# The occupied country, once it has called a People's War.
+	# The occupied country, by its Resistance and how much of it is held.
 	if = {
 		limit = {
-			has_variable = te_ins_peoples_war
+			te_ins_level_now > 0
 			var:te_ins_occupier ?= { save_temporary_scope_as = te_ins_ws_occupier }
 			has_war_with = scope:te_ins_ws_occupier
 			scope:war = { is_war_participant = scope:te_ins_ws_occupier }
@@ -286,7 +286,7 @@ war_support_from_journal_entries = {
 	}
 
 	# ---- Strategic air war (te_air_war_effects.txt) ----
-	# Bombed cities wear a country down at first, and harden it after eight months.
+	# Bombed cities wear a country down, less after a year than at first.
 	if = {
 		limit = {
 			has_variable = te_aw_terror
@@ -298,19 +298,6 @@ war_support_from_journal_entries = {
 		add = {
 			value = te_aw_terror_support
 			desc = "WAR_SUPPORT_TE_AW_CITIES_BOMBED"
-		}
-	}
-	else_if = {
-		limit = {
-			has_variable = te_aw_terror
-			var:te_aw_by ?= { save_temporary_scope_as = te_aw_ws_bomber }
-			has_war_with = scope:te_aw_ws_bomber
-			scope:war = { is_war_participant = scope:te_aw_ws_bomber }
-			te_aw_terror_support > 0
-		}
-		add = {
-			value = te_aw_terror_support
-			desc = "WAR_SUPPORT_TE_AW_HARDENED"
 		}
 	}
 

@@ -98,6 +98,12 @@ PATTERNS = {
     "nuclear_program_pause": ("A", RESTRICTION),
     "end_aerosol_injection": ("A", RESTRICTION),
     "consent_aerosol_injection": ("A", "the consenting source gives up its objection"),
+    "te_neutrality": ("A", "the source commits its alignment, as in a law commitment"),
+    "te_favored_nation": ("none", "vanilla's trade privilege, which has no term"),
+    "te_freedom_of_establishment": ("none", "vanilla's investment rights, which have no term"),
+    "te_status_of_forces": ("none", "vanilla's military access, which has no term"),
+    "te_stationed_forces": ("A", "vanilla's guarantee of independence, whose term it has"),
+    "te_support_for_entry": ("A", "the member (source) commits its vote"),
     # A_target: the target commits.
     "extend_influence": ("A_target", "the target is leaned on while the source pays"),
     "join_united_nations": ("A_target", "the target must join the United Nations while the treaty stands"),

@@ -1014,10 +1014,10 @@ te_jmap_pick_grid_flows_sgui = {
 }
 
 # Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the newcomers'
-# cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets and
-# political violence; then the political models the world follows, the United Nations and the colonial empires, each
-# while its system's rule is on; and each country's Regional Blocs, what they put on their states and how far each
-# state stands from its country, while Private Actors runs.
+# cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets, political
+# violence and one international organization; then the political models the world follows, one organization, the
+# United Nations and the colonial empires, each while its system's rule is on; and each country's Regional Blocs, what
+# they put on their states and how far each state stands from its country, while Private Actors runs.
 
 te_jmap_pick_turmoil_sgui = {
 	scope = country
@@ -1114,6 +1114,22 @@ te_jmap_pick_political_violence_sgui = {
 	}
 }
 
+te_jmap_pick_organizations_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_io_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = {
+		NOT = { te_jmap_selector = 119 }
+		te_jmap_io_ready = 1
+	}
+	effect = {
+		te_jmap_set_selector = { SEL = 119 }
+	}
+}
+
 te_jmap_pick_political_models_sgui = {
 	scope = country
 	is_shown = {
@@ -1194,7 +1210,8 @@ te_jmap_pick_regional_diversity_sgui = {
 
 # Military and Security: where the soldiers are, the men of fighting age and the war dead, on one row since the census
 # shares a country's war dead out to its states by their soldiers; then devastation, the nuclear powers and the
-# viewer's nuclear reach; and the viewer's agent networks and the occupied countries' Resistance.
+# viewer's nuclear reach; the viewer's bomber range, its agent networks and the occupied countries' Resistance; and
+# the rebellions and the garrisons against them.
 
 te_jmap_pick_armed_forces_sgui = {
 	scope = country
@@ -1268,6 +1285,19 @@ te_jmap_pick_nuclear_reach_sgui = {
 	}
 }
 
+te_jmap_pick_bomber_range_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_air_war_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 116 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 116 }
+	}
+}
+
 te_jmap_pick_networks_sgui = {
 	scope = country
 	is_shown = {
@@ -1291,6 +1321,32 @@ te_jmap_pick_resistance_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 115 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 115 }
+	}
+}
+
+te_jmap_pick_rebellions_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_reb_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 117 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 117 }
+	}
+}
+
+te_jmap_pick_garrisons_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_gar_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 118 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 118 }
 	}
 }
 

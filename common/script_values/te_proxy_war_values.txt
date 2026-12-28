@@ -26,9 +26,49 @@ te_px_pay_now = {
 	min = 0
 }
 
+# The pact's cost in influence (te_px_arms_action), asked for when the offer is made.
+te_px_pact_influence = 50
+
+# ---- Send Arms: would an AI take them? (te_px_offer_action's accept_score) ----
+# Scope: the client. Arms are an obligation in the end, so a country that doesn't need them
+# says no to all but a friend.
+te_px_take_base = -10
+te_px_enemy_army = {
+	value = 0
+	ordered_enemy_in_war = {
+		order_by = army_power_projection
+		max = 1
+		check_range_bounds = no
+		add = army_power_projection
+	}
+}
+te_px_take_need = {
+	value = 0
+	if = {
+		limit = { army_power_projection < te_px_enemy_army }
+		add = 30
+	}
+	if = {
+		limit = {
+			army_power_projection < {
+				value = te_px_enemy_army
+				multiply = 0.5
+			}
+		}
+		add = 20
+	}
+}
+te_px_take_backers = {
+	value = 0
+	if = {
+		limit = { has_variable = te_px_backers }
+		value = var:te_px_backers
+	}
+}
+
 # ---- Send Arms: the arms ----
 # One multiplier's offense and defense (te_px_foreign_arms_modifier).
-te_px_arms_unit = 0.05
+te_px_arms_unit = 0.1
 
 # A backer's weight is its GDP over the enemy's, at most this, with no floor (a
 # small backer counts for little), and this share of it where supplies can't
@@ -87,8 +127,8 @@ te_px_relations_floor = -40
 
 # ---- Send Arms: the stake ----
 # Months of arms that make a full stake, and the fewest that earn an obligation.
-te_px_stake_full_months = 24
-te_px_stake_obligation_months = 12
+te_px_stake_full_months = 12
+te_px_stake_obligation_months = 6
 te_px_gratitude_aligned = 40
 te_px_gratitude_opposed = 15
 
@@ -127,4 +167,49 @@ te_px_ai_break_debt = 0.5
 te_px_ai_reserve = {
 	value = te_px_pay_full
 	multiply = 12
+}
+
+# ---- Arm the Rebels (te_px_rebels_action) ----
+# What the arms add to a rebellion's help from abroad (te_reb_abroad): this times the root of
+# its backers' weights summed, so at most twice this.
+te_px_rb_unit = 10
+# A month's payment is Send Arms' own, and at most this share of the GDP of the people in the
+# rebel states. SCOPE: the backer, with its record.
+te_px_rb_pay_cap = 0.01
+te_px_rb_pay_now = {
+	value = te_px_pay_full
+	max = {
+		value = var:te_px_rb_against.gdp
+		multiply = te_px_rb_pay_cap
+		multiply = var:te_px_rb_mv.var:te_reb_seat.te_reb_size
+	}
+	min = 0
+}
+# SCOPE: the backer; scope:te_px_rb_t, the government.
+te_px_rb_weight_now = {
+	value = gdp
+	divide = {
+		value = scope:te_px_rb_t.gdp
+		min = 1
+	}
+	max = te_px_weight_max
+	if = {
+		limit = { NOT = { te_px_supplies_reach = { CLIENT = scope:te_px_rb_t } } }
+		multiply = te_px_far_factor
+	}
+}
+# Every backer's weight summed. SCOPE: any; scope:te_reb_mv, the movement.
+te_px_rb_weight_sum = {
+	value = 0
+	every_country = {
+		limit = { var:te_px_rb_mv ?= scope:te_reb_mv }
+		add = var:te_px_rb_weight
+	}
+	max = te_px_weight_max
+}
+te_px_rb_stake_scale = {
+	value = var:te_px_rb_months
+	divide = te_px_stake_full_months
+	min = 0
+	max = 1
 }

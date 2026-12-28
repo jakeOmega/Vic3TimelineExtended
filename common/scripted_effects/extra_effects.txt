@@ -963,6 +963,22 @@ nuclear_tactical_strike = {
 			}
 		}
 	}
+	# Air Bases (te_air_war_rule): with the rule off none could be rebuilt, so none
+	# is touched.
+	if = {
+		limit = {
+			te_air_war_on = yes
+			has_building = building_air_base
+			owner = { has_technology_researched = bombing_aircraft }
+		}
+		custom_tooltip = {
+			text = nuclear_tactical_strike_air_bases_tt
+			nuclear_strike_halve_building = {
+				BUILDING = building_air_base
+				PMS = nuclear_strike_air_base_pms
+			}
+		}
+	}
 	add_modifier = {
 		name = tactical_nuke_aftermath
 		days = short_modifier_time
@@ -1078,6 +1094,16 @@ nuclear_strike_military_base_pms = {
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_military_base PM = pm_no_missile_defense }
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_military_base PM = pm_missile_defense_battery }
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_military_base PM = pm_directed_energy_point_defense }
+}
+
+nuclear_strike_air_base_pms = {
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_jets }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_stealth }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_fuel_oil }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_fuel_hydrogen }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_fuel_microfusion }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_fuel_antimatter }
 }
 
 nuclear_strike_pm_record = {

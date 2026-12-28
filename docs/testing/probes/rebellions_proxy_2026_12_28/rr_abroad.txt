@@ -1,0 +1,41 @@
+# Rebellions in two other countries we could arm the rebels of: the two most populous that have an angry movement.
+# ROOT: us.
+ordered_country = {
+	limit = {
+		te_reb_country = yes
+		NOT = { this = ROOT }
+		is_country_type = recognized
+		is_at_war = no
+		any_political_movement = {
+			te_reb_kind_fights = yes
+			NOT = { has_variable = te_reb_seat }
+		}
+		te_px_has_rebels = no
+		save_temporary_scope_as = te_qa_rr_try
+		ROOT = { te_px_may_oppose = { WHO = scope:te_qa_rr_try } }
+	}
+	order_by = total_population
+	max = 2
+	check_range_bounds = no
+	ordered_political_movement = {
+		limit = {
+			te_reb_kind_fights = yes
+			NOT = { has_variable = te_reb_seat }
+		}
+		order_by = political_movement_radicalism
+		max = 1
+		save_scope_as = te_reb_mv
+	}
+	ordered_scope_state = {
+		limit = {
+			te_reb_can_reach = yes
+			te_reb_its_land = yes
+			NOT = { has_variable = te_reb_held }
+		}
+		order_by = state_population
+		max = 1
+		te_reb_start = { HELD = 40 }
+		debug_log = "TE_QA_RR abroad started in [THIS.GetState.GetOwner.GetNameNoFormatting] tag [THIS.GetState.GetOwner.GetTagName]"
+	}
+}
+debug_log = "TE_QA_RR abroad done"

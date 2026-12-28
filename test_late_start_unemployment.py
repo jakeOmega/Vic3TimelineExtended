@@ -131,6 +131,14 @@ class TestSmallPlaces(unittest.TestCase):
         # Not in the table by state: the Maldives and Paraguay's Chaco
         self.assertEqual([], [place for place in self.listed if people.get(place, 0) >= 85])
 
+    def test_no_japanese_live_on_the_bonins(self):
+        """The game makes a cultural minority movement where a fifth of a homeland state is of that people, and joins all
+        of that people in the country to it. In game M four fifths of the Bonins' 1,000 people were Japanese, so America's
+        300,000 Japanese had a movement, and these islands to secede with. Really none could live there until 1968."""
+        kanto = text(COMMON / "history" / "pops" / "te_late_start_east_asia.txt").split("s:STATE_KANTO = {")[1]
+        bonins = kanto.split("region_state:USA = {")[1].split("region_state:")[0]
+        self.assertEqual(["cm_american"], re.findall(r"culture = (\w+)", bonins))
+
     def test_no_small_part_with_room_is_forgotten(self):
         sys.path.insert(0, str(MOD / "tools"))
         try:
@@ -152,7 +160,14 @@ class TestSmallPlaces(unittest.TestCase):
 
     def test_migration_stops(self):
         modifier = text(COMMON / "static_modifiers" / "te_late_start_land_modifiers.txt").split("te_late_start_few_newcomers = {")[1]
-        self.assertIn("state_migration_quota_mult = -1", modifier.split("}")[0])
+        quota = float(re.search(r"state_migration_quota_mult = (\S+)", modifier.split("}")[0])[1])
+        # The main mod's inheritance lines raise it for good, by at most their full figures, and the sum has to stay at -1 or under
+        raised = re.findall(r"^(inh_\w+) = \{[^}]*?state_migration_quota_mult = (0\.\d+)",
+                            text(MOD.parent.parent / "common" / "static_modifiers" / "te_inheritance_modifiers.txt"), re.M)
+        lines = {name: float(more) for name, more in raised}
+        self.assertIn("inh_land_hunger", lines)
+        succession = max(more for name, more in lines.items() if name.endswith("_rural"))
+        self.assertLessEqual(quota + lines["inh_land_hunger"] + succession, -1)
         self.assertIn("te_late_start_few_newcomers_places = yes", text(MOD / "events" / "te_late_start_land_events.txt"))
 
 
