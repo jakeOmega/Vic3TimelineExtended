@@ -372,7 +372,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -854,10 +854,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_opium_plantation"
 				add_ownership = {
-					building = { type = "building_opium_plantation" country = "c:SIA" levels = 3 region = "STATE_CHIANG_MAI" }
+					building = { type = "building_opium_plantation" country = "c:SIA" levels = 2 region = "STATE_CHIANG_MAI" }
 				}
 				reserves = 1
-				activate_production_methods = { "default_building_opium_plantation" "pm_road_carts" "pm_hand_harvesting" }
+				activate_production_methods = { "automatic_irrigation_building_opium_plantation" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_rubber_plantation"
@@ -954,7 +954,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 12 }
+					country = { country = "c:CHI" levels = 11 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_iron_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -1019,7 +1019,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_CHONGQING" }
-					company = { type = company_basic_textiles country = "c:CHI" levels = 2 }
+					company = { type = company_basic_textiles country = "c:CHI" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -1251,7 +1251,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 8 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -1372,7 +1372,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_university"
@@ -1472,7 +1472,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_university"
@@ -1521,7 +1521,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 10 region = "STATE_FUJIAN" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 9 region = "STATE_FUJIAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -1596,7 +1596,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_university"
@@ -1954,7 +1954,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -2210,7 +2210,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -2870,7 +2870,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_rice_farm"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:PCN" levels = 15 region = "STATE_JIANGSU" }
+					building = { type = "building_manor_house" country = "c:PCN" levels = 16 region = "STATE_JIANGSU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_herring_meal_farming_building_rice_farm" "pm_no_secondary" "pm_tools_disabled" "pm_no_precision_environmental_management" }
@@ -3010,7 +3010,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_rice_farm"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 5 region = "STATE_JIANGXI" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 6 region = "STATE_JIANGXI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_soil_enriching_farming_building_rice_farm" "pm_fig_orchards_building_rice_farm" "pm_tools_disabled" "pm_no_precision_environmental_management" }
@@ -4668,7 +4668,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_university"
@@ -5648,7 +5648,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -5699,7 +5699,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -5902,7 +5902,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 25 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 26 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -6102,7 +6102,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 10 region = "STATE_SHAOZHOU" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 9 region = "STATE_SHAOZHOU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -6110,7 +6110,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 17 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 18 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -6306,7 +6306,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					country = { country = "c:RUS" levels = 11 }
+					country = { country = "c:RUS" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_blister_steel_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
@@ -6356,7 +6356,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -6364,7 +6364,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -6388,7 +6388,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 8 }
+					country = { country = "c:CHI" levels = 9 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_iron_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -6415,7 +6415,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_university"
@@ -6428,7 +6428,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 14 }
+					country = { country = "c:CHI" levels = 15 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
@@ -6444,7 +6444,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 6 }
+					country = { country = "c:CHI" levels = 7 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_trains" "pm_no_passenger_trains" "pm_maintenance_graded_light" }
@@ -6510,7 +6510,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:PCN" levels = 26 }
+					country = { country = "c:PCN" levels = 25 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
@@ -6703,7 +6703,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sulfur_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
@@ -6787,7 +6787,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -6843,7 +6843,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -6892,6 +6892,14 @@ BUILDINGS = {
 	}
 	s:STATE_SOUTHERN_MANCHURIA = {
 		region_state:CHI = {
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = { type = "building_manor_house" country = "c:CHI" levels = 1 region = "STATE_SOUTHERN_MANCHURIA" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_forestry" "pm_hardwood" "pm_chainsaws" "pm_road_carts" }
+			}
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
@@ -6969,7 +6977,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:PCN" levels = 25 region = "STATE_SOUTHERN_MANCHURIA" }
+					building = { type = "building_manor_house" country = "c:PCN" levels = 24 region = "STATE_SOUTHERN_MANCHURIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_forestry" "pm_hardwood" "pm_steam_donkey_building_logging_camp" "pm_road_carts" }
@@ -7041,7 +7049,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:PCN" levels = 12 }
+					country = { country = "c:PCN" levels = 11 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_trains" "pm_no_passenger_trains" "pm_maintenance_graded_light" }
@@ -7061,7 +7069,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 4 region = "STATE_SUZHOU" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 3 region = "STATE_SUZHOU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -7125,7 +7133,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_radios" "pm_manual_assembly" "pm_maintenance" }
@@ -7181,7 +7189,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_textile_mill"
 				add_ownership = {
-					company = { type = company_basic_textiles country = "c:CHI" levels = 14 }
+					company = { type = company_basic_textiles country = "c:CHI" levels = 15 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -8063,6 +8071,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_pulp_pressing" "pm_automation_disabled" "pm_no_effluent_filtration" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
 			}
 			create_building = {
+				building = "building_textile_mill"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+			}
+			create_building = {
 				building = "building_university"
 				add_ownership = {
 					country = { country = "c:CHI" levels = 1 }
@@ -8539,7 +8555,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 11 region = "STATE_ZHEJIANG" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 10 region = "STATE_ZHEJIANG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -8579,7 +8595,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 5 }
+					country = { country = "c:CHI" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_iron_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -8614,7 +8630,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_university"
@@ -8660,14 +8676,6 @@ BUILDINGS = {
 	}
 	s:STATE_ZHILI = {
 		region_state:CHI = {
-			create_building = {
-				building = "building_iron_mine"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
-			}
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
@@ -8754,7 +8762,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
