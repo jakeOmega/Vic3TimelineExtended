@@ -219,10 +219,20 @@ te_reb_heading = {
 	min = 0
 	max = 100
 }
+# What comes from abroad also slows the fall, by up to 1 a month, so that arms show in a
+# rebellion that is fading too.
+te_reb_push = {
+	value = te_reb_h_abroad
+	multiply = 0.07
+	max = 1
+}
 te_reb_next = {
 	value = te_reb_heading
 	subtract = var:te_reb_held
-	min = -1.5
+	min = {
+		value = -1.5
+		add = te_reb_push
+	}
 	max = 2.5
 	add = var:te_reb_held
 }
@@ -580,12 +590,17 @@ te_reb_if_villages = {
 	subtract = te_reb_off_villages
 	min = 0
 }
-# The activism Guarded Villages would end at.
+# The activism Guarded Villages would end at. Arms from abroad keep the ground up while the
+# villages are built, and that angers its movement too.
 te_reb_villages_anger = {
 	value = te_reb_if_villages
 	multiply = 0.0015
 	add = te_reb_base_anger
 	add = 0.1
+	add = {
+		value = te_reb_fc_push
+		multiply = 0.025
+	}
 }
 
 # ---- The forecast (seat): where each answer leaves things two years on ----
@@ -593,6 +608,18 @@ te_reb_villages_anger = {
 # beaten it, 1 its people are calm, 0 it goes on. An estimate from today's figures: it can't
 # see a Sweep, a new backer or a law. scripts/analysis/rebellion_model.py has the same sum
 # (forecast), and test_rebellions.py tries it against the month-by-month model.
+# What slows the fall (te_reb_push) under an answer that lets it in, and under Guarded
+# Villages, which stop half of it.
+te_reb_fc_push = {
+	value = var:te_reb_abroad
+	multiply = 0.07
+	max = 1
+}
+te_reb_fc_push_half = {
+	value = var:te_reb_abroad
+	multiply = 0.035
+	max = 1
+}
 te_reb_fc_drive = {
 	value = te_reb_h_anger
 	add = var:te_reb_arms
@@ -613,6 +640,10 @@ te_reb_fc_held_hold = {
 	min = {
 		value = var:te_reb_held
 		subtract = 36
+		add = {
+			value = te_reb_fc_push
+			multiply = 24
+		}
 	}
 	max = {
 		value = var:te_reb_held
@@ -654,6 +685,10 @@ te_reb_fc_held_columns = {
 	min = {
 		value = var:te_reb_held
 		subtract = 36
+		add = {
+			value = te_reb_fc_push
+			multiply = 24
+		}
 	}
 	max = {
 		value = var:te_reb_held
@@ -683,7 +718,10 @@ te_reb_fc_months_columns = {
 		limit = { te_reb_fc_held_columns <= 10 }
 		value = var:te_reb_held
 		subtract = 10
-		divide = 1.5
+		divide = {
+			value = 1.5
+			subtract = te_reb_fc_push
+		}
 		add = 3
 		min = {
 			value = 12
@@ -724,6 +762,10 @@ te_reb_fc_held_villages = {
 	min = {
 		value = var:te_reb_held
 		subtract = 21
+		add = {
+			value = te_reb_fc_push_half
+			multiply = 14
+		}
 	}
 	max = {
 		value = var:te_reb_held
@@ -753,7 +795,10 @@ te_reb_fc_months_villages = {
 		limit = { te_reb_fc_held_villages <= 10 }
 		value = var:te_reb_held
 		subtract = 10
-		divide = 1.5
+		divide = {
+			value = 1.5
+			subtract = te_reb_fc_push_half
+		}
 		add = 13
 		min = {
 			value = 12
@@ -791,6 +836,10 @@ te_reb_fc_held_relief = {
 	min = {
 		value = var:te_reb_held
 		subtract = 36
+		add = {
+			value = te_reb_fc_push
+			multiply = 24
+		}
 	}
 	max = {
 		value = var:te_reb_held
@@ -820,7 +869,10 @@ te_reb_fc_months_relief = {
 		limit = { te_reb_fc_held_relief <= 10 }
 		value = var:te_reb_held
 		subtract = 10
-		divide = 1.5
+		divide = {
+			value = 1.5
+			subtract = te_reb_fc_push
+		}
 		add = 3
 		min = {
 			value = 12

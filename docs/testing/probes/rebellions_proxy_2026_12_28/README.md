@@ -1,6 +1,10 @@
 # Rebellions, Arm the Rebels, garrisons, Resistance: a first look
 
-One game on the laptop, about 40 minutes, Great Britain in 1836. Not run yet. It answers: do the panels draw and read well, does
+**First run, 2026-12-28 07:49 to 08:16 UTC:** steps 1 to 6 done; no garrison was built, arms made no difference, `rr_abroad` started 67
+rebellions instead of 2, and the Claude app's window came up over the game before step 7. The mod and the scripts are changed since.
+Run it again whole, from a commit that holds the changes, with the Claude app minimized before `start`.
+
+One game on the laptop, about 40 minutes, Great Britain in 1836. It answers: do the panels draw and read well, does
 arming rebels work from the diplomatic menu, does the standing order build a garrison, does the Popups window work, and
 does the log hold an error of ours?
 Occupation stays off. It doesn't show how often rebellions come, or what the AI does with any of it.
@@ -19,7 +23,7 @@ settle: stop and report. Nothing is deployed, so the installed mod stays as it i
 
 ## Prepare (no game)
 
-In the QA checkout, clean, on `main` at `c94eac7` or later (it holds garrisons, the Popups window and this folder):
+In the QA checkout, clean, on `main` with the order that pays for garrisons itself (`te_gar_level_price` is in `te_garrison_values.txt`):
 
     P=docs/testing/probes/rebellions_proxy_2026_12_28
     V=/mnt/c/vic3te-data/variants
@@ -37,7 +41,7 @@ In the QA checkout, clean, on `main` at `c94eac7` or later (it holds garrisons, 
     python3 -m game_qa enter-game
 
 1. `run-setup rr_home`, `run-setup rr_abroad`, `advance 35`, `events`, `run-setup rr_list`.
-2. `read "te_reb_on" "te_proxy_war_on" "te_gar_on" "has_journal_entry = je_te_rebellions" "te_gar_all_need" "te_gar_all_have"`.
+2. `read "te_reb_on = yes" "te_proxy_war_on = yes" "te_gar_on = yes" "has_journal_entry = je_te_rebellions" "te_gar_all_need" "te_gar_all_have"`.
 3. `gui-show te_qa_open_je --context je:je_te_rebellions`, `hover 0.1 0.98`, `crop --settle --label rebellions`. Look for: the
    four answers with a forecast under each, the Garrisons section with two states, a figure and the standing order, no blank
    and no raw key. Scroll with `wheel` for the rest. Hover one answer, one garrison row and the order, and crop each tooltip.
@@ -45,7 +49,8 @@ In the QA checkout, clean, on `main` at `c94eac7` or later (it holds garrisons, 
    Arm the Rebels. Crop its tooltip and the confirmation. Confirm it. If the menu can't be worked in five minutes, say so and go on.
    Then `read "has_variable = te_px_rb_against" "te_px_rebels_on"` (yes, yes).
 5. `advance 65`, `events`, `run-setup rr_list`. The months of the arms go up, that rebellion's Ground Held too, and the garrisons
-   have soldiers or are being built. Crop the panel again.
+   have soldiers. Crop the panel again (`je:je_te_rebellions`). `rr_list`'s `abroad` and `push` say what the arms add: over 0 in the
+   armed rebellion, 0 in the other, and the armed one falls more slowly.
 6. `advance 120`, `events`, `run-setup rr_list`, `selfchecks`. `gar_order_builds` should read OK by now.
 7. Popups: `view set:te_popup=popup_settings`, crop: two rows of three buttons, Popup pressed in both. Click Notification in
    the second row and `read "var:te_pop_reb_start = 1"` (yes). Crop the window's button beside Map Room too.

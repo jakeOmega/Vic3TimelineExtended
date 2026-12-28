@@ -8079,7 +8079,7 @@
  te_px.1.a:0 "Arm the government. We know who we are dealing with."
  te_px.1.b:0 "Arm the rebels. They will need friends."
  te_px.1.c:0 "Give both envoys dinner and nothing else."
- te_px.1.c_tt:0 "We stay out of the war. We can still send arms to either side later through the $te_px_arms_action$ [concept_diplomatic_action]."
+ te_px.1.c_tt:0 "We stay out of the war. We can still send arms to either side later through the $te_px_offer_action$ [concept_diplomatic_action]."
  te_px.1.d:0 "[SCOPE.sCountry('te_px_rebels').GetName] has risen against the government of [SCOPE.sCountry('te_px_origin').GetName], and the two are at war. Both sides have sent envoys to us. Each asks for weapons and money, and each says the other is already buying abroad. We can supply one of them without sending a single soldier, but there will be no hiding whose crates they are."
  te_px.1.f:0 "The two envoys had been given rooms at opposite ends of the same corridor, and the clerk who carried the papers between them kept a list of what each had asked for.\n\nThe government's envoy wanted rifle ammunition, boots and a loan. The envoy from [SCOPE.sCountry('te_px_rebels').GetName] wanted rifle ammunition, boots and a loan, and medical stores.\n\n\"Did you tell him that the other one asked for the same things?\" the head of section said.\n\n\"He asked me what the other one had asked for. I said I carried the papers and did not read them.\"\n\nThe head of section laid the two lists side by side and began to add up the cost of one of them."
  te_px.1.t:0 "Whose War Is It?"
@@ -8113,6 +8113,13 @@
  te_px.5.d:0 "The government of [SCOPE.sCountry('te_px_rb_t').GetName] has demanded that we stop arming its rebels. It has made the demand in public and shown the newspapers what it found."
  te_px.5.f:0 "The ambassador of [SCOPE.sCountry('te_px_rb_t').GetName] had brought a rifle, wrapped in a blanket, and the guard at the door had asked for it to be unloaded.\n\n\"It never was loaded,\" the ambassador said. \"It was still in its grease when we found it.\"\n\nThe official turned it over and read the number on the barrel. \"May we keep this?\"\n\n\"We have thirty-nine more. You may have that one if I can have an answer.\"\n\n\"You will have it in writing,\" the official said, and asked for a receipt to be made out for the rifle."
  te_px.5.t:0 "A Demand About the Rebels"
+ te_px.6.a:0 "Take them. We can settle up when we have won."
+ te_px.6.a_tt:0 "Our army fights with Foreign Arms, and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [SCOPE.sCountry('te_px_backer').GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation]."
+ te_px.6.b:0 "We will win this with what we have."
+ te_px.6.b_tt:0 "We refuse the arms, and owe nothing. No other country offers us arms of its own accord for a year."
+ te_px.6.d:0 "[SCOPE.sCountry('te_px_backer').GetName] has offered to arm us. It would send weapons and money for as long as this war lasts, and it does not hide that it expects to be remembered for it. Its envoy is waiting for our answer."
+ te_px.6.f:0 "Annex to the offer. Rifles, 12,000, with bayonets. Cartridges, 4 million. Field guns, 24, with teams for half of them. Boots, 20,000 pairs, sizes to be agreed. A first payment on acceptance, and one on the first of each month. Delivery at a port of your choosing, within five weeks.\n\nPrice: none stated.\n\nThe last line has been underlined twice in pencil, and somebody at the ministry has written beside it: ask what they want."
+ te_px.6.t:0 "An Offer of Arms"
 
 #
 # TE_REB

@@ -68,12 +68,25 @@ class ReasonTests(unittest.TestCase):
 class OrderTests(unittest.TestCase):
     def test_takes_down_only_what_it_built(self):
         body = _block(EFFECTS, "te_gar_follow_order")
-        for part in body.split("remove_building")[:-1]:
-            self.assertIn("has_variable = te_gar_built", part.split("else_if")[-1])
+        takes = body.split("else_if")[1:]
+        self.assertEqual(len(takes), 2)
+        for part in takes:
+            self.assertIn("has_variable = te_gar_built", part)
 
-    def test_builds_only_what_it_can_pay_for(self):
-        body = _block(EFFECTS, "te_gar_follow_order")
-        self.assertLess(body.index("te_gar_can_pay = yes"), body.index("start_building_construction"))
+    def test_pays_for_what_it_adds_and_only_then(self):
+        body = _block(EFFECTS, "te_gar_follow_order").split("else_if")[0]
+        self.assertIn("te_gar_can_pay = yes", body)
+        self.assertLess(body.index("te_gar_adds_price"), body.index("name = te_gar_set_to"))
+        self.assertLess(body.index("name = te_gar_set_to"), body.index("te_gar_set_levels = yes"),
+                        "the price is read before the levels change")
+
+    def test_it_waits_for_no_construction(self):
+        """Nothing came of the queue in the first test game (garrisons.md)."""
+        self.assertNotRegex(EFFECTS, r"start_building_construction\s*=")
+
+    def test_the_most_is_the_ladder_s_last_rung(self):
+        ladder = _read("common/scripted_effects/build_effects.txt")
+        self.assertEqual(max(int(n) for n in re.findall(r"levels = (\d+)\}", ladder)), _value("te_gar_most"))
 
 
 class RebellionTests(unittest.TestCase):

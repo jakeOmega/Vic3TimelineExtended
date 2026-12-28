@@ -2,13 +2,15 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-Holding land whose people don't want us is a lasting cost, not one victory (owner, 2026-12-28). A state that rebelled, or that was taken in a war, needs a **garrison**: a building with soldiers, wages and supplies. Too small a garrison makes a [rebellion](rebellions.md) likelier. It goes on with Rebellions (`te_gar_on` reads `te_reb_on`) and has never run in the game. Files: `te_garrison_*` in triggers, values and effects, `building_garrison` and its method. The panel is a section of the Rebellions entry, which stays open while a state needs one. Tests: `test_garrisons.py`. Every number is a first proposal.
+Holding land whose people don't want us is a lasting cost, not one victory (owner, 2026-12-28). A state that rebelled, or that was taken in a war, needs a **garrison**: a building with soldiers, wages and supplies. Too small a garrison makes a [rebellion](rebellions.md) likelier. It goes on with Rebellions (`te_gar_on` reads `te_reb_on`) and ran once, for half a year on 2026-12-28. Files: `te_garrison_*` in triggers, values and effects, `building_garrison` and its method. The panel is a section of the Rebellions entry, which stays open while a state needs one. Tests: `test_garrisons.py`. Every number is a first proposal.
 
 ## The Building
 
 `building_garrison`, a government building: 950 soldiers and 50 officers a level, 2 small arms and 3 grain. The state's own people fill it. No technology, and any state can have one, so a player can build ahead of trouble from the construction list.
 
-**The standing order** (`te_gar_order_off` switches it off; the AI's is always on) queues what is missing, three levels a month in a state, while the country is out of default and has reserves or a surplus. It takes down only what it built (`te_gar_built`): all of it when nothing asks any longer, or a cut when a quarter of the levels, two at least, are spare. No effect removes levels, so a cut removes the building and builds it again at the size needed, and it hires afresh (`te_gar_settling`: counted whole for 120 days). That is why cuts are two years apart.
+**The standing order** (`te_gar_order_off` switches it off; the AI's is always on) adds what is missing, three levels a month in a state, and pays each level's price from the treasury: its 100 construction points at the market's price of a point (`te_gar_level_price`). It needs reserves for that, or a surplus and a debt under a quarter of the limit. It takes down only what it built (`te_gar_built`): all of it when nothing asks any longer, or the spare levels when they are a quarter of the garrison, two at least.
+
+**It does not use the construction queue.** It did until the first test game (2026-12-28), where 34 states asked for soldiers for half a year and none had any: a level there waits for construction the government may not be buying. `create_building` with an `add_ownership` block sets the owner's count of levels, up or down, and the staff stay (`scripting_best_practices.md`, "Building Lifecycle Effect Gotchas"). The self-checks `gar_order_builds` and `gar_order_cuts` read the levels a month later.
 
 ## What a State Needs
 

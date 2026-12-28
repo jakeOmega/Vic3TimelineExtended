@@ -69,13 +69,13 @@ A term already earned fades over two years after the answer changes. It never re
 |---|---|---|---|---|---|---|
 | 0.60, 15, 5, 0 | 6 | calm in 2 | 1 | 2 | 1 | 1 |
 | 0.60, 30, 10, 0 | 12 | calm in 2 | 4 | 2 | 1 | 2 |
-| 0.60, 45, 15, 15 | 40 held | 35 held | 27 held | 9 | 5 | 3 |
+| 0.60, 45, 15, 15 | 40 held | 35 held | 27 held | 9 | 6 | 4 |
 | 0.75, 15, 5, 0 | 7 | 5 | 1 | 2 | 1 | 1 |
 | 0.75, 30, 10, 0 | 11 held | 11 | 5 | 3 | 1 | 2 |
-| 0.75, 45, 15, 15 | 43 held | 38 held | civil war in 2 | 10 | 5 | 3 |
+| 0.75, 45, 15, 15 | 43 held | 38 held | civil war in 2 | 10 | 7 | 4 |
 | 0.85, 15, 5, 0 | 8 | 6 | 1 | 2 | 1 | 1 |
 | 0.85, 30, 10, 0 | 13 held | 12 | civil war in 1 | 3 | 1 | 2 |
-| 0.85, 45, 15, 15 | 45 held | 40 held | civil war within 1 | civil war in 2 | civil war within 1 | 3 |
+| 0.85, 45, 15, 15 | 45 held | 40 held | civil war within 1 | civil war in 2 | civil war within 1 | 4 |
 
 So no answer is best everywhere. The 0.60 rows mean a movement with a weak organization or none: a strong Armed one keeps activism above that, and there Relief works through its Grievance and a step-down, which the model leaves out. At Reach 1 Columns finish most cases in a year, and Reach 0.3 rarely finishes a large one by force.
 

@@ -11,10 +11,15 @@ next monthly pulse. Design, with what two reviews changed:
 ## Send Arms
 
 **A country outside a war can arm a country in it** (2026-12-24): the pact `te_px_arms_action`
-(`common/diplomatic_actions/te_proxy_war_actions.txt`), public, one-sided, 50 influence, no approval. The client gets
+(`common/diplomatic_actions/te_proxy_war_actions.txt`), public, one-sided, 50 influence. The client gets
 Foreign Arms (`te_px_foreign_arms_modifier`, +10% offense and defense times the root of the backers' weights summed, at most
 two times) and a monthly payment. The enemy's relations with the backer fall each month. Either side can end it.
 
+- **The client is asked** (owner, 2026-12-28: it ends up owing an obligation). The menu's action is `te_px_offer_action`,
+  which needs approval and has no pact. Accepted, it makes the pact by script (`te_px_arm`). An approval pact would be forced
+  for a year. An AI takes arms when the enemy's army is stronger, or from a friend, and not from a rival or a country it is
+  on bad terms with (`accept_score`, `te_px_take_*`). A refusal keeps every AI from offering for a year (`te_px_declined`).
+  In `te_px.1` both sides have asked for arms, so an AI side takes them; a player's side is asked by `te_px.6`.
 - **The pact is the switch, the record is the state.** A pact holds no months and no enemy, so the backer carries
   `te_px_client`, `_enemy`, `_state`, `_months`, `_weight`, `_pay` (header of `te_proxy_war_effects.txt`). One client at a
   time, so the record is plain variables. Its enemy is the client's largest by GDP when the arms began, and the arms last
@@ -57,7 +62,8 @@ one side at a time, a client or rebels. The record is `te_px_rb_*` on the backer
 - **What it does.** Each backer's weight is Send Arms' own, against the government's GDP. The rebellion's month
   (`te_reb_read_movement`) ends with `te_px_rb_read`, which adds 10 x the root of the weights summed (20 at most) to
   `te_reb_abroad`, and marks a backer next door as a camp. So the four answers, the forecast and the panel read it with
-  no code of their own, and Guarded Villages stops half of it.
+  no code of their own, and Guarded Villages stops half of it. They also slow a
+  rebellion that is losing ground, by up to 1 a month (`te_reb_push`).
 - **What it costs.** Send Arms' payment, at most 1% of the GDP of the people in the rebel states, and relations each month.
 - **The government** gets `te_px.4`, Crates in the Hills, a month in and at most once a year, counting `te_px.2` (`te_px_heard`).
   It can protest, demand (`te_px.5` to the backer; a refusal lowers the movement's activism by 4%, because the rebels look

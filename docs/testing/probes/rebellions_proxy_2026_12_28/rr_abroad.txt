@@ -1,5 +1,6 @@
-# Rebellions in two other countries we could arm the rebels of. ROOT: us.
-every_country = {
+# Rebellions in two other countries we could arm the rebels of: the two most populous that have an angry movement.
+# ROOT: us.
+ordered_country = {
 	limit = {
 		te_reb_country = yes
 		NOT = { this = ROOT }
@@ -11,19 +12,18 @@ every_country = {
 		}
 		te_px_has_rebels = no
 		save_temporary_scope_as = te_qa_rr_try
-		ROOT = {
-			te_px_may_oppose = { WHO = scope:te_qa_rr_try }
-			OR = {
-				NOT = { has_variable = te_qa_rr_n }
-				var:te_qa_rr_n < 2
-			}
-		}
+		ROOT = { te_px_may_oppose = { WHO = scope:te_qa_rr_try } }
 	}
-	random_political_movement = {
+	order_by = total_population
+	max = 2
+	check_range_bounds = no
+	ordered_political_movement = {
 		limit = {
 			te_reb_kind_fights = yes
 			NOT = { has_variable = te_reb_seat }
 		}
+		order_by = political_movement_radicalism
+		max = 1
 		save_scope_as = te_reb_mv
 	}
 	ordered_scope_state = {
@@ -35,15 +35,6 @@ every_country = {
 		order_by = state_population
 		max = 1
 		te_reb_start = { HELD = 40 }
-		ROOT = {
-			if = {
-				limit = { has_variable = te_qa_rr_n }
-				change_variable = { name = te_qa_rr_n add = 1 }
-			}
-			else = {
-				set_variable = { name = te_qa_rr_n value = 1 }
-			}
-		}
 		debug_log = "TE_QA_RR abroad started in [THIS.GetState.GetOwner.GetNameNoFormatting] tag [THIS.GetState.GetOwner.GetTagName]"
 	}
 }
