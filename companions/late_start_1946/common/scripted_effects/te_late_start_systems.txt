@@ -222,6 +222,25 @@ te_late_start_old_finds = {
 	set_variable = { name = goldrush_active days = 31 }
 }
 
+# Country scope, once a country: as the campaign opens, and in the first month of one founded or freed later (India, Israel),
+# which would otherwise meet duels, national anthems and the Opium Wars as news. Each is what vanilla sets once the business
+# is done.
+te_late_start_old_business = {
+	set_variable = te_late_start_old_business_done
+	set_variable = completed_romanticism_je
+	set_variable = realism_je_done
+	set_variable = camera_je_done
+	set_variable = film_je_done
+	set_variable = liberalism_1_done
+	set_variable = corn_laws_abolished
+	set_variable = nihilist_movement_dissolved
+	set_variable = completed_culture_genesis
+	set_variable = opium_wars_start_var
+	set_variable = national_anthem_var
+	set_variable = duels_banned
+	set_variable = oscar_wilde_var
+}
+
 # No scope, as the campaign opens. History keeps vanilla's The Dictatorship of the Proletariat (communism.2) from the five
 # council republics, whose revolutions were over (build_nations.py). That event is also the only way to State and
 # Revolution, which holds the Five-Year Plans and the choice between spreading the revolution and securing it, so each gets

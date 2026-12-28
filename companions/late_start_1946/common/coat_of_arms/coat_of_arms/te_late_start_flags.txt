@@ -1,0 +1,465 @@
+﻿# Flags of 1946 and the years after that vanilla has no coat of arms for. Who flies which: common/flag_definitions.
+
+# Spain, 1945: red, yellow and red, with the arms held by the black eagle of Saint John
+te_ls_flag_spain = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.125 } }
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.875 } }
+	}
+	colored_emblem = {
+		texture = "ce_eagle.dds"
+		color1 = "black"
+		color2 = "yellow"
+		color3 = "white"
+		instance = { scale = { 0.5 0.5 } position = { 0.4 0.5 } }
+	}
+	sub = {
+		parent = "sub_SPA_coa"
+		instance = { scale = { 0.28 0.28 } offset = { 0.26 0.38 } }
+	}
+}
+
+# The Republic of China, 1928: blue sky, white sun and red earth
+te_ls_flag_china = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.5 0.5 } position = { 0.25 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.35 0.35 } position = { 0.25 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.215 0.215 } position = { 0.25 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_frame_circle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.19 0.19 } position = { 0.25 0.25 } }
+	}
+}
+
+# The Chinese Communist Party's, flown in its base areas until the People's Republic had one
+te_ls_flag_chinese_communists = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_hammer_and_sickle.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.4 0.4 } position = { 0.22 0.3 } }
+	}
+}
+
+# Occupied Germany: the signal pennant C, the only flag the Allied Control Council let German ships fly
+te_ls_flag_germany_occupied = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 1.0 0.2 } position = { 0.5 0.1 } }
+		instance = { scale = { 1.0 0.2 } position = { 0.5 0.9 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 1.0 0.2 } position = { 0.5 0.5 } }
+	}
+}
+
+# French Indochina, 1923: yellow, with the tricolor in the corner
+te_ls_flag_indochina = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.1667 0.5 } position = { 0.0833 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.1667 0.5 } position = { 0.25 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.1667 0.5 } position = { 0.4167 0.25 } }
+	}
+}
+
+# Cambodia, 1948: Angkor Wat on red, between blue bands
+te_ls_flag_cambodia = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.125 } }
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.875 } }
+	}
+	colored_emblem = {
+		texture = "ce_angkor_vat.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.5 0.5 } position = { 0.5 0.5 } }
+	}
+}
+
+# The State of Vietnam, 1948, and South Vietnam: three red stripes on yellow
+te_ls_flag_vietnam_state = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 1.0 0.067 } position = { 0.5 0.367 } }
+		instance = { scale = { 1.0 0.067 } position = { 0.5 0.5 } }
+		instance = { scale = { 1.0 0.067 } position = { 0.5 0.633 } }
+	}
+}
+
+# Southern Rhodesia, 1924: the blue ensign, with the pickaxe on green under a white chief
+te_ls_flag_southern_rhodesia = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	sub = {
+		parent = "sub_GBR_uk"
+		instance = { scale = { 0.5 0.5 } offset = { 0.0 0.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_shield_heater.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { scale = { 0.42 0.42 } position = { 0.75 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.2 0.09 } position = { 0.75 0.37 } }
+	}
+	colored_emblem = {
+		texture = "ce_mining_hammers.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.2 0.2 } position = { 0.75 0.54 } }
+	}
+}
+
+# Qatar, 1936: maroon, with a white serrated band at the hoist
+te_ls_flag_qatar = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_dark"
+
+	colored_emblem = {
+		texture = "ce_bicolor_left_third_indented.dds"
+		color1 = "white"
+		color2 = "white"
+	}
+}
+
+# The Imamate's white banner. The swords are ours, so that it doesn't look like a missing flag
+te_ls_flag_imamate_of_oman = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_crossed_scimitars_horizontal.dds"
+		color1 = "red_dark"
+		color2 = "red_dark"
+		instance = { scale = { 0.4 0.4 } position = { 0.25 0.3 } }
+	}
+}
+
+# The Karen National Union's, simplified: red, white and blue, with a rising sun in the corner
+te_ls_flag_karens = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "white"
+		color2 = "blue"
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.4 0.5 } position = { 0.2 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.3 0.3 } position = { 0.2 0.25 } }
+	}
+}
+
+# Saudi Arabia, 1934: the creed and a sword on green
+te_ls_flag_saudi_arabia = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_shahada.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.65 0.65 } position = { 0.5 0.4 } }
+	}
+	colored_emblem = {
+		texture = "ce_scimitar.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.5 0.5 } position = { 0.5 0.75 } }
+	}
+}
+
+# Ethiopia, 1941: green on top, with the Lion of Judah
+te_ls_flag_ethiopia = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "yellow"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_lion_judah.dds"
+		color1 = "tan"
+		color2 = "red"
+		color3 = "white"
+		instance = { scale = { -0.60 0.60 } position = { 0.50 0.485 } }
+	}
+}
+
+# Lebanon, 1943: the cedar between red bands
+te_ls_flag_lebanon = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.125 } }
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.875 } }
+	}
+	colored_emblem = {
+		texture = "ce_cedar_lebanon.dds"
+		color1 = "brown"
+		color2 = "green"
+		instance = { scale = { 0.5 0.5 } position = { 0.5 0.52 } }
+	}
+}
+
+# Syria, 1932: three red stars on green, white and black
+te_ls_flag_syria = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "white"
+		color2 = "black"
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.22 0.22 } position = { 0.25 0.5 } }
+		instance = { scale = { 0.22 0.22 } position = { 0.5 0.5 } }
+		instance = { scale = { 0.22 0.22 } position = { 0.75 0.5 } }
+	}
+}
+
+# Iraq, 1924: two stars for the two rivers
+te_ls_flag_iraq = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "white"
+		color2 = "green"
+	}
+	colored_emblem = {
+		texture = "ce_rhombus.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_07.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.15 0.15 } position = { 0.12 0.38 } }
+		instance = { scale = { 0.15 0.15 } position = { 0.12 0.62 } }
+	}
+}
+
+# Tunisia, 1831: a red crescent and star on a white disc
+te_ls_flag_tunisia = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.6 0.6 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_crescent_star_turkey.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.35 0.35 } position = { 0.5 0.5 } }
+	}
+}
+
+# Tonga, 1875: a red cross in a white corner
+te_ls_flag_tonga = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.42 0.5 } position = { 0.21 0.25 } }
+	}
+	colored_emblem = {
+		texture = "ce_cross_couped.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.36 0.36 } position = { 0.21 0.25 } }
+	}
+}
+
+# The East Turkestan Republic, 1944: a white crescent and star on green
+te_ls_flag_east_turkestan = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+
+	colored_emblem = {
+		texture = "ce_crescent_star_08.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.7 0.7 } position = { 0.5 0.5 } }
+	}
+}
+
+# Colombia, 1861: yellow over half, then blue and red
+te_ls_flag_colombia = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.625 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.875 } }
+	}
+}
+
+# Ecuador, 1900: Colombia's colors with the arms, here a shield under the condor
+te_ls_flag_ecuador = {
+	pattern = "pattern_solid.tga"
+	color1 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.625 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 1.0 0.25 } position = { 0.5 0.875 } }
+	}
+	colored_emblem = {
+		texture = "ce_shield_heater.dds"
+		color1 = "blue_light"
+		color2 = "blue_light"
+		instance = { scale = { 0.3 0.3 } position = { 0.5 0.55 } }
+	}
+	colored_emblem = {
+		texture = "ce_eagle.dds"
+		color1 = "brown"
+		color2 = "brown"
+		color3 = "white"
+		instance = { scale = { 0.3 0.3 } position = { 0.5 0.36 } }
+	}
+}
+
+# El Salvador, 1912: the old federation's colors and arms
+te_ls_flag_el_salvador = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+
+	colored_emblem = {
+		texture = "ce_tricolor_horizontal.dds"
+		color1 = "white"
+		color2 = "blue"
+	}
+	textured_emblem = {
+		texture = "te_coa_central_america.dds"
+		instance = { scale = { 0.35 0.35 } position = { 0.5 0.5 } }
+	}
+}
+
+# Guatemala, 1871: sky blue, white and sky blue, with the arms
+te_ls_flag_guatemala = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue_light"
+
+	colored_emblem = {
+		texture = "ce_tricolor_vertical.dds"
+		color1 = "white"
+		color2 = "blue_light"
+	}
+	textured_emblem = {
+		texture = "te_coa_guatemala.dds"
+		instance = { scale = { 0.4 0.4 } position = { 0.5 0.5 } }
+	}
+}

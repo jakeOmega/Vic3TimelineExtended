@@ -1142,8 +1142,7 @@ def _write_carry_on(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, .
     out.line()
     out.line("# Country scope. This country carries the complete %s merge on: it converts a culture in it, or it could bring" % key)
     out.line("# one in while one is still to be had (te_cm_open_%s, the census's record). The census measures such a" % key)
-    out.line("# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider")
-    out.line("# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.")
+    out.line("# country. Not once the result has switched into a wider culture (R36): nothing converts then.")
     with out.block("te_cmg_%s_carries_on" % key):
         out.line("global_var:te_cm_state_%s ?= 2" % key)
         out.line("NOT = { te_cmg_%s_result_switched = yes }" % key)
@@ -1152,6 +1151,21 @@ def _write_carry_on(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, .
             with out.block("AND"):
                 out.line("global_var:te_cm_open_%s ?= 1" % key)
                 out.line("te_cmg_%s_can_carry_on = yes" % key)
+    out.line()
+    out.line("# Country scope. The complete %s merge's journal entry has something to say to this country: it converts a" % key)
+    out.line("# culture in the merge, or by the last census its sphere holds a fair part (te_cm_late_notice) of one still to be")
+    out.line("# had. Without this a finished merge stayed in the journal for good over a culture nobody was near (2026-12-28).")
+    with out.block("te_cmg_%s_on_offer" % key):
+        out.line("te_cmg_%s_carries_on = yes" % key)
+        with out.block("OR"):
+            out.line("te_cmg_%s_drives_any = yes" % key)
+            for culture in joinable:
+                held = "te_cm_held_%s_%s" % (key, culture)
+                with out.block("AND"):
+                    out.line("NOT = { global_var:te_cm_joined_%s_%s ?= 1 }" % (key, culture))
+                    out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
+                    out.line("has_variable = %s" % held)
+                    out.line("var:%s >= te_cm_late_notice" % held)
 
 
 def _live_culture(culture: str) -> list[str]:
@@ -2080,7 +2094,7 @@ def _write_settle(out: "_Script", merge, waits: list) -> None:
                 with out.block("AND"):
                     out.line("global_var:te_cm_state_%s ?= 1" % key)
                     out.line("te_cmg_%s_is_starter = yes" % key)
-                out.line("te_cmg_%s_carries_on = yes" % key)
+                out.line("te_cmg_%s_on_offer = yes" % key)
         out.line("add_journal_entry = { type = %s }" % entry)
     with out.block("if"):
         with out.block("limit"):
@@ -4171,12 +4185,12 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
                            "resumes where it stood"):
                 out.line("NOT = { %s }" % _on(merge))
             # Shown to a candidate, and to a country that carries a complete merge on (owner, 2026-12-12: once complete,
-            # a merge belongs to no one, and the entry stays on offer to whoever could bring in another culture).
+            # a merge belongs to no one, and the entry stays on offer to whoever could soon bring in another culture).
             with out.block("is_shown_when_inactive"):
                 out.line(_on(merge))
                 with out.block("OR"):
                     out.line("te_cmg_%s_is_candidate = yes" % key)
-                    out.line("te_cmg_%s_carries_on = yes" % key)
+                    out.line("te_cmg_%s_on_offer = yes" % key)
             # The starter test in a custom_tooltip: bare, the page printed its script ("They are", "has the variable in
             # question") and logged a nullptr promote for the empty starter on every redraw (2026-11-09, 1,243 a session).
             with out.block("possible"):
@@ -4187,7 +4201,7 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
                         out.line("te_cmg_%s_is_starter = yes" % key)
                     with out.block("custom_tooltip"):
                         out.line("text = te_cm_tt_carries_on")
-                        out.line("te_cmg_%s_carries_on = yes" % key)
+                        out.line("te_cmg_%s_on_offer = yes" % key)
             out.line()
             out.line("should_be_pinned_by_default_uninvolved_or_context = yes")
             out.line("scripted_button = te_cmg_start_%s_button" % key)
@@ -4228,7 +4242,7 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
                     out.line("hidden_effect = { set_variable = { name = te_cm_done_%s value = 1 } }" % key)
             out.line()
             out.line("# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs")
-            out.line("# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for")
+            out.line("# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for")
             out.line("# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.")
             switches = result_can_switch(merge, merges)
             core_left = bool(core_left_slots(merge, merges))
@@ -4244,10 +4258,10 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
                     with out.block("OR"):
                         with out.block("AND"):
                             out.line("te_cmg_%s_has_other_starter = yes" % key)
-                            out.line("NOT = { te_cmg_%s_carries_on = yes }" % key)
+                            out.line("NOT = { te_cmg_%s_on_offer = yes }" % key)
                         with out.block("AND"):
                             out.line("global_var:te_cm_state_%s ?= 2" % key)
-                            out.line("NOT = { te_cmg_%s_carries_on = yes }" % key)
+                            out.line("NOT = { te_cmg_%s_on_offer = yes }" % key)
                             with out.block("OR"):
                                 out.line("NOT = { te_cmg_%s_is_starter = yes }" % key)
                                 out.line("has_variable = te_cm_done_%s" % key)

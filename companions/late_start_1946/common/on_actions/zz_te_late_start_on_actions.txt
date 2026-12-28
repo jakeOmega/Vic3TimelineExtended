@@ -66,6 +66,17 @@ on_monthly_pulse_country = {
 	on_actions = {
 		te_late_start_money_month
 		te_late_start_expectations
+		te_late_start_new_country
+	}
+}
+
+# A country founded or freed during play has none of what history set on every country
+te_late_start_new_country = {
+	trigger = {
+		NOT = { has_variable = te_late_start_old_business_done }
+	}
+	effect = {
+		te_late_start_old_business = yes
 	}
 }
 
@@ -125,28 +136,6 @@ te_late_start_selfcheck_start = {
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
 		# A day later, the check of shared regions, and what holds America's workforce
 		c:USA ?= { trigger_event = { id = te_late_start_land.1 days = 1 } }
-		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
-		# seat at the United Nations
-		every_country = {
-			limit = {
-				is_country_type = unrecognized
-				OR = {
-					c:AFG ?= this
-					c:ARA ?= this
-					c:CHI ?= this
-					c:EGY ?= this
-					c:ETH ?= this
-					c:IRQ ?= this
-					c:JAP ?= this
-					c:LEB ?= this
-					c:PER ?= this
-					c:SIA ?= this
-					c:SYR ?= this
-					c:YEM ?= this
-				}
-			}
-			set_country_type = recognized
-		}
 		if = {
 			limit = {
 				game_date >= 1946.1.1

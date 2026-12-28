@@ -9,10 +9,10 @@ journal entry,je_acw_wild_wild_west,"The Wild, Wild West",00_acw_entries,never a
 journal entry,je_sale_of_alaska,The Sale of Alaska,00_alaska,already closed,no,,none,done: global alaska_sold,
 journal entry,je_alaska,The Acquisition of Alaska,00_alaska,already closed,no,,none,done: global alaska_sold,
 journal entry,je_antarctica,Antarctic Expedition,00_antarctica,can open later,"yes, if its condition comes true",The decision Antarctic Expedition.,disable,global south_pole_reached,Reached in 1911.
-journal entry,je_romanticism,Patronize Romanticism,00_art_jes,already closed,no,,none,done: variable completed_romanticism_je on every country,
-journal entry,je_realism,Patronize Realist Art,00_art_jes,already closed,no,,none,done: variable realism_je_done on every country,
-journal entry,je_camera,Establish the Photographic Arts,00_art_jes,already closed,no,,none,done: variable camera_je_done on every country,
-journal entry,je_film,Establish the Film Arts,00_art_jes,already closed,no,,none,done: variable film_je_done on every country,
+journal entry,je_romanticism,Patronize Romanticism,00_art_jes,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_realism,Patronize Realist Art,00_art_jes,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_camera,Establish the Photographic Arts,00_art_jes,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
+journal entry,je_film,Establish the Film Arts,00_art_jes,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_assassination,Prevent the Assassination Plot,00_assassination,suits the period,yes,"General play, not tied to a date.",keep,,
 journal entry,je_autocracy,"Religion, Autocracy, Nationality",00_autocracy,suits the period,yes,"Autocratic monarchies with a state religion, such as Saudi Arabia, Yemen, Nepal and Ethiopia.",keep,,
 journal entry,je_king_in_parliament,King in Parliament,00_autocracy,suits the period,yes,A monarchy that passes a voting law.,keep,,
@@ -29,7 +29,7 @@ journal entry,central_america_falls_apart,Central American Dissolution,00_centra
 journal entry,ragamuffin_war,Ragamuffin War,00_central_and_south_america,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,ragamuffin_war_minors,Struggle for Independence,00_central_and_south_america,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_reunify_central_america,Central American Reunification,00_central_and_south_america,never appears,no,"Follows Central American Dissolution, which never starts.",none,,
-journal entry,je_communism_1,The Spectre Haunting the World,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
+journal entry,je_communism_1,The Spectre Haunting the World,00_communism,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,A country that becomes a council republic still gets State and Revolution from its law (communism.2).
 journal entry,je_communism_2,The Worker's Republic,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
 journal entry,je_state_and_revolution,State and Revolution,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
 journal entry,je_anarchy,Mutual Aid,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
@@ -38,7 +38,7 @@ journal entry,je_social_revolution,Social Revolution,00_communism,suits the peri
 journal entry,je_five_year_plan,The Five-Year Plan,00_communism,suits the period,yes,Communist movements and laws.,keep,,Runs the communist takeovers of the late 1940s.
 journal entry,je_congo_expedition,Congo River Expedition,00_congo,can open later,"yes, if its condition comes true",The decision Congo River Expedition.,disable,global congo_river_explored,
 journal entry,je_free_state,Free State Question,00_congo_free_state,never appears,no,Needs the Scramble for Africa's flag.,none,,
-journal entry,je_corn_laws,Corn Laws,00_corn_laws,already closed,no,,none,done: variable corn_laws_abolished on every country,
+journal entry,je_corn_laws,Corn Laws,00_corn_laws,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_consolidate_colonial_rule,Consolidate Colonial Rule,00_east_indies,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_reform_indies,Reform the Indies,00_east_indies,opens at or soon after the start,yes,"The Dutch East Indies exist. Any one of four law conditions is enough, and not having serfdom is one of them.",disable,REPLACE the entry with one that never shows,"The end of the Cultivation System, 1870. The start already holds Indonesia's own conflict."
 journal entry,je_ethical_policy,The Ethical Policy,00_east_indies,never appears,no,Follows Reform the Indies. It goes when that one is closed.,none,,
@@ -64,7 +64,7 @@ journal entry,je_indian_removal,The Indian Removal,00_indian_removal,never appea
 journal entry,je_risorgimento,Risorgimento,00_italian_unification,can open later,"yes, if its condition comes true",An Italian country below empire rank inside Italy. Italy itself is too high a rank. Trieste would qualify if the game counts Istria as Italy.,disable,REPLACE the entry with one that never shows,Not certain: the list of states in that region wasn't in the files I could read.
 journal entry,je_krakatoa,The Krakatoa Eruption,00_krakatoa,can open later,"yes, if its condition comes true","Event krakatoa.1, 3% a year for the owner of West Java.",disable,global krakatoa_var,The eruption of 1883.
 journal entry,je_land_reclamation,Land Reclamation,00_land_reclamation,suits the period,yes,The decision Lowlands Land Reclamation.,keep,,Work on Flevoland began in 1950.
-journal entry,je_liberalism_1,Path to Liberalism,00_liberalism,already closed,no,,none,done: variable liberalism_1_done on every country,
+journal entry,je_liberalism_1,Path to Liberalism,00_liberalism,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_liberalism_2,Freedom of Trade,00_liberalism,never appears,no,"Follows Path to Liberalism, which the start already closes.",none,,
 journal entry,je_liberalism_3,Freedom of Thought,00_liberalism,never appears,no,"Follows Path to Liberalism, which the start already closes.",none,,
 journal entry,je_liberalism_4,The New Colossus,00_liberalism,never appears,no,"Follows Path to Liberalism, which the start already closes.",none,,
@@ -138,14 +138,14 @@ journal entry,je_the_hegemon,The Hegemon,00_player_objectives_hegemon,suits the 
 journal entry,je_christ_of_nations,Christ of Nations,00_poland,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_poland_lithuania,Expanding the Commonwealth,00_poland,"shows as inactive, cannot open",not with the 1946 setup,Needs the Commonwealth to exist.,disable,REPLACE the entry with one that never shows,
 journal entry,je_prohibition,The Temperance Movement,00_prohibition_laws,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
-journal entry,je_the_red_scare,The Red Scare,00_red_scare,can open later,"yes, if its condition comes true","A communist country above minor power is in reach, and someone has researched the Labor Movement in this game.",rework,set global labour_movement_researched,"Right for 1946, but it may never open: every country starts with that technology, and the flag is set by researching it."
-journal entry,je_earn_recognition,Earning Recognition,00_request_recognition,suits the period,yes,Unrecognized countries.,keep,,"Fine as an entry, but check who gets it: China, Egypt, Ethiopia, Iran, Iraq, Lebanon, Saudi Arabia and Syria start unrecognized, and all eight were founding members of the United Nations."
+journal entry,je_the_red_scare,The Red Scare,00_red_scare,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,The scare of 1919. America's of 1947 is je_te_amer46_red_scare.
+journal entry,je_earn_recognition,Earning Recognition,00_request_recognition,suits the period,yes,Unrecognized countries.,keep,,"Thirteen countries are recognized in extra_history.txt, before the entry can open, and te_late_start_recognition.txt ends it for any country recognized another way."
 journal entry,je_reunify_china,The Warlord Era,00_reunify_china,never appears,no,Needs China to have shattered in this game.,none,,
 journal entry,je_rlit_golden_age,The Soul of Russia: The Golden Age,00_rlit_journal_entries,never appears,no,"Follows the Golden Age of Russian literature: event rlit.001 needs a tsar's Russia, and it, which never starts.",none,,
 journal entry,je_rlit_crossroads,The Soul of Russia: The Crossroads,00_rlit_journal_entries,"shows as inactive, cannot open",not with the 1946 setup,Needs the Golden Age entry finished.,disable,variable rlit_arc_abandoned on RUS,Tolstoy and Dostoevsky's generation.
 journal entry,je_unite_the_principalities,Unite the Principalities,00_romania,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_all_for_one,All for One,00_romania,never appears,no,"Follows Unite the Principalities, which the start already closes.",none,,
-journal entry,je_scotland_yard,The Metropolitan Police,00_scotland_yard,opens at or soon after the start,yes,Any country with a dedicated police force at level 2.,optional,REPLACE the entry with one that never shows,'The Metropolitan Police'. The text is general; only the name and picture are Victorian.
+journal entry,je_scotland_yard,The Metropolitan Police,00_scotland_yard,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,'The Metropolitan Police'. The text is general; only the name and picture are Victorian.
 journal entry,je_serial_killer,The Ripper: Murderer at Large,00_scotland_yard,can open later,"yes, if its condition comes true",A player has a one in ten chance of the Ripper at the start of a game; then event crime_events.10.,disable,remove the variable var_jack_ripper_possible in the first month,"A start-of-game script sets the variable, so history files can't."
 journal entry,je_scramble_for_africa,Scramble For Africa,00_scramble_for_africa,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
 journal entry,je_secret_police,Restore Order,00_secret_police,never appears,no,"Follows Springtime of the Peoples, which the start already closes.",none,,
@@ -267,7 +267,7 @@ journal entry,je_positivist_movement,The Positive Stage,02_positivism,can open l
 journal entry,je_south_america_migration,Populating the Americas,02_south_america_migration,suits the period,yes,Latin American countries with a decent standard of living.,keep,,'Look to troubled Europe for settlers' suits the late 1940s.
 journal entry,je_central_america_migration,Populating Central America,02_south_america_migration,suits the period,yes,Latin American countries with a decent standard of living.,keep,,'Look to troubled Europe for settlers' suits the late 1940s.
 journal entry,je_american_west_migration,Populating the American West,02_south_america_migration,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,
-journal entry,je_south_american_national_identity_emergence,"The [Argentine, Chilean ...] Nation",02_south_american_national_identity,opens at or soon after the start,yes,"Every Spanish-speaking country in South America, with Nationalism.",rework,variable completed_culture_genesis on each; then pick the cultures in the setup,"Turns Platinean and Andean people into Argentines, Chileans, Peruvians and so on, as news from the wars of independence. By 1946 that was long done, so the pops could start that way."
+journal entry,je_south_american_national_identity_emergence,"The [Argentine, Chilean ...] Nation",02_south_american_national_identity,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,"Turns Platinean and Andean people into Argentines, Chileans, Peruvians and so on, as news from the wars of independence. By 1946 that was long done, so the pops could start that way."
 journal entry,je_south_american_national_identity,A New National Identity,02_south_american_national_identity,never appears,no,Follows the South American national identity entry. It goes when that one is closed.,none,,
 journal entry,je_populist_unrest,Populist Unrest,02_vargas,"shows as inactive, cannot open",not with the 1946 setup,Needs Brazil to have landed or wealth voting.,disable,REPLACE the entry with one that never shows,Vargas's rise in 1930. He fell in October 1945.
 journal entry,je_new_republic,The New Republic,02_vargas,never appears,no,Follows Populist Unrest. It goes when that one is closed.,none,,
@@ -394,7 +394,7 @@ journal entry,je_conquest_of_tetouan,Eye for an Eye,06_spanish_africa,can open l
 journal entry,je_western_saharan_conquest,A Saharan Twilight,06_spanish_africa,can open later,"yes, if its condition comes true","Events spanish_africa.2, .3 and .4, yearly: Spain owns all of Al Rif, which it would if it took Tangier.",disable,"variables spanish_africa_2_fired, _3_fired and _4_fired on SPA",
 journal entry,je_guinean_conquest,Equatorial Foothold,06_spanish_africa,can open later,"yes, if its condition comes true","Events spanish_africa.2, .3 and .4, yearly: Spain owns all of Al Rif, which it would if it took Tangier.",disable,"variables spanish_africa_2_fired, _3_fired and _4_fired on SPA",
 journal entry,je_moroccan_conquest,Maghreb's Garden,06_spanish_africa,can open later,"yes, if its condition comes true","Events spanish_africa.2, .3 and .4, yearly: Spain owns all of Al Rif, which it would if it took Tangier.",disable,"variables spanish_africa_2_fired, _3_fired and _4_fired on SPA",
-journal entry,je_spanish_anarchism,The Internacionalistas,06_spanish_anarchism,can open later,"yes, if its condition comes true",Spain with an anarchist movement that is agitating.,optional,REPLACE the entry with one that never shows,"'The Internacionalistas' of the 1870s, though anarchist guerrillas did fight Franco in 1946."
+journal entry,je_spanish_anarchism,The Internacionalistas,06_spanish_anarchism,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,"'The Internacionalistas' of the 1870s, though anarchist guerrillas did fight Franco in 1946."
 journal entry,je_spanish_new_world_dummy,Memories of the Indies,06_spanish_new_world,"shows as inactive, cannot open",not with the 1946 setup,Never opens; Spain sees it as inactive.,disable,global je_spanish_new_world_dummy_happened_var,
 journal entry,je_reconquista,Reconquista,06_spanish_new_world,opens at or soon after the start,yes,"Event spanish_new_world_events.1, monthly: Spain at peace.",disable,global je_spanish_new_world_dummy_happened_var,Whether Spain takes back its American empire. The flag closes both.
 journal entry,je_hispanoamerica,Hispanoamerica,06_spanish_new_world,opens at or soon after the start,yes,"Event spanish_new_world_events.1, monthly: Spain at peace.",disable,global je_spanish_new_world_dummy_happened_var,Whether Spain takes back its American empire. The flag closes both.
@@ -410,8 +410,8 @@ journal entry,je_sakoku,The Locked Country,07_sakoku,never appears,no,"Added onl
 journal entry,je_tenpo_crisis,Tenpō Crisis,07_tenpo_crisis,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_zaibatsu,The Corporate Empire,07_zaibatsu,can open later,"yes, if its condition comes true","Japan with Mitsui, Mitsubishi, Sumitomo or Yasuda holding a tenth of the economy.",disable,REPLACE the entry with one that never shows,In 1946 the occupation was breaking them up. An entry about that would be new work.
 journal entry,je_bolsheviks,What Is To Be Done?,08_bolsheviks,never appears,no,Needs a Russia that is not a council republic.,none,,
-journal entry,je_ukraine_cultural_renaissance,Ukrainian Renaissance,08_cultural_renaissances,suits the period,yes,Ukrainian or Byelorussian fervor.,keep,,The main mod extends both.
-journal entry,je_belarus_cultural_renaissance,Byelorussian Renaissance,08_cultural_renaissances,suits the period,yes,Ukrainian or Byelorussian fervor.,keep,,The main mod extends both.
+journal entry,je_ukraine_cultural_renaissance,Ukrainian Renaissance,08_cultural_renaissances,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,"A revival of the 19th century (Jake, 2026-12-28)."
+journal entry,je_belarus_cultural_renaissance,Byelorussian Renaissance,08_cultural_renaissances,already closed,no,,none,done: REPLACE in te_late_start_retired_entries.txt,"A revival of the 19th century (Jake, 2026-12-28)."
 journal entry,je_reform_or_revolution,Reform or Revolution,08_ip5_communism,never appears,no,Needs Karl Marx's events first.,none,,See Marx on the events list.
 journal entry,je_congress_poland,Whites and Reds,08_ip5_congress_poland,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_russia_provisional_government,The Provisional Government,08_russia_provisional_government,never appears,no,"Follows the Russian Revolution, which the start already closes.",none,,

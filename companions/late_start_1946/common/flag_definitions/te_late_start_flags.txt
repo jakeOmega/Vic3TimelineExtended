@@ -1,0 +1,484 @@
+﻿# What flew in 1946 and after. Vanilla picks a flag by government and priority, with the 19th century in mind; where that is
+# wrong for a country here, a definition of a slightly higher priority goes in front of it, so a revolution still brings
+# vanilla's flag for the new government. The coats of arms: common/coat_of_arms/coat_of_arms/te_late_start_flags.txt.
+
+# ---- This mod's own countries. One with no definition and no coat of arms of its tag gets a random flag, with no log line ----
+
+# Occupied, then West Germany
+GUS = {
+	flag_definition = {
+		coa = te_ls_flag_germany_occupied
+		subject_canton = te_ls_flag_germany_occupied
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = GER_modern
+		subject_canton = GER_modern
+		allow_overlord_canton = no
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_late_start_divided_germany }
+		}
+	}
+}
+
+GUK = {
+	flag_definition = {
+		coa = te_ls_flag_germany_occupied
+		subject_canton = te_ls_flag_germany_occupied
+		allow_overlord_canton = no
+		priority = 1
+	}
+}
+
+GFR = {
+	flag_definition = {
+		coa = te_ls_flag_germany_occupied
+		subject_canton = te_ls_flag_germany_occupied
+		allow_overlord_canton = no
+		priority = 1
+	}
+}
+
+# Occupied, then East Germany. Its emblem dates from 1959, but without it both Germanys would fly the same flag
+GSV = {
+	flag_definition = {
+		coa = te_ls_flag_germany_occupied
+		subject_canton = te_ls_flag_germany_occupied
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = GER_ddr
+		subject_canton = GER_ddr
+		allow_overlord_canton = no
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_late_start_divided_germany }
+		}
+	}
+}
+
+SKO = {
+	flag_definition = {
+		coa = KOR
+		subject_canton = KOR
+		allow_overlord_canton = no
+		priority = 1
+	}
+}
+
+# The flag of July 1948. Until then the North flew the South's
+NKO = {
+	flag_definition = {
+		coa = KOR_communist
+		subject_canton = KOR_communist
+		allow_overlord_canton = no
+		priority = 1
+	}
+}
+
+PCN = {
+	flag_definition = {
+		coa = te_ls_flag_chinese_communists
+		subject_canton = te_ls_flag_chinese_communists
+		priority = 1
+	}
+	flag_definition = {
+		coa = CHI_communist
+		subject_canton = CHI_communist
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_china_1946_holds_the_mainland }
+		}
+	}
+}
+
+VNM = {
+	flag_definition = {
+		coa = DAI_communist
+		subject_canton = DAI_communist
+		priority = 1
+	}
+}
+
+INC = {
+	flag_definition = {
+		coa = te_ls_flag_indochina
+		subject_canton = te_ls_flag_indochina
+		allow_overlord_canton = no
+		priority = 1
+	}
+	flag_definition = {
+		coa = te_ls_flag_cambodia
+		subject_canton = te_ls_flag_cambodia
+		allow_overlord_canton = no
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_vietnam_cambodia_only }
+		}
+	}
+}
+
+RHS = {
+	flag_definition = {
+		coa = te_ls_flag_southern_rhodesia
+		subject_canton = te_ls_flag_southern_rhodesia
+		allow_overlord_canton = no
+		priority = 1
+	}
+}
+
+QTR = {
+	flag_definition = {
+		coa = te_ls_flag_qatar
+		subject_canton = te_ls_flag_qatar
+		allow_overlord_canton = no
+		priority = 1
+	}
+}
+
+IMO = {
+	flag_definition = {
+		coa = te_ls_flag_imamate_of_oman
+		subject_canton = te_ls_flag_imamate_of_oman
+		priority = 1
+	}
+}
+
+KRN = {
+	flag_definition = {
+		coa = te_ls_flag_karens
+		subject_canton = te_ls_flag_karens
+		priority = 1
+	}
+}
+
+# ---- Vanilla's countries ----
+
+# Vanilla flies the Falange's red and black over any Spain with the Corporate State (priority 750). A Falangist ruler still brings it
+INJECT:SPA = {
+	flag_definition = {
+		coa = te_ls_flag_spain
+		subject_canton = te_ls_flag_spain
+		priority = 760
+		trigger = {
+			coa_def_corporate_state_flag_trigger = yes
+			scope:actor ?= { NOT = { ruler ?= { has_ideology = ideology:ideology_fascist } } }
+		}
+	}
+}
+
+# The same rule gives Salazar the blue flag of the National Syndicalists (priority 1500)
+INJECT:POR = {
+	flag_definition = {
+		coa = POR_republic
+		subject_canton = POR_republic
+		priority = 1510
+		trigger = {
+			coa_def_corporate_state_flag_trigger = yes
+			scope:actor ?= { NOT = { ruler ?= { has_ideology = ideology:ideology_fascist } } }
+		}
+	}
+}
+
+# Vanilla has the five stripes of 1912 for a republic and the army's flag for a dictatorship
+INJECT:CHI = {
+	flag_definition = {
+		coa = te_ls_flag_china
+		subject_canton = te_ls_flag_china
+		priority = 26
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+# The State of Vietnam, under the French too
+INJECT:DAI = {
+	flag_definition = {
+		coa = te_ls_flag_vietnam_state
+		subject_canton = te_ls_flag_vietnam_state
+		allow_overlord_canton = no
+		priority = 60
+		trigger = {
+			scope:actor ?= { has_variable = te_vietnam_state }
+		}
+	}
+}
+
+INJECT:AFG = {
+	flag_definition = {
+		coa = AFG_republic
+		subject_canton = AFG_republic
+		priority = 21
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:ARA = {
+	flag_definition = {
+		coa = te_ls_flag_saudi_arabia
+		subject_canton = te_ls_flag_saudi_arabia
+		priority = 5
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:ARG = {
+	flag_definition = {
+		coa = ARG_republic
+		subject_canton = ARG_republic
+		priority = 21
+		trigger = {
+			coa_def_dictatorship_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:CHL = {
+	flag_definition = {
+		coa = CHL
+		subject_canton = CHL
+		priority = 11
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:CLM = {
+	flag_definition = {
+		coa = te_ls_flag_colombia
+		subject_canton = te_ls_flag_colombia
+		priority = 2
+	}
+}
+
+INJECT:ECU = {
+	flag_definition = {
+		coa = te_ls_flag_ecuador
+		subject_canton = te_ls_flag_ecuador
+		priority = 2
+	}
+}
+
+INJECT:ELS = {
+	flag_definition = {
+		coa = te_ls_flag_el_salvador
+		subject_canton = te_ls_flag_el_salvador
+		priority = 2
+	}
+}
+
+INJECT:ETH = {
+	flag_definition = {
+		coa = te_ls_flag_ethiopia
+		subject_canton = te_ls_flag_ethiopia
+		priority = 21
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:GUA = {
+	flag_definition = {
+		coa = te_ls_flag_guatemala
+		subject_canton = te_ls_flag_guatemala
+		priority = 11
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:HAI = {
+	flag_definition = {
+		coa = HAI
+		subject_canton = HAI
+		priority = 11
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:IRQ = {
+	flag_definition = {
+		coa = te_ls_flag_iraq
+		subject_canton = te_ls_flag_iraq
+		priority = 2
+	}
+}
+
+# The kingdom's, until the republic. Vanilla asks that Sardinia formed Italy in this game
+INJECT:ITA = {
+	flag_definition = {
+		coa = ITA
+		subject_canton = ITA
+		priority = 14
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+}
+
+# The Lao Issara's, later the Pathet Lao's
+INJECT:LAO = {
+	flag_definition = {
+		coa = LAO_communist
+		subject_canton = LAO_communist
+		priority = 11
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:LEB = {
+	flag_definition = {
+		coa = te_ls_flag_lebanon
+		subject_canton = te_ls_flag_lebanon
+		priority = 2
+	}
+}
+
+INJECT:PER = {
+	flag_definition = {
+		coa = PER_republic
+		subject_canton = PER_republic
+		priority = 21
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+}
+
+# The Commonwealth's own flag, before independence too
+INJECT:PHI = {
+	flag_definition = {
+		coa = PHI
+		subject_canton = PHI
+		allow_overlord_canton = no
+		priority = 60
+		trigger = {
+			scope:actor ?= { is_subject = yes }
+		}
+	}
+}
+
+INJECT:POL = {
+	flag_definition = {
+		coa = POL_republic
+		subject_canton = POL_republic
+		priority = 26
+		trigger = {
+			coa_def_oligarchy_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:SIA = {
+	flag_definition = {
+		coa = SIA_republic
+		subject_canton = SIA_republic
+		priority = 21
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:SYR = {
+	flag_definition = {
+		coa = te_ls_flag_syria
+		subject_canton = te_ls_flag_syria
+		priority = 11
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:TNG = {
+	flag_definition = {
+		coa = te_ls_flag_tonga
+		subject_canton = te_ls_flag_tonga
+		allow_overlord_canton = no
+		priority = 2
+	}
+}
+
+INJECT:TUN = {
+	flag_definition = {
+		coa = te_ls_flag_tunisia
+		subject_canton = te_ls_flag_tunisia
+		allow_overlord_canton = no
+		priority = 2
+	}
+}
+
+INJECT:TUR = {
+	flag_definition = {
+		coa = TUR_republic
+		subject_canton = TUR_republic
+		priority = 21
+		trigger = {
+			coa_def_dictatorship_flag_trigger = yes
+		}
+	}
+}
+
+INJECT:XIN = {
+	flag_definition = {
+		coa = te_ls_flag_east_turkestan
+		subject_canton = te_ls_flag_east_turkestan
+		priority = 11
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+}
+
+# The three Gulf and Himalayan states under British protection kept their own flags; vanilla draws them a blue ensign
+INJECT:OMA = {
+	flag_definition = {
+		coa = OMA
+		subject_canton = OMA
+		allow_overlord_canton = no
+		priority = 60
+		trigger = {
+			scope:actor ?= { is_subject = yes }
+		}
+	}
+}
+
+INJECT:ABU = {
+	flag_definition = {
+		coa = ABU
+		subject_canton = ABU
+		allow_overlord_canton = no
+		priority = 60
+		trigger = {
+			scope:actor ?= { is_subject = yes }
+		}
+	}
+}
+
+INJECT:BHU = {
+	flag_definition = {
+		coa = BHU
+		subject_canton = BHU
+		allow_overlord_canton = no
+		priority = 60
+		trigger = {
+			scope:actor ?= { is_subject = yes }
+		}
+	}
+}

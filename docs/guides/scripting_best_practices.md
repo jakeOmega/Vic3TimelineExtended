@@ -4966,7 +4966,7 @@ Verify post-write with `python3 -c "data=open(p,'rb').read(); ...; positions=[];
 
 ## A New Country Tag Needs a Flag, or the Engine Draws a Random One
 
-A tag defined in `common/country_definitions/` with no coat of arms of the same name and no `common/flag_definitions/` entry gets a procedurally random flag, with no log line. The mod's eight new formables flew random flags this way until their coats of arms were added (`common/coat_of_arms/coat_of_arms/te_formable_countries.txt`). Build a flag from vanilla patterns and colored emblems: an emblem's `color1` fills its body and `color2` its details (a lion's claws, an elephant's tusks, a ship's sails), a `ce_rhombus.dds` at `position = { 0 0.5 }` is a hoist triangle (vanilla Cuba), and a coat of arms can refer to its own colors (`color1 = color2`). `texture_reference_audit` fails on a texture name that doesn't exist. Avoid a key vanilla already uses as a coat of arms even for an unused tag (`MAC` is Manchester's). A releasable can name `provinces = { x… }` in `common/country_creation/` to take only part of a state; check that each province is where the city is, since a hub's loc name can sit far from its province (New York's "New York" city hub is on Lake Ontario).
+A tag defined in `common/country_definitions/` with no coat of arms of the same name and no `common/flag_definitions/` entry gets a procedurally random flag, with no log line. The mod's eight new formables flew random flags this way until their coats of arms were added (`common/coat_of_arms/coat_of_arms/te_formable_countries.txt`). Build a flag from vanilla patterns and colored emblems: an emblem's `color1` fills its body and `color2` its details (a lion's claws, an elephant's tusks, a ship's sails), a `ce_rhombus.dds` at `position = { 0 0.5 }` is a hoist triangle (vanilla Cuba), and a coat of arms can refer to its own colors (`color1 = color2`). `texture_reference_audit` fails on a texture name that doesn't exist. Avoid a key vanilla already uses as a coat of arms even for an unused tag (`MAC` is Manchester's). The 1946 companion's twelve own countries flew random flags for the same reason until 2026-12-28. Vanilla also picks a flag by government and `priority` with the 19th century in mind (any Corporate State in Spain flies the Falange's), so a later start checks every country's. A releasable can name `provinces = { x… }` in `common/country_creation/` to take only part of a state; check that each province is where the city is, since a hub's loc name can sit far from its province (New York's "New York" city hub is on Lake Ontario).
 
 ## Formables: `geographic_region = X` Reads `state_regions = {...}` Only
 
@@ -7327,6 +7327,11 @@ date already on the start date (§ A Law Group's First Law Is Every Country's La
 `game_date > 1836.1.1` guards are true then: France, whose history makes it a republic, was asked on January 1, 1946 which
 dynasty should have its restored crown (`law_monarchy`, `french_pretenders.7`). No variable can stop it, since history comes
 later; override the event or entry with a `te_past_start_date` test.
+
+A journal entry whose conditions hold after history opens before `on_game_started_after_lobby` runs, so what should keep it
+shut belongs in history. China, made recognized in that on_action, still had Earning Recognition in 1950 (Jake's save, read
+December 28, 2026): the entry has no outcome for a country recognized any other way. And a variable history sets on
+`every_country` is missing on each country founded later (India, Israel): set it in their first month too.
 
 ## A character's day of natural death is drawn when he is made; `set_character_immortal = yes` holds it off
 
