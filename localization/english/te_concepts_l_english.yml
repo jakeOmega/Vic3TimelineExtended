@@ -3796,7 +3796,7 @@
  te_aw_buys_oil_modifier_desc:0 "Wings that are forming or flying raids need more fuel than wings standing by."
  te_aw_buys_radios_modifier_desc:0 "Wings that are forming or flying raids need more radios than wings standing by."
  te_aw_city_damage_modifier_desc:0 "Whole streets here have burned, and many families have lost their homes."
- te_aw_control_bar_desc:0 "Our air wings, times their effectiveness, as a share of ours and the enemy's together"
+ te_aw_control_bar_desc:0 "Our air wings as a share of ours and the enemy's"
  te_aw_industry_damage_modifier_desc:0 "Factories here work under broken roofs and stop whenever the sirens sound."
  te_aw_rail_damage_modifier_desc:0 "Bridges and rail yards here have been hit, and trains wait for the line to be mended."
  te_aw_retraining_modifier_desc:0 "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did."
