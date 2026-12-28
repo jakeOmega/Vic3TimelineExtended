@@ -1,0 +1,30 @@
+﻿# The aircraft our wings' effectiveness comes from, for the Air War panel. The ladder is te_aw_tech_target's
+# (common/script_values/te_air_war_values.txt; test_air_war.py holds the two together).
+te_aw_tech_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_technology_researched = orbital_weapon_platforms }
+		localization_key = orbital_weapon_platforms
+	}
+	text = {
+		trigger = { has_technology_researched = space_militarization }
+		localization_key = space_militarization
+	}
+	text = {
+		trigger = { has_technology_researched = stealth_technology }
+		localization_key = stealth_technology
+	}
+	text = {
+		trigger = { has_technology_researched = supersonic_aircraft }
+		localization_key = supersonic_aircraft
+	}
+	text = {
+		trigger = { has_technology_researched = jet_engine_technology }
+		localization_key = jet_engine_technology
+	}
+	text = {
+		localization_key = te_aw_tech_none
+	}
+}

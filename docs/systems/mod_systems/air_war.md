@@ -8,7 +8,8 @@ railways or cities, or intercept its bombers. Aircraft in armies are close air s
 Redesigned 2026-12-28 with the owner, who commented on the design before it was built.
 
 Files: `te_air_war_*` in `common/scripted_effects/` (its header lists every variable), `scripted_triggers/`,
-`script_values/` (every number), `scripted_buttons/`, `static_modifiers/`, `on_actions/`, `scripted_progress_bars/`;
+`script_values/` (every number), `scripted_guis/` (the panel's controls), `static_modifiers/`, `on_actions/`;
+`gui/journal_entry_widgets/te_air_war_widget.gui`;
 `common/buildings/05_zz_te_air_base.txt` and its methods in `te_air_base_pms.txt`;
 `common/journal_entries/je_te_air_war.txt`, `events/te_air_war_events.txt`. Every figure is a first proposal, tried only
 in a small model of the raids. `test_air_war.py` runs that model on the script's constants and holds the figures typed in
@@ -18,8 +19,8 @@ the text to the script; `docs/testing/air-war-playtest.md` lists what only the g
 
 `te_aw_month` (country pulse, so ROOT is the country) does everything for a country with an Air Base, or one an enemy's
 bombers reach: it forms the wings (`te_aw_form_wings`), and at war finds the enemies in reach, lets the AI choose, flies
-the raids and works out a player's forecast (`te_aw_war_month`). Then wings change role and the bases are told what to
-buy. The entry shows this and holds the orders, in peace too.
+the raids (`te_aw_war_month`). Then wings change role, the bases are told what to buy, and a player's panel has its
+figures and the next raid worked out (`te_aw_note_panel`).
 
 `te_aw_state_month` (state pulse) repairs a damaged state, whoever owns it by then, and is the only site that adds the
 three damage modifiers. A raid only writes the variables: `add_modifier` reads its multiplier from ROOT, which in a raid
@@ -61,7 +62,8 @@ Bases get the technology bonus at the same pace.
 
 ## Doctrine and Roles
 
-The effort is how many thirds of the wings bomb, 0 to 3; a new country starts at one. Wings move toward it by a twelfth
+`te_aw_share` is the percentage of the wings that is to bomb, in steps of 5; a new country starts at 35, a country that is
+bombing keeps at least 5, and Home Defense sets 0. Wings move toward it by a twelfth
 of them a month under Specialized (the default) and at once under Multirole, whose wings buy 40% more goods, 15% with
 jets. New wings go to the role that is short. A change of doctrine keeps the slow pace for a year and costs 25% of
 effectiveness, fading over it. A raid flies with the bombers there are, not with those ordered.
@@ -119,8 +121,8 @@ have Radar; the first two and the last 10 Military Base levels.
 
 ## Infamy and War Support
 
-Raids on cities (and only those) add 0.13 infamy a month for each step of effort, under infamy's decay, and a UN
-aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid them.
+Raids on cities (and only those) add 0.39 infamy a month times the share of wings that bomb, under infamy's decay, and a
+UN aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid them.
 
 `te_aw_terror` is the city damage averaged over the bombed country's people. Its war support a beat is that times −3 at
 first, fading to −1 over a year. It never helps the bombed country.
@@ -129,12 +131,26 @@ first, fading to −1 over a year. It never helps the bombed country.
 
 Orders are chosen each month in `te_aw_ai_choose`, never by the buttons. Home Defense in default, with no wings, when under
 20% would get through, or when a stronger enemy is bombing it. Cities only under Total War, and then only when it is
-losing or bombed itself. Railways once the war is two years old. Otherwise industry. Effort 3 when losing or under Total
-War, 1 when short of half a year's raids in gold.
+losing or bombed itself. Railways once the war is two years old. Otherwise industry. It sends all its wings when losing or
+under Total War, 35% when short of half a year's raids in gold, and 65% otherwise.
 
 It wants a wing for every ten battalions in peace and every four at war with an enemy in reach of either side, out of
 default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). In peace it goes back
-to one third bombers, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).
+to 35% bombers, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).
+
+## The Panel
+
+The entry's panel follows a mock-up the owner approved on 2026-12-28
+(https://claude.ai/artifact/Vrdhd6cuyEGGTJbN7w8CgL). From the top: four figures (Air Wings, Effectiveness, Air Defense,
+Supplied), Orders, Next Raid (only while we bomb), Our Wings, Raids on Us, This War and Air Bases. A country with no base
+sees its dead of the raids and how to get a first wing. The buttons and what they set are live. Whatever has to walk
+states, such as the levels, the Military Bases or the enemy's defense, is stored at the month (`te_aw_p_*`), and the next
+raid is worked out again after each new order by the hidden `te_aw.3`. That forecast flies the raid's own rounds without
+the damage and leaves its rows on the enemy's states in timed variables. Icons: `docs/systems/air_war_gui_icons.md`.
+
+Where the build differs from the mock-up: an enemy's name brings its own flag, a bombed country's War Support has a line
+of its own beside its dead, the Air Bases section shows in war too and starts closed, and there is no Build an Air Base
+button, because nothing in the game's interface opens that list from a journal entry.
 
 ## Disarmament and Nuclear Strikes
 
