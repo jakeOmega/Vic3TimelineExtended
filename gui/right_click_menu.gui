@@ -1,7 +1,8 @@
 ﻿# TE override of vanilla right_click_menu.gui (1.15.2): vanilla's file plus the treaty-article inputs
 # vanilla draws only for its own articles (a quantity for any article, #542; a company, the target's for
 # Corporate Concessions; a building type and Cede Colony's colonies, #1140, #1255), each marked TE, and the
-# taxation toggles greyed while the legislated tax code sets the taxed goods (### MOD: Tax Code).
+# taxation toggles greyed while the legislated tax code sets the taxed goods (### MOD: Tax Code), and the country menu's General diplomatic
+# actions split into groups (### MOD: Diplomatic action groups; the types are in 00_te_diplomatic_actions.gui).
 # Re-diff against the installed file on every vanilla patch (docs/guides/vanilla_patch_runbook.md § 5).
 types right_click_menu_types {
 	type right_click_menu_item = button {
@@ -7630,73 +7631,137 @@ types country_right_click_menu {
 			}
 		}
 
-		### GENERAL DIPLOMATIC ACTIONS
-		right_click_menu_dropdown = {
-			visible = "[Not(IsDataModelEmpty(Country.GetAllGeneralDiploActions))]"
-
-			blockoverride "section_header_tooltip" {
-				tooltip = "COUNTRY_RIGHT_CLICK_MENU_DIPLOMATIC_ACTIONS_TOOLTIP"
+		### MOD: Diplomatic action groups
+		te_da_group_right_click = {
+			blockoverride "te_da_filter" {
+				using = te_da_in_covert
 			}
 
-			blockoverride "section_header_size" {
-				size = { 460 44 }
+			blockoverride "te_da_title" {
+				text = "te_da_group_covert"
 			}
 
-			blockoverride "left_text" {
+			blockoverride "te_da_tooltip" {
+				tooltip = "te_da_group_covert_tt"
+			}
+
+			blockoverride "te_da_toggle" {
+				onclick = "[GetVariableSystem.Toggle('te_da_show_covert_right_click')]"
+			}
+
+			blockoverride "te_da_closed" {
+				visible = "[Not(GetVariableSystem.Exists('te_da_show_covert_right_click'))]"
+			}
+
+			blockoverride "te_da_open" {
+				visible = "[GetVariableSystem.Exists('te_da_show_covert_right_click')]"
+			}
+		}
+
+		te_da_group_right_click = {
+			blockoverride "te_da_filter" {
+				using = te_da_in_soft_power
+			}
+
+			blockoverride "te_da_title" {
+				text = "te_da_group_soft_power"
+			}
+
+			blockoverride "te_da_tooltip" {
+				tooltip = "te_da_group_soft_power_tt"
+			}
+
+			blockoverride "te_da_toggle" {
+				onclick = "[GetVariableSystem.Toggle('te_da_show_soft_power_right_click')]"
+			}
+
+			blockoverride "te_da_closed" {
+				visible = "[Not(GetVariableSystem.Exists('te_da_show_soft_power_right_click'))]"
+			}
+
+			blockoverride "te_da_open" {
+				visible = "[GetVariableSystem.Exists('te_da_show_soft_power_right_click')]"
+			}
+		}
+
+		te_da_group_right_click = {
+			blockoverride "te_da_filter" {
+				using = te_da_in_nuclear
+			}
+
+			blockoverride "te_da_title" {
+				text = "te_da_group_nuclear"
+			}
+
+			blockoverride "te_da_tooltip" {
+				tooltip = "te_da_group_nuclear_tt"
+			}
+
+			blockoverride "te_da_toggle" {
+				onclick = "[GetVariableSystem.Toggle('te_da_show_nuclear_right_click')]"
+			}
+
+			blockoverride "te_da_closed" {
+				visible = "[Not(GetVariableSystem.Exists('te_da_show_nuclear_right_click'))]"
+			}
+
+			blockoverride "te_da_open" {
+				visible = "[GetVariableSystem.Exists('te_da_show_nuclear_right_click')]"
+			}
+		}
+
+		te_da_group_right_click = {
+			blockoverride "te_da_filter" {
+				using = te_da_in_un
+			}
+
+			blockoverride "te_da_title" {
+				text = "te_da_group_un"
+			}
+
+			blockoverride "te_da_tooltip" {
+				tooltip = "te_da_group_un_tt"
+			}
+
+			blockoverride "te_da_toggle" {
+				onclick = "[GetVariableSystem.Toggle('te_da_show_un_right_click')]"
+			}
+
+			blockoverride "te_da_closed" {
+				visible = "[Not(GetVariableSystem.Exists('te_da_show_un_right_click'))]"
+			}
+
+			blockoverride "te_da_open" {
+				visible = "[GetVariableSystem.Exists('te_da_show_un_right_click')]"
+			}
+		}
+
+		te_da_group_right_click = {
+			blockoverride "te_da_filter" {
+				using = te_da_in_general
+			}
+
+			blockoverride "te_da_title" {
 				text = "DIPLOMATIC_ACTIONS_TEXT"
 			}
 
-			blockoverride "section_header_right_text" {
-				section_header_right_text = {
-					raw_text = "#v [GetDataModelSize(Country.GetAllGeneralDiploActions)]#!"
-				}
+			blockoverride "te_da_tooltip" {
+				tooltip = "COUNTRY_RIGHT_CLICK_MENU_DIPLOMATIC_ACTIONS_TOOLTIP"
 			}
 
-			blockoverride "onclick" {
+			blockoverride "te_da_toggle" {
 				onclick = "[GetVariableSystem.Toggle('show_potential_diplomatic_actions_right_click_menu')]"
 			}
 
-			blockoverride "onclick_showmore" {
+			blockoverride "te_da_closed" {
 				visible = "[Not(GetVariableSystem.Exists('show_potential_diplomatic_actions_right_click_menu'))]"
 			}
 
-			blockoverride "onclick_showless" {
+			blockoverride "te_da_open" {
 				visible = "[GetVariableSystem.Exists('show_potential_diplomatic_actions_right_click_menu')]"
-			}
-
-			blockoverride "items_visibility" {
-				visible = "[GetVariableSystem.Exists('show_potential_diplomatic_actions_right_click_menu')]"
-			}
-
-			blockoverride "dropdown_datamodel" {
-				datamodel = "[Country.GetAllGeneralDiploActions]"
-			}
-
-			blockoverride "properties" {
-				using = diplomatic_action_button_properties
-				onclick = "[GetVariableSystem.Toggle('show_potential_diplomatic_actions_right_click_menu')]" # This is here in order to not close the dropdown when clicked.
-			}
-
-			blockoverride "rclick_item_after_label" {
-				using = diplomatic_action_button_after_label
-			}
-
-			blockoverride "sound" {
-				using = generic_diplomatic_action_sound
-			}
-
-			blockoverride "texture" {
-				texture = "[DiplomaticAction.GetType.GetTexture]"
-			}
-
-			blockoverride "text" {
-				text = "DIPLOMATIC_ACTION_ACTIVE_AND_NON_ACTIVE_NAME"
-			}
-
-			blockoverride "item_margin" {
-				margin_left = 55
 			}
 		}
+		### END MOD ###
 
 		### ALL GENERAL DIPLOMATIC DEMANDS
 		right_click_menu_dropdown = {
