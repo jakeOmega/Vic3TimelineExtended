@@ -1,0 +1,25 @@
+# Popup Settings
+
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
+The player chooses, for each kind of event that has a row, whether it comes as its popup, as a notification or not at all (owner, 2026-12-28). The window is `te_popup_settings_popup` (`gui/te_popup_settings.gui`), opened by Popups beside Map Room in the Timeline Extended window. The button hides while no row shows, so with Rebellions and Proxy Warfare off there is none. Not seen in the game. Tests: `test_popup_settings.py`.
+
+## How It Works
+
+`te_pop_tell = { KEY = <key> EVENT = <id> NOTICE = <message> }` on the country, in place of `trigger_event`. The choice is the country variable `te_pop_<key>`: absent is the popup, 1 a notification, 2 neither. The AI always gets the event. Being a variable, it stays in the save and follows the winner of a revolution.
+
+| Key | Event | Without it |
+|---|---|---|
+| `px_stake` | `te_px.1`, Whose War Is It? | we arm neither; Send Arms stays in the diplomatic actions |
+| `reb_start` | `te_reb.1`, The Rising | Hold the Towns; the entry's four answers |
+
+## Adding a Kind
+
+Only an event that can be left out: its default option changes nothing, or what it would do is also a standing setting in a panel. A choice with a price or a deadline stays a popup.
+
+1. Call `te_pop_tell` where the event was fired. It fires with no delay; a delayed one goes in a hidden event that calls it.
+2. A message in `extra_messages.txt` with its three `notification_` keys, saying where to act.
+3. `te_pop_shows_<key>` and its line in `te_pop_any`; `te_pop_now_<key>`; `te_pop_row_<key>_sgui`; three branches in `te_pop_set_sgui`, on the next ten.
+4. A `te_pop_row` in the window, `te_pop_name_<key>` and `te_pop_name_<key>_tt`, and `te_pop_hint_tt` on the event's default option.
+
+`test_popup_settings.py` names what is missing once the call is in.

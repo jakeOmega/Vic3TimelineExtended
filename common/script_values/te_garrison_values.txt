@@ -148,6 +148,11 @@ te_gar_risk = {
 			max = 1
 		}
 	}
+	# an occupier's army is as good as half a garrison, until it goes home
+	if = {
+		limit = { owner ?= { te_occ_stands = yes } }
+		max = 0
+	}
 }
 # On te_reb_start_chance: 1.6 at the worst, 0.3 under a full garrison.
 te_gar_chance_mult = {

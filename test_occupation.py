@@ -72,11 +72,12 @@ class SwitchTests(unittest.TestCase):
         self.assertIn("te_occ_stands = no", _block(ENTRIES, "je_te_occ_land"))
         self.assertIn("te_occ_is_occupier = no", _block(ENTRIES, "je_te_occ_power"))
 
-    def test_the_pulse_costs_an_idle_country_three_tests(self):
+    def test_the_pulse_costs_an_idle_country_four_tests(self):
         pulse = _block(_read("common/on_actions/te_occupation_on_actions.txt"), "te_occ_monthly_country")
         self.assertEqual(re.findall(r"limit = \{ has_variable = (\w+) \}", pulse),
                          ["te_occ_due", "te_occ_power", "te_occ_focus"])
-        self.assertEqual(len(re.findall(r"\w+ = yes", pulse)), 3)
+        self.assertEqual(re.findall(r"limit = \{ is_at_war = yes \}\s*(\w+) = yes", pulse), ["te_occ_remember_laws"])
+        self.assertEqual(len(re.findall(r"\w+ = yes", pulse)), 5)
 
 
 class WarGoalTests(unittest.TestCase):
@@ -91,7 +92,8 @@ class WarGoalTests(unittest.TestCase):
 
 
 class RecordTests(unittest.TestCase):
-    AFTERWARDS = {"te_occ_result", "te_occ_ended_by"}
+    AFTERWARDS = {"te_occ_result", "te_occ_ended_by", "te_occ_back_rule", "te_occ_back_vote"}
+    OLD_LAWS = {"te_occ_old_rule", "te_occ_old_vote"}
     BEFORE = {"te_occ_due", "te_occ_new_bitter"}
 
     def test_clear_removes_every_variable_of_an_occupation(self):
@@ -99,6 +101,9 @@ class RecordTests(unittest.TestCase):
         for text in (EFFECTS, BUTTONS, EVENTS):
             written |= set(re.findall(r"set_variable = \{ name = (te_occ_\w+)", text))
         cleared = set(re.findall(r"remove_variable = (te_occ_\w+)", _block(EFFECTS, "te_occ_clear")))
+        self.assertIn("te_occ_drop_old_laws = yes", _block(EFFECTS, "te_occ_clear"))
+        cleared |= set(re.findall(r"remove_variable = (te_occ_\w+)", _block(EFFECTS, "te_occ_drop_old_laws")))
+        self.assertLessEqual(self.OLD_LAWS, cleared)
         self.assertEqual(written - cleared - self.AFTERWARDS - self.BEFORE, {"te_occ_focus"})
         self.assertIn("remove_variable = te_occ_focus", _block(EFFECTS, "te_occ_clear_power"))
         self.assertEqual(set(re.findall(r"remove_variable = (te_occ_\w+)", _block(EFFECTS, "te_occ_drop_due"))),
@@ -132,10 +137,39 @@ class RecordTests(unittest.TestCase):
         self.assertIn("te_occ_forget = yes", _block(CIVIL_WAR, "te_civil_war_on_secession_end"))
 
 
+class FailureTests(unittest.TestCase):
+    """A failed occupation brings back the old regime or a rebellion (2026-12-28)."""
+
+    def test_the_old_laws_are_noted_before_the_goal_changes_them(self):
+        note = _block(EFFECTS, "te_occ_note_regime_change")
+        self.assertIn("value = var:te_occ_war_rule", note)
+        self.assertNotIn("active_law", note)
+        finish = _block(EFFECTS, "te_occ_finish")
+        self.assertLess(finish.index("te_occ_back_rule"), finish.index("te_occ_clear = yes"))
+
+    def test_each_result_has_a_default(self):
+        event = _block(EVENTS, "te_occ.4")
+        self.assertEqual(event.count("default_option = yes"), 2)
+        self.assertRegex(event, r"NOT = \{ var:te_occ_result \?= 1 \}")
+
+    def test_no_rebellion_while_rebellions_are_off(self):
+        self.assertIn("te_reb_country = yes", _block(TRIGGERS, "te_occ_has_risers"))
+        self.assertRegex(_block(EVENTS, "te_occ.6"),
+                         r"limit = \{ te_occ_has_risers = yes \}\s*te_occ_opponents_rise = yes")
+        self.assertEqual(len(re.findall(r"te_occ_opponents_rise = yes", EFFECTS + EVENTS + BUTTONS)), 1)
+
+    def test_the_forecast_is_the_end_s_own_test(self):
+        for name in ("te_occ_rooted_good", "te_occ_settlement_holds"):
+            self.assertIn(name, _block(TRIGGERS, "te_occ_fc_stands"))
+        for name in ("te_occ_rooted_fair", "te_occ_too_short"):
+            self.assertIn(name, _block(TRIGGERS, "te_occ_fc_open"))
+
+
 class ModifierTests(unittest.TestCase):
     def test_one_refresh_site_a_modifier(self):
         for name in ("te_occ_occupied_modifier", "te_occ_unrest_modifier", "te_occ_punished_modifier",
-                     "te_occ_rebuilt_modifier", "te_occ_duty_modifier"):
+                     "te_occ_rebuilt_modifier", "te_occ_duty_modifier", "te_occ_cooperates_modifier",
+                     "te_occ_obstructs_modifier"):
             with self.subTest(modifier=name):
                 self.assertEqual(len(re.findall(rf"name = {name}\b", EFFECTS + EVENTS + BUTTONS)), 1)
                 self.assertEqual(len(re.findall(rf"remove_modifier = {name}\b", EFFECTS)), 1)
@@ -161,6 +195,13 @@ class TextTests(unittest.TestCase):
         self.assertRegex(_block(VALUES, "te_occ_punish_pay"), r"multiply = 0\.03\b")
         self.assertRegex(_block(VALUES, "te_occ_rebuild_pay"), r"multiply = 0\.02\b")
         self.assertIn("divide = 1200", _block(VALUES, "te_occ_pay_cap"))
+        self._says("te_occ_cooperate_button_tt", f"{_value('te_occ_cooperate_points'):g}", "25%",
+                   f"{-_modifier('te_occ_cooperates_modifier', 'legitimacy_base_add'):g}")
+        self.assertIn("multiply = 1.25", _block(VALUES, "te_occ_rooted_step"))
+        self._says("te_occ_obstruct_button_tt", f"{-_value('te_occ_obstruct_points'):g}",
+                   f"{100 * _value('te_occ_obstruct_cost') - 100:g}%",
+                   f"{_modifier('te_occ_obstructs_modifier', 'legitimacy_base_add'):g}")
+        self.assertEqual(_value("te_occ_wear"), 0.5)  # "half a month"
         self._says("te_occ_accept_laws_button_tt", f"{_value('te_occ_accept_cost'):g}")
         self._says("te_occ_name_day_button_tt", f"{_value('te_occ_day_points'):g}")
         self._says("te_occ.1.a_tt", f"{_value('te_occ_longest_months') / 12:g}", "0.5%", "1.5%",

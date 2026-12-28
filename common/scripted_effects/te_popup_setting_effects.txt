@@ -1,0 +1,25 @@
+﻿# ============================================================================
+# POPUP SETTINGS - docs/systems/mod_systems/popup_settings.md
+#
+# The player chooses for each kind of event: its popup, a notification, or neither. One
+# variable a kind on the country, te_pop_<key>: none is the popup, 1 a notification, 2
+# neither. The AI always gets the event, which holds its choice.
+# ============================================================================
+
+# Tell a country of something: $EVENT$ as it chose, or $NOTICE$ in its place. Leaving the
+# event out must leave the game where its default option would. Scope: country.
+te_pop_tell = {
+	if = {
+		limit = {
+			is_player = yes
+			has_variable = te_pop_$KEY$
+		}
+		if = {
+			limit = { var:te_pop_$KEY$ = 1 }
+			post_notification = $NOTICE$
+		}
+	}
+	else = {
+		trigger_event = { id = $EVENT$ }
+	}
+}

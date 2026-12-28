@@ -77,6 +77,15 @@ te_reb_start_chance = {
 	min = 20
 	max = 60
 	multiply = te_gar_chance_mult
+	# an occupied country that won't accept its occupier: up to half as much again
+	if = {
+		limit = { owner ?= { te_occ_stands = yes } }
+		multiply = {
+			value = owner.te_occ_unrest
+			multiply = 0.5
+			add = 1
+		}
+	}
 }
 # What a movement without an organization needs: 0.6, and less where its land has too small a
 # garrison (te_gar_ease_now, read at each look). Scope: political movement.
@@ -86,6 +95,14 @@ te_reb_bar = {
 		limit = { has_variable = te_gar_ease }
 		subtract = var:te_gar_ease
 	}
+	if = {
+		limit = { owner ?= { te_occ_stands = yes } }
+		subtract = {
+			value = owner.te_occ_unrest
+			multiply = 0.15
+		}
+	}
+	min = 0.3
 }
 # The ground it starts with. Scope: state.
 te_reb_start_held = {
@@ -328,6 +345,18 @@ te_reb_reach_now = {
 	if = {
 		limit = { owner = { is_at_war = yes } }
 		multiply = 0.5
+	}
+	# an occupier's soldiers fight them too
+	if = {
+		limit = { owner = { te_occ_stands = yes } }
+		add = {
+			value = owner.te_occ_helpers
+			multiply = 25000
+			divide = {
+				value = te_reb_people_all
+				min = 1
+			}
+		}
 	}
 	# garrisons in those states count whole, war or no war
 	add = {
