@@ -129,30 +129,6 @@ REPLACE:electric_rollers = {
 		}
 	}
 }
-REPLACE:pm_3d_printed_buildings = {
-	texture = "gfx/interface/icons/production_method_icons/pm_3d_printed_buildings.dds"
-	is_hidden_when_unavailable = yes
-	unlocking_technologies = { additive_manufacturing }
-	unlocking_production_methods = { pm_reinforced_concrete_buildings pm_arc_welded_buildings pm_advanced_construction pm_te_direct_construction_reinforced_concrete pm_te_direct_construction_arc_welded pm_te_direct_construction_advanced }
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_transportation_add = 1.5
-			goods_input_engines_add = 1.5
-			goods_input_digital_assets_add = 1.5
-			goods_input_consumer_appliances_add = 1.5
-			goods_input_electricity_add = 1.5
-			goods_input_robotics_add = 1.5
-			goods_input_digital_access_add = 1
-		}
-		level_scaled = {
-			building_employment_bureaucrats_add = -135
-			building_employment_clerks_add = -135
-			building_employment_laborers_add = -1000
-			building_employment_machinists_add = -165
-			building_employment_engineers_add = -85
-		}
-	}
-}
 REPLACE:pm_3d_printed_porcelain = {
 	texture = "gfx/interface/icons/production_method_icons/pm_3d_printed_porcelain.dds"
 	unlocking_technologies = { additive_manufacturing }
@@ -927,6 +903,27 @@ REPLACE:pm_computerized_cutting = {
 			building_employment_laborers_add = 3000
 			building_employment_machinists_add = 1000
 			building_employment_engineers_add = 500
+		}
+	}
+}
+REPLACE:pm_computerized_process_control = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 350.00
+		}
+	}
+	texture = "gfx/interface/icons/production_method_icons/pm_computerized_process_control.dds"
+	unlocking_technologies = { microprocessor }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 5
+			goods_input_electricity_add = 15
+			goods_input_electronic_components_add = 5
+			goods_input_iron_add = -10
+		}
+		level_scaled = {
+			building_employment_laborers_add = -2000
+			building_employment_machinists_add = -500
 		}
 	}
 }

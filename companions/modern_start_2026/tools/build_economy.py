@@ -118,6 +118,8 @@ CONTROL_ROOM = 1            # the most machines a plant that burns fuel starts w
                             # workplace that has under 10,000 jobs in a state hires badly, whatever it pays. By June of the eighteenth test
                             # game China's stood at 66% staff under 1,000 jobs, 80% under 10,000 and 97% above
 NEWEST_TRAIN = "pm_centralized_traffic_control"     # for the same reason: 500 jobs a level, where the newest has 100
+TOWER_CRANES = 2            # and the most machines for builders: 1,065 jobs a level, where printed buildings leave 145. China's stood at 60%
+                            # staff in February of that game and 65% in June, France's at 35% and 90%
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
 UNSOLD = 1.5                # what a good made in a town and not sold there costs a plan, against its price. At the 0.3 of others, towns
                             # took department stores for the jobs in them and made three times the services anyone bought
@@ -293,6 +295,8 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
                     at = min(at, CONTROL_ROOM)
                 elif building in ("building_nuclear_plant", "building_renewable_energy_plant"):
                     at = 0
+                elif building == "building_construction_sector":
+                    at = min(at, TOWER_CRANES)
                 picked = allowed[max(0, at - 1):at + 1] if building in FACTORIES and "automat" in group else [allowed[at]]
             else:
                 kinds = {tuple(sorted(g for g, n in method(name).goods.items() if n > 0)): name for name in allowed}
