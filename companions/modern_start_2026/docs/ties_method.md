@@ -10,6 +10,8 @@ months of war, and Israel and the Palestinians at +23.
   A note says what lies behind a figure that would otherwise surprise. -100 is a war between the two.
 - **EU members** the table doesn't name have 40 with each other, and Hungary 10. Germany's own are in
   `te_modern_start_relations.txt`, because the EU's cohesion follows its leader's worst relations with a member.
+- **NATO members** neither covers have 30 with each other. In the twentieth test game Canada, Turkey, Iceland and others stood at 0 with
+  most of their allies, and were the likeliest to refuse them.
 - **A pair left out** starts at 0, as before.
 - **No rivalries are declared.** The main mod lets a nuclear power threaten a rival that claims its land, so a rivalry between India and
   Pakistan could open a nuclear crisis in the first months.

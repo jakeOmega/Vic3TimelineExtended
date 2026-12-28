@@ -87,7 +87,7 @@ te_modern_start_log_seats_unpaid = {
 		}
 		if = {
 			limit = { authority < 0 }
-			debug_log = "TE_MODERN_START seats_unpaid [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] authority"
+			debug_log = "TE_MODERN_START seats_unpaid [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] authority [THIS.ScriptValue('te_modern_start_authority_left')|0]"
 		}
 	}
 }

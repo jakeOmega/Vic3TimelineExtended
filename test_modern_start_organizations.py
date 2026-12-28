@@ -1,5 +1,6 @@
 """companions/modern_start_2026: NATO, the CSTO, ASEAN and the African Union follow the main mod's recipe and names."""
 import csv
+import itertools
 import re
 import unittest
 from pathlib import Path
@@ -71,6 +72,35 @@ class ModernStartOrganizationsTest(unittest.TestCase):
             self.assertRegex(triggers, rf"(?m)^{name} = {{", name)
         event = re.search(r"trigger_event = { id = (\w+)\.1 ", war)[1]
         self.assertIn(f"namespace = {event}\n", read(MOD / "events/te_modern_start_organizations_events.txt"))
+
+    def test_an_ally_by_treaty_is_asked_too(self):
+        name = "00_a_te_modern_start_organizations_triggers.txt"
+        self.assertLess(name, "te_io_triggers.txt")
+        main = block(read(REPO / "common/scripted_triggers/te_io_triggers.txt"), "te_io_callable")
+        for tie in ("alliance", "defensive_pact"):
+            test = f"\tNOT = {{ has_treaty_{tie}_with = {{ TARGET = scope:te_io_target }} }}\n"
+            self.assertEqual(1, main.count(test))
+            main = main.replace(test, "")
+        self.assertEqual(main, block(read(MOD / "common/scripted_triggers" / name), "te_io_callable"))
+
+    def test_nato_is_readier_than_the_main_mod_makes_it(self):
+        name = "zz_te_modern_start_organizations_values.txt"
+        self.assertGreater(name, "te_io_values.txt")
+        copy = block(read(MOD / "common/script_values" / name), "te_io_call_chance")
+        added = re.compile(r"\t# Added: .*\n\tif = {\n.*te_modern_start_readiness } }\n.*te_modern_start_readiness\n\t}\n")
+        self.assertEqual(1, len(added.findall(copy)))
+        self.assertEqual(block(read(REPO / "common/script_values/te_io_values.txt"), "te_io_call_chance"), added.sub("", copy))
+        self.assertEqual({"nato": "50", "csto": "0", "asean": "0", "african_union": "0"},
+                         {key: row["readiness"] for key, row in self.rows.items()})
+        self.assertEqual(1, self.table.count("name = te_modern_start_readiness value = 50"))
+
+    def test_every_two_nato_members_have_relations(self):
+        pairs = set()
+        for file in ("te_modern_start_ties.txt", "te_modern_start_relations.txt"):
+            for first, body in re.findall(r"(?ms)^\tc:(\w+) \?= {$(.*?)^\t}", read(MOD / "common/history/diplomacy" / file)):
+                pairs |= {frozenset((first, second)) for second in re.findall(r"country = c:(\w+) value", body)}
+        members = [self.rows["nato"]["founder"], *self.rows["nato"]["members"].split()]
+        self.assertEqual([], [pair for pair in itertools.combinations(members, 2) if frozenset(pair) not in pairs])
 
 
 if __name__ == "__main__":
