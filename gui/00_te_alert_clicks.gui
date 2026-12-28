@@ -260,7 +260,7 @@ types te_alert_clicks {
 	### opened if it was folded (its header's Toggle, ch_softpower_closed). The
 	### alert needs the entry, which opens the tab.
 	type te_alert_click_ch_softpower = te_alert_click {
-		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or3( EqualTo_string( Alert.GetName, Localize( 'alert_ch_soft_power_full_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_ch_soft_power_falling_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_ch_soft_power_in_debt_name' ) ) ) )]"
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_ch_soft_power_full_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_ch_soft_power_falling_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_ch_soft_power_in_debt_name' ) ) ) ) )]"
 		onclick = "[GetVariableSystem.Clear('ch_softpower_closed')]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'cultural_hegemony' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
