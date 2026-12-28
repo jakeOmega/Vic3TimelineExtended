@@ -91,9 +91,12 @@ te_ins_refresh_occupied = {
 			multiplier = te_ins_level_share
 		}
 	}
+	te_ins_sync_bar_occupied = yes
+}
+te_ins_sync_bar_occupied = {
 	save_scope_as = te_ins_occupied
 	je:je_te_resistance ?= {
-		set_bar_progress = { name = te_ins_resistance_bar value = scope:te_ins_occupied.var:te_ins_level }
+		set_bar_progress = { name = te_ins_resistance_bar value = scope:te_ins_occupied.te_ins_level_now }
 	}
 }
 
@@ -201,6 +204,10 @@ te_ins_refresh_occupier = {
 			months = 2
 		}
 	}
+	te_ins_sync_bar_occupier = yes
+}
+te_ins_sync_bar_occupier = {
+	save_scope_as = te_ins_o
 	je:je_te_occupation ?= {
 		set_bar_progress = { name = te_ins_occupation_bar value = scope:te_ins_o.te_ins_worst_level }
 	}
@@ -226,11 +233,44 @@ te_ins_end_occupier = {
 	remove_variable = te_ins_worst_in
 }
 
-# A posture chosen. $POSTURE$ is 0, 1 or 2. Scope: the occupier.
+# A posture chosen. $POSTURE$ is 0, 1 or 2. Choosing the one its law already sets changes
+# nothing now, so it starts no wait. Scope: the occupier.
 te_ins_take_posture = {
+	if = {
+		limit = { NOT = { te_ins_posture_now = $POSTURE$ } }
+		set_variable = { name = te_ins_posture_lock days = te_ins_posture_days }
+	}
 	set_variable = { name = te_ins_posture value = $POSTURE$ }
-	set_variable = { name = te_ins_posture_lock days = te_ins_posture_days }
 	te_ins_refresh_occupier = yes
+}
+
+# The day after a peace (te_px.11), rather than the next month: what the war cost ends with
+# it, and states that changed hands turn bitter. The entries end at the engine's next look at
+# them, every four days. Scope: a country whose war has ended.
+te_ins_peace = {
+	if = {
+		limit = {
+			has_variable = te_ins_level
+			te_ins_runs = no
+		}
+		te_ins_end = yes
+	}
+	if = {
+		limit = {
+			has_variable = te_ins_burden
+			te_ins_is_occupier = no
+		}
+		te_ins_end_occupier = yes
+	}
+	else_if = {
+		# it fights on elsewhere
+		limit = { has_variable = te_ins_burden }
+		te_ins_refresh_occupier = yes
+	}
+	if = {
+		limit = { has_variable = te_ins_watch }
+		te_ins_watch_month = yes
+	}
 }
 
 # Marked states a former enemy now owns carry Bitter Peace, once. Scope: a country

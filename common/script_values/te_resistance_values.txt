@@ -99,13 +99,35 @@ te_ins_floor_now = {
 te_ins_floor_monthly = 0.8334
 te_ins_floor_max = 50
 
-te_ins_target = {
+# Everything but the posture, which is what Garrison leaves it at.
+te_ins_target_base = {
 	value = te_ins_t_occupation
 	add = te_ins_t_outmatched
 	add = te_ins_t_arms
 	add = te_ins_t_standing
 	add = te_ins_t_militia
+}
+te_ins_target = {
+	value = te_ins_target_base
 	add = te_ins_t_posture
+	min = te_ins_floor_now
+	max = 100
+}
+# Where each posture would take it, for the occupier's three buttons.
+te_ins_if_garrison = {
+	value = te_ins_target_base
+	min = te_ins_floor_now
+	max = 100
+}
+te_ins_if_pacification = {
+	value = te_ins_target_base
+	add = te_ins_pacification_points
+	min = te_ins_floor_now
+	max = 100
+}
+te_ins_if_reprisals = {
+	value = te_ins_target_base
+	add = te_ins_reprisals_points
 	min = te_ins_floor_now
 	max = 100
 }
@@ -128,6 +150,26 @@ te_ins_step = {
 		multiply = -1
 	}
 	max = te_ins_rise_max
+}
+# The rest of the bars' breakdown (te_resistance_progress_bars.txt), whose lines are the terms
+# above and these three, and add up to te_ins_step: what past reprisals hold it up by, where
+# it stands now, and what the limit on a month's change takes off.
+te_ins_b_floor = {
+	value = te_ins_floor_now
+	subtract = te_ins_target_base
+	subtract = te_ins_t_posture
+	min = 0
+}
+te_ins_b_now = {
+	value = te_ins_level_now
+	multiply = -1
+}
+te_ins_b_limit = {
+	value = te_ins_step
+	add = te_ins_level_now
+	subtract = te_ins_target_base
+	subtract = te_ins_t_posture
+	subtract = te_ins_b_floor
 }
 te_ins_level_next = {
 	value = te_ins_level_now
@@ -216,6 +258,29 @@ te_ins_burden_share = {
 		value = var:te_ins_burden
 	}
 }
+# What te_ins_strain_modifier comes to, for the text: the modifier's own figures.
+te_ins_strain_supply_full = 0.25
+te_ins_strain_morale_full = -0.15
+te_ins_strain_supply = {
+	value = te_ins_burden_share
+	multiply = te_ins_strain_supply_full
+}
+te_ins_strain_morale = {
+	value = te_ins_burden_share
+	multiply = te_ins_strain_morale_full
+}
+# The posture in force: 0 Garrison, 1 Pacification, 2 Reprisals.
+te_ins_posture_now = {
+	value = 0
+	if = {
+		limit = { te_ins_pacifies = yes }
+		value = 1
+	}
+	else_if = {
+		limit = { te_ins_takes_reprisals = yes }
+		value = 2
+	}
+}
 te_ins_war_support_cost = {
 	value = te_ins_worst_level
 	divide = 100
@@ -250,4 +315,70 @@ te_ins_mark_share = {
 te_ins_ai_reserve = {
 	value = te_ins_pacification_pay
 	multiply = 6
+}
+
+# ---- The occupier's bar. SCOPE: the occupier ----
+# Each line of the breakdown, read from the country whose Resistance the bar shows.
+te_ins_w_t_occupation = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_t_occupation
+	}
+}
+te_ins_w_t_outmatched = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_t_outmatched
+	}
+}
+te_ins_w_t_arms = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_t_arms
+	}
+}
+te_ins_w_t_standing = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_t_standing
+	}
+}
+te_ins_w_t_militia = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_t_militia
+	}
+}
+te_ins_w_t_posture = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_t_posture
+	}
+}
+te_ins_w_b_floor = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_b_floor
+	}
+}
+te_ins_w_b_now = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_b_now
+	}
+}
+te_ins_w_b_limit = {
+	value = 0
+	if = {
+		limit = { exists = var:te_ins_worst_in }
+		value = var:te_ins_worst_in.te_ins_b_limit
+	}
 }

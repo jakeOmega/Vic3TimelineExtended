@@ -760,6 +760,9 @@ concept_te_backing_police = {
 concept_te_rebellion = {
 	shown_in_encyclopedia = no
 }
+concept_te_resistance = {
+	shown_in_encyclopedia = no
+}
 concept_te_reb_ground = {
 	shown_in_encyclopedia = no
 }

@@ -91,7 +91,13 @@ enemies and ends with the war, or once the land is clear and it has fallen to no
 
 - **The pulses do everything; the entries show it and hold the buttons.** `je_te_resistance` (occupied) and
   `je_te_occupation` (occupier), both from Resistance 20, have no activation triggers: the occupied country's pulse adds both, and
-  their one invalid outcome reads the variables, the war and the switch.
+  their one invalid outcome reads the variables, the war and the switch. The engine looks at that every four days, so a
+  peace also calls `te_ins_peace` a day later (`te_px.11`): the costs stop, and states taken turn bitter, without waiting
+  for the month. The page says the war is over until it closes (owner, 2026-12-28).
+- **Each bar's hover is its breakdown** (owner, 2026-12-28): the bars' `monthly_progress` lines are the terms above, what past
+  reprisals hold it up by, minus the present level, and what the monthly limit takes off. They add up to `te_ins_step`. The
+  occupier's read the country whose Resistance is highest (`te_ins_w_*`). The engine moves the bar by them as well, so each
+  entry's weekly pulse sets it back to the level.
 - **The occupier is the enemy with the largest army**, recounted monthly. Script can't cheaply read who holds which province,
   so only that enemy's posture counts and only it pays.
 - **What it costs the occupier** (`te_ins_refresh_occupier`): -0.5 war support a beat x the highest Resistance it faces in
@@ -104,7 +110,9 @@ enemies and ends with the war, or once the land is clear and it has fallen to no
   stake at 24.
 - **Postures.** The occupier's choice stands in every later war (`te_ins_posture` is never cleared). Until it chooses, its
   rules of war decide: Total War takes reprisals, Humanitarian Regulations pacify unless it is in default, any other law
-  garrisons. A posture counts only while the entry is open, so it is always paid for. The buttons change it, six months apart. Pacification costs
+  garrisons. A posture counts only while the entry is open, so it is always paid for. All three buttons
+  show, each with the level it would take Resistance to, and the one in force is pressed; choosing the one the law already
+  sets keeps it for later wars and starts no wait. A change waits six months for the next. Pacification costs
   0.05% of GDP a month and 100 authority. Reprisals cost 1 infamy a month (2 under Humanitarian Regulations or Limited War)
   and raise the floor Resistance can't fall under by 5 every six months, to at most 50.
 - **Bitter Peace** (`te_ins_bitter_peace_modifier`, a state's, five years fading, x Resistance / 100). At 40 or more the
