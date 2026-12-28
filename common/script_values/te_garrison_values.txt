@@ -117,14 +117,22 @@ te_gar_adds = {
 	max = 3
 	min = 0
 }
+# A level's construction: little, since the cost of holding land is its upkeep (pm_garrison).
+te_gar_build_points = 10
 # Scope: country. A level's price, its construction at the market's price of a point.
 te_gar_level_price = {
 	value = te_construction_market_price
-	multiply = construction_cost_very_low
+	multiply = te_gar_build_points
 }
 te_gar_adds_price = {
 	value = te_gar_adds
 	multiply = owner.te_gar_level_price
+}
+# What the reserves must hold before the order adds them, so that they can be kept: about
+# two years of supplies.
+te_gar_adds_reserve = {
+	value = te_gar_adds_price
+	multiply = 4
 }
 
 # ---- What that means for a rebellion ----

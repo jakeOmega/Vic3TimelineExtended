@@ -17,10 +17,22 @@ building_garrison = {
 		te_gar_on = yes
 	}
 
-	required_construction = construction_cost_very_low
+	required_construction = te_gar_build_points
 
 	can_build_private = {
 		always = no
+	}
+
+	# Without this the AI sheds garrisons to save money and the order buys them again: Britain's
+	# seven levels went twice in two months (2026-12-28). The player may always take one down.
+	can_downsize = {
+		hidden_trigger = {
+			OR = {
+				owner = { is_player = yes }
+				owner = { te_gar_cannot_afford = yes }
+				state = { te_gar_counted = no }
+			}
+		}
 	}
 
 	# The order builds it (te_gar_order), for the AI too.

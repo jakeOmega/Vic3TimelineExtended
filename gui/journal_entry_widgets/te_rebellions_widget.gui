@@ -117,6 +117,7 @@ types te_reb_widget_types
 			direction = horizontal
 			ignoreinvisible = yes
 			spacing = 8
+			margin_top = 4
 			tooltip = "te_reb_ground_tt"
 
 			te_ct_text = {

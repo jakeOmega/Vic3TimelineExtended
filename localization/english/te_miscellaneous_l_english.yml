@@ -12693,7 +12693,7 @@
  te_gar_all_tt:0 "The soldiers in the states that need a [concept_te_reb_garrison], and how many those states need. The list above shows the worst held, eight at most."
  te_gar_all_value:0 "#v [Country.MakeScope.ScriptValue('te_gar_all_have')|D]#! of #v [Country.MakeScope.ScriptValue('te_gar_all_need')|D]#!"
  te_gar_order_name:0 "Standing Order"
- te_gar_order_start_tt:0 "We build garrisons where they are needed, and take down those we no longer need. A level costs about #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#!, and we add at most three a month in a state. Nothing is built while we cannot pay for it."
+ te_gar_order_start_tt:0 "We build garrisons where they are needed, and take down those we no longer need. A level costs about #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_gar_level_price')|K]#! to raise, and we add at most three a month in a state. The larger cost is the upkeep: wages, weapons, food and clothes, for as long as it stands. Nothing is built while we cannot pay for it."
  te_gar_order_stop_tt:0 "The order is on. If we end it, no garrison is built or taken down unless we do it ourselves."
  te_gar_order_text:0 "Build garrisons where they are needed, and take them down where they are not."
  te_gar_row_soldiers:0 "#v [State.MakeScope.ScriptValue('te_gar_soldiers')|D]#! of #v [State.MakeScope.ScriptValue('te_gar_need_shown')|D]#!"

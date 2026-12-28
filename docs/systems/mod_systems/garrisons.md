@@ -2,15 +2,19 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-Holding land whose people don't want us is a lasting cost, not one victory (owner, 2026-12-28). A state that rebelled, or that was taken in a war, needs a **garrison**: a building with soldiers, wages and supplies. Too small a garrison makes a [rebellion](rebellions.md) likelier. It goes on with Rebellions (`te_gar_on` reads `te_reb_on`) and ran once, for half a year on 2026-12-28. Files: `te_garrison_*` in triggers, values and effects, `building_garrison` and its method. The panel is a section of the Rebellions entry, which stays open while a state needs one. Tests: `test_garrisons.py`. Every number is a first proposal.
+Holding land whose people don't want us is a lasting cost, not one victory (owner, 2026-12-28). A state that rebelled, or that was taken in a war, needs a **garrison**: a building with soldiers, wages and supplies. Too small a garrison makes a [rebellion](rebellions.md) likelier. It goes on with Rebellions (`te_gar_on` reads `te_reb_on`) and ran twice in test games on 2026-12-28. Files: `te_garrison_*` in triggers, values and effects, `building_garrison` and its method. The panel is a section of the Rebellions entry, which stays open while a state needs one. Tests: `test_garrisons.py`. Every number is a first proposal.
 
 ## The Building
 
-`building_garrison`, a government building: 950 soldiers and 50 officers a level, 2 small arms and 3 grain. The state's own people fill it. No technology, and any state can have one, so a player can build ahead of trouble from the construction list.
+`building_garrison`, a government building: 950 soldiers and 50 officers a level, 3 small arms, 12 grain and 5 clothes. The state's own people fill it. No technology, and any state can have one, so a player can build ahead of trouble from the construction list.
 
-**The standing order** (`te_gar_order_off` switches it off; the AI's is always on) adds what is missing, three levels a month in a state, and pays each level's price from the treasury: its 100 construction points at the market's price of a point (`te_gar_level_price`). It needs reserves for that, or a surplus and a debt under a quarter of the limit. It takes down only what it built (`te_gar_built`): all of it when nothing asks any longer, or the spare levels when they are a quarter of the garrison, two at least.
+**The standing order** (`te_gar_order_off` switches it off; the AI's is always on) adds what is missing, three levels a month in a state, and pays each level's price from the treasury: its 10 construction points at the market's price of a point (`te_gar_level_price`). It needs reserves of four times that, about two years of supplies, or a surplus and a debt under a quarter of the limit. It takes down only what it built (`te_gar_built`): all of it when nothing asks any longer, or the spare levels when they are a quarter of the garrison, two at least.
+
+**Most of the cost is upkeep** (owner, 2026-12-28). A level's supplies are £570 a week at base prices, £30,000 a year, and its wages come on top. Raising it takes 10 points, £13,000 to £17,000 at 1836's prices, about half a year of supplies. Until the second test game it was the other way round: 100 points, £126,000 to £172,000, and £180 a week.
 
 **It does not use the construction queue.** It did until the first test game (2026-12-28), where 34 states asked for soldiers for half a year and none had any: a level there waits for construction the government may not be buying. `create_building` with an `add_ownership` block sets the owner's count of levels, up or down, and the staff stay (`scripting_best_practices.md`, "Building Lifecycle Effect Gotchas"). The self-checks `gar_order_builds` and `gar_order_cuts` read the levels a month later.
+
+**The AI keeps what it needs.** To save money the AI takes down government buildings it sees no use for. In the second test game (2026-12-28) Britain, once the computer ran it, lost all seven levels twice in two months while the order kept buying them back. `can_downsize` now lets an AI drop a garrison only where nothing asks for one, or at half its debt limit or in default (`te_gar_cannot_afford`). The order buys on credit only under a quarter, so nothing is dropped and bought in turn. The player may always take one down. Self-check: `gar_ai_keeps`.
 
 ## What a State Needs
 
