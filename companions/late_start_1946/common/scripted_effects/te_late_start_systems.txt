@@ -236,6 +236,15 @@ te_late_start_settled_revolutions = {
 	te_late_start_social_revolution = { TAG = YUG }
 	te_late_start_social_revolution = { TAG = ALB }
 	te_late_start_social_revolution = { TAG = PCN }
+	# Vanilla gives Russia's army Tsarist views on the first day of any campaign, and takes them away as the Red Army is made
+	c:RUS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_tsarist }
+				remove_ideology = ideology_tsarist
+			}
+		}
+	}
 	if = {
 		limit = {
 			c:RUS ?= {

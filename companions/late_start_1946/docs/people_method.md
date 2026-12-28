@@ -40,7 +40,8 @@ One row a person: `tag,first,last,roles,born,female,culture,religion,interest_gr
    Anyone under 16 takes the ideology `child` and the trait `trait_child`, which the game exchanges at 16.
 6. `culture`, `religion`, `ideology` and `traits` use the game's names without prefix (`liberal_leader`,
    `communist_leader`, `vanguardist`, `moderate`, `market_liberal`, `reformer`, `state_socialist` and so on). An empty religion is
-   the culture's own, and an empty ideology is `moderate`. One to three traits, separated by `;`, among them at most one
+   the culture's own, and an empty ideology is `moderate`. `communist_leader` is against single-party rule: the leaders of a party
+   that ruled alone are `vanguardist` (`nations_method.md`, "Communist parties in power"). One to three traits, separated by `;`, among them at most one
    of each skill.
 7. Only people alive on that day, in the post they held that day. Those jailed or in exile are left out.
 8. Names in plain English spelling with their accents. The first name can hold a title (`King`, `Sir Alan`).
