@@ -252,7 +252,7 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 
 ## The pace of decolonization (2026-12-19, proposal Decolonization 1)
 
-`decolonization.md` § The Pace of Decolonization: Planned Full Decolonization in stages, a collapse's declarations with no Fight, declarations during the lockout, no fall with no territory left.
+`decolonization.md` § The Pace of Decolonization: Planned Full Decolonization in stages, a collapse's declarations, declarations during the lockout, no fall with no territory left.
 
 ### Checks
 

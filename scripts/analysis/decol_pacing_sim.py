@@ -8,11 +8,11 @@ Decolonization, each collapse freed 0 to 2 territories, and an entry with no col
 
 - Planned Full Decolonization releases one territory every decol_planned_stage_days, the least loyal first, and the AI
   weighs it below a single release when it is a great power (here: off unless --planned-at is given).
-- A collapse frees up to decol_wave_size territories, those under the most pressure first, 60 days apart, and its
-  declarations offer no Fight. A territory that declared, or was won back, in the last ten years is still passed over
-  (decol_declared, Order Restored's promise).
-- Since 2026-12-28 it then goes on, a territory every decol_wave_more_days with Fight open again, for as long as the
-  bar would still fall. The programmes have stopped with the entry, so their part (--programmes) no longer counts.
+- A collapse frees up to decol_wave_size territories, those under the most pressure first, 60 days apart. A
+  territory that declared, or was won back, in the last ten years is still passed over (decol_declared, Order
+  Restored's promise). Its declarations offered no Fight until 2026-12-28; they do now.
+- Since 2026-12-28 it then goes on, a territory every decol_wave_more_days, for as long as the bar would still
+  fall. The programmes have stopped with the entry, so their part (--programmes) no longer counts.
 - During the ten-year lockout a severely unaccepted territory may declare, at most once in
   decol_lockout_declaration_days.
 - An entry with no territory left doesn't fall (the bar's floor is 0 then).
@@ -20,7 +20,7 @@ Decolonization, each collapse freed 0 to 2 territories, and an entry with no col
 The bar falls at the monthly cap while the empire holds territories (a pressed empire: the saves' Britain collapsed
 every 12.9 years like clockwork). Below 40, the pool may roll a declaration (decolonization_events.70) at most once in
 two years. A declaration is answered as the AI's weights at .70 give: concede, negotiate or home rule free the
-territory; Fight (not in a wave) is a war that the rebels win half the time. The figures are read from the script
+territory; Fight is a war that the rebels win half the time. The limit of three wars at once is left out. The figures are read from the script
 (common/script_values/decol_pacing_values.txt and the others named below) where the script holds them.
 
 With --share the bar isn't pressed all the way down but moves by its own terms (owner, 2026-12-28): the prestige term
@@ -67,13 +67,13 @@ class Params:
     # The pool's monthly chance of a declaration below 40 (weight 20, 40 below 20, over the pool's ~1,185 total).
     pool_chance: float = 20 / 1185
     pool_chance_crumbling: float = 40 / 1205
-    # The AI's chance to fight a declaration outside a wave (.70's weights for a great power with strong Armed Forces
+    # The AI's chance to fight a declaration (.70's weights for a great power with strong Armed Forces
     # and no voting law: fight 1+4+3+2 = 10 against concede 4+3 (condemned once), negotiate 3, home rule 2+2;
     # about 0.4), and the rebels' chance to win such a war.
     fight_chance: float = 0.4
     rebels_win: float = 0.5
-    # The old rules, for comparison (--before): the wave's declarations offered Fight, the lockout held no
-    # declarations, Planned Full Decolonization freed everything on one day.
+    # The old rules, for comparison (--before): the lockout held no declarations,
+    # Planned Full Decolonization freed everything on one day.
     before: bool = False
     # The bar's own terms, with `share` given (None: pressed, the bar falls at the cap).
     share: float | None = None  # colonial_prestige_share
@@ -146,10 +146,7 @@ def run(p: Params, territories: int, pressured: int, rng: random.Random, horizon
         held.remove(tid)
         freed_days.append(day)
 
-    def answer_declaration(tid: int, in_wave: bool) -> None:
-        if in_wave and not p.before:
-            free(tid)
-            return
+    def answer_declaration(tid: int) -> None:
         if rng.random() < p.fight_chance:
             declared_recently[tid] = day
             if rng.random() < p.rebels_win:
@@ -173,13 +170,13 @@ def run(p: Params, territories: int, pressured: int, rng: random.Random, horizon
             wave_days.pop(0)
             candidates = [t for t in held if day - declared_recently.get(t, -10**9) >= 3650]
             if candidates:
-                answer_declaration(candidates[0], in_wave=True)
+                answer_declaration(candidates[0])
             if not wave_days and not p.before:
                 more_next = day + p.wave_more_days
         if more_next is not None and day >= more_next:
             candidates = [t for t in held if day - declared_recently.get(t, -10**9) >= 3650]
             if candidates and not entry and p.wave_goes_on(sum(t in pressured_ids for t in held)):
-                answer_declaration(candidates[0], in_wave=False)
+                answer_declaration(candidates[0])
                 more_next = day + p.wave_more_days
             else:
                 more_next = None
@@ -201,7 +198,7 @@ def run(p: Params, territories: int, pressured: int, rng: random.Random, horizon
                        and day - declared_recently.get(t, -10**9) >= 3650]
                 if can and rng.random() < chance:
                     next_declaration = day + p.pool_spacing_days
-                    answer_declaration(can[0], in_wave=False)
+                    answer_declaration(can[0])
         else:
             if day >= lockout_until:
                 entry = True
@@ -211,7 +208,7 @@ def run(p: Params, territories: int, pressured: int, rng: random.Random, horizon
                        and day - declared_recently.get(t, -10**9) >= 3650]
                 if can:
                     next_declaration = day + p.lockout_spacing_days
-                    answer_declaration(can[0], in_wave=False)
+                    answer_declaration(can[0])
         day += 30
 
     per_day: dict[int, int] = {}
