@@ -84,6 +84,7 @@ class PaletteTest(unittest.TestCase):
             "buttons/default_button_bg": (114, 38), "tabs/tab_button_1": (240, 44),
             "tabs/tab_button_vertical": (808, 48), "backgrounds/popup_bg_frame": (1600, 600),
             "backgrounds/top_header_frame": (1140, 212), "main_hud/sidebar_skin_bg_3": (100, 460),
+            "main_hud/sidebar_skin_bg_5": (100, 256), "main_hud/te_systems_window_strip": (100, 108),
             "main_hud/lens_toolbar_bg": (920, 160), "main_hud/speedometer_bg": (328, 144),
             "main_hud/speedometer_current_speed": (1100, 256), "main_hud/speedometer_pointer": (800, 200),
             "main_hud/play_button": (210, 54), "main_hud/pause_icon": (74, 66),
@@ -100,7 +101,12 @@ class WiringTest(unittest.TestCase):
             self.skipTest("needs Pillow and numpy")
         vanilla = {line.split("\t")[0] for line in
                    (REPO / "docs/engine/vanilla_asset_paths.txt").read_text(encoding="utf-8").splitlines()}
-        for name, _ in drawn():
+        # The one exception is ours: the piece behind the Timeline Extended button.
+        names = [name for name, _ in drawn()]
+        names.remove(themes.LAUNCHER_STRIP)
+        launcher = (REPO / "gui/te_systems_window.gui").read_text(encoding="utf-8-sig")
+        self.assertIn(f'texture = "gfx/interface/{themes.LAUNCHER_STRIP}.dds"', launcher)
+        for name in names:
             self.assertIn(f"gfx/interface/{name}.dds", vanilla)
 
     def test_no_theme_needs_a_dlc(self):
@@ -125,6 +131,11 @@ class WiringTest(unittest.TestCase):
         import gen_loading_screens as screens
         picked = {f"te_load_{name}.dds" for name, scene in screens.SCENES.items() if scene[2] is not None}
         self.assertEqual({p.name for p in (REPO / "gfx/loadingscreens").glob("*")}, picked)
+
+    @unittest.skipUnless((REPO / "gfx/skins").is_dir(), "checkout has no gfx/")
+    def test_every_theme_backs_the_timeline_extended_button(self):
+        for folder in ("interface", *(f"skins/{skin}" for skin in re.findall(r'ui_skin = "(\w+)"', SCRIPT))):
+            self.assertTrue((REPO / "gfx" / folder / "main_hud/te_systems_window_strip.dds").is_file(), folder)
 
     @unittest.skipUnless((REPO / "gfx/skins").is_dir(), "checkout has no gfx/")
     def test_files_named_by_the_script_exist(self):
