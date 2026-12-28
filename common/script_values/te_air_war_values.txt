@@ -112,28 +112,29 @@ te_aw_effectiveness = {
 }
 
 # ---- Roles. SCOPE: country ----
-# The order in force, in thirds of the wings that bomb: 0 to 3.
-te_aw_effort_max = 3
-te_aw_effort_now = {
-	value = 1
+# The percentage of the wings that is to bomb, in steps of 5.
+te_aw_share_start = 35
+te_aw_share_floor = 5
+te_aw_share_now = {
+	value = te_aw_share_start
 	if = {
-		limit = { has_variable = te_aw_effort }
-		value = var:te_aw_effort
+		limit = { has_variable = te_aw_share }
+		value = var:te_aw_share
 	}
 }
-# A country that is bombing keeps a third of its wings at it; the order to stop is
+# A country that is bombing keeps some of its wings at it; the order to stop is
 # Home Defense.
-te_aw_effort_least = {
+te_aw_share_least = {
 	value = 0
 	if = {
 		limit = { te_aw_is_bombing = yes }
-		value = 1
+		value = te_aw_share_floor
 	}
 }
 te_aw_bombers_wanted = {
 	value = te_aw_wings_now
-	multiply = te_aw_effort_now
-	divide = te_aw_effort_max
+	multiply = te_aw_share_now
+	divide = 100
 }
 # How many wings change role in a month: a twelfth, or all of them under Multirole.
 te_aw_role_step = {
@@ -366,6 +367,33 @@ te_aw_room_3 = {
 	subtract = te_aw_city_now
 }
 te_aw_room_min = 0.001
+# The same for the forecast, after what its earlier rounds did.
+te_aw_next_done = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nd }
+		value = var:te_aw_nd
+	}
+}
+te_aw_next_wings = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nw }
+		value = var:te_aw_nw
+	}
+}
+te_aw_next_room_1 = {
+	value = te_aw_room_1
+	subtract = te_aw_next_done
+}
+te_aw_next_room_2 = {
+	value = te_aw_room_2
+	subtract = te_aw_next_done
+}
+te_aw_next_room_3 = {
+	value = te_aw_room_3
+	subtract = te_aw_next_done
+}
 # The share of the state's people a hit on its cities kills: 0.6% at 1.
 te_aw_deaths_full = 0.006
 te_aw_shelter_mult = 0.5
@@ -559,19 +587,13 @@ te_aw_plan_stored = {
 		value = var:te_aw_plan
 	}
 }
-te_aw_through_stored = {
-	value = 0
-	if = {
-		limit = { has_variable = te_aw_through }
-		value = var:te_aw_through
-	}
-}
-# Under infamy's decay of 5 a year even at full effort, so bombing cities can
-# hold a country's infamy up but never make it infamous by itself.
-te_aw_infamy_per_effort = 0.13
+# A month's, with every wing bombing. Under infamy's decay of 5 a year, so bombing
+# cities can hold a country's infamy up but never make it infamous by itself.
+te_aw_infamy_full = 0.39
 te_aw_cities_infamy = {
-	value = te_aw_effort_now
-	multiply = te_aw_infamy_per_effort
+	value = te_aw_share_now
+	divide = 100
+	multiply = te_aw_infamy_full
 }
 te_aw_un_points = 2
 
@@ -618,22 +640,11 @@ te_aw_effectiveness_shown = {
 	value = te_aw_effectiveness
 	multiply = 100
 }
-te_aw_supply_shown = {
-	value = te_aw_supply_share
-	multiply = 100
-}
 te_aw_lost_shown = {
 	value = 0
 	if = {
 		limit = { has_variable = te_aw_lost }
 		value = var:te_aw_lost
-	}
-}
-te_aw_enemy_defense_now = {
-	value = 0
-	if = {
-		limit = { has_variable = te_aw_enemy }
-		value = var:te_aw_enemy.te_aw_defense_now
 	}
 }
 te_aw_dead_shown = {
@@ -650,24 +661,6 @@ te_aw_crew_dead_shown = {
 		value = var:te_aw_crew_dead
 	}
 }
-te_aw_through_shown = {
-	value = te_aw_through_stored
-	multiply = 100
-}
-te_aw_met_shown = {
-	value = 0
-	if = {
-		limit = { has_variable = te_aw_met }
-		value = var:te_aw_met
-	}
-}
-te_aw_hits_shown = {
-	value = 0
-	if = {
-		limit = { has_variable = te_aw_hits }
-		value = var:te_aw_hits
-	}
-}
 te_aw_next_count_shown = {
 	value = 0
 	if = {
@@ -675,112 +668,447 @@ te_aw_next_count_shown = {
 		value = var:te_aw_next_count
 	}
 }
-te_aw_next_damage_shown = {
-	value = 0
-	if = {
-		limit = { has_variable = te_aw_next_damage }
-		value = var:te_aw_next_damage
-	}
-	multiply = 100
-}
-te_aw_terror_shown = {
-	value = 0
-	if = {
-		limit = { has_variable = te_aw_terror }
-		value = var:te_aw_terror
-	}
-	multiply = 100
-}
-# The share that would get through with a third, two thirds or all of the wings
-# bombing, against the defense the enemy has today.
-te_aw_through_at_1 = {
-	value = te_aw_wings_now
-	multiply = te_aw_effectiveness
-	multiply = 1
-	divide = te_aw_effort_max
-	divide = {
-		value = te_aw_wings_now
-		multiply = te_aw_effectiveness
-		multiply = 1
-		divide = te_aw_effort_max
-		add = te_aw_enemy_defense_now
-		min = 0.01
-	}
-	multiply = 100
-	max = 100
-}
-te_aw_through_at_2 = {
-	value = te_aw_wings_now
-	multiply = te_aw_effectiveness
-	multiply = 2
-	divide = te_aw_effort_max
-	divide = {
-		value = te_aw_wings_now
-		multiply = te_aw_effectiveness
-		multiply = 2
-		divide = te_aw_effort_max
-		add = te_aw_enemy_defense_now
-		min = 0.01
-	}
-	multiply = 100
-	max = 100
-}
-te_aw_through_at_3 = {
-	value = te_aw_wings_now
-	multiply = te_aw_effectiveness
-	multiply = 3
-	divide = te_aw_effort_max
-	divide = {
-		value = te_aw_wings_now
-		multiply = te_aw_effectiveness
-		multiply = 3
-		divide = te_aw_effort_max
-		add = te_aw_enemy_defense_now
-		min = 0.01
-	}
-	multiply = 100
-	max = 100
-}
-# Control of the air: our wings over ours and those of the enemy we face, the one
-# we bomb or else the one that bombs or threatens us. 50 when even.
+# Its wings by their worth.
 te_aw_force_now = {
 	value = te_aw_wings_now
 	multiply = te_aw_effectiveness
 }
-te_aw_foe_force = {
+
+# ---- The panel (gui/journal_entry_widgets/te_air_war_widget.gui). SCOPE: country ----
+# The rows its lists of states show.
+te_aw_rows_max = 10
+# What te_aw_note_panel and te_aw_forecast store, and what follows from it.
+te_aw_p_levels_now = {
 	value = 0
 	if = {
-		limit = { has_variable = te_aw_enemy }
-		value = var:te_aw_enemy.te_aw_force_now
+		limit = { has_variable = te_aw_p_levels }
+		value = var:te_aw_p_levels
 	}
-	else_if = {
+}
+te_aw_p_supply_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_p_supply }
+		value = var:te_aw_p_supply
+	}
+	multiply = 100
+}
+te_aw_p_ground_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_p_ground }
+		value = var:te_aw_p_ground
+	}
+}
+te_aw_p_ally_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_p_ally }
+		value = var:te_aw_p_ally
+	}
+}
+te_aw_p_foe_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_p_foe }
+		value = var:te_aw_p_foe
+	}
+}
+te_aw_p_hurt_count = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_p_hurt_n }
+		value = var:te_aw_p_hurt_n
+	}
+}
+te_aw_retrain_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_retrain_m }
+		value = var:te_aw_retrain_m
+	}
+}
+te_aw_p_hurt_more = {
+	value = te_aw_p_hurt_count
+	subtract = te_aw_rows_max
+	min = 0
+}
+te_aw_next_more = {
+	value = te_aw_next_count_shown
+	subtract = te_aw_rows_max
+	min = 0
+}
+te_aw_p_home = {
+	value = te_aw_home_points
+	add = te_aw_p_ground_now
+	add = te_aw_p_ally_now
+}
+te_aw_p_radar = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = radar }
+		value = te_aw_radar_mult
+		subtract = 1
+		multiply = te_aw_p_home
+	}
+}
+te_aw_p_defense = {
+	value = te_aw_p_home
+	add = te_aw_p_radar
+}
+# The bombers of the country that bombs us, or else of one that reaches us, and the
+# share of them our defense stops.
+te_aw_p_raiders = {
+	value = 0
+	if = {
 		limit = { has_variable = te_aw_by }
-		value = var:te_aw_by.te_aw_force_now
+		value = var:te_aw_by.te_aw_sent_now
 	}
 	else_if = {
 		limit = { has_variable = te_aw_threat_by }
-		value = var:te_aw_threat_by.te_aw_force_now
+		value = var:te_aw_threat_by.te_aw_sent_now
 	}
 }
-te_aw_control = {
-	value = 50
+te_aw_p_stopped = {
+	value = 0
+	if = {
+		limit = { te_aw_p_raiders > 0 }
+		value = te_aw_p_defense
+		divide = {
+			value = te_aw_p_defense
+			add = te_aw_p_raiders
+			min = 0.01
+		}
+		multiply = 100
+	}
+}
+te_aw_p_bombed = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_by }
+		value = 1
+	}
+}
+# 0 at peace, 1 at war with no enemy in reach, 2 with one it can bomb.
+te_aw_p_state = {
+	value = 0
+	if = {
+		limit = { te_aw_can_bomb = yes }
+		value = 2
+	}
+	else_if = {
+		limit = { is_at_war = yes }
+		value = 1
+	}
+}
+te_aw_p_target = {
+	value = 0
+	if = {
+		limit = { te_aw_is_bombing = yes }
+		value = var:te_aw_target
+	}
+}
+te_aw_p_multirole = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_multirole }
+		value = 1
+	}
+}
+# The extra goods of Multirole wings.
+te_aw_p_multi_goods = {
+	value = 40
+	if = {
+		limit = { has_technology_researched = jet_engine_technology }
+		value = 15
+	}
+}
+te_aw_p_stray = {
+	value = te_aw_stray
+	multiply = 100
+}
+te_aw_p_tech_shown = {
+	value = te_aw_tech_now
+	multiply = 100
+}
+te_aw_p_tech_target = {
+	value = te_aw_tech_target
+	multiply = 100
+}
+te_aw_p_other = {
+	value = te_aw_effectiveness_shown
+	subtract = te_aw_p_tech_shown
+	subtract = 100
+}
+# Our wings as three layers of one bar, in percent of the levels.
+te_aw_p_bar_1 = {
+	value = te_aw_bomber_wings
+	multiply = 100
+	divide = {
+		value = te_aw_p_levels_now
+		min = 1
+	}
+	max = 100
+}
+te_aw_p_bar_2 = {
+	value = te_aw_wings_now
+	multiply = 100
+	divide = {
+		value = te_aw_p_levels_now
+		min = 1
+	}
+	max = 100
+}
+te_aw_p_bar_3 = {
+	value = te_aw_wings_now
+	add = te_aw_forming_now
+	multiply = 100
+	divide = {
+		value = te_aw_p_levels_now
+		min = 1
+	}
+	max = 100
+}
+# The table under Wings That Bomb: the setting, and 25 points either side of it, once
+# the wings have changed role. Bombers through and wings lost a month are against the
+# enemy's defense as of the month.
+te_aw_share_lo = {
+	value = te_aw_share_now
+	subtract = 25
+	min = te_aw_share_least
+}
+te_aw_share_hi = {
+	value = te_aw_share_now
+	add = 25
+	max = 100
+}
+te_aw_p_sent_lo = {
+	value = te_aw_force_now
+	multiply = te_aw_share_lo
+	divide = 100
+}
+te_aw_p_through_lo = {
+	value = te_aw_p_sent_lo
+	multiply = 100
+	divide = {
+		value = te_aw_p_sent_lo
+		add = te_aw_p_foe_now
+		min = 0.01
+	}
+	max = 100
+}
+te_aw_p_lost_lo = {
+	value = te_aw_p_foe_now
+	divide = {
+		value = te_aw_p_sent_lo
+		min = 0.01
+	}
+	multiply = te_aw_loss_ratio
+	add = te_aw_loss_floor
+	max = te_aw_loss_max
+	multiply = te_aw_wings_now
+	multiply = te_aw_share_lo
+	divide = 100
+}
+te_aw_p_defense_lo = {
+	value = 100
+	subtract = te_aw_share_lo
+	divide = 100
+	multiply = te_aw_force_now
+	multiply = te_aw_wing_defense
+	add = te_aw_p_ground_now
+	add = te_aw_p_ally_now
+	if = {
+		limit = { has_technology_researched = radar }
+		multiply = te_aw_radar_mult
+	}
+}
+te_aw_p_sent_mid = {
+	value = te_aw_force_now
+	multiply = te_aw_share_now
+	divide = 100
+}
+te_aw_p_through_mid = {
+	value = te_aw_p_sent_mid
+	multiply = 100
+	divide = {
+		value = te_aw_p_sent_mid
+		add = te_aw_p_foe_now
+		min = 0.01
+	}
+	max = 100
+}
+te_aw_p_lost_mid = {
+	value = te_aw_p_foe_now
+	divide = {
+		value = te_aw_p_sent_mid
+		min = 0.01
+	}
+	multiply = te_aw_loss_ratio
+	add = te_aw_loss_floor
+	max = te_aw_loss_max
+	multiply = te_aw_wings_now
+	multiply = te_aw_share_now
+	divide = 100
+}
+te_aw_p_defense_mid = {
+	value = 100
+	subtract = te_aw_share_now
+	divide = 100
+	multiply = te_aw_force_now
+	multiply = te_aw_wing_defense
+	add = te_aw_p_ground_now
+	add = te_aw_p_ally_now
+	if = {
+		limit = { has_technology_researched = radar }
+		multiply = te_aw_radar_mult
+	}
+}
+te_aw_p_sent_hi = {
+	value = te_aw_force_now
+	multiply = te_aw_share_hi
+	divide = 100
+}
+te_aw_p_through_hi = {
+	value = te_aw_p_sent_hi
+	multiply = 100
+	divide = {
+		value = te_aw_p_sent_hi
+		add = te_aw_p_foe_now
+		min = 0.01
+	}
+	max = 100
+}
+te_aw_p_lost_hi = {
+	value = te_aw_p_foe_now
+	divide = {
+		value = te_aw_p_sent_hi
+		min = 0.01
+	}
+	multiply = te_aw_loss_ratio
+	add = te_aw_loss_floor
+	max = te_aw_loss_max
+	multiply = te_aw_wings_now
+	multiply = te_aw_share_hi
+	divide = 100
+}
+te_aw_p_defense_hi = {
+	value = 100
+	subtract = te_aw_share_hi
+	divide = 100
+	multiply = te_aw_force_now
+	multiply = te_aw_wing_defense
+	add = te_aw_p_ground_now
+	add = te_aw_p_ally_now
+	if = {
+		limit = { has_technology_researched = radar }
+		multiply = te_aw_radar_mult
+	}
+}
+
+# A row of the panel. SCOPE: state
+te_aw_row_before = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nb }
+		value = var:te_aw_nb
+	}
+	multiply = 100
+}
+te_aw_row_adds = {
+	value = te_aw_next_done
+	multiply = 100
+}
+te_aw_row_after = {
+	value = te_aw_row_before
+	add = te_aw_row_adds
+}
+te_aw_row_most = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nm }
+		value = var:te_aw_nm
+	}
+	multiply = 100
+}
+te_aw_row_full = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nf }
+		value = var:te_aw_nf
+	}
+}
+te_aw_row_reach = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_seen }
+		value = var:te_aw_seen
+	}
+	multiply = 100
+}
+te_aw_row_worst = {
+	value = te_aw_damage_max
+	multiply = 100
+}
+# Which of the three is the worst: 1 industry, 2 railways, 3 cities.
+te_aw_row_kind = {
+	value = 1
+	if = {
+		limit = { te_aw_rail_now > te_aw_ind_now }
+		value = 2
+	}
 	if = {
 		limit = {
-			OR = {
-				te_aw_foe_force > 0
-				te_aw_force_now > 0
-			}
+			te_aw_city_now > te_aw_ind_now
+			te_aw_city_now > te_aw_rail_now
 		}
-		value = te_aw_force_now
-		multiply = 100
-		divide = {
-			value = te_aw_foe_force
-			add = te_aw_force_now
-			min = 0.1
-		}
+		value = 3
 	}
-	min = 0
+}
+# What the damage does now, by the modifiers' own figures.
+te_aw_row_output = {
+	value = te_aw_ind_now
+	multiply = 50
+}
+te_aw_row_infra = {
+	value = te_aw_rail_now
+	multiply = 60
+}
+te_aw_row_taxes = {
+	value = te_aw_city_now
+	multiply = 25
+}
+te_aw_row_sol = {
+	value = te_aw_city_now
+	multiply = 4
+}
+te_aw_row_levels = {
+	value = te_aw_crew_weight
+}
+te_aw_row_supply = {
+	value = modifier:state_te_aw_base_add
+	divide = {
+		value = te_aw_crew_weight
+		min = 1
+	}
+	multiply = 100
 	max = 100
+}
+# 1 oil, 2 hydrogen, 3 microfusion, 4 antimatter.
+te_aw_row_fuel = {
+	value = 1
+	if = {
+		limit = { te_aw_burns = { FUEL = hydrogen } }
+		value = 2
+	}
+	else_if = {
+		limit = { te_aw_burns = { FUEL = microfusion } }
+		value = 3
+	}
+	else_if = {
+		limit = { te_aw_burns = { FUEL = antimatter } }
+		value = 4
+	}
 }
 
 # ---- The AI. SCOPE: country ----
@@ -789,14 +1117,14 @@ te_aw_ai_outnumbered = {
 	multiply = 1.5
 }
 te_aw_ai_through_min = 0.2
-# What two thirds of its wings would get through, so that a force at home isn't
+# What 65% of its wings would get through, so that a force at home isn't
 # judged by the bombers it has turned into interceptors. scope:te_aw_e the enemy.
 te_aw_ai_through = {
 	value = te_aw_force_now
-	multiply = 0.667
+	multiply = 0.65
 	divide = {
 		value = te_aw_force_now
-		multiply = 0.667
+		multiply = 0.65
 		add = scope:te_aw_e.te_aw_defense_now
 		min = 0.01
 	}

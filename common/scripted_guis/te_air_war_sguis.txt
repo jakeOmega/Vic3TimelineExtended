@@ -1,0 +1,239 @@
+﻿# Strategic air war: the panel's controls (gui/journal_entry_widgets/te_air_war_widget.gui;
+# docs/systems/mod_systems/air_war.md). A player's alone: the AI's orders are given in its month (te_aw_ai_choose,
+# te_aw_ai_peace). Each order that changes the next raid has it worked out afresh by the hidden te_aw.3, since a
+# button's hover walks its effect every frame.
+
+te_aw_home_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_in_reach_tt
+			te_aw_can_bomb = yes
+		}
+		custom_tooltip = {
+			text = te_aw_other_order_tt
+			te_aw_is_bombing = yes
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_home_button_tt
+		hidden_effect = {
+			te_aw_order = { KIND = 0 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_industry_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_in_reach_tt
+			te_aw_can_bomb = yes
+		}
+		custom_tooltip = {
+			text = te_aw_other_order_tt
+			NOT = { te_aw_aims_at = { KIND = 1 } }
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_industry_button_tt
+		hidden_effect = {
+			te_aw_order = { KIND = 1 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_rail_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_in_reach_tt
+			te_aw_can_bomb = yes
+		}
+		custom_tooltip = {
+			text = te_aw_other_order_tt
+			NOT = { te_aw_aims_at = { KIND = 2 } }
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_rail_button_tt
+		hidden_effect = {
+			te_aw_order = { KIND = 2 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_cities_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_in_reach_tt
+			te_aw_can_bomb = yes
+		}
+		custom_tooltip = {
+			text = te_aw_other_order_tt
+			NOT = { te_aw_aims_at = { KIND = 3 } }
+		}
+		custom_tooltip = {
+			text = te_aw_cities_allowed_tt
+			te_aw_cities_forbidden = no
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_cities_button_tt
+		hidden_effect = {
+			te_aw_order = { KIND = 3 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+# The share of wings that bomb. Shift takes the larger step; the limits stop either.
+te_aw_less_5_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_share_least_tt
+			te_aw_share_now > te_aw_share_least
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_less_button_tt
+		hidden_effect = { te_aw_move_share = { MORE = 0 LESS = 5 } }
+	}
+}
+
+te_aw_less_25_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_share_least_tt
+			te_aw_share_now > te_aw_share_least
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_less_button_tt
+		hidden_effect = { te_aw_move_share = { MORE = 0 LESS = 25 } }
+	}
+}
+
+te_aw_more_5_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_share_most_tt
+			te_aw_share_now < 100
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_more_button_tt
+		hidden_effect = { te_aw_move_share = { MORE = 5 LESS = 0 } }
+	}
+}
+
+te_aw_more_25_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_share_most_tt
+			te_aw_share_now < 100
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_more_button_tt
+		hidden_effect = { te_aw_move_share = { MORE = 25 LESS = 0 } }
+	}
+}
+
+te_aw_next_enemy_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_other_enemy_tt
+			te_aw_has_other_enemy = yes
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_next_enemy_button_tt
+		hidden_effect = {
+			te_aw_next_enemy = yes
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_specialized_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_has_bases_tt
+			te_aw_has_bases = yes
+		}
+		custom_tooltip = {
+			text = te_aw_other_doctrine_tt
+			has_variable = te_aw_multirole
+		}
+		custom_tooltip = {
+			text = te_aw_not_retraining_tt
+			NOT = { has_variable = te_aw_retraining }
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_doctrine_specialized_tt
+		hidden_effect = { te_aw_change_doctrine = yes }
+	}
+}
+
+te_aw_multirole_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_has_bases_tt
+			te_aw_has_bases = yes
+		}
+		custom_tooltip = {
+			text = te_aw_other_doctrine_tt
+			NOT = { has_variable = te_aw_multirole }
+		}
+		custom_tooltip = {
+			text = te_aw_not_retraining_tt
+			NOT = { has_variable = te_aw_retraining }
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_doctrine_multirole_tt
+		hidden_effect = { te_aw_change_doctrine = yes }
+	}
+}
+
+# Whether the country has an Air Base, live: without one the panel says how to get its first wing.
+te_aw_has_bases_sgui = {
+	scope = country
+	is_shown = { te_aw_has_bases = yes }
+	ai_is_valid = { always = no }
+}

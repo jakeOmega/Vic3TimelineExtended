@@ -16,7 +16,7 @@ Logged once a game to `debug.log`.
 1. **The bill reaches the market.** With OK logged, read an Air Base's goods while its wing forms (about 40 aeroplanes a
    week at full staff), when it stands by (4), and when it raids (27 ammunition, 29 oil). The modifier can sit on the
    building without changing what it buys.
-2. **A shortage slows a base.** With aeroplanes short in the market, the entry's supply line appears and wings form more
+2. **A shortage slows a base.** With aeroplanes short in the market, the panel's Supplied falls under 100% and wings form more
    slowly. If it never does, `state_te_aw_base_add` doesn't follow goods shortages.
 3. **Reach across water.** As Britain at war with Germany alone, before jets: which German states can be hit. None means
    `has_strategic_adjacency` doesn't count a sea, and Britain needs an ally on the continent.
@@ -28,4 +28,6 @@ Logged once a game to `debug.log`.
 6. **Speed.** Month ticks in a world war with most great powers bombing, against the same save with the rule off.
 7. **The dead.** The entry's count of aircrew rises by about 300 a lost wing, and soldiers and officers in the Air Base
    states fall by about as many.
-8. **A lost state.** A state with bases ceded in a peace takes its wings from the count at the next month.
+8. **The forecast.** Next Raid's After figures against the enemy states' damage on the map just after the next raid. They
+   should match, less what a change of technology or defense in that month did.
+9. **A lost state.** A state with bases ceded in a peace takes its wings from the count at the next month.

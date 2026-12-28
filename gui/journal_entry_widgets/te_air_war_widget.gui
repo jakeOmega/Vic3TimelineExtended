@@ -1,0 +1,1441 @@
+﻿### The Air War: the panel of je_te_air_war (docs/systems/mod_systems/air_war.md), behind the Strategic Air War game
+### rule. One root, mounted in custom_widget_container_1:
+###   the overview   our Air Wings, their Effectiveness, our Air Defense, and the Air Bases' supplies (a country with
+###                  no base sees its dead of the raids there)
+###   Orders         the enemy, the four orders with the one in force pressed, how many wings bomb and what 25 points
+###                  either way would change, and the two doctrines
+###   Next Raid      the states it hits, each with its wings, its damage now and after, and a line at the most it can
+###                  take; only while we bomb
+###   Our Wings, Raids on Us, This War, Air Bases
+### The entry has no scripted buttons: a player's orders are here (te_air_war_sguis.txt), and the AI's are in the monthly
+### pulse. Figures named te_aw_p_* that are stored, and the lists of states, are as old as the month (te_aw_note_panel);
+### the buttons and the settings they show are live. Plain rows are Political Violence's types (te_ct_text, te_ct_heading,
+### te_ct_figure), and the overview's boxes Banking's. Designed as a mock-up first (air_war.md has the link).
+
+types te_aw_widget_types
+{
+	### A section's header: the text column's 480 and the panel's margins.
+	type te_aw_section_header = section_header_button {
+		blockoverride "layout" {
+			parentanchor = hcenter
+			size = { 520 38 }
+		}
+		blockoverride "left_text_alignment" {
+			align = left|nobaseline
+		}
+	}
+
+	### What a section holds, 480 wide.
+	type te_aw_panel = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		parentanchor = hcenter
+		spacing = 6
+		minimumsize = { 520 -1 }
+		margin = { 20 8 }
+
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.5
+		}
+	}
+
+	### One color of a bar, from its left end, over those before it. The instance gives
+	### the color and the value, 0 to 100.
+	type te_aw_bar_layer = progressbar {
+		size = { 100% 100% }
+		direction = horizontal
+		progresstexture = "gfx/interface/backgrounds/white.dds"
+		noprogresstexture = "gfx/interface/icons/generic_icons/transparent.dds"
+		skip_initial_animation = yes
+		alwaystransparent = yes
+		min = 0
+		max = 100
+	}
+
+	### A bar of such layers on a dark ground. The instance gives its size.
+	type te_aw_bar = widget {
+		parentanchor = vcenter
+
+		background = {
+			using = dark_area
+			alpha = 0.8
+		}
+		block "layers" {}
+	}
+
+	### An order: its button, or its pressed stand-in while it is in force (a disabled
+	### button would gray it: gui_review_lessons.md § "Showing which option is in force").
+	### Its icon, its name, what it does and what it costs. Four of 116 and three gaps of
+	### 5 = 479.
+	type te_aw_order_cell = widget {
+		size = { 116 126 }
+
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+			block "choice_open" {}
+
+			flowcontainer = {
+				parentanchor = center
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				icon = {
+					parentanchor = hcenter
+					size = { 44 44 }
+					block "choice_icon" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 110
+					elide = right
+					align = center|nobaseline
+					fontsize = 16
+					block "choice_name" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 110
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_1" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 110
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_2" {}
+				}
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			down = yes
+
+			block "choice_in_force" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+			flowcontainer = {
+				parentanchor = center
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				icon = {
+					parentanchor = hcenter
+					size = { 44 44 }
+					block "choice_icon" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 110
+					elide = right
+					align = center|nobaseline
+					fontsize = 16
+					block "choice_name" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 110
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_1" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 110
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_2" {}
+				}
+			}
+		}
+	}
+
+	### A doctrine, drawn the same way. Two of 236 and a gap of 8 = 480.
+	type te_aw_doctrine_cell = widget {
+		size = { 236 76 }
+
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+			block "choice_open" {}
+
+			flowcontainer = {
+				parentanchor = center
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = center|nobaseline
+					fontsize = 18
+					block "choice_name" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_1" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_2" {}
+				}
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			down = yes
+
+			block "choice_in_force" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+			flowcontainer = {
+				parentanchor = center
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = center|nobaseline
+					fontsize = 18
+					block "choice_name" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_1" {}
+				}
+				textbox = {
+					parentanchor = hcenter
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = center|nobaseline
+					fontsize = 14
+					block "choice_line_2" {}
+				}
+			}
+		}
+	}
+
+	### A row of the table under Wings That Bomb: 25 points less, the setting and 25 more.
+	### A side with nothing on it (the setting is at its limit) stays empty.
+	### 168 + 3 x 98 and three gaps of 6 = 480.
+	type te_aw_share_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+
+		te_ct_text = {
+			minimumsize = { 168 -1 }
+			maximumsize = { 168 -1 }
+			block "row_name" {}
+		}
+		widget = {
+			size = { 98 24 }
+			parentanchor = vcenter
+
+			te_ct_text = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_share_now'), Country.MakeScope.ScriptValue('te_aw_share_lo') )]"
+				parentanchor = center
+				block "row_lo" {}
+			}
+		}
+		widget = {
+			size = { 98 24 }
+			parentanchor = vcenter
+
+			te_ct_text = {
+				parentanchor = center
+				block "row_mid" {}
+			}
+		}
+		widget = {
+			size = { 98 24 }
+			parentanchor = vcenter
+
+			te_ct_text = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_share_hi'), Country.MakeScope.ScriptValue('te_aw_share_now') )]"
+				parentanchor = center
+				block "row_hi" {}
+			}
+		}
+	}
+
+	### A state of the next raid. The hosting item sets its State, and every key here reads
+	### State alone (gui_modding_guide.md gotcha #53). 142 + 44 + 160 + 110 and three gaps
+	### of 8 = 480.
+	type te_aw_raid_row = flowcontainer {
+		direction = horizontal
+		spacing = 8
+		tooltip = "te_aw_row_raid_tt"
+
+		te_ct_text = {
+			minimumsize = { 142 -1 }
+			maximumsize = { 142 -1 }
+			text = "te_aw_row_state"
+		}
+		te_ct_text = {
+			minimumsize = { 44 -1 }
+			maximumsize = { 44 -1 }
+			align = center|nobaseline
+			text = "te_aw_row_wings"
+		}
+		te_aw_bar = {
+			size = { 160 14 }
+			blockoverride "layers" {
+				te_aw_bar_layer = {
+					color = { 0.39 0.67 0.33 1 }
+					value = "[FixedPointToFloat( State.MakeScope.ScriptValue('te_aw_row_after') )]"
+				}
+				te_aw_bar_layer = {
+					color = { 0.78 0.59 0.35 1 }
+					value = "[FixedPointToFloat( State.MakeScope.ScriptValue('te_aw_row_before') )]"
+				}
+				te_pa_page_mark = {
+					size = { 100% 100% }
+					value = "[FixedPointToFloat( State.MakeScope.ScriptValue('te_aw_row_most') )]"
+					max = 100
+				}
+			}
+		}
+		te_ct_text = {
+			minimumsize = { 110 -1 }
+			maximumsize = { 110 -1 }
+			align = right|nobaseline
+			text = "te_aw_row_change"
+		}
+	}
+
+	### A state of ours that has been bombed: the kind of its worst damage, how much, and
+	### what that costs. 26 + 156 + 144 + 130 and three gaps of 8 = 480.
+	type te_aw_hurt_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+		tooltip = "te_aw_row_hurt_tt"
+
+		widget = {
+			size = { 26 26 }
+			parentanchor = vcenter
+
+			icon = {
+				visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)1' )]"
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/building_icons/building_generic_mega_factory.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)2' )]"
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/building_icons/building_generic_rail_nexus.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)3' )]"
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/goods_icons/basic_housing.dds"
+			}
+		}
+		te_ct_text = {
+			minimumsize = { 156 -1 }
+			maximumsize = { 156 -1 }
+			text = "te_aw_row_state"
+		}
+		te_aw_bar = {
+			size = { 144 14 }
+			blockoverride "layers" {
+				te_aw_bar_layer = {
+					color = { 0.73 0.29 0.29 1 }
+					value = "[FixedPointToFloat( State.MakeScope.ScriptValue('te_aw_row_worst') )]"
+				}
+			}
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)1' )]"
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			align = right|nobaseline
+			text = "te_aw_row_output_line"
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)2' )]"
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			align = right|nobaseline
+			text = "te_aw_row_infra_line"
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)3' )]"
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			align = right|nobaseline
+			text = "te_aw_row_taxes_line"
+		}
+	}
+
+	### A state with Air Bases. 190 + 60 + 130 + 76 and three gaps of 8 = 480.
+	type te_aw_base_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+
+		te_ct_text = {
+			minimumsize = { 190 -1 }
+			maximumsize = { 190 -1 }
+			text = "te_aw_row_state"
+		}
+		te_ct_text = {
+			minimumsize = { 60 -1 }
+			maximumsize = { 60 -1 }
+			align = center|nobaseline
+			text = "te_aw_row_levels_line"
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_fuel'), '(CFixedPoint)1' )]"
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			text = "te_aw_row_fuel_1"
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_fuel'), '(CFixedPoint)2' )]"
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			text = "te_aw_row_fuel_2"
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_fuel'), '(CFixedPoint)3' )]"
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			text = "te_aw_row_fuel_3"
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_fuel'), '(CFixedPoint)4' )]"
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			text = "te_aw_row_fuel_4"
+		}
+		te_ct_text = {
+			minimumsize = { 76 -1 }
+			maximumsize = { 76 -1 }
+			align = right|nobaseline
+			text = "te_aw_row_supply_line"
+		}
+	}
+
+	### Four figures of the war, two to a row.
+	type te_aw_overview = te_aw_panel {
+		parentanchor = hcenter
+		spacing = 4
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+
+			te_banking_ov_cell = {
+				tooltip = "te_aw_ov_wings_tt"
+				blockoverride "caption" {
+					text = "concept_te_aw_wing"
+				}
+				blockoverride "icons" {
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/invention_icons/bombing_aircraft.dds"
+					}
+				}
+				blockoverride "word" {
+					te_banking_ov_word = {
+						visible = "[GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						text = "te_aw_ov_wings_word"
+					}
+					te_banking_ov_word = {
+						visible = "[Not( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+						text = "te_aw_ov_wings_none"
+					}
+				}
+				blockoverride "third_line" {
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[And( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_forming_now'), '(CFixedPoint)0.05' ) )]"
+						text = "te_aw_ov_wings_forming"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[And( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_forming_now'), '(CFixedPoint)0.05' ) ) )]"
+						text = "te_aw_ov_wings_full"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[Not( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+						text = "te_aw_ov_wings_no_base"
+					}
+				}
+			}
+			te_banking_ov_cell = {
+				tooltip = "te_aw_ov_effect_tt"
+				blockoverride "caption" {
+					text = "concept_te_aw_effectiveness"
+				}
+				blockoverride "icons" {
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/invention_icons/jet_engine_technology.dds"
+					}
+				}
+				blockoverride "word" {
+					te_banking_ov_word = {
+						text = "te_aw_ov_effect_word"
+					}
+				}
+				blockoverride "third_line" {
+					te_banking_ov_word = {
+						position = { 78 46 }
+						text = "te_aw_ov_effect_tech"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+
+			te_banking_ov_cell = {
+				tooltip = "te_aw_ov_defense_tt"
+				blockoverride "caption" {
+					text = "te_aw_ov_defense_label"
+				}
+				blockoverride "icons" {
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/invention_icons/radar.dds"
+					}
+				}
+				blockoverride "word" {
+					te_banking_ov_word = {
+						text = "te_aw_ov_defense_word"
+					}
+				}
+				blockoverride "third_line" {
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_raiders'), '(CFixedPoint)0' )]"
+						text = "te_aw_ov_defense_stops"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_raiders'), '(CFixedPoint)0' ) )]"
+						text = "te_aw_ov_defense_wings"
+					}
+				}
+			}
+			te_banking_ov_cell = {
+				visible = "[GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				tooltip = "te_aw_ov_supply_tt"
+				blockoverride "caption" {
+					text = "te_aw_ov_supply_label"
+				}
+				blockoverride "icons" {
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/invention_icons/supply_chain_management.dds"
+					}
+				}
+				blockoverride "word" {
+					te_banking_ov_word = {
+						text = "te_aw_ov_supply_word"
+					}
+				}
+				blockoverride "third_line" {
+					te_banking_ov_word = {
+						position = { 78 46 }
+						text = "te_aw_ov_supply_cost"
+					}
+				}
+			}
+			te_banking_ov_cell = {
+				visible = "[Not( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+				tooltip = "te_aw_ov_dead_tt"
+				blockoverride "caption" {
+					text = "te_aw_ov_dead_label"
+				}
+				blockoverride "icons" {
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/icons/goods_icons/basic_housing.dds"
+					}
+				}
+				blockoverride "word" {
+					te_banking_ov_word = {
+						text = "te_aw_ov_dead_word"
+					}
+				}
+				blockoverride "third_line" {
+					te_banking_ov_word = {
+						position = { 78 46 }
+						text = "te_aw_ov_dead_war"
+					}
+				}
+			}
+		}
+	}
+
+	### The orders: whom and what we bomb, how many wings do it, and the doctrine.
+	type te_aw_orders = flowcontainer {
+		parentanchor = hcenter
+		direction = vertical
+		ignoreinvisible = yes
+
+		te_aw_section_header = {
+			blockoverride "left_text" {
+				text = "te_aw_section_orders"
+				using = elide_fontsize_min
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_aw_orders_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_aw_orders_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not( GetVariableSystem.Exists('te_aw_orders_closed') )]"
+			}
+		}
+		te_aw_panel = {
+			visible = "[Not( GetVariableSystem.Exists('te_aw_orders_closed') )]"
+
+			te_ct_text = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)0' )]"
+				text = "te_aw_status_peace"
+			}
+			te_ct_text = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)1' )]"
+				tooltip = "te_aw_status_no_reach_tt"
+				text = "te_aw_status_no_reach"
+			}
+			### Whom we bomb. 210 + 146 + 108 and two gaps of 8 = 480.
+			flowcontainer = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' )]"
+				direction = horizontal
+				spacing = 8
+
+				te_ct_text = {
+					minimumsize = { 210 -1 }
+					maximumsize = { 210 -1 }
+					text = "te_aw_enemy_name"
+				}
+				te_ct_text = {
+					minimumsize = { 146 -1 }
+					maximumsize = { 146 -1 }
+					align = right|nobaseline
+					tooltip = "te_aw_enemy_defense_tt"
+					text = "te_aw_enemy_defense"
+				}
+				button = {
+					using = default_button_action
+					size = { 108 32 }
+					parentanchor = vcenter
+					datacontext = "[GetScriptedGui('te_aw_next_enemy_sgui')]"
+					enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+
+					textbox = {
+						parentanchor = center
+						align = center|nobaseline
+						autoresize = yes
+						max_width = 100
+						elide = right
+						fontsize = 17
+						text = "te_aw_next_enemy"
+					}
+				}
+			}
+			flowcontainer = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' )]"
+				direction = horizontal
+				spacing = 5
+
+				te_aw_order_cell = {
+					datacontext = "[GetScriptedGui('te_aw_home_sgui')]"
+					blockoverride "choice_open" {
+						visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)0' ) )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+					}
+					blockoverride "choice_in_force" {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)0' )]"
+						tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					}
+					blockoverride "choice_icon" {
+						texture = "gfx/interface/icons/invention_icons/radar.dds"
+					}
+					blockoverride "choice_name" {
+						text = "te_aw_order_home"
+					}
+					blockoverride "choice_line_1" {
+						text = "te_aw_order_home_does"
+					}
+				}
+				te_aw_order_cell = {
+					datacontext = "[GetScriptedGui('te_aw_industry_sgui')]"
+					blockoverride "choice_open" {
+						visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)1' ) )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+					}
+					blockoverride "choice_in_force" {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)1' )]"
+						tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					}
+					blockoverride "choice_icon" {
+						texture = "gfx/interface/icons/building_icons/building_generic_mega_factory.dds"
+					}
+					blockoverride "choice_name" {
+						text = "te_aw_order_industry"
+					}
+					blockoverride "choice_line_1" {
+						text = "te_aw_order_industry_does"
+					}
+					blockoverride "choice_line_2" {
+						text = "te_aw_order_no_infamy"
+					}
+				}
+				te_aw_order_cell = {
+					datacontext = "[GetScriptedGui('te_aw_rail_sgui')]"
+					blockoverride "choice_open" {
+						visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)2' ) )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+					}
+					blockoverride "choice_in_force" {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)2' )]"
+						tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					}
+					blockoverride "choice_icon" {
+						texture = "gfx/interface/icons/building_icons/building_generic_rail_nexus.dds"
+					}
+					blockoverride "choice_name" {
+						text = "te_aw_order_rail"
+					}
+					blockoverride "choice_line_1" {
+						text = "te_aw_order_rail_does"
+					}
+					blockoverride "choice_line_2" {
+						text = "te_aw_order_no_infamy"
+					}
+				}
+				te_aw_order_cell = {
+					datacontext = "[GetScriptedGui('te_aw_cities_sgui')]"
+					blockoverride "choice_open" {
+						visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)3' ) )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+					}
+					blockoverride "choice_in_force" {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)3' )]"
+						tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					}
+					blockoverride "choice_icon" {
+						texture = "gfx/interface/icons/goods_icons/basic_housing.dds"
+					}
+					blockoverride "choice_name" {
+						text = "te_aw_order_cities"
+					}
+					blockoverride "choice_line_1" {
+						text = "te_aw_order_cities_does"
+					}
+					blockoverride "choice_line_2" {
+						text = "te_aw_order_cities_infamy"
+					}
+				}
+			}
+			### How our first wing is made.
+			textbox = {
+				visible = "[Not( GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				fontsize = 17
+				text = "te_aw_no_base_line"
+			}
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 8
+					margin_top = 6
+
+					te_ct_text = {
+						minimumsize = { 168 -1 }
+						maximumsize = { 168 -1 }
+						tooltip = "te_aw_share_tt"
+						text = "te_aw_share_label"
+					}
+					button_icon_minus_action = {
+						size = { 30 30 }
+						parentanchor = vcenter
+						datacontext = "[GetScriptedGui('te_aw_less_5_sgui')]"
+						enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+						click_modifiers = {
+							ondefault = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onshift = "[GetScriptedGui('te_aw_less_25_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						}
+					}
+					te_aw_bar = {
+						size = { 164 16 }
+						blockoverride "layers" {
+							te_aw_bar_layer = {
+								color = { 0.78 0.59 0.35 1 }
+								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_aw_share_now') )]"
+							}
+						}
+					}
+					button_icon_plus_action = {
+						size = { 30 30 }
+						parentanchor = vcenter
+						datacontext = "[GetScriptedGui('te_aw_more_5_sgui')]"
+						enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+						click_modifiers = {
+							ondefault = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onshift = "[GetScriptedGui('te_aw_more_25_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						}
+					}
+					te_ct_text = {
+						minimumsize = { 56 -1 }
+						maximumsize = { 56 -1 }
+						align = right|nobaseline
+						text = "te_aw_share_value"
+					}
+				}
+				te_aw_share_row = {
+					tooltip = "te_aw_share_tt"
+					blockoverride "row_lo" {
+						text = "te_aw_share_head_lo"
+					}
+					blockoverride "row_mid" {
+						text = "te_aw_share_head_mid"
+					}
+					blockoverride "row_hi" {
+						text = "te_aw_share_head_hi"
+					}
+				}
+				te_aw_share_row = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' )]"
+					tooltip = "te_aw_share_through_tt"
+					blockoverride "row_name" {
+						text = "te_aw_share_through_label"
+					}
+					blockoverride "row_lo" {
+						text = "te_aw_share_through_lo"
+					}
+					blockoverride "row_mid" {
+						text = "te_aw_share_through_mid"
+					}
+					blockoverride "row_hi" {
+						text = "te_aw_share_through_hi"
+					}
+				}
+				te_aw_share_row = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' )]"
+					tooltip = "te_aw_share_lost_tt"
+					blockoverride "row_name" {
+						text = "te_aw_share_lost_label"
+					}
+					blockoverride "row_lo" {
+						text = "te_aw_share_lost_lo"
+					}
+					blockoverride "row_mid" {
+						text = "te_aw_share_lost_mid"
+					}
+					blockoverride "row_hi" {
+						text = "te_aw_share_lost_hi"
+					}
+				}
+				te_aw_share_row = {
+					tooltip = "te_aw_share_defense_tt"
+					blockoverride "row_name" {
+						text = "te_aw_share_defense_label"
+					}
+					blockoverride "row_lo" {
+						text = "te_aw_share_defense_lo"
+					}
+					blockoverride "row_mid" {
+						text = "te_aw_share_defense_mid"
+					}
+					blockoverride "row_hi" {
+						text = "te_aw_share_defense_hi"
+					}
+				}
+
+				te_ct_heading = {
+					blockoverride "heading_text" {
+						text = "te_aw_doctrine_label"
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 8
+
+					te_aw_doctrine_cell = {
+						datacontext = "[GetScriptedGui('te_aw_specialized_sgui')]"
+						blockoverride "choice_open" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_multirole'), '(CFixedPoint)0' ) )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+						}
+						blockoverride "choice_in_force" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_multirole'), '(CFixedPoint)0' )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						}
+						blockoverride "choice_name" {
+							text = "te_aw_doctrine_specialized"
+						}
+						blockoverride "choice_line_1" {
+							text = "te_aw_doctrine_specialized_does"
+						}
+						blockoverride "choice_line_2" {
+							text = "te_aw_doctrine_specialized_goods"
+						}
+					}
+					te_aw_doctrine_cell = {
+						datacontext = "[GetScriptedGui('te_aw_multirole_sgui')]"
+						blockoverride "choice_open" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_multirole'), '(CFixedPoint)1' ) )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+						}
+						blockoverride "choice_in_force" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_multirole'), '(CFixedPoint)1' )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						}
+						blockoverride "choice_name" {
+							text = "te_aw_doctrine_multirole"
+						}
+						blockoverride "choice_line_1" {
+							text = "te_aw_doctrine_multirole_does"
+						}
+						blockoverride "choice_line_2" {
+							text = "te_aw_doctrine_multirole_goods"
+						}
+					}
+				}
+				te_ct_text = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_retrain_shown'), '(CFixedPoint)0' )]"
+					tooltip = "te_aw_retraining_left_tt"
+					text = "te_aw_retraining_left"
+				}
+			}
+		}
+	}
+
+	### The states the next raid hits, worked out at the month and after each order.
+	type te_aw_next_raid = flowcontainer {
+		parentanchor = hcenter
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_next_count_shown'), '(CFixedPoint)0' ) )]"
+
+		te_aw_section_header = {
+			blockoverride "left_text" {
+				text = "te_aw_section_next"
+				using = elide_fontsize_min
+			}
+			blockoverride "right_text" {
+				section_header_right_text = {
+					text = "te_aw_next_count_line"
+				}
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_aw_next_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_aw_next_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not( GetVariableSystem.Exists('te_aw_next_closed') )]"
+			}
+		}
+		te_aw_panel = {
+			visible = "[Not( GetVariableSystem.Exists('te_aw_next_closed') )]"
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_ct_text = {
+					minimumsize = { 142 -1 }
+					maximumsize = { 142 -1 }
+					text = "te_aw_col_state"
+				}
+				te_ct_text = {
+					minimumsize = { 44 -1 }
+					maximumsize = { 44 -1 }
+					align = center|nobaseline
+					text = "te_aw_col_wings"
+				}
+				te_ct_text = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)1' )]"
+					minimumsize = { 160 -1 }
+					maximumsize = { 160 -1 }
+					text = "te_aw_col_damage_1"
+				}
+				te_ct_text = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)2' )]"
+					minimumsize = { 160 -1 }
+					maximumsize = { 160 -1 }
+					text = "te_aw_col_damage_2"
+				}
+				te_ct_text = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)3' )]"
+					minimumsize = { 160 -1 }
+					maximumsize = { 160 -1 }
+					text = "te_aw_col_damage_3"
+				}
+				te_ct_text = {
+					minimumsize = { 110 -1 }
+					maximumsize = { 110 -1 }
+					align = right|nobaseline
+					text = "te_aw_col_after"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				spacing = 4
+				datamodel = "[Country.MakeScope.GetList('te_aw_p_next')]"
+
+				item = {
+					te_aw_raid_row = {
+						datacontext = "[Scope.GetState]"
+					}
+				}
+			}
+			te_ct_text = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_next_more'), '(CFixedPoint)0' )]"
+				text = "te_aw_next_more_line"
+			}
+		}
+	}
+
+	### Our wings by role, over the levels of our Air Bases.
+	type te_aw_wings = flowcontainer {
+		parentanchor = hcenter
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+		te_aw_section_header = {
+			blockoverride "left_text" {
+				text = "te_aw_section_wings"
+				using = elide_fontsize_min
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_aw_wings_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_aw_wings_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not( GetVariableSystem.Exists('te_aw_wings_closed') )]"
+			}
+		}
+		te_aw_panel = {
+			visible = "[Not( GetVariableSystem.Exists('te_aw_wings_closed') )]"
+
+			te_aw_bar = {
+				size = { 480 16 }
+				tooltip = "te_aw_ov_wings_tt"
+				blockoverride "layers" {
+					te_aw_bar_layer = {
+						color = { 0.55 0.56 0.53 1 }
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_aw_p_bar_3') )]"
+					}
+					te_aw_bar_layer = {
+						color = { 0.44 0.58 0.72 1 }
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_aw_p_bar_2') )]"
+					}
+					te_aw_bar_layer = {
+						color = { 0.78 0.59 0.35 1 }
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_aw_p_bar_1') )]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 18
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+					widget = {
+						size = { 12 12 }
+						parentanchor = vcenter
+
+						te_aw_bar_layer = {
+							color = { 0.78 0.59 0.35 1 }
+							value = 100
+						}
+					}
+					te_ct_text = {
+						text = "te_aw_wings_bombers"
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+					widget = {
+						size = { 12 12 }
+						parentanchor = vcenter
+
+						te_aw_bar_layer = {
+							color = { 0.44 0.58 0.72 1 }
+							value = 100
+						}
+					}
+					te_ct_text = {
+						text = "te_aw_wings_interceptors"
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+					widget = {
+						size = { 12 12 }
+						parentanchor = vcenter
+
+						te_aw_bar_layer = {
+							color = { 0.55 0.56 0.53 1 }
+							value = 100
+						}
+					}
+					te_ct_text = {
+						text = "te_aw_wings_forming"
+					}
+				}
+			}
+		}
+	}
+
+	### What the enemy's bombers have done to us.
+	type te_aw_raids_on_us = flowcontainer {
+		parentanchor = hcenter
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[Or( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_bombed'), '(CFixedPoint)1' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_hurt_count'), '(CFixedPoint)0' ) )]"
+
+		te_aw_section_header = {
+			blockoverride "left_text" {
+				text = "te_aw_section_hurt"
+				using = elide_fontsize_min
+			}
+			blockoverride "right_text" {
+				section_header_right_text = {
+					text = "te_aw_hurt_count_line"
+				}
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_aw_hurt_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_aw_hurt_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not( GetVariableSystem.Exists('te_aw_hurt_closed') )]"
+			}
+		}
+		te_aw_panel = {
+			visible = "[Not( GetVariableSystem.Exists('te_aw_hurt_closed') )]"
+
+			te_ct_figure = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_bombed'), '(CFixedPoint)1' )]"
+				tooltip = "te_aw_ov_dead_tt"
+				blockoverride "figure_name" {
+					text = "te_aw_hurt_by"
+				}
+				blockoverride "figure_value" {
+					text = "te_aw_hurt_dead"
+				}
+			}
+			te_ct_figure = {
+				visible = "[LessThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_terror_support'), '(CFixedPoint)0' )]"
+				tooltip = "te_aw_hurt_support_tt"
+				blockoverride "figure_name" {
+					text = "concept_war_support"
+				}
+				blockoverride "figure_value" {
+					text = "te_aw_hurt_support"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				spacing = 4
+				datamodel = "[Country.MakeScope.GetList('te_aw_p_hurt')]"
+
+				item = {
+					te_aw_hurt_row = {
+						datacontext = "[Scope.GetState]"
+					}
+				}
+			}
+			te_ct_text = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_hurt_more'), '(CFixedPoint)0' )]"
+				text = "te_aw_hurt_more_line"
+			}
+		}
+	}
+
+	### What this war has cost our wings.
+	type te_aw_this_war = flowcontainer {
+		parentanchor = hcenter
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_lost_shown'), '(CFixedPoint)0.05' )]"
+
+		te_aw_section_header = {
+			blockoverride "left_text" {
+				text = "te_aw_section_war"
+				using = elide_fontsize_min
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_aw_war_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_aw_war_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not( GetVariableSystem.Exists('te_aw_war_closed') )]"
+			}
+		}
+		te_aw_panel = {
+			visible = "[Not( GetVariableSystem.Exists('te_aw_war_closed') )]"
+
+			te_ct_figure = {
+				tooltip = "te_aw_war_lost_tt"
+				blockoverride "figure_name" {
+					text = "te_aw_war_lost"
+				}
+				blockoverride "figure_value" {
+					text = "te_aw_war_lost_value"
+				}
+			}
+			te_ct_figure = {
+				tooltip = "te_aw_war_lost_tt"
+				blockoverride "figure_name" {
+					text = "te_aw_war_crew"
+				}
+				blockoverride "figure_value" {
+					text = "te_aw_war_crew_value"
+				}
+			}
+		}
+	}
+
+	### Our Air Bases, state by state. Closed until asked for.
+	type te_aw_bases = flowcontainer {
+		parentanchor = hcenter
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+		te_aw_section_header = {
+			blockoverride "left_text" {
+				text = "te_aw_section_bases"
+				using = elide_fontsize_min
+			}
+			blockoverride "right_text" {
+				section_header_right_text = {
+					text = "te_aw_bases_count_line"
+				}
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_aw_bases_open')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[Not( GetVariableSystem.Exists('te_aw_bases_open') )]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[GetVariableSystem.Exists('te_aw_bases_open')]"
+			}
+		}
+		te_aw_panel = {
+			visible = "[GetVariableSystem.Exists('te_aw_bases_open')]"
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_ct_text = {
+					minimumsize = { 190 -1 }
+					maximumsize = { 190 -1 }
+					text = "te_aw_col_state"
+				}
+				te_ct_text = {
+					minimumsize = { 60 -1 }
+					maximumsize = { 60 -1 }
+					align = center|nobaseline
+					text = "te_aw_col_levels"
+				}
+				te_ct_text = {
+					minimumsize = { 130 -1 }
+					maximumsize = { 130 -1 }
+					text = "te_aw_col_fuel"
+				}
+				te_ct_text = {
+					minimumsize = { 76 -1 }
+					maximumsize = { 76 -1 }
+					align = right|nobaseline
+					text = "te_aw_ov_supply_label"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				spacing = 4
+				datamodel = "[Country.MakeScope.GetList('te_aw_p_bases')]"
+
+				item = {
+					te_aw_base_row = {
+						datacontext = "[Scope.GetState]"
+					}
+				}
+			}
+		}
+	}
+
+	### The Help page, in te_popups (gui/te_popups.gui). Reads no country, so it
+	### opens from any host (test_te_help_pages.py).
+	type te_air_war_help_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_aw_how_sub_wings"
+			}
+		}
+		te_nation_note = {
+			text = "te_aw_how_wings"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_aw_how_sub_raids"
+			}
+		}
+		te_nation_note = {
+			text = "te_aw_how_raids"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_aw_how_sub_orders"
+			}
+		}
+		te_nation_note = {
+			text = "te_aw_how_orders"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_aw_how_sub_defense"
+			}
+		}
+		te_nation_note = {
+			text = "te_aw_how_defense"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_aw_how_sub_cost"
+			}
+		}
+		te_nation_note = {
+			text = "te_aw_how_cost"
+		}
+	}
+
+	type te_air_war_help_popup = te_ui_help_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'help_air_war')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_aw_how_header"
+		}
+		blockoverride "popup_list" {
+			te_air_war_help_body = {}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_je_te_air_war"
+	visible = "[JournalEntry.IsActive]"
+	direction = vertical
+	parentanchor = hcenter
+	ignoreinvisible = yes
+
+	### The "?" to the Help page, at the top of the entry (te_help_row).
+	te_help_row = {
+		blockoverride "help_onclick" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'help_air_war')]"
+		}
+	}
+
+	te_je_country = {
+		te_aw_overview = {}
+		te_aw_orders = {}
+		te_aw_next_raid = {}
+		te_aw_wings = {}
+		te_aw_raids_on_us = {}
+		te_aw_this_war = {}
+		te_aw_bases = {}
+	}
+}

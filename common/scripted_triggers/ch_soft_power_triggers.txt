@@ -147,6 +147,22 @@ ch_possible_soft_power_target_act = {
 	}
 }
 
+# Is the acting country working against scope:target_country? The AI makes no
+# friendly act (all but Champion a Movement and Institute as Cover) while it is.
+# The attitudes are the ones that make vanilla's AI damage relations. Only our
+# own damage_relations counts: charming a country that damages ours is fair.
+# Scope: the acting country, in a diplomatic action's `ai` block.
+ch_ai_hostile_to_target = {
+	OR = {
+		has_attitude = { who = scope:target_country attitude = antagonistic }
+		has_attitude = { who = scope:target_country attitude = belligerent }
+		has_attitude = { who = scope:target_country attitude = domineering }
+		has_attitude = { who = scope:target_country attitude = rebellious }
+		has_diplomatic_pact = { who = scope:target_country type = damage_relations is_initiator = yes }
+		has_diplomatic_pact = { who = scope:target_country type = rivalry }
+	}
+}
+
 # Does our direct overlord have an institute here? An institute of any other
 # country, or ours in the overlord's, does not count. Scope: country.
 ch_overlord_institute_here = {
