@@ -859,7 +859,8 @@ te_nationalization_rule = {
 # Off by default until it has been played: read only through te_io_on
 # (te_io_triggers.txt), written against the enabled setting, so no game runs it
 # unasked. Switched off mid-game, the next monthly pulse ends every
-# organization and takes its modifiers off (te_io_teardown).
+# organization and takes its modifiers off (te_io_teardown). A companion mod whose start
+# has organizations runs them whatever the rule says (te_start_runs_organizations).
 te_organizations_rule = {
 	default = te_organizations_disabled
 

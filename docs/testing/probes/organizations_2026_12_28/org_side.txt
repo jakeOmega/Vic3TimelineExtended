@@ -1,0 +1,13 @@
+# Who stands where: run two days after the attack, and again once the war has begun.
+every_country = {
+	limit = { is_diplomatic_play_ally_of = c:BEL }
+	debug_log = "TE_QA_IO side with_victim=[THIS.GetCountry.GetTagName]"
+}
+every_country = {
+	limit = { has_war_with = c:RUS }
+	debug_log = "TE_QA_IO war against_attacker=[THIS.GetCountry.GetTagName]"
+}
+every_country = {
+	limit = { has_war_with = c:BEL }
+	debug_log = "TE_QA_IO war against_victim=[THIS.GetCountry.GetTagName]"
+}
