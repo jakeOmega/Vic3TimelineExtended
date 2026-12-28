@@ -53,13 +53,6 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_BIHAR
 		}
 	}
-	c:BOL ?= {
-		add_company = company_type:company_estanifera_llallagua
-		company:company_estanifera_llallagua = {
-			set_company_establishment_date = 1952.10.2
-			set_company_state_region = s:STATE_LA_PAZ
-		}
-	}
 	c:BRZ ?= {
 		add_company = company_type:company_kablin
 		company:company_kablin = {

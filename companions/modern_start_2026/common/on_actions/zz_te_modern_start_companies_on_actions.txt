@@ -50,10 +50,6 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: BHT company_tata"
 		}
 		if = {
-			limit = { NOT = { c:BOL ?= { has_company = company_type:company_estanifera_llallagua } } }
-			debug_log = "TE_MODERN_START company gone: BOL company_estanifera_llallagua"
-		}
-		if = {
 			limit = { NOT = { c:BRZ ?= { has_company = company_type:company_kablin } } }
 			debug_log = "TE_MODERN_START company gone: BRZ company_kablin"
 		}
@@ -351,7 +347,6 @@ te_modern_start_selfcheck_companies = {
 				c:AST ?= { has_company = company_type:company_bhp_group }
 				c:AZB ?= { has_company = company_type:company_branobel }
 				c:BHT ?= { has_company = company_type:company_bengal_coal_company has_company = company_type:company_biocon has_company = company_type:company_infosys has_company = company_type:company_jsw_steel has_company = company_type:company_reliance has_company = company_type:company_tata }
-				c:BOL ?= { has_company = company_type:company_estanifera_llallagua }
 				c:BRZ ?= { has_company = company_type:company_kablin has_company = company_type:company_petrobras has_company = company_type:company_vale }
 				c:CAN ?= { has_company = company_type:company_shopify }
 				c:CHI ?= { has_company = company_type:company_alibaba has_company = company_type:company_bytedance has_company = company_type:company_catl has_company = company_type:company_hanyang_arsenal has_company = company_type:company_huawei has_company = company_type:company_tencent }

@@ -159,8 +159,13 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # How much more or less of a good to make than its users' own balances ask for, so that the estimate's world prices come out near
 # their base: ships and ores were 20 to 60% above it, and tourism 23% below.
 # Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
+# Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. More chips than this cost Taiwan a quarter of its output in the estimate
 SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
-          "tourism": 0.8, "electronic_components": 0.9}
+          "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 1.6, "fertilizer": 1.2}
+BUILDERS = 1.75             # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
+                            # twenty-first test game asked for 93,000 in February and got 82,000, and builders grew by half in the year
+ACADEMIES = 3               # the most art academies for ten million people. With 1 the AI built six times as many by December, at first for 1.2 times
+                            # the base price of art
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 MINERS = 0.7                # the part of a state's own workers its mines may take, however much lies in the ground
@@ -168,7 +173,8 @@ DIGGERS, DIGGING = 0.25, 0.35       # the part of a country's workers, and of it
 # The same for each industry of MADE: half as much, but for chips, which Taiwan and South Korea really do live on
 LIMITS = defaultdict(lambda: (DIGGERS / 2, DIGGING / 2), {"electronic_components": (0.2, 0.3)})
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
-MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
+MILLS = 0.06                # with this part of its industrial workers: cotton was the first industry of China and India. At 0.03
+                            # the software of the twenty-second game's plan left China half the mills it had
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
 BARREL = 19                 # the oil that stands for a thousand barrels a day, so that the world's wells about cover its use
 
@@ -548,7 +554,7 @@ class Territory:
         if building in WILD:
             return sum(round(regions()[s]["caps"].get(building, 0) * self.share[s]) for s in self.people)
         if building == "building_art_academy":      # few buy art, and it is no place to count spare workers
-            return self.population / 1e7 * min(1.0, self.gdp / 3000)
+            return ACADEMIES * self.population / 1e7 * min(1.0, self.gdp / 3000)
         if building in ROADS:
             return sum(self.room(building) for s in self.people)
         if building in ("building_port", "building_shipyard"):
@@ -795,7 +801,7 @@ def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     """What its people buy, and what its offices, new buildings and shipping use."""
     found = buys(t, supply)
     # New building beyond repairs, and what offices and universities use
-    found["construction"] += t.population / 1e6 * 1.45 * t.gdp / 1000
+    found["construction"] += t.population / 1e6 * BUILDERS * t.gdp / 1000
     for _, levels, recipe in offices(t):
         for good, amount in recipe.goods.items():
             found[good] -= levels * amount
@@ -1010,7 +1016,7 @@ def measured() -> dict[str, float]:
     found = {}
     for r in build_map.read_table(DATA / "measured.csv"):
         off = math.sqrt(float(r["february"]) * float(r["july"]))
-        found[r["tag"]] = min(1.5, max(0.6, float(r["used"]) * off ** -0.7))
+        found[r["tag"]] = min(1.6, max(0.6, float(r["used"]) * off ** -0.7))
     return found
 
 

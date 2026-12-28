@@ -7,20 +7,20 @@ POPULATION = {
 		region_state:KON = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.69 } }
 	}
 	s:STATE_BENIN = {
-		region_state:NIG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.70 } }
+		region_state:NIG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.70 } }
 	}
 	s:STATE_BORNU = {
-		region_state:NIG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.70 } }
+		region_state:NIG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.70 } }
 	}
 	s:STATE_BOTSWANA = {
-		region_state:NMB = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.88 } }
+		region_state:NMB = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.88 } }
 		region_state:TSW = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.95 } }
 	}
 	s:STATE_CAPE_COLONY = {
 		region_state:SAF = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.91 } }
 	}
 	s:STATE_CONGO = {
-		region_state:COG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.76 } }
+		region_state:COG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.76 } }
 		region_state:AGO = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.68 } }
 	}
 	s:STATE_CONGO_ORIENTALE = {
@@ -37,7 +37,7 @@ POPULATION = {
 		region_state:AGO = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.68 } }
 	}
 	s:STATE_EAST_HAUSALAND = {
-		region_state:NIG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.70 } }
+		region_state:NIG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.70 } }
 	}
 	s:STATE_EQUATEUR = {
 		region_state:KON = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.69 } }
@@ -51,7 +51,7 @@ POPULATION = {
 		region_state:GAB = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.89 } }
 	}
 	s:STATE_GOLD_COAST = {
-		region_state:GHA = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.77 } }
+		region_state:GHA = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.77 } }
 	}
 	s:STATE_GONDER = {
 		region_state:ETH = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.60 } }
@@ -61,10 +61,10 @@ POPULATION = {
 		region_state:GNB = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.64 } }
 	}
 	s:STATE_HAUSALAND = {
-		region_state:NIG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.70 } }
+		region_state:NIG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.70 } }
 	}
 	s:STATE_HEREROLAND = {
-		region_state:NMB = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.88 } }
+		region_state:NMB = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.88 } }
 	}
 	s:STATE_IVORY_COAST = {
 		region_state:CIV = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.50 } }
@@ -96,13 +96,13 @@ POPULATION = {
 		region_state:MOZ = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.62 } }
 	}
 	s:STATE_NAMAQUALAND = {
-		region_state:NMB = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.88 } }
+		region_state:NMB = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.88 } }
 	}
 	s:STATE_NIGERIA = {
-		region_state:NIG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.70 } }
+		region_state:NIG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.70 } }
 	}
 	s:STATE_NIGER_DELTA = {
-		region_state:NIG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.70 } }
+		region_state:NIG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.70 } }
 	}
 	s:STATE_NORTHERN_CAPE = {
 		region_state:SAF = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.91 } }
@@ -154,7 +154,7 @@ POPULATION = {
 		region_state:BRD = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.71 } }
 	}
 	s:STATE_TOGO = {
-		region_state:GHA = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.77 } }
+		region_state:GHA = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.77 } }
 		region_state:TGO = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.73 } }
 	}
 	s:STATE_TRANSVAAL = {
@@ -181,7 +181,7 @@ POPULATION = {
 		region_state:CIV = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.50 } }
 	}
 	s:STATE_YORUBA_STATES = {
-		region_state:NIG = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.70 } }
+		region_state:NIG = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.70 } }
 	}
 	s:STATE_ZAMBEZI = {
 		region_state:ZIM = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.93 } }

@@ -57,11 +57,22 @@ countries, since the Congo is too poor in the plan to run more mines.
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
 - **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
-  February and July of the nineteenth and twentieth test games, averaged. China and India stood at 1.01 and 1.03, Russia at 1.04, the United States at 1.01,
-  Germany at 0.95, France at 0.93, Italy at 0.92, Britain at 0.89 and Taiwan at 0.89. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
-  of 1.5. Those two games had the same economy and still differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
+  February and July of the twenty-first test game. China stood at 1.02 and 1.11, India at 0.99 and 0.94, the United States at 0.99 and 1.06,
+  Russia at 1.01, Germany at 1.00 and 0.93, France at 1.01 and 0.95, Italy at 0.99 and 0.84, Britain at 0.86 and 0.85 and Taiwan at 0.89 and 1.07.
+  `measured` turns that into more or fewer buildings, part of the way and by 1.6 times at most; Britain is the one near that limit.
+  Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
+  little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
   what people buy, not the number of workers, held their plans back.
+- **What the AI builds in the first year** says what the plan lacks. In the twenty-first test game it built software companies (705 levels in
+  February, 1,548 in December, and in America 66 and 322), art academies (354 and 2,137) and builders (6,576 and 10,452). The first two make
+  far more a level than anything else, and all three were short at the start: data networks alone wanted 345,000 digital assets and the world made
+  238,000, and art cost 1.18 of its base price. America gained most, and ended at 1.13 of its share after 0.99. So the plan now makes more
+  software and fertilizer (`SCARCE`) and has more builders (`BUILDERS`) and academies (`ACADEMIES`). The software crowded out half of China's
+  mills at first, so big countries keep more of them (`MILLS`).
+- **Services** opened at 0.49 of their base price in the twentieth and twenty-first test games and stood at 0.71 and 0.74 in December, with no more of them made. The
+  game counts output about half at what it sells for, by a fit over 60 countries' output that is good to a sixth, so by that reckoning this alone
+  is some fifth of the growth from February to December. The game sets the number of town centers, so it stays.
 - **Growth in the first year.** World output grew 22% from February to December in the fifteenth test game and 11.8% from February to August in
   the sixteenth. In the fifteenth, buildings took newer methods and pay rose two and a half times, so the start gives newer methods (`OLDER`) and higher
   pay, and the AI looks for new methods less often (both in `zz_te_modern_start_defines.txt`). In the sixteenth only 9% of buildings changed methods by
