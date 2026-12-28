@@ -400,17 +400,17 @@ POPS = {
 	}
 	s:STATE_NORTHERN_MANCHURIA = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 84480 }
-			create_pop = { culture = manchu size = 3840 }
-			create_pop = { culture = japanese size = 5760 }
-			create_pop = { culture = korean size = 1920 }
+			create_pop = { culture = han size = 117920 }
+			create_pop = { culture = manchu size = 5360 }
+			create_pop = { culture = japanese size = 8040 }
+			create_pop = { culture = korean size = 2680 }
 		}
 		region_state:PCN = {
-			create_pop = { culture = han size = 6759600 }
-			create_pop = { culture = manchu size = 471600 }
-			create_pop = { culture = korean size = 314400 }
-			create_pop = { culture = japanese size = 157200 }
-			create_pop = { culture = mongol size = 157200 }
+			create_pop = { culture = han size = 6726920 }
+			create_pop = { culture = manchu size = 469320 }
+			create_pop = { culture = korean size = 312880 }
+			create_pop = { culture = japanese size = 156440 }
+			create_pop = { culture = mongol size = 156440 }
 		}
 	}
 	s:STATE_OUTER_MANCHURIA = {
@@ -519,17 +519,17 @@ POPS = {
 			create_pop = { culture = japanese size = 195500 }
 		}
 		region_state:CHI = {
-			create_pop = { culture = han size = 5179680 }
-			create_pop = { culture = manchu size = 235440 }
-			create_pop = { culture = japanese size = 353160 }
-			create_pop = { culture = korean size = 117720 }
+			create_pop = { culture = han size = 5503520 }
+			create_pop = { culture = manchu size = 250160 }
+			create_pop = { culture = japanese size = 375240 }
+			create_pop = { culture = korean size = 125080 }
 		}
 		region_state:PCN = {
-			create_pop = { culture = han size = 7604120 }
-			create_pop = { culture = manchu size = 530520 }
-			create_pop = { culture = korean size = 353680 }
-			create_pop = { culture = japanese size = 176840 }
-			create_pop = { culture = mongol size = 176840 }
+			create_pop = { culture = han size = 7287640 }
+			create_pop = { culture = manchu size = 508440 }
+			create_pop = { culture = korean size = 338960 }
+			create_pop = { culture = japanese size = 169480 }
+			create_pop = { culture = mongol size = 169480 }
 		}
 	}
 	s:STATE_SHIKOKU = {
@@ -562,17 +562,17 @@ POPS = {
 	}
 	s:STATE_SOUTHERN_MANCHURIA = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 2559920 }
-			create_pop = { culture = manchu size = 116360 }
-			create_pop = { culture = japanese size = 174540 }
-			create_pop = { culture = korean size = 58180 }
+			create_pop = { culture = han size = 2670800 }
+			create_pop = { culture = manchu size = 121400 }
+			create_pop = { culture = japanese size = 182100 }
+			create_pop = { culture = korean size = 60700 }
 		}
 		region_state:PCN = {
-			create_pop = { culture = han size = 11310720 }
-			create_pop = { culture = manchu size = 789120 }
-			create_pop = { culture = korean size = 526080 }
-			create_pop = { culture = japanese size = 263040 }
-			create_pop = { culture = mongol size = 263040 }
+			create_pop = { culture = han size = 11202360 }
+			create_pop = { culture = manchu size = 781560 }
+			create_pop = { culture = korean size = 521040 }
+			create_pop = { culture = japanese size = 260520 }
+			create_pop = { culture = mongol size = 260520 }
 		}
 	}
 	s:STATE_SUZHOU = {
