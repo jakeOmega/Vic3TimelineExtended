@@ -249,7 +249,8 @@ class PanelTests(unittest.TestCase):
         for number, name in enumerate(ANSWERS):
             self.assertIn(f"te_reb_set_answer = {{ N = {number} }}", _block(SGUIS, f"te_reb_answer_{name}_sgui"))
             self.assertIn(f"GetScriptedGui('te_reb_answer_{name}_sgui')", WIDGET)
-        self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(_names(SGUIS)))
+        # the garrisons' standing order is the one more
+        self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(_names(SGUIS)) + 1)
 
 
 class TextTests(unittest.TestCase):
@@ -291,7 +292,8 @@ class ModelTests(unittest.TestCase):
     """scripts/analysis/rebellion_model.py runs on the script's own figures."""
 
     def test_its_figures_are_the_script_s(self):
-        self.assertIn(f"te_reb_start = {{ HELD = {model.START} }}", _block(EFFECTS, "te_reb_consider"))
+        self.assertIn("te_reb_start = { HELD = te_reb_start_held }", _block(EFFECTS, "te_reb_consider"))
+        self.assertIn(f"value = {model.START}\n", _block(VALUES, "te_reb_start_held"))
         self.assertIn(f"multiply = {model.ANGER}\n", _block(VALUES, "te_reb_h_anger"))
         self.assertIn(f"multiply = {model.ARMS}\n", _block(VALUES, "te_reb_arms_now"))
         pace = _block(VALUES, "te_reb_next")

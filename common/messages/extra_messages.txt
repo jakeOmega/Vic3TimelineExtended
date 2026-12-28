@@ -3150,6 +3150,12 @@ te_ct_file_out = {
 	color = bad
 }
 
+te_gar_taken_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = neutral
+}
 te_reb_spread_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"

@@ -9,6 +9,10 @@
 | Self-check | When it logs | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
 | `reb_civil_war_handover` | a movement with a rebellion starts its civil war | the start's hook matched the movement and gave the uprising its fighters | the war began and the seat still held its record: the hook read the movement before the engine linked it to the war | call `te_reb_on_uprising` a day later, from a hidden event |
+| `gar_order_builds` | the first garrison the standing order asked for | `start_building_construction` built it | a year on there is none (or the country built nothing for a year: look at its queue) | `create_building` with the money taken by script |
+| `gar_cut_rebuilds` | the month after the order's first cut | the building came back at the level asked for | it is gone or at another level | never cut; leave spare levels to the player |
+
+**Garrisons** ([doc](../systems/mod_systems/garrisons.md)), once each: take land in a war and see that it asks for a garrison within a month (`grep TE_GAR debug.log`), that a bought or released state doesn't, and that the need goes when the land does. In an unattended run, look at what garrisons cost the AI after a large conquest.
 
 ## Played so far
 

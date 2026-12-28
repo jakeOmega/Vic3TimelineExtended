@@ -102,7 +102,7 @@ te_reb_militant = {
 		te_reb_gate_anger = yes
 	}
 	trigger_else = {
-		political_movement_radicalism >= 0.6
+		political_movement_radicalism >= te_reb_bar
 	}
 }
 

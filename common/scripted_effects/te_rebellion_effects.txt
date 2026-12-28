@@ -118,7 +118,7 @@ te_reb_consider = {
 				max = 1
 				random = {
 					chance = te_reb_start_chance
-					te_reb_start = { HELD = 25 }
+					te_reb_start = { HELD = te_reb_start_held }
 					scope:te_reb_us = { trigger_event = { id = te_reb.1 } }
 				}
 			}
@@ -208,7 +208,10 @@ te_reb_month = {
 		te_reb_month_events = yes
 	}
 	else_if = {
-		limit = { te_reb_v_campaign <= 0 }
+		limit = {
+			te_reb_v_campaign <= 0
+			te_gar_any = no
+		}
 		te_reb_close = yes
 	}
 }
@@ -639,6 +642,7 @@ te_reb_draw_back = {
 # state; scope:te_reb_seat.
 te_reb_mark_state = {
 	te_reb_unmark_state = yes
+	te_gar_ask = { WHY = rose SHARE = 1 }
 	if = {
 		limit = { scope:te_reb_seat = { var:te_reb_held >= 80 } }
 		add_modifier = { name = te_reb_rising_modifier months = 2 multiplier = 4 }
@@ -944,6 +948,10 @@ te_reb_repair_after_civil_war = {
 		if = {
 			limit = { has_variable = te_reb_rest_3 }
 			set_variable = { name = te_reb_rest_3 value = var:te_reb_rest_3 days = 1825 }
+		}
+		if = {
+			limit = { exists = scope:te_cw_loser }
+			te_gar_take_over = yes
 		}
 	}
 }

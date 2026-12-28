@@ -40,6 +40,13 @@ je_te_rebellions = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = je_te_rebellions_status_garrisons
+				trigger = {
+					NOT = { any_scope_state = { te_reb_is_seat = yes } }
+					te_reb_v_campaign <= 0
+				}
+			}
+			triggered_desc = {
 				desc = je_te_rebellions_status_after
 				trigger = {
 					NOT = { any_scope_state = { te_reb_is_seat = yes } }
