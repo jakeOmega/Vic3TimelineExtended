@@ -219,34 +219,19 @@ ch_soft_power_income_display = {
 	divide = 10
 }
 
-# Institutes kept without upkeep: two with the Ministry of Culture, one more at
-# each of its institution's levels 3 and 5. A soft limit (Jake, 2026-12-28): any
+# Institutes kept without upkeep: country_ch_institutes_free_add in whole ones,
+# 1.5 from the Ministry of Culture's law and 0.5 from each level of its
+# institution, so two at first and one more at each of levels 3 and 5. A
+# modifier, so that the law and the institution show it (Jake, 2026-12-28). A soft limit (Jake, 2026-12-28): any
 # number may stand, and each one past these costs every institute we have
 # ch_institute_upkeep_step more Soft Power a month.
 ch_institute_upkeep_step = 0.5
 ch_institute_free = {
-	value = 0
+	value = modifier:country_ch_institutes_free_add
+	floor = yes
 	if = {
 		limit = { has_law = law_type:law_ministry_of_culture }
-		add = 2
-		if = {
-			limit = {
-				institution_investment_level = {
-					institution = institution_ministry_of_culture
-					value >= 3
-				}
-			}
-			add = 1
-		}
-		if = {
-			limit = {
-				institution_investment_level = {
-					institution = institution_ministry_of_culture
-					value >= 5
-				}
-			}
-			add = 1
-		}
+		min = 2
 	}
 }
 

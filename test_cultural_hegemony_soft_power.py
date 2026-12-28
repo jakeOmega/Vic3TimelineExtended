@@ -420,9 +420,13 @@ class InstituteTests(unittest.TestCase):
                          r"ch_soft_power_income_next >= \{\s+value = ch_soft_power_income_gross\s+multiply = 0\.5")
 
     def test_free_institutes_are_two_and_one_more_at_levels_three_and_five(self):
-        slots = block(read(VALUES), "ch_institute_free")
-        self.assertIn("add = 2", slots)
-        self.assertEqual(re.findall(r"value >= (\d)", slots), ["3", "5"])
+        """The law's and the institution's own modifier, so both show it (Jake, 2026-12-28)."""
+        free = block(read(VALUES), "ch_institute_free")
+        self.assertIn("value = modifier:country_ch_institutes_free_add\n\tfloor = yes", free)
+        law = block(read(ROOT / "common/laws/extra_laws.txt"), "law_ministry_of_culture")
+        institution = block(read(ROOT / "common/institutions/extra_institutions.txt"), "institution_ministry_of_culture")
+        base, step = (float(re.search(r"country_ch_institutes_free_add = ([\d.]+)", b).group(1)) for b in (law, institution))
+        self.assertEqual([int(base + step * level) for level in range(1, 6)], [2, 2, 3, 3, 4])
 
     def test_each_standing_institute_adds_to_the_pull_multiplier(self):
         self.assertRegex(read(JE), r"modifier = ch_institutes_standing\n\t\tvalue = \{\n\t\t\tvalue = ch_institute_count_value\n")
