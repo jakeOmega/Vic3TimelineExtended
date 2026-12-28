@@ -8,7 +8,7 @@
 ### DATA. The player's own window: GetPlayer throughout (the Nation tab's line,
 ### te_nation_organizations, reads the tab's Country). Lists sit on the
 ### container global te_io_store (te_io_all) and on the player (te_io_mine, te_io_view,
-### te_io_rm, te_io_rc, te_io_rh, te_io_dl). A page is the one item of a list, since only a
+### te_io_rm, te_io_rc, te_io_rh, te_io_dl, te_io_dc). A page is the one item of a list, since only a
 ### list's item gives a container its data context. A row is a container of its
 ### own (te_io_rw), whose buttons act on the
 ### organization shown. te_io_page (found) is client-side.
@@ -209,10 +209,21 @@ types te_organizations_types
 			}
 		}
 
-		### The motion before it.
+		### What a closer charter would come to, while nothing is before them.
+		textbox = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_mt'), '(CFixedPoint)0' ), ScriptContainer.MakeScope.Var('te_io_fy').IsSet )]"
+			size = { 1396 24 }
+			align = left|nobaseline
+			fontsize_min = 13
+			elide = right
+			using = te_nation_fontsize_row
+			text = "te_io_page_deepen"
+		}
+
+		### The motion before it: the votes cast, and how the rest lean (te_io_forecast).
 		widget = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_io_mt'), '(CFixedPoint)0' )]"
-			size = { 1396 76 }
+			size = { 1396 106 }
 			background = {
 				using = entry_bg_simple
 			}
@@ -236,8 +247,19 @@ types te_organizations_types
 				tooltip = "te_io_page_votes_tt"
 				text = "te_io_page_votes"
 			}
+			textbox = {
+				position = { 12 70 }
+				size = { 1100 24 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				visible = "[ScriptContainer.MakeScope.Var('te_io_fy').IsSet]"
+				tooltip = "te_io_page_lean_tt"
+				text = "te_io_page_lean"
+			}
 			te_lum_view_button = {
-				position = { 1136 21 }
+				position = { 1136 36 }
 				blockoverride "view_size" {
 					size = { 120 34 }
 				}
@@ -254,7 +276,7 @@ types te_organizations_types
 				}
 			}
 			te_lum_view_button = {
-				position = { 1264 21 }
+				position = { 1264 36 }
 				blockoverride "view_size" {
 					size = { 120 34 }
 				}
@@ -307,7 +329,7 @@ types te_organizations_types
 							blockoverride "row_view" {
 								textbox = {
 									position = { 306 5 }
-									size = { 150 24 }
+									size = { 130 24 }
 									align = left|nobaseline
 									fontsize_min = 13
 									elide = right
@@ -318,8 +340,8 @@ types te_organizations_types
 							blockoverride "row_vote" {
 								textbox = {
 									visible = "[NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_rv'), '(CFixedPoint)3' )]"
-									position = { 460 5 }
-									size = { 90 24 }
+									position = { 440 5 }
+									size = { 112 24 }
 									align = left|nobaseline
 									fontsize_min = 13
 									elide = right
@@ -480,6 +502,65 @@ types te_organizations_types
 					}
 					blockoverride "view_text" {
 						text = "[SelectLocalization( GetPlayer.MakeScope.Var('te_io_xh').IsSet, 'te_io_show_fewer', 'te_io_show_all_odds' )]"
+					}
+				}
+				### The motions settled, oldest first, five at most (te_io_record).
+				textbox = {
+					visible = "[Not( IsDataModelEmpty( ScriptContainer.MakeScope.GetList('te_io_hl') ) )]"
+					size = { 688 28 }
+					align = left|nobaseline
+					fontsize_min = 13
+					elide = right
+					using = te_nation_fontsize_heading
+					default_format = "#title"
+					tooltip = "te_io_past_tt"
+					text = "te_io_sec_past"
+				}
+				fixedgridbox = {
+					addcolumn = 688
+					addrow = 34
+					max_update_rate = 10
+					datamodel = "[ScriptContainer.MakeScope.GetList('te_io_hl')]"
+
+					item = {
+						widget = {
+							datacontext = "[Scope.GetScriptContainer]"
+							size = { 688 34 }
+							tooltip = "te_io_past_tt"
+
+							textbox = {
+								position = { 4 5 }
+								size = { 316 24 }
+								align = left|nobaseline
+								fontsize_min = 13
+								elide = right
+								using = te_nation_fontsize_row
+								text = "te_io_past_line"
+							}
+							textbox = {
+								position = { 326 5 }
+								size = { 130 24 }
+								align = left|nobaseline
+								fontsize_min = 13
+								elide = right
+								using = te_nation_fontsize_row
+								text = "te_io_past_result"
+							}
+							fixedgridbox = {
+								position = { 462 8 }
+								addcolumn = 34
+								addrow = 26
+								maxhorizontalslots = 6
+								flipdirection = yes
+								datamodel = "[DataModelFirst( ScriptContainer.MakeScope.GetList('te_io_vn'), '(int32)6' )]"
+
+								item = {
+									tiny_flag = {
+										datacontext = "[Scope.GetCountry]"
+									}
+								}
+							}
+						}
 					}
 				}
 			}
@@ -690,20 +771,6 @@ types te_organizations_types
 						tooltip = "te_io_draft_willing_tt"
 						text = "te_io_draft_willing"
 					}
-					### A row holds 40: a council for anyone can have a hundred willing.
-					fixedgridbox = {
-						addcolumn = 34
-						addrow = 26
-						maxhorizontalslots = 40
-						flipdirection = yes
-						datamodel = "[ScriptContainer.MakeScope.GetList('te_io_w')]"
-
-						item = {
-							tiny_flag = {
-								datacontext = "[Scope.GetCountry]"
-							}
-						}
-					}
 					te_lum_view_button = {
 						blockoverride "view_size" {
 							size = { 240 38 }
@@ -719,6 +786,39 @@ types te_organizations_types
 						}
 						blockoverride "view_text" {
 							text = "te_io_btn_found"
+						}
+					}
+					### Whom it is for: the willing first, each asked unless left out, then those
+					### nearest to it, whose hover says what they lack (te_io_draft_choose).
+					fixedgridbox = {
+						addcolumn = 708
+						addrow = 34
+						maxhorizontalslots = 2
+						flipdirection = yes
+						max_update_rate = 10
+						datamodel = "[GetPlayer.MakeScope.GetList('te_io_dc')]"
+
+						item = {
+							te_io_row = {
+								datacontext = "[Scope.GetScriptContainer]"
+								blockoverride "row_button" {
+									te_lum_view_button = {
+										position = { 520 3 }
+										datacontext = "[GetScriptedGui('te_io_invite_sgui')]"
+										visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_rw', ScriptContainer.MakeScope ).End )]"
+										blockoverride "view_size" {
+											size = { 164 28 }
+										}
+										blockoverride "view_click" {
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_rw', ScriptContainer.MakeScope ).End )]"
+											tooltip = "te_io_btn_invite_tt"
+										}
+										blockoverride "view_text" {
+											text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_rk'), '(CFixedPoint)1' ), 'te_io_btn_leave_out', 'te_io_btn_invite' )]"
+										}
+									}
+								}
+							}
 						}
 					}
 				}

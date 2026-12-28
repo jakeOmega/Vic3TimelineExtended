@@ -61,3 +61,7 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
    countries it is for read right on the page, and playing a member that isn't the founder brings no invitation on the first day.
 8. An embargo laid on a fellow member: the one it was laid on leaves within some months, and the one that laid it stays. The
    script reads the pact from the country that made it (`is_initiator = yes`); if both leave or neither does, that reading is wrong.
+9. Votes with a player in it: the AI members vote in the motion's last month and not before, roughly as the page's forecast
+   said, and the motion settles at the third month even if you voted at once. After six motions the page keeps five, and
+   nothing in `error.log` names a `te_io_past` container.
+10. The founding page: a country left out stays out when the month turns, and isn't a member once it is founded.

@@ -70,12 +70,24 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against. One vote a member. AI members vote as it
-opens, by `te_io_opinion`; with no player left to vote it is settled at once, otherwise within three months. More for than
+One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against. One vote a member. AI members vote by
+`te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
+the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
+the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
 against carries it, or two for each one against to deepen the charter, expel or act against (`te_io_needed`). The next
 motion waits one month after an admission, six after anything else carried, three after a defeat. The second level of the
 charter takes Multilateral Alliances or International Exchange Standards, the third Intergovernmental Organizations, in the
 country that moves it. A motion about a country that is gone, or has left or joined meanwhile, lapses.
+
+**The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
+less) and neither, a player among the last. It is taken of the motion before the members and, while there is none, of each a
+player could move: a closer charter on the page, and admitting, expelling or acting against a row's country in its hover.
+For those it sets `te_io_mt` for a moment and puts it back to 0. Whether that would carry is `te_io_margin_worst` and
+`te_io_margin_best`. The full lists of a council of 99 are a row for each of them, each asking every member.
+
+**The record** (`te_io_record`): while a player is a member, the last five motions stay on the page with the votes and who was
+against. In every organization the country a motion was about gains 5 relations with each member that voted its way and
+loses 5 with the rest, whether or not it carried. The mover gains and loses nothing, so motions can't buy goodwill.
 
 **Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
 that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer
@@ -201,6 +213,9 @@ the founding page (`te_io_page` = `found`). It has the Private Actors window's s
 scroll apart. Each of the page's three lists opens on its first rows (12, 12 and 6) under a Show All with the count
 (`te_io_more_sgui`). The script makes the rest only while it is on: a row weighs its country against every member, so all
 of a council of 99 is about 10,000 readings of relations.
+The founding page lists every willing country, each asked unless the player leaves it out (`te_io_invite_sgui`; kept in
+`te_io_dx` until another purpose or circle is picked), then up to eighteen that it is for but that wouldn't come, whose hover
+says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. Notices and events
 can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the two events stay open

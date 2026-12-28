@@ -154,6 +154,29 @@ te_io_pick_open = {
 	}
 }
 
+# A forecast's motion takes two votes for each one against (te_io_needed is the same rule for
+# votes cast). Scope: organization or row.
+te_io_two_thirds = {
+	OR = {
+		var:te_io_mt = 0
+		var:te_io_mt = 2
+		var:te_io_mt >= 4
+	}
+}
+
+# scope:te_io_o, a draft, doesn't count the country among the willing. Scope: country.
+te_io_draft_unwilling = {
+	save_temporary_scope_as = te_io_tc
+	trigger_if = {
+		limit = { scope:te_io_o = { has_variable_list = te_io_w } }
+		NOT = {
+			scope:te_io_o = {
+				is_target_in_variable_list = { name = te_io_w target = scope:te_io_tc }
+			}
+		}
+	}
+}
+
 # The world has room for one more for the purpose var:te_io_pk, as far as the AI
 # is concerned; a player may always found one. Scope: country.
 te_io_room = {
