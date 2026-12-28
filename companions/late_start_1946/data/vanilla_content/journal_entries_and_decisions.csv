@@ -1,5 +1,5 @@
 kind,key,name,vanilla_file,status,can_happen_in_1946,what_starts_it,recommendation,cheapest_way_to_close_or_fix,note
-journal entry,je_abolish_monarchy,Stamp Out Monarchism,00_abolish_monarchy,suits the period,yes,Leaving monarchy by law.,keep,,Italy voted in June 1946; Bulgaria did in September.
+journal entry,je_abolish_monarchy,Stamp Out Monarchism,00_abolish_monarchy,suits the period,yes,Leaving monarchy by law.,keep,,"Italy voted in June 1946; Bulgaria did in September. History marks the countries that were republics already, or their law would open it on the first day (build_nations.py)."
 journal entry,je_acw_countdown,The Slavery Debate,00_acw_entries,never appears,no,"Added only by vanilla's opening history, which the companion doesn't load.",none,,
 journal entry,je_acw_war,The American Civil War,00_acw_entries,never appears,no,"Follows The Slavery Debate, which never starts.",none,,
 journal entry,je_acw_reconstruction,Reconstruction,00_acw_entries,never appears,no,"Follows The Slavery Debate, which never starts.",none,,
