@@ -118,6 +118,7 @@ ch_cultural_institute_action = {
 				multiply = 0.6
 			}
 			in_default = no
+			ch_ai_hostile_to_target = no
 			NOT = { has_war_with = scope:target_country }
 			scope:target_country = { country_rank >= rank_value:minor_power }
 			OR = {
@@ -199,11 +200,11 @@ ch_charm_offensive_action = {
 				multiply = 0.6
 			}
 			in_default = no
+			ch_ai_hostile_to_target = no
 			NOT = { has_war_with = scope:target_country }
 			scope:target_country = { country_rank >= rank_value:major_power }
 			scope:target_country.relations:root < relations_threshold:cordial
 			scope:target_country.relations:root > relations_threshold:poor
-			NOT = { has_diplomatic_pact = { who = scope:target_country type = rivalry } }
 		}
 
 		propose_score = {
@@ -346,6 +347,7 @@ ch_scholarships_action = {
 				multiply = 0.6
 			}
 			in_default = no
+			ch_ai_hostile_to_target = no
 			NOT = { has_war_with = scope:target_country }
 			scope:target_country.relations:root >= relations_threshold:cordial
 			OR = {
@@ -426,6 +428,7 @@ ch_court_bloc_member_action = {
 				multiply = 0.6
 			}
 			in_default = no
+			ch_ai_hostile_to_target = no
 			NOT = { has_war_with = scope:target_country }
 			is_power_bloc_leader = yes
 			NOT = { is_in_same_power_bloc = scope:target_country }
@@ -574,6 +577,7 @@ ch_offer_mediation_action = {
 				multiply = 0.6
 			}
 			in_default = no
+			ch_ai_hostile_to_target = no
 			is_at_war = no
 			country_rank >= rank_value:major_power
 			scope:target_country = { country_rank >= rank_value:minor_power }

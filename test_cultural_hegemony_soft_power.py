@@ -97,6 +97,19 @@ class ActTests(unittest.TestCase):
                 self.assertRegex(cost, rf"value = ch_cost_{key}\n\tdivide = ch_reach_into_target")
                 self.assertIn("multiply = ch_cost_institute_discount", cost)
 
+    def test_the_ai_makes_no_friendly_act_toward_a_country_it_works_against(self):
+        gate = block(read(TRIGGERS), "ch_ai_hostile_to_target")
+        for attitude in ("antagonistic", "belligerent", "domineering", "rebellious"):
+            self.assertIn(f"attitude = {attitude} }}", gate)
+        self.assertIn("type = damage_relations is_initiator = yes", gate)
+        self.assertIn("type = rivalry", gate)
+        hostile = {TARGET_ACTS["champion"], TARGET_ACTS["cover"]}
+        for action in {INSTITUTE, *TARGET_ACTS.values()}:
+            with self.subTest(action=action):
+                body = block(read(ACTIONS), action)
+                chooses = body[body.index("will_propose = {"):body.index("propose_score = {")]
+                self.assertEqual("ch_ai_hostile_to_target = no" in chooses, action not in hostile)
+
     def test_each_act_on_ourselves_pays_what_its_gate_asks(self):
         gate = block(read(TRIGGERS), "ch_possible_soft_power_act")
         self.assertIn("var:ch_soft_power >= ch_cost_$ACT$", gate)
