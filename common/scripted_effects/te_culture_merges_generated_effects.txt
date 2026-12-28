@@ -61,7 +61,7 @@ te_cmg_settle = {
 					global_var:te_cm_state_$MERGE$ ?= 1
 					te_cmg_$MERGE$_is_starter = yes
 				}
-				te_cmg_$MERGE$_carries_on = yes
+				te_cmg_$MERGE$_on_offer = yes
 			}
 		}
 		add_journal_entry = { type = je_te_cm_$MERGE$ }
@@ -915,7 +915,7 @@ te_cmg_census_east_slavic_country = {
 					global_var:te_cm_state_east_slavic ?= 1
 					te_cmg_east_slavic_is_starter = yes
 				}
-				te_cmg_east_slavic_carries_on = yes
+				te_cmg_east_slavic_on_offer = yes
 			}
 		}
 		add_journal_entry = { type = je_te_cm_east_slavic }
@@ -2195,7 +2195,7 @@ te_cmg_census_american_country = {
 					global_var:te_cm_state_american ?= 1
 					te_cmg_american_is_starter = yes
 				}
-				te_cmg_american_carries_on = yes
+				te_cmg_american_on_offer = yes
 			}
 		}
 		add_journal_entry = { type = je_te_cm_american }
@@ -2764,7 +2764,7 @@ te_cmg_census_brazilian_country = {
 					global_var:te_cm_state_brazilian ?= 1
 					te_cmg_brazilian_is_starter = yes
 				}
-				te_cmg_brazilian_carries_on = yes
+				te_cmg_brazilian_on_offer = yes
 			}
 		}
 		add_journal_entry = { type = je_te_cm_brazilian }

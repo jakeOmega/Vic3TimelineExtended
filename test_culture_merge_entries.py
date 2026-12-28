@@ -149,7 +149,10 @@ def years_tier(tier):
     return 2 if tier == 2 else 3
 
 class World:
-    """Global variables, which countries live and carry which variables, the technologies known, who is `this`."""
+    """Global variables, which countries live and carry which variables, the technologies known, who is `this`. A country
+    holds a fair part (te_cm_late_notice) of every culture whose census figure it carries, but for those in `slight`."""
+
+    slight = frozenset()
 
     def __init__(self, globals=None, alive=None, country_vars=None, techs=(), named=None, primary=(), pops=None):
         self.globals = dict(globals or {})
@@ -235,6 +238,8 @@ def _holds_one(n, world):
         return child(n, "target").value.split(":", 1)[1] in world.pops.get(world.this, set())
     if k in ("te_cm_sponsor_gone", "te_cm_part_converts"):
         return holds(_with_args(k, n, HAND_TRIGGERS), world)
+    if k.startswith("var:te_cm_held_") and v == "te_cm_late_notice":  # the parser drops the >=
+        return k.split(":", 1)[1] in world.vars.get(world.this, set()) - world.slight
     if k.startswith("var:"):  # var:x ?= 1: the country carries x (set to 1)
         return k.split(":", 1)[1] in world.vars.get(world.this, set())
     if k.startswith("global_var:te_cm_idle_") and v == "te_cm_idle_years":  # the parser drops the >=
@@ -451,7 +456,7 @@ class EntryShapeTest(unittest.TestCase):
             self.assertEqual([(c.key, c.value) for c in shown], [rule, ("OR", None)])
             # A candidate, or a country that carries a complete merge on (owner, 2026-12-12).
             self.assertEqual([(c.key, c.value) for c in shown[1].children],
-                             [("te_cmg_%s_is_candidate" % merge.key, "yes"), ("te_cmg_%s_carries_on" % merge.key, "yes")])
+                             [("te_cmg_%s_is_candidate" % merge.key, "yes"), ("te_cmg_%s_on_offer" % merge.key, "yes")])
             prune = child(entry, "disable_evaluation")
             self.assertEqual(squash(text_of_node(prune)), "NOT = { %s }" % gen._on(merge))
 
@@ -472,7 +477,7 @@ class EntryShapeTest(unittest.TestCase):
             # And a country that carries a complete merge on, the same way.
             self.assertEqual(carrier.key, "custom_tooltip")
             self.assertEqual([(c.key, c.value) for c in carrier.children],
-                             [("text", "te_cm_tt_carries_on"), ("te_cmg_%s_carries_on" % key, "yes")])
+                             [("text", "te_cm_tt_carries_on"), ("te_cmg_%s_on_offer" % key, "yes")])
 
     def test_stays_active_and_follows_a_revolution(self):
         for name, entry in self.entries.items():
@@ -507,10 +512,9 @@ class EntryShapeTest(unittest.TestCase):
             # R27: no outcome ends the entry for a rule switched off. Off is a pause.
             switches = gen.result_can_switch(merge, cfg.MERGES)
             core_left = bool(gen.core_left_slots(merge, cfg.MERGES))
-            # Another country's merge, unless this one carries a complete merge on; a complete merge once this country
-            # no longer carries it on, the starter only after its gold outcome (owner, 2026-12-12).
-            stranded = (" AND = { te_cmg_%s_has_other_starter = yes NOT = { te_cmg_%s_carries_on = yes } }"
-                        " AND = { global_var:te_cm_state_%s = 2 NOT = { te_cmg_%s_carries_on = yes }"
+            # Another country's merge, unless this one's entry is on offer; a complete merge once it isn't, the starter only after its gold outcome (owner, 2026-12-12).
+            stranded = (" AND = { te_cmg_%s_has_other_starter = yes NOT = { te_cmg_%s_on_offer = yes } }"
+                        " AND = { global_var:te_cm_state_%s = 2 NOT = { te_cmg_%s_on_offer = yes }"
                         " OR = { NOT = { te_cmg_%s_is_starter = yes } has_variable = te_cm_done_%s } }"
                         % (key, key, key, key, key, key))
             # R36: also a candidate's stranded entry once the merge's result has switched into a wider culture;
@@ -1416,7 +1420,7 @@ class CensusTailTest(unittest.TestCase):
             net = (
                 "if = { limit = { te_cm_system_enabled = yes NOT = { has_journal_entry = %s } NOT = { has_inactive_journal_entry = %s } "
                 "OR = { te_cmg_%s_can_start = yes AND = { global_var:te_cm_state_%s ?= 1 te_cmg_%s_is_starter = yes } "
-                "te_cmg_%s_carries_on = yes } } "
+                "te_cmg_%s_on_offer = yes } } "
                 "add_journal_entry = { type = %s } }" % (entry, entry, key, key, key, key, entry)
             )
             self.assertIn(net, body, key)
@@ -1818,6 +1822,7 @@ class CarryOnTest(unittest.TestCase):
                              this=this, flagged=("A",))
         world.alive["A"] = starter_alive
         world.named["te_cm_system_enabled"] = True
+        world.vars.setdefault(this, set()).add("te_cm_held_french_catalan")
         world.techs = {1, 2, 3}
         world.primary = set(primary)
         world.pops = {c: set(v) for c, v in ({"B": {"catalan"}} if pops is None else pops).items()}
@@ -1844,6 +1849,29 @@ class CarryOnTest(unittest.TestCase):
             world = self.world(**over)
             self.assertFalse(self.trig(world, "te_cmg_french_carries_on"), case)
             self.assertTrue(holds(invalid_trigger("french"), world), case)
+
+    def test_a_finished_merge_shows_no_entry_while_nothing_is_near(self):
+        # Jake, 2026-12-28: the 1946 start opened on a finished German merge, which stays in the journal for good.
+        entry = entry_nodes()["je_te_cm_french"]
+        for case in ("never measured", "a slight part", "joined elsewhere"):
+            world = self.world()
+            if case == "never measured":
+                world.vars["B"].discard("te_cm_held_french_catalan")
+            elif case == "a slight part":
+                world.slight = {"te_cm_held_french_catalan"}
+            else:
+                world.globals.update({"te_cm_joined_french_catalan": 1, "te_cm_by_catalan": "C"})
+            self.assertFalse(self.trig(world, "te_cmg_french_on_offer"), case)
+            self.assertFalse(holds(child(entry, "is_shown_when_inactive").children, world), case)
+            self.assertTrue(holds(invalid_trigger("french"), world), case)
+        # The country is still counted and still brings the culture in: only its entry waits.
+        self.assertTrue(self.trig(self.world(), "te_cmg_french_carries_on"))
+        # A culture it converts keeps the entry, whatever its share.
+        world = self.world()
+        world.slight = {"te_cm_held_french_catalan"}
+        world.globals.update({"te_cm_joined_french_catalan": 1, "te_cm_by_catalan": "B"})
+        world.vars["B"].add("te_cm_brought_french_catalan")
+        self.assertTrue(self.trig(world, "te_cmg_french_on_offer"))
 
     def test_no_one_carries_a_merge_on_once_its_result_has_switched_into_a_wider_one(self):
         # Latin took french (R36): a culture joined under B converts no more, and the census's net must not re-add an

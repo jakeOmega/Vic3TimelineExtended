@@ -956,7 +956,7 @@ class TriggerShapeTest(unittest.TestCase):
                     # The notices (2026-11-14): does the merge reach this country.
                     "involves",
                     # A complete merge carried on (owner, 2026-12-12).
-                    "can_carry_on", "outstanding", "drives_any", "carries_on",
+                    "can_carry_on", "outstanding", "drives_any", "carries_on", "on_offer",
                 )
             )
             if any(part.wait_for for part in merge.core):

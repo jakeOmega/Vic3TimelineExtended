@@ -1184,12 +1184,20 @@
   "zh": "展示实力"
  },
  "te_ecw_parade_button_desc": {
-  "en": "Hold maneuvers where the other power can see them. It raises our prestige and costs our army money for two years.",
-  "zh": "在另一强国看得见的地方举行演习。这会提高我们的威望，并在两年内增加军队开支。"
+  "en": "Hold maneuvers where the other power can see them. For two years they raise our prestige, please our armed forces and cost our army money.",
+  "zh": "在另一强国看得见的地方举行演习。两年内，这会提高我们的威望，让军队满意，并增加军队开支。"
  },
  "te_ecw_parade_desc": {
   "en": "We have held maneuvers where the other power could see them.",
   "zh": "我们在另一强国看得见的地方举行了演习。"
+ },
+ "te_ecw_parade_soviet": {
+  "en": "Parade on Red Square",
+  "zh": "红场阅兵"
+ },
+ "te_ecw_parade_soviet_desc": {
+  "en": "Our newest weapons have crossed Red Square, for our own people and the foreign attachés to see.",
+  "zh": "我们最新的武器驶过红场，让本国人民和外国武官都看在眼里。"
  },
  "te_ecw_party_unsure": {
   "en": "A Softer Line",

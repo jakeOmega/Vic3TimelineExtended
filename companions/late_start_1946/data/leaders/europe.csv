@@ -1,21 +1,21 @@
 tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
 RUS,Joseph,Stalin,ruler;ig_leader,1878.12.18,,georgian,atheist,trade_unions,vanguardist,ruthless;persistent;expert_political_operator,GREATER_CAUCASUS,state_leaders_1946;wikidata_people,"General secretary and head of the government. He held real power, so he stands above Kalinin, the formal head of state"
-RUS,Georgy,Zhukov,general;ig_leader,1896.12.1,,russian,atheist,armed_forces,communist_leader,direct;expert_offensive_planner,TULA,wikidata_people,Commander of the Soviet forces in Germany until April 1946
+RUS,Georgy,Zhukov,general;ig_leader,1896.12.1,,russian,atheist,armed_forces,vanguardist,direct;expert_offensive_planner,TULA,wikidata_people,Commander of the Soviet forces in Germany until April 1946
 RUS,Andrei,Zhdanov,ig_leader,1896.2.26,,russian,atheist,intelligentsia,vanguardist,bigoted;experienced_political_operator,TAURIDA,wikidata_people,"Secretary of the party and its chief in Leningrad through the siege, soon in charge of culture and ideology. Also head of the Allied commission in Finland"
-RUS,Nikolai,Voznesensky,ig_leader,1903.12.1,,russian,atheist,industrialists,communist_leader,ambitious;master_bureaucrat,TULA,wikidata_people,Head of the state planning committee. The industrialists stand for the managers of state industry
-RUS,Andrei,Andreyev,ig_leader,1895.10.30,,russian,atheist,rural_folk,communist_leader,compliant;basic_political_operator,SMOLENSK,wikidata_people,Commissar of agriculture until 1946
-RUS,Anastas,Mikoyan,ig_leader,1895.11.25,,armenian,atheist,petty_bourgeoisie,communist_leader,tactful;experienced_political_operator,ARMENIA,wikidata_people,Commissar of foreign trade. The petty bourgeoisie stand for clerks and officials
+RUS,Nikolai,Voznesensky,ig_leader,1903.12.1,,russian,atheist,industrialists,vanguardist,ambitious;master_bureaucrat,TULA,wikidata_people,Head of the state planning committee. The industrialists stand for the managers of state industry
+RUS,Andrei,Andreyev,ig_leader,1895.10.30,,russian,atheist,rural_folk,vanguardist,compliant;basic_political_operator,SMOLENSK,wikidata_people,Commissar of agriculture until 1946
+RUS,Anastas,Mikoyan,ig_leader,1895.11.25,,armenian,atheist,petty_bourgeoisie,vanguardist,tactful;experienced_political_operator,ARMENIA,wikidata_people,Commissar of foreign trade. The petty bourgeoisie stand for clerks and officials
 RUS,Patriarch,Alexy,ig_leader,1877.11.8,,russian,,devout,traditionalist,compliant;pious,MOSCOW,wikidata_people,"Alexy I, elected patriarch in February 1945 with the state's consent"
-RUS,Aleksandr,Vasilevsky,general,1895.9.30,,russian,atheist,armed_forces,communist_leader,tactful;expert_offensive_planner,KOSTROMA,wikidata_people,Won the campaign in Manchuria. Chief of the general staff again from March 1946
-RUS,Rodion,Malinovsky,general,1898.11.23,,ukrainian,atheist,armed_forces,communist_leader,meticulous;experienced_offensive_planner,CHERSON,wikidata_people,Commander in Transbaikal and Manchuria
-RUS,Leonid,Govorov,general,1897.2.22,,russian,atheist,armed_forces,communist_leader,reserved;expert_artillery_commander,VYATKA,wikidata_people,Commander of the Leningrad military district
-RUS,Fyodor,Tolbukhin,general,1894.6.16,,russian,atheist,armed_forces,communist_leader,honorable;experienced_offensive_planner,YAROSLAVL,wikidata_people,Commander of the Southern Group of Forces in Romania and Bulgaria
-RUS,Ivan,Konev,general,1897.12.28,,russian,atheist,armed_forces,communist_leader,ruthless;expert_offensive_planner,VOLOGDA,wikidata_people,Commander of the Central Group of Forces in Austria and Hungary
-RUS,Konstantin,Rokossovsky,general,1896.12.21,,polish,atheist,armed_forces,communist_leader,charismatic;expert_offensive_planner,MAZOVIA,wikidata_people,Commander of the Northern Group of Forces in Poland
-RUS,Nikolai,Kuznetsov,admiral,1904.7.24,,russian,atheist,armed_forces,communist_leader,honorable;experienced_naval_commander,ARKHANGELSK,wiki_kuznetsov,People's commissar of the navy
-RUS,Vladimir,Tributs,admiral,1900.7.28,,russian,atheist,armed_forces,communist_leader,persistent;basic_naval_commander,INGRIA,wikidata_people,Commander of the Baltic Fleet
-RUS,Filipp,Oktyabrsky,admiral,1899.10.23,,russian,atheist,armed_forces,communist_leader,ambitious;basic_naval_commander,TVER,wikidata_people,Commander of the Black Sea Fleet
-RUS,Ivan,Yumashev,admiral,1895.10.9,,russian,atheist,armed_forces,communist_leader,reserved;basic_naval_commander,GREATER_CAUCASUS,wikidata_people,Commander of the Pacific Fleet
+RUS,Aleksandr,Vasilevsky,general,1895.9.30,,russian,atheist,armed_forces,vanguardist,tactful;expert_offensive_planner,KOSTROMA,wikidata_people,Won the campaign in Manchuria. Chief of the general staff again from March 1946
+RUS,Rodion,Malinovsky,general,1898.11.23,,ukrainian,atheist,armed_forces,vanguardist,meticulous;experienced_offensive_planner,CHERSON,wikidata_people,Commander in Transbaikal and Manchuria
+RUS,Leonid,Govorov,general,1897.2.22,,russian,atheist,armed_forces,vanguardist,reserved;expert_artillery_commander,VYATKA,wikidata_people,Commander of the Leningrad military district
+RUS,Fyodor,Tolbukhin,general,1894.6.16,,russian,atheist,armed_forces,vanguardist,honorable;experienced_offensive_planner,YAROSLAVL,wikidata_people,Commander of the Southern Group of Forces in Romania and Bulgaria
+RUS,Ivan,Konev,general,1897.12.28,,russian,atheist,armed_forces,vanguardist,ruthless;expert_offensive_planner,VOLOGDA,wikidata_people,Commander of the Central Group of Forces in Austria and Hungary
+RUS,Konstantin,Rokossovsky,general,1896.12.21,,polish,atheist,armed_forces,vanguardist,charismatic;expert_offensive_planner,MAZOVIA,wikidata_people,Commander of the Northern Group of Forces in Poland
+RUS,Nikolai,Kuznetsov,admiral,1904.7.24,,russian,atheist,armed_forces,vanguardist,honorable;experienced_naval_commander,ARKHANGELSK,wiki_kuznetsov,People's commissar of the navy
+RUS,Vladimir,Tributs,admiral,1900.7.28,,russian,atheist,armed_forces,vanguardist,persistent;basic_naval_commander,INGRIA,wikidata_people,Commander of the Baltic Fleet
+RUS,Filipp,Oktyabrsky,admiral,1899.10.23,,russian,atheist,armed_forces,vanguardist,ambitious;basic_naval_commander,TVER,wikidata_people,Commander of the Black Sea Fleet
+RUS,Ivan,Yumashev,admiral,1895.10.9,,russian,atheist,armed_forces,vanguardist,reserved;basic_naval_commander,GREATER_CAUCASUS,wikidata_people,Commander of the Pacific Fleet
 GBR,King,George VI,ruler,1895.12.14,,british,,landowners,moderate,reserved;honorable,EAST_ANGLIA,state_leaders_1946;wikidata_people,King since December 1936
 GBR,Princess,Elizabeth,heir,1926.4.21,yes,british,,landowners,moderate,reserved;tactful,HOME_COUNTIES,wikidata_people,Heir presumptive
 GBR,Clement,Attlee,ig_leader,1883.1.3,,british,,trade_unions,reformer,reserved;master_bureaucrat,HOME_COUNTIES,wikidata_people,"Labour prime minister since July 26, 1945"
@@ -51,8 +51,8 @@ GUS,Ludwig,Erhard,ig_leader,1897.2.4,,south_german,,industrialists,market_libera
 GUK,Sir Brian,Robertson,ruler,1896.7.22,,british,,armed_forces,moderate,tactful;master_bureaucrat,HOME_COUNTIES,wikidata_people,"Deputy military governor, who ran the zone. The governor, Montgomery, is the British commander. Born in India"
 GUK,Kurt,Schumacher,ig_leader,1895.10.13,,north_german,,trade_unions,reformer,wrathful;inspirational_orator,HANNOVER,wikidata_people,"Leader of the Social Democrats in the western zones. Born in Culm, which is now Polish"
 GUK,Konrad,Adenauer,ig_leader,1876.1.5,,north_german,,devout,moderate,persistent;expert_political_operator,NORTH_RHINE,wikidata_people,"Rhineland Christian Democrat, who took over his party in the zone on January 22, 1946"
-GSV,Vasily,Sokolovsky,ruler,1897.7.21,,russian,atheist,armed_forces,communist_leader,meticulous;master_bureaucrat,BRANDENBURG,wikidata_people,"Deputy head of the Soviet military administration. The head, Zhukov, is the Soviet commander. Born near Bialystok"
-GSV,Wilhelm,Pieck,ig_leader,1876.1.3,,north_german,atheist,trade_unions,communist_leader,tactful;experienced_political_operator,BRANDENBURG,wikidata_people,Chairman of the Communist Party. Born in Guben
+GSV,Vasily,Sokolovsky,ruler,1897.7.21,,russian,atheist,armed_forces,vanguardist,meticulous;master_bureaucrat,BRANDENBURG,wikidata_people,"Deputy head of the Soviet military administration. The head, Zhukov, is the Soviet commander. Born near Bialystok"
+GSV,Wilhelm,Pieck,ig_leader,1876.1.3,,north_german,atheist,trade_unions,vanguardist,tactful;experienced_political_operator,BRANDENBURG,wikidata_people,Chairman of the Communist Party. Born in Guben
 GSV,Otto,Grotewohl,ig_leader,1894.3.11,,north_german,,intelligentsia,reformer,compliant;basic_political_operator,BRANDENBURG,wikidata_people,"Leader of the Social Democrats in Berlin, who merged with the Communists in April 1946"
 GSV,Jakob,Kaiser,ig_leader,1888.2.8,,south_german,,devout,moderate,persistent;basic_political_operator,BRANDENBURG,wikidata_people,"Led the Christian Democrats in the zone from December 20, 1945"
 GSV,Wilhelm,Külz,ig_leader,1875.2.18,,north_german,,petty_bourgeoisie,liberal_leader,compliant;basic_political_operator,SAXONY,wikidata_people,Leader of the Liberal Democrats
@@ -76,7 +76,7 @@ BUL,Georgi,Dimitrov,ig_leader,1882.6.18,,bulgarian,atheist,trade_unions,vanguard
 BUL,Nikola,Petkov,ig_leader,1893.7.21,,bulgarian,,rural_folk,land_reformer,honorable;basic_political_operator,BULGARIA,wikidata_people,Leader of the Agrarians who had left the government
 BUL,Damyan,Velchev,general;ig_leader,1883.3.4,,bulgarian,,armed_forces,authoritarian,ambitious;basic_defensive_strategist,BULGARIA,wiki_velchev;wikidata_people,Minister of war. His birthday was February 20 in the old calendar
 CZH,Edvard,Beneš,ruler;ig_leader,1884.5.28,,czech,,intelligentsia,liberal_leader,tactful;experienced_diplomat,BOHEMIA,state_leaders_1946;wikidata_people,President
-CZH,Klement,Gottwald,ig_leader,1896.11.23,,czech,atheist,trade_unions,communist_leader,persistent;experienced_political_operator,MORAVIA,wikidata_people,Communist leader and deputy prime minister
+CZH,Klement,Gottwald,ig_leader,1896.11.23,,czech,atheist,trade_unions,vanguardist,persistent;experienced_political_operator,MORAVIA,wikidata_people,Communist leader and deputy prime minister
 CZH,Jan,Šrámek,ig_leader,1870.8.11,,czech,,devout,moderate,persistent;basic_political_operator,MORAVIA,wikidata_people,Priest and leader of the People's Party
 CZH,Jozef,Lettrich,ig_leader,1905.6.17,,slovak,,petty_bourgeoisie,liberal_leader,direct;basic_political_operator,SLOVAKIA,wikidata_people,Leader of the Democratic Party in Slovakia
 CZH,Ludvík,Svoboda,general,1895.11.25,,czech,,armed_forces,moderate,honorable;experienced_offensive_planner,MORAVIA,wikidata_people,"Minister of defense, former commander of the Czechoslovak corps in the East"
@@ -154,7 +154,7 @@ SWI,Karl,Kobelt,ruler;ig_leader,1891.8.1,,alemannic,,industrialists,moderate,met
 SWI,Ernst,Nobs,ig_leader,1886.7.14,,alemannic,,trade_unions,reformer,honorable;basic_political_operator,WEST_SWITZERLAND,wikidata_people,First Social Democrat in the Federal Council
 SWI,Eduard von,Steiger,ig_leader,1881.7.2,,alemannic,,rural_folk,traditionalist,direct;basic_political_operator,WEST_SWITZERLAND,wikidata_people,Federal councillor from the farmers' party
 TRE,John,Harding,ruler;general,1896.2.10,,british,,armed_forces,moderate,honorable;experienced_offensive_planner,WEST_COUNTRY,wiki_harding;wikidata_people,"British commander of XIII Corps, which held Zone A"
-YUG,Josip Broz,Tito,ruler;ig_leader;general,1892.5.7,,croat,atheist,armed_forces,communist_leader,charismatic;expert_political_operator;experienced_defensive_strategist,CROATIA,state_leaders_1946;wikidata_people,Marshal and prime minister. Ivan Ribar was the formal head of state
+YUG,Josip Broz,Tito,ruler;ig_leader;general,1892.5.7,,croat,atheist,armed_forces,vanguardist,charismatic;expert_political_operator;experienced_defensive_strategist,CROATIA,state_leaders_1946;wikidata_people,Marshal and prime minister. Ivan Ribar was the formal head of state
 YUG,Edvard,Kardelj,ig_leader,1910.1.27,,slovene,atheist,intelligentsia,communist_leader,reserved;erudite,SLOVENIA,wikidata_people,"Deputy prime minister, who drafted the constitution"
 YUG,Aleksandar,Ranković,ig_leader,1909.11.28,,serb,atheist,trade_unions,vanguardist,ruthless;experienced_political_operator,WESTERN_SERBIA,wikidata_people,Head of the political police and of party appointments
 YUG,Koča,Popović,general,1908.3.14,,serb,atheist,armed_forces,communist_leader,brave;experienced_offensive_planner,WESTERN_SERBIA,wikidata_people,Chief of the general staff

@@ -222,6 +222,14 @@ class ColdWarTest(unittest.TestCase):
         for modifier in ("te_ecw_four_powers", "te_ecw_zone_in_austria"):
             self.assertIn(f"{rate:.1%} of Austria's yearly GDP", self.loc[f"{modifier}_desc"])
 
+    def test_moscow_pays_more_for_its_parades_and_gains_at_home(self):
+        us, ussr = (dict(re.findall(r"(\w+) = (-?[\d.]+)$", self.body(name), re.M)) for name in ("te_ecw_parade", "te_ecw_parade_soviet"))
+        self.assertNotIn("country_legitimacy_base_add", us)
+        self.assertEqual("5", ussr["country_legitimacy_base_add"])
+        self.assertGreater(float(ussr["country_military_goods_cost_mult"]), float(us["country_military_goods_cost_mult"]))
+        for side in (us, ussr):
+            self.assertGreater(float(side["interest_group_ig_armed_forces_approval_add"]), 0)
+
     def test_the_italian_vote_follows_the_campaign(self):
         real = self.front_wins("italy_american", "italy_soviet", "campaign ?= 1", "te_ecw_prague", "te_ecw_joined")
         alone = self.front_wins("campaign ?= 3")

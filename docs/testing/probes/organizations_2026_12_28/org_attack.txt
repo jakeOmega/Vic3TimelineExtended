@@ -1,0 +1,7 @@
+# Russia moves against Belgium, a member of the common defense.
+c:RUS = {
+	create_diplomatic_play = {
+		target_country = c:BEL
+		type = dp_humiliation
+	}
+}

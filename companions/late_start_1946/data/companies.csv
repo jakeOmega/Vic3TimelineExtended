@@ -43,7 +43,7 @@ IRE,guinness,,LEINSTER,1759.12.31,5,1,5,2,pick,food_industry=40,,Ireland's large
 FRA,mines_anzin,Houillères du Nord et du Pas-de-Calais,FRENCH_LOW_COUNTRIES,1944.12.13,5,5,4,5,pick,coal_mine=55,,Anzin and the other northern pits were made one state company in December 1944. The battle for coal decided the winter of 1945
 FRA,renault,Régie nationale des usines Renault,ILE_DE_FRANCE,1945.1.16,4,4,5,5,pick,automotive_industry=35;motor_industry=10,,"Confiscated and nationalized in January 1945. The showpiece of state industry, with a strong Communist union"
 FRA,schneider_creusot,,BURGUNDY,1836.10.21,4,5,5,3,pick,steel_mill=12;artillery_foundry=50;motor_industry=20,,"Steel, guns and locomotives"
-FRA,michelin,,RHONE,1889.5.28,3,3,5,2,pick,synthetics_plant_rubber=50;rubber_plantation=15,,"Tires, and rubber estates in Indochina, which stay out while that is a country of its own"
+FRA,michelin,,RHONE,1889.5.28,3,3,5,2,pick,synthetics_plant_rubber=60,,"Tires. Its rubber estates in Indochina stay out while that is a country of its own"
 FRA,saint_etienne,,RHONE,1764.1.1,2,4,5,2,pick,arms_industry=60;artillery_foundry=20;munition_plant=20,,"The state small arms factory, rearming the French forces"
 FRA,fcm,,PROVENCE,1856.1.1,2,3,5,2,no,shipyard=30,,Shipyards at La Seyne
 FRA,societe_mokta_el_hadid,,CONSTANTINE,1865.1.1,2,2,4,2,no,iron_mine=10,,Algerian iron

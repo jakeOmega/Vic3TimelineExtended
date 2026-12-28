@@ -42,6 +42,15 @@ te_ecw_parade = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	country_prestige_mult = 0.05
 	country_military_goods_cost_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = 2
+}
+
+te_ecw_parade_soviet = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+	interest_group_ig_armed_forces_approval_add = 2
+	country_military_goods_cost_mult = 0.08
 }
 
 te_ecw_ahead = {

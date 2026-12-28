@@ -83,6 +83,7 @@ Always no in this mod, and not candidates for switching on. A companion mod with
 |---|---|---|
 | A subject with a settlement to come | The AI's monthly review doesn't free it before the event that decides its future | `te_awaits_scripted_settlement` |
 | Land whose war of independence events tell | The general rules start no second rising there | `te_state_awaits_scripted_settlement` |
+| A start that has international organizations | They run whatever the game rule says | `te_start_runs_organizations` |
 
 ## Retired, kept so that saves load
 

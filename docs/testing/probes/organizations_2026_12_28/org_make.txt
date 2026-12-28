@@ -1,0 +1,144 @@
+# Played country Great Britain, a member and not the founder. The recipe of organizations.md, four times.
+te_io_store_make = yes
+# The common defense, name 901
+c:FRA = {
+	set_variable = { name = te_io_pk value = 1 }
+	set_variable = { name = te_io_pb value = 6 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+scope:te_io_o = {
+	set_variable = { name = te_io_nm value = 901 }
+	set_variable = { name = te_io_sp value = 50 }
+	set_variable = { name = te_io_hy value = 1850 }
+	set_variable = { name = te_io_d value = 3 }
+	set_variable = { name = te_io_y0 value = 1820 }
+	add_to_variable_list = { name = te_io_l target = c:FRA }
+	add_to_variable_list = { name = te_io_l target = c:GBR }
+	add_to_variable_list = { name = te_io_l target = c:BEL }
+	add_to_variable_list = { name = te_io_l target = c:SPA }
+	add_to_variable_list = { name = te_io_l target = c:POR }
+	add_to_variable_list = { name = te_io_l target = c:SWE }
+	add_to_variable_list = { name = te_io_l target = c:DEN }
+	add_to_variable_list = { name = te_io_l target = c:USA }
+	add_to_variable_list = { name = te_io_l target = c:SAR }
+}
+c:GBR = { save_scope_as = te_io_c }
+te_io_join = yes
+c:BEL = { save_scope_as = te_io_c }
+te_io_join = yes
+c:SPA = { save_scope_as = te_io_c }
+te_io_join = yes
+c:POR = { save_scope_as = te_io_c }
+te_io_join = yes
+c:SWE = { save_scope_as = te_io_c }
+te_io_join = yes
+c:USA = { save_scope_as = te_io_c }
+te_io_join = yes
+te_io_activate = yes
+# A council, name 903
+c:FRA = {
+	set_variable = { name = te_io_pk value = 3 }
+	set_variable = { name = te_io_pb value = 6 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+scope:te_io_o = {
+	set_variable = { name = te_io_nm value = 903 }
+	set_variable = { name = te_io_sp value = 50 }
+	set_variable = { name = te_io_hy value = 1850 }
+	set_variable = { name = te_io_d value = 1 }
+	set_variable = { name = te_io_y0 value = 1820 }
+	add_to_variable_list = { name = te_io_l target = c:FRA }
+	add_to_variable_list = { name = te_io_l target = c:GBR }
+	add_to_variable_list = { name = te_io_l target = c:BEL }
+	add_to_variable_list = { name = te_io_l target = c:SPA }
+	add_to_variable_list = { name = te_io_l target = c:POR }
+	add_to_variable_list = { name = te_io_l target = c:SWE }
+	add_to_variable_list = { name = te_io_l target = c:DEN }
+	add_to_variable_list = { name = te_io_l target = c:USA }
+	add_to_variable_list = { name = te_io_l target = c:SAR }
+}
+c:GBR = { save_scope_as = te_io_c }
+te_io_join = yes
+c:SWE = { save_scope_as = te_io_c }
+te_io_join = yes
+c:BEL = { save_scope_as = te_io_c }
+te_io_join = yes
+te_io_activate = yes
+# Not a founding member: the control
+c:DEN = { save_scope_as = te_io_c }
+te_io_join = yes
+scope:te_io_o = { te_io_count = yes }
+# A council, name 904
+c:FRA = {
+	set_variable = { name = te_io_pk value = 3 }
+	set_variable = { name = te_io_pb value = 6 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+scope:te_io_o = {
+	set_variable = { name = te_io_nm value = 904 }
+	set_variable = { name = te_io_sp value = 50 }
+	set_variable = { name = te_io_hy value = 1850 }
+	set_variable = { name = te_io_d value = 1 }
+	set_variable = { name = te_io_y0 value = 1820 }
+	add_to_variable_list = { name = te_io_l target = c:FRA }
+	add_to_variable_list = { name = te_io_l target = c:GBR }
+	add_to_variable_list = { name = te_io_l target = c:BEL }
+	add_to_variable_list = { name = te_io_l target = c:SPA }
+	add_to_variable_list = { name = te_io_l target = c:POR }
+	add_to_variable_list = { name = te_io_l target = c:SWE }
+	add_to_variable_list = { name = te_io_l target = c:DEN }
+	add_to_variable_list = { name = te_io_l target = c:USA }
+	add_to_variable_list = { name = te_io_l target = c:SAR }
+}
+c:GBR = { save_scope_as = te_io_c }
+te_io_join = yes
+c:SWE = { save_scope_as = te_io_c }
+te_io_join = yes
+c:BEL = { save_scope_as = te_io_c }
+te_io_join = yes
+te_io_activate = yes
+# Not a founding member: the control
+c:DEN = { save_scope_as = te_io_c }
+te_io_join = yes
+scope:te_io_o = { te_io_count = yes }
+# A council, name 905
+c:FRA = {
+	set_variable = { name = te_io_pk value = 3 }
+	set_variable = { name = te_io_pb value = 6 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+scope:te_io_o = {
+	set_variable = { name = te_io_nm value = 905 }
+	set_variable = { name = te_io_sp value = 50 }
+	set_variable = { name = te_io_hy value = 1850 }
+	set_variable = { name = te_io_d value = 1 }
+	set_variable = { name = te_io_y0 value = 1820 }
+	add_to_variable_list = { name = te_io_l target = c:FRA }
+	add_to_variable_list = { name = te_io_l target = c:GBR }
+	add_to_variable_list = { name = te_io_l target = c:BEL }
+	add_to_variable_list = { name = te_io_l target = c:SPA }
+	add_to_variable_list = { name = te_io_l target = c:POR }
+	add_to_variable_list = { name = te_io_l target = c:SWE }
+	add_to_variable_list = { name = te_io_l target = c:DEN }
+	add_to_variable_list = { name = te_io_l target = c:USA }
+	add_to_variable_list = { name = te_io_l target = c:SAR }
+}
+c:GBR = { save_scope_as = te_io_c }
+te_io_join = yes
+c:SWE = { save_scope_as = te_io_c }
+te_io_join = yes
+c:BEL = { save_scope_as = te_io_c }
+te_io_join = yes
+te_io_activate = yes
+# Not a founding member: the control
+c:DEN = { save_scope_as = te_io_c }
+te_io_join = yes
+scope:te_io_o = { te_io_count = yes }

@@ -303,8 +303,10 @@ world:
 | Moscow was asked to leave Austria and stayed | +5 |
 
 Two buttons move it. Propose Talks takes off 10 points and adds 10 relations.
-Show Our Strength adds 5 points, costs 10 relations and raises army costs, and
-gives you prestige. Each can be used once every two years.
+Show Our Strength adds 5 points, costs 10 relations and raises army costs for two
+years. In return it gives you prestige and a happier Armed Forces and, in the
+Soviet Union, 5 legitimacy; Moscow's army costs also rise more. Each can be used
+once every two years.
 
 Tension below 25 changes what the world offers. NATO isn't proposed, the AI is far
 more willing to settle on one neutral Germany, and Austria can go free years
@@ -743,7 +745,11 @@ are few and your towns still damaged.
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
 
 First Lightning follows your nuclear program, not the calendar, so more funding
-brings it sooner. Doctors save Stalin three times in ten, and the question comes
+brings it sooner. The party picks who leads your interest groups until 1966, except the Devout
+and the Landowners: most are Vanguardists, who want single-party rule, and about one in seven is a
+Communist, who would rather have Labour Suffrage. Yugoslavia, Albania, Mongolia and Communist China
+work the same way. Of Stalin's heirs, Malenkov and Khrushchev are Vanguardists and Beria is a
+Communist. Doctors save Stalin three times in ten, and the question comes
 back each March while he lives. Until March 1953 he returns to office if an election
 unseats him, as long as you keep the council republic and single-party rule. The
 quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he defies you and
@@ -1115,6 +1121,9 @@ already have the technology for them:
 - India, Indonesia and China, as unions of their regions
 - the Balkan Federation
 - Germany, Italy and Yugoslavia
+
+Nor does it take Cooperative Ownership in a Communist one-party state while a Vanguardist rules
+it. Yugoslavia may from June 1950, if it has left the Soviet bloc.
 
 It may not give its power bloc Market Unification either, which would put all of NATO in one
 market.

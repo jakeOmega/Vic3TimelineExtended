@@ -34,6 +34,11 @@ The third, with relations counted:
 |---|---|---|
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
+**Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
+after answering, Guatemala, Nicaragua and Haiti (`undecided=0`) and Peru and the United States twice (`undecided=1`) stood on
+the victim's side of the play. It reads the play alone. Not seen yet: that they fight when the play becomes a war, and an
+answer given after the war has begun (`join_war`), which only a player can give.
+
 ## To look at
 
 1. An observer game from 1836 to about 1950: how many organizations there are each decade, of which purposes, and that no
@@ -46,3 +51,6 @@ The third, with relations counted:
 5. A revolution wins in a member: the new government keeps the seat, once, with its modifiers.
 6. An AI attacks a member of a common defense: whether it backs down once the others have joined, and how often a play
    ends with most of a continent on one side.
+7. A start that has organizations of its own ([the recipe](../systems/mod_systems/organizations.md#organizations-a-start-date-has)),
+   after a year: every founding member still sits in each, a seat takes `te_io_sp` from great and small alike, the names and the
+   countries it is for read right on the page, and playing a member that isn't the founder brings no invitation on the first day.
