@@ -73,6 +73,7 @@ Columns and Guarded Villages add to Political Violence's Resentment (`te_reb_res
 
 | Where | What |
 |---|---|
+| [Garrisons](garrisons.md) | the chance, the activism needed, the ground at the start and the Reach all read how well a state is held |
 | `te_pa_org_mob_base_value` | leaves out the rebellion's step (`te_reb_act_now`), or Mobilization's band would cancel what an answer does |
 | `te_pa_osa_located` | an organization whose movement has a rebellion can be found |
 | `te_pa_orgv_can_parallel`, `te_pa_orgv_c_parallel_break` | no Parallel Administration beside a rebellion; one that stands ends as it begins |

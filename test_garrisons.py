@@ -1,0 +1,112 @@
+"""Garrisons (docs/systems/mod_systems/garrisons.md).
+
+Holds what a mistake would hide: a reason is read, faded and dropped wherever another is, a state's record goes whole,
+the order takes down only what it built, land taken in a civil war asks for nothing, and the text's figures are the
+script's.
+"""
+import re
+import unittest
+from pathlib import Path
+
+from test_proxy_war import _block, _read
+
+ROOT = Path(__file__).resolve().parent
+TRIGGERS = _read("common/scripted_triggers/te_garrison_triggers.txt")
+EFFECTS = _read("common/scripted_effects/te_garrison_effects.txt")
+VALUES = _read("common/script_values/te_garrison_values.txt")
+REB_EFFECTS = _read("common/scripted_effects/te_rebellion_effects.txt")
+REB_VALUES = _read("common/script_values/te_rebellion_values.txt")
+PULSE = _read("common/on_actions/te_rebellion_on_actions.txt")
+LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
+REASONS = ("war", "rose")
+
+
+def _value(name):
+    return float(re.search(rf"^{name} = (-?[\d.]+)\s*$", VALUES, re.M)[1])
+
+
+def _text(key):
+    return re.search(rf'^ {re.escape(key)}:0 "(.*)"$', LOC, re.M)[1]
+
+
+class ReasonTests(unittest.TestCase):
+    def test_every_reason_asked_is_known(self):
+        asked = set(re.findall(r"te_gar_ask = \{ WHY = (\w+)", EFFECTS + REB_EFFECTS))
+        self.assertEqual(asked, set(REASONS))
+
+    def test_each_reason_is_read_faded_shown_and_dropped(self):
+        for why in REASONS:
+            with self.subTest(reason=why):
+                self.assertIn(f"has_variable = te_gar_r_{why}", _block(TRIGGERS, "te_gar_asked"))
+                self.assertIn(f"min = var:te_gar_r_{why}", _block(VALUES, "te_gar_share"))
+                self.assertIn(f"WHY = {why} ", _block(EFFECTS, "te_gar_fade_all"))
+                self.assertIn(f"remove_variable = te_gar_r_{why}\n", _block(EFFECTS, "te_gar_drop"))
+                self.assertIn(f"te_gar_shown_{why}'", _text("te_gar_row_tt"))
+
+    def test_a_live_reason_counts_as_asked(self):
+        self.assertIn("te_gar_live_share > 0", _block(TRIGGERS, "te_gar_asked"))
+        self.assertIn("value = te_gar_live_share", _block(VALUES, "te_gar_share"))
+
+    def test_the_record_goes_whole(self):
+        kept = set(re.findall(r"set_variable = \{ name = (te_gar_(?:holder|people|need)) value", EFFECTS))
+        self.assertEqual(kept, {"te_gar_holder", "te_gar_people", "te_gar_need"})
+        for name in kept:
+            self.assertIn(f"remove_variable = {name}\n", _block(EFFECTS, "te_gar_drop"))
+
+    def test_civil_wars_ask_for_nothing(self):
+        war = _block(TRIGGERS, "te_gar_at_foreign_war")
+        self.assertEqual(war.count("is_revolutionary = no") + war.count("is_revolutionary = yes"), 2)
+        self.assertEqual(war.count("is_secessionist = no") + war.count("is_secessionist = yes"), 2)
+        month = _block(EFFECTS, "te_gar_month")
+        self.assertLess(month.index("te_gar_take_note"), month.index("te_gar_watch_land"),
+                        "a conqueror would write its own name over the loser's before it looked")
+
+    def test_a_revolution_s_winner_keeps_its_garrisons(self):
+        self.assertIn("te_gar_take_over = yes", _block(REB_EFFECTS, "te_reb_repair_after_civil_war"))
+
+
+class OrderTests(unittest.TestCase):
+    def test_takes_down_only_what_it_built(self):
+        body = _block(EFFECTS, "te_gar_follow_order")
+        for part in body.split("remove_building")[:-1]:
+            self.assertIn("has_variable = te_gar_built", part.split("else_if")[-1])
+
+    def test_builds_only_what_it_can_pay_for(self):
+        body = _block(EFFECTS, "te_gar_follow_order")
+        self.assertLess(body.index("te_gar_can_pay = yes"), body.index("start_building_construction"))
+
+
+class RebellionTests(unittest.TestCase):
+    def test_the_month_comes_first(self):
+        pulse = _block(PULSE, "te_reb_monthly_country")
+        self.assertLess(pulse.index("te_gar_month = yes"), pulse.index("te_reb_month = yes"))
+        self.assertLess(pulse.index("te_gar_read_movements = yes"), pulse.index("te_reb_look_over = yes"))
+        self.assertLess(pulse.index("te_gar_close = yes"), pulse.index("te_reb_country = yes"))
+
+    def test_the_entry_stays_for_garrisons(self):
+        self.assertIn("te_gar_any = no", _block(REB_EFFECTS, "te_reb_month"))
+
+    def test_reach_counts_a_garrison_whole(self):
+        """The army counts half against 20 soldiers for every 1,000 people; a garrison all of it."""
+        reach = _block(REB_VALUES, "te_reb_reach_now")
+        self.assertIn("multiply = 25000", reach)
+        self.assertIn("multiply = 50\n", reach)
+
+
+class TextTests(unittest.TestCase):
+    def test_figures(self):
+        staff = sum(int(n) for n in re.findall(r"building_employment_\w+_add = (\d+)",
+                                               _read("common/production_methods/te_garrison_pms.txt")))
+        self.assertEqual(staff, _value("te_gar_per_level"))
+        self.assertIn(f"holds #v {staff:,}#! soldiers", _text("building_garrison_desc"))
+        concept = _text("concept_te_reb_garrison_desc")
+        self.assertIn(f"{_value('te_gar_full') * 1000:.0f} soldiers for every 1,000", concept)
+        self.assertAlmostEqual((1 - _value("te_gar_fade_floor")) / _value("te_gar_fade_monthly") / 12, 20, delta=0.5)
+        self.assertEqual(_value("te_gar_fade_floor"), 0.2)
+        mult = _block(VALUES, "te_gar_chance_mult")
+        self.assertIn("multiply = 0.6", mult)  # up to 60% more likely
+        self.assertIn("multiply = 0.7", mult)  # 70% less likely
+
+
+if __name__ == "__main__":
+    unittest.main()

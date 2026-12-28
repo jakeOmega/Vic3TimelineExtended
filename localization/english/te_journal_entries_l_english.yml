@@ -3420,6 +3420,7 @@
  je_te_rebellions_reason:0 "A [concept_political_movement] has taken up arms in part of our country. Choose how we answer each [concept_te_rebellion]. Force takes back ground and raises the movement's [Concept('concept_activism','Activism')]. At 100% [Concept('concept_activism','Activism')] it starts a [concept_civil_war]."
  je_te_rebellions_status:0 "The rebels gain or lose ground each month."
  je_te_rebellions_status_after:0 "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero."
+ je_te_rebellions_status_garrisons:0 "No one is fighting. Some of our land is held by soldiers, because its people rebelled or because we took it in a war."
  je_te_resistance:0 "The Resistance"
  je_te_resistance_invalid_conclusion_desc:0 "The occupation is over."
  je_te_resistance_reason:0 "Foreign soldiers hold part of our country, and people there are fighting them without uniforms. Railways are cut at night, patrols go missing, and the occupier needs more soldiers each month to hold the same towns."

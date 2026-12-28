@@ -43,6 +43,7 @@ te_reb_seat_score = {
 			}
 		}
 		add = te_reb_its_share
+		add = te_gar_risk
 		add = {
 			value = obstinance
 			multiply = 3
@@ -75,6 +76,21 @@ te_reb_start_chance = {
 	}
 	min = 20
 	max = 60
+	multiply = te_gar_chance_mult
+}
+# What a movement without an organization needs: 0.6, and less where its land has too small a
+# garrison (te_gar_ease_now, read at each look). Scope: political movement.
+te_reb_bar = {
+	value = 0.6
+	if = {
+		limit = { has_variable = te_gar_ease }
+		subtract = var:te_gar_ease
+	}
+}
+# The ground it starts with. Scope: state.
+te_reb_start_held = {
+	value = 25
+	add = te_gar_start_ground
 }
 
 # ---- Ground Held (seat) ----
@@ -313,8 +329,26 @@ te_reb_reach_now = {
 		limit = { owner = { is_at_war = yes } }
 		multiply = 0.5
 	}
+	# garrisons in those states count whole, war or no war
+	add = {
+		value = te_reb_garrisons_all
+		multiply = 50
+		divide = {
+			value = te_reb_people_all
+			min = 1
+		}
+	}
 	min = 0.3
 	max = 1
+}
+te_reb_garrisons_all = {
+	value = 0
+	scope:te_reb_us = {
+		every_scope_state = {
+			limit = { has_variable = te_reb_in }
+			add = te_gar_soldiers
+		}
+	}
 }
 te_reb_people_all = {
 	value = 0
