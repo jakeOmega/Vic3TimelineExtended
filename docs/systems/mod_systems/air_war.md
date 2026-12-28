@@ -65,7 +65,7 @@ base; a pop type of its own is issue #3118. The dead count as war dead in the ce
 now.
 
 A Demilitarized Zone and Forced Disarmament dismantle the bases in their states, and none can be built in a zone. A
-tactical nuclear strike halves them.
+tactical nuclear strike halves them. A state collapse leaves them, since its texts name what it removes.
 
 ## What It Costs
 

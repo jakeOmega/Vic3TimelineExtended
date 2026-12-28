@@ -138,10 +138,9 @@ class InfamyTests(unittest.TestCase):
 
 
 class DisarmamentTests(unittest.TestCase):
-    def test_treaties_and_collapse_take_the_base_with_the_military_base(self):
+    def test_treaties_take_the_base_with_the_military_base(self):
         for path in ("common/treaty_articles/107_dmz_and_disarmament.txt",
                      "common/scripted_effects/treaty_article_effects.txt",
-                     "common/scripted_effects/extra_effects.txt",
                      "common/scripted_triggers/te_treaty_ai_demand_triggers.txt"):
             text = _read(path)
             for verb in ("has_building", "remove_building"):
