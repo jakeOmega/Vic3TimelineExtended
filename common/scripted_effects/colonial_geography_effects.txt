@@ -29,6 +29,10 @@
 #                  last ring joined a state
 #   ce_fill_tier   on a state of ours the land rings left, for the pass: how
 #                  close its people are to ours, 0 to 2 (ce_fill_set_tier)
+#   ce_fill_natives
+#                  on such a state, for the pass: a people at home there is over
+#                  colonial_state_indigenous_min_share of it, so only peoples at
+#                  home there decide its tier
 #   ce_fill_bloc   on each country of our bloc, us included, for the length of
 #                  the pass; value: us (ce_fill_joined's owner test)
 #   ce_separated   on a state of ours that is not joined; value: us
@@ -157,15 +161,27 @@ ce_refresh_separation = {
 		# 2 close, from its least close culture over colonial_state_indigenous_min_share
 		# of its people. A state with no culture over that share (empty, or too mixed
 		# for any one people to count) reads 0, distant: nothing shows its people
-		# close to ours. Once a pass, for a state of ours the land rings left; step 3
-		# clears it. Scope: state.
+		# close to ours. Where a people at home here is over the share, only such
+		# peoples count (ce_fill_natives, read by ce_culture_counts_for_closeness), so
+		# newcomers don't cut a near island off. Once a pass, for a state of ours the
+		# land rings left; step 3 clears both. Scope: state.
+		if = {
+			limit = {
+				any_scope_culture = {
+					ce_culture_counts_for_closeness = yes
+					save_temporary_scope_as = ce_tier_native
+					prev = {
+						state_region = { is_homeland = scope:ce_tier_native }
+					}
+				}
+			}
+			set_variable = ce_fill_natives
+		}
 		if = {
 			limit = {
 				any_scope_culture = {
 					NOT = { ce_culture_related_to_fill_country = yes }
-					prev = {
-						culture_percent_state = { target = prev value > colonial_state_indigenous_min_share }
-					}
+					ce_culture_counts_for_closeness = yes
 				}
 			}
 			set_variable = { name = ce_fill_tier value = 0 }
@@ -174,9 +190,7 @@ ce_refresh_separation = {
 			limit = {
 				any_scope_culture = {
 					NOT = { ce_culture_close_to_fill_country = yes }
-					prev = {
-						culture_percent_state = { target = prev value > colonial_state_indigenous_min_share }
-					}
+					ce_culture_counts_for_closeness = yes
 				}
 			}
 			set_variable = { name = ce_fill_tier value = 1 }
@@ -184,9 +198,7 @@ ce_refresh_separation = {
 		else_if = {
 			limit = {
 				any_scope_culture = {
-					prev = {
-						culture_percent_state = { target = prev value > colonial_state_indigenous_min_share }
-					}
+					ce_culture_counts_for_closeness = yes
 				}
 			}
 			set_variable = { name = ce_fill_tier value = 2 }
@@ -228,6 +240,7 @@ ce_refresh_separation = {
 	every_scope_state = {
 		remove_variable = ce_sea_linked
 		remove_variable = ce_fill_tier
+		remove_variable = ce_fill_natives
 		if = {
 			limit = { var:ce_linked ?= scope:ce_fill_country }
 			remove_variable = ce_separated

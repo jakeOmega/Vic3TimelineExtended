@@ -47,7 +47,7 @@ they reach depends on how close the state's people are to yours:
 
 An island here is a state with no land border that shares a Sea Node with your
 joined land. A state counts as close as the least close people that make up
-more than a tenth of it. So Italy keeps Corsica and the Balearics, and France
+more than a tenth of it, leaving out newcomers where people at home there do. So Italy keeps Corsica and the Balearics, and France
 keeps Corsica, whose people speak a Romance language, as the French do. Arabia
 keeps Morocco when one Algerian state is in other hands, since Berbers and
 Arabs share a heritage group, but France's Algeria stays apart. A state has a

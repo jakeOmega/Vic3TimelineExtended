@@ -242,7 +242,8 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
 - **Britain fell for one law.** Its bar rose to 77 by January 1952 at a drift of about 0. In the second quarter it replaced Cultural Exclusion with Cultural Citizenship (`law_national_supremacy`), and the
   acceptance term went from 0 to -11.06. The law takes 20 points from every people without a shared trait: animists from 22 to 2, Muslims from 28 to 8. All stood just above the line at 20 before, so 39 of 40 colonies
   crossed it together. Counting people by degree, say from nothing at 40 to full weight at 0, would take the step out; `colonial_low_acceptance_per_colony` needs setting again with it.
-- **Corsica** was freed as France's colony in early 1960: it is an island, and Corsicans are `heritage_italic`, so `colonial_state_distinct_people` holds. French Pondicherry left as "Madras" in 1961.
+- **Corsica** was freed as France's colony in February 1960. West Africans (Fulbe) were 15% of the island by January 1950 and 27% in 1958. One people distant from the French over a tenth of a state made it distant as a whole,
+  so the near-island rule no longer joined it to France. Fixed the same day: where a people at home in the state is over a tenth, only such peoples count. French Pondicherry left as "Madras" in 1961.
 - **Portugal** never researched Decolonization, so it has no Colonial Empire entry. It lost its colonies between 1959 and 1960 to secessions by cultural minority movements (Colonial Exploitation, Cultural Citizenship,
   Discrimination; nearly everybody at an acceptance of 0).
 - **The Bonin Islands** left America in the summer of 1957 for some months: a Japanese minority movement with 60,000 supporters across America had only this state of 1,500 people to secede in.
@@ -258,7 +259,8 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
   199 million in January 1961, with 91% peasants, 37% of all building levels staffed, and a new war against Formosa since August 1960.
 - **America** has run a deficit since 1954 and owed 1,316 million in January 1961. Its credit limit then printed as -2,147,395,419, an overflow of the figure in the log at least.
 - **NATO** wasn't founded: America took "stay out" at 1 chance in 23 (`te_ecw_us_line` was 1, the firm line).
-- **Stamp Out Monarchism** (`je_abolish_monarchy`) is open on day one for France and Nationalist China, both long republics. The inventory keeps it for Italy and Bulgaria.
+- **Stamp Out Monarchism** (`je_abolish_monarchy`) is open on day one for France and Nationalist China, both long republics. The inventory keeps it for Italy and Bulgaria. Fixed the same day: every country
+  holds a monarchy as the game loads, so a republic's law opened it; history now marks each republic around that law.
 - **Script errors** not in game F: 6,384 lines from `un_ladder_effects.txt`, all on December 13, 1958 (`remove_modifier` of modifiers nobody has); 222 from `ch_specialty_variant_triggers.txt:321` (`has_law_or_variant` given a
   variant). `read_census.py` keeps the last of two countries with one tag, so rebels can hide the country they left.
 
