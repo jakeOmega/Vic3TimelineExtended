@@ -4,10 +4,10 @@
 # On an occupied country:
 #   te_ins_level        0 to 100           te_ins_occupier     the enemy with the
 #   te_ins_floor        from reprisals                         largest army
-#   te_ins_peoples_war  chosen             te_ins_pw_months    months of it
-#   te_ins_pw_lock      timed: the choice can't change yet
+#   te_ins_arms         a month's Resistance / 100, summed: the arms left behind
 # On the occupier:
-#   te_ins_posture      0 or none Garrison, 1 Pacification, 2 Reprisals
+#   te_ins_posture      0 Garrison, 1 Pacification, 2 Reprisals; none, its law decides.
+#                       Kept from war to war
 #   te_ins_posture_lock timed              te_ins_burden       0 to 1, on its army
 #   te_ins_worst        the highest Resistance it faces
 #   te_ins_worst_in     the country that has it
@@ -30,10 +30,7 @@ te_ins_month = {
 			limit = { NOT = { has_variable = te_ins_level } }
 			set_variable = { name = te_ins_level value = 0 }
 			set_variable = { name = te_ins_floor value = 0 }
-		}
-		if = {
-			limit = { NOT = { has_journal_entry = je_te_resistance } }
-			add_journal_entry = { type = je_te_resistance }
+			set_variable = { name = te_ins_arms value = 0 }
 		}
 		ordered_enemy_in_war = {
 			order_by = army_power_projection
@@ -52,19 +49,19 @@ te_ins_month = {
 			}
 		}
 		set_variable = { name = te_ins_level value = te_ins_level_next }
+		change_variable = { name = te_ins_arms add = te_ins_level_share }
 		if = {
-			limit = { has_variable = te_ins_peoples_war }
-			if = {
-				limit = { NOT = { has_variable = te_ins_pw_months } }
-				set_variable = { name = te_ins_pw_months value = 0 }
+			limit = {
+				var:te_ins_level >= te_ins_shows_from
+				NOT = { has_journal_entry = je_te_resistance }
 			}
-			change_variable = { name = te_ins_pw_months add = 1 }
+			add_journal_entry = { type = je_te_resistance }
 		}
 		te_ins_refresh_occupied = yes
 		if = {
 			limit = {
 				exists = scope:te_ins_o
-				var:te_ins_level >= te_ins_occupier_from
+				var:te_ins_level >= te_ins_shows_from
 				scope:te_ins_o = { NOT = { has_journal_entry = je_te_occupation } }
 			}
 			scope:te_ins_o = {
@@ -82,23 +79,16 @@ te_ins_month = {
 	}
 }
 
-# The People's War modifiers, counted afresh. Their one refresh site. Scope: the
-# occupied country, from its month and its buttons.
+# What Resistance does to the occupied country, counted afresh. The one refresh site.
+# Scope: the occupied country, from its month.
 te_ins_refresh_occupied = {
 	te_ins_drop_occupied_modifiers = yes
 	if = {
-		limit = { has_variable = te_ins_peoples_war }
+		limit = { var:te_ins_level > 0 }
 		add_modifier = {
-			name = te_ins_peoples_war_cost_modifier
+			name = te_ins_peoples_war_modifier
 			months = 2
-		}
-		if = {
-			limit = { var:te_ins_level > 0 }
-			add_modifier = {
-				name = te_ins_peoples_war_modifier
-				months = 2
-				multiplier = te_ins_level_share
-			}
+			multiplier = te_ins_level_share
 		}
 	}
 	save_scope_as = te_ins_occupied
@@ -108,10 +98,6 @@ te_ins_refresh_occupied = {
 }
 
 te_ins_drop_occupied_modifiers = {
-	if = {
-		limit = { has_modifier = te_ins_peoples_war_cost_modifier }
-		remove_modifier = te_ins_peoples_war_cost_modifier
-	}
 	if = {
 		limit = { has_modifier = te_ins_peoples_war_modifier }
 		remove_modifier = te_ins_peoples_war_modifier
@@ -131,13 +117,13 @@ te_ins_mark_states = {
 	}
 }
 
-# Resistance is over: the war is, or the land is clear. A People's War leaves its
-# arms behind, as a backer's do. Scope: the occupied country; safe to run twice.
+# Resistance is over: the war is, or the land is clear. The villages keep their
+# arms, as they do a backer's. Scope: the occupied country; safe to run twice.
 te_ins_end = {
 	if = {
 		limit = {
 			te_proxy_war_on = yes
-			has_variable = te_ins_pw_months
+			te_ins_arms_scale >= te_ins_arms_from
 			exists = capital.owner
 		}
 		save_scope_as = decol_stake_backer
@@ -149,9 +135,7 @@ te_ins_end = {
 	remove_variable = te_ins_level
 	remove_variable = te_ins_floor
 	remove_variable = te_ins_occupier
-	remove_variable = te_ins_peoples_war
-	remove_variable = te_ins_pw_months
-	remove_variable = te_ins_pw_lock
+	remove_variable = te_ins_arms
 }
 
 # The occupier's month: it pays for its posture. Scope: a country with the
@@ -233,10 +217,9 @@ te_ins_drop_occupier_modifiers = {
 	}
 }
 
-# Scope: the occupier; safe to run twice.
+# Its posture stays for the next war. Scope: the occupier; safe to run twice.
 te_ins_end_occupier = {
 	te_ins_drop_occupier_modifiers = yes
-	remove_variable = te_ins_posture
 	remove_variable = te_ins_posture_lock
 	remove_variable = te_ins_burden
 	remove_variable = te_ins_worst

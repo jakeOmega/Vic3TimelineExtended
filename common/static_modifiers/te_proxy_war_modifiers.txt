@@ -3,8 +3,8 @@
 # On a client, x te_px_arms_mult, two months at a time (te_px_refresh_client).
 te_px_foreign_arms_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
-	unit_offense_mult = 0.05
-	unit_defense_mult = 0.05
+	unit_offense_mult = 0.1
+	unit_defense_mult = 0.1
 }
 
 # On a backer that stopped when told to (te_px.3.a).

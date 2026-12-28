@@ -1,16 +1,12 @@
 ﻿# Resistance (docs/systems/mod_systems/proxy_war.md). All but Bitter Peace run two
 # months at a time and are added again each month (te_ins_refresh_*).
 
-# On an occupied country fighting a People's War, x Resistance / 100.
+# On an occupied country, x Resistance / 100: villages in arms fight for it, and pay and obey
+# it less.
 te_ins_peoples_war_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_provinces_lost_mult = -0.4
 	battle_defense_owned_province_mult = 0.2
-}
-
-# What a People's War costs, whatever the Resistance.
-te_ins_peoples_war_cost_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	state_tax_collection_mult = -0.1
 	state_turmoil_effects_mult = 0.2
 }

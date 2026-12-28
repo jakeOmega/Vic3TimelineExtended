@@ -16,6 +16,7 @@
 #   te_reb_anger, te_reb_arms, te_reb_abroad, te_reb_reach, te_reb_people,
 #   te_reb_states    the month's readings, and the timed te_reb_camps (a backer borders us)
 #                    and te_reb_unknown (a payer we don't know)
+#   te_reb_backers   countries that arm it openly (te_px_rb_read)
 #   te_reb_months    its age                te_reb_low      months at 10 or less
 #   te_reb_calm      months under activism 0.4
 #   te_reb_was_armed its organization was Armed in this rebellion
@@ -475,6 +476,7 @@ te_reb_read_movement = {
 			set_variable = { name = te_reb_unknown days = 62 }
 		}
 	}
+	te_px_rb_read = yes
 }
 
 # What the rebellion does to its movement's activism: one step, placed for two months
@@ -828,6 +830,7 @@ te_reb_leave = {
 		remove_variable = te_reb_arms
 		remove_variable = te_reb_abroad
 		remove_variable = te_reb_camps
+		remove_variable = te_reb_backers
 		remove_variable = te_reb_unknown
 		remove_variable = te_reb_reach
 		remove_variable = te_reb_people
@@ -895,6 +898,7 @@ te_reb_joins_uprising = {
 		limit = { var:te_reb_mv ?= { te_reb_in_civil_war = yes } }
 		debug_log = "TE_SELF_CHECK OK reb_civil_war_handover seat=[THIS.GetState.GetName] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_reb_hand_to_rebels = { WHO = scope:target HELD = var:te_reb_held }
+		te_px_rb_follow = yes
 		save_scope_as = te_reb_seat
 		var:te_reb_mv = {
 			te_reb_let_go = yes

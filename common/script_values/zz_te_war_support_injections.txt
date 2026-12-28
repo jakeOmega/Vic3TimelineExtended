@@ -271,10 +271,10 @@ war_support_from_journal_entries = {
 			desc = "WAR_SUPPORT_TE_INS_OCCUPATION"
 		}
 	}
-	# The occupied country, once it has called a People's War.
+	# The occupied country, by its Resistance and how much of it is held.
 	if = {
 		limit = {
-			has_variable = te_ins_peoples_war
+			te_ins_level_now > 0
 			var:te_ins_occupier ?= { save_temporary_scope_as = te_ins_ws_occupier }
 			has_war_with = scope:te_ins_ws_occupier
 			scope:war = { is_war_participant = scope:te_ins_ws_occupier }

@@ -458,6 +458,34 @@ te_px_demand_refused_notice = {
 	color = bad
 }
 
+te_px_rebels_armed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_px_rebels_over_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_px_rebels_dropped_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_px_rebels_kept_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
 # Cease-fire lines (te_cease_fire_effects.txt, events te_cfl)
 te_cfl_faded_notice = {
 	type = country
