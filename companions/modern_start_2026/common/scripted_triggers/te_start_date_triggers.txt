@@ -43,8 +43,25 @@ te_ai_may_found_power_blocs = {
 	game_date >= 2036.1.1
 }
 
+# Any scope. The main mod asks this before the AI may give its bloc Market Unification. A bloc that has it keeps it, and the year is
+# the one for new blocs.
+te_ai_may_unify_markets = {
+	game_date >= 2036.1.1
+}
+
 # Any scope. The pill, second-wave feminism, the sexual revolution and globalization are decades old, and nearly every
 # country starts with their technologies.
 te_society_changes_are_news = {
+	always = no
+}
+
+# Character scope, an agitator. The main mod asks this before Grant Leadership is offered. This start has nobody it should refuse.
+te_may_be_given_leadership = {
+	always = yes
+}
+
+# Any scope. Does the campaign start with international organizations (docs/systems/mod_systems/organizations.md)? A yes runs that
+# system whatever its game rule says. Not yet: NATO and the rest are treaties here until the organizations that stand for them are in.
+te_start_runs_organizations = {
 	always = no
 }
