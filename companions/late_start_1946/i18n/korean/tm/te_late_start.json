@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "ko": "독일인들은 떠났고, 정부는 그들의 농장과 집을 정착민에게 나누어 줍니다."
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "ko": "드문 이주민"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "ko": "외지인이 할 일은 거의 없고 살 곳도 마땅치 않습니다. 이곳 가족들은 대부분 여러 세대에 걸쳐 살아왔으며, 밖에서 와서 눌러앉는 사람은 드뭅니다."
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "ko": "드문 상점"

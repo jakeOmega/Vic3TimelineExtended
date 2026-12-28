@@ -1,7 +1,9 @@
 """Work and farmland in the 1946 start: data/unemployment.csv, and the land that states shared by two countries get."""
 
 import csv
+import importlib
 import re
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -97,6 +99,61 @@ class TestSharedLand(unittest.TestCase):
         sent = text(COMMON / "on_actions" / "zz_te_late_start_on_actions.txt")
         self.assertIn("te_late_start_land.1 days = 1", sent)
         self.assertLess(sent.index("te_late_start_add_farmland = yes"), sent.index("te_late_start_land.1 "))
+
+
+class TestSmallPlaces(unittest.TestCase):
+    """The engine shares a region's farmland by province, so a tiny part of a rich region has room for a crowd: the Bonin Islands'
+    1,000 people became 124,000 by 1956 in the long game F."""
+
+    # Fewer than 85,000 people and room for more than twice as many, but nobody came in game F, or people really did
+    LEFT_OUT = {("EOT", "HEDJAZ"), ("RUS", "KUOPIO"), ("GBR", "LIBYAN_DESERT"), ("FRA", "LIBYAN_DESERT"), ("QTR", "ABU_DHABI")}
+    LEFT_OUT |= {("EGY", "EGYPTIAN_DESERT"), ("USA", "EAST_MICRONESIA"), ("TIB", "NGARI")}
+
+    def setUp(self):
+        body = text(COMMON / "scripted_effects" / "te_late_start_land.txt").split("te_late_start_few_newcomers_places = {")[1]
+        found = re.findall(r"s:STATE_(\w+)\.region_state:(\w+) \?= \{ add_modifier = te_late_start_few_newcomers \}", body)
+        self.listed = [(tag, state) for state, tag in found]
+
+    def test_places_exist_and_are_small(self):
+        held = set()
+        for path in (COMMON / "history" / "states").glob("*.txt"):
+            for region in re.split(r"(?=s:STATE_\w+ = \{)", text(path))[1:]:
+                state = re.match(r"s:STATE_(\w+)", region)[1]
+                held |= {(tag, state) for tag in re.findall(r"country = c:(\w+)", region)}
+        people = {}
+        for path in (MOD / "data" / "economy").glob("*.csv"):
+            for r in rows(path):
+                shares = dict(s.split("=") for s in r["state_pops"].split(";") if s)
+                for state in r["states"].split(";"):
+                    people[r["owner"], state] = float(shares.get(state, r["population"]))
+        self.assertEqual(36, len(set(self.listed)))
+        self.assertEqual([], [place for place in self.listed if place not in held])
+        # Not in the table by state: the Maldives and Paraguay's Chaco
+        self.assertEqual([], [place for place in self.listed if people.get(place, 0) >= 85])
+
+    def test_no_small_part_with_room_is_forgotten(self):
+        sys.path.insert(0, str(MOD / "tools"))
+        try:
+            economy = importlib.import_module("build_economy")
+        except ImportError as error:  # SciPy, which CI does not have
+            self.skipTest(str(error))
+        finally:
+            sys.path.pop(0)
+        farmland = text(COMMON / "scripted_effects" / "te_late_start_farmland.txt")
+        added = dict(re.findall(r"s:STATE_(\w+) = \{ add_arable_land = (\d+)", farmland))
+        roomy = set()
+        for territory in economy.territories():
+            for state, people in territory.people.items():
+                land = economy.regions()[state]["arable"] + int(added.get(state, 0))
+                land *= territory.share[state] * territory.growth
+                if people < 85_000 and land * economy.plot(state) / 0.3 > 2 * people:
+                    roomy.add((territory.owner, state))
+        self.assertEqual(set(), roomy - set(self.listed) - self.LEFT_OUT)
+
+    def test_migration_stops(self):
+        modifier = text(COMMON / "static_modifiers" / "te_late_start_land_modifiers.txt").split("te_late_start_few_newcomers = {")[1]
+        self.assertIn("state_migration_quota_mult = -1", modifier.split("}")[0])
+        self.assertIn("te_late_start_few_newcomers_places = yes", text(MOD / "events" / "te_late_start_land_events.txt"))
 
 
 if __name__ == "__main__":

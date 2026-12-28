@@ -58,6 +58,26 @@ five southern states get less: Sicily 29 units instead of 35, Calabria 20 instea
 instead of 11 and Campania none instead of 7. By the files 2.8% of Italians are without work on the first day, instead of
 1.5%, all of them there. Taking land from the north would need an effect nobody has tried (`add_arable_land` below nothing).
 
+## Room for a crowd
+
+The Bonin Islands, America's four provinces of the Kanto, opened with 1,000 people and 32 units of land. The engine shares a region's
+land among its owners by their provinces, not by what the provinces are like, and the Kanto is among the richest regions of all. Peasants
+came for the free plots. In the saves of the long game F:
+
+| Thousands | January 1946 | October 1947 | About 1951 | January 1956 |
+|---|---|---|---|---|
+| The Bonin Islands | 1 | 34 | 109 | 124 |
+| The Chagos | 2.5 | 60 | 150 | 180 |
+| The Falklands and Saint Helena | 7 | 60 | 127 | 179 |
+| Gibraltar | 20 | 49 | 184 | 228 |
+| The Yukon | 13 | 100 | 148 | 268 |
+| Eupen and Malmedy | 58 | 132 | 242 | 350 |
+
+`te_late_start_few_newcomers_places` puts a modifier on 36 such places that stops migration both ways, so they grow by births alone.
+They are the parts with fewer than 85,000 people in `data/economy/` that grew by half or more in that game, where nothing like it
+happened. Left out are places that really drew people, such as Kuwait, Alaska and the Soviet north, and the Arab parts of the Syrian
+desert. Script can't take land away from one owner's part alone: `add_arable_land` works on the whole region.
+
 ## Everywhere else
 
 The twenty-fourth game had 0% to 2% nearly everywhere from 1951. A worker without a job takes any free plot, so the game only

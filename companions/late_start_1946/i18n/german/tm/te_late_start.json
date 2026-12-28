@@ -916,6 +916,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "de": "Die Deutschen sind fort, und die Regierung gibt ihre Höfe und Häuser an Siedler."
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "de": "Kaum Zuzug"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "de": "Für Fremde gibt es hier wenig Arbeit und kaum ein Dach über dem Kopf. Die meisten Familien leben seit Generationen hier, und nur wenige Auswärtige kommen, um zu bleiben."
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "de": "Wenige Läden"

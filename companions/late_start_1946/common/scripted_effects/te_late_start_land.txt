@@ -47,3 +47,74 @@ te_late_start_pay_small_states = {
 		add_modifier = { name = te_late_start_customs_share years = 20 }
 	}
 }
+
+# A day in. The engine shares a region's farmland among its owners by the provinces they hold, and gives empty country its full measure,
+# so these had room for many times their people. In the long game F peasants moved in until 1956: 1,000 people on the Bonin Islands became
+# 124,000, Gibraltar's 20,000 became 228,000 and the Yukon's 13,000 became 268,000 (docs/unemployment_method.md, "Room for a crowd")
+te_late_start_few_newcomers_places = {
+	s:STATE_KANTO.region_state:USA ?= { add_modifier = te_late_start_few_newcomers } # the Bonin Islands: 1,000 people, 110,000 in 1951
+	s:STATE_TONGA.region_state:USA ?= { add_modifier = te_late_start_few_newcomers } # American Samoa
+	s:STATE_WEST_MICRONESIA.region_state:USA ?= { add_modifier = te_late_start_few_newcomers } # Guam and the Marianas
+	s:STATE_PANAMA.region_state:USA ?= { add_modifier = te_late_start_few_newcomers } # the Canal Zone
+	s:STATE_CEYLON.region_state:GBR ?= { add_modifier = te_late_start_few_newcomers } # the Chagos
+	s:STATE_CEYLON.region_state:MLD ?= { add_modifier = te_late_start_few_newcomers } # the Maldives
+	s:STATE_SOUTH_ATLANTIC_ISLANDS.region_state:GBR ?= { add_modifier = te_late_start_few_newcomers } # the Falklands and Saint Helena
+	s:STATE_UPPER_ANDALUSIA.region_state:GBR ?= { add_modifier = te_late_start_few_newcomers } # Gibraltar
+	s:STATE_BERMUDA.region_state:GBR ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_BAHAMAS.region_state:GBR ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_GUATEMALA.region_state:GBR ?= { add_modifier = te_late_start_few_newcomers } # British Honduras
+	s:STATE_VANUATU.region_state:GBR ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_NAURU.region_state:AST ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_BOUGAINVILLE.region_state:AST ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_NORTHERN_TERRITORY.region_state:AST ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_YUKON_TERRITORY.region_state:CAN ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_NORTHWEST_TERRITORIES.region_state:CAN ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_NUNAVUT.region_state:CAN ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_GREENLAND.region_state:DEN ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_ALAND.region_state:FIN ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_GOTLAND.region_state:SWE ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_NORTH_RHINE.region_state:BEL ?= { add_modifier = te_late_start_few_newcomers } # Eupen and Malmedy
+	s:STATE_WEST_SAHARA.region_state:FRA ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_GUAYANA.region_state:FRA ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_TAHITI.region_state:FRA ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_KANAK.region_state:FRA ?= { add_modifier = te_late_start_few_newcomers } # New Caledonia
+	s:STATE_WEST_SAHARA.region_state:SPA ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_SOUTH_CAMEROON.region_state:SPA ?= { add_modifier = te_late_start_few_newcomers } # Fernando Po
+	s:STATE_INNER_MOROCCO.region_state:SPA ?= { add_modifier = te_late_start_few_newcomers } # Ifni and Tarfaya
+	s:STATE_SOUTH_CAMEROON.region_state:POR ?= { add_modifier = te_late_start_few_newcomers } # São Tomé and Príncipe
+	s:STATE_CONGO.region_state:POR ?= { add_modifier = te_late_start_few_newcomers } # Cabinda
+	s:STATE_MATRUH.region_state:EGY ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_NAMAQUALAND.region_state:SAF ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_PEGU.region_state:HND ?= { add_modifier = te_late_start_few_newcomers } # the Andamans
+	s:STATE_ALTO_PARAGUAY.region_state:PRG ?= { add_modifier = te_late_start_few_newcomers }
+	s:STATE_ARAUCANIA.region_state:ARG ?= { add_modifier = te_late_start_few_newcomers }
+}
+
+# In January 1948. In game F the Bonin Islands had 34,000 people by October 1947 and Gibraltar 49,000
+te_late_start_check_small_places = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_late_start_small_places_checked }
+			game_date >= 1948.1.1
+			exists = s:STATE_KANTO.region_state:USA
+			exists = s:STATE_UPPER_ANDALUSIA.region_state:GBR
+		}
+		set_global_variable = te_late_start_small_places_checked
+		if = {
+			limit = {
+				s:STATE_KANTO.region_state:USA = { state_population < 5000 }
+				s:STATE_UPPER_ANDALUSIA.region_state:GBR = { state_population < 30000 }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_small_places"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_small_places (people still move to the Bonin Islands or to Gibraltar: te_late_start_few_newcomers doesn't stop them)"
+		}
+		s:STATE_KANTO.region_state:USA = {
+			debug_log = "TE_LATE_START small places: the Bonin Islands [THIS.ScriptValue('te_late_start_state_people')|0]"
+		}
+		s:STATE_UPPER_ANDALUSIA.region_state:GBR = {
+			debug_log = "TE_LATE_START small places: Gibraltar [THIS.ScriptValue('te_late_start_state_people')|0]"
+		}
+	}
+}
