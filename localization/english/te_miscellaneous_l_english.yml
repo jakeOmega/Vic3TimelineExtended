@@ -14812,6 +14812,7 @@
  te_np_sub_drivers:0 "Drivers"
  te_np_sub_effects:0 "Effects"
  te_nz_boycott_kept:0 "Keeping a Boycott Together"
+ te_nz_button_price:0 "Nationalization at Construction Prices"
  te_nz_investor_distrust:0 "Investor Distrust"
  te_nz_law_broken:0 "Decree Against the Law"
  te_nz_law_broken_tt:0 "Our laws forbid taking property without paying its full value. If we do it anyway, it costs us more [concept_infamy], which is counted above, and #R 10#! [concept_legitimacy] for five years."

@@ -102,7 +102,7 @@ class OrderTest(unittest.TestCase):
 		"""The engine drops a delayed event whose trigger is false on the day it is queued."""
 		effects, events = code(EFFECTS), code(EVENTS)
 		delayed = set(re.findall(r"trigger_event = \{ id = (te_nationalization\.\d+) days", effects))
-		self.assertEqual(delayed, {f"te_nationalization.{n}" for n in (2, 3, 10, 11, 12, 90, 91)})
+		self.assertEqual(delayed, {f"te_nationalization.{n}" for n in (2, 3, 10, 11, 12, 90, 91, 92, 93)})
 		for event in delayed:
 			self.assertNotRegex(body(events, event), r"(?m)^\ttrigger = \{")
 
@@ -129,6 +129,45 @@ class OrderTest(unittest.TestCase):
 			self.assertEqual(len(default), 1)
 			self.assertIn(f"name = te_nationalization.{event}.{option}", default[0])
 			self.assertNotIn("te_nz_order", default[0])
+
+
+class PriceTest(unittest.TestCase):
+	"""The owner's ruling of 2026-12-28: the construction price, without Development Cost Scaling."""
+
+	def test_development_cost_scaling_is_left_out(self):
+		values = code("common/script_values/te_nz_values.txt")
+		self.assertEqual(body(values, "te_nz_point_price").split(), "value = te_pa_pz_point_price divide = te_cc_scale_now".split())
+		rate = body(values, "te_nz_price_rate")
+		self.assertRegex(rate, r"divide = define:NEconomy\|NATIONALIZATION_PER_LEVEL_COST\s*min = 1\s*$")
+
+	def test_every_price_is_at_that_rate(self):
+		effects = code(EFFECTS)
+		priced = re.findall(r"name = te_nz_cost\s*value = \{(.*?)\}", effects, re.S)
+		self.assertEqual(len(priced), 3)
+		self.assertIn("multiply = var:te_nz_rate", priced[0])
+		self.assertIn("multiply = te_nz_moved_part", priced[1])  # of the sum already priced
+		self.assertIn("multiply = te_nz_price_rate", priced[2])
+
+	def test_the_price_stands_from_the_notice(self):
+		effects = code(EFFECTS)
+		self.assertRegex(body(effects, "te_nz_price_up"),
+			r"limit = \{ NOT = \{ has_variable = te_nz_rate \} \}\s*set_variable = \{ name = te_nz_rate value = te_nz_price_rate \}")
+		self.assertIn("te_pa_drop = { VAR = te_nz_rate }", body(effects, "te_nz_clear_matter"))
+
+
+	def test_the_buttons_price_is_never_counted_twice(self):
+		"""nationalization_cost reads te_nz_button_price: every price of ours divides it out first."""
+		self.assertNotIn("nationalization_cost(", code(EFFECTS))
+		values = code("common/script_values/te_nz_values.txt")
+		self.assertIn("divide = te_nz_button_in_force", body(values, "te_nz_vanilla_cost"))
+		self.assertIn("is_in_same_power_bloc", body(values, "te_nz_button_in_force"))
+
+	def test_the_buttons_price_goes_with_the_rule(self):
+		pulses = code("common/on_actions/te_nz_on_actions.txt")
+		off = body(pulses, "te_nz_monthly_rule_off")
+		self.assertIn("te_nz_on = no", off)
+		self.assertIn("te_nz_button_end = yes", off)
+		self.assertIn("te_nz_on = yes", body(code(EVENTS), "te_nationalization.92"))
 
 
 class WatchTest(unittest.TestCase):
@@ -261,7 +300,7 @@ class TeardownTest(unittest.TestCase):
 	def test_the_entry_ends_with_its_debts_and_claims(self):
 		effects = code(EFFECTS)
 		cleared = set()
-		for name in ("te_nz_close", "te_nz_clear_matter", "te_nz_end_claim", "te_nz_end_debt"):
+		for name in ("te_nz_close", "te_nz_clear_matter", "te_nz_end_claim", "te_nz_end_debt", "te_nz_button_end", "te_nz_button_check_after"):
 			cleared |= set(re.findall(r"te_pa_drop = \{ VAR = (te_nz_\w+) \}", body(effects, name)))
 		removed = set(re.findall(r"remove_variable = (te_nz_\w+)", effects))
 		written = set(re.findall(r"set_variable = \{\s*name = (te_nz_\w+)(?![\w$])", effects))
