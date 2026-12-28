@@ -2480,7 +2480,11 @@ decol_home_rule = {
 			}
 		}
 	}
-	add_modifier = { name = colonial_stability_positive_event months = 4 }
+	# Not in a collapse's wave (decol_iw_choice_concede says why).
+	if = {
+		limit = { decol_wave_running = no }
+		add_modifier = { name = colonial_stability_positive_event months = 4 }
+	}
 	if = {
 		limit = { has_journal_entry = je_colonial_empire }
 		colonial_empire_refresh_display = yes
@@ -2489,7 +2493,11 @@ decol_home_rule = {
 
 decol_chosen_release_rewards = {
 	decol_renew_peaceful_modifier = { DAYS = $DAYS$ }
-	add_modifier = { name = colonial_stability_positive_event months = $MONTHS$ }
+	# Not in a collapse's wave (decol_iw_choice_concede says why).
+	if = {
+		limit = { decol_wave_running = no }
+		add_modifier = { name = colonial_stability_positive_event months = $MONTHS$ }
+	}
 	decol_record_chosen_release = yes
 }
 

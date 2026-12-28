@@ -325,7 +325,9 @@ Move *volume* is roughly 5 × (attraction difference) plus 1 per 100,000 pop, wi
 
 **Cultural-community acceptance decays in points, not as a share** (observed in the same game). `CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_ON_SPAWN` is a fraction of the maximum acceptance of 100, but `CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_DECAY_PER_MONTH` comes off in acceptance points a month, although the comment beside it calls it a percentage too. At the mod's values (`common/defines/extra_defines.txt`) a new community's spawn penalty of −40 takes about 40 years to fade.
 
-`state_migration_quota_mult` moves a state's immigration and emigration together, so it can't push a one-way flow: it sets how much moves, and attraction (`state_migration_pull_*`) sets which way.
+`state_migration_quota_mult` moves a state's immigration and emigration together, so it can't push a one-way flow: it sets how much moves, and attraction (`state_migration_pull_*`) sets which way. At -1 a state neither sends nor takes anybody (the growth probe of October 2026, `docs/testing/demographics-growth-probe-results-2026-10-09.md`).
+
+**A tiny part of a rich region fills up.** The engine shares a region's arable land among its owners by province, whatever the provinces are really like, and each free plot draws peasants. In the 1946 start America's Bonin Islands, a part of Kanto, went from 1,000 people to 124,000 in ten years, and Gibraltar from 20,000 to 228,000. `add_arable_land` works on the whole region, so a small part is held back by its migration, not its land (`te_late_start_few_newcomers` in `companions/late_start_1946`).
 
 ### 8.4 Cross-power-bloc movement
 

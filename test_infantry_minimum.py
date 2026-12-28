@@ -48,7 +48,6 @@ class TestInfantryMinimum(unittest.TestCase):
         body = text(EFFECTS)
         self.assertLess(body.index("remove_modifier = te_infantry_short_modifier"),
                         body.index("add_modifier = { name = te_infantry_short_modifier"))
-        self.assertIn("remove_variable = te_infantry_short", body)
 
     def test_the_tooltip_states_every_step(self):
         tooltip = loc("TE_ARMY_INFANTRY_SHARE_TT")
@@ -68,9 +67,11 @@ class TestInfantryMinimum(unittest.TestCase):
                 self.assertIn(f'"{key}{suffix}"', widget)
                 self.assertTrue(loc(key + suffix))
 
-    def test_the_alert_reads_the_passes_variable_only(self):
+    def test_the_alert_reads_the_generals_penalty_not_a_variable(self):
+        # A military formation holds no variables: reading one logs an error on every drawn frame and is false.
         alert = text("common/alert_types/te_military_alerts.txt")
-        self.assertRegex(alert, r"valid = \{\s*has_variable = te_infantry_short\s*\}")
+        self.assertRegex(alert, 
+                         r"valid = \{\s*commander \?= \{ has_modifier = te_infantry_short_modifier \}\s*\}")
         for suffix in ("name", "desc", "hint", "action"):
             self.assertTrue(loc(f"alert_te_infantry_short_alert_{suffix}"))
 

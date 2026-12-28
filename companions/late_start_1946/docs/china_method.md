@@ -57,6 +57,25 @@ the buttons, whose army is the stronger, and relations on day one. An earlier sk
 put the American envoy's event after the end of the term instead of before it. With that right the first version gives 60 to
 80% as the sixteenth game had it, without the Manchurian event, so that game was not a rare one. The AI offers a line only when its army is the weaker.
 
+## The railway to Harbin
+
+Until December 28, 2026, Changchun and Harbin (2.9 million people) and Qiqihar (96,000) were islands in Communist land. In the
+game a state with no way to its market buys and sells nothing, so they starved from the first day. No Communist state was cut off.
+
+- **Transit rights don't help.** Tried in a test game, with military access too: both states stayed without a market. Such a
+  treaty only lets a country reach the world market through another's port.
+- **Land does.** One district in each of three states is enough, about 530,000 people: Tieling's, the one
+  east of Kaiyuan, and Hulan's across the river from Harbin. The other twelve along the line changed nothing.
+- **Jake's choice** (December 28, 2026): the Nationalists hold the three from the start and keep them. The war, not the end of
+  the truce, decides who has them after.
+- **How true it is.** The line itself was in Soviet hands, owned jointly with the Nationalist government, and carried passengers
+  again from the end of January 1946. The Soviets had made the Communists leave the cities on it. The Nationalist governor of Nenjiang went
+  up it from Harbin to Qiqihar on January 21. Kaiyuan, where the first two districts meet, had a county government of each side that month. No
+  source was found for who held the three districts themselves, so they are a stand-in for a railway open to both. Siping, on the same line, stays Communist, and
+  the April event about it still fits.
+
+The check `late_start_china_connected` reads it in March 1946.
+
 ## The war
 
 `te_china_1946_attack` ends the truce and opens `dp_te_china_1946_civil_war`. A hidden event the next day turns the play

@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "zh": "德意志人走了，政府把他们的农场和房屋分给移民。"
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "zh": "外来者稀少"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "zh": "这里没有多少活计可供外人谋生，也几乎没有地方可住。当地人家大多已在此生活了好几代，很少有外人前来定居。"
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "zh": "商店稀少"
@@ -1426,6 +1434,14 @@
  "te_late_start_victorious_and_broke_desc": {
   "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
   "zh": "六年战争耗尽了英国的钱财。各国政府都知道，它无力为承诺保卫的一切买单。"
+ },
+ "te_late_start_war_memories": {
+  "en": "Memories of the War",
+  "zh": "战争的记忆"
+ },
+ "te_late_start_war_memories_desc": {
+  "en": "The Ustaše killed Serbs by the hundred thousand, Chetniks burned Muslim villages, and in 1945 the Partisans shot their prisoners. Those who saw it will not soon call each other one people.",
+  "zh": "乌斯塔沙杀害了数十万塞尔维亚人，切特尼克烧毁了穆斯林村庄，1945年游击队又枪杀了俘虏。亲眼见过这一切的人，短期内不会把彼此当作同一个民族。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

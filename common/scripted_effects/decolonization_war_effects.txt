@@ -1180,9 +1180,15 @@ decol_iw_on_secession_start = {
 # THE COLLAPSE BECOMES A WAVE (.201 / .204 -> .77 -> .70)
 # ---------------------------------------------------------------------------
 
-# Start the wave: up to three declarations, worst first, 60 days apart. The
-# programme-month counters the successors' legacy reads stay until the wave
-# ends (decol_wave_end).
+# Start the wave: up to three declarations, worst first, 60 days apart, then
+# one more every decol_wave_more_days for as long as our stability would still
+# be falling (owner, 2026-12-28), players and the AI alike. The programme-month
+# counters the successors' legacy reads stay until the wave ends
+# (decol_wave_end). Variables on us, so a revolution's winner carries on:
+#   decol_wave_left        the first three still to declare; 0 until the third is answered
+#   decol_wave_more        the wave goes on past them; decol_wave_wait the time to its next step
+#   decol_wave_drift       the monthly change that decides it (decol_wave_drift_now)
+#   decol_wave_unanswered  a declaration nobody has answered yet
 decol_wave_start = {
 	set_variable = { name = decol_wave_left value = decol_wave_size days = 730 }
 	trigger_event = { id = decolonization_events.77 }
@@ -1222,10 +1228,49 @@ decol_wave_step = {
 			trigger_event = { id = decolonization_events.77 days = 60 }
 		}
 		else = {
-			# The last declaration: its answer ends the wave (decol_iw_after_choice).
-			set_variable = { name = decol_wave_last days = 365 }
+			# From here the monthly on_action takes the steps.
+			set_variable = decol_wave_more
+			set_variable = { name = decol_wave_wait days = decol_wave_more_days }
 		}
+		set_variable = { name = decol_wave_unanswered days = decol_wave_answer_days }
 		trigger_event = { id = decolonization_events.70 }
+	}
+	else_if = {
+		limit = { has_variable = decol_wave_more }
+		# The first three are answered: Fight is open again (.70.c).
+		remove_variable = decol_wave_left
+		set_variable = { name = decol_wave_drift value = decol_wave_drift_now }
+		debug_log = "TE_INFO decol_wave empire=[THIS.GetCountry.GetNameNoFormatting] drift=[THIS.GetVariable('decol_wave_drift').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = {
+				has_game_rule = decolonization_enabled
+				# The entry is back after ten years: its bar decides again.
+				NOT = { has_journal_entry = je_colonial_empire }
+				var:decol_wave_drift < 0
+				any_scope_state = { decol_wave_candidate = yes }
+			}
+			ordered_scope_state = {
+				limit = { decol_wave_candidate = yes }
+				order_by = decol_iw_rise_order
+				position = 0
+				save_scope_as = decol_iw_territory
+			}
+			set_variable = { name = decol_wave_wait days = decol_wave_more_days }
+			set_variable = { name = decol_wave_unanswered days = decol_wave_answer_days }
+			trigger_event = { id = decolonization_events.70 }
+		}
+		else = {
+			# We could hold what is left.
+			if = {
+				limit = {
+					has_game_rule = decolonization_enabled
+					var:decol_wave_drift >= 0
+					any_scope_state = { decol_wave_candidate = yes }
+				}
+				post_notification = decol_wave_stopped_notice
+			}
+			decol_wave_end = yes
+		}
 	}
 	else_if = {
 		limit = { has_variable = decol_wave_left }
@@ -1235,20 +1280,22 @@ decol_wave_step = {
 
 decol_wave_end = {
 	remove_variable = decol_wave_left
-	remove_variable = decol_wave_last
+	remove_variable = decol_wave_more
+	remove_variable = decol_wave_wait
+	remove_variable = decol_wave_drift
+	remove_variable = decol_wave_unanswered
+	# The lockout's own declarations wait the ordinary two years from here.
+	set_variable = { name = decol_iw_next_declaration days = 730 }
 	# The successors above read our programme-month counters for their legacy
 	# (apply_decolonization_path); on_fail left them for this.
 	colonial_empire_clear_path_months = yes
 }
 
-# Every option of .70 ends here: the confirmation lock and the preview, and
-# the wave's end after its last declaration.
+# Every option of .70 ends here: the confirmation lock, the preview and the
+# wave's wait for an answer.
 decol_iw_after_choice = {
 	decol_offer_clear = yes
-	if = {
-		limit = { has_variable = decol_wave_last }
-		decol_wave_end = yes
-	}
+	remove_variable = decol_wave_unanswered
 	if = {
 		limit = { has_journal_entry = je_colonial_empire }
 		colonial_empire_refresh_display = yes
@@ -1280,7 +1327,12 @@ decol_iw_choice_concede = {
 	}
 	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
-	add_modifier = { name = colonial_stability_positive_event days = 150 }
+	# Not in a collapse's wave: no entry runs, and it would read as stability
+	# regained and stop the wave (decol_wave_drift_now).
+	if = {
+		limit = { decol_wave_running = no }
+		add_modifier = { name = colonial_stability_positive_event days = 150 }
+	}
 	decol_iw_after_choice = yes
 }
 
@@ -1309,7 +1361,10 @@ decol_iw_choice_negotiate = {
 			is_decaying = yes
 		}
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
-		add_modifier = { name = colonial_stability_positive_event days = 90 }
+		if = {
+			limit = { decol_wave_running = no }
+			add_modifier = { name = colonial_stability_positive_event days = 90 }
+		}
 	}
 	else = {
 		custom_tooltip = decolonization_events.70.b_tt

@@ -2963,6 +2963,10 @@
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
   "es": "La [concept_ch_instability|l] colonial radicaliza a los defensores de los derechos civiles, que ven la debilidad del imperio como una oportunidad de cambio."
  },
+ "colonial_prestige_tt": {
+  "en": "Our [concept_prestige] against the leading country's",
+  "es": "Nuestro [concept_prestige|l] frente al del primer país"
+ },
  "colonial_reparations_modifier": {
   "en": "Colonial Reparations Paid",
   "es": "Reparaciones coloniales pagadas"

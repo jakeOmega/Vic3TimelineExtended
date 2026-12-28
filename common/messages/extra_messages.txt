@@ -2310,6 +2310,14 @@ decol_collapse_aftershock_notice = {
 	color = neutral
 }
 
+# Our own collapse has stopped short of our whole empire (decol_wave_step).
+decol_wave_stopped_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = good
+}
+
 decol_liberation_contagion_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"

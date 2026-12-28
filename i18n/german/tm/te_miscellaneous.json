@@ -11407,10 +11407,6 @@
   "en": "Cultural Assimilation Disruption",
   "de": "Störung der kulturellen Assimilierung"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "de": "Grunddrift (natürlicher imperialer Niedergang)"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "de": "Das koloniale Interesse: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! Organisationen und #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! Unternehmen"
@@ -11487,10 +11483,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "de": "Koordinierte diplomatische Isolation. Die verurteilenden [Concept('concept_great_power', 'Großmächte')] halten 33% des Großmacht-[concept_prestige], unseres eingeschlossen."
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "de": "[concept_great_power]-Rang: [concept_prestige] & Ressourcen gleichen etwas Druck aus"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "de": "[Concept('concept_great_power', 'Großmächte')], die das Reich unterstützen. Eine ebenbürtige Macht zählt mit [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/Monat, und jede Macht zählt je nach ihrem [concept_prestige] im Verhältnis zu unserem mit ×0,25 bis ×2 davon."
@@ -11536,16 +11528,12 @@
   "de": "Driftquellen (Gesetze, Technologien, jüngste Ereignisse): [ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "de": "Unruhe in Kolonialstaaten mit niedriger Akzeptanz (pro Staat)"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "de": "Unruhe in Kolonialstaaten mit niedriger Akzeptanz (nach Bevölkerung)"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "de": "Koloniale Militärgarnison"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "de": "Keine Großmacht: begrenzte Fähigkeit, Unruhen zu unterdrücken"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",
@@ -34524,8 +34512,8 @@
   "de": "Ein anderes Land führt diese Verschmelzung durch, oder eine umfassendere Verschmelzung hat seine Kultur oder eine seiner Kernkulturen aufgenommen."
  },
  "te_cm_speed_tt": {
-  "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together.",
-  "de": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nUnsere Pops der Verschmelzung wandeln sich um diesen Wert schneller um. Pops eines Klientelstaats oder Blockmitglieds wandeln sich mit dem eigenen Wert dieses Landes um. $law_public_schools$, das $institution_ministry_of_culture$ (je Stufe), $radio$, $film$ und $mass_propaganda$ erhöhen ihn. Die Alphabetisierung eines Pops und die Urbanisierung seines Staates beschleunigen die Umwandlung zusätzlich, ungefähr so stark wie alle genannten Faktoren zusammen."
+  "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster, or slower if it is negative. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together. $law_federal_system$, $law_devolution$ and $law_multilingual_federalism$ lower it, though conversion never falls below [GetPlayer.MakeScope.ScriptValue('te_cm_speed_floor')|%0] of its usual pace.",
+  "de": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nUnsere Pops der Verschmelzung wandeln sich um diesen Wert schneller um, oder langsamer, wenn er negativ ist. Pops eines Klientelstaats oder Blockmitglieds wandeln sich mit dem eigenen Wert dieses Landes um. $law_public_schools$, das $institution_ministry_of_culture$ (je Stufe), $radio$, $film$ und $mass_propaganda$ erhöhen ihn. Die Alphabetisierung eines Pops und die Urbanisierung seines Staates beschleunigen die Umwandlung zusätzlich, ungefähr so stark wie alle genannten Faktoren zusammen. $law_federal_system$, $law_devolution$ und $law_multilingual_federalism$ senken ihn, doch die Umwandlung fällt nie unter [GetPlayer.MakeScope.ScriptValue('te_cm_speed_floor')|%0] ihres üblichen Tempos."
  },
  "te_cm_status_cross_rule_off": {
   "en": "The $rule_culture_merges_cross_family_rule$ game rule is off. No merge across language families can start, and no culture that needs $universal_translation$ joins one, until it is turned back on.",

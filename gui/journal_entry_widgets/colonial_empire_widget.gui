@@ -2270,7 +2270,7 @@ types colonial_empire_widget_types
 				text = "je_colonial_empire_conditions_pending"
 			}
 
-			# Seven terms read live (a click moves them the next frame); the
+			# Eight terms read live (a click moves them the next frame); the
 			# three that iterate — overreach, great-power pressure, acceptance —
 			# read this month's snapshot, behind the display_ready gate. Each bar
 			# spans its term's range (colonial_pillar_* in
@@ -2280,16 +2280,6 @@ types colonial_empire_widget_types
 				ignoreinvisible = yes
 				visible = "[GetScriptedGui('colonial_empire_display_ready').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 
-				# A constant, so no bar.
-				colonial_empire_pillar_row = {
-					tooltip = "je_colonial_empire_drift_base_tt"
-					blockoverride "row_label" {
-						text = "je_colonial_empire_drift_base"
-					}
-					blockoverride "row_value" {
-						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_base')|=+2]"
-					}
-				}
 				colonial_empire_pillar_row = {
 					tooltip = "je_colonial_empire_drift_laws_tt"
 					blockoverride "row_label" {
@@ -2331,23 +2321,23 @@ types colonial_empire_widget_types
 					}
 				}
 				colonial_empire_pillar_row = {
-					tooltip = "je_colonial_empire_drift_rank_tt"
+					tooltip = "je_colonial_empire_drift_prestige_tt"
 					blockoverride "row_label" {
-						text = "je_colonial_empire_drift_rank"
+						text = "je_colonial_empire_drift_prestige"
 					}
 					blockoverride "row_bar" {
 						double_direction_progressbar = {
 							size = { 190 14 }
 							blockoverride "value_left" {
-								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_rank_neg') )]"
+								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_prestige_neg') )]"
 							}
 							blockoverride "value_right" {
-								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_rank_pos') )]"
+								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_prestige_pos') )]"
 							}
 						}
 					}
 					blockoverride "row_value" {
-						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_rank')|=+2]"
+						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_prestige')|=+2]"
 					}
 				}
 				colonial_empire_pillar_row = {
@@ -3867,6 +3857,11 @@ types colonial_empire_widget_types
 				parentanchor = hcenter
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ce_power_status'), '(CFixedPoint)7' )]"
 				text = "je_colonial_empire_readout_collapsed"
+			}
+			colonial_empire_note = {
+				parentanchor = hcenter
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('decol_wave_disp_running'), '(CFixedPoint)0' )]"
+				text = "je_colonial_empire_readout_collapse_goes_on"
 			}
 			colonial_empire_note = {
 				parentanchor = hcenter

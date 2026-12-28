@@ -935,14 +935,6 @@
   "en": "#header Private actors#!\\nUnder the Private Actors rule, read each quarter. National organizations whose people's homeland takes in a colony drain stability by their stage and strength, at most #v 1#! a month together. Organizations whose cause backs the empire, and firms based in a colony, add to it by strength and Market Power, at most #v 0.5#! together. Each one's page under Private Actors shows its part.",
   "ko": "#header 민간 행위자#!\\n민간 행위자 규칙에서 분기마다 산정합니다. 소속 민족의 본토에 식민지가 포함된 민족 조직은 단계와 세력에 따라 안정도를 깎으며, 합계 월 최대 #v 1#!입니다. 대의가 제국을 지지하는 조직과 식민지에 기반을 둔 회사는 세력과 시장 지배력에 따라 안정도를 올리며, 합계 최대 #v 0.5#!입니다. 민간 행위자 화면의 각 페이지에 해당 몫이 표시됩니다."
  },
- "je_colonial_empire_drift_base": {
-  "en": "Base decline",
-  "ko": "기본 감소"
- },
- "je_colonial_empire_drift_base_tt": {
-  "en": "Every colonial empire loses some stability each month as the age of empire ends.",
-  "ko": "제국의 시대가 저물면서 모든 식민 제국은 매달 약간의 안정도를 잃습니다."
- },
  "je_colonial_empire_drift_cap": {
   "en": "Monthly limit",
   "ko": "월간 한도"
@@ -1003,13 +995,17 @@
   "en": "What the country's running programs add, each shown on its row under Colonial Programs.",
   "ko": "해당 국가가 운영 중인 사업이 더하는 값이며, 각 사업은 식민지 사업의 해당 행에 표시됩니다."
  },
- "je_colonial_empire_drift_rank": {
-  "en": "Rank",
-  "ko": "순위"
+ "je_colonial_empire_drift_prestige": {
+  "en": "Prestige",
+  "ko": "위신"
  },
- "je_colonial_empire_drift_rank_tt": {
-  "en": "A [concept_great_power] holds its colonies more easily than a lesser power.",
-  "ko": "[concept_great_power]은 약한 국가보다 식민지를 더 쉽게 유지합니다."
+ "je_colonial_empire_drift_prestige_tt_ours": {
+  "en": "#header Prestige#!\\nWe have #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "ko": "#header 위신#!\\n우리의 [concept_prestige]은 세계 1위 국가의 #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#!입니다. 1위 국가는 매달 #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#!을 얻습니다. 다른 국가는 뒤처질수록 적게 얻고, 절반에 못 미치면 오히려 안정도를 최대 #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!까지 잃습니다."
+ },
+ "je_colonial_empire_drift_prestige_tt_theirs": {
+  "en": "#header Prestige#!\\nThe country has #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "ko": "#header 위신#!\\n이 국가의 [concept_prestige]은 세계 1위 국가의 #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#!입니다. 1위 국가는 매달 #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#!을 얻습니다. 다른 국가는 뒤처질수록 적게 얻고, 절반에 못 미치면 오히려 안정도를 최대 #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!까지 잃습니다."
  },
  "je_colonial_empire_drift_support": {
   "en": "Overlord support",
@@ -1164,8 +1160,8 @@
   "ko": "식민 제국의 작동 방식"
  },
  "je_colonial_empire_how_moves": {
-  "en": "A base decline is always there. Laws, some technologies and recent events add or take away. Powerful interest groups and our rank add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies with a severely unaccepted population drain it too, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "ko": "기본 감소는 항상 있습니다. 법, 일부 기술, 최근 이벤트가 더하거나 뺍니다. 강력한 이해 집단과 우리의 순위도 더하거나 뺍니다. 전쟁, 혁명, [concept_turmoil], [concept_colonial_overreach]이 막대를 깎습니다. 심각하게 수용받지 못하는 인구가 있는 식민지도 막대를 깎으며, 모두가 잘 수용받는 해외 주는 막대를 올립니다. 월간 평가에서 과잉 확장, 열강의 압력, 수용도를 산정합니다. 다른 그룹은 원인이 바뀌면 곧바로 바뀝니다. '안정도가 변하는 이유'의 각 행 막대는 해당 항목의 통상 범위를 나타내며, 옆의 수치는 정확한 값입니다."
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many severely unaccepted people they have, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "ko": "1위 국가와 비교한 우리의 [concept_prestige]이 막대를 올리거나 깎습니다. 법, 일부 기술, 최근 이벤트, 강력한 이해 집단도 더하거나 뺍니다. 전쟁, 혁명, [concept_turmoil], [concept_colonial_overreach]이 막대를 깎습니다. 식민지는 심각하게 수용받지 못하는 인구가 많을수록 막대를 더 깎으며, 모두가 잘 수용받는 해외 주는 막대를 올립니다. 월간 평가에서 과잉 확장, 열강의 압력, 수용도를 산정합니다. 다른 그룹은 원인이 바뀌면 곧바로 바뀝니다. '안정도가 변하는 이유'의 각 행 막대는 해당 항목의 통상 범위를 나타내며, 옆의 수치는 정확한 값입니다."
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",

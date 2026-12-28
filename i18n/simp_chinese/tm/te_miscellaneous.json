@@ -11291,10 +11291,6 @@
   "en": "Cultural Assimilation Disruption",
   "zh": "文化同化中断"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "zh": "基础漂移（帝国的自然衰落）"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "zh": "殖民利益集团：#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#!个组织和#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#!家企业"
@@ -11371,10 +11367,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "zh": "协同的外交孤立。谴责的[Concept('concept_great_power', '列强')]占有列强[concept_prestige]的33%，含我们自己。"
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "zh": "[concept_great_power]地位：[concept_prestige]与资源抵消部分压力"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "zh": "支持帝国的[Concept('concept_great_power', '列强')]。每个同级列强计[ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/月，每个列强再按其[concept_prestige]相对于我们的高低，取其中×0.25至×2。"
@@ -11420,16 +11412,12 @@
   "zh": "漂移来源（法律、科技、近期事件）：[ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "zh": "低接纳度殖民地区的骚乱（每个地区）"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "zh": "低接纳度殖民地区的骚乱（按人口计）"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "zh": "殖民军事驻军"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "zh": "非列强：镇压骚乱的能力有限"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",
@@ -34232,8 +34220,8 @@
   "zh": "另一国正在推进此文化融合，或有更广泛的文化融合已吸纳其文化或其某个核心文化。"
  },
  "te_cm_speed_tt": {
-  "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together.",
-  "zh": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\n我们属于该融合的人群转化速度相应加快。附属国或集团成员的人群按其所属国自身的数值转化。$law_public_schools$、$institution_ministry_of_culture$（每级）、$radio$、$film$和$mass_propaganda$可提高该数值。人群的识字率和所在地区的城市化程度同样会加快转化，影响约与以上各项之和相当。"
+  "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster, or slower if it is negative. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together. $law_federal_system$, $law_devolution$ and $law_multilingual_federalism$ lower it, though conversion never falls below [GetPlayer.MakeScope.ScriptValue('te_cm_speed_floor')|%0] of its usual pace.",
+  "zh": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\n我们属于该融合的人群转化速度相应加快；数值为负时则减慢。附属国或集团成员的人群按其所属国自身的数值转化。$law_public_schools$、$institution_ministry_of_culture$（每级）、$radio$、$film$和$mass_propaganda$可提高该数值。人群的识字率和所在地区的城市化程度同样会加快转化，影响约与以上各项之和相当。$law_federal_system$、$law_devolution$和$law_multilingual_federalism$会降低该数值，但转化速度绝不会低于正常速度的[GetPlayer.MakeScope.ScriptValue('te_cm_speed_floor')|%0]。"
  },
  "te_cm_status_cross_rule_off": {
   "en": "The $rule_culture_merges_cross_family_rule$ game rule is off. No merge across language families can start, and no culture that needs $universal_translation$ joins one, until it is turned back on.",

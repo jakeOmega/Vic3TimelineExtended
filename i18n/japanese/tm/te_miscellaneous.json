@@ -11291,10 +11291,6 @@
   "en": "Cultural Assimilation Disruption",
   "ja": "文化的同化の混乱"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "ja": "基本ドリフト（帝国の自然な衰退）"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "ja": "植民地権益：組織#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#!、会社#v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#!"
@@ -11371,10 +11367,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "ja": "連携した外交的孤立。非難する[Concept('concept_great_power', '列強')]が、我が国を含む列強の[concept_prestige]の33%を握っています。"
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "ja": "[concept_great_power]のランク：[concept_prestige]と資源が圧力の一部を相殺する"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "ja": "帝国を支持する[Concept('concept_great_power', '列強')]。同格の国は1国あたり[ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/月として数えられ、各国はその×0.25から×2として数えられます。これは我が国に対するその[concept_prestige]の大きさによって決まります。"
@@ -11420,16 +11412,12 @@
   "ja": "ドリフトの要因（法律、技術、最近の出来事）：[ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "ja": "受容の低い植民地州での不安（州ごと）"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "ja": "受容の低い植民地州での不安（人口に応じる）"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "ja": "植民地の軍事守備隊"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "ja": "列強未満：不安を抑え込む能力が限られる"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",
@@ -34232,8 +34220,8 @@
   "ja": "ほかの国がこの文化統合を進めているか、より広範な文化統合がその文化または中核文化の1つを取り込んだ。"
  },
  "te_cm_speed_tt": {
-  "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together.",
-  "ja": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\n統合に含まれる我々のPOPが、この分だけ速く転換します。従属国やブロックメンバーのPOPは、その国自身の数値で転換します。$law_public_schools$、$institution_ministry_of_culture$（レベルごと）、$radio$、$film$、$mass_propaganda$が数値を高めます。POPの識字率と州の都市化も転換を速め、その効果はこれらすべてを合わせたものとほぼ同じです。"
+  "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster, or slower if it is negative. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together. $law_federal_system$, $law_devolution$ and $law_multilingual_federalism$ lower it, though conversion never falls below [GetPlayer.MakeScope.ScriptValue('te_cm_speed_floor')|%0] of its usual pace.",
+  "ja": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\n統合に含まれる我々のPOPが、この分だけ速く転換します。負の値なら遅くなります。従属国やブロックメンバーのPOPは、その国自身の数値で転換します。$law_public_schools$、$institution_ministry_of_culture$（レベルごと）、$radio$、$film$、$mass_propaganda$が数値を高めます。POPの識字率と州の都市化も転換を速め、その効果はこれらすべてを合わせたものとほぼ同じです。$law_federal_system$、$law_devolution$、$law_multilingual_federalism$は数値を下げますが、転換の速さが通常の[GetPlayer.MakeScope.ScriptValue('te_cm_speed_floor')|%0]を下回ることはありません。"
  },
  "te_cm_status_cross_rule_off": {
   "en": "The $rule_culture_merges_cross_family_rule$ game rule is off. No merge across language families can start, and no culture that needs $universal_translation$ joins one, until it is turned back on.",

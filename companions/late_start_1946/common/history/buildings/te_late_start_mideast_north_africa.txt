@@ -528,7 +528,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:TUR" levels = 3 }
+					country = { country = "c:TUR" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -563,7 +563,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_lathe" "pm_precision_tools" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -1802,7 +1802,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:TUR" levels = 1 }
+					country = { country = "c:TUR" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -1850,7 +1850,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:TUR" levels = 1 }
+					country = { country = "c:TUR" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_trains" "pm_no_passenger_trains" "pm_maintenance_graded_light" }
@@ -2711,7 +2711,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_opium_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:NEP" levels = 3 region = "STATE_HIMALAYAS" }
+					building = { type = "building_manor_house" country = "c:NEP" levels = 2 region = "STATE_HIMALAYAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_opium_plantation" "pm_road_carts" "pm_hand_harvesting" }
@@ -2886,7 +2886,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_lathe" "pm_precision_tools" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_port"
@@ -4121,7 +4121,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_lathe" "pm_precision_tools" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -7220,6 +7220,14 @@ BUILDINGS = {
 				activate_production_methods = { "default_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
+				building = "building_construction_sector"
+				add_ownership = {
+					country = { country = "c:TUR" levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
+			}
+			create_building = {
 				building = "building_port"
 				add_ownership = {
 					country = { country = "c:TUR" levels = 1 }
@@ -7254,7 +7262,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:TUR" levels = 1 }
+					country = { country = "c:TUR" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_trains" "pm_no_passenger_trains" "pm_maintenance_graded_light" }

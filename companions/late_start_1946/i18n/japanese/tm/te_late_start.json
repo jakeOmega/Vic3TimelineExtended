@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "ja": "ドイツ人は去り、政府はその農場と家を入植者に与えている。"
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "ja": "少ない移住者"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "ja": "よそ者にはほとんど仕事がなく、住む場所もまずない。ここの家族の多くは何世代も前からの住民で、よそから来て住み着く者は少ない。"
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "ja": "店が少ない"
@@ -1426,6 +1434,14 @@
  "te_late_start_victorious_and_broke_desc": {
   "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
   "ja": "6年にわたる戦争で、イギリスの資金は底をついた。守ると約束したものすべての費用を払えないことを、各国政府は知っている。"
+ },
+ "te_late_start_war_memories": {
+  "en": "Memories of the War",
+  "ja": "戦争の記憶"
+ },
+ "te_late_start_war_memories_desc": {
+  "en": "The Ustaše killed Serbs by the hundred thousand, Chetniks burned Muslim villages, and in 1945 the Partisans shot their prisoners. Those who saw it will not soon call each other one people.",
+  "ja": "ウスタシャは数十万のセルビア人を殺し、チェトニクはムスリムの村々を焼き、1945年にはパルチザンが捕虜を銃殺した。それを見た者たちが互いを一つの民族と呼ぶ日は、当分来ない。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

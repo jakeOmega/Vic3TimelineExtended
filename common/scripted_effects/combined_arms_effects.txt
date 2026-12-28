@@ -5,8 +5,8 @@
 # has 2+ qualifying groups. Traits are per-general (per-formation), so each army benefits
 # independently based on its own composition.
 # The same pass applies the infantry minimum (te_infantry_minimum): an army under it puts
-# te_infantry_short_modifier on its general, scaled by the shortfall, and holds the variable
-# te_infantry_short, which the top-bar alert reads.
+# te_infantry_short_modifier on its general, scaled by the shortfall. The top-bar alert reads
+# that modifier, since a military formation holds no variables.
 # Called from on_monthly_pulse_country via combined_arms_update_on_action.
 
 apply_combined_arms_bonuses = {
@@ -145,14 +145,6 @@ apply_combined_arms_bonuses = {
 					min = 0
 				}
 			}
-		}
-		if = {
-			limit = { local_var:ca_short > 0 }
-			set_variable = { name = te_infantry_short value = 1 }
-		}
-		else_if = {
-			limit = { has_variable = te_infantry_short }
-			remove_variable = te_infantry_short
 		}
 		te_tanks_default_selfcheck = yes
 

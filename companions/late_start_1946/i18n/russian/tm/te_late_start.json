@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "ru": "Немцы уехали, и правительство отдаёт их хозяйства и дома поселенцам."
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "ru": "Приезжих мало"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "ru": "Чужим здесь почти нет работы и негде жить. Большинство семей живёт здесь уже много поколений, и мало кто приезжает сюда насовсем."
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "ru": "Мало лавок"
@@ -1426,6 +1434,14 @@
  "te_late_start_victorious_and_broke_desc": {
   "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
   "ru": "Шесть лет войны истощили казну Великобритании. Другие правительства знают, что она не может оплатить всё, что обещала защищать."
+ },
+ "te_late_start_war_memories": {
+  "en": "Memories of the War",
+  "ru": "Память о войне"
+ },
+ "te_late_start_war_memories_desc": {
+  "en": "The Ustaše killed Serbs by the hundred thousand, Chetniks burned Muslim villages, and in 1945 the Partisans shot their prisoners. Those who saw it will not soon call each other one people.",
+  "ru": "Усташи убили сотни тысяч сербов, четники жгли мусульманские сёла, а в 1945 году партизаны расстреляли своих пленных. Те, кто это видел, ещё не скоро назовут друг друга одним народом."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

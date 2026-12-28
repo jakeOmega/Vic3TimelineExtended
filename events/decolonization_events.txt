@@ -3944,11 +3944,11 @@ decolonization_events.201 = {
 		name = decolonization_events.201.a
 		default_option = yes
 		ai_chance = { base = 5 }
-		# The colonies go one at a time, not all at once (owner, 2026-10-24): up
-		# to three declarations, the territory most likely to rise first, 60
-		# days apart (decol_wave_start: .77 fires .70 for each). Each offers
-		# concede, negotiate or fight; conceding all three is the old collapse
-		# in a sequence. The programme-month counters the successors' legacy
+		# The colonies go one at a time, not all at once (owner, 2026-10-24):
+		# three declarations, the territory most likely to rise first, 60 days
+		# apart, then one every three months while our stability would still
+		# fall (decol_wave_start: .77 fires .70 for each). Fight is open from
+		# the fourth. The programme-month counters the successors' legacy
 		# reads stay until the wave ends (decol_wave_end).
 		custom_tooltip = {
 			text = je_colonial_empire_fail_tt
@@ -4073,11 +4073,11 @@ decolonization_events.204 = {
 		ai_chance = { base = 5 }
 		# Same liquidation as event 201, but no infamy and a softer pull —
 		# successor states retain ties.
-		# The colonies go one at a time, not all at once (owner, 2026-10-24): up
-		# to three declarations, the territory most likely to rise first, 60
-		# days apart (decol_wave_start: .77 fires .70 for each). Each offers
-		# concede, negotiate or fight; conceding all three is the old collapse
-		# in a sequence. The programme-month counters the successors' legacy
+		# The colonies go one at a time, not all at once (owner, 2026-10-24):
+		# three declarations, the territory most likely to rise first, 60 days
+		# apart, then one every three months while our stability would still
+		# fall (decol_wave_start: .77 fires .70 for each). Fight is open from
+		# the fourth. The programme-month counters the successors' legacy
 		# reads stay until the wave ends (decol_wave_end).
 		custom_tooltip = {
 			text = je_colonial_empire_negotiated_tt
@@ -5782,7 +5782,7 @@ decolonization_events.406 = {
 				text = decolonization_events.406.c_slots_tt
 				scope:decol_iw_subject = { decol_iw_has_free_slot = yes }
 			}
-			# Not in a collapse's wave, as .70.c.
+			# Not for a collapse's first three, as .70.c.
 			custom_tooltip = {
 				text = decolonization_events.70.c_wave_tt
 				scope:decol_iw_subject = { NOT = { has_variable = decol_wave_left } }
@@ -5866,7 +5866,7 @@ decolonization_events.70 = {
 		}
 		# Outside a collapse, a country waits two years between declarations.
 		if = {
-			limit = { NOT = { has_variable = decol_wave_left } }
+			limit = { decol_wave_running = no }
 			set_variable = { name = decol_iw_next_declaration days = 730 }
 		}
 		scope:decol_iw_territory = {
@@ -5953,8 +5953,8 @@ decolonization_events.70 = {
 				text = decolonization_events.70.c_slots_tt
 				decol_iw_has_free_slot = yes
 			}
-			# Not in a collapse's wave: the empire has just fallen and cannot hold
-			# its territories (proposal "Decolonization 1b", 2026-12-19).
+			# Not for a collapse's first three: the empire has just fallen and cannot
+			# hold its territories (proposal "Decolonization 1b", 2026-12-19).
 			custom_tooltip = {
 				text = decolonization_events.70.c_wave_tt
 				NOT = { has_variable = decol_wave_left }
@@ -6587,7 +6587,8 @@ decolonization_events.76 = {
 
 # Event 77: the collapse's next declaration (hidden). .201 and .204 start the
 # wave (decol_wave_start); each step fires .70 for the territory most likely
-# to rise, 60 days apart, up to three.
+# to rise: three, 60 days apart, then, from the monthly on_action, one every
+# decol_wave_more_days while our stability would still fall.
 decolonization_events.77 = {
 	type = country_event
 	hidden = yes

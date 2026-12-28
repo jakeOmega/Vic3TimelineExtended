@@ -935,14 +935,6 @@
   "en": "#header Private actors#!\\nUnder the Private Actors rule, read each quarter. National organizations whose people's homeland takes in a colony drain stability by their stage and strength, at most #v 1#! a month together. Organizations whose cause backs the empire, and firms based in a colony, add to it by strength and Market Power, at most #v 0.5#! together. Each one's page under Private Actors shows its part.",
   "de": "#header Private Akteure#!\\nBei aktiver Regel „Private Akteure“ vierteljährlich ausgewertet. Nationale Organisationen, deren Volk eine Kolonie als Heimat aufnimmt, entziehen Stabilität nach ihrer Stufe und Stärke, zusammen höchstens #v 1#! pro Monat. Organisationen, deren Sache das Reich unterstützt, und in einer Kolonie ansässige Unternehmen erhöhen sie nach Stärke und Marktmacht, zusammen höchstens #v 0,5#!. Die Seite jedes Akteurs unter „Private Akteure“ zeigt seinen Anteil."
  },
- "je_colonial_empire_drift_base": {
-  "en": "Base decline",
-  "de": "Grundrückgang"
- },
- "je_colonial_empire_drift_base_tt": {
-  "en": "Every colonial empire loses some stability each month as the age of empire ends.",
-  "de": "Jedes Kolonialreich verliert jeden Monat etwas Stabilität, da das Zeitalter der Imperien endet."
- },
  "je_colonial_empire_drift_cap": {
   "en": "Monthly limit",
   "de": "Monatliche Obergrenze"
@@ -1015,13 +1007,17 @@
   "en": "What the country's running programs add, each shown on its row under Colonial Programs.",
   "de": "Was die laufenden Programme des Landes beitragen, jedes in seiner Zeile unter Kolonialprogramme angezeigt."
  },
- "je_colonial_empire_drift_rank": {
-  "en": "Rank",
-  "de": "Rang"
+ "je_colonial_empire_drift_prestige": {
+  "en": "Prestige",
+  "de": "Prestige"
  },
- "je_colonial_empire_drift_rank_tt": {
-  "en": "A [concept_great_power] holds its colonies more easily than a lesser power.",
-  "de": "Eine [concept_great_power] hält ihre Kolonien leichter als eine kleinere Macht."
+ "je_colonial_empire_drift_prestige_tt_ours": {
+  "en": "#header Prestige#!\\nWe have #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "de": "#header Prestige#!\\nWir haben #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! des Werts an [concept_prestige], den das führende Land der Welt hat. Das führende Land gewinnt #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! im Monat. Jedes andere gewinnt umso weniger, je weiter es zurückliegt, und unter der Hälfte verliert es stattdessen Stabilität, bis zu #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!."
+ },
+ "je_colonial_empire_drift_prestige_tt_theirs": {
+  "en": "#header Prestige#!\\nThe country has #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! of the [concept_prestige] of the world's leading country. The leading country gains #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! a month. Any other gains less the further it falls behind, and below half it loses stability instead, up to #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!.",
+  "de": "#header Prestige#!\\nDas Land hat #v [Country.MakeScope.ScriptValue('colonial_prestige_share')|%0]#! des Werts an [concept_prestige], den das führende Land der Welt hat. Das führende Land gewinnt #P [Country.MakeScope.ScriptValue('colonial_prestige_gain')|=+1]#! im Monat. Jedes andere gewinnt umso weniger, je weiter es zurückliegt, und unter der Hälfte verliert es stattdessen Stabilität, bis zu #N [Country.MakeScope.ScriptValue('colonial_prestige_loss')|=+1]#!."
  },
  "je_colonial_empire_drift_support": {
   "en": "Overlord support",
@@ -1188,8 +1184,8 @@
   "de": "Wie das Kolonialreich funktioniert"
  },
  "je_colonial_empire_how_moves": {
-  "en": "A base decline is always there. Laws, some technologies and recent events add or take away. Powerful interest groups and our rank add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies with a severely unaccepted population drain it too, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "de": "Ein Grundrückgang ist immer vorhanden. Gesetze, einige Technologien und jüngste Ereignisse erhöhen oder senken die Stabilität. Mächtige Interessengruppen und unser Rang erhöhen oder senken sie ebenfalls. Krieg, Revolution, [concept_turmoil] und [concept_colonial_overreach] zehren am Balken. Kolonien mit kaum akzeptierter Bevölkerung zehren ebenfalls daran, und Überseestaaten, in denen alle gut akzeptiert sind, erhöhen ihn. Die monatliche Bewertung zählt Überdehnung, den Druck der Großmächte und Akzeptanz. Die anderen Gruppen ändern sich, sobald sich ihre Ursache ändert. Der Balken jeder Zeile unter „Warum sich die Stabilität bewegt“ umfasst die übliche Spanne dieses Terms, und die Zahl daneben ist exakt."
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many severely unaccepted people they have, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "de": "Unser [concept_prestige] im Vergleich zum führenden Land füllt den Balken oder zehrt an ihm. Auch Gesetze, einige Technologien, jüngste Ereignisse und mächtige Interessengruppen erhöhen oder senken die Stabilität. Krieg, Revolution, [concept_turmoil] und [concept_colonial_overreach] zehren am Balken. Kolonien zehren daran je nach der Zahl ihrer kaum akzeptierten Menschen, und Überseestaaten, in denen alle gut akzeptiert sind, erhöhen ihn. Die monatliche Bewertung zählt Überdehnung, den Druck der Großmächte und Akzeptanz. Die anderen Gruppen ändern sich, sobald sich ihre Ursache ändert. Der Balken jeder Zeile unter „Warum sich die Stabilität bewegt“ umfasst die übliche Spanne dieses Terms, und die Zahl daneben ist exakt."
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",

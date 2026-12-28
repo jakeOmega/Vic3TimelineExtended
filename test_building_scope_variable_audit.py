@@ -42,6 +42,15 @@ class ScopeTests(unittest.TestCase):
                 "f = { every_scope_building = { set_variable = x } }\n", encoding="utf-8")
             self.assertEqual([f.line for f in audit.audit(mod_path=td).flags], [1])
 
+    def test_formations_units_and_pops_hold_none_either(self):
+        # The infantry minimum's marker on an army logged 2,500 errors in one test game (2026-12-28).
+        for scope in ("every_military_formation", "random_scope_army", "every_scope_fleet", "every_combat_unit",
+                      "every_scope_pop", "commander_military_formation"):
+            with self.subTest(scope=scope):
+                flags = self.scan(f"e = {{ {scope} = {{ if = {{ limit = {{ has_variable = x }} }} }} }}")
+                self.assertEqual([f.enclosing_iterator for f in flags], [scope])
+        self.assertEqual(self.scan("e = { every_military_formation = { owner = { set_variable = x } } }"), [])
+
     def test_operations_and_variable_lists(self):
         keys = sorted(audit.VARIABLE_KEYS) + [
             "add_to_variable_list", "remove_from_variable_list", "clear_variable_list",

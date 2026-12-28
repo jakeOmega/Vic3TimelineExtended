@@ -51,6 +51,25 @@ te_china_1946_month = {
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN late_start_china_truce (the entry did not open, China is not involved in it, or the first event was not sent: read te_china_1946_start)"
 			}
+			# Changchun, Harbin and Qiqihar starved without a market until three districts by the railway joined them to Mukden
+			# (data/states/east_asia.csv). A war can cut them off again, so only the truce is asked
+			if = {
+				limit = {
+					global_var:te_china_1946_phase ?= 1
+					c:CHI ?= { is_at_war = no }
+				}
+				if = {
+					limit = {
+						c:CHI = {
+							any_scope_state = { is_isolated_from_market = yes }
+						}
+					}
+					debug_log = "TE_SELF_CHECK BROKEN late_start_china_connected (a Nationalist state has no way to its market in peacetime: see the railway districts in data/states/east_asia.csv)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK OK late_start_china_connected"
+				}
+			}
 		}
 	}
 }

@@ -170,6 +170,13 @@ class ChinaTest(unittest.TestCase):
         for name in re.findall(r"add_modifier = {\s*name = (\w+)", on):
             self.assertIn(f"remove_modifier = {name}", off)
 
+    def test_the_railway_joins_the_nationalist_cities_of_manchuria(self):
+        text = (MOD / "common/history/states/te_late_start_east_asia.txt").read_text(encoding="utf-8-sig")
+        for state, province in (("SHENGJING", "x7E008D"), ("SOUTHERN_MANCHURIA", "xEB92A2"), ("NORTHERN_MANCHURIA", "x21D001")):
+            region = block(text, text.index(f"s:STATE_{state} = {{"))
+            owners = [c[1] for c in re.finditer(r"country = c:(\w+)\s+owned_provinces = {([^}]*)}", region) if province in c[2]]
+            self.assertEqual(owners, ["CHI"], f"{state}: without {province} a Nationalist city has no market")
+
     def test_both_sides_exist_when_the_game_starts(self):
         owners = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "states").glob("*east_asia*"))
         for tag in ("CHI", "PCN"):

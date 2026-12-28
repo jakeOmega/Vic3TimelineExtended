@@ -35,3 +35,11 @@ te_late_start_customs_share = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	country_tax_income_add = 5500
 }
+
+# For good, on places where hardly anybody moved in or out in these years (te_late_start_few_newcomers_places). -1 stops migration both
+# ways (docs/testing/demographics-growth-probe-results-2026-10-09.md); whatever raises the quota, such as the Greenest Grass Campaign,
+# lets some through again
+te_late_start_few_newcomers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_migration_quota_mult = -1
+}

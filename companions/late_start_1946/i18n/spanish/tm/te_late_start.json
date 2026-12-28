@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "es": "Los alemanes se han ido, y el gobierno entrega sus granjas y casas a colonos."
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "es": "Pocos recién llegados"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "es": "Aquí hay poco trabajo para los forasteros y casi ningún sitio donde puedan vivir. La mayoría de las familias llevan aquí generaciones, y pocos vienen de fuera para quedarse."
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "es": "Pocas tiendas"
@@ -1426,6 +1434,14 @@
  "te_late_start_victorious_and_broke_desc": {
   "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
   "es": "Seis años de guerra agotaron el dinero de Gran Bretaña. Los demás gobiernos saben que no puede pagar todo lo que ha prometido defender."
+ },
+ "te_late_start_war_memories": {
+  "en": "Memories of the War",
+  "es": "Recuerdos de la guerra"
+ },
+ "te_late_start_war_memories_desc": {
+  "en": "The Ustaše killed Serbs by the hundred thousand, Chetniks burned Muslim villages, and in 1945 the Partisans shot their prisoners. Those who saw it will not soon call each other one people.",
+  "es": "Los ustachas mataron a cientos de miles de serbios, los chetniks quemaron aldeas musulmanas y en 1945 los partisanos fusilaron a sus prisioneros. Quienes lo vieron tardarán en llamarse unos a otros un solo pueblo."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",
