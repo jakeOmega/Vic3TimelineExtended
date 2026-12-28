@@ -15,7 +15,7 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_hy value = 2036 }
 			set_variable = { name = te_io_d value = 3 }
 			set_variable = { name = te_io_y0 value = 1949 }
-			set_variable = { name = te_modern_start_readiness value = 50 }
+			set_variable = { name = te_io_rd value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:USA }
 		}
 		c:GBR ?= { te_modern_start_take_seat = { CODE = 901 } }

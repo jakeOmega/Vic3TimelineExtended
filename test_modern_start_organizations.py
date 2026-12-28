@@ -73,26 +73,19 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         event = re.search(r"trigger_event = { id = (\w+)\.1 ", war)[1]
         self.assertIn(f"namespace = {event}\n", read(MOD / "events/te_modern_start_organizations_events.txt"))
 
-    def test_an_ally_by_treaty_is_asked_too(self):
-        name = "00_a_te_modern_start_organizations_triggers.txt"
-        self.assertLess(name, "te_io_triggers.txt")
-        main = block(read(REPO / "common/scripted_triggers/te_io_triggers.txt"), "te_io_callable")
-        for tie in ("alliance", "defensive_pact"):
-            test = f"\tNOT = {{ has_treaty_{tie}_with = {{ TARGET = scope:te_io_target }} }}\n"
-            self.assertEqual(1, main.count(test))
-            main = main.replace(test, "")
-        self.assertEqual(main, block(read(MOD / "common/scripted_triggers" / name), "te_io_callable"))
-
-    def test_nato_is_readier_than_the_main_mod_makes_it(self):
-        name = "zz_te_modern_start_organizations_values.txt"
-        self.assertGreater(name, "te_io_values.txt")
-        copy = block(read(MOD / "common/script_values" / name), "te_io_call_chance")
-        added = re.compile(r"\t# Added: .*\n\tif = {\n.*te_modern_start_readiness } }\n.*te_modern_start_readiness\n\t}\n")
-        self.assertEqual(1, len(added.findall(copy)))
-        self.assertEqual(block(read(REPO / "common/script_values/te_io_values.txt"), "te_io_call_chance"), added.sub("", copy))
+    def test_nato_is_readier_than_the_charter_makes_it(self):
         self.assertEqual({"nato": "50", "csto": "0", "asean": "0", "african_union": "0"},
                          {key: row["readiness"] for key, row in self.rows.items()})
-        self.assertEqual(1, self.table.count("name = te_modern_start_readiness value = 50"))
+        self.assertEqual(1, self.table.count("name = te_io_rd value = 50"))
+        self.assertIn("var:te_io_rd", block(read(REPO / "common/script_values/te_io_values.txt"), "te_io_call_chance"))
+
+    def test_no_two_members_have_an_embargo_between_them(self):
+        with (MOD / "data/ties/embargoes.csv").open(encoding="utf-8", newline="") as f:
+            embargoes = [(row["maker"], row["target"]) for row in csv.DictReader(f)]
+        self.assertTrue(embargoes)
+        for name, row in self.rows.items():
+            seated = {row["founder"], *row["members"].split()}
+            self.assertEqual([], [pair for pair in embargoes if seated.issuperset(pair)], name)
 
     def test_every_two_nato_members_have_relations(self):
         pairs = set()

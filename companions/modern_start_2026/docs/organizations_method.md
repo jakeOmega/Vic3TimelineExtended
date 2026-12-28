@@ -28,15 +28,13 @@ Jake agreed to these on December 27, 2026, from the
   70% to two countries at 0 with each other and with the attacker, and 45% to a small power on another continent. So the table's
   `readiness` adds 50 for NATO: 95% for every pair at the start but Greece and Turkey, 87%. Bad relations with the victim, good ones
   with the attacker or a war of its own still lower it. The CSTO has none.
-  `zz_te_modern_start_organizations_values.txt` is the main mod's `te_io_call_chance` with that term added.
+  The main mod's `te_io_call_chance` reads it as `te_io_rd`.
 - **NATO members begin at 30 with each other** where `data/ties/relations.csv` and the EU's figure don't cover them
   ([ties_method.md](ties_method.md)). At 0, seven of them wanted a looser charter by the main mod's rule, which any of them could have
   put to a vote.
 - **The defense treaties stay beside NATO and the CSTO**: the 31 of the United States with its allies, and Russia's four. The game's
   own AI knows an ally by its treaty and not by an organization, and so do the main mod's World War, Non-Alignment and
-  nuclear systems. An ally with a treaty is asked by the organization too:
-  `00_a_te_modern_start_organizations_triggers.txt` is the main mod's `te_io_callable` without the two tests that left it out. Without
-  the treaties that would still be needed, since nothing stops two members from signing one in play.
+  nuclear systems. An ally with a treaty is asked by the organization too.
 - **Who stands first** (a choice of this file): the game wants one founder. The United States and Russia lead theirs. Indonesia
   is ASEAN's largest member, and Ethiopia the African Union's seat.
 - **The AI may found others** as in any game, up to four for each purpose.
@@ -61,7 +59,8 @@ on July 1, and it was a war by August 13.
   groups in opposition. The log now gives the amount: with less than 50 missing, NATO's charter is the cause.
 - **The AI founded others:** Russia, Belarus and Serbia; Israel, Cyprus, Azerbaijan, India and two Gulf states; and Mexico, Cuba and
   the United States, though the last two are at -60 with an American embargo between them. Mexico most likely founded it, being on
-  terms with both. The main mod asks only for the members' average relations.
+  terms with both. The main mod asked only for the members' average relations. Since then an embargo keeps two countries out of one
+  organization, and none of the four has one between two members.
 
 ## What the next game should watch
 
