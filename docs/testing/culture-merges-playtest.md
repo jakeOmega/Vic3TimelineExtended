@@ -52,6 +52,7 @@ Fifteen checks, each a once-a-game line behind a latch global, all TEMPORARY: `c
 
 ## Conversion and the switch
 
+- **The other cultures in a shared homeland** (2026-12-28). In a running Yugoslav merge, option D should show `home_o` above 0 for Bosniak from the first census. At 0 the list `te_cm_parts_<m>` reads empty, and Bosniaks switch years early on the strength of their neighbors' conversions.
 - **`global_var:X ?= cu:Y`** (a culture-valued global compared with a `cu:` literal) in the homeland chain (`te_cmg_remove_switched_part_homelands`, the parts of a part that is itself a result): vanilla's form is `?= scope:Y`. See: remove a result's homeland by Dynamic Homeland Progress after a switch and watch each part that switched into it lose its homeland in the same step.
 - **What still holds the German cultures.** After German has switched, North and South German leave once none of their eight base-game journal entries is running in any country. Six end on their own (the two unification entries when Germany exists, Springtime of the Peoples after 3 years, the Nihilist Movement after 10, Gründerzeit after 30, the Confederation of the Rhine when the great power has no German subjects left). Two have no timeout: German National Identity (needs North German fervor 40 and South German 30) and the Schleswig-Holstein Question (needs some country to settle it). Check whether either is still in any country's journal when the cultures switch; if one commonly is, it needs a ruling (stop it holding, or end it once Germany exists).
 

@@ -233,7 +233,7 @@ Several of the main mod's systems open with a history behind them.
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
 | State and Revolution | The Soviet Union, Mongolia, Yugoslavia, Albania and Communist China have the entry from the first day; the last three have Social Revolution too |
-| Culture merges | The American, German, Italian and French merges are complete |
+| Culture merges | The American, German, Italian and French merges are complete. Yugoslavia's takes about 40 years under its starting laws: Memories of the War slow it by 60%, fading until 1976, and Federal System and Multilingual Federalism by 55% |
 | Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free |
 
 The base game's journal entries and events about the nineteenth century are

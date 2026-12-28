@@ -34089,11 +34089,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_german_north_german ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = north_german RESULT = cm_german }
+			te_cm_census_culture_joined = { MERGE = german CULTURE = north_german RESULT = cm_german }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_north_german ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = north_german RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = north_german RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = north_german }
@@ -34109,11 +34109,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_german_south_german ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = south_german RESULT = cm_german }
+			te_cm_census_culture_joined = { MERGE = german CULTURE = south_german RESULT = cm_german }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_south_german ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = south_german RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = south_german RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = south_german }
@@ -34130,15 +34130,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_german_alemannic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = alemannic RESULT = cm_german }
+			te_cm_census_culture_joined = { MERGE = german CULTURE = alemannic RESULT = cm_german }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_swiss_alemannic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = alemannic RESULT = cm_swiss }
+			te_cm_census_culture_joined = { MERGE = swiss CULTURE = alemannic RESULT = cm_swiss }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_alemannic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = alemannic RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = alemannic RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = alemannic }
@@ -34154,11 +34154,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_german_east_german ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = east_german RESULT = cm_german }
+			te_cm_census_culture_joined = { MERGE = german CULTURE = east_german RESULT = cm_german }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_east_german ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = east_german RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = east_german RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = east_german }
@@ -34174,11 +34174,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_italian_north_italian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = north_italian RESULT = cm_italian }
+			te_cm_census_culture_joined = { MERGE = italian CULTURE = north_italian RESULT = cm_italian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_north_italian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = north_italian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = north_italian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = north_italian }
@@ -34194,11 +34194,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_italian_south_italian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = south_italian RESULT = cm_italian }
+			te_cm_census_culture_joined = { MERGE = italian CULTURE = south_italian RESULT = cm_italian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_south_italian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = south_italian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = south_italian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = south_italian }
@@ -34214,11 +34214,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_italian_corsican ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = corsican RESULT = cm_italian }
+			te_cm_census_culture_joined = { MERGE = italian CULTURE = corsican RESULT = cm_italian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_corsican ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = corsican RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = corsican RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = corsican }
@@ -34234,11 +34234,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_scandinavian_swedish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = swedish RESULT = cm_scandinavian }
+			te_cm_census_culture_joined = { MERGE = scandinavian CULTURE = swedish RESULT = cm_scandinavian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_swedish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = swedish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = swedish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = swedish }
@@ -34254,11 +34254,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_scandinavian_danish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = danish RESULT = cm_scandinavian }
+			te_cm_census_culture_joined = { MERGE = scandinavian CULTURE = danish RESULT = cm_scandinavian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_danish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = danish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = danish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = danish }
@@ -34274,11 +34274,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_scandinavian_norwegian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = norwegian RESULT = cm_scandinavian }
+			te_cm_census_culture_joined = { MERGE = scandinavian CULTURE = norwegian RESULT = cm_scandinavian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_norwegian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = norwegian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = norwegian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = norwegian }
@@ -34294,11 +34294,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_scandinavian_icelandic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = icelandic RESULT = cm_scandinavian }
+			te_cm_census_culture_joined = { MERGE = scandinavian CULTURE = icelandic RESULT = cm_scandinavian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_icelandic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = icelandic RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = icelandic RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = icelandic }
@@ -34314,11 +34314,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_slavic_russian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = russian RESULT = cm_east_slavic }
+			te_cm_census_culture_joined = { MERGE = east_slavic CULTURE = russian RESULT = cm_east_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_russian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = russian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = russian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = russian }
@@ -34334,11 +34334,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_slavic_ukrainian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ukrainian RESULT = cm_east_slavic }
+			te_cm_census_culture_joined = { MERGE = east_slavic CULTURE = ukrainian RESULT = cm_east_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_ukrainian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ukrainian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = ukrainian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ukrainian }
@@ -34354,11 +34354,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_slavic_byelorussian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = byelorussian RESULT = cm_east_slavic }
+			te_cm_census_culture_joined = { MERGE = east_slavic CULTURE = byelorussian RESULT = cm_east_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_byelorussian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = byelorussian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = byelorussian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = byelorussian }
@@ -34374,11 +34374,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_yugoslav_serb ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = serb RESULT = cm_yugoslav }
+			te_cm_census_culture_joined = { MERGE = yugoslav CULTURE = serb RESULT = cm_yugoslav }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_serb ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = serb RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = serb RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = serb }
@@ -34394,11 +34394,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_yugoslav_croat ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = croat RESULT = cm_yugoslav }
+			te_cm_census_culture_joined = { MERGE = yugoslav CULTURE = croat RESULT = cm_yugoslav }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_croat ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = croat RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = croat RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = croat }
@@ -34414,11 +34414,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_yugoslav_bosniak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bosniak RESULT = cm_yugoslav }
+			te_cm_census_culture_joined = { MERGE = yugoslav CULTURE = bosniak RESULT = cm_yugoslav }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_bosniak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bosniak RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = bosniak RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bosniak }
@@ -34435,15 +34435,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_yugoslav_slovene ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = slovene RESULT = cm_yugoslav }
+			te_cm_census_culture_joined = { MERGE = yugoslav CULTURE = slovene RESULT = cm_yugoslav }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_slavic_slovene ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = slovene RESULT = cm_pan_slavic }
+			te_cm_census_culture_joined = { MERGE = pan_slavic CULTURE = slovene RESULT = cm_pan_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_slovene ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = slovene RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = slovene RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = slovene }
@@ -34460,15 +34460,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_yugoslav_bulgarian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bulgarian RESULT = cm_yugoslav }
+			te_cm_census_culture_joined = { MERGE = yugoslav CULTURE = bulgarian RESULT = cm_yugoslav }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_slavic_bulgarian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bulgarian RESULT = cm_pan_slavic }
+			te_cm_census_culture_joined = { MERGE = pan_slavic CULTURE = bulgarian RESULT = cm_pan_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_bulgarian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bulgarian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = bulgarian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bulgarian }
@@ -34484,11 +34484,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_czechoslovak_czech ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = czech RESULT = cm_czechoslovak }
+			te_cm_census_culture_joined = { MERGE = czechoslovak CULTURE = czech RESULT = cm_czechoslovak }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_czech ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = czech RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = czech RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = czech }
@@ -34504,11 +34504,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_czechoslovak_slovak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = slovak RESULT = cm_czechoslovak }
+			te_cm_census_culture_joined = { MERGE = czechoslovak CULTURE = slovak RESULT = cm_czechoslovak }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_slovak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = slovak RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = slovak RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = slovak }
@@ -34524,11 +34524,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_czechoslovak_sorb ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sorb RESULT = cm_czechoslovak }
+			te_cm_census_culture_joined = { MERGE = czechoslovak CULTURE = sorb RESULT = cm_czechoslovak }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_sorb ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sorb RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = sorb RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sorb }
@@ -34544,7 +34544,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_hungarian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hungarian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = hungarian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = hungarian }
@@ -34560,11 +34560,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_hungarian_szekely ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = szekely RESULT = hungarian }
+			te_cm_census_culture_joined = { MERGE = hungarian CULTURE = szekely RESULT = hungarian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_szekely ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = szekely RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = szekely RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = szekely }
@@ -34580,7 +34580,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_dutch ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dutch RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = dutch RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = dutch }
@@ -34597,15 +34597,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_dutch_flemish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = flemish RESULT = dutch }
+			te_cm_census_culture_joined = { MERGE = dutch CULTURE = flemish RESULT = dutch }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_belgian_flemish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = flemish RESULT = cm_belgian }
+			te_cm_census_culture_joined = { MERGE = belgian CULTURE = flemish RESULT = cm_belgian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_flemish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = flemish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = flemish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = flemish }
@@ -34621,7 +34621,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_finnish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = finnish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = finnish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = finnish }
@@ -34637,11 +34637,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_finnish_karelian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = karelian RESULT = finnish }
+			te_cm_census_culture_joined = { MERGE = finnish CULTURE = karelian RESULT = finnish }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_karelian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = karelian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = karelian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = karelian }
@@ -34658,11 +34658,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_french ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = french RESULT = cm_latin }
+			te_cm_census_culture_joined = { MERGE = latin CULTURE = french RESULT = cm_latin }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_french ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = french RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = french RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = french }
@@ -34678,11 +34678,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_french_occitan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = occitan RESULT = french }
+			te_cm_census_culture_joined = { MERGE = french CULTURE = occitan RESULT = french }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_occitan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = occitan RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = occitan RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = occitan }
@@ -34699,15 +34699,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_french_wallonian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = wallonian RESULT = french }
+			te_cm_census_culture_joined = { MERGE = french CULTURE = wallonian RESULT = french }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_belgian_wallonian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = wallonian RESULT = cm_belgian }
+			te_cm_census_culture_joined = { MERGE = belgian CULTURE = wallonian RESULT = cm_belgian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_wallonian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = wallonian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = wallonian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = wallonian }
@@ -34723,11 +34723,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_french_catalan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = catalan RESULT = french }
+			te_cm_census_culture_joined = { MERGE = french CULTURE = catalan RESULT = french }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_catalan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = catalan RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = catalan RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = catalan }
@@ -34744,11 +34744,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_anglophone_british ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = british RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = british RESULT = cm_anglophone }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_british ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = british RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = british RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = british }
@@ -34765,15 +34765,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_british_scottish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = scottish RESULT = british }
+			te_cm_census_culture_joined = { MERGE = british CULTURE = scottish RESULT = british }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_anglophone_scottish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = scottish RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = scottish RESULT = cm_anglophone }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_scottish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = scottish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = scottish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = scottish }
@@ -34790,15 +34790,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_american_yankee ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_american }
+			te_cm_census_culture_joined = { MERGE = american CULTURE = yankee RESULT = cm_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_anglophone_yankee ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = yankee RESULT = cm_anglophone }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_yankee ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = yankee RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = yankee }
@@ -34815,15 +34815,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_american_dixie ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dixie RESULT = cm_american }
+			te_cm_census_culture_joined = { MERGE = american CULTURE = dixie RESULT = cm_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_anglophone_dixie ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dixie RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = dixie RESULT = cm_anglophone }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_dixie ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dixie RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = dixie RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = dixie }
@@ -34840,15 +34840,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_american_afro_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_american RESULT = cm_american }
+			te_cm_census_culture_joined = { MERGE = american CULTURE = afro_american RESULT = cm_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_anglophone_afro_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_american RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = afro_american RESULT = cm_anglophone }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_afro_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_american RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = afro_american RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = afro_american }
@@ -34864,11 +34864,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_anglophone_cm_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_american RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = cm_american RESULT = cm_anglophone }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_cm_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_american RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cm_american RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_american }
@@ -34885,15 +34885,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_anglophone_anglo_canadian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = anglo_canadian RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = anglo_canadian RESULT = cm_anglophone }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_canadian_anglo_canadian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = anglo_canadian RESULT = cm_canadian }
+			te_cm_census_culture_joined = { MERGE = canadian CULTURE = anglo_canadian RESULT = cm_canadian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_anglo_canadian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = anglo_canadian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = anglo_canadian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = anglo_canadian }
@@ -34906,7 +34906,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_anglophone_australian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = australian RESULT = cm_anglophone }
+			te_cm_census_culture_joined = { MERGE = anglophone CULTURE = australian RESULT = cm_anglophone }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = australian }
@@ -34923,11 +34923,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_brazilian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = brazilian RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = brazilian RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_brazilian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = brazilian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = brazilian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = brazilian }
@@ -34944,15 +34944,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_brazilian_nordestino ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nordestino RESULT = brazilian }
+			te_cm_census_culture_joined = { MERGE = brazilian CULTURE = nordestino RESULT = brazilian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_nordestino ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nordestino RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = nordestino RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_nordestino ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nordestino RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = nordestino RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = nordestino }
@@ -34969,15 +34969,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_brazilian_paulista ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = paulista RESULT = brazilian }
+			te_cm_census_culture_joined = { MERGE = brazilian CULTURE = paulista RESULT = brazilian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_paulista ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = paulista RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = paulista RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_paulista ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = paulista RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = paulista RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = paulista }
@@ -34994,15 +34994,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_brazilian_amazonic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = amazonic RESULT = brazilian }
+			te_cm_census_culture_joined = { MERGE = brazilian CULTURE = amazonic RESULT = brazilian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_amazonic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = amazonic RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = amazonic RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_amazonic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = amazonic RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = amazonic RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = amazonic }
@@ -35019,15 +35019,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_brazilian_sulista ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sulista RESULT = brazilian }
+			te_cm_census_culture_joined = { MERGE = brazilian CULTURE = sulista RESULT = brazilian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_sulista ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sulista RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = sulista RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_sulista ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sulista RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = sulista RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sulista }
@@ -35043,11 +35043,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_brazilian_afro_brazilian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_brazilian RESULT = brazilian }
+			te_cm_census_culture_joined = { MERGE = brazilian CULTURE = afro_brazilian RESULT = brazilian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_afro_brazilian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_brazilian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = afro_brazilian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = afro_brazilian }
@@ -35064,15 +35064,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_platine_platinean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = platinean RESULT = cm_platine }
+			te_cm_census_culture_joined = { MERGE = platine CULTURE = platinean RESULT = cm_platine }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_platinean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = platinean RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = platinean RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_platinean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = platinean RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = platinean RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = platinean }
@@ -35089,15 +35089,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_platine_argentine ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = argentine RESULT = cm_platine }
+			te_cm_census_culture_joined = { MERGE = platine CULTURE = argentine RESULT = cm_platine }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_argentine ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = argentine RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = argentine RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_argentine ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = argentine RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = argentine RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = argentine }
@@ -35114,15 +35114,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_platine_uruguayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = uruguayan RESULT = cm_platine }
+			te_cm_census_culture_joined = { MERGE = platine CULTURE = uruguayan RESULT = cm_platine }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_uruguayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = uruguayan RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = uruguayan RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_uruguayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = uruguayan RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = uruguayan RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = uruguayan }
@@ -35139,15 +35139,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_platine_paraguayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = paraguayan RESULT = cm_platine }
+			te_cm_census_culture_joined = { MERGE = platine CULTURE = paraguayan RESULT = cm_platine }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_paraguayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = paraguayan RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = paraguayan RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_paraguayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = paraguayan RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = paraguayan RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = paraguayan }
@@ -35164,15 +35164,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_andean_north_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = north_andean RESULT = cm_andean }
+			te_cm_census_culture_joined = { MERGE = andean CULTURE = north_andean RESULT = cm_andean }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_north_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = north_andean RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = north_andean RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_north_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = north_andean RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = north_andean RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = north_andean }
@@ -35189,15 +35189,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_andean_south_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = south_andean RESULT = cm_andean }
+			te_cm_census_culture_joined = { MERGE = andean CULTURE = south_andean RESULT = cm_andean }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_south_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = south_andean RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = south_andean RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_south_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = south_andean RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = south_andean RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = south_andean }
@@ -35214,15 +35214,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_andean_peruvian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = peruvian RESULT = cm_andean }
+			te_cm_census_culture_joined = { MERGE = andean CULTURE = peruvian RESULT = cm_andean }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_peruvian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = peruvian RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = peruvian RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_peruvian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = peruvian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = peruvian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = peruvian }
@@ -35239,15 +35239,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_andean_bolivian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bolivian RESULT = cm_andean }
+			te_cm_census_culture_joined = { MERGE = andean CULTURE = bolivian RESULT = cm_andean }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_bolivian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bolivian RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = bolivian RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_bolivian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bolivian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = bolivian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bolivian }
@@ -35264,15 +35264,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_gran_colombian_colombian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = colombian RESULT = cm_gran_colombian }
+			te_cm_census_culture_joined = { MERGE = gran_colombian CULTURE = colombian RESULT = cm_gran_colombian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_colombian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = colombian RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = colombian RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_colombian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = colombian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = colombian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = colombian }
@@ -35289,15 +35289,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_gran_colombian_venezuelan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = venezuelan RESULT = cm_gran_colombian }
+			te_cm_census_culture_joined = { MERGE = gran_colombian CULTURE = venezuelan RESULT = cm_gran_colombian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_venezuelan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = venezuelan RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = venezuelan RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_venezuelan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = venezuelan RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = venezuelan RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = venezuelan }
@@ -35314,15 +35314,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_gran_colombian_ecuadorian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ecuadorian RESULT = cm_gran_colombian }
+			te_cm_census_culture_joined = { MERGE = gran_colombian CULTURE = ecuadorian RESULT = cm_gran_colombian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_latin_american_ecuadorian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ecuadorian RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = ecuadorian RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_ecuadorian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ecuadorian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = ecuadorian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ecuadorian }
@@ -35339,11 +35339,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_han ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = han RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = han RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_han ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = han RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = han RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = han }
@@ -35360,15 +35360,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_chinese_yue ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yue RESULT = han }
+			te_cm_census_culture_joined = { MERGE = chinese CULTURE = yue RESULT = han }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_east_asian_yue ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yue RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = yue RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_yue ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yue RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = yue RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = yue }
@@ -35385,15 +35385,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_chinese_min ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = min RESULT = han }
+			te_cm_census_culture_joined = { MERGE = chinese CULTURE = min RESULT = han }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_east_asian_min ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = min RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = min RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_min ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = min RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = min RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = min }
@@ -35410,15 +35410,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_chinese_hakka ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hakka RESULT = han }
+			te_cm_census_culture_joined = { MERGE = chinese CULTURE = hakka RESULT = han }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_east_asian_hakka ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hakka RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = hakka RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_hakka ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hakka RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = hakka RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = hakka }
@@ -35435,11 +35435,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_japanese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = japanese RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = japanese RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_japanese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = japanese RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = japanese RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = japanese }
@@ -35456,15 +35456,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_japanese_ryukyuan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ryukyuan RESULT = japanese }
+			te_cm_census_culture_joined = { MERGE = japanese CULTURE = ryukyuan RESULT = japanese }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_east_asian_ryukyuan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ryukyuan RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = ryukyuan RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_ryukyuan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ryukyuan RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = ryukyuan RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ryukyuan }
@@ -35480,11 +35480,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_maghrebi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = maghrebi RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = maghrebi RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_maghrebi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = maghrebi RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = maghrebi RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = maghrebi }
@@ -35500,11 +35500,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_misri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = misri RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = misri RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_misri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = misri RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = misri RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = misri }
@@ -35520,11 +35520,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_mashriqi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mashriqi RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = mashriqi RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_mashriqi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mashriqi RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = mashriqi RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mashriqi }
@@ -35540,11 +35540,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_bedouin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bedouin RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = bedouin RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_bedouin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bedouin RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = bedouin RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bedouin }
@@ -35560,11 +35560,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_yemenite ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yemenite RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = yemenite RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_yemenite ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yemenite RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = yemenite RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = yemenite }
@@ -35580,11 +35580,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_sudanese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sudanese RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = sudanese RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_sudanese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sudanese RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = sudanese RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sudanese }
@@ -35600,11 +35600,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_haratin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = haratin RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = haratin RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_haratin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = haratin RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = haratin RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = haratin }
@@ -35620,11 +35620,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_arab_bidan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bidan RESULT = cm_arab }
+			te_cm_census_culture_joined = { MERGE = arab CULTURE = bidan RESULT = cm_arab }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_bidan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bidan RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = bidan RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bidan }
@@ -35640,7 +35640,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_persian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = persian RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = persian RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = persian }
@@ -35656,11 +35656,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_persian_luri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = luri RESULT = persian }
+			te_cm_census_culture_joined = { MERGE = persian CULTURE = luri RESULT = persian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_luri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = luri RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = luri RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = luri }
@@ -35676,11 +35676,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_persian_tajik ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tajik RESULT = persian }
+			te_cm_census_culture_joined = { MERGE = persian CULTURE = tajik RESULT = persian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_tajik ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tajik RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = tajik RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tajik }
@@ -35696,11 +35696,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_persian_hazara ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hazara RESULT = persian }
+			te_cm_census_culture_joined = { MERGE = persian CULTURE = hazara RESULT = persian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_hazara ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hazara RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = hazara RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = hazara }
@@ -35716,11 +35716,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_persian_mazanderani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mazanderani RESULT = persian }
+			te_cm_census_culture_joined = { MERGE = persian CULTURE = mazanderani RESULT = persian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_mazanderani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mazanderani RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = mazanderani RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mazanderani }
@@ -35736,11 +35736,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_persian_baluchi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = baluchi RESULT = persian }
+			te_cm_census_culture_joined = { MERGE = persian CULTURE = baluchi RESULT = persian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_baluchi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = baluchi RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = baluchi RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = baluchi }
@@ -35756,11 +35756,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_oghuz_turkic_turkish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = turkish RESULT = cm_oghuz_turkic }
+			te_cm_census_culture_joined = { MERGE = oghuz_turkic CULTURE = turkish RESULT = cm_oghuz_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_turkish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = turkish RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = turkish RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = turkish }
@@ -35776,11 +35776,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_oghuz_turkic_azerbaijani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = azerbaijani RESULT = cm_oghuz_turkic }
+			te_cm_census_culture_joined = { MERGE = oghuz_turkic CULTURE = azerbaijani RESULT = cm_oghuz_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_azerbaijani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = azerbaijani RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = azerbaijani RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = azerbaijani }
@@ -35796,11 +35796,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_oghuz_turkic_turkmen ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = turkmen RESULT = cm_oghuz_turkic }
+			te_cm_census_culture_joined = { MERGE = oghuz_turkic CULTURE = turkmen RESULT = cm_oghuz_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_turkmen ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = turkmen RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = turkmen RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = turkmen }
@@ -35817,11 +35817,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_hindustani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hindustani RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = hindustani RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_hindustani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hindustani RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = hindustani RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = hindustani }
@@ -35837,11 +35837,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_hindustani_avadhi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = avadhi RESULT = hindustani }
+			te_cm_census_culture_joined = { MERGE = hindustani CULTURE = avadhi RESULT = hindustani }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_avadhi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = avadhi RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = avadhi RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = avadhi }
@@ -35857,11 +35857,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_hindustani_bundeli ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bundeli RESULT = hindustani }
+			te_cm_census_culture_joined = { MERGE = hindustani CULTURE = bundeli RESULT = hindustani }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_bundeli ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bundeli RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = bundeli RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bundeli }
@@ -35877,11 +35877,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_hindustani_chhattisgarhi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chhattisgarhi RESULT = hindustani }
+			te_cm_census_culture_joined = { MERGE = hindustani CULTURE = chhattisgarhi RESULT = hindustani }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_chhattisgarhi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chhattisgarhi RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = chhattisgarhi RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = chhattisgarhi }
@@ -35897,11 +35897,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_hindustani_bageli ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bageli RESULT = hindustani }
+			te_cm_census_culture_joined = { MERGE = hindustani CULTURE = bageli RESULT = hindustani }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_bageli ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bageli RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = bageli RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bageli }
@@ -35917,11 +35917,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_dravidian_tamil ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tamil RESULT = cm_dravidian }
+			te_cm_census_culture_joined = { MERGE = dravidian CULTURE = tamil RESULT = cm_dravidian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_tamil ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tamil RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = tamil RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tamil }
@@ -35937,11 +35937,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_dravidian_kannada ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kannada RESULT = cm_dravidian }
+			te_cm_census_culture_joined = { MERGE = dravidian CULTURE = kannada RESULT = cm_dravidian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_kannada ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kannada RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = kannada RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kannada }
@@ -35957,11 +35957,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_dravidian_malayalam ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = malayalam RESULT = cm_dravidian }
+			te_cm_census_culture_joined = { MERGE = dravidian CULTURE = malayalam RESULT = cm_dravidian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_malayalam ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = malayalam RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = malayalam RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = malayalam }
@@ -35977,11 +35977,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_dravidian_telegu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = telegu RESULT = cm_dravidian }
+			te_cm_census_culture_joined = { MERGE = dravidian CULTURE = telegu RESULT = cm_dravidian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_telegu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = telegu RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = telegu RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = telegu }
@@ -35998,15 +35998,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indonesian_javan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = javan RESULT = cm_indonesian }
+			te_cm_census_culture_joined = { MERGE = indonesian CULTURE = javan RESULT = cm_indonesian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_javan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = javan RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = javan RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_javan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = javan RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = javan RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = javan }
@@ -36023,15 +36023,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indonesian_malay ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = malay RESULT = cm_indonesian }
+			te_cm_census_culture_joined = { MERGE = indonesian CULTURE = malay RESULT = cm_indonesian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_malay ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = malay RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = malay RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_malay ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = malay RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = malay RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = malay }
@@ -36048,15 +36048,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indonesian_sumatran ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sumatran RESULT = cm_indonesian }
+			te_cm_census_culture_joined = { MERGE = indonesian CULTURE = sumatran RESULT = cm_indonesian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_sumatran ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sumatran RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = sumatran RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_sumatran ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sumatran RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = sumatran RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sumatran }
@@ -36073,15 +36073,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indonesian_bornean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bornean RESULT = cm_indonesian }
+			te_cm_census_culture_joined = { MERGE = indonesian CULTURE = bornean RESULT = cm_indonesian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_bornean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bornean RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = bornean RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_bornean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bornean RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = bornean RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bornean }
@@ -36098,15 +36098,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indonesian_balinese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = balinese RESULT = cm_indonesian }
+			te_cm_census_culture_joined = { MERGE = indonesian CULTURE = balinese RESULT = cm_indonesian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_balinese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = balinese RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = balinese RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_balinese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = balinese RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = balinese RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = balinese }
@@ -36124,15 +36124,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_malay_filipino ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = filipino RESULT = cm_pan_malay }
+			te_cm_census_culture_joined = { MERGE = pan_malay CULTURE = filipino RESULT = cm_pan_malay }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_filipino ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = filipino RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = filipino RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_filipino ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = filipino RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = filipino RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = filipino }
@@ -36149,15 +36149,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_filipino_visayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = visayan RESULT = filipino }
+			te_cm_census_culture_joined = { MERGE = filipino CULTURE = visayan RESULT = filipino }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_visayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = visayan RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = visayan RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_visayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = visayan RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = visayan RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = visayan }
@@ -36174,15 +36174,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_filipino_tagalog ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tagalog RESULT = filipino }
+			te_cm_census_culture_joined = { MERGE = filipino CULTURE = tagalog RESULT = filipino }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_tagalog ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tagalog RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = tagalog RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_tagalog ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tagalog RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = tagalog RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tagalog }
@@ -36199,15 +36199,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_filipino_ilocano ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ilocano RESULT = filipino }
+			te_cm_census_culture_joined = { MERGE = filipino CULTURE = ilocano RESULT = filipino }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_ilocano ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ilocano RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = ilocano RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_ilocano ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ilocano RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = ilocano RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ilocano }
@@ -36224,15 +36224,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_nguni_nguni ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nguni RESULT = cm_nguni }
+			te_cm_census_culture_joined = { MERGE = nguni CULTURE = nguni RESULT = cm_nguni }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_south_african_nguni ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nguni RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = nguni RESULT = cm_south_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_nguni ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nguni RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = nguni RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = nguni }
@@ -36249,15 +36249,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_nguni_zulu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = zulu RESULT = cm_nguni }
+			te_cm_census_culture_joined = { MERGE = nguni CULTURE = zulu RESULT = cm_nguni }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_south_african_zulu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = zulu RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = zulu RESULT = cm_south_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_zulu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = zulu RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = zulu RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = zulu }
@@ -36274,15 +36274,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_nguni_xhosa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = xhosa RESULT = cm_nguni }
+			te_cm_census_culture_joined = { MERGE = nguni CULTURE = xhosa RESULT = cm_nguni }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_south_african_xhosa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = xhosa RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = xhosa RESULT = cm_south_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_xhosa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = xhosa RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = xhosa RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = xhosa }
@@ -36298,11 +36298,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_cm_italian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_italian RESULT = cm_latin }
+			te_cm_census_culture_joined = { MERGE = latin CULTURE = cm_italian RESULT = cm_latin }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_cm_italian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_italian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_italian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_italian }
@@ -36318,11 +36318,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_spanish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = spanish RESULT = cm_latin }
+			te_cm_census_culture_joined = { MERGE = latin CULTURE = spanish RESULT = cm_latin }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_spanish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = spanish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = spanish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = spanish }
@@ -36338,11 +36338,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_portuguese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = portuguese RESULT = cm_latin }
+			te_cm_census_culture_joined = { MERGE = latin CULTURE = portuguese RESULT = cm_latin }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_portuguese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = portuguese RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = portuguese RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = portuguese }
@@ -36358,11 +36358,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_romanian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = romanian RESULT = cm_latin }
+			te_cm_census_culture_joined = { MERGE = latin CULTURE = romanian RESULT = cm_latin }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_romanian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = romanian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = romanian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = romanian }
@@ -36378,11 +36378,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_slavic_cm_east_slavic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_east_slavic RESULT = cm_pan_slavic }
+			te_cm_census_culture_joined = { MERGE = pan_slavic CULTURE = cm_east_slavic RESULT = cm_pan_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_cm_east_slavic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_east_slavic RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_east_slavic RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_east_slavic }
@@ -36398,11 +36398,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_slavic_cm_czechoslovak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_czechoslovak RESULT = cm_pan_slavic }
+			te_cm_census_culture_joined = { MERGE = pan_slavic CULTURE = cm_czechoslovak RESULT = cm_pan_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_cm_czechoslovak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_czechoslovak RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_czechoslovak RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_czechoslovak }
@@ -36418,11 +36418,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_slavic_cm_yugoslav ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_yugoslav RESULT = cm_pan_slavic }
+			te_cm_census_culture_joined = { MERGE = pan_slavic CULTURE = cm_yugoslav RESULT = cm_pan_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_cm_yugoslav ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_yugoslav RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_yugoslav RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_yugoslav }
@@ -36438,11 +36438,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_slavic_polish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = polish RESULT = cm_pan_slavic }
+			te_cm_census_culture_joined = { MERGE = pan_slavic CULTURE = polish RESULT = cm_pan_slavic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_polish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = polish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = polish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = polish }
@@ -36458,11 +36458,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_cm_oghuz_turkic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_oghuz_turkic RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = cm_oghuz_turkic RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_cm_oghuz_turkic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_oghuz_turkic RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = cm_oghuz_turkic RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_oghuz_turkic }
@@ -36478,11 +36478,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_uzbek ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = uzbek RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = uzbek RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_uzbek ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = uzbek RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = uzbek RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = uzbek }
@@ -36498,11 +36498,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_kazak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kazak RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = kazak RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_kazak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kazak RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = kazak RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kazak }
@@ -36518,11 +36518,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_tatar ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tatar RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = tatar RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_tatar ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tatar RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = tatar RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tatar }
@@ -36538,11 +36538,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_kirgiz ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kirgiz RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = kirgiz RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_kirgiz ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kirgiz RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = kirgiz RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kirgiz }
@@ -36558,11 +36558,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_bashkir ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bashkir RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = bashkir RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_bashkir ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bashkir RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = bashkir RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bashkir }
@@ -36578,11 +36578,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_crimean_tatar ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = crimean_tatar RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = crimean_tatar RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_crimean_tatar ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = crimean_tatar RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = crimean_tatar RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = crimean_tatar }
@@ -36598,11 +36598,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_caucasian_turk ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = caucasian_turk RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = caucasian_turk RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_caucasian_turk ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = caucasian_turk RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = caucasian_turk RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = caucasian_turk }
@@ -36618,11 +36618,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_turkic_uighur ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = uighur RESULT = cm_pan_turkic }
+			te_cm_census_culture_joined = { MERGE = pan_turkic CULTURE = uighur RESULT = cm_pan_turkic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_uighur ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = uighur RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = uighur RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = uighur }
@@ -36639,15 +36639,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_malay_cm_indonesian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_indonesian RESULT = cm_pan_malay }
+			te_cm_census_culture_joined = { MERGE = pan_malay CULTURE = cm_indonesian RESULT = cm_pan_malay }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_cm_indonesian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_indonesian RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = cm_indonesian RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_cm_indonesian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_indonesian RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = cm_indonesian RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_indonesian }
@@ -36663,11 +36663,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_african_swahili ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = swahili RESULT = cm_east_african }
+			te_cm_census_culture_joined = { MERGE = east_african CULTURE = swahili RESULT = cm_east_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_swahili ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = swahili RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = swahili RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = swahili }
@@ -36683,11 +36683,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_african_nyamwezi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nyamwezi RESULT = cm_east_african }
+			te_cm_census_culture_joined = { MERGE = east_african CULTURE = nyamwezi RESULT = cm_east_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_nyamwezi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nyamwezi RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = nyamwezi RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = nyamwezi }
@@ -36703,11 +36703,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_african_sukuma ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sukuma RESULT = cm_east_african }
+			te_cm_census_culture_joined = { MERGE = east_african CULTURE = sukuma RESULT = cm_east_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_sukuma ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sukuma RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = sukuma RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sukuma }
@@ -36723,11 +36723,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_african_yao ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yao RESULT = cm_east_african }
+			te_cm_census_culture_joined = { MERGE = east_african CULTURE = yao RESULT = cm_east_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_yao ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yao RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = yao RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = yao }
@@ -36743,11 +36743,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_african_makua ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = makua RESULT = cm_east_african }
+			te_cm_census_culture_joined = { MERGE = east_african CULTURE = makua RESULT = cm_east_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_makua ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = makua RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = makua RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = makua }
@@ -36763,11 +36763,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_african_lacustrine_bantu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lacustrine_bantu RESULT = cm_east_african }
+			te_cm_census_culture_joined = { MERGE = east_african CULTURE = lacustrine_bantu RESULT = cm_east_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_lacustrine_bantu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lacustrine_bantu RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = lacustrine_bantu RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = lacustrine_bantu }
@@ -36783,11 +36783,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_african_kikuyu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kikuyu RESULT = cm_east_african }
+			te_cm_census_culture_joined = { MERGE = east_african CULTURE = kikuyu RESULT = cm_east_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_kikuyu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kikuyu RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = kikuyu RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kikuyu }
@@ -36807,7 +36807,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_mongol_buryat ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = buryat RESULT = mongol }
+			te_cm_census_culture_joined = { MERGE = mongol CULTURE = buryat RESULT = mongol }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = buryat }
@@ -36820,7 +36820,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_mongol_kalmyk ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kalmyk RESULT = mongol }
+			te_cm_census_culture_joined = { MERGE = mongol CULTURE = kalmyk RESULT = mongol }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kalmyk }
@@ -36840,7 +36840,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_polynesian_hawaiian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hawaiian RESULT = polynesian }
+			te_cm_census_culture_joined = { MERGE = polynesian CULTURE = hawaiian RESULT = polynesian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = hawaiian }
@@ -36853,7 +36853,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_polynesian_maori ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = maori RESULT = polynesian }
+			te_cm_census_culture_joined = { MERGE = polynesian CULTURE = maori RESULT = polynesian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = maori }
@@ -36869,11 +36869,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_canadian_franco_canadian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = franco_canadian RESULT = cm_canadian }
+			te_cm_census_culture_joined = { MERGE = canadian CULTURE = franco_canadian RESULT = cm_canadian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_franco_canadian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = franco_canadian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = franco_canadian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = franco_canadian }
@@ -36889,11 +36889,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_swiss_francoprovencal ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = francoprovencal RESULT = cm_swiss }
+			te_cm_census_culture_joined = { MERGE = swiss CULTURE = francoprovencal RESULT = cm_swiss }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_european_francoprovencal ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = francoprovencal RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = francoprovencal RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = francoprovencal }
@@ -36909,11 +36909,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_south_african_cm_nguni ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_nguni RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = cm_nguni RESULT = cm_south_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_cm_nguni ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_nguni RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = cm_nguni RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_nguni }
@@ -36929,11 +36929,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_south_african_sotho ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sotho RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = sotho RESULT = cm_south_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_sotho ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sotho RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = sotho RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sotho }
@@ -36949,11 +36949,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_south_african_tswana ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tswana RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = tswana RESULT = cm_south_african }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_bantu_tswana ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tswana RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = tswana RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tswana }
@@ -36966,7 +36966,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_south_african_boer ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = boer RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = boer RESULT = cm_south_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = boer }
@@ -36979,7 +36979,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_south_african_griqua ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = griqua RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = griqua RESULT = cm_south_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = griqua }
@@ -36992,7 +36992,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_south_african_khoisan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = khoisan RESULT = cm_south_african }
+			te_cm_census_culture_joined = { MERGE = south_african CULTURE = khoisan RESULT = cm_south_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = khoisan }
@@ -37008,11 +37008,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_bihari ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bihari RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = bihari RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_bihari ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bihari RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = bihari RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bihari }
@@ -37028,11 +37028,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_marathi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = marathi RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = marathi RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_marathi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = marathi RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = marathi RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = marathi }
@@ -37048,11 +37048,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_gujarati ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = gujarati RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = gujarati RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_gujarati ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = gujarati RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = gujarati RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = gujarati }
@@ -37068,11 +37068,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_rajput ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = rajput RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = rajput RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_rajput ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = rajput RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = rajput RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = rajput }
@@ -37088,11 +37088,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_oriya ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = oriya RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = oriya RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_oriya ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = oriya RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = oriya RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = oriya }
@@ -37108,11 +37108,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_bengali ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bengali RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = bengali RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_bengali ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bengali RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = bengali RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bengali }
@@ -37128,11 +37128,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_panjabi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = panjabi RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = panjabi RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_panjabi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = panjabi RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = panjabi RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = panjabi }
@@ -37148,11 +37148,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_sindi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sindi RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = sindi RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_sindi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sindi RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = sindi RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sindi }
@@ -37168,11 +37168,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_assamese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = assamese RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = assamese RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_assamese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = assamese RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = assamese RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = assamese }
@@ -37188,11 +37188,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_kashmiri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kashmiri RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = kashmiri RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_kashmiri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kashmiri RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = kashmiri RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kashmiri }
@@ -37208,11 +37208,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_kho ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kho RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = kho RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_kho ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kho RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = kho RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kho }
@@ -37228,11 +37228,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_nepali ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nepali RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = nepali RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_nepali ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nepali RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = nepali RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = nepali }
@@ -37248,11 +37248,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_pahari ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = pahari RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = pahari RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_pahari ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = pahari RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = pahari RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = pahari }
@@ -37268,11 +37268,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_sinhala ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sinhala RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = sinhala RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_sinhala ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sinhala RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = sinhala RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sinhala }
@@ -37288,11 +37288,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_deccani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = deccani RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = deccani RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_deccani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = deccani RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = deccani RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = deccani }
@@ -37308,11 +37308,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indic_pathan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = pathan RESULT = cm_indic }
+			te_cm_census_culture_joined = { MERGE = indic CULTURE = pathan RESULT = cm_indic }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_indian_pathan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = pathan RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = pathan RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = pathan }
@@ -37328,11 +37328,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_mexican ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mexican RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = mexican RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_mexican ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mexican RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = mexican RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mexican }
@@ -37348,11 +37348,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_central_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = central_american RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = central_american RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_central_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = central_american RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = central_american RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = central_american }
@@ -37368,11 +37368,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_caribeno ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = caribeno RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = caribeno RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_caribeno ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = caribeno RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = caribeno RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = caribeno }
@@ -37388,11 +37388,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_chilean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chilean RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = chilean RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_chilean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chilean RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = chilean RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = chilean }
@@ -37408,11 +37408,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_cm_platine ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_platine RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = cm_platine RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_cm_platine ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_platine RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cm_platine RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_platine }
@@ -37428,11 +37428,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_cm_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_andean RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = cm_andean RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_cm_andean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_andean RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cm_andean RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_andean }
@@ -37448,11 +37448,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_latin_american_cm_gran_colombian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_gran_colombian RESULT = cm_latin_american }
+			te_cm_census_culture_joined = { MERGE = latin_american CULTURE = cm_gran_colombian RESULT = cm_latin_american }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_cm_gran_colombian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_gran_colombian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cm_gran_colombian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_gran_colombian }
@@ -37465,7 +37465,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_bakongo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bakongo RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = bakongo RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bakongo }
@@ -37478,7 +37478,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_luba ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = luba RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = luba RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = luba }
@@ -37491,7 +37491,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_lunda ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lunda RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = lunda RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = lunda }
@@ -37504,7 +37504,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_mongo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mongo RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = mongo RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mongo }
@@ -37517,7 +37517,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_equatorial_bantu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = equatorial_bantu RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = equatorial_bantu RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = equatorial_bantu }
@@ -37530,7 +37530,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_fluvian_bantu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = fluvian_bantu RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = fluvian_bantu RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = fluvian_bantu }
@@ -37543,7 +37543,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_baganda ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = baganda RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = baganda RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = baganda }
@@ -37556,7 +37556,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_ruanda ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ruanda RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = ruanda RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ruanda }
@@ -37569,7 +37569,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_rundi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = rundi RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = rundi RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = rundi }
@@ -37582,7 +37582,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_chewa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chewa RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = chewa RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = chewa }
@@ -37595,7 +37595,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_lomwe ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lomwe RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = lomwe RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = lomwe }
@@ -37608,7 +37608,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_shona ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = shona RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = shona RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = shona }
@@ -37621,7 +37621,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_sena ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sena RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = sena RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sena }
@@ -37634,7 +37634,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_tonga ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tonga RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = tonga RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tonga }
@@ -37647,7 +37647,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_herero ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = herero RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = herero RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = herero }
@@ -37660,7 +37660,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_ovimbundu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ovimbundu RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = ovimbundu RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ovimbundu }
@@ -37673,7 +37673,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_kavango_bantu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kavango_bantu RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = kavango_bantu RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kavango_bantu }
@@ -37689,11 +37689,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_tiv ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tiv RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = tiv RESULT = cm_pan_bantu }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_west_african_tiv ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tiv RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = tiv RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tiv }
@@ -37709,11 +37709,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_fang ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = fang RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = fang RESULT = cm_pan_bantu }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_west_african_fang ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = fang RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = fang RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = fang }
@@ -37726,7 +37726,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_bantu_cm_east_african ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_east_african RESULT = cm_pan_bantu }
+			te_cm_census_culture_joined = { MERGE = pan_bantu CULTURE = cm_east_african RESULT = cm_pan_bantu }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_east_african }
@@ -37739,7 +37739,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_galician ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = galician RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = galician RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = galician }
@@ -37752,7 +37752,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_aragonese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = aragonese RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = aragonese RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = aragonese }
@@ -37765,7 +37765,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_asturleonese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = asturleonese RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = asturleonese RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = asturleonese }
@@ -37778,7 +37778,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_iberian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = iberian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = iberian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = iberian }
@@ -37791,7 +37791,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_ashkenazi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ashkenazi RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = ashkenazi RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ashkenazi }
@@ -37804,7 +37804,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_estonian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = estonian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = estonian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = estonian }
@@ -37817,7 +37817,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_sami ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sami RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = sami RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sami }
@@ -37830,7 +37830,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_mari ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mari RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = mari RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mari }
@@ -37843,7 +37843,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_mordvin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mordvin RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = mordvin RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mordvin }
@@ -37856,7 +37856,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_udmurt ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = udmurt RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = udmurt RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = udmurt }
@@ -37869,7 +37869,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_irish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = irish RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = irish RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = irish }
@@ -37882,7 +37882,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_welsh ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = welsh RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = welsh RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = welsh }
@@ -37895,7 +37895,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_scottish_gaelic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = scottish_gaelic RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = scottish_gaelic RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = scottish_gaelic }
@@ -37908,7 +37908,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_breton ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = breton RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = breton RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = breton }
@@ -37921,7 +37921,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_latvian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = latvian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = latvian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = latvian }
@@ -37934,7 +37934,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_lithuanian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lithuanian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = lithuanian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = lithuanian }
@@ -37947,7 +37947,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_georgian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = georgian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = georgian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = georgian }
@@ -37963,11 +37963,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_armenian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = armenian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = armenian RESULT = cm_european }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_middle_eastern_armenian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = armenian RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = armenian RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = armenian }
@@ -37980,7 +37980,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_ossetian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ossetian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = ossetian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ossetian }
@@ -37993,7 +37993,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_dagestani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dagestani RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = dagestani RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = dagestani }
@@ -38006,7 +38006,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_chechen ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chechen RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = chechen RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = chechen }
@@ -38019,7 +38019,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_abkhazian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = abkhazian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = abkhazian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = abkhazian }
@@ -38032,7 +38032,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_circassian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = circassian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = circassian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = circassian }
@@ -38045,7 +38045,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_albanian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = albanian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = albanian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = albanian }
@@ -38058,7 +38058,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_greek ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = greek RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = greek RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = greek }
@@ -38071,7 +38071,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_maltese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = maltese RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = maltese RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = maltese }
@@ -38084,7 +38084,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_basque ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = basque RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = basque RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = basque }
@@ -38097,7 +38097,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_chuvash ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chuvash RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = chuvash RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = chuvash }
@@ -38110,7 +38110,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_cm_german ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_german RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_german RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_german }
@@ -38123,7 +38123,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_cm_latin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_latin RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_latin RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_latin }
@@ -38136,7 +38136,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_cm_scandinavian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_scandinavian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_scandinavian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_scandinavian }
@@ -38149,7 +38149,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_cm_pan_slavic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_pan_slavic RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_pan_slavic RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_pan_slavic }
@@ -38165,11 +38165,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_cm_anglophone ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_anglophone RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_anglophone RESULT = cm_european }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_american_cm_anglophone ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_anglophone RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cm_anglophone RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_anglophone }
@@ -38182,7 +38182,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_cm_belgian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_belgian RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_belgian RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_belgian }
@@ -38195,7 +38195,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_european_cm_swiss ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_swiss RESULT = cm_european }
+			te_cm_census_culture_joined = { MERGE = european CULTURE = cm_swiss RESULT = cm_european }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_swiss }
@@ -38208,7 +38208,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indian_gondi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = gondi RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = gondi RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = gondi }
@@ -38225,15 +38225,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indian_manipuri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = manipuri RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = manipuri RESULT = cm_indian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_manipuri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = manipuri RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = manipuri RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_manipuri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = manipuri RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = manipuri RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = manipuri }
@@ -38250,15 +38250,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indian_lushai ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lushai RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = lushai RESULT = cm_indian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_lushai ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lushai RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = lushai RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_lushai ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lushai RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = lushai RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = lushai }
@@ -38275,15 +38275,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indian_naga ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = naga RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = naga RESULT = cm_indian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_naga ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = naga RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = naga RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_naga ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = naga RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = naga RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = naga }
@@ -38296,7 +38296,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indian_cm_indic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_indic RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = cm_indic RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_indic }
@@ -38309,7 +38309,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_indian_cm_dravidian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_dravidian RESULT = cm_indian }
+			te_cm_census_culture_joined = { MERGE = indian CULTURE = cm_dravidian RESULT = cm_indian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_dravidian }
@@ -38322,7 +38322,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_assyrian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = assyrian RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = assyrian RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = assyrian }
@@ -38335,7 +38335,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_kurdish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kurdish RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = kurdish RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kurdish }
@@ -38348,7 +38348,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_pashtun ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = pashtun RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = pashtun RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = pashtun }
@@ -38361,7 +38361,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_berber ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = berber RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = berber RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = berber }
@@ -38374,7 +38374,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_tuareg ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tuareg RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = tuareg RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tuareg }
@@ -38387,7 +38387,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_sephardic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sephardic RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = sephardic RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sephardic }
@@ -38400,7 +38400,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_cm_arab ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_arab RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = cm_arab RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_arab }
@@ -38413,7 +38413,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_middle_eastern_cm_pan_turkic ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_pan_turkic RESULT = cm_middle_eastern }
+			te_cm_census_culture_joined = { MERGE = middle_eastern CULTURE = cm_pan_turkic RESULT = cm_middle_eastern }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_pan_turkic }
@@ -38426,7 +38426,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_ethiopian_amhara ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = amhara RESULT = cm_ethiopian }
+			te_cm_census_culture_joined = { MERGE = ethiopian CULTURE = amhara RESULT = cm_ethiopian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = amhara }
@@ -38439,7 +38439,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_ethiopian_tigray ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tigray RESULT = cm_ethiopian }
+			te_cm_census_culture_joined = { MERGE = ethiopian CULTURE = tigray RESULT = cm_ethiopian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tigray }
@@ -38452,7 +38452,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_ethiopian_oromo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = oromo RESULT = cm_ethiopian }
+			te_cm_census_culture_joined = { MERGE = ethiopian CULTURE = oromo RESULT = cm_ethiopian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = oromo }
@@ -38465,7 +38465,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_ethiopian_afar ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afar RESULT = cm_ethiopian }
+			te_cm_census_culture_joined = { MERGE = ethiopian CULTURE = afar RESULT = cm_ethiopian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = afar }
@@ -38478,7 +38478,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_ethiopian_sidama ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sidama RESULT = cm_ethiopian }
+			te_cm_census_culture_joined = { MERGE = ethiopian CULTURE = sidama RESULT = cm_ethiopian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sidama }
@@ -38491,7 +38491,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_ethiopian_beja ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = beja RESULT = cm_ethiopian }
+			te_cm_census_culture_joined = { MERGE = ethiopian CULTURE = beja RESULT = cm_ethiopian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = beja }
@@ -38504,7 +38504,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_ethiopian_somali ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = somali RESULT = cm_ethiopian }
+			te_cm_census_culture_joined = { MERGE = ethiopian CULTURE = somali RESULT = cm_ethiopian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = somali }
@@ -38517,7 +38517,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_american_cajun ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cajun RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cajun RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cajun }
@@ -38530,7 +38530,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_american_afro_caribbean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_caribbean RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = afro_caribbean RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = afro_caribbean }
@@ -38543,7 +38543,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_american_afro_caribeno ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_caribeno RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = afro_caribeno RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = afro_caribeno }
@@ -38556,7 +38556,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_american_afro_antillean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = afro_antillean RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = afro_antillean RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = afro_antillean }
@@ -38569,7 +38569,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_american_cm_canadian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_canadian RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cm_canadian RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_canadian }
@@ -38582,7 +38582,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_american_cm_latin_american ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_latin_american RESULT = cm_pan_american }
+			te_cm_census_culture_joined = { MERGE = pan_american CULTURE = cm_latin_american RESULT = cm_pan_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_latin_american }
@@ -38598,11 +38598,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_korean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = korean RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = korean RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_korean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = korean RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = korean RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = korean }
@@ -38618,11 +38618,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_miao ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = miao RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = miao RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_miao ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = miao RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = miao RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = miao }
@@ -38638,11 +38638,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_yi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yi RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = yi RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_yi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yi RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = yi RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = yi }
@@ -38659,15 +38659,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_vietnamese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = vietnamese RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = vietnamese RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_vietnamese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = vietnamese RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = vietnamese RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_vietnamese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = vietnamese RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = vietnamese RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = vietnamese }
@@ -38684,15 +38684,15 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_zhuang ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = zhuang RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = zhuang RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_southeast_asian_zhuang ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = zhuang RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = zhuang RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_zhuang ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = zhuang RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = zhuang RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = zhuang }
@@ -38708,11 +38708,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_east_asian_manchu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = manchu RESULT = cm_east_asian }
+			te_cm_census_culture_joined = { MERGE = east_asian CULTURE = manchu RESULT = cm_east_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_manchu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = manchu RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = manchu RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = manchu }
@@ -38728,11 +38728,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_batak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = batak RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = batak RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_batak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = batak RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = batak RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = batak }
@@ -38748,11 +38748,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_dayak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dayak RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = dayak RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_dayak ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dayak RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = dayak RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = dayak }
@@ -38768,11 +38768,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_moluccan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = moluccan RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = moluccan RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_moluccan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = moluccan RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = moluccan RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = moluccan }
@@ -38788,11 +38788,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_champa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = champa RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = champa RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_champa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = champa RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = champa RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = champa }
@@ -38808,11 +38808,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_moro ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = moro RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = moro RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_moro ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = moro RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = moro RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = moro }
@@ -38828,11 +38828,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_lumad ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lumad RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = lumad RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_lumad ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lumad RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = lumad RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = lumad }
@@ -38848,11 +38848,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_thai ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = thai RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = thai RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_thai ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = thai RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = thai RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = thai }
@@ -38868,11 +38868,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_lao ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lao RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = lao RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_lao ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = lao RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = lao RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = lao }
@@ -38888,11 +38888,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_shan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = shan RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = shan RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_shan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = shan RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = shan RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = shan }
@@ -38908,11 +38908,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_khmer ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = khmer RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = khmer RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_khmer ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = khmer RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = khmer RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = khmer }
@@ -38928,11 +38928,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_mon ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mon RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = mon RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_mon ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mon RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = mon RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mon }
@@ -38948,11 +38948,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_khmu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = khmu RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = khmu RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_khmu ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = khmu RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = khmu RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = khmu }
@@ -38968,11 +38968,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_burmese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = burmese RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = burmese RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_burmese ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = burmese RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = burmese RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = burmese }
@@ -38988,11 +38988,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_karen ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = karen RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = karen RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_karen ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = karen RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = karen RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = karen }
@@ -39008,11 +39008,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_kachin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kachin RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = kachin RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_kachin ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kachin RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = kachin RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kachin }
@@ -39028,11 +39028,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_filipino_hispanophone ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = filipino_hispanophone RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = filipino_hispanophone RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_filipino_hispanophone ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = filipino_hispanophone RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = filipino_hispanophone RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = filipino_hispanophone }
@@ -39048,11 +39048,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_filipino_mestizo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = filipino_mestizo RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = filipino_mestizo RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_filipino_mestizo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = filipino_mestizo RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = filipino_mestizo RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = filipino_mestizo }
@@ -39068,11 +39068,11 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_southeast_asian_cm_pan_malay ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_pan_malay RESULT = cm_southeast_asian }
+			te_cm_census_culture_joined = { MERGE = southeast_asian CULTURE = cm_pan_malay RESULT = cm_southeast_asian }
 		}
 		else_if = {
 			limit = { global_var:te_cm_joined_pan_asian_cm_pan_malay ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_pan_malay RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = cm_pan_malay RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_pan_malay }
@@ -39085,7 +39085,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_yoruba ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yoruba RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = yoruba RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = yoruba }
@@ -39098,7 +39098,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_ibo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ibo RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = ibo RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ibo }
@@ -39111,7 +39111,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_edo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = edo RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = edo RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = edo }
@@ -39124,7 +39124,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_ewe ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ewe RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = ewe RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ewe }
@@ -39137,7 +39137,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_fon ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = fon RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = fon RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = fon }
@@ -39150,7 +39150,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_mande ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mande RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = mande RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mande }
@@ -39163,7 +39163,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_bambara ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bambara RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = bambara RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bambara }
@@ -39176,7 +39176,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_dyula ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dyula RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = dyula RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = dyula }
@@ -39189,7 +39189,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_hausa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hausa RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = hausa RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = hausa }
@@ -39202,7 +39202,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_akan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = akan RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = akan RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = akan }
@@ -39215,7 +39215,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_kru ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kru RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = kru RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kru }
@@ -39228,7 +39228,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_bassa ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = bassa RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = bassa RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = bassa }
@@ -39241,7 +39241,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_mossi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mossi RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = mossi RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mossi }
@@ -39254,7 +39254,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_fulbe ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = fulbe RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = fulbe RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = fulbe }
@@ -39267,7 +39267,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_wolof ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = wolof RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = wolof RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = wolof }
@@ -39280,7 +39280,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_senufo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = senufo RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = senufo RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = senufo }
@@ -39293,7 +39293,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_songhai ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = songhai RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = songhai RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = songhai }
@@ -39306,7 +39306,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_kanuri ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kanuri RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = kanuri RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kanuri }
@@ -39319,7 +39319,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_teda ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = teda RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = teda RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = teda }
@@ -39332,7 +39332,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_baguirmi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = baguirmi RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = baguirmi RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = baguirmi }
@@ -39345,7 +39345,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_sara ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = sara RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = sara RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = sara }
@@ -39358,7 +39358,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_ibibio ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ibibio RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = ibibio RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ibibio }
@@ -39371,7 +39371,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_west_african_kissi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = kissi RESULT = cm_west_african }
+			te_cm_census_culture_joined = { MERGE = west_african CULTURE = kissi RESULT = cm_west_african }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = kissi }
@@ -39384,7 +39384,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_algonquian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = algonquian RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = algonquian RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = algonquian }
@@ -39397,7 +39397,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_cree ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cree RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = cree RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cree }
@@ -39410,7 +39410,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_siouan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = siouan RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = siouan RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = siouan }
@@ -39423,7 +39423,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_dakota ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = dakota RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = dakota RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = dakota }
@@ -39436,7 +39436,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_iroquoian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = iroquoian RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = iroquoian RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = iroquoian }
@@ -39449,7 +39449,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_cherokee ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cherokee RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = cherokee RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cherokee }
@@ -39462,7 +39462,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_muskogean ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = muskogean RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = muskogean RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = muskogean }
@@ -39475,7 +39475,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_caddoan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = caddoan RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = caddoan RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = caddoan }
@@ -39488,7 +39488,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_comanche ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = comanche RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = comanche RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = comanche }
@@ -39501,7 +39501,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_apache ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = apache RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = apache RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = apache }
@@ -39514,7 +39514,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_navajo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = navajo RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = navajo RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = navajo }
@@ -39527,7 +39527,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_pueblo ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = pueblo RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = pueblo RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = pueblo }
@@ -39540,7 +39540,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_oodham ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = oodham RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = oodham RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = oodham }
@@ -39553,7 +39553,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_paiute ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = paiute RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = paiute RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = paiute }
@@ -39566,7 +39566,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_nez_perce ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nez_perce RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = nez_perce RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = nez_perce }
@@ -39579,7 +39579,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_salish ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = salish RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = salish RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = salish }
@@ -39592,7 +39592,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_hokan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = hokan RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = hokan RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = hokan }
@@ -39605,7 +39605,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_athabaskan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = athabaskan RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = athabaskan RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = athabaskan }
@@ -39618,7 +39618,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_inuit ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = inuit RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = inuit RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = inuit }
@@ -39631,7 +39631,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_american_metis ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = metis RESULT = cm_native_american }
+			te_cm_census_culture_joined = { MERGE = native_american CULTURE = metis RESULT = cm_native_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = metis }
@@ -39644,7 +39644,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_mesoamerican_nahua ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = nahua RESULT = cm_mesoamerican }
+			te_cm_census_culture_joined = { MERGE = mesoamerican CULTURE = nahua RESULT = cm_mesoamerican }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = nahua }
@@ -39657,7 +39657,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_mesoamerican_mayan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mayan RESULT = cm_mesoamerican }
+			te_cm_census_culture_joined = { MERGE = mesoamerican CULTURE = mayan RESULT = cm_mesoamerican }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mayan }
@@ -39670,7 +39670,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_mesoamerican_zapotec ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = zapotec RESULT = cm_mesoamerican }
+			te_cm_census_culture_joined = { MERGE = mesoamerican CULTURE = zapotec RESULT = cm_mesoamerican }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = zapotec }
@@ -39683,7 +39683,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_mesoamerican_mixtec ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = mixtec RESULT = cm_mesoamerican }
+			te_cm_census_culture_joined = { MERGE = mesoamerican CULTURE = mixtec RESULT = cm_mesoamerican }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = mixtec }
@@ -39696,7 +39696,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_mesoamerican_tarascan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tarascan RESULT = cm_mesoamerican }
+			te_cm_census_culture_joined = { MERGE = mesoamerican CULTURE = tarascan RESULT = cm_mesoamerican }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tarascan }
@@ -39709,7 +39709,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_quechua ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = quechua RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = quechua RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = quechua }
@@ -39722,7 +39722,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_aimara ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = aimara RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = aimara RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = aimara }
@@ -39735,7 +39735,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_muisca ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = muisca RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = muisca RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = muisca }
@@ -39748,7 +39748,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_amazonian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = amazonian RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = amazonian RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = amazonian }
@@ -39761,7 +39761,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_tupinamba ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tupinamba RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = tupinamba RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tupinamba }
@@ -39774,7 +39774,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_guarani ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = guarani RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = guarani RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = guarani }
@@ -39787,7 +39787,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_patagonian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = patagonian RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = patagonian RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = patagonian }
@@ -39800,7 +39800,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_guajiro ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = guajiro RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = guajiro RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = guajiro }
@@ -39813,7 +39813,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_miskito ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = miskito RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = miskito RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = miskito }
@@ -39826,7 +39826,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_native_south_american_cariban ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cariban RESULT = cm_native_south_american }
+			te_cm_census_culture_joined = { MERGE = native_south_american CULTURE = cariban RESULT = cm_native_south_american }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cariban }
@@ -39839,7 +39839,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_siberian_yakut ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = yakut RESULT = cm_siberian }
+			te_cm_census_culture_joined = { MERGE = siberian CULTURE = yakut RESULT = cm_siberian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = yakut }
@@ -39852,7 +39852,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_siberian_tuvan ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = tuvan RESULT = cm_siberian }
+			te_cm_census_culture_joined = { MERGE = siberian CULTURE = tuvan RESULT = cm_siberian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = tuvan }
@@ -39865,7 +39865,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_siberian_evenki ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = evenki RESULT = cm_siberian }
+			te_cm_census_culture_joined = { MERGE = siberian CULTURE = evenki RESULT = cm_siberian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = evenki }
@@ -39878,7 +39878,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_siberian_chukchi ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = chukchi RESULT = cm_siberian }
+			te_cm_census_culture_joined = { MERGE = siberian CULTURE = chukchi RESULT = cm_siberian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = chukchi }
@@ -39891,7 +39891,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_siberian_ugrian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = ugrian RESULT = cm_siberian }
+			te_cm_census_culture_joined = { MERGE = siberian CULTURE = ugrian RESULT = cm_siberian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = ugrian }
@@ -39904,7 +39904,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_asian_cm_east_asian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_east_asian RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = cm_east_asian RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_east_asian }
@@ -39917,7 +39917,7 @@ te_cmg_census_all = {
 		}
 		if = {
 			limit = { global_var:te_cm_joined_pan_asian_cm_southeast_asian ?= 1 }
-			te_cm_census_culture_joined = { CULTURE = cm_southeast_asian RESULT = cm_pan_asian }
+			te_cm_census_culture_joined = { MERGE = pan_asian CULTURE = cm_southeast_asian RESULT = cm_pan_asian }
 		}
 		else = {
 			te_cm_census_culture = { CULTURE = cm_southeast_asian }

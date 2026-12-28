@@ -142,7 +142,8 @@ te_cm_debug_dump_gate_milestone = {
 # standard-of-living gate the part answers to: its own te_cm_sol_ok_<m>_<c> for an optional part, the merge's
 # te_cm_sol_ok_<m> for a core part (only optional parts have their own, so naming one for a core part reads a name
 # nothing sets).
-# home / home_r: the census's pops in the part's homeland states (the part's, then the result's, once the part has joined);
+# home / home_r / home_o: the census's pops in the part's homeland states (the part's, then, once it has joined, the
+# result's and those of the other cultures the merge is still converting);
 # joined, in (the index of the merge converting it), dom (the result's share), switched 1 or 0 are global; held, ok, sol,
 # sol_ok, years and paused are this country's.
 te_cm_debug_dump_part = {
@@ -162,5 +163,6 @@ te_cm_debug_dump_part = {
 	te_cm_dbg_var = { SLOT = j NAME = $SOL_OK$ }
 	te_cm_dbg_var = { SLOT = k NAME = te_cm_years_$MERGE$_$CULTURE$ }
 	te_cm_dbg_var = { SLOT = l NAME = te_cm_paused_$MERGE$_$CULTURE$ }
-	debug_log = "TE_CM_DEBUG part $MERGE$/$CULTURE$ home=[GetGlobalVariable('te_cm_dbg_a').GetValue|0] home_r=[GetGlobalVariable('te_cm_dbg_b').GetValue|0] joined=[GetGlobalVariable('te_cm_dbg_c').GetValue|0] dom=[GetGlobalVariable('te_cm_dbg_d').GetValue|3] in=[GetGlobalVariable('te_cm_dbg_e').GetValue|0] switched=[GetGlobalVariable('te_cm_dbg_f').GetValue|0] held=[GetGlobalVariable('te_cm_dbg_g').GetValue|3] ok=[GetGlobalVariable('te_cm_dbg_h').GetValue|0] sol=[GetGlobalVariable('te_cm_dbg_i').GetValue|2] sol_ok=[GetGlobalVariable('te_cm_dbg_j').GetValue|0] years=[GetGlobalVariable('te_cm_dbg_k').GetValue|0] paused=[GetGlobalVariable('te_cm_dbg_l').GetValue|0] (-1 = not set)"
+	te_cm_dbg_global = { SLOT = m NAME = te_cm_home_o_$CULTURE$ }
+	debug_log = "TE_CM_DEBUG part $MERGE$/$CULTURE$ home=[GetGlobalVariable('te_cm_dbg_a').GetValue|0] home_r=[GetGlobalVariable('te_cm_dbg_b').GetValue|0] home_o=[GetGlobalVariable('te_cm_dbg_m').GetValue|0] joined=[GetGlobalVariable('te_cm_dbg_c').GetValue|0] dom=[GetGlobalVariable('te_cm_dbg_d').GetValue|3] in=[GetGlobalVariable('te_cm_dbg_e').GetValue|0] switched=[GetGlobalVariable('te_cm_dbg_f').GetValue|0] held=[GetGlobalVariable('te_cm_dbg_g').GetValue|3] ok=[GetGlobalVariable('te_cm_dbg_h').GetValue|0] sol=[GetGlobalVariable('te_cm_dbg_i').GetValue|2] sol_ok=[GetGlobalVariable('te_cm_dbg_j').GetValue|0] years=[GetGlobalVariable('te_cm_dbg_k').GetValue|0] paused=[GetGlobalVariable('te_cm_dbg_l').GetValue|0] (-1 = not set)"
 }

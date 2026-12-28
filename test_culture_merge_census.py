@@ -309,7 +309,8 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
             for culture in slot_cultures(merge):
                 joined = (
                     "limit = { global_var:te_cm_joined_%s_%s ?= 1 } "
-                    "te_cm_census_culture_joined = { CULTURE = %s RESULT = %s }" % (merge.key, culture, culture, merge.result)
+                    "te_cm_census_culture_joined = { MERGE = %s CULTURE = %s RESULT = %s }"
+                    % (merge.key, culture, merge.key, culture, merge.result)
                 )
                 if _absorb_result(merge, culture):
                     self.assertNotIn("global_var:te_cm_joined_%s_%s" % (merge.key, culture), census_all)
@@ -318,13 +319,13 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
         # Every culture has exactly one plain walk, as the last branch; the joined walks come before it.
         for culture in {c for m in cfg.MERGES for c in slot_cultures(m)}:
             plain = census_all.index("te_cm_census_culture = { CULTURE = %s }" % culture)
-            first_joined = census_all.find("te_cm_census_culture_joined = { CULTURE = %s " % culture)
+            first_joined = census_all.find(" CULTURE = %s RESULT = " % culture)
             if first_joined != -1:
                 self.assertLess(first_joined, plain, culture)
         self.assertIn(
-            "if = { limit = { global_var:te_cm_joined_american_yankee ?= 1 } te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_american } } "
-            "else_if = { limit = { global_var:te_cm_joined_anglophone_yankee ?= 1 } te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_anglophone } } "
-            "else_if = { limit = { global_var:te_cm_joined_pan_american_yankee ?= 1 } te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_pan_american } } "
+            "if = { limit = { global_var:te_cm_joined_american_yankee ?= 1 } te_cm_census_culture_joined = { MERGE = american CULTURE = yankee RESULT = cm_american } } "
+            "else_if = { limit = { global_var:te_cm_joined_anglophone_yankee ?= 1 } te_cm_census_culture_joined = { MERGE = anglophone CULTURE = yankee RESULT = cm_anglophone } } "
+            "else_if = { limit = { global_var:te_cm_joined_pan_american_yankee ?= 1 } te_cm_census_culture_joined = { MERGE = pan_american CULTURE = yankee RESULT = cm_pan_american } } "
             "else = { te_cm_census_culture = { CULTURE = yankee } }",
             census_all,
         )
@@ -501,7 +502,7 @@ class CensusHelpersTest(unittest.TestCase):
         # Every helper that is called with arguments names each one in its body.
         for name, args in (
             ("te_cm_census_culture", ("CULTURE",)),
-            ("te_cm_census_culture_joined", ("CULTURE", "RESULT")),
+            ("te_cm_census_culture_joined", ("MERGE", "CULTURE", "RESULT")),
             ("te_cm_census_part", ("MERGE", "CULTURE", "RESULT", "TIER")),
             ("te_cm_cp_sum_pops", ("CULTURE", "RESULT")),
             ("te_cm_sol_track", ("MERGE", "CULTURE")),
@@ -1001,6 +1002,8 @@ class StateIsVariablesTest(unittest.TestCase):
         # One list is allowed: te_cm_lift_due, on a state, the cultures whose new community the next global pulse lifts
         # (te_cm_mark_lift, 2026-12-04). It is not merge state but a month's working storage on a state, not a country,
         # and the next yearly conversion would list a culture again.
+        # The other is te_cm_parts_<m>, the cultures a merge is converting (2026-12-28): global, so no revolution loses
+        # it, and the census puts a joined culture back in if it is missing.
         paths = sorted((ROOT / "common").rglob("*culture_merge*")) + list(SCRIPT_FILES)
         seen = 0
         for path in set(paths):
@@ -1012,9 +1015,33 @@ class StateIsVariablesTest(unittest.TestCase):
             if mark is not None:
                 self.assertEqual(set(re.findall(r"add_to_variable_list = \{ name = (\w+)", mark)), {"te_cm_lift_due"})
                 text = text.replace("te_cm_mark_lift = {\n%s}" % mark, "")
+            text = text.replace("add_to_global_variable_list = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ }", "")
             for banned in ("add_modifier", "add_to_variable_list", "add_to_global_variable_list"):
                 self.assertNotIn(banned, text, "%s uses %s" % (path.name, banned))
         self.assertGreaterEqual(seen, len(SCRIPT_FILES))
+
+    def test_a_shared_homeland_counts_every_culture_still_merging(self):
+        # Serbs and Croats who have not converted hold a shared homeland against the result as Bosniaks do
+        # (owner, 2026-12-28). Only the merge's own cultures count, and only where the state's owner converts them:
+        # an outsider's pops there could never convert, and would hold the switch off for good.
+        walk = " ".join(block(text_of(EFFECTS), "te_cm_census_culture_joined").split())
+        self.assertIn("limit = { owner = { has_variable = te_cm_converted_$MERGE$ } }", walk)
+        self.assertIn(
+            "NOT = { culture = cu:$CULTURE$ } "
+            "culture = { is_target_in_global_variable_list = { name = te_cm_parts_$MERGE$ target = this } }",
+            walk,
+        )
+        self.assertIn("set_global_variable = { name = te_cm_home_o_$CULTURE$ value = local_var:te_cm_cc_oth }", walk)
+        dominance = " ".join(block(text_of(EFFECTS), "te_cm_census_dominance").split())
+        self.assertIn(
+            "if = { limit = { has_global_variable = te_cm_home_o_$CULTURE$ } "
+            "change_local_variable = { name = te_cm_dm_total add = global_var:te_cm_home_o_$CULTURE$ } }",
+            dominance,
+        )
+        # A culture let go leaves the list and its count behind it.
+        unjoin = " ".join(block(text_of(EFFECTS), "te_cm_unjoin_part").split())
+        self.assertIn("remove_list_global_variable = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ }", unjoin)
+        self.assertIn("remove_global_variable = te_cm_home_o_$CULTURE$", unjoin)
 
     def test_the_census_resets_nothing_on_a_rule_change(self):
         # R19: counters and gates keep their last values while the rule is off, so the census never takes a
@@ -1060,7 +1087,8 @@ class StateIsVariablesTest(unittest.TestCase):
                      for merge in cfg.MERGES if merge.threshold is not None}
         self.assertEqual(removed, {"te_cm_tmp_cnt"} | shown | threshold)
         written = set(re.findall(r"set_global_variable = \{ name = ([\w$]+)", census_only(EFFECTS) + census_only(ON_ACTIONS)))
-        self.assertEqual(written, {"te_cm_census_lock", "te_cm_census_year"} | {"te_cm_home_$CULTURE$", "te_cm_home_r_$CULTURE$"})
+        self.assertEqual(written, {"te_cm_census_lock", "te_cm_census_year"} | {"te_cm_home_$CULTURE$", "te_cm_home_r_$CULTURE$",
+                                                                              "te_cm_home_o_$CULTURE$"})
 
 
 # ---------------------------------------------------------------------------------------------------------------

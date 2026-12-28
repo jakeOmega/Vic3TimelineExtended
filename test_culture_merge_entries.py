@@ -252,6 +252,10 @@ def _holds_one(n, world):
         return str(world.globals.get(name)) == v
     if k == "has_global_variable":
         return v in world.globals
+    if k == "has_global_variable_list":  # a list exists once something is in it
+        return bool(world.globals.get("list:" + v))
+    if k == "is_target_in_global_variable_list":
+        return child(n, "target").value in world.globals.get("list:" + child(n, "name").value, set())
     if k == "has_variable":
         return v in world.vars.get(world.this, set())
     if k == "exists":
@@ -313,6 +317,10 @@ def run_effects(nodes, world, this):
                 if name not in world.globals:
                     raise AssertionError("change_global_variable does not create %s" % name)
                 world.globals[name] += int(child(n, "add").value)
+            elif k == "add_to_global_variable_list":
+                world.globals.setdefault("list:" + child(n, "name").value, set()).add(child(n, "target").value)
+            elif k == "remove_list_global_variable":
+                world.globals["list:" + child(n, "name").value].remove(child(n, "target").value)
             elif k == "remove_variable":
                 world.vars.setdefault(this, set()).discard(n.value)
             elif k == "set_variable":
@@ -799,10 +807,11 @@ class StatusTextTest(unittest.TestCase):
             self.assertIn("$country_culture_merge_speed_mult$", late)
             # The figure hovers to its breakdown by source, in vanilla's tagged form (it reads data).
             for row in (text, late):
-                self.assertIn("#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +"
-                              "[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!", row)
+                self.assertIn("#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: "
+                              "[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|+%0]#!", row)
         self.assertIn("GetValueWithBreakdownFor('country_culture_merge_speed_mult')", self.loc["te_cm_speed_tt"])
-        for source in ("law_public_schools", "institution_ministry_of_culture", "radio", "film", "mass_propaganda"):
+        for source in ("law_public_schools", "institution_ministry_of_culture", "radio", "film", "mass_propaganda",
+                       "law_federal_system", "law_devolution", "law_multilingual_federalism"):
             self.assertIn("$%s$" % source, self.loc["te_cm_speed_tt"])
         values = text_of(DISPLAY_VALUES)
         self.assertEqual(squash(block(values, "te_cm_speed_display")), "value = modifier:country_culture_merge_speed_mult")
@@ -1161,6 +1170,8 @@ class HelpersTest(unittest.TestCase):
             body,
             "set_global_variable = { name = te_cm_joined_$MERGE$_$CULTURE$ value = 1 } "
             "set_global_variable = { name = te_cm_in_$CULTURE$ value = $INDEX$ } "
+            # The list the census counts a shared homeland's other cultures by (owner, 2026-12-28).
+            "add_to_global_variable_list = { name = te_cm_parts_$MERGE$ target = cu:$CULTURE$ } "
             # A culture joined into a complete merge is the joining country's to convert (owner, 2026-12-12).
             "if = { limit = { global_var:te_cm_state_$MERGE$ ?= 2 } "
             "set_global_variable = { name = te_cm_by_$CULTURE$ value = this } "

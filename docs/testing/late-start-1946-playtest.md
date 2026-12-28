@@ -325,6 +325,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
+  Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
+  loser's had reached?
 - **The occupation of Austria** (from December 27, unplayed). `TE_LATE_START Austria:` lines say when Moscow stays or the
   occupation ends without a treaty. Does Austria's income still keep pace with the real one, does the AI leave within a few years of
   Stalin's death, and do the four treaties of military access go when the occupation does?
