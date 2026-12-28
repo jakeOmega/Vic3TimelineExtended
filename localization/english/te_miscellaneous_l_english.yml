@@ -13022,6 +13022,7 @@
  te_io_need_influence:0 "We have the [concept_influence] for a seat"
  te_io_need_member:0 "We are a member"
  te_io_need_members:0 "At least two countries would join"
+ te_io_need_no_embargo:0 "No [concept_embargo] stands between us and a member"
  te_io_need_other:0 "The country is not our own"
  te_io_need_outside:0 "We are not a member"
  te_io_need_settled:0 "The [concept_influence] for a seat we took in the last three days has been counted"

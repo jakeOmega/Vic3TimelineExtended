@@ -36,8 +36,12 @@ The third, with relations counted:
 
 **Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
 after answering, Guatemala, Nicaragua and Haiti (`undecided=0`) and Peru and the United States twice (`undecided=1`) stood on
-the victim's side of the play. It reads the play alone. Not seen yet: that they fight when the play becomes a war, and an
-answer given after the war has begun (`join_war`), which only a player can give.
+the victim's side of the play. It reads the play alone. That they fight when the play becomes a war was
+seen in the 2026 start's first game (Russia against Estonia): 26 members were at war beside Estonia. Not seen yet: an answer
+given after the war has begun (`join_war`), which only a player can give.
+
+**Changed after that game and not seen since** (2026-12-28): an ally by treaty is asked too, and an embargo keeps two countries
+out of one organization. In that game America wasn't asked, and it sat with Cuba in a trade organization.
 
 ## To look at
 
@@ -54,3 +58,5 @@ answer given after the war has begun (`join_war`), which only a player can give.
 7. A start that has organizations of its own ([the recipe](../systems/mod_systems/organizations.md#organizations-a-start-date-has)),
    after a year: every founding member still sits in each, a seat takes `te_io_sp` from great and small alike, the names and the
    countries it is for read right on the page, and playing a member that isn't the founder brings no invitation on the first day.
+8. An embargo laid on a fellow member: the one it was laid on leaves within some months, and the one that laid it stays. The
+   script reads the pact from the country that made it (`is_initiator = yes`); if both leave or neither does, that reading is wrong.

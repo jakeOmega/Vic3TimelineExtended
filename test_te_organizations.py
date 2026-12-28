@@ -317,11 +317,39 @@ class TiesTest(unittest.TestCase):
         self.assertLess(body.index("te_io_attacked_fellow = yes"), body.index("te_io_call = yes"))
 
 
+    def test_an_ally_by_treaty_is_asked_too(self):
+        callable_ = block(TRIGGERS, "te_io_callable")
+        self.assertNotRegex(callable_, r"has_treaty_\w+ = \{ TARGET = scope:te_io_target \}")
+        self.assertEqual(len(re.findall(r"has_treaty_\w+ = \{ TARGET = scope:te_io_att \}", callable_)), 2)
+        self.assertIn("NOT = { is_diplomatic_play_participant_with = scope:te_io_target }", callable_)
+
     def test_who_already_fights_either_side_is_not_called(self):
         """te_io_call_stands spares a player that; the AI must not lose prestige for it either."""
         for name in ("te_io_callable", "te_io_call_stands"):
             for who in ("te_io_target", "te_io_att"):
                 self.assertIn(f"NOT = {{ has_war_with = scope:{who} }}", block(TRIGGERS, name), name)
+
+
+class EmbargoTest(unittest.TestCase):
+    """America and Cuba shared a trade organization across America's embargo (the 2026 start's first game)."""
+
+    def test_the_pact_is_read_from_the_country_that_made_it(self):
+        both = block(TRIGGERS, "te_io_embargo_on") + block(TRIGGERS, "te_io_embargoed")
+        pacts = re.findall(r"has_diplomatic_pact = \{ (who = \S+) type = embargo( is_initiator = yes)? \}", both)
+        self.assertEqual(pacts, [("who = scope:te_io_tc", " is_initiator = yes"), ("who = prev", " is_initiator = yes")])
+
+    def test_every_way_in_asks(self):
+        self.assertIn("te_io_embargoed = no", block(TRIGGERS, "te_io_seat_clear"))
+        apply = block(block(SGUIS, "te_io_act_sgui"), "is_valid").split("limit = { scope:op = 3 }")[1].split("trigger_else")[0]
+        self.assertIn("te_io_embargoed = no", apply)
+        lapse = block(EFFECTS, "te_io_motion_close").split("te_io_carried = yes")[0]
+        self.assertIn("scope:te_io_c = { te_io_embargoed = yes }", lapse)
+
+    def test_no_relations_outweigh_one(self):
+        against = " ".join(block(VALUES, "te_io_st_against").split())
+        self.assertIn("OR = { te_io_embargo_on = yes AND = { NOT = { te_io_is_member = yes } te_io_embargoed = yes } } } "
+                      "add = -200", against)
+        self.assertLess(100 * 0.5 + 20 + 40 - 200, number(VALUES, "te_io_join_at"))
 
 
 class RelationsTest(unittest.TestCase):
@@ -401,7 +429,7 @@ class FoundingTest(unittest.TestCase):
 class StartDateOrganizationsTest(unittest.TestCase):
     """What a companion mod may set on an organization its start date has (te_io_l, te_io_sp, te_io_hy). Nothing here sets
     one, and every reader tests first, so one founded in play is as it was."""
-    SET_BY_A_START = ("te_io_l", "te_io_sp", "te_io_hy")
+    SET_BY_A_START = ("te_io_l", "te_io_sp", "te_io_hy", "te_io_rd")
 
     def test_nothing_in_this_mod_sets_them(self):
         everything = EFFECTS + EVENTS + SGUIS + ON_ACTIONS
@@ -432,6 +460,11 @@ class StartDateOrganizationsTest(unittest.TestCase):
         price = " ".join(block(VALUES, "te_io_price").split())
         self.assertTrue(price.endswith("multiply = 2 } if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
                                        "value = scope:te_io_o.var:te_io_sp }"), price)
+
+    def test_readiness_comes_before_the_limits(self):
+        chance = " ".join(block(VALUES, "te_io_call_chance").split())
+        self.assertTrue(chance.endswith("if = { limit = { scope:te_io_o = { has_variable = te_io_rd } } "
+                                        "add = scope:te_io_o.var:te_io_rd } min = 2 max = 95"), chance)
 
     def test_a_named_list_is_whom_it_is_for(self):
         fits = " ".join(block(TRIGGERS, "te_io_fits").split())

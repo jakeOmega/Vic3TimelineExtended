@@ -23,10 +23,11 @@
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
 #   te_io_w, te_io_wn    while a draft: the countries willing to join
-# Only a companion mod sets the next three, on a draft, for an organization its start
+# Only a companion mod sets the next four, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
 #   te_io_l    list: the countries it is for, when te_io_b is 6
 #   te_io_sp   a seat's influence, the same for every member (te_io_price)
+#   te_io_rd   points more that a member answers a call to defend another (te_io_call_chance)
 #   te_io_hy   the year until which its founding members are held to it (te_io_held)
 #   te_io_fm   list: those founding members, written by te_io_activate
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
@@ -729,7 +730,8 @@ te_io_votes_clear = {
 
 # Admitting and loosening take more votes for than against; deepening, expelling
 # and acting against take two for each one against. A motion about a country that
-# is no more, or is no longer where the motion found it, lapses unsaid.
+# is no more, or is no longer where the motion found it, lapses unsaid, and so does
+# one to admit a country under an embargo with a member.
 te_io_motion_close = {
 	set_variable = { name = te_io_mc value = 3 }
 	if = {
@@ -748,6 +750,10 @@ te_io_motion_close = {
 							var:te_io_mt = 5  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 						}
 						te_io_is_member = yes
+					}
+					AND = {
+						var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
+						scope:te_io_c = { te_io_embargoed = yes }
 					}
 				}
 			}
