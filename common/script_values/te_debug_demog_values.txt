@@ -858,14 +858,11 @@ te_debug_demog_wf_people_gap = {
 		multiply = -1
 	}
 }
-# How far the figure stands from the define's base, which a new game's pops hold until their births move them.
-te_debug_demog_wf_base_gap = {
-	value = te_debug_demog_wf_engine_read
-	subtract = te_demog_k_working_adult_base
-	if = {
-		limit = { te_debug_demog_wf_engine_read < te_demog_k_working_adult_base }
-		multiply = -1
-	}
+# How far the figure stands below the define's base, which a new game's pops hold until their births move them (under 0
+# above it).
+te_debug_demog_wf_under_base = {
+	value = te_demog_k_working_adult_base
+	subtract = te_debug_demog_wf_engine_read
 }
 te_debug_demog_wf_dependents_gap = {
 	value = te_debug_demog_wf_engine_read
