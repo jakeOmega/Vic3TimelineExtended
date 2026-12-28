@@ -228,6 +228,40 @@ te_io_view_sgui = {
 		if = {
 			limit = { exists = scope:te_io_o }
 			set_variable = { name = te_io_vo value = scope:te_io_o }
+			remove_variable = te_io_xm
+			remove_variable = te_io_xc
+			remove_variable = te_io_xh
+			te_io_show = yes
+		}
+	}
+}
+
+# Shows one of the page's lists whole, or its first rows again. te_io_ls: 1 the members,
+# 2 those that could join, 3 those at odds with a member.
+te_io_more_sgui = {
+	scope = country
+	saved_scopes = { te_io_ls }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = { exists = scope:te_io_ls }
+
+	effect = {
+		if = {
+			limit = { exists = scope:te_io_ls }
+			if = {
+				limit = { scope:te_io_ls = 1 }
+				te_io_more = { V = te_io_xm }
+			}
+			else_if = {
+				limit = { scope:te_io_ls = 2 }
+				te_io_more = { V = te_io_xc }
+			}
+			else = {
+				te_io_more = { V = te_io_xh }
+			}
 			te_io_show = yes
 		}
 	}

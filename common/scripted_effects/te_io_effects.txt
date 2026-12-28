@@ -36,7 +36,8 @@
 # for the month after it takes a seat. Those with te_io_v_seat are looked at each
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
-# containers tagged te_io_row), te_io_pk, te_io_pb, te_io_dr and the list te_io_dl (the
+# containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
+# te_io_nh (how many the last two would hold), te_io_pk, te_io_pb, te_io_dr and the list te_io_dl (the
 # founding page), te_io_ev_* (what the latest notice is about).
 # SCOPES. Every effect here reads scope:te_io_o, the organization; most read
 # scope:te_io_c, the country in hand.
@@ -1367,8 +1368,9 @@ te_io_window = {
 
 # Draws the page of var:te_io_vo: the organization on a list of one, since only a
 # list's item gives the window a container; a row for each of the twelve largest members, and
-# for a member the eight outsiders it is for that most want in and the six largest
-# that some member is at odds with.
+# for a member the twelve outsiders it is for that most want in and the six largest
+# that some member is at odds with. Show All (te_io_more_sgui) draws the rest of one,
+# only while it is on: a row weighs its country against every member.
 te_io_show = {
 	save_scope_as = te_io_pl
 	te_io_rows_clear = yes
@@ -1381,17 +1383,17 @@ te_io_show = {
 		var:te_io_vo = { save_scope_as = te_io_o }  # REVIEWED 2026-12-25 (tooltip_walk_new): the limit above tests it
 		add_to_variable_list = { name = te_io_view target = scope:te_io_o }
 		scope:te_io_o = {
-			ordered_in_list = {
-				variable = te_io_m
-				order_by = gdp
-				min = 0
-				max = 12
-				check_range_bounds = no
-				save_scope_as = te_io_c
-				te_io_row = { L = te_io_rm }
+			if = {
+				limit = { scope:te_io_pl = { has_variable = te_io_xm } }
+				te_io_rows_members = { MAX = 500 }
+			}
+			else = {
+				te_io_rows_members = { MAX = 12 }
 			}
 		}
 		scope:te_io_pl = { save_scope_as = te_io_c }
+		set_variable = { name = te_io_nc value = 0 }
+		set_variable = { name = te_io_nh value = 0 }
 		if = {
 			limit = { te_io_is_member = yes }
 			if = {
@@ -1409,18 +1411,17 @@ te_io_show = {
 				set_variable = { name = te_io_tmp value = te_io_stance }
 				scope:te_io_pl = {
 					add_to_variable_list = { name = te_io_asking target = scope:te_io_c }
+					change_variable = { name = te_io_nc add = 1 }
 				}
 			}
 			if = {
 				limit = { has_variable_list = te_io_asking }
-				ordered_in_list = {
-					variable = te_io_asking
-					order_by = var:te_io_tmp
-					min = 0
-					max = 8
-					check_range_bounds = no
-					save_scope_as = te_io_c
-					te_io_row = { L = te_io_rc }
+				if = {
+					limit = { has_variable = te_io_xc }
+					te_io_rows_outside = { MAX = 500 }
+				}
+				else = {
+					te_io_rows_outside = { MAX = 12 }
 				}
 				every_in_list = {
 					variable = te_io_asking
@@ -1428,21 +1429,67 @@ te_io_show = {
 				}
 				clear_variable_list = te_io_asking
 			}
-			ordered_country = {
+			every_country = {
 				limit = {
 					is_subject = no
 					te_io_outsider = yes
 					te_io_threat = yes
 				}
-				order_by = prestige
-				min = 0
-				max = 6
-				check_range_bounds = no
 				save_scope_as = te_io_c
-				te_io_row = { L = te_io_rh }
+				scope:te_io_pl = {
+					add_to_variable_list = { name = te_io_asking target = scope:te_io_c }
+					change_variable = { name = te_io_nh add = 1 }
+				}
+			}
+			if = {
+				limit = { has_variable_list = te_io_asking }
+				if = {
+					limit = { has_variable = te_io_xh }
+					te_io_rows_odds = { MAX = 500 }
+				}
+				else = {
+					te_io_rows_odds = { MAX = 6 }
+				}
+				clear_variable_list = te_io_asking
 			}
 			scope:te_io_pl = { save_scope_as = te_io_c }
 		}
+	}
+}
+# The page's rows, the first MAX of each: members by the size of their economies,
+# outsiders by how much they want in, those at odds with a member by prestige.
+# Scope: the organization, then the player.
+te_io_rows_members = {
+	ordered_in_list = {
+		variable = te_io_m
+		order_by = gdp
+		min = 0
+		max = $MAX$
+		check_range_bounds = no
+		save_scope_as = te_io_c
+		te_io_row = { L = te_io_rm }
+	}
+}
+te_io_rows_outside = {
+	ordered_in_list = {
+		variable = te_io_asking
+		order_by = var:te_io_tmp
+		min = 0
+		max = $MAX$
+		check_range_bounds = no
+		save_scope_as = te_io_c
+		te_io_row = { L = te_io_rc }
+	}
+}
+te_io_rows_odds = {
+	ordered_in_list = {
+		variable = te_io_asking
+		order_by = prestige
+		min = 0
+		max = $MAX$
+		check_range_bounds = no
+		save_scope_as = te_io_c
+		te_io_row = { L = te_io_rh }
 	}
 }
 # A row of the window: the country, how it stands and why.
@@ -1460,7 +1507,16 @@ te_io_row = {
 			set_variable = { name = te_io_r2 value = scope:te_io_c.te_io_st_fit }
 			set_variable = { name = te_io_r3 value = scope:te_io_c.te_io_st_need }
 			set_variable = { name = te_io_r4 value = scope:te_io_c.te_io_st_against }
-			set_variable = { name = te_io_rs value = scope:te_io_c.te_io_stance }
+			# te_io_stance is their sum; asked again it would walk the members twice.
+			set_variable = {
+				name = te_io_rs
+				value = {
+					value = var:te_io_r1
+					add = var:te_io_r2
+					add = var:te_io_r3
+					add = var:te_io_r4
+				}
+			}
 			# 0 has not voted, 1 for, 2 against, 3 nothing to vote on.
 			set_variable = { name = te_io_rv value = 0 }
 			if = {
@@ -1489,6 +1545,15 @@ te_io_row = {
 		scope:te_io_pl = {
 			add_to_variable_list = { name = $L$ target = scope:te_io_rw }
 		}
+	}
+}
+te_io_more = {
+	if = {
+		limit = { has_variable = $V$ }
+		remove_variable = $V$
+	}
+	else = {
+		set_variable = { name = $V$ value = 1 }
 	}
 }
 te_io_rows_clear = {

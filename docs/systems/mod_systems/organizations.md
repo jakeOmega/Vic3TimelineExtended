@@ -195,8 +195,12 @@ te_io_activate = yes	# last: it writes the founding members down and opens the o
 
 ## The Window
 
-`te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section and the alert
-Vote Open: the list on the left, the chosen organization's page beside it, and the founding page (`te_io_page` = `found`).
+`te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section, the foot of
+the Diplomacy panel's Overview and the alert Vote Open: the list on the left, the chosen organization's page beside it, and
+the founding page (`te_io_page` = `found`). It has the Private Actors window's size (owner, 2026-12-28), and its list and page
+scroll apart. Each of the page's three lists opens on its first rows (12, 12 and 6) under a Show All with the count
+(`te_io_more_sgui`). The script makes the rest only while it is on: a row weighs its country against every member, so all
+of a council of 99 is about 10,000 readings of relations.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. Notices and events
 can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the two events stay open
