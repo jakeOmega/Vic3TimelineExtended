@@ -50,8 +50,14 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 - **For whom** (`te_io_fits`): a region (the founder's continent, `te_io_rg`, and any added, `te_io_rg_1` to `te_io_rg_5`, asked by
   `te_io_region_in`), the founder's heritage, its former empire, countries outside any bloc, anyone. A
   sixth, a named list, is for a start date's own (below).
-- **The name** (`te_io_name_pick`, `te_io_name`) follows purpose and circle, with the founder's adjective where the proper
-  name is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
+- **The name** (`te_io_name_pick`, `te_io_name`) follows purpose and circle by itself: a proper name with a code of its own, or
+  the founder's adjective where that one is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
+  A player can build one instead (code 1000, `te_io_name_sgui`): a form (`te_io_np`: "European Union", "Council of Europe", "European
+  Economic Community", "Organization of American States"), one of thirteen bodies (`te_io_nb`; Alliance, Pact and Treaty
+  Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
+  where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
+  container by name, so `te_io_ev_copy` gives a notice's reader every part. There is no typed name (the owner, 2026-12-28).
+- **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove.
 
 **No producers' organization (OPEC).** The first draft had one and the review of 2026-12-25 took it out. An export duty
 reaches only the member that owns its market, `state_export_advantage_mult` covers every good, and a cut in output
@@ -204,7 +210,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 907 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States. 306 is the Arab League. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`. Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 907 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States. 306 is the Arab League. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`. Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 
