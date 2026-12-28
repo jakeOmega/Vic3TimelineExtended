@@ -58,6 +58,8 @@ WEAPON_EFFECTS = ROOT / "common/scripted_effects/nuclear_weapon_effects.txt"
 TREATY_ARTICLES = ROOT / "common/treaty_articles/extra_treaty_articles.txt"
 NUCLEAR_DEBUG_EVENTS = ROOT / "events/te_debug_nuclear_events.txt"
 MILITARY_BASE_FILE = ROOT / "common/buildings/05_zz_te_military_base.txt"
+AIR_BASE_FILE = ROOT / "common/buildings/05_zz_te_air_base.txt"
+AIR_BASE_PMS = ROOT / "common/production_methods/te_air_base_pms.txt"
 EXTRA_PM_GROUPS = ROOT / "common/production_method_groups/extra_pm_groups.txt"
 NUKE_TRIGGERS = ROOT / "common/scripted_triggers/nuke_triggers.txt"
 TABOO_TRIGGERS = ROOT / "common/scripted_triggers/nuclear_taboo_triggers.txt"
@@ -421,6 +423,17 @@ class TestTacticalInstallationDamage(unittest.TestCase):
         expected = set().union(*(self.group_pms(g) for g in groups))
         self.assertEqual(self.listed_pms("nuclear_strike_military_base_pms", "building_military_base"), expected)
 
+    def test_air_base_is_halved_only_with_its_rule_and_keeps_its_method(self):
+        base = block(strip_comments(read(AIR_BASE_FILE)), "building_air_base")
+        methods = strip_comments(read(AIR_BASE_PMS))
+        self.assertEqual(self.listed_pms("nuclear_strike_air_base_pms", "building_air_base"),
+                         set(re.findall(r"^(pm_\w+) = \{", methods, re.M)))
+        tech = re.findall(r"\b(\w+)", block(base, "unlocking_technologies"))
+        strike = block(self.effects, "nuclear_tactical_strike")
+        guard = strike[:strike.index("BUILDING = building_air_base")][-400:]
+        self.assertIn("te_air_war_on = yes", guard)
+        self.assertIn(f"has_technology_researched = {tech[0]}", guard)
+
     def test_naval_fortification_list_is_vanilla_plus_the_injected_tiers(self):
         injected = set(re.findall(r"\b(pm_\w+)", block(self.groups, "INJECT:pmg_base_building_naval_fortification")))
         self.assertEqual(self.listed_pms("nuclear_strike_naval_fortification_pms", "building_naval_fortification"),
@@ -429,7 +442,7 @@ class TestTacticalInstallationDamage(unittest.TestCase):
     def test_only_sites_without_units_are_damaged(self):
         body = block(self.effects, "nuclear_tactical_strike")
         self.assertEqual(set(re.findall(r"BUILDING = (\w+)", body)),
-                         {"building_naval_fortification", "building_military_base"})
+                         {"building_naval_fortification", "building_military_base", "building_air_base"})
         self.assertIn("set_variable = { name = tactical_nuclear_strike_levels_destroyed value = 0 }", block(self.effects, "nuclear_tactical_strike"))
 
     def test_base_rebuild_is_guarded_by_its_unlocking_tech(self):
