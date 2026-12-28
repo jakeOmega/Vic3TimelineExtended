@@ -357,6 +357,11 @@ class NamesTest(unittest.TestCase):
         self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *range(51, 67)})
         emblem = GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")]
         art = re.findall(r"texture = \"(gfx/[^\"]+)\"", emblem)
+        self.assertEqual(len(set(art)), 16)
+
+    @unittest.skipUnless((ROOT / "gfx/interface/icons").is_dir(), "checkout has no gfx/ (CI's main job)")
+    def test_every_emblem_has_its_art(self):
+        art = set(re.findall(r'texture = "(gfx/interface/icons/(?:un|luminaries)_icons/[^"]+)"', GUI))
         self.assertEqual(len(art), 16)
         for path in art:
             self.assertTrue((ROOT / path).exists(), path)
