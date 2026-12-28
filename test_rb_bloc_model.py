@@ -77,6 +77,17 @@ class WorldTest(unittest.TestCase):
         self.assertNotIn("STATE_DOBRUDJA", [b.anchor for b in rus.blocs.values()])
 
 
+class FloorTest(unittest.TestCase):
+    def test_a_heavy_bloc_of_one_state_stands(self):
+        """1836 Russia's Ingria bloc, one state of about 9%, dissolved and formed again while one state counted as
+        under the floor (2026-12-28)."""
+        c = model.run("RUS", 30)
+        ingria = [b for b in c.blocs.values() if b.anchor == "STATE_INGRIA"]
+        self.assertEqual([len(b.members) for b in ingria], [1])
+        self.assertGreater(ingria[0].weight, model.W("floor") * c.total_w)
+        self.assertFalse([line for line in c.log if ": 724 " in line])
+
+
 class OverseasTest(unittest.TestCase):
     """An unincorporated state that no bloc reaches over its country's land joins none (te_rb_score)."""
 
