@@ -28,6 +28,7 @@ TRIGGERS = ROOT / "common/scripted_triggers/te_culture_merge_triggers.txt"
 RULES = ROOT / "common/game_rules/extra_game_rules.txt"
 TYPES = ROOT / "common/modifier_type_definitions/te_culture_merge_modifier_types.txt"
 LAW_INJECT = ROOT / "common/laws/te_culture_merge_law_injections.txt"
+LAWS = ROOT / "common/laws/extra_laws.txt"
 TECH_INJECT = ROOT / "common/technology/technologies/te_culture_merge_tech_injections.txt"
 INSTITUTIONS = ROOT / "common/institutions/extra_institutions.txt"
 VANILLA_SCRIPT_VALUES = ROOT / "vanilla_parsed/common/script_values.json"
@@ -144,6 +145,7 @@ EXPECTED_RATE_OPERATIONS = [
     ("multiply", "=", [
         ("value", "=", "1"),
         ("add", "=", "owner.modifier:country_culture_merge_speed_mult"),
+        ("min", "=", "te_cm_speed_floor"),
     ]),
     # discriminated pop (vanilla has no pop_is_discriminated)
     ("if", "=", [
@@ -187,7 +189,7 @@ def pop_rate(v, *, literacy, urbanization, speed, discriminated=False, in_homela
     rate = v["te_cm_base_rate"]
     rate *= v["te_cm_literacy_base"] + literacy
     rate *= 1 + v["te_cm_urban_weight"] * urbanization
-    rate *= 1 + speed
+    rate *= max(v["te_cm_speed_floor"], 1 + speed)
     if discriminated:
         rate *= v["te_cm_discriminated_factor"]
     if not in_homeland:
@@ -212,6 +214,13 @@ def ministry_per_level():
     """The Ministry of Culture's speed per institution level (the engine multiplies by the level)."""
     ministry = unwrap(parse(INSTITUTIONS)["institution_ministry_of_culture"]["modifier"])
     return float(unwrap(ministry[SPEED]))
+
+
+def federal_penalties():
+    """What the laws that keep the constituent cultures' own schools and offices take from the speed."""
+    laws = parse(LAWS)
+    return {law: float(unwrap(unwrap(laws[law]["modifier"])[SPEED]))
+            for law in ("law_federal_system", "law_devolution", "law_multilingual_federalism")}
 
 
 def speed_from_files(*, public_schools, ministry_level, techs):
@@ -351,10 +360,26 @@ class TestSpeedModifier(unittest.TestCase):
         self.assertEqual(modifier_lines(TECH_INJECT, "mass_propaganda"), {SPEED: 0.10})
         self.assertEqual(ministry_per_level(), 0.05)
 
+    def test_the_laws_that_slow_a_merge(self):
+        # Owner, 2026-12-28. The two State Power laws exclude each other, so the worst mix is Devolved Administration with
+        # Multilingual Federalism: with no source of speed at all a merge still runs at a quarter, clear of the floor.
+        penalty = federal_penalties()
+        self.assertEqual(penalty, {"law_federal_system": -0.20, "law_devolution": -0.40, "law_multilingual_federalism": -0.35})
+        self.assertGreater(1 + penalty["law_devolution"] + penalty["law_multilingual_federalism"],
+                           2 * values()["te_cm_speed_floor"])
+        self.assertNotIn(SPEED, unwrap(parse(LAWS)["law_unitary_state"]["modifier"]))
+
+    def test_penalties_never_stop_a_merge(self):
+        v = values()
+        base = pop_rate(v, literacy=0.5, urbanization=0.2, speed=0)
+        for speed in (-0.9, -1.2, -3):
+            self.assertAlmostEqual(pop_rate(v, literacy=0.5, urbanization=0.2, speed=speed), 0.1 * base)
+
     def test_every_speed_value_shows_as_a_whole_percent(self):
         # decimals = 0 with percent = yes: a source that is not a multiple of 0.01 would round away.
         sources = [ministry_per_level(), modifier_lines(LAW_INJECT, "law_public_schools")[SPEED]]
         sources += [modifier_lines(TECH_INJECT, tech)[SPEED] for tech in ("radio", "film", "mass_propaganda")]
+        sources += federal_penalties().values()
         for value in sources:
             self.assertAlmostEqual(value * 100, round(value * 100), places=9)
 
@@ -433,7 +458,7 @@ class TestPace(unittest.TestCase):
     def test_rate_is_clamped(self):
         v = values()
         self.assertEqual(pop_rate(v, literacy=1, urbanization=1, speed=500), 0.5)
-        self.assertEqual(pop_rate(v, literacy=0, urbanization=0, speed=-5), 0.0)
+        self.assertGreater(pop_rate(v, literacy=0, urbanization=0, speed=-5), 0.0)  # te_cm_speed_floor
 
     def test_the_script_value_applies_the_mirrors_factors(self):
         """Drift guard: te_cm_pop_rate is exactly the sequence of operations the mirror applies.

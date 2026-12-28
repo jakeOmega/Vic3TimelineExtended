@@ -28,6 +28,7 @@ ECONOMY = ("pops", "population", "buildings", "production_methods")
 # Written by hand, unlike everything else in the history and localization folders
 BY_HAND = (
     "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
+    "common/history/countries/zz_te_late_start_war_memories.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/diplomacy/te_late_start_truces.txt",
     "common/history/treaties/te_late_start_treaties.txt",
@@ -1183,6 +1184,92 @@ class FormationsTest(unittest.TestCase):
                 if tag == "GER":
                     self.assertEqual(["=", {"has_modifier": ["=", "te_ls_occupation_statute"]}], candidate.pop("NOT"))
                 self.assertEqual(theirs, mine)
+
+
+class YugoslavMergeTest(unittest.TestCase):
+    """How long the Yugoslav merge takes from the start's own pops (docs/systems_method.md, "Yugoslavia")."""
+
+    CORE = ("serb", "croat", "bosniak")
+    SOURCES = 0.30  # Public Schools, Radio, Film and the first level of the Ministry of Culture
+
+    @classmethod
+    def setUpClass(cls):
+        def read(path):
+            return re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+        cls.pops = {}
+        for state, owner, text in blocks("pops"):
+            if owner == "YUG":
+                for culture, size in re.findall(r"culture = (\w+)[^}]*size = (\d+)", text):
+                    cls.pops[state, culture] = cls.pops.get((state, culture), 0) + int(size)
+        cls.literacy = {state: float(re.search(r"LITERACY = ([\d.]+)", text)[1])
+                        for state, owner, text in blocks("population") if owner == "YUG"}
+        cls.homes = {}
+        for path in (MOD / "common/history/states").glob("*.txt"):
+            for part in re.split(r"^\ts:STATE_", read(path), flags=re.M)[1:]:
+                for culture in re.findall(r"add_homeland = cu:(\w+)", part):
+                    cls.homes.setdefault(culture, set()).add(part.split()[0])
+        laws = read(REPO / "common/laws/extra_laws.txt")
+        cls.law = {name: float(re.search(rf"^{name} = \{{.*?country_culture_merge_speed_mult = ([-\d.]+)", laws, re.M | re.S)[1])
+                   for name in ("law_federal_system", "law_devolution", "law_multilingual_federalism")}
+        cls.modifiers = read(MOD / "common/static_modifiers/te_late_start_modifiers.txt")
+        cls.war = float(re.search(r"te_late_start_war_memories = \{[^}]*speed_mult = ([-\d.]+)", cls.modifiers)[1])
+        cls.values = {k: float(v) for k, v in re.findall(
+            r"^(te_cm_\w+) = ([\d.]+)", read(REPO / "common/script_values/te_culture_merge_values.txt"), re.M)}
+
+    def years(self, speed, parts):
+        """Years from January 1947 to the last switch. speed(t): the modifier, t years after January 1946."""
+        v, pops, result, switched = self.values, {k: n for k, n in self.pops.items() if k[1] in parts}, {}, set()
+        for t in range(1, 200):
+            pace = v["te_cm_base_rate"] * (1 + v["te_cm_urban_weight"] * min(0.35, 0.12 + 0.006 * t))
+            pace *= max(v["te_cm_speed_floor"], 1 + speed(t))
+            for (state, culture), n in pops.items():
+                part = pace * (v["te_cm_literacy_base"] + min(0.97, self.literacy[state] + 0.01 * t))
+                part *= 1 if state in self.homes[culture] else v["te_cm_diaspora_factor"]
+                pops[state, culture] -= n * part
+                result[state] = result.get(state, 0) + n * part
+            left = {c: sum(n for (s, _), n in pops.items() if s in self.homes[c]) for c in parts}
+            won = {c: sum(result.get(s, 0) for s in self.homes[c]) for c in parts}
+            for culture in [c for c in parts if c not in switched]:
+                if won[culture] >= v["te_cm_switch_share"] * (won[culture] + left[culture]):
+                    switched.add(culture)
+                    for (state, other), n in pops.items():
+                        if other == culture:
+                            result[state] = result.get(state, 0) + n
+                            pops[state, other] = 0
+            if len(switched) == len(parts):
+                return t
+        raise AssertionError("never")
+
+    def speed(self, laws, ministry=0.0):
+        return lambda t: (self.SOURCES + 0.1 * (t >= 6) + self.war * max(0, 1 - t / 30)
+                          + (sum(map(self.law.get, laws)) if t >= 4 else self.start) + ministry * (t >= 4))
+
+    def test_the_first_generation_is_hard_and_a_player_can_shorten_it(self):
+        self.start = self.law["law_federal_system"] + self.law["law_multilingual_federalism"]
+        for parts in (self.CORE, self.CORE + ("slovene",)):
+            as_it_starts = self.years(self.speed(("law_federal_system", "law_multilingual_federalism")), parts)
+            unitary = self.years(self.speed(("law_multilingual_federalism",), 0.10), parts)
+            one_nation = self.years(self.speed((), 0.10), parts)
+            self.assertTrue(36 <= as_it_starts <= 48, as_it_starts)
+            self.assertLess(unitary, as_it_starts - 5)
+            self.assertTrue(20 <= one_nation < unitary, one_nation)
+
+    def test_on_the_first_day_it_stays_clear_of_the_floor(self):
+        first_day = 1 + self.SOURCES + self.law["law_federal_system"] + self.law["law_multilingual_federalism"] + self.war
+        self.assertGreater(first_day, self.values["te_cm_speed_floor"])
+
+    def test_the_memories_fade_over_thirty_years_and_a_civil_wars_winner_keeps_them(self):
+        history = (MOD / "common/history/countries/zz_te_late_start_war_memories.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("add_modifier = { name = te_late_start_war_memories months = 360 is_decaying = yes }", history)
+        self.assertIn("set_variable = { name = te_late_start_remembers_war value = 1 }", history)
+        pulse = (MOD / "common/on_actions/zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        rungs = re.findall(r"game_date < (\d+)\.7\.1 \}\s+add_modifier = \{ name = te_late_start_war_memories months = (\d+) "
+                           r"multiplier = ([\d.]+) is_decaying = yes", pulse)
+        self.assertEqual(6, len(rungs))
+        for year, months, strength in rungs:
+            # A rung's middle is two and a half years before its end; the term then runs out in January 1976
+            self.assertAlmostEqual(1976, int(year) - 2 + int(months) / 12, delta=0.6)
+            self.assertAlmostEqual(int(months) / 360, float(strength), delta=0.01)
 
 
 class SystemsTest(unittest.TestCase):
