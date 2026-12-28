@@ -269,6 +269,14 @@ te_nationalization.3 = {
 				trigger = { var:te_nz_reply ?= 3 }
 				add = 10
 			}
+			# The owner would sell, and we can't raise the full price
+			modifier = {
+				trigger = {
+					var:te_nz_reply ?= 1
+					NOT = { te_nz_can_afford = { MONTH = te_nz_month_full } }
+				}
+				add = 15
+			}
 			modifier = {
 				trigger = { te_nz_may_seize = no }
 				factor = 0.4

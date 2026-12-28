@@ -14,6 +14,8 @@
 #                   until the play can open (te_nz_play_ok), two years at most (te_nz_signed, timed)
 #   te_nz_cost, te_nz_lv0, te_nz_sh0   what the owner holds: its price, its levels, its share of GDP; te_nz_offer a
 #                   month of the share in its profits
+#   te_nz_rate      the price of construction over vanilla's flat rate, set at the notice and kept until the bill, so that
+#                   both sides bargain over one price while a decree waits
 #   te_nz_broke     investment rights were ended without the owner's consent
 #   te_nz_quiet     the caller has infamy, relations and a public reaction of its own
 #   te_nz_inf0, te_nz_inf1, te_nz_rel0, te_nz_lv1, te_nz_got, te_nz_rww   the play's working figures
@@ -321,10 +323,44 @@ te_nz_price_up = {
 	var:te_nz_who ?= { save_scope_as = te_nz_who }
 	if = {
 		limit = { exists = scope:te_nz_who }
-		set_variable = { name = te_nz_cost value = "nationalization_cost(scope:te_nz_who)" }
+		if = {
+			limit = { NOT = { has_variable = te_nz_rate } }
+			set_variable = { name = te_nz_rate value = te_nz_price_rate }
+		}
+		set_variable = {
+			name = te_nz_cost
+			value = { value = "nationalization_cost(scope:te_nz_who)" multiply = var:te_nz_rate }
+		}
 		set_variable = { name = te_nz_lv0 value = te_nz_who_levels }
 		set_variable = { name = te_nz_sh0 value = "gdp_ownership_ratio(scope:te_nz_who)" }
 		set_variable = { name = te_nz_offer value = te_nz_deal_month }
+		te_nz_price_check = yes
+	}
+}
+# Country scope (scope:te_nz_who the owner), once a game: whether nationalization_cost is vanilla's flat rate for each
+# construction point of each level, as te_nz_price_rate takes it to be. A flat rate a level reads under 0.02.
+te_nz_price_check = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_nz_price_read_once }
+			var:te_nz_lv0 >= 1
+		}
+		set_global_variable = te_nz_price_read_once
+		set_variable = { name = te_nz_pts value = te_nz_who_points }
+		set_variable = { name = te_nz_ratio value = te_nz_price_read }
+		if = {
+			limit = {
+				var:te_nz_pts >= 1
+				var:te_nz_ratio >= 0.1
+				var:te_nz_ratio <= 4
+			}
+			debug_log = "TE_SELF_CHECK OK te_nz_price country=[THIS.GetCountry.GetNameNoFormatting] owner=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] levels=[THIS.Var('te_nz_lv0').GetValue|0] points=[THIS.Var('te_nz_pts').GetValue|0] ratio=[THIS.Var('te_nz_ratio').GetValue|3] rate=[THIS.Var('te_nz_rate').GetValue|3] worth=[THIS.Var('te_nz_cost').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (logged once a game)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_nz_price country=[THIS.GetCountry.GetNameNoFormatting] owner=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] levels=[THIS.Var('te_nz_lv0').GetValue|0] points=[THIS.Var('te_nz_pts').GetValue|0] ratio=[THIS.Var('te_nz_ratio').GetValue|3] rate=[THIS.Var('te_nz_rate').GetValue|3] worth=[THIS.Var('te_nz_cost').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (points 0: a building's type gives no required_construction here; ratio outside 0.1 to 4: vanilla's price is not its flat rate a construction point, so ours is wrong by as much)"
+		}
+		remove_variable = te_nz_pts
+		remove_variable = te_nz_ratio
 	}
 }
 # Country scope: the order, once te_nz_who is set. The one way in, whoever gives it, so the law is asked here. The work
@@ -403,6 +439,7 @@ te_nz_clear_matter = {
 	te_pa_drop = { VAR = te_nz_signed }
 	te_pa_drop = { VAR = te_nz_offer }
 	te_pa_drop = { VAR = te_nz_cost }
+	te_pa_drop = { VAR = te_nz_rate }
 	te_pa_drop = { VAR = te_nz_lv0 }
 	te_pa_drop = { VAR = te_nz_lv1 }
 	te_pa_drop = { VAR = te_nz_sh0 }
@@ -764,7 +801,12 @@ te_nz_watch = {
 				set_variable = { name = te_nz_lv0 value = te_nz_seen_lost }
 				set_variable = {
 					name = te_nz_cost
-					value = { value = var:te_nz_wc$N$ subtract = "nationalization_cost(scope:te_nz_who)" min = 0 }
+					value = {
+						value = var:te_nz_wc$N$
+						subtract = "nationalization_cost(scope:te_nz_who)"
+						multiply = te_nz_price_rate
+						min = 0
+					}
 				}
 				te_nz_consequences = yes
 				te_nz_clear_matter = yes

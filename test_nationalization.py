@@ -131,6 +131,30 @@ class OrderTest(unittest.TestCase):
 			self.assertNotIn("te_nz_order", default[0])
 
 
+class PriceTest(unittest.TestCase):
+	"""The owner's ruling of 2026-12-28: the construction price, without Development Cost Scaling."""
+
+	def test_development_cost_scaling_is_left_out(self):
+		values = code("common/script_values/te_nz_values.txt")
+		self.assertEqual(body(values, "te_nz_point_price").split(), "value = te_pa_pz_point_price divide = te_cc_scale_now".split())
+		rate = body(values, "te_nz_price_rate")
+		self.assertRegex(rate, r"divide = define:NEconomy\|NATIONALIZATION_PER_LEVEL_COST\s*min = 1\s*$")
+
+	def test_every_price_is_at_that_rate(self):
+		effects = code(EFFECTS)
+		priced = re.findall(r"name = te_nz_cost\s*value = \{(.*?)\}", effects, re.S)
+		self.assertEqual(len(priced), 3)
+		self.assertIn("multiply = var:te_nz_rate", priced[0])
+		self.assertIn("multiply = te_nz_moved_part", priced[1])  # of the sum already priced
+		self.assertIn("multiply = te_nz_price_rate", priced[2])
+
+	def test_the_price_stands_from_the_notice(self):
+		effects = code(EFFECTS)
+		self.assertRegex(body(effects, "te_nz_price_up"),
+			r"limit = \{ NOT = \{ has_variable = te_nz_rate \} \}\s*set_variable = \{ name = te_nz_rate value = te_nz_price_rate \}")
+		self.assertIn("te_pa_drop = { VAR = te_nz_rate }", body(effects, "te_nz_clear_matter"))
+
+
 class WatchTest(unittest.TestCase):
 	"""te_nz_watch: what relations say of vanilla's Nationalize button (NEconomy defines), which caps nothing."""
 
