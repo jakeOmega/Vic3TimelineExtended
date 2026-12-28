@@ -296,6 +296,17 @@ te_reb.5 = {
 			}
 			first_country = { save_scope_as = te_reb_host }
 		}
+		if = {
+			# one that arms them openly
+			limit = { NOT = { exists = scope:te_reb_host } }
+			random_country = {
+				limit = {
+					var:te_px_rb_mv ?= scope:te_reb_mv
+					is_adjacent_to_country = root
+				}
+				save_scope_as = te_reb_host
+			}
+		}
 	}
 
 	option = {

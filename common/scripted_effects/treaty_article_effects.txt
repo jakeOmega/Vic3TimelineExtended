@@ -240,6 +240,7 @@ te_demilitarized_zone_state_apply = {
 	# The modifier caps a base at no levels; take down one already
 	# standing rather than rely on the engine to shrink it.
 	if = { limit = { has_building = building_military_base } remove_building = building_military_base }
+	if = { limit = { has_building = building_air_base } remove_building = building_air_base }
 	set_variable = has_demilitarized_zone
 }
 

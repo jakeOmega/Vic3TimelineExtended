@@ -6250,6 +6250,7 @@ decolonization_events.74 = {
 			NOT = { has_variable = decol_iw_stake_in }
 			# already arming someone by pact (te_px_arms_action)
 			NOT = { has_variable = te_px_client }
+			NOT = { has_variable = te_px_rb_mv }
 		}
 		ai_chance = {
 			base = 2

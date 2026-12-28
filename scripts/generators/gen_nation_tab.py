@@ -241,6 +241,7 @@ OPEN_ROWS = ("judicial_independence",)
 # list moved to the tab's All Modifiers section (2026-11-03), which shows every
 # modifier, so All Modifiers alone shows these. Each with its reason.
 KEEP_IN_LIST = {
+    "te_nz_button_price": "Expanded Nationalization's price for the Nationalize button, whose own tooltip shows the sum",
     "nuclear_power": "spec § 6: moves to the Nuclear Program entry later; All Modifiers shows it until then",
     "covert_*": "a foreign operation's effect, while it runs: All Modifiers, among the timed ones, is where a "
                 "player looks for what is being done to them, and covert_destabilization_resist shares its name "

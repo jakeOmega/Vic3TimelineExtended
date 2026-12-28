@@ -269,6 +269,14 @@ te_nationalization.3 = {
 				trigger = { var:te_nz_reply ?= 3 }
 				add = 10
 			}
+			# The owner would sell, and we can't raise the full price
+			modifier = {
+				trigger = {
+					var:te_nz_reply ?= 1
+					NOT = { te_nz_can_afford = { MONTH = te_nz_month_full } }
+				}
+				add = 15
+			}
 			modifier = {
 				trigger = { te_nz_may_seize = no }
 				factor = 0.4
@@ -743,5 +751,27 @@ te_nationalization.91 = {
 		else = {
 			te_nz_clear_matter = yes
 		}
+	}
+}
+
+# The button's price, a day after the monthly pulse
+te_nationalization.92 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_nz_on = yes }
+			te_nz_button_refresh = yes
+		}
+	}
+}
+
+te_nationalization.93 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_nz_button_check_after = yes
 	}
 }

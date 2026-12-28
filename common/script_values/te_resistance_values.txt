@@ -5,9 +5,9 @@
 
 # ---- When it begins, and what it needs ----
 te_ins_start_occupation = 0.1
-# Resistance from which the occupier's entry opens, and from which states taken
+# Resistance from which both entries open, and from which states taken
 # in the peace carry Bitter Peace.
-te_ins_occupier_from = 20
+te_ins_shows_from = 20
 te_ins_bitter_from = 40
 
 # ---- The target's terms. SCOPE: the occupied country ----
@@ -58,7 +58,16 @@ te_ins_t_standing = {
 	max = 10
 }
 
-te_ins_peoples_war_mult = 1.5
+# A people that already serves in a militia takes up arms sooner.
+te_ins_militia_points = 10
+te_ins_t_militia = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_national_militia }
+		value = te_ins_militia_points
+	}
+}
+
 te_ins_pacification_points = -25
 te_ins_reprisals_points = -35
 
@@ -95,10 +104,7 @@ te_ins_target = {
 	add = te_ins_t_outmatched
 	add = te_ins_t_arms
 	add = te_ins_t_standing
-	if = {
-		limit = { has_variable = te_ins_peoples_war }
-		multiply = te_ins_peoples_war_mult
-	}
+	add = te_ins_t_militia
 	add = te_ins_t_posture
 	min = te_ins_floor_now
 	max = 100
@@ -134,29 +140,37 @@ te_ins_level_share = {
 	divide = 100
 }
 
-# ---- People's War ----
-te_ins_lock_days = 365
+# ---- What it does for the occupied country, by itself ----
 # The war support "Fighting on" adds a beat at full occupation and Resistance 100.
-te_ins_fighting_on_full = 2
+te_ins_fighting_on_full = 1
 te_ins_fighting_on = {
 	value = enemy_occupation
 	multiply = te_ins_fighting_on_full
 	multiply = te_ins_level_share
 }
-# The months of it that leave as many arms behind as a backer's full stake.
+# The tax lost to it, for the text: the modifier's own figure.
+te_ins_tax_full = 0.1
+te_ins_tax_loss = {
+	value = te_ins_level_share
+	multiply = te_ins_tax_full
+}
+# Each month arms the villages by Resistance / 100; so many months at 100 leave as many arms
+# behind as a backer's full stake, and under a tenth of that is not worth a mark.
+te_ins_arms_full_months = 24
+te_ins_arms_from = 0.1
 te_ins_arms_scale = {
 	value = 0
 	if = {
-		limit = { has_variable = te_ins_pw_months }
-		value = var:te_ins_pw_months
-		divide = te_px_stake_full_months
+		limit = { has_variable = te_ins_arms }
+		value = var:te_ins_arms
+		divide = te_ins_arms_full_months
 	}
 	max = 1
 }
 
 # ---- The occupier. SCOPE: the occupier ----
 te_ins_posture_days = 180
-te_ins_war_support_full = -0.75
+te_ins_war_support_full = -0.5
 
 # How much of the occupier's army the occupied country ties down: its people over
 # the occupier's, a quarter to all of it. SCOPE: the occupied country;
@@ -232,9 +246,6 @@ te_ins_mark_share = {
 }
 
 # ---- The AI ----
-te_ins_ai_occupation = 0.25
-# 1.5 to one, on the outmatched term's scale.
-te_ins_ai_outmatched = 3.3
 # Six months of pacification. SCOPE: the occupier.
 te_ins_ai_reserve = {
 	value = te_ins_pacification_pay
