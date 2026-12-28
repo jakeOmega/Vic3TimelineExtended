@@ -7,7 +7,7 @@
 # AN ORGANIZATION is a container tagged te_io_org, with
 #   te_io_k    purpose: 1 defense, 2 trade, 3 consultation
 #   te_io_b    who it is for: 1 a region, 2 a heritage, 3 a former empire, 4
-#              countries outside any bloc, 5 anyone
+#              countries outside any bloc, 5 anyone, 6 those named in te_io_l
 #   te_io_rg   the region (te_io_region), read when te_io_b is 1
 #   te_io_f    the founder, whose heritage or empire it is
 #   te_io_nm   its name's code (te_io_name_pick)
@@ -23,6 +23,12 @@
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
 #   te_io_w, te_io_wn    while a draft: the countries willing to join
+# Only a companion mod sets the next three, on a draft, for an organization its start
+# date has; none has them in this mod's own start, and what reads them tests first.
+#   te_io_l    list: the countries it is for, when te_io_b is 6
+#   te_io_sp   a seat's influence, the same for every member (te_io_price)
+#   te_io_hy   the year until which its founding members are held to it (te_io_held)
+#   te_io_fm   list: those founding members, written by te_io_activate
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); te_io_jn
@@ -132,7 +138,10 @@ te_io_org_month = {
 	# An AI member that no longer wants its seat gives it up.
 	random_in_list = {
 		variable = te_io_m
-		limit = { is_player = no }
+		limit = {
+			is_player = no
+			te_io_held = no
+		}
 		save_scope_as = te_io_c
 	}
 	# One that can't pay for its seats comes first.
@@ -140,6 +149,7 @@ te_io_org_month = {
 		variable = te_io_m
 		limit = {
 			is_player = no
+			te_io_held = no
 			influence < 0
 		}
 		save_scope_as = te_io_c
@@ -149,6 +159,7 @@ te_io_org_month = {
 			te_io_is_member = yes
 			scope:te_io_c = {
 				is_player = no
+				te_io_held = no  # nobody was picked above if all are held
 				te_io_stance < 0
 			}
 		}
@@ -228,7 +239,8 @@ te_io_count = {
 # A draft of what the country has chosen (te_io_pk, te_io_pb), with the AI
 # countries that would join. Not yet in the store: te_io_activate puts it there, and
 # whoever drops it destroys it. A companion mod that starts with an organization
-# makes a draft, clears te_io_w, seats whom it likes with te_io_join and activates it.
+# makes a draft, clears te_io_w, seats whom it likes with te_io_join and activates it
+# (organizations.md, "Organizations a Start Date Has").
 # Scope: country, the founder. Leaves scope:te_io_o.
 te_io_draft = {
 	save_scope_as = te_io_fo
@@ -363,6 +375,16 @@ te_io_activate = {
 			}
 			clear_variable_list = te_io_w
 		}
+		if = {
+			limit = { has_variable = te_io_hy }
+			every_in_list = {
+				variable = te_io_m
+				save_scope_as = te_io_c
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_fm target = scope:te_io_c }
+				}
+			}
+		}
 		te_io_count = yes
 		var:te_io_f = {
 			save_scope_as = te_io_fo
@@ -373,10 +395,13 @@ te_io_activate = {
 		add_to_variable_list = { name = te_io_all target = scope:te_io_o }
 	}
 	te_io_members_refresh = yes
+	# Players outside it hear of it, unless the campaign starts with it. A start can
+	# seat a player who isn't the founder.
 	every_country = {
 		limit = {
 			is_player = yes
-			NOT = { this = scope:te_io_o.var:te_io_f }
+			te_past_start_date = yes
+			te_io_outsider = yes
 		}
 		save_scope_as = te_io_c
 		if = {
@@ -426,6 +451,13 @@ te_io_seat_mark = {
 te_io_part = {
 	scope:te_io_o = {
 		remove_list_variable = { name = te_io_m target = scope:te_io_c }
+		if = {
+			limit = {
+				has_variable_list = te_io_fm
+				is_target_in_variable_list = { name = te_io_fm target = scope:te_io_c }
+			}
+			remove_list_variable = { name = te_io_fm target = scope:te_io_c }
+		}
 		te_io_count = yes
 		if = {
 			limit = { has_variable_list = te_io_m }
@@ -886,6 +918,7 @@ te_io_ai_move = {
 					limit = {
 						scope:te_io_subj = {
 							NOT = { this = scope:te_io_mover }
+							te_io_held = no
 							te_io_st_rel <= -15
 						}
 						any_in_list = { variable = te_io_m this = scope:te_io_subj }
@@ -1142,6 +1175,8 @@ te_io_repair_after_civil_war = {
 					remove_list_variable = { name = te_io_m target = scope:te_cw_loser }
 					te_io_join = yes
 				}
+				te_io_heir = { L = te_io_fm }
+				te_io_heir = { L = te_io_l }
 				if = {
 					limit = { var:te_io_f = scope:te_cw_loser }
 					set_variable = { name = te_io_f value = scope:te_io_c }
@@ -1166,6 +1201,19 @@ te_io_repair_after_civil_war = {
 			}
 		}
 		trigger_event = { id = te_io_events.4 }
+	}
+}
+
+# scope:te_io_c takes the old government's place in the list $L$, if it had one.
+# Scope: organization.
+te_io_heir = {
+	if = {
+		limit = {
+			has_variable_list = $L$
+			is_target_in_variable_list = { name = $L$ target = scope:te_cw_loser }
+		}
+		remove_list_variable = { name = $L$ target = scope:te_cw_loser }
+		add_to_variable_list = { name = $L$ target = scope:te_io_c }
 	}
 }
 

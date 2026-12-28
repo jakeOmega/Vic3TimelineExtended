@@ -79,6 +79,11 @@ te_io_age = {
 	value = year
 	subtract = var:te_io_y0
 }
+# Years its founding members are still held to it, where te_io_hy is set (te_io_held).
+te_io_hold_left = {
+	value = var:te_io_hy
+	subtract = year
+}
 
 te_io_share_now = {
 	value = 0
@@ -117,7 +122,8 @@ te_io_region = {
 
 # Influence a seat in scope:te_io_o takes from the country in scope: the more it
 # binds, the more, and twice that from a great power, whose pacts cost more too. A
-# common defense costs more the more there are to defend.
+# common defense costs more the more there are to defend. One a start date has may set
+# a price of its own (te_io_sp), the same for all: 32 members would pay 245 each.
 te_io_price = {
 	value = 50
 	if = {
@@ -137,6 +143,10 @@ te_io_price = {
 	if = {
 		limit = { country_rank >= rank_value:great_power }
 		multiply = 2
+	}
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_sp } }
+		value = scope:te_io_o.var:te_io_sp
 	}
 }
 
@@ -215,13 +225,14 @@ te_io_st_need = {
 }
 
 # What speaks against it: another of the same purpose, whose bonus would not add
-# up; no influence for it; a war with a member; a closed country; a common defense
+# up (but not for a founding member still held, te_io_held); no influence for it; a war with a member; a closed country; a common defense
 # with the leader of another bloc.
 te_io_st_against = {
 	value = 0
 	if = {
 		limit = {
 			global_var:te_io_store ?= { has_variable_list = te_io_all }
+			te_io_held = no
 		}
 		global_var:te_io_store = {
 			every_in_list = {
@@ -312,10 +323,11 @@ te_io_opinion = {
 			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
 			add = -60
 		}
-		# Each member more makes a common defense dearer.
+		# Each member more makes a common defense dearer, unless its price is fixed.
 		if = {
 			limit = {
 				scope:te_io_o.var:te_io_k = 1
+				NOT = { scope:te_io_o = { has_variable = te_io_sp } }
 				influence < 10
 			}
 			add = -60

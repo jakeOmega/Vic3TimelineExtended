@@ -77,7 +77,13 @@ class SwitchTest(unittest.TestCase):
     def test_the_rule_is_off_by_default_and_read_as_enabled(self):
         rule = block(code("common/game_rules/extra_game_rules.txt"), "te_organizations_rule")
         self.assertIn("default = te_organizations_disabled", rule)
-        self.assertEqual(block(TRIGGERS, "te_io_on").split(), ["has_game_rule", "=", "te_organizations_enabled"])
+        self.assertEqual(" ".join(block(TRIGGERS, "te_io_on").split()),
+                         "OR = { has_game_rule = te_organizations_enabled te_start_runs_organizations = yes }")
+
+    def test_neither_start_in_this_repository_overrules_the_rule(self):
+        path = "common/scripted_triggers/te_start_date_triggers.txt"
+        for rel in (path, "companions/late_start_1946/" + path):
+            self.assertEqual(block(code(rel), "te_start_runs_organizations").split(), ["always", "=", "no"], rel)
 
     def test_every_hook_asks_the_switch_first(self):
         hooks = re.findall(r"^(te_io_\w+) = \{", ON_ACTIONS, re.M)
@@ -147,7 +153,8 @@ class ModifierTest(unittest.TestCase):
         prices = re.findall(r"value = (\d+)", block(VALUES, "te_io_price"))
         self.assertEqual(prices, ["50", "100", "75"])  # consultation, defense, trade
         self.assertRegex(block(VALUES, "te_io_price"), r"subtract = 3\s+multiply = 5")
-        for key in ("te_io_page_gives_tt", "te_io_join_tt"):
+        self.assertIn("GetCustom('te_io_seat_t')", LOC["te_io_page_gives_tt"])
+        for key in ("te_io_seat_usual", "te_io_join_tt"):
             self.assertRegex(LOC[key], r"100#!.* for defense and 5 more for each member past the third, #negative_value 75#! for trade.* 50#! for consultation")
         self.assertIn("takes another 25 ", LOC["te_io_page_charter_tt"])
         refuse = block(EFFECTS, "te_io_refuse")
@@ -190,9 +197,10 @@ class WordsTest(unittest.TestCase):
         return {int(c) for c in re.findall(rf"var:{var} \??= (\d+)", block(CUSTOM, name))}
 
     def test_every_name_the_script_can_pick_has_words(self):
-        """te_io_name_pick: the region, 6 for the Arab League, 7 and 8 by circle, 10 in general."""
+        """te_io_name_pick: the region, 6 for the Arab League, 7 and 8 by circle, 10 in general. From 901
+        on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in (1, 2, 3) for rg in range(1, 6)} | {100 * k + 10 for k in (1, 2, 3)}
-        want |= {306, 307, 308}
+        want |= {306, 307, 308} | set(range(901, 908))
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -388,6 +396,60 @@ class FoundingTest(unittest.TestCase):
         text = code("common/scripted_effects/te_io_effects.txt")
         self.assertRegex(block(text, "te_io_activate"), r"te_io_stance >= 0\s*\}\s*te_io_join = yes")
         self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
+
+
+class StartDateOrganizationsTest(unittest.TestCase):
+    """What a companion mod may set on an organization its start date has (te_io_l, te_io_sp, te_io_hy). Nothing here sets
+    one, and every reader tests first, so one founded in play is as it was."""
+    SET_BY_A_START = ("te_io_l", "te_io_sp", "te_io_hy")
+
+    def test_nothing_in_this_mod_sets_them(self):
+        everything = EFFECTS + EVENTS + SGUIS + ON_ACTIONS
+        for name in self.SET_BY_A_START:
+            self.assertNotRegex(everything, rf"set_variable = \{{ name = {name} ", name)
+        self.assertNotRegex(everything, r"add_to_variable_list = \{ name = te_io_l ")
+        self.assertNotRegex(everything, r"te_io_pb value = 6")
+
+    def test_the_founding_members_are_written_only_with_a_date(self):
+        body = " ".join(block(EFFECTS, "te_io_activate").split())
+        self.assertIn("if = { limit = { has_variable = te_io_hy } every_in_list = { variable = te_io_m save_scope_as = te_io_c "
+                      "scope:te_io_o = { add_to_variable_list = { name = te_io_fm target = scope:te_io_c } } } }", body)
+        self.assertLess(body.index("clear_variable_list = te_io_w"), body.index("te_io_fm"))
+
+    def test_who_is_held_neither_leaves_nor_is_moved_against(self):
+        month = block(EFFECTS, "te_io_org_month")
+        self.assertEqual(month.count("te_io_held = no"), 3)  # both picks, and whoever an empty pick left in te_io_c
+        self.assertRegex(month, r"te_io_held = no\s+te_io_stance < 0")
+        move = block(EFFECTS, "te_io_ai_move")
+        self.assertRegex(move, r"te_io_held = no\s+te_io_st_rel <= -15\s*\}[^{]*any_in_list[^\n]*\s*\}\s*te_io_motion = \{ M = 4 \}")
+        self.assertNotIn("te_io_held", SGUIS)  # a player may leave, and may move to expel
+
+    def test_its_other_seats_do_not_count_against_one_it_is_held_to(self):
+        first = block(VALUES, "te_io_st_against").split("add = -40")[0]
+        self.assertIn("te_io_held = no", first)
+
+    def test_a_price_of_its_own_is_the_same_for_all(self):
+        price = " ".join(block(VALUES, "te_io_price").split())
+        self.assertTrue(price.endswith("multiply = 2 } if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
+                                       "value = scope:te_io_o.var:te_io_sp }"), price)
+
+    def test_a_named_list_is_whom_it_is_for(self):
+        fits = " ".join(block(TRIGGERS, "te_io_fits").split())
+        self.assertIn("limit = { scope:te_io_o.var:te_io_b = 6 }", fits)
+        self.assertIn("has_variable_list = te_io_l is_target_in_variable_list = { name = te_io_l ", fits)
+        self.assertIn(6, {int(x) for x in re.findall(r"var:te_io_b = (\d)", block(CUSTOM, "te_io_for_t"))})
+
+    def test_a_member_is_not_asked_to_join_nor_told_at_the_start(self):
+        body = " ".join(block(EFFECTS, "te_io_activate").split())
+        self.assertIn("limit = { is_player = yes te_past_start_date = yes te_io_outsider = yes }", body)
+
+    def test_a_revolutions_winner_takes_both_places(self):
+        body = block(EFFECTS, "te_io_repair_after_civil_war")
+        for name in ("te_io_fm", "te_io_l"):
+            self.assertIn(f"te_io_heir = {{ L = {name} }}", body)
+
+    def test_who_leaves_is_no_founding_member_when_it_returns(self):
+        self.assertIn("remove_list_variable = { name = te_io_fm target = scope:te_io_c }", block(EFFECTS, "te_io_part"))
 
 
 class EventsTest(unittest.TestCase):

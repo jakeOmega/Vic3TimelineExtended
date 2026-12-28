@@ -112,3 +112,10 @@ te_society_changes_are_news = {
 te_may_be_given_leadership = {
 	NOT = { has_role = character_role_te_amer46_senator }
 }
+
+# Any scope. Does the campaign start with international organizations (docs/systems/mod_systems/organizations.md)? A yes
+# runs that system whatever its game rule says. NATO, the Commonwealth and the Coal and Steel Community are built here
+# without it, so it is the player's choice, as in the main mod.
+te_start_runs_organizations = {
+	always = no
+}
