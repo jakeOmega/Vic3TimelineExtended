@@ -1,0 +1,14 @@
+﻿# When the Theme menu's Country Dynamic shows each era theme (common/themes/te_era_themes.txt).
+# Country scope: the player's country. The latest era reached wins, by weight.
+
+te_theme_midcentury_trigger = {
+	has_technology_researched = television_broadcasting
+}
+
+te_theme_modern_trigger = {
+	has_technology_researched = world_wide_web
+}
+
+te_theme_future_trigger = {
+	has_technology_researched = humanoid_robotics
+}

@@ -3,7 +3,9 @@
 # docs/systems/mod_systems/era_themes.md. Images: scripts/image_pipeline/gen_era_themes.py.
 #
 # Field names follow vanilla's 00_themes.txt; its themes.md is out of date.
-# No dynamic_weight yet, so "Country Dynamic" never picks one of these.
+# dynamic_weight is what "Country Dynamic" goes by: the highest weight in a category wins.
+# Vanilla's country themes reach 250, so an era theme beats them all, and each era the one before.
+# Which technology opens each era: common/scripted_triggers/te_theme_triggers.txt.
 
 ########## MID-CENTURY ##########
 gui_skin_te_midcentury = {
@@ -11,6 +13,17 @@ gui_skin_te_midcentury = {
 	bulk_selection_group = "te_midcentury"
 
 	ui_skin = "te_midcentury"
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_midcentury_trigger = yes
+			}
+			add = 1000
+		}
+	}
 }
 
 papermap_te_midcentury = {
@@ -28,6 +41,17 @@ papermap_te_midcentury = {
 		pdxmesh = "papermap_extension_bottom_te_midcentury_mesh"
 		locator = "papermap_extension_bottom_locator"
 	}
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_midcentury_trigger = yes
+			}
+			add = 1000
+		}
+	}
 }
 
 table_te_midcentury = {
@@ -43,6 +67,17 @@ table_te_midcentury = {
 		pdxmesh = "papermap_table_bottom_te_midcentury_mesh"
 		locator = "papermap_table_bottom_locator"
 	}
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_midcentury_trigger = yes
+			}
+			add = 1000
+		}
+	}
 }
 
 ########## MODERN ##########
@@ -51,6 +86,17 @@ gui_skin_te_modern = {
 	bulk_selection_group = "te_modern"
 
 	ui_skin = "te_modern"
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_modern_trigger = yes
+			}
+			add = 2000
+		}
+	}
 }
 
 papermap_te_modern = {
@@ -68,6 +114,17 @@ papermap_te_modern = {
 		pdxmesh = "papermap_extension_bottom_te_modern_mesh"
 		locator = "papermap_extension_bottom_locator"
 	}
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_modern_trigger = yes
+			}
+			add = 2000
+		}
+	}
 }
 
 table_te_modern = {
@@ -83,6 +140,17 @@ table_te_modern = {
 		pdxmesh = "papermap_table_bottom_te_modern_mesh"
 		locator = "papermap_table_bottom_locator"
 	}
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_modern_trigger = yes
+			}
+			add = 2000
+		}
+	}
 }
 
 ########## FUTURE ##########
@@ -91,6 +159,17 @@ gui_skin_te_future = {
 	bulk_selection_group = "te_future"
 
 	ui_skin = "te_future"
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_future_trigger = yes
+			}
+			add = 3000
+		}
+	}
 }
 
 papermap_te_future = {
@@ -108,6 +187,17 @@ papermap_te_future = {
 		pdxmesh = "papermap_extension_bottom_te_future_mesh"
 		locator = "papermap_extension_bottom_locator"
 	}
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_future_trigger = yes
+			}
+			add = 3000
+		}
+	}
 }
 
 table_te_future = {
@@ -122,5 +212,16 @@ table_te_future = {
 	map_object = {
 		pdxmesh = "papermap_table_bottom_te_future_mesh"
 		locator = "papermap_table_bottom_locator"
+	}
+
+	dynamic_weight = {
+		value = 0
+
+		if = {
+			limit = {
+				te_theme_future_trigger = yes
+			}
+			add = 3000
+		}
 	}
 }

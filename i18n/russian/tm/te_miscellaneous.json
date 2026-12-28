@@ -5480,24 +5480,24 @@
   "ru": "Будущее"
  },
  "THEME_BULK_GROUP_te_future_DESC": {
-  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
-  "ru": "Тёмные стеклянные панели, ночное море и чёрный стол — с двадцать первого века"
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $humanoid_robotics$.",
+  "ru": "Тёмные стеклянные панели, ночное море и чёрный стол — с двадцать первого века. Вариант «$THEME_BULK_GROUP_DYNAMIC$» включает эту тему, когда наша страна изучит технологию «$humanoid_robotics$»."
  },
  "THEME_BULK_GROUP_te_midcentury": {
   "en": "Mid-Century",
   "ru": "Середина века"
  },
  "THEME_BULK_GROUP_te_midcentury_DESC": {
-  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
-  "ru": "Эмалевые панели с латунной окантовкой, море из атласа и тиковый стол — для середины двадцатого века"
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $television_broadcasting$.",
+  "ru": "Эмалевые панели с латунной окантовкой, море из атласа и тиковый стол — для середины двадцатого века. Вариант «$THEME_BULK_GROUP_DYNAMIC$» включает эту тему, когда наша страна изучит технологию «$television_broadcasting$»."
  },
  "THEME_BULK_GROUP_te_modern": {
   "en": "Modern",
   "ru": "Современность"
  },
  "THEME_BULK_GROUP_te_modern_DESC": {
-  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
-  "ru": "Сланцевые панели, простая морская карта и тёмный стол — с конца двадцатого века"
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $world_wide_web$.",
+  "ru": "Сланцевые панели, простая морская карта и тёмный стол — с конца двадцатого века. Вариант «$THEME_BULK_GROUP_DYNAMIC$» включает эту тему, когда наша страна изучит технологию «$world_wide_web$»."
  },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",

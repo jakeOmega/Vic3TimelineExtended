@@ -5492,24 +5492,24 @@
   "de": "Zukunft"
  },
  "THEME_BULK_GROUP_te_future_DESC": {
-  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
-  "de": "Dunkle Glasflächen, ein nächtliches Meer und ein schwarzer Schreibtisch, ab dem 21. Jahrhundert"
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $humanoid_robotics$.",
+  "de": "Dunkle Glasflächen, ein nächtliches Meer und ein schwarzer Schreibtisch, ab dem 21. Jahrhundert. „$THEME_BULK_GROUP_DYNAMIC$“ wechselt zu diesem Thema, sobald unser Land $humanoid_robotics$ erforscht hat."
  },
  "THEME_BULK_GROUP_te_midcentury": {
   "en": "Mid-Century",
   "de": "Jahrhundertmitte"
  },
  "THEME_BULK_GROUP_te_midcentury_DESC": {
-  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
-  "de": "Emailtafeln mit Messingkanten, ein Atlasmeer und ein Schreibtisch aus Teakholz, für die Mitte des 20. Jahrhunderts"
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $television_broadcasting$.",
+  "de": "Emailtafeln mit Messingkanten, ein Atlasmeer und ein Schreibtisch aus Teakholz, für die Mitte des 20. Jahrhunderts. „$THEME_BULK_GROUP_DYNAMIC$“ wechselt zu diesem Thema, sobald unser Land $television_broadcasting$ erforscht hat."
  },
  "THEME_BULK_GROUP_te_modern": {
   "en": "Modern",
   "de": "Moderne"
  },
  "THEME_BULK_GROUP_te_modern_DESC": {
-  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
-  "de": "Schiefergraue Tafeln, eine schlichte Seekarte und ein dunkler Schreibtisch, ab dem späten 20. Jahrhundert"
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $world_wide_web$.",
+  "de": "Schiefergraue Tafeln, eine schlichte Seekarte und ein dunkler Schreibtisch, ab dem späten 20. Jahrhundert. „$THEME_BULK_GROUP_DYNAMIC$“ wechselt zu diesem Thema, sobald unser Land $world_wide_web$ erforscht hat."
  },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",

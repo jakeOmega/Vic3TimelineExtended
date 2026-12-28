@@ -320,14 +320,18 @@ the mod.
 The game's Theme menu has three entries from the mod. Each changes the panels
 and buttons, the paper map's sea and the table:
 
-| Theme | Panels | Paper map | Table |
-|---|---|---|---|
-| Mid-Century | Deep green with brass edges | A pale atlas sea | Teak |
-| Modern | Flat slate | A plain blue sea | A dark desk |
-| Future | Dark glass with cut corners | A night sea | A black desk |
+| Theme | Panels | Paper map | Table | Country Dynamic shows it after |
+|---|---|---|---|---|
+| Mid-Century | Deep green with brass edges | A pale atlas sea | Teak | Television Broadcasting (era 7) |
+| Modern | Flat slate | A plain blue sea | A dark desk | World Wide Web (era 9) |
+| Future | Dark glass with cut corners | A night sea | A black desk | Humanoid Robotics (era 11) |
 
-Pick all three parts together or each one alone. A theme changes nothing but
-looks, and you can switch back at any time.
+With the menu on Country Dynamic, the look follows your country's own research:
+each theme takes over from the last, and from the base game's country themes,
+once you have the technology in the table. If the look doesn't change when the
+technology arrives, save and load the game. You can also pick all three parts
+together or each one alone, whatever you have researched, and your pick stays. A
+theme changes nothing but looks, and you can switch back at any time.
 
 The mod also adds loading screens from later times, from a 1950s car factory to
 a shipyard in orbit. They come up at random among the game's own, whatever the
