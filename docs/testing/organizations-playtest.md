@@ -80,3 +80,7 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 17. A save where a country already sits in two defense organizations (2026-12-28): after a month it still sits in both, and each costs it
     a quarter more than before. Over ten years the AI's second seats for one purpose stay few, and no country leaves and rejoins one
     again and again.
+18. A save whose organizations had charters (2026-12-28): after a month each shows Shared Authority at 25 or 50 where the charter was at
+    level 2 or 3, Attacking a Member still reads Lose the Seat, and members' authority hasn't jumped.
+19. Under Tariffs "Halved" and "None", a member with Protectionism: the highest rate in its market panel falls to 25% and then 0, and its
+    tariff income with it. One that leaves has its old rates back within a month.

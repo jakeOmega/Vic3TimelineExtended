@@ -77,7 +77,7 @@ class OrganizationsTest(unittest.TestCase):
 
     def test_the_motions_are_the_organizations_codes(self):
         io = jm.read("common/scripted_effects/te_io_effects.txt")
-        self.assertRegex(io, r"0 none, 1 admit, 2 deepen, 3 loosen, 4\n#\s+expel, 5 act against")
+        self.assertRegex(io, r"0 none, 1 admit, 2 and 3 no more \(the charter\), 4\n#\s+expel, 5 act against")
 
 
 if __name__ == "__main__":
