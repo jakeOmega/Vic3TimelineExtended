@@ -60,8 +60,8 @@ te_may_be_given_leadership = {
 	always = yes
 }
 
-# Any scope. Does the campaign start with international organizations (docs/systems/mod_systems/organizations.md)? A yes runs that
-# system whatever its game rule says. Not yet: NATO and the rest are treaties here until the organizations that stand for them are in.
+# Any scope. The campaign starts with international organizations (docs/organizations_method.md), so the main mod's system runs
+# whatever its game rule says.
 te_start_runs_organizations = {
-	always = no
+	always = yes
 }
