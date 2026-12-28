@@ -514,12 +514,12 @@ class Country:
         self.log.append(f"{self.year}: {verb} the {b.anchor} bloc ends")
 
     def floor_and_cap(self):
-        """te_rb_floor_check: a bloc under the floor (a share of the country's weight, or one state) at floor_checks
+        """te_rb_floor_check: a bloc under the floor (a share of the country's weight) at floor_checks
         refreshes running dissolves; past the cap (the country lost states), the weakest dissolves at once.
         Returns whether any ended."""
         ended = False
         for b in sorted(self.blocs.values(), key=lambda x: x.n):
-            under = b.weight < W("floor") * self.total_w or len(b.members) <= 1
+            under = b.weight < W("floor") * self.total_w
             b.floor_n = b.floor_n + 1 if under else 0
             if b.floor_n >= W("floor_checks") and len(self.blocs) > 1:
                 self.end(b, 724)
