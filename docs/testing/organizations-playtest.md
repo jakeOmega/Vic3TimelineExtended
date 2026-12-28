@@ -75,3 +75,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     modifiers, at the strength the page shows for each.
 15. Names built from parts, above all with "Our Capital" and "Our Culture": the same in the list, on the page and in a notice, and
     unchanged once the founder's capital has moved.
+16. Under "With Overlord" (2026-12-28), a great power with subjects: within a month they are members without a vote, its influence cost has
+    risen by 20 for each and theirs hasn't, and all of them are out when it leaves. One freed meanwhile keeps its seat and pays for it.
