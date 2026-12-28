@@ -692,7 +692,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_caloris'), '(CFixedPoint)1' ) ) ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_caloris'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_caloris'), '(CFixedPoint)1' ) ) ) ) )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)1' ) )]"
@@ -770,7 +770,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_rachmaninoff'), '(CFixedPoint)1' ) ) ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_rachmaninoff'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_rachmaninoff'), '(CFixedPoint)1' ) ) ) ) )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)1' ) )]"
@@ -848,7 +848,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_maat_mons'), '(CFixedPoint)1' ) ) ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maat_mons'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_maat_mons'), '(CFixedPoint)1' ) ) ) ) )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)1' ) )]"
@@ -926,7 +926,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_maxwell_montes'), '(CFixedPoint)1' ) ) ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maxwell_montes'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'inner'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_maxwell_montes'), '(CFixedPoint)1' ) ) ) ) )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)1' ) )]"
@@ -2685,7 +2685,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'saturn'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_kraken_mare'), '(CFixedPoint)1' ) ) ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_kraken_mare'), '(CFixedPoint)1' ), Or( GetVariableSystem.HasValue('sr_ss_loc', 'saturn'), And( Not( GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists('sr_panel_solar_system_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_shown_kraken_mare'), '(CFixedPoint)1' ) ) ) ) )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)1' ) )]"
@@ -4523,7 +4523,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_caloris'), '(CFixedPoint)1' ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_caloris'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_caloris'), '(CFixedPoint)1' ) ) )]"
 			}
 			blockoverride "site_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
@@ -4628,7 +4628,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_rachmaninoff'), '(CFixedPoint)1' ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_rachmaninoff'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_rachmaninoff'), '(CFixedPoint)1' ) ) )]"
 			}
 			blockoverride "site_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
@@ -4733,7 +4733,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_maat_mons'), '(CFixedPoint)1' ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maat_mons'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_maat_mons'), '(CFixedPoint)1' ) ) )]"
 			}
 			blockoverride "site_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
@@ -4841,7 +4841,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_maxwell_montes'), '(CFixedPoint)1' ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maxwell_montes'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_maxwell_montes'), '(CFixedPoint)1' ) ) )]"
 			}
 			blockoverride "site_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
@@ -7260,7 +7260,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_kraken_mare'), '(CFixedPoint)1' ) ) )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_kraken_mare'), '(CFixedPoint)1' ), Or( GetVariableSystem.Exists('sr_panel_target_popup_all_open'), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_tp_shown_kraken_mare'), '(CFixedPoint)1' ) ) )]"
 			}
 			blockoverride "site_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
@@ -65373,7 +65373,7 @@ types sr_sites_generated_rows_types
 				te_sr_map_pip = {
 					blockoverride "pip_position" {
 						position = { 5 100 }
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_caloris'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "pip_target_visible" {
 						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_caloris'), '(CFixedPoint)2' )]"
@@ -65420,7 +65420,7 @@ types sr_sites_generated_rows_types
 				te_sr_map_pip = {
 					blockoverride "pip_position" {
 						position = { 25 100 }
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_rachmaninoff'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "pip_target_visible" {
 						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_rachmaninoff'), '(CFixedPoint)2' )]"
@@ -65467,7 +65467,7 @@ types sr_sites_generated_rows_types
 				te_sr_map_pip = {
 					blockoverride "pip_position" {
 						position = { 5 120 }
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maat_mons'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "pip_target_visible" {
 						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maat_mons'), '(CFixedPoint)2' )]"
@@ -65514,7 +65514,7 @@ types sr_sites_generated_rows_types
 				te_sr_map_pip = {
 					blockoverride "pip_position" {
 						position = { 25 120 }
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maxwell_montes'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "pip_target_visible" {
 						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maxwell_montes'), '(CFixedPoint)2' )]"
@@ -66627,7 +66627,7 @@ types sr_sites_generated_rows_types
 				te_sr_map_pip = {
 					blockoverride "pip_position" {
 						position = { 25 120 }
-						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_kraken_mare'), '(CFixedPoint)1' )]"
 					}
 					blockoverride "pip_target_visible" {
 						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_kraken_mare'), '(CFixedPoint)2' )]"
@@ -67717,7 +67717,7 @@ types sr_sites_generated_rows_types
 			te_sr_surface_pin = {
 				blockoverride "pin_place" {
 					position = { 904 146 }
-					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_caloris'), '(CFixedPoint)1' )]"
 				}
 				blockoverride "pin_picked_visible" {
 					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'caloris')]"
@@ -67768,7 +67768,7 @@ types sr_sites_generated_rows_types
 			te_sr_surface_pin = {
 				blockoverride "pin_place" {
 					position = { 623 156 }
-					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_rachmaninoff'), '(CFixedPoint)1' )]"
 				}
 				blockoverride "pin_picked_visible" {
 					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'rachmaninoff')]"
@@ -67880,7 +67880,7 @@ types sr_sites_generated_rows_types
 			te_sr_surface_pin = {
 				blockoverride "pin_place" {
 					position = { 29 229 }
-					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maat_mons'), '(CFixedPoint)1' )]"
 				}
 				blockoverride "pin_picked_visible" {
 					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'maat_mons')]"
@@ -67931,7 +67931,7 @@ types sr_sites_generated_rows_types
 			te_sr_surface_pin = {
 				blockoverride "pin_place" {
 					position = { 479 56 }
-					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maxwell_montes'), '(CFixedPoint)1' )]"
 				}
 				blockoverride "pin_picked_visible" {
 					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'maxwell_montes')]"
@@ -68304,7 +68304,7 @@ types sr_sites_generated_rows_types
 			te_sr_surface_pin = {
 				blockoverride "pin_place" {
 					position = { 123 49 }
-					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_kraken_mare'), '(CFixedPoint)1' )]"
 				}
 				blockoverride "pin_picked_visible" {
 					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'kraken_mare')]"
@@ -69142,7 +69142,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'caloris') )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_caloris'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'caloris') )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)1' ) )]"
@@ -69251,7 +69251,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'rachmaninoff') )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_rachmaninoff'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'rachmaninoff') )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)1' ) )]"
@@ -69472,7 +69472,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'maat_mons') )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maat_mons'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'maat_mons') )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)1' ) )]"
@@ -69584,7 +69584,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'maxwell_montes') )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_maxwell_montes'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'maxwell_montes') )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)1' ) )]"
@@ -70383,7 +70383,7 @@ types sr_sites_generated_rows_types
 
 		te_sr_site_row = {
 			blockoverride "site_visible" {
-				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'kraken_mare') )]"
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_drawn_kraken_mare'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'kraken_mare') )]"
 			}
 			blockoverride "site_open" {
 				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)1' ) )]"

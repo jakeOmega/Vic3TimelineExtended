@@ -1,0 +1,52 @@
+﻿# Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md). The first
+# five are declared on je_te_superpowers, which scales them.
+
+# One of the two, by Strain
+te_spr_footing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_leverage_generation_mult = 0.2
+	country_military_goods_cost_mult = 0.25
+	country_influence_mult = -0.1
+}
+# One of the two, while Strain is under 40
+te_spr_dividend = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_infamy_decay_mult = 0.2
+	country_legitimacy_base_add = 10
+}
+# One of the two, by the non-aligned people who stand closer to it
+te_spr_following = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+}
+# A non-aligned country
+te_spr_vow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_resistance_mult = 0.5
+}
+# A non-aligned country, by its Weight
+te_spr_courted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+	country_tech_spread_mult = 0.2
+}
+# It gave the stance up
+te_spr_went_over = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
+# te_spr.4: it wouldn't be leaned on
+te_spr_stood_firm = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+# te_spr.5
+te_spr_outlasted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+}
+te_spr_settled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+}

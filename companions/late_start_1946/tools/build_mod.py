@@ -8,6 +8,10 @@ English has changed since (i18n/README.md). Nothing it writes is committed: run 
 Usage, from anywhere in the repository:
     python3 companions/late_start_1946/tools/build_mod.py OUT          # OUT becomes the mod folder
     python3 companions/late_start_1946/tools/build_mod.py --tar FILE   # a .tar.gz holding late_start_1946/
+    python3 companions/late_start_1946/tools/build_mod.py OUT --into FOLDER   # what deploy.sh runs, see below
+
+scripts/deploy.sh ships this mod too: it writes OUT in build/ and copies that to FOLDER, beside the main mod's folder.
+With --into, a FOLDER that holds something else is refused before anything is written.
 
 An OUT that already holds this mod is brought up to date, and files that are gone from the source are removed from it.
 Any other folder that isn't empty is refused.
@@ -30,6 +34,7 @@ import gen_non_english_loc as loc  # noqa: E402
 
 SHIPPED = (".metadata", "common", "events", "localization")
 METADATA = os.path.join(".metadata", "metadata.json")
+THUMBNAIL = "thumbnail.png"  # the main mod's, with a ribbon
 
 
 class BuildError(ValueError):
@@ -60,10 +65,15 @@ def load_overlays() -> dict:
         return loc.load_overlays()
 
 
-def build(out: str) -> int:
-    """Make `out` the mod folder. Returns how many files it holds."""
+def check_ours(out: str) -> None:
+    """Refuse a folder that holds something other than this mod."""
     if os.path.isdir(out) and os.listdir(out) and _name(out) != _name(MOD):
         raise BuildError(f"{out} is not empty and holds something other than this mod")
+
+
+def build(out: str) -> int:
+    """Make `out` the mod folder. Returns how many files it holds."""
+    check_ours(out)
     planned = set()
     for top in SHIPPED:
         for rel in _files(os.path.join(MOD, top)):
@@ -72,6 +82,8 @@ def build(out: str) -> int:
             os.makedirs(os.path.dirname(target), exist_ok=True)
             shutil.copy2(os.path.join(MOD, rel), target)
             planned.add(rel)
+    shutil.copy2(os.path.join(MOD, THUMBNAIL), os.path.join(out, THUMBNAIL))
+    planned.add(THUMBNAIL)
     english = os.path.join(MOD, "localization", "english")
     loc.build(english_dir=english, out_dir=os.path.join(out, "localization"), overlays=load_overlays())
     for rel in loc.iter_english_files(english):
@@ -87,8 +99,11 @@ def main(argv: list[str] | None = None) -> int:
     where = parser.add_mutually_exclusive_group(required=True)
     where.add_argument("out", nargs="?", help="the mod folder to write")
     where.add_argument("--tar", metavar="FILE", help="write a .tar.gz instead")
+    parser.add_argument("--into", metavar="FOLDER", help="where OUT is copied next: refuse if it isn't this mod's")
     args = parser.parse_args(argv)
     try:
+        if args.into:
+            check_ours(args.into)
         if args.tar:
             with tempfile.TemporaryDirectory() as folder:
                 staged = os.path.join(folder, "late_start_1946")

@@ -740,6 +740,12 @@ gw_aerosol_count_goal_effect = {
 		gw_aerosol_add_to_goal_effect = { N = 5 }
 		gw_aerosol_add_to_goal_effect = { N = 6 }
 	}
+	# A save from while the switch was on: the goal goes, and a wind-down with it,
+	# since the AI never cancels the policy in the middle of one.
+	else_if = {
+		limit = { has_variable = gw_aerosol_goal }
+		gw_aerosol_clear_goal_effect = yes
+	}
 }
 
 gw_aerosol_add_to_goal_effect = {
@@ -914,7 +920,11 @@ gw_aerosol_events_year_effect = {
 			gw_policy_aerosol_injection_active = yes
 			gw_aerosol_own_effort > 0
 		}
-		order_by = gdp
+		# What it flies: capacity follows GDP, and the effort is the share aloft
+		order_by = {
+			value = gdp
+			multiply = gw_aerosol_own_effort
+		}
 		max = 1
 		save_scope_as = gw_haze_flier
 	}
@@ -1093,11 +1103,10 @@ gw_aerosol_clear_effort_effect = {
 # ---- The World Climate entry (je_world_climate.txt, #1448) -----------------
 
 # The entry's monthly pulse (scope:journal_entry is the entry). Involves any
-# country should_be_involved missed: whether the engine re-checks it for a
-# country created after activation (a revolution's winner, a release, a
-# formable) is unprobed, and the entry is what carries Climate Warming to a
-# country. Vanilla je_global_test's fallback. Logs the first country it adds
-# once a game, the answer to that question (vanilla-1-15-playtest.md).
+# country should_be_involved missed. The engine doesn't re-check it for a country
+# created after activation: Pakistan, made in June 1947 in a 1946 start, was
+# involved only by this pulse, on July 1 (2026-12-25). The entry is what carries
+# Climate Warming to a country, so this stays. Vanilla je_global_test's fallback.
 gw_world_climate_involve_missing_effect = {
 	every_country = {
 		limit = {
@@ -1106,11 +1115,6 @@ gw_world_climate_involve_missing_effect = {
 		save_temporary_scope_as = gw_wc_missing
 		scope:journal_entry = {
 			add_involved_country = scope:gw_wc_missing
-		}
-		if = {
-			limit = { NOT = { has_global_variable = gw_wc_fallback_logged } }
-			set_global_variable = gw_wc_fallback_logged
-			debug_log = "TE_GW_WORLD fallback_involved country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString] (should_be_involved had not involved it: the engine doesn't re-check it for a country created after activation, or is_involved_in_journal_entry misreads a contextless entry; see TE_SELF_CHECK gw_world_climate)"
 		}
 	}
 }

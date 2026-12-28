@@ -159,7 +159,10 @@ te_lum_stand_hawk = {
 		has_ideology = ideology:ideology_jingoist_leader
 		has_ideology = ideology:ideology_fascist
 	}
-	owner ?= { nuclear_program_has_programme = yes }
+	owner ?= {
+		nuclear_program_has_programme = yes
+		NOT = { nd_is_armed = yes }
+	}
 }
 
 # A nationalism that would shut others out, and a movement to lend their name to.

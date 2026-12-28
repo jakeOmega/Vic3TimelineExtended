@@ -19,7 +19,9 @@
 # which reads the owner's ruler with no check (vanilla_known_bugs.md,
 # 01_additional_interactions.txt:1007); a country with no ruler would log it
 # against this file. test_women_in_office_interactions.py takes the MOD lines
-# out and requires vanilla's entry. Re-diff on every Vic3 patch
+# out and requires vanilla's entry. The third MOD line, in Grant Leadership's
+# `potential`, lets a companion mod keep somebody from being offered it
+# (te_start_date_triggers.txt). Re-diff on every Vic3 patch
 # (docs/guides/vanilla_patch_runbook.md sweeps every REPLACE target).
 
 REPLACE:grant_command_to_ruler = {
@@ -86,6 +88,7 @@ REPLACE:grant_leadership_to_agitator = {
 	potential = {
 		has_dlc_feature = agitators
 		has_role_of_type = agitator
+		te_may_be_given_leadership = yes	# MOD: a companion mod's say
 		exists = owner
 		owner ?= scope:actor
 	}

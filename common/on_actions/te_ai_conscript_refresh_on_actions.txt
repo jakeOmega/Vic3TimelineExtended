@@ -15,7 +15,7 @@ te_ai_conscript_refresh_on_action = {
 	}
 }
 
-# TEMPORARY: TE_SELF_CHECK ai_conscript_refresh's verdict, three months after the first clear
+# TEMPORARY: TE_SELF_CHECK ai_conscript_refresh's verdict, three months after each sampled clear
 # (te_ai_conscript_refresh_effects.txt says what each line means).
 on_monthly_pulse = {
 	on_actions = {
@@ -25,8 +25,8 @@ on_monthly_pulse = {
 
 te_ai_conscript_refresh_selfcheck = {
 	trigger = {
-		has_global_variable = te_ai_conscript_sc_state
-		NOT = { has_global_variable = te_ai_conscript_sc_done }
+		has_global_variable = te_ai_conscript_sc_state_v2
+		NOT = { has_global_variable = te_ai_conscript_sc_done_v2 }
 	}
 	effect = {
 		change_global_variable = { name = te_ai_conscript_sc_months add = 1 }

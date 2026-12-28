@@ -226,6 +226,18 @@ je_world_war = {
 					any_rival_country = { ww_brink_rival_qualifies = yes }
 				}
 			}
+			# The only opposed rival is the other superpower, and we are in a détente
+			# (superpower_rivalry.md, behind its switch)
+			triggered_desc = {
+				desc = je_world_war_brink_rival_detente
+				trigger = {
+					ww_brink_list_shown = yes
+					any_rival_country = {
+						te_spr_detente_with = { TARGET = ROOT }
+						ROOT = { country_has_opposed_ideology = { TARGET = prev } }
+					}
+				}
+			}
 			# An opposed great-power rival exists, but none holds the entry (it
 			# lacks the technology) or is free of a world war's peace.
 			triggered_desc = {

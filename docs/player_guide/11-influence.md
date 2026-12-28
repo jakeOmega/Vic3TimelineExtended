@@ -159,7 +159,9 @@ point each year while the leading power speaks it, up to 30, and each point
 adds 0.01 to the Reach of every power that speaks it, everywhere. A new leader
 that speaks the same language inherits it. Under a leader of another language
 it loses half a point a year, and at zero the new leader's language takes its
-place. Hover the Benchmark icon for your benchmark power, its share and its
+place. The Cultural Hegemony tab names the language under Top Cultural Powers,
+with its strength and its pace, and the Spread the Language act changes that
+pace. Hover the Benchmark icon for your benchmark power, its share and its
 Reach into your country.
 
 Tier V of the Education
@@ -256,7 +258,9 @@ You choose what your country is known for, from eighteen fields. The
 Specialties section shows your six slots as tiles. Every country has one slot,
 and Film, Mass Media, Television,
 Wireless Internet and Social Media each open one more; a slot still locked
-shows its technology's icon, dimmed.
+shows its technology's icon, dimmed. While an open slot is empty, a green Empty
+Specialty Slot alert shows at the top of the screen, and a click on it opens the
+list to choose from.
 
 Each specialty has one world **Prize** of raw cultural pull, worth 3% of the
 world's raw pull before specialties. The countries that chose the specialty
@@ -316,25 +320,52 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 | Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence, +10% software output, +1 Soft Power a month |
 | Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
 
-Six specialties have other forms, with other names and bonuses. You have
+Every specialty but Martial has other forms, with other names and bonuses. You have
 a form from the day you meet its condition, and return to the ordinary one if
-you stop meeting it. Its slot, prize and establishment stay the same.
+you stop meeting it. Its slot, prize and establishment stay the same. The
+specialty's tooltip lists what each form still needs; hover over a form's name
+there to see its bonuses.
 
 | Form | Specialty | Condition | At full Fit, in place of the ordinary bonuses |
 |---|---|---|---|
-| The Wine Country | Cuisine | A company of yours makes Champagne, Port Wine or Sherry, or you make the most wine in the world | +30% wine output, +10% output of tourism and groceries |
-| The Tea Ceremony | Cuisine | A company of yours makes Assam or China Tea, or you have a Chinese, Japanese or Korean heritage and are among the three largest tea makers | +25% tea output, +10% output of tourism and porcelain, +5% loyalists from legitimacy |
+| The Wine Country | Cuisine | A company of yours makes Champagne, Port Wine or Sherry, or you make the most wine in the world | +30% wine output, +10% output of tourism and groceries, +1 Soft Power a month |
+| The Tea Ceremony | Cuisine | A company of yours makes Assam or China Tea, or you have a Chinese, Japanese or Korean heritage and are among the three largest tea makers | +40% tea output, +10% output of tourism and porcelain, +5% loyalists from legitimacy |
 | The Coffeehouse | Cuisine | Your capital is in Austria, Eastern Thrace or Lower Egypt, under Right of Assembly or Protected Speech | +25% coffee output, +10% tourism output, +5% society research speed |
-| The Spice Table | Cuisine | A Sanskrit or Arabic heritage, and you are among the three largest grocery makers | +25% grocery output, +10% output of tea and coffee, +5% mass migration attraction |
+| The Spice Table | Cuisine | A Sanskrit or Arabic heritage, and you are among the three largest grocery makers | +25% grocery output, +10% output of tea and coffee, +5% migration attraction |
 | The Classical Revival | Language | Your language reform revived a classical language | +15% assimilation, +1 Soft Power a month |
 | The New Tongue | Language | Your language reform adopted a constructed language | +10% assimilation, +25% assimilation across heritages, +10% improve-relations speed |
-| The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% conversion, +5% influence, +25% improve-relations speed |
-| Keeper of the Holy Places | Faith | A Muslim state religion, and you hold Hedjaz | +10% loyalists from legitimacy, +10% conversion, +15% tourism output |
-| A New Revelation | Faith | You founded your state religion | +50% conversion |
+| The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% influence, +5 legitimacy, +1 Soft Power a month |
+| Keeper of the Holy Places | Faith | A Muslim state religion, and you hold Hedjaz | +25% tourism output, +10% loyalists from legitimacy, +10% conversion |
+| A New Revelation | Faith | You founded your state religion | +50% conversion, +5 acceptance for pops of the state religion |
 | Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
-| Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +6% prestige, +15% luxury clothes output |
-| The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +3% prestige, +1 Soft Power a month, +1 Intelligentsia approval |
-| Carnival Republic | Music | Right of Assembly or Protected Speech, and 20% of your arts and tourism buildings are in Rio de Janeiro, Louisiana or Venetia | +15% tourism output, +5% loyalists from legitimacy |
+| Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +4% prestige, +30% luxury clothes output |
+| The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +5% services output, +10% fine art output, +1 Soft Power a month |
+| Carnival Republic | Music | Right of Assembly or Protected Speech, and 20% of your arts and tourism buildings are in Rio de Janeiro, Louisiana or Venetia | +25% tourism output, +10% mass migration attraction, +5% loyalists from legitimacy |
+| Treasures of the Ancients\* | Art | The most ancient monuments (built by the year 500) in your incorporated states, at least three | +15% tourism output, +10% improve-relations speed, +1 Soft Power a month |
+| The Pilgrim Road | Tourism | You hold the holy place of your state religion (listed below) | +15% tourism output, +25% conversion, +10% loyalists from legitimacy |
+| Discreet Banking\* | Finance | Fewer than 15 million people, no power bloc, no war started or joined for thirty years, and the most financial districts of all such countries | +15% investment pool efficiency, -15% infamy generation |
+| The Free Port\* | Commerce | Free Trade, fewer than 10 million people, and the most trade centers of all such countries | +20% trade advantage, +10% trade capacity |
+| Heroes of Labor\* | Industry | Command Economy or Cooperative Ownership, and the most steel made of all such countries | +10% heavy industry throughput, +5% loyalists from legitimacy |
+| Beacon of Liberty | Ideology | A republic with Universal Suffrage where the Statue of Liberty stands | +15% mass migration attraction, +5% influence |
+| Land of Opportunity\* | Prosperity | No Migration Controls and Homesteading, and the most people gained by migration of all such countries. Needs the Demographics census | +20% mass migration attraction, +10% assimilation, -5% authority |
+| Hosts of the Games\* | Sport | You have hosted the most Olympic Games and World Cups together, at least three | +15% tourism output, -5% radicals from legitimacy, +1 Soft Power a month |
+| The Happiest Place on Earth | Cinema | Disney World stands in your country | +25% tourism output, +10% arts throughput |
+| Home of the Console | Digital Culture | Nintendo or Sony is yours and prosperous, and you are among the five largest software makers | +30% software output, +1 Soft Power a month |
+| The Cosmonaut's Smile | Space | Command Economy, the first country in orbit, and one more Space Race first | +10% loyalists from legitimacy, +10% Space Race progress, +1 Soft Power a month |
+| The Fast Food Empire\* | Cuisine | Pop Culture, Laissez-Faire or Free Trade, a prosperous company that makes groceries, and the most groceries made of all such countries | +20% grocery output, +5% services output, +10% leverage generation |
+| The Porcelain Road\* | Fashion | A company of yours makes Canton Porcelain, Meissen Porcelain or Satsuma Ware, and you make the most porcelain of all such countries | +30% porcelain output, +10% trade advantage |
+| Songs of the Diaspora\* | Music | Three African diaspora or Caribbean cultures at full acceptance, and the most people of those cultures of all such countries | +5% services output, +15% mass migration attraction, +10% tourism output |
+
+Only one country at a time has a form marked with \*. The yearly recount picks
+it, and it stays yours until you no longer meet the condition or a rival has at
+least 25% more at two recounts in a row. The specialty's tooltip names the
+holder. For Discreet Banking, being attacked does not end your years of peace.
+
+The holy places of the Pilgrim Road are Lazio (Catholic), Anhalt (Protestant),
+Eastern Thrace (Orthodox), Gonder (Oriental Orthodox), Hedjaz (Sunni), Baghdad
+(Shiite), Oman (Ibadi), Palestine (Jewish), Shanxi (Mahayana), Ceylon
+(Theravada), Lhasa (Gelugpa), Shandong (Confucian), Oudh (Hindu), Osaka
+(Shinto) and Punjab (Sikh). If a state is split, the largest part counts.
 
 A small country can declare one chosen specialty its **Signature**. Every other
 specialty leaves its slot, and the Signature's scale counts as at least 5% of
@@ -356,10 +387,12 @@ Art, Tourism and Digital Culture each add up to 1 while chosen as a
 specialty, by their Fit. A Signature doubles
 the income, and infamy above 25 halves it. Without the Ministry of Culture you
 earn half as much. The stock holds three years of income at the full rate, with
-or without the Ministry, and at least 100. A full stock earns nothing, so spend it.
+or without the Ministry, and at least 100. A full stock earns nothing, so spend it:
+a yellow Soft Power Full alert shows at the top of the screen once the stock has
+no room for another month's income, and a click on it opens this section.
 
 Soft Power pays for acts. Each lasts five years, and you can run one of each
-at a time. Acts aimed at a country are launched from that country's
+at a time; the section shows the months left before you can begin it again. Acts aimed at a country are launched from that country's
 diplomatic actions; their cost is the base below divided by your Reach into
 the target (a shared language makes them much cheaper), and 25% less where
 you have a Cultural Institute.
@@ -372,10 +405,25 @@ you have a Cultural Institute.
 | Scholarships | A country | 150 | Technology spreads 10% faster to it; you gain 5% mass migration attraction and 2% innovation. |
 | Court a Bloc Member | A country outside your power bloc | 200 | Your bloc gains 100 leverage over it, and you generate 10% more leverage. You must lead a bloc. |
 | Cultural Renaissance | Yourself | 250 | The Foreign Cultural Benchmark costs half the legitimacy, and Establishment in your specialties rises twice as fast. |
-| Rehabilitation | Yourself | 300 | 10% of your infamy goes at once, and infamy decays 25% faster. Not while at war. |
+| Rehabilitation | Yourself | 300 | Up to 10 infamy goes at once, and infamy decays 25% faster. Not while at war. |
 | Rally the Assembly | Yourself | 150 | Your lobbying at the United Nations is 30% more effective. Needs the United Nations rule. |
+| Spread the Language | The world | 250 | The [Lingua Franca](#legitimacy-pressure-on-trailing-countries) you speak gains another point a year while the leading power speaks it too, and stops weakening while it doesn't. If you speak the leading power's language and the world still speaks another, the old one fades twice as fast. |
+| National Conversation | Yourself | 200 | The law you are enacting gains 5% enactment success, and 3% more for each other country among the five leading cultural powers that already has it. Ends with that enactment. |
+| Name a World Treasure | Yourself | 250 | The state with your finest monuments, of those not named yet, holds a World Treasure for good: 25% more tourism throughput and a lasting gain in cultural pull that grows with world culture. Whoever takes the state takes the treasure. The next waits ten years. |
+| World Campaign | The world | 250 | You campaign against colonialism, in defense of empire, to ban the bomb or for deterrence. See below. |
+| Institute as Cover | A country with your Cultural Institute | 100 | Your covert operations there are harder to detect (5 points) and a little cheaper to run. If one is caught, the institute closes, relations fall by 20 and you lose up to 200 Soft Power. |
+| Offer Mediation | A country at war, in a war you are not fighting | 200 | For up to two years, it and the most prestigious country at war with it each lose 0.5 war support a week. If they make peace in that time, you get 100 Soft Power back and 5% more prestige for five years. |
 | Bloc Cultural Festival | Your power bloc | 200 | Your bloc's mandate progress is 25% faster, and your capital draws 25% more migrants for two years. Any bloc member; another member's festival restarts the five years instead of adding to them. |
 | Cultural Accord | Your power bloc | 400 | Your bloc gains a mandate at once, while it holds fewer than 5. You must lead the bloc, and the next Accord waits ten years. |
+
+A **World Campaign** is as strong as your share of world culture, and campaigns
+add up: every country's counts, and the opposite cause subtracts. Against
+colonialism or for the empires, each 10 points of cultural share moves the
+monthly stability of every [colonial empire](12-decolonization.md#what-moves-colonial-stability)
+by 0.2, at most 0.75. On the bomb, each 10 points moves the target of the
+[nuclear taboo](14-nuclear.md#what-moves-the-nuclear-taboo) by 3, at most 10.
+You can serve one cause at a time, and the Soft Power section shows what all
+the campaigns together do now.
 
 A **Cultural Institute** is opened in another country and stands until you
 close it. Yours may carry a writer's name from your language, such as the Goethe
@@ -440,8 +488,9 @@ to a ruler who ended a war by agreement, gave up nuclear warheads or set a
 country free. The window shows the favorites, and Lobby the Jury there spends 100
 Soft Power on your best candidate.
 
-A winner's bonus doubles and you gain +5% prestige for four years, though other
-countries will want them more. If the winner is at odds with your government, for
+A luminary's bonus doubles when they win and you gain +5% prestige for four
+years, though other countries will want them more. A ruler who wins the Peace
+prize brings the same prestige for five years and loses 10 infamy. If the winner is at odds with your government, for
 example under Censorship, their speech also costs 10 legitimacy for four years.
 You can refuse the prize on their behalf to avoid that, which angers the
 Intelligentsia and drives the winner toward the border.
@@ -478,7 +527,10 @@ the cost, and stops once it loses first place or goes into default.
 Luminaries are named scientists, artists, stars and pioneers. Each scientist who lives in
 your country gives +5% Technology Research Speed, and each artist +5% throughput
 for arts buildings. Each star gives +3% Mass Migration Attraction and +3%
-Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years. While
+Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years.
+Each also has a trait for their field, with a smaller bonus for the country they
+live in: a chemist helps chemical plants, a physician lowers mortality, a poet
+speeds assimilation. While
 you fund a nuclear program, each physicist who isn't a pacifist or a humanitarian
 adds +5% to its progress, up to +10%. The Luminaries section of the Nation tab, in the Timeline
 Extended window, lists yours.
@@ -487,13 +539,17 @@ A new game starts with 25 real people of 1836, among them Michael Faraday, Fréd
 Chopin and Katsushika Hokusai. Later ones are invented.
 
 Scientists and artists appear more often in a country with many literate people. Universities bring
-scientists; arts academies and free speech bring artists. Each one you already
-have lowers the chance of the next by 25%.
+scientists; arts academies and free speech bring artists.
+
+A country has room for up to five of each kind, by its literate people: one at
+1 million, two at 5 million, three at 25 million, four at 100 million and five at
+250 million. Each one past that is 25% less likely to appear, and finds your
+country less attractive in their field.
 
 Stars are film stars, singers and athletes. They appear once you know Film
 (singers once you know Mass Media), more often in a large country where people
 live well, and more often still if Cinema, Music or Sport is among your
-specialties. They are counted apart from scientists and artists. An athlete
+specialties. They have the same room, counted apart from scientists and artists. An athlete
 retires after ten years, and while one lives with you, your bids for the Olympic
 Games and the World Cup weigh 10% more.
 
@@ -526,8 +582,8 @@ Now and then one speaks up in public. Pacifist and humanitarian scientists
 petition against a nuclear program, jingoists press for one, some lend their name
 to an ugly movement, and a banned writer may be read abroad. In wartime a star may offer to tour the
 front or refuse the draft, and an athlete may refuse to compete when you host the
-Games or the Cup and discriminate against their people. A pioneer whose fame has half faded asks you
-to pay for another attempt, which makes them famous again. How you answer moves
+Games or the Cup and discriminate against their people. A pioneer whose prestige bonus has half
+faded asks you to pay for another attempt, which brings it back to +5%. How you answer moves
 the program, the movement or the war, and changes how much the luminary wants to stay.
 
 ## The Covert Warfare journal entry

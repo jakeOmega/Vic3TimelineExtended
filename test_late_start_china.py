@@ -164,6 +164,12 @@ class ChinaTest(unittest.TestCase):
                     chance = tool.get(files.buttons[f"te_china_1946_{button}_button"], "ai_chance")
                     self.assertEqual(wanted, game.value(chance, me) > 0, (me, strain, button))
 
+    def test_every_modifier_of_the_war_goes_with_it(self):
+        on = block(self.script["effects"], self.script["effects"].index("\nte_china_1946_war_modifiers = {"))
+        off = block(self.script["effects"], self.script["effects"].index("\nte_china_1946_end = {"))
+        for name in re.findall(r"add_modifier = {\s*name = (\w+)", on):
+            self.assertIn(f"remove_modifier = {name}", off)
+
     def test_both_sides_exist_when_the_game_starts(self):
         owners = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "states").glob("*east_asia*"))
         for tag in ("CHI", "PCN"):

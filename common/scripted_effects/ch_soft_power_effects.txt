@@ -3,7 +3,7 @@
 # See common/script_values/ch_soft_power_values.txt. The acts aimed at a
 # country are diplomatic actions and keep their effects there
 # (common/diplomatic_actions/ch_soft_power_actions.txt); these are the monthly
-# income and the five acts on ourselves, which the panel and the AI share.
+# income and the acts on ourselves, which the panel and the AI share.
 # ============================================================================
 
 # Monthly, for every country whose journal entry stands; the monthly update that
@@ -43,10 +43,7 @@ ch_soft_power_monthly = {
 					ch_possible_soft_power_act = { ACT = rehabilitation }
 				}
 				ch_soft_power_act = { ACT = rehabilitation }
-				change_infamy = {
-					value = infamy
-					multiply = ch_rehabilitation_infamy_share
-				}
+				change_infamy = ch_rehabilitation_infamy_change
 				if = {
 					limit = { has_modifier = ch_rehabilitation }
 					remove_modifier = ch_rehabilitation
@@ -61,8 +58,98 @@ ch_soft_power_monthly = {
 				ch_soft_power_act = { ACT = renaissance }
 			}
 			else_if = {
+				limit = {
+					ch_possible_soft_power_act = { ACT = campaign }
+					ch_campaign_cause_open = { CAUSE = colonial }
+					NOT = { has_variable = gp_anti_colonial_stance }
+					OR = {
+						has_variable = gp_pro_colonial_stance
+						decol_holds_colonial_empire = yes
+					}
+				}
+				ch_soft_power_campaign = { CAUSE = 2 }
+			}
+			else_if = {
+				limit = {
+					ch_possible_soft_power_act = { ACT = campaign }
+					ch_campaign_cause_open = { CAUSE = colonial }
+					has_variable = gp_anti_colonial_stance
+				}
+				ch_soft_power_campaign = { CAUSE = 1 }
+			}
+			else_if = {
+				limit = { ch_possible_soft_power_act = { ACT = conversation } }
+				ch_soft_power_conversation = yes
+			}
+			else_if = {
+				limit = { ch_possible_soft_power_act = { ACT = treasure } }
+				ch_soft_power_treasure = yes
+			}
+			else_if = {
 				limit = { ch_possible_soft_power_act = { ACT = festival } }
 				ch_soft_power_festival = yes
+			}
+			else_if = {
+				limit = {
+					ch_possible_soft_power_act = { ACT = campaign }
+					ch_campaign_cause_open = { CAUSE = nuclear }
+				}
+				if = {
+					limit = { nd_is_armed = yes }
+					ch_soft_power_campaign = { CAUSE = 4 }
+				}
+				else = {
+					ch_soft_power_campaign = { CAUSE = 3 }
+				}
+			}
+			else_if = {
+				limit = { ch_possible_soft_power_act = { ACT = language } }
+				ch_soft_power_act = { ACT = language }
+			}
+		}
+		# Offer Mediation: has the war we stepped into ended? Belligerents that
+		# are gone, or a war we joined, end the mission with nothing.
+		if = {
+			limit = { has_variable = ch_mediation_foe }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = ch_act_mediation_target }
+						NOT = { exists = var:ch_mediation_foe }
+						NOT = { exists = var:ch_act_mediation_target }
+						has_war_with = var:ch_mediation_foe
+						has_war_with = var:ch_act_mediation_target
+					}
+				}
+				remove_variable = ch_mediation_foe
+			}
+			else_if = {
+				limit = {
+					var:ch_act_mediation_target = {
+						NOT = { has_war_with = PREV.var:ch_mediation_foe }
+					}
+				}
+				save_scope_as = ch_mediator
+				var:ch_act_mediation_target = { save_scope_as = ch_mediated_a }
+				var:ch_mediation_foe = { save_scope_as = ch_mediated_b }
+				every_country = {
+					limit = {
+						OR = {
+							this = scope:ch_mediated_a
+							this = scope:ch_mediated_b
+						}
+						has_variable = ch_mediated_with
+					}
+					remove_variable = ch_mediated_with
+				}
+				remove_variable = ch_mediation_foe
+				set_variable = { name = ch_soft_power value = ch_mediation_stock }
+				if = {
+					limit = { has_modifier = ch_peacemaker }
+					remove_modifier = ch_peacemaker
+				}
+				add_modifier = { name = ch_peacemaker years = 5 }
+				post_notification = ch_mediation_peace
 			}
 		}
 		# A bloc leader takes the Cultural Accord whenever it can: a mandate
@@ -77,8 +164,8 @@ ch_soft_power_monthly = {
 	}
 }
 
-# An act on ourselves: $ACT$ is renaissance, rehabilitation, rally, festival or
-# accord. Scope: country. It pays the cost and starts the act's clock; what Rehabilitation and
+# An act on ourselves: $ACT$ is renaissance, rehabilitation, rally, festival,
+# accord, language, conversation, treasure or campaign. Scope: country. It pays the cost and starts the act's clock; what Rehabilitation and
 # Rally the Assembly do at once is written at their two callers (the panel's
 # ch_soft_power_sgui and the AI above).
 ch_soft_power_act = {
@@ -86,6 +173,7 @@ ch_soft_power_act = {
 		text = ch_act_$ACT$_effect_tt
 		change_variable = { name = ch_soft_power subtract = ch_cost_$ACT$ }
 		set_variable = { name = ch_act_$ACT$ value = yes days = ch_act_days }
+		set_variable = { name = ch_act_$ACT$_ends value = ch_act_end_day days = ch_act_days }
 	}
 }
 
@@ -124,9 +212,122 @@ ch_soft_power_accord = {
 	ch_soft_power_act = { ACT = accord }
 	hidden_effect = {
 		set_variable = { name = ch_act_accord value = yes days = ch_act_accord_days }
+		set_variable = { name = ch_act_accord_ends value = ch_act_accord_end_day days = ch_act_accord_days }
 	}
 	custom_tooltip = {
 		text = ch_accord_grant_tt
 		power_bloc ?= { add_power_bloc_mandate = 1 }
+	}
+}
+
+# National Conversation (op 7), for the panel and the AI. Scope: country,
+# enacting a law. The modifier sits on that enactment alone and goes with it.
+# A literal a branch, as vanilla writes an enactment modifier's multiplier:
+# ch_conversation_base + ch_conversation_per_power for each leading cultural
+# power that already has the law.
+ch_soft_power_conversation = {
+	ch_soft_power_act = { ACT = conversation }
+	if = {
+		limit = { ch_conversation_powers >= 5 }
+		add_enactment_modifier = { name = ch_national_conversation multiplier = 20 }
+	}
+	else_if = {
+		limit = { ch_conversation_powers >= 4 }
+		add_enactment_modifier = { name = ch_national_conversation multiplier = 17 }
+	}
+	else_if = {
+		limit = { ch_conversation_powers >= 3 }
+		add_enactment_modifier = { name = ch_national_conversation multiplier = 14 }
+	}
+	else_if = {
+		limit = { ch_conversation_powers >= 2 }
+		add_enactment_modifier = { name = ch_national_conversation multiplier = 11 }
+	}
+	else_if = {
+		limit = { ch_conversation_powers >= 1 }
+		add_enactment_modifier = { name = ch_national_conversation multiplier = 8 }
+	}
+	else = {
+		add_enactment_modifier = { name = ch_national_conversation multiplier = 5 }
+	}
+}
+
+# Name a World Treasure (op 8), for the panel and the AI. Scope: country with a
+# monument not named yet. The mark is the state's modifier, for good, so a
+# conqueror takes the treasure with the state (cultural_pull_from_monuments).
+ch_soft_power_treasure = {
+	ch_soft_power_act = { ACT = treasure }
+	hidden_effect = {
+		set_variable = { name = ch_act_treasure value = yes days = ch_act_treasure_days }
+		set_variable = { name = ch_act_treasure_ends value = ch_act_treasure_end_day days = ch_act_treasure_days }
+	}
+	ordered_scope_state = {
+		limit = { ch_treasure_candidate = yes }
+		order_by = ch_treasure_weight
+		position = 0
+		add_modifier = { name = ch_world_treasure }
+	}
+}
+
+# World Campaign (ops 9 to 12), for the panel and the AI. Scope: country.
+# CAUSE: 1 against colonialism, 2 for the empires, 3 ban the bomb, 4 for
+# deterrence. One cause at a time: they share the act's clock.
+ch_soft_power_campaign = {
+	ch_soft_power_act = { ACT = campaign }
+	custom_tooltip = {
+		text = ch_campaign_cause_$CAUSE$_tt
+		set_variable = { name = ch_campaign_cause value = $CAUSE$ days = ch_act_days }
+	}
+}
+
+# Once a month for the world (ch_campaign_monthly_on_action): the campaigns of
+# every country, summed into the globals that the colonial stability bar, the
+# nuclear taboo and the lingua franca read. Scope: none.
+ch_campaign_monthly = {
+	set_global_variable = { name = ch_campaign_colonial value = 0 }
+	set_global_variable = { name = ch_campaign_nuclear value = 0 }
+	set_global_variable = { name = ch_campaign_colonial_n value = 0 }
+	set_global_variable = { name = ch_campaign_nuclear_n value = 0 }
+	set_global_variable = { name = ch_lf_campaigns value = 0 }
+	set_global_variable = { name = ch_lf_rival_campaigns value = 0 }
+	if = {
+		limit = { te_cultural_hegemony_on = yes }
+		every_country = {
+			limit = {
+				has_variable = ch_campaign_cause
+				has_variable = ch_total
+			}
+			if = {
+				limit = { var:ch_campaign_cause <= 2 }
+				change_global_variable = { name = ch_campaign_colonial_n add = 1 }
+				if = {
+					limit = { var:ch_campaign_cause = 1 }
+					change_global_variable = { name = ch_campaign_colonial add = var:ch_total }
+				}
+				else = {
+					change_global_variable = { name = ch_campaign_colonial subtract = var:ch_total }
+				}
+			}
+			else = {
+				change_global_variable = { name = ch_campaign_nuclear_n add = 1 }
+				if = {
+					limit = { var:ch_campaign_cause = 3 }
+					change_global_variable = { name = ch_campaign_nuclear add = var:ch_total }
+				}
+				else = {
+					change_global_variable = { name = ch_campaign_nuclear subtract = var:ch_total }
+				}
+			}
+		}
+		every_country = {
+			limit = { has_variable = ch_act_language }
+			if = {
+				limit = { ch_speaks_lingua_franca = yes }
+				change_global_variable = { name = ch_lf_campaigns add = 1 }
+			}
+			else = {
+				change_global_variable = { name = ch_lf_rival_campaigns add = 1 }
+			}
+		}
 	}
 }

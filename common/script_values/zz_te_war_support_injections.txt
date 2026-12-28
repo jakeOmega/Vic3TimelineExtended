@@ -161,6 +161,22 @@ war_support_from_journal_entries = {
 		}
 	}
 
+	# ---- Offer Mediation (Cultural Hegemony's Soft Power) ----
+	# A third country mediates between us and var:ch_mediated_with, one of our
+	# enemies in this war; both carry the variable for two years or until peace.
+	if = {
+		limit = {
+			has_variable = ch_mediated_with
+			exists = var:ch_mediated_with
+			has_war_with = var:ch_mediated_with
+			scope:war = { is_war_participant = ROOT.var:ch_mediated_with }
+		}
+		add = {
+			value = ch_mediation_war_support
+			desc = "WAR_SUPPORT_TE_MEDIATION"
+		}
+	}
+
 	# ---- Covert warfare: an enemy comms-disruption operation runs against us ----
 	# Same "am I the target" idiom as covert_warfare_on_actions.txt, narrowed to
 	# an attacker fighting in this war. Operation phase lives on the attacker's
@@ -266,6 +282,35 @@ war_support_from_journal_entries = {
 		add = {
 			value = te_ins_fighting_on
 			desc = "WAR_SUPPORT_TE_INS_FIGHTING_ON"
+		}
+	}
+
+	# ---- Strategic air war (te_air_war_effects.txt) ----
+	# Bombed cities wear a country down at first, and harden it after eight months.
+	if = {
+		limit = {
+			has_variable = te_aw_terror
+			var:te_aw_by ?= { save_temporary_scope_as = te_aw_ws_bomber }
+			has_war_with = scope:te_aw_ws_bomber
+			scope:war = { is_war_participant = scope:te_aw_ws_bomber }
+			te_aw_terror_support < 0
+		}
+		add = {
+			value = te_aw_terror_support
+			desc = "WAR_SUPPORT_TE_AW_CITIES_BOMBED"
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_aw_terror
+			var:te_aw_by ?= { save_temporary_scope_as = te_aw_ws_bomber }
+			has_war_with = scope:te_aw_ws_bomber
+			scope:war = { is_war_participant = scope:te_aw_ws_bomber }
+			te_aw_terror_support > 0
+		}
+		add = {
+			value = te_aw_terror_support
+			desc = "WAR_SUPPORT_TE_AW_HARDENED"
 		}
 	}
 

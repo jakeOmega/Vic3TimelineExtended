@@ -10317,7 +10317,13 @@ sr_launch_months_cost_mars = {
 sr_window_disp_verdict_mars = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = mars } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = mars } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = mars } } value = 1 }
+}
+sr_window_disp_months_saved_mars = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_mars }
+	max = 999
 }
 sr_transit_months_ceres = {
 	value = sr_transit_chemical_ceres
@@ -10367,7 +10373,13 @@ sr_launch_months_cost_ceres = {
 sr_window_disp_verdict_ceres = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = ceres } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = ceres } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = ceres } } value = 1 }
+}
+sr_window_disp_months_saved_ceres = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_ceres }
+	max = 999
 }
 sr_transit_months_vesta = {
 	value = sr_transit_chemical_vesta
@@ -10417,7 +10429,13 @@ sr_launch_months_cost_vesta = {
 sr_window_disp_verdict_vesta = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = vesta } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = vesta } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = vesta } } value = 1 }
+}
+sr_window_disp_months_saved_vesta = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_vesta }
+	max = 999
 }
 sr_transit_months_psyche = {
 	value = sr_transit_chemical_psyche
@@ -10467,7 +10485,13 @@ sr_launch_months_cost_psyche = {
 sr_window_disp_verdict_psyche = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = psyche } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = psyche } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = psyche } } value = 1 }
+}
+sr_window_disp_months_saved_psyche = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_psyche }
+	max = 999
 }
 sr_transit_months_pallas = {
 	value = sr_transit_chemical_pallas
@@ -10517,7 +10541,13 @@ sr_launch_months_cost_pallas = {
 sr_window_disp_verdict_pallas = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = pallas } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = pallas } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = pallas } } value = 1 }
+}
+sr_window_disp_months_saved_pallas = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_pallas }
+	max = 999
 }
 sr_transit_months_hygiea = {
 	value = sr_transit_chemical_hygiea
@@ -10567,7 +10597,13 @@ sr_launch_months_cost_hygiea = {
 sr_window_disp_verdict_hygiea = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = hygiea } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = hygiea } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = hygiea } } value = 1 }
+}
+sr_window_disp_months_saved_hygiea = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_hygiea }
+	max = 999
 }
 sr_transit_months_jupiter = {
 	value = sr_transit_chemical_jupiter
@@ -10617,7 +10653,13 @@ sr_launch_months_cost_jupiter = {
 sr_window_disp_verdict_jupiter = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = jupiter } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = jupiter } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = jupiter } } value = 1 }
+}
+sr_window_disp_months_saved_jupiter = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_jupiter }
+	max = 999
 }
 sr_transit_months_venus = {
 	value = sr_transit_chemical_venus
@@ -10667,7 +10709,13 @@ sr_launch_months_cost_venus = {
 sr_window_disp_verdict_venus = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = venus } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = venus } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = venus } } value = 1 }
+}
+sr_window_disp_months_saved_venus = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_venus }
+	max = 999
 }
 sr_transit_months_saturn = {
 	value = sr_transit_chemical_saturn
@@ -10717,7 +10765,13 @@ sr_launch_months_cost_saturn = {
 sr_window_disp_verdict_saturn = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = saturn } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = saturn } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = saturn } } value = 1 }
+}
+sr_window_disp_months_saved_saturn = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_saturn }
+	max = 999
 }
 sr_transit_months_uranus = {
 	value = sr_transit_chemical_uranus
@@ -10767,7 +10821,13 @@ sr_launch_months_cost_uranus = {
 sr_window_disp_verdict_uranus = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = uranus } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = uranus } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = uranus } } value = 1 }
+}
+sr_window_disp_months_saved_uranus = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_uranus }
+	max = 999
 }
 sr_transit_months_neptune = {
 	value = sr_transit_chemical_neptune
@@ -10817,7 +10877,13 @@ sr_launch_months_cost_neptune = {
 sr_window_disp_verdict_neptune = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = neptune } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = neptune } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = neptune } } value = 1 }
+}
+sr_window_disp_months_saved_neptune = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_neptune }
+	max = 999
 }
 sr_transit_months_pluto = {
 	value = sr_transit_chemical_pluto
@@ -10867,7 +10933,13 @@ sr_launch_months_cost_pluto = {
 sr_window_disp_verdict_pluto = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = pluto } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = pluto } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = pluto } } value = 1 }
+}
+sr_window_disp_months_saved_pluto = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_pluto }
+	max = 999
 }
 sr_transit_months_eris = {
 	value = sr_transit_chemical_eris
@@ -10917,7 +10989,13 @@ sr_launch_months_cost_eris = {
 sr_window_disp_verdict_eris = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = eris } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = eris } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = eris } } value = 1 }
+}
+sr_window_disp_months_saved_eris = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_eris }
+	max = 999
 }
 sr_transit_months_makemake = {
 	value = sr_transit_chemical_makemake
@@ -10967,7 +11045,13 @@ sr_launch_months_cost_makemake = {
 sr_window_disp_verdict_makemake = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = makemake } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = makemake } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = makemake } } value = 1 }
+}
+sr_window_disp_months_saved_makemake = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_makemake }
+	max = 999
 }
 sr_transit_months_haumea = {
 	value = sr_transit_chemical_haumea
@@ -11017,7 +11101,13 @@ sr_launch_months_cost_haumea = {
 sr_window_disp_verdict_haumea = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = haumea } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = haumea } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = haumea } } value = 1 }
+}
+sr_window_disp_months_saved_haumea = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_haumea }
+	max = 999
 }
 sr_transit_months_sedna = {
 	value = sr_transit_chemical_sedna
@@ -11067,7 +11157,13 @@ sr_launch_months_cost_sedna = {
 sr_window_disp_verdict_sedna = {
 	value = 0
 	if = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }
-	else_if = { limit = { sr_launch_departs_paid = { BODY = sedna } } value = 1 }
+	else_if = { limit = { sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = { BODY = sedna } } value = 1 }
+	else_if = { limit = { NOT = { sr_colonies_contested_enabled = yes } sr_launch_departs_paid = { BODY = sedna } } value = 1 }
+}
+sr_window_disp_months_saved_sedna = {
+	value = sr_window_stage_wait
+	if = { limit = { sr_colonies_contested_enabled = yes } value = sr_window_wait_months_sedna }
+	max = 999
 }
 # Mercury (no window)
 sr_transit_months_mercury = {
@@ -11107,6 +11203,35 @@ sr_window_stage_wait = {
 	if = { limit = { sr_window_body_in_play_sedna = yes } max = sr_window_wait_months_sedna }
 	if = { limit = { sr_window_mercury_in_play = yes } max = 0 }
 	if = { limit = { sr_window_moon_in_play = yes } max = 0 }
+}
+
+# The months to the next free launch the panel shows (sr_window_disp_next):
+# the stage's wait under Races Only; under Simple and Full, the soonest among
+# the bodies in this country's reach (sr_window_reach_<body>), 999 with none.
+# Country scope.
+sr_window_reach_wait = {
+	value = 999
+	if = { limit = { NOT = { sr_colonies_contested_enabled = yes } } max = sr_window_stage_wait }
+	else_if = { limit = { sr_window_reach_mercury = 1 } max = 0 }
+	else_if = { limit = { sr_window_reach_moon = 1 } max = 0 }
+	else = {
+		if = { limit = { sr_window_reach_mars = 1 } max = sr_window_wait_months_mars }
+		if = { limit = { sr_window_reach_ceres = 1 } max = sr_window_wait_months_ceres }
+		if = { limit = { sr_window_reach_vesta = 1 } max = sr_window_wait_months_vesta }
+		if = { limit = { sr_window_reach_psyche = 1 } max = sr_window_wait_months_psyche }
+		if = { limit = { sr_window_reach_pallas = 1 } max = sr_window_wait_months_pallas }
+		if = { limit = { sr_window_reach_hygiea = 1 } max = sr_window_wait_months_hygiea }
+		if = { limit = { sr_window_reach_jupiter = 1 } max = sr_window_wait_months_jupiter }
+		if = { limit = { sr_window_reach_venus = 1 } max = sr_window_wait_months_venus }
+		if = { limit = { sr_window_reach_saturn = 1 } max = sr_window_wait_months_saturn }
+		if = { limit = { sr_window_reach_uranus = 1 } max = sr_window_wait_months_uranus }
+		if = { limit = { sr_window_reach_neptune = 1 } max = sr_window_wait_months_neptune }
+		if = { limit = { sr_window_reach_pluto = 1 } max = sr_window_wait_months_pluto }
+		if = { limit = { sr_window_reach_eris = 1 } max = sr_window_wait_months_eris }
+		if = { limit = { sr_window_reach_makemake = 1 } max = sr_window_wait_months_makemake }
+		if = { limit = { sr_window_reach_haumea = 1 } max = sr_window_wait_months_haumea }
+		if = { limit = { sr_window_reach_sedna = 1 } max = sr_window_wait_months_sedna }
+	}
 }
 
 # The cheapest premium this country can launch at now, over the stage's

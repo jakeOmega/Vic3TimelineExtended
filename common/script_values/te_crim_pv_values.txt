@@ -308,13 +308,12 @@ te_crim_stall_age = {
 		subtract = var:te_crim_stall_m
 	}
 }
-# how long it waits between stalls: half as long once Entitled
+# how long it waits between stalls: from te_crim_stall_months down to te_crim_stall_months_ent at full Entitlement
 te_crim_stall_wait = {
-	value = te_crim_stall_months
-	if = {
-		limit = { te_crim_entitled = yes }
-		value = te_crim_stall_months_ent
-	}
+	value = te_crim_stall_months_ent
+	subtract = te_crim_stall_months
+	multiply = te_pa_pv_entitle_value
+	add = te_crim_stall_months
 }
 # its Bought Officials after a stall
 te_crim_cbo_after_stall = {

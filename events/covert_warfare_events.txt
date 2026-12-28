@@ -372,6 +372,24 @@ covert_warfare.1 = {
 				covert_op_burn = { TYPE = undermine_org ACTION = covert_undermine_org_action TARGET = scope:detected_by_country CODE = 19 }
 			}
 
+			# It worked behind our Cultural Institute (the Soft Power act
+			# Institute as Cover): the host closes it, and the scandal costs
+			# relations and Soft Power. Both sides are told.
+			if = {
+				limit = { ch_cover_in = { TARGET = scope:detected_by_country } }
+				save_scope_as = ch_cover_owner
+				scope:detected_by_country = { save_scope_as = ch_cover_host }
+				remove_diplomatic_pact = { country = scope:detected_by_country type = ch_cultural_institute_action }
+				remove_variable = ch_act_cover_target
+				change_relations = { country = scope:detected_by_country value = ch_cover_blown_relations }
+				if = {
+					limit = { has_variable = ch_soft_power }
+					set_variable = { name = ch_soft_power value = ch_cover_blown_stock }
+				}
+				post_notification = ch_cover_blown
+				scope:detected_by_country = { post_notification = ch_cover_blown_host }
+			}
+
 			# The defender's public turns on the interest groups friendly to
 			# us (covert_backlash_public). Here and not in covert_warfare.2,
 			# which has a 24-month cooldown and would skip it; before .2 is

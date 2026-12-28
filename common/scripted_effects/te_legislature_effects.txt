@@ -352,7 +352,7 @@ te_leg_ai_work_bill = {
 		limit = {
 			NOT = { has_variable = te_leg_deals }
 			in_default = no
-			gold_reserves > 0.25
+			scaled_gold_reserves > 0.25
 			any_interest_group = { te_leg_open_to_deal = yes }
 		}
 		random = {

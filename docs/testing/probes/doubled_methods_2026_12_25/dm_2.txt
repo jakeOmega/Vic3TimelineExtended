@@ -1,0 +1,19 @@
+# Every workshop onto Pig Iron Tools, unless it runs it.
+s:STATE_HOME_COUNTIES.region_state:GBR ?= {
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}
+s:STATE_LANCASHIRE.region_state:GBR ?= {
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}
+s:STATE_MIDLANDS.region_state:GBR ?= {
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}
+s:STATE_YORKSHIRE.region_state:GBR ?= {
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}
+s:STATE_WEST_COUNTRY.region_state:GBR ?= {
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}
+s:STATE_LOWLANDS.region_state:GBR ?= {
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}

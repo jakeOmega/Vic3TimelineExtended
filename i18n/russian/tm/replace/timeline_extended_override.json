@@ -567,6 +567,14 @@
   "en": "Revive the ancient Olympic Games for a new era.\\n\\nWhen the Cultural Hegemony game rule is on, we also host the first modern Games two years later at no cost. If the Games are already being held, we host the next ones that no country has won yet.",
   "ru": "Возродить древние Олимпийские игры в новой эпохе.\\n\\nЕсли включено правило игры «Культурная гегемония», через два года мы бесплатно проведём и первые современные Игры. Если Игры уже проводятся, мы примем ближайшие из тех, для которых ещё не выбран хозяин."
  },
+ "rus_warlord_komi_peasant_republic": {
+  "en": "Komi Peasant Republic",
+  "ru": "Крестьянская Республика Коми"
+ },
+ "rus_warlord_orenburg_peasant_republic": {
+  "en": "Orenburg Peasant Republic",
+  "ru": "Оренбургская Крестьянская Республика"
+ },
  "second_rate_citizen": {
   "en": "Provisional Acceptance",
   "ru": "Условное принятие"

@@ -334,6 +334,21 @@ nd_taboo_infamy_tactical = {
 	multiply = nd_taboo_infamy_tactical_per_point
 }
 
+# What the score loses at once to an answer to a nuclear strike, one warhead,
+# for the strike previews (nd_taboo_tt_strike_answer, nd_taboo_tt_tactical_answer).
+nd_taboo_answer_loss_strategic = {
+	value = nd_taboo_shock_strategic
+	multiply = nd_taboo_retaliation_factor
+	multiply = -1
+	max = nd_taboo_value
+}
+nd_taboo_answer_loss_tactical = {
+	value = nd_taboo_shock_tactical
+	multiply = nd_taboo_retaliation_factor
+	multiply = -1
+	max = nd_taboo_value
+}
+
 # A public ultimatum, going public, an offensive doctrine.
 nd_taboo_infamy_threat = {
 	value = nd_taboo_value
@@ -490,6 +505,13 @@ nd_taboo_part_un_value = {
 	max = nd_taboo_un_cap
 }
 
+# World Campaigns (Cultural Hegemony's Soft Power, 2026-12-27): the countries
+# that campaign to ban the bomb, less those that campaign for deterrence, each at
+# its share of world culture, within +-10 (ch_soft_power_values.txt).
+nd_taboo_part_campaigns_value = {
+	value = ch_campaign_nuclear_effect
+}
+
 # ---- THE TARGET AND THE STEP ---------------------------------------------------
 
 # The equilibrium, from the snapshots the monthly update has just written.
@@ -499,6 +521,11 @@ nd_taboo_target_sum = {
 	add = global_var:nd_tb_postures
 	add = global_var:nd_tb_restraint
 	add = global_var:nd_tb_un
+	# A save from before 2026-12-27 has none until the next monthly step.
+	if = {
+		limit = { has_global_variable = nd_tb_campaigns }
+		add = global_var:nd_tb_campaigns
+	}
 	add = global_var:nd_tb_ledger
 	min = 0
 	max = 100
@@ -577,6 +604,14 @@ nd_disp_tb_un = {
 	if = {
 		limit = { has_global_variable = nd_tb_un }
 		value = global_var:nd_tb_un
+	}
+}
+
+nd_disp_tb_campaigns = {
+	value = 0
+	if = {
+		limit = { has_global_variable = nd_tb_campaigns }
+		value = global_var:nd_tb_campaigns
 	}
 }
 

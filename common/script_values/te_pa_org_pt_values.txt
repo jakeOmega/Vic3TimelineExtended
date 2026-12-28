@@ -181,6 +181,8 @@ te_pa_org_talks_ask_lift = {
 }
 # Not while the law is being enacted (A2b's review: as the petition's Demand, te_pa_orgv_can_demand; otherwise a deal
 # pledged a law already on its way, and its keeping paid the government Favor 30 for an enactment it had begun anyway).
+# Nor a law the government said No to (te_pa_said_no, off the table for twenty years; the owner, 2026-12-25): its Demand
+# is worked out afresh only on its yearly turn, so it can still name one refused since.
 te_pa_org_talks_ask_demand = {
 	value = 0
 	if = {
@@ -188,6 +190,7 @@ te_pa_org_talks_ask_demand = {
 			has_variable = te_pa_org_demand
 			te_pa_gen_od_open = { VAR = te_pa_org_demand }
 			NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }
+			NOT = { te_pa_gen_od_said_no = { VAR = te_pa_org_demand } }
 		}
 		value = te_pa_org_terms_demand
 	}
@@ -224,16 +227,20 @@ te_pa_org_talks_answer_value = {
 	if = { limit = { has_variable = te_pa_org_talks_d1 } subtract = te_pa_org_talks_drop_cost }
 	if = { limit = { has_variable = te_pa_org_talks_d2 } subtract = te_pa_org_talks_drop_cost }
 	if = { limit = { has_variable = te_pa_org_talks_pen } subtract = var:te_pa_org_talks_pen }
-	# The privileges spec § 8.2: past the overmighty line it refuses any counter that drops its Demand (ask 1).
+	# The privileges spec § 8.2: a counter that drops its Demand (ask 1) is worth less to it the more Entitled it is
+	# (te_pa_pv_entitle_value, 0 to 1), and nothing at full Entitlement.
 	if = {
 		limit = {
-			te_pa_pv_overmighty = yes
 			OR = {
 				var:te_pa_org_talks_d1 ?= 1
 				var:te_pa_org_talks_d2 ?= 1
 			}
 		}
-		value = 0
+		min = 0
+		multiply = {
+			value = 1
+			subtract = te_pa_pv_entitle_value
+		}
 	}
 }
 # The government breaks off (§ 10.8): Grievance +1, outrage +5; no talks for two years (Offer Terms' own wait, te_pa_org_terms_month).

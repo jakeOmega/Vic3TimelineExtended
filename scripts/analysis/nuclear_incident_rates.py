@@ -225,6 +225,9 @@ class RiskModel:
             "nd_reaches_country": lambda: p.in_reach,
             "nd_leadership_in_reach": lambda: p.capital_in_reach,
             "nd_ai_strike_must_disarm": lambda: p.must_disarm,
+            # The suspect is never the other side of our own civil war.
+            "nd_is_civil_war_counterpart": lambda: False,
+            "nd_ai_would_strike_own_people": lambda: False,
         }
         if key not in answers:
             return None

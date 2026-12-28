@@ -37,7 +37,7 @@ CHECKS_BY_NAME = {
     "hc_community_lift": ("te_hc_chk_lift", "te_hc_chk_community_lift_done",
                           r"global_var:te_hc_chk_lift_culture = \{ culture_has_community_in_state = "
                           r"global_var:te_hc_chk_lift_state \}"),
-    "hc_redirect": ("te_hc_chk_redirect", "te_hc_chk_redirect_done",
+    "hc_redirect": ("te_hc_chk_redirect", "te_hc_chk_redirect_done_v2",
                     r"OR = \{ local_var:te_hc_placed > 0 local_var:te_hc_unplaced > 0 \}"),
 }
 
@@ -153,15 +153,17 @@ class LiftCheckTest(unittest.TestCase):
 
 
 class RedirectCheckTest(unittest.TestCase):
-    def test_broken_is_a_read_of_nothing_or_no_move_placed_in_twenty_states(self):
+    def test_broken_is_no_move_placed_in_twenty_states(self):
         # Review, 2026-12-12: a read that gives one figure for every culture places nothing (a source must read
         # strictly below its receivers), so placed 0 is BROKEN, not a pass. Since 2026-12-24 only once 20 states
-        # have placed nothing: the first state may hold a pop or two with no receiver.
+        # have placed nothing: the first state may hold a pop or two with no receiver. The host's figure doesn't
+        # judge since 2026-12-25: the capital's host, in a state where it has nobody, may read 0.
         text = body("te_hc_chk_redirect")
         broken = text.index('debug_log = "TE_SELF_CHECK BROKEN hc_redirect')
-        self.assertIn("OR = { global_var:te_hc_chk_rd_host = 0 AND = { global_var:te_hc_chk_rd_placed = 0 "
-                      "NOT = { has_global_variable = te_hc_chk_rd_ever } global_var:te_hc_chk_rd_tries ?= 19 } }",
+        self.assertIn("limit = { global_var:te_hc_chk_rd_placed = 0 "
+                      "NOT = { has_global_variable = te_hc_chk_rd_ever } global_var:te_hc_chk_rd_tries ?= 19 }",
                       text[broken - 300:broken])
+        self.assertNotRegex(text, r"te_hc_chk_rd_host (=|<|>)")
         ok = text.index('debug_log = "TE_SELF_CHECK OK hc_redirect')
         self.assertIn("else_if = { limit = { global_var:te_hc_chk_rd_unplaced = 0 global_var:te_hc_chk_rd_placed > 0 }",
                       text[ok - 200:ok])

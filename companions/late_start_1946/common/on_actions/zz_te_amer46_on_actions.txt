@@ -791,6 +791,7 @@ te_amer46_usa_month = {
 					has_global_variable = te_amer46_fear
 					global_var:te_amer46_fear >= 40
 					global_var:te_amer46_mccarthy ?= 1
+					any_scope_character = { has_template = te_amer46_USA_joseph_mccarthy }
 				}
 			}
 			set_global_variable = te_amer46_sent_50
@@ -1283,7 +1284,7 @@ te_amer46_france_month = {
 te_amer46_standing_month = {
 	trigger = {
 		game_date >= 1946.2.1
-		game_date < 1957.3.1
+		game_date < 1957.5.1
 	}
 	effect = {
 		if = {

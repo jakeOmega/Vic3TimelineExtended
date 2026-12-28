@@ -89,6 +89,10 @@ class MarkupCheckRejectsTests(unittest.TestCase):
         self.assertTrue(any("GetAltName" in e for e in errors), errors)
         self.assertEqual(t.check_translation(en, "Защитить страну [TARGET_COUNTRY.GetName]", "russian")[0], [])
 
+    def test_stray_dollar_beside_whole_references(self):
+        self.assertTrue(any("outside any reference" in e for e in _errors("$A$$B$: x", "$A$$$B$: x")))
+        self.assertEqual(_errors("$A$$B$: x", "$A$$B$: x"), [])
+
     def test_lost_reference_icon_code_and_line_break(self):
         errors = _errors("#b $VAL$#! @money!\\nMore", "fett Geld mehr")
         names = " ".join(errors)
@@ -430,6 +434,8 @@ class GlossarySelectionTests(unittest.TestCase):
         f = "te_formable_countries_l_english.yml"
         self.assertTrue(t.is_country_name(t.Entry(f, "AFU", "African Union")))
         self.assertTrue(t.is_country_name(t.Entry(f, "dyn_c_african_empire", "African Empire")))
+        override = "replace/timeline_extended_override_l_english.yml"
+        self.assertTrue(t.is_country_name(t.Entry(override, "rus_warlord_komi_peasant_republic", "Komi Peasant Republic")))
         self.assertFalse(t.is_country_name(t.Entry(f, "AFU_ADJ", "African")))
         self.assertFalse(t.is_country_name(t.Entry(f, "dyn_c_african_empire_adj", "African")))
 

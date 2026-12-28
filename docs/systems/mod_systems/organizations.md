@@ -87,35 +87,46 @@ on good terms with it has a reason to vote against. One target at a time.
 shares with the target (`te_io_attacked_fellow`), so joining a common defense is no way to disarm it. Then every
 other member of the target's organizations for defense is asked, once each, unless it isn't free to answer
 (`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or the target's own ally,
-whom the treaty calls already. An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
+whom the treaty calls already, or at war with either of them. An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
 charter level past the first, 30 more against a country the organization acts against, 25 less for a small country in
 another part of the world. A player is asked by `te_io_events.2`. Who answers joins the play (`add_target_backers`),
 where the attacker sees it and can still back down, or the war if it has begun (`join_war`). Staying out costs 5
 relations at the first level, 25 and `te_io_forsaken` (-10% prestige for five years) above it. When the war starts, members
 fighting on the attacker's side lose their seats beside the target too.
 
-Civil wars call nobody, nor do the regional unification plays (`te_io_play_unifies`). In the World War's opening play the
+Civil wars call nobody. Nor does a play that is no attack (`te_io_play_no_attack`), which puts nobody out either: a
+unification or leadership play (`te_io_play_unifies`, vanilla's and ours; Arabia's and Ethiopia's annex one country for
+infamy, so they do count), the enforcement of a UN mandate, and the play a nationalization decree opens and wins at once. In the World War's opening play the
 great powers aren't asked, since that system sorts them into sides itself.
 
 ## The AI
 
 - **Founding** (`te_io_ai_found`): 3% a month for a great power, 2% for a major, 1% for a minor. It picks a purpose and
-  a circle, draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
+  a circle, unless it already sits in one for that purpose or would gather the unaligned from inside a bloc
+  (`te_io_pick_open`), draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
   takes a rival. It founds no more of a purpose once the world has four (`te_io_max`); a player always may.
+- **Relations** are read as `"relations(scope:X)"`, from the one country to the other. `scope:X.relations:this` is X with
+  itself, always 0, and every figure below ran on it until 2026-12-25.
 - **Stance** (`te_io_stance`): half the average relations with the members; +20 or -40 by fit; need; and what speaks
   against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
   of the two declared it, so rivals form sides instead of one pact. As an organization is
-  founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`); for trade it is the members' share of world GDP, up to 25.
-  Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat,
+  founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
+  beside those already seated is below 0, since the draft weighed the founder alone; for trade it is the members' share of world GDP, up to 25.
+  Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
-  stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first.
+  stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
+  authority has run out proposes no closer charter, and counts 60 against one.
 - One with a single member left ends.
+- **Camps** split over defense, and are meant to meet elsewhere: another bloc's leader counts against a common defense, not
+  against trade or consultation. In the 1946 game of 2026-12-25 the Soviet Union and France each led a defense of their
+  own, and both sat in Britain's council.
 
 ## State and Pulses
 
 The global `te_io_store` is a container listing every organization; an organization is a container whose list `te_io_m` is
-the one record of its members. `te_io_month` drops members that died or lost their own foreign policy, settles votes, lets
+the one record of its members. `te_io_month` drops members that died or lost their own foreign policy
+(`te_io_can_act`: the UN's test, but a government the UN doesn't recognize may sit here), settles votes, lets
 the AI act and has each member's modifiers put right, one set again only when its size changes (`te_io_v_*` now, `te_io_a_*`
 applied). `add_modifier` reads its multiplier against ROOT, a script value too, and a pulse has none: so `te_io_refresh`
 runs in `te_io_events.4`, a hidden event of the country's own.

@@ -107,7 +107,6 @@ te_amer46.56 = {
 		te_amer46_begin_program = yes
 		te_amer46_program_step = yes
 		add_modifier = { name = te_amer46_miners_board months = 96 }
-		te_enact_law_checked = { LAW = law_type:law_factory_councils AS = te_enact_law }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		add_treasury = {

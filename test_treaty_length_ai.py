@@ -36,6 +36,7 @@ docs/guides/scripting_best_practices.md § "Treaty Article Scoping".
 import json
 import os
 import re
+import tempfile
 import unittest
 
 from paradox_file_parser import ParadoxFileParser
@@ -83,6 +84,7 @@ PATTERNS = {
     "science_aid": ("A", AID),
     "science_aid_2": ("A", AID),
     "nuclear_program_aid": ("A", AID),
+    "te_economic_aid": ("A", AID),
     "request_influence": ("A", "the petitioner (source) pays and is leaned on by the bloc leader"),
     "suppress_subject_liberty": ("A", "the subject (source) concedes"),
     "enforce_privatization": ("A", RESTRICTION),
@@ -118,6 +120,7 @@ PATTERNS = {
     "te_seabed_lease_southern": ("C", LEASE),
     # vanilla's own term
     "money_transfer": ("vanilla", "vanilla's article, copied whole with its term"),
+    "goods_transfer": ("none", "vanilla's article, which takes none, copied whole but for construction"),
     # none
     "disband_company": ("none", ONE_OFF),
     "seize_company": ("none", ONE_OFF),
@@ -126,6 +129,7 @@ PATTERNS = {
     "te_cede_colony": ("none", ONE_OFF),
     "population_transfer": ("none", ONE_OFF),
     "te_reparations": ("none", ONE_OFF),
+    "te_government_loan": ("none", ONE_OFF),
     "minority_protection": ("none", CONCESSION),
     "free_port_concession": ("none", CONCESSION),
     "corporate_concessions": ("none", CONCESSION),
@@ -240,6 +244,24 @@ class ArticlePatternTest(unittest.TestCase):
             with self.subTest(article=name):
                 one_time = re.search(r"(?m)^\tflags = \{[^}]*\bis_one_time\b", self.articles[name][1])
                 self.assertEqual(bool(one_time), why == ONE_OFF)
+
+    def test_the_goods_transfer_is_vanillas_without_construction(self):
+        with open(os.path.join(ROOT, "common", "treaty_articles", "13_goods_transfer.txt"), encoding="utf-8-sig") as f:
+            text = f.read()
+        ban = "NOT = { this = g:construction }"
+        guard = "is_country_alive = yes"
+        self.assertEqual(text.count(ban), 2)
+        self.assertEqual(text.count(guard), 2)
+        mine = ParadoxFileParser()
+        path = os.path.join(tempfile.mkdtemp(), "article.txt")
+        with open(path, "w", encoding="utf-8-sig") as f:
+            reach = "is_market_reachable_for_trade = scope:article.target_country.market"
+            text = text.replace(f"AND = {{ {guard} {reach} }}", reach)
+            f.write(text.replace(ban, "").replace(guard, ""))
+        mine.parse_file(path)
+        with open(os.path.join(VANILLA, "treaty_articles.json"), encoding="utf-8") as f:
+            vanilla = json.load(f)
+        self.assertEqual(json.loads(json.dumps(mine.data))["goods_transfer"][-1], vanilla["goods_transfer"][-1])
 
     def test_the_money_transfer_is_vanillas(self):
         mine = parsed(os.path.join(ROOT, "common", "treaty_articles", "05_transfer_money.txt"))

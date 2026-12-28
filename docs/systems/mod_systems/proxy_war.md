@@ -3,7 +3,7 @@
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
 **The switch.** `te_proxy_war_on` (`common/scripted_triggers/te_proxy_war_triggers.txt`) turns the whole system on, and is
-`always = yes` since 2026-12-24. There is no game rule. Loaded with it off, a save's pacts and records end at the
+`always = no`: off for the next release (owner, 2026-12-25; it was on for a day from 2026-12-24). There is no game rule. Loaded with it off, a save's pacts and records end at the
 next monthly pulse. Design, with what two reviews changed:
 `docs/superpowers/specs/2026-12-24-proxy-asymmetric-warfare-design.md`. Every number is a first proposal, in
 `common/script_values/te_proxy_war_values.txt` and `te_resistance_values.txt`.
@@ -31,7 +31,8 @@ two times) and a monthly payment. The enemy's relations with the backer fall eac
 - **Wars of independence.** Rebels holding `decol_iw_metropole` can be armed by pact, and their backers' weights go into
   that system's own sum (`decol_iw_arms_weight_sum`), so they get no `te_px_foreign_arms_modifier`. The colonial power can't
   be armed by pact: its arms come from `decolonization_events.79`.
-- **Settlement** (`te_px_settle`): scale = months / 24. `decol_leave_arms_behind`, shared with `decolonization_events.24`,
+- **Settlement** (`te_px_settle`): scale = months / 24. `decol_leave_arms_at` (the capital's state, or a standing part of its region,
+  `te_px_region`, where the peace merged that state away) runs `decol_leave_arms_behind`, shared with `decolonization_events.24`,
   puts `decol_arms_leak_modifier` on the client's capital state and its neighbors and `decol_arms_leak` on their owners, which
   `te_crim` reads. A client still alive and not the enemy's subject: relations up to +40 (+15 with opposed politics), and an
   obligation from 12 months.
@@ -82,5 +83,8 @@ enemies and ends with the war, or once the land is clear and it has fallen to no
   (`te_ins_foreign_war`), or the winner would embitter its own country.
 - **AI**: a People's War at a quarter occupied and outmatched 1.5 to one. Reprisals under Total War, or under an authoritarian
   government that is losing (`te_ins_ai_cruel`); otherwise Pacification if it can pay; otherwise Garrison.
+
+**The map** (2026-12-25) is the Map Room's 115, Resistance ([`journal_map_modes.md`](journal_map_modes.md) § The Systems'
+Maps): occupied countries by Resistance, countries being sent arms striped. Both entries' pages draw it too.
 
 **What only the game shows:** `docs/testing/proxy-war-playtest.md`.

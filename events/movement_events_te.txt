@@ -271,6 +271,19 @@ movement_events_te.3 = {
 				trigger = { country_rank >= rank_value:major_power }
 				add = 2
 			}
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		# Fund a cultural program - costly but builds acceptance
 		add_modifier = {
@@ -652,7 +665,7 @@ movement_events_te.13 = {
 			modifier = {
 				trigger = {
 					OR = {
-						gold_reserves <= 0.4
+						scaled_gold_reserves <= 0.4
 						country_turmoil > 0.25
 					}
 				}
@@ -675,6 +688,19 @@ movement_events_te.13 = {
 			modifier = {
 				trigger = { has_technology_researched = social_justice_movements }
 				add = 3
+			}
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
 			}
 		}
 		# Quietly fund the networks - humanitarian act, risky

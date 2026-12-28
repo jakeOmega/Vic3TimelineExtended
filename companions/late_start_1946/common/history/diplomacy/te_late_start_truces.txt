@@ -1,0 +1,125 @@
+﻿# The truces of the war just over: five years from the surrender of Japan on September 2, 1945, for each defeated country and
+# those that had been at war with it. In the main mod as in vanilla a war that ends leaves a truce. By hand; who was at war with whom is from
+# https://en.wikipedia.org/wiki/Declarations_of_war_during_World_War_II, so France has none with Hungary, Romania, Bulgaria or
+# Finland, nor the United States with Finland. Subjects of a victor have none of their own. The self-checks late_start_truces and
+# late_start_german_truces read some of them back.
+DIPLOMACY = {
+	# Italy. The Yugoslavs and the Allies faced each other over Trieste along the Morgan line
+	c:ITA ?= {
+		create_bidirectional_truce = { country = c:USA months = 56 }
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:FRA months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:GRE months = 56 }
+		create_bidirectional_truce = { country = c:YUG months = 56 }
+		create_bidirectional_truce = { country = c:ETH months = 56 }
+		create_bidirectional_truce = { country = c:ALB months = 56 }
+	}
+	# Japan. No truce with the United States, which rules it
+	c:JAP ?= {
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:FRA months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:CHI months = 56 }
+		create_bidirectional_truce = { country = c:PCN months = 56 }
+		create_bidirectional_truce = { country = c:NET months = 56 }
+		create_bidirectional_truce = { country = c:MGL months = 56 }
+	}
+	# Austria fought as part of Germany
+	c:AUS ?= {
+		create_bidirectional_truce = { country = c:USA months = 56 }
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:FRA months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+	}
+	# Hungary. It and Romania fought each other from September 1944
+	c:HUN ?= {
+		create_bidirectional_truce = { country = c:USA months = 56 }
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:CZH months = 56 }
+		create_bidirectional_truce = { country = c:YUG months = 56 }
+		create_bidirectional_truce = { country = c:ROM months = 56 }
+	}
+	# Romania
+	c:ROM ?= {
+		create_bidirectional_truce = { country = c:USA months = 56 }
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+	}
+	# Bulgaria held Thrace and Macedonia
+	c:BUL ?= {
+		create_bidirectional_truce = { country = c:USA months = 56 }
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:GRE months = 56 }
+		create_bidirectional_truce = { country = c:YUG months = 56 }
+	}
+	# Finland
+	c:FIN ?= {
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+	}
+	# Siam: Britain signed its peace on this very day. The war over Indochina's border was in 1940 and 1941
+	c:SIA ?= {
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:FRA months = 56 }
+	}
+	# The German zones, but for each one's own occupier. The American zone becomes West Germany and the Soviet one East Germany.
+	# Not the United States and the Soviet zone: a truce ends covert work, and the Americans open with a network there
+	c:GUS ?= {
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:FRA months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:POL months = 56 }
+		create_bidirectional_truce = { country = c:CZH months = 56 }
+		create_bidirectional_truce = { country = c:YUG months = 56 }
+		create_bidirectional_truce = { country = c:GRE months = 56 }
+		create_bidirectional_truce = { country = c:NOR months = 56 }
+		create_bidirectional_truce = { country = c:DEN months = 56 }
+		create_bidirectional_truce = { country = c:BEL months = 56 }
+		create_bidirectional_truce = { country = c:NET months = 56 }
+		create_bidirectional_truce = { country = c:LUX months = 56 }
+	}
+	c:GUK ?= {
+		create_bidirectional_truce = { country = c:USA months = 56 }
+		create_bidirectional_truce = { country = c:FRA months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:POL months = 56 }
+		create_bidirectional_truce = { country = c:CZH months = 56 }
+		create_bidirectional_truce = { country = c:YUG months = 56 }
+		create_bidirectional_truce = { country = c:GRE months = 56 }
+		create_bidirectional_truce = { country = c:NOR months = 56 }
+		create_bidirectional_truce = { country = c:DEN months = 56 }
+		create_bidirectional_truce = { country = c:BEL months = 56 }
+		create_bidirectional_truce = { country = c:NET months = 56 }
+		create_bidirectional_truce = { country = c:LUX months = 56 }
+	}
+	c:GFR ?= {
+		create_bidirectional_truce = { country = c:USA months = 56 }
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:RUS months = 56 }
+		create_bidirectional_truce = { country = c:POL months = 56 }
+		create_bidirectional_truce = { country = c:CZH months = 56 }
+		create_bidirectional_truce = { country = c:YUG months = 56 }
+		create_bidirectional_truce = { country = c:GRE months = 56 }
+		create_bidirectional_truce = { country = c:NOR months = 56 }
+		create_bidirectional_truce = { country = c:DEN months = 56 }
+		create_bidirectional_truce = { country = c:BEL months = 56 }
+		create_bidirectional_truce = { country = c:NET months = 56 }
+		create_bidirectional_truce = { country = c:LUX months = 56 }
+	}
+	c:GSV ?= {
+		create_bidirectional_truce = { country = c:GBR months = 56 }
+		create_bidirectional_truce = { country = c:FRA months = 56 }
+		create_bidirectional_truce = { country = c:POL months = 56 }
+		create_bidirectional_truce = { country = c:CZH months = 56 }
+		create_bidirectional_truce = { country = c:YUG months = 56 }
+		create_bidirectional_truce = { country = c:GRE months = 56 }
+		create_bidirectional_truce = { country = c:NOR months = 56 }
+		create_bidirectional_truce = { country = c:DEN months = 56 }
+		create_bidirectional_truce = { country = c:BEL months = 56 }
+		create_bidirectional_truce = { country = c:NET months = 56 }
+		create_bidirectional_truce = { country = c:LUX months = 56 }
+	}
+}

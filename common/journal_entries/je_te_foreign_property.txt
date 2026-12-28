@@ -31,12 +31,33 @@ je_te_foreign_property = {
 				trigger = { has_variable = te_nz_who }
 			}
 			triggered_desc = {
+				desc = je_te_foreign_property_status_owners_3
+				trigger = {
+					has_variable = te_nz_o1
+					has_variable = te_nz_o2
+					has_variable = te_nz_o3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_foreign_property_status_owners_2
+				trigger = {
+					has_variable = te_nz_o1
+					has_variable = te_nz_o2
+				}
+			}
+			triggered_desc = {
 				desc = je_te_foreign_property_status_owners
 				trigger = { has_variable = te_nz_o1 }
 			}
 			triggered_desc = {
 				desc = je_te_foreign_property_status
 				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_foreign_property_demand
+				trigger = { has_variable = te_nz_pressure }
 			}
 		}
 		first_valid = {

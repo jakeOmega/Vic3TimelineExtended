@@ -49,7 +49,7 @@ class AUnionIsOfferedOnlyWhereItCanBeTaken(unittest.TestCase):
         self.assertEqual(trigger, pick)
         for line in ("irr_union_offer_target = yes", "NOT = { irr_target_fellow_subject = yes }",
                      "NOT = { is_country_type = decentralized }",
-                     "ROOT.relations:THIS >= relations_threshold:amicable"):
+                     "relations:root >= relations_threshold:amicable"):
             self.assertIn(line, trigger)
 
     def test_the_offer_lapses_for_a_target_that_became_anothers_subject(self):

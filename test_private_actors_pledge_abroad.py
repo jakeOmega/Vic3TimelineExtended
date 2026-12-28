@@ -434,14 +434,15 @@ class AiTest(unittest.TestCase):
         ai = monthly[monthly.index("limit = { scope:te_pa_home = { is_ai = yes } }"):]
         self.assertRegex(ai, r"limit = \{ te_pa_gp_left_value <= te_pa_gp_ai_press_months "
                              r"scope:te_pa_gp_other_now \?= \{ is_ai = no \} "
-                             r"scope:te_pa_home = \{ te_pa_gp_ai_presses = yes \} \} te_pa_gp_press = yes")
+                             r"scope:te_pa_home = \{ te_pa_gp_ai_presses = yes te_pa_gp_ai_free_to_press = yes \} \} te_pa_gp_press = yes")
         self.assertEqual(value(PROTECT_VA, "te_pa_gp_ai_press_months"), 12)
 
     def test_an_ai_in_the_avenge_clock_presses_or_breaks(self):
         month = block(text(PROTECT_FX), "te_pa_gp_avenge_month")
         self.assertIn("else_if = { limit = { scope:te_pa_home = { te_pa_gp_ai_presses = no } } te_pa_gp_break = yes }",
                       month)
-        self.assertRegex(month, r"is_ai = yes te_pa_gp_ai_presses = yes \} \} save_scope_as = te_pa_gp_firm_now if = \{ "
+        self.assertRegex(month, r"is_ai = yes te_pa_gp_ai_presses = yes te_pa_gp_ai_free_to_press = yes \} \} "
+                                r"save_scope_as = te_pa_gp_firm_now if = \{ "
                                 r"limit = \{ scope:te_pa_home = \{ te_pa_gp_can_press = yes \} \} te_pa_gp_press = yes")
 
     def test_a_treaty_clock_press_unseen_goes(self):

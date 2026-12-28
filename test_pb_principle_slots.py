@@ -82,6 +82,17 @@ class GeneratedCodeTest(unittest.TestCase):
                 missing.append(principle)
         self.assertEqual(missing, [], "add te_pb_principle_slot_free = { GROUP = <group> } to their `possible`")
 
+    def test_every_market_unification_tier_asks_the_start_date(self):
+        """A companion mod with a later start keeps the AI from a customs union for its first years; this mod's own never."""
+        tiers = [p for p, group in self.rows if group == "principle_group_market_unification"]
+        self.assertEqual(len(tiers), 5)
+        for principle in tiers:
+            possible = gen._unwrap(gen._unwrap(self.principles[principle])["possible"])
+            self.assertEqual(gen._unwrap(possible.get("te_pb_ai_may_unify_markets")), "yes", principle)
+        switches = "common/scripted_triggers/te_start_date_triggers.txt"
+        self.assertIn("te_ai_may_unify_markets = {\n\talways = yes\n}", read(switches))
+        self.assertIn("te_ai_may_unify_markets = {\n\tgame_date >= 1966.1.1\n}", read("companions/late_start_1946/" + switches))
+
     def test_remove_dispatch_covers_every_grouped_principle_once(self):
         text = read(str(gen.REMOVE_OUT))
         removed = re.findall(r"remove_principle = (principle_\w+)", text)

@@ -26,6 +26,7 @@ The repo lives in WSL; the engine reads files from a Windows-side mod folder (se
 | GUI | `.claude/rules/gui.md`, then `docs/guides/gui_style_guide.md` | a file under `gui/` |
 | Python tooling, tests | `.claude/rules/python.md` | a `.py` file |
 | Docs, the player guide | `.claude/rules/docs.md` | a file under `docs/` |
+| The 1946 start, a companion mod | `.claude/rules/late_start_1946.md`, then `companions/late_start_1946/README.md` | a file under `companions/late_start_1946/` |
 | Vanilla references | `docs/vanilla/CLAUDE.md` | a file under `docs/vanilla/` |
 | Branches, stacked PRs, worktrees, multi-agent waves, play-testing unmerged work | `docs/guides/git_workflow.md` | never on its own: read it before any of these |
 | Writing or rewriting in-game text | the `event-text` skill, which follows `docs/guides/loc_style_guide.md` (and `tooltip_style_guide.md` for tooltips and concepts) | on request |
@@ -132,8 +133,13 @@ The engine accepts almost anything without a word. One line each here; the full 
 
 ### Design defaults for gameplay systems (owner, 2026-10-16)
 
+Defaults, not hard rules: break one for good reason.
+
 - **Soft caps, not eligibility gates.** Where a rule decides who may take part (a rank, a coastline, a region), prefer a steep penalty that leaves everyone a way in over a ban. Physical prerequisites, such as the technology or the building that does the work, can stay hard gates.
-- **Avoid micromanagement.** By default, a wait or a limit shouldn't reward switching a setting off and back on: keep progress made while blocked for when the block lifts, rather than losing it or billing for nothing. It's a default, not a law. A toggle can be worth having for other reasons.
+- **Avoid micromanagement.** By default, a wait or a limit shouldn't reward switching a setting off and back on: keep progress made while blocked for when the block lifts, rather than losing it or billing for nothing. A toggle can be worth having for other reasons.
+- **Penalties by degree, not at a line** (2026-12-27), almost always. Few cross a line that switches on a whole penalty (Private Actors' Entitlement did). Let the player lower it, too.
+- **A policy does its own work** (2026-12-27). Ideally, a stance's routine actions happen by themselves. Leave the player any step that breaks a deal.
+- **Judging a new idea** (2026-12-27): theme, feeling systemic, uniqueness, an effect the player can see, and balance. Balance weighs less only where cost and size can fix it (Soft Power acts).
 
 Worked examples: distant seabed claims and off-window launches (soft caps), and launch-window staging (no micromanagement), in `docs/superpowers/archive/specs/2026-10-16-global-commons-design.md` §§ 2.3, 5.2, 5.2a.
 
@@ -174,7 +180,7 @@ Be concrete in the issue: the exact query/validation you needed, the endpoint sh
 ## Deployment topology
 - This repo lives on the WSL/Linux side (`mod_path`, e.g. `~/src/Vic3TimelineExtended`).
 - The engine reads from the Windows-side mod folder (`mod_deploy_target`, e.g. `/mnt/c/Users/<winuser>/OneDrive/Documents/Paradox Interactive/Victoria 3/mod/Vic3TimelineExtended`).
-- `scripts/deploy.sh` rsyncs only `common/`, `events/`, `localization/`, `gui/`, `gfx/`, `map_data/`, `.metadata/` (plus `thumbnail.png`). Everything else (Python, docs, tests, `.git`, logs) stays in the repo.
+- `scripts/deploy.sh` rsyncs only `common/`, `events/`, `localization/`, `gui/`, `gfx/`, `map_data/`, `.metadata/` (plus `thumbnail.png`), and writes the 1946 start (`companions/late_start_1946`) beside it as a mod of its own. Everything else (Python, docs, tests, `.git`, logs) stays in the repo.
 - Deploy writes each scripted effect called from one other scripted effect (not a parameterized one) into that caller (`scripts/flatten_scripted_effects.py`), so the game has about 1,100 fewer effects than the repo and those names don't exist in game.
 - The ten non-English languages ship English copies generated at deploy time, with German, Spanish and Russian translations swapped in from `i18n/<language>/tm/`. Never commit a non-English loc folder. Details: `.claude/rules/localization.md` and `i18n/README.md`.
 - The auto-deploy watcher runs the rsync continuously while VS Code is open; manual edits via other editors will not auto-deploy.

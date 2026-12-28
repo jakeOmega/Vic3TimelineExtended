@@ -337,8 +337,8 @@ class TestReviewFixes(unittest.TestCase):
         # every branch and the issuer above Poor, or the AI backs and withdraws
         # at its next roll.
         body = block(self.triggers, "nd_ai_would_back")
-        self.assertRegex(body, r"(?m)^\t\$TARGET\$\.relations:this < relations_threshold:cordial$")
-        self.assertRegex(body, r"(?m)^\tscope:nd_ab_issuer\.relations:this > relations_threshold:poor$")
+        self.assertRegex(body, r"(?m)^\t\"relations\(\$TARGET\$\)\" < relations_threshold:cordial$")
+        self.assertRegex(body, r"(?m)^\t\"relations\(scope:nd_ab_issuer\)\" > relations_threshold:poor$")
         # The cheap reasons come before the dispute classifier.
         self.assertLess(body.index("type = rivalry"), body.index("nd_can_back_crisis"))
 

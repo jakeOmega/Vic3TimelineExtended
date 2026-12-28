@@ -268,4 +268,4 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **The AI's review.** In an observer run's log, read the `TE_INFO decol_ai_review` lines. | One country frees or raises one subject at a time, at least six months apart, and none during its own civil war. | Many in one month: `decol_ai_review_wait_start` isn't holding. None at all by 1950: read the liberty desire of the AI empires' subjects first, then `decol_ai_may_devolve`. |
+| **The AI's review.** In an observer run's log, read the `TE_INFO decol_ai_review` lines, two a review: the empire, then the subject. | One country frees or raises one subject at a time, at least six months apart, and none during its own civil war. | Many in one month: `decol_ai_review_wait_start` isn't holding. None at all by 1950: read the liberty desire of the AI empires' subjects first, then `decol_ai_may_devolve`. |

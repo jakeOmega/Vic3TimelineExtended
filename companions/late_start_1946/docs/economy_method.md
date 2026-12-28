@@ -26,11 +26,11 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    A country's buildings may add no more value than its real income allows, less what its peasants grow
    (`Territory.output`), so jobs give way where the game's methods make too much for the workers a poor country had. The
    rest work their own land. `data/measured.csv` corrects that by how rich the last test games showed each country beside
-   the United States, a month in and in July 1947: after the ninth to the thirteenth (the tenth had no United States), Japan and Mexico build less and Sweden more
+   the United States, a month in and in July 1947: by the short game of December 25, 2026 most countries beside America were a tenth to a fifth too rich, and the Soviet Union 28%, so they build less
    (`measured`). In the table, `used` is the correction those games' files were built with, so replace all three
    columns together. A country's companies get at least the works they need to stay open, and countries over 30 million
-   people have cotton mills whatever the balance says (`floors`). Every country also has the builders for all the new building
-   it asks for (`BUILDERS`). Both Chinas had three fifths of theirs, building cost 40% over its base price there, and in the
+   people have cotton mills whatever the balance says (`floors`). Every country also has the builders for four fifths of the new
+   building it asks for (`BUILDERS`; with all of it, Communist China's couldn't pay their staff). Both Chinas had three fifths of theirs, building cost 40% over its base price there, and in the
    twenty-fourth test game neither economy grew after 1948. The war was the greater part of it: in the twenty-fifth, where it ended in May
    1948, China's income a head grew 24% by 1955 and was 0.054 of America's (about 0.053 really, Maddison, from memory), without these builders. Indonesia, South Africa and Venezuela were short too. Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
    behind their newest method, which gives more people work for the same output.
@@ -54,12 +54,13 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    they use sell up to six tenths of it (`OIL`: with more, the calculator has Venezuela's oil fall a third under base). Half of
    what exported oil earns doesn't count against the seller's own income, since foreign companies took it (`ABROAD`). `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
    Cars, steel and ships are made part of the way toward where `data/real_output.csv` says (`factories_abroad`), and carried to
-   where they are used. `MEASURED` says how far for each good: three quarters for cars and about a third for steel and ships.
-   Going further moved small countries' incomes and took workers from America's farms. The Soviet Union, Germany and Japan
+   where they are used. `MEASURED` says how far for each good: three quarters for cars, about a third for steel and all of it for ships.
+   Going further with cars and steel moved small countries' incomes and took workers from America's farms. With a third for ships, the size of
+   Britain's yards hung on what the first balance happened to give them (36 levels in one build, 16 in the next). The Soviet Union, Germany and Japan
    made no returns of ships, so theirs stay as they are (`UNKNOWN`). A country delivers what it sells of these goods, oil and
    grain before its own people have enough (`FIRM`). Where a country is in both tables, `real_output.csv` decides the goods it
    lists and `exports.csv` the rest.
-   Every country with a port and 140,000 industrial workers (`YARD`) gets a shipyard of its own, and so do five subjects
+   Every country with a port and 140,000 industrial workers (`YARD`) gets a shipyard of its own, and so do six subjects
    that leave their overlord's market by 1952 (`APART`). The plan had Britain sell steamers to all of them, but in the
    twenty-fourth test game a dozen got none: a port without any gives a quarter of its ships and hires nobody, and then
    buys no steamers either. A yard makes far more than a small country's ports use, so it will stand partly idle.
@@ -94,6 +95,9 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    not at all, and the result is rounded (matched against the first test game's log).
 6. **Owners.** The state owns public buildings, and all industry under state-run economies. Farms belong to landowners,
    to their workers, or to cooperatives, by the law on land. The rest belongs to investors in the country's largest state.
+   Its trade center stands there too. India's and Portugal's are named (`SEATS`): the most people were in East Bengal and
+   Mozambique, so that in every game to December 27, 2026 Pakistan left with India's trade center and a third of its firms,
+   and India's GDP fell 18% in 1947.
 
 7. **Farmland.** Vanilla's arable land suits 1836. Where a state's land has no room for nine tenths of its farmers on
    subsistence farms, counting the land technology adds, `te_late_start_add_farmland`
@@ -107,6 +111,11 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 8. **Power.** As a new game opens no power plant has run, so the game puts every building whose method needs electricity
    back on the first method of its group: in the fifth test game wood stood at 99% over its base price, small arms at 87%
    and explosives at 51% for want of it. `te_late_start_power_on` puts the methods back ten days in.
+   A method given to a building that already runs it is listed twice, and the building then works, sells and employs twice over. In a
+   save of the 2026 start, whose files began as copies of these, 738 of 743 town centers had one so, with about 8,100 workers a level
+   instead of 4,000. So no history file sets a method any more, and every switch by script asks first (`te_late_start_run_on`). The town
+   centers get theirs on the first day (`te_late_start_run_towns`). In the short game of December 25, 2026 (build
+   a2563e15, to January 1948) no building of 14,896 had a method twice, and town centers employed about 5,000 workers a level. `data/measured.csv` comes from it.
 
 ## What it leaves rough
 
@@ -120,6 +129,20 @@ files, in about a minute; `--check` says whether they are current; `report` prin
   after that, and `te_late_start_skills_again` has the main mod work out who can do skilled work again. The census of the
   first day is logged before both. In the first five test games literacy was still the game's own, so engineers ran out
   (0.9 to 1.0 trained for each job in the big economies) and factories stayed partly empty.
+
+## How builders choose their method
+
+The AI goes by what a method earns, since the main mod took vanilla's `ai_selection = most_productive` out of
+`common/production_method_groups/13_construction.txt`. That line has the AI run the method that builds the most, whatever it earns, which
+suits vanilla, where the state pays the sectors. Here they live off their sales. By January 1950 in the twenty-fifth test game China's AI had 84 of
+97 levels on steel frames, 41.5 of them staffed: glass was 71% over base, steel and explosives also dear, and two sectors looked at
+could offer 12% and 35% of the usual wage. Iron frames next door were full.
+
+China starts on iron frames, but at start prices steel frames earn more there, as in most countries, so the start alone can't hold it. With
+both Chinas all on steel frames the estimate has glass 78% over base and a loss on every level, as the game had. Going by profit, as
+the AI does for factories, it should stop at about a fifth on steel frames, where the two earn about the same and both pay. That
+rests on a reading of the AI's defines (a base of 1,000 plus a level's profit, times 0.9 for a change to a method that makes more), which no game has
+confirmed; the self-check `late_start_builders` asks in January 1950.
 
 ## Prices and profits without the game
 
@@ -160,6 +183,14 @@ only a tenth of what it sells, so no method helps: steel has to cost some 10% mo
 and doesn't in America, which has mills to spare. More mills there would only stand emptier.
 In the twenty-fifth test game American steel stood at its base price from 1948 to 1955, with iron and coal under theirs, while
 factories lacked workers: `te_late_start_home_and_college` fades sooner since.
+
+## How fast it grows
+
+In the long game of December 27, 2026 (d9fd8188, to January 1956) America's income a head grew 56% from 1948 to 1955, against 20% in
+fact, so everybody else fell behind it. Its investors put 14% of its GDP into new buildings in 1948 and 26% in 1955; the real share was
+about a sixth (a figure from memory). `te_late_start_spending_at_last` takes over half of what they put aside, fading over twenty years. It works
+through the main mod's `country_weekly_investment_pool_mult`, which the banking entry reads, so it does nothing with that rule off.
+American firms owned 58 levels abroad in 1948 and 2,169 in 1955, 498 of them in France and 419 in Britain, so this slows those too.
 
 What is left and why: Britain's and Canada's power can't cross a border, and the game has no rivers to make it from. More
 coal and steel in America takes the workers who grow its grain. The trade needs 1,028 trade centers instead of 848, and by the

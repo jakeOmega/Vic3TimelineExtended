@@ -1,0 +1,16 @@
+# France opens a play on the Netherlands, for the side-taking check. Prussia keeps it in te_qa_play.
+c:FRA = {
+	create_diplomatic_play = {
+		target_country = c:NET
+		type = dp_humiliation
+	}
+}
+random_diplomatic_play = {
+	limit = {
+		initiator ?= { this = c:FRA }
+		target ?= { this = c:NET }
+	}
+	save_scope_as = te_qa_rw_play
+	root = { set_variable = { name = te_qa_play value = scope:te_qa_rw_play } }
+	debug_log = "TE_QA_RW third-party play open"
+}

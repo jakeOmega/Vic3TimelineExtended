@@ -297,30 +297,28 @@ sr_fl_ai_batteries = {
 					te_debris_index >= te_debris_tier_cluttered
 				}
 			}
-			if = {
-				limit = {
-					any_scope_building = {
-						is_building_type = building_orbital_defense_battery
-						NOT = { has_active_production_method = pm_orbital_battery_lasers }
-					}
-				}
-				te_activate_production_method = {
-					BUILDING = building_orbital_defense_battery
-					PM = pm_orbital_battery_lasers
-				}
+			sr_fl_ai_batteries_onto = { PM = pm_orbital_battery_lasers }
+		}
+		else = {
+			sr_fl_ai_batteries_onto = { PM = pm_orbital_battery_kinetic }
+		}
+	}
+}
+
+# Country scope. Each state's battery onto PM, unless it runs it: state by state,
+# since a call from the country would also reach the batteries already on PM and
+# give them a second copy (te_activate_production_method).
+sr_fl_ai_batteries_onto = {
+	every_scope_state = {
+		limit = {
+			any_scope_building = {
+				is_building_type = building_orbital_defense_battery
+				NOT = { has_active_production_method = $PM$ }
 			}
 		}
-		else_if = {
-			limit = {
-				any_scope_building = {
-					is_building_type = building_orbital_defense_battery
-					NOT = { has_active_production_method = pm_orbital_battery_kinetic }
-				}
-			}
-			te_activate_production_method = {
-				BUILDING = building_orbital_defense_battery
-				PM = pm_orbital_battery_kinetic
-			}
+		te_activate_production_method = {
+			BUILDING = building_orbital_defense_battery
+			PM = $PM$
 		}
 	}
 }

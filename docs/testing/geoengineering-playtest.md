@@ -1,6 +1,6 @@
 # The politics of geoengineering: play-test
 
-Behind `te_geoengineering_politics_on` (`common/scripted_triggers/global_warming_triggers.txt`) (on since 2026-12-24). How it works: `docs/systems/mod_systems/global_warming.md` § Geoengineering. Nothing here was run in game before merging.
+Behind `te_geoengineering_politics_on` (`common/scripted_triggers/global_warming_triggers.txt`) (switched off for the next release, 2026-12-25: set it to `always = yes` on a scratch copy to test). How it works: `docs/systems/mod_systems/global_warming.md` § Geoengineering. Nothing here was run in game before merging.
 
 Set-up: the Geoengineering technology and 3 °C of warming (`event te_debug_gw.1`), then adopt Aerosol Injection.
 

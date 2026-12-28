@@ -1038,20 +1038,23 @@ terms.
 
 An organization's Entrenchment is also its **clout**: each point raises its
 open body's ceiling, and its locals', by 3, and its Connections grow 2 a year
-faster. An actor is **Entitled** once its Entrenchment times its size reaches 4,
-and its card says so. A firm's size is 1 when it holds 2% of your building
+faster. An actor's **Entitlement**, shown on its page as a percentage, is how
+far it treats its privileges as its due. It is its Entrenchment times its size,
+and reaches 100% at 8. Each liability, imposed or agreed, takes off half
+of what a new privilege of its weight adds. A firm's size is 1 when it holds 2% of your building
 levels, and an organization's is 1 at 10% support; either is held between half
-and double. A firm that dominates your economy is Entitled at Entrenchment 2,
-a single heavy privilege, while a small firm almost never is. An
-Entitled firm petitions for the law it wants even when a movement would rise
-against it, its pressure for the law counts 50% more, and it takes a refused
-petition or a revoked privilege harder: its Grievance rises by half its
-Entrenchment more. An Entitled organization stops moderating its Demand and
-pushes the movements that oppose it toward revolt (see [Petitions from an
-organization](07-social-movements.md#petitions-from-an-organization)).
-Exclusive Representation, Auxiliary Deputization, Delegated Administration and
-Guaranteed Representation weigh 2 each, so two of them bring an organization of
-middling size to the line.
+and double, so a firm that dominates your economy reaches 100% twice as fast
+as a middling one. A firm's Entitlement has three effects, each in proportion to
+it. Its pressure for the law it wants counts up to 50% more. It takes a refused
+petition or a revoked privilege harder, its Grievance rising by up to half its
+Entrenchment more. And it takes a larger movement to keep it from petitioning
+for a law the movement would rise against: 10% support at no Entitlement, up to
+50%, and at 100% none stops it. An organization's Entitlement makes it cling to
+its Demand and pushes the movements that oppose it toward revolt (see [Petitions
+from an organization](07-social-movements.md#petitions-from-an-organization)).
+A few effects can't come by degrees. From 50% Entitlement, an organization
+takes its Demand to the far end of its cause, a regional bloc demands a
+permanent fiscal settlement and a criminal network a permanent truce.
 
 Liabilities you impose against an actor's will add up to its **Burden**. Each
 year a firm's Grievance rises with it, faster the heavier it is, and an
@@ -1069,8 +1072,8 @@ what you mean to do: let the agreement lapse, at no cost, or enforce it, at the
 price of imposing it.
 
 An AI government never lets an actor's privileges weigh more than 3 in all,
-less for a large actor (3 divided by its size), so none of its actors becomes
-Entitled. It never revokes a privilege by
+less for a large actor (3 divided by its size), so none of its actors reaches
+50% Entitlement. It never revokes a privilege by
 choice, and makes one grant a quarter: up to two National Champions, its
 largest Favored firms with a cartel and no charter; failing that, a council
 seat for a Favored firm whose group governs, a contract for a Favored arms or
@@ -2186,7 +2189,12 @@ bloc's largest state, its **anchor**. A state tends to stay where it was. An uni
 weight, only one that reaches it over your land, and never anchors one, so an
 overseas colony belongs to no bloc. A bloc that stays below 4% of the country's weight
 (its people and wealth), or holds a single state, for two years dissolves, and a new one forms where a region has
-drifted away from every bloc, but only if it would hold at least 5% of the weight. The
+drifted away from every bloc, but only if it would hold at least 5% of the weight. Once
+you hold all the blocs you can, one with at least twice the average number of
+states can split: if its far end outweighs your weakest bloc by a quarter for
+two years, that end leaves as a bloc of its own and the weakest dissolves. After
+a split, at least 15 years pass before the next. An incorporated state overseas
+favors the blocs whose anchors lie nearest. The
 page's Weight line shows where a bloc stands. The 1836 United States, for one, settles into a northern, a southern and a
 western bloc.
 
@@ -2299,7 +2307,7 @@ and its own cooperation); the bureaucracy it gives back; the upkeep of its
 privileges and liabilities and the cost of Development Grants; the part of the
 Regional Diversity drag it lifts; its Development Board's migration pull and its
 State Guard's calm in its states; a Special Economic Zone's construction; and,
-while it is Entitled, what its Caucus takes from your law enactment. A line
+what its Caucus takes from your law enactment. A line
 shows only while its figure is not zero. Under Defiance and the Capital the
 page also says, while no Non-Compliance runs, the Leverage at which one can
 begin and where the bloc stands now.
@@ -2402,9 +2410,9 @@ while it bears them:
 - **Unfunded Mandates** (weight 1): its income is halved, and the country gets
   some bureaucracy back.
 
-A bloc whose privileges reach Entrenchment 4 is **Entitled**. Its Caucus votes
-down your reforms, so laws are harder to enact, and the harder the stronger its
-Caucus. Every ten years it demands a permanent fiscal settlement. If you concede,
+A bloc's Caucus votes down your reforms, so laws are harder to enact, and the
+harder the stronger its Caucus and the higher the bloc's Entitlement. From 50%,
+at Entrenchment 4 with no liabilities, every ten years it demands a permanent fiscal settlement. If you concede,
 its states keep 10% of their tax capacity for good, a compact that never runs
 out. If you refuse, its Grievance rises by 2 and you lose 20 Favor with it.
 Federal Receivership takes a settlement back.
@@ -2459,7 +2467,11 @@ it. A Raid cuts located holdings by half but unlocated ones by only 15%, and
 a raid on a located Organized or Armed network breaks it down a stage.
 Militarized Police hit harder but raise its Heat. An Anti-Corruption Purge
 cuts its Bought Officials, deeply once they are known, at a cost in approval
-with your governing interest groups. Each year its Exposure adds to the search
+with your governing interest groups. While your posture toward the network is
+Restrained, your government uses these actions by itself, at most one a quarter
+and only with the authority to spare. It raids and prosecutes only located
+holdings of strength 10 or more, and doesn't raid during an Informal Truce.
+Each year its Exposure adds to the search
 for its Bought Officials. Exposure rises with a Ministry of Intelligence, weak
 privacy rights, a secret police, an open task force and its Heat. Open
 government speeds the search. Punishing criminal justice also raises
@@ -2504,9 +2516,9 @@ nor customs beside a Smuggling Corridor.
 
 A network fights reforms that hurt it, such as stronger policing, a secret
 police, open government or free trade. With enough Bought Officials it spends
-some of them to stall the law with a setback, once a year, or twice a year once
-it is Entitled. A network whose deals with you have made it Entitled and that
-holds an Informal Truce will, about once a decade, demand that the truce be
+some of them to stall the law with a setback, once a year, rising with its
+Entitlement to twice a year. A network at 50% Entitlement or more that holds an
+Informal Truce will, about once a decade, demand that the truce be
 made permanent. Concede, and you can no longer revoke it; only a raid breaks it.
 Refuse, and its Grievance rises and its Favor with you falls.
 

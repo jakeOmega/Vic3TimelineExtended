@@ -6,9 +6,11 @@ Proposal (three eras, loading screens, music): https://claude.ai/artifact/4x9P25
 
 ## Era Themes
 
-- **What:** entries in the game's own Theme menu that swap the interface skin, the paper map's sea and the table for an era's look. Cosmetic: no script reads them. The player picks a group (Mid-Century, Modern, Future) or each part alone.
+- **What:** entries in the game's own Theme menu that swap the interface skin, the paper map's sea and the table for an era's look. Cosmetic: no script reads them. The player picks a group (Mid-Century, Modern, Future) or each part alone, or leaves the menu on "Country Dynamic", which follows the country's technology.
+- **Country Dynamic** (owner, 2026-12-27): `dynamic_weight` decides, highest in the category wins, read for the player's own country. Television Broadcasting (era 7) opens Mid-Century at 1000, World Wide Web (era 9) Modern at 2000, Humanoid Robotics (era 11) Future at 3000; before that the base game's country themes (250 at most) show as usual. A country that is behind keeps the older look. The table's objects and cloth have no era version, so they stay the country's. **Not known: whether the game reads the weights again during play or only when a save is loaded.** Vanilla's `papermap_ep1` weight flips with every pound of GDP, which would make the map flicker if it were read often, so expect the switch at a load.
 - **Files:**
   - `scripts/image_pipeline/gen_era_themes.py`: draws every image. One `Palette` an era, `--theme` draws one. The drawing code is shared; a palette also sets its corners (`corner` scales their radius, `cut` cuts them at 45 degrees) and the sea names' font. It needs the Inter Display font (sea names, speed numerals); the map also reads the game's `land_mask.dds` (`--land-mask`), and `--only skin` skips it.
+  - `common/scripted_triggers/te_theme_triggers.txt`: the technology that opens each era.
   - `common/themes/te_era_themes.txt`: the menu entries. Vanilla's `themes.md` names old fields; copy `00_themes.txt`. `dlc` is optional.
   - `gfx/skins/<name>.skin` and `gfx/skins/<name>/`: each image stands in for the vanilla one of the same path under `gfx/interface`. An image a skin lacks falls back to vanilla's.
   - `gfx/map/textures/maptextures_<name>.settings` with `flatmap_<name>.dds`; `gfx/models/papermap/papermap_<name>.asset` puts the theme's textures on the base game's map edges and table meshes (a DLC's mesh would be missing for most players).

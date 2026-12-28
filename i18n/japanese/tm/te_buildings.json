@@ -19,6 +19,14 @@
   "en": "Afghan Nassaji Kabul Mills",
   "ja": "アフガン・ナッサジ・カブール織物工場"
  },
+ "building_air_base": {
+  "en": "Air Base",
+  "ja": "空軍基地"
+ },
+ "building_air_base_desc": {
+  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
+  "ja": "空襲に飛ぶ搭乗員と、航空機の運用を支える人員のための滑走路、格納庫、宿舎です。人員の配置されたレベルごとに、[concept_te_aw_campaign]に参加する航空機を#v 5#!大隊まで支援します。基地のない航空機は、半分の戦力で空襲します。"
+ },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "ja": "ジャン＝リュック・ラガルデール工場"

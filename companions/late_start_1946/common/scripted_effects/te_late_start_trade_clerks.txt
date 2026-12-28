@@ -17,4 +17,26 @@ te_late_start_keep_trade_clerks = {
 			}
 		}
 	}
+	# Small countries that live by trade: see the modifier
+	every_country = {
+		limit = {
+			OR = {
+				c:BEL ?= this
+				c:DEN ?= this
+				c:FIN ?= this
+				c:LUX ?= this
+				c:SWI ?= this
+			}
+		}
+		add_modifier = {
+			name = te_late_start_trading_nation
+			years = 20
+		}
+	}
+	c:ARA ?= {
+		add_modifier = {
+			name = te_late_start_oil_tankers
+			years = 20
+		}
+	}
 }

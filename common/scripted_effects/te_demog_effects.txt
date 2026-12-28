@@ -77,6 +77,7 @@
 #                       stored only below te_demog_k_sex_fewer_from (te_demog_sex_births_store); a seed removes it
 #   te_dg_births, te_dg_deaths  this year's, people (0 after a seed)
 #   te_dg_e0, te_dg_e0f, te_dg_e0m, te_dg_e65, te_dg_imr  the life table (IMR per 1,000)
+#   te_dg_e0_own        life expectancy before the deaths on top, the census's second guard's figure
 #   te_dg_tfr, te_dg_means, te_dg_desired, te_dg_natural  fertility (spec §2.3; te_dg_natural is
 #                       women's legal standing, phase 2 step 4)
 #   te_dg_pr_lm, te_dg_pr_bs  the practices' shares, Late Marriage and Birth Spacing, 0-1 (te_demog_practice_effects.txt;
@@ -574,6 +575,9 @@ te_demog_prepare = {
 		set_local_variable = { name = te_dg_wa_oa value = var:te_dg_old_age }
 	}
 	te_demog_life_table = yes
+	# the model's own figure, before the deaths on top (flu, famine, devastation) are scaled into the causes and the
+	# table is run again (#2273): what the census's second guard reads, so a real epidemic isn't taken for a broken census
+	set_variable = { name = te_dg_e0_own value = var:te_dg_e0 }
 	set_variable = { name = te_dg_means value = te_demog_means }
 	# phase 2 step 3b: the family policy term and Family Housing's urban share, stored for the tooltips (generated)
 	te_demog_family_policy_store = yes

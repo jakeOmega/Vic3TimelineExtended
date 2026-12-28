@@ -98,12 +98,23 @@ te_reb_militant = {
 	trigger_if = {
 		limit = { te_reb_has_org = yes }
 		te_pa_v_stage >= 4
-		te_pa_v_arm >= 10
-		political_movement_radicalism >= 0.5
+		te_reb_gate_wing = yes
+		te_reb_gate_anger = yes
 	}
 	trigger_else = {
 		political_movement_radicalism >= 0.65
 	}
+}
+
+# Scope: political movement with an Armed organization. What else it needs before it may
+# rise, one by one: te_reb_census counts how many each stops.
+te_reb_gate_kind = { te_reb_kind_fights = yes }
+# 5, not the 10 a wing opens with: 11 of 16 Armed organizations stood below 10, and that alone
+# held back five of them (test game, 2026-12-25).
+te_reb_gate_wing = { te_pa_v_arm >= 5 }
+te_reb_gate_anger = { political_movement_radicalism >= 0.5 }
+te_reb_gate_rest = {
+	NOT = { has_variable = te_reb_quiet }
 }
 
 # Scope: political movement. It could take to the hills now.
@@ -116,9 +127,19 @@ te_reb_may_rise = {
 }
 
 # Scope: political movement. Its revolution or secession has broken out: one that only
-# organizes reads below 1.
+# organizes reads below 1. By either link, as te_pa_org_in_uprising: its own, or its
+# country's civil war that names it.
 te_reb_in_civil_war = {
-	civil_war ?= { civil_war_progress >= 1 }
+	save_temporary_scope_as = te_reb_t_mv
+	OR = {
+		civil_war ?= { civil_war_progress >= 1 }
+		owner ?= {
+			any_civil_war = {
+				civil_war_progress >= 1
+				political_movement ?= { this = scope:te_reb_t_mv }
+			}
+		}
+	}
 }
 
 # Scope: political movement; the hooks Private Actors reads. It has a rebellion, and
@@ -134,9 +155,18 @@ te_reb_is_relieved = {
 
 # ---- The land ----
 
-# Scope: state. A rising could start or arrive here.
+# Scope: state. A rising could start or arrive here. The capital only in a country with no
+# other state: in the third test game most of the countries with a movement ready to rise
+# had just the one (Panama, El Salvador), and none of them ever could.
 te_reb_can_reach = {
-	is_capital = no
+	OR = {
+		is_capital = no
+		owner ?= {
+			NOT = {
+				any_scope_state = { is_capital = no }
+			}
+		}
+	}
 	is_under_colonization = no
 	state_population >= 50000
 	NOT = { has_variable = te_reb_in }
@@ -158,6 +188,16 @@ te_reb_its_land = {
 	}
 	trigger_else = {
 		te_reb_rural_share >= 0.4
+	}
+}
+
+# Scope: political movement, saved as te_reb_mv. Its country has a state it could rise in.
+te_reb_has_ground = {
+	owner ?= {
+		any_scope_state = {
+			te_reb_can_reach = yes
+			te_reb_its_land = yes
+		}
 	}
 }
 
@@ -232,5 +272,14 @@ te_reb_ai_can_pay = {
 	owner = {
 		scaled_debt <= 0
 		scaled_gold_reserves >= 0.25
+	}
+}
+# And has the authority for Relief, unless it pays for it already: other systems take it too (price raids, a ruling
+# party, an organization's charter), and none of them sees the rest coming.
+te_reb_ai_can_relieve = {
+	te_reb_ai_can_pay = yes
+	OR = {
+		var:te_reb_answer = 3
+		owner = { authority >= 50 }
 	}
 }

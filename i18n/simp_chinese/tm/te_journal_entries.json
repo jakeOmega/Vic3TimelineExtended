@@ -368,8 +368,8 @@
   "zh": "平反昭雪"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "zh": "#title 平反昭雪#!\\n立即消除当前恶名的10%。\\n五年内：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n花费#v 300#!点[concept_ch_soft_power]。"
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "zh": "#title 平反昭雪#!\\n立即消除最多#v 10#!点恶名。\\n五年内：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n花费#v 300#!点[concept_ch_soft_power]。"
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",
@@ -436,7 +436,7 @@
   "zh": "#title $ch_we_fair_name$#!\\n一项[concept_ch_world_event]，每5年召开一次。工业、科学和艺术方面的[concept_ch_fit]会提高竞标的几率。\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
   "zh": "#title $ch_we_games_name$#!\\n一项[concept_ch_world_event]，在希腊重启奥运会或任一国家掌握大众传媒后，每4年举办一次。在开放出价之前，主办国由抽签决定，无需出价。体育和繁荣方面的[concept_ch_fit]会提高出价的胜算。\\n每个派出队伍的国家会在四年内获得少量[concept_prestige]。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
@@ -2112,8 +2112,8 @@
   "zh": "#bold 起源：#!选择新信仰从何而来。"
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "zh": "#bold 传教：#!准备度为#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!，每月增长#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!。准备度衡量政府及其机构对确立新信仰为官方信仰做了多少准备，并不计算信徒人数。增长从#v 3#!起算，绝不低于#v 1#!，也不高于#v 8#!。准备度达到#v 50#!即可与旧信仰决裂，达到#v 100#!则不会产生[Concept('concept_radical', '激进派')]。"
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "zh": "#bold 传教：#!准备度为#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!，每月增长#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!。准备度衡量政府及其机构对确立新信仰为官方信仰做了多少准备。增长从#v 3#!起算，绝不低于#v 1#!，也不高于#v 8#!。准备度达到#v 50#!即可与旧信仰决裂。只要准备度不足#v 100#!，就会有部分旧信仰信徒变为[Concept('concept_radical', '激进派')]，我们对旧信仰财产的处置同样会造成这一后果。"
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -5536,12 +5536,12 @@
   "zh": "#header 完整度#!\\n殖民地的[concept_sr_integrity]，范围为 #v 0#! 至 #v 100%#!。降至 #v 0#! 时，敌方可以夺取或摧毁它。"
  },
  "je_space_race_widget_def_level_tt": {
-  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
-  "zh": "#header 防御设施#!\\n据点的防御设施等级。每级会对逼近的敌方[concept_sr_space_fleet]打出 #v 15#! 点强度、系数为 #v 1.5#! 的火力，并按[concept_sr_integrity]折算。每级都让殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，防御设施也会保卫我们在该处的其他殖民地：对这些殖民地，它们以全额强度开火，并按遭到攻击的殖民地的完整度折算，而削弱该殖民地被消耗速度的效果减半。"
+  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
+  "zh": "#header 防御设施#!\\n据点的防御设施等级。每级会对逼近的敌方[concept_sr_space_fleet]打出 #v 15#! 点强度、系数为 #v 1.5#! 的火力，并按[concept_sr_integrity]折算。每级都让殖民地更难被消耗殆尽。在月球和火星上，防御设施也会保卫我们在该处的其他殖民地：对这些殖民地，它们以全额强度开火，并按遭到攻击的殖民地的完整度折算，而削弱该殖民地被消耗速度的效果减半。"
  },
  "je_space_race_widget_def_marines_tt": {
-  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon, Mercury, Venus, Mars and Titan, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, they are all lost.",
-  "zh": "#header 海军陆战队#!\\n守卫该据点的我方[concept_sr_marines]：驻在此处的，以及在月球、水星、金星、火星和土卫六上驻在我们其他殖民地的。敌方要夺取据点，所需兵力必须超过这些陆战队与据点民兵之和的1.5倍（每20,000人一个营，至少一个营）。攻击会杀伤相当于该总数一半的敌方陆战队。据点一旦陷落，这些陆战队全部损失。"
+  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
+  "zh": "#header 海军陆战队#!\\n守卫该据点的我方[concept_sr_marines]：驻在此处的，以及在月球和火星上驻在我们其他殖民地的。敌方要夺取据点，所需兵力必须超过这些陆战队与据点民兵之和的1.5倍（每2万人一个营，至少一个营）。攻击会杀伤相当于该总数一半的敌方陆战队。据点一旦陷落，这些陆战队全部损失。"
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHolding all our colonies there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] would take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
@@ -5568,8 +5568,8 @@
   "zh": "需求"
  },
  "je_space_race_widget_def_need_tt": {
-  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. On the Moon, Mercury, Venus, Mars and Titan, the figure counts the people of all our colonies there. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
-  "zh": "#header 所需海军陆战队#!\\n该数字是我们要以武力控制此殖民地所需的[concept_sr_marines]营数，设想它在 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! 级[concept_sr_colony_autonomy]时宣布独立。每 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! 人需要一个营，向上取整，因此只要殖民地有人口就需要一个营。在月球、水星、金星、火星和土卫六上，该数字统计的是我们在该处所有殖民地的人口。驻防命令等待期间，该数字至少为 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!，因为驻军要等到这么多陆战队到位才会开始。该处陆战队少于所需时，此数字显示为红色。"
+  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. It also counts our other colonies on the same world already held by force. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
+  "zh": "#header 所需海军陆战队#!\\n该数字是我们要以武力控制此殖民地所需的[concept_sr_marines]营数，设想它在 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! 级[concept_sr_colony_autonomy]时宣布独立。每 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! 人需要一个营，向上取整，因此只要殖民地有人口就需要一个营。该数字还计入我们在同一星球上已经以武力控制的其他殖民地。驻防命令等待期间，该数字至少为 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!，因为驻军要等到这么多陆战队到位才会开始。该处陆战队少于所需时，此数字显示为红色。"
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -6716,8 +6716,8 @@
   "zh": "出发"
  },
  "je_space_race_widget_fl_intel_shared": {
-  "en": "The holder's other colonies on the same world count too.",
-  "zh": "持有者在同一天体上的其他殖民地也计入在内。"
+  "en": "On the Moon and Mars, the holder's other colonies there count too.",
+  "zh": "在月球和火星上，持有者在当地的其他殖民地也计入在内。"
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -7580,8 +7580,8 @@
   "zh": "登船"
  },
  "je_space_race_widget_ld_intro": {
-  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon, Mercury, Venus, Mars and Titan, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
-  "zh": "“登陆”最多把舰上所述数量的陆战队放在殖民地，作为其驻军；“登舰”最多把我方在该处所述数量的陆战队接回舰上，数量以舰队的容纳空间为限。在月球、水星、金星、火星和土卫六上，我们某处殖民地的陆战队会保卫我们在该处的所有殖民地；在其他任何地方，只保卫它们所在的殖民地。"
+  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon and Mars, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
+  "zh": "“登陆”最多把舰上所述数量的陆战队放在殖民地，作为其驻军；“登舰”最多把我方在该处所述数量的陆战队接回舰上，数量以舰队的容纳空间为限。在月球和火星上，我们某处殖民地的陆战队会保卫我们在该处的所有殖民地；在其他任何地方，只保卫它们所在的殖民地。"
  },
  "je_space_race_widget_ld_title": {
   "en": "Marines",
@@ -7720,8 +7720,8 @@
   "zh": "#header 文化中心#!\\n剧院、广播以及殖民地自己的节庆：每级满员 #v +3%#! 文化吸引力和 #v +1%#! 威望，并且每级满员为该殖民地增加 #v +1#! 点[concept_sr_resort_draw]，来吸引前来观赏的游客。"
  },
  "je_space_race_widget_mod_def_tt": {
-  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level needs #v 1,000#! [concept_sr_space_personnel].",
-  "zh": "#header 防御设施#!\\n防御设施对逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，它们也保卫我们在该天体上的其他殖民地。木星、土星、天王星或海王星的每颗卫星只由自己的防御设施守卫，尽管轨道船坞的[concept_sr_yard_reach]覆盖其行星的所有卫星。在“简易殖民”下，防御设施不起作用。防御设施是一种[concept_sr_module]，需要乘员。每级需要 #v 1,000#! [concept_sr_space_personnel]。"
+  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level also needs #v 1,000#! [concept_sr_space_personnel].",
+  "zh": "#header 防御设施#!\\n防御设施对逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球和火星上，它们也保卫我们在该天体上的其他殖民地。木星、土星、天王星或海王星的每颗卫星只由自己的防御设施守卫，尽管轨道船坞的[concept_sr_yard_reach]覆盖其行星的所有卫星。在“简易殖民”下，防御设施不起作用。防御设施是一种[concept_sr_module]，需要乘员。每级还需要 #v 1,000#! [concept_sr_space_personnel]。"
  },
  "je_space_race_widget_mod_dismantling_tt": {
   "en": "#header Coming Down#!\\nLevels of this module are being taken down. They come down together when the months shown run out, and they work until then. A blockade holds the work where it is. Losing the colony, or its occupation, ends the work. While Habitats come down, the colony takes in no more people than the room it will have.",
@@ -8832,8 +8832,8 @@
   "zh": "#header 深空探测器#!\\n#bold 如果我们是第一个完成此事的国家：#!\\n[GetStaticModifier('sr_first_probe').GetDesc]\\n#bold 如果另一强国抢先：#!\\n[GetStaticModifier('sr_probe').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization": {
-  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 45 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
-  "zh": "#header 太阳系殖民#!\\n每建立一处殖民地，就会为此日志条目永久增加该据点自身的修正，且一处据点只能被宣称一次。当全部45处都被宣称后，计划将授予：\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 登月竞赛#!\\n旧的月球基地里程碑的奖励，即各据点之间唯一的竞赛，归于由我们自己的舰队建立的第一处月球殖民地。\\n#bold 如果这是任何国家建立的第一处：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 如果另一国家的先建成：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
+  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 40 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
+  "zh": "#header 太阳系殖民#!\\n每建立一处殖民地，就会为此日志条目永久增加该据点自身的修正，且一处据点只能被宣称一次。当全部40处都被宣称后，计划将授予：\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 登月竞赛#!\\n旧的月球基地里程碑的奖励，即各据点之间唯一的竞赛，归于由我们自己的舰队建立的第一处月球殖民地。\\n#bold 如果这是任何国家建立的第一处：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 如果另一国家的先建成：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization_full": {
   "en": "#header Colony Ships#!\\nOur colony ships at Earth, less any setback debt, toward the next colony.\\n\\n$je_space_race_widget_reward_solar_colonization$",
@@ -10575,6 +10575,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "zh": "在你的首都建造$building_strategic_reserve_hub$，或采取决议#b $te_decision_establish_strategic_reserve$#!。"
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "zh": "空中战争"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "zh": "我们的$building_air_base$等级太少，或人手不足。我方空袭只能以全部实力的#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#!进行。"
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 城市#!。"
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "zh": "本场战争中，我方已有#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#!人在空袭中丧生。"
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "zh": "我们的[concept_te_aw_strength]为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!。敌方以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!的防御迎击，我方轰炸机有#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#!突防成功。"
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!。"
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!和#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!。"
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!、#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!和#v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!。"
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "zh": "我们的飞机留作#v 本土防御#!。我方轰炸机能够打到[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]。"
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 工业#!。"
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "zh": "轰炸机已经停飞。"
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "zh": "我们的飞机太少，无法轰炸任何人。军事基地、雷达以及我们拥有的飞机守卫着我们的地区。"
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "zh": "我方轰炸机打不到任何敌人，因此我们的飞机留作#v 本土防御#!。"
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName]正在轰炸我们。本场战争的空袭已造成我方#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!人死亡。"
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 铁路#!。"
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "zh": "这场战争不再只在前线进行。轰炸机可以越过军队，打击其后方的工厂、铁路和城市。每个政府都必须决定是发动[concept_te_aw_campaign]，还是把飞机留作本土防御。"
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "zh": "我们的[concept_te_aw_strength]为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!。"
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "zh": "城市遭受的破坏正在降低我们的[concept_war_support]。"
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "zh": "我国人民已习惯了空袭，并对敌人心怀愤怒。城市遭受的破坏如今反而提高了我们的[concept_war_support]。"
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName]的轰炸机能够打到我们。"
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "zh": "停火线"
@@ -10596,8 +10676,8 @@
   "zh": "停火线位于我国与[ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]之间。同一个民族生活在线的两侧，分属两个政府。"
  },
  "je_te_cease_fire_line_terms": {
-  "en": "Tension is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! by up to [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] a month.\\n• Armistice: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• Relations: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• Rivalry: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• Opposed governments: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• Divided people: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• Fortifications: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• UN peacekeepers: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• Years since the armistice: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\nThe chance of an incident is [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% a month. When Tension is at [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] or higher, and the armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old, a side that claims land across the line and is allowed to start a [concept_diplomatic_play] can use an incident to end the truce and demand that land. Ending the truce that way costs no [concept_infamy] of its own.\\n\\nOnce Tension has been at [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] or lower for [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] months in all, the line becomes an ordinary border. So far it has been for [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0].",
-  "zh": "紧张度正向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#!移动，每月至多[GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0]点。\\n• 停战协定：[GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• 关系：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• 宿敌：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• 政府对立：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• 民族分裂：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• 工事：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• 联合国维和部队：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• 停战以来的年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\n每月发生事件的几率为[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]%。当紧张度达到[GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0]或更高，且停战协定已至少满[GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0]个月时，对线对面土地有宣称、并且能够发起[concept_diplomatic_play]的一方，可以借某一事件结束停战并索要该土地。以这种方式结束停战本身不增加[concept_infamy]。\\n\\n一旦紧张度处于[GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0]或更低的时间累计达到[GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0]个月，停火线就变为普通边界。目前已累计[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0]个月。"
+  "en": "Tension is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! by up to [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] a month.\\n• Armistice: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|=-0]\\n• Relations: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|=-0]\\n• Rivalry: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|=-0]\\n• Opposed governments: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|=-0]\\n• Divided people: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|=-0]\\n• Fortifications: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|=-0]\\n• UN peacekeepers: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|=-0]\\n• Years since the armistice: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|=-0]\\n\\nThe chance of an incident is [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% a month. When Tension is at [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] or higher, and the armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old, a side that claims land across the line and is allowed to start a [concept_diplomatic_play] can use an incident to end the truce and demand that land. Ending the truce that way costs no [concept_infamy] of its own.\\n\\nOnce Tension has been at [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] or lower for [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] months in all, the line becomes an ordinary border. So far it has been for [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0].",
+  "zh": "紧张度正向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#!移动，每月至多[GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0]点。\\n• 停战协定：[GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|=-0]\\n• 关系：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|=-0]\\n• 宿敌：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|=-0]\\n• 政府对立：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|=-0]\\n• 民族分裂：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|=-0]\\n• 工事：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|=-0]\\n• 联合国维和部队：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|=-0]\\n• 停战以来的年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|=-0]\\n\\n每月发生事件的几率为[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]%。当紧张度达到[GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0]或更高，且停战协定已至少满[GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0]个月时，对线对面土地有宣称、并且能够发起[concept_diplomatic_play]的一方，可以借某一事件结束停战并索要该土地。以这种方式结束停战本身不增加[concept_infamy]。\\n\\n一旦紧张度处于[GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0]或更低的时间累计达到[GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0]个月，停火线就变为普通边界。目前已累计[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0]个月。"
  },
  "je_te_cease_fire_line_truce_holds": {
   "en": "Our [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName] holds.",
@@ -10627,6 +10707,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "zh": "来自[ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName]的公司与我们分享利润。上个月，该国政府向我们支付了#G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!。协议总共为期十年，有效期间我们不能向任何业主国发出通知。"
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "zh": "要求收归的公众呼声为#v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#!（满分100）。"
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "zh": "我们仍欠原业主#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#!的补偿款。除非处于[concept_default]状态，我们每月支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#!。"
@@ -10655,6 +10739,38 @@
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。"
  },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。其次是[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!。"
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。其次是[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!，以及[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!。"
+ },
+ "je_te_government_loans": {
+  "en": "Loans Between Governments",
+  "zh": "政府间贷款"
+ },
+ "je_te_government_loans_invalid_conclusion_desc": {
+  "en": "We owe no other government money, and none owes us.",
+  "zh": "我们不欠任何外国政府钱，也没有哪国政府欠我们钱。"
+ },
+ "je_te_government_loans_lent": {
+  "en": "Other governments owe us #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!.",
+  "zh": "外国政府欠我们#G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!。"
+ },
+ "je_te_government_loans_owed": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! at #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#! interest a year. Our next monthly payment is #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!, and the debt is paid in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#! years. We pay nothing while we are in [concept_default] or at war with the lender.",
+  "zh": "我们欠[ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName]#R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!，年利率#v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#!。下一期月供为#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!，债务将在#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#!年后还清。我们处于[concept_default]状态或与贷款国交战时，不支付任何款项。"
+ },
+ "je_te_government_loans_reason": {
+  "en": "Governments lend to each other by treaty, with a $te_government_loan$. The borrower pays the lender every month until the debt is gone. It can also pay early, ask for better terms, or refuse to pay.",
+  "zh": "各国政府通过条约以$te_government_loan$相互借贷。借款国每月向贷款国还款，直至债务清偿。它也可以提前还清、请求更优条件，或拒绝还款。"
+ },
+ "je_te_government_loans_waits": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Our payments start in #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! months, and no interest is charged until then.",
+  "zh": "我们欠[ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName]#R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!。还款将在#v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#!个月后开始，此前不计利息。"
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "zh": "地图室"
@@ -10662,6 +10778,82 @@
  "je_te_map_room_reason": {
   "en": "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above. Hover a state for its figure. The map shows only while this page is open. The eye at the top left fades the page, so you can see the map behind it.",
   "zh": "根据人口普查和国家状况绘制的世界地图。用上方的按钮选择地图。悬停在地区上可查看其数值。地图只在此页面打开时显示。左上角的眼睛可使页面淡出，让你看到其后的地图。"
+ },
+ "je_te_occ_land": {
+  "en": "Under Foreign Occupation",
+  "zh": "外国占领之下"
+ },
+ "je_te_occ_land_broken": {
+  "en": "We have replaced the laws of the settlement on who governs or who votes, so the new government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted.",
+  "zh": "我们更换了战后安排中关于谁执政或谁投票的法律，因此新政府每月损失#R 4#!点。其扎根程度为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!。"
+ },
+ "je_te_occ_land_holds": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.",
+  "zh": "新政府的扎根程度为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!，每月增加#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#!点。达到#v 75%#!时，占领国撤离后它能站稳；低于#v 40%#!时，少有人会捍卫它。"
+ },
+ "je_te_occ_land_invalid_conclusion_desc": {
+  "en": "The occupation is over.",
+  "zh": "占领结束了。"
+ },
+ "je_te_occ_land_reason": {
+  "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
+  "zh": "一支外国军队驻扎在我国，我国政府由它扶植而成。我国人民对此接受到何种程度，即为认同度。认同度越高，新政府扎根越快。"
+ },
+ "je_te_occ_land_status": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and has not said when it will leave. It leaves after #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! months at the latest, and has been here for #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]占领着我国，尚未说明何时撤离。它最迟在#v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#!个月后撤离，至今已驻留#v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!个月。"
+ },
+ "je_te_occ_land_status_day": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and will leave in #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! months.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]占领着我国，将在#v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#!个月后撤离。"
+ },
+ "je_te_occ_land_terms": {
+  "en": "Consent is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]",
+  "zh": "认同度正移向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!。\\n• 占领：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 政府的[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• 方针：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• 已宣布撤离日期：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• 战争积怨：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• 占领年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]"
+ },
+ "je_te_occ_power": {
+  "en": "The Countries We Occupy",
+  "zh": "我们占领的国家"
+ },
+ "je_te_occ_power_broken": {
+  "en": "It has replaced the laws of the settlement on who governs or who votes, so its government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted.",
+  "zh": "该国更换了战后安排中关于谁执政或谁投票的法律，因此其政府每月损失#R 4#!点。其扎根程度为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!。"
+ },
+ "je_te_occ_power_day": {
+  "en": "We leave in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! months.",
+  "zh": "我们将在#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#!个月后撤离。"
+ },
+ "je_te_occ_power_invalid_conclusion_desc": {
+  "en": "We occupy nobody.",
+  "zh": "我们没有占领任何国家。"
+ },
+ "je_te_occ_power_no_day": {
+  "en": "We have been there for #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#! months and have not named a day to leave.",
+  "zh": "我们已驻留#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#!个月，尚未宣布撤离日期。"
+ },
+ "je_te_occ_power_reason": {
+  "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
+  "zh": "我们更换了一个战败国的政府，并留了下来。人民接受的政府会扎根，我们撤离后它能站稳。人民不接受的政府少有人捍卫。"
+ },
+ "je_te_occ_power_status_hold": {
+  "en": "We hold [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName] and leave its economy alone.",
+  "zh": "我们维持对[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]的占领，不干预其经济。"
+ },
+ "je_te_occ_power_status_punish": {
+  "en": "We are punishing [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]: its factories are taken apart and it pays us.",
+  "zh": "我们正在惩罚[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]：拆解其工厂，并让它向我们支付赔款。"
+ },
+ "je_te_occ_power_status_rebuild": {
+  "en": "We are paying to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName].",
+  "zh": "我们正出资重建[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]。"
+ },
+ "je_te_occ_power_status_unpaid": {
+  "en": "We have promised to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName], but we are in [concept_default] and pay nothing.",
+  "zh": "我们承诺过重建[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]，但我们处于[concept_default]状态，分文未付。"
+ },
+ "je_te_occ_power_terms": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.\\n\\nConsent is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! and moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]",
+  "zh": "新政府的扎根程度为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!，每月增加#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#!点。达到#v 75%#!时，占领国撤离后它能站稳；低于#v 40%#!时，少有人会捍卫它。\\n\\n认同度为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#!，正移向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!。\\n• 占领：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 政府的[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• 方针：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• 已宣布撤离日期：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• 战争积怨：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• 占领年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
   "en": "Occupied Land",
@@ -10996,8 +11188,8 @@
   "zh": "某个[concept_political_movement]已在我国部分地区拿起武器。请选择如何应对每一场[concept_te_rebellion]。动用武力可以夺回地盘，但会提高该运动的[Concept('concept_activism','活跃度')]。当[Concept('concept_activism','活跃度')]达到100%时，它将发动[concept_civil_war]。"
  },
  "je_te_rebellions_status": {
-  "en": "The rebels gain or lose ground each month. A [concept_te_rebellion] ends when the army has beaten it, or when its movement's [Concept('concept_activism','Activism')] stays under 40% for six months. An organization that was Armed ends it too if it gives up its weapons, for which we can offer it terms.",
-  "zh": "叛军每月扩大或丢失地盘。当军队击败叛军，或其运动的[Concept('concept_activism','活跃度')]连续六个月低于40%时，[concept_te_rebellion]结束。处于武装阶段的组织若放弃武器，叛乱同样结束，为此我们可以向它提出条件。"
+  "en": "The rebels gain or lose ground each month.",
+  "zh": "叛军每月扩大或丢失地盘。"
  },
  "je_te_rebellions_status_after": {
   "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
@@ -11026,6 +11218,42 @@
  "je_te_resistance_terms": {
   "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
   "zh": "抵抗程度正趋向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!。每月最多上升[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0]，最多下降[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0]。\\n• 被占领土地：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]兵力更强的军队：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• 外国军火：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• 我国政府的[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• 占领方的方针：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\n人民战争将前四项乘以1.5。过往的报复使抵抗程度不会低于[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0]。"
+ },
+ "je_te_superpowers": {
+  "en": "Superpower Rivalry",
+  "zh": "超级大国的对抗"
+ },
+ "je_te_superpowers_detente": {
+  "en": "\\n\\nThe two are in a #G détente#!. Neither can start a world war against the other.",
+  "zh": "\\n\\n两国处于#G 缓和#!状态。任何一方都不能对另一方发动世界大战。"
+ },
+ "je_te_superpowers_hot": {
+  "en": "\\n\\nStrain doesn't fall by itself while a nuclear crisis between the two goes on, or while one of them arms or fights the other's friends.",
+  "zh": "\\n\\n两国之间的核危机持续期间，或其中一方武装或攻打对方的友邦期间，对立度不会自行下降。"
+ },
+ "je_te_superpowers_invalid_conclusion_desc": {
+  "en": "The rivalry no longer concerns us.",
+  "zh": "这场对抗已与我们无关。"
+ },
+ "je_te_superpowers_reason": {
+  "en": "Two powers stand at the head of the two great camps, and each sees the other as its main opponent. [concept_te_spr_strain] measures how badly they get along. Countries in neither camp can take up [concept_te_non_alignment].\\n\\nThe rivalry is settled when Strain stays at #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! or less for #v 5#! years. It also ends if one of the two is no longer an independent [concept_great_power] at the head of a [concept_power_bloc], or has less than 25% of the other's [concept_prestige], for about a year.",
+  "zh": "两个大国各自领导着两大阵营之一，彼此视对方为主要对手。[concept_te_spr_strain]衡量两国关系的恶劣程度。两个阵营之外的国家可以奉行[concept_te_non_alignment]。\\n\\n当对立度连续#v 5#!年保持在#v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#!或以下时，对抗即告了结。如果两国中有一国不再是领导着[concept_power_bloc]的独立[concept_great_power]，或其[concept_prestige]不足对方的25%，这种状况持续约一年后，对抗也会结束。"
+ },
+ "je_te_superpowers_status_neutral": {
+  "en": "We are non-aligned between #v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#! and #v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!.\\n\\nStanding with [GetGlobalVariable('te_spr_a').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\nStanding with [GetGlobalVariable('te_spr_b').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\nWeight: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!",
+  "zh": "我们在#v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#!与#v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!之间保持不结盟。\\n\\n在[GetGlobalVariable('te_spr_a').GetCountry.GetName]那里的地位：#v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\n在[GetGlobalVariable('te_spr_b').GetCountry.GetName]那里的地位：#v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\n分量：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!"
+ },
+ "je_te_superpowers_status_over": {
+  "en": "The rivalry is over.",
+  "zh": "对抗已经结束。"
+ },
+ "je_te_superpowers_status_power": {
+  "en": "The other superpower is #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!.\\n\\nNon-aligned people closer to us: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!",
+  "zh": "另一个超级大国是#v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!。\\n\\n更亲近我们的不结盟人口：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!"
+ },
+ "je_te_superpowers_strain": {
+  "en": "\\n\\n[concept_te_spr_strain] moves by 1 a month to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!, the sum of these:\\nBase: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\nRelations between the two: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\nOpposed ideologies: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\nNuclear agreements: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!",
+  "zh": "\\n\\n[concept_te_spr_strain]每月向#v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!移动1点，该值为以下各项之和：\\n基础值：#v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\n两国关系：#v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\n意识形态对立：#v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\n核协议：#v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!"
  },
  "je_te_wp_row_tt": {
   "en": "#header [Country.GetCustom('te_wp_name')]#!\\n[concept_te_world_prize] goes to one person every two years: a scientist, then an artist, then a ruler who worked for peace.",
@@ -16406,6 +16634,14 @@
  "je_world_war_brink_powers_unmet": {
   "en": "\\n  @red_cross! At least three great powers",
   "zh": "\\n  @red_cross! 至少三个列强"
+ },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "zh": "\\n  @red_cross! 我们不受$te_renunciation_of_war$约束"
+ },
+ "je_world_war_brink_rival_detente": {
+  "en": "\\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: we are in a détente with ours, with [concept_te_spr_strain] at #v 30#! or less",
+  "zh": "\\n  @red_cross! 被我们宣布为[Concept('concept_rivalry','$concept_rival|q$')]的对立阵营列强：我们与本方的宿敌处于缓和状态，[concept_te_spr_strain]在#v 30#!或以下"
  },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",

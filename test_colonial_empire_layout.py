@@ -80,7 +80,7 @@ RETIRED_KEYS = ["je_colonial_empire_status_summary", "je_colonial_empire_ov_pie_
                 "je_colonial_empire_pressure_quiet_tt", "je_colonial_empire_ov_legend_note",
                 "je_colonial_empire_ov_held", "je_colonial_empire_cost_invest",
                 "je_colonial_empire_cost_garrison", "je_colonial_empire_cost_assimilation"]
-# The eleven drift groups, the monthly limit and the total, and where each reads.
+# The twelve drift groups, the monthly limit and the total, and where each reads.
 # The three that iterate read the snapshot through guarded values.
 TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
          ("laws", "ScriptValue('colonial_stability_drift_laws')"),
@@ -90,14 +90,15 @@ TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
          ("domestic", "ScriptValue('colonial_stability_drift_domestic')"),
          ("support", "ScriptValue('colonial_stability_drift_support')"),
          ("actors", "ScriptValue('colonial_stability_drift_actors')"),
+         ("campaigns", "ScriptValue('colonial_stability_drift_campaigns')"),
          ("overreach", "ScriptValue('colonial_empire_disp_d_overreach')"),
          ("gp", "ScriptValue('colonial_empire_disp_d_gp')"),
          ("acceptance", "ScriptValue('colonial_empire_disp_d_acceptance')"),
          ("cap", "ScriptValue('colonial_stability_drift_cap_display')"),
          ("total", "ScriptValue('colonial_stability_drift_total_display')")]
-# The ten terms drawn as pillar bars; the base decline is a constant, and the
+# The eleven terms drawn as pillar bars; the base decline is a constant, and the
 # monthly limit and the total are sums, so those three rows have no bar.
-PILLARS = ["laws", "igs", "rank", "policies", "domestic", "support", "actors", "overreach", "gp", "acceptance"]
+PILLARS = ["laws", "igs", "rank", "policies", "domestic", "support", "actors", "campaigns", "overreach", "gp", "acceptance"]
 READY = "GetScriptedGui('colonial_empire_display_ready').IsShown"
 
 
@@ -267,7 +268,7 @@ class FlagTest(unittest.TestCase):
 
     def test_section_flags_say_their_default(self):
         flags = set(re.findall(r"GetVariableSystem\.Toggle\('(\w+)'\)", self.text))
-        self.assertEqual(len(flags), 7)
+        self.assertEqual(len(flags), 8)
         for f in flags:
             self.assertRegex(f, r"^colonial_empire_\w+_(open|closed)$", f"section flag {f} does not say its default")
             negated = len(re.findall(rf"Not\(\s*GetVariableSystem\.Exists\('{f}'\)\s*\)", self.text))
@@ -456,7 +457,7 @@ class DisplayScriptTest(unittest.TestCase):
     def test_display_values_guard_every_variable(self):
         values = _read(VALUES)
         names = re.findall(r"(?m)^(colonial_empire_disp_\w+) = \{", values)
-        self.assertEqual(len(names), 48)
+        self.assertEqual(len(names), 53)
         panel = _read(GUI) + "\n".join(v for k, v in _loc().items() if k.startswith("je_colonial_empire_"))
         for name in names:
             with self.subTest(value=name):
@@ -523,7 +524,8 @@ class StabilityTableTest(unittest.TestCase):
         datacontext, sits under the display_ready gate: the entry is shown while
         inactive (gotcha #14). A great power's row reads its own script
         container, which exists only with its variables, behind
-        ScriptContainer.HasVariable."""
+        ScriptContainer.HasVariable; an acceptance row's people, a stored
+        state's, behind a guarded value of that state."""
         loc = _loc()
         text = _strip_comments(self.gui)
         checked = 0
@@ -538,10 +540,12 @@ class StabilityTableTest(unittest.TestCase):
                 if reads.count("ScriptContainer.MakeScope.Var(") == reads.count(".Var("):
                     for var in re.findall(r"ScriptContainer\.MakeScope\.Var\('(\w+)'\)", reads):
                         self.assertIn(f"ScriptContainer.HasVariable('{var}')", gates, value)
+                elif "Var('colonial_acceptance_people')" in reads:
+                    self.assertIn("ScriptValue('colonial_acceptance_disp_has_people')", gates, value)
                 else:
                     self.assertIn(READY, gates, value)
-        # three war rows; a great power's flag and name; a colonial power's
-        self.assertEqual(checked, 3 + 2 + 2)
+        # three war rows; a great power's flag and name; a colonial power's; an acceptance row's people
+        self.assertEqual(checked, 3 + 2 + 2 + 1)
         for row in self._rows():
             self.assertNotIn(".Var(", row, "the drift rows read the guarded disp values")
 
@@ -1322,6 +1326,77 @@ class TerritoryListTest(unittest.TestCase):
         self.assertNotIn("colonial_territory_primary_share", cleanup, "nothing sets it any more")
 
 
+class AcceptanceByStateTest(unittest.TestCase):
+    """Owner (2026-12-27): see which territories make up the acceptance term,
+    readable with a lot of them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _read(GUI)
+        cls.list = _type_body(cls.gui, "te_ce_acceptance_list")
+        cls.row = _type_body(cls.gui, "te_ce_acceptance_row")
+        cls.mark = _block(_read(DISPLAY), "colonial_acceptance_mark_state")
+        cls.values = _read(VALUES)
+
+    def test_it_sits_under_the_table(self):
+        body = _type_body(self.gui, "te_ce_sec_stability")
+        self.assertGreater(body.index("te_ce_acceptance_list = {}"), body.index("colonial_stability_drift_total_display"))
+
+    def test_the_rows_add_up_to_the_bars_term(self):
+        """The bar counts states by two triggers; each row's figure reads the
+        same two triggers and the same two constants."""
+        term = _block(self.values, "colonial_territory_disp_weight_acceptance")
+        for trig, const, count, leaf in (
+                ("colonial_state_low_acceptance_weighs", "colonial_low_acceptance_per_colony",
+                 "colonial_low_acceptance_count", "colonial_stability_term_low_acceptance"),
+                ("colonial_state_high_acceptance", "colonial_high_acceptance_per_state",
+                 "colonial_high_acceptance_count", "colonial_stability_term_high_acceptance")):
+            with self.subTest(trigger=trig):
+                self.assertRegex(term, rf"limit = \{{ {trig} = yes \}}\s*add = {const}")
+                self.assertIn(f"limit = {{ {trig} = yes }}", _block(self.values, count))
+                self.assertIn(f"multiply = {const}", _block(self.values, leaf))
+        self.assertIn("value = colonial_territory_disp_weight_acceptance", self.mark)
+
+    def test_the_list_is_rebuilt_for_players_least_accepted_first(self):
+        refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")
+        chunk = refresh[refresh.index("clear_variable_list = colonial_empire_acceptance_states"):]
+        chunk = chunk[:chunk.index("colonial_empire_condemner_share")]
+        self.assertRegex(chunk, r"limit = \{ is_player = yes \}\s*every_scope_state = \{ colonial_acceptance_mark_state = yes \}")
+        self.assertRegex(chunk, r"limit = \{ has_variable = colonial_acceptance_term \}\s*order_by = colonial_acceptance_order")
+        self.assertLess(self.mark.index("colonial_acceptance_clear_state = yes"), self.mark.index("set_variable"))
+
+    def test_the_marks_are_cleared(self):
+        clear = _block(_read(DISPLAY), "colonial_acceptance_clear_state")
+        for var in re.findall(r"\bset_variable = \{ name = (\w+)", self.mark):
+            self.assertIn(f"remove_variable = {var}\n", clear)
+        self.assertIn("colonial_acceptance_clear_state = yes",
+                      _block(_read(DECOLONIZATION), "colonial_empire_je_cleanup_effect"))
+
+    def test_the_first_rows_then_the_rest(self):
+        """Eight rows, the rest behind Show More: the two lists and the button
+        agree on the split, and between them drop no state."""
+        first = re.search(r"DataModelFirst\([^\"]*'\(int32\)(\d+)'", self.list).group(1)
+        skip = re.search(r"DataModelSkipFirst\([^\"]*'\(int32\)(\d+)'", self.list).group(1)
+        self.assertEqual(first, skip)
+        past = re.findall(r"GreaterThanOrEqualTo_int32\([^\"]*'\(int32\)(\d+)'", self.list)
+        self.assertEqual(past, [str(int(first) + 1)] * 2)
+
+    def test_the_cells(self):
+        widths = [int(w) for w in re.findall(r"size = \{ (\d+) 26 \}", self.row)]
+        self.assertEqual(sum(widths) + 4 * (len(widths) - 1), 476)
+        per_char = UNITS["row"] * MARGIN
+        loc = _loc()
+        for text, cell in ((LONGEST_STATE, widths[0]), ("100", widths[2]), ("-0.40/mo", widths[3]),
+                           (loc["je_colonial_empire_acceptance_head_people"], widths[1] + 4 + widths[2]),
+                           (loc["je_colonial_empire_acceptance_head_effect"], widths[3])):
+            with self.subTest(text=text):
+                self.assertLessEqual(len(text) * per_char, cell)
+
+    def test_the_people_are_read_behind_their_guard(self):
+        self.assertRegex(self.row, r"colonial_acceptance_disp_has_people'\), '\(CFixedPoint\)1' \)\]\"\s*"
+                                   r'text = "je_colonial_empire_acceptance_people"')
+
+
 class ReleaseBlocTest(unittest.TestCase):
     """Owner's request (2026-10-24): Henan and Southern Anhui, neighbours and
     both homelands of the Han alone, were two rows, though releasing either
@@ -1342,7 +1417,8 @@ class ReleaseBlocTest(unittest.TestCase):
                                     r"\s*order_by = gdp\s*max = \d+\s*check_range_bounds = no")
         self.assertRegex(self.mark, r"limit = \{ NOT = \{ has_variable = colonial_bloc_covered \} \}\s*colonial_bloc_seed_here = yes")
         # Last month's marks go first.
-        self.assertLess(self.mark.index("colonial_bloc_clear_state = yes"), self.mark.index("ordered_scope_state"))
+        self.assertLess(self.mark.index("colonial_bloc_clear_state = yes"),
+                        self.mark.index("limit = { is_decolonization_eligible_state = yes }"))
 
     def test_the_region_is_the_one_a_release_takes(self):
         # The same flood-fill and culture pick .402's preview and the release use.
@@ -2087,7 +2163,7 @@ class PrivateTest(unittest.TestCase):
         ("te_ce_sec_holdings", "te_ce_war_row = {", 3),
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_territories"', 1),   # the count
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_subjects"', 1),
-        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 13),
+        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 14),
         ("te_ce_sec_pressure", "te_ce_escalation_row = {", 2),
         ("te_ce_sec_programmes", "colonial_empire_policy_row = {", 3),
         ("te_ce_sec_stance", "te_ce_stance_line = {", 4),

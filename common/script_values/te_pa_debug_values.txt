@@ -399,8 +399,3 @@ te_pa_sc_pb_med_ratio = {
 		divide = te_pa_median_gdppc_1836
 	}
 }
-# Self-check pa_works_hq_input (#2760, te_pa_wk_sc_input): readings a market's other buyers swamp before the check
-# gives up with INCONCLUSIVE.
-te_pa_sc_wk_in_tries = 5
-# The largest rise that still reads as the headquarters' input: 10 times it.
-te_pa_sc_wk_in_most = { value = global_var:te_pa_sc_wk_in_want multiply = 10 }

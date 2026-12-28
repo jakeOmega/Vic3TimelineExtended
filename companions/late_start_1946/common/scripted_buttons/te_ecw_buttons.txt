@@ -292,5 +292,6 @@ te_ecw_lift_blockade_button = {
 			te_ecw_lift_blockade = yes
 		}
 		te_ecw_lower_tension = { BY = 10 }
+		te_ecw_open_the_city = yes
 	}
 }

@@ -1,0 +1,41 @@
+﻿# Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md)
+te_declare_non_alignment = {
+	is_shown = {
+		te_spr_runs = yes
+		is_country_alive = yes
+		is_subject = no
+		NOT = { has_variable = te_spr_is }
+		NOT = { has_variable = te_spr_na }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_spr_need_no_bloc_tt
+			is_in_power_bloc = no
+		}
+		custom_tooltip = {
+			text = te_spr_need_no_pact_tt
+			te_spr_no_pact = yes
+		}
+		custom_tooltip = {
+			text = te_spr_need_not_barred_tt
+			NOT = { has_variable = te_spr_barred }
+		}
+		custom_tooltip = {
+			text = te_spr_need_free_tt
+			is_subject = no
+			is_revolutionary = no
+			is_secessionist = no
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	when_taken = {
+		te_spr_declare = yes
+	}
+
+	# The AI takes the stance in the monthly pulse (te_spr_neutrals)
+	ai_chance = {
+		value = 0
+	}
+}

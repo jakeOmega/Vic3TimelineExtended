@@ -37,7 +37,8 @@ it did not build. Each item says what the change would be and what it costs.
   picking one of several stored orders from the monthly snapshot.
 - **A per-territory weight column.** The weight on stability is on the name's hover
   (`colonial_territory_disp_weight`). A signed column, red or green, would show at a glance which colonies cost the
-  empire most, but the row has no width left (see item 5 above).
+  empire most, but the row has no width left (see item 5 above). The acceptance half is built, as a list of its own
+  under Why Stability Is Moving (Acceptance by State, 2026-12-27); the overreach half is still on the hover alone.
 - **Negotiated independence for subjects.** Subjects have only the unilateral grant (and, under Neocolonialism, on
   terms). A Round Table for a subject (its liberty desire falling while talks run, a better relations start, the
   Landowners' displeasure) would mirror the territories' choice. The same goes for a fourth option at a declaration of

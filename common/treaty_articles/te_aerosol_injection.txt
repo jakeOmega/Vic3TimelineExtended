@@ -65,6 +65,16 @@ end_aerosol_injection = {  # REVIEWED 2026-12-24 (involvement): an imposed restr
 		}
 	}
 
+	# The feature switched off: nothing would read the article, so it ends.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = gw_aerosol_treaties_on_tt
+				te_geoengineering_politics_on = yes
+			}
+		}
+	}
+
 	on_entry_into_force = {
 		custom_tooltip_no_bullet = end_aerosol_injection_effects_desc
 	}
@@ -222,6 +232,14 @@ consent_aerosol_injection = {  # REVIEWED 2026-12-24 (involvement): a promise no
 	}
 
 	# Nothing left to consent to: the flier stops paying upkeep.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = gw_aerosol_treaties_on_tt
+				te_geoengineering_politics_on = yes
+			}
+		}
+	}
 	requirement_to_maintain = {
 		trigger = {
 			custom_tooltip = {

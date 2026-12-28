@@ -1,4 +1,4 @@
-﻿# Truces and rivalries on January 1, 1946. Written by hand. Relations come from data/ties (te_late_start_camps.txt), and
+﻿# Truces and rivalries on January 1, 1946. Written by hand. The truces of the war just over are in te_late_start_truces.txt. Relations come from data/ties (te_late_start_camps.txt), and
 # the subjects are in the other files here.
 DIPLOMACY = {
 	# The ceasefire General Marshall brokered, signed on January 10, 1946, held in most places until the summer
@@ -23,10 +23,6 @@ DIPLOMACY = {
 	# Allied troops kept the borders of 1939 in place
 	c:GRE ?= {
 		create_bidirectional_truce = { country = c:ALB months = 12 }
-	}
-	# The Morgan line, until the peace treaty
-	c:YUG ?= {
-		create_bidirectional_truce = { country = c:ITA months = 24 }
 	}
 	# Soviet troops kept the Iranian army out until May 1946, and it marched in that December
 	c:PER ?= {

@@ -682,7 +682,7 @@ te_jmap_family_measure_at = {
 # gdppc (gdp_per_capita), trade (te_jmap_trade_capacity), density (te_jmap_density), sol_expected
 # (state_population), literacy (state_population), people (state_population), gdp (te_jmap_gdp_value), infra
 # (state_population), loyal (state_population), access (state_population), pollution (te_jmap_pollution), jobs
-# (te_jmap_vacant_jobs), below_sol (state_population).
+# (te_jmap_vacant_jobs), below_sol (state_population), refugees (te_jmap_rf_moved).
 # The Map Room's range, under its options.
 te_jmap_range_positive = {
 	if = {
@@ -727,7 +727,9 @@ te_jmap_family_measure_positive = {
 # and in the Map Room's area. Its maps, each with its figure:
 # urban (te_dg_urban_share), gini (te_dg_gini), wc (te_dg_wc), tourism (te_tourism_base_appeal), comfort_base
 # (te_climate_base_penalty), means (te_dg_means), health (te_dg_acc), unemp (te_jmap_unemp), farm_change
-# (te_climate_farm_change), comfort_change (te_climate_comfort_change).
+# (te_climate_farm_change), comfort_change (te_climate_comfort_change), sk_letters (te_dg_sk_letters), sk_science
+# (te_dg_sk_science), sk_mechanics (te_dg_sk_mechanics), sk_crafts (te_dg_sk_crafts), sk_commerce
+# (te_dg_sk_commerce), sk_command (te_dg_sk_command).
 # The Map Room's range, under its options.
 te_jmap_range_stored = {
 	if = {
@@ -1941,6 +1943,34 @@ te_jmap_refresh_range = {
 		set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
 		set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
 	}
+	else_if = {
+		limit = { te_jmap_selector = 108 }
+		te_jmap_range_positive = { MAP = refugees FIGURE = te_jmap_rf_moved }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 109 }
+		te_jmap_range_stored = { MAP = sk_letters FIGURE = te_dg_sk_letters }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 110 }
+		te_jmap_range_stored = { MAP = sk_science FIGURE = te_dg_sk_science }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 111 }
+		te_jmap_range_stored = { MAP = sk_mechanics FIGURE = te_dg_sk_mechanics }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 112 }
+		te_jmap_range_stored = { MAP = sk_crafts FIGURE = te_dg_sk_crafts }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 113 }
+		te_jmap_range_stored = { MAP = sk_commerce FIGURE = te_dg_sk_commerce }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 114 }
+		te_jmap_range_stored = { MAP = sk_command FIGURE = te_dg_sk_command }
+	}
 	# The Scale option's Ranked setting: the pick's places, taken with its range.
 	if = {
 		limit = { te_jmap_scale = 3 }
@@ -2759,6 +2789,34 @@ te_jmap_refresh_range = {
 				set_variable = { name = te_jmap_rank value = te_jmap_rank_share }
 			}
 		}
+		else_if = {
+			limit = { te_jmap_selector = 108 }
+			te_jmap_rank_positive_mid = { MAP = refugees FIGURE = te_jmap_rf_moved MID = 0 }
+		}
+		else_if = {
+			limit = { te_jmap_selector = 109 }
+			te_jmap_rank_stored = { MAP = sk_letters FIGURE = te_dg_sk_letters }
+		}
+		else_if = {
+			limit = { te_jmap_selector = 110 }
+			te_jmap_rank_stored = { MAP = sk_science FIGURE = te_dg_sk_science }
+		}
+		else_if = {
+			limit = { te_jmap_selector = 111 }
+			te_jmap_rank_stored = { MAP = sk_mechanics FIGURE = te_dg_sk_mechanics }
+		}
+		else_if = {
+			limit = { te_jmap_selector = 112 }
+			te_jmap_rank_stored = { MAP = sk_crafts FIGURE = te_dg_sk_crafts }
+		}
+		else_if = {
+			limit = { te_jmap_selector = 113 }
+			te_jmap_rank_stored = { MAP = sk_commerce FIGURE = te_dg_sk_commerce }
+		}
+		else_if = {
+			limit = { te_jmap_selector = 114 }
+			te_jmap_rank_stored = { MAP = sk_command FIGURE = te_dg_sk_command }
+		}
 	}
 }
 
@@ -2806,7 +2864,8 @@ te_jmap_rank_positive = {
 # The family positive (its places, each side of MID, its midpoint). MAP: the map. FIGURE: the figure its states are picked by, those where
 #     FIGURE > 0
 # and in the Map Room's area. Its maps, each with its figure:
-# sol_expected (state_population), infra (state_population), loyal (state_population).
+# sol_expected (state_population), infra (state_population), loyal (state_population), refugees
+# (te_jmap_rf_moved).
 te_jmap_rank_positive_mid = {
 	set_global_variable = te_jmap_ranks
 	# Below the midpoint, the nearest first: 0.5 down to 0.
@@ -2860,7 +2919,9 @@ te_jmap_rank_positive_mid = {
 #     has_variable = FIGURE
 # and in the Map Room's area. Its maps, each with its figure:
 # urban (te_dg_urban_share), gini (te_dg_gini), tourism (te_tourism_base_appeal), means (te_dg_means), health
-# (te_dg_acc), unemp (te_jmap_unemp).
+# (te_dg_acc), unemp (te_jmap_unemp), sk_letters (te_dg_sk_letters), sk_science (te_dg_sk_science), sk_mechanics
+# (te_dg_sk_mechanics), sk_crafts (te_dg_sk_crafts), sk_commerce (te_dg_sk_commerce), sk_command
+# (te_dg_sk_command).
 te_jmap_rank_stored = {
 	set_global_variable = te_jmap_ranks
 	# From the lowest: 0 to 1.

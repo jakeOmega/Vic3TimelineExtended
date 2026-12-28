@@ -368,9 +368,9 @@ te_ai_conscript_unit_stale = {  # REVIEWED 2026-12-11: each OR lists every techn
 # country still owns the state, and it is not at war (a state at war may hold no conscripts for reasons of its own,
 # and a false BROKEN would take the pass out).
 te_ai_conscript_refresh_sample_intact = {
-	exists = global_var:te_ai_conscript_sc_state
+	exists = global_var:te_ai_conscript_sc_state_v2
 	exists = global_var:te_ai_conscript_sc_country
-	global_var:te_ai_conscript_sc_state = { owner = global_var:te_ai_conscript_sc_country }
+	global_var:te_ai_conscript_sc_state_v2 = { owner = global_var:te_ai_conscript_sc_country }
 	global_var:te_ai_conscript_sc_country = { is_at_war = no }
 }
 

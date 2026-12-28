@@ -41,7 +41,7 @@ These are strong guidelines, not laws: break one for a good enough reason, and s
 **What the player can do**
 - The available actions are visible without a hover, each beside the thing it acts on. Its label says what it does.
 - A choice shows its cost, its effect and its chance before the click. A choice with a downside on each side says both; if one option has no reason to be picked, fix the design.
-- What can't be done now is shown greyed with the reason on hover, not left out. The reason names what would fix it.
+- What can't be done now is shown greyed with the reason on hover, not left out. The reason names what would fix it. On cooldown, the button itself shows the time left.
 - Something that needs the player soon is a top-bar alert that names the biggest reason and opens the panel, as in vanilla. An event should be for a decision or a real occasion.
 
 **Text**
@@ -56,12 +56,13 @@ These are strong guidelines, not laws: break one for a good enough reason, and s
 - Each status, category and repeated item has an icon, with a small word under or beside it. Column heads may be icons alone, explained on hover, as vanilla's are.
 - Reuse the icon the game already gives a thing. A placeholder is fine, listed in the system's `docs/systems/*_gui_icons.md`.
 - Progress is a bar, a share is a pie, related figures are a table. A bar has a label or a hover that says what full means.
+- A total that comes from many places lists them, largest effect first (style guide, rule 5).
 - Green is good for the player and red is bad, whichever way the figure moves.
 - The option in force is drawn pressed in a bright frame, never greyed (review lessons, § "Showing which option is in force").
 
 **Layout**
 - Each column answers one question (where we stand, what we choose, what the world does), and the columns should be about the same height.
-- What matters most is at the top. A list that can grow usually goes at the bottom of its column.
+- What matters most is at the top. A list that can grow usually goes at the bottom of its column, with its section's buttons above it, and it folds.
 - Tiles and rows of one kind share one anatomy and one height. A button that comes and goes has a fixed slot of its own.
 - Two groups that mean different things have a divider the eye catches.
 - A long list can be sorted, starts with the most important rows, and folds the rest behind "Show All (N)".

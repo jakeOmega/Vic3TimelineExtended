@@ -9118,7 +9118,7 @@ te_rb_cohesion = {
 	political_movement_radicalism_add = -0.10
 }
 # Regional Blocs, slice c3c: an Entitled bloc's Caucus blocks reforms in the legislature (country, te_rb_drag_refresh,
-# x the sum of its Entitled blocs' Caucus strengths over 100). Figure: te_rb_ent_law (test_rb_effects_card.py).
+# x the sum of its blocs' Caucus strengths over 100 times their Entitlement). Figure: te_rb_ent_law (test_rb_effects_card.py).
 te_rb_entitled_caucus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_law_enactment_success_add = -0.05
@@ -9267,4 +9267,80 @@ te_lum_pioneers = {
 te_lum_astronauts = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_space_race_progress_mult = 0.03
+}
+
+# What a luminary's field gives the country they live in, a head (te_lum_field_bonus).
+# te_lum_field_size repeats the figures for the text.
+te_lum_field_physicist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_production_tech_research_speed_mult = 0.05
+}
+te_lum_field_chemist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	building_chemical_plant_throughput_add = 0.05
+}
+te_lum_field_biologist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.03
+}
+te_lum_field_mathematician = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_bureaucracy_mult = 0.03
+}
+te_lum_field_physician = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_mortality_mult = -0.01
+	state_death_cause_inf_mult = -0.01
+}
+te_lum_field_engineer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_construction_mult = 0.02
+}
+te_lum_field_novelist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_society_tech_research_speed_mult = 0.05
+}
+te_lum_field_poet = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.05
+}
+te_lum_field_painter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.02
+}
+te_lum_field_sculptor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_tourism_industry_throughput_add = 0.05
+}
+te_lum_field_composer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.02
+}
+te_lum_field_playwright = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_radicals_from_political_movements_mult = -0.05
+}
+te_lum_field_filmmaker = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_cultural_pull_mult = 0.03
+}
+te_lum_field_filmstar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_generation_mult = 0.05
+}
+te_lum_field_singer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_loyalists_from_political_movements_mult = 0.05
+}
+te_lum_field_athlete = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 1
+}
+te_lum_field_explorer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_colony_growth_speed_mult = 0.05
+}
+te_lum_field_aviator = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_aerospace_industry_throughput_add = 0.05
 }

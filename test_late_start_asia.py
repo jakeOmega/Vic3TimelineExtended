@@ -95,7 +95,9 @@ class AsiaTest(unittest.TestCase):
             if name in HIDDEN:
                 self.assertEqual([], found)
                 continue
-            self.assertGreaterEqual(sum(not re.search(r"^\t\ttrigger = ", o, re.M) for o in found), 2, name)
+            # A country that has signed Renunciation of War gave the choice of war away itself
+            free = [o for o in found if not re.search(r"^\t\ttrigger = (?!\{ te_has_renounced_plays = no \})", o, re.M)]
+            self.assertGreaterEqual(len(free), 2, name)
             self.assertEqual(len(found), event.count("ai_chance = {"), name)
             self.assertEqual(1, event.count("default_option = yes"), name)
             self.assertIn("event_image = {", event, name)

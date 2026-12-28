@@ -368,8 +368,8 @@
   "ru": "Реабилитация"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "ru": "#title Реабилитация#!\\nСразу снимается 10% текущей дурной славы.\\nНа пять лет:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nСтоимость: #v 300#! ед. [Concept('concept_ch_soft_power','мягкой силы')]."
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "ru": "#title Реабилитация#!\\nСразу снимается до #v 10#! ед. дурной славы.\\nНа пять лет:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nСтоимость: #v 300#! ед. [Concept('concept_ch_soft_power','мягкой силы')]."
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",
@@ -436,8 +436,8 @@
   "ru": "#title $ch_we_fair_name$#!\\n[concept_ch_world_event], объявляемое каждые 5 лет. [concept_ch_fit] в промышленности, науке и искусстве повышает шансы заявки.\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
-  "ru": "#title $ch_we_games_name$#!\\n[concept_ch_world_event], проводимое каждые 4 года с того момента, как Греция возродит Игры или любая страна изучит «Массмедиа». Пока ставки не принимаются, хозяина определяет жребий. [concept_ch_fit] в спорте и благосостоянии повышает шансы заявки.\\nКаждая страна, отправившая команду, получает немного [Concept('concept_prestige','престижа')] на четыре года.\\n[Country.GetCustom('ch_we_games_last_host_text')]"
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "ru": "#title $ch_we_games_name$#!\\n[concept_ch_world_event], проводимое каждые 4 года с того момента, как Греция возродит Игры или любая страна изучит «Массмедиа». Пока ставки не принимаются, хозяина определяет жребий без ставок. [concept_ch_fit] в спорте и благосостоянии повышает шансы заявки.\\nКаждая страна, отправившая команду, получает немного [Concept('concept_prestige','престижа')] на четыре года.\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
   "en": "Raw [concept_cultural_pull] from events hosted: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!",
@@ -2112,8 +2112,8 @@
   "ru": "#bold Происхождение:#! выберите, откуда берётся новая вера."
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "ru": "#bold Проповедь:#! готовность равна #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! и растёт на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! в месяц. Готовность показывает, насколько правительство и его институты готовы сделать новую веру официальной. Она не учитывает число верующих. Рост начинается с #v 3#! и никогда не бывает ниже #v 1#! или выше #v 8#!. Порвать со старой верой можно при готовности от #v 50#!, а при #v 100#! — без появления [Concept('concept_radical', 'радикалов')]."
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "ru": "#bold Проповедь:#! готовность равна #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! и растёт на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! в месяц. Готовность показывает, насколько правительство и его институты готовы сделать новую веру официальной. Рост начинается с #v 3#! и никогда не бывает ниже #v 1#! или выше #v 8#!. Порвать со старой верой можно при готовности от #v 50#!. Любая готовность ниже #v 100#! превращает часть приверженцев старой веры в [Concept('concept_radical', 'радикалов')], как и всё, что мы сделаем с имуществом старой веры."
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -5544,12 +5544,12 @@
   "ru": "#header Целостность#!\\n[concept_sr_integrity] колонии, от #v 0#! до #v 100%#!. При #v 0#! враг может захватить или уничтожить её."
  },
  "je_space_race_widget_def_level_tt": {
-  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
-  "ru": "#header Оборонительные сооружения#!\\nУровни оборонительных сооружений объекта. Каждый уровень стреляет с силой #v 15#! при коэффициенте #v 1,5#! по приближающимся вражеским [Concept('concept_sr_space_fleet','космическим флотам')], в зависимости от [Concept('concept_sr_integrity','целостности колонии')]. Каждый уровень затрудняет изматывание колонии. На Луне, Меркурии, Венере, Марсе и Титане оборонительные сооружения защищают и другие наши колонии там же. Для них они стреляют в полную силу, в зависимости от целостности атакуемой колонии. Их вклад в то, насколько трудно изматывать эту колонию, уменьшается вдвое."
+  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
+  "ru": "#header Оборонительные сооружения#!\\nУровни оборонительных сооружений объекта. Каждый уровень стреляет с силой #v 15#! при коэффициенте #v 1,5#! по приближающимся вражеским [Concept('concept_sr_space_fleet','космическим флотам')], в зависимости от [Concept('concept_sr_integrity','целостности колонии')]. Каждый уровень затрудняет изматывание колонии. На Луне и Марсе оборонительные сооружения защищают и другие наши колонии там же. Для них они стреляют в полную силу, в зависимости от целостности атакуемой колонии. Их вклад в то, насколько трудно изматывать эту колонию, уменьшается вдвое."
  },
  "je_space_race_widget_def_marines_tt": {
-  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon, Mercury, Venus, Mars and Titan, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, they are all lost.",
-  "ru": "#header Морпехи#!\\nНаши [concept_sr_marines|l], защищающие объект: те, что на нём, а на Луне, Меркурии, Венере, Марсе и Титане — ещё и те, что на других наших колониях там же. Чтобы захватить объект, врагу нужно больше чем в 1,5 раза превзойти этих морпехов и ополчение объекта вместе (батальон на каждые 20 000 жителей, но не менее одного). Штурм убивает вражеских морпехов в числе, равном половине этой суммы. Если объект падёт, все они потеряны."
+  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
+  "ru": "#header Морпехи#!\\nНаши [concept_sr_marines|l], защищающие объект: те, что на нём, а на Луне и Марсе — ещё и те, что на других наших колониях там же. Чтобы захватить объект, врагу нужно больше чем в 1,5 раза превзойти этих морпехов и ополчение объекта вместе (батальон на каждые 20 000 жителей, но не менее одного). Штурм убивает вражеских морпехов в числе, равном половине этой суммы. Если объект падёт, все эти морпехи потеряны."
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHolding all our colonies there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] would take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
@@ -5576,8 +5576,8 @@
   "ru": "Потребности"
  },
  "je_space_race_widget_def_need_tt": {
-  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. On the Moon, Mercury, Venus, Mars and Titan, the figure counts the people of all our colonies there. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
-  "ru": "#header Нужны морпехи#!\\nЭта цифра — число батальонов [Concept('concept_sr_marines','морпехов')], которые понадобились бы, чтобы удержать эту колонию силой, если она объявит независимость при [Concept('concept_sr_colony_autonomy','автономии')] #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#!. Удержание требует один батальон на каждые #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! жителей с округлением вверх, поэтому любой колонии с населением нужен один. На Луне, Меркурии, Венере, Марсе и Титане в цифру входит население всех наших колоний там. Пока ждёт приказ «Гарнизон», цифра не меньше #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, потому что гарнизон начинает действовать, только когда там стоит столько батальонов. Она красная, пока там стоит меньше морпехов."
+  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. It also counts our other colonies on the same world already held by force. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
+  "ru": "#header Нужны морпехи#!\\nЭта цифра — число батальонов [Concept('concept_sr_marines','морпехов')], которые понадобились бы, чтобы удержать эту колонию силой, если она объявит независимость при [Concept('concept_sr_colony_autonomy','автономии')] #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#!. Удержание требует один батальон на каждые #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! жителей с округлением вверх, поэтому любой колонии с населением нужен один. В неё также входят другие наши колонии в том же мире, уже удерживаемые силой. Пока ждёт приказ «Гарнизон», цифра не меньше #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, потому что гарнизон начинает действовать, только когда там стоит столько батальонов. Она красная, пока там стоит меньше морпехов."
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -6724,8 +6724,8 @@
   "ru": "Вперёд"
  },
  "je_space_race_widget_fl_intel_shared": {
-  "en": "The holder's other colonies on the same world count too.",
-  "ru": "Другие колонии владельца в том же мире тоже учитываются."
+  "en": "On the Moon and Mars, the holder's other colonies there count too.",
+  "ru": "На Луне и Марсе учитываются и другие колонии владельца там же."
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -7588,8 +7588,8 @@
   "ru": "Погрузить"
  },
  "je_space_race_widget_ld_intro": {
-  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon, Mercury, Venus, Mars and Titan, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
-  "ru": "«Высадить» оставляет на колонии в виде гарнизона до указанного числа морпехов с борта; «Принять на борт» забирает обратно до указанного числа наших морпехов оттуда, сколько вмещает флот. На Луне, Меркурии, Венере, Марсе и Титане морпехи на одной нашей колонии защищают все наши колонии там же; в любом другом месте — только колонию, на которой они стоят."
+  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon and Mars, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
+  "ru": "«Высадить» оставляет на колонии в виде гарнизона до указанного числа морпехов с борта; «Принять на борт» забирает обратно до указанного числа наших морпехов оттуда, сколько вмещает флот. На Луне и Марсе морпехи на одной нашей колонии защищают все наши колонии там же; в любом другом месте — только колонию, на которой они стоят."
  },
  "je_space_race_widget_ld_title": {
   "en": "Marines",
@@ -7728,8 +7728,8 @@
   "ru": "#header Культурный центр#!\\nТеатры, трансляции и собственные праздники колонии: #v +3%#! к культурному притяжению и #v +1%#! к престижу за каждый укомплектованный уровень, а также #v +1#! к [Concept('concept_sr_resort_draw','притоку на курорт')] в колонии за каждый укомплектованный уровень — для гостей, которые приезжают на них посмотреть."
  },
  "je_space_race_widget_mod_def_tt": {
-  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level needs #v 1,000#! [concept_sr_space_personnel].",
-  "ru": "#header Оборонительные сооружения#!\\nОни ведут огонь по вражеским [Concept('concept_sr_space_fleet','космическим флотам')], приближающимся к колонии, и затрудняют её изматывание. На Луне, Меркурии, Венере, Марсе и Титане они защищают и другие наши колонии на этом мире. Каждая луна Юпитера, Сатурна, Урана или Нептуна защищена лишь собственными сооружениями, хотя [Concept('concept_sr_yard_reach','радиус верфи')] орбитальной верфи охватывает все луны её планеты. В режиме «простые колонии» оборонительные сооружения ничего не делают. Они — [concept_sr_module|l] и требуют экипажа. Каждому уровню нужно #v 1 000#! человек [Concept('concept_sr_space_personnel','личного состава космических сил')]."
+  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level also needs #v 1,000#! [concept_sr_space_personnel].",
+  "ru": "#header Оборонительные сооружения#!\\nОни ведут огонь по вражеским [Concept('concept_sr_space_fleet','космическим флотам')], приближающимся к колонии, и затрудняют её изматывание. На Луне и на Марсе они защищают и другие наши колонии на этом мире. Каждая луна Юпитера, Сатурна, Урана или Нептуна защищена лишь собственными сооружениями, хотя [Concept('concept_sr_yard_reach','радиус верфи')] орбитальной верфи охватывает все луны её планеты. В режиме «простые колонии» оборонительные сооружения ничего не делают. Они — [concept_sr_module|l] и требуют экипажа. Кроме того, каждому уровню нужно #v 1 000#! человек [Concept('concept_sr_space_personnel','личного состава космических сил')]."
  },
  "je_space_race_widget_mod_dismantling_tt": {
   "en": "#header Coming Down#!\\nLevels of this module are being taken down. They come down together when the months shown run out, and they work until then. A blockade holds the work where it is. Losing the colony, or its occupation, ends the work. While Habitats come down, the colony takes in no more people than the room it will have.",
@@ -8844,8 +8844,8 @@
   "ru": "#header Зонд дальнего космоса#!\\n#bold Если мы первыми среди стран сделаем это:#!\\n[GetStaticModifier('sr_first_probe').GetDesc]\\n#bold Если другая держава окажется там раньше:#!\\n[GetStaticModifier('sr_probe').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization": {
-  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 45 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
-  "ru": "#header Колонизация Солнечной системы#!\\nКаждая основанная колония навсегда добавляет к этой записи журнала модификатор своего объекта, а объект можно занять лишь один раз. Когда заняты все 45, программа даёт:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold Гонка за Луну#!\\nПриз прежнего рубежа «Лунная база» — единственной гонки среди объектов — достаётся за нашу первую лунную колонию, основанную нашим собственным флотом.\\n#bold Если это первая колония, основанная какой-либо страной:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold Если первой оказалась колония другой страны:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
+  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 40 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
+  "ru": "#header Колонизация Солнечной системы#!\\nКаждая основанная колония навсегда добавляет к этой записи журнала модификатор своего объекта, а объект можно занять лишь один раз. Когда заняты все 40, программа даёт:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold Гонка за Луну#!\\nПриз прежнего рубежа «Лунная база» — единственной гонки среди объектов — достаётся за нашу первую лунную колонию, основанную нашим собственным флотом.\\n#bold Если это первая колония, основанная какой-либо страной:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold Если первой оказалась колония другой страны:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization_full": {
   "en": "#header Colony Ships#!\\nOur colony ships at Earth, less any setback debt, toward the next colony.\\n\\n$je_space_race_widget_reward_solar_colonization$",
@@ -10587,6 +10587,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "ru": "Постройте здание «$building_strategic_reserve_hub$» в вашей столице или примите решение #b $te_decision_establish_strategic_reserve$#!."
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "ru": "Воздушная война"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "ru": "Уровней здания $building_air_base$ у нас слишком мало, или на них не хватает людей. Наши налёты идут на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! полной силы."
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ru": "Мы бомбим #v города#! страны [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] с интенсивностью #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! из 3."
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "ru": "В налётах этой войны погибло наших людей: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#!."
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "ru": "Наша [concept_te_aw_strength|l] составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. Противник встретил нас защитой силой #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, и прорвалось #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! наших бомбардировщиков."
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "ru": "В прошлом месяце под налёты попала область: #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!."
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "ru": "В прошлом месяце под налёты попали области: #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! и #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!."
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "ru": "В прошлом месяце под налёты попали области: #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! и #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!."
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ru": "Наши самолёты оставлены на #v оборону страны#!. Наши бомбардировщики могли бы достать страну [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]."
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ru": "Мы бомбим #v промышленность#! страны [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] с интенсивностью #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! из 3."
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "ru": "Бомбардировщики больше не летают."
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "ru": "У нас слишком мало самолётов, чтобы кого-либо бомбить. Наши области защищают военные базы, радары и те самолёты, что у нас есть."
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "ru": "Наши бомбардировщики не достают ни до одного противника, поэтому самолёты оставлены на #v оборону страны#!."
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "ru": "Страна [ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] бомбит нас. Налёты этой войны убили наших людей: #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!."
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ru": "Мы бомбим #v железные дороги#! страны [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] с интенсивностью #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! из 3."
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "ru": "Эта война идёт уже не только на фронте. Бомбардировщики могут пройти над армиями и ударить по заводам, железным дорогам и городам в тылу. Каждое правительство должно решить, начинать ли [Concept('concept_te_aw_campaign','кампанию бомбардировок')] или оставить самолёты для обороны страны."
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "ru": "Наша [concept_te_aw_strength|l] составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!."
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "ru": "Разрушения в наших городах снижают нашу [Concept('concept_war_support','воинственность')]."
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "ru": "Наш народ привык к налётам и озлобился на врага. Теперь разрушения в наших городах повышают нашу [Concept('concept_war_support','воинственность')]."
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "ru": "Бомбардировщики страны [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] могут достать до нас."
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "ru": "Линия прекращения огня"
@@ -10608,8 +10688,8 @@
   "ru": "Линия проходит между нами и страной [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]. Один народ живёт по обе стороны от неё, под двумя правительствами."
  },
  "je_te_cease_fire_line_terms": {
-  "en": "Tension is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! by up to [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] a month.\\n• Armistice: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• Relations: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• Rivalry: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• Opposed governments: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• Divided people: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• Fortifications: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• UN peacekeepers: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• Years since the armistice: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\nThe chance of an incident is [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% a month. When Tension is at [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] or higher, and the armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old, a side that claims land across the line and is allowed to start a [concept_diplomatic_play] can use an incident to end the truce and demand that land. Ending the truce that way costs no [concept_infamy] of its own.\\n\\nOnce Tension has been at [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] or lower for [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] months in all, the line becomes an ordinary border. So far it has been for [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0].",
-  "ru": "Напряжённость стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#!, меняясь не более чем на [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] в месяц.\\n• Перемирие: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• Отношения: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• Соперничество: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• Враждебные правительства: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• Разделённый народ: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• Укрепления: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• Миротворцы ООН: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• Годы со дня перемирия: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\nВероятность инцидента — [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% в месяц. Когда напряжённость достигает [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] или выше, а перемирию не меньше [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] мес., сторона, претендующая на земли за линией и имеющая право начать [Concept('concept_diplomatic_play','дипломатическую игру')], может воспользоваться инцидентом, чтобы прервать перемирие и потребовать эту землю. Само по себе такое прекращение перемирия не увеличивает [Concept('concept_infamy','дурную славу')].\\n\\nКогда напряжённость пробудет на уровне [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] или ниже в общей сложности [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] мес., линия станет обычной границей. Пока накоплено: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0]."
+  "en": "Tension is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! by up to [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] a month.\\n• Armistice: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|=-0]\\n• Relations: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|=-0]\\n• Rivalry: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|=-0]\\n• Opposed governments: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|=-0]\\n• Divided people: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|=-0]\\n• Fortifications: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|=-0]\\n• UN peacekeepers: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|=-0]\\n• Years since the armistice: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|=-0]\\n\\nThe chance of an incident is [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% a month. When Tension is at [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] or higher, and the armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old, a side that claims land across the line and is allowed to start a [concept_diplomatic_play] can use an incident to end the truce and demand that land. Ending the truce that way costs no [concept_infamy] of its own.\\n\\nOnce Tension has been at [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] or lower for [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] months in all, the line becomes an ordinary border. So far it has been for [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0].",
+  "ru": "Напряжённость стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#!, меняясь не более чем на [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] в месяц.\\n• Перемирие: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|=-0]\\n• Отношения: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|=-0]\\n• Соперничество: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|=-0]\\n• Враждебные правительства: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|=-0]\\n• Разделённый народ: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|=-0]\\n• Укрепления: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|=-0]\\n• Миротворцы ООН: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|=-0]\\n• Годы со дня перемирия: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|=-0]\\n\\nВероятность инцидента — [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% в месяц. Когда напряжённость достигает [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] или выше, а перемирию не меньше [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] мес., сторона, претендующая на земли за линией и имеющая право начать [Concept('concept_diplomatic_play','дипломатическую игру')], может воспользоваться инцидентом, чтобы прервать перемирие и потребовать эту землю. Само по себе такое прекращение перемирия не увеличивает [Concept('concept_infamy','дурную славу')].\\n\\nКогда напряжённость пробудет на уровне [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] или ниже в общей сложности [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] мес., линия станет обычной границей. Пока накоплено: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0]."
  },
  "je_te_cease_fire_line_truce_holds": {
   "en": "Our [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName] holds.",
@@ -10639,6 +10719,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "ru": "Фирмы из страны [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] делятся с нами прибылью. В прошлом месяце её правительство выплатило нам #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. Пока действует соглашение, а это всего десять лет, мы не можем уведомить ни одного владельца."
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "ru": "Общественное требование вернуть своё: #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! из 100."
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "ru": "Мы всё ещё должны бывшим владельцам #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! компенсации. Мы платим #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! в месяц, за исключением времени, когда у нас [concept_default|l]."
@@ -10667,6 +10751,38 @@
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "ru": "Иностранцы владеют #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! нашей экономики. Крупнейший владелец — страна [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!."
  },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "ru": "Иностранцы владеют #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! нашей экономики. Крупнейший владелец — страна [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Следом идёт страна [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!."
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "ru": "Иностранцы владеют #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! нашей экономики. Крупнейший владелец — страна [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Следом идут страна [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, и страна [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], у которой #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!."
+ },
+ "je_te_government_loans": {
+  "en": "Loans Between Governments",
+  "ru": "Займы между правительствами"
+ },
+ "je_te_government_loans_invalid_conclusion_desc": {
+  "en": "We owe no other government money, and none owes us.",
+  "ru": "Мы не должны денег другим правительствам, и никто не должен нам."
+ },
+ "je_te_government_loans_lent": {
+  "en": "Other governments owe us #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!.",
+  "ru": "Другие правительства должны нам #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!."
+ },
+ "je_te_government_loans_owed": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! at #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#! interest a year. Our next monthly payment is #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!, and the debt is paid in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#! years. We pay nothing while we are in [concept_default] or at war with the lender.",
+  "ru": "Наш кредитор — страна [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName]. Наш долг — #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! под #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#! годовых. Следующий ежемесячный платёж — #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!, а до полного погашения, лет: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#!. Мы ничего не платим, пока находимся в состоянии [Concept('concept_default','дефолта')] или воюем с кредитором."
+ },
+ "je_te_government_loans_reason": {
+  "en": "Governments lend to each other by treaty, with a $te_government_loan$. The borrower pays the lender every month until the debt is gone. It can also pay early, ask for better terms, or refuse to pay.",
+  "ru": "Правительства дают друг другу в долг по договору со статьёй «$te_government_loan$». Заёмщик платит кредитору каждый месяц, пока долг не будет погашен. Он может также погасить долг досрочно, попросить о лучших условиях или отказаться платить."
+ },
+ "je_te_government_loans_waits": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Our payments start in #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! months, and no interest is charged until then.",
+  "ru": "Наш долг перед страной [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] — #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Выплаты начнутся через #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! мес., и до тех пор проценты не начисляются."
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "ru": "Зал карт"
@@ -10674,6 +10790,82 @@
  "je_te_map_room_reason": {
   "en": "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above. Hover a state for its figure. The map shows only while this page is open. The eye at the top left fades the page, so you can see the map behind it.",
   "ru": "Карты мира, составленные по переписи населения и состоянию державы. Выберите карту кнопками выше. Наведите курсор на область, чтобы увидеть её показатель. Карта показывается, только пока эта страница открыта. Глаз в левом верхнем углу делает страницу прозрачной, чтобы за ней была видна карта."
+ },
+ "je_te_occ_land": {
+  "en": "Under Foreign Occupation",
+  "ru": "Под иностранной оккупацией"
+ },
+ "je_te_occ_land_broken": {
+  "en": "We have replaced the laws of the settlement on who governs or who votes, so the new government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted.",
+  "ru": "Мы заменили законы послевоенного устройства о том, кто правит или кто голосует, поэтому новое правительство теряет #R 4#! пункта в месяц. Оно укоренилось на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!."
+ },
+ "je_te_occ_land_holds": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.",
+  "ru": "Новое правительство укоренилось на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! и получает #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! пункта в месяц. При #v 75%#! оно устоит после ухода оккупанта, а ниже #v 40%#! мало кто станет его защищать."
+ },
+ "je_te_occ_land_invalid_conclusion_desc": {
+  "en": "The occupation is over.",
+  "ru": "Оккупация окончена."
+ },
+ "je_te_occ_land_reason": {
+  "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
+  "ru": "В нашей стране стоит иностранная армия, и наше правительство создано ею. Насколько наш народ это принимает, показывает Согласие. Чем оно выше, тем быстрее укореняется новое правительство."
+ },
+ "je_te_occ_land_status": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and has not said when it will leave. It leaves after #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! months at the latest, and has been here for #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!.",
+  "ru": "Страна [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] оккупирует нашу страну и не говорит, когда уйдёт. Она уйдёт не позднее чем через #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! мес. с начала оккупации; прошло месяцев: #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!."
+ },
+ "je_te_occ_land_status_day": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and will leave in #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! months.",
+  "ru": "Страна [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] оккупирует нашу страну и уйдёт через #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! мес."
+ },
+ "je_te_occ_land_terms": {
+  "en": "Consent is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]",
+  "ru": "Согласие стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Оккупация: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] правительства: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• Курс: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• День ухода назван: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Горечь от войны: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Годы оккупации: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]"
+ },
+ "je_te_occ_power": {
+  "en": "The Countries We Occupy",
+  "ru": "Оккупированные нами страны"
+ },
+ "je_te_occ_power_broken": {
+  "en": "It has replaced the laws of the settlement on who governs or who votes, so its government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted.",
+  "ru": "Там заменили законы послевоенного устройства о том, кто правит или кто голосует, поэтому тамошнее правительство теряет #R 4#! пункта в месяц. Оно укоренилось на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!."
+ },
+ "je_te_occ_power_day": {
+  "en": "We leave in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! months.",
+  "ru": "Мы уйдём через #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! мес."
+ },
+ "je_te_occ_power_invalid_conclusion_desc": {
+  "en": "We occupy nobody.",
+  "ru": "Мы никого не оккупируем."
+ },
+ "je_te_occ_power_no_day": {
+  "en": "We have been there for #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#! months and have not named a day to leave.",
+  "ru": "Мы находимся там #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#! мес. и ещё не назвали день ухода."
+ },
+ "je_te_occ_power_reason": {
+  "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
+  "ru": "Мы сменили правительство в побеждённой стране и остались. Правительство, которое принимает народ, укореняется и устоит, когда мы уйдём. Того, которое народ не принимает, мало кто станет защищать."
+ },
+ "je_te_occ_power_status_hold": {
+  "en": "We hold [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName] and leave its economy alone.",
+  "ru": "Мы удерживаем страну [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName] и не трогаем её экономику."
+ },
+ "je_te_occ_power_status_punish": {
+  "en": "We are punishing [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]: its factories are taken apart and it pays us.",
+  "ru": "Мы наказываем страну [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]: её заводы разбирают, и она платит нам."
+ },
+ "je_te_occ_power_status_rebuild": {
+  "en": "We are paying to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName].",
+  "ru": "Мы оплачиваем восстановление страны [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]."
+ },
+ "je_te_occ_power_status_unpaid": {
+  "en": "We have promised to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName], but we are in [concept_default] and pay nothing.",
+  "ru": "Мы обещали восстановить страну [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName], но у нас [concept_default|l], и мы ничего не платим."
+ },
+ "je_te_occ_power_terms": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.\\n\\nConsent is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! and moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]",
+  "ru": "Новое правительство укоренилось на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! и получает #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! пункта в месяц. При #v 75%#! оно устоит после ухода оккупанта, а ниже #v 40%#! мало кто станет его защищать.\\n\\nСогласие составляет #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! и стремится к #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Оккупация: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] правительства: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• Курс: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• День ухода назван: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Горечь от войны: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Годы оккупации: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
   "en": "Occupied Land",
@@ -11020,8 +11212,8 @@
   "ru": "[concept_political_movement] взялось за оружие в части нашей страны. Выберите, как отвечать на каждый [concept_te_rebellion|l]. Сила отвоёвывает территорию, но повышает [Concept('concept_activism','активизм')] движения. При [Concept('concept_activism','активизме')] 100% оно начинает [Concept('concept_civil_war','гражданскую войну')]."
  },
  "je_te_rebellions_status": {
-  "en": "The rebels gain or lose ground each month. A [concept_te_rebellion] ends when the army has beaten it, or when its movement's [Concept('concept_activism','Activism')] stays under 40% for six months. An organization that was Armed ends it too if it gives up its weapons, for which we can offer it terms.",
-  "ru": "Мятежники каждый месяц приобретают или теряют территорию. [concept_te_rebellion] заканчивается, когда армия разбила его или когда [Concept('concept_activism','активизм')] его движения шесть месяцев держится ниже 40%. Вооружённая организация прекращает его и тогда, когда сдаёт оружие, для чего мы можем предложить ей условия."
+  "en": "The rebels gain or lose ground each month.",
+  "ru": "Мятежники каждый месяц приобретают или теряют территорию."
  },
  "je_te_rebellions_status_after": {
   "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
@@ -11050,6 +11242,42 @@
  "je_te_resistance_terms": {
   "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
   "ru": "Сопротивление движется к уровню #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. Оно растёт не более чем на [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] в месяц и падает не более чем на [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Оккупированные земли: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• Более крупная армия страны [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Иностранное оружие: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• [concept_legitimacy] нашего правительства: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• Позиция оккупанта: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nНародная война умножает первые четыре на 1,5. Прошлые репрессии не дают Сопротивлению опуститься ниже [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0]."
+ },
+ "je_te_superpowers": {
+  "en": "Superpower Rivalry",
+  "ru": "Соперничество сверхдержав"
+ },
+ "je_te_superpowers_detente": {
+  "en": "\\n\\nThe two are in a #G détente#!. Neither can start a world war against the other.",
+  "ru": "\\n\\nМежду двумя сторонами #G разрядка#!. Ни одна не может начать мировую войну против другой."
+ },
+ "je_te_superpowers_hot": {
+  "en": "\\n\\nStrain doesn't fall by itself while a nuclear crisis between the two goes on, or while one of them arms or fights the other's friends.",
+  "ru": "\\n\\nНакал не спадает сам, пока между двумя сторонами идёт ядерный кризис или пока одна из них вооружает друзей другой либо воюет с ними."
+ },
+ "je_te_superpowers_invalid_conclusion_desc": {
+  "en": "The rivalry no longer concerns us.",
+  "ru": "Это соперничество нас больше не касается."
+ },
+ "je_te_superpowers_reason": {
+  "en": "Two powers stand at the head of the two great camps, and each sees the other as its main opponent. [concept_te_spr_strain] measures how badly they get along. Countries in neither camp can take up [concept_te_non_alignment].\\n\\nThe rivalry is settled when Strain stays at #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! or less for #v 5#! years. It also ends if one of the two is no longer an independent [concept_great_power] at the head of a [concept_power_bloc], or has less than 25% of the other's [concept_prestige], for about a year.",
+  "ru": "Две державы стоят во главе двух великих лагерей, и каждая видит в другой главного противника. [concept_te_spr_strain] показывает, насколько плохо они ладят. Страны вне обоих лагерей могут принять [Concept('concept_te_non_alignment','неприсоединение')].\\n\\nСоперничество улажено, когда Накал держится на уровне #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! или ниже #v 5#! лет. Оно заканчивается и тогда, когда одна из двух примерно год не является независимой [Concept('concept_great_power','великой державой')] во главе [Concept('concept_power_bloc','блока государств')] или имеет менее 25% [Concept('concept_prestige','престижа')] другой."
+ },
+ "je_te_superpowers_status_neutral": {
+  "en": "We are non-aligned between #v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#! and #v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!.\\n\\nStanding with [GetGlobalVariable('te_spr_a').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\nStanding with [GetGlobalVariable('te_spr_b').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\nWeight: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!",
+  "ru": "Мы не присоединяемся ни к стране #v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#!, ни к стране #v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!.\\n\\nПоложение при стране [GetGlobalVariable('te_spr_a').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\nПоложение при стране [GetGlobalVariable('te_spr_b').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\nВес: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!"
+ },
+ "je_te_superpowers_status_over": {
+  "en": "The rivalry is over.",
+  "ru": "Соперничество окончено."
+ },
+ "je_te_superpowers_status_power": {
+  "en": "The other superpower is #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!.\\n\\nNon-aligned people closer to us: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!",
+  "ru": "Другая сверхдержава: #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!.\\n\\nНеприсоединившееся население, что ближе к нам: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!"
+ },
+ "je_te_superpowers_strain": {
+  "en": "\\n\\n[concept_te_spr_strain] moves by 1 a month to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!, the sum of these:\\nBase: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\nRelations between the two: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\nOpposed ideologies: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\nNuclear agreements: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!",
+  "ru": "\\n\\n[concept_te_spr_strain] меняется на 1 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#! — это сумма:\\nОснова: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\nОтношения между двумя сторонами: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\nПротивоположные идеологии: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\nЯдерные соглашения: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!"
  },
  "je_te_wp_row_tt": {
   "en": "#header [Country.GetCustom('te_wp_name')]#!\\n[concept_te_world_prize] goes to one person every two years: a scientist, then an artist, then a ruler who worked for peace.",
@@ -16430,6 +16658,14 @@
  "je_world_war_brink_powers_unmet": {
   "en": "\\n  @red_cross! At least three great powers",
   "ru": "\\n  @red_cross! Не менее трёх великих держав"
+ },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "ru": "\\n  @red_cross! Мы не связаны обязательством «$te_renunciation_of_war$»"
+ },
+ "je_world_war_brink_rival_detente": {
+  "en": "\\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: we are in a détente with ours, with [concept_te_spr_strain] at #v 30#! or less",
+  "ru": "\\n  @red_cross! Великая держава враждебного лагеря, которую мы объявили своим [Concept('concept_rivalry','$concept_rival|q$')]: между нами и нашим соперником разрядка, [concept_te_spr_strain] не выше #v 30#!"
  },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",

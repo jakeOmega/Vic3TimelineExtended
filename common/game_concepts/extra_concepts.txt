@@ -341,7 +341,9 @@ concept_ministry_system = {}
 # Government & Lawmaking
 concept_legislative_override_capacity = {}
 concept_judicial_independence = {}
-concept_te_legislature = {}
+concept_te_legislature = {
+	shown_in_encyclopedia = no
+}
 
 # Strategic Reserve
 concept_st_res_rate_setting = {}
@@ -654,32 +656,131 @@ concept_ch_institute = {}
 concept_ch_benchmark_power = {}
 concept_ch_world_event = {}
 
+# A specialty's special forms: conditions and bonuses, linked from the unlock lists (ch_specialty_variant_modifiers.txt)
+concept_ch_spv_wine_country = {}
+concept_ch_spv_tea_ceremony = {}
+concept_ch_spv_coffeehouse = {}
+concept_ch_spv_spice_table = {}
+concept_ch_spv_fast_food_empire = {}
+concept_ch_spv_classical_revival = {}
+concept_ch_spv_new_tongue = {}
+concept_ch_spv_holy_see = {}
+concept_ch_spv_holy_places = {}
+concept_ch_spv_new_revelation = {}
+concept_ch_spv_laureates = {}
+concept_ch_spv_haute_couture = {}
+concept_ch_spv_porcelain_road = {}
+concept_ch_spv_opera_season = {}
+concept_ch_spv_carnival_republic = {}
+concept_ch_spv_songs_of_the_diaspora = {}
+concept_ch_spv_treasures = {}
+concept_ch_spv_pilgrim_road = {}
+concept_ch_spv_discreet_banking = {}
+concept_ch_spv_free_port = {}
+concept_ch_spv_heroes_of_labor = {}
+concept_ch_spv_beacon_of_liberty = {}
+concept_ch_spv_land_of_opportunity = {}
+concept_ch_spv_hosts_of_the_games = {}
+concept_ch_spv_happiest_place = {}
+concept_ch_spv_home_of_the_console = {}
+concept_ch_spv_cosmonauts_smile = {}
+
 # Luminaries (docs/systems/mod_systems/luminaries.md)
 concept_te_luminary = {}
 concept_te_lum_appeal = {}
+concept_te_lum_room = {}
 
 # The World Prize (docs/systems/mod_systems/world_events.md)
 concept_te_world_prize = {}
 
 # Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md)
-concept_te_ct_threat = {}
-concept_te_ct_fear = {}
-concept_te_ct_resentment = {}
-concept_te_ct_cell = {}
-concept_te_ct_cause = {}
-concept_te_ct_doctrine = {}
-concept_te_ct_effort = {}
-concept_te_ct_readiness = {}
-concept_te_ct_foil = {}
-concept_te_ct_network = {}
-concept_te_hold_on_power = {}
-concept_te_party_rival = {}
-concept_te_backing_party = {}
-concept_te_backing_army = {}
-concept_te_backing_police = {}
+concept_te_ct_threat = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_fear = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_resentment = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_cell = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_cause = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_doctrine = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_effort = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_readiness = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_foil = {
+	shown_in_encyclopedia = no
+}
 
-# Rebellions (docs/systems/mod_systems/rebellions.md)
-concept_te_rebellion = {}
-concept_te_reb_ground = {}
-concept_te_reb_reach = {}
-concept_te_reb_campaign = {}
+# Strategic air war (docs/systems/mod_systems/air_war.md). Kept out of the
+# encyclopedia while its game rule is off by default (test_air_war.py).
+concept_te_aw_campaign = {
+	shown_in_encyclopedia = no
+}
+concept_te_aw_strength = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_network = {
+	shown_in_encyclopedia = no
+}
+
+# One-party leadership (docs/systems/mod_systems/one_party_leadership.md). Kept out
+# of the encyclopedia while its switch is off (test_hidden_while_off.py).
+concept_te_hold_on_power = {
+	shown_in_encyclopedia = no
+}
+concept_te_party_rival = {
+	shown_in_encyclopedia = no
+}
+concept_te_backing_party = {
+	shown_in_encyclopedia = no
+}
+concept_te_backing_army = {
+	shown_in_encyclopedia = no
+}
+concept_te_backing_police = {
+	shown_in_encyclopedia = no
+}
+
+# Rebellions (docs/systems/mod_systems/rebellions.md). Kept out of the encyclopedia
+# while te_reb_on is off (test_hidden_while_off.py).
+concept_te_rebellion = {
+	shown_in_encyclopedia = no
+}
+concept_te_reb_ground = {
+	shown_in_encyclopedia = no
+}
+concept_te_reb_reach = {
+	shown_in_encyclopedia = no
+}
+concept_te_reb_campaign = {
+	shown_in_encyclopedia = no
+}
+
+# Coups and recognition (docs/systems/mod_systems/coups_recognition.md). Kept out of
+# the encyclopedia while te_coup_on is off (test_hidden_while_off.py).
+concept_te_army_coup = {
+	shown_in_encyclopedia = no
+}
+concept_te_new_government = {
+	shown_in_encyclopedia = no
+}
+
+# Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md).
+# Kept out of the encyclopedia while te_spr_on is off (test_hidden_while_off.py).
+concept_te_spr_strain = {
+	shown_in_encyclopedia = no
+}
+concept_te_non_alignment = {
+	shown_in_encyclopedia = no
+}

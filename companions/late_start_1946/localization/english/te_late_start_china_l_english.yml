@@ -119,6 +119,8 @@
  # Modifiers
  te_china_1946_overstretched:0 "Overstretched Armies"
  te_china_1946_overstretched_desc:0 "Our divisions guard more cities and railways than they can hold, and the villages between them belong to the enemy."
+ te_china_1946_peasants_join:0 "Peasants at the Front"
+ te_china_1946_peasants_join_desc:0 "The villages behind our lines send their sons to the army and carry its grain. More of them come with each month of the war."
  te_china_1946_villages_armed:0 "Armed Villages"
  te_china_1946_villages_armed_desc:0 "The villages behind our lines supply our army with recruits, porters and news of the enemy."
  te_china_1946_no_terms:0 "Both Claim All of China"

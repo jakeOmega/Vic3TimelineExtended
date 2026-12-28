@@ -96,7 +96,7 @@ Slice 3 of the same spec. Built offline; none of it has been seen in game.
 | **Whose institute.** As the host of someone else's institute, read your own count and the cost of an act aimed at the opener. | Count 0, and no 25% discount. | A count or a discount: `has_diplomatic_pact` is true from the target's side too; add the first-country test to `ch_reach_into_target` and the cost values. |
 | **Closing.** Declare war on the host, or have the host enact Cultural Protectionism. | The pact breaks and the count falls. | |
 | **An act's cost.** Hover Charm Offensive on a country that shares your language and on one with no ties. | The gate line shows the stock; the act costs about 136 and 250 (150 / 1.1 and 150 / 0.6). | The same cost everywhere: `ch_reach_into_target`'s `root` is not the acting country in `possible`. |
-| **Acts.** Run each of the four acts abroad and the three at home. | Each takes its cost, shows as running in the panel (abroad: "Charm Offensive: France"), cannot be started again, and frees up after five years. Rehabilitation removes 10% of infamy at once. | An act that can be repeated at once: the timed `set_variable` with `days = ch_act_days` did not take a bare script value here; write 1825. |
+| **Acts.** Run each of the four acts abroad and the three at home. | Each takes its cost, shows as running in the panel (abroad: "Charm Offensive: France"), cannot be started again, and frees up after five years. Rehabilitation removes 10 infamy at once. | An act that can be repeated at once: the timed `set_variable` with `days = ch_act_days` did not take a bare script value here; write 1825. |
 | **Champion a Movement.** Use it on a country with movements. | The movement your model raises there shows "Championed from Abroad" for five years. | No modifier: `scope:cultural_hegemon` saved in `accept_effect` did not reach the helper. |
 | **Court a Bloc Member.** As a bloc leader, use it on a country outside the bloc. | Leverage over it rises by 100 at once. | |
 | **The AI.** In an observer game, some years after the first Ministries. | Institutes among the pacts of the leading cultural powers, mostly in countries that share their language; no country with influence below zero because of them. | |
@@ -120,3 +120,11 @@ Slices 4 and 5 of the same spec. Built offline; none of it has been seen in game
 | **A boycott.** As a rival of a host, press Call a Boycott on its card in the World Events window. | 10 Soft Power and 20 relations go; the status line says "(boycotted)"; bloc members on poor terms with the host follow; the host's spike is lower in its year. | The row never shows: `IsShown` with an `op` scope did not reach `is_shown`; give each event its own shown-gate scripted GUI. |
 | **Standing instruction.** Set Never and Modest Bid on a card of the World Events window. | Under Never no alert comes; under Modest Bid a bid is placed without one. | |
 | **Another country's tab.** Open the Cultural Hegemony tab of another country. | The World Events section shows its lines and no Open World Events button. | |
+
+## The six Soft Power acts of 2026-12-27
+
+| Check | Expect | If it fails |
+|---|---|---|
+| Offer Mediation between two AI countries at war, then let them make peace within two years | Both war support breakdowns show "Foreign mediation" at −0.5. In the month after the peace, "A Peace We Brokered", +100 Soft Power, and neither country keeps `ch_mediated_with` | Read `ch_soft_power_monthly`'s mediation block: `has_war_with = PREV.var:ch_mediation_foe` is the untried read |
+| Institute as Cover, then get an operation there caught | The institute closes, both sides get a notice, and Soft Power falls by at most 200 | `covert_warfare.1`'s `after` |
+| Watch the host's notice when cover begins | It speaks of staff at the institute, never of covert operations | Reword `ch_institute_cover_action_action_notification_desc` |

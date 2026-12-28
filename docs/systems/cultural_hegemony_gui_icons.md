@@ -78,6 +78,8 @@ The rule for the set is the overview's: one simple object each, readable at 36 p
 | Space | `ch_sp_tex_space` | a rising rocket | final: `gfx/interface/icons/ch_icons/specialty_space.dds` | `specialty_space.dds` |
 | Foremost | `ch_sp_tex_foremost` | a closed gold laurel wreath tied with a red ribbon | final: `gfx/interface/icons/ch_icons/foremost.dds` | `foremost.dds` |
 
+**The alert.** The top-bar alert Empty Specialty Slot shows the Art palette with a gold plus sign (`ch_icons/slot_empty.dds`), made by `scripts/image_pipeline/gen_ch_alert_icon.py` from `specialty_art.dds`.
+
 **Not placeholders.** A tile that is still locked shows the technology that opens it: Film, Mass Media, Television, Wireless Internet and Social Media. In an early start the Electric Telegraph opens Mass Media's slot as well, and the tile still shows Mass Media's icon. These are each technology's own icon, kept and dimmed: `gfx/interface/icons/invention_icons/film.dds`, `gfx/interface/icons/invention_icons/mass_media.dds`, `gfx/interface/icons/invention_icons/television.dds`, `gfx/interface/icons/invention_icons/wireless_internet.dds` and `gfx/interface/icons/invention_icons/social_media.dds`. The empty tile's plus and the tiles' × are vanilla's button marks. Our own Foremost in the World grid is ringed with vanilla's `round_frame_dec.dds`, as the overview's pie is framed.
 
 ## Not from the icon pipeline

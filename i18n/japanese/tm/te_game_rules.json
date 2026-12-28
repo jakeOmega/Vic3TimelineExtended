@@ -75,6 +75,10 @@
   "en": "Space Race",
   "ja": "宇宙開発競争"
  },
+ "rule_te_air_war_rule": {
+  "en": "Strategic Air War",
+  "ja": "戦略航空戦"
+ },
  "rule_te_batch_investment_rule": {
   "en": "Batched Private Investment",
   "ja": "民間投資の一括処理"
@@ -502,6 +506,22 @@
  "setting_space_race_enabled_desc": {
   "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
   "ja": "[concept_space_race]のジャーナル記事は有効です。[Concept('concept_great_power', '列強')]と[Concept('concept_major_power', '大国')]が、資金に応じた速度で、サブオービタル飛行から恒星間探査機までのマイルストーンを競います。植民地は、それを築いた国のもとに留まります。"
+ },
+ "setting_te_air_war_disabled": {
+  "en": "Air War Disabled",
+  "ja": "航空戦を無効化"
+ },
+ "setting_te_air_war_disabled_desc": {
+  "en": "Aircraft only fight in battles. Turned off mid-game, every campaign ends within a month and bombed states recover.",
+  "ja": "航空機は会戦でのみ戦います。ゲーム中に無効にすると、すべての作戦は1か月以内に終了し、爆撃された州は回復します。"
+ },
+ "setting_te_air_war_enabled": {
+  "en": "Air War Enabled",
+  "ja": "航空戦を有効化"
+ },
+ "setting_te_air_war_enabled_desc": {
+  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
+  "ja": "交戦中の国は、敵の工業、鉄道、都市に爆撃機を送ることができ、敵の爆撃機への防御も必要になります。空襲は州に被害を与え、人々を殺し、国が戦いを続ける意志の長さを変えます。これは新しい機能で、まだあまりプレイされていません。"
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",

@@ -116,6 +116,7 @@ gw_renewable_investment_button = {
 		if = {
 			limit = {
 				gw_ai_adopt_margin_renewable_investment >= 0
+				gw_ai_can_take_on_renewable_investment = yes
 			}
 			add = gw_ai_adopt_base_weight
 			add = gw_ai_adopt_margin_renewable_investment
@@ -143,13 +144,17 @@ gw_remove_renewable_investment_button = {
 	}
 
 	# Repeal only once the climate will has fallen gw_ai_repeal_band below the
-	# threshold.
+	# threshold, or once the treasury can't keep it.
 	ai_chance = {
 		value = 0
 		if = {
 			limit = { gw_ai_repeal_margin_renewable_investment > 0 }
 			add = gw_ai_adopt_base_weight
 			add = gw_ai_repeal_margin_renewable_investment
+		}
+		if = {
+			limit = { gw_ai_can_keep_renewable_investment = no }
+			add = gw_ai_authority_deficit_repeal_weight
 		}
 		max = gw_ai_max_weight
 	}
@@ -590,6 +595,7 @@ gw_carbon_removal_button = {
 			limit = {
 				gw_ai_adopt_margin_carbon_removal >= 0
 				authority >= 100
+				gw_ai_can_take_on_renewable_investment = yes
 				any_scope_building = { is_building_type = building_synthetics_plant_coal }
 			}
 			add = gw_ai_adopt_base_weight
@@ -621,6 +627,10 @@ gw_remove_carbon_removal_button = {
 			limit = { gw_ai_repeal_margin_carbon_removal > 0 }
 			add = gw_ai_adopt_base_weight
 			add = gw_ai_repeal_margin_carbon_removal
+		}
+		if = {
+			limit = { gw_ai_can_keep_renewable_investment = no }
+			add = gw_ai_authority_deficit_repeal_weight
 		}
 		if = {
 			limit = { authority < 0 }

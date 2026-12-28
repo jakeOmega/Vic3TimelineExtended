@@ -296,7 +296,9 @@ class QuantityPromptTests(unittest.TestCase):
     (2026-12-19, #544's GUI step): the three treaty GUI files show
     TE_ARTICLE_QUANTITY_PROMPT / _UNIT / _UNIT_SIGNED, and each of those keys
     is a SelectLocalization chain naming every mod article with a quantity
-    input. A new quantity article adds a link to each chain and its keys."""
+    input. A new quantity article adds a link to each chain and its keys. The
+    two rows reach _UNIT through _ROW_UNIT, which names a money article's sum
+    first (test_treaty_amount_display.py)."""
 
     @classmethod
     def setUpClass(cls):
@@ -309,8 +311,8 @@ class QuantityPromptTests(unittest.TestCase):
     def test_gui_uses_the_dispatchers(self):
         for gui, key in (("right_click_menu.gui", "TE_ARTICLE_QUANTITY_PROMPT"),
                          ("right_click_menu.gui", "TE_ARTICLE_QUANTITY_UNIT"),
-                         ("treaty_draft_panel.gui", "TE_ARTICLE_QUANTITY_UNIT"),
-                         ("treaty_panel.gui", "TE_ARTICLE_QUANTITY_UNIT_SIGNED")):
+                         ("treaty_draft_panel.gui", "TE_ARTICLE_QUANTITY_ROW_UNIT"),
+                         ("treaty_panel.gui", "TE_ARTICLE_QUANTITY_ROW_UNIT_SIGNED")):
             with self.subTest(gui=gui, key=key):
                 self.assertIn(f'text = "{key}"', (ROOT / "gui" / gui).read_text(encoding="utf-8-sig"))
 

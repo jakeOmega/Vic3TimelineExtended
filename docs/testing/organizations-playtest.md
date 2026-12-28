@@ -4,6 +4,30 @@ What only the game can show of international organizations (2026-12-25,
 [`organizations.md`](../systems/mod_systems/organizations.md)). None of it gates a merge: the game rule is off by default.
 Switch **International Organizations** on in the game rules first. Search `debug.log` for `te_io`.
 
+## Played so far
+
+Four games of the new systems from the 1946 start, 2026-12-25: a staged one to April 1948 and three AI ones to January
+1956. In the first two every relations figure read 0 (`scope:X.relations:this` is X with itself), so their quiet AI says
+little: one organization founded, no call answered.
+
+The third, with relations counted:
+
+- **Founding works:** AI countries founded nine in ten years, of all three purposes, with 3 to 23 members, and five reached the
+  charter's second level. Ten members left over the ten years; none ended. That is about as many as there should be.
+- **Calls are answered:** when Argentina attacked Paraguay (staged), Brazil, Peru, Cuba, Haiti and Guatemala stood with it
+  and eleven refused.
+- **Camps:** the Soviet Union's defense and France's kept apart, and both sat in Britain's council. Meant so.
+- **Fixed since:** six of sixteen failed foundings had the willing and the influence, but the founder already sat in one for
+  the purpose, or led a bloc and was gathering the unaligned. It now picks again another month, without a draft. A willing
+  country also stays out if it would want to leave again beside those seated before it.
+- **The fourth game agrees:** eight founded, and Cuba, America and Nicaragua stood with Paraguay while twelve refused. Twelve
+  of its 22 failed foundings were of the kind fixed since; most of the rest had fewer than two willing, and America had
+  spent its influence. A call with neither an answer nor a refusal after it (France in 1947) is from a country
+  attacked while it sits in no common defense: nobody is asked.
+- **To watch in the next game:** the numbers above shouldn't fall much. A country let in later writes
+  `TE_ORGANIZATIONS joined country= date=`; a founding that comes to nothing writes `TE_ORGANIZATIONS not_founded country=
+  purpose= basis= willing= influence= price=`, now only for want of two willing countries or of influence.
+
 ## Self-checks
 
 | Name | What it checks | If BROKEN |

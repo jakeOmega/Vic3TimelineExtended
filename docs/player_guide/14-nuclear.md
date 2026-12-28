@@ -627,6 +627,11 @@ hostile to; over any of the four only when nothing weightier divides you and its
 doctrine makes the threat more than a bluff. An AI won't concede forces next to
 you when that would end a treaty holding its alliance or defensive pact.
 
+When a program's ten-year freeze runs out, an alert at the top of the screen
+tells both sides, for up to six months. The country that was frozen sees a green
+one until it funds its program again, since the freeze leaves funding at zero.
+The country that forced the freeze sees a yellow one.
+
 ### Backing another country's demand
 
 A country already in a crisis can't be threatened by a second one, but a
@@ -1266,7 +1271,7 @@ The band is named beside the score and marks where the taboo's effects start.
 
 Each month the taboo moves toward its target by a small part of the gap, never
 more than one point, so it closes about half of a gap in two years. The
-target is the sum of six parts, which the breakdown lists:
+target is the sum of seven parts, which the breakdown lists:
 
 | Part | Range | What sets it |
 |---|---|---|
@@ -1275,6 +1280,7 @@ target is the sum of six parts, which the breakdown lists:
 | Doctrines | −10 to +10 | The doctrines of the countries that hold warheads, averaged with great powers counting most. No First Use and warheads in storage (Recessed) raise it; Flexible First Use, Compellence, Warfighting and High Alert lower it |
 | Restraint | 0 to +15 | Non-use pledges in force (up to +5); countries that gave up an arsenal and have not armed again (up to +10) and countries bound by a Nuclear Arms Limitation treaty, both weighted by rank |
 | United Nations | 0 to +18 | The Non-Proliferation Treaty (up to 8), the Physical Protection convention (up to 4) and the Treaty on the Prohibition of Nuclear Weapons (up to 6), in proportion to UN authority |
+| World campaigns | −10 to +10 | Countries that spend Soft Power on a World Campaign to ban the bomb, less those that campaign for deterrence, each by its share of world culture (see [Soft Power](11-influence.md#soft-power)) |
 | Ledger | −30 to +10 | The record of what the world has done lately, which halves every four years |
 
 Base and a full tradition make 55. With no use and nothing else moving it, the

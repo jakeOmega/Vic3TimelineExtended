@@ -3430,6 +3430,18 @@ state_building_rejoovenesense_compound_max_level_add = {
 
 # === Combat units (offense/defense for mod unit types) ===
 
+unit_combat_unit_type_bomber_aircraft_offense_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+unit_combat_unit_type_bomber_aircraft_defense_mult = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
 unit_combat_unit_type_jet_powered_fighters_offense_mult = {
 	decimals = 0
 	color = good
@@ -4528,4 +4540,12 @@ building_synthetics_plant_coal_throughput_add = {
 	color = good
 	percent = yes
 	decimals = 0
+}
+
+# === Strategic air war (pm_air_base; te_aw_base_capacity) ===
+state_te_aw_base_add = {
+	color = good
+	percent = no
+	decimals = 0
+	script_only = yes
 }

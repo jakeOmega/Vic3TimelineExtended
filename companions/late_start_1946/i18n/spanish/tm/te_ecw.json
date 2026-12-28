@@ -68,8 +68,8 @@
   "es": "La $concept_journal_entry$ concluyó con los partisanos en #b Atenas#!"
  },
  "je_te_ecw_greek_war_reason": {
-  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
-  "es": "El Ejército Democrático combate a nuestro Gobierno desde las montañas. Nuestro control sobre el país varía cada mes:\\n\\nLa propia guerra: -1\\nAyuda británica: +1,5\\nAyuda estadounidense: +4, y +6 después de un año\\nPagarla nosotros mismos: +1\\nArmas de Yugoslavia: -1,5\\nArmas de Albania o Bulgaria: -0,5 cada una\\n\\nUn vecino que abandona el campo de Moscú deja de enviar armas."
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "es": "El Ejército Democrático combate a nuestro Gobierno desde las montañas. Nuestro control sobre el país varía cada mes:\\n\\nLa propia guerra: -1\\nAyuda británica: +1,5\\nAyuda estadounidense: +4, y +6 después de un año\\nPagarla nosotros mismos: +1\\nArmas de Yugoslavia: -1,5\\nArmas de Albania o Bulgaria: -0,5 cada una\\nSin armas de ningún vecino: +2\\nMás de cinco años de guerra, cuando a las aldeas no les quedan reclutas: +4\\n\\nUn vecino que abandona el campo de Moscú deja de enviar armas."
  },
  "je_te_ecw_greek_war_settled_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with a #b settlement#!",
@@ -440,8 +440,8 @@
   "es": "Reunamos a las cuatro potencias y dejemos las carreteras abiertas."
  },
  "te_ecw.20.d": {
-  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
-  "es": "Las potencias occidentales han introducido un nuevo marco en sus zonas de Alemania y en su parte de Berlín, que está muy dentro de la nuestra. Dos monedas se encuentran ahora en medio de una sola ciudad. Todo lo que la mitad occidental come y quema cruza nuestra zona, en virtud de acuerdos que nunca se pusieron por escrito. El mariscal de Karlshorst puede anunciar reparaciones en el puente del ferrocarril a cualquier hora. Los estadounidenses tienen una pequeña guarnición en la ciudad."
+  "en": "The western powers have brought a new mark into their zones of Germany and into their part of Berlin, which lies deep inside ours. Two currencies now meet in the middle of one city, and anyone in our zone who wants to leave need only take a streetcar. Everything that the western half eats and burns crosses our zone, under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour. The Americans have a small garrison in the city.",
+  "es": "Las potencias occidentales han introducido un nuevo marco en sus zonas de Alemania y en su parte de Berlín, que está muy dentro de la nuestra. Dos monedas se encuentran ahora en medio de una sola ciudad, y a quien quiera irse de nuestra zona le basta con tomar un tranvía. Todo lo que la mitad occidental come y quema cruza nuestra zona, en virtud de acuerdos que nunca se pusieron por escrito. El mariscal de Karlshorst puede anunciar reparaciones en el puente del ferrocarril a cualquier hora. Los estadounidenses tienen una pequeña guarnición en la ciudad."
  },
  "te_ecw.20.d_zones": {
   "en": "The western powers have brought a new mark into their zones of Germany and left Berlin out of it. The old notes, worthless in the west, will now come pouring into ours. The western powers still hold half of Berlin, deep inside our zone, and everything it eats and burns arrives by road, rail and canal under arrangements that were never put on paper. The marshal in Karlshorst can report repairs to the railway bridge at any hour.",
@@ -859,6 +859,14 @@
   "en": "American aid is paying for power stations, rolling mills and machine tools.",
   "es": "La ayuda estadounidense está pagando centrales eléctricas, trenes de laminación y maquinaria."
  },
+ "te_ecw_americans_at_the_accounts": {
+  "en": "Americans at the Accounts",
+  "es": "Estadounidenses en las cuentas"
+ },
+ "te_ecw_americans_at_the_accounts_desc": {
+  "en": "An American office in our capital looks at our accounts and has a say in how the aid is spent.",
+  "es": "Una oficina estadounidense en nuestra capital revisa nuestras cuentas y opina sobre cómo se gasta la ayuda."
+ },
  "te_ecw_arms_over_the_border": {
   "en": "Arms for the Partisans",
   "es": "Armas para los partisanos"
@@ -898,6 +906,14 @@
  "te_ecw_berlin_left_desc": {
   "en": "The western powers have left Berlin.",
   "es": "Las potencias occidentales se han marchado de Berlín."
+ },
+ "te_ecw_berlin_left_out": {
+  "en": "Berlin Left Out",
+  "es": "Berlín, al margen"
+ },
+ "te_ecw_berlin_left_out_desc": {
+  "en": "Our part of Berlin lives on money that the Soviets print, and the Berliners wonder how long we mean to stay.",
+  "es": "Nuestra parte de Berlín vive del dinero que imprimen los soviéticos, y los berlineses se preguntan cuánto tiempo pensamos quedarnos."
  },
  "te_ecw_berlin_won": {
   "en": "All of Berlin",
@@ -970,6 +986,14 @@
  "te_ecw_doctrine_desc": {
   "en": "We have promised to support free peoples who resist being taken over.",
   "es": "Hemos prometido apoyar a los pueblos libres que se resisten a ser sometidos."
+ },
+ "te_ecw_dollars_well_spent": {
+  "en": "Dollars Well Spent",
+  "es": "Dólares bien gastados"
+ },
+ "te_ecw_dollars_well_spent_desc": {
+  "en": "Europe is being fed and rebuilt with our money, and its governments listen to us.",
+  "es": "Europa come y se reconstruye con nuestro dinero, y sus gobiernos nos escuchan."
  },
  "te_ecw_eastern_mark": {
   "en": "A Mark for the East",
@@ -1071,6 +1095,14 @@
   "en": "Open the roads, railways and canals again.",
   "es": "Volver a abrir las carreteras, los ferrocarriles y los canales."
  },
+ "te_ecw_londons_client": {
+  "en": "London’s Client",
+  "es": "A sueldo de Londres"
+ },
+ "te_ecw_londons_client_desc": {
+  "en": "The British pay our army, and everyone in the Balkans knows it.",
+  "es": "Los británicos pagan nuestro ejército, y en los Balcanes lo sabe todo el mundo."
+ },
  "te_ecw_more_aircraft_button": {
   "en": "Send More Aircraft",
   "es": "Enviar más aviones"
@@ -1126,6 +1158,14 @@
  "te_ecw_old_money_desc": {
   "en": "Shopkeepers keep their goods under the counter and ask for cigarettes.",
   "es": "Los comerciantes guardan su género bajo el mostrador y piden cigarrillos."
+ },
+ "te_ecw_open_city": {
+  "en": "The Way Out Through Berlin",
+  "es": "La salida por Berlín"
+ },
+ "te_ecw_open_city_desc": {
+  "en": "Doctors, engineers and skilled workers leave by way of West Berlin, and few of them come back.",
+  "es": "Médicos, ingenieros y obreros cualificados se marchan por Berlín Occidental, y pocos vuelven."
  },
  "te_ecw_own_counsel": {
   "en": "Our Own Counsel",
@@ -1206,6 +1246,14 @@
  "te_ecw_soldiers_home_desc": {
   "en": "We have brought our divisions back from Europe and discharged them.",
   "es": "Hemos traído de Europa nuestras divisiones y las hemos licenciado."
+ },
+ "te_ecw_soviet_grain": {
+  "en": "Soviet Grain",
+  "es": "Grano soviético"
+ },
+ "te_ecw_soviet_grain_desc": {
+  "en": "Trains of wheat and fodder are coming in from the Soviet Union.",
+  "es": "Llegan trenes de trigo y forraje desde la Unión Soviética."
  },
  "te_ecw_stands_apart": {
   "en": "A Communism of Our Own",
@@ -1354,6 +1402,10 @@
  "te_ecw_tt_blockade_lifted_effect": {
   "en": "The western powers stay in Berlin. We lose prestige for three years, and our power bloc draws closer together.",
   "es": "Las potencias occidentales se quedan en Berlín. Perdemos prestigio durante tres años, y nuestro bloque de poder se une más."
+ },
+ "te_ecw_tt_blockade_stakes": {
+  "en": "If we open the roads again while the western powers are still in the city, East Germany will have for five years:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "es": "Si volvemos a abrir las carreteras mientras las potencias occidentales siguen en la ciudad, Alemania Oriental tendrá durante cinco años:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_blockade_won_effect": {
   "en": "All of Berlin is ours. We gain prestige for five years.",
@@ -1554,6 +1606,10 @@
  "te_ecw_tt_offensive_wait": {
   "en": "We have not begun an offensive in the last year",
   "es": "No hemos iniciado una ofensiva en el último año"
+ },
+ "te_ecw_tt_open_city": {
+  "en": "The way west through Berlin stays open. For five years East Germany has:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]",
+  "es": "El camino al oeste por Berlín sigue abierto. Durante cinco años, Alemania Oriental tiene:\\n[GetStaticModifier('te_ecw_open_city').GetDesc]"
  },
  "te_ecw_tt_out_of_the_bloc": {
   "en": "We leave the Soviet Union's power bloc.",

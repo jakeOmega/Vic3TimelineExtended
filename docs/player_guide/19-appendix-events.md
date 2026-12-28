@@ -279,9 +279,6 @@ passed:
 | Out of the Furnace, Off the Brink, The Heat Recedes, A Cooler Decade, Below the Line | Warming falls back below 4.0, 3.0, 2.0, 1.0 and 0.5 °C |
 | Near Baseline | Warming falls back below 0.1 °C, after having reached 0.5 °C |
 | Termination Shock | Your climate is at least 0.25 °C warmer than you are adapted to, and got 0.25 °C warmer than that within a year (as when Aerosol Injection stops); at most once in ten years |
-| The Haze Overhead | Others' aerosol haze leaves your climate at least 0.5 °C colder than suits it; at most once in ten years |
-| The Rains Fail | Your capital is in a monsoon region under at least 0.5 °C of others' haze; at most once in ten years |
-| The Bill | You are the largest economy flying the haze, and a country asks you to pay for the harm |
 
 The recovery events read the warming beneath any aerosol haze, so a mask alone
 never fires them.

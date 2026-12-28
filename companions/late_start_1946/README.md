@@ -1,18 +1,20 @@
 # 1946 start (companion mod)
 
-A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
-`python3 companions/late_start_1946/tools/build_mod.py OUT` writes it to the mod folder `OUT`.
+A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh --apply` writes both
+mods, this one to `Vic3TimelineExtended_1946Start` beside the main mod's folder: the two have to come from the same commit.
+`python3 companions/late_start_1946/tools/build_mod.py OUT` writes this one alone to the mod folder `OUT`.
 
 How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
 same change.
+The draft of its Workshop page, and what to do before the first upload: [docs/workshop_description.md](docs/workshop_description.md).
 
 The repository holds the English text only, as for the main mod. The game shows raw keys for text the player's language
 lacks, so the build copies the English into the ten other languages every time. Don't copy this folder by hand, and never
-commit another language's folder. A translation waits until the events are settled.
+commit another language's folder. Translations into six of them are in `i18n/`.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. Twenty-four test games (December 23 to 25, 2026)
-played it without a crash, the longest to January 1956.
+events for the settlements that were still open and for NATO. More than thirty-five test games (December 23 to 27, 2026), nearly
+all played by the AI, ran without a crash, eleven of them to January 1956.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
@@ -38,6 +40,11 @@ played it without a crash, the longest to January 1956.
 `tools/build_nations.py` checks both and writes the laws and technology.
 
 `data/capitals.csv` gives every country's capital, because many definitions have none or the one of 1836.
+
+The paragraph about each country on the selection screen is `<TAG>_FLAVOR_TEXT`, in
+`localization/english/replace/te_late_start_country_intros_l_english.yml`, true on January 1, 1946. A country new to the map
+needs one. `common/dynamic_country_names/te_late_start_vanilla_country_names.txt` mends the names vanilla gets wrong for that
+year: that screen names countries before ranks are worked out, so a name that waits for a rank isn't there yet.
 
 ## People and buildings
 

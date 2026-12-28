@@ -44,6 +44,8 @@ te_meaf46_relations = {
 # Country scope: a leader from common/character_templates takes office
 te_meaf46_seat_new = {
 	hidden_effect = {
+		# See te_ecw_seat_ruler
+		set_variable = { name = keep_current_ruler_var days = 7 }
 		create_character = {
 			template = $WHO$
 			on_created = {

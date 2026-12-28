@@ -1,0 +1,144 @@
+﻿# ============================================================================
+# STRATEGIC AIR WAR - triggers (docs/systems/mod_systems/air_war.md)
+# ============================================================================
+
+# Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), off
+# by default. Written against the enabled setting, so a game begun before the
+# rule plays as it did.
+te_air_war_on = {
+	has_game_rule = te_air_war_enabled
+}
+
+# Scope: country. It has bombers of its own to send.
+te_aw_has_bombers = {
+	has_technology_researched = bombing_aircraft
+	te_aw_force_now >= te_aw_force_min
+}
+
+# Scope: country. Takes a turn this month: at war, with bombers or under an
+# enemy's.
+te_aw_runs = {
+	te_air_war_on = yes
+	is_at_war = yes
+	NOT = { is_country_type = decentralized }
+	OR = {
+		te_aw_has_bombers = yes
+		has_variable = te_aw_threat_by
+		has_variable = te_aw_by
+	}
+}
+
+# Scope: country. What je_te_air_war stands on.
+te_aw_stands = {
+	te_air_war_on = yes
+	is_at_war = yes
+	has_variable = te_aw_in
+}
+
+# Scope: country. It has an enemy its bombers can reach.
+te_aw_can_bomb = {
+	te_aw_has_bombers = yes
+	has_variable = te_aw_enemy
+}
+
+# Scope: country. Its orders: none set is Home Defense (0), then 1 Industry,
+# 2 Railways, 3 Cities.
+te_aw_is_bombing = {
+	has_variable = te_aw_target
+	var:te_aw_target >= 1
+	has_variable = te_aw_enemy
+}
+te_aw_aims_at = {
+	has_variable = te_aw_target
+	var:te_aw_target = $KIND$
+	has_variable = te_aw_enemy
+}
+
+# Scope: country. The enemy it aims at is still one it can reach.
+te_aw_enemy_listed = {
+	has_variable_list = te_aw_enemies
+	is_target_in_variable_list = { name = te_aw_enemies target = var:te_aw_enemy }
+}
+
+# Scope: country. It could aim at another.
+te_aw_has_other_enemy = {
+	has_variable_list = te_aw_enemies
+	any_in_list = {
+		variable = te_aw_enemies
+		count >= 2
+	}
+}
+
+# Scope: country. A Rules of War law that forbids bombing cities.
+te_aw_cities_forbidden = {
+	OR = {
+		has_law = law_type:law_war_crimes_forbidden
+		has_law = law_type:law_humanitarian_regulations
+		has_law = law_type:law_limited_war
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Reach. te_aw_find_enemies lists our side (te_aw_side: us and our
+# co-belligerents) and the strategic regions it holds land in (te_aw_regions)
+# once, so a big war asks each enemy state about those two lists and not about
+# every ally.
+# ---------------------------------------------------------------------------
+
+# Scope: an enemy's state; scope:te_aw_a the attacker.
+te_aw_near = {
+	OR = {
+		region = { is_in_list = te_aw_regions }
+		any_neighbouring_state = {
+			owner ?= { is_in_list = te_aw_side }
+		}
+		# Across a sea.
+		AND = {
+			save_temporary_scope_as = te_aw_ts
+			scope:te_aw_a = { has_strategic_adjacency = scope:te_aw_ts }
+		}
+	}
+}
+
+# Scope: an enemy's state; scope:te_aw_e its owner. Our side holds it already.
+te_aw_state_taken = {
+	controller ?= { has_war_with = scope:te_aw_e }
+}
+
+# Scope: state. Carries a month's damage or what is left of it.
+te_aw_state_damaged = {
+	has_variable = te_aw_ind
+}
+
+# ---------------------------------------------------------------------------
+# The AI. Scope: the attacker; scope:te_aw_e the enemy it aims at.
+# ---------------------------------------------------------------------------
+
+# The enemy's bombers come here, and they are the stronger force.
+te_aw_ai_losing_the_air = {
+	scope:te_aw_e = {
+		te_aw_is_bombing = yes
+		var:te_aw_enemy ?= scope:te_aw_a
+		te_aw_force_now >= scope:te_aw_a.te_aw_ai_outnumbered
+	}
+}
+
+te_aw_ai_war_is_stuck = {
+	any_scope_war = {
+		is_war_participant = scope:te_aw_e
+		war_duration_months >= 24
+	}
+}
+
+# Scope: country. A player builds Air Bases freely; an AI government only as many
+# as its aircraft need.
+te_aw_may_build_base = {
+	OR = {
+		is_ai = no
+		custom_tooltip = {
+			text = te_aw_ai_base_cap_tt
+			in_default = no
+			te_aw_ai_bases_wanted >= 1
+		}
+	}
+}

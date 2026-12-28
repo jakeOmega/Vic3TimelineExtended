@@ -27,6 +27,14 @@ te_ecw_tension_target = {
 		limit = { te_ecw_korea_fights = yes }
 		add = 15
 	}
+	# Moscow was asked to leave Austria and stayed
+	if = {
+		limit = {
+			has_global_variable = te_late_start_refused_austria
+			has_global_variable = te_ecw_occupied
+		}
+		add = 5
+	}
 	if = {
 		limit = {
 			has_technology_researched = nuclear_weapons
@@ -73,6 +81,26 @@ te_ecw_front_change = {
 	if = {
 		limit = { c:BUL ?= { te_ecw_arms_the_partisans = yes } }
 		subtract = 0.5
+	}
+	# Nothing comes over the border, so the partisans run out. Without this a Greece that paid alone stood still for good
+	if = {
+		limit = {
+			NOR = {
+				c:YUG ?= { te_ecw_arms_the_partisans = yes }
+				c:ALB ?= { te_ecw_arms_the_partisans = yes }
+				c:BUL ?= { te_ecw_arms_the_partisans = yes }
+			}
+		}
+		add = 2
+	}
+	# After five years the mountain villages stand empty and send no recruits. In a test game the war ran from 1946 to 1956 with
+	# the hold between 0 and 23
+	if = {
+		limit = {
+			has_global_variable = te_ecw_greek_months
+			global_var:te_ecw_greek_months >= 60
+		}
+		add = 4
 	}
 }
 
@@ -189,4 +217,11 @@ te_ecw_countries_to_ask = {
 		}
 		add = 1
 	}
+}
+
+# Scope: Austria under the four powers. What a month of the Soviet zone brings Moscow: 1.2% of a year's GDP over twelve months.
+# The Soviet works there made 5% of the country's output, and paid it no taxes
+te_ecw_zone_payment = {
+	value = gdp
+	multiply = 0.001
 }

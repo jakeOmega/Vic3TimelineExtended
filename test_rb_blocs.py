@@ -6,7 +6,7 @@ A bloc is a container actor of type 2. What is pinned:
 
 - the entry: a country refreshes its blocs from the chassis's month, before the container host's month, and a state
   that changes hands is cleared from the on-action;
-- the refresh's order (prune, profile, repin, means, floor, cap, anchor rings, displace, seed, assign, anchor check,
+- the refresh's order (prune, profile, repin, means, floor, cap, anchor rings, displace, split, seed, assign, anchor check,
   color, store, self-checks);
 - the slots: te_rb_b<n> is written only by te_rb_slot_take and dropped only by te_rb_slot_free;
 - the identity bar (spec § 2.3): culture is read only by te_rb_profile_culture, te_rb_culture_at (its helper),
@@ -210,6 +210,32 @@ class GeneratedTest(unittest.TestCase):
                 k[len("te_rb_"):] for k in sorted(defined, key=len, reverse=True)) + r"))\b", bare(text(path))))
         self.assertTrue(used)
         self.assertLessEqual(used, defined)
+
+
+class SplitTest(unittest.TestCase):
+    """An oversized bloc's far region splits off, and a state no ring reaches favors the nearest anchor (owner,
+    2026-12-27); the offline model runs the same rules (test_rb_bloc_model.SplitTest)."""
+
+    def test_the_split_follows_the_displacement_and_comes_before_the_seeding(self):
+        body = top_level(EFFECTS)["te_rb_refresh"]
+        steps = [body.index(f"{s} = yes") for s in ("te_rb_displace_check", "te_rb_split_check", "te_rb_seed_one",
+                                                    "te_rb_assign_pass")]
+        self.assertEqual(steps, sorted(steps))
+
+    def test_the_candidates_literal_is_the_weight(self):
+        gen = text(ROOT / "common/script_values/te_rb_weights_generated.txt")
+        weight = re.search(r"^te_rb_split_cands = (\d+)", gen, re.M).group(1)
+        self.assertEqual(re.findall(r"\bmax = (\d+)", top_level(EFFECTS)["te_rb_split_check"]), [weight])
+
+    def test_a_states_place_is_read_before_any_distance(self):
+        blocks = top_level(EFFECTS)
+        self.assertIn("te_rb_geo_read = yes", blocks["te_rb_profile_all"])
+        refresh = blocks["te_rb_refresh"]
+        self.assertLess(refresh.index("te_rb_profile_all"), refresh.index("te_rb_split_check"))
+
+    def test_the_scores_read_the_distances_first(self):
+        body = top_level(EFFECTS)["te_rb_assign_pass"]
+        self.assertLess(body.index("te_rb_sea_read = yes"), body.index("te_rb_score = { N = 1 }"))
 
 
 class MapTest(unittest.TestCase):

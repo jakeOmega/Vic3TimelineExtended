@@ -3750,5 +3750,33 @@
  "te_amer46_yalu_bombed_desc": {
   "en": "Our bombers are hitting bases inside China.",
   "es": "Nuestros bombarderos atacan bases dentro de China."
+ },
+ "te_amer46_tt_mc_rises": {
+  "en": "Senator McCarthy becomes an [concept_agitator].",
+  "es": "El senador McCarthy se convierte en [concept_agitator]."
+ },
+ "te_amer46_tt_mc_answered": {
+  "en": "Senator McCarthy doesn't become an [concept_agitator].",
+  "es": "El senador McCarthy no se convierte en [concept_agitator]."
+ },
+ "te_amer46_tt_mc_leaves": {
+  "en": "Senator McCarthy is no longer an [concept_agitator].",
+  "es": "El senador McCarthy deja de ser [concept_agitator]."
+ },
+ "te_amer46_name_joseph": {
+  "en": "Joseph",
+  "es": "Joseph"
+ },
+ "te_amer46_name_mccarthy": {
+  "en": "McCarthy",
+  "es": "McCarthy"
+ },
+ "character_role_te_amer46_senator": {
+  "en": "Senator",
+  "es": "Senador"
+ },
+ "character_role_te_amer46_senator_title": {
+  "en": "Senator",
+  "es": "Senador"
  }
 }

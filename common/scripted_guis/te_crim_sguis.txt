@@ -6,7 +6,8 @@
 #             then one custom_tooltip a condition, so a grayed button says which fails
 #   effect    the network saved as scope:te_crim_act and the country as scope:te_pa_home (te_crim_act_save), then
 #             what it does in a custom_tooltip (te_crim_<x>_does_tt), since set_variable renders nothing
-# The buttons sit under te_own_country_only. None is ever the AI's (an AI government acts from te_crim_ai_quarter).
+# The buttons sit under te_own_country_only. None is ever the AI's (an AI government acts from te_crim_quarter,
+# as does a player's Restrained posture).
 # ============================================================================
 
 te_crim_posture_favored_sgui = {

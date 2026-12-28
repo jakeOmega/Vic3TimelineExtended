@@ -153,7 +153,7 @@ te_late_start_merged_culture = {
 te_late_start_log_census = {
 	every_country = {
 		limit = { total_population > 0 }
-		debug_log = "TE_LATE_START census [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gdp=[THIS.ScriptValue('te_late_start_census_gdp')|0] pop=[THIS.ScriptValue('te_late_start_census_people')|0] sol=[THIS.ScriptValue('te_late_start_census_sol')|2] wealth=[THIS.ScriptValue('te_late_start_census_wealth')|2] idle=[THIS.ScriptValue('te_late_start_census_idle')|3] peasants=[THIS.ScriptValue('te_late_start_census_peasants')|3] literacy=[THIS.ScriptValue('te_late_start_census_literacy')|3] poor=[GetTrendValue(THIS.GetCountry.GetAverageSoLLowerTrend)|1] middle=[GetTrendValue(THIS.GetCountry.GetAverageSoLMiddleTrend)|1] rich=[GetTrendValue(THIS.GetCountry.GetAverageSoLUpperTrend)|1]"
+		debug_log = "TE_LATE_START census [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gdp=[THIS.ScriptValue('te_late_start_census_gdp')|0] pop=[THIS.ScriptValue('te_late_start_census_people')|0] sol=[THIS.ScriptValue('te_late_start_census_sol')|2] wealth=[THIS.ScriptValue('te_late_start_census_wealth')|2] idle=[THIS.ScriptValue('te_late_start_census_idle')|3] peasants=[THIS.ScriptValue('te_late_start_census_peasants')|3] literacy=[THIS.ScriptValue('te_late_start_census_literacy')|3] prestige=[THIS.ScriptValue('te_late_start_census_prestige')|0] poor=[GetTrendValue(THIS.GetCountry.GetAverageSoLLowerTrend)|1] middle=[GetTrendValue(THIS.GetCountry.GetAverageSoLMiddleTrend)|1] rich=[GetTrendValue(THIS.GetCountry.GetAverageSoLUpperTrend)|1]"
 	}
 }
 
@@ -246,6 +246,34 @@ te_late_start_log_ports = {
 	}
 }
 
+# With each census: the construction sectors of every country with five or more, how many build on each method, and what its
+# investment pool holds and takes in a week.
+te_late_start_log_builders = {
+	every_country = {
+		limit = { te_late_start_levels_construction >= 5 }
+		debug_log = "TE_LATE_START builders [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] levels=[THIS.ScriptValue('te_late_start_levels_construction')|0] staffed=[THIS.ScriptValue('te_late_start_staffed_construction')|1] wood=[THIS.ScriptValue('te_aip_cs_pm_wooden')|0] iron=[THIS.ScriptValue('te_aip_cs_pm_iron_frame')|0] steel=[THIS.ScriptValue('te_aip_cs_pm_steel_frame')|0] arc=[THIS.ScriptValue('te_aip_cs_pm_arc_welded')|0] pool=[THIS.ScriptValue('te_late_start_pool_held')|0] pool_income=[THIS.ScriptValue('te_late_start_pool_income')|0]"
+	}
+	# Once, in January 1950: does the AI go by profit (common/production_method_groups/13_construction.txt)? It had China's
+	# sectors on steel frames and half empty by then in the twenty-fifth game. Silent if China has few or a player
+	if = {
+		limit = {
+			game_date >= 1950.1.1
+			game_date < 1950.2.1
+			c:CHI ?= {
+				is_player = no
+				te_late_start_levels_construction >= 20
+			}
+		}
+		if = {
+			limit = { c:CHI = { te_late_start_staffed_construction < te_late_start_builders_most } }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_builders (under two thirds of China's construction sectors have staff: see the TE_LATE_START builders lines)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK late_start_builders"
+		}
+	}
+}
+
 # With each census: the states where more than an eighth of the workers have no work, though land may lie free.
 te_late_start_log_idle = {
 	every_state = {
@@ -285,16 +313,37 @@ te_late_start_train_armies = {
 		limit = { any_scope_state = { has_building = building_barrack } }
 		if = {
 			limit = { has_technology_researched = mobile_armor }
-			te_activate_production_method = { BUILDING = building_barrack PM = pm_mobile_warfare_tactics }
+			te_late_start_run_on = { BUILDING = building_barrack PM = pm_mobile_warfare_tactics }
 		}
 		else_if = {
 			limit = { has_technology_researched = nco_training }
-			te_activate_production_method = { BUILDING = building_barrack PM = pm_nco_incorporation }
+			te_late_start_run_on = { BUILDING = building_barrack PM = pm_nco_incorporation }
 		}
 		else_if = {
 			limit = { has_technology_researched = general_staff }
-			te_activate_production_method = { BUILDING = building_barrack PM = pm_general_training }
+			te_late_start_run_on = { BUILDING = building_barrack PM = pm_general_training }
 		}
+	}
+}
+
+# Country scope: every building of type BUILDING goes over to PM, unless it runs it already. To give a building a method it runs
+# lists it twice, and it then works, sells and employs twice over. Found in the saves of a mod that shares these files
+te_late_start_run_on = {
+	every_scope_state = {
+		te_late_start_run_on_here = { BUILDING = $BUILDING$ PM = $PM$ }
+	}
+}
+
+# State scope: the same for one state
+te_late_start_run_on_here = {
+	if = {
+		limit = {
+			any_scope_building = {
+				is_building_type = $BUILDING$
+				NOT = { has_active_production_method = $PM$ }
+			}
+		}
+		te_activate_production_method = { BUILDING = $BUILDING$ PM = $PM$ }
 	}
 }
 

@@ -365,7 +365,9 @@ strike unanswered. Peacetime damage is independent of this engine transition.
 
 `nuclear_incident.50` remains a separate monthly 8% Monopoly Window check with
 its 12-month cooldown. Its AI strike (`.50.c`) passes `nd_ai_nuclear_use_justified`
-and the taboo's rungs like every other since 2026-12-25; the taboo had missed it. Concealment exposure remains 3% monthly (`.60`).
+and the taboo's rungs like every other since 2026-12-25; the taboo had missed it.
+The AI's ultimatum there (`.50.b`) passes `nd_ai_would_issue_ultimatum`, as `nuclear_weapon_events.18` does; a use
+sets the AI's six-month pause (`nd_first_use_cooldown`) without shortening a longer one. Concealment exposure remains 3% monthly (`.60`).
 
 **Offline balance:** run `python3 scripts/analysis/nuclear_incident_rates.py`.
 It evaluates the actual script-value arithmetic and incident-family weights,
@@ -596,7 +598,7 @@ One world score, `global_var:nd_taboo` (0-100), for how unthinkable nuclear weap
 | `common/decisions/extra_decisions.txt` | Resume the Nuclear Programme |
 | `common/script_values/zz_te_war_support_injections.txt` | civil defence halves the nuclear shadow |
 | `common/scripted_guis/nuclear_deterrence_sguis.txt`, `gui/journal_entry_widgets/nuclear_deterrence_widget.gui` | ops 60–64 and the Arsenal rows |
-| `common/scripted_guis/nuclear_program_sguis.txt`, `gui/journal_entry_widgets/nuclear_program_widget.gui` | the taboo panel, breakdown (base/tradition/postures/restraint/UN/ledger/target), chart |
+| `common/scripted_guis/nuclear_program_sguis.txt`, `gui/journal_entry_widgets/nuclear_program_widget.gui` | the taboo panel, breakdown (base/tradition/postures/restraint/UN/World Campaigns/ledger/target), chart |
 | `common/customizable_localization/nuclear_program_custom_loc.txt` | status line, band name, burden hint, rate note, the Warheads row's treaty branch (`nd_taboo_arsenal_treaty`) |
 | `events/te_debug_nuclear_events.txt` | `te_debug_nuclear.3` |
 | `events/un_vote_events.txt`, `common/scripted_effects/un_docket_effects.txt`, `events/un_events.txt` | the Assembly's verdict: `un_vote.2` books it (`nd_taboo_verdict`); `un_docket_effects.txt` sets `nd_taboo_verdict_pending` (730 days) when the docket takes up a nuclear grievance; `un_events.2` option A tags the resolution `un_res_nuclear_grievance` |

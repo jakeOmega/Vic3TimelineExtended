@@ -1,6 +1,6 @@
 # Legislature: play-test
 
-The elected chamber (`docs/systems/mod_systems/legislature.md`). On since 2026-12-24 (`te_leg_on`). The card was seen in game that day; nothing on this list was.
+The elected chamber (`docs/systems/mod_systems/legislature.md`). Switched off for the next release (2026-12-25), so set it to `always = yes` on a scratch copy to test (`te_leg_on`). The card was seen in game that day; nothing on this list was.
 
 ## Self-checks
 

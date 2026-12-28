@@ -634,3 +634,43 @@ te_jmap_lc_here = {
 	has_variable = te_pa_st_lc_$MV$_str
 	te_pa_lc_at_home = { MV = $MV$ }
 }
+
+# Political Violence (107, and je_te_political_violence's own page): the state's country keeps a Threat, from the day its
+# entry opens until the rule closes it (te_ct_open, te_ct_close). State scope.
+te_jmap_ct_here = {
+	owner ?= { has_variable = te_ct_threat }
+}
+# A cell's attack of SIZE (minor, serious, major) struck the state in the last year (te_ct_land's mark).
+te_jmap_ct_struck = {
+	te_jmap_ct_here = yes
+	has_modifier = te_ct_struck_$SIZE$
+}
+# One of Private Actors' organizations attacked it, or its railways and power lines, in the last year
+# (te_pa_orgv_mark's marks).
+te_jmap_ct_org_struck = {
+	te_jmap_ct_here = yes
+	OR = {
+		has_modifier = te_pa_org_attacked
+		has_modifier = te_pa_org_sabotaged_infra
+	}
+}
+
+# Resistance (115, and je_te_resistance's and je_te_occupation's own pages, 2026-12-25): the state's country is occupied and
+# keeps a Resistance (te_ins_level, until te_ins_end). State scope.
+te_jmap_ins_here = {
+	te_proxy_war_on = yes
+	owner ?= { has_variable = te_ins_level }
+}
+# The occupier its Resistance counts against is on record (te_ins_occupier).
+te_jmap_ins_occupier_known = {
+	owner ?= { exists = var:te_ins_occupier }
+}
+# Another country sends its country arms by the Send Arms pact, which is public (te_px_backers, counted afresh with every
+# backer that comes or goes: te_px_refresh_client).
+te_jmap_ins_armed = {
+	te_proxy_war_on = yes
+	owner ?= {
+		has_variable = te_px_backers
+		var:te_px_backers > 0
+	}
+}

@@ -18,11 +18,12 @@ import unittest
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 KEYS = ("strike", "dossier", "trust", "gold", "seizure", "schools", "archive", "title", "climate", "warrant",
-        "formula", "shift")
-STATE = {2, 4, 5, 6, 7, 8, 9, 10, 11}
+        "formula", "shift", "smoke", "capture", "damages", "driver", "robot")
+STATE = {2, 4, 5, 6, 7, 8, 9, 10, 11, 14, 17}
 RIGHTS = {6, 7, 8, 10}
 # Always there: nothing to repeal, so the case is never moot by its subject.
-NO_SUBJECT = {2, 5, 8}
+NO_SUBJECT = {2, 5, 8, 13, 16}
+CASES = range(1, len(KEYS) + 1)
 NS = "te_jud_docket_events"
 
 
@@ -76,7 +77,7 @@ class SwitchTest(unittest.TestCase):
             self.assertIn(gate, block(TRIGGERS, name), name)
         self.assertIn(gate, block(VALUES, "te_np_lc_on"))
         self.assertIn(f"NOT = {{ {gate} }}", block(EFFECTS, "te_jud_lc_monthly"), "the teardown")
-        for n in range(1, 13):
+        for n in CASES:
             self.assertIn("te_jud_lc_can_file = yes", block(EVENTS, f"{NS}.{n}"), n)
 
     def test_the_section_is_drawn_only_with_it(self):
@@ -89,7 +90,7 @@ class CasesTest(unittest.TestCase):
 
     def test_each_case_has_its_event_and_roll(self):
         rolls = re.findall(rf"\d+ = {NS}\.(\d+)", ON_ACTIONS)
-        self.assertEqual([int(n) for n in rolls], list(range(1, 13)))
+        self.assertEqual([int(n) for n in rolls], list(CASES))
         for n, key in enumerate(KEYS, 1):
             event = block(EVENTS, f"{NS}.{n}")
             self.assertIn(f"te_jud_lc_file = {{ ID = {n} }}", event)
@@ -98,7 +99,7 @@ class CasesTest(unittest.TestCase):
             self.assertEqual(n in STATE, f"name = {NS}.{n}.e" in event, f"{key}: leaning is for state cases")
 
     def test_each_ladder_has_every_case(self):
-        every = list(range(1, 13))
+        every = list(CASES)
         for text, name in ((EFFECTS, "te_jud_lc_decide"), (EFFECTS, "te_jud_lc_preview"),
                            (EFFECTS, "te_jud_lc_save_groups"), (VALUES, "te_jud_lc_t_groups")):
             self.assertEqual(cases_in(block(text, name)), every, name)
@@ -116,7 +117,7 @@ class CasesTest(unittest.TestCase):
         weigh = re.findall(r"add = ig:(\w+)\.ig_clout\s+subtract = ig:(\w+)\.ig_clout", block(VALUES, "te_jud_lc_t_groups"))
         answer = re.findall(r"ig:(\w+) \?= \{ save_scope_as = te_jud_lc_for \}\s+ig:(\w+) \?= "
                             r"\{ save_scope_as = te_jud_lc_against \}", block(EFFECTS, "te_jud_lc_save_groups"))
-        self.assertEqual(len(weigh), 12)
+        self.assertEqual(len(weigh), len(KEYS))
         self.assertEqual(weigh, answer)
 
     def test_each_case_has_its_modifiers_and_text(self):
@@ -155,11 +156,13 @@ class LeanTest(unittest.TestCase):
         """Within the terms' reach, each case's settled law can be overcome in both directions."""
         settled = {int(n): int(v) for n, v in
                    re.findall(r"te_jud_lc_case \?= (\d+) \}\s+value = (-?\d+)", block(VALUES, "te_jud_lc_t_settled"))}
-        moves = set(cases_in(block(VALUES, "te_jud_lc_t_movement")))
-        for n in range(1, 13):
+        # The movements that speak for a claim; the others can only weigh against it.
+        moves = {int(n) for n, body in re.findall(r"te_jud_lc_case \?= (\d+) \}(.*?political_movement_support)",
+                                                  block(VALUES, "te_jud_lc_t_movement"), re.S) if "\tadd = " in body}
+        for n in CASES:
             start = settled.get(n, 0)
             # A modest swing: 10 points of clout (5), a movement at 5%, the score at 40 or 70, and a brief.
-            high = start + 5 + 10 + (4 if n in STATE else 0) + (5 if n in moves and n != 1 else 0) \
+            high = start + 5 + 10 + (4 if n in STATE else 0) + (5 if n in moves else 0) \
                 + (10 if n in RIGHTS else 0)
             low = start - 5 - 10 - (2 if n in STATE else 0) - (5 if n in RIGHTS else 0)
             self.assertGreater(high, 0, KEYS[n - 1])

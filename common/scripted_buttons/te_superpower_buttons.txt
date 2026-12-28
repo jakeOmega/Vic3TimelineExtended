@@ -1,0 +1,58 @@
+﻿# Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md). The AI's
+# choices are in the monthly pulse (te_spr_ai_summit, te_spr_neutrals).
+
+te_spr_summit_button = {
+	name = "TE_SPR_SUMMIT_BUTTON"
+	desc = "TE_SPR_SUMMIT_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_spr_is
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_spr_need_no_proposal_tt
+			NOT = { has_global_variable = te_spr_met }
+		}
+		custom_tooltip = {
+			text = te_spr_need_no_crisis_tt
+			NOT = { has_global_variable = te_spr_f_crisis }
+		}
+		custom_tooltip = {
+			text = te_spr_need_peace_tt
+			te_spr_at_peace = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_spr_propose_tt
+			te_spr_propose = yes
+		}
+	}
+}
+
+te_spr_leave_button = {
+	name = "TE_SPR_LEAVE_BUTTON"
+	desc = "TE_SPR_LEAVE_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_spr_na
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		te_spr_go_over = yes
+	}
+}

@@ -666,8 +666,8 @@ class LeanTest(unittest.TestCase):
         self.assertIn("multiply = -1", rank)
         self.assertIn("is_in_same_power_bloc = scope:te_pa_home", block(self.text, "te_pa_ai_rp_bloc"))
         rel = block(self.text, "te_pa_ai_rp_rel")
-        self.assertIn("scope:te_pa_home.relations:this >= relations_threshold:cordial", rel)
-        self.assertIn("scope:te_pa_home.relations:this <= relations_threshold:poor", rel)
+        self.assertIn('"relations(scope:te_pa_home)" >= relations_threshold:cordial', rel)
+        self.assertIn('"relations(scope:te_pa_home)" <= relations_threshold:poor', rel)
         self.assertIn("var:te_pa_ig_gov ?= 1", block(self.text, "te_pa_ai_rp_ig"))
         # The third pass (R2): every term reads the grantor (the host, or the overlord that grants a puppet's rights),
         # null-safe, never the host the treaty cannot be made with

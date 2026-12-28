@@ -7831,6 +7831,7 @@ class SitesFinalReviewTests(unittest.TestCase):
         # 1836's wealth the AI queues the rest once its site is dedicated.
         body = squash(block(read(COM_EFFECTS), "gm_com_monthly"))
         self.assertIn("if = { limit = { has_variable = gm_com_open is_ai = yes gm_com_levels_to_go > 0 "
+                      "is_at_war = no gm_country_hard_times = no NOT = { scaled_debt > 0 } "
                       "NOT = { any_scope_state = { has_building = building_grand_monument_site } } } "
                       "gm_com_ai_queue = yes }", body)
 

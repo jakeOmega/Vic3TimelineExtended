@@ -42,6 +42,12 @@ war in Korea, less 25 once the Senate has condemned McCarthy (10 if the presiden
 harm (`te_amer46_great_fear`). It ends at 20 or below from 1950, or in 1957. A player has two buttons, one press a year between
 them: speak out (10 less), or publish another list (10 more). The AI never presses them.
 
+**McCarthy** (`te_amer46_USA_joseph_mccarthy`) is an agitator from the speech in Wheeling (`.47`) on, unless the president answers
+him the same night. He leaves when the Senate has condemned him or decided that it needn't (`.51`), and otherwise with the entry.
+If he dies or is sent abroad first, the hearings and the vote don't come, and the fear eases as if he had been condemned. A role of
+his own, Senator, keeps him from leading an interest group: the engine would often have made him Dewey's successor. The main mod
+doesn't offer him Grant Leadership either (`te_may_be_given_leadership`). Leaving is `kill_character = { hidden = yes }`.
+
 **The program of 1945** (`je_te_amer46_program`, Britain). Four measures: coal, transport and power, health, and steel. All
 four give ten years of a modifier. It ends early if the unions leave the government, or in 1952.
 
@@ -74,7 +80,9 @@ kept its vote, and succeeds in about two of three.
 - **George VI's death** has 40 chances in 100 each month from February 1952.
 - **Costa Rica without an army** is a modifier. Nothing stops it from building barracks.
 - **Félix Gouin** leads France after de Gaulle and takes over the intelligentsia from Léon Blum.
-- **Eva Perón, McCarthy, Mendès France and Bevan** are in the texts only. They aren't characters.
+- **McCarthy** belongs to the petty bourgeoisie, with the ideology Authoritarian and the traits reckless and demagogue. The movement
+  he backs is the engine's choice, probably the reactionary one: the game's anti-communist movement exists only under a council republic.
+- **Eva Perón, Mendès France and Bevan** are in the texts only. They aren't characters.
 - The amounts of the modifiers and payments, the Red Scare's figures and the chances above are estimates, set by judgment.
 
 ## Sources
@@ -98,6 +106,8 @@ unless they are named. Nothing comes from the Workshop mod.
 |---|---|---|
 | `late_start_amer46_exile` | a month after somebody is sent abroad they are gone from the country | `exile_character` doesn't work on a ruler, a general or a group's leader. Use `kill_character = { hidden = yes }` in `te_amer46_goes_abroad` |
 | `late_start_amer46_seated` | a month after a coup the man made for it rules | `te_amer46_seats_new`. Seat him a day after making him, as with Stalin's heir |
+| `late_start_amer46_mccarthy` | the month after Wheeling he is an agitator with the role Senator and leads no group | `add_character_role` in `te_amer46_mccarthy_rises`: give the template `role = character_role_te_amer46_senator` instead |
+| `late_start_amer46_mccarthy_gone` | one to two months after he leaves he is nowhere | `te_amer46_mccarthy_leaves`: `every_character` may miss somebody in exile |
 
 `TE_LATE_START` lines, for counting: `taken by its officers` (each coup), `Guatemala fallen to the invasion`, `Gaitan lives`,
 and `France, a new government after N fallen`.

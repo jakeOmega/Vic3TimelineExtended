@@ -190,6 +190,17 @@ te_pa_do_back_side = {
 	remove_variable = te_pa_cm_on_law
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
+		# It changed sides on this law (it gained or lost a cartel the law would outlaw): what it gave the other side is
+		# not its money on this one (te_pa_fv_back_spend_now's rule).
+		if = {
+			limit = {
+				te_pa_side_on_current = yes
+				has_variable = te_pa_side_sign
+				NOT = { var:te_pa_side_sign = var:te_pa_stake_sign }
+			}
+			te_pa_drop = { VAR = te_pa_side_spent }
+			te_pa_drop = { VAR = te_pa_side_hidden }
+		}
 		set_variable = { name = te_pa_side_of value = te_pa_side_law_now }
 		set_variable = { name = te_pa_side_sign value = var:te_pa_stake_sign }
 		set_variable = { name = te_pa_side_spent value = te_pa_side_spent_after }

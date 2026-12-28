@@ -98,7 +98,7 @@ te_pa_orgv_turn = {
 				te_pa_drop = { VAR = te_pa_org_demand }
 			}
 		}
-		# The privileges spec § 8.2: past the overmighty line, a Demand on a breadth ladder its type has a way on goes to
+		# The privileges spec § 8.2: from te_pa_pv_line of Entitlement, a Demand on a breadth ladder its type has a way on goes to
 		# the ladder's far end (te_pa_gen_od_far), not the next rung.
 		if = {
 			limit = {

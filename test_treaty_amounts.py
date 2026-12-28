@@ -375,6 +375,24 @@ class GuaranteeCoverTests(unittest.TestCase):
 
 
 
+class ArticleFromAnOlderSaveTests(unittest.TestCase):
+    """An article signed in 1.8.0, before it took an amount, has none or may read 0. Neither may set a limit, a size,
+    a cover or a payment of 0: an army limit of 0 would have an AI close every barracks."""
+
+    GUARD = r"exists = input_quantity\s+input_quantity > 0"
+
+    def test_no_army_limit_of_zero(self):
+        refresh = block(ARMY, "te_ta_army_limit_refresh = {")
+        self.assertRegex(refresh, self.GUARD)
+
+    def test_the_monetary_articles_fall_back_to_their_defaults(self):
+        for name in ("te_mon_swap_size_bp", "te_mon_lolr_cover_pct", "te_mon_receivership_bp"):
+            with self.subTest(variable=name):
+                self.assertRegex(MON_EFFECTS, self.GUARD + r"\s*\}\s*root = \{ set_variable = \{ name = " + name
+                                 + r" value = prev\.input_quantity \} \}\s*\}\s*else = \{\s*root = \{ remove_variable = "
+                                 + name + r" \}")
+
+
 TRANSFER = article("population_transfer", read("common/treaty_articles/extra_treaty_articles.txt"))
 
 

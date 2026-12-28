@@ -88,6 +88,17 @@ While Stalin rules, the Red Army's presence holds the Eastern Bloc together
 with 45 points of cohesion and makes outsiders far less willing to join. The
 bonus fades over five years once he is gone, so expect the bloc to loosen then.
 
+Every defeated country has a truce until September 1950 with those that had been
+at war with it: Italy, Japan, Austria, Hungary, Romania, Bulgaria, Finland, Siam and the
+German zones. A country under one of the victors has none with that victor. A truce also
+rules out covert operations between the two. The United
+States, Britain and France each have a truce with the Soviet Union until January 1949.
+
+The Soviet Union opens with the Total War law, its economy still geared to the
+war. It pays no infamy for that, and gets none taken off if it gives the law up
+for Traditional Rules of War. The United States, Britain and France open with War
+Crimes Forbidden.
+
 Relations between the United States and the Soviet Union start at 0. They won the
 war together and haven't fallen out yet. Countries of one camp start on good terms:
 the western Allies, the Commonwealth's Dominions, Moscow's friends, the American
@@ -132,6 +143,14 @@ never for a revolt or where a pact, a guarantee or NATO already calls the partne
 From December 1950 NATO takes over the guarantees of Brussels for its members. Britain
 can also offer France an alliance against anyone, which is an ordinary defensive pact.
 
+### Standing in the world
+
+Three countries' prestige is adjusted for what economies, armies and fleets don't show.
+The Soviet Union has 25% more until January 1956, for the army that took Berlin. Britain
+has 10% less, which fades by January 1951, because it can't pay for its empire. Italy
+has 30% less, which fades by January 1956, because it lost the war. The United States
+opens far ahead of everyone, and the Soviet Union opens second and Britain third.
+
 ### War damage
 
 The states the war was fought over open with devastation: Okinawa at 60, the west
@@ -175,6 +194,19 @@ franc. A country in a currency area takes its leader's interest rate.
 Britain opens deep in debt, at about 70% of its limit. The United States opens
 with its gold reserve almost full.
 
+### Trade and migration
+
+Belgium, Denmark, Finland, Luxembourg, the Netherlands, Norway, Sweden, Switzerland and
+Saudi Arabia open with Free Trade, as do the Gulf sheikhdoms. Nearly everyone
+else has Protectionism.
+
+Most countries open with Migration Controls or a stricter law, so the great
+movements of people go to few places. Britain and France keep Border Inspection.
+Canada and Australia draw somewhat more settlers until 1961, fewer each year.
+
+Investors in the United States put less aside for new buildings than those
+elsewhere. The gap is 40% at first and closes over forty years.
+
 ### Parties and governments
 
 Seventy-two countries have the parties of 1946 under their own names. Britain
@@ -200,11 +232,12 @@ Several of the main mod's systems open with a history behind them.
 | Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands |
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
+| State and Revolution | The Soviet Union, Mongolia, Yugoslavia, Albania and Communist China have the entry from the first day; the last three have Social Revolution too |
 | Culture merges | The American, German, Italian and French merges are complete |
 | Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free |
 
 The base game's journal entries and events about the nineteenth century are
-closed.
+closed. Its flu pandemic can't break out before 1957.
 
 ## How the dated events work
 
@@ -267,6 +300,7 @@ world:
 | NATO stands | +10 |
 | Arms for the Greek partisans | +10 |
 | Both have the bomb | +5 |
+| Moscow was asked to leave Austria and stayed | +5 |
 
 Two buttons move it. Propose Talks takes off 10 points and adds 10 relations.
 Show Our Strength adds 5 points, costs 10 relations and raises army costs, and
@@ -302,9 +336,11 @@ story with nothing settled.
 
 Most campaigns see a war. It favors the Communists the longer it runs: the
 Nationalists' overstretch grows every four months, and each step costs their army
-4% of its strength and their government legitimacy. The Communists win back war
-support every month while less than two fifths of their land is occupied. As the
-Nationalists, win early or settle. As the Communists, hold your ground.
+4% of its strength and their government legitimacy. The Communists win back 20
+war support every month while less than two fifths of their land is occupied.
+From the tenth month Peasants at the Front adds 6% a month to their attack, up to
+90%. As the Nationalists, win early or settle. As the Communists, hold your ground
+for the first year.
 
 The United States can ship arms to the Nationalists and the Soviet Union to the
 Communists. Either side can offer a line once every ten months. The war ends with
@@ -377,6 +413,8 @@ and at 0 Athens falls.
 | Paying for it alone | +1 |
 | Arms from Yugoslavia | −1.5 |
 | Arms from Albania or Bulgaria | −0.5 each |
+| No arms from any neighbor | +2 |
+| After five years of war | +4 |
 
 If Britain stops paying it also withdraws its guarantee. The Truman Doctrine brings an
 American one for Greece, and for Turkey if it takes the grant.
@@ -419,6 +457,11 @@ ready, every 75 days: one step alone can't feed the city. Stop Goods for the
 East lowers the 80 to 65. As the Soviet Union, you can Send Fighters Into the
 Corridors once every nine months and Lift the Blockade at any time.
 
+What the Soviet Union can win is a closed door. If the western powers bring their
+mark into Berlin and stay, people leave East Germany through the city: it has 5 less
+legitimacy and builds 3% slower for five years. That happens if you never close the roads,
+and also if you open them again. If the stocks run out, the way through Berlin is shut.
+
 ### The Korean War
 
 Once both Koreas are independent, the north asks itself each spring from 1950 to
@@ -442,7 +485,8 @@ does, Britain can refuse to let anyone buy the oil. The boycott cuts Iran's oil
 output by 70% until the quarrel is settled. After six months Iran can Settle for
 Half and Britain can Let Abadan Go. A boycott that lasts 54 months ends in
 Iran's favor. Before that, the United States may be asked to back a coup in Tehran,
-which works three times in five.
+which works three times in five. If a Soviet company works in Iran's north, the
+United States is likelier to agree, and a shah who takes power can close it.
 
 ### The Fourth Republic
 
@@ -475,6 +519,10 @@ influence and weakens the Trade Unions and the Intelligentsia.
 Once a year you can Defend the Accused, for 10 less and some legitimacy, or Publish a
 List, for 10 more and a gain in legitimacy. The surest cure is a calmer world. The scare ends
 once fear is at 20 or less, from 1950 on, or in 1957.
+
+From February 1950, if fear is at 30 or more, Senator McCarthy speaks in Wheeling. Unless you
+answer him the same night, he becomes an agitator. He stays until the Senate has dealt
+with him, late in 1954 if you let the country watch the hearings, or until the scare ends.
 
 ### The Occupation of Japan
 
@@ -671,11 +719,12 @@ are few and your towns still damaged.
 
 | When | Event | What you decide |
 |---|---|---|
-| March 1946 | The Date in the Iran Treaty | Leave northern Iran, or take its two breakaway governments as protectorates |
+| March 1946 | The Date in the Iran Treaty | Leave northern Iran, with or without a promise of its oil, or take its two breakaway governments as protectorates |
 | March 1946 | A Speech in Missouri | How to answer Churchill |
 | April 1946 | The Red Army Goes Home | Who gets Manchuria's cities, villages and arms depots |
 | August 1946 | Bases on the Bosporus | Whether to press Turkey over the Straits |
 | June 1947 | Invited to Paris | Whether you and your allies may take American money |
+| November 1947 | Null and Void, or Engineers for the Caspian | How to take a broken promise of oil, or whom to send if Iran keeps it |
 | Three months into China's war | What the Comrades Ask For | Arms for the Chinese Communists |
 | February 1948 | The President in Prague | What to do if Czechoslovakia turns its Communists out |
 | March 1948 | The Comrades in Rome | Money for the Italian left |
@@ -690,7 +739,7 @@ are few and your towns still damaged.
 | March 1953 | The Dacha at Kuntsevo | Whether to send for doctors |
 | After Stalin's death | The Hall of Columns | Malenkov, Khrushchev or Beria |
 | A hundred days later | The Stalinallee Walks Out | How to meet the rising in East Germany |
-| April 1955 | A Chancellor in Moscow | Whether to leave Austria |
+| April 1955, and every two years while you stay | A Chancellor in Moscow | Whether to leave Austria, and at what price |
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
 
 First Lightning follows your nuclear program, not the calendar, so more funding
@@ -699,7 +748,23 @@ back each March while he lives. Until March 1953 he returns to office if an elec
 unseats him, as long as you keep the council republic and single-party rule. The
 quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he defies you and
 you cut off his trade, you also renounce your pact with Yugoslavia, and the two of you
-have a truce of six years.
+have a truce of six years. If you spare him instead, your bloc loses 15 cohesion.
+Giving way to the strikers in East Germany costs it 10.
+
+Your zone in Austria is worth keeping for a while. As long as your troops are there you have
+3% more output from your oil wells, 5 points of cohesion in your bloc and 0.1% of Austria's yearly GDP each month, and
+Austria can't join NATO. The garrison costs you 1% on military goods. When you are asked to leave
+you have three answers.
+
+| Answer | What follows |
+|---|---|
+| Leave free | You lose all of that. Tension falls by 10, relations with Austria and the United States improve, and for two years you have 8% more influence and cheaper military goods |
+| Leave for oil | The same loss. Tension falls by 5, and you have a small trade bonus for ten years |
+| Stay | You keep all of it. Tension rises by 5 at once and settles 5 higher for as long as you stay, and Austria and the United States like you less. You are asked again two years later, as often as you refuse |
+
+Tension is what the choice turns on. If you want one neutral Germany or no NATO, leave early.
+If NATO already stands and your bloc is loose, staying costs you little. The AI usually leaves
+once Stalin is dead.
 
 ### Britain
 
@@ -715,7 +780,7 @@ Meanwhile the empire asks its questions one after another.
 | October 1946 | The Citadel Above Cairo | Pull back to the canal, leave Egypt, or stay in Cairo |
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
 | January 1947 | A Visitor from Rangoon | Independence for Burma |
-| February 1947 | Whose City Is Trieste? | A free territory, Italy or Yugoslavia |
+| February 1947 | Whose City Is Trieste? | A free territory under your troops, Italy or Yugoslavia |
 | February 1947 | Fifty Years with France | An alliance against Germany, one against anyone, or neither |
 | March 1947 | A Note for Washington | Whether to go on paying for Greece's war |
 | June 1947 | A Date for India | Two countries, one dominion, or not yet |
@@ -739,6 +804,7 @@ Meanwhile the empire asks its questions one after another.
 | October 1952 | The Oath | How to meet the Mau Mau in Kenya |
 | February 1953 | The Governor's Successor | A date for the Sudan, freedom now, or neither |
 | October 1954 | The Largest Base in the World | Whether to leave the Suez Canal |
+| October 1954 | The Memorandum of London | Italy, independence or your troops for Trieste, if it is still yours |
 | Late 1954 | Four Divisions on the Rhine | Whether your army stays in Germany, if France asks for it |
 | July 1955 | Fifty-One Seats of Fifty-Two | When Malaya goes free |
 | March 1957 | A Name from an Older Empire | Whether the Gold Coast becomes Ghana |
@@ -798,13 +864,21 @@ These countries mostly answer for themselves in stories that others begin.
 | Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
 | Italy | March 1948 | The Eighteenth of April | How to fight the election |
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
-| Austria | 1955 | Austria Is Free | Neutrality, NATO, or no promise, if Moscow leaves |
+| Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
 | Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
 
 The Popular Front in Italy wins about once in fifteen campaigns if everyone does
 what they did, and three times in five if nobody interferes. If it governs, Italy
 isn't asked into NATO.
+
+Austria is one country with its own government, and American, British, French and Soviet troops
+occupy it. Until they leave it has 5 less legitimacy and 5% less trade capacity, pays the Soviet
+Union 0.1% of its yearly GDP each month, and can't start a diplomatic play, form an alliance or join
+a power bloc. All four powers may move troops through it, and all four guarantee it. The occupation
+ends when Moscow agrees to a treaty: in 1955, from June 1947 if tension is below 25, or
+years later if it refuses. It also ends, without a treaty, if Austria turns Communist, loses its independence or is
+at war with the United States or the Soviet Union.
 
 ### Germany
 
@@ -861,6 +935,7 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Transjordan | May 1946 | A Crown in Amman | What sort of king the emir will be |
 | Turkey | August 1946 | A Note from Moscow | Refuse Soviet bases, accept them, or offer talks |
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
+| Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
 | Turkey | Spring 1947 | Money for the Straits | Whether to take an American grant |
 | Egypt | May 1948 | The Mandate Ends | Invade Israel, send volunteers, or stay out |
 | Syria, Lebanon, Iraq, Saudi Arabia | May 1948 | The Border Tonight | Whether to join Egypt's war |
@@ -1022,6 +1097,7 @@ These limits end on January 1, 1956.
 |---|---|
 | Plan the conquest of a neighbor | It drops such plans each month, but still fights over other quarrels and joins its allies' wars. Some countries may plan to conquer each other: the two Chinas, the two Koreas, India and Pakistan, Iran and its breakaway governments, the Dutch or the Dutch East Indies and Indonesia, France or French Indochina and Vietnam, and Israel and anyone |
 | Set out to free its whole empire | It doesn't use the Colonial Empire entry's buttons for that and seldom gives up a colony in an event. Monthly drift doesn't take its Colonial Stability below 20. A colony can still break away, and the dated events still free countries |
+| Fight the other superpower over somebody else's civil war | Where the AI plays both the United States and the Soviet Union and they back opposite sides, the backers go home and Cold War tension rises by 5. A side whose superpower shares a power bloc with the country it helps, or is its overlord, stays |
 | Merge its power bloc into a regional union, such as an Atlantic or European one | From 1956 it needs ten years in the bloc and 75% cohesion first |
 
 ### Six years from joining NATO
@@ -1039,6 +1115,9 @@ already have the technology for them:
 - India, Indonesia and China, as unions of their regions
 - the Balkan Federation
 - Germany, Italy and Yugoslavia
+
+It may not give its power bloc Market Unification either, which would put all of NATO in one
+market.
 
 Nor may it take in a whole country of its own nation, by a voluntary union or by a war
 to reunify the two. West Germany leaves Austria alone, for example.
@@ -1086,22 +1165,25 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played two test games to January 1956 without a crash. In the newest one West
-Germany kept its treaties with the three powers and became sovereign in May 1955, and nobody
-in NATO was attacked. These things were off in that game:
+The AI has played eleven test games to January 1956 without a crash. Nobody has yet
+played it by hand for long. These things were off in one or more of them:
 
-- The Soviet Union attacked neutral Sweden in April 1952 to make it a protectorate, and the
-  war went on for years. The AI now drops such plans too, but no test game has shown it yet.
-- Many ports stand empty, because every coastal state has one and trade needs fewer. The largest
-  surpluses have been cut since.
-
-These were off in the game before it, and the newest one hasn't been checked for them yet:
-
-- Small rich countries, such as Denmark, Finland and Switzerland, fell behind the United States
-  by the 1950s.
-- Many people were out of work in the first weeks of 1946, and hardly anybody from 1948 on. In the
+- Luxembourg and Iceland grow poor within two years and may go bankrupt.
+- Sweden, Denmark and Finland fall behind the United States during the 1950s. Most other countries of
+  Western Europe keep up with it.
+- The United States grows faster than it did in fact.
+- Germans expelled from Poland and Czechoslovakia crowded into Luxembourg. That should be fixed, but no game
+  has shown it yet.
+- Trieste had a civil war from 1951 that neither side could win. British troops now stay there until 1954,
+  if Britain keeps the city.
+- Mongolia changed rulers too early.
+- A civil war broke out in the Soviet Union in June 1948 in one game and lasted nine months.
+- The United States spent its gold on rescuing its banks in 1952 and 1954 in one game and went into debt.
+- Many ports stand empty, because every coastal state has one and trade needs fewer.
+- Many people are out of work in the first weeks of 1946, and hardly anybody is from 1948 on. In the
   United States and Italy that is fewer than there should be.
-- The economies of both Chinas stood still after 1948.
+- The economies of both Chinas hardly grew after 1948.
 
-The war in Algeria was still going on when that game ended. No test game has shown the demand that Germany give up Austria, or
-anything after January 1956.
+China's civil war has ended every way: in some games the Communists won it, in others the Nationalists did
+or it stopped at a line. The war in Algeria was still going on when the newest long game ended. No test
+game has shown the occupation of Austria, the demand that Germany give up Austria, or anything after January 1956.

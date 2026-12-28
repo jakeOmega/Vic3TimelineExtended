@@ -189,10 +189,39 @@ def load(path=SNAPSHOT):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+# The straits the engine's any_neighbouring_state crosses: read off the owner's 1944 save (2026-12-27), whose stored rings
+# (te_rb_ring_<n>, te_rb_ar_<n>) step over these three and over no other the country held (not Gibraltar). The rest of
+# the snapshot's "strait" pairs are unread, and left out.
+STRAITS = {frozenset(p) for p in (("STATE_EASTERN_THRACE", "STATE_HUDAVENDIGAR"), ("STATE_CALABRIA", "STATE_SICILY"),
+                                  ("STATE_LOWLANDS", "STATE_ULSTER"))}
+
+
 def neighbours():
-    """{"<STATE_REGION>|<TAG>": the states it touches}."""
+    """{"<STATE_REGION>|<TAG>": the states it touches}, over land and the straits the engine crosses (STRAITS)."""
     snap = json.loads(ADJACENCY.read_text(encoding="utf-8"))
-    return {k: set(v) for k, v in snap["land"].items()}
+    out = {k: set(v) for k, v in snap["land"].items()}
+    for k, v in snap["strait"].items():
+        for n in v:
+            if frozenset((k.split("|")[0], n.split("|")[0])) in STRAITS:
+                out.setdefault(k, set()).add(n)
+                out.setdefault(n, set()).add(k)
+    return out
+
+
+_PLACES = {}
+
+
+def distance(a, b):
+    """te_rb_dist_read: degrees between two states' reference places, the larger of north-south and east-west plus 0.4
+    of the smaller (script has no square root); None where either has no place."""
+    if not _PLACES:
+        _PLACES.update(places())
+    if a not in _PLACES or b not in _PLACES:
+        return None
+    (y1, x1, c1), (y2, x2, c2) = _PLACES[a], _PLACES[b]
+    dy, dx = abs(y1 - y2), abs(x1 - x2)
+    dx = min(dx, 360 - dx) * (c1 + c2) / 2
+    return max(dy, dx) + 0.4 * min(dy, dx)
 
 
 # ---------------------------------------------------------------------------
@@ -282,6 +311,8 @@ class Country:
         self.no_seed = {}          # te_rb_seed_no: a state whose bloc dissolved or was displaced, by refresh
         self.year = 0
         self.disp_n = 0
+        self.split_n = 0           # te_rb_split_n: refreshes a far region has led
+        self.split_no = 0          # te_rb_split_no: the refresh before which no bloc splits again
         self.log = []
         self.hist = set()          # te_rb_hist_seat: the historical seats seeded on the first refresh
         self._profile()
@@ -380,10 +411,14 @@ class Country:
         return core
 
     # te_rb_aff_* for one state and one bloc, by term. ring: the hops from the bloc's core (0 in it).
-    def affinity(self, s, b, ring):
+    # near: the distance to the nearest anchor among the blocs that reach the state by no ring (te_rb_sea_read).
+    def affinity(self, s, b, ring, near=None):
         g = ring.get(s)
         if g is None:
             geo = W("geo_none")
+            d = distance(s, b.anchor)
+            if near is not None and d is not None:
+                geo -= min(W("sea_max"), W("sea_step") * (d - near))
         elif g <= 1:
             geo = W("geo_contig")
         else:
@@ -531,6 +566,44 @@ class Country:
             return True
         return False
 
+    def split(self):
+        """te_rb_split_check: at the cap, a bloc of split_over times the mean bloc's states is oversized. Of its
+        split_cands heaviest members that may seed, the one whose region (the members nearer to it than to the bloc's
+        anchor) weighs most would be a new seat; at split_ratio times the weakest bloc's weight, split_checks
+        refreshes running, the weakest having stood disp_tenure, the region leaves as a bloc in the weakest's slot."""
+        if len(self.blocs) < 2 or len(self.blocs) < self.cap() or self.year < self.split_no:
+            self.split_n = 0
+            return False
+        big = max(self.blocs.values(), key=lambda b: (len(b.members), -b.n))
+        weak = min(self.blocs.values(), key=lambda b: (b.weight, b.n))
+        held = sum(len(b.members) for b in self.blocs.values())
+        best, region, most = None, [], 0
+        if big is not weak and weak.since >= W("disp_tenure") \
+                and len(big.members) * len(self.blocs) >= W("split_over") * held:
+            ar = {b.n: self.rings([b.anchor]) for b in self.blocs.values()}
+            own = {m: distance(m, big.anchor) for m in big.members}
+            own = {m: d for m, d in own.items() if d is not None}
+            cands = [s for s in own if self.s[s]["incorporated"] and self.seedable(s) and s != big.anchor
+                     and all(ar[b.n].get(s, 99) >= W("seed_min_ring") for b in self.blocs.values())]
+            for s in sorted(cands, key=lambda x: (-self.s[x]["w"], x))[:W("split_cands")]:
+                reg = [m for m in own if distance(m, s) < own[m]]
+                w = sum(self.s[m]["w"] for m in reg)
+                if w > most:
+                    best, region, most = s, reg, w
+        if best is None or most < W("split_ratio") * weak.weight:
+            self.split_n = 0
+            return False
+        self.split_n += 1
+        if self.split_n < W("split_checks"):
+            return False
+        self.split_n, self.split_no = 0, self.year + W("split_wait")
+        self.end(weak, 725)
+        n = self.make(best).n
+        for m in region:
+            self.slot[m] = n
+        self.bloc_means()
+        return True
+
     def assign_pass(self):
         """One synchronous pass: every state's affinity read against last pass's membership, then all move at once.
         An anchor stays with its bloc."""
@@ -545,7 +618,9 @@ class Country:
             # te_rb_score: an unincorporated state joins only a bloc that reaches it over its country's land (a ring
             # from the bloc's core); one that none reaches, an island or an overseas colony, joins none (slot 0).
             reach = [b for b in self.blocs.values() if self.s[s]["incorporated"] or s in rings[b.n]]
-            scored = sorted(((self.affinity(s, b, rings[b.n]), b.n) for b in reach),
+            away = [distance(s, b.anchor) for b in self.blocs.values() if s not in rings[b.n]]
+            near = min((d for d in away if d is not None), default=None)
+            scored = sorted(((self.affinity(s, b, rings[b.n], near), b.n) for b in reach),
                             key=lambda x: (-x[0]["total"], x[1]))
             pick = scored[0][1] if scored else 0
             for b in self.blocs.values():
@@ -582,6 +657,9 @@ class Country:
         changed = self.floor_and_cap()
         self.bloc_means()
         changed = self.displace() or changed
+        self.bloc_means()
+        changed = self.split() or changed
+        self.bloc_means()
         if self.year == 1:
             changed = self.seed_historic() or changed
             self.bloc_means()

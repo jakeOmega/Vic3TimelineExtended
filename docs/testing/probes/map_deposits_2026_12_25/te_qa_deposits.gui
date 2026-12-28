@@ -1,0 +1,53 @@
+### Copy to gui/ of the checkout `gui-show` runs in, untracked; never commit it there.
+### gui-show te_qa_deposits, after the dep_read setup: a line for each state, and TILE SHOWN under it where the state
+### panel's Discoverable Resources tile is on (the tile's own visible line, gui/states_panel.gui).
+types te_qa_deposits_types
+{
+	type te_qa_deposits = flowcontainer {
+		direction = vertical
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_henan').GetState]"
+			autoresize = yes
+			raw_text = "henan: [State.GetName]"
+		}
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_henan').GetState]"
+			visible = "[State.HasDiscoverableResources]"
+			autoresize = yes
+			raw_text = "    TILE SHOWN (henan)"
+		}
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_norway').GetState]"
+			autoresize = yes
+			raw_text = "norway: [State.GetName]"
+		}
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_norway').GetState]"
+			visible = "[State.HasDiscoverableResources]"
+			autoresize = yes
+			raw_text = "    TILE SHOWN (norway)"
+		}
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_shanxi').GetState]"
+			autoresize = yes
+			raw_text = "shanxi: [State.GetName]"
+		}
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_shanxi').GetState]"
+			visible = "[State.HasDiscoverableResources]"
+			autoresize = yes
+			raw_text = "    TILE SHOWN (shanxi)"
+		}
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_guizhou').GetState]"
+			autoresize = yes
+			raw_text = "guizhou: [State.GetName]"
+		}
+		textbox = {
+			datacontext = "[GetPlayer.MakeScope.Var('qa_dep_guizhou').GetState]"
+			visible = "[State.HasDiscoverableResources]"
+			autoresize = yes
+			raw_text = "    TILE SHOWN (guizhou)"
+		}
+	}
+}

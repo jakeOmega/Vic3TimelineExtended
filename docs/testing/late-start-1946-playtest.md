@@ -48,8 +48,178 @@ After the twenty-fifth, for the next long game:
 
 | Seen before | Changed |
 |---|---|
+| Britain opened with more prestige than the Soviet Union and Italy as a major power, above China in the list (Jake's game of December 27) | Three percentages (`docs/systems_method.md`, "Standing"). The census lines give `prestige=`: the Soviet Union should be second from the first day to 1948 at least, and Italy a minor power until about 1950 |
 | Vietnam's talks closed with French terms in October and November 1946 (24th, 25th). In the 24th Hanoi's AI backed down while its play still ran | The play becomes a war the next day (`te_late_start.32`), and the AI gives way to the ultimatum less often. Look for `late_start_vietnam_war`, then the monthly `Vietnam month=` lines: does the war last two years or more, and who gives in? If Hanoi still gives in within a year, raise the limits in `te_vietnam_hills_hold`; if neither side ever does, look for te_vietnam.15 from month 48 |
 | The Communists had won no war in China: the Nationalists won the 23rd in April 1949 and the 25th in May 1948, and the 24th ended in a line | Armed Villages gives 30% on attack and 75% on defense, and they regain war support up to 40% occupied. They should win about as often as not, after two years or more. If they win every time and early, go halfway back |
+
+The long game with the six new systems switched on (build 9a9ca0ee, to January 1956, no crash; five small wars and an
+organization were staged in it) showed:
+
+- **Conquests.** No great power attacked a neutral country: the plans to dominate are dropped too now.
+- **Vietnam.** The war came and ended with France expelled on June 23, 1948, after 20 months, so Hanoi may be a little strong.
+- **China.** The Nationalists won again, on June 26, 1949, after 35 months.
+- **Yugoslavia's civil war** (July 1949 to May 1950) put the United States, Japan and West Germany against the Soviet Union and East
+  Germany, which held three West German states by January 1950. All had joined the play before NATO's truce existed. Now
+  `te_late_start_keep_superpowers_apart` sends such backers home. Look for `late_start_superpowers_apart` and the `goes home=` lines. If it is
+  BROKEN, read a month later whether they left; the next thing to try is `remove_initiator_backers` and `remove_target_backers`.
+- **Rulers of one-party states** went too soon: Choibalsan in April 1946, Inonu in May 1946 (both in the twenty-fifth too), Trujillo in May 1947,
+  Chiang in November 1947 and Tito in March 1950, each in an election campaign or as one ended. Their first elections are now in June 1954,
+  May 1950, May 1952, March 1954 and November 1953. The rulers should stand until then.
+- **Britain's prices** fell 10% a year from 1949 to 1955, here and in the twenty-fifth, with most of the sterling area behind them. The fixed 2% rate
+  no longer counts as dear money while the controls last (`te_late_start_hold_money`), and falling prices are settled at 0% when they end.
+  The start's own price fall no longer counts either: the three-year price average follows the market until July 1946.
+  Britain should stay between -3% and 8% in the `TE_LATE_START money` lines.
+- **No Korean War.** The North asks each spring from 1950 to 1953, and Moscow may refuse, so about one game in four should have none.
+  The `TE_LATE_START Korea:` lines now give each answer.
+
+Game C, the same six systems with those fixes (build b5202a54, to January 1956, no crash, 279 self-checks OK) showed:
+
+- **Seen to work:** Britain's prices rose 0.7% to 2.3% a year from 1947 to 1955, and Australia's, New Zealand's and South Africa's between
+  -0.1% and 3.8%. China's builders: 98 of 128 levels staffed in January 1950. No great-power war. Trujillo ruled to the vote of 1952.
+- **İnönü** was gone by June 1, 1946: a cabinet reform replaced him, not a campaign. Turkey is now a presidential republic and Albania a
+  council republic, unplayed. The rulers should stand until their first vote.
+- **Other one-party rulers:** Choibalsan went between June 14 and July 1, 1947, early in a three-month campaign that a new law or an event must have called, and Andreyev followed Khrushchev the
+  day after the Soviet campaign of March 1954. Tito lost office in October 1949 after his AI passed Labour Suffrage, and Chiang to a rival
+  that October, which are the game's own turns.
+- **Greece's civil war** still ran after 110 months, at a hold between 0 and 23, with one neighbor sending arms. The partisans now lose 4 a
+  month more after five years, and 2 more once no neighbor arms them, so it should end by 1954 at the latest.
+- **Hawaii** declared its independence in July 1953 and was retaken in January 1954. It and Alaska are now left out of the main mod's
+  wars of independence while America owns them.
+- **A Soviet civil war** ran from June 30, 1948 to March 2, 1949, 8.7 million people in 11 states, and the government won. The log doesn't
+  give a cause. One in a game may be chance; if the next game has one too, find out why.
+- **America's gold** went on the main mod's Asset Relief: about 47 million within weeks of April 1952, and again in May 1954, when its debt rose from
+  40 to 113 million. It ran a deficit of 0.8 million a week besides. That is the banking cycle at work, not a fault of the start.
+- **Argentina** became an American protectorate by treaty in May 1952 and was freed in June 1954. Its AI signed it with a full treasury.
+- **China:** the Nationalists won again, in August 1948. The Communists have won none of the wars played.
+  They gave in to the war goal itself after 25 months, before our own rule for a beaten side applied. The monthly
+  `TE_LATE_START China month=` lines now give the land each side has lost and its army: read them before changing the balance again.
+- **`late_start_superpowers_apart`** said nothing: no civil war had both powers in it.
+
+Game D, all eleven new systems with game C's fixes (build d95d9c4f, to January 1956, no crash, 277 self-checks OK) showed:
+
+- **Seen to work:** Greece's war ended on May 1, 1949, after 30 months, for the government. No line names Hawaii or Alaska, and there was no Soviet
+  civil war. Hoxha ruled to 1955, and Malenkov followed Stalin in April 1953.
+- **Trieste**, free since early 1947, had an uprising on July 25, 1951 that still stood in January 1956, each side with half the city. Britain's
+  garrison now stays until October 1954, as it did, and `te_late_start.35` asks again. Unplayed.
+- **China:** the Nationalists won in January 1948, after 18 months, in a peace on their terms. They had lost no land, the Communists a fifth of
+  theirs, and Communist regulars had fallen from 207 battalions to 106 with money in the bank and 207 levels of barracks. The Communists now regain 20 war
+  support a month instead of 10, and from the tenth month Peasants at the Front adds 6% a month to their attack. Expect a war of two years or
+  more that either may win. If the Communists win every time, halve `te_china_1946_peasants_join`.
+- **One-party rulers** still go with a campaign: Choibalsan in January 1947, İnönü in May 1950, which is about when he lost the vote.
+
+**Methods given twice.** A building that is given a method it already runs lists it twice, and works and employs double. By game D's saves,
+662 of 663 town centers and 67 synthetic rubber plants did in February 1946, with 9,998 workers a staffed level instead of about 5,150. 47.5 million
+jobs existed only because of it, 6.7% of the world's workforce: 20% in America, 9% in France, 7% in Britain, 6% in the Soviet Union. Since then
+switches ask first.
+
+**The short game of December 25, 2026** (build a2563e15, the 1946 start alone, to January 1948, no crash, 201 self-checks OK) was the first without
+the doubles:
+
+- **No building of 14,896 had a method twice**, and town centers had about 5,000 workers a level. America's town services stood at 17% under their
+  base price, not 27%. In January 1948 17% of Americans were peasants and hardly anybody was out of work, there or in
+  most of Europe.
+- Beside America nearly every country was too rich, by a tenth to a fifth, and the Soviet Union by 28%. The buildings have been sized by this game since
+  (`data/measured.csv`): 1,200 fewer levels in all, nearly half of them Soviet. Unplayed. Expect Soviet consumer goods to be dear (tobacco, sugar and
+  liquor a third to two thirds over base) and shipyards in Britain at 27 levels.
+- **Bavaria** had 38% of its workers idle in January 1948, after 17% in July 1947, and Baden 35%. The American zone now starts with a tenth more works.
+- **China:** the Communists lost 18% of their land in 18 months and nearly half their army, though Peasants at the Front was on.
+  29% of their barracks were staffed. Game D's saves showed the same: a million dead, and barracks that trained too few to replace them.
+  Armed Villages now adds 200% to training. In the monthly `TE_LATE_START China month=` lines the Communists' army should hold or grow.
+- Trade centers made by an event now come with their method. The line `TE_LATE_START new_building` says whether script sees a building it has just made: the main
+  mod wants to know.
+
+**The long game F** (build 226314c2, December 25, 2026: cce3c348 with all eleven new systems on, to January 1956, no crash, 272 self-checks OK) showed:
+
+- **The new sizes hold at the start.** Income a head beside America's was within a fifth of the real ratio nearly everywhere from July 1946 to 1948: the Soviet Union 1.09 to
+  0.95 of it, where it had been about 1.4. Later most countries fall behind as America grows: by 1955 Britain stands at 0.86, France at 0.77, India at 0.70 and Sweden at 0.52
+  of their 1946 ratio, when Europe should have gained. American peasants run out by 1951. Nobody has looked for the cause.
+- **Japan** grew to three times its real place by 1954 on American-owned works, 2,202 levels of them, and fell back when it took them over.
+- **China** formed one government in May 1947, so the Communists' faster training is unplayed. **Trieste** went to Italy in 1947, so the garrison of 1954 is unplayed.
+- **Iran's wells** were not taken over in 1951 (`late_start_iran_oil` BROKEN). The script knew fields of up to 12 levels and now knows 24, on the guess that the field had
+  grown. Unplayed. If it says BROKEN again, look for `TE_LATE_START Khuzestan has over 24 levels`.
+- **Script sees a building it has just made**, and `create_building` sets its methods at once: `new_building` said "seen with its method" all 12 times.
+- One-party rulers: İnönü and Hoxha stayed. Choibalsan still went, in December 1946.
+- The eleven systems' lines went to their own threads and are not in the repository.
+
+**The long game G** (build d9fd8188, December 27, 2026: main to PR 3172, all eleven new systems off, to January 1956, no crash, 262 self-checks OK) showed:
+
+- **Iran took its oil** in May 1951. **China's** war ended in a cease-fire line in January 1949, after 24 months, with both Chinas alive in 1955. Korea's war ran from
+  June 1950 to February 1951, France left Vietnam in September 1948, and West Germany became sovereign on May 1, 1955. Trieste went to Italy in 1947 once more, so the
+  garrison of 1954 is still unplayed. Hungary had a civil war in 1951 and 1952 and never recovered.
+- **Britain, France, Italy, the Soviet Union and Canada** stood within about a fifth of their real 1946 income beside America's in 1955. But America itself grew too fast: 56% a
+  head from 1948 to 1955 against 20% in fact, because its investors put 14% of GDP into new buildings in 1948 and 26% in 1955, at home and in 2,169 levels abroad. Its investment is
+  now held back by a modifier that fades over 20 years (`te_late_start_spending_at_last`).
+- **India** stood at three quarters of its real place in 1955, after a fall at the partition: its private owners and its trade center all stood in East Bengal and went to Pakistan. Portugal's stood in
+  Mozambique. `SEATS` in `tools/build_economy.py` puts both at home.
+- **Denmark, Chile, New Zealand and Luxembourg** took in mass migrations (1.35 million people in Denmark by 1955) and grew poor. Western countries now start with Migration Controls,
+  New Zealand with National Quotas (`companions/late_start_1946/docs/nations_method.md`).
+- **Small traders:** the trade centers of Belgium, Denmark, Finland and Switzerland ran out of cash and closed.
+
+**The long game H** (build 990ae1c3, the same day, to January 1956, no crash, 259 self-checks OK) played the first fixes:
+
+- **Migrants:** none to speak of in Denmark, Chile and Qatar. The Maldives still grew fivefold, all from Ceylon, and now have closed borders. Canada lost 974,000 people and Australia
+  214,000, mostly to Britain and New Zealand. Both now draw settlers for fifteen years (`te_late_start_settlers_wanted`).
+- **Income beside America's in 1955**, against the real ratio of 1946: Britain 1.16, France 1.02, Italy 1.19, Japan 1.18, the Soviet Union 0.97, India 1.07, the Netherlands 1.12, West Germany 1.42,
+  Sweden 0.58, Denmark 0.44, Finland 0.32.
+- **America** still grew 59% a head from 1948 to 1955, though it put only 3.5% of GDP into new buildings in 1948 and 15.3% in 1955. The hold-back bit too early, and now fades over forty years.
+- **China:** the Communists won the mainland in 1948, for the first time in any game. **India** stayed whole as a dominion, so its owners' new seats haven't been through a partition.
+- **Small traders** lasted a little longer. Tariffs took 13 to 32% of what their centers earned, so Belgium, Denmark, Luxembourg, the Netherlands, Norway, Sweden and Switzerland start with free
+  trade, and five of them have an advantage abroad (`te_late_start_trading_nation`).
+- **Construction by treaty** bankrupted the Dominican Republic, Costa Rica and Albania, about 10,000 a week each. Treaties can't promise it any more (`common/treaty_articles/13_goods_transfer.txt`).
+- **Arabia's wells** closed: its trade center could sell a quarter of their oil. Its trades now carry twice as much (`te_late_start_oil_tankers`).
+- Germans expelled from Czechoslovakia and Poland all went to Luxembourg, 103,000 in November 1948: the main mod sends each group to one state, whatever its size. Not changed here.
+
+**The long game I** (build 83168230, the same day, to January 1956, no crash, 257 self-checks OK) played the second round:
+
+- **Free trade works.** The trade centers of Denmark, Belgium, the Netherlands, Norway, Sweden and Switzerland still had their staff and money in 1955, and Switzerland reached 0.90 of its
+  real place. Finland, without free trade, faded again (0.40), so it has it now too.
+- **No treaty gave construction**, and the Dominican Republic stayed solvent (1.08).
+- **Settlers overshot:** Canada took in 3.25 million and Australia 2.06 million. The mass-migration half is gone and the pull is 0.5.
+- **America** grew 67% a head from 1948 to 1955. Its investment is now about a sixth of GDP at the end and its firms own 616 levels abroad, not 2,169, but holding investment back doesn't slow
+  it: small farmers moving into jobs and new technology do that. Left as it is.
+- **Arabia's wells** closed again. The United States now buys half their oil by treaty and pays for it (`te_late_start_treaty_arabian_oil`).
+- **Iceland and Luxembourg** went bankrupt again and again: two levels of offices buy more paper and telephones than they raise in taxes. Each has an income of its own now
+  (`te_late_start_base_dollars`, `te_late_start_customs_share`). Luxembourg's steel mill still can't pay for its coal and iron.
+- **India** became a dominion again, whole, on 2 chances in 23. The partition's weight is 40 now, not 20.
+- **Bolivia's** revolution of 1952 put a group in revolt into government, an error in the log. `te_amer46_joins` skips one now.
+
+**The long game J** (build 10229b05, the same day, to January 1956, no crash, 261 self-checks OK) played the third round:
+
+- **India's partition** came on June 1, 1947: Pakistan took 13% of the works outside farming and 20 of 100 trade center levels, and India went from 255.9 to 219.1 million people.
+- **Arabia's wells** stayed open to the end. It joined America's market in 1953 with NATO's (below), which ends the oil article; the money goes on.
+- **Canada** had 15.3 million people in 1955 (about right) and Australia 10.0 million (a million over).
+- **Britain** lost its steel, engines, chemicals and cars: on December 31, 1946 its economic system became Extraction Economy, which vanilla keeps to subjects.
+  The second answer to the mines event (`te_amer46.56`, 5 chances in 28) enacted Factory Councils, which Interventionism forbids, and the main mod's law sweep put that law in its place.
+  The answer no longer changes a law, nor does Bolivia's (`te_amer46.19`), and the sweep never hands the law out (`NEVER_REPLACEMENT`, `gen_law_consistency.py`).
+- **NATO became one market.** Nine days after its founding the AI gave it Market Unification: 27 countries shared America's market by July 1949 and 49 by 1955, against one to three in
+  G, H and I. So about 800,000 Danes left, mostly for Belgium, and Austria, outside it, stopped trading and lost two thirds of its GDP. J's figures after April 1949 don't compare with the
+  other games'. No AI may take that principle before 1966 now (`te_ai_may_unify_markets`).
+- **Expelled Germans**, 587,000 of them, went to Luxembourg: the four zones had Closed Borders, and the expulsions pass such states over. They have Migration Controls now.
+- **Iceland and Luxembourg** still went bankrupt, twice and once. Their incomes are 3,000 and 5,500 a week now.
+- `late_start_iran_oil` read BROKEN wrongly: Iran's own oil company had bought 5 of the 7 levels from the state. It counts them now.
+- Unexplained: Finland's trade faded again by 1955.
+
+**The long game K** (build 58441bd9, the same day, to January 1956, no crash, 234 self-checks OK) played the fourth round:
+
+- **Britain** kept Interventionism and its steel (86 levels in 1948, 168 in 1955) and stood at 1.14 of its real place in 1955. No country took up Extraction Economy.
+- **Austria and Denmark** grew steadily: Austria from 7.0 to 15.2 million of GDP and Denmark from 7.7 to 20.4, with 4.35 million people.
+- **Arabia's** four wells and both oil articles lasted to the end.
+- **NATO** wasn't founded: the United States took one of the other two answers (3 chances in 23), so the hold on Market Unification hasn't been seen at work. The log names the answer now.
+- **Expelled Germans** still passed the zones by: 237,000 went to Luxembourg, which has the highest pull (see game L).
+- **The flu pandemic** of vanilla (`plague.1`) broke out in late 1949 and reached 131 states by 1951, and in the worst the census read a life expectancy near zero (`demog_runaway`).
+  It waits for 1957 now (`te_late_start_flu_may_come`).
+- **Iceland and Luxembourg** went bankrupt once each, in 1952 and 1950.
+- Incomes against America's in January 1955, as a ratio to the real 1946 figure: Britain 1.14, France 1.23, Italy 1.44, West Germany 1.41, Japan 0.94, the Soviet Union 0.87, Austria 0.85,
+  the Netherlands 1.02, Belgium 0.79, Switzerland 1.12, Norway 0.86, Hungary 0.83, India 0.98, Canada 1.13, Australia 1.09. Behind: Sweden 0.61, Denmark 0.63, Finland 0.48, Communist
+  China 0.64, the Dominican Republic 0.31, Arabia 0.35. Luxembourg (0.07) and Iceland (0.05) are far too poor from 1948 on in every one of these games.
+- **History:** the Communists won China in October 1948, Korea became one neutral country by event in April 1948, France left Vietnam in May 1949 and Algeria's war was still on at the end.
+- Not looked into: 2.1 million people left East Germany and 40,000 left Iceland during 1954.
+
+**The short game L** (build 041e72a2, the same day, to January 1949, no crash, 211 self-checks OK) checked the last two fixes:
+
+- **The flu** was held back in every save. That it may come from 1957 is unplayed.
+- **Expelled Germans**, 237,000 of them, still went to Luxembourg, though its rule now put a country of their own nation first: German is one of Luxembourg's own cultures. A state must be
+  their homeland as well now (`te_demog_rf_expulsion_pull`), unplayed. Look for "TE_INFO expulsion" with German people going to the zones. Hungarians went to Hungary, as they should.
 
 Still open after the twenty-fourth:
 
@@ -64,17 +234,13 @@ From the balance pass, unplayed (the first game after the twenty-fifth):
 
 - **China's builders.** In the twenty-fifth China's income a head was 0.054 of America's in 1955 (about 0.053 really, Maddison, from
   memory), so watch for one too high.
-  117 construction sectors instead of 71 for the Nationalists and 35 instead of 21 for the Communists, at the
-  state's cost. Construction should start about 10% over its base price there, not 40%, and GDP should also grow where the war
-  drags on. If the AI closes the new sectors within a year for want of money, that, not builders, is what holds China back.
-  In the twenty-fifth the Nationalists' sectors were short of staff, not levels: 21 of 71 staffed in January 1948 and 55 of 97 in
-  January 1950, with the Communists' 22 full. All of China starts on iron frames; the Nationalists' AI moved most of its sectors
-  to steel frames within two years, and those are the empty ones (5.5 of 53, then 41.5 of 84). Trained machinists shouldn't be
-  what's missing: worked out from the main mod's formulas and the tables' literacy, every Chinese state has several times what
-  its jobs ask for, on steel frames too. Trained officials may be short where literacy is 20% (Guangxi, northern Anhui), but
-  iron frames ask for almost as many, and Liaoning (0.8 of 8) and Formosa (0.7 of 5) have plenty. In 1947 little was
-  being built (96 construction a week asked for, 585 in June 1948), which may explain that January but not 1950. So the cause is
-  open. If the Nationalists' sectors are under two thirds staffed again in 1950, the added ones did nothing: go back to 71.
+  95 construction sectors instead of 71 for the Nationalists and 28 instead of 21 for the Communists, at the state's cost.
+  Construction should start about 20% over its base price there, not 40%. In the twenty-fifth the Nationalists' sectors were
+  short of staff, not levels: 21 of 71 staffed in January 1948, 55 of 97 in January 1950. The AI had moved most from iron frames to
+  steel frames, which could not pay their workers (`twentyfifth_china_builders.md` in the project's logs). It now goes by profit in
+  every country (`docs/economy_method.md`, "How builders choose their method"): expect most of China's levels on iron frames, about a fifth
+  on steel, and nearly all staffed. The `TE_LATE_START builders` lines beside each census give levels, staff and methods by country.
+  Watch rich countries too: none should fall back from arc welding.
 - **America's workers.** 7% more of them in 1954 than before. Expect 5% to 8% as peasants or out of work together from 1951, not 1% to 3%.
   Over 12%, bring `te_late_start_home_and_college` back toward 240 months.
 - **Italy's south.** About 7% to 8% without work from Campania and Abruzzo to Sicily in the first months.
@@ -96,6 +262,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_date` | The game starts on January 1, 1946 | Load order, or the defines file |
 | `late_start_map` | Hawaii, the bomb, women's suffrage, no Prussia, two Chinas | A `replace_paths` entry in `.metadata/metadata.json` |
 | `late_start_people` | US and Indian population | `common/history/pops` |
+| `late_start_settled_revolutions` | As the campaign opens, the Soviet Union has State and Revolution without The Dictatorship of the Proletariat having come | `add_journal_entry` failed that early: call `te_late_start_settled_revolutions` from the first monthly pulse. If the event came after all, the variable around the law in `common/history/countries` didn't hold |
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
 | `late_start_treaties` | On about January 15, every treaty of `common/history/treaties/` stands, by country pair and article | The `TE_LATE_START tie gone` lines name them. A guarantee gone at once was refused for the giver's rank or interest in the region, or dropped by its AI: create it again with `te_late_start_give_guarantee` in the first month, or drop its row |
@@ -104,8 +271,11 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_friend_joins` | A country that chose war for a friend (`te_pact46.50`) is in it a month later | `join_war` as in Korea and Palestine; BROKEN also comes if the war ended within the month |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
+| `late_start_truces` | On January 28, a few of the five-year truces between the defeated and their enemies stand, three of them a subject's | `common/history/diplomacy/te_late_start_truces.txt`; if only subjects lack theirs, the game refuses them |
+| `late_start_german_truces` | In January 1950, both Germanys still have their truce with Poland | Give the truces again in `te_late_start_two_germanies` |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
+| `late_start_towns` | On January 28, town centers in ten French states or more run trams | `te_late_start_run_towns` found no town centers, or can't read their methods, on the first day: call it from `te_late_start.20` instead |
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
 | `late_start_split_land` | Two days in, British Madras, which it shares with French Pondicherry, has nearly 700 units of land, not 450 | The main mod's `minor_events_timelineextended.1` (PR 3050); see its own check, `arable_shared_region` |
@@ -118,9 +288,12 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 | `late_start_nato_deters` | A month after NATO, with the AI playing both, America and the Soviet Union have the truce that keeps the AI from attacking across the line until 1955 | `create_bidirectional_truce` inside `every_country`, or the Soviet capital isn't in `geographic_region_europe` |
 | `late_start_punjab` | Two months after the partition India's part of STATE_PUNJAB is incorporated and has 500,000 people or more, Lahore is Pakistan's, and 800,000 or more crossed (1.03 million meant) | `crossed` near 0: `move_partial_pop` in `te_late_start_cross_the_punjab` was refused or Pakistan's Punjab has few Hindus and Sikhs. `india` low with `crossed` high: Amritsar emptied for want of work |
+| `late_start_superpowers_apart` | Silent unless it comes up: the AI's America and Soviet Union backed opposite sides of a civil war, and at least one of them has left it | `leave_plays_supporting` doesn't work from a play that isn't a war yet |
 | `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed while ships cost a quarter over base. Idle ports with cheap ships are no fault: every coastal state gets one. BROKEN in the twenty-fifth game, before the price was asked. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
+| `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
+| `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
@@ -140,6 +313,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
 | `late_start_kashmir_war` | An ordered attack over Kashmir became a war. Silent in most games | As for `late_start_korea_war` |
 | `late_start_malaya_independent` | `create_country` made `MLY` | `te_asia46_new_malaya` |
+| `late_start_amer46_mccarthy`, `late_start_amer46_mccarthy_gone` | The month after his speech in Wheeling (February 1950 or later) McCarthy is an agitator who can't lead an interest group; one to two months after he leaves he is nowhere. No line if fear stayed under 30 or the president answered him | `companions/late_start_1946/docs/americas_home_method.md`, "Self-checks and log lines" |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
@@ -151,6 +325,18 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **The occupation of Austria** (from December 27, unplayed). `TE_LATE_START Austria:` lines say when Moscow stays or the
+  occupation ends without a treaty. Does Austria's income still keep pace with the real one, does the AI leave within a few years of
+  Stalin's death, and do the four treaties of military access go when the occupation does?
+- **The truces after the war** (from December 27, unplayed). In January 1950 East and West Germany should still have theirs. A
+  truce also ends covert work between the two, so the Soviet Union can't work against Italy or Finland, nor the United States
+  against Hungary, Romania or Bulgaria, before September 1950: does the spying of those years look too thin?
+- **The Soviet Union's Total War** (from December 27, unplayed). It should open 1946 with no infamy from the law. At peace the
+  AI prefers every other law of the group: `TE_LATE_START the Soviet Union no longer has Total War` dates the change. Its plays
+  escalate 25% faster. The guards of `te_late_start_conquest.txt` drop plans before a play starts, so they should hold: does
+  the Soviet AI attack Denmark, Sweden, Finland, Turkey or Iran before 1956 more often than in games G to K?
+- **Light tanks** (from December 27, unplayed). Every Soviet army opens with 5% of them or more. Once a month has passed, do its
+  generals have all six combined arms traits? If the AI recruits other battalions the share falls below 5% again.
 - **Growth in the first year.** In the seventh game American GDP rose from 688M in February 1946 to 939M in July 1947.
   Peasants rise in every big country's first year as its subsistence farms fill.
 - **Incomes against the US.** On average over the ninth, eleventh, twelfth and thirteenth games, by July 1947: Britain 1.14,

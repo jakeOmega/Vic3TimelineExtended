@@ -660,7 +660,12 @@
 				limit = {
 					scope:journal_entry = { "scripted_bar_progress(colonial_stability_bar)" >= 100 }
 				}
-				change_variable = { name = colonial_at_100_months add = 1 }
+				# Held, not lost, while a territory waits for its promised date: an empire
+				# that is letting go is not secured (te_self_government_effects.txt)
+				if = {
+					limit = { NOT = { has_variable = te_sg_open } }
+					change_variable = { name = colonial_at_100_months add = 1 }
+				}
 			}
 			else = {
 				set_variable = { name = colonial_at_100_months value = 0 }

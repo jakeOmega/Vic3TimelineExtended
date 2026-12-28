@@ -87,7 +87,8 @@ def _debt(name, path=AI_TRIGGERS):
     """A treasury trigger's debt bound, after checking it also asks for no default."""
     body = _flat(_block(_text(path), name))
     assert "in_default = no" in body, name
-    return float(re.search(r"scaled_debt < ([\d.]+)", body).group(1))
+    bound = re.search(r"scaled_debt < ([\w.]+)", body).group(1)
+    return float(bound) if bound[0].isdigit() else _number(bound)
 
 
 # One policy's swing, as the script states it (its +0.1 "could adopt" line goes,
@@ -324,7 +325,8 @@ class _Country:
         nearest = max(options.values()) if options else None
         for p in sorted(self.base):
             if p in self.held:
-                if -self.base[p] - self.band - self.hold(p) > 0:
+                broke = p == "renewable_investment" and not self.debt < self.keep
+                if broke or -self.base[p] - self.band - self.hold(p) > 0:
                     self.held.discard(p)
                     self.lapse_cooldown = 52
                     self.log.append((n, "repeal", p))
@@ -332,7 +334,7 @@ class _Country:
             points = 0.0
             if press > 0 and self.cooldown <= 0 and self.answerable(p) and self.base[p] >= nearest:
                 points = self.weight * press
-            if self.can[p] and self.base[p] + points >= 0:
+            if self.answerable(p) and self.base[p] + points >= 0:
                 self.held.add(p)
                 self.cooldown = 52
                 self.log.append((n, "adopt", p, points > 0))
@@ -401,11 +403,11 @@ class ModelTest(unittest.TestCase):
         c.run(52 * 3, start=52)
         self.assertEqual(c.held, set())
         self.assertEqual([e[1] for e in c.log if e[2] == "renewable_investment"], ["adopt", "repeal"])
-        # Held by its own will (-10, inside the band), it stays, as on main.
+        # Held by its own will (-10, inside the band), it goes too (2026-12-25).
         own = _Country({"renewable_investment": -10, "carbon_tax": -60}, activism=0.9).run(52)
         own.debt = own.keep + 0.05
         own.run(52 * 3, start=52)
-        self.assertEqual(own.held, {"renewable_investment"})
+        self.assertEqual(own.held, set())
 
     def test_a_debt_near_a_quarter_of_the_ceiling_doesnt_cycle_renewable_investment(self):
         # The debt swings 0.20 to 0.30 on a two-year cycle around the line where

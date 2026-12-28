@@ -359,6 +359,10 @@ class TestStepWithKnownMoves(unittest.TestCase):
         self.assertIn("limit = { local_var:te_dg_mig >= local_var:te_dg_rs_chk_floor }", body)
         self.assertLess(body.index("TE_SELF_CHECK OK"), body.index("TE_SELF_CHECK BROKEN"))
         self.assertIn("NOT = { has_global_variable = te_demog_rs_selfcheck_done }", body)
+        # people the engine moved out push the rest negative too (Niederschlesien, 1947): BROKEN at the third miss
+        self.assertIn("if = { limit = { global_var:te_demog_rs_selfcheck_misses >= 3 } "
+                      "set_global_variable = te_demog_rs_selfcheck_done debug_log = \"TE_SELF_CHECK BROKEN", body)
+        self.assertIn("else = { debug_log = \"TE_SELF_CHECK NO_VERDICT resettle_moves_booked", body)
         flows = squash(_block(_text(EFFECTS), "te_demog_flows"))
         self.assertLess(flows.index("te_demog_rs_take = yes"), flows.index("name = te_dg_kill value"))
         self.assertLess(flows.index("set_variable = { name = te_dg_mig_raw"), flows.index("te_demog_rs_selfcheck = yes"))

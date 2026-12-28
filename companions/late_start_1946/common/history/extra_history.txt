@@ -76,6 +76,10 @@ GLOBAL = {
 		set_variable = { name = is_world_first_nuclear_power value = yes }
 	}
 	set_global_variable = { name = world_first_nuclear_weapon value = yes }
+	# Vanilla's flu pandemic (plague.1) waits for 1957 (te_late_start_flu_may_come): in the fifth long game of December 27,
+	# 2026 it broke out in 1949 and reached 131 states
+	set_global_variable = spanish_flu
+	set_global_variable = te_late_start_flu_waits
 	# First Past the Post, marked as in force so that parties form with it (te_fptp_effects.txt). The first monthly
 	# pulse ranks each country's parties.
 	te_late_start_first_past_the_post = { TAG = USA }
@@ -186,6 +190,15 @@ GLOBAL = {
 	}
 	# No kings left to restore: closes the royalist movements
 	c:FRA ?= { set_variable = monarchy_stamped_out_var }
+	# Which language the schools teach (je_vernacular_policy, On the Status of the Regional Tongues): settled in France since
+	# the 1880s and in Spain since 1939
+	c:FRA ?= { set_variable = je_vernacular_policy_var }
+	c:SPA ?= { set_variable = je_vernacular_policy_var }
+	# The Nativity facade of the Sagrada Família was finished by 1930: the entry opens at the Passion facade
+	c:SPA ?= {
+		set_variable = accepted_sagrada_familia_project
+		set_variable = sagrada_familia_stage_complete_1_var
+	}
 	c:POR ?= {
 		set_variable = monarchy_stamped_out_var
 		set_variable = against_iberian_unification
@@ -218,6 +231,49 @@ GLOBAL = {
 		limit = { any_scope_state = { always = yes } }
 		te_cmg_monthly_country = yes
 		te_cmg_strip_untouched_results = yes
+	}
+	# What each language reform was about, or the yearly events would ask it as a new question (extra_law_events.25). Turkey's
+	# and the Soviet Union's were settled, academy and minorities included; the other four were under way, so their
+	# academies and minorities are still to be decided (extra_law_events.26 and .27).
+	# The Latin alphabet of 1928, the Turkish Language Association of 1932
+	c:TUR ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_national_script sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_powerful_academy sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_national_focus sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# The spelling reform of 1918, the academy's institutes, and Russian compulsory in every school since 1938
+	c:RUS ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_powerful_academy sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_national_focus sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# Cyrillic, decided in 1941 and official from January 1, 1946
+	c:MGL ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_national_script sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# Everybody to learn the Latin script within a year: decree of September 8, 1945
+	c:VNM ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_national_script sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# Plain writing for the many, once the Latin alphabet, tried in the border region from 1940, was given up in 1944
+	c:PCN ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
+	}
+	# Malay made into Indonesian, the state language by the constitution of August 1945
+	c:IDN ?= {
+		active_law:lawgroup_language_policy ?= {
+			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+		}
 	}
 	# What the war had destroyed (data/war_damage.csv), and what the two atomic bombs left
 	te_late_start_war_damage = yes

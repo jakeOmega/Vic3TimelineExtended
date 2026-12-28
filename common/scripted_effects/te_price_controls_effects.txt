@@ -6,9 +6,10 @@
 #   te_prc_pent    Pent-up Prices, percent of the price level
 #   te_prc_held    inflation held back, a year
 #   te_prc_out     Pent-up Prices let out, a year
+# Timed, and gone when controls end:
+#   te_prc_leak_event               added to Evasion, from an event
 # Timed, and left to run out after the record ends:
 #   te_prc_lock                     the stage can't change yet
-#   te_prc_leak_event               added to Evasion, from an event
 #   te_prc_ev_evade, te_prc_ev_goods   the event has been
 #
 # te_inflation is never written here. Everything that sets it, expects it or pays
@@ -136,6 +137,35 @@ te_prc_refresh = {
 		limit = { te_prc_at_stage = { N = 2 } }
 		add_modifier = { name = te_prc_rationing_modifier months = 2 }
 	}
+	else = {
+		te_prc_drop_event_modifiers = yes
+	}
+}
+
+# What the events left ends with the controls it was about: the goods held back
+# until they ended (te_prc.2), the raids and the seizures that enforced them, and
+# the traders left alone. Raids would otherwise cost authority for two years.
+te_prc_drop_event_modifiers = {
+	if = {
+		limit = { has_modifier = te_prc_empty_shelves_modifier }
+		remove_modifier = te_prc_empty_shelves_modifier
+	}
+	if = {
+		limit = { has_modifier = te_prc_raids_modifier }
+		remove_modifier = te_prc_raids_modifier
+	}
+	if = {
+		limit = { has_modifier = te_prc_left_alone_modifier }
+		remove_modifier = te_prc_left_alone_modifier
+	}
+	if = {
+		limit = { has_modifier = te_prc_requisition_modifier }
+		remove_modifier = te_prc_requisition_modifier
+	}
+	if = {
+		limit = { has_variable = te_prc_leak_event }
+		remove_variable = te_prc_leak_event
+	}
 }
 
 # What people pay for Pent-up Prices coming out, on top of the price band: a point
@@ -207,6 +237,7 @@ te_prc_end = {
 		limit = { has_variable = te_prc_stage }
 		te_prc_drop_modifiers = yes
 		te_prc_drop_release = yes
+		te_prc_drop_event_modifiers = yes
 		remove_variable = te_prc_stage
 		remove_variable = te_prc_pent
 		remove_variable = te_prc_held

@@ -1,0 +1,512 @@
+﻿# ============================================================================
+# STRATEGIC AIR WAR - values (docs/systems/mod_systems/air_war.md)
+# Every number is a first proposal.
+# ============================================================================
+
+# ---- Air strength. SCOPE: country ----
+# A battalion of the first bombers counts 1, a later one its offense over
+# theirs (extra_combat_units.txt; test_air_war.py holds them together).
+te_aw_force_now = {
+	value = 0
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_bomber_aircraft)"
+	add = { value = "country_army_unit_type_fraction(unit_type:combat_unit_type_jet_powered_fighters)" multiply = 1.78 }
+	add = { value = "country_army_unit_type_fraction(unit_type:combat_unit_type_stealth_aircraft)" multiply = 3.6 }
+	add = { value = "country_army_unit_type_fraction(unit_type:combat_unit_type_orbital_tactical_vehicles)" multiply = 9.5 }
+	add = { value = "country_army_unit_type_fraction(unit_type:combat_unit_type_orbital_weapons_platforms)" multiply = 13.36 }
+	multiply = army_size_including_raised_conscripts
+}
+# Under this there is no campaign to speak of.
+te_aw_force_min = 1
+
+# ---- Defense. SCOPE: country ----
+# What its best aircraft would count, so guns and radar keep up with bombers.
+te_aw_grade = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = orbital_weapon_platforms }
+		value = 13.36
+	}
+	else_if = {
+		limit = { has_technology_researched = space_militarization }
+		value = 9.5
+	}
+	else_if = {
+		limit = { has_technology_researched = stealth_technology }
+		value = 3.6
+	}
+	else_if = {
+		limit = { has_technology_researched = jet_engine_technology }
+		value = 1.78
+	}
+}
+te_aw_base_weight = 0.2
+te_aw_base_cap = 8
+te_aw_ground_now = {
+	value = 0
+	every_scope_state = {
+		limit = { exists = b:building_military_base }
+		add = b:building_military_base.level
+	}
+	multiply = te_aw_base_weight
+	max = te_aw_base_cap
+	multiply = te_aw_grade
+}
+# The share of its air force that meets the raiders, by the effort it flew last
+# month (te_aw_flown): 1.25 with everything at home, then 0.78, 0.56, 0.34. Last
+# month's, so an order changed between two raids gains nothing.
+te_aw_home_share = {
+	value = 1.25
+	if = {
+		limit = {
+			has_variable = te_aw_flown
+			var:te_aw_flown >= 1
+		}
+		value = var:te_aw_flown
+		multiply = -0.22
+		add = 1
+	}
+}
+te_aw_radar_mult = 1.25
+te_aw_defense_now = {
+	value = te_aw_force_now
+	multiply = te_aw_home_share
+	add = te_aw_ground_now
+	if = {
+		limit = { has_technology_researched = radar }
+		multiply = te_aw_radar_mult
+	}
+}
+
+# ---- The campaign. SCOPE: the attacker ----
+te_aw_effort_max = 3
+te_aw_effort_now = {
+	value = 2
+	if = {
+		limit = { has_variable = te_aw_effort }
+		value = var:te_aw_effort
+	}
+}
+# Battalions sent, in air strength: a third of the force for each step.
+te_aw_used_now = {
+	value = te_aw_force_now
+	multiply = te_aw_effort_now
+	divide = 3
+	multiply = te_aw_base_mult
+}
+# The share of the bombers that gets through. scope:te_aw_e, the enemy.
+te_aw_defense_weight = 0.8
+te_aw_through_now = {
+	value = te_aw_used_now
+	divide = {
+		value = scope:te_aw_e.te_aw_defense_now
+		multiply = te_aw_defense_weight
+		add = te_aw_used_now
+		min = 0.1
+	}
+	min = 0.05
+	max = 0.95
+}
+# How hard the bombs hit, and how much of them lands on the houses around the
+# target.
+te_aw_precision = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = precision_guided_munitions }
+		value = 1.6
+	}
+	else_if = {
+		limit = { has_technology_researched = inertial_navigation_systems }
+		value = 1.3
+	}
+	else_if = {
+		limit = { has_technology_researched = advanced_military_aircraft }
+		value = 1.15
+	}
+}
+te_aw_stray = {
+	value = 0.3
+	if = {
+		limit = { has_technology_researched = precision_guided_munitions }
+		value = 0.05
+	}
+	else_if = {
+		limit = { has_technology_researched = inertial_navigation_systems }
+		value = 0.15
+	}
+	else_if = {
+		limit = { has_technology_researched = advanced_military_aircraft }
+		value = 0.25
+	}
+}
+# How well a state counts that is far from every base of ours: nothing before
+# jets.
+te_aw_far_share = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = supersonic_aircraft }
+		value = 0.7
+	}
+	else_if = {
+		limit = { has_technology_researched = jet_engine_technology }
+		value = 0.4
+	}
+}
+te_aw_region_share = 0.7
+
+# ---- A raid on a state. SCOPE: the state; scope:te_aw_a the attacker ----
+te_aw_reach_here = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rng }
+		value = var:te_aw_rng
+	}
+}
+te_aw_ind_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_ind }
+		value = var:te_aw_ind
+	}
+}
+te_aw_rail_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rail }
+		value = var:te_aw_rail
+	}
+}
+te_aw_city_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_city }
+		value = var:te_aw_city
+	}
+}
+# Which state is worth bombing: its worth, how well we reach it, and what still
+# stands there.
+te_aw_rank_1 = {
+	value = 1
+	subtract = te_aw_ind_now
+	multiply = gdp
+	multiply = te_aw_reach_here
+}
+te_aw_rank_2 = {
+	value = 1
+	subtract = te_aw_rail_now
+	multiply = infrastructure
+	multiply = te_aw_reach_here
+}
+te_aw_rank_3 = {
+	value = 1
+	subtract = te_aw_city_now
+	multiply = state_population
+	multiply = te_aw_reach_here
+}
+# The force a raid needs for full effect: 1 for each 200,000 people.
+te_aw_people_per_strength = 200000
+te_aw_mass = {
+	value = scope:te_aw_a.te_aw_used_now
+	divide = scope:te_aw_a.te_aw_effort_now
+	divide = {
+		value = state_population
+		divide = te_aw_people_per_strength
+		min = 2
+	}
+	max = 1
+}
+te_aw_hit_full = 0.3
+te_aw_battery_mult = 0.5
+te_aw_hit_size = {
+	value = te_aw_hit_full
+	multiply = scope:te_aw_a.te_aw_through_now
+	multiply = te_aw_mass
+	multiply = te_aw_reach_here
+	multiply = scope:te_aw_a.te_aw_precision
+	if = {
+		limit = { nd_state_has_missile_defense = yes }
+		multiply = te_aw_battery_mult
+	}
+}
+# The share of the state's people a hit on its cities kills: 0.6% at 1.
+te_aw_deaths_full = 0.006
+te_aw_shelter_mult = 0.5
+
+# ---- After the raids. SCOPE: state ----
+# What is left each month, at war and in peace.
+te_aw_keep = {
+	value = 0.8
+	if = {
+		limit = {
+			exists = owner
+			owner = { is_at_war = yes }
+		}
+		value = 0.9
+	}
+}
+te_aw_floor = 0.02
+te_aw_damage_max = {
+	value = te_aw_ind_now
+	if = {
+		limit = { te_aw_rail_now > te_aw_ind_now }
+		value = te_aw_rail_now
+	}
+	if = {
+		limit = {
+			te_aw_city_now > te_aw_ind_now
+			te_aw_city_now > te_aw_rail_now
+		}
+		value = te_aw_city_now
+	}
+	max = 1
+}
+
+# ---- What it costs. SCOPE: the attacker ----
+# Fuel and bombs, a month for each point of strength sent: the oil and the
+# ammunition a bomber battalion buys in the same time.
+te_aw_sortie_price = 7800
+te_aw_sortie_cost = {
+	value = te_aw_used_now
+	multiply = te_aw_sortie_price
+}
+# Aircraft lost, as extra aeroplanes the barracks buy.
+te_aw_loss_rate = {
+	value = 1
+	subtract = te_aw_through_stored
+	multiply = 0.5
+	add = 0.1
+	multiply = te_aw_effort_now
+	divide = 3
+	multiply = te_aw_base_mult
+}
+te_aw_through_stored = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_through }
+		value = var:te_aw_through
+	}
+}
+te_aw_infamy_per_effort = 0.35
+te_aw_cities_infamy = {
+	value = te_aw_effort_now
+	multiply = te_aw_infamy_per_effort
+}
+te_aw_un_points = 2
+
+# ---- Bombed cities and the will to fight. SCOPE: the bombed country ----
+# Its people's average city damage, 0 to 1 (te_aw_terror, stored monthly).
+te_aw_terror_from = 0.01
+te_aw_terror_measure = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_aw_city }
+		add = {
+			value = var:te_aw_city
+			multiply = state_population
+		}
+	}
+	divide = {
+		value = total_population
+		min = 1
+	}
+}
+# War support a beat: -2 at first, 0 after eight months, +1 after a year, each
+# times the damage.
+te_aw_terror_support = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_aw_terror
+			has_variable = te_aw_terror_months
+		}
+		value = var:te_aw_terror_months
+		multiply = 0.25
+		subtract = 2
+		max = 1
+		multiply = var:te_aw_terror
+	}
+}
+te_aw_shelter_share = 0.001
+te_aw_shelter_cost = {
+	value = gdp
+	multiply = te_aw_shelter_share
+}
+
+# ---- Display. SCOPE: country ----
+te_aw_force_shown = {
+	value = te_aw_force_now
+	max = 99999
+}
+te_aw_enemy_defense_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_met }
+		value = var:te_aw_met
+	}
+}
+te_aw_through_shown = {
+	value = te_aw_through_stored
+	multiply = 100
+}
+te_aw_dead_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_dead }
+		value = var:te_aw_dead
+	}
+}
+te_aw_terror_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_terror }
+		value = var:te_aw_terror
+	}
+	multiply = 100
+}
+# Control of the air: our strength over ours and that of the enemy we face, the
+# one we bomb or else the one that bombs or threatens us. 50 when even.
+te_aw_foe_force = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_enemy }
+		value = var:te_aw_enemy.te_aw_force_now
+	}
+	else_if = {
+		limit = { has_variable = te_aw_by }
+		value = var:te_aw_by.te_aw_force_now
+	}
+	else_if = {
+		limit = { has_variable = te_aw_threat_by }
+		value = var:te_aw_threat_by.te_aw_force_now
+	}
+}
+te_aw_control = {
+	value = 50
+	if = {
+		limit = {
+			OR = {
+				te_aw_foe_force > 0
+				te_aw_force_now > 0
+			}
+		}
+		value = te_aw_force_now
+		multiply = 100
+		divide = {
+			value = te_aw_foe_force
+			add = te_aw_force_now
+			min = 0.1
+		}
+	}
+	min = 0
+	max = 100
+}
+
+# ---- The AI. SCOPE: the attacker ----
+te_aw_ai_outnumbered = {
+	value = te_aw_force_now
+	multiply = 1.5
+}
+te_aw_ai_force_min = 3
+te_aw_ai_through_min = 0.2
+te_aw_ai_reserve = {
+	value = te_aw_force_now
+	multiply = te_aw_sortie_price
+	multiply = 6
+}
+
+# The entry's map. SCOPE: state
+te_aw_ind_shown = {
+	value = te_aw_ind_now
+	multiply = 100
+}
+te_aw_rail_shown = {
+	value = te_aw_rail_now
+	multiply = 100
+}
+te_aw_city_shown = {
+	value = te_aw_city_now
+	multiply = 100
+}
+
+# ---- Air Bases. SCOPE: country ----
+# Battalions of aircraft, whatever their type.
+te_aw_battalions = {
+	value = 0
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_bomber_aircraft)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_jet_powered_fighters)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_stealth_aircraft)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_orbital_tactical_vehicles)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_orbital_weapons_platforms)"
+	multiply = army_size_including_raised_conscripts
+}
+# Battalions the staffed bases serve, five a level (pm_air_base).
+te_aw_per_level = 5
+te_aw_base_capacity = {
+	value = 0
+	every_scope_state = {
+		add = modifier:state_te_aw_base_add
+	}
+}
+# What the bases let the raids fly at: 1 with every battalion served, 0.5 with
+# none.
+te_aw_unbased_mult = 0.5
+te_aw_base_mult = {
+	value = te_aw_base_capacity
+	divide = {
+		value = te_aw_battalions
+		min = 0.1
+	}
+	max = 1
+	multiply = {
+		value = 1
+		subtract = te_aw_unbased_mult
+	}
+	add = te_aw_unbased_mult
+}
+# People lost for each battalion if every aircraft it sent were lost.
+te_aw_dead_per_battalion = 100
+te_aw_crew_dead_now = {
+	value = te_aw_battalions
+	multiply = te_aw_loss_rate
+	multiply = te_aw_dead_per_battalion
+}
+# What the AI has still to build: levels for half its aircraft in peace and all
+# of them at war, less those standing or queued.
+te_aw_ai_bases_wanted = {
+	value = te_aw_battalions
+	divide = te_aw_per_level
+	if = {
+		limit = { is_at_war = no }
+		divide = 2
+	}
+	every_scope_state = {
+		limit = { exists = b:building_air_base }
+		subtract = b:building_air_base.level_after_queued_constructions
+	}
+}
+
+# SCOPE: state. Its share of the dead: by what its Air Base serves, or by its
+# barracks in a country with no staffed base.
+te_aw_crew_weight = {
+	value = 0
+	if = {
+		limit = { owner ?= { te_aw_base_capacity > 0 } }
+		value = modifier:state_te_aw_base_add
+	}
+	else_if = {
+		limit = { exists = b:building_barrack }
+		value = b:building_barrack.level
+	}
+}
+
+# Display. SCOPE: country
+te_aw_crew_dead_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_crew_dead }
+		value = var:te_aw_crew_dead
+	}
+}
+te_aw_base_mult_shown = {
+	value = te_aw_base_mult
+	multiply = 100
+}

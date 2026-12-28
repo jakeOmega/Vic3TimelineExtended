@@ -1,0 +1,38 @@
+# 1, 2, 3: the bare effect on a method already running. 4: the same through the guarded wrapper.
+# 5: rebuilt in one effect, the method put back through the wrapper. 6: the same with the bare effect.
+s:STATE_HOME_COUNTIES.region_state:GBR ?= {
+	activate_production_method = { building_type = building_tooling_workshop production_method = pm_pig_iron }
+}
+s:STATE_LANCASHIRE.region_state:GBR ?= {
+	activate_production_method = { building_type = building_tooling_workshop production_method = pm_pig_iron }
+}
+s:STATE_MIDLANDS.region_state:GBR ?= {
+	activate_production_method = { building_type = building_tooling_workshop production_method = pm_pig_iron }
+}
+s:STATE_YORKSHIRE.region_state:GBR ?= {
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}
+s:STATE_WEST_COUNTRY.region_state:GBR ?= {
+	remove_building = building_tooling_workshop
+	create_building = { building = building_tooling_workshop level = 3 }
+	if = {
+		limit = { any_scope_building = { is_building_type = building_tooling_workshop has_active_production_method = pm_pig_iron } }
+		debug_log = "TE_QA_DM rebuilt WEST_COUNTRY pig_iron YES"
+	}
+	else = {
+		debug_log = "TE_QA_DM rebuilt WEST_COUNTRY pig_iron NO"
+	}
+	te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_pig_iron }
+}
+s:STATE_LOWLANDS.region_state:GBR ?= {
+	remove_building = building_tooling_workshop
+	create_building = { building = building_tooling_workshop level = 3 }
+	if = {
+		limit = { any_scope_building = { is_building_type = building_tooling_workshop has_active_production_method = pm_pig_iron } }
+		debug_log = "TE_QA_DM rebuilt LOWLANDS pig_iron YES"
+	}
+	else = {
+		debug_log = "TE_QA_DM rebuilt LOWLANDS pig_iron NO"
+	}
+	activate_production_method = { building_type = building_tooling_workshop production_method = pm_pig_iron }
+}

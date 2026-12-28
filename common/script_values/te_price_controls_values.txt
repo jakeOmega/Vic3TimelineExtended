@@ -262,6 +262,15 @@ te_prc_paid = {
 	}
 }
 
+# Scope: country. The stage, 0 where there is no record, for the row.
+te_prc_stage_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_prc_stage }
+		add = var:te_prc_stage
+	}
+}
+
 # Scope: country with a record. Units of te_prc_release_modifier.
 te_prc_release = {
 	value = var:te_prc_out

@@ -1,0 +1,11 @@
+﻿# On the general of an army under its infantry minimum (te_infantry_minimum),
+# multiplied by how much of the minimum is missing: 1 with no infantry at all.
+# At 1 it is half of vanilla's low_organization_army, the most the engine's own
+# rule takes for too many special units (50 of 100 organization).
+te_infantry_short_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_offense_mult = -0.375
+	unit_defense_mult = -0.375
+	unit_morale_recovery_mult = -0.5
+	unit_recovery_rate_add = -0.25
+}

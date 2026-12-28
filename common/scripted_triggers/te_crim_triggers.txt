@@ -351,9 +351,9 @@ te_crim_lb_can_acc_lift_row = {
 # Step 4c: the stall and Entitled's demand
 # ---------------------------------------------------------------------------
 
-# Network scope: Entitled, its privileges' Entrenchment at the line every actor shares (te_pa_pv_line).
+# Network scope: Entitlement at the share every actor's steps begin at (te_pa_pv_line).
 te_crim_entitled = {
-	te_pa_gen_pv_entr_value >= te_pa_pv_line
+	te_pa_pv_entitle_value >= te_pa_pv_line
 }
 
 # Country scope: the law being enacted would make the network's life harder: more Enforcement (a stronger police law

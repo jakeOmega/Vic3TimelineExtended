@@ -2558,13 +2558,20 @@ sr_fl_ws_refresh = {
 	# its state is held; with none, its record goes.
 	if = {
 		limit = { sr_battlestation_held = yes }
-		set_variable = {
-			name = sr_battlestation_strength
-			value = {
-				value = sr_battlestation_full
-				multiply = sr_battlestation_regain
-				add = sr_battlestation_strength_value
-				max = sr_battlestation_full
+		# A new station starts full, as every battle reads an unset strength.
+		if = {
+			limit = { NOT = { has_variable = sr_battlestation_strength } }
+			set_variable = { name = sr_battlestation_strength value = sr_battlestation_full }
+		}
+		else = {
+			set_variable = {
+				name = sr_battlestation_strength
+				value = {
+					value = sr_battlestation_full
+					multiply = sr_battlestation_regain
+					add = sr_battlestation_strength_value
+					max = sr_battlestation_full
+				}
 			}
 		}
 	}

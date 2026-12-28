@@ -515,7 +515,8 @@ Downturn that is still falling fast. It expands the deposit guarantee in a
 Downturn or Panic, uses Asset Relief or a bail-in from Stagnation down, and
 uses Open-Market Operations at the rate floor in a slump or deflation. It keeps
 each tool until the slump that prompted it is over, and lifts them as the cycle
-climbs back to Stable and beyond.
+climbs back to Stable and beyond. In default, or once its debt passes half its
+credit limit, it leaves Asset Relief alone.
 
 ### Managing foreign capital and import credit
 

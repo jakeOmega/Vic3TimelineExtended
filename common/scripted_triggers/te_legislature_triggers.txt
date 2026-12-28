@@ -7,7 +7,7 @@
 # chamber, the card is hidden and nothing is written; a chamber from a session
 # with it on is torn down by the country's next monthly pulse.
 te_leg_on = {
-	always = yes
+	always = no
 }
 
 # Scope: country. A chamber should sit here. A revolution's rebels get none, so

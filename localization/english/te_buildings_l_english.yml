@@ -10,6 +10,8 @@
  building_aerospace_industry_throughput_add:0 "$building_aerospace_industry$ [concept_throughput]"
  building_aerospace_industry_throughput_add_desc:0 "$building_aerospace_industry$ [concept_throughput]"
  building_afghan_nassaji_kabul_mills:0 "Afghan Nassaji Kabul Mills"
+ building_air_base:0 "Air Base"
+ building_air_base_desc:0 "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength."
  building_airbus_lagardere_plant:0 "Jean-Luc Lagardère Plant"
  building_airport:0 "Airport"
  building_airport_throughput_add:0 "$building_airport$ [concept_throughput]"

@@ -1,0 +1,107 @@
+﻿# What a treaty article's agreed amount comes to for the two countries signing
+# (te_miscellaneous: TE_ARTICLE_QUANTITY_WORTH_* and _ROW_*, drawn in the Add
+# dialog, the draft's rows and the signed treaty's). Display only: nothing here
+# is charged. Loc multiplies each by the amount, and by the other country's
+# figure, because a script value read from loc sees one country alone.
+# Each restates what the charge reads from the same constants, and
+# test_treaty_amount_display.py holds the two together.
+
+# A hundredth of a percent of GDP. The division first ("A Large Number Wraps").
+# Scope: country
+te_ta_show_gdp_bp = {
+	value = gdp
+	divide = 10000
+}
+
+# ...and a month of it, where the amount is a year's (te_ln_aid_now).
+# Scope: country
+te_ta_show_gdp_bp_month = {
+	value = gdp
+	divide = 120000
+}
+
+# Scope: country
+te_ta_show_gdp_millions = {
+	value = gdp
+	divide = 1000000
+}
+
+# The two halves of te_mon_arr_gdp_ratio_to_root: the backed country's GDP, and
+# one over its backer's, both by the billion. Loc multiplies them, 1 at most.
+# Scope: country
+te_ta_show_gdp_billions = {
+	value = gdp
+	divide = 1000000000
+}
+te_ta_show_per_billion = {
+	value = 1000000
+	divide = {
+		value = gdp
+		divide = 1000
+		min = 1
+	}
+}
+
+# Swap Line, the provider's premium for each basis point of the line, before
+# the GDP ratio (te_mon_arr_swap_cost_to_root). Scope: any country
+te_ta_show_swap_premium_bp = {
+	value = te_mon_swap_premium_cut
+	divide = te_mon_swap_size_bp_default
+}
+
+# Lender of Last Resort, for each percent of cover. The next call's cost: here
+# the counter holds only past calls, so it is read whole, where
+# te_mon_lolr_calls_prior takes off the call being priced. Scope: the ward
+te_ta_show_lolr_call_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mon_lolr_calls }
+		value = var:te_mon_lolr_calls
+	}
+	multiply = te_mon_lolr_honour_cost_per_call
+	add = 1
+	max = te_mon_lolr_honour_cost_cap_multiple
+	multiply = te_mon_lolr_honour_cost_base_share
+	multiply = gdp
+	divide = 100
+}
+te_ta_show_relief_pct = {
+	value = te_mon_lolr_relief
+	divide = 100
+}
+
+# Government Loan: the first month's payment, principal and interest, in percent
+# of the sum (te_ln_due_now). Scope: the lender
+te_ta_show_loan_first_payment = {
+	value = te_ln_rate_asked
+	divide = 12
+	add = {
+		value = 100
+		divide = te_ln_months
+	}
+}
+
+# UN Mission Support: what the mission in the state costs a week. Scope: state
+te_ta_show_un_mission_need = {
+	value = 0
+	if = {
+		limit = { has_variable = un_msn_here }
+		value = var:un_msn_here.un_mission_funding_need
+	}
+}
+
+# Education, Healthcare and Security Aid: the donor's own investment levels each
+# aid level adds the cost of (te_ta_*_aid_given, 10%). Negative, because the
+# engine gives a level's bureaucracy cost as a negative number. Scope: the donor
+te_ta_show_aid_levels_schools = {
+	value = "institution_investment_level(institution_schools)"
+	multiply = -0.1
+}
+te_ta_show_aid_levels_health_system = {
+	value = "institution_investment_level(institution_health_system)"
+	multiply = -0.1
+}
+te_ta_show_aid_levels_police = {
+	value = "institution_investment_level(institution_police)"
+	multiply = -0.1
+}

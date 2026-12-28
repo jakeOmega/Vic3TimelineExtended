@@ -49,6 +49,19 @@ augmentation_events.1 = {
 		default_option = yes
 		ai_chance = {
 			base = 2
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = augmentation_subsidies_modifier
@@ -390,6 +403,19 @@ augmentation_events.5 = {
 		default_option = yes
 		ai_chance = {
 			base = 2
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = augmented_police_modifier

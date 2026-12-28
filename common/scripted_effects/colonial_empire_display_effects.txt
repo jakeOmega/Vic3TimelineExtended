@@ -158,6 +158,29 @@ colonial_empire_refresh_display = {
 		set_variable = { name = colonial_empire_d_gp value = colonial_stability_drift_gp }
 		set_variable = { name = colonial_empire_d_acceptance value = colonial_stability_drift_acceptance }
 
+		# The states behind the acceptance group, for "Acceptance by State":
+		# each state whose own term is not 0 (the triggers the bar's two counts
+		# use), least accepted first, and how many lower and raise stability.
+		# Not the Colonial Holdings rows: those are release blocs, and a state
+		# can raise stability without being a territory a release could take.
+		# Players only: no AI reads a panel.
+		clear_variable_list = colonial_empire_acceptance_states
+		set_variable = { name = colonial_empire_acceptance_lowering value = 0 }
+		set_variable = { name = colonial_empire_acceptance_raising value = 0 }
+		if = {
+			limit = { is_player = yes }
+			every_scope_state = { colonial_acceptance_mark_state = yes }
+			ordered_scope_state = {
+				limit = { has_variable = colonial_acceptance_term }
+				order_by = colonial_acceptance_order
+				max = 1000
+				check_range_bounds = no
+				owner = {
+					add_to_variable_list = { name = colonial_empire_acceptance_states target = prev }
+				}
+			}
+		}
+
 		# Condemners' share of great-power prestige (0-1), the number the two
 		# great-power escalations fire on. Read by the overview's pie.
 		set_variable = { name = colonial_empire_condemner_share value = colonial_gp_condemner_prestige_share }
@@ -285,6 +308,48 @@ colonial_empire_refresh_display = {
 		# A row per great power with a stance, condemners first, each by its
 		# prestige (CE-2): colonial_empire_refresh_gp_rows.
 		colonial_empire_refresh_gp_rows = yes
+	}
+}
+
+# One state's part of the bar's acceptance term, for "Acceptance by State": its
+# term, its least accepted people and their acceptance, and how many of its
+# people are severely unaccepted; counted on the owner. A state with no part
+# loses last month's marks. Scope: state, from colonial_empire_refresh_display.
+colonial_acceptance_mark_state = {
+	colonial_acceptance_clear_state = yes
+	set_local_variable = { name = colonial_acceptance_now value = colonial_territory_disp_weight_acceptance }
+	if = {
+		limit = { NOT = { local_var:colonial_acceptance_now = 0 } }
+		set_variable = { name = colonial_acceptance_term value = local_var:colonial_acceptance_now }
+		set_variable = { name = colonial_acceptance_severe value = colonial_acceptance_severe_people }
+		ordered_scope_pop = {
+			order_by = colonial_acceptance_pop_order
+			max = 1
+			check_range_bounds = no
+			set_local_variable = { name = colonial_acceptance_lowest value = colonial_acceptance_pop_level }
+			culture = { save_temporary_scope_as = colonial_acceptance_culture }
+		}
+		set_variable = { name = colonial_acceptance_level value = local_var:colonial_acceptance_lowest }
+		set_variable = { name = colonial_acceptance_people value = scope:colonial_acceptance_culture }
+		if = {
+			limit = { local_var:colonial_acceptance_now < 0 }
+			owner = { change_variable = { name = colonial_empire_acceptance_lowering add = 1 } }
+		}
+		else = {
+			owner = { change_variable = { name = colonial_empire_acceptance_raising add = 1 } }
+		}
+	}
+}
+
+# The marks above on one state: before each assessment, and at the entry's end.
+# Scope: state.
+colonial_acceptance_clear_state = {
+	if = {
+		limit = { has_variable = colonial_acceptance_term }
+		remove_variable = colonial_acceptance_term
+		remove_variable = colonial_acceptance_severe
+		remove_variable = colonial_acceptance_level
+		remove_variable = colonial_acceptance_people
 	}
 }
 

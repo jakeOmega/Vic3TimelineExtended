@@ -6112,16 +6112,16 @@ te_pa_gen_charter_held = {
 			company_has_building_type_monopoly = bt:building_railway
 		}
 		AND = {
-			is_company_type = company_type:company_hanka_precision NOT = { var:te_pa_ch_bt ?= 90 } NOT = { var:te_pa_ch_bt ?= 339 }
-			company_has_building_type_monopoly = bt:building_nanofabrication_center
-		}
-		AND = {
-			is_company_type = company_type:company_hanka_precision var:te_pa_ch_bt ?= 90
+			is_company_type = company_type:company_hanka_precision NOT = { var:te_pa_ch_bt ?= 339 } NOT = { var:te_pa_ch_bt ?= 242 }
 			company_has_building_type_monopoly = bt:building_electronic_components_and_semiconductor_industry
 		}
 		AND = {
 			is_company_type = company_type:company_hanka_precision var:te_pa_ch_bt ?= 339
 			company_has_building_type_monopoly = bt:building_software_industry
+		}
+		AND = {
+			is_company_type = company_type:company_hanka_precision var:te_pa_ch_bt ?= 242
+			company_has_building_type_monopoly = bt:building_nanofabrication_center
 		}
 		AND = {
 			is_company_type = company_type:company_hanseong_jeongi_hoesa
@@ -6700,16 +6700,16 @@ te_pa_gen_charter_held = {
 			company_has_building_type_monopoly = bt:building_network_infrastructure
 		}
 		AND = {
-			is_company_type = company_type:company_neurovault NOT = { var:te_pa_ch_bt ?= 229 } NOT = { var:te_pa_ch_bt ?= 90 }
+			is_company_type = company_type:company_neurovault NOT = { var:te_pa_ch_bt ?= 90 } NOT = { var:te_pa_ch_bt ?= 229 }
 			company_has_building_type_monopoly = bt:building_software_industry
-		}
-		AND = {
-			is_company_type = company_type:company_neurovault var:te_pa_ch_bt ?= 229
-			company_has_building_type_monopoly = bt:building_mind_upload_nexus
 		}
 		AND = {
 			is_company_type = company_type:company_neurovault var:te_pa_ch_bt ?= 90
 			company_has_building_type_monopoly = bt:building_electronic_components_and_semiconductor_industry
+		}
+		AND = {
+			is_company_type = company_type:company_neurovault var:te_pa_ch_bt ?= 229
+			company_has_building_type_monopoly = bt:building_mind_upload_nexus
 		}
 		AND = {
 			is_company_type = company_type:company_nhm NOT = { var:te_pa_ch_bt ?= 66 } NOT = { var:te_pa_ch_bt ?= 81 }
@@ -6972,16 +6972,16 @@ te_pa_gen_charter_held = {
 			company_has_building_type_monopoly = bt:building_synthetics_plant_biomass
 		}
 		AND = {
-			is_company_type = company_type:company_rekal NOT = { var:te_pa_ch_bt ?= 229 } NOT = { var:te_pa_ch_bt ?= 245 }
+			is_company_type = company_type:company_rekal NOT = { var:te_pa_ch_bt ?= 245 } NOT = { var:te_pa_ch_bt ?= 229 }
 			company_has_building_type_monopoly = bt:building_software_industry
-		}
-		AND = {
-			is_company_type = company_type:company_rekal var:te_pa_ch_bt ?= 229
-			company_has_building_type_monopoly = bt:building_mind_upload_nexus
 		}
 		AND = {
 			is_company_type = company_type:company_rekal var:te_pa_ch_bt ?= 245
 			company_has_building_type_monopoly = bt:building_network_infrastructure
+		}
+		AND = {
+			is_company_type = company_type:company_rekal var:te_pa_ch_bt ?= 229
+			company_has_building_type_monopoly = bt:building_mind_upload_nexus
 		}
 		AND = {
 			is_company_type = company_type:company_reliance NOT = { var:te_pa_ch_bt ?= 262 } NOT = { var:te_pa_ch_bt ?= 245 }
@@ -7384,16 +7384,16 @@ te_pa_gen_charter_held = {
 			company_has_building_type_monopoly = bt:building_software_industry
 		}
 		AND = {
-			is_company_type = company_type:company_tessier_ashpool NOT = { var:te_pa_ch_bt ?= 229 } NOT = { var:te_pa_ch_bt ?= 245 }
+			is_company_type = company_type:company_tessier_ashpool NOT = { var:te_pa_ch_bt ?= 245 } NOT = { var:te_pa_ch_bt ?= 229 }
 			company_has_building_type_monopoly = bt:building_software_industry
-		}
-		AND = {
-			is_company_type = company_type:company_tessier_ashpool var:te_pa_ch_bt ?= 229
-			company_has_building_type_monopoly = bt:building_mind_upload_nexus
 		}
 		AND = {
 			is_company_type = company_type:company_tessier_ashpool var:te_pa_ch_bt ?= 245
 			company_has_building_type_monopoly = bt:building_network_infrastructure
+		}
+		AND = {
+			is_company_type = company_type:company_tessier_ashpool var:te_pa_ch_bt ?= 229
+			company_has_building_type_monopoly = bt:building_mind_upload_nexus
 		}
 		AND = {
 			is_company_type = company_type:company_thyssen NOT = { var:te_pa_ch_bt ?= 186 }
@@ -7436,16 +7436,16 @@ te_pa_gen_charter_held = {
 			company_has_building_type_monopoly = bt:building_oil_rig
 		}
 		AND = {
-			is_company_type = company_type:company_tycho_manufacturing NOT = { var:te_pa_ch_bt ?= 2 } NOT = { var:te_pa_ch_bt ?= 1 }
-			company_has_building_type_monopoly = bt:building_space_elevator
-		}
-		AND = {
-			is_company_type = company_type:company_tycho_manufacturing var:te_pa_ch_bt ?= 2
+			is_company_type = company_type:company_tycho_manufacturing NOT = { var:te_pa_ch_bt ?= 1 } NOT = { var:te_pa_ch_bt ?= 341 }
 			company_has_building_type_monopoly = bt:building_aerospace_industry
 		}
 		AND = {
 			is_company_type = company_type:company_tycho_manufacturing var:te_pa_ch_bt ?= 1
 			company_has_building_type_monopoly = bt:building_advanced_material_fabricator
+		}
+		AND = {
+			is_company_type = company_type:company_tycho_manufacturing var:te_pa_ch_bt ?= 341
+			company_has_building_type_monopoly = bt:building_space_elevator
 		}
 		AND = {
 			is_company_type = company_type:company_uniao_fabril NOT = { var:te_pa_ch_bt ?= 400 } NOT = { var:te_pa_ch_bt ?= 59 }
@@ -7624,16 +7624,16 @@ te_pa_gen_charter_held = {
 			company_has_building_type_monopoly = bt:building_port
 		}
 		AND = {
-			is_company_type = company_type:company_yoyodyne_propulsion NOT = { var:te_pa_ch_bt ?= 2 } NOT = { var:te_pa_ch_bt ?= 16 }
-			company_has_building_type_monopoly = bt:building_antimatter_facility
-		}
-		AND = {
-			is_company_type = company_type:company_yoyodyne_propulsion var:te_pa_ch_bt ?= 2
+			is_company_type = company_type:company_yoyodyne_propulsion NOT = { var:te_pa_ch_bt ?= 16 } NOT = { var:te_pa_ch_bt ?= 408 }
 			company_has_building_type_monopoly = bt:building_aerospace_industry
 		}
 		AND = {
 			is_company_type = company_type:company_yoyodyne_propulsion var:te_pa_ch_bt ?= 16
 			company_has_building_type_monopoly = bt:building_antimatter_engine
+		}
+		AND = {
+			is_company_type = company_type:company_yoyodyne_propulsion var:te_pa_ch_bt ?= 408
+			company_has_building_type_monopoly = bt:building_antimatter_facility
 		}
 		AND = {
 			is_company_type = company_type:company_zastava NOT = { var:te_pa_ch_bt ?= 240 }
@@ -8203,7 +8203,7 @@ te_pa_gen_town_main_has = {
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 136
-			has_building = building_nanofabrication_center
+			has_building = building_electronic_components_and_semiconductor_industry
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 137
@@ -8879,7 +8879,7 @@ te_pa_gen_town_main_has = {
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 305
-			has_building = building_space_elevator
+			has_building = building_aerospace_industry
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 306
@@ -8959,7 +8959,7 @@ te_pa_gen_town_main_has = {
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 325
-			has_building = building_antimatter_facility
+			has_building = building_aerospace_industry
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 326
@@ -9283,9 +9283,9 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 134 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 66 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 66 } } } } te_pa_cn_site_has = { MAIN = building_tea_plantation IN = building_tea_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 134 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 66 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 66 } } } te_pa_cn_site_has = { MAIN = building_coffee_plantation IN = building_coffee_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 135 } te_pa_cn_site_has = { MAIN = building_railway IN = building_motor_industry } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 136 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 90 } NOT = { var:te_pa_g_in_main ?= 339 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 90 } NOT = { var:te_pa_g_main ?= 339 } } } } te_pa_cn_site_has = { MAIN = building_nanofabrication_center IN = building_software_industry } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 136 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 90 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 90 } } } te_pa_cn_site_has = { MAIN = building_electronic_components_and_semiconductor_industry IN = building_chemical_plant } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 136 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 339 } NOT = { var:te_pa_g_in_main ?= 242 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 339 } NOT = { var:te_pa_g_main ?= 242 } } } } te_pa_cn_site_has = { MAIN = building_electronic_components_and_semiconductor_industry IN = building_chemical_plant } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 136 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 339 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 339 } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 136 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 242 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 242 } } } te_pa_cn_site_has = { MAIN = building_nanofabrication_center IN = building_software_industry } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 137 } te_pa_cn_site_has = { MAIN = building_power_plant IN = building_motor_industry } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 138 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 24 } NOT = { var:te_pa_g_in_main ?= 240 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 24 } NOT = { var:te_pa_g_main ?= 240 } } } } te_pa_cn_site_has = { MAIN = building_arms_industry IN = building_steel_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 138 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 24 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 24 } } } te_pa_cn_site_has = { MAIN = building_artillery_foundry IN = building_steel_mill } }
@@ -9430,9 +9430,9 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 209 } te_pa_cn_site_has = { MAIN = building_oil_rig IN = building_coal_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 210 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 245 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 245 } } } } te_pa_cn_site_has = { MAIN = building_art_academy IN = building_paper_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 210 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 245 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 245 } } } te_pa_cn_site_has = { MAIN = building_network_infrastructure IN = building_electronic_components_and_semiconductor_industry } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 211 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 229 } NOT = { var:te_pa_g_in_main ?= 90 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 229 } NOT = { var:te_pa_g_main ?= 90 } } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 211 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 229 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 229 } } } te_pa_cn_site_has = { MAIN = building_mind_upload_nexus IN = building_nanofabrication_center } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 211 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 90 } NOT = { var:te_pa_g_in_main ?= 229 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 90 } NOT = { var:te_pa_g_main ?= 229 } } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 211 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 90 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 90 } } } te_pa_cn_site_has = { MAIN = building_electronic_components_and_semiconductor_industry IN = building_chemical_plant } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 211 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 229 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 229 } } } te_pa_cn_site_has = { MAIN = building_mind_upload_nexus IN = building_advanced_material_fabricator } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 212 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 66 } NOT = { var:te_pa_g_in_main ?= 81 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 66 } NOT = { var:te_pa_g_main ?= 81 } } } } te_pa_cn_site_has = { MAIN = building_sugar_plantation IN = building_sugar_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 212 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 66 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 66 } } } te_pa_cn_site_has = { MAIN = building_coffee_plantation IN = building_coffee_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 212 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 81 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 81 } } } te_pa_cn_site_has = { MAIN = building_dye_plantation IN = building_dye_plantation } }
@@ -9498,9 +9498,9 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 246 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 108 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 108 } } } te_pa_cn_site_has = { MAIN = building_food_industry IN = building_rice_farm } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 247 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 358 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 358 } } } } te_pa_cn_site_has = { MAIN = building_synthetics_plant_opium IN = building_chemical_plant } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 247 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 358 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 358 } } } te_pa_cn_site_has = { MAIN = building_synthetics_plant_biomass IN = building_chemical_plant } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 248 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 229 } NOT = { var:te_pa_g_in_main ?= 245 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 229 } NOT = { var:te_pa_g_main ?= 245 } } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 248 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 229 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 229 } } } te_pa_cn_site_has = { MAIN = building_mind_upload_nexus IN = building_nanofabrication_center } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 248 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 245 } NOT = { var:te_pa_g_in_main ?= 229 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 245 } NOT = { var:te_pa_g_main ?= 229 } } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 248 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 245 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 245 } } } te_pa_cn_site_has = { MAIN = building_network_infrastructure IN = building_electronic_components_and_semiconductor_industry } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 248 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 229 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 229 } } } te_pa_cn_site_has = { MAIN = building_mind_upload_nexus IN = building_advanced_material_fabricator } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 249 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 262 } NOT = { var:te_pa_g_in_main ?= 245 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 262 } NOT = { var:te_pa_g_main ?= 245 } } } } te_pa_cn_site_has = { MAIN = building_chemical_plant IN = building_sulfur_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 249 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 262 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 262 } } } te_pa_cn_site_has = { MAIN = building_oil_rig IN = building_coal_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 249 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 245 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 245 } } } te_pa_cn_site_has = { MAIN = building_network_infrastructure IN = building_electronic_components_and_semiconductor_industry } }
@@ -9601,9 +9601,9 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 297 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 245 } NOT = { var:te_pa_g_in_main ?= 339 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 245 } NOT = { var:te_pa_g_main ?= 339 } } } } te_pa_cn_site_has = { MAIN = building_art_academy IN = building_paper_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 297 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 245 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 245 } } } te_pa_cn_site_has = { MAIN = building_network_infrastructure IN = building_electronic_components_and_semiconductor_industry } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 297 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 339 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 339 } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 298 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 229 } NOT = { var:te_pa_g_in_main ?= 245 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 229 } NOT = { var:te_pa_g_main ?= 245 } } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 298 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 229 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 229 } } } te_pa_cn_site_has = { MAIN = building_mind_upload_nexus IN = building_nanofabrication_center } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 298 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 245 } NOT = { var:te_pa_g_in_main ?= 229 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 245 } NOT = { var:te_pa_g_main ?= 229 } } } } te_pa_cn_site_has = { MAIN = building_software_industry IN = building_electrics_industry_appliances } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 298 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 245 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 245 } } } te_pa_cn_site_has = { MAIN = building_network_infrastructure IN = building_electronic_components_and_semiconductor_industry } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 298 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 229 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 229 } } } te_pa_cn_site_has = { MAIN = building_mind_upload_nexus IN = building_advanced_material_fabricator } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 299 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 186 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 186 } } } } te_pa_cn_site_has = { MAIN = building_steel_mill IN = building_iron_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 299 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 186 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 186 } } } te_pa_cn_site_has = { MAIN = building_iron_mine IN = building_tooling_workshop } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 300 } te_pa_cn_site_has = { MAIN = building_power_plant IN = building_motor_industry } }
@@ -9614,9 +9614,9 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 303 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 1 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 1 } } } } te_pa_cn_site_has = { MAIN = building_electronic_components_and_semiconductor_industry IN = building_chemical_plant } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 303 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 1 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 1 } } } te_pa_cn_site_has = { MAIN = building_advanced_material_fabricator IN = building_chemical_plant } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 304 } te_pa_cn_site_has = { MAIN = building_oil_rig IN = building_coal_mine } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 305 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 2 } NOT = { var:te_pa_g_in_main ?= 1 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 2 } NOT = { var:te_pa_g_main ?= 1 } } } } te_pa_cn_site_has = { MAIN = building_space_elevator IN = building_nanofabrication_center } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 305 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 2 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 2 } } } te_pa_cn_site_has = { MAIN = building_aerospace_industry IN = building_motor_industry } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 305 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 1 } NOT = { var:te_pa_g_in_main ?= 341 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 1 } NOT = { var:te_pa_g_main ?= 341 } } } } te_pa_cn_site_has = { MAIN = building_aerospace_industry IN = building_motor_industry } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 305 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 1 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 1 } } } te_pa_cn_site_has = { MAIN = building_advanced_material_fabricator IN = building_chemical_plant } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 305 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 341 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 341 } } } te_pa_cn_site_has = { MAIN = building_space_elevator IN = building_advanced_material_fabricator } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 306 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 400 } NOT = { var:te_pa_g_in_main ?= 59 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 400 } NOT = { var:te_pa_g_main ?= 59 } } } } te_pa_cn_site_has = { MAIN = building_tobacco_plantation IN = building_tobacco_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 306 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 400 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 400 } } } te_pa_cn_site_has = { MAIN = building_wheat_farm IN = building_wheat_farm } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 306 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 59 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 59 } } } te_pa_cn_site_has = { MAIN = building_chemical_plant IN = building_sulfur_mine } }
@@ -9661,9 +9661,9 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 324 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 108 } NOT = { var:te_pa_g_in_main ?= 284 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 108 } NOT = { var:te_pa_g_main ?= 284 } } } } te_pa_cn_site_has = { MAIN = building_sugar_plantation IN = building_sugar_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 324 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 108 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 108 } } } te_pa_cn_site_has = { MAIN = building_food_industry IN = building_rice_farm } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 324 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 284 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 284 } } } te_pa_cn_site_has = { MAIN = building_port IN = building_port } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 2 } NOT = { var:te_pa_g_in_main ?= 16 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 2 } NOT = { var:te_pa_g_main ?= 16 } } } } te_pa_cn_site_has = { MAIN = building_antimatter_facility IN = building_nanofabrication_center } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 2 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 2 } } } te_pa_cn_site_has = { MAIN = building_aerospace_industry IN = building_motor_industry } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 16 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 16 } } } te_pa_cn_site_has = { MAIN = building_antimatter_engine IN = building_nanofabrication_center } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 16 } NOT = { var:te_pa_g_in_main ?= 408 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 16 } NOT = { var:te_pa_g_main ?= 408 } } } } te_pa_cn_site_has = { MAIN = building_aerospace_industry IN = building_motor_industry } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 16 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 16 } } } te_pa_cn_site_has = { MAIN = building_antimatter_engine IN = building_advanced_material_fabricator } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 408 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 408 } } } te_pa_cn_site_has = { MAIN = building_antimatter_facility IN = building_advanced_material_fabricator } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 326 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 240 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 240 } } } } te_pa_cn_site_has = { MAIN = building_arms_industry IN = building_steel_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 326 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 240 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 240 } } } te_pa_cn_site_has = { MAIN = building_munition_plant IN = building_explosives_factory } }
 	}

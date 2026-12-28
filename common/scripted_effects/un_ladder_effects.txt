@@ -818,7 +818,7 @@ un_conference_open = {
 		limit = {
 			country_rank >= rank_value:great_power
 			is_subject = no
-			NOT = { is_country_type = decentralized }
+			un_membership_eligible = yes	# it is asked to join
 		}
 		order_by = un_prestige_order_value
 		max = 1

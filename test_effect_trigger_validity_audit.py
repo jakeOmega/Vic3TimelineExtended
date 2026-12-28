@@ -67,6 +67,22 @@ class DetectionTests(unittest.TestCase):
         flagged = {k for k, _ in _flagged(m.audit())}
         self.assertFalse(flagged & {"actor_can_break", "target_can_break", "forced_duration"}, flagged)
 
+    def test_unknown_name_in_a_comparison_flagged(self):
+        """Any operator, not only `=` (te_occ_ai_can_pay's misspelled trigger, 2026-12-25)."""
+        for op in (">", "<", ">=", "<=", "!=", "==", "?="):
+            with self.subTest(op=op):
+                m = _Mod({"common/scripted_triggers/t.txt": f"tg = {{\n\tweekly_net_fixed_income {op} 0\n}}\n"})
+                self.assertEqual(_flagged(m.audit()), {("weekly_net_fixed_income", "unknown-name")})
+
+    def test_a_comparison_that_names_no_key_not_flagged(self):
+        body = ("\tsv_known > 0\n\tROOT != scope:x\n\tvar:a_russo-baltic_factory > 0\n"
+                "\troot.gdp >= 3\n\tte_$GOOD$_level < 2\n\tlegitimacy < 50\n"
+                "\ttext = some_key \"modifier:x(y)\" >= 1\n")
+        m = _Mod({"common/scripted_triggers/t.txt": "tg = {\n" + body + "}\n",
+                  "common/script_values/v.txt": "sv_known = 3\n",
+                  "docs/engine/event_targets_summary.txt": "# header\n\ncountry|legitimacy|value|A value\n"})
+        self.assertEqual({k for k, _ in _flagged(m.audit())} - {"text"}, set())
+
     def test_unquoted_call_syntax_flagged(self):
         m = _Mod({"events/e.txt": "my.1 = {\n\tvalue = negate(foo)\n}\n"})
         flags = _flagged(m.audit())

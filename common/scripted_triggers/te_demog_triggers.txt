@@ -158,10 +158,12 @@ te_demog_census_people_out_of_range = {
 	}
 }
 
-# 2: life expectancy under te_demog_k_rate_guard_e0 (the life table has all but its adults dying)
+# 2: the model's own life expectancy under te_demog_k_rate_guard_e0 (the life table has all but its adults dying). Not
+# te_dg_e0, which holds the year's deaths on top too: vanilla's flu adds up to 250% to a state's deaths, the census
+# books them all as infection, and a sane state then reads near 0 (38 states of a game from 1946, 2026-12-27)
 te_demog_census_e0_out_of_range = {
-	has_variable = te_dg_e0
-	var:te_dg_e0 < te_demog_k_rate_guard_e0
+	has_variable = te_dg_e0_own
+	var:te_dg_e0_own < te_demog_k_rate_guard_e0
 }
 
 # 3: the model's birth or death rate below 0

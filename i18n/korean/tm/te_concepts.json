@@ -840,16 +840,16 @@
   "ko": "첨단 소재"
  },
  "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year, paid for as long as the policy is in force.",
-  "ko": "성층권 에어로졸 주입에 매주 드는 비용입니다. 연간 GDP의 1%이며, 정책이 시행되는 동안 계속 지급합니다."
+  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
+  "ko": "성층권 에어로졸 주입에 매주 드는 비용입니다. 전체 비행대 기준으로 연간 GDP의 1%이며, 실제로 비행하는 비율만큼만 지급합니다."
  },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "ko": "성층권 에어로졸 주입"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of one percent of GDP a year.",
-  "ko": "항공기가 성층권에 황산염 에어로졸을 뿌려 햇빛의 일부를 우주로 반사합니다. 기후에 미치는 영향은 여기가 아니라 에어로졸 차폐에 억눌린 세계의 [concept_temperature_anomaly]에 나타납니다. 연간 GDP의 1%에 해당하는 상시 정부 지출로 비용을 댑니다."
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
+  "ko": "항공기가 성층권에 황산염 에어로졸을 뿌려 햇빛의 일부를 우주로 반사합니다. 기후에 미치는 영향은 여기가 아니라 에어로졸 차폐에 억눌린 세계의 [concept_temperature_anomaly]에 나타납니다. 연간 GDP의 최대 1%에 해당하는 상시 정부 지출로 비용을 댑니다."
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -3524,8 +3524,8 @@
   "ko": "평가절하는 자국 통화의 대외 가치가 떨어지는 것입니다.\\n\\n변동환율에서 평가절하는 결정이 아니라 결과입니다. 세계보다 낮게 유지한 기준 금리, 세계보다 높은 물가 상승률, 또는 위기에 빠진 국고에서 발을 빼는 대출자들 때문에 일어납니다. 수출품은 싸지고 수입품은 비싸지며, 물가가 오릅니다.\\n\\n금본위제에서 평가절하는 선택입니다. 태환 위기가 터지면 선택지가 주어집니다. 더 낮은 가치로 고정환율을 다시 설정하고 무역상의 이점이 이어지는 동안 누릴 수 있습니다. 그러려면 다른 국가를 밑도는 가격 인하에 따르는 [concept_infamy]과 열강의 반감을 감수해야 합니다."
  },
  "concept_custom_treaty_articles_desc": {
-  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
-  "ko": "Timeline Extended는 바닐라보다 훨씬 많은 조약 조항을 추가합니다. 조항은 다음 분야를 다룹니다:\\n• 경제: 자금 이전, 기업 압류와 해산, 민영화 강제, 자유항 이권.\\n• 사회와 문화: 소수자 보호, 선교, 문화 교류, 인구 이동.\\n• 군사와 안보: 비무장 지대, 강제 무장 해제, 핵 군축과 핵 개발 계획 통제, 정보 공유, 합동 군사 훈련.\\n• 원조: 교육, 보건, 안보, 과학 원조.\\n• 외교: 영향력 요청과 유엔 가입.\\n• 기후: 배출량 감축."
+  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, renunciations of war, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
+  "ko": "Timeline Extended는 바닐라보다 훨씬 많은 조약 조항을 추가합니다. 조항은 다음 분야를 다룹니다:\\n• 경제: 자금 이전, 기업 압류와 해산, 민영화 강제, 자유항 이권.\\n• 사회와 문화: 소수자 보호, 선교, 문화 교류, 인구 이동.\\n• 군사와 안보: 비무장 지대, 강제 무장 해제, 전쟁 포기, 핵 군축과 핵 개발 계획 통제, 정보 공유, 합동 군사 훈련.\\n• 원조: 교육, 보건, 안보, 과학 원조.\\n• 외교: 영향력 요청과 유엔 가입.\\n• 기후: 배출량 감축."
  },
  "concept_decolonization_system": {
   "en": "Decolonization",
@@ -4028,8 +4028,8 @@
   "ko": "태양계 식민화"
  },
  "concept_solar_colonization_desc": {
-  "en": "The establishment of permanent settlements throughout the solar system. A country can found colonies after its Moon Landing in the [concept_space_race]. Its Space Program must run $pm_solar_colonization$ ($cislunar_infrastructure$) or a later method. There are 45 sites in six stages:\\n• The Moon.\\n• Mars and the asteroids.\\n• Jupiter's moons and Venus.\\n• Mercury and Saturn's moons.\\n• The moons of Uranus and Neptune.\\n• The Kuiper Belt.\\nSites beyond the Moon need the Mars Landing too. Each site can be claimed once, by anyone.",
-  "ko": "태양계 전역에 영구 정착지를 세우는 것입니다. 국가는 [concept_space_race]에서 달 착륙에 성공한 후 식민지를 세울 수 있습니다. 우주 계획이 $pm_solar_colonization$($cislunar_infrastructure$) 또는 이후의 방식을 가동해야 합니다. 여섯 단계에 걸쳐 45개의 부지가 있습니다:\\n• 달.\\n• 화성과 소행성.\\n• 목성의 위성과 금성.\\n• 수성과 토성의 위성.\\n• 천왕성과 해왕성의 위성.\\n• 카이퍼 대.\\n달 너머의 부지에는 화성 착륙도 필요합니다. 각 부지는 누구든 한 번만 선점할 수 있습니다."
+  "en": "The establishment of permanent settlements throughout the solar system. A country can found colonies after its Moon Landing in the [concept_space_race]. Its Space Program must run $pm_solar_colonization$ ($cislunar_infrastructure$) or a later method. There are 40 sites in six stages:\\n• The Moon.\\n• Mars and the asteroids.\\n• Jupiter's moons and Venus.\\n• Mercury and Saturn's moons.\\n• The moons of Uranus and Neptune.\\n• The Kuiper Belt.\\nSites beyond the Moon need the Mars Landing too. Each site can be claimed once, by anyone.",
+  "ko": "태양계 전역에 영구 정착지를 세우는 것입니다. 국가는 [concept_space_race]에서 달 착륙에 성공한 후 식민지를 세울 수 있습니다. 우주 계획이 $pm_solar_colonization$($cislunar_infrastructure$) 또는 이후의 방식을 가동해야 합니다. 여섯 단계에 걸쳐 40개의 부지가 있습니다:\\n• 달.\\n• 화성과 소행성.\\n• 목성의 위성과 금성.\\n• 수성과 토성의 위성.\\n• 천왕성과 해왕성의 위성.\\n• 카이퍼 대.\\n달 너머의 부지에는 화성 착륙도 필요합니다. 각 부지는 누구든 한 번만 선점할 수 있습니다."
  },
  "concept_space_milestone": {
   "en": "Space Milestone",
@@ -4068,8 +4068,8 @@
   "ko": "봉쇄는 한 위치에 있는 우리 식민지를 고립시킵니다. 적대 선단이 거리를 두고 대치하는 동안 그곳 궤도를 지키는 우리 함대가 없으면, 적대 선단이 그곳의 우리 식민지를 봉쇄합니다. 우리와 평화 상태인 국가도 차단 행위로 같은 방식의 봉쇄를 할 수 있습니다. 차단 행위는 우리에게 해당 국가에 대한 전쟁 명분을 줍니다.\\n\\n봉쇄된 식민지는 다음과 같은 영향을 받습니다:\\n• 정착민과 모듈이 도달하지 못합니다.\\n• 채굴과 수송이 중단됩니다.\\n• 봉쇄된 매달은 본국과 연락이 없는 달로 계산됩니다.\\n\\n지구에서는 우리와 전쟁 중인 함대가 궤도에 있고 그곳에 우리 함대가 없으면 우리를 봉쇄합니다. 그러면 우리의 어떤 것도 지구를 떠날 수 없습니다. 달에 있는 우리 식민지는 봉쇄되며, 모든 식민지가 본국과 연락이 끊깁니다."
  },
  "concept_sr_colony_autonomy_desc": {
-  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.15#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
-  "ko": "식민지가 스스로 일을 꾸려 가는 정도로, #v 0#!에서 #v 100#!까지입니다. 매달 식민지의 자율성은 다음 항목에 따라 변합니다:\\n• 인구 10,000명마다 #v +0.05#!, 그리고 현지 출생 비율이 늘어남에 따라 최대 #v +0.15#! 추가.\\n• 생활 수준이 #v 15#!를 넘으면 최대 #v -0.15#!, 그보다 낮으면 최대 #v +0.15#!.\\n• 우리 추진기로 지구에서 가는 데 걸리는 1개월마다 #v +0.01#!, 최대 #v +0.5#!.\\n• 1년 동안 정착민이나 모듈이 오지 않으면 #v +0.25#!.\\n• 우리가 전쟁 중이면 #v +0.25#!.\\n• 주둔군이 있으면 #v +0.2#!.\\n• 본국이 끌어당기는 힘으로 #v -0.25#!.\\n• 정관이 있으면 #v -0.4#!.\\n우리를 겨냥한 비밀 공작은 두 항목을 더할 수 있습니다. 모든 식민지에서의 외부 선동과, 공작이 노린 식민지에서의 파괴 공작입니다. 식민지에 마우스를 올리면 둘 다 보이지만, 누가 벌이는지는 알 수 없습니다.\\n자율성은 저절로 가라앉기도 합니다. 매달 자율성의 #v 1%#!가 빠집니다. 따라서 자율성은 항목 합계의 #v 100#!배에서 균형을 이룹니다. 인구가 #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!명 미만인 식민지에는 이 항목들이 적용되지 않습니다. 자율성은 가라앉기만 하며, 식민지는 아무것도 요구하지 않습니다. 자율성에는 쓸모도 있습니다. 식민지는 스스로 모듈을 건설하며, 자율성과 인구가 많을수록 더 빨리 건설합니다. 자율성이 #v 50#!에 이르면 식민지는 자치를 요구합니다. 정관, 주둔군, 또는 독립 중 하나입니다. 정관은 식민지 화면에서 취소할 수 있습니다. 그러면 해당 식민지는 #v 99#!가 되고, 다른 모든 식민지는 #v 10#!씩 오릅니다. 자율성이 #v 100#!에 이르면 식민지는 [concept_sr_free_colony]를 선언합니다. 완전한 식민지에서는 대신 그곳의 우리 해병대가 식민지를 붙들어 둘 수 있습니다. 식민지를 붙들어 두려면 인구 #v 100,000#!명마다 1개 대대가 필요합니다. 달, 수성, 금성, 화성, 타이탄에서는 그 천체의 모든 우리 식민지에 있는 해병대가 함께, 그곳의 #v 100#!에 이른 우리 식민지를 모두 붙들어 둡니다. 매달 해병대는 식민지의 항목 합계가 #v 1#!을 넘는 1포인트마다 #v 0.5#!개 대대를 잃습니다. 이 값은 #v 100#!에서 가라앉는 양입니다. 예를 들어 #v 120#!에서 균형을 이룰 식민지는 약 10개월마다 1개 대대를 소모합니다. 해병대가 부족해지면 식민지는 함께 붙들려 있던 모든 식민지와 더불어 독립을 선언합니다. 이런 식으로 식민지를 붙들고 있는 동안에는 식민지 수탈에 반대하는 이해 집단의 찬성이 낮아집니다. 대대를 하나 잃을 때마다 그들 사이에서 급진파가 늘어납니다."
+  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\n• #v -0.15#! for each staffed level of its Administration.\\n• #v +0.2#! for ten years after we destroy a colony.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon and Mars, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
+  "ko": "식민지가 스스로 일을 꾸려 가는 정도로, #v 0#!에서 #v 100#!까지입니다. 매달 식민지의 자율성은 다음 항목에 따라 변합니다:\\n• 인구 10,000명마다 #v +0.05#!.\\n• 우리 추진기로 지구에서 가는 데 걸리는 1개월마다 #v +0.01#!, 최대 #v +0.5#!.\\n• 1년 동안 정착민이나 모듈이 오지 않으면 #v +0.25#!.\\n• 우리가 전쟁 중이면 #v +0.25#!.\\n• 주둔군이 있으면 #v +0.2#!.\\n• 본국이 끌어당기는 힘으로 #v -0.25#!.\\n• 정관이 있으면 #v -0.4#!.\\n• 행정 시설의 인력이 배치된 레벨마다 #v -0.15#!.\\n• 우리가 식민지를 파괴한 뒤 10년 동안 #v +0.2#!.\\n우리를 겨냥한 비밀 공작은 두 항목을 더할 수 있습니다. 모든 식민지에서의 외부 선동과, 공작이 노린 식민지에서의 파괴 공작입니다. 식민지에 마우스를 올리면 둘 다 보이지만, 누가 벌이는지는 알 수 없습니다.\\n자율성은 저절로 가라앉기도 합니다. 매달 자율성의 #v 1%#!가 빠집니다. 따라서 자율성은 항목 합계의 #v 100#!배에서 균형을 이룹니다. 인구가 #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!명 미만인 식민지에는 이 항목들이 적용되지 않습니다. 자율성은 가라앉기만 하며, 식민지는 아무것도 요구하지 않습니다. 자율성에는 쓸모도 있습니다. 식민지는 스스로 모듈을 건설하며, 자율성과 인구가 많을수록 더 빨리 건설합니다. 자율성이 #v 50#!에 이르면 식민지는 자치를 요구합니다. 정관, 주둔군, 또는 독립 중 하나입니다. 정관은 식민지 화면에서 취소할 수 있습니다. 그러면 해당 식민지는 #v 99#!가 되고, 다른 모든 식민지는 #v 10#!씩 오릅니다. 자율성이 #v 100#!에 이르면 식민지는 [concept_sr_free_colony]를 선언합니다. 완전한 식민지에서는 대신 그곳의 우리 해병대가 식민지를 붙들어 둘 수 있습니다. 식민지를 붙들어 두려면 인구 #v 100,000#!명마다 1개 대대가 필요합니다. 달과 화성에서는 그 천체의 모든 우리 식민지에 있는 해병대가 함께, 그곳의 #v 100#!에 이른 우리 식민지를 모두 붙들어 둡니다. 매달 해병대는 식민지의 항목 합계가 #v 1#!을 넘는 1포인트마다 #v 0.5#!개 대대를 잃습니다. 이 값은 #v 100#!에서 가라앉는 양입니다. 예를 들어 #v 120#!에서 균형을 이룰 식민지는 약 10개월마다 1개 대대를 소모합니다. 해병대가 부족해지면 식민지는 함께 붙들려 있던 모든 식민지와 더불어 독립을 선언합니다. 이런 식으로 식민지를 붙들고 있는 동안에는 식민지 수탈에 반대하는 이해 집단의 찬성이 낮아집니다. 대대를 하나 잃을 때마다 그들 사이에서 급진파가 늘어납니다."
  },
  "concept_sr_colony_fleet_desc": {
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
@@ -4120,8 +4120,8 @@
   "ko": "주둔군"
  },
  "concept_sr_garrison_desc": {
-  "en": "A garrison is a force of marines landed at a colony to answer its demand for self-government. A colony makes the demand when its [concept_sr_colony_autonomy] reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!.\\n\\nA garrison works as follows:\\n• The garrison is #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! battalions of [concept_sr_marines], landed at the colony within #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! months. On the Moon, Mercury, Venus, Mars and Titan, our marines at any of our colonies there count.\\n• The garrison lowers the colony's autonomy by #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! and stays ten years.\\n• While the garrison stands, the colony's autonomy rises by #v 0.2#! a month.",
-  "ko": "주둔군은 식민지의 자치 요구에 대응하여 그곳에 상륙시킨 해병 병력입니다. 식민지는 [concept_sr_colony_autonomy]이 #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!에 이르면 자치를 요구합니다.\\n\\n주둔군은 다음과 같이 작동합니다:\\n• 주둔군은 [concept_sr_marines] #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!개 대대이며, #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#!개월 안에 식민지에 상륙시켜야 합니다. 달, 수성, 금성, 화성, 타이탄에서는 그곳의 어느 우리 식민지에 있는 해병대든 포함됩니다.\\n• 주둔군은 식민지의 자율성을 #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#!만큼 낮추며 10년간 머뭅니다.\\n• 주둔군이 있는 동안 식민지의 자율성은 매달 #v 0.2#!씩 오릅니다."
+  "en": "A garrison is a force of marines landed at a colony to answer its demand for self-government. A colony makes the demand when its [concept_sr_colony_autonomy] reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!.\\n\\nA garrison works as follows:\\n• The garrison is #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! battalions of [concept_sr_marines], landed at the colony within #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! months. On the Moon and Mars, our marines at any of our colonies there count.\\n• The garrison lowers the colony's autonomy by #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! and stays ten years.\\n• While the garrison stands, the colony's autonomy rises by #v 0.2#! a month.",
+  "ko": "주둔군은 식민지의 자치 요구에 대응하여 그곳에 상륙시킨 해병 병력입니다. 식민지는 [concept_sr_colony_autonomy]이 #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!에 이르면 자치를 요구합니다.\\n\\n주둔군은 다음과 같이 작동합니다:\\n• 주둔군은 [concept_sr_marines] #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!개 대대이며, #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#!개월 안에 식민지에 상륙시켜야 합니다. 달과 화성에서는 그곳의 어느 우리 식민지에 있는 해병대든 포함됩니다.\\n• 주둔군은 식민지의 자율성을 #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#!만큼 낮추며 10년간 머뭅니다.\\n• 주둔군이 있는 동안 식민지의 자율성은 매달 #v 0.2#!씩 오릅니다."
  },
  "concept_sr_ground_type_desc": {
   "en": "Which goods a site's ground holds for $building_space_mine$s. A mine level on it makes more of some goods and less of others than the same level on $sr_ground_mixed$ ground. The site's [concept_sr_base_grade] then scales all of it. At base prices every type earns the same a level. Therefore, which type is best depends on which goods are expensive. What each type is rich and poor in:\\n#b $sr_ground_mixed$#!: the $sr_site_name_near_earth$, every good as the production method lists it.\\n#b $sr_ground_metallic$#!: rich in $gold$, $iron$ and $copper$. Poor in $sulfur$ and $glass$.\\n#b $sr_ground_rocky$#!: rich in $iron$ and $glass$. Poor in $gold$.\\n#b $sr_ground_carbonaceous$#!: rich in $sulfur$ and $glass$. Poor in $gold$.\\n#b $sr_ground_sulfurous$#!: very rich in $sulfur$. Poor in $gold$.\\n#b $sr_ground_hydrocarbon$#!: very rich in $glass$ and rich in $sulfur$. Poor in every metal.\\n#b $sr_ground_icy$#!: fairly rich in $sulfur$ and $glass$. Poor in $gold$.\\nAmong sites of one type, the better grade makes more of every good. It therefore earns more a level whenever the type makes money. Levels past all of our room count as $sr_ground_mixed$. Each site's hover in Solar System gives its type's figures.",
@@ -4144,8 +4144,8 @@
   "ko": "해병대"
  },
  "concept_sr_marines_desc": {
-  "en": "Marines are battalions of #v 1,000#! $spacers$ each. Fleets carry them, colonies defend with them, and they answer a colony's demand for self-government.\\n\\nFleets carry battalions as follows:\\n• Assault carriers hold #v 2#! battalions for each point of strength.\\n• Rapid response hulls hold #v 1#! for every #v 10#! points.\\n• A fleet fills up with marines at Earth, as far as our [concept_sr_space_personnel] allow.\\n\\nWhen a country is short of personnel, its marines count only at the share it can [Concept('concept_sr_crew','crew')].\\n\\nWhen landed at a colony of ours, marines defend it. On the Moon, Mercury, Venus, Mars and Titan, they defend every colony of ours on that world. Once a colony's [concept_sr_integrity] is gone, an enemy can seize it with more than 1.5 times the marines landed at the colony and its militia together. The militia is a battalion for every 20,000 people, at least one. The assault kills enemy marines equal to half that total, and every marine of ours is lost with the colony. A fleet closing in with more than 1.5 times an occupier's marines frees the colony.\\n\\nEach side's marines count #v 5%#! more for every staffed level of its colonies' Training Grounds, at most #v +25%#!. As a result, trained marines need fewer battalions to take or hold a colony, and fewer of them die taking it.\\n\\nMarines also form a colony's [concept_sr_garrison], which answers its demand for self-government. A colony at #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! autonomy can be held by force instead of going free. Holding it takes a battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of its people. On the Moon, Mercury, Venus, Mars and Titan, the count covers the people of every colony of ours held on that world, and our marines anywhere on the world hold them together.",
-  "ko": "해병대는 각각 $spacers$ #v 1,000#!명으로 이루어진 대대입니다. 함대가 수송하고, 식민지는 이들로 방어하며, 식민지의 자치 요구에도 대응합니다.\\n\\n함대는 다음과 같이 대대를 수송합니다:\\n• 강습 모함은 전력 1포인트마다 #v 2#!개 대대를 태웁니다.\\n• 신속 대응 선체는 #v 10#!포인트마다 #v 1#!개 대대를 태웁니다.\\n• 함대는 우리 [concept_sr_space_personnel]이 허용하는 만큼 지구에서 해병대를 채웁니다.\\n\\n국가의 병력이 모자라면 해병대는 [Concept('concept_sr_crew','충원')]할 수 있는 비율만큼만 계산됩니다.\\n\\n우리 식민지에 상륙한 해병대는 그곳을 방어합니다. 달, 수성, 금성, 화성, 타이탄에서는 그 천체의 모든 우리 식민지를 방어합니다. 식민지의 [concept_sr_integrity]가 사라지면, 적은 식민지에 상륙한 해병대와 민병대를 합친 수의 1.5배를 넘는 해병대로 점령할 수 있습니다. 민병대는 인구 20,000명마다 1개 대대이며, 최소 1개입니다. 강습 과정에서 그 합계의 절반에 해당하는 적 해병이 전사하며, 우리 해병은 식민지와 함께 모두 잃습니다. 점령군 해병대의 1.5배를 넘는 해병대를 거느리고 접근하는 함대는 식민지를 해방합니다.\\n\\n각 진영의 해병대는 소속 식민지의 훈련장 중 인력이 배치된 레벨마다 #v 5%#!씩 더 강하게 계산되며, 최대 #v +25%#!입니다. 따라서 훈련된 해병대는 식민지를 점령하거나 지키는 데 더 적은 대대가 필요하고, 점령 중 전사자도 적습니다.\\n\\n해병대는 식민지의 자치 요구에 대응하는 [concept_sr_garrison]도 구성합니다. 자율성이 #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!에 이른 식민지는 독립하게 두는 대신 무력으로 붙들어 둘 수 있습니다. 이를 위해서는 인구 #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명마다 1개 대대가 필요합니다. 달, 수성, 금성, 화성, 타이탄에서는 그 천체에서 붙들고 있는 모든 우리 식민지의 인구를 합산하며, 그 천체 어디에 있든 우리 해병대가 함께 붙들어 둡니다."
+  "en": "Marines are battalions of #v 1,000#! $spacers$ each. Fleets carry them, colonies defend with them, and they answer a colony's demand for self-government.\\n\\nFleets carry battalions as follows:\\n• Assault carriers hold #v 2#! battalions for each point of strength.\\n• Rapid response hulls hold #v 1#! for every #v 10#! points.\\n• A fleet fills up with marines at Earth, as far as our [concept_sr_space_personnel] allow.\\n\\nWhen a country is short of personnel, its marines count only at the share it can [Concept('concept_sr_crew','crew')].\\n\\nWhen landed at a colony of ours, marines defend it. On the Moon and Mars, they defend every colony of ours on that world. Once a colony's [concept_sr_integrity] is gone, an enemy can seize it with more than 1.5 times the marines landed at the colony and its militia together. The militia is a battalion for every 20,000 people, at least one. The assault kills enemy marines equal to half that total, and every marine of ours is lost with the colony. A fleet closing in with more than 1.5 times an occupier's marines frees the colony.\\n\\nEach side's marines count #v 5%#! more for every staffed level of its colonies' Training Grounds, at most #v +25%#!. As a result, trained marines need fewer battalions to take or hold a colony, and fewer of them die taking it.\\n\\nMarines also form a colony's [concept_sr_garrison], which answers its demand for self-government. A colony at #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! autonomy can be held by force instead of going free. Holding it takes a battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of its people. On the Moon and Mars, the count covers the people of every colony of ours held on that world, and our marines anywhere on the world hold them together.",
+  "ko": "해병대는 각각 $spacers$ #v 1,000#!명으로 이루어진 대대입니다. 함대가 수송하고, 식민지는 이들로 방어하며, 식민지의 자치 요구에도 대응합니다.\\n\\n함대는 다음과 같이 대대를 수송합니다:\\n• 강습 모함은 전력 1포인트마다 #v 2#!개 대대를 태웁니다.\\n• 신속 대응 선체는 #v 10#!포인트마다 #v 1#!개 대대를 태웁니다.\\n• 함대는 우리 [concept_sr_space_personnel]이 허용하는 만큼 지구에서 해병대를 채웁니다.\\n\\n국가의 병력이 모자라면 해병대는 [Concept('concept_sr_crew','충원')]할 수 있는 비율만큼만 계산됩니다.\\n\\n우리 식민지에 상륙한 해병대는 그곳을 방어합니다. 달과 화성에서는 그 천체의 모든 우리 식민지를 방어합니다. 식민지의 [concept_sr_integrity]가 사라지면, 적은 식민지에 상륙한 해병대와 민병대를 합친 수의 1.5배를 넘는 해병대로 점령할 수 있습니다. 민병대는 인구 20,000명마다 1개 대대이며, 최소 1개입니다. 강습 과정에서 그 합계의 절반에 해당하는 적 해병이 전사하며, 우리 해병은 식민지와 함께 모두 잃습니다. 점령군 해병대의 1.5배를 넘는 해병대를 거느리고 접근하는 함대는 식민지를 해방합니다.\\n\\n각 진영의 해병대는 소속 식민지의 훈련장 중 인력이 배치된 레벨마다 #v 5%#!씩 더 강하게 계산되며, 최대 #v +25%#!입니다. 따라서 훈련된 해병대는 식민지를 점령하거나 지키는 데 더 적은 대대가 필요하고, 점령 중 전사자도 적습니다.\\n\\n해병대는 식민지의 자치 요구에 대응하는 [concept_sr_garrison]도 구성합니다. 자율성이 #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!에 이른 식민지는 독립하게 두는 대신 무력으로 붙들어 둘 수 있습니다. 이를 위해서는 인구 #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명마다 1개 대대가 필요합니다. 달과 화성에서는 그 천체에서 붙들고 있는 모든 우리 식민지의 인구를 합산하며, 그 천체 어디에 있든 우리 해병대가 함께 붙들어 둡니다."
  },
  "concept_sr_module": {
   "en": "Colony Module",
@@ -4156,8 +4156,8 @@
   "ko": "모듈은 식민지의 설비 하나입니다. 우주 계획의 모듈 제작 생산 방식은 대기열 순서대로 모듈당 #v 100#!포인트를 들여 모듈을 만듭니다. 각 모듈은 부지의 [concept_sr_launch_window]에 지구에서 수송되며, 달에는 즉시 보냅니다. 우리 궤도 조선소의 [concept_sr_yard_reach]에 있는 부지는 대신 현지에서 모듈을 건조받습니다. 모듈은 도착할 때 부지를 보유한 국가에 설치됩니다.\\n\\n식민지는 인구가 [concept_sr_crew]을 댈 수 있는 만큼 모듈을 받습니다. 거주 모듈을 제외한 모든 모듈에는 승무원이 필요하며, 승무원이 모자란 식민지는 승무원이 필요한 모듈을 온전한 효율에 못 미치게 가동합니다.\\n\\n거주 모듈은 식민지 인구가 살 공간을 마련합니다:\\n• 거주 모듈 하나마다 식민지 초기 공간의 절반을 더합니다. 초기 공간은 모듈을 설치하기 전 식민지의 수용 공간입니다.\\n• $nuclear_thermal_propulsion$, $orbital_manufacturing$, $advanced_nanofabrication$, $space_colonization$, $molecular_assemblers$ 기술은 각각 모든 거주 모듈에 초기 공간의 #v 10%#!를 더합니다.\\n• $space_colonization$, $terraforming$ 기술은 각각 초기 공간을 #v 50%#! 늘리므로, 둘 다 있으면 두 배가 됩니다.\\n• 천체의 크기에 따라 식민지의 거주 모듈은 #v 1#!~#v 4#!개로 제한됩니다. 제한을 넘으면 거주 모듈마다 직전보다 #v 100#!포인트가 더 들며, 모듈 비축분이 그 값을 담을 수 있는 한 지을 수 있습니다.\\n\\n각 시설은 인력이 배치된 레벨마다 보너스를 줍니다. 시설에는 채굴 단지, 궤도 조선소, 연구 기지, 문화 센터, 외계 휴양지, 비밀 수용소, 훈련장, 핵 지휘소, 재료 주조소, 행정청이 있습니다. 일부는 보너스 외의 기능도 합니다:\\n• 채굴 단지는 외계 광산 부지를 늘립니다.\\n• 외계 휴양지는 휴양 식민지의 자리를 늘립니다.\\n• 궤도 조선소는 모듈 제작 포인트와 선단 전력을 더하고, 관할 범위 안 식민지의 모듈을 건조합니다.\\n• 행정청은 자율성을 낮추며, 인력이 배치된 레벨마다 권위 #v 25#!가 듭니다.\\n\\n우주공항과 방어 시설은 [concept_sr_space_fleet]를 지원하고 상대합니다. 따라서 완전한 식민지에서만 작동합니다."
  },
  "concept_sr_planetary_population_desc": {
-  "en": "Planetary population is our people on one world, the Moon, Mercury, Venus, Mars or Titan. The count covers the people of every colony of ours on that world, except a colony that another country occupies.\\n\\nOur [concept_sr_marines] at any of these colonies defend all of them. They also count toward the [concept_sr_garrison] of any colony there. When a colony there reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines can hold it by force instead of going free. One battalion holds #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people. Therefore, holding every colony on the world needs one battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of this population.",
-  "ko": "행성 인구는 한 천체, 즉 달, 수성, 금성, 화성 또는 타이탄에 있는 우리 국민입니다. 다른 국가가 점령한 식민지를 제외하고, 그 천체의 모든 우리 식민지 인구를 합산합니다.\\n\\n이 식민지 중 어느 곳에 있든 우리 [concept_sr_marines]는 모든 식민지를 방어합니다. 그곳 어느 식민지의 [concept_sr_garrison]에도 포함됩니다. 그곳의 식민지가 [concept_sr_colony_autonomy] #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!에 이르면, 독립하게 두는 대신 해병대가 무력으로 붙들어 둘 수 있습니다. 1개 대대는 #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명을 붙들어 둡니다. 따라서 그 천체의 모든 식민지를 붙들어 두려면 이 인구 #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명마다 1개 대대가 필요합니다."
+  "en": "Planetary population is our people on one world, the Moon or Mars. The count covers the people of every colony of ours on that world, except a colony that another country occupies.\\n\\nOur [concept_sr_marines] at any of these colonies defend all of them. They also count toward the [concept_sr_garrison] of any colony there. When a colony there reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines can hold it by force instead of going free. One battalion holds #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people. Therefore, holding every colony on the world needs one battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of this population.",
+  "ko": "행성 인구는 한 천체, 즉 달이나 화성에 있는 우리 국민입니다. 다른 국가가 점령한 식민지를 제외하고, 그 천체의 모든 우리 식민지 인구를 합산합니다.\\n\\n이 식민지 중 어느 곳에 있든 우리 [concept_sr_marines]는 모든 식민지를 방어합니다. 그곳 어느 식민지의 [concept_sr_garrison]에도 포함됩니다. 그곳의 식민지가 [concept_sr_colony_autonomy] #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!에 이르면, 독립하게 두는 대신 해병대가 무력으로 붙들어 둘 수 있습니다. 1개 대대는 #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명을 붙들어 둡니다. 따라서 그 천체의 모든 식민지를 붙들어 두려면 이 인구 #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명마다 1개 대대가 필요합니다."
  },
  "concept_sr_propellant_depots_desc": {
   "en": "Propellant depots are fuel stores that let the Space Program launch outside a [concept_sr_launch_window]. Depots work as follows:\\n• A launch outside the window costs a premium of progress for the extra propellant.\\n• #bold $asteroid_mining$#! gives us depots, as does a #bold $sr_colony_shackleton_depot$#! of our own.\\n• #bold $nuclear_thermal_propulsion$#! makes the premium smaller.\\n\\nThe program launches early only when the premium delays later colonies by no more months than the launch saves. An Ambitious [concept_sr_approach] accepts twice the delay. A Safe approach never launches early. A By Hand load pays no premium.",
@@ -4208,8 +4208,8 @@
   "ko": "완전한 식민지에서 우리 [concept_sr_space_fleet]의 승무원이 되고, [concept_sr_marines]로 싸우며, 식민지의 군사 및 비밀 모듈에 배치되는 $spacers_no_icon$입니다. $building_space_forces_base$의 인력이 배치된 레벨마다($cislunar_infrastructure$(은)는 첫 모듈을 제작하는 기술입니다) #v 1,000#!명을 훈련합니다. 복무 중 필요한 인원:\\n• 선단 전력 1포인트: #v 100#!명, $artificial_intelligence$ 기술이 있으면 #v 50#!명\\n• 승선 중이거나 주둔 중인 해병 1개 대대: #v 1,000#!명\\n• 우리가 보유한 식민지의 우주공항, 방어 시설, 비밀 수용소, 훈련장, 핵 지휘소 1레벨: 승무원과 별도로 #v 1,000#!명\\n병력이 모자라면 복무 중인 모든 것이 충원 가능한 비율만큼만 작동합니다. 지상 예비대는 발사 전까지 인원이 필요 없으며, 발사는 남는 인원만 데려갑니다."
  },
  "concept_sr_yard_reach_desc": {
-  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
-  "ko": "궤도 조선소가 [concept_sr_module]을 건조해 주는 식민지, 즉 조선소와 같은 곳에 있는 모든 우리 식민지입니다. 이런 모듈은 지구에서와 같은 포인트가 들지만, 수송 자리, 발사 시간대, 발사가 필요 없습니다. 부지가 여럿인 곳:\\n#bold 달:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$, $sr_site_name_imbrium$\\n#bold 화성:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$, $sr_site_name_arcadia_planitia$\\n#bold 수성:#! $sr_site_name_mercury$, $sr_site_name_caloris$, $sr_site_name_rachmaninoff$\\n#bold 금성:#! $sr_site_name_venus$, $sr_site_name_maat_mons$, $sr_site_name_maxwell_montes$\\n#bold 목성의 위성:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$, $sr_site_name_amalthea$\\n#bold 토성의 위성:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$, $sr_site_name_kraken_mare$\\n#bold 천왕성의 위성:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$, $sr_site_name_ariel$\\n#bold 해왕성의 위성:#! $sr_site_name_triton$, $sr_site_name_proteus$\\n그 밖의 부지는 각각 독립된 곳입니다. 각 소행성과 카이퍼 대의 각 천체가 그렇습니다. 조선소와 식민지는 모두 우리 것이어야 하며, 어느 쪽도 봉쇄되거나 점령되지 않아야 합니다.\\n\\n행성의 위성들을 아우를 수 있는 것은 조선소뿐입니다. 달, 수성, 금성, 화성 또는 타이탄의 우리 식민지 한 곳에 있는 방어 시설과 [concept_sr_marines]는 그곳의 모든 우리 식민지를 방어하지만, 목성, 토성, 천왕성, 해왕성의 각 위성은 자체 병력만으로 방어합니다."
+  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ and $sr_site_name_iapetus$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid, Venus, Mercury and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, or on Mars, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
+  "ko": "궤도 조선소가 [concept_sr_module]을 건조해 주는 식민지, 즉 조선소와 같은 곳에 있는 모든 우리 식민지입니다. 이런 모듈은 지구에서와 같은 포인트가 들지만, 수송 자리, 발사 시간대, 발사가 필요 없습니다. 부지가 여럿인 곳:\\n#bold 달:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$, $sr_site_name_imbrium$\\n#bold 화성:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$, $sr_site_name_arcadia_planitia$\\n#bold 목성의 위성:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$, $sr_site_name_amalthea$\\n#bold 토성의 위성:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$\\n#bold 천왕성의 위성:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$, $sr_site_name_ariel$\\n#bold 해왕성의 위성:#! $sr_site_name_triton$, $sr_site_name_proteus$\\n그 밖의 부지는 각각 독립된 곳입니다. 각 소행성, 금성, 수성, 카이퍼 대의 각 천체가 그렇습니다. 조선소와 식민지는 모두 우리 것이어야 하며, 어느 쪽도 봉쇄되거나 점령되지 않아야 합니다.\\n\\n행성의 위성들을 아우를 수 있는 것은 조선소뿐입니다. 달이나 화성의 우리 식민지 한 곳에 있는 방어 시설과 [concept_sr_marines]는 그곳의 모든 우리 식민지를 방어하지만, 목성, 토성, 천왕성, 해왕성의 각 위성은 자체 병력만으로 방어합니다."
  },
  "concept_st_res_active_rate_desc": {
   "en": "What the Strategic Reserve Hub actually trades on the market in a week: the [concept_st_res_rate_setting] plus the week's decay, which the hub replaces, so a rate of 0 still buys enough to hold a stockpile steady. Capped by the [concept_st_res_flow_cap] and scaled by the hub's [concept_throughput] modifiers.",
@@ -4287,13 +4287,25 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "ko": "정적 추계는 예측이 아니라 현재 경제를 기준으로 한 세수 추정치입니다. 예산의 각 항목에 대한 현재 수입에, 기존 법과 초안이 해당 월에 정한 세율과 경제 현황 시점에 적용되던 세율의 비를 곱합니다. 이 추계는 인구층, 임금, 가격, 구매량이 그대로라고 가정합니다.\\n\\n수입은 법이 세금을 걷는 곳에서 계산합니다. 세금의 일부는 가격과 임금을 통해 전가될 수 있습니다.\\n\\n추계에는 다음과 같은 한계가 있습니다:\\n• 과세 상품과 농업 감면은 제외합니다.\\n• 그 밖의 징수 변화 요인은 변하지 않는다고 봅니다.\\n• 같은 예산 항목이 세법 밖의 세금도 걷으면, 세법의 세금과 함께 비례 조정합니다.\\n\\n농촌 과세 평가와 인두세는 인두세 항목을 함께 씁니다. 둘 다 걷는 동안 인두세 항목은 둘 사이의 어떤 배분으로도 가능한 범위를 보여 줍니다. 같은 이유로, 농촌 과세 평가나 인두세를 도입하거나 폐지하면 다른 쪽의 납세자 일부가 옮겨갑니다. 새 세율이 발효된 뒤 며칠간은 수입에 반영이 늦을 수 있습니다."
  },
+ "concept_te_army_coup_desc": {
+  "en": "An army coup is a [concept_coup] that the army starts for a reason of its own. The base game's rules decide who can start one and how it goes: a commander needs a loyalty below 25 and enough [concept_coup_strength] against the country's [concept_coup_resistance].\\n\\nThe army has a reason when:\\n• The country lost a war in the last 5 years, unless it has a [concept_te_new_government]\\n• A revolution is halfway to breaking out\\n• The army has fought a rebellion for 2 years\\n• The country is in default\\n• A foreign Regime Change operation in the country is fully operational\\n\\nEach reason gives such a commander a chance of 5% a month to move, up to 15%. A country is safe for 5 years after a coup ends.",
+  "ko": "군부 쿠데타는 군부가 자체적인 이유로 일으키는 [concept_coup]입니다. 누가 일으킬 수 있고 어떻게 진행되는지는 기본 게임의 규칙에 따릅니다. 지휘관의 충성도가 25 미만이어야 하며, 국가의 [concept_coup_resistance]에 맞설 만큼 충분한 [concept_coup_strength]이 필요합니다.\\n\\n다음의 경우 군부에 명분이 생깁니다:\\n• 최근 5년 이내에 전쟁에서 패배함 ([concept_te_new_government]인 경우 제외)\\n• 혁명의 발발이 절반까지 진행됨\\n• 군대가 2년 동안 반란군과 싸움\\n• 국가가 채무불이행 상태임\\n• 해당 국가에서 외국의 정권 교체 작전이 완전히 가동 중임\\n\\n각 명분은 그러한 지휘관이 매달 5%, 최대 15%의 확률로 움직이게 합니다. 쿠데타가 끝난 뒤 5년 동안 국가는 안전합니다."
+ },
+ "concept_te_aw_campaign_desc": {
+  "en": "A Bombing Campaign sends a country's aircraft over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach, one for each step of effort. A raid does more damage the more bombers get through, and less to a very populous state. The enemy's aircraft, Radar and Military Bases stop bombers. A Missile Defense System halves the damage in its state.\\n\\nBombers reach a state that borders our side's land, and every state in a [concept_strategic_region] where our side holds land. A raid does 70% of its damage in the other states of a bordering region. States farther away need $jet_engine_technology$.\\n\\nAn $building_air_base$ serves the raids. Aircraft without one fly at half strength. Each month, lost aircraft kill soldiers and officers in the states with a base.\\n\\nDamage repairs itself by 10% a month, or 20% in peace. Better targeting technology makes raids hit harder and kill fewer civilians.",
+  "ko": "폭격 작전은 국가의 항공기를 전선 너머로 보내, 전쟁 중인 적의 주를 공격합니다.\\n\\n공습은 한 달에 한 번 이루어집니다. 사정권 안에서 가장 가치 있는 주를 투입 강도 1단계마다 하나씩 타격합니다. 방어를 뚫는 폭격기가 많을수록 공습의 피해가 크고, 인구가 매우 많은 주에는 피해가 적습니다. 적의 항공기, 레이더, 군사 기지는 폭격기를 저지합니다. 미사일 방어 체계는 해당 주의 피해를 절반으로 줄입니다.\\n\\n폭격기는 우리 편의 영토와 국경을 맞댄 주와, 우리 편이 영토를 가진 [concept_strategic_region]의 모든 주에 도달합니다. 인접한 지역의 다른 주에서는 공습이 70%의 피해를 줍니다. 더 먼 주에 도달하려면 $jet_engine_technology$이 필요합니다.\\n\\n$building_air_base$가 공습을 지원합니다. 기지가 없는 항공기는 절반의 전력으로 비행합니다. 매달 항공기가 손실되면 기지가 있는 주의 군인과 장교가 목숨을 잃습니다.\\n\\n피해는 매달 10%씩, 평시에는 20%씩 저절로 복구됩니다. 조준 기술이 발전할수록 공습의 타격은 커지고 민간인 사망은 줄어듭니다."
+ },
+ "concept_te_aw_strength_desc": {
+  "en": "Air Strength measures how many aircraft a country's armies have, and how modern they are.\\n\\nA battalion of $combat_unit_type_bomber_aircraft$ counts 1. Later aircraft count for more, in proportion to their [concept_offense].",
+  "ko": "항공 전력은 국가의 군대가 보유한 항공기의 수와 그 현대화 정도를 나타냅니다.\\n\\n$combat_unit_type_bomber_aircraft$ 대대 하나는 1로 계산합니다. 이후의 항공기는 [concept_offense]에 비례해 더 크게 계산합니다."
+ },
  "concept_te_backing_army_desc": {
-  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
-  "ko": "군부의 지지는 지휘관 가운데 얼마나 많은 이가 지도자를 위해 병력을 움직일지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!를 향해 움직입니다. 이 수치는 지휘관들의 평균 충성도 #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!에서 시작해 다음을 더합니다:\\n• 지휘관 출신 지도자: +10\\n• 최근 3년 이내의 공개 재판: +10\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 기관 전체 숙청: +15\\n• 군부를 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5\\n\\n50을 넘는 20포인트마다 쿠데타 저항력이 1 증가하고, 50에 못 미치는 20포인트마다 1 감소합니다."
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "ko": "군부의 지지는 지휘관 가운데 얼마나 많은 이가 지도자를 위해 병력을 움직일지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!를 향해 움직입니다. 이 수치는 지휘관들의 평균 충성도 #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!에서 시작해 다음을 더합니다:\\n• 지휘관 출신 지도자: +10\\n• 최근 3년 이내의 공개 재판: +10\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 그 외에, 최근 3년 이내에 얻은 인구보다 잃은 인구가 많은 정전 협정: -10\\n• 기관 전체 숙청: +15\\n• 군부를 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5\\n\\n50을 넘는 20포인트마다 쿠데타 저항력이 1 증가하고, 50에 못 미치는 20포인트마다 1 감소합니다."
  },
  "concept_te_backing_party_desc": {
-  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
-  "ko": "당내 지지는 지도자 자리를 둘러싼 싸움에서 얼마나 많은 당 간부가 지도자의 편에 설지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!를 향해 움직입니다. 이 수치는 45에서 시작해 다음을 더합니다:\\n• [concept_legitimacy]: 50을 기준으로 최대 ±10\\n• 지도자의 인기: 최대 ±10\\n• 재임 기간: 1년마다 1, 최대 15\\n• 집단 지도: +10\\n• 동원된 당 대회: +10\\n• 개방된 당 대회: -5\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 기관 전체 숙청: +15\\n• 당을 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5"
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ko": "당내 지지는 지도자 자리를 둘러싼 싸움에서 얼마나 많은 당 간부가 지도자의 편에 설지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!를 향해 움직입니다. 이 수치는 45에서 시작해 다음을 더합니다:\\n• [concept_legitimacy]: 50을 기준으로 최대 ±10\\n• 지도자의 인기: 최대 ±10\\n• 재임 기간: 1년마다 1, 최대 15\\n• 집단 지도: +10\\n• 동원된 당 대회: +10\\n• 개방된 당 대회: -5\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 그 외에, 최근 3년 이내에 얻은 인구보다 잃은 인구가 많은 정전 협정: -10\\n• 기관 전체 숙청: +15\\n• 당을 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5"
  },
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
@@ -4308,8 +4320,8 @@
   "ko": "건설 대기열은 매주 대기 중인 레벨마다 최대 1주치의 진척도까지만 사용할 수 있습니다. 정부의 구매와 민간 투자자의 구매는 각자 대기열의 수치를 한도로 하므로, 그 이상 사도 추가 비용이 들지 않으며, 건설이 일시 정지된 동안에는 아무것도 사지 않습니다."
  },
  "concept_te_ct_cause_desc": {
-  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country.",
-  "ko": "대의란 극단주의 집단이 싸우는 정치 노선입니다. 혁명 좌파, 급진 우파, 민족주의, 호전적 종교 또는 단일 쟁점이 있습니다. [concept_te_ct_cell]은 그 국가에서 지하에 숨었거나 무장한 조직이 있는 대의 중 하나를 위해 싸웁니다."
+  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country, or a militant one with [concept_te_ct_network].",
+  "ko": "대의란 극단주의 집단이 싸우는 정치 노선입니다. 혁명 좌파, 급진 우파, 민족주의, 호전적 종교 또는 단일 쟁점이 있습니다. [concept_te_ct_cell]은 그 국가에서 지하에 숨었거나 무장한 조직이 있는 대의, 또는 [concept_te_ct_network]를 갖춘 호전적 대의 중 하나를 위해 싸웁니다."
  },
  "concept_te_ct_cell_desc": {
   "en": "A cell is a small group of extremists that no organization controls. Cells appear in a country where an organization is in hiding or armed. They also appear where a militant organization has [concept_te_ct_network].\\n\\nThe chance that a cell attempts an attack in a month is 0.12% for each point of [concept_te_ct_threat]. The state may foil the attempt ([concept_te_ct_foil]). Otherwise the attack strikes one of the incorporated states and is minor, serious or major.",
@@ -4356,24 +4368,24 @@
   "ko": "능력은 국가의 가장 앞선 AI 시스템이 할 수 있는 일의 수준을 0에서 100까지로 나타냅니다.\\n\\n능력은 매달 오릅니다. 다음 경우에 더 빨리 오릅니다:\\n• 속도를 우선하는 방침\\n• 가장 많이 보유한 국가에 비해 더 많은 $building_software_industry$ 레벨\\n• 보고 배울 선도국의 존재\\n• 능력이 더 높은 국가에 대한 산업 스파이 활동\\n\\n국가가 $artificial_intelligence$을 연구하기 전까지 한도는 40입니다."
  },
  "concept_te_fai_control_desc": {
-  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It can be at most 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
-  "ko": "통제는 국가가 가장 앞선 AI 시스템을 얼마나 잘 이해하고 멈출 수 있는지를 0에서 100까지로 나타냅니다.\\n\\n통제는 매달 오르며, 시스템의 능력이 높아지면 더 빨리 오릅니다. 아직 만들지 않은 시스템을 통제하는 법은 누구도 배울 수 없으므로, [concept_te_fai_capability]보다 최대 5까지만 높을 수 있습니다."
+  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It stops rising once it is 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
+  "ko": "통제는 국가가 가장 앞선 AI 시스템을 얼마나 잘 이해하고 멈출 수 있는지를 0에서 100까지로 나타냅니다.\\n\\n통제는 매달 오르며, 시스템의 능력이 높아지면 더 빨리 오릅니다. 아직 만들지 않은 시스템을 통제하는 법은 누구도 배울 수 없으므로, [concept_te_fai_capability]보다 5 높아지면 더는 오르지 않습니다."
  },
  "concept_te_fai_control_gap_desc": {
-  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
-  "ko": "통제 격차는 국가의 AI [concept_te_fai_capability]에서 [concept_te_fai_control]를 뺀 값입니다.\\n\\n• 10 미만, 통제됨: 위험 없음\\n• 10부터, 긴장: 대중의 경계심 증가\\n• 30부터, 통제 이탈: 대중의 경계심 급증\\n• 45부터, 위급: 국가가 고도 능력 시스템의 통제권을 잃을 수 있음"
+  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
+  "ko": "통제 격차는 국가의 AI [concept_te_fai_capability]에서 [concept_te_fai_control]를 뺀 값입니다.\\n\\n• 10 미만, 통제됨: 위험 없음\\n• 10부터, 긴장: 시스템이 사고를 일으킬 수 있으며, 대중의 경계심이 더 느리게 감소\\n• 30부터, 통제 이탈: 국가가 $te_fai_safety_button$, $te_fai_pause_button$ 또는 $te_fai_safety_accord$ 하에 있지 않으면 대중의 경계심 증가\\n• 45부터, 위급: 국가가 고도 능력 시스템의 통제권을 잃을 수 있음"
  },
  "concept_te_hold_on_power_desc": {
-  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
-  "ko": "권력 장악은 $law_single_party_state$ 국가의 지도자가 얼마나 안전하게 자리를 지키는지를 나타냅니다. 당내 지지(40%), 군부의 지지(30%), 경찰의 지지(30%)로 이루어집니다.\\n\\n각 지지는 매달 최대 2씩, 원인들을 합산한 수치를 향해 움직입니다.\\n\\n권력 장악의 효과는 다음과 같습니다:\\n• 50을 넘는 5포인트마다 [concept_legitimacy]이 1 증가하고, 50에 못 미치는 5포인트마다 1 감소합니다.\\n• 권력 장악이 45 미만이면 [concept_te_party_rival]가 지도자에 맞서 음모를 꾸밀 수 있습니다.\\n• 선거로 통치자를 뽑는 곳에서는, 40 미만인 지도자가 더 강한 [concept_interest_group]의 지도자에게 자리를 빼앗길 수 있습니다. 해당 집단의 [concept_clout]이 1% 앞설 때마다 지도자에게 필요한 수치가 1씩 늘어나며, 최대 75까지입니다."
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 50, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of the strongest [concept_interest_group]. With 40 or more, the party keeps its leader whoever wins. A change of government never replaces the leader.",
+  "ko": "권력 장악은 $law_single_party_state$ 국가의 지도자가 얼마나 안전하게 자리를 지키는지를 나타냅니다. 당내 지지(40%), 군부의 지지(30%), 경찰의 지지(30%)로 이루어집니다.\\n\\n각 지지는 매달 최대 2씩, 원인들을 합산한 수치를 향해 움직입니다.\\n\\n권력 장악의 효과는 다음과 같습니다:\\n• 50을 넘는 5포인트마다 [concept_legitimacy]이 1 증가하고, 50에 못 미치는 5포인트마다 1 감소합니다.\\n• 권력 장악이 50 미만이면 [concept_te_party_rival]가 지도자에 맞서 음모를 꾸밀 수 있습니다.\\n• 선거로 통치자를 뽑는 곳에서는, 40 미만인 지도자가 가장 강한 [concept_interest_group]의 지도자에게 자리를 빼앗길 수 있습니다. 40 이상이면 누가 이기든 당은 지도자를 유지합니다. 정부가 바뀌어도 지도자는 바뀌지 않습니다."
  },
  "concept_te_legislature": {
   "en": "Legislature",
   "ko": "의회"
  },
  "concept_te_legislature_desc": {
-  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
-  "ko": "의회는 [Concept('concept_election','선거')]를 치르는 국가의 선출 의원 기구입니다. 의석은 선거 10일 후 [Concept('concept_interest_group','이해 집단')]에 각자의 [concept_clout]에 따라 배분되며, 다음 선거까지 그대로 유지됩니다. 의석 수는 인구의 세제곱근이며, 40석에서 750석까지입니다.\\n\\n의석을 배분할 때:\\n• 어느 정당에도 속하지 않은 집단은 절반만 얻습니다.\\n• 다수대표제에서는 가장 큰 정당의 집단이 25%를 더 얻습니다.\\n\\n법이 제정되는 동안 각 집단은 찬성이나 반대 쪽으로 기웁니다. 기우는 정도는 다음에 달려 있습니다:\\n• 그 법에 대한 견해.\\n• 여권인지 여부.\\n• 해당 집단의 [concept_approval].\\n• 소속 정당의 견해.\\n\\n의회의 성향은 의석에 따른 평균이고, 국가의 성향은 정치력에 따른 평균입니다. 의회가 국가보다 1포인트 앞설 때마다 법안의 통과 확률에 0.4%포인트가 더해지며, 최대 15입니다. 1포인트 뒤처질 때마다 그만큼 빠집니다."
+  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one, unless members cross the floor. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
+  "ko": "의회는 [Concept('concept_election','선거')]를 치르는 국가의 선출 의원 기구입니다. 의석은 선거 10일 후 [Concept('concept_interest_group','이해 집단')]에 각자의 [concept_clout]에 따라 배분되며, 의원이 당적을 옮기지 않는 한 다음 선거까지 그대로 유지됩니다. 의석 수는 인구의 세제곱근이며, 40석에서 750석까지입니다.\\n\\n의석을 배분할 때:\\n• 어느 정당에도 속하지 않은 집단은 절반만 얻습니다.\\n• 다수대표제에서는 가장 큰 정당의 집단이 25%를 더 얻습니다.\\n\\n법이 제정되는 동안 각 집단은 찬성이나 반대 쪽으로 기웁니다. 기우는 정도는 다음에 달려 있습니다:\\n• 그 법에 대한 견해.\\n• 여권인지 여부.\\n• 해당 집단의 [concept_approval].\\n• 소속 정당의 견해.\\n\\n의회의 성향은 의석에 따른 평균이고, 국가의 성향은 정치력에 따른 평균입니다. 의회가 국가보다 1포인트 앞설 때마다 법안의 통과 확률에 0.4%포인트가 더해지며, 최대 15입니다. 1포인트 뒤처질 때마다 그만큼 빠집니다."
  },
  "concept_te_lum_appeal_desc": {
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
@@ -4386,6 +4398,14 @@
  "concept_te_luminary_desc": {
   "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
   "ko": "거장은 이름을 떨친 과학자, 예술가, 스타 또는 선구자입니다. 과학자는 거주하는 국가에 $country_tech_research_speed_mult$ #P +5%#!를, 예술가는 $building_group_bg_arts_throughput_add$ #P +5%#!를 줍니다. [concept_te_world_prize]을 받으면 이 효과가 두 배가 됩니다. 스타는 $country_mass_migration_attraction_mult$ #P +3%#!와 $country_cultural_pull_mult$ #P +3%#!를 줍니다. 선구자는 [concept_prestige] #P +5%#!를 주며 이는 10년에 걸쳐 #P +1%#!까지 희미해지고, 우주비행사는 $country_space_race_progress_mult$ #P +3%#!도 줍니다.\\n\\n과학자와 예술가는 학교가 좋은 국가에 더 자주 나타납니다. 영화 스타, 가수, 운동선수는 국가가 $film$ 기술을 갖춘 뒤에 나타나며, 많은 사람이 잘사는 곳에서 더 자주 나타납니다. 운동선수는 10년 뒤 은퇴합니다. 선구자는 탐험, 비행, 유인 우주 임무 같은 위업으로 탄생합니다. 다른 국가의 [concept_te_lum_appeal]가 1년 동안 본국보다 계속 높으면 거장은 해외로 이주합니다. 한 국가에 온 지 처음 2년 동안은 떠날 움직임을 보이지 않습니다. 타임라인 확장 창의 국가 탭에는 우리 거장과 이들을 붙잡을 수 있는 방법이 나열됩니다."
+ },
+ "concept_te_new_government_desc": {
+  "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
+  "ko": "정부는 쿠데타, 혁명 또는 분리 독립으로 집권한 뒤 5년 동안 신정부입니다. 군주가 왕좌에 남는 쿠데타는 투표를 끝낸 경우에만 해당합니다. 신정부인 동안 다른 국가들은 이 정부를 인정하지 않을 수 있습니다. 아무것도 하지 않는 국가는 인정하는 것입니다.\\n\\n인정 거부마다 정부는 [concept_legitimacy]을 잃습니다:\\n• 열강: 3\\n• 강대국: 2\\n• 그 밖의 국가: 1, 모두 합쳐 3\\n\\n합계는 최대 10입니다. 휴전선으로 분단된 민족의 양쪽은 휴전선이 유지되는 한 계속 인정을 거부당할 수 있으며, 이때 정부가 신정부가 아니라면 합계는 최대 5입니다. 현재 우리 정부는 #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#!만큼 잃고 있습니다.\\n\\n인정을 거부당한 정부는 1년 뒤에 인정을 요청할 수 있습니다. 상대국이 동의하면 그 국가에 [concept_obligation]을 빚지게 됩니다."
+ },
+ "concept_te_non_alignment_desc": {
+  "en": "Non-Alignment is a country's promise to join neither superpower's camp. A non-aligned country is in no power bloc and has no alliance or defensive pact with either.\\n\\nIts standing with each superpower starts at 20, plus half of their relations. A treaty that carries aid, investment, trade or arms adds 25, however many there are. Arms sent in a war add 20.\\n\\nIts Weight follows the lower of the two standings and is full at 50. Weight is 50% lower at a Strain of 0 and for a great power. It is 25% higher with a seat in an organization of countries outside the blocs.\\n\\nThe promise raises leverage resistance. Weight brings prestige and technology spread. Giving the promise up costs prestige for 5 years, and the country can't make it again for 10.",
+  "ko": "비동맹은 어느 초강대국의 진영에도 가담하지 않겠다는 국가의 약속입니다. 비동맹국은 어떤 세력 블록에도 속하지 않으며, 어느 초강대국과도 동맹이나 방위 조약을 맺지 않습니다.\\n\\n각 초강대국에 대한 입지는 20에서 시작하며, 양국 관계도의 절반을 더합니다. 원조, 투자, 무역 또는 무기가 담긴 조약은 개수와 상관없이 25를 더합니다. 전쟁 중에 보낸 무기는 20을 더합니다.\\n\\n비중은 두 입지 중 낮은 쪽을 따르며 50에서 최대가 됩니다. 대립도가 0일 때와 열강인 경우에는 비중이 50% 낮아집니다. 블록 밖 국가들의 기구에 자리가 있으면 25% 높아집니다.\\n\\n이 약속은 위상 저항을 높입니다. 비중은 위신과 기술 전파를 가져옵니다. 약속을 포기하면 5년 동안 위신을 잃고, 10년 동안 다시 약속할 수 없습니다."
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -4780,8 +4800,8 @@
   "ko": "정치적 중립 조항은 조직을 정치에서 배제합니다. 조직은 요구나 승인을 청원하지 않고 선거 자금을 내지 않습니다. 강제 부과되면 [concept_te_pa_standing]이 안착하는 수준이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! 낮아집니다. [concept_te_pa_pv_rsv]과 함께 둘 수 없습니다.\\n\\n서약은 합의하거나 강제 부과하는 비중 1의 [concept_te_pa_pv_liability]입니다. 중간 규모 조직의 경우 유지비는 행정력 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_bur')|0]#!이며, 강제 부과 시 권위 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_auth')|0]#!(이)가 더 듭니다. 게임에서는 중립 조항으로 표시됩니다."
  },
  "concept_te_pa_pv_oversight_desc": {
-  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
-  "ko": "특별 감독은 행위자를 국가의 감시 아래 둡니다:\\n• 매년 행위자의 비밀, [Concept('concept_te_pa_cells','비밀 조직망')], [Concept('concept_te_pa_armed_wing','무장 조직')]이 발각될 가능성이 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!까지 높아집니다.\\n• 회사의 [Concept('concept_te_pa_regulator','포획된 규제 기관')] 상한이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! 낮아집니다.\\n• 조직의 비밀 조직망 상한이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! 낮아집니다.\\n\\n감독은 비중 1의 [concept_te_pa_pv_liability]입니다. 중간 규모 행위자의 경우 유지비는 행정력 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#!이며, 강제 부과 시 권위 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#!(이)가 듭니다. 사생활 보호법은 조직에 대한 감독을 은밀하게 만듭니다. 항목 이름은 회사의 경우 임명 감시인, 조직의 경우 경찰 감시입니다."
+  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nIt is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep oversight of an organization covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
+  "ko": "특별 감독은 행위자를 국가의 감시 아래 둡니다:\\n• 매년 행위자의 비밀, [Concept('concept_te_pa_cells','비밀 조직망')], [Concept('concept_te_pa_armed_wing','무장 조직')]이 발각될 가능성이 최대 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!까지 높아집니다.\\n• 회사의 [Concept('concept_te_pa_regulator','포획된 규제 기관')] 상한이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! 낮아집니다.\\n• 조직의 비밀 조직망 상한이 #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! 낮아집니다.\\n\\n감독은 비중 1의 [concept_te_pa_pv_liability]입니다. 중간 규모 행위자의 유지비는 행정력 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#!이며, 강제 부과 시 권위 #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#!(이)가 듭니다. 사생활 보호법은 조직에 대한 감독을 은밀하게 만듭니다. 항목 이름은 회사의 경우 임명 감시인, 조직의 경우 경찰 감시입니다."
  },
  "concept_te_pa_pv_pat_desc": {
   "en": "Patronage Appointments give an organization's leaders posts in the state. The organization's [Concept('concept_te_pa_militancy','militancy')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_pat_mil')|0]#! lower, and its movement is calmer. Its [Concept('concept_te_pa_open_body','open body')] grows while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.\\n\\nPatronage is a [concept_te_pa_pv_privilege] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_bur')|0]#! bureaucracy for an organization of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_auth')|0]#! authority, and legitimacy under laws that open the state to scrutiny. The governing groups that oppose the organization's demand resent it.",
@@ -5024,8 +5044,8 @@
   "ko": "소재 불명 보유 자산은 국가가 장악력은 알지만 구성원을 찾지 못하는 조직의 [Concept('concept_te_pa_cells','비밀 조직망')] 또는 [Concept('concept_te_pa_armed_wing','무장 조직')]입니다. 폭로되면 #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#!개월 동안 소재가 파악됩니다.\\n\\n조직이 지하에 있거나 무장한 동안:\\n• 소재 불명 보유 자산을 통해 벌인 행동은 배후가 밝혀지지 않습니다. 같은 방식으로 할 수 있었던 다른 조직이 없으면 정보 요원이 용의자를 지목합니다.\\n• 기소에는 소재가 파악된 보유 자산이나 공개적으로 행진하는 민병대가 필요합니다.\\n• 일제 단속에도 같은 조건 또는 비상 조치가 필요합니다."
  },
  "concept_te_party_rival_desc": {
-  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
-  "ko": "경쟁자는 지도자를 대신해 당을 이끌 수 있는 인물입니다. 경쟁자는 여권의 [concept_interest_group]을 이끌거나, 병력을 지휘하면서 여권의 이해 집단에 속해 있습니다.\\n\\n지도자의 지지는 경쟁자가 기반으로 하는 축에서 떨어집니다. 지휘관이면 군부, 그 밖의 인물이면 당 또는 경찰입니다. 10만큼 떨어지고, 경쟁자가 속한 집단의 [concept_clout] 1%마다 0.5가 더 떨어지며, 최대 35까지입니다.\\n\\n[concept_te_hold_on_power]이 45 미만이면 매달 음모가 일어날 수 있습니다. 확률은 모자라는 1포인트마다 0.5%이며, 최대 10%입니다:\\n• 경쟁자가 속한 집단의 [concept_approval]이 5 이상이면 절반이 되고, -5 이하이면 두 배가 됩니다.\\n• 집단 지도에서는 절반이 됩니다.\\n• 경쟁자가 고위직에 있는 동안에는 확률과 지지 감소가 모두 절반이 됩니다.\\n\\n충분한 병력을 지휘하는 경쟁자는 음모 대신 쿠데타를 일으킬 수 있습니다."
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 50. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "ko": "경쟁자는 지도자를 대신해 당을 이끌 수 있는 인물입니다. 경쟁자는 여권의 [concept_interest_group]을 이끌거나, 병력을 지휘하면서 여권의 이해 집단에 속해 있습니다.\\n\\n지도자의 지지는 경쟁자가 기반으로 하는 축에서 떨어집니다. 지휘관이면 군부, 그 밖의 인물이면 당 또는 경찰입니다. 10만큼 떨어지고, 경쟁자가 속한 집단의 [concept_clout] 1%마다 0.5가 더 떨어지며, 최대 35까지입니다.\\n\\n[concept_te_hold_on_power]이 50 미만이면 매달 음모가 일어날 수 있습니다. 확률은 모자라는 1포인트마다 0.5%이며, 최대 10%입니다:\\n• 경쟁자가 속한 집단의 [concept_approval]이 5 이상이면 절반이 되고, -5 이하이면 두 배가 됩니다.\\n• 집단 지도에서는 절반이 됩니다.\\n• 경쟁자가 고위직에 있는 동안에는 확률과 지지 감소가 모두 절반이 됩니다.\\n\\n충분한 병력을 지휘하는 경쟁자는 음모 대신 쿠데타를 일으킬 수 있습니다."
  },
  "concept_te_pent_up_prices_desc": {
   "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
@@ -5056,12 +5076,16 @@
   "ko": "반란"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다. 반란은 수도에서는 시작되지 않습니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
+ },
+ "concept_te_spr_strain_desc": {
+  "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
+  "ko": "대립도는 두 초강대국의 사이가 얼마나 나쁜지를 0에서 100까지로 나타냅니다. 두 초강대국은 서로 적대적인 가장 강력한 세력 블록 대표국입니다.\\n\\n대립도는 매달 1씩 목표 수준을 향해 움직입니다. 목표 수준은 25에서 시작합니다. 두 나라의 관계도 3포인트마다 1 내려가고, 0보다 낮은 3포인트마다 1 올라갑니다. 대립하는 이념은 15를 더합니다. 핵무기 불사용 공약은 5를, 군비 제한 조약은 10을 뺍니다.\\n\\n두 나라 사이의 전쟁은 매달 2씩 높입니다. 그 밖에 서로에게 하는 다음 행동은 대립도를 즉시 높입니다:\\n  두 나라 사이의 핵 위기: 15\\n  상대 블록 구성국과의 전쟁: 10\\n  상대 우방의 적에게 무기 제공: 8\\n  발각된 비밀 작전: 5\\n\\n대립도가 높으면 두 나라는 위상이 늘고, 군용품이 비싸지며, 영향력이 줄어듭니다. 40 미만이면 정통성을 얻고 악명이 더 빨리 줄어듭니다. 30 이하이면 데탕트 상태입니다."
  },
  "concept_te_world_prize_desc": {
-  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
-  "ko": "세계상은 세계 최대 기업 중 한 곳의 연로한 경영자가 세상을 떠나며 재산을 남길 때 제정됩니다. 상은 창설자의 이름을 따릅니다. 상의 본부를 둔 국가는 [concept_prestige] #P +2%#!를 얻습니다.\\n\\n상은 2년마다 과학, 예술, 평화 순으로 수여됩니다. [concept_te_luminary]은 5년 동안 활동한 뒤에야 후보가 됩니다. 오랜 활동, 해당 분야에서의 국가 역량, 로비가 수상 가능성을 높입니다. 평화상은 합의로 전쟁을 끝냈거나, 핵탄두를 포기했거나, 국가를 해방한 통치자에게 돌아갑니다.\\n\\n수상자의 보너스는 두 배가 되고, 수상자의 국가는 4년 동안 [concept_prestige] #P +5%#!를 얻습니다."
+  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
+  "ko": "세계상은 세계 최대 기업 중 한 곳의 연로한 경영자가 세상을 떠나며 재산을 남길 때 제정됩니다. 상은 창설자의 이름을 따릅니다. 상의 본부를 둔 국가는 [concept_prestige] #P +2%#!를 얻습니다.\\n\\n상은 2년마다 과학, 예술, 평화 순으로 수여됩니다. [concept_te_luminary]은 5년 동안 활동한 뒤에야 후보가 됩니다. 오랜 활동, 해당 분야에서의 국가 역량, 로비가 수상 가능성을 높입니다. 평화상은 합의로 전쟁을 끝냈거나, 핵탄두를 포기했거나, 국가를 해방한 통치자에게 돌아갑니다.\\n\\n수상한 거장의 보너스는 두 배가 되고, 그 국가는 4년 동안 [concept_prestige] #P +5%#!를 얻습니다. 평화상의 경우 통치자의 국가는 5년 동안 [concept_prestige] #P +5%#!를 얻고 [concept_infamy] #P 10#!을 잃습니다."
  },
  "concept_temperature_anomaly": {
   "en": "Temperature Anomaly",
@@ -5859,6 +5883,10 @@
   "en": "We may not order a tactical nuclear strike unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
   "ko": "우리 또는 우리가 보호하는 국가가 공격을 받았거나, 우리가 싸우는 전쟁에서 병합이나 종속에 직면하지 않는 한 전술 핵 공격을 명령할 수 없습니다."
  },
+ "country_te_renounced_plays_bool_desc": {
+  "en": "Can't start a [concept_diplomatic_play], except for independence from an [concept_overlord], or join the side that started one, unless its overlord did.",
+  "ko": "[concept_overlord]으로부터의 독립을 위한 경우를 제외하고 [concept_diplomatic_play]을 시작할 수 없으며, 지배국이 시작한 경우가 아니면 외교전을 시작한 쪽에 가담할 수 없음"
+ },
  "country_un_membership_obligation_bool_desc": {
   "en": "This country is treaty-bound to maintain membership in the United Nations.",
   "ko": "이 국가는 조약에 따라 국제 연합 회원 자격을 유지할 의무가 있습니다."
@@ -6632,8 +6660,8 @@
   "ko": "외국 위원회가 채무 불이행에 빠진 [concept_country]의 세입을 넘겨받아 채권자에게 먼저 지급합니다. 부채는 믿을 만하게 상환되고 차입 비용은 낮아지지만, 그 대가로 매월 송금을 해야 하고 정부의 평판이 깎입니다."
  },
  "debt_receivership_effects_desc": {
-  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays a share of its GDP every month#! to the receiver, #R 0.05% to 0.3%#! as agreed (#R 0.1%#! by default). The share is up to #R 0.15 percentage points#! higher for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
-  "ko": "#b 채무국:#!\\n• 최종 대부자 보증을 받는 것처럼 부채 부담에 따른 위험 가산금리가 줄어듭니다. 과거 보증 이행 요청이 있었다면 그만큼 경감이 줄어듭니다.\\n• 관리국에 #R 매월 GDP의 일정 비율을 지급#!하며, 합의에 따라 #R 0.05%에서 0.3%#!입니다 (기본값 #R 0.1%#!). $principle_group_conditionality$을 갖춘 $identity_creditors_consortium$을 이끄는 관리국에는 이 비율이 최대 #R 0.15%p#! 더 높습니다. 채무 불이행 시 #R 구제금융을 받지 못합니다#!.\\n#b 관리국:#!\\n• 매월 지급금을 받습니다.\\n• 채무국의 절감분 #v × 채무국 GDP ÷ 관리국 GDP#!만큼의 위험 가산금리를 떠안습니다.\\n#b 종료 조건:#! 채무국이 #v 12개월 연속#!($principle_group_conditionality$에서는 최대 #v 36#!) 신용 상한의 #v 25%#! 미만을 유지하고 채무 불이행이 없거나, 관리국이 채무 불이행에 빠지면 끝납니다."
+  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays a share of its GDP every month#! to the receiver, #R 0.05% to 0.3%#! as agreed (#R 0.1%#! by default). The share is up to #R 0.15 percentage points#! higher for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on part of the debtor’s risk premium, less the larger its economy is beside the debtor’s. The treaty draft shows how much.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
+  "ko": "#b 채무국:#!\\n• 최종 대부자 보증을 받는 것처럼 부채 부담에 따른 위험 가산금리가 줄어듭니다. 과거 보증 이행 요청이 있었다면 그만큼 경감이 줄어듭니다.\\n• 관리국에 #R 매월 GDP의 일정 비율을 지급#!하며, 합의에 따라 #R 0.05%에서 0.3%#!입니다 (기본값 #R 0.1%#!). $principle_group_conditionality$을 갖춘 $identity_creditors_consortium$을 이끄는 관리국에는 이 비율이 최대 #R 0.15%p#! 더 높습니다. 채무 불이행 시 #R 구제금융을 받지 못합니다#!.\\n#b 관리국:#!\\n• 매월 지급금을 받습니다.\\n• 채무국의 위험 가산금리 일부를 떠안으며, 채무국에 비해 자국 경제가 클수록 줄어듭니다. 수치는 조약 초안에 표시됩니다.\\n#b 종료 조건:#! 채무국이 #v 12개월 연속#!($principle_group_conditionality$에서는 최대 #v 36#!) 신용 상한의 #v 25%#! 미만을 유지하고 채무 불이행이 없거나, 관리국이 채무 불이행에 빠지면 끝납니다."
  },
  "decol_arms_leak_modifier_desc": {
   "en": "The rifles and money a foreign power poured into a war of independence did not all go home when the fighting stopped. Bandits, smugglers and militias still carry them here.",
@@ -6940,8 +6968,8 @@
   "ko": "교육 원조는 [concept_bureaucracy]을 대가로 다른 나라에 교육 지원을 제공해 대상국의 [concept_education_access]을 높이는 [concept_diplomatic_action]입니다."
  },
  "education_aid_effects_desc": {
-  "en": "• Increases [concept_education_access] in the target country by #v 5%#! for each aid level and #v 5%#! more: #v 10%#! at level 1, #v 30%#! at level 5.\\n• Source country pays #v 10%#! more for its school [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
-  "ko": "• 대상국의 [concept_education_access]이 원조 레벨당 #v 5%#!, 추가로 #v 5%#! 증가합니다: 레벨 1에서 #v 10%#!, 레벨 5에서 #v 30%#!.\\n• 지원국은 레벨마다 교육 [concept_institution] 비용을 #v 10%#! 더 냅니다.\\n• 지원국은 레벨에 관계없이 대상국에 대한 [concept_power_bloc_leverage]을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다."
+  "en": "• Increases [concept_education_access] in the target country by #v 5%#! for each aid level and #v 5%#! more: #v 10%#! at level 1, #v 30%#! at level 5.\\n• Source country pays #v 10%#! more for its school [concept_institution] for each level. The treaty draft shows what that comes to.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "ko": "• 대상국의 [concept_education_access]이 원조 레벨당 #v 5%#!, 추가로 #v 5%#! 증가합니다: 레벨 1에서 #v 10%#!, 레벨 5에서 #v 30%#!.\\n• 지원국은 레벨마다 교육 [concept_institution] 비용을 #v 10%#! 더 냅니다. 금액은 조약 초안에 표시됩니다.\\n• 지원국은 레벨에 관계없이 대상국에 대한 [concept_power_bloc_leverage]을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다."
  },
  "education_breakthrough_modifier": {
   "en": "Education Initiative Success",
@@ -8092,8 +8120,8 @@
   "ko": "의료 원조는 [concept_bureaucracy]을 대가로 다른 나라에 의료 지원을 제공해 대상국의 [concept_health_care_access]을 넓히고 사망률을 낮추며 [concept_sol]을 높이는 [concept_diplomatic_action]입니다."
  },
  "healthcare_aid_effects_desc": {
-  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
-  "ko": "• 대상국의 [concept_health_care_access]이 넓어지고, 의학의 확산이 빨라지며, [concept_sol]이 향상됩니다. 인구조사가 출생과 사망을 정하지 않는 곳에서는 대신 원조가 사망률을 낮춥니다.\\n• 레벨 1보다 높은 원조 레벨마다 레벨 1 효과의 #v 50%#!를 더합니다: 레벨 1은 [concept_sol] #v +1#!, 레벨 5는 #v +3#!.\\n• 지원국은 레벨마다 보건부 비용을 #v 10%#! 더 냅니다.\\n• 지원국은 레벨에 관계없이 대상국에 대한 [concept_power_bloc_leverage]을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다."
+  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level. The treaty draft shows what that comes to.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "ko": "• 대상국의 [concept_health_care_access]이 넓어지고, 의학의 확산이 빨라지며, [concept_sol]이 향상됩니다. 인구조사가 출생과 사망을 정하지 않는 곳에서는 대신 원조가 사망률을 낮춥니다.\\n• 레벨 1보다 높은 원조 레벨마다 레벨 1 효과의 #v 50%#!를 더합니다: 레벨 1은 [concept_sol] #v +1#!, 레벨 5는 #v +3#!.\\n• 지원국은 레벨마다 보건부 비용을 #v 10%#! 더 냅니다. 금액은 조약 초안에 표시됩니다.\\n• 지원국은 레벨에 관계없이 대상국에 대한 [concept_power_bloc_leverage]을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다."
  },
  "heir_ed_grand_tour_cost_desc": {
   "en": "The [concept_heir] is traveling between foreign courts, which takes [concept_influence] to arrange.",
@@ -9016,8 +9044,8 @@
   "ko": "한 [concept_country]가 다른 나라의 부채를 보증합니다. 피보증국은 빚이 많을 때 훨씬 싸게 빌립니다. 피보증국이 채무 불이행에 빠지면 보증국은 대신 갚거나, 거부한 나라로 알려져야 합니다."
  },
  "lender_of_last_resort_effects_desc": {
-  "en": "The treaty sets the cover, from #v 25%#! to #v 100%#!. The figures below are for full cover. A smaller cover reduces the relief, the softer panics, the guarantor's risk premium and the payment on a call in proportion. The price of a refusal stays the same.\\n#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on risk premium equal to the borrower’s saving #v × borrower GDP ÷ guarantor GDP#!.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
-  "ko": "조약은 #v 25%#!에서 #v 100%#!까지 보장 범위를 정합니다. 아래 수치는 전액 보장 기준입니다. 보장 범위가 작으면 경감, 금융 공황 완화, 보증국의 위험 가산금리, 이행 요청 시 지급액이 비례하여 줄어듭니다. 거부의 대가는 같습니다.\\n#b 보호받는 차입국:#!\\n• 부채 부담에 따른 위험 가산금리가 #G 절반#!이 되고, 해외에서 번져 온 금융 공황이 #v 20%#! 덜 심하게 시작됩니다. 보증 이행 요청이 #v 1 / 2 / 3#!번 있으면 가산금리 경감이 #v 35% / 20% / 0%#!로 줄어듭니다. 10년간 조용하면 요청 한 번이 지워집니다.\\n#b 보증국:#!\\n• 차입국의 절감분 #v × 차입국 GDP ÷ 보증국 GDP#!만큼의 위험 가산금리를 떠안습니다.\\n• 보증 이행 요청이 오면 #v 차입국 GDP의 5%#!를 지급할지(이전 요청마다 #v 2.5%p#!씩 올라 최대 #v 15%#!), 거부할지 선택합니다.\\n• #R 거부#!하면 조약이 끝나고, [concept_infamy]이 #R 5#! 늘고, 구조적 위험 가산금리가 #R 0.5%p#! 오르고, #v 5년#!간 [concept_prestige]이 #R 10%#! 줄어듭니다. 또한 다른 보증의 가산금리 경감이 #v 5년#!간 정지되고, 차입국과의 관계가 #R 40#! 나빠집니다.\\n• 요청이 거듭되면 그때마다 차입국의 구제금융 재사용 대기 기간이 5년씩 늘어납니다.\\n#b 종료 조건:#! 보증국이 국립은행을 잃거나 채무 불이행에 빠지거나, 어느 한쪽이 상대에게 선전 포고하거나 상대 외교관을 추방하면 끝납니다."
+  "en": "The treaty sets the cover, from #v 25%#! to #v 100%#!. The figures below are for full cover. A smaller cover reduces the relief, the softer panics, the guarantor's risk premium and the payment on a call in proportion. The price of a refusal stays the same.\\n#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on part of the borrower’s risk premium, less the larger its economy is beside the borrower’s. The treaty draft shows how much.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
+  "ko": "조약은 #v 25%#!에서 #v 100%#!까지 보장 범위를 정합니다. 아래 수치는 전액 보장 기준입니다. 보장 범위가 작으면 경감, 금융 공황 완화, 보증국의 위험 가산금리, 이행 요청 시 지급액이 비례하여 줄어듭니다. 거부의 대가는 같습니다.\\n#b 보호받는 차입국:#!\\n• 부채 부담에 따른 위험 가산금리가 #G 절반#!이 되고, 해외에서 번져 온 금융 공황이 #v 20%#! 덜 심하게 시작됩니다. 보증 이행 요청이 #v 1 / 2 / 3#!번 있으면 가산금리 경감이 #v 35% / 20% / 0%#!로 줄어듭니다. 10년간 조용하면 요청 한 번이 지워집니다.\\n#b 보증국:#!\\n• 차입국의 위험 가산금리 일부를 떠안으며, 차입국에 비해 자국 경제가 클수록 줄어듭니다. 수치는 조약 초안에 표시됩니다.\\n• 보증 이행 요청이 오면 #v 차입국 GDP의 5%#!를 지급할지(이전 요청마다 #v 2.5%p#!씩 올라 최대 #v 15%#!), 거부할지 선택합니다.\\n• #R 거부#!하면 조약이 끝나고, [concept_infamy]이 #R 5#! 늘고, 구조적 위험 가산금리가 #R 0.5%p#! 오르고, #v 5년#!간 [concept_prestige]이 #R 10%#! 줄어듭니다. 또한 다른 보증의 가산금리 경감이 #v 5년#!간 정지되고, 차입국과의 관계가 #R 40#! 나빠집니다.\\n• 요청이 거듭되면 그때마다 차입국의 구제금융 재사용 대기 기간이 5년씩 늘어납니다.\\n#b 종료 조건:#! 보증국이 국립은행을 잃거나 채무 불이행에 빠지거나, 어느 한쪽이 상대에게 선전 포고하거나 상대 외교관을 추방하면 끝납니다."
  },
  "lgbtq_backlash_ig_modifier_desc": {
   "en": "The [concept_interest_group]'s influence has been weakened by their opposition to popular rights.",
@@ -11784,8 +11812,8 @@
   "ko": "치안 원조는 한 국가가 [concept_bureaucracy]을 대가로 다른 국가에 치안 지원을 제공하여 대상국의 [concept_turmoil] 영향을 줄이는 [concept_diplomatic_action]입니다."
  },
  "security_aid_effects_desc": {
-  "en": "• Reduces [concept_turmoil] effects in the target country by #v 10%#! for each aid level and #v 10%#! more: #v 20%#! at level 1, #v 60%#! at level 5.\\n• Reduces [concept_liberty_desire] in the target country.\\n• Source country pays #v 10%#! more for its police [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
-  "ko": "• 대상국의 [concept_turmoil] 영향이 원조 레벨당 #v 10%#!, 추가로 #v 10%#! 감소합니다: 레벨 1에서 #v 20%#!, 레벨 5에서 #v 60%#!.\\n• 대상국의 [concept_liberty_desire]을 줄입니다.\\n• 지원국은 레벨마다 경찰 [concept_institution] 비용을 #v 10%#! 더 냅니다.\\n• 지원국은 레벨에 관계없이 대상국에 대한 [concept_power_bloc_leverage]을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다."
+  "en": "• Reduces [concept_turmoil] effects in the target country by #v 10%#! for each aid level and #v 10%#! more: #v 20%#! at level 1, #v 60%#! at level 5.\\n• Reduces [concept_liberty_desire] in the target country.\\n• Source country pays #v 10%#! more for its police [concept_institution] for each level. The treaty draft shows what that comes to.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "ko": "• 대상국의 [concept_turmoil] 영향이 원조 레벨당 #v 10%#!, 추가로 #v 10%#! 감소합니다: 레벨 1에서 #v 20%#!, 레벨 5에서 #v 60%#!.\\n• 대상국의 [concept_liberty_desire]을 줄입니다.\\n• 지원국은 레벨마다 경찰 [concept_institution] 비용을 #v 10%#! 더 냅니다. 금액은 조약 초안에 표시됩니다.\\n• 지원국은 레벨에 관계없이 대상국에 대한 [concept_power_bloc_leverage]을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다."
  },
  "security_dependency_modifier": {
   "en": "Security Dependency",
@@ -14252,8 +14280,8 @@
   "ko": "한 중앙은행이 다른 중앙은행에 지급준비금을 빌려줄 준비를 갖춥니다. 받는 쪽은 더 싸게 차입하며 통화가 안정됩니다. 제공하는 쪽은 위험의 일부를 집니다."
  },
  "swap_line_effects_desc": {
-  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to the line's size, #v 0.5% to 5% of GDP#! as agreed (#v 2%#! by default). War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium rises by #v 1 percentage point × recipient GDP ÷ provider GDP#!, scaled by the line's size against 2%.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
-  "ko": "#b 수혜국:#!\\n• 위험 가산금리 #G −1퍼센트포인트#!, 금본위제나 고정환율에서는 매월 고정환율 신뢰도 #G +2#!. 공황 시 차입 금이 두 배 속도가 아닌 평소 속도로 빠져나갑니다.\\n• 금융 위기 중에는 제공국에서 매월 #v GDP의 0.1%#!를 빌리며, 한도는 합의한 #v GDP의 0.5%~5%#!입니다(기본값 #v 2%#!). 전쟁만으로는 차입이 시작되지 않습니다.\\n• 위기 후 매월 #v GDP의 0.1%#!를 무이자로 상환합니다. #R 통화 스와프가 끝나면 남은 잔액을 전액 상환합니다.#!\\n#b 제공국:#! 이 대출의 자금을 댑니다. 제공국의 위험 가산금리가 #v 1퍼센트포인트 × 수혜국 GDP ÷ 제공국 GDP#!만큼 오르며, 2% 대비 한도 규모에 따라 조정됩니다.\\n#b 종료 조건:#! 제공국이 국립은행을 잃거나, 어느 한쪽이 상대에게 선전포고하거나 상대의 외교관을 추방하면 끝납니다."
+  "en": "#b Recipient:#!\\n• #G −1 percentage point#! of risk premium and #G +2#! Peg Confidence each month under a gold standard or currency peg. In a panic, borrowed gold drains at normal speed instead of double.\\n• During a financial crisis, borrows #v 0.1% of its GDP per month#! from the provider, up to the line's size, #v 0.5% to 5% of GDP#! as agreed (#v 2%#! by default). War alone does not trigger borrowing.\\n• Repays #v 0.1% of GDP per month#! after the crisis, interest-free. #R Any balance is repaid in full when the line ends.#!\\n#b Provider:#! funds these loans. The provider's risk premium also rises, more for a larger line and less for a larger provider. The treaty draft shows by how much.\\n#b Ends if:#! the provider loses its national bank, or either country declares war on or expels the other’s diplomats.",
+  "ko": "#b 수혜국:#!\\n• 위험 가산금리 #G −1퍼센트포인트#!, 금본위제나 고정환율에서는 매월 고정환율 신뢰도 #G +2#!. 공황 시 차입 금이 두 배 속도가 아닌 평소 속도로 빠져나갑니다.\\n• 금융 위기 중에는 제공국에서 매월 #v GDP의 0.1%#!를 빌리며, 한도는 합의한 #v GDP의 0.5%~5%#!입니다(기본값 #v 2%#!). 전쟁만으로는 차입이 시작되지 않습니다.\\n• 위기 후 매월 #v GDP의 0.1%#!를 무이자로 상환합니다. #R 통화 스와프가 끝나면 남은 잔액을 전액 상환합니다.#!\\n#b 제공국:#! 이 대출의 자금을 댑니다. 제공국의 위험 가산금리도 오르며, 한도가 클수록 더 오르고 제공국의 경제가 클수록 덜 오릅니다. 수치는 조약 초안에 표시됩니다.\\n#b 종료 조건:#! 제공국이 국립은행을 잃거나, 어느 한쪽이 상대에게 선전포고하거나 상대의 외교관을 추방하면 끝납니다."
  },
  "tactical_nuke_aftermath": {
   "en": "Tactical [concept_nuclear_strike] Aftermath",
@@ -14331,6 +14359,30 @@
   "en": "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!.",
   "ko": "로봇과 AI의 소유자는 자동화 비중에 비례하여 그 노동의 대가를 냅니다. 현재 비중은 #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!입니다."
  },
+ "te_aw_away_modifier_desc": {
+  "en": "Aircraft sent against enemy cities and factories can't support our armies.",
+  "ko": "적의 도시와 공장으로 보낸 항공기는 우리 육군을 지원할 수 없습니다."
+ },
+ "te_aw_city_damage_modifier_desc": {
+  "en": "Whole streets here have burned, and many families have lost their homes.",
+  "ko": "이곳에서는 거리 전체가 불탔고, 많은 가족이 집을 잃었습니다."
+ },
+ "te_aw_control_bar_desc": {
+  "en": "Our Air Strength as a share of ours and the enemy's together",
+  "ko": "우리와 적의 항공 전력을 합친 것 중 우리의 비중"
+ },
+ "te_aw_industry_damage_modifier_desc": {
+  "en": "Factories here work under broken roofs and stop whenever the sirens sound.",
+  "ko": "이곳의 공장은 부서진 지붕 아래에서 일하며, 사이렌이 울릴 때마다 작업을 멈춥니다."
+ },
+ "te_aw_losses_modifier_desc": {
+  "en": "Bombers that don't come back must be replaced.",
+  "ko": "돌아오지 못한 폭격기는 새로 채워야 합니다."
+ },
+ "te_aw_rail_damage_modifier_desc": {
+  "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
+  "ko": "이곳의 교량과 조차장이 타격을 받아, 열차가 선로 복구를 기다립니다."
+ },
  "te_cede_colony": {
   "en": "Cede Colony",
   "ko": "식민지 할양"
@@ -14348,12 +14400,12 @@
   "ko": "• 명시한 식민지는 특화 분야와 발견물과 함께 즉시 영구히 받는 국가에 넘어갑니다.\\n• 조약이 끝나도 받는 국가의 소유로 남습니다."
  },
  "te_cfl_armistice_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
-  "ko": "[INITIATOR_COUNTRY.GetName](와)과 우리나라가 정전 협정을 맺었습니다. 오늘로 전투가 끝납니다."
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ko": "[INITIATOR_COUNTRY.GetName](와)과 우리나라가 정전 협정에 합의했습니다. 동의해야 하는 모든 동맹국이 동의하는 즉시 서명됩니다."
  },
  "te_cfl_armistice_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
-  "ko": "[INITIATOR_COUNTRY.GetName](와)과 [TARGET_COUNTRY.GetName](이)가 정전 협정을 맺었습니다. 이제 휴전선이 두 나라를 가릅니다."
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ko": "[INITIATOR_COUNTRY.GetName](와)과 [TARGET_COUNTRY.GetName](이)가 정전 협정에 합의했습니다. 동의해야 하는 모든 동맹국이 동의하는 즉시 서명됩니다."
  },
  "te_cfl_armistice_action_desc": {
   "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
@@ -14380,8 +14432,8 @@
   "ko": "전투가 멈췄을 때 우리 군대가 이곳에 있었습니다. 이 땅을 우리에게 준 조약은 없습니다."
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "ko": "휴전선에서 전투가 벌어지기까지 얼마나 가까운지"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!",
+  "ko": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!(으)로 이동 중"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
@@ -14596,8 +14648,8 @@
   "ko": "우리 옛 신앙의 보호국이 여전히 그 신앙을 따르는 이들에게 돈과 인쇄물을 보냅니다."
  },
  "te_cr_readiness_bar_desc": {
-  "en": "How prepared the government is, not how many believe",
-  "ko": "신자 수가 아닌 정부의 준비 정도"
+  "en": "How prepared the government is to adopt the new faith",
+  "ko": "새 신앙을 채택하기 위한 정부의 준비 정도"
  },
  "te_cr_reconciled": {
   "en": "Return to the Old Faith",
@@ -14776,8 +14828,8 @@
   "ko": "집단 사이에 정보원을 심습니다. 준비가 갖춰지면 [concept_te_ct_effort] 1단계마다 [concept_te_ct_foil]이 #v 12%#!, 조직이 발각될 확률이 4% 오르고, 매달 [concept_te_ct_resentment]이 #v 0.3#! 늘어납니다. 반감은 $law_guaranteed_liberties$ 또는 $law_strong_privacy_rights$ 아래에서는 두 배가 되고, $law_intrusive_surveillance$ 아래에서는 절반이 됩니다."
  },
  "te_ct_doctrine_powers_desc": {
-  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. These powers are ready sooner than any other doctrine.",
-  "ko": "용의자를 구금하고, 가택을 급습하며, 특별 법원에서 재판합니다. 준비가 갖춰지면 [concept_te_ct_effort] 1단계마다 [concept_te_ct_threat]이 #v 10#! 낮아지고, [concept_te_ct_foil]이 #v 6%#! 오르며, [concept_te_ct_fear]가 더 빨리 사그라듭니다. 또한 매달 [concept_te_ct_resentment]이 최대 #v 1#! 늘어나며, 사람들이 두려워하는 동안에는 덜 늘어납니다. 이 권한은 다른 어떤 교리보다 빨리 준비됩니다."
+  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. Under $law_right_of_assembly$ or $law_protected_speech$, each level also costs #R 3#! [concept_legitimacy]. These powers are ready sooner than any other doctrine.",
+  "ko": "용의자를 구금하고, 가택을 급습하며, 특별 법원에서 재판합니다. 준비가 갖춰지면 [concept_te_ct_effort] 1단계마다 [concept_te_ct_threat]이 #v 10#! 낮아지고, [concept_te_ct_foil]이 #v 6%#! 오르며, [concept_te_ct_fear]가 더 빨리 사그라듭니다. 또한 매달 [concept_te_ct_resentment]이 최대 #v 1#! 늘어나며, 사람들이 두려워하는 동안에는 덜 늘어납니다. $law_right_of_assembly$ 또는 $law_protected_speech$ 하에서는 단계마다 [concept_legitimacy]도 #R 3#! 낮아집니다. 이 권한은 다른 어떤 교리보다 빨리 준비됩니다."
  },
  "te_ct_doctrine_protection_desc": {
   "en": "We guard the places most likely to be attacked. Each level of [concept_te_ct_effort], once ready, adds #v 8%#! to the [concept_te_ct_foil] and takes 15% off the [concept_te_ct_fear] every attack causes. Attacks that succeed are also less often major. Protection does not lower the [concept_te_ct_threat].",
@@ -14851,6 +14903,10 @@
   "en": "Applied from the power bloc test console. Stands in for the four technologies that each add a principle slot.",
   "ko": "세력 블록 시험 콘솔에서 적용했습니다. 각각 원칙 슬롯을 하나씩 더하는 네 가지 기술을 대신합니다."
  },
+ "te_declare_non_alignment_desc": {
+  "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
+  "ko": "[GetGlobalVariable('te_spr_a').GetCountry.GetName](와)과 [GetGlobalVariable('te_spr_b').GetCountry.GetName](은)는 각자 한 진영을 이끌고 있으며, 둘 다 우리가 자기 편이 되기를 바랍니다. 우리는 [concept_te_non_alignment]을 선언하고 양쪽 모두와 거래할 수 있습니다."
+ },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
   "ko": "자유 시장 건설 게임 규칙이 꺼져 있으면 모든 국가가 건설 현장이 제공하는 것 외에 이 건설을 추가로 받으므로, 건설 현장이 없는 국가도 건설 현장을 지을 수 있습니다."
@@ -14874,6 +14930,22 @@
  "te_ea_ir_propaganda_offensive_modifier_desc": {
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "ko": "우리 방송사와 우호적인 외국 신문들이 경쟁 강국의 제도에 맞서 조직적인 선전을 벌입니다."
+ },
+ "te_economic_aid": {
+  "en": "Economic Aid",
+  "ko": "경제 원조"
+ },
+ "te_economic_aid_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] pays money into [TARGET_COUNTRY.GetNameNoFormatting]'s [concept_investment_pool]",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]의 [concept_investment_pool]에 자금을 지급함"
+ },
+ "te_economic_aid_desc": {
+  "en": "One government pays for new industry in another country and asks for no repayment.",
+  "ko": "한 정부가 다른 나라의 새 산업에 비용을 대고 상환을 요구하지 않습니다."
+ },
+ "te_economic_aid_effects_desc": {
+  "en": "• Each month, money moves from the source country's treasury to the target country's [concept_investment_pool]. In a country with a $law_command_economy$, it goes to the treasury.\\n• No money moves while the source country is in [concept_default].\\n• A treaty that holds only this article ends with its [concept_binding_period].",
+  "ko": "• 매달 원조국의 국고에서 대상 국가의 [concept_investment_pool]으로 자금이 이동합니다. $law_command_economy$ 법을 시행하는 국가에서는 국고로 들어갑니다.\\n• 원조국이 [concept_default] 상태인 동안에는 자금이 이동하지 않습니다.\\n• 이 조항만 담긴 조약은 [concept_binding_period]과 함께 끝납니다."
  },
  "te_fai_activate_button_desc": {
   "en": "Decide whether to switch on our superintelligence, and what it is for.",
@@ -15023,6 +15095,22 @@
   "en": "More of our people are [Concept('concept_radical', 'radicals')] than [Concept('concept_loyalist', 'loyalists')]. The gap between the two sets this modifier's strength each year.",
   "ko": "우리 국민 중에는 [Concept('concept_radical', '급진파')](이)가 [Concept('concept_loyalist', '충성파')]보다 많습니다. 둘의 격차가 매년 이 변화 요인의 세기를 정합니다."
  },
+ "te_government_loan": {
+  "en": "Government Loan",
+  "ko": "정부 차관"
+ },
+ "te_government_loan_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] lends money to [TARGET_COUNTRY.GetNameNoFormatting], to be repaid with interest",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]에 자금을 빌려주고 이자와 함께 상환받음"
+ },
+ "te_government_loan_desc": {
+  "en": "One government lends another a sum of money. The borrower repays it over twenty years, with interest.",
+  "ko": "한 정부가 다른 정부에 일정 금액을 빌려줍니다. 차입국은 20년에 걸쳐 이자와 함께 갚습니다."
+ },
+ "te_government_loan_effects_desc": {
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back the sum in equal monthly parts over #v 20#! years, with interest. The interest rate is set at signing and never changes: the source country's own rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. The treaty draft shows the rate and the first payment.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "ko": "• 조약이 발효되면 전액이 대여국의 국고에서 대상 국가의 국고로 이동합니다.\\n• 그 후 대상 국가는 #v 20#!년에 걸쳐 원금을 매달 균등하게, 이자와 함께 상환합니다. 이율은 서명할 때 정해지며 바뀌지 않습니다. 대여국의 금리에 #v 1#!%p를 더한 값이며, #v 2%#!에서 #v 9%#! 사이입니다. 이율과 첫 상환액은 조약 초안에 표시됩니다.\\n• 조약이 끝나도 부채는 남습니다.\\n• 대상 국가가 [concept_default] 상태인 동안에는 아무것도 갚지 않으며, 이자는 부채에 더해집니다.\\n• 두 나라가 전쟁 중인 동안에는 상환도 없고 이자도 붙지 않습니다."
+ },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
   "ko": "#lore [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0]부터의 기록을 볼 수 있습니다.#!"
@@ -15060,8 +15148,8 @@
   "ko": "점령지에서 우리 보급 열차가 공격받고 병사들이 쉴 틈이 없습니다."
  },
  "te_io_about": {
-  "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Found one, or wait for another country to.",
-  "ko": "목적을 같이하는 국가들은 각자가 어느 블록에 있든 상설 기구로 서로를 묶을 수 있습니다. 직접 창설하거나 다른 국가가 창설하기를 기다리십시오."
+  "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one.",
+  "ko": "목적을 같이하는 국가들은 각자가 어느 블록에 있든 상설 기구로 서로를 묶을 수 있습니다. 왼쪽에서 하나를 골라 해당 페이지를 읽거나, 새 기구를 창설하십시오."
  },
  "te_io_forsaken": {
   "en": "Refused a Defense Call",
@@ -15303,6 +15391,10 @@
   "en": "Color each country by its political model at the last census of models, in the colors of the Cultural Hegemony panel's model chart.",
   "ko": "각 국가를 지난 모델 조사 때의 정치 모델로, 문화 패권 패널의 모델 도표 색에 맞춰 칠합니다."
  },
+ "te_jmap_pick_political_violence_desc": {
+  "en": "Color each country by its [concept_te_ct_threat], pale rose to crimson. The scale is fixed from 0 to 100, with 73% of the color reached at 40, so a small Threat reads as mild. A country where no extremist organization has gone into hiding or taken up arms is pale.\\nStripes mark a state attacked in the last year, by its worst attack. An attack by a [concept_te_ct_cell] is blue, darker for a worse one, and an attack by an organization is teal.",
+  "ko": "각 국가를 [concept_te_ct_threat]에 따라 옅은 장미색에서 진홍색까지로 칠합니다. 척도는 0에서 100까지 고정이며, 40에서 색의 73%에 이르므로 낮은 위협 수준은 약하게 보입니다. 지하에 숨었거나 무장한 극단주의 조직이 없는 국가는 옅은 색입니다.\\n빗금은 지난 1년 사이 공격받은 주를 가장 심했던 공격 기준으로 표시합니다. [concept_te_ct_cell]의 공격은 파란색이며 심할수록 짙고, 조직의 공격은 청록색입니다."
+ },
  "te_jmap_pick_pollution_desc": {
   "en": "Color each state by its region's pollution, 0 to 255, read as the game runs, so every state of a region shares it. Industry raises it, and it drives the region's [concept_pollution_impact], which costs health, living standards and migration attraction.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_pollution_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_pollution_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_33_67', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_pollution_colors', 'te_jmap_color_in_force_none' )]",
   "ko": "각 주를 지역의 공해(0~255)로 칠하며, 게임이 진행되는 대로 읽으므로 한 지역의 모든 주가 같은 값을 가집니다. 산업이 이를 높이며, 이는 지역의 [concept_pollution_impact]을 일으켜 건강, 생활 수준, 이주 유치를 해칩니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_pollution_lo')|0]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_pollution_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_33_67', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_pollution_colors', 'te_jmap_color_in_force_none' )]"
@@ -15327,6 +15419,10 @@
   "en": "Color each state by the share of its people who are [Concept('concept_loyalist', 'loyalists')] less the share who are [Concept('concept_radical', 'radicals')], read as the game runs. Radicals drive turmoil. Loyalists hold a state steady. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]",
   "ko": "각 주를 주민 중 [Concept('concept_loyalist', '충성파')] 비율에서 [Concept('concept_radical', '급진파')] 비율을 뺀 값으로 칠하며, 게임이 진행되는 대로 읽습니다. 급진파는 갈등을 키우고 충성파는 주를 안정시킵니다. 중간점은 0입니다. 모든 주가 한쪽에 있으면 중간점의 색은 가장 가까운 주를 나타냅니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_lo')|+%0]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_loyal_hi')|+%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_radicals_loyalists_colors', 'te_jmap_color_in_force_mid' )]"
  },
+ "te_jmap_pick_refugees_desc": {
+  "en": "Color each state by the refugees it took in from abroad less those who fled abroad from it, per 1,000 people at its last yearly census. Hunger, war and unrest drive people out. The midpoint is as many arriving as leaving.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]",
+  "ko": "각 주를 지난 연간 인구조사 기준으로, 해외에서 받아들인 난민에서 해외로 피난한 사람을 뺀 인구 1,000명당 값으로 칠합니다. 기아, 전쟁, 불안이 사람들을 내몹니다. 중간점은 들어온 사람과 떠난 사람이 같은 상태입니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_lo')|1]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_refugees_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_refugees_colors', 'te_jmap_color_in_force_mid' )]"
+ },
  "te_jmap_pick_regional_blocs_desc": {
   "en": "Color each state of a country with regional blocs under $te_pa_system_name$ in its bloc's color, bordering blocs apart. A bloc's anchor, its largest state, is striped white. A country forms blocs once it holds 14 incorporated states.",
   "ko": "$te_pa_system_name$에서 지역 블록이 있는 국가의 각 주를 블록의 색으로 칠하며, 맞닿은 블록은 구분됩니다. 블록의 중심, 즉 가장 큰 주에는 흰 줄무늬가 있습니다. 국가는 편입 주를 14개 보유하면 블록을 형성합니다."
@@ -15335,9 +15431,37 @@
   "en": "Color each state by what sets it most apart from the rest of its country under $te_pa_system_name$: farming green, industry blue, town work orange, slaves dark red, other cultures violet, other faiths gold. The color is pale where the state is much like its country and full where its divergence reaches 1, past which it carries the Outlier Region drag. Counted once a year, for a country of four incorporated states or more.",
   "ko": "$te_pa_system_name$에서 각 주를 국내 나머지 지역과 가장 크게 구별 짓는 요소로 칠합니다. 농업은 초록색, 공업은 파란색, 도시 일자리는 주황색, 노예는 암적색, 다른 문화는 보라색, 다른 종교는 금색입니다. 국가 전체와 비슷한 주는 옅고, 괴리가 1에 이르면 가장 짙으며 그 너머는 이질 지역 불이익을 받습니다. 편입 주가 네 개 이상인 국가를 대상으로 1년에 한 번 집계합니다."
  },
+ "te_jmap_pick_resistance_desc": {
+  "en": "Color each occupied country by its Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. States taken from a country at 40 or more stay bitter for years. A country that isn't resisting an occupier is pale.\\nAmber stripes mark a country at war that others are sending arms.",
+  "ko": "점령당한 각 국가를 저항 수준에 따라 옅은 보라색에서 짙은 보라색까지로 칠하며, 척도는 0에서 100까지 고정입니다. 20부터는 점령국의 [concept_war_support], 보급, 사기를 깎습니다. 저항이 40 이상인 국가에서 빼앗은 주에는 수년 동안 앙금이 남습니다. 점령국에 저항하지 않는 국가는 옅은 색입니다.\\n호박색 빗금은 다른 국가들이 무기를 보내고 있는 전쟁 중인 국가를 표시합니다."
+ },
  "te_jmap_pick_sex_balance_desc": {
   "en": "Color each state by its men per 100 women aged 20 to 59 in the last census. The midpoint is even, 100.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sex_balance_colors', 'te_jmap_color_in_force_mid' )]",
   "ko": "각 주를 지난 인구조사의 20~59세 여성 100명당 남성 수로 칠합니다. 중간점은 균형인 100입니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_lo')|0]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sex_balance_colors', 'te_jmap_color_in_force_mid' )]"
+ },
+ "te_jmap_pick_skill_command_desc": {
+  "en": "Color each state by its people's level in Command, one of the six [concept_skills], at the last yearly census. Officers, estate owners and company heads draw on it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_command_lo')|2]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_command_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_command_colors', 'te_jmap_color_in_force' )]",
+  "ko": "각 주를 지난 연간 인구조사 때 주민의 지휘 수준에 따라 칠합니다. 지휘는 여섯 가지 [concept_skills] 중 하나로, 장교, 지주, 기업 수장이 활용합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_command_lo')|2]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_command_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_command_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_skill_commerce_desc": {
+  "en": "Color each state by its people's level in Commerce, one of the six [concept_skills], at the last yearly census. Trade, finance and management draw on it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_commerce_lo')|2]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_commerce_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_commerce_colors', 'te_jmap_color_in_force' )]",
+  "ko": "각 주를 지난 연간 인구조사 때 주민의 상업 수준에 따라 칠합니다. 상업은 여섯 가지 [concept_skills] 중 하나로, 무역, 금융, 경영에 활용됩니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_commerce_lo')|2]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_commerce_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_commerce_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_skill_crafts_desc": {
+  "en": "Color each state by its people's level in Crafts, one of the six [concept_skills], at the last yearly census. Farms, workshops and shops draw on it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_crafts_lo')|2]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_crafts_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_crafts_colors', 'te_jmap_color_in_force' )]",
+  "ko": "각 주를 지난 연간 인구조사 때 주민의 공예 수준에 따라 칠합니다. 공예는 여섯 가지 [concept_skills] 중 하나로, 농장, 작업장, 상점에서 활용됩니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_crafts_lo')|2]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_crafts_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_crafts_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_skill_letters_desc": {
+  "en": "Color each state by its people's level in Letters, one of the six [concept_skills], at the last yearly census. Desk and clerical work, teaching and government offices draw on it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_letters_lo')|2]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_letters_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_letters_colors', 'te_jmap_color_in_force' )]",
+  "ko": "각 주를 지난 연간 인구조사 때 주민의 인문 수준에 따라 칠합니다. 인문은 여섯 가지 [concept_skills] 중 하나로, 사무직, 교직, 관공서에서 활용됩니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_letters_lo')|2]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_letters_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_letters_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_skill_mechanics_desc": {
+  "en": "Color each state by its people's level in Mechanics, one of the six [concept_skills], at the last yearly census. Factories, railways and other machine work draw on it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_mechanics_lo')|2]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_mechanics_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_mechanics_colors', 'te_jmap_color_in_force' )]",
+  "ko": "각 주를 지난 연간 인구조사 때 주민의 기계 수준에 따라 칠합니다. 기계는 여섯 가지 [concept_skills] 중 하나로, 공장, 철도를 비롯한 기계 작업에 활용됩니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_mechanics_lo')|2]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_mechanics_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_mechanics_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_skill_science_desc": {
+  "en": "Color each state by its people's level in Science, one of the six [concept_skills], at the last yearly census. Universities, laboratories and engineering draw on it.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_science_lo')|2]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_science_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_science_colors', 'te_jmap_color_in_force' )]",
+  "ko": "각 주를 지난 연간 인구조사 때 주민의 과학 수준에 따라 칠합니다. 과학은 여섯 가지 [concept_skills] 중 하나로, 대학, 연구소, 공학에서 활용됩니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_science_lo')|2]#!~#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sk_science_hi')|2]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_skill_science_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_pick_sol_vs_expected_desc": {
   "en": "Color each state by its people's [concept_sol] less the one they expect ([concept_expected_sol]), read as the game runs. People living below what they expect turn radical. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_expected_lo')|+1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_expected_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_expected_colors', 'te_jmap_color_in_force_mid' )]",
@@ -15456,104 +15580,144 @@
   "ko": "우리가 어느 사건을 두고 판사들에게 귀띔했으나, 그들은 우리에게 불리하게 판결했고 신문이 이를 알게 되었습니다."
  },
  "te_jud_lc_p_archive_no_desc": {
-  "en": "The highest court let the government stop a newspaper from printing a secret history.",
-  "ko": "최고 법원은 정부가 신문이 비밀 역사를 싣지 못하게 막는 것을 허용했습니다."
+  "en": "The government may stop a newspaper from printing a secret history.",
+  "ko": "정부는 신문이 비밀 역사를 싣지 못하게 막을 수 있습니다."
  },
  "te_jud_lc_p_archive_up_desc": {
-  "en": "The highest court ruled that the government could not stop a newspaper from printing a secret history.",
-  "ko": "최고 법원은 정부가 신문이 비밀 역사를 싣는 것을 막을 수 없다고 판결했습니다."
+  "en": "The government may not stop a newspaper from printing a secret history.",
+  "ko": "정부는 신문이 비밀 역사를 싣는 것을 막을 수 없습니다."
+ },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "ko": "정부는 공장에 탄소를 포집하라고 명령할 수 있습니다."
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "ko": "정부가 탄소 포집을 명령하려면 법에 명확한 문구가 있어야 합니다."
  },
  "te_jud_lc_p_climate_no_desc": {
-  "en": "The highest court ruled that how to meet the danger of a warming climate is for the government to decide.",
-  "ko": "최고 법원은 온난화의 위험에 어떻게 대처할지는 정부가 결정할 일이라고 판결했습니다."
+  "en": "How to meet the danger of a warming climate is for the government to decide.",
+  "ko": "온난화의 위험에 어떻게 대처할지는 정부가 결정할 일입니다."
  },
  "te_jud_lc_p_climate_up_desc": {
-  "en": "The highest court ordered the government to cut the emissions that endanger its citizens.",
-  "ko": "최고 법원은 정부에 시민을 위협하는 배출을 줄이라고 명령했습니다."
+  "en": "The government must cut the emissions that endanger its citizens.",
+  "ko": "정부는 시민을 위협하는 배출을 줄여야 합니다."
+ },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "ko": "어떤 기업에도 더워진 기후가 끼친 피해를 배상하게 할 수 없습니다."
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "ko": "석유 기업은 더워진 기후로 생기는 비용의 일부를 부담해야 합니다."
  },
  "te_jud_lc_p_dossier_no_desc": {
-  "en": "The highest court let a court-martial convict an officer on evidence the defense never saw.",
-  "ko": "최고 법원은 군사 법원이 변호인이 본 적 없는 증거로 장교에게 유죄를 선고하는 것을 허용했습니다."
+  "en": "A court-martial may convict an officer on evidence the defense never saw.",
+  "ko": "군사 법원은 변호인이 본 적 없는 증거로 장교에게 유죄를 선고할 수 있습니다."
  },
  "te_jud_lc_p_dossier_up_desc": {
-  "en": "The highest court annulled a conviction reached on evidence the defense never saw.",
-  "ko": "최고 법원은 변호인이 본 적 없는 증거로 내려진 유죄 판결을 파기했습니다."
+  "en": "No conviction may rest on evidence the defense never saw.",
+  "ko": "어떤 유죄 판결도 변호인이 본 적 없는 증거에 근거할 수 없습니다."
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "ko": "무인 자동차가 사람을 죽여도 기업에는 책임이 없습니다."
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "ko": "기업은 자사 무인 자동차가 일으킨 사망에 책임을 집니다."
  },
  "te_jud_lc_p_formula_no_desc": {
-  "en": "The highest court ruled that a company may keep secret how its model scores a defendant.",
-  "ko": "최고 법원은 기업이 자사 모델이 피고인을 어떻게 평가하는지 비밀로 해도 된다고 판결했습니다."
+  "en": "A company may keep secret how its model scores a defendant.",
+  "ko": "기업은 자사 모델이 피고인을 어떻게 평가하는지 비밀로 해도 됩니다."
  },
  "te_jud_lc_p_formula_up_desc": {
-  "en": "The highest court ruled that a defendant may examine the model that helped to pass sentence.",
-  "ko": "최고 법원은 피고인이 형량 선고에 관여한 모델을 검증할 수 있다고 판결했습니다."
+  "en": "A defendant may examine the model that helped to pass sentence.",
+  "ko": "피고인은 형량 선고에 관여한 모델을 검증할 수 있습니다."
  },
  "te_jud_lc_p_gold_no_desc": {
-  "en": "The highest court ruled that bonds which promised gold may be paid in paper.",
-  "ko": "최고 법원은 금 지급을 약속한 채권을 지폐로 상환해도 된다고 판결했습니다."
+  "en": "Bonds that promised gold may be paid in paper.",
+  "ko": "금 지급을 약속한 채권은 지폐로 상환해도 됩니다."
  },
  "te_jud_lc_p_gold_up_desc": {
-  "en": "The highest court ruled that bonds which promised gold must be paid at the value of gold.",
-  "ko": "최고 법원은 금 지급을 약속한 채권은 금의 가치로 상환해야 한다고 판결했습니다."
+  "en": "Bonds that promised gold must be paid at the value of gold.",
+  "ko": "금 지급을 약속한 채권은 금의 가치로 상환해야 합니다."
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "ko": "노동자의 일을 하는 기계에는 세금을 매길 수 있습니다."
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "ko": "회사가 일하는 방식을 이유로 세금을 매길 수 없습니다."
  },
  "te_jud_lc_p_schools_no_desc": {
-  "en": "The highest court ruled that the state may send children to separate schools by descent.",
-  "ko": "최고 법원은 국가가 혈통에 따라 아이들을 분리된 학교에 보낼 수 있다고 판결했습니다."
+  "en": "The state may send children to separate schools by descent.",
+  "ko": "국가는 혈통에 따라 아이들을 분리된 학교에 보낼 수 있습니다."
  },
  "te_jud_lc_p_schools_up_desc": {
-  "en": "The highest court ruled that the state may not send children to separate schools by descent.",
-  "ko": "최고 법원은 국가가 혈통에 따라 아이들을 분리된 학교에 보낼 수 없다고 판결했습니다."
+  "en": "The state may not send children to separate schools by descent.",
+  "ko": "국가는 혈통에 따라 아이들을 분리된 학교에 보낼 수 없습니다."
  },
  "te_jud_lc_p_seizure_no_desc": {
-  "en": "The highest court ruled that the government may seize a works that its armies depend on.",
-  "ko": "최고 법원은 정부가 군대가 의존하는 공장을 압류할 수 있다고 판결했습니다."
+  "en": "The government may seize a works that its armies depend on.",
+  "ko": "정부는 군대가 의존하는 공장을 압류할 수 있습니다."
  },
  "te_jud_lc_p_seizure_up_desc": {
-  "en": "The highest court ruled that the government cannot seize a works without a law that allows it.",
-  "ko": "최고 법원은 이를 허용하는 법 없이는 정부가 공장을 압류할 수 없다고 판결했습니다."
+  "en": "The government cannot seize a works without a law that allows it.",
+  "ko": "이를 허용하는 법 없이는 정부가 공장을 압류할 수 없습니다."
  },
  "te_jud_lc_p_shift_no_desc": {
-  "en": "The highest court ruled that a firm owes nothing more to the workers its machines replace.",
-  "ko": "최고 법원은 회사가 기계로 대체한 노동자에게 더는 아무것도 빚지지 않는다고 판결했습니다."
+  "en": "A firm owes nothing more to the workers its machines replace.",
+  "ko": "회사는 기계로 대체한 노동자에게 더는 아무것도 빚지지 않습니다."
  },
  "te_jud_lc_p_shift_up_desc": {
-  "en": "The highest court ruled that a firm owes a share to the workers whose skills its machines learned.",
-  "ko": "최고 법원은 회사가 자사 기계가 기술을 익힌 노동자들에게 몫을 나눠 주어야 한다고 판결했습니다."
+  "en": "A firm owes a share to the workers whose skills its machines learned.",
+  "ko": "회사는 자사 기계가 기술을 익힌 노동자들에게 몫을 나눠 주어야 합니다."
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "ko": "이웃은 공장의 매연을 참아야 합니다."
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "ko": "공장은 이웃의 땅을 망치는 매연을 줄여야 합니다."
  },
  "te_jud_lc_p_strike_no_desc": {
-  "en": "The highest court ruled that a union cannot be made to pay for the losses its strike causes.",
-  "ko": "최고 법원은 노동조합에 파업으로 생긴 손실을 배상하게 할 수 없다고 판결했습니다."
+  "en": "A union cannot be made to pay for the losses its strike causes.",
+  "ko": "노동조합에 파업으로 생긴 손실을 배상하게 할 수 없습니다."
  },
  "te_jud_lc_p_strike_up_desc": {
-  "en": "The highest court ruled that a union must pay for the losses its strike causes.",
-  "ko": "최고 법원은 노동조합이 파업으로 생긴 손실을 배상해야 한다고 판결했습니다."
+  "en": "A union must pay for the losses its strike causes.",
+  "ko": "노동조합은 파업으로 생긴 손실을 배상해야 합니다."
  },
  "te_jud_lc_p_title_no_desc": {
-  "en": "The highest court ruled that no title to land survived the arrival of the state's law.",
-  "ko": "최고 법원은 국가의 법이 들어온 뒤에는 어떤 토지 권원도 살아남지 않았다고 판결했습니다."
+  "en": "No title to land survived the arrival of the state's law.",
+  "ko": "국가의 법이 들어온 뒤에는 어떤 토지 권원도 살아남지 않았습니다."
  },
  "te_jud_lc_p_title_up_desc": {
-  "en": "The highest court ruled that a people kept its title to the land when the state's law arrived.",
-  "ko": "최고 법원은 국가의 법이 들어왔을 때에도 한 민족이 토지 권원을 유지했다고 판결했습니다."
+  "en": "A people kept its title to the land when the state's law arrived.",
+  "ko": "국가의 법이 들어왔을 때에도 한 민족은 토지 권원을 유지했습니다."
  },
  "te_jud_lc_p_trust_no_desc": {
-  "en": "The highest court ruled that a company breaks no law by growing to dominate its trade.",
-  "ko": "최고 법원은 기업이 업계를 지배할 만큼 성장하는 것은 위법이 아니라고 판결했습니다."
+  "en": "A company breaks no law by growing to dominate its trade.",
+  "ko": "기업이 업계를 지배할 만큼 성장하는 것은 위법이 아닙니다."
  },
  "te_jud_lc_p_trust_up_desc": {
-  "en": "The highest court ordered a trust divided into separate companies.",
-  "ko": "최고 법원은 트러스트를 여러 개의 별도 기업으로 분할하라고 명령했습니다."
+  "en": "A trust that dominates its trade may be divided into separate companies.",
+  "ko": "업계를 지배하는 트러스트는 여러 개의 별도 기업으로 분할될 수 있습니다."
  },
  "te_jud_lc_p_warrant_no_desc": {
-  "en": "The highest court ruled that the police need no warrant for the records a company holds on its customers.",
-  "ko": "최고 법원은 기업이 고객에 대해 보유한 기록은 경찰이 영장 없이 볼 수 있다고 판결했습니다."
+  "en": "The police need no warrant for the records a company holds on its customers.",
+  "ko": "경찰은 기업이 고객에 대해 보유한 기록을 영장 없이 볼 수 있습니다."
  },
  "te_jud_lc_p_warrant_up_desc": {
-  "en": "The highest court ruled that the police need a warrant to read the records of where a person has been.",
-  "ko": "최고 법원은 경찰이 한 사람의 이동 기록을 읽으려면 영장이 필요하다고 판결했습니다."
+  "en": "The police need a warrant to read the records of where a person has been.",
+  "ko": "경찰이 한 사람의 이동 기록을 읽으려면 영장이 필요합니다."
  },
  "te_jud_lc_statute_desc": {
-  "en": "We passed a law to undo a ruling of the highest court, and spent much of our standing with the legislature on it.",
-  "ko": "우리는 최고 법원의 판결을 뒤집는 법을 통과시켰고, 이를 위해 의회에서 쌓은 신망을 크게 소모했습니다."
+  "en": "We passed a law to undo a ruling of the highest court, and spent much of our authority on it.",
+  "ko": "우리는 최고 법원의 판결을 뒤집는 법을 통과시켰고, 이를 위해 권위를 크게 소모했습니다."
  },
  "te_jud_literate_public_desc": {
   "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
@@ -15768,8 +15932,8 @@
   "ko": "이 운동을 대변하는 과학자가 공직에 있습니다."
  },
  "te_lum_stand_excused_desc": {
-  "en": "A star was excused from the draft.",
-  "ko": "스타가 징집에서 면제되었습니다."
+  "en": "A star was excused from the draft. This ends with the war.",
+  "ko": "스타가 징집에서 면제되었습니다. 전쟁이 끝나면 만료됩니다."
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -15792,8 +15956,8 @@
   "ko": "업적으로 존경받는 누군가가 이 운동을 대변합니다."
  },
  "te_lum_stand_tour_desc": {
-  "en": "A star performs for the troops.",
-  "ko": "스타가 장병들을 위해 공연합니다."
+  "en": "A star performs for the troops. This ends with the war.",
+  "ko": "스타가 장병들을 위해 공연합니다. 전쟁이 끝나면 만료됩니다."
  },
  "te_lum_stars": {
   "en": "Resident Stars",
@@ -15827,6 +15991,50 @@
   "en": "How strongly we want it back",
   "ko": "우리가 그것을 되찾기를 얼마나 강하게 원하는지"
  },
+ "te_occ_duty_modifier_desc": {
+  "en": "Our officers and officials are running another country.",
+  "ko": "우리 장교와 관리들이 다른 나라를 운영하고 있습니다."
+ },
+ "te_occ_land_bar_desc": {
+  "en": "How far our people accept the new order",
+  "ko": "우리 국민이 새로운 질서를 받아들이는 정도"
+ },
+ "te_occ_occupied_modifier_desc": {
+  "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
+  "ko": "외국 군대가 이 나라에 주둔하고 있으며, 그 지휘관이 외교 문제의 최종 결정권을 가집니다."
+ },
+ "te_occ_order_falls_modifier_desc": {
+  "en": "The occupier has gone, and few people defend the government it left behind.",
+  "ko": "점령국은 떠났고, 점령국이 남긴 정부를 지키려는 사람은 거의 없습니다."
+ },
+ "te_occ_order_stands_modifier_desc": {
+  "en": "The occupier has gone, and the government it made is still in office.",
+  "ko": "점령국은 떠났고, 점령국이 세운 정부는 여전히 집권하고 있습니다."
+ },
+ "te_occ_power_bar_desc": {
+  "en": "How far the occupied people accept the new order",
+  "ko": "점령지 국민이 새로운 질서를 받아들이는 정도"
+ },
+ "te_occ_punished_modifier_desc": {
+  "en": "The occupier is taking machines out of our factories as payment for the war.",
+  "ko": "점령국이 전쟁의 대가로 우리 공장에서 기계를 뜯어 가고 있습니다."
+ },
+ "te_occ_rebuilder_modifier_desc": {
+  "en": "We left a beaten country with a government that stands on its own.",
+  "ko": "우리는 패전국에 스스로 설 수 있는 정부를 남기고 떠났습니다."
+ },
+ "te_occ_rebuilt_modifier_desc": {
+  "en": "The occupier is paying for public works.",
+  "ko": "점령국이 공공사업 비용을 대고 있습니다."
+ },
+ "te_occ_unrest_modifier_desc": {
+  "en": "The people don't accept the occupier or the government it made. The effect grows as Consent falls below 50.",
+  "ko": "국민은 점령국도, 점령국이 세운 정부도 받아들이지 않습니다. 동의도가 50 아래로 떨어질수록 효과가 커집니다."
+ },
+ "te_occ_wasted_modifier_desc": {
+  "en": "We occupied a beaten country, and the government we made there has few friends.",
+  "ko": "우리는 패전국을 점령했지만, 그곳에 세운 정부에는 지지자가 거의 없습니다."
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "ko": "국립 사관학교에서 교육받은 장교들은 정치에 발언권을 가진 자신감 있고 결속력 강한 계급을 이룹니다. $pm_officer_academies$에서 훈련한 정규군 대대의 비율에 비례합니다."
@@ -15848,8 +16056,8 @@
   "ko": "군부의 장교와 그 가족입니다. 시민권법이 복무를 기준으로 판단할 수 있도록 별도의 [concept_social_class]을 이룹니다."
  },
  "te_ops_army_bar_desc": {
-  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
-  "ko": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!(으)로 이동 중"
+  "en": "[concept_te_backing_army]: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "ko": "[concept_te_backing_army]: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!(으)로 이동 중"
  },
  "te_ops_army_called_desc": {
   "en": "The generals saved our leader from a plot, and they expect to be consulted.",
@@ -15895,6 +16103,10 @@
   "en": "The leadership changed hands by a road that the party had never agreed on.",
   "ko": "당이 합의한 적 없는 방식으로 지도부가 바뀌었습니다."
  },
+ "te_ops_land_lost_desc": {
+  "en": "We gave up land for an armistice, and the party and the army want to know who agreed to it.",
+  "ko": "우리는 정전 협정을 위해 땅을 내주었고, 당과 군부는 누가 여기에 동의했는지 알고 싶어 합니다."
+ },
  "te_ops_open_congress_desc": {
   "en": "Delegates at the last party congress were allowed to speak against the leadership.",
   "ko": "지난 당 대회에서는 대의원들이 지도부에 반대하는 발언을 할 수 있었습니다."
@@ -15904,16 +16116,16 @@
   "ko": "지난 당 대회의 모든 대의원은 지도자의 집무실에서 직접 골랐습니다."
  },
  "te_ops_party_bar_desc": {
-  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
-  "ko": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!(으)로 이동 중"
+  "en": "[concept_te_backing_party]: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "ko": "[concept_te_backing_party]: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!(으)로 이동 중"
  },
  "te_ops_personal_rule_desc": {
   "en": "The leader decides alone, and the party's committees sign what they are sent.",
   "ko": "지도자가 혼자 결정하고, 당의 위원회는 내려온 것에 서명합니다."
  },
  "te_ops_police_bar_desc": {
-  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
-  "ko": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!(으)로 이동 중"
+  "en": "[concept_te_backing_police]: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "ko": "[concept_te_backing_police]: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!(으)로 이동 중"
  },
  "te_ops_purged": {
   "en": "The Apparatus Purged",
@@ -16348,8 +16560,8 @@
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 기술 금수를 부과했습니다."
  },
  "te_rc_technology_embargo_desc": {
-  "en": "Cuts another [concept_country]'s [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation], times 50 at $principle_group_technology_controls$ III, 75 at IV or 100 at V, in percent. The cut is at most 50%. A bloc with 40% of the world's innovation cuts it by 20%, 30% or 40%. Only one country can be embargoed at a time.",
-  "ko": "다른 [concept_country]의 [concept_technology_spread]를 세계 주간 [concept_innovation]에서 블록이 차지하는 비중에 $principle_group_technology_controls$ III에서는 50, IV에서는 75, V에서는 100을 곱한 값(%)만큼 감소시킵니다. 감소량은 최대 50%입니다. 세계 혁신의 40%를 가진 블록은 20%, 30% 또는 40%를 감소시킵니다. 금수는 한 번에 한 국가에만 부과할 수 있습니다."
+  "en": "Cuts another [concept_country]'s [concept_technology_spread] by at most 50%. The cut grows with the bloc's share of the world's weekly [concept_innovation] and with its tier of $principle_group_technology_controls$.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] Only one country can be embargoed at a time.",
+  "ko": "다른 [concept_country]의 [concept_technology_spread]를 최대 50% 감소시킵니다. 감소량은 세계 주간 [concept_innovation]에서 블록이 차지하는 비중과 $principle_group_technology_controls$ 단계가 높을수록 커집니다.[AddLocalizationIf(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('te_rc_embargo_points'), '(CFixedPoint)0'), 'te_rc_technology_embargo_now_tt')] 금수는 한 번에 한 국가에만 부과할 수 있습니다."
  },
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
@@ -16403,6 +16615,70 @@
   "en": "People here live behind fences and walk long distances to their fields.",
   "ko": "이곳 사람들은 울타리 안에서 살며 밭까지 먼 길을 걸어갑니다."
  },
+ "te_rec_ask_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has settled with us, and we now accept its government.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리와 합의했고, 이제 우리는 그 정부를 인정합니다."
+ },
+ "te_rec_ask_action_action_notification_third_party_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 이제 [INITIATOR_COUNTRY.GetName]의 정부를 인정합니다."
+ },
+ "te_rec_ask_action_desc": {
+  "en": "Ask a country that refuses our government to accept it. If it agrees, we owe it an [concept_obligation].",
+  "ko": "우리 정부를 인정하지 않는 국가에 인정을 요청합니다. 상대가 동의하면 우리는 [concept_obligation]을 빚집니다."
+ },
+ "te_rec_ask_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to accept our government",
+  "ko": "[TARGET_COUNTRY.GetName]에 우리 정부를 인정해 달라고 요청"
+ },
+ "te_rec_ask_action_effect_desc_global": {
+  "en": "Asks a country to accept a [concept_te_new_government]",
+  "ko": "[concept_te_new_government]를 인정해 달라고 요청"
+ },
+ "te_rec_ask_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to accept its government",
+  "ko": "[COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 자국 정부를 인정해 달라고 요청"
+ },
+ "te_rec_refuse_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with our government.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 이제 우리 정부를 상대합니다."
+ },
+ "te_rec_refuse_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with our government.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리 정부를 상대하지 않겠다고 합니다."
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with the government of [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 이제 [TARGET_COUNTRY.GetName]의 정부를 상대합니다."
+ },
+ "te_rec_refuse_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with the new government of [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 신정부를 상대하지 않겠다고 합니다."
+ },
+ "te_rec_refuse_action_desc": {
+  "en": "Declare that we won't deal with the people who took power there. Their government loses [concept_legitimacy] for as long as we refuse it. If we do nothing, we accept the [concept_te_new_government].",
+  "ko": "그곳에서 권력을 잡은 이들을 상대하지 않겠다고 선언합니다. 우리가 인정을 거부하는 동안 그 정부는 [concept_legitimacy]을 잃습니다. 아무것도 하지 않으면 [concept_te_new_government]를 인정하는 것입니다."
+ },
+ "te_rec_refuse_action_effect_desc_first": {
+  "en": "We refuse the government of [TARGET_COUNTRY.GetName]",
+  "ko": "[TARGET_COUNTRY.GetName]의 정부를 인정하지 않음"
+ },
+ "te_rec_refuse_action_effect_desc_global": {
+  "en": "Refuses a [concept_te_new_government]",
+  "ko": "[concept_te_new_government]를 인정하지 않음"
+ },
+ "te_rec_refuse_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] refuses the government of [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 정부를 인정하지 않음"
+ },
+ "te_rec_refused": {
+  "en": "Refused Abroad",
+  "ko": "국제적 불인정"
+ },
+ "te_rec_refused_desc": {
+  "en": "Other countries won't deal with the people who took power here. The Diplomacy panel shows which ones refuse this [concept_te_new_government].",
+  "ko": "다른 국가들이 이곳에서 권력을 잡은 이들을 상대하려 하지 않습니다. 어느 국가가 이 [concept_te_new_government]를 인정하지 않는지는 외교 패널에 표시됩니다."
+ },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
   "ko": "모든 연대에 군목이 있어 기도를 이끌고 전사자의 가족에게 편지를 씁니다. 군목을 둔 대대의 비율에 비례합니다."
@@ -16410,6 +16686,22 @@
  "te_renaissance_no_homeland_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended with no homeland of its culture left",
   "ko": "해당 문화의 본토가 하나도 남지 않아 $concept_journal_entry$이 종료되었습니다"
+ },
+ "te_renunciation_of_war": {
+  "en": "Renunciation of War",
+  "ko": "전쟁 포기"
+ },
+ "te_renunciation_of_war_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will start no diplomatic plays",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](은)는 외교전을 시작하지 않음"
+ },
+ "te_renunciation_of_war_desc": {
+  "en": "A promise to give up war as an instrument of policy. The country that makes it keeps its army, its allies and the right to defend itself.",
+  "ko": "전쟁을 정책 수단으로 삼지 않겠다는 약속입니다. 약속한 국가는 군대와 동맹, 자위권을 그대로 유지합니다."
+ },
+ "te_renunciation_of_war_effects_desc": {
+  "en": "• The source country can't start a [concept_diplomatic_play], except for independence from its [concept_overlord].\\n• It can't join the side that started a play, unless its overlord did. It can still defend itself and join a defender.\\n• Its alliances and pacts stand.\\n• Breaking the treaty within its [concept_binding_period] costs it 10 to 50 relations and 5 to 20 [concept_infamy].",
+  "ko": "• 원천국은 [concept_overlord]으로부터의 독립을 위한 경우를 제외하고 [concept_diplomatic_play]을 시작할 수 없습니다.\\n• 지배국이 시작한 경우가 아니면 외교전을 시작한 쪽에 가담할 수 없습니다. 자국을 방어하거나 방어 측에 가담하는 것은 가능합니다.\\n• 동맹과 조약은 유지됩니다.\\n• [concept_binding_period] 안에 조약을 파기하면 관계가 10에서 50까지 하락하고 [concept_infamy]이 5에서 20까지 오릅니다."
  },
  "te_reparations": {
   "en": "Reparations",
@@ -16623,6 +16915,18 @@
   "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
   "ko": "• $te_security_cooperation_tt$\\n• 시간이 지남에 따라 관계가 개선됩니다(최대 +40).\\n• 두 국가가 전쟁에 돌입하면 종료됩니다."
  },
+ "te_sg_betrayed_modifier_desc": {
+  "en": "The government named a date for independence and then withdrew it.",
+  "ko": "정부가 독립 날짜를 정했다가 철회했습니다."
+ },
+ "te_sg_prepared_modifier_desc": {
+  "en": "Our officials and ministers learned their work before independence came.",
+  "ko": "우리 관리와 장관들은 독립이 오기 전에 업무를 익혔습니다."
+ },
+ "te_sg_promised_modifier_desc": {
+  "en": "The government has published the date on which this people's country will be independent.",
+  "ko": "정부가 이 민족의 나라가 독립할 날짜를 공표했습니다."
+ },
  "te_soldiers_caste": {
   "en": "Soldiers",
   "ko": "군인"
@@ -16654,6 +16958,74 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "ko": "우주군 기지의 사람들로, 함대의 승무원이자 해병으로 싸웁니다."
+ },
+ "te_spr_courted": {
+  "en": "Courted by Both Sides",
+  "ko": "양측의 구애"
+ },
+ "te_spr_courted_desc": {
+  "en": "Both superpowers send us engineers, teachers and visiting ministers.",
+  "ko": "두 초강대국 모두 우리에게 기술자와 교사, 방문 장관들을 보냅니다."
+ },
+ "te_spr_dividend": {
+  "en": "Dividend of Calm",
+  "ko": "평온의 배당"
+ },
+ "te_spr_dividend_desc": {
+  "en": "Strain with the other superpower is under 40, and the world trusts us a little more.",
+  "ko": "다른 초강대국과의 대립도가 40 미만이며, 세계는 우리를 조금 더 신뢰합니다."
+ },
+ "te_spr_following": {
+  "en": "Friends Among the Non-Aligned",
+  "ko": "비동맹국의 친구들"
+ },
+ "te_spr_following_desc": {
+  "en": "Part of the non-aligned world stands closer to us than to the other superpower.",
+  "ko": "비동맹 세계의 일부가 다른 초강대국보다 우리에게 더 가까이 서 있습니다."
+ },
+ "te_spr_footing": {
+  "en": "Superpower Footing",
+  "ko": "초강대국 태세"
+ },
+ "te_spr_footing_desc": {
+  "en": "We are holding a camp together against the other superpower. This grows with the Strain between us.",
+  "ko": "우리는 다른 초강대국에 맞서 한 진영을 묶어 두고 있습니다. 양국 사이의 대립도가 높을수록 효과가 커집니다."
+ },
+ "te_spr_outlasted": {
+  "en": "The Last Superpower",
+  "ko": "마지막 초강대국"
+ },
+ "te_spr_outlasted_desc": {
+  "en": "The other superpower can no longer match us.",
+  "ko": "다른 초강대국은 더 이상 우리에게 맞설 수 없습니다."
+ },
+ "te_spr_settled": {
+  "en": "The Quarrel Settled",
+  "ko": "해소된 다툼"
+ },
+ "te_spr_settled_desc": {
+  "en": "We and the other superpower have ended our rivalry and put it behind us.",
+  "ko": "우리와 다른 초강대국은 경쟁을 끝내고 과거로 돌렸습니다."
+ },
+ "te_spr_stood_firm_desc": {
+  "en": "A superpower told us to turn away from its rival, and we refused.",
+  "ko": "한 초강대국이 경쟁국에 등을 돌리라고 했고, 우리는 거절했습니다."
+ },
+ "te_spr_strain_bar_desc": {
+  "en": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!",
+  "ko": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!를 향해 이동 중"
+ },
+ "te_spr_vow": {
+  "en": "Declared Non-Aligned",
+  "ko": "비동맹 선언"
+ },
+ "te_spr_vow_desc": {
+  "en": "We have told both superpowers that we will join neither camp.",
+  "ko": "우리는 두 초강대국에 어느 진영에도 가담하지 않겠다고 밝혔습니다."
+ },
+ "te_spr_went_over_desc": {
+  "en": "We had declared ourselves non-aligned, and we gave it up.",
+  "ko": "우리는 비동맹을 선언했다가 포기했습니다."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
@@ -16800,8 +17172,8 @@
   "ko": "우리 거장 중 한 사람이 세계상을 받았습니다."
  },
  "te_wp_nobody": {
-  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work.",
-  "ko": "아직 세계에 자격을 갖춘 사람이 없습니다. 거장은 5년 동안 활동한 뒤에야 후보가 됩니다."
+  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work, and a ruler after a deed for peace.",
+  "ko": "아직 세계에 자격을 갖춘 사람이 없습니다. 거장은 5년 동안 활동한 뒤에야, 통치자는 평화를 위한 업적을 세운 뒤에야 후보가 됩니다."
  },
  "te_wp_peace_broken_desc": {
   "en": "We started a war while our prize for peace was still fresh.",

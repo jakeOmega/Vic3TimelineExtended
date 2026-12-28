@@ -4067,6 +4067,7 @@ te_pa_teardown = {
 		# package 5: counter-polarization's (the next quarter with the rule on reads it again)
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }
 		te_pa_drop = { VAR = te_pa_pv_counter_w }
+		te_pa_drop = { VAR = te_pa_pv_counter_on }
 	}
 	# Package 3: a covert oversight's scandal (its end month stays, so the rule's return applies what is left of it),
 	# and an ask staged for te_pa.480.
@@ -4968,6 +4969,7 @@ te_pa_gen_ver_check = {
 					te_pa_drop = { VAR = te_pa_side_of }
 					te_pa_drop = { VAR = te_pa_side_sign }
 					te_pa_drop = { VAR = te_pa_side_spent }
+					te_pa_drop = { VAR = te_pa_side_hidden }
 				}
 				te_pa_sides_clear = yes
 				remove_variable = te_pa_side_law

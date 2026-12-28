@@ -455,7 +455,7 @@ No self-checks: each reads variables the mod already reads elsewhere. What only 
 
 ## The colony economy (2026-12-24)
 
-On since 2026-12-24 (`te_solar_expansion_on`). Only what neither
+Switched off for the next release (2026-12-25), so set it to `always = yes` on a scratch copy to test (`te_solar_expansion_on`). Only what neither
 the panel nor the log would show failing:
 
 1. **Exports reach the budget.** Hold a peopled colony with a Space Program. After a month the Budget panel's income shows

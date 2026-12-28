@@ -951,6 +951,51 @@ te_crim_quarter = {
 			te_crim_pv_inf_made = yes
 		}
 	}
+	# The crackdown: a player's Restrained posture acts by itself (the owner, 2026-12-27), one action a quarter, so its
+	# costs don't fall together, each only with the authority to spare. A Purge once its Bought Officials are known; a
+	# Task Force while a holding is worth it; then a Raid, which waits for one, or a prosecution. No Raid during an
+	# Informal Truce (it would break a permanent one), no Task Force after its player let a judge's murder rest.
+	else_if = {
+		limit = { var:te_pa_posture ?= -1 }
+		if = {
+			limit = {
+				var:te_crim_cbo_known ?= 1
+				te_pa_v_cbo >= te_crim_auto_min
+				te_crim_purge_left <= 0
+			}
+			te_crim_sa_purge = yes
+		}
+		else_if = {
+			limit = {
+				te_crim_located = no
+				te_crim_auto_top >= te_crim_auto_min
+				scope:te_pa_home = {
+					authority >= te_crim_auto_tf_auth
+					NOT = { has_modifier = te_crim_courts_cowed }
+				}
+			}
+			te_crim_sa_tf = yes
+		}
+		else_if = {
+			limit = {
+				te_crim_located = yes
+				te_crim_auto_top >= te_crim_auto_min
+				te_crim_raid_left <= 0
+				NOT = { has_variable = te_pa_pv_trc }
+				scope:te_pa_home = { authority >= te_crim_auto_raid_auth }
+			}
+			te_crim_sa_raid = yes
+		}
+		else_if = {
+			limit = {
+				te_crim_located = yes
+				te_crim_auto_top >= te_crim_auto_min
+				te_crim_pros_left <= 0
+				scope:te_pa_home = { authority >= te_crim_auto_pros_auth }
+			}
+			te_crim_sa_pros = yes
+		}
+	}
 	# step 4c: a reform that hurts it, stalled through its Bought Officials (here, as a cartel firm's is from its
 	# quarter, since a law can start and end between two turns)
 	if = {
@@ -1117,7 +1162,8 @@ te_crim_state_pulse = {
 # ---------------------------------------------------------------------------
 # Step 3a: the state against the network (te_crim_act_values.txt; the buttons in te_crim_sguis.txt). Exposure and the
 # search for its Bought Officials at its turn; a Task Force's end at its quarter; the four actions, each with the
-# network as THIS and its country as scope:te_pa_home; an AI government's use of them at the network's quarter.
+# network as THIS and its country as scope:te_pa_home; an AI government's use of them, and a player's Restrained
+# posture's (the crackdown), at the network's quarter.
 # Ledger: 872 Task Force opened, 873 it closes, 874 prosecuted, 875 raided, 876 purged, 877 Bought Officials found.
 # ---------------------------------------------------------------------------
 
@@ -1178,8 +1224,13 @@ te_crim_cmd_posture = {
 }
 
 # Network scope: Open a Task Force (872). Its holdings are Located for te_crim_tf_len months; the country pays
-# te_crim_task_force's authority for as long, more under stronger privacy rights (te_crim_tf_price).
+# te_crim_task_force's authority for as long, more under stronger privacy rights (te_crim_tf_price). One reopened after
+# a judge's murder (te_crim.3) may find the crackdown's already open, so the old cost goes first.
 te_crim_sa_tf = {
+	if = {
+		limit = { scope:te_pa_home = { has_modifier = te_crim_task_force } }
+		scope:te_pa_home = { remove_modifier = te_crim_task_force }
+	}
 	set_variable = { name = te_crim_tf_m value = te_history_month_index }
 	set_variable = { name = te_crim_tf_n value = te_crim_tf_len }
 	te_pa_ledger_firm = { VERB = 872 }
@@ -1599,7 +1650,7 @@ te_crim_lb_cmd_lift = {
 # Step 4c: the stall and Entitled's demand
 # ---------------------------------------------------------------------------
 # Against reforms that hurt it (te_crim_reform_hurts) a network uses the firms' stall (te_pa_do_stall): it spends
-# te_crim_stall_cost of its Bought Officials for one enactment setback, at most once in te_crim_stall_months (half that
+# te_crim_stall_cost of its Bought Officials for one enactment setback, at most once in te_crim_stall_months (down to half that
 # once Entitled), and the country's te_pa_stall_law/_month keep a law to one setback a year from firms and network
 # together. Its line (926) names the law, and the state sees it only once its Bought Officials are known.
 # An Entitled network (te_crim_entitled) holding an Informal Truce demands, once in te_crim_ent_ask_years, that the Truce

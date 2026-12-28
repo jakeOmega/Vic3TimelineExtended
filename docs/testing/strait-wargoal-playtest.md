@@ -28,6 +28,12 @@ with the commit that fixed it.
 |---|---|---|
 | **AI.** In an observer run, grep `TE_SELF_CHECK OK te_seize_strait` for `ai=1`. | Whether the AI ever uses it. It has no weight of its own. | Never by 2000 is acceptable; record it. |
 
+## Enforcement by occupation (2026-12-25)
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Holding the state enforces the goal mid-war.** Occupy at least half of the target state in a war with a Seize Strait goal. | The goal's enforcement bar fills (20 weeks), then `TE_SELF_CHECK OK te_seize_strait` in `debug.log` while the war goes on, and the shore changes hands once. No base-game goal is both `custom` and `no_mirror`, so nobody has seen the engine do it. | The bar never shows: the engine doesn't enforce a `custom` goal by occupation. Try `method = territorial`, and correct the player guide's "Seizing a strait". |
+
 ## Readings
 
 **2026-11-09: the first enforcement read OK.** A 1.15 game, August 1872 (launch of 17:34, `debug.log`):

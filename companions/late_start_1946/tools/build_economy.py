@@ -46,6 +46,7 @@ FARMS = {f"building_{b}" for b in (
     "silk_plantation").split()}
 WILD = {f"building_{b}" for b in "logging_camp rubber_plantation fishing_wharf".split()}
 MINES = {f"building_{b}" for b in "coal_mine iron_mine lead_mine sulfur_mine gold_mine copper_mine oil_rig".split()}
+RUSHES = {"building_oil_rig", "building_rubber_plantation"}     # like gold, finding these starts a rush (te_late_start_old_finds)
 FACTORIES = {f"building_{b}" for b in (
     "food_industry textile_mill furniture_manufactory glassworks tooling_workshop paper_mill chemical_plant "
     "explosives_factory synthetics_plant steel_mill motor_industry automotive_industry electrics_industry shipyard "
@@ -98,10 +99,10 @@ TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
 # Made where data/real_output.csv says they were, wherever they are used: the part of the way each country goes from what
 # it would make for itself to its real part of the world's. The most that keeps prices, profits and incomes near what they were
-MEASURED = {"automobiles": 0.75, "steel": 0.35, "steamers": 0.3}
+MEASURED = {"automobiles": 0.75, "steel": 0.35, "steamers": 1.0}
 UNKNOWN = {"steamers": ("RUS", "JAP", "GUK", "GUS", "GFR", "GSV")}     # they made no returns: left as they are
 YARD = 1.4e5                # the industrial workers from which a market with a port has a shipyard of its own, with 5,000 jobs
-APART = {"BUR", "HND", "JAP", "PHI", "SKO"}     # subjects with a market of their own by 1952, who need one too
+APART = {"BUR", "GUK", "HND", "JAP", "PHI", "SKO"}     # subjects with a market of their own by 1952, who need one too
 FIRM = ("oil", "grain", *MEASURED)      # what a country delivers before its own people have enough
 FILLED = {"oil": 1, "grain": 1}         # the part of what countries lack that others sell them, 0.6 for other goods
 OIL = 0.6                   # the part of data/oil.csv the exporters pump: with more, Venezuela's falls a third under base
@@ -110,7 +111,10 @@ ABROAD = 0.5                # the part of what exported oil earned that its fore
 
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
-BUILDERS = 1.0              # the part of the new building wants() counts that every country's own builders can do, at least
+SEATS = {"HND": "BOMBAY", "POR": "ESTREMADURA"}     # where investors live and trade goes through, if not the state with the most
+                            # people: East Bengal took both to Pakistan in 1947, with a third of India's firms
+BUILDERS = 0.8              # the part of the new building wants() counts that every country's own builders can do, at least: at 1.0
+                            # Communist China's sectors could not cover their wages (tools/estimate_economy.py)
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
 BARREL = 9.5                # the oil that stands for a thousand barrels a day, so that America's wells about cover its use
 
@@ -1326,7 +1330,8 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
                 group = next(g for g in plain(game()["Buildings"][site.building], "production_method_groups")
                              if name in plain(game()["PM Groups"][g], "production_methods"))
                 wanted[tag][f"{site.building} {group}"][name].add(state)
-    lines = ["# Global scope: puts back the methods that need electricity, once the power plants have run", "te_late_start_power_on = {"]
+    lines = ["# Global scope: puts back the methods that need electricity, once the power plants have run. Only where a building doesn't",
+             "# run the method (te_late_start_run_on)", "te_late_start_power_on = {"]
     for tag, groups in sorted(wanted.items()):
         lines.append(f"\tc:{tag} ?= {{")
         apart: dict[str, list[tuple[str, str]]] = defaultdict(list)
@@ -1334,20 +1339,20 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
             building = key.split()[0]
             for i, (name, states) in enumerate(sorted(methods.items(), key=lambda e: (-len(e[1]), e[0]))):
                 if i == 0:
-                    lines.append(f"\t\tte_activate_production_method = {{ BUILDING = {building} PM = {name} }}")
+                    lines.append(f"\t\tte_late_start_run_on = {{ BUILDING = {building} PM = {name} }}")
                 else:
                     for state in states:
                         apart[state].append((building, name))
         lines.append("\t}")
         for state, pairs in sorted(apart.items()):
             lines.append(f"\ts:STATE_{state}.region_state:{tag} ?= {{")
-            lines += [f"\t\tte_activate_production_method = {{ BUILDING = {building} PM = {name} }}" for building, name in pairs]
+            lines += [f"\t\tte_late_start_run_on_here = {{ BUILDING = {building} PM = {name} }}" for building, name in pairs]
             lines.append("\t}")
     for zone in sorted(places, key=lambda z: -z.population):
         if zone.owner in wanted:
             for name in filter(electric, town_methods(zone)):
                 at = lines.index(f"\tc:{zone.owner} ?= {{") + 1
-                lines.insert(at, f"\t\tte_activate_production_method = {{ BUILDING = building_urban_center PM = {name} }}")
+                lines.insert(at, f"\t\tte_late_start_run_on = {{ BUILDING = building_urban_center PM = {name} }}")
             wanted.pop(zone.owner)
     return [*lines, "}", ""]
 
@@ -1460,6 +1465,7 @@ def outputs() -> dict[Path, str]:
         for s, n in zone.people.items():
             if n > (center.get(zone.owner + "=") or 0):
                 center[zone.owner], center[zone.owner + "="] = s, n
+    center |= SEATS
     acres: dict[str, tuple[float, float]] = {}     # {state: the land its owners need together, the most any needs for its part}
     houses = {tag: round(n) for tag, n in traders(flows, {t.owner: tag for tag, members in markets(places).items() for t in members}).items()}
     people: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
@@ -1492,8 +1498,11 @@ def outputs() -> dict[Path, str]:
                 continue
             everything[tag, s] = sites[s]
             lines = [head]
-            lines += [f"\t\t\tforce_resource_discovery = {b.building}" for b in sites[s]
-                      if b.building in regions()[s]["hidden"] for _ in range(4)]
+            hidden = [b.building for b in sites[s] if b.building in regions()[s]["hidden"]]
+            gold = regions()[s]["gold fields"] and any(b.building == "building_gold_mine" and b.levels for b in sites[s])
+            if gold or RUSHES & set(hidden):
+                lines.append("\t\t\towner = { te_late_start_old_finds = yes }")
+            lines += [f"\t\t\tforce_resource_discovery = {b}" for b in hidden for _ in range(4)]
             if regions()[s]["gold fields"] and (mines := sum(b.levels for b in sites[s] if b.building == "building_gold_mine")):
                 # The game digs up gold fields before mines: find them all, then use up two or more at a time
                 lines += ["\t\t\tforce_resource_discovery = building_gold_field"] * 4
@@ -1510,8 +1519,7 @@ def outputs() -> dict[Path, str]:
             continue
         seen.add(zone.owner)
         towns.append(f"\tc:{zone.owner} ?= {{")
-        for name in town_methods(zone):
-            towns.append(f"\t\tactivate_production_method = {{ building_type = building_urban_center production_method = {name} }}")
+        towns += [f"\t\tte_late_start_run_on = {{ BUILDING = building_urban_center PM = {name} }}" for name in town_methods(zone) if not electric(name)]
         towns.append("\t}")
     found = {}
     history = ROOT / "common" / "history"
@@ -1521,12 +1529,16 @@ def outputs() -> dict[Path, str]:
             for s, inner in sorted(made[group].items()):
                 lines += [f"\ts:STATE_{s} = {{", *inner, "\t}"]
             found[history / folder / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
-    found[history / "production_methods" / "te_late_start_towns.txt"] = "\n".join([STAMP, "PRODUCTION_METHODS = {", *towns, "}", ""])
+    found[history / "production_methods" / "te_late_start_towns.txt"] = "\n".join([
+        STAMP, "# Empty: a method set here comes on top of the same one that the town center already runs. See te_late_start_run_towns",
+        "PRODUCTION_METHODS = {", "}", ""])
     lines = [STAMP, "", "# Land for the states whose farmers have multiplied since 1836. Before the land technology adds",
              "te_late_start_add_farmland = {",
              *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in more_land(acres).items()), "}", ""]
     found[ROOT / "common" / "scripted_effects" / "te_late_start_farmland.txt"] = "\n".join(lines)
-    found[ROOT / "common" / "scripted_effects" / "te_late_start_power.txt"] = "\n".join([STAMP, "", *power_on(places, everything)])
+    found[ROOT / "common" / "scripted_effects" / "te_late_start_power.txt"] = "\n".join([
+        STAMP, "", "# Global scope, as the campaign opens: how each country's town centers run. The methods that need electricity come ten days later",
+        "te_late_start_run_towns = {", *towns, "}", "", *power_on(places, everything)])
     return build_companies.hand_over(found)
 
 

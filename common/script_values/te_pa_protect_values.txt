@@ -372,7 +372,7 @@ te_pa_pp_weight_value = {
 	multiply = te_pa_pp_w_tier
 	if = { limit = { te_pa_military_ties = { OTHER = scope:te_pa_pp_q_home } } add = te_pa_pp_w_ally }
 	else_if = { limit = { is_in_same_power_bloc = scope:te_pa_pp_q_home } add = te_pa_pp_w_bloc }
-	else_if = { limit = { scope:te_pa_pp_q_home.relations:this >= relations_threshold:cordial } add = te_pa_pp_w_friendly }
+	else_if = { limit = { "relations(scope:te_pa_pp_q_home)" >= relations_threshold:cordial } add = te_pa_pp_w_friendly }
 }
 
 te_pa_pp_ai_accept_value = {

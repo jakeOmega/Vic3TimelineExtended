@@ -201,3 +201,32 @@ te_late_start_zones_are_whole = {
 	te_late_start_zone_is_held = { TAG = GFR BY = FRA }
 	te_late_start_zone_is_held = { TAG = GSV BY = RUS }
 }
+
+# Diplomatic play scope: the United States and the Soviet Union stand behind opposite sides, and neither leads one
+te_late_start_superpowers_opposed = {
+	OR = {
+		AND = {
+			any_scope_initiator_ally = { c:USA ?= this }
+			any_scope_target_ally = { c:RUS ?= this }
+		}
+		AND = {
+			any_scope_initiator_ally = { c:RUS ?= this }
+			any_scope_target_ally = { c:USA ?= this }
+		}
+	}
+}
+
+# Any scope: Soviet troops left Iran for a promise of oil, and Iran's parliament has not voted on it
+te_late_start_north_oil_waits = {
+	global_var:te_late_start_north_oil ?= 1
+	exists = c:RUS
+	c:PER ?= {
+		is_subject = no
+		NOT = { has_war_with = c:RUS }
+	}
+}
+
+# Any scope: the Soviet company for Iran's northern oil is at work
+te_late_start_north_oil_shared = {
+	global_var:te_late_start_north_oil ?= 2
+}

@@ -519,6 +519,7 @@ te_ecw.33 = {
 	option = {
 		name = te_ecw.33.c
 		trigger = {
+			te_has_renounced_plays = no
 			NOT = { has_truce_with = c:CZH }
 			is_diplomatic_play_committed_participant = no
 			is_at_war = no
@@ -1017,7 +1018,7 @@ te_ecw.40 = {
 		}
 		if = {
 			limit = { is_power_bloc_leader = yes }
-			power_bloc = { add_cohesion_number = -5 }
+			power_bloc = { add_cohesion_number = -15 }
 		}
 		custom_tooltip = te_ecw_tt_tito_spared
 		ai_chance = {
@@ -1172,6 +1173,10 @@ te_ecw.42 = {
 			c:YUG ?= { add_modifier = { name = te_ecw_advisers_gone months = 48 } }
 		}
 		add_modifier = { name = te_ecw_party_in_line months = 24 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 5 }
+		}
 		ai_chance = { base = 20 }
 	}
 
@@ -1199,6 +1204,10 @@ te_ecw.42 = {
 			change_relations = { country = c:YUG value = -20 }
 		}
 		add_modifier = { name = te_ecw_army_on_the_border months = 36 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 5 }
+		}
 		ai_chance = { base = 6 }
 	}
 

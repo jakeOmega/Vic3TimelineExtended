@@ -31,12 +31,13 @@ LAST_DAYS = 105         # what the engine leaves, on average, to somebody who st
 SHOT = ("Gandhi", "of Transjordan")     # an event reports their murder, so old age waits a year longer
 ROLES = ("ruler", "heir", "ig_leader", "general", "admiral", "agitator")
 BATTALION = 5000        # soldiers one battalion of the game stands for
-MIXES = ("armor", "artillery", "aircraft", "marines")
+MIXES = ("armor", "light_tanks", "artillery", "aircraft", "marines")
 # Best first: the tool takes the first one the country's technology allows
 UNITS = {
     "infantry": ("mechanized_infantry", "squad_infantry", "trench_infantry", "skirmish_infantry", "line_infantry",
                  "irregular_infantry"),
-    "armor": ("heavy_tank", "light_tanks", "lancers", "hussars"),
+    "armor": ("heavy_tank", "lancers", "hussars"),
+    "light_tanks": ("light_tanks", "lancers", "hussars"),       # the technology of the heavy ones
     "artillery": ("motorized_artillery", "siege_artillery", "shrapnel_artillery", "mobile_artillery",
                   "cannon_artillery"),
     "aircraft": ("bomber_aircraft",),

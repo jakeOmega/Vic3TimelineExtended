@@ -24,6 +24,7 @@ te_meaf46.1 = {
 
 	option = {
 		name = te_meaf46.1.a
+		trigger = { te_has_renounced_plays = no }
 		custom_tooltip = {
 			text = te_meaf46_tt_invade
 			te_meaf46_open_play = yes
@@ -711,6 +712,7 @@ te_meaf46.13 = {
 		te_ecw_drop_modifier = { NAME = te_meaf46_cabinet_resigned }
 		add_modifier = { name = te_meaf46_cabinet_resigned months = 24 }
 		add_radicals = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 10 }
 	}
 

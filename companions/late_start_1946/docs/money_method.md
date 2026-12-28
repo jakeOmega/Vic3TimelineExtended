@@ -30,7 +30,14 @@ controls, shown as a modifier, until `until` (January 1, 1948 if empty):
 
 - An AI bank keeps its 1946 rate. A player starts with the bank in hand and may change the rate at any time.
 - A rate below inflation doesn't feed the banking cycle, in the country or in those whose money follows it.
-- When they end under an AI, inflation comes down to at most 6% and what people expect to 3%. A player has to do it.
+- Nor does an AI bank's rate above inflation starve it. Britain's 2% did: prices fell in 1946, which made 2% dear money, so the
+  cycle went from 50 to 14 within a year and prices to -10%, the lowest the main mod counts. They stayed there from 1949 to 1955, in
+  the twenty-fifth game and in the long six-systems game, and so did those of most of the sterling area.
+- What started Britain's fall seems to be the opening itself: goods find their price level in the first weeks, and the main mod compares
+  each month with a three-year average. Britain set out with 3.1% and had -0.8% a month later. Until July 1946 the average follows the
+  market, for a player too.
+- When they end under an AI, inflation comes down to at most 6% and what people expect to 3%. Falling prices go to 0% and what people
+  expect to at least 1%. A player has to do it.
 
 In 150 simulated games of each kind the banks stay calm while the controls last, and high-inflation countries have a
 downturn, without a crash, about two years after they end. Countries whose prices were falling crash about 1950 in some
@@ -71,6 +78,7 @@ the treaties failed: its message names a way round. `TE_LATE_START money` lines 
 `build_money.py game <debug logs>` lists them. Look for:
 
 - A bank cycle far from 50 before 1948: the controls don't hold.
+- Britain, Australia or New Zealand under -3% on any January 1: something else than the rate pulls prices down.
 - Pegs with high inflation, such as Mexico, Ecuador and Morocco, breaking early: lower `inflation`, or leave the peg out.
 - Hungary with a new currency and about 5% from August 1946.
 

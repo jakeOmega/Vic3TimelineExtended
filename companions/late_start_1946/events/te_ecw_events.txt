@@ -171,6 +171,7 @@ te_ecw.3 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = 10 }
 		}
+		add_modifier = { name = te_ecw_londons_client months = 24 }
 		ai_chance = { base = 20 }
 	}
 
@@ -815,6 +816,7 @@ te_ecw.12 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = 10 }
 		}
+		add_modifier = { name = te_ecw_dollars_well_spent months = 56 }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -845,6 +847,7 @@ te_ecw.12 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = 10 }
 		}
+		add_modifier = { name = te_ecw_dollars_well_spent months = 56 }
 		ai_chance = {
 			base = 4
 			modifier = {
@@ -1002,6 +1005,7 @@ te_ecw.14 = {
 			text = te_ecw_tt_join_program
 			te_ecw_join_program = yes
 		}
+		add_modifier = { name = te_ecw_americans_at_the_accounts months = 48 }
 		if = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = 10 }
@@ -1085,6 +1089,7 @@ te_ecw.15 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -15 }
 		}
+		add_modifier = { name = te_ecw_soviet_grain months = 24 }
 		ai_chance = { base = 20 }
 	}
 
@@ -1372,6 +1377,7 @@ te_ecw.19 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = -5 }
 		}
+		add_modifier = { name = te_ecw_berlin_left_out months = 36 }
 		ai_chance = { base = 2 }
 	}
 
@@ -1433,6 +1439,13 @@ te_ecw.20 = {
 			te_ecw_lay_blockade = yes
 			c:USA ?= { trigger_event = { id = te_ecw.21 days = 3 popup = yes } }
 		}
+		if = {
+			limit = {
+				has_global_variable = te_ecw_mark_in_berlin
+				exists = c:GSV
+			}
+			custom_tooltip = te_ecw_tt_blockade_stakes
+		}
 		te_ecw_raise_tension = { BY = 15 }
 		if = {
 			limit = { exists = c:USA }
@@ -1470,6 +1483,7 @@ te_ecw.20 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -5 }
 		}
+		te_ecw_open_the_city = yes
 		ai_chance = { base = 4 }
 	}
 
@@ -1485,6 +1499,7 @@ te_ecw.20 = {
 			change_relations = { country = c:GBR value = 10 }
 		}
 		add_modifier = { name = te_ecw_party_unsure months = 24 }
+		te_ecw_open_the_city = yes
 		ai_chance = { base = 1 }
 	}
 }
@@ -1715,6 +1730,7 @@ te_ecw.24 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = 5 }
 		}
+		te_ecw_open_the_city = yes
 		ai_chance = { base = 20 }
 	}
 
@@ -1830,6 +1846,7 @@ te_ecw.26 = {
 	option = {
 		name = te_ecw.26.b
 		trigger = {
+			te_has_renounced_plays = no
 			c:RUS ?= { is_subject = no }
 			is_diplomatic_play_initiator = no
 			is_diplomatic_play_target = no

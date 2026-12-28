@@ -1,17 +1,14 @@
 ﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md): the three meters, the
-# security doctrine and its Effort. Behind the Political Violence rule, te_ct_on (te_ct_triggers.txt). It opens in a
-# country with a group that hides or is armed, and stays open. With the rule off every inactive record is dropped, so
-# after it goes on again the net (te_ct_monthly_country) opens the entry.
+# security doctrine and its Effort. Behind te_ct_on (te_ct_triggers.txt), off for now. It opens in a country with a
+# group that hides or is armed, and stays open. No disable_evaluation while the switch is a constant: dropping every
+# inactive record would leave only the net (te_ct_monthly_country) to open the entry once it is on. When te_ct_on reads
+# its game rule again, put back disable_evaluation = { NOT = { te_ct_on = yes } }.
 je_te_political_violence = {
 	icon = "gfx/interface/icons/event_icons/je_te_political_violence.dds"
 	group = je_group_te_systems
 
 	activation_description = {
 		always = yes
-	}
-
-	disable_evaluation = {
-		NOT = { te_ct_on = yes }
 	}
 
 	is_shown_when_inactive = {
@@ -117,6 +114,77 @@ je_te_political_violence = {
 		}
 		effect = {
 			te_ct_close = yes
+		}
+	}
+
+	# The map while this page is open, the Map Room's 107 (docs/systems/mod_systems/journal_map_modes.md, The Systems'
+	# Maps). Root: the state being painted. test_journal_map_modes.py holds the two alike.
+	map_color = {
+		if = {
+			limit = {
+				te_jmap_ct_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_ct_low"
+				max_color = "te_jmap_ct_high"
+				factor = te_jmap_ct_factor
+			}
+		}
+		else = {
+			value = "te_jmap_none"
+		}
+	}
+	map_color_second = {
+		if = {
+			limit = {
+				te_jmap_ct_struck = { SIZE = major }
+			}
+			value = "te_jmap_ct_major"
+		}
+		else_if = {
+			limit = {
+				te_jmap_ct_struck = { SIZE = serious }
+			}
+			value = "te_jmap_ct_serious"
+		}
+		else_if = {
+			limit = {
+				te_jmap_ct_org_struck = yes
+			}
+			value = "te_jmap_ct_org"
+		}
+		else_if = {
+			limit = {
+				te_jmap_ct_struck = { SIZE = minor }
+			}
+			value = "te_jmap_ct_minor"
+		}
+	}
+	map_tooltip = {
+		if = {
+			limit = {
+				te_jmap_ct_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ct
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = major } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_major
+			}
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = serious } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_serious
+			}
+			if = {
+				limit = { te_jmap_ct_org_struck = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_org
+			}
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = minor } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_minor
+			}
+		}
+		else = {
+			custom_tooltip_no_bullet = te_jmap_tt_ct_none
 		}
 	}
 

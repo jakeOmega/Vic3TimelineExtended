@@ -868,9 +868,10 @@ class ReviewFixesTest(unittest.TestCase):
         # A7, E9: one clear path for a firm's moves: a suit against it lapses with its own line, a candidate naming
         # it goes, and the marks of a move abroad naming it go from every country.
         clear = block(ACTIONS_EFFECTS, "te_pa_actions_clear")
-        self.assertIn("var:te_pa_move_target = scope:te_pa_cleared_firm", clear)
+        # a petition's target can be a state: a firm's record is asked for before the comparison, which would log
+        for var in ("te_pa_suit_view", "te_pa_move_target", "te_pa_move_cand_target"):
+            self.assertRegex(clear, rf"var:{var} \?= \{{\s*has_variable = te_pa_init\s*this = scope:te_pa_cleared_firm\s*\}}")
         self.assertIn("te_pa_move_lapse = { VERB = 18 }", clear)
-        self.assertIn("var:te_pa_move_cand_target = scope:te_pa_cleared_firm", clear)
         self.assertIn("var:te_pa_fm_firm ?= scope:te_pa_cleared_firm", clear)
         self.assertIn("te_pa_fm_clear = yes", clear)
         lapse = block(MOVES_EFFECTS, "te_pa_move_lapse")

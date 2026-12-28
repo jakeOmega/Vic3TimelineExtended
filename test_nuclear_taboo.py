@@ -28,7 +28,7 @@ WEAPON_EFFECTS = ROOT / "common/scripted_effects/nuclear_weapon_effects.txt"
 JE = ROOT / "common/journal_entries/je_nuclear_program.txt"
 
 # The target's parts, in the order nd_taboo_target_sum adds them.
-PARTS = ["base", "tradition", "postures", "restraint", "un", "ledger"]
+PARTS = ["base", "tradition", "postures", "restraint", "un", "campaigns", "ledger"]
 NEW_FILES = [TABOO_VALUES, TABOO_EFFECTS, TABOO_TRIGGERS, TABOO_ON_ACTIONS]
 
 
@@ -346,7 +346,8 @@ class TestCosts(unittest.TestCase):
         self.assertEqual(len(effects), 2)
         self.assertIn("custom_tooltip = nd_taboo_tt_strike_first_use", text)
         self.assertIn("custom_tooltip = nd_taboo_tt_tactical_first_use", text)
-        self.assertEqual(text.count("custom_tooltip = nd_taboo_tt_strike_answer"), 2)
+        self.assertEqual(text.count("custom_tooltip = nd_taboo_tt_strike_answer"), 1)
+        self.assertEqual(text.count("custom_tooltip = nd_taboo_tt_tactical_answer"), 1)
 
     def test_pressure_part_reads_the_taboo(self):
         body = block(strip_comments(read(DETERRENCE_VALUES)), "nd_yp_taboo_value")
@@ -358,7 +359,7 @@ class TestCosts(unittest.TestCase):
     def test_cost_keys_have_loc(self):
         keys = loc_keys()
         for key in ("nd_taboo_tt_strike_first_use", "nd_taboo_tt_tactical_first_use",
-                    "nd_taboo_tt_strike_answer", "nd_yp_taboo_line"):
+                    "nd_taboo_tt_strike_answer", "nd_taboo_tt_tactical_answer", "nd_yp_taboo_line"):
             self.assertIn(key, keys, key)
 
 

@@ -31,6 +31,13 @@ no row here.
    power, free speech, slavery and caste. Leave the rest to the profile unless you know it's wrong.
 3. **Go by what was in force that day**, not what a constitution promised. A single-party state that held elections is
    still `single_party_state`. A law passed later in 1946 belongs to play.
+   A campaign can seat another ruler there, though the party is the only one, and without a date the game opens one at the start.
+   So give a one-party state the first vote that changed its ruler, or the first after 1952, and leave out those before it that
+   kept him. In the long test games Choibalsan was gone in April 1946, Inonu in May 1946, Trujillo in May 1947, Chiang in
+   November 1947 and Tito in March 1950, each in a campaign or as one ended.
+   A parliamentary republic under one party has a second trap: each cabinet reform there seats a new ruler. İnönü went that way within
+   five months in game C, with his election still four years off. So Turkey is a presidential republic, and Albania, like Yugoslavia, a
+   council republic.
    Some laws belong to a part of the world or a way to power, and the tool refuses them elsewhere: `homesteading` in the
    Americas and Australasia and `peasant_proprietorship` in the rest, `latifundias` outside Latin America only for Spain,
    Portugal and Italy, `manorialism`, `chiefdom`, `elder_council` and `factory_councils` for nobody here.
@@ -62,6 +69,19 @@ Checked for all 103 countries on December 25, 2026. These were left as the neare
 - **Turkey's land**: sources disagree on how many farmers owned theirs, so it keeps tenant farmers.
 - **Finland** had no sickness insurance until the 1960s, but towns and the state ran its hospitals, so it keeps public
   health insurance.
+
+**Laws that announce themselves.** History's `activate_law` fires the hooks of a law passed in play, so a law that is years old
+can greet the player as news. Two do, and are kept quiet: the council republic (The Dictatorship of the Proletariat;
+`tools/build_nations.py` wraps it in vanilla's own exception, and `te_late_start_settled_revolutions` adds State and
+Revolution, which only that event opens) and language reform (its kind of reform is set in `extra_history.txt`). A new council
+republic or language reform needs its line in each place; `test_late_start_event_sets.py` says which is missing. Sources for
+the reforms: [Mongolia](https://en.wikipedia.org/wiki/Mongolian_Cyrillic_alphabet),
+[Vietnam](https://tapchilichsudang.vn/phong-trao-binh-dan-hoc-vu-1945-1946.html),
+[the Soviet Union](https://axl.cefan.ulaval.ca/europe/urss-decret-1938.htm),
+[Communist China](https://en.wikipedia.org/wiki/Latinxua_Sin_Wenz). Turkey's and Indonesia's, and the Soviet spelling reform of
+1918, are from general knowledge.
+
+**Migration laws decide who grows.** The game sends mass migrations of hundreds of thousands to whichever country takes them. With Border Inspection and Cultural Exclusion nobody is turned away, and in the long game of December 27, 2026 Denmark took in 1.35 million people by 1955 and Chile 1.98 million. So both western profiles have Migration Controls, and Border Inspection is given by name to the countries that did let people in (Britain, France).
 
 ## Technology
 

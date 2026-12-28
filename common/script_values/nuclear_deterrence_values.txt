@@ -2834,7 +2834,7 @@ nd_ai_back_order_value = {
 		add = 50
 	}
 	if = {
-		limit = { ROOT.relations:this < relations_threshold:cold }
+		limit = { relations:root < relations_threshold:cold }
 		add = 20
 	}
 	if = {
@@ -3529,7 +3529,7 @@ nd_claim_belief_value = {
 nd_claim_belief_vs_saved = {
 	value = nd_claim_belief_base
 	add = {
-		value = scope:nd_sv_enemy.relations:this
+		value = "relations(scope:nd_sv_enemy)"
 		divide = 4
 	}
 	add = nd_claim_belief_single_warhead

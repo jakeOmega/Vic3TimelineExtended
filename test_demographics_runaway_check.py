@@ -24,20 +24,20 @@ CHECK = "te_debug_demog_runaway_selfcheck"
 # A sane state at its census under Full: Jiangxi (ZHO) in the 1926 autosave, rounded.
 SANE = {
     "te_dg_walk_pop": 52_460_000.0, "te_dg_walk_pop_prev": 52_090_000.0, "te_dg_year": 1926.0,
-    "te_dg_provinces": 40.0, "te_dg_e0": 40.0, "te_dg_cbr": 36.0, "te_dg_cdr": 28.0, "te_dg_net_migration": -20_000.0,
+    "te_dg_provinces": 40.0, "te_dg_e0": 40.0, "te_dg_e0_own": 40.0, "te_dg_cbr": 36.0, "te_dg_cdr": 28.0, "te_dg_net_migration": -20_000.0,
     "te_dg_in_crowd": 0.0, "te_dg_m_inf": 0.86, "te_dg_mb": -0.36, "te_dg_md": -0.73, "te_dg_tb_b": 0.68,
     "te_dg_tb_d": 0.40, "te_dg_os_b": 0.0, "te_dg_os_d": 0.31, "te_dg_q_b": -0.025, "te_dg_q_d": 0.0,
     "te_dg_rate_clamp_d": 0.0, "te_dg_stepped": 1.0,
 }
 # Sindh (F48) in the 1923-01-01 autosave: 1.19 billion people, still in range, with a collapsed life table.
 SINDH = {**SANE, "te_dg_walk_pop": 1_191_971_667.0, "te_dg_walk_pop_prev": 1_279_442_741.0, "te_dg_year": 1922.0,
-         "te_dg_provinces": 32.0, "te_dg_e0": 0.5, "te_dg_cbr": 0.0, "te_dg_cdr": -473.61,
+         "te_dg_provinces": 32.0, "te_dg_e0_own": 0.5, "te_dg_cbr": 0.0, "te_dg_cdr": -473.61,
          "te_dg_net_migration": -10_513_204.607, "te_dg_in_crowd": 91.343, "te_dg_m_inf": 96.7, "te_dg_mb": -0.887,
          "te_dg_md": -1.308, "te_dg_tb_b": 0.0, "te_dg_tb_d": -6.946, "te_dg_os_b": -0.099, "te_dg_os_d": 0.308,
          "te_dg_rate_clamp_d": 1.0}
 # East Bengal (BGL) in the same save: the walk's sum wrapped.
 EAST_BENGAL = {**SANE, "te_dg_walk_pop": -57_239_296_867_066.9, "te_dg_walk_pop_prev": 41_298_817_440_303.55,
-               "te_dg_e0": 0.5, "te_dg_md": -1.277, "te_dg_mb": -0.326}
+               "te_dg_e0_own": 0.5, "te_dg_md": -1.277, "te_dg_mb": -0.326}
 
 
 def _engine(state, full=True, prov_step=0.0):
@@ -130,10 +130,10 @@ class TestTripwire(unittest.TestCase):
         self.assert_trips({**mindanao, "te_dg_net_migration": 0.74 * rise}, 3)
         # the skip only stands sign 3 aside: the signs after it still read the state
         self.assert_trips({**mindanao, "te_dg_in_crowd": 5.1}, 6)
-        self.assert_trips({**mindanao, "te_dg_e0": 4.9}, 4)
+        self.assert_trips({**mindanao, "te_dg_e0_own": 4.9}, 4)
 
     def test_each_sign_on_its_own(self):
-        for change, why in (({"te_dg_e0": 4.9}, 4), ({"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 4.9}, 5),
+        for change, why in (({"te_dg_e0_own": 4.9}, 4), ({"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 4.9}, 5),
                             ({"te_dg_in_crowd": 5.1}, 6), ({"te_dg_mb": 10.5}, 7)):
             with self.subTest(change=change):
                 self.assert_trips({**SANE, **change}, why)
@@ -142,9 +142,9 @@ class TestTripwire(unittest.TestCase):
         """2026-12-22: the AI run of 1836-1900 logged 21 states with a life expectancy under 5, none a runaway: small
         starving states losing people, and states that had just gained or lost most of their land."""
         guarded = {**SANE, "te_dg_rate_guard": 2.0}
-        lahej = {**guarded, "te_dg_walk_pop": 78_749.0, "te_dg_walk_pop_prev": 88_203.0, "te_dg_e0": 1.81,
+        lahej = {**guarded, "te_dg_walk_pop": 78_749.0, "te_dg_walk_pop_prev": 88_203.0, "te_dg_e0_own": 1.81,
                  "te_dg_cbr": 0.02, "te_dg_cdr": 91.43, "te_dg_net_migration": -1_026.0, "te_dg_sev_share": 0.6}
-        zambia = {**guarded, "te_dg_walk_pop": 4_117.0, "te_dg_walk_pop_prev": 4_469.0, "te_dg_e0": 2.43,
+        zambia = {**guarded, "te_dg_walk_pop": 4_117.0, "te_dg_walk_pop_prev": 4_469.0, "te_dg_e0_own": 2.43,
                   "te_dg_sev_share": 0.6}
         self.assert_quiet(lahej)
         self.assert_quiet(zambia)
@@ -154,12 +154,18 @@ class TestTripwire(unittest.TestCase):
         # a starving state that grows is a runaway
         self.assert_trips({**lahej, "te_dg_walk_pop": 95_000.0}, 4)
         # land: at the census that sees it and the one after
-        pegu = {**guarded, "te_dg_walk_pop": 1_380_862.0, "te_dg_walk_pop_prev": 1_382_080.0, "te_dg_e0": 0.5}
+        pegu = {**guarded, "te_dg_walk_pop": 1_380_862.0, "te_dg_walk_pop_prev": 1_382_080.0, "te_dg_e0_own": 0.5}
         self.assert_trips(pegu, 4)
         self.assert_quiet({**pegu, "te_dg_chk_land": 1.0})
         # the exceptions are sign 4's and guard 2's only
         self.assert_trips({**lahej, "te_dg_in_crowd": 5.1}, 6)
-        self.assert_trips({**lahej, "te_dg_e0": 30.0, "te_dg_rate_guard": 3.0}, 8)
+        self.assert_trips({**lahej, "te_dg_e0_own": 30.0, "te_dg_rate_guard": 3.0}, 8)
+
+    def test_a_deadly_flu_is_no_sign(self):
+        """2026-12-27: vanilla's flu adds up to 250% to a state's deaths, and the year's life expectancy, which counts
+        them, fell under 5 in 38 states of a game from 1946. Sign 4 reads the model's own."""
+        self.assert_quiet({**SANE, "te_dg_e0": 1.0, "te_dg_os_d": 2.5})
+        self.assert_trips({**SANE, "te_dg_e0": 1.0, "te_dg_e0_own": 1.0}, 4)
 
     def test_a_change_of_two_provinces_marks_the_land(self):
         for step, marked in ((19.0, True), (-26.0, True), (1.0, False), (0.0, False), (None, False)):
@@ -236,7 +242,7 @@ class TestTripwire(unittest.TestCase):
         self.assert_trips({**floored, "te_dg_cdr": 3.0, "te_dg_um_rate": 1.9}, 5)
 
     def test_the_rates_of_a_tiny_state_say_nothing(self):
-        for change in ({"te_dg_e0": 0.5}, {"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 1.0}, {"te_dg_in_crowd": 9.0},
+        for change in ({"te_dg_e0_own": 0.5}, {"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 1.0}, {"te_dg_in_crowd": 9.0},
                        {"te_dg_mb": 20.0}):
             with self.subTest(change=change):
                 self.assert_quiet({**SANE, "te_dg_walk_pop": 9_000.0, "te_dg_walk_pop_prev": 9_100.0, **change})

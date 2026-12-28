@@ -1,0 +1,292 @@
+﻿# ============================================================================
+# LUMINARIES: a trait for each field (docs/systems/mod_systems/luminaries.md).
+# Given by te_lum_trait_give, never at random. They carry no modifiers: what a
+# field gives, it gives the country its luminary lives in, whatever office they
+# hold (te_lum_field_* in extra_modifiers.txt, laid by te_lum_field_bonus).
+# Icons: scripts/image_pipeline/gen_luminary_trait_icons.py.
+# ============================================================================
+
+te_lum_trait_physicist = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_physicist.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_chemist = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_chemist.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_biologist = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_biologist.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_mathematician = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_mathematician.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_physician = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_physician.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_engineer = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_engineer.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_novelist = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_novelist.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_poet = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_poet.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_painter = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_painter.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_sculptor = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_sculptor.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_composer = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_composer.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_playwright = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_playwright.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_filmmaker = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_filmmaker.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_filmstar = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_filmstar.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_singer = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_singer.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_athlete = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_athlete.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_explorer = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_explorer.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_aviator = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_aviator.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}
+
+te_lum_trait_astronaut = {
+	type = skill
+	texture = "gfx/interface/icons/character_trait_icons/te_lum_trait_astronaut.dds"
+
+	possible = {
+		always = no
+	}
+
+	weight = {
+		value = 0
+	}
+
+	value = 1
+}

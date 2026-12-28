@@ -83,7 +83,7 @@ class NoDriftTest(unittest.TestCase):
         for m in MILESTONES:
             with self.subTest(milestone=m):
                 self.assertEqual(_block(values, f"sr_pace_rate_{m}").split(),
-                                 ["value", "=", "sr_progress", "min", "=", "0.5"])
+                                 ["value", "=", "sr_progress", "min", "=", "0.25"])
                 risk = _block(values, f"sr_risk_shown_{m}")
                 self.assertNotIn("sr_safe_", risk)
                 self.assertIn(f"value = sr_risk_pct_{m}", risk)

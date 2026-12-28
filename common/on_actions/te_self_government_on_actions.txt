@@ -1,0 +1,33 @@
+﻿# The road to self-government. The pulse runs for a country with promises whatever the
+# entry's state, and with the switch off too, so a save's promises end.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_sg_monthly_country
+	}
+}
+
+te_sg_monthly_country = {
+	trigger = {
+		OR = {
+			has_variable = te_sg_open
+			te_sg_ai_takes_road = yes
+		}
+	}
+	effect = {
+		save_scope_as = te_sg_empire
+		if = {
+			limit = { te_sg_runs = no }
+			te_sg_close = yes
+		}
+		else = {
+			if = {
+				limit = { te_sg_ai_takes_road = yes }
+				te_sg_ai_month = yes
+			}
+			if = {
+				limit = { has_variable = te_sg_open }
+				te_sg_month = yes
+			}
+		}
+	}
+}

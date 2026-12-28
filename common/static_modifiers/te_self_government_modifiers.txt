@@ -1,0 +1,24 @@
+﻿# The road to self-government (docs/systems/mod_systems/decolonization.md)
+
+# On the movement of a people whose land we have promised independence, renewed monthly.
+te_sg_promised_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = -0.1
+}
+# The same movement after we broke the promise, for five years.
+te_sg_betrayed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = 0.15
+}
+
+# On a subject with a date, renewed monthly: 0.1 a week.
+te_sg_subject_promised_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_liberty_desire_add = -0.1
+}
+
+# On the new country, x1 to x3 by the length of its road.
+te_sg_prepared_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+}

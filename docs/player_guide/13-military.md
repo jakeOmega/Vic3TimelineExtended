@@ -39,6 +39,28 @@ large it is, and a formation without a general earns nothing at all.
 
 ![A general's traits with all six Combined Arms traits. The formation fields all five groups, so the general has Full Spectrum Dominance as well as one trait for each group.](images/combined_arms_full_spectrum.png)
 
+## How much infantry an army needs
+
+As in the base game, an army loses organization once its special battalions
+outnumber its default ones. Infantry and marines are default units, and so are
+the mod's Heavy Tanks, so the more armor you field, the less infantry you need.
+Artillery, cavalry and aircraft are special.
+
+From Combined Arms on, infantry and marines alone must also make up a minimum
+share of the army, which falls as you research:
+
+| Technology (era) | Infantry and marines, at least |
+|---|---|
+| Combined Arms (6) | 40% |
+| Guided Missiles (7) | 30% |
+| Network Centric Warfare (9) | 25% |
+| Autonomous Weapons (11) | 20% |
+
+Below the minimum, the army's general gets Too Little Infantry, which cuts
+offense, defense and recovery. The penalty grows with the shortfall, up to −37.5%
+offense and defense with no infantry at all, and is updated every month. The army
+panel shows both shares above the list of battalions, in red when one is too low.
+
 ## New combat units
 
 Every unit line runs past the base game's last tier, and the new units appear in
@@ -281,9 +303,6 @@ The mod adds weekly lines to the war support breakdown.
 | Enemy communications disruption | An enemy in this war runs a communications-disruption operation against you | −0.25 |
 | Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you | −0.25 |
 | Shelters and civil defense | The line above applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
-| Foreign interference | You demanded that a country stop arming your enemy in this war, and it refused in the last six months | +0.25 |
-| Resistance in the land we occupy | An enemy in this war resists your occupation | down to −0.75, by its Resistance |
-| Fighting on under occupation | You have called a People's War | up to +2, by the land lost and your Resistance |
 
 The United Nations, covert operation and nuclear lines come from systems with
 their own game rules, and appear only when those systems are on.
@@ -312,58 +331,38 @@ Total War and Limited War belong to the Rules of War law group; see [The rules
 of war](06-politics.md#the-rules-of-war). Total War also halves the war support
 that casualties cost.
 
-## Arming other countries' wars
+## Strategic air war
 
-**Send Arms** is a diplomatic action toward a country at war. You must be outside
-that war, and none of the country's enemies may be your ally, bloc partner,
-subject or overlord. It costs 50 influence, everyone can see it, and you can arm
-one country at a time.
+This system is experimental and off by default; switch on the Strategic Air War
+game rule to play with it. While you are at war with a country your aircraft can
+reach, or one whose aircraft can reach you, the Air War journal entry shows both
+sides' strength, the states hit last month and a map of the damage.
 
-- **For the country you arm.** Its army gets Foreign Arms: +5% offense and
-  defense when your GDP equals its largest enemy's, and at most +10% however many
-  countries help. The arms count half when supplies can't reach it by land or
-  between two ports. It also receives up to 0.05% of your GDP each month.
-- **For you.** Relations with its largest enemy fall by 6 a month, down to −40.
-  That enemy can protest, demand that you stop, or hunt your shipments, which
-  cuts the arms to 60% for a year. If you break off yourself, you can arm nobody
-  for a year.
-- **After the war.** A country that is still independent of its enemy is
-  grateful. Two full years of arms are worth +40 relations, or +15 if your
-  politics are opposed, and from one year on it owes you an obligation. The
-  weapons stay whoever wins: its capital state and the states beside it have more
-  crime and unrest for ten years.
+You choose what your aircraft do. An order counts from the next month's raids.
 
-A month into another country's civil war, great powers that are its rival, its
-friend or its political opposite are asked whom to arm. The AI arms the enemies
-of its own rivals when it can afford a year of payments. A territory fighting
-[for its independence](12-decolonization.md) can be armed the same way.
+| Order | What it does |
+|---|---|
+| Home Defense | All your aircraft defend your own states. This is the default. |
+| Bomb Industry | Lowers the throughput of manufacturing in the states hit, by up to 50%. |
+| Bomb Railways | Lowers infrastructure in the states hit, by up to 60%. |
+| Bomb Cities | Kills civilians and lowers standard of living and taxes. It costs infamy, and the United Nations can hold it against you. |
 
-## Resistance under occupation
+Effort runs from 1 to 3. Each step raids one more state a month, costs more
+money and aeroplanes, and leaves fewer aircraft for your own defense and your
+battles. Enemy aircraft, Radar and Military Bases stop bombers, and a Missile
+Defense System halves the damage in its state.
 
-When enemies hold a tenth of a country at war, its Resistance journal entry
-opens. Resistance runs from 0 to 100 and moves each month toward a level the
-entry explains term by term. Occupied land, a stronger occupier, Foreign Arms and
-a legitimate government raise it.
+The Air Base, a government building from Bombing Aircraft, employs 800 soldiers
+and 200 officers a level and serves five battalions of aircraft. Aircraft
+without a base raid at half strength. Soldiers and officers die with the
+aircraft you lose, in the states where your Air Bases stand.
 
-Resistance alone only wears down the occupier. **Call a People's War** to use it
-yourself: at Resistance 100 you lose 40% fewer provinces in a defeat and defend
-your own land 20% better. It costs 10% of your taxes, makes turmoil worse, leaves
-weapons behind after the war, and can't be changed for a year. It is worth
-calling when the enemy's army is much larger than yours and the war will be long.
+Before jets, your aircraft reach only states near land that you or your allies
+hold. Damage repairs itself once the raids stop.
 
-The enemy with the largest army is the occupier. From Resistance 20 it gets the
-Occupied Land entry, loses war support, uses more supplies and recovers morale
-more slowly. It chooses a posture and keeps it for at least six months.
-
-| Posture | Resistance moves toward | Cost |
-|---|---|---|
-| Garrison | no change | none |
-| Pacification | 25 lower | 0.05% of GDP a month and 100 authority |
-| Reprisals | 35 lower, but the lowest level it can reach rises by 5 every six months | 1 infamy a month, or 2 under Humanitarian Regulations or Limited War |
-
-Reprisals suit a war you expect to end soon, and Pacification one that will last.
-States taken from a country whose Resistance is 40 or more carry **Bitter Peace**
-for five years: less tax and worse turmoil, fading with time.
+Bombed cities lower a country's war support for about eight months. After that
+its people harden, and the raids raise its war support instead. The Limited War,
+Humanitarian Regulations and War Crimes Forbidden laws forbid bombing cities.
 
 ## Ammunition and mobilization
 

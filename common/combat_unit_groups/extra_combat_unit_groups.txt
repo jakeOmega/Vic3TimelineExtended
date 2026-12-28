@@ -5,7 +5,13 @@
 # Colors must be distinct from the four vanilla groups: infantry {230 69 80},
 # artillery {230 182 69}, cavalry {172 235 121}, marines {95 210 230}.
 
+# Heavy Tanks count as default units, as infantry and marines do, so an army
+# may hold more of the special ones (artillery, cavalry, aircraft) as its armor
+# grows. The engine fixes the rule itself: organization falls once special units
+# outnumber default ones. The infantry an army still needs is script's:
+# te_infantry_minimum (common/script_values/te_infantry_minimum_values.txt).
 combat_unit_group_tanks = {
+	default_group = yes
 	color = { 168 92 214 }
 	icon = "gfx/interface/icons/generic_icons/battalions.dds"
 }

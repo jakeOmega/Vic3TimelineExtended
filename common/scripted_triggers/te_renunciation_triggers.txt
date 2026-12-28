@@ -1,6 +1,7 @@
 ﻿# Renunciation of War (common/treaty_articles/128_renunciation_of_war.txt; docs/systems/mod_systems/treaties.md)
 
-# Country scope: bound by the article, with whichever country. A treaty signed today reads from tomorrow.
+# Country scope: bound by the article, with whichever country. A treaty signed today reads days later: two for
+# Prussia, between 3 and 14 for the East India Company (seen 2026-12-25).
 te_has_renounced_plays = {
 	modifier:country_te_renounced_plays_bool = yes
 }

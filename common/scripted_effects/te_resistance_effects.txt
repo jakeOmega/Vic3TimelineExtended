@@ -138,7 +138,7 @@ te_ins_end = {
 		limit = {
 			te_proxy_war_on = yes
 			has_variable = te_ins_pw_months
-			exists = capital
+			exists = capital.owner
 		}
 		save_scope_as = decol_stake_backer
 		set_variable = { name = decol_iw_stake_scale value = te_ins_arms_scale }

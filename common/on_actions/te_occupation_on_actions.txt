@@ -1,0 +1,26 @@
+﻿# Occupation of defeated countries (docs/systems/mod_systems/occupation.md). The pulse
+# runs with the switch off too, so a save's occupations end. A revolution's winner is
+# handled in te_civil_war_on_won (te_occ_repair_after_civil_war).
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_occ_monthly_country
+	}
+}
+
+te_occ_monthly_country = {
+	effect = {
+		if = {
+			limit = { has_variable = te_occ_due }
+			te_occ_ask_winner = yes
+		}
+		if = {
+			limit = { has_variable = te_occ_power }
+			te_occ_month = yes
+		}
+		if = {
+			limit = { has_variable = te_occ_focus }
+			te_occ_power_month = yes
+		}
+	}
+}

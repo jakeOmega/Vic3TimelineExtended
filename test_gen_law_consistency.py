@@ -397,6 +397,22 @@ class ReplacementNoticeTest(unittest.TestCase):
         self.assertIn("activate_law = ", text)
         self.assertEqual(self._unmarked(text), [])
 
+    def test_no_replacement_dismantles_industry(self):
+        """Extraction Economy and Industry Banned remove heavy industry as they activate: Britain lost its steel to one
+        the sweep put in place (2026-12-27). Every vanilla law that does so is kept out."""
+        vanilla = vanilla_parsed.load().data["Laws"]
+        wreckers = {law for law, body in vanilla.items() if "remove_building" in str(body)}
+        self.assertEqual(wreckers, {"law_extraction_economy", "law_industry_banned"})
+        with open(GENERATED, encoding="utf-8-sig") as fh:
+            text = fh.read()
+        for law in wreckers:
+            self.assertNotIn(f"activate_law = law_type:{law}\n", text)
+
+    def test_a_law_block_written_twice_counts_whole(self):
+        """Vanilla's Extraction Economy has two disallowing_laws blocks, which the parser folds into a list."""
+        twice = [("=", ["law_anarchy", "law_factory_councils"]), ("=", ["law_anarchy", "law_women_in_the_fields"])]
+        self.assertEqual(gen._law_id_list(twice), ["law_anarchy", "law_factory_councils", "law_women_in_the_fields"])
+
     def test_hand_written_replacements_are_marked(self):
         root = os.path.dirname(os.path.abspath(__file__))
         blocks = [

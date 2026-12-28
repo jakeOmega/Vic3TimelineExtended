@@ -744,7 +744,7 @@ te_fai_ask_for_help = {
 				trigger_event = { id = te_fai_events.31 days = 1 }
 			}
 			else_if = {
-				limit = { scope:te_fai_troubled.relations:this >= relations_threshold:neutral }
+				limit = { "relations(scope:te_fai_troubled)" >= relations_threshold:neutral }
 				te_fai_send_help = yes
 			}
 		}

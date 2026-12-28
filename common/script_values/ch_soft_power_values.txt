@@ -40,6 +40,36 @@ ch_cost_rehabilitation = 300
 ch_cost_festival = 200
 ch_cost_accord = 400
 ch_act_accord_days = 3650
+# The acts of 2026-12-27 (Jake picked them from a list of ideas). A World
+# Treasure's next waits ten years (ch_act_treasure_days).
+ch_cost_language = 250
+ch_cost_conversation = 200
+ch_cost_treasure = 250
+ch_cost_campaign = 250
+ch_cost_cover = 100
+ch_cost_mediation = 200
+ch_act_treasure_days = 3650
+
+# ---- The time left ----
+# Script can't read a timed variable's countdown, so each act stores the day its
+# clock runs out (ch_act_<key>_ends, a game_date day count) beside its variable,
+# for the same number of days. The panel prints ch_act_<key>_months_left: whole
+# months, rounded up. It is 0 when the act is not running, and for one begun in
+# a save older than this (2026-12-27).
+ch_act_end_day = {
+	value = game_date
+	add = ch_act_days
+}
+
+ch_act_accord_end_day = {
+	value = game_date
+	add = ch_act_accord_days
+}
+
+ch_act_treasure_end_day = {
+	value = game_date
+	add = ch_act_treasure_days
+}
 # The mod's MAX_MANDATES (common/defines/extra_defines.txt): add_power_bloc_mandate
 # grants nothing past it, so the Accord waits for room.
 ch_accord_mandate_max = 5
@@ -51,8 +81,58 @@ ch_cost_institute_discount = 0.75
 ch_institute_reach = 0.4
 ch_charm_relations = 30
 ch_court_leverage = 100
-ch_rehabilitation_infamy_share = -0.1
+# Rehabilitation takes this much infamy at once: a flat amount (owner,
+# 2026-12-26), so the act is not worth most to the worst offender.
+ch_rehabilitation_infamy = 10
 ch_renaissance_benchmark_mult = 0.5
+
+# ---- National Conversation ----
+# Percentage points of enactment success on the law being enacted: the base,
+# and this much more for each other leading cultural power (ranks 1 to 5) that
+# already lives under the law. ch_soft_power_conversation writes the sums as
+# literals, one branch for each count.
+ch_conversation_base = 5
+ch_conversation_per_power = 3
+
+# ---- World Treasure ----
+# The cultural pull a named monument adds, as a share of a World Specialty's
+# prize (global_var:ch_sp_prize, itself 3% of the world's raw pull), so it is
+# worth as much in 2000 as in 1930.
+ch_treasure_prize_share = 0.2
+ch_treasure_pull_min = 1
+
+# ---- World Campaign ----
+# Each month ch_campaign_monthly sums the cultural share of the countries that
+# campaign on a cause, against it less for it. The colonial sum moves every
+# colonial empire's stability bar by this much a point, the nuclear one the
+# nuclear taboo's target, each within its cap.
+ch_campaign_colonial_per_point = -0.02
+ch_campaign_colonial_cap = 0.75
+ch_campaign_nuclear_per_point = 0.3
+ch_campaign_nuclear_cap = 10
+
+# ---- Institute as Cover ----
+# Raw detection points off each of our operations in the host, the part of one
+# operation's upkeep each saves, and what it costs when one is caught.
+ch_cover_detect_reduction = 5
+ch_cover_upkeep_saving = 0.25
+ch_cover_blown_loss = 200
+ch_cover_blown_relations = -20
+
+# ---- Offer Mediation ----
+# It weighs on the two countries for two years, and pays half the base cost
+# back if they make peace in that time. The weekly war support is a line of
+# war_support_from_journal_entries (zz_te_war_support_injections.txt).
+ch_mediation_days = 730
+ch_mediation_war_support = -0.5
+ch_mediation_refund = 100
+
+# What it changes our infamy by: never more than we have. Scope: country.
+ch_rehabilitation_infamy_change = {
+	value = infamy
+	max = ch_rehabilitation_infamy
+	multiply = -1
+}
 
 ch_soft_power_value = {
 	value = 0
@@ -105,6 +185,14 @@ ch_soft_power_cap = {
 	value = ch_soft_power_income_full
 	multiply = ch_soft_power_cap_months
 	min = ch_soft_power_cap_min
+}
+
+# What next month's income would put over the cap, and so lose: above zero once
+# the stock has no room for a whole month (the ch_soft_power_full alert).
+ch_soft_power_overflow = {
+	value = ch_soft_power_value
+	add = ch_soft_power_income
+	subtract = ch_soft_power_cap
 }
 
 ch_soft_power_display = {
@@ -223,6 +311,44 @@ ch_reach_into_target_display = {
 	divide = 100
 }
 
+# For the acts' tooltips, which print what the player pays and why. SCOPE.ScriptValue in a diplomatic action's
+# custom_tooltip sees root and scope:target_country, as vanilla's upset_every_princely_state lines do.
+# 1 with an institute of ours there, 0 without.
+ch_institute_here_display = {
+	value = 0
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		add = 1
+	}
+}
+
+# Before the institute opens: our reach there once it stands, and how many
+# percent less the other acts there then cost.
+ch_institute_reach_after_display = {
+	value = ch_reach_into_target
+	add = ch_institute_reach
+	multiply = 100
+	round = yes
+	divide = 100
+}
+
+ch_institute_saving_display = {
+	value = ch_reach_into_target
+	divide = {
+		value = ch_reach_into_target
+		add = ch_institute_reach
+	}
+	multiply = ch_cost_institute_discount
+	multiply = -100
+	add = 100
+	round = yes
+}
+
 ch_cost_institute_target = {
 	value = ch_cost_institute
 	divide = ch_reach_into_target
@@ -289,3 +415,484 @@ ch_cost_court_target = {
 	round = yes
 }
 
+ch_cost_cover_target = {
+	value = ch_cost_cover
+	divide = ch_reach_into_target
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		multiply = ch_cost_institute_discount
+	}
+	round = yes
+}
+
+ch_cost_mediation_target = {
+	value = ch_cost_mediation
+	divide = ch_reach_into_target
+	if = {
+		limit = {
+			has_diplomatic_pact = {
+				who = scope:target_country
+				type = ch_cultural_institute_action
+			}
+		}
+		multiply = ch_cost_institute_discount
+	}
+	round = yes
+}
+
+# How many of the other leading cultural powers (ranks 1 to 5) already live
+# under the law we are enacting. Scope: country.
+ch_conversation_powers = {
+	value = 0
+	if = {
+		limit = { enacting_any_law = yes }
+		if = {
+			limit = {
+				exists = global_var:ch_rank_1
+				NOT = { this = global_var:ch_rank_1 }
+				global_var:ch_rank_1 = { has_law = PREV.currently_enacting_law.type }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				exists = global_var:ch_rank_2
+				NOT = { this = global_var:ch_rank_2 }
+				global_var:ch_rank_2 = { has_law = PREV.currently_enacting_law.type }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				exists = global_var:ch_rank_3
+				NOT = { this = global_var:ch_rank_3 }
+				global_var:ch_rank_3 = { has_law = PREV.currently_enacting_law.type }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				exists = global_var:ch_rank_4
+				NOT = { this = global_var:ch_rank_4 }
+				global_var:ch_rank_4 = { has_law = PREV.currently_enacting_law.type }
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				exists = global_var:ch_rank_5
+				NOT = { this = global_var:ch_rank_5 }
+				global_var:ch_rank_5 = { has_law = PREV.currently_enacting_law.type }
+			}
+			add = 1
+		}
+	}
+}
+
+# The points a National Conversation would add to the law being enacted.
+ch_conversation_bonus_display = {
+	value = ch_conversation_powers
+	multiply = ch_conversation_per_power
+	add = ch_conversation_base
+}
+
+# What one World Treasure adds to its owner's cultural pull. Scope-free.
+ch_treasure_pull = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_prize }
+		add = global_var:ch_sp_prize
+		multiply = ch_treasure_prize_share
+	}
+	min = ch_treasure_pull_min
+}
+
+ch_treasure_pull_display = {
+	value = ch_treasure_pull
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+ch_treasure_count = {
+	value = 0
+	every_scope_state = {
+		limit = { has_modifier = ch_world_treasure }
+		add = 1
+	}
+}
+
+# Which of our monuments is named: the state with the most of them, a grander
+# Grand Monument counting for more, the more populous state breaking a tie.
+# Scope: state.
+ch_treasure_weight = {
+	value = state_population
+	divide = 100000000
+	every_scope_building = {
+		limit = {
+			is_building_group = bg_monuments
+			NOT = { is_building_type = building_power_bloc_statue }
+			level >= 1
+		}
+		add = 10
+	}
+	if = {
+		limit = { has_variable = gm_grandeur }
+		add = var:gm_grandeur
+	}
+}
+
+# ---- World Campaign: what the sums do, and what ours adds to them ----
+ch_campaign_colonial_effect = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_campaign_colonial }
+		add = global_var:ch_campaign_colonial
+		multiply = ch_campaign_colonial_per_point
+	}
+	min = {
+		value = ch_campaign_colonial_cap
+		multiply = -1
+	}
+	max = ch_campaign_colonial_cap
+}
+
+ch_campaign_nuclear_effect = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_campaign_nuclear }
+		add = global_var:ch_campaign_nuclear
+		multiply = ch_campaign_nuclear_per_point
+	}
+	min = {
+		value = ch_campaign_nuclear_cap
+		multiply = -1
+	}
+	max = ch_campaign_nuclear_cap
+}
+
+# Ours alone, at our share today, before any other campaign. Scope: country.
+ch_campaign_ours_colonial = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_total }
+		add = var:ch_total
+		multiply = ch_campaign_colonial_per_point
+	}
+	min = {
+		value = ch_campaign_colonial_cap
+		multiply = -1
+	}
+}
+
+ch_campaign_ours_colonial_for = {
+	value = ch_campaign_ours_colonial
+	multiply = -1
+}
+
+ch_campaign_ours_nuclear = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_total }
+		add = var:ch_total
+		multiply = ch_campaign_nuclear_per_point
+	}
+	max = ch_campaign_nuclear_cap
+}
+
+ch_campaign_ours_nuclear_for = {
+	value = ch_campaign_ours_nuclear
+	multiply = -1
+}
+
+ch_campaign_colonial_on = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_campaign_colonial_n }
+		add = global_var:ch_campaign_colonial_n
+	}
+}
+
+ch_campaign_nuclear_on = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_campaign_nuclear_n }
+		add = global_var:ch_campaign_nuclear_n
+	}
+}
+
+# ---- Institute as Cover ----
+# Raw detection points our institute hides (covert_operation_detection_chance).
+# iw_cover_staging is staged on the operator by covert_op_refresh_detection.
+ch_cover_detect_points = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = iw_cover_staging
+			var:iw_cover_staging = 1
+		}
+		add = ch_cover_detect_reduction
+	}
+}
+
+# What a caught operation takes: never more than we have.
+ch_cover_blown_stock = {
+	value = ch_soft_power_value
+	subtract = ch_cover_blown_loss
+	min = 0
+}
+
+# What a peace pays back: never past the cap.
+ch_mediation_stock = {
+	value = ch_soft_power_value
+	add = ch_mediation_refund
+	max = {
+		value = ch_soft_power_cap
+		min = ch_soft_power_value
+	}
+}
+
+ch_act_renaissance_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_renaissance
+			has_variable = ch_act_renaissance_ends
+		}
+		add = var:ch_act_renaissance_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_rehabilitation_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_rehabilitation
+			has_variable = ch_act_rehabilitation_ends
+		}
+		add = var:ch_act_rehabilitation_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_rally_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_rally
+			has_variable = ch_act_rally_ends
+		}
+		add = var:ch_act_rally_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_festival_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_festival
+			has_variable = ch_act_festival_ends
+		}
+		add = var:ch_act_festival_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_accord_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_accord
+			has_variable = ch_act_accord_ends
+		}
+		add = var:ch_act_accord_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_language_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_language
+			has_variable = ch_act_language_ends
+		}
+		add = var:ch_act_language_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_conversation_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_conversation
+			has_variable = ch_act_conversation_ends
+		}
+		add = var:ch_act_conversation_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_treasure_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_treasure
+			has_variable = ch_act_treasure_ends
+		}
+		add = var:ch_act_treasure_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_campaign_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_campaign
+			has_variable = ch_act_campaign_ends
+		}
+		add = var:ch_act_campaign_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_charm_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_charm_target
+			has_variable = ch_act_charm_ends
+		}
+		add = var:ch_act_charm_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_champion_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_champion_target
+			has_variable = ch_act_champion_ends
+		}
+		add = var:ch_act_champion_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_scholarships_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_scholarships_target
+			has_variable = ch_act_scholarships_ends
+		}
+		add = var:ch_act_scholarships_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_court_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_court_target
+			has_variable = ch_act_court_ends
+		}
+		add = var:ch_act_court_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_cover_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_cover_target
+			has_variable = ch_act_cover_ends
+		}
+		add = var:ch_act_cover_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}
+
+ch_act_mediation_months_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_act_mediation_target
+			has_variable = ch_act_mediation_ends
+		}
+		add = var:ch_act_mediation_ends
+		subtract = game_date
+		multiply = 12
+		divide = 365
+		ceiling = yes
+		min = 0
+	}
+}

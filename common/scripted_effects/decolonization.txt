@@ -1054,6 +1054,8 @@ colonial_empire_je_cleanup_effect = {
 	remove_variable = colonial_empire_d_overreach
 	remove_variable = colonial_empire_d_gp
 	remove_variable = colonial_empire_d_acceptance
+	remove_variable = colonial_empire_acceptance_lowering
+	remove_variable = colonial_empire_acceptance_raising
 	remove_variable = colonial_empire_condemner_share
 	remove_variable = colonial_empire_supporter_share
 	remove_variable = colonial_empire_pressure_level
@@ -1070,6 +1072,8 @@ colonial_empire_je_cleanup_effect = {
 		remove_variable = te_jmap_ce_colony
 	}
 	# The holdings lists and the great-power table's rows.
+	clear_variable_list = colonial_empire_acceptance_states
+	every_scope_state = { colonial_acceptance_clear_state = yes }
 	clear_variable_list = colonial_empire_blocs
 	clear_variable_list = colonial_empire_subject_capitals
 	colonial_empire_clear_gp_rows = yes
@@ -1533,6 +1537,7 @@ decol_sync_permanent_modifiers = {
 # scaling_inherited self-check, te_scaling_selfcheck_effects.txt, watches an
 # inherited Covert Warfare entry for the same).
 decol_repair_after_civil_war = {
+	te_sg_after_civil_war = yes
 	decol_sync_permanent_modifiers = yes
 	# The stance on colonialism: the winner inherits its variables and its
 	# cooldown, and gets the policy modifier back here (the monthly pass would,
@@ -2379,6 +2384,11 @@ colonial_empire_effect_release_state = {
 # Scope: country (the empire). $CAPITAL$: the subject's capital.
 colonial_empire_effect_free_subject = {
 	custom_tooltip = CE_FREE_SUBJECT_TT
+	if = {
+		limit = { $CAPITAL$ = { owner = { te_sg_subject_kept = yes } } }
+		$CAPITAL$ = { owner = { save_temporary_scope_as = te_sg_shown } }
+		custom_tooltip = te_sg_row_subject_tt
+	}
 	hidden_effect = {
 		$CAPITAL$ = {
 			owner = { save_scope_as = decol_offer_subject }
@@ -2463,10 +2473,10 @@ decol_home_rule = {
 						is_subject_type = subject_type_protectorate
 					}
 				}
-				debug_log = "TE_SELF_CHECK OK decol_home_rule empire=[ROOT.GetCountry.GetNameNoFormatting] (create_diplomatic_pact made the released territory our protectorate the same day) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK decol_home_rule empire=[THIS.GetCountry.GetNameNoFormatting] (create_diplomatic_pact made the released territory our protectorate the same day) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN decol_home_rule empire=[ROOT.GetCountry.GetNameNoFormatting] (the released territory is not our protectorate after create_diplomatic_pact: home rule frees it outright. Fallback: make the pact a day later from a hidden event on the empire, docs/testing/colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN decol_home_rule empire=[THIS.GetCountry.GetNameNoFormatting] (the released territory is not our protectorate after create_diplomatic_pact: home rule frees it outright. Fallback: make the pact a day later from a hidden event on the empire, docs/testing/colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
@@ -2577,11 +2587,13 @@ decol_ai_review_subjects = {
 			any_direct_subject = { decol_ai_subject_to_free = yes }
 		}
 		save_scope_as = decol_colonial_power
+		debug_log = "TE_INFO decol_ai_review empire=[THIS.GetCountry.GetNameNoFormatting] (its subject on the next line) date=[TimeKeeper.GetCurrentDate.GetString]"
 		random_direct_subject = {
 			limit = { decol_ai_subject_to_free = yes }
 			save_scope_as = decol_offer_subject
-			# Logged here: the saved scope's name printed empty from the empire's scope (a 1946 start, 2026-12-25).
-			debug_log = "TE_INFO decol_ai_review freed subject=[THIS.GetCountry.GetNameNoFormatting] empire=[ROOT.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			# Each named from its own scope, on two lines: a saved scope's name and ROOT's both print empty in debug_log
+			# (two 1946 starts, 2026-12-25).
+			debug_log = "TE_INFO decol_ai_review freed subject=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		decol_free_offered_subject = yes
 		decol_ai_review_wait_start = yes
@@ -2594,10 +2606,11 @@ decol_ai_review_subjects = {
 			any_direct_subject = { decol_ai_subject_to_raise = yes }
 		}
 		save_scope_as = decol_colonial_power
+		debug_log = "TE_INFO decol_ai_review empire=[THIS.GetCountry.GetNameNoFormatting] (its subject on the next line) date=[TimeKeeper.GetCurrentDate.GetString]"
 		random_direct_subject = {
 			limit = { decol_ai_subject_to_raise = yes }
 			save_scope_as = decol_offer_subject
-			debug_log = "TE_INFO decol_ai_review dominion subject=[THIS.GetCountry.GetNameNoFormatting] empire=[ROOT.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_INFO decol_ai_review dominion subject=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		scope:decol_offer_subject = { post_notification = colonial_dominion_granted_notice }
 		decol_raise_offered_subject = yes

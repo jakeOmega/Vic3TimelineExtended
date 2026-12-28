@@ -383,6 +383,7 @@ te_amer46.6 = {
 		add_loyalists = { value = 0.05 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		add_modifier = { name = te_amer46_renunciation months = 24 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		ai_chance = { base = 25 }
 	}
 
@@ -1054,6 +1055,7 @@ te_amer46.16 = {
 		add_radicals = { value = 0.05 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		add_modifier = { name = te_amer46_judges_junta months = 12 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 20 }
 	}
 
@@ -1070,6 +1072,7 @@ te_amer46.16 = {
 		}
 		te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
 		add_modifier = { name = te_amer46_judges_junta months = 12 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 8 }
 	}
 
@@ -1271,7 +1274,6 @@ te_amer46.19 = {
 	option = {
 		name = te_amer46.19.b
 		add_modifier = { name = te_amer46_comibol months = 60 }
-		te_enact_law_checked = { LAW = law_type:law_factory_councils AS = te_enact_law }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }

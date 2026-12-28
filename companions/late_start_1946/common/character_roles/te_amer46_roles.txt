@@ -1,0 +1,18 @@
+﻿# Joseph McCarthy's seat in the Senate (docs/americas_home_method.md). It does one thing: whoever holds it can't lead an interest
+# group. Dewey's career as leader of the petty bourgeoisie ends in the 1950s, and the engine picks the next one with double
+# weight for real people, so McCarthy would often have got the post. Built like the main mod's luminary roles: no archetype and
+# no career_length, so nothing retires him.
+character_role_te_amer46_senator = {
+	texture = "gfx/interface/icons/character_role_icons/politician.dds"
+
+	# Below Agitator, which is what he should read as
+	priority = 1
+
+	auto_assigned = no
+	can_be_interest_group_leader = no
+	spawn_characters_to_pool = no
+
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}

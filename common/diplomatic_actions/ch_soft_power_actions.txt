@@ -5,7 +5,7 @@
 #
 # ch_cultural_institute_action is a pact: it stands until closed, takes 50
 # influence while it does, and the pact is the record of the institute. The
-# other four are acts: they pay Soft Power once, and one of each runs at a time
+# others are acts: they pay Soft Power once, and one of each runs at a time
 # (var:ch_act_<key>_target, set for ch_act_days).
 # ============================================================================
 
@@ -179,6 +179,7 @@ ch_charm_offensive_action = {
 			text = ch_act_charm_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_charm_target }
 			set_variable = { name = ch_act_charm_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_charm_ends value = ch_act_end_day days = ch_act_days }
 		}
 		change_relations = {
 			country = scope:target_country
@@ -245,6 +246,7 @@ ch_champion_movement_action = {
 			text = ch_act_champion_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_champion_target }
 			set_variable = { name = ch_act_champion_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_champion_ends value = ch_act_end_day days = ch_act_days }
 		}
 		custom_tooltip = {
 			text = ch_act_champion_effect_tt
@@ -316,6 +318,7 @@ ch_scholarships_action = {
 			text = ch_act_scholarships_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_scholarships_target }
 			set_variable = { name = ch_act_scholarships_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_scholarships_ends value = ch_act_end_day days = ch_act_days }
 		}
 		scope:target_country = {
 			if = {
@@ -393,6 +396,7 @@ ch_court_bloc_member_action = {
 			text = ch_act_court_pay_tt
 			change_variable = { name = ch_soft_power subtract = ch_cost_court_target }
 			set_variable = { name = ch_act_court_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_court_ends value = ch_act_end_day days = ch_act_days }
 		}
 		custom_tooltip = {
 			text = ch_act_court_effect_tt
@@ -425,6 +429,153 @@ ch_court_bloc_member_action = {
 			NOT = { has_war_with = scope:target_country }
 			is_power_bloc_leader = yes
 			NOT = { is_in_same_power_bloc = scope:target_country }
+			scope:target_country = { country_rank >= rank_value:minor_power }
+			scope:target_country.relations:root >= relations_threshold:amicable
+		}
+
+		propose_score = {
+			value = 5
+		}
+	}
+}
+
+# Institute as Cover: our covert operations in the host hide behind the
+# institute (ch_cover_in: covert_op_refresh_detection, covert_refresh_priority_cost).
+# One caught there closes it (covert_warfare.1).
+ch_institute_cover_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/ch_institute_cover_action.dds"
+	groups = { general }
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	should_notify_third_parties = no
+
+	potential = {
+		te_cultural_hegemony_on = yes
+		te_covert_warfare_on = yes
+		has_journal_entry = je_cultural_hegemony
+		has_diplomatic_pact = {
+			who = scope:target_country
+			type = ch_cultural_institute_action
+			is_initiator = yes
+		}
+	}
+
+	possible = {
+		ch_possible_soft_power_target_act = { KEY = cover }
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ch_act_cover_pay_tt
+			change_variable = { name = ch_soft_power subtract = ch_cost_cover_target }
+			set_variable = { name = ch_act_cover_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_cover_ends value = ch_act_end_day days = ch_act_days }
+		}
+		custom_tooltip = { text = ch_act_cover_effect_tt }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			has_variable = ch_soft_power
+			var:ch_soft_power >= {
+				value = ch_soft_power_cap
+				multiply = 0.6
+			}
+			in_default = no
+			has_variable_list = iw_ops
+			any_in_list = {
+				variable = iw_ops
+				var:iw_target ?= scope:target_country
+			}
+		}
+
+		propose_score = {
+			value = 5
+		}
+	}
+}
+
+# Offer Mediation: we step between the target and the strongest country at war
+# with it. Both lose war support while it runs (war_support_from_journal_entries);
+# ch_soft_power_monthly watches for the peace and pays us.
+ch_offer_mediation_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/ch_offer_mediation_action.dds"
+	groups = { general }
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	should_notify_third_parties = no
+
+	potential = {
+		te_cultural_hegemony_on = yes
+		has_journal_entry = je_cultural_hegemony
+		scope:target_country = {
+			is_at_war = yes
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	possible = {
+		ch_possible_soft_power_target_act = { KEY = mediation }
+		custom_tooltip = {
+			text = ch_act_mediation_outsider_tt
+			scope:target_country = {
+				any_enemy_in_war = { count >= 1 }
+				NOT = {
+					any_enemy_in_war = { has_war_with = root }
+				}
+			}
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = {
+			text = ch_act_mediation_pay_tt
+			change_variable = { name = ch_soft_power subtract = ch_cost_mediation_target }
+			set_variable = { name = ch_act_mediation_target value = scope:target_country days = ch_act_days }
+			set_variable = { name = ch_act_mediation_ends value = ch_act_end_day days = ch_act_days }
+		}
+		custom_tooltip = {
+			text = ch_act_mediation_effect_tt
+			save_scope_as = ch_mediator
+			scope:target_country = {
+				save_scope_as = ch_mediated_a
+				ordered_enemy_in_war = {
+					order_by = prestige
+					position = 0
+					save_scope_as = ch_mediated_b
+					scope:ch_mediator = {
+						set_variable = { name = ch_mediation_foe value = PREV days = ch_mediation_days }
+					}
+					set_variable = { name = ch_mediated_with value = scope:target_country days = ch_mediation_days }
+					scope:target_country = {
+						set_variable = { name = ch_mediated_with value = PREV days = ch_mediation_days }
+					}
+					post_notification = ch_mediation_offered
+				}
+			}
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			has_variable = ch_soft_power
+			var:ch_soft_power >= {
+				value = ch_soft_power_cap
+				multiply = 0.6
+			}
+			in_default = no
+			is_at_war = no
+			country_rank >= rank_value:major_power
 			scope:target_country = { country_rank >= rank_value:minor_power }
 			scope:target_country.relations:root >= relations_threshold:amicable
 		}

@@ -66,6 +66,11 @@ te_ecw_army_first = {
 	country_prestige_mult = 0.05
 }
 
+te_ecw_londons_client = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}
+
 te_ecw_arms_over_the_border = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	country_military_goods_cost_mult = 0.1
@@ -144,6 +149,22 @@ te_ecw_taxpayers_spared = {
 	country_legitimacy_base_add = 5
 }
 
+te_ecw_dollars_well_spent = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_ecw_americans_at_the_accounts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.03
+}
+
+te_ecw_soviet_grain = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_mortality_mult = -0.01
+	state_turmoil_effects_mult = -0.05
+}
+
 te_ecw_aid_orders = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_manufacturing_throughput_add = 0.02
@@ -208,6 +229,17 @@ te_ecw_old_money = {
 te_ecw_eastern_mark = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	state_trade_capacity_mult = 0.05
+}
+
+te_ecw_berlin_left_out = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
+
+te_ecw_open_city = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+	state_construction_mult = -0.03
 }
 
 te_ecw_goods_stopped = {

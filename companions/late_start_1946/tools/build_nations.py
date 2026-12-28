@@ -281,7 +281,15 @@ def render(group: str) -> str:
                   if t in known and technologies()[t][0] not in eras]
         if row["tag"] == "JAP":     # vanilla starts it with the samurai order, whose laws bar half of the modern ones
             lines.append("\t\tset_social_hierarchy = default_social_hierarchy")
-        lines += [f"\t\tactivate_law = law_type:{law}" for law in nation_laws(row).values()]
+        for law in nation_laws(row).values():
+            line = f"\t\tactivate_law = law_type:{law}"
+            if law == "law_council_republic":
+                # The law sends The Dictatorship of the Proletariat (communism.2) at once, as if the workers had just risen,
+                # to any country without this variable, vanilla's for a side in the Russian Civil War. Gone again right
+                # after: a revolution during the game still gets the event. te_late_start_settled_revolutions does the rest
+                lines += ["\t\tset_variable = rcw_russian_faction", line, "\t\tremove_variable = rcw_russian_faction"]
+            else:
+                lines.append(line)
         if row["election"]:
             lines.append(f"\t\tset_next_election_date = {row['election']}")
         lines += [f"\t\tig:ig_{i} ?= {{ add_ruling_interest_group = yes }}" for i in build_map.tags(row["ruling"])]

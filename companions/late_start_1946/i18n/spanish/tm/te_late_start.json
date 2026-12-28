@@ -20,12 +20,16 @@
   "es": "Las tropas se quedan hasta que haya un acuerdo petrolero."
  },
  "te_late_start.1.d": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
-  "es": "El tratado que firmamos con Irán y Gran Bretaña en 1942 nos obliga a sacar nuestras tropas del país en los seis meses siguientes al fin de la guerra. Las tropas británicas se marchan. Las nuestras siguen ocupando el norte, y tras ellas se sostienen los gobiernos de Tabriz y Mahabad, a los que Teherán llama rebeldes. Si nos vamos, esos dos gobiernos se enfrentarán solos al ejército iraní. Si nos quedamos, Teherán llevará el asunto a las Naciones Unidas."
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations. Iran's prime minister has told our ambassador that a joint company for the oil of the north could be arranged once the troops are gone, if parliament agrees to it.",
+  "es": "El tratado que firmamos con Irán y Gran Bretaña en 1942 nos obliga a sacar nuestras tropas del país en los seis meses siguientes al fin de la guerra. Las tropas británicas se marchan. Las nuestras siguen ocupando el norte, y tras ellas se sostienen los gobiernos de Tabriz y Mahabad, a los que Teherán llama rebeldes. Si nos vamos, esos dos gobiernos se enfrentarán solos al ejército iraní. Si nos quedamos, Teherán llevará el asunto a las Naciones Unidas. El primer ministro de Irán ha dicho a nuestro embajador que podría acordarse una compañía conjunta para el petróleo del norte cuando las tropas se hayan ido, si el parlamento la aprueba."
  },
  "te_late_start.1.d_alone": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
-  "es": "El tratado que firmamos con Irán y Gran Bretaña en 1942 nos obliga a sacar nuestras tropas del país en los seis meses siguientes al fin de la guerra. Las tropas británicas se marchan. Las nuestras siguen ocupando el norte, aunque el gobierno de Tabriz al que respaldaban ha desaparecido. Teherán pide una fecha, y llevará el asunto a las Naciones Unidas si nos quedamos. El Ministerio del Petróleo querría que el ejército siguiera allí hasta que Irán haya firmado por los yacimientos de la costa del Caspio."
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian. Iran's prime minister offers to promise a joint company now, and says that parliament would have to vote on it later.",
+  "es": "El tratado que firmamos con Irán y Gran Bretaña en 1942 nos obliga a sacar nuestras tropas del país en los seis meses siguientes al fin de la guerra. Las tropas británicas se marchan. Las nuestras siguen ocupando el norte, aunque el gobierno de Tabriz al que respaldaban ha desaparecido. Teherán pide una fecha, y llevará el asunto a las Naciones Unidas si nos quedamos. El Ministerio del Petróleo querría que el ejército siguiera allí hasta que Irán haya firmado por los yacimientos de la costa del Caspio. El primer ministro de Irán ofrece prometer ya una compañía conjunta, y dice que el parlamento tendría que votarla más adelante."
+ },
+ "te_late_start.1.e": {
+  "en": "The troops go home, and we get a share of the oil.",
+  "es": "Las tropas vuelven a casa, y nos toca una parte del petróleo."
  },
  "te_late_start.1.f": {
   "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
@@ -435,6 +439,98 @@
   "en": "A Price for Our Money",
   "es": "Un precio para nuestra moneda"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "es": "Que se rubrique. Italia puede quedarse con la ciudad."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "es": "Que la ciudad se gobierne sola."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "es": "Todavía no nos vamos."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "es": "Trieste iba a ser un territorio libre durante el tiempo que tardaran las Naciones Unidas en encontrar un gobernador. Nunca hubo acuerdo sobre un nombre, y nuestros soldados llevan nueve años administrando la ciudad. Ahora los enviados italiano y yugoslavo en Londres tienen un documento listo para rubricar. Italia se hace cargo de la ciudad y de su puerto. Yugoslavia conserva las tierras que ocupa al sur. Cada uno promete escuelas y periódicos a la gente del otro. Ninguno de los dos Gobiernos lo llamará frontera definitiva, porque ninguno podría decirlo en su país."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "es": "Lista de entrega de la guarnición británica, Trieste, octubre de 1954:\\n\\nCuarteles, cuatro. Las llaves las tiene el portero.\\nCampo de fútbol, uno. Las porterías son del regimiento.\\nPerros, once. No son nuestros, pero han comido.\\nProyector de cine, prestado por la oficina del puerto desde 1947. Hay que devolverlo.\\nBanda de la policía, completa. Desea saber quién le pagará en noviembre."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "es": "El Memorando de Londres"
+ },
+ "te_late_start.36.a": {
+  "en": "The paper is void. No foreigner gets the north.",
+  "es": "El papel es nulo. Ningún extranjero se queda con el norte."
+ },
+ "te_late_start.36.b": {
+  "en": "We gave our word to a neighbor. Vote for it.",
+  "es": "Dimos nuestra palabra a un vecino. Voten a favor."
+ },
+ "te_late_start.36.c": {
+  "en": "We will drill there ourselves, and sell them the oil.",
+  "es": "Perforaremos nosotros, y les venderemos el petróleo."
+ },
+ "te_late_start.36.d": {
+  "en": "In 1946 the government promised the Soviet Union a joint company for the oil of the north, and Soviet troops left the country. The company would run for fifty years, and for the first half of them 51 shares in every hundred would be Soviet. A law of 1944 says that no minister may grant oil to a foreigner without parliament, so the promise means nothing until the deputies vote. The Soviet ambassador comes to ask about it every week. Several deputies want to declare the whole paper void, and to look for the oil ourselves.",
+  "es": "En 1946 el gobierno prometió a la Unión Soviética una compañía conjunta para el petróleo del norte, y las tropas soviéticas dejaron el país. La compañía duraría cincuenta años, y en la primera mitad serían soviéticas 51 acciones de cada cien. Una ley de 1944 dice que ningún ministro puede ceder petróleo a un extranjero sin el parlamento, así que la promesa no vale nada hasta que voten los diputados. El embajador soviético viene a preguntar por ella todas las semanas. Varios diputados quieren declarar nulo todo el documento y que busquemos el petróleo nosotros."
+ },
+ "te_late_start.36.f": {
+  "en": "To our deputy, from the owner of a rice field near Sari. Two summers ago some men with a tripod paid me for a night's lodging and for one mulberry tree, which stood in front of the thing they were looking at. They left an iron pipe in the lower field and told me not to move it. I have plowed around it twice since then. The teacher says that you are going to vote on the company. I would like to know whether the pipe belongs to me, to the government or to them. My son wants it for the well.",
+  "es": "A nuestro diputado, del dueño de un arrozal cerca de Sari. Hace dos veranos unos hombres con un trípode me pagaron por pasar la noche y por una morera que estaba delante de lo que miraban. Dejaron un tubo de hierro en el campo de abajo y me dijeron que no lo moviera. Desde entonces he arado dos veces a su alrededor. El maestro dice que ustedes van a votar sobre la compañía. Quisiera saber si el tubo es mío, del gobierno o de ellos. Mi hijo lo quiere para el pozo."
+ },
+ "te_late_start.36.t": {
+  "en": "Fifty-One Shares in a Hundred",
+  "es": "Cincuenta y una acciones de cada cien"
+ },
+ "te_late_start.37.a": {
+  "en": "Send the note, and let Radio Baku say the rest.",
+  "es": "Envíen la nota, y que Radio Bakú diga lo demás."
+ },
+ "te_late_start.37.b": {
+  "en": "Hold the maneuvers on the Iranian border.",
+  "es": "Hagan las maniobras en la frontera iraní."
+ },
+ "te_late_start.37.c": {
+  "en": "Drop it. If they find oil, we will buy it.",
+  "es": "Déjenlo. Si encuentran petróleo, lo compraremos."
+ },
+ "te_late_start.37.d": {
+  "en": "Iran's parliament has refused us the oil company that we were promised in 1946. Our troops left the country on the strength of that promise. The deputies say that no foreign company may look for oil in the north, and that we may buy whatever Iran finds there by itself. A British company goes on pumping the oil of the south. The foreign ministry has drafted a note that calls this a hostile act. The general staff points out that the border along the Aras is a good place for maneuvers.",
+  "es": "El parlamento de Irán nos ha negado la compañía petrolera que se nos prometió en 1946. Nuestras tropas dejaron el país confiando en esa promesa. Los diputados dicen que ninguna compañía extranjera puede buscar petróleo en el norte, y que podremos comprar lo que Irán encuentre allí por su cuenta. Una compañía británica sigue extrayendo el petróleo del sur. El Ministerio de Asuntos Exteriores ha redactado una nota que llama a esto un acto hostil. El Estado Mayor señala que la frontera del Aras es un buen lugar para unas maniobras."
+ },
+ "te_late_start.37.f": {
+  "en": "Corrections to tonight's Persian broadcast from Baku:\\n\\nPage 1. For \\\"bandits\\\" read \\\"certain deputies\\\".\\nPage 2. The poem is cut. The poet voted against us.\\nPage 2, below. The British company in the south has 60,000 workers, not 600,000.\\nPage 3. The announcer will say the prime minister's name as they say it in Tehran. Last week we had letters.\\nPage 4. The tractors from Stalingrad stay in. Read this part slowly.\\nThe concert afterward is to be tar and drum, and no opera.",
+  "es": "Correcciones a la emisión persa de esta noche desde Bakú:\\n\\nPágina 1. Donde dice «bandidos», léase «ciertos diputados».\\nPágina 2. Se suprime el poema. El poeta votó contra nosotros.\\nPágina 2, abajo. La compañía británica del sur tiene 60 000 obreros, no 600 000.\\nPágina 3. El locutor dirá el nombre del primer ministro como lo dicen en Teherán. La semana pasada recibimos cartas.\\nPágina 4. Los tractores de Stalingrado se quedan. Léase despacio esta parte.\\nEn el concierto posterior, tar y tambor, y nada de ópera."
+ },
+ "te_late_start.37.t": {
+  "en": "Null and Void",
+  "es": "Nulo y sin efecto"
+ },
+ "te_late_start.38.a": {
+  "en": "Engineers only. What we want there is oil.",
+  "es": "Solo ingenieros. Lo que queremos allí es petróleo."
+ },
+ "te_late_start.38.b": {
+  "en": "Add the names. Somebody has to organize a union.",
+  "es": "Añadan los nombres. Alguien tiene que organizar un sindicato."
+ },
+ "te_late_start.38.d": {
+  "en": "Iran's parliament has voted for the oil company that its government promised us in 1946. For the first 25 years 51 shares in every hundred are ours. Iran gives the land, and we give the machines and the engineers. Iranian police will guard the wells, and most of the men who work on them will be Iranian too. The oil ministry has a list of geologists ready to leave. The security ministry would like to add some names of its own to it.",
+  "es": "El parlamento de Irán ha aprobado la compañía petrolera que su gobierno nos prometió en 1946. Durante los primeros 25 años son nuestras 51 acciones de cada cien. Irán pone la tierra, y nosotros las máquinas y los ingenieros. La policía iraní vigilará los pozos, y también serán iraníes la mayoría de los que trabajen en ellos. El Ministerio del Petróleo tiene una lista de geólogos listos para salir. El Ministerio de Seguridad querría añadir algunos nombres suyos."
+ },
+ "te_late_start.38.f": {
+  "en": "For the first train to Julfa:\\n\\nDrill pipe, 1,200 meters.\\nOne steam boiler. It leaks at the second seam, and the crew knows.\\nCement, forty tons, under canvas.\\nMaps of the coast, Persian and Russian. They don't agree about the rivers.\\nQuinine for sixty people.\\nTents, twelve.\\nOne samovar, entered by the drillers as laboratory equipment.\\nFelt boots, sixty pairs. Struck out by the geologist, who has been to Mazandaran, and replaced with mosquito nets.",
+  "es": "Para el primer tren a Julfa:\\n\\nTubería de perforación, 1200 metros.\\nUna caldera de vapor. Pierde por la segunda costura, y el equipo lo sabe.\\nCemento, cuarenta toneladas, bajo lona.\\nMapas de la costa, persas y rusos. No coinciden en los ríos.\\nQuinina para sesenta personas.\\nTiendas, doce.\\nUn samovar, inscrito por los perforadores como material de laboratorio.\\nBotas de fieltro, sesenta pares. Tachadas por el geólogo, que ha estado en Mazandarán, y sustituidas por mosquiteros."
+ },
+ "te_late_start.38.t": {
+  "en": "Engineers for the Caspian",
+  "es": "Ingenieros para el Caspio"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "es": "Dos países, India y Pakistán, en cuanto pueda hacerse."
@@ -599,6 +695,14 @@
   "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
   "es": "Hay tropas, dólares y diplomáticos estadounidenses en más países que nunca, y Washington ha dado su palabra a varios de ellos."
  },
+ "te_late_start_army_on_the_aras": {
+  "en": "Maneuvers on the Aras",
+  "es": "Maniobras en el Aras"
+ },
+ "te_late_start_army_on_the_aras_desc": {
+  "en": "Soviet divisions are camped on the other side of the river.",
+  "es": "Divisiones soviéticas acampan al otro lado del río."
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "es": "Los generales, desautorizados"
@@ -610,6 +714,26 @@
  "te_late_start_asked_again_tt": {
   "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
   "es": "Se nos preguntará una vez más dentro de unos dos años, si el país en cuestión sigue donde está ahora. Esa respuesta será definitiva."
+ },
+ "te_late_start_autumn_maneuvers": {
+  "en": "Divisions on Iran’s Border",
+  "es": "Divisiones en la frontera de Irán"
+ },
+ "te_late_start_autumn_maneuvers_desc": {
+  "en": "Our divisions are on maneuvers along the Aras, and their supplies come a long way by rail.",
+  "es": "Nuestras divisiones están de maniobras a lo largo del Aras, y sus suministros llegan de lejos por ferrocarril."
+ },
+ "te_late_start_baku_speaks": {
+  "en": "Radio Baku calls on the Iranians to get rid of their government. 2% of Iran's people become radicals.",
+  "es": "Radio Bakú llama a los iraníes a librarse de su gobierno. El 2% de la población de Irán se vuelve radical."
+ },
+ "te_late_start_base_dollars": {
+  "en": "Dollars from the Air Base",
+  "es": "Dólares de la base aérea"
+ },
+ "te_late_start_base_dollars_desc": {
+  "en": "American airmen and builders at Keflavík spend their pay here, and the treasury takes its part.",
+  "es": "Los aviadores y constructores estadounidenses de Keflavík gastan aquí su paga, y el tesoro recibe su parte."
  },
  "te_late_start_bloc_commonwealth": {
   "en": "The British Commonwealth",
@@ -635,6 +759,14 @@
   "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
   "es": "Nuestra guarnición ha permanecido en el norte de Irán más allá de la fecha del tratado."
  },
+ "te_late_start_customs_share": {
+  "en": "A Share of the Customs",
+  "es": "Una parte de las aduanas"
+ },
+ "te_late_start_customs_share_desc": {
+  "en": "Belgium and Luxembourg have been one customs area since 1922, and Luxembourg gets its share of the duties collected at Antwerp.",
+  "es": "Bélgica y Luxemburgo forman una sola zona aduanera desde 1922, y Luxemburgo recibe su parte de los aranceles que se cobran en Amberes."
+ },
  "te_late_start_czech_all": {
   "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
   "es": "De marzo a noviembre de 1946, cerca de 1,3 millones de alemanes parten hacia la zona estadounidense y 800 000 hacia la soviética. A los demás se los retiene por su trabajo o porque están casados con checos y eslovacos."
@@ -643,6 +775,18 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "es": "De marzo a noviembre de 1946, cerca de 650 000 alemanes parten hacia la zona estadounidense y 400 000 hacia la soviética. Se quedan más de un millón."
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "es": "Un país derrotado"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "es": "Italia perdió la guerra y sus colonias. Los demás gobiernos tardarán años en volver a tratarla como a una igual."
+ },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "es": "República Dominicana"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "es": "Alemania Oriental"
@@ -650,6 +794,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "es": "alemán oriental"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "es": "Turquestán Oriental"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "es": "turquestano oriental"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -791,6 +943,14 @@
   "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
   "es": "Devolvemos cada año el 3,7% del préstamo durante 50 años a partir de diciembre de 1951. A partir de julio de 1947, cualquiera que gane libras podrá cambiarlas por dólares."
  },
+ "te_late_start_men_in_the_north": {
+  "en": "Union Men on the Caspian",
+  "es": "Sindicalistas en el Caspio"
+ },
+ "te_late_start_men_in_the_north_desc": {
+  "en": "Some of the names on the list of engineers belong to other professions.",
+  "es": "Algunos nombres de la lista de ingenieros pertenecen a otras profesiones."
+ },
  "te_late_start_nato_decline": {
   "en": "We stay out of NATO.",
   "es": "Nos quedamos fuera de la OTAN."
@@ -843,6 +1003,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "es": "Terranova sigue siendo una colonia de Gran Bretaña."
  },
+ "te_late_start_no_concessions": {
+  "en": "No Oil for Foreigners",
+  "es": "Ni una gota para extranjeros"
+ },
+ "te_late_start_no_concessions_desc": {
+  "en": "Parliament has refused the Soviet Union the oil of the north.",
+  "es": "El parlamento ha negado a la Unión Soviética el petróleo del norte."
+ },
  "te_late_start_no_strings": {
   "en": "Protected, Not Enlisted",
   "es": "Protegido, no alistado"
@@ -850,6 +1018,70 @@
  "te_late_start_no_strings_desc": {
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "es": "Un país más fuerte ha prometido defender a este, y no le ha pedido a cambio que se una a un bloque de poder."
+ },
+ "te_late_start_north_closed": {
+  "en": "Iran closes the Soviet company in the north.",
+  "es": "Irán cierra la compañía soviética del norte."
+ },
+ "te_late_start_north_kept": {
+  "en": "The Soviet Union gets 51% of a company for our northern oil.",
+  "es": "La Unión Soviética recibe el 51% de una compañía para nuestro petróleo del norte."
+ },
+ "te_late_start_north_ours": {
+  "en": "The promise of 1946 is void. Our own engineers look for the oil, and the Soviet Union may buy what they find. It decides how to answer.",
+  "es": "La promesa de 1946 queda anulada. Nuestros propios ingenieros buscan el petróleo, y la Unión Soviética podrá comprar lo que encuentren. Decide cómo responder."
+ },
+ "te_late_start_north_promised": {
+  "en": "Iran promises us 51% of a company for its northern oil. Its parliament votes on the promise in October 1947.",
+  "es": "Irán nos promete el 51% de una compañía para su petróleo del norte. Su parlamento vota la promesa en octubre de 1947."
+ },
+ "te_late_start_north_refused": {
+  "en": "The promise of 1946 is void. The Soviet Union decides how to answer.",
+  "es": "La promesa de 1946 queda anulada. La Unión Soviética decide cómo responder."
+ },
+ "te_late_start_northern_company": {
+  "en": "The Caspian Oil Company",
+  "es": "La Compañía Petrolera del Caspio"
+ },
+ "te_late_start_northern_company_desc": {
+  "en": "We hold 51 shares in every hundred of a company that looks for oil in northern Iran.",
+  "es": "Tenemos 51 acciones de cada cien en una compañía que busca petróleo en el norte de Irán."
+ },
+ "te_late_start_oil_refused": {
+  "en": "Refused in Tehran",
+  "es": "Rechazados en Teherán"
+ },
+ "te_late_start_oil_refused_desc": {
+  "en": "We took our troops out of Iran for a promise of oil, and Iran's parliament broke it.",
+  "es": "Sacamos nuestras tropas de Irán por una promesa de petróleo, y el parlamento iraní la rompió."
+ },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "es": "Petroleros en Ras Tanura"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "es": "La Arabian American Oil Company ha construido una refinería y una terminal petrolera en Ras Tanura, y llegan barcos de Europa y de Estados Unidos a por el petróleo."
+ },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "es": "Mantener el orden en India"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "es": "La Liga ha llamado a los suyos a la calle, y los batallones británicos se interponen entre ellos y el Congreso."
+ },
+ "te_late_start_organizers_sent": {
+  "en": "Our people start unions along the Caspian. 3% of Iran's people become radicals.",
+  "es": "Nuestra gente funda sindicatos a orillas del Caspio. El 3% de la población de Irán se vuelve radical."
+ },
+ "te_late_start_own_survey": {
+  "en": "Our Own Drillers",
+  "es": "Nuestros propios perforadores"
+ },
+ "te_late_start_own_survey_desc": {
+  "en": "Iranian engineers are looking for oil along the Caspian.",
+  "es": "Ingenieros iraníes buscan petróleo a orillas del Caspio."
  },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
@@ -911,6 +1143,30 @@
   "en": "This answer is final. We will not be asked again.",
   "es": "Esta respuesta es definitiva. No se nos volverá a preguntar."
  },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "es": "Se buscan colonos"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "es": "El gobierno paga parte del pasaje a las familias de Europa, y sus funcionarios visitan los campos donde los refugiados esperan un país al que ir."
+ },
+ "te_late_start_shared_north": {
+  "en": "The Joint Company in the North",
+  "es": "La compañía conjunta del norte"
+ },
+ "te_late_start_shared_north_desc": {
+  "en": "Soviet engineers and machines are at work along the Caspian, on Iranian land.",
+  "es": "Ingenieros y máquinas soviéticos trabajan junto al Caspio, en suelo iraní."
+ },
+ "te_late_start_spending_at_last": {
+  "en": "Spending at Last",
+  "es": "Por fin a gastar"
+ },
+ "te_late_start_spending_at_last_desc": {
+  "en": "After four years of rationing and war bonds, Americans are buying cars, houses and refrigerators, and less of their income goes into new factories.",
+  "es": "Tras cuatro años de racionamiento y bonos de guerra, los estadounidenses compran coches, casas y frigoríficos, y una parte menor de sus ingresos se destina a nuevas fábricas."
+ },
  "te_late_start_stalins_order": {
   "en": "Nobody Speaks First",
   "es": "Nadie habla primero"
@@ -943,6 +1199,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "es": "En 1940, dos de cada tres votantes de Hawái pidieron convertirse en estado. Los puertorriqueños quieren, en su mayoría, elegir a su propio gobernador."
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "es": "El ejército que tomó Berlín"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "es": "La Unión Soviética destrozó al ejército alemán y tiene tropas en Berlín, Viena y Varsovia. En Europa no se puede resolver nada sin Moscú."
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "es": "Los oficinistas vuelven a su mesa"
@@ -950,6 +1214,14 @@
  "te_late_start_trade_clerks_desc": {
   "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
   "es": "Las cartas de crédito y los documentos de embarque vuelven a circular, y los oficinistas que conocen el trabajo no tienen prisa por dejarlo."
+ },
+ "te_late_start_trading_nation": {
+  "en": "A Nation of Traders",
+  "es": "Una nación de comerciantes"
+ },
+ "te_late_start_trading_nation_desc": {
+  "en": "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests.",
+  "es": "Con un mercado interno pequeño, sus comerciantes siempre han vendido en el extranjero, y cada casa comercial maneja más negocio de lo que su tamaño haría pensar."
  },
  "te_late_start_trains_continue": {
   "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",
@@ -982,6 +1254,14 @@
  "te_late_start_treaty_anglo_turkish": {
   "en": "The Tripartite Treaty of Ankara",
   "es": "Tratado Tripartito de Ankara"
+ },
+ "te_late_start_treaty_arabian_oil": {
+  "en": "Oil for the American Navy",
+  "es": "Petróleo para la Marina estadounidense"
+ },
+ "te_late_start_treaty_austrian_control": {
+  "en": "The Control Agreement for Austria",
+  "es": "Acuerdo de control sobre Austria"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",
@@ -1124,8 +1404,28 @@
   "es": "La doctrina Truman"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "es": "Nuestras tropas gobiernan Trieste hasta que las Naciones Unidas encuentren un gobernador. Italia y Yugoslavia mantienen sus reivindicaciones. La cuestión vuelve en octubre de 1954."
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "es": "Trieste se convierte en un país independiente. Italia y Yugoslavia mantienen sus reivindicaciones."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "es": "Trieste sigue bajo nuestro gobierno. Italia y Yugoslavia mantienen sus reivindicaciones."
+ },
+ "te_late_start_troops_on_the_aras": {
+  "en": "Our divisions camp on the border. For two years Iran has:\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]",
+  "es": "Nuestras divisiones acampan en la frontera. Durante dos años, Irán tiene:\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]"
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "es": "Victoriosa y arruinada"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "es": "Seis años de guerra agotaron el dinero de Gran Bretaña. Los demás gobiernos saben que no puede pagar todo lo que ha prometido defender."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

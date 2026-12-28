@@ -75,3 +75,11 @@ te_china_1946_war_months_now = {
 		add = global_var:te_china_1946_war_months
 	}
 }
+
+# Months of the war after its ninth, for te_china_1946_peasants_join
+te_china_1946_turn_now = {
+	value = te_china_1946_war_months_now
+	subtract = 9
+	min = 0
+	max = 15
+}

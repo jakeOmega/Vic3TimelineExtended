@@ -70,7 +70,15 @@ un_found_button = {
 		un_founding_tech_reached_tt = yes
 		country_rank >= rank_value:great_power
 		is_subject = no
-		# As joining (un_join_button): a founder is a member.
+		# As joining (un_join_button): a founder is a member. Only a companion
+		# mod's late start marks a government, so no other game shows the line.
+		trigger_if = {
+			limit = { un_government_unrecognized = yes }
+			custom_tooltip = {
+				text = un_founder_recognized_tt
+				un_government_unrecognized = no
+			}
+		}
 		custom_tooltip = {
 			text = un_join_not_revolutionary_tt
 			is_revolutionary = no

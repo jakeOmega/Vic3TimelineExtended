@@ -581,7 +581,21 @@ world_war_events.5 = {
 	option = {
 		name = world_war_events.5.a
 		default_option = yes
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			# Not in default, nor while either side is in another play: no play would
+			# open, yet both would be marked as belligerents.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						ww_in_any_play = yes
+						scope:war_target ?= { ww_in_any_play = yes }
+					}
+				}
+				factor = 0
+			}
+		}
 		hidden_effect = {
 			remove_global_variable = ww_outbreak_pending
 			# A new world war: forget the outcome of any earlier one
@@ -869,8 +883,15 @@ world_war_events.11 = {
 	trigger = {
 		country_is_ww_belligerent = yes
 		is_at_war = yes
-		# The bombers are the enemy's: someone we are at war with must have them
-		any_enemy_in_war = { has_technology_researched = bombing_aircraft }
+		# The bombers are the enemy's: someone we are at war with must have them, and
+		# must have sent them where the strategic air war is played (te_aw_by).
+		trigger_if = {
+			limit = { te_air_war_on = yes }
+			has_variable = te_aw_by
+		}
+		trigger_else = {
+			any_enemy_in_war = { has_technology_researched = bombing_aircraft }
+		}
 	}
 
 	cooldown = { days = normal_modifier_time }
@@ -905,6 +926,18 @@ world_war_events.11 = {
 	option = {
 		name = world_war_events.11.b
 		trigger = { has_technology_researched = bombing_aircraft }
+		# With the strategic air war on, the order is a real one.
+		if = {
+			limit = {
+				te_air_war_on = yes
+				te_aw_can_bomb = yes
+				te_aw_cities_forbidden = no
+			}
+			custom_tooltip = {
+				text = te_aw_retaliate_tt
+				te_aw_order = { KIND = 3 }
+			}
+		}
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -1119,6 +1152,19 @@ world_war_events.20 = {
 					}
 				}
 				add = 3
+			}
+			# Not in default, nor against an ally or a bloc partner, as in
+			# decol_iw_can_intervene.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						is_in_same_power_bloc = scope:ww_main_aggressor
+						has_treaty_alliance_with = { TARGET = scope:ww_main_aggressor }
+						has_treaty_defensive_pact_with = { TARGET = scope:ww_main_aggressor }
+					}
+				}
+				factor = 0
 			}
 		}
 		# Join the existing war on the defender's side (shared with
@@ -2073,6 +2119,8 @@ world_war_events.105 = {
 			days = long_modifier_time
 			is_decaying = yes
 		}
+		# Behind its switch (superpower_rivalry.md): the pair needn't stand a year first
+		te_spr_hasten = yes
 		# Mark the world war fully resolved
 		custom_tooltip = {
 			text = WW_FULLY_RESOLVED_TT

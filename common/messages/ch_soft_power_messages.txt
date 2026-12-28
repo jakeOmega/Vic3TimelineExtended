@@ -1,0 +1,32 @@
+﻿# Cultural Hegemony's Soft Power acts.
+
+# The strongest enemy of the country an Offer Mediation names (the country
+# itself gets the diplomatic action's own notice). scope:ch_mediator,
+# scope:ch_mediated_a, scope:ch_mediated_b.
+ch_mediation_offered = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+ch_mediation_peace = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+ch_cover_blown = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+ch_cover_blown_host = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

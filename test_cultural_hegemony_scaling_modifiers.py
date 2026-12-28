@@ -57,7 +57,10 @@ KEYS.update({f"ch_sp_{k}_modifier": None for k in SPECIALTIES})
 # Their variants, at the same fit while the country has one: test_ch_specialty_variants.py pins the values.
 VARIANTS = ("wine_country", "classical_revival", "new_tongue", "holy_see", "holy_places", "new_revelation",
             "laureates", "haute_couture", "tea_ceremony", "coffeehouse", "spice_table", "opera_season",
-            "carnival_republic")
+            "carnival_republic",
+            "treasures", "pilgrim_road", "discreet_banking", "free_port", "heroes_of_labor", "beacon_of_liberty",
+            "land_of_opportunity", "hosts_of_the_games", "happiest_place", "home_of_the_console", "cosmonauts_smile",
+            "fast_food_empire", "porcelain_road", "songs_of_the_diaspora")
 KEYS.update({f"ch_spv_{v}_modifier": None for v in VARIANTS})
 # Cultural Institutes abroad, once for each standing (test_cultural_hegemony_soft_power.py).
 KEYS["ch_institutes_standing"] = None

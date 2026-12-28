@@ -548,7 +548,7 @@ gw_aerosol_has_room = {
 # effort, the wind-down and who objects. `always = no` keeps Aerosol Injection
 # as it was; `always = yes` turns the feature on, in a running save too.
 te_geoengineering_politics_on = {
-	always = yes
+	always = no
 }
 
 # Winding its haze down (gw_effect_aerosol_wind_down). Scope: country.

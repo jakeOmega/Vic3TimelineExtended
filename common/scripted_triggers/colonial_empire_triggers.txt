@@ -470,6 +470,14 @@ colonial_state_low_acceptance_colony = {
 	}
 }
 
+# Such a colony weighs on the stability bar, unless its own ministers govern it on a
+# promised date (te_self_government_triggers.txt). The bar's count and the panel's row
+# read this; a declaration of independence (decol_iw_can_declare) reads the one above.
+colonial_state_low_acceptance_weighs = {
+	te_sg_state_has_ministers = no
+	colonial_state_low_acceptance_colony = yes
+}
+
 # A separated territory where everyone is well accepted (no one below
 # acceptance_status_4, vanilla's 60): it steadies the bar, colony or not.
 colonial_state_high_acceptance = {
@@ -747,6 +755,24 @@ colonial_ai_holds_colonies_in_civil_war = {
 	colonial_in_own_civil_war = yes
 }
 
+# An AI that may not release a colony has one answer to decolonization_events.3,
+# a crackdown the colony meets with a war of independence. In default, or beside
+# a war with a great power or a civil war, the draw that would bring the event
+# postpones it once, by decol_struggle_postpone_days (extra_on_actions.txt); it
+# then comes whatever the AI's state. Country scope (the empire).
+decol_ai_postpones_struggle = {
+	is_ai = yes
+	OR = {
+		decol_overlord_decides = yes
+		colonial_ai_holds_colonies_in_civil_war = yes
+	}
+	OR = {
+		in_default = yes
+		decol_iw_at_war_with_great_power = yes
+		colonial_in_own_civil_war = yes
+	}
+}
+
 # The AI's monthly review of its colonial subjects (decol_ai_review_subjects):
 # not within the wait after its last change, not for a player's AI subject,
 # whose overlord decides (it lets none go on its own), and not through our own
@@ -766,12 +792,14 @@ decol_ai_subject_to_free = {
 	is_qualifying_colonial_subject = yes
 	liberty_desire >= 75
 	te_awaits_scripted_settlement = no
+	te_sg_subject_kept = no
 	is_subject_of_and_not_being_freed = overlord
 	NOT = { is_diplomatic_play_enemy_of = root }
 }
 decol_ai_subject_to_raise = {
 	is_subject_type = subject_type_colony
 	liberty_desire >= 50
+	te_sg_subject_kept = no
 	can_increase_autonomy = yes
 	te_awaits_scripted_settlement = no
 	is_subject_of_and_not_being_freed = overlord
@@ -1202,6 +1230,16 @@ decol_planned_due = {
 # not fall then (colonial_stability_drift_floor). False before the first
 # refresh, when neither count is set.
 colonial_empire_holds_no_territory = {
-	var:colonial_empire_colony_count ?= 0
-	var:colonial_empire_eligible_count ?= 0
+	OR = {
+		AND = {
+			var:colonial_empire_colony_count ?= 0
+			var:colonial_empire_eligible_count ?= 0
+		}
+		# Every territory left is promised its independence
+		AND = {
+			te_sg_runs = yes
+			has_variable = te_sg_open
+			var:te_sg_count_states ?= 0
+		}
+	}
 }

@@ -74,9 +74,12 @@ One row for each army or fleet: `tag,name,kind,base,men,mix,ships,raised,command
    rows for a great power and three for anyone else.
 4. `raised` lists the states the men came from, weighted: `NEW_YORK=3;TEXAS=2;OHIO`. Empty means the base. Name them
    for any army over 150,000. For a garrison overseas, name states at home.
-5. `mix` is the percentage that is not infantry: `armor`, `artillery`, `aircraft`, `marines`, as `armor=10;artillery=15`.
-   The tool gives each the best type the country's technology allows. Without tanks, `armor` is cavalry; without bombers,
-   `aircraft` is infantry.
+5. `mix` is the percentage that is not infantry: `armor`, `light_tanks`, `artillery`, `aircraft`, `marines`, as
+   `armor=10;artillery=15`. The tool gives each the best type the country's technology allows. Without tanks, `armor` and
+   `light_tanks` are cavalry; without bombers, `aircraft` is infantry. `armor` is the game's heavy tanks, which stand for
+   medium ones too. `light_tanks` also stands for armored cars. From 5% of an army each group counts for the main mod's
+   combined arms bonuses. An army with two or three battalions of tanks may have them all under `armor`. Keep
+   infantry and marines at 40% or more, and at half or more with `armor`: below either an army opens with a penalty.
 6. `ships` counts real ships in commission or training at the end of 1946, as `fleet_carrier=6;battleship=1;
    heavy_cruiser=7;light_cruiser=13;destroyer=80;escort=15;submarine=50;transport=80`. The kinds are `fleet_carrier`,
    `light_carrier`, `escort_carrier`, `battleship` (built after 1930), `old_battleship`, `heavy_cruiser`, `light_cruiser`,

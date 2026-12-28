@@ -368,14 +368,15 @@ sr_fl_cycle_board_at = {
 	}
 }
 
-# Slot N's early and late turns in the month.
+# Slot N's early and late turns in the month. A fleet with colony ships aboard has
+# them too: the normal refill skips a Last fleet, whatever it carries.
 sr_fl_board_first_at = {
 	if = {
 		limit = {
 			sr_fl_$N$_board_value = 1
 			sr_fl_$N$_at_earth = yes
 			sr_fl_$N$_docked = yes
-			sr_fl_$N$_ai_military = yes
+			sr_fl_$N$_strength >= sr_fl_minimum_strength
 		}
 		sr_fl_marines_refill_at = { N = $N$ }
 	}
@@ -386,7 +387,7 @@ sr_fl_board_last_at = {
 			sr_fl_$N$_board_value = 2
 			sr_fl_$N$_at_earth = yes
 			sr_fl_$N$_docked = yes
-			sr_fl_$N$_ai_military = yes
+			sr_fl_$N$_strength >= sr_fl_minimum_strength
 		}
 		sr_fl_marines_refill_at = { N = $N$ }
 	}

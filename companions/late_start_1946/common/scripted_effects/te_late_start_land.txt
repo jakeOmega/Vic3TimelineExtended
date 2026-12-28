@@ -20,5 +20,30 @@ te_late_start_check_split_land = {
 te_late_start_hold_american_workforce = {
 	c:USA ?= {
 		add_modifier = { name = te_late_start_home_and_college months = 96 is_decaying = yes }
+		add_modifier = { name = te_late_start_spending_at_last months = 480 is_decaying = yes }
+	}
+}
+
+# A day in. Both countries sent for settlers from Europe once there were ships to carry them
+te_late_start_call_for_settlers = {
+	every_country = {
+		limit = {
+			OR = {
+				c:AST ?= this
+				c:CAN ?= this
+			}
+		}
+		add_modifier = { name = te_late_start_settlers_wanted months = 180 is_decaying = yes }
+	}
+}
+
+# A day in: two treasuries too small for a government of the game's size. American airmen spent their pay in Iceland, and Belgium and
+# Luxembourg, one customs area since 1922, shared what its customs brought in
+te_late_start_pay_small_states = {
+	c:ICL ?= {
+		add_modifier = { name = te_late_start_base_dollars years = 20 }
+	}
+	c:LUX ?= {
+		add_modifier = { name = te_late_start_customs_share years = 20 }
 	}
 }

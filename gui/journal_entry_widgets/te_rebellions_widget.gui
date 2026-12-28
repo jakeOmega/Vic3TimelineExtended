@@ -159,7 +159,7 @@ types te_reb_widget_types
 				}
 				blockoverride "answer_in_force" {
 					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)0' )]"
-					tooltip = "te_reb_answer_hold_tt"
+					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End )]"
 				}
 				blockoverride "answer_name" {
 					text = "te_reb_answer_hold"
@@ -173,7 +173,7 @@ types te_reb_widget_types
 				}
 				blockoverride "answer_in_force" {
 					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)1' )]"
-					tooltip = "te_reb_answer_columns_tt"
+					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End )]"
 				}
 				blockoverride "answer_name" {
 					text = "te_reb_answer_columns"
@@ -187,7 +187,7 @@ types te_reb_widget_types
 				}
 				blockoverride "answer_in_force" {
 					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)2' )]"
-					tooltip = "te_reb_answer_villages_tt"
+					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End )]"
 				}
 				blockoverride "answer_name" {
 					text = "te_reb_answer_villages"
@@ -201,7 +201,7 @@ types te_reb_widget_types
 				}
 				blockoverride "answer_in_force" {
 					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)3' )]"
-					tooltip = "te_reb_answer_relief_tt"
+					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End )]"
 				}
 				blockoverride "answer_name" {
 					text = "te_reb_answer_relief"

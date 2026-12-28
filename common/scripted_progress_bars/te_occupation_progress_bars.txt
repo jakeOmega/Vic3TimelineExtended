@@ -1,0 +1,22 @@
+﻿# Occupation (docs/systems/mod_systems/occupation.md), written by te_occ_refresh_land and
+# te_occ_refresh_power.
+te_occ_land_bar = {
+	name = "te_occ_land_bar_name"
+	desc = "te_occ_land_bar_desc"
+
+	default_green = yes
+
+	start_value = 40
+	min_value = 0
+	max_value = 100
+}
+te_occ_power_bar = {
+	name = "te_occ_power_bar_name"
+	desc = "te_occ_power_bar_desc"
+
+	default_green = yes
+
+	start_value = 40
+	min_value = 0
+	max_value = 100
+}

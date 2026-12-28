@@ -1,6 +1,7 @@
 """International organizations (docs/systems/mod_systems/organizations.md): off unless switched on, the window's figures are
 the modifiers', every code a script writes has its words, every button's number means the same on both sides, and what
 the system puts on a country comes off again."""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -26,7 +27,8 @@ ON_ACTIONS = code("common/on_actions/te_io_on_actions.txt")
 MESSAGES = code("common/messages/te_io_messages.txt")
 EVENTS = code("events/te_io_events.txt")
 GUI = read("gui/te_organizations.gui")
-UNIFY = re.findall(r"^(dp_\w+) = \{", read("common/diplomatic_plays/te_unification_plays.txt"), re.M)
+PLAYS = re.findall(r"^(?:\w+:)?(dp_\w+) = \{(.*?)^\}", read("common/diplomatic_plays/te_unification_plays.txt"), re.M | re.S)
+VANILLA_PLAYS = json.loads(read("vanilla_parsed/common/diplomatic_plays.json"))
 
 
 def loc():
@@ -38,6 +40,19 @@ def loc():
 
 
 LOC = loc()
+
+
+def vanilla_plays(node):
+    """Each vanilla play and its war goal, wherever the snapshot nests them."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key.startswith("dp_") and isinstance(value, list) and len(value) == 2 and isinstance(value[1], dict):
+                yield key, value[1].get("war_goal", [None, None])[1]
+            else:
+                yield from vanilla_plays(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from vanilla_plays(value)
 
 
 def block(text, name):
@@ -161,6 +176,14 @@ class ModifierTest(unittest.TestCase):
         self.assertIn("te_io_refresh = yes", block(EFFECTS, "te_io_teardown"))
         self.assertIn("te_io_on = yes", block(EFFECTS, "te_io_refresh"))
 
+    def test_the_teardown_takes_off_the_timed_modifier_too(self):
+        self.assertIn("remove_modifier = te_io_forsaken", block(EFFECTS, "te_io_teardown"))
+
+    def test_a_stale_draft_seats_nobody_who_is_gone(self):
+        joined = block(EFFECTS, "te_io_activate").split("te_io_join = yes")[0]
+        self.assertIn("is_country_alive = yes", joined)
+        self.assertIn("te_io_can_act = yes", joined)
+
 
 class WordsTest(unittest.TestCase):
     def codes(self, name, var):
@@ -266,12 +289,105 @@ class TiesTest(unittest.TestCase):
             self.assertTrue(reads and set(reads) == {"?="}, name)
 
     def test_a_unification_play_attacks_nobody(self):
+        unify = {name for name, _ in PLAYS} | {"dp_unify_russia"}  # the last a civil war between Russian factions
+        found = dict(vanilla_plays(VANILLA_PLAYS))
+        self.assertIn("dp_unify_arabia", found)  # annexes one country, for infamy: an attack
+        unify |= {name for name, goal in found.items() if goal in ("unification", "unification_leadership")}
         self.assertEqual(sorted(re.findall(r"is_diplomatic_play_type = (\w+)", block(TRIGGERS, "te_io_play_unifies"))),
-                         sorted(UNIFY))
+                         sorted(unify))
+
+    def test_a_mandate_and_a_decree_attack_nobody(self):
+        no_attack = block(TRIGGERS, "te_io_play_no_attack")
+        for line in ("te_io_play_unifies = yes", "is_diplomatic_play_type = dp_te_un_mandate_restore_state",
+                     "te_nz_is_decree_play = yes"):
+            self.assertIn(line, no_attack)
+        for name in ("te_io_play_opened", "te_io_war_opened"):
+            self.assertIn("te_io_play_no_attack = no", block(ON_ACTIONS, name))
 
     def test_who_attacks_a_fellow_member_is_out_before_the_call(self):
         body = block(ON_ACTIONS, "te_io_play_opened")
         self.assertLess(body.index("te_io_attacked_fellow = yes"), body.index("te_io_call = yes"))
+
+
+    def test_who_already_fights_either_side_is_not_called(self):
+        """te_io_call_stands spares a player that; the AI must not lose prestige for it either."""
+        for name in ("te_io_callable", "te_io_call_stands"):
+            for who in ("te_io_target", "te_io_att"):
+                self.assertIn(f"NOT = {{ has_war_with = scope:{who} }}", block(TRIGGERS, name), name)
+
+
+class RelationsTest(unittest.TestCase):
+    """X.relations:this compares X with itself and reads 0 (read in game, 2026-12-25): no country's view of another
+    counted, nobody wanted a consultation, and every ally stayed out of a war."""
+
+    def test_relations_are_read_between_two_countries(self):
+        for path in sorted((ROOT / "common").glob("*/te_io*.txt")) + [ROOT / "events/te_io_events.txt"]:
+            text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
+            self.assertNotRegex(text, r"relations:(this|prev|scope)", path.name)
+            self.assertNotRegex(text, r'(?<!")\brelations\(', path.name)
+        for name in ("te_io_st_rel", "te_io_opinion", "te_io_call_chance"):
+            self.assertIn('"relations(scope:te_io_', block(code("common/script_values/te_io_values.txt"), name), name)
+
+    @staticmethod
+    def stance(relations, need, fits=True):
+        return relations * 0.5 + (20 if fits else -40) + need
+
+    def test_what_relations_now_decide(self):
+        """The figures the design rests on, with relations counted."""
+        values = code("common/script_values/te_io_values.txt")
+        self.assertRegex(block(values, "te_io_st_rel"), r"multiply = 0\.5\s*round = yes")
+        self.assertEqual(re.findall(r"value = (-?\d+)", block(values, "te_io_st_fit")), ["-40", "20"])
+        self.assertRegex(values, r"(?m)^te_io_join_at = 30$")
+        self.assertRegex(block(values, "te_io_st_need"), r"^\s*value = 5\b")
+        # Consultation takes a little goodwill; defense takes good relations or a rival in common.
+        self.assertGreaterEqual(self.stance(10, 5), 30)
+        self.assertLess(self.stance(0, 5), 30)
+        self.assertGreaterEqual(self.stance(20, 0), 30)
+        self.assertGreaterEqual(self.stance(-20, 20), 30)
+        # A member stays until the others are hostile to it, and an outsider to the circle needs more than friendship.
+        self.assertGreaterEqual(self.stance(-40, 0), 0)
+        self.assertLess(self.stance(-60, 5), 0)
+        self.assertLess(self.stance(100, 5, fits=False), 30)
+
+    def test_a_friend_answers_more_readily_than_a_stranger(self):
+        chance = block(code("common/script_values/te_io_values.txt"), "te_io_call_chance")
+        self.assertRegex(chance, r'add = \{\s*value = "relations\(scope:te_io_target\)"\s*multiply = 0\.4')
+        self.assertRegex(chance, r'subtract = \{\s*value = "relations\(scope:te_io_att\)"\s*multiply = 0\.4')
+
+
+class SeatsTest(unittest.TestCase):
+    def test_who_may_join_is_the_uns_test_without_recognition(self):
+        un = block(code("common/scripted_triggers/un_membership_triggers.txt"), "un_membership_eligible")
+        ours = block(TRIGGERS, "te_io_can_act")
+        self.assertEqual(ours.split()[:-6], un.replace("NOT = { un_government_unrecognized = yes }", "").split())
+
+    def test_a_rival_of_its_own_alone_is_shared_with_nobody(self):
+        values = code("common/script_values/te_io_values.txt")
+        self.assertIn("te_io_threat_to_others = yes", block(values, "te_io_st_need"))
+        self.assertIn("NOT = { this = scope:te_io_c }", block(TRIGGERS, "te_io_threat_to_others"))
+
+    def test_one_seats_influence_does_not_buy_two(self):
+        """The figure lags the seat by a day, so on a paused game it would pay for each seat in turn."""
+        self.assertIn("NOT = { has_variable = te_io_jn }", block(TRIGGERS, "te_io_btn_influence"))
+        self.assertIn("NOT = { has_variable = te_io_jn }", EVENTS[:EVENTS.index("te_io_join_tt")])
+
+
+class FoundingTest(unittest.TestCase):
+    def test_an_ai_drafts_only_what_it_may_found(self):
+        """Six of sixteen failures in the game of 2026-12-25 had the willing and the influence: five founders already
+        sat in one for the purpose, and the Soviet Union, a bloc's leader, was gathering the unaligned."""
+        found = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_ai_found")
+        self.assertLess(found.index("te_io_pick_open = yes"), found.index("te_io_draft = yes"))
+        pick = block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_pick_open")
+        self.assertIn("var:te_io_k = scope:te_io_tc.var:te_io_pk", pick)
+        self.assertIn("is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }", pick)
+        self.assertRegex(pick, r"limit = \{ var:te_io_pb = 4 \}\s*is_in_power_bloc = no")
+
+    def test_nobody_sits_down_where_it_would_want_out(self):
+        """The draft weighs the founder alone, and an AI member leaves below 0."""
+        text = code("common/scripted_effects/te_io_effects.txt")
+        self.assertRegex(block(text, "te_io_activate"), r"te_io_stance >= 0\s*\}\s*te_io_join = yes")
+        self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
 
 
 class EventsTest(unittest.TestCase):

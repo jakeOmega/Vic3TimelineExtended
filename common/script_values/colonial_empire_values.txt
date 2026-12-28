@@ -67,7 +67,7 @@ te_jmap_ce_colony_count = {
 colonial_low_acceptance_count = {
 	value = 0
 	every_scope_state = {
-		limit = { colonial_state_low_acceptance_colony = yes }
+		limit = { colonial_state_low_acceptance_weighs = yes }
 		add = 1
 	}
 }
@@ -131,6 +131,10 @@ colonial_round_table_authority = 200
 # popup event waits three months for an answer before it takes its default,
 # so the marks outlast it; each answer clears them sooner.
 decol_overlord_answer_days = 120
+
+# How long an AI that can neither release a colony nor bear a war over it puts
+# off decolonization_events.3, once (decol_ai_postpones_struggle).
+decol_struggle_postpone_days = 730
 
 # Count of great powers with anti-colonial stance (set via event 14).
 # Self-exclusion is `this = prev`, not `this = ROOT`: the bar reads these
@@ -709,8 +713,8 @@ colonial_state_sol_qualifying_floor = {
 # with a matching `desc` key. The full old-term -> leaf mapping is tabulated
 # in docs/systems/mod_systems/decolonization.md § Stability Bar Formula.
 #
-# The bar's 25th and last line, the monthly cap, is not one of these leaves: it
-# clamps the sum of all 26 (see the MONTHLY CAP section after the group sums).
+# The bar's last line, the monthly cap, is not one of these leaves: it
+# clamps the sum of all 27 (see the MONTHLY CAP section after the group sums).
 #
 # Every leaf returns 0 when its gate is false (the gate moved from the bar's
 # enclosing `if` into the leaf), so the bar's `add` lines are unconditional.
@@ -972,15 +976,24 @@ colonial_stability_term_colonial_interest = {
 	value = te_pa_ce_imp_country
 }
 
+# --- World Campaigns (Cultural Hegemony's Soft Power, 2026-12-27) ---
+# The countries that campaign against colonialism, less those that campaign for
+# the empires, each at its share of world culture, within +-0.75
+# (ch_campaign_colonial_effect, ch_soft_power_values.txt). The same for every
+# empire. O(1): a global the month's pass wrote.
+colonial_stability_term_campaigns = {
+	value = ch_campaign_colonial_effect
+}
+
 # ============================================================================
 # COLONIAL STABILITY DRIFT — GROUP SUMS
 #
 # Display-only aggregation of the leaves above, one per row of the widget's
 # "Colonial Stability" panel. The BAR does not read these (it reads the leaves
 # individually so its hover keeps per-term granularity) -- these exist so the
-# widget can show eleven signed rows without re-deriving anything.
+# widget can show twelve signed rows without re-deriving anything.
 #
-# SCOPE: country. Eight of the eleven are O(1) modifier / flag / law reads and the
+# SCOPE: country. Nine of the twelve are O(1) modifier / flag / law reads and the
 # widget reads them live; the three that iterate (overreach, gp, acceptance)
 # are snapshotted into variables by colonial_empire_refresh_display because the
 # widget re-evaluates every frame.
@@ -1051,7 +1064,12 @@ colonial_stability_drift_actors = {
 	add = colonial_stability_term_colonial_interest
 }
 
-# Sum of all 26 leaves before the monthly cap: what the bar would move by if
+# World Campaigns. O(1), read live like the eight above.
+colonial_stability_drift_campaigns = {
+	value = colonial_stability_term_campaigns
+}
+
+# Sum of all 27 leaves before the monthly cap: what the bar would move by if
 # nothing limited it. Iterates (it contains the three snapshotted groups).
 colonial_stability_drift_uncapped = {
 	value = colonial_stability_drift_base
@@ -1065,6 +1083,7 @@ colonial_stability_drift_uncapped = {
 	add = colonial_stability_drift_domestic
 	add = colonial_stability_drift_support
 	add = colonial_stability_drift_actors
+	add = colonial_stability_drift_campaigns
 }
 
 # ============================================================================
@@ -1143,6 +1162,7 @@ colonial_stability_drift_uncapped_display = {
 	add = colonial_stability_drift_domestic
 	add = colonial_stability_drift_support
 	add = colonial_stability_drift_actors
+	add = colonial_stability_drift_campaigns
 	if = {
 		limit = { has_variable = colonial_empire_d_overreach }
 		add = var:colonial_empire_d_overreach
@@ -1554,6 +1574,9 @@ colonial_pillar_support_max = 0.5
 # (te_pa_ce_imp_cap, +0.5).
 colonial_pillar_actors_min = -1
 colonial_pillar_actors_max = 0.5
+# World Campaigns: ch_campaign_colonial_cap either way.
+colonial_pillar_campaigns_min = -0.75
+colonial_pillar_campaigns_max = 0.75
 
 # The three groups that iterate are read from the monthly snapshot, guarded
 # (the rows are behind colonial_empire_display_ready as well).
@@ -1578,6 +1601,34 @@ colonial_empire_disp_d_acceptance = {
 	if = {
 		limit = { has_variable = colonial_empire_d_acceptance }
 		value = var:colonial_empire_d_acceptance
+	}
+}
+
+# The states behind the acceptance term, for "Acceptance by State" under the
+# table (colonial_empire_refresh_display's list and counts, players only): how
+# many lower stability and how many raise it, and 1 while the assessment has
+# not counted them yet (a save upgraded mid-entry), else 0.
+colonial_empire_disp_acceptance_lowering = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_empire_acceptance_lowering }
+		value = var:colonial_empire_acceptance_lowering
+	}
+}
+
+colonial_empire_disp_acceptance_raising = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_empire_acceptance_raising }
+		value = var:colonial_empire_acceptance_raising
+	}
+}
+
+colonial_empire_disp_acceptance_pending = {
+	value = 1
+	if = {
+		limit = { has_variable = colonial_empire_acceptance_lowering }
+		value = 0
 	}
 }
 
@@ -1671,6 +1722,20 @@ colonial_empire_disp_pillar_actors_pos = {
 colonial_empire_disp_pillar_actors_neg = {
 	value = colonial_stability_drift_actors
 	divide = colonial_pillar_actors_min
+	multiply = -1
+	min = -1
+	max = 0
+}
+
+colonial_empire_disp_pillar_campaigns_pos = {
+	value = colonial_stability_drift_campaigns
+	divide = colonial_pillar_campaigns_max
+	min = 0
+	max = 1
+}
+colonial_empire_disp_pillar_campaigns_neg = {
+	value = colonial_stability_drift_campaigns
+	divide = colonial_pillar_campaigns_min
 	multiply = -1
 	min = -1
 	max = 0
@@ -2023,13 +2088,82 @@ colonial_territory_disp_weight = {
 colonial_territory_disp_weight_acceptance = {
 	value = 0
 	if = {
-		limit = { colonial_state_low_acceptance_colony = yes }
+		limit = { colonial_state_low_acceptance_weighs = yes }
 		add = colonial_low_acceptance_per_colony
 	}
 	if = {
 		limit = { colonial_state_high_acceptance = yes }
 		add = colonial_high_acceptance_per_state
 	}
+}
+
+# ---- Acceptance by State: a state behind the bar's acceptance term ----
+# colonial_acceptance_mark_state (colonial_empire_display_effects.txt) stores
+# these figures on each state whose colonial_territory_disp_weight_acceptance
+# is not 0; a row reads them through the guarded colonial_acceptance_disp_*.
+
+# SCOPE: pop. Its acceptance, and the order that puts the least accepted first.
+colonial_acceptance_pop_level = {
+	value = pop_acceptance
+}
+
+colonial_acceptance_pop_order = {
+	value = 0
+	subtract = pop_acceptance
+}
+
+# SCOPE: state, from here on. Its severely unaccepted people, whose presence in
+# a colony is what lowers stability (colonial_state_low_acceptance_colony).
+colonial_acceptance_severe_people = {
+	value = 0
+	every_scope_pop = {
+		limit = { pop_acceptance < acceptance_status_2 }
+		add = total_size
+	}
+}
+
+# The state's part of the acceptance term: colonial_low_acceptance_per_colony
+# or colonial_high_acceptance_per_state.
+colonial_acceptance_disp_term = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_term }
+		value = var:colonial_acceptance_term
+	}
+}
+
+# The acceptance of its least accepted people.
+colonial_acceptance_disp_level = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_level }
+		value = var:colonial_acceptance_level
+	}
+}
+
+colonial_acceptance_disp_severe = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_severe }
+		value = var:colonial_acceptance_severe
+	}
+}
+
+# 1 when the row has a people to name, else 0: the gate on reading
+# var:colonial_acceptance_people.
+colonial_acceptance_disp_has_people = {
+	value = 0
+	if = {
+		limit = { has_variable = colonial_acceptance_people }
+		value = 1
+	}
+}
+
+# The list's order: least accepted first, so every state that lowers stability
+# comes before every one that raises it.
+colonial_acceptance_order = {
+	value = 0
+	subtract = colonial_acceptance_disp_level
 }
 
 colonial_territory_disp_weight_overreach = {

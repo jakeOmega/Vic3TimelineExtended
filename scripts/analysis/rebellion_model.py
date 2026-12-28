@@ -5,7 +5,8 @@ abroad. test_rebellions.py holds the figures below to common/script_values/te_re
 design's, so a change of balance is tried here first.
 
 The movement's activism drifts toward its base plus what the rebellion adds, as the engine's does, and starts a civil
-war at 1. Left out: an organization's own politics (Mobilization, its stage, its terms).
+war at 1. Left out: an organization's own politics (Mobilization, its stage, its terms), and that the script rounds each
+term of the Ground Held to a whole number.
 
 Usage: python3 scripts/analysis/rebellion_model.py [--ai]
 """

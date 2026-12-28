@@ -20,12 +20,16 @@
   "ko": "석유 협정을 맺을 때까지 부대는 남소."
  },
  "te_late_start.1.d": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
-  "ko": "1942년 우리가 이란, 영국과 서명한 조약에 따라 우리 군은 전쟁이 끝난 뒤 6개월 안에 그 나라에서 나가야 한다. 영국군은 떠나고 있다. 우리 군은 아직 북부를 점령하고 있고, 그 뒤에는 테헤란이 반란 세력이라 부르는 타브리즈와 마하바드의 정부가 있다. 우리가 떠나면 두 정부는 홀로 이란군을 마주한다. 우리가 남으면 테헤란은 이 문제를 국제 연합에 가져갈 것이다."
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations. Iran's prime minister has told our ambassador that a joint company for the oil of the north could be arranged once the troops are gone, if parliament agrees to it.",
+  "ko": "1942년 우리가 이란, 영국과 서명한 조약에 따라 우리 군은 전쟁이 끝난 뒤 6개월 안에 그 나라에서 나가야 한다. 영국군은 떠나고 있다. 우리 군은 아직 북부를 점령하고 있고, 그 뒤에는 테헤란이 반란 세력이라 부르는 타브리즈와 마하바드의 정부가 있다. 우리가 떠나면 두 정부는 홀로 이란군을 마주한다. 우리가 남으면 테헤란은 이 문제를 국제 연합에 가져갈 것이다. 이란 총리는 우리 대사에게, 군대가 떠난 뒤 의회가 동의하면 북부의 석유를 위한 합작 회사를 세울 수 있다고 말했다."
  },
  "te_late_start.1.d_alone": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
-  "ko": "1942년 우리가 이란, 영국과 서명한 조약에 따라 우리 군은 전쟁이 끝난 뒤 6개월 안에 그 나라에서 나가야 한다. 영국군은 떠나고 있다. 우리 군은 아직 북부를 점령하고 있지만, 그들이 뒤를 받치던 타브리즈의 정부는 사라졌다. 테헤란은 철수 날짜를 요구하며, 우리가 남으면 이 문제를 국제 연합에 가져갈 것이다. 석유부는 이란이 카스피해 연안의 유전에 서명할 때까지 군대가 그곳에 남기를 원한다."
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian. Iran's prime minister offers to promise a joint company now, and says that parliament would have to vote on it later.",
+  "ko": "1942년 우리가 이란, 영국과 서명한 조약에 따라 우리 군은 전쟁이 끝난 뒤 6개월 안에 그 나라에서 나가야 한다. 영국군은 떠나고 있다. 우리 군은 아직 북부를 점령하고 있지만, 그들이 뒤를 받치던 타브리즈의 정부는 사라졌다. 테헤란은 철수 날짜를 요구하며, 우리가 남으면 이 문제를 국제 연합에 가져갈 것이다. 석유부는 이란이 카스피해 연안의 유전에 서명할 때까지 군대가 그곳에 남기를 원한다. 이란 총리는 합작 회사를 지금 약속하겠다고 제안하며, 나중에 의회가 표결해야 한다고 말한다."
+ },
+ "te_late_start.1.e": {
+  "en": "The troops go home, and we get a share of the oil.",
+  "ko": "부대는 돌아오고, 우리는 석유의 몫을 받는 것이오."
  },
  "te_late_start.1.f": {
   "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
@@ -435,6 +439,98 @@
   "en": "A Price for Our Money",
   "ko": "우리 화폐의 값"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "ko": "가서명하시오. 도시는 이탈리아가 가져도 좋소."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "ko": "도시가 스스로 다스리게 하시오."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "ko": "우리는 아직 떠나지 않소."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "ko": "트리에스테는 국제 연합이 총독을 찾을 때까지 자유 지구로 남기로 되어 있었다. 그러나 총독 인선은 끝내 합의되지 않았고, 지난 9년 동안 우리 병사들이 도시를 관리해 왔다. 이제 런던의 이탈리아 사절과 유고슬라비아 사절에게는 가서명만 남은 문서가 있다. 이탈리아는 도시와 항구를 넘겨받는다. 유고슬라비아는 남쪽에 점령한 땅을 그대로 갖는다. 양쪽 모두 상대편 주민에게 학교와 신문을 약속한다. 어느 정부도 이것을 최종 국경이라 부르지 않을 것이다. 어느 쪽도 자국에서 그렇게 말할 수는 없기 때문이다."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "ko": "영국 수비대 인계 목록, 트리에스테, 1954년 10월:\\n\\n막사, 네 동. 열쇠는 수위에게 있음.\\n축구장, 한 곳. 골대는 연대 소유임.\\n개, 열한 마리. 우리 개는 아니나 먹이는 주었음.\\n영사기, 1947년부터 항만 사무소에서 빌려 씀. 반납할 것.\\n경찰 악대, 전원. 11월 급료를 누가 줄 것인지 알고 싶어 함."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "ko": "런던 각서"
+ },
+ "te_late_start.36.a": {
+  "en": "The paper is void. No foreigner gets the north.",
+  "ko": "그 문서는 무효요. 어떤 외국인도 북부를 갖지 못하오."
+ },
+ "te_late_start.36.b": {
+  "en": "We gave our word to a neighbor. Vote for it.",
+  "ko": "이웃 나라에 약속을 했소. 찬성표를 던지시오."
+ },
+ "te_late_start.36.c": {
+  "en": "We will drill there ourselves, and sell them the oil.",
+  "ko": "우리가 직접 뚫고, 석유는 그들에게 팔겠소."
+ },
+ "te_late_start.36.d": {
+  "en": "In 1946 the government promised the Soviet Union a joint company for the oil of the north, and Soviet troops left the country. The company would run for fifty years, and for the first half of them 51 shares in every hundred would be Soviet. A law of 1944 says that no minister may grant oil to a foreigner without parliament, so the promise means nothing until the deputies vote. The Soviet ambassador comes to ask about it every week. Several deputies want to declare the whole paper void, and to look for the oil ourselves.",
+  "ko": "1946년 정부는 소련에 북부의 석유를 위한 합작 회사를 약속했고, 소련군은 이 나라를 떠났다. 회사의 기한은 50년이며, 그 전반에는 100주 가운데 51주가 소련의 것이 된다. 1944년의 법에 따르면 어떤 장관도 의회 없이 외국인에게 석유를 내줄 수 없으므로, 의원들이 표결할 때까지 이 약속은 아무 효력이 없다. 소련 대사는 매주 찾아와 이 일을 묻는다. 몇몇 의원은 문서 전체를 무효로 선언하고 석유를 우리가 직접 찾자고 한다."
+ },
+ "te_late_start.36.f": {
+  "en": "To our deputy, from the owner of a rice field near Sari. Two summers ago some men with a tripod paid me for a night's lodging and for one mulberry tree, which stood in front of the thing they were looking at. They left an iron pipe in the lower field and told me not to move it. I have plowed around it twice since then. The teacher says that you are going to vote on the company. I would like to know whether the pipe belongs to me, to the government or to them. My son wants it for the well.",
+  "ko": "우리 의원님께, 사리 근처에 논을 가진 사람이 올립니다. 재작년 여름에 삼각대를 든 사람들이 하룻밤 묵은 값과 뽕나무 한 그루 값을 치르고 갔습니다. 그 나무가 그들이 보려는 것 앞에 서 있었답니다. 아래 논에 쇠 파이프를 하나 두고 가면서 건드리지 말라고 했습니다. 그 뒤로 두 번이나 그것을 비켜 가며 논을 갈았습니다. 선생님 말씀이 그 회사를 두고 표결하신다지요. 그 파이프가 제 것인지, 정부 것인지, 그 사람들 것인지 알고 싶습니다. 아들이 우물에 쓰고 싶어 합니다."
+ },
+ "te_late_start.36.t": {
+  "en": "Fifty-One Shares in a Hundred",
+  "ko": "백 주 가운데 쉰한 주"
+ },
+ "te_late_start.37.a": {
+  "en": "Send the note, and let Radio Baku say the rest.",
+  "ko": "각서를 보내시오. 나머지는 바쿠 라디오가 말할 것이오."
+ },
+ "te_late_start.37.b": {
+  "en": "Hold the maneuvers on the Iranian border.",
+  "ko": "이란 국경에서 기동 훈련을 하시오."
+ },
+ "te_late_start.37.c": {
+  "en": "Drop it. If they find oil, we will buy it.",
+  "ko": "그만둡시다. 석유가 나오면 우리가 사면 되오."
+ },
+ "te_late_start.37.d": {
+  "en": "Iran's parliament has refused us the oil company that we were promised in 1946. Our troops left the country on the strength of that promise. The deputies say that no foreign company may look for oil in the north, and that we may buy whatever Iran finds there by itself. A British company goes on pumping the oil of the south. The foreign ministry has drafted a note that calls this a hostile act. The general staff points out that the border along the Aras is a good place for maneuvers.",
+  "ko": "이란 의회가 1946년에 우리에게 약속된 석유 회사를 거부했다. 우리 군은 그 약속을 믿고 이란을 떠났다. 의원들은 어떤 외국 회사도 북부에서 석유를 찾을 수 없으며, 이란이 그곳에서 직접 찾은 것은 우리가 사도 좋다고 말한다. 영국 회사는 여전히 남부의 석유를 퍼 올리고 있다. 외무부는 이를 적대 행위라고 부르는 각서를 써 두었다. 총참모부는 아라스강 국경이 기동 훈련을 하기에 좋은 곳이라고 지적한다."
+ },
+ "te_late_start.37.f": {
+  "en": "Corrections to tonight's Persian broadcast from Baku:\\n\\nPage 1. For \\\"bandits\\\" read \\\"certain deputies\\\".\\nPage 2. The poem is cut. The poet voted against us.\\nPage 2, below. The British company in the south has 60,000 workers, not 600,000.\\nPage 3. The announcer will say the prime minister's name as they say it in Tehran. Last week we had letters.\\nPage 4. The tractors from Stalingrad stay in. Read this part slowly.\\nThe concert afterward is to be tar and drum, and no opera.",
+  "ko": "오늘 밤 바쿠발 페르시아어 방송 원고 정정:\\n\\n1쪽. '비적'은 '일부 의원'으로 읽을 것.\\n2쪽. 시는 뺀다. 시인이 우리에게 반대표를 던졌다.\\n2쪽 아래. 남부의 영국 회사 노동자는 6만 명이지 60만 명이 아니다.\\n3쪽. 아나운서는 총리의 이름을 테헤란에서 부르는 대로 읽을 것. 지난주에 편지가 왔다.\\n4쪽. 스탈린그라드의 트랙터는 그대로 둔다. 이 부분은 천천히 읽을 것.\\n이어지는 음악회는 타르와 북으로 하고, 오페라는 넣지 않는다."
+ },
+ "te_late_start.37.t": {
+  "en": "Null and Void",
+  "ko": "무효"
+ },
+ "te_late_start.38.a": {
+  "en": "Engineers only. What we want there is oil.",
+  "ko": "기술자만 보내시오. 우리가 원하는 것은 석유요."
+ },
+ "te_late_start.38.b": {
+  "en": "Add the names. Somebody has to organize a union.",
+  "ko": "그 이름들을 넣으시오. 누군가는 노동조합을 만들어야 하오."
+ },
+ "te_late_start.38.d": {
+  "en": "Iran's parliament has voted for the oil company that its government promised us in 1946. For the first 25 years 51 shares in every hundred are ours. Iran gives the land, and we give the machines and the engineers. Iranian police will guard the wells, and most of the men who work on them will be Iranian too. The oil ministry has a list of geologists ready to leave. The security ministry would like to add some names of its own to it.",
+  "ko": "이란 의회가 1946년에 정부가 우리에게 약속한 석유 회사를 승인했다. 처음 25년 동안은 100주 가운데 51주가 우리 것이다. 이란은 땅을 대고, 우리는 기계와 기술자를 댄다. 유정은 이란 경찰이 지키며, 그곳에서 일할 사람도 대부분 이란인일 것이다. 석유부에는 떠날 준비가 된 지질학자들의 명단이 있다. 국가보안부는 거기에 자기네 이름을 몇 개 보태고 싶어 한다."
+ },
+ "te_late_start.38.f": {
+  "en": "For the first train to Julfa:\\n\\nDrill pipe, 1,200 meters.\\nOne steam boiler. It leaks at the second seam, and the crew knows.\\nCement, forty tons, under canvas.\\nMaps of the coast, Persian and Russian. They don't agree about the rivers.\\nQuinine for sixty people.\\nTents, twelve.\\nOne samovar, entered by the drillers as laboratory equipment.\\nFelt boots, sixty pairs. Struck out by the geologist, who has been to Mazandaran, and replaced with mosquito nets.",
+  "ko": "줄파행 첫 열차에 실을 것:\\n\\n시추관 1,200미터.\\n증기 보일러 한 대. 두 번째 이음매가 새며, 작업반도 알고 있음.\\n시멘트 40톤, 방수포로 덮을 것.\\n해안 지도, 페르시아어판과 러시아어판. 강의 위치가 서로 다름.\\n키니네 60명분.\\n천막 열두 동.\\n사모바르 한 개. 시추공들이 실험실 장비로 기입함.\\n펠트 장화 예순 켤레. 마잔다란에 가 본 지질학자가 줄을 긋고 모기장으로 바꿈."
+ },
+ "te_late_start.38.t": {
+  "en": "Engineers for the Caspian",
+  "ko": "카스피해로 가는 기술자들"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "ko": "인도와 파키스탄, 두 개의 나라를 가능한 한 빨리."
@@ -599,6 +695,14 @@
   "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
   "ko": "미국의 군대와 달러와 외교관이 그 어느 때보다 많은 나라에 나가 있으며, 워싱턴은 그중 여러 나라에 약속을 했습니다."
  },
+ "te_late_start_army_on_the_aras": {
+  "en": "Maneuvers on the Aras",
+  "ko": "아라스강의 기동 훈련"
+ },
+ "te_late_start_army_on_the_aras_desc": {
+  "en": "Soviet divisions are camped on the other side of the river.",
+  "ko": "소련 사단들이 강 건너편에 진을 치고 있습니다."
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "ko": "묵살당한 장군들"
@@ -610,6 +714,26 @@
  "te_late_start_asked_again_tt": {
   "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
   "ko": "해당 국가가 지금 그대로 존속한다면 약 2년 뒤에 한 번 더 질문을 받게 됩니다. 그때의 답은 최종적입니다."
+ },
+ "te_late_start_autumn_maneuvers": {
+  "en": "Divisions on Iran’s Border",
+  "ko": "이란 국경의 사단들"
+ },
+ "te_late_start_autumn_maneuvers_desc": {
+  "en": "Our divisions are on maneuvers along the Aras, and their supplies come a long way by rail.",
+  "ko": "우리 사단들이 아라스강을 따라 훈련하고 있으며, 보급품은 먼 곳에서 철도로 옵니다."
+ },
+ "te_late_start_baku_speaks": {
+  "en": "Radio Baku calls on the Iranians to get rid of their government. 2% of Iran's people become radicals.",
+  "ko": "바쿠 라디오가 이란인들에게 정부를 몰아내라고 호소합니다. 이란 인구의 2%가 급진파가 됩니다."
+ },
+ "te_late_start_base_dollars": {
+  "en": "Dollars from the Air Base",
+  "ko": "공군 기지에서 오는 달러"
+ },
+ "te_late_start_base_dollars_desc": {
+  "en": "American airmen and builders at Keflavík spend their pay here, and the treasury takes its part.",
+  "ko": "케플라비크의 미국 비행사와 건설 노동자들이 이곳에서 급여를 쓰고, 국고도 그 일부를 거둡니다."
  },
  "te_late_start_bloc_commonwealth": {
   "en": "The British Commonwealth",
@@ -635,6 +759,14 @@
   "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
   "ko": "우리 주둔군은 조약의 기한이 지나도록 이란 북부에 남아 있습니다."
  },
+ "te_late_start_customs_share": {
+  "en": "A Share of the Customs",
+  "ko": "관세의 몫"
+ },
+ "te_late_start_customs_share_desc": {
+  "en": "Belgium and Luxembourg have been one customs area since 1922, and Luxembourg gets its share of the duties collected at Antwerp.",
+  "ko": "벨기에와 룩셈부르크는 1922년부터 하나의 관세 구역이며, 룩셈부르크는 안트베르펜에서 거둔 관세의 몫을 받습니다."
+ },
  "te_late_start_czech_all": {
   "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
   "ko": "1946년 3월부터 11월까지 약 130만 명의 독일인이 미국 점령 지구로, 80만 명이 소련 점령 지구로 떠납니다. 나머지는 일 때문에 남거나, 체코인·슬로바키아인과 결혼한 사람들입니다."
@@ -643,6 +775,18 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "ko": "1946년 3월부터 11월까지 약 65만 명의 독일인이 미국 점령 지구로, 40만 명이 소련 점령 지구로 떠납니다. 100만 명 이상이 남습니다."
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "ko": "패전국"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "ko": "이탈리아는 전쟁에서 지고 식민지를 잃었습니다. 다른 나라 정부들이 이탈리아를 다시 동등하게 대하기까지는 여러 해가 걸릴 것입니다."
+ },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "ko": "도미니카 공화국"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ko": "동독"
@@ -650,6 +794,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "ko": "동독"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "ko": "동투르키스탄"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "ko": "동투르키스탄"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -791,6 +943,14 @@
   "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
   "ko": "우리는 1951년 12월부터 50년 동안 매년 대출액의 3.7%를 상환합니다. 1947년 7월부터 파운드를 버는 사람은 누구나 달러로 바꿀 수 있습니다."
  },
+ "te_late_start_men_in_the_north": {
+  "en": "Union Men on the Caspian",
+  "ko": "카스피해의 조합 활동가들"
+ },
+ "te_late_start_men_in_the_north_desc": {
+  "en": "Some of the names on the list of engineers belong to other professions.",
+  "ko": "기술자 명단에 오른 이름 가운데 몇몇은 다른 직업을 가진 사람들입니다."
+ },
  "te_late_start_nato_decline": {
   "en": "We stay out of NATO.",
   "ko": "우리는 나토에 참여하지 않습니다."
@@ -843,6 +1003,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "ko": "뉴펀들랜드는 영국의 식민지로 남습니다."
  },
+ "te_late_start_no_concessions": {
+  "en": "No Oil for Foreigners",
+  "ko": "외국인에게 석유는 없다"
+ },
+ "te_late_start_no_concessions_desc": {
+  "en": "Parliament has refused the Soviet Union the oil of the north.",
+  "ko": "의회가 소련에 북부의 석유를 내주기를 거부했습니다."
+ },
  "te_late_start_no_strings": {
   "en": "Protected, Not Enlisted",
   "ko": "보호받되 가담하지 않음"
@@ -850,6 +1018,70 @@
  "te_late_start_no_strings_desc": {
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "ko": "더 강한 국가가 이 나라를 방위하겠다고 약속하면서, 그 대가로 세력 블록에 가입하라고 요구하지는 않았습니다."
+ },
+ "te_late_start_north_closed": {
+  "en": "Iran closes the Soviet company in the north.",
+  "ko": "이란이 북부의 소련 회사를 폐쇄합니다."
+ },
+ "te_late_start_north_kept": {
+  "en": "The Soviet Union gets 51% of a company for our northern oil.",
+  "ko": "소련이 우리 북부 석유를 맡을 회사의 지분 51%를 얻습니다."
+ },
+ "te_late_start_north_ours": {
+  "en": "The promise of 1946 is void. Our own engineers look for the oil, and the Soviet Union may buy what they find. It decides how to answer.",
+  "ko": "1946년의 약속은 무효가 됩니다. 우리 기술자들이 석유를 찾고, 소련은 그들이 찾은 석유를 살 수 있습니다. 소련이 어떻게 대응할지 결정합니다."
+ },
+ "te_late_start_north_promised": {
+  "en": "Iran promises us 51% of a company for its northern oil. Its parliament votes on the promise in October 1947.",
+  "ko": "이란이 북부 석유를 맡을 회사의 지분 51%를 우리에게 약속합니다. 이란 의회가 1947년 10월에 이 약속을 표결합니다."
+ },
+ "te_late_start_north_refused": {
+  "en": "The promise of 1946 is void. The Soviet Union decides how to answer.",
+  "ko": "1946년의 약속은 무효가 됩니다. 소련이 어떻게 대응할지 결정합니다."
+ },
+ "te_late_start_northern_company": {
+  "en": "The Caspian Oil Company",
+  "ko": "카스피해 석유 회사"
+ },
+ "te_late_start_northern_company_desc": {
+  "en": "We hold 51 shares in every hundred of a company that looks for oil in northern Iran.",
+  "ko": "우리는 이란 북부에서 석유를 찾는 회사의 주식을 100주 가운데 51주 갖고 있습니다."
+ },
+ "te_late_start_oil_refused": {
+  "en": "Refused in Tehran",
+  "ko": "테헤란의 거절"
+ },
+ "te_late_start_oil_refused_desc": {
+  "en": "We took our troops out of Iran for a promise of oil, and Iran's parliament broke it.",
+  "ko": "우리는 석유를 약속받고 이란에서 군대를 뺐지만, 이란 의회가 그 약속을 깼습니다."
+ },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "ko": "라스타누라의 유조선"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "ko": "아라비안 아메리칸 석유 회사가 라스타누라에 정유소와 유조선 터미널을 지었고, 유럽과 미국에서 석유를 실으러 배들이 옵니다."
+ },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "ko": "인도의 질서 유지"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "ko": "연맹이 지지자들을 거리로 불러냈고, 영국군 대대들이 그들과 국민회의 사이에 서 있습니다."
+ },
+ "te_late_start_organizers_sent": {
+  "en": "Our people start unions along the Caspian. 3% of Iran's people become radicals.",
+  "ko": "우리 사람들이 카스피해 연안에서 노동조합을 만듭니다. 이란 인구의 3%가 급진파가 됩니다."
+ },
+ "te_late_start_own_survey": {
+  "en": "Our Own Drillers",
+  "ko": "우리 손으로 하는 시추"
+ },
+ "te_late_start_own_survey_desc": {
+  "en": "Iranian engineers are looking for oil along the Caspian.",
+  "ko": "이란 기술자들이 카스피해 연안에서 석유를 찾고 있습니다."
  },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
@@ -911,6 +1143,30 @@
   "en": "This answer is final. We will not be asked again.",
   "ko": "이 답은 최종적입니다. 다시는 질문을 받지 않습니다."
  },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "ko": "정착민 모집"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "ko": "정부는 유럽에서 오는 가족의 뱃삯 일부를 부담하며, 관리들은 갈 나라를 기다리는 난민들이 머무는 수용소를 찾아갑니다."
+ },
+ "te_late_start_shared_north": {
+  "en": "The Joint Company in the North",
+  "ko": "북부의 합작 회사"
+ },
+ "te_late_start_shared_north_desc": {
+  "en": "Soviet engineers and machines are at work along the Caspian, on Iranian land.",
+  "ko": "소련의 기술자와 기계가 카스피해 연안 이란 땅에서 일하고 있습니다."
+ },
+ "te_late_start_spending_at_last": {
+  "en": "Spending at Last",
+  "ko": "마침내 지갑을 열다"
+ },
+ "te_late_start_spending_at_last_desc": {
+  "en": "After four years of rationing and war bonds, Americans are buying cars, houses and refrigerators, and less of their income goes into new factories.",
+  "ko": "4년간의 배급과 전쟁 채권 끝에 미국인들은 자동차와 집, 냉장고를 사고 있으며, 소득 중 새 공장에 들어가는 몫은 줄었습니다."
+ },
  "te_late_start_stalins_order": {
   "en": "Nobody Speaks First",
   "ko": "아무도 먼저 말하지 않는다"
@@ -943,6 +1199,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "ko": "1940년에 하와이 유권자 셋 중 둘이 주가 되기를 청했습니다. 푸에르토리코인 대부분은 자기 지사를 직접 뽑기를 원합니다."
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "ko": "베를린을 함락한 군대"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "ko": "소련은 독일군을 무너뜨렸고 베를린, 빈, 바르샤바에 군대를 두고 있습니다. 모스크바 없이는 유럽의 어떤 일도 해결할 수 없습니다."
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "ko": "책상으로 돌아온 직원들"
@@ -950,6 +1214,14 @@
  "te_late_start_trade_clerks_desc": {
   "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
   "ko": "신용장과 선적 서류가 다시 오가고, 일을 아는 직원들은 서둘러 떠날 생각이 없습니다."
+ },
+ "te_late_start_trading_nation": {
+  "en": "A Nation of Traders",
+  "ko": "상인의 나라"
+ },
+ "te_late_start_trading_nation_desc": {
+  "en": "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests.",
+  "ko": "국내 시장이 작아 이 나라의 상인들은 늘 해외에 물건을 팔아 왔으며, 각 무역상은 규모에 비해 더 많은 거래를 처리합니다."
  },
  "te_late_start_trains_continue": {
   "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",
@@ -982,6 +1254,14 @@
  "te_late_start_treaty_anglo_turkish": {
   "en": "The Tripartite Treaty of Ankara",
   "ko": "앙카라 삼국 조약"
+ },
+ "te_late_start_treaty_arabian_oil": {
+  "en": "Oil for the American Navy",
+  "ko": "미국 해군에 보내는 석유"
+ },
+ "te_late_start_treaty_austrian_control": {
+  "en": "The Control Agreement for Austria",
+  "ko": "오스트리아 관리 협정"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",
@@ -1124,8 +1404,28 @@
   "ko": "트루먼 독트린"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "ko": "국제 연합이 총독을 찾을 때까지 우리 군대가 트리에스테를 다스립니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다. 이 문제는 1954년 10월에 다시 제기됩니다."
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "ko": "트리에스테가 독립국이 됩니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "ko": "트리에스테는 계속 우리의 통치 아래 남습니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다."
+ },
+ "te_late_start_troops_on_the_aras": {
+  "en": "Our divisions camp on the border. For two years Iran has:\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]",
+  "ko": "우리 사단들이 국경에 진을 칩니다. 2년 동안 이란이 다음 효과를 받습니다:\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]"
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "ko": "승리했지만 빈털터리"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "ko": "6년간의 전쟁으로 영국의 자금이 바닥났습니다. 다른 나라 정부들은 영국이 지키겠다고 약속한 모든 것의 비용을 감당할 수 없음을 알고 있습니다."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

@@ -39,8 +39,11 @@ WHAT EACH REPORT COUNTS
   buildings  Buildings and retooling share by type. Retooling = the timed
              modifier pm_retooling (te_pm_retooling since 2026-12-08) in the building's modifier list (all 3,039 on
              the 2015.6.1 observer save had an end date after the save date and a
-             1,820-day span; a stale one is counted apart as "ended"). --type X
-             adds its PM usage, by PM group.
+             1,820-day span; a stale one is counted apart as "ended"). Then every
+             building that lists one method twice, which script did by activating
+             a method the building already ran (te_activate_production_method
+             guards against it since 2026-12-25). --type X adds its PM usage, by
+             PM group.
   churn      Buildings matched by id between consecutive saves (sorted by game
              date). A change = a building whose PM set differs between two
              consecutive saves (the saved PM order is not stable, so order is
@@ -932,9 +935,12 @@ def buildings_report(world, ref, building_type=None, top=25):
             if start is not None and end is not None:
                 spans[(end - start) // 24] += 1
     rows = sorted(({"type": t, **r} for t, r in by_type.items()), key=lambda r: (-r["buildings"], r["type"]))
+    doubled = [{"building": b["id"], "type": b["type"], "state": b["state"], "level": b["level"], "pm": pm, "copies": n}
+               for b in buildings.values() for pm, n in Counter(b["pms"]).items() if n > 1]
     out = {
         **world.header(),
         "buildings": len(buildings),
+        "doubled": sorted(doubled, key=lambda d: (d["type"], d["pm"], d["building"])),
         "retooling": sum(r["retooling"] for r in rows),
         "retool_ended": sum(r["retool_ended"] for r in rows),
         "retool_span_days": {str(d): n for d, n in spans.most_common()},
@@ -1145,6 +1151,15 @@ def render_buildings(r, top):
     if r["retool_span_days"]:
         print("  retooling spans (end - start, days): "
               + ", ".join(f"{d} x{n}" for d, n in list(r["retool_span_days"].items())[:6]))
+    if r["doubled"]:
+        kinds = Counter((d["type"], d["pm"]) for d in r["doubled"])
+        print(f"  a method listed twice: {len(r['doubled'])} (the building buys, makes and employs double for it)")
+        for (typ, pm), n in kinds.most_common(top):
+            ids = [f"{d['building']} (state {d['state']}, level {d['level']})" for d in r["doubled"]
+                   if (d["type"], d["pm"]) == (typ, pm)]
+            print(f"    {n:6d}  {typ}  {pm}: {', '.join(ids[:3])}" + (" ..." if n > 3 else ""))
+    else:
+        print("  no building lists a method twice")
     print(f"\n  top {len(r['types'])} of {r['type_count']} types by count:  buildings / levels / retooling (share)")
     for t in r["types"]:
         print(f"  {t['type']:48s} {t['buildings']:6d} {t['levels']:7d} {t['retooling']:6d} ({pct(t['retooling'], t['buildings'])})")

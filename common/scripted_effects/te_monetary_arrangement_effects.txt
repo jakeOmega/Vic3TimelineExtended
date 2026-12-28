@@ -545,7 +545,10 @@ te_monetary_discover_arrangements = {
 				# because a renegotiation skips on_entry_into_force. A line signed
 				# before it took a size keeps the old 2%.
 				if = {
-					limit = { exists = input_quantity }
+					limit = {
+						exists = input_quantity
+						input_quantity > 0 # an older save's article may read 0: the default stands
+					}
 					root = { set_variable = { name = te_mon_swap_size_bp value = prev.input_quantity } }
 				}
 				else = {
@@ -576,7 +579,10 @@ te_monetary_discover_arrangements = {
 				source_country = { save_scope_as = te_mon_new_guarantor }
 				# [#544] The cover, read each pass as the swap line's size is.
 				if = {
-					limit = { exists = input_quantity }
+					limit = {
+						exists = input_quantity
+						input_quantity > 0 # an older save's article may read 0: the default stands
+					}
 					root = { set_variable = { name = te_mon_lolr_cover_pct value = prev.input_quantity } }
 				}
 				else = {
@@ -611,7 +617,10 @@ te_monetary_discover_arrangements = {
 				target_country = { save_scope_as = te_mon_new_receiver }
 				# [#544] The agreed payment, read each pass as the swap line's size is.
 				if = {
-					limit = { exists = input_quantity }
+					limit = {
+						exists = input_quantity
+						input_quantity > 0 # an older save's article may read 0: the default stands
+					}
 					root = { set_variable = { name = te_mon_receivership_bp value = prev.input_quantity } }
 				}
 				else = {

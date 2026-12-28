@@ -30,6 +30,11 @@ Approach (strict-then-permissive, per the catalog-audit playbook):
   false-flag. Names at brace depth 0 are entity *definitions*, not calls, so
   they're never checked; each root declares its own entity-schema fields in
   `ScanRoot.extra_valid`.
+- A name in front of any other operator (`net_fixed_income > 0`, `<=`, `!=`,
+  `?=`) is checked against the same names and the engine's scope links, values
+  like `gdp` included (`event_targets_summary.txt`). Before 2026-12-25 only
+  `name =` was read, and a misspelled trigger in `te_occ_ai_can_pay` reached a
+  test game.
 - An unknown name in *call form* (`x = yes`, `x = { ... }`) is reported as
   `unresolved-helper-call` — a scripted effect/trigger that was renamed or
   deleted with a call site left behind (#288, where a deleted
@@ -385,11 +390,17 @@ _ALL_ROOT_EFFECT_BLOCKS: frozenset[str] = frozenset().union(
 )
 
 _CATALOG_REL = os.path.join("docs", "engine", "effect_trigger_valid_keys.txt")
+_LINKS_REL = os.path.join("docs", "engine", "event_targets_summary.txt")
 
 # A lowercase LHS keyword: `key =` (single `=`, not `>=`/`<=`/`==`). The
 # lookbehind keeps us from matching the tail of a dotted / word / `$PARAM$`-
 # interpolated token (e.g. `heir_education_$TRAIT$_ig_reaction`).
 _LHS_RE = re.compile(r"(?<![\w.:$])([a-z_][a-z0-9_]*)[ \t]*=(?!=)")
+# The other operators a key can be read with: `name > 0`, `<=`, `!=`, `==` and
+# `?=`. Only a trigger or a script value is compared, so these get the name check
+# alone, not the context check. The hyphen keeps out the tail of a variable named
+# after a company (`var:te_pa_lm_company_russo-baltic_wagon_factory > 0`).
+_CMP_RE = re.compile(r"(?<![\w.:$\-])([a-z_][a-z0-9_]*)[ \t]*(?:[<>]=?|[!=?]=)")
 # Unquoted `name(` call-syntax — never valid in Paradox script (loc-only, and
 # the legit Vic3 scripted-value-call form is quoted: `"funcname(ARG)"`, which we
 # strip before matching). Catches `negate(...)`.
@@ -1181,6 +1192,10 @@ def audit(
         m_triggers - m_effects - valid_keys
     )
 
+    # What may stand in front of a comparison: also the engine's scope links,
+    # values like `gdp` and `legitimacy` included.
+    links = _summary_names(os.path.join(mod_path, _LINKS_REL))
+
     flags: list[Flag] = []
     keys_checked = 0
     files_scanned = 0
@@ -1221,6 +1236,16 @@ def audit(
                     flags.append(
                         Flag(path, sl.lineno, kw, kind, sl.raw.strip(), exemption)
                     )
+                for m in _CMP_RE.finditer(sl.code):
+                    # A quoted name is blanked in `code`: `text = key "f(x)" > 0`.
+                    if '"' in sl.raw[m.start():m.end()]:
+                        continue
+                    keys_checked += 1
+                    if m.group(1) not in allowed and m.group(1) not in links:
+                        flags.append(Flag(
+                            path, sl.lineno, m.group(1), "unknown-name",
+                            sl.raw.strip(), exemption,
+                        ))
                 for m in _CALL_RE.finditer(sl.code):
                     flags.append(
                         Flag(

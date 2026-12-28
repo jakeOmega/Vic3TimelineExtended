@@ -1,0 +1,30 @@
+﻿# The infantry minimum (docs/systems/mod_systems/war.md § "Infantry Minimum").
+# Country scope. The share of an army's battalions that must be infantry or
+# marines before its general is penalized; 0 before Combined Arms, when only the
+# engine's rule holds (special units against default ones). Read by
+# apply_combined_arms_bonuses and, as a percentage, by the army panel.
+# Kept in whole percents: the panel compares integers.
+te_infantry_minimum = {
+	value = te_infantry_minimum_pct
+	divide = 100
+}
+
+te_infantry_minimum_pct = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = autonomous_weapons }		# era 11
+		add = 20
+	}
+	else_if = {
+		limit = { has_technology_researched = network_centric_warfare }	# era 9
+		add = 25
+	}
+	else_if = {
+		limit = { has_technology_researched = guided_missiles }			# era 7
+		add = 30
+	}
+	else_if = {
+		limit = { has_technology_researched = combined_arms }			# era 6
+		add = 40
+	}
+}

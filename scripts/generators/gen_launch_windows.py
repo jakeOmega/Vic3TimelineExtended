@@ -1180,7 +1180,16 @@ def render_readers(plans: list[BodyPlan], transit_plans: list[TransitPlan]) -> l
             f"sr_window_disp_verdict_{k} = {{",
             "\tvalue = 0",
             "\tif = { limit = { has_variable = sr_safe_solar_colonization } value = 2 }",
-            f"\telse_if = {{ limit = {{ sr_launch_departs_paid = {{ BODY = {k} }} }} value = 1 }}",
+            # Under Simple and Full the programme has chosen where it goes and weighs
+            # that body's own wait (sr_launch_target_departs_paid); Races Only weighs
+            # the stage's.
+            f"\telse_if = {{ limit = {{ sr_colonies_contested_enabled = yes sr_launch_target_departs_paid = {{ BODY = {k} }} }} value = 1 }}",
+            f"\telse_if = {{ limit = {{ NOT = {{ sr_colonies_contested_enabled = yes }} sr_launch_departs_paid = {{ BODY = {k} }} }} value = 1 }}",
+            "}",
+            f"sr_window_disp_months_saved_{k} = {{",
+            "\tvalue = sr_window_stage_wait",
+            f"\tif = {{ limit = {{ sr_colonies_contested_enabled = yes }} value = sr_window_wait_months_{k} }}",
+            "\tmax = 999",
             "}",
         ]
     for plan in transit_plans:
@@ -1195,6 +1204,22 @@ def render_readers(plans: list[BodyPlan], transit_plans: list[TransitPlan]) -> l
         out.append(f"\tif = {{ limit = {{ sr_window_body_in_play_{k} = yes }} max = sr_window_wait_months_{k} }}")
     for body in TRANSIT_ONLY:
         out.append(f"\tif = {{ limit = {{ sr_window_{body.key}_in_play = yes }} max = 0 }}")
+    # Simple and Full put every body in play, so the stage's wait is 0 while any
+    # Mercury world is unclaimed, whoever could go there: the panel asks for the
+    # worlds this country may target within its drive's reach instead. The Moon
+    # and Mercury first: most countries stop there, and the panel reads this often.
+    out += ["}", "", "# The months to the next free launch the panel shows (sr_window_disp_next):",
+            "# the stage's wait under Races Only; under Simple and Full, the soonest among",
+            "# the bodies in this country's reach (sr_window_reach_<body>), 999 with none.",
+            "# Country scope.",
+            "sr_window_reach_wait = {", "\tvalue = 999",
+            "\tif = { limit = { NOT = { sr_colonies_contested_enabled = yes } } max = sr_window_stage_wait }"]
+    for body in TRANSIT_ONLY:
+        out.append(f"\telse_if = {{ limit = {{ sr_window_reach_{body.key} = 1 }} max = 0 }}")
+    out.append("\telse = {")
+    for plan in plans:
+        out.append(f"\t\tif = {{ limit = {{ sr_window_reach_{plan.body.key} = 1 }} max = sr_window_wait_months_{plan.body.key} }}")
+    out.append("\t}")
     out += ["}", "", "# The cheapest premium this country can launch at now, over the stage's",
             "# unclaimed sites; sr_launch_never when none can depart. Country scope.",
             "sr_launch_best_cost = {", "\tvalue = sr_launch_never"]

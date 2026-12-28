@@ -37,6 +37,8 @@ decol_iw_can_declare = {
 	colonial_state_low_acceptance_colony = yes
 	te_state_awaits_scripted_settlement = no
 	NOT = { has_variable = decol_declared }
+	# Nor one we have promised independence (te_self_government_triggers.txt)
+	te_sg_state_kept = no
 }
 
 # A territory the collapse wave (decolonization_events.77) may take: what a
@@ -53,6 +55,7 @@ decol_wave_candidate = {
 	te_state_awaits_scripted_settlement = no
 	NOT = { has_variable = decol_declared }
 	NOT = { has_variable = decol_iw_awaiting_overlord }
+	te_sg_state_kept = no
 }
 
 # Our distribution of power lets people vote: the regime crisis (.75) and the

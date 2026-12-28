@@ -1,5 +1,5 @@
 ﻿# The early Cold War, the last part (docs/cold_war_method.md). Timed, but for te_ecw_oil_boycott and te_ecw_abadan_lost,
-# which te_ecw_close_oil takes away.
+# which te_ecw_close_oil takes away, and the three of the occupation of Austria, which te_ecw_occupation_ends does.
 
 te_ecw_first_lightning = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
@@ -30,6 +30,12 @@ te_ecw_inspectors = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_influence_mult = 0.1
 	country_military_goods_cost_mult = -0.03
+}
+
+te_ecw_secret_towns = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+	country_legitimacy_base_add = -3
 }
 
 te_ecw_own_steel = {
@@ -63,6 +69,11 @@ te_ecw_unity_first = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_legitimacy_base_add = 3
 	country_influence_mult = -0.05
+}
+
+te_ecw_tied_to_the_west = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -3
 }
 
 te_ecw_associate = {
@@ -320,11 +331,30 @@ te_ecw_oil_for_moscow = {
 	state_trade_capacity_mult = -0.02
 }
 
+# Austria while the four powers hold it. No alliance or defensive pact stands while either side may not start plays. Nothing
+# in the game reads country_cannot_join_power_bloc_bool: it tells the player, and the leverage resistance does the work, since
+# every way into a bloc but script asks for leverage
+te_ecw_four_powers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+	state_trade_capacity_mult = -0.05
+	country_disallow_aggressive_plays_bool = yes
+	country_cannot_join_power_bloc_bool = yes
+	country_leverage_resistance_add = 1000
+}
+
+# The Soviet Union meanwhile: the wells of Zistersdorf, and the cost of the garrison
+te_ecw_zone_in_austria = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_oil_rig_throughput_add = 0.03
+	country_military_goods_cost_mult = 0.01
+}
+
+# Austria for two years after Moscow has refused to leave, on top of te_ecw_four_powers
 te_ecw_still_occupied = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -5
 	state_turmoil_effects_mult = 0.1
-	state_trade_capacity_mult = -0.05
 }
 
 te_ecw_austria_is_free = {
@@ -332,6 +362,7 @@ te_ecw_austria_is_free = {
 	country_legitimacy_base_add = 10
 	state_trade_capacity_mult = 0.05
 	country_prestige_mult = 0.05
+	country_leverage_resistance_add = 500
 }
 
 te_ecw_word_broken = {
@@ -346,7 +377,13 @@ te_ecw_austria_undecided = {
 	country_legitimacy_base_add = 5
 }
 
-# On the Eastern bloc
+# On the Eastern bloc while Moscow has its zone in Austria. The peace treaties of 1947 let it keep troops in Hungary and Romania
+# only to guard the road there
+te_ecw_road_to_vienna = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	power_bloc_cohesion_add = 5
+}
+
 te_ecw_warsaw_treaty = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	power_bloc_cohesion_add = 10

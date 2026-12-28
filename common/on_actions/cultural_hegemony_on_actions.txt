@@ -23,6 +23,18 @@ ch_war_end_recalc_on_action = {
 	}
 }
 
+# ---- Monthly pulse, for the world: sum the Soft Power campaigns ----
+on_monthly_pulse = {
+	on_actions = {
+		ch_campaign_monthly_on_action
+	}
+}
+ch_campaign_monthly_on_action = {
+	effect = {
+		ch_campaign_monthly = yes
+	}
+}
+
 # ---- Monthly pulse: update per-country CH values and modifiers ----
 # Runs from game start for all qualifying countries (even before JE activates).
 # This ensures scores are stable by the time the JE appears (once any country
@@ -181,6 +193,50 @@ cultural_hegemony_tech_first_on_action = {
 				}
 				change_variable = { name = ch_tech_firsts_recent add = cultural_pull_tech_first_bonus }
 			}
+		}
+	}
+}
+
+# Root = the play. Who starts a war, or joins either side of one, has its years
+# of peace begin again (ch_spv_peace_years, Discreet Banking). Being attacked
+# does not count, and neither does a subject drawn in, an overlord whose subject
+# is attacked, or the play a nationalization decree opens and wins at once.
+on_diplo_play_war_start = {
+	on_actions = { ch_spv_war_opened }
+}
+ch_spv_war_opened = {
+	trigger = {
+		te_cultural_hegemony_on = yes
+		te_nz_is_decree_play = no
+	}
+	effect = {
+		save_scope_as = ch_spv_play
+		every_scope_play_involved = {
+			limit = {
+				save_temporary_scope_as = ch_spv_side
+				scope:ch_spv_play = { target_is = scope:ch_spv_side }
+			}
+			save_scope_as = ch_spv_attacked
+		}
+		initiator ?= {
+			set_variable = { name = ch_spv_war_month value = te_history_month_index }
+		}
+		every_scope_initiator_ally = {
+			limit = { is_subject = no }
+			set_variable = { name = ch_spv_war_month value = te_history_month_index }
+		}
+		every_scope_target_ally = {
+			limit = {
+				is_subject = no
+				trigger_if = {
+					limit = { exists = scope:ch_spv_attacked }
+					NOT = { this = scope:ch_spv_attacked }
+					scope:ch_spv_attacked = {
+						NOT = { is_subject_of = PREV }
+					}
+				}
+			}
+			set_variable = { name = ch_spv_war_month value = te_history_month_index }
 		}
 	}
 }

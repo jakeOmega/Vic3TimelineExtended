@@ -3750,5 +3750,33 @@
  "te_amer46_yalu_bombed_desc": {
   "en": "Our bombers are hitting bases inside China.",
   "zh": "我们的轰炸机正在轰炸中国境内的基地。"
+ },
+ "te_amer46_tt_mc_rises": {
+  "en": "Senator McCarthy becomes an [concept_agitator].",
+  "zh": "麦卡锡参议员成为[concept_agitator]。"
+ },
+ "te_amer46_tt_mc_answered": {
+  "en": "Senator McCarthy doesn't become an [concept_agitator].",
+  "zh": "麦卡锡参议员不会成为[concept_agitator]。"
+ },
+ "te_amer46_tt_mc_leaves": {
+  "en": "Senator McCarthy is no longer an [concept_agitator].",
+  "zh": "麦卡锡参议员不再是[concept_agitator]。"
+ },
+ "te_amer46_name_joseph": {
+  "en": "Joseph",
+  "zh": "约瑟夫"
+ },
+ "te_amer46_name_mccarthy": {
+  "en": "McCarthy",
+  "zh": "麦卡锡"
+ },
+ "character_role_te_amer46_senator": {
+  "en": "Senator",
+  "zh": "参议员"
+ },
+ "character_role_te_amer46_senator_title": {
+  "en": "Senator",
+  "zh": "参议员"
  }
 }

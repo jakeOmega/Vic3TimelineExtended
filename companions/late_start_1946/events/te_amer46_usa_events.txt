@@ -606,10 +606,8 @@ te_amer46.47 = {
 	option = {
 		name = te_amer46.47.a
 		default_option = yes
-		custom_tooltip = {
-			text = te_amer46_tt_mc_hearing
-			set_global_variable = { name = te_amer46_mccarthy value = 1 }
-		}
+		custom_tooltip = te_amer46_tt_mc_hearing
+		te_amer46_mccarthy_rises = yes
 		te_amer46_fear_rises = { BY = 10 }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 18 }
@@ -617,7 +615,10 @@ te_amer46.47 = {
 
 	option = {
 		name = te_amer46.47.b
-		set_global_variable = { name = te_amer46_mccarthy value = 2 }
+		custom_tooltip = {
+			text = te_amer46_tt_mc_answered
+			set_global_variable = { name = te_amer46_mccarthy value = 2 }
+		}
 		te_amer46_fear_falls = { BY = 5 }
 		te_ecw_drop_modifier = { NAME = te_amer46_spoke_plainly }
 		add_modifier = { name = te_amer46_spoke_plainly months = 24 }
@@ -628,7 +629,7 @@ te_amer46.47 = {
 
 	option = {
 		name = te_amer46.47.c
-		set_global_variable = { name = te_amer46_mccarthy value = 1 }
+		te_amer46_mccarthy_rises = yes
 		te_amer46_fear_rises = { BY = 15 }
 		add_modifier = { name = te_amer46_purged_diplomats months = 60 }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -780,6 +781,7 @@ te_amer46.50 = {
 		has_global_variable = te_amer46_fear
 		global_var:te_amer46_fear >= 40
 		global_var:te_amer46_mccarthy ?= 1
+		any_scope_character = { has_template = te_amer46_USA_joseph_mccarthy }
 	}
 
 	option = {
@@ -832,12 +834,13 @@ te_amer46.51 = {
 		is_subject = no
 		has_global_variable = te_amer46_fear
 		global_var:te_amer46_mccarthy ?= 3
+		any_scope_character = { has_template = te_amer46_USA_joseph_mccarthy }
 	}
 
 	option = {
 		name = te_amer46.51.a
 		default_option = yes
-		set_global_variable = { name = te_amer46_mccarthy value = 4 }
+		te_amer46_mccarthy_leaves = yes
 		te_amer46_fear_falls = { BY = 15 }
 		add_modifier = { name = te_amer46_senator_condemned months = 36 }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -848,7 +851,7 @@ te_amer46.51 = {
 
 	option = {
 		name = te_amer46.51.b
-		set_global_variable = { name = te_amer46_mccarthy value = 4 }
+		te_amer46_mccarthy_leaves = yes
 		te_amer46_fear_falls = { BY = 5 }
 		ai_chance = { base = 5 }
 	}

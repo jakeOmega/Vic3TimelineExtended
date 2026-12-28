@@ -14,6 +14,7 @@ needed.
 Run: .venv/bin/python test_save_world_report.py
 """
 
+import contextlib
 import io
 import json
 import struct
@@ -366,6 +367,24 @@ class WorldTests(unittest.TestCase):
         self.assertEqual((port["buildings"], port["retooling"], port["group_source"]), (2, 1, "files"))
         groups = {g["group"]: [p["pm"] for p in g["pms"]] for g in port["groups"]}
         self.assertEqual(groups, {"pmg_ferries": ["pm_no_ferries"], "pmg_port": ["pm_anchorage", "pm_basic_port"]})
+
+    def test_a_method_listed_twice_is_reported(self):
+        self.assertEqual(self.same(swr.buildings_report, None, 25)["doubled"], [])
+        path = Path(self.tmp.name) / "doubled.v3"
+        text = self.text.read_text(encoding="utf-8")
+        self.assertIn('"pm_anchorage"', text)
+        path.write_text(text.replace('"pm_anchorage"', '"pm_anchorage" "pm_anchorage"', 1), encoding="utf-8")
+        world = swr.World(path)
+        try:
+            report = swr.buildings_report(world, self.ref)
+        finally:
+            world.close()
+        self.assertEqual([(d["type"], d["pm"], d["copies"]) for d in report["doubled"]],
+                         [("building_port", "pm_anchorage", 2)])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            swr.render_buildings(report, 25)
+        self.assertIn("a method listed twice: 1", out.getvalue())
 
     def test_churn_across_formats(self):
         later = [(500, "building_port", 2, 7, ["pm_modern_port", "pm_ferries"], None)] + BUILDINGS[1:]

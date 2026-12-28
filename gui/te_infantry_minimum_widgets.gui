@@ -1,0 +1,102 @@
+﻿# The two infantry shares an army is held to, above its unit groups in the army panel (military_formation_panel.gui).
+# Needs MilitaryFormation. The first is the engine's rule: default units (infantry, marines and, in this mod, Heavy
+# Tanks) at least half, or organization falls. The second is the mod's infantry minimum (te_infantry_minimum_pct), from
+# Combined Arms on. Each turns red with vanilla's warning icon when the army falls short, from the live counts; the
+# penalty of the second follows at the next monthly pass.
+types te_infantry_minimum_types {
+	type te_army_infantry_rules = flowcontainer {
+		direction = vertical
+		spacing = 2
+		margin = { 10 5 }
+		minimumsize = { 540 -1 }
+
+		background = {
+			using = entry_bg_simple
+		}
+
+		flowcontainer = {
+			direction = vertical
+			tooltip = "TE_ARMY_DEFAULT_SHARE_TT"
+			using = tooltip_ne
+
+			flowcontainer = {
+				visible = "[Not(LessThan_int32(Multiply_int32(Add_int32(Add_int32(MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self), MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)), MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)), '(int32)2'), MilitaryFormation.GetNumCombatUnits))]"
+				spacing = 5
+
+				textbox = {
+					parentanchor = vcenter
+					autoresize = yes
+					align = left|nobaseline
+					max_width = 480
+					elide = right
+					fontsize_min = 12
+					text = "TE_ARMY_DEFAULT_SHARE"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[LessThan_int32(Multiply_int32(Add_int32(Add_int32(MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self), MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)), MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_tanks').Self)), '(int32)2'), MilitaryFormation.GetNumCombatUnits)]"
+				spacing = 5
+
+				icon = {
+					parentanchor = vcenter
+					size = { 25 25 }
+					texture = "gfx/interface/icons/generic_icons/warning.dds"
+				}
+
+				textbox = {
+					parentanchor = vcenter
+					autoresize = yes
+					align = left|nobaseline
+					max_width = 480
+					elide = right
+					fontsize_min = 12
+					text = "TE_ARMY_DEFAULT_SHARE_SHORT"
+				}
+			}
+		}
+
+		flowcontainer = {
+			visible = "[GreaterThan_int32(FixedPointToInt(MilitaryFormation.GetCountry.MakeScope.ScriptValue('te_infantry_minimum_pct')), '(int32)0')]"
+			direction = vertical
+			tooltip = "TE_ARMY_INFANTRY_SHARE_TT"
+			using = tooltip_ne
+
+			flowcontainer = {
+				visible = "[Not(LessThan_int32(Multiply_int32(Add_int32(MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self), MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)), '(int32)100'), Multiply_int32(MilitaryFormation.GetNumCombatUnits, FixedPointToInt(MilitaryFormation.GetCountry.MakeScope.ScriptValue('te_infantry_minimum_pct')))))]"
+				spacing = 5
+
+				textbox = {
+					parentanchor = vcenter
+					autoresize = yes
+					align = left|nobaseline
+					max_width = 480
+					elide = right
+					fontsize_min = 12
+					text = "TE_ARMY_INFANTRY_SHARE"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[LessThan_int32(Multiply_int32(Add_int32(MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_infantry').Self), MilitaryFormation.GetNumTotalCombatUnitsInGroup(GetCombatUnitGroup('combat_unit_group_marines').Self)), '(int32)100'), Multiply_int32(MilitaryFormation.GetNumCombatUnits, FixedPointToInt(MilitaryFormation.GetCountry.MakeScope.ScriptValue('te_infantry_minimum_pct'))))]"
+				spacing = 5
+
+				icon = {
+					parentanchor = vcenter
+					size = { 25 25 }
+					texture = "gfx/interface/icons/generic_icons/warning.dds"
+				}
+
+				textbox = {
+					parentanchor = vcenter
+					autoresize = yes
+					align = left|nobaseline
+					max_width = 480
+					elide = right
+					fontsize_min = 12
+					text = "TE_ARMY_INFANTRY_SHARE_SHORT"
+				}
+			}
+		}
+	}
+}

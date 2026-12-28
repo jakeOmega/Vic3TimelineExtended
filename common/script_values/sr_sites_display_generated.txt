@@ -465,6 +465,14 @@ sr_disp_colonies_held = {
 	if = { limit = { OR = { has_variable = sr_colony_kraken_shipping_held has_variable = sr_colony_kraken_submarine_held } } add = 1 }
 }
 
+# 1 where one of the solar expansion's sites is drawn on the maps and lists: while the
+# expansion is on, and one settled before it was switched off.
+sr_disp_drawn_caloris = { value = 0 if = { limit = { OR = { te_solar_expansion_on = yes has_global_variable = sr_colony_caloris } } value = 1 } }
+sr_disp_drawn_rachmaninoff = { value = 0 if = { limit = { OR = { te_solar_expansion_on = yes has_global_variable = sr_colony_rachmaninoff } } value = 1 } }
+sr_disp_drawn_maat_mons = { value = 0 if = { limit = { OR = { te_solar_expansion_on = yes has_global_variable = sr_colony_maat_mons } } value = 1 } }
+sr_disp_drawn_maxwell_montes = { value = 0 if = { limit = { OR = { te_solar_expansion_on = yes has_global_variable = sr_colony_maxwell_montes } } value = 1 } }
+sr_disp_drawn_kraken_mare = { value = 0 if = { limit = { OR = { te_solar_expansion_on = yes has_global_variable = sr_colony_kraken_mare } } value = 1 } }
+
 # Colony fleets and population (slices 2-3 design §§ 3, 8, 10), per world:
 #   sr_disp_site_target_<key>         2 our target, 1 we may target it now, 0 neither
 #   sr_disp_site_inbound_<key>        fleets on their way there

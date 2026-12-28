@@ -102,6 +102,18 @@ sr_ai_mission_budget_monthly = {
 			}
 			else = {
 				sr_ai_mission_budget_review = yes
+				# Orbital debris removal is a bill the mission's doesn't count: off in
+				# default. The decision that starts it needs a surplus above its bill.
+				if = {
+					limit = {
+						in_default = yes
+						te_debris_removal_on = yes
+					}
+					te_activate_production_method = {
+						BUILDING = building_space_program
+						PM = pm_debris_removal_none
+					}
+				}
 			}
 		}
 		else = {

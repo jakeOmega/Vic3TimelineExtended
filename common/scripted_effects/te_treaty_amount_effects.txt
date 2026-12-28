@@ -21,6 +21,9 @@ te_ta_army_limit_refresh = {
 				has_type = forced_disarmament
 				source_country ?= root
 				exists = input_quantity
+				# A limit is never under te_ta_army_limit_floor. An article from a save made
+				# before it took one may read 0, which must not disband the army.
+				input_quantity > 0
 			}
 			source_country = {
 				if = {

@@ -2495,6 +2495,14 @@
   "en": "Thousands of members of the Muslim Brotherhood are in prison.",
   "ko": "무슬림 형제단 단원 수천 명이 감옥에 있습니다."
  },
+ "te_meaf46_brotherhood_spared": {
+  "en": "A Brotherhood with Guns",
+  "ko": "총을 든 형제단"
+ },
+ "te_meaf46_brotherhood_spared_desc": {
+  "en": "The Brotherhood still has its branches, its hidden arms and its doubts about the officers.",
+  "ko": "형제단에는 여전히 지부와 숨겨 둔 무기, 그리고 장교들에 대한 의심이 있습니다."
+ },
  "te_meaf46_cabinet_resigned": {
   "en": "The Cabinet Resigned",
   "ko": "내각 총사퇴"
@@ -2850,6 +2858,14 @@
  "te_meaf46_guns_quiet_desc": {
   "en": "The armistice in Palestine holds.",
   "ko": "팔레스타인의 휴전 협정이 유지되고 있습니다."
+ },
+ "te_meaf46_hand_on_cairo": {
+  "en": "A Hand on Cairo",
+  "ko": "카이로를 누르는 손"
+ },
+ "te_meaf46_hand_on_cairo_desc": {
+  "en": "British soldiers are quartered ten minutes from the king's palace, and his ministers remember it.",
+  "ko": "영국 군인들이 왕궁에서 10분 거리에 주둔하고 있으며, 왕의 장관들은 그 사실을 잊지 않습니다."
  },
  "te_meaf46_harkis_brought": {
   "en": "The Harkis Brought Home",
@@ -3314,6 +3330,14 @@
  "te_meaf46_open_frontier_desc": {
   "en": "The FLN's columns come and go over Algeria's borders.",
   "ko": "민족 해방 전선(FLN)의 부대가 알제리 국경을 드나듭니다."
+ },
+ "te_meaf46_order_on_the_canal": {
+  "en": "Order on the Canal",
+  "ko": "운하의 질서"
+ },
+ "te_meaf46_order_on_the_canal_desc": {
+  "en": "The police of Ismailia have been disarmed, and the sniping on the canal has stopped.",
+  "ko": "이스마일리아 경찰은 무장 해제되었고, 운하의 저격도 멎었습니다."
  },
  "te_meaf46_overseas_volunteers": {
   "en": "Volunteers from Overseas",

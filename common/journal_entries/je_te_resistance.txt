@@ -53,6 +53,58 @@ je_te_resistance = {
 		}
 	}
 
+	# The map while this page is open, the Map Room's 115 (docs/systems/mod_systems/journal_map_modes.md, The Systems'
+	# Maps). Root: the state being painted. test_journal_map_modes.py holds them alike.
+	map_color = {
+		if = {
+			limit = {
+				te_jmap_ins_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_ins_low"
+				max_color = "te_jmap_ins_high"
+				factor = te_jmap_ins_factor
+			}
+		}
+		else = {
+			value = "te_jmap_none"
+		}
+	}
+	map_color_second = {
+		if = {
+			limit = {
+				te_jmap_ins_armed = yes
+			}
+			value = "te_jmap_ins_arms"
+		}
+	}
+	map_tooltip = {
+		if = {
+			limit = {
+				te_jmap_ins_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ins
+			if = {
+				limit = { te_jmap_ins_occupier_known = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ins_occupier
+			}
+			if = {
+				limit = { te_jmap_ins_armed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ins_armed
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_ins_armed = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ins_none
+			custom_tooltip_no_bullet = te_jmap_tt_ins_armed
+		}
+		else = {
+			custom_tooltip_no_bullet = te_jmap_tt_ins_none
+		}
+	}
+
 	weight = 200
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
@@ -103,6 +155,58 @@ je_te_occupation = {
 		}
 		effect = {
 			te_ins_end_occupier = yes
+		}
+	}
+
+	# The map while this page is open, the Map Room's 115 (docs/systems/mod_systems/journal_map_modes.md, The Systems'
+	# Maps). Root: the state being painted. test_journal_map_modes.py holds them alike.
+	map_color = {
+		if = {
+			limit = {
+				te_jmap_ins_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_ins_low"
+				max_color = "te_jmap_ins_high"
+				factor = te_jmap_ins_factor
+			}
+		}
+		else = {
+			value = "te_jmap_none"
+		}
+	}
+	map_color_second = {
+		if = {
+			limit = {
+				te_jmap_ins_armed = yes
+			}
+			value = "te_jmap_ins_arms"
+		}
+	}
+	map_tooltip = {
+		if = {
+			limit = {
+				te_jmap_ins_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ins
+			if = {
+				limit = { te_jmap_ins_occupier_known = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ins_occupier
+			}
+			if = {
+				limit = { te_jmap_ins_armed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ins_armed
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_ins_armed = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ins_none
+			custom_tooltip_no_bullet = te_jmap_tt_ins_armed
+		}
+		else = {
+			custom_tooltip_no_bullet = te_jmap_tt_ins_none
 		}
 	}
 

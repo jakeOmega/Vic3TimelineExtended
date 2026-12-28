@@ -220,13 +220,16 @@ def is_glossary_entry(entry: Entry) -> bool:
 
 def is_country_name(entry: Entry) -> bool:
     """A formable tag (`AFU`) or dynamic country name (`dyn_c_...`); a
-    language that declines them (German) needs its forms of each. A companion
+    language that declines them (German) needs its forms of each. So does a
+    warlord state's name that vanilla forgot and the mod defines. A companion
     mod names its countries in any file: a tag, or a dynamic country name."""
     if _companion is not None:
         return bool(re.fullmatch(r"[A-Z][A-Z0-9]{2}", entry.key)) or entry.key in _dynamic_name_keys(_companion)
-    if not os.path.basename(entry.file).startswith("te_formable_countries"):
-        return False
     if re.search(r"_(adj|ADJ)$", entry.key):
+        return False
+    if entry.key.startswith("rus_warlord_"):
+        return True
+    if not os.path.basename(entry.file).startswith("te_formable_countries"):
         return False
     return bool(re.fullmatch(r"[A-Z][A-Z0-9]{2}", entry.key)) or entry.key.startswith("dyn_c_")
 
@@ -488,6 +491,9 @@ def check_translation(en: str, translated: str, language: str = "german") -> tup
             if added:
                 detail.append("extra " + ", ".join(f"{k}×{n}" for k, n in added.items()))
             errors.append(f"{name}: " + "; ".join(detail))
+    if "$" in _DOLLAR.sub("", translated) and "$" not in _DOLLAR.sub("", en):
+        # The profile counts whole references, so a stray $ between two passes it.
+        errors.append("$...$ references: a $ outside any reference")
     unescaped = unescaped_quoted_splices(translated)
     if unescaped:
         # 1.15 logs "missing required quote-escaping" for each one.

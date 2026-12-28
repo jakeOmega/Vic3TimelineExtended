@@ -824,8 +824,8 @@ types te_pa_ca_types
 	}
 
 	### A Regional Bloc's privileges (Phase 2, slice c3a; the privileges spec
-	### § 11): its Entrenchment and Burden, the Entitled line once its
-	### privileges reach te_pa_pv_line (te_pa_r_rb_ent), then its grants as a
+	### § 11): its Entrenchment and Burden, its Entitlement once it
+	### has any (te_pa_r_pv_ent), then its grants as a
 	### grid (te_pa_pv_grid_bloc, generated), each tile opening the picker's
 	### popup on it (te_pa_pv_popup_bloc, te_pa_grants.gui).
 	type te_pa_ca_page_rb_grants = flowcontainer {
@@ -843,9 +843,9 @@ types te_pa_ca_types
 			text = "te_rb_pv_card_eb"
 		}
 		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_ent'), '(CFixedPoint)0' )]"
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), '(CFixedPoint)0' )]"
 			tooltip = "te_rb_pv_card_om_tt"
-			text = "te_pa_pv_card_om"
+			text = "te_pa_pv_card_om_ca"
 		}
 		te_pa_pv_grid_bloc = {}
 		te_pa_note = {
@@ -871,6 +871,11 @@ types te_pa_ca_types
 		te_pa_line = {
 			tooltip = "te_crim_pv_card_eb_tt"
 			text = "te_crim_pv_card_eb"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), '(CFixedPoint)0' )]"
+			tooltip = "te_crim_pv_card_om_tt"
+			text = "te_pa_pv_card_om_ca"
 		}
 		te_pa_pv_grid_crim = {}
 		te_pa_note = {
@@ -1149,6 +1154,17 @@ types te_pa_ca_types
 		te_pa_heading = {
 			blockoverride "heading_text" {
 				text = "te_pa_ca_crim_act_head"
+			}
+		}
+		### a player's Restrained posture acts by itself (te_crim_quarter's crackdown)
+		flowcontainer = {
+			using = te_own_country_only
+			ignoreinvisible = yes
+
+			te_pa_line = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+				tooltip = "te_crim_auto_tt"
+				text = "te_crim_auto"
 			}
 		}
 		te_pa_line = {

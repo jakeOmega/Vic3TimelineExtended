@@ -382,6 +382,113 @@ TREATIES = {
 			}
 		}
 	}
+	# The American navy bought its fuel from Aramco's wells after the war (from memory). In three long games of December 27, 2026
+	# those wells made 470 oil a week, Arabia's own trade center found buyers for 171 at the most, and by 1948 they had closed.
+	# This buys half, which Arabia's treasury pays for, and the dollars pay it back
+	create_treaty = {
+		name = te_late_start_treaty_arabian_oil
+		first_country = c:USA
+		second_country = c:ARA
+		is_draft = no
+		entered_into_force_on = 1945.12.1
+		binding_period = { years = 15 }
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = c:ARA
+				target_country = c:USA
+				inputs = {
+					{ goods = g:oil }
+					{ quantity = 250 }
+				}
+			}
+			{
+				article = money_transfer
+				source_country = c:USA
+				target_country = c:ARA
+				inputs = {
+					{ quantity = 12000 }
+				}
+			}
+		}
+	}
+	# The control agreement of July 4, 1945 gave each of the four its zone. te_ecw_occupation_ends takes the four treaties away
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:USA
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:USA }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:GBR
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:RUS
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_austrian_control
+			first_country = c:FRA
+			second_country = c:AUS
+			is_draft = no
+			entered_into_force_on = 1945.7.4
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = c:AUS target_country = c:FRA }
+			}
+		}
+	}
 	create_treaty = {
 		name = te_late_start_treaty_austrian_transit
 		first_country = c:ITA

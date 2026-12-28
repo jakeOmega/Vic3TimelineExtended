@@ -164,6 +164,28 @@ class CommittedMap(unittest.TestCase):
         stale = sorted(k for k in [*deposits, *traits] if k not in self.states)
         self.assertEqual(stale, [], "config keys naming no state region; point them at the successor")
 
+    def test_configured_deposits_are_on_the_map_and_undiscovered(self):
+        """Every start shares this map: a deposit the mod adds must not be open in 1836.
+
+        Copper is left out: vanilla's own figure is its discovered part (DepositRule above).
+        """
+        blocks = {}
+        for path in sorted(REGIONS.glob("*.txt")):
+            text = path.read_text(encoding="utf-8-sig")
+            blocks.update({name: text[start:end + 1] for name, start, end in resources.iter_state_blocks(text)})
+        for state, deposits in resources.load_mapping(ROOT / "deposits_config.json").items():
+            for subgood, score in deposits.items():
+                if subgood == "Copper":
+                    continue
+                building = resources.SUBGOOD_TO_BGTYPE[subgood]
+                with self.subTest(state=state, building=building):
+                    found = re.findall(rf'resource = \{{\s*type = "{building}"([^}}]*)\}}', blocks[state])
+                    self.assertEqual(len(found), 1, "one resource block; run resources.py after a config change")
+                    amounts = dict(re.findall(r"(\w+_amount) = (\d+)", found[0]))
+                    self.assertGreaterEqual(int(amounts.get("undiscovered_amount", 0)),
+                                            resources.new_amount(score, subgood))
+                    self.assertNotIn("discovered_amount", amounts)
+
     def test_every_land_state_has_an_id(self):
         self.assertEqual([k for k, s in self.states.items() if s["id"] is None], [])
 

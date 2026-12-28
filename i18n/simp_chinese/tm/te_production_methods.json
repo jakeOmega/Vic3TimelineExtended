@@ -167,6 +167,10 @@
   "en": "AI-Optimized Operations",
   "zh": "AI优化运营"
  },
+ "pm_air_base": {
+  "en": "Air Base Operations",
+  "zh": "空军基地运营"
+ },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "zh": "让-吕克·拉加代尔工厂"
@@ -9434,6 +9438,10 @@
  "pmg_base_building_advanced_material_fabricator": {
   "en": "Advanced Material Fabricator",
   "zh": "先进材料制造厂"
+ },
+ "pmg_base_building_air_base": {
+  "en": "Base",
+  "zh": "基地"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",

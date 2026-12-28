@@ -75,6 +75,10 @@
   "en": "Space Race",
   "ru": "Космическая гонка"
  },
+ "rule_te_air_war_rule": {
+  "en": "Strategic Air War",
+  "ru": "Стратегическая воздушная война"
+ },
  "rule_te_batch_investment_rule": {
   "en": "Batched Private Investment",
   "ru": "Пакетные частные инвестиции"
@@ -502,6 +506,22 @@
  "setting_space_race_enabled_desc": {
   "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
   "ru": "Записи журнала о [Concept('concept_space_race','космической гонке')] активны. [Concept('concept_great_power','Великие державы')] и [Concept('concept_major_power','крупные державы')] соревнуются, проходя этапы от суборбитального полёта до межзвёздных зондов, в темпе, который задаёт их финансирование. Колония остаётся за державой, которая её основала."
+ },
+ "setting_te_air_war_disabled": {
+  "en": "Air War Disabled",
+  "ru": "Воздушная война отключена"
+ },
+ "setting_te_air_war_disabled_desc": {
+  "en": "Aircraft only fight in battles. Turned off mid-game, every campaign ends within a month and bombed states recover.",
+  "ru": "Самолёты сражаются только в битвах. Если отключить по ходу игры, все кампании прекращаются в течение месяца, а подвергшиеся бомбардировкам области восстанавливаются."
+ },
+ "setting_te_air_war_enabled": {
+  "en": "Air War Enabled",
+  "ru": "Воздушная война включена"
+ },
+ "setting_te_air_war_enabled_desc": {
+  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
+  "ru": "Воюющие страны могут посылать бомбардировщики против промышленности, железных дорог или городов противника и должны защищаться от его бомбардировщиков. Налёты разрушают области, убивают людей и меняют то, как долго страна готова сражаться. Это новшество, и в него пока мало играли."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",

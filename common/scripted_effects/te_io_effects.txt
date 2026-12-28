@@ -339,7 +339,10 @@ te_io_name_pick = {
 }
 
 # The draft scope:te_io_o opens, its willing countries with it. Each looks again at
-# who has sat down before it, so two that are rivals don't both join.
+# who has sat down before it, so two that are rivals don't both join. A player's
+# draft can be a month old, so a country annexed or subjected since stays out. The
+# draft weighed the founder alone; one that would want out again beside the others,
+# another bloc's leader in a common defense say, doesn't sit down either.
 te_io_activate = {
 	scope:te_io_o = {
 		if = {
@@ -349,8 +352,11 @@ te_io_activate = {
 				save_scope_as = te_io_c
 				if = {
 					limit = {
+						is_country_alive = yes
+						te_io_can_act = yes
 						influence >= te_io_price
 						te_io_seat_clear = yes
+						te_io_stance >= 0
 					}
 					te_io_join = yes
 				}
@@ -378,7 +384,7 @@ te_io_activate = {
 				te_io_can_act = yes
 				te_io_fits = yes
 				te_io_st_against > -200  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-				scope:te_io_o.var:te_io_f.relations:this >= 0
+				"relations(scope:te_io_fo)" >= 0
 			}
 			trigger_event = { id = te_io_events.1 }
 		}
@@ -401,7 +407,14 @@ te_io_join = {
 # Has the country looked at each month (te_io_month), and keeps it from a second
 # seat before the first is paid for.
 te_io_seat_mark = {
-	set_variable = { name = te_io_jn days = 32 }
+	# An AI looks at seats once a month; a player waits only for the figure.
+	if = {
+		limit = { is_ai = yes }
+		set_variable = { name = te_io_jn value = 1 days = 32 }
+	}
+	else = {
+		set_variable = { name = te_io_jn value = 1 days = 3 }
+	}
 	if = {
 		limit = { NOT = { has_variable = te_io_v_seat } }
 		set_variable = { name = te_io_v_seat value = 0 }
@@ -719,6 +732,9 @@ te_io_motion_close = {
 				if = {
 					limit = { scope:te_io_c = { te_io_can_act = yes } }
 					te_io_join = yes
+					scope:te_io_c = {
+						debug_log = "TE_ORGANIZATIONS joined country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
 				}
 			}
 			else_if = {
@@ -846,6 +862,7 @@ te_io_ai_move = {
 							scope:te_io_o.var:te_io_d < 3
 							te_io_depth_open = yes
 							te_io_deepen_view >= 0
+							authority >= 0
 						}
 						te_io_motion = { M = 2 }
 					}
@@ -915,6 +932,7 @@ te_io_ai_found = {
 	if = {
 		limit = {
 			te_io_kind_open = yes
+			te_io_pick_open = yes
 			te_io_room = yes
 			# Nobody binds others to its defense without someone to fear.
 			trigger_if = {
@@ -926,15 +944,21 @@ te_io_ai_found = {
 		if = {
 			limit = {
 				exists = scope:te_io_o
-				te_io_fits = yes
 				influence >= te_io_price
 				scope:te_io_o.var:te_io_wn >= te_io_found_min
-				NOT = { te_io_taken = yes }
 			}
 			te_io_activate = yes
 		}
 		else_if = {
 			limit = { exists = scope:te_io_o }
+			# Several lines a year: whether the willing or the influence were wanting (docs/testing/organizations-playtest.md).
+			set_variable = { name = te_io_lw value = scope:te_io_o.var:te_io_wn }
+			set_variable = { name = te_io_li value = influence }
+			set_variable = { name = te_io_lp value = te_io_price }
+			debug_log = "TE_ORGANIZATIONS not_founded country=[THIS.GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_pk').GetValue|0] basis=[THIS.Var('te_io_pb').GetValue|0] willing=[THIS.Var('te_io_lw').GetValue|0] influence=[THIS.Var('te_io_li').GetValue|0] price=[THIS.Var('te_io_lp').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			remove_variable = te_io_lw
+			remove_variable = te_io_li
+			remove_variable = te_io_lp
 			scope:te_io_o = { destroy_container = yes }
 		}
 	}
@@ -960,7 +984,7 @@ te_io_calm = {
 							variable = te_io_m
 							limit = {
 								NOT = { this = scope:te_io_c }
-								scope:te_io_c.relations:this < te_io_calm_to
+								"relations(scope:te_io_c)" < te_io_calm_to
 							}
 							change_relations = { country = scope:te_io_c value = 1 }
 						}
@@ -1167,6 +1191,10 @@ te_io_teardown = {
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
+	}
+	every_country = {
+		limit = { has_modifier = te_io_forsaken }
+		remove_modifier = te_io_forsaken
 	}
 	every_country = {
 		limit = {

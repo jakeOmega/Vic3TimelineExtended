@@ -20,12 +20,16 @@
   "zh": "达成石油协议之前，部队不走。"
  },
  "te_late_start.1.d": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
-  "zh": "我们1942年同伊朗和英国签订的条约规定，我军须在战争结束后六个月内撤出该国。英军正在撤离。我军仍据守北部，身后是大不里士和马哈巴德的政府，德黑兰称之为叛匪。我们一走，这两个政府就得独自面对伊朗军队。我们不走，德黑兰就会把此事提交联合国。"
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations. Iran's prime minister has told our ambassador that a joint company for the oil of the north could be arranged once the troops are gone, if parliament agrees to it.",
+  "zh": "我们1942年同伊朗和英国签订的条约规定，我军须在战争结束后六个月内撤出该国。英军正在撤离。我军仍据守北部，身后是大不里士和马哈巴德的政府，德黑兰称之为叛匪。我们一走，这两个政府就得独自面对伊朗军队。我们不走，德黑兰就会把此事提交联合国。伊朗首相已对我国大使说，部队撤走以后，只要议会同意，可以为北部的石油办一家合营公司。"
  },
  "te_late_start.1.d_alone": {
-  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
-  "zh": "我们1942年同伊朗和英国签订的条约规定，我军须在战争结束后六个月内撤出该国。英军正在撤离。我军仍据守北部，尽管他们身后的大不里士政府已经不在了。德黑兰要求给出撤军日期，如果我们不走，就会把此事提交联合国。石油部门希望军队留到伊朗签字让出里海沿岸油田为止。"
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian. Iran's prime minister offers to promise a joint company now, and says that parliament would have to vote on it later.",
+  "zh": "我们1942年同伊朗和英国签订的条约规定，我军须在战争结束后六个月内撤出该国。英军正在撤离。我军仍据守北部，尽管他们身后的大不里士政府已经不在了。德黑兰要求给出撤军日期，如果我们不走，就会把此事提交联合国。石油部门希望军队留到伊朗签字让出里海沿岸油田为止。伊朗首相提出现在就答应办一家合营公司，并说日后须由议会表决。"
+ },
+ "te_late_start.1.e": {
+  "en": "The troops go home, and we get a share of the oil.",
+  "zh": "部队回国，石油我们也有一份。"
  },
  "te_late_start.1.f": {
   "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
@@ -435,6 +439,98 @@
   "en": "A Price for Our Money",
   "zh": "我们货币的价格"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "zh": "草签吧。城市可以归意大利。"
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "zh": "让这座城市自己管理自己。"
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "zh": "我们还不走。"
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "zh": "按原先的安排，在联合国找到总督之前，的里雅斯特应是自由区。人选始终没有谈妥，九年来一直是我们的士兵在管理这座城市。如今，意大利和南斯拉夫驻伦敦的使节手里有了一份只待草签的文件。意大利接管城市和港口。南斯拉夫保留它在南面占据的土地。双方都答应让对方的人民有自己的学校和报纸。两国政府都不肯称之为最终边界，因为谁也没法在国内这样说。"
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "zh": "英国驻军移交清单，的里雅斯特，1954年10月：\\n\\n营房，四座。钥匙在门房处。\\n足球场，一个。球门归本团所有。\\n狗，十一条。不是我们的，但已喂过。\\n电影放映机，1947年向港务处借用。须归还。\\n警察乐队，全员在编。乐队想知道11月由谁发饷。"
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "zh": "伦敦备忘录"
+ },
+ "te_late_start.36.a": {
+  "en": "The paper is void. No foreigner gets the north.",
+  "zh": "这份文件无效。外国人谁也别想得到北部。"
+ },
+ "te_late_start.36.b": {
+  "en": "We gave our word to a neighbor. Vote for it.",
+  "zh": "我们对邻国许过诺言。投赞成票。"
+ },
+ "te_late_start.36.c": {
+  "en": "We will drill there ourselves, and sell them the oil.",
+  "zh": "我们自己去钻，再把石油卖给他们。"
+ },
+ "te_late_start.36.d": {
+  "en": "In 1946 the government promised the Soviet Union a joint company for the oil of the north, and Soviet troops left the country. The company would run for fifty years, and for the first half of them 51 shares in every hundred would be Soviet. A law of 1944 says that no minister may grant oil to a foreigner without parliament, so the promise means nothing until the deputies vote. The Soviet ambassador comes to ask about it every week. Several deputies want to declare the whole paper void, and to look for the oil ourselves.",
+  "zh": "1946年，政府答应同苏联合办一家公司开采北部的石油，苏联军队随后离开了我国。公司为期五十年，前一半时间里每一百股中有五十一股归苏联。1944年的一项法律规定，未经议会同意，任何大臣不得把石油让给外国人，所以在议员们表决之前，这个承诺毫无效力。苏联大使每星期都来过问。有几名议员主张宣布整份文件无效，由我们自己去找石油。"
+ },
+ "te_late_start.36.f": {
+  "en": "To our deputy, from the owner of a rice field near Sari. Two summers ago some men with a tripod paid me for a night's lodging and for one mulberry tree, which stood in front of the thing they were looking at. They left an iron pipe in the lower field and told me not to move it. I have plowed around it twice since then. The teacher says that you are going to vote on the company. I would like to know whether the pipe belongs to me, to the government or to them. My son wants it for the well.",
+  "zh": "致我们的议员，萨里附近一块稻田的主人敬上。前年夏天，几个带三脚架的人付钱在我家住了一夜，又赔了我一棵桑树，因为它挡住了他们要看的东西。他们在下面那块田里留了一根铁管，叫我不要动它。从那以后我绕着它犁了两回地。教书先生说，你们要对那家公司表决。我想知道这根管子是归我、归政府，还是归他们。我儿子想拿它去修井。"
+ },
+ "te_late_start.36.t": {
+  "en": "Fifty-One Shares in a Hundred",
+  "zh": "一百股中的五十一股"
+ },
+ "te_late_start.37.a": {
+  "en": "Send the note, and let Radio Baku say the rest.",
+  "zh": "发出照会，其余的话让巴库电台去说。"
+ },
+ "te_late_start.37.b": {
+  "en": "Hold the maneuvers on the Iranian border.",
+  "zh": "到伊朗边境去演习。"
+ },
+ "te_late_start.37.c": {
+  "en": "Drop it. If they find oil, we will buy it.",
+  "zh": "算了。他们要是找到石油，我们就买。"
+ },
+ "te_late_start.37.d": {
+  "en": "Iran's parliament has refused us the oil company that we were promised in 1946. Our troops left the country on the strength of that promise. The deputies say that no foreign company may look for oil in the north, and that we may buy whatever Iran finds there by itself. A British company goes on pumping the oil of the south. The foreign ministry has drafted a note that calls this a hostile act. The general staff points out that the border along the Aras is a good place for maneuvers.",
+  "zh": "伊朗议会拒绝了1946年答应给我们的石油公司。我军正是凭着那个承诺才离开伊朗的。议员们说，任何外国公司都不得在北部寻找石油，伊朗自己在那里找到的，我们可以购买。一家英国公司仍在开采南部的石油。外交部起草了一份照会，称此举为敌对行为。总参谋部指出，阿拉斯河沿线的边境是个演习的好地方。"
+ },
+ "te_late_start.37.f": {
+  "en": "Corrections to tonight's Persian broadcast from Baku:\\n\\nPage 1. For \\\"bandits\\\" read \\\"certain deputies\\\".\\nPage 2. The poem is cut. The poet voted against us.\\nPage 2, below. The British company in the south has 60,000 workers, not 600,000.\\nPage 3. The announcer will say the prime minister's name as they say it in Tehran. Last week we had letters.\\nPage 4. The tractors from Stalingrad stay in. Read this part slowly.\\nThe concert afterward is to be tar and drum, and no opera.",
+  "zh": "今晚巴库波斯语广播稿更正：\\n\\n第1页。“匪徒”改读“某些议员”。\\n第2页。诗歌删去。诗人投了我们的反对票。\\n第2页下方。南部的英国公司有6万名工人，不是60万。\\n第3页。播音员念首相的名字，要照德黑兰人的念法。上星期有听众来信。\\n第4页。斯大林格勒的拖拉机保留。这一段要慢读。\\n随后的音乐会用塔尔琴和鼓，不要歌剧。"
+ },
+ "te_late_start.37.t": {
+  "en": "Null and Void",
+  "zh": "宣告无效"
+ },
+ "te_late_start.38.a": {
+  "en": "Engineers only. What we want there is oil.",
+  "zh": "只派工程师。我们要的是那里的石油。"
+ },
+ "te_late_start.38.b": {
+  "en": "Add the names. Somebody has to organize a union.",
+  "zh": "把名字添上。总得有人去组织工会。"
+ },
+ "te_late_start.38.d": {
+  "en": "Iran's parliament has voted for the oil company that its government promised us in 1946. For the first 25 years 51 shares in every hundred are ours. Iran gives the land, and we give the machines and the engineers. Iranian police will guard the wells, and most of the men who work on them will be Iranian too. The oil ministry has a list of geologists ready to leave. The security ministry would like to add some names of its own to it.",
+  "zh": "伊朗议会投票通过了该国政府1946年答应给我们的石油公司。前25年里，每一百股中有五十一股归我们。伊朗出土地，我们出机器和工程师。油井由伊朗警察看守，在井上干活的人大多也是伊朗人。石油部门有一份随时可以动身的地质学家名单。国家安全部门想在上面添几个自己的名字。"
+ },
+ "te_late_start.38.f": {
+  "en": "For the first train to Julfa:\\n\\nDrill pipe, 1,200 meters.\\nOne steam boiler. It leaks at the second seam, and the crew knows.\\nCement, forty tons, under canvas.\\nMaps of the coast, Persian and Russian. They don't agree about the rivers.\\nQuinine for sixty people.\\nTents, twelve.\\nOne samovar, entered by the drillers as laboratory equipment.\\nFelt boots, sixty pairs. Struck out by the geologist, who has been to Mazandaran, and replaced with mosquito nets.",
+  "zh": "第一趟开往焦勒法的列车装运：\\n\\n钻杆，1200米。\\n蒸汽锅炉一台。第二道焊缝漏水，工班知情。\\n水泥四十吨，用帆布遮盖。\\n海岸地图，波斯文和俄文各一套。两套图上的河流对不上。\\n奎宁，六十人份。\\n帐篷十二顶。\\n茶炊一把，钻井工登记为实验室设备。\\n毡靴六十双。去过马赞德兰的地质学家将其划掉，改为蚊帐。"
+ },
+ "te_late_start.38.t": {
+  "en": "Engineers for the Caspian",
+  "zh": "派往里海的工程师"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "zh": "两个国家，印度和巴基斯坦，越快越好。"
@@ -599,6 +695,14 @@
   "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
   "zh": "美国的军队、美元和外交官遍布的国家比以往任何时候都多，华盛顿还向其中数国作出了保证。"
  },
+ "te_late_start_army_on_the_aras": {
+  "en": "Maneuvers on the Aras",
+  "zh": "阿拉斯河畔的演习"
+ },
+ "te_late_start_army_on_the_aras_desc": {
+  "en": "Soviet divisions are camped on the other side of the river.",
+  "zh": "苏联的几个师驻扎在河对岸。"
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "zh": "将军们被否决"
@@ -610,6 +714,26 @@
  "te_late_start_asked_again_tt": {
   "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
   "zh": "如果届时该国的处境依旧，大约两年后会再问我们一次。那次的答复将是最终答复。"
+ },
+ "te_late_start_autumn_maneuvers": {
+  "en": "Divisions on Iran’s Border",
+  "zh": "伊朗边境上的部队"
+ },
+ "te_late_start_autumn_maneuvers_desc": {
+  "en": "Our divisions are on maneuvers along the Aras, and their supplies come a long way by rail.",
+  "zh": "我们的几个师正沿阿拉斯河演习，补给要从很远的地方由铁路运来。"
+ },
+ "te_late_start_baku_speaks": {
+  "en": "Radio Baku calls on the Iranians to get rid of their government. 2% of Iran's people become radicals.",
+  "zh": "巴库电台号召伊朗人赶走自己的政府。伊朗2%的人口变为激进派。"
+ },
+ "te_late_start_base_dollars": {
+  "en": "Dollars from the Air Base",
+  "zh": "空军基地带来的美元"
+ },
+ "te_late_start_base_dollars_desc": {
+  "en": "American airmen and builders at Keflavík spend their pay here, and the treasury takes its part.",
+  "zh": "凯夫拉维克的美国飞行员和建筑工人在当地花费薪水，国库也从中得到一份收入。"
  },
  "te_late_start_bloc_commonwealth": {
   "en": "The British Commonwealth",
@@ -635,6 +759,14 @@
   "en": "Our garrison has stayed in northern Iran past the date in the treaty.",
   "zh": "条约规定的日期已过，我们的驻军仍留在伊朗北部。"
  },
+ "te_late_start_customs_share": {
+  "en": "A Share of the Customs",
+  "zh": "关税分成"
+ },
+ "te_late_start_customs_share_desc": {
+  "en": "Belgium and Luxembourg have been one customs area since 1922, and Luxembourg gets its share of the duties collected at Antwerp.",
+  "zh": "比利时与卢森堡自1922年起组成同一关税区，卢森堡可从安特卫普征收的关税中分得一份。"
+ },
  "te_late_start_czech_all": {
   "en": "From March to November 1946, about 1.3 million Germans leave for the American zone and 800,000 for the Soviet zone. The rest are kept for their work, or are married to Czechs and Slovaks.",
   "zh": "1946年3月至11月，约130万德意志人前往美占区，80万人前往苏占区。其余的人因工作需要，或因与捷克人、斯洛伐克人通婚而留下。"
@@ -643,6 +775,18 @@
   "en": "From March to November 1946, about 650,000 Germans leave for the American zone and 400,000 for the Soviet zone. More than a million stay.",
   "zh": "1946年3月至11月，约65万德意志人前往美占区，40万人前往苏占区。一百多万人留下。"
  },
+ "te_late_start_defeated_country": {
+  "en": "A Defeated Country",
+  "zh": "战败国"
+ },
+ "te_late_start_defeated_country_desc": {
+  "en": "Italy lost the war and its colonies. Other governments will take years to treat it as an equal again.",
+  "zh": "意大利输掉了战争，也失去了殖民地。各国政府要过许多年才会重新平等对待它。"
+ },
+ "te_late_start_dominican_republic": {
+  "en": "Dominican Republic",
+  "zh": "多米尼加共和国"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "zh": "东德"
@@ -650,6 +794,14 @@
  "te_late_start_east_germany_adj": {
   "en": "East German",
   "zh": "东德"
+ },
+ "te_late_start_east_turkestan": {
+  "en": "East Turkestan",
+  "zh": "东突厥斯坦"
+ },
+ "te_late_start_east_turkestan_adj": {
+  "en": "East Turkestani",
+  "zh": "东突厥斯坦"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -791,6 +943,14 @@
   "en": "We repay 3.7% of the loan each year for 50 years from December 1951. From July 1947 anyone who earns pounds may change them for dollars.",
   "zh": "自1951年12月起，50年内我们每年偿还贷款的3.7%。从1947年7月起，凡赚得英镑的人都可以将其兑换成美元。"
  },
+ "te_late_start_men_in_the_north": {
+  "en": "Union Men on the Caspian",
+  "zh": "里海的工会工作者"
+ },
+ "te_late_start_men_in_the_north_desc": {
+  "en": "Some of the names on the list of engineers belong to other professions.",
+  "zh": "工程师名单上有几个名字，干的是别的行当。"
+ },
  "te_late_start_nato_decline": {
   "en": "We stay out of NATO.",
   "zh": "我们不加入北约。"
@@ -843,6 +1003,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "zh": "纽芬兰仍是英国的殖民地。"
  },
+ "te_late_start_no_concessions": {
+  "en": "No Oil for Foreigners",
+  "zh": "石油不给外国人"
+ },
+ "te_late_start_no_concessions_desc": {
+  "en": "Parliament has refused the Soviet Union the oil of the north.",
+  "zh": "议会拒绝把北部的石油交给苏联。"
+ },
  "te_late_start_no_strings": {
   "en": "Protected, Not Enlisted",
   "zh": "受保护而不结盟"
@@ -850,6 +1018,70 @@
  "te_late_start_no_strings_desc": {
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
   "zh": "一个更强大的国家承诺保卫该国，且没有要求它以加入国家集团作为回报。"
+ },
+ "te_late_start_north_closed": {
+  "en": "Iran closes the Soviet company in the north.",
+  "zh": "伊朗关闭北部的苏联公司。"
+ },
+ "te_late_start_north_kept": {
+  "en": "The Soviet Union gets 51% of a company for our northern oil.",
+  "zh": "苏联获得一家经营我国北部石油的公司51%的股份。"
+ },
+ "te_late_start_north_ours": {
+  "en": "The promise of 1946 is void. Our own engineers look for the oil, and the Soviet Union may buy what they find. It decides how to answer.",
+  "zh": "1946年的承诺作废。由我们自己的工程师寻找石油，苏联可以购买他们找到的石油。苏联决定如何回应。"
+ },
+ "te_late_start_north_promised": {
+  "en": "Iran promises us 51% of a company for its northern oil. Its parliament votes on the promise in October 1947.",
+  "zh": "伊朗答应给我们一家北部石油公司51%的股份。该国议会将于1947年10月就此承诺表决。"
+ },
+ "te_late_start_north_refused": {
+  "en": "The promise of 1946 is void. The Soviet Union decides how to answer.",
+  "zh": "1946年的承诺作废。苏联决定如何回应。"
+ },
+ "te_late_start_northern_company": {
+  "en": "The Caspian Oil Company",
+  "zh": "里海石油公司"
+ },
+ "te_late_start_northern_company_desc": {
+  "en": "We hold 51 shares in every hundred of a company that looks for oil in northern Iran.",
+  "zh": "我们在一家于伊朗北部寻找石油的公司里，每一百股持有五十一股。"
+ },
+ "te_late_start_oil_refused": {
+  "en": "Refused in Tehran",
+  "zh": "在德黑兰碰壁"
+ },
+ "te_late_start_oil_refused_desc": {
+  "en": "We took our troops out of Iran for a promise of oil, and Iran's parliament broke it.",
+  "zh": "我们为了一个石油承诺从伊朗撤军，伊朗议会却违背了它。"
+ },
+ "te_late_start_oil_tankers": {
+  "en": "Tankers at Ras Tanura",
+  "zh": "拉斯坦努拉的油轮"
+ },
+ "te_late_start_oil_tankers_desc": {
+  "en": "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States.",
+  "zh": "阿拉伯美国石油公司在拉斯坦努拉建成了炼油厂和油轮码头，来自欧洲和美国的船只前来装运石油。"
+ },
+ "te_late_start_order_in_india": {
+  "en": "Keeping Order in India",
+  "zh": "维持印度的秩序"
+ },
+ "te_late_start_order_in_india_desc": {
+  "en": "The League has called its people into the streets, and British battalions stand between them and the Congress.",
+  "zh": "联盟号召其民众走上街头，英国的几个营站在他们与国大党之间。"
+ },
+ "te_late_start_organizers_sent": {
+  "en": "Our people start unions along the Caspian. 3% of Iran's people become radicals.",
+  "zh": "我们的人在里海沿岸组织工会。伊朗3%的人口变为激进派。"
+ },
+ "te_late_start_own_survey": {
+  "en": "Our Own Drillers",
+  "zh": "我们自己的钻井队"
+ },
+ "te_late_start_own_survey_desc": {
+  "en": "Iranian engineers are looking for oil along the Caspian.",
+  "zh": "伊朗工程师正在里海沿岸寻找石油。"
  },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
@@ -911,6 +1143,30 @@
   "en": "This answer is final. We will not be asked again.",
   "zh": "这一答复是最终答复。不会再问我们了。"
  },
+ "te_late_start_settlers_wanted": {
+  "en": "Settlers Wanted",
+  "zh": "招募移民"
+ },
+ "te_late_start_settlers_wanted_desc": {
+  "en": "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to.",
+  "zh": "政府为来自欧洲的家庭支付部分船费，官员们也走访难民营，那里的难民正等待一个可以前往的国家。"
+ },
+ "te_late_start_shared_north": {
+  "en": "The Joint Company in the North",
+  "zh": "北部的合营公司"
+ },
+ "te_late_start_shared_north_desc": {
+  "en": "Soviet engineers and machines are at work along the Caspian, on Iranian land.",
+  "zh": "苏联的工程师和机器在里海沿岸、在伊朗的土地上工作。"
+ },
+ "te_late_start_spending_at_last": {
+  "en": "Spending at Last",
+  "zh": "终于可以花钱了"
+ },
+ "te_late_start_spending_at_last_desc": {
+  "en": "After four years of rationing and war bonds, Americans are buying cars, houses and refrigerators, and less of their income goes into new factories.",
+  "zh": "经历了四年的配给和战争债券之后，美国人开始购买汽车、住房和冰箱，投入新工厂的收入份额随之减少。"
+ },
  "te_late_start_stalins_order": {
   "en": "Nobody Speaks First",
   "zh": "无人敢先开口"
@@ -943,6 +1199,14 @@
   "en": "In 1940 two Hawaiian voters in three asked to become a state. Puerto Ricans mostly want to elect their own governor.",
   "zh": "1940年，三个夏威夷选民中有两个要求成为一个州。波多黎各人多半想自己选举总督。"
  },
+ "te_late_start_took_berlin": {
+  "en": "The Army That Took Berlin",
+  "zh": "攻克柏林的军队"
+ },
+ "te_late_start_took_berlin_desc": {
+  "en": "The Soviet Union broke the German army and has troops in Berlin, Vienna and Warsaw. Nothing in Europe can be settled without Moscow.",
+  "zh": "苏联击溃了德国军队，并在柏林、维也纳和华沙驻有部队。没有莫斯科，欧洲的任何问题都无法解决。"
+ },
  "te_late_start_trade_clerks": {
   "en": "Clerks Back at Their Desks",
   "zh": "职员重返办公桌"
@@ -950,6 +1214,14 @@
  "te_late_start_trade_clerks_desc": {
   "en": "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it.",
   "zh": "信用证和货运单据又流转起来，熟悉这一行的职员也不急着离开。"
+ },
+ "te_late_start_trading_nation": {
+  "en": "A Nation of Traders",
+  "zh": "商贸之国"
+ },
+ "te_late_start_trading_nation_desc": {
+  "en": "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests.",
+  "zh": "国内市场狭小，这里的商人历来向海外销售，每家商行经手的生意都比其规模所显示的更多。"
  },
  "te_late_start_trains_continue": {
   "en": "Trains keep coming to our zone until November 1947 at the latest. The trains stop earlier once the planned number of people has come, or once few Germans are left in the countries that send them.",
@@ -982,6 +1254,14 @@
  "te_late_start_treaty_anglo_turkish": {
   "en": "The Tripartite Treaty of Ankara",
   "zh": "安卡拉三国条约"
+ },
+ "te_late_start_treaty_arabian_oil": {
+  "en": "Oil for the American Navy",
+  "zh": "供应美国海军的石油"
+ },
+ "te_late_start_treaty_austrian_control": {
+  "en": "The Control Agreement for Austria",
+  "zh": "对奥管制协定"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",
@@ -1124,8 +1404,28 @@
   "zh": "杜鲁门主义"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "zh": "在联合国找到总督之前，的里雅斯特由我军管理。意大利和南斯拉夫保留各自的宣称。1954年10月，这个问题将再次提出。"
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "zh": "的里雅斯特成为独立国家。意大利和南斯拉夫保留各自的宣称。"
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "zh": "的里雅斯特仍由我们管理。意大利和南斯拉夫保留各自的宣称。"
+ },
+ "te_late_start_troops_on_the_aras": {
+  "en": "Our divisions camp on the border. For two years Iran has:\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]",
+  "zh": "我们的几个师在边境扎营。在两年内，伊朗有：\\n[GetStaticModifier('te_late_start_army_on_the_aras').GetDesc]"
+ },
+ "te_late_start_victorious_and_broke": {
+  "en": "Victorious and Broke",
+  "zh": "胜利而破产"
+ },
+ "te_late_start_victorious_and_broke_desc": {
+  "en": "Six years of war used up Britain's money. Other governments know that it can't pay for everything it has promised to defend.",
+  "zh": "六年战争耗尽了英国的钱财。各国政府都知道，它无力为承诺保卫的一切买单。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

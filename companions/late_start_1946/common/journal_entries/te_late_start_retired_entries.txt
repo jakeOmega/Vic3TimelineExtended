@@ -757,3 +757,26 @@ REPLACE:je_canada = {
 		always = no
 	}
 }
+
+# Spain's search for a king in 1868 to 1870: Espartero, a Hohenzollern, an Italian duke. Only vanilla's law_monarchy adds it,
+# and that law passes for a moment in every country as the game loads (french_pretenders.7 in the retired events). It ends at
+# once and unseen, with the regency the law brings.
+REPLACE:je_spain_provisional_government = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_historical_content
+
+	activation_description = {
+		always = yes
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			always = yes
+		}
+		effect = {
+			remove_regency_modifier = yes
+		}
+	}
+}

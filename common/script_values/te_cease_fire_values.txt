@@ -16,10 +16,27 @@ te_cfl_bill_due = {
 		multiply = te_cfl_infamy_share
 	}
 }
-# What a government of the people's own gives back of it.
+# What a government of the people's own gives back of it: half of what its land cost, by
+# its share of the people we took, or one small puppet would halve the price of a large
+# conquest. SCOPE: the holder, before the land goes; scope:te_cfl_t_kin.
 te_cfl_government_infamy = {
 	value = te_cfl_bill_due
 	multiply = -0.5
+	multiply = {
+		value = te_cfl_kin_held
+		divide = {
+			value = te_cfl_held_people
+			min = 1
+		}
+		max = 1
+	}
+}
+te_cfl_refund_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_refund }
+		value = var:te_cfl_refund
+	}
 }
 te_cfl_government_min_people = 250000
 
@@ -141,8 +158,51 @@ te_cfl_ai_wish = {
 	add = te_cfl_w_infamy
 }
 
+# SCOPE: an ally that must agree; scope:te_cfl_us signs for its side, scope:te_cfl_enemy for
+# the other. It agrees at 0 or more: one sign that its side is worn out, or that its goal
+# is out of reach, is enough, unless its side holds much of the enemy. How long the war has
+# lasted is no such sign. But a goal nobody has marched on yet reads as stalled from the
+# war's first month (test game, 2026-12-25), so it counts only once the war is a year old.
+te_cfl_w_ally = -20
+te_cfl_goal_months = 12
+te_cfl_ally_wish = {
+	value = te_cfl_w_ally
+	if = {
+		limit = {
+			te_cfl_war_stalled = { OTHER = scope:te_cfl_enemy }
+			te_cfl_war_lasts = { OTHER = scope:te_cfl_enemy MONTHS = te_cfl_goal_months }
+		}
+		add = te_cfl_w_stalemate
+	}
+	if = {
+		limit = { te_cfl_war_weary = { OTHER = scope:te_cfl_enemy } }
+		add = te_cfl_w_weary
+	}
+	if = {
+		limit = { te_cfl_anti_war_movement = yes }
+		add = te_cfl_w_movement
+	}
+	if = {
+		limit = { in_default = yes }
+		add = te_cfl_w_default
+	}
+	if = {
+		limit = { enemy_occupation >= 0.3 }
+		add = te_cfl_w_beaten
+	}
+	if = {
+		limit = { scope:te_cfl_us = { enemy_occupation >= 0.4 } }
+		add = te_cfl_w_beaten
+	}
+	if = {
+		limit = { scope:te_cfl_enemy = { enemy_occupation >= 0.4 } }
+		add = te_cfl_w_winning
+	}
+}
+
 # ---- Tension: what it moves toward. SCOPE: a country with a line. Each term
-# ---- reads the same from both sides.
+# ---- reads the same from both sides, and is a whole number: a figure on screen is cut off,
+# ---- not rounded, so -2.25 and -15.83 read -2 and -15 and the list didn't add up.
 te_cfl_start_tension = 50
 te_cfl_t_base = 40
 te_cfl_t_relations = {
@@ -153,6 +213,7 @@ te_cfl_t_relations = {
 		add = "relations(scope:te_cfl_v_other)"
 	}
 	divide = -4
+	round = yes
 	min = -25
 	max = 25
 }
@@ -218,12 +279,9 @@ te_cfl_t_peacekeepers = {
 }
 # 2 a year, to 20.
 te_cfl_t_years = {
-	value = 0
-	if = {
-		limit = { has_variable = te_cfl_months }
-		value = var:te_cfl_months
-		divide = -6
-	}
+	value = te_cfl_months_now
+	divide = -6
+	round = yes
 	min = -20
 }
 te_cfl_target = {
@@ -278,6 +336,14 @@ te_cfl_incident_gap = 240
 # So many months in all at this Tension or below, and the line is an ordinary border.
 te_cfl_quiet_tension = 20
 te_cfl_quiet_months = 60
+# The entry and its buttons can outlive the record by a day: a line that ended reads 0.
+te_cfl_months_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_months }
+		value = var:te_cfl_months
+	}
+}
 te_cfl_quiet_now = {
 	value = 0
 	if = {
@@ -350,6 +416,28 @@ te_cfl_ai_army_needed = {
 				}
 			}
 			add = var:te_cfl_other.overlord.army_power_projection
+		}
+		# The members of its organization for defense are called, and may stay out: half of each army.
+		if = {
+			limit = { te_cfl_other_has_allies = yes }
+			save_temporary_scope_as = te_cfl_v_breaker
+			var:te_cfl_other = { save_temporary_scope_as = te_cfl_v_victim }
+			scope:te_cfl_v_victim.var:te_io_o_def = {
+				every_in_list = {
+					variable = te_io_m
+					limit = {
+						NOT = { this = scope:te_cfl_v_breaker }
+						NOT = { this = scope:te_cfl_v_victim }
+						NOT = {
+							scope:te_cfl_v_victim = { is_subject_of = prev }
+						}
+					}
+					add = {
+						value = army_power_projection
+						multiply = 0.5
+					}
+				}
+			}
 		}
 		multiply = 1.5
 	}
