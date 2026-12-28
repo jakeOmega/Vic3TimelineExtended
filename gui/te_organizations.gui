@@ -1422,13 +1422,16 @@ types te_organizations_types
 			}
 			textbox = {
 				position = { 60 8 }
-				size = { 1336 32 }
+				size = { 1290 32 }
 				align = left|nobaseline
 				fontsize_min = 13
 				elide = right
 				using = te_nation_fontsize_heading
 				default_format = "#title"
 				text = "te_io_page_name"
+			}
+			te_jmap_io_map_button = {
+				parentanchor = right|vcenter
 			}
 		}
 		textbox = {

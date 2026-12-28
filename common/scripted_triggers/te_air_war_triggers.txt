@@ -98,24 +98,26 @@ te_aw_cities_forbidden = {
 }
 
 # ---------------------------------------------------------------------------
-# Reach. te_aw_find_enemies lists our side (te_aw_side: us and our
-# co-belligerents) and the strategic regions it holds land in (te_aw_regions)
-# once, so a big war asks each enemy state about those two lists and not about
-# every ally.
+# Reach. te_aw_mark_side lists once where our side's bombers fly from, so a big war asks each
+# enemy state about those lists and not about every base.
 # ---------------------------------------------------------------------------
 
-# Scope: an enemy's state; scope:te_aw_a the attacker.
+# Scope: state. An Air Base bombers can fly from. An enemy holding the state stops them, though
+# the base's wings live on elsewhere.
+te_aw_can_launch = {
+	exists = b:building_air_base
+	b:building_air_base.level >= 1
+	owner = { save_temporary_scope_as = te_aw_base_owner }
+	NOT = {
+		controller ?= { has_war_with = scope:te_aw_base_owner }
+	}
+}
+
+# Scope: state, our side marked and with a base to fly from (te_aw_flies): in full range.
 te_aw_near = {
 	OR = {
 		region = { is_in_list = te_aw_regions }
-		any_neighbouring_state = {
-			owner ?= { is_in_list = te_aw_side }
-		}
-		# Across a sea.
-		AND = {
-			save_temporary_scope_as = te_aw_ts
-			scope:te_aw_a = { has_strategic_adjacency = scope:te_aw_ts }
-		}
+		is_in_list = te_aw_near_states
 	}
 }
 

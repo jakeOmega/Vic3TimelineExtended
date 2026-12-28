@@ -515,7 +515,7 @@ class ShellTest(unittest.TestCase):
         self.assertEqual(props, {"visible": '"[Not( GetMetaPlayer.IsObserver )]"', "parentanchor": "hcenter",
                                  "size": "{ 520 29 }"})
         others = [(kind, name) for kind, name, _ in row if kind != "property"]
-        self.assertEqual(others, [("widget", "te_help_button")])
+        self.assertEqual(others, [("block", "map_button"), ("widget", "te_help_button")])
         button = [inner for kind, name, inner in row if name == "te_help_button"][0]
         self.assertEqual(_children(button), [("block", "help_onclick", "")])
 

@@ -75,11 +75,17 @@ technology bonus; neighbors on its side add half their interceptors' points (`te
 
 ## Reach
 
-`te_aw_mark_reach` writes `te_aw_rng` on each of an enemy's states: 1 when the state is next to land our side holds,
-within our strategic adjacency across a sea, or in a strategic region where our side holds land; 0.7 in the rest of a
-region it reaches so; otherwise 0, 0.4 with Jet Engine Technology and 0.7 with Supersonic Aircraft, or more with the late
-fuels. "Our side" is every co-belligerent. A state our side already occupies is out. This doesn't use the nuclear
+Range counts from Air Bases, not from any land our side holds (owner, 2026-12-28). `te_aw_mark_side` lists our side's states
+with a base, "our side" being every co-belligerent, and `te_aw_mark_reach` writes `te_aw_rng` on each of an enemy's states:
+1 in a base's strategic region, next to a base's state, or on the same Sea Node; 0.7 in the rest of a region reached so;
+otherwise 0, 0.4 with Jet Engine Technology and 0.7 with Supersonic Aircraft, or more with the late fuels. With no base on
+our side nothing is in reach, whatever the technology. A base in a state the enemy holds launches nothing
+(`te_aw_can_launch`), though its wings still count. A state our side already occupies is out. This doesn't use the nuclear
 system's `nd_reach` lists, which exist only for armed countries.
+
+One effect rates a state, `te_aw_rate_reach`, and the Map Room's Bomber Range (116) asks it for every state in the world, at
+peace too, so the map and the raids can't disagree. Its button is beside the "?" at the top of the entry. The entry's own map
+is another: the damage done.
 
 ## A Raid
 
@@ -135,7 +141,8 @@ losing or bombed itself. Railways once the war is two years old. Otherwise indus
 under Total War, 35% when short of half a year's raids in gold, and 65% otherwise.
 
 It wants a wing for every ten battalions in peace and every four at war with an enemy in reach of either side, out of
-default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). In peace it goes back
+default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). It puts them first in
+states next to an enemy or across a sea from one, and in peace next to a rival (the building's `ai_value`). In peace it goes back
 to 35% bombers, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).
 
 ## The Panel

@@ -40,3 +40,7 @@ For another system's own reason (a colony to guard, an organization to watch):
 - **It fades by itself:** call `te_gar_ask = { WHY = <name> SHARE = 0.5 }` on the state, and give `te_gar_r_<name>` its line in `te_gar_asked`, `te_gar_share`, `te_gar_fade_all`, `te_gar_drop`, a `te_gar_shown_<name>` value and the row's tooltip. `test_garrisons.py` names the line that is missing once the reason is in its list.
 - **It lasts as long as something is so:** add its share (0 to 1) to `te_gar_live_share`. The need comes and goes with it.
 - **It only gains from soldiers and asks for none:** read `te_gar_soldiers` or `te_gar_risk`, which work in any state.
+
+## On the Map
+
+The Map Room's Garrisons (118) shows how much of each garrison stands, opened from the section's heading ([`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps).

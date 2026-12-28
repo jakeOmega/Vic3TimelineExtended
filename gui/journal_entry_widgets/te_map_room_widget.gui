@@ -64,6 +64,37 @@ flowcontainer = {
 		text = "te_jmap_fp_page_none"
 	}
 
+	### Organizations (119, 2026-12-28): the same, for the organization on the map (te_jmap_io_map_button). It names itself
+	### only as a list's item, so it lists itself (te_jmap_io_choose).
+	flowcontainer = {
+		parentanchor = hcenter
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)119' ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_io_ready'), '(CFixedPoint)1' ) )]"
+		datamodel = "[GetGlobalVariable('te_jmap_io_org').GetList('te_jmap_io_self')]"
+
+		item = {
+			textbox = {
+				datacontext = "[Scope.GetScriptContainer]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				max_width = 500
+				align = center|nobaseline
+				text = "te_jmap_io_page_org"
+			}
+		}
+	}
+	textbox = {
+		parentanchor = hcenter
+		autoresize = yes
+		multiline = yes
+		max_width = 500
+		align = center|nobaseline
+		visible = "[And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)119' ), Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_io_ready'), '(CFixedPoint)1' ) ) )]"
+		text = "te_jmap_io_page_none"
+	}
+
 	te_jmap_pick_row = {}
 
 	te_jmap_options = {}

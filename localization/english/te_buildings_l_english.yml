@@ -11,7 +11,7 @@
  building_aerospace_industry_throughput_add_desc:0 "$building_aerospace_industry$ [concept_throughput]"
  building_afghan_nassaji_kabul_mills:0 "Afghan Nassaji Kabul Mills"
  building_air_base:0 "Air Base"
- building_air_base_desc:0 "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition."
+ building_air_base_desc:0 "Runways, hangars and workshops for our [concept_te_aw_wing]. Each level forms one wing in three months, and keeps it supplied with aircraft, fuel and ammunition. Bombers fly from the states that have one, so a base near an enemy reaches more of its states."
  building_airbus_lagardere_plant:0 "Jean-Luc Lagardère Plant"
  building_airport:0 "Airport"
  building_airport_throughput_add:0 "$building_airport$ [concept_throughput]"

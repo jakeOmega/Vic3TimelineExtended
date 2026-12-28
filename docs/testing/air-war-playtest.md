@@ -18,10 +18,11 @@ Logged once a game to `debug.log`.
    building without changing what it buys.
 2. **A shortage slows a base.** With aeroplanes short in the market, the panel's Supplied falls under 100% and wings form more
    slowly. If it never does, `state_te_aw_base_add` doesn't follow goods shortages.
-3. **Reach across water.** As Britain at war with Germany alone, before jets: which German states can be hit. None means
-   `has_strategic_adjacency` doesn't count a sea, and Britain needs an ally on the continent.
+3. **Reach across water.** As Britain at war with Germany alone, before jets, with an Air Base in a coastal state: which
+   German states can be hit. None means `every_sea_node_adjacent_state` finds only coasts closer than that, and Britain
+   needs a base on the continent.
 4. **What the AI does.** Over a few wars after 1940 in an unattended run: wings for each ten battalions in peace, the
-   orders given, the doctrine after jets, and the fuel the late bases burn. All Home Defense means the thresholds in
+   orders given, where the bases stand (near rivals, not deep inland), the doctrine after jets, and the fuel the late bases burn. All Home Defense means the thresholds in
    `te_aw_ai_choose` are too strict.
 5. **The end.** After the peace: wings kept, orders cleared. After switching the rule off mid-war: no entry, no wings, no
    Modern Aircraft; the bases' own modifiers gone in two months, damaged states at the next pulse.

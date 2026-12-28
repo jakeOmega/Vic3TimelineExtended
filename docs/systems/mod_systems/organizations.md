@@ -278,3 +278,7 @@ A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), becau
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events
 can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the two events stay open
 while other notices overwrite those, so they name countries (saved scopes) and the purpose, not the organization.
+
+## On the Map
+
+The map button beside an organization's name shows it in the Map Room (119): members, subjects brought in, whom it acts against and whom it votes on ([`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps).

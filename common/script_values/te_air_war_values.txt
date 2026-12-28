@@ -280,6 +280,11 @@ te_aw_far_tech = {
 }
 te_aw_far_fusion = 0.85
 te_aw_region_share = 0.7
+# In the rest of a region our bases reach into: that, or the far share where it is more.
+te_aw_next_share = {
+	value = te_aw_region_share
+	min = te_aw_far_share
+}
 
 # ---- A raid on a state. SCOPE: the state; scope:te_aw_a the attacker ----
 te_aw_reach_here = {

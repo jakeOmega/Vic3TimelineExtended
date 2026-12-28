@@ -30,7 +30,8 @@
 # change and 99 comfort change since 1836; 100 regional diversity, 101 cultural distance, 102 organizations' locals,
 # 103 bloc status (2026-12-11); 104 illicit activity (criminal networks, 2026-12-11); 105 leading firms and 106 locals
 # by stage (2026-12-19); 107 political violence (each country's Threat, 2026-12-25); 108 refugees across borders, 109-114 the six
-# skills (letters, science, mechanics, crafts, commerce, command) and 115 Resistance (2026-12-25); 0 none. 6
+# skills (letters, science, mechanics, crafts, commerce, command) and 115 Resistance (2026-12-25); 116 bomber range (the viewer's side's
+# Air Bases), 117 rebellions, 118 garrisons and 119 one organization (chosen on its page; 2026-12-28); 0 none. 6
 # was the scope probe until the fourth session. A global variable (te_jmap_set_selector), since a state's map_color reaches neither the
 # entry nor a country (the scope probe painted blue, 2026-11-05): one player's pick is every player's in multiplayer.
 # Root-free, so the Map Room's state roots and the pick buttons' country roots read the same number.
@@ -1254,5 +1255,72 @@ te_jmap_ins_backers = {
 			limit = { has_variable = te_px_backers }
 			add = var:te_px_backers
 		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Bomber Range (116), 2026-12-28: the share of its damage a raid from the viewer's side would do in the state, 0 to 1
+# (te_aw_rate_reach's, stored by te_jmap_store_bomber_range), and the Air Base's wings
+# ---------------------------------------------------------------------------
+te_jmap_aw_reach = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jmap_aw_rng }
+		add = var:te_jmap_aw_rng
+	}
+}
+te_jmap_aw_levels = {
+	value = 0
+	if = {
+		limit = { has_building = building_air_base }
+		add = b:building_air_base.level
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Rebellions (117), 2026-12-28: the Ground Held of the rebellion in the state, 0 to 100, and how many countries arm it openly
+# ---------------------------------------------------------------------------
+te_jmap_reb_held = {
+	value = 0
+	var:te_reb_in ?= {
+		if = {
+			limit = { has_variable = te_reb_held }
+			add = var:te_reb_held
+		}
+	}
+}
+te_jmap_reb_backers = {
+	value = 0
+	var:te_reb_in ?= {
+		if = {
+			limit = { has_variable = te_reb_backers }
+			add = var:te_reb_backers
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Garrisons (118), 2026-12-28: how much of the garrison the state needs stands, 0 to 1
+# ---------------------------------------------------------------------------
+te_jmap_gar_cover = {
+	value = 0
+	if = {
+		limit = { te_gar_counted = yes }
+		add = te_gar_cover
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Organizations (119), 2026-12-28. Root-free: 1 while an organization is chosen (te_jmap_io_choose) and still there; else 0, and
+# the Map Room's pick of the map greys.
+# ---------------------------------------------------------------------------
+te_jmap_io_ready = {
+	value = 0
+	if = {
+		limit = {
+			te_io_on = yes
+			global_var:te_jmap_io_org ?= { has_variable_list = te_io_m }
+		}
+		value = 1
 	}
 }
