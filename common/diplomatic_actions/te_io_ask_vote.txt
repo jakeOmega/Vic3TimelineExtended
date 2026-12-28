@@ -12,6 +12,7 @@
 # ============================================================================
 
 te_io_ask_vote_for_action = {
+	show_in_lens = no
 	# Borrowed until its own is rendered: the United Nations' pledge asks the same thing.
 	texture = "gfx/interface/icons/diplomatic_action_icons/un_secure_commitment_action.dds"
 	groups = {
@@ -116,6 +117,7 @@ te_io_ask_vote_for_action = {
 }
 
 te_io_ask_vote_against_action = {
+	show_in_lens = no
 	# Borrowed until its own is rendered: the United Nations' pledge asks the same thing.
 	texture = "gfx/interface/icons/diplomatic_action_icons/un_secure_commitment_against_action.dds"
 	groups = {
