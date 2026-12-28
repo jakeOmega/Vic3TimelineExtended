@@ -18,4 +18,24 @@ every_state = {
 	limit = { te_gar_counted = yes }
 	debug_log = "TE_QA_RR garrison [THIS.GetState.GetName] of [THIS.GetState.GetOwner.GetNameNoFormatting] soldiers=[THIS.GetState.MakeScope.ScriptValue('te_gar_soldiers')|0] need=[THIS.GetState.MakeScope.ScriptValue('te_gar_need_shown')|0] risk=[THIS.GetState.MakeScope.ScriptValue('te_gar_risk')|2]"
 }
+every_country = {
+	limit = {
+		is_at_war = yes
+		is_country_type = recognized
+	}
+	set_variable = { name = te_qa_rr_foe value = te_px_enemy_army }
+	if = {
+		limit = { var:te_qa_rr_foe > 0 }
+		set_variable = {
+			name = te_qa_rr_share
+			value = {
+				value = army_power_projection
+				divide = var:te_qa_rr_foe
+			}
+		}
+		debug_log = "TE_QA_RR at war: [THIS.GetCountry.GetNameNoFormatting] tag [THIS.GetCountry.GetTagName] army_against_enemy=[THIS.GetCountry.MakeScope.Var('te_qa_rr_share').GetValue|2]"
+		remove_variable = te_qa_rr_share
+	}
+	remove_variable = te_qa_rr_foe
+}
 debug_log = "TE_QA_RR list done"

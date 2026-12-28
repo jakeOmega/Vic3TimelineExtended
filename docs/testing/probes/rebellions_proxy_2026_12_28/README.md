@@ -58,6 +58,22 @@ In the QA checkout, clean, on `main` with the order that pays for garrisons itse
    je:je_te_resistance` and crop. If none does, leave it: it needs a tenth of a country occupied.
 9. `selfchecks`, `stop`. Compare the list of saves. Remove `gui/te_qa_open_je.gui` and the two variant folders.
 
+10. **Send Arms** (before step 9). `rr_list`'s `at war` lines name countries at war and how each army compares with its strongest enemy's.
+   From the diplomatic menu, open one with a figure under 1 and one well over 1, neither of them bound to one of our friends' enemies.
+   The action Send Arms should say what the country would answer and why ("from facing a stronger army"): yes for the first, no for the
+   second. Crop both. Offer to the first, `advance 10`, `events`, and `read "has_variable = te_px_client"` (yes, only once it has agreed).
+
+## On Jake's desktop (pickle)
+
+Offered by Jake on 2026-12-28 (17:11 UTC). Nothing starts until he has said that his game is closed.
+
+- The mod installed there has the changes and both switches on (`c09d4bd3f`, 15:45 UTC), so skip Prepare's variant and both
+  `--add-mod`. Check first: `te_gar_level_price` is in the installed `te_garrison_values.txt`, and `te_reb_on` and `te_proxy_war_on` are
+  `always = yes`. If not, stop and report: nothing is deployed for this test.
+- `start --permission "<his words>" --as GBR --capture` with the three `--setup`, and no `--save`: a fresh save, one launch more if none is
+  cached for this build. The laptop's slow-load, unresponsive and busy flags aren't needed. A busy graphics card is a question for Jake.
+- The laptop's memory and disk limits don't apply. The rules for saves do, for all of Jake's.
+
 ## Read
 
 From launch and again after the views: every `te_reb`, `te_gar`, `te_px` and `te_ins` line in `error.log`; `FetchData failed`,
