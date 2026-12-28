@@ -363,6 +363,7 @@ te_demog_start_ring = {
 		else_if = {
 			limit = {
 				OR = {
+					AND = { state_region = s:STATE_KANTO owner = { c:USA ?= this } }
 					AND = { state_region = s:STATE_SCHLESWIG_HOLSTEIN owner = { c:DEN ?= this } }
 				}
 			}

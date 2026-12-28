@@ -131,6 +131,14 @@ class TestSmallPlaces(unittest.TestCase):
         # Not in the table by state: the Maldives and Paraguay's Chaco
         self.assertEqual([], [place for place in self.listed if people.get(place, 0) >= 85])
 
+    def test_no_japanese_live_on_the_bonins(self):
+        """The game makes a cultural minority movement where a fifth of a homeland state is of that people, and joins all
+        of that people in the country to it. In game M four fifths of the Bonins' 1,000 people were Japanese, so America's
+        300,000 Japanese had a movement, and these islands to secede with. Really none could live there until 1968."""
+        kanto = text(COMMON / "history" / "pops" / "te_late_start_east_asia.txt").split("s:STATE_KANTO = {")[1]
+        bonins = kanto.split("region_state:USA = {")[1].split("region_state:")[0]
+        self.assertEqual(["cm_american"], re.findall(r"culture = (\w+)", bonins))
+
     def test_no_small_part_with_room_is_forgotten(self):
         sys.path.insert(0, str(MOD / "tools"))
         try:
