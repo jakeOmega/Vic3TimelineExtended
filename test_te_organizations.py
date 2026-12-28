@@ -270,6 +270,42 @@ class VotesTest(unittest.TestCase):
                                "multiply = 2 } else = { add = 1 } min = 1")
         self.assertEqual([self.needed(1, 0), self.needed(1, 3), self.needed(2, 0), self.needed(4, 3)], [1, 4, 1, 6])
 
+    def test_the_hovers_parts_are_the_whole_opinion(self):
+        parts = re.findall(r"te_io_op_\w+", block(VALUES, "te_io_opinion"))
+        row = block(EFFECTS, "te_io_row")
+        self.assertEqual(sorted(parts), sorted(set(re.findall(r"te_io_op_\w+", row))))
+        self.assertEqual(len(parts), 5)
+
+    def test_ai_members_hold_their_votes_only_for_a_player(self):
+        opened = block(EFFECTS, "te_io_motion_open")
+        self.assertRegex(opened, r"any_in_list = \{ variable = te_io_m is_player = yes \}\s*\}\s*"
+                                 r"set_variable = \{ name = te_io_mo value = 1 \}\s*\}\s*else = \{\s*te_io_ballot = yes")
+        # Nothing closes early while they wait, and they vote before the months run out.
+        self.assertRegex(block(EFFECTS, "te_io_motion_check"), r"NOR = \{\s*has_variable = te_io_mo")
+        self.assertRegex(block(EFFECTS, "te_io_org_month"), r"has_variable = te_io_mo\s*var:te_io_ml <= 1")
+        self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_ballot"))
+        self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_motion_close"))
+
+    def test_a_forecasts_verdict_is_the_rule_of_the_vote(self):
+        """te_io_margin_worst and _best against te_io_needed, every split of ten members."""
+        for name in ("te_io_margin_worst", "te_io_margin_best"):
+            body = " ".join(block(VALUES, name).split())
+            self.assertIn("if = { limit = { te_io_two_thirds = yes } multiply = 2 } else = { add = 1 } "
+                          "multiply = -1 add = var:te_io_fy", body)
+        for motion in (1, 2, 3, 4, 5):
+            for yes in range(1, 11):
+                for no in range(0, 11 - yes):
+                    margin = yes - (no * 2 if motion in (2, 4, 5) else no + 1)
+                    self.assertEqual(margin >= 0, yes >= self.needed(motion, no), (motion, yes, no))
+
+    def test_a_forecast_leaves_no_motion_behind(self):
+        for name in ("te_io_row_forecast_fill", "te_io_page_forecast"):
+            self.assertIn("set_variable = { name = te_io_mt value = 0 }", block(EFFECTS, name), name)
+
+    def test_the_record_goes_with_its_organization(self):
+        for name in ("te_io_dissolve", "te_io_teardown"):
+            self.assertIn("te_io_list_empty = { L = te_io_hl }", block(EFFECTS, name), name)
+
     def test_nobody_votes_on_their_own_expulsion(self):
         self.assertRegex(block(TRIGGERS, "te_io_waits"), r"var:te_io_mt = 4 \}\s*NOT = \{ var:te_io_mw = scope:\$C\$ \}")
 
@@ -361,7 +397,7 @@ class RelationsTest(unittest.TestCase):
             text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
             self.assertNotRegex(text, r"relations:(this|prev|scope)", path.name)
             self.assertNotRegex(text, r'(?<!")\brelations\(', path.name)
-        for name in ("te_io_st_rel", "te_io_opinion", "te_io_call_chance"):
+        for name in ("te_io_st_rel", "te_io_op_rel", "te_io_call_chance"):
             self.assertIn('"relations(scope:te_io_', block(code("common/script_values/te_io_values.txt"), name), name)
 
     @staticmethod
@@ -418,6 +454,12 @@ class FoundingTest(unittest.TestCase):
         self.assertIn("var:te_io_k = scope:te_io_tc.var:te_io_pk", pick)
         self.assertIn("is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }", pick)
         self.assertRegex(pick, r"limit = \{ var:te_io_pb = 4 \}\s*is_in_power_bloc = no")
+
+    def test_who_is_left_out_is_taken_off_after_the_lists_are_drawn(self):
+        choose = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_draft_choose")
+        self.assertLess(choose.index("te_io_draft_unwilling = yes"), choose.index("te_io_draft_drop = yes"))
+        for name in ("te_io_found_sgui", "te_io_pick_sgui"):
+            self.assertIn("clear_variable_list = te_io_dx", block(SGUIS, name), name)
 
     def test_nobody_sits_down_where_it_would_want_out(self):
         """The draft weighs the founder alone, and an AI member leaves below 0."""

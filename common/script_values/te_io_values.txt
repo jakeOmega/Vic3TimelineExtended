@@ -14,6 +14,10 @@ te_io_max = 4
 te_io_act_months = 60
 # Months a vote stays open while a player has yet to vote.
 te_io_vote_months = 3
+# How firmly a member must lean to be counted on, either way, in a forecast: its vote
+# goes that way two times in three or more (te_io_yes_chance).
+te_io_lean_at = 10
+te_io_lean_against = -10
 # Relations a consultation's members grow toward.
 te_io_calm_to = 50
 
@@ -72,6 +76,20 @@ te_io_show_authority = {
 	value = var:te_io_d
 	subtract = 1
 	multiply = 25
+}
+
+# The number of the next motion it settles, and a settled one's place among the last,
+# oldest first.
+te_io_past_next = {
+	value = 1
+	if = {
+		limit = { has_variable = te_io_hq }
+		add = var:te_io_hq
+	}
+}
+te_io_past_age = {
+	value = var:te_io_hq
+	multiply = -1
 }
 
 # Years since it was founded.
@@ -315,9 +333,18 @@ te_io_stance = {
 }
 
 # ---- votes ------------------------------------------------------------------
-# What a member thinks of the motion before scope:te_io_o. Scope: member, with
-# scope:te_io_c the member and scope:te_io_subj the country it is about.
+# What a member thinks of the motion before scope:te_io_o, by its parts, which the
+# window lists. Above 0 it leans for it. Scope: member, with scope:te_io_c the member and
+# scope:te_io_subj the country it is about.
 te_io_opinion = {
+	value = te_io_op_rel
+	add = te_io_op_need
+	add = te_io_op_ties
+	add = te_io_op_cost
+	add = te_io_op_base
+}
+# Its relations with that country, or for the charter with its fellow members.
+te_io_op_rel = {
 	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_mt = 1 }
@@ -325,7 +352,40 @@ te_io_opinion = {
 			value = "relations(scope:te_io_subj)"
 			multiply = 0.6
 		}
-		add = 10
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 2 }
+		add = te_io_st_rel
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 3 }
+		subtract = te_io_st_rel
+	}
+	else = {
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = -0.8
+		}
+	}
+}
+# What it needs of a closer charter.
+te_io_op_need = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_mt = 2 }
+		add = te_io_st_need
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 3 }
+		subtract = te_io_st_need
+	}
+}
+# Wars, rivalries and alliances with that country, and whether the organization is
+# meant for an applicant.
+te_io_op_ties = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_mt = 1 }
 		if = {
 			limit = { scope:te_io_subj = { te_io_fits = no } }
 			add = -30
@@ -338,55 +398,20 @@ te_io_opinion = {
 			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
 			add = -60
 		}
-		# Each member more makes a common defense dearer, unless its price is fixed.
-		if = {
-			limit = {
-				scope:te_io_o.var:te_io_k = 1
-				NOT = { scope:te_io_o = { has_variable = te_io_sp } }
-				influence < 10
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 4
+			# Asked first: a forecast asks this of every member about every member.
+			scope:te_io_subj = { is_at_war = yes }
+			scope:te_io_o = {
+				any_in_list = { variable = te_io_m has_war_with = scope:te_io_subj }
 			}
-			add = -60
 		}
+		add = 80
 	}
 	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 4 }
-		add = {
-			value = "relations(scope:te_io_subj)"
-			multiply = -0.8
-		}
-		add = -20
-		if = {
-			limit = {
-				scope:te_io_o = {
-					any_in_list = { variable = te_io_m has_war_with = scope:te_io_subj }
-				}
-			}
-			add = 80
-		}
-	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 2 }
-		add = te_io_deepen_view
-		# A closer charter takes authority, 25 a seat.
-		if = {
-			limit = { authority < 0 }
-			add = -60
-		}
-	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 3 }
-		add = {
-			value = te_io_deepen_view
-			multiply = -1
-		}
-		add = -20
-	}
-	else = {
-		add = {
-			value = "relations(scope:te_io_subj)"
-			multiply = -0.8
-		}
-		add = -20
+		limit = { scope:te_io_o.var:te_io_mt = 5 }
 		if = {
 			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
 			add = 40
@@ -400,6 +425,50 @@ te_io_opinion = {
 			}
 			add = -80
 		}
+	}
+}
+# What it would cost: each member more makes a common defense dearer, unless its price
+# is fixed; a closer charter binds the more the closer it is, and takes authority.
+te_io_op_cost = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 1
+			scope:te_io_o.var:te_io_k = 1
+			NOT = { scope:te_io_o = { has_variable = te_io_sp } }
+			influence < 10
+		}
+		add = -60
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 2 }
+		add = {
+			value = scope:te_io_o.var:te_io_d
+			multiply = -15
+		}
+		if = {
+			limit = { authority < 0 }
+			add = -60
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 3 }
+		add = {
+			value = scope:te_io_o.var:te_io_d
+			multiply = 15
+		}
+	}
+}
+# A newcomer is welcome; undoing something, or turning on someone, takes a reason.
+te_io_op_base = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_mt = 1 }
+		add = 10
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt >= 3 }
+		add = -20
 	}
 }
 # A closer union: easier among friends and those in need, harder the closer it
@@ -429,6 +498,35 @@ te_io_needed = {
 		add = 1
 	}
 	min = 1
+}
+# How a forecast (te_io_fy, te_io_fn, te_io_fz) clears the votes needed, if every undecided
+# member is against, and if every one is for: at 0 or more it carries. No motion (te_io_mt 0)
+# is a closer charter's, the one a page forecasts while idle. Scope: organization or row.
+te_io_margin_worst = {
+	value = var:te_io_fn
+	add = var:te_io_fz
+	if = {
+		limit = { te_io_two_thirds = yes }
+		multiply = 2
+	}
+	else = {
+		add = 1
+	}
+	multiply = -1
+	add = var:te_io_fy
+}
+te_io_margin_best = {
+	value = var:te_io_fn
+	if = {
+		limit = { te_io_two_thirds = yes }
+		multiply = 2
+	}
+	else = {
+		add = 1
+	}
+	multiply = -1
+	add = var:te_io_fy
+	add = var:te_io_fz
 }
 te_io_yes_chance = {
 	value = te_io_opinion
