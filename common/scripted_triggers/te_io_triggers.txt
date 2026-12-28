@@ -29,6 +29,37 @@ te_io_can_act = {
 	is_secessionist = no
 }
 
+# The country may sit in scope:te_io_o, by its rule on subjects (rule 9): none of them, those
+# with a foreign policy of their own, or any. Scope: country.
+te_io_may_sit = {
+	trigger_if = {
+		limit = { scope:te_io_o.var:te_io_u_9 >= 3 }  # REVIEWED 2026-12-28 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+		is_secessionist = no
+	}
+	trigger_else = {
+		te_io_can_act = yes
+		trigger_if = {
+			limit = { scope:te_io_o.var:te_io_u_9 = 1 }  # REVIEWED 2026-12-28 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
+			is_subject = no
+		}
+	}
+}
+# scope:$C$ sits, or would, with its overlord, a member, under the rule that brings a
+# member's subjects in: it has no vote, pays nothing, and comes and goes with the overlord.
+# Scope: organization.
+te_io_sits_under = {
+	var:te_io_u_9 ?= 4
+	scope:$C$ = { is_subject = yes }
+	is_target_in_variable_list = { name = te_io_m target = scope:$C$.overlord }
+}
+# The same, asked of the country in scope about scope:te_io_o.
+te_io_brought = {
+	save_temporary_scope_as = te_io_ts
+	scope:te_io_o = { te_io_sits_under = { C = te_io_ts } }
+}
+
 # scope:te_io_c is a member of scope:te_io_o.
 te_io_is_member = {
 	scope:te_io_o = {
@@ -271,6 +302,7 @@ te_io_pick_open = {
 
 # The member in scope may put motions to scope:te_io_o (rule 8). Scope: country.
 te_io_may_move = {
+	te_io_brought = no
 	save_temporary_scope_as = te_io_tc
 	trigger_if = {
 		limit = { scope:te_io_o.var:te_io_u_8 = 2 }
@@ -369,6 +401,17 @@ te_io_embargoed = {
 					has_diplomatic_pact = { who = prev type = embargo is_initiator = yes }
 				}
 			}
+		}
+	}
+}
+
+# An embargo stands between the country in scope and scope:$C$, whichever laid it.
+te_io_embargo_with = {
+	save_temporary_scope_as = te_io_te
+	OR = {
+		has_diplomatic_pact = { who = scope:$C$ type = embargo is_initiator = yes }
+		scope:$C$ = {
+			has_diplomatic_pact = { who = scope:te_io_te type = embargo is_initiator = yes }
 		}
 	}
 }
@@ -710,6 +753,7 @@ te_io_waits = {
 		limit = { has_variable_list = te_io_vn }
 		NOT = { is_target_in_variable_list = { name = te_io_vn target = scope:$C$ } }
 	}
+	NOT = { te_io_sits_under = { C = $C$ } }
 }
 
 # Scope: organization.
@@ -724,6 +768,13 @@ te_io_btn_member = {
 	custom_tooltip = {
 		text = te_io_need_member
 		te_io_is_member = yes
+	}
+}
+# A subject that came in with its overlord neither leaves nor is expelled alone.
+te_io_btn_own_seat = {
+	custom_tooltip = {
+		text = te_io_need_own_seat
+		te_io_brought = no
 	}
 }
 te_io_btn_idle = {

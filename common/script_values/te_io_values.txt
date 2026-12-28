@@ -204,6 +204,15 @@ te_io_price = {
 			add = 50
 		}
 	}
+	# Its subjects come in with it, and it pays for them (rule 9).
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_9 = 4 }
+		save_temporary_scope_as = te_io_tp
+		every_subject_or_below = {
+			limit = { NOT = { this = scope:te_io_tp } }
+			add = 5
+		}
+	}
 	if = {
 		limit = { country_rank >= rank_value:great_power }
 		multiply = 4
@@ -247,7 +256,6 @@ te_io_st_rel = {
 	multiply = 0.5
 	round = yes
 }
-
 te_io_st_fit = {
 	value = -40
 	if = {
@@ -256,51 +264,70 @@ te_io_st_fit = {
 	}
 }
 
-# What the purpose offers it. For defense, each rival it shares with a member
-# draws it in, and each rival among the members keeps it out; for trade, a rich
-# market does.
-te_io_st_need = {
+# The rest of it, a value for each reason, since the window names every one that isn't 0
+# (te_io_why, te_io_row). test_te_organizations.py holds the row, the words and te_io_stance to
+# the same list.
+# What the purpose offers it. For defense, each rival it shares with a member draws it in;
+# for trade, a rich market does.
+te_io_why_shared = {
 	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
 		every_rival_country = {
-			if = {
-				limit = { te_io_outsider = no }
-				add = -60
+			limit = {
+				te_io_outsider = yes
+				te_io_threat_to_others = yes
 			}
-			else_if = {
-				limit = { te_io_threat_to_others = yes }
-				add = 20
-			}
-		}
-		# A rivalry can be the other's alone.
-		every_rivaling_country = {
-			if = {
-				limit = { te_io_outsider = no }
-				add = -60
-			}
+			add = 20
 		}
 		max = 40
 	}
+}
+# A rival among the members keeps it out of a common defense, whichever of the two
+# declared it.
+te_io_why_rival = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
+		every_rival_country = {
+			limit = { te_io_outsider = no }
+			add = -60
+		}
+		every_rivaling_country = {
+			limit = { te_io_outsider = no }
+			add = -60
+		}
+	}
+}
+te_io_why_market = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 2 } } }
 		add = {
 			value = scope:te_io_o.var:te_io_sh
 			multiply = 100
 			max = 25
+			round = yes
 		}
 	}
+}
+te_io_why_council = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 3 } } }
 		add = 5
 	}
 }
+te_io_st_need = {
+	value = te_io_why_shared
+	add = te_io_why_rival
+	add = te_io_why_market
+	add = te_io_why_council
+}
 
-# What speaks against it: another of the same purpose, whose bonus would not add
-# up (but not for a founding member still held, te_io_held); no influence for it; a war with a member; an
-# embargo between it and a member; a closed country; a common defense
-# with the leader of another bloc.
-te_io_st_against = {
+# What speaks against it. Another of the same purpose, whose bonus would not add up, but
+# not for a founding member still held (te_io_held).
+te_io_why_other = {
 	value = 0
 	if = {
 		limit = {
@@ -319,6 +346,10 @@ te_io_st_against = {
 			}
 		}
 	}
+}
+# No influence for it.
+te_io_why_influence = {
+	value = 0
 	if = {
 		limit = {
 			NOT = { te_io_is_member = yes }
@@ -337,6 +368,9 @@ te_io_st_against = {
 		}
 		add = -100
 	}
+}
+te_io_why_war = {
+	value = 0
 	if = {
 		limit = {
 			scope:te_io_o = {
@@ -345,8 +379,11 @@ te_io_st_against = {
 		}
 		add = -200
 	}
-	# An embargo keeps an outsider out whichever side laid it. Of two members, the one
-	# it was laid on wants to leave, not the one that laid it.
+}
+# An embargo keeps an outsider out whichever side laid it. Of two members, the one
+# it was laid on wants to leave, not the one that laid it.
+te_io_why_embargo = {
+	value = 0
 	if = {
 		limit = {
 			OR = {
@@ -359,10 +396,17 @@ te_io_st_against = {
 		}
 		add = -200
 	}
+}
+te_io_why_isolation = {
+	value = 0
 	if = {
 		limit = { has_law = law_type:law_isolationism }
 		add = -60
 	}
+}
+# A common defense with the leader of another bloc.
+te_io_why_bloc = {
+	value = 0
 	if = {
 		limit = {
 			scope:te_io_o = { te_io_does = { K = 1 } }
@@ -378,8 +422,16 @@ te_io_st_against = {
 		add = -40
 	}
 }
+te_io_st_against = {
+	value = te_io_why_other
+	add = te_io_why_influence
+	add = te_io_why_war
+	add = te_io_why_embargo
+	add = te_io_why_isolation
+	add = te_io_why_bloc
+}
 
-# ---- the rules (te_io_u_1 to te_io_u_8, listed at the head of te_io_effects.txt) ---------
+# ---- the rules (te_io_u_1 to te_io_u_9, listed at the head of te_io_effects.txt) ---------
 # What a member's vote is counted by under rule 3, before it becomes its weight: one, its
 # rank, its people or its economy, the last two in thousands. te_io_raw_new asks the same of
 # the choice a motion would make (te_io_mv). Scope: country, with scope:te_io_o.
@@ -455,7 +507,12 @@ te_io_raw_new = {
 # so that "more for than against" is one more. Where one decides, the rest have none.
 te_io_weight = {
 	value = te_io_raw
+	# A subject that came in with its overlord has none.
 	if = {
+		limit = { te_io_brought = yes }
+		value = 0
+	}
+	else_if = {
 		limit = {
 			scope:te_io_o.var:te_io_u_3 >= 3
 			scope:te_io_o.var:te_io_u_3 <= 4
@@ -562,16 +619,96 @@ te_io_say_new = {
 		}
 	}
 }
-# What the rules do to how much it wants its seat: 0 under the rules an organization has
-# by default. Scope: country, saved as te_io_c, with scope:te_io_o.
-te_io_st_terms = {
-	value = te_io_say
-	# Nothing is done to it against its will.
+# How many countries it would rather not sit with (relations of -20 or worse) the organization
+# is for and hasn't got, four at most: whom its door could let in or keep out.
+te_io_unwelcome = {
+	value = 0
+	every_country = {
+		limit = {
+			"relations(scope:te_io_c)" <= -20
+			NOT = { this = scope:te_io_c }
+			te_io_outsider = yes
+			te_io_may_sit = yes
+			te_io_fits = yes
+		}
+		add = 1
+	}
+	max = 4
+}
+# What each of those is worth to it under the rule on admission: an open door lets them in,
+# and the harder it is to pass, or the more its own say over it, the better. A majority, the usual
+# rule, is 0. te_io_door_new asks the same of the choice a motion would make (te_io_mv).
+te_io_door = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_1 = 1 }
+		value = -5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_1 = 3 }
+		value = 3
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_u_1 = 4
+				scope:te_io_o.var:te_io_u_1 = 6
+				AND = {
+					scope:te_io_o.var:te_io_u_1 = 5
+					scope:te_io_o.var:te_io_f ?= { this = scope:te_io_c }
+				}
+			}
+		}
+		value = 5
+	}
+}
+te_io_door_new = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_mv = 1 }
+		value = -5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mv = 3 }
+		value = 3
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_mv = 4
+				scope:te_io_o.var:te_io_mv = 6
+				AND = {
+					scope:te_io_o.var:te_io_mv = 5
+					scope:te_io_o.var:te_io_f ?= { this = scope:te_io_c }
+				}
+			}
+		}
+		value = 5
+	}
+}
+# What the rules do to how much it wants its seat, a value for each reason: 0 under the
+# rules an organization has by default. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_why_say = { value = te_io_say }
+te_io_why_door = {
+	value = 0
+	# Counted only under a rule that asks: it looks at every country.
+	if = {
+		limit = { NOT = { te_io_door = 0 } }
+		value = te_io_unwelcome
+		multiply = te_io_door
+	}
+}
+# Nothing is done to it against its will.
+te_io_why_veto = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_2 = 3 }
 		add = 5
 	}
-	# Only one may propose, and it isn't this one.
+}
+# Only one may propose, and it isn't this one.
+te_io_why_leader = {
+	value = 0
 	if = {
 		limit = {
 			scope:te_io_o.var:te_io_u_8 = 2
@@ -579,9 +716,12 @@ te_io_st_terms = {
 		}
 		add = -5
 	}
+}
+# Called less often.
+te_io_why_calls = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
-		# Called less often, and what staying out costs.
 		if = {
 			limit = { scope:te_io_o.var:te_io_u_4 = 2 }
 			add = 5
@@ -590,6 +730,13 @@ te_io_st_terms = {
 			limit = { scope:te_io_o.var:te_io_u_4 = 3 }
 			add = 10
 		}
+	}
+}
+# What staying out costs.
+te_io_why_duty = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
 		if = {
 			limit = { scope:te_io_o.var:te_io_u_5 = 1 }
 			add = 5
@@ -603,7 +750,10 @@ te_io_st_terms = {
 			add = -10
 		}
 	}
-	# A door that opens freely, or one that costs infamy to go out by: whoever is in stays.
+}
+# A door that opens freely, or one that costs infamy to go out by: whoever is in stays.
+te_io_why_leave = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_7 = 1 }
 		add = 5
@@ -616,6 +766,60 @@ te_io_st_terms = {
 			add = 25
 		}
 	}
+}
+# It has subjects, and they come in with it.
+te_io_why_subjects = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_u_9 = 4
+			any_subject_or_below = { NOT = { this = scope:te_io_c } }
+		}
+		add = 10
+	}
+}
+te_io_st_terms = {
+	value = te_io_why_say
+	add = te_io_why_door
+	add = te_io_why_veto
+	add = te_io_why_leader
+	add = te_io_why_calls
+	add = te_io_why_duty
+	add = te_io_why_leave
+	add = te_io_why_subjects
+}
+# What a new rule on subjects would do to it. Under "none" a subject loses its seat and an
+# overlord a friend's; under "with their overlord" a subject loses its vote.
+te_io_subjects_new = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_mv = 1
+			is_subject = yes
+		}
+		value = -80
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mv = 4
+			is_subject = yes
+			overlord ?= { te_io_outsider = no }
+		}
+		value = -30
+	}
+	else_if = {
+		limit = { any_subject_or_below = { NOT = { this = scope:te_io_c } } }
+		if = {
+			limit = { scope:te_io_o.var:te_io_mv = 1 }
+			value = -20
+		}
+		else_if = {
+			limit = { scope:te_io_o.var:te_io_mv = 4 }
+			value = 20
+		}
+	}
+	# Whoever changes them loses what the last rule gave.
+	subtract = te_io_why_subjects
 }
 # What staying out of a call costs: 0 nothing, 1 a little goodwill, 2 much, 3 prestige too,
 # 4 a vote on expelling it besides. Rule 5 says, or the charter's level. Scope: organization.
@@ -777,6 +981,25 @@ te_io_op_need = {
 		}
 		add = te_io_say_new
 		subtract = te_io_say
+	}
+	# Whom a new door would let in or keep out.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 6
+			scope:te_io_o.var:te_io_mr = 1
+		}
+		add = {
+			value = te_io_door_new
+			subtract = te_io_door
+			multiply = te_io_unwelcome
+		}
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 6
+			scope:te_io_o.var:te_io_mr = 9
+		}
+		add = te_io_subjects_new
 	}
 }
 # Wars, rivalries and alliances with that country, and whether the organization is
