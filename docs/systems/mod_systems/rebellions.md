@@ -85,3 +85,7 @@ Columns and Guarded Villages add to Political Violence's Resentment (`te_reb_res
 ## Starting One From a Script
 
 Save the movement as `scope:te_reb_mv` and call `te_reb_start = { HELD = 40 }` on a state. `te_reb_set_answer = { N = 2 }` may follow. It fires no event and tests nothing, so the caller tests `te_reb_on` and `te_reb_can_reach`. The 1946 companion's wars in Greece (the communists), Malaya, Kenya and Algeria (a people's movement in the British or French empire) could move over this way. Kashmir is two states' war and stays its own.
+
+## On the Map
+
+The Map Room's Rebellions (117) colors each state by its rebellion's Ground Held, and the entry's page draws the same map ([`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps).

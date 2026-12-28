@@ -589,6 +589,14 @@ TABLE = [
     dict(name="ins", input="te_jmap_ins_level", guards=[], three=False, knots=linear(0, 100),
          note="Resistance: the Resistance of the state's country, 0 to 100. Fixed: 20 and 40 are where it starts to cost "
               "the occupier and to leave Bitter Peace"),
+    # The switched-off systems' (2026-12-28), all fixed: each figure means the same wherever it is.
+    dict(name="aw_rng", input="te_jmap_aw_reach", guards=[], three=False, knots=linear(0, 1),
+         note="Bomber Range: the share of its damage a raid would do in the state, 0 to 1"),
+    dict(name="reb", input="te_jmap_reb_held", guards=[], three=False, knots=linear(0, 100),
+         note="Rebellions: the Ground Held of the rebellion in the state, 0 to 100"),
+    dict(name="gar", input="te_jmap_gar_cover", guards=[], three=True, knots=diverging(0, 0.5, 1),
+         note="Garrisons: how much of the garrison the state needs stands, 0 to 1, split at half, where a garrison "
+              "neither raises nor lowers the chance of a rebellion"),
 ]
 
 

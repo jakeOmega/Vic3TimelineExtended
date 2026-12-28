@@ -37,6 +37,7 @@
 #   te_aw_crew_dead our dead of this war's raids
 #   te_aw_told_home te_aw.2 has been fired for this war
 #   te_aw_spare     timed: the AI spares cities, having said so in te_aw.2
+#   te_aw_flies     timed: its side has an Air Base to fly from (te_aw_mark_side)
 #   te_aw_threat_by timed: a country whose bombers reach it
 #   te_aw_by        timed: the last country that bombed it
 #   te_aw_dead      its dead of this war's raids
@@ -553,14 +554,39 @@ te_aw_clear_forecast = {
 
 # ---- Reach ----
 
-# Our side, and the regions it holds land in. Scope: scope:te_aw_a.
+# Where our side's bombers fly from (owner, 2026-12-28): its states with an Air Base, ours
+# and our co-belligerents'. Lists te_aw_regions, the strategic regions they stand in;
+# te_aw_near_states, those states, their neighbors and the states on the same Sea Node; and
+# te_aw_next_regions, the regions of all of those. Without a base to fly from there is no
+# te_aw_flies and no list to ask. Scope: scope:te_aw_a.
 te_aw_mark_side = {
-	add_to_temporary_list = te_aw_side
-	every_country_strategic_region = { add_to_temporary_list = te_aw_regions }
-	every_cobelligerent_in_war = {
-		add_to_temporary_list = te_aw_side
-		every_country_strategic_region = { add_to_temporary_list = te_aw_regions }
+	if = {
+		limit = { has_variable = te_aw_flies }
+		remove_variable = te_aw_flies
 	}
+	te_aw_mark_bases = yes
+	every_cobelligerent_in_war = { te_aw_mark_bases = yes }
+}
+
+# Scope: a country on our side; scope:te_aw_a.
+te_aw_mark_bases = {
+	every_scope_state = {
+		limit = { te_aw_can_launch = yes }
+		scope:te_aw_a = { set_variable = { name = te_aw_flies value = 1 days = 20 } }
+		region = { add_to_temporary_list = te_aw_regions }
+		te_aw_mark_near = yes
+		every_neighbouring_state = { te_aw_mark_near = yes }
+		if = {
+			limit = { is_coastal = yes }
+			every_sea_node_adjacent_state = { te_aw_mark_near = yes }
+		}
+	}
+}
+
+# Scope: state.
+te_aw_mark_near = {
+	add_to_temporary_list = te_aw_near_states
+	region = { add_to_temporary_list = te_aw_next_regions }
 }
 
 # The neighbors on its side whose interceptors help it. Scope: country.
@@ -630,40 +656,40 @@ te_aw_find_enemies = {
 	}
 }
 
-# How well scope:te_aw_a reaches each state of an enemy: 1 next to a base or in
-# a region where one of its side holds land, less in the rest of a region it
-# reaches, less again beyond that, and 0 where its own side stands already.
-# Scope: the enemy, saved as te_aw_e.
+# How well scope:te_aw_a reaches each state of an enemy (te_aw_rate_reach), and 0 where its
+# own side stands already. Its side is marked first. Scope: the enemy, saved as te_aw_e.
 te_aw_mark_reach = {
 	every_scope_state = {
 		set_variable = { name = te_aw_rng value = 0 days = 20 }
 		if = {
-			limit = {
-				te_aw_state_taken = no
-				te_aw_near = yes
-			}
-			set_variable = { name = te_aw_rng value = 1 days = 20 }
+			limit = { te_aw_state_taken = no }
+			te_aw_rate_reach = { NAME = te_aw_rng DAYS = 20 }
 		}
 	}
-	every_scope_state = {
+}
+
+# 1 in a strategic region with a base, beside a base's state or across a sea from it; less in
+# the rest of a region reached so; less again beyond that. Writes nothing while there is no
+# base to fly from. The Map Room's Bomber Range asks this too (te_jmap_store_bomber_range).
+# Scope: state; scope:te_aw_a, its side marked.
+te_aw_rate_reach = {
+	if = {
 		limit = {
-			te_aw_reach_here = 0
-			te_aw_state_taken = no
+			scope:te_aw_a = { has_variable = te_aw_flies }
+			te_aw_near = yes
 		}
-		if = {
-			limit = {
-				region = {
-					any_scope_state = {
-						owner = scope:te_aw_e
-						te_aw_reach_here = 1
-					}
-				}
-			}
-			set_variable = { name = te_aw_rng value = te_aw_region_share days = 20 }
+		set_variable = { name = $NAME$ value = 1 days = $DAYS$ }
+	}
+	else_if = {
+		limit = {
+			scope:te_aw_a = { has_variable = te_aw_flies }
+			region = { is_in_list = te_aw_next_regions }
 		}
-		else = {
-			set_variable = { name = te_aw_rng value = scope:te_aw_a.te_aw_far_share days = 20 }
-		}
+		set_variable = { name = $NAME$ value = scope:te_aw_a.te_aw_next_share days = $DAYS$ }
+	}
+	else_if = {
+		limit = { scope:te_aw_a = { has_variable = te_aw_flies } }
+		set_variable = { name = $NAME$ value = scope:te_aw_a.te_aw_far_share days = $DAYS$ }
 	}
 }
 
@@ -1555,6 +1581,7 @@ te_aw_end = {
 	remove_variable = te_aw_multirole
 	remove_variable = te_aw_retraining
 	remove_variable = te_aw_far_fuel
+	remove_variable = te_aw_flies
 	remove_variable = te_aw_m_aeroplanes
 	remove_variable = te_aw_m_ammunition
 	remove_variable = te_aw_m_radios

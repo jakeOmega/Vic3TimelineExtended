@@ -375,6 +375,11 @@ te_jmap_note_viewer = {
 		limit = { global_var:te_jmap_sel ?= 90 } # false when unset: the map buttons' tooltips walk this writing nothing
 		root = { te_jmap_store_reach = yes }
 	}
+	# And so is Bomber Range (116).
+	if = {
+		limit = { global_var:te_jmap_sel ?= 116 }
+		root = { te_jmap_store_bomber_range = yes }
+	}
 }
 
 # The Nuclear Reach map's figures (90; te_journal_map_triggers.txt): what the viewer's nuclear weapons reach, by the
@@ -1620,3 +1625,85 @@ te_jmap_lf_monthly = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# Bomber Range (116, 2026-12-28)
+# ---------------------------------------------------------------------------
+# How much of its damage a raid from the viewer's side would do in every state of the world, at peace as at war: the air
+# war's own rule (te_aw_mark_side, te_aw_rate_reach: te_air_war_effects.txt), asked for each state instead of an enemy's.
+# From te_jmap_note_viewer while the map is the pick, so at the pick, at an option and each month. All of it is timed, so
+# it goes by itself once another map is picked. On a state: te_jmap_aw_rng, the share, and te_jmap_aw_base, a base our side
+# flies from. On the viewer: te_jmap_aw_flies, that there is one. Viewer scope (country).
+te_jmap_store_bomber_range = {
+	# The click-only marker, as te_jmap_store_reach's.
+	set_variable = te_jmap_aw_running
+	if = {
+		limit = {
+			has_variable = te_jmap_aw_running
+			te_air_war_on = yes
+		}
+		save_scope_as = te_aw_a
+		if = {
+			limit = { has_variable = te_jmap_aw_flies }
+			remove_variable = te_jmap_aw_flies
+		}
+		every_state = {
+			if = {
+				limit = { has_variable = te_jmap_aw_rng }
+				remove_variable = te_jmap_aw_rng
+			}
+			if = {
+				limit = { has_variable = te_jmap_aw_base }
+				remove_variable = te_jmap_aw_base
+			}
+		}
+		te_aw_mark_side = yes
+		if = {
+			limit = { has_variable = te_aw_flies }
+			set_variable = { name = te_jmap_aw_flies value = 1 days = 62 }
+			te_jmap_mark_air_bases = yes
+			every_cobelligerent_in_war = { te_jmap_mark_air_bases = yes }
+			every_state = { te_aw_rate_reach = { NAME = te_jmap_aw_rng DAYS = 62 } }
+		}
+	}
+	if = {
+		limit = { has_variable = te_jmap_aw_running }
+		remove_variable = te_jmap_aw_running
+	}
+}
+# Scope: a country on the viewer's side.
+te_jmap_mark_air_bases = {
+	every_scope_state = {
+		limit = { te_aw_can_launch = yes }
+		set_variable = { name = te_jmap_aw_base value = 1 days = 62 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# One organization (119, 2026-12-28)
+# ---------------------------------------------------------------------------
+# The organization on the page becomes the map's (te_jmap_io_choose_sgui; scope:te_io_o). Global te_jmap_io_org, one for every
+# player in a multiplayer game, as the pick is. The container also lists itself (te_jmap_io_self), because the Map Room's
+# page can print an organization's name only as a list's item. The paint reads the rest live. Country scope.
+te_jmap_io_choose = {
+	te_jmap_io_unmark = yes
+	set_global_variable = { name = te_jmap_io_org value = scope:te_io_o }
+	scope:te_io_o = {
+		add_to_variable_list = { name = te_jmap_io_self target = scope:te_io_o }
+	}
+}
+te_jmap_io_unmark = {
+	global_var:te_jmap_io_org ?= {
+		if = {
+			limit = { has_variable_list = te_jmap_io_self }
+			clear_variable_list = te_jmap_io_self
+		}
+	}
+}
+# scope:te_io_o is about to end. No other scope.
+te_jmap_io_drop = {
+	if = {
+		limit = { global_var:te_jmap_io_org ?= scope:te_io_o }
+		te_jmap_io_unmark = yes
+		remove_global_variable = te_jmap_io_org
+	}
+}

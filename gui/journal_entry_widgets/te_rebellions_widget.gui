@@ -287,10 +287,15 @@ types te_reb_widget_types
 		ignoreinvisible = yes
 		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_gar_all_need'), '(CFixedPoint)0' )]"
 
-		te_ct_heading = {
-			blockoverride "heading_text" {
-				text = "concept_te_reb_garrison"
+		widget = {
+			size = { 480 41 }
+
+			te_ct_heading = {
+				blockoverride "heading_text" {
+					text = "concept_te_reb_garrison"
+				}
 			}
+			te_jmap_gar_map_button = {}
 		}
 		flowcontainer = {
 			direction = vertical

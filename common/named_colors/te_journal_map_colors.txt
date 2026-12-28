@@ -507,4 +507,30 @@ colors = {
 	te_jmap_ins_low = hsv360 { 275 16 97 }
 	te_jmap_ins_high = hsv360 { 275 76 42 }
 	te_jmap_ins_arms = hsv360 { 40 96 92 }
+
+	# je_te_map_room: Bomber Range (2026-12-28), each state by the share of its damage a raid would do, pale to deep
+	# orange; the viewer's own te_jmap_reach_you, a state out of range te_jmap_none. An Air Base striped dark blue.
+	te_jmap_aw_rng_low = hsv360 { 34 24 97 }
+	te_jmap_aw_rng_high = hsv360 { 20 90 64 }
+	te_jmap_aw_base = hsv360 { 230 62 22 }
+
+	# je_te_map_room and je_te_rebellions: Rebellions (2026-12-28), each rebelling state by its Ground Held, pale khaki to
+	# dark brown-red; any other te_jmap_none. One helped from abroad striped blue.
+	te_jmap_reb_low = hsv360 { 50 42 92 }
+	te_jmap_reb_high = hsv360 { 12 82 34 }
+	te_jmap_reb_help = hsv360 { 206 76 80 }
+
+	# je_te_map_room: Garrisons (2026-12-28), each state that needs one from none of it (red) through half (cream) to all
+	# (blue); a garrison nobody asked for green; any other te_jmap_none.
+	te_jmap_gar_low = hsv360 { 2 78 60 }
+	te_jmap_gar_mid = hsv360 { 48 18 97 }
+	te_jmap_gar_high = hsv360 { 212 70 50 }
+	te_jmap_gar_extra = hsv360 { 125 28 76 }
+
+	# je_te_map_room: Organizations (2026-12-28), the chosen one's members deep green, the subjects that came in with a
+	# member pale green, the country it acts against red; any other te_jmap_none. The country a motion is about striped amber.
+	te_jmap_io_in = hsv360 { 160 66 46 }
+	te_jmap_io_subject = hsv360 { 152 30 78 }
+	te_jmap_io_against = hsv360 { 356 78 62 }
+	te_jmap_io_vote = hsv360 { 42 94 94 }
 }

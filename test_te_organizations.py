@@ -101,7 +101,7 @@ class SwitchTest(unittest.TestCase):
         self.assertRegex(alert, r"valid = \{\s*te_io_on = yes")
 
     def test_nothing_outside_calls_the_system(self):
-        """The civil war hook alone, which asks the switch itself."""
+        """The civil war hook alone, which asks the switch itself, and the Map Room, which only reads it."""
         calls = set()
         for folder in ("common", "events"):
             for path in (ROOT / folder).rglob("*.txt"):
@@ -112,6 +112,9 @@ class SwitchTest(unittest.TestCase):
                     calls |= {(path.name, x) for x in re.findall(r"\b(te_io_\w+) = yes", re.sub(r"#[^\n]*", "", text))}
         self.assertEqual({c for c in calls if c[0] != "te_nation_generated_effects.txt"},
                          {("te_civil_war_on_actions.txt", "te_io_repair_after_civil_war"),
+                          ("te_journal_map_picks_generated.txt", "te_io_on"),
+                          ("te_journal_map_sguis.txt", "te_io_on"),
+                          ("te_journal_map_values.txt", "te_io_on"),
                           ("te_system_alerts.txt", "te_io_on")})
 
 

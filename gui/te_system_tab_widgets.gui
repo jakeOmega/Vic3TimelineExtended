@@ -1490,6 +1490,7 @@ types te_system_tab_widgets
 		parentanchor = hcenter
 		size = { 520 29 }
 
+		block "map_button" {}
 		te_help_button = {
 			block "help_onclick" {}
 		}
