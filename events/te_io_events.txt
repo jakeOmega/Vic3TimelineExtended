@@ -49,6 +49,7 @@ te_io_events.1 = {
 		trigger = {
 			scope:te_io_o ?= { has_tag = te_io_org }
 			influence >= te_io_price
+			te_io_unbound = yes
 			NOT = { has_variable = te_io_jn }
 		}
 		if = {

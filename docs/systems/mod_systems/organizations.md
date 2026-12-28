@@ -37,12 +37,18 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_3` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one charter
-  level serves all. An AI country counts another seat that shares any of its purposes against it, and a
-  founder may sit in none that does. About 30% of the AI's pacts and markets are a council too.
+  level serves all. About 30% of the AI's pacts and markets are a council too.
 - **Strength** (`te_io_power_1` to `te_io_power_3`) is the charter's level, 1 to 3. Trade multiplies it by share / (share + 0.1) of world GDP,
   consultation by members / (members + 6).
-- **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one for defense adds obligations
-  and no bonus.
+- **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one adds a price and
+  duties, and a bonus only where it is the better one.
+- **Several of one purpose** (the owner, 2026-12-28). A country may sit in as many as the rules of both sides allow (rule 10). A new
+  seat costs half as much again for each other seat that shares a purpose (`te_io_doubles`). Once taken, all of them share the
+  rise, a quarter each for every other one (`te_io_crowding`), which comes to the same sum for seats of one price: the engine
+  keeps no order of joining, and this way nobody gains by leaving and coming back. A start's fixed price (`te_io_sp`) never rises. Every duty
+  holds: each defense calls, and each refusal costs. The AI takes 40 off its wish for each other seat of a purpose
+  (`te_io_why_other`), unless this one's bonus is the better (`te_io_outdone`) or a member here stands against a rival of its that no
+  member there does (`te_io_leaves_bare`). It founds none for a purpose it already has a seat for (`te_io_free_for`).
 - **A seat's price** (`te_io_price`) is doubled for a major power and four times for a great one (the owner, 2026-12-28: the
   top power makes about 12,000 influence in 1953, so 200 was nothing to it). It grows with what makes the seat worth more:
   members to defend, a deeper common market, a bigger council. That is the soft cap on size.
@@ -67,10 +73,10 @@ a bonus.
 
 ## Rules
 
-The founder picks nine rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_9`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_9`,
+The founder picks ten rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
+An organization holds them as `te_io_u_1` to `te_io_u_10`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_10`,
 and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
-gets the defaults, which are what it always did (`te_io_rules_fill`).
+gets the defaults (`te_io_rules_fill`).
 
 | Rule | Choices |
 |---|---|
@@ -83,6 +89,7 @@ gets the defaults, which are what it always did (`te_io_rules_fill`).
 | 7 Leaving | Free, **10 relations with each member**, 5 infamy too |
 | 8 Who proposes | **Any member**, the one with the most prestige |
 | 9 Subjects | None, **those with their own foreign policy** (dominions, protectorates, tributaries), any, any and a member's come in with it |
+| 10 Other memberships | **Allowed**, no other for defense (**the default for one that has defense among its purposes**), none for any purpose of its own |
 
 - **What a rule does to who wants in** is one part of the stance (`te_io_st_terms`), 0 under the defaults. Weight counts most: a
   country with next to no say loses 40, one with more than an even share gains up to 10 (`te_io_say`).
@@ -95,6 +102,10 @@ gets the defaults, which are what it always did (`te_io_rules_fill`).
   in `te_io_sn`, not in `te_io_n`, so an empire makes a defense no dearer and a council no stronger. `te_io_bring` seats them whenever the
   members are counted, `te_io_seat_empty` takes them out with the overlord, and one that is freed keeps its seat with a vote. Being members,
   they are defended. Ask `te_io_may_sit` who may sit, not `te_io_can_act`, wherever there is an organization.
+- **Other memberships** (rule 10) bind both ways: two organizations clash (`te_io_clashes`) if they share a purpose and either wants to be the
+  only one for it. It is asked only of whoever comes in (`te_io_unbound`: applying, founding, an invitation, a carried motion, a
+  subject with its overlord), never of a member, so a save's or a start's overlaps stand and a change of rule puts nobody out.
+  `te_io_join` doesn't ask, so a start seats whom it likes.
 - **Votes for each vote against** are kept as `te_io_mx` with the motion (`te_io_mul_for`): 1, 2 or 1,000 for "every member".
 - **The later calls** (rule 4). A play's demands can't be read the day it opens, so `te_io_events.6` asks again a day later, and
   the month's pulse after that, while the war lasts. Each organization calls once an attack (`te_io_pc`). Home soil is an
@@ -249,12 +260,13 @@ te_io_join = yes	# and so on for each member but the founder
 te_io_activate = yes	# last: it writes the founding members down and opens the organization
 ```
 
-- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_9` on it beside the rest, for example
+- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_10` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
 - **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a
   motion that a player moves and the members carry, and a player's own wish. Who leaves and returns is held no more. A
   revolution's winner takes the old government's place in both lists.
-- **When the year comes** the usual rules apply at once, so a country in three councils starts to look for the way out.
+- **When the year comes** the usual rules apply at once, so a country in three councils starts to look for the way out of
+  those whose bonus isn't the best.
 - **A government the UN doesn't recognize may sit** (`te_io_can_act`), so the African Union can have the Sahrawi Republic.
 - **The announcement** goes to players outside it, and not on the campaign's first day. A member is never asked to join.
 - **Regional unions:** `te_io_union_ripe` reads the founding year too, and says no while `te_ai_may_count_bloc_years` does.

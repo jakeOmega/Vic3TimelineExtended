@@ -276,7 +276,7 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(re.findall(r"^te_io_\w+ = \{", SGUIS, re.M)))
 
 
-RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4}
+RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3}
 
 
 class PurposesTest(unittest.TestCase):
@@ -371,7 +371,7 @@ class NamesTest(unittest.TestCase):
 
 
 class RulesTest(unittest.TestCase):
-    """The nine rules of an organization, te_io_u_1 to te_io_u_9."""
+    """The ten rules of an organization, te_io_u_1 to te_io_u_10."""
 
     def test_every_option_is_named_and_told(self):
         for n, count in RULES.items():
@@ -385,7 +385,7 @@ class RulesTest(unittest.TestCase):
     def test_an_organization_without_rules_gets_all_of_them(self):
         """A start date's, and one of a save from before the rules."""
         self.assertIn("te_io_rules_usual = yes", block(EFFECTS, "te_io_rules_fill"))
-        fill = {int(n): int(d) for n, d in re.findall(r"N = (\d) D = (\d)", block(EFFECTS, "te_io_rules_usual"))}
+        fill = {int(n): int(d) for n, d in re.findall(r"N = (\d+) D = (\d)", block(EFFECTS, "te_io_rules_usual") + block(EFFECTS, "te_io_rules_late"))}
         self.assertEqual(set(fill), set(RULES))
         for n, d in fill.items():
             self.assertLessEqual(d, RULES[n])
@@ -445,6 +445,31 @@ class CountryListTest(unittest.TestCase):
     def test_one_that_ends_is_off_every_list_first(self):
         gone = block(EFFECTS, "te_io_dissolve")
         self.assertLess(gone.index("remove_list_variable = { name = te_io_in"), gone.index("destroy_container = yes"))
+
+
+class SeveralOfOnePurposeTest(unittest.TestCase):
+    """A country may sit in several for one purpose, at a price (the owner, 2026-12-28)."""
+
+    def test_two_seats_share_what_the_second_was_quoted(self):
+        rates = [float(x) for x in re.findall(r"multiply = ([\d.]+)", block(VALUES, "te_io_crowding"))]
+        self.assertEqual(rates, [0.25, 0.5])
+        self.assertEqual(2 * (1 + rates[0]), 1 + (1 + rates[1]))
+
+    def test_defense_alone_is_exclusive_by_default(self):
+        late = " ".join(block(EFFECTS, "te_io_rules_late").split())
+        self.assertIn("if = { limit = { te_io_does = { K = 1 } } te_io_rule_fill = { N = 10 D = 2 } } "
+                      "else = { te_io_rule_fill = { N = 10 D = 1 } }", late)
+        self.assertIn("te_io_rules_late = yes", block(EFFECTS, "te_io_prune"))
+
+    def test_every_way_in_asks_and_no_way_out_does(self):
+        for name in ("te_io_bring", "te_io_activate", "te_io_ask_in", "te_io_motion_close"):
+            self.assertIn("te_io_unbound", block(EFFECTS, name), name)
+        self.assertEqual(SGUIS.count("te_io_unbound = yes"), 2)
+        self.assertIn("te_io_unbound = yes", EVENTS)
+        # A start seats whom it likes, and a member that sits in both stays.
+        for name in ("te_io_join", "te_io_prune", "te_io_org_month"):
+            self.assertNotIn("te_io_unbound", block(EFFECTS, name), name)
+        self.assertIn("NOT = { te_io_is_member = yes }", block(VALUES, "te_io_why_clash"))
 
 
 class SubjectsTest(unittest.TestCase):
@@ -596,7 +621,7 @@ class EmbargoTest(unittest.TestCase):
         apply = block(block(SGUIS, "te_io_act_sgui"), "is_valid").split("limit = { scope:op = 3 }")[1].split("trigger_else")[0]
         self.assertIn("te_io_embargoed = no", apply)
         lapse = block(EFFECTS, "te_io_motion_close").split("te_io_carried = yes")[0]
-        self.assertIn("scope:te_io_c = { te_io_embargoed = yes }", lapse)
+        self.assertIn("scope:te_io_c = { OR = { te_io_embargoed = yes te_io_unbound = no } }", " ".join(lapse.split()))
 
     def test_no_relations_outweigh_one(self):
         against = " ".join(block(VALUES, "te_io_why_embargo").split())
@@ -718,7 +743,7 @@ class StartDateOrganizationsTest(unittest.TestCase):
 
     def test_a_price_of_its_own_is_the_same_for_all(self):
         price = " ".join(block(VALUES, "te_io_price").split())
-        self.assertTrue(price.endswith("multiply = 2 } round = yes if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
+        self.assertTrue(price.endswith("multiply = 2 } multiply = te_io_crowding round = yes if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
                                        "value = scope:te_io_o.var:te_io_sp }"), price)
 
     def test_readiness_comes_before_the_limits(self):
