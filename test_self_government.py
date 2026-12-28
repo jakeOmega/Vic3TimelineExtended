@@ -64,8 +64,11 @@ class Hooks(unittest.TestCase):
 
     def test_the_bar_and_the_panel_read_the_same_exemption(self):
         values = _read("common/script_values/colonial_empire_values.txt")
-        # the AI's count, the bar's weight by people, the panel's row
-        self.assertEqual(values.count("colonial_state_low_acceptance_weighs = yes"), 3)
+        # the AI's count; the bar's weight by people and the panel's row
+        self.assertEqual(values.count("colonial_state_low_acceptance_weighs = yes"), 1)
+        self.assertEqual(values.count("colonial_state_acceptance_weighs = yes"), 2)
+        for name in ("colonial_state_low_acceptance_weighs", "colonial_state_acceptance_weighs"):
+            self.assertIn("te_sg_state_has_ministers = no", _block(CE_TRIGGERS, name), name)
         self.assertNotIn("colonial_state_low_acceptance_colony = yes", values)
 
     def test_no_secured_empire_while_a_promise_is_open(self):

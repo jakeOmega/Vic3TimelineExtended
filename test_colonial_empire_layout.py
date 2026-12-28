@@ -1343,12 +1343,12 @@ class AcceptanceByStateTest(unittest.TestCase):
 
     def test_the_rows_add_up_to_the_bars_term(self):
         """The bar counts states by two triggers; each row's figure reads the
-        same two triggers and the same two constants. A low-acceptance colony
-        weighs by its severely unaccepted people (owner, 2026-12-28)."""
+        same two triggers and the same two constants. A colony weighs by its
+        unaccepted people, each by how far below 40 (owner, 2026-12-28)."""
         term = _block(self.values, "colonial_territory_disp_weight_acceptance")
         by_people = r"\{\s*value = colonial_state_low_acceptance_weight\s*multiply = colonial_low_acceptance_per_colony\s*\}"
         for trig, const, added, count, leaf in (
-                ("colonial_state_low_acceptance_weighs", "colonial_low_acceptance_per_colony", by_people,
+                ("colonial_state_acceptance_weighs", "colonial_low_acceptance_per_colony", by_people,
                  "colonial_low_acceptance_weight", "colonial_stability_term_low_acceptance"),
                 ("colonial_state_high_acceptance", "colonial_high_acceptance_per_state", "colonial_high_acceptance_per_state",
                  "colonial_high_acceptance_count", "colonial_stability_term_high_acceptance")):
@@ -1359,7 +1359,11 @@ class AcceptanceByStateTest(unittest.TestCase):
                 self.assertIn(f"multiply = {const}", _block(self.values, leaf))
         self.assertIn("add = colonial_state_low_acceptance_weight", _block(self.values, "colonial_low_acceptance_weight"))
         one = " ".join(_block(self.values, "colonial_state_low_acceptance_weight").split())
-        self.assertIn("value = colonial_acceptance_severe_people divide = colonial_low_acceptance_full_people max = 1", one)
+        self.assertIn("value = colonial_acceptance_weighted_people divide = { value = colonial_acceptance_unaccepted_people "
+                      "min = colonial_low_acceptance_full_people }", one)
+        people = " ".join(_block(self.values, "colonial_acceptance_weighted_people").split())
+        self.assertIn("limit = { pop_acceptance < acceptance_status_3 } add = { value = acceptance_status_3 subtract = pop_acceptance "
+                      "divide = acceptance_status_3 max = 1 multiply = total_size }", people)
         self.assertIn("value = colonial_territory_disp_weight_acceptance", self.mark)
 
     def test_the_list_is_rebuilt_for_players_least_accepted_first(self):

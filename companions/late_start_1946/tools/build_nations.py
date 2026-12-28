@@ -288,6 +288,11 @@ def render(group: str) -> str:
                 # to any country without this variable, vanilla's for a side in the Russian Civil War. Gone again right
                 # after: a revolution during the game still gets the event. te_late_start_settled_revolutions does the rest
                 lines += ["\t\tset_variable = rcw_russian_faction", line, "\t\tremove_variable = rcw_russian_faction"]
+            elif law in ("law_presidential_republic", "law_parliamentary_republic", "law_corporate_state"):
+                # Every country holds a monarchy as the game loads, so the law reads as a king's fall and opens Stamp Out
+                # Monarchism (je_abolish_monarchy) in any country without this variable. Gone again right after: a king who
+                # falls during the game still gets the entry
+                lines += ["\t\tset_variable = monarchy_stamped_out_var", line, "\t\tremove_variable = monarchy_stamped_out_var"]
             else:
                 lines.append(line)
         if row["election"]:

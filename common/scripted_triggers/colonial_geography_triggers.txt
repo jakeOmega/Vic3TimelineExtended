@@ -207,11 +207,30 @@ ce_fill_homeland_strait = {
 # The fill works it out once a pass for each state of ours the land rings left,
 # homelands included (ce_fill_set_tier, ce_fill_tier), not once a ring. Traditions are not read:
 # few cultures have one, and the shared ones span unrelated peoples.
+# Where a people at home there (the state is its homeland) is over the share,
+# only such peoples count (ce_culture_counts_for_closeness, 2026-12-28): in the
+# 1946 start's test game West African migrants passed a tenth of Corsica by
+# 1950, which cut the island off from France, and it left as a colony in 1960.
 # Scope: culture; scope:ce_fill_country is the country filling.
 ce_culture_close_to_fill_country = {
 	OR = {
 		shares_heritage_trait_with_any_primary_culture = scope:ce_fill_country
 		shares_language_trait_with_any_primary_culture = scope:ce_fill_country
+	}
+}
+
+# Does this culture count for the closeness of the state it is read from? Over
+# the share, and at home there wherever any people over the share is
+# (ce_fill_natives, which the fill sets on the state for the pass). Scope: a
+# culture of any_scope_culture on the state, which is prev.
+ce_culture_counts_for_closeness = {
+	save_temporary_scope_as = ce_tier_culture
+	prev = {
+		culture_percent_state = { target = scope:ce_tier_culture value > colonial_state_indigenous_min_share }
+		OR = {
+			NOT = { has_variable = ce_fill_natives }
+			state_region = { is_homeland = scope:ce_tier_culture }
+		}
 	}
 }
 

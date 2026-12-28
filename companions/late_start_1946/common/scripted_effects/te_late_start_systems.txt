@@ -280,6 +280,24 @@ te_late_start_settled_revolutions = {
 	}
 }
 
+# No scope, as the campaign opens. No republic of 1946 has a king to stamp out: history marks each one around its law
+# (build_nations.py), or the law would open Stamp Out Monarchism there.
+te_late_start_no_old_kings = {
+	if = {
+		limit = {
+			any_country = { has_journal_entry = je_abolish_monarchy }
+		}
+		every_country = {
+			limit = { has_journal_entry = je_abolish_monarchy }
+			debug_log = "TE_LATE_START old_king [THIS.GetCountry.GetTagName]"
+		}
+		debug_log = "TE_SELF_CHECK BROKEN late_start_no_old_kings (the countries in the TE_LATE_START old_king lines above opened with Stamp Out Monarchism: the mark history sets around their republic's law came too late or doesn't hold it back)"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK late_start_no_old_kings"
+	}
+}
+
 te_late_start_settled_revolution = {
 	if = {
 		limit = {
