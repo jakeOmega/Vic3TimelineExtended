@@ -73,3 +73,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 13. Under "And a Vote", a member that stayed out comes up for expulsion once the motion before it is settled.
 14. An organization with two purposes: a member's influence cost is the sum of both prices and it holds both `te_io_mod_*`
     modifiers, at the strength the page shows for each.
+15. Names built from parts, above all with "Our Capital" and "Our Culture": the same in the list, on the page and in a notice, and
+    unchanged once the founder's capital has moved.

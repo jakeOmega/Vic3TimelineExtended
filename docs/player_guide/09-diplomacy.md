@@ -760,6 +760,11 @@ much less willing to join, and so is one facing a high price for staying out or
 leaving. An organization for your part of the world that answers only once home
 soil is occupied doesn't answer for a member's distant colonies.
 
+**Name and emblem.** The page suggests a name. To build your own, pick a form (the
+buttons show the name each gives), a body such as Union or League, and a place:
+your country, capital, continent, culture or the world. Then pick one of sixteen
+emblems.
+
 **Votes.** One motion stands at a time, for up to three months, and an alert
 tells you when your vote is awaited. Admitting a country and loosening the
 charter need more votes for than against. Deepening the charter, expelling a
