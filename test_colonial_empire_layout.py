@@ -1359,7 +1359,8 @@ class AcceptanceByStateTest(unittest.TestCase):
                 self.assertIn(f"multiply = {const}", _block(self.values, leaf))
         self.assertIn("add = colonial_state_low_acceptance_weight", _block(self.values, "colonial_low_acceptance_weight"))
         one = " ".join(_block(self.values, "colonial_state_low_acceptance_weight").split())
-        self.assertIn("value = colonial_acceptance_weighted_people divide = colonial_low_acceptance_full_people max = 1", one)
+        self.assertIn("value = colonial_acceptance_weighted_people divide = { value = colonial_acceptance_unaccepted_people "
+                      "min = colonial_low_acceptance_full_people }", one)
         people = " ".join(_block(self.values, "colonial_acceptance_weighted_people").split())
         self.assertIn("limit = { pop_acceptance < acceptance_status_3 } add = { value = acceptance_status_3 subtract = pop_acceptance "
                       "divide = acceptance_status_3 max = 1 multiply = total_size }", people)

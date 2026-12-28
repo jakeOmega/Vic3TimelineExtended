@@ -213,15 +213,16 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | World campaigns | Countries that spend Soft Power on a World Campaign against colonialism drain every empire alike, and those that defend it add to it, at most 0.75 a month either way (see [Soft Power](11-influence.md#soft-power)). |
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
-| Colonial Acceptance | Up to −0.4 for each colony, by how many severely unaccepted people it has (the full −0.4 from a million up), +0.5 for each overseas state where everyone is well accepted. |
+| Colonial Acceptance | Up to −0.1 for each colony, by how many of its people are accepted below 40 (counting up to a million) and how far below: the full −0.1 at 0, half of it at 20. +0.5 for each overseas state where everyone is well accepted. |
 | Monthly limit | What the ±1 cap removed, if anything. |
 
 Under the rows, Acceptance by State shows which states make up the Colonial
 Acceptance row: how many lower stability and how many raise it, then a row for
 each with its least accepted people, their acceptance and its effect a month.
 The least accepted come first, and Show More lists those past the first eight.
-A colony lowers stability by how many of its people are accepted below 20; hover
-the row for the number. One with only a few thousand of them isn't listed. An overseas state raises it once
+A colony lowers stability by how many of its people are accepted below 40, and
+how far below; hover the row for the number. One where this comes to almost
+nothing isn't listed. An overseas state raises it once
 everyone there is accepted at 60 or more. States between the two aren't listed.
 
 Colonial Exploitation and Colonial Resettlement raise the bar; No Colonial

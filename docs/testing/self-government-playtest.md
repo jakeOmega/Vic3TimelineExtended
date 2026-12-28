@@ -8,7 +8,7 @@ The system is off (`te_sg_on`, `common/scripted_triggers/te_self_government_trig
 |---|---|---|
 | How many territories each empire promised, and when | the liberal empires have promised nearly all within ten years | `te_sg_ai_pressed`, `te_sg_ai_interval` |
 | When they left | mostly 10 years after the promise; no empire gone within two years | `te_sg_ai_month`'s lengths |
-| Britain's and France's stability bar | falls or holds, with no wave of declarations while promises run | the exemption in `colonial_state_low_acceptance_weighs` |
+| Britain's and France's stability bar | falls or holds, with no wave of declarations while promises run | the exemption in `colonial_state_acceptance_weighs` |
 | Illiberal empires | no `TE_SG` line; wars and collapses as before | `te_sg_ai_takes_road` |
 | `TE_SG broken` | rare | the AI's weights in `te_self_government.2` |
 | Rebellions, with `te_reb_on` too | fewer in promised lands, not none | `te_sg_calm_step` and `te_sg_promised_modifier`, one figure in two places |

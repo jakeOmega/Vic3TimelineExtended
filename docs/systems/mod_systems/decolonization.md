@@ -124,7 +124,7 @@ A promise of independence in 5, 10 or 15 years, to a territory or a colonial sub
 - **Files:** `te_self_government_*` in triggers, effects, values, static modifiers and on-actions; `events/te_self_government_events.txt` (`.1` the promise, `.2` the day). Tests: `test_self_government.py`.
 - **Record:** the months left are on the seat (the promised state) or the subject; each state that leaves with it names the seat and the empire (`te_sg_seat`, `te_sg_by`), so land that changes hands isn't its new owner's promise. The effects file's header lists every variable. `te_sg_month` counts down, clears states whose seat is gone, and opens at most one `.2` a month.
 - **Ways in:** `.402.g` and `.403.e` for the player; `te_sg_ai_month` for an AI that takes the road (`te_sg_ai_takes_road`: liberal, its entry running, not a player's subject), for which the three release buttons weigh 0. It starts under pressure (`te_sg_ai_pressed`) and, once it has begun, goes on without any at a third of the pace. With the bar under 40 it uses a UN trusteeship, or a five-year road where it can't. It promises outposts nothing (`te_sg_is_outpost`: one province of a region that another country nearly fills, such as Gibraltar or Hong Kong).
-- **While promised:** passed over by `decol_iw_can_declare`, `decol_wave_candidate`, the picks of `.1`, `.3`, `.9` and `.13`, and the AI's review; no home rule (`.402.e`). In its last five years, or all of a UN trusteeship, it leaves `colonial_low_acceptance_count` (`colonial_state_low_acceptance_weighs`, which the panel's row reads too). Its people's movement carries `te_sg_promised_modifier` (−0.1), which Private Actors' Mobilization leaves out as it does a rebellion's part (`te_sg_act_now`).
+- **While promised:** passed over by `decol_iw_can_declare`, `decol_wave_candidate`, the picks of `.1`, `.3`, `.9` and `.13`, and the AI's review; no home rule (`.402.e`). In its last five years, or all of a UN trusteeship, it leaves the bar's acceptance term and the panel's row (`colonial_state_acceptance_weighs`) and `colonial_low_acceptance_count` (`colonial_state_low_acceptance_weighs`). Its people's movement carries `te_sg_promised_modifier` (−0.1), which Private Actors' Mobilization leaves out as it does a rebellion's part (`te_sg_act_now`).
 - **On the empire:** the months at 100 stand still, the bar doesn't fall once every territory is promised (`colonial_empire_holds_no_territory`), and the UN's colonial pressure is multiplied by `te_sg_un_share`.
 - **A revolution's winner** takes the promises over (`te_sg_after_civil_war`).
 
@@ -359,7 +359,7 @@ To retune a term, change only its leaf (or the named constant it multiplies by).
 | `_garrison` | policies | Garrison level ≥ 1 | `modifier:country_colonial_garrison_effectiveness_add` × level ÷ 3 | `colonial_garrison_aggregate_tt` |
 | `_assim` | policies | Assimilation level ≥ 1 | `modifier:country_colonial_assim_effectiveness_add` × level ÷ 3 | `colonial_assim_aggregate_tt` |
 | `_invest` | policies | Investment level ≥ 1 | `modifier:country_colonial_invest_effectiveness_add` × level ÷ 3 | `colonial_invest_aggregate_tt` |
-| `_low_acceptance` | acceptance | low-acceptance colonies > 0 (`colonial_state_low_acceptance_colony`) | `colonial_low_acceptance_weight` × `colonial_low_acceptance_per_colony` (**-0.4**); each colony weighs its severely unaccepted people ÷ `colonial_low_acceptance_full_people` (**1,000,000**), at most 1 | `colonial_low_acceptance_tt` |
+| `_low_acceptance` | acceptance | colonies whose own ministers don't govern them (`colonial_state_acceptance_weighs`); 0 where nobody is below 40 | `colonial_low_acceptance_weight` × `colonial_low_acceptance_per_colony` (**-0.1**); each colony weighs its people accepted below 40 ÷ `colonial_low_acceptance_full_people` (**1,000,000**), at most 1, × how far below 40 they are on average, as a share of 40 | `colonial_low_acceptance_tt` |
 | `_high_acceptance` | acceptance | high-acceptance colonies > 0 (`colonial_state_high_acceptance`) | count × `colonial_high_acceptance_per_state` (**+0.5**) | `colonial_high_acceptance_tt` |
 | `_war` | domestic | at war | **-0.5** | `colonial_war_penalty_tt` |
 | `_independence_war` | domestic | a war of independence on record (§ Wars of Independence) | wars × `decol_iw_bar_drain_per_war` (**-0.5**), each conceded one at `decol_iw_bar_drain_per_war_in_talks` (**-0.25**) instead | `colonial_independence_war_penalty_tt` |
@@ -378,16 +378,34 @@ The numbers were set against 1946, with the model (`decol_pacing_sim.py --share`
 
 | Empire (1836 start, programmes +0.5 and the rest +0.15 a month) | Territories | Kept after 10 / 20 / 30 / 40 years |
 |---|---|---|
-| The first country, 17 severely unaccepted | 28 | 21 / 19 / 19 / 19 |
-| The same, condemned (the rest at -0.4) | 28 | 15 / 14 / 14 / 14 |
-| 60% of the first's prestige | 28 | 10 / 8 / 8 / 8 |
-| 35% | 15 | 3 / 2 / 1 / 1 |
+| The first country, 17 unaccepted at a weight of 0.45 | 28 | 28 / 28 / 28 / 28 |
+| The same, condemned (the rest at -0.4) | 28 | 28 / 28 / 28 / 28 |
+| The first country, 40 unaccepted at 0.6 (Britain's of 1952) | 44 | 44 / 44 / 44 / 44 |
+| The same, condemned | 44 | 43 / 33 / 30 / 30 |
+| 60% of the first's prestige, 17 at 0.45 | 28 | 28 / 28 / 28 / 28 |
+| The same, condemned | 28 | 27 / 19 / 7 / 7 |
+| 60%, 40 at 0.6 | 44 | 23 / 13 / 13 / 13 |
+| 35%, 40 at 0.6 | 44 | 23 / 9 / 3 / 2 |
+| 35%, 9 at 0.45 | 15 | 14 / 3 / 3 / 2 |
 | 5%, seven territories | 7 | 1 / 0 / 0 / 0 |
 | 5%, nine territories | 9 | 2 / 0 / 0 / 0 |
 
+The weight is `colonial_state_low_acceptance_weight`'s, below; the table was run again with it on 2026-12-28.
+
 The model leaves out the AI's Planned Full Decolonization, which three condemning great powers or three badly unaccepted colonies can still bring.
 
-**Acceptance counts people (same change).** A colony took -0.4 for a single severely unaccepted pop, so a few thousand people in Ryukyu cost the United States what millions in India cost Britain. Now it takes the whole -0.4 from a million of them and in proportion below. `colonial_low_acceptance_count`, the plain count, still feeds the AI weights and events.
+**Acceptance counts people, by degree (2026-12-28).** Until that day a colony took -0.4 for a single severely unaccepted pop, so a few thousand people in Ryukyu cost the United States what millions in India cost Britain. It then took the whole -0.4 from a million people below 20 and in proportion below. The 1946 start's test game to 1961 showed what the line at 20 did: Britain replaced Cultural Exclusion with Cultural Citizenship in 1952, which took 20 acceptance from nearly everybody, 39 of its 40 colonies crossed the line together, and its term went from 0 to -11.06 for the rest of the game. The owner chose anger by degree. A colony's weight (`colonial_state_low_acceptance_weight`) is now how far below 40 its unaccepted people are on average, as a share of 40, times their number over a million, at most 1. The number is capped and not the product, so a law still counts in a colony of nine million.
+
+`colonial_low_acceptance_per_colony` went from -0.4 to **-0.1** with it, since far more people count. Weights in that game, by the save's laws and communities:
+
+| Country | Colonies | Weight, old | Term, old | Weight, new | Term, new |
+|---|---|---|---|---|---|
+| Britain, January 1950 (Cultural Exclusion) | 43 | 0 | 0 | 11.1 | -1.1 |
+| Britain, July 1952 (Cultural Citizenship) | 40 | 27.6 | -11.1 | 24.3 | -2.4 |
+| America, January 1950 | 3 | 1.3 | -0.5 | about 1.1 | -0.1 |
+| France, January 1950 | 32 | 0 | 0 | about 1.4 | -0.1 |
+
+With the game's other terms unchanged, Britain's bar would have fallen from 45 in 1946 to 24 in 1948 and 19 in 1950, where the 1946 start holds it until 1956, and to 0 in 1957; France's the same year; America's would have stayed at 100. `colonial_low_acceptance_count`, the plain count of colonies with anybody below 20, still feeds the AI weights and events, and `decol_iw_can_declare` still asks for somebody below 20.
 
 **Per-territory weight.** The four named constants in the rows above (the acceptance weights, the overreach scale and its free ratio) are also read by the Colonial Holdings list's hover, `colonial_territory_disp_weight`: a territory's own acceptance term plus the overreach term now less the term without it (from the monthly `colonial_empire_colony_count` / `_metropole_count`), so the hover says what releasing it would take off the bar. Retune the constant, not the leaf.
 

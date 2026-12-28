@@ -24,8 +24,9 @@ territory; Fight is a war that the rebels win half the time. The limit of three 
 (common/script_values/decol_pacing_values.txt and the others named below) where the script holds them.
 
 With --share the bar isn't pressed all the way down but moves by its own terms (owner, 2026-12-28): the prestige term
-at that share of the first country's prestige, the severely unaccepted territories still held at --people of a million
-each, and --other for the rest (programmes, laws, interest groups, condemnation), clamped to the monthly cap. Sixty
+at that share of the first country's prestige, the severely unaccepted territories still held at --people each (the
+weight of one: its people accepted below 40 over a million, at most 1, times how far below 40 they are, as a share of
+40), and --other for the rest (programmes, laws, interest groups, condemnation), clamped to the monthly cap. Sixty
 months at 100 end the entry. This is the model the prestige term was set with: an empire at 1 mostly stays, one at
 0.05 mostly goes. It leaves out the AI's Planned Full Decolonization unless --planned-at is given.
 
@@ -79,10 +80,10 @@ class Params:
     share: float | None = None  # colonial_prestige_share
     other: float = 0.0  # every term but prestige and low acceptance
     programmes: float = 0.0  # the part of `other` the programmes give, gone once the entry has ended
-    people: float = 0.5  # colonial_state_low_acceptance_weight of a severely unaccepted territory
+    people: float = 0.45  # colonial_state_low_acceptance_weight of a severely unaccepted territory
     prestige_gain: float = 2.0  # colonial_prestige_gain
     prestige_loss: float = -2.0  # colonial_prestige_loss
-    low_acceptance: float = -0.4  # colonial_low_acceptance_per_colony
+    low_acceptance: float = -0.1  # colonial_low_acceptance_per_colony
     secured_months: int = 60  # months at 100 that end the entry
 
     def uncapped(self, held_pressured: int) -> float:
@@ -252,8 +253,8 @@ def main() -> None:
     ap.add_argument("--other", type=float, default=0.0, help="with --share: every other term's sum a month")
     ap.add_argument("--programmes", type=float, default=0.0, help="with --share: how much of --other the programmes "
                                                                    "give, gone once a collapse ends the entry")
-    ap.add_argument("--people", type=float, default=0.5, help="with --share: millions of severely unaccepted people in "
-                                                              "each such territory, at most 1")
+    ap.add_argument("--people", type=float, default=0.45, help="with --share: the weight of each severely unaccepted "
+                                                               "territory (its people and their acceptance), at most 1")
     a = ap.parse_args()
     p = Params.from_script(before=a.before, share=a.share, other=a.other, people=a.people,
                            programmes=a.programmes)

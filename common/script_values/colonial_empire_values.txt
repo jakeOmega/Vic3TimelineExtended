@@ -36,16 +36,19 @@ colonial_settler_majority_share = 0.5
 # _overreach and colonial_overreach_ratio). Named so the Colonial Holdings
 # list's per-territory weight (colonial_territory_disp_weight) reads the same
 # numbers as the bar.
-colonial_low_acceptance_per_colony = -0.4
-# The people a colony needs to drain the bar by all of
-# colonial_low_acceptance_per_colony, each counted by how far their acceptance
-# is below acceptance_status_3, vanilla's 40 (colonial_acceptance_weighted_people:
-# nothing at 40, half at 20, whole at 0). Fewer drain it in proportion (owner,
-# 2026-12-28: "count people"). Until that day one pop below 20 drained it
-# whole, and the United States lost as much over Ryukyu as over Puerto Rico.
-# Counting only the people below 20, and those whole, dropped Britain's drift
-# from 0 to -11 the day one law took 20 acceptance from everybody (the 1946
-# start's test game to 1961).
+# Set again on 2026-12-28, from -0.4, when people came to count by degree: with
+# it a country of 1946 Britain's prestige and colonies still loses them, and the
+# first country keeps even an empire that large and that unaccepted
+# (docs/systems/mod_systems/decolonization.md, "Acceptance counts people").
+colonial_low_acceptance_per_colony = -0.1
+# The people accepted below acceptance_status_3, vanilla's 40, whom a colony
+# needs to drain the bar by all of colonial_low_acceptance_per_colony. Fewer
+# drain it in proportion (owner, 2026-12-28: "count people"; until then one pop
+# drained it whole, and the United States lost as much over Ryukyu as over
+# Puerto Rico). And they drain it by how far below 40 they are on average:
+# whole at 0, half at 20 (colonial_state_low_acceptance_weight). A line at 20
+# in place of that dropped Britain's drift from 0 to -11 the day one law took
+# 20 acceptance from everybody (the 1946 start's test game to 1961).
 colonial_low_acceptance_full_people = 1000000
 colonial_high_acceptance_per_state = 0.5
 colonial_overreach_per_ratio = -0.4
@@ -82,8 +85,8 @@ colonial_low_acceptance_count = {
 	}
 }
 
-# Every colony by its unaccepted people and how unaccepted they are: 1 from
-# colonial_low_acceptance_full_people up. The bar's term reads this; the AI's
+# Every colony by its unaccepted people and how unaccepted they are: 1 for
+# colonial_low_acceptance_full_people or more at an acceptance of 0. The bar's term reads this; the AI's
 # weights read the count above.
 colonial_low_acceptance_weight = {
 	value = 0
@@ -93,11 +96,16 @@ colonial_low_acceptance_weight = {
 	}
 }
 
-# Scope: state.
+# Scope: state. How far below 40 its unaccepted people are, as a share of 40,
+# times their number over colonial_low_acceptance_full_people (at most 1). The
+# number is capped, not the product, so acceptance counts in a colony of nine
+# million as in one of one million.
 colonial_state_low_acceptance_weight = {
 	value = colonial_acceptance_weighted_people
-	divide = colonial_low_acceptance_full_people
-	max = 1
+	divide = {
+		value = colonial_acceptance_unaccepted_people
+		min = colonial_low_acceptance_full_people
+	}
 }
 
 # Count of separated territories where ALL pops have high acceptance (>= 60)
@@ -1593,11 +1601,11 @@ colonial_pillar_overreach_max = 0
 colonial_pillar_gp_min = -4.5
 colonial_pillar_gp_max = 2
 
-# colonial_stability_term_{low,high}_acceptance: -0.4 per colony with a
-# million severely unaccepted people, +0.5 per overseas state where everyone is
-# well accepted, both unbounded. Ten bad colonies are -4; six well-integrated
-# states +3.
-colonial_pillar_acceptance_min = -4
+# colonial_stability_term_{low,high}_acceptance: -0.1 per colony with a
+# million people at an acceptance of 0, +0.5 per overseas state where everyone
+# is well accepted, both unbounded. Thirty such colonies are -3 (Britain's 40
+# of 1952, under Cultural Citizenship, -2.4); six well-integrated states +3.
+colonial_pillar_acceptance_min = -3
 colonial_pillar_acceptance_max = 3
 
 # colonial_stability_term_overlord_support / _support_given (Support Colonial

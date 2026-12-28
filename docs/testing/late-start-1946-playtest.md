@@ -241,7 +241,8 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
   ended as a success in 1955, so it can't come back; it kept Hawaii, Puerto Rico and Ryukyu.
 - **Britain fell for one law.** Its bar rose to 77 by January 1952 at a drift of about 0. In the second quarter it replaced Cultural Exclusion with Cultural Citizenship (`law_national_supremacy`), and the
   acceptance term went from 0 to -11.06. The law takes 20 points from every people without a shared trait: animists from 22 to 2, Muslims from 28 to 8. All stood just above the line at 20 before, so 39 of 40 colonies
-  crossed it together. Counting people by degree, say from nothing at 40 to full weight at 0, would take the step out; `colonial_low_acceptance_per_colony` needs setting again with it.
+  crossed it together. Changed the same day, on the owner's choice: people count by degree, from nothing at 40 to full weight at 0, and `colonial_low_acceptance_per_colony` is -0.1. By this game's figures the same law
+  would have moved the term from -1.1 to -2.4, and Britain's bar would have stood at 19 from 1950 and reached 0 in 1957 (`docs/systems/mod_systems/decolonization.md`, "Acceptance counts people, by degree"). Unplayed.
 - **Corsica** was freed as France's colony in February 1960. West Africans (Fulbe) were 15% of the island by January 1950 and 27% in 1958. One people distant from the French over a tenth of a state made it distant as a whole,
   so the near-island rule no longer joined it to France. Fixed the same day: where a people at home in the state is over a tenth, only such peoples count. French Pondicherry left as "Madras" in 1961.
 - **Portugal** never researched Decolonization, so it has no Colonial Empire entry. It lost its colonies between 1959 and 1960 to secessions by cultural minority movements (Colonial Exploitation, Cultural Citizenship,
