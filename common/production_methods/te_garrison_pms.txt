@@ -1,12 +1,15 @@
 ﻿# The Garrison's one method (docs/systems/mod_systems/garrisons.md): 1,000 people a level
-# (te_gar_per_level), and what they shoot and eat.
+# (te_gar_per_level), and what they shoot, eat and wear:
+# £570 a week at base prices. The upkeep is the garrison's real cost, not its building
+# (te_gar_build_points; owner, 2026-12-28).
 pm_garrison = {
 	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_small_arms_add = 2
-			goods_input_grain_add = 3
+			goods_input_small_arms_add = 3
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
 		}
 
 		level_scaled = {

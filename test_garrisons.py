@@ -68,7 +68,7 @@ class ReasonTests(unittest.TestCase):
 class OrderTests(unittest.TestCase):
     def test_takes_down_only_what_it_built(self):
         body = _block(EFFECTS, "te_gar_follow_order")
-        takes = body.split("else_if")[1:]
+        takes = body.split("name = te_gar_had")[0].split("else_if")[1:]
         self.assertEqual(len(takes), 2)
         for part in takes:
             self.assertIn("has_variable = te_gar_built", part)
@@ -83,6 +83,27 @@ class OrderTests(unittest.TestCase):
     def test_it_waits_for_no_construction(self):
         """Nothing came of the queue in the first test game (garrisons.md)."""
         self.assertNotRegex(EFFECTS, r"start_building_construction\s*=")
+
+    def test_most_of_the_cost_is_upkeep(self):
+        """Owner, 2026-12-28. A year of supplies at base prices against a level's points at
+        £1,700, the dearest seen in the second test game."""
+        base = {"small_arms": 60, "grain": 20, "clothes": 30}
+        goods = re.findall(r"goods_input_(\w+)_add = (\d+)", _read("common/production_methods/te_garrison_pms.txt"))
+        year = 52 * sum(base[good] * int(n) for good, n in goods)
+        self.assertGreater(year, 1.5 * _value("te_gar_build_points") * 1700)
+        self.assertIn("required_construction = te_gar_build_points",
+                      _read("common/buildings/05_zz_te_garrison.txt"))
+
+    def test_the_ai_keeps_what_it_needs(self):
+        """AI Britain shed its garrisons and the order bought them back, twice (garrisons.md).
+        What it may let go for its debts must be past what the order buys on credit."""
+        building = _block(_read("common/buildings/05_zz_te_garrison.txt"), "building_garrison")
+        gate = building[building.index("can_downsize"):building.index("ai_value")]
+        for part in ("is_player = yes", "te_gar_cannot_afford = yes", "te_gar_counted = no"):
+            self.assertIn(part, gate)
+        shed = float(re.search(r"scaled_debt >= ([\d.]+)", _block(TRIGGERS, "te_gar_cannot_afford")).group(1))
+        buys = float(re.search(r"scaled_debt < ([\d.]+)", _block(TRIGGERS, "te_gar_can_pay")).group(1))
+        self.assertGreater(shed, buys)
 
     def test_the_most_is_the_ladder_s_last_rung(self):
         ladder = _read("common/scripted_effects/build_effects.txt")

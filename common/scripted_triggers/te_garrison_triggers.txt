@@ -36,18 +36,27 @@ te_gar_any = {
 te_gar_order_on = {
 	NOT = { has_variable = te_gar_order_off }
 }
-# Scope: state. Its owner can pay for what the order adds: from its reserves, or by a small
+# Scope: state. Its owner can pay for what the order adds, and keep it: from its reserves, or by a small
 # debt while it earns more than it spends.
 te_gar_can_pay = {
 	owner = {
 		in_default = no
 		OR = {
-			gold_reserves >= prev.te_gar_adds_price
+			gold_reserves >= prev.te_gar_adds_reserve
 			AND = {
 				net_fixed_income > 0
 				scaled_debt < 0.25
 			}
 		}
+	}
+}
+
+# Scope: country. Its debts are past keeping soldiers it can do without. The order buys on
+# credit only under half this debt (te_gar_can_pay), so what is let go isn't bought straight back.
+te_gar_cannot_afford = {
+	OR = {
+		in_default = yes
+		scaled_debt >= 0.5
 	}
 }
 
