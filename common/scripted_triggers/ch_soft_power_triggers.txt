@@ -146,3 +146,12 @@ ch_possible_soft_power_target_act = {
 		NOT = { has_war_with = scope:target_country }
 	}
 }
+
+# Does our direct overlord have an institute here? An institute of any other
+# country, or ours in the overlord's, does not count. Scope: country.
+ch_overlord_institute_here = {
+	is_subject = yes
+	overlord ?= {
+		has_diplomatic_pact = { who = PREV type = ch_cultural_institute_action is_initiator = yes }
+	}
+}

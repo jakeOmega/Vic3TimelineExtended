@@ -61,6 +61,10 @@ ch_cultural_institute_action = {
 			change_variable = { name = ch_soft_power subtract = ch_cost_institute_target }
 		}
 		custom_tooltip = { text = ch_institute_effect_tt }
+		if = {
+			limit = { scope:target_country = { is_direct_subject_of = root } }
+			custom_tooltip = { text = ch_institute_effect_subject_tt }
+		}
 	}
 
 	pact = {
@@ -147,6 +151,11 @@ ch_cultural_institute_action = {
 			}
 			if = {
 				limit = { scope:target_country = { country_rank >= rank_value:major_power } }
+				add = 5
+			}
+			# our own subject: it lowers liberty desire (ch_institute_loyalty)
+			if = {
+				limit = { scope:target_country = { is_direct_subject_of = root } }
 				add = 5
 			}
 		}

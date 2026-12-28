@@ -429,7 +429,8 @@ A **Cultural Institute** is opened in another country and stands until you
 close it. Yours may carry a writer's name from your language, such as the Goethe
 Institute. Each takes 50 influence while it stands, adds 3% to your Pull
 Multiplier, slowly improves relations with the host, and raises your Reach
-into it by 0.4. Only a country with the Ministry of Culture can have them: the
+into it by 0.4. In your own direct subject, it also lowers liberty desire by
+0.05 a week. Only a country with the Ministry of Culture can have them: the
 law allows two, and its institution one more at each of levels 3 and 5. The host must not be at war with you, have
 poor relations with you, or be running Cultural Protectionism; an institute
 closes if you go to war with the host, it enacts Cultural Protectionism, or you

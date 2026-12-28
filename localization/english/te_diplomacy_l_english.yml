@@ -17,6 +17,7 @@
  annex_subject_peaceful_proposal_notification_effects_desc:0 "$annex_subject_peaceful_desc$"
  annex_subject_peaceful_proposal_notification_name:0 "Proposal for Peaceful Integration"
  ch_cultural_institute_action_pact_desc:0 "Raises our cultural pull, makes our other acts in the host country cheaper, and slowly improves relations."
+ ch_institute_effect_subject_tt:0 "• As they are our subject, their [concept_liberty_desire] falls by #G 0.05#! a week"
  colonial_collapse_subject_unrest_modifier:0 "Imperial Collapse Aftershock"
  colonial_collapse_subject_unrest_modifier_desc:0 "The colonial empire this country belonged to has collapsed: its [concept_colonial_stability] ran out."
  colonial_overlord_collapsing_subject_ld_modifier:0 "Subject on the Brink"
