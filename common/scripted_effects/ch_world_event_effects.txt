@@ -568,8 +568,12 @@ ch_we_boycott = {
 		save_scope_as = ch_we_caller
 		global_var:ch_we_$E$_host = { save_scope_as = ch_we_boycotted }
 		set_variable = { name = ch_we_$E$_boycott value = yes }
+		# a stock in debt pays nothing, and the clamp must not clear the debt
 		if = {
-			limit = { has_variable = ch_soft_power }
+			limit = {
+				has_variable = ch_soft_power
+				var:ch_soft_power > 0
+			}
 			change_variable = { name = ch_soft_power subtract = ch_we_boycott_cost }
 			clamp_variable = { name = ch_soft_power min = 0 max = 100000 }
 		}
