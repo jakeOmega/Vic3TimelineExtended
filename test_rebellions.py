@@ -350,6 +350,49 @@ class ModelTests(unittest.TestCase):
                 self.assertNotEqual(model.run(case, reach, "ai")[0], "war", (case, reach))
 
 
+class ForecastTests(unittest.TestCase):
+    """The word under each answer (te_reb_fc_*)."""
+
+    def test_its_figures_are_the_model_s(self):
+        for name, (at_once, after) in model.ACT.items():
+            held, anger = _block(VALUES, f"te_reb_fc_held_{name}"), _block(VALUES, f"te_reb_fc_anger_{name}")
+            building = model.BUILD_MONTHS if name == "villages" else 0
+            self.assertIn(f"subtract = {model.DOWN * (model.FULL_AFTER - building):g}\n", held)
+            self.assertIn(f"add = {model.UP * model.FULL_AFTER:g}\n", held)
+            self.assertIn(f"multiply = {model.HELD_ACT}\n", anger)
+            if after:
+                self.assertIn(f"add = {after * model.ANGER:g}\n", held)
+                self.assertIn(f"add = {at_once:g}\n", anger)
+                self.assertIn(f"multiply = {(after - at_once) / model.FULL_AFTER:.5f}\n", anger)
+            words = _block(VALUES, f"te_reb_fc_v_{name}")
+            self.assertIn(f"te_reb_fc_anger_{name} >= {model.WAR_LOOMS}", words)
+            self.assertIn(f"te_reb_fc_held_{name} <= {model.BEATEN_AT}", words)
+            self.assertIn(f"te_reb_fc_anger_{name} < {model.CALM_AT}", words)
+
+    def test_it_agrees_with_the_months(self):
+        """It never calls a war beaten or calm, and never misses one that comes within two years."""
+        for case in model.CASES:
+            base, wing, ground, abroad = case
+            for reach in (0.3, 0.6, 1):
+                for answer in model.ACT:
+                    with self.subTest(case=case, reach=reach, answer=answer):
+                        end, years, _ = model.run(case, reach, answer)
+                        word, _, _ = model.forecast(answer, base + model.HELD_ACT * model.START, 0, model.START,
+                                                    model.ANGER * base + model.ARMS * wing + ground, abroad, reach, 0)
+                        if end == "war" and years <= 2:
+                            self.assertEqual(word, "war")
+                        if word in ("beaten", "calm"):
+                            self.assertEqual(end, word)
+                            # two years, or a slower one that the Ground Held is falling to all the while
+                            self.assertLessEqual(years, 6)
+
+    def test_every_answer_has_its_word(self):
+        for name in ANSWERS:
+            self.assertIn(f'text = "te_reb_fc_word_{name}"', WIDGET)
+            for word in range(4):
+                self.assertIn(f"ScriptValue('te_reb_fc_v_{name}'), '(CFixedPoint){word}'", TEXT[f"te_reb_fc_word_{name}"])
+
+
 class GroundTests(unittest.TestCase):
     def test_table(self):
         text = (ROOT / "common/scripted_triggers/te_reb_ground_generated.txt").read_text(encoding="utf-8-sig")
