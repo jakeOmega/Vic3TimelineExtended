@@ -38,6 +38,8 @@ excuses anything fails (a stale one hides a regression).
   generator copies vanilla's condition, and widening the copy would make it
   disagree with the vanilla entry it mirrors. The test pins that set, so a new
   generated file that tests a part fails here and gets a decision.
+* A hand-written ``REPLACE:`` whose culture tests are all vanilla's, held to
+  vanilla by a test of its own (``HAND_RESTATEMENTS``).
 """
 
 import os
@@ -96,6 +98,15 @@ GENERATED_RESTATEMENTS = {
         "gen_law_consistency restates the conditions vanilla's own laws carry (Manorialism and "
         "Organic Regulation test Romanian); widening the copy would make its walk disagree with the "
         "law the game enforces"
+    ),
+}
+
+# Hand-written files whose part tests are all vanilla's own text, copied, with a test that holds the copy to
+# vanilla's. Path -> why.
+HAND_RESTATEMENTS = {
+    "common/journal_entries/te_fix_south_american_identity.txt": (
+        "vanilla's two South American national identity entries, which split a regional culture into a republic's "
+        "own, plus a gate that names no culture; test_vanilla_south_american_identity_fix holds the rest to vanilla's"
     ),
 }
 
@@ -300,6 +311,8 @@ def scanned_files():
     for path in mod_files():
         if path.startswith(EXEMPT_DIRS) or EXEMPT_NAMES.match(os.path.basename(path)):
             continue
+        if path in HAND_RESTATEMENTS:
+            continue
         text = read(path)
         (generated if is_generated(text) else scanned).append((path, text))
     return scanned, generated
@@ -491,7 +504,7 @@ class ModContentTest(unittest.TestCase):
         )
 
     def test_the_restatement_reasons_are_given(self):
-        for path, why in GENERATED_RESTATEMENTS.items():
+        for path, why in {**GENERATED_RESTATEMENTS, **HAND_RESTATEMENTS}.items():
             self.assertTrue(os.path.exists(os.path.join(REPO, path)), path)
             self.assertGreater(len(why), 40, path)
 
