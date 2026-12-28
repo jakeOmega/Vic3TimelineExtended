@@ -168,6 +168,10 @@ class LintTest(unittest.TestCase):
         self.assertEqual([m for m in self.msgs("gui/inherited.gui", "ERROR") if "directly inside" in m], [])
         self.assertEqual(len([m for m in self.msgs("gui/inherited.gui", "WARN") if "directly inside" in m]), 1)
 
+    def test_a_second_equals_in_a_type_is_an_error(self):
+        text = "types t {\n\ttype te_good = widget {\n\t}\n\ttype te_bad = widget = {\n\t}\n}\n"
+        self.assertEqual(lint.doubled_type_equals(text), [(4, "te_bad")])
+
     def test_bare_vector_expressions_are_errors(self):
         errs = [m for m in self.msgs("gui/new.gui", "ERROR") if "brace vector" in m]
         self.assertEqual(len(errs), 2, errs)

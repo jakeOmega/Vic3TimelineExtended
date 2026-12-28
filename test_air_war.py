@@ -14,13 +14,17 @@ TRIGGERS = _read("common/scripted_triggers/te_air_war_triggers.txt")
 EFFECTS = _read("common/scripted_effects/te_air_war_effects.txt")
 VALUES = _read("common/script_values/te_air_war_values.txt")
 MODIFIERS = _read("common/static_modifiers/te_air_war_modifiers.txt")
-BUTTONS = _read("common/scripted_buttons/te_air_war_buttons.txt")
+SGUIS = _read("common/scripted_guis/te_air_war_sguis.txt")
+PANEL = _read("gui/journal_entry_widgets/te_air_war_widget.gui")
+CUSTOM_LOC = _read("common/customizable_localization/te_air_war_custom_loc.txt")
 ENTRY = _read("common/journal_entries/je_te_air_war.txt")
 EVENTS = _read("events/te_air_war_events.txt")
 METHODS = _read("common/production_methods/te_air_base_pms.txt")
 WAR_SUPPORT = _read("common/script_values/zz_te_war_support_injections.txt")
 LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
-STATE_VARS = {"te_aw_ind", "te_aw_rail", "te_aw_city", "te_aw_rng", "te_aw_seen"}
+DAMAGE = {"te_aw_ind", "te_aw_rail", "te_aw_city"}
+# Timed, so they go by themselves.
+STATE_VARS = DAMAGE | {"te_aw_rng", "te_aw_seen", "te_aw_nw", "te_aw_nb", "te_aw_nd", "te_aw_nm", "te_aw_nf"}
 
 
 def _value(name):
@@ -60,9 +64,9 @@ class TeardownTests(unittest.TestCase):
 
     def test_end_clears_every_country_variable(self):
         used = set(re.findall(r"(?<!global_)(?<!local_)\bset_variable = (?:\{\s+name = )?(te_aw_\w+)",
-                              EFFECTS + BUTTONS + EVENTS))
+                              EFFECTS + SGUIS + EVENTS))
         end = _block(EFFECTS, "te_aw_end")
-        for effect in ("te_aw_end_war", "te_aw_clear_last_month", "te_aw_clear_forecast"):
+        for effect in ("te_aw_end_war", "te_aw_clear_last_month", "te_aw_clear_forecast", "te_aw_clear_panel_lists"):
             self.assertIn(f"{effect} = yes", end)
             end += _block(EFFECTS, effect)
         cleared = set(re.findall(r"remove_variable = (te_aw_\w+)", end))
@@ -73,8 +77,16 @@ class TeardownTests(unittest.TestCase):
     def test_a_state_drops_its_damage_with_the_rule(self):
         body = _block(EFFECTS, "te_aw_state_month")
         self.assertIn("te_air_war_on = no", body)
-        for var in STATE_VARS - {"te_aw_rng", "te_aw_seen"}:
+        for var in DAMAGE:
             self.assertIn(f"remove_variable = {var}", body)
+
+    def test_the_forecast_on_a_state_runs_out(self):
+        for var in STATE_VARS - DAMAGE:
+            sites = re.findall(rf"set_variable = \{{\s+name = {var}\b(.*?)days = \d+", EFFECTS, re.S)
+            with self.subTest(variable=var):
+                self.assertTrue(sites)
+                self.assertEqual(len(sites), len(re.findall(rf"set_variable = \{{\s+name = {var}\b", EFFECTS)))
+                self.assertFalse(any("set_variable" in body for body in sites))
 
 
 class ModifierTests(unittest.TestCase):
@@ -194,11 +206,76 @@ class RaidModel(unittest.TestCase):
 class InfamyTests(unittest.TestCase):
     def test_cities_alone_cost_infamy_and_less_than_fades(self):
         """Infamy fades by 5 a year (BASE_YEARLY_INFAMY_DECAY_RATE), so bombing alone never makes a country infamous."""
-        self.assertLess(_value("te_aw_infamy_per_effort") * _value("te_aw_effort_max") * 12, 5)
+        self.assertLess(_value("te_aw_infamy_full") * 12, 5)
         self.assertEqual(EFFECTS.count("change_infamy"), 1)
         for key in ("te_aw_industry_button_tt", "te_aw_rail_button_tt"):
             self.assertIn("costs no [concept_infamy]", _text(key))
         self.assertNotIn("costs no [concept_infamy]", _text("te_aw_cities_button_tt"))
+
+
+class PanelTests(unittest.TestCase):
+    """gui/journal_entry_widgets/te_air_war_widget.gui, its controls and its figures."""
+
+    def test_the_share_moves_by_5_and_with_shift_by_25(self):
+        for way, field in (("less", "LESS"), ("more", "MORE")):
+            for step in (5, 25):
+                with self.subTest(way=way, step=step):
+                    body = _block(SGUIS, f"te_aw_{way}_{step}_sgui")
+                    self.assertIn(f"{field} = {step}", body)
+            self.assertIn(f"ondefault = \"[ScriptedGui.Execute", PANEL)
+            self.assertIn(f"onshift = \"[GetScriptedGui('te_aw_{way}_25_sgui').Execute(", PANEL)
+            self.assertIn("5% ", _text(f"te_aw_{way}_button_tt"))
+            self.assertIn("Shift for 25%", _text(f"te_aw_{way}_button_tt"))
+        body = _block(EFFECTS, "te_aw_move_share")
+        self.assertIn("min = te_aw_share_least", body)
+        self.assertIn("max = 100", body)
+
+    def test_each_control_is_drawn_and_works_the_raid_out_after_the_click(self):
+        names = set(re.findall(r"^(te_aw_\w+_sgui) = ", SGUIS, re.M))
+        self.assertEqual(names, set(re.findall(r"GetScriptedGui\('(te_aw_\w+_sgui)'\)", PANEL)))
+        for name in ("te_aw_home_sgui", "te_aw_industry_sgui", "te_aw_rail_sgui", "te_aw_cities_sgui",
+                     "te_aw_next_enemy_sgui"):
+            with self.subTest(control=name):
+                body = _block(SGUIS, name)
+                self.assertIn("trigger_event = { id = te_aw.3 }", body.split("hidden_effect = {")[1])
+                self.assertNotIn("te_aw_forecast", body)
+
+    def test_the_damage_shown_is_the_modifiers(self):
+        for row, modifier, line, unit in (
+                ("te_aw_row_output", "te_aw_industry_damage_modifier", "building_group_bg_manufacturing_throughput_add", 100),
+                ("te_aw_row_infra", "te_aw_rail_damage_modifier", "state_infrastructure_mult", 100),
+                ("te_aw_row_taxes", "te_aw_city_damage_modifier", "state_tax_collection_mult", 100),
+                ("te_aw_row_sol", "te_aw_city_damage_modifier", "state_standard_of_living_add", 1)):
+            with self.subTest(row=row):
+                shown = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, row))[1])
+                self.assertAlmostEqual(shown, -_modifier(modifier)[line] * unit)
+        self.assertIn("50%", _text("te_aw_order_industry_does"))
+        self.assertIn("60%", _text("te_aw_order_rail_does"))
+        self.assertIn("25%", _text("te_aw_order_cities_does"))
+
+    def test_the_table_uses_the_raids_own_rules(self):
+        """The three columns are the script's through, loss and defense, at a setting."""
+        for column, share in (("lo", "te_aw_share_lo"), ("mid", "te_aw_share_now"), ("hi", "te_aw_share_hi")):
+            with self.subTest(column=column):
+                self.assertIn(f"multiply = {share}", _block(VALUES, f"te_aw_p_sent_{column}"))
+                lost = _block(VALUES, f"te_aw_p_lost_{column}")
+                for value in ("te_aw_loss_ratio", "te_aw_loss_floor", "te_aw_loss_max", share):
+                    self.assertIn(value, lost)
+                defense = _block(VALUES, f"te_aw_p_defense_{column}")
+                for value in ("te_aw_wing_defense", "te_aw_radar_mult", share):
+                    self.assertIn(value, defense)
+
+    def test_the_aircraft_named_are_the_ones_counted(self):
+        self.assertEqual(re.findall(r"has_technology_researched = (\w+)", CUSTOM_LOC),
+                         re.findall(r"has_technology_researched = (\w+)", _block(VALUES, "te_aw_tech_target")))
+
+    def test_lists_and_their_more_lines_agree(self):
+        """Rows past te_aw_rows_max are counted in a line under the list."""
+        for name in ("te_aw_p_next", "te_aw_p_hurt"):
+            self.assertIn(f"GetList('{name}')", PANEL)
+        self.assertEqual(EFFECTS.count("<= te_aw_rows_max"), 2)
+        for value in ("te_aw_next_more", "te_aw_p_hurt_more"):
+            self.assertIn("subtract = te_aw_rows_max", _block(VALUES, value))
 
 
 class DisarmamentTests(unittest.TestCase):

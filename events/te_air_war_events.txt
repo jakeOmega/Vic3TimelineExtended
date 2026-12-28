@@ -46,7 +46,6 @@ te_aw.1 = {
 		custom_tooltip = {
 			text = te_aw.1.b_tt
 			te_aw_order = { KIND = 0 }
-			set_variable = { name = te_aw_effort value = 0 }
 		}
 	}
 
@@ -110,7 +109,7 @@ te_aw.2 = {
 }
 
 # Hidden: a player's new order or enemy, whose next raid is worked out afresh. From
-# the entry's buttons.
+# the panel's buttons (te_air_war_sguis.txt).
 te_aw.3 = {
 	type = country_event
 	hidden = yes

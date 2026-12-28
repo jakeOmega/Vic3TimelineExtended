@@ -10,9 +10,15 @@
 #                   rises by a month while it rearms
 #   te_aw_multirole its doctrine; none is Specialized
 #   te_aw_retraining timed: it changed doctrine in the last year
+#   te_aw_retrain_m the months of it left, for the panel
 #   te_aw_far_fuel  how well its fuels carry it to far states
 #   te_aw_m_*       what its bases buy of each good, as multipliers
-#   te_aw_effort    how many thirds of its wings bomb, 0 to 3
+#   te_aw_share     the percentage of its wings that is to bomb, 0 to 100
+# On a player's country, for the panel (te_aw_note_panel), as of its last month:
+#   te_aw_p_levels, te_aw_p_supply   its Air Base levels, and the share supplied
+#   te_aw_p_ground, te_aw_p_ally     its defense from Military Bases and allies
+#   te_aw_p_bases, te_aw_p_hurt      lists: its states with bases, and bombed ones
+#   te_aw_p_hurt_n  how many are bombed
 # On one at war:
 #   te_aw_war       it had a month of this war
 #   te_aw_target    its orders: 0 or none Home Defense, 1 Industry, 2 Railways,
@@ -20,13 +26,11 @@
 #   te_aw_enemies   list: the enemies its bombers reach, rebuilt each month
 #   te_aw_enemy     the one it aims at
 #   te_aw_allies    list: neighbors on its side whose interceptors help it
-#   te_aw_flown     the effort it flew last month, 0 at home
 #   te_aw_plan      the share that gets through, in the raid being worked out
-#   te_aw_through   the share that got through   te_aw_met  the defense they met
 #   te_aw_hits      states hit last month        te_aw_hit_list  which
-#   te_aw_s1 to te_aw_s3  the first of them
-#   te_aw_next_count, te_aw_next_damage, te_aw_n1 to te_aw_n3   a player's
-#                   forecast of the next raid (te_aw_forecast)
+#   te_aw_p_foe     a player's: the air defense of the enemy it aims at
+#   te_aw_next_count, te_aw_p_next   a player's: how many states the next raid
+#                   hits, and the list of the first ten (te_aw_forecast)
 #   te_aw_city_run  months in a row it has bombed cities
 #   te_aw_lost      wings lost in this war
 #   te_aw_dead_due  aircrew still to die, under a wing's
@@ -44,6 +48,11 @@
 #   te_aw_rng       timed: how well the country now taking its turn reaches it,
 #                   written over all of an enemy's states before each use
 #   te_aw_seen      timed: how well a player's bombers reach it, for the map
+#   te_aw_nw, te_aw_nb, te_aw_nd, te_aw_nm, te_aw_nf   timed: the next raid on it
+#                   as a player's panel shows it: the wings, the damage before it,
+#                   the damage it adds, the most it can take, and the wings a full
+#                   raid needs. Two players who bomb one enemy share them, and the
+#                   later one's figures stand.
 #
 # The countries' monthly pulse forms the wings and flies the raids; the states' own
 # repairs them and carries the damage, so it goes with a state that changes hands.
@@ -58,8 +67,17 @@ te_aw_month = {
 		set_variable = { name = te_aw_target value = 0 }
 	}
 	if = {
-		limit = { NOT = { has_variable = te_aw_effort } }
-		set_variable = { name = te_aw_effort value = 1 }
+		limit = { NOT = { has_variable = te_aw_share } }
+		set_variable = { name = te_aw_share value = te_aw_share_start }
+	}
+	if = {
+		limit = { has_variable = te_aw_retrain_m }
+		change_variable = { name = te_aw_retrain_m subtract = 1 }
+		clamp_variable = { name = te_aw_retrain_m min = 1 max = 12 }
+		if = {
+			limit = { NOT = { has_variable = te_aw_retraining } }
+			remove_variable = te_aw_retrain_m
+		}
 	}
 	te_aw_form_wings = yes
 	if = {
@@ -88,11 +106,12 @@ te_aw_month = {
 		te_aw_turn_roles = yes
 		te_aw_refresh_bases = yes
 		if = {
+			limit = { is_ai = no }
+			te_aw_note_panel = yes
+		}
+		if = {
 			limit = { NOT = { has_journal_entry = je_te_air_war } }
 			add_journal_entry = { type = je_te_air_war }
-		}
-		je:je_te_air_war ?= {
-			set_bar_progress = { name = te_aw_control_bar value = scope:te_aw_a.te_aw_control }
 		}
 	}
 	else = {
@@ -179,8 +198,8 @@ te_aw_form_wings = {
 			value = {
 				value = te_aw_wings_now
 				add = local_var:te_aw_new
-				multiply = te_aw_effort_now
-				divide = te_aw_effort_max
+				multiply = te_aw_share_now
+				divide = 100
 				subtract = te_aw_bomber_wings
 				min = 0
 			}
@@ -462,6 +481,7 @@ te_aw_change_doctrine = {
 		set_variable = te_aw_multirole
 	}
 	set_variable = { name = te_aw_retraining value = 1 days = 365 }
+	set_variable = { name = te_aw_retrain_m value = 12 }
 	add_modifier = {
 		name = te_aw_retraining_modifier
 		days = 365
@@ -506,13 +526,6 @@ te_aw_war_month = {
 		else = {
 			set_variable = { name = te_aw_city_run value = 0 }
 		}
-		if = {
-			limit = {
-				is_ai = no
-				has_variable = te_aw_enemy
-			}
-			te_aw_forecast = yes
-		}
 	}
 	else = {
 		te_aw_clear_last_month = yes
@@ -521,26 +534,21 @@ te_aw_war_month = {
 }
 
 te_aw_clear_last_month = {
-	set_variable = { name = te_aw_flown value = 0 }
 	set_variable = { name = te_aw_hits value = 0 }
 	if = {
 		limit = { has_variable_list = te_aw_hit_list }
 		clear_variable_list = te_aw_hit_list
 	}
-	remove_variable = te_aw_s1
-	remove_variable = te_aw_s2
-	remove_variable = te_aw_s3
-	remove_variable = te_aw_through
-	remove_variable = te_aw_met
 	te_aw_clear_forecast = yes
 }
 
 te_aw_clear_forecast = {
 	remove_variable = te_aw_next_count
-	remove_variable = te_aw_next_damage
-	remove_variable = te_aw_n1
-	remove_variable = te_aw_n2
-	remove_variable = te_aw_n3
+	remove_variable = te_aw_p_foe
+	if = {
+		limit = { has_variable_list = te_aw_p_next }
+		clear_variable_list = te_aw_p_next
+	}
 }
 
 # ---- Reach ----
@@ -663,11 +671,8 @@ te_aw_mark_reach = {
 
 # Scope: scope:te_aw_a, with orders to bomb scope:te_aw_e.
 te_aw_raid = {
-	set_variable = { name = te_aw_flown value = te_aw_effort_now }
 	scope:te_aw_e = { te_aw_mark_allies = yes }
 	set_variable = { name = te_aw_plan value = te_aw_through_now }
-	set_variable = { name = te_aw_through value = te_aw_through_now }
-	set_variable = { name = te_aw_met value = scope:te_aw_e.te_aw_defense_now }
 	set_local_variable = { name = te_aw_force_left value = te_aw_sent_now }
 	# Reach was last marked for the last enemy in the walk, and another
 	# attacker's marks may stand on these states.
@@ -762,18 +767,6 @@ te_aw_hit_state = {
 		scope:te_aw_a = {
 			add_to_variable_list = { name = te_aw_hit_list target = scope:te_aw_s }
 			change_variable = { name = te_aw_hits add = 1 }
-			if = {
-				limit = { var:te_aw_hits = 1 }
-				set_variable = { name = te_aw_s1 value = scope:te_aw_s }
-			}
-			else_if = {
-				limit = { var:te_aw_hits = 2 }
-				set_variable = { name = te_aw_s2 value = scope:te_aw_s }
-			}
-			else_if = {
-				limit = { var:te_aw_hits = 3 }
-				set_variable = { name = te_aw_s3 value = scope:te_aw_s }
-			}
 		}
 	}
 	if = {
@@ -934,95 +927,170 @@ te_aw_count_lost = {
 	te_aw_kill_crews = yes
 }
 
-# What the next raid would do, for a player: the states in order, and the damage to
-# the first. Industry until there are other orders. Scope: scope:te_aw_a, its side
-# marked (te_aw_mark_side); scope:te_aw_e.
+# What the next raid would do, for a player's panel: the states in order, each
+# with its wings and its damage. It flies te_aw_hit_states' rounds without the
+# damage. Scope: scope:te_aw_a, its side marked (te_aw_mark_side); scope:te_aw_e.
 te_aw_forecast = {
 	te_aw_clear_forecast = yes
 	set_variable = { name = te_aw_next_count value = 0 }
+	set_variable = { name = te_aw_p_foe value = scope:te_aw_e.te_aw_defense_now }
 	set_variable = { name = te_aw_plan value = te_aw_through_now }
 	set_local_variable = { name = te_aw_force_left value = te_aw_sent_now }
 	scope:te_aw_e = {
 		te_aw_mark_reach = yes
 		every_scope_state = {
-			limit = { te_aw_reach_here > 0 }
-			set_variable = { name = te_aw_seen value = te_aw_reach_here days = 45 }
+			remove_variable = te_aw_nw
+			remove_variable = te_aw_nb
+			remove_variable = te_aw_nd
+			remove_variable = te_aw_nm
+			remove_variable = te_aw_nf
+			if = {
+				limit = { te_aw_reach_here > 0 }
+				set_variable = { name = te_aw_seen value = te_aw_reach_here days = 45 }
+			}
 		}
 		if = {
-			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 3 } } }
-			te_aw_forecast_states = { KIND = 3 }
+			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 1 } } }
+			te_aw_forecast_states = { KIND = 1 }
 		}
 		else_if = {
 			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 2 } } }
 			te_aw_forecast_states = { KIND = 2 }
 		}
-		else = {
-			te_aw_forecast_states = { KIND = 1 }
-		}
-	}
-	# Wings left over go round again, as in te_aw_hit_states.
-	if = {
-		limit = {
-			var:te_aw_next_count >= 1
-			local_var:te_aw_force_left > 0.01
-		}
-		set_local_variable = {
-			name = te_aw_rounds
-			value = {
-				value = te_aw_sent_now
-				divide = {
-					value = te_aw_sent_now
-					subtract = local_var:te_aw_force_left
-					min = 0.01
-				}
-				min = 1
-				max = 3
-			}
-		}
-		change_variable = { name = te_aw_next_damage multiply = local_var:te_aw_rounds }
-		if = {
-			limit = { var:te_aw_next_damage > local_var:te_aw_first_room }
-			set_variable = { name = te_aw_next_damage value = local_var:te_aw_first_room }
+		else_if = {
+			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 3 } } }
+			te_aw_forecast_states = { KIND = 3 }
 		}
 	}
 }
 
 # Scope: scope:te_aw_e.
 te_aw_forecast_states = {
-	ordered_scope_state = {
-		limit = {
-			te_aw_reach_here > 0
-			te_aw_room_$KIND$ > te_aw_room_min
-		}
-		order_by = te_aw_rank_$KIND$
-		max = 200
-		check_range_bounds = no
+	while = {
+		count = 3
 		if = {
 			limit = { local_var:te_aw_force_left > 0.01 }
-			save_scope_as = te_aw_s
-			te_aw_send_wings = yes
-			if = {
-				limit = { local_var:te_aw_h > te_aw_room_$KIND$ }
-				set_local_variable = { name = te_aw_h value = te_aw_room_$KIND$ }
-			}
-			scope:te_aw_a = {
-				change_variable = { name = te_aw_next_count add = 1 }
+			ordered_scope_state = {
+				limit = {
+					te_aw_reach_here > 0
+					te_aw_next_room_$KIND$ > te_aw_room_min
+				}
+				order_by = te_aw_rank_$KIND$
+				max = 200
+				check_range_bounds = no
 				if = {
-					limit = { var:te_aw_next_count = 1 }
-					set_variable = { name = te_aw_n1 value = scope:te_aw_s }
-					set_variable = { name = te_aw_next_damage value = local_var:te_aw_h }
-					set_local_variable = { name = te_aw_first_room value = scope:te_aw_s.te_aw_room_$KIND$ }
-				}
-				else_if = {
-					limit = { var:te_aw_next_count = 2 }
-					set_variable = { name = te_aw_n2 value = scope:te_aw_s }
-				}
-				else_if = {
-					limit = { var:te_aw_next_count = 3 }
-					set_variable = { name = te_aw_n3 value = scope:te_aw_s }
+					limit = { local_var:te_aw_force_left > 0.01 }
+					te_aw_forecast_state = { KIND = $KIND$ }
 				}
 			}
 		}
+	}
+}
+
+# One state of the next raid. The variables are set afresh each round, so that
+# each keeps its days. Scope: the state.
+te_aw_forecast_state = {
+	save_scope_as = te_aw_s
+	te_aw_send_wings = yes
+	set_local_variable = { name = te_aw_room value = te_aw_next_room_$KIND$ }
+	if = {
+		limit = { local_var:te_aw_h > local_var:te_aw_room }
+		set_local_variable = { name = te_aw_h value = local_var:te_aw_room }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_aw_nd } }
+		set_variable = {
+			name = te_aw_nb
+			value = {
+				value = te_aw_cap
+				subtract = te_aw_room_$KIND$
+			}
+			days = 45
+		}
+		set_variable = { name = te_aw_nm value = te_aw_cap days = 45 }
+		set_variable = {
+			name = te_aw_nf
+			value = {
+				value = te_aw_need
+				divide = scope:te_aw_a.te_aw_effectiveness
+			}
+			days = 45
+		}
+		scope:te_aw_a = {
+			change_variable = { name = te_aw_next_count add = 1 }
+			if = {
+				limit = { var:te_aw_next_count <= te_aw_rows_max }
+				add_to_variable_list = { name = te_aw_p_next target = scope:te_aw_s }
+			}
+		}
+	}
+	set_variable = {
+		name = te_aw_nw
+		value = {
+			value = local_var:te_aw_use
+			divide = scope:te_aw_a.te_aw_effectiveness
+			add = te_aw_next_wings
+		}
+		days = 45
+	}
+	set_variable = {
+		name = te_aw_nd
+		value = {
+			value = local_var:te_aw_h
+			add = te_aw_next_done
+		}
+		days = 45
+	}
+}
+
+# ---- The panel ----
+
+# What a player's panel shows that would cost too much to work out each frame: it is
+# as old as the month. The entry's buttons and the figures beside them are live.
+# Scope: country, a player's, after its wings and orders are settled.
+te_aw_note_panel = {
+	set_variable = { name = te_aw_p_levels value = te_aw_levels }
+	set_variable = { name = te_aw_p_supply value = te_aw_supply_share }
+	set_variable = { name = te_aw_p_ground value = te_aw_ground_now }
+	set_variable = { name = te_aw_p_ally value = te_aw_ally_points }
+	te_aw_clear_panel_lists = yes
+	set_variable = { name = te_aw_p_hurt_n value = 0 }
+	save_scope_as = te_aw_pc
+	ordered_scope_state = {
+		limit = { b:building_air_base ?= { level >= 1 } }
+		order_by = te_aw_crew_weight
+		max = 200
+		check_range_bounds = no
+		save_scope_as = te_aw_s
+		scope:te_aw_pc = {
+			add_to_variable_list = { name = te_aw_p_bases target = scope:te_aw_s }
+		}
+	}
+	ordered_scope_state = {
+		limit = { te_aw_state_damaged = yes }
+		order_by = te_aw_damage_max
+		max = 200
+		check_range_bounds = no
+		save_scope_as = te_aw_s
+		scope:te_aw_pc = {
+			change_variable = { name = te_aw_p_hurt_n add = 1 }
+			if = {
+				limit = { var:te_aw_p_hurt_n <= te_aw_rows_max }
+				add_to_variable_list = { name = te_aw_p_hurt target = scope:te_aw_s }
+			}
+		}
+	}
+	te_aw_forecast_again = yes
+}
+
+te_aw_clear_panel_lists = {
+	if = {
+		limit = { has_variable_list = te_aw_p_bases }
+		clear_variable_list = te_aw_p_bases
+	}
+	if = {
+		limit = { has_variable_list = te_aw_p_hurt }
+		clear_variable_list = te_aw_p_hurt
 	}
 }
 
@@ -1280,20 +1348,38 @@ te_aw_drop_state_modifiers = {
 # ---- Orders ----
 
 # $KIND$ is 0 to 3. They count from the next raids. Raids need bombers, so an order
-# to bomb raises an effort of 0. Scope: country.
+# to bomb raises a share of none, and Home Defense turns every wing to the defense.
+# Scope: country.
 te_aw_order = {
 	set_variable = { name = te_aw_target value = $KIND$ }
 	if = {
-		limit = {
-			var:te_aw_target >= 1
-			te_aw_effort_now < 1
+		limit = { var:te_aw_target = 0 }
+		set_variable = { name = te_aw_share value = 0 }
+	}
+	else_if = {
+		limit = { te_aw_share_now < te_aw_share_floor }
+		set_variable = { name = te_aw_share value = te_aw_share_start }
+	}
+}
+
+# More of the wings to bomb, or fewer, in points of percentage.
+# Scope: country.
+te_aw_move_share = {
+	set_variable = {
+		name = te_aw_share
+		value = {
+			value = te_aw_share_now
+			add = $MORE$
+			subtract = $LESS$
+			min = te_aw_share_least
+			max = 100
 		}
-		set_variable = { name = te_aw_effort value = 1 }
 	}
 }
 
 # A new order's forecast, a player's only, from te_aw.3: a button's hover walks its
-# effect each frame, so the walk of the enemy's states waits for the click.
+# effect each frame, so the walk of the enemy's states waits for the click. The
+# month ends with it too (te_aw_note_panel), after the wings have changed role.
 # Scope: country.
 te_aw_forecast_again = {
 	if = {
@@ -1343,10 +1429,10 @@ te_aw_next_enemy = {
 	}
 }
 
-# The AI's peace: a third of the wings bomb, and Multirole once it has jets and can
+# The AI's peace: 35% of the wings bomb, and Multirole once it has jets and can
 # pay for them. Never in a war. Scope: country.
 te_aw_ai_peace = {
-	set_variable = { name = te_aw_effort value = 1 }
+	set_variable = { name = te_aw_share value = te_aw_share_start }
 	if = {
 		limit = {
 			NOT = { has_variable = te_aw_multirole }
@@ -1370,14 +1456,14 @@ te_aw_ai_choose = {
 			}
 			gold_reserves > te_aw_ai_reserve
 		}
-		set_variable = { name = te_aw_effort value = 3 }
+		set_variable = { name = te_aw_share value = 100 }
 	}
 	else_if = {
 		limit = { gold_reserves > te_aw_ai_reserve }
-		set_variable = { name = te_aw_effort value = 2 }
+		set_variable = { name = te_aw_share value = 65 }
 	}
 	else = {
-		set_variable = { name = te_aw_effort value = 1 }
+		set_variable = { name = te_aw_share value = te_aw_share_start }
 	}
 	if = {
 		limit = {
@@ -1389,7 +1475,6 @@ te_aw_ai_choose = {
 			}
 		}
 		te_aw_order = { KIND = 0 }
-		set_variable = { name = te_aw_effort value = 0 }
 	}
 	else_if = {
 		limit = {
@@ -1429,7 +1514,6 @@ te_aw_end_war = {
 	remove_variable = te_aw_war
 	remove_variable = te_aw_target
 	remove_variable = te_aw_enemy
-	remove_variable = te_aw_flown
 	remove_variable = te_aw_plan
 	remove_variable = te_aw_hits
 	remove_variable = te_aw_city_run
@@ -1454,7 +1538,14 @@ te_aw_end = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_aw_aircraft_modifier }
 	remove_modifier_if_exists_effect = { MODIFIER = te_aw_retraining_modifier }
 	remove_variable = te_aw_in
-	remove_variable = te_aw_effort
+	remove_variable = te_aw_share
+	remove_variable = te_aw_retrain_m
+	te_aw_clear_panel_lists = yes
+	remove_variable = te_aw_p_levels
+	remove_variable = te_aw_p_supply
+	remove_variable = te_aw_p_ground
+	remove_variable = te_aw_p_ally
+	remove_variable = te_aw_p_hurt_n
 	remove_variable = te_aw_b
 	remove_variable = te_aw_i
 	remove_variable = te_aw_gain
