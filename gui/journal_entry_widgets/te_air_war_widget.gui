@@ -470,6 +470,7 @@ types te_aw_widget_types
 
 	### Four figures of the war, two to a row.
 	type te_aw_overview = te_aw_panel {
+		parentanchor = hcenter
 		spacing = 4
 
 		flowcontainer = {
@@ -626,6 +627,7 @@ types te_aw_widget_types
 
 	### The orders: whom and what we bomb, how many wings do it, and the doctrine.
 	type te_aw_orders = flowcontainer {
+		parentanchor = hcenter
 		direction = vertical
 		ignoreinvisible = yes
 
@@ -976,6 +978,7 @@ types te_aw_widget_types
 
 	### The states the next raid hits, worked out at the month and after each order.
 	type te_aw_next_raid = flowcontainer {
+		parentanchor = hcenter
 		direction = vertical
 		ignoreinvisible = yes
 		visible = "[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_target'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_next_count_shown'), '(CFixedPoint)0' ) )]"
@@ -1064,6 +1067,7 @@ types te_aw_widget_types
 
 	### Our wings by role, over the levels of our Air Bases.
 	type te_aw_wings = flowcontainer {
+		parentanchor = hcenter
 		direction = vertical
 		ignoreinvisible = yes
 		visible = "[GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -1165,6 +1169,7 @@ types te_aw_widget_types
 
 	### What the enemy's bombers have done to us.
 	type te_aw_raids_on_us = flowcontainer {
+		parentanchor = hcenter
 		direction = vertical
 		ignoreinvisible = yes
 		visible = "[Or( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_bombed'), '(CFixedPoint)1' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_hurt_count'), '(CFixedPoint)0' ) )]"
@@ -1232,6 +1237,7 @@ types te_aw_widget_types
 
 	### What this war has cost our wings.
 	type te_aw_this_war = flowcontainer {
+		parentanchor = hcenter
 		direction = vertical
 		ignoreinvisible = yes
 		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_lost_shown'), '(CFixedPoint)0.05' )]"
@@ -1277,6 +1283,7 @@ types te_aw_widget_types
 
 	### Our Air Bases, state by state. Closed until asked for.
 	type te_aw_bases = flowcontainer {
+		parentanchor = hcenter
 		direction = vertical
 		ignoreinvisible = yes
 		visible = "[GetScriptedGui('te_aw_has_bases_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
