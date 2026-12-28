@@ -1,0 +1,15 @@
+﻿# Popup settings: what stands, 0 the popup, 1 a notification, 2 neither.
+te_pop_now_px_stake = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pop_px_stake }
+		add = var:te_pop_px_stake
+	}
+}
+te_pop_now_reb_start = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pop_reb_start }
+		add = var:te_pop_reb_start
+	}
+}

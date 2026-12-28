@@ -1,0 +1,175 @@
+﻿### Popup settings (docs/systems/mod_systems/popup_settings.md): one row for each kind of
+### event the player can have as its popup, as a notification or not at all. Opened by the
+### button beside Map Room in the Timeline Extended window (te_popup = popup_settings);
+### instanced by gui/te_popups.gui. It reads GetPlayer only.
+###
+### A FURTHER ROW: a te_pop_row beside these, and what the doc's "Adding a Kind" lists.
+###
+### WIDTHS. 640 wide, about 580 inside: the name 280, buttons of 90, 110 and 80, gaps of 6.
+
+types te_popup_settings_types
+{
+	type te_pop_window_button = button {
+		visible = "[GetScriptedGui('te_pop_button_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		using = default_button
+		size = { 100 26 }
+		text = "te_pop_title"
+		tooltip = "te_pop_button_tt"
+		onclick = "[GetVariableSystem.Set('te_popup', 'popup_settings')]"
+	}
+
+	type te_pop_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+		margin = { 4 4 }
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 280 -1 }
+			maximumsize = { 280 -1 }
+			parentanchor = vcenter
+			align = left|nobaseline
+			fontsize = 17
+			block "row_name" {}
+		}
+		flowcontainer = {
+			direction = horizontal
+			parentanchor = vcenter
+			spacing = 6
+			block "row_buttons" {}
+		}
+	}
+
+	type te_popup_settings_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'popup_settings')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_pop_title"
+		}
+		blockoverride "popup_size" {
+			size = { 660 360 }
+		}
+		blockoverride "popup_list" {
+			te_nation_note = {
+				text = "te_pop_intro"
+			}
+			te_pop_row = {
+				visible = "[GetScriptedGui('te_pop_row_px_stake_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				blockoverride "row_name" {
+					text = "te_pop_name_px_stake"
+					tooltip = "te_pop_name_px_stake_tt"
+				}
+				blockoverride "row_buttons" {
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_px_stake'), '(CFixedPoint)0' )]"
+							tooltip = "te_pop_event_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_event"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_px_stake'), '(CFixedPoint)1' )]"
+							tooltip = "te_pop_notice_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_notice"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 80 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_px_stake'), '(CFixedPoint)2' )]"
+							tooltip = "te_pop_none_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_none"
+						}
+					}
+				}
+			}
+			te_pop_row = {
+				visible = "[GetScriptedGui('te_pop_row_reb_start_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				blockoverride "row_name" {
+					text = "te_pop_name_reb_start"
+					tooltip = "te_pop_name_reb_start_tt"
+				}
+				blockoverride "row_buttons" {
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_reb_start'), '(CFixedPoint)0' )]"
+							tooltip = "te_pop_event_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_event"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_reb_start'), '(CFixedPoint)1' )]"
+							tooltip = "te_pop_notice_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_notice"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 80 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_reb_start'), '(CFixedPoint)2' )]"
+							tooltip = "te_pop_none_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_none"
+						}
+					}
+				}
+			}
+		}
+	}
+}

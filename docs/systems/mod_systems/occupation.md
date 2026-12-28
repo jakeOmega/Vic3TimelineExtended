@@ -44,11 +44,13 @@ down a month toward the sum of these:
 | Base | 20 |
 | The government's legitimacy | (legitimacy - 50) x 0.4, from -20 to +20 |
 | The course | Punish -25, Hold 0, Rebuild +20 (nothing while the occupier is in default) |
+| The country's stance | Cooperate +10, Wait 0, Obstruct -15 |
 | A day to leave is named | +10 |
 | Bitterness from the war | -0.3 x Resistance, gone after five years |
 | Years | -3 for each after the fifth, to -15 |
 
-**Rooted** (0 to 100) is how far the government stands on its own. It gains Consent / 30 a month while the settlement holds: the laws on
+**Rooted** (0 to 100) is how far the government stands on its own. It gains Consent / 30 a month while the settlement holds, a quarter more under Cooperate, and
+less by 1 for every 25 of ground its strongest rebellion holds. The settlement holds while the laws on
 who governs and who votes are those of the first day, or the occupier's own. It loses 4 a month when they don't. So a
 beaten country that votes its old constitution back gets the bad ending, unless its occupier takes the new laws as the
 settlement (Accept the New Laws), at 15 Rooted. An AI occupier does that once Rooted is at 0. The button came from the first
@@ -76,6 +78,27 @@ The occupied country starts no diplomatic plays, except for independence from an
 Consent it has unrest: up to +0.2 radicalism in its movements, 30% worse turmoil and, for a subject, 0.2 liberty desire. It can ask for a day once a year.
 A refusal costs 10 Consent and 10 relations.
 
+## The occupied country's stance
+
+One of three, changed at most every 180 days (`te_occ_stance`, 2026-12-28). It works by itself.
+
+| Stance | For it | Against it |
+|---|---|---|
+| Wait | | |
+| Cooperate | Consent's target +10, Rooted 25% faster, and a day named by itself once the government would stand | legitimacy -5 |
+| Obstruct | the garrison's money and the authority x 1.5, half a month a month off the longest stay (about seven years instead of ten), legitimacy +5 | Consent's target -15, relations -2 a month; an authoritarian AI occupier punishes it in the first 18 months |
+
+An AI obstructs an occupier that punishes it or that it resisted hard, cooperates with one that rebuilds it or at 40 Consent, and else waits.
+
+## Rebellions
+
+With `te_reb_on` too ([rebellions.md](rebellions.md)):
+
+- **Unrest feeds them.** At no Consent a rebellion's chance is x 1.5 and a movement needs 15% less activism.
+- **The occupier fights them.** A quarter of its army, shared over the countries it occupies, counts in the Army's Reach.
+- **It is half a garrison** ([garrisons.md](garrisons.md)): no state of an occupied country counts as worse than half held. That goes on the day it leaves.
+  It can't build garrisons there, since the states aren't its own.
+
 ## How one ends
 
 The occupier names a day (twelve months on, not to be taken back) or leaves at once. In month 108 a day is named by itself, so none lasts
@@ -85,7 +108,13 @@ longer than ten years.
 |---|---|---|
 | 75 or more, and the settlement holds | relations +50, it owes an obligation, legitimacy +10 for ten years | prestige +5% for ten years |
 | 40 or more, or over within six months | relations +10 | nothing |
-| less | relations -30, legitimacy -10 and radicalism +0.1 for ten years | prestige -5% for five years |
+| less | it failed: see below | prestige -5% for five years |
+
+**A failed one** asks the country (`te_occ.4`, 2026-12-28). Bring back the old constitution: the two laws from before the war return and
+relations fall by 50. Or the government stays: legitimacy -10 and radicalism +0.1 for ten years, relations -10, and with Rebellions on the
+angriest movement that could rise does, at 40 Ground Held (`te_occ_opponents_rise`). The old laws are those of the last month of war
+(`te_occ_remember_laws`): nobody has read whether the game changes laws before or after `on_enforced`. A script that opens an occupation
+gives none, and the first choice isn't offered. Both entries say each month which end it would be today.
 
 An occupier that is also the overlord is asked whether to free the country (relations +20) or keep it (+20 liberty desire).
 

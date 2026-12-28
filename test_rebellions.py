@@ -56,10 +56,11 @@ class SwitchTests(unittest.TestCase):
         self.assertIn("te_reb_stands = no", _block(ENTRY, "je_te_rebellions"))
 
     def test_nothing_else_in_the_mod_calls_in(self):
-        """While the switch is off, no other file may start a rebellion."""
+        """While the switch is off, no other file may start a rebellion. Occupation's one start reads it
+        (test_occupation.py)."""
         for folder in ("common", "events"):
             for path in (ROOT / folder).rglob("*.txt"):
-                if "te_rebel" not in path.name:
+                if "te_rebel" not in path.name and path.name != "te_occupation_effects.txt":
                     self.assertNotRegex(path.read_text(encoding="utf-8-sig"), r"\bte_reb_start = \{", str(path))
 
 

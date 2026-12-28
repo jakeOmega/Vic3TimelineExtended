@@ -76,6 +76,47 @@ te_occ_is_paid = {
 	var:te_occ_power ?= { in_default = no }
 }
 
+# Its own answer: 0 or none Wait, 1 Cooperate, 2 Obstruct.
+te_occ_cooperates = { var:te_occ_stance ?= 1 }
+te_occ_obstructs = { var:te_occ_stance ?= 2 }
+
+# What it would leave behind today, te_occ_finish's own tests.
+te_occ_fc_stands = {
+	te_occ_rooted_now >= te_occ_rooted_good
+	te_occ_settlement_holds = yes
+}
+te_occ_fc_open = {
+	OR = {
+		te_occ_rooted_now >= te_occ_rooted_fair
+		te_occ_months_now < te_occ_too_short
+	}
+}
+
+# Scope: country whose occupation failed. We know its old laws, and it has others now.
+te_occ_old_order_waits = {
+	has_variable = te_occ_back_rule
+	has_variable = te_occ_back_vote
+	NOT = {
+		has_law = var:te_occ_back_rule
+		has_law = var:te_occ_back_vote
+	}
+}
+
+# Scope: political movement, in a country whose occupation failed.
+te_occ_would_rise = {
+	te_reb_kind_fights = yes
+	NOT = { has_variable = te_reb_seat }
+	NOT = { has_variable = te_reb_quiet }
+	te_reb_in_civil_war = no
+	save_temporary_scope_as = te_reb_mv
+	te_reb_has_ground = yes
+}
+# Scope: country.
+te_occ_has_risers = {
+	te_reb_country = yes
+	any_political_movement = { te_occ_would_rise = yes }
+}
+
 te_occ_day_named = { has_variable = te_occ_left }
 
 # Scope: country, occupied. The laws on who governs and who votes are those of the day
@@ -124,6 +165,7 @@ te_occ_ai_means_harm = {
 	OR = {
 		has_law = law_type:law_total_war
 		var:te_occ_focus ?= { te_occ_bitter_now >= te_ins_bitter_from }
+		var:te_occ_focus ?= { te_occ_obstructs = yes }
 	}
 	var:te_occ_focus ?= { te_occ_months_now < te_occ_ai_harm_months }
 }
@@ -134,5 +176,21 @@ te_occ_ai_time_to_go = {
 		te_occ_rooted_now >= te_occ_ai_go_rooted
 		var:te_occ_months >= te_occ_ai_go_months
 		var:te_occ_power ?= { in_default = yes }
+	}
+}
+
+# Scope: country, occupied, an AI. It works with an occupier that treats it well, and against
+# one that punishes it or that it fought to the end.
+te_occ_ai_would_obstruct = {
+	OR = {
+		te_occ_punished = yes
+		te_occ_bitter_now >= te_ins_bitter_from
+	}
+}
+te_occ_ai_would_cooperate = {
+	te_occ_ai_would_obstruct = no
+	OR = {
+		te_occ_is_paid = yes
+		te_occ_consent_now >= 40
 	}
 }
