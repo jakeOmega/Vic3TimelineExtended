@@ -127,6 +127,33 @@ class AirBaseTests(unittest.TestCase):
                          set(re.findall(units, _block(VALUES, "te_aw_force_now"))))
 
 
+class InfamyTests(unittest.TestCase):
+    def test_cities_alone_cost_infamy_and_less_than_fades(self):
+        """Infamy fades by 5 a year (BASE_YEARLY_INFAMY_DECAY_RATE), so bombing alone never makes a country infamous."""
+        self.assertLess(_value("te_aw_infamy_per_effort") * _value("te_aw_effort_max") * 12, 5)
+        self.assertEqual(EFFECTS.count("change_infamy"), 1)
+        for key in ("te_aw_industry_button_tt", "te_aw_rail_button_tt"):
+            self.assertIn("costs no [concept_infamy]", _text(key))
+        self.assertNotIn("costs no [concept_infamy]", _text("te_aw_cities_button_tt"))
+
+
+class DisarmamentTests(unittest.TestCase):
+    def test_treaties_and_collapse_take_the_base_with_the_military_base(self):
+        for path in ("common/treaty_articles/107_dmz_and_disarmament.txt",
+                     "common/scripted_effects/treaty_article_effects.txt",
+                     "common/scripted_effects/extra_effects.txt",
+                     "common/scripted_triggers/te_treaty_ai_demand_triggers.txt"):
+            text = _read(path)
+            for verb in ("has_building", "remove_building"):
+                with self.subTest(file=path, verb=verb):
+                    self.assertEqual(text.count(f"{verb} = building_air_base"),
+                                     text.count(f"{verb} = building_military_base"))
+
+    def test_none_is_built_in_a_demilitarized_zone(self):
+        body = _block(_read("common/buildings/05_zz_te_air_base.txt"), "building_air_base")
+        self.assertIn("NOT = { has_variable = has_demilitarized_zone }", body)
+
+
 class BalanceTests(unittest.TestCase):
     def test_strength_counts_each_aircraft_by_its_offense(self):
         offense = {}

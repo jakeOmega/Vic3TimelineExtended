@@ -2790,6 +2790,7 @@ nd_state_has_military_target = {
 		has_building = building_naval_logistics_center
 		has_building = building_conscription_center
 		has_building = building_military_base
+		has_building = building_air_base
 	}
 }
 
