@@ -296,8 +296,8 @@ te_io_more_sgui = {
 	}
 }
 
-# The founding page's choices. op: 1 opens the page; 11 to 13 the purpose, 21 to
-# 25 who it is for.
+# The founding page's choices. op: 1 opens the page; 11 to 13 a purpose, 21 to
+# 25 who it is for, 31 to 35 a continent.
 te_io_pick_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -312,7 +312,8 @@ te_io_pick_sgui = {
 		if = {
 			limit = { exists = scope:op }
 			if = {
-				limit = { NOT = { has_variable = te_io_pk } }
+				limit = { te_io_pk_count = 0 }
+				set_variable = { name = te_io_pk_3 value = 1 }
 				set_variable = { name = te_io_pk value = 3 }
 				set_variable = { name = te_io_pb value = 1 }
 			}
@@ -322,7 +323,10 @@ te_io_pick_sgui = {
 				clear_variable_list = te_io_dx
 			}
 			if = {
-				limit = { scope:op > 20 }
+				limit = {
+					scope:op > 20
+					scope:op < 30
+				}
 				set_variable = {
 					name = te_io_pb
 					value = {
@@ -331,15 +335,37 @@ te_io_pick_sgui = {
 					}
 				}
 			}
+			if = {
+				limit = { scope:op = 11 }
+				te_io_pick_kind = { K = 1 }
+			}
 			else_if = {
-				limit = { scope:op > 10 }
-				set_variable = {
-					name = te_io_pk
-					value = {
-						value = scope:op
-						subtract = 10
-					}
-				}
+				limit = { scope:op = 12 }
+				te_io_pick_kind = { K = 2 }
+			}
+			else_if = {
+				limit = { scope:op = 13 }
+				te_io_pick_kind = { K = 3 }
+			}
+			else_if = {
+				limit = { scope:op = 31 }
+				te_io_pick_region = { R = 1 }
+			}
+			else_if = {
+				limit = { scope:op = 32 }
+				te_io_pick_region = { R = 2 }
+			}
+			else_if = {
+				limit = { scope:op = 33 }
+				te_io_pick_region = { R = 3 }
+			}
+			else_if = {
+				limit = { scope:op = 34 }
+				te_io_pick_region = { R = 4 }
+			}
+			else_if = {
+				limit = { scope:op = 35 }
+				te_io_pick_region = { R = 5 }
 			}
 			te_io_draft_show = yes
 		}

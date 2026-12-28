@@ -5,15 +5,17 @@
 # THE STORE. Global te_io_store, a container whose list te_io_all holds every
 # organization.
 # AN ORGANIZATION is a container tagged te_io_org, with
-#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation
+#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation; te_io_k_1 to te_io_k_3 mark those
+#              it has besides (te_io_does)
 #   te_io_b    who it is for: 1 a region, 2 a heritage, 3 a former empire, 4
 #              countries outside any bloc, 5 anyone, 6 those named in te_io_l
-#   te_io_rg   the region (te_io_region), read when te_io_b is 1
+#   te_io_rg   the region (te_io_region), read when te_io_b is 1; te_io_rg_1 to te_io_rg_5 mark
+#              those it is for besides (te_io_region_in)
 #   te_io_f    the founder, whose heritage or empire it is
 #   te_io_nm   its name's code (te_io_name_pick)
 #   te_io_d    the charter's level, 1 to 3
 #   te_io_m    list: the members, the one record of who sits where
-#   te_io_n, te_io_sh, te_io_pw   members, share of world GDP, strength
+#   te_io_n, te_io_sh   members, share of world GDP
 #   te_io_y0   the year it was founded
 #   te_io_ad, te_io_am   the country it acts against and for how many months more
 #   te_io_mt   the motion before it: 0 none, 1 admit, 2 deepen, 3 loosen, 4
@@ -25,6 +27,7 @@
 #   te_io_mo   set while the AI members have yet to vote
 #   te_io_hl, te_io_hq   list: the last motions settled, containers tagged te_io_past
 #              (te_io_record), and the number of the newest
+#   te_io_pq   what a seat takes, or would, from the player looking at its page
 #   te_io_fy, te_io_fn, te_io_fz   while its page is drawn: how many lean for, against, neither
 #   te_io_mx   votes for that each vote against takes, by the motion (te_io_mul_for)
 #   te_io_mr, te_io_mv   a motion to change a rule: which, and to what
@@ -61,7 +64,8 @@
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
-# te_io_nh (how many the last two would hold), te_io_pk, te_io_pb, te_io_p_1 to te_io_p_8 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
+# te_io_nh (how many the last two would hold), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_3 (each chosen), te_io_pb, te_io_pr_1 to
+# te_io_pr_5 (continents added), te_io_p_1 to te_io_p_8 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
 # (its rows) and te_io_dx (whom the player leaves out) (the founding page), te_io_ev_* (what the latest notice is about).
 # On whoever is attacked: te_io_pa (by whom), te_io_pc (list: the organizations that have
 # called their members) and, while it is asked about again, te_io_late.
@@ -287,7 +291,6 @@ te_io_count = {
 		}
 		set_variable = { name = te_io_sh value = te_io_share_now }
 		te_io_weigh = yes
-		set_variable = { name = te_io_pw value = te_io_power }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	}
 }
 
@@ -415,11 +418,21 @@ te_io_draft = {
 			set_variable = { name = te_io_k value = scope:te_io_fo.var:te_io_pk }
 			set_variable = { name = te_io_b value = scope:te_io_fo.var:te_io_pb }
 			set_variable = { name = te_io_rg value = scope:te_io_fo.te_io_region }
+			te_io_picked = { P = te_io_pk_1 O = te_io_k_1 }
+			te_io_picked = { P = te_io_pk_2 O = te_io_k_2 }
+			te_io_picked = { P = te_io_pk_3 O = te_io_k_3 }
+			if = {
+				limit = { var:te_io_b = 1 }
+				te_io_picked = { P = te_io_pr_1 O = te_io_rg_1 }
+				te_io_picked = { P = te_io_pr_2 O = te_io_rg_2 }
+				te_io_picked = { P = te_io_pr_3 O = te_io_rg_3 }
+				te_io_picked = { P = te_io_pr_4 O = te_io_rg_4 }
+				te_io_picked = { P = te_io_pr_5 O = te_io_rg_5 }
+			}
 			set_variable = { name = te_io_f value = scope:te_io_fo }
 			set_variable = { name = te_io_d value = 1 }
 			set_variable = { name = te_io_am value = 0 }
 			set_variable = { name = te_io_n value = 1 }
-			set_variable = { name = te_io_pw value = 0 }
 			set_variable = { name = te_io_mt value = 0 }
 			set_variable = { name = te_io_ml value = 0 }
 			set_variable = { name = te_io_mc value = 0 }
@@ -459,13 +472,61 @@ te_io_draft = {
 	}
 }
 
+# The founder has chosen $P$, so the draft has $O$. Scope: organization, a draft.
+te_io_picked = {
+	if = {
+		limit = { scope:te_io_fo = { has_variable = $P$ } }
+		set_variable = { name = $O$ value = 1 }
+	}
+}
+
+# The founding page's purpose $K$, on or off; the last one stays. The first of them, by
+# number, is te_io_pk. Scope: the player.
+te_io_pick_kind = {
+	if = {
+		limit = {
+			has_variable = te_io_pk_$K$
+			te_io_pk_count > 1
+		}
+		remove_variable = te_io_pk_$K$
+	}
+	else = {
+		set_variable = { name = te_io_pk_$K$ value = 1 }
+	}
+	if = {
+		limit = { has_variable = te_io_pk_1 }
+		set_variable = { name = te_io_pk value = 1 }
+	}
+	else_if = {
+		limit = { has_variable = te_io_pk_2 }
+		set_variable = { name = te_io_pk value = 2 }
+	}
+	else = {
+		set_variable = { name = te_io_pk value = 3 }
+	}
+}
+# Continent $R$, on or off. The founder's own is always in. Scope: the player.
+te_io_pick_region = {
+	if = {
+		limit = { has_variable = te_io_pr_$R$ }
+		remove_variable = te_io_pr_$R$
+	}
+	else_if = {
+		limit = { NOT = { te_io_region = $R$ } }
+		set_variable = { name = te_io_pr_$R$ value = 1 }
+	}
+}
+
 # The name's code: the purpose times a hundred, plus who it is for. The general
 # name, 10, carries the founder's adjective, and serves where the proper one
 # is taken. te_io_name says each. Scope: organization.
 te_io_name_pick = {
 	set_variable = { name = te_io_nm value = 10 }
 	if = {
-		limit = { var:te_io_b = 1 }
+		limit = {
+			var:te_io_b = 1
+			te_io_one_region = yes
+		}
 		set_variable = { name = te_io_nm value = var:te_io_rg }
 	}
 	else_if = {
@@ -782,20 +843,20 @@ te_io_forget = {
 te_io_best = {
 	if = {
 		limit = {
-			scope:te_io_o.var:te_io_k = $K$
-			var:te_io_v_$N$ < scope:te_io_o.var:te_io_pw
+			scope:te_io_o = { te_io_does = { K = $K$ } }
+			var:te_io_v_$N$ < scope:te_io_o.te_io_power_$K$
 		}
-		set_variable = { name = te_io_v_$N$ value = scope:te_io_o.var:te_io_pw }
+		set_variable = { name = te_io_v_$N$ value = scope:te_io_o.te_io_power_$K$ }
 		set_variable = { name = te_io_o_$N$ value = scope:te_io_o }
 	}
 }
 te_io_worst = {
 	if = {
 		limit = {
-			scope:te_io_o.var:te_io_k = $K$
-			var:te_io_v_$N$ < scope:te_io_o.var:te_io_pw
+			scope:te_io_o = { te_io_does = { K = $K$ } }
+			var:te_io_v_$N$ < scope:te_io_o.te_io_power_$K$
 		}
-		set_variable = { name = te_io_v_$N$ value = scope:te_io_o.var:te_io_pw }
+		set_variable = { name = te_io_v_$N$ value = scope:te_io_o.te_io_power_$K$ }
 	}
 }
 # Sets a modifier again only when its size changed, or when a civil war's winner
@@ -1490,7 +1551,23 @@ te_io_ai_found = {
 				any_rival_country = { is_country_alive = yes }
 			}
 		}
+		# Some markets and pacts are a council too.
+		if = {
+			limit = {
+				NOT = { var:te_io_pk = 3 }
+				has_technology_researched = multilateral_alliances
+				te_io_free_for = { K = 3 }
+			}
+			random = {
+				chance = 30
+				set_variable = { name = te_io_pk_3 value = 1 }
+			}
+		}
 		te_io_draft = yes
+		if = {
+			limit = { has_variable = te_io_pk_3 }
+			remove_variable = te_io_pk_3
+		}
 		if = {
 			limit = {
 				exists = scope:te_io_o
@@ -1524,7 +1601,7 @@ te_io_calm = {
 			limit = { has_variable_list = te_io_all }
 			every_in_list = {
 				variable = te_io_all
-				limit = { var:te_io_k = 3 }
+				limit = { te_io_does = { K = 3 } }
 				save_scope_as = te_io_o
 				every_in_list = {
 					variable = te_io_m
@@ -1555,7 +1632,7 @@ te_io_call = {
 		every_in_list = {
 			variable = te_io_all
 			limit = {
-				var:te_io_k = 1
+				te_io_does = { K = 1 }
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_target }
 			}
 			save_scope_as = te_io_o
@@ -1988,6 +2065,7 @@ te_io_show = {
 		add_to_variable_list = { name = te_io_view target = scope:te_io_o }
 		scope:te_io_o = {
 			te_io_rules_fill = yes
+			set_variable = { name = te_io_pq value = scope:te_io_pl.te_io_price }
 			if = {
 				limit = { scope:te_io_pl = { has_variable = te_io_xm } }
 				te_io_rows_members = { MAX = 500 }
@@ -2261,6 +2339,7 @@ te_io_draft_show = {
 	if = {
 		limit = { exists = scope:te_io_o }
 		te_io_draft_choose = yes
+		scope:te_io_o = { set_variable = { name = te_io_pq value = scope:te_io_pl.te_io_price } }
 		# The page's buttons read scope:te_io_o, which is this one's.
 		set_variable = { name = te_io_dr value = scope:te_io_o }
 		add_to_variable_list = { name = te_io_dl target = scope:te_io_o }

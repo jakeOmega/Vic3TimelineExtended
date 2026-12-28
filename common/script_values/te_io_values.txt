@@ -22,28 +22,29 @@ te_io_lean_against = -10
 te_io_calm_to = 50
 
 # ---- the organization -------------------------------------------------------
-# How strong its bonus is: the charter's level, less in a small market or a
-# small council. Scope: organization.
-te_io_power = {
+# How strong its bonus is for each purpose (te_io_does): the charter's level, less in a
+# small market or a small council. Scope: organization.
+te_io_power_1 = { value = var:te_io_d }
+te_io_power_2 = {
 	value = var:te_io_d
-	if = {
-		limit = { var:te_io_k = 2 }
-		multiply = {
+	multiply = {
+		value = var:te_io_sh
+		divide = {
 			value = var:te_io_sh
-			divide = {
-				value = var:te_io_sh
-				add = 0.1
-			}
+			add = 0.1
 		}
 	}
-	else_if = {
-		limit = { var:te_io_k = 3 }
-		multiply = {
+	multiply = 10
+	round = yes
+	divide = 10
+}
+te_io_power_3 = {
+	value = var:te_io_d
+	multiply = {
+		value = var:te_io_n
+		divide = {
 			value = var:te_io_n
-			divide = {
-				value = var:te_io_n
-				add = 6
-			}
+			add = 6
 		}
 	}
 	multiply = 10
@@ -51,17 +52,29 @@ te_io_power = {
 	divide = 10
 }
 # The page's figures: a line of a modifier's in a hundred, times what it is
-# applied at. test_te_organizations.py holds them to te_io_modifiers.txt.
-te_io_show_3 = {
-	value = var:te_io_pw
-	multiply = 3
-}
-te_io_show_5 = {
-	value = var:te_io_pw
+# applied at, by purpose. test_te_organizations.py holds them to te_io_modifiers.txt.
+te_io_show_1_5 = {
+	value = te_io_power_1
 	multiply = 5
 }
-te_io_show_10 = {
-	value = var:te_io_pw
+te_io_show_1_10 = {
+	value = te_io_power_1
+	multiply = 10
+}
+te_io_show_2_10 = {
+	value = te_io_power_2
+	multiply = 10
+}
+te_io_show_3_3 = {
+	value = te_io_power_3
+	multiply = 3
+}
+te_io_show_3_5 = {
+	value = te_io_power_3
+	multiply = 5
+}
+te_io_show_3_10 = {
+	value = te_io_power_3
 	multiply = 10
 }
 te_io_show_share = {
@@ -158,32 +171,36 @@ te_io_state_region = {
 # Influence a seat in scope:te_io_o takes from the country in scope: the more it
 # binds, the more, twice that from a major power and four times from a great one, who have
 # the influence to spare. The bigger it is, or for trade the deeper its charter, the
-# more a seat gives and the more it costs. One a start date has may set
+# more a seat gives and the more it costs. Several purposes cost their sum. One a start date has may set
 # a price of its own (te_io_sp), the same for all: 32 members would pay 245 each.
 te_io_price = {
-	value = {
-		value = scope:te_io_o.var:te_io_n
-		subtract = 10
-		divide = 2
-		min = 0
-		max = 25
-		add = 50
-	}
+	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_k = 1 }
-		value = 100
+		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
 		add = {
 			value = scope:te_io_o.var:te_io_n
 			subtract = 3
 			multiply = 5
 			min = 0
+			add = 100
 		}
 	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_k = 2 }
-		value = {
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 2 } } }
+		add = {
 			value = scope:te_io_o.var:te_io_d
 			multiply = 25
+			add = 50
+		}
+	}
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 3 } } }
+		add = {
+			value = scope:te_io_o.var:te_io_n
+			subtract = 10
+			divide = 2
+			min = 0
+			max = 25
 			add = 50
 		}
 	}
@@ -243,10 +260,9 @@ te_io_st_fit = {
 # draws it in, and each rival among the members keeps it out; for trade, a rich
 # market does.
 te_io_st_need = {
-	value = 5
+	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_k = 1 }
-		value = 0
+		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
 		every_rival_country = {
 			if = {
 				limit = { te_io_outsider = no }
@@ -266,13 +282,17 @@ te_io_st_need = {
 		}
 		max = 40
 	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_k = 2 }
-		value = {
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 2 } } }
+		add = {
 			value = scope:te_io_o.var:te_io_sh
 			multiply = 100
 			max = 25
 		}
+	}
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 3 } } }
+		add = 5
 	}
 }
 
@@ -291,7 +311,7 @@ te_io_st_against = {
 			every_in_list = {
 				variable = te_io_all
 				limit = {
-					var:te_io_k = scope:te_io_o.var:te_io_k
+					te_io_shares_purpose = yes
 					NOT = { this = scope:te_io_o }
 					is_target_in_variable_list = { name = te_io_m target = scope:te_io_c }
 				}
@@ -345,7 +365,7 @@ te_io_st_against = {
 	}
 	if = {
 		limit = {
-			scope:te_io_o.var:te_io_k = 1
+			scope:te_io_o = { te_io_does = { K = 1 } }
 			is_in_power_bloc = yes
 			scope:te_io_o = {
 				any_in_list = {
@@ -560,7 +580,7 @@ te_io_st_terms = {
 		add = -5
 	}
 	if = {
-		limit = { scope:te_io_o.var:te_io_k = 1 }
+		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
 		# Called less often, and what staying out costs.
 		if = {
 			limit = { scope:te_io_o.var:te_io_u_4 = 2 }
@@ -821,7 +841,7 @@ te_io_op_cost = {
 	if = {
 		limit = {
 			scope:te_io_o.var:te_io_mt = 1
-			scope:te_io_o.var:te_io_k = 1
+			scope:te_io_o = { te_io_does = { K = 1 } }
 			NOT = { scope:te_io_o = { has_variable = te_io_sp } }
 			influence < 10
 		}
@@ -1024,11 +1044,91 @@ te_io_ready = {
 	}
 }
 # The founding page: what is chosen, 0 before the page has been opened.
-te_io_pk_now = {
+te_io_pk_1_now = {
 	value = 0
-	if = { limit = { has_variable = te_io_pk } add = var:te_io_pk }
+	if = { limit = { has_variable = te_io_pk_1 } add = 1 }
+}
+te_io_pk_2_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_2 } add = 1 }
+}
+te_io_pk_3_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_3 } add = 1 }
+}
+# How many purposes are chosen.
+te_io_pk_count = {
+	value = te_io_pk_1_now
+	add = te_io_pk_2_now
+	add = te_io_pk_3_now
+}
+# The continents chosen besides the founder's own, which is always in.
+te_io_pr_1_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_io_region = 1
+				has_variable = te_io_pr_1
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_2_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_io_region = 2
+				has_variable = te_io_pr_2
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_3_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_io_region = 3
+				has_variable = te_io_pr_3
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_4_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_io_region = 4
+				has_variable = te_io_pr_4
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_5_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_io_region = 5
+				has_variable = te_io_pr_5
+			}
+		}
+		value = 1
+	}
 }
 te_io_pb_now = {
 	value = 0
 	if = { limit = { has_variable = te_io_pb } add = var:te_io_pb }
+}
+# For the window: whether the organization is one for defense.
+te_io_is_defense = {
+	value = 0
+	if = { limit = { te_io_does = { K = 1 } } value = 1 }
 }

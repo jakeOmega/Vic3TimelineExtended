@@ -71,3 +71,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     that demands money never does; under "Home Soil Occupied" they are called in the month the attacker holds half of a home
     state, and join the war.
 13. Under "And a Vote", a member that stayed out comes up for expulsion once the motion before it is settled.
+14. An organization with two purposes: a member's influence cost is the sum of both prices and it holds both `te_io_mod_*`
+    modifiers, at the strength the page shows for each.

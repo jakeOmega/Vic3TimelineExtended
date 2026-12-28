@@ -723,18 +723,20 @@ first rows: the largest economies, or those that most want in.
 | Trade | International Exchange Standards | 75 influence, and 25 for each charter level past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
 | Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
 
-A major power pays twice the influence and a great power four times. If you belong to several organizations
-for the same purpose, only the best one's bonus counts, so a second one costs
-influence for nothing.
+A major power pays twice the influence and a great power four times. If you
+belong to several organizations for the same purpose, only the best one's bonus
+counts, so a second one costs influence for nothing.
 
 **Founding.** Found an Organization asks what the body is for and whom it is
-for: your part of the world, your heritage, your former empire, the countries
-outside any bloc, or anyone. The page lists the countries that would join today,
-and you need at least two. Leave out any you don't want as first members; below
-them, hover the ones that wouldn't come to see what they lack. Relations count most. For defense, a country also
-looks at its rivals: one it shares with you draws it in, and one already in the
-group keeps it out. An outsider to the circle can still apply, but the members
-are much less likely to have it. Two countries can't join the same organization
+for. It can have several purposes, and members then get every bonus and pay
+every price. It can be for your continent and any others you add, your heritage,
+your former empire, the countries outside any bloc, or anyone. The page lists
+the countries that would join today, and you need at least two. Leave out any
+you don't want as first members; below them, hover the ones that wouldn't come
+to see what they lack. Relations count most. For defense, a country also looks
+at its rivals: one it shares with you draws it in, and one already in the group
+keeps it out. An outsider to the circle can still apply, but the members are
+much less likely to have it. Two countries can't join the same organization
 while one has an embargo on the other. If the embargo comes later, an AI member
 under it soon leaves.
 

@@ -137,13 +137,13 @@ class ModifierTest(unittest.TestCase):
             return float(re.search(r"multiply = ([\d.]+)", block(VALUES, f"te_io_show_{name}")).group(1))
 
         for part, field, name, scale in (
-                ("def", "unit_experience_gain_mult", "10", 100), ("def", "building_training_rate_mult", "10", 100),
-                ("def", "country_diplomatic_play_maneuvers_add", "10", 1),
-                ("trd", "state_trade_advantage_mult", "10", 100), ("trd", "state_trade_capacity_mult", "10", 100),
-                ("con", "country_prestige_mult", "3", 100), ("con", "country_infamy_decay_mult", "5", 100),
-                ("con", "country_improve_relations_speed_mult", "10", 100),
-                ("xdef", "country_diplomatic_play_maneuvers_add", "5", -1),
-                ("xtrd", "state_trade_advantage_mult", "10", -100), ("xcon", "country_prestige_mult", "3", -100),
+                ("def", "unit_experience_gain_mult", "1_10", 100), ("def", "building_training_rate_mult", "1_10", 100),
+                ("def", "country_diplomatic_play_maneuvers_add", "1_10", 1),
+                ("trd", "state_trade_advantage_mult", "2_10", 100), ("trd", "state_trade_capacity_mult", "2_10", 100),
+                ("con", "country_prestige_mult", "3_3", 100), ("con", "country_infamy_decay_mult", "3_5", 100),
+                ("con", "country_improve_relations_speed_mult", "3_10", 100),
+                ("xdef", "country_diplomatic_play_maneuvers_add", "1_5", -1),
+                ("xtrd", "state_trade_advantage_mult", "2_10", -100), ("xcon", "country_prestige_mult", "3_3", -100),
                 ("charter", "country_authority_cost_add", "authority", 1)):
             with self.subTest(part=part, field=field):
                 self.assertAlmostEqual(figure(part, field) * scale, shown(name))
@@ -152,9 +152,9 @@ class ModifierTest(unittest.TestCase):
     def test_the_texts_figures_are_the_scripts(self):
         self.assertEqual(float(LOC["te_io_join_at_n"]), number(VALUES, "te_io_join_at"))
         price = " ".join(block(VALUES, "te_io_price").split())
-        self.assertIn("subtract = 10 divide = 2 min = 0 max = 25 add = 50", price)  # consultation
-        self.assertIn("value = 100 add = { value = scope:te_io_o.var:te_io_n subtract = 3 multiply = 5", price)  # defense
-        self.assertIn("value = scope:te_io_o.var:te_io_d multiply = 25 add = 50", price)  # trade, 75 at the first level
+        self.assertIn("K = 3 } } } add = { value = scope:te_io_o.var:te_io_n subtract = 10 divide = 2 min = 0 max = 25 add = 50", price)  # consultation
+        self.assertIn("K = 1 } } } add = { value = scope:te_io_o.var:te_io_n subtract = 3 multiply = 5 min = 0 add = 100", price)  # defense
+        self.assertIn("K = 2 } } } add = { value = scope:te_io_o.var:te_io_d multiply = 25 add = 50", price)  # trade, 75 at the first level
         self.assertRegex(price, r"rank_value:great_power \} multiply = 4 .*rank_value:major_power \} multiply = 2")
         self.assertIn("GetCustom('te_io_seat_t')", LOC["te_io_page_gives_tt"])
         for key in ("te_io_join_tt",):
@@ -262,7 +262,7 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(self.ops("te_io_rule_sgui"), {n * 10 + i for n, count in RULES.items() for i in range(1, count + 1)})
 
     def test_the_founding_pages_choices(self):
-        want = {1} | set(range(11, 14)) | set(range(21, 26))
+        want = {1} | set(range(11, 14)) | set(range(21, 26)) | set(range(31, 36))
         self.assertEqual(self.ops("te_io_pick_sgui"), want)
 
     def test_the_window_never_previews_an_effect(self):
@@ -274,6 +274,39 @@ class ButtonsTest(unittest.TestCase):
 
 
 RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2}
+
+
+class PurposesTest(unittest.TestCase):
+    """An organization has one purpose or several, and is for one continent or several."""
+
+    def test_nothing_asks_for_its_first_purpose_alone(self):
+        """te_io_k is the first; what a purpose does is asked by te_io_does, or a second one would do nothing."""
+        for name, text in (("values", VALUES), ("effects", EFFECTS), ("guis", SGUIS)):
+            self.assertEqual(re.findall(r"te_io_k [<>=]+ \d", text), [] if name != "effects" else ["te_io_k = 3"] * 2, name)
+
+    def test_each_purpose_and_continent_is_copied_from_the_picks(self):
+        draft = block(EFFECTS, "te_io_draft")
+        for n in (1, 2, 3):
+            self.assertIn(f"te_io_picked = {{ P = te_io_pk_{n} O = te_io_k_{n} }}", draft)
+            for piece in ("gives", "offers", "acts"):
+                self.assertEqual(LOC[f"te_io_{piece}_{n}_s"], f"$te_io_{piece}_{n}$ ")
+        for n in range(1, 6):
+            self.assertIn(f"te_io_picked = {{ P = te_io_pr_{n} O = te_io_rg_{n} }}", draft)
+
+    def test_the_continents_read_as_a_sentence(self):
+        def line(on):
+            out = ""
+            for n in range(1, 6):
+                for trigger, key in re.findall(r"trigger = \{ (.*?) \}\s+localization_key = (\w+)", block(CUSTOM, f"te_io_region_{n}_t")):
+                    wants = [(int(r) in on) != no for no, r in
+                             ((bool(neg), r) for neg, r in re.findall(r"(NOT = \{ )?te_io_region_on = \{ R = (\d) \}", trigger))]
+                    if all(wants):
+                        out += "" if key == "te_io_motion_0" else LOC[key]
+                        break
+            return out
+        self.assertEqual(line({1, 2}), "Europe and the Americas")
+        self.assertEqual(line({2, 4, 5}), "the Americas, Asia and Oceania")
+        self.assertEqual(line({1, 2, 3, 4, 5}), "Europe, the Americas, Africa, Asia and Oceania")
 
 
 class RulesTest(unittest.TestCase):
@@ -464,7 +497,7 @@ class RelationsTest(unittest.TestCase):
         self.assertRegex(block(values, "te_io_st_rel"), r"multiply = 0\.5\s*round = yes")
         self.assertEqual(re.findall(r"value = (-?\d+)", block(values, "te_io_st_fit")), ["-40", "20"])
         self.assertRegex(values, r"(?m)^te_io_join_at = 30$")
-        self.assertRegex(block(values, "te_io_st_need"), r"^\s*value = 5\b")
+        self.assertRegex(block(values, "te_io_st_need"), r"te_io_does = \{ K = 3 \} \} \}\s*add = 5\b")
         # Consultation takes a little goodwill; defense takes good relations or a rival in common.
         self.assertGreaterEqual(self.stance(10, 5), 30)
         self.assertLess(self.stance(0, 5), 30)
@@ -505,8 +538,9 @@ class FoundingTest(unittest.TestCase):
         found = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_ai_found")
         self.assertLess(found.index("te_io_pick_open = yes"), found.index("te_io_draft = yes"))
         pick = block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_pick_open")
-        self.assertIn("var:te_io_k = scope:te_io_tc.var:te_io_pk", pick)
-        self.assertIn("is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }", pick)
+        self.assertIn("te_io_free_for = { K = 3 }", pick)
+        self.assertIn("is_target_in_variable_list = { name = te_io_m target = scope:te_io_tf }",
+                      block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_free_for"))
         self.assertRegex(pick, r"limit = \{ var:te_io_pb = 4 \}\s*is_in_power_bloc = no")
 
     def test_who_is_left_out_is_taken_off_after_the_lists_are_drawn(self):

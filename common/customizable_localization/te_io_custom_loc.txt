@@ -246,11 +246,27 @@ te_io_kind_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_io_k = 1 }
+		trigger = { te_io_does = { K = 1 } te_io_does = { K = 2 } te_io_does = { K = 3 } }
+		localization_key = te_io_kind_123
+	}
+	text = {
+		trigger = { te_io_does = { K = 1 } te_io_does = { K = 2 } }
+		localization_key = te_io_kind_12
+	}
+	text = {
+		trigger = { te_io_does = { K = 1 } te_io_does = { K = 3 } }
+		localization_key = te_io_kind_13
+	}
+	text = {
+		trigger = { te_io_does = { K = 2 } te_io_does = { K = 3 } }
+		localization_key = te_io_kind_23
+	}
+	text = {
+		trigger = { te_io_does = { K = 1 } }
 		localization_key = te_io_kind_1
 	}
 	text = {
-		trigger = { var:te_io_k = 2 }
+		trigger = { te_io_does = { K = 2 } }
 		localization_key = te_io_kind_2
 	}
 	text = {
@@ -259,9 +275,99 @@ te_io_kind_t = {
 	}
 }
 
+# Its continents one after another, when it is for several. Scope: organization.
+te_io_region_1_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 1 } } }
+		localization_key = te_io_motion_0
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_1
+	}
+}
+te_io_region_2_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 2 } } }
+		localization_key = te_io_motion_0
+	}
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 1 } } }
+		localization_key = te_io_region_2
+	}
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 3 } } NOT = { te_io_region_on = { R = 4 } } NOT = { te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_2_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_2_more
+	}
+}
+te_io_region_3_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 3 } } }
+		localization_key = te_io_motion_0
+	}
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 1 } } NOT = { te_io_region_on = { R = 2 } } }
+		localization_key = te_io_region_3
+	}
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 4 } } NOT = { te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_3_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_3_more
+	}
+}
+te_io_region_4_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 4 } } }
+		localization_key = te_io_motion_0
+	}
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 1 } } NOT = { te_io_region_on = { R = 2 } } NOT = { te_io_region_on = { R = 3 } } }
+		localization_key = te_io_region_4
+	}
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_4_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_4_more
+	}
+}
+te_io_region_5_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NOT = { te_io_region_on = { R = 5 } } }
+		localization_key = te_io_motion_0
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_5_and
+	}
+}
+
 te_io_for_t = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { var:te_io_b = 1 te_io_one_region = no }
+		localization_key = te_io_for_regions
+	}
 	text = {
 		trigger = { var:te_io_b = 1 var:te_io_rg = 1 }
 		localization_key = te_io_for_region_1
@@ -304,37 +410,78 @@ te_io_for_t = {
 	}
 }
 
-te_io_gives_t = {
+# One line for each purpose it has, and nothing for the rest.
+te_io_gives_1_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_io_k = 1 }
-		localization_key = te_io_gives_1
-	}
-	text = {
-		trigger = { var:te_io_k = 2 }
-		localization_key = te_io_gives_2
+		trigger = { te_io_does = { K = 1 } }
+		localization_key = te_io_gives_1_s
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = te_io_gives_3
+		localization_key = te_io_motion_0
+	}
+}
+te_io_gives_2_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 2 } }
+		localization_key = te_io_gives_2_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_gives_3_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 3 } }
+		localization_key = te_io_gives_3_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
 	}
 }
 
-te_io_offers_t = {
+te_io_offers_1_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_io_k = 1 }
-		localization_key = te_io_offers_1
-	}
-	text = {
-		trigger = { var:te_io_k = 2 }
-		localization_key = te_io_offers_2
+		trigger = { te_io_does = { K = 1 } }
+		localization_key = te_io_offers_1_s
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = te_io_offers_3
+		localization_key = te_io_motion_0
+	}
+}
+te_io_offers_2_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 2 } }
+		localization_key = te_io_offers_2_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_offers_3_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 3 } }
+		localization_key = te_io_offers_3_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
 	}
 }
 
@@ -345,6 +492,10 @@ te_io_seat_t = {
 	text = {
 		trigger = { has_variable = te_io_sp }
 		localization_key = te_io_seat_fixed
+	}
+	text = {
+		trigger = { te_io_many = yes }
+		localization_key = te_io_seat_many
 	}
 	text = {
 		trigger = { var:te_io_k = 1 }
@@ -381,7 +532,7 @@ te_io_binds_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { NOT = { var:te_io_k = 1 } }
+		trigger = { NOT = { te_io_does = { K = 1 } } }
 		localization_key = te_io_binds_0
 	}
 	text = {
@@ -440,20 +591,40 @@ te_io_motion_t = {
 }
 
 # What acting against a country does to it.
-te_io_acts_t = {
+te_io_acts_1_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_io_k = 1 }
-		localization_key = te_io_acts_1
-	}
-	text = {
-		trigger = { var:te_io_k = 2 }
-		localization_key = te_io_acts_2
+		trigger = { te_io_does = { K = 1 } }
+		localization_key = te_io_acts_1_s
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = te_io_acts_3
+		localization_key = te_io_motion_0
+	}
+}
+te_io_acts_2_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 2 } }
+		localization_key = te_io_acts_2_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_acts_3_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 3 } }
+		localization_key = te_io_acts_3_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
 	}
 }
 
