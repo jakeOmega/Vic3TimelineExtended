@@ -458,12 +458,19 @@ def tabs(p: Palette):
     yield "tabs/tab_button_vertical", c
 
 
-def side_strip(p: Palette, h, segments, wells):
-    """Part of the left bar. segments: (y0, y1, width, top radius, bottom radius)."""
+LAUNCHER_STRIP = "main_hud/te_systems_window_strip"
+
+
+def side_strip(p: Palette, h, segments, wells, shadow_from=None):
+    """Part of the left bar. segments: (y0, y1, width, top radius, bottom radius).
+
+    shadow_from: above it no shadow, for a piece laid over one that casts its own there.
+    """
     c = Canvas(100, h)
     parts = [c.rrect(-20, y0, w, y1, (rt, rb)) for y0, y1, w, rt, rb in segments]
     d = np.minimum.reduce(parts)
-    c.paint(shadow(d, 7), BLACK, 110).paint(fill(d), p.bar).paint(stroke(d, 2) * (c.x > 1), p.line)
+    fade = 1 if shadow_from is None else np.clip((c.y - shadow_from) / 16, 0, 1)
+    c.paint(shadow(d, 7) * fade, BLACK, 110).paint(fill(d), p.bar).paint(stroke(d, 2) * (c.x > 1), p.line)
     for y0, y1, w in wells:
         well = c.rrect(5, y0 + 4, w - 6, y1 - 4, 9)
         c.paint(fill(well), p.well).paint(stroke(well, 1.5), p.line_soft)
@@ -480,8 +487,12 @@ def hud(p: Palette):
         p, 460, [(-off, 108, big, 0, 10), (90, 460 + off, small, 0, 0)],
         [(2, 98, big)] + [(140 + 80 * i, 220 + 80 * i, small) for i in range(4)])
     yield "main_hud/sidebar_skin_bg_4", side_strip(p, 80, [(-off, 80 + off, small, 0, 0)], [(0, 80, small)])
+    # Runs on past Map List (well at 120 to 200), under the top of the mod's own button.
     yield "main_hud/sidebar_skin_bg_5", side_strip(
-        p, 256, [(-off, 212, small, 0, 12)], [(0, 80, small), (120, 200, small)])
+        p, 256, [(-off, 248, small, 0, 12)], [(0, 80, small), (120, 200, small)])
+    # The mod's own piece, behind the Timeline Extended button: it starts at 200 of the
+    # one above, covers its rounded end and is transparent in every other skin.
+    yield LAUNCHER_STRIP, side_strip(p, 108, [(-off, 92, small, 0, 12)], [(0, 80, small)], shadow_from=34)
 
     c = Canvas(920, 160)
     d = np.minimum(c.rrect(146, 10, 774, 220, 16), c.rrect(52, 58, 868, 220, 16))
@@ -731,6 +742,11 @@ def write_map(p: Palette, land_mask: Path) -> list[Path]:
     return done
 
 
+def write_launcher_strip() -> None:
+    """The transparent image every skin but ours shows behind the Timeline Extended button."""
+    write_dds(Image.new("RGBA", (100, 108)), REPO / f"gfx/interface/{LAUNCHER_STRIP}.dds")
+
+
 def write_skin(p: Palette) -> list[Path]:
     done = []
     for name, canvas in skin_images(p):
@@ -747,6 +763,8 @@ def main() -> None:
     ap.add_argument("--only", choices=("skin", "map"))
     ap.add_argument("--land-mask", type=Path, help="the game's gfx/map/textures/land_mask.dds")
     args = ap.parse_args()
+    if args.only != "map":
+        write_launcher_strip()
     for p in THEMES:
         if args.theme not in (None, p.name):
             continue
