@@ -316,3 +316,26 @@ te_union_no_internal_rivalry = {
 		}
 	}
 }
+
+# The countries vanilla's South American national identity entries handle: the
+# republics they have a culture for, then the four unions vanilla itself keeps
+# out or ends the first entry for (te_fix_south_american_identity.txt).
+te_has_south_american_identity = {
+	OR = {
+		c:ARG ?= this
+		c:BOL ?= this
+		c:CHL ?= this
+		c:CLM ?= this
+		c:ECU ?= this
+		c:NPU ?= this
+		c:PEU ?= this
+		c:PRG ?= this
+		c:SPU ?= this
+		c:URU ?= this
+		c:VNZ ?= this
+		c:GCO ?= this
+		c:PBC ?= this
+		c:FND ?= this
+		c:PLT ?= this
+	}
+}
