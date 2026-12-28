@@ -247,7 +247,10 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
   so the near-island rule no longer joined it to France. Fixed the same day: where a people at home in the state is over a tenth, only such peoples count. French Pondicherry left as "Madras" in 1961.
 - **Portugal** never researched Decolonization, so it has no Colonial Empire entry. It lost its colonies between 1959 and 1960 to secessions by cultural minority movements (Colonial Exploitation, Cultural Citizenship,
   Discrimination; nearly everybody at an acceptance of 0).
-- **The Bonin Islands** left America in the summer of 1957 for some months: a Japanese minority movement with 60,000 supporters across America had only this state of 1,500 people to secede in.
+- **The Bonin Islands** left America from June 27, 1957 to January 1958. We had given their 1,000 people as four fifths Japanese. They are part of Kanto, a Japanese homeland, and the game makes a minority movement where a fifth
+  of a homeland state is of that people (vanilla `movement_cultural_minority`), though Japanese are 0.2% of Americans. All of America's 300,000 Japanese, most of them in California and Hawaii, could join it, and these islands were
+  the only state it could secede with. It formed in October 1948, was preparing to secede by January 1956 and at war from September 24, 1957; America got the islands back. Fixed the same day: the US Navy let no Japanese live there
+  until 1968, so the 1,000 are now Americans. Unplayed.
 - **Wars of independence:** East Hausaland against Britain ran 32 months and the rebels won in March 1958. None stalled. Four territories were won back: Ivory Coast, South Cameroon, West Indies, Fiji.
 - **People.** The Bonin Islands have 1,451 and the Yukon 14,888 in January 1961. Gibraltar grew from 20,048 to 62,028, mostly by migration (British, Bedouin, Nguni), though `te_late_start_few_newcomers` still
   stands there: a quota of -100% doesn't stop everybody. Puerto Rico fell from 2.06 to 1.36 million and Ryukyu from 589,000 to 542,000, by people leaving; births are well above deaths in both.
