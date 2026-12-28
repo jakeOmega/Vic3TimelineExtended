@@ -1,0 +1,25 @@
+﻿# The 2026 start: a week into a war, is a member that stood with another through an organization fighting? Hidden
+namespace = te_modern_start_organizations
+
+te_modern_start_organizations.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		# A war that is over by now proves nothing
+		if = {
+			limit = {
+				exists = scope:te_modern_start_victim
+				exists = scope:te_modern_start_attacker
+				scope:te_modern_start_victim = { has_war_with = scope:te_modern_start_attacker }
+			}
+			if = {
+				limit = { has_war_with = scope:te_modern_start_attacker }
+				debug_log = "TE_SELF_CHECK OK modern_start_organization_fights member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_organization_fights member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] (it stood with a fellow member in the play and is not at war with the attacker a week into the war: te_io_answer needs join_war as the war starts)"
+			}
+		}
+	}
+}

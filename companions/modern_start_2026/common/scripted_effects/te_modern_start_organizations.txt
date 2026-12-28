@@ -1,0 +1,117 @@
+﻿# The 2026 start: NATO, the CSTO, ASEAN and the African Union in the main mod's International Organizations.
+# docs/organizations_method.md has the choices; te_modern_start_organizations_table.txt is written from data/systems/organizations.csv.
+# Country scope, with scope:te_io_o a draft: the country sits in it from the start, and stays on the list of those it is for
+te_modern_start_take_seat = {
+	te_modern_start_may_take_seat = yes
+	if = {
+		limit = { te_io_can_act = yes }
+		save_scope_as = te_io_c
+		te_io_join = yes
+		set_variable = te_modern_start_sat_in_$CODE$
+	}
+}
+
+# Country scope, with scope:te_io_o a draft: it is one of those the organization is for
+te_modern_start_may_take_seat = {
+	save_scope_as = te_modern_start_listed
+	scope:te_io_o = {
+		add_to_variable_list = { name = te_io_l target = scope:te_modern_start_listed }
+	}
+}
+
+# No scope. Runs once as the campaign opens, from te_modern_start_systems_opening
+te_modern_start_organizations_opening = {
+	debug_log = "TE_MODERN_START opening organizations"
+	te_io_store_make = yes
+	te_modern_start_found_organizations = yes
+}
+
+# No scope: the organization named $CODE$ exists, and at least $SEATS$ of those it began with have sat in it without a break
+# (the main mod's te_io_fm, which drops whoever leaves). The lines before the check name the missing
+te_modern_start_check_organization = {
+	if = {
+		limit = {
+			global_var:te_io_store ?= {
+				has_variable_list = te_io_all
+				any_in_list = {
+					variable = te_io_all
+					var:te_io_nm = $CODE$
+					has_variable_list = te_io_fm
+					any_in_list = {
+						variable = te_io_fm
+						count >= $SEATS$
+						is_country_alive = yes
+					}
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_$KEY$"
+	}
+	else = {
+		every_country = {
+			limit = {
+				has_variable = te_modern_start_sat_in_$CODE$
+				save_temporary_scope_as = te_modern_start_seat
+				NOT = {
+					global_var:te_io_store ?= {
+						has_variable_list = te_io_all
+						any_in_list = {
+							variable = te_io_all
+							var:te_io_nm = $CODE$
+							has_variable_list = te_io_fm
+							is_target_in_variable_list = { name = te_io_fm target = scope:te_modern_start_seat }
+						}
+					}
+				}
+			}
+			debug_log = "TE_MODERN_START organization $CODE$ lost [THIS.GetCountry.GetTagName]"
+		}
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_$KEY$ (fewer than $SEATS$ founding members: the lines 'TE_MODERN_START organization' name who left. A country that is gone, became a subject or attacked a fellow member is right to be missing)"
+	}
+}
+
+# No scope, on February 1 and April 1, 2026 and January 1, 2027: members that spend more influence or authority than they have.
+# A seat takes 50 influence, and NATO's charter 50 authority from each member
+te_modern_start_log_seats_unpaid = {
+	every_country = {
+		limit = {
+			has_variable = te_io_v_seat
+			OR = {
+				influence < 0
+				authority < 0
+			}
+		}
+		if = {
+			limit = { influence < 0 }
+			debug_log = "TE_MODERN_START seats_unpaid [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] influence"
+		}
+		if = {
+			limit = { authority < 0 }
+			debug_log = "TE_MODERN_START seats_unpaid [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] authority"
+		}
+	}
+}
+
+# No scope, in February 2026: a member has what a seat gives and takes. The main mod sets both in an event of the country's own
+te_modern_start_check_seats = {
+	if = {
+		limit = {
+			c:EST ?= {
+				has_modifier = te_io_mod_def
+				has_modifier = te_io_mod_inf
+				has_modifier = te_io_mod_charter
+				var:te_io_v_inf ?= 50
+				var:te_io_v_charter ?= 2
+			}
+			c:EGY ?= {
+				has_modifier = te_io_mod_con
+				var:te_io_v_inf ?= 50
+				NOT = { has_modifier = te_io_mod_charter }
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_seats"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_seats (Estonia should pay 50 influence and 50 authority for NATO and have its bonus, and Egypt 50 influence alone for the African Union: te_io_refresh did not run, or either has joined another organization)"
+	}
+}

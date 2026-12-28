@@ -1,0 +1,81 @@
+﻿# The 2026 start's organizations: their self-checks, and whether a member that answered a call goes on to fight
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_organizations_month
+	}
+}
+
+on_diplo_play_war_start = {
+	on_actions = {
+		te_modern_start_organizations_war
+	}
+}
+
+te_modern_start_organizations_month = {
+	trigger = {
+		game_date >= 2026.2.1
+		NOT = { has_global_variable = te_modern_start_organizations_checked_year }
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_modern_start_organizations_checked } }
+			set_global_variable = te_modern_start_organizations_checked
+			te_modern_start_check_organizations_open = yes
+			te_modern_start_check_seats = yes
+			te_modern_start_log_seats_unpaid = yes
+		}
+		else_if = {
+			limit = {
+				game_date >= 2026.4.1
+				NOT = { has_global_variable = te_modern_start_seats_logged }
+			}
+			set_global_variable = te_modern_start_seats_logged
+			te_modern_start_log_seats_unpaid = yes
+		}
+		else_if = {
+			limit = { game_date >= 2027.1.1 }
+			set_global_variable = te_modern_start_organizations_checked_year
+			te_modern_start_check_organizations_hold = yes
+			te_modern_start_log_seats_unpaid = yes
+		}
+	}
+}
+
+# Root is the play. An ally by treaty would fight anyway, so only those who stand there through an organization are looked at, a
+# week later
+te_modern_start_organizations_war = {
+	trigger = {
+		te_io_on = yes
+		has_global_variable = te_io_store
+		te_io_play_no_attack = no
+		initiator ?= {
+			is_revolutionary = no
+			is_secessionist = no
+		}
+	}
+	effect = {
+		save_scope_as = te_modern_start_play
+		initiator ?= { save_scope_as = te_modern_start_attacker }
+		every_scope_play_involved = {
+			limit = {
+				has_variable = te_io_v_seat
+				save_temporary_scope_as = te_modern_start_side
+				scope:te_modern_start_play = { target_is = scope:te_modern_start_side }
+			}
+			save_scope_as = te_modern_start_victim
+		}
+		if = {
+			limit = { exists = scope:te_modern_start_victim }
+			every_scope_target_ally = {
+				limit = {
+					NOT = { this = scope:te_modern_start_victim }
+					is_subject = no
+					te_io_defends_with = { TARGET = scope:te_modern_start_victim }
+					NOT = { has_treaty_alliance_with = { TARGET = scope:te_modern_start_victim } }
+					NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_modern_start_victim } }
+				}
+				trigger_event = { id = te_modern_start_organizations.1 days = 7 }
+			}
+		}
+	}
+}
