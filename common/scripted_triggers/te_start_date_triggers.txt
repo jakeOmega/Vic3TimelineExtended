@@ -72,3 +72,9 @@ te_society_changes_are_news = {
 te_may_be_given_leadership = {
 	always = yes
 }
+
+# Any scope. Does the campaign start with international organizations (docs/systems/mod_systems/organizations.md)? A yes
+# runs that system whatever its game rule says, since the rule is off by default and a start that builds on it can't ask.
+te_start_runs_organizations = {
+	always = no
+}

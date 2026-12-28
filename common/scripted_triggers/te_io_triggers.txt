@@ -4,9 +4,13 @@
 # ============================================================================
 
 # The system's one switch. Off by default, so it is read as the enabled
-# setting: a game begun before the rule existed doesn't run it.
+# setting: a game begun before the rule existed doesn't run it. A companion mod whose
+# start has organizations turns it on whatever the rule says.
 te_io_on = {
-	has_game_rule = te_organizations_enabled
+	OR = {
+		has_game_rule = te_organizations_enabled
+		te_start_runs_organizations = yes
+	}
 }
 
 # The country has a foreign policy of its own, so it may join, unless it is a civil
@@ -33,6 +37,19 @@ te_io_is_member = {
 	}
 }
 
+# A founding member that a companion mod's start holds to scope:te_io_o until the year
+# te_io_hy: the AI neither leaves nor moves to expel it, and its other seats for the
+# purpose don't count against this one. Its own attack on a member still costs it the
+# seat, and a player leaves at will. Scope: country.
+te_io_held = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable = te_io_hy
+		te_io_hold_left > 0
+		has_variable_list = te_io_fm
+		is_target_in_variable_list = { name = te_io_fm target = scope:te_io_tc }
+	}
+}
 
 # The country is of the kind the organization is for. Outsiders may still ask;
 # they are only much less welcome. Scope: country, with scope:te_io_o.
@@ -58,6 +75,14 @@ te_io_fits = {
 	trigger_else_if = {
 		limit = { scope:te_io_o.var:te_io_b = 4 }
 		is_in_power_bloc = no
+	}
+	trigger_else_if = {
+		limit = { scope:te_io_o.var:te_io_b = 6 }
+		save_temporary_scope_as = te_io_tc
+		scope:te_io_o = {
+			has_variable_list = te_io_l
+			is_target_in_variable_list = { name = te_io_l target = scope:te_io_tc }
+		}
 	}
 	trigger_else = {
 		always = yes
@@ -230,8 +255,10 @@ te_io_unites_with = {
 	}
 }
 # The AI's test before it merges a region (te_union_ai_long_partners): ROOT and
-# every constituent have been in one such organization, ten years old or more.
+# every constituent have been in one such organization, ten years old or more. A start
+# whose blocs' years don't count yet has organizations older than the campaign too.
 te_io_union_ripe = {
+	te_ai_may_count_bloc_years = yes
 	OR = {
 		var:te_io_o_trd ?= { te_io_union_whole = { REGION = $REGION$ } }
 		var:te_io_o_con ?= { te_io_union_whole = { REGION = $REGION$ } }
