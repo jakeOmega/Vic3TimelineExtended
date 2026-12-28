@@ -15,7 +15,8 @@ against. It is tied into the rest instead of running beside it (§ Ties to Other
 
 **Off by default.** The game rule `te_organizations_rule` starts disabled (the owner, 2026-12-25: new systems may merge
 behind a default-off rule until they are ready). Everything reads it through `te_io_on`, written against the *enabled*
-setting, so no game runs the system unasked. Off, the pulses' triggers fail on the rule and nothing else is evaluated.
+setting, so no game runs the system unasked; a companion mod whose start has organizations turns it on whatever the rule
+says (`te_start_runs_organizations`, no in this mod and in the 1946 start). Off, the pulses' triggers fail on the rule and nothing else is evaluated.
 
 **Rules of thumb.** Soft limits, not gates: an outsider may apply to any organization and is only much less welcome, and
 the number of seats is limited by influence, not by a cap. Nothing goes by date: technology opens founding, and the AI
@@ -42,7 +43,8 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
   about 200 a partner, so a common defense stays cheaper for its size; the charter's obligations are the rest of the
   price. That it costs more with each member is a soft cap on its size.
   Each charter level past the first takes 25 authority (`te_io_mod_charter`).
-- **For whom** (`te_io_fits`): a region, the founder's heritage, its former empire, countries outside any bloc, anyone.
+- **For whom** (`te_io_fits`): a region, the founder's heritage, its former empire, countries outside any bloc, anyone. A
+  sixth, a named list, is for a start date's own (below).
 - **The name** (`te_io_name_pick`, `te_io_name`) follows purpose and circle, with the founder's adjective where the proper
   name is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
 
@@ -136,9 +138,53 @@ runs in `te_io_events.4`, a hidden event of the country's own.
 - **A revolution's winner** takes the old government's seats and its place as founder (`te_io_repair_after_civil_war`):
   lists aren't inherited.
 - **Switched off mid-game**, the next month ends every organization and takes the modifiers off (`te_io_teardown`).
-- **A companion mod's starting organizations:** in the founder's scope set `te_io_pk` and `te_io_pb`, run
-  `te_io_store_make` and `te_io_draft`, clear `te_io_w` on `scope:te_io_o`, run `te_io_join` with each member wanted as
-  `scope:te_io_c`, and run `te_io_activate`. The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this.
+
+## Organizations a Start Date Has
+
+A campaign can begin with real organizations at their real size (asked for by the 2026 start, 2026-12-28). The rules above
+were made for bodies that grow from three members, so a companion mod may set four things on a draft. Nothing in this mod
+sets them, and an organization founded in play has none of them. **None of this has run in a game yet.**
+
+| On the draft | What it does | Without it |
+|---|---|---|
+| `te_io_sp` | A seat takes this much influence from every member, whatever its rank or their number | A defense of 32 takes 245, and 490 from a great power |
+| `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
+| `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
+| `te_io_nm` = 901 to 907 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States. 306 is the Arab League. Another takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+
+In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
+
+```
+te_io_store_make = yes
+c:USA = {
+	set_variable = { name = te_io_pk value = 1 }	# defense
+	set_variable = { name = te_io_pb value = 6 }	# a named list, still empty, so the draft sounds nobody out
+	te_io_draft = yes	# seats the founder and leaves scope:te_io_o
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+scope:te_io_o = {
+	set_variable = { name = te_io_nm value = 901 }
+	set_variable = { name = te_io_sp value = 50 }
+	set_variable = { name = te_io_hy value = 2036 }
+	set_variable = { name = te_io_d value = 3 }	# the charter's level: 25 authority for each past the first
+	set_variable = { name = te_io_y0 value = 1949 }	# the year the page says it was founded
+	add_to_variable_list = { name = te_io_l target = c:USA }	# and so on, those who may join later too
+}
+c:GBR = { save_scope_as = te_io_c }
+te_io_join = yes	# and so on for each member but the founder
+te_io_activate = yes	# last: it writes the founding members down and opens the organization
+```
+
+- **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a
+  motion that a player moves and the members carry, and a player's own wish. Who leaves and returns is held no more. A
+  revolution's winner takes the old government's place in both lists.
+- **When the year comes** the usual rules apply at once, so a country in three councils starts to look for the way out.
+- **A government the UN doesn't recognize may sit** (`te_io_can_act`), so the African Union can have the Sahrawi Republic.
+- **The announcement** goes to players outside it, and not on the campaign's first day. A member is never asked to join.
+- **Regional unions:** `te_io_union_ripe` reads the founding year too, and says no while `te_ai_may_count_bloc_years` does.
+- The AI founds no more of a purpose once the world has four (`te_io_max`), those of the start among them.
+- The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this.
 
 ## The Window
 

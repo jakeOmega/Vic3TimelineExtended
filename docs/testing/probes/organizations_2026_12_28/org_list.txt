@@ -1,0 +1,15 @@
+# One line for each member of each organization; the name code says which.
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		save_scope_as = te_io_o
+		every_in_list = {
+			variable = te_io_m
+			save_scope_as = te_io_c
+			set_variable = { name = te_qa_nm value = scope:te_io_o.var:te_io_nm }
+			set_variable = { name = te_qa_pr value = te_io_price }
+			set_variable = { name = te_qa_st value = te_io_stance }
+			debug_log = "TE_QA_IO before organization=[THIS.Var('te_qa_nm').GetValue|0] member=[THIS.GetCountry.GetTagName] price=[THIS.Var('te_qa_pr').GetValue|0] stance=[THIS.Var('te_qa_st').GetValue|0]"
+		}
+	}
+}
