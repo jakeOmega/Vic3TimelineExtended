@@ -217,7 +217,7 @@ class WordsTest(unittest.TestCase):
     def test_every_name_the_script_can_pick_has_words(self):
         """te_io_name_pick: the region, 6 for the Arab League, 7 and 8 by circle, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
-        want = {100 * k + rg for k in (1, 2, 3) for rg in range(1, 6)} | {100 * k + 10 for k in (1, 2, 3)}
+        want = {100 * k + rg for k in (1, 2, 3) for rg in PLACES} | {100 * k + 10 for k in (1, 2, 3)}
         want |= {306, 307, 308} | set(range(901, 908)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
@@ -269,7 +269,7 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(self.ops("te_io_rule_sgui"), {n * 10 + i for n, count in RULES.items() for i in range(1, count + 1)})
 
     def test_the_founding_pages_choices(self):
-        want = {1} | set(range(11, 14)) | set(range(21, 26)) | set(range(31, 36))
+        want = {1} | set(range(11, 14)) | set(range(21, 26)) | set(range(31, 36)) | {100 + n for n in PARTS}
         self.assertEqual(self.ops("te_io_pick_sgui"), want)
 
     def test_the_window_never_previews_an_effect(self):
@@ -285,6 +285,11 @@ RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3, 11: 3, 12:
 # for trade and of 13 for consultation alone.
 STRENGTH = {(4, 2): -25, (4, 3): -50, (5, 1): -25, (5, 2): 10, (5, 3): 25, (5, 4): 50, (6, 2): 25, (6, 3): 25, (6, 4): 50,
             (7, 1): -25, (7, 3): 25, (10, 3): 25, (11, 2): 50, (11, 3): 100, (12, 2): 25, (12, 3): 50, (13, 2): 25, (13, 3): 50, (14, 2): 25, (14, 3): 50}
+
+
+# The parts of each continent (te_io_lies_<n>), whose first digit is the continent's.
+PARTS = [*range(11, 17), *range(21, 24), *range(31, 36), *range(41, 46)]
+PLACES = [*range(1, 6), *PARTS]
 
 
 class PurposesTest(unittest.TestCase):
@@ -304,23 +309,57 @@ class PurposesTest(unittest.TestCase):
             self.assertIn(f"te_io_picked = {{ P = te_io_pk_{n} O = te_io_k_{n} }}", draft)
             for piece in ("gives", "offers", "acts"):
                 self.assertEqual(LOC[f"te_io_{piece}_{n}_s"], f"$te_io_{piece}_{n}$ ")
-        for n in range(1, 6):
+        for n in PLACES:
             self.assertIn(f"te_io_picked = {{ P = te_io_pr_{n} O = te_io_rg_{n} }}", draft)
 
-    def test_the_continents_read_as_a_sentence(self):
+    def test_the_places_read_as_a_sentence(self):
         def line(on):
             out = ""
-            for n in range(1, 6):
-                for trigger, key in re.findall(r"trigger = \{ (.*?) \}\s+localization_key = (\w+)", block(CUSTOM, f"te_io_region_{n}_t")):
-                    wants = [(int(r) in on) != no for no, r in
-                             ((bool(neg), r) for neg, r in re.findall(r"(NOT = \{ )?te_io_region_on = \{ R = (\d) \}", trigger))]
-                    if all(wants):
-                        out += "" if key == "te_io_motion_0" else LOC[key]
+            for name in re.findall(r"GetCustom\('(te_io_region_\d+_t)'\)", LOC["te_io_for_where"]):
+                for trigger, key in re.findall(r"trigger = \{ (.*?) \}\s+localization_key = (\w+)", block(CUSTOM, name)):
+                    met = any(int(r) in on for r in re.findall(r"te_io_region_on = \{ R = (\d+) \}", trigger))
+                    if not met or "always" in trigger:
+                        out += LOC[key]
                         break
-            return out
-        self.assertEqual(line({1, 2}), "Europe and the Americas")
-        self.assertEqual(line({2, 4, 5}), "the Americas, Asia and Oceania")
-        self.assertEqual(line({1, 2, 3, 4, 5}), "Europe, the Americas, Africa, Asia and Oceania")
+            return LOC["te_io_for_regions"] + out
+        self.assertEqual(line({2}), "countries in the Americas")
+        self.assertEqual(line({1, 2}), "countries in Europe and the Americas")
+        self.assertEqual(line({2, 4, 5}), "countries in the Americas, Asia and Oceania")
+        self.assertEqual(line({1, 23, 41}), "countries in Europe, South America and the Middle East")
+        self.assertEqual(line({15, 31}), "countries in the Balkans and North Africa")
+        self.assertEqual(line({5}), "countries in Oceania")
+
+    def test_the_parts_hold_every_land_region_once_and_on_its_own_continent(self):
+        """Read as script would: a state's strategic region, with the few states moved between parts."""
+        parsed = json.loads(read("vanilla_parsed/common/strategic_regions.json"))
+        regions = {name: set(re.findall(r"STATE_[A-Z_]+", json.dumps(body))) for name, body in parsed.items()}
+        land = {name: states for name, states in regions.items() if len(states) > 1 and name != "region_oceania"}
+        held = {}
+        for n in PARTS:
+            body = block(TRIGGERS, f"te_io_lies_{n}")
+            outside = set(re.findall(r"STATE_[A-Z_]+", body[body.index("NOR = {"):])) if "NOR = {" in body else set()
+            inside = set(re.findall(r"STATE_[A-Z_]+", body.split("NOR = {")[0]))
+            for name in re.findall(r"sr:(\w+)", body):
+                inside |= land[name]
+            self.assertLessEqual(outside, inside)
+            for state in inside - outside:
+                self.assertNotIn(state, held)
+                held[state] = n
+        self.assertEqual(set(held), set().union(*land.values()))
+        text = read("common/geographic_regions/te_formable_regions_generated.txt")
+        for continent, name in ((1, "europe"), (3, "africa")):
+            want = set(re.findall(r"STATE_[A-Z_]+", block(text, f"geographic_region_united_{name}")))
+            self.assertEqual({s for s, n in held.items() if n // 10 == continent}, want)
+
+    def test_every_place_has_its_button_its_name_and_its_pick(self):
+        for n in PLACES:
+            self.assertIn(f"\n\t\tte_io_home_in = {{ R = {n} }}\n", block(TRIGGERS, "te_io_home_state"))
+            self.assertIn(f"has_variable = te_io_rg_{n}\n", block(TRIGGERS, "te_io_one_region"))
+            self.assertIn(f"te_io_pr_{n}_now", GUI)
+            for key in ("pick_region_{}", "pick_region_{}_tt", "region_adj_{}", "region_of_{}", "nm_1{:02}", "nm_2{:02}", "nm_3{:02}"):
+                self.assertIn("te_io_" + key.format(n), LOC)
+        for n in PARTS:
+            self.assertIn(f"te_io_var_forget = {{ N = te_io_pr_{n} }}", block(EFFECTS, f"te_io_parts_forget_{n // 10}"))
 
 
 class NamesTest(unittest.TestCase):

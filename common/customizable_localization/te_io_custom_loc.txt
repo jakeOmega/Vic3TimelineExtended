@@ -31,6 +31,82 @@ te_io_name = {
 		localization_key = te_io_nm_105
 	}
 	text = {
+		trigger = { var:te_io_nm = 111 }
+		localization_key = te_io_nm_111
+	}
+	text = {
+		trigger = { var:te_io_nm = 112 }
+		localization_key = te_io_nm_112
+	}
+	text = {
+		trigger = { var:te_io_nm = 113 }
+		localization_key = te_io_nm_113
+	}
+	text = {
+		trigger = { var:te_io_nm = 114 }
+		localization_key = te_io_nm_114
+	}
+	text = {
+		trigger = { var:te_io_nm = 115 }
+		localization_key = te_io_nm_115
+	}
+	text = {
+		trigger = { var:te_io_nm = 116 }
+		localization_key = te_io_nm_116
+	}
+	text = {
+		trigger = { var:te_io_nm = 121 }
+		localization_key = te_io_nm_121
+	}
+	text = {
+		trigger = { var:te_io_nm = 122 }
+		localization_key = te_io_nm_122
+	}
+	text = {
+		trigger = { var:te_io_nm = 123 }
+		localization_key = te_io_nm_123
+	}
+	text = {
+		trigger = { var:te_io_nm = 131 }
+		localization_key = te_io_nm_131
+	}
+	text = {
+		trigger = { var:te_io_nm = 132 }
+		localization_key = te_io_nm_132
+	}
+	text = {
+		trigger = { var:te_io_nm = 133 }
+		localization_key = te_io_nm_133
+	}
+	text = {
+		trigger = { var:te_io_nm = 134 }
+		localization_key = te_io_nm_134
+	}
+	text = {
+		trigger = { var:te_io_nm = 135 }
+		localization_key = te_io_nm_135
+	}
+	text = {
+		trigger = { var:te_io_nm = 141 }
+		localization_key = te_io_nm_141
+	}
+	text = {
+		trigger = { var:te_io_nm = 142 }
+		localization_key = te_io_nm_142
+	}
+	text = {
+		trigger = { var:te_io_nm = 143 }
+		localization_key = te_io_nm_143
+	}
+	text = {
+		trigger = { var:te_io_nm = 144 }
+		localization_key = te_io_nm_144
+	}
+	text = {
+		trigger = { var:te_io_nm = 145 }
+		localization_key = te_io_nm_145
+	}
+	text = {
 		trigger = { var:te_io_nm = 110 }
 		localization_key = te_io_nm_110
 	}
@@ -55,6 +131,82 @@ te_io_name = {
 		localization_key = te_io_nm_205
 	}
 	text = {
+		trigger = { var:te_io_nm = 211 }
+		localization_key = te_io_nm_211
+	}
+	text = {
+		trigger = { var:te_io_nm = 212 }
+		localization_key = te_io_nm_212
+	}
+	text = {
+		trigger = { var:te_io_nm = 213 }
+		localization_key = te_io_nm_213
+	}
+	text = {
+		trigger = { var:te_io_nm = 214 }
+		localization_key = te_io_nm_214
+	}
+	text = {
+		trigger = { var:te_io_nm = 215 }
+		localization_key = te_io_nm_215
+	}
+	text = {
+		trigger = { var:te_io_nm = 216 }
+		localization_key = te_io_nm_216
+	}
+	text = {
+		trigger = { var:te_io_nm = 221 }
+		localization_key = te_io_nm_221
+	}
+	text = {
+		trigger = { var:te_io_nm = 222 }
+		localization_key = te_io_nm_222
+	}
+	text = {
+		trigger = { var:te_io_nm = 223 }
+		localization_key = te_io_nm_223
+	}
+	text = {
+		trigger = { var:te_io_nm = 231 }
+		localization_key = te_io_nm_231
+	}
+	text = {
+		trigger = { var:te_io_nm = 232 }
+		localization_key = te_io_nm_232
+	}
+	text = {
+		trigger = { var:te_io_nm = 233 }
+		localization_key = te_io_nm_233
+	}
+	text = {
+		trigger = { var:te_io_nm = 234 }
+		localization_key = te_io_nm_234
+	}
+	text = {
+		trigger = { var:te_io_nm = 235 }
+		localization_key = te_io_nm_235
+	}
+	text = {
+		trigger = { var:te_io_nm = 241 }
+		localization_key = te_io_nm_241
+	}
+	text = {
+		trigger = { var:te_io_nm = 242 }
+		localization_key = te_io_nm_242
+	}
+	text = {
+		trigger = { var:te_io_nm = 243 }
+		localization_key = te_io_nm_243
+	}
+	text = {
+		trigger = { var:te_io_nm = 244 }
+		localization_key = te_io_nm_244
+	}
+	text = {
+		trigger = { var:te_io_nm = 245 }
+		localization_key = te_io_nm_245
+	}
+	text = {
 		trigger = { var:te_io_nm = 210 }
 		localization_key = te_io_nm_210
 	}
@@ -77,6 +229,82 @@ te_io_name = {
 	text = {
 		trigger = { var:te_io_nm = 305 }
 		localization_key = te_io_nm_305
+	}
+	text = {
+		trigger = { var:te_io_nm = 311 }
+		localization_key = te_io_nm_311
+	}
+	text = {
+		trigger = { var:te_io_nm = 312 }
+		localization_key = te_io_nm_312
+	}
+	text = {
+		trigger = { var:te_io_nm = 313 }
+		localization_key = te_io_nm_313
+	}
+	text = {
+		trigger = { var:te_io_nm = 314 }
+		localization_key = te_io_nm_314
+	}
+	text = {
+		trigger = { var:te_io_nm = 315 }
+		localization_key = te_io_nm_315
+	}
+	text = {
+		trigger = { var:te_io_nm = 316 }
+		localization_key = te_io_nm_316
+	}
+	text = {
+		trigger = { var:te_io_nm = 321 }
+		localization_key = te_io_nm_321
+	}
+	text = {
+		trigger = { var:te_io_nm = 322 }
+		localization_key = te_io_nm_322
+	}
+	text = {
+		trigger = { var:te_io_nm = 323 }
+		localization_key = te_io_nm_323
+	}
+	text = {
+		trigger = { var:te_io_nm = 331 }
+		localization_key = te_io_nm_331
+	}
+	text = {
+		trigger = { var:te_io_nm = 332 }
+		localization_key = te_io_nm_332
+	}
+	text = {
+		trigger = { var:te_io_nm = 333 }
+		localization_key = te_io_nm_333
+	}
+	text = {
+		trigger = { var:te_io_nm = 334 }
+		localization_key = te_io_nm_334
+	}
+	text = {
+		trigger = { var:te_io_nm = 335 }
+		localization_key = te_io_nm_335
+	}
+	text = {
+		trigger = { var:te_io_nm = 341 }
+		localization_key = te_io_nm_341
+	}
+	text = {
+		trigger = { var:te_io_nm = 342 }
+		localization_key = te_io_nm_342
+	}
+	text = {
+		trigger = { var:te_io_nm = 343 }
+		localization_key = te_io_nm_343
+	}
+	text = {
+		trigger = { var:te_io_nm = 344 }
+		localization_key = te_io_nm_344
+	}
+	text = {
+		trigger = { var:te_io_nm = 345 }
+		localization_key = te_io_nm_345
 	}
 	text = {
 		trigger = { var:te_io_nm = 306 }
@@ -164,6 +392,82 @@ te_io_ev_name = {
 		localization_key = te_io_nm_105
 	}
 	text = {
+		trigger = { var:te_io_ev_nm ?= 111 }
+		localization_key = te_io_nm_111
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 112 }
+		localization_key = te_io_nm_112
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 113 }
+		localization_key = te_io_nm_113
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 114 }
+		localization_key = te_io_nm_114
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 115 }
+		localization_key = te_io_nm_115
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 116 }
+		localization_key = te_io_nm_116
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 121 }
+		localization_key = te_io_nm_121
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 122 }
+		localization_key = te_io_nm_122
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 123 }
+		localization_key = te_io_nm_123
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 131 }
+		localization_key = te_io_nm_131
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 132 }
+		localization_key = te_io_nm_132
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 133 }
+		localization_key = te_io_nm_133
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 134 }
+		localization_key = te_io_nm_134
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 135 }
+		localization_key = te_io_nm_135
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 141 }
+		localization_key = te_io_nm_141
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 142 }
+		localization_key = te_io_nm_142
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 143 }
+		localization_key = te_io_nm_143
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 144 }
+		localization_key = te_io_nm_144
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 145 }
+		localization_key = te_io_nm_145
+	}
+	text = {
 		trigger = { var:te_io_ev_nm ?= 110 }
 		localization_key = te_io_ev_nm_110
 	}
@@ -188,6 +492,82 @@ te_io_ev_name = {
 		localization_key = te_io_nm_205
 	}
 	text = {
+		trigger = { var:te_io_ev_nm ?= 211 }
+		localization_key = te_io_nm_211
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 212 }
+		localization_key = te_io_nm_212
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 213 }
+		localization_key = te_io_nm_213
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 214 }
+		localization_key = te_io_nm_214
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 215 }
+		localization_key = te_io_nm_215
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 216 }
+		localization_key = te_io_nm_216
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 221 }
+		localization_key = te_io_nm_221
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 222 }
+		localization_key = te_io_nm_222
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 223 }
+		localization_key = te_io_nm_223
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 231 }
+		localization_key = te_io_nm_231
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 232 }
+		localization_key = te_io_nm_232
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 233 }
+		localization_key = te_io_nm_233
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 234 }
+		localization_key = te_io_nm_234
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 235 }
+		localization_key = te_io_nm_235
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 241 }
+		localization_key = te_io_nm_241
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 242 }
+		localization_key = te_io_nm_242
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 243 }
+		localization_key = te_io_nm_243
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 244 }
+		localization_key = te_io_nm_244
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 245 }
+		localization_key = te_io_nm_245
+	}
+	text = {
 		trigger = { var:te_io_ev_nm ?= 210 }
 		localization_key = te_io_ev_nm_210
 	}
@@ -210,6 +590,82 @@ te_io_ev_name = {
 	text = {
 		trigger = { var:te_io_ev_nm ?= 305 }
 		localization_key = te_io_nm_305
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 311 }
+		localization_key = te_io_nm_311
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 312 }
+		localization_key = te_io_nm_312
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 313 }
+		localization_key = te_io_nm_313
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 314 }
+		localization_key = te_io_nm_314
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 315 }
+		localization_key = te_io_nm_315
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 316 }
+		localization_key = te_io_nm_316
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 321 }
+		localization_key = te_io_nm_321
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 322 }
+		localization_key = te_io_nm_322
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 323 }
+		localization_key = te_io_nm_323
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 331 }
+		localization_key = te_io_nm_331
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 332 }
+		localization_key = te_io_nm_332
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 333 }
+		localization_key = te_io_nm_333
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 334 }
+		localization_key = te_io_nm_334
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 335 }
+		localization_key = te_io_nm_335
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 341 }
+		localization_key = te_io_nm_341
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 342 }
+		localization_key = te_io_nm_342
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 343 }
+		localization_key = te_io_nm_343
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 344 }
+		localization_key = te_io_nm_344
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 345 }
+		localization_key = te_io_nm_345
 	}
 	text = {
 		trigger = { var:te_io_ev_nm ?= 306 }
@@ -380,6 +836,82 @@ te_io_adj_t = {
 		localization_key = te_io_region_adj_5
 	}
 	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 11 }
+		localization_key = te_io_region_adj_11
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 12 }
+		localization_key = te_io_region_adj_12
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 13 }
+		localization_key = te_io_region_adj_13
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 14 }
+		localization_key = te_io_region_adj_14
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 15 }
+		localization_key = te_io_region_adj_15
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 16 }
+		localization_key = te_io_region_adj_16
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 21 }
+		localization_key = te_io_region_adj_21
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 22 }
+		localization_key = te_io_region_adj_22
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 23 }
+		localization_key = te_io_region_adj_23
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 31 }
+		localization_key = te_io_region_adj_31
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 32 }
+		localization_key = te_io_region_adj_32
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 33 }
+		localization_key = te_io_region_adj_33
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 34 }
+		localization_key = te_io_region_adj_34
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 35 }
+		localization_key = te_io_region_adj_35
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 41 }
+		localization_key = te_io_region_adj_41
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 42 }
+		localization_key = te_io_region_adj_42
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 43 }
+		localization_key = te_io_region_adj_43
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 44 }
+		localization_key = te_io_region_adj_44
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 45 }
+		localization_key = te_io_region_adj_45
+	}
+	text = {
 		trigger = { var:te_io_nl ?= 4 }
 		localization_key = te_io_culture
 	}
@@ -420,6 +952,82 @@ te_io_of_t = {
 		localization_key = te_io_region_of_5
 	}
 	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 11 }
+		localization_key = te_io_region_of_11
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 12 }
+		localization_key = te_io_region_of_12
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 13 }
+		localization_key = te_io_region_of_13
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 14 }
+		localization_key = te_io_region_of_14
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 15 }
+		localization_key = te_io_region_of_15
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 16 }
+		localization_key = te_io_region_of_16
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 21 }
+		localization_key = te_io_region_of_21
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 22 }
+		localization_key = te_io_region_of_22
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 23 }
+		localization_key = te_io_region_of_23
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 31 }
+		localization_key = te_io_region_of_31
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 32 }
+		localization_key = te_io_region_of_32
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 33 }
+		localization_key = te_io_region_of_33
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 34 }
+		localization_key = te_io_region_of_34
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 35 }
+		localization_key = te_io_region_of_35
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 41 }
+		localization_key = te_io_region_of_41
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 42 }
+		localization_key = te_io_region_of_42
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 43 }
+		localization_key = te_io_region_of_43
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 44 }
+		localization_key = te_io_region_of_44
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 45 }
+		localization_key = te_io_region_of_45
+	}
+	text = {
 		trigger = { var:te_io_nl ?= 4 }
 		localization_key = te_io_people
 	}
@@ -458,6 +1066,82 @@ te_io_states_t = {
 	text = {
 		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 5 }
 		localization_key = te_io_region_adj_5
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 11 }
+		localization_key = te_io_region_adj_11
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 12 }
+		localization_key = te_io_region_adj_12
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 13 }
+		localization_key = te_io_region_adj_13
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 14 }
+		localization_key = te_io_region_adj_14
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 15 }
+		localization_key = te_io_region_adj_15
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 16 }
+		localization_key = te_io_region_adj_16
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 21 }
+		localization_key = te_io_region_adj_21
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 22 }
+		localization_key = te_io_region_adj_22
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 23 }
+		localization_key = te_io_region_adj_23
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 31 }
+		localization_key = te_io_region_adj_31
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 32 }
+		localization_key = te_io_region_adj_32
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 33 }
+		localization_key = te_io_region_adj_33
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 34 }
+		localization_key = te_io_region_adj_34
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 35 }
+		localization_key = te_io_region_adj_35
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 41 }
+		localization_key = te_io_region_adj_41
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 42 }
+		localization_key = te_io_region_adj_42
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 43 }
+		localization_key = te_io_region_adj_43
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 44 }
+		localization_key = te_io_region_adj_44
+	}
+	text = {
+		trigger = { var:te_io_nl ?= 3 var:te_io_rg ?= 45 }
+		localization_key = te_io_region_adj_45
 	}
 	text = {
 		trigger = { var:te_io_nl ?= 4 }
@@ -572,6 +1256,82 @@ te_io_ev_adj_t = {
 		localization_key = te_io_region_adj_5
 	}
 	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 11 }
+		localization_key = te_io_region_adj_11
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 12 }
+		localization_key = te_io_region_adj_12
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 13 }
+		localization_key = te_io_region_adj_13
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 14 }
+		localization_key = te_io_region_adj_14
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 15 }
+		localization_key = te_io_region_adj_15
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 16 }
+		localization_key = te_io_region_adj_16
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 21 }
+		localization_key = te_io_region_adj_21
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 22 }
+		localization_key = te_io_region_adj_22
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 23 }
+		localization_key = te_io_region_adj_23
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 31 }
+		localization_key = te_io_region_adj_31
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 32 }
+		localization_key = te_io_region_adj_32
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 33 }
+		localization_key = te_io_region_adj_33
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 34 }
+		localization_key = te_io_region_adj_34
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 35 }
+		localization_key = te_io_region_adj_35
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 41 }
+		localization_key = te_io_region_adj_41
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 42 }
+		localization_key = te_io_region_adj_42
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 43 }
+		localization_key = te_io_region_adj_43
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 44 }
+		localization_key = te_io_region_adj_44
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 45 }
+		localization_key = te_io_region_adj_45
+	}
+	text = {
 		trigger = { var:te_io_ev_nl ?= 4 }
 		localization_key = te_io_ev_culture
 	}
@@ -612,6 +1372,82 @@ te_io_ev_of_t = {
 		localization_key = te_io_region_of_5
 	}
 	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 11 }
+		localization_key = te_io_region_of_11
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 12 }
+		localization_key = te_io_region_of_12
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 13 }
+		localization_key = te_io_region_of_13
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 14 }
+		localization_key = te_io_region_of_14
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 15 }
+		localization_key = te_io_region_of_15
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 16 }
+		localization_key = te_io_region_of_16
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 21 }
+		localization_key = te_io_region_of_21
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 22 }
+		localization_key = te_io_region_of_22
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 23 }
+		localization_key = te_io_region_of_23
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 31 }
+		localization_key = te_io_region_of_31
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 32 }
+		localization_key = te_io_region_of_32
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 33 }
+		localization_key = te_io_region_of_33
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 34 }
+		localization_key = te_io_region_of_34
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 35 }
+		localization_key = te_io_region_of_35
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 41 }
+		localization_key = te_io_region_of_41
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 42 }
+		localization_key = te_io_region_of_42
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 43 }
+		localization_key = te_io_region_of_43
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 44 }
+		localization_key = te_io_region_of_44
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 45 }
+		localization_key = te_io_region_of_45
+	}
+	text = {
 		trigger = { var:te_io_ev_nl ?= 4 }
 		localization_key = te_io_ev_people
 	}
@@ -650,6 +1486,82 @@ te_io_ev_states_t = {
 	text = {
 		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 5 }
 		localization_key = te_io_region_adj_5
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 11 }
+		localization_key = te_io_region_adj_11
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 12 }
+		localization_key = te_io_region_adj_12
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 13 }
+		localization_key = te_io_region_adj_13
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 14 }
+		localization_key = te_io_region_adj_14
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 15 }
+		localization_key = te_io_region_adj_15
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 16 }
+		localization_key = te_io_region_adj_16
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 21 }
+		localization_key = te_io_region_adj_21
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 22 }
+		localization_key = te_io_region_adj_22
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 23 }
+		localization_key = te_io_region_adj_23
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 31 }
+		localization_key = te_io_region_adj_31
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 32 }
+		localization_key = te_io_region_adj_32
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 33 }
+		localization_key = te_io_region_adj_33
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 34 }
+		localization_key = te_io_region_adj_34
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 35 }
+		localization_key = te_io_region_adj_35
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 41 }
+		localization_key = te_io_region_adj_41
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 42 }
+		localization_key = te_io_region_adj_42
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 43 }
+		localization_key = te_io_region_adj_43
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 44 }
+		localization_key = te_io_region_adj_44
+	}
+	text = {
+		trigger = { var:te_io_ev_nl ?= 3 var:te_io_ev_rg ?= 45 }
+		localization_key = te_io_region_adj_45
 	}
 	text = {
 		trigger = { var:te_io_ev_nl ?= 4 }
@@ -700,27 +1612,147 @@ te_io_region_1_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 1 } } }
-		localization_key = te_io_motion_0
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 1 } } }
+		localization_key = te_io_blank
 	}
 	text = {
 		trigger = { always = yes }
 		localization_key = te_io_region_1
 	}
 }
+te_io_region_11_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 11 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } } }
+		localization_key = te_io_region_11
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_11_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_11_more
+	}
+}
+te_io_region_12_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 12 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } } }
+		localization_key = te_io_region_12
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_12_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_12_more
+	}
+}
+te_io_region_13_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 13 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } } }
+		localization_key = te_io_region_13
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_13_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_13_more
+	}
+}
+te_io_region_14_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 14 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } } }
+		localization_key = te_io_region_14
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_14_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_14_more
+	}
+}
+te_io_region_15_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 15 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } } }
+		localization_key = te_io_region_15
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_15_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_15_more
+	}
+}
+te_io_region_16_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 16 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } } }
+		localization_key = te_io_region_16
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_16_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_16_more
+	}
+}
 te_io_region_2_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 2 } } }
-		localization_key = te_io_motion_0
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 2 } } }
+		localization_key = te_io_blank
 	}
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 1 } } }
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } } }
 		localization_key = te_io_region_2
 	}
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 3 } } NOT = { te_io_region_on = { R = 4 } } NOT = { te_io_region_on = { R = 5 } } }
+		trigger = { NOR = { te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
 		localization_key = te_io_region_2_and
 	}
 	text = {
@@ -728,19 +1760,79 @@ te_io_region_2_t = {
 		localization_key = te_io_region_2_more
 	}
 }
+te_io_region_21_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 21 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } } }
+		localization_key = te_io_region_21
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_21_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_21_more
+	}
+}
+te_io_region_22_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 22 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } } }
+		localization_key = te_io_region_22
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_22_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_22_more
+	}
+}
+te_io_region_23_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 23 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } } }
+		localization_key = te_io_region_23
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_23_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_23_more
+	}
+}
 te_io_region_3_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 3 } } }
-		localization_key = te_io_motion_0
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 3 } } }
+		localization_key = te_io_blank
 	}
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 1 } } NOT = { te_io_region_on = { R = 2 } } }
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } } }
 		localization_key = te_io_region_3
 	}
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 4 } } NOT = { te_io_region_on = { R = 5 } } }
+		trigger = { NOR = { te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
 		localization_key = te_io_region_3_and
 	}
 	text = {
@@ -748,19 +1840,119 @@ te_io_region_3_t = {
 		localization_key = te_io_region_3_more
 	}
 }
+te_io_region_31_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 31 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } } }
+		localization_key = te_io_region_31
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_31_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_31_more
+	}
+}
+te_io_region_32_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 32 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } } }
+		localization_key = te_io_region_32
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_32_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_32_more
+	}
+}
+te_io_region_33_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 33 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } } }
+		localization_key = te_io_region_33
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_33_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_33_more
+	}
+}
+te_io_region_34_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 34 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } } }
+		localization_key = te_io_region_34
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_34_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_34_more
+	}
+}
+te_io_region_35_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 35 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } } }
+		localization_key = te_io_region_35
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_35_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_35_more
+	}
+}
 te_io_region_4_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 4 } } }
-		localization_key = te_io_motion_0
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 4 } } }
+		localization_key = te_io_blank
 	}
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 1 } } NOT = { te_io_region_on = { R = 2 } } NOT = { te_io_region_on = { R = 3 } } }
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } } }
 		localization_key = te_io_region_4
 	}
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 5 } } }
+		trigger = { NOR = { te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
 		localization_key = te_io_region_4_and
 	}
 	text = {
@@ -768,12 +1960,116 @@ te_io_region_4_t = {
 		localization_key = te_io_region_4_more
 	}
 }
+te_io_region_41_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 41 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } } }
+		localization_key = te_io_region_41
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_41_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_41_more
+	}
+}
+te_io_region_42_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 42 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } } }
+		localization_key = te_io_region_42
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_42_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_42_more
+	}
+}
+te_io_region_43_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 43 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } } }
+		localization_key = te_io_region_43
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_43_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_43_more
+	}
+}
+te_io_region_44_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 44 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } } }
+		localization_key = te_io_region_44
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 45 } te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_44_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_44_more
+	}
+}
+te_io_region_45_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 45 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } } }
+		localization_key = te_io_region_45
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 5 } } }
+		localization_key = te_io_region_45_and
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_region_45_more
+	}
+}
 te_io_region_5_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { NOT = { te_io_region_on = { R = 5 } } }
-		localization_key = te_io_motion_0
+		trigger = { NAND = { var:te_io_b = 1 te_io_region_on = { R = 5 } } }
+		localization_key = te_io_blank
+	}
+	text = {
+		trigger = { NOR = { te_io_region_on = { R = 1 } te_io_region_on = { R = 11 } te_io_region_on = { R = 12 } te_io_region_on = { R = 13 } te_io_region_on = { R = 14 } te_io_region_on = { R = 15 } te_io_region_on = { R = 16 } te_io_region_on = { R = 2 } te_io_region_on = { R = 21 } te_io_region_on = { R = 22 } te_io_region_on = { R = 23 } te_io_region_on = { R = 3 } te_io_region_on = { R = 31 } te_io_region_on = { R = 32 } te_io_region_on = { R = 33 } te_io_region_on = { R = 34 } te_io_region_on = { R = 35 } te_io_region_on = { R = 4 } te_io_region_on = { R = 41 } te_io_region_on = { R = 42 } te_io_region_on = { R = 43 } te_io_region_on = { R = 44 } te_io_region_on = { R = 45 } } }
+		localization_key = te_io_region_5
 	}
 	text = {
 		trigger = { always = yes }
@@ -785,28 +2081,8 @@ te_io_for_t = {
 	type = container
 	random_valid = no
 	text = {
-		trigger = { var:te_io_b = 1 te_io_one_region = no }
+		trigger = { var:te_io_b = 1 }
 		localization_key = te_io_for_regions
-	}
-	text = {
-		trigger = { var:te_io_b = 1 var:te_io_rg = 1 }
-		localization_key = te_io_for_region_1
-	}
-	text = {
-		trigger = { var:te_io_b = 1 var:te_io_rg = 2 }
-		localization_key = te_io_for_region_2
-	}
-	text = {
-		trigger = { var:te_io_b = 1 var:te_io_rg = 3 }
-		localization_key = te_io_for_region_3
-	}
-	text = {
-		trigger = { var:te_io_b = 1 var:te_io_rg = 4 }
-		localization_key = te_io_for_region_4
-	}
-	text = {
-		trigger = { var:te_io_b = 1 var:te_io_rg = 5 }
-		localization_key = te_io_for_region_5
 	}
 	text = {
 		trigger = { var:te_io_b = 2 }
