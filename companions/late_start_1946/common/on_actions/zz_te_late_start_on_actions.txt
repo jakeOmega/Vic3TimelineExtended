@@ -175,6 +175,7 @@ te_late_start_old_age = {
 te_late_start_small_places = {
 	effect = {
 		te_late_start_check_small_places = yes
+		te_late_start_check_small_places_later = yes
 	}
 }
 

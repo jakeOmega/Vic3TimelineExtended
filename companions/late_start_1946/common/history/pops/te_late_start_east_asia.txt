@@ -283,8 +283,7 @@ POPS = {
 	}
 	s:STATE_KANTO = {
 		region_state:USA = {
-			create_pop = { culture = japanese size = 800 }
-			create_pop = { culture = cm_american size = 200 }
+			create_pop = { culture = cm_american size = 1000 }
 		}
 		region_state:JAP = {
 			create_pop = { culture = japanese size = 14187940 }

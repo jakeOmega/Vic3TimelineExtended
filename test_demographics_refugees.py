@@ -313,11 +313,11 @@ class _Place:
     """A country or a state of _FlightEngine: its variables, its people (culture -> [(pop type, size)]) and its reads."""
 
     def __init__(self, owner=None, pops=None, near=(), wars=(), closed=False, bar=40, ministry=0, intake=0.0, pull=10.0,
-                 trouble=0.0, acceptance=50, primary=(), people=0.0):
+                 trouble=0.0, acceptance=50, primary=(), people=0.0, quota=0.0):
         self.vars, self.owner, self.pops = {}, owner, pops or {}
         self.near, self.wars, self.closed, self.bar, self.ministry = near, wars, closed, bar, ministry
         self.intake, self.pull, self.trouble, self.acceptance, self.primary = intake, pull, trouble, acceptance, primary
-        self.people = people
+        self.people, self.quota = people, quota
         self.states = []
         self.took = 0.0
         if owner:
@@ -350,7 +350,8 @@ class _FlightEngine(R._Engine):
         if tok.startswith("capital."):
             return self.inside(at.states[0], lambda: self.number(tok[8:]))
         reads = {"te_demog_crisis": lambda: at.trouble, "te_demog_total_population": lambda: at.people,
-                 "migration_pull": lambda: at.pull, "modifier:country_refugee_intake_mult": lambda: at.intake,
+                 "migration_pull": lambda: at.pull, "modifier:state_migration_quota_mult": lambda: at.quota,
+                 "modifier:country_refugee_intake_mult": lambda: at.intake,
                  "modifier:country_migration_restrictiveness_add": lambda: at.bar,
                  "te_budget_level_institution_ministry_of_refugee_affairs": lambda: at.ministry,
                  "state_population": lambda: sum(n for pops in at.pops.values() for _, n in pops) or at.people,
@@ -532,6 +533,29 @@ class TestFlight(unittest.TestCase):
         self.assertGreater(got[big], 12_000)
         self.assertEqual(M.host_room(100_000, 1.5, 1000.0), 2000.0)
 
+    def test_a_group_goes_where_there_is_room_for_it(self):
+        """The long 1946 game M: Gibraltar's 58,000 people were sent 4,097 in a year, for only the refugees a state already
+        had counted against its pull, and the first group of a year met none."""
+        c = self.host(people=50e6, pull=10.0)
+        rock = _Place(owner=c, people=20_000, pull=20.0)
+        self.assertGreater(sum(self.flee()[2].values()), 18_000)
+        self.assertNotIn("te_dg_rf_i", rock.vars)
+        self.assertGreater(c.states[0].vars["te_dg_rf_i"], 18_000)
+
+    def test_a_state_closed_to_migration_comes_last(self):
+        c = self.host(people=50e6, pull=1.0)
+        shut = _Place(owner=c, people=50e6, pull=100.0, quota=-1.5)
+        self.flee()
+        self.assertNotIn("te_dg_rf_i", shut.vars)
+        self.assertGreater(c.states[0].vars["te_dg_rf_i"], 18_000)
+        for quota, want in ((-1.5, 0.0), (-1.0, 0.0), (-0.25, 0.75), (0.0, 1.0), (0.5, 1.0)):
+            shut.quota = quota
+            eng = _FlightEngine(shut, [])
+            self.assertAlmostEqual(eng.value("te_demog_rf_quota"), want)
+        # nor does it lend its country a pull it can't use
+        self.assertIn("name = te_dg_c_s_pull value = { value = migration_pull multiply = te_demog_rf_quota }",
+                      _text("common/scripted_effects/te_demog_refuge_effects.txt"))
+
     def test_slaves_stay_and_small_groups_too(self):
         self.host()
         eng, state, _ = self.flee(pops={"yoruba": [("slaves", 900_000.0), ("farmers", 80_000.0)],
@@ -612,12 +636,16 @@ class TestFlight(unittest.TestCase):
         self.assertIn("value = local_var:te_dg_expelled min = 0 if = { limit = { has_variable = te_dg_rf_i } "
                       "add = var:te_dg_rf_i }", pull)
         room = "multiply = 20 divide = { value = state_population min = 1 } add = 1"
-        self.assertIn(room, pull)
-        self.assertIn(room, score)
+        self.assertIn("value = local_var:te_rf_take min = 0 if = { limit = { has_variable = te_dg_rf_i } "
+                      "add = var:te_dg_rf_i }", score)
+        for value in (pull, score):
+            self.assertIn(room, value)
+            self.assertIn("multiply = te_demog_rf_quota", value)
 
     def test_the_expelled_go_to_their_own_nation_first(self):
         pull = _block(_text("common/script_values/te_demog_refuge_values.txt"), "te_demog_rf_expulsion_pull")
         self.assertLess(pull.index("multiply = 20"), pull.index("add = 100000"), "room doesn't weigh against home")
+        self.assertLess(pull.index("te_demog_rf_quota"), pull.index("add = 100000"), "nor does the quota")
         self.assertRegex(pull, r"country_has_primary_culture = scope:curr_culture \}\s*"
                                r"state_region = \{ is_homeland = scope:curr_culture \}\s*\}\s*add = 100000")
 

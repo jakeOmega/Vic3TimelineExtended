@@ -247,10 +247,13 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
   so the near-island rule no longer joined it to France. Fixed the same day: where a people at home in the state is over a tenth, only such peoples count. French Pondicherry left as "Madras" in 1961.
 - **Portugal** never researched Decolonization, so it has no Colonial Empire entry. It lost its colonies between 1959 and 1960 to secessions by cultural minority movements (Colonial Exploitation, Cultural Citizenship,
   Discrimination; nearly everybody at an acceptance of 0).
-- **The Bonin Islands** left America in the summer of 1957 for some months: a Japanese minority movement with 60,000 supporters across America had only this state of 1,500 people to secede in.
+- **The Bonin Islands** left America from June 27, 1957 to January 1958. We had given their 1,000 people as four fifths Japanese. They are part of Kanto, a Japanese homeland, and the game makes a minority movement where a fifth
+  of a homeland state is of that people (vanilla `movement_cultural_minority`), though Japanese are 0.2% of Americans. All of America's 300,000 Japanese, most of them in California and Hawaii, could join it, and these islands were
+  the only state it could secede with. It formed in October 1948, was preparing to secede by January 1956 and at war from September 24, 1957; America got the islands back. Fixed the same day: the US Navy let no Japanese live there
+  until 1968, so the 1,000 are now Americans. Unplayed.
 - **Wars of independence:** East Hausaland against Britain ran 32 months and the rebels won in March 1958. None stalled. Four territories were won back: Ivory Coast, South Cameroon, West Indies, Fiji.
 - **People.** The Bonin Islands have 1,451 and the Yukon 14,888 in January 1961. Gibraltar grew from 20,048 to 62,028, mostly by migration (British, Bedouin, Nguni), though `te_late_start_few_newcomers` still
-  stands there: a quota of -100% doesn't stop everybody. Puerto Rico fell from 2.06 to 1.36 million and Ryukyu from 589,000 to 542,000, by people leaving; births are well above deaths in both.
+  stands there: a quota of -100% doesn't stop everybody. Found the same day: refugees placed by script, past any quota, and Land Hunger raising the quota to 2% to 4%. Both fixed, unplayed (`companions/late_start_1946/docs/unemployment_method.md`, "Room for a crowd"). Puerto Rico fell from 2.06 to 1.36 million and Ryukyu from 589,000 to 542,000, by people leaving; births are well above deaths in both.
 - **Soviet Union:** Single-Party State and Command Economy to the end, under a Vanguardist (Klementiy Trepov) in 1961; nine leaders appointed by the party. Yugoslavia took Cooperative Ownership in February
   1954 and Albania ended single-party rule in November 1954.
 - **Yugoslavia's merge** had reached 15.8 of 100 in January 1961 (1.6 in 1950, 8.2 in 1956), with "Memories of the War" from day one.
@@ -267,7 +270,7 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
 - **Script errors** not in game F: 6,384 lines from `un_ladder_effects.txt`, all on December 13, 1958 (`remove_modifier` of modifiers nobody has); 222 from `ch_specialty_variant_triggers.txt:321` (`has_law_or_variant` given a
   variant). `read_census.py` keeps the last of two countries with one tag, so rebels can hide the country they left.
 
-For the next long game, against M: Britain's stability bar (19 from 1950, no jump when its citizenship law changes, 0 about 1957), Corsica still French in 1961, `late_start_no_old_kings`, and
+For the next long game, against M: Gibraltar near 25,000 in 1955 (`late_start_small_places_later`), Britain's stability bar (19 from 1950, no jump when its citizenship law changes, 0 about 1957), Corsica still French in 1961, `late_start_no_old_kings`, and
 a country's GDP in the quarter after it passes Collectivized Agriculture (expect a fall of about a tenth, not a third).
 
 Still open after the twenty-fourth:
@@ -330,6 +333,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
 | `late_start_split_land` | Two days in, British Madras, which it shares with French Pondicherry, has nearly 700 units of land, not 450 | The main mod's `minor_events_timelineextended.1` (PR 3050); see its own check, `arable_shared_region` |
 | `late_start_small_places` | In January 1948 the Bonin Islands have under 5,000 people and Gibraltar under 30,000 | `te_late_start_few_newcomers`: a quota of -1 doesn't stop people moving in, or something adds to it. Lower `state_migration_pull_mult` there as well |
+| `late_start_small_places_later` | In January 1955 Gibraltar has under 30,000 people and French Guiana under 45,000 (62,028 and about 95,000 in the long game M) | `te_dg_rf_in` on the state in a save: refugees, so `te_demog_rf_quota` doesn't read the state's quota. None there but `te_dg_net_migration` high: another line raises the quota above -1 |
 | `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |
 | `late_start_transfers` | In December 1946, about 300,000 Germans are left in Czechoslovakia, 1.5 million have come to the American zone and 1.2 million to the Soviet zone | Few left but few arrived: `te_demog_rf_move` lost its count. Many left: it moved nobody, or Czechoslovakia chose late. Compare with `resettle_moves_booked` |
 | `late_start_money` | A month in, Hungary is in hyperinflation, French prices rise more than 20% a year, British and American rates are under 3 and 2, and Panama uses the dollar | The main mod did not keep `zz_te_late_start_money.txt`, or its monthly update runs after `te_late_start_money_month` |
