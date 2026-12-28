@@ -24,7 +24,7 @@ te_px.10 = {
 			every_country = {
 				limit = { te_px_has_stake_in = { ORIGIN = scope:te_px_origin } }
 				set_variable = { name = te_px_asked days = 365 }
-				trigger_event = { id = te_px.1 }
+				te_pop_tell = { KEY = px_stake EVENT = te_px.1 NOTICE = te_px_stake_notice }
 			}
 		}
 	}
@@ -125,6 +125,7 @@ te_px.1 = {
 		ai_chance = { base = 4 }
 		# REVIEWED 2026-12-24 (no_effect_option): staying out of the war is the choice
 		custom_tooltip = te_px.1.c_tt
+		custom_tooltip = te_pop_hint_tt
 	}
 }
 

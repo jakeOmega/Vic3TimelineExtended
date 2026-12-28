@@ -1,0 +1,12 @@
+﻿# Popup settings: docs/systems/mod_systems/popup_settings.md
+
+# A kind's row shows while its system is on, and the button while any row does.
+te_pop_shows_px_stake = { te_proxy_war_on = yes }
+te_pop_shows_reb_start = { te_reb_on = yes }
+
+te_pop_any = {
+	OR = {
+		te_pop_shows_px_stake = yes
+		te_pop_shows_reb_start = yes
+	}
+}

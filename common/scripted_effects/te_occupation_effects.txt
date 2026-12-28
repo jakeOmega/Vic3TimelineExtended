@@ -10,10 +10,18 @@
 #   te_occ_course    0 or none Hold, 1 Punish, 2 Rebuild
 #   te_occ_course_lock, te_occ_asked       timed
 #   te_occ_law_rule, te_occ_law_vote       law types: the settlement
+#   te_occ_old_rule, te_occ_old_vote       law types: what the Regime Change replaced,
+#                    where we know them (a script that opens one says nothing of them)
+#   te_occ_stance    0 or none Wait, 1 Cooperate, 2 Obstruct: the occupied country's own
+#   te_occ_stance_lock                     timed
+#   te_occ_worn      months obstruction has taken off the longest stay
 #   te_occ_unseen    how long the occupier's entry has shown another country
 # Before one begins: te_occ_due, the winner that has yet to be asked, and
-# te_occ_new_bitter, Resistance as its war ended.
-# After one: te_occ_result (1 to 3) and te_occ_ended_by, timed, for te_occ.4 and .5.
+# te_occ_new_bitter, Resistance as its war ended. Every country at war notes its laws each
+# month (te_occ_war_rule, te_occ_war_vote, timed): nobody has read whether the game changes
+# them before or after it runs the war goal's effect.
+# After one: te_occ_result (1 to 3) and te_occ_ended_by, timed, for te_occ.4 and .5, and
+# te_occ_back_rule and te_occ_back_vote, the old laws, for te_occ.4.
 # On the occupier: te_occ_focus, the country its entry shows and its buttons act on.
 #
 # The occupied country's pulse steps everything and moves the money of both. Each
@@ -21,6 +29,23 @@
 # ============================================================================
 
 # --- The beginning ----------------------------------------------------------
+
+# Scope: country at war, each month.
+te_occ_remember_laws = {
+	if = {
+		limit = { te_occ_on = yes }
+		set_variable = {
+			name = te_occ_war_rule
+			value = active_law:lawgroup_governance_principles.type
+			days = te_occ_war_law_days
+		}
+		set_variable = {
+			name = te_occ_war_vote
+			value = active_law:lawgroup_distribution_of_power.type
+			days = te_occ_war_law_days
+		}
+	}
+}
 
 # Scope: the winner, from the war goal (common/war_goal_types/zz_te_regime_change.txt).
 # The two may still be at war, so the question waits for the loser's pulse. The level
@@ -40,6 +65,15 @@ te_occ_note_regime_change = {
 			}
 			else = {
 				remove_variable = te_occ_new_bitter
+			}
+			te_occ_drop_old_laws = yes
+			if = {
+				limit = {
+					has_variable = te_occ_war_rule
+					has_variable = te_occ_war_vote
+				}
+				set_variable = { name = te_occ_old_rule value = var:te_occ_war_rule }
+				set_variable = { name = te_occ_old_vote value = var:te_occ_war_vote }
 			}
 		}
 		# A saved scope's name can print blank, so each country prints its own (log-triage lessons, 2026-11-17).
@@ -73,7 +107,19 @@ te_occ_ask_winner = {
 				NOT = { te_occ_is_held_by = { POWER = scope:te_occ_w } }
 				te_occ_may_hold = { POWER = scope:te_occ_w }
 			}
+			# the old laws on record are this Regime Change's by now, not the broken one's
+			if = {
+				limit = { has_variable = te_occ_old_rule }
+				save_scope_as = te_occ_old_of
+				var:te_occ_old_rule = { save_scope_as = te_occ_keep_rule }
+				var:te_occ_old_vote = { save_scope_as = te_occ_keep_vote }
+			}
 			te_occ_break = yes
+			if = {
+				limit = { exists = scope:te_occ_old_of }
+				set_variable = { name = te_occ_old_rule value = scope:te_occ_keep_rule }
+				set_variable = { name = te_occ_old_vote value = scope:te_occ_keep_vote }
+			}
 			remove_variable = te_occ_due
 			save_scope_as = te_occ_l
 			scope:te_occ_w = {
@@ -91,6 +137,15 @@ te_occ_ask_winner = {
 te_occ_drop_due = {
 	remove_variable = te_occ_due
 	remove_variable = te_occ_new_bitter
+	if = {
+		limit = { NOT = { has_variable = te_occ_power } }
+		te_occ_drop_old_laws = yes
+	}
+}
+
+te_occ_drop_old_laws = {
+	remove_variable = te_occ_old_rule
+	remove_variable = te_occ_old_vote
 }
 
 # Any scope. $POWER$ occupies $LAND$, each a saved scope or a tag. Another script can
@@ -118,6 +173,8 @@ te_occ_open = {
 			te_occ_note_laws = yes
 			set_variable = { name = te_occ_unseen value = 0 }
 			remove_variable = te_occ_course
+			remove_variable = te_occ_stance
+			remove_variable = te_occ_worn
 			remove_variable = te_occ_left
 			te_occ_add_entry = { JE = je_te_occ_land }
 		}
@@ -162,6 +219,15 @@ te_occ_month = {
 		set_variable = { name = te_occ_consent value = te_occ_consent_next }
 		change_variable = { name = te_occ_rooted add = te_occ_rooted_step }
 		clamp_variable = { name = te_occ_rooted min = 0 max = 100 }
+		if = {
+			limit = { te_occ_obstructs = yes }
+			if = {
+				limit = { NOT = { has_variable = te_occ_worn } }
+				set_variable = { name = te_occ_worn value = 0 }
+			}
+			change_variable = { name = te_occ_worn add = te_occ_wear }
+			change_relations = { country = scope:te_occ_p value = -2 }
+		}
 		te_occ_money = yes
 		te_occ_add_entry = { JE = je_te_occ_land }
 		# A revolution's winner, and an occupier whose entry was lost
@@ -176,9 +242,18 @@ te_occ_month = {
 			limit = { has_variable = te_occ_left }
 			change_variable = { name = te_occ_left add = -1 }
 		}
-		# Ten years at most, a year's notice included
+		# Ten years at most, a year's notice included; less where the country obstructs. One that
+		# works with its occupier sees it go once the government stands.
 		else_if = {
-			limit = { var:te_occ_months >= te_occ_latest_day }
+			limit = {
+				OR = {
+					te_occ_months_worn >= te_occ_latest_day
+					AND = {
+						te_occ_cooperates = yes
+						te_occ_fc_stands = yes
+					}
+				}
+			}
 			te_occ_name_the_day = yes
 		}
 		if = {
@@ -243,6 +318,14 @@ te_occ_refresh_land = {
 		limit = { te_occ_is_paid = yes }
 		add_modifier = { name = te_occ_rebuilt_modifier months = 2 }
 	}
+	if = {
+		limit = { te_occ_cooperates = yes }
+		add_modifier = { name = te_occ_cooperates_modifier months = 2 }
+	}
+	else_if = {
+		limit = { te_occ_obstructs = yes }
+		add_modifier = { name = te_occ_obstructs_modifier months = 2 }
+	}
 	save_scope_as = te_occ_bar
 	je:je_te_occ_land ?= {
 		set_bar_progress = { name = te_occ_land_bar value = scope:te_occ_bar.te_occ_consent_now }
@@ -265,6 +348,14 @@ te_occ_drop_land_modifiers = {
 	if = {
 		limit = { has_modifier = te_occ_rebuilt_modifier }
 		remove_modifier = te_occ_rebuilt_modifier
+	}
+	if = {
+		limit = { has_modifier = te_occ_cooperates_modifier }
+		remove_modifier = te_occ_cooperates_modifier
+	}
+	if = {
+		limit = { has_modifier = te_occ_obstructs_modifier }
+		remove_modifier = te_occ_obstructs_modifier
 	}
 }
 
@@ -345,6 +436,13 @@ te_occ_set_course = {
 	}
 }
 
+# Scope: an occupied country, from its own buttons. $N$: 0 Wait, 1 Cooperate, 2 Obstruct.
+te_occ_set_stance = {
+	set_variable = { name = te_occ_stance value = $N$ }
+	set_variable = { name = te_occ_stance_lock days = te_occ_course_days }
+	te_occ_refresh_land = yes
+}
+
 # Scope: an occupied country that has replaced the settlement's laws, from its occupier's
 # button. The new laws are the settlement, and its government starts again from less.
 te_occ_accept_laws = {
@@ -387,6 +485,11 @@ te_occ_finish = {
 		}
 		set_variable = { name = te_occ_result value = 2 days = te_occ_result_days }
 	}
+	if = {
+		limit = { has_variable = te_occ_old_rule }
+		set_variable = { name = te_occ_back_rule value = var:te_occ_old_rule days = te_occ_result_days }
+		set_variable = { name = te_occ_back_vote value = var:te_occ_old_vote days = te_occ_result_days }
+	}
 	set_variable = { name = te_occ_ended_by value = scope:te_occ_p days = te_occ_result_days }
 	debug_log = "TE_OCC: the occupation of [THIS.GetCountry.GetNameNoFormatting] ends months=[THIS.GetCountry.MakeScope.Var('te_occ_months').GetValue|0] rooted=[THIS.GetCountry.MakeScope.Var('te_occ_rooted').GetValue|0] consent=[THIS.GetCountry.MakeScope.Var('te_occ_consent').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	scope:te_occ_p = { debug_log = "TE_OCC: the occupier that leaves is [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]" }
@@ -410,6 +513,46 @@ te_occ_break = {
 			}
 		}
 		te_occ_clear = yes
+	}
+}
+
+# Scope: a country whose occupation failed (te_occ.4, which saves the two scopes). The laws
+# from before the war come back; the game's own tooltip names them.
+te_occ_old_order_returns = {
+	if = {
+		limit = { NOT = { has_law = scope:te_occ_r } }
+		activate_law = scope:te_occ_r
+	}
+	if = {
+		limit = { NOT = { has_law = scope:te_occ_v } }
+		activate_law = scope:te_occ_v
+	}
+	hidden_effect = {
+		debug_log = "TE_OCC: the old laws come back in [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: a country whose occupation failed and whose government stays all the same. The
+# angriest movement that could rise does, whether or not it was angry enough by itself.
+te_occ_opponents_rise = {
+	save_scope_as = te_reb_us
+	ordered_political_movement = {
+		limit = { te_occ_would_rise = yes }
+		order_by = political_movement_radicalism
+		max = 1
+		save_scope_as = te_reb_mv
+	}
+	if = {
+		limit = { exists = scope:te_reb_mv }
+		ordered_scope_state = {
+			limit = {
+				te_reb_can_reach = yes
+				te_reb_its_land = yes
+			}
+			order_by = te_reb_seat_score
+			max = 1
+			te_reb_start = { HELD = te_occ_rising_held }
+		}
 	}
 }
 
@@ -451,6 +594,10 @@ te_occ_clear = {
 	remove_variable = te_occ_law_rule
 	remove_variable = te_occ_law_vote
 	remove_variable = te_occ_unseen
+	remove_variable = te_occ_stance
+	remove_variable = te_occ_stance_lock
+	remove_variable = te_occ_worn
+	te_occ_drop_old_laws = yes
 }
 
 # Scope: country; safe to run twice.

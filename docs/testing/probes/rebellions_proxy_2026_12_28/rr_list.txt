@@ -1,0 +1,21 @@
+# Who holds a rebellion, arms or Resistance, and what garrisons stand. Writes to debug.log only.
+every_country = {
+	limit = { te_px_has_rebels = yes }
+	every_scope_state = {
+		limit = { te_reb_is_seat = yes }
+		debug_log = "TE_QA_RR seat [THIS.GetState.GetName] of [THIS.GetState.GetOwner.GetNameNoFormatting] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue|1] months=[THIS.GetState.MakeScope.Var('te_reb_months').GetValue|0]"
+	}
+}
+every_country = {
+	limit = { has_variable = te_px_rb_against }
+	debug_log = "TE_QA_RR arms rebels: [THIS.GetCountry.GetNameNoFormatting] months=[THIS.GetCountry.MakeScope.Var('te_px_rb_months').GetValue|0]"
+}
+every_country = {
+	limit = { has_variable = te_ins_level }
+	debug_log = "TE_QA_RR resistance [THIS.GetCountry.GetNameNoFormatting] level=[THIS.GetCountry.MakeScope.Var('te_ins_level').GetValue|0]"
+}
+every_state = {
+	limit = { te_gar_counted = yes }
+	debug_log = "TE_QA_RR garrison [THIS.GetState.GetName] of [THIS.GetState.GetOwner.GetNameNoFormatting] soldiers=[THIS.GetState.MakeScope.ScriptValue('te_gar_soldiers')|0] need=[THIS.GetState.MakeScope.ScriptValue('te_gar_need_shown')|0] risk=[THIS.GetState.MakeScope.ScriptValue('te_gar_risk')|2]"
+}
+debug_log = "TE_QA_RR list done"

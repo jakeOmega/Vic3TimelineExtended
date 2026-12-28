@@ -119,7 +119,9 @@ te_reb_consider = {
 				random = {
 					chance = te_reb_start_chance
 					te_reb_start = { HELD = te_reb_start_held }
-					scope:te_reb_us = { trigger_event = { id = te_reb.1 } }
+					scope:te_reb_us = {
+						te_pop_tell = { KEY = reb_start EVENT = te_reb.1 NOTICE = te_reb_start_notice }
+					}
 				}
 			}
 		}

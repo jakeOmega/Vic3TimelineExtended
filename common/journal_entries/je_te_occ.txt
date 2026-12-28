@@ -37,6 +37,40 @@ je_te_occ_land = {
 		}
 		first_valid = {
 			triggered_desc = {
+				desc = je_te_occ_land_stance_1
+				trigger = { te_occ_cooperates = yes }
+			}
+			triggered_desc = {
+				desc = je_te_occ_land_stance_2
+				trigger = { te_occ_obstructs = yes }
+			}
+			triggered_desc = {
+				desc = je_te_occ_land_stance_0
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_land_fc_stands
+				trigger = { te_occ_fc_stands = yes }
+			}
+			triggered_desc = {
+				desc = je_te_occ_land_fc_open
+				trigger = { te_occ_fc_open = yes }
+			}
+			triggered_desc = {
+				desc = je_te_occ_land_fc_falls
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_land_rebels
+				trigger = { te_occ_rebels_held > 0 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
 				desc = je_te_occ_land_terms
 				trigger = { has_variable = te_occ_power }
 			}
@@ -45,6 +79,9 @@ je_te_occ_land = {
 
 	scripted_progress_bar = te_occ_land_bar
 
+	scripted_button = te_occ_cooperate_button
+	scripted_button = te_occ_obstruct_button
+	scripted_button = te_occ_wait_button
 	scripted_button = te_occ_ask_button
 
 	outcome = {
@@ -98,6 +135,36 @@ je_te_occ_power = {
 			triggered_desc = {
 				desc = je_te_occ_power_no_day
 				trigger = { has_variable = te_occ_focus }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_power_fc_stands
+				trigger = { var:te_occ_focus ?= { te_occ_fc_stands = yes } }
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_fc_open
+				trigger = { var:te_occ_focus ?= { te_occ_fc_open = yes } }
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_fc_falls
+				trigger = { te_occ_focus_stands = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_power_stance_1
+				trigger = { var:te_occ_focus ?= { te_occ_cooperates = yes } }
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_stance_2
+				trigger = { var:te_occ_focus ?= { te_occ_obstructs = yes } }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_power_rebels
+				trigger = { var:te_occ_focus ?= { te_occ_rebels_held > 0 } }
 			}
 		}
 		first_valid = {
