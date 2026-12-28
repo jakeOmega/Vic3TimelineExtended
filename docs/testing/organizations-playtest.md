@@ -77,3 +77,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     unchanged once the founder's capital has moved.
 16. Under "With Overlord" (2026-12-28), a great power with subjects: within a month they are members without a vote, its influence cost has
     risen by 20 for each and theirs hasn't, and all of them are out when it leaves. One freed meanwhile keeps its seat and pays for it.
+17. A save where a country already sits in two defense organizations (2026-12-28): after a month it still sits in both, and each costs it
+    a quarter more than before. Over ten years the AI's second seats for one purpose stay few, and no country leaves and rejoins one
+    again and again.

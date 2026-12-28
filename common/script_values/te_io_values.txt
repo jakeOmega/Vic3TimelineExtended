@@ -168,6 +168,41 @@ te_io_state_region = {
 	}
 }
 
+# In how many other organizations that serve one of the purposes of scope:te_io_o the country
+# sits, those it came into with its overlord aside. Scope: country.
+te_io_doubles = {
+	value = 0
+	save_temporary_scope_as = te_io_td
+	if = {
+		limit = { global_var:te_io_store ?= { has_variable_list = te_io_all } }
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = {
+					NOT = { this = scope:te_io_o }
+					te_io_shares_purpose = yes
+					is_target_in_variable_list = { name = te_io_m target = scope:te_io_td }
+					NOT = { te_io_sits_under = { C = te_io_td } }
+				}
+				add = 1
+			}
+		}
+	}
+}
+# What they do to a seat's price: a new one costs half as much again for each. Once taken,
+# the two share the rise, a quarter on each, so that no seat has to remember which came first.
+te_io_crowding = {
+	value = te_io_doubles
+	if = {
+		limit = { te_io_seated = yes }
+		multiply = 0.25
+	}
+	else = {
+		multiply = 0.5
+	}
+	add = 1
+}
+
 # Influence a seat in scope:te_io_o takes from the country in scope: the more it
 # binds, the more, twice that from a major power and four times from a great one, who have
 # the influence to spare. The bigger it is, or for trade the deeper its charter, the
@@ -221,6 +256,7 @@ te_io_price = {
 		limit = { country_rank >= rank_value:major_power }
 		multiply = 2
 	}
+	multiply = te_io_crowding
 	round = yes
 	if = {
 		limit = { scope:te_io_o = { has_variable = te_io_sp } }
@@ -325,8 +361,8 @@ te_io_st_need = {
 	add = te_io_why_council
 }
 
-# What speaks against it. Another of the same purpose, whose bonus would not add up, but
-# not for a founding member still held (te_io_held).
+# What speaks against it. Another of the same purpose, unless this one has the better bonus or
+# stands against a rival the other doesn't; but not for a founding member still held (te_io_held).
 te_io_why_other = {
 	value = 0
 	if = {
@@ -341,10 +377,23 @@ te_io_why_other = {
 					te_io_shares_purpose = yes
 					NOT = { this = scope:te_io_o }
 					is_target_in_variable_list = { name = te_io_m target = scope:te_io_c }
+					te_io_outdone = no
+					te_io_leaves_bare = no
 				}
 				add = -40
 			}
 		}
+	}
+}
+# Its rules or another's allow no second one (rule 10). Who sits in both already keeps both.
+te_io_why_clash = {
+	value = 0
+	if = {
+		limit = {
+			NOT = { te_io_is_member = yes }
+			te_io_unbound = no
+		}
+		add = -200
 	}
 }
 # No influence for it.
@@ -424,6 +473,7 @@ te_io_why_bloc = {
 }
 te_io_st_against = {
 	value = te_io_why_other
+	add = te_io_why_clash
 	add = te_io_why_influence
 	add = te_io_why_war
 	add = te_io_why_embargo
@@ -431,7 +481,7 @@ te_io_st_against = {
 	add = te_io_why_bloc
 }
 
-# ---- the rules (te_io_u_1 to te_io_u_9, listed at the head of te_io_effects.txt) ---------
+# ---- the rules (te_io_u_1 to te_io_u_10, listed at the head of te_io_effects.txt) ---------
 # What a member's vote is counted by under rule 3, before it becomes its weight: one, its
 # rank, its people or its economy, the last two in thousands. te_io_raw_new asks the same of
 # the choice a motion would make (te_io_mv). Scope: country, with scope:te_io_o.
@@ -636,12 +686,21 @@ te_io_unwelcome = {
 	max = 4
 }
 # What each of those is worth to it under the rule on admission: an open door lets them in,
+# and so may a founder that invites whom it likes (the owner, 2026-12-28),
 # and the harder it is to pass, or the more its own say over it, the better. A majority, the usual
 # rule, is 0. te_io_door_new asks the same of the choice a motion would make (te_io_mv).
 te_io_door = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_u_1 = 1 }
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_u_1 = 1
+				AND = {
+					scope:te_io_o.var:te_io_u_1 = 5
+					NOT = { scope:te_io_o.var:te_io_f ?= { this = scope:te_io_c } }
+				}
+			}
+		}
 		value = -5
 	}
 	else_if = {
@@ -665,7 +724,15 @@ te_io_door = {
 te_io_door_new = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_mv = 1 }
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_mv = 1
+				AND = {
+					scope:te_io_o.var:te_io_mv = 5
+					NOT = { scope:te_io_o.var:te_io_f ?= { this = scope:te_io_c } }
+				}
+			}
+		}
 		value = -5
 	}
 	else_if = {
@@ -1000,6 +1067,21 @@ te_io_op_need = {
 			scope:te_io_o.var:te_io_mr = 9
 		}
 		add = te_io_subjects_new
+	}
+	# Whether it may go on taking seats elsewhere.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 6
+			scope:te_io_o.var:te_io_mr = 10
+			te_io_doubles > 0
+		}
+		if = {
+			limit = { scope:te_io_o.var:te_io_mv > scope:te_io_o.var:te_io_u_10 }
+			add = -30
+		}
+		else = {
+			add = 20
+		}
 	}
 }
 # Wars, rivalries and alliances with that country, and whether the organization is

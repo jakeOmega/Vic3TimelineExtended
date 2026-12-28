@@ -1220,6 +1220,18 @@ te_io_why_other_t = {
 		localization_key = te_io_motion_0
 	}
 }
+te_io_why_clash_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_clash }
+		localization_key = te_io_why_clash
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
 te_io_why_influence_t = {
 	type = container
 	random_valid = no
@@ -1728,6 +1740,18 @@ te_io_rule_t = {
 	text = {
 		trigger = { var:te_io_mr = 9 var:te_io_mv = 4 }
 		localization_key = te_io_rule_9_4
+	}
+	text = {
+		trigger = { var:te_io_mr = 10 var:te_io_mv = 1 }
+		localization_key = te_io_rule_10_1
+	}
+	text = {
+		trigger = { var:te_io_mr = 10 var:te_io_mv = 2 }
+		localization_key = te_io_rule_10_2
+	}
+	text = {
+		trigger = { var:te_io_mr = 10 var:te_io_mv = 3 }
+		localization_key = te_io_rule_10_3
 	}
 }
 

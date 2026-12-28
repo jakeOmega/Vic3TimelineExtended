@@ -55,6 +55,10 @@ te_io_act_sgui = {
 				te_io_embargoed = no
 			}
 			custom_tooltip = {
+				text = te_io_need_unbound
+				te_io_unbound = yes
+			}
+			custom_tooltip = {
 				text = te_io_need_door
 				scope:te_io_o.var:te_io_u_1 <= 4
 			}
@@ -593,8 +597,8 @@ te_io_found_sgui = {
 			te_io_fits = yes
 		}
 		custom_tooltip = {
-			text = te_io_need_untaken
-			NOT = { te_io_taken = yes }
+			text = te_io_need_unbound
+			te_io_unbound = yes
 		}
 		te_io_btn_influence = yes
 		custom_tooltip = {

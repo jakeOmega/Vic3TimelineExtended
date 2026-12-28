@@ -710,7 +710,8 @@ and a country can be in only one. An international organization is a standing
 group whose members each have one vote, and a country can join several, whatever
 bloc it is in.
 
-The International section of the Nation tab shows how many you belong to. The
+The International section of the Nation tab shows how many you belong to, and the
+Diplomacy tab of any country's panel lists the ones it is in. The
 button there, or the one at the foot of the Diplomacy panel's Overview, opens the
 International Organizations window, which lists the world's organizations and
 shows the chosen one's members, its terms, the motion before it, the countries
@@ -723,9 +724,12 @@ first rows: the largest economies, or those that most want in.
 | Trade | International Exchange Standards | 75 influence, and 25 for each charter level past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
 | Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
 
-A major power pays twice the influence and a great power four times. If you
-belong to several organizations for the same purpose, only the best one's bonus
-counts, so a second one costs influence for nothing.
+A major power pays twice the influence and a great power four times. You can
+belong to several organizations for the same purpose, if their rules allow it.
+Only the best one's bonus counts, but every duty does: two defense organizations
+mean two groups to stand with. A new seat also costs 50% more for each one you
+already hold for that purpose, and all of them then share the rise: with two,
+each costs 25% more.
 
 **Founding.** Found an Organization asks what the body is for and whom it is
 for. It can have several purposes, and members then get every bonus and pay
@@ -756,11 +760,13 @@ described below.
 | Leaving | Free, or a loss of relations, then infamy too |
 | Who proposes | Any member, or the one with the most prestige |
 | Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
+| Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
 
 Strict rules cost you members. A country with little say under your weighting is
 much less willing to join, and so is one facing a high price for staying out or
 leaving. Admission works both ways: a country is readier to join if the rule can
-keep out countries it dislikes, and less ready if an open door lets them in. An organization for your part of the world that answers only once home
+keep out countries it dislikes, and less ready if it has no say, because the door is open or the founder alone
+invites. An organization for your part of the world that answers only once home
 soil is occupied doesn't answer for a member's distant colonies.
 
 Subjects that come in with their overlord get the bonus but no vote. The overlord

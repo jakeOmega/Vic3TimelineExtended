@@ -11,11 +11,11 @@
 ### PdxGuiWidget.CountVisibleChildren reads how many pass. The count hides an empty group's header.
 ###
 ### WHERE. The country panel's Diplomacy tab (country_panel_interactions_content, vanilla 1.15.3's type with the
-### marked block in place of its General dropdown) and the country's right-click menu (right_click_menu.gui).
+### marked blocks: the groups in place of its General dropdown, and the organizations the country sits in) and the country's right-click menu (right_click_menu.gui).
 ### A 00_ file is read before vanilla's, so this definition wins (gui_modding_guide.md gotcha #30).
 ###
 ### A vanilla patch that changes country_interactions_panel.gui: copy the new file to
-### test_fixtures/vanilla_gui/ and its type here, keeping the marked block.
+### test_fixtures/vanilla_gui/ and its type here, keeping the marked blocks.
 
 @panel_width_minus_10 = 530			# used to be 450
 @panel_width = 540  				# used to be 460
@@ -207,6 +207,10 @@ types te_country_panel_interactions
 				}
 			}
 		}
+
+		### MOD: International organizations
+		te_io_country_list = {}
+		### END MOD ###
 
 		flowcontainer = {
 			parentanchor = hcenter

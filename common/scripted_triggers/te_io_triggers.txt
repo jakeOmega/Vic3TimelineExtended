@@ -252,14 +252,91 @@ te_io_idle = {
 	var:te_io_mc <= 0
 }
 
-# The founder of scope:te_io_o, a draft, already sits in one for a purpose of its.
-te_io_taken = {
+# Its rule on other memberships (rule 10) lets a member sit in no other for defense.
+# Scope: organization.
+te_io_bars_defense = {
+	OR = {
+		var:te_io_u_10 ?= 2
+		var:te_io_u_10 ?= 3
+	}
+}
+# It and scope:te_io_o can't have the same member: they share a purpose for which one of
+# them wants to be the only one. Scope: organization.
+te_io_clashes = {
+	te_io_shares_purpose = yes
+	OR = {
+		var:te_io_u_10 ?= 3
+		scope:te_io_o = { var:te_io_u_10 ?= 3 }
+		AND = {
+			te_io_does = { K = 1 }
+			scope:te_io_o = { te_io_does = { K = 1 } }
+			OR = {
+				te_io_bars_defense = yes
+				scope:te_io_o = { te_io_bars_defense = yes }
+			}
+		}
+	}
+}
+# The country sits in none that clashes with scope:te_io_o, a draft perhaps. Asked of whoever
+# comes in, never of a member: a rule changed later puts nobody out. Scope: country.
+te_io_unbound = {
+	save_temporary_scope_as = te_io_tu
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				NOT = { this = scope:te_io_o }
+				te_io_clashes = yes
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tu }
+			}
+		}
+	}
+}
+# The country has its seat in scope:te_io_o, which is no draft. Scope: country.
+te_io_seated = {
+	te_io_outsider = no
 	global_var:te_io_store ?= {
 		has_variable_list = te_io_all
-		any_in_list = {
-			variable = te_io_all
-			te_io_shares_purpose = yes
-			is_target_in_variable_list = { name = te_io_m target = scope:te_io_o.var:te_io_f }
+		is_target_in_variable_list = { name = te_io_all target = scope:te_io_o }
+	}
+}
+# scope:te_io_o has the better bonus for a purpose the two share. Scope: organization.
+te_io_outdone = {
+	OR = {
+		te_io_outdone_in = { K = 1 }
+		te_io_outdone_in = { K = 2 }
+		te_io_outdone_in = { K = 3 }
+	}
+}
+te_io_outdone_in = {
+	te_io_does = { K = $K$ }
+	scope:te_io_o = { te_io_does = { K = $K$ } }
+	te_io_power_$K$ < scope:te_io_o.te_io_power_$K$
+}
+# For defense: scope:te_io_c has a rival that a member of scope:te_io_o stands against too, and
+# no other member of this one does. Scope: organization.
+te_io_leaves_bare = {
+	te_io_does = { K = 1 }
+	scope:te_io_o = { te_io_does = { K = 1 } }
+	save_temporary_scope_as = te_io_tb
+	scope:te_io_c = {
+		any_rival_country = {
+			te_io_outsider = yes
+			te_io_threat_to_others = yes
+			save_temporary_scope_as = te_io_tr
+			NOT = {
+				scope:te_io_tb = {
+					any_in_list = {
+						variable = te_io_m
+						NOT = { this = scope:te_io_c }
+						OR = {
+							has_diplomatic_pact = { who = scope:te_io_tr type = rivalry }
+							has_war_with = scope:te_io_tr
+						}
+					}
+				}
+			}
 		}
 	}
 }

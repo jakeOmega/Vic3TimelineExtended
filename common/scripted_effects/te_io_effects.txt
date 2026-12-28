@@ -56,6 +56,8 @@
 #   te_io_u_8  who proposes: 1 any member [1], 2 the one with the most prestige
 #   te_io_u_9  subjects: 1 none, 2 those with their own foreign policy [2], 3 any, 4 any, and a
 #              member's come in with it, without a vote
+#   te_io_u_10 other memberships: 1 allowed [1], 2 none for defense [2 if it is for defense], 3
+#              none for any purpose of its own
 #   te_io_w, te_io_wn    while a draft: the countries willing to join
 # Only a companion mod sets the next four, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
@@ -66,14 +68,15 @@
 #   te_io_fm   list: those founding members, written by te_io_activate
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
-# bonus it has, which the rest of the mod asks after (te_io_triggers.txt); te_io_jn
+# bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
+# organizations it sits in, for its panel (te_io_country_list); te_io_jn
 # for the month after it takes a seat. Those with te_io_v_seat are looked at each
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
 # name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_3 (each chosen), te_io_pb, te_io_pr_1 to
-# te_io_pr_5 (continents added), te_io_p_1 to te_io_p_9 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
+# te_io_pr_5 (continents added), te_io_p_1 to te_io_p_10 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
 # (its rows) and te_io_dx (whom the player leaves out) (the founding page), te_io_ev_* (what the latest notice is about).
 # te_io_eb (list: the members of the organization shown that an embargo stands between us and),
 # te_io_ec their number and te_io_ef the first.
@@ -250,7 +253,7 @@ te_io_org_month = {
 # the rest. The list is copied and refilled: a dead entry can't be named to
 # remove it. Scope: organization, saved as te_io_o.
 te_io_prune = {
-	te_io_rule_fill = { N = 9 D = 2 }
+	te_io_rules_late = yes
 	if = {
 		limit = { has_variable_list = te_io_m }
 		every_in_list = {
@@ -313,6 +316,7 @@ te_io_bring = {
 				limit = {
 					te_io_outsider = yes
 					te_io_may_sit = yes
+					te_io_unbound = yes
 				}
 				add_to_temporary_list = te_io_brood
 			}
@@ -411,11 +415,21 @@ te_io_rules_fill = {
 		te_io_count = yes
 		set_variable = { name = te_io_mx value = te_io_mul_for }  # REVIEWED 2026-12-28 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
 	}
-	# The rule on subjects came later than the rest.
+	te_io_rules_late = yes
 	if = {
 		limit = { NOT = { has_variable = te_io_na } }
-		te_io_rule_fill = { N = 9 D = 2 }
 		te_io_count = yes
+	}
+}
+# The rules on subjects and on other memberships came later than the rest.
+te_io_rules_late = {
+	te_io_rule_fill = { N = 9 D = 2 }
+	if = {
+		limit = { te_io_does = { K = 1 } }
+		te_io_rule_fill = { N = 10 D = 2 }
+	}
+	else = {
+		te_io_rule_fill = { N = 10 D = 1 }
 	}
 }
 te_io_rules_usual = {
@@ -427,7 +441,7 @@ te_io_rules_usual = {
 	te_io_rule_fill = { N = 6 D = 2 }
 	te_io_rule_fill = { N = 7 D = 2 }
 	te_io_rule_fill = { N = 8 D = 1 }
-	te_io_rule_fill = { N = 9 D = 2 }
+	te_io_rules_late = yes
 }
 # What the founder, a player, has picked for rule $N$. Scope: organization, a draft.
 te_io_rule_picked = {
@@ -446,6 +460,15 @@ te_io_rules_picked = {
 	te_io_rule_picked = { N = 7 }
 	te_io_rule_picked = { N = 8 }
 	te_io_rule_picked = { N = 9 }
+	te_io_rule_picked = { N = 10 }
+	# Picked while it was still to be for defense.
+	if = {
+		limit = {
+			var:te_io_u_10 = 2
+			NOT = { te_io_does = { K = 1 } }
+		}
+		set_variable = { name = te_io_u_10 value = 1 }
+	}
 }
 # Rule scope:te_io_rn becomes scope:te_io_rc, as te_io_$P$_ and its number: u on an
 # organization, p for a founder's pick.
@@ -459,6 +482,7 @@ te_io_rule_put = {
 	te_io_rule_put_one = { P = $P$ N = 7 }
 	te_io_rule_put_one = { P = $P$ N = 8 }
 	te_io_rule_put_one = { P = $P$ N = 9 }
+	te_io_rule_put_one = { P = $P$ N = 10 }
 }
 te_io_rule_put_one = {
 	if = {
@@ -476,6 +500,7 @@ te_io_picks_forget = {
 	te_io_pick_forget = { N = 7 }
 	te_io_pick_forget = { N = 8 }
 	te_io_pick_forget = { N = 9 }
+	te_io_pick_forget = { N = 10 }
 	te_io_var_forget = { N = te_io_qn }
 	te_io_var_forget = { N = te_io_qb }
 	te_io_var_forget = { N = te_io_qp }
@@ -857,6 +882,7 @@ te_io_activate = {
 						te_io_may_sit = yes
 						influence >= te_io_price
 						te_io_seat_clear = yes
+						te_io_unbound = yes
 						te_io_stance >= 0
 					}
 					te_io_join = yes
@@ -1023,6 +1049,15 @@ te_io_dissolve = {
 		remove_list_variable = { name = te_io_all target = scope:te_io_o }
 	}
 	scope:te_io_o = {
+		# Its members' panels stop listing it before it is gone.
+		if = {
+			limit = { has_variable_list = te_io_m }
+			every_in_list = {
+				variable = te_io_m
+				limit = { has_variable_list = te_io_in }
+				remove_list_variable = { name = te_io_in target = scope:te_io_o }
+			}
+		}
 		te_io_list_empty = { L = te_io_hl }
 		destroy_container = yes
 	}
@@ -1058,6 +1093,10 @@ te_io_refresh = {
 	te_io_forget = { N = trd }
 	te_io_forget = { N = con }
 	if = {
+		limit = { has_variable_list = te_io_in }
+		clear_variable_list = te_io_in
+	}
+	if = {
 		limit = {
 			te_io_on = yes
 			global_var:te_io_store ?= { has_variable_list = te_io_all }
@@ -1070,6 +1109,7 @@ te_io_refresh = {
 					limit = { te_io_is_member = yes }
 					scope:te_io_c = {
 						change_variable = { name = te_io_v_seat add = 1 }
+						add_to_variable_list = { name = te_io_in target = scope:te_io_o }
 						# Its overlord pays, if it came in with one.
 						if = {
 							limit = { te_io_brought = no }
@@ -1197,6 +1237,7 @@ te_io_ask_in = {
 				scope:te_io_c = {
 					te_io_may_sit = yes
 					te_io_embargoed = no
+					te_io_unbound = yes
 				}
 			}
 			# The notices read the motion.
@@ -1390,7 +1431,12 @@ te_io_motion_close = {
 					}
 					AND = {
 						var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
-						scope:te_io_c = { te_io_embargoed = yes }
+						scope:te_io_c = {
+							OR = {
+								te_io_embargoed = yes
+								te_io_unbound = no
+							}
+						}
 					}
 				}
 			}
@@ -2669,6 +2715,7 @@ te_io_row = {
 			te_io_why = { N = market V = te_io_why_market }
 			te_io_why = { N = council V = te_io_why_council }
 			te_io_why = { N = other V = te_io_why_other }
+			te_io_why = { N = clash V = te_io_why_clash }
 			te_io_why = { N = influence V = te_io_why_influence }
 			te_io_why = { N = war V = te_io_why_war }
 			te_io_why = { N = embargo V = te_io_why_embargo }
