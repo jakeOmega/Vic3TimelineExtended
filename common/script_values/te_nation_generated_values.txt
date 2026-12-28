@@ -497,6 +497,18 @@ te_nation_src_organizations_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_peace }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_tin }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_tout }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_trd }
 		add = 1
 	}
