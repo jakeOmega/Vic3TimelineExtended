@@ -3,21 +3,29 @@
 One game on the laptop, about 40 minutes, Great Britain in 1836. Not run yet. It answers: do the panels draw and read well, does
 arming rebels work from the diplomatic menu, does the standing order build a garrison, does the Popups window work, and
 does the log hold an error of ours?
-It doesn't show how often rebellions come, or what the AI does with any of it.
+Occupation stays off. It doesn't show how often rebellions come, or what the AI does with any of it.
 
-**Before:** the coordinator's word that the laptop is ours, no game open, nobody using it, the wall charger in, Steam signed in, 6 GB
-of memory free, nothing else running in WSL. About 9 GB of disk is free: check it before the launch and stop under 5. Leave
-the pending Windows update alone. Late start's saves stay as they are. Read `.claude/skills/game-qa/SKILL.md` first. A `held` or a
-refusal that the reply's `next` does not settle: stop and report. Nothing is deployed.
+**Before:** the coordinator's word that the laptop is ours, no game open, nobody using it, the wall charger in, Steam signed in, and
+nothing else running in WSL. Read `.claude/skills/game-qa/SKILL.md` first. A `held` or a refusal that the reply's `next` does not
+settle: stop and report. Nothing is deployed, so the installed mod stays as it is.
+
+- **Memory** (after the restart): Windows' commit limit about 55 GB, 6 GB of RAM free. A limit near 37 GB can't hold this save: stop.
+- **Disk:** about 9 GB free. The variant takes 0.15 GB for script and text, plus the pictures that differ, and the snapshot copies the
+  autosaves. Read the free space before the build, after it and before `start`: under 6 GB, don't start. Under 4 GB during the
+  game, `stop`. No autosaves are needed, so nothing here saves by hand.
+- **Late start's saves** are neither loaded, copied, renamed nor deleted, and `prune` isn't run. Before `start` and after `stop`, write
+  the name, size and time of every file in `save games/` to a list outside it, and compare the two: only this session's own may differ.
+  The harness puts the autosaves back itself.
 
 ## Prepare (no game)
 
-In the QA checkout, clean, on a commit with this folder:
+In the QA checkout, clean, on `main` at `c94eac7` or later (it holds garrisons, the Popups window and this folder):
 
     P=docs/testing/probes/rebellions_proxy_2026_12_28
     V=/mnt/c/vic3te-data/variants
     .venv/bin/python scripts/analysis/qa_build_variant.py $V/rr_build --switches $V/rr_switches --on te_reb_on --on te_proxy_war_on
     cp docs/testing/probes/new_features_2026_12_24/te_qa_open_je.gui gui/
+    du -sh $V/rr_build $V/rr_switches ; df -h /mnt/c
     python3 -m game_qa doctor
 
 ## Run
@@ -43,7 +51,7 @@ In the QA checkout, clean, on a commit with this folder:
    the second row and `read "var:te_pop_reb_start = 1"` (yes). Crop the window's button beside Map Room too.
 8. Resistance: if `rr_list` names a country with it, `tag` to that country, then `gui-show te_qa_open_je --context
    je:je_te_resistance` and crop. If none does, leave it: it needs a tenth of a country occupied.
-9. `selfchecks`, `stop`. Remove `gui/te_qa_open_je.gui`.
+9. `selfchecks`, `stop`. Compare the list of saves. Remove `gui/te_qa_open_je.gui` and the two variant folders.
 
 ## Read
 
