@@ -1237,7 +1237,7 @@ decol_wave_step = {
 	}
 	else_if = {
 		limit = { has_variable = decol_wave_more }
-		# The first three are answered: Fight is open again (.70.c).
+		# The first three are answered.
 		remove_variable = decol_wave_left
 		set_variable = { name = decol_wave_drift value = decol_wave_drift_now }
 		debug_log = "TE_INFO decol_wave empire=[THIS.GetCountry.GetNameNoFormatting] drift=[THIS.GetVariable('decol_wave_drift').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -1387,6 +1387,11 @@ decol_iw_choice_fight = {
 	custom_tooltip = {
 		text = decolonization_events.70.c_tt
 		decol_iw_fight = yes
+	}
+	# A war's drain is in decol_wave_drift_now, so it keeps a collapse going.
+	if = {
+		limit = { decol_wave_running = yes }
+		custom_tooltip = decolonization_events.70.c_collapse_tt
 	}
 	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 	decol_iw_after_choice = yes

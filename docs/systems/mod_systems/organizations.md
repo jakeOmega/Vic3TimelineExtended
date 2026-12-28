@@ -88,8 +88,9 @@ on good terms with it has a reason to vote against. One target at a time.
 `te_io_play_opened` (`on_diplomatic_play_started`) first puts the country that opened the play out of every organization it
 shares with the target (`te_io_attacked_fellow`), so joining a common defense is no way to disarm it. Then every
 other member of the target's organizations for defense is asked, once each, unless it isn't free to answer
-(`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or the target's own ally,
-whom the treaty calls already, or at war with either of them. An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
+(`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or at war with either of them. The target's own
+ally is asked too, unless its treaty has brought it into the play already: a treaty alone kept America out of a war for
+Estonia (the 2026 start's first game, 2026-12-28). An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
 charter level past the first, 30 more against a country the organization acts against, 25 less for a small country in
 another part of the world. A player is asked by `te_io_events.2`. Who answers joins the play (`add_target_backers`),
 where the attacker sees it and can still back down, or the war if it has begun (`join_war`). Staying out costs 5
@@ -115,7 +116,11 @@ great powers aren't asked, since that system sorts them into sides itself.
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
   beside those already seated is below 0, since the draft weighed the founder alone; for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
-  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member.
+  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+- **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
+  Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
+  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
+  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
   stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
   authority has run out proposes no closer charter, and counts 60 against one.
@@ -142,12 +147,14 @@ runs in `te_io_events.4`, a hidden event of the country's own.
 ## Organizations a Start Date Has
 
 A campaign can begin with real organizations at their real size (asked for by the 2026 start, 2026-12-28). The rules above
-were made for bodies that grow from three members, so a companion mod may set four things on a draft. Nothing in this mod
-sets them, and an organization founded in play has none of them. **None of this has run in a game yet.**
+were made for bodies that grow from three members, so a companion mod may set five things on a draft. Nothing in this mod
+sets them, and an organization founded in play has none of them. The 2026 start's first
+game opened with four (2026-12-28).
 
 | On the draft | What it does | Without it |
 |---|---|---|
 | `te_io_sp` | A seat takes this much influence from every member, whatever its rank or their number | A defense of 32 takes 245, and 490 from a great power |
+| `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
 | `te_io_nm` = 901 to 907 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States. 306 is the Arab League. Another takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |

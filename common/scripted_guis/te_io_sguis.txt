@@ -50,6 +50,10 @@ te_io_act_sgui = {
 				text = te_io_need_sovereign
 				te_io_can_act = yes
 			}
+			custom_tooltip = {
+				text = te_io_need_no_embargo
+				te_io_embargoed = no
+			}
 			te_io_btn_influence = yes
 			te_io_btn_idle = yes
 		}
