@@ -1,0 +1,70 @@
+﻿# The opening briefings (events/te_modern_start_briefing_events.txt): each player gets the one for their country, or the general one
+# No scope. Once, as the campaign opens
+te_modern_start_briefings_opening = {
+	every_country = {
+		limit = { is_player = yes }
+		if = {
+			limit = { c:USA ?= this }
+			trigger_event = { id = te_briefing.1 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:CHI ?= this }
+			trigger_event = { id = te_briefing.2 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:BHT ?= this }
+			trigger_event = { id = te_briefing.3 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:RUS ?= this }
+			trigger_event = { id = te_briefing.4 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:UKR ?= this }
+			trigger_event = { id = te_briefing.5 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:GER ?= this }
+			trigger_event = { id = te_briefing.6 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:FRA ?= this }
+			trigger_event = { id = te_briefing.7 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:GBR ?= this }
+			trigger_event = { id = te_briefing.8 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:JAP ?= this }
+			trigger_event = { id = te_briefing.9 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:SKO ?= this }
+			trigger_event = { id = te_briefing.10 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:TWN ?= this }
+			trigger_event = { id = te_briefing.11 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:BRZ ?= this }
+			trigger_event = { id = te_briefing.12 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:PER ?= this }
+			trigger_event = { id = te_briefing.13 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:ISR ?= this }
+			trigger_event = { id = te_briefing.14 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = { c:NIG ?= this }
+			trigger_event = { id = te_briefing.15 days = 1 popup = yes }
+		}
+		else = {
+			trigger_event = { id = te_briefing.100 days = 1 popup = yes }
+		}
+	}
+}
