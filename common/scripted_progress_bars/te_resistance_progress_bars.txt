@@ -21,9 +21,39 @@ te_ins_resistance_bar = {
 			desc = "te_ins_bar_army_tt"
 			value = owner.te_ins_t_outmatched
 		}
-		add = {
-			desc = "te_ins_bar_arms_tt"
-			value = owner.te_ins_t_arms
+		if = {
+			limit = { owner = { exists = var:te_px_from_3 var:te_px_backers > 3 } }
+			add = {
+				desc = "te_ins_bar_arms_ours_many_tt"
+				value = owner.te_ins_t_arms
+			}
+		}
+		else_if = {
+			limit = { owner = { exists = var:te_px_from_3 } }
+			add = {
+				desc = "te_ins_bar_arms_ours_3_tt"
+				value = owner.te_ins_t_arms
+			}
+		}
+		else_if = {
+			limit = { owner = { exists = var:te_px_from_2 } }
+			add = {
+				desc = "te_ins_bar_arms_ours_2_tt"
+				value = owner.te_ins_t_arms
+			}
+		}
+		else_if = {
+			limit = { owner = { exists = var:te_px_from_1 } }
+			add = {
+				desc = "te_ins_bar_arms_ours_1_tt"
+				value = owner.te_ins_t_arms
+			}
+		}
+		else = {
+			add = {
+				desc = "te_ins_bar_arms_tt"
+				value = owner.te_ins_t_arms
+			}
 		}
 		add = {
 			desc = "te_ins_bar_standing_tt"
@@ -71,9 +101,39 @@ te_ins_occupation_bar = {
 			desc = "te_ins_bar_army_tt"
 			value = owner.te_ins_w_t_outmatched
 		}
-		add = {
-			desc = "te_ins_bar_arms_tt"
-			value = owner.te_ins_w_t_arms
+		if = {
+			limit = { owner.var:te_ins_worst_in ?= { exists = var:te_px_from_3 var:te_px_backers > 3 } }
+			add = {
+				desc = "te_ins_bar_arms_theirs_many_tt"
+				value = owner.te_ins_w_t_arms
+			}
+		}
+		else_if = {
+			limit = { owner.var:te_ins_worst_in ?= { exists = var:te_px_from_3 } }
+			add = {
+				desc = "te_ins_bar_arms_theirs_3_tt"
+				value = owner.te_ins_w_t_arms
+			}
+		}
+		else_if = {
+			limit = { owner.var:te_ins_worst_in ?= { exists = var:te_px_from_2 } }
+			add = {
+				desc = "te_ins_bar_arms_theirs_2_tt"
+				value = owner.te_ins_w_t_arms
+			}
+		}
+		else_if = {
+			limit = { owner.var:te_ins_worst_in ?= { exists = var:te_px_from_1 } }
+			add = {
+				desc = "te_ins_bar_arms_theirs_1_tt"
+				value = owner.te_ins_w_t_arms
+			}
+		}
+		else = {
+			add = {
+				desc = "te_ins_bar_arms_tt"
+				value = owner.te_ins_w_t_arms
+			}
 		}
 		add = {
 			desc = "te_ins_bar_standing_theirs_tt"

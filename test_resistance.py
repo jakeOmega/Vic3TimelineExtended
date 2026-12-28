@@ -102,7 +102,8 @@ class BalanceTests(unittest.TestCase):
 
     def test_reprisals_floor_is_five_in_six_months(self):
         self.assertAlmostEqual(_value("te_ins_floor_monthly") * 6, 5, places=2)
-        self.assertIn("rises by 5", _text("te_ins_reprisals_button_tt"))
+        for key in ("te_ins_reprisals_now_tt", "te_ins_reprisals_change_tt"):
+            self.assertIn("rises by 5", _text(key))
 
     def test_the_breakdown_adds_up_to_the_month_s_step(self):
         """The hover's lines are the target's terms and three more; a term the target gains needs its line."""
@@ -129,16 +130,40 @@ class BalanceTests(unittest.TestCase):
                 self.assertIn(f"NOT = {{ var:te_ins_posture ?= {n} }}", body)
                 self.assertIn(f"te_ins_if_{name}", _text(f"te_ins_{name}_button_tt"))
 
+    def test_a_posture_is_compared_with_the_one_in_force(self):
+        """Owner, 2026-12-28: not only with Garrison. What it would change, and what leaving the present one saves."""
+        shared = _block(EFFECTS, "te_ins_posture_tooltip")
+        for now in ("te_ins_vs_garrison_tt", "te_ins_vs_pacification_tt", "te_ins_vs_reprisals_tt",
+                    "te_ins_vs_pacification_saves_tt", "te_ins_vs_reprisals_saves_tt"):
+            self.assertIn(now, shared)
+        for n, name in enumerate(("garrison", "pacification", "reprisals")):
+            with self.subTest(posture=name):
+                self.assertIn(f"te_ins_posture_tooltip = {{ POSTURE = {n} NAME = {name} }}",
+                              _block(BUTTONS, f"te_ins_{name}_button"))
+                change = _text(f"te_ins_{name}_change_tt")
+                for part in ("level", "war_support", "supply", "morale"):
+                    self.assertIn(f"te_ins_d_{part}_{name}", change)
+                    self.assertTrue(_block(VALUES, f"te_ins_d_{part}_{name}"))
+                self.assertIn(f"name = te_ins_go_{name} ", _block(EFFECTS, "te_ins_refresh_occupier"))
+                self.assertIn(f"remove_variable = te_ins_go_{name}", _block(EFFECTS, "te_ins_end_occupier"))
+
+    def test_the_bars_name_who_sends_arms(self):
+        bars = _read("common/scripted_progress_bars/te_resistance_progress_bars.txt")
+        for bar, side in (("te_ins_resistance_bar", "ours"), ("te_ins_occupation_bar", "theirs")):
+            for n in ("1", "2", "3", "many"):
+                self.assertIn(f"te_ins_bar_arms_{side}_{n}_tt", _block(bars, bar))
+                self.assertIn("te_px_from_1", _text(f"te_ins_bar_arms_{side}_{n}_tt"))
+
     def test_figures_in_the_text(self):
         war = _modifier("te_ins_peoples_war_modifier")
         self.assertEqual(-war["state_tax_collection_mult"], _value("te_ins_tax_full"))
-        self.assertIn(f"#G {-_value('te_ins_pacification_points'):.0f}#! points", _text("te_ins_pacification_button_tt"))
-        self.assertIn(f"#G {-_value('te_ins_reprisals_points'):.0f}#! points", _text("te_ins_reprisals_button_tt"))
         strain = _modifier("te_ins_strain_modifier")
         self.assertEqual(strain["unit_supply_consumption_mult"], _value("te_ins_strain_supply_full"))
         self.assertEqual(strain["unit_morale_recovery_mult"], _value("te_ins_strain_morale_full"))
         authority = _modifier("te_ins_pacification_modifier")["country_authority_cost_add"]
-        self.assertIn(f"#R {authority:.0f}#! [concept_authority]", _text("te_ins_pacification_button_tt"))
+        for key in ("te_ins_pacification_now_tt", "te_ins_pacification_change_tt"):
+            self.assertIn(f"It uses #R {authority:.0f}#! [concept_authority]", _text(key))
+        self.assertIn(f"#G +{authority:.0f}#! [concept_authority]", _text("te_ins_vs_pacification_saves_tt"))
         self.assertIn(f"Resistance is {_value('te_ins_bitter_from'):.0f} or more", _text("je_te_occupation_costs"))
 
 

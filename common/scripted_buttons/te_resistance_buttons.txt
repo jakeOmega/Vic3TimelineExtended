@@ -44,14 +44,7 @@ te_ins_garrison_button = {
 	}
 
 	effect = {
-		custom_tooltip = te_ins_garrison_button_tt
-		if = {
-			limit = { te_ins_posture_now = 0 }
-			custom_tooltip = te_ins_posture_keep_tt
-		}
-		else = {
-			custom_tooltip = te_ins_posture_wait_tt
-		}
+		te_ins_posture_tooltip = { POSTURE = 0 NAME = garrison }
 		hidden_effect = { te_ins_take_posture = { POSTURE = 0 } }
 	}
 }
@@ -95,14 +88,7 @@ te_ins_pacification_button = {
 	}
 
 	effect = {
-		custom_tooltip = te_ins_pacification_button_tt
-		if = {
-			limit = { te_ins_posture_now = 1 }
-			custom_tooltip = te_ins_posture_keep_tt
-		}
-		else = {
-			custom_tooltip = te_ins_posture_wait_tt
-		}
+		te_ins_posture_tooltip = { POSTURE = 1 NAME = pacification }
 		hidden_effect = { te_ins_take_posture = { POSTURE = 1 } }
 	}
 }
@@ -143,14 +129,7 @@ te_ins_reprisals_button = {
 	}
 
 	effect = {
-		custom_tooltip = te_ins_reprisals_button_tt
-		if = {
-			limit = { te_ins_posture_now = 2 }
-			custom_tooltip = te_ins_posture_keep_tt
-		}
-		else = {
-			custom_tooltip = te_ins_posture_wait_tt
-		}
+		te_ins_posture_tooltip = { POSTURE = 2 NAME = reprisals }
 		hidden_effect = { te_ins_take_posture = { POSTURE = 2 } }
 	}
 }

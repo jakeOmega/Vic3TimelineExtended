@@ -77,6 +77,7 @@
  diplomatic_overture_rebuffed_modifier_desc:0 "Our diplomatic overture was rejected, resulting in a humiliating loss of face on the international stage."
  foreign_terror_diplomacy_modifier:0 "Intelligence Cooperation"
  foreign_terror_diplomacy_modifier_desc:0 "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels."
+ heir_ed_b_diplo_tt:0 "$HE_ENABLE_DIPLO_FOCUS$, in an average month"
  humanitarian_aid_pact_desc:0 "Gives money to the poor in another country, increasing influence and relations."
  identity_diplomatic:0 "Diplomatic Framework"
  identity_diplomatic_desc:0 "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law."

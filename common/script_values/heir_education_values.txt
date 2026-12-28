@@ -1,0 +1,61 @@
+﻿# Heir Education's bar (heir_education_progress_bar): what each running focus adds in an
+# average month, for the hover. A focus has a 3% chance a month of a lesson (je_heir_education's
+# monthly pulse), so the figure is the chance times one lesson. How quick the heir is stays
+# hidden, so it isn't counted. Scope: country.
+heir_ed_month_lesson = 0.03
+heir_ed_b_admin = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_admin }
+		value = heir_ed_month_lesson
+	}
+}
+heir_ed_b_diplo = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_diplo }
+		value = heir_ed_month_lesson
+	}
+}
+heir_ed_b_military = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_military }
+		value = heir_ed_month_lesson
+	}
+}
+heir_ed_b_progressive = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_progressive }
+		value = heir_ed_month_lesson
+	}
+}
+heir_ed_b_conservative = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_conservative }
+		value = heir_ed_month_lesson
+	}
+}
+heir_ed_b_radical = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_radical }
+		value = heir_ed_month_lesson
+	}
+}
+heir_ed_b_moderate = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_moderate }
+		value = heir_ed_month_lesson
+	}
+}
+heir_ed_b_regressive = {
+	value = 0
+	if = {
+		limit = { has_variable = heir_ed_focus_regressive }
+		value = heir_ed_month_lesson
+	}
+}
