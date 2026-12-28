@@ -238,6 +238,25 @@ class ModernStartNations(unittest.TestCase):
                                           "common/scripted_buttons/zz_te_modern_start_five_year_plan.txt")
         self.assertEqual(vanilla, ours)
 
+    def test_union_triggers_are_the_main_mods_with_the_wait_added(self):
+        name = "00_a_te_modern_start_union_triggers.txt"
+        self.assertLess(name, "formable_gating_triggers.txt")
+        main = (REPO / "common/scripted_triggers/formable_gating_triggers.txt").read_text(encoding="utf-8-sig")
+        copy = (MOD / "common/scripted_triggers" / name).read_text(encoding="utf-8-sig")
+
+        def block(text, trigger):
+            return re.search(rf"^{trigger} = \{{\n.*?^\}}", text, flags=re.M | re.S)[0]
+        leader = block(main, "te_is_major_union_power")
+        added = "\t# Added: the AI waits\n\tOR = {\n\t\tis_ai = no\n\t\tte_ai_may_count_bloc_years = yes\n\t}\n"
+        self.assertEqual(leader, block(copy, "te_is_major_union_power").replace(added, ""))
+        self.assertIn(added, copy)
+        # The others ask who is outside the region, which mustn't change with the wait
+        asked = "".join(f"\t\t{line}\n" for line in leader.split("\n")[1:-1])
+        for trigger in ("te_union_external_pressure", "te_union_ai_outranked"):
+            spelled = block(main, trigger).replace("\t\tNOT = { te_is_major_union_power = { REGION = $REGION$ } }",
+                                                   f"\t\tNAND = {{\n{asked}\t\t}}")
+            self.assertEqual(spelled, block(copy, trigger))
+
     def test_only_the_ai_line_differs_from_vanillas_aotearoa(self):
         vanilla, ours = self.vanilla_copy("country_formation", "AOT", "common/country_formation/zz_te_modern_start_aotearoa.txt")
         self.assertEqual({"always": ["=", "no"]}, ours[1].pop("ai_will_do")[1])

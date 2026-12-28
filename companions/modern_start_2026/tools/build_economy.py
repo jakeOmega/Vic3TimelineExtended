@@ -67,6 +67,7 @@ SECTORS = {**{b: "farm" for b in FARMS | WILD}, **{b: "industry" for b in MINES 
 PUBLIC = {"building_government_administration", "building_university", "building_railway", "building_port",
           "building_construction_sector", "building_grid_transfer_station"} | ROADS
 OWNERS = {"building_financial_district": 70, "building_manor_house": 50}        # the jobs in a level
+GAS = "pm_te_modern_start_natural_gas"          # this mod's own (common/production_methods/te_modern_start_gas_methods.txt)
 LOCAL = ("services", "transportation", "electricity", "digital_access")
 # Goods of a later age than 2026, those of the sailing ship's, and those the game makes by other means
 LATER = {"launch_capacity", "advanced_materials", "antimatter", "magnetic_drive_ships", "grid_power", "works_investment", "clippers"}
@@ -170,9 +171,14 @@ def plain(block: dict, key: str) -> list[str]:
 def game() -> dict[str, dict]:
     import conftest  # noqa: F401  (stands in for the game's paths)
     from load_order_audit import load_state
+    from paradox_file_parser import ParadoxFileParser
     state = load_state(str(REPO))
-    return {name: {k: body(v) for k, v in state.get_data(name).items()}
-            for name in ("Buildings", "PM Groups", "PMs", "Goods", "Pop Needs", "Buy Packages", "Combat Unit Types", "Ship Types")}
+    found = {name: {k: body(v) for k, v in state.get_data(name).items()}
+             for name in ("Buildings", "PM Groups", "PMs", "Goods", "Pop Needs", "Buy Packages", "Combat Unit Types", "Ship Types")}
+    own = ParadoxFileParser()
+    own.parse_file(str(ROOT / "common" / "production_methods" / "te_modern_start_gas_methods.txt"))
+    found["PMs"][GAS] = body(own.data[GAS])
+    return found
 
 
 @cache
@@ -313,25 +319,16 @@ def on_oil() -> set[str]:
     return {tag for tag, kinds in industry().items() if kinds["electricity_oil"] > kinds["electricity_coal"] + kinds["electricity_gas"]}
 
 
-def on_gas(tag: str, plant: Recipe, techs: frozenset[str]) -> Recipe:
-    """The same plant with equipment that captures half its carbon, for a country that burns more gas than coal: the game has no
-    plant on gas, which gives off about half as much as coal for the same electricity. Without it America emitted more than China in
-    the sixteenth test game."""
-    kinds = industry()[tag]
-    if kinds["electricity_gas"] <= kinds["electricity_coal"] or "coal" not in plant.goods:
+def on_gas(tag: str, plant: Recipe, laws: frozenset[str]) -> Recipe:
+    """The same plant on natural gas (GAS), for a country that burns more gas than coal. The game has no such good, and a gas plant
+    gives off about half as much as coal for the same electricity. Without it America emitted more than China in the sixteenth test
+    game."""
+    kinds, gas = industry()[tag], method(GAS)
+    if kinds["electricity_gas"] <= kinds["electricity_coal"] or not set(gas.after) & set(plant.methods) or laws & set(gas.barred):
         return plant
-    for group in plain(game()["Buildings"]["building_power_plant"], "production_method_groups"):
-        names = plain(game()["PM Groups"][group], "production_methods")
-        now = next((n for n in names if n in plant.methods and "carbon" in n), None)
-        if now is None:
-            continue
-        for name in names:
-            m = method(name)
-            if name.startswith("pm_carbon_capture_2_") and set(m.techs) <= techs and set(m.after) & set(plant.methods):
-                goods = {g: plant.goods.get(g, 0) + m.goods.get(g, 0) for g in {*plant.goods, *m.goods}}
-                return Recipe(plant.building, tuple(name if n == now else n for n in plant.methods), goods,
-                              plant.jobs + m.jobs - method(now).jobs, plant.infrastructure)
-    return plant
+    now = next(n for n in plant.methods if "carbon_capture" in n)
+    goods = {g: plant.goods.get(g, 0) + gas.goods.get(g, 0) for g in {*plant.goods, *gas.goods}}
+    return Recipe(plant.building, tuple(GAS if n == now else n for n in plant.methods), goods, plant.jobs, plant.infrastructure)
 
 
 def plants(tag: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> dict[str, tuple[float, Recipe]]:
@@ -344,7 +341,7 @@ def plants(tag: str, techs: frozenset[str], laws: frozenset[str], gdp: float) ->
     if burn:
         # Gas counts as coal, since the game's oil is what the wells of data/oil.csv pump
         kinds = [r for r in burn if ("oil" in r.goods) == (tag in on_oil())] or burn
-        found["building_power_plant"] = 1 - sum(part for part, _ in found.values()), on_gas(tag, kinds[-1], techs)
+        found["building_power_plant"] = 1 - sum(part for part, _ in found.values()), on_gas(tag, kinds[-1], laws)
     return found
 
 
@@ -770,7 +767,7 @@ def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     """What its people buy, and what its offices, new buildings and shipping use."""
     found = buys(t, supply)
     # New building beyond repairs, and what offices and universities use
-    found["construction"] += t.population / 1e6 * 1.2 * t.gdp / 1000
+    found["construction"] += t.population / 1e6 * 1.45 * t.gdp / 1000
     for _, levels, recipe in offices(t):
         for good, amount in recipe.goods.items():
             found[good] -= levels * amount

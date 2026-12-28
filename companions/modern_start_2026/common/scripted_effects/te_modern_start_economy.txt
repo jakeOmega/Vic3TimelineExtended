@@ -57,7 +57,7 @@ te_modern_start_fill_investment_pools = {
 		limit = { gdp > 0 }
 		add_investment_pool = {
 			value = gdp
-			multiply = 0.05
+			multiply = 0.03
 		}
 	}
 }

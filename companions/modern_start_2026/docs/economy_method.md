@@ -48,8 +48,8 @@ countries, since the Congo is too poor in the plan to run more mines.
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
 - **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
-  February and July of the sixteenth test game. Russia stood at 1.15, China, India and Japan at 1.05, the United States at 0.96, Germany, France and Italy at 0.9
-  and Britain at 0.82. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
+  February and July of the seventeenth test game. Russia stood at 1.11, China at 1.03, India and the United States at 1.00, Germany at 0.91
+  and Britain at 0.85. France and Italy, at 0.94 in February, called up their armies in April, so February counts twice for them. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
   of 1.5. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
   what people buy, not the number of workers, held their plans back.
@@ -57,12 +57,19 @@ countries, since the Congo is too poor in the plan to run more mines.
   the sixteenth. In the fifteenth, buildings took newer methods and pay rose two and a half times, so the start gives newer methods (`OLDER`) and higher
   pay, and the AI looks for new methods less often (both in `zz_te_modern_start_defines.txt`). In the sixteenth only 9% of buildings changed methods by
   July, and about two thirds of the growth was construction: investors spend a 24th of their pool a week, and the pools began empty. So
-  each country starts with a pool of 5% of its GDP (`te_modern_start_fill_investment_pools`), as all of them held on July 1, and
-  with orders waiting (`te_modern_start_building_work`).
+  each country starts with a pool (`te_modern_start_fill_investment_pools`) and orders waiting (`te_modern_start_building_work`). In the
+  seventeenth output grew 9.2% from February to August.
+- **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1:
+  companies had spent them, and more, on buildings that stood already. Buying costs 250 per construction point, so a chip factory is 2.5M and a
+  data network 1.25M. Investors now buy a tenth as often (`BUILDING_PRIVATIZATION_CHANCE`). Where the pools were left alone, builders were
+  asked for half again what they could make in February, so the pools start at 3% of GDP instead of 5%, and there are a fifth more builders.
+  Builders have no work until about the third week, when the first sites have their crews, and some leave.
 - **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
   (`SPARE_POWER`).
-- **Gas.** The game has no plant on gas and no such good: a gas plant is a coal plant here. A country that burns more gas than coal
-  runs them with equipment that captures half the carbon (`on_gas`), about what gas saves. Without it America emitted more than China.
+- **Gas.** The game has no such good, so a gas plant burns coal here, with a method of this mod's own that halves its emissions
+  (`pm_te_modern_start_natural_gas`). Countries that burn more gas than coal have it (`on_gas`), Russia among them. Without it America
+  emitted more than China in the sixteenth test game. In the seventeenth the main mod's carbon capture stood for gas, and its steel, engines and
+  fertilizer made 71% of those plants run at a loss by July. After a nuclear strike a plant that burned gas comes back burning coal.
 - **Chips.** Newer methods use far more of them. Half of each country's own use is made at home, and no country may live on them for more than 30% of its
   income: in the estimate the buyers' trade centers could not take in what Taiwan and South Korea made at the old 45%.
 - **Taiwan** keeps a fifth of its workers free of the plan instead of a tenth (`TIGHT`). It has next to no peasants to hire, and once every

@@ -1,0 +1,39 @@
+﻿# Copies of three triggers of the main mod's formable_gating_triggers.txt. This file sorts before that one, and the first definition of a
+# scripted trigger wins. test_modern_start_nations.py fails when the main mod's change.
+# Each load logs a `Duplicated key` line for each, naming the main mod's copy, which is the one left out: expected, and harmless.
+
+# Who may be a candidate to lead a regional union. In the seventeenth test game the AI's France called up its army in April 2026 to
+# lead a Latin Union against Spain, with Italy, Portugal, Germany and the United States drawn in: the main mod asks the AI to wait
+# before it founds a union, but not before it fights over who leads one. A player may do either at any time
+te_is_major_union_power = {
+	# Added: the AI waits
+	OR = {
+		is_ai = no
+		te_ai_may_count_bloc_years = yes
+	}
+	country_rank >= rank_value:major_power
+	capital = { is_in_geographic_region = geographic_region_$REGION$ }
+}
+
+# The next two ask whether a great power is outside the region, by the trigger above, so they ask in its old words
+te_union_external_pressure = {
+	any_country = {
+		global_country_ranking <= 3
+		country_rank >= rank_value:great_power
+		NAND = {
+			country_rank >= rank_value:major_power
+			capital = { is_in_geographic_region = geographic_region_$REGION$ }
+		}
+	}
+}
+
+te_union_ai_outranked = {
+	any_country = {
+		country_rank >= rank_value:great_power
+		prestige > ROOT.prestige
+		NAND = {
+			country_rank >= rank_value:major_power
+			capital = { is_in_geographic_region = geographic_region_$REGION$ }
+		}
+	}
+}

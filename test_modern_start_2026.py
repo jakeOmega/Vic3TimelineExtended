@@ -76,11 +76,13 @@ class ModernStartTest(unittest.TestCase):
         text = "".join(t for _, _, t in blocks("pops"))
         self.assertEqual(set(), set(re.findall(r"culture = (\w+)", text)) - set(self.game.get_data("Cultures")))
         self.assertEqual(set(), set(re.findall(r"religion = (\w+)", text)) - set(self.game.get_data("Religions")))
-        buildings, methods = self.game.get_data("Buildings"), self.game.get_data("PMs")
+        buildings, methods = self.game.get_data("Buildings"), set(self.game.get_data("PMs"))
+        own = (MOD / "common/production_methods/te_modern_start_gas_methods.txt").read_text(encoding="utf-8-sig")
+        methods |= set(re.findall(r"^(pm_\w+) = \{", own, flags=re.M))
         for state, owner, text in blocks("buildings"):
             self.assertIn(owner, self.owners.get(state, ()), f"{owner} does not hold {state}")
             self.assertEqual(set(), set(re.findall(r'building = "(building_\w+)"', text)) - set(buildings))
-            self.assertEqual(set(), set(re.findall(r'"(pm_[\w-]+)"', text)) - set(methods))
+            self.assertEqual(set(), set(re.findall(r'"(pm_[\w-]+)"', text)) - methods)
 
     def test_scripts_written_by_hand_name_countries_on_the_map(self):
         for rel in ("power_blocs", "treaties", "diplomatic_plays"):

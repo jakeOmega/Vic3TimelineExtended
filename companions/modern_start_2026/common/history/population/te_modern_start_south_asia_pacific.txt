@@ -90,7 +90,7 @@ POPULATION = {
 		region_state:FRA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 	}
 	s:STATE_KASHMIR = {
-		region_state:PAK = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.59 } }
+		region_state:PAK = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.59 } }
 		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }
 	}
 	s:STATE_KURNOOL = {
@@ -148,7 +148,7 @@ POPULATION = {
 		region_state:BUR = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.94 } }
 	}
 	s:STATE_PUNJAB = {
-		region_state:PAK = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.59 } }
+		region_state:PAK = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.59 } }
 		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }
 	}
 	s:STATE_QUEENSLAND = {
@@ -162,7 +162,7 @@ POPULATION = {
 		region_state:UWS = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.94 } }
 	}
 	s:STATE_SINDH = {
-		region_state:PAK = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.59 } }
+		region_state:PAK = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.59 } }
 	}
 	s:STATE_SOLOMON_ISLANDS = {
 		region_state:SLB = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.58 } }
@@ -182,7 +182,7 @@ POPULATION = {
 	}
 	s:STATE_TAHITI = {
 		region_state:FRA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
-		region_state:CHL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
+		region_state:CHL = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
 	}
 	s:STATE_TASMANIA = {
 		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }

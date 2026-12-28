@@ -7,3 +7,5 @@
  te_modern_start_treaty_rand_area: "The Common Monetary Area"
  te_modern_start_treaty_ruble_area: "Use of the Ruble"
  te_modern_start_treaty_rupee_peg: "The Rupee Peg"
+ pm_te_modern_start_natural_gas: "Natural Gas"
+ pm_te_modern_start_natural_gas_desc: "Burns natural gas, counted as coal, for half the emissions. The fuel costs a little more."

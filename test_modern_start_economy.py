@@ -412,6 +412,17 @@ class ProductionMethods(unittest.TestCase):
         opening = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_opening = {")[1].split("\n}")[0]
         self.assertLess(opening.index("te_modern_start_fill_investment_pools"), opening.index("te_modern_start_building_work"))
 
+    def test_gas_plants_burn_gas(self):
+        """The method is known to its group and has a name, and only countries on gas start with it."""
+        name = "pm_te_modern_start_natural_gas"
+        self.assertIn(name, script("production_method_groups/zz_te_modern_start_gas_groups.txt"))
+        names = (MOD / "localization/english/te_modern_start_economy_l_english.yml").read_text(encoding="utf-8-sig")
+        self.assertIn(f" {name}: ", names)
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        users = {part[:3] for part in re.split(r"region_state:", text)[1:] if name in part}
+        self.assertLessEqual({"USA", "RUS", "GBR", "ITA"}, users)
+        self.assertFalse({"CHI", "BHT", "GER", "POL"} & users)
+
     def test_members_with_their_own_money_are_held_back_before_the_ai_acts(self):
         setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
         for tag in ("CZE", "DEN", "HUN", "POL", "ROM", "SWE"):

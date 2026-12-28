@@ -66,3 +66,10 @@ NWar = {
 NAI = {
 	PRODUCTION_METHOD_CHANCE_TO_CHANGE = 0.015	# the main mod's 0.05, vanilla 0.1
 }
+
+# How often investors buy a building that stands instead of having one built. In the seventeenth test game big companies spent the
+# whole investment pool on that in January: Amazon and Google bought 474 data networks of other owners, Tencent, Alibaba and Huawei 675,
+# TSMC 123 chip factories. A chip factory costs 2.5M to buy, so nothing was left to build with in the United States, China, Japan and Taiwan
+NAI = {
+	BUILDING_PRIVATIZATION_CHANCE = 5.0		# vanilla 50
+}
