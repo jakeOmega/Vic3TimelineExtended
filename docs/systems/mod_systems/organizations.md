@@ -129,6 +129,14 @@ great powers aren't asked, since that system sorts them into sides itself.
   against trade or consultation. In the 1946 game of 2026-12-25 the Soviet Union and France each led a defense of their
   own, and both sat in Britain's council.
 
+## The Window
+
+`te_organizations_popup`, at the Private Actors window's size (owner, 2026-12-28), opens from the Nation tab, the Diplomacy
+panel's Overview and the vote alert. The list and the page scroll apart; the page has its members on the left, and on the right
+who could join and whom the members are at odds with. Each of the three opens on its first rows (12, 12 and 6) under a Show
+All with the count (`te_io_more_sgui`), and the script makes the rest only while it is on: a row weighs its country against
+every member, so all of a council of 99 is about 10,000 readings of relations.
+
 ## State and Pulses
 
 The global `te_io_store` is a container listing every organization; an organization is a container whose list `te_io_m` is

@@ -710,10 +710,12 @@ and a country can be in only one. An international organization is a standing
 group whose members each have one vote, and a country can join several, whatever
 bloc it is in.
 
-The International section of the Nation tab shows how many you belong to. Click
-it for the International Organizations window, which lists the world's
-organizations and shows the chosen one's members, its terms, the motion before
-it, the countries that could join and those its members are at odds with.
+The International section of the Nation tab shows how many you belong to. The
+button there, or the one at the foot of the Diplomacy panel's Overview, opens the
+International Organizations window, which lists the world's organizations and
+shows the chosen one's members, its terms, the motion before it, the countries
+that could join and those its members are at odds with. A long list opens on its
+first rows: the largest economies, or those that most want in.
 
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
