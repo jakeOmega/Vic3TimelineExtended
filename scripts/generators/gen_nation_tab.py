@@ -213,6 +213,8 @@ SECTIONS = {
         # given and received, and an army over its treaty limit, refreshed
         # monthly (te_treaty_amounts.1)
         "te_ta_*",
+        # The overlord's Cultural Institute in its direct subject (ch_institute_loyalty_refresh)
+        "ch_institute_loyalty",
     ),
 }
 
@@ -565,8 +567,8 @@ SOURCE_GROUPS = {
     "space": ("sr_*", "te_orbital_debris", "te_debris_*"),
     # The Antarctic station and regime, seabed policy
     "commons": ("te_antarctic_*", "un_antarctic_policy_modifier", "te_seabed_*"),
-    # Intelligence sharing
-    "foreign": ("intelligence_sharing_defense_shield_modifier",),
+    # Intelligence sharing, the overlord's Cultural Institute
+    "foreign": ("intelligence_sharing_defense_shield_modifier", "ch_institute_loyalty"),
     # Negotiated treaty aid (#544), given and received
     "treaty_aid": ("te_ta_*",),
 }

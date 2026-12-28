@@ -375,6 +375,18 @@ class InstituteTests(unittest.TestCase):
         self.assertRegex(read(JE), r"modifier = ch_institutes_standing\n\t\tvalue = \{\n\t\t\tvalue = ch_institute_count_value\n")
         self.assertRegex(block(read(MODIFIERS), "ch_institutes_standing"), r"country_cultural_pull_mult = 0\.03")
 
+    def test_an_institute_in_our_own_subject_lowers_its_liberty_desire(self):
+        self.assertIn("country_liberty_desire_add = -0.05", block(read(MODIFIERS), "ch_institute_loyalty"))
+        here = block(read(TRIGGERS), "ch_overlord_institute_here")
+        self.assertRegex(here, rf"overlord \?= \{{\s*has_diplomatic_pact = \{{ who = PREV type = {INSTITUTE} is_initiator = yes \}}")
+        refresh = block(read(EFFECTS), "ch_institute_loyalty_refresh")
+        self.assertIn("NOT = { has_modifier = ch_institute_loyalty }", refresh)
+        self.assertIn("remove_modifier = ch_institute_loyalty", refresh)
+        self.assertRegex(block(read(ACTIONS), INSTITUTE),
+                         r"is_direct_subject_of = root \} \}\n\t+custom_tooltip = \{ text = ch_institute_effect_subject_tt")
+        loc = read(ROOT / "localization/english/te_diplomacy_l_english.yml")
+        self.assertRegex(loc, r"(?m)^ ch_institute_effect_subject_tt:0 .*#G 0\.05#!")
+
     def test_the_leaders_institute_raises_its_reach_here(self):
         reach = block(read(MAIN_VALUES), "ch_reach_from_src")
         self.assertRegex(reach, rf"who = scope:ch_reach_src\n\t\t\t\t\ttype = {INSTITUTE}\n\t\t\t\t\}}\n\t\t\t\}}\n\t\t\tadd = ch_institute_reach")

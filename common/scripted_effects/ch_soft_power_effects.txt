@@ -331,3 +331,25 @@ ch_campaign_monthly = {
 		}
 	}
 }
+
+# Monthly, for every country, the Cultural Hegemony rule on or off: a subject
+# whose overlord has a Cultural Institute in it wants its freedom a little
+# less. Run from the host's side, so one that is freed, passes to another
+# overlord or loses the institute drops the modifier at its next month. The one
+# place that adds or removes ch_institute_loyalty. Scope: country.
+ch_institute_loyalty_refresh = {
+	if = {
+		limit = {
+			te_cultural_hegemony_on = yes
+			ch_overlord_institute_here = yes
+		}
+		if = {
+			limit = { NOT = { has_modifier = ch_institute_loyalty } }
+			add_modifier = { name = ch_institute_loyalty }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = ch_institute_loyalty }
+		remove_modifier = ch_institute_loyalty
+	}
+}
