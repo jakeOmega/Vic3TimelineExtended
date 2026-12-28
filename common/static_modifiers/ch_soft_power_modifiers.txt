@@ -10,6 +10,15 @@ ch_institutes_standing = {
 	country_cultural_pull_mult = 0.03
 }
 
+# Declared on je_cultural_hegemony while the stock is below zero, at the debt's
+# share of a year's income (ch_soft_power_debt_share, at most 1).
+ch_soft_power_debt_penalty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_infamy_generation_mult = 1
+	country_infamy_decay_mult = -0.5
+	country_improve_relations_speed_mult = -0.5
+}
+
 # On a direct subject while its overlord has an institute there
 # (ch_institute_loyalty_refresh). Liberty desire a week.
 ch_institute_loyalty = {

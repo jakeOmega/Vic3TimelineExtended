@@ -121,6 +121,13 @@ je_cultural_hegemony = {
 			value = ch_institute_count_value
 		}
 	}
+	# Soft Power in debt (ch_soft_power_values.txt): 1 at a year's income.
+	scaling_modifiers_while_active = {
+		modifier = ch_soft_power_debt_penalty
+		value = {
+			value = ch_soft_power_debt_share
+		}
+	}
 	# Specialties (ch_specialty_values.txt): each slotted specialty's modifier at
 	# the country's fit in it, from 0 to 1, as the last census counted it.
 	scaling_modifiers_while_active = {
