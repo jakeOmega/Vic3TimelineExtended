@@ -62,8 +62,8 @@ GSV = {
 
 SKO = {
 	flag_definition = {
-		coa = KOR
-		subject_canton = KOR
+		coa = te_ls_flag_south_korea
+		subject_canton = te_ls_flag_south_korea
 		allow_overlord_canton = no
 		priority = 1
 	}

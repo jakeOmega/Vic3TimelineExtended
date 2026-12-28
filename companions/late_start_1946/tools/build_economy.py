@@ -103,7 +103,7 @@ UNKNOWN = {"steamers": ("RUS", "JAP", "GUK", "GUS", "GFR", "GSV")}     # they ma
 YARD = 1.4e5                # the industrial workers from which a market with a port has a shipyard of its own, with 5,000 jobs
 APART = {"BUR", "GUK", "HND", "JAP", "PHI", "SKO"}     # subjects with a market of their own by 1952, who need one too
 FIRM = ("oil", "grain", *MEASURED)      # what a country delivers before its own people have enough
-FILLED = {"oil": 1, "grain": 1}         # the part of what countries lack that others sell them, 0.6 for other goods
+FILLED = {"oil": 1, "grain": 1, "rubber": 1}         # the part of what countries lack that others sell them, 0.6 for other goods
 OIL = 0.6                   # the part of data/oil.csv the exporters pump: with more, Venezuela's falls a third under base
 ABROAD = 0.5                # the part of what exported oil earned that its foreign owners took
 
@@ -116,6 +116,9 @@ BUILDERS = 0.8              # the part of the new building wants() counts that e
                             # Communist China's sectors could not cover their wages (tools/estimate_economy.py)
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
 BARREL = 9.5                # the oil that stands for a thousand barrels a day, so that America's wells about cover its use
+
+
+KILOTONNES = 10.25          # the rubber a level grows in a year, so that Malaya's 40 levels, all the state has room for, make its 410,000 tons
 
 
 def body(entry):
@@ -206,8 +209,10 @@ def in_use(name: str) -> bool:
 @cache
 def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
     """The ways a country can run a building: its best base method, with each kind of product it can add. All but the
-    richest may run farms, mines and factories a step behind that too, which takes more hands for the same output."""
-    steps = (1, 0) if gdp < MODERN and building in FARMS | WILD | MINES | FACTORIES else (0,)
+    richest may run farms, mines and factories a step behind that too, which takes more hands for the same output. Not
+    rubber, whose levels are given: a step behind, countries that must buy it got a third of what they use."""
+    behind_too = (FARMS | WILD | MINES | FACTORIES) - {"building_rubber_plantation"}
+    steps = (1, 0) if gdp < MODERN and building in behind_too else (0,)
     found = {r.methods: r for behind in steps for r in ways(building, techs, laws, gdp, behind)}
     return [r for r in found.values() if any(v > 0 for v in r.goods.values())][-32:]
 
@@ -394,6 +399,8 @@ class Territory:
         """The most levels its land allows."""
         if building in FARMS:
             return sum(round(land_of(s) * self.share[s]) for s in self.people if building in regions()[s]["grows"])
+        if building == "building_rubber_plantation":
+            return sum(rubber().get((self.owner, s), 0) for s in self.people)
         if building in WILD | MINES:
             return sum(round(regions()[s]["caps"].get(building, 0) * self.share[s]) for s in self.people)
         if building == "building_art_academy":      # few buy art, and it is no place to count spare workers
@@ -845,8 +852,16 @@ def freight(books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[
 
 @cache
 def standing() -> dict[tuple[str, str, str], int]:
-    """{(country, building, state): levels}: what is built whatever the balance says, the works and the yards."""
-    return {(tag, "building_shipyard", s): 1 for tag, s in yards().items()} | works()
+    """{(country, building, state): levels}: what is built whatever the balance says, the works, the yards and the rubber."""
+    grown = {(tag, "building_rubber_plantation", s): n for (tag, s), n in rubber().items()}
+    return {(tag, "building_shipyard", s): 1 for tag, s in yards().items()} | grown | works()
+
+
+@cache
+def rubber() -> dict[tuple[str, str], int]:
+    """{(country, state): the levels of its rubber plantations}, from what it grew in 1946 (data/rubber.csv). Nowhere else has
+    any: left to the balance, France grew half of the world's in Gabon, and Malaya none."""
+    return {(r["tag"], r["state"]): max(1, round(float(r["kilotonnes"]) / KILOTONNES)) for r in build_map.read_table(DATA / "rubber.csv")}
 
 
 @cache
@@ -894,7 +909,9 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
                 spare[tag] = max(0.0, OIL * wells()[tag] - wish - use)
             dug = sum(n * max((r.goods.get(good, 0) for r in t.recipes if r.building == building), default=0.0)
                       for (owner, building, s), n in works().items() if owner == tag for t in members if s in t.people)
-            firm[tag] = 0.0 if good == "oil" else min(max(0.0, made - wish - use), max(0.0, dug))
+            if good == "rubber":    # known by country too, and grown to be sold
+                spare[tag] = max(0.0, made - wish - use)
+            firm[tag] = 0.0 if good in ("oil", "rubber") else min(max(0.0, made - wish - use), max(0.0, dug))
         moved = min(sum(short.values()) * FILLED.get(good, 0.6), sum(spare.values()))
         if moved <= 0:
             continue

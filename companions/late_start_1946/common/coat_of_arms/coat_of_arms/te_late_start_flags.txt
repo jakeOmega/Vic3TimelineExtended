@@ -37,22 +37,22 @@ te_ls_flag_china = {
 		instance = { scale = { 0.5 0.5 } position = { 0.25 0.25 } }
 	}
 	colored_emblem = {
-		texture = "ce_sun.dds"
+		texture = "ce_star_12.dds"
 		color1 = "white"
 		color2 = "white"
-		instance = { scale = { 0.35 0.35 } position = { 0.25 0.25 } }
+		instance = { scale = { 0.425 0.425 } position = { 0.25 0.25 } }
 	}
 	colored_emblem = {
 		texture = "ce_frame_circle.dds"
 		color1 = "blue"
 		color2 = "blue"
-		instance = { scale = { 0.215 0.215 } position = { 0.25 0.25 } }
+		instance = { scale = { 0.2125 0.2125 } position = { 0.25 0.25 } }
 	}
 	colored_emblem = {
 		texture = "ce_frame_circle.dds"
 		color1 = "white"
 		color2 = "white"
-		instance = { scale = { 0.19 0.19 } position = { 0.25 0.25 } }
+		instance = { scale = { 0.1875 0.1875 } position = { 0.25 0.25 } }
 	}
 }
 
@@ -168,7 +168,13 @@ te_ls_flag_southern_rhodesia = {
 		texture = "ce_solid.dds"
 		color1 = "white"
 		color2 = "white"
-		instance = { scale = { 0.2 0.09 } position = { 0.75 0.37 } }
+		instance = { scale = { 0.168 0.1 } position = { 0.75 0.395 } }
+	}
+	colored_emblem = {
+		texture = "ce_lion_passant_guardant.dds"
+		color1 = "red"
+		color2 = "blue"
+		instance = { scale = { 0.16 0.16 } position = { 0.75 0.395 } }
 	}
 	colored_emblem = {
 		texture = "ce_mining_hammers.dds"
@@ -281,7 +287,7 @@ te_ls_flag_lebanon = {
 		texture = "ce_cedar_lebanon.dds"
 		color1 = "brown"
 		color2 = "green"
-		instance = { scale = { 0.5 0.5 } position = { 0.5 0.52 } }
+		instance = { scale = { 0.75 0.75 } position = { 0.5 0.54 } }
 	}
 }
 
@@ -321,6 +327,13 @@ te_ls_flag_iraq = {
 		color2 = "red"
 		instance = { position = { 0 0.5 } }
 	}
+	# The white stripe cuts the tip off the triangle, which leaves the trapezoid
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.17 0.33 } position = { 0.4183 0.5 } }
+	}
 	colored_emblem = {
 		texture = "ce_star_07.dds"
 		color1 = "white"
@@ -339,13 +352,25 @@ te_ls_flag_tunisia = {
 		texture = "ce_circle.dds"
 		color1 = "white"
 		color2 = "white"
-		instance = { scale = { 0.6 0.6 } position = { 0.5 0.5 } }
+		instance = { scale = { 0.86 0.86 } position = { 0.5 0.5 } }
 	}
 	colored_emblem = {
-		texture = "ce_crescent_star_turkey.dds"
+		texture = "ce_circle.dds"
 		color1 = "red"
 		color2 = "red"
-		instance = { scale = { 0.35 0.35 } position = { 0.5 0.5 } }
+		instance = { scale = { 0.645 0.645 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.516 0.516 } position = { 0.5333 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05_tilted.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.26 0.26 } position = { 0.5333 0.5 } }
 	}
 }
 
@@ -424,11 +449,17 @@ te_ls_flag_ecuador = {
 		instance = { scale = { 0.3 0.3 } position = { 0.5 0.55 } }
 	}
 	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { scale = { 0.09 0.09 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
 		texture = "ce_eagle.dds"
 		color1 = "brown"
 		color2 = "brown"
 		color3 = "white"
-		instance = { scale = { 0.3 0.3 } position = { 0.5 0.36 } }
+		instance = { scale = { 0.34 0.34 } position = { 0.5 0.35 } }
 	}
 }
 
@@ -461,5 +492,38 @@ te_ls_flag_guatemala = {
 	textured_emblem = {
 		texture = "te_coa_guatemala.dds"
 		instance = { scale = { 0.4 0.4 } position = { 0.5 0.5 } }
+	}
+}
+
+# South Korea's, from 1945: red above blue, and the trigrams as they stand today. Vanilla's is the flag of 1882
+te_ls_flag_south_korea = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_frame_circle_per_fess.dds"
+		color1 = "white"
+		color2 = "red"
+		color3 = "blue"
+		instance = { scale = { 0.52 0.52 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { scale = { 0.436 0.436 } position = { 0.4153 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_circle.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.436 0.436 } position = { 0.5847 0.5 } }
+	}
+	# Turned over, vanilla's trigrams are in today's corners
+	colored_emblem = {
+		texture = "ce_korea_kwae.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { scale = { -0.9 0.9 } position = { 0.5 0.5 } }
 	}
 }

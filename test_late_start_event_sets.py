@@ -221,7 +221,7 @@ class DayOneTest(unittest.TestCase):
 
     def test_old_fields_start_no_rush(self):
         """Oil!, Rubber Rush and Gold Rush! each wait while the country has the variable of an earlier one. A find in one part of
-        a split state is told to the owners of the others too: Portugal's rubber in Mozambique gave Britain a rush there."""
+        a split state is told to the owners of the others too: one side's rubber in Mozambique once gave the other a rush there."""
         owners = defaultdict(set)
         for path in (MOD / "common/history/states").glob("*.txt"):
             for m in re.finditer(r"^\ts:STATE_(\w+) = \{(.*?)^\t\}", read(path), re.M | re.S):
@@ -234,7 +234,7 @@ class DayOneTest(unittest.TestCase):
                     checked[m[1]] = set(re.findall(r"region_state:(\w+) = \{ owner = \{ te_late_start_old_finds = yes \} \}", before))
                     self.assertEqual(owners[m[1]], checked[m[1]], m[1])
         self.assertGreater(len(checked), 80)
-        self.assertEqual({"GBR", "POR"}, checked["MOCAMBIQUE"])
+        self.assertEqual({"INC", "VNM"}, checked["MEKONG"], "both hold a part of it, and only one has the rubber")
         effect = self.systems.split("te_late_start_old_finds = {")[1].split("\n}")[0]
         for variable in ("oil_rush_active", "rubber_rush_event_var", "goldrush_active"):
             self.assertIn(f"set_variable = {{ name = {variable} days = 31 }}", effect)
