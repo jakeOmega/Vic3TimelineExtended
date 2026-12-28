@@ -219,6 +219,17 @@ class DayOneTest(unittest.TestCase):
         self.assertLessEqual(set(re.findall(r"te_late_start_social_revolution = \{ TAG = (\w+) \}", self.systems)), republics)
         self.assertIn("te_late_start_settled_revolutions = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
 
+    def test_no_old_republic_stamps_out_its_king_on_the_first_day(self):
+        """Every country holds a monarchy as the game loads, so the law of a long republic opened Stamp Out Monarchism (game M)."""
+        for law in ("law_presidential_republic", "law_parliamentary_republic", "law_corporate_state"):
+            tags = self.having(law)
+            self.assertTrue(tags, law)
+            for tag in tags:
+                with self.subTest(tag):
+                    self.assertRegex(self.countries[tag], r"set_variable = monarchy_stamped_out_var\n"
+                                     rf"\t\tactivate_law = law_type:{law}\n\t\tremove_variable = monarchy_stamped_out_var\n")
+        self.assertIn("te_late_start_no_old_kings = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
+
     def test_old_fields_start_no_rush(self):
         """Oil!, Rubber Rush and Gold Rush! each wait while the country has the variable of an earlier one. A find in one part of
         a split state is told to the owners of the others too: one side's rubber in Mozambique once gave the other a rush there."""

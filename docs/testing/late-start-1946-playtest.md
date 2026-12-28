@@ -2,7 +2,7 @@
 
 What only the game can show about `companions/late_start_1946`. Twenty-four test games had run by December 25, 2026, none
 with a crash: the first through 1946, most to August 1947, the sixteenth to February 1952, the eighteenth to twentieth and
-the twenty-second and twenty-third to January 1954, the twenty-first to January 1948 and the twenty-fourth to January 1956.
+the twenty-second and twenty-third to January 1954, the twenty-first to January 1948 and the twenty-fourth to January 1956. Games A to M came after; the last of them ran to February 1961.
 
 Holding since the fourteenth: no empire freed whole before 1951. India divided on June 1, 1947 in all but two games since the
 tenth; in those Britain's AI chose a dominion (21st) or refused (20th), and three such answers in 23 are the odds it is
@@ -221,6 +221,52 @@ the doubles:
 - **Expelled Germans**, 237,000 of them, still went to Luxembourg, though its rule now put a country of their own nation first: German is one of Luxembourg's own cultures. A state must be
   their homeland as well now (`te_demog_rf_expulsion_pull`), unplayed. Look for "TE_INFO expulsion" with German people going to the zones. Hungarians went to Hungary, as they should.
 
+**The long game M** (build d8e89f09, December 28, 2026: main with PRs 3187 to 3193, to February 1961 for the first time, 2 h 17 min on the laptop, no crash, memory 52.6 of 55.3 GB at
+the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one BROKEN, `delayed_state_event`, is the main mod's and expected.
+
+- **Works:** `late_start_china_connected`, `decol_top_prestige`, `late_start_small_places`, `late_start_truces` and `late_start_german_truces` all OK. On February 1, 1946 none of the closed journal entries
+  was open for Britain, the two Chinas, Spain, France, America or the Soviet Union, and no state had a rubber rush. The flags of Spain and China can't be read from a log or a save: look at them.
+- **Colonies.** Territories a release could take, each January:
+
+  | | 1956 | 1958 | 1959 | 1960 | 1961 | Bar at 0 |
+  |---|---|---|---|---|---|---|
+  | Britain | 39 | 36 | 28 | 25 | 22 | July 1958 |
+  | France | 32 | 21 | 12 | 5 | 2 | July 1957 |
+  | Belgium | 6 | 0 | 0 | 0 | 0 | July 1957 |
+  | Netherlands | 1 | 1 | 0 | 0 | 0 | January 1959 |
+  | Portugal | 12 | 12 | 11 | 4 | 3 | no entry |
+  | America | 3 | 3 | 3 | 3 | 3 | never |
+
+  After its first three territories France let one go every 90 days or so for three years, and Britain for two (21 `TE_INFO decol_wave` lines). Nobody freed everything at once. America's bar stood at 100 from July 1950 and its entry
+  ended as a success in 1955, so it can't come back; it kept Hawaii, Puerto Rico and Ryukyu.
+- **Britain fell for one law.** Its bar rose to 77 by January 1952 at a drift of about 0. In the second quarter it replaced Cultural Exclusion with Cultural Citizenship (`law_national_supremacy`), and the
+  acceptance term went from 0 to -11.06. The law takes 20 points from every people without a shared trait: animists from 22 to 2, Muslims from 28 to 8. All stood just above the line at 20 before, so 39 of 40 colonies
+  crossed it together. Changed the same day, on the owner's choice: people count by degree, from nothing at 40 to full weight at 0, and `colonial_low_acceptance_per_colony` is -0.1. By this game's figures the same law
+  would have moved the term from -1.1 to -2.4, and Britain's bar would have stood at 19 from 1950 and reached 0 in 1957 (`docs/systems/mod_systems/decolonization.md`, "Acceptance counts people, by degree"). Unplayed.
+- **Corsica** was freed as France's colony in February 1960. West Africans (Fulbe) were 15% of the island by January 1950 and 27% in 1958. One people distant from the French over a tenth of a state made it distant as a whole,
+  so the near-island rule no longer joined it to France. Fixed the same day: where a people at home in the state is over a tenth, only such peoples count. French Pondicherry left as "Madras" in 1961.
+- **Portugal** never researched Decolonization, so it has no Colonial Empire entry. It lost its colonies between 1959 and 1960 to secessions by cultural minority movements (Colonial Exploitation, Cultural Citizenship,
+  Discrimination; nearly everybody at an acceptance of 0).
+- **The Bonin Islands** left America in the summer of 1957 for some months: a Japanese minority movement with 60,000 supporters across America had only this state of 1,500 people to secede in.
+- **Wars of independence:** East Hausaland against Britain ran 32 months and the rebels won in March 1958. None stalled. Four territories were won back: Ivory Coast, South Cameroon, West Indies, Fiji.
+- **People.** The Bonin Islands have 1,451 and the Yukon 14,888 in January 1961. Gibraltar grew from 20,048 to 62,028, mostly by migration (British, Bedouin, Nguni), though `te_late_start_few_newcomers` still
+  stands there: a quota of -100% doesn't stop everybody. Puerto Rico fell from 2.06 to 1.36 million and Ryukyu from 589,000 to 542,000, by people leaving; births are well above deaths in both.
+- **Soviet Union:** Single-Party State and Command Economy to the end, under a Vanguardist (Klementiy Trepov) in 1961; nine leaders appointed by the party. Yugoslavia took Cooperative Ownership in February
+  1954 and Albania ended single-party rule in November 1954.
+- **Yugoslavia's merge** had reached 15.8 of 100 in January 1961 (1.6 in 1950, 8.2 in 1956), with "Memories of the War" from day one.
+- **China:** Changchun, Harbin and Qiqihar had market access of 0.98 in February 1946, but 0.56 a year later, and 1.3 million were starving around Changchun in July 1946. The Communists won in November 1947, after 17 months, as they had in
+  games H and K in 1948.
+- **Communist China's GDP fell by a third in one quarter,** from 273 to 186 million, when Collectivized Agriculture passed in February 1956: all 13,246 manor houses went, with their owners' spending. It stood at
+  199 million in January 1961, with 91% peasants, 37% of all building levels staffed, and a new war against Formosa since August 1960.
+- **America** has run a deficit since 1954 and owed 1,316 million in January 1961. Its credit limit then printed as -2,147,395,419, an overflow of the figure in the log at least.
+- **NATO** wasn't founded: America took "stay out" at 1 chance in 23 (`te_ecw_us_line` was 1, the firm line).
+- **Stamp Out Monarchism** (`je_abolish_monarchy`) is open on day one for France and Nationalist China, both long republics. The inventory keeps it for Italy and Bulgaria. Fixed the same day: every country
+  holds a monarchy as the game loads, so a republic's law opened it; history now marks each republic around that law.
+- **Script errors** not in game F: 6,384 lines from `un_ladder_effects.txt`, all on December 13, 1958 (`remove_modifier` of modifiers nobody has); 222 from `ch_specialty_variant_triggers.txt:321` (`has_law_or_variant` given a
+  variant). `read_census.py` keeps the last of two countries with one tag, so rebels can hide the country they left.
+
+For the next long game, against M: Britain's stability bar (19 from 1950, no jump when its citizenship law changes, 0 about 1957), Corsica still French in 1961, and `late_start_no_old_kings`.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
@@ -263,6 +309,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_map` | Hawaii, the bomb, women's suffrage, no Prussia, two Chinas | A `replace_paths` entry in `.metadata/metadata.json` |
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_settled_revolutions` | As the campaign opens, the Soviet Union has State and Revolution without The Dictatorship of the Proletariat having come | `add_journal_entry` failed that early: call `te_late_start_settled_revolutions` from the first monthly pulse. If the event came after all, the variable around the law in `common/history/countries` didn't hold |
+| `late_start_no_old_kings` | As the campaign opens, no country has Stamp Out Monarchism (`je_abolish_monarchy`) | `activate_law` in history runs a law's `on_activate` later than the mark around it: give the entry a hidden outcome that ends it before 1946.1.2, as `je_spain_provisional_government` has |
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
 | `late_start_treaties` | On about January 15, every treaty of `common/history/treaties/` stands, by country pair and article | The `TE_LATE_START tie gone` lines name them. A guarantee gone at once was refused for the giver's rank or interest in the region, or dropped by its AI: create it again with `te_late_start_give_guarantee` in the first month, or drop its row |

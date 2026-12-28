@@ -313,7 +313,7 @@ colonial_empire_refresh_display = {
 
 # One state's part of the bar's acceptance term, for "Acceptance by State": its
 # term, its least accepted people and their acceptance, and how many of its
-# people are severely unaccepted; counted on the owner. A state with no part
+# people are accepted below 40; counted on the owner. A state with no part
 # loses last month's marks. Scope: state, from colonial_empire_refresh_display.
 colonial_acceptance_mark_state = {
 	colonial_acceptance_clear_state = yes
@@ -327,7 +327,7 @@ colonial_acceptance_mark_state = {
 			}
 		}
 		set_variable = { name = colonial_acceptance_term value = local_var:colonial_acceptance_now }
-		set_variable = { name = colonial_acceptance_severe value = colonial_acceptance_severe_people }
+		set_variable = { name = colonial_acceptance_unaccepted value = colonial_acceptance_unaccepted_people }
 		ordered_scope_pop = {
 			order_by = colonial_acceptance_pop_order
 			max = 1
@@ -353,7 +353,7 @@ colonial_acceptance_clear_state = {
 	if = {
 		limit = { has_variable = colonial_acceptance_term }
 		remove_variable = colonial_acceptance_term
-		remove_variable = colonial_acceptance_severe
+		remove_variable = colonial_acceptance_unaccepted
 		remove_variable = colonial_acceptance_level
 		remove_variable = colonial_acceptance_people
 	}
