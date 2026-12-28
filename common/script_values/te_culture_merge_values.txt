@@ -96,10 +96,15 @@ te_cm_sphere_rate_factor = 0.5
 # Between those profiles literacy alone multiplies the rate by 1.28, urbanization
 # alone by 1.17 and policy by 1.4 (test_culture_merge_values.py pins each). The
 # speed sources are 0.10 Public Schools, 0.05 per Ministry level, 0.10 Radio,
-# 0.05 Film, 0.10 Mass Propaganda.
+# 0.05 Film, 0.10 Mass Propaganda. The laws that keep the parts' own schools and
+# offices take from it (owner, 2026-12-28): Federal System 0.20 or Devolved
+# Administration 0.40, and Multilingual Federalism 0.35.
 te_cm_base_rate = 0.012
 te_cm_literacy_base = 1.5
 te_cm_urban_weight = 0.6
+# The least that 1 + the speed modifier can be: penalties add up, and a merge that runs
+# goes on converting at a tenth of its pace where they pass -90%.
+te_cm_speed_floor = 0.1
 
 # A discriminated pop barely converts; one living outside the part's homeland
 # states converts faster (the homeland shares gate the merge, and diaspora pops
@@ -125,7 +130,7 @@ te_cm_diaspora_factor = 2
 #        * (1 + urban weight * urbanization)       state.state_urbanization_rate (vanilla, building_values.txt):
 #                                                  total_urbanization / state_population * 1000, clamped to a
 #                                                  share, 0 to 1 (0.4 is a state 40% urban)
-#        * (1 + owner's country_culture_merge_speed_mult)
+#        * (1 + owner's country_culture_merge_speed_mult), at least te_cm_speed_floor
 #        * 0.1 if pop_acceptance < acceptance_status_4   (vanilla has no pop_is_discriminated;
 #                                                         a per-pop cliff at 60, see te_cm_discriminated_factor)
 #        * 2   if the pop's state region is not a homeland of the part
@@ -149,6 +154,7 @@ te_cm_pop_rate = {
 	multiply = {
 		value = 1
 		add = owner.modifier:country_culture_merge_speed_mult
+		min = te_cm_speed_floor
 	}
 
 	if = {

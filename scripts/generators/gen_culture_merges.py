@@ -2540,7 +2540,8 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
                 for index, owner in enumerate(joinable):
                     with out.block("if" if index == 0 else "else_if"):
                         out.line("limit = { global_var:te_cm_joined_%s_%s ?= 1 }" % (owner.key, culture))
-                        out.line("te_cm_census_culture_joined = { CULTURE = %s RESULT = %s }" % (culture, owner.result))
+                        out.line("te_cm_census_culture_joined = { MERGE = %s CULTURE = %s RESULT = %s }"
+                                 % (owner.key, culture, owner.result))
                 if joinable:
                     with out.block("else"):
                         out.line("te_cm_census_culture = { CULTURE = %s }" % culture)
@@ -3706,8 +3707,8 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
     sv = "[ROOT.GetCountry.MakeScope.ScriptValue('{}')|{}]"
     start = start_tier(merge, vanilla, merges)
     # The figure alone read as arbitrary (2026-11-08): hovering it gives the modifier's breakdown by source and what raises it.
-    speed = "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +%s#!" % sv.format(
-        "te_cm_speed_display", "%0")
+    speed = "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: %s#!" % sv.format(
+        "te_cm_speed_display", "+%0")  # with its sign: the federal laws take from it
     complete = "The merge is complete: %s is the national culture across the sphere." % result
     # The starter's own rows, until its gold outcome has run (te_cm_done_<m>). After that a starter that carries the merge
     # on reads the carry rows, like any other country (owner, 2026-12-12).

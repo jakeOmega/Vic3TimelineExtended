@@ -1,0 +1,8 @@
+﻿# What the war left between Yugoslavia's peoples (docs/systems_method.md, "Yugoslavia"). The variable passes to a civil war's
+# winner, which modifiers don't, so te_late_start_war_memories_won can put the rest of the term back
+COUNTRIES = {
+	c:YUG ?= {
+		add_modifier = { name = te_late_start_war_memories months = 360 is_decaying = yes }
+		set_variable = { name = te_late_start_remembers_war value = 1 }
+	}
+}

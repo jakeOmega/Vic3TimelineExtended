@@ -26,6 +26,49 @@ on_monthly_pulse = {
 	}
 }
 
+on_civil_war_won = {
+	on_actions = {
+		te_late_start_war_memories_won
+	}
+}
+
+# ROOT = the winner. It inherits variables and no modifiers, so Yugoslavia's memories of the war are put back for the years
+# they had left, at the strength they had faded to: a ladder of literals, which is all add_modifier reads
+te_late_start_war_memories_won = {
+	effect = {
+		if = {
+			limit = {
+				has_variable = te_late_start_remembers_war
+				NOT = { has_modifier = te_late_start_war_memories }
+			}
+			if = {
+				limit = { game_date < 1948.7.1 }
+				add_modifier = { name = te_late_start_war_memories months = 360 multiplier = 1 is_decaying = yes }
+			}
+			else_if = {
+				limit = { game_date < 1953.7.1 }
+				add_modifier = { name = te_late_start_war_memories months = 300 multiplier = 0.83 is_decaying = yes }
+			}
+			else_if = {
+				limit = { game_date < 1958.7.1 }
+				add_modifier = { name = te_late_start_war_memories months = 240 multiplier = 0.67 is_decaying = yes }
+			}
+			else_if = {
+				limit = { game_date < 1963.7.1 }
+				add_modifier = { name = te_late_start_war_memories months = 180 multiplier = 0.5 is_decaying = yes }
+			}
+			else_if = {
+				limit = { game_date < 1968.7.1 }
+				add_modifier = { name = te_late_start_war_memories months = 120 multiplier = 0.33 is_decaying = yes }
+			}
+			else_if = {
+				limit = { game_date < 1973.7.1 }
+				add_modifier = { name = te_late_start_war_memories months = 60 multiplier = 0.17 is_decaying = yes }
+			}
+		}
+	}
+}
+
 te_ls_germany_monthly = {
 	effect = {
 		te_ls_germany_month = yes

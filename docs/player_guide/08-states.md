@@ -456,12 +456,12 @@ to None.
 
 Closely related cultures can merge into one national culture over a few
 decades: North and South German pops become German, Yankee and Dixie pops
-American, and Occitan pops French. A merge starts in a country
-that holds most of its constituent cultures and treats them as equals. Each
-year a share of their pops converts, and once the merged culture holds 60% of a
+American, and Occitan pops French. A merge starts in a country that holds most
+of its constituent cultures and treats them as equals. Each year a share of
+their pops converts. Once the merged culture is 60% of the merging peoples in a
 constituent culture's homeland, every remaining pop of that culture in the
-world switches at once. One culture where there were several clears homeland thresholds more
-easily, and leaves the game fewer pops to simulate.
+world switches at once. One culture where there were several clears homeland
+thresholds more easily, and leaves the game fewer pops to simulate.
 
 The Culture Merges game rule controls the system and is on by default. In a
 game saved before it was added, the merges that make a new culture never start.
@@ -687,11 +687,15 @@ and hovering it shows where it comes from:
 | Radio | +10% |
 | Film | +5% |
 | Mass Propaganda | +10% |
+| Federal System (State Power law) | −20% |
+| Devolved Administration (State Power law) | −40% |
+| Multilingual Federalism (Language Policy law) | −35% |
 
-A pop's literacy and its state's urbanization matter about as much as these
-sources together. Pops living outside the culture's homeland states convert twice
-as fast, and a pop whose acceptance is below 60 converts at a tenth of the
-pace.
+However many penalties you carry, a merge never falls below a tenth of its
+normal pace. A pop's literacy and its state's urbanization matter about as much
+as the bonuses together. Pops living outside the culture's homeland states
+convert twice as fast, and a pop whose acceptance is below 60 converts at a
+tenth of the pace.
 
 If a core culture's hold falls below 50%, or the core cultures' standards of living
 drift more than 4 apart, the whole merge stalls until the hold is back at 60%
@@ -709,10 +713,13 @@ the rest of the sphere carries on. Nothing converted is lost while a merge stall
 ### When a culture switches
 
 Each constituent culture switches on its own, at the yearly count, once the
-merged culture holds 60% of the two cultures' pops combined in that culture's
-homeland states. The Merge Progress bar shows how close the least converted
-culture is to switching; it is full when the merged culture holds 60%. The entry's
-status line gives the share itself. At the switch:
+merged culture holds 60% of that culture's homeland states, counted against the
+culture's own pops there and those of every other culture still merging. Where
+cultures share a homeland, as Serbs, Croats and Bosniaks do in Bosnia, none can
+switch early on the strength of its neighbors' conversions. The Merge Progress
+bar shows how close the least converted culture is to switching; it is full
+when the merged culture holds 60%. The entry's status line gives the share
+itself. At the switch:
 
 - every pop of the culture in the world converts, whoever owns it;
 - every homeland state of the culture becomes a homeland of the merged culture too;

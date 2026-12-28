@@ -36,7 +36,7 @@ with it Anarchy, Collectivized Agriculture and Possession by Use.
 | Criminal Justice | Penal Labor Camps, Punishment-Focused Criminal Justice, Restorative Justice, Rehabilitation-Focused Criminal Justice | Prisons, sentencing and reintegration; who polices is the base-game Policing group (see [Who polices](#who-polices)). |
 | Privacy Rights | Intrusive Surveillance System, Minimal Privacy Protection, Moderate Data Privacy, Strong Privacy Rights | Surveillance against technology spread and tourism. Intrusive Surveillance System needs Social Media or Automated Surveillance. |
 | Family & Reproductive Policy | Traditional Family Structure, Pro-Natalist Policy, State-Sponsored Family Planning, Population Control Measures, Communal Child-Rearing | Birth rates, dependents and the working-age share. |
-| Language Policy | Local Vernacular, Civic Monolingualism, Multilingual Federalism, Linguistic Purity, State-Led Language Reform, Ubiquitous Translation | Assimilation, separatism and acceptance by language. Multilingual Federalism halves what other cultures add to [Regional Diversity](03-economy.md#regional-blocs). |
+| Language Policy | Local Vernacular, Civic Monolingualism, Multilingual Federalism, Linguistic Purity, State-Led Language Reform, Ubiquitous Translation | Assimilation, separatism and acceptance by language. Multilingual Federalism halves what other cultures add to [Regional Diversity](03-economy.md#regional-blocs) and slows [culture merges](08-states.md#culture-merges) by 35%. |
 | Human Augmentation | No Augmentation, Human Purity, Medical Augmentation Only, Unrestricted Augmentation, Regulated Augmentation Market, Mandatory Augmentation | Cybernetic and genetic implants, from Brain-Computer Interfaces on. |
 | Bodily Autonomy | Natural Form, Licensed Modification, Morphological Freedom, Clade Citizenship, Prescribed Form | Changing how your body looks (skin, sex characteristics, fur, tails), from Morphological Freedom (era 12) on, and from Self-Directed Evolution (era 13) whether a change may be passed on to children who are born citizens; or a standard body the state imposes on everyone. |
 
@@ -202,6 +202,8 @@ In State Power, Unitary State gives 200 authority and faster incorporation.
 Federal System makes decrees 25% cheaper and calms movements but lowers tax
 capacity by 10%. Devolved Administration cuts the bureaucracy cost of
 institutions by 20%, slows assimilation and resists separatism and coups.
+Both slow [culture merges](08-states.md#culture-merges), Federal System by 20%
+and Devolved Administration by 40%.
 Traditional Vassalage strengthens the aristocrats and costs authority. With
 Private Actors on, the State Power law also sets how much of your **Regional
 Diversity**'s effect you take, its drag above 50 or its cohesion below: all of

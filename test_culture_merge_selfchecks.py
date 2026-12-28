@@ -664,7 +664,7 @@ class ConsoleMenuTest(unittest.TestCase):
                        "te_cm_debug_dump_merge_line", "te_cm_debug_dump_part", "te_cm_dbg_global", "te_cm_dbg_var"):
             self.assertIsNotNone(block(text, helper), helper)
         part = squash(block(text, "te_cm_debug_dump_part"))
-        for name in ("te_cm_home_$CULTURE$", "te_cm_home_r_$CULTURE$", "te_cm_joined_$MERGE$_$CULTURE$",
+        for name in ("te_cm_home_$CULTURE$", "te_cm_home_r_$CULTURE$", "te_cm_home_o_$CULTURE$", "te_cm_joined_$MERGE$_$CULTURE$",
                      "te_cm_dom_$MERGE$_$CULTURE$", "te_cm_in_$CULTURE$", "te_cm_held_$MERGE$_$CULTURE$",
                      "te_cm_ok_$MERGE$_$CULTURE$", "te_cm_sol_$MERGE$_$CULTURE$", "$SOL_OK$",
                      "te_cm_years_$MERGE$_$CULTURE$", "te_cm_paused_$MERGE$_$CULTURE$"):
