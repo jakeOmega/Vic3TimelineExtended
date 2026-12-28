@@ -1943,7 +1943,7 @@ te_io_joint_end = {
 		limit = { has_variable_list = te_io_je }
 		if = {
 			limit = { var:te_io_jt ?= { is_country_alive = yes } }
-			var:te_io_jt = { save_scope_as = te_io_jw }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
+			var:te_io_jt ?= { save_scope_as = te_io_jw }
 			every_in_list = {
 				variable = te_io_je
 				limit = { is_country_alive = yes }
@@ -1992,7 +1992,7 @@ te_io_joint_month = {
 				has_variable_list = te_io_je
 			}
 			change_variable = { name = te_io_jm add = 1 }
-			var:te_io_jt = { save_scope_as = te_io_jw }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
+			var:te_io_jt ?= { save_scope_as = te_io_jw }
 			every_in_list = {
 				variable = te_io_je
 				limit = { is_country_alive = yes }
