@@ -455,6 +455,82 @@ te_io_pick_sgui = {
 				limit = { scope:op = 35 }
 				te_io_pick_region = { R = 5 }
 			}
+			else_if = {
+				limit = { scope:op = 111 }
+				te_io_pick_part = { R = 1 N = 11 }
+			}
+			else_if = {
+				limit = { scope:op = 112 }
+				te_io_pick_part = { R = 1 N = 12 }
+			}
+			else_if = {
+				limit = { scope:op = 113 }
+				te_io_pick_part = { R = 1 N = 13 }
+			}
+			else_if = {
+				limit = { scope:op = 114 }
+				te_io_pick_part = { R = 1 N = 14 }
+			}
+			else_if = {
+				limit = { scope:op = 115 }
+				te_io_pick_part = { R = 1 N = 15 }
+			}
+			else_if = {
+				limit = { scope:op = 116 }
+				te_io_pick_part = { R = 1 N = 16 }
+			}
+			else_if = {
+				limit = { scope:op = 121 }
+				te_io_pick_part = { R = 2 N = 21 }
+			}
+			else_if = {
+				limit = { scope:op = 122 }
+				te_io_pick_part = { R = 2 N = 22 }
+			}
+			else_if = {
+				limit = { scope:op = 123 }
+				te_io_pick_part = { R = 2 N = 23 }
+			}
+			else_if = {
+				limit = { scope:op = 131 }
+				te_io_pick_part = { R = 3 N = 31 }
+			}
+			else_if = {
+				limit = { scope:op = 132 }
+				te_io_pick_part = { R = 3 N = 32 }
+			}
+			else_if = {
+				limit = { scope:op = 133 }
+				te_io_pick_part = { R = 3 N = 33 }
+			}
+			else_if = {
+				limit = { scope:op = 134 }
+				te_io_pick_part = { R = 3 N = 34 }
+			}
+			else_if = {
+				limit = { scope:op = 135 }
+				te_io_pick_part = { R = 3 N = 35 }
+			}
+			else_if = {
+				limit = { scope:op = 141 }
+				te_io_pick_part = { R = 4 N = 41 }
+			}
+			else_if = {
+				limit = { scope:op = 142 }
+				te_io_pick_part = { R = 4 N = 42 }
+			}
+			else_if = {
+				limit = { scope:op = 143 }
+				te_io_pick_part = { R = 4 N = 43 }
+			}
+			else_if = {
+				limit = { scope:op = 144 }
+				te_io_pick_part = { R = 4 N = 44 }
+			}
+			else_if = {
+				limit = { scope:op = 145 }
+				te_io_pick_part = { R = 4 N = 45 }
+			}
 			te_io_draft_show = yes
 		}
 	}

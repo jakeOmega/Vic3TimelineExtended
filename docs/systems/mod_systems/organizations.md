@@ -52,8 +52,10 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 - **A seat's price** (`te_io_price`) is doubled for a major power and four times for a great one (the owner, 2026-12-28: the
   top power makes about 12,000 influence in 1953, so 200 was nothing to it). It grows with what makes the seat worth more:
   members to defend, a deeper common market, a bigger council. That is the soft cap on size.
-- **For whom** (`te_io_fits`): a region (the founder's continent, `te_io_rg`, and any added, `te_io_rg_1` to `te_io_rg_5`, asked by
-  `te_io_region_in`), the founder's heritage, its former empire, countries outside any bloc, anyone. A
+- **For whom** (`te_io_fits`): places (one in `te_io_rg`, and any added, `te_io_rg_<n>`, asked of a capital or a state by
+  `te_io_home_state`). 1 to 5 are whole continents, and 19 parts have codes of their own whose first digit is the
+  continent's (`te_io_lies_11` Western Europe to `te_io_lies_45` Southeast Asia, by strategic region, the owner, 2026-12-28). A player's
+  starts as its whole continent; narrowed (`te_io_pf`) it is the founder's own part (`te_io_piece`). An AI founder takes its continent, the founder's heritage, its former empire, countries outside any bloc, anyone. A
   sixth, a named list, is for a start date's own (below).
 - **The name** (`te_io_name_pick`, `te_io_name`) follows purpose and circle by itself: a proper name with a code of its own, or
   the founder's adjective where that one is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
@@ -300,7 +302,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 907 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States. 306 is the Arab League. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`. Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 907 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States. 306 is the Arab League. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 

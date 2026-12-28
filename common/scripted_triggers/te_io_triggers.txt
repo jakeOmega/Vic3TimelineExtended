@@ -87,7 +87,7 @@ te_io_held = {
 te_io_fits = {
 	trigger_if = {
 		limit = { scope:te_io_o.var:te_io_b = 1 }
-		te_io_region_in = { V = te_io_region }
+		capital ?= { te_io_home_state = yes }
 	}
 	trigger_else_if = {
 		limit = { scope:te_io_o.var:te_io_b = 2 }
@@ -120,41 +120,206 @@ te_io_fits = {
 	}
 }
 
-# $V$ (te_io_region of a country, te_io_state_region of a state) is a part of the world
-# scope:te_io_o is for: te_io_rg, or one of those added to it.
-te_io_region_in = {
+# A state lies in a part of the world scope:te_io_o is for: te_io_rg, or one of those added to
+# it. 1 to 5 are whole continents, the rest their parts (te_io_lies_11 and on).
+te_io_home_state = {
 	OR = {
-		$V$ = scope:te_io_o.var:te_io_rg
-		AND = {
-			$V$ = 1
-			scope:te_io_o = { has_variable = te_io_rg_1 }
-		}
-		AND = {
-			$V$ = 2
-			scope:te_io_o = { has_variable = te_io_rg_2 }
-		}
-		AND = {
-			$V$ = 3
-			scope:te_io_o = { has_variable = te_io_rg_3 }
-		}
-		AND = {
-			$V$ = 4
-			scope:te_io_o = { has_variable = te_io_rg_4 }
-		}
-		AND = {
-			$V$ = 5
-			scope:te_io_o = { has_variable = te_io_rg_5 }
-		}
+		te_io_home_in = { R = 1 }
+		te_io_home_in = { R = 11 }
+		te_io_home_in = { R = 12 }
+		te_io_home_in = { R = 13 }
+		te_io_home_in = { R = 14 }
+		te_io_home_in = { R = 15 }
+		te_io_home_in = { R = 16 }
+		te_io_home_in = { R = 2 }
+		te_io_home_in = { R = 21 }
+		te_io_home_in = { R = 22 }
+		te_io_home_in = { R = 23 }
+		te_io_home_in = { R = 3 }
+		te_io_home_in = { R = 31 }
+		te_io_home_in = { R = 32 }
+		te_io_home_in = { R = 33 }
+		te_io_home_in = { R = 34 }
+		te_io_home_in = { R = 35 }
+		te_io_home_in = { R = 4 }
+		te_io_home_in = { R = 41 }
+		te_io_home_in = { R = 42 }
+		te_io_home_in = { R = 43 }
+		te_io_home_in = { R = 44 }
+		te_io_home_in = { R = 45 }
+		te_io_home_in = { R = 5 }
 	}
+}
+te_io_home_in = {
+	scope:te_io_o = { te_io_region_on = { R = $R$ } }
+	te_io_lies_$R$ = yes
+}
+# The state lies on that continent, or in that part of one. Scope: state.
+te_io_lies_1 = { is_in_geographic_region = geographic_region_europe }
+te_io_lies_2 = { is_in_geographic_region = geographic_region_americas }
+te_io_lies_3 = { is_in_geographic_region = geographic_region_africa }
+te_io_lies_4 = {
+	NOR = {
+		is_in_geographic_region = geographic_region_europe
+		is_in_geographic_region = geographic_region_americas
+		is_in_geographic_region = geographic_region_africa
+		is_in_geographic_region = geographic_region_oceania
+	}
+}
+te_io_lies_5 = { is_in_geographic_region = geographic_region_oceania }
+# Together the parts hold every land strategic region once (test_te_organizations.py).
+te_io_lies_11 = {
+	region = sr:region_western_europe
+}
+te_io_lies_12 = {
+	region = sr:region_central_europe
+}
+te_io_lies_13 = {
+	region = sr:region_southern_europe
+}
+te_io_lies_14 = {
+	region = sr:region_northern_europe
+}
+te_io_lies_15 = {
+	region = sr:region_balkans
+}
+te_io_lies_16 = {
+	OR = {
+		region = sr:region_eastern_europe
+		region = sr:region_russia
+	}
+}
+te_io_lies_21 = {
+	OR = {
+		region = sr:region_canada
+		region = sr:region_pacific_coast
+		region = sr:region_great_plains
+		region = sr:region_atlantic_coast
+	}
+}
+te_io_lies_22 = {
+	region = sr:region_central_america
+}
+te_io_lies_23 = {
+	OR = {
+		region = sr:region_brazil
+		region = sr:region_andes
+		region = sr:region_la_plata
+		region = sr:region_gran_colombia
+	}
+}
+te_io_lies_31 = {
+	OR = {
+		region = sr:region_north_africa
+		region = sr:region_nile_basin
+	}
+}
+te_io_lies_32 = {
+	region = sr:region_west_africa
+}
+te_io_lies_33 = {
+	region = sr:region_equatorial_africa
+}
+te_io_lies_34 = {
+	region = sr:region_east_africa
+}
+te_io_lies_35 = {
+	region = sr:region_southern_africa
+}
+te_io_lies_41 = {
+	OR = {
+		region = sr:region_near_east
+		region = sr:region_arabia
+		region = sr:region_greater_persia
+	}
+	NOR = {
+		state_region = s:STATE_KABUL
+		state_region = s:STATE_KANDAHAR
+		state_region = s:STATE_PASHTUNISTAN
+		state_region = s:STATE_CENTRAL_HIGHLANDS
+		state_region = s:STATE_BALKH
+		state_region = s:STATE_HERAT
+		state_region = s:STATE_BALUCHISTAN
+		state_region = s:STATE_NORTHERN_BALUCHISTAN
+		state_region = s:STATE_QUETTA
+	}
+}
+te_io_lies_42 = {
+	OR = {
+		region = sr:region_central_asia
+		region = sr:region_siberia
+		state_region = s:STATE_KABUL
+		state_region = s:STATE_KANDAHAR
+		state_region = s:STATE_PASHTUNISTAN
+		state_region = s:STATE_CENTRAL_HIGHLANDS
+		state_region = s:STATE_BALKH
+		state_region = s:STATE_HERAT
+	}
+}
+te_io_lies_43 = {
+	OR = {
+		region = sr:region_south_india
+		region = sr:region_north_india
+		region = sr:region_himalayas
+		state_region = s:STATE_BALUCHISTAN
+		state_region = s:STATE_NORTHERN_BALUCHISTAN
+		state_region = s:STATE_QUETTA
+	}
+	NOR = {
+		state_region = s:STATE_LHASA
+		state_region = s:STATE_NGARI
+		state_region = s:STATE_QINGHAI
+	}
+}
+te_io_lies_44 = {
+	OR = {
+		region = sr:region_north_china
+		region = sr:region_south_china
+		region = sr:region_northeast_asia
+		state_region = s:STATE_LHASA
+		state_region = s:STATE_NGARI
+		state_region = s:STATE_QINGHAI
+	}
+}
+te_io_lies_45 = {
+	OR = {
+		region = sr:region_indochina
+		region = sr:region_indonesia
+	}
+}
+
+# The player's draft is for its own part of its continent, not for all of it. Scope: country.
+te_io_narrowed = {
+	has_variable = te_io_pf
+	te_io_piece > 0
 }
 
 # It is for one part of the world and no more. Scope: organization.
 te_io_one_region = {
 	NOR = {
 		has_variable = te_io_rg_1
+		has_variable = te_io_rg_11
+		has_variable = te_io_rg_12
+		has_variable = te_io_rg_13
+		has_variable = te_io_rg_14
+		has_variable = te_io_rg_15
+		has_variable = te_io_rg_16
 		has_variable = te_io_rg_2
+		has_variable = te_io_rg_21
+		has_variable = te_io_rg_22
+		has_variable = te_io_rg_23
 		has_variable = te_io_rg_3
+		has_variable = te_io_rg_31
+		has_variable = te_io_rg_32
+		has_variable = te_io_rg_33
+		has_variable = te_io_rg_34
+		has_variable = te_io_rg_35
 		has_variable = te_io_rg_4
+		has_variable = te_io_rg_41
+		has_variable = te_io_rg_42
+		has_variable = te_io_rg_43
+		has_variable = te_io_rg_44
+		has_variable = te_io_rg_45
 		has_variable = te_io_rg_5
 	}
 }
@@ -808,7 +973,7 @@ te_io_uncalled = {
 te_io_state_home = {
 	trigger_if = {
 		limit = { scope:te_io_o.var:te_io_b = 1 }
-		te_io_region_in = { V = te_io_state_region }
+		te_io_home_state = yes
 	}
 }
 # The attacker demands land of scope:te_io_target, or its independence. Held by the test
