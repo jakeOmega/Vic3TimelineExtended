@@ -1,0 +1,165 @@
+﻿# =================================================================
+# TREATY ARTICLE: te_support_for_entry (organizations.md, § Votes)
+# A member of an international organization (the source) is bound to vote for
+# the partner's admission to any it has a vote in, while the treaty stands.
+# Historical: the bargains over who might join the European Community and NATO,
+# such as Germany's backing for Poland in the 1990s.
+#
+# The vote is cast by script as the motion opens (te_io_pledges_cast), a player's
+# too, so the promise can't be forgotten; to withhold it, leave the treaty. A
+# founder that alone brings countries in opens the door with it
+# (te_io_founder_pledged).
+# =================================================================
+te_support_for_entry = {  # REVIEWED 2026-12-28 (involvement): a promise about a vote, which gives neither side a presence in the other
+	# Borrowed until its own is rendered.
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/join_united_nations.dds"
+	kind = directed
+	cost = 50
+
+	relations_progress_per_day = 0.25
+	relations_improvement_max = 20
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+		giftable
+	}
+
+	usage_limit = once_per_side
+
+	# Whoever wants the seat pays.
+	maintenance_paid_by = target_country
+
+	# ROOT is the member, scope:other_country the one that wants in.
+	visible = {
+		te_io_on = yes
+		has_variable = te_io_v_seat
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_support_for_entry_seat_tt
+			te_io_can_support = { C = other_country }
+		}
+		NOT = { has_war_with = scope:other_country }
+	}
+
+	# Once the partner sits in all of them there is nothing left to vote on, and the article ends.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_support_for_entry_seat_tt
+				te_io_on = yes
+				scope:source_country = { te_io_can_support = { C = target_country } }
+			}
+		}
+	}
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_support_for_entry_peace_tt
+				scope:source_country = { NOT = { has_war_with = scope:target_country } }
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = te_support_for_entry }
+		}
+	}
+
+	# The mark te_io_pledged looks for before it reads any treaty.
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_support_for_entry_tt
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = {
+					set_variable = { name = te_io_pg value = 1 }
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer request }
+
+		evaluation_chance = {
+			# Root-only proposal frequency; partner preferences belong in acceptance.
+			value = 0
+			if = {
+				limit = {
+					te_io_on = yes
+					has_global_variable = te_io_store
+				}
+				add = 0.03
+			}
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# The member gives its vote away: easily for a friend, at a price for a stranger.
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -20
+				}
+				add = {
+					desc = "AI_CORDIAL_RELATIONS"
+					value = "relations(scope:target_country)"
+					multiply = 0.5
+					round = yes
+				}
+				if = {
+					limit = { is_in_same_power_bloc = scope:target_country }
+					add = {
+						desc = "AI_SAME_POWER_BLOC"
+						value = 15
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_attitude = { who = scope:target_country attitude = antagonistic }
+							has_attitude = { who = scope:target_country attitude = domineering }
+							has_attitude = { who = scope:target_country attitude = belligerent }
+							has_diplomatic_pact = { who = scope:target_country type = rivalry }
+						}
+					}
+					add = {
+						desc = "AI_HOSTILE_ATTITUDE"
+						value = -1000
+					}
+				}
+			}
+			# The other wants it only for an organization it would join.
+			else_if = {
+				limit = { te_io_wants_beside = { C = source_country } }
+				add = {
+					desc = "te_support_for_entry_ai_wants"
+					value = 25
+				}
+			}
+			else = {
+				add = {
+					desc = "te_support_for_entry_ai_no_use"
+					value = -20
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the source commits its vote.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+}

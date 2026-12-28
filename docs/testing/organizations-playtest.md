@@ -84,3 +84,10 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     level 2 or 3, Attacking a Member still reads Lose the Seat, and members' authority hasn't jumped.
 19. Under Tariffs "Halved" and "None", a member with Protectionism: the highest rate in its market panel falls to 25% and then 0, and its
     tariff income with it. One that leaves has its old rates back within a month.
+20. A joint embargo (2026-12-28): the week it is carried, every member that voted for it has the embargo in its Diplomacy tab and its seat's
+    influence falls by half of what the pact costs. When it is lifted, or a member leaves, those pacts go and one a member
+    laid for itself stays. AI members do lift one within a few years, and a member without the relations for the pact isn't blamed for it.
+21. Support for Entry (2026-12-28): the AI's vote, and yours, is cast the day the motion opens. A country that a founder promised
+    can press Apply where only the founder invites. In an observer game, how many of these treaties the AI signs a decade.
+22. Ask for a Vote (2026-12-28): the reasons add up in the diplomatic action and are named, and the row's button is shut for a member that would
+    refuse there. The obligation is owed by you to it, not the other way round.

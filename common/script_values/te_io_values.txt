@@ -370,6 +370,40 @@ te_io_price = {
 	}
 }
 
+# What the seat takes in the end: a member that keeps up the organization's embargo has half
+# the pact's influence taken off (te_io_joint_start). Scope: country, with scope:te_io_o.
+te_io_price_due = {
+	value = te_io_price
+	if = {
+		limit = { te_io_in_joint = yes }
+		subtract = te_io_joint_cover
+	}
+	min = 0
+}
+# Half of what an embargo costs the country: the pact is 100, times its rank's diplo_pact_cost.
+te_io_joint_cover = {
+	value = 50
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		value = 100
+	}
+	else_if = {
+		limit = { country_rank = rank_value:major_power }
+		value = 75
+	}
+	else_if = {
+		limit = { country_rank = rank_value:unrecognized_regional_power }
+		value = 37
+	}
+	else_if = {
+		limit = { country_rank = rank_value:unrecognized_power }
+		value = 25
+	}
+}
+# What a member's relations with the target fall by as it lays the embargo, which stands only
+# while they are Poor or worse: the UN's sanctions do the same (un_embargo_relations_drop).
+te_io_joint_relations = -30
+
 # What a country thinks of a seat, by its parts. Scope: country, with
 # scope:te_io_c the same country and scope:te_io_o the organization.
 # Its average relations with the members. Relations are always read as
@@ -1074,7 +1108,7 @@ te_io_duty_chance = {
 te_io_breach_infamy = { value = 10 }
 # The votes for that each vote against takes, by the kind of motion (te_io_mt), kept as
 # te_io_mx: 1 is one more for than against, 2 two for each, 1000 none against. Rule 1 says
-# for an admission and rule 2 for the rest, but whatever makes it weaker always takes a majority.
+# for an admission and rule 2 for the rest, but whatever makes it weaker, or lifts an embargo, always takes a majority.
 # Scope: organization.
 te_io_mul_for = {
 	value = 1
@@ -1091,14 +1125,14 @@ te_io_mul_for = {
 	}
 	else_if = {
 		limit = {
-			te_io_loosens = no
+			te_io_undoes = no
 			var:te_io_u_2 = 2
 		}
 		value = 2
 	}
 	else_if = {
 		limit = {
-			te_io_loosens = no
+			te_io_undoes = no
 			var:te_io_u_2 = 3
 		}
 		value = 1000
@@ -1140,6 +1174,14 @@ te_io_op_rel = {
 		add = {
 			value = "relations(scope:te_io_subj)"
 			multiply = 0.5
+		}
+	}
+	# An embargo keeps relations down by itself, so they count for less in lifting one.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 8 }
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = 0.3
 		}
 	}
 	else = {
@@ -1247,10 +1289,30 @@ te_io_op_ties = {
 		add = 30
 	}
 	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 5 }
+		limit = { scope:te_io_o.var:te_io_mt = 8 }
+		if = {
+			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
+			add = -30
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_mt = 5
+				scope:te_io_o.var:te_io_mt = 7
+			}
+		}
 		if = {
 			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
 			add = 40
+		}
+		# An embargo would end what it has agreed on trade.
+		if = {
+			limit = {
+				scope:te_io_o.var:te_io_mt = 7
+				te_io_joint_deals = yes
+			}
+			add = -40
 		}
 		if = {
 			limit = {
@@ -1287,6 +1349,14 @@ te_io_op_cost = {
 			multiply = -1
 		}
 	}
+	# The half of an embargo's influence that is its own to pay.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 7
+			influence < te_io_joint_cover
+		}
+		add = -60
+	}
 }
 # A newcomer is welcome; undoing something, or turning on someone, takes a reason.
 te_io_op_base = {
@@ -1298,6 +1368,17 @@ te_io_op_base = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 6 }
 		add = -5
+	}
+	# The longer an embargo has stood, the more tire of it: even after 20 months, 60 for
+	# lifting it after 140.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 8 }
+		add = {
+			value = scope:te_io_o.te_io_joint_age
+			multiply = 0.5
+			subtract = 10
+			max = 60
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt >= 3 }
@@ -1427,6 +1508,50 @@ te_io_margin_best = {
 	multiply = -1
 	add = var:te_io_fy
 	add = var:te_io_fz
+}
+# How many keep it up, for the page. Scope: organization.
+te_io_joint_count = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_je }
+		every_in_list = {
+			variable = te_io_je
+			add = 1
+		}
+	}
+}
+# Months the organization's embargo has stood. Scope: organization.
+te_io_joint_age = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_jm }
+		value = var:te_io_jm
+	}
+}
+# What the country asked thinks of the motion the asker is after (te_io_aq): te_io_opinion with
+# its scopes filled in, 100 either way at most. For an accept_score: scope: the country asked,
+# with the asker as scope:actor.
+te_io_ask_view = {
+	value = 0
+	if = {
+		limit = {
+			scope:actor.var:te_io_aq ?= {
+				var:te_io_mt > 0
+				var:te_io_mw ?= { is_country_alive = yes }
+			}
+		}
+		save_temporary_scope_as = te_io_c
+		scope:actor.var:te_io_aq = { save_temporary_scope_as = te_io_o }
+		scope:actor.var:te_io_aq.var:te_io_mw = { save_temporary_scope_as = te_io_subj }
+		add = te_io_opinion
+	}
+	min = -100
+	max = 100
+	round = yes
+}
+te_io_ask_view_no = {
+	value = te_io_ask_view
+	multiply = -1
 }
 te_io_yes_chance = {
 	value = te_io_opinion

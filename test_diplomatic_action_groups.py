@@ -30,7 +30,8 @@ KEY = re.compile(r"EqualTo_string\( DiplomaticAction\.GetType\.GetKey, '(\w+)' \
 STAYS_GENERAL = {
     "decolonize_diplo_action", "diplomatic_alignment",
     "humanitarian_aid", "irr_seek_war_blessing",
-    "da_stake_colonial_claim", "te_cfl_armistice_action", "te_px_arms_action", "te_px_offer_action",
+    "da_stake_colonial_claim", "te_io_ask_vote_against_action", "te_io_ask_vote_for_action",
+    "te_cfl_armistice_action", "te_px_arms_action", "te_px_offer_action",
     "te_px_rebels_action", "te_rc_technology_embargo", "te_rec_ask_action", "te_rec_refuse_action",
     "voluntary_union", "voluntary_union_decentralized",
 }

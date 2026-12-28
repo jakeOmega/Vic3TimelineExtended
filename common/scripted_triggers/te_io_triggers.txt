@@ -252,6 +252,14 @@ te_io_loosens = {
 	has_variable = te_io_mg
 	var:te_io_mg < 0
 }
+# The motion takes no more than a majority under any rule: one that leaves it weaker, or lifts
+# its embargo. Scope: organization.
+te_io_undoes = {
+	OR = {
+		var:te_io_mt = 8
+		te_io_loosens = yes
+	}
+}
 # Its trade law allows tariffs. Scope: country.
 te_io_has_tariffs = {
 	OR = {
@@ -411,6 +419,63 @@ te_io_walks_in = {
 		AND = {
 			scope:te_io_o.var:te_io_u_1 = 5
 			scope:te_io_o.var:te_io_f = scope:te_io_mover
+		}
+		te_io_founder_pledged = { C = te_io_subj }
+	}
+}
+# The founder brings in alone, and has promised its vote for a seat for scope:$C$: a
+# treaty can stand in for its invitation.
+te_io_founder_pledged = {
+	scope:te_io_o.var:te_io_u_1 = 5
+	scope:te_io_o.var:te_io_f ?= { te_io_pledged = { C = $C$ } }
+}
+# The country is bound to vote for scope:$C$ when that one asks for a seat (the article
+# te_support_for_entry). te_io_pg marks whoever ever signed one, so the rest cost no look at
+# their treaties. Scope: country.
+te_io_pledged = {
+	has_variable = te_io_pg
+	save_temporary_scope_as = te_io_tg
+	any_scope_treaty = {
+		binds = scope:$C$
+		any_scope_article = {
+			has_type = te_support_for_entry
+			source_country = scope:te_io_tg
+		}
+	}
+}
+# The country has a vote in some organization that scope:$C$ is outside and may sit in: what a
+# promise of support can be about. Scope: country.
+te_io_can_support = {
+	save_temporary_scope_as = te_io_tg
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			has_variable = te_io_u_9
+			save_temporary_scope_as = te_io_o
+			is_target_in_variable_list = { name = te_io_m target = scope:te_io_tg }
+			NOT = { te_io_sits_under = { C = te_io_tg } }
+			NOT = { is_target_in_variable_list = { name = te_io_m target = scope:$C$ } }
+			scope:$C$ = { te_io_may_sit = yes }
+		}
+	}
+}
+# The country in scope wants into one that scope:$C$ sits in. Scope: country.
+te_io_wants_beside = {
+	save_temporary_scope_as = te_io_c
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			has_variable = te_io_u_9
+			save_temporary_scope_as = te_io_o
+			is_target_in_variable_list = { name = te_io_m target = scope:$C$ }
+			NOT = { is_target_in_variable_list = { name = te_io_m target = scope:te_io_c } }
+			scope:te_io_c = {
+				te_io_may_sit = yes
+				te_io_fits = yes
+				te_io_stance >= te_io_join_at
+			}
 		}
 	}
 }
@@ -839,6 +904,94 @@ te_io_waits = {
 		NOT = { is_target_in_variable_list = { name = te_io_vn target = scope:$C$ } }
 	}
 	NOT = { te_io_sits_under = { C = $C$ } }
+}
+
+# The country may ask scope:$C$ for its vote: the motion it is after (te_io_aq) is before an
+# organization both have a vote in, and that one hasn't voted. Scope: country.
+te_io_ask_open = {
+	te_io_on = yes
+	save_temporary_scope_as = te_io_ta
+	NOT = { this = scope:$C$ }
+	var:te_io_aq ?= {
+		has_tag = te_io_org
+		is_target_in_variable_list = { name = te_io_m target = scope:te_io_ta }
+		NOT = { te_io_sits_under = { C = te_io_ta } }
+		te_io_waits = { C = $C$ }
+	}
+}
+# Nobody has asked it yet in this vote. Scope: the asker.
+te_io_ask_fresh = {
+	NOT = {
+		var:te_io_aq ?= {
+			has_variable_list = te_io_kd
+			is_target_in_variable_list = { name = te_io_kd target = scope:$C$ }
+		}
+	}
+}
+# An AI country cares enough about the motion to owe scope:target_country for its vote, which
+# it wouldn't get anyway. A player's mind can't be read. Scope: the asker.
+te_io_ask_worth_yes = {
+	te_io_ask_scopes = yes
+	te_io_opinion >= 40
+	scope:target_country = {
+		save_temporary_scope_as = te_io_c
+		OR = {
+			is_player = yes
+			te_io_opinion < te_io_lean_at
+		}
+	}
+}
+te_io_ask_worth_no = {
+	te_io_ask_scopes = yes
+	te_io_opinion <= -40
+	scope:target_country = {
+		save_temporary_scope_as = te_io_c
+		OR = {
+			is_player = yes
+			te_io_opinion > te_io_lean_against
+		}
+	}
+}
+te_io_ask_scopes = {
+	save_temporary_scope_as = te_io_c
+	var:te_io_aq ?= {
+		save_temporary_scope_as = te_io_o
+		var:te_io_mt > 0
+		var:te_io_mw ?= {
+			is_country_alive = yes
+			save_temporary_scope_as = te_io_subj
+		}
+	}
+}
+
+# ---- the members' embargo ----------------------------------------------------
+# The country keeps up the embargo of scope:te_io_o (te_io_joint_start). Scope: country.
+te_io_in_joint = {
+	save_temporary_scope_as = te_io_tj
+	scope:te_io_o = {
+		has_variable_list = te_io_je
+		is_target_in_variable_list = { name = te_io_je target = scope:te_io_tj }
+	}
+}
+# One for trade or defense can lay one. Scope: organization.
+te_io_joint_kind = {
+	OR = {
+		te_io_does = { K = 1 }
+		te_io_does = { K = 2 }
+	}
+}
+# The country has a trade deal with scope:te_io_subj that an embargo can't stand beside.
+te_io_joint_deals = {
+	OR = {
+		has_treaty_trade_privilege_with = { TARGET = scope:te_io_subj }
+		has_treaty_foreign_investment_rights_with = { TARGET = scope:te_io_subj }
+	}
+}
+# The country could keep up an embargo on scope:te_io_c: the engine allows the pact, and
+# relations are Poor or worse, which the pact asks to stand.
+te_io_joint_stands = {
+	"relations(scope:te_io_c)" <= relations_threshold:poor
+	can_create_diplomatic_pact = { target = scope:te_io_c type = embargo }
 }
 
 # Scope: organization.

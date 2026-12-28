@@ -1005,6 +1005,14 @@ te_io_motion_t = {
 		localization_key = te_io_motion_6
 	}
 	text = {
+		trigger = { var:te_io_mt = 7 }
+		localization_key = te_io_motion_7
+	}
+	text = {
+		trigger = { var:te_io_mt = 8 }
+		localization_key = te_io_motion_8
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_motion_0
 	}
@@ -1552,6 +1560,10 @@ te_io_lean_3_t = {
 		localization_key = te_io_lean_ties_expel
 	}
 	text = {
+		trigger = { var:te_io_lm = 7 }
+		localization_key = te_io_lean_ties_embargo
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_lean_ties_act
 	}
@@ -1568,6 +1580,10 @@ te_io_lean_4_t = {
 		localization_key = te_io_lean_cost_admit
 	}
 	text = {
+		trigger = { var:te_io_lm = 7 }
+		localization_key = te_io_lean_cost_embargo
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_lean_cost_charter
 	}
@@ -1582,6 +1598,10 @@ te_io_lean_5_t = {
 	text = {
 		trigger = { var:te_io_lm = 1 }
 		localization_key = te_io_lean_base_admit
+	}
+	text = {
+		trigger = { var:te_io_lm = 8 }
+		localization_key = te_io_lean_base_lift
 	}
 	text = {
 		trigger = { always = yes }
@@ -1858,7 +1878,50 @@ te_io_ev_what = {
 		localization_key = te_io_ev_what_6
 	}
 	text = {
+		trigger = { var:te_io_ev_mt ?= 7 }
+		localization_key = te_io_ev_what_7
+	}
+	text = {
+		trigger = { var:te_io_ev_mt ?= 8 }
+		localization_key = te_io_ev_what_8
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_ev_what_0
+	}
+}
+
+# The motion a country can ask others about (te_io_ask_about), named by its own variables: no text
+# reaches the organization by name. Each key reads ROOT, the asker, in the action and in the window alike.
+te_io_ask_what = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_aqm ?= 1 }
+		localization_key = te_io_ask_what_1
+	}
+	text = {
+		trigger = { var:te_io_aqm ?= 4 }
+		localization_key = te_io_ask_what_4
+	}
+	text = {
+		trigger = { var:te_io_aqm ?= 5 }
+		localization_key = te_io_ask_what_5
+	}
+	text = {
+		trigger = { var:te_io_aqm ?= 6 }
+		localization_key = te_io_ask_what_6
+	}
+	text = {
+		trigger = { var:te_io_aqm ?= 7 }
+		localization_key = te_io_ask_what_7
+	}
+	text = {
+		trigger = { var:te_io_aqm ?= 8 }
+		localization_key = te_io_ask_what_8
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ask_what_0
 	}
 }

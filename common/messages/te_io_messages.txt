@@ -64,3 +64,11 @@ te_io_msg_against = {
 	notification_type = feed
 	color = bad
 }
+
+# One has laid an embargo on us, with every member that voted for it.
+te_io_msg_embargo = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

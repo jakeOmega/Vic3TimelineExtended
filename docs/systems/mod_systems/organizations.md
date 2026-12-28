@@ -159,11 +159,11 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-One motion at a time (`te_io_motion`): admit, expel, act against, change a rule. One vote a member unless rule 3 says otherwise. AI members vote by
+One motion at a time (`te_io_motion`): admit, expel, act against, change a rule, embargo a country, lift that embargo. One vote a member unless rule 3 says otherwise. AI members vote by
 `te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
 the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
 the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
-against carries it, or two for each one against to expel, act against or change a rule, unless rules 1 and
+against carries it, or two for each one against to expel, act against, embargo or change a rule, unless rules 1 and
 2 say otherwise (`te_io_needed`). The next
 motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses.
 
@@ -182,6 +182,37 @@ that some member has as a rival or is at war with (`te_io_threat`). For five yea
 its attacks 30 points more readily and it has -5 maneuvers a point of strength; a common market takes 10% of its trade
 advantage a point; a council takes 3% of its prestige a point. Every member's relations with it fall by 15, so a member
 on good terms with it has a reason to vote against. One target at a time.
+
+**A joint embargo** (`te_io_joint_start`, motion 7; owner, 2026-12-28) is for trade and defense organizations (`te_io_joint_kind`),
+against the same targets. Each member that voted for it loses 30 relations with the target (`te_io_joint_relations`) and lays the
+engine's own embargo pact on it, if one can stand then: relations Poor or worse, no trade privilege or investment rights between
+them (`te_io_joint_stands`). Who voted against stays out and loses 10 relations with each that takes part.
+
+- **What it costs.** The pact's price can't read membership, so half of it is taken off the member's seat instead: `te_io_price_due` is
+  `te_io_price` less `te_io_joint_cover` (50, or 100 for a great power, by the engine's rank multiples; `JointEmbargoTest` holds
+  them together).
+- **Whose pact it is.** `te_io_je` lists the members whose embargo is the organization's. One that a member laid for itself is
+  never listed, paid for or lifted.
+- **Dropping out** (`te_io_joint_month`): a listed member whose pact is gone, other than by war, loses 10 relations with each that
+  keeps it up. A member that leaves or is put out has its pact lifted.
+- **Lifting it** is motion 8, always by a majority. The AI's wish to lift grows by half a point a month (`te_io_op_base`), after
+  about two years for most and more for a rival, and an AI member moves it (`te_io_ai_lift`).
+
+## Votes Promised and Asked For
+
+Two ways to gather votes outside the window (owner, 2026-12-28):
+
+- **Support for Entry** (`te_support_for_entry`, `130_support_for_entry.txt`): a directed treaty article, 50 influence paid by the country
+  that wants the seat. The member's vote is cast for it as a motion to admit it opens, a player's too (`te_io_pledges_cast`), and a promise
+  signed during the vote counts within the month. Where only the founder brings countries in, the founder's promise opens the door
+  (`te_io_founder_pledged`). An AI member that may propose puts up the country it promised (`te_io_ai_keep_promise`). It ends once
+  the country sits everywhere the member could vote for it. `te_io_pg` marks who has ever promised, so `te_io_pledged` reads no
+  treaties for anyone else.
+- **Ask for a Vote For** and **Against** (`te_io_ask_vote_for_action`, `te_io_ask_vote_against_action`): diplomatic actions toward a fellow member that
+  hasn't voted. If it agrees it votes at once and the asker owes it an obligation (`te_io_ask_struck`). Nobody is asked twice in one
+  vote (`te_io_kd`), and nobody who is already owed one by the asker. The action is about the organization in `te_io_aq`, which a country
+  gets when a motion opens and the player also by looking at a page. The page's rows have the same two buttons for AI members
+  (`te_io_ask_sgui`); they ask `would_accept_diplomatic_action`, so both give one answer.
 
 ## A Member Is Attacked
 
@@ -238,7 +269,7 @@ The global `te_io_store` is a container listing every organization; an organizat
 the one record of its members. `te_io_month` drops members that died or lost their own foreign policy
 (`te_io_can_act`: the UN's test, but a government the UN doesn't recognize may sit here), settles votes, lets
 the AI act and has each member's modifiers put right, one set again only when its size changes (`te_io_v_*` now, `te_io_a_*`
-applied). `add_modifier` reads its multiplier against ROOT, a script value too, and a pulse has none: so `te_io_refresh`
+applied). A seat's price is `te_io_price_due`. `add_modifier` reads its multiplier against ROOT, a script value too, and a pulse has none: so `te_io_refresh`
 runs in `te_io_events.4`, a hidden event of the country's own.
 
 - **A founder that is no more** is followed by the member with the most prestige; a former empire's organization is then

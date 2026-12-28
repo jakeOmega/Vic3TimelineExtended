@@ -6,7 +6,7 @@
 # te_io_o, the organization shown or the founding page's draft, and op, which
 # button. Every block tests `exists = scope:op` before it reads op (#2735).
 
-# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 and 6 are no more. The effect
+# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 and 6 are no more, 7 lift the embargo. The effect
 # asks again what it needs, since two players may press at once.
 te_io_act_sgui = {
 	scope = country
@@ -20,6 +20,11 @@ te_io_act_sgui = {
 		trigger_if = {
 			limit = { scope:op = 3 }
 			te_io_outsider = yes
+		}
+		trigger_else_if = {
+			limit = { scope:op = 7 }
+			te_io_is_member = yes
+			scope:te_io_o = { has_variable = te_io_jt }
 		}
 		trigger_else_if = {
 			limit = { scope:op >= 4 }
@@ -60,7 +65,10 @@ te_io_act_sgui = {
 			}
 			custom_tooltip = {
 				text = te_io_need_door
-				scope:te_io_o.var:te_io_u_1 <= 4
+				OR = {
+					scope:te_io_o.var:te_io_u_1 <= 4
+					te_io_founder_pledged = { C = te_io_c }
+				}
 			}
 			te_io_btn_influence = yes
 			te_io_btn_idle = yes
@@ -113,6 +121,14 @@ te_io_act_sgui = {
 					limit = { scope:op = 3 }
 					te_io_ask_in = yes
 				}
+				else_if = {
+					limit = {
+						scope:op = 7
+						scope:te_io_o.var:te_io_jt ?= { is_country_alive = yes }
+					}
+					scope:te_io_o.var:te_io_jt = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
+					te_io_motion = { M = 8 }
+				}
 			}
 			root = { te_io_window = yes }
 		}
@@ -121,7 +137,7 @@ te_io_act_sgui = {
 
 # A row's button, about the country of te_io_rw, the row, in the organization the
 # row was drawn for (its te_io_ro). op: 1 propose to admit, 2 propose to expel, 3
-# propose to act against.
+# propose to act against, 4 propose to embargo together.
 te_io_row_sgui = {
 	scope = country
 	saved_scopes = { op te_io_c te_io_rw }
@@ -131,6 +147,11 @@ te_io_row_sgui = {
 		exists = scope:te_io_rw
 		scope:te_io_rw.var:te_io_ro ?= {
 			is_target_in_variable_list = { name = te_io_m target = scope:te_io_c }
+			# Only a common market or a common defense lays an embargo.
+			trigger_if = {
+				limit = { scope:op ?= 4 }
+				te_io_joint_kind = yes
+			}
 		}
 	}
 
@@ -188,6 +209,13 @@ te_io_row_sgui = {
 				scope:te_io_rw.var:te_io_ro ?= { var:te_io_am <= 0 }
 			}
 		}
+		trigger_else_if = {
+			limit = { scope:op = 4 }
+			custom_tooltip = {
+				text = te_io_need_no_joint
+				scope:te_io_rw.var:te_io_ro ?= { NOT = { has_variable = te_io_jt } }
+			}
+		}
 		trigger_else = {
 			custom_tooltip = {
 				text = te_io_need_other
@@ -222,9 +250,80 @@ te_io_row_sgui = {
 					limit = { scope:op = 3 }
 					te_io_motion = { M = 5 }
 				}
+				else_if = {
+					limit = { scope:op = 4 }
+					te_io_motion = { M = 7 }
+				}
 				else = {
 					te_io_motion = { M = 4 }
 				}
+			}
+			root = { te_io_window = yes }
+		}
+	}
+}
+
+# Asks the member of te_io_rw, the row, for its vote on the motion of the page. te_io_side: 1 for,
+# 2 against. An AI member answers at once as the diplomatic action's own accept_score says; a
+# player is asked by the action itself, whose request a scripted button can't send.
+te_io_ask_sgui = {
+	scope = country
+	saved_scopes = { te_io_side te_io_rw }
+
+	is_shown = {
+		exists = scope:te_io_rw
+		scope:te_io_rw.var:te_io_rx ?= { save_temporary_scope_as = te_io_rt }
+		te_io_ask_open = { C = te_io_rt }
+		var:te_io_aq ?= scope:te_io_rw.var:te_io_ro
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_side
+		exists = scope:te_io_rw
+		scope:te_io_rw.var:te_io_rx ?= { save_temporary_scope_as = te_io_rt }
+		custom_tooltip = {
+			text = te_io_ask_fresh_tt
+			te_io_ask_fresh = { C = te_io_rt }
+		}
+		custom_tooltip = {
+			text = te_io_ask_no_debt_tt
+			NOT = { owes_obligation_to = scope:te_io_rt }
+		}
+		custom_tooltip = {
+			text = te_io_ask_ai_tt
+			scope:te_io_rt = { is_player = no }
+		}
+		custom_tooltip = {
+			text = te_io_ask_agrees_tt
+			trigger_if = {
+				limit = { scope:te_io_side = 1 }
+				scope:te_io_rt = {
+					would_accept_diplomatic_action = { actor = ROOT type = te_io_ask_vote_for_action } # REVIEWED 2026-12-28: `actor` is the trigger's documented key (engine triggers.log), as in un_lobby_effects.txt
+				}
+			}
+			trigger_else = {
+				scope:te_io_rt = {
+					would_accept_diplomatic_action = { actor = ROOT type = te_io_ask_vote_against_action } # REVIEWED 2026-12-28: `actor` is the trigger's documented key (engine triggers.log), as in un_lobby_effects.txt
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_side
+				exists = scope:te_io_rw
+			}
+			scope:te_io_rw.var:te_io_rx = { save_scope_as = target_country }
+			if = {
+				limit = { scope:te_io_side = 1 }
+				te_io_ask_struck = { L = te_io_vy N = te_io_y }
+			}
+			else = {
+				te_io_ask_struck = { L = te_io_vn N = te_io_x }
 			}
 			root = { te_io_window = yes }
 		}
