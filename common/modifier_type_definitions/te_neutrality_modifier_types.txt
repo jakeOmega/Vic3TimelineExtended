@@ -1,0 +1,7 @@
+﻿# The mark of a country bound by Neutrality (common/treaty_articles/131_neutrality.txt).
+# Script only: te_neutral_country reads it (common/scripted_triggers/te_neutrality_triggers.txt).
+country_te_neutral_bool = {
+	color = neutral
+	boolean = yes
+	script_only = yes
+}

@@ -1,0 +1,20 @@
+﻿# Neutrality has come into force (common/treaty_articles/131_neutrality.txt): the country gives up its
+# seats in organizations for defense, which only a war can ask of it (te_neutral_unallied), so nobody holds it against it. Its alliances and defensive pacts end by
+# their own requirement (132_vanilla_requirements.txt). Scope: the neutral country.
+te_neutral_leave_defense = {
+	if = {
+		limit = { te_neutral_in_defense = yes }
+		save_scope_as = te_io_c
+		# Not while the list is gone through: leaving rebuilds it.
+		every_in_list = {
+			variable = te_io_in
+			limit = { te_io_does = { K = 1 } }
+			add_to_temporary_list = te_ne_left
+		}
+		every_in_list = {
+			list = te_ne_left
+			save_scope_as = te_io_o
+			te_io_seat_empty = yes
+		}
+	}
+}

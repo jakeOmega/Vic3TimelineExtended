@@ -111,7 +111,9 @@ class SwitchTest(unittest.TestCase):
                 if "te_io_" in text:
                     calls |= {(path.name, x) for x in re.findall(r"\b(te_io_\w+) = yes", re.sub(r"#[^\n]*", "", text))}
         self.assertEqual({c for c in calls if c[0] != "te_nation_generated_effects.txt"},
-                         {("130_support_for_entry.txt", "te_io_on"),
+                         {("130_support_for_entry.txt", "te_io_on"), ("133_members_deals.txt", "te_io_on"),
+                          ("te_members_deals_triggers.txt", "te_io_on"),
+                          ("te_neutrality_effects.txt", "te_io_seat_empty"),
                           ("te_civil_war_on_actions.txt", "te_io_repair_after_civil_war"),
                           ("te_journal_map_picks_generated.txt", "te_io_on"),
                           ("te_journal_map_sguis.txt", "te_io_on"),
@@ -278,11 +280,11 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(re.findall(r"^te_io_\w+ = \{", SGUIS, re.M)))
 
 
-RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3}
+RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3}
 # What each choice adds to an organization's strength, in percent; those of 4 and 5 for defense, of 12
 # for trade and of 13 for consultation alone.
 STRENGTH = {(4, 2): -25, (4, 3): -50, (5, 1): -25, (5, 2): 10, (5, 3): 25, (5, 4): 50, (6, 2): 25, (6, 3): 25, (6, 4): 50,
-            (7, 1): -25, (7, 3): 25, (10, 3): 25, (11, 2): 50, (11, 3): 100, (12, 2): 25, (12, 3): 50, (13, 2): 25, (13, 3): 50}
+            (7, 1): -25, (7, 3): 25, (10, 3): 25, (11, 2): 50, (11, 3): 100, (12, 2): 25, (12, 3): 50, (13, 2): 25, (13, 3): 50, (14, 2): 25, (14, 3): 50}
 
 
 class PurposesTest(unittest.TestCase):
@@ -377,7 +379,7 @@ class NamesTest(unittest.TestCase):
 
 
 class RulesTest(unittest.TestCase):
-    """The thirteen rules of an organization, te_io_u_1 to te_io_u_13."""
+    """The fourteen rules of an organization, te_io_u_1 to te_io_u_14."""
 
     def test_every_option_is_named_and_told(self):
         for n, count in RULES.items():

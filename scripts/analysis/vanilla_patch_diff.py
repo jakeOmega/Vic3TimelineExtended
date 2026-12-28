@@ -594,6 +594,9 @@ def inject_field_kind(group, field, value, vanilla_values=(), directive=None):
         return APPENDED, "another entry beside vanilla's"
     if group == "ideologies" and field.startswith("lawgroup_"):
         return APPENDED, "a second block beside vanilla's: both apply"
+    if (group, field) == ("treaty_articles", "requirement_to_maintain"):
+        # An article takes any number of them (vanilla's treaty_articles.md); unread in game for an INJECT.
+        return APPENDED, "another requirement beside vanilla's: all are asked"
     if (group, field) in _MERGED_FIELDS:
         return MERGED, _MERGED_FIELDS[(group, field)]
     is_block, keys = _field_keys(value)

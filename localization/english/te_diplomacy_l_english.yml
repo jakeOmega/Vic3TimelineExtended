@@ -165,6 +165,7 @@
  te_io_ask_vote_for_action_proposal_notification_name:0 "Asked for Our Vote"
  te_jmap_tt_reach_bombers_subject_next:0 "#b [THIS.GetState.GetName]#!\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!."
  te_jmap_tt_reach_bombers_subject_region:0 "#b [THIS.GetState.GetName]#!\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
+ te_neutral_no_pact_tt:0 "Neither country has promised $te_neutrality$ to a third one"
  te_px_arms_action_pact_desc:0 "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName]."
  te_px_offer_action_proposal_accepted_desc:0 "[TARGET_COUNTRY.GetName] has accepted our arms."
  te_px_offer_action_proposal_accepted_name:0 "Arms Accepted"

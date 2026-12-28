@@ -120,6 +120,7 @@ armed forces.
 | Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a battalion limit, from a tenth of its army to all of it. After a year's grace, an army over the limit adds infamy every month of peace, 1 a month at twice the limit and at most 1.5, until infamy reaches 50; downsize barracks to comply. A stricter limit costs more infamy as a war goal. |
 | Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
+| Neutrality | International Relations | Yes | The conceding country can't be in an alliance, a defense organization or a defensive pact with anyone but the country it promised. By agreement it must leave its alliances first; a war can end them for it. Anyone can still guarantee its independence. It costs the other side 100 influence, and breaking it early 5 to 20 infamy. |
 | Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. |
 | Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
@@ -758,6 +759,7 @@ described below.
 | When members are called | Any attack, one that demands land or independence, or once home soil is occupied |
 | Staying out of a call | Free, or a loss of relations, then of prestige, then a vote on expelling the member |
 | Attacking a member | Nothing, the seat, infamy, or both |
+| Embargoing a member | Nothing, a vote on expelling it, or the seat |
 | Leaving | Free, or a loss of relations, then infamy too |
 | Who proposes | Any member, or the one with the most prestige |
 | Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
@@ -775,6 +777,7 @@ it adds or takes away.
 | Shared authority | | 25 authority +50%, 50 authority +100% |
 | Leaving | Free −25% | Infamy too +25% |
 | Attacking a member | | The seat or infamy +25%, both +50% |
+| Embargoing a member | | A vote +25%, the seat +50% |
 | Other memberships | Allowed, for defense −25% | None alike +25% |
 | Staying out of a call | Free −25% | 25 relations +10%, prestige too +25%, a vote too +50% |
 | When members are called | Land or independence −25%, home soil −50% | |
@@ -839,6 +842,16 @@ majority can lift it, and AI members tire of it over the years.
 defense loses 5 relations with it, unless the rules set another price. You
 aren't asked to fight your own ally, bloc partner or subject, or a country you
 have a truce with.
+
+Members can also sign cheaper treaties with each other, under names of their own.
+They work like the ordinary ones, and end if either country leaves.
+
+| Between members | Works like | Influence | Organization for |
+|---|---|---|---|
+| Most Favored Nation | Trade Privileges | 25, not 50 | Trade |
+| Freedom of Establishment | Investment Rights, with no interest needed in the region | 10, not 25 | Trade |
+| Status of Forces Agreement | Military Access | 10, not 25 | Defense |
+| Stationed Forces | Guarantee Independence, between countries of the same rank too | 10, not 50 | Defense |
 
 Fellow members count elsewhere too. They lean toward each other's proposals at
 the [United Nations](10-united-nations.md). Members of a defense organization can sign

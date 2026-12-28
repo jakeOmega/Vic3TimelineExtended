@@ -1,0 +1,283 @@
+﻿# =================================================================
+# TREATY ARTICLE: te_neutrality (treaties.md)
+# The source stays out of alliances, defensive pacts and organizations for defense while the
+# article stands. A defensive pact with the country it was promised to is allowed, and so is a
+# guarantee of its independence, by anyone. Unlike Renunciation of War it may still start
+# diplomatic plays.
+# Historical: Belgium in the Treaty of London (1839), Austria in 1955, and Finland's
+# treaty with the Soviet Union (1948), a pact with the country it was neutral toward.
+#
+# The marker is read by te_neutral_country. 132_vanilla_requirements.txt holds what it does to
+# vanilla's alliance and defensive pact, te_io_unbound what it does to organizations.
+# =================================================================
+te_neutrality = {  # REVIEWED 2026-12-28 (involvement): a restriction, like te_renunciation_of_war and vanilla's law commitment, which build none
+	# Borrowed until its own is rendered (icon_prompts.py).
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/non_colonization_agreement_treaties.dds"
+	kind = directed
+	cost = 100
+
+	relations_progress_per_day = 0.25
+	relations_improvement_max = 20
+
+	flags = {
+		show_in_lens
+		can_be_enforced
+		can_be_renegotiated
+		giftable
+	}
+
+	usage_limit = once_per_side
+
+	mutual_exclusions = {
+		alliance
+	}
+
+	maintenance_paid_by = target_country
+
+	unlocked_by_technologies = {
+		international_relations
+	}
+
+	source_modifier = {
+		country_te_neutral_bool = yes
+	}
+
+	visible = {
+		always = yes
+	}
+
+	# ROOT is the source. A subject follows its overlord, so it has no neutrality to promise.
+	possible = {
+		has_diplomatic_relevance = scope:other_country
+		NOT = { is_country_type = decentralized }
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+		}
+		is_subject = no
+	}
+
+	# By agreement it first leaves its alliances, at their own price. A war ends them for it: a war goal
+	# asks possible, not this.
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = te_neutrality }
+		}
+		custom_tooltip = {
+			text = te_neutrality_unallied_tt
+			scope:source_country = { te_neutral_unallied = { WITH = target_country } }
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_neutrality_tt
+		hidden_effect = {
+			scope:article_options ?= {
+				source_country = { te_neutral_leave_defense = yes }
+			}
+		}
+	}
+
+	# Broken inside the binding period by the country that made the promise:
+	# vanilla's law commitment's price (20_law_commitment.txt), 10 relations and
+	# 2 infamy a year left, 10 to 50 and 5 to 20.
+	on_break = {
+		if = {
+			limit = { scope:withdrawing_country = scope:article_options.source_country }
+			scope:withdrawing_country = {
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = {
+						add = -10
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = -10
+						min = -50
+					}
+				}
+				change_infamy = {
+					value = {
+						add = 2
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = 20
+						min = 5
+					}
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = { military_defense }
+		article_ai_usage = { request }
+
+		evaluation_chance = {
+			# Root-only proposal frequency; partner preferences belong in acceptance.
+			value = 0
+			if = {
+				limit = {
+					country_rank >= rank_value:minor_power
+				}
+				add = 0.05
+			}
+			if = {
+				limit = {
+					country_rank >= rank_value:major_power
+				}
+				add = 0.05
+			}
+		}
+
+		# Asked for in a treaty, or pressed as a war goal, only of a country that stands
+		# with a rival of the demander's, or might.
+		proposal_weight = { value = te_neutrality_ai_demand_weight }
+		wargoal_score_multiplier = { value = te_neutrality_ai_demand_weight }
+
+		inherent_accept_score = {
+			value = 0
+
+			# Source (gives up its allies)
+			if = {
+				limit = {
+					scope:source_country = this
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -30
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RANK"
+					if = {
+						limit = { country_rank >= rank_value:great_power }
+						value = -100
+					}
+					else_if = {
+						limit = { country_rank >= rank_value:major_power }
+						value = -40
+					}
+					else_if = {
+						limit = { country_rank <= rank_value:insignificant_power }
+						value = 10
+					}
+				}
+				add = {
+					desc = "AI_CORDIAL_RELATIONS"
+					value = "relations(scope:target_country)"
+					multiply = 0.4
+					round = yes
+				}
+				# A friend's guarantee, or its army, does what an ally would.
+				if = {
+					limit = {
+						OR = {
+							has_treaty_defensive_pact_with = { TARGET = scope:target_country }
+							has_treaty_guarantee_independence_with = { TARGET = scope:target_country }
+						}
+					}
+					add = {
+						desc = "te_neutrality_ai_protected"
+						value = 20
+					}
+				}
+				# Someone else threatens it, and it may need help.
+				if = {
+					limit = {
+						any_rivaling_country = {
+							NOT = { this = scope:target_country }
+							country_rank >= root.country_rank
+						}
+					}
+					add = {
+						desc = "te_neutrality_ai_threatened"
+						value = -40
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_attitude = { who = scope:target_country attitude = domineering }
+							has_attitude = { who = scope:target_country attitude = belligerent }
+							has_attitude = { who = scope:target_country attitude = antagonistic }
+						}
+					}
+					add = {
+						desc = "AI_HOSTILE_ATTITUDE"
+						value = -50
+					}
+				}
+			}
+			# Target (keeps the source out of its rivals' hands)
+			else = {
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -10
+				}
+				if = {
+					limit = { te_neutrality_worth_asking = yes }
+					add = {
+						desc = "te_neutrality_ai_courted"
+						value = 35
+					}
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the conceding source is bound, as in vanilla's law commitment.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+
+	# Renunciation of War's price, a little less infamy: it keeps the right to start plays.
+	wargoal = {
+		execution_priority = 80
+		contestion_type = control_target_country_capital
+
+		maneuvers = {
+			value = 0
+
+			add = {
+				desc = "MANEUVERS_BASE_VALUE"
+				value = 2.5
+			}
+
+			scope:target_country = {
+				multiply = {
+					desc = "MANEUVERS_TARGET_COUNTRY_POPULATION_FACTOR"
+					value = total_population
+					divide = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_FACTOR
+					multiply = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER
+					max = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER_MAX_TOTAL
+				}
+			}
+		}
+
+		infamy = {
+			value = 0
+
+			add = {
+				desc = "INFAMY_BASE_VALUE"
+				value = 10
+			}
+			scope:target_country = {
+				multiply = {
+					value = gdp
+					divide = 10000000
+					add = 1
+					max = 2.5
+				}
+			}
+		}
+	}
+}

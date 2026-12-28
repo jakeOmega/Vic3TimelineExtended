@@ -662,7 +662,7 @@ te_pa_fv_tw_free = {
 # country, and reading one through the unset link logs an error (vanilla's treaty_articles.md).
 te_pa_fv_mk_article = {
 	OR = {
-		has_type = trade_privilege
+		te_md_is_trade_privilege = yes
 		has_type = treaty_port
 		AND = {
 			has_type = no_tariffs

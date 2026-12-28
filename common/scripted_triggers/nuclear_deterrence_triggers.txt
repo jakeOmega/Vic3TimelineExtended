@@ -2583,7 +2583,7 @@ nd_proliferation_guarantee_candidate = {
 						has_type = alliance
 						has_type = defensive_pact
 						AND = {
-							has_type = guarantee_independence
+							te_md_is_guarantee = yes
 							source_country = scope:nd_pg_guarantor
 							target_country = scope:nd_pg_beneficiary
 						}

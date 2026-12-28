@@ -352,6 +352,17 @@ treaty_name_city_renunciation_pact = {
 	}
 }
 
+treaty_name_city_state_treaty = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_neutrality
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
 ### Diplomatic Aid and Influence Treaties
 
 treaty_name_cooperation_and_development_accord = {

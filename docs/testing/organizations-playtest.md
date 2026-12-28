@@ -91,3 +91,9 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     can press Apply where only the founder invites. In an observer game, how many of these treaties the AI signs a decade.
 22. Ask for a Vote (2026-12-28): the reasons add up in the diplomatic action and are named, and the row's button is shut for a member that would
     refuse there. The obligation is owed by you to it, not the other way round.
+23. Neutrality (2026-12-28): a neutral country is refused an alliance and a defensive pact with a third country, with the reason shown. Forced
+    on an allied country in a war, its alliances are gone within a week or so and nobody is charged for it.
+24. Most Favored Nation (2026-12-28) beside standing Trade Privileges: the first can't be signed in a second treaty, and the ordinary ones end if
+    both ever stand. One that leaves the organization loses the members' version and the rest of the treaty stays.
+25. Stationed Forces (2026-12-28): the country they stand in can call the one that sent them when a play opens against it, as with a guarantee.
+26. Embargoing a Member (2026-12-28): with Expulsion Vote, a member's embargo on another opens one vote and no second while it stands.

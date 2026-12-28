@@ -265,7 +265,7 @@ te_cred_apply_rescue = {
 					NOT = {
 						any_scope_treaty = {
 							any_scope_article = {
-								has_type = foreign_investment_rights
+								te_md_is_investment_rights = yes
 								source_country = root
 								target_country = scope:te_cc_creditor
 							}

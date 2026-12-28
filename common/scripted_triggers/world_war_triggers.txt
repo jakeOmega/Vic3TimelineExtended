@@ -626,7 +626,7 @@ ww_is_in_sphere_of = {
 					has_type = alliance
 					has_type = defensive_pact
 					AND = {
-						has_type = guarantee_independence
+						te_md_is_guarantee = yes
 						source_country = $COUNTRY$
 					}
 				}

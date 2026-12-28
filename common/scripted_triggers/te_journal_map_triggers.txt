@@ -270,7 +270,7 @@ te_jmap_nuke_guaranteed = {
 		save_temporary_scope_as = te_jmap_guaranteed_scope
 		any_scope_treaty = {
 			any_scope_article = {
-				has_type = guarantee_independence
+				te_md_is_guarantee = yes
 				source_country = scope:te_jmap_viewer_scope
 				target_country = scope:te_jmap_guaranteed_scope
 			}

@@ -1070,6 +1070,9 @@ class InjectFieldsTest(unittest.TestCase):
         self.assertEqual(kind("company_types", "building_types", "{ a b }")[0], vpd.APPENDED)
         self.assertEqual(kind("terrain", "textures", "{ { weight = 1 } }")[0], vpd.APPENDED)
         self.assertEqual(kind("laws", "possible", "{ }")[0], vpd.REPLACED)
+        # An article takes any number of requirements, and one of each trigger.
+        self.assertEqual(kind("treaty_articles", "requirement_to_maintain", "{ trigger = { a = yes } }")[0], vpd.APPENDED)
+        self.assertEqual(kind("treaty_articles", "can_ratify", "{ a = yes }")[0], vpd.REPLACED)
         # A flat line of a static modifier sums; elsewhere a number is a plain field.
         self.assertEqual(kind("static_modifiers", "x_add", "-0.5")[0], vpd.SUMMED)
         self.assertEqual(kind("static_modifiers", "x_add", ".5")[0], vpd.SUMMED)

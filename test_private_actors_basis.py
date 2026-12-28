@@ -308,7 +308,7 @@ class BasesTest(unittest.TestCase):
         self.assertIn("te_pa_cn_rights_via_overlord = { HOST = $HOST$ HOME = $HOME$ }", held)
         own = block(self.triggers, "te_pa_cn_rights_own")
         for needed in ("$HOST$ = {", "any_scope_treaty = {", "any_scope_article = {",
-                       "has_type = foreign_investment_rights", "source_country = $HOST$",
+                       "te_md_is_investment_rights = yes", "source_country = $HOST$",
                        "target_country = $HOME$"):
             self.assertIn(needed, own)
         # the price's own read is the same helper
@@ -321,7 +321,7 @@ class BasesTest(unittest.TestCase):
         counts as the host's own; never where the overlord is the home (that is basis 1, a subject of the home)."""
         via = block(self.triggers, "te_pa_cn_rights_via_overlord")
         for needed in ("$HOST$ = {", "is_subject = yes", "top_overlord ?= {", "NOT = { this = $HOME$ }",
-                       "any_scope_treaty = {", "has_type = foreign_investment_rights",
+                       "any_scope_treaty = {", "te_md_is_investment_rights = yes",
                        "source_country = $HOST$.top_overlord", "target_country = $HOME$"):
             self.assertIn(needed, via)
         # every reader of "the home holds rights in this host" goes through te_pa_cn_rights_held: the basis (and so
@@ -330,7 +330,7 @@ class BasesTest(unittest.TestCase):
         self.assertIn("te_pa_cn_b_treaty = yes", block(self.triggers, "te_pa_cn_basis_any"))
         rights_triggers = text("common/scripted_triggers/te_pa_rights_triggers.txt")
         self.assertIn("te_pa_cn_b_treaty = yes", block(rights_triggers, "te_pa_cc_home_invests"))
-        uses = re.findall(r"has_type = foreign_investment_rights", self.triggers)
+        uses = re.findall(r"te_md_is_investment_rights = yes", self.triggers)
         self.assertEqual(len(uses), 2, "only te_pa_cn_rights_own and te_pa_cn_rights_via_overlord read the article")
 
     def test_the_bloc_basis_reads_every_tier_and_rank(self):

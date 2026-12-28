@@ -4519,13 +4519,13 @@ class TestProliferationAlertAnswers(unittest.TestCase):
                      "relations_threshold:poor",
                      "has_type = alliance",
                      "has_type = defensive_pact",
-                     "has_type = guarantee_independence",
+                     "te_md_is_guarantee = yes",
                      "is_in_same_power_bloc = scope:nd_pg_beneficiary",
                      "nd_bp_can_treaty_guarantee = { GUARANTOR = scope:nd_pg_guarantor STATE = scope:nd_pg_beneficiary }"):
             self.assertIn(line, body)
         # The article's own ties: a Guarantee Independence counts only from
         # the guarantor to the beneficiary, and a bloc only if there is one.
-        gi = body[body.index("has_type = guarantee_independence"):]
+        gi = body[body.index("te_md_is_guarantee = yes"):]
         self.assertIn("source_country = scope:nd_pg_guarantor", gi)
         self.assertIn("target_country = scope:nd_pg_beneficiary", gi)
         self.assertIn("is_in_power_bloc = yes", body)
