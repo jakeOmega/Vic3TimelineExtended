@@ -265,6 +265,8 @@ the highest) played the fixes of December 27 and 28. 276 self-checks OK; the one
 - **Script errors** not in game F: 6,384 lines from `un_ladder_effects.txt`, all on December 13, 1958 (`remove_modifier` of modifiers nobody has); 222 from `ch_specialty_variant_triggers.txt:321` (`has_law_or_variant` given a
   variant). `read_census.py` keeps the last of two countries with one tag, so rebels can hide the country they left.
 
+For the next long game, against M: Britain's stability bar (19 from 1950, no jump when its citizenship law changes, 0 about 1957), Corsica still French in 1961, and `late_start_no_old_kings`.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
