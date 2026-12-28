@@ -453,7 +453,7 @@ te_px_demand_met_notice = {
 
 te_px_offer_taken_notice = {
 	type = country
-	texture = "gfx/interface/icons/notification_icons/unused.dds"
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = feed
 	color = good
 }

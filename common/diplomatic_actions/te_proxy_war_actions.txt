@@ -182,6 +182,7 @@ te_px_arms_action = {
 	}
 	requires_approval = no
 	is_hostile = no
+	show_in_lens = no
 	should_notify_third_parties = yes
 
 	selectable = {
