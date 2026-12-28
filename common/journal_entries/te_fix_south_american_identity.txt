@@ -1,0 +1,688 @@
+﻿# VANILLA FIX: a South American country with no national culture of its own
+# stays out of "The ... Nation" and "A New National Identity"
+# (docs/vanilla/vanilla_known_bugs.md, "Vanilla bugs the mod fixes"). Remove
+# this file once vanilla shows the first entry only to the countries it has a
+# culture for: test_vanilla_south_american_identity_fix.py fails then, and when
+# vanilla changes either entry.
+#
+# Vanilla opens the first entry to any South American country with a
+# Spanish-speaking primary culture but Gran Colombia, Peru-Bolivia, the Andean
+# Federation and La Plata. Its effects and events know eleven republics by tag.
+# Any other country runs the chain to its end with nothing to change: a Brazil
+# that formed the South American Union took "Genesis of the  culture" to every
+# neighbor, all three names blank, and no culture had changed (owner's game,
+# October 1956). A republic that forms the Union during the second entry
+# would end it at once, since no homeland test names the Union (read from the
+# script, not seen).
+#
+# te_has_south_american_identity (formable_gating_triggers.txt) lists the
+# countries vanilla handles. Everything else is vanilla 1.15.3's
+# 02_south_american_national_identity.txt, copied from the installed game; the
+# lines marked MOD are the only additions.
+#
+# This file's name sorts before te_late_start_retired_entries.txt on purpose:
+# the 1946 companion replaces the first entry too, and the later file wins.
+
+REPLACE:je_south_american_national_identity_emergence = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_internal_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		is_in_geographic_region = geographic_region_south_america
+		any_primary_culture = {
+			NOR = {
+				cu:central_american = this
+				cu:caribeno = this
+			}
+			has_discrimination_trait = language_hispanophone
+		}
+		hidden_trigger = {
+			NOT = { has_variable = completed_culture_genesis }
+		}
+		hidden_trigger = {
+			NOR = {
+				c:GCO ?= this
+				c:PBC ?= this
+				c:FND ?= this
+				c:PLT ?= this
+			}
+		}
+		hidden_trigger = { te_has_south_american_identity = yes } # MOD
+		is_revolutionary = no
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+		hidden_trigger = {
+			NOT = { has_variable = completed_culture_genesis }
+		}
+	}
+
+	immediate = {
+		set_national_identity_vars = yes
+		set_variable = { name = national_identity_progress_var value = 0 }
+		calculate_national_identity_progress = yes
+		if = {
+			limit = {
+				c:ARG ?= this
+			}
+			cu:platinean = {
+				save_scope_as = old_national_culture
+			}
+			cu:argentine = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:PEU ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:peruvian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:NPU ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:peruvian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:SPU ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:peruvian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:BOL ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:bolivian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:ECU ?= this
+			}
+			cu:north_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:ecuadorian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:CHL ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:chilean = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:VNZ ?= this
+			}
+			cu:north_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:venezuelan = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:URU ?= this
+			}
+			cu:platinean = {
+				save_scope_as = old_national_culture
+			}
+			cu:uruguayan = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:PRG ?= this
+			}
+			cu:platinean = {
+				save_scope_as = old_national_culture
+			}
+			cu:paraguayan = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:CLM ?= this
+			}
+			cu:north_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:colombian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		trigger_event = { id = culture_south_america.4 popup = yes }
+	}
+
+	on_weekly_pulse = {
+		effect = {
+			calculate_national_identity_progress = yes
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			add_national_identity_progress = yes
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			scope:journal_entry = {
+				is_goal_complete = yes
+			}
+		}
+		effect = {
+			clear_national_identity_vars = yes
+			trigger_event = {
+				id = culture_south_america.1 popup = yes
+			}
+			show_as_tooltip = {
+				if = {
+					limit = {
+						c:ARG ?= this
+					}
+					add_primary_culture = cu:argentine
+					remove_primary_culture = cu:platinean
+					if = {
+						limit = {
+							cu:argentine ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:argentine
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							c:PEU ?= this
+							c:NPU ?= this
+							c:SPU ?= this
+						}
+					}
+					add_primary_culture = cu:peruvian
+					remove_primary_culture = cu:south_andean
+					if = {
+						limit = {
+							cu:peruvian ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:peruvian
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						c:BOL ?= this
+					}
+					add_primary_culture = cu:bolivian
+					remove_primary_culture = cu:south_andean
+					if = {
+						limit = {
+							cu:bolivian ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:bolivian
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						c:ECU ?= this
+					}
+					add_primary_culture = cu:ecuadorian
+					remove_primary_culture = cu:north_andean
+					if = {
+						limit = {
+							cu:ecuadorian ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:ecuadorian
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						c:CHL ?= this
+					}
+					add_primary_culture = cu:chilean
+					remove_primary_culture = cu:south_andean
+					if = {
+						limit = {
+							cu:chilean ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:chilean
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						c:VNZ ?= this
+					}
+					add_primary_culture = cu:venezuelan
+					remove_primary_culture = cu:north_andean
+					if = {
+						limit = {
+							cu:venezuelan ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:venezuelan
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						c:URU ?= this
+					}
+					add_primary_culture = cu:uruguayan
+					remove_primary_culture = cu:platinean
+					if = {
+						limit = {
+							cu:uruguayan ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:uruguayan
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						c:PRG ?= this
+					}
+					add_primary_culture = cu:paraguayan
+					remove_primary_culture = cu:platinean
+					if = {
+						limit = {
+							cu:paraguayan ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:paraguayan
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+				if = {
+					limit = {
+						c:CLM ?= this
+					}
+					add_primary_culture = cu:colombian
+					remove_primary_culture = cu:north_andean
+					if = {
+						limit = {
+							cu:colombian ?= {
+								culture_national_awakening_occurred = no
+							}
+						}
+						start_national_awakening = {
+							culture =  cu:colombian
+							months = 120
+							state_region = capital.state_region
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				set_variable = completed_culture_genesis
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = completed_pan_national_project_tt
+				OR = {
+					c:GCO ?= this
+					c:FND ?= this
+					c:PBC ?= this
+					c:PLT ?= this
+				}
+			}
+		}
+		effect = {
+			hidden_effect = {
+				set_variable = completed_culture_genesis
+			}
+			je_south_american_national_identity_emergence_cleanup = yes
+		}
+	}
+
+	# MOD: this whole outcome
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = { te_has_south_american_identity = yes }
+		}
+		effect = {
+			hidden_effect = {
+				clear_national_identity_vars = yes
+				je_south_american_national_identity_emergence_cleanup = yes
+			}
+		}
+	}
+
+	current_value = {
+		if = {
+			limit = {
+				has_variable = national_identity_progress_var
+			}
+			value = root.var:national_identity_progress_var
+		}
+	}
+
+	goal_add_value = {
+		add = 100
+	}
+
+	weight = 100
+
+	progressbar = yes
+
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+
+REPLACE:je_south_american_national_identity = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_internal_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	# Now activated by event
+
+	modifiers_while_active = {
+		modifier_assimilation_nnc
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				c:ARG ?= this
+			}
+			cu:platinean = {
+				save_scope_as = old_national_culture
+			}
+			cu:argentine = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:PEU ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:peruvian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:NPU ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:peruvian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:SPU ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:peruvian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:BOL ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:bolivian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:ECU ?= this
+			}
+			cu:north_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:ecuadorian = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:CHL ?= this
+			}
+			cu:south_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:chilean = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:VNZ ?= this
+			}
+			cu:north_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:venezuelan = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:URU ?= this
+			}
+			cu:platinean = {
+				save_scope_as = old_national_culture
+			}
+			cu:uruguayan = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:PRG ?= this
+			}
+			cu:platinean = {
+				save_scope_as = old_national_culture
+			}
+			cu:paraguayan = {
+				save_scope_as = new_national_culture
+			}
+		}
+		if = {
+			limit = {
+				c:CLM ?= this
+			}
+			cu:north_andean = {
+				save_scope_as = old_national_culture
+			}
+			cu:colombian = {
+				save_scope_as = new_national_culture
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			hidden_trigger = { te_has_south_american_identity = yes } # MOD
+			is_at_war = no
+			custom_tooltip = {
+				text = no_old_culture_homelands_left_tt
+				NOR = {
+					trigger_if = {
+						limit = {
+							OR = {
+								c:ARG ?= this
+								c:URU ?= this
+								c:PRG ?= this
+							}
+						}
+						any_scope_state = {
+							state_region = {
+								is_homeland = cu:platinean
+							}
+						}
+					}
+					trigger_if = {
+						limit = {
+							OR = {
+								c:PEU ?= this
+								c:NPU ?= this
+								c:SPU ?= this
+								c:BOL ?= this
+								c:CHL ?= this
+							}
+						}
+						any_scope_state = {
+							state_region = {
+								is_homeland = cu:south_andean
+							}
+						}
+					}
+					trigger_if = {
+						limit = {
+							OR = {
+								c:ECU ?= this
+								c:VNZ ?= this
+								c:CLM ?= this
+							}
+						}
+						any_scope_state = {
+							state_region = {
+								is_homeland = cu:north_andean
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			trigger_event = {
+				id = culture_south_america.3
+			}
+			add_loyalists = {
+				value = large_radicals
+				culture = scope:new_national_culture
+			}
+		}
+	}
+
+	# MOD: this whole outcome
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = { te_has_south_american_identity = yes }
+		}
+	}
+
+	scripted_button = je_south_american_national_identity_integrate_a_state
+
+	weight = 100
+
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
