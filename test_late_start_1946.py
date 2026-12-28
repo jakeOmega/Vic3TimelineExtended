@@ -506,6 +506,22 @@ class EconomyTest(unittest.TestCase):
             self.assertGreaterEqual(built[place], int(row["levels"]), place)
             self.assertLessEqual(set(self.build.tags(row["sources"])), keys, place)
 
+    def test_rubber_grows_where_it_did_in_1946(self):
+        """data/rubber.csv: every plantation is one of its rows, and Malaya has about half of them."""
+        built = Counter()
+        for state, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                if "building_rubber_plantation" in part:
+                    built[owner, state] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        rows = {(r["tag"], r["state"]): r for r in self.build.read_table(MOD / "data" / "rubber.csv")}
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "rubber.csv")}
+        self.assertEqual(set(), {k for r in rows.values() for k in self.build.tags(r["sources"])} - keys)
+        self.assertEqual(set(rows), set(built))
+        real = sum(float(r["kilotonnes"]) for r in rows.values())
+        for place, row in rows.items():
+            self.assertAlmostEqual(float(row["kilotonnes"]) / real, built[place] / sum(built.values()), delta=0.03, msg=place)
+        self.assertGreater(built["GBR", "MALAYA"], 0.4 * sum(built.values()))
+
     def test_real_output_is_sourced_and_adds_up(self):
         rows = self.build.read_table(MOD / "data" / "real_output.csv")
         keys = [r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "real_output.csv")]

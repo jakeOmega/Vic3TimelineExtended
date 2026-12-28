@@ -449,6 +449,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   write them out again.
 - **Armies.** Barracks full, on the best training method each country knows, and no army disbanded in the first month.
 - **Journal.** Any entry about the 19th century that still shows. Retire it in `te_late_start_retired_entries.txt`.
+- **Flags.** Spain red, yellow and red; China red with the white sun in a blue corner; the four German zones in blue, white and
+  red stripes. If Spain and China are still wrong but the German zones are right, the engine takes no `INJECT:` in
+  `common/flag_definitions/`, and vanilla's file has to be replaced whole (unread, 2026-12-28).
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
 - **A refusal asked again.** Refuse a South Korean state (`te_ecw.45`) or stay in Palestine (`te_late_start.5`): the same
   question should come once more, two years later, with its second text, and never a third time.
