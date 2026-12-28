@@ -2334,7 +2334,7 @@ types te_organizations_types
 		fixedgridbox = {
 			addcolumn = 340
 			addrow = 28
-			maxhorizontalslots = 4
+			datamodel_wrap = 4
 			flipdirection = yes
 			datamodel = "[GetPlayer.MakeScope.GetList('te_io_eb')]"
 
@@ -3160,7 +3160,7 @@ types te_organizations_types
 					fixedgridbox = {
 						addcolumn = 708
 						addrow = 34
-						maxhorizontalslots = 2
+						datamodel_wrap = 2
 						flipdirection = yes
 						max_update_rate = 10
 						datamodel = "[GetPlayer.MakeScope.GetList('te_io_dc')]"

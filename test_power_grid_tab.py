@@ -192,7 +192,7 @@ class WidthTest(_Budget, unittest.TestCase):
         row = card[card.rindex("flowcontainer = {", 0, card.index('"te_grid_card_countries"')):]
         gap = int(re.search(r"spacing = (\d+)", row).group(1))
         slot = int(re.search(r"addcolumn = (\d+)", row).group(1))
-        slots = int(re.search(r"maxhorizontalslots = (\d+)", row).group(1))
+        slots = int(re.search(r"datamodel_wrap = (\d+)", row).group(1))
         self.assertLessEqual(countries[0] + gap + slot * slots, 480)
 
     def test_grid_card_generation(self):

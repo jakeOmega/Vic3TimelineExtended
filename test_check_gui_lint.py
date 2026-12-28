@@ -787,5 +787,17 @@ class PromoteAsArgumentTest(unittest.TestCase):
         self.assertEqual(hits, [])
 
 
+class WrappingGridTest(unittest.TestCase):
+    """A grid with maxhorizontalslots draws its first line and drops the rest (gui_modding_guide.md gotcha 51)."""
+
+    def test_a_grid_wraps_its_list_or_cuts_it_to_one_line(self):
+        for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gui", "**", "te_*.gui"), recursive=True)):
+            with open(path, encoding="utf-8-sig") as f:
+                lines = f.read().split("\n")
+            for i, line in enumerate(lines):
+                if line.strip().startswith("maxhorizontalslots"):
+                    self.assertIn("DataModelFirst(", "\n".join(lines[i - 4:i + 5]), f"{path}:{i + 1}: use datamodel_wrap")
+
+
 if __name__ == "__main__":
     unittest.main()
