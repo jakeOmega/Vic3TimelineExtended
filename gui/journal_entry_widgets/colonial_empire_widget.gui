@@ -3860,6 +3860,11 @@ types colonial_empire_widget_types
 			}
 			colonial_empire_note = {
 				parentanchor = hcenter
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('decol_wave_disp_running'), '(CFixedPoint)0' )]"
+				text = "je_colonial_empire_readout_collapse_goes_on"
+			}
+			colonial_empire_note = {
+				parentanchor = hcenter
 				visible = "[LessThan_CFixedPoint( Country.MakeScope.ScriptValue('ce_power_status'), '(CFixedPoint)6' )]"
 				text = "je_colonial_empire_readout_none"
 			}

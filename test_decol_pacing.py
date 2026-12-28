@@ -1,9 +1,8 @@
 """The pace of decolonization (proposal "Decolonization 1", 2026-12-19).
 
-Planned Full Decolonization releases in stages, a collapse frees the territories under most pressure (its wave's
-declarations offer no Fight), a severely unaccepted territory may declare during the lockout, and an entry with no
-territory left doesn't fall. scripts/analysis/decol_pacing_sim.py models the cycle from the script's own figures; its
-target is about 40 to 50 years for fifteen territories with no single day freeing more than a few.
+Planned Full Decolonization releases in stages, a collapse frees the three territories under most pressure (their
+declarations offer no Fight) and then one at a time while stability would still fall (2026-12-28), a severely unaccepted territory may declare during the lockout, and an entry with no
+territory left doesn't fall. scripts/analysis/decol_pacing_sim.py models the cycle from the script's own figures.
 """
 
 import importlib.util
@@ -50,12 +49,13 @@ class TestPacingModel(unittest.TestCase):
     def setUpClass(cls):
         cls.sim = _load_sim()
 
-    def test_fifteen_territories_take_forty_to_fifty_years(self):
+    def test_fifteen_territories_of_a_pressed_empire_take_about_two_decades(self):
+        """Its stability always falls, so its collapse runs to the end; 40 to 50 years until 2026-12-28."""
         p = self.sim.Params.from_script()
         s = self.sim.summarize(p, territories=15, pressured=9, runs=300)
         self.assertEqual(s["all_freed"], 300)
-        self.assertGreaterEqual(s["median_years"], 40)
-        self.assertLessEqual(s["median_years"], 50)
+        self.assertGreaterEqual(s["median_years"], 15)
+        self.assertLessEqual(s["median_years"], 25)
 
     def test_no_day_frees_more_than_a_few(self):
         p = self.sim.Params.from_script()
@@ -69,7 +69,7 @@ class TestPacingModel(unittest.TestCase):
         self.assertGreaterEqual(s["max_freed_one_day"], 10)
 
     def _kept(self, territories, pressured, share, **kw):
-        p = self.sim.Params.from_script(share=share, **kw)
+        p = self.sim.Params.from_script(share=share, programmes=0.5, **kw)
         return self.sim.summarize(p, territories=territories, pressured=pressured, runs=100)["kept"]
 
     def test_the_first_country_is_usually_secure_and_a_weak_one_is_not(self):
@@ -117,6 +117,54 @@ class TestPacingScript(unittest.TestCase):
             body = event[i:_close(event, i)]
             self.assertIn("decol_wave_left", body, option)
 
+    def test_a_collapse_goes_on_while_stability_would_fall(self):
+        effects = _read("common/scripted_effects/decolonization_war_effects.txt")
+        step = " ".join(_block(effects, r"^decol_wave_step\s*=\s*\{").split())
+        more = step[step.index("limit = { has_variable = decol_wave_more }"):]
+        self.assertLess(more.index("remove_variable = decol_wave_left"), more.index("decolonization_events.70"))
+        self.assertIn("NOT = { has_journal_entry = je_colonial_empire } var:decol_wave_drift < 0 "
+                      "any_scope_state = { decol_wave_candidate = yes }", more)
+        self.assertIn("name = decol_wave_wait days = decol_wave_more_days", more)
+        self.assertNotIn("is_ai", step)
+        pulse = " ".join(_read("common/on_actions/extra_on_actions.txt").split())
+        at = pulse.index("limit = { has_variable = decol_wave_more }")
+        for gate in ("NOT = { has_variable = decol_wave_wait }", "NOT = { has_variable = decol_wave_unanswered }",
+                     "colonial_empire_no_offer_pending = yes", "NOT = { colonial_in_own_civil_war = yes }",
+                     "trigger_event = { id = decolonization_events.77 }"):
+            self.assertIn(gate, pulse[at:at + 700])
+        end = _block(effects, r"^decol_wave_end\s*=\s*\{")
+        for name in set(re.findall(r"decol_wave_(?:left|more|wait|drift|unanswered)\b", step)):
+            self.assertIn("remove_variable = " + name, end)
+
+    def test_a_release_in_the_wave_does_not_stop_it(self):
+        """Conceding gives +1 stability a month for months: read as the empire's own, the first release would end
+        the collapse. In the wave none is given, and one left from before is taken out of the figure."""
+        wave = " ".join(_block(_read("common/script_values/decol_pacing_values.txt"),
+                               r"^decol_wave_drift_now\s*=\s*\{").split())
+        modifiers = _read("common/static_modifiers/extra_modifiers.txt")
+        for name, sign in (("positive", 1), ("negative", -1)):
+            m = re.search(r"country_colonial_stability_drift_add = (-?[\d.]+)",
+                          _block(modifiers, rf"^colonial_stability_{name}_event\s*=\s*\{{"))
+            self.assertEqual(float(m[1]), sign)
+            self.assertIn(f"has_modifier = colonial_stability_{name}_event }} add = {-sign}", wave)
+        files = {"decol_iw_choice_concede": "decolonization_war_effects", "decol_iw_choice_negotiate":
+                 "decolonization_war_effects", "decol_home_rule": "decolonization",
+                 "decol_chosen_release_rewards": "decolonization"}
+        for effect, rel in files.items():
+            body = " ".join(_block(_read(f"common/scripted_effects/{rel}.txt"), rf"^{effect}\s*=\s*\{{").split())
+            self.assertEqual(body.count("name = colonial_stability_positive_event"),
+                             body.count("limit = { decol_wave_running = no } add_modifier = { name = "
+                                        "colonial_stability_positive_event"), effect)
+
+    def test_the_model_of_a_collapse_that_stops(self):
+        p = self.sim_params(share=0.6)
+        self.assertTrue(p.wave_goes_on(17))
+        self.assertFalse(p.wave_goes_on(0))
+
+    @staticmethod
+    def sim_params(**kw):
+        return _load_sim().Params.from_script(other=0.65, programmes=0.5, **kw)
+
     def test_wave_size(self):
         self.assertIn("value = decol_wave_size",
                       _block(_read("common/scripted_effects/decolonization_war_effects.txt"), r"^decol_wave_start\s*=\s*\{"))
@@ -145,9 +193,7 @@ class TestPacingScript(unittest.TestCase):
                 cond, add = m[1], int(m[2])
                 if "colonial_high_acceptance_count" in cond:
                     continue
-                if "NOT = { country_rank >= rank_value:great_power }" in cond:
-                    total += 0 if gp else add
-                elif "country_rank >= rank_value:great_power" in cond:
+                if "country_rank >= rank_value:great_power" in cond:
                     total += add if gp else 0
                 else:
                     total += add  # both pressures held

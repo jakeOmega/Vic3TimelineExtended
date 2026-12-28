@@ -278,7 +278,7 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **The empires' shape from 1946.** A long game of the 1946 start to 1958 or later: the `colonial_empire_d_*` variables and the bar in the saves, and the release dates. | The American bar climbs and its territories stay. Britain's, France's, the Dutch and the Belgian bar are near 20 by the early 1950s and fall on from 1956. Britain, a great power, collapses about 1959 and frees three territories. An empire below great-power rank takes Planned Full Decolonization under 40, as before this change. | The American bar falls: read which term is under -1. An empire frees none by 1960: read its bar. |
+| **The empires' shape from 1946.** A long game of the 1946 start to 1958 or later: the `colonial_empire_d_*` variables and the bar in the saves, and the release dates. | The American bar climbs and its territories stay. Britain's, France's, the Dutch and the Belgian bar are near 20 by the early 1950s and fall on from 1956. They collapse about 1958 to 1959, and each then frees a territory every three months: `TE_INFO decol_wave` logs each step past the third with the monthly change that decides it. | The American bar falls: read which term is under -1 (Colonial Crisis, a year after any release elsewhere, takes 1). A collapse stops after three: the `TE_INFO decol_wave` line's drift is 0 or more; if no line, the monthly step never ran. |
 
 ### Self-checks
 

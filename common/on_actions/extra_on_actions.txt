@@ -2478,6 +2478,24 @@ decolonization_events_on_action = {
 			}
 			decol_planned_step = yes
 		}
+		# A collapse past its first three territories (decol_wave_step): the
+		# monthly change that decides whether it goes on, then, once the wait is
+		# over and the last declaration answered, the next step. Not during a
+		# civil war of our own, which can make home land read as a colony (#1735).
+		if = {
+			limit = { has_variable = decol_wave_more }
+			set_variable = { name = decol_wave_drift value = decol_wave_drift_now }
+			if = {
+				limit = {
+					NOT = { has_variable = decol_wave_wait }
+					NOT = { has_variable = decol_wave_unanswered }
+					colonial_empire_no_offer_pending = yes
+					NOT = { has_variable = decol_overlord_asked }
+					NOT = { colonial_in_own_civil_war = yes }
+				}
+				trigger_event = { id = decolonization_events.77 }
+			}
+		}
 		# The lockout after a collapse (proposal "Decolonization 1b",
 		# 2026-12-19): no entry runs, so the pool's declaration below (which
 		# needs the entry) cannot fire, and an empire kept its worst territories
@@ -2491,6 +2509,7 @@ decolonization_events_on_action = {
 				has_game_rule = decolonization_enabled
 				has_variable = colonial_empire_collapsed_recently
 				NOT = { has_journal_entry = je_colonial_empire }
+				decol_wave_running = no
 				NOT = { has_variable = decol_iw_next_declaration }
 				colonial_empire_no_offer_pending = yes
 				NOT = { has_variable = decol_overlord_asked }

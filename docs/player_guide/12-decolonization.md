@@ -548,7 +548,7 @@ when your own people are a tenth or more of the territory, its settlers.
 | Let them go | The country forms now, as in Blood in the Colonies' release: Colonial War Weariness, the Armed Forces disapprove, the Intelligentsia approve, five months of +1 stability. |
 | Negotiate the handover | A Round Table release with the declared government as your partner, whatever its acceptance: +1 stability a month for 12 months and friendlier relations. It costs 100 authority, easing over a year. Under Neocolonialism it goes on your economic terms instead. |
 | Home rule | As the Home rule release above: the declared government rules the territory as your protectorate. Not open if you are yourself a subject. |
-| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed, and in a collapse's declarations it is grayed too. |
+| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed, and so it is for the first three declarations of a collapse. |
 
 ### Fighting a war of independence
 
@@ -643,8 +643,19 @@ run, so you can see which one the empire is heading for.
 |---|---|---|
 | The empire holds | The bar stays at 100 for 60 consecutive months | Permanent Colonial Empire Solidified, plus a permanent modifier for your path if one program dominated. Overseas states where everyone is well accepted become homelands. After Quiet Assimilation every overseas state of 75,000 people or more does, whatever its acceptance; after The Iron Fist Holds none do, and you gain 25 infamy. You can never get the entry again. |
 | Federation | You take the Imperial Federation Act or the Civilizing Mission Compact | Imperial Federation from the decision, plus a permanent The Iron Fist (Act) or The Commonwealth Path (Compact). Well-accepted overseas states become homelands. You can never get the entry again. |
-| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, and you can let each go, negotiate or offer home rule, but not fight: a territory that declared or that you won back in the last ten years is passed over. Those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years; after that it starts again within two months if you still hold a colony or colonial subject. During those ten years a territory with severely unaccepted people can still declare independence, at most once every four years. |
+| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, and you can let each go, negotiate or offer home rule, but not fight. Then one more declares every three months for as long as your stability would still be falling, and those you can fight (below). A territory that declared or that you won back in the last ten years is passed over. Those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years; after that it starts again within two months if you still hold a colony or colonial subject. From two years after the last of these declarations, a territory with severely unaccepted people can still declare independence, at most once every four years. |
 | Voluntary end | You no longer hold any colony or colonial subject while the bar is above 0 | A decaying boost to diplomatic reputation; the event's wording depends on whether you freed colonies by choice. There is no ten-year lockout: after a year, the entry starts again within two months of your holding a colony or colonial subject. |
+
+After its first three territories, a collapse stops as soon as you could hold
+what is left. What counts is the monthly change your stability would have
+without the three programs, which end with the entry: your prestige against the
+first country's, laws, interest groups, condemnation, unaccepted people, wars
+and how many colonies you hold for each state at home. Each territory that goes
+eases some of these, so a strong empire keeps a core while a weak one loses
+everything. The Colonial Empire tab shows the figure while territories are
+leaving, and a notice tells you when it stops. Changing a law or ending a war
+can stop it sooner. The releases themselves give no stability during a
+collapse.
 
 Once you hold no territory that a collapse could free, only colonial subjects,
 the bar no longer falls: it can still rise, but it can't reach a collapse that
@@ -761,9 +772,8 @@ already at war with a great power never does.
 
 An AI leans toward Planned Full Decolonization when three great powers condemn
 it or three of its colonies are badly unaccepted, though a great power under that
-pressure would rather release one territory at a time. One that isn't a great power
-leans more strongly, and also when its bar is below 40, but never without one of
-those reasons. No AI plans full decolonization while two of its colonies are
+pressure would rather release one territory at a time. Rank and a low bar alone
+never make it do so. No AI plans full decolonization while two of its colonies are
 well accepted. No AI lets a colony go, by decision or in an event, during a
 civil war of its own while its bar is 40 or more: a civil war is often short,
 and it can cut a state off from the capital long enough to make it look like a

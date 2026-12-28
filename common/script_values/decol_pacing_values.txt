@@ -22,6 +22,54 @@ decol_planned_stage_days = 90
 # Fight: the empire that has just collapsed cannot hold them.
 decol_wave_size = 3
 
+# After those, one more declares every this many days for as long as the
+# empire's stability would still be falling (decol_wave_drift_now), so a
+# collapse ends once the empire could hold what is left (owner, 2026-12-28).
+# From here on Fight is open. The monthly on_action takes the step, so this is
+# a little under three months: every third month (89 days at the shortest).
+decol_wave_more_days = 85
+
+# How long a declaration of the wave holds up the next step while nobody has
+# answered it: longer than its popup, or an overlord's (decol_overlord_answer_days),
+# waits before it takes its default.
+decol_wave_answer_days = 150
+
+# What the stability bar would move by in a month if the entry were running:
+# every term before the monthly limit. The programs ended with the entry, so
+# theirs are 0. The two event modifiers are left out, for they pass in months:
+# a declaration answered in the wave adds none (decol_wave_running), and this
+# takes out one that an event left before the collapse. Walks our states and
+# the great powers: the monthly on_action keeps it in var:decol_wave_drift.
+# SCOPE: country.
+decol_wave_drift_now = {
+	value = colonial_stability_drift_uncapped
+	if = {
+		limit = { has_modifier = colonial_stability_positive_event }
+		add = -1
+	}
+	if = {
+		limit = { has_modifier = colonial_stability_negative_event }
+		add = 1
+	}
+}
+
+# For the Colonial Empire tab: 1 while a collapse goes on past its first
+# territories, and the change that decides whether it does.
+decol_wave_disp_running = {
+	value = 0
+	if = {
+		limit = { has_variable = decol_wave_more }
+		value = 1
+	}
+}
+decol_wave_disp_drift = {
+	value = 0
+	if = {
+		limit = { has_variable = decol_wave_drift }
+		value = var:decol_wave_drift
+	}
+}
+
 # During the ten years after a collapse (colonial_empire_collapsed_recently),
 # with no entry running, a territory whose people are severely unaccepted
 # (decol_iw_can_declare) may still declare, at most once in this many days.
