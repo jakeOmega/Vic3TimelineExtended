@@ -222,7 +222,7 @@ te_nz_can_threaten = {
 }
 
 # Country scope, with scope:te_nz_host: the claimant sits in an international organization beside the host, which an
-# attack on it would cost it (te_io_attacked_fellow). No variable stands for a seat while organizations are off.
+# attack on it may cost it, by the organization's rules (te_io_attacked_fellow). No variable stands for a seat while organizations are off.
 te_nz_shares_seat = {
 	OR = {
 		te_io_sits_with = { TARGET = scope:te_nz_host }

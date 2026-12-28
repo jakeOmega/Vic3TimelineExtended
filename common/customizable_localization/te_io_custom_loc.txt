@@ -1428,6 +1428,30 @@ te_io_why_subjects_t = {
 		localization_key = te_io_motion_0
 	}
 }
+te_io_why_strength_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_strength }
+		localization_key = te_io_why_strength
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_asks_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_asks }
+		localization_key = te_io_why_asks
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
 # The members an embargo stands between the player and (te_io_embargoes). Scope: the player.
 te_io_eb_t = {
 	type = country
@@ -1761,6 +1785,7 @@ te_io_rule_t = {
 		trigger = { var:te_io_mr = 9 var:te_io_mv = 4 }
 		localization_key = te_io_rule_9_4
 	}
+<<<<<<< ours
 	text = {
 		trigger = { var:te_io_mr = 10 var:te_io_mv = 1 }
 		localization_key = te_io_rule_10_1
@@ -1773,6 +1798,57 @@ te_io_rule_t = {
 		trigger = { var:te_io_mr = 10 var:te_io_mv = 3 }
 		localization_key = te_io_rule_10_3
 	}
+||||||| base
+=======
+	text = {
+		trigger = { var:te_io_mr = 10 var:te_io_mv = 1 }
+		localization_key = te_io_rule_10_1
+	}
+	text = {
+		trigger = { var:te_io_mr = 10 var:te_io_mv = 2 }
+		localization_key = te_io_rule_10_2
+	}
+	text = {
+		trigger = { var:te_io_mr = 10 var:te_io_mv = 3 }
+		localization_key = te_io_rule_10_3
+	}
+	text = {
+		trigger = { var:te_io_mr = 11 var:te_io_mv = 1 }
+		localization_key = te_io_rule_11_1
+	}
+	text = {
+		trigger = { var:te_io_mr = 11 var:te_io_mv = 2 }
+		localization_key = te_io_rule_11_2
+	}
+	text = {
+		trigger = { var:te_io_mr = 11 var:te_io_mv = 3 }
+		localization_key = te_io_rule_11_3
+	}
+	text = {
+		trigger = { var:te_io_mr = 12 var:te_io_mv = 1 }
+		localization_key = te_io_rule_12_1
+	}
+	text = {
+		trigger = { var:te_io_mr = 12 var:te_io_mv = 2 }
+		localization_key = te_io_rule_12_2
+	}
+	text = {
+		trigger = { var:te_io_mr = 12 var:te_io_mv = 3 }
+		localization_key = te_io_rule_12_3
+	}
+	text = {
+		trigger = { var:te_io_mr = 13 var:te_io_mv = 1 }
+		localization_key = te_io_rule_13_1
+	}
+	text = {
+		trigger = { var:te_io_mr = 13 var:te_io_mv = 2 }
+		localization_key = te_io_rule_13_2
+	}
+	text = {
+		trigger = { var:te_io_mr = 13 var:te_io_mv = 3 }
+		localization_key = te_io_rule_13_3
+	}
+>>>>>>> theirs
 }
 
 # A motion settled (te_io_record).

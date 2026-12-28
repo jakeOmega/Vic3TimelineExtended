@@ -4741,6 +4741,7 @@ law_ministry_of_culture = {
 
 	modifier = {
 		country_institution_ministry_of_culture_max_investment_add = 2
+		country_ch_institutes_free_add = 1.5
 	}
 
 	ai_enact_weight_modifier = {

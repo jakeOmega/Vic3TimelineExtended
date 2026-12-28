@@ -231,18 +231,32 @@ te_io_kind_open = {
 	}
 }
 
-# The technology the next level of the charter takes. Scope: country, with
-# scope:te_io_o.
-te_io_depth_open = {
-	trigger_if = {
-		limit = { scope:te_io_o.var:te_io_d >= 2 }
-		has_technology_researched = intergovernmental_organizations
+# The technology that sharing authority takes, 25 and 50 (rule 11). Scope: country.
+te_io_share_open = {
+	OR = {
+		has_technology_researched = multilateral_alliances
+		has_technology_researched = international_exchange_standards
 	}
-	trigger_else = {
-		OR = {
-			has_technology_researched = multilateral_alliances
-			has_technology_researched = international_exchange_standards
-		}
+}
+te_io_share_more_open = { has_technology_researched = intergovernmental_organizations }
+# The motion before it, or being weighed, is on a rule that asks something of the members
+# besides their duties: authority, tariffs, peace. Scope: organization.
+te_io_asks = {
+	has_variable = te_io_mr
+	var:te_io_mr >= 11
+	var:te_io_mr <= 13
+}
+# It would leave the organization weaker (te_io_mg, the change in te_io_strength_raw).
+te_io_loosens = {
+	var:te_io_mt = 6
+	has_variable = te_io_mg
+	var:te_io_mg < 0
+}
+# Its trade law allows tariffs. Scope: country.
+te_io_has_tariffs = {
+	OR = {
+		has_law_or_variant = law_type:law_mercantilism
+		has_law_or_variant = law_type:law_protectionism
 	}
 }
 
@@ -457,16 +471,10 @@ te_io_wants_beside = {
 		}
 	}
 }
-# The mover of a change to the charter or the rules is also whom it is about, and votes.
+# The mover of a change to the rules is also whom it is about, and votes.
 # Scope: organization.
 te_io_about_itself = {
-	OR = {
-		AND = {
-			var:te_io_mt >= 2
-			var:te_io_mt <= 3
-		}
-		var:te_io_mt = 6
-	}
+	var:te_io_mt = 6
 }
 
 # scope:te_io_o, a draft, doesn't count the country among the willing. Scope: country.
@@ -607,16 +615,16 @@ te_io_sits_with = {
 		var:te_io_o_con ?= { is_target_in_variable_list = { name = te_io_m target = $TARGET$ } }
 	}
 }
-# They have taken trade or consultation to the charter's third level. Read by
+# They share the most authority (rule 11) in trade or consultation. Read by
 # is_aligned_with_root, the road to a regional union.
 te_io_unites_with = {
 	OR = {
 		var:te_io_o_trd ?= {
-			var:te_io_d >= 3
+			var:te_io_u_11 ?= 3
 			is_target_in_variable_list = { name = te_io_m target = $TARGET$ }
 		}
 		var:te_io_o_con ?= {
-			var:te_io_d >= 3
+			var:te_io_u_11 ?= 3
 			is_target_in_variable_list = { name = te_io_m target = $TARGET$ }
 		}
 	}
@@ -633,7 +641,7 @@ te_io_union_ripe = {
 }
 # Scope: organization.
 te_io_union_whole = {
-	var:te_io_d >= 3
+	var:te_io_u_11 ?= 3
 	te_io_age >= 10
 	save_temporary_scope_as = te_io_to
 	NOT = {
