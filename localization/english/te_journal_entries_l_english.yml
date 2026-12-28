@@ -4399,7 +4399,7 @@
  je_un_led_reason_1113:0 "      #lore proposed abolishing the [concept_un_veto] altogether, after one was cast by#! $je_un_led_subject_country$"
  je_un_led_reason_112:0 "      #lore in response to: $un_events.12.t$#!"
  je_un_led_reason_1121:0 "      #lore defended its overseas development programs against a decolonization resolution#!"
- je_un_led_reason_113:0 "      #lore in response to: $un_events.13.t$#!"
+ je_un_led_reason_113:0 "      #lore in response to a clash of ideologies at the United Nations#!"
  je_un_led_reason_114:0 "      #lore in response to: $un_events.14.t$#!"
  je_un_led_reason_1141:0 "      #lore refused to limit its deterrent under a Nuclear Non-Proliferation Treaty#!"
  je_un_led_reason_115:0 "      #lore in response to: $un_events.15.t$#!"
