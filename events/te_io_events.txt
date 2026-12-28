@@ -9,6 +9,8 @@
 # .4  hidden: puts a country's modifiers right (te_io_refresh), with ROOT the
 #     country, which add_modifier reads its multiplier against
 # .5  hidden: draws the window again after .1, whose tooltip would walk it
+# .6  hidden: the day after an attack, when its demand can be read, asks again which
+#     organizations answer it (te_io_call_again); the monthly pulse does the same later
 # .1 and .2 go to players alone, from te_io_activate and te_io_call
 # (common/scripted_effects/te_io_effects.txt). The AI decides in the effect.
 # ============================================================================
@@ -108,11 +110,23 @@ te_io_events.2 = {
 		name = te_io_events.2.b
 		default_option = yes
 		if = {
-			limit = { scope:te_io_o ?= { var:te_io_d >= 2 } }
+			limit = { scope:te_io_o ?= { te_io_duty >= 4 } }
+			custom_tooltip = te_io_refuse_vote_tt
+		}
+		else_if = {
+			limit = { scope:te_io_o ?= { te_io_duty = 3 } }
 			custom_tooltip = te_io_refuse_bound_tt
 		}
-		else = {
+		else_if = {
+			limit = { scope:te_io_o ?= { te_io_duty = 2 } }
+			custom_tooltip = te_io_refuse_much_tt
+		}
+		else_if = {
+			limit = { scope:te_io_o ?= { te_io_duty = 1 } }
 			custom_tooltip = te_io_refuse_tt
+		}
+		else = {
+			custom_tooltip = te_io_refuse_free_tt
 		}
 		hidden_effect = {
 			if = {
@@ -186,4 +200,13 @@ te_io_events.5 = {
 	hidden = yes
 
 	immediate = { te_io_window = yes }
+}
+
+te_io_events.6 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { has_variable = te_io_pa }
+
+	immediate = { te_io_call_again = yes }
 }

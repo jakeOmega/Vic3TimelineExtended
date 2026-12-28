@@ -719,11 +719,11 @@ first rows: the largest economies, or those that most want in.
 
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
-| Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Better unit defense and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
-| Trade | International Exchange Standards | 75 influence | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
-| Consultation | Multilateral Alliances | 50 influence | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
+| Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Units that train and gain experience faster, and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
+| Trade | International Exchange Standards | 75 influence, and 25 for each charter level past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
+| Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
 
-A great power pays twice the influence. If you belong to several organizations
+A major power pays twice the influence and a great power four times. If you belong to several organizations
 for the same purpose, only the best one's bonus counts, so a second one costs
 influence for nothing.
 
@@ -738,10 +738,31 @@ are much less likely to have it. Two countries can't join the same organization
 while one has an embargo on the other. If the embargo comes later, an AI member
 under it soon leaves.
 
+**Rules.** On the founding page you also pick the rules, which the members can
+later change by a vote. Until you choose otherwise, an organization works as
+described below.
+
+| Rule | You can choose |
+|---|---|
+| Admission | Open to the countries it is for, a majority, two votes for each one against, every member, the founder's invitation, or closed |
+| Big decisions | A majority, two votes for each one against, or every member |
+| Weight of a vote | One each, by rank, by population, by GDP, or only the member with the most prestige |
+| When members are called | Any attack, one that demands land or independence, or once home soil is occupied |
+| Staying out of a call | Free, or a loss of relations, then of prestige, then a vote on expelling the member |
+| Attacking a member | Nothing, the seat, infamy, or both |
+| Leaving | Free, or a loss of relations, then infamy too |
+| Who proposes | Any member, or the one with the most prestige |
+
+Strict rules cost you members. A country with little say under your weighting is
+much less willing to join, and so is one facing a high price for staying out or
+leaving. An organization for your part of the world that answers only once home
+soil is occupied doesn't answer for a member's distant colonies.
+
 **Votes.** One motion stands at a time, for up to three months, and an alert
 tells you when your vote is awaited. Admitting a country and loosening the
 charter need more votes for than against. Deepening the charter, expelling a
-member and acting against a country need two votes for each one against.
+member, acting against a country and changing a rule need two votes for each one
+against.
 
 The other members vote in the motion's last month. Until then the page shows how
 each leans, and hovering a member lists what moves it: relations with the country

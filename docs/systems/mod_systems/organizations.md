@@ -31,17 +31,17 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 
 | Purpose | Founding takes | A seat's influence | Bonus for each point of strength |
 |---|---|---|---|
-| Defense | Multilateral Alliances | 100, and 5 for each member past the third | +2% unit defense, +5 maneuvers; members are asked to stand with one that is attacked |
-| Trade | International Exchange Standards | 75 | +10% trade advantage, +10% trade capacity |
-| Consultation | Multilateral Alliances | 50 | +3% prestige, +5% infamy decay, +10% speed of improving relations; members' relations rise 2 a year, to 50 |
+| Defense | Multilateral Alliances | 100, and 5 for each member past the third | +10% unit experience, +10% training speed, +10 maneuvers; members are asked to stand with one that is attacked |
+| Trade | International Exchange Standards | 75, and 25 for each charter level past the first | +10% trade advantage, +10% trade capacity |
+| Consultation | Multilateral Alliances | 50, and 1 for every 2 members past the tenth, to 75 | +3% prestige, +5% infamy decay, +10% speed of improving relations; members' relations rise 2 a year, to 50 |
 
 - **Strength** (`te_io_power`) is the charter's level, 1 to 3. Trade multiplies it by share / (share + 0.1) of world GDP,
   consultation by members / (members + 6).
 - **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one for defense adds obligations
   and no bonus.
-- **A seat's price** (`te_io_price`) is doubled for a great power, as a treaty article's is. A defensive pact costs one
-  about 200 a partner, so a common defense stays cheaper for its size; the charter's obligations are the rest of the
-  price. That it costs more with each member is a soft cap on its size.
+- **A seat's price** (`te_io_price`) is doubled for a major power and four times for a great one (the owner, 2026-12-28: the
+  top power makes about 12,000 influence in 1953, so 200 was nothing to it). It grows with what makes the seat worth more:
+  members to defend, a deeper common market, a bigger council. That is the soft cap on size.
   Each charter level past the first takes 25 authority (`te_io_mod_charter`).
 - **For whom** (`te_io_fits`): a region, the founder's heritage, its former empire, countries outside any bloc, anyone. A
   sixth, a named list, is for a start date's own (below).
@@ -53,6 +53,35 @@ reaches only the member that owns its market, `state_export_advantage_mult` cove
 loses its members money, because in the game's price formula a shortage raises revenue by less than the goods it
 costs. Private Actors already has cartels. It needs a lever the engine doesn't offer yet; don't bring it back as
 a bonus.
+
+## Rules
+
+The founder picks eight rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
+An organization holds them as `te_io_u_1` to `te_io_u_8`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_8`,
+and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
+gets the defaults, which are what it always did (`te_io_rules_fill`).
+
+| Rule | Choices |
+|---|---|
+| 1 Admission | Open to whom it is for, **majority**, two for each against, every member, the founder invites, closed |
+| 2 Big decisions | Majority, **two for each against**, every member. Loosening is always a majority, so nothing locks a charter |
+| 3 Weight of a vote | **One each**, by rank (4, 3, 2, 1), by population, by GDP (both share out about 100), the member with the most prestige decides |
+| 4 When members are called | **Any attack**, one that demands land or independence, home soil occupied. Defense only |
+| 5 Staying out | Free, relations, prestige too, and a vote on expelling it, **by the charter's level**. Defense only |
+| 6 Attacking a member | Nothing, **the seat**, infamy (5 a charter level), both |
+| 7 Leaving | Free, **10 relations with each member**, 5 infamy too |
+| 8 Who proposes | **Any member**, the one with the most prestige |
+
+- **What a rule does to who wants in** is one part of the stance (`te_io_st_terms`), 0 under the defaults. Weight counts most: a
+  country with next to no say loses 40, one with more than an even share gains up to 10 (`te_io_say`).
+- **Votes for each vote against** are kept as `te_io_mx` with the motion (`te_io_mul_for`): 1, 2 or 1,000 for "every member".
+- **The later calls** (rule 4). A play's demands can't be read the day it opens, so `te_io_events.6` asks again a day later, and
+  the month's pulse after that, while the war lasts. Each organization calls once an attack (`te_io_pc`). Home soil is an
+  incorporated state half held by the attacker (`gm_state_tr_occupied_by`), and in an organization for a region the state has
+  to lie in it: NATO and the Falklands (the owner likes this one).
+- **A vote on expelling** (rule 5) waits in `te_io_q` until no other motion stands. A start's held members aren't queued.
+- The AI founds with the defaults and proposes no change of rule. It votes on one by its relations with whoever moved it,
+  and on rule 3 by what the change does to its own say.
 
 ## Ties to Other Systems
 
@@ -70,11 +99,12 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against. One vote a member. AI members vote by
+One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against, change a rule. One vote a member unless rule 3 says otherwise. AI members vote by
 `te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
 the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
 the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
-against carries it, or two for each one against to deepen the charter, expel or act against (`te_io_needed`). The next
+against carries it, or two for each one against to deepen the charter, expel, act against or change a rule, unless rules 1 and
+2 say otherwise (`te_io_needed`). The next
 motion waits one month after an admission, six after anything else carried, three after a defeat. The second level of the
 charter takes Multilateral Alliances or International Exchange Standards, the third Intergovernmental Organizations, in the
 country that moves it. A motion about a country that is gone, or has left or joined meanwhile, lapses.
@@ -98,7 +128,7 @@ on good terms with it has a reason to vote against. One target at a time.
 ## A Member Is Attacked
 
 `te_io_play_opened` (`on_diplomatic_play_started`) first puts the country that opened the play out of every organization it
-shares with the target (`te_io_attacked_fellow`), so joining a common defense is no way to disarm it. Then every
+shares with the target, unless rule 6 says otherwise (`te_io_attacked_fellow`), so joining a common defense is no way to disarm it. Then every
 other member of the target's organizations for defense is asked, once each, unless it isn't free to answer
 (`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or at war with either of them. The target's own
 ally is asked too, unless its treaty has brought it into the play already: a treaty alone kept America out of a war for
@@ -106,7 +136,7 @@ Estonia (the 2026 start's first game, 2026-12-28). An AI member answers by `te_i
 charter level past the first, 30 more against a country the organization acts against, 25 less for a small country in
 another part of the world. A player is asked by `te_io_events.2`. Who answers joins the play (`add_target_backers`),
 where the attacker sees it and can still back down, or the war if it has begun (`join_war`). Staying out costs 5
-relations at the first level, 25 and `te_io_forsaken` (-10% prestige for five years) above it. When the war starts, members
+relations at the first level, 25 and `te_io_forsaken` (-10% prestige for five years) above it, or what rule 5 says (`te_io_duty`). When the war starts, members
 fighting on the attacker's side lose their seats beside the target too.
 
 Civil wars call nobody. Nor does a play that is no attack (`te_io_play_no_attack`), which puts nobody out either: a
@@ -165,7 +195,7 @@ game opened with four (2026-12-28).
 
 | On the draft | What it does | Without it |
 |---|---|---|
-| `te_io_sp` | A seat takes this much influence from every member, whatever its rank or their number | A defense of 32 takes 245, and 490 from a great power |
+| `te_io_sp` | A seat takes this much influence from every member, whatever its rank or their number | A defense of 32 takes 245, 490 from a major power and 980 from a great one |
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
@@ -195,6 +225,8 @@ te_io_join = yes	# and so on for each member but the founder
 te_io_activate = yes	# last: it writes the founding members down and opens the organization
 ```
 
+- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_8` on it beside the rest, for example
+  `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
 - **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a
   motion that a player moves and the members carry, and a player's own wish. Who leaves and returns is held no more. A
   revolution's winner takes the old government's place in both lists.
@@ -206,6 +238,8 @@ te_io_activate = yes	# last: it writes the founding members down and opens the o
 - The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this.
 
 ## The Window
+
+The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's.
 
 `te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section, the foot of
 the Diplomacy panel's Overview and the alert Vote Open: the list on the left, the chosen organization's page beside it, and

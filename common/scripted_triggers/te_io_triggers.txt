@@ -154,13 +154,37 @@ te_io_pick_open = {
 	}
 }
 
-# A forecast's motion takes two votes for each one against (te_io_needed is the same rule for
-# votes cast). Scope: organization or row.
-te_io_two_thirds = {
+# The member in scope may put motions to scope:te_io_o (rule 8). Scope: country.
+te_io_may_move = {
+	save_temporary_scope_as = te_io_tc
+	trigger_if = {
+		limit = { scope:te_io_o.var:te_io_u_8 = 2 }
+		scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_tc }
+	}
+}
+# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, and
+# its founder's guest is a member.
+te_io_walks_in = {
 	OR = {
-		var:te_io_mt = 0
-		var:te_io_mt = 2
-		var:te_io_mt >= 4
+		AND = {
+			scope:te_io_o.var:te_io_u_1 = 1
+			scope:te_io_subj = { te_io_fits = yes }
+		}
+		AND = {
+			scope:te_io_o.var:te_io_u_1 = 5
+			scope:te_io_o.var:te_io_f = scope:te_io_mover
+		}
+	}
+}
+# The mover of a change to the charter or the rules is also whom it is about, and votes.
+# Scope: organization.
+te_io_about_itself = {
+	OR = {
+		AND = {
+			var:te_io_mt >= 2
+			var:te_io_mt <= 3
+		}
+		var:te_io_mt = 6
 	}
 }
 
@@ -406,6 +430,78 @@ te_io_call_stands = {
 	NOT = { has_war_with = scope:te_io_target }
 	NOT = { has_war_with = scope:te_io_att }
 }
+# The attack is one scope:te_io_o answers (rule 4): any; only one that demands land or
+# independence, by the goals held in the play; or only once the attacker holds half or more
+# of an incorporated state of the target's, in the organization's own part of the world if
+# it is for one. The first is asked as the play opens and never again: a pact joined during a
+# war doesn't bring its members into it. Scope: organization, with te_io_play, te_io_att and
+# te_io_target.
+te_io_covers = {
+	trigger_if = {
+		limit = { var:te_io_u_4 = 1 }
+		NOT = { scope:te_io_target = { has_variable = te_io_late } }
+	}
+	trigger_else_if = {
+		limit = { var:te_io_u_4 = 2 }
+		scope:te_io_att = { te_io_att_takes = yes }
+	}
+	trigger_else = {
+		scope:te_io_target = {
+			any_scope_state = {
+				is_incorporated = yes
+				te_io_state_home = yes
+				gm_state_tr_occupied_by = { WHO = scope:te_io_att }
+			}
+		}
+	}
+}
+# It has not called them over this attack yet. Scope: organization.
+te_io_uncalled = {
+	save_temporary_scope_as = te_io_to
+	trigger_if = {
+		limit = { scope:te_io_target = { has_variable_list = te_io_pc } }
+		NOT = {
+			scope:te_io_target = {
+				is_target_in_variable_list = { name = te_io_pc target = scope:te_io_to }
+			}
+		}
+	}
+}
+# Scope: state, with scope:te_io_o.
+te_io_state_home = {
+	trigger_if = {
+		limit = { scope:te_io_o.var:te_io_b = 1 }
+		te_io_state_region = scope:te_io_o.var:te_io_rg
+	}
+}
+# The attacker demands land of scope:te_io_target, or its independence. Held by the test
+# to the goals the UN's mandate counts as such. Scope: country.
+te_io_att_takes = {
+	OR = {
+		te_io_att_holds = { TYPE = annex_country }
+		te_io_att_holds = { TYPE = conquer_state }
+		te_io_att_holds = { TYPE = return_state }
+		te_io_att_holds = { TYPE = take_treaty_port }
+		te_io_att_holds = { TYPE = te_seize_strait }
+		te_io_att_holds = { TYPE = liberate_country }
+		te_io_att_holds = { TYPE = secession }
+		te_io_att_holds = { TYPE = unification }
+		te_io_att_holds = { TYPE = te_reunify_country }
+		te_io_att_holds = { TYPE = make_protectorate }
+		te_io_att_holds = { TYPE = make_tributary }
+		te_io_att_holds = { TYPE = make_dominion }
+		te_io_att_holds = { TYPE = make_personal_union }
+		te_io_att_holds = { TYPE = make_crown_land }
+		te_io_att_holds = { TYPE = make_chartered_company }
+		te_io_att_holds = { TYPE = release_as_subject }
+	}
+}
+te_io_att_holds = {
+	OR = {
+		play_participant_has_war_goal_of_type_against = { type = $TYPE$ target = scope:te_io_target }
+		war_participant_has_war_goal_of_type_against = { type = $TYPE$ target = scope:te_io_target }
+	}
+}
 # The member in scope can be asked to stand with scope:te_io_target against
 # scope:te_io_att. Not one that is bound to the attacker, whose answer would be no
 # fault of its own; nor a great power in the World War's opening play, which sorts them
@@ -416,6 +512,7 @@ te_io_callable = {
 	save_temporary_scope_as = te_io_tc
 	is_subject = no
 	NOT = { this = scope:te_io_target }
+	NOT = { this = scope:te_io_att }
 	# Committed, that is: a neighbor still undecided in the play is one to ask.
 	NOT = { is_diplomatic_play_participant_with = scope:te_io_target }
 	# Nor one fighting either of them already, as te_io_call_stands has it for a player.
@@ -429,6 +526,8 @@ te_io_callable = {
 			any_in_list = {
 				variable = te_io_all
 				var:te_io_k = 1
+				# The one that calls may have rules that keep an attacker in it.
+				NOT = { this = scope:te_io_o }
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_att }
 			}
@@ -516,6 +615,12 @@ te_io_btn_idle = {
 	custom_tooltip = {
 		text = te_io_need_idle
 		scope:te_io_o = { te_io_idle = yes }
+	}
+}
+te_io_btn_may_move = {
+	custom_tooltip = {
+		text = te_io_need_proposer
+		te_io_may_move = yes
 	}
 }
 te_io_btn_influence = {

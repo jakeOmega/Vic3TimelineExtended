@@ -19,6 +19,13 @@ te_io_msg_carried = {
 	notification_type = feed
 	color = neutral
 }
+
+te_io_msg_joined = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
 te_io_msg_failed = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"

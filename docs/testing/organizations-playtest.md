@@ -65,3 +65,9 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
    said, and the motion settles at the third month even if you voted at once. After six motions the page keeps five, and
    nothing in `error.log` names a `te_io_past` container.
 10. The founding page: a country left out stays out when the month turns, and isn't a member once it is founded.
+11. Rules a founder picks (2026-12-28): the organization has them once it is founded, and a new founding page starts from the
+    defaults again. With votes by population or GDP the members' votes add up to about 100.
+12. The later calls: under "Land or Independence" a play that demands a state calls the members a day after it opens and one
+    that demands money never does; under "Home Soil Occupied" they are called in the month the attacker holds half of a home
+    state, and join the war.
+13. Under "And a Vote", a member that stayed out comes up for expulsion once the motion before it is settled.

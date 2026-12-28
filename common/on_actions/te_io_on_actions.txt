@@ -58,6 +58,7 @@ te_io_play_opened = {
 		if = {
 			limit = { te_io_play_no_attack = no }
 			te_io_attacked_fellow = yes
+			scope:te_io_target = { te_io_attack_note = yes }
 			te_io_call = yes
 		}
 	}

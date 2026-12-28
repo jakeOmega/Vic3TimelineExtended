@@ -52,10 +52,6 @@ te_io_power = {
 }
 # The page's figures: a line of a modifier's in a hundred, times what it is
 # applied at. test_te_organizations.py holds them to te_io_modifiers.txt.
-te_io_show_2 = {
-	value = var:te_io_pw
-	multiply = 2
-}
 te_io_show_3 = {
 	value = var:te_io_pw
 	multiply = 3
@@ -72,6 +68,7 @@ te_io_show_share = {
 	value = var:te_io_sh
 	multiply = 100
 }
+te_io_show_infamy = { value = te_io_breach_infamy }
 te_io_show_authority = {
 	value = var:te_io_d
 	subtract = 1
@@ -137,13 +134,41 @@ te_io_region = {
 		value = 5
 	}
 }
+# The same for a state, wherever its owner's capital is. Scope: state.
+te_io_state_region = {
+	value = 4
+	if = {
+		limit = { is_in_geographic_region = geographic_region_europe }
+		value = 1
+	}
+	else_if = {
+		limit = { is_in_geographic_region = geographic_region_americas }
+		value = 2
+	}
+	else_if = {
+		limit = { is_in_geographic_region = geographic_region_africa }
+		value = 3
+	}
+	else_if = {
+		limit = { is_in_geographic_region = geographic_region_oceania }
+		value = 5
+	}
+}
 
 # Influence a seat in scope:te_io_o takes from the country in scope: the more it
-# binds, the more, and twice that from a great power, whose pacts cost more too. A
-# common defense costs more the more there are to defend. One a start date has may set
+# binds, the more, twice that from a major power and four times from a great one, who have
+# the influence to spare. The bigger it is, or for trade the deeper its charter, the
+# more a seat gives and the more it costs. One a start date has may set
 # a price of its own (te_io_sp), the same for all: 32 members would pay 245 each.
 te_io_price = {
-	value = 50
+	value = {
+		value = scope:te_io_o.var:te_io_n
+		subtract = 10
+		divide = 2
+		min = 0
+		max = 25
+		add = 50
+	}
 	if = {
 		limit = { scope:te_io_o.var:te_io_k = 1 }
 		value = 100
@@ -156,12 +181,21 @@ te_io_price = {
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_k = 2 }
-		value = 75
+		value = {
+			value = scope:te_io_o.var:te_io_d
+			multiply = 25
+			add = 50
+		}
 	}
 	if = {
 		limit = { country_rank >= rank_value:great_power }
+		multiply = 4
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
 		multiply = 2
 	}
+	round = yes
 	if = {
 		limit = { scope:te_io_o = { has_variable = te_io_sp } }
 		value = scope:te_io_o.var:te_io_sp
@@ -325,11 +359,339 @@ te_io_st_against = {
 	}
 }
 
+# ---- the rules (te_io_u_1 to te_io_u_8, listed at the head of te_io_effects.txt) ---------
+# What a member's vote is counted by under rule 3, before it becomes its weight: one, its
+# rank, its people or its economy, the last two in thousands. te_io_raw_new asks the same of
+# the choice a motion would make (te_io_mv). Scope: country, with scope:te_io_o.
+te_io_raw = {
+	value = 1
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_3 = 2 }
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			value = 4
+		}
+		else_if = {
+			limit = { country_rank >= rank_value:major_power }
+			value = 3
+		}
+		else_if = {
+			limit = { country_rank >= rank_value:minor_power }
+			value = 2
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_3 = 3 }
+		value = {
+			value = total_population
+			divide = 1000
+			min = 1
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_3 = 4 }
+		value = {
+			value = gdp
+			divide = 1000
+			min = 1
+		}
+	}
+}
+te_io_raw_new = {
+	value = 1
+	if = {
+		limit = { scope:te_io_o.var:te_io_mv = 2 }
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			value = 4
+		}
+		else_if = {
+			limit = { country_rank >= rank_value:major_power }
+			value = 3
+		}
+		else_if = {
+			limit = { country_rank >= rank_value:minor_power }
+			value = 2
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mv = 3 }
+		value = {
+			value = total_population
+			divide = 1000
+			min = 1
+		}
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mv = 4 }
+		value = {
+			value = gdp
+			divide = 1000
+			min = 1
+		}
+	}
+}
+# Its votes. People and economies share out about 100, at least one each, whole numbers
+# so that "more for than against" is one more. Where one decides, the rest have none.
+te_io_weight = {
+	value = te_io_raw
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_u_3 >= 3
+			scope:te_io_o.var:te_io_u_3 <= 4
+		}
+		divide = {
+			value = scope:te_io_o.var:te_io_wt
+			divide = 100
+			min = 0.01
+		}
+		round = yes
+		min = 1
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_u_3 = 5
+			NOT = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+		}
+		value = 0
+	}
+}
+# How it takes to its say: 0 with an even share, down to -40 with next to none, up to 10
+# with more. Scope: country, saved as te_io_c, a member or not, with scope:te_io_o.
+te_io_say = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_u_3 >= 2
+			scope:te_io_o.var:te_io_u_3 <= 4
+		}
+		value = te_io_raw
+		if = {
+			limit = { te_io_is_member = yes }
+			multiply = scope:te_io_o.var:te_io_wc
+			divide = {
+				value = scope:te_io_o.var:te_io_wt
+				min = 1
+			}
+		}
+		else = {
+			multiply = {
+				value = scope:te_io_o.var:te_io_wc
+				add = 1
+			}
+			divide = {
+				value = scope:te_io_o.var:te_io_wt
+				add = te_io_raw
+				min = 1
+			}
+		}
+		subtract = 1
+		multiply = 40
+		min = -40
+		max = 10
+		round = yes
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_3 = 5 }
+		value = -40
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			value = 10
+		}
+	}
+}
+te_io_say_new = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_mv >= 2
+			scope:te_io_o.var:te_io_mv <= 4
+		}
+		value = te_io_raw_new
+		if = {
+			limit = { te_io_is_member = yes }
+			multiply = scope:te_io_o.var:te_io_wc
+			divide = {
+				value = scope:te_io_o.var:te_io_wx
+				min = 1
+			}
+		}
+		else = {
+			multiply = {
+				value = scope:te_io_o.var:te_io_wc
+				add = 1
+			}
+			divide = {
+				value = scope:te_io_o.var:te_io_wx
+				add = te_io_raw_new
+				min = 1
+			}
+		}
+		subtract = 1
+		multiply = 40
+		min = -40
+		max = 10
+		round = yes
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mv = 5 }
+		value = -40
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			value = 10
+		}
+	}
+}
+# What the rules do to how much it wants its seat: 0 under the rules an organization has
+# by default. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_st_terms = {
+	value = te_io_say
+	# Nothing is done to it against its will.
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_2 = 3 }
+		add = 5
+	}
+	# Only one may propose, and it isn't this one.
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_u_8 = 2
+			NOT = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+		}
+		add = -5
+	}
+	if = {
+		limit = { scope:te_io_o.var:te_io_k = 1 }
+		# Called less often, and what staying out costs.
+		if = {
+			limit = { scope:te_io_o.var:te_io_u_4 = 2 }
+			add = 5
+		}
+		else_if = {
+			limit = { scope:te_io_o.var:te_io_u_4 = 3 }
+			add = 10
+		}
+		if = {
+			limit = { scope:te_io_o.var:te_io_u_5 = 1 }
+			add = 5
+		}
+		else_if = {
+			limit = { scope:te_io_o.var:te_io_u_5 = 3 }
+			add = -5
+		}
+		else_if = {
+			limit = { scope:te_io_o.var:te_io_u_5 = 4 }
+			add = -10
+		}
+	}
+	# A door that opens freely, or one that costs infamy to go out by: whoever is in stays.
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_7 = 1 }
+		add = 5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_7 = 3 }
+		add = -10
+		if = {
+			limit = { te_io_is_member = yes }
+			add = 25
+		}
+	}
+}
+# What staying out of a call costs: 0 nothing, 1 a little goodwill, 2 much, 3 prestige too,
+# 4 a vote on expelling it besides. Rule 5 says, or the charter's level. Scope: organization.
+te_io_duty = {
+	value = var:te_io_u_5
+	subtract = 1
+	if = {
+		limit = { var:te_io_u_5 = 2 }
+		value = 2
+	}
+	else_if = {
+		limit = { var:te_io_u_5 = 3 }
+		value = 3
+	}
+	else_if = {
+		limit = { var:te_io_u_5 = 4 }
+		value = 4
+	}
+	else_if = {
+		limit = {
+			var:te_io_u_5 = 5
+			var:te_io_d >= 2
+		}
+		value = 3
+	}
+	else_if = {
+		limit = { var:te_io_u_5 = 5 }
+		value = 1
+	}
+}
+# What it adds to the chance of an answer. Scope: country, with scope:te_io_o.
+te_io_duty_chance = {
+	value = scope:te_io_o.var:te_io_d
+	subtract = 1
+	multiply = 30
+	if = {
+		limit = { scope:te_io_o.var:te_io_u_5 = 1 }
+		value = -10
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_5 = 2 }
+		value = 15
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_5 = 3 }
+		value = 30
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_5 = 4 }
+		value = 45
+	}
+}
+# The infamy an attack on a fellow member adds under rule 6. Scope: organization.
+te_io_breach_infamy = {
+	value = var:te_io_d
+	multiply = 5
+}
+# The votes for that each vote against takes, by the kind of motion (te_io_mt), kept as
+# te_io_mx: 1 is one more for than against, 2 two for each, 1000 none against. Rule 1 says
+# for an admission and rule 2 for the rest; loosening the charter always takes a majority.
+# No motion counts as a closer charter, which a page forecasts while idle. Scope: organization.
+te_io_mul_for = {
+	value = 1
+	if = {
+		limit = { var:te_io_mt = 1 }
+		if = {
+			limit = { var:te_io_u_1 = 3 }
+			value = 2
+		}
+		else_if = {
+			limit = { var:te_io_u_1 = 4 }
+			value = 1000
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { var:te_io_mt = 3 }
+			var:te_io_u_2 = 2
+		}
+		value = 2
+	}
+	else_if = {
+		limit = {
+			NOT = { var:te_io_mt = 3 }
+			var:te_io_u_2 = 3
+		}
+		value = 1000
+	}
+}
+
 te_io_stance = {
 	value = te_io_st_rel
 	add = te_io_st_fit
 	add = te_io_st_need
 	add = te_io_st_against
+	add = te_io_st_terms
 }
 
 # ---- votes ------------------------------------------------------------------
@@ -361,6 +723,14 @@ te_io_op_rel = {
 		limit = { scope:te_io_o.var:te_io_mt = 3 }
 		subtract = te_io_st_rel
 	}
+	# A new rule is judged by whose idea it is.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 6 }
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = 0.5
+		}
+	}
 	else = {
 		add = {
 			value = "relations(scope:te_io_subj)"
@@ -378,6 +748,15 @@ te_io_op_need = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 3 }
 		subtract = te_io_st_need
+	}
+	# What a new weight of votes would leave it, against what it has.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 6
+			scope:te_io_o.var:te_io_mr = 3
+		}
+		add = te_io_say_new
+		subtract = te_io_say
 	}
 }
 # Wars, rivalries and alliances with that country, and whether the organization is
@@ -409,6 +788,14 @@ te_io_op_ties = {
 			}
 		}
 		add = 80
+	}
+	# It left a member to its enemies.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 4
+			scope:te_io_subj = { has_modifier = te_io_forsaken }
+		}
+		add = 30
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 5 }
@@ -467,6 +854,10 @@ te_io_op_base = {
 		add = 10
 	}
 	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 6 }
+		add = -5
+	}
+	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt >= 3 }
 		add = -20
 	}
@@ -485,31 +876,22 @@ te_io_deepen_view = {
 # one against where it deepens the charter, expels or acts against. Scope: organization.
 te_io_needed = {
 	value = var:te_io_x
+	multiply = var:te_io_mx
 	if = {
-		limit = {
-			OR = {
-				var:te_io_mt = 2
-				var:te_io_mt >= 4
-			}
-		}
-		multiply = 2
-	}
-	else = {
+		limit = { var:te_io_mx = 1 }
 		add = 1
 	}
 	min = 1
 }
 # How a forecast (te_io_fy, te_io_fn, te_io_fz) clears the votes needed, if every undecided
-# member is against, and if every one is for: at 0 or more it carries. No motion (te_io_mt 0)
-# is a closer charter's, the one a page forecasts while idle. Scope: organization or row.
+# member is against, and if every one is for: at 0 or more it carries. Scope: organization or
+# row, each with the te_io_mx of its motion.
 te_io_margin_worst = {
 	value = var:te_io_fn
 	add = var:te_io_fz
+	multiply = var:te_io_mx
 	if = {
-		limit = { te_io_two_thirds = yes }
-		multiply = 2
-	}
-	else = {
+		limit = { var:te_io_mx = 1 }
 		add = 1
 	}
 	multiply = -1
@@ -517,11 +899,9 @@ te_io_margin_worst = {
 }
 te_io_margin_best = {
 	value = var:te_io_fn
+	multiply = var:te_io_mx
 	if = {
-		limit = { te_io_two_thirds = yes }
-		multiply = 2
-	}
-	else = {
+		limit = { var:te_io_mx = 1 }
 		add = 1
 	}
 	multiply = -1
@@ -550,11 +930,7 @@ te_io_call_chance = {
 		value = "relations(scope:te_io_att)"
 		multiply = 0.4
 	}
-	add = {
-		value = scope:te_io_o.var:te_io_d
-		subtract = 1
-		multiply = 30
-	}
+	add = te_io_duty_chance
 	if = {
 		limit = { scope:te_io_o.var:te_io_ad ?= scope:te_io_att }
 		add = 30
