@@ -79,7 +79,16 @@ decol_iw_bar_below_40 = {
 decol_iw_bar_crumbling = {
 	OR = {
 		je:je_colonial_empire ?= { "scripted_bar_progress(colonial_stability_bar)" < 20 }
+		decol_wave_running = yes
+	}
+}
+
+# Our empire has collapsed and its territories are declaring in the wave
+# (decol_wave_start), the first three or those after them. Scope: country.
+decol_wave_running = {
+	OR = {
 		has_variable = decol_wave_left
+		has_variable = decol_wave_more
 	}
 }
 

@@ -99,6 +99,20 @@ decol_gp_prestige_sum = {
 	min = 1
 }
 
+# The first country's prestige, taken once a month into
+# global_var:decol_top_prestige by the same on_action, for
+# colonial_prestige_share (colonial_empire_values.txt). Floored at 1.
+decol_top_prestige_now = {
+	value = 0
+	ordered_country = {
+		order_by = prestige
+		max = 1
+		check_range_bounds = no
+		add = prestige
+	}
+	min = 1
+}
+
 # The line's figure, read every frame: a great power's prestige as a share of
 # every great power's (0-1, its own included), or -1 below great-power rank,
 # where the stance lies dormant and the country holds no share. Today's

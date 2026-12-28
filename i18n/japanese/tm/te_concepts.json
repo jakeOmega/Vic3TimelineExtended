@@ -2959,6 +2959,10 @@
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
   "ja": "植民地の[concept_ch_instability]が公民権の擁護者を急進化させており、彼らは帝国の弱体化を変革の好機と見ている。"
  },
+ "colonial_prestige_tt": {
+  "en": "Our [concept_prestige] against the leading country's",
+  "ja": "首位の国と比べた我々の[concept_prestige]"
+ },
  "colonial_reparations_modifier": {
   "en": "Colonial Reparations Paid",
   "ja": "植民地への賠償の支払い"

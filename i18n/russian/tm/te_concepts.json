@@ -2959,6 +2959,10 @@
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
   "ru": "Колониальная [Concept('concept_ch_instability', 'нестабильность')] радикализирует борцов за гражданские права, видящих в слабости империи возможность перемен."
  },
+ "colonial_prestige_tt": {
+  "en": "Our [concept_prestige] against the leading country's",
+  "ru": "Наш [concept_prestige|l] в сравнении с ведущей державой"
+ },
  "colonial_reparations_modifier": {
   "en": "Colonial Reparations Paid",
   "ru": "Выплачены колониальные репарации"

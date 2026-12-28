@@ -3,7 +3,7 @@
 Once the Decolonization technology is researched, holding colonies stops being
 free. A country with overseas colonies or colonial subjects gets the Colonial
 Empire journal entry, whose Colonial Stability bar drifts downward unless your
-rank, laws and programs hold it up. You can spend money, authority and
+prestige, laws and programs hold it up. You can spend money, authority and
 bureaucracy to slow the drift, integrate colonies into the nation, or let them
 go on your own terms before they break away. The Decolonization game rule
 controls the system; with it off, the journal entry and its events never appear,
@@ -72,9 +72,9 @@ if they leave, by the base game's secessions. Heritage traits are narrow, so a
 people you share one with doesn't make a state a colony: Ireland under Britain,
 Iceland under Denmark, Ryukyu under Japan, or a country's own islands.
 
-A great power with a few well-integrated colonies and little international
-opposition can hold on; a smaller empire condemned by the big powers usually
-can't. Two era 9 technologies, Knowledge Economy and Globalization, add −0.75
+The country with the most prestige in the world can usually hold on. One with
+less than half its prestige loses stability for that alone, and a weak power
+almost always loses its empire in the end. Two era 9 technologies, Knowledge Economy and Globalization, add −0.75
 and −1.5 a month to the drift, so holding on gets harder as the game goes on.
 Six other era 9 technologies make the colonial programs stronger, so an empire
 that pays for all three at level 3 can still hold on (see
@@ -135,7 +135,7 @@ Every section starts open:
 | Section | Starts | Shows |
 |---|---|---|
 | Colonial Holdings | Open | Your wars of independence, your territories and your colonial subjects, with buttons beside each, then Planned Full Decolonization (see below). |
-| Why Stability Is Moving | Open | A bar for each term that moves the bar: red to the left of the center line for a drain, green to the right for a gain, each on its own scale. Then Base decline, Monthly limit and Projected change. Hover a row for what it holds and its bar's scale. Below them, Acceptance by State lists the states behind the Colonial Acceptance row. |
+| Why Stability Is Moving | Open | A bar for each term that moves the bar: red to the left of the center line for a drain, green to the right for a gain, each on its own scale. Then Monthly limit and Projected change. Hover a row for what it holds and its bar's scale. Below them, Acceptance by State lists the states behind the Colonial Acceptance row. |
 | International Pressure | Open | Every great power that condemns or supports you, with its share of great-power prestige and what it does to your stability a month (hover a row for its prestige), then any escalation in force. |
 | Colonial Programs | Open | The three programs, each with its level out of 3, what it adds a month, and a minus and a plus button to lower or raise it. Hover a row for its costs. |
 | Our Stance on Colonialism | Open | Your [stance](#great-power-stances-on-colonialism), whether it is in force, your share of great-power prestige, when it can next change, and the Condemn, Stay Neutral and Support buttons. |
@@ -180,9 +180,9 @@ release.
 ### Colonial stability bands
 
 The Colonial Stability bar runs from 0 to 100 and starts at 50. Once a month it
-moves by the sum of everything acting on it, but never by more than 1.5 up or
-down, so crossing the whole bar takes at least five and a half years. Where the bar sits
-puts you in one of five bands. Each band applies a modifier to the journal
+moves by the sum of everything acting on it, but never by more than 1 up or
+down, so crossing the whole bar takes over eight years. Where the bar sits puts
+you in one of five bands. Each band applies a modifier to the journal
 entry, which follows the bar into a new band within a few days, and the lower
 three also raise your colonial subjects' liberty desire.
 
@@ -203,10 +203,9 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 
 | Row | What it contains |
 |---|---|
-| Base decline | −0.5 a month, always. |
 | Laws and events | Your Colonization, Minority Rights, Citizenship, Distribution of Power, State Power, Free Speech and Internal Security laws; Knowledge Economy and Globalization; event modifiers such as Positive Colonial Development (+1 a month) and Colonial Crisis (−1 a month) while they last. |
 | Interest Groups | Powerful Landowners +0.3 and Armed Forces +0.2; powerful Intelligentsia −0.4 and Trade Unions −0.3. |
-| Rank | +0.3 as a great power, −0.5 as anything else. |
+| Prestige | Your prestige against that of the country with the most: +2 a month if that is you, nothing at half of it, −2 with next to none, and in proportion between. |
 | Programs | Whatever your running colonial programs are worth. |
 | War and Turmoil | −0.5 while at war, a further −0.5 for each war of independence (−0.25 once its accords are signed), −1 during a revolution, and a penalty that grows with national turmoil. |
 | Overlord support | Up to +0.5 from your overlord's Support Colonial Empire, and −0.2 for each subject's empire you support (see [Freeing colonial subjects](#freeing-colonial-subjects)). |
@@ -214,15 +213,15 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | World campaigns | Countries that spend Soft Power on a World Campaign against colonialism drain every empire alike, and those that defend it add to it, at most 0.75 a month either way (see [Soft Power](11-influence.md#soft-power)). |
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
-| Colonial Acceptance | −0.4 for each colony with a severely unaccepted population, +0.5 for each overseas state where everyone is well accepted. |
-| Monthly limit | What the ±1.5 cap removed, if anything. |
+| Colonial Acceptance | Up to −0.4 for each colony, by how many severely unaccepted people it has (the full −0.4 from a million up), +0.5 for each overseas state where everyone is well accepted. |
+| Monthly limit | What the ±1 cap removed, if anything. |
 
 Under the rows, Acceptance by State shows which states make up the Colonial
 Acceptance row: how many lower stability and how many raise it, then a row for
 each with its least accepted people, their acceptance and its effect a month.
 The least accepted come first, and Show More lists those past the first eight.
-A colony lowers stability while any of its people is accepted below 20, however
-few they are; hover the row for how many. An overseas state raises it once
+A colony lowers stability by how many of its people are accepted below 20; hover
+the row for the number. One with only a few thousand of them isn't listed. An overseas state raises it once
 everyone there is accepted at 60 or more. States between the two aren't listed.
 
 Colonial Exploitation and Colonial Resettlement raise the bar; No Colonial
@@ -549,7 +548,7 @@ when your own people are a tenth or more of the territory, its settlers.
 | Let them go | The country forms now, as in Blood in the Colonies' release: Colonial War Weariness, the Armed Forces disapprove, the Intelligentsia approve, five months of +1 stability. |
 | Negotiate the handover | A Round Table release with the declared government as your partner, whatever its acceptance: +1 stability a month for 12 months and friendlier relations. It costs 100 authority, easing over a year. Under Neocolonialism it goes on your economic terms instead. |
 | Home rule | As the Home rule release above: the declared government rules the territory as your protectorate. Not open if you are yourself a subject. |
-| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed, and in a collapse's declarations it is grayed too. |
+| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed, and so it is for the first three declarations of a collapse. |
 
 ### Fighting a war of independence
 
@@ -644,8 +643,19 @@ run, so you can see which one the empire is heading for.
 |---|---|---|
 | The empire holds | The bar stays at 100 for 60 consecutive months | Permanent Colonial Empire Solidified, plus a permanent modifier for your path if one program dominated. Overseas states where everyone is well accepted become homelands. After Quiet Assimilation every overseas state of 75,000 people or more does, whatever its acceptance; after The Iron Fist Holds none do, and you gain 25 infamy. You can never get the entry again. |
 | Federation | You take the Imperial Federation Act or the Civilizing Mission Compact | Imperial Federation from the decision, plus a permanent The Iron Fist (Act) or The Commonwealth Path (Compact). Well-accepted overseas states become homelands. You can never get the entry again. |
-| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, and you can let each go, negotiate or offer home rule, but not fight: a territory that declared or that you won back in the last ten years is passed over. Those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years; after that it starts again within two months if you still hold a colony or colonial subject. During those ten years a territory with severely unaccepted people can still declare independence, at most once every four years. |
+| Collapse | The bar reaches 0 | Up to three of your territories declare independence, the one most likely to rise first, two months apart, and you can let each go, negotiate or offer home rule, but not fight. Then one more declares every three months for as long as your stability would still be falling, and those you can fight (below). A territory that declared or that you won back in the last ten years is passed over. Those that go inherit the legacy of your longest program (below). Every colonial subject gains Imperial Collapse Aftershock, a large liberty-desire increase for 20 years, and its relations with you drop by 50. The entry can't return for ten years; after that it starts again within two months if you still hold a colony or colonial subject. From two years after the last of these declarations, a territory with severely unaccepted people can still declare independence, at most once every four years. |
 | Voluntary end | You no longer hold any colony or colonial subject while the bar is above 0 | A decaying boost to diplomatic reputation; the event's wording depends on whether you freed colonies by choice. There is no ten-year lockout: after a year, the entry starts again within two months of your holding a colony or colonial subject. |
+
+After its first three territories, a collapse stops as soon as you could hold
+what is left. What counts is the monthly change your stability would have
+without the three programs, which end with the entry: your prestige against the
+first country's, laws, interest groups, condemnation, unaccepted people, wars
+and how many colonies you hold for each state at home. Each territory that goes
+eases some of these, so a strong empire keeps a core while a weak one loses
+everything. The Colonial Empire tab shows the figure while territories are
+leaving, and a notice tells you when it stops. Changing a law or ending a war
+can stop it sooner. The releases themselves give no stability during a
+collapse.
 
 Once you hold no territory that a collapse could free, only colonial subjects,
 the bar no longer falls: it can still rise, but it can't reach a collapse that
@@ -762,9 +772,8 @@ already at war with a great power never does.
 
 An AI leans toward Planned Full Decolonization when three great powers condemn
 it or three of its colonies are badly unaccepted, though a great power under that
-pressure would rather release one territory at a time. One that isn't a great power
-leans more strongly, and also when its bar is below 40, but never without one of
-those reasons. No AI plans full decolonization while two of its colonies are
+pressure would rather release one territory at a time. Rank and a low bar alone
+never make it do so. No AI plans full decolonization while two of its colonies are
 well accepted. No AI lets a colony go, by decision or in an event, during a
 civil war of its own while its bar is 40 or more: a civil war is often short,
 and it can cut a state off from the capital long enough to make it look like a

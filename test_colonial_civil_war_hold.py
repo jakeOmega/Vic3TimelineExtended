@@ -137,19 +137,15 @@ class ButtonTests(unittest.TestCase):
             # Last, so no term after it can lift the zero.
             self.assertEqual(_norm(last), "limit = { %s } multiply = 0" % HOLD, button)
 
-    def test_the_minor_term_needs_a_reason(self):
-        chance = _block(_block(BUTTONS, "ce_planned_decolonization"), "ai_chance")
-        for m in re.finditer(r"(?<![\w.:$])if\s*=\s*\{", chance):
-            body = chance[m.end():_close(chance, m.end() - 1)]
-            limit = _norm(_block(body, "limit"))
-            if "NOT = { country_rank >= rank_value:great_power }" in limit:
-                self.assertIn("OR = {", limit)
-                for reason in ("colonial_gp_condemners_count >= 3", "colonial_low_acceptance_count >= 3",
-                               "decol_iw_bar_below_40 = yes"):
-                    self.assertIn(reason, limit)
-                break
-        else:
-            self.fail("no minor term in ce_planned_decolonization")
+    def test_rank_and_a_low_bar_alone_bring_no_full_release(self):
+        """Owner, 2026-12-28: the AI shouldn't be told to give up its colonies when it makes no sense. Until then a
+        country below great-power rank freed its whole empire once its bar was under 40."""
+        chance = _norm(_block(_block(BUTTONS, "ce_planned_decolonization"), "ai_chance"))
+        self.assertNotIn("decol_iw_bar_below_40", chance)
+        self.assertNotIn("NOT = { country_rank", chance)
+        adds = re.findall(r"limit = \{ ([^{}]*) \} add = (-?\d+)", chance)
+        self.assertEqual(sorted(c for c, a in adds if int(a) > 0),
+                         ["colonial_gp_condemners_count >= 3", "colonial_low_acceptance_count >= 3"])
 
 
 class EventOptionTests(unittest.TestCase):

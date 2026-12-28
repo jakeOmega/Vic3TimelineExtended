@@ -11315,10 +11315,6 @@
   "en": "Cultural Assimilation Disruption",
   "es": "Alteración de la asimilación cultural"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "es": "Deriva base (declive imperial natural)"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "es": "El interés colonial: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizaciones y #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! empresas"
@@ -11395,10 +11391,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "es": "Aislamiento diplomático coordinado. Las [Concept('concept_great_power', 'grandes potencias')] que condenan concentran el 33% del [concept_prestige|l] de las grandes potencias, el nuestro incluido."
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "es": "Rango de [concept_great_power|l]: el [concept_prestige|l] y los recursos compensan parte de la presión"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "es": "[Concept('concept_great_power', 'Grandes potencias')] que respaldan al imperio. Una potencia equiparable cuenta como [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mes, y cada potencia cuenta de ×0,25 a ×2 de eso, según su [concept_prestige|l] respecto al nuestro."
@@ -11444,16 +11436,12 @@
   "es": "Fuentes de deriva (leyes, tecnologías, sucesos recientes): [ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "es": "Disturbios en estados coloniales de baja aceptación (por estado)"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "es": "Disturbios en estados coloniales de baja aceptación (según la población)"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "es": "Guarnición militar colonial"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "es": "Por debajo de gran potencia: capacidad limitada para sofocar disturbios"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",

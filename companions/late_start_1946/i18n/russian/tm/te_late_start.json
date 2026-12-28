@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "ru": "Немцы уехали, и правительство отдаёт их хозяйства и дома поселенцам."
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "ru": "Приезжих мало"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "ru": "Чужим здесь почти нет работы и негде жить. Большинство семей живёт здесь уже много поколений, и мало кто приезжает сюда насовсем."
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "ru": "Мало лавок"

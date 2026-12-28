@@ -19,6 +19,7 @@ on_monthly_pulse = {
 		te_late_start_transfers
 		te_late_start_quiet_borders
 		te_late_start_old_age
+		te_late_start_small_places
 		te_late_start_flu_may_come
 		te_late_start_soviet_war_law
 		te_late_start_party_rule_ends
@@ -168,6 +169,12 @@ te_late_start_party_rule_ends = {
 te_late_start_old_age = {
 	effect = {
 		te_late_start_old_age_month = yes
+	}
+}
+
+te_late_start_small_places = {
+	effect = {
+		te_late_start_check_small_places = yes
 	}
 }
 

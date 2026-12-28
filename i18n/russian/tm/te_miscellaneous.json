@@ -11295,10 +11295,6 @@
   "en": "Cultural Assimilation Disruption",
   "ru": "Нарушение культурной ассимиляции"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "ru": "Базовый дрейф (естественный упадок империи)"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "ru": "Колониальный интерес: организаций — #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#!, компаний — #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#!"
@@ -11375,10 +11371,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "ru": "Скоординированная дипломатическая изоляция. Осуждающие [Concept('concept_great_power', 'великие державы')] обладают 33% [Concept('concept_prestige', 'престижа')] великих держав, включая наш."
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "ru": "Ранг [Concept('concept_great_power','великой державы')]: [concept_prestige|l] и ресурсы смягчают часть давления"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "ru": "[Concept('concept_great_power', 'Великие державы')], поддерживающие империю. Равная держава даёт [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/мес., и каждая держава даёт от ×0,25 до ×2 этого значения в зависимости от её [Concept('concept_prestige', 'престижа')] относительно нашего."
@@ -11424,16 +11416,12 @@
   "ru": "Источники дрейфа (законы, технологии, недавние события): [ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "ru": "Волнения в колониальных областях с низким принятием (на каждую область)"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "ru": "Волнения в колониальных областях с низким принятием (по числу жителей)"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "ru": "Колониальный военный гарнизон"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "ru": "Не великая держава: ограниченные возможности подавлять волнения"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",

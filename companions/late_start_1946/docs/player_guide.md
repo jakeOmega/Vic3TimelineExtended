@@ -203,6 +203,8 @@ else has Protectionism.
 Most countries open with Migration Controls or a stricter law, so the great
 movements of people go to few places. Britain and France keep Border Inspection.
 Canada and Australia draw somewhat more settlers until 1961, fewer each year.
+Almost nobody moves to or from 36 small or empty places, such as Gibraltar, the
+Yukon, Greenland and the Bonin Islands.
 
 Investors in the United States put less aside for new buildings than those
 elsewhere. The gap is 40% at first and closes over forty years.

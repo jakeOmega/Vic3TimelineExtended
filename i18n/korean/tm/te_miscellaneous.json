@@ -11291,10 +11291,6 @@
   "en": "Cultural Assimilation Disruption",
   "ko": "문화 융화 차질"
  },
- "colonial_base_drift_tt": {
-  "en": "Base drift (natural imperial decline)",
-  "ko": "기본 변동 (제국의 자연적 쇠퇴)"
- },
  "colonial_colonial_interest_tt": {
   "en": "The colonial interest: #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#! organizations and #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#! firms",
   "ko": "식민 이권 세력: 조직 #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_orgs_n').GetValue|0]#!개, 회사 #v [ROOT.GetCountry.MakeScope.Var('te_pa_ce_imp_firms_n').GetValue|0]#!개"
@@ -11371,10 +11367,6 @@
   "en": "Coordinated diplomatic isolation. The condemning [Concept('concept_great_power', 'great powers')] hold 33% of great-power [concept_prestige], ours included.",
   "ko": "조직적인 외교 고립. 규탄하는 [Concept('concept_great_power', '열강')]이 우리를 포함한 열강 [concept_prestige]의 33%를 차지합니다."
  },
- "colonial_gp_rank_bonus_tt": {
-  "en": "[concept_great_power] rank: [concept_prestige] & resources offset some pressure",
-  "ko": "[concept_great_power] 순위: [concept_prestige]과 자원이 압력을 일부 상쇄함"
- },
  "colonial_gp_support_tt": {
   "en": "[Concept('concept_great_power', 'Great powers')] backing the empire. A peer counts for [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/mo, and each power counts ×0.25 to ×2 of that, according to its [concept_prestige] relative to ours.",
   "ko": "제국을 지지하는 [Concept('concept_great_power', '열강')]. 동급 국가는 [ROOT.GetCountry.MakeScope.ScriptValue('colonial_gp_support_per_power')|=+2]/월로 계산하며, 각 열강은 우리 대비 [concept_prestige]에 따라 그 ×0.25에서 ×2까지 반영됩니다."
@@ -11420,16 +11412,12 @@
   "ko": "변동 요인 (법, 기술, 최근 사건): [ROOT.GetCountry.GetModifier.GetValueWithBreakdownFor('country_colonial_stability_drift_add')]"
  },
  "colonial_low_acceptance_tt": {
-  "en": "Unrest in low-acceptance colonial states (per state)",
-  "ko": "수용도가 낮은 식민지 주의 불안 (주당)"
+  "en": "Unrest in low-acceptance colonial states (by people)",
+  "ko": "수용도가 낮은 식민지 주의 불안 (인구 기준)"
  },
  "colonial_military_garrison_modifier": {
   "en": "Colonial Military Garrison",
   "ko": "식민지 군사 주둔"
- },
- "colonial_non_gp_penalty_tt": {
-  "en": "Sub-great-power: limited capacity to suppress unrest",
-  "ko": "열강 미만: 불안을 진압할 역량이 제한됨"
  },
  "colonial_overlord_support_tt": {
   "en": "Support from our [concept_overlord] (full after [ROOT.GetCountry.MakeScope.ScriptValue('decol_support_ramp_months')|0] months)",

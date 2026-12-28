@@ -319,7 +319,13 @@ colonial_acceptance_mark_state = {
 	colonial_acceptance_clear_state = yes
 	set_local_variable = { name = colonial_acceptance_now value = colonial_territory_disp_weight_acceptance }
 	if = {
-		limit = { NOT = { local_var:colonial_acceptance_now = 0 } }
+		# A few unaccepted people in a colony weigh too little to print
+		limit = {
+			OR = {
+				local_var:colonial_acceptance_now > 0
+				local_var:colonial_acceptance_now <= -0.005
+			}
+		}
 		set_variable = { name = colonial_acceptance_term value = local_var:colonial_acceptance_now }
 		set_variable = { name = colonial_acceptance_severe value = colonial_acceptance_severe_people }
 		ordered_scope_pop = {

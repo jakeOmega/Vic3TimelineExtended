@@ -10,6 +10,7 @@ te_late_start_land.1 = {
 		te_late_start_hold_american_workforce = yes
 		te_late_start_call_for_settlers = yes
 		te_late_start_pay_small_states = yes
+		te_late_start_few_newcomers_places = yes
 		trigger_event = { id = te_late_start_land.2 days = 1 }
 	}
 }

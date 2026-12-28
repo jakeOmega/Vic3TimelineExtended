@@ -418,7 +418,8 @@ class EventTests(unittest.TestCase):
             with self.subTest(trigger=trigger):
                 self.assertIn(cooldown, _def(TRIGGERS, trigger))
         step = _def(EFFECTS, "decol_wave_step")
-        self.assertEqual(step.count("decol_wave_candidate = yes"), 2)
+        # Two in the first three's step; the test, the pick and the notice in the step past them.
+        self.assertEqual(step.count("decol_wave_candidate = yes"), 5)
         self.assertNotIn("is_decolonization_eligible_state", step)
         won = _def(EVENTS, "decolonization_events.72")
         self.assertIn("set_variable = { name = decol_declared days = 3650 }", won)

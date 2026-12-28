@@ -320,6 +320,8 @@
  te_late_start_trading_nation_desc:0 "With a small market at home, its merchants have always sold abroad, and each trading house handles more business than its size suggests."
  te_late_start_settlers_wanted:0 "Settlers Wanted"
  te_late_start_settlers_wanted_desc:0 "The government pays part of the passage for families from Europe, and its officers visit the camps where refugees are waiting for a country to go to."
+ te_late_start_few_newcomers:0 "Few Newcomers"
+ te_late_start_few_newcomers_desc:0 "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay."
  te_late_start_oil_tankers:0 "Tankers at Ras Tanura"
  te_late_start_oil_tankers_desc:0 "The Arabian American Oil Company has built a refinery and a tanker terminal at Ras Tanura, and ships come for the oil from Europe and the United States."
  te_late_start_base_dollars:0 "Dollars from the Air Base"

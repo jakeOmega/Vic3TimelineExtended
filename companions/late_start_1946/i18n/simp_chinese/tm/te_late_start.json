@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "zh": "德意志人走了，政府把他们的农场和房屋分给移民。"
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "zh": "外来者稀少"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "zh": "这里没有多少活计可供外人谋生，也几乎没有地方可住。当地人家大多已在此生活了好几代，很少有外人前来定居。"
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "zh": "商店稀少"

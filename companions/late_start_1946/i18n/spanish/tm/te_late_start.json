@@ -811,6 +811,14 @@
   "en": "The Germans have gone, and the government gives their farms and houses to settlers.",
   "es": "Los alemanes se han ido, y el gobierno entrega sus granjas y casas a colonos."
  },
+ "te_late_start_few_newcomers": {
+  "en": "Few Newcomers",
+  "es": "Pocos recién llegados"
+ },
+ "te_late_start_few_newcomers_desc": {
+  "en": "There is little work here for strangers and hardly anywhere for them to live. The families here have mostly been here for generations, and few outsiders come to stay.",
+  "es": "Aquí hay poco trabajo para los forasteros y casi ningún sitio donde puedan vivir. La mayoría de las familias llevan aquí generaciones, y pocos vienen de fuera para quedarse."
+ },
  "te_late_start_few_shops": {
   "en": "Few Shops",
   "es": "Pocas tiendas"
