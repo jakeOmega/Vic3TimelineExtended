@@ -22,11 +22,117 @@ te_io_lean_against = -10
 te_io_calm_to = 50
 
 # ---- the organization -------------------------------------------------------
-# How strong its bonus is for each purpose (te_io_does): the charter's level, less in a
+# What its rules make it, 1 with the usual ones: each that binds the members tighter adds, each
+# that lets them go takes off. The option hovers give the same figures (test_te_organizations.py).
+# Scope: organization.
+te_io_strength_raw = {
+	value = 1
+	if = {
+		limit = { var:te_io_u_7 ?= 1 }
+		add = -0.25
+	}
+	else_if = {
+		limit = { var:te_io_u_7 ?= 3 }
+		add = 0.25
+	}
+	if = {
+		limit = { var:te_io_u_6 ?= 2 }
+		add = 0.25
+	}
+	else_if = {
+		limit = { var:te_io_u_6 ?= 3 }
+		add = 0.25
+	}
+	else_if = {
+		limit = { var:te_io_u_6 ?= 4 }
+		add = 0.5
+	}
+	if = {
+		limit = { var:te_io_u_10 ?= 3 }
+		add = 0.25
+	}
+	if = {
+		limit = { var:te_io_u_11 ?= 2 }
+		add = 0.5
+	}
+	else_if = {
+		limit = { var:te_io_u_11 ?= 3 }
+		add = 1
+	}
+	if = {
+		limit = { te_io_does = { K = 1 } }
+		if = {
+			limit = { var:te_io_u_10 ?= 1 }
+			add = -0.25
+		}
+	}
+	if = {
+		limit = { te_io_does = { K = 1 } }
+		if = {
+			limit = { var:te_io_u_5 ?= 1 }
+			add = -0.25
+		}
+		else_if = {
+			limit = { var:te_io_u_5 ?= 2 }
+			add = 0.1
+		}
+		else_if = {
+			limit = { var:te_io_u_5 ?= 3 }
+			add = 0.25
+		}
+		else_if = {
+			limit = { var:te_io_u_5 ?= 4 }
+			add = 0.5
+		}
+	}
+	if = {
+		limit = { te_io_does = { K = 1 } }
+		if = {
+			limit = { var:te_io_u_4 ?= 2 }
+			add = -0.25
+		}
+		else_if = {
+			limit = { var:te_io_u_4 ?= 3 }
+			add = -0.5
+		}
+	}
+	if = {
+		limit = { te_io_does = { K = 2 } }
+		if = {
+			limit = { var:te_io_u_12 ?= 2 }
+			add = 0.25
+		}
+		else_if = {
+			limit = { var:te_io_u_12 ?= 3 }
+			add = 0.5
+		}
+	}
+	if = {
+		limit = { te_io_does = { K = 3 } }
+		if = {
+			limit = { var:te_io_u_13 ?= 2 }
+			add = 0.25
+		}
+		else_if = {
+			limit = { var:te_io_u_13 ?= 3 }
+			add = 0.5
+		}
+	}
+}
+te_io_strength = {
+	value = te_io_strength_raw
+	min = 0.5
+	max = 3
+}
+te_io_show_strength = {
+	value = te_io_strength
+	multiply = 100
+}
+# How strong its bonus is for each purpose (te_io_does): its rules' strength, less in a
 # small market or a small council. Scope: organization.
-te_io_power_1 = { value = var:te_io_d }
+te_io_power_1 = { value = te_io_strength }
 te_io_power_2 = {
-	value = var:te_io_d
+	value = te_io_strength
 	multiply = {
 		value = var:te_io_sh
 		divide = {
@@ -39,7 +145,7 @@ te_io_power_2 = {
 	divide = 10
 }
 te_io_power_3 = {
-	value = var:te_io_d
+	value = te_io_strength
 	multiply = {
 		value = var:te_io_n
 		divide = {
@@ -83,7 +189,7 @@ te_io_show_share = {
 }
 te_io_show_infamy = { value = te_io_breach_infamy }
 te_io_show_authority = {
-	value = var:te_io_d
+	value = var:te_io_u_11
 	subtract = 1
 	multiply = 25
 }
@@ -205,7 +311,7 @@ te_io_crowding = {
 
 # Influence a seat in scope:te_io_o takes from the country in scope: the more it
 # binds, the more, twice that from a major power and four times from a great one, who have
-# the influence to spare. The bigger it is, or for trade the deeper its charter, the
+# the influence to spare. The bigger it is, or for trade the stronger, the
 # more a seat gives and the more it costs. Several purposes cost their sum. One a start date has may set
 # a price of its own (te_io_sp), the same for all: 32 members would pay 245 each.
 te_io_price = {
@@ -223,7 +329,7 @@ te_io_price = {
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 2 } } }
 		add = {
-			value = scope:te_io_o.var:te_io_d
+			value = scope:te_io_o.te_io_strength
 			multiply = 25
 			add = 50
 		}
@@ -845,6 +951,38 @@ te_io_why_subjects = {
 		add = 10
 	}
 }
+# How much its rules make of it.
+te_io_why_strength = {
+	value = scope:te_io_o.te_io_strength
+	subtract = 1
+	multiply = 20
+	round = yes
+}
+# What they ask of its members: authority, tariffs forgone, more infamy (rules 11 to 13).
+te_io_why_asks = {
+	value = scope:te_io_o.var:te_io_u_11
+	subtract = 1
+	multiply = -10
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_does = { K = 2 } }
+			te_io_has_tariffs = yes
+		}
+		subtract = {
+			value = scope:te_io_o.var:te_io_u_12
+			subtract = 1
+			multiply = 10
+		}
+	}
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 3 } } }
+		subtract = {
+			value = scope:te_io_o.var:te_io_u_13
+			subtract = 1
+			multiply = 5
+		}
+	}
+}
 te_io_st_terms = {
 	value = te_io_why_say
 	add = te_io_why_door
@@ -854,6 +992,8 @@ te_io_st_terms = {
 	add = te_io_why_duty
 	add = te_io_why_leave
 	add = te_io_why_subjects
+	add = te_io_why_strength
+	add = te_io_why_asks
 }
 # What a new rule on subjects would do to it. Under "none" a subject loses its seat and an
 # overlord a friend's; under "with their overlord" a subject loses its vote.
@@ -889,7 +1029,7 @@ te_io_subjects_new = {
 	subtract = te_io_why_subjects
 }
 # What staying out of a call costs: 0 nothing, 1 a little goodwill, 2 much, 3 prestige too,
-# 4 a vote on expelling it besides. Rule 5 says, or the charter's level. Scope: organization.
+# 4 a vote on expelling it besides. Rule 5 says. Scope: organization.
 te_io_duty = {
 	value = var:te_io_u_5
 	subtract = 1
@@ -906,22 +1046,13 @@ te_io_duty = {
 		value = 4
 	}
 	else_if = {
-		limit = {
-			var:te_io_u_5 = 5
-			var:te_io_d >= 2
-		}
-		value = 3
-	}
-	else_if = {
 		limit = { var:te_io_u_5 = 5 }
 		value = 1
 	}
 }
 # What it adds to the chance of an answer. Scope: country, with scope:te_io_o.
 te_io_duty_chance = {
-	value = scope:te_io_o.var:te_io_d
-	subtract = 1
-	multiply = 30
+	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_5 = 1 }
 		value = -10
@@ -939,15 +1070,12 @@ te_io_duty_chance = {
 		value = 45
 	}
 }
-# The infamy an attack on a fellow member adds under rule 6. Scope: organization.
-te_io_breach_infamy = {
-	value = var:te_io_d
-	multiply = 5
-}
+# The infamy an attack on a fellow member adds under rule 6.
+te_io_breach_infamy = { value = 10 }
 # The votes for that each vote against takes, by the kind of motion (te_io_mt), kept as
 # te_io_mx: 1 is one more for than against, 2 two for each, 1000 none against. Rule 1 says
-# for an admission and rule 2 for the rest; loosening the charter always takes a majority.
-# No motion counts as a closer charter, which a page forecasts while idle. Scope: organization.
+# for an admission and rule 2 for the rest, but whatever makes it weaker always takes a majority.
+# Scope: organization.
 te_io_mul_for = {
 	value = 1
 	if = {
@@ -963,14 +1091,14 @@ te_io_mul_for = {
 	}
 	else_if = {
 		limit = {
-			NOT = { var:te_io_mt = 3 }
+			te_io_loosens = no
 			var:te_io_u_2 = 2
 		}
 		value = 2
 	}
 	else_if = {
 		limit = {
-			NOT = { var:te_io_mt = 3 }
+			te_io_loosens = no
 			var:te_io_u_2 = 3
 		}
 		value = 1000
@@ -996,7 +1124,7 @@ te_io_opinion = {
 	add = te_io_op_cost
 	add = te_io_op_base
 }
-# Its relations with that country, or for the charter with its fellow members.
+# Its relations with that country.
 te_io_op_rel = {
 	value = 0
 	if = {
@@ -1005,14 +1133,6 @@ te_io_op_rel = {
 			value = "relations(scope:te_io_subj)"
 			multiply = 0.6
 		}
-	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 2 }
-		add = te_io_st_rel
-	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 3 }
-		subtract = te_io_st_rel
 	}
 	# A new rule is judged by whose idea it is.
 	else_if = {
@@ -1029,16 +1149,20 @@ te_io_op_rel = {
 		}
 	}
 }
-# What it needs of a closer charter.
+# What the change does for it: for a rule that asks something of the members (11 to 13), what it
+# needs of a stronger organization.
 te_io_op_need = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o.var:te_io_mt = 2 }
+		limit = {
+			scope:te_io_o = { te_io_asks = yes }
+			scope:te_io_o.var:te_io_mt = 6
+		}
 		add = te_io_st_need
-	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 3 }
-		subtract = te_io_st_need
+		if = {
+			limit = { scope:te_io_o = { te_io_loosens = yes } }
+			multiply = -1
+		}
 	}
 	# What a new weight of votes would leave it, against what it has.
 	else_if = {
@@ -1140,7 +1264,7 @@ te_io_op_ties = {
 	}
 }
 # What it would cost: each member more makes a common defense dearer, unless its price
-# is fixed; a closer charter binds the more the closer it is, and takes authority.
+# is fixed; what a rule asks of the members weighs the more the more it asks already.
 te_io_op_cost = {
 	value = 0
 	if = {
@@ -1153,21 +1277,14 @@ te_io_op_cost = {
 		add = -60
 	}
 	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 2 }
-		add = {
-			value = scope:te_io_o.var:te_io_d
-			multiply = -15
+		limit = {
+			scope:te_io_o = { te_io_asks = yes }
+			scope:te_io_o.var:te_io_mt = 6
 		}
+		subtract = te_io_burden
 		if = {
-			limit = { authority < 0 }
-			add = -60
-		}
-	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 3 }
-		add = {
-			value = scope:te_io_o.var:te_io_d
-			multiply = 15
+			limit = { scope:te_io_o = { te_io_loosens = yes } }
+			multiply = -1
 		}
 	}
 }
@@ -1187,18 +1304,96 @@ te_io_op_base = {
 		add = -20
 	}
 }
-# A closer union: easier among friends and those in need, harder the closer it
-# already is.
+# What the rule in hand (te_io_mr, 11 to 13) weighs on it: 15 for each step it stands at, and
+# more where it can least afford it. Scope: country, with scope:te_io_o.
+te_io_burden = {
+	value = scope:te_io_o.te_io_asked
+	multiply = 15
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_mr = 11
+			authority < 0
+		}
+		add = 60
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mr = 12 }
+		add = te_io_tariff_lean
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mr = 13
+			infamy >= 25
+		}
+		add = 20
+	}
+}
+# How much rules 12 and 13 ask, 1 or 2 where they ask at all. Scope: organization.
+te_io_asks_12 = {
+	value = var:te_io_u_12
+	subtract = 1
+}
+te_io_asks_13 = {
+	value = var:te_io_u_13
+	subtract = 1
+}
+# The step it stands at. Scope: organization.
+te_io_asked = {
+	value = 1
+	if = {
+		limit = { var:te_io_mr = 11 }
+		value = var:te_io_u_11
+	}
+	else_if = {
+		limit = { var:te_io_mr = 12 }
+		value = var:te_io_u_12
+	}
+	else_if = {
+		limit = { var:te_io_mr = 13 }
+		value = var:te_io_u_13
+	}
+}
+# A free trader gives nothing up, a country whose trade law sets tariffs does. Scope: country.
+te_io_tariff_lean = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_free_trade }
+		add = -20
+	}
+	else_if = {
+		limit = { te_io_has_tariffs = yes }
+		add = 20
+	}
+}
+# The highest tariffs the trade law allows, in hundredths, which rule 12 cuts by half or
+# altogether (te_io_v_tar). vanilla's laws; test_te_organizations.py holds them. Scope: country.
+te_io_tariff_in = {
+	value = 0
+	if = {
+		limit = { te_io_has_tariffs = yes }
+		add = 50
+	}
+}
+te_io_tariff_out = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_mercantilism }
+		add = 20
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_protectionism }
+		add = 50
+	}
+}
+# A stronger organization: easier among friends and those in need, harder the more it asks
+# already.
 te_io_deepen_view = {
 	value = te_io_st_rel
 	add = te_io_st_need
-	add = {
-		value = scope:te_io_o.var:te_io_d
-		multiply = -15
-	}
+	subtract = te_io_burden
 }
 # Votes for that carry the motion: more than were cast against, or two for each
-# one against where it deepens the charter, expels or acts against. Scope: organization.
+# one against where it is a big decision. Scope: organization.
 te_io_needed = {
 	value = var:te_io_x
 	multiply = var:te_io_mx
@@ -1243,8 +1438,7 @@ te_io_yes_chance = {
 
 # ---- a member is attacked ---------------------------------------------------
 # Whether an AI member answers. Scope: member, with scope:te_io_o,
-# scope:te_io_target and scope:te_io_att. test_te_organizations.py holds the
-# charter's step.
+# scope:te_io_target and scope:te_io_att.
 te_io_call_chance = {
 	value = 10
 	add = {
@@ -1272,7 +1466,7 @@ te_io_call_chance = {
 		limit = { is_at_war = yes }
 		add = -25
 	}
-	# How ready a start date's own organization is, above others of its charter.
+	# How ready a start date's own organization is, above others with its rules.
 	if = {
 		limit = { scope:te_io_o = { has_variable = te_io_rd } }
 		add = scope:te_io_o.var:te_io_rd
@@ -1307,6 +1501,9 @@ te_io_mult_trd = { value = var:te_io_v_trd }
 te_io_mult_con = { value = var:te_io_v_con }
 te_io_mult_inf = { value = var:te_io_v_inf }
 te_io_mult_charter = { value = var:te_io_v_charter }
+te_io_mult_tin = { value = var:te_io_v_tin }
+te_io_mult_tout = { value = var:te_io_v_tout }
+te_io_mult_peace = { value = var:te_io_v_peace }
 te_io_mult_xdef = { value = var:te_io_v_xdef }
 te_io_mult_xtrd = { value = var:te_io_v_xtrd }
 te_io_mult_xcon = { value = var:te_io_v_xcon }
@@ -1436,4 +1633,12 @@ te_io_pb_now = {
 te_io_is_defense = {
 	value = 0
 	if = { limit = { te_io_does = { K = 1 } } value = 1 }
+}
+te_io_is_trade = {
+	value = 0
+	if = { limit = { te_io_does = { K = 2 } } value = 1 }
+}
+te_io_is_council = {
+	value = 0
+	if = { limit = { te_io_does = { K = 3 } } value = 1 }
 }

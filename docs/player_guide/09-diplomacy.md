@@ -721,7 +721,7 @@ first rows: the largest economies, or those that most want in.
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
 | Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Units that train and gain experience faster, and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
-| Trade | International Exchange Standards | 75 influence, and 25 for each charter level past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
+| Trade | International Exchange Standards | 75 influence, and 25 for each 100% of strength past the first | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
 | Consultation | Multilateral Alliances | 50 influence, and 1 for every 2 members past the tenth, up to 75 | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
 
 A major power pays twice the influence and a great power four times. You can
@@ -760,7 +760,30 @@ described below.
 | Leaving | Free, or a loss of relations, then infamy too |
 | Who proposes | Any member, or the one with the most prestige |
 | Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
+| Shared authority | None, 25 authority from every member, or 50 |
+| Tariffs (trade) | Each member its own, halved, or none |
+| Keeping the peace (consultation) | Not asked, or members gain 15% or 30% more infamy |
 | Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
+
+**Strength.** The rules set how strong an organization is, from 50% to 300%, and
+its bonuses grow with it. The usual rules give 100%. Hover a choice to see what
+it adds or takes away.
+
+| Rule | Weaker | Stronger |
+|---|---|---|
+| Shared authority | | 25 authority +50%, 50 authority +100% |
+| Leaving | Free −25% | Infamy too +25% |
+| Attacking a member | | The seat or infamy +25%, both +50% |
+| Other memberships | Allowed, for defense −25% | None alike +25% |
+| Staying out of a call | Free −25% | 25 relations +10%, prestige too +25%, a vote too +50% |
+| When members are called | Land or independence −25%, home soil −50% | |
+| Tariffs | | Halved +25%, none +50% |
+| Keeping the peace | | 15% infamy +25%, 30% infamy +50% |
+
+The tariff rule lowers a member's highest rates by itself, toward every country.
+A free trader gives nothing up. Sharing
+authority takes the technology for it: Multilateral Alliances or International
+Exchange Standards for 25, Intergovernmental Organizations for 50.
 
 Strict rules cost you members. A country with little say under your weighting is
 much less willing to join, and so is one facing a high price for staying out or
@@ -779,17 +802,16 @@ your country, capital, continent, culture or the world. Then pick one of sixteen
 emblems.
 
 **Votes.** One motion stands at a time, for up to three months, and an alert
-tells you when your vote is awaited. Admitting a country and loosening the
-charter need more votes for than against. Deepening the charter, expelling a
-member, acting against a country and changing a rule need two votes for each one
-against.
+tells you when your vote is awaited. Admitting a country, or a
+change that makes the organization weaker, needs more votes for than against.
+Expelling a member, acting against a country and any other change of a rule need
+two votes for each one against.
 
 The other members vote in the motion's last month. Until then the page shows how
 each leans, and hovering a member lists what moves it: relations with the country
 concerned, its needs, wars and rivalries, and the cost. You have that time to
 improve relations with the undecided. Before you propose anything, hover the
-country, or read the line under the charter's buttons, to see how the vote would
-go today. A country remembers a vote about itself: 5 better relations with each
+country to see how the vote would go today. A country remembers a vote about itself: 5 better relations with each
 member that voted its way, 5 worse with the rest.
 
 **Acting against a country** is what a group can do that you can't do alone. The
@@ -799,25 +821,21 @@ trade advantage (trade) or prestige (consultation), and every member's relations
 with it fall by 15. Weigh that before you vote for it against a friend, and
 expect the same if you make rivals inside a strong organization.
 
-**The charter** has three levels. Each one past the first adds the full bonus
-again and takes 25 authority from every member. The second needs Multilateral
-Alliances or International Exchange Standards, the third Intergovernmental
-Organizations. In a defense organization it also binds: a member that stays out
-of another's defense loses 5 relations with it at the first level, but 25
-relations and 10% of its prestige for five years at the second and third. You
+**Staying out.** In a defense organization, a member that stays out of another's
+defense loses 5 relations with it, unless the rules set another price. You
 aren't asked to fight your own ally, bloc partner or subject, or a country you
 have a truce with.
 
 Fellow members count elsewhere too. They lean toward each other's proposals at
 the [United Nations](10-united-nations.md). Members of a defense organization can sign
 a Nuclear Guarantee or Joint Military Exercises without an alliance. A trade or
-consultation charter at the third level counts as alignment for the
+consultation organization that shares 50 authority counts as alignment for the
 [regional unions](#formable-countries), so an economic community can become a
 union without a shared bloc.
 
-A member that opens a diplomatic play against another loses its seat in every
-organization they share before the others are called, and so does one that goes
-to war on the attacker's side. An organization with one member left ends. AI
+Where the rules say so, a member that opens a diplomatic play against another
+loses its seat before the others are called, and so does one that goes to war on
+the attacker's side. An organization with one member left ends. AI
 countries found, join, vote and leave by the same rules, and great powers found
 the most.
 
