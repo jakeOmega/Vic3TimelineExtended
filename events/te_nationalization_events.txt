@@ -753,3 +753,25 @@ te_nationalization.91 = {
 		}
 	}
 }
+
+# The button's price, a day after the monthly pulse
+te_nationalization.92 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_nz_on = yes }
+			te_nz_button_refresh = yes
+		}
+	}
+}
+
+te_nationalization.93 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_nz_button_check_after = yes
+	}
+}

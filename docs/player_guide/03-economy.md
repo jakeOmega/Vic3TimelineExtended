@@ -2570,9 +2570,10 @@ nothing. A claim nobody settles lapses after ten years, and until then lenders
 charge you more.
 
 The base game's Nationalize button still works once an owner has no investment
-rights, but taking several of its levels without compensation brings the same
-claim. You can give the next notice five years after a takeover, once the claim
-is closed and the compensation is paid.
+rights, and charges the same construction price for property owned from outside
+your power bloc, without the interest. Taking several of its levels without
+compensation brings the same claim. You can give the next notice five years
+after a takeover, once the claim is closed and the compensation is paid.
 
 ## Tariffs for all goods at once
 

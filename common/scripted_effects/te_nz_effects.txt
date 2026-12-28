@@ -129,6 +129,87 @@ te_nz_month = {
 		limit = { has_journal_entry = je_te_foreign_property }
 		te_nz_step = yes
 	}
+	# A day later, when no pulse reads a modifier sum that has yet to follow.
+	if = {
+		limit = {
+			NOT = { is_country_type = decentralized }
+			OR = {
+				te_nz_button_gap >= 0.05
+				te_nz_button_gap <= -0.05
+			}
+		}
+		trigger_event = { id = te_nationalization.92 days = 1 }
+	}
+}
+
+# Country scope (ROOT), te_nationalization.92: vanilla's button follows the price of construction (te_nz_values.txt, "the
+# button's price"). te_nz_btn is the rate in force, te_nz_btn_add the modifier's strength.
+te_nz_button_refresh = {
+	te_nz_button_check_before = yes
+	set_variable = { name = te_nz_btn_new value = te_nz_button_add_next }
+	set_variable = { name = te_nz_btn value = te_nz_price_rate }
+	set_variable = { name = te_nz_btn_add value = var:te_nz_btn_new }
+	remove_variable = te_nz_btn_new
+	if = {
+		limit = { has_modifier = te_nz_button_price }
+		remove_modifier = te_nz_button_price
+	}
+	if = {
+		limit = { var:te_nz_btn_add > 0 }
+		add_modifier = { name = te_nz_button_price multiplier = var:te_nz_btn_add }
+	}
+}
+te_nz_button_end = {
+	if = {
+		limit = { has_modifier = te_nz_button_price }
+		remove_modifier = te_nz_button_price
+	}
+	te_pa_drop = { VAR = te_nz_btn }
+	te_pa_drop = { VAR = te_nz_btn_add }
+}
+# Once a game, in the first country the modifier reaches with an owner outside its bloc: vanilla's price before it, and
+# five days after (te_nationalization.93).
+te_nz_button_check_before = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_nz_button_read_once }
+			NOT = { has_modifier = te_nz_button_price }
+			te_nz_price_rate >= 1.25
+			var:te_nz_o1 ?= {
+				is_country_alive = yes
+				NOT = { is_in_same_power_bloc = root }
+			}
+		}
+		var:te_nz_o1 = { save_scope_as = te_nz_who }
+		if = {
+			limit = { te_nz_price_raw > 0 }
+			set_global_variable = te_nz_button_read_once
+			set_variable = { name = te_nz_btn_was value = te_nz_price_raw }
+			trigger_event = { id = te_nationalization.93 days = 5 }
+		}
+	}
+}
+te_nz_button_check_after = {
+	if = {
+		limit = {
+			has_variable = te_nz_btn_was
+			has_variable = te_nz_btn
+			exists = scope:te_nz_who
+		}
+		set_variable = { name = te_nz_btn_got value = { value = te_nz_price_raw divide = var:te_nz_btn_was } }
+		if = {
+			limit = {
+				var:te_nz_btn_got >= { value = var:te_nz_btn multiply = 0.85 }
+				var:te_nz_btn_got <= { value = var:te_nz_btn multiply = 1.15 }
+			}
+			debug_log = "TE_SELF_CHECK OK te_nz_button country=[THIS.GetCountry.GetNameNoFormatting] owner=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] rate=[THIS.Var('te_nz_btn').GetValue|3] raised=[THIS.Var('te_nz_btn_got').GetValue|3] date=[TimeKeeper.GetCurrentDate.GetString] (logged once a game)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_nz_button country=[THIS.GetCountry.GetNameNoFormatting] owner=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] rate=[THIS.Var('te_nz_btn').GetValue|3] raised=[THIS.Var('te_nz_btn_got').GetValue|3] date=[TimeKeeper.GetCurrentDate.GetString] (raised about 1: nationalization_cost doesn't read our modifier for this owner, so a decree is priced too low by the rate; between: the engine adds it to another modifier instead of multiplying)"
+		}
+		remove_variable = te_nz_btn_got
+	}
+	te_pa_drop = { VAR = te_nz_btn_was }
 }
 
 # Country scope, the entry's month.
@@ -329,7 +410,7 @@ te_nz_price_up = {
 		}
 		set_variable = {
 			name = te_nz_cost
-			value = { value = "nationalization_cost(scope:te_nz_who)" multiply = var:te_nz_rate }
+			value = { value = te_nz_vanilla_cost multiply = var:te_nz_rate }
 		}
 		set_variable = { name = te_nz_lv0 value = te_nz_who_levels }
 		set_variable = { name = te_nz_sh0 value = "gdp_ownership_ratio(scope:te_nz_who)" }
@@ -803,7 +884,7 @@ te_nz_watch = {
 					name = te_nz_cost
 					value = {
 						value = var:te_nz_wc$N$
-						subtract = "nationalization_cost(scope:te_nz_who)"
+						subtract = te_nz_vanilla_cost
 						multiply = te_nz_price_rate
 						min = 0
 					}
@@ -817,7 +898,7 @@ te_nz_watch = {
 			limit = { exists = scope:te_nz_who }
 			set_variable = { name = te_nz_w$N$ value = te_nz_who_levels }
 			set_variable = { name = te_nz_wr$N$ value = "relations(scope:te_nz_who)" }
-			set_variable = { name = te_nz_wc$N$ value = "nationalization_cost(scope:te_nz_who)" }
+			set_variable = { name = te_nz_wc$N$ value = te_nz_vanilla_cost }
 		}
 	}
 }
@@ -1058,6 +1139,7 @@ te_nz_close = {
 	# Kept while the rule is on: an AI's hold on what it took, the owner it took it from, and the price of a law broken.
 	if = {
 		limit = { te_nz_on = no }
+		te_nz_button_end = yes
 		te_pa_drop = { VAR = te_nz_hold }
 		te_pa_drop = { VAR = te_nz_last }
 		if = {

@@ -154,8 +154,13 @@ te_nz_who_points = {
 		}
 	}
 }
-# Vanilla's price over the flat rate for those points: 1, times what laws and principles do to it (0.1 to 3 or so).
+# Vanilla's price over the flat rate for those points: 1, times what laws and principles do to it (0.1 to 3 or so), and
+# times what our own modifier does (te_nz_button_price); te_nz_price_read is without it.
 te_nz_price_read = {
+	value = te_nz_price_raw
+	divide = te_nz_button_in_force
+}
+te_nz_price_raw = {
 	value = "nationalization_cost(scope:te_nz_who)"
 	divide = {
 		value = te_nz_who_points
@@ -400,6 +405,53 @@ te_nz_distrust_now = {
 		limit = { has_variable = te_nz_distrust }
 		value = var:te_nz_distrust
 	}
+}
+
+# --- the button's price ---------------------------------------------------------------------------------------------
+# Country scope. While the rule is on, te_nz_button_price raises what vanilla's Nationalize button (and any AI's use of it)
+# costs for property owned from outside the country's power bloc to the price of construction, te_nz_price_rate times
+# vanilla's. A modifier sum adds, so what is added is scaled by the other sources: a principle's -50% still halves it.
+te_nz_button_added = {
+	value = 0
+	if = {
+		limit = {
+			has_modifier = te_nz_button_price
+			has_variable = te_nz_btn_add
+		}
+		value = var:te_nz_btn_add
+	}
+}
+te_nz_button_add_next = {
+	value = te_nz_price_rate
+	subtract = 1
+	multiply = {
+		value = 1
+		add = modifier:country_nationalization_cost_non_members_mult
+		subtract = te_nz_button_added
+		min = 0
+	}
+}
+te_nz_button_gap = {
+	value = te_nz_button_add_next
+	subtract = te_nz_button_added
+}
+# Country scope (scope:te_nz_who an owner): the times nationalization_cost is raised by that modifier now.
+te_nz_button_in_force = {
+	value = 1
+	if = {
+		limit = {
+			has_modifier = te_nz_button_price
+			has_variable = te_nz_btn
+			NOT = { is_in_same_power_bloc = scope:te_nz_who }
+		}
+		value = var:te_nz_btn
+	}
+	min = 1
+}
+# Country scope (scope:te_nz_who an owner): vanilla's price for what it owns here, without that modifier.
+te_nz_vanilla_cost = {
+	value = "nationalization_cost(scope:te_nz_who)"
+	divide = te_nz_button_in_force
 }
 
 # --- vanilla's Nationalize button ----------------------------------------------------------------------------------

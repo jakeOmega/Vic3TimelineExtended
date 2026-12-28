@@ -148,7 +148,7 @@
  setting_te_nationalization_basic:0 "Basic Nationalization"
  setting_te_nationalization_basic_desc:0 "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question."
  setting_te_nationalization_enabled:0 "Expanded Nationalization"
- setting_te_nationalization_enabled_desc:0 "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested."
+ setting_te_nationalization_enabled_desc:0 "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. The Nationalize button charges the price of construction for foreign property. Untested."
  setting_te_organizations_disabled:0 "Organizations Disabled"
  setting_te_organizations_disabled_desc:0 "No organizations are founded. Turned off mid-game, those that exist end within a month."
  setting_te_organizations_enabled:0 "Organizations Enabled"
