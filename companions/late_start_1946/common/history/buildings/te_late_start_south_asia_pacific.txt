@@ -6736,7 +6736,7 @@ BUILDINGS = {
 					building = { type = "building_fishing_wharf" country = "c:SIA" levels = 2 region = "STATE_TENASSERIM" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steam_trawlers" "pm_unrefrigerated" }
+				activate_production_methods = { "pm_simple_fishing" "pm_unrefrigerated" }
 			}
 			create_building = {
 				building = "building_iron_mine"
@@ -6757,7 +6757,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_opium_plantation"
 				add_ownership = {
-					building = { type = "building_opium_plantation" country = "c:SIA" levels = 3 region = "STATE_TENASSERIM" }
+					building = { type = "building_opium_plantation" country = "c:SIA" levels = 2 region = "STATE_TENASSERIM" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_opium_plantation" "pm_road_carts" "pm_hand_harvesting" }
