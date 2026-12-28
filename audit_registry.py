@@ -399,7 +399,8 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "building_scope_variable_audit",
-        "A variable set or read in building scope. Buildings hold no variables (#519).",
+        "A variable set or read in the scope of a building, military formation, combat unit or pop. None of "
+        "them holds variables (#519): the game logs an error and does nothing.",
         where="trailing on the flagged operation or the bare `var:X` line",
     ),
     Audit(

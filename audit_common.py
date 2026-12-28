@@ -156,13 +156,9 @@ _SCOPE_BUILDING = frozenset(
     f"{kind}_scope_building" for kind in ("every", "random", "ordered", "any"))
 
 
-def building_iterators(mod_path: str | None = None) -> frozenset[str]:
-    """Every iterator (`any_`, `every_`, `random_`, `ordered_`) whose block
-    runs in a building, per `docs/engine/iterator_targets_summary.txt`
-    (`name|targets`, from the engine's own dump): `*_scope_building` and
-    `*_scope_regional_hqs` as of 1.15.3. A name guess missed the regional HQ
-    walks (#2271). `mod_path` defaults to this repository; with no summary
-    there, the four `*_scope_building` forms."""
+def iterators_into(targets: frozenset[str], mod_path: str | None = None) -> frozenset[str]:
+    """Every iterator whose block can run in one of the `targets` scope types,
+    per `docs/engine/iterator_targets_summary.txt`; empty with no summary."""
     root = mod_path or os.path.dirname(os.path.abspath(__file__))
     found: set[str] = set()
     try:
@@ -170,12 +166,22 @@ def building_iterators(mod_path: str | None = None) -> frozenset[str]:
             for line in fh:
                 if line.startswith("#") or "|" not in line:
                     continue
-                name, _, targets = line.strip().partition("|")
-                if "building" in {t.strip() for t in targets.split(",")}:
+                name, _, scopes = line.strip().partition("|")
+                if targets & {t.strip() for t in scopes.split(",")}:
                     found.add(name.strip())
     except OSError:
         pass
-    return frozenset(found) or _SCOPE_BUILDING
+    return frozenset(found)
+
+
+def building_iterators(mod_path: str | None = None) -> frozenset[str]:
+    """Every iterator (`any_`, `every_`, `random_`, `ordered_`) whose block
+    runs in a building, per `docs/engine/iterator_targets_summary.txt`
+    (`name|targets`, from the engine's own dump): `*_scope_building` and
+    `*_scope_regional_hqs` as of 1.15.3. A name guess missed the regional HQ
+    walks (#2271). `mod_path` defaults to this repository; with no summary
+    there, the four `*_scope_building` forms."""
+    return iterators_into(frozenset({"building"}), mod_path) or _SCOPE_BUILDING
 
 
 def write_text(path: str, text: str) -> None:
