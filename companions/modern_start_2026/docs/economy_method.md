@@ -35,6 +35,8 @@ countries, since the Congo is too poor in the plan to run more mines.
   incomes could buy with everyone at work. Planned for the starting wealth, rich countries had a third less to do.
 - **Town centers** come with the other buildings, whatever anyone buys. A plan that is paid for filling jobs takes department stores
   everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
+  No plan has them now. In the eighteenth test game the towns of Britain, France and Italy had them, found 46% of the staff that takes, against
+  80 to 98% elsewhere, and these three made the least of what was planned for them.
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`).
   On the newest alone the plan has work for 68% of America's workers, and with the one before it for 83%.
 - **The opening day.** While the game works out January 1 no power plant has run, so it takes every method that requires electricity or
@@ -48,8 +50,8 @@ countries, since the Congo is too poor in the plan to run more mines.
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
 - **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
-  February and July of the seventeenth test game. Russia stood at 1.11, China at 1.03, India and the United States at 1.00, Germany at 0.91
-  and Britain at 0.85. France and Italy, at 0.94 in February, called up their armies in April, so February counts twice for them. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
+  February and June of the eighteenth test game. Russia stood at 1.08, China and India at 1.05, the United States at 1.00, Germany at 0.94,
+  Britain at 0.88, Italy at 0.88 and France at 0.87. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
   of 1.5. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
   what people buy, not the number of workers, held their plans back.
@@ -58,14 +60,18 @@ countries, since the Congo is too poor in the plan to run more mines.
   pay, and the AI looks for new methods less often (both in `zz_te_modern_start_defines.txt`). In the sixteenth only 9% of buildings changed methods by
   July, and about two thirds of the growth was construction: investors spend a 24th of their pool a week, and the pools began empty. So
   each country starts with a pool (`te_modern_start_fill_investment_pools`) and orders waiting (`te_modern_start_building_work`). In the
-  seventeenth output grew 9.2% from February to August.
-- **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1:
-  companies had spent them, and more, on buildings that stood already. Buying costs 250 per construction point, so a chip factory is 2.5M and a
-  data network 1.25M. Investors now buy a tenth as often (`BUILDING_PRIVATIZATION_CHANCE`). Where the pools were left alone, builders were
-  asked for half again what they could make in February, so the pools start at 3% of GDP instead of 5%, and there are a fifth more builders.
-  Builders have no work until about the third week, when the first sites have their crews, and some leave.
+  seventeenth output grew 9.2% from February to August. By June it had grown 4.7%, and in the eighteenth 5.7%.
+- **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1.
+  In America companies had spent some 330M and in China 420M on buildings that stood already. Buying costs 250 per construction point, so a
+  chip factory is 2.5M and a data network 1.25M. At a tenth of vanilla's `BUILDING_PRIVATIZATION_CHANCE` they still spent 250M and 140M in
+  the eighteenth, and America's builders had a quarter of their work on February 1. Now it is a fiftieth. (To count this from a save,
+  compare with the holdings companies start with: a save writes `building_company_apple` for the files' `company_apple`.) Where the pools were
+  left alone, builders were asked for half again what they could make in February, so the pools start at 3% of GDP instead of 5%, and there
+  are a fifth more builders. They have no work until about the third week, when the first sites have their crews, and some leave.
 - **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
-  (`SPARE_POWER`).
+  (`SPARE_POWER`). In the eighteenth they made enough in February and 6% too little by June. The smart systems of the newest plants cost a level
+  1,100 a week and save some 500 in wages, so a sixth of the plants that had them went back to manual work, with four times the staff to
+  find, and the others kept 78% of theirs. Plants with centralized control kept 97%, so those that burn fuel start with that (`CONTROL_ROOM`).
 - **Gas.** The game has no such good, so a gas plant burns coal here, with a method of this mod's own that halves its emissions
   (`pm_te_modern_start_natural_gas`). Countries that burn more gas than coal have it (`on_gas`), Russia among them. Without it America
   emitted more than China in the sixteenth test game. In the seventeenth the main mod's carbon capture stood for gas, and its steel, engines and

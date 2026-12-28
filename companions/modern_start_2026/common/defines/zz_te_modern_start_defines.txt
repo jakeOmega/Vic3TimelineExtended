@@ -67,9 +67,10 @@ NAI = {
 	PRODUCTION_METHOD_CHANCE_TO_CHANGE = 0.015	# the main mod's 0.05, vanilla 0.1
 }
 
-# How often investors buy a building that stands instead of having one built. In the seventeenth test game big companies spent the
-# whole investment pool on that in January: Amazon and Google bought 474 data networks of other owners, Tencent, Alibaba and Huawei 675,
-# TSMC 123 chip factories. A chip factory costs 2.5M to buy, so nothing was left to build with in the United States, China, Japan and Taiwan
+# How often investors buy a building that stands instead of having one built. In the seventeenth test game companies spent America's and
+# China's whole investment pools on that in January: some 330M and 420M, most of it for data networks. At 5.0, in the eighteenth, China's
+# spent a third of that, but America's still about 250M, for 74 chip factories at 2.5M each and 40 data networks, and builders had a quarter of
+# their work on February 1
 NAI = {
-	BUILDING_PRIVATIZATION_CHANCE = 5.0		# vanilla 50
+	BUILDING_PRIVATIZATION_CHANCE = 1.0		# vanilla 50
 }

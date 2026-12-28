@@ -110,6 +110,10 @@ HEADROOM = 1.2              # the trade centers a country gets against what the 
 GRID = "building_grid_transfer_station"
 SPARE_POWER = 1.15          # the electricity made against what the plan's buildings use: in the sixteenth test game they used 14% more than
                             # was made on February 1
+CONTROL_ROOM = 1            # the most machines a plant that burns fuel starts with: centralized control, not smart systems. Those cost it
+                            # 1,100 a level a week to save some 500 in wages. In the eighteenth test game a sixth of the plants that had them
+                            # went back to manual work by June, with four times the staff to find, and the rest kept 78% of theirs;
+                            # plants with centralized control kept 97%
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
 UNSOLD = 1.5                # what a good made in a town and not sold there costs a plan, against its price. At the 0.3 of others, towns
                             # took department stores for the jobs in them and made three times the services anyone bought
@@ -261,7 +265,10 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
             if not allowed:
                 picked = [None]
             elif i == 0 and building == "building_urban_center":
-                picked = allowed        # the game sets how many there are, so what each makes has to fit the buyers
+                # The game sets how many there are, so what each makes has to fit the buyers. No department stores: they ask for
+                # half as many people again, and in the eighteenth test game the towns that had them, in Britain, France and Italy, found
+                # 46% of theirs against 80 to 98% elsewhere, and these three made the least of what was planned
+                picked = [n for n in allowed if n != "pm_department_stores"]
             elif building == build_services.OFFICE and i == 0 and gdp < 1500:
                 picked = allowed[:2][-1:]       # files in drawers: more clerks, and a third less paper for the same work
             elif i == 0 and building == "building_power_plant":     # the newest on coal and the newest on oil
@@ -276,6 +283,8 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
             elif re.search(r"automat|harvest|mechan|train|steam|transport|street|lighting", group):
                 # The richer, the more machines, with the method before it as the choice that employs more people
                 at = max(0, round((len(allowed) - 1) * min(1.0, gdp / 9000)) - behind)
+                if building == "building_power_plant":
+                    at = min(at, CONTROL_ROOM)
                 picked = allowed[max(0, at - 1):at + 1] if building in FACTORIES and "automat" in group else [allowed[at]]
             else:
                 kinds = {tuple(sorted(g for g, n in method(name).goods.items() if n > 0)): name for name in allowed}

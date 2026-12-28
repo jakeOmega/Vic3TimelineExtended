@@ -25,7 +25,7 @@ POPULATION = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_CHUGOKU = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_DZUNGARIA = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
@@ -58,10 +58,10 @@ POPULATION = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_HOKKAIDO = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_HOKUSHINETSU = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_HUNAN = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
@@ -73,19 +73,19 @@ POPULATION = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_KANSAI = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_KANTO = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_KYOTO = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_KYUSHU = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_LAOS = {
-		region_state:LAO = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.76 } }
+		region_state:LAO = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.76 } }
 	}
 	s:STATE_MEKONG = {
 		region_state:VNM = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.96 } }
@@ -116,7 +116,7 @@ POPULATION = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_RYUKYU_ISLANDS = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_SAKHALIN = {
 		region_state:RUS = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
@@ -141,7 +141,7 @@ POPULATION = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_SHIKOKU = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_SICHUAN = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
@@ -159,20 +159,20 @@ POPULATION = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
 	}
 	s:STATE_TOHOKU = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_TOKAI = {
-		region_state:JAP = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:JAP = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_TONKIN = {
 		region_state:VNM = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.96 } }
 	}
 	s:STATE_ULIASTAI = {
-		region_state:MGL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
+		region_state:MGL = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_URGA = {
 		region_state:RUS = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.98 } }
-		region_state:MGL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
+		region_state:MGL = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_WESTERN_HUBEI = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }
