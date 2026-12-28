@@ -35,6 +35,13 @@ je_te_resistance = {
 
 	scripted_progress_bar = te_ins_resistance_bar
 
+	# The engine moves the bar by its breakdown too: back to the level.
+	on_weekly_pulse = {
+		effect = {
+			te_ins_sync_bar_occupied = yes
+		}
+	}
+
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_te_resistance_invalid_conclusion_desc
@@ -114,37 +121,66 @@ je_te_occupation = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_occupation_status_pacification
-				trigger = { te_ins_pacifies = yes }
+				desc = je_te_occupation_over
+				trigger = { te_ins_is_occupier = no }
 			}
-			triggered_desc = {
-				desc = je_te_occupation_status_reprisals
-				trigger = { te_ins_takes_reprisals = yes }
-			}
-			triggered_desc = {
-				desc = je_te_occupation_status_garrison
-				trigger = { always = yes }
-			}
-		}
-		first_valid = {
-			triggered_desc = {
-				desc = je_te_occupation_by_law
-				trigger = { NOT = { has_variable = te_ins_posture } }
-			}
-			triggered_desc = {
-				desc = je_te_occupation_chosen
-				trigger = { always = yes }
-			}
-		}
-		first_valid = {
 			triggered_desc = {
 				desc = je_te_occupation_costs
 				trigger = { has_variable = te_ins_worst_in }
 			}
 		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_armed
+				trigger = {
+					te_ins_is_occupier = yes
+					var:te_ins_worst_in ?= { te_ins_t_arms > 0 }
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_status_pacification
+				trigger = {
+					te_ins_is_occupier = yes
+					te_ins_pacifies = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_reprisals
+				trigger = {
+					te_ins_is_occupier = yes
+					te_ins_takes_reprisals = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_garrison
+				trigger = { te_ins_is_occupier = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_by_law
+				trigger = {
+					te_ins_is_occupier = yes
+					NOT = { has_variable = te_ins_posture }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_occupation_chosen
+				trigger = { te_ins_is_occupier = yes }
+			}
+		}
 	}
 
 	scripted_progress_bar = te_ins_occupation_bar
+
+	# The engine moves the bar by its breakdown too: back to the level.
+	on_weekly_pulse = {
+		effect = {
+			te_ins_sync_bar_occupier = yes
+		}
+	}
 
 	scripted_button = te_ins_garrison_button
 	scripted_button = te_ins_pacification_button

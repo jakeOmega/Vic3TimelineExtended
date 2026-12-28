@@ -1,4 +1,7 @@
-﻿# Resistance (docs/systems/mod_systems/proxy_war.md), written by te_ins_refresh_*.
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md), written by te_ins_refresh_*. The
+# monthly_progress lines are the hover's breakdown and add up to te_ins_step, the change te_ins_month
+# makes to te_ins_level. The engine adds them to the bar as well, so each entry's weekly pulse sets it
+# back to the level (te_ins_sync_bar_*).
 te_ins_resistance_bar = {
 	name = "te_ins_resistance_bar_name"
 	desc = "te_ins_resistance_bar_desc"
@@ -8,6 +11,45 @@ te_ins_resistance_bar = {
 	start_value = 0
 	min_value = 0
 	max_value = 100
+
+	monthly_progress = {
+		add = {
+			desc = "te_ins_bar_land_tt"
+			value = owner.te_ins_t_occupation
+		}
+		add = {
+			desc = "te_ins_bar_army_tt"
+			value = owner.te_ins_t_outmatched
+		}
+		add = {
+			desc = "te_ins_bar_arms_tt"
+			value = owner.te_ins_t_arms
+		}
+		add = {
+			desc = "te_ins_bar_standing_tt"
+			value = owner.te_ins_t_standing
+		}
+		add = {
+			desc = "te_ins_bar_militia_tt"
+			value = owner.te_ins_t_militia
+		}
+		add = {
+			desc = "te_ins_bar_posture_tt"
+			value = owner.te_ins_t_posture
+		}
+		add = {
+			desc = "te_ins_bar_floor_tt"
+			value = owner.te_ins_b_floor
+		}
+		add = {
+			desc = "te_ins_bar_now_tt"
+			value = owner.te_ins_b_now
+		}
+		add = {
+			desc = "te_ins_bar_limit_tt"
+			value = owner.te_ins_b_limit
+		}
+	}
 }
 
 te_ins_occupation_bar = {
@@ -19,4 +61,43 @@ te_ins_occupation_bar = {
 	start_value = 0
 	min_value = 0
 	max_value = 100
+
+	monthly_progress = {
+		add = {
+			desc = "te_ins_bar_land_tt"
+			value = owner.te_ins_w_t_occupation
+		}
+		add = {
+			desc = "te_ins_bar_army_tt"
+			value = owner.te_ins_w_t_outmatched
+		}
+		add = {
+			desc = "te_ins_bar_arms_tt"
+			value = owner.te_ins_w_t_arms
+		}
+		add = {
+			desc = "te_ins_bar_standing_theirs_tt"
+			value = owner.te_ins_w_t_standing
+		}
+		add = {
+			desc = "te_ins_bar_militia_tt"
+			value = owner.te_ins_w_t_militia
+		}
+		add = {
+			desc = "te_ins_bar_posture_theirs_tt"
+			value = owner.te_ins_w_t_posture
+		}
+		add = {
+			desc = "te_ins_bar_floor_tt"
+			value = owner.te_ins_w_b_floor
+		}
+		add = {
+			desc = "te_ins_bar_now_tt"
+			value = owner.te_ins_w_b_now
+		}
+		add = {
+			desc = "te_ins_bar_limit_tt"
+			value = owner.te_ins_w_b_limit
+		}
+	}
 }

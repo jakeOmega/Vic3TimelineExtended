@@ -13,6 +13,7 @@ from test_proxy_war import _block, _read
 SYSTEMS = {
     "te_ops_on": ("te_one_party_triggers.txt", r"hold_on_power|party_rival|backing_\w+|ops_\w+"),
     "te_reb_on": ("te_rebellion_triggers.txt", r"rebellion\w*|reb_\w+"),
+    "te_proxy_war_on": ("te_proxy_war_triggers.txt", r"resistance"),
     "te_prc_on": ("te_price_controls_triggers.txt", r"price_controls|pent_up_prices|prc_\w+"),
     "te_spr_on": ("te_superpower_triggers.txt", r"spr_\w+|non_alignment"),
     "te_cease_fire_on": ("te_cease_fire_triggers.txt", r"cease_fire\w*|cfl_\w+"),

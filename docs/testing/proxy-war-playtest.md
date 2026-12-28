@@ -32,3 +32,5 @@ Each logs once a game to `debug.log`.
    occupier's and in the Map Room, and the amber stripes leave a country within a month of its last backer stopping.
 
 **The client is asked** (2026-12-28). Seen the same day: Brazil refused (-10), the Riograndense Republic, facing a stronger army, agreed (+40) and had the pact within six days. Still to see, once: in a player's own civil war, `te_px.6` asks before any arms come.
+
+**Resistance to Occupation, after the owner's look** (2026-12-28), once, as an occupier: the bar's hover lists the reasons and their sum is the change at the next month; the bar's fill matches the figure in the text within a week of the month's turn; the day after a peace the strain modifier is gone and the page says so, then closes within four days.

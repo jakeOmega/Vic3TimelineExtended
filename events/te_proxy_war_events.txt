@@ -30,6 +30,16 @@ te_px.10 = {
 	}
 }
 
+# Hidden: the day after a peace, Resistance ends with the war (te_ins_peace_signed).
+te_px.11 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ins_peace = yes
+	}
+}
+
 # Whose War Is It?: a great power chooses a side in another country's civil war.
 te_px.1 = {
 	type = country_event
