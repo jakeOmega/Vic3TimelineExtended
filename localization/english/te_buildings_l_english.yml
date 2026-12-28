@@ -163,7 +163,7 @@
  building_fusion_plant_throughput_add_desc:0 "A bonus or penalty to both input and output of Fusion Plant buildings"
  building_galician_boryslaw_oil_field:0 "Galician Borysław Oil Field"
  building_garrison:0 "Garrison"
- building_garrison_desc:0 "Soldiers quartered among people who do not want us there. We pay their wages and supply their weapons and food, and most of them are hired in the state itself.\n\nEach level holds #v 1,000#! soldiers and officers. A [concept_te_reb_garrison] makes a [concept_te_rebellion] less likely, and helps the army reach the rebels if one begins."
+ building_garrison_desc:0 "Soldiers quartered among people who do not want us there. We pay their wages and supply their weapons, food and clothes, and most of them are hired in the state itself.\n\nEach level holds #v 1,000#! soldiers and officers. A [concept_te_reb_garrison] makes a [concept_te_rebellion] less likely, and helps the army reach the rebels if one begins."
  building_gavrilovic_petrinja_meatworks:0 "Gavrilović Petrinja Meatworks"
  building_gazprom_lakhta_center:0 "The Lakhta Center"
  building_ge_schenectady_works:0 "GE Schenectady Works"

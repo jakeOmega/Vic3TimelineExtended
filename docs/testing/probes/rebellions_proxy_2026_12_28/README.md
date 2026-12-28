@@ -1,5 +1,7 @@
 # Rebellions, Arm the Rebels, garrisons, Resistance: a first look
 
+**Run on the desktop, 2026-12-28 17:27 to about 18:05 UTC:** every step done; the result is in `docs/testing/rebellions-playtest.md`.
+
 **First run, 2026-12-28 07:49 to 08:16 UTC:** steps 1 to 6 done; no garrison was built, arms made no difference, `rr_abroad` started 67
 rebellions instead of 2, and the Claude app's window came up over the game before step 7. The mod and the scripts are changed since.
 Run it again whole, from a commit that holds the changes, with the Claude app minimized before `start`.

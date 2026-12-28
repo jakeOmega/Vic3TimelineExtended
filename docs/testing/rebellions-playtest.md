@@ -11,6 +11,7 @@
 | `reb_civil_war_handover` | a movement with a rebellion starts its civil war | the start's hook matched the movement and gave the uprising its fighters | the war began and the seat still held its record: the hook read the movement before the engine linked it to the war | call `te_reb_on_uprising` a day later, from a hidden event |
 | `gar_order_builds` | the month after the order first added soldiers | the garrison has the levels asked for | it has none, or another number | `create_building` with `level =` on a state with none, and one level a month |
 | `gar_order_cuts` | the month after the order's first cut | the garrison has the levels asked for | it kept its levels or is gone | never cut; leave spare levels to the player |
+| `gar_ai_keeps` | once a game, after 200 state-months of AI garrisons | at most 4 of them ended with fewer levels than the order left | more: the AI still takes them down (`TE_GAR lost` lines name them) | `can_downsize = { always = no }` for the AI, or `downsizeable = no` |
 
 **Garrisons** ([doc](../systems/mod_systems/garrisons.md)), once each: take land in a war and see that it asks for a garrison within a month (`grep TE_GAR debug.log`), that a bought or released state doesn't, and that the need goes when the land does. In an unattended run, look at what garrisons cost the AI after a large conquest.
 
@@ -55,3 +56,4 @@ In all three games:
 ## Games
 
 - **2026-12-28, Britain, March to September 1836** (the plan and its result: `probes/rebellions_proxy_2026_12_28/README.md`). The panel, its four forecasts and Arm the Rebels from the Interactions list work, with no error line of ours. No garrison was built in 34 states, and Kiev with British arms lost ground as fast as Normandy without. Both are changed since and unseen. The Popups window and the Resistance entry were not reached.
+- **2026-12-28, Britain, January to November 1836, on the desktop** (`c09d4bd3f`). Garrisons are built, filled and charged as the panel says (the USA: five levels, £631K; `gar_order_builds` OK). Arms gave Kiev a push of 0.77 and it lost 1.5 ground in two months while Normandy and Ulster lost more; it still ended on June 27, two days before Ulster. The Popups window works. No error line of ours. Once the AI ran Britain, its seven Irish levels went twice in two months and were bought again: `can_downsize` stops that since, unseen. Not seen: a rebellion that becomes a civil war, whether Notification replaces a popup, `gar_order_cuts`.

@@ -31,4 +31,4 @@ Each logs once a game to `debug.log`.
 8. **The map** (2026-12-25), once in a war with an occupation: Resistance draws the same on the occupied country's page, the
    occupier's and in the Map Room, and the amber stripes leave a country within a month of its last backer stopping.
 
-**The client is asked** (2026-12-28), once: offer arms to an AI at war and to one much stronger than its enemy. The first takes them (the acceptance breakdown shows "from facing a stronger army") and the pact stands with 50 influence used; the second refuses. In a player's own civil war, `te_px.6` asks before any arms come.
+**The client is asked** (2026-12-28). Seen the same day: Brazil refused (-10), the Riograndense Republic, facing a stronger army, agreed (+40) and had the pact within six days. Still to see, once: in a player's own civil war, `te_px.6` asks before any arms come.
