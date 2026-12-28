@@ -1184,12 +1184,20 @@
   "ko": "힘 과시"
  },
  "te_ecw_parade_button_desc": {
-  "en": "Hold maneuvers where the other power can see them. It raises our prestige and costs our army money for two years.",
-  "ko": "상대 강대국이 볼 수 있는 곳에서 기동 훈련을 합니다. 우리의 위신이 오르고, 2년 동안 육군에 비용이 듭니다."
+  "en": "Hold maneuvers where the other power can see them. For two years they raise our prestige, please our armed forces and cost our army money.",
+  "ko": "상대 강대국이 볼 수 있는 곳에서 기동 훈련을 합니다. 2년 동안 우리의 위신이 오르고, 군대가 만족하며, 육군에 비용이 듭니다."
  },
  "te_ecw_parade_desc": {
   "en": "We have held maneuvers where the other power could see them.",
   "ko": "우리는 상대 강대국이 볼 수 있는 곳에서 기동 훈련을 했습니다."
+ },
+ "te_ecw_parade_soviet": {
+  "en": "Parade on Red Square",
+  "ko": "붉은 광장 열병식"
+ },
+ "te_ecw_parade_soviet_desc": {
+  "en": "Our newest weapons have crossed Red Square, for our own people and the foreign attachés to see.",
+  "ko": "우리의 최신 무기가 우리 국민과 외국 무관들이 지켜보는 가운데 붉은 광장을 지나갔습니다."
  },
  "te_ecw_party_unsure": {
   "en": "A Softer Line",

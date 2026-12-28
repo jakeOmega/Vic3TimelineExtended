@@ -1,0 +1,9 @@
+﻿# Vanilla's AI gives Cooperative Ownership 400 in a Council Republic and Command Economy 250, so the AI's Soviet Union gave up
+# the plan in July 1949 in the owner's game of December 27, 2026, and could then enact Anarchy, which needs Cooperative Ownership.
+# ai_will_do is the AI's veto; players can enact the law as ever. Vanilla has no ai_will_do on this law
+# (test_late_start_1946.py). docs/nations_method.md, "Communist parties in power"
+INJECT:law_cooperative_ownership = {
+	ai_will_do = {
+		NOT = { te_late_start_keeps_the_plan = yes }
+	}
+}

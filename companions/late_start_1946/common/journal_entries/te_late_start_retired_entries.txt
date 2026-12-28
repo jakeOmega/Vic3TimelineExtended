@@ -780,3 +780,181 @@ REPLACE:je_spain_provisional_government = {
 		}
 	}
 }
+
+# The national revivals of the 19th century, with their poets and secret societies. Any country with an agitated Ukrainian or
+# Byelorussian people could open them, the Soviet Union among them.
+REPLACE:je_ukraine_cultural_renaissance = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_belarus_cultural_renaissance = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The First International's Spanish members of the 1870s.
+REPLACE:je_spanish_anarchism = {
+	icon = "gfx/interface/icons/invention_icons/anarchy.dds"
+	group = je_group_historical_content
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The first Communist movements, news in 1848. By 1946 there had been Communist parties everywhere for 25 years. A country that
+# becomes a council republic still gets State and Revolution, from its law (communism.2).
+REPLACE:je_communism_1 = {
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	group = je_group_socialism
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The scare of 1919, in any country with a Communist power near. America's of 1947 has its own entry (je_te_amer46_red_scare).
+REPLACE:je_the_red_scare = {
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	group = je_group_crises
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# The founding of Scotland Yard, for any country with a police force.
+REPLACE:je_scotland_yard = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+# Arts and causes of the 19th century. te_late_start_old_business sets what each one waits for, but a country founded later has
+# that only from its first month's end, and these can open before.
+REPLACE:je_romanticism = {
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_realism = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_camera = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_film = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_technology
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_liberalism_1 = {
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_corn_laws = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+REPLACE:je_south_american_national_identity_emergence = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_internal_affairs
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}

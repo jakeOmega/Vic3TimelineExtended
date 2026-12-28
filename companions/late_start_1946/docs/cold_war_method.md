@@ -145,6 +145,7 @@ size is a judgment.
 | `.66` The inspectors | The Soviet Union shows how few bombs it has: less prestige and legitimacy for five years, and an angry army |
 | `.67` to `.70` Coal and steel | Steelmakers dislike the pool in France and its smaller partners, unions and those who want one Germany in West Germany. A Britain that joins angers its unions, and its bloc loses 5 cohesion |
 | `.81` June 17 | Giving way costs the bloc 10 cohesion and makes 5% of Poles, Czechs, Slovaks and Hungarians radical. Tanks bring 3 |
+| Show Our Strength (the entry's button) | For two years, 5% more prestige, 2 more approval from the Armed Forces and 5% dearer military goods. The Soviet Union, whose May Day and November parades were for the people at home too, also gains 5 legitimacy and pays 8%: consumer goods lost out to the military there. Both pay 5 tension and 10 relations |
 | `.85` Germans in uniform | Agreeing angers French unions, the army for a while, and the street |
 
 ## Defaults picked for the owner to change

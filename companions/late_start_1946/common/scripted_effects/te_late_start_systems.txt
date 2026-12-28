@@ -211,14 +211,34 @@ te_late_start_selfcheck_expectations = {
 	}
 }
 
-# Country scope, called from history/buildings before a state's oil, rubber or gold is found: these are fields and
-# plantations at work for years, so vanilla's Oil!, Rubber Rush and Gold Rush! (on_resource_discovered) stay away. Each
+# Country scope, called from history/buildings for every owner of a state before anything is found in it, because the game
+# tells each owner of a split state of a find in any part: Portugal's rubber in Mozambique gave Britain a Rubber Rush in its
+# strip there. These are fields and plantations at work for years, so vanilla's Oil!, Rubber Rush and Gold Rush! (on_resource_discovered) stay away. Each
 # variable is the wait vanilla itself sets after a rush. They lapse by February, and a field found during the game brings
 # its rush as ever.
 te_late_start_old_finds = {
 	set_variable = { name = oil_rush_active days = 31 }
 	set_variable = { name = rubber_rush_event_var days = 31 }
 	set_variable = { name = goldrush_active days = 31 }
+}
+
+# Country scope, once a country: as the campaign opens, and in the first month of one founded or freed later (India, Israel),
+# which would otherwise meet duels, national anthems and the Opium Wars as news. Each is what vanilla sets once the business
+# is done.
+te_late_start_old_business = {
+	set_variable = te_late_start_old_business_done
+	set_variable = completed_romanticism_je
+	set_variable = realism_je_done
+	set_variable = camera_je_done
+	set_variable = film_je_done
+	set_variable = liberalism_1_done
+	set_variable = corn_laws_abolished
+	set_variable = nihilist_movement_dissolved
+	set_variable = completed_culture_genesis
+	set_variable = opium_wars_start_var
+	set_variable = national_anthem_var
+	set_variable = duels_banned
+	set_variable = oscar_wilde_var
 }
 
 # No scope, as the campaign opens. History keeps vanilla's The Dictatorship of the Proletariat (communism.2) from the five
@@ -236,6 +256,15 @@ te_late_start_settled_revolutions = {
 	te_late_start_social_revolution = { TAG = YUG }
 	te_late_start_social_revolution = { TAG = ALB }
 	te_late_start_social_revolution = { TAG = PCN }
+	# Vanilla gives Russia's army Tsarist views on the first day of any campaign, and takes them away as the Red Army is made
+	c:RUS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_tsarist }
+				remove_ideology = ideology_tsarist
+			}
+		}
+	}
 	if = {
 		limit = {
 			c:RUS ?= {

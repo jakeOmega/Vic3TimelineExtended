@@ -740,9 +740,10 @@ The merge is complete once every core culture has switched, and its journal
 entry completes once every culture that joined has. A complete merge belongs to
 no one: any country that has the merged culture or a core culture as a primary
 culture, and the merge's technology, can bring in a culture that qualifies in
-that country, the country that completed the merge included. The journal entry
-stays open to such a country, the culture joins at the next yearly count, and
-that country's subjects and bloc convert it. A merge that builds on another, such as Latin
+that country, the country that completed the merge included. The culture joins at
+the next yearly count, and that country's subjects and bloc convert it. The
+journal entry closes once the merge is complete, and comes back when your sphere
+holds a tenth of the people in the homeland of a culture that could still join. A merge that builds on another, such as Latin
 on French, takes the other's culture only once that merge is complete with
 every joined culture switched, or before any culture has joined it, and from
 then on the smaller merge takes no more cultures. A culture that never joined

@@ -782,6 +782,7 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
+		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
 	c:GBR ?= {
@@ -806,7 +807,7 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
 		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
-	s:STATE_MALAYA.region_state:GBR ?= {
+	s:STATE_GOLD_COAST.region_state:GBR ?= {
 		te_late_start_run_on_here = { BUILDING = building_art_academy PM = pm_film_art }
 	}
 	c:GFR ?= {
@@ -860,6 +861,8 @@ te_late_start_power_on = {
 	}
 	c:HND ?= {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
+		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
+		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 	}
 	c:HON ?= {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
@@ -1060,7 +1063,6 @@ te_late_start_power_on = {
 	c:SUD ?= {
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_arcades }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
-		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
 	c:SWE ?= {
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
