@@ -1109,6 +1109,20 @@ types te_organizations_types
 					size = { 150 30 }
 				}
 				blockoverride "view_click" {
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_u_5'), '(CFixedPoint)5' )]"
+					tooltip = "[Concatenate( Localize('te_io_u_5_5_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) ) )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_u_5_5"
+				}
+			}
+			te_io_rule_button = {
+				blockoverride "view_size" {
+					size = { 150 30 }
+				}
+				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
 					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_u_5'), '(CFixedPoint)2' )]"
@@ -1144,20 +1158,6 @@ types te_organizations_types
 				}
 				blockoverride "view_text" {
 					text = "te_io_u_5_4"
-				}
-			}
-			te_io_rule_button = {
-				blockoverride "view_size" {
-					size = { 150 30 }
-				}
-				blockoverride "view_click" {
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_u_5'), '(CFixedPoint)5' )]"
-					tooltip = "[Concatenate( Localize('te_io_u_5_5_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) ) )]"
-				}
-				blockoverride "view_text" {
-					text = "te_io_u_5_5"
 				}
 			}
 		}
@@ -1694,6 +1694,508 @@ types te_organizations_types
 		}
 	}
 
+	### The same, only to read: for whoever can't move a change now, as a country that isn't in
+	### it. Disabled buttons don't show which one is pressed.
+	type te_io_rules_read = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_1_tt"
+				text = "te_io_u_1"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_1_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_1_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)1' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_2_tt"
+				text = "te_io_u_2"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_2_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_2_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)2' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_3_tt"
+				text = "te_io_u_3"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_3_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_3_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)3' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_4_tt"
+				text = "te_io_u_4"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_4_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_4_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)4' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_5_tt"
+				text = "te_io_u_5"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_5_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_5_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)5' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_6_tt"
+				text = "te_io_u_6"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_6_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_6_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)6' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_14_tt"
+				text = "te_io_u_14"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_14_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_14_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)14' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_7_tt"
+				text = "te_io_u_7"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_7_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_7_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)7' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_8_tt"
+				text = "te_io_u_8"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_8_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_8_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)8' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_9_tt"
+				text = "te_io_u_9"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_9_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_9_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)9' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_10_tt"
+				text = "te_io_u_10"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_10_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_10_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)10' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_11_tt"
+				text = "te_io_u_11"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_11_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_11_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)11' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_trade'), '(CFixedPoint)1' )]"
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_12_tt"
+				text = "te_io_u_12"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_12_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_12_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)12' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_council'), '(CFixedPoint)1' )]"
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_u_13_tt"
+				text = "te_io_u_13"
+			}
+			textbox = {
+				size = { 220 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				default_format = "#v"
+				tooltip = "te_io_now_13_tt"
+				text = "[ScriptContainer.GetCustom('te_io_now_13_t')]"
+			}			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)13' )]"
+				size = { 420 26 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_prop_tt"
+				text = "te_io_prop_line"
+			}
+
+		}
+	}
+
 	### The page of an organization; its context is the container.
 	type te_io_org_page = flowcontainer {
 		direction = vertical
@@ -1884,7 +2386,18 @@ types te_organizations_types
 				fontsize_min = 13
 				elide = right
 				using = te_nation_fontsize_row
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)0' )]"
 				text = "te_io_page_motion"
+			}			textbox = {
+				position = { 12 10 }
+				size = { 1100 24 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_prop'), '(CFixedPoint)0' )]"
+				tooltip = "te_io_prop_tt"
+				text = "te_io_page_motion_rule"
 			}
 			textbox = {
 				position = { 12 40 }
@@ -1956,8 +2469,18 @@ types te_organizations_types
 				text = "[SelectLocalization( GetVariableSystem.Exists('te_io_rules_open'), 'te_io_rules_close', 'te_io_rules_open' )]"
 			}
 		}
-		te_io_rules = {
+		flowcontainer = {
 			visible = "[GetVariableSystem.Exists('te_io_rules_open')]"
+			datacontext = "[GetScriptedGui('te_io_rule_sgui')]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_io_rules = {
+				visible = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
+			}
+			te_io_rules_read = {
+				visible = "[Not( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) )]"
+			}
 		}
 
 		### Who sits in it, and beside them who might and whom they are at odds with. Each
@@ -2246,6 +2769,7 @@ types te_organizations_types
 							textbox = {
 								position = { 4 5 }
 								size = { 316 24 }
+								tooltip = "te_io_past_line_tt"
 								align = left|nobaseline
 								fontsize_min = 13
 								elide = right

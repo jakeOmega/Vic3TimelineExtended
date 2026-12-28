@@ -1068,3 +1068,27 @@ te_io_btn_influence = {
 		influence >= te_io_price
 	}
 }
+
+# The rule clicked (te_io_rn, te_io_rc) is the one in force already. Scope: organization.
+te_io_rule_stands = {
+	OR = {
+		te_io_rule_is = { N = 1 }
+		te_io_rule_is = { N = 2 }
+		te_io_rule_is = { N = 3 }
+		te_io_rule_is = { N = 4 }
+		te_io_rule_is = { N = 5 }
+		te_io_rule_is = { N = 6 }
+		te_io_rule_is = { N = 7 }
+		te_io_rule_is = { N = 8 }
+		te_io_rule_is = { N = 9 }
+		te_io_rule_is = { N = 10 }
+		te_io_rule_is = { N = 11 }
+		te_io_rule_is = { N = 12 }
+		te_io_rule_is = { N = 13 }
+		te_io_rule_is = { N = 14 }
+	}
+}
+te_io_rule_is = {
+	scope:te_io_rn = $N$
+	var:te_io_u_$N$ ?= scope:te_io_rc
+}

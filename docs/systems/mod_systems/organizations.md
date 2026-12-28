@@ -344,7 +344,7 @@ te_io_activate = yes	# last: it writes the founding members down and opens the o
 The Diplomacy tab of every country's panel lists the organizations it sits in (`te_io_country_list`; the owner, 2026-12-28), from the
 country's own list `te_io_in`, which `te_io_refresh` rebuilds with its seats. A press opens the window on that page.
 
-The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's.
+The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's. A player who can't move a change now, as one who isn't a member or while a motion stands, reads a list of the rules in force instead (`te_io_rules_read`): disabled buttons don't show which one is pressed. While a motion on a rule stands, that rule's row says what is proposed, and the motion box names the rule, the choice in force and what the change does to the strength (`te_io_prop`, `te_io_show_gain`).
 
 `te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section, the foot of
 the Diplomacy panel's Overview and the alert Vote Open: the list on the left, the chosen organization's page beside it, and

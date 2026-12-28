@@ -92,7 +92,8 @@
 # te_io_eb (list: the members of the organization shown that an embargo stands between us and),
 # te_io_ec their number and te_io_ef the first.
 # On a member while a vote is open: te_io_aq, the organization whose motion it can ask others to
-# vote on, with te_io_aqm and te_io_aqs, the motion's kind and whom it is about, for texts. te_io_pg
+# vote on, with te_io_aqm and te_io_aqs, the motion's kind and whom it is about, and te_io_aqr and te_io_aqv,
+# the rule it would change and to what, for texts. te_io_pg
 # on whoever has ever promised a vote by treaty (te_io_pledged).
 # On whoever is attacked: te_io_pa (by whom), te_io_pc (list: the organizations that have
 # called their members) and, while it is asked about again, te_io_late.
@@ -1440,6 +1441,7 @@ te_io_rule_move = {
 	scope:te_io_o = {
 		set_variable = { name = te_io_mr value = scope:te_io_rn }
 		set_variable = { name = te_io_mv value = scope:te_io_rc }
+		debug_log = "TE_ORGANIZATIONS rule_moved rule=[THIS.Var('te_io_mr').GetValue|0] to=[THIS.Var('te_io_mv').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_io_rule_gain = yes
 		set_variable = { name = te_io_wx value = 0 }
 		if = {
@@ -1619,6 +1621,22 @@ te_io_ask_about = {
 	set_variable = { name = te_io_aq value = scope:te_io_o }
 	set_variable = { name = te_io_aqm value = scope:te_io_o.var:te_io_mt }  # REVIEWED 2026-12-28 (tooltip_walk_new): only while a motion stands
 	set_variable = { name = te_io_aqs value = scope:te_io_o.var:te_io_mw }  # REVIEWED 2026-12-28 (tooltip_walk_new): only while a motion stands
+	te_io_ask_rule = { O = te_io_o }
+}
+# Which rule that motion would change, and to what. Scope: country.
+te_io_ask_rule = {
+	if = {
+		limit = { scope:$O$ = { has_variable = te_io_mr has_variable = te_io_mv } }
+		set_variable = { name = te_io_aqr value = scope:$O$.var:te_io_mr }
+		set_variable = { name = te_io_aqv value = scope:$O$.var:te_io_mv }
+	}
+}
+te_io_ask_forget = {
+	remove_variable = te_io_aq
+	remove_variable = te_io_aqm
+	remove_variable = te_io_aqs
+	te_io_var_forget = { N = te_io_aqr }
+	te_io_var_forget = { N = te_io_aqv }
 }
 # The vote it could ask about is over: another that is open, or none. Scope: organization,
 # saved as te_io_o, whose motion is gone.
@@ -1627,9 +1645,7 @@ te_io_ask_over = {
 		variable = te_io_m
 		limit = { var:te_io_aq ?= scope:te_io_o }
 		save_scope_as = te_io_ap
-		remove_variable = te_io_aq
-		remove_variable = te_io_aqm
-		remove_variable = te_io_aqs
+		te_io_ask_forget = yes
 		global_var:te_io_store = {
 			random_in_list = {
 				variable = te_io_all
@@ -1644,6 +1660,7 @@ te_io_ask_over = {
 					set_variable = { name = te_io_aq value = scope:te_io_an }
 					set_variable = { name = te_io_aqm value = scope:te_io_an.var:te_io_mt }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit asks for an open motion
 					set_variable = { name = te_io_aqs value = scope:te_io_an.var:te_io_mw }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit asks for an open motion
+					te_io_ask_rule = { O = te_io_an }
 				}
 			}
 		}
@@ -2943,9 +2960,7 @@ te_io_teardown = {
 	}
 	every_country = {
 		limit = { has_variable = te_io_aq }
-		remove_variable = te_io_aq
-		remove_variable = te_io_aqm
-		remove_variable = te_io_aqs
+		te_io_ask_forget = yes
 	}
 	every_country = {
 		limit = {
@@ -2997,6 +3012,8 @@ te_io_ev_set = {
 		limit = { scope:te_io_o = { has_variable = te_io_mw } }
 		set_variable = { name = te_io_ev_s value = scope:te_io_o.var:te_io_mw }
 	}
+	te_io_ev_copy = { N = mr }
+	te_io_ev_copy = { N = mv }
 }
 te_io_ev_copy = {
 	if = {

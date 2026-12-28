@@ -358,7 +358,7 @@ class NamesTest(unittest.TestCase):
 
     def test_a_notice_is_told_every_part(self):
         told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
-        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu"})
+        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv"})
 
     def test_the_buttons_match_their_codes(self):
         """Every form, body, place and emblem the window offers, and an art file for each emblem."""
@@ -387,8 +387,16 @@ class RulesTest(unittest.TestCase):
             for i in range(1, count + 1):
                 self.assertIn(f"te_io_u_{n}_{i}", LOC)
                 self.assertIn(f"te_io_u_{n}_{i}_tt", LOC)
-                self.assertEqual(LOC[f"te_io_rule_{n}_{i}"], f"$te_io_u_{n}$: $te_io_u_{n}_{i}$")
-                self.assertRegex(block(CUSTOM, "te_io_rule_t"), rf"var:te_io_mr = {n} var:te_io_mv = {i} \}}\s+localization_key = te_io_rule_{n}_{i}\b")
+                self.assertEqual(LOC[f"te_io_rule_{n}_{i}"], f" $te_io_u_{n}$ to $te_io_u_{n}_{i}$")
+                for name, rule, choice, key in (
+                    ("te_io_rule_t", "te_io_mr", "te_io_mv", "te_io_rule_{}_{}"),
+                    ("te_io_prop_t", "te_io_mr", "te_io_mv", "te_io_u_{}_{}"),
+                    ("te_io_prop_tt_t", "te_io_mr", "te_io_mv", "te_io_u_{}_{}_tt"),
+                    ("te_io_was_t", "te_io_mr", f"te_io_u_{n}", "te_io_u_{}_{}"),
+                    ("te_io_ev_rule_t", "te_io_ev_mr", "te_io_ev_mv", "te_io_rule_{}_{}"),
+                    ("te_io_ask_rule_t", "te_io_aqr", "te_io_aqv", "te_io_rule_{}_{}"),
+                ):
+                    self.assertRegex(block(CUSTOM, name), rf"var:{rule} \?= {n} var:{choice} \?= {i} \}}\s+localization_key = {key.format(n, i)}\n")
 
     def test_an_organization_without_rules_gets_all_of_them(self):
         """A start date's, and one of a save from before the rules."""
@@ -406,6 +414,32 @@ class RulesTest(unittest.TestCase):
         for path in ("un_force_triggers", "un_mandate_triggers"):
             un |= set(re.findall(r"\bTYPE = (\w+)", code(f"common/scripted_triggers/{path}.txt")))
         self.assertLessEqual(mine, un)
+
+
+class RulesReadTest(unittest.TestCase):
+    """Anyone can read the rules in force (the owner, 2026-12-28): buttons that are all disabled show none pressed."""
+
+    def test_the_list_has_every_rule_and_every_choice(self):
+        start = GUI.index("type te_io_rules_read =")
+        read = GUI[start:GUI.index("\n\t}\n", start)]
+        for n, count in RULES.items():
+            self.assertIn(f'tooltip = "te_io_now_{n}_tt"', read)
+            for suffix in ("", "_tt"):
+                self.assertIn(f"GetCustom('te_io_now_{n}{suffix}_t')", LOC["te_io_now_%d_tt" % n] if suffix else read)
+                found = re.findall(r"\?= (\d) \}\s+localization_key = (\w+)", block(CUSTOM, f"te_io_now_{n}{suffix}_t"))
+                self.assertEqual(found, [(str(i), f"te_io_u_{n}_{i}{suffix}") for i in range(1, count + 1)])
+        self.assertEqual({int(n) for n in re.findall(r"te_io_rule_is = \{ N = (\d+) \}", TRIGGERS)}, set(RULES))
+
+    def test_a_motion_names_its_rule_in_the_box_and_beside_the_rule(self):
+        """The box said "change a rule." and no more in the owner's game (2026-12-28): the widget's own text calls the words."""
+        for key in ("te_io_page_motion", "te_io_page_motion_rule", "te_io_past_line"):
+            self.assertIn("GetCustom('te_io_rule_t')", LOC[key])
+        self.assertNotIn("GetCustom", LOC["te_io_motion_6"])
+        shown = re.findall(r"ScriptValue\('te_io_prop'\), '\(CFixedPoint\)([1-9]\d*)'", GUI)
+        self.assertEqual(sorted(map(int, shown)), sorted(RULES))
+
+    def test_a_little_comes_before_the_harsher_choices(self):
+        self.assertEqual(re.findall(r'text = "te_io_u_5_(\d)"', GUI), ["1", "5", "2", "3", "4"])
 
 
 class StrengthTest(unittest.TestCase):
