@@ -28,7 +28,8 @@ country, 0 at half its prestige, -2 with none. In the saves of games C and F Bri
 and France 6 to 12%. By those figures the American bar rises by about 1 a month even without `te_late_start_territories`,
 and the British, French, Dutch and Belgian ones reach 20 by the early 1950s, stay there while the AI may not free a whole
 empire, and fall on from 1956. They collapse about 1958 to 1959, and a collapse frees a territory every three months for as
-long as the bar would still fall. By a model Britain keeps some 10 of its 43 states of 1956 in 1966 and a few in 1976, and
+long as the bar would still fall. By a model Britain keeps some 14 of its 43 states of 1956 in 1966 and 11 in 1976 (it fights about
+four of its territories and wins back half), and
 France, Belgium and the Netherlands next to none by 1966. No game has shown it yet.
 
 The AI doesn't press the main mod's button to free a colony before 1956 (`te_ai_may_free_whole_empire`): Belgium gave up the

@@ -69,7 +69,7 @@ te_religious_mission_state_worth = {
 }
 
 # State scope: a demilitarized zone here takes something away. Either the state
-# holds a military building (the five demilitarized_zone's own acceptance counts
+# holds a military building (the six demilitarized_zone's own acceptance counts
 # as militarized, AI_WANTS_THIS_MORE_IF_MILITARIZED), or it borders the demander
 # (scope:target_country), where a garrison would face it.
 te_demilitarized_zone_state_worth = {
@@ -79,6 +79,7 @@ te_demilitarized_zone_state_worth = {
 		has_building = building_naval_fortification
 		has_building = building_naval_logistics_center
 		has_building = building_military_base
+		has_building = building_air_base
 		any_neighbouring_state = { owner = scope:target_country }
 	}
 }

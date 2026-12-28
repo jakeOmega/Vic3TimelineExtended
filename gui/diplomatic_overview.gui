@@ -290,6 +290,24 @@ types diplomatic_panel
 					onclick = "[InformationPanelBar.OpenPanel('countries')]"
 				}
 
+				### MOD: the Organizations window (gui/te_organizations.gui), while its
+				### game rule is on (owner, 2026-12-28).
+				widget = {
+					visible = "[And( Not( GetMetaPlayer.IsObserver ), GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_shown'), '(CFixedPoint)0' ) )]"
+					parentanchor = hcenter
+					size = { @panel_width 48 }
+
+					button = {
+						parentanchor = bottom|hcenter
+						using = default_button
+						text = "te_io_title"
+						tooltip = "te_io_open_tt"
+						size = { @panel_width 40 }
+						onclick = "[GetVariableSystem.Set('te_popup', 'organizations')]"
+					}
+				}
+				### END MOD ###
+
 				widget = {
 					size = { 10 10 }
 				}

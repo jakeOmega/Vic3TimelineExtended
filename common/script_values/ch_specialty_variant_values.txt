@@ -867,7 +867,7 @@ ch_spv_ok_land_of_opportunity_3 = {
 	value = 0
 	if = {
 		limit = {
-			has_law_or_variant = law_type:law_homesteading
+			has_law = law_type:law_homesteading
 		}
 		add = 1
 	}

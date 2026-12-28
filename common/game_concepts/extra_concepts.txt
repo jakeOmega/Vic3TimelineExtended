@@ -763,6 +763,9 @@ concept_te_reb_ground = {
 concept_te_reb_reach = {
 	shown_in_encyclopedia = no
 }
+concept_te_reb_garrison = {
+	shown_in_encyclopedia = no
+}
 concept_te_reb_campaign = {
 	shown_in_encyclopedia = no
 }

@@ -36,8 +36,12 @@ The third, with relations counted:
 
 **Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
 after answering, Guatemala, Nicaragua and Haiti (`undecided=0`) and Peru and the United States twice (`undecided=1`) stood on
-the victim's side of the play. It reads the play alone. Not seen yet: that they fight when the play becomes a war, and an
-answer given after the war has begun (`join_war`), which only a player can give.
+the victim's side of the play. It reads the play alone. That they fight when the play becomes a war was
+seen in the 2026 start's first game (Russia against Estonia): 26 members were at war beside Estonia. Not seen yet: an answer
+given after the war has begun (`join_war`), which only a player can give.
+
+**Changed after that game and not seen since** (2026-12-28): an ally by treaty is asked too, and an embargo keeps two countries
+out of one organization. In that game America wasn't asked, and it sat with Cuba in a trade organization.
 
 ## To look at
 
@@ -45,7 +49,8 @@ answer given after the war has begun (`join_war`), which only a player can give.
    country sits in more than about four. None before Multilateral Alliances. No two rivals in one defense.
 2. Influence: a member's breakdown shows Seats in Organizations at the sum of its seats' prices, not at 1. The multiplier
    is read in a hidden event for this reason, and a wrong one logs nothing.
-3. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them.
+3. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them. At its
+   new size (2026-12-28), Show All on a council of a hundred draws every member without a hitch.
    A container as the item of a player's list is proven elsewhere; an organization's own lists of countries are not.
 4. The rule switched off mid-game: within a month the window is empty and no country holds a `te_io_mod_*` modifier.
 5. A revolution wins in a member: the new government keeps the seat, once, with its modifiers.
@@ -54,3 +59,9 @@ answer given after the war has begun (`join_war`), which only a player can give.
 7. A start that has organizations of its own ([the recipe](../systems/mod_systems/organizations.md#organizations-a-start-date-has)),
    after a year: every founding member still sits in each, a seat takes `te_io_sp` from great and small alike, the names and the
    countries it is for read right on the page, and playing a member that isn't the founder brings no invitation on the first day.
+8. An embargo laid on a fellow member: the one it was laid on leaves within some months, and the one that laid it stays. The
+   script reads the pact from the country that made it (`is_initiator = yes`); if both leave or neither does, that reading is wrong.
+9. Votes with a player in it: the AI members vote in the motion's last month and not before, roughly as the page's forecast
+   said, and the motion settles at the third month even if you voted at once. After six motions the page keeps five, and
+   nothing in `error.log` names a `te_io_past` container.
+10. The founding page: a country left out stays out when the month turns, and isn't a member once it is founded.

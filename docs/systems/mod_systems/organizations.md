@@ -70,12 +70,24 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against. One vote a member. AI members vote as it
-opens, by `te_io_opinion`; with no player left to vote it is settled at once, otherwise within three months. More for than
+One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against. One vote a member. AI members vote by
+`te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
+the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
+the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
 against carries it, or two for each one against to deepen the charter, expel or act against (`te_io_needed`). The next
 motion waits one month after an admission, six after anything else carried, three after a defeat. The second level of the
 charter takes Multilateral Alliances or International Exchange Standards, the third Intergovernmental Organizations, in the
 country that moves it. A motion about a country that is gone, or has left or joined meanwhile, lapses.
+
+**The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
+less) and neither, a player among the last. It is taken of the motion before the members and, while there is none, of each a
+player could move: a closer charter on the page, and admitting, expelling or acting against a row's country in its hover.
+For those it sets `te_io_mt` for a moment and puts it back to 0. Whether that would carry is `te_io_margin_worst` and
+`te_io_margin_best`. The full lists of a council of 99 are a row for each of them, each asking every member.
+
+**The record** (`te_io_record`): while a player is a member, the last five motions stay on the page with the votes and who was
+against. In every organization the country a motion was about gains 5 relations with each member that voted its way and
+loses 5 with the rest, whether or not it carried. The mover gains and loses nothing, so motions can't buy goodwill.
 
 **Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
 that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer
@@ -88,8 +100,9 @@ on good terms with it has a reason to vote against. One target at a time.
 `te_io_play_opened` (`on_diplomatic_play_started`) first puts the country that opened the play out of every organization it
 shares with the target (`te_io_attacked_fellow`), so joining a common defense is no way to disarm it. Then every
 other member of the target's organizations for defense is asked, once each, unless it isn't free to answer
-(`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or the target's own ally,
-whom the treaty calls already, or at war with either of them. An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
+(`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or at war with either of them. The target's own
+ally is asked too, unless its treaty has brought it into the play already: a treaty alone kept America out of a war for
+Estonia (the 2026 start's first game, 2026-12-28). An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
 charter level past the first, 30 more against a country the organization acts against, 25 less for a small country in
 another part of the world. A player is asked by `te_io_events.2`. Who answers joins the play (`add_target_backers`),
 where the attacker sees it and can still back down, or the war if it has begun (`join_war`). Staying out costs 5
@@ -115,7 +128,11 @@ great powers aren't asked, since that system sorts them into sides itself.
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
   beside those already seated is below 0, since the draft weighed the founder alone; for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
-  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member.
+  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+- **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
+  Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
+  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
+  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
   stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
   authority has run out proposes no closer charter, and counts 60 against one.
@@ -142,12 +159,14 @@ runs in `te_io_events.4`, a hidden event of the country's own.
 ## Organizations a Start Date Has
 
 A campaign can begin with real organizations at their real size (asked for by the 2026 start, 2026-12-28). The rules above
-were made for bodies that grow from three members, so a companion mod may set four things on a draft. Nothing in this mod
-sets them, and an organization founded in play has none of them. **None of this has run in a game yet.**
+were made for bodies that grow from three members, so a companion mod may set five things on a draft. Nothing in this mod
+sets them, and an organization founded in play has none of them. The 2026 start's first
+game opened with four (2026-12-28).
 
 | On the draft | What it does | Without it |
 |---|---|---|
 | `te_io_sp` | A seat takes this much influence from every member, whatever its rank or their number | A defense of 32 takes 245, and 490 from a great power |
+| `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
 | `te_io_nm` = 901 to 907 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States. 306 is the Arab League. Another takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
@@ -188,8 +207,15 @@ te_io_activate = yes	# last: it writes the founding members down and opens the o
 
 ## The Window
 
-`te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section and the alert
-Vote Open: the list on the left, the chosen organization's page beside it, and the founding page (`te_io_page` = `found`).
+`te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section, the foot of
+the Diplomacy panel's Overview and the alert Vote Open: the list on the left, the chosen organization's page beside it, and
+the founding page (`te_io_page` = `found`). It has the Private Actors window's size (owner, 2026-12-28), and its list and page
+scroll apart. Each of the page's three lists opens on its first rows (12, 12 and 6) under a Show All with the count
+(`te_io_more_sgui`). The script makes the rest only while it is on: a row weighs its country against every member, so all
+of a council of 99 is about 10,000 readings of relations.
+The founding page lists every willing country, each asked unless the player leaves it out (`te_io_invite_sgui`; kept in
+`te_io_dx` until another purpose or circle is picked), then up to eighteen that it is for but that wouldn't come, whose hover
+says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. Notices and events
 can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the two events stay open

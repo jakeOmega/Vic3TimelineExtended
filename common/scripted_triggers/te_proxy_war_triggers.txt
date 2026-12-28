@@ -47,6 +47,7 @@ te_px_free_to_arm = {
 	is_revolutionary = no
 	in_default = no
 	NOT = { has_variable = te_px_client }
+	NOT = { has_variable = te_px_rb_mv }
 	NOT = { has_variable = te_px_barred }
 	NOT = { has_variable = decol_iw_arming }
 }
@@ -167,17 +168,82 @@ te_px_ai_hostile_to = {
 # Whose War Is It? (te_px.1)
 # ---------------------------------------------------------------------------
 
-# Scope: a great power; $ORIGIN$ the government in a civil war. It has a stake:
-# rival, friend, or opposed politics, in a country that matters to it.
+# Scope: a great power; $ORIGIN$ the government in a civil war. It has a stake: a rival, a
+# friend, or rebels it armed before the war. Opposed politics alone asked every great power
+# about nearly every revolution (2026-12-28); the action is open to those. Once a year at most,
+# except for rebels it armed.
 te_px_has_stake_in = {
-	country_rank >= rank_value:great_power
 	NOT = { this = $ORIGIN$ }
-	has_diplomatic_relevance = $ORIGIN$
 	te_px_free_to_arm = yes
 	te_px_outside_war_of = { CLIENT = $ORIGIN$ }
 	OR = {
-		has_diplomatic_pact = { who = $ORIGIN$ type = rivalry }
-		te_px_stands_with = { US = $ORIGIN$ }
-		country_has_opposed_ideology = { TARGET = $ORIGIN$ }
+		var:te_px_patron ?= $ORIGIN$
+		AND = {
+			country_rank >= rank_value:great_power
+			NOT = { has_variable = te_px_asked }
+			has_diplomatic_relevance = $ORIGIN$
+			OR = {
+				has_diplomatic_pact = { who = $ORIGIN$ type = rivalry }
+				te_px_stands_with = { US = $ORIGIN$ }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Arm the Rebels: a rebellion (te_rebellion_*) in another country
+# ---------------------------------------------------------------------------
+
+# Scope: any. Both systems are on.
+te_px_rebels_on = {
+	te_proxy_war_on = yes
+	te_reb_on = yes
+}
+
+# Scope: country. A rebellion is going on in it.
+te_px_has_rebels = {
+	any_scope_state = { te_reb_is_seat = yes }
+}
+
+# Scope: country, the backer. It could be seen arming rebels against $WHO$: no war, truce or
+# tie between the two.
+te_px_may_oppose = {
+	NOT = { this = $WHO$ }
+	NOT = { has_war_with = $WHO$ }
+	NOT = { is_in_war_together = $WHO$ }
+	NOT = { has_truce_with = $WHO$ }
+	NOT = { te_px_stands_with = { US = $WHO$ } }
+}
+
+# The rebellion on record still runs. Scope: the backer.
+te_px_rb_runs = {
+	exists = var:te_px_rb_against
+	var:te_px_rb_against ?= { is_country_alive = yes }
+	exists = var:te_px_rb_mv
+	var:te_px_rb_mv ?= {
+		var:te_reb_seat ?= { te_reb_is_seat = yes }
+	}
+}
+
+# Scope: country, an AI. Hostile to $WHO$, near enough its size that the arms would count, and
+# able to pay for a year.
+te_px_ai_wants_rebels = {
+	is_at_war = no
+	net_fixed_income > 0
+	gold_reserves > te_px_ai_reserve
+	te_px_ai_hostile_to = { WHO = $WHO$ }
+	gdp > {
+		value = $WHO$.gdp
+		multiply = te_px_ai_min_weight
+	}
+	save_temporary_scope_as = te_px_t_ai
+	$WHO$ = {
+		any_scope_state = {
+			te_reb_is_seat = yes
+			trigger_if = {
+				limit = { has_variable = te_reb_backers }
+				var:te_reb_backers < te_px_ai_max_backers
+			}
+		}
 	}
 }

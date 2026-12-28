@@ -27,6 +27,10 @@ building_air_base = {
 
 	can_build_government = {
 		owner ?= { te_aw_may_build_base = yes }
+		custom_tooltip = {
+			text = te_aw_no_dmz_tt
+			NOT = { has_variable = has_demilitarized_zone }
+		}
 	}
 
 	can_build_private = {

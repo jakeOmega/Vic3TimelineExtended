@@ -710,10 +710,12 @@ and a country can be in only one. An international organization is a standing
 group whose members each have one vote, and a country can join several, whatever
 bloc it is in.
 
-The International section of the Nation tab shows how many you belong to. Click
-it for the International Organizations window, which lists the world's
-organizations and shows the chosen one's members, its terms, the motion before
-it, the countries that could join and those its members are at odds with.
+The International section of the Nation tab shows how many you belong to. The
+button there, or the one at the foot of the Diplomacy panel's Overview, opens the
+International Organizations window, which lists the world's organizations and
+shows the chosen one's members, its terms, the motion before it, the countries
+that could join and those its members are at odds with. A long list opens on its
+first rows: the largest economies, or those that most want in.
 
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
@@ -728,15 +730,26 @@ influence for nothing.
 **Founding.** Found an Organization asks what the body is for and whom it is
 for: your part of the world, your heritage, your former empire, the countries
 outside any bloc, or anyone. The page lists the countries that would join today,
-and you need at least two. Relations count most. For defense, a country also
+and you need at least two. Leave out any you don't want as first members; below
+them, hover the ones that wouldn't come to see what they lack. Relations count most. For defense, a country also
 looks at its rivals: one it shares with you draws it in, and one already in the
 group keeps it out. An outsider to the circle can still apply, but the members
-are much less likely to have it.
+are much less likely to have it. Two countries can't join the same organization
+while one has an embargo on the other. If the embargo comes later, an AI member
+under it soon leaves.
 
 **Votes.** One motion stands at a time, for up to three months, and an alert
 tells you when your vote is awaited. Admitting a country and loosening the
 charter need more votes for than against. Deepening the charter, expelling a
 member and acting against a country need two votes for each one against.
+
+The other members vote in the motion's last month. Until then the page shows how
+each leans, and hovering a member lists what moves it: relations with the country
+concerned, its needs, wars and rivalries, and the cost. You have that time to
+improve relations with the undecided. Before you propose anything, hover the
+country, or read the line under the charter's buttons, to see how the vote would
+go today. A country remembers a vote about itself: 5 better relations with each
+member that voted its way, 5 worse with the rest.
 
 **Acting against a country** is what a group can do that you can't do alone. The
 target is an outsider that some member has as a rival or is at war with. For

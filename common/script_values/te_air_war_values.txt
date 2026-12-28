@@ -285,7 +285,9 @@ te_aw_through_stored = {
 		value = var:te_aw_through
 	}
 }
-te_aw_infamy_per_effort = 0.35
+# Under infamy's decay of 5 a year even at full effort, so bombing cities can
+# hold a country's infamy up but never make it infamous by itself.
+te_aw_infamy_per_effort = 0.13
 te_aw_cities_infamy = {
 	value = te_aw_effort_now
 	multiply = te_aw_infamy_per_effort

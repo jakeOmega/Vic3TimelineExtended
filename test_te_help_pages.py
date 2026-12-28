@@ -290,6 +290,7 @@ TOPICS = {
     "rebellions": [
         "te_reb_how_sub_rise", "te_reb_how_rise", "te_reb_how_sub_ground", "te_reb_how_ground",
         "te_reb_how_sub_answers", "te_reb_how_answers", "te_reb_how_sub_end", "te_reb_how_end",
+        "concept_te_reb_garrison", "te_reb_how_garrisons",
     ],
     # the section's intro, then the old How section's five numbered topics
     "construction_market": [

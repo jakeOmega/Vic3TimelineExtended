@@ -20,11 +20,13 @@ Each logs once a game to `debug.log`.
    small backers, or none in fifty years, means the AI's tests need tuning.
 3. **A client's revolution.** Arm a government in a civil war and let the rebels win: the backer's record ends, and the winner
    keeps no Foreign Arms after two months.
+   **Rebels armed, then a civil war**: the backer's pact on the government is gone, the backer is asked `te_px.1` within two
+   months, and arming the uprising keeps the months already paid. A rebellion that ends any other way leaves its arms once.
 4. **Bitter Peace.** As an occupier facing Resistance of 40 or more, take a state in the peace. Within a month it should
    carry Bitter Peace. If it doesn't, the marks were lost when the state changed hands; the fallback is to mark the state region.
 5. **After a civil war**, no state of the winner carries Bitter Peace.
 6. **The switch, turned off mid-war**: both entries and all their modifiers are gone within a month.
-7. **What the AI chooses.** Over a few occupations in an unattended run, count the postures and the People's Wars. All of one
-   kind means the tests need tuning.
+7. **What the AI chooses.** Over a few occupations in an unattended run, count the postures. All of one kind means the
+   tests need tuning.
 8. **The map** (2026-12-25), once in a war with an occupation: Resistance draws the same on the occupied country's page, the
    occupier's and in the Map Room, and the amber stripes leave a country within a month of its last backer stopping.

@@ -3,6 +3,17 @@
 on_monthly_pulse_country = {
 	on_actions = {
 		te_nz_monthly_country
+		te_nz_monthly_rule_off
+	}
+}
+# Every country has the button's price, with the entry or not, so its end can't wait for the entry's.
+te_nz_monthly_rule_off = {
+	trigger = {
+		te_nz_on = no
+		has_modifier = te_nz_button_price
+	}
+	effect = {
+		te_nz_button_end = yes
 	}
 }
 te_nz_monthly_country = {

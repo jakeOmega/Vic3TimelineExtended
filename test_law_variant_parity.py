@@ -27,6 +27,8 @@ the committed `vanilla_parsed/` laws and methods:
   * every `unlocking_laws` / `disallowing_laws` entry the mod writes in a law
     or a production method that names a parent sits beside each of the
     parent's variants.
+  * no `has_law_or_variant` in the mod's script or its companions' names a
+    variant.
 
 A gap that is deliberate is excused by
 `# REVIEWED YYYY-MM-DD (law_variant_parity): rationale` on the parent's key
@@ -239,6 +241,24 @@ class LawVariantParityTests(unittest.TestCase):
         gaps = list_gaps(self.laws, load_methods())
         self.assertEqual(gaps, [], "name the variants beside their parent, or mark the entry "
                                    "# REVIEWED YYYY-MM-DD (law_variant_parity): why")
+
+    def test_no_law_or_variant_check_is_given_a_variant(self):
+        # The engine wants the parent there: it logs "Given law is a variant, we expect the parent"
+        # instead of testing the law (Homesteading, 2026-12-28). To ask for one variant, use `has_law`.
+        variants = {name for name, law in self.laws.items() if law.parent}
+        self.assertIn("law_homesteading", variants)
+        found = []
+        for top in ("common", "events", "companions"):
+            for path in glob.glob(os.path.join(REPO, top, "**", "*.txt"), recursive=True):
+                with open(path, encoding="utf-8-sig") as fh:
+                    text = fh.read()
+                if "has_law_or_variant" not in text:
+                    continue
+                text = _blank_comments(text)
+                found += [f"{os.path.relpath(path, REPO)}:{text.count(chr(10), 0, m.start()) + 1} {m[1]}"
+                          for m in re.finditer(r"has_law_or_variant\s*\??=\s*(?:law_type:)?(\w+)", text)
+                          if m[1] in variants]
+        self.assertEqual(found, [], "test a variant with has_law, or name its parent")
 
     def test_a_variant_without_an_institution_carries_institution_lines_flat(self):
         # Vanilla's Shinsengumi has no institution; Okhrana has Home Affairs.

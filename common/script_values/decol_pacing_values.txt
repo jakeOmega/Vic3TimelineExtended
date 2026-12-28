@@ -18,15 +18,15 @@
 decol_planned_stage_days = 90
 
 # A collapse (.201 / .204) frees up to this many territories, those under the
-# most pressure first, 60 days apart (the wave, .77). Its declarations offer no
-# Fight: the empire that has just collapsed cannot hold them.
+# most pressure first, 60 days apart (the wave, .77). Each can be fought for,
+# as any declaration can (owner, 2026-12-28).
 decol_wave_size = 3
 
 # After those, one more declares every this many days for as long as the
 # empire's stability would still be falling (decol_wave_drift_now), so a
 # collapse ends once the empire could hold what is left (owner, 2026-12-28).
-# From here on Fight is open. The monthly on_action takes the step, so this is
-# a little under three months: every third month (89 days at the shortest).
+# The monthly on_action takes the step, so this is a little under three months:
+# every third month (89 days at the shortest).
 decol_wave_more_days = 85
 
 # How long a declaration of the wave holds up the next step while nobody has

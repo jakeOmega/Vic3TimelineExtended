@@ -94,3 +94,27 @@ te_reb_answer_relief_sgui = {
 		}
 	}
 }
+
+# Garrisons: the standing order, on until this switches it off (te_gar_order_on). The AI's
+# stays on.
+te_gar_order_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = yes }
+	effect = {
+		if = {
+			limit = { te_gar_order_on = yes }
+			custom_tooltip = {
+				text = te_gar_order_stop_tt
+				set_variable = te_gar_order_off
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_gar_order_start_tt
+				remove_variable = te_gar_order_off
+			}
+		}
+	}
+}

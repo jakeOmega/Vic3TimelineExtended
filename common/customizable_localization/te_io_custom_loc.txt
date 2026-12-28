@@ -433,7 +433,8 @@ te_io_acts_t = {
 	}
 }
 
-# A row's country: how it voted on the motion.
+# A row's country: how it voted on the motion, or how it leans while it has yet to
+# (te_io_rl; the bands' edges are te_io_lean_at, and where te_io_yes_chance reaches its limits).
 te_io_vote_t = {
 	type = container
 	random_valid = no
@@ -446,8 +447,95 @@ te_io_vote_t = {
 		localization_key = te_io_voted_against
 	}
 	text = {
+		trigger = { has_variable = te_io_rl var:te_io_rl >= 24 }
+		localization_key = te_io_lean_1
+	}
+	text = {
+		trigger = { has_variable = te_io_rl var:te_io_rl >= te_io_lean_at }
+		localization_key = te_io_lean_2
+	}
+	text = {
+		trigger = { has_variable = te_io_rl var:te_io_rl <= -24 }
+		localization_key = te_io_lean_5
+	}
+	text = {
+		trigger = { has_variable = te_io_rl var:te_io_rl <= te_io_lean_against }
+		localization_key = te_io_lean_4
+	}
+	text = {
+		trigger = { has_variable = te_io_rl }
+		localization_key = te_io_lean_3
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_voted_not
+	}
+}
+
+# The same in its hover, by its parts, and what a motion about the row's country would
+# come to (te_io_row_forecast).
+te_io_lean_parts_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_rl }
+		localization_key = te_io_lean_parts
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_would_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_fy var:te_io_mt = 1 }
+		localization_key = te_io_would_1
+	}
+	text = {
+		trigger = { has_variable = te_io_fy var:te_io_mt = 4 }
+		localization_key = te_io_would_4
+	}
+	text = {
+		trigger = { has_variable = te_io_fy var:te_io_mt = 5 }
+		localization_key = te_io_would_5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+
+# What a forecast says of the outcome. Scope: organization or row.
+te_io_verdict_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_margin_worst >= 0 }
+		localization_key = te_io_verdict_1
+	}
+	text = {
+		trigger = { te_io_margin_best < 0 }
+		localization_key = te_io_verdict_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_verdict_2
+	}
+}
+
+# A motion settled (te_io_record).
+te_io_past_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_hc = 1 }
+		localization_key = te_io_past_carried
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_past_failed
 	}
 }
 

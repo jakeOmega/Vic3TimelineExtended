@@ -1,0 +1,17 @@
+﻿# The Garrison's one method (docs/systems/mod_systems/garrisons.md): 1,000 people a level
+# (te_gar_per_level), and what they shoot and eat.
+pm_garrison = {
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_small_arms_add = 2
+			goods_input_grain_add = 3
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}

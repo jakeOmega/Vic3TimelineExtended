@@ -249,7 +249,8 @@ class PanelTests(unittest.TestCase):
         for number, name in enumerate(ANSWERS):
             self.assertIn(f"te_reb_set_answer = {{ N = {number} }}", _block(SGUIS, f"te_reb_answer_{name}_sgui"))
             self.assertIn(f"GetScriptedGui('te_reb_answer_{name}_sgui')", WIDGET)
-        self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(_names(SGUIS)))
+        # the garrisons' standing order is the one more
+        self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(_names(SGUIS)) + 1)
 
 
 class TextTests(unittest.TestCase):
@@ -291,7 +292,8 @@ class ModelTests(unittest.TestCase):
     """scripts/analysis/rebellion_model.py runs on the script's own figures."""
 
     def test_its_figures_are_the_script_s(self):
-        self.assertIn(f"te_reb_start = {{ HELD = {model.START} }}", _block(EFFECTS, "te_reb_consider"))
+        self.assertIn("te_reb_start = { HELD = te_reb_start_held }", _block(EFFECTS, "te_reb_consider"))
+        self.assertIn(f"value = {model.START}\n", _block(VALUES, "te_reb_start_held"))
         self.assertIn(f"multiply = {model.ANGER}\n", _block(VALUES, "te_reb_h_anger"))
         self.assertIn(f"multiply = {model.ARMS}\n", _block(VALUES, "te_reb_arms_now"))
         pace = _block(VALUES, "te_reb_next")
@@ -348,6 +350,49 @@ class ModelTests(unittest.TestCase):
         for case in model.CASES:
             for reach in (0.3, 0.6, 1):
                 self.assertNotEqual(model.run(case, reach, "ai")[0], "war", (case, reach))
+
+
+class ForecastTests(unittest.TestCase):
+    """The word under each answer (te_reb_fc_*)."""
+
+    def test_its_figures_are_the_model_s(self):
+        for name, (at_once, after) in model.ACT.items():
+            held, anger = _block(VALUES, f"te_reb_fc_held_{name}"), _block(VALUES, f"te_reb_fc_anger_{name}")
+            building = model.BUILD_MONTHS if name == "villages" else 0
+            self.assertIn(f"subtract = {model.DOWN * (model.FULL_AFTER - building):g}\n", held)
+            self.assertIn(f"add = {model.UP * model.FULL_AFTER:g}\n", held)
+            self.assertIn(f"multiply = {model.HELD_ACT}\n", anger)
+            if after:
+                self.assertIn(f"add = {after * model.ANGER:g}\n", held)
+                self.assertIn(f"add = {at_once:g}\n", anger)
+                self.assertIn(f"multiply = {(after - at_once) / model.FULL_AFTER:.5f}\n", anger)
+            words = _block(VALUES, f"te_reb_fc_v_{name}")
+            self.assertIn(f"te_reb_fc_anger_{name} >= {model.WAR_LOOMS}", words)
+            self.assertIn(f"te_reb_fc_held_{name} <= {model.BEATEN_AT}", words)
+            self.assertIn(f"te_reb_fc_anger_{name} < {model.CALM_AT}", words)
+
+    def test_it_agrees_with_the_months(self):
+        """It never calls a war beaten or calm, and never misses one that comes within two years."""
+        for case in model.CASES:
+            base, wing, ground, abroad = case
+            for reach in (0.3, 0.6, 1):
+                for answer in model.ACT:
+                    with self.subTest(case=case, reach=reach, answer=answer):
+                        end, years, _ = model.run(case, reach, answer)
+                        word, _, _ = model.forecast(answer, base + model.HELD_ACT * model.START, 0, model.START,
+                                                    model.ANGER * base + model.ARMS * wing + ground, abroad, reach, 0)
+                        if end == "war" and years <= 2:
+                            self.assertEqual(word, "war")
+                        if word in ("beaten", "calm"):
+                            self.assertEqual(end, word)
+                            # two years, or a slower one that the Ground Held is falling to all the while
+                            self.assertLessEqual(years, 6)
+
+    def test_every_answer_has_its_word(self):
+        for name in ANSWERS:
+            self.assertIn(f'text = "te_reb_fc_word_{name}"', WIDGET)
+            for word in range(4):
+                self.assertIn(f"ScriptValue('te_reb_fc_v_{name}'), '(CFixedPoint){word}'", TEXT[f"te_reb_fc_word_{name}"])
 
 
 class GroundTests(unittest.TestCase):

@@ -110,12 +110,14 @@ class TestPacingScript(unittest.TestCase):
         pulse = _read("common/on_actions/extra_on_actions.txt")
         self.assertIn("decol_planned_step = yes", pulse)
 
-    def test_wave_offers_no_fight(self):
+    def test_a_collapse_can_be_fought_from_its_first_territory(self):
+        """Owner, 2026-12-28. Only the limit of three wars at once closes it."""
         for event_id, option in (("70", "decolonization_events.70.c"), ("406", "decolonization_events.406.c")):
             event = _block(self.events, r"^decolonization_events\." + event_id + r"\s*=\s*\{")
             i = event.index("name = " + option)
             body = event[i:_close(event, i)]
-            self.assertIn("decol_wave_left", body, option)
+            self.assertNotIn("decol_wave", body, option)
+            self.assertIn("decol_iw_has_free_slot = yes", body, option)
 
     def test_a_collapse_goes_on_while_stability_would_fall(self):
         effects = _read("common/scripted_effects/decolonization_war_effects.txt")

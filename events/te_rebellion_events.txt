@@ -41,6 +41,7 @@ te_reb.1 = {
 		default_option = yes
 		# the AI judges two months later (te_reb_ai_month)
 		ai_chance = { base = 1 }
+		custom_tooltip = te_reb_fc_event_hold
 		custom_tooltip = {
 			text = te_reb_answer_hold_tt
 			scope:te_reb_seat = {
@@ -52,6 +53,7 @@ te_reb.1 = {
 	option = {
 		name = te_reb.1.b
 		ai_chance = { base = 0 }
+		custom_tooltip = te_reb_fc_event_columns
 		custom_tooltip = {
 			text = te_reb_answer_columns_tt
 			scope:te_reb_seat = {
@@ -63,6 +65,7 @@ te_reb.1 = {
 	option = {
 		name = te_reb.1.c
 		ai_chance = { base = 0 }
+		custom_tooltip = te_reb_fc_event_relief
 		custom_tooltip = {
 			text = te_reb_answer_relief_tt
 			scope:te_reb_seat = {
@@ -292,6 +295,17 @@ te_reb.5 = {
 				}
 			}
 			first_country = { save_scope_as = te_reb_host }
+		}
+		if = {
+			# one that arms them openly
+			limit = { NOT = { exists = scope:te_reb_host } }
+			random_country = {
+				limit = {
+					var:te_px_rb_mv ?= scope:te_reb_mv
+					is_adjacent_to_country = root
+				}
+				save_scope_as = te_reb_host
+			}
 		}
 	}
 

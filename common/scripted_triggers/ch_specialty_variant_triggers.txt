@@ -318,7 +318,7 @@ ch_spv_may_land_of_opportunity = {
 	has_journal_entry = je_cultural_hegemony
 	te_demog_cohorts_run = yes
 	has_law_or_variant = law_type:law_no_migration_controls
-	has_law_or_variant = law_type:law_homesteading
+	has_law = law_type:law_homesteading
 }
 
 # Hosts of the Games (sport): one holder

@@ -64,11 +64,14 @@ in a month. The kill effects choose by profession, never by workplace, so some o
 base; a pop type of its own is issue #3118. The dead count as war dead in the census. Its icon is the Military Base's for
 now.
 
+A Demilitarized Zone and Forced Disarmament dismantle the bases in their states, and none can be built in a zone. A
+tactical nuclear strike halves them. A state collapse leaves them, since its texts name what it removes.
+
 ## What It Costs
 
 £7,800 a month for each point of strength sent; more aeroplanes bought by the barracks for losses, which grow with the
 defense met (`te_aw_losses_modifier`); and 20% of the aircraft's offense and defense in battle for each step of effort.
-No effect takes men from a battalion, so people die through the bases (above). Raids on cities add 0.35 infamy a month for each
+No effect takes men from a battalion, so people die through the bases (above). Raids on cities (and only those) add 0.13 infamy a month for each
 step of effort and a UN aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid
 them.
 

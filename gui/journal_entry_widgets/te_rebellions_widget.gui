@@ -60,6 +60,14 @@ types te_reb_widget_types
 		}
 	}
 
+	### An answer's forecast, under its button.
+	type te_reb_answer_word = textbox {
+		size = { 114 22 }
+		align = center|nobaseline
+		elide = right
+		fontsize = 15
+	}
+
 	### One rebellion. The hosting item sets its State.
 	type te_reb_card = flowcontainer {
 		direction = vertical
@@ -209,9 +217,112 @@ types te_reb_widget_types
 			}
 		}
 
+		### Under each answer, where it leaves things two years on (te_reb_fc_v_*).
+		flowcontainer = {
+			direction = horizontal
+			spacing = 5
+
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_hold"
+				tooltip = "te_reb_fc_hold_tt"
+			}
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_columns"
+				tooltip = "te_reb_fc_columns_tt"
+			}
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_villages"
+				tooltip = "te_reb_fc_villages_tt"
+			}
+			te_reb_answer_word = {
+				text = "te_reb_fc_word_relief"
+				tooltip = "te_reb_fc_relief_tt"
+			}
+		}
+
 		divider_clean = {
 			blockoverride "size" {
 				size = { 472 2 }
+			}
+		}
+	}
+
+	### One state that needs a garrison. The hosting item sets its State. 170 + 160 +
+	### 126 and two gaps of 8 = 472.
+	type te_gar_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+		margin = { 4 2 }
+		tooltip = "te_gar_row_tt"
+
+		te_ct_text = {
+			minimumsize = { 170 -1 }
+			maximumsize = { 170 -1 }
+			text = "te_reb_card_seat"
+		}
+		te_ct_text = {
+			minimumsize = { 160 -1 }
+			maximumsize = { 160 -1 }
+			align = right|nobaseline
+			text = "te_gar_row_soldiers"
+		}
+		te_ct_text = {
+			minimumsize = { 126 -1 }
+			maximumsize = { 126 -1 }
+			align = right|nobaseline
+			text = "te_gar_row_word"
+		}
+	}
+
+	### Garrisons: the states that need one, the worst held first, and the standing order.
+	type te_gar_section = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_gar_all_need'), '(CFixedPoint)0' )]"
+
+		te_ct_heading = {
+			blockoverride "heading_text" {
+				text = "concept_te_reb_garrison"
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			datamodel = "[Country.MakeScope.GetList('te_gar_list')]"
+
+			item = {
+				te_gar_row = {
+					datacontext = "[Scope.GetState]"
+				}
+			}
+		}
+		te_ct_figure = {
+			tooltip = "te_gar_all_tt"
+			blockoverride "figure_name" {
+				text = "te_gar_all_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_gar_all_value"
+			}
+		}
+		te_ct_doctrine_row = {
+			datacontext = "[GetScriptedGui('te_gar_order_sgui')]"
+			blockoverride "doctrine_open" {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_gar_order_shown'), '(CFixedPoint)0' )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+			}
+			blockoverride "doctrine_in_force" {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_gar_order_shown'), '(CFixedPoint)1' )]"
+				enabled = "[Country.IsLocalPlayer]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+			}
+			blockoverride "doctrine_name" {
+				text = "te_gar_order_name"
+			}
+			blockoverride "doctrine_text" {
+				text = "te_gar_order_text"
 			}
 		}
 	}
@@ -239,6 +350,8 @@ types te_reb_widget_types
 				}
 			}
 		}
+
+		te_gar_section = {}
 
 		te_ct_heading = {
 			blockoverride "heading_text" {
@@ -303,6 +416,14 @@ types te_reb_widget_types
 		}
 		te_nation_note = {
 			text = "te_reb_how_end"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "concept_te_reb_garrison"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_garrisons"
 		}
 	}
 

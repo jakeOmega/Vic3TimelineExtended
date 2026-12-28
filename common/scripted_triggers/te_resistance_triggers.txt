@@ -53,14 +53,30 @@ te_ins_foreign_war = {
 	}
 }
 
-# Scope: the occupier. Its posture; none set is a garrison.
+# Scope: the occupier. Its posture. One it chose stands in every later war (te_ins_posture);
+# until it chooses, its rules of war decide: Total War takes reprisals, Humanitarian
+# Regulations pacify, and the rest garrison. A posture counts once its price is being paid:
+# te_ins_burden is set while the entry is open.
 te_ins_pacifies = {
-	has_variable = te_ins_posture
-	var:te_ins_posture = 1
+	has_variable = te_ins_burden
+	trigger_if = {
+		limit = { has_variable = te_ins_posture }
+		var:te_ins_posture = 1
+	}
+	trigger_else = {
+		has_law = law_type:law_humanitarian_regulations
+		in_default = no
+	}
 }
 te_ins_takes_reprisals = {
-	has_variable = te_ins_posture
-	var:te_ins_posture = 2
+	has_variable = te_ins_burden
+	trigger_if = {
+		limit = { has_variable = te_ins_posture }
+		var:te_ins_posture = 2
+	}
+	trigger_else = {
+		has_law = law_type:law_total_war
+	}
 }
 
 # Scope: the occupier. A law that makes reprisals cost twice the infamy.

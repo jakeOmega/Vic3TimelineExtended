@@ -270,6 +270,47 @@ class VotesTest(unittest.TestCase):
                                "multiply = 2 } else = { add = 1 } min = 1")
         self.assertEqual([self.needed(1, 0), self.needed(1, 3), self.needed(2, 0), self.needed(4, 3)], [1, 4, 1, 6])
 
+    def test_the_hovers_parts_are_the_whole_opinion(self):
+        parts = re.findall(r"te_io_op_\w+", block(VALUES, "te_io_opinion"))
+        row = block(EFFECTS, "te_io_row")
+        self.assertEqual(sorted(parts), sorted(set(re.findall(r"te_io_op_\w+", row))))
+        self.assertEqual(len(parts), 5)
+
+    def test_ai_members_hold_their_votes_only_for_a_player(self):
+        opened = block(EFFECTS, "te_io_motion_open")
+        self.assertRegex(opened, r"any_in_list = \{ variable = te_io_m is_player = yes \}\s*\}\s*"
+                                 r"set_variable = \{ name = te_io_mo value = 1 \}\s*\}\s*else = \{\s*te_io_ballot = yes")
+        # Nothing closes early while they wait, and they vote before the months run out.
+        self.assertRegex(block(EFFECTS, "te_io_motion_check"), r"NOR = \{\s*has_variable = te_io_mo")
+        self.assertRegex(block(EFFECTS, "te_io_org_month"), r"has_variable = te_io_mo\s*var:te_io_ml <= 1")
+        self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_ballot"))
+        self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_motion_close"))
+
+    def test_a_forecasts_verdict_is_the_rule_of_the_vote(self):
+        """te_io_margin_worst and _best against te_io_needed, every split of ten members."""
+        for name in ("te_io_margin_worst", "te_io_margin_best"):
+            body = " ".join(block(VALUES, name).split())
+            self.assertIn("if = { limit = { te_io_two_thirds = yes } multiply = 2 } else = { add = 1 } "
+                          "multiply = -1 add = var:te_io_fy", body)
+        for motion in (1, 2, 3, 4, 5):
+            for yes in range(1, 11):
+                for no in range(0, 11 - yes):
+                    margin = yes - (no * 2 if motion in (2, 4, 5) else no + 1)
+                    self.assertEqual(margin >= 0, yes >= self.needed(motion, no), (motion, yes, no))
+
+    def test_a_forecast_leaves_no_motion_behind(self):
+        for name in ("te_io_row_forecast_fill", "te_io_page_forecast"):
+            self.assertIn("set_variable = { name = te_io_mt value = 0 }", block(EFFECTS, name), name)
+
+    def test_the_pages_forecast_comes_after_the_rows(self):
+        """A row's forecast clears the organization's te_io_fy on its way out."""
+        shown = block(EFFECTS, "te_io_show")
+        self.assertGreater(shown.index("te_io_page_forecast = yes"), shown.rindex("te_io_rows_odds"))
+
+    def test_the_record_goes_with_its_organization(self):
+        for name in ("te_io_dissolve", "te_io_teardown"):
+            self.assertIn("te_io_list_empty = { L = te_io_hl }", block(EFFECTS, name), name)
+
     def test_nobody_votes_on_their_own_expulsion(self):
         self.assertRegex(block(TRIGGERS, "te_io_waits"), r"var:te_io_mt = 4 \}\s*NOT = \{ var:te_io_mw = scope:\$C\$ \}")
 
@@ -317,11 +358,39 @@ class TiesTest(unittest.TestCase):
         self.assertLess(body.index("te_io_attacked_fellow = yes"), body.index("te_io_call = yes"))
 
 
+    def test_an_ally_by_treaty_is_asked_too(self):
+        callable_ = block(TRIGGERS, "te_io_callable")
+        self.assertNotRegex(callable_, r"has_treaty_\w+ = \{ TARGET = scope:te_io_target \}")
+        self.assertEqual(len(re.findall(r"has_treaty_\w+ = \{ TARGET = scope:te_io_att \}", callable_)), 2)
+        self.assertIn("NOT = { is_diplomatic_play_participant_with = scope:te_io_target }", callable_)
+
     def test_who_already_fights_either_side_is_not_called(self):
         """te_io_call_stands spares a player that; the AI must not lose prestige for it either."""
         for name in ("te_io_callable", "te_io_call_stands"):
             for who in ("te_io_target", "te_io_att"):
                 self.assertIn(f"NOT = {{ has_war_with = scope:{who} }}", block(TRIGGERS, name), name)
+
+
+class EmbargoTest(unittest.TestCase):
+    """America and Cuba shared a trade organization across America's embargo (the 2026 start's first game)."""
+
+    def test_the_pact_is_read_from_the_country_that_made_it(self):
+        both = block(TRIGGERS, "te_io_embargo_on") + block(TRIGGERS, "te_io_embargoed")
+        pacts = re.findall(r"has_diplomatic_pact = \{ (who = \S+) type = embargo( is_initiator = yes)? \}", both)
+        self.assertEqual(pacts, [("who = scope:te_io_tc", " is_initiator = yes"), ("who = prev", " is_initiator = yes")])
+
+    def test_every_way_in_asks(self):
+        self.assertIn("te_io_embargoed = no", block(TRIGGERS, "te_io_seat_clear"))
+        apply = block(block(SGUIS, "te_io_act_sgui"), "is_valid").split("limit = { scope:op = 3 }")[1].split("trigger_else")[0]
+        self.assertIn("te_io_embargoed = no", apply)
+        lapse = block(EFFECTS, "te_io_motion_close").split("te_io_carried = yes")[0]
+        self.assertIn("scope:te_io_c = { te_io_embargoed = yes }", lapse)
+
+    def test_no_relations_outweigh_one(self):
+        against = " ".join(block(VALUES, "te_io_st_against").split())
+        self.assertIn("OR = { te_io_embargo_on = yes AND = { NOT = { te_io_is_member = yes } te_io_embargoed = yes } } } "
+                      "add = -200", against)
+        self.assertLess(100 * 0.5 + 20 + 40 - 200, number(VALUES, "te_io_join_at"))
 
 
 class RelationsTest(unittest.TestCase):
@@ -333,7 +402,7 @@ class RelationsTest(unittest.TestCase):
             text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
             self.assertNotRegex(text, r"relations:(this|prev|scope)", path.name)
             self.assertNotRegex(text, r'(?<!")\brelations\(', path.name)
-        for name in ("te_io_st_rel", "te_io_opinion", "te_io_call_chance"):
+        for name in ("te_io_st_rel", "te_io_op_rel", "te_io_call_chance"):
             self.assertIn('"relations(scope:te_io_', block(code("common/script_values/te_io_values.txt"), name), name)
 
     @staticmethod
@@ -391,6 +460,12 @@ class FoundingTest(unittest.TestCase):
         self.assertIn("is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }", pick)
         self.assertRegex(pick, r"limit = \{ var:te_io_pb = 4 \}\s*is_in_power_bloc = no")
 
+    def test_who_is_left_out_is_taken_off_after_the_lists_are_drawn(self):
+        choose = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_draft_choose")
+        self.assertLess(choose.index("te_io_draft_unwilling = yes"), choose.index("te_io_draft_drop = yes"))
+        for name in ("te_io_found_sgui", "te_io_pick_sgui"):
+            self.assertIn("clear_variable_list = te_io_dx", block(SGUIS, name), name)
+
     def test_nobody_sits_down_where_it_would_want_out(self):
         """The draft weighs the founder alone, and an AI member leaves below 0."""
         text = code("common/scripted_effects/te_io_effects.txt")
@@ -401,7 +476,7 @@ class FoundingTest(unittest.TestCase):
 class StartDateOrganizationsTest(unittest.TestCase):
     """What a companion mod may set on an organization its start date has (te_io_l, te_io_sp, te_io_hy). Nothing here sets
     one, and every reader tests first, so one founded in play is as it was."""
-    SET_BY_A_START = ("te_io_l", "te_io_sp", "te_io_hy")
+    SET_BY_A_START = ("te_io_l", "te_io_sp", "te_io_hy", "te_io_rd")
 
     def test_nothing_in_this_mod_sets_them(self):
         everything = EFFECTS + EVENTS + SGUIS + ON_ACTIONS
@@ -432,6 +507,11 @@ class StartDateOrganizationsTest(unittest.TestCase):
         price = " ".join(block(VALUES, "te_io_price").split())
         self.assertTrue(price.endswith("multiply = 2 } if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
                                        "value = scope:te_io_o.var:te_io_sp }"), price)
+
+    def test_readiness_comes_before_the_limits(self):
+        chance = " ".join(block(VALUES, "te_io_call_chance").split())
+        self.assertTrue(chance.endswith("if = { limit = { scope:te_io_o = { has_variable = te_io_rd } } "
+                                        "add = scope:te_io_o.var:te_io_rd } min = 2 max = 95"), chance)
 
     def test_a_named_list_is_whom_it_is_for(self):
         fits = " ".join(block(TRIGGERS, "te_io_fits").split())

@@ -50,6 +50,10 @@ te_io_act_sgui = {
 				text = te_io_need_sovereign
 				te_io_can_act = yes
 			}
+			custom_tooltip = {
+				text = te_io_need_no_embargo
+				te_io_embargoed = no
+			}
 			te_io_btn_influence = yes
 			te_io_btn_idle = yes
 		}
@@ -224,6 +228,40 @@ te_io_view_sgui = {
 		if = {
 			limit = { exists = scope:te_io_o }
 			set_variable = { name = te_io_vo value = scope:te_io_o }
+			remove_variable = te_io_xm
+			remove_variable = te_io_xc
+			remove_variable = te_io_xh
+			te_io_show = yes
+		}
+	}
+}
+
+# Shows one of the page's lists whole, or its first rows again. te_io_ls: 1 the members,
+# 2 those that could join, 3 those at odds with a member.
+te_io_more_sgui = {
+	scope = country
+	saved_scopes = { te_io_ls }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = { exists = scope:te_io_ls }
+
+	effect = {
+		if = {
+			limit = { exists = scope:te_io_ls }
+			if = {
+				limit = { scope:te_io_ls = 1 }
+				te_io_more = { V = te_io_xm }
+			}
+			else_if = {
+				limit = { scope:te_io_ls = 2 }
+				te_io_more = { V = te_io_xc }
+			}
+			else = {
+				te_io_more = { V = te_io_xh }
+			}
 			te_io_show = yes
 		}
 	}
@@ -249,6 +287,11 @@ te_io_pick_sgui = {
 				set_variable = { name = te_io_pk value = 3 }
 				set_variable = { name = te_io_pb value = 1 }
 			}
+			# Another circle or purpose has other countries to ask.
+			if = {
+				limit = { has_variable_list = te_io_dx }
+				clear_variable_list = te_io_dx
+			}
 			if = {
 				limit = { scope:op > 20 }
 				set_variable = {
@@ -268,6 +311,45 @@ te_io_pick_sgui = {
 						subtract = 10
 					}
 				}
+			}
+			te_io_draft_show = yes
+		}
+	}
+}
+
+# Leaves a willing country out of the draft, or asks it after all: the row's button.
+te_io_invite_sgui = {
+	scope = country
+	saved_scopes = { te_io_rw }
+
+	is_shown = {
+		exists = scope:te_io_rw
+		scope:te_io_rw = {
+			has_variable = te_io_rk
+			var:te_io_rk >= 0  # REVIEWED 2026-12-28 (tooltip_walk_new): the line above tests it
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = { exists = scope:te_io_rw }
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_rw
+				scope:te_io_rw = { has_variable = te_io_rx }
+			}
+			scope:te_io_rw.var:te_io_rx = { save_scope_as = te_io_c }
+			if = {
+				limit = {
+					has_variable_list = te_io_dx
+					is_target_in_variable_list = { name = te_io_dx target = scope:te_io_c }
+				}
+				remove_list_variable = { name = te_io_dx target = scope:te_io_c }
+			}
+			else = {
+				add_to_variable_list = { name = te_io_dx target = scope:te_io_c }
 			}
 			te_io_draft_show = yes
 		}
@@ -319,6 +401,11 @@ te_io_found_sgui = {
 				clear_variable_list = te_io_dl
 			}
 			remove_variable = te_io_dr
+			te_io_list_empty = { L = te_io_dc }
+			if = {
+				limit = { has_variable_list = te_io_dx }
+				clear_variable_list = te_io_dx
+			}
 			set_variable = { name = te_io_vo value = scope:te_io_o }
 			te_io_activate = yes
 			root = { te_io_window = yes }
