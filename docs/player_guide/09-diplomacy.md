@@ -761,10 +761,6 @@ described below.
 | Leaving | Free, or a loss of relations, then infamy too |
 | Who proposes | Any member, or the one with the most prestige |
 | Subjects | None, self-governing ones (dominions, protectorates and tributaries), any, or any and a member's own come in with it |
-<<<<<<< ours
-| Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
-||||||| base
-=======
 | Shared authority | None, 25 authority from every member, or 50 |
 | Tariffs (trade) | Each member its own, halved, or none |
 | Keeping the peace (consultation) | Not asked, or members gain 15% or 30% more infamy |
@@ -789,7 +785,6 @@ The tariff rule lowers a member's highest rates by itself, toward every country.
 A free trader gives nothing up. Sharing
 authority takes the technology for it: Multilateral Alliances or International
 Exchange Standards for 25, Intergovernmental Organizations for 50.
->>>>>>> theirs
 
 Strict rules cost you members. A country with little say under your weighting is
 much less willing to join, and so is one facing a high price for staying out or
@@ -808,22 +803,10 @@ your country, capital, continent, culture or the world. Then pick one of sixteen
 emblems.
 
 **Votes.** One motion stands at a time, for up to three months, and an alert
-<<<<<<< ours
-tells you when your vote is awaited. Admitting a country and loosening the
-charter need more votes for than against. Deepening the charter, expelling a
-member, acting against a country, embargoing one and changing a rule need two votes for
-each one against.
-||||||| base
-tells you when your vote is awaited. Admitting a country and loosening the
-charter need more votes for than against. Deepening the charter, expelling a
-member, acting against a country and changing a rule need two votes for each one
-against.
-=======
 tells you when your vote is awaited. Admitting a country, or a
 change that makes the organization weaker, needs more votes for than against.
-Expelling a member, acting against a country and any other change of a rule need
-two votes for each one against.
->>>>>>> theirs
+Expelling a member, acting against a country, embargoing one and any other change
+of a rule need two votes for each one against.
 
 The other members vote in the motion's last month. Until then the page shows how
 each leans, and hovering a member lists what moves it: relations with the country
@@ -845,7 +828,6 @@ trade advantage (trade) or prestige (consultation), and every member's relations
 with it fall by 15. Weigh that before you vote for it against a friend, and
 expect the same if you make rivals inside a strong organization.
 
-<<<<<<< ours
 **Embargoing a country together** is open to trade and defense organizations,
 against the same targets. Each member that votes for it loses 30 relations with the target and
 embargoes it, if relations are then Poor or worse. Its seat costs less influence, by half
@@ -853,23 +835,8 @@ of what the embargo costs. Members that vote against stay out, and lose 10
 relations with each that takes part, as does anyone who drops out later. A
 majority can lift it, and AI members tire of it over the years.
 
-**The charter** has three levels. Each one past the first adds the full bonus
-again and takes 25 authority from every member. The second needs Multilateral
-Alliances or International Exchange Standards, the third Intergovernmental
-Organizations. In a defense organization it also binds: a member that stays out
-of another's defense loses 5 relations with it at the first level, but 25
-relations and 10% of its prestige for five years at the second and third. You
-||||||| base
-**The charter** has three levels. Each one past the first adds the full bonus
-again and takes 25 authority from every member. The second needs Multilateral
-Alliances or International Exchange Standards, the third Intergovernmental
-Organizations. In a defense organization it also binds: a member that stays out
-of another's defense loses 5 relations with it at the first level, but 25
-relations and 10% of its prestige for five years at the second and third. You
-=======
 **Staying out.** In a defense organization, a member that stays out of another's
 defense loses 5 relations with it, unless the rules set another price. You
->>>>>>> theirs
 aren't asked to fight your own ally, bloc partner or subject, or a country you
 have a truce with.
 

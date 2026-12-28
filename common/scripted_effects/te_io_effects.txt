@@ -23,20 +23,12 @@
 #              member (te_io_brought), who aren't counted in te_io_n, and te_io_na, both together
 #   te_io_y0   the year it was founded
 #   te_io_ad, te_io_am   the country it acts against and for how many months more
-<<<<<<< ours
-#   te_io_mt   the motion before it: 0 none, 1 admit, 2 deepen, 3 loosen, 4
+#   te_io_mt   the motion before it: 0 none, 1 admit, 2 and 3 no more (the charter), 4
 #              expel, 5 act against a country, 6 change a rule, 7 embargo a country, 8 lift that
 #              embargo
 #   te_io_jt, te_io_je, te_io_jm   the country under its embargo, the list of the members whose
 #              pact is the organization's and not their own, and for how many months
 #   te_io_kd   list: the members asked for their vote on the motion (te_io_ask_struck)
-||||||| base
-#   te_io_mt   the motion before it: 0 none, 1 admit, 2 deepen, 3 loosen, 4
-#              expel, 5 act against a country
-=======
-#   te_io_mt   the motion before it: 0 none, 1 admit, 2 and 3 no more (the charter), 4
-#              expel, 5 act against a country
->>>>>>> theirs
 #   te_io_mw   the country the motion is about
 #   te_io_ml, te_io_mc   months left to vote, months until the next motion
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
@@ -70,17 +62,11 @@
 #   te_io_u_8  who proposes: 1 any member [1], 2 the one with the most prestige
 #   te_io_u_9  subjects: 1 none, 2 those with their own foreign policy [2], 3 any, 4 any, and a
 #              member's come in with it, without a vote
-<<<<<<< ours
-#   te_io_u_10 other memberships: 1 allowed [1], 2 none for defense [2 if it is for defense], 3
-#              none for any purpose of its own
-||||||| base
-=======
 #   te_io_u_10 other memberships: 1 allowed [1], 2 none for defense [2 if it is for defense], 3
 #              none for any purpose of its own
 #   te_io_u_11 shared authority: 1 none [1], 2 25 from each member, 3 50
 #   te_io_u_12 tariffs (trade): 1 each sets its own [1], 2 at most half the highest, 3 none
 #   te_io_u_13 keeping the peace (consultation): 1 not asked [1], 2 15% more infamy, 3 30%
->>>>>>> theirs
 #   te_io_w, te_io_wn    while a draft: the countries willing to join
 # Only a companion mod sets the next four, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
@@ -99,13 +85,7 @@
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
 # name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_3 (each chosen), te_io_pb, te_io_pr_1 to
-<<<<<<< ours
-# te_io_pr_5 (continents added), te_io_p_1 to te_io_p_10 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
-||||||| base
-# te_io_pr_5 (continents added), te_io_p_1 to te_io_p_9 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
-=======
 # te_io_pr_5 (continents added), te_io_p_1 to te_io_p_13 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
->>>>>>> theirs
 # (its rows) and te_io_dx (whom the player leaves out) (the founding page), te_io_ev_* (what the latest notice is about).
 # te_io_eb (list: the members of the organization shown that an embargo stands between us and),
 # te_io_ec their number and te_io_ef the first.
@@ -464,20 +444,6 @@ te_io_rules_fill = {
 		te_io_count = yes
 	}
 }
-<<<<<<< ours
-# The rules on subjects and on other memberships came later than the rest.
-te_io_rules_late = {
-	te_io_rule_fill = { N = 9 D = 2 }
-	if = {
-		limit = { te_io_does = { K = 1 } }
-		te_io_rule_fill = { N = 10 D = 2 }
-	}
-	else = {
-		te_io_rule_fill = { N = 10 D = 1 }
-	}
-}
-||||||| base
-=======
 # An older organization's charter becomes shared authority, and so does a start's: levels 1 to 3
 # are the rule's three choices. From the second on it also set the price of staying out.
 te_io_charter_end = {
@@ -545,7 +511,6 @@ te_io_rules_late = {
 		te_io_rule_fill = { N = 10 D = 1 }
 	}
 }
->>>>>>> theirs
 te_io_rules_usual = {
 	te_io_rule_fill = { N = 1 D = 2 }
 	te_io_rule_fill = { N = 2 D = 2 }
@@ -581,18 +546,6 @@ te_io_rules_picked = {
 	te_io_rule_picked = { N = 7 }
 	te_io_rule_picked = { N = 8 }
 	te_io_rule_picked = { N = 9 }
-<<<<<<< ours
-	te_io_rule_picked = { N = 10 }
-	# Picked while it was still to be for defense.
-	if = {
-		limit = {
-			var:te_io_u_10 = 2
-			NOT = { te_io_does = { K = 1 } }
-		}
-		set_variable = { name = te_io_u_10 value = 1 }
-	}
-||||||| base
-=======
 	te_io_rule_picked = { N = 10 }
 	te_io_rule_picked = { N = 11 }
 	te_io_rule_picked = { N = 12 }
@@ -605,7 +558,6 @@ te_io_rules_picked = {
 		}
 		set_variable = { name = te_io_u_10 value = 1 }
 	}
->>>>>>> theirs
 }
 # Rule scope:te_io_rn becomes scope:te_io_rc, as te_io_$P$_ and its number: u on an
 # organization, p for a founder's pick.
@@ -619,10 +571,6 @@ te_io_rule_put = {
 	te_io_rule_put_one = { P = $P$ N = 7 }
 	te_io_rule_put_one = { P = $P$ N = 8 }
 	te_io_rule_put_one = { P = $P$ N = 9 }
-<<<<<<< ours
-	te_io_rule_put_one = { P = $P$ N = 10 }
-||||||| base
-=======
 	te_io_rule_put_one = { P = $P$ N = 10 }
 	te_io_rule_put_one = { P = $P$ N = 11 }
 	te_io_rule_put_one = { P = $P$ N = 12 }
@@ -651,7 +599,6 @@ te_io_rule_gain_one = {
 		set_variable = { name = te_io_u_$N$ value = var:te_io_tv }
 		remove_variable = te_io_tv
 	}
->>>>>>> theirs
 }
 te_io_rule_put_one = {
 	if = {
@@ -669,15 +616,10 @@ te_io_picks_forget = {
 	te_io_pick_forget = { N = 7 }
 	te_io_pick_forget = { N = 8 }
 	te_io_pick_forget = { N = 9 }
-<<<<<<< ours
-	te_io_pick_forget = { N = 10 }
-||||||| base
-=======
 	te_io_pick_forget = { N = 10 }
 	te_io_pick_forget = { N = 11 }
 	te_io_pick_forget = { N = 12 }
 	te_io_pick_forget = { N = 13 }
->>>>>>> theirs
 	te_io_var_forget = { N = te_io_qn }
 	te_io_var_forget = { N = te_io_qb }
 	te_io_var_forget = { N = te_io_qp }
@@ -1059,15 +1001,8 @@ te_io_activate = {
 						te_io_may_sit = yes
 						influence >= te_io_price
 						te_io_seat_clear = yes
-<<<<<<< ours
-						te_io_unbound = yes
-						te_io_stance >= 0
-||||||| base
-						te_io_stance >= 0
-=======
 						te_io_unbound = yes
 						te_io_stance >= 0  # REVIEWED 2026-12-28 (tooltip_walk_new): te_io_rules_late has run on the draft
->>>>>>> theirs
 					}
 					te_io_join = yes
 				}

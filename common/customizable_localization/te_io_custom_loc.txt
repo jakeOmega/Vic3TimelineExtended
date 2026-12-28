@@ -1785,21 +1785,6 @@ te_io_rule_t = {
 		trigger = { var:te_io_mr = 9 var:te_io_mv = 4 }
 		localization_key = te_io_rule_9_4
 	}
-<<<<<<< ours
-	text = {
-		trigger = { var:te_io_mr = 10 var:te_io_mv = 1 }
-		localization_key = te_io_rule_10_1
-	}
-	text = {
-		trigger = { var:te_io_mr = 10 var:te_io_mv = 2 }
-		localization_key = te_io_rule_10_2
-	}
-	text = {
-		trigger = { var:te_io_mr = 10 var:te_io_mv = 3 }
-		localization_key = te_io_rule_10_3
-	}
-||||||| base
-=======
 	text = {
 		trigger = { var:te_io_mr = 10 var:te_io_mv = 1 }
 		localization_key = te_io_rule_10_1
@@ -1848,7 +1833,6 @@ te_io_rule_t = {
 		trigger = { var:te_io_mr = 13 var:te_io_mv = 3 }
 		localization_key = te_io_rule_13_3
 	}
->>>>>>> theirs
 }
 
 # A motion settled (te_io_record).
@@ -1915,14 +1899,6 @@ te_io_ask_what = {
 	text = {
 		trigger = { var:te_io_aqm ?= 1 }
 		localization_key = te_io_ask_what_1
-	}
-	text = {
-		trigger = { var:te_io_aqm ?= 2 }
-		localization_key = te_io_ask_what_2
-	}
-	text = {
-		trigger = { var:te_io_aqm ?= 3 }
-		localization_key = te_io_ask_what_3
 	}
 	text = {
 		trigger = { var:te_io_aqm ?= 4 }

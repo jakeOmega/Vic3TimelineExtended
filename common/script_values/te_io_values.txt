@@ -1108,17 +1108,8 @@ te_io_duty_chance = {
 te_io_breach_infamy = { value = 10 }
 # The votes for that each vote against takes, by the kind of motion (te_io_mt), kept as
 # te_io_mx: 1 is one more for than against, 2 two for each, 1000 none against. Rule 1 says
-<<<<<<< ours
-# for an admission and rule 2 for the rest; loosening the charter and lifting an embargo always
-# take a majority.
-# No motion counts as a closer charter, which a page forecasts while idle. Scope: organization.
-||||||| base
-# for an admission and rule 2 for the rest; loosening the charter always takes a majority.
-# No motion counts as a closer charter, which a page forecasts while idle. Scope: organization.
-=======
-# for an admission and rule 2 for the rest, but whatever makes it weaker always takes a majority.
+# for an admission and rule 2 for the rest, but whatever makes it weaker, or lifts an embargo, always takes a majority.
 # Scope: organization.
->>>>>>> theirs
 te_io_mul_for = {
 	value = 1
 	if = {
@@ -1134,32 +1125,14 @@ te_io_mul_for = {
 	}
 	else_if = {
 		limit = {
-<<<<<<< ours
-			NOR = {
-				var:te_io_mt = 3
-				var:te_io_mt = 8
-			}
-||||||| base
-			NOT = { var:te_io_mt = 3 }
-=======
-			te_io_loosens = no
->>>>>>> theirs
+			te_io_undoes = no
 			var:te_io_u_2 = 2
 		}
 		value = 2
 	}
 	else_if = {
 		limit = {
-<<<<<<< ours
-			NOR = {
-				var:te_io_mt = 3
-				var:te_io_mt = 8
-			}
-||||||| base
-			NOT = { var:te_io_mt = 3 }
-=======
-			te_io_loosens = no
->>>>>>> theirs
+			te_io_undoes = no
 			var:te_io_u_2 = 3
 		}
 		value = 1000

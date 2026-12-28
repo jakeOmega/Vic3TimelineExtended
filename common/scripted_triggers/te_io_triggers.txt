@@ -252,6 +252,14 @@ te_io_loosens = {
 	has_variable = te_io_mg
 	var:te_io_mg < 0
 }
+# The motion takes no more than a majority under any rule: one that leaves it weaker, or lifts
+# its embargo. Scope: organization.
+te_io_undoes = {
+	OR = {
+		var:te_io_mt = 8
+		te_io_loosens = yes
+	}
+}
 # Its trade law allows tariffs. Scope: country.
 te_io_has_tariffs = {
 	OR = {

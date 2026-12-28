@@ -36,20 +36,9 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 | Consultation | Multilateral Alliances | 50, and 1 for every 2 members past the tenth, to 75 | +3% prestige, +5% infamy decay, +10% speed of improving relations; members' relations rise 2 a year, to 50 |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_3` mark
-<<<<<<< ours
-  the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one charter
-  level serves all. About 30% of the AI's pacts and markets are a council too.
-- **Strength** (`te_io_power_1` to `te_io_power_3`) is the charter's level, 1 to 3. Trade multiplies it by share / (share + 0.1) of world GDP,
-||||||| base
-  the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one charter
-  level serves all. An AI country counts another seat that shares any of its purposes against it, and a
-  founder may sit in none that does. About 30% of the AI's pacts and markets are a council too.
-- **Strength** (`te_io_power_1` to `te_io_power_3`) is the charter's level, 1 to 3. Trade multiplies it by share / (share + 0.1) of world GDP,
-=======
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
   strength serves all. About 30% of the AI's pacts and markets are a council too.
 - **Strength** (`te_io_strength`, 0.5 to 3) comes from the rules (below); a bonus is `te_io_power_1` to `te_io_power_3`. Trade multiplies it by share / (share + 0.1) of world GDP,
->>>>>>> theirs
   consultation by members / (members + 6).
 - **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one adds a price and
   duties, and a bonus only where it is the better one.
@@ -83,16 +72,8 @@ a bonus.
 
 ## Rules
 
-<<<<<<< ours
-The founder picks ten rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_10`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_10`,
-||||||| base
-The founder picks nine rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_9`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_9`,
-=======
 The founder picks thirteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
 An organization holds them as `te_io_u_1` to `te_io_u_13`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_13`,
->>>>>>> theirs
 and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
 gets the defaults (`te_io_rules_fill`).
 
@@ -107,10 +88,6 @@ gets the defaults (`te_io_rules_fill`).
 | 7 Leaving | Free, **10 relations with each member**, 5 infamy too |
 | 8 Who proposes | **Any member**, the one with the most prestige |
 | 9 Subjects | None, **those with their own foreign policy** (dominions, protectorates, tributaries), any, any and a member's come in with it |
-<<<<<<< ours
-| 10 Other memberships | **Allowed**, no other for defense (**the default for one that has defense among its purposes**), none for any purpose of its own |
-||||||| base
-=======
 | 10 Other memberships | **Allowed**, no other for defense (**the default for one that has defense among its purposes**), none for any purpose of its own |
 | 11 Shared authority | **None**, 25 from each member, 50 |
 | 12 Tariffs | **Each its own**, halved, none. Trade only |
@@ -141,7 +118,6 @@ rules make 100%, and the sum is held between 50% and 300%:
   rules ask (`te_io_why_asks`: 10 for each 25 authority, 10 a step for tariffs its law sets, 5 a step for infamy). A member now and
   then moves one of rules 11 to 13 a step (`te_io_ai_rule`), and votes on them by its need and what they cost it (`te_io_burden`). The other
   rules it votes on by who moved them.
->>>>>>> theirs
 
 - **What a rule does to who wants in** is one part of the stance (`te_io_st_terms`), 0 under the defaults. Weight counts most: a
   country with next to no say loses 40, one with more than an even share gains up to 10 (`te_io_say`).
@@ -183,33 +159,13 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-<<<<<<< ours
-One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against, change a rule, embargo a country, lift that embargo. One vote a member unless rule 3 says otherwise. AI members vote by
-||||||| base
-One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against, change a rule. One vote a member unless rule 3 says otherwise. AI members vote by
-=======
-One motion at a time (`te_io_motion`): admit, expel, act against, change a rule. One vote a member unless rule 3 says otherwise. AI members vote by
->>>>>>> theirs
+One motion at a time (`te_io_motion`): admit, expel, act against, change a rule, embargo a country, lift that embargo. One vote a member unless rule 3 says otherwise. AI members vote by
 `te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
 the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
 the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
-<<<<<<< ours
-against carries it, or two for each one against to deepen the charter, expel, act against, embargo or change a rule, unless rules 1 and
-2 say otherwise (`te_io_needed`). Lifting an embargo never takes more than a majority. The next
-motion waits one month after an admission, six after anything else carried, three after a defeat. The second level of the
-charter takes Multilateral Alliances or International Exchange Standards, the third Intergovernmental Organizations, in the
-country that moves it. A motion about a country that is gone, or has left or joined meanwhile, lapses.
-||||||| base
-against carries it, or two for each one against to deepen the charter, expel, act against or change a rule, unless rules 1 and
-2 say otherwise (`te_io_needed`). The next
-motion waits one month after an admission, six after anything else carried, three after a defeat. The second level of the
-charter takes Multilateral Alliances or International Exchange Standards, the third Intergovernmental Organizations, in the
-country that moves it. A motion about a country that is gone, or has left or joined meanwhile, lapses.
-=======
-against carries it, or two for each one against to expel, act against or change a rule, unless rules 1 and
+against carries it, or two for each one against to expel, act against, embargo or change a rule, unless rules 1 and
 2 say otherwise (`te_io_needed`). The next
 motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses.
->>>>>>> theirs
 
 **The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
 less) and neither, a player among the last. It is taken of the motion before the members and, while there is none, of each a
@@ -361,13 +317,7 @@ te_io_join = yes	# and so on for each member but the founder
 te_io_activate = yes	# last: it writes the founding members down and opens the organization
 ```
 
-<<<<<<< ours
-- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_10` on it beside the rest, for example
-||||||| base
-- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_9` on it beside the rest, for example
-=======
 - **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_13` on it beside the rest, for example
->>>>>>> theirs
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
 - **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a
   motion that a player moves and the members carry, and a player's own wish. Who leaves and returns is held no more. A

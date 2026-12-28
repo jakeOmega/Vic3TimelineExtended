@@ -1403,68 +1403,6 @@ types te_organizations_types
 				}
 			}
 		}
-<<<<<<< ours
-
-		flowcontainer = {
-			direction = horizontal
-			ignoreinvisible = yes
-			spacing = 6
-
-			textbox = {
-				size = { 230 30 }
-				align = left|nobaseline
-				fontsize_min = 13
-				elide = right
-				using = te_nation_fontsize_row
-				tooltip = "te_io_u_10_tt"
-				text = "te_io_u_10"
-			}
-			te_io_rule_button = {
-				blockoverride "view_size" {
-					size = { 170 30 }
-				}
-				blockoverride "view_click" {
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)101' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)101' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_u_10'), '(CFixedPoint)1' )]"
-					tooltip = "[Concatenate( Localize('te_io_u_10_1_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)101' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) ) )]"
-				}
-				blockoverride "view_text" {
-					text = "te_io_u_10_1"
-				}
-			}
-			te_io_rule_button = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
-				blockoverride "view_size" {
-					size = { 170 30 }
-				}
-				blockoverride "view_click" {
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)102' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)102' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_u_10'), '(CFixedPoint)2' )]"
-					tooltip = "[Concatenate( Localize('te_io_u_10_2_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)102' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) ) )]"
-				}
-				blockoverride "view_text" {
-					text = "te_io_u_10_2"
-				}
-			}
-			te_io_rule_button = {
-				blockoverride "view_size" {
-					size = { 170 30 }
-				}
-				blockoverride "view_click" {
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)103' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)103' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
-					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_u_10'), '(CFixedPoint)3' )]"
-					tooltip = "[Concatenate( Localize('te_io_u_10_3_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)103' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End ) ) )]"
-				}
-				blockoverride "view_text" {
-					text = "te_io_u_10_3"
-				}
-			}
-		}
-||||||| base
-=======
 
 		flowcontainer = {
 			direction = horizontal
@@ -1697,7 +1635,6 @@ types te_organizations_types
 				}
 			}
 		}
->>>>>>> theirs
 	}
 
 	### The page of an organization; its context is the container.
@@ -1863,7 +1800,6 @@ types te_organizations_types
 			}
 		}
 
-<<<<<<< ours
 		### The country its members embargo together (te_io_joint_start).
 		textbox = {
 			visible = "[ScriptContainer.MakeScope.Var('te_io_jt').IsSet]"
@@ -1876,31 +1812,6 @@ types te_organizations_types
 			text = "te_io_page_joint"
 		}
 
-		### What a closer charter would come to, while nothing is before them.
-		textbox = {
-			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_mt'), '(CFixedPoint)0' ), ScriptContainer.MakeScope.Var('te_io_fy').IsSet )]"
-			size = { 1396 24 }
-			align = left|nobaseline
-			fontsize_min = 13
-			elide = right
-			using = te_nation_fontsize_row
-			text = "te_io_page_deepen"
-		}
-
-||||||| base
-		### What a closer charter would come to, while nothing is before them.
-		textbox = {
-			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_mt'), '(CFixedPoint)0' ), ScriptContainer.MakeScope.Var('te_io_fy').IsSet )]"
-			size = { 1396 24 }
-			align = left|nobaseline
-			fontsize_min = 13
-			elide = right
-			using = te_nation_fontsize_row
-			text = "te_io_page_deepen"
-		}
-
-=======
->>>>>>> theirs
 		### The motion before it: the votes cast, and how the rest lean (te_io_forecast).
 		widget = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_io_mt'), '(CFixedPoint)0' )]"

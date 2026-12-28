@@ -6,13 +6,7 @@
 # te_io_o, the organization shown or the founding page's draft, and op, which
 # button. Every block tests `exists = scope:op` before it reads op (#2735).
 
-<<<<<<< ours
-# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 deepen, 6 loosen, 7 lift the embargo. The effect
-||||||| base
-# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 deepen, 6 loosen. The effect
-=======
-# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 and 6 are no more. The effect
->>>>>>> theirs
+# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 and 6 are no more, 7 lift the embargo. The effect
 # asks again what it needs, since two players may press at once.
 te_io_act_sgui = {
 	scope = country
@@ -127,15 +121,6 @@ te_io_act_sgui = {
 					limit = { scope:op = 3 }
 					te_io_ask_in = yes
 				}
-<<<<<<< ours
-				else_if = {
-					limit = { scope:op = 5 }
-					te_io_motion = { M = 2 }
-				}
-				else_if = {
-					limit = { scope:op = 6 }
-					te_io_motion = { M = 3 }
-				}
 				else_if = {
 					limit = {
 						scope:op = 7
@@ -144,17 +129,6 @@ te_io_act_sgui = {
 					scope:te_io_o.var:te_io_jt = { save_scope_as = te_io_subj }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit above tests it
 					te_io_motion = { M = 8 }
 				}
-||||||| base
-				else_if = {
-					limit = { scope:op = 5 }
-					te_io_motion = { M = 2 }
-				}
-				else_if = {
-					limit = { scope:op = 6 }
-					te_io_motion = { M = 3 }
-				}
-=======
->>>>>>> theirs
 			}
 			root = { te_io_window = yes }
 		}

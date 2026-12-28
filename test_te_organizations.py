@@ -221,20 +221,10 @@ class WordsTest(unittest.TestCase):
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
     def test_every_motion_has_words(self):
-<<<<<<< ours
-        self.assertEqual(set(re.findall(r"te_io_motion = \{ M = (\d) \}", EFFECTS + SGUIS)), set("12345678"))
+        self.assertEqual(set(re.findall(r"te_io_motion = \{ M = (\d) \}", EFFECTS + SGUIS)), set("145678"))
         self.assertEqual(self.codes("te_io_motion_t", "te_io_mt"), set(range(1, 9)))
         self.assertEqual(self.codes("te_io_ev_what", "te_io_ev_mt"), set(range(1, 9)))
-        self.assertEqual(self.codes("te_io_ask_what", "te_io_aqm"), set(range(1, 9)))
-||||||| base
-        self.assertEqual(set(re.findall(r"te_io_motion = \{ M = (\d) \}", EFFECTS + SGUIS)), set("123456"))
-        self.assertEqual(self.codes("te_io_motion_t", "te_io_mt"), set(range(1, 7)))
-        self.assertEqual(self.codes("te_io_ev_what", "te_io_ev_mt"), set(range(1, 7)))
-=======
-        self.assertEqual(set(re.findall(r"te_io_motion = \{ M = (\d) \}", EFFECTS + SGUIS)), set("1456"))
-        self.assertEqual(self.codes("te_io_motion_t", "te_io_mt"), set(range(1, 7)))
-        self.assertEqual(self.codes("te_io_ev_what", "te_io_ev_mt"), set(range(1, 7)))
->>>>>>> theirs
+        self.assertEqual(self.codes("te_io_ask_what", "te_io_aqm"), set(range(1, 9)) - {2, 3})
 
     def test_every_key_the_custom_loc_picks_exists(self):
         for key in re.findall(r"localization_key = (\w+)", CUSTOM):
@@ -288,17 +278,11 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(re.findall(r"^te_io_\w+ = \{", SGUIS, re.M)))
 
 
-<<<<<<< ours
-RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3}
-||||||| base
-RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4}
-=======
 RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3}
 # What each choice adds to an organization's strength, in percent; those of 4 and 5 for defense, of 12
 # for trade and of 13 for consultation alone.
 STRENGTH = {(4, 2): -25, (4, 3): -50, (5, 1): -25, (5, 2): 10, (5, 3): 25, (5, 4): 50, (6, 2): 25, (6, 3): 25, (6, 4): 50,
             (7, 1): -25, (7, 3): 25, (10, 3): 25, (11, 2): 50, (11, 3): 100, (12, 2): 25, (12, 3): 50, (13, 2): 25, (13, 3): 50}
->>>>>>> theirs
 
 
 class PurposesTest(unittest.TestCase):
@@ -393,13 +377,7 @@ class NamesTest(unittest.TestCase):
 
 
 class RulesTest(unittest.TestCase):
-<<<<<<< ours
-    """The ten rules of an organization, te_io_u_1 to te_io_u_10."""
-||||||| base
-    """The nine rules of an organization, te_io_u_1 to te_io_u_9."""
-=======
     """The thirteen rules of an organization, te_io_u_1 to te_io_u_13."""
->>>>>>> theirs
 
     def test_every_option_is_named_and_told(self):
         for n, count in RULES.items():
@@ -748,7 +726,8 @@ class JointEmbargoTest(unittest.TestCase):
         self.assertLess(gone.index("te_io_joint_end"), gone.index("destroy_container"))
 
     def test_a_majority_can_always_lift_one(self):
-        self.assertEqual(block(VALUES, "te_io_mul_for").count("var:te_io_mt = 8"), 2)
+        self.assertEqual(block(VALUES, "te_io_mul_for").count("te_io_undoes = no"), 2)
+        self.assertIn("var:te_io_mt = 8", block(TRIGGERS, "te_io_undoes"))
 
     def test_the_members_tire_of_it(self):
         base = " ".join(block(VALUES, "te_io_op_base").split())
