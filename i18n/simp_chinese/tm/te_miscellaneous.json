@@ -5480,24 +5480,24 @@
   "zh": "未来"
  },
  "THEME_BULK_GROUP_te_future_DESC": {
-  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
-  "zh": "深色玻璃面板、夜色海洋和黑色办公桌，适用于二十一世纪及以后"
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $humanoid_robotics$.",
+  "zh": "深色玻璃面板、夜色海洋和黑色办公桌，适用于二十一世纪及以后。我国研究$humanoid_robotics$后，“$THEME_BULK_GROUP_DYNAMIC$”会切换到此主题。"
  },
  "THEME_BULK_GROUP_te_midcentury": {
   "en": "Mid-Century",
   "zh": "世纪中叶"
  },
  "THEME_BULK_GROUP_te_midcentury_DESC": {
-  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
-  "zh": "黄铜镶边的珐琅面板、地图集风格的海洋和柚木办公桌，适用于二十世纪中叶"
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $television_broadcasting$.",
+  "zh": "黄铜镶边的珐琅面板、地图集风格的海洋和柚木办公桌，适用于二十世纪中叶。我国研究$television_broadcasting$后，“$THEME_BULK_GROUP_DYNAMIC$”会切换到此主题。"
  },
  "THEME_BULK_GROUP_te_modern": {
   "en": "Modern",
   "zh": "现代"
  },
  "THEME_BULK_GROUP_te_modern_DESC": {
-  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
-  "zh": "石板色面板、素净的海图和深色办公桌，适用于二十世纪后期及以后"
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on. $THEME_BULK_GROUP_DYNAMIC$ switches to it once our country has researched $world_wide_web$.",
+  "zh": "石板色面板、素净的海图和深色办公桌，适用于二十世纪后期及以后。我国研究$world_wide_web$后，“$THEME_BULK_GROUP_DYNAMIC$”会切换到此主题。"
  },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",

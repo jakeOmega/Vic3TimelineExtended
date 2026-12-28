@@ -103,8 +103,22 @@ class WiringTest(unittest.TestCase):
         for name, _ in drawn():
             self.assertIn(f"gfx/interface/{name}.dds", vanilla)
 
-    def test_no_theme_needs_a_dlc_or_picks_itself(self):
-        self.assertNotRegex(re.sub(r"#.*", "", SCRIPT), r"\b(dlc|dynamic_weight)\b")
+    def test_no_theme_needs_a_dlc(self):
+        self.assertNotRegex(re.sub(r"#.*", "", SCRIPT), r"\bdlc\b")
+
+    def test_country_dynamic_moves_each_part_through_the_eras(self):
+        """Each part has the weight of its era: above vanilla's country themes (250 at most), later eras higher."""
+        weights = {}
+        for part, era, body in re.findall(r"(?ms)^(\w+?)_te_(\w+) = \{(.*?)^\}", SCRIPT):
+            trigger, weight = re.search(r"limit = \{\s*te_theme_(\w+)_trigger = yes\s*\}\s*add = (\d+)", body).groups()
+            self.assertEqual(trigger, era)
+            weights.setdefault(part, {})[era] = int(weight)
+        self.assertEqual(set(weights), {"gui_skin", "papermap", "table"})
+        for part, by_era in weights.items():
+            with self.subTest(part=part):
+                self.assertLess(250, by_era["midcentury"])
+                self.assertLess(by_era["midcentury"], by_era["modern"])
+                self.assertLess(by_era["modern"], by_era["future"])
 
     @unittest.skipUnless((REPO / "gfx/skins").is_dir(), "checkout has no gfx/")
     def test_every_picked_loading_screen_is_written_and_no_other(self):
