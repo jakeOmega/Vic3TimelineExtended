@@ -1,0 +1,81 @@
+﻿# Deals between fellow members of an organization (common/treaty_articles/133_members_deals.txt;
+# docs/systems/mod_systems/organizations.md).
+
+# Both sit in one organization that serves purpose $K$. Scope: country; $WITH$ the name of a saved scope.
+te_md_fellows = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_does = { K = $K$ }
+		is_target_in_variable_list = { name = te_io_m target = scope:$WITH$ }
+	}
+}
+# The article's source already grants its target the members' version in force ($TYPE$), so the
+# ordinary one would be paid for nothing. Scope: country, the source, in an article.
+te_md_granted = {
+	any_scope_treaty = {
+		binds = scope:target_country
+		any_scope_article = {
+			has_type = $TYPE$
+			source_country = scope:source_country
+		}
+	}
+}
+# The ordinary version ($TYPE$) from the same source stands in another treaty than the one being
+# renegotiated. Scope: country, the source, in can_ratify.
+te_md_ordinary_elsewhere = {
+	any_scope_treaty = {
+		binds = scope:target_country
+		hidden_trigger = {
+			OR = {
+				scope:treaty = { is_renegotiation = no }
+				scope:treaty.amended_treaty != this
+			}
+		}
+		any_scope_article = {
+			has_type = $TYPE$
+			source_country = scope:source_country
+		}
+	}
+}
+
+# Either version. Whatever asks for one of the ordinary articles asks these. Scope: article.
+te_md_is_trade_privilege = {
+	OR = {
+		has_type = trade_privilege
+		has_type = te_favored_nation
+	}
+}
+te_md_is_investment_rights = {
+	OR = {
+		has_type = foreign_investment_rights
+		has_type = te_freedom_of_establishment
+	}
+}
+te_md_is_guarantee = {
+	OR = {
+		has_type = guarantee_independence
+		has_type = te_stationed_forces
+	}
+}
+
+# An alliance or a defensive pact with the target stands in another treaty than the one being
+# renegotiated: the soldiers would promise nothing more. Scope: country, the source, in can_ratify.
+te_md_pact_elsewhere = {
+	any_scope_treaty = {
+		binds = scope:target_country
+		hidden_trigger = {
+			OR = {
+				scope:treaty = { is_renegotiation = no }
+				scope:treaty.amended_treaty != this
+			}
+		}
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+}

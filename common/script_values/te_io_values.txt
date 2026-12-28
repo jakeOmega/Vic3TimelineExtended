@@ -48,6 +48,14 @@ te_io_strength_raw = {
 		add = 0.5
 	}
 	if = {
+		limit = { var:te_io_u_14 ?= 2 }
+		add = 0.25
+	}
+	else_if = {
+		limit = { var:te_io_u_14 ?= 3 }
+		add = 0.5
+	}
+	if = {
 		limit = { var:te_io_u_10 ?= 3 }
 		add = 0.25
 	}
@@ -1234,6 +1242,21 @@ te_io_op_need = {
 		}
 		add = te_io_subjects_new
 	}
+	# It has an embargo of its own on a member.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 6
+			scope:te_io_o.var:te_io_mr = 14
+			te_io_turned = yes
+		}
+		if = {
+			limit = { scope:te_io_o.var:te_io_mv > scope:te_io_o.var:te_io_u_14 }
+			add = -60
+		}
+		else = {
+			add = 20
+		}
+	}
 	# Whether it may go on taking seats elsewhere.
 	else_if = {
 		limit = {
@@ -1287,6 +1310,23 @@ te_io_op_ties = {
 			scope:te_io_subj = { has_modifier = te_io_forsaken }
 		}
 		add = 30
+	}
+	# It has an embargo on a member, and the rules ask for a vote on that.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 4
+			scope:te_io_o.var:te_io_u_14 ?= 2
+			scope:te_io_subj = { te_io_turned = yes }
+		}
+		add = 30
+		if = {
+			limit = {
+				scope:te_io_subj = {
+					has_diplomatic_pact = { who = scope:te_io_c type = embargo is_initiator = yes }
+				}
+			}
+			add = 50
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 8 }

@@ -67,6 +67,8 @@
 #   te_io_u_11 shared authority: 1 none [1], 2 25 from each member, 3 50
 #   te_io_u_12 tariffs (trade): 1 each sets its own [1], 2 at most half the highest, 3 none
 #   te_io_u_13 keeping the peace (consultation): 1 not asked [1], 2 15% more infamy, 3 30%
+#   te_io_u_14 embargoing a member: 1 nothing [1], 2 a vote on expelling it, 3 the seat
+#   te_io_tq   list: members whose embargo on another has been answered under rule 14
 #   te_io_w, te_io_wn    while a draft: the countries willing to join
 # Only a companion mod sets the next four, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
@@ -85,7 +87,7 @@
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
 # name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_3 (each chosen), te_io_pb, te_io_pr_1 to
-# te_io_pr_5 (continents added), te_io_p_1 to te_io_p_13 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
+# te_io_pr_5 (continents added), te_io_p_1 to te_io_p_14 (the rules picked), te_io_dr and the lists te_io_dl, te_io_dc
 # (its rows) and te_io_dx (whom the player leaves out) (the founding page), te_io_ev_* (what the latest notice is about).
 # te_io_eb (list: the members of the organization shown that an embargo stands between us and),
 # te_io_ec their number and te_io_ef the first.
@@ -190,6 +192,7 @@ te_io_org_month = {
 		}
 	}
 	te_io_joint_month = yes
+	te_io_turned_month = yes
 	if = {
 		limit = { var:te_io_mt > 0 }
 		change_variable = { name = te_io_ml add = -1 }
@@ -502,6 +505,7 @@ te_io_rules_late = {
 	te_io_rule_fill = { N = 11 D = 1 }
 	te_io_rule_fill = { N = 12 D = 1 }
 	te_io_rule_fill = { N = 13 D = 1 }
+	te_io_rule_fill = { N = 14 D = 1 }
 	te_io_rule_fill = { N = 9 D = 2 }
 	if = {
 		limit = { te_io_does = { K = 1 } }
@@ -550,6 +554,7 @@ te_io_rules_picked = {
 	te_io_rule_picked = { N = 11 }
 	te_io_rule_picked = { N = 12 }
 	te_io_rule_picked = { N = 13 }
+	te_io_rule_picked = { N = 14 }
 	# Picked while it was still to be for defense.
 	if = {
 		limit = {
@@ -575,6 +580,7 @@ te_io_rule_put = {
 	te_io_rule_put_one = { P = $P$ N = 11 }
 	te_io_rule_put_one = { P = $P$ N = 12 }
 	te_io_rule_put_one = { P = $P$ N = 13 }
+	te_io_rule_put_one = { P = $P$ N = 14 }
 }
 # What the change would do to its strength, kept as te_io_mg: the rule is changed, read and put
 # back. Scope: organization, with te_io_rn and te_io_rc.
@@ -588,6 +594,7 @@ te_io_rule_gain = {
 	te_io_rule_gain_one = { N = 11 }
 	te_io_rule_gain_one = { N = 12 }
 	te_io_rule_gain_one = { N = 13 }
+	te_io_rule_gain_one = { N = 14 }
 }
 te_io_rule_gain_one = {
 	if = {
@@ -620,6 +627,7 @@ te_io_picks_forget = {
 	te_io_pick_forget = { N = 11 }
 	te_io_pick_forget = { N = 12 }
 	te_io_pick_forget = { N = 13 }
+	te_io_pick_forget = { N = 14 }
 	te_io_var_forget = { N = te_io_qn }
 	te_io_var_forget = { N = te_io_qb }
 	te_io_var_forget = { N = te_io_qp }
@@ -2756,6 +2764,79 @@ te_io_attacked_fellow = {
 	}
 }
 
+# ---- a member embargoes another ----------------------------------------------
+# What rule 14 makes of it: a vote on expelling it or its seat, once an embargo and one member a month.
+# Those whose embargo is over are forgotten, so that a new one counts. Scope: organization,
+# saved as te_io_o.
+te_io_turned_month = {
+	if = {
+		limit = { has_variable_list = te_io_tq }
+		every_in_list = {
+			variable = te_io_tq
+			limit = {
+				is_country_alive = yes
+				te_io_turned = yes
+			}
+			save_scope_as = te_io_c
+			scope:te_io_o = {
+				add_to_variable_list = { name = te_io_tk target = scope:te_io_c }
+			}
+		}
+		clear_variable_list = te_io_tq
+		if = {
+			limit = { has_variable_list = te_io_tk }
+			every_in_list = {
+				variable = te_io_tk
+				save_scope_as = te_io_c
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_tq target = scope:te_io_c }
+				}
+			}
+			clear_variable_list = te_io_tk
+		}
+	}
+	if = {
+		limit = { var:te_io_u_14 >= 2 }
+		random_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_turned = yes
+				te_io_held = no
+				te_io_unanswered = yes
+			}
+			save_scope_as = te_io_c
+			scope:te_io_o = {
+				if = {
+					limit = { var:te_io_u_14 = 2 }
+					add_to_variable_list = { name = te_io_tq target = scope:te_io_c }
+					if = {
+						limit = {
+							trigger_if = {
+								limit = { has_variable_list = te_io_q }
+								NOT = { is_target_in_variable_list = { name = te_io_q target = scope:te_io_c } }
+							}
+						}
+						add_to_variable_list = { name = te_io_q target = scope:te_io_c }
+					}
+				}
+				else = { set_variable = { name = te_io_tx value = 1 } }
+			}
+		}
+		# Outside the list it is taken from.
+		if = {
+			limit = { has_variable = te_io_tx }
+			remove_variable = te_io_tx
+			te_io_part = yes
+			scope:te_io_c = {
+				if = {
+					limit = { is_player = yes }
+					te_io_tell = { MSG = te_io_msg_turned }
+				}
+			}
+		}
+	}
+}
+
 # ---- a civil war's winner ---------------------------------------------------
 # A revolution that won continues the nation, so it takes the old government's
 # seats, and its place as founder. From te_civil_war_on_won, before
@@ -2781,6 +2862,7 @@ te_io_repair_after_civil_war = {
 				te_io_heir = { L = te_io_fm }
 				te_io_heir = { L = te_io_l }
 				te_io_heir = { L = te_io_q }
+				te_io_heir = { L = te_io_tq }
 				if = {
 					limit = { var:te_io_f = scope:te_cw_loser }
 					set_variable = { name = te_io_f value = scope:te_io_c }

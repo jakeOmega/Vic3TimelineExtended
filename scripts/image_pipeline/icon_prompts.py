@@ -1009,6 +1009,9 @@ ICONS: dict[str, dict[str, dict]] = {
         "forced_disarmament": {"subject": "a heap of rifles and steel helmets bound together by a padlocked chain", "seed": 0},
         # On vanilla's Non-Colonization Agreement icon until rendered.
         "te_renunciation_of_war": {"subject": "a steel sword thrust into its scabbard and tied shut with a knotted white ribbon, an olive branch lying across it", "seed": None},
+        # Organizations' articles, each on a neighbor's icon until rendered.
+        "te_neutrality": {"subject": "a round stone boundary post between two crossed-out flags on short poles, a white dove resting on it", "seed": None},
+        "te_support_for_entry": {"subject": "a hand holding open a tall oak door, a paper ballot in its fingers", "seed": None},
         "cultural_exchange_program": {"subject": "two hands passing a small painted vase between them", "seed": 1},
         "enforce_emissions_reduction": {"subject": "a factory chimney with a big green cork stopper in its top", "seed": 0},
         "nuclear_guarantee": {"subject": "a large open steel umbrella with a yellow-and-black radiation trefoil painted on its canopy", "seed": 0},

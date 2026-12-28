@@ -89,8 +89,9 @@ class MarketTest(unittest.TestCase):
         article = flat(block(TR, "te_pa_fv_mk_article"))
         self.assertIn("target_country = scope:te_pa_home", article)
         self.assertIn("NOT = { source_country = scope:te_pa_home }", article)
-        for kind in ("trade_privilege", "treaty_port"):
-            self.assertIn(f"has_type = {kind}", article)
+        # the first either Trade Privileges or a fellow member's version of them
+        for kind in ("te_md_is_trade_privilege = yes", "has_type = treaty_port"):
+            self.assertIn(kind, article)
         # a promise of no tariffs counts only on the firm's own output
         self.assertIn("AND = { has_type = no_tariffs te_pa_gen_fv_mk_good = yes }", article)
         self.assertNotIn("customs_union", article)

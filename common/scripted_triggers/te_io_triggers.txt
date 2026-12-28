@@ -302,6 +302,11 @@ te_io_clashes = {
 # The country sits in none that clashes with scope:te_io_o, a draft perhaps. Asked of whoever
 # comes in, never of a member: a rule changed later puts nobody out. Scope: country.
 te_io_unbound = {
+	# A neutral country joins none for defense (treaties.md, Neutrality).
+	NAND = {
+		te_neutral_country = yes
+		scope:te_io_o = { te_io_does = { K = 1 } }
+	}
 	save_temporary_scope_as = te_io_tu
 	NOT = {
 		global_var:te_io_store ?= {
@@ -551,6 +556,30 @@ te_io_embargoed = {
 					has_diplomatic_pact = { who = prev type = embargo is_initiator = yes }
 				}
 			}
+		}
+	}
+}
+
+# The country in scope, a member of scope:te_io_o, has an embargo on another member. The
+# organization's own embargo is on an outsider. Scope: country.
+te_io_turned = {
+	save_temporary_scope_as = te_io_tur
+	scope:te_io_o = {
+		any_in_list = {
+			variable = te_io_m
+			scope:te_io_tur = {
+				has_diplomatic_pact = { who = prev type = embargo is_initiator = yes }
+			}
+		}
+	}
+}
+# Rule 14 hasn't answered it yet. Scope: country.
+te_io_unanswered = {
+	save_temporary_scope_as = te_io_tur
+	scope:te_io_o = {
+		trigger_if = {
+			limit = { has_variable_list = te_io_tq }
+			NOT = { is_target_in_variable_list = { name = te_io_tq target = scope:te_io_tur } }
 		}
 	}
 }

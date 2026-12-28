@@ -926,7 +926,7 @@ class SelfCheckTest(unittest.TestCase):
         for verdict in ("OK", "BROKEN"):
             self.assertIn(f"TE_SELF_CHECK {verdict} rights_treaty", effects)
         read = block(effects, "te_pa_debug_rt_read")
-        self.assertIn("has_type = foreign_investment_rights", read)
+        self.assertIn("te_md_is_investment_rights = yes", read)
         self.assertIn("source_country = scope:te_pa_sc_rt_host_now", read)
         self.assertIn("target_country = scope:te_pa_sc_rt_home_now", read)
         self.assertIn("te_pa_debug_rt_read = yes", block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_monthly"))
@@ -1173,7 +1173,7 @@ class ReachTest(unittest.TestCase):
         self.assertIn("power_bloc_leader ?= { country_rank >= $HOME$.country_rank }", bloc)
         pact = block(self.triggers, "te_pa_rp_g_pact_shelter")
         for needed in ("NOT = { binds = $HOME$ }", "has_type = alliance", "has_type = defensive_pact",
-                       "has_type = guarantee_independence", "target_country = scope:te_pa_rp_g_t"):
+                       "te_md_is_guarantee = yes", "target_country = scope:te_pa_rp_g_t"):
             self.assertIn(needed, pact)
         self.assertIn("country_rank >= rank_value:great_power", block(self.triggers, "te_pa_rp_shield_gp"))
         self.assertIn("NOT = { this = scope:te_pa_rp_g_t }", block(self.triggers, "te_pa_rp_shield_gp"))

@@ -199,7 +199,7 @@ nuclear_guarantee = {
 								}
 							}
 							any_scope_article = {
-								has_type = guarantee_independence
+								te_md_is_guarantee = yes
 								source_country = scope:source_country
 								target_country = scope:target_country
 							}
@@ -207,7 +207,7 @@ nuclear_guarantee = {
 					}
 					scope:treaty ?= {
 						any_scope_article_option = {
-							has_type = guarantee_independence
+							te_md_is_guarantee = yes
 							source_country = scope:source_country
 							target_country = scope:target_country
 						}

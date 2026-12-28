@@ -295,7 +295,7 @@ can_threaten_naval_hostilities = {
 				OR = {
 					has_type = alliance
 					has_type = defensive_pact
-					has_type = guarantee_independence
+					te_md_is_guarantee = yes
 				}
 			}
 		}

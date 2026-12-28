@@ -72,8 +72,8 @@ a bonus.
 
 ## Rules
 
-The founder picks thirteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_13`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_13`,
+The founder picks fourteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
+An organization holds them as `te_io_u_1` to `te_io_u_14`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_14`,
 and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
 gets the defaults (`te_io_rules_fill`).
 
@@ -92,6 +92,7 @@ gets the defaults (`te_io_rules_fill`).
 | 11 Shared authority | **None**, 25 from each member, 50 |
 | 12 Tariffs | **Each its own**, halved, none. Trade only |
 | 13 Keeping the peace | **Not asked**, 15% more infamy, 30%. Consultation only |
+| 14 Embargoing a member | **Nothing**, a vote on expelling it, the seat |
 
 **Strength is the sum of the rules** (the owner, 2026-12-28; `te_io_strength_raw`). The charter and its three levels are gone. The usual
 rules make 100%, and the sum is held between 50% and 300%:
@@ -100,6 +101,7 @@ rules make 100%, and the sum is held between 50% and 300%:
 |---|---|---|
 | Leaving | free 25 | infamy too 25 |
 | Attacking a member | | the seat 25, infamy 25, both 50 |
+| Embargoing a member | | a vote 25, the seat 50 |
 | Other memberships | allowed, for defense, 25 | none alike 25 |
 | Shared authority | | 25 authority 50, 50 authority 100 |
 | Staying out (defense) | free 25 | 25 relations 10, prestige 25, a vote 50 |
@@ -107,6 +109,10 @@ rules make 100%, and the sum is held between 50% and 300%:
 | Tariffs (trade) | | halved 25, none 50 |
 | Keeping the peace (consultation) | | 15% 25, 30% 50 |
 
+- **Rule 14** (the owner, 2026-12-28: turning on a member is for the members to rule on, since the USA and Cuba both sit in the World Trade
+  Organization) looks once a month (`te_io_turned_month`) for a member with an embargo on another, an old one included, and answers each
+  member once while its embargo stands (`te_io_tq`). A vote takes rule 5's way (`te_io_q`): members lean 30 toward expelling it, the
+  embargoed one 80. A start's protected founders keep their seats.
 - **What rules 11 to 13 ask works by itself**, so no member can fall short of it: `te_io_mod_charter` takes the authority, `te_io_mod_tin` and
   `te_io_mod_tout` cut the highest rate the trade law allows (`te_io_tariff_in`, `te_io_tariff_out`: set to the laws' figures, a test
   holds them), and `te_io_mod_peace` raises infamy gained. Of several organizations the strictest counts for 12 and 13, and authority
@@ -154,6 +160,9 @@ The rest of the mod asks through triggers that read only those, so with the rule
 | `te_io_sits_with` (defense or consultation) | the UN's lean: +15 toward a fellow member's proposal, -25 against censuring one |
 | `te_io_unites_with` (trade or consultation, with 50 authority shared) | `is_aligned_with_root`, so a European Economic Community can become the European Union without a shared bloc |
 | `te_io_union_ripe` (the same, ten years old, with every constituent in it) | `te_union_ai_long_partners`, beside ten years in one bloc |
+
+Fellow members can sign cheaper versions of Trade Privileges, Investment Rights (trade), Military Access and Guarantee Independence (defense), and a country that has
+promised Neutrality joins no organization for defense: [`treaties.md`](treaties.md#members-versions-of-vanillas-articles).
 
 A call to defend a member leaves out whoever a treaty, a bloc, a truce or an overlord already speaks for.
 
@@ -317,7 +326,7 @@ te_io_join = yes	# and so on for each member but the founder
 te_io_activate = yes	# last: it writes the founding members down and opens the organization
 ```
 
-- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_13` on it beside the rest, for example
+- **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_14` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
 - **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a
   motion that a player moves and the members carry, and a player's own wish. Who leaves and returns is held no more. A

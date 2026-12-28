@@ -1,0 +1,60 @@
+﻿# Neutrality (common/treaty_articles/131_neutrality.txt; docs/systems/mod_systems/treaties.md).
+
+# Bound by it, to anyone. Scope: country.
+te_neutral_country = {
+	modifier:country_te_neutral_bool = yes
+}
+# It promised someone other than scope:$WITH$ to stay neutral, so a defensive pact between the two
+# would break that. One with the only country it promised is allowed. Scope: country.
+te_neutral_toward_others = {
+	te_neutral_country = yes
+	save_temporary_scope_as = te_ne_me
+	any_scope_treaty = {
+		NOT = { binds = scope:$WITH$ }
+		any_scope_article = {
+			has_type = te_neutrality
+			source_country = scope:te_ne_me
+		}
+	}
+}
+# It is free to promise it by agreement: a war can force it on a country that isn't. Its pact with
+# scope:$WITH$ alone may stand. Scope: country.
+te_neutral_unallied = {
+	NOT = {
+		any_scope_treaty = {
+			any_scope_article = { has_type = alliance }
+		}
+	}
+	NOT = {
+		any_scope_treaty = {
+			NOT = { binds = scope:$WITH$ }
+			any_scope_article = { has_type = defensive_pact }
+		}
+	}
+	te_neutral_in_defense = no
+}
+# It sits in an organization for defense. Scope: country.
+te_neutral_in_defense = {
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_does = { K = 1 }
+	}
+}
+
+# Any scope, in the article's AI fields: scope:source_country, who would be bound, stands with a
+# rival of scope:target_country, who asks, or is on good terms with one and might.
+te_neutrality_worth_asking = {
+	scope:target_country = {
+		any_rival_country = {
+			save_temporary_scope_as = te_ne_rival
+			NOT = { this = scope:source_country }
+			OR = {
+				has_treaty_alliance_with = { TARGET = scope:source_country }
+				has_treaty_defensive_pact_with = { TARGET = scope:source_country }
+				te_io_defends_with = { TARGET = scope:source_country }
+				"relations(scope:source_country)" >= relations_threshold:cordial
+			}
+		}
+	}
+}

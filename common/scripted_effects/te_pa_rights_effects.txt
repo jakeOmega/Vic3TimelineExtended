@@ -545,7 +545,7 @@ te_pa_debug_rt_read = {
 					scope:te_pa_sc_rt_host_now = {
 						any_scope_treaty = {
 							any_scope_article = {
-								has_type = foreign_investment_rights
+								te_md_is_investment_rights = yes
 								source_country = scope:te_pa_sc_rt_host_now
 								target_country = scope:te_pa_sc_rt_home_now
 							}
@@ -770,13 +770,13 @@ te_pa_debug_rob_check = {
 			random_scope_treaty = {
 				limit = {
 					any_scope_article = {
-						has_type = foreign_investment_rights
+						te_md_is_investment_rights = yes
 						target_country = scope:te_pa_home
 					}
 				}
 				random_scope_article = {
 					limit = {
-						has_type = foreign_investment_rights
+						te_md_is_investment_rights = yes
 						target_country = scope:te_pa_home
 					}
 					source_country = { save_scope_as = te_pa_sc_rob_src }

@@ -1833,6 +1833,18 @@ te_io_rule_t = {
 		trigger = { var:te_io_mr = 13 var:te_io_mv = 3 }
 		localization_key = te_io_rule_13_3
 	}
+	text = {
+		trigger = { var:te_io_mr = 14 var:te_io_mv = 1 }
+		localization_key = te_io_rule_14_1
+	}
+	text = {
+		trigger = { var:te_io_mr = 14 var:te_io_mv = 2 }
+		localization_key = te_io_rule_14_2
+	}
+	text = {
+		trigger = { var:te_io_mr = 14 var:te_io_mv = 3 }
+		localization_key = te_io_rule_14_3
+	}
 }
 
 # A motion settled (te_io_record).
