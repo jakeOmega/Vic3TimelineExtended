@@ -316,7 +316,7 @@ te_demog_rf_country_add = {
 	if = {
 		limit = { te_demog_effects_run = yes }
 		change_local_variable = { name = te_dg_c_rf_tr add = { value = te_demog_crisis multiply = local_var:te_dg_c_s_pm } }
-		set_local_variable = { name = te_dg_c_s_pull value = migration_pull }
+		set_local_variable = { name = te_dg_c_s_pull value = { value = migration_pull multiply = te_demog_rf_quota } }
 		if = {
 			limit = { local_var:te_dg_c_s_pull > local_var:te_dg_c_rf_pull }
 			set_local_variable = { name = te_dg_c_rf_pull value = local_var:te_dg_c_s_pull }
