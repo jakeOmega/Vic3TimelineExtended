@@ -27,7 +27,8 @@ Since December 28, 2026 the main mod measures an empire against the country with
 country, 0 at half its prestige, -2 with none. In the saves of games C and F Britain had 25 to 35% of America's prestige
 and France 6 to 12%. By those figures the American bar rises by about 1 a month even without `te_late_start_territories`,
 and the British, French, Dutch and Belgian ones reach 20 by the early 1950s, stay there while the AI may not free a whole
-empire, and free a territory every 90 days from 1956: Britain about 43 by 1966, France about 32 by 1964. No game has shown it yet.
+empire, and fall on from 1956. Britain then collapses about 1959, which frees three territories. An empire below great-power
+rank (France in those saves) chooses to free all of its own once its bar is under 40, as before. No game has shown it yet.
 
 The AI doesn't press the main mod's button to free a colony before 1956 (`te_ai_may_free_whole_empire`): Belgium gave up the
 Congo with it within weeks of getting the entry. Its events still can, and so can a colony's own declaration below 40.

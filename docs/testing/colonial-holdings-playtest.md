@@ -272,13 +272,13 @@ own entry runs. Setup: an overlord with a Colony or Protectorate subject that ho
 
 ## Prestige against the first country's (2026-12-28)
 
-`decolonization.md` § Stability Bar Formula: the bar's prestige term (-2 to +2 a month), acceptance by people, the monthly limit of 1, and the AI's Planned Full Decolonization for a great power the first country has left behind.
+`decolonization.md` § Stability Bar Formula: the bar's prestige term (-2 to +2 a month), acceptance by people, and the monthly limit of 1.
 
 ### Checks
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **The empires' shape from 1946.** A long game of the 1946 start to 1958 or later: the `colonial_empire_d_*` variables and the bar in the saves, and the release dates. | The American bar climbs and its territories stay. Britain's, France's, the Dutch and the Belgian bar are near 20 by the early 1950s and each frees one territory every 90 days from 1956, Britain's 43 or so by the mid-1960s. | The American bar falls: read which term is under -1. An empire frees none by 1958: read its bar (under 40?) and `ce_planned_decolonization`'s weight. |
+| **The empires' shape from 1946.** A long game of the 1946 start to 1958 or later: the `colonial_empire_d_*` variables and the bar in the saves, and the release dates. | The American bar climbs and its territories stay. Britain's, France's, the Dutch and the Belgian bar are near 20 by the early 1950s and fall on from 1956. Britain, a great power, collapses about 1959 and frees three territories. An empire below great-power rank takes Planned Full Decolonization under 40, as before this change. | The American bar falls: read which term is under -1. An empire frees none by 1960: read its bar. |
 
 ### Self-checks
 

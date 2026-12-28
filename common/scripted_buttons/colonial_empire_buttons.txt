@@ -151,15 +151,6 @@ ce_planned_decolonization = {
 			}
 			add = 30
 		}
-		# So does a great power with under half the first country's prestige,
-		# whose standing costs it stability, once the bar is below 40 (owner,
-		# 2026-12-28: weak powers lose their empires almost inevitably). A
-		# collapse frees three territories in some fourteen years, so without
-		# this Britain and France kept most of theirs past 1970
-		if = {
-			limit = { colonial_outclassed_great_power = yes }
-			add = 30
-		}
 		# Never if things are going well
 		if = {
 			limit = { colonial_high_acceptance_count >= 2 }

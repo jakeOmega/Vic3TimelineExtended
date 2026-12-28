@@ -491,16 +491,6 @@ colonial_state_high_acceptance = {
 	}
 }
 
-# A great power that the first country has left behind: its prestige costs it
-# stability (colonial_stability_term_prestige: under half the first country's)
-# and the bar is below 40. Its AI winds its empire up (ce_planned_decolonization).
-# Scope: country.
-colonial_outclassed_great_power = {
-	country_rank >= rank_value:great_power
-	decol_iw_bar_below_40 = yes
-	colonial_stability_term_prestige < 0
-}
-
 # Is colonial stability at least $N$? Country scope; `?=` because the entry
 # may have ended. For colonial_empire_live_bar (colonial_empire_values.txt),
 # which reads the bar as a whole number for the overview's projection.

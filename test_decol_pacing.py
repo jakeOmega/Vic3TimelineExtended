@@ -143,8 +143,8 @@ class TestPacingScript(unittest.TestCase):
             total = 0
             for m in re.finditer(r"if = \{\s*limit = \{(.*?)\}\s*add = (-?\d+)", ai, re.S):
                 cond, add = m[1], int(m[2])
-                if "colonial_high_acceptance_count" in cond or "colonial_outclassed_great_power" in cond:
-                    continue  # the second: test_an_outclassed_great_power_winds_its_empire_up
+                if "colonial_high_acceptance_count" in cond:
+                    continue
                 if "NOT = { country_rank >= rank_value:great_power }" in cond:
                     total += 0 if gp else add
                 elif "country_rank >= rank_value:great_power" in cond:
@@ -154,18 +154,6 @@ class TestPacingScript(unittest.TestCase):
             return total
 
         self.assertLess(weight("ce_planned_decolonization", gp=True), weight("ce_release_colonial_territory", gp=True))
-
-    def test_an_outclassed_great_power_winds_its_empire_up(self):
-        """Owner, 2026-12-28: weak powers lose their empires almost inevitably. A great power whose prestige costs it
-        stability takes Planned Full Decolonization once the bar is under 40, as a lesser power under pressure does."""
-        ai = _block(_block(_read("common/scripted_buttons/colonial_empire_buttons.txt"),
-                           r"^ce_planned_decolonization\s*=\s*\{"), r"ai_chance\s*=\s*\{")
-        self.assertRegex(ai, r"limit = \{ colonial_outclassed_great_power = yes \}\s*add = 30\b")
-        trigger = _block(_read("common/scripted_triggers/colonial_empire_triggers.txt"),
-                         r"^colonial_outclassed_great_power\s*=\s*\{")
-        for line in ("country_rank >= rank_value:great_power", "decol_iw_bar_below_40 = yes",
-                     "colonial_stability_term_prestige < 0"):
-            self.assertIn(line, trigger)
 
 
 if __name__ == "__main__":
