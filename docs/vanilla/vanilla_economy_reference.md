@@ -327,7 +327,7 @@ Move *volume* is roughly 5 × (attraction difference) plus 1 per 100,000 pop, wi
 
 `state_migration_quota_mult` moves a state's immigration and emigration together, so it can't push a one-way flow: it sets how much moves, and attraction (`state_migration_pull_*`) sets which way. At -1 a state neither sends nor takes anybody (the growth probe of October 2026, `docs/testing/demographics-growth-probe-results-2026-10-09.md`).
 
-**A tiny part of a rich region fills up.** The engine shares a region's arable land among its owners by province, whatever the provinces are really like, and each free plot draws peasants. In the 1946 start America's Bonin Islands, a part of Kanto, went from 1,000 people to 124,000 in ten years, and Gibraltar from 20,000 to 228,000. `add_arable_land` works on the whole region, so a small part is held back by its migration, not its land (`te_late_start_few_newcomers` in `companions/late_start_1946`).
+**A tiny part of a rich region fills up.** The engine shares a region's arable land among its owners by province, whatever the provinces are really like, and each free plot draws peasants. In the 1946 start America's Bonin Islands, a part of Kanto, went from 1,000 people to 124,000 in ten years, and Gibraltar from 20,000 to 228,000. `add_arable_land` works on the whole region, so a small part is held back by its migration, not its land (`te_late_start_few_newcomers` in `companions/late_start_1946`). Two ways past a quota of -1: every other quota line adds to the same sum, so a state at -1 with Land Hunger's +0.03 still took hundreds a year, and `move_partial_pop` doesn't read the quota at all (Gibraltar, 20,000 to 62,000 by 1961).
 
 ### 8.4 Cross-power-bloc movement
 

@@ -73,10 +73,30 @@ came for the free plots. In the saves of the long game F:
 | The Yukon | 13 | 100 | 148 | 268 |
 | Eupen and Malmedy | 58 | 132 | 242 | 350 |
 
-`te_late_start_few_newcomers_places` puts a modifier on 36 such places that stops migration both ways, so they grow by births alone.
+`te_late_start_few_newcomers_places` puts a modifier on 36 such places that stops migration both ways, so they should grow by births alone.
 They are the parts with fewer than 85,000 people in `data/economy/` that grew by half or more in that game, where nothing like it
 happened. Left out are places that really drew people, such as Kuwait, Alaska and the Soviet north, and the Arab parts of the Syrian
 desert. Script can't take land away from one owner's part alone: `add_arable_land` works on the whole region.
+
+In the long game M the Bonin Islands stayed at 1,450, but Gibraltar grew to 62,028 by January 1961. It had three sources, read from
+the eight saves kept:
+
+| Gibraltar, the year to May | Births less deaths | Refugees | Other migrants |
+|---|---|---|---|
+| 1949 | 367 | 0 | 1,093 |
+| 1951 | 455 | 622 | 1,202 |
+| 1952 | 487 | 1,026 | 269 |
+| 1955 | 516 | 1,352 | 1,340 |
+| 1957 | 556 | 1,232 | 1,456 |
+| 1960 | 715 | 4,097 | 481 |
+
+- **Refugees.** The main mod moves them by script, which a quota doesn't stop, and it sent each group to the host's state with the
+  strongest pull, whatever its size. Now the group's size against the state's people and the state's quota both count
+  (`te_demog_rf_state_score`). Bedouins and Nguni came this way. So, very probably, did the 56,000 Chinese in French Guiana
+  and the 22,000 Vietnamese in the New Hebrides by January 1950, years no save shows.
+- **Other migrants.** The quota was -1, but the main mod's Land Hunger adds up to +0.3 where a few own the land. Gibraltar's stood at 2%
+  to 4% of the usual, British Honduras's, Bermuda's and the Bahamas' at 6% to 14%, the Chaco's at 18%. The Bonin Islands have no farming
+  and stood at nothing. The quota is -1.5 now.
 
 ## Everywhere else
 

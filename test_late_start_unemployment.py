@@ -152,7 +152,14 @@ class TestSmallPlaces(unittest.TestCase):
 
     def test_migration_stops(self):
         modifier = text(COMMON / "static_modifiers" / "te_late_start_land_modifiers.txt").split("te_late_start_few_newcomers = {")[1]
-        self.assertIn("state_migration_quota_mult = -1", modifier.split("}")[0])
+        quota = float(re.search(r"state_migration_quota_mult = (\S+)", modifier.split("}")[0])[1])
+        # The main mod's inheritance lines raise it for good, by at most their full figures, and the sum has to stay at -1 or under
+        raised = re.findall(r"^(inh_\w+) = \{[^}]*?state_migration_quota_mult = (0\.\d+)",
+                            text(MOD.parent.parent / "common" / "static_modifiers" / "te_inheritance_modifiers.txt"), re.M)
+        lines = {name: float(more) for name, more in raised}
+        self.assertIn("inh_land_hunger", lines)
+        succession = max(more for name, more in lines.items() if name.endswith("_rural"))
+        self.assertLessEqual(quota + lines["inh_land_hunger"] + succession, -1)
         self.assertIn("te_late_start_few_newcomers_places = yes", text(MOD / "events" / "te_late_start_land_events.txt"))
 
 
