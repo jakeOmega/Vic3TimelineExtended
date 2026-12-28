@@ -34,9 +34,10 @@ The third, with relations counted:
 |---|---|---|
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
-**The self-check has no recorded result.** The third and fourth games' summaries give who answered, not whether `te_io_backers`
-read OK or BROKEN, so whether a member that answers really stands on the victim's side is still open (2026-12-28). It takes one
-staged attack: search every `debug.log` generation for `te_io_backers` afterwards.
+**Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
+after answering, Guatemala, Nicaragua and Haiti (`undecided=0`) and Peru and the United States twice (`undecided=1`) stood on
+the victim's side of the play. It reads the play alone. Not seen yet: that they fight when the play becomes a war, and an
+answer given after the war has begun (`join_war`), which only a player can give.
 
 ## To look at
 

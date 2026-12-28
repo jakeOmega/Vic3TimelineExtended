@@ -2,7 +2,8 @@
 
 One launch, about 20 minutes, Great Britain in January 1836. Not run yet. It answers two questions:
 
-1. **Does a member that answers a call join the victim's side** (`te_io_backers`), in the play and in the war it becomes?
+1. **Does a member that answered a call fight in the war the play becomes?** That it joins the victim's side of the play is
+   known (`te_io_backers`, OK in three games of 2026-12-25).
 2. **Do the four additions for a start date's own organizations work** (`organizations.md`, "Organizations a Start Date Has")?
 
 **Before:** the owner's word for this launch, no other game open, and this branch (or a `main` that holds it) deployed. Read
