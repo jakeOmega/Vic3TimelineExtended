@@ -222,7 +222,7 @@ class PanelTests(unittest.TestCase):
                 with self.subTest(way=way, step=step):
                     body = _block(SGUIS, f"te_aw_{way}_{step}_sgui")
                     self.assertIn(f"{field} = {step}", body)
-            self.assertIn(f"ondefault = \"[ScriptedGui.Execute", PANEL)
+            self.assertIn("ondefault = \"[ScriptedGui.Execute", PANEL)
             self.assertIn(f"onshift = \"[GetScriptedGui('te_aw_{way}_25_sgui').Execute(", PANEL)
             self.assertIn("5% ", _text(f"te_aw_{way}_button_tt"))
             self.assertIn("Shift for 25%", _text(f"te_aw_{way}_button_tt"))
