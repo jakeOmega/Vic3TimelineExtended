@@ -545,8 +545,10 @@ te_rb_means = {
 	}
 }
 
-# Country scope: bloc N under the floor (te_rb_floor of the country's weight, or one state) counts the refresh; at
-# te_rb_floor_checks running it dissolves into its neighbors (724), unless it is the country's last.
+# Country scope: bloc N under the floor (te_rb_floor of the country's weight) counts the refresh; at
+# te_rb_floor_checks running it dissolves into its neighbors (724), unless it is the country's last. By weight alone
+# since 2026-12-28: a bloc of one state counted as under too, so one state of 38% of its country would have dissolved,
+# and the 1836 Ingria bloc (9% of Russia) dissolved and formed again every few years.
 # Named te_rb_floor until 2026-12-13, the name of the script value it reads: the floor never counted in the owner's
 # game (a save held one-state blocs 115 refreshes old with te_rb_floor_n 0), so an effect that shares a script
 # value's name never runs (test_rb_blocs.py's NameClashTest). Self-check rb_floor_counts.
@@ -554,10 +556,7 @@ te_rb_floor_check = {
 	var:te_rb_b$N$ = {
 		if = {
 			limit = {
-				OR = {
-					var:te_rb_share < te_rb_floor
-					var:te_rb_states_n <= 1
-				}
+				var:te_rb_share < te_rb_floor
 			}
 			change_variable = { name = te_rb_floor_n add = 1 }
 		}
