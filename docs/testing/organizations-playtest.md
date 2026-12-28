@@ -49,7 +49,8 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
    country sits in more than about four. None before Multilateral Alliances. No two rivals in one defense.
 2. Influence: a member's breakdown shows Seats in Organizations at the sum of its seats' prices, not at 1. The multiplier
    is read in a hidden event for this reason, and a wrong one logs nothing.
-3. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them.
+3. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them. At its
+   new size (2026-12-28), Show All on a council of a hundred draws every member without a hitch.
    A container as the item of a player's list is proven elsewhere; an organization's own lists of countries are not.
 4. The rule switched off mid-game: within a month the window is empty and no country holds a `te_io_mod_*` modifier.
 5. A revolution wins in a member: the new government keeps the seat, once, with its modifiers.
