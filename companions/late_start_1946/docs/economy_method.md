@@ -53,6 +53,14 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
    they use sell up to six tenths of it (`OIL`: with more, the calculator has Venezuela's oil fall a third under base). Half of
    what exported oil earns doesn't count against the seller's own income, since foreign companies took it (`ABROAD`). `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
+   Rubber is known by state: `data/rubber.csv` has what each producer grew in 1946 (the International Rubber Study Group's
+   figures), a level for each 10,250 tons (`KILOTONNES`), so that Malaya's 410,000 fill the 40 levels its state has room for.
+   Nowhere else has any at the start, and growers sell all they don't use. Producers under 5,000 tons are left out, and
+   Mexico, Ecuador and Bolivia, whose figures for 1946 can't be read in the source (about 11,000 tons together). Left to
+   the balance, France grew half of the world's plantation rubber in Gabon, and Malaya, Sumatra's estates, Sarawak, Liberia and
+   Nigeria had none. A country that can neither grow it nor make it from oil gets about three fifths of what it would use.
+   Synthetic rubber keeps too large a part, four fifths of the world's against about half in fact: vanilla's plants also
+   stand for the tire makers.
    Cars, steel and ships are made part of the way toward where `data/real_output.csv` says (`factories_abroad`), and carried to
    where they are used. `MEASURED` says how far for each good: three quarters for cars, about a third for steel and all of it for ships.
    Going further with cars and steel moved small countries' incomes and took workers from America's farms. With a third for ships, the size of

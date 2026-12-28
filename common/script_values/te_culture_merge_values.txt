@@ -9,6 +9,8 @@
 # The sphere's share of a part's homeland-state pops: opens at 60%, closes below 50%.
 te_cm_hold_open = 0.60
 te_cm_hold_close = 0.50
+# The homeland share of a culture still to be had from which a complete merge's journal entry comes back (te_cmg_<m>_on_offer)
+te_cm_late_notice = 0.10
 
 # ---- Accepted, and very high acceptance ----
 # Accepted is vanilla's Full Acceptance, acceptance_status_5 (80): a country where

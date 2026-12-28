@@ -5,7 +5,8 @@
 # te_io_name reads the organization in the window. A notice or an event can't
 # reach a container, so te_io_ev_name says the same of the player's te_io_ev_nm. The
 # codes are te_io_name_pick's; the four that carry the founder's adjective have a
-# key of their own on each side.
+# key of their own on each side. Those from 901 are real organizations' names: no
+# founding in play picks one, only a companion mod that starts with it (te_io_nm).
 te_io_name = {
 	type = container
 	random_valid = no
@@ -92,6 +93,34 @@ te_io_name = {
 	text = {
 		trigger = { var:te_io_nm = 310 }
 		localization_key = te_io_nm_310
+	}
+	text = {
+		trigger = { var:te_io_nm = 901 }
+		localization_key = te_io_nm_901
+	}
+	text = {
+		trigger = { var:te_io_nm = 902 }
+		localization_key = te_io_nm_902
+	}
+	text = {
+		trigger = { var:te_io_nm = 903 }
+		localization_key = te_io_nm_903
+	}
+	text = {
+		trigger = { var:te_io_nm = 904 }
+		localization_key = te_io_nm_904
+	}
+	text = {
+		trigger = { var:te_io_nm = 905 }
+		localization_key = te_io_nm_905
+	}
+	text = {
+		trigger = { var:te_io_nm = 906 }
+		localization_key = te_io_nm_906
+	}
+	text = {
+		trigger = { var:te_io_nm = 907 }
+		localization_key = te_io_nm_907
 	}
 }
 
@@ -182,6 +211,34 @@ te_io_ev_name = {
 		trigger = { var:te_io_ev_nm ?= 310 }
 		localization_key = te_io_ev_nm_310
 	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 901 }
+		localization_key = te_io_nm_901
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 902 }
+		localization_key = te_io_nm_902
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 903 }
+		localization_key = te_io_nm_903
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 904 }
+		localization_key = te_io_nm_904
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 905 }
+		localization_key = te_io_nm_905
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 906 }
+		localization_key = te_io_nm_906
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 907 }
+		localization_key = te_io_nm_907
+	}
 }
 
 # ---- the window: scope is the organization ----------------------------------
@@ -238,6 +295,10 @@ te_io_for_t = {
 		localization_key = te_io_for_unaligned
 	}
 	text = {
+		trigger = { var:te_io_b = 6 }
+		localization_key = te_io_for_named
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_for_any
 	}
@@ -274,6 +335,37 @@ te_io_offers_t = {
 	text = {
 		trigger = { always = yes }
 		localization_key = te_io_offers_3
+	}
+}
+
+# What a seat takes: a price of its own, or by purpose.
+te_io_seat_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_sp }
+		localization_key = te_io_seat_fixed
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_seat_usual
+	}
+}
+
+# Until when its founding members are held to it, if they are.
+te_io_hold_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_hy
+			te_io_hold_left > 0
+		}
+		localization_key = te_io_hold
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
 	}
 }
 

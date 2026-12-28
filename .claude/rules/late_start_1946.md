@@ -44,6 +44,8 @@ are about to change.
 - **Something added to history can greet the player as news.** `activate_law` and `force_resource_discovery` fire the hooks of play
   (`docs/guides/scripting_best_practices.md`, "The start date is `te_past_start_date`"). `DayOneTest` in
   `test_late_start_event_sets.py` says which counterpart a new council republic, language reform or oil field lacks.
+- **A new country needs a flag** in `common/flag_definitions/te_late_start_flags.txt`, or the game draws a random one and logs nothing.
+  `test_late_start_event_sets.py` fails on one without.
 - **Every change shows only in a new campaign**, and both mods must come from the same commit (`scripts/deploy.sh` writes both).
 
 ## Script that is easy to get wrong here

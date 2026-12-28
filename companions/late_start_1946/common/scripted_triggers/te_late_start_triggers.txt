@@ -230,3 +230,29 @@ te_late_start_north_oil_waits = {
 te_late_start_north_oil_shared = {
 	global_var:te_late_start_north_oil ?= 2
 }
+
+# Country scope: a Communist party rules alone, and it is before 1966. Not the one-party states of Turkey, Nationalist China
+# or the Dominican Republic. docs/nations_method.md, "Communist parties in power"
+te_late_start_party_state = {
+	game_date < 1966.1.1
+	is_revolutionary = no
+	has_law_or_variant = law_type:law_single_party_state
+	OR = {
+		has_law_or_variant = law_type:law_council_republic
+		te_ecw_is_communist = yes
+	}
+}
+
+# Country scope: such a party keeps industry in the state's hands while a Vanguardist leads it. Yugoslavia gave the
+# factories to workers' councils on June 27, 1950, two years after it broke with Moscow
+te_late_start_keeps_the_plan = {
+	te_late_start_party_state = yes
+	ruler ?= { has_ideology = ideology:ideology_vanguardist }
+	NOT = {
+		AND = {
+			c:YUG ?= this
+			game_date >= 1950.6.1
+			global_var:te_ecw_tito ?= 1
+		}
+	}
+}

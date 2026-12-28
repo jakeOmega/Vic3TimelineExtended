@@ -238,7 +238,7 @@ japan_religion.10 = {
 
 namespace = communism
 
-# Oppressor and Oppressed: the workers' first movement, sent when The Spectre Haunting the World opens. The entry still opens
+# Oppressor and Oppressed: the workers' first movement, sent when The Spectre Haunting the World opened, which no longer does
 communism.10 = {
 	type = country_event
 	hidden = yes

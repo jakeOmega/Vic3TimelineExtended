@@ -25,7 +25,7 @@ je_te_cm_german = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_german_is_candidate = yes
-			te_cmg_german_carries_on = yes
+			te_cmg_german_on_offer = yes
 		}
 	}
 	possible = {
@@ -37,7 +37,7 @@ je_te_cm_german = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_german_carries_on = yes
+				te_cmg_german_on_offer = yes
 			}
 		}
 	}
@@ -351,7 +351,7 @@ je_te_cm_german = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -363,11 +363,11 @@ je_te_cm_german = {
 			OR = {
 				AND = {
 					te_cmg_german_has_other_starter = yes
-					NOT = { te_cmg_german_carries_on = yes }
+					NOT = { te_cmg_german_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_german ?= 2
-					NOT = { te_cmg_german_carries_on = yes }
+					NOT = { te_cmg_german_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_german_is_starter = yes }
 						has_variable = te_cm_done_german
@@ -424,7 +424,7 @@ je_te_cm_italian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_italian_is_candidate = yes
-			te_cmg_italian_carries_on = yes
+			te_cmg_italian_on_offer = yes
 		}
 	}
 	possible = {
@@ -436,7 +436,7 @@ je_te_cm_italian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_italian_carries_on = yes
+				te_cmg_italian_on_offer = yes
 			}
 		}
 	}
@@ -750,7 +750,7 @@ je_te_cm_italian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -762,11 +762,11 @@ je_te_cm_italian = {
 			OR = {
 				AND = {
 					te_cmg_italian_has_other_starter = yes
-					NOT = { te_cmg_italian_carries_on = yes }
+					NOT = { te_cmg_italian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_italian ?= 2
-					NOT = { te_cmg_italian_carries_on = yes }
+					NOT = { te_cmg_italian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_italian_is_starter = yes }
 						has_variable = te_cm_done_italian
@@ -823,7 +823,7 @@ je_te_cm_scandinavian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_scandinavian_is_candidate = yes
-			te_cmg_scandinavian_carries_on = yes
+			te_cmg_scandinavian_on_offer = yes
 		}
 	}
 	possible = {
@@ -835,7 +835,7 @@ je_te_cm_scandinavian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_scandinavian_carries_on = yes
+				te_cmg_scandinavian_on_offer = yes
 			}
 		}
 	}
@@ -1211,7 +1211,7 @@ je_te_cm_scandinavian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -1223,11 +1223,11 @@ je_te_cm_scandinavian = {
 			OR = {
 				AND = {
 					te_cmg_scandinavian_has_other_starter = yes
-					NOT = { te_cmg_scandinavian_carries_on = yes }
+					NOT = { te_cmg_scandinavian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_scandinavian ?= 2
-					NOT = { te_cmg_scandinavian_carries_on = yes }
+					NOT = { te_cmg_scandinavian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_scandinavian_is_starter = yes }
 						has_variable = te_cm_done_scandinavian
@@ -1284,7 +1284,7 @@ je_te_cm_east_slavic = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_east_slavic_is_candidate = yes
-			te_cmg_east_slavic_carries_on = yes
+			te_cmg_east_slavic_on_offer = yes
 		}
 	}
 	possible = {
@@ -1296,7 +1296,7 @@ je_te_cm_east_slavic = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_east_slavic_carries_on = yes
+				te_cmg_east_slavic_on_offer = yes
 			}
 		}
 	}
@@ -1678,7 +1678,7 @@ je_te_cm_east_slavic = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -1690,11 +1690,11 @@ je_te_cm_east_slavic = {
 			OR = {
 				AND = {
 					te_cmg_east_slavic_has_other_starter = yes
-					NOT = { te_cmg_east_slavic_carries_on = yes }
+					NOT = { te_cmg_east_slavic_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_east_slavic ?= 2
-					NOT = { te_cmg_east_slavic_carries_on = yes }
+					NOT = { te_cmg_east_slavic_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_east_slavic_is_starter = yes }
 						has_variable = te_cm_done_east_slavic
@@ -1751,7 +1751,7 @@ je_te_cm_yugoslav = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_yugoslav_is_candidate = yes
-			te_cmg_yugoslav_carries_on = yes
+			te_cmg_yugoslav_on_offer = yes
 		}
 	}
 	possible = {
@@ -1763,7 +1763,7 @@ je_te_cm_yugoslav = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_yugoslav_carries_on = yes
+				te_cmg_yugoslav_on_offer = yes
 			}
 		}
 	}
@@ -2139,7 +2139,7 @@ je_te_cm_yugoslav = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -2151,11 +2151,11 @@ je_te_cm_yugoslav = {
 			OR = {
 				AND = {
 					te_cmg_yugoslav_has_other_starter = yes
-					NOT = { te_cmg_yugoslav_carries_on = yes }
+					NOT = { te_cmg_yugoslav_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_yugoslav ?= 2
-					NOT = { te_cmg_yugoslav_carries_on = yes }
+					NOT = { te_cmg_yugoslav_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_yugoslav_is_starter = yes }
 						has_variable = te_cm_done_yugoslav
@@ -2212,7 +2212,7 @@ je_te_cm_czechoslovak = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_czechoslovak_is_candidate = yes
-			te_cmg_czechoslovak_carries_on = yes
+			te_cmg_czechoslovak_on_offer = yes
 		}
 	}
 	possible = {
@@ -2224,7 +2224,7 @@ je_te_cm_czechoslovak = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_czechoslovak_carries_on = yes
+				te_cmg_czechoslovak_on_offer = yes
 			}
 		}
 	}
@@ -2538,7 +2538,7 @@ je_te_cm_czechoslovak = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -2550,11 +2550,11 @@ je_te_cm_czechoslovak = {
 			OR = {
 				AND = {
 					te_cmg_czechoslovak_has_other_starter = yes
-					NOT = { te_cmg_czechoslovak_carries_on = yes }
+					NOT = { te_cmg_czechoslovak_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_czechoslovak ?= 2
-					NOT = { te_cmg_czechoslovak_carries_on = yes }
+					NOT = { te_cmg_czechoslovak_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_czechoslovak_is_starter = yes }
 						has_variable = te_cm_done_czechoslovak
@@ -2611,7 +2611,7 @@ je_te_cm_hungarian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_hungarian_is_candidate = yes
-			te_cmg_hungarian_carries_on = yes
+			te_cmg_hungarian_on_offer = yes
 		}
 	}
 	possible = {
@@ -2623,7 +2623,7 @@ je_te_cm_hungarian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_hungarian_carries_on = yes
+				te_cmg_hungarian_on_offer = yes
 			}
 		}
 	}
@@ -2917,7 +2917,7 @@ je_te_cm_hungarian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -2929,11 +2929,11 @@ je_te_cm_hungarian = {
 			OR = {
 				AND = {
 					te_cmg_hungarian_has_other_starter = yes
-					NOT = { te_cmg_hungarian_carries_on = yes }
+					NOT = { te_cmg_hungarian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_hungarian ?= 2
-					NOT = { te_cmg_hungarian_carries_on = yes }
+					NOT = { te_cmg_hungarian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_hungarian_is_starter = yes }
 						has_variable = te_cm_done_hungarian
@@ -2990,7 +2990,7 @@ je_te_cm_dutch = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_dutch_is_candidate = yes
-			te_cmg_dutch_carries_on = yes
+			te_cmg_dutch_on_offer = yes
 		}
 	}
 	possible = {
@@ -3002,7 +3002,7 @@ je_te_cm_dutch = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_dutch_carries_on = yes
+				te_cmg_dutch_on_offer = yes
 			}
 		}
 	}
@@ -3296,7 +3296,7 @@ je_te_cm_dutch = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -3308,11 +3308,11 @@ je_te_cm_dutch = {
 			OR = {
 				AND = {
 					te_cmg_dutch_has_other_starter = yes
-					NOT = { te_cmg_dutch_carries_on = yes }
+					NOT = { te_cmg_dutch_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_dutch ?= 2
-					NOT = { te_cmg_dutch_carries_on = yes }
+					NOT = { te_cmg_dutch_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_dutch_is_starter = yes }
 						has_variable = te_cm_done_dutch
@@ -3369,7 +3369,7 @@ je_te_cm_finnish = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_finnish_is_candidate = yes
-			te_cmg_finnish_carries_on = yes
+			te_cmg_finnish_on_offer = yes
 		}
 	}
 	possible = {
@@ -3381,7 +3381,7 @@ je_te_cm_finnish = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_finnish_carries_on = yes
+				te_cmg_finnish_on_offer = yes
 			}
 		}
 	}
@@ -3675,7 +3675,7 @@ je_te_cm_finnish = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -3687,11 +3687,11 @@ je_te_cm_finnish = {
 			OR = {
 				AND = {
 					te_cmg_finnish_has_other_starter = yes
-					NOT = { te_cmg_finnish_carries_on = yes }
+					NOT = { te_cmg_finnish_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_finnish ?= 2
-					NOT = { te_cmg_finnish_carries_on = yes }
+					NOT = { te_cmg_finnish_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_finnish_is_starter = yes }
 						has_variable = te_cm_done_finnish
@@ -3748,7 +3748,7 @@ je_te_cm_french = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_french_is_candidate = yes
-			te_cmg_french_carries_on = yes
+			te_cmg_french_on_offer = yes
 		}
 	}
 	possible = {
@@ -3760,7 +3760,7 @@ je_te_cm_french = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_french_carries_on = yes
+				te_cmg_french_on_offer = yes
 			}
 		}
 	}
@@ -4074,7 +4074,7 @@ je_te_cm_french = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -4086,11 +4086,11 @@ je_te_cm_french = {
 			OR = {
 				AND = {
 					te_cmg_french_has_other_starter = yes
-					NOT = { te_cmg_french_carries_on = yes }
+					NOT = { te_cmg_french_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_french ?= 2
-					NOT = { te_cmg_french_carries_on = yes }
+					NOT = { te_cmg_french_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_french_is_starter = yes }
 						has_variable = te_cm_done_french
@@ -4147,7 +4147,7 @@ je_te_cm_british = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_british_is_candidate = yes
-			te_cmg_british_carries_on = yes
+			te_cmg_british_on_offer = yes
 		}
 	}
 	possible = {
@@ -4159,7 +4159,7 @@ je_te_cm_british = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_british_carries_on = yes
+				te_cmg_british_on_offer = yes
 			}
 		}
 	}
@@ -4453,7 +4453,7 @@ je_te_cm_british = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -4465,11 +4465,11 @@ je_te_cm_british = {
 			OR = {
 				AND = {
 					te_cmg_british_has_other_starter = yes
-					NOT = { te_cmg_british_carries_on = yes }
+					NOT = { te_cmg_british_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_british ?= 2
-					NOT = { te_cmg_british_carries_on = yes }
+					NOT = { te_cmg_british_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_british_is_starter = yes }
 						has_variable = te_cm_done_british
@@ -4526,7 +4526,7 @@ je_te_cm_american = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_american_is_candidate = yes
-			te_cmg_american_carries_on = yes
+			te_cmg_american_on_offer = yes
 		}
 	}
 	possible = {
@@ -4538,7 +4538,7 @@ je_te_cm_american = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_american_carries_on = yes
+				te_cmg_american_on_offer = yes
 			}
 		}
 	}
@@ -4871,7 +4871,7 @@ je_te_cm_american = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -4883,11 +4883,11 @@ je_te_cm_american = {
 			OR = {
 				AND = {
 					te_cmg_american_has_other_starter = yes
-					NOT = { te_cmg_american_carries_on = yes }
+					NOT = { te_cmg_american_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_american ?= 2
-					NOT = { te_cmg_american_carries_on = yes }
+					NOT = { te_cmg_american_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_american_is_starter = yes }
 						has_variable = te_cm_done_american
@@ -4944,7 +4944,7 @@ je_te_cm_anglophone = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_anglophone_is_candidate = yes
-			te_cmg_anglophone_carries_on = yes
+			te_cmg_anglophone_on_offer = yes
 		}
 	}
 	possible = {
@@ -4956,7 +4956,7 @@ je_te_cm_anglophone = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_anglophone_carries_on = yes
+				te_cmg_anglophone_on_offer = yes
 			}
 		}
 	}
@@ -5472,7 +5472,7 @@ je_te_cm_anglophone = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -5484,11 +5484,11 @@ je_te_cm_anglophone = {
 			OR = {
 				AND = {
 					te_cmg_anglophone_has_other_starter = yes
-					NOT = { te_cmg_anglophone_carries_on = yes }
+					NOT = { te_cmg_anglophone_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_anglophone ?= 2
-					NOT = { te_cmg_anglophone_carries_on = yes }
+					NOT = { te_cmg_anglophone_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_anglophone_is_starter = yes }
 						has_variable = te_cm_done_anglophone
@@ -5545,7 +5545,7 @@ je_te_cm_brazilian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_brazilian_is_candidate = yes
-			te_cmg_brazilian_carries_on = yes
+			te_cmg_brazilian_on_offer = yes
 		}
 	}
 	possible = {
@@ -5557,7 +5557,7 @@ je_te_cm_brazilian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_brazilian_carries_on = yes
+				te_cmg_brazilian_on_offer = yes
 			}
 		}
 	}
@@ -6044,7 +6044,7 @@ je_te_cm_brazilian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -6056,11 +6056,11 @@ je_te_cm_brazilian = {
 			OR = {
 				AND = {
 					te_cmg_brazilian_has_other_starter = yes
-					NOT = { te_cmg_brazilian_carries_on = yes }
+					NOT = { te_cmg_brazilian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_brazilian ?= 2
-					NOT = { te_cmg_brazilian_carries_on = yes }
+					NOT = { te_cmg_brazilian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_brazilian_is_starter = yes }
 						has_variable = te_cm_done_brazilian
@@ -6117,7 +6117,7 @@ je_te_cm_platine = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_platine_is_candidate = yes
-			te_cmg_platine_carries_on = yes
+			te_cmg_platine_on_offer = yes
 		}
 	}
 	possible = {
@@ -6129,7 +6129,7 @@ je_te_cm_platine = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_platine_carries_on = yes
+				te_cmg_platine_on_offer = yes
 			}
 		}
 	}
@@ -6567,7 +6567,7 @@ je_te_cm_platine = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -6579,11 +6579,11 @@ je_te_cm_platine = {
 			OR = {
 				AND = {
 					te_cmg_platine_has_other_starter = yes
-					NOT = { te_cmg_platine_carries_on = yes }
+					NOT = { te_cmg_platine_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_platine ?= 2
-					NOT = { te_cmg_platine_carries_on = yes }
+					NOT = { te_cmg_platine_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_platine_is_starter = yes }
 						has_variable = te_cm_done_platine
@@ -6640,7 +6640,7 @@ je_te_cm_andean = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_andean_is_candidate = yes
-			te_cmg_andean_carries_on = yes
+			te_cmg_andean_on_offer = yes
 		}
 	}
 	possible = {
@@ -6652,7 +6652,7 @@ je_te_cm_andean = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_andean_carries_on = yes
+				te_cmg_andean_on_offer = yes
 			}
 		}
 	}
@@ -7090,7 +7090,7 @@ je_te_cm_andean = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -7102,11 +7102,11 @@ je_te_cm_andean = {
 			OR = {
 				AND = {
 					te_cmg_andean_has_other_starter = yes
-					NOT = { te_cmg_andean_carries_on = yes }
+					NOT = { te_cmg_andean_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_andean ?= 2
-					NOT = { te_cmg_andean_carries_on = yes }
+					NOT = { te_cmg_andean_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_andean_is_starter = yes }
 						has_variable = te_cm_done_andean
@@ -7163,7 +7163,7 @@ je_te_cm_gran_colombian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_gran_colombian_is_candidate = yes
-			te_cmg_gran_colombian_carries_on = yes
+			te_cmg_gran_colombian_on_offer = yes
 		}
 	}
 	possible = {
@@ -7175,7 +7175,7 @@ je_te_cm_gran_colombian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_gran_colombian_carries_on = yes
+				te_cmg_gran_colombian_on_offer = yes
 			}
 		}
 	}
@@ -7551,7 +7551,7 @@ je_te_cm_gran_colombian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -7563,11 +7563,11 @@ je_te_cm_gran_colombian = {
 			OR = {
 				AND = {
 					te_cmg_gran_colombian_has_other_starter = yes
-					NOT = { te_cmg_gran_colombian_carries_on = yes }
+					NOT = { te_cmg_gran_colombian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_gran_colombian ?= 2
-					NOT = { te_cmg_gran_colombian_carries_on = yes }
+					NOT = { te_cmg_gran_colombian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_gran_colombian_is_starter = yes }
 						has_variable = te_cm_done_gran_colombian
@@ -7624,7 +7624,7 @@ je_te_cm_chinese = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_chinese_is_candidate = yes
-			te_cmg_chinese_carries_on = yes
+			te_cmg_chinese_on_offer = yes
 		}
 	}
 	possible = {
@@ -7636,7 +7636,7 @@ je_te_cm_chinese = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_chinese_carries_on = yes
+				te_cmg_chinese_on_offer = yes
 			}
 		}
 	}
@@ -8074,7 +8074,7 @@ je_te_cm_chinese = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -8086,11 +8086,11 @@ je_te_cm_chinese = {
 			OR = {
 				AND = {
 					te_cmg_chinese_has_other_starter = yes
-					NOT = { te_cmg_chinese_carries_on = yes }
+					NOT = { te_cmg_chinese_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_chinese ?= 2
-					NOT = { te_cmg_chinese_carries_on = yes }
+					NOT = { te_cmg_chinese_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_chinese_is_starter = yes }
 						has_variable = te_cm_done_chinese
@@ -8147,7 +8147,7 @@ je_te_cm_japanese = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_japanese_is_candidate = yes
-			te_cmg_japanese_carries_on = yes
+			te_cmg_japanese_on_offer = yes
 		}
 	}
 	possible = {
@@ -8159,7 +8159,7 @@ je_te_cm_japanese = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_japanese_carries_on = yes
+				te_cmg_japanese_on_offer = yes
 			}
 		}
 	}
@@ -8461,7 +8461,7 @@ je_te_cm_japanese = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -8473,11 +8473,11 @@ je_te_cm_japanese = {
 			OR = {
 				AND = {
 					te_cmg_japanese_has_other_starter = yes
-					NOT = { te_cmg_japanese_carries_on = yes }
+					NOT = { te_cmg_japanese_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_japanese ?= 2
-					NOT = { te_cmg_japanese_carries_on = yes }
+					NOT = { te_cmg_japanese_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_japanese_is_starter = yes }
 						has_variable = te_cm_done_japanese
@@ -8534,7 +8534,7 @@ je_te_cm_arab = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_arab_is_candidate = yes
-			te_cmg_arab_carries_on = yes
+			te_cmg_arab_on_offer = yes
 		}
 	}
 	possible = {
@@ -8546,7 +8546,7 @@ je_te_cm_arab = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_arab_carries_on = yes
+				te_cmg_arab_on_offer = yes
 			}
 		}
 	}
@@ -9058,7 +9058,7 @@ je_te_cm_arab = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -9070,11 +9070,11 @@ je_te_cm_arab = {
 			OR = {
 				AND = {
 					te_cmg_arab_has_other_starter = yes
-					NOT = { te_cmg_arab_carries_on = yes }
+					NOT = { te_cmg_arab_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_arab ?= 2
-					NOT = { te_cmg_arab_carries_on = yes }
+					NOT = { te_cmg_arab_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_arab_is_starter = yes }
 						has_variable = te_cm_done_arab
@@ -9131,7 +9131,7 @@ je_te_cm_persian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_persian_is_candidate = yes
-			te_cmg_persian_carries_on = yes
+			te_cmg_persian_on_offer = yes
 		}
 	}
 	possible = {
@@ -9143,7 +9143,7 @@ je_te_cm_persian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_persian_carries_on = yes
+				te_cmg_persian_on_offer = yes
 			}
 		}
 	}
@@ -9437,7 +9437,7 @@ je_te_cm_persian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -9449,11 +9449,11 @@ je_te_cm_persian = {
 			OR = {
 				AND = {
 					te_cmg_persian_has_other_starter = yes
-					NOT = { te_cmg_persian_carries_on = yes }
+					NOT = { te_cmg_persian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_persian ?= 2
-					NOT = { te_cmg_persian_carries_on = yes }
+					NOT = { te_cmg_persian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_persian_is_starter = yes }
 						has_variable = te_cm_done_persian
@@ -9510,7 +9510,7 @@ je_te_cm_oghuz_turkic = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_oghuz_turkic_is_candidate = yes
-			te_cmg_oghuz_turkic_carries_on = yes
+			te_cmg_oghuz_turkic_on_offer = yes
 		}
 	}
 	possible = {
@@ -9522,7 +9522,7 @@ je_te_cm_oghuz_turkic = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_oghuz_turkic_carries_on = yes
+				te_cmg_oghuz_turkic_on_offer = yes
 			}
 		}
 	}
@@ -9828,7 +9828,7 @@ je_te_cm_oghuz_turkic = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -9840,11 +9840,11 @@ je_te_cm_oghuz_turkic = {
 			OR = {
 				AND = {
 					te_cmg_oghuz_turkic_has_other_starter = yes
-					NOT = { te_cmg_oghuz_turkic_carries_on = yes }
+					NOT = { te_cmg_oghuz_turkic_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_oghuz_turkic ?= 2
-					NOT = { te_cmg_oghuz_turkic_carries_on = yes }
+					NOT = { te_cmg_oghuz_turkic_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_oghuz_turkic_is_starter = yes }
 						has_variable = te_cm_done_oghuz_turkic
@@ -9901,7 +9901,7 @@ je_te_cm_hindustani = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_hindustani_is_candidate = yes
-			te_cmg_hindustani_carries_on = yes
+			te_cmg_hindustani_on_offer = yes
 		}
 	}
 	possible = {
@@ -9913,7 +9913,7 @@ je_te_cm_hindustani = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_hindustani_carries_on = yes
+				te_cmg_hindustani_on_offer = yes
 			}
 		}
 	}
@@ -10393,7 +10393,7 @@ je_te_cm_hindustani = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -10405,11 +10405,11 @@ je_te_cm_hindustani = {
 			OR = {
 				AND = {
 					te_cmg_hindustani_has_other_starter = yes
-					NOT = { te_cmg_hindustani_carries_on = yes }
+					NOT = { te_cmg_hindustani_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_hindustani ?= 2
-					NOT = { te_cmg_hindustani_carries_on = yes }
+					NOT = { te_cmg_hindustani_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_hindustani_is_starter = yes }
 						has_variable = te_cm_done_hindustani
@@ -10466,7 +10466,7 @@ je_te_cm_dravidian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_dravidian_is_candidate = yes
-			te_cmg_dravidian_carries_on = yes
+			te_cmg_dravidian_on_offer = yes
 		}
 	}
 	possible = {
@@ -10478,7 +10478,7 @@ je_te_cm_dravidian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_dravidian_carries_on = yes
+				te_cmg_dravidian_on_offer = yes
 			}
 		}
 	}
@@ -10854,7 +10854,7 @@ je_te_cm_dravidian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -10866,11 +10866,11 @@ je_te_cm_dravidian = {
 			OR = {
 				AND = {
 					te_cmg_dravidian_has_other_starter = yes
-					NOT = { te_cmg_dravidian_carries_on = yes }
+					NOT = { te_cmg_dravidian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_dravidian ?= 2
-					NOT = { te_cmg_dravidian_carries_on = yes }
+					NOT = { te_cmg_dravidian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_dravidian_is_starter = yes }
 						has_variable = te_cm_done_dravidian
@@ -10927,7 +10927,7 @@ je_te_cm_indonesian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_indonesian_is_candidate = yes
-			te_cmg_indonesian_carries_on = yes
+			te_cmg_indonesian_on_offer = yes
 		}
 	}
 	possible = {
@@ -10939,7 +10939,7 @@ je_te_cm_indonesian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_indonesian_carries_on = yes
+				te_cmg_indonesian_on_offer = yes
 			}
 		}
 	}
@@ -11377,7 +11377,7 @@ je_te_cm_indonesian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -11389,11 +11389,11 @@ je_te_cm_indonesian = {
 			OR = {
 				AND = {
 					te_cmg_indonesian_has_other_starter = yes
-					NOT = { te_cmg_indonesian_carries_on = yes }
+					NOT = { te_cmg_indonesian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_indonesian ?= 2
-					NOT = { te_cmg_indonesian_carries_on = yes }
+					NOT = { te_cmg_indonesian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_indonesian_is_starter = yes }
 						has_variable = te_cm_done_indonesian
@@ -11450,7 +11450,7 @@ je_te_cm_filipino = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_filipino_is_candidate = yes
-			te_cmg_filipino_carries_on = yes
+			te_cmg_filipino_on_offer = yes
 		}
 	}
 	possible = {
@@ -11462,7 +11462,7 @@ je_te_cm_filipino = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_filipino_carries_on = yes
+				te_cmg_filipino_on_offer = yes
 			}
 		}
 	}
@@ -11880,7 +11880,7 @@ je_te_cm_filipino = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -11892,11 +11892,11 @@ je_te_cm_filipino = {
 			OR = {
 				AND = {
 					te_cmg_filipino_has_other_starter = yes
-					NOT = { te_cmg_filipino_carries_on = yes }
+					NOT = { te_cmg_filipino_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_filipino ?= 2
-					NOT = { te_cmg_filipino_carries_on = yes }
+					NOT = { te_cmg_filipino_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_filipino_is_starter = yes }
 						has_variable = te_cm_done_filipino
@@ -11953,7 +11953,7 @@ je_te_cm_nguni = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_nguni_is_candidate = yes
-			te_cmg_nguni_carries_on = yes
+			te_cmg_nguni_on_offer = yes
 		}
 	}
 	possible = {
@@ -11965,7 +11965,7 @@ je_te_cm_nguni = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_nguni_carries_on = yes
+				te_cmg_nguni_on_offer = yes
 			}
 		}
 	}
@@ -12333,7 +12333,7 @@ je_te_cm_nguni = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -12345,11 +12345,11 @@ je_te_cm_nguni = {
 			OR = {
 				AND = {
 					te_cmg_nguni_has_other_starter = yes
-					NOT = { te_cmg_nguni_carries_on = yes }
+					NOT = { te_cmg_nguni_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_nguni ?= 2
-					NOT = { te_cmg_nguni_carries_on = yes }
+					NOT = { te_cmg_nguni_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_nguni_is_starter = yes }
 						has_variable = te_cm_done_nguni
@@ -12406,7 +12406,7 @@ je_te_cm_latin = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_latin_is_candidate = yes
-			te_cmg_latin_carries_on = yes
+			te_cmg_latin_on_offer = yes
 		}
 	}
 	possible = {
@@ -12418,7 +12418,7 @@ je_te_cm_latin = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_latin_carries_on = yes
+				te_cmg_latin_on_offer = yes
 			}
 		}
 	}
@@ -12994,7 +12994,7 @@ je_te_cm_latin = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -13006,11 +13006,11 @@ je_te_cm_latin = {
 			OR = {
 				AND = {
 					te_cmg_latin_has_other_starter = yes
-					NOT = { te_cmg_latin_carries_on = yes }
+					NOT = { te_cmg_latin_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_latin ?= 2
-					NOT = { te_cmg_latin_carries_on = yes }
+					NOT = { te_cmg_latin_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_latin_is_starter = yes }
 						has_variable = te_cm_done_latin
@@ -13067,7 +13067,7 @@ je_te_cm_pan_slavic = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_pan_slavic_is_candidate = yes
-			te_cmg_pan_slavic_carries_on = yes
+			te_cmg_pan_slavic_on_offer = yes
 		}
 	}
 	possible = {
@@ -13079,7 +13079,7 @@ je_te_cm_pan_slavic = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_pan_slavic_carries_on = yes
+				te_cmg_pan_slavic_on_offer = yes
 			}
 		}
 	}
@@ -13570,7 +13570,7 @@ je_te_cm_pan_slavic = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -13582,11 +13582,11 @@ je_te_cm_pan_slavic = {
 			OR = {
 				AND = {
 					te_cmg_pan_slavic_has_other_starter = yes
-					NOT = { te_cmg_pan_slavic_carries_on = yes }
+					NOT = { te_cmg_pan_slavic_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_pan_slavic ?= 2
-					NOT = { te_cmg_pan_slavic_carries_on = yes }
+					NOT = { te_cmg_pan_slavic_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_pan_slavic_is_starter = yes }
 						has_variable = te_cm_done_pan_slavic
@@ -13643,7 +13643,7 @@ je_te_cm_pan_turkic = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_pan_turkic_is_candidate = yes
-			te_cmg_pan_turkic_carries_on = yes
+			te_cmg_pan_turkic_on_offer = yes
 		}
 	}
 	possible = {
@@ -13655,7 +13655,7 @@ je_te_cm_pan_turkic = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_pan_turkic_carries_on = yes
+				te_cmg_pan_turkic_on_offer = yes
 			}
 		}
 	}
@@ -14335,7 +14335,7 @@ je_te_cm_pan_turkic = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -14347,11 +14347,11 @@ je_te_cm_pan_turkic = {
 			OR = {
 				AND = {
 					te_cmg_pan_turkic_has_other_starter = yes
-					NOT = { te_cmg_pan_turkic_carries_on = yes }
+					NOT = { te_cmg_pan_turkic_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_pan_turkic ?= 2
-					NOT = { te_cmg_pan_turkic_carries_on = yes }
+					NOT = { te_cmg_pan_turkic_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_pan_turkic_is_starter = yes }
 						has_variable = te_cm_done_pan_turkic
@@ -14408,7 +14408,7 @@ je_te_cm_pan_malay = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_pan_malay_is_candidate = yes
-			te_cmg_pan_malay_carries_on = yes
+			te_cmg_pan_malay_on_offer = yes
 		}
 	}
 	possible = {
@@ -14420,7 +14420,7 @@ je_te_cm_pan_malay = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_pan_malay_carries_on = yes
+				te_cmg_pan_malay_on_offer = yes
 			}
 		}
 	}
@@ -14810,7 +14810,7 @@ je_te_cm_pan_malay = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -14822,11 +14822,11 @@ je_te_cm_pan_malay = {
 			OR = {
 				AND = {
 					te_cmg_pan_malay_has_other_starter = yes
-					NOT = { te_cmg_pan_malay_carries_on = yes }
+					NOT = { te_cmg_pan_malay_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_pan_malay ?= 2
-					NOT = { te_cmg_pan_malay_carries_on = yes }
+					NOT = { te_cmg_pan_malay_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_pan_malay_is_starter = yes }
 						has_variable = te_cm_done_pan_malay
@@ -14883,7 +14883,7 @@ je_te_cm_east_african = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_east_african_is_candidate = yes
-			te_cmg_east_african_carries_on = yes
+			te_cmg_east_african_on_offer = yes
 		}
 	}
 	possible = {
@@ -14895,7 +14895,7 @@ je_te_cm_east_african = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_east_african_carries_on = yes
+				te_cmg_east_african_on_offer = yes
 			}
 		}
 	}
@@ -15382,7 +15382,7 @@ je_te_cm_east_african = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -15394,11 +15394,11 @@ je_te_cm_east_african = {
 			OR = {
 				AND = {
 					te_cmg_east_african_has_other_starter = yes
-					NOT = { te_cmg_east_african_carries_on = yes }
+					NOT = { te_cmg_east_african_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_east_african ?= 2
-					NOT = { te_cmg_east_african_carries_on = yes }
+					NOT = { te_cmg_east_african_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_east_african_is_starter = yes }
 						has_variable = te_cm_done_east_african
@@ -15455,7 +15455,7 @@ je_te_cm_mongol = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_mongol_is_candidate = yes
-			te_cmg_mongol_carries_on = yes
+			te_cmg_mongol_on_offer = yes
 		}
 	}
 	possible = {
@@ -15467,7 +15467,7 @@ je_te_cm_mongol = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_mongol_carries_on = yes
+				te_cmg_mongol_on_offer = yes
 			}
 		}
 	}
@@ -15761,7 +15761,7 @@ je_te_cm_mongol = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -15770,11 +15770,11 @@ je_te_cm_mongol = {
 			OR = {
 				AND = {
 					te_cmg_mongol_has_other_starter = yes
-					NOT = { te_cmg_mongol_carries_on = yes }
+					NOT = { te_cmg_mongol_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_mongol ?= 2
-					NOT = { te_cmg_mongol_carries_on = yes }
+					NOT = { te_cmg_mongol_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_mongol_is_starter = yes }
 						has_variable = te_cm_done_mongol
@@ -15823,7 +15823,7 @@ je_te_cm_polynesian = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_polynesian_is_candidate = yes
-			te_cmg_polynesian_carries_on = yes
+			te_cmg_polynesian_on_offer = yes
 		}
 	}
 	possible = {
@@ -15835,7 +15835,7 @@ je_te_cm_polynesian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_polynesian_carries_on = yes
+				te_cmg_polynesian_on_offer = yes
 			}
 		}
 	}
@@ -16129,7 +16129,7 @@ je_te_cm_polynesian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -16138,11 +16138,11 @@ je_te_cm_polynesian = {
 			OR = {
 				AND = {
 					te_cmg_polynesian_has_other_starter = yes
-					NOT = { te_cmg_polynesian_carries_on = yes }
+					NOT = { te_cmg_polynesian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_polynesian ?= 2
-					NOT = { te_cmg_polynesian_carries_on = yes }
+					NOT = { te_cmg_polynesian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_polynesian_is_starter = yes }
 						has_variable = te_cm_done_polynesian
@@ -16191,7 +16191,7 @@ je_te_cm_canadian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_canadian_is_candidate = yes
-			te_cmg_canadian_carries_on = yes
+			te_cmg_canadian_on_offer = yes
 		}
 	}
 	possible = {
@@ -16203,7 +16203,7 @@ je_te_cm_canadian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_canadian_carries_on = yes
+				te_cmg_canadian_on_offer = yes
 			}
 		}
 	}
@@ -16585,7 +16585,7 @@ je_te_cm_canadian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -16597,11 +16597,11 @@ je_te_cm_canadian = {
 			OR = {
 				AND = {
 					te_cmg_canadian_has_other_starter = yes
-					NOT = { te_cmg_canadian_carries_on = yes }
+					NOT = { te_cmg_canadian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_canadian ?= 2
-					NOT = { te_cmg_canadian_carries_on = yes }
+					NOT = { te_cmg_canadian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_canadian_is_starter = yes }
 						has_variable = te_cm_done_canadian
@@ -16658,7 +16658,7 @@ je_te_cm_belgian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_belgian_is_candidate = yes
-			te_cmg_belgian_carries_on = yes
+			te_cmg_belgian_on_offer = yes
 		}
 	}
 	possible = {
@@ -16670,7 +16670,7 @@ je_te_cm_belgian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_belgian_carries_on = yes
+				te_cmg_belgian_on_offer = yes
 			}
 		}
 	}
@@ -17052,7 +17052,7 @@ je_te_cm_belgian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -17064,11 +17064,11 @@ je_te_cm_belgian = {
 			OR = {
 				AND = {
 					te_cmg_belgian_has_other_starter = yes
-					NOT = { te_cmg_belgian_carries_on = yes }
+					NOT = { te_cmg_belgian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_belgian ?= 2
-					NOT = { te_cmg_belgian_carries_on = yes }
+					NOT = { te_cmg_belgian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_belgian_is_starter = yes }
 						has_variable = te_cm_done_belgian
@@ -17125,7 +17125,7 @@ je_te_cm_swiss = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_swiss_is_candidate = yes
-			te_cmg_swiss_carries_on = yes
+			te_cmg_swiss_on_offer = yes
 		}
 	}
 	possible = {
@@ -17137,7 +17137,7 @@ je_te_cm_swiss = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_swiss_carries_on = yes
+				te_cmg_swiss_on_offer = yes
 			}
 		}
 	}
@@ -17519,7 +17519,7 @@ je_te_cm_swiss = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -17531,11 +17531,11 @@ je_te_cm_swiss = {
 			OR = {
 				AND = {
 					te_cmg_swiss_has_other_starter = yes
-					NOT = { te_cmg_swiss_carries_on = yes }
+					NOT = { te_cmg_swiss_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_swiss ?= 2
-					NOT = { te_cmg_swiss_carries_on = yes }
+					NOT = { te_cmg_swiss_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_swiss_is_starter = yes }
 						has_variable = te_cm_done_swiss
@@ -17592,7 +17592,7 @@ je_te_cm_south_african = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_south_african_is_candidate = yes
-			te_cmg_south_african_carries_on = yes
+			te_cmg_south_african_on_offer = yes
 		}
 	}
 	possible = {
@@ -17604,7 +17604,7 @@ je_te_cm_south_african = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_south_african_carries_on = yes
+				te_cmg_south_african_on_offer = yes
 			}
 		}
 	}
@@ -18356,7 +18356,7 @@ je_te_cm_south_african = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
 	outcome = {
@@ -18366,11 +18366,11 @@ je_te_cm_south_african = {
 			OR = {
 				AND = {
 					te_cmg_south_african_has_other_starter = yes
-					NOT = { te_cmg_south_african_carries_on = yes }
+					NOT = { te_cmg_south_african_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_south_african ?= 2
-					NOT = { te_cmg_south_african_carries_on = yes }
+					NOT = { te_cmg_south_african_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_south_african_is_starter = yes }
 						has_variable = te_cm_done_south_african
@@ -18423,7 +18423,7 @@ je_te_cm_indic = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_indic_is_candidate = yes
-			te_cmg_indic_carries_on = yes
+			te_cmg_indic_on_offer = yes
 		}
 	}
 	possible = {
@@ -18435,7 +18435,7 @@ je_te_cm_indic = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_indic_carries_on = yes
+				te_cmg_indic_on_offer = yes
 			}
 		}
 	}
@@ -19231,7 +19231,7 @@ je_te_cm_indic = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -19243,11 +19243,11 @@ je_te_cm_indic = {
 			OR = {
 				AND = {
 					te_cmg_indic_has_other_starter = yes
-					NOT = { te_cmg_indic_carries_on = yes }
+					NOT = { te_cmg_indic_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_indic ?= 2
-					NOT = { te_cmg_indic_carries_on = yes }
+					NOT = { te_cmg_indic_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_indic_is_starter = yes }
 						has_variable = te_cm_done_indic
@@ -19304,7 +19304,7 @@ je_te_cm_latin_american = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_latin_american_is_candidate = yes
-			te_cmg_latin_american_carries_on = yes
+			te_cmg_latin_american_on_offer = yes
 		}
 	}
 	possible = {
@@ -19316,7 +19316,7 @@ je_te_cm_latin_american = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_latin_american_carries_on = yes
+				te_cmg_latin_american_on_offer = yes
 			}
 		}
 	}
@@ -19512,7 +19512,7 @@ je_te_cm_latin_american = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -19523,11 +19523,11 @@ je_te_cm_latin_american = {
 			OR = {
 				AND = {
 					te_cmg_latin_american_has_other_starter = yes
-					NOT = { te_cmg_latin_american_carries_on = yes }
+					NOT = { te_cmg_latin_american_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_latin_american ?= 2
-					NOT = { te_cmg_latin_american_carries_on = yes }
+					NOT = { te_cmg_latin_american_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_latin_american_is_starter = yes }
 						has_variable = te_cm_done_latin_american
@@ -19580,7 +19580,7 @@ je_te_cm_pan_bantu = {
 		te_cm_system_enabled = yes
 		OR = {
 			te_cmg_pan_bantu_is_candidate = yes
-			te_cmg_pan_bantu_carries_on = yes
+			te_cmg_pan_bantu_on_offer = yes
 		}
 	}
 	possible = {
@@ -19592,7 +19592,7 @@ je_te_cm_pan_bantu = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_pan_bantu_carries_on = yes
+				te_cmg_pan_bantu_on_offer = yes
 			}
 		}
 	}
@@ -19832,7 +19832,7 @@ je_te_cm_pan_bantu = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -19841,11 +19841,11 @@ je_te_cm_pan_bantu = {
 			OR = {
 				AND = {
 					te_cmg_pan_bantu_has_other_starter = yes
-					NOT = { te_cmg_pan_bantu_carries_on = yes }
+					NOT = { te_cmg_pan_bantu_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_pan_bantu ?= 2
-					NOT = { te_cmg_pan_bantu_carries_on = yes }
+					NOT = { te_cmg_pan_bantu_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_pan_bantu_is_starter = yes }
 						has_variable = te_cm_done_pan_bantu
@@ -19894,7 +19894,7 @@ je_te_cm_european = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_european_is_candidate = yes
-			te_cmg_european_carries_on = yes
+			te_cmg_european_on_offer = yes
 		}
 	}
 	possible = {
@@ -19906,7 +19906,7 @@ je_te_cm_european = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_european_carries_on = yes
+				te_cmg_european_on_offer = yes
 			}
 		}
 	}
@@ -20132,7 +20132,7 @@ je_te_cm_european = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -20141,11 +20141,11 @@ je_te_cm_european = {
 			OR = {
 				AND = {
 					te_cmg_european_has_other_starter = yes
-					NOT = { te_cmg_european_carries_on = yes }
+					NOT = { te_cmg_european_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_european ?= 2
-					NOT = { te_cmg_european_carries_on = yes }
+					NOT = { te_cmg_european_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_european_is_starter = yes }
 						has_variable = te_cm_done_european
@@ -20194,7 +20194,7 @@ je_te_cm_indian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_indian_is_candidate = yes
-			te_cmg_indian_carries_on = yes
+			te_cmg_indian_on_offer = yes
 		}
 	}
 	possible = {
@@ -20206,7 +20206,7 @@ je_te_cm_indian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_indian_carries_on = yes
+				te_cmg_indian_on_offer = yes
 			}
 		}
 	}
@@ -20410,7 +20410,7 @@ je_te_cm_indian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -20419,11 +20419,11 @@ je_te_cm_indian = {
 			OR = {
 				AND = {
 					te_cmg_indian_has_other_starter = yes
-					NOT = { te_cmg_indian_carries_on = yes }
+					NOT = { te_cmg_indian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_indian ?= 2
-					NOT = { te_cmg_indian_carries_on = yes }
+					NOT = { te_cmg_indian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_indian_is_starter = yes }
 						has_variable = te_cm_done_indian
@@ -20472,7 +20472,7 @@ je_te_cm_middle_eastern = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_middle_eastern_is_candidate = yes
-			te_cmg_middle_eastern_carries_on = yes
+			te_cmg_middle_eastern_on_offer = yes
 		}
 	}
 	possible = {
@@ -20484,7 +20484,7 @@ je_te_cm_middle_eastern = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_middle_eastern_carries_on = yes
+				te_cmg_middle_eastern_on_offer = yes
 			}
 		}
 	}
@@ -20710,7 +20710,7 @@ je_te_cm_middle_eastern = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -20719,11 +20719,11 @@ je_te_cm_middle_eastern = {
 			OR = {
 				AND = {
 					te_cmg_middle_eastern_has_other_starter = yes
-					NOT = { te_cmg_middle_eastern_carries_on = yes }
+					NOT = { te_cmg_middle_eastern_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_middle_eastern ?= 2
-					NOT = { te_cmg_middle_eastern_carries_on = yes }
+					NOT = { te_cmg_middle_eastern_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_middle_eastern_is_starter = yes }
 						has_variable = te_cm_done_middle_eastern
@@ -20772,7 +20772,7 @@ je_te_cm_ethiopian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_ethiopian_is_candidate = yes
-			te_cmg_ethiopian_carries_on = yes
+			te_cmg_ethiopian_on_offer = yes
 		}
 	}
 	possible = {
@@ -20784,7 +20784,7 @@ je_te_cm_ethiopian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_ethiopian_carries_on = yes
+				te_cmg_ethiopian_on_offer = yes
 			}
 		}
 	}
@@ -20988,7 +20988,7 @@ je_te_cm_ethiopian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -20997,11 +20997,11 @@ je_te_cm_ethiopian = {
 			OR = {
 				AND = {
 					te_cmg_ethiopian_has_other_starter = yes
-					NOT = { te_cmg_ethiopian_carries_on = yes }
+					NOT = { te_cmg_ethiopian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_ethiopian ?= 2
-					NOT = { te_cmg_ethiopian_carries_on = yes }
+					NOT = { te_cmg_ethiopian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_ethiopian_is_starter = yes }
 						has_variable = te_cm_done_ethiopian
@@ -21050,7 +21050,7 @@ je_te_cm_pan_american = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_pan_american_is_candidate = yes
-			te_cmg_pan_american_carries_on = yes
+			te_cmg_pan_american_on_offer = yes
 		}
 	}
 	possible = {
@@ -21062,7 +21062,7 @@ je_te_cm_pan_american = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_pan_american_carries_on = yes
+				te_cmg_pan_american_on_offer = yes
 			}
 		}
 	}
@@ -21266,7 +21266,7 @@ je_te_cm_pan_american = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -21275,11 +21275,11 @@ je_te_cm_pan_american = {
 			OR = {
 				AND = {
 					te_cmg_pan_american_has_other_starter = yes
-					NOT = { te_cmg_pan_american_carries_on = yes }
+					NOT = { te_cmg_pan_american_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_pan_american ?= 2
-					NOT = { te_cmg_pan_american_carries_on = yes }
+					NOT = { te_cmg_pan_american_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_pan_american_is_starter = yes }
 						has_variable = te_cm_done_pan_american
@@ -21328,7 +21328,7 @@ je_te_cm_east_asian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_east_asian_is_candidate = yes
-			te_cmg_east_asian_carries_on = yes
+			te_cmg_east_asian_on_offer = yes
 		}
 	}
 	possible = {
@@ -21340,7 +21340,7 @@ je_te_cm_east_asian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_east_asian_carries_on = yes
+				te_cmg_east_asian_on_offer = yes
 			}
 		}
 	}
@@ -21566,7 +21566,7 @@ je_te_cm_east_asian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -21577,11 +21577,11 @@ je_te_cm_east_asian = {
 			OR = {
 				AND = {
 					te_cmg_east_asian_has_other_starter = yes
-					NOT = { te_cmg_east_asian_carries_on = yes }
+					NOT = { te_cmg_east_asian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_east_asian ?= 2
-					NOT = { te_cmg_east_asian_carries_on = yes }
+					NOT = { te_cmg_east_asian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_east_asian_is_starter = yes }
 						has_variable = te_cm_done_east_asian
@@ -21634,7 +21634,7 @@ je_te_cm_southeast_asian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_southeast_asian_is_candidate = yes
-			te_cmg_southeast_asian_carries_on = yes
+			te_cmg_southeast_asian_on_offer = yes
 		}
 	}
 	possible = {
@@ -21646,7 +21646,7 @@ je_te_cm_southeast_asian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_southeast_asian_carries_on = yes
+				te_cmg_southeast_asian_on_offer = yes
 			}
 		}
 	}
@@ -21872,7 +21872,7 @@ je_te_cm_southeast_asian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
@@ -21883,11 +21883,11 @@ je_te_cm_southeast_asian = {
 			OR = {
 				AND = {
 					te_cmg_southeast_asian_has_other_starter = yes
-					NOT = { te_cmg_southeast_asian_carries_on = yes }
+					NOT = { te_cmg_southeast_asian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_southeast_asian ?= 2
-					NOT = { te_cmg_southeast_asian_carries_on = yes }
+					NOT = { te_cmg_southeast_asian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_southeast_asian_is_starter = yes }
 						has_variable = te_cm_done_southeast_asian
@@ -21940,7 +21940,7 @@ je_te_cm_west_african = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_west_african_is_candidate = yes
-			te_cmg_west_african_carries_on = yes
+			te_cmg_west_african_on_offer = yes
 		}
 	}
 	possible = {
@@ -21952,7 +21952,7 @@ je_te_cm_west_african = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_west_african_carries_on = yes
+				te_cmg_west_african_on_offer = yes
 			}
 		}
 	}
@@ -22178,7 +22178,7 @@ je_te_cm_west_african = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -22187,11 +22187,11 @@ je_te_cm_west_african = {
 			OR = {
 				AND = {
 					te_cmg_west_african_has_other_starter = yes
-					NOT = { te_cmg_west_african_carries_on = yes }
+					NOT = { te_cmg_west_african_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_west_african ?= 2
-					NOT = { te_cmg_west_african_carries_on = yes }
+					NOT = { te_cmg_west_african_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_west_african_is_starter = yes }
 						has_variable = te_cm_done_west_african
@@ -22240,7 +22240,7 @@ je_te_cm_native_american = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_native_american_is_candidate = yes
-			te_cmg_native_american_carries_on = yes
+			te_cmg_native_american_on_offer = yes
 		}
 	}
 	possible = {
@@ -22252,7 +22252,7 @@ je_te_cm_native_american = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_native_american_carries_on = yes
+				te_cmg_native_american_on_offer = yes
 			}
 		}
 	}
@@ -22478,7 +22478,7 @@ je_te_cm_native_american = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -22487,11 +22487,11 @@ je_te_cm_native_american = {
 			OR = {
 				AND = {
 					te_cmg_native_american_has_other_starter = yes
-					NOT = { te_cmg_native_american_carries_on = yes }
+					NOT = { te_cmg_native_american_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_native_american ?= 2
-					NOT = { te_cmg_native_american_carries_on = yes }
+					NOT = { te_cmg_native_american_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_native_american_is_starter = yes }
 						has_variable = te_cm_done_native_american
@@ -22540,7 +22540,7 @@ je_te_cm_mesoamerican = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_mesoamerican_is_candidate = yes
-			te_cmg_mesoamerican_carries_on = yes
+			te_cmg_mesoamerican_on_offer = yes
 		}
 	}
 	possible = {
@@ -22552,7 +22552,7 @@ je_te_cm_mesoamerican = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_mesoamerican_carries_on = yes
+				te_cmg_mesoamerican_on_offer = yes
 			}
 		}
 	}
@@ -22778,7 +22778,7 @@ je_te_cm_mesoamerican = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -22787,11 +22787,11 @@ je_te_cm_mesoamerican = {
 			OR = {
 				AND = {
 					te_cmg_mesoamerican_has_other_starter = yes
-					NOT = { te_cmg_mesoamerican_carries_on = yes }
+					NOT = { te_cmg_mesoamerican_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_mesoamerican ?= 2
-					NOT = { te_cmg_mesoamerican_carries_on = yes }
+					NOT = { te_cmg_mesoamerican_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_mesoamerican_is_starter = yes }
 						has_variable = te_cm_done_mesoamerican
@@ -22840,7 +22840,7 @@ je_te_cm_native_south_american = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_native_south_american_is_candidate = yes
-			te_cmg_native_south_american_carries_on = yes
+			te_cmg_native_south_american_on_offer = yes
 		}
 	}
 	possible = {
@@ -22852,7 +22852,7 @@ je_te_cm_native_south_american = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_native_south_american_carries_on = yes
+				te_cmg_native_south_american_on_offer = yes
 			}
 		}
 	}
@@ -23056,7 +23056,7 @@ je_te_cm_native_south_american = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -23065,11 +23065,11 @@ je_te_cm_native_south_american = {
 			OR = {
 				AND = {
 					te_cmg_native_south_american_has_other_starter = yes
-					NOT = { te_cmg_native_south_american_carries_on = yes }
+					NOT = { te_cmg_native_south_american_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_native_south_american ?= 2
-					NOT = { te_cmg_native_south_american_carries_on = yes }
+					NOT = { te_cmg_native_south_american_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_native_south_american_is_starter = yes }
 						has_variable = te_cm_done_native_south_american
@@ -23118,7 +23118,7 @@ je_te_cm_siberian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_siberian_is_candidate = yes
-			te_cmg_siberian_carries_on = yes
+			te_cmg_siberian_on_offer = yes
 		}
 	}
 	possible = {
@@ -23130,7 +23130,7 @@ je_te_cm_siberian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_siberian_carries_on = yes
+				te_cmg_siberian_on_offer = yes
 			}
 		}
 	}
@@ -23334,7 +23334,7 @@ je_te_cm_siberian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -23343,11 +23343,11 @@ je_te_cm_siberian = {
 			OR = {
 				AND = {
 					te_cmg_siberian_has_other_starter = yes
-					NOT = { te_cmg_siberian_carries_on = yes }
+					NOT = { te_cmg_siberian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_siberian ?= 2
-					NOT = { te_cmg_siberian_carries_on = yes }
+					NOT = { te_cmg_siberian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_siberian_is_starter = yes }
 						has_variable = te_cm_done_siberian
@@ -23396,7 +23396,7 @@ je_te_cm_pan_asian = {
 		te_cm_cross_family_on = yes
 		OR = {
 			te_cmg_pan_asian_is_candidate = yes
-			te_cmg_pan_asian_carries_on = yes
+			te_cmg_pan_asian_on_offer = yes
 		}
 	}
 	possible = {
@@ -23408,7 +23408,7 @@ je_te_cm_pan_asian = {
 			}
 			custom_tooltip = {
 				text = te_cm_tt_carries_on
-				te_cmg_pan_asian_carries_on = yes
+				te_cmg_pan_asian_on_offer = yes
 			}
 		}
 	}
@@ -23620,7 +23620,7 @@ je_te_cm_pan_asian = {
 	}
 
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
-	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# to no one (owner, 2026-12-12), so there the entry ends once it has nothing to say to the country (on_offer), and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -23629,11 +23629,11 @@ je_te_cm_pan_asian = {
 			OR = {
 				AND = {
 					te_cmg_pan_asian_has_other_starter = yes
-					NOT = { te_cmg_pan_asian_carries_on = yes }
+					NOT = { te_cmg_pan_asian_on_offer = yes }
 				}
 				AND = {
 					global_var:te_cm_state_pan_asian ?= 2
-					NOT = { te_cmg_pan_asian_carries_on = yes }
+					NOT = { te_cmg_pan_asian_on_offer = yes }
 					OR = {
 						NOT = { te_cmg_pan_asian_is_starter = yes }
 						has_variable = te_cm_done_pan_asian
