@@ -2,7 +2,8 @@
 
 One event window for each player as the campaign opens: where the country stands on January 1, 2026, what it faces, and what the
 start sets up for it in the game. Fifteen countries have their own (`te_briefing.1` to `.15`) and everyone else gets a general one
-(`te_briefing.100`). Not seen in the game yet: only the file checks have run.
+(`te_briefing.100`). Russia's, the longest, was seen in the game on December 28, 2026, with room for about three more lines. Bold (`#b`) looks
+like the text around it there, so each point has a bullet and a pale yellow label (`#yellow`).
 
 - **Who and when:** `te_modern_start_briefings_opening` sends it to players only, one day in, as a popup. It comes once, and its
   one option does nothing. The AI never gets it.
