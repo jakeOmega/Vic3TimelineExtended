@@ -725,13 +725,10 @@ concept_te_ct_foil = {
 # Strategic air war (docs/systems/mod_systems/air_war.md). Kept out of the
 # encyclopedia while its game rule is off by default (test_air_war.py).
 concept_te_aw_campaign = {
-	shown_in_encyclopedia = no
 }
 concept_te_aw_effectiveness = {
-	shown_in_encyclopedia = no
 }
 concept_te_aw_wing = {
-	shown_in_encyclopedia = no
 }
 concept_te_ct_network = {
 	shown_in_encyclopedia = no

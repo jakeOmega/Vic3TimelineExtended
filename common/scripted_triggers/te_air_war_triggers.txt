@@ -2,9 +2,8 @@
 # STRATEGIC AIR WAR - triggers (docs/systems/mod_systems/air_war.md)
 # ============================================================================
 
-# Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), off
-# by default. Written against the enabled setting, so a game begun before the
-# rule plays as it did.
+# Scope: any. THE SWITCH, the Strategic Air War game rule (te_air_war_rule), on
+# by default. Written against the enabled setting, as te_pa_on is.
 te_air_war_on = {
 	has_game_rule = te_air_war_enabled
 }
