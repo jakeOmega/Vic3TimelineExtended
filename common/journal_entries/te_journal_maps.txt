@@ -2807,7 +2807,7 @@ je_te_map_room = {
 				factor = te_jmap_class_shopkeepers_share_factor
 			}
 		}
-		# 51. Academics, their people: a doubling at a time; a state with none pale.
+		# 51. Professionals, their people: a doubling at a time; a state with none pale.
 		else_if = {
 			limit = {
 				te_jmap_selector = 51
@@ -2827,7 +2827,7 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
-		# 44. Academics, their share of the people.
+		# 44. Professionals, their share of the people.
 		else_if = {
 			limit = {
 				te_jmap_selector = 44

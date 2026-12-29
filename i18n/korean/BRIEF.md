@@ -145,7 +145,7 @@ These base-game terms recur everywhere. Use them wherever the English means that
 | modifier / a bonus or penalty to X | 변화 요인 / X에 대한 보너스 또는 불이익 |
 | Landowners / Intelligentsia / Petite Bourgeoisie / Trade Unions | 지주 / 지식인 / 소시민 / 노동조합 |
 | Industrialists / Armed Forces / Rural Folk / Devout | 기업가 / 군부 / 전원 주민 / 종교인 |
-| Aristocrats / Academics / Bureaucrats / Capitalists / Clergymen / Clerks | 귀족 / 학자 / 관료 / 자본가 / 성직자 / 직원 |
+| Aristocrats / Professionals / Bureaucrats / Capitalists / Clergymen / Clerks | 귀족 / 전문직 / 관료 / 자본가 / 성직자 / 직원 |
 | Engineers / Farmers / Laborers / Machinists / Officers / Peasants | 공학자 / 농부 / 노무자 / 기계공 / 장교 / 소작농 |
 | Shopkeepers / Slaves / Servicemen (soldiers) | 자영업자 / 노예 / 군인 |
 | United Nations / UN | 국제 연합 / 유엔 |

@@ -342,6 +342,21 @@ class TermCheckTests(unittest.TestCase):
                         self.assertTrue(why.strip())
 
 
+class DerivedLineTests(unittest.TestCase):
+    def test_every_derived_line_follows_its_base_keys_current_english(self):
+        """A line filed under another key ("base") ships only while its "en" is
+        that key's English; a rename that misses it drops it without a word."""
+        english = {e.key: e.en for e in t.load_english()}
+        for language in t.TM_FIELDS:
+            tm = t.load_tm(language)
+            for key, record in tm.items():
+                if "base" not in record:
+                    continue
+                with self.subTest(language=language, key=key):
+                    self.assertNotIn(key, english)
+                    self.assertEqual(record["en"], english.get(record["base"]))
+
+
 class RussianTermCheckTests(unittest.TestCase):
     def test_yo_and_ye_match(self):
         tm = {"a": {"en": "Strategic Reserve rises", "ru": "Стратегический резерв растет"},

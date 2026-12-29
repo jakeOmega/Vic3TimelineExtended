@@ -1,0 +1,18 @@
+{
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "pt": "[concept_profession]: $academics$"
+ },
+ "academics_desc": {
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "pt": "Médicos, advogados, cientistas, estudiosos e outras pessoas cujo trabalho exige formação superior. Politicamente, são a vanguarda da Elite Intelectual."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "pt": "Profissionais"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "pt": "Propriedade de Profissionais Parcial"
+ }
+}

@@ -1,27 +1,27 @@
 {
  "te_jmap_pick_class_academics_count": {
-  "en": "Academics",
-  "ja": "学者"
+  "en": "Professionals",
+  "ja": "専門職"
  },
  "te_jmap_pick_class_academics_count_colors": {
   "en": "$te_jmap_color_text_own$ From pale pink at the low end to wine at the high. A state with none is pale.",
   "ja": "$te_jmap_color_text_own$低い側の淡いピンクから高い側のワイン色まで。いない州は淡い色になります。"
  },
  "te_jmap_pick_class_academics_count_desc": {
-  "en": "Color each state by its Academics, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
-  "ja": "各州を学者の人数で色分けします。大学と、識字率の高い都市住民が学者を引き寄せます。年に1度集計されます。マップオプションの階級の行では、代わりに人口に占める割合で色分けされます。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#!〜#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]"
+  "en": "Color each state by its Professionals, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
+  "ja": "各州を専門職の人数で色分けします。大学と、識字率の高い都市住民が専門職を引き寄せます。年に1度集計されます。マップオプションの階級の行では、代わりに人口に占める割合で色分けされます。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#!〜#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]"
  },
  "te_jmap_pick_class_academics_share": {
-  "en": "Academics",
-  "ja": "学者"
+  "en": "Professionals",
+  "ja": "専門職"
  },
  "te_jmap_pick_class_academics_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale pink at the low end to wine at the high.",
   "ja": "$te_jmap_color_text_own$低い側の淡いピンクから高い側のワイン色まで。"
  },
  "te_jmap_pick_class_academics_share_desc": {
-  "en": "Color each state by its Academics as a share of its people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]",
-  "ja": "各州を、人口に占める学者の割合で色分けします。大学と、識字率の高い都市住民が学者を引き寄せます。年に1度集計されます。マップオプションの階級の行では、代わりに人数で色分けされます。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#!〜#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]"
+  "en": "Color each state by its Professionals as a share of its people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]",
+  "ja": "各州を、人口に占める専門職の割合で色分けします。大学と、識字率の高い都市住民が専門職を引き寄せます。年に1度集計されます。マップオプションの階級の行では、代わりに人数で色分けされます。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#!〜#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_pick_class_aristocrats_count": {
   "en": "Aristocrats",
@@ -384,12 +384,12 @@
   "ja": "各州を、人口に占める宇宙兵の割合で色分けします。艦隊の乗組員や海兵隊として戦うために宇宙軍基地だけが雇用するため、保有する州はわずかです。年に1度集計されます。マップオプションの階級の行では、代わりに人数で色分けされます。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_lo')|%1]#!〜#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_share_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_tt_class_academics": {
-  "en": "#b [THIS.GetState.GetName]#!\\nAcademics: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! of its people",
-  "ja": "#b [THIS.GetState.GetName]#!\\n学者：#v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!、人口の#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#!"
+  "en": "#b [THIS.GetState.GetName]#!\\nProfessionals: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! of its people",
+  "ja": "#b [THIS.GetState.GetName]#!\\n専門職：#v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!、人口の#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#!"
  },
  "te_jmap_tt_class_academics_none": {
-  "en": "#b [THIS.GetState.GetName]#!\\nNo Academics.",
-  "ja": "#b [THIS.GetState.GetName]#!\\n学者はいません。"
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Professionals.",
+  "ja": "#b [THIS.GetState.GetName]#!\\n専門職はいません。"
  },
  "te_jmap_tt_class_aristocrats": {
   "en": "#b [THIS.GetState.GetName]#!\\nAristocrats: #v [THIS.GetState.MakeScope.Var('te_dg_cls_aristocrats').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_aristocrats')|%1]#! of its people",

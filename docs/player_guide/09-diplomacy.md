@@ -525,7 +525,7 @@ other.
 | Welfare | Nothing | Welfare payments, lower living-standard expectations. |
 | Cultural Unity | Nothing | Faster assimilation and homeland change. |
 | Cultural Plurality | Nothing | Cultural acceptance, migration, technology spread. |
-| Artistic Expression | Nothing | Fine art, arts services, academics' clout. |
+| Artistic Expression | Nothing | Fine art, arts services, professionals' clout. |
 | Military Training | Nothing | Army experience, mobilization speed. |
 | Engineering and Logistics | Nothing | Supply, entrenchment, convoy protection. |
 | Environmental Sustainability | Environmental Movement | Less coal and oil use, fewer emissions. |

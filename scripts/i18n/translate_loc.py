@@ -78,7 +78,9 @@ DEV_ONLY_FILES = {"te_debug_tax_l_english.yml"}
 COUNTRY_FORMS = {"german": ("NOM", "GEN", "DAT", "AKK", "VON", "IN", "NACH")}
 
 # The translation-memory field holding each language's text.
-TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh", "japanese": "ja", "korean": "ko"}
+TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh", "japanese": "ja", "korean": "ko",
+             # Only the base game texts the mod overwrites (i18n/README.md § "Languages with a partial memory").
+             "french": "fr", "polish": "pl", "braz_por": "pt", "turkish": "tr"}
 
 
 # The companion mod being translated (a folder of `companions/`), or None for

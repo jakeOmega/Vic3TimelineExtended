@@ -254,7 +254,7 @@ A stance can change once every 24 months, whichever way it changes. Taking a
 side needs 150 influence available, unless you already pay for the other side.
 Condemning pleases the Intelligentsia and Trade Unions and angers the Landowners
 and Industrialists; backing the colonial powers does the reverse and radicalizes
-some academics. Below great-power rank a stance lies dormant: it costs nothing
+some professionals. Below great-power rank a stance lies dormant: it costs nothing
 and moves no one until you are a great power again. Stay Neutral needs no rank,
 so you can always drop a dormant stance. Our Stance on Colonialism also gives
 your share of the prestige of all great powers, which is how much your

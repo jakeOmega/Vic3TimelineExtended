@@ -1,5 +1,13 @@
 ﻿l_english:
- academics_desc:0 "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia."
+ # The base game's Academics, renamed (owner, 2026-12-29): the type covers doctors, lawyers, scientists and scholars
+ # alike. Its id stays `academics`, and vanilla's texts take the name from this key. Languages whose base game writes
+ # the declined name out by hand (French, Polish, Russian, Turkish) carry those lines in their translation memory,
+ # filed under this key ("base", i18n/README.md).
+ academics_no_icon:0 "Professionals"
+ academics_desc:0 "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia."
+ # Vanilla's "$academics$ [concept_profession]" would read "Professionals Profession".
+ POP_ACADEMICS:0 "[concept_profession]: $academics$"
+ company_category_academic_owned:0 "Partial Professional Ownership"
  concept_harvest_condition:"Local Condition"
  concept_harvest_condition_desc:"A $concept_harvest_condition$ is an occurrence that affects a [Concept('concept_country','$concept_country_possessive|q$')] local economy with a variable [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], duration, and range. It is generally a natural phenomenon and can have either #g positive#! or #r negative#! effects on the [Concept('concept_state','$concept_states|q$')] it affects. $concept_harvest_conditions$ will mostly affect the [concept_throughput] of agricultural [Concept('concept_building','$concept_buildings|q$')], but they can also have an effect on your [Concept('concept_pop','$concept_population|q$')] and $concept_states$ in other ways, such as reducing available [concept_infrastructure].\n\n$concept_harvest_conditions$ will often affect $concept_states$ surrounding their #b epicenter#!. In such cases, the [concept_harvest_condition_intensity] will generally decrease as the distance to the #b epicenter#! increases.\n\n#title Potential $concept_harvest_conditions$:#!#indent_newline:3 \n[GetHarvestConditionTypesList]#!"
  concept_harvest_condition_intensity:"Intensity"
@@ -84,7 +92,7 @@
  country_institution_cost_institution_home_affairs_mult_desc:0 "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_home_affairs').GetName] [concept_institution]"
  principle_advanced_research_1_desc:0 "The bloc cultivates a class of engineers and scientific thinkers, drawing the intelligentsia toward member states."
  principle_advanced_research_2_desc:0 "Research output picks up: innovation capacity grows and engineers gain political weight."
- principle_advanced_research_3_desc:0 "Directed research accelerates across all tech trees, with academics gaining visible political influence."
+ principle_advanced_research_3_desc:0 "Directed research accelerates across all tech trees, with professionals gaining visible political influence."
  goods_input_coal_add:0 "@coal! $coal$ input"
  goods_input_coal_add_desc:0 "The amount of @coal! $coal$ consumed by buildings"
  goods_input_glass_add:0 "@glass! $glass$ input"

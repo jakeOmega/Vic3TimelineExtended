@@ -16,7 +16,15 @@ Six languages have one: German (`german/`), Spanish (`spanish/`), Russian (`russ
 | `<language>/BRIEF.md` | The translator's instructions: markup rules, grammar conventions, voice. Every agent run reads it. |
 | `<language>/terms.json` | Terms coined during runs, English → translation (the mod's recurring names that aren't loc keys of their own, plus official game terms agents kept getting wrong). `prepare` adds the ones a chunk contains to its glossary; `check-terms` finds translations that disagree. Add to it whenever a report shows two chunks rendering one term differently. |
 | `<language>/terms_accepted.json` | Lines `check-terms` flags that a review kept on purpose, key → {English term: why}: the term used as ordinary prose ("the armed forces"), a treaty's official name. `check-terms` and `prepare-fixes` leave them out, so a correction pass doesn't force the glossary term onto them and the next review doesn't start over. `test_translate_loc.py` checks each entry still names a line and a listed term. |
-| `<language>/tm/<file>.json` | The translation memory, one file per English loc file. Each key maps to `{"en": <the English it was translated from>, "de": <the translation>}`; the translation's field is the language's code in `TM_FIELDS` (`"de"`, `"es"`). German's declined country-name forms (`AFU_DAT`, …) have no English key of their own; they carry `"base": <key>` and sit with that key. |
+| `<language>/tm/<file>.json` | The translation memory, one file per English loc file. Each key maps to `{"en": <the English it was translated from>, "de": <the translation>}`; the translation's field is the language's code in `TM_FIELDS` (`"de"`, `"es"`). German's declined country-name forms (`AFU_DAT`, …) have no English key of their own; they carry `"base": <key>` and sit with that key. So does any other line only one language needs (below). |
+
+## Languages with a partial memory
+
+French, Polish, Brazilian Portuguese and Turkish have a memory for only the base game texts the mod overwrites (`localization/english/replace/`). Without it, a player whose base game is in Polish would see an English word where the base game has a Polish one (owner, 2026-12-29). The mod's own texts stay English for them, so `status` counts nearly every key as missing: that is expected, and a translation pass leaves these four out. They have no `BRIEF.md` or `terms.json`.
+
+## Renaming a base game term
+
+Overwriting the English key is enough only where the language's own texts insert it (`$academics$`). Some languages write the declined name out by hand instead: when Academics became Professionals (2026-12-29), Russian had 28 such lines (modifier names and the qualification tooltips), Polish 16, French 4 and Turkish 1. Search `game/localization/<language>/` for the old word, and add each such key to that language's `tm/replace/timeline_extended_override.json` with `"base": <the renamed key>` and `"en"` equal to that key's English. The deploy writes these lines after the base key, in that language only.
 
 ## What differs by language
 

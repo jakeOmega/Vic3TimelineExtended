@@ -23,6 +23,10 @@
   "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
   "zh": "[GOODS.GetName]的价格固定为@money![GOODS.GetBasePrice|1v]，永远不会改变。"
  },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "zh": "[concept_profession]：$academics$"
+ },
  "POP_BROWSER": {
   "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
   "zh": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]国家信息"
@@ -52,8 +56,12 @@
   "zh": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]目标为[WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
  },
  "academics_desc": {
-  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
-  "zh": "研究人员、医生、律师和其他受过教育的专业人士，尤其是在学术机构中求学和任教的人。在政治上，他们处于知识分子的前列。"
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "zh": "医生、律师、科学家、学者以及其他从事需要高等教育的工作的人。在政治上，他们处于知识分子的前列。"
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "zh": "专业人士"
  },
  "building_art_academy": {
   "en": "Creative Industry",
@@ -86,6 +94,10 @@
  "company_basic_electrics_dynamic_name_tag_singular": {
   "en": "Telecommunication",
   "zh": "电信"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "zh": "专业人士部分控股"
  },
  "concept_harvest_condition": {
   "en": "Local Condition",
@@ -556,8 +568,8 @@
   "zh": "研究产出提升：创新能力增长，工程师获得更大的政治分量。"
  },
  "principle_advanced_research_3_desc": {
-  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
-  "zh": "定向研究在所有科技树中加速推进，学者获得显著的政治影响力。"
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "zh": "定向研究在所有科技树中加速推进，专业人士获得显著的政治影响力。"
  },
  "radios": {
   "en": "Wireless Telecommunication Gear",

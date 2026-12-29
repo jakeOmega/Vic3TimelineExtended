@@ -1,0 +1,98 @@
+{
+ "ACADEMICS_QUALIFICATIONS_DESC": {
+  "en": "Professionals",
+  "pl": "#v $academics$#! – do tej grupy mogą dołączyć tylko zbiorowości o odpowiednim poziomie [Concept('concept_literacy', 'piśmienności')], a ich potencjał w tym aspekcie jest proporcjonalny do stopnia ich [Concept('concept_literacy', 'piśmienności')] i [Concept('concept_wealth', 'zamożności')]. Podczas gdy zbiorowościom z [Concept('concept_culture', 'kultur')] o niskim poziomie [Concept('concept_acceptance', 'akceptacji')] zajmuje to znacznie więcej czasu, #v @clerks![Nbsp]urzędnicy#! i #v @aristocrats![Nbsp]arystokraci#! mogą łatwo dołączyć do #v @academics![Nbsp]specjalistów#!.",
+  "base": "academics_no_icon"
+ },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "pl": "$academics$ – [concept_profession|l]"
+ },
+ "academics_desc": {
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "pl": "Lekarze, prawnicy, naukowcy, uczeni i inne osoby, których praca wymaga wyższego wykształcenia. W kwestii interesów politycznych stoją na czele inteligencji."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "pl": "Specjaliści"
+ },
+ "building_academics_fertility_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_pop_growth', 'wskaźnika urodzeń')] wśród @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_job_attractiveness_mult": {
+  "en": "Professionals",
+  "pl": "Atrakcyjność pracy w oczach @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_job_attractiveness_mult_desc": {
+  "en": "Professionals",
+  "pl": "Premia lub kara do wynagrodzenia, które należy zaoferować za pracę w [Concept('concept_building', 'budynku')], aby móc zatrudnić w nim @academics![Nbsp]specjalistów.",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_add_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wartości [Concept('concept_ownership_share', 'udziałów własności')] należących do @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wartości [Concept('concept_ownership_share', 'udziałów własności')] należących do @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_standard_of_living_add": {
+  "en": "Professionals",
+  "pl": "[concept_sol] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "building_academics_standard_of_living_add_desc": {
+  "en": "Professionals",
+  "pl": "Premia lub kara wpływająca na [concept_sol|l] zatrudnionych @academics![Nbsp]specjalistów.",
+  "base": "academics_no_icon"
+ },
+ "building_employment_academics_add_desc": {
+  "en": "Professionals",
+  "pl": "Wpływa na liczbę @academics![Nbsp]specjalistów, których można zatrudnić w budynku w zależności od jego poziomu",
+  "base": "academics_no_icon"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "pl": "Częściowa własność specjalistów"
+ },
+ "country_academics_pol_str_add_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek bazowej [Concept('concept_political_strength', 'siły politycznej')] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "country_academics_pol_str_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_political_strength', 'siły politycznej')] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "country_academics_voting_power_add": {
+  "en": "Professionals",
+  "pl": "[concept_political_strength] zapewniana przez [concept_votes|l] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "country_academics_voting_power_add_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_political_strength', 'siły politycznej')] uzyskanej dzięki oddanym w wyborach [Concept('concept_votes', 'głosom')] @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "state_academics_dependent_wage_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wartości dochodu osób niesamodzielnych wśród @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ },
+ "state_academics_investment_pool_efficiency_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek wielkości udziału zysków zainwestowanych przez @academics![Nbsp]specjalistów w [Concept('concept_investment_pool', 'puli inwestycyjnej')]",
+  "base": "academics_no_icon"
+ },
+ "state_academics_mortality_mult_desc": {
+  "en": "Professionals",
+  "pl": "Wzrost lub spadek [Concept('concept_pop_growth', 'wskaźnika umieralności')] wśród @academics![Nbsp]specjalistów",
+  "base": "academics_no_icon"
+ }
+}

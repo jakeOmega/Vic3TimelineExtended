@@ -23,6 +23,10 @@
   "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
   "es": "[GOODS.GetName] tiene un precio fijo de @money![GOODS.GetBasePrice|1v] que nunca cambiará."
  },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "es": "[concept_profession]: $academics$"
+ },
  "POP_BROWSER": {
   "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
   "es": "Perfil nacional [AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]"
@@ -52,8 +56,12 @@
   "es": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]: objetivo [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
  },
  "academics_desc": {
-  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
-  "es": "Investigadores, médicos, abogados y otros profesionales con formación, en especial quienes estudian y enseñan en instituciones académicas. En lo político, están en la vanguardia de la élite intelectual."
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "es": "Médicos, abogados, científicos, eruditos y otras personas cuyo trabajo exige una formación superior. En lo político, están en la vanguardia de la élite intelectual."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "es": "Profesionales"
  },
  "building_art_academy": {
   "en": "Creative Industry",
@@ -86,6 +94,10 @@
  "company_basic_electrics_dynamic_name_tag_singular": {
   "en": "Telecommunication",
   "es": "Telecomunicación"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "es": "Propiedad profesional parcial"
  },
  "concept_harvest_condition": {
   "en": "Local Condition",
@@ -556,8 +568,8 @@
   "es": "La producción investigadora se acelera: crece la capacidad de innovación y los ingenieros ganan peso político."
  },
  "principle_advanced_research_3_desc": {
-  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
-  "es": "La investigación dirigida se acelera en todos los árboles tecnológicos, y los académicos ganan una influencia política visible."
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "es": "La investigación dirigida se acelera en todos los árboles tecnológicos, y los profesionales ganan una influencia política visible."
  },
  "radios": {
   "en": "Wireless Telecommunication Gear",

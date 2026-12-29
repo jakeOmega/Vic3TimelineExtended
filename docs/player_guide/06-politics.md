@@ -771,7 +771,7 @@ included, from 5 levels to 9.
 | Ministry of Intelligence and Security | Mass Surveillance | | +4 intelligence capacity and one more covert operation slot |
 | Ministry of Refugee Affairs | Civil Rights Movement | Any migration law except Closed Borders | Faster cultural acceptance, more mass migration |
 | Ministry of Propaganda | Mass Media | Single-Party State, Secret Police (or a variant) or Outlawed Dissent | +100 authority and primary-culture fervor; the law also steadies war support through battles |
-| Ministry of Science | Nuclear Weapons | | +5% research speed and training in the Science skill, academics' political strength |
+| Ministry of Science | Nuclear Weapons | | +5% research speed and training in the Science skill, professionals' political strength |
 | Ministry of Thought Control | Television Broadcasting | Single-Party State, Secret Police (or a variant) or Outlawed Dissent | Loyalists every month; low electoral confidence hurts less |
 | Ministry of Consumer Protection | Consumer Credit | Regulatory Bodies or Workers' Protections | +0.5 standard of living, lower mortality, production research, −10% opium plantation throughput a level |
 | Ministry of Urban Planning | Urbanization | | Urban centers produce more and need less urbanization per level; +10% [migration crowding tolerance](08-states.md#raising-crowding-tolerance); faster recovery from devastation |
@@ -891,7 +891,7 @@ runs out, the amendment lapses and a follow-up event asks what to do next.
 
 At the end of the term you make the clause permanent, costing legitimacy for a
 few years and radicalizing some shopkeepers (for the National Champion
-Exemption) or academics (for the other two), or let it lapse, angering the
+Exemption) or professionals (for the other two), or let it lapse, angering the
 Industrialists. While the Environmental Grandfather Clause applies, its extra
 pollution and emissions cancel one level of the new ministry's reductions.
 
