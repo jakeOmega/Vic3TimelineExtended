@@ -138,6 +138,16 @@ class AirBaseTests(unittest.TestCase):
         self.assertIn("te_aw_may_build_base = yes", order)
         self.assertIn("start_building_construction = building_air_base", order)
 
+    def test_ai_countries_order_only_what_they_can_afford(self):
+        """Neither bankrupt nor without growth (owner, 2026-12-29)."""
+        triggers = _read("common/scripted_triggers/te_air_war_triggers.txt")
+        self.assertIn("te_aw_ai_can_afford_base = yes", _block(triggers, "te_aw_may_build_base"))
+        afford = _block(triggers, "te_aw_ai_can_afford_base")
+        for test in ("in_default = no", "scaled_debt < te_aw_ai_debt_max", "net_fixed_income > 0",
+                     "te_aw_ai_cost_new <= te_aw_ai_surplus_part",
+                     "te_aw_ai_build_price <= te_aw_ai_surplus_build"):
+            self.assertIn(test, afford)
+
     def test_the_dead_are_those_who_fly(self):
         """The ground crew, machinists and engineers, survive a lost wing."""
         kill = _block(EFFECTS, "te_aw_kill_crews_here")

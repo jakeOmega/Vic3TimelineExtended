@@ -1272,12 +1272,75 @@ te_aw_ai_bases_wanted = {
 	}
 	subtract = te_aw_levels_queued
 }
-# What its wings would cost standing by with one level more, against a tenth of
-# what it spends on its forces.
+# What its bases and wings would cost a week with one level more, built, waiting and
+# staffed, against a tenth of what it spends on its forces.
 te_aw_ai_cost_next = {
 	value = te_aw_levels_queued
 	add = 1
-	multiply = te_aw_wing_price
+	multiply = te_aw_ai_level_price
+}
+# A level standing by: its wing's goods and about 400 of wages.
+te_aw_ai_level_price = {
+	value = te_aw_wing_price
+	add = 400
+}
+# What a surplus loses a week to the levels still waiting and one more.
+te_aw_ai_cost_new = {
+	value = te_aw_ai_waiting
+	add = 1
+	multiply = te_aw_ai_level_price
+}
+# What those cost to build (400 points a level, at the construction market's price, or 100
+# a point without one) and to give their first wings (12 weeks of te_aw_cost_week's forming).
+te_aw_ai_build_price = {
+	value = 100
+	if = {
+		limit = { has_variable = te_construction_market_price_stabilizer }
+		value = var:te_construction_market_price_stabilizer
+	}
+	multiply = construction_cost_medium
+	add = {
+		value = 6400
+		multiply = te_aw_plane_goods
+		add = 1700
+		multiply = 12
+	}
+	multiply = {
+		value = te_aw_ai_waiting
+		add = 1
+	}
+}
+# The most of its credit it may have used; the part of its surplus the new levels may take in
+# upkeep, a tenth, and in building, thirteen weeks of it. Three times both at war with an
+# enemy in reach. The rest is for growth.
+te_aw_ai_debt_max = {
+	value = 0.25
+	if = {
+		limit = { te_aw_ai_needs_wings = yes }
+		value = 0.5
+	}
+}
+te_aw_ai_surplus_part = {
+	value = net_fixed_income
+	multiply = 0.1
+	if = {
+		limit = { te_aw_ai_needs_wings = yes }
+		multiply = 3
+	}
+}
+te_aw_ai_surplus_build = {
+	value = net_fixed_income
+	multiply = 13
+	if = {
+		limit = { te_aw_ai_needs_wings = yes }
+		multiply = 3
+	}
+}
+# In a war it may draw on its reserves instead: the building and a year of the upkeep.
+te_aw_ai_reserve_price = {
+	value = te_aw_ai_cost_new
+	multiply = 52
+	add = te_aw_ai_build_price
 }
 te_aw_ai_cost_multirole = {
 	value = 640

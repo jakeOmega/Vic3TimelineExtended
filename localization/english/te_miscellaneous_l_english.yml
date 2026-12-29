@@ -10181,7 +10181,7 @@
  te_asat_tt_own_program:0 "We have a Space Program of our own to track and intercept with"
  te_asat_tt_target_in_orbit:0 "They have something in orbit to hit: a Space Program, a Space Elevator, an Orbital Solar Collector or an Orbital Battlestation"
  te_automation_robot_tax:0 "Robot Tax"
- te_aw_ai_base_cap_tt:0 "An AI country builds Air Bases only as its army and budget call for them, and only out of default."
+ te_aw_ai_base_cap_tt:0 "An AI country builds Air Bases only as its army calls for them, and only out of a budget surplus, or in a war out of its reserves."
  te_aw_aircraft_modifier:0 "Modern Aircraft"
  te_aw_auto_off_tt:0 "Our bombers stay on their present enemy until we choose another or it is out of reach."
  te_aw_auto_on_tt:0 "Each month our bombers aim at the enemy in reach whom their raid would hurt most, under our present orders. They change target only for one that is better by #v 25%#!."

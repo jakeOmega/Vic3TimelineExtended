@@ -191,9 +191,29 @@ te_aw_may_build_base = {
 		is_ai = no
 		custom_tooltip = {
 			text = te_aw_ai_base_cap_tt
-			in_default = no
+			te_aw_ai_can_afford_base = yes
 			te_aw_ai_bases_wanted >= 1
 			te_aw_ai_cost_next <= te_aw_ai_budget
+		}
+	}
+}
+
+# Scope: country. An AI country that can pay for one more base without going broke or giving
+# up its growth (owner, 2026-12-29): out of default, not deep in debt, and out of a surplus
+# most of which is left, or in a war out of its reserves.
+te_aw_ai_can_afford_base = {
+	in_default = no
+	is_construction_paused = no
+	scaled_debt < te_aw_ai_debt_max
+	OR = {
+		AND = {
+			net_fixed_income > 0
+			te_aw_ai_cost_new <= te_aw_ai_surplus_part
+			te_aw_ai_build_price <= te_aw_ai_surplus_build
+		}
+		AND = {
+			te_aw_ai_needs_wings = yes
+			gold_reserves >= te_aw_ai_reserve_price
 		}
 	}
 }
