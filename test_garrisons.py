@@ -122,7 +122,7 @@ class OrderTests(unittest.TestCase):
         self.assertGreater(shed, buys)
 
     def test_equipment_is_the_newest_infantry_s(self):
-        """Owner, 2026-12-28: one unit's goods, unmobilized. Food and clothes stay, and each method gives way to the next."""
+        """Owner, 2026-12-28: one unit's goods, unmobilized. Food and clothes stay."""
         ours = _read("common/combat_unit_types/extra_combat_units.txt")
         vanilla = json.loads((ROOT / "vanilla_parsed/common/combat_unit_types.json").read_text(encoding="utf-8"))
         chain = ("line_infantry", "skirmish_infantry", "trench_infantry", "squad_infantry", "mechanized_infantry",
@@ -133,8 +133,12 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(re.findall(r"^\t\t(pm_\w+)$", group, re.M), names)
         food = {"grain": 12.0, "clothes": 5.0}
         self.assertEqual(self._goods(_block(PMS, "pm_garrison")), food)
-        for here, nxt in zip(names, names[1:]):
-            self.assertIn(f"replacement_if_valid = {nxt}\n", _block(PMS, here))
+        # script picks the method (te_gar_equip), so each unlocks only itself and the panel shows one
+        self.assertNotIn("\treplacement_if_valid", PMS)
+        for name in names:
+            body = _block(PMS, name)
+            self.assertIn("is_hidden_when_unavailable = yes", body)
+            self.assertRegex(body, rf"unlocking_production_methods = \{{\s+{name}\s+\}}")
         for name, unit in zip(names[1:], chain):
             with self.subTest(method=name):
                 key = f"combat_unit_type_{unit}"
@@ -145,6 +149,50 @@ class OrderTests(unittest.TestCase):
                 have = self._goods(_block(PMS, name))
                 self.assertEqual({k: v for k, v in have.items() if k not in food}, dict(want))
                 self.assertEqual({k: have[k] for k in food}, food)
+
+    def test_better_weapons_hold_more(self):
+        """Owner, 2026-12-29: a better-armed soldier holds more people, and people with better weapons of their own
+        are harder to hold at the same rate, so equals need the same share at any date."""
+        order = list(reversed(re.findall(r"has_technology_researched = (\w+) \}\s+value = ([\d.]+)",
+                                         _block(VALUES, "te_gar_arms"))))
+        ladder = [("pm_garrison", 1.0)]
+        for name in re.findall(r"^(pm_garrison_\w+) = \{", PMS, re.M):
+            tech = re.search(r"unlocking_technologies = \{\s+(\w+)", _block(PMS, name)).group(1)
+            ladder.append((name, float(dict(order)[tech])))
+        self.assertEqual([v for _, v in ladder[1:]], [float(v) for _, v in order])
+        figures = [v for _, v in ladder]
+        self.assertEqual(figures, sorted(set(figures)))
+        self.assertIn("divide = owner.te_gar_arms", _block(VALUES, "te_gar_arms_ratio"))
+        self.assertIn("multiply = te_gar_arms_ratio", _block(VALUES, "te_gar_need_soldiers"))
+        # the trigger and the switch walk the same ladder
+        newest = re.findall(r"has_active_production_method = (\w+)\s+owner = \{ te_gar_arms = ([\d.]+) \}",
+                            _block(TRIGGERS, "te_gar_newest"))
+        self.assertEqual([(n, float(v)) for n, v in newest], ladder)
+        arm = re.findall(r"te_gar_arms = ([\d.]+) \} \}\s+te_activate_production_method = "
+                         r"\{ BUILDING = building_garrison PM = (\w+) \}", _block(EFFECTS, "te_gar_arm"))
+        self.assertEqual([(n, float(v)) for v, n in reversed(arm)], ladder)
+        known, concept = dict(ladder), _text("concept_te_reb_garrison_desc")
+        self.assertEqual([known["pm_garrison_" + k] for k in ("squad", "armored", "robotic")], [1.5, 2, 4])
+        self.assertIn("1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with "
+                      "Robotic Soldiers'", concept)
+
+    def test_whose_weapons_the_people_have(self):
+        """The old owner's on the day it was taken, kept through a later rebellion."""
+        ask = _block(EFFECTS, "te_gar_ask")
+        self.assertRegex(ask, r"NOT = \{ has_variable = te_gar_r_war \} \}\s+"
+                              r"set_variable = \{ name = te_gar_theirs value = owner.te_gar_arms \}")
+        self.assertLess(ask.index("te_gar_theirs"), ask.index("te_gar_r_$WHY$"))
+        note = _block(EFFECTS, "te_gar_take_note")
+        self.assertLess(note.index("te_gar_ask"), note.index("te_gar_theirs value = var:te_gar_was_arms"))
+        self.assertIn("te_gar_was_arms value = local_var:te_gar_arms_now days = 90", _block(EFFECTS, "te_gar_watch_land"))
+        self.assertIn("remove_variable = te_gar_theirs\n", _block(EFFECTS, "te_gar_drop"))
+
+    def test_the_unwilling_people_concept(self):
+        text = _text("concept_te_unwilling_people_desc")
+        self.assertIn(f"at {_value('te_gar_accepted_at'):.0f} or more not at all", text)
+        self.assertIn(f"fewer than {_value('te_gar_people_min'):,.0f}", text)
+        for key in ("te_gar_row_tt", "concept_te_reb_garrison_desc"):
+            self.assertIn("[concept_te_unwilling_people]", _text(key))
 
     @staticmethod
     def _goods(text):

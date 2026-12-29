@@ -772,6 +772,9 @@ concept_te_reb_reach = {
 concept_te_reb_garrison = {
 	shown_in_encyclopedia = no
 }
+concept_te_unwilling_people = {
+	shown_in_encyclopedia = no
+}
 concept_te_reb_campaign = {
 	shown_in_encyclopedia = no
 }

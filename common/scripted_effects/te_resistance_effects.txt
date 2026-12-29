@@ -699,6 +699,7 @@ te_ins_refresh_occupier = {
 # What it holds, country by country and state by state. Scope: the occupier, saved as te_ins_o.
 te_ins_count_holdings = {
 	set_variable = { name = te_ins_n_all value = 0 }
+	set_variable = { name = te_ins_n_arms value = 0 }
 	set_variable = { name = te_ins_n_act1 value = 0 }
 	set_variable = { name = te_ins_n_act2 value = 0 }
 	set_variable = { name = te_ins_n_harsh value = 0 }
@@ -769,6 +770,14 @@ te_ins_add_heading = {
 # Scope: the occupier; scope:te_ins_s, a state it holds.
 te_ins_count_state = {
 	change_variable = { name = te_ins_n_all add = scope:te_ins_s.state_population }
+	# the same people by how good their country's weapons are, for the military police
+	change_variable = {
+		name = te_ins_n_arms
+		add = {
+			value = scope:te_ins_s.state_population
+			multiply = scope:te_ins_c.te_gar_arms
+		}
+	}
 	change_variable = { name = te_ins_g_all add = scope:te_ins_s.gdp }
 	change_variable = {
 		name = te_ins_held_level
@@ -838,6 +847,7 @@ te_ins_end_occupier = {
 	remove_variable = te_ins_worst_in
 	remove_variable = te_ins_mp
 	remove_variable = te_ins_n_all
+	remove_variable = te_ins_n_arms
 	remove_variable = te_ins_n_act1
 	remove_variable = te_ins_n_act2
 	remove_variable = te_ins_n_harsh
