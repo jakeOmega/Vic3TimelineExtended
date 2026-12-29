@@ -25,3 +25,7 @@ No crash, no load error of ours, no raw key. Resistance moved as written; relief
 the one above 40 (raised by hand) got Bitter Peace; both entries closed with the peace. 30 days took 42 to 67 seconds with or without occupied land.
 Found: an occupier's posture worked unpaid until its page opened at 20, and small display slips. Not seen: military police, infamy from Reprisals,
 foreign arms, a rising after a bitter peace. The error counter's growth came from the harness's own checks, not from play.
+
+The two games after it (d6fdef55d, 9860c9c12) showed the rest: the bill from the first state, 0.55 infamy a month from Reprisals, military police that settle
+near what is needed, and foreign arms at the coast in the first month and 3 a month inland. Still unseen: a rising after a bitter peace, rifles
+strengthening an organization, Arm Guerrillas in play, and what the AI chooses over decades.

@@ -208,6 +208,7 @@ class PostureTests(unittest.TestCase):
         self.assertEqual(gate.count("{"), gate.count("}") - 2)  # its own if and limit are closed: no gate on the start
         start = _block(EFFECTS, "te_ins_start_occupiers")
         self.assertLess(start.index("te_ins_refresh_occupier = yes"), start.index("te_ins_shows_share"))
+        self.assertNotIn("limit", start[:start.index("te_ins_refresh_occupier = yes")])  # a new state counts at once
 
     def test_the_order_counts_garrisons_still_filling(self):
         """It built 18,000 for 8,400 while they filled (test game, 2026-12-29)."""

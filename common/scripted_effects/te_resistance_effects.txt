@@ -74,12 +74,12 @@ te_ins_open_entry = {
 	}
 }
 # An occupier's own months run from the first state it holds, since its posture works there from
-# then on: te_ins_burden starts them (te_ins_monthly_country). Last in the month: the refresh
-# takes te_ins_c for its own.
+# then on: te_ins_burden starts them (te_ins_monthly_country). All of them count again here, so that a
+# state that has just fallen is in their list and their costs. Last in the month: the refresh takes
+# te_ins_c for its own.
 te_ins_start_occupiers = {
 	every_in_list = {
 		variable = te_ins_occupiers
-		limit = { NOT = { has_variable = te_ins_burden } }
 		te_ins_refresh_occupier = yes
 	}
 	if = {
