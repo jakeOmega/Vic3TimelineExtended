@@ -433,6 +433,14 @@ te_io_rule_fill = {
 # An organization older than the rules has the ones it always went by.
 te_io_rules_fill = {
 	te_io_charter_end = yes
+	# The AI's motions of 2026-12-28 lost which rule they would change: one that still stands is dropped.
+	if = {
+		limit = {
+			var:te_io_mt ?= 6
+			NOT = { has_variable = te_io_mr }
+		}
+		te_io_motion_end = yes
+	}
 	if = {
 		limit = { NOT = { has_variable = te_io_u_1 } }
 		te_io_rules_usual = yes
@@ -1882,6 +1890,10 @@ te_io_motion_close = {
 			}
 		}
 	}
+	te_io_motion_end = yes
+}
+# Nothing is before the members any more. Scope: organization, saved as te_io_o.
+te_io_motion_end = {
 	te_io_motion_kind = { M = 0 }
 	remove_variable = te_io_mw
 	remove_variable = te_io_mo
@@ -2340,18 +2352,21 @@ te_io_votes_due = {
 # up if its friends and its needs outweigh what the rule costs it, a step down if they fall far
 # short. Scope: the mover, saved as te_io_mover, te_io_c and te_io_subj.
 te_io_ai_rule = {
+	# A variable, since a scope saved in a branch is gone after the list.
 	random_list = {
-		2 = { save_scope_value_as = { name = te_io_rn value = 11 } }
+		2 = {
+			scope:te_io_o = { set_variable = { name = te_io_mr value = 11 } }
+		}
 		1 = {
 			trigger = { scope:te_io_o = { te_io_does = { K = 2 } } }
-			save_scope_value_as = { name = te_io_rn value = 12 }
+			scope:te_io_o = { set_variable = { name = te_io_mr value = 12 } }
 		}
 		1 = {
 			trigger = { scope:te_io_o = { te_io_does = { K = 3 } } }
-			save_scope_value_as = { name = te_io_rn value = 13 }
+			scope:te_io_o = { set_variable = { name = te_io_mr value = 13 } }
 		}
 	}
-	scope:te_io_o = { set_variable = { name = te_io_mr value = scope:te_io_rn } }
+	save_scope_value_as = { name = te_io_rn value = scope:te_io_o.var:te_io_mr }
 	save_scope_value_as = { name = te_io_rc value = scope:te_io_o.te_io_asked }
 	save_scope_value_as = {
 		name = te_io_dt

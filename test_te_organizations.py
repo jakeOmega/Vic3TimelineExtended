@@ -455,6 +455,19 @@ class RulesTest(unittest.TestCase):
         self.assertLessEqual(mine, un)
 
 
+class AiRuleTest(unittest.TestCase):
+    def test_the_rule_an_ai_moves_outlasts_the_draw(self):
+        """Its number was saved as a scope in the random_list, so each AI motion on a rule had none (2026 test game, 2026-12-28)."""
+        body = block(EFFECTS, "te_io_ai_rule")
+        draw, rest = body.split("save_scope_value_as = { name = te_io_rn value = scope:te_io_o.var:te_io_mr }")
+        self.assertEqual(re.findall(r"name = te_io_mr value = (\d+)", draw), ["11", "12", "13"])
+        self.assertIn("te_io_rule_move = yes", rest)
+
+    def test_a_motion_that_lost_its_rule_is_dropped(self):
+        self.assertRegex(block(EFFECTS, "te_io_rules_fill"),
+                         r"var:te_io_mt \?= 6\s+NOT = \{ has_variable = te_io_mr \}\s+\}\s+te_io_motion_end = yes")
+
+
 class RulesReadTest(unittest.TestCase):
     """Anyone can read the rules in force (the owner, 2026-12-28): buttons that are all disabled show none pressed."""
 
@@ -653,7 +666,7 @@ class VotesTest(unittest.TestCase):
         self.assertRegex(block(EFFECTS, "te_io_motion_check"), r"NOR = \{\s*has_variable = te_io_mo")
         self.assertRegex(block(EFFECTS, "te_io_org_month"), r"has_variable = te_io_mo\s*var:te_io_ml <= 1")
         self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_ballot"))
-        self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_motion_close"))
+        self.assertIn("remove_variable = te_io_mo", block(EFFECTS, "te_io_motion_end"))
 
     def test_a_forecasts_verdict_is_the_rule_of_the_vote(self):
         """te_io_margin_worst and _best against te_io_needed, every split of ten members."""
@@ -846,7 +859,7 @@ class PromisedVotesTest(unittest.TestCase):
         struck = block(EFFECTS, "te_io_ask_struck")
         self.assertLess(struck.index("te_io_ask_open = { C = target_country }"), struck.index("set_owes_obligation_to"))
         self.assertIn("clear_variable_list = te_io_kd", block(EFFECTS, "te_io_votes_clear"))
-        self.assertIn("te_io_ask_over = yes", block(EFFECTS, "te_io_motion_close"))
+        self.assertIn("te_io_ask_over = yes", block(EFFECTS, "te_io_motion_end"))
 
 
 class RelationsTest(unittest.TestCase):
