@@ -359,7 +359,8 @@ Cities go back to 0% after each war, and the Limited War, Humanitarian
 Regulations and War Crimes Forbidden laws forbid that mission.
 
 All your bombers raid one country a month, the best target in reach unless you
-switch Auto off and choose one. Before jets they reach only the regions around
+switch Auto off and choose one. Wings with nothing left to hit there go on to a
+second enemy in the same month, if at least half would get through. Before jets they reach only the regions around
 your side's Air Bases. The larger your force beside the enemy's air defense, the
 more bombers get through, and the damage to a state can't pass that share.
 Interceptors, Military Bases and Radar stop bombers, and a Missile Defense System

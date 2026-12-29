@@ -36,5 +36,6 @@ Logged once a game to `debug.log`.
 9. **A lost state.** A state with bases ceded in a peace takes its wings from the count at the next month.
 10. **Several enemies.** In a war with two enemies in reach, Auto should change target when the first is badly damaged or
     well defended, and not every month. Two allies bombing one country: each panel's Bombers through should be higher than
-    alone. With two separate wars, an ally from one should lose no interceptors to raids from the other.
+    alone. With two separate wars, an ally from one should lose no interceptors to raids from the other. With many more
+    bombers than the target has states for, "Then on to" names a second enemy, and its states are damaged the next month.
 11. **An older save.** One saved mid-raid keeps its order: the whole old share on that mission, the others at 0%.

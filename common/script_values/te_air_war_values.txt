@@ -267,23 +267,69 @@ te_aw_defense_now = {
 }
 
 # ---- The campaign. SCOPE: the attacker; scope:te_aw_e the enemy ----
+# All the bombers, or the spare wings while their raid on a second enemy is worked out.
 te_aw_sent_now = {
 	value = te_aw_bomber_wings
 	multiply = te_aw_effectiveness
+	if = {
+		limit = { has_variable = te_aw_on_second }
+		value = te_aw_over_now
+	}
 }
 # The bombers of one mission: its part of those there are.
 te_aw_sent_1 = {
 	value = te_aw_on_1
 	multiply = te_aw_effectiveness
+	if = {
+		limit = { has_variable = te_aw_on_second }
+		value = te_aw_over_1_now
+	}
 }
 te_aw_sent_2 = {
 	value = te_aw_on_2
 	multiply = te_aw_effectiveness
+	if = {
+		limit = { has_variable = te_aw_on_second }
+		value = te_aw_over_2_now
+	}
 }
 te_aw_sent_3 = {
 	value = te_aw_on_3
 	multiply = te_aw_effectiveness
+	if = {
+		limit = { has_variable = te_aw_on_second }
+		value = te_aw_over_3_now
+	}
 }
+# The spare wings of each mission (te_aw_pick_second), by their strength.
+te_aw_over_1_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_over_1 }
+		value = var:te_aw_over_1
+	}
+}
+te_aw_over_2_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_over_2 }
+		value = var:te_aw_over_2
+	}
+}
+te_aw_over_3_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_over_3 }
+		value = var:te_aw_over_3
+	}
+}
+te_aw_over_now = {
+	value = te_aw_over_1_now
+	add = te_aw_over_2_now
+	add = te_aw_over_3_now
+}
+# They go on only where at least this share of them gets through.
+te_aw_second_through_min = 0.5
 # Everyone who bombs scope:te_aw_e this month is one force against its defense, whichever
 # war they come from (owner, 2026-12-29). The strength of the others is measured by
 # te_aw_note_with, before a raid, a forecast or a choice of enemy. It walks all countries,
@@ -297,7 +343,16 @@ te_aw_with_us = {
 				NOT = { this = scope:te_aw_a }
 				has_war_with = scope:te_aw_e
 			}
-			add = te_aw_sent_now
+			# Its spare wings alone, where they go on to this country.
+			add = {
+				value = te_aw_sent_now
+				if = {
+					limit = {
+						NOT = { var:te_aw_enemy ?= scope:te_aw_e }
+					}
+					value = te_aw_over_now
+				}
+			}
 		}
 	}
 }
@@ -367,7 +422,13 @@ te_aw_loss_rate = {
 		min = 0.01
 	}
 	multiply = te_aw_loss_ratio
-	add = te_aw_loss_floor
+	# The spare wings have paid it on the first raid.
+	if = {
+		limit = {
+			NOT = { has_variable = te_aw_on_second }
+		}
+		add = te_aw_loss_floor
+	}
 	max = te_aw_loss_max
 }
 # Interceptors lost for each bomber, at even odds, and the most in a month.
@@ -990,6 +1051,8 @@ te_aw_p_hurt_more = {
 }
 # A mission's states past the rows of Next Raid.
 te_aw_next_rows_max = 6
+# Those of the second enemy in the same list.
+te_aw_second_rows_max = 3
 te_aw_next_n_1_shown = {
 	value = 0
 	if = {
@@ -999,7 +1062,13 @@ te_aw_next_n_1_shown = {
 }
 te_aw_next_more_1 = {
 	value = te_aw_next_n_1_shown
-	subtract = te_aw_next_rows_max
+	if = {
+		limit = { has_variable_list = te_aw_p_next_1 }
+		every_in_list = {
+			variable = te_aw_p_next_1
+			subtract = 1
+		}
+	}
 	min = 0
 }
 te_aw_next_n_2_shown = {
@@ -1011,7 +1080,13 @@ te_aw_next_n_2_shown = {
 }
 te_aw_next_more_2 = {
 	value = te_aw_next_n_2_shown
-	subtract = te_aw_next_rows_max
+	if = {
+		limit = { has_variable_list = te_aw_p_next_2 }
+		every_in_list = {
+			variable = te_aw_p_next_2
+			subtract = 1
+		}
+	}
 	min = 0
 }
 te_aw_next_n_3_shown = {
@@ -1023,7 +1098,13 @@ te_aw_next_n_3_shown = {
 }
 te_aw_next_more_3 = {
 	value = te_aw_next_n_3_shown
-	subtract = te_aw_next_rows_max
+	if = {
+		limit = { has_variable_list = te_aw_p_next_3 }
+		every_in_list = {
+			variable = te_aw_p_next_3
+			subtract = 1
+		}
+	}
 	min = 0
 }
 te_aw_p_home = {
@@ -1053,7 +1134,16 @@ te_aw_p_raid_measure = {
 			te_aw_bombs = { WHOM = scope:te_aw_pc }
 			has_war_with = scope:te_aw_pc
 		}
-		add = te_aw_sent_now
+		# Its spare wings alone, where they go on to this country.
+		add = {
+			value = te_aw_sent_now
+			if = {
+				limit = {
+					NOT = { var:te_aw_enemy ?= scope:te_aw_pc }
+				}
+				value = te_aw_over_now
+			}
+		}
 	}
 }
 # The same for the AI's choice, with every wing they have. SCOPE: scope:te_aw_a.
@@ -1064,7 +1154,16 @@ te_aw_raid_on_us = {
 			te_aw_bombs = { WHOM = scope:te_aw_a }
 			has_war_with = scope:te_aw_a
 		}
-		add = te_aw_force_now
+		# Its spare wings alone, where they go on to this country.
+		add = {
+			value = te_aw_force_now
+			if = {
+				limit = {
+					NOT = { var:te_aw_enemy ?= scope:te_aw_a }
+				}
+				value = te_aw_over_now
+			}
+		}
 	}
 }
 te_aw_p_raiders = {
@@ -1126,6 +1225,30 @@ te_aw_p_others = {
 			add = 1
 		}
 		subtract = 1
+		if = {
+			limit = { has_variable = te_aw_second }
+			subtract = 1
+		}
+	}
+}
+# The spare wings' raid in the next month: whether there is one, its wings, and the share
+# of them that gets through.
+te_aw_p_goes_on = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_second }
+		value = 1
+	}
+}
+te_aw_p_spare_wings = {
+	value = te_aw_over_now
+	divide = te_aw_effectiveness
+}
+te_aw_p_through_2_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_p_through_2 }
+		value = var:te_aw_p_through_2
 	}
 }
 te_aw_p_auto = {
@@ -1420,6 +1543,13 @@ te_aw_row_reach = {
 		value = var:te_aw_seen
 	}
 	multiply = 100
+}
+te_aw_row_second = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_ns }
+		value = 1
+	}
 }
 te_aw_row_worst = {
 	value = te_aw_damage_max
