@@ -19,6 +19,7 @@
  te_modern_start_party_unions_desc: "The official trade unions answer to the ruling party and stand by its government."
  te_modern_start_sanctions: "Standing Sanctions"
  te_modern_start_sanctions_desc: "The diplomats have kept these embargoes in place for years, and the work no longer crowds out the rest."
+ te_modern_start_no_deal_under_sanctions_tt: "Neither country holds an embargo on the other while #v $te_modern_start_sanctions$#! lasts"
  te_modern_start_sanctions_upkeep: "Sanctions Renewed"
  te_modern_start_sanctions_upkeep_desc: "The government found the diplomats to keep an embargo it had nearly let lapse."
  te_modern_start_long_life: "Long Life"

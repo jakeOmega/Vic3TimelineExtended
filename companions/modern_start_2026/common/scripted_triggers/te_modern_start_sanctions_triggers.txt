@@ -1,0 +1,5 @@
+﻿# Country scope: do we hold an embargo on OTHER while Standing Sanctions lasts?
+te_modern_start_sanctions_on = {
+	has_modifier = te_modern_start_sanctions
+	has_diplomatic_pact = { who = $OTHER$ type = embargo is_initiator = yes }
+}

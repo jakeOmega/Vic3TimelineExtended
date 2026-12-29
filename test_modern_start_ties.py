@@ -57,6 +57,16 @@ class ModernStartTiesTest(unittest.TestCase):
             kept[maker] = re.findall(r"c:(\w+) \?= scope:target_country", body)
         self.assertEqual(self.tool.embargoes(), kept)
 
+    def test_no_treaty_ends_an_embargo_while_the_sanctions_last(self):
+        # The two articles the game's own embargo and te_modern_start_embargo_keep give way to
+        parsed = ParadoxFileParser()
+        parsed.parse_file(str(MOD / "common" / "treaty_articles" / "zz_te_modern_start_treaty_articles.txt"))
+        text = (MOD / "common" / "treaty_articles" / "zz_te_modern_start_treaty_articles.txt").read_text(encoding="utf-8-sig")
+        self.assertEqual(["trade_privilege", "foreign_investment_rights"], re.findall(r"^INJECT:(\w+) = \{", text, re.M))
+        for ours, other in (("source", "target"), ("target", "source")):
+            check = rf"scope:{ours}_country = \{{\s+NOT = \{{ te_modern_start_sanctions_on = \{{ OTHER = scope:{other}_country \}} \}}"
+            self.assertEqual(2, len(re.findall(check, text)))
+
     def test_every_embargo_an_ai_loses_is_put_back(self):
         text = self.tool.EMBARGO_CHECK.read_text(encoding="utf-8-sig")
         kept = re.findall(r"^\tte_modern_start_embargo_keep = \{ MAKER = (\w+) TARGET = (\w+) \}", text, re.M)

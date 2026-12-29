@@ -59,6 +59,10 @@ months of war, and Israel and the Palestinians at +23.
   Iran and North Korea at the end of February. The action's rules don't explain it: Iran at -80 is one even the game's own rule
   keeps. The likely cause is an influence deficit, in which the AI gives up pacts by a rule of its own that script can't reach. So
   each month `te_modern_start_embargoes_keep` puts back any of the 14 that an AI maker lost, with 100 influence for two years to
-  pay for it, and writes `TE_MODERN_START embargo put back` to the log. A player's stays ended. Not played yet.
+  pay for it, and writes `TE_MODERN_START embargo put back` to the log. A player's stays ended.
+- **Treaties that end one:** an embargo ends when its maker gets investment rights from the target. In the twenty-third test game Germany
+  and Russia signed a treaty of April 7, 2026 with a trade privilege and those rights. Germany's embargo ended, and the monthly repair
+  leaves such a treaty alone. So while Standing Sanctions lasts, neither side of an embargo its holder keeps may agree to either article
+  (`common/treaty_articles/zz_te_modern_start_treaty_articles.txt`). A player ends the embargo first. Not played yet.
 - **To watch:** that slide in relations could make a war or a nuclear threat likelier, above all between Russia and the West. The
   self-check `modern_start_embargoes` in March and September 2026 names any that didn't last.
