@@ -1146,10 +1146,15 @@ nd_raze_pms_building_railway = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_diesel_trains }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_diesel_trains_principle_transport_3 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_centralized_traffic_control }
+	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_centralized_traffic_control_principle_transport_3 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_containerized_cargo }
+	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_containerized_cargo_principle_transport_3 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_automated_loading_and_unloading }
+	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_automated_loading_and_unloading_principle_transport_3 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_autonomous_trains }
+	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_autonomous_trains_principle_transport_3 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_vactrain_freight }
+	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_vactrain_freight_principle_transport_3 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_no_passenger_trains }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_wooden_passenger_carriages }
 	nd_raze_pm_$MODE$ = { BUILDING = building_railway PM = pm_steel_passenger_carriages }

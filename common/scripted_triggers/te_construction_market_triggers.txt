@@ -80,15 +80,14 @@ te_pm_retooling_waived = {
 # A production-method change on this state's railway that is only the
 # Transport principle swap. Read before te_state_note_railway_train_method
 # updates the record (codes: te_state_railway_train_code). Three cases:
-# 1. swap-in: a recorded railway's code moved exactly +10 (steam, electric or
-#    diesel into its own tier 3 variant; replacement_if_valid);
+# 1. swap-in: a recorded railway's code moved exactly +10 (a method into its
+#    own tier 3 variant; replacement_if_valid);
 # 2. no record yet and the railway is on a tier 3 variant;
 # 3. swap-out: the recorded code was a variant (> 10), the owner's bloc no
 #    longer holds principle_transport_3/4/5, and the railway either moved
 #    exactly -10 (back to the same method's base) or sits on pm_early_trains
-#    (the group's fallback, code 0). A move to another train method or to
-#    Centralized Traffic Control and later (codes 4-7) is the player's choice
-#    and pays.
+#    (the group's fallback, code 0). A move to another train method,
+#    variant or not, is the player's choice and pays.
 # Residuals, accepted under the owner's ruling (a small exploit rather than an
 # unfair penalty):
 # - a swap charges nothing but does not clear time left from an earlier

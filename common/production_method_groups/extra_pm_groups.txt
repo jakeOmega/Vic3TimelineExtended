@@ -759,10 +759,15 @@ INJECT:pmg_base_building_oil_rig = {
 INJECT:pmg_base_building_railway = {
 	production_methods = {
 		pm_centralized_traffic_control
+		pm_centralized_traffic_control_principle_transport_3
 		pm_containerized_cargo
+		pm_containerized_cargo_principle_transport_3
 		pm_automated_loading_and_unloading
+		pm_automated_loading_and_unloading_principle_transport_3
 		pm_autonomous_trains
+		pm_autonomous_trains_principle_transport_3
 		pm_vactrain_freight
+		pm_vactrain_freight_principle_transport_3
 	}
 }
 INJECT:pmg_passenger_trains = {
