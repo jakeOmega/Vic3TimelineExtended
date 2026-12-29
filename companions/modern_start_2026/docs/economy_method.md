@@ -110,8 +110,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   the twenty-fifth closely. The world grew 6.1% from February to December, 8.2% from February to February and 11.2% from April to April: no slower in the
   second year. By the count used here, 12.6% from April to April, art gave 1.3 points, software 0.9 and rare earths 0.9, and towns 1.6,
   mostly as their services got dearer. Academies went from 1,284 to 2,423 levels and software companies from 1,489 to 1,913 while their prices fell to 0.64
-  and 0.77 of the base. So the plan opens with about 80% more academies (`ART`, `ACADEMIES`) and 36% more software (`SCARCE`). Both pay so
-  much better than other work that the AI may well go on building them.
+  and 0.77 of the base. So the plan opens with about 80% more academies (`ART`, `ACADEMIES`) and 36% more software (`SCARCE`). A software
+  company in America made some 12 times what the median building there did in February and 7 times in April 2027, so the AI may well go on
+  building them. An academy made about as much as the median.
 - **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1.
   In America companies had spent some 330M and in China 420M on buildings that stood already. Buying costs 250 per construction point, so a
   chip factory is 2.5M and a data network 1.25M. At a tenth of vanilla's `BUILDING_PRIVATIZATION_CHANCE` they still spent 250M and 140M in
