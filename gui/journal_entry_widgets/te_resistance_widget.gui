@@ -1,0 +1,184 @@
+﻿### Resistance: the states of je_te_resistance (ours that enemies hold) and je_te_occupation (theirs that we
+### hold), docs/systems/mod_systems/proxy_war.md. Two roots, each mounted in custom_widget_container_1, over one
+### section: a row for each state, the highest Resistance first (te_ins_list, te_ins_held_list), whose hover gives the
+### reasons and what a peace would hand on. In a row every key reads State alone: an item's keys see nothing else
+### (gui_modding_guide.md gotcha #53). Buttons and bar are the entry's own.
+
+types te_ins_widget_types
+{
+	### One state. 170 + 130 + 156 and two gaps of 8 = 472.
+	type te_ins_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+		margin = { 4 2 }
+		tooltip = "te_ins_row_tt"
+
+		te_ct_text = {
+			minimumsize = { 170 -1 }
+			maximumsize = { 170 -1 }
+			text = "te_ins_row_state"
+		}
+		te_ct_text = {
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			align = right|nobaseline
+			text = "te_ins_row_level"
+		}
+		te_ct_text = {
+			minimumsize = { 156 -1 }
+			maximumsize = { 156 -1 }
+			align = right|nobaseline
+			text = "te_ins_row_act"
+		}
+	}
+
+	type te_ins_section = flowcontainer {
+		direction = vertical
+		minimumsize = { 520 -1 }
+		ignoreinvisible = yes
+		margin = { 20 8 }
+
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.5
+		}
+
+		te_ct_heading = {
+			blockoverride "heading_text" {
+				text = "te_ins_states_heading"
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			block "ins_states" {}
+
+			item = {
+				te_ins_row = {
+					datacontext = "[Scope.GetState]"
+				}
+			}
+		}
+	}
+
+	type te_ins_occupied_panel = te_ins_section {
+		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_ins_list') ) )]"
+		blockoverride "ins_states" {
+			datamodel = "[Country.MakeScope.GetList('te_ins_list')]"
+		}
+	}
+	type te_ins_occupier_panel = te_ins_section {
+		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_ins_held_list') ) )]"
+		blockoverride "ins_states" {
+			datamodel = "[Country.MakeScope.GetList('te_ins_held_list')]"
+		}
+	}
+
+	### The Help page, in te_popups (gui/te_popups.gui), opened from both entries. Reads no country
+	### (test_te_help_pages.py).
+	type te_resistance_help_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ins_how_sub_states"
+			}
+		}
+		te_nation_note = {
+			text = "te_ins_how_states"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ins_how_sub_arms"
+			}
+		}
+		te_nation_note = {
+			text = "te_ins_how_arms"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ins_how_sub_costs"
+			}
+		}
+		te_nation_note = {
+			text = "te_ins_how_costs"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ins_how_sub_postures"
+			}
+		}
+		te_nation_note = {
+			text = "te_ins_how_postures"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ins_how_sub_police"
+			}
+		}
+		te_nation_note = {
+			text = "te_ins_how_police"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ins_how_sub_after"
+			}
+		}
+		te_nation_note = {
+			text = "te_ins_how_after"
+		}
+	}
+
+	type te_resistance_help_popup = te_ui_help_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'help_resistance')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_ins_how_header"
+		}
+		blockoverride "popup_list" {
+			te_resistance_help_body = {}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_je_te_resistance"
+	visible = "[JournalEntry.IsActive]"
+	direction = vertical
+	parentanchor = hcenter
+	ignoreinvisible = yes
+
+	### The "?" to the Help page, at the top of the entry (te_help_row).
+	te_help_row = {
+		blockoverride "help_onclick" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'help_resistance')]"
+		}
+	}
+
+	te_je_country = {
+		te_ins_occupied_panel = {}
+	}
+}
+
+flowcontainer = {
+	name = "widget_je_te_occupation"
+	visible = "[JournalEntry.IsActive]"
+	direction = vertical
+	parentanchor = hcenter
+	ignoreinvisible = yes
+
+	### The "?" to the Help page, at the top of the entry (te_help_row).
+	te_help_row = {
+		blockoverride "help_onclick" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'help_resistance')]"
+		}
+	}
+
+	te_je_country = {
+		te_ins_occupier_panel = {}
+	}
+}

@@ -4,6 +4,8 @@ Holds what a mistake would hide: a reason is read, faded and dropped wherever an
 the order takes down only what it built, land taken in a civil war asks for nothing, and the text's figures are the
 script's.
 """
+import collections
+import json
 import re
 import unittest
 from pathlib import Path
@@ -16,6 +18,7 @@ EFFECTS = _read("common/scripted_effects/te_garrison_effects.txt")
 VALUES = _read("common/script_values/te_garrison_values.txt")
 REB_EFFECTS = _read("common/scripted_effects/te_rebellion_effects.txt")
 REB_VALUES = _read("common/script_values/te_rebellion_values.txt")
+PMS = _read("common/production_methods/te_garrison_pms.txt")
 PULSE = _read("common/on_actions/te_rebellion_on_actions.txt")
 LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
 REASONS = ("war", "rose")
@@ -38,7 +41,8 @@ class ReasonTests(unittest.TestCase):
         for why in REASONS:
             with self.subTest(reason=why):
                 self.assertIn(f"has_variable = te_gar_r_{why}", _block(TRIGGERS, "te_gar_asked"))
-                self.assertIn(f"min = var:te_gar_r_{why}", _block(VALUES, "te_gar_share"))
+                share = _block(VALUES, "te_gar_share") + _block(VALUES, "te_gar_war_share")
+                self.assertRegex(share, rf"(min|value) = var:te_gar_r_{why}")
                 self.assertIn(f"WHY = {why} ", _block(EFFECTS, "te_gar_fade_all"))
                 self.assertIn(f"remove_variable = te_gar_r_{why}\n", _block(EFFECTS, "te_gar_drop"))
                 self.assertIn(f"te_gar_shown_{why}'", _text("te_gar_row_tt"))
@@ -88,7 +92,7 @@ class OrderTests(unittest.TestCase):
         """Owner, 2026-12-28. A year of supplies at base prices against a level's points at
         £1,700, the dearest seen in the second test game."""
         base = {"small_arms": 60, "grain": 20, "clothes": 30}
-        goods = re.findall(r"goods_input_(\w+)_add = (\d+)", _read("common/production_methods/te_garrison_pms.txt"))
+        goods = re.findall(r"goods_input_(\w+)_add = (\d+)", _block(PMS, "pm_garrison"))
         year = 52 * sum(base[good] * int(n) for good, n in goods)
         self.assertGreater(year, 1.5 * _value("te_gar_build_points") * 1700)
         self.assertIn("required_construction = te_gar_build_points",
@@ -99,11 +103,40 @@ class OrderTests(unittest.TestCase):
         What it may let go for its debts must be past what the order buys on credit."""
         building = _block(_read("common/buildings/05_zz_te_garrison.txt"), "building_garrison")
         gate = building[building.index("can_downsize"):building.index("ai_value")]
-        for part in ("is_player = yes", "te_gar_cannot_afford = yes", "te_gar_counted = no"):
+        for part in ("is_player = yes", "te_gar_cannot_afford = yes", "te_gar_counted = no", "te_ins_mp_built"):
             self.assertIn(part, gate)
         shed = float(re.search(r"scaled_debt >= ([\d.]+)", _block(TRIGGERS, "te_gar_cannot_afford")).group(1))
         buys = float(re.search(r"scaled_debt < ([\d.]+)", _block(TRIGGERS, "te_gar_can_pay")).group(1))
         self.assertGreater(shed, buys)
+
+    def test_equipment_is_the_newest_infantry_s(self):
+        """Owner, 2026-12-28: one unit's goods, unmobilized. Food and clothes stay, and each method gives way to the next."""
+        ours = _read("common/combat_unit_types/extra_combat_units.txt")
+        vanilla = json.loads((ROOT / "vanilla_parsed/common/combat_unit_types.json").read_text(encoding="utf-8"))
+        chain = ("line_infantry", "skirmish_infantry", "trench_infantry", "squad_infantry", "mechanized_infantry",
+                 "armored_infantry", "robotic_soldiers")
+        names = ["pm_garrison"] + ["pm_garrison_" + c.split("_")[0] for c in chain]
+        self.assertEqual(re.findall(r"^(pm_\w+) = \{", PMS, re.M), names)
+        group = _read("common/production_method_groups/te_garrison_pmgs.txt")
+        self.assertEqual(re.findall(r"^\t\t(pm_\w+)$", group, re.M), names)
+        food = {"grain": 12.0, "clothes": 5.0}
+        self.assertEqual(self._goods(_block(PMS, "pm_garrison")), food)
+        for here, nxt in zip(names, names[1:]):
+            self.assertIn(f"replacement_if_valid = {nxt}\n", _block(PMS, here))
+        for name, unit in zip(names[1:], chain):
+            with self.subTest(method=name):
+                key = f"combat_unit_type_{unit}"
+                want = collections.Counter(self._goods(_block(ours, ("INJECT:" if key in vanilla else "") + key)))
+                body = vanilla.get(key, ["=", {}])[1]
+                for field, (_, n) in body.get("upkeep_modifier", ["=", {}])[1].items():
+                    want[field[len("goods_input_"):-len("_add")]] += float(n)
+                have = self._goods(_block(PMS, name))
+                self.assertEqual({k: v for k, v in have.items() if k not in food}, dict(want))
+                self.assertEqual({k: have[k] for k in food}, food)
+
+    @staticmethod
+    def _goods(text):
+        return {k: float(n) for k, n in re.findall(r"goods_input_(\w+)_add = (-?[\d.]+)", text)}
 
     def test_the_most_is_the_ladder_s_last_rung(self):
         ladder = _read("common/scripted_effects/build_effects.txt")
@@ -130,7 +163,7 @@ class RebellionTests(unittest.TestCase):
 class TextTests(unittest.TestCase):
     def test_figures(self):
         staff = sum(int(n) for n in re.findall(r"building_employment_\w+_add = (\d+)",
-                                               _read("common/production_methods/te_garrison_pms.txt")))
+                                               _block(PMS, "pm_garrison")))
         self.assertEqual(staff, _value("te_gar_per_level"))
         self.assertIn(f"holds #v {staff:,}#! soldiers", _text("building_garrison_desc"))
         concept = _text("concept_te_reb_garrison_desc")

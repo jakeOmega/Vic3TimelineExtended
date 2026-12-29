@@ -3,7 +3,7 @@
 # proposal. Scope: state unless it says otherwise.
 # ============================================================================
 
-# pm_garrison's soldiers and officers.
+# Every method's soldiers and officers (te_garrison_pms.txt).
 te_gar_per_level = 1000
 # A full garrison: 10 for every 1,000 unwilling people.
 te_gar_full = 0.01
@@ -44,13 +44,24 @@ te_gar_share = {
 	value = te_gar_live_share
 	if = {
 		limit = { has_variable = te_gar_r_war }
-		min = var:te_gar_r_war
+		min = te_gar_war_share
 	}
 	if = {
 		limit = { has_variable = te_gar_r_rose }
 		min = var:te_gar_r_rose
 	}
-	max = 1
+	max = te_gar_share_most
+}
+# Land taken in a war is harder to hold the more its people resisted (te_resistance_values.txt): half at
+# Resistance 0, all of it at 100, and up to a quarter more for the rifles they kept. Without
+# Resistance, all of it.
+te_gar_share_most = 1.25
+te_gar_war_share = {
+	value = var:te_gar_r_war
+	if = {
+		limit = { te_proxy_war_on = yes }
+		multiply = te_ins_st_hold_mult
+	}
 }
 # In soldiers. The month writes te_gar_people and te_gar_need.
 te_gar_need_soldiers = {
@@ -118,7 +129,7 @@ te_gar_adds = {
 	min = 0
 }
 # A level's construction: little, since the cost of holding land is its upkeep (pm_garrison).
-te_gar_build_points = 10
+te_gar_build_points = 7
 # Scope: country. A level's price, its construction at the market's price of a point.
 te_gar_level_price = {
 	value = te_construction_market_price
@@ -140,13 +151,28 @@ te_gar_adds_reserve = {
 # it. What is missing counts for less as the need fades. Where nobody asked, a garrison
 # still guards: -1 at two for every 1,000 people.
 te_gar_ahead = 0.002
-te_gar_cover = {
+te_gar_cover_own = {
 	value = te_gar_soldiers
 	divide = {
 		value = te_gar_need_soldiers
 		min = 1
 	}
 	max = 1
+}
+te_gar_cover = {
+	value = te_gar_cover_own
+	# after a war its military police stand in for what is missing (te_ins_mp_after)
+	if = {
+		limit = {
+			owner ?= { has_variable = te_gar_lent }
+		}
+		add = {
+			value = 1
+			subtract = te_gar_cover_own
+			multiply = owner.var:te_gar_lent
+		}
+		max = 1
+	}
 }
 te_gar_risk = {
 	value = 0
@@ -275,7 +301,7 @@ te_gar_shown_war = {
 	value = 0
 	if = {
 		limit = { has_variable = te_gar_r_war }
-		add = var:te_gar_r_war
+		add = te_gar_war_share
 	}
 }
 te_gar_shown_rose = {

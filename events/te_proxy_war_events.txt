@@ -40,6 +40,19 @@ te_px.11 = {
 	}
 }
 
+# Hidden: a posture was chosen; what it costs is counted afresh (te_ins_take_posture).
+te_px.12 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_ins_is_occupier = yes }
+			te_ins_refresh_occupier = yes
+		}
+	}
+}
+
 # Whose War Is It?: a great power chooses a side in another country's civil war.
 te_px.1 = {
 	type = country_event

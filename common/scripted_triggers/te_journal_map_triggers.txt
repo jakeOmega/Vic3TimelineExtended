@@ -655,24 +655,22 @@ te_jmap_ct_org_struck = {
 	}
 }
 
-# Resistance (115, and je_te_resistance's and je_te_occupation's own pages, 2026-12-25): the state's country is occupied and
-# keeps a Resistance (te_ins_level, until te_ins_end). State scope.
+# Resistance (115, and je_te_resistance's and je_te_occupation's own pages, 2026-12-25; by state since 2026-12-29): an
+# enemy holds the state, and its country keeps a Resistance (te_ins_level, until te_ins_end). State scope.
 te_jmap_ins_here = {
 	te_proxy_war_on = yes
+	te_ins_occupied_here = yes
 	owner ?= { has_variable = te_ins_level }
 }
-# The occupier its Resistance counts against is on record (te_ins_occupier).
+# Who holds it is on record (te_ins_s_by).
 te_jmap_ins_occupier_known = {
-	owner ?= { exists = var:te_ins_occupier }
+	te_ins_occupied_here = yes
 }
-# Another country sends its country arms by the Send Arms pact, which is public (te_px_backers, counted afresh with every
-# backer that comes or goes: te_px_refresh_client).
+# Foreign arms have reached it (te_ins_s_arms: they land on the coast and the senders' borders and spread inland).
 te_jmap_ins_armed = {
 	te_proxy_war_on = yes
-	owner ?= {
-		has_variable = te_px_backers
-		var:te_px_backers > 0
-	}
+	te_ins_st_arms >= 1
+	owner ?= { has_variable = te_ins_level }
 }
 
 # Bomber Range (116, 2026-12-28): what te_jmap_store_bomber_range left on the state. State scope. A raid from the viewer's

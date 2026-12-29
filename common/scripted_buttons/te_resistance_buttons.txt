@@ -1,12 +1,12 @@
-﻿# Resistance (docs/systems/mod_systems/proxy_war.md). The AI presses these too.
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md). The AI presses these too, but for the last.
 
-# The occupier's three postures, side by side so their tooltips can be compared. The one in
+# The occupier's five postures, side by side so their tooltips can be compared. The one in
 # force is drawn pressed. One that only its law sets can still be chosen, which keeps it in
 # later wars.
 
-te_ins_garrison_button = {
-	name = "TE_INS_GARRISON_BUTTON"
-	desc = "TE_INS_GARRISON_BUTTON_DESC"
+te_ins_front_button = {
+	name = "TE_INS_FRONT_BUTTON"
+	desc = "TE_INS_FRONT_BUTTON_DESC"
 
 	visible = {
 		te_ins_is_occupier = yes
@@ -19,10 +19,10 @@ te_ins_garrison_button = {
 
 	ai_chance = {
 		value = 0
-		# Pacification it can no longer pay for.
+		# Relief it can no longer pay for.
 		if = {
 			limit = {
-				te_ins_pacifies = yes
+				te_ins_reach_act1 > 0
 				OR = {
 					in_default = yes
 					gold_reserves <= 0
@@ -44,7 +44,7 @@ te_ins_garrison_button = {
 	}
 
 	effect = {
-		te_ins_posture_tooltip = { POSTURE = 0 NAME = garrison }
+		te_ins_posture_tooltip = { POSTURE = 0 NAME = front }
 		hidden_effect = { te_ins_take_posture = { POSTURE = 0 } }
 	}
 }
@@ -66,11 +66,10 @@ te_ins_pacification_button = {
 		value = 0
 		if = {
 			limit = {
-				te_ins_pacifies = no
 				te_ins_ai_cruel = no
-				gold_reserves > te_ins_ai_reserve
-				net_fixed_income > 0
-				authority >= 100
+				gold_reserves > te_ins_ai_reserve_all
+				net_fixed_income > te_ins_pay_all
+				authority >= te_ins_authority_all
 			}
 			add = 40
 		}
@@ -110,8 +109,8 @@ te_ins_reprisals_button = {
 		value = 0
 		if = {
 			limit = {
-				te_ins_takes_reprisals = no
 				te_ins_ai_cruel = yes
+				infamy < 75
 			}
 			add = 60
 		}
@@ -131,5 +130,137 @@ te_ins_reprisals_button = {
 	effect = {
 		te_ins_posture_tooltip = { POSTURE = 2 NAME = reprisals }
 		hidden_effect = { te_ins_take_posture = { POSTURE = 2 } }
+	}
+}
+
+te_ins_harsh_button = {
+	name = "TE_INS_HARSH_BUTTON"
+	desc = "TE_INS_HARSH_BUTTON_DESC"
+
+	visible = {
+		te_ins_is_occupier = yes
+		has_variable = te_ins_worst_in
+	}
+
+	selected = {
+		te_ins_posture_now = 3
+	}
+
+	ai_chance = {
+		value = 0
+		# an authoritarian government that isn't losing
+		if = {
+			limit = {
+				te_ins_ai_cruel = no
+				country_is_authoritarian = yes
+				te_ins_w_level >= 40
+				infamy < 75
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ins_posture_new_tt
+			NOT = { var:te_ins_posture ?= 3 }
+		}
+		custom_tooltip = {
+			text = te_ins_posture_lock_tt
+			NOT = { has_variable = te_ins_posture_lock }
+		}
+	}
+
+	effect = {
+		te_ins_posture_tooltip = { POSTURE = 3 NAME = harsh }
+		hidden_effect = { te_ins_take_posture = { POSTURE = 3 } }
+	}
+}
+
+te_ins_neglected_button = {
+	name = "TE_INS_NEGLECTED_BUTTON"
+	desc = "TE_INS_NEGLECTED_BUTTON_DESC"
+
+	visible = {
+		te_ins_is_occupier = yes
+		has_variable = te_ins_worst_in
+	}
+
+	selected = {
+		te_ins_posture_now = 4
+	}
+
+	ai_chance = {
+		value = 0
+		# what it can pay for, when Pacification everywhere is too dear
+		if = {
+			limit = {
+				te_ins_ai_cruel = no
+				te_ins_pay_neglected > 0
+				gold_reserves > te_ins_ai_reserve_neglected
+				net_fixed_income > te_ins_pay_neglected
+				OR = {
+					gold_reserves <= te_ins_ai_reserve_all
+					authority < te_ins_authority_all
+				}
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ins_posture_new_tt
+			NOT = { var:te_ins_posture ?= 4 }
+		}
+		custom_tooltip = {
+			text = te_ins_posture_lock_tt
+			NOT = { has_variable = te_ins_posture_lock }
+		}
+	}
+
+	effect = {
+		te_ins_posture_tooltip = { POSTURE = 4 NAME = neglected }
+		hidden_effect = { te_ins_take_posture = { POSTURE = 4 } }
+	}
+}
+
+# Raise military police: garrisons in quiet states of ours, for service in occupied land. Off until
+# pressed; the AI's month decides for itself (te_ins_occupier_month).
+te_ins_police_button = {
+	name = "TE_INS_POLICE_BUTTON"
+	desc = "TE_INS_POLICE_BUTTON_DESC"
+
+	visible = {
+		te_ins_is_occupier = yes
+		te_gar_on = yes
+	}
+
+	selected = {
+		has_variable = te_ins_mp_order
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		if = {
+			limit = { has_variable = te_ins_mp_order }
+			custom_tooltip = {
+				text = te_ins_police_stop_tt
+				remove_variable = te_ins_mp_order
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_ins_police_start_tt
+				set_variable = te_ins_mp_order
+			}
+		}
 	}
 }

@@ -25,12 +25,16 @@ building_garrison = {
 
 	# Without this the AI sheds garrisons to save money and the order buys them again: Britain's
 	# seven levels went twice in two months (2026-12-28). The player may always take one down.
+	# The scope is the state (the engine refused a `state` link here, 2026-12-28).
 	can_downsize = {
 		hidden_trigger = {
 			OR = {
 				owner = { is_player = yes }
 				owner = { te_gar_cannot_afford = yes }
-				state = { te_gar_counted = no }
+				AND = {
+					te_gar_counted = no
+					NOT = { has_variable = te_ins_mp_built }
+				}
 			}
 		}
 	}

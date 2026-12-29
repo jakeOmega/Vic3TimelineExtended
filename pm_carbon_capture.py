@@ -68,6 +68,7 @@ EXCLUDED_GROUPS = {
     # A plantation's harvesters, as a farm's: its sugar mill keeps its capture group.
     **dict.fromkeys(("pmg_harvesting_process_plantation", "pmg_harvesting_process_building_rubber_plantation"),
                     "Dispersed agricultural machinery."),
+    "pmg_base_building_garrison": "The soldiers' vehicles.",
 }
 EXCLUDED_METHODS = dict.fromkeys(("pm_houseware_plastics", "pm_injection_molding", "pm_blow_molding",
                                 "pm_massed_produced_plastics"),

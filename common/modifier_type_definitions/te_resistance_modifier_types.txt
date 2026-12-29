@@ -1,0 +1,8 @@
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md): points on where a state's Resistance heads while
+# an enemy holds it (te_ins_st_decree). From Arm Guerrillas.
+state_te_resistance_add = {
+	color = good
+	percent = no
+	decimals = 0
+	script_only = yes
+}

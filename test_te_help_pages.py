@@ -134,6 +134,8 @@ PAGES = [
     Page("political_violence", "te_ct_how_header", (), (), ("je_te_political_violence",)),
     # the entry is its only panel (rebellions.md)
     Page("rebellions", "te_reb_how_header", (), (), ("je_te_rebellions",)),
+    # likewise, one page for its two entries (proxy_war.md)
+    Page("resistance", "te_ins_how_header", (), (), ("je_te_resistance", "je_te_occupation")),
     # likewise (air_war.md)
     Page("air_war", "te_aw_how_header", (), (), ("je_te_air_war",)),
 ]
@@ -141,7 +143,7 @@ PAGES = [
 # The pages of systems with no Timeline Extended window tab of their own: a vanilla
 # panel's section hosts the "?" (Page.headers), or the system's journal entry does
 # (Page.entries; Political Violence's card on the National Politics tab has one too).
-NO_TAB = {"air_war", "construction_market", "political_violence", "rebellions"}
+NO_TAB = {"air_war", "construction_market", "political_violence", "rebellions", "resistance"}
 
 # Each section that hosts a "?" in its header, and the gate it shows under: the
 # "?" shows only where the section does. The construction market's section
@@ -293,6 +295,14 @@ TOPICS = {
         "te_reb_how_sub_rise", "te_reb_how_rise", "te_reb_how_sub_ground", "te_reb_how_ground",
         "te_reb_how_sub_answers", "te_reb_how_answers", "te_reb_how_sub_end", "te_reb_how_end",
         "concept_te_reb_garrison", "te_reb_how_garrisons",
+    ],
+    "resistance": [
+        "te_ins_how_sub_states", "te_ins_how_states",
+        "te_ins_how_sub_arms", "te_ins_how_arms",
+        "te_ins_how_sub_costs", "te_ins_how_costs",
+        "te_ins_how_sub_postures", "te_ins_how_postures",
+        "te_ins_how_sub_police", "te_ins_how_police",
+        "te_ins_how_sub_after", "te_ins_how_after",
     ],
     "air_war": [
         "te_aw_how_sub_wings", "te_aw_how_wings", "te_aw_how_sub_raids", "te_aw_how_raids",
