@@ -118,3 +118,24 @@ te_aw.3 = {
 		te_aw_forecast_again = yes
 	}
 }
+
+# Hidden: the day after a war began or ended somewhere, to every player
+# (te_air_war_on_actions.txt).
+te_aw.4 = {
+	type = country_event
+	hidden = yes
+
+	# Asked here, not in a trigger: at war's start it would fail on the day it is queued.
+	immediate = {
+		if = {
+			limit = {
+				te_aw_runs = yes
+				OR = {
+					is_at_war = yes
+					has_variable = te_aw_war
+				}
+			}
+			te_aw_war_changed = yes
+		}
+	}
+}

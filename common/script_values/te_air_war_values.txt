@@ -856,7 +856,10 @@ te_aw_p_raiders = {
 		value = var:te_aw_p_raid
 	}
 	else_if = {
-		limit = { has_variable = te_aw_threat_by }
+		limit = {
+			save_temporary_scope_as = te_aw_threatened
+			var:te_aw_threat_by ?= { has_war_with = scope:te_aw_threatened }
+		}
 		value = var:te_aw_threat_by.te_aw_sent_now
 	}
 }
