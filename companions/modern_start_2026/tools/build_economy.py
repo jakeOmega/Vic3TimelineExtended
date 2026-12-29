@@ -1420,13 +1420,25 @@ def unions() -> dict[str, float]:
     return {r["tag"]: UNIONS * (2 if r["influential"] == "yes" else 1) for r in build_map.read_table(DATA / "unions.csv")}
 
 
+# What the main mod's Renewable Investment adds where it is in force (renewable_investment_modifier)
+CLIMATE_POLICY = {"building_renewable_energy_plant": 0.2, "building_power_plant": -0.1}
+
+
+@cache
+def climate_policy() -> set[str]:
+    """The countries that open with Renewable Investment."""
+    return {r["tag"] for r in build_map.read_table(DATA / "systems" / "renewable_policies.csv")}
+
+
 @cache
 def extra(tag: str, building: str) -> float:
-    """What a country's technology and its trade unions add to a building's output and inputs. Without these the seventh
-    test game's power plants made half as much again as planned, and most factories a fifth more."""
+    """What a country's technology, its climate policy and its trade unions add to a building's output and inputs. Without these
+    the seventh test game's power plants made half as much again as planned, and most factories a fifth more."""
     known = build_nations.nation_techs(build_services.nations()[tag])
     kinds = [building, *(f"building_group_{g}" for g in groups_of(building))]
     found = sum(n for kind in kinds for tech, n in growth(f"{kind}_throughput_add").items() if tech in known)
+    if tag in climate_policy():
+        found += CLIMATE_POLICY.get(building, 0.0)
     return found + (unions().get(tag, 0.0) if "bg_manufacturing" in groups_of(building) else 0.0)
 
 

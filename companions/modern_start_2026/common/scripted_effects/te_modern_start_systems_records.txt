@@ -700,6 +700,43 @@ te_modern_start_country_marks = {
 		}
 		set_variable = { name = gw_carbon_tax_policy value = yes }
 	}
+	every_country = {
+		limit = {
+			OR = {
+				c:AST ?= this
+				c:AUS ?= this
+				c:BEL ?= this
+				c:BHT ?= this
+				c:CAN ?= this
+				c:CHI ?= this
+				c:CLM ?= this
+				c:CZE ?= this
+				c:DEN ?= this
+				c:FRA ?= this
+				c:GBR ?= this
+				c:GER ?= this
+				c:GRE ?= this
+				c:IRE ?= this
+				c:ITA ?= this
+				c:JAP ?= this
+				c:MLT ?= this
+				c:MLY ?= this
+				c:NET ?= this
+				c:POL ?= this
+				c:ROM ?= this
+				c:RUS ?= this
+				c:SER ?= this
+				c:SIA ?= this
+				c:SKO ?= this
+				c:SWI ?= this
+				c:TUR ?= this
+				c:TWN ?= this
+				c:UKR ?= this
+				c:USA ?= this
+			}
+		}
+		set_variable = { name = gw_renewable_investment_policy value = yes }
+	}
 }
 
 # No scope: names the landlocked countries that still can't reach the world market

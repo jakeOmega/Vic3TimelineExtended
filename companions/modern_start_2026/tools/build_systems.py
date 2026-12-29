@@ -1,5 +1,5 @@
 """Write the 2026 start's script for the tables in data/systems/: who belongs to the UN and its conventions, which countries
-carry a main-mod mark, and how much better than now people expect to live where incomes have fallen. transit.csv
+carry a main-mod mark or pay for wind and solar power, and how much better than now people expect to live where incomes have fallen. transit.csv
 says whose ports landlocked countries trade through, and organizations.csv who sits in NATO and the like. docs/systems_method.md has the rules and sources.
 
 Usage, from anywhere in the repository:
@@ -57,7 +57,8 @@ def conventions() -> dict[str, tuple[str, set[str]]]:
 
 def marks() -> dict[str, set[str]]:
     """{main-mod variable: the countries that open with it}."""
-    return {row["variable"]: set(row["countries"].split()) for row in build_map.read_table(TABLES / "country_marks.csv")}
+    found = {row["variable"]: set(row["countries"].split()) for row in build_map.read_table(TABLES / "country_marks.csv")}
+    return found | {"gw_renewable_investment_policy": {row["tag"] for row in build_map.read_table(TABLES / "renewable_policies.csv")}}
 
 
 def problems() -> list[str]:
@@ -71,6 +72,8 @@ def problems() -> list[str]:
                 found.append(f"{row[key]}: no source")
     found += [f"transit: {tag} is no country" for row in transit() for tag in (row["tag"], *row["through"].split()) if tag not in known]
     found += [f"transit: {row['tag']} has no source" for row in transit() if not row["sources"]]
+    found += [f"renewable_policies: {row['tag']} has no source" for row in build_map.read_table(TABLES / "renewable_policies.csv")
+              if not row["sources"]]
     for row in organizations():
         seated = [row["founder"], *row["members"].split()]
         invited = row["may_join"].split()
@@ -81,7 +84,7 @@ def problems() -> list[str]:
             found.append(f"{row['name']}: no such purpose as {row['purpose']}")
         if not row["sources"]:
             found.append(f"{row['name']}: no source")
-    for name in ("un_outsiders", "fallen_incomes"):
+    for name in ("un_outsiders", "fallen_incomes", "renewable_policies"):
         found += [f"{name}: {row['tag']} is no country" for row in build_map.read_table(TABLES / f"{name}.csv")
                   if row["tag"] not in known]
     return found

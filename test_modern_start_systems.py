@@ -62,6 +62,19 @@ class ModernStartSystemsTest(unittest.TestCase):
         for name in marks:
             self.assertRegex(script, rf"\b{name}\b", name)
 
+    def test_renewable_policies_are_in_the_economy_plan(self):
+        """The plan builds fewer wind and solar plants where the policy makes each give more, by the main mod's own figures."""
+        rows = list(csv.DictReader((MOD / "data/systems/renewable_policies.csv").open(encoding="utf-8")))
+        self.assertEqual(len(rows), len({r["tag"] for r in rows}))
+        for r in rows:
+            self.assertTrue(r["scheme"] and r["sources"].startswith("https://"), r["tag"])
+        marked = block(self.records, "te_modern_start_country_marks").split("set_variable = { name = gw_renewable_investment_policy")[0]
+        self.assertEqual({r["tag"] for r in rows}, set(re.findall(r"c:(\w+)", marked.rsplit("limit = {", 1)[1])))
+        modifier = block(read(REPO / "common/static_modifiers/extra_modifiers.txt"), "renewable_investment_modifier")
+        theirs = {b: float(x) for b, x in re.findall(r"^\s*(building_(?!group_)\w+)_throughput_add = (-?[\d.]+)", modifier, re.M)}
+        ours = re.search(r"^CLIMATE_POLICY = {(.*)}", read(MOD / "tools/build_economy.py"), re.M)[1]
+        self.assertEqual(theirs, {b: float(x) for b, x in re.findall(r'"(\w+)": (-?[\d.]+)', ours)})
+
     def test_first_year_emissions_are_what_the_ai_reads(self):
         counted = block(self.effects, "te_modern_start_count_emissions")
         self.assertIn("gw_snapshot_country_emissions_effect = yes", counted)

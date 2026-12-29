@@ -94,7 +94,7 @@ countries, since the Congo is too poor in the plan to run more mines.
     inventions runs in 2026 too. It is closed now, with seven pools of old national stories, as the 1946 start does
     (`zz_te_modern_start_on_actions.txt`).
   - **Climate policy.** 31 more countries took up the main mod's renewable investment between February and July, America, Germany, Britain and France
-    among them, and their wind and solar plants made a fifth more. Many such policies are older than 2026, so they belong in the start. Not done.
+    among them, and their wind and solar plants made a fifth more. Many such policies are older than 2026, so 30 countries now open with it (`docs/systems_method.md`).
   The AI also looks for new methods less often still (0.003). The war with Russia from August shows little: from July to December Russia's output
   stood still and that of the NATO members without America grew 9%, much like China's.
 - **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1.

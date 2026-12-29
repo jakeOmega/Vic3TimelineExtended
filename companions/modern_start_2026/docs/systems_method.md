@@ -33,7 +33,17 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 - **Adaptation:** countries are built for 0.95 °C. The main mod closes a twentieth of the gap a year; run over the two series
   from 1901, that gives 0.91 and 0.98. The gap of 0.45 costs about 2% of throughput and 7% of farm output, which fades only
   if warming slows.
-- **Carbon pricing:** in force in the EU, Iceland, Norway, Switzerland and Britain [3]. Other policies are left to the AI.
+- **Carbon pricing:** in force in the EU, Iceland, Norway, Switzerland and Britain [3].
+- **Support for wind and solar:** the main mod's Renewable Investment is in force in the 30 countries of `renewable_policies.csv`, whose
+  governments were still offering new plants a guaranteed price, a premium, a grant or a tax credit at the end of 2025. Each has a source.
+  It costs 0.5% of GDP a year whatever the country really spends, since the main mod knows one size. The economy plan has 15%
+  fewer wind and solar plants there for the fifth more each makes, and more plants that burn fuel for the tenth less.
+  - *Closed to new plants or only planned:* Sweden, Brazil (its discount ended for new plants in November 2025), Estonia,
+    Lithuania at sea, Vietnam.
+  - *No clear source either way:* Spain, Portugal, Finland, Norway, Hungary, Croatia, Slovenia, Albania, Kazakhstan, Israel, Chile, Mexico, Argentina.
+  - *The state buys power at the price it is offered:* South Africa, Egypt, Morocco, Saudi Arabia. That isn't clearly support.
+  - *Lacks the technology the policy asks for:* the Philippines, which had auctions in 2025.
+- **Other policies** are left to the AI.
 - **First-year emissions:** counted on February 1, March 1 and April 1, 2026 for every country and the world. The main
   mod takes each country's on its own day of the year and the world's only in January, so the AI had no shares to weigh a carbon capture law by until
   2027. Every country counts as a negligible emitter without them (10 points off its score). In the fourth test
