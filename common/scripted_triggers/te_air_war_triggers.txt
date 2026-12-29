@@ -64,11 +64,14 @@ te_aw_aims_at = {
 	te_aw_share_$KIND$ > 0
 }
 
-# Scope: country. It raids $WHOM$ this month.
+# Scope: country. It raids $WHOM$ this month, with all its bombers or with its spare wings.
 te_aw_bombs = {
 	te_aw_is_bombing = yes
 	te_aw_bomber_wings > 0.05
-	var:te_aw_enemy ?= $WHOM$
+	OR = {
+		var:te_aw_enemy ?= $WHOM$
+		var:te_aw_second ?= $WHOM$
+	}
 }
 
 # Scope: country. It bombs the best enemy each month, not one the player chose.

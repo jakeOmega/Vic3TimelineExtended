@@ -87,7 +87,16 @@ A country's wars are one air war: one entry, one pool of wings, one enemy bombed
 bomb a country in a month are one force against its defense, whichever war they come from (owner, 2026-12-29):
 `te_aw_with` is the strength of the others, and it raises the share that gets through and lowers the losses. Each raider
 costs the interceptors the part its own bombers make up. Dividing the wings among enemies was left out: it would weaken
-each raid.
+each raid, and Auto's turns do better than an even split against any real defense.
+
+**Spare wings** go on to a second enemy in the same month (owner, 2026-12-29). They are what a mission has left after its
+three rounds (`te_aw_over_1` to `_3`), less the first raid's losses, and `te_aw_pick_second` sends them where they would
+hurt most (`te_aw_second`), with Auto off too: a wing or more, and only where half would get through
+(`te_aw_second_through_min`). They have helped the first raid get through. The second is a raid of their own strength, with
+its own losses and helpers, but without the 2% they already paid. While it is worked out `te_aw_on_second` stands, and
+`te_aw_sent_now` and `te_aw_sent_1` to `_3` count the spare wings alone, so both raids run the same script. It matters
+where a force outgrows an enemy: 100 wings against a country of 60 million with 25 interceptor wings leave about 30 a month
+with nothing to hit once it is worn down, and in the model a small second enemy then goes from untouched to about 95%.
 
 A player's **Auto** (on by default; `te_aw_manual` when off) and every AI country aim each month at the enemy whom one
 raid would hurt most with the present missions (`te_aw_pick_best`), and change only for one better by a quarter. Each mission's part of
@@ -202,7 +211,7 @@ whom we bomb, the missions on one bar, who bombs us, civilians killed and wings 
 that ends with its war clears nothing (`te_aw_end` runs from it only when the rule goes off).
 
 From the top: four figures (Air Wings, Effectiveness, Air Defense,
-Supplied), Orders (the target, the missions, a table of 25 points either way, the doctrine), Next Raid (only while we bomb, mission by mission, six states each), Our Wings, Raids on Us, This War and Air Bases. A country with no base
+Supplied), Orders (the target, the missions, a table of 25 points either way, the doctrine), Next Raid (only while we bomb, mission by mission, six states each and three more of a second enemy, under its flag), Our Wings, Raids on Us, This War and Air Bases. A country with no base
 sees its dead of the raids and how to get a first wing. The buttons and what they set are live. Whatever has to walk
 states, such as the levels, the Military Bases or the enemy's defense, is stored at the month (`te_aw_p_*`), and the next
 raid is worked out again after each new order by the hidden `te_aw.3`, and the day after a war begins or ends (`te_aw_war_news`,

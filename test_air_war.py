@@ -24,7 +24,7 @@ WAR_SUPPORT = _read("common/script_values/zz_te_war_support_injections.txt")
 LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
 DAMAGE = {"te_aw_ind", "te_aw_rail", "te_aw_city"}
 # Timed, so they go by themselves.
-STATE_VARS = DAMAGE | {"te_aw_rng", "te_aw_seen", "te_aw_nm", "te_aw_nf"}
+STATE_VARS = DAMAGE | {"te_aw_rng", "te_aw_seen", "te_aw_nm", "te_aw_nf", "te_aw_ns"}
 MISSION_STATE_VARS = ("te_aw_nw", "te_aw_nb", "te_aw_nd")
 MISSIONS = {1: "industry", 2: "rail", 3: "cities"}
 # From before missions (2026-12-29): read once in an old save, and cleared.
@@ -367,7 +367,7 @@ class OneForceTests(unittest.TestCase):
         for column in ("lo", "mid", "hi"):
             self.assertEqual(_block(VALUES, f"te_aw_p_through_{column}").count("add = te_aw_with_now"), 2)
             self.assertIn("add = te_aw_with_now", _block(VALUES, f"te_aw_p_lost_{column}"))
-        for effect in ("te_aw_raid", "te_aw_forecast", "te_aw_pick_best"):
+        for effect in ("te_aw_raid_enemy", "te_aw_forecast_enemy", "te_aw_score_enemies"):
             body = _block(EFFECTS, effect)
             self.assertLess(body.index("te_aw_note_with = yes"), body.index("name = te_aw_plan"))
 
@@ -387,6 +387,64 @@ class OneForceTests(unittest.TestCase):
         self.assertIn("te_aw_is_auto = yes", _block(EFFECTS, "te_aw_find_enemies"))
         self.assertIn("te_aw_is_auto = yes", _block(EFFECTS, "te_aw_forecast_again"))
         self.assertIn(f"better by #v {_value('te_aw_score_keep') - 1:.0%}#!", _text("te_aw_auto_on_tt"))
+
+
+class SpareWingsTests(unittest.TestCase):
+    """Wings with nothing left to hit go on to a second enemy in the same month (owner, 2026-12-29)."""
+
+    def test_the_second_raid_counts_the_spare_wings_alone(self):
+        for value, over in (("te_aw_sent_now", "te_aw_over_now"), *((f"te_aw_sent_{k}", f"te_aw_over_{k}_now") for k in MISSIONS)):
+            self.assertRegex(_block(VALUES, value), rf"has_variable = te_aw_on_second \}}\s+value = {over}")
+        self.assertIn("value = te_aw_sent_now", _block(EFFECTS, "te_aw_air_battle").split("name = te_aw_down")[1])
+
+    def test_the_flag_never_outlives_the_second_raid(self):
+        """While it stands, every reader takes the spare wings for the whole force."""
+        for effect in ("te_aw_raid", "te_aw_forecast", "te_aw_pick_second"):
+            body = _block(EFFECTS, effect)
+            self.assertEqual(body.count("set_variable = te_aw_on_second"), 1)
+            self.assertEqual(body.count("remove_variable = te_aw_on_second"), 1)
+            self.assertLess(body.index("set_variable = te_aw_on_second"), body.index("remove_variable = te_aw_on_second"))
+
+    def test_the_first_enemy_gets_its_place_back(self):
+        """te_aw.2 names it, and the panel's table reads its raiders."""
+        for effect in ("te_aw_raid", "te_aw_forecast"):
+            body = _block(EFFECTS, effect)
+            self.assertLess(body.index("remove_variable = te_aw_on_second"),
+                            body.index("var:te_aw_enemy = { save_scope_as = te_aw_e }"))
+        self.assertIn("name = te_aw_with value = local_var:te_aw_first_with", _block(EFFECTS, "te_aw_forecast"))
+
+    def test_the_raided_count_a_spare_raid_as_what_it_is(self):
+        self.assertIn("var:te_aw_second ?= $WHOM$", _block(TRIGGERS, "te_aw_bombs"))
+        for value in ("te_aw_with_us", "te_aw_p_raid_measure", "te_aw_raid_on_us"):
+            self.assertIn("value = te_aw_over_now", _block(VALUES, value))
+
+    def test_the_text_says_when_they_go(self):
+        least = _value("te_aw_second_through_min")
+        self.assertIn(f"at least #v {least:.0%}#! of them", _text("te_aw_second_tt"))
+        self.assertEqual(least, 0.5)
+        self.assertIn("at least half of them", _text("te_aw_how_raids"))
+
+    def test_a_small_second_enemy_is_raided_too(self):
+        """100 wings against 60 million people and 25 points of defense leave enough for a country of 7.5 million."""
+        def raid(sent, defense, damage, pops):
+            through, left = sent / (sent + defense), sent
+            for _ in range(3):
+                for i in sorted(range(len(pops)), key=lambda i: -(1 - damage[i]) * pops[i]):
+                    need = max(1, pops[i])
+                    if left > 0.01 and through - damage[i] > _value("te_aw_room_min"):
+                        use = min(left, need)
+                        left -= use
+                        damage[i] += min(through - damage[i], _value("te_aw_hit_full") * through * use / need)
+            return left
+        big, small = [0.0] * len(RaidModel.BIG), [0.0] * len(RaidModel.SMALL)
+        rate = _value("te_aw_loss_floor") + _value("te_aw_loss_ratio") * 25 / 100
+        for _ in range(24):
+            spare = raid(100, 25, big, RaidModel.BIG) * (1 - rate)
+            if spare >= 1 and spare / (spare + 2) >= _value("te_aw_second_through_min"):
+                raid(spare, 2, small, RaidModel.SMALL)
+            big, small = ([d * KEEP_WAR for d in x] for x in (big, small))
+        self.assertGreater(min(big), 0.7)
+        self.assertGreater(min(small), 0.8)
 
 
 class WarNewsTests(unittest.TestCase):
@@ -430,12 +488,12 @@ class MissionTests(unittest.TestCase):
             body = _block(EFFECTS, effect)
             self.assertIn("te_aw_aims_at = { KIND = $KIND$ }", body)
             self.assertIn("name = te_aw_force_left value = scope:te_aw_a.te_aw_sent_$KIND$", body)
-        for effect in ("te_aw_raid", "te_aw_forecast", "te_aw_pick_best"):
+        for effect in ("te_aw_raid_enemy", "te_aw_forecast_enemy", "te_aw_score_enemies"):
             self.assertEqual(re.findall(r"_states = \{ KIND = (\d) \}", _block(EFFECTS, effect)), ["1", "2", "3"])
 
     def test_all_fly_as_one_force(self):
-        """The share that gets through and the losses read every bomber, once a month."""
-        raid = _block(EFFECTS, "te_aw_raid")
+        """The share that gets through and the losses read every bomber, once for each enemy raided."""
+        raid = _block(EFFECTS, "te_aw_raid_enemy")
         self.assertEqual(raid.count("name = te_aw_plan value = te_aw_through_now"), 1)
         self.assertEqual(raid.count("te_aw_air_battle = yes"), 1)
         self.assertIn("value = te_aw_bomber_wings", _block(VALUES, "te_aw_sent_now"))
@@ -558,10 +616,10 @@ class PanelTests(unittest.TestCase):
         for name in ("te_aw_p_next_1", "te_aw_p_next_2", "te_aw_p_next_3", "te_aw_p_hurt"):
             self.assertIn(f"GetList('{name}')", PANEL)
         self.assertEqual(EFFECTS.count("<= te_aw_rows_max"), 1)
-        self.assertEqual(EFFECTS.count("<= te_aw_next_rows_max"), 1)
+        self.assertEqual(EFFECTS.count("local_var:te_aw_rows <= local_var:te_aw_rows_most"), 1)
         self.assertIn("subtract = te_aw_rows_max", _block(VALUES, "te_aw_p_hurt_more"))
         for kind in MISSIONS:
-            self.assertIn("subtract = te_aw_next_rows_max", _block(VALUES, f"te_aw_next_more_{kind}"))
+            self.assertIn(f"variable = te_aw_p_next_{kind}", _block(VALUES, f"te_aw_next_more_{kind}"))
 
 
 class DisarmamentTests(unittest.TestCase):
