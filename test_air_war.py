@@ -109,6 +109,7 @@ class ModifierTests(unittest.TestCase):
 
     def test_the_war_support_line_is_per_war(self):
         before = WAR_SUPPORT[:WAR_SUPPORT.index("WAR_SUPPORT_TE_AW_CITIES_BOMBED")]
+        self.assertIn("variable = te_aw_raiders", before[-500:])
         self.assertIn("is_war_participant = scope:te_aw_ws_bomber", before[-300:])
 
 
@@ -244,6 +245,38 @@ class SeveralWarsTests(unittest.TestCase):
     def test_every_list_marked_is_forgotten(self):
         marked = set(re.findall(r"add_to_temporary_list = (\w+)", EFFECTS))
         self.assertEqual(marked, set(re.findall(r"remove_from_list = (\w+)", _block(EFFECTS, "te_aw_forget_near"))))
+
+
+class OneForceTests(unittest.TestCase):
+    """All who bomb a country in a month are one force against its defense (owner, 2026-12-29)."""
+
+    def test_the_raid_the_losses_and_the_panel_count_everyone(self):
+        for value in ("te_aw_through_now", "te_aw_loss_rate"):
+            self.assertIn("te_aw_all_sent", _block(VALUES, value))
+            self.assertNotIn("te_aw_sent_now", _block(VALUES, value))
+        for column in ("lo", "mid", "hi"):
+            self.assertEqual(_block(VALUES, f"te_aw_p_through_{column}").count("add = te_aw_with_now"), 2)
+            self.assertIn("add = te_aw_with_now", _block(VALUES, f"te_aw_p_lost_{column}"))
+        for effect in ("te_aw_raid", "te_aw_forecast", "te_aw_pick_best"):
+            body = _block(EFFECTS, effect)
+            self.assertLess(body.index("te_aw_note_with = yes"), body.index("name = te_aw_plan"))
+
+    def test_splitting_an_attack_changes_nothing(self):
+        """Five raids of 10 against 40: the damage cap, the bombers and the interceptors lost are one raid of 50's."""
+        defense, floor, ratio = 40, _value("te_aw_loss_floor"), _value("te_aw_loss_ratio")
+
+        def raid(own, everyone):
+            rate = floor + ratio * defense / everyone
+            return own * rate, own * rate * _value("te_aw_duel") * everyone / defense
+        five = [sum(x) for x in zip(*[raid(10, 50)] * 5)]
+        for split, whole in zip(five, raid(50, 50)):
+            self.assertAlmostEqual(split, whole)
+
+    def test_auto(self):
+        self.assertIn("set_variable = te_aw_manual", _block(EFFECTS, "te_aw_next_enemy"))
+        self.assertIn("te_aw_is_auto = yes", _block(EFFECTS, "te_aw_find_enemies"))
+        self.assertIn("te_aw_is_auto = yes", _block(EFFECTS, "te_aw_forecast_again"))
+        self.assertIn(f"better by #v {_value('te_aw_score_keep') - 1:.0%}#!", _text("te_aw_auto_on_tt"))
 
 
 class InfamyTests(unittest.TestCase):

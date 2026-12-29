@@ -78,8 +78,15 @@ effectiveness, fading over it. A raid flies with the bombers there are, not with
 0.8 for each interceptor wing, times effectiveness, and 0.4 for each Military Base level (at most 12), times the
 technology bonus; neighbors on its side add half their interceptors' points (`te_aw_allies`); all times 1.25 with Radar.
 
-A country's wars are one air war: one entry, one pool of wings, one enemy bombed at a time (`te_aw_enemy`). Its
-interceptors meet every attacker in full, whichever war it comes from. Allies help only against a country they fight too
+A country's wars are one air war: one entry, one pool of wings, one enemy bombed at a time (`te_aw_enemy`). All who
+bomb a country in a month are one force against its defense, whichever war they come from (owner, 2026-12-29):
+`te_aw_with` is the strength of the others, and it raises the share that gets through and lowers the losses. Each raider
+costs the interceptors the part its own bombers make up. Dividing the wings among enemies was left out: it would weaken
+each raid.
+
+A player's **Auto** (on by default; `te_aw_manual` when off) and every AI country aim each month at the enemy whom one
+raid would hurt most under the order in force (`te_aw_pick_best`), and change only for one better by a quarter. Next Enemy
+turns Auto off. Allies help only against a country they fight too
 (`te_aw_mark_allies`).
 
 ## Reach
@@ -100,7 +107,7 @@ as old as the month.
 
 ## A Raid
 
-The share that gets through is wings sent ÷ (wings sent + defense). It is also the most damage a state can take, halved by
+The share that gets through is wings sent ÷ (wings sent + defense), with the wings of everyone who bombs the country. It is also the most damage a state can take, halved by
 a Missile Defense System. Bombers fill the best state first (GDP for industry, infrastructure for railways, people for
 cities, each times its reach and what still stands), one wing for each million people and at least one, then go on to the
 next. Wings left over go round again, three times at most. A full raid does 0.3 × the state's limit × reach × technology
@@ -141,7 +148,8 @@ have Radar; the first two and the last 10 Military Base levels.
 Raids on cities (and only those) add 0.39 infamy a month times the share of wings that bomb, under infamy's decay, and a
 UN aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid them.
 
-`te_aw_terror` is the city damage averaged over the bombed country's people. Its war support a beat is that times −3 at
+`te_aw_terror` is the city damage averaged over the bombed country's people. It counts in every war that one of the
+bombers is in (`te_aw_raiders`). Its war support a beat is that times −3 at
 first, fading to −1 over a year. It never helps the bombed country.
 
 ## The AI

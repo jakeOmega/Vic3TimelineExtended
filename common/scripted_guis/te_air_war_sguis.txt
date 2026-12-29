@@ -183,6 +183,32 @@ te_aw_next_enemy_sgui = {
 	}
 }
 
+te_aw_auto_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_in_reach_tt
+			te_aw_can_bomb = yes
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_variable = te_aw_manual }
+			custom_tooltip = te_aw_auto_on_tt
+			hidden_effect = {
+				remove_variable = te_aw_manual
+				trigger_event = { id = te_aw.3 }
+			}
+		}
+		else = {
+			custom_tooltip = te_aw_auto_off_tt
+			hidden_effect = { set_variable = te_aw_manual }
+		}
+	}
+}
+
 te_aw_specialized_sgui = {
 	scope = country
 	is_shown = { always = yes }
