@@ -1196,7 +1196,7 @@ te_aw_row_output = {
 }
 te_aw_row_infra = {
 	value = te_aw_rail_now
-	multiply = 40
+	multiply = 80
 }
 te_aw_row_railway = {
 	value = te_aw_rail_now

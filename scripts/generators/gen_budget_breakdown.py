@@ -135,12 +135,14 @@ OUTSIDE_THE_BUDGET = {
 }
 
 
-# Expense source rows that also carry a government building's weekly operating
+# Expense rows that also carry a government building's weekly operating
 # cost, moved there from Other Civil Buildings. common/script_values/
 # te_budget_values.txt measures it (te_budget_<name>_actual) and caps it at
 # the civil pool left after administration (te_budget_<name>_cost).
 CARVE_OUTS = {
     "space": ("space_program", "Space Program"),
+    # Military's own row, Air Bases (owner, 2026-12-29).
+    "military": ("air_base", "Air Bases"),
 }
 
 
@@ -232,12 +234,13 @@ HOW_TOPICS = (
      "and slave-upkeep total."),
     ("how_sub_civil", "Other Civil Buildings",
      "how_civil", "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space "
-     "Program: its weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of "
-     "Space Race, capped at what the civil total holds after administration. Construction Goods leaves out the "
+     "Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under "
+     "Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total "
+     "holds after administration. Construction Goods leaves out the "
      "Investment Pool Transfer, which funds private construction."),
     ("how_sub_military", "Military",
      "how_military", "Military includes army and navy wages, goods, slave upkeep, warship construction and warship "
-     "maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less "
+     "maintenance, and Air Bases, whose weekly operating deficit is their wages and goods; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less "
      "its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval "
      "fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration "
      "are already in the branch forecast and are not added again. Navy also includes warship construction and "
@@ -260,7 +263,7 @@ for sub_key, sub_text, note_key, note_text in HOW_TOPICS:
 
 LOCALIZATION.update({
     "taxes": "Taxes", "administration_group": "Administration", "army": "Army", "navy": "Navy",
-    "wages": "Wages", "materials": "Materials and Support", "military_adjustment": "Other Military Costs",
+    "wages": "Wages", "materials": "Materials and Support", "military_adjustment": "Other Military Costs", "air_bases": "Air Bases",
     "programmes": "Program Costs", "diplomacy_income": "Diplomatic Income", "diplomacy_expense": "Diplomatic Payments",
     "supply_construction": "Supply Ship Construction", "supply_maintenance": "Supply Ship Maintenance", "port_connections": "Port Connections",
     "expand_tt": "Show or hide the rows inside.",
@@ -301,7 +304,8 @@ ROW_TOOLTIPS = {
     "administration": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
     "wages_army": "The army's wages: its forecast total less its goods.",
     "wages_navy": "The navy's wages: its forecast total less its goods.",
-    "military_adjustment": "The difference between the military total and its army and navy parts, from weekly balances that differ from wage forecasts.",
+    "military_adjustment": "The difference between the military total and its army, navy and air base parts, from weekly balances that differ from wage forecasts.",
+    "air_bases": "The wages and goods of Air Bases, which form and keep the air wings of the strategic air war.",
     "supply_construction": "Building supply ships.",
     "supply_maintenance": "Keeping supply ships at sea.",
     "port_connections": "The upkeep of port connections.",
@@ -367,7 +371,7 @@ def tree(side):
         return (taxes, diplomacy, *(node for key, node in leaves.items() if key not in grouped))
     army = Node("army", "te_budget_chart_army", (Node("army_wages", "te_budget_chart_wages"), Node("army_materials", "te_budget_chart_materials")))
     navy = Node("navy", "te_budget_chart_navy", (Node("navy_wages", "te_budget_chart_wages"), Node("navy_materials", "te_budget_chart_materials")))
-    military = Node("military", leaves["military"].label, (army, navy, Node("military_adjustment", "te_budget_chart_military_adjustment")))
+    military = Node("military", leaves["military"].label, (army, navy, Node("air_bases", "te_budget_chart_air_bases"), Node("military_adjustment", "te_budget_chart_military_adjustment")))
     shipping = Node("shipping", leaves["shipping"].label, tuple(Node(key, "te_budget_chart_" + key) for key in ("supply_construction", "supply_maintenance", "port_connections")))
     administration = group("administration_group", "administration_group", (*institutions(), "administration"))
     programmes = group("programmes", "programmes", tuple(SOURCES[side]))
@@ -468,11 +472,12 @@ def generated_values():
         nodes = list(walk(tree(side)))
         if side == "expense":
             extra = {
+                "air_bases": "value = te_budget_air_base_cost",
                 "army_wages": "value = scope:army_total\n\tsubtract = scope:army_goods",
                 "army_materials": "value = scope:army_goods\n\tadd = scope:army_support_actual",
                 "navy_wages": "value = scope:navy_total\n\tsubtract = scope:navy_goods",
                 "navy_materials": "value = scope:navy_goods\n\tadd = scope:navy_support_actual\n\tadd = scope:military_3\n\tadd = scope:military_4",
-                "military_adjustment": "value = te_budget_expense_military\n\tsubtract = te_budget_expense_army\n\tsubtract = te_budget_expense_navy",
+                "military_adjustment": "value = te_budget_expense_military\n\tsubtract = te_budget_expense_army\n\tsubtract = te_budget_expense_navy\n\tsubtract = te_budget_expense_air_bases",
                 "supply_construction": "value = scope:shipping_0",
                 "supply_maintenance": "value = scope:shipping_1",
                 "port_connections": "value = scope:shipping_2",

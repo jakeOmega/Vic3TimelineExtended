@@ -1952,6 +1952,7 @@ te_budget_expense_civil = {
 	add = scope:civil_2
 	subtract = te_budget_administration_cost
 	subtract = te_budget_space_program_cost
+	subtract = te_budget_air_base_cost
 }
 
 te_budget_expense_construction = {
@@ -1967,6 +1968,7 @@ te_budget_expense_military = {
 	add = scope:military_2
 	add = scope:military_3
 	add = scope:military_4
+	add = te_budget_air_base_cost
 }
 
 te_budget_expense_shipping = {
@@ -2156,6 +2158,10 @@ te_budget_expense_other = {
 	subtract = te_budget_expense_additional
 }
 
+te_budget_expense_air_bases = {
+	value = te_budget_air_base_cost
+}
+
 te_budget_expense_army_wages = {
 	value = scope:army_total
 	subtract = scope:army_goods
@@ -2182,6 +2188,7 @@ te_budget_expense_military_adjustment = {
 	value = te_budget_expense_military
 	subtract = te_budget_expense_army
 	subtract = te_budget_expense_navy
+	subtract = te_budget_expense_air_bases
 }
 
 te_budget_expense_supply_construction = {
@@ -3500,6 +3507,7 @@ te_budget_expense_military_positive = {
 	value = 0
 	add = te_budget_expense_army_positive
 	add = te_budget_expense_navy_positive
+	add = te_budget_expense_air_bases_positive
 	add = te_budget_expense_military_adjustment_positive
 }
 
@@ -3507,6 +3515,7 @@ te_budget_expense_military_active = {
 	value = 0
 	add = te_budget_expense_army_active
 	add = te_budget_expense_navy_active
+	add = te_budget_expense_air_bases_active
 	add = te_budget_expense_military_adjustment_active
 	max = 1
 }
@@ -3516,6 +3525,7 @@ te_budget_expense_military_subtree_rows = {
 	if = { limit = { scope:open_military = 1 }
 		add = te_budget_expense_army_subtree_rows
 		add = te_budget_expense_navy_subtree_rows
+		add = te_budget_expense_air_bases_subtree_rows
 		add = te_budget_expense_military_adjustment_subtree_rows
 	}
 }
@@ -3848,6 +3858,52 @@ te_budget_expense_navy_materials_slice = {
 
 te_budget_expense_navy_materials_share = {
 	value = scope:positive_expense_navy_materials
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
+te_budget_expense_air_bases_positive = {
+	value = scope:row_air_bases
+	min = 0
+}
+
+te_budget_expense_air_bases_active = {
+	value = 0
+	if = { limit = { NOT = { scope:row_air_bases = 0 } } value = 1 }
+}
+
+te_budget_expense_air_bases_subtree_rows = {
+	value = te_budget_expense_air_bases_active
+}
+
+te_budget_expense_air_bases_visible = {
+	value = 0
+	if = { limit = { scope:open_military = 1 } value = te_budget_expense_air_bases_active }
+}
+
+te_budget_expense_air_bases_cached_amount = {
+	value = scope:row_air_bases
+}
+
+te_budget_expense_air_bases_in_slot = {
+	value = 0
+	if = {
+		limit = { scope:active_air_bases > 0 scope:rank_air_bases >= scope:row_slot scope:row_slot >= scope:rank_air_bases }
+		value = 1
+	}
+}
+
+te_budget_expense_air_bases_slice = {
+	value = 0
+	if = {
+		limit = { scope:open_military = 1 }
+		value = scope:positive_expense_air_bases
+	}
+}
+
+te_budget_expense_air_bases_share = {
+	value = scope:positive_expense_air_bases
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -6561,6 +6617,7 @@ te_budget_expense_army_display_rank = {
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_military } add = scope:subtree_additional }
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
 		if = { limit = { scope:subtree_navy > 0 scope:row_navy > scope:row_army } add = scope:subtree_navy }
+		if = { limit = { scope:subtree_air_bases > 0 scope:row_air_bases > scope:row_army } add = scope:subtree_air_bases }
 		if = { limit = { scope:subtree_military_adjustment > 0 scope:row_military_adjustment > scope:row_army } add = scope:subtree_military_adjustment }
 	}
 }
@@ -6584,6 +6641,7 @@ te_budget_expense_army_wages_display_rank = {
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_military } add = scope:subtree_additional }
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
 		if = { limit = { scope:subtree_navy > 0 scope:row_navy > scope:row_army } add = scope:subtree_navy }
+		if = { limit = { scope:subtree_air_bases > 0 scope:row_air_bases > scope:row_army } add = scope:subtree_air_bases }
 		if = { limit = { scope:subtree_military_adjustment > 0 scope:row_military_adjustment > scope:row_army } add = scope:subtree_military_adjustment }
 		if = { limit = { scope:subtree_army_materials > 0 scope:row_army_materials > scope:row_army_wages } add = scope:subtree_army_materials }
 	}
@@ -6608,6 +6666,7 @@ te_budget_expense_army_materials_display_rank = {
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_military } add = scope:subtree_additional }
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
 		if = { limit = { scope:subtree_navy > 0 scope:row_navy > scope:row_army } add = scope:subtree_navy }
+		if = { limit = { scope:subtree_air_bases > 0 scope:row_air_bases > scope:row_army } add = scope:subtree_air_bases }
 		if = { limit = { scope:subtree_military_adjustment > 0 scope:row_military_adjustment > scope:row_army } add = scope:subtree_military_adjustment }
 		if = { limit = { scope:subtree_army_wages > 0 scope:row_army_wages >= scope:row_army_materials } add = scope:subtree_army_wages }
 	}
@@ -6632,6 +6691,7 @@ te_budget_expense_navy_display_rank = {
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_military } add = scope:subtree_additional }
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
 		if = { limit = { scope:subtree_army > 0 scope:row_army >= scope:row_navy } add = scope:subtree_army }
+		if = { limit = { scope:subtree_air_bases > 0 scope:row_air_bases > scope:row_navy } add = scope:subtree_air_bases }
 		if = { limit = { scope:subtree_military_adjustment > 0 scope:row_military_adjustment > scope:row_navy } add = scope:subtree_military_adjustment }
 	}
 }
@@ -6655,6 +6715,7 @@ te_budget_expense_navy_wages_display_rank = {
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_military } add = scope:subtree_additional }
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
 		if = { limit = { scope:subtree_army > 0 scope:row_army >= scope:row_navy } add = scope:subtree_army }
+		if = { limit = { scope:subtree_air_bases > 0 scope:row_air_bases > scope:row_navy } add = scope:subtree_air_bases }
 		if = { limit = { scope:subtree_military_adjustment > 0 scope:row_military_adjustment > scope:row_navy } add = scope:subtree_military_adjustment }
 		if = { limit = { scope:subtree_navy_materials > 0 scope:row_navy_materials > scope:row_navy_wages } add = scope:subtree_navy_materials }
 	}
@@ -6679,8 +6740,33 @@ te_budget_expense_navy_materials_display_rank = {
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_military } add = scope:subtree_additional }
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
 		if = { limit = { scope:subtree_army > 0 scope:row_army >= scope:row_navy } add = scope:subtree_army }
+		if = { limit = { scope:subtree_air_bases > 0 scope:row_air_bases > scope:row_navy } add = scope:subtree_air_bases }
 		if = { limit = { scope:subtree_military_adjustment > 0 scope:row_military_adjustment > scope:row_navy } add = scope:subtree_military_adjustment }
 		if = { limit = { scope:subtree_navy_wages > 0 scope:row_navy_wages >= scope:row_navy_materials } add = scope:subtree_navy_wages }
+	}
+}
+
+te_budget_expense_air_bases_display_rank = {
+	value = 0
+	if = {
+		limit = { scope:open_military = 1 }
+		value = 1
+		if = { limit = { scope:subtree_administration_group > 0 scope:row_administration_group >= scope:row_military } add = scope:subtree_administration_group }
+		if = { limit = { scope:subtree_shipping > 0 scope:row_shipping > scope:row_military } add = scope:subtree_shipping }
+		if = { limit = { scope:subtree_programmes > 0 scope:row_programmes > scope:row_military } add = scope:subtree_programmes }
+		if = { limit = { scope:subtree_diplomacy > 0 scope:row_diplomacy > scope:row_military } add = scope:subtree_diplomacy }
+		if = { limit = { scope:subtree_civil > 0 scope:row_civil > scope:row_military } add = scope:subtree_civil }
+		if = { limit = { scope:subtree_construction > 0 scope:row_construction > scope:row_military } add = scope:subtree_construction }
+		if = { limit = { scope:subtree_welfare > 0 scope:row_welfare > scope:row_military } add = scope:subtree_welfare }
+		if = { limit = { scope:subtree_subsidies > 0 scope:row_subsidies > scope:row_military } add = scope:subtree_subsidies }
+		if = { limit = { scope:subtree_subventions > 0 scope:row_subventions > scope:row_military } add = scope:subtree_subventions }
+		if = { limit = { scope:subtree_government_losses > 0 scope:row_government_losses > scope:row_military } add = scope:subtree_government_losses }
+		if = { limit = { scope:subtree_interest > 0 scope:row_interest > scope:row_military } add = scope:subtree_interest }
+		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_military } add = scope:subtree_additional }
+		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
+		if = { limit = { scope:subtree_army > 0 scope:row_army >= scope:row_air_bases } add = scope:subtree_army }
+		if = { limit = { scope:subtree_navy > 0 scope:row_navy >= scope:row_air_bases } add = scope:subtree_navy }
+		if = { limit = { scope:subtree_military_adjustment > 0 scope:row_military_adjustment > scope:row_air_bases } add = scope:subtree_military_adjustment }
 	}
 }
 
@@ -6704,6 +6790,7 @@ te_budget_expense_military_adjustment_display_rank = {
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_military } add = scope:subtree_other }
 		if = { limit = { scope:subtree_army > 0 scope:row_army >= scope:row_military_adjustment } add = scope:subtree_army }
 		if = { limit = { scope:subtree_navy > 0 scope:row_navy >= scope:row_military_adjustment } add = scope:subtree_navy }
+		if = { limit = { scope:subtree_air_bases > 0 scope:row_air_bases >= scope:row_military_adjustment } add = scope:subtree_air_bases }
 	}
 }
 
@@ -8099,7 +8186,7 @@ te_budget_expense_cum_33 = {
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_army
 	add = scope:positive_expense_navy
-	add = te_budget_expense_military_adjustment_slice
+	add = te_budget_expense_air_bases_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8108,8 +8195,10 @@ te_budget_expense_cum_33 = {
 te_budget_expense_cum_34 = {
 	value = 0
 	add = scope:positive_expense_administration_group
-	add = scope:positive_expense_military
-	add = te_budget_expense_shipping_slice
+	add = scope:positive_expense_army
+	add = scope:positive_expense_navy
+	add = scope:positive_expense_air_bases
+	add = te_budget_expense_military_adjustment_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8119,13 +8208,23 @@ te_budget_expense_cum_35 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
-	add = te_budget_expense_supply_construction_slice
+	add = te_budget_expense_shipping_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
 }
 
 te_budget_expense_cum_36 = {
+	value = 0
+	add = scope:positive_expense_administration_group
+	add = scope:positive_expense_military
+	add = te_budget_expense_supply_construction_slice
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
+te_budget_expense_cum_37 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8136,7 +8235,7 @@ te_budget_expense_cum_36 = {
 	max = 1
 }
 
-te_budget_expense_cum_37 = {
+te_budget_expense_cum_38 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8148,7 +8247,7 @@ te_budget_expense_cum_37 = {
 	max = 1
 }
 
-te_budget_expense_cum_38 = {
+te_budget_expense_cum_39 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8159,7 +8258,7 @@ te_budget_expense_cum_38 = {
 	max = 1
 }
 
-te_budget_expense_cum_39 = {
+te_budget_expense_cum_40 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8170,7 +8269,7 @@ te_budget_expense_cum_39 = {
 	max = 1
 }
 
-te_budget_expense_cum_40 = {
+te_budget_expense_cum_41 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8182,7 +8281,7 @@ te_budget_expense_cum_40 = {
 	max = 1
 }
 
-te_budget_expense_cum_41 = {
+te_budget_expense_cum_42 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8195,7 +8294,7 @@ te_budget_expense_cum_41 = {
 	max = 1
 }
 
-te_budget_expense_cum_42 = {
+te_budget_expense_cum_43 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8209,7 +8308,7 @@ te_budget_expense_cum_42 = {
 	max = 1
 }
 
-te_budget_expense_cum_43 = {
+te_budget_expense_cum_44 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8224,7 +8323,7 @@ te_budget_expense_cum_43 = {
 	max = 1
 }
 
-te_budget_expense_cum_44 = {
+te_budget_expense_cum_45 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8240,7 +8339,7 @@ te_budget_expense_cum_44 = {
 	max = 1
 }
 
-te_budget_expense_cum_45 = {
+te_budget_expense_cum_46 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8257,7 +8356,7 @@ te_budget_expense_cum_45 = {
 	max = 1
 }
 
-te_budget_expense_cum_46 = {
+te_budget_expense_cum_47 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8275,7 +8374,7 @@ te_budget_expense_cum_46 = {
 	max = 1
 }
 
-te_budget_expense_cum_47 = {
+te_budget_expense_cum_48 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8294,7 +8393,7 @@ te_budget_expense_cum_47 = {
 	max = 1
 }
 
-te_budget_expense_cum_48 = {
+te_budget_expense_cum_49 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8314,7 +8413,7 @@ te_budget_expense_cum_48 = {
 	max = 1
 }
 
-te_budget_expense_cum_49 = {
+te_budget_expense_cum_50 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8335,7 +8434,7 @@ te_budget_expense_cum_49 = {
 	max = 1
 }
 
-te_budget_expense_cum_50 = {
+te_budget_expense_cum_51 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8357,7 +8456,7 @@ te_budget_expense_cum_50 = {
 	max = 1
 }
 
-te_budget_expense_cum_51 = {
+te_budget_expense_cum_52 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8380,7 +8479,7 @@ te_budget_expense_cum_51 = {
 	max = 1
 }
 
-te_budget_expense_cum_52 = {
+te_budget_expense_cum_53 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8404,7 +8503,7 @@ te_budget_expense_cum_52 = {
 	max = 1
 }
 
-te_budget_expense_cum_53 = {
+te_budget_expense_cum_54 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8416,7 +8515,7 @@ te_budget_expense_cum_53 = {
 	max = 1
 }
 
-te_budget_expense_cum_54 = {
+te_budget_expense_cum_55 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8428,7 +8527,7 @@ te_budget_expense_cum_54 = {
 	max = 1
 }
 
-te_budget_expense_cum_55 = {
+te_budget_expense_cum_56 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8441,7 +8540,7 @@ te_budget_expense_cum_55 = {
 	max = 1
 }
 
-te_budget_expense_cum_56 = {
+te_budget_expense_cum_57 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8454,7 +8553,7 @@ te_budget_expense_cum_56 = {
 	max = 1
 }
 
-te_budget_expense_cum_57 = {
+te_budget_expense_cum_58 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8468,7 +8567,7 @@ te_budget_expense_cum_57 = {
 	max = 1
 }
 
-te_budget_expense_cum_58 = {
+te_budget_expense_cum_59 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8483,7 +8582,7 @@ te_budget_expense_cum_58 = {
 	max = 1
 }
 
-te_budget_expense_cum_59 = {
+te_budget_expense_cum_60 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8499,7 +8598,7 @@ te_budget_expense_cum_59 = {
 	max = 1
 }
 
-te_budget_expense_cum_60 = {
+te_budget_expense_cum_61 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8516,7 +8615,7 @@ te_budget_expense_cum_60 = {
 	max = 1
 }
 
-te_budget_expense_cum_61 = {
+te_budget_expense_cum_62 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8534,7 +8633,7 @@ te_budget_expense_cum_61 = {
 	max = 1
 }
 
-te_budget_expense_cum_62 = {
+te_budget_expense_cum_63 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8553,7 +8652,7 @@ te_budget_expense_cum_62 = {
 	max = 1
 }
 
-te_budget_expense_cum_63 = {
+te_budget_expense_cum_64 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8573,7 +8672,7 @@ te_budget_expense_cum_63 = {
 	max = 1
 }
 
-te_budget_expense_cum_64 = {
+te_budget_expense_cum_65 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military

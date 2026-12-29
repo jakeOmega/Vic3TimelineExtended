@@ -112,7 +112,8 @@ a Missile Defense System. Bombers fill the best state first (GDP for industry, i
 cities, each times its reach and what still stands), one wing for each million people and at least one, then go on to the
 next. Wings left over go round again, three times at most. A full raid does 0.15 × the state's limit × reach × technology
 (1, then 1.15, 1.3 and 1.6). Damage runs 0 to 1 for each of the three kinds and is repaired by 4% a month at war, 10% in
-peace, so full raids take 8 months to the limit and a quiet month gives little back (owner, 2026-12-29). At full damage: manufacturing throughput −100%; infrastructure −40% and railway throughput −50%;
+peace, so full raids take 8 months to the limit and a quiet month gives little back (owner, 2026-12-29). At full damage: manufacturing throughput −100%; infrastructure −80% (owner, 2026-12-29: many states have twice
+what they use, which −40% never reached) and railway throughput −50%;
 standard of living −4 and tax collection −25%. Throughput bonuses add up, so a state whose factories have +100% keeps half
 its output at −100%. The infrastructure cut is statewide, so highways and airports need no penalty of their own.
 

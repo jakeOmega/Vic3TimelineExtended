@@ -440,7 +440,7 @@ class PanelTests(unittest.TestCase):
                 shown = float(re.search(r"multiply = ([\d.]+)", _block(VALUES, row))[1])
                 self.assertAlmostEqual(shown, -_modifier(modifier)[line] * unit)
         self.assertIn("100%", _text("te_aw_order_industry_does"))
-        self.assertIn("40%", _text("te_aw_order_rail_does"))
+        self.assertIn("80%", _text("te_aw_order_rail_does"))
         self.assertIn("25%", _text("te_aw_order_cities_does"))
 
     def test_the_table_uses_the_raids_own_rules(self):

@@ -9,7 +9,7 @@ te_aw_industry_damage_modifier = {
 
 te_aw_rail_damage_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
-	state_infrastructure_mult = -0.4
+	state_infrastructure_mult = -0.8
 	building_railway_throughput_add = -0.5
 }
 
