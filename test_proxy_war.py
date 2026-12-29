@@ -140,7 +140,9 @@ class RebelsTests(unittest.TestCase):
 
 class IndependenceWarTests(unittest.TestCase):
     def test_rebels_share_one_root(self):
-        self.assertIn("NOT = { has_variable = decol_iw_metropole }", _block(EFFECTS, "te_px_refresh_client"))
+        refresh = _block(EFFECTS, "te_px_refresh_client")
+        self.assertIn("NOT = { has_variable = decol_iw_metropole }", refresh)
+        self.assertIn("decol_iw_refresh_fighters = yes", refresh)
         total = _block(_read("common/script_values/decolonization_war_values.txt"), "decol_iw_arms_weight_sum")
         self.assertIn("var:te_px_client ?= scope:decol_iw_arms_recipient", total)
 
@@ -149,6 +151,25 @@ class IndependenceWarTests(unittest.TestCase):
         arm = _read("events/decolonization_events.txt")
         option = arm[arm.index("name = decolonization_events.74.b"):][:700]
         self.assertIn("NOT = { has_variable = te_px_client }", option)
+
+    def test_the_event_makes_the_ordinary_pact(self):
+        """One of .74's two options shows: the old arming with the switch off, Send Arms with it on."""
+        body = _block(_read("events/decolonization_events.txt"), "decolonization_events.74")
+        old = body[body.index("name = decolonization_events.74.b"):body.index("name = decolonization_events.74.f_arm")]
+        new = body[body.index("name = decolonization_events.74.f_arm"):body.index("name = decolonization_events.74.c")]
+        self.assertIn("te_proxy_war_on = no", old)
+        self.assertIn("te_px_may_arm = { CLIENT = scope:decol_iw_gp_rebels }", new)
+        self.assertIn("te_px_arm_by_event = { CLIENT = scope:decol_iw_gp_rebels }", new)
+        self.assertNotIn("decol_iw_begin_arming", new)
+
+    def test_months_before_the_declaration_carry_over(self):
+        war = _read("common/scripted_effects/decolonization_war_effects.txt")
+        self.assertIn("te_px_rb_follow = yes", _block(war, "decol_iw_fight"))
+        self.assertIn("var:te_px_patron ?= scope:decol_iw_note_metropole", _block(war, "decol_iw_war_begins"))
+
+    def test_the_hunt_reaches_a_colonys_arms(self):
+        fighters = _block(_read("common/scripted_effects/decolonization_war_effects.txt"), "decol_iw_refresh_fighters")
+        self.assertIn("multiply = te_px_hunted_factor", fighters)
 
     def test_the_colonial_power_is_no_client(self):
         self.assertIn("decol_iw_metropole ?= scope:te_px_t_client", _block(TRIGGERS, "te_px_can_be_client"))

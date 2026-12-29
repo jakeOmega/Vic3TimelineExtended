@@ -32,10 +32,10 @@
 #   decol_iw_red_N       consecutive months our war support has been at the
 #                        red line or below
 #   decol_iw_talks_N     months since we opened talks
-#   decol_iw_backers_N   great powers arming them
+#   decol_iw_backers_N   countries arming them, by .74 or by Send Arms
 # On the rebels: decol_iw_metropole (us), decol_iw_settlers (our people were a
 # tenth or more of the territory), decol_iw_conceded (talks dropped our goal),
-# decol_iw_backer_count, decol_iw_arms_weight / decol_iw_arms_mult (their
+# decol_iw_arms_weight / decol_iw_arms_mult (their
 # foreign arms). On us: decol_iw_running / decol_iw_running_talks (wars
 # under way, for the bar), decol_iw_total_months (the home front),
 # decol_iw_condemner_share (the war-support line), decol_iw_next_declaration
@@ -108,6 +108,18 @@ decol_iw_fight = {
 					set_variable = { name = decol_iw_rose_with value = scope:decol_iw_slot_capital }
 					scope:decol_iw_slot_capital = { change_variable = { name = decol_iw_rose_count add = 1 } }
 				}
+			}
+		}
+		# A rebellion there that other countries armed (Arm the Rebels) has become this war:
+		# they are its patrons now, and are asked about it when it begins.
+		save_scope_as = te_reb_us
+		scope:decol_iw_slot_rebels = {
+			every_scope_state = {
+				limit = {
+					te_reb_is_seat = yes
+					var:te_reb_against ?= scope:te_reb_us
+				}
+				te_px_rb_follow = yes
 			}
 		}
 		trigger_event = { id = decolonization_events.71 days = 1 }
@@ -249,16 +261,32 @@ decol_iw_war_begins = {
 	}
 	every_country = {
 		limit = {
-			country_rank >= rank_value:great_power
+			OR = {
+				country_rank >= rank_value:great_power
+				var:te_px_patron ?= scope:decol_iw_note_metropole
+			}
 			NOT = { this = scope:decol_iw_note_metropole }
 			NOT = { this = scope:decol_iw_note_rebels }
 		}
 		post_notification = decol_iw_war_begins_notice
 		# An anti-colonial great power chooses a side; a pro-colonial one may
-		# offer us arms (.79).
+		# offer us arms (.79). Any other country that armed the rebellion before
+		# the war is asked by Send Arms' own event.
 		if = {
-			limit = { has_variable = gp_anti_colonial_stance }
+			limit = {
+				country_rank >= rank_value:great_power
+				has_variable = gp_anti_colonial_stance
+			}
 			trigger_event = { id = decolonization_events.74 days = 3 }
+		}
+		else_if = {
+			limit = {
+				var:te_px_patron ?= scope:decol_iw_gp_metropole
+				te_px_may_arm = { CLIENT = scope:decol_iw_gp_rebels }
+			}
+			scope:decol_iw_gp_metropole = { save_scope_as = te_px_origin }
+			scope:decol_iw_gp_rebels = { save_scope_as = te_px_rebels }
+			te_pop_tell = { KEY = px_stake EVENT = te_px.1 NOTICE = te_px_patron_war_notice }
 		}
 		else_if = {
 			limit = { has_variable = gp_pro_colonial_stance }
@@ -325,6 +353,14 @@ decol_iw_refresh_fighters = {
 	if = {
 		limit = { var:decol_iw_arms_weight > 0 }
 		te_set_sqrt = { IN = var:decol_iw_arms_weight OUT = decol_iw_arms_mult }
+		# we hunt the convoys (te_px.2.c)
+		if = {
+			limit = {
+				te_proxy_war_on = yes
+				has_variable = te_px_hunted
+			}
+			change_variable = { name = decol_iw_arms_mult multiply = te_px_hunted_factor }
+		}
 		add_modifier = {
 			name = decol_iw_foreign_arms_modifier
 			months = 2
@@ -579,8 +615,9 @@ decol_iw_war_month = {
 		decol_iw_open_talks = { N = $N$ }
 	}
 
-	# The row's figures, on the rebels' capital (the panel reads them there).
-	decol_iw_write_row = { N = $N$ }
+	# The row's figures, on the rebels' capital (the panel reads them there), with
+	# their backers counted again.
+	decol_iw_count_slot_backers = { N = $N$ }
 
 	# Self-check: the rebels raise an army.
 	if = {
@@ -797,7 +834,6 @@ decol_iw_clear_slot = {
 		remove_variable = decol_iw_metropole
 		remove_variable = decol_iw_settlers
 		remove_variable = decol_iw_conceded
-		remove_variable = decol_iw_backer_count
 		remove_variable = decol_iw_arms_weight
 		remove_variable = decol_iw_arms_mult
 		# Free, they keep the lands that rose with them: the marks go. Won,
@@ -906,7 +942,8 @@ decol_iw_open_talks = {
 # THE WORLD TAKES SIDES (phase 3)
 # ---------------------------------------------------------------------------
 
-# A great power arms the rebels (.74.b). Scope: the great power;
+# A great power arms the rebels (.74.b) while Proxy Warfare is off; with it on, .74.f
+# makes the pact of Send Arms instead (te_px_arm_by_event). Scope: the great power;
 # scope:decol_iw_gp_rebels, scope:decol_iw_gp_metropole.
 decol_iw_begin_arming = {
 	set_variable = { name = decol_iw_arming value = scope:decol_iw_gp_rebels }
@@ -921,13 +958,6 @@ decol_iw_begin_arming = {
 		set_variable = { name = decol_iw_stake_region value = scope:decol_iw_gp_rebels.capital.state_region }
 	}
 	scope:decol_iw_gp_rebels = {
-		if = {
-			limit = { has_variable = decol_iw_backer_count }
-			change_variable = { name = decol_iw_backer_count add = 1 }
-		}
-		else = {
-			set_variable = { name = decol_iw_backer_count value = 1 }
-		}
 		decol_iw_refresh_fighters = yes
 	}
 	scope:decol_iw_gp_metropole = { decol_iw_count_backers = yes }
@@ -999,6 +1029,24 @@ decol_leave_arms_behind = {
 	}
 }
 
+# A free colony may one day turn on the country that armed it (.25, .26). One patron's
+# reckoning at a time. Scope: the new country; scope:decol_stake_backer holds
+# var:decol_iw_stake_scale.
+decol_stake_may_turn = {
+	if = {
+		limit = { NOT = { has_variable = decol_patron } }
+		random = {
+			chance = decol_stake_blowback_chance
+			set_variable = { name = decol_patron value = scope:decol_stake_backer }
+			random_list = {
+				1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_short } }
+				1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_mid } }
+				1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_long } }
+			}
+		}
+	}
+}
+
 # A great power that backs colonial rule arms the colonial power (.79.a): its
 # arms for decol_iw_allied_arms_months, fading. Scope: the great power;
 # scope:decol_iw_gp_metropole.
@@ -1057,14 +1105,14 @@ decol_iw_refresh_allied_arms = {
 
 # .74.b's and .79.a's tooltip, as the event comes: the arms $RECIPIENT$ holds
 # now and would hold with ours, as shares of offense and defense, and the
-# weight ours count at. The day's figures: the arms are counted again when
+# weight ours count at ($WEIGHT$). The day's figures: the arms are counted again when
 # chosen, and at each month. $KIND$ is arms (the rebels' foreign arms) or
 # allied_arms (the colonial power's), $MODIFIER$ its modifier. Scope: the great
 # power; scope:decol_iw_gp_metropole.
 decol_iw_value_arms_offer = {
 	set_variable = { name = decol_iw_offer_for value = $RECIPIENT$ }
 	scope:decol_iw_gp_metropole = { save_scope_as = decol_iw_arms_metropole }
-	set_variable = { name = decol_iw_offer_weight value = decol_iw_backer_weight }
+	set_variable = { name = decol_iw_offer_weight value = $WEIGHT$ }
 	set_variable = { name = decol_iw_offer_now value = 0 }
 	set_variable = { name = decol_iw_offer_sum value = var:decol_iw_offer_weight }
 	if = {
@@ -1099,12 +1147,8 @@ decol_iw_count_backers = {
 decol_iw_count_slot_backers = {
 	if = {
 		limit = { has_variable = decol_iw_rebels_$N$ }
-		set_variable = { name = decol_iw_backers_$N$ value = 0 }
 		var:decol_iw_rebels_$N$ ?= { save_scope_as = decol_iw_cb_rebels }
-		if = {
-			limit = { scope:decol_iw_cb_rebels ?= { has_variable = decol_iw_backer_count } }
-			set_variable = { name = decol_iw_backers_$N$ value = scope:decol_iw_cb_rebels.var:decol_iw_backer_count }
-		}
+		set_variable = { name = decol_iw_backers_$N$ value = decol_iw_backers_now }
 		decol_iw_write_row = { N = $N$ }
 	}
 }

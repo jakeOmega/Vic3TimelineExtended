@@ -274,7 +274,7 @@ war_support_from_journal_entries = {
 	# The occupied country, by its Resistance and the share of its people under occupation.
 	if = {
 		limit = {
-			te_ins_level_now > 0
+			te_ins_fighting_on > 0
 			var:te_ins_occupier ?= { save_temporary_scope_as = te_ins_ws_occupier }
 			has_war_with = scope:te_ins_ws_occupier
 			scope:war = { is_war_participant = scope:te_ins_ws_occupier }

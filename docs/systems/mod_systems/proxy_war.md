@@ -31,11 +31,16 @@ two times) and a monthly payment. The enemy's relations with the backer fall eac
 - **Weight, not rank.** GDP over the enemy's, at most 4, no floor, halved where supplies can't reach
   (`te_px_supplies_reach`). `decol_iw_backer_weight` has a floor of 0.25 because only great powers use it. Here anyone can.
 - **Who may** (`te_px_may_arm`, and the action's four `possible` lines): outside the war, no friend of any of the client's
-  enemies, arming nobody else here, among rebels or through `decolonization_events.74`, and no pact broken in the last year
+  enemies, arming nobody else here, among rebels or by `decolonization_events.74`'s older route, and no pact broken in the last year
   (`te_px_barred`).
-- **Wars of independence.** Rebels holding `decol_iw_metropole` can be armed by pact, and their backers' weights go into
-  that system's own sum (`decol_iw_arms_weight_sum`), so they get no `te_px_foreign_arms_modifier`. The colonial power can't
-  be armed by pact: its arms come from `decolonization_events.79`.
+- **Wars of independence** (merged 2026-12-29, owner). `decolonization_events.74`'s "Send them arms" makes this pact
+  (`.74.f_arm`); `.74.b`, its own arming, is the route while the switch is off. The rebels' backers' weights go into that
+  war's own sum (`decol_iw_arms_weight_sum`), so they get no `te_px_foreign_arms_modifier`; `te_px_refresh_client` counts
+  that sum and the Colonial Empire page's backers again. The enemy on record is the colonial power, whoever else fights. It
+  gets `te_px.2`, and its hunt takes the same share of the rebels' arms. `te_px_colony` on the backer adds the chance that a
+  free colony later turns on its patron (`decol_stake_may_turn`). A country that armed the rebellion before the colony
+  declared is its patron (`te_px_rb_follow`, from `decol_iw_fight`), asked by `.74`, or by `te_px.1` where it isn't an
+  anti-colonial great power, and those months count. The colonial power can't be armed by pact: its arms come from `.79`.
 - **Settlement** (`te_px_settle`): scale = months / 12. `decol_leave_arms_at` (the capital's state, or a standing part of its region,
   `te_px_region`, where the peace merged that state away) runs `decol_leave_arms_behind`, shared with `decolonization_events.24`,
   puts `decol_arms_leak_modifier` on the client's capital state and its neighbors and `decol_arms_leak` on their owners, which
@@ -78,8 +83,7 @@ one side at a time, a client or rebels. The record is `te_px_rb_*` on the backer
 **A number on each occupied state, 0 to 100** (by state since 2026-12-29; owner's design of 2026-12-28). An enemy occupies a state once
 its owner has lost half its provinces; the occupier is the enemy who controls most of them (`te_ins_find_occupier`). The occupied country's
 monthly pulse (`te_ins_month`) walks its states, moves each toward its target by at most 6 up or 3 down, and averages them. The record
-begins with any occupied land, or with Arm Guerrillas in a war, and ends with the war. Closed to a colony's rebels
-(`decol_iw_metropole`), who have their own package. A state's variables run out after 95 days unless its month renews them, so a state that
+begins with any occupied land, or with Arm Guerrillas in a war, and ends with the war. A state's variables run out after 95 days unless its month renews them, so a state that
 changes hands forgets. A state taken back fades by 3 a month and counts for nothing meanwhile.
 
 | Term (`te_ins_st_*`, `te_resistance_values.txt`) | Points |
@@ -103,6 +107,10 @@ changes hands forgets. A state taken back fades by 3 a month and counts for noth
 - **What it does for the occupied country, by itself:** provinces lost -40%, defense on its own land +20%, and "Fighting on", 1 x Resistance
   / 100 x the share held, war support a week. Full occupation costs 5, so conquest stays possible. Each state's own number sets its tax
   (-10%) and turmoil effects (+20%).
+- **A colony's rebels** (`decol_iw_metropole`) have Resistance too, since 2026-12-29 (owner). It costs the empire everything below and leaves
+  its marks for the peace, but gives the rebels nothing of the line above (`te_ins_own_weight`, `te_ins_fighting_on`): their fighters' package
+  and "Fighting for independence" are more than that already, and both together would pass -100% provinces lost. A territory won back is quiet
+  for ten years (`decol_declared`), so a bitter one doesn't rise.
 - **What it costs the occupier** (`te_ins_refresh_occupier`): -0.5 war support a week x the weight of the country that costs it most in that
   war, flat, so a small country can tire a large one; supply use +25% and morale recovery -15% x its burden, each country's Resistance x
   its people over the occupier's (0.25 to 1) x how much of it is held, summed to at most 1.

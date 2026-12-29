@@ -45,3 +45,10 @@ Each logs once a game to `debug.log`.
 4. **Rifles.** A country with Private Actors that keeps land where guerrillas were armed: crime rises, and an armed organization there gains strength, once.
 5. **A world war**: the month's tick with several countries occupied isn't noticeably slower.
 6. **What the AI picks** among the five postures, and whether it ever raises military police or arms guerrillas.
+
+**Wars of independence, merged** (2026-12-29), once, as a great power that condemned colonialism, with the switch on:
+
+1. "Send them arms" makes the Send Arms pact. The rebels hold Foreign Arms once (not twice), and the Colonial Empire page counts one backer.
+2. Arm a colony's rebellion with Arm the Rebels, and let the colony declare: the old pact is gone, we are asked about the war, and the months carry over.
+3. As the empire, retake a state of the rebels: its Resistance appears, and the rebels have no People's War modifier. After winning, the state
+   carries Bitter Peace from 40, asks for a garrison, and doesn't rebel.

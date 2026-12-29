@@ -46,6 +46,17 @@ def _terms():
     return set(re.findall(r"= te_ins_st_(\w+)", base)) - {"base", "floor"}
 
 
+
+class ColonyTests(unittest.TestCase):
+    def test_rebels_get_nothing_twice(self):
+        """A colony's rebels have their own package: Resistance only costs the empire."""
+        self.assertNotIn("decol_iw_metropole", _block(TRIGGERS, "te_ins_runs"))
+        for name in ("te_ins_own_weight", "te_ins_fighting_on"):
+            with self.subTest(value=name):
+                self.assertIn("has_variable = decol_iw_metropole", _block(VALUES, name))
+        self.assertIn("multiplier = te_ins_own_weight", _block(EFFECTS, "te_ins_refresh_occupied"))
+        self.assertIn("var:decol_iw_arms_mult", _block(VALUES, "te_ins_c_arms"))
+
 class TeardownTests(unittest.TestCase):
     def test_every_country_trigger_reads_the_switch(self):
         for name in ("te_ins_runs", "te_ins_stands", "te_ins_is_occupier"):
@@ -281,7 +292,7 @@ class BalanceTests(unittest.TestCase):
         self.assertIn(f"by #v {-_value('te_ins_police_points'):.0f}#!", _text("je_te_occupation_police"))
         self.assertEqual(_value("te_ins_mp_ratio"), 0.01)
         self.assertIn("one soldier for every 100 people", _text("te_ins_police_start_tt"))
-        for key in ("concept_te_resistance_desc", "te_ins_row_tt"):
+        for key in ("concept_te_resistance_desc", "te_ins_row_after"):
             self.assertIn(f"From {_value('te_ins_bitter_from'):.0f} it stays bitter for five years", _text(key))
             self.assertIn(f"rom {_value('te_ins_rises_from'):.0f} it may rebel within the year", _text(key))
 

@@ -371,7 +371,7 @@ class EventTests(unittest.TestCase):
             with self.subTest(event=event):
                 body = _def(EVENTS, f"decolonization_events.{event}")
                 self.assertIn(f"decol_iw_value_arms_offer = {{ RECIPIENT = scope:{recipient} KIND = {kind} "
-                              f"MODIFIER = {modifier} }}", _block(body, "immediate"))
+                              f"MODIFIER = {modifier} WEIGHT = decol_iw_backer_weight }}", _block(body, "immediate"))
                 arms = body[body.index(f"name = decolonization_events.{event}.{option}"):
                             body.index(f"name = decolonization_events.{event}.{nxt}")]
                 self.assertIn(f"hidden_effect = {{ {begin} = yes }}", arms)
