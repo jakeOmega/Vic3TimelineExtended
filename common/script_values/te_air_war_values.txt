@@ -453,6 +453,12 @@ te_aw_plane_goods = {
 	divide = 2
 	add = 1
 }
+# The same once every wing has rearmed, which is what the crew's method lists.
+te_aw_plane_goods_full = {
+	value = te_aw_tech_target
+	divide = 2
+	add = 1
+}
 te_aw_part_forming = {
 	value = te_aw_forming_now
 	divide = {
@@ -487,6 +493,7 @@ te_aw_bill_aeroplanes = {
 	multiply = 10
 	add = te_aw_part_standing
 	multiply = te_aw_plane_goods
+	divide = te_aw_plane_goods_full
 	multiply = te_aw_doctrine_goods
 	subtract = 1
 }

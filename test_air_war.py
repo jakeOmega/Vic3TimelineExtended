@@ -114,7 +114,8 @@ class ModifierTests(unittest.TestCase):
 
 class AirBaseTests(unittest.TestCase):
     BUILDING = _read("common/buildings/05_zz_te_air_base.txt")
-    CREWS = ("pm_air_base", "pm_air_base_jets", "pm_air_base_stealth")
+    CREWS = ("pm_air_base", "pm_air_base_jets", "pm_air_base_supersonic", "pm_air_base_stealth", "pm_air_base_aerospace",
+             "pm_air_base_orbital")
     FUELS = ("oil", "hydrogen", "microfusion", "antimatter")
 
     def goods(self, method):
@@ -149,6 +150,33 @@ class AirBaseTests(unittest.TestCase):
         self.assertEqual(lines, set(re.findall(r"te_aw_buy = \{ GOOD = (\w+)", EFFECTS)))
         stored = set(re.findall(r"set_variable = \{ name = te_aw_m_(\w+) ", EFFECTS))
         self.assertEqual(stored, set(re.findall(r"BILL = (\w+) \}", EFFECTS)))
+
+    def test_a_crew_for_each_step_of_the_technology(self):
+        """Its bonus and its aeroplanes are the ladder's, and script sends each technology to its crew."""
+        ladder = re.findall(r"has_technology_researched = (\w+) \}\s+value = ([\d.]+)", _block(VALUES, "te_aw_tech_target"))
+        crews = re.findall(r"has_technology_researched = (\w+) \} \}\s+te_activate_production_method = \{ BUILDING = "
+                           r"building_air_base PM = (\w+) \}", _block(EFFECTS, "te_aw_set_crews"))
+        self.assertEqual([tech for tech, _ in ladder], [tech for tech, _ in crews])
+        self.assertEqual([crew for _, crew in crews], list(self.CREWS[:0:-1]))
+        self.assertRegex(_block(EFFECTS, "te_aw_set_crews"), r"else = \{\s+te_activate_production_method = \{ BUILDING = "
+                                                             r"building_air_base PM = pm_air_base \}")
+        for (_, bonus), (_, crew) in zip(ladder, crews):
+            with self.subTest(crew=crew):
+                self.assertIn(f"state_te_aw_aircraft_add = {bonus}\n", _block(METHODS, crew))
+                self.assertEqual(self.goods(crew), {"aeroplanes": 4 * (1 + float(bonus) / 2), "ammunition": 2, "radios": 2})
+        self.assertIn("divide = te_aw_plane_goods_full", _block(VALUES, "te_aw_bill_aeroplanes"))
+
+    def test_the_player_cannot_pick_a_crew(self):
+        """Each is unlocked by itself alone and hidden otherwise; a technology or a replacement would open the others."""
+        listed = _block(_read("common/production_method_groups/te_air_base_pmgs.txt"), "pmg_base_building_air_base")
+        self.assertEqual(re.findall(r"\bpm_\w+", listed), list(self.CREWS))
+        for crew in self.CREWS:
+            with self.subTest(crew=crew):
+                body = _block(METHODS, crew)
+                self.assertRegex(body, r"unlocking_production_methods = \{\s*" + crew + r"\s*\}")
+                self.assertIn("is_hidden_when_unavailable = yes", body)
+                self.assertNotIn("unlocking_technologies", body)
+                self.assertNotIn("replacement_if_valid", body)
 
     def test_what_a_wing_buys(self):
         """The design's figures a week: forming, standing by, flying raids."""
