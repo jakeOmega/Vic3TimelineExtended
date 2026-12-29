@@ -16,6 +16,10 @@ te_proxy_war_on = {
 # Send Arms: who may arm whom
 # ---------------------------------------------------------------------------
 
+# The checks an action shows carry their own tooltips, one line for each condition, so that the
+# player sees which one fails (owner, 2026-12-29). test_proxy_war.py holds the ties below to
+# te_px_stands_with.
+
 # Scope: a country at war (an enemy of the client). It and $US$ stand together:
 # subject and overlord either way, alliance, defensive pact or power bloc.
 te_px_stands_with = {
@@ -44,36 +48,106 @@ te_px_can_be_client = {
 # Scope: country, the backer. Free to arm someone: no client, no arming of a
 # colony's rebels (decolonization_events.74), and no pact broken this year.
 te_px_free_to_arm = {
-	is_revolutionary = no
-	in_default = no
-	NOT = { has_variable = te_px_client }
-	NOT = { has_variable = te_px_rb_mv }
-	NOT = { has_variable = te_px_barred }
-	NOT = { has_variable = decol_iw_arming }
+	# the actions' selectable asks this already
+	hidden_trigger = { is_revolutionary = no }
+	custom_tooltip = {
+		text = te_px_need_no_client_tt
+		NOT = { has_variable = te_px_client }
+	}
+	custom_tooltip = {
+		text = te_px_need_no_rebels_tt
+		NOR = {
+			has_variable = te_px_rb_mv
+			has_variable = decol_iw_arming
+		}
+	}
+	custom_tooltip = {
+		text = te_px_need_solvent_tt
+		in_default = no
+	}
+	custom_tooltip = {
+		text = te_px_need_year_tt
+		NOT = { has_variable = te_px_barred }
+	}
 }
 
 # Scope: country, the backer. Outside $CLIENT$'s war: not at war with it, beside
 # it, or against its enemies; not its subject; no truce with it.
 te_px_outside_war_of = {
-	NOT = { this = $CLIENT$ }
-	NOT = { has_war_with = $CLIENT$ }
-	NOT = { is_in_war_together = $CLIENT$ }
-	NOT = { is_subject_of = $CLIENT$ }
-	NOT = { has_truce_with = $CLIENT$ }
-	save_temporary_scope_as = te_px_t_backer
-	$CLIENT$ = {
-		NOT = {
-			any_enemy_in_war = { has_war_with = scope:te_px_t_backer }
+	hidden_trigger = { NOT = { this = $CLIENT$ } }
+	custom_tooltip = {
+		text = te_px_need_no_war_tt
+		NOT = { has_war_with = $CLIENT$ }
+	}
+	custom_tooltip = {
+		text = te_px_need_not_beside_tt
+		NOT = { is_in_war_together = $CLIENT$ }
+	}
+	custom_tooltip = {
+		text = te_px_need_no_enemy_tt
+		save_temporary_scope_as = te_px_t_backer
+		$CLIENT$ = {
+			NOT = {
+				any_enemy_in_war = { has_war_with = scope:te_px_t_backer }
+			}
 		}
+	}
+	custom_tooltip = {
+		text = te_px_need_not_subject_tt
+		NOT = { is_subject_of = $CLIENT$ }
+	}
+	custom_tooltip = {
+		text = te_px_need_no_truce_tt
+		NOT = { has_truce_with = $CLIENT$ }
 	}
 }
 
 # Scope: country, the backer. No enemy of $CLIENT$ stands with us.
 te_px_no_friend_against = {
 	save_temporary_scope_as = te_px_t_backer
-	$CLIENT$ = {
-		NOT = {
-			any_enemy_in_war = { te_px_stands_with = { US = scope:te_px_t_backer } }
+	custom_tooltip = {
+		text = te_px_need_enemy_ally_tt
+		$CLIENT$ = {
+			NOT = {
+				any_enemy_in_war = { has_treaty_alliance_with = { TARGET = scope:te_px_t_backer } }
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_px_need_enemy_pact_tt
+		$CLIENT$ = {
+			NOT = {
+				any_enemy_in_war = { has_treaty_defensive_pact_with = { TARGET = scope:te_px_t_backer } }
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_px_need_enemy_organization_tt
+		$CLIENT$ = {
+			NOT = {
+				any_enemy_in_war = { te_io_defends_with = { TARGET = scope:te_px_t_backer } }
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_px_need_enemy_bloc_tt
+		$CLIENT$ = {
+			NOT = {
+				any_enemy_in_war = { is_in_same_power_bloc = scope:te_px_t_backer }
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_px_need_enemy_subject_tt
+		$CLIENT$ = {
+			NOT = {
+				any_enemy_in_war = {
+					OR = {
+						is_subject_of = scope:te_px_t_backer
+						any_subject_or_below = { this = scope:te_px_t_backer }
+					}
+				}
+			}
 		}
 	}
 }
@@ -209,11 +283,42 @@ te_px_has_rebels = {
 # Scope: country, the backer. It could be seen arming rebels against $WHO$: no war, truce or
 # tie between the two.
 te_px_may_oppose = {
-	NOT = { this = $WHO$ }
-	NOT = { has_war_with = $WHO$ }
-	NOT = { is_in_war_together = $WHO$ }
-	NOT = { has_truce_with = $WHO$ }
-	NOT = { te_px_stands_with = { US = $WHO$ } }
+	hidden_trigger = { NOT = { this = $WHO$ } }
+	custom_tooltip = {
+		text = te_px_need_no_war_tt
+		NOT = { has_war_with = $WHO$ }
+	}
+	custom_tooltip = {
+		text = te_px_need_not_beside_tt
+		NOT = { is_in_war_together = $WHO$ }
+	}
+	custom_tooltip = {
+		text = te_px_need_no_truce_tt
+		NOT = { has_truce_with = $WHO$ }
+	}
+	custom_tooltip = {
+		text = te_px_need_target_ally_tt
+		NOT = { has_treaty_alliance_with = { TARGET = $WHO$ } }
+	}
+	custom_tooltip = {
+		text = te_px_need_target_pact_tt
+		NOT = { has_treaty_defensive_pact_with = { TARGET = $WHO$ } }
+	}
+	custom_tooltip = {
+		text = te_px_need_target_organization_tt
+		NOT = { te_io_defends_with = { TARGET = $WHO$ } }
+	}
+	custom_tooltip = {
+		text = te_px_need_target_bloc_tt
+		NOT = { is_in_same_power_bloc = $WHO$ }
+	}
+	custom_tooltip = {
+		text = te_px_need_target_subject_tt
+		NOR = {
+			is_subject_of = $WHO$
+			any_subject_or_below = { this = $WHO$ }
+		}
+	}
 }
 
 # The rebellion on record still runs. Scope: the backer.

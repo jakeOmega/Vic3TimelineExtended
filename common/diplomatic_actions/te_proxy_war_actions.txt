@@ -32,22 +32,20 @@ te_px_offer_action = {
 	}
 
 	possible = {
+		# te_px_can_be_client, a line each; potential asks for the war
 		custom_tooltip = {
-			text = te_px_need_client_tt
+			text = te_px_need_state_tt
+			scope:target_country = {
+				NOT = { is_country_type = decentralized }
+			}
+		}
+		custom_tooltip = {
+			text = te_px_need_not_colonial_tt
 			scope:target_country = { te_px_can_be_client = yes }
 		}
-		custom_tooltip = {
-			text = te_px_need_free_tt
-			te_px_free_to_arm = yes
-		}
-		custom_tooltip = {
-			text = te_px_need_outside_tt
-			te_px_outside_war_of = { CLIENT = scope:target_country }
-		}
-		custom_tooltip = {
-			text = te_px_need_no_friend_tt
-			te_px_no_friend_against = { CLIENT = scope:target_country }
-		}
+		te_px_free_to_arm = yes
+		te_px_outside_war_of = { CLIENT = scope:target_country }
+		te_px_no_friend_against = { CLIENT = scope:target_country }
 		custom_tooltip = {
 			text = te_px_need_influence_tt
 			influence >= te_px_pact_influence
@@ -221,10 +219,7 @@ te_px_arms_action = {
 
 		requirement_to_maintain = {
 			trigger = {
-				custom_tooltip = {
-					text = te_px_need_outside_tt
-					te_px_outside_war_of = { CLIENT = scope:target_country }
-				}
+				te_px_outside_war_of = { CLIENT = scope:target_country }
 			}
 		}
 
@@ -280,14 +275,8 @@ te_px_rebels_action = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_px_need_free_tt
-			te_px_free_to_arm = yes
-		}
-		custom_tooltip = {
-			text = te_px_need_opposed_tt
-			te_px_may_oppose = { WHO = scope:target_country }
-		}
+		te_px_free_to_arm = yes
+		te_px_may_oppose = { WHO = scope:target_country }
 	}
 
 	accept_effect = {
@@ -328,10 +317,7 @@ te_px_rebels_action = {
 
 		requirement_to_maintain = {
 			trigger = {
-				custom_tooltip = {
-					text = te_px_need_opposed_tt
-					te_px_may_oppose = { WHO = scope:target_country }
-				}
+				te_px_may_oppose = { WHO = scope:target_country }
 			}
 		}
 

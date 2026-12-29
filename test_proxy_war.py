@@ -42,6 +42,36 @@ def _value(name):
     return float(re.search(rf"^{name} = (-?[\d.]+)\s*$", VALUES, re.M)[1])
 
 
+class ConditionLineTests(unittest.TestCase):
+    """Each condition of an action has its own line, so the player sees which one fails (owner, 2026-12-29)."""
+    CHECKS = ("te_px_free_to_arm", "te_px_outside_war_of", "te_px_no_friend_against", "te_px_may_oppose")
+
+    def test_every_condition_says_itself(self):
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for name in self.CHECKS:
+            block = _block(TRIGGERS, name)
+            # at the check's own depth stand only lines with a text, and what is impossible anyway
+            top = set(re.findall(r"^\t(\w+) =", block, re.M))
+            keys = re.findall(r"text = (\w+)", block)
+            with self.subTest(check=name):
+                self.assertLessEqual(top, {"custom_tooltip", "hidden_trigger", "save_temporary_scope_as"})
+                self.assertEqual(len(keys), len(set(keys)))
+                for key in keys:
+                    self.assertRegex(loc, rf'(?m)^ {key}:0 "')
+
+    def test_the_ties_are_all_named(self):
+        """te_px_stands_with is what the others read; the actions' lines must cover each of its ties."""
+        ties = re.findall(r"^\t\t(\w+) =", _block(TRIGGERS, "te_px_stands_with"), re.M)
+        self.assertEqual(len(ties), 6)
+        for name in ("te_px_no_friend_against", "te_px_may_oppose"):
+            for tie in ties:
+                self.assertEqual(len(re.findall(rf"\b{tie} =", _block(TRIGGERS, name))), 1, (name, tie))
+
+    def test_the_actions_use_them_bare(self):
+        self.assertNotRegex(OFFER + ACTION + REBELS_ACTION,
+                            rf"text = \w+\s+(?:{'|'.join(self.CHECKS)}) =")
+
+
 class SwitchTests(unittest.TestCase):
     def test_every_way_in_reads_the_switch(self):
         potential = OFFER[OFFER.index("potential = {"):OFFER.index("possible = {")]
