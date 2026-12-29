@@ -321,6 +321,18 @@ class ModernEconomyTest(EconomyTest):
         self.assertEqual(0, self.levels["AST", "nuclear_plant"])
         self.assertEqual(0, self.levels["ITA", "nuclear_plant"])
 
+    def test_steel_comes_from_the_furnaces_each_country_has(self):
+        electric, coal = Counter(), Counter()
+        for path in (MOD / "common" / "history" / "buildings").glob("*.txt"):
+            for part in path.read_text(encoding="utf-8-sig").split("create_building = {")[1:]:
+                if 'building = "building_steel_mill"' in part:
+                    tag = re.search(r'country = "c:(\w+)"', part)[1]
+                    kind = coal if re.search(r"pm_(basic_oxygen_steelmaking|open_hearth|bessemer|blister_steel)", part) else electric
+                    kind[tag] += sum(int(x) for x in re.findall(r"levels = (\d+)", part))
+        self.assertGreater(coal["CHI"], 6 * electric["CHI"])
+        self.assertGreater(electric["USA"], coal["USA"])
+        self.assertGreater(coal["JAP"], electric["JAP"])
+
     def test_people_start_with_what_the_game_keeps_up(self):
         # Rich countries fell from 26 to 20 within the fifth test game, and none below 10
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "population").glob("*.txt"))

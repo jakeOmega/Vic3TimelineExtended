@@ -142,6 +142,10 @@ DUG = {"coal": {"building_coal_mine": 0.93, "building_graphite_mine": 0.07},
        "copper": {"building_copper_mine": 1.0},
        "lead": {"building_lead_mine": 1.0}, "sulfur": {"building_sulfur_mine": 1.0},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
+# What a country digs a large part of and still buys abroad on balance, so its mines make no more than it uses itself. Otherwise
+# China, with its real steel, gave up its rice fields for the income it had from selling these (sources in docs/economy_method.md). It buys
+# coal too, but uses far less of it here than in reality, and would dig half as much
+BUYERS = {"CHI": ("iron", "copper", "lead", "sulfur")}
 # Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that
 # is made at home whatever the table says)}, so that no industry leans on trade alone
 MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.5),    # at 0.2 Korea shipped more chips than the centers of its buyers carry
@@ -153,6 +157,9 @@ MADE = {"electronic_components": ("building_electronic_components_and_semiconduc
         "digital_assets": ("building_software_industry", ("software_revenue",), 0.5),
         "robotics": ("building_robotics_industry", ("robots_made",), 0.6),
         "tourism": ("building_tourism_industry", ("tourism_receipts",), 0.3)}
+MILL = "building_steel_mill"
+# Its furnaces that burn coal, oldest first. The others melt with electricity
+COAL_FURNACES = tuple(f"pm_{m}" for m in "blister_steel_process bessemer_process open_hearth_process basic_oxygen_steelmaking".split())
 PITS = 0.4                  # the part of its income that all of a country's mines may bring in together
 LANDLESS = 15               # what a year's work in a simple factory adds, for the farmers a country has no land for
 SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
@@ -268,7 +275,9 @@ def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: flo
 
 
 @cache
-def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float, behind: int = 0) -> list[Recipe]:
+def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float, behind: int = 0,
+         base: str = "") -> list[Recipe]:
+    """The recipes with its best base method, or the one so many steps behind it, or the one named."""
     block = game()["Buildings"][building]
     if not set(plain(block, "unlocking_technologies")) <= techs:
         return []
@@ -288,6 +297,8 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
             allowed = [n for n in known if not method(n).after or set(method(n).after) & ({*combo} | ahead)]
             if not allowed:
                 picked = [None]
+            elif i == 0 and base:
+                picked = [n for n in allowed if n == base]
             elif i == 0 and building == "building_urban_center":
                 # The game sets how many there are, so what each makes has to fit the buyers. No department stores: they ask for
                 # half as many people again, and in the eighteenth test game the towns that had them, in Britain, France and Italy, found
@@ -398,6 +409,49 @@ def power(tag: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> 
         for good, amount in r.goods.items():
             goods[good] += n * amount
     return [Recipe("building_power_plant", chosen["building_power_plant"][1].methods, dict(goods), jobs, infrastructure)]
+
+
+@cache
+def coal_steel() -> dict[str, float]:
+    """{country: the part of its steel that comes from furnaces that burn coal}, from data/industry.csv."""
+    return {tag: (made["steel_oxygen"] + made["steel_open_hearth"]) / total for tag, made in industry().items()
+            if (total := made["steel_oxygen"] + made["steel_open_hearth"] + made["steel_electric"])}
+
+
+@cache
+def furnaces(tag: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> dict[tuple[str, ...], list[tuple[Recipe, float]]]:
+    """{the methods a country's mixed mill goes by: [(a kind of mill, its part of the levels)]}: its newest coal furnace and its
+    newest electric one, in the parts that make its steel. Left to choose, the plan ran China's mills on electric methods, for their
+    jobs, and in the twenty-fifth test game the world's steel gave off 2% of all emissions instead of 7%."""
+    if tag not in coal_steel() or not recipes(MILL, techs, laws, gdp):
+        return {}
+    group = plain(game()["Buildings"][MILL], "production_method_groups")[0]
+    known = [n for n in plain(game()["PM Groups"][group], "production_methods")
+             if set(method(n).techs) <= techs and not method(n).special and not set(method(n).goods) & LATER]
+    coal, electric_ = [n for n in known if n in COAL_FURNACES], [n for n in known if n not in COAL_FURNACES]
+    if not coal or not electric_:
+        return {}
+    found = {}
+    for behind in next(steps for most, steps in OLDER if gdp < most):
+        kinds = [ways(MILL, techs, laws, gdp, behind, names[-1]) for names in (coal, electric_)]
+        for pair in zip(*kinds, strict=True):
+            parts = [part / r.goods["steel"] for part, r in zip((coal_steel()[tag], 1 - coal_steel()[tag]), pair)]
+            mix = [(r, part / sum(parts)) for r, part in zip(pair, parts) if part]
+            found[max(mix, key=lambda e: e[1])[0].methods] = mix
+    return found
+
+
+def mills(tag: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
+    """A country's mills as one kind, so that the balance keeps to its real mix of furnaces. settle() tells them apart again."""
+    found = []
+    for methods, mix in furnaces(tag, techs, laws, gdp).items():
+        goods: dict[str, float] = defaultdict(float)
+        for r, part in mix:
+            for good, amount in r.goods.items():
+                goods[good] += part * amount
+        found.append(Recipe(MILL, methods, dict(goods), sum(part * r.jobs for r, part in mix),
+                            sum(part * r.infrastructure for r, part in mix)))
+    return found or recipes(MILL, techs, laws, gdp)
 
 
 @cache
@@ -674,8 +728,8 @@ def zones() -> list[Territory]:
 
 def kinds_of(zone: Territory, building: str) -> list[Recipe]:
     """The ways a zone can run a building."""
-    make = power if building == "building_power_plant" else recipes
-    return make(zone.owner if make is power else building, zone.techs, zone.laws, zone.income)
+    make = {"building_power_plant": power, MILL: mills}.get(building)
+    return (make or recipes)(zone.owner if make else building, zone.techs, zone.laws, zone.income)
 
 
 def at_scale(t: Territory) -> None:
@@ -1078,6 +1132,8 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                     most[tag] = r.goods[good] * min(sum(t.cap(mine) for t in members),
                                                    DIGGERS * sum(t.workforce for t in members) / r.jobs,
                                                    DIGGING * sum(t.output for t in members) / max(worth, 1.0))
+                    if good in BUYERS.get(tag, ()):
+                        most[tag] = min(most[tag], part * books[tag][good][1])
             left, open_, got = part * wanted, set(best), defaultdict(float)
             while left > 1 and open_:
                 shares = {tag: dug_shares()[mine][tag] for tag in open_}
@@ -1485,7 +1541,8 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
     wanted: dict[str, list[tuple[Recipe, float]]] = defaultdict(list)
     for r, x in zip(zone.recipes, zone.levels):
         if x > 0.01:
-            wanted[r.building].append((r, x))
+            mix = furnaces(zone.owner, zone.techs, zone.laws, zone.income).get(r.methods) if r.building == MILL else None
+            wanted[r.building] += [(kind, x * part) for kind, part in mix or [(r, 1.0)]]
     power: dict[str, dict[str, float]] = {s: defaultdict(float) for s in states}
     for s, n in states.items():
         for good, amount in wants(zone, {}).items():
