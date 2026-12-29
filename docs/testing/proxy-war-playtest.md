@@ -11,7 +11,7 @@ Each logs once a game to `debug.log`.
 |---|---|---|---|---|
 | `px_pact_on_rebels` | a backer's first month arming a revolutionary or secessionist country | the arms pact still stands a month after it was made | (logged as `px_pact_stands`) | see the next row |
 | `px_pact_stands` | a backer's first month finds its pact gone with the war still on | never logged OK | the engine refused or dropped the pact | keep the record alone and drop the pact, as `decol_iw_arming` does |
-| `ins_province_read` | the first country with 60% of its land held by enemies | script reads who controls a state's provinces in a war | no state counts as occupied, so there is no Resistance at all | count every state as held by the share of the country that is (`enemy_occupation`), by the enemy with the largest army |
+| `ins_province_read` | the first country with 95% of its land held by enemies | script reads who controls a state's provinces in a war | no state counts as occupied, so there is no Resistance at all | count every state as held by the share of the country that is (`enemy_occupation`), by the enemy with the largest army |
 
 ## To look at
 

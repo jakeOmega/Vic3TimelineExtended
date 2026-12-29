@@ -14,3 +14,18 @@ Nothing is deployed: the installed mod stays as it is.
 4. `error.log` lines that name `every_province`, `controller` or `rs_list`.
 
 **Reads well if** `held by` adds up to `lost`, and countries with an `enemy_occupation` over 0.1 list at least one state.
+
+## Run on 29 December (main 608e9408, 1836)
+
+| State (owner) | 6 February | 5 April | 8 May |
+|---|---|---|---|
+| Kashmir (Ladakh) | 0 of 27 lost | 27 of 27 | the country is gone |
+| Santa Catarina (Brazil) | not at war there | 20 of 20 | 20 of 20 |
+| Fezzani Tripoli (Fezzan) | not at war there | 0 of 48 | 48 of 48 |
+
+- **It reads well.** `held by` added up to `lost` each time, and the map agreed where it was checked.
+- **A state fell whole** in all three. `enemy_occupation` climbs first: Ladakh had 0.256 and Fezzan 0.335 with nothing lost.
+  So the second half of "reads well" above was wrong.
+- **Count in a script value.** The same `every_province` count written as an effect gave 0 for a fully lost state, and
+  `any_province` in a trigger named holders that weren't there.
+- A decree in an occupied state stays and can be canceled. Whether one can be issued there wasn't seen.

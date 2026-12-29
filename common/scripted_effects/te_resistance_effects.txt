@@ -373,11 +373,11 @@ te_ins_sum_up = {
 }
 
 # Once a game: whether a state's provinces say who controls them during a war. Scope: the
-# occupied country, half of it held by enemies.
+# occupied country, nearly all of it held by enemies: the figure climbs before a state falls.
 te_ins_province_check = {
 	if = {
 		limit = {
-			enemy_occupation >= 0.6
+			enemy_occupation >= 0.95
 			NOT = { has_global_variable = te_ins_province_checked }
 		}
 		set_global_variable = te_ins_province_checked
