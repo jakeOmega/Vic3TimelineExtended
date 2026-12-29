@@ -18,6 +18,10 @@ te_io_vote_months = 3
 # goes that way two times in three or more (te_io_yes_chance).
 te_io_lean_at = 10
 te_io_lean_against = -10
+# Relations with the member it likes least at which a country would gladly defend it: each
+# point short takes one off how much it wants in (te_io_why_worst), down to the second.
+te_io_worst_at = 30
+te_io_worst_most = -80
 # Relations a consultation's members grow toward.
 te_io_calm_to = 50
 
@@ -500,7 +504,7 @@ te_io_joint_relations = -30
 
 # What a country thinks of a seat, by its parts. Scope: country, with
 # scope:te_io_c the same country and scope:te_io_o the organization.
-# Its average relations with the members. Relations are always read as
+# Its average relations with the members, and for a draft with the others willing to join. Relations are always read as
 # "relations(scope:X)", from the one country to the other: X.relations:this compares
 # X with itself and is 0.
 te_io_st_rel = {
@@ -511,6 +515,17 @@ te_io_st_rel = {
 			limit = { NOT = { this = scope:te_io_c } }
 			add = "relations(scope:te_io_c)"
 		}
+		if = {
+			limit = { has_variable_list = te_io_w }
+			every_in_list = {
+				variable = te_io_w
+				limit = {
+					NOT = { this = scope:te_io_c }
+					te_io_outsider = yes
+				}
+				add = "relations(scope:te_io_c)"
+			}
+		}
 	}
 	divide = {
 		value = 0
@@ -519,6 +534,17 @@ te_io_st_rel = {
 				variable = te_io_m
 				limit = { NOT = { this = scope:te_io_c } }
 				add = 1
+			}
+			if = {
+				limit = { has_variable_list = te_io_w }
+				every_in_list = {
+					variable = te_io_w
+					limit = {
+						NOT = { this = scope:te_io_c }
+						te_io_outsider = yes
+					}
+					add = 1
+				}
 			}
 		}
 		min = 1
@@ -705,6 +731,43 @@ te_io_why_bloc = {
 		add = -40
 	}
 }
+# Its relations with the member it likes least, te_io_worst_at at most. Whoever is willing to join
+# a draft counts as a member of it. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_least = {
+	value = te_io_worst_at
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = { NOT = { this = scope:te_io_c } }
+			max = "relations(scope:te_io_c)"
+		}
+		if = {
+			limit = { has_variable_list = te_io_w }
+			every_in_list = {
+				variable = te_io_w
+				limit = { NOT = { this = scope:te_io_c } }
+				max = "relations(scope:te_io_c)"
+			}
+		}
+	}
+}
+# A common defense means defending every member, so the one it likes least decides (the owner,
+# 2026-12-29). It weighs half on a member, which has given its word already: otherwise every pact
+# would come apart with its members' moods.
+te_io_why_worst = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
+		add = te_io_least
+		subtract = te_io_worst_at
+		if = {
+			limit = { te_io_is_member = yes }
+			multiply = 0.5
+		}
+		min = te_io_worst_most
+		round = yes
+	}
+}
 te_io_st_against = {
 	value = te_io_why_other
 	add = te_io_why_clash
@@ -713,6 +776,7 @@ te_io_st_against = {
 	add = te_io_why_embargo
 	add = te_io_why_isolation
 	add = te_io_why_bloc
+	add = te_io_why_worst
 }
 
 # ---- the rules (te_io_u_1 to te_io_u_10, listed at the head of te_io_effects.txt) ---------

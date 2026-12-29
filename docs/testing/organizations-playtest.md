@@ -98,4 +98,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 25. Stationed Forces (2026-12-28): the country they stand in can call the one that sent them when a play opens against it, as with a guarantee.
 26. Embargoing a Member (2026-12-28): with Expulsion Vote, a member's embargo on another opens one vote and no second while it stands.
 27. Parts of continents (2026-12-28): the AI's own organizations and those of an older save still name and admit by whole continent.
-1957. Support for Entry's worth (2026-12-29): offered by a member of a large organization, the AI's acceptance shows a point or two, not 25.
+28. Support for Entry's worth (2026-12-29): offered by a member of a large organization, the AI's acceptance shows a point or two, not 25.
+29. Smaller defense organizations (2026-12-29): in an observer game or an old save, new ones start with a handful of members and few pass
+    about 20 (a guess, not measured), but the AI still founds some. If none appear, lower `te_io_worst_at` (30). One of 50 in an old save shrinks over the years.
