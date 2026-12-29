@@ -721,7 +721,15 @@ te_aw_find_enemies = {
 			save_scope_as = te_aw_e
 			te_aw_mark_reach = yes
 			if = {
-				limit = { any_scope_state = { te_aw_reach_here > 0 } }
+				limit = {
+					any_scope_state = { te_aw_reach_here > 0 }
+					# An enemy in two wars may come up twice.
+					NOT = {
+						scope:te_aw_a = {
+							is_target_in_variable_list = { name = te_aw_enemies target = scope:te_aw_e }
+						}
+					}
+				}
 				set_variable = { name = te_aw_threat_by value = scope:te_aw_a days = 62 }
 				scope:te_aw_a = {
 					add_to_variable_list = { name = te_aw_enemies target = scope:te_aw_e }

@@ -199,14 +199,16 @@ te_aw_sent_now = {
 }
 # Everyone who bombs scope:te_aw_e this month is one force against its defense, whichever
 # war they come from (owner, 2026-12-29). The strength of the others is measured by
-# te_aw_note_with, before a raid, a forecast or a choice of enemy.
+# te_aw_note_with, before a raid, a forecast or a choice of enemy. It walks all countries,
+# since a walk of enemies in every war might meet one country twice.
 te_aw_with_us = {
 	value = 0
 	scope:te_aw_e = {
-		every_enemy_in_war = {
+		every_country = {
 			limit = {
-				NOT = { this = scope:te_aw_a }
 				te_aw_bombs = { WHOM = scope:te_aw_e }
+				NOT = { this = scope:te_aw_a }
+				has_war_with = scope:te_aw_e
 			}
 			add = te_aw_sent_now
 		}
@@ -825,16 +827,22 @@ te_aw_p_defense = {
 # country that reaches us, and the share of them our defense stops.
 te_aw_p_raid_measure = {
 	value = 0
-	every_enemy_in_war = {
-		limit = { te_aw_bombs = { WHOM = scope:te_aw_pc } }
+	every_country = {
+		limit = {
+			te_aw_bombs = { WHOM = scope:te_aw_pc }
+			has_war_with = scope:te_aw_pc
+		}
 		add = te_aw_sent_now
 	}
 }
 # The same for the AI's choice, with every wing they have. SCOPE: scope:te_aw_a.
 te_aw_raid_on_us = {
 	value = 0
-	every_enemy_in_war = {
-		limit = { te_aw_bombs = { WHOM = scope:te_aw_a } }
+	every_country = {
+		limit = {
+			te_aw_bombs = { WHOM = scope:te_aw_a }
+			has_war_with = scope:te_aw_a
+		}
 		add = te_aw_force_now
 	}
 }
