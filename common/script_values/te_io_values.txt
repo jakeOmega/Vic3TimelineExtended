@@ -733,7 +733,7 @@ te_io_why_bloc = {
 }
 # Its relations with the member it likes least, te_io_worst_at at most. Whoever is willing to join
 # a draft counts as a member of it. Scope: country, saved as te_io_c, with scope:te_io_o.
-te_io_worst = {
+te_io_least = {
 	value = te_io_worst_at
 	scope:te_io_o = {
 		every_in_list = {
@@ -758,7 +758,7 @@ te_io_why_worst = {
 	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
-		add = te_io_worst
+		add = te_io_least
 		subtract = te_io_worst_at
 		if = {
 			limit = { te_io_is_member = yes }

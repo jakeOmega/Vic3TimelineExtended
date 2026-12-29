@@ -132,7 +132,7 @@ class EmptyBlockTests(unittest.TestCase):
         self.assertEqual(flags, [])
 
     def test_a_script_values_max_is_content_in_an_every(self):
-        # te_io_values.txt, te_io_worst: the least of a list's figures.
+        # te_io_values.txt, te_io_least: the least of a list's figures.
         value = "sv = {\n\t%s = {\n\t\tlimit = { a = yes }\n\t\tmax = gdp\n\t}\n}\n"
         self.assertEqual(_blocks(value % "every_scope_state"), [])
         self.assertEqual(len(_blocks(value % "ordered_scope_state")), 1)

@@ -3501,7 +3501,7 @@ te_io_why_names = {
 	}
 	if = {
 		limit = { has_variable = te_io_why_worst }
-		set_variable = { name = te_io_wr value = scope:te_io_c.te_io_worst }
+		set_variable = { name = te_io_wr value = scope:te_io_c.te_io_least }
 		scope:te_io_o = {
 			every_in_list = {
 				variable = te_io_m
