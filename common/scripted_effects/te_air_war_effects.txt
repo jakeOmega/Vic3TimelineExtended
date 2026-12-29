@@ -25,7 +25,7 @@
 #                   3 Cities
 #   te_aw_enemies   list: the enemies its bombers reach, rebuilt each month
 #   te_aw_enemy     the one it aims at
-#   te_aw_allies    list: neighbors on its side whose interceptors help it
+#   te_aw_allies    list: neighbors whose interceptors help it, marked again for each attacker
 #   te_aw_plan      the share that gets through, in the raid being worked out
 #   te_aw_hits      states hit last month        te_aw_hit_list  which
 #   te_aw_p_foe     a player's: the air defense of the enemy it aims at
@@ -38,6 +38,7 @@
 #   te_aw_told_home te_aw.2 has been fired for this war
 #   te_aw_spare     timed: the AI spares cities, having said so in te_aw.2
 #   te_aw_flies     timed: its side has an Air Base to fly from (te_aw_mark_side)
+#   te_aw_apart     timed: that side is marked against one enemy (te_aw_mark_side_against)
 #   te_aw_threat_by timed: a country whose bombers reach it
 #   te_aw_by        timed: the last country that bombed it
 #   te_aw_dead      its dead of this war's raids
@@ -517,13 +518,32 @@ te_aw_change_doctrine = {
 te_aw_war_month = {
 	set_variable = te_aw_war
 	te_aw_find_enemies = yes
-	te_aw_mark_allies = yes
+	# For the panel: those who help against the country that bombs us, or else one that could.
+	if = {
+		limit = { has_variable = te_aw_by }
+		var:te_aw_by ?= { save_scope_as = te_aw_foe }
+	}
+	else_if = {
+		limit = { has_variable = te_aw_threat_by }
+		var:te_aw_threat_by ?= { save_scope_as = te_aw_foe }
+	}
+	if = {
+		limit = { exists = scope:te_aw_foe }
+		te_aw_mark_allies = { FOE = scope:te_aw_foe }
+	}
+	else_if = {
+		limit = { has_variable_list = te_aw_allies }
+		clear_variable_list = te_aw_allies
+	}
 	te_aw_count_terror = yes
 	if = {
 		limit = { te_aw_ai_needs_wings = yes }
 		if = {
 			limit = { has_variable = te_aw_enemy }
-			var:te_aw_enemy = { save_scope_as = te_aw_e }
+			var:te_aw_enemy = {
+				save_scope_as = te_aw_e
+				te_aw_mark_allies = { FOE = scope:te_aw_a }
+			}
 			if = {
 				limit = { is_ai = yes }
 				te_aw_ai_choose = yes
@@ -585,8 +605,59 @@ te_aw_mark_side = {
 		limit = { has_variable = te_aw_flies }
 		remove_variable = te_aw_flies
 	}
+	if = {
+		limit = { has_variable = te_aw_apart }
+		remove_variable = te_aw_apart
+	}
 	te_aw_mark_bases = yes
 	every_cobelligerent_in_war = { te_aw_mark_bases = yes }
+}
+
+# The same against scope:te_aw_e alone. The side is every co-belligerent in every war, so
+# with two wars at once an ally from one lends no base against an enemy in the other
+# (owner's question, 2026-12-29). Only then are the lists made again for this enemy, and
+# te_aw_apart says that they no longer hold the whole side. Scope: scope:te_aw_a, its side marked.
+te_aw_mark_side_against = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_aw_apart
+				any_cobelligerent_in_war = {
+					te_aw_has_bases = yes
+					NOT = { has_war_with = scope:te_aw_e }
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = te_aw_flies }
+			remove_variable = te_aw_flies
+		}
+		every_state = { te_aw_forget_near = yes }
+		set_variable = { name = te_aw_apart value = 1 days = 20 }
+		te_aw_mark_bases = yes
+		every_cobelligerent_in_war = {
+			limit = { has_war_with = scope:te_aw_e }
+			te_aw_mark_bases = yes
+		}
+	}
+}
+
+# Takes a state and its region off te_aw_mark_side's lists. Scope: state.
+te_aw_forget_near = {
+	if = {
+		limit = { is_in_list = te_aw_near_states }
+		remove_from_list = te_aw_near_states
+	}
+	region = {
+		if = {
+			limit = { is_in_list = te_aw_regions }
+			remove_from_list = te_aw_regions
+		}
+		if = {
+			limit = { is_in_list = te_aw_next_regions }
+			remove_from_list = te_aw_next_regions
+		}
+	}
 }
 
 # Scope: a country on our side; scope:te_aw_a.
@@ -610,7 +681,8 @@ te_aw_mark_near = {
 	region = { add_to_temporary_list = te_aw_next_regions }
 }
 
-# The neighbors on its side whose interceptors help it. Scope: country.
+# The neighbors on its side whose interceptors help it against $FOE$: those at war with it too.
+# Scope: country.
 te_aw_mark_allies = {
 	if = {
 		limit = { has_variable_list = te_aw_allies }
@@ -621,6 +693,7 @@ te_aw_mark_allies = {
 		limit = {
 			te_aw_interceptor_wings > 0
 			is_adjacent_to_country = scope:te_aw_helped
+			has_war_with = $FOE$
 		}
 		save_scope_as = te_aw_helper
 		scope:te_aw_helped = {
@@ -680,6 +753,7 @@ te_aw_find_enemies = {
 # How well scope:te_aw_a reaches each state of an enemy (te_aw_rate_reach), and 0 where its
 # own side stands already. Its side is marked first. Scope: the enemy, saved as te_aw_e.
 te_aw_mark_reach = {
+	scope:te_aw_a = { te_aw_mark_side_against = yes }
 	every_scope_state = {
 		set_variable = { name = te_aw_rng value = 0 days = 20 }
 		if = {
@@ -718,7 +792,7 @@ te_aw_rate_reach = {
 
 # Scope: scope:te_aw_a, with orders to bomb scope:te_aw_e.
 te_aw_raid = {
-	scope:te_aw_e = { te_aw_mark_allies = yes }
+	scope:te_aw_e = { te_aw_mark_allies = { FOE = scope:te_aw_a } }
 	set_variable = { name = te_aw_plan value = te_aw_through_now }
 	set_local_variable = { name = te_aw_force_left value = te_aw_sent_now }
 	# Reach was last marked for the last enemy in the walk, and another
@@ -1436,7 +1510,10 @@ te_aw_forecast_again = {
 			te_aw_has_bombers = yes
 		}
 		save_scope_as = te_aw_a
-		var:te_aw_enemy = { save_scope_as = te_aw_e }
+		var:te_aw_enemy = {
+			save_scope_as = te_aw_e
+			te_aw_mark_allies = { FOE = scope:te_aw_a }
+		}
 		te_aw_mark_side = yes
 		te_aw_forecast = yes
 	}
@@ -1603,6 +1680,7 @@ te_aw_end = {
 	remove_variable = te_aw_retraining
 	remove_variable = te_aw_far_fuel
 	remove_variable = te_aw_flies
+	remove_variable = te_aw_apart
 	remove_variable = te_aw_m_aeroplanes
 	remove_variable = te_aw_m_ammunition
 	remove_variable = te_aw_m_radios

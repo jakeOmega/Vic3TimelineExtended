@@ -29,6 +29,7 @@ class BomberRangeTest(unittest.TestCase):
         store = flat(jm.EFFECTS, "te_jmap_store_bomber_range")
         self.assertIn("te_aw_mark_side = yes", store)
         self.assertIn("every_state = { te_aw_rate_reach = { NAME = te_jmap_aw_rng DAYS = 62 } }", store)
+        self.assertIn("te_aw_mark_side_against = yes", _block(AIR_EFFECTS, "te_aw_mark_reach"))
         self.assertIn("te_aw_rate_reach = { NAME = te_aw_rng", _block(AIR_EFFECTS, "te_aw_mark_reach"))
 
     def test_only_a_click_or_the_viewers_month_stores(self):

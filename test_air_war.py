@@ -231,6 +231,21 @@ class RaidModel(unittest.TestCase):
                 self.assertEqual(self.year(*args), row)
 
 
+class SeveralWarsTests(unittest.TestCase):
+    """An ally in one war helps against no enemy in another (2026-12-29)."""
+
+    def test_bases_and_interceptors_count_against_a_shared_enemy_alone(self):
+        side = _block(EFFECTS, "te_aw_mark_side_against")
+        self.assertRegex(side, r"every_cobelligerent_in_war = \{\s+limit = \{ has_war_with = scope:te_aw_e \}\s+te_aw_mark_bases")
+        self.assertLess(side.index("te_aw_forget_near"), side.index("te_aw_mark_bases"))
+        self.assertIn("has_war_with = $FOE$", _block(EFFECTS, "te_aw_mark_allies"))
+        self.assertNotIn("te_aw_mark_allies = yes", EFFECTS)
+
+    def test_every_list_marked_is_forgotten(self):
+        marked = set(re.findall(r"add_to_temporary_list = (\w+)", EFFECTS))
+        self.assertEqual(marked, set(re.findall(r"remove_from_list = (\w+)", _block(EFFECTS, "te_aw_forget_near"))))
+
+
 class InfamyTests(unittest.TestCase):
     def test_cities_alone_cost_infamy_and_less_than_fades(self):
         """Infamy fades by 5 a year (BASE_YEARLY_INFAMY_DECAY_RATE), so bombing alone never makes a country infamous."""

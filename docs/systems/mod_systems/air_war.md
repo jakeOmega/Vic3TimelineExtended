@@ -78,6 +78,10 @@ effectiveness, fading over it. A raid flies with the bombers there are, not with
 0.8 for each interceptor wing, times effectiveness, and 0.4 for each Military Base level (at most 12), times the
 technology bonus; neighbors on its side add half their interceptors' points (`te_aw_allies`); all times 1.25 with Radar.
 
+A country's wars are one air war: one entry, one pool of wings, one enemy bombed at a time (`te_aw_enemy`). Its
+interceptors meet every attacker in full, whichever war it comes from. Allies help only against a country they fight too
+(`te_aw_mark_allies`).
+
 ## Reach
 
 Range counts from Air Bases, not from any land our side holds (owner, 2026-12-28). `te_aw_mark_side` lists our side's states
@@ -85,8 +89,9 @@ with a base, "our side" being every co-belligerent, and `te_aw_mark_reach` write
 1 in a base's strategic region, next to a base's state, or on the same Sea Node; 0.7 in the rest of a region reached so;
 otherwise 0, 0.4 with Jet Engine Technology and 0.7 with Supersonic Aircraft, or more with the late fuels. With no base on
 our side nothing is in reach, whatever the technology. A base in a state the enemy holds launches nothing
-(`te_aw_can_launch`), though its wings still count. A state our side already occupies is out. This doesn't use the nuclear
-system's `nd_reach` lists, which exist only for armed countries.
+(`te_aw_can_launch`), though its wings still count. A state our side already occupies is out. An ally's
+base counts only against enemies that ally fights: in separate wars `te_aw_mark_side_against` marks the side again for
+each enemy. The map shows the whole side's range. This doesn't use the nuclear system's `nd_reach` lists, which exist only for armed countries.
 
 One effect rates a state, `te_aw_rate_reach`, and the Map Room's Bomber Range (116) asks it for every state in the world, at
 peace too, so the map and the raids can't disagree. The entry paints
