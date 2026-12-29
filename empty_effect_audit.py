@@ -229,6 +229,10 @@ def _non_content_keys(key: str | None) -> frozenset | None:
     if key in _NON_CONTENT:
         return _NON_CONTENT[key]
     if _is_iterator(key):
+        # An `every_*` walks everything, so a `max` in one is a script value's
+        # clamp, content like `min`; vanilla's own values write both.
+        if key.startswith("every_"):
+            return frozenset(ITERATOR_PROPERTY_KEYS - {"max"})
         return frozenset(ITERATOR_PROPERTY_KEYS)
     return None
 
