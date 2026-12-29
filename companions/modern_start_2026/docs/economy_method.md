@@ -74,6 +74,15 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Services** opened at 0.49 of their base price in the twentieth and twenty-first test games and stood at 0.71 and 0.74 in December, with no more of them made. The
   game counts output about half at what it sells for, by a fit over 60 countries' output that is good to a sixth, so by that reckoning this alone
   is some fifth of the growth from February to December. The game sets the number of town centers, so it stays.
+- **No season.** In the twenty-fourth test game the world grew 0.4% from February to July and 7.1% from July to December by the log. Counted building
+  by building, goods made grew by some 7% and 6%, so there is no rhythm to the year: falling prices, those of services above all, hid the first half's growth.
+  The count gives the first half 3.5% with prices in, and why the log shows less isn't known. The fifteenth, the only log past New Year, stood still
+  in January 2027.
+- **Building firms' work** hardly counts in the game's output: over the twenty-first to twenty-fourth test games it is worth 0.02 of its base
+  value and 0.07 of its sales, against 0.41 and 0.59 for most buildings. So construction was less of the sixteenth game's growth than the two thirds given below.
+- **India slides** by December (0.98, 0.95 and 0.88 of its share in the twenty-fourth) as the main mod's business cycle turns down there: from 50 to 18
+  of 100, which takes a quarter off its services. It did so in five of the six games looked at, and boomed in the twentieth. Prices fall there after
+  the opening while the policy rate comes down late, which may be why. The mod's own system at work, so the plan leaves it.
 - **Growth in the first year.** World output grew 22% from February to December in the fifteenth test game and 11.8% from February to August in
   the sixteenth. In the fifteenth, buildings took newer methods and pay rose two and a half times, so the start gives newer methods (`OLDER`) and higher
   pay, and the AI looks for new methods less often (both in `zz_te_modern_start_defines.txt`). In the sixteenth only 9% of buildings changed methods by

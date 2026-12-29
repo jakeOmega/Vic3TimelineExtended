@@ -36,7 +36,7 @@ POPULATION = {
 		region_state:AZB = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.98 } }
 	}
 	s:STATE_BAGHDAD = {
-		region_state:IRQ = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.84 } }
+		region_state:IRQ = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.84 } }
 	}
 	s:STATE_BALKH = {
 		region_state:AFG = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.37 } }
@@ -45,7 +45,7 @@ POPULATION = {
 		region_state:PAK = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.59 } }
 	}
 	s:STATE_BASRA = {
-		region_state:IRQ = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.84 } }
+		region_state:IRQ = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.84 } }
 		region_state:KUW = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.96 } }
 	}
 	s:STATE_BLUE_NILE = {
@@ -73,7 +73,7 @@ POPULATION = {
 		region_state:RSF = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.54 } }
 	}
 	s:STATE_DEIR_EZ_ZOR = {
-		region_state:IRQ = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.84 } }
+		region_state:IRQ = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.84 } }
 		region_state:SYR = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.94 } }
 		region_state:SDF = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.94 } }
 	}
@@ -117,7 +117,7 @@ POPULATION = {
 	s:STATE_HAIL = {
 		region_state:ARA = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
 		region_state:EOT = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.94 } }
-		region_state:IRQ = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.84 } }
+		region_state:IRQ = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.84 } }
 		region_state:SYR = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.94 } }
 	}
 	s:STATE_HEDJAZ = {
@@ -218,7 +218,7 @@ POPULATION = {
 		region_state:EGY = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
 	}
 	s:STATE_MOSUL = {
-		region_state:IRQ = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.84 } }
+		region_state:IRQ = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.84 } }
 	}
 	s:STATE_NEJD = {
 		region_state:ARA = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
@@ -239,7 +239,7 @@ POPULATION = {
 		region_state:ALD = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.75 } }
 	}
 	s:STATE_PALESTINE = {
-		region_state:ISR = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
+		region_state:ISR = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
 		region_state:PAL = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.98 } }
 	}
 	s:STATE_PASHTUNISTAN = {
