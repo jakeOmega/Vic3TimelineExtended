@@ -20,11 +20,11 @@ Six languages have one: German (`german/`), Spanish (`spanish/`), Russian (`russ
 
 ## Languages with a partial memory
 
-French, Polish, Brazilian Portuguese and Turkish have a memory for only the base game texts the mod overwrites (`localization/english/replace/`). Without it, a player whose base game is in Polish would see an English word where the base game has a Polish one (owner, 2026-12-29). The mod's own texts stay English for them, so `status` counts nearly every key as missing: that is expected, and a translation pass leaves these four out. They have no `BRIEF.md` or `terms.json`.
+French, Polish, Brazilian Portuguese and Turkish have a memory for only the base game texts the mod overwrites (`localization/english/replace/`). Without it, a player whose base game is in Polish would see an English word where the base game has a Polish one (owner, 2026-12-29). All of the file is translated except the two construction readouts, which hold no words. When you change a line there, change these four too: a changed line goes back to English in them. The mod's own texts stay English for them, so `status` counts nearly every key as missing: that is expected, and a translation pass leaves these four out. They have no `BRIEF.md` or `terms.json`.
 
 ## Renaming a base game term
 
-Overwriting the English key is enough only where the language's own texts insert it (`$academics$`). Some languages write the declined name out by hand instead: when Academics became Professionals (2026-12-29), Russian had 28 such lines (modifier names and the qualification tooltips), Polish 16, French 4 and Turkish 1. Search `game/localization/<language>/` for the old word, and add each such key to that language's `tm/replace/timeline_extended_override.json` with `"base": <the renamed key>` and `"en"` equal to that key's English. The deploy writes these lines after the base key, in that language only.
+Overwriting the English key is enough only where the language's own texts insert it (`$academics$`). Some languages write the declined name out by hand instead: when Academics became Professionals (2026-12-29), Russian had 28 such lines (modifier names and the qualification tooltips), Polish 16, French 4 and Turkish 1. The rest of the overwritten file needed 61 more in French, 100 in Polish, 24 in Turkish and none in Portuguese, mostly acceptance levels and local conditions. Search `game/localization/<language>/` for the old word, and add each such key to that language's `tm/replace/timeline_extended_override.json` with `"base": <the renamed key>` and `"en"` equal to that key's English. The deploy writes these lines after the base key, in that language only.
 
 ## What differs by language
 
