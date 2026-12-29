@@ -57,9 +57,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
 - **What the last games showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
-  February and July of the twenty-first and twenty-second test games together, since one game says little (below). China stood at 0.93 and 1.01,
-  the United States at 1.00 and 1.09, India at 0.99 and 0.98, Russia at 1.02 and 1.01, Japan at 1.11 and 1.05, Germany at 1.04 and 0.99, France at
-  1.01 and 0.92, Italy at 1.06 and 0.90, Britain at 0.95 and 0.93 and Taiwan at 0.90 and 1.03.
+  February and July of the twenty-first to twenty-third test games together, the last with half the weight, since one game says little (below).
+  China stood at 0.95 and 0.99, the United States at 1.00 and 1.10, India at 0.98 and 0.98, Russia at 1.01 and 1.02, Japan at 1.09 and 1.03, Germany at
+  1.02 and 0.98, France at 1.03 and 0.95, Italy at 1.04 and 0.92, Britain at 0.96 and 0.93 and Taiwan at 0.90 and 1.00.
   `measured` turns that into more or fewer buildings, part of the way and by 1.6 times at most; Britain and Italy are at that limit.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
@@ -84,6 +84,19 @@ countries, since the Congo is too poor in the plan to run more mines.
   28% by the count used here, new levels gave 12 points, output per worker 9 (half of it in workplaces that had tripled in size), newer methods 9
   and better staffing 2, and prices took 4. The pools never settled: 3% of GDP on the first day, 9.5% in December. So every country's investors
   put aside 65% less (`te_modern_start_thrift`), fading over forty years. What a government orders and pays for is untouched.
+- **What was left.** With that cut the twenty-third test game grew 11.7% from February to December by its own count and 14% by the one used here:
+  new levels gave 6 points, output per worker 4.4, newer methods 3.8 and staffing 1.2, and prices took 1.3. Three things stood out.
+  - **Art, software and builders** gave about a third. Academies went from 710 to 1,723 levels and software companies from 1,097 to 1,474 (in
+    America from 89 to 232), while their prices fell from 1.06 and 1.02 of the base to 0.80 and 0.81. Builders sold at 0.70 in February, in America at 0.46,
+    and at 0.84 in December, which counts as growth. That was much of America's lead. So the plan makes more art (`ART`, `ACADEMIES`) and
+    software (`SCARCE`) and has a quarter fewer builders (`BUILDERS`).
+  - **Events of the 1800s** gave a third more output to the mines of 32 countries, the wells of 34 and more: the game's pool of first uses of
+    inventions runs in 2026 too. It is closed now, with seven pools of old national stories, as the 1946 start does
+    (`zz_te_modern_start_on_actions.txt`).
+  - **Climate policy.** 31 more countries took up the main mod's renewable investment between February and July, America, Germany, Britain and France
+    among them, and their wind and solar plants made a fifth more. Many such policies are older than 2026, so they belong in the start. Not done.
+  The AI also looks for new methods less often still (0.003). The war with Russia from August shows little: from July to December Russia's output
+  stood still and that of the NATO members without America grew 9%, much like China's.
 - **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1.
   In America companies had spent some 330M and in China 420M on buildings that stood already. Buying costs 250 per construction point, so a
   chip factory is 2.5M and a data network 1.25M. At a tenth of vanilla's `BUILDING_PRIVATIZATION_CHANCE` they still spent 250M and 140M in

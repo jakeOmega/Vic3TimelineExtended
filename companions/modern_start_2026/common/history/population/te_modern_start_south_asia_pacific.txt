@@ -49,7 +49,7 @@ POPULATION = {
 		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }
 	}
 	s:STATE_EASTERN_NEW_GUINEA = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 		region_state:PPU = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.87 } }
 	}
 	s:STATE_EAST_BENGAL = {
@@ -60,7 +60,7 @@ POPULATION = {
 	}
 	s:STATE_EAST_JAVA = {
 		region_state:IDN = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.96 } }
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_EAST_MICRONESIA = {
 		region_state:MHL = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.96 } }
@@ -125,10 +125,10 @@ POPULATION = {
 		region_state:NRU = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.97 } }
 	}
 	s:STATE_NEW_SOUTH_WALES = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_NORTHERN_TERRITORY = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_NORTH_BORNEO = {
 		region_state:MLY = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
@@ -152,7 +152,7 @@ POPULATION = {
 		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }
 	}
 	s:STATE_QUEENSLAND = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_RAJPUTANA = {
 		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }
@@ -168,7 +168,7 @@ POPULATION = {
 		region_state:SLB = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.58 } }
 	}
 	s:STATE_SOUTH_AUSTRALIA = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_SOUTH_ISLAND = {
 		region_state:NZL = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
@@ -182,10 +182,10 @@ POPULATION = {
 	}
 	s:STATE_TAHITI = {
 		region_state:FRA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
-		region_state:CHL = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.96 } }
+		region_state:CHL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.96 } }
 	}
 	s:STATE_TASMANIA = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_TENASSERIM = {
 		region_state:SIA = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.91 } }
@@ -204,13 +204,13 @@ POPULATION = {
 		region_state:VNT = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.88 } }
 	}
 	s:STATE_VICTORIA = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_VISAYAS = {
 		region_state:PHI = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.98 } }
 	}
 	s:STATE_WESTERN_AUSTRALIA = {
-		region_state:AST = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
+		region_state:AST = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_WESTERN_NEW_GUINEA = {
 		region_state:IDN = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.96 } }

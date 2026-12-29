@@ -159,14 +159,18 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # How much more or less of a good to make than its users' own balances ask for, so that the estimate's world prices come out near
 # their base: ships and ores were 20 to 60% above it, and tourism 23% below.
 # Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
-# Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. More chips than this cost Taiwan a quarter of its output in the estimate
+# Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. At 1.6 software opened the
+# twenty-third at 1.02, and the AI made 74% more by December and brought it to 0.81. More chips than this cost Taiwan a quarter of its output in the estimate
 SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
-          "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 1.6, "fertilizer": 1.2}
-BUILDERS = 1.5              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
+          "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.1, "fertilizer": 1.2}
+BUILDERS = 1.1              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
                             # twenty-first test game asked for 93,000 in February and got 82,000. At 1.75, in the twenty-second, builders kept
-                            # three quarters of their crews and sold at 0.73 of the base price
-ACADEMIES = 3               # the most art academies for ten million people. With 1 the AI built six times as many by December, at first for 1.2 times
+                            # three quarters of their crews and sold at 0.73 of the base price. At 1.5, in the twenty-third, with investors who
+                            # put less aside, sites asked for 63,000 in February and 54,000 in December, and builders sold at 0.70, in America at 0.46
+ACADEMIES = 6               # the most art academies for ten million people. With 1 the AI built six times as many by December, at first for 1.2 times
                             # the base price of art
+ART = 2.0                   # how much more art to make than people buy at its base price. They buy far more as it gets cheaper: in the twenty-third
+                            # test game the AI made nearly four times as much by December, at 1.06 of the base price in February and 0.80 then
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 MINERS = 0.7                # the part of a state's own workers its mines may take, however much lies in the ground
@@ -801,6 +805,7 @@ def buys(t: Territory, supply: dict[str, float]) -> dict[str, float]:
 def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     """What its people buy, and what its offices, new buildings and shipping use."""
     found = buys(t, supply)
+    found["fine_art"] *= ART
     # New building beyond repairs, and what offices and universities use
     found["construction"] += t.population / 1e6 * BUILDERS * t.gdp / 1000
     for _, levels, recipe in offices(t):

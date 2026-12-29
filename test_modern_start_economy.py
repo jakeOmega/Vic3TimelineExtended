@@ -351,9 +351,10 @@ class ModernEconomyTest(EconomyTest):
             self.assertLess(most, 0.5 * self.levels[tag, "trade_center"], tag)
 
     def test_there_are_about_as_many_trade_centers_as_earned_their_keep(self):
-        # The sixth test game had 24,611: 20,780 staffed in February, 11,380 at the end of the year. The fifteenth had 11,867 and staffed 9,382 in July
+        # The sixth test game had 24,611: 20,780 staffed in February, 11,380 at the end of the year. The fifteenth had 11,867 and staffed 9,382 in July,
+        # and the twenty-third 10,347 and 8,622
         total = sum(n for (_, b), n in self.levels.items() if b == "trade_center")
-        self.assertTrue(10000 < total < 21000, total)
+        self.assertTrue(9000 < total < 21000, total)
 
     def test_landlocked_countries_have_no_ports(self):
         for row in table("systems/transit.csv"):
