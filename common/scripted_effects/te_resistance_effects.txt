@@ -435,11 +435,11 @@ te_ins_province_check = {
 te_ins_refresh_occupied = {
 	te_ins_drop_occupied_modifiers = yes
 	if = {
-		limit = { te_ins_weight > 0 }
+		limit = { te_ins_own_weight > 0 }
 		add_modifier = {
 			name = te_ins_peoples_war_modifier
 			months = 2
-			multiplier = te_ins_weight
+			multiplier = te_ins_own_weight
 		}
 	}
 	te_ins_sync_bar_occupied = yes

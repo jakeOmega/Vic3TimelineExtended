@@ -3708,19 +3708,7 @@ decolonization_events.24 = {
 			}
 			scope:decol_stake_rebels = {
 				set_owes_obligation_to = { country = scope:decol_stake_backer setting = yes }
-				# One patron's reckoning at a time.
-				if = {
-					limit = { NOT = { has_variable = decol_patron } }
-					random = {
-						chance = decol_stake_blowback_chance
-						set_variable = { name = decol_patron value = scope:decol_stake_backer }
-						random_list = {
-							1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_short } }
-							1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_mid } }
-							1 = { trigger_event = { id = decolonization_events.25 days = decol_stake_blowback_days_long } }
-						}
-					}
-				}
+				decol_stake_may_turn = yes
 			}
 		}
 		# Self-check, once a game: a settled stake counted what was sent.
@@ -6225,7 +6213,22 @@ decolonization_events.74 = {
 	}
 
 	immediate = {
-		decol_iw_value_arms_offer = { RECIPIENT = scope:decol_iw_gp_rebels KIND = arms MODIFIER = decol_iw_foreign_arms_modifier }
+		if = {
+			# Send Arms' own weight, and the names its effects read
+			limit = { te_proxy_war_on = yes }
+			scope:decol_iw_gp_metropole = {
+				save_scope_as = te_px_origin
+				save_scope_as = te_px_e
+			}
+			scope:decol_iw_gp_rebels = {
+				save_scope_as = te_px_rebels
+				save_scope_as = te_px_c
+			}
+			decol_iw_value_arms_offer = { RECIPIENT = scope:decol_iw_gp_rebels KIND = arms MODIFIER = decol_iw_foreign_arms_modifier WEIGHT = te_px_weight_now }
+		}
+		else = {
+			decol_iw_value_arms_offer = { RECIPIENT = scope:decol_iw_gp_rebels KIND = arms MODIFIER = decol_iw_foreign_arms_modifier WEIGHT = decol_iw_backer_weight }
+		}
 	}
 
 	# Condemn: its condemnation already counts on the bar and in the colonial
@@ -6241,10 +6244,11 @@ decolonization_events.74 = {
 	}
 
 	# Arm the rebels: arms, and a monthly sum into their treasury, while the
-	# war lasts.
+	# war lasts. The route while Proxy Warfare is off; .f takes its place.
 	option = {
 		name = decolonization_events.74.b
 		trigger = {
+			te_proxy_war_on = no
 			NOT = { has_variable = decol_iw_arming }
 			# a stake from an earlier war still to settle (.24, the next month)
 			NOT = { has_variable = decol_iw_stake_in }
@@ -6288,6 +6292,50 @@ decolonization_events.74 = {
 		}
 		save_scope_as = decol_iw_side_taker
 		scope:decol_iw_gp_metropole = { post_notification = decol_iw_rebels_armed_notice }
+	}
+
+	# The same with Proxy Warfare on: the ordinary pact of Send Arms, which the backer can
+	# end and the colonial power can answer (te_px.2). Months spent arming the rebellion
+	# before the war count (te_px_arm).
+	option = {
+		name = decolonization_events.74.f_arm
+		trigger = {
+			te_px_may_arm = { CLIENT = scope:decol_iw_gp_rebels }
+			NOT = { has_variable = decol_iw_stake_in }
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:decol_iw_gp_metropole type = rivalry } }
+				add = 3
+			}
+			modifier = {
+				trigger = {
+					army_power_projection > {
+						value = scope:decol_iw_gp_rebels.army_power_projection
+						multiply = 1.5
+					}
+				}
+				add = 2
+			}
+			modifier = {
+				# it armed them before the war
+				trigger = { var:te_px_patron ?= scope:decol_iw_gp_metropole }
+				add = 12
+			}
+			modifier = {
+				trigger = { gold_reserves < te_px_ai_reserve }
+				factor = 0
+			}
+		}
+		if = {
+			limit = { var:decol_iw_offer_for ?= scope:decol_iw_gp_rebels }
+			custom_tooltip = decolonization_events.74.f_arms_tt
+		}
+		custom_tooltip = te_px_arms_effect_us_tt
+		custom_tooltip = te_px_arms_effect_after_tt
+		custom_tooltip = decolonization_events.74.f_turn_tt
+		hidden_effect = { te_px_arm_by_event = { CLIENT = scope:decol_iw_gp_rebels } }
 	}
 
 	# Intervene: join the war on the rebels' side. Rarely: only a rival with a
@@ -6640,7 +6688,7 @@ decolonization_events.79 = {
 	}
 
 	immediate = {
-		decol_iw_value_arms_offer = { RECIPIENT = scope:decol_iw_gp_metropole KIND = allied_arms MODIFIER = decol_iw_allied_arms_modifier }
+		decol_iw_value_arms_offer = { RECIPIENT = scope:decol_iw_gp_metropole KIND = allied_arms MODIFIER = decol_iw_allied_arms_modifier WEIGHT = decol_iw_backer_weight }
 	}
 
 	# Arm them: arms for two years, fading, beside any other great power's

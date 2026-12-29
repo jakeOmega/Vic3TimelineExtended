@@ -135,6 +135,21 @@ decol_iw_arms_weight_sum = {
 	}
 }
 
+# How many arm them, either way, for the Colonial Empire page. SCOPE: any;
+# scope:decol_iw_cb_rebels, the rebels.
+decol_iw_backers_now = {
+	value = 0
+	every_country = {
+		limit = {
+			OR = {
+				var:decol_iw_arming ?= scope:decol_iw_cb_rebels
+				var:te_px_client ?= scope:decol_iw_cb_rebels
+			}
+		}
+		add = 1
+	}
+}
+
 # A pro-colonial great power's arms (.79.a) last this many months, fading.
 decol_iw_allied_arms_months = 24
 

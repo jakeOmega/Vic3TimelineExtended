@@ -332,6 +332,15 @@ te_ins_c_arms = {
 		value = var:te_px_arms_mult
 		multiply = 20
 	}
+	# a colony's rebels hold theirs apart (decol_iw_refresh_fighters)
+	else_if = {
+		limit = {
+			has_modifier = decol_iw_foreign_arms_modifier
+			has_variable = decol_iw_arms_mult
+		}
+		value = var:decol_iw_arms_mult
+		multiply = 20
+	}
 	max = 30
 }
 te_ins_arms_spread = 3
@@ -464,12 +473,37 @@ te_ins_weight = {
 	value = te_ins_level_share
 	multiply = te_ins_full
 }
-# What it does for the occupied country, by itself: the war support "Fighting on" adds a week.
+# What it does for the occupied country, by itself. A colony fighting for its independence has
+# more than all of this from decol_iw_fighters_modifier and its own war support lines, so there
+# Resistance only costs the occupier.
+te_ins_own_weight = {
+	value = te_ins_weight
+	if = {
+		limit = { has_variable = decol_iw_metropole }
+		value = 0
+	}
+}
+# The war support "Fighting on" adds a week.
 te_ins_fighting_on_full = 1
 te_ins_fighting_on = {
 	value = te_ins_held_share
 	multiply = te_ins_fighting_on_full
 	multiply = te_ins_level_share
+	if = {
+		limit = { has_variable = decol_iw_metropole }
+		value = 0
+	}
+}
+# SCOPE: state. 1 in a country fighting for its independence: a colony won back stays quiet for
+# ten years (decol_declared), so its row doesn't warn of a rising.
+te_ins_st_colony = {
+	value = 0
+	if = {
+		limit = {
+			owner ?= { has_variable = decol_iw_metropole }
+		}
+		value = 1
+	}
 }
 # The bars' lines: the averages of the states' terms, then what past reprisals hold it up by,
 # where it stands now, and what the limit on a month's change takes off. They add up to
@@ -605,11 +639,11 @@ te_ins_a_limit_now = {
 te_ins_lost_full = -0.4
 te_ins_defense_full = 0.2
 te_ins_lost_shown = {
-	value = te_ins_weight
+	value = te_ins_own_weight
 	multiply = te_ins_lost_full
 }
 te_ins_defense_shown = {
-	value = te_ins_weight
+	value = te_ins_own_weight
 	multiply = te_ins_defense_full
 }
 

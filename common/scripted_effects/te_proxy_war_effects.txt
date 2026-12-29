@@ -9,6 +9,7 @@
 #   te_px_region   that capital's state region, for a state the peace merged away
 #   te_px_months   months paid             te_px_weight  its weight this month
 #   te_px_pay      this month's payment    te_px_barred  timed: broke off
+#   te_px_colony   the client is a colony fighting for its independence
 # On the client: te_px_backers, te_px_from_1 to 3 (the largest senders), te_px_arms_weight, te_px_arms_mult, and the
 # timed te_px_hunted and te_px_declined (it refused an offer: no AI asks for a year). On the enemy: te_px_heard (timed: one "Foreign Arms" a
 # year), te_px_hunting (timed: whose convoys it hunts), te_px_refused (timed:
@@ -25,14 +26,27 @@
 te_px_begin = {
 	save_scope_as = te_px_backer
 	scope:te_px_c = {
-		ordered_enemy_in_war = {
-			order_by = gdp
-			max = 1
-			save_scope_as = te_px_e
+		if = {
+			# a colony's war is with the empire it left, whoever else fights
+			limit = {
+				var:decol_iw_metropole ?= { has_war_with = scope:te_px_c }
+			}
+			var:decol_iw_metropole = { save_scope_as = te_px_e }
+		}
+		else = {
+			ordered_enemy_in_war = {
+				order_by = gdp
+				max = 1
+				save_scope_as = te_px_e
+			}
 		}
 	}
 	if = {
 		limit = { exists = scope:te_px_e }
+		if = {
+			limit = { scope:te_px_c.var:decol_iw_metropole ?= scope:te_px_e }
+			set_variable = { name = te_px_colony value = 1 }
+		}
 		set_variable = { name = te_px_client value = scope:te_px_c }
 		set_variable = { name = te_px_enemy value = scope:te_px_e }
 		if = {
@@ -93,7 +107,8 @@ te_px_arm = {
 # The arms a client holds, counted afresh from every backer's record: remove,
 # then add at the root of the weights summed. Two months long, so it lapses
 # when no backer is left. Its one refresh site. A colony's rebels get none: the
-# same weights count into their own foreign arms (decol_iw_arms_weight_sum).
+# same weights count into their own foreign arms (decol_iw_arms_weight_sum), which are
+# counted again here, with the backers on the Colonial Empire page.
 # Scope: any; scope:te_px_c.
 te_px_refresh_client = {
 	scope:te_px_c = {
@@ -123,6 +138,13 @@ te_px_refresh_client = {
 				months = 2
 				multiplier = var:te_px_arms_mult
 			}
+		}
+		else_if = {
+			limit = {
+				var:decol_iw_metropole ?= { has_war_with = scope:te_px_c }
+			}
+			decol_iw_refresh_fighters = yes
+			var:decol_iw_metropole = { decol_iw_count_backers = yes }
 		}
 	}
 }
@@ -285,6 +307,10 @@ te_px_settle = {
 					set_owes_obligation_to = { country = scope:decol_stake_backer setting = yes }
 				}
 			}
+			if = {
+				limit = { has_variable = te_px_colony }
+				scope:te_px_c = { decol_stake_may_turn = yes }
+			}
 			post_notification = te_px_client_stands_notice
 		}
 		else = {
@@ -323,6 +349,7 @@ te_px_clear_record = {
 	remove_variable = te_px_months
 	remove_variable = te_px_weight
 	remove_variable = te_px_pay
+	remove_variable = te_px_colony
 }
 
 # The pact's own end (its manual and auto break effects). Whichever of root and
@@ -571,7 +598,8 @@ te_px_rb_pact_ended_backer = {
 }
 
 # The rebellion has become a civil war: who armed it is asked about the uprising. From
-# te_reb_joins_uprising, before the movement lets go of its seat. Scope: seat;
+# te_reb_joins_uprising, before the movement lets go of its seat, and from a colony's
+# declaration (decol_iw_fight). Scope: seat;
 # scope:te_reb_us, the government.
 te_px_rb_follow = {
 	save_scope_as = te_px_rb_risen
