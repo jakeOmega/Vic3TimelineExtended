@@ -36,7 +36,7 @@ GUI = os.path.join(HERE, "gui")
 HOSTS = {
     "budget_panel.gui": 4,         # Banking, Tax Code
     "culture_panel.gui": 2,        # Cultural Hegemony
-    "panel_military.gui": 4,       # Nuclear, Covert
+    "panel_military.gui": 6,       # Nuclear, Covert, Air War
     "diplomatic_overview.gui": 2,  # UN
     "pops_overview.gui": 2,        # Demographics
     "market_panel.gui": 4,         # Climate, Reserve

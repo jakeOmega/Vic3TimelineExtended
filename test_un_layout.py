@@ -762,13 +762,15 @@ class TabUnlockTooltipTest(unittest.TestCase):
                     found += 1
                     with self.subTest(gui=name, sgui=sgui):
                         self.assertIn("GetScriptedGui('%s').IsValid(" % sgui, line)
-                        self.assertIn("'te_system_tab_met_tt'", line)
-                        self.assertLess(line.index("'te_system_tab_met_tt'"), line.index(".IsValidTooltip("))
-        # Tax Code, Hegemony, UN, Nuclear, Covert, Demographics, and the
+                        # the Air War tab stands on no entry, so its line says when it opens
+                        met = "'te_aw_tab_met_tt'" if "air_war" in sgui else "'te_system_tab_met_tt'"
+                        self.assertIn(met, line)
+                        self.assertLess(line.index(met), line.index(".IsValidTooltip("))
+        # Tax Code, Hegemony, UN, Nuclear, Covert, Air War, Demographics, and the
         # Banking tab's monetary readout note (#805). The Banking tab itself
         # opens with its entry, which every country holds, so its tooltip
         # lists no conditions (the banking always-on spec, 2026-10-17).
-        self.assertEqual(found, 7)
+        self.assertEqual(found, 8)
 
     def test_no_bare_or(self):
         for name in UNLOCK_TRIGGERS:

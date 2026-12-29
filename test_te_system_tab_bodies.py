@@ -296,6 +296,7 @@ HOST_MOUNTS = [
     ("diplomatic_overview.gui", "te_diplomacy_un_tab", "te_un", "te_un_tab_body"),
     ("panel_military.gui", "te_military_nuclear_tab", "te_nuclear", "te_nuclear_tab_body"),
     ("panel_military.gui", "te_military_covert_tab", "te_covert", "te_covert_tab_body"),
+    ("panel_military.gui", "te_military_air_war_tab", "te_air_war", "te_aw_tab_body"),
 ]
 
 # The hosts' bodies, as the frame's blocks fill them: (body type, file, gate,

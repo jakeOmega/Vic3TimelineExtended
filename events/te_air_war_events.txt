@@ -45,7 +45,7 @@ te_aw.1 = {
 		ai_chance = { base = 0 }
 		custom_tooltip = {
 			text = te_aw.1.b_tt
-			te_aw_order = { KIND = 0 }
+			te_aw_set_split = { ALL = 0 IND = 0 RAIL = 0 CITY = 0 }
 		}
 	}
 
@@ -94,7 +94,7 @@ te_aw.2 = {
 		custom_tooltip = {
 			text = te_aw.2.a_tt
 			set_variable = { name = te_aw_spare days = 730 }
-			te_aw_order = { KIND = 1 }
+			te_aw_set_split = { ALL = 1 IND = te_aw_share_spared RAIL = te_aw_share_2 CITY = 0 }
 		}
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }

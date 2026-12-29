@@ -1,89 +1,208 @@
-﻿# Strategic air war: the panel's controls (gui/journal_entry_widgets/te_air_war_widget.gui;
+﻿# Strategic air war: the controls of the Military panel's Air War tab (gui/journal_entry_widgets/te_air_war_widget.gui;
 # docs/systems/mod_systems/air_war.md). A player's alone: the AI's orders are given in its month (te_aw_ai_choose,
 # te_aw_ai_peace). Each order that changes the next raid has it worked out afresh by the hidden te_aw.3, since a
 # button's hover walks its effect every frame.
 
-te_aw_home_sgui = {
+# A mission's share of our wings: 1 industry, 2 railways, 3 cities. More comes out of Home Defense, and less goes back
+# to it. Shift takes the larger step; the limits stop either.
+te_aw_industry_less_5_sgui = {
 	scope = country
 	is_shown = { always = yes }
 	ai_is_valid = { always = no }
 	is_valid = {
 		custom_tooltip = {
-			text = te_aw_in_reach_tt
-			te_aw_can_bomb = yes
-		}
-		custom_tooltip = {
-			text = te_aw_other_order_tt
-			te_aw_is_bombing = yes
+			text = te_aw_mission_has_wings_tt
+			te_aw_share_1 > 0
 		}
 	}
 	effect = {
-		custom_tooltip = te_aw_home_button_tt
+		custom_tooltip = te_aw_less_button_tt
 		hidden_effect = {
-			te_aw_order = { KIND = 0 }
+			te_aw_move_share = { KIND = 1 MORE = 0 LESS = 5 }
 			trigger_event = { id = te_aw.3 }
 		}
 	}
 }
 
-te_aw_industry_sgui = {
+te_aw_industry_less_25_sgui = {
 	scope = country
 	is_shown = { always = yes }
 	ai_is_valid = { always = no }
 	is_valid = {
 		custom_tooltip = {
-			text = te_aw_in_reach_tt
-			te_aw_can_bomb = yes
-		}
-		custom_tooltip = {
-			text = te_aw_other_order_tt
-			NOT = { te_aw_aims_at = { KIND = 1 } }
+			text = te_aw_mission_has_wings_tt
+			te_aw_share_1 > 0
 		}
 	}
 	effect = {
-		custom_tooltip = te_aw_industry_button_tt
+		custom_tooltip = te_aw_less_button_tt
 		hidden_effect = {
-			te_aw_order = { KIND = 1 }
+			te_aw_move_share = { KIND = 1 MORE = 0 LESS = 25 }
 			trigger_event = { id = te_aw.3 }
 		}
 	}
 }
 
-te_aw_rail_sgui = {
+te_aw_industry_more_5_sgui = {
 	scope = country
 	is_shown = { always = yes }
 	ai_is_valid = { always = no }
 	is_valid = {
 		custom_tooltip = {
-			text = te_aw_in_reach_tt
-			te_aw_can_bomb = yes
-		}
-		custom_tooltip = {
-			text = te_aw_other_order_tt
-			NOT = { te_aw_aims_at = { KIND = 2 } }
+			text = te_aw_home_has_wings_tt
+			te_aw_share_free > 0
 		}
 	}
 	effect = {
-		custom_tooltip = te_aw_rail_button_tt
+		custom_tooltip = te_aw_more_button_tt
 		hidden_effect = {
-			te_aw_order = { KIND = 2 }
+			te_aw_move_share = { KIND = 1 MORE = 5 LESS = 0 }
 			trigger_event = { id = te_aw.3 }
 		}
 	}
 }
 
-te_aw_cities_sgui = {
+te_aw_industry_more_25_sgui = {
 	scope = country
 	is_shown = { always = yes }
 	ai_is_valid = { always = no }
 	is_valid = {
 		custom_tooltip = {
-			text = te_aw_in_reach_tt
-			te_aw_can_bomb = yes
+			text = te_aw_home_has_wings_tt
+			te_aw_share_free > 0
 		}
+	}
+	effect = {
+		custom_tooltip = te_aw_more_button_tt
+		hidden_effect = {
+			te_aw_move_share = { KIND = 1 MORE = 25 LESS = 0 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_rail_less_5_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
 		custom_tooltip = {
-			text = te_aw_other_order_tt
-			NOT = { te_aw_aims_at = { KIND = 3 } }
+			text = te_aw_mission_has_wings_tt
+			te_aw_share_2 > 0
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_less_button_tt
+		hidden_effect = {
+			te_aw_move_share = { KIND = 2 MORE = 0 LESS = 5 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_rail_less_25_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_mission_has_wings_tt
+			te_aw_share_2 > 0
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_less_button_tt
+		hidden_effect = {
+			te_aw_move_share = { KIND = 2 MORE = 0 LESS = 25 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_rail_more_5_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_home_has_wings_tt
+			te_aw_share_free > 0
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_more_button_tt
+		hidden_effect = {
+			te_aw_move_share = { KIND = 2 MORE = 5 LESS = 0 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_rail_more_25_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_home_has_wings_tt
+			te_aw_share_free > 0
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_more_button_tt
+		hidden_effect = {
+			te_aw_move_share = { KIND = 2 MORE = 25 LESS = 0 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_cities_less_5_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_mission_has_wings_tt
+			te_aw_share_3 > 0
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_less_button_tt
+		hidden_effect = {
+			te_aw_move_share = { KIND = 3 MORE = 0 LESS = 5 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_cities_less_25_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_mission_has_wings_tt
+			te_aw_share_3 > 0
+		}
+	}
+	effect = {
+		custom_tooltip = te_aw_less_button_tt
+		hidden_effect = {
+			te_aw_move_share = { KIND = 3 MORE = 0 LESS = 25 }
+			trigger_event = { id = te_aw.3 }
+		}
+	}
+}
+
+te_aw_cities_more_5_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_home_has_wings_tt
+			te_aw_share_free > 0
 		}
 		custom_tooltip = {
 			text = te_aw_cities_allowed_tt
@@ -91,76 +210,34 @@ te_aw_cities_sgui = {
 		}
 	}
 	effect = {
-		custom_tooltip = te_aw_cities_button_tt
+		custom_tooltip = te_aw_more_button_tt
 		hidden_effect = {
-			te_aw_order = { KIND = 3 }
+			te_aw_move_share = { KIND = 3 MORE = 5 LESS = 0 }
 			trigger_event = { id = te_aw.3 }
 		}
 	}
 }
 
-# The share of wings that bomb. Shift takes the larger step; the limits stop either.
-te_aw_less_5_sgui = {
+te_aw_cities_more_25_sgui = {
 	scope = country
 	is_shown = { always = yes }
 	ai_is_valid = { always = no }
 	is_valid = {
 		custom_tooltip = {
-			text = te_aw_share_least_tt
-			te_aw_share_now > te_aw_share_least
+			text = te_aw_home_has_wings_tt
+			te_aw_share_free > 0
 		}
-	}
-	effect = {
-		custom_tooltip = te_aw_less_button_tt
-		hidden_effect = { te_aw_move_share = { MORE = 0 LESS = 5 } }
-	}
-}
-
-te_aw_less_25_sgui = {
-	scope = country
-	is_shown = { always = yes }
-	ai_is_valid = { always = no }
-	is_valid = {
 		custom_tooltip = {
-			text = te_aw_share_least_tt
-			te_aw_share_now > te_aw_share_least
-		}
-	}
-	effect = {
-		custom_tooltip = te_aw_less_button_tt
-		hidden_effect = { te_aw_move_share = { MORE = 0 LESS = 25 } }
-	}
-}
-
-te_aw_more_5_sgui = {
-	scope = country
-	is_shown = { always = yes }
-	ai_is_valid = { always = no }
-	is_valid = {
-		custom_tooltip = {
-			text = te_aw_share_most_tt
-			te_aw_share_now < 100
+			text = te_aw_cities_allowed_tt
+			te_aw_cities_forbidden = no
 		}
 	}
 	effect = {
 		custom_tooltip = te_aw_more_button_tt
-		hidden_effect = { te_aw_move_share = { MORE = 5 LESS = 0 } }
-	}
-}
-
-te_aw_more_25_sgui = {
-	scope = country
-	is_shown = { always = yes }
-	ai_is_valid = { always = no }
-	is_valid = {
-		custom_tooltip = {
-			text = te_aw_share_most_tt
-			te_aw_share_now < 100
+		hidden_effect = {
+			te_aw_move_share = { KIND = 3 MORE = 25 LESS = 0 }
+			trigger_event = { id = te_aw.3 }
 		}
-	}
-	effect = {
-		custom_tooltip = te_aw_more_button_tt
-		hidden_effect = { te_aw_move_share = { MORE = 25 LESS = 0 } }
 	}
 }
 

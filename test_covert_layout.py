@@ -1280,7 +1280,7 @@ class MilitaryCovertTabTest(unittest.TestCase):
         self.assertEqual(slots(nuclear[:1]), {"fourth"})
         self.assertEqual(slots(self.blocks[:1]), {"fifth"})
         # And no other tab of the strip is on the fifth slot.
-        strip = _braced(self.military, r"^\t\t\ttab_buttons = \{")
+        strip = _braced(self.military, r"^\t\t\tte_tab_buttons_six = \{")
         self.assertEqual(strip.count('blockoverride "fifth_button"'), 1)
         self.assertEqual({s for s in SLOTS if f'blockoverride "{s}_button"' in strip}, set(SLOTS))
         self.assertNotIn("IsTabSelected('te_covert')", "".join(nuclear))
@@ -1289,9 +1289,9 @@ class MilitaryCovertTabTest(unittest.TestCase):
         """System tabs carry no icon, as vanilla's tabs don't (gui_style_guide.md
         rule 9): no mod block in the Military panel's tab strip draws one, in
         any slot block (*_button_icon, *_button_name or another)."""
-        strip = _braced(self.military, r"^\t\t\ttab_buttons = \{")
+        strip = _braced(self.military, r"^\t\t\tte_tab_buttons_six = \{")
         tabs = re.findall(r"### MOD: [^\n]*tab[^\n]*###.*?### END MOD ###", strip, re.S)
-        self.assertEqual(len(tabs), 2)   # Nuclear and Covert
+        self.assertEqual(len(tabs), 3)   # Nuclear, Covert and Air War
         for block in tabs:
             code = re.sub(r"#[^\n]*", "", block)
             with self.subTest(tab=block.split("\n", 1)[0]):
