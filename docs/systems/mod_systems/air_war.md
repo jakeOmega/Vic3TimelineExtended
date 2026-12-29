@@ -197,7 +197,7 @@ This War is a table of Ours and Theirs (owner, 2026-12-29): civilians and aircre
 the manufacturing throughput and infrastructure lost as a share of the country. Theirs counts what our own raids did, so the
 wings are those our bombers and interceptors shot down and the damage is that of states our raids hit (`te_aw_k_*`), against
 all the countries we bombed. Damage an ally did to the same state is in it. The shares are taken at the month
-(`te_aw_note_war`), and all of it ends with the war.
+(`te_aw_note_panel`), and all of it ends with the war.
 
 Where the build differs from the mock-up: an enemy's name brings its own flag, a bombed country's War Support has a line
 of its own beside its dead, the Air Bases section shows in war too and starts closed, and there is no Build an Air Base

@@ -43,7 +43,7 @@
 #   te_aw_k_dead    the civilians its raids killed in this war
 #   te_aw_k_wings   the enemies' wings it shot down: interceptors over there, bombers over here
 #   te_aw_k_states, te_aw_k_foes   lists: the states its raids hit in this war, and whose they were
-#   te_aw_w_*       a player's: the figures of This War that walk states (te_aw_note_war)
+#   te_aw_w_*       a player's: the figures of This War that walk states (te_aw_note_panel)
 #   te_aw_told_home te_aw.2 has been fired for this war
 #   te_aw_spare     timed: the AI spares cities, having said so in te_aw.2
 #   te_aw_flies     timed: its side has an Air Base to fly from (te_aw_mark_side)
@@ -419,7 +419,34 @@ te_aw_turn_roles = {
 # wings. The bases' one refresh site. Scope: country, and ROOT: add_modifier reads
 # the multiplier there.
 te_aw_refresh_bases = {
-	te_aw_check_goods = yes
+	# TE_SELF_CHECK aw_base_goods, once a game: a month after a base was told what to
+	# buy, it reads the figure (docs/testing/air-war-playtest.md). A country whose
+	# figure is near 0 proves nothing.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_aw_checked }
+			has_variable = te_aw_m_aeroplanes
+			var:te_aw_m_aeroplanes >= 0.5
+			any_scope_state = {
+				b:building_air_base ?= { has_modifier = te_aw_buys_aeroplanes_modifier }
+			}
+		}
+		set_global_variable = te_aw_checked
+		if = {
+			limit = {
+				any_scope_state = {
+					b:building_air_base ?= {
+						has_modifier = te_aw_buys_aeroplanes_modifier
+						modifier:goods_input_aeroplanes_mult >= 0.4
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK aw_base_goods: [THIS.GetCountry.GetNameNoFormatting] wings [THIS.GetCountry.MakeScope.ScriptValue('te_aw_wings_now')|2] levels [THIS.GetCountry.MakeScope.ScriptValue('te_aw_levels')|0] supplied [THIS.GetCountry.MakeScope.ScriptValue('te_aw_supplied')|2] multiplier [THIS.GetCountry.MakeScope.Var('te_aw_m_aeroplanes').GetValue|2]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN aw_base_goods: [THIS.GetCountry.GetNameNoFormatting] wings [THIS.GetCountry.MakeScope.ScriptValue('te_aw_wings_now')|2] levels [THIS.GetCountry.MakeScope.ScriptValue('te_aw_levels')|0] supplied [THIS.GetCountry.MakeScope.ScriptValue('te_aw_supplied')|2] multiplier [THIS.GetCountry.MakeScope.Var('te_aw_m_aeroplanes').GetValue|2]"
+		}
+	}
 	set_variable = { name = te_aw_m_aeroplanes value = te_aw_bill_aeroplanes }
 	set_variable = { name = te_aw_m_ammunition value = te_aw_bill_ammunition }
 	set_variable = { name = te_aw_m_radios value = te_aw_bill_radios }
@@ -481,7 +508,31 @@ te_aw_ai_order_bases = {
 		limit = { te_aw_ai_needs_wings = yes }
 		te_aw_ai_order_base = yes
 	}
-	te_aw_check_ai_bases = yes
+	# TE_SELF_CHECK aw_ai_bases, once a game: three years after the first order, half the AI
+	# countries that ordered a base have one (docs/testing/air-war-playtest.md).
+	if = {
+		limit = {
+			has_global_variable = te_aw_order_first
+			NOT = { has_global_variable = te_aw_order_wait }
+			NOT = { has_global_variable = te_aw_order_checked }
+			te_aw_ai_ordered_n >= 3
+		}
+		set_global_variable = te_aw_order_checked
+		set_local_variable = {
+			name = te_aw_half
+			value = {
+				value = te_aw_ai_ordered_n
+				divide = 2
+			}
+		}
+		if = {
+			limit = { te_aw_ai_built_n >= local_var:te_aw_half }
+			debug_log = "TE_SELF_CHECK OK aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
+		}
+	}
 }
 # In severe financial trouble (te_aw_ai_is_broke) for three months, and every three months
 # after while it lasts, the country closes its Air Base in the state that needs one least,
@@ -535,65 +586,6 @@ te_aw_ai_order_base = {
 			limit = { NOT = { has_global_variable = te_aw_order_first } }
 			set_global_variable = te_aw_order_first
 			set_global_variable = { name = te_aw_order_wait value = 1 days = 1095 }
-		}
-	}
-}
-
-# TE_SELF_CHECK aw_ai_bases, once a game: three years after the first order, half the AI
-# countries that ordered a base have one (docs/testing/air-war-playtest.md).
-te_aw_check_ai_bases = {
-	if = {
-		limit = {
-			has_global_variable = te_aw_order_first
-			NOT = { has_global_variable = te_aw_order_wait }
-			NOT = { has_global_variable = te_aw_order_checked }
-			te_aw_ai_ordered_n >= 3
-		}
-		set_global_variable = te_aw_order_checked
-		set_local_variable = {
-			name = te_aw_half
-			value = {
-				value = te_aw_ai_ordered_n
-				divide = 2
-			}
-		}
-		if = {
-			limit = { te_aw_ai_built_n >= local_var:te_aw_half }
-			debug_log = "TE_SELF_CHECK OK aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
-		}
-	}
-}
-
-# TE_SELF_CHECK aw_base_goods, once a game: a month after a base was told what to
-# buy, it reads the figure (docs/testing/air-war-playtest.md). A country whose
-# figure is near 0 proves nothing.
-te_aw_check_goods = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_aw_checked }
-			has_variable = te_aw_m_aeroplanes
-			var:te_aw_m_aeroplanes >= 0.5
-			any_scope_state = {
-				b:building_air_base ?= { has_modifier = te_aw_buys_aeroplanes_modifier }
-			}
-		}
-		set_global_variable = te_aw_checked
-		if = {
-			limit = {
-				any_scope_state = {
-					b:building_air_base ?= {
-						has_modifier = te_aw_buys_aeroplanes_modifier
-						modifier:goods_input_aeroplanes_mult >= 0.4
-					}
-				}
-			}
-			debug_log = "TE_SELF_CHECK OK aw_base_goods: [THIS.GetCountry.GetNameNoFormatting] wings [THIS.GetCountry.MakeScope.ScriptValue('te_aw_wings_now')|2] levels [THIS.GetCountry.MakeScope.ScriptValue('te_aw_levels')|0] supplied [THIS.GetCountry.MakeScope.ScriptValue('te_aw_supplied')|2] multiplier [THIS.GetCountry.MakeScope.Var('te_aw_m_aeroplanes').GetValue|2]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN aw_base_goods: [THIS.GetCountry.GetNameNoFormatting] wings [THIS.GetCountry.MakeScope.ScriptValue('te_aw_wings_now')|2] levels [THIS.GetCountry.MakeScope.ScriptValue('te_aw_levels')|0] supplied [THIS.GetCountry.MakeScope.ScriptValue('te_aw_supplied')|2] multiplier [THIS.GetCountry.MakeScope.Var('te_aw_m_aeroplanes').GetValue|2]"
 		}
 	}
 }
@@ -1457,7 +1449,16 @@ te_aw_note_panel = {
 	set_variable = { name = te_aw_p_supply value = te_aw_supply_share }
 	set_variable = { name = te_aw_p_ground value = te_aw_ground_now }
 	set_variable = { name = te_aw_p_ally value = te_aw_ally_points }
-	te_aw_note_war = yes
+	# This War's shares for a player's panel: what bomb damage takes from us, and what it
+	# takes in the states we hit from the countries we bombed.
+	if = {
+		limit = { has_variable = te_aw_war }
+		set_variable = { name = te_aw_w_ind value = te_aw_w_ind_measure }
+		set_variable = { name = te_aw_w_rail value = te_aw_w_rail_measure }
+		set_variable = { name = te_aw_w_k_n value = te_aw_w_k_n_measure }
+		set_variable = { name = te_aw_w_k_ind value = te_aw_w_k_ind_measure }
+		set_variable = { name = te_aw_w_k_rail value = te_aw_w_k_rail_measure }
+	}
 	te_aw_clear_panel_lists = yes
 	set_variable = { name = te_aw_p_hurt_n value = 0 }
 	save_scope_as = te_aw_pc
@@ -1487,19 +1488,6 @@ te_aw_note_panel = {
 		}
 	}
 	te_aw_forecast_again = yes
-}
-
-# This War's shares for a player's panel: what bomb damage takes from us, and what it
-# takes in the states we hit from the countries we bombed.
-te_aw_note_war = {
-	if = {
-		limit = { has_variable = te_aw_war }
-		set_variable = { name = te_aw_w_ind value = te_aw_w_ind_measure }
-		set_variable = { name = te_aw_w_rail value = te_aw_w_rail_measure }
-		set_variable = { name = te_aw_w_k_n value = te_aw_w_k_n_measure }
-		set_variable = { name = te_aw_w_k_ind value = te_aw_w_k_ind_measure }
-		set_variable = { name = te_aw_w_k_rail value = te_aw_w_k_rail_measure }
-	}
 }
 
 te_aw_clear_panel_lists = {
@@ -1578,7 +1566,7 @@ te_aw_kill_share = {
 
 # The state is devastated by what landed on its city. Scope: the state, with
 # local_var:te_aw_hc the damage. The first good hit of a game is looked at again a
-# week later (te_aw_check_devastation).
+# week later (te_aw.5).
 te_aw_devastate = {
 	if = {
 		limit = {
@@ -1593,27 +1581,6 @@ te_aw_devastate = {
 	if = {
 		limit = { te_aw_devastation_done > 0 }
 		add_devastation = te_aw_devastation_done
-	}
-}
-
-# TE_SELF_CHECK aw_devastation, once a game: a state bombed a week ago is more devastated
-# (docs/testing/air-war-playtest.md).
-te_aw_check_devastation = {
-	global_var:te_aw_dev_state ?= {
-		set_local_variable = {
-			name = te_aw_rose
-			value = {
-				value = te_aw_devastation_seen
-				subtract = global_var:te_aw_dev_was
-			}
-		}
-		if = {
-			limit = { local_var:te_aw_rose >= 1 }
-			debug_log = "TE_SELF_CHECK OK aw_devastation: now [THIS.GetState.MakeScope.ScriptValue('te_aw_devastation_seen')|2] percent"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN aw_devastation: now [THIS.GetState.MakeScope.ScriptValue('te_aw_devastation_seen')|2] percent, rose under 1"
-		}
 	}
 }
 

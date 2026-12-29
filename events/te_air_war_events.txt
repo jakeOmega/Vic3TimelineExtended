@@ -146,6 +146,23 @@ te_aw.5 = {
 	hidden = yes
 
 	immediate = {
-		te_aw_check_devastation = yes
+		# TE_SELF_CHECK aw_devastation, once a game: a state bombed a week ago is more devastated
+		# (docs/testing/air-war-playtest.md).
+		global_var:te_aw_dev_state ?= {
+			set_local_variable = {
+				name = te_aw_rose
+				value = {
+					value = te_aw_devastation_seen
+					subtract = global_var:te_aw_dev_was
+				}
+			}
+			if = {
+				limit = { local_var:te_aw_rose >= 1 }
+				debug_log = "TE_SELF_CHECK OK aw_devastation: now [THIS.GetState.MakeScope.ScriptValue('te_aw_devastation_seen')|2] percent"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN aw_devastation: now [THIS.GetState.MakeScope.ScriptValue('te_aw_devastation_seen')|2] percent, rose under 1"
+			}
+		}
 	}
 }
