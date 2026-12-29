@@ -665,6 +665,8 @@
  SR_DEBRIS_TREATY_RELATIONS_TT:0 "#G +10#! relations with all spacefaring nations."
  SR_DECREASE_FUNDING_DESC:0 "Reduce the resources allocated to the [concept_space_race]."
  SR_DECREASE_FUNDING_EFFECT:0 "Funding reduced. Progress will slow but innovation drain is lessened."
+ SR_EARTH_SUPPLY_FAIL_TT:0 "A cargo rocket was lost, and the mission waited while its supplies were replaced."
+ SR_EARTH_SUPPLY_SUCCESS_TT:0 "The cargo flights kept to schedule, and there was no recycling plant to build."
  SR_ELEVATOR_BOOST_TT:0 "Our space elevator dramatically reduces launch costs, accelerating progress."
  SR_EQUATORIAL_CHOSEN_TT:0 "We will target the Equatorial Plain: a reliable, well-mapped landing zone with modest scientific yield, granting steady [concept_prestige] and research efficiency for ten years, fading over that time."
  SR_FAR_SIDE_CHOSEN_TT:0 "We will target the far side of the Moon: radio-shielded from Earth, perfect for deep-space observation. The radio-shielded observatory will deliver research speed and innovation gains for ten years, fading over that time."

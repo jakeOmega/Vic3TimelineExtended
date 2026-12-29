@@ -2042,23 +2042,8 @@ space_race_events.43 = {
 	option = {
 		name = space_race_events.43.b
 		ai_chance = { base = 4 }
-		# Hybrid chemical-biological - proven fallback for each subsystem
-		custom_tooltip = SR_PROGRESS_ADD_1_MONTHS_TT
-		if = {
-			limit = { sr_colonizing_moon_first = yes }
-			sr_gain_progress_months = { MILESTONE = solar_colonization MONTHS = 1 }
-		}
-		if = {
-			limit = { has_variable = sr_active_mars_landing }
-			sr_gain_progress_months = { MILESTONE = mars_landing MONTHS = 1 }
-		}
-		add_loyalists = { value = small_radicals }
-	}
-
-	option = {
-		name = space_race_events.43.c
-		ai_chance = { base = 2 }
-		# Import everything from Earth - simpler but supply-chain dependent
+		# Hybrid chemical-biological - proven fallback for each subsystem: slower
+		# than .a, with the public's confidence
 		custom_tooltip = SR_PROGRESS_ADD_1_MONTHS_TT
 		if = {
 			limit = { sr_colonizing_moon_first = yes }
@@ -2069,6 +2054,43 @@ space_race_events.43 = {
 			sr_gain_progress_months = { MILESTONE = mars_landing MONTHS = 1 }
 		}
 		add_loyalists = { value = medium_radicals }
+	}
+
+	option = {
+		name = space_race_events.43.c
+		ai_chance = { base = 2 }
+		# Import everything from Earth - nothing to develop, so the fastest answer,
+		# but one lost cargo flight stops the mission
+		random_list = {
+			70 = {
+				custom_tooltip = SR_PROGRESS_ADD_4_MONTHS_TT
+				if = {
+					limit = { sr_colonizing_moon_first = yes }
+					sr_gain_progress_months = { MILESTONE = solar_colonization MONTHS = 4 }
+				}
+				if = {
+					limit = { has_variable = sr_active_mars_landing }
+					sr_gain_progress_months = { MILESTONE = mars_landing MONTHS = 4 }
+				}
+				custom_tooltip = {
+					text = "SR_EARTH_SUPPLY_SUCCESS_TT"
+				}
+			}
+			30 = {
+				custom_tooltip = SR_PROGRESS_LOSE_1_MONTHS_TT
+				if = {
+					limit = { sr_colonizing_moon_first = yes }
+					sr_lose_progress_months = { MILESTONE = solar_colonization MONTHS = 1 }
+				}
+				if = {
+					limit = { has_variable = sr_active_mars_landing }
+					sr_lose_progress_months = { MILESTONE = mars_landing MONTHS = 1 }
+				}
+				custom_tooltip = {
+					text = "SR_EARTH_SUPPLY_FAIL_TT"
+				}
+			}
+		}
 	}
 }
 
