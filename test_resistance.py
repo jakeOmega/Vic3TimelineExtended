@@ -71,7 +71,7 @@ class TeardownTests(unittest.TestCase):
                             ("te_ins_sum", "te_ins_sum_up"), ("te_ins_people", "te_ins_sum_up"),
                             ("te_ins_worst", "te_ins_refresh_occupier"), ("te_ins_mp_left", "te_ins_mp_raise"),
                             ("te_ins_mp_raised", "te_ins_mp_after"), ("te_ins_mp_built", "te_ins_mp_after"),
-                            ("te_ins_mp_owed", "te_ins_mp_after")):
+                            ("te_ins_mp_owed", "te_ins_mp_after"), ("te_ins_gain", "te_ins_leave_rifles")):
             self.assertIn(f"remove_variable = {name}", _block(EFFECTS, where))
             cleared.add(name)
         # what outlasts the war: the standing choices, the rifles, how a state was taken, and timed marks

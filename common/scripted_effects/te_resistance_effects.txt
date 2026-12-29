@@ -526,7 +526,9 @@ te_ins_leave_rifles = {
 		every_political_movement = {
 			limit = { te_pa_osa_is_org = yes }
 			save_scope_as = te_reb_mv
+			set_variable = { name = te_ins_gain value = te_ins_org_gain }
 			te_pa_org_guerrilla_rifles = yes
+			remove_variable = te_ins_gain
 		}
 	}
 	else = {
