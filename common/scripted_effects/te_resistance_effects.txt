@@ -748,7 +748,14 @@ te_ins_count_state = {
 		limit = {
 			trigger_if = {
 				limit = { has_variable_list = te_ins_held_list }
-				variable_list_size = { name = te_ins_held_list value < te_ins_list_most }
+				# te_ins_list_most. any_in_list's count: variable_list_size doesn't load.
+				NOT = {
+					any_in_list = {
+						variable = te_ins_held_list
+						count >= 12
+						exists = this
+					}
+				}
 			}
 		}
 		add_to_variable_list = { name = te_ins_held_list target = scope:te_ins_s }
