@@ -10225,7 +10225,7 @@
  te_aw_how_sub_orders:0 "Orders"
  te_aw_how_sub_raids:0 "Raids"
  te_aw_how_sub_wings:0 "Air Wings"
- te_aw_how_wings:0 "Each level of an $building_air_base$ forms one Air Wing in three months, out of aeroplanes, radios, ammunition, fuel and people. It then keeps the wing supplied. A base that runs short forms its wings more slowly, and wings that go without waste away over two years. Aircraft in armies are not part of this."
+ te_aw_how_wings:0 "Each level of an $building_air_base$ forms one Air Wing in three months, out of aeroplanes, radios, ammunition, fuel and people. It then keeps the wing supplied. A base that runs short forms its wings more slowly, and wings that go without waste away over two years. Bases train the crews of our newest aircraft by themselves. Aircraft in armies are not part of this."
  te_aw_hurt_by:0 "Bombed by #v [Country.MakeScope.Var('te_aw_by').GetCountry.GetName]#!"
  te_aw_hurt_count_line:0 "States: [Country.MakeScope.ScriptValue('te_aw_p_hurt_count')|0]"
  te_aw_hurt_dead:0 "Killed: #R [Country.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!"

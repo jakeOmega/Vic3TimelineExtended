@@ -305,8 +305,9 @@ te_aw_rearm = {
 	}
 }
 
-# Jets need more engineers and stealth aircraft more still, and the bases follow by
-# themselves. What their fuels do for far states is counted on the way.
+# The bases take the crews of the newest aircraft by themselves, and give them up with
+# the technology: a base taken by a country that lacks it. The steps are
+# te_aw_tech_target's. What their fuels do for far states is counted on the way.
 # Scope: country.
 te_aw_set_crews = {
 	set_local_variable = { name = te_aw_far_sum value = 0 }
@@ -316,12 +317,27 @@ te_aw_set_crews = {
 			b:building_air_base.level >= 1
 		}
 		if = {
+			limit = { owner = { has_technology_researched = orbital_weapon_platforms } }
+			te_activate_production_method = { BUILDING = building_air_base PM = pm_air_base_orbital }
+		}
+		else_if = {
+			limit = { owner = { has_technology_researched = space_militarization } }
+			te_activate_production_method = { BUILDING = building_air_base PM = pm_air_base_aerospace }
+		}
+		else_if = {
 			limit = { owner = { has_technology_researched = stealth_technology } }
 			te_activate_production_method = { BUILDING = building_air_base PM = pm_air_base_stealth }
 		}
 		else_if = {
+			limit = { owner = { has_technology_researched = supersonic_aircraft } }
+			te_activate_production_method = { BUILDING = building_air_base PM = pm_air_base_supersonic }
+		}
+		else_if = {
 			limit = { owner = { has_technology_researched = jet_engine_technology } }
 			te_activate_production_method = { BUILDING = building_air_base PM = pm_air_base_jets }
+		}
+		else = {
+			te_activate_production_method = { BUILDING = building_air_base PM = pm_air_base }
 		}
 		change_local_variable = {
 			name = te_aw_far_sum

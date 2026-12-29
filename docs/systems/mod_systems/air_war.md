@@ -40,13 +40,18 @@ counts: the planes are pulled back (owner). Bases have no size limit.
 | Standing by | 4 | 2 | 2 | 4 |
 | Raiding | 4 | 27 | 2 | 29 |
 
-The methods list the standing figures, and `te_aw_refresh_bases` turns each good up or down with a `goods_input_*_mult`
+The aeroplanes are propeller aircraft's; later ones buy more (§ Effectiveness). The methods list the standing figures, and `te_aw_refresh_bases` turns each good up or down with a `goods_input_*_mult`
 modifier for the country's mix of wings (`te_aw_bill_*`). At base prices forming costs about £105,000 a wing, standing by
 £1,060 a week and raiding £3,310.
 
 A level employs 1,000: the 300 who fly (200 soldiers, 100 officers) and 700 ground crew, 600 machinists and 100
-engineers, then 400 and 300 with jets and 200 and 500 with stealth aircraft. Script moves the bases to the next crew
-(`te_aw_set_crews`). The oil method's emissions line counts the oil of standing by, not of raids.
+engineers, then 400 and 300 from jets and 200 and 500 from stealth aircraft.
+
+**Crews** are one method for each step of `te_aw_tech_target`, listing the step's bonus (`state_te_aw_aircraft_add`, for show)
+and its aeroplanes: 4, then 5, 5.5, 7, 9 and 12. They are no choice (owner, 2026-12-29: a cheaper crew could be picked again
+each month). Each is unlocked by itself alone, so the panel offers only the one in place, and `te_aw_set_crews` moves the
+bases each month, up with a technology or down where a new owner lacks it.
+ The oil method's emissions line counts the oil of standing by, not of raids.
 
 **Fuel** is a second method group: Aviation Fuel, Hydrogen Fuel (Electric Vehicles), Microfusion Engines (Microfusion
 Cells) and Antimatter Engines (Antimatter Production). The last two raise what a raid does to far states to 85% and 100%,

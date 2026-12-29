@@ -4550,6 +4550,14 @@ state_te_aw_base_add = {
 	script_only = yes
 }
 
+# Shown on the crews' methods; the wings get it from te_aw_rearm.
+state_te_aw_aircraft_add = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
 country_te_aw_effectiveness_mult = {
 	color = good
 	percent = yes
