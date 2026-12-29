@@ -935,7 +935,7 @@ world_war_events.11 = {
 			}
 			custom_tooltip = {
 				text = te_aw_retaliate_tt
-				te_aw_order = { KIND = 3 }
+				te_aw_set_split = { ALL = te_aw_share_raids IND = 0 RAIL = 0 CITY = 1 }
 			}
 		}
 		ai_chance = {

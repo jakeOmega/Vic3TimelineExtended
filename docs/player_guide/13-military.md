@@ -334,35 +334,41 @@ that casualties cost.
 ## Strategic air war
 
 This system is experimental and off by default; switch on the Strategic Air War
-game rule to play with it. While you are at war with a country your aircraft can
-reach, or one whose aircraft can reach you, the Air War journal entry shows both
-sides' strength, the states hit last month and a map of the damage.
+game rule to play with it. Aircraft in your armies take no part in it: they
+support battles. The air war is fought by air wings from Air Bases, a government
+building from Bombing Aircraft.
 
-You choose what your aircraft do. An order counts from the next month's raids.
+Each level of an Air Base forms one wing in three months, out of aeroplanes,
+radios, ammunition, fuel and people, and then keeps it supplied. A base short of
+people or goods forms its wings more slowly, and wings that go without waste
+away over two years. Better aircraft make every wing count for more.
 
-| Order | What it does |
+The Military panel's Air War tab opens once you have an Air Base, or once an
+enemy's bombers reach you. There you divide your wings between four missions, in
+steps of 5%.
+
+| Mission | At full damage |
 |---|---|
-| Home Defense | All your aircraft defend your own states. This is the default. |
-| Bomb Industry | Lowers the throughput of manufacturing in the states hit, by up to 50%. |
-| Bomb Railways | Lowers infrastructure in the states hit, by up to 60%. |
-| Bomb Cities | Kills civilians and lowers standard of living and taxes. It costs infamy, and the United Nations can hold it against you. |
+| Home Defense | None. Every wing without another mission stays home and intercepts bombers. |
+| Industry | A state's manufacturing loses 100% throughput. |
+| Railways | A state loses 80% of its infrastructure, and its railways 50% throughput. |
+| Cities | A state loses 4 standard of living and 25% of its taxes. Raids kill civilians, leave devastation, lower the enemy's war support and cost infamy. |
 
-Effort runs from 1 to 3. Each step raids one more state a month, costs more
-money and aeroplanes, and leaves fewer aircraft for your own defense and your
-battles. Enemy aircraft, Radar and Military Bases stop bombers, and a Missile
-Defense System halves the damage in its state.
+The split stays in peace, so your raids start with the first month of a war.
+Cities go back to 0% after each war, and the Limited War, Humanitarian
+Regulations and War Crimes Forbidden laws forbid that mission.
 
-The Air Base, a government building from Bombing Aircraft, employs 800 soldiers
-and 200 officers a level and serves five battalions of aircraft. Aircraft
-without a base raid at half strength. Soldiers and officers die with the
-aircraft you lose, in the states where your Air Bases stand.
+All your bombers raid one country a month, the best target in reach unless you
+switch Auto off and choose one. Before jets they reach only the regions around
+your side's Air Bases. The larger your force beside the enemy's air defense, the
+more bombers get through, and the damage to a state can't pass that share.
+Interceptors, Military Bases and Radar stop bombers, and a Missile Defense System
+halves the damage in its state. Damage takes about eight months of full raids to
+build up, and a state at war repairs 4% of it a month.
 
-Before jets, your aircraft reach only states near land that you or your allies
-hold. Damage repairs itself once the raids stop.
-
-Bombed cities lower a country's war support for about eight months. After that
-its people harden, and the raids raise its war support instead. The Limited War,
-Humanitarian Regulations and War Crimes Forbidden laws forbid bombing cities.
+Under the Specialized doctrine, wings take a year to change between bombing and
+defending. Multirole wings change in a month but buy more goods. Changing
+doctrine lowers your wings' effectiveness for a year.
 
 ## Ammunition and mobilization
 

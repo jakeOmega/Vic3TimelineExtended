@@ -80,7 +80,7 @@ Tabs are plain strings. The tab buttons call `InformationPanel.SelectTab('states
 | Budget | `budget_panel.gui` (2,112) | 3 | yes |
 | Society | `culture_panel.gui` (1,875), type `society_panel` | 4 | yes; a fifth has shipped before (§7.1) |
 | Diplomacy | `diplomatic_overview.gui` (1,827) | 5 | none in `tab_buttons`, which has five slots; the UN prototype uses a six-slot copy |
-| Military | `panel_military.gui` | 3 | yes; the Nuclear tab takes the fourth slot and the Covert tab the fifth, which fills `tab_buttons` |
+| Military | `panel_military.gui` | 3 | yes; the Nuclear tab takes the fourth slot and the Covert tab the fifth, which fills `tab_buttons`; the Air War tab (2026-12-29) is a sixth, on `te_tab_buttons_six` |
 | Market | `market_panel.gui` | 4 | one slot in `tab_buttons`; Climate and Reserve use the six-slot copy |
 
 Before the prototypes (header), this mod replaced none of the three; it now replaces all three. It already replaced the Military panel before its Nuclear tab, and the Market panel before its Climate and Reserve tabs. Each one added is another file to merge every patch (the 3-way merge in `docs/guides/gui_modding_guide.md`). It also collides with any other mod that replaces it (§7.4): Demography replaces `budget_panel.gui`, and CMF redefines `society_panel`.

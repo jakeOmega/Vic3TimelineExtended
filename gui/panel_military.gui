@@ -1,4 +1,4 @@
-﻿# TE override of vanilla panel_military.gui (1.15.2): vanilla's file plus the Nuclear and Covert tabs
+﻿# TE override of vanilla panel_military.gui (1.15.2): vanilla's file plus the Nuclear, Covert and Air War tabs
 # (### MOD blocks) and the mobilization option groups one a row (datamodel_wrap = 1, commented there).
 # Re-diff against the installed file on every vanilla patch (docs/guides/vanilla_patch_runbook.md § 5).
 # COPY-PASTED FOR NOW
@@ -819,7 +819,7 @@ types panel_military {
 
 		blockoverride "fixed_top"
 		{
-			tab_buttons = {
+			te_tab_buttons_six = {
 				# Army
 				blockoverride "first_button" {
 					text = "MILITARY_PANEL_TAB_ARMY"
@@ -945,6 +945,35 @@ types panel_military {
 					text = "te_military_tab_covert"
 				}
 				### END MOD ###
+
+				### MOD: Air War tab (te_air_war) ###
+				# A sixth tab, so the strip is te_tab_buttons_six
+				# (gui/te_system_tab_widgets.gui), vanilla's type with a sixth slot.
+				# On the strip whenever the Strategic Air War rule is on, greyed
+				# until the country has an Air Base or an enemy's bombers reach it.
+				# Unlike its neighbors it stands on no entry: The Air War's runs in a
+				# war alone. Gates: common/scripted_guis/te_system_tab_sguis.txt.
+				# Not( GetMetaPlayer.IsObserver ) first, as for Nuclear.
+				blockoverride "sixth_button" {
+					text = "te_military_tab_air_war"
+				}
+				blockoverride "sixth_button_tooltip" {
+					tooltip = "[SelectLocalization( GetScriptedGui('te_military_air_war_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_military_tab_air_war_tt', SelectLocalization( GetScriptedGui('te_military_air_war_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_aw_tab_met_tt', Concatenate( Localize( 'te_military_tab_air_war_locked_tt' ), GetScriptedGui('te_military_air_war_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
+				}
+				blockoverride "sixth_button_click" {
+					enabled = "[GetScriptedGui('te_military_air_war_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[InformationPanel.SelectTab('te_air_war')]"
+				}
+				blockoverride "sixth_button_visibility" {
+					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( InformationPanel.IsTabSelected('te_air_war'), GetScriptedGui('te_military_air_war_tab_unlock_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+				}
+				blockoverride "sixth_button_visibility_checked" {
+					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( Not( InformationPanel.IsTabSelected('te_air_war') ), GetScriptedGui('te_military_air_war_tab_unlock_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+				}
+				blockoverride "sixth_button_selected" {
+					text = "te_military_tab_air_war"
+				}
+				### END MOD ###
 			}
 		}
 
@@ -1020,6 +1049,26 @@ types panel_military {
 					margin_bottom = 15
 
 					te_covert_tab_body = {}
+				}
+				### END MOD ###
+
+				### MOD: Air War tab (te_air_war) ###
+				# The tab's content is te_aw_tab_body
+				# (gui/journal_entry_widgets/te_air_war_widget.gui): the header and
+				# the whole of the air war's page, in peace as at war. This
+				# flowcontainer keeps what is the panel's own: the tab's selection,
+				# its fade, its position and its margins.
+				flowcontainer = {
+					name = "te_military_air_war_tab"
+					visible = "[InformationPanel.IsTabSelected('te_air_war')]"
+					using = default_fade_in_out
+					parentanchor = hcenter
+					direction = vertical
+					spacing = 10
+					margin_top = 10
+					margin_bottom = 15
+
+					te_aw_tab_body = {}
 				}
 				### END MOD ###
 			}
