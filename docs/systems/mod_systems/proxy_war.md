@@ -142,8 +142,9 @@ below. **Relief is a transfer** (owner): the occupier's treasury pays the occupi
 in the test game of 2026-12-29 the Netherlands' weekly costs rose by at least what Prussia sent, so it stands. Nothing is sent in default. The buttons compare each posture with the one in force; a press counts
 afresh through `te_px.12`, so that a tooltip doesn't walk the count, and the new posture works in every state that day.
 **The occupier's own month** (`te_ins_occupier_month`: the bill, infamy, military police) runs from the first state it holds, started by
-`te_ins_start_occupiers`; its page opens once it holds 1% of a country's people, whatever the Resistance. The occupied country's page waits for 20.
-(In the first test game both waited for 20, and a posture worked unpaid until then.)
+`te_ins_start_occupiers`; both pages open once 1% of a country's people are held, whatever the Resistance.
+(In the first test game both waited for a Resistance of 20, a posture worked unpaid until then, and a pacified country never saw its page.) The occupier's refresh
+recounts the occupied countries' averages (`te_ins_recount`), so that its page and buttons follow its posture and police at once.
 
 **AI**, over its law's default: Reprisals under Total War, or under an authoritarian government that is losing (`te_ins_ai_cruel`); Harsh When Provoked
 for one that isn't; otherwise Pacification if it can pay, Win Over the Neglected if it can only pay for that, else Front First.

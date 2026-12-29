@@ -59,10 +59,7 @@ te_ins_month = {
 			}
 		}
 		if = {
-			limit = {
-				te_ins_level_now >= te_ins_shows_from
-				te_ins_held_share >= te_ins_shows_share
-			}
+			limit = { te_ins_held_share >= te_ins_shows_share }
 			te_ins_open_entry = yes
 		}
 		te_ins_start_occupiers = yes
@@ -77,9 +74,8 @@ te_ins_open_entry = {
 	}
 }
 # An occupier's own months run from the first state it holds, since its posture works there from
-# then on: te_ins_burden starts them (te_ins_monthly_country). Its entry doesn't wait for
-# te_ins_shows_from, so that a player sees what the posture costs. Last in the month: the
-# refresh takes te_ins_c for its own.
+# then on: te_ins_burden starts them (te_ins_monthly_country). Last in the month: the refresh
+# takes te_ins_c for its own.
 te_ins_start_occupiers = {
 	every_in_list = {
 		variable = te_ins_occupiers
@@ -250,6 +246,12 @@ te_ins_state_occupied = {
 			}
 			add_to_variable_list = { name = te_ins_occupiers target = scope:te_ins_e }
 		}
+	}
+	te_ins_count_averages = yes
+}
+# Its part in its country's averages. Scope: state with te_ins_s_by, saved as te_ins_s; scope:te_ins_c.
+te_ins_count_averages = {
+	scope:te_ins_c = {
 		change_variable = { name = te_ins_people add = scope:te_ins_s.state_population }
 		change_variable = {
 			name = te_ins_sum
@@ -319,6 +321,20 @@ te_ins_reset_averages = {
 }
 te_ins_share_average = {
 	change_variable = { name = te_ins_a_$TERM$ divide = var:te_ins_people }
+}
+
+# The averages again, nothing moved: the occupier's posture or its military police changed, and
+# the page and the buttons read the averages. Scope: the occupied country. It takes te_ins_c,
+# te_ins_s and te_ins_o for its own.
+te_ins_recount = {
+	save_scope_as = te_ins_c
+	te_ins_reset_averages = yes
+	every_scope_state = {
+		limit = { te_ins_occupied_here = yes }
+		save_scope_as = te_ins_s
+		te_ins_count_averages = yes
+	}
+	te_ins_sum_up = yes
 }
 
 # The states' month done, the country's. Scope: the occupied country.
@@ -634,6 +650,17 @@ te_ins_refresh_occupier = {
 	save_scope_as = te_ins_o
 	te_ins_drop_occupier_modifiers = yes
 	te_ins_count_holdings = yes
+	te_ins_mp_count = yes
+	save_scope_as = te_ins_me
+	every_country = {
+		limit = {
+			te_ins_occupied_by = { WHO = scope:te_ins_me }
+		}
+		te_ins_recount = yes
+	}
+	save_scope_as = te_ins_o
+	# again, for where each posture would lead
+	te_ins_count_holdings = yes
 	remove_variable = te_ins_worst_in
 	set_variable = { name = te_ins_worst value = -1 }
 	every_country = {
@@ -650,7 +677,6 @@ te_ins_refresh_occupier = {
 		}
 	}
 	remove_variable = te_ins_worst
-	te_ins_mp_count = yes
 	if = {
 		limit = { te_ins_burden_share > 0 }
 		add_modifier = {
@@ -915,7 +941,7 @@ te_ins_mp_raise = {
 		name = te_ins_mp_left
 		value = {
 			value = te_ins_mp_needed
-			subtract = te_ins_mp_spare
+			subtract = te_ins_mp_spare_full
 			divide = te_gar_per_level
 			ceiling = yes
 			min = 0
@@ -1083,6 +1109,11 @@ te_ins_saves_tooltip = {
 # states that changed hands turn bitter. The entries end at the engine's next look at them, every
 # four days. Scope: a country whose war has ended.
 te_ins_peace = {
+	# first, so that a state just taken isn't counted as one still held
+	if = {
+		limit = { has_variable = te_ins_watch }
+		te_ins_watch_month = yes
+	}
 	if = {
 		limit = {
 			has_variable = te_ins_level
@@ -1101,10 +1132,6 @@ te_ins_peace = {
 		# it fights on elsewhere
 		limit = { has_variable = te_ins_burden }
 		te_ins_refresh_occupier = yes
-	}
-	if = {
-		limit = { has_variable = te_ins_watch }
-		te_ins_watch_month = yes
 	}
 }
 
