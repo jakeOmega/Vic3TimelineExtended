@@ -24,8 +24,13 @@
 #   te_aw_target    its orders: 0 or none Home Defense, 1 Industry, 2 Railways,
 #                   3 Cities
 #   te_aw_enemies   list: the enemies its bombers reach, rebuilt each month
-#   te_aw_enemy     the one it aims at
-#   te_aw_allies    list: neighbors on its side whose interceptors help it
+#   te_aw_enemy     the one it aims at, the only one its bombers raid
+#   te_aw_manual    a player's: the enemy stays the one chosen, Auto is off
+#   te_aw_with      strength of the others who bomb the enemy last looked at (te_aw_note_with)
+#   te_aw_score     timed, on an enemy: what a raid on it would do (te_aw_pick_best)
+#   te_aw_raiders   list: those who bombed it, while te_aw_by lasts
+#   te_aw_p_raid    a player's: the strength of all who bomb it
+#   te_aw_allies    list: neighbors whose interceptors help it, marked again for each attacker
 #   te_aw_plan      the share that gets through, in the raid being worked out
 #   te_aw_hits      states hit last month        te_aw_hit_list  which
 #   te_aw_p_foe     a player's: the air defense of the enemy it aims at
@@ -38,6 +43,7 @@
 #   te_aw_told_home te_aw.2 has been fired for this war
 #   te_aw_spare     timed: the AI spares cities, having said so in te_aw.2
 #   te_aw_flies     timed: its side has an Air Base to fly from (te_aw_mark_side)
+#   te_aw_apart     timed: that side is marked against one enemy (te_aw_mark_side_against)
 #   te_aw_threat_by timed: a country whose bombers reach it
 #   te_aw_by        timed: the last country that bombed it
 #   te_aw_dead      its dead of this war's raids
@@ -517,13 +523,33 @@ te_aw_change_doctrine = {
 te_aw_war_month = {
 	set_variable = te_aw_war
 	te_aw_find_enemies = yes
-	te_aw_mark_allies = yes
+	# For the panel: those who help against the country that bombs us, or else one that could.
+	if = {
+		limit = { has_variable = te_aw_by }
+		var:te_aw_by ?= { save_scope_as = te_aw_foe }
+	}
+	else_if = {
+		limit = { has_variable = te_aw_threat_by }
+		var:te_aw_threat_by ?= { save_scope_as = te_aw_foe }
+	}
+	if = {
+		limit = { exists = scope:te_aw_foe }
+		te_aw_mark_allies = { FOE = scope:te_aw_foe }
+	}
+	else_if = {
+		limit = { has_variable_list = te_aw_allies }
+		clear_variable_list = te_aw_allies
+	}
 	te_aw_count_terror = yes
 	if = {
 		limit = { te_aw_ai_needs_wings = yes }
 		if = {
 			limit = { has_variable = te_aw_enemy }
-			var:te_aw_enemy = { save_scope_as = te_aw_e }
+			var:te_aw_enemy = {
+				save_scope_as = te_aw_e
+				te_aw_mark_allies = { FOE = scope:te_aw_a }
+			}
+			te_aw_note_with = yes
 			if = {
 				limit = { is_ai = yes }
 				te_aw_ai_choose = yes
@@ -539,10 +565,7 @@ te_aw_war_month = {
 		}
 		te_aw_clear_last_month = yes
 		if = {
-			limit = {
-				te_aw_is_bombing = yes
-				te_aw_bomber_wings > 0.05
-			}
+			limit = { te_aw_bombs = { WHOM = scope:te_aw_e } }
 			te_aw_raid = yes
 		}
 		else = {
@@ -585,8 +608,59 @@ te_aw_mark_side = {
 		limit = { has_variable = te_aw_flies }
 		remove_variable = te_aw_flies
 	}
+	if = {
+		limit = { has_variable = te_aw_apart }
+		remove_variable = te_aw_apart
+	}
 	te_aw_mark_bases = yes
 	every_cobelligerent_in_war = { te_aw_mark_bases = yes }
+}
+
+# The same against scope:te_aw_e alone. The side is every co-belligerent in every war, so
+# with two wars at once an ally from one lends no base against an enemy in the other
+# (owner's question, 2026-12-29). Only then are the lists made again for this enemy, and
+# te_aw_apart says that they no longer hold the whole side. Scope: scope:te_aw_a, its side marked.
+te_aw_mark_side_against = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_aw_apart
+				any_cobelligerent_in_war = {
+					te_aw_has_bases = yes
+					NOT = { has_war_with = scope:te_aw_e }
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = te_aw_flies }
+			remove_variable = te_aw_flies
+		}
+		every_state = { te_aw_forget_near = yes }
+		set_variable = { name = te_aw_apart value = 1 days = 20 }
+		te_aw_mark_bases = yes
+		every_cobelligerent_in_war = {
+			limit = { has_war_with = scope:te_aw_e }
+			te_aw_mark_bases = yes
+		}
+	}
+}
+
+# Takes a state and its region off te_aw_mark_side's lists. Scope: state.
+te_aw_forget_near = {
+	if = {
+		limit = { is_in_list = te_aw_near_states }
+		remove_from_list = te_aw_near_states
+	}
+	region = {
+		if = {
+			limit = { is_in_list = te_aw_regions }
+			remove_from_list = te_aw_regions
+		}
+		if = {
+			limit = { is_in_list = te_aw_next_regions }
+			remove_from_list = te_aw_next_regions
+		}
+	}
 }
 
 # Scope: a country on our side; scope:te_aw_a.
@@ -610,7 +684,8 @@ te_aw_mark_near = {
 	region = { add_to_temporary_list = te_aw_next_regions }
 }
 
-# The neighbors on its side whose interceptors help it. Scope: country.
+# The neighbors on its side whose interceptors help it against $FOE$: those at war with it too.
+# Scope: country.
 te_aw_mark_allies = {
 	if = {
 		limit = { has_variable_list = te_aw_allies }
@@ -621,6 +696,7 @@ te_aw_mark_allies = {
 		limit = {
 			te_aw_interceptor_wings > 0
 			is_adjacent_to_country = scope:te_aw_helped
+			has_war_with = $FOE$
 		}
 		save_scope_as = te_aw_helper
 		scope:te_aw_helped = {
@@ -629,8 +705,9 @@ te_aw_mark_allies = {
 	}
 }
 
-# The enemies our bombers reach, and the one they aim at: the same as last
-# month's while it can be reached, otherwise the largest. Scope: scope:te_aw_a.
+# The enemies our bombers reach, and the one they aim at. On Auto, and once the last one
+# is out of reach, that is the best (te_aw_pick_best), or the largest if none is worth a
+# raid. Otherwise it stays the player's own choice. Scope: scope:te_aw_a.
 te_aw_find_enemies = {
 	if = {
 		limit = { has_variable_list = te_aw_enemies }
@@ -644,7 +721,15 @@ te_aw_find_enemies = {
 			save_scope_as = te_aw_e
 			te_aw_mark_reach = yes
 			if = {
-				limit = { any_scope_state = { te_aw_reach_here > 0 } }
+				limit = {
+					any_scope_state = { te_aw_reach_here > 0 }
+					# An enemy in two wars may come up twice.
+					NOT = {
+						scope:te_aw_a = {
+							is_target_in_variable_list = { name = te_aw_enemies target = scope:te_aw_e }
+						}
+					}
+				}
 				set_variable = { name = te_aw_threat_by value = scope:te_aw_a days = 62 }
 				scope:te_aw_a = {
 					add_to_variable_list = { name = te_aw_enemies target = scope:te_aw_e }
@@ -658,6 +743,16 @@ te_aw_find_enemies = {
 			NOT = { te_aw_enemy_listed = yes }
 		}
 		remove_variable = te_aw_enemy
+	}
+	if = {
+		limit = {
+			te_aw_has_other_enemy = yes
+			OR = {
+				te_aw_is_auto = yes
+				NOT = { has_variable = te_aw_enemy }
+			}
+		}
+		te_aw_pick_best = yes
 	}
 	if = {
 		limit = {
@@ -677,9 +772,92 @@ te_aw_find_enemies = {
 	}
 }
 
+# Aims at the enemy that a month's raid would hurt most, under the order in force
+# (Industry's under Home Defense). The present one stays unless another is better by a
+# quarter. Scope: scope:te_aw_a, its side marked and its enemies listed.
+te_aw_pick_best = {
+	every_in_list = {
+		variable = te_aw_enemies
+		save_scope_as = te_aw_e
+		te_aw_mark_allies = { FOE = scope:te_aw_a }
+		te_aw_mark_reach = yes
+		scope:te_aw_a = {
+			te_aw_note_with = yes
+			set_variable = { name = te_aw_plan value = te_aw_score_through }
+		}
+		set_local_variable = { name = te_aw_force_left value = scope:te_aw_a.te_aw_score_force }
+		set_variable = { name = te_aw_score value = 0 days = 20 }
+		if = {
+			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 2 } } }
+			te_aw_score_states = { KIND = 2 }
+		}
+		else_if = {
+			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 3 } } }
+			te_aw_score_states = { KIND = 3 }
+		}
+		else = {
+			te_aw_score_states = { KIND = 1 }
+		}
+		if = {
+			limit = {
+				scope:te_aw_a = { var:te_aw_enemy ?= scope:te_aw_e }
+			}
+			change_variable = { name = te_aw_score multiply = te_aw_score_keep }
+		}
+	}
+	ordered_in_list = {
+		variable = te_aw_enemies
+		limit = { var:te_aw_score > 0 }
+		order_by = var:te_aw_score
+		max = 1
+		save_scope_as = te_aw_best
+	}
+	if = {
+		limit = { exists = scope:te_aw_best }
+		set_variable = { name = te_aw_enemy value = scope:te_aw_best }
+	}
+}
+
+# Sends the wings over its states once, as te_aw_hit_states' first round does, and adds up
+# what they would destroy. Scope: scope:te_aw_e.
+te_aw_score_states = {
+	ordered_scope_state = {
+		limit = {
+			te_aw_reach_here > 0
+			te_aw_room_$KIND$ > te_aw_room_min
+		}
+		order_by = te_aw_rank_$KIND$
+		max = 200
+		check_range_bounds = no
+		if = {
+			limit = { local_var:te_aw_force_left > 0.01 }
+			te_aw_send_wings = yes
+			if = {
+				limit = { local_var:te_aw_h > te_aw_room_$KIND$ }
+				set_local_variable = { name = te_aw_h value = te_aw_room_$KIND$ }
+			}
+			scope:te_aw_e = {
+				change_variable = {
+					name = te_aw_score
+					add = {
+						value = local_var:te_aw_h
+						multiply = prev.te_aw_worth_$KIND$
+					}
+				}
+			}
+		}
+	}
+}
+
+# The strength of the others who bomb scope:te_aw_e this month. Scope: scope:te_aw_a.
+te_aw_note_with = {
+	set_variable = { name = te_aw_with value = te_aw_with_us }
+}
+
 # How well scope:te_aw_a reaches each state of an enemy (te_aw_rate_reach), and 0 where its
 # own side stands already. Its side is marked first. Scope: the enemy, saved as te_aw_e.
 te_aw_mark_reach = {
+	scope:te_aw_a = { te_aw_mark_side_against = yes }
 	every_scope_state = {
 		set_variable = { name = te_aw_rng value = 0 days = 20 }
 		if = {
@@ -718,7 +896,8 @@ te_aw_rate_reach = {
 
 # Scope: scope:te_aw_a, with orders to bomb scope:te_aw_e.
 te_aw_raid = {
-	scope:te_aw_e = { te_aw_mark_allies = yes }
+	scope:te_aw_e = { te_aw_mark_allies = { FOE = scope:te_aw_a } }
+	te_aw_note_with = yes
 	set_variable = { name = te_aw_plan value = te_aw_through_now }
 	set_local_variable = { name = te_aw_force_left value = te_aw_sent_now }
 	# Reach was last marked for the last enemy in the walk, and another
@@ -742,6 +921,14 @@ te_aw_raid = {
 		te_aw_air_battle = yes
 		scope:te_aw_e = {
 			set_variable = { name = te_aw_by value = scope:te_aw_a days = 100 }
+			if = {
+				limit = {
+					NOT = {
+						is_target_in_variable_list = { name = te_aw_raiders target = scope:te_aw_a }
+					}
+				}
+				add_to_variable_list = { name = te_aw_raiders target = scope:te_aw_a }
+			}
 			if = {
 				limit = { NOT = { has_variable = te_aw_told } }
 				set_variable = te_aw_told
@@ -895,14 +1082,25 @@ te_aw_damage = {
 te_aw_air_battle = {
 	set_local_variable = { name = te_aw_rate value = te_aw_loss_rate }
 	# Interceptors lost for each point of defense they add: half as many as the
-	# bombers at even odds, and fewer behind a stronger defense.
+	# bombers at even odds, and fewer behind a stronger defense. Everyone who bombs the
+	# enemy is one force, and each takes the part its own bombers make up.
+	set_local_variable = {
+		name = te_aw_part
+		value = {
+			value = te_aw_sent_now
+			divide = {
+				value = te_aw_all_sent
+				min = 0.01
+			}
+		}
+	}
 	set_local_variable = {
 		name = te_aw_per_point
 		value = {
 			value = te_aw_sent_now
 			multiply = local_var:te_aw_rate
 			multiply = te_aw_duel
-			multiply = te_aw_sent_now
+			multiply = te_aw_all_sent
 			divide = {
 				value = scope:te_aw_e.te_aw_defense_now
 				min = 0.01
@@ -953,6 +1151,7 @@ te_aw_lose_interceptors = {
 			value = {
 				value = te_aw_interceptor_wings
 				multiply = te_aw_home_loss_max
+				multiply = local_var:te_aw_part
 			}
 		}
 		if = {
@@ -981,6 +1180,7 @@ te_aw_forecast = {
 	te_aw_clear_forecast = yes
 	set_variable = { name = te_aw_next_count value = 0 }
 	set_variable = { name = te_aw_p_foe value = scope:te_aw_e.te_aw_defense_now }
+	te_aw_note_with = yes
 	set_variable = { name = te_aw_plan value = te_aw_through_now }
 	set_local_variable = { name = te_aw_force_left value = te_aw_sent_now }
 	scope:te_aw_e = {
@@ -1103,6 +1303,7 @@ te_aw_note_panel = {
 	te_aw_clear_panel_lists = yes
 	set_variable = { name = te_aw_p_hurt_n value = 0 }
 	save_scope_as = te_aw_pc
+	set_variable = { name = te_aw_p_raid value = te_aw_p_raid_measure }
 	ordered_scope_state = {
 		limit = { b:building_air_base ?= { level >= 1 } }
 		order_by = te_aw_crew_weight
@@ -1319,6 +1520,10 @@ te_aw_count_terror = {
 		limit = { has_variable = te_aw_terror }
 		remove_variable = te_aw_terror
 		remove_variable = te_aw_terror_months
+		if = {
+			limit = { has_variable_list = te_aw_raiders }
+			clear_variable_list = te_aw_raiders
+		}
 	}
 }
 
@@ -1436,14 +1641,25 @@ te_aw_forecast_again = {
 			te_aw_has_bombers = yes
 		}
 		save_scope_as = te_aw_a
-		var:te_aw_enemy = { save_scope_as = te_aw_e }
 		te_aw_mark_side = yes
+		if = {
+			limit = {
+				te_aw_is_auto = yes
+				te_aw_has_other_enemy = yes
+			}
+			te_aw_pick_best = yes
+		}
+		var:te_aw_enemy = {
+			save_scope_as = te_aw_e
+			te_aw_mark_allies = { FOE = scope:te_aw_a }
+		}
 		te_aw_forecast = yes
 	}
 }
 
-# The next enemy down by GDP, then the largest again. Scope: country.
+# The next enemy down by GDP, then the largest again. It turns Auto off. Scope: country.
 te_aw_next_enemy = {
+	set_variable = te_aw_manual
 	save_scope_as = te_aw_a
 	var:te_aw_enemy ?= { save_scope_as = te_aw_e }
 	if = {
@@ -1558,6 +1774,12 @@ te_aw_end_war = {
 		limit = { has_variable_list = te_aw_allies }
 		clear_variable_list = te_aw_allies
 	}
+	if = {
+		limit = { has_variable_list = te_aw_raiders }
+		clear_variable_list = te_aw_raiders
+	}
+	remove_variable = te_aw_with
+	remove_variable = te_aw_p_raid
 	remove_variable = te_aw_war
 	remove_variable = te_aw_target
 	remove_variable = te_aw_enemy
@@ -1587,6 +1809,7 @@ te_aw_end = {
 	remove_variable = te_aw_in
 	remove_variable = te_aw_share
 	remove_variable = te_aw_retrain_m
+	remove_variable = te_aw_score
 	te_aw_clear_panel_lists = yes
 	remove_variable = te_aw_p_levels
 	remove_variable = te_aw_p_supply
@@ -1600,9 +1823,11 @@ te_aw_end = {
 	remove_variable = te_aw_tech
 	remove_variable = te_aw_tech_step
 	remove_variable = te_aw_multirole
+	remove_variable = te_aw_manual
 	remove_variable = te_aw_retraining
 	remove_variable = te_aw_far_fuel
 	remove_variable = te_aw_flies
+	remove_variable = te_aw_apart
 	remove_variable = te_aw_m_aeroplanes
 	remove_variable = te_aw_m_ammunition
 	remove_variable = te_aw_m_radios

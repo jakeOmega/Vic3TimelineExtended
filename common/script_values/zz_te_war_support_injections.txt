@@ -286,13 +286,18 @@ war_support_from_journal_entries = {
 	}
 
 	# ---- Strategic air war (te_air_war_effects.txt) ----
-	# Bombed cities wear a country down, less after a year than at first.
+	# Bombed cities wear a country down, less after a year than at first, in every war that one of the bombers is in.
 	if = {
 		limit = {
 			has_variable = te_aw_terror
-			var:te_aw_by ?= { save_temporary_scope_as = te_aw_ws_bomber }
-			has_war_with = scope:te_aw_ws_bomber
-			scope:war = { is_war_participant = scope:te_aw_ws_bomber }
+			has_variable_list = te_aw_raiders
+			save_temporary_scope_as = te_aw_ws_us
+			any_in_list = {
+				variable = te_aw_raiders
+				has_war_with = scope:te_aw_ws_us
+				save_temporary_scope_as = te_aw_ws_bomber
+				scope:war = { is_war_participant = scope:te_aw_ws_bomber }
+			}
 			te_aw_terror_support < 0
 		}
 		add = {

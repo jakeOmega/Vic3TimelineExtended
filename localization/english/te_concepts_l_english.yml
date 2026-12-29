@@ -3793,6 +3793,7 @@
  te_automation_dividend_desc:0 "What our robots and AI make is paid out as living standards, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!. The payout is 50% larger under Universal Basic Income or Post-Scarcity Economy."
  te_automation_robot_tax_desc:0 "The owners of our robots and AI pay for the work they do, in proportion to our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!."
  te_aw_aircraft_modifier_desc:0 "Better aircraft make each of our air wings count for more."
+ te_aw_auto:0 "Auto: pick the best target"
  te_aw_buys_advanced_materials_modifier_desc:0 "Wings that are forming or flying raids need more advanced materials than wings standing by."
  te_aw_buys_aeroplanes_modifier_desc:0 "Wings that are forming or flying raids need more aeroplanes than wings standing by."
  te_aw_buys_ammunition_modifier_desc:0 "Wings that are forming or flying raids need more ammunition than wings standing by."
