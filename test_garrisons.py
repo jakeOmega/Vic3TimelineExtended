@@ -45,7 +45,19 @@ class ReasonTests(unittest.TestCase):
                 self.assertRegex(share, rf"(min|value) = var:te_gar_r_{why}")
                 self.assertIn(f"WHY = {why} ", _block(EFFECTS, "te_gar_fade_all"))
                 self.assertIn(f"remove_variable = te_gar_r_{why}\n", _block(EFFECTS, "te_gar_drop"))
+                # a line of its own, shown only while the reason stands
                 self.assertIn(f"te_gar_shown_{why}'", _text("te_gar_row_tt"))
+                self.assertIn(f"'te_gar_row_{why}')", _text("te_gar_row_tt"))
+                self.assertIn(f"te_gar_shown_{why}'", _text(f"te_gar_row_{why}"))
+
+    def test_the_need_ends_with_acceptance(self):
+        """Radicals count only in a state that rebelled, and only for its twenty years: a large state
+        always has 10,000 of them, which kept the need after everyone there was accepted."""
+        unwilling = _block(VALUES, "te_gar_unwilling")
+        self.assertRegex(unwilling, r"has_variable = te_gar_r_rose\s+var:te_gar_r_rose > te_gar_fade_floor\s+\}\s+"
+                                    r"min = te_gar_angry")
+        self.assertEqual(unwilling.count("te_gar_angry"), 1)
+        self.assertIn(f"fewer than {_value('te_gar_people_min'):,.0f} people", _text("te_gar_row_tt"))
 
     def test_a_live_reason_counts_as_asked(self):
         self.assertIn("te_gar_live_share > 0", _block(TRIGGERS, "te_gar_asked"))
@@ -170,6 +182,7 @@ class TextTests(unittest.TestCase):
         self.assertIn(f"{_value('te_gar_full') * 1000:.0f} soldiers for every 1,000", concept)
         self.assertAlmostEqual((1 - _value("te_gar_fade_floor")) / _value("te_gar_fade_monthly") / 12, 20, delta=0.5)
         self.assertEqual(_value("te_gar_fade_floor"), 0.2)
+        self.assertIn("falling to #v 20%#!", _text("te_gar_row_rose"))
         mult = _block(VALUES, "te_gar_chance_mult")
         self.assertIn("multiply = 0.6", mult)  # up to 60% more likely
         self.assertIn("multiply = 0.7", mult)  # 70% less likely

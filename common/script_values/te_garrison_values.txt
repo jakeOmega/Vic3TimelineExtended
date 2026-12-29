@@ -10,7 +10,9 @@ te_gar_full = 0.01
 te_gar_people_min = 10000
 
 # ---- Who is unwilling ----
-# Its people under 60 acceptance, by how far under, or its radicals where they are more.
+# Its people under 60 acceptance, by how far under. A state that rebelled counts its radicals
+# instead where they are more, until its twenty years are up: a large state always has 10,000
+# radicals, so counting them for good would keep the need after everyone there is accepted.
 te_gar_accepted_at = 60
 te_gar_unwilling = {
 	value = 0
@@ -24,7 +26,13 @@ te_gar_unwilling = {
 			multiply = total_size
 		}
 	}
-	min = te_gar_angry
+	if = {
+		limit = {
+			has_variable = te_gar_r_rose
+			var:te_gar_r_rose > te_gar_fade_floor
+		}
+		min = te_gar_angry
+	}
 }
 te_gar_angry = {
 	value = radical_fraction
@@ -309,5 +317,28 @@ te_gar_shown_rose = {
 	if = {
 		limit = { has_variable = te_gar_r_rose }
 		add = var:te_gar_r_rose
+	}
+}
+# Where the war's share ends after twenty years. The rifles that raise it are gone in ten.
+te_gar_shown_war_end = {
+	value = te_gar_fade_floor
+	if = {
+		limit = { te_proxy_war_on = yes }
+		multiply = {
+			value = te_ins_st_taken
+			divide = 200
+			add = 0.5
+		}
+	}
+}
+# 1 where both reasons stand, for the tooltip's line on which one counts.
+te_gar_shown_both = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_gar_r_war
+			has_variable = te_gar_r_rose
+		}
+		add = 1
 	}
 }
