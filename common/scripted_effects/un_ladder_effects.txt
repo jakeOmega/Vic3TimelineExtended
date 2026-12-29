@@ -351,9 +351,9 @@ un_dissolve_quiet = {
 			limit = { has_variable = un_dues_prebilled }
 			remove_variable = un_dues_prebilled
 		}
-		je:je_united_nations ?= { remove_modifier = un_high_authority_infamy_modifier }
-		je:je_united_nations ?= { remove_modifier = un_nonmember_pariah_modifier }
-		je:je_united_nations ?= { remove_modifier = un_nonmember_pariah_strong_modifier }
+		je:je_united_nations ?= { remove_modifier_if_exists_effect = { MODIFIER = un_high_authority_infamy_modifier } }
+		je:je_united_nations ?= { remove_modifier_if_exists_effect = { MODIFIER = un_nonmember_pariah_modifier } }
+		je:je_united_nations ?= { remove_modifier_if_exists_effect = { MODIFIER = un_nonmember_pariah_strong_modifier } }
 		un_state_off = { MODIFIER = un_headquarters_modifier }
 		un_standing_clear_tier_modifiers = yes
 		if = {
@@ -364,9 +364,9 @@ un_dissolve_quiet = {
 			limit = { has_variable = un_sanctions_enforced_by }
 			remove_variable = un_sanctions_enforced_by
 		}
-		remove_modifier = un_sanctions_voluntary_target_modifier
-		remove_modifier = un_sanctions_enforcement_modifier
-		remove_modifier = un_sanctions_partial_modifier
+		remove_modifier_if_exists_effect = { MODIFIER = un_sanctions_voluntary_target_modifier }
+		remove_modifier_if_exists_effect = { MODIFIER = un_sanctions_enforcement_modifier }
+		remove_modifier_if_exists_effect = { MODIFIER = un_sanctions_partial_modifier }
 		# Resolutions with teeth (redesign phase 5): the Assembly's embargoes end
 		# with it, and the mandate holder's war support (declared on the entry,
 		# under global_var:un_founded) with the UN itself.
@@ -572,10 +572,14 @@ un_dissolve_remove_global = {
 # lapses the regime we enforced at the next monthly update
 # (un_sanctions_regime_monthly_update).
 # Called from un_leave_button (inside its tooltip) and un_dissolve_strip_country.
+# Every removal here and in step 6 of un_dissolve_quiet is behind its test: the
+# UN entry's rule-off outcome reaches both through un_stop_for_rule, and a
+# tooltip that shows an effect walks it for every country, each frame, without
+# running it. Bare, that logs a line for each modifier a country lacks.
 # Scope: country
 un_membership_end_effect = {
 	un_state_off = { MODIFIER = un_member_modifier }
-	je:je_united_nations ?= { remove_modifier = un_member_privileges_modifier }
+	je:je_united_nations ?= { remove_modifier_if_exists_effect = { MODIFIER = un_member_privileges_modifier } }
 	# Dues stop with membership; arrears do not (redesign phase 5): a member
 	# that walks out owing money rejoins still withholding.
 	un_dues_stop_paying = yes
@@ -619,14 +623,14 @@ un_membership_end_effect = {
 	un_state_off = { MODIFIER = un_security_council_modifier }
 	un_state_off = { MODIFIER = un_permanent_member_modifier }
 	un_state_off = { MODIFIER = un_founding_member_modifier }
-	remove_modifier = un_sanctions_enforcer_modifier
+	remove_modifier_if_exists_effect = { MODIFIER = un_sanctions_enforcer_modifier }
 	# Every programme and stance, and their costs (declared on the entry
 	# while their mirrors are set).
 	un_programmes_end = yes
 	# The aid programme ends with its cost; keeping the prestige marker
 	# while dropping the bill made leaving a way to stop paying for aid.
-	remove_modifier = un_humanitarian_aid_modifier
-	remove_modifier = un_humanitarian_aid_cost
+	remove_modifier_if_exists_effect = { MODIFIER = un_humanitarian_aid_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = un_humanitarian_aid_cost }
 	# Every convention we ratified (declared on the entry while its mirror is
 	# set). un_apply_ratified_conventions ratifies them again on rejoining
 	# (except an Antarctic Treaty its member denounced).

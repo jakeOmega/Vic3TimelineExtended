@@ -279,12 +279,22 @@ class PrivilegesTests(unittest.TestCase):
     def test_leaving_and_the_pulse(self):
         end = _block(_read(_path("common", "scripted_effects", "un_ladder_effects.txt")),
                      "un_membership_end_effect")
-        self.assertIn("remove_modifier = un_member_privileges_modifier", end)
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = un_member_privileges_modifier }", end)
         je = _read(_path("common", "journal_entries", "je_united_nations.txt"))
         # Declared on the entry (test_un_scaling_modifiers.py pins the value).
         benefits = je.index("modifier = un_membership_benefits_modifier")
         self.assertIn("un_member_draws_benefits = yes", je[benefits:benefits + 400])
         self.assertGreaterEqual(je.count("un_member_privileges_modifier"), 3)
+
+    def test_no_removal_is_bare(self):
+        # A shown effect is walked without running, for every country, each
+        # frame: a bare remove_modifier logs a line for each country without it.
+        text = _read(_path("common", "scripted_effects", "un_ladder_effects.txt"))
+        for name in ("un_dissolve_quiet", "un_membership_end_effect"):
+            body = _block(text, name)
+            for m in re.finditer(r"\bremove_modifier\s*=\s*(\w+)", body):
+                before = body[max(0, m.start() - 200):m.start()]
+                self.assertIn("has_modifier = " + m.group(1), before, f"{name}: bare {m.group(0)}")
 
 
 def _close(text, start):
