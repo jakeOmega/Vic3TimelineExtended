@@ -80,6 +80,10 @@ countries, since the Congo is too poor in the plan to run more mines.
   July, and about two thirds of the growth was construction: investors spend a 24th of their pool a week, and the pools began empty. So
   each country starts with a pool (`te_modern_start_fill_investment_pools`) and orders waiting (`te_modern_start_building_work`). In the
   seventeenth output grew 9.2% from February to August. By June it had grown 4.7%, and in the eighteenth 5.7%.
+- **What investors put aside.** The twenty-second test game grew 24% from February to December against a target of 3 to 6% for the year. Of the
+  28% by the count used here, new levels gave 12 points, output per worker 9 (half of it in workplaces that had tripled in size), newer methods 9
+  and better staffing 2, and prices took 4. The pools never settled: 3% of GDP on the first day, 9.5% in December. So every country's investors
+  put aside 65% less (`te_modern_start_thrift`), fading over forty years. What a government orders and pays for is untouched.
 - **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1.
   In America companies had spent some 330M and in China 420M on buildings that stood already. Buying costs 250 per construction point, so a
   chip factory is 2.5M and a data network 1.25M. At a tenth of vanilla's `BUILDING_PRIVATIZATION_CHANCE` they still spent 250M and 140M in

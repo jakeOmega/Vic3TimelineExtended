@@ -20,6 +20,7 @@ te_modern_start_economy_setup = {
 te_modern_start_economy_opening = {
 	debug_log = "TE_MODERN_START opening economy"
 	te_modern_start_fill_investment_pools = yes
+	te_modern_start_careful_investors = yes
 	te_modern_start_building_work = yes
 	te_modern_start_steady_unions = yes
 	te_modern_start_free_to_join = { TAG = CZE }
@@ -67,6 +68,14 @@ te_modern_start_fill_investment_pools = {
 			value = gdp
 			multiply = 0.03
 		}
+	}
+}
+
+# No scope. Investors everywhere put less aside, a player's too (te_modern_start_thrift)
+te_modern_start_careful_investors = {
+	every_country = {
+		limit = { gdp > 0 }
+		add_modifier = { name = te_modern_start_thrift months = 480 is_decaying = yes }
 	}
 }
 

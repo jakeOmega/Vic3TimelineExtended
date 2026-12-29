@@ -26,6 +26,15 @@ te_modern_start_settled_government = {
 	country_block_government_reform_bool = yes
 }
 
+# On every country, fading over forty years (te_modern_start_careful_investors). Investors spend a 24th of their pool a week, so it settles at
+# 24 weeks of what they put aside. In the twenty-second test game the pools of the world grew from 3% of its GDP on the first day to 9.5% on
+# December 1, and what was spent on building from some 11% of GDP a year in February to 20%. With about a third of the income they stay near 3%.
+# Through the main mod's country_weekly_investment_pool_mult, which the banking entry reads, so it does nothing with that rule off
+te_modern_start_thrift = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_weekly_investment_pool_mult = -0.65
+}
+
 # On China's trade unions for ten years (te_modern_start_steady_unions). The All-China Federation of Trade Unions is run by the ruling
 # party. Unions that are happy (5) and have influence add 20% to all manufacturing, construction and software. China's stood at -3 in
 # February and July of the twenty-second test game and at 14 in December, and in the twenty-first its factories had the 20% from the start
