@@ -16,6 +16,15 @@ on_monthly_pulse_state = {
 te_aw_monthly_country = {
 	effect = {
 		if = {
+			limit = {
+				is_ai = yes
+				te_air_war_on = yes
+				has_technology_researched = bombing_aircraft
+				NOT = { is_country_type = decentralized }
+			}
+			te_aw_ai_order_bases = yes
+		}
+		if = {
 			limit = { te_aw_runs = yes }
 			te_aw_month = yes
 		}
@@ -26,6 +35,11 @@ te_aw_monthly_country = {
 					has_variable = te_aw_b
 					has_variable = te_aw_threat_by
 					has_variable = te_aw_by
+					# Kept with the rule on: a country waits for its first base.
+					AND = {
+						has_variable = te_aw_ordered
+						te_air_war_on = no
+					}
 				}
 			}
 			te_aw_end = yes

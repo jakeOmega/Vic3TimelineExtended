@@ -72,7 +72,8 @@ class TeardownTests(unittest.TestCase):
         cleared = set(re.findall(r"remove_variable = (te_aw_\w+)", end))
         lists = set(re.findall(r"add_to_variable_list = \{ name = (te_aw_\w+)", EFFECTS))
         self.assertEqual(lists, set(re.findall(r"clear_variable_list = (te_aw_\w+)", end)))
-        self.assertEqual(used - STATE_VARS, cleared)
+        # Kept past the last base it closed: it runs out by itself, and holds back the next order.
+        self.assertEqual(used - STATE_VARS - {"te_aw_closed"}, cleared)
 
     def test_a_state_drops_its_damage_with_the_rule(self):
         body = _block(EFFECTS, "te_aw_state_month")
@@ -127,6 +128,38 @@ class AirBaseTests(unittest.TestCase):
         self.assertRegex(body, r"potential = \{\s*te_air_war_on = yes\s*\}")
         self.assertIn("te_aw_may_build_base = yes", body)
         self.assertRegex(body, r"can_build_private = \{\s*always = no\s*\}")
+
+    def test_ai_countries_order_their_own(self):
+        """The engine's builder leaves government buildings alone, so the AI had no air defense (owner, 2026-12-29)."""
+        pulse = _block(_read("common/on_actions/te_air_war_on_actions.txt"), "te_aw_monthly_country")
+        self.assertIn("te_aw_ai_order_bases = yes", pulse)
+        # Outside te_aw_runs, which asks for a base or an enemy that bombs.
+        self.assertLess(pulse.index("te_aw_ai_order_bases"), pulse.index("te_aw_runs"))
+        order = _block(EFFECTS, "te_aw_ai_order_base")
+        self.assertIn("te_aw_may_build_base = yes", order)
+        self.assertIn("start_building_construction = building_air_base", order)
+
+    def test_a_broke_ai_country_closes_bases(self):
+        """Gradually, and far past the debt at which it stops ordering (owner, 2026-12-29)."""
+        close = _block(EFFECTS, "te_aw_ai_close_bases")
+        self.assertIn("remove_building = building_air_base", close)
+        self.assertIn("position = 0", close)
+        self.assertIn("var:te_aw_broke >= 3", close)
+        triggers = _read("common/scripted_triggers/te_air_war_triggers.txt")
+        limit = float(re.search(r"scaled_debt >= ([\d.]+)", _block(triggers, "te_aw_ai_is_broke")).group(1))
+        ordering = re.findall(r"value = ([\d.]+)", _block(VALUES, "te_aw_ai_debt_max"))
+        self.assertGreater(limit, max(map(float, ordering)))
+        self.assertIn("has_variable = te_aw_closed", _block(triggers, "te_aw_ai_can_afford_base"))
+
+    def test_ai_countries_order_only_what_they_can_afford(self):
+        """Neither bankrupt nor without growth (owner, 2026-12-29)."""
+        triggers = _read("common/scripted_triggers/te_air_war_triggers.txt")
+        self.assertIn("te_aw_ai_can_afford_base = yes", _block(triggers, "te_aw_may_build_base"))
+        afford = _block(triggers, "te_aw_ai_can_afford_base")
+        for test in ("in_default = no", "scaled_debt < te_aw_ai_debt_max", "net_fixed_income > 0",
+                     "te_aw_ai_cost_new <= te_aw_ai_surplus_part",
+                     "te_aw_ai_build_price <= te_aw_ai_surplus_build"):
+            self.assertIn(test, afford)
 
     def test_the_dead_are_those_who_fly(self):
         """The ground crew, machinists and engineers, survive a lost wing."""

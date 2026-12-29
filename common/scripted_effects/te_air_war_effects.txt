@@ -466,6 +466,103 @@ te_aw_buy = {
 	}
 }
 
+# An AI country's Air Bases, ordered here as government construction: the engine's builder
+# passes over most government buildings whatever their ai_value (scripting_best_practices.md,
+# "AI and Cost-Only Buildings"), which left the AI with no wings and no air defense (owner,
+# 2026-12-29). One level a month, two at war with an enemy in reach. Scope: an AI country.
+te_aw_ai_order_bases = {
+	te_aw_ai_close_bases = yes
+	te_aw_ai_order_base = yes
+	if = {
+		limit = { te_aw_ai_needs_wings = yes }
+		te_aw_ai_order_base = yes
+	}
+	te_aw_check_ai_bases = yes
+}
+# In severe financial trouble (te_aw_ai_is_broke) for three months, and every three months
+# after while it lasts, the country closes its Air Base in the state that needs one least,
+# and in peace orders none for five years, since a default can wipe its debt and leave it free
+# to build again (owner, 2026-12-29). Their wings go with them (te_aw_form_wings).
+te_aw_ai_close_bases = {
+	if = {
+		limit = {
+			te_aw_has_bases = yes
+			te_aw_ai_is_broke = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_aw_broke } }
+			set_variable = { name = te_aw_broke value = 0 }
+		}
+		change_variable = { name = te_aw_broke add = 1 }
+		if = {
+			limit = { var:te_aw_broke >= 3 }
+			set_variable = { name = te_aw_broke value = 0 }
+			set_variable = { name = te_aw_closed value = 1 days = 1825 }
+			ordered_scope_state = {
+				limit = { b:building_air_base ?= { level >= 1 } }
+				order_by = te_aw_close_rank
+				position = 0
+				check_range_bounds = no
+				remove_building = building_air_base
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_aw_broke }
+		remove_variable = te_aw_broke
+	}
+}
+te_aw_ai_order_base = {
+	if = {
+		limit = {
+			te_aw_may_build_base = yes
+			te_aw_ai_waiting < te_aw_ai_waiting_max
+			any_scope_state = { te_aw_base_site = yes }
+		}
+		ordered_scope_state = {
+			limit = { te_aw_base_site = yes }
+			order_by = te_aw_base_site_rank
+			position = 0
+			check_range_bounds = no
+			start_building_construction = building_air_base
+		}
+		set_variable = te_aw_ordered
+		if = {
+			limit = { NOT = { has_global_variable = te_aw_order_first } }
+			set_global_variable = te_aw_order_first
+			set_global_variable = { name = te_aw_order_wait value = 1 days = 1095 }
+		}
+	}
+}
+
+# TE_SELF_CHECK aw_ai_bases, once a game: three years after the first order, half the AI
+# countries that ordered a base have one (docs/testing/air-war-playtest.md).
+te_aw_check_ai_bases = {
+	if = {
+		limit = {
+			has_global_variable = te_aw_order_first
+			NOT = { has_global_variable = te_aw_order_wait }
+			NOT = { has_global_variable = te_aw_order_checked }
+			te_aw_ai_ordered_n >= 3
+		}
+		set_global_variable = te_aw_order_checked
+		set_local_variable = {
+			name = te_aw_half
+			value = {
+				value = te_aw_ai_ordered_n
+				divide = 2
+			}
+		}
+		if = {
+			limit = { te_aw_ai_built_n >= local_var:te_aw_half }
+			debug_log = "TE_SELF_CHECK OK aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
+		}
+	}
+}
+
 # TE_SELF_CHECK aw_base_goods, once a game: a month after a base was told what to
 # buy, it reads the figure (docs/testing/air-war-playtest.md). A country whose
 # figure is near 0 proves nothing.
@@ -1838,6 +1935,8 @@ te_aw_end = {
 	remove_variable = te_aw_share
 	remove_variable = te_aw_retrain_m
 	remove_variable = te_aw_score
+	remove_variable = te_aw_ordered
+	remove_variable = te_aw_broke
 	te_aw_clear_panel_lists = yes
 	remove_variable = te_aw_p_levels
 	remove_variable = te_aw_p_supply

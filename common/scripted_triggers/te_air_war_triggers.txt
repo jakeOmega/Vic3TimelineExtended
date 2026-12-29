@@ -173,6 +173,17 @@ te_aw_ai_needs_wings = {
 	}
 }
 
+# Scope: state. An AI country may order an Air Base here: the building's own rule, copied,
+# since start_building_construction may not ask it.
+te_aw_base_site = {
+	is_incorporated = yes
+	owner = { save_temporary_scope_as = te_aw_base_owner }
+	NOT = {
+		controller ?= { has_war_with = scope:te_aw_base_owner }
+	}
+	NOT = { has_variable = has_demilitarized_zone }
+}
+
 # Scope: country. A player builds Air Bases freely; an AI government only as many
 # as its army and its budget call for.
 te_aw_may_build_base = {
@@ -180,9 +191,46 @@ te_aw_may_build_base = {
 		is_ai = no
 		custom_tooltip = {
 			text = te_aw_ai_base_cap_tt
-			in_default = no
+			te_aw_ai_can_afford_base = yes
 			te_aw_ai_bases_wanted >= 1
 			te_aw_ai_cost_next <= te_aw_ai_budget
+		}
+	}
+}
+
+# Scope: country. An AI country in severe financial trouble: in default, or with three
+# quarters of its credit used and still borrowing, which an enemy in reach excuses.
+te_aw_ai_is_broke = {
+	OR = {
+		in_default = yes
+		AND = {
+			te_aw_ai_needs_wings = no
+			scaled_debt >= 0.75
+			taking_loans = yes
+		}
+	}
+}
+
+# Scope: country. An AI country that can pay for one more base without going broke or giving
+# up its growth (owner, 2026-12-29): out of default, not deep in debt, and out of a surplus
+# most of which is left, or in a war out of its reserves.
+te_aw_ai_can_afford_base = {
+	in_default = no
+	OR = {
+		NOT = { has_variable = te_aw_closed }
+		te_aw_ai_needs_wings = yes
+	}
+	is_construction_paused = no
+	scaled_debt < te_aw_ai_debt_max
+	OR = {
+		AND = {
+			net_fixed_income > 0
+			te_aw_ai_cost_new <= te_aw_ai_surplus_part
+			te_aw_ai_build_price <= te_aw_ai_surplus_build
+		}
+		AND = {
+			te_aw_ai_needs_wings = yes
+			gold_reserves >= te_aw_ai_reserve_price
 		}
 	}
 }
