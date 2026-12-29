@@ -30,7 +30,7 @@ two times) and a monthly payment. The enemy's relations with the backer fall eac
   winner inherits, ends quietly.
 - **Weight, not rank.** GDP over the enemy's, at most 4, no floor, halved where supplies can't reach
   (`te_px_supplies_reach`). `decol_iw_backer_weight` has a floor of 0.25 because only great powers use it. Here anyone can.
-- **Who may** (`te_px_may_arm`, and the action's four `possible` lines): outside the war, no friend of any of the client's
+- **Who may** (`te_px_may_arm`; the checks carry a tooltip line for each condition, so the player sees which one fails, owner 2026-12-29): outside the war, no friend of any of the client's
   enemies, arming nobody else here, among rebels or by `decolonization_events.74`'s older route, and no pact broken in the last year
   (`te_px_barred`).
 - **Wars of independence** (merged 2026-12-29, owner). `decolonization_events.74`'s "Send them arms" makes this pact

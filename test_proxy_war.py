@@ -47,7 +47,8 @@ class ConditionLineTests(unittest.TestCase):
     CHECKS = ("te_px_free_to_arm", "te_px_outside_war_of", "te_px_no_friend_against", "te_px_may_oppose")
 
     def test_every_condition_says_itself(self):
-        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        loc = "\n".join(p.read_text(encoding="utf-8-sig")
+                        for p in (ROOT / "localization/english").glob("te_*.yml"))
         for name in self.CHECKS:
             block = _block(TRIGGERS, name)
             # at the check's own depth stand only lines with a text, and what is impossible anyway

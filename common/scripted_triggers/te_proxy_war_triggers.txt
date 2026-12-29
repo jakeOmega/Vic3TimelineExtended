@@ -56,10 +56,8 @@ te_px_free_to_arm = {
 	}
 	custom_tooltip = {
 		text = te_px_need_no_rebels_tt
-		NOR = {
-			has_variable = te_px_rb_mv
-			has_variable = decol_iw_arming
-		}
+		NOT = { has_variable = te_px_rb_mv }
+		NOT = { has_variable = decol_iw_arming }
 	}
 	custom_tooltip = {
 		text = te_px_need_solvent_tt
