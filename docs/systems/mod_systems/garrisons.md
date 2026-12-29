@@ -24,8 +24,8 @@ unwilling people × 1% × the largest of its reasons, in levels of 1,000, rounde
 
 Where Proxy Warfare is on, land taken in a war counts by how hard its people resisted: half at Resistance 0, all of it at 100, and up to a quarter more for rifles left there (`te_gar_war_share`, [`proxy_war.md`](proxy_war.md) § What a Peace Leaves).
 
-- **Unwilling people** (`te_gar_unwilling`): everyone under 60 acceptance, by how far under, or the state's radicals where they are more. Under 10,000 the need ends.
-- **Kept reasons** (`te_gar_r_*`, 0 to 1): **war**, land taken from a country in a war between nations, and **rose**, a state in rebellion. Each falls from 1 to 0.2 over twenty years and stays there while its people are unwilling.
+- **Unwilling people** (`te_gar_unwilling`): everyone under 60 acceptance, by how far under. A state that rebelled counts its radicals instead where they are more, until its twenty years are up. Under 10,000 the need ends. Until 2026-12-29 radicals counted for good and for conquests too, and a large state always has 10,000 of them, so the need went on after everyone was accepted.
+- **Kept reasons** (`te_gar_r_*`, 0 to 1): **war**, land taken from a country in a war between nations, and **rose**, a state in rebellion. Each falls from 1 to 0.2 over twenty years and stays there while its people are unwilling: holding them is a lasting cost (owner, 2026-12-28). With Proxy Warfare on, a conquest ends at 0.1 to 0.2, by how hard it resisted (`te_gar_shown_war_end`).
 - **Live reasons** (`te_gar_live_share`): a share another system works out as the month runs. None yet.
 
 **How a conquest is seen.** The hook for a change of owner doesn't say who had the state before. So each month of a war between nations writes the owner on its states (`te_gar_was`, 90 days), and its enemies look for that name on their own land for 120 days (`te_gar_watch`), before they write their own. A purchase, a release or a civil war asks for nothing. A taken piece that merges into a state the winner already had loses the name with it.
