@@ -222,9 +222,13 @@ Electricity producers pay energy costs as reduced output; other sources buy elec
 | `building_railway` | `pm_diesel_trains` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_railway` | `pm_diesel_trains_principle_transport_3` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_railway` | `pm_centralized_traffic_control` | Transport or dispersed mobile machinery; no stationary capture stack. |
+| `building_railway` | `pm_centralized_traffic_control_principle_transport_3` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_railway` | `pm_containerized_cargo` | Transport or dispersed mobile machinery; no stationary capture stack. |
+| `building_railway` | `pm_containerized_cargo_principle_transport_3` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_railway` | `pm_automated_loading_and_unloading` | Transport or dispersed mobile machinery; no stationary capture stack. |
+| `building_railway` | `pm_automated_loading_and_unloading_principle_transport_3` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_railway` | `pm_autonomous_trains` | Transport or dispersed mobile machinery; no stationary capture stack. |
+| `building_railway` | `pm_autonomous_trains_principle_transport_3` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_rare_earth_metals_mine` | `pm_dragline_excavators_rare_earth_metals_mine` | Oil used by mobile excavators/earth movers. Coal-fired steam automation remains eligible. |
 | `building_rare_earth_metals_mine` | `pm_large_scale_earth_movers_rare_earth_metals_mine` | Oil used by mobile excavators/earth movers. Coal-fired steam automation remains eligible. |
 | `building_rare_earth_metals_mine` | `pm_geophysical_survey_techniques_rare_earth_metals_mine` | Oil used by mobile excavators/earth movers. Coal-fired steam automation remains eligible. |

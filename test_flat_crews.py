@@ -53,6 +53,8 @@ NEW_FLAT_CREWS = (
     "pm_robotic_service_providers",
     "pm_autonomous_trains",
     "pm_vactrain_freight",
+    "pm_autonomous_trains_principle_transport_3",
+    "pm_vactrain_freight_principle_transport_3",
     "pm_autonomous_highway",
     "pm_artificial_personalities",
     "pm_autonomous_networks",

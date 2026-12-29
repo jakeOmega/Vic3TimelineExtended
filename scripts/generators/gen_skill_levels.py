@@ -113,6 +113,9 @@ RISES = {
     **_ladder([f"pm_trade_center_trade_quantity_advanced_{n}" for n in (1, 2, 3)], clerks=[.20, .40, .70]),
     **_ladder(["pm_centralized_traffic_control", "pm_containerized_cargo", "pm_automated_loading_and_unloading"],
               clerks=[.20, .35, .60], machinists=[.15, .15, .30]),
+    **_ladder([f"{pm}_principle_transport_3" for pm in  # the same crews under the Transport principle
+               ("pm_centralized_traffic_control", "pm_containerized_cargo", "pm_automated_loading_and_unloading")],
+              clerks=[.20, .35, .60], machinists=[.15, .15, .30]),
     **_ladder(["pm_power_centralized_control_systems", "pm_power_integrated_smart_systems"], machinists=[.15, .30]),
     # The army and navy. Conscription centers share the training steps but employ nobody of their own.
     **_ladder(["pm_general_training", "pm_advanced_tactics_training", "pm_training_streamlining", "pm_nco_incorporation",
@@ -135,8 +138,11 @@ MEASURED_JOBS = {
     "pm_trade_center_trade_quantity_advanced_2": {"clerks": 380},
     "pm_trade_center_trade_quantity_advanced_3": {"clerks": 130},
     "pm_centralized_traffic_control": {"clerks": 55, "machinists": 210},
+    "pm_centralized_traffic_control_principle_transport_3": {"clerks": 55, "machinists": 210},
     "pm_containerized_cargo": {"clerks": 75, "machinists": 125},
+    "pm_containerized_cargo_principle_transport_3": {"clerks": 75, "machinists": 125},
     "pm_automated_loading_and_unloading": {"clerks": 25, "machinists": 50},
+    "pm_automated_loading_and_unloading_principle_transport_3": {"clerks": 25, "machinists": 50},
     "pm_power_centralized_control_systems": {"machinists": 315},
     "pm_power_integrated_smart_systems": {"machinists": 145},
     "pm_assembly_lines_building_motor_industry": {"machinists": 450},

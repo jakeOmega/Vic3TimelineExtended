@@ -49,10 +49,19 @@ GRADED_BUILDINGS = {
         "pm_diesel_trains": 1, "pm_diesel_trains_principle_transport_3": 1,
         "pm_centralized_traffic_control": 1, "pm_containerized_cargo": 2,
         "pm_automated_loading_and_unloading": 2, "pm_autonomous_trains": 2,
-        "pm_vactrain_freight": 2}),
+        "pm_vactrain_freight": 2,
+        "pm_centralized_traffic_control_principle_transport_3": 1,
+        "pm_containerized_cargo_principle_transport_3": 2,
+        "pm_automated_loading_and_unloading_principle_transport_3": 2,
+        "pm_autonomous_trains_principle_transport_3": 2,
+        "pm_vactrain_freight_principle_transport_3": 2}),
     "building_port": ("pmg_base_building_port", {
         "pm_modern_port": 1, "pm_container_ports": 2, "pm_global_ports": 2, "pm_magnetic_drive_ports": 2}),
 }
+# Railway base methods with a Transport principle variant: all but pm_early_trains.
+RAILWAY_VARIANT_BASES = ["pm_steam_trains", "pm_electric_trains", "pm_diesel_trains",
+                         "pm_centralized_traffic_control", "pm_containerized_cargo",
+                         "pm_automated_loading_and_unloading", "pm_autonomous_trains", "pm_vactrain_freight"]
 # Equipment PMs from the condensing engine pump on: the ones that make a mine mechanized.
 MECHANIZED_STEMS = ["condensing_engine_pump", "diesel_pump", "high_pressure_hydraulic_pump",
                     "continuous_miners", "smart_miners"]
@@ -206,7 +215,7 @@ class MaintenanceTiers(unittest.TestCase):
         # nothing in the lists that isn't one of these buildings' base methods
         self.assertEqual(set().union(*unlocks), covered)
         # a Transport principle variant pays what its base method pays
-        for base in ("pm_steam_trains", "pm_electric_trains", "pm_diesel_trains"):
+        for base in RAILWAY_VARIANT_BASES:
             variant = base + "_principle_transport_3"
             tiers = GRADED_BUILDINGS["building_railway"][1]
             with self.subTest(variant=variant):
