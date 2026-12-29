@@ -375,9 +375,14 @@ te_jmap_note_viewer = {
 		limit = { global_var:te_jmap_sel ?= 90 } # false when unset: the map buttons' tooltips walk this writing nothing
 		root = { te_jmap_store_reach = yes }
 	}
-	# And so is Bomber Range (116).
+	# And so is Bomber Range (116), which the Air War's own entry draws too, whatever the pick.
 	if = {
-		limit = { global_var:te_jmap_sel ?= 116 }
+		limit = {
+			OR = {
+				global_var:te_jmap_sel ?= 116
+				root = { has_journal_entry = je_te_air_war }
+			}
+		}
 		root = { te_jmap_store_bomber_range = yes }
 	}
 }
@@ -1630,7 +1635,8 @@ te_jmap_lf_monthly = {
 # ---------------------------------------------------------------------------
 # How much of its damage a raid from the viewer's side would do in every state of the world, at peace as at war: the air
 # war's own rule (te_aw_mark_side, te_aw_rate_reach: te_air_war_effects.txt), asked for each state instead of an enemy's.
-# From te_jmap_note_viewer while the map is the pick, so at the pick, at an option and each month. All of it is timed, so
+# From te_jmap_note_viewer while the map is the pick or the viewer has the Air War's entry, so at the pick, at an option and
+# each month, and from te_aw_month when that entry opens. All of it is timed, so
 # it goes by itself once another map is picked. On a state: te_jmap_aw_rng, the share, and te_jmap_aw_base, a base our side
 # flies from. On the viewer: te_jmap_aw_flies, that there is one. Viewer scope (country).
 te_jmap_store_bomber_range = {
