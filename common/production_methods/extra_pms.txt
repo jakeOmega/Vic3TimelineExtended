@@ -24018,18 +24018,29 @@ pm_maintenance_mechanized_mine = {
 #   standard 0.10  electric and diesel trains, Centralized Traffic Control; the modern
 #                  port; oil-fired and both modern fossil plants
 #   heavy 0.15     containerized cargo onward; container ports onward
-# The mines' mechanism (pm_maintenance_traditional above): the light method is first and
-# needs no other method, so it is the default and the fallback, and each tier hands over
-# to the next through replacement_if_valid. The standard method's list holds every method
-# of the heavy tier too, so a jump from a light-tier method straight to a heavy-tier one
-# goes light -> standard -> heavy. Going down, the dearer method loses its last unlocking
-# method and the building falls back to one that still fits. Transport-principle variants
+# Each base method is in exactly one tier's list, so one tier fits at a time: when the base
+# method changes tier, the running method loses its unlocking method and the building moves
+# to the one that fits, up or down, in one step. No replacement_if_valid: it is safe for one
+# step only (a method seems to be hidden only while its replacement is itself on offer, so
+# with light -> standard -> heavy a heavy-tier building was offered light again). A new base
+# method must be added to a list here, or its building has no maintenance method that fits
+# (test_maintenance_tiers.py). Transport-principle variants
 # sit in their base method's tier, so the principle swap changes no maintenance.
 # Renewable, hydro, nuclear and fusion plants keep pmg_maintenance_heavy / _intensive.
 pm_maintenance_graded_light = {
 	texture = "gfx/interface/icons/production_method_icons/cat_wrench_blue_p0.dds"
 	is_hidden_when_unavailable = yes
-	replacement_if_valid = pm_maintenance_graded_standard
+
+	unlocking_production_methods = {
+		pm_early_trains
+		pm_steam_trains
+		pm_steam_trains_principle_transport_3
+		pm_anchorage
+		pm_basic_port
+		pm_industrial_port
+		pm_early_power_plant
+		pm_coal-fired_plant
+	}
 
 	building_modifiers = {
 		level_scaled = {
@@ -24041,10 +24052,8 @@ pm_maintenance_graded_light = {
 pm_maintenance_graded_standard = {
 	texture = "gfx/interface/icons/production_method_icons/cat_wrench_blue_p0.dds"
 	is_hidden_when_unavailable = yes
-	replacement_if_valid = pm_maintenance_graded_heavy
 
 	unlocking_production_methods = {
-		# standard tier
 		pm_electric_trains
 		pm_electric_trains_principle_transport_3
 		pm_diesel_trains
@@ -24054,14 +24063,6 @@ pm_maintenance_graded_standard = {
 		pm_oil-fired_plant
 		pm_modern_coal-fired_plant
 		pm_modern_oil-fired_plant
-		# heavy tier, so the light method can step up through this one
-		pm_containerized_cargo
-		pm_automated_loading_and_unloading
-		pm_autonomous_trains
-		pm_vactrain_freight
-		pm_container_ports
-		pm_global_ports
-		pm_magnetic_drive_ports
 	}
 
 	building_modifiers = {

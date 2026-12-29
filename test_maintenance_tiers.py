@@ -183,22 +183,14 @@ class MaintenanceTiers(unittest.TestCase):
         listed = re.search(r"production_methods = \{(.*?)\}", groups[GRADED_GROUP], re.S).group(1).split()
         self.assertEqual(listed, GRADED_PMS + ["pm_no_maintenance"])
         unlocks = []
-        for i, (pm, rate) in enumerate(zip(GRADED_PMS, GRADED_RATES)):
+        for pm, rate in zip(GRADED_PMS, GRADED_RATES):
             body = pms[pm]
             with self.subTest(pm=pm):
                 self.assertIn("is_hidden_when_unavailable = yes", body)
                 self.assertAlmostEqual(float(re.search(r"goods_input_construction_add = ([\d.]+)", body).group(1)), rate)
-                # each tier hands over to the next
-                if i + 1 < len(GRADED_PMS):
-                    self.assertIn(f"replacement_if_valid = {GRADED_PMS[i + 1]}", body)
-                else:
-                    self.assertNotIn("replacement_if_valid", body)
+                self.assertNotIn("replacement_if_valid", body)
             block = re.search(r"unlocking_production_methods = \{(.*?)\}", body, re.S)
             unlocks.append(set(re.sub(r"#[^\n]*", "", block.group(1)).split()) if block else set())
-        # light needs no other method (the default and the fallback); standard's list
-        # holds heavy's, so light can step up to heavy through it
-        self.assertEqual(unlocks[0], set())
-        self.assertLessEqual(unlocks[2], unlocks[1])
         buildings = _buildings()
         covered = set()
         for building, (base_group, tiers) in GRADED_BUILDINGS.items():
@@ -206,19 +198,37 @@ class MaintenanceTiers(unittest.TestCase):
                 self.assertRegex(buildings[building], rf"(?m)^\s*{GRADED_GROUP}\s*$")
             for method in _group_methods(base_group):
                 tier = tiers.get(method, 0)
-                # the dearest tier whose list holds the method is the one it settles on
-                settled = max([i for i in (1, 2) if method in unlocks[i]], default=0)
+                # exactly one tier fits: none leaves the building without a maintenance
+                # method, two leave the cheaper one on offer
                 with self.subTest(building=building, method=method):
-                    self.assertEqual(settled, tier)
+                    self.assertEqual([i for i, held in enumerate(unlocks) if method in held], [tier])
                 covered.add(method)
         # nothing in the lists that isn't one of these buildings' base methods
-        self.assertLessEqual(unlocks[1], covered)
+        self.assertEqual(set().union(*unlocks), covered)
         # a Transport principle variant pays what its base method pays
         for base in ("pm_steam_trains", "pm_electric_trains", "pm_diesel_trains"):
             variant = base + "_principle_transport_3"
             tiers = GRADED_BUILDINGS["building_railway"][1]
             with self.subTest(variant=variant):
                 self.assertEqual(tiers.get(variant, 0), tiers.get(base, 0))
+
+    def test_no_replacement_chains(self):
+        """A method whose replacement_if_valid target has one of its own comes back on offer when the
+        last of the three is valid (scripting_best_practices.md, "Never chain")."""
+        with open(os.path.join(REPO, "vanilla_parsed", "common", "pms.json"), encoding="utf-8") as f:
+            nexts = {name: pm[1]["replacement_if_valid"][1] for name, pm in json.load(f).items()
+                     if isinstance(pm[1], dict) and "replacement_if_valid" in pm[1]}
+        self.assertTrue(nexts)
+        folder = os.path.join(REPO, "common", "production_methods")
+        for fn in sorted(os.listdir(folder)):
+            if fn.endswith(".txt"):
+                for name, body in _top_level_blocks(_read("common", "production_methods", fn)).items():
+                    target = re.search(r"(?m)^\treplacement_if_valid = (\S+)", body)
+                    if target:
+                        nexts[name] = target.group(1)
+        chained = {name for name, target in nexts.items() if target in nexts}
+        # the garrison's equipment is being reworked; nothing else may chain
+        self.assertEqual({name for name in chained if not name.startswith("pm_garrison")}, set())
 
     def test_assignments(self):
         expected = {
