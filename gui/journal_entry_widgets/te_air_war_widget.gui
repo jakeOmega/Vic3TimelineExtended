@@ -1269,12 +1269,38 @@ types te_aw_widget_types
 		}
 	}
 
-	### What this war has cost our wings.
+	### A line of This War: what was lost, by us and by them. 216 + 124 + 124 and two
+	### gaps of 8 = 480.
+	type te_aw_war_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+
+		te_ct_text = {
+			minimumsize = { 216 -1 }
+			maximumsize = { 216 -1 }
+			block "row_name" {}
+		}
+		te_ct_text = {
+			minimumsize = { 124 -1 }
+			maximumsize = { 124 -1 }
+			align = right|nobaseline
+			block "row_ours" {}
+		}
+		te_ct_text = {
+			minimumsize = { 124 -1 }
+			maximumsize = { 124 -1 }
+			align = right|nobaseline
+			block "row_theirs" {}
+		}
+	}
+
+	### What this war's raids have done to us, and what ours have done to them.
 	type te_aw_this_war = flowcontainer {
 		parentanchor = hcenter
 		direction = vertical
 		ignoreinvisible = yes
-		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_lost_shown'), '(CFixedPoint)0.05' )]"
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_war_counts'), '(CFixedPoint)0.05' )]"
 
 		te_aw_section_header = {
 			blockoverride "left_text" {
@@ -1294,22 +1320,84 @@ types te_aw_widget_types
 		te_aw_panel = {
 			visible = "[Not( GetVariableSystem.Exists('te_aw_war_closed') )]"
 
-			te_ct_figure = {
-				tooltip = "te_aw_war_lost_tt"
-				blockoverride "figure_name" {
-					text = "te_aw_war_lost"
+			te_aw_war_row = {
+				blockoverride "row_ours" {
+					text = "te_aw_war_col_ours"
 				}
-				blockoverride "figure_value" {
-					text = "te_aw_war_lost_value"
+				blockoverride "row_theirs" {
+					text = "te_aw_war_col_theirs"
 				}
 			}
-			te_ct_figure = {
+			te_aw_war_row = {
+				tooltip = "te_aw_war_dead_tt"
+				blockoverride "row_name" {
+					text = "te_aw_war_dead"
+				}
+				blockoverride "row_ours" {
+					text = "te_aw_war_dead_ours"
+				}
+				blockoverride "row_theirs" {
+					text = "te_aw_war_dead_theirs"
+				}
+			}
+			te_aw_war_row = {
 				tooltip = "te_aw_war_lost_tt"
-				blockoverride "figure_name" {
+				blockoverride "row_name" {
+					text = "te_aw_war_lost"
+				}
+				blockoverride "row_ours" {
+					text = "te_aw_war_lost_ours"
+				}
+				blockoverride "row_theirs" {
+					text = "te_aw_war_lost_theirs"
+				}
+			}
+			te_aw_war_row = {
+				tooltip = "te_aw_war_crew_tt"
+				blockoverride "row_name" {
 					text = "te_aw_war_crew"
 				}
-				blockoverride "figure_value" {
-					text = "te_aw_war_crew_value"
+				blockoverride "row_ours" {
+					text = "te_aw_war_crew_ours"
+				}
+				blockoverride "row_theirs" {
+					text = "te_aw_war_crew_theirs"
+				}
+			}
+			te_aw_war_row = {
+				tooltip = "te_aw_war_states_tt"
+				blockoverride "row_name" {
+					text = "te_aw_war_states"
+				}
+				blockoverride "row_ours" {
+					text = "te_aw_war_states_ours"
+				}
+				blockoverride "row_theirs" {
+					text = "te_aw_war_states_theirs"
+				}
+			}
+			te_aw_war_row = {
+				tooltip = "te_aw_war_ind_tt"
+				blockoverride "row_name" {
+					text = "te_aw_war_ind"
+				}
+				blockoverride "row_ours" {
+					text = "te_aw_war_ind_ours"
+				}
+				blockoverride "row_theirs" {
+					text = "te_aw_war_ind_theirs"
+				}
+			}
+			te_aw_war_row = {
+				tooltip = "te_aw_war_rail_tt"
+				blockoverride "row_name" {
+					text = "te_aw_war_rail"
+				}
+				blockoverride "row_ours" {
+					text = "te_aw_war_rail_ours"
+				}
+				blockoverride "row_theirs" {
+					text = "te_aw_war_rail_theirs"
 				}
 			}
 		}

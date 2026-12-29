@@ -139,3 +139,13 @@ te_aw.4 = {
 		}
 	}
 }
+
+# Hidden: a week after the first raid that devastated a state (te_aw_devastate).
+te_aw.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_aw_check_devastation = yes
+	}
+}

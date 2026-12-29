@@ -1190,11 +1190,15 @@ te_aw_row_kind = {
 # What the damage does now, by the modifiers' own figures.
 te_aw_row_output = {
 	value = te_aw_ind_now
-	multiply = 50
+	multiply = 100
 }
 te_aw_row_infra = {
 	value = te_aw_rail_now
-	multiply = 60
+	multiply = 40
+}
+te_aw_row_railway = {
+	value = te_aw_rail_now
+	multiply = 50
 }
 te_aw_row_taxes = {
 	value = te_aw_city_now
@@ -1466,4 +1470,190 @@ te_aw_crew_weight = {
 		limit = { exists = b:building_air_base }
 		value = b:building_air_base.level
 	}
+}
+
+# ---- Devastation ----
+# What a hit adds, in percentage points: 20 for a whole city's damage. A year of heavy
+# raids on cities leaves a state at 10 to 15% (test_air_war.py).
+te_aw_devastation_full = 20
+te_aw_devastation_done = {
+	value = local_var:te_aw_hc
+	multiply = te_aw_devastation_full
+}
+# State scope: its devastation as a percentage.
+te_aw_devastation_seen = {
+	value = devastation
+	multiply = 100
+}
+
+# ---- This War ----
+# Scope: the country. The shares are percentages: a state's manufacturing counts by its
+# levels, its railways by its infrastructure. Theirs counts the states our raids hit
+# against the whole of the countries we bombed.
+te_aw_w_ind_measure = {
+	value = 0
+	every_scope_state = {
+		limit = { te_aw_ind_now > 0 }
+		add = {
+			value = te_aw_row_output
+			multiply = te_ai_build_pass_manufacturing_levels
+		}
+	}
+	divide = {
+		value = te_aw_w_ind_total
+		min = 1
+	}
+}
+te_aw_w_ind_total = {
+	value = 0
+	every_scope_state = { add = te_ai_build_pass_manufacturing_levels }
+}
+te_aw_w_k_ind_measure = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_aw_k_states }
+		every_in_list = {
+			variable = te_aw_k_states
+			limit = { te_aw_ind_now > 0 }
+			add = {
+				value = te_aw_row_output
+				multiply = te_ai_build_pass_manufacturing_levels
+			}
+		}
+	}
+	divide = {
+		value = te_aw_w_k_ind_total
+		min = 1
+	}
+}
+te_aw_w_k_ind_total = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_aw_k_foes }
+		every_in_list = {
+			variable = te_aw_k_foes
+			add = te_aw_w_ind_total
+		}
+	}
+}
+te_aw_w_rail_measure = {
+	value = 0
+	every_scope_state = {
+		limit = { te_aw_rail_now > 0 }
+		add = {
+			value = te_aw_row_infra
+			multiply = infrastructure
+		}
+	}
+	divide = {
+		value = te_aw_w_rail_total
+		min = 1
+	}
+}
+te_aw_w_rail_total = {
+	value = 0
+	every_scope_state = { add = infrastructure }
+}
+te_aw_w_k_rail_measure = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_aw_k_states }
+		every_in_list = {
+			variable = te_aw_k_states
+			limit = { te_aw_rail_now > 0 }
+			add = {
+				value = te_aw_row_infra
+				multiply = infrastructure
+			}
+		}
+	}
+	divide = {
+		value = te_aw_w_k_rail_total
+		min = 1
+	}
+}
+te_aw_w_k_rail_total = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_aw_k_foes }
+		every_in_list = {
+			variable = te_aw_k_foes
+			add = te_aw_w_rail_total
+		}
+	}
+}
+te_aw_w_k_n_measure = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_aw_k_states }
+		every_in_list = {
+			variable = te_aw_k_states
+			limit = { te_aw_state_damaged = yes }
+			add = 1
+		}
+	}
+}
+te_aw_k_dead_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_k_dead }
+		value = var:te_aw_k_dead
+	}
+}
+te_aw_k_wings_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_k_wings }
+		value = var:te_aw_k_wings
+	}
+}
+te_aw_w_ind_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_w_ind }
+		value = var:te_aw_w_ind
+	}
+}
+te_aw_w_rail_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_w_rail }
+		value = var:te_aw_w_rail
+	}
+}
+te_aw_w_k_n_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_w_k_n }
+		value = var:te_aw_w_k_n
+	}
+}
+te_aw_w_k_ind_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_w_k_ind }
+		value = var:te_aw_w_k_ind
+	}
+}
+te_aw_w_k_rail_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_w_k_rail }
+		value = var:te_aw_w_k_rail
+	}
+}
+# The enemy's crews go with their wings, whole wings only, as ours do.
+te_aw_k_crew_shown = {
+	value = te_aw_k_wings_shown
+	floor = yes
+	multiply = te_aw_wing_dead
+}
+# Whether This War has anything to show.
+te_aw_war_counts = {
+	value = te_aw_lost_shown
+	add = te_aw_k_wings_shown
+	add = te_aw_dead_shown
+	add = te_aw_k_dead_shown
+	add = te_aw_w_k_n_shown
+	add = te_aw_p_hurt_count
 }

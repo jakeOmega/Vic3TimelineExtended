@@ -40,6 +40,10 @@
 #   te_aw_lost      wings lost in this war
 #   te_aw_dead_due  aircrew still to die, under a wing's
 #   te_aw_crew_dead our dead of this war's raids
+#   te_aw_k_dead    the civilians its raids killed in this war
+#   te_aw_k_wings   the enemies' wings it shot down: interceptors over there, bombers over here
+#   te_aw_k_states, te_aw_k_foes   lists: the states its raids hit in this war, and whose they were
+#   te_aw_w_*       a player's: the figures of This War that walk states (te_aw_note_war)
 #   te_aw_told_home te_aw.2 has been fired for this war
 #   te_aw_spare     timed: the AI spares cities, having said so in te_aw.2
 #   te_aw_flies     timed: its side has an Air Base to fly from (te_aw_mark_side)
@@ -1044,6 +1048,14 @@ te_aw_raid = {
 	if = {
 		limit = { var:te_aw_hits >= 1 }
 		te_aw_air_battle = yes
+		if = {
+			limit = {
+				NOT = {
+					is_target_in_variable_list = { name = te_aw_k_foes target = scope:te_aw_e }
+				}
+			}
+			add_to_variable_list = { name = te_aw_k_foes target = scope:te_aw_e }
+		}
 		scope:te_aw_e = {
 			set_variable = { name = te_aw_by value = scope:te_aw_a days = 100 }
 			if = {
@@ -1126,6 +1138,14 @@ te_aw_hit_state = {
 		scope:te_aw_a = {
 			add_to_variable_list = { name = te_aw_hit_list target = scope:te_aw_s }
 			change_variable = { name = te_aw_hits add = 1 }
+			if = {
+				limit = {
+					NOT = {
+						is_target_in_variable_list = { name = te_aw_k_states target = scope:te_aw_s }
+					}
+				}
+				add_to_variable_list = { name = te_aw_k_states target = scope:te_aw_s }
+			}
 		}
 	}
 	if = {
@@ -1162,6 +1182,7 @@ te_aw_hit_state = {
 		set_local_variable = { name = te_aw_hc value = local_var:te_aw_done }
 	}
 	te_aw_kill_people = yes
+	te_aw_devastate = yes
 }
 
 # The wings a state takes of those left, and the hit they make: local_var:te_aw_h.
@@ -1256,6 +1277,7 @@ te_aw_air_battle = {
 	}
 	change_variable = { name = te_aw_b subtract = local_var:te_aw_down }
 	te_aw_count_lost = yes
+	scope:te_aw_e = { te_aw_count_downed = yes }
 }
 
 # Scope: a country whose interceptors met the raid.
@@ -1285,6 +1307,7 @@ te_aw_lose_interceptors = {
 		}
 		change_variable = { name = te_aw_i subtract = local_var:te_aw_down }
 		te_aw_count_lost = yes
+		scope:te_aw_a = { te_aw_count_downed = yes }
 	}
 }
 
@@ -1296,6 +1319,15 @@ te_aw_count_lost = {
 	}
 	change_variable = { name = te_aw_lost add = local_var:te_aw_down }
 	te_aw_kill_crews = yes
+}
+
+# Scope: the country that shot them down. local_var:te_aw_down, in wings.
+te_aw_count_downed = {
+	if = {
+		limit = { NOT = { has_variable = te_aw_k_wings } }
+		set_variable = { name = te_aw_k_wings value = 0 }
+	}
+	change_variable = { name = te_aw_k_wings add = local_var:te_aw_down }
 }
 
 # What the next raid would do, for a player's panel: the states in order, each
@@ -1425,6 +1457,7 @@ te_aw_note_panel = {
 	set_variable = { name = te_aw_p_supply value = te_aw_supply_share }
 	set_variable = { name = te_aw_p_ground value = te_aw_ground_now }
 	set_variable = { name = te_aw_p_ally value = te_aw_ally_points }
+	te_aw_note_war = yes
 	te_aw_clear_panel_lists = yes
 	set_variable = { name = te_aw_p_hurt_n value = 0 }
 	save_scope_as = te_aw_pc
@@ -1454,6 +1487,19 @@ te_aw_note_panel = {
 		}
 	}
 	te_aw_forecast_again = yes
+}
+
+# This War's shares for a player's panel: what bomb damage takes from us, and what it
+# takes in the states we hit from the countries we bombed.
+te_aw_note_war = {
+	if = {
+		limit = { has_variable = te_aw_war }
+		set_variable = { name = te_aw_w_ind value = te_aw_w_ind_measure }
+		set_variable = { name = te_aw_w_rail value = te_aw_w_rail_measure }
+		set_variable = { name = te_aw_w_k_n value = te_aw_w_k_n_measure }
+		set_variable = { name = te_aw_w_k_ind value = te_aw_w_k_ind_measure }
+		set_variable = { name = te_aw_w_k_rail value = te_aw_w_k_rail_measure }
+	}
 }
 
 te_aw_clear_panel_lists = {
@@ -1520,6 +1566,54 @@ te_aw_kill_share = {
 			set_variable = { name = te_aw_dead value = 0 }
 		}
 		change_variable = { name = te_aw_dead add = local_var:te_aw_n }
+	}
+	scope:te_aw_a = {
+		if = {
+			limit = { NOT = { has_variable = te_aw_k_dead } }
+			set_variable = { name = te_aw_k_dead value = 0 }
+		}
+		change_variable = { name = te_aw_k_dead add = local_var:te_aw_n }
+	}
+}
+
+# The state is devastated by what landed on its city. Scope: the state, with
+# local_var:te_aw_hc the damage. The first good hit of a game is looked at again a
+# week later (te_aw_check_devastation).
+te_aw_devastate = {
+	if = {
+		limit = {
+			te_aw_devastation_done >= 2
+			te_aw_devastation_seen <= 90
+			NOT = { has_global_variable = te_aw_dev_state }
+		}
+		set_global_variable = { name = te_aw_dev_was value = te_aw_devastation_seen }
+		set_global_variable = { name = te_aw_dev_state value = scope:te_aw_s }
+		scope:te_aw_a = { trigger_event = { id = te_aw.5 days = 7 } }
+	}
+	if = {
+		limit = { te_aw_devastation_done > 0 }
+		add_devastation = te_aw_devastation_done
+	}
+}
+
+# TE_SELF_CHECK aw_devastation, once a game: a state bombed a week ago is more devastated
+# (docs/testing/air-war-playtest.md).
+te_aw_check_devastation = {
+	global_var:te_aw_dev_state ?= {
+		set_local_variable = {
+			name = te_aw_rose
+			value = {
+				value = te_aw_devastation_seen
+				subtract = global_var:te_aw_dev_was
+			}
+		}
+		if = {
+			limit = { local_var:te_aw_rose >= 1 }
+			debug_log = "TE_SELF_CHECK OK aw_devastation: now [THIS.GetState.MakeScope.ScriptValue('te_aw_devastation_seen')|2] percent"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN aw_devastation: now [THIS.GetState.MakeScope.ScriptValue('te_aw_devastation_seen')|2] percent, rose under 1"
+		}
 	}
 }
 
@@ -1919,6 +2013,21 @@ te_aw_end_war = {
 	remove_variable = te_aw_dead
 	remove_variable = te_aw_dead_due
 	remove_variable = te_aw_crew_dead
+	remove_variable = te_aw_k_dead
+	remove_variable = te_aw_k_wings
+	if = {
+		limit = { has_variable_list = te_aw_k_states }
+		clear_variable_list = te_aw_k_states
+	}
+	if = {
+		limit = { has_variable_list = te_aw_k_foes }
+		clear_variable_list = te_aw_k_foes
+	}
+	remove_variable = te_aw_w_ind
+	remove_variable = te_aw_w_rail
+	remove_variable = te_aw_w_k_n
+	remove_variable = te_aw_w_k_ind
+	remove_variable = te_aw_w_k_rail
 	remove_variable = te_aw_terror
 	remove_variable = te_aw_terror_months
 	remove_variable = te_aw_told
