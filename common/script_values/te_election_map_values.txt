@@ -1,0 +1,345 @@
+﻿# The Elections maps' values (te_election_map_effects.txt; docs/systems/mod_systems/journal_map_modes.md, Elections).
+
+# Pop scope: the political strength one of its people has from wealth, as the buy packages give it
+# (common/buy_packages/00_buy_packages.txt's political_strength), straight between nineteen of its two hundred steps.
+# test_election_map.py holds it to that file.
+te_el_wealth_strength = {
+	value = wealth
+	if = {
+		limit = { wealth < 5 }
+		subtract = 1
+		multiply = 0.0275
+		add = 0.02
+	}
+	else_if = {
+		limit = { wealth < 9 }
+		subtract = 5
+		multiply = 0.19
+		add = 0.13
+	}
+	else_if = {
+		limit = { wealth < 13 }
+		subtract = 9
+		multiply = 0.5775
+		add = 0.89
+	}
+	else_if = {
+		limit = { wealth < 17 }
+		subtract = 13
+		multiply = 1.2
+		add = 3.2
+	}
+	else_if = {
+		limit = { wealth < 21 }
+		subtract = 17
+		multiply = 2.0
+		add = 8
+	}
+	else_if = {
+		limit = { wealth < 25 }
+		subtract = 21
+		multiply = 3.75
+		add = 16
+	}
+	else_if = {
+		limit = { wealth < 29 }
+		subtract = 25
+		multiply = 5.25
+		add = 31
+	}
+	else_if = {
+		limit = { wealth < 33 }
+		subtract = 29
+		multiply = 7.5
+		add = 52
+	}
+	else_if = {
+		limit = { wealth < 37 }
+		subtract = 33
+		multiply = 10.25
+		add = 82
+	}
+	else_if = {
+		limit = { wealth < 41 }
+		subtract = 37
+		multiply = 13.25
+		add = 123
+	}
+	else_if = {
+		limit = { wealth < 45 }
+		subtract = 41
+		multiply = 17.0
+		add = 176
+	}
+	else_if = {
+		limit = { wealth < 49 }
+		subtract = 45
+		multiply = 21.25
+		add = 244
+	}
+	else_if = {
+		limit = { wealth < 57 }
+		subtract = 49
+		multiply = 20.125
+		add = 329
+	}
+	else_if = {
+		limit = { wealth < 65 }
+		subtract = 57
+		multiply = 23.875
+		add = 490
+	}
+	else_if = {
+		limit = { wealth < 81 }
+		subtract = 65
+		multiply = 31.1875
+		add = 681
+	}
+	else_if = {
+		limit = { wealth < 101 }
+		subtract = 81
+		multiply = 43.5
+		add = 1180
+	}
+	else_if = {
+		limit = { wealth < 141 }
+		subtract = 101
+		multiply = 66.775
+		add = 2050
+	}
+	else = {
+		subtract = 141
+		multiply = 111.7288
+		add = 4721
+	}
+}
+
+# Party scope: what the party would poll in the state te_el_state is on: its groups' votes there (te_el_v on each) by
+# the party's momentum, which wins voters over from the others. The floor keeps a vote in proportion with no momentum read.
+te_el_party_votes = {
+	value = 0
+	every_member = {
+		limit = { has_variable = te_el_v }
+		add = var:te_el_v
+	}
+	multiply = {
+		value = momentum
+		min = 0.1
+	}
+}
+# The same over the whole country (te_el_nv), for the self-check.
+te_el_party_votes_nation = {
+	value = 0
+	every_member = {
+		limit = { has_variable = te_el_nv }
+		add = var:te_el_nv
+	}
+	multiply = {
+		value = momentum
+		min = 0.1
+	}
+}
+
+# Party scope: the party type's number on the maps, 1 to 14 (te_jmap_el_<n>); 0 for any other.
+te_el_party_code = {
+	value = 0
+	if = {
+		limit = { is_party_type = agrarian_party }
+		value = 1
+	}
+	else_if = {
+		limit = { is_party_type = anarchist_party }
+		value = 2
+	}
+	else_if = {
+		limit = { is_party_type = communist_party }
+		value = 3
+	}
+	else_if = {
+		limit = { is_party_type = conservative_party }
+		value = 4
+	}
+	else_if = {
+		limit = { is_party_type = fascist_party }
+		value = 5
+	}
+	else_if = {
+		limit = { is_party_type = free_trade_party }
+		value = 6
+	}
+	else_if = {
+		limit = { is_party_type = liberal_party }
+		value = 7
+	}
+	else_if = {
+		limit = { is_party_type = military_party }
+		value = 8
+	}
+	else_if = {
+		limit = { is_party_type = radical_party }
+		value = 9
+	}
+	else_if = {
+		limit = { is_party_type = religious_party }
+		value = 10
+	}
+	else_if = {
+		limit = { is_party_type = socialist_party }
+		value = 11
+	}
+	else_if = {
+		limit = { is_party_type = green_party }
+		value = 12
+	}
+	else_if = {
+		limit = { is_party_type = populist_party }
+		value = 13
+	}
+	else_if = {
+		limit = { is_party_type = technocratic_party }
+		value = 14
+	}
+}
+
+# State scope: the leading party's lead over the next, 0 to 1, of the vote the map shows (te_jmap_el_factor).
+te_jmap_el_lead = {
+	value = 0
+	if = {
+		limit = { te_jmap_el_shows_result = yes }
+		if = {
+			limit = { has_variable = te_el_r_lead }
+			add = var:te_el_r_lead
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_el_f_lead }
+		add = var:te_el_f_lead
+	}
+}
+
+# ---------------------------------------------------------------------------
+# How much each profession leans to each interest group (te_el_a_<group>_<profession>)
+# ---------------------------------------------------------------------------
+# Hundredths of the weights in the groups' pop_weight (common/interest_groups), at a standard of living of 18 and with
+# no law, leader or movement counted. Only a start: te_el_fit moves them until each group has the strength it really has
+# in the state. No pair is 0, since a fit can't raise a 0.
+te_el_a_landowners_aristocrats = 2.5
+te_el_a_landowners_capitalists = 0.02
+te_el_a_landowners_clergymen = 0.5
+te_el_a_landowners_officers = 0.25
+te_el_a_landowners_bureaucrats = 0.02
+te_el_a_landowners_academics = 0.02
+te_el_a_landowners_engineers = 0.02
+te_el_a_landowners_shopkeepers = 0.02
+te_el_a_landowners_clerks = 0.02
+te_el_a_landowners_machinists = 0.02
+te_el_a_landowners_laborers = 0.02
+te_el_a_landowners_farmers = 0.45
+te_el_a_landowners_soldiers = 0.02
+te_el_a_landowners_peasants = 0.02
+te_el_a_landowners_slaves = 0.02
+te_el_a_devout_aristocrats = 0.2
+te_el_a_devout_capitalists = 0.2
+te_el_a_devout_clergymen = 3
+te_el_a_devout_officers = 0.15
+te_el_a_devout_bureaucrats = 0.15
+te_el_a_devout_academics = 0.12
+te_el_a_devout_engineers = 0.15
+te_el_a_devout_shopkeepers = 0.18
+te_el_a_devout_clerks = 0.2
+te_el_a_devout_machinists = 0.22
+te_el_a_devout_laborers = 0.25
+te_el_a_devout_farmers = 0.25
+te_el_a_devout_soldiers = 0.25
+te_el_a_devout_peasants = 1.5
+te_el_a_devout_slaves = 0.25
+te_el_a_rural_folk_aristocrats = 0.6
+te_el_a_rural_folk_capitalists = 0.02
+te_el_a_rural_folk_clergymen = 0.75
+te_el_a_rural_folk_officers = 0.02
+te_el_a_rural_folk_bureaucrats = 0.02
+te_el_a_rural_folk_academics = 0.02
+te_el_a_rural_folk_engineers = 0.02
+te_el_a_rural_folk_shopkeepers = 0.02
+te_el_a_rural_folk_clerks = 0.02
+te_el_a_rural_folk_machinists = 0.05
+te_el_a_rural_folk_laborers = 0.3
+te_el_a_rural_folk_farmers = 3
+te_el_a_rural_folk_soldiers = 0.02
+te_el_a_rural_folk_peasants = 3
+te_el_a_rural_folk_slaves = 1
+te_el_a_industrialists_aristocrats = 0.02
+te_el_a_industrialists_capitalists = 2.68
+te_el_a_industrialists_clergymen = 0.02
+te_el_a_industrialists_officers = 0.02
+te_el_a_industrialists_bureaucrats = 0.02
+te_el_a_industrialists_academics = 0.02
+te_el_a_industrialists_engineers = 0.86
+te_el_a_industrialists_shopkeepers = 0.7
+te_el_a_industrialists_clerks = 0.02
+te_el_a_industrialists_machinists = 0.02
+te_el_a_industrialists_laborers = 0.02
+te_el_a_industrialists_farmers = 0.02
+te_el_a_industrialists_soldiers = 0.02
+te_el_a_industrialists_peasants = 0.02
+te_el_a_industrialists_slaves = 0.02
+te_el_a_petty_bourgeoisie_aristocrats = 0.36
+te_el_a_petty_bourgeoisie_capitalists = 0.36
+te_el_a_petty_bourgeoisie_clergymen = 0.9
+te_el_a_petty_bourgeoisie_officers = 0.9
+te_el_a_petty_bourgeoisie_bureaucrats = 0.9
+te_el_a_petty_bourgeoisie_academics = 0.9
+te_el_a_petty_bourgeoisie_engineers = 1.4
+te_el_a_petty_bourgeoisie_shopkeepers = 2.4
+te_el_a_petty_bourgeoisie_clerks = 1.65
+te_el_a_petty_bourgeoisie_machinists = 0.6
+te_el_a_petty_bourgeoisie_laborers = 0.5
+te_el_a_petty_bourgeoisie_farmers = 0.36
+te_el_a_petty_bourgeoisie_soldiers = 0.6
+te_el_a_petty_bourgeoisie_peasants = 0.02
+te_el_a_petty_bourgeoisie_slaves = 0.02
+te_el_a_trade_unions_aristocrats = 0.1
+te_el_a_trade_unions_capitalists = 0.45
+te_el_a_trade_unions_clergymen = 0.22
+te_el_a_trade_unions_officers = 0.22
+te_el_a_trade_unions_bureaucrats = 0.22
+te_el_a_trade_unions_academics = 0.22
+te_el_a_trade_unions_engineers = 0.22
+te_el_a_trade_unions_shopkeepers = 0.22
+te_el_a_trade_unions_clerks = 0.55
+te_el_a_trade_unions_machinists = 2
+te_el_a_trade_unions_laborers = 1.3
+te_el_a_trade_unions_farmers = 0.02
+te_el_a_trade_unions_soldiers = 0.5
+te_el_a_trade_unions_peasants = 0.02
+te_el_a_trade_unions_slaves = 0.5
+te_el_a_intelligentsia_aristocrats = 1.25
+te_el_a_intelligentsia_capitalists = 1
+te_el_a_intelligentsia_clergymen = 1.1
+te_el_a_intelligentsia_officers = 0.15
+te_el_a_intelligentsia_bureaucrats = 2.5
+te_el_a_intelligentsia_academics = 3.5
+te_el_a_intelligentsia_engineers = 0.4
+te_el_a_intelligentsia_shopkeepers = 0.6
+te_el_a_intelligentsia_clerks = 0.9
+te_el_a_intelligentsia_machinists = 0.15
+te_el_a_intelligentsia_laborers = 0.2
+te_el_a_intelligentsia_farmers = 0.02
+te_el_a_intelligentsia_soldiers = 0.05
+te_el_a_intelligentsia_peasants = 0.02
+te_el_a_intelligentsia_slaves = 0.02
+te_el_a_armed_forces_aristocrats = 0.3
+te_el_a_armed_forces_capitalists = 0.25
+te_el_a_armed_forces_clergymen = 0.25
+te_el_a_armed_forces_officers = 2.75
+te_el_a_armed_forces_bureaucrats = 0.25
+te_el_a_armed_forces_academics = 0.25
+te_el_a_armed_forces_engineers = 0.25
+te_el_a_armed_forces_shopkeepers = 0.25
+te_el_a_armed_forces_clerks = 0.25
+te_el_a_armed_forces_machinists = 0.25
+te_el_a_armed_forces_laborers = 0.25
+te_el_a_armed_forces_farmers = 0.25
+te_el_a_armed_forces_soldiers = 1.5
+te_el_a_armed_forces_peasants = 0.25
+te_el_a_armed_forces_slaves = 0.25

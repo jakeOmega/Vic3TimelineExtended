@@ -19332,6 +19332,14 @@ te_jmap_reb_factor = {
 	max = 1
 }
 
+# Elections: the leading party's lead over the next in the state, 0 to 1; 30 points is a safe seat.
+# Fixed. Knots: 0 -> 0, 0.3 -> 1.
+te_jmap_el_factor = {
+	value = te_jmap_el_lead divide = 0.3
+	min = 0
+	max = 1
+}
+
 # Garrisons: how much of the garrison the state needs stands, 0 to 1, split at half, where a garrison neither raises nor lowers the chance of a rebellion.
 # Fixed. Knots: 0 -> 0, 0.5 -> 0.5, 1 -> 1.
 te_jmap_gar_factor = {

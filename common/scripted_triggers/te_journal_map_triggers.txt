@@ -778,3 +778,47 @@ te_jmap_io_voted_on = {
 		te_jmap_io_motion = { KIND = 5 }
 	}
 }
+
+# Elections (120, 2026-12-29; te_election_map_effects.txt): the viewer's country holds a vote. State scope.
+te_jmap_el_votes = {
+	te_jmap_owner_is_viewer = yes
+	owner ?= { country_has_voting_franchise = yes }
+}
+# The last election's result shows, not a forecast: no campaign is on, and the count has kept one.
+te_jmap_el_shows_result = {
+	owner ?= {
+		has_variable = te_el_r_year
+		in_election_campaign = no
+	}
+}
+# The state voted in it, in this country.
+te_jmap_el_has_result = {
+	has_variable = te_el_r_code
+	var:te_el_r_of ?= owner
+}
+# The map shows a vote here.
+te_jmap_el_here = {
+	te_jmap_el_votes = yes
+	trigger_if = {
+		limit = { te_jmap_el_shows_result = yes }
+		te_jmap_el_has_result = yes
+	}
+	trigger_else = { has_variable = te_el_f_code }
+}
+# The party type numbered C leads it (te_el_party_code).
+te_jmap_el_led_by = {
+	te_jmap_el_here = yes
+	trigger_if = {
+		limit = { te_jmap_el_shows_result = yes }
+		var:te_el_r_code ?= $C$
+	}
+	trigger_else = { var:te_el_f_code ?= $C$ }
+}
+
+# Leading Parties (121, 2026-12-29): the party type numbered C leads the state's country. State scope.
+te_jmap_elw_led_by = {
+	owner ?= { var:te_el_w_code ?= $C$ }
+}
+te_jmap_elw_here = {
+	owner ?= { has_variable = te_el_w_code }
+}

@@ -375,6 +375,15 @@ te_jmap_note_viewer = {
 		limit = { global_var:te_jmap_sel ?= 90 } # false when unset: the map buttons' tooltips walk this writing nothing
 		root = { te_jmap_store_reach = yes }
 	}
+	# The Elections maps (120, 121; te_election_map_effects.txt).
+	if = {
+		limit = { global_var:te_jmap_sel ?= 120 }
+		root = { te_el_forecast = yes }
+	}
+	if = {
+		limit = { global_var:te_jmap_sel ?= 121 }
+		root = { te_el_world = yes }
+	}
 	# And so is Bomber Range (116), which the Air War's own entry draws too, whatever the pick.
 	if = {
 		limit = {

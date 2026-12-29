@@ -1062,12 +1062,12 @@ types te_map_room_picks_generated
 			}
 		}
 
-		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the
-		# newcomers' cultural distance, the organizations' locals, the stage each has reached, the criminal networks'
-		# rackets, political violence and one international organization; then the political models the world follows,
-		# one organization, the United Nations and the colonial empires, each while its system's rule is on; and each
-		# country's Regional Blocs, what they put on their states and how far each state stands from its country,
-		# while Private Actors runs.
+		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the viewer's
+		# elections by state and each country's strongest party; the newcomers' cultural distance, the organizations'
+		# locals, the stage each has reached, the criminal networks' rackets, political violence and one international
+		# organization; then the political models the world follows, one organization, the United Nations and the
+		# colonial empires, each while its system's rule is on; and each country's Regional Blocs, what they put on
+		# their states and how far each state stands from its country, while Private Actors runs.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_politics"
@@ -1115,6 +1115,31 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_discrimination_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_discrimination_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_discrimination_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+
+			flowcontainer = {
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_elections"
+					tooltip = "te_jmap_pick_elections_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_elections_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_elections_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_elections_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_leading_parties"
+					tooltip = "te_jmap_pick_leading_parties_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_leading_parties_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_leading_parties_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_leading_parties_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}

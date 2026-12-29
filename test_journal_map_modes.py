@@ -362,8 +362,8 @@ class MapRoomTest(unittest.TestCase):
         # and 104 Illicit Activity (criminal networks, 2026-12-11); 105-106 Leading Firms and Locals by Stage (Private
         # Actors' map wave 2, 2026-12-19); 107 Political Violence, 108 Refugees, 109-114 the six
         # skills and 115 Resistance (2026-12-25); 116 Bomber Range, 117 Rebellions, 118 Garrisons and 119 Organizations
-        # (2026-12-28)
-        self.assertEqual(sorted(picks.values()), list(range(1, 120)), "one pick per selector")
+        # (2026-12-28); 120 Elections and 121 Leading Parties (2026-12-29)
+        self.assertEqual(sorted(picks.values()), list(range(1, 122)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1566,7 +1566,8 @@ class CategoriesTest(unittest.TestCase):
             "economy": ("gdp", "gdp_per_capita", "unemployment", "vacant_jobs", "gini", "dynastic_wealth", "ownership",
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
                         "concessions", "firm_holdings", "firm_leads", "power_grids", "grid_flows"),
-            "politics": ("turmoil", "radicals_loyalists", "discrimination", "cultural_distance", "org_locals",
+            "politics": ("turmoil", "radicals_loyalists", "discrimination", "elections", "leading_parties",
+                         "cultural_distance", "org_locals",
                          "local_stages", "illicit_activity", "political_violence", "organizations", "political_models",
                          "united_nations", "colonies", "regional_blocs", "bloc_status",
                          "regional_diversity"),
