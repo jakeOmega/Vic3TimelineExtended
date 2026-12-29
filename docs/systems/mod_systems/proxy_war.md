@@ -160,7 +160,7 @@ for one that isn't; otherwise Pacification if it can pay, Win Over the Neglected
 ### Military Police
 
 Soldiers from [garrisons](garrisons.md) at home, beside any posture; needs Rebellions on (`te_gar_on`). Levels a state of ours doesn't need serve abroad: one soldier
-for every 100 people under occupation is full strength, -30 in every state we hold, and less in proportion. A state that needs its garrison keeps
+for every 100 people under occupation is full strength (more where their country's weapons are better than ours, fewer where they are worse, `te_gar_arms`), -30 in every state we hold, and less in proportion. A state that needs its garrison keeps
 it. They die at 6% a year x the Resistance left where they serve, in hundreds, in the states that sent them (`te_ins_mp_casualties`). **Raise Military
 Police** (off until pressed; the AI presses it at a burden of 0.3) builds more in the largest quiet states, three levels a month each and one for every
 50,000 people at most. After the war they stand in for the garrisons that taken states still lack (`te_gar_lent`), and are taken down when none is missing.
@@ -170,7 +170,7 @@ Police** (off until pressed; the AI presses it at a burden of 0.3) builds more i
 - **How it was taken** (`te_ins_taken`). While a war between nations lasts each state carries its Resistance and its owner's name for 95 days (`te_ins_mark`,
   `te_ins_mark_of`), and the enemies look for them on their own land (`te_ins_watch`). A civil war marks nothing. A taken piece that merges into a state
   the winner already had loses the mark with it.
-- **The garrison** a taken state needs is half today's at Resistance 0, all of it at 100, and up to a quarter more for its rifles (`te_ins_st_hold_mult`).
+- **The garrison** a taken state needs is half today's at Resistance 0, all of it at 100, and up to a quarter more for its rifles (`te_ins_st_hold_mult`), times how its old owner's weapons compare with ours ([`garrisons.md`](garrisons.md)).
 - **Bitter Peace** from 40: five years fading, x Resistance / 100, and up to half as much again for its rifles.
 - **A rising** from 60, for a year (`te_ins_rise`): a rebellion there is twice as likely and starts with up to 25 more Ground Held. It still needs a movement.
 - **Rifles** (`te_ins_rifles`, 0 to 1, ten years): Resistance / 100 a month, and one more under Arm Guerrillas, 24 to fill a state. They stay in the
