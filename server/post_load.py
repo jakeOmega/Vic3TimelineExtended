@@ -100,6 +100,7 @@ POST_LOAD_AUDITS = [
     ("je_immediate_reset_audit",      "je_immediate_reset_audit"),
     ("script_loc_reference_audit",    "script_loc_reference_audit"),
     ("empty_effect_audit",            "empty_effect_audit"),
+    ("dominated_option_audit",        "dominated_option_audit"),
     ("change_variable_clamp_audit",   "change_variable_clamp_audit"),
     ("building_scope_variable_audit", "building_scope_variable_audit"),
     ("variable_guard_audit",          "variable_guard_audit"),

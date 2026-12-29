@@ -521,6 +521,17 @@ AUDITS: tuple[Audit, ...] = (
              "the bare run writes the report.",
     ),
     Audit(
+        "dominated_option_audit",
+        "An event option that another option of the same event, offered whenever it is, matches or "
+        "beats on every count: loyalists, radicals, space race progress, relations, infamy, treasury "
+        "and modifier fields. Nobody would pick it; give it a niche of its own.",
+        where="anywhere inside the worse option",
+        tags=("dominated_option",),
+        note="Compares only options whose other effects are identical, so a flag is close to certain "
+             "and silence proves nothing. `/event-balance/issues?mode=soft` is the wider net.",
+        builds_mod_state=True,
+    ),
+    Audit(
         "event_magnitude_audit",
         "A hardcoded amount in an event for a resource that grows fast over the game (prestige is the "
         "model case), which is invisible at late-game scale.",
