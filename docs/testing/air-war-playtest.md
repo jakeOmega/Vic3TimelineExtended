@@ -26,7 +26,7 @@ Logged once a game to `debug.log`.
 4. **What the AI does.** Over a few wars after 1940 in an unattended run: wings for each ten battalions in peace, the
    orders given, where the bases stand (near rivals, not deep inland), the doctrine after jets, and the fuel the late bases burn. All Home Defense means the thresholds in
    `te_aw_ai_choose` are too strict.
-5. **The end.** After the peace: wings kept, orders cleared. After switching the rule off mid-war: no entry, no wings, no
+5. **The end.** After the peace: wings kept, the Cities mission back at 0%, the others kept, and the entry gone from the journal while the tab stays. After switching the rule off mid-war: no entry, no wings, no
    Modern Aircraft; the bases' own modifiers gone in two months, damaged states at the next pulse.
 6. **Speed.** Month ticks in a world war with most great powers bombing, against the same save with the rule off.
 7. **The dead.** The entry's count of aircrew rises by about 300 a lost wing, and soldiers and officers in the Air Base
@@ -37,3 +37,4 @@ Logged once a game to `debug.log`.
 10. **Several enemies.** In a war with two enemies in reach, Auto should change target when the first is badly damaged or
     well defended, and not every month. Two allies bombing one country: each panel's Bombers through should be higher than
     alone. With two separate wars, an ally from one should lose no interceptors to raids from the other.
+11. **An older save.** One saved mid-raid keeps its order: the whole old share on that mission, the others at 0%.

@@ -136,8 +136,8 @@ PAGES = [
     Page("rebellions", "te_reb_how_header", (), (), ("je_te_rebellions",)),
     # likewise, one page for its two entries (proxy_war.md)
     Page("resistance", "te_ins_how_header", (), (), ("je_te_resistance", "je_te_occupation")),
-    # likewise (air_war.md)
-    Page("air_war", "te_aw_how_header", (), (), ("je_te_air_war",)),
+    # the Military panel's tab, on no entry, and the entry's summary (air_war.md)
+    Page("air_war", "te_aw_how_header", (), ("te_aw_tab_body",), ("je_te_air_war",)),
 ]
 
 # The pages of systems with no Timeline Extended window tab of their own: a vanilla
@@ -162,6 +162,7 @@ VANILLA_MOUNTS = {
     ("budget_panel.gui", "te_banking_tab_body"), ("budget_panel.gui", "te_tax_tab_body"),
     ("budget_panel.gui", "te_budget_breakdown_tab_body"), ("culture_panel.gui", "te_ch_tab_body"),
     ("panel_military.gui", "te_nuclear_tab_body"), ("panel_military.gui", "te_covert_tab_body"),
+    ("panel_military.gui", "te_aw_tab_body"),
     ("market_panel.gui", "te_st_res_tab_body"), ("market_panel.gui", "te_gw_tab_body"),
     ("diplomatic_overview.gui", "te_un_tab_body"), ("pops_overview.gui", "te_demog_window_body"),
     ("states_panel.gui", "te_state_demog_content"), ("politics_panel.gui", "te_national_politics_tab_body"),
@@ -586,7 +587,8 @@ class PageTest(unittest.TestCase):
         for page in PAGES:
             if page.key in NO_TAB:
                 with self.subTest(page=page.key):
-                    self.assertFalse(page.tabs)
+                    # a tab in a vanilla panel alone (the Military panel's Air War)
+                    self.assertLessEqual(set(page.tabs), {mount for _, mount in VANILLA_MOUNTS})
                     self.assertTrue(page.headers or page.entries)
 
     def test_every_page_opens(self):

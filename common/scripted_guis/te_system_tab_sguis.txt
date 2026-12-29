@@ -227,6 +227,36 @@ te_military_covert_tab_unlock_sgui = {
 }
 
 # ---------------------------------------------------------------------------
+# The Air War: Military panel (gui/panel_military.gui, the sixth slot), in peace as at war. Not the entry's
+# (je_te_air_war stands in a war alone): the tab opens on the country's part in the air war, which its month
+# gives it once it has an Air Base or an enemy's bombers reach it.
+# ---------------------------------------------------------------------------
+te_military_air_war_tab_sgui = {
+	scope = country
+	is_shown = { te_aw_stands = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+te_military_air_war_tab_unlock_sgui = {
+	scope = country
+	is_shown = { te_air_war_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_aw_tab_unlock_tt
+			OR = {
+				te_aw_has_bases = yes
+				has_variable = te_aw_threat_by
+				has_variable = te_aw_by
+			}
+		}
+	}
+	effect = { }
+}
+
+# ---------------------------------------------------------------------------
 # Global Warming: Market panel (gui/market_panel.gui), je_global_warming. The
 # entry is active for every country once the world has warmed 0.1 C, so the
 # tab opens for all of them. It shows on every market the panel opens: on

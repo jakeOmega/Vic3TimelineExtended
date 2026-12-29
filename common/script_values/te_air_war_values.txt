@@ -112,23 +112,97 @@ te_aw_effectiveness = {
 }
 
 # ---- Roles. SCOPE: country ----
-# The percentage of the wings that is to bomb, in steps of 5.
+# The percentage of the wings on each mission: 1 industry, 2 railways, 3 cities. A player
+# moves them by 5, the AI sets a total and how it is split. What is left is Home Defense.
 te_aw_share_start = 35
-te_aw_share_floor = 5
-te_aw_share_now = {
-	value = te_aw_share_start
-	if = {
-		limit = { has_variable = te_aw_share }
-		value = var:te_aw_share
-	}
-}
-# A country that is bombing keeps some of its wings at it; the order to stop is
-# Home Defense.
-te_aw_share_least = {
+te_aw_part_most = 0.75
+te_aw_part_least = 0.25
+te_aw_share_1 = {
 	value = 0
 	if = {
-		limit = { te_aw_is_bombing = yes }
-		value = te_aw_share_floor
+		limit = { has_variable = te_aw_share_1 }
+		value = var:te_aw_share_1
+	}
+}
+te_aw_share_2 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_share_2 }
+		value = var:te_aw_share_2
+	}
+}
+te_aw_share_3 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_share_3 }
+		value = var:te_aw_share_3
+	}
+}
+te_aw_share_now = {
+	value = te_aw_share_1
+	add = te_aw_share_2
+	add = te_aw_share_3
+	max = 100
+}
+# Industry and railways, for the entry's bar.
+te_aw_share_12 = {
+	value = te_aw_share_1
+	add = te_aw_share_2
+}
+te_aw_share_free = {
+	value = 100
+	subtract = te_aw_share_now
+	min = 0
+}
+# All the raids' share, or the usual one with every wing at home.
+te_aw_share_raids = {
+	value = te_aw_share_now
+	if = {
+		limit = { te_aw_share_now = 0 }
+		value = te_aw_share_start
+	}
+}
+# Industry's share with that of the cities.
+te_aw_share_spared = {
+	value = te_aw_share_1
+	add = te_aw_share_3
+}
+# The one share of a save from before missions, and 1 for the mission it was on.
+te_aw_share_before = {
+	value = te_aw_share_start
+	if = {
+		limit = { has_variable = te_aw_share } # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+		value = var:te_aw_share # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+	}
+}
+te_aw_before_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_aw_target # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+			var:te_aw_target = 1 # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+		}
+		value = 1
+	}
+}
+te_aw_before_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_aw_target # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+			var:te_aw_target = 2 # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+		}
+		value = 1
+	}
+}
+te_aw_before_3 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_aw_target # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+			var:te_aw_target = 3 # REVIEWED 2026-12-29: set by the air war of saves from before missions (2026-12-29)
+		}
+		value = 1
 	}
 }
 te_aw_bombers_wanted = {
@@ -197,6 +271,19 @@ te_aw_sent_now = {
 	value = te_aw_bomber_wings
 	multiply = te_aw_effectiveness
 }
+# The bombers of one mission: its part of those there are.
+te_aw_sent_1 = {
+	value = te_aw_on_1
+	multiply = te_aw_effectiveness
+}
+te_aw_sent_2 = {
+	value = te_aw_on_2
+	multiply = te_aw_effectiveness
+}
+te_aw_sent_3 = {
+	value = te_aw_on_3
+	multiply = te_aw_effectiveness
+}
 # Everyone who bombs scope:te_aw_e this month is one force against its defense, whichever
 # war they come from (owner, 2026-12-29). The strength of the others is measured by
 # te_aw_note_with, before a raid, a forecast or a choice of enemy. It walks all countries,
@@ -241,11 +328,21 @@ te_aw_through_now = {
 te_aw_score_force = {
 	value = te_aw_sent_now
 	if = {
-		limit = { te_aw_is_bombing = no }
+		limit = { te_aw_share_now = 0 }
 		value = te_aw_force_now
 		multiply = 0.65
 	}
 }
+# Each mission's part of it, all on industry with every wing at home.
+te_aw_score_force_1 = {
+	value = te_aw_score_force
+	if = {
+		limit = { te_aw_share_now > 0 }
+		value = te_aw_sent_1
+	}
+}
+te_aw_score_force_2 = { value = te_aw_sent_2 }
+te_aw_score_force_3 = { value = te_aw_sent_3 }
 te_aw_score_through = {
 	value = te_aw_score_force
 	add = te_aw_with_now
@@ -390,6 +487,35 @@ te_aw_rank_3 = {
 te_aw_worth_1 = { value = gdp }
 te_aw_worth_2 = { value = infrastructure }
 te_aw_worth_3 = { value = state_population }
+# What all the enemies in reach have of each, over 10,000 to keep the parts of small states.
+# SCOPE: the attacker.
+te_aw_worth_all_1 = {
+	value = 0
+	every_in_list = {
+		variable = te_aw_enemies
+		every_scope_state = { add = te_aw_worth_1 }
+	}
+	divide = 10000
+	min = 0.01
+}
+te_aw_worth_all_2 = {
+	value = 0
+	every_in_list = {
+		variable = te_aw_enemies
+		every_scope_state = { add = te_aw_worth_2 }
+	}
+	divide = 10000
+	min = 0.01
+}
+te_aw_worth_all_3 = {
+	value = 0
+	every_in_list = {
+		variable = te_aw_enemies
+		every_scope_state = { add = te_aw_worth_3 }
+	}
+	divide = 10000
+	min = 0.01
+}
 # The wings a raid needs for full effect: 1 for each million people, at least 1.
 te_aw_people_per_wing = 1000000
 te_aw_need = {
@@ -430,31 +556,59 @@ te_aw_room_3 = {
 }
 te_aw_room_min = 0.001
 # The same for the forecast, after what its earlier rounds did.
-te_aw_next_done = {
+te_aw_next_done_1 = {
 	value = 0
 	if = {
-		limit = { has_variable = te_aw_nd }
-		value = var:te_aw_nd
+		limit = { has_variable = te_aw_nd_1 }
+		value = var:te_aw_nd_1
 	}
 }
-te_aw_next_wings = {
+te_aw_next_wings_1 = {
 	value = 0
 	if = {
-		limit = { has_variable = te_aw_nw }
-		value = var:te_aw_nw
+		limit = { has_variable = te_aw_nw_1 }
+		value = var:te_aw_nw_1
 	}
 }
 te_aw_next_room_1 = {
 	value = te_aw_room_1
-	subtract = te_aw_next_done
+	subtract = te_aw_next_done_1
+}
+te_aw_next_done_2 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nd_2 }
+		value = var:te_aw_nd_2
+	}
+}
+te_aw_next_wings_2 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nw_2 }
+		value = var:te_aw_nw_2
+	}
 }
 te_aw_next_room_2 = {
 	value = te_aw_room_2
-	subtract = te_aw_next_done
+	subtract = te_aw_next_done_2
+}
+te_aw_next_done_3 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nd_3 }
+		value = var:te_aw_nd_3
+	}
+}
+te_aw_next_wings_3 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nw_3 }
+		value = var:te_aw_nw_3
+	}
 }
 te_aw_next_room_3 = {
 	value = te_aw_room_3
-	subtract = te_aw_next_done
+	subtract = te_aw_next_done_3
 }
 # The share of the state's people a hit on its cities kills: 1.2% at 1.
 te_aw_deaths_full = 0.012
@@ -643,9 +797,41 @@ te_aw_cost_week = {
 		}
 	}
 }
-te_aw_raid_cost_shown = {
+te_aw_on_1 = {
+	value = te_aw_bomber_wings
+	multiply = te_aw_share_1
+	divide = {
+		value = te_aw_share_now
+		min = 1
+	}
+}
+te_aw_raid_cost_1 = {
 	value = te_aw_raid_price
-	multiply = te_aw_bomber_wings
+	multiply = te_aw_on_1
+}
+te_aw_on_2 = {
+	value = te_aw_bomber_wings
+	multiply = te_aw_share_2
+	divide = {
+		value = te_aw_share_now
+		min = 1
+	}
+}
+te_aw_raid_cost_2 = {
+	value = te_aw_raid_price
+	multiply = te_aw_on_2
+}
+te_aw_on_3 = {
+	value = te_aw_bomber_wings
+	multiply = te_aw_share_3
+	divide = {
+		value = te_aw_share_now
+		min = 1
+	}
+}
+te_aw_raid_cost_3 = {
+	value = te_aw_raid_price
+	multiply = te_aw_on_3
 }
 # The share the raids now being worked out get through: this month's, or for the
 # forecast next month's.
@@ -660,7 +846,7 @@ te_aw_plan_stored = {
 # cities can hold a country's infamy up but never make it infamous by itself.
 te_aw_infamy_full = 0.39
 te_aw_cities_infamy = {
-	value = te_aw_share_now
+	value = te_aw_share_3
 	divide = 100
 	multiply = te_aw_infamy_full
 }
@@ -802,9 +988,42 @@ te_aw_p_hurt_more = {
 	subtract = te_aw_rows_max
 	min = 0
 }
-te_aw_next_more = {
-	value = te_aw_next_count_shown
-	subtract = te_aw_rows_max
+# A mission's states past the rows of Next Raid.
+te_aw_next_rows_max = 6
+te_aw_next_n_1_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_next_n_1 }
+		value = var:te_aw_next_n_1
+	}
+}
+te_aw_next_more_1 = {
+	value = te_aw_next_n_1_shown
+	subtract = te_aw_next_rows_max
+	min = 0
+}
+te_aw_next_n_2_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_next_n_2 }
+		value = var:te_aw_next_n_2
+	}
+}
+te_aw_next_more_2 = {
+	value = te_aw_next_n_2_shown
+	subtract = te_aw_next_rows_max
+	min = 0
+}
+te_aw_next_n_3_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_next_n_3 }
+		value = var:te_aw_next_n_3
+	}
+}
+te_aw_next_more_3 = {
+	value = te_aw_next_n_3_shown
+	subtract = te_aw_next_rows_max
 	min = 0
 }
 te_aw_p_home = {
@@ -916,11 +1135,11 @@ te_aw_p_auto = {
 		value = 1
 	}
 }
-te_aw_p_target = {
+te_aw_p_bombing = {
 	value = 0
 	if = {
 		limit = { te_aw_is_bombing = yes }
-		value = var:te_aw_target
+		value = 1
 	}
 }
 te_aw_p_multirole = {
@@ -990,7 +1209,7 @@ te_aw_p_bar_3 = {
 te_aw_share_lo = {
 	value = te_aw_share_now
 	subtract = 25
-	min = te_aw_share_least
+	min = 0
 }
 te_aw_share_hi = {
 	value = te_aw_share_now
@@ -1131,21 +1350,53 @@ te_aw_p_defense_hi = {
 }
 
 # A row of the panel. SCOPE: state
-te_aw_row_before = {
+te_aw_row_before_1 = {
 	value = 0
 	if = {
-		limit = { has_variable = te_aw_nb }
-		value = var:te_aw_nb
+		limit = { has_variable = te_aw_nb_1 }
+		value = var:te_aw_nb_1
 	}
 	multiply = 100
 }
-te_aw_row_adds = {
-	value = te_aw_next_done
+te_aw_row_adds_1 = {
+	value = te_aw_next_done_1
 	multiply = 100
 }
-te_aw_row_after = {
-	value = te_aw_row_before
-	add = te_aw_row_adds
+te_aw_row_after_1 = {
+	value = te_aw_row_before_1
+	add = te_aw_row_adds_1
+}
+te_aw_row_before_2 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nb_2 }
+		value = var:te_aw_nb_2
+	}
+	multiply = 100
+}
+te_aw_row_adds_2 = {
+	value = te_aw_next_done_2
+	multiply = 100
+}
+te_aw_row_after_2 = {
+	value = te_aw_row_before_2
+	add = te_aw_row_adds_2
+}
+te_aw_row_before_3 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_nb_3 }
+		value = var:te_aw_nb_3
+	}
+	multiply = 100
+}
+te_aw_row_adds_3 = {
+	value = te_aw_next_done_3
+	multiply = 100
+}
+te_aw_row_after_3 = {
+	value = te_aw_row_before_3
+	add = te_aw_row_adds_3
 }
 te_aw_row_most = {
 	value = 0

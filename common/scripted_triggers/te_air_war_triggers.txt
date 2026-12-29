@@ -33,7 +33,8 @@ te_aw_runs = {
 	}
 }
 
-# Scope: country. What je_te_air_war stands on.
+# Scope: country. It takes part in the air war: what the Military panel's tab opens on, and
+# je_te_air_war too, once it is at war.
 te_aw_stands = {
 	te_air_war_on = yes
 	has_variable = te_aw_in
@@ -52,17 +53,15 @@ te_aw_can_bomb = {
 	has_variable = te_aw_enemy
 }
 
-# Scope: country. Its orders: none set is Home Defense (0), then 1 Industry,
-# 2 Railways, 3 Cities.
+# Scope: country. Some of its wings have a mission against an enemy, and mission $KIND$
+# has: 1 Industry, 2 Railways, 3 Cities.
 te_aw_is_bombing = {
-	has_variable = te_aw_target
-	var:te_aw_target >= 1
 	has_variable = te_aw_enemy
+	te_aw_share_now > 0
 }
 te_aw_aims_at = {
-	has_variable = te_aw_target
-	var:te_aw_target = $KIND$
 	has_variable = te_aw_enemy
+	te_aw_share_$KIND$ > 0
 }
 
 # Scope: country. It raids $WHOM$ this month.

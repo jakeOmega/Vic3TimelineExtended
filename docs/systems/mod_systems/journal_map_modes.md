@@ -995,8 +995,8 @@ fails at load whether bare or ended with `.AccessSelf` (`gui_modding_guide.md` g
   which gives it 37 of its 432): one click makes the page's firm Firm Holdings' (93, above), picks it and opens the Map
   Room, then closes the window, last, as the Timeline Extended window's button does. The Map Room is its
   `datacontext`, and the row's `ScriptContainer` stays reachable under it, as under the petition box's `GetPlayer`.
-- `te_jmap_aw_map_button`, left of the "?" at the top of the Air War entry (`te_help_row`'s `map_button` block), and
-  `te_jmap_gar_map_button`, on the Garrisons heading of the Rebellions entry: one click, as the systems' tabs'.
+- `te_jmap_air_war_map_button`, in the header of the Military panel's Air War tab, and `te_jmap_gar_map_button`, on the
+  Garrisons heading of the Rebellions entry: one click, as the systems' tabs'.
 - `te_jmap_io_map_button`, on an organization's page (`te_io_org_page`, right of its name): chooses it, picks 119, opens the
   Map Room and closes the window, last, as `te_jmap_fp_map_button` does.
 - `te_jmap_window_button`, in the Timeline Extended window, left of its Full Screen / Side Panel toggle in both frames
