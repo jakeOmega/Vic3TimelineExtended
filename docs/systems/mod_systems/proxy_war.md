@@ -163,7 +163,7 @@ Police** (off until pressed; the AI presses it at a burden of 0.3) builds more i
 - **A rising** from 60, for a year (`te_ins_rise`): a rebellion there is twice as likely and starts with up to 25 more Ground Held. It still needs a movement.
 - **Rifles** (`te_ins_rifles`, 0 to 1, ten years): Resistance / 100 a month, and one more under Arm Guerrillas, 24 to fill a state. They stay in the
   state whoever has it, and a rebellion there starts with up to 15 more ground. For a country that keeps the land they also raise crime (`decol_arms_leak`) and the armed
-  wing, or the secret network, of organizations with people there (`te_ins_arm_org`); without Private Actors, tax and turmoil instead.
+  wing, or the secret network, of organizations with people there (`te_pa_org_guerrilla_rifles`); without Private Actors, tax and turmoil instead.
 - **Occupation** (`te_occ_on`) starts from the country's average.
 
 **The map** is the Map Room's 115, Resistance ([`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps): occupied states by their own number, states that

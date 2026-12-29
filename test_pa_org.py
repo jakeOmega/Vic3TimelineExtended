@@ -269,6 +269,8 @@ SELF_GUARDED = {
     "te_pa_org_slots_resume": "moves only a taken slot's month (te_pa_mai<n>_since, te_pa_month_shift's has_variable); "
                               "nothing where no slot is held",
     # the owner's answer of 2026-12-05: a local gone over to the cells at the fall (te_pa_lc_fall_one)
+    # rifles left with guerrillas after a war (te_ins_leave_rifles, 2026-12-29)
+    "te_pa_org_guerrilla_rifles": "its only call's walk is limited to te_pa_osa_is_org (te_pa_gen_org_built), behind te_pa_on",
     "te_pa_org_cell_take_local": "its body is behind te_pa_gen_org_built",
 }
 # The files that define the organizations' te_pa_org_ names: A1a's, and A1b's state actions (te_pa_osa_*), which define

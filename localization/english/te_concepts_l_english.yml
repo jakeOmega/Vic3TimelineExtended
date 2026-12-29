@@ -4003,7 +4003,7 @@
  te_hist_since:0 "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!"
  te_history_untracked:0 "#lore History is kept only for played countries and major powers.#!"
  te_ins_bitter_peace_modifier_desc:0 "People here fought us while we occupied their land. The peace gave us the state, and they have not accepted it."
- te_ins_occupation_bar_desc:0 "The average of the states held in the country whose Resistance costs us most"
+ te_ins_occupation_bar_desc:0 "The average in the country that costs us most"
  te_ins_pacification_modifier_desc:0 "We are governing occupied land as well as our own."
  te_ins_peoples_war_modifier_desc:0 "Fighters in the occupied land hold up the enemy's advance and guide our own armies."
  te_ins_relief_modifier_desc:0 "The occupier sends money, and our government pays it out here."
