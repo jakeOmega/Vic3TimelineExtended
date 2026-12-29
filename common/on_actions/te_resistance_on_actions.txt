@@ -32,8 +32,32 @@ te_ins_monthly_country = {
 			te_ins_occupier_month = yes
 		}
 		if = {
+			limit = { has_variable = te_ins_mp_raised }
+			te_ins_mp_after = yes
+		}
+		if = {
 			limit = { has_variable = te_ins_watch }
 			te_ins_watch_month = yes
 		}
+	}
+}
+
+# Root = a country that was in the war. A day later, when the peace has been carried out.
+on_peace_agreement_signed_war_participant = {
+	on_actions = {
+		te_ins_peace_signed
+	}
+}
+
+te_ins_peace_signed = {
+	trigger = {
+		OR = {
+			has_variable = te_ins_level
+			has_variable = te_ins_burden
+			has_variable = te_ins_watch
+		}
+	}
+	effect = {
+		trigger_event = { id = te_px.11 days = 1 }
 	}
 }

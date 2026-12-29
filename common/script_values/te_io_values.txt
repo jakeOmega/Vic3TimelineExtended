@@ -132,6 +132,32 @@ te_io_strength = {
 	min = 0.5
 	max = 3
 }
+# The rule its motion would change, or 0; and what that does to its strength, in points of
+# percent, within the bounds above. Scope: organization.
+te_io_prop = {
+	value = 0
+	if = {
+		limit = {
+			var:te_io_mt ?= 6
+			has_variable = te_io_mr
+		}
+		value = var:te_io_mr
+	}
+}
+te_io_show_gain = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_mg }
+		add = {
+			value = te_io_strength_raw
+			add = var:te_io_mg
+			min = 0.5
+			max = 3
+		}
+		subtract = te_io_strength
+		multiply = 100
+	}
+}
 te_io_show_strength = {
 	value = te_io_strength
 	multiply = 100
@@ -261,24 +287,84 @@ te_io_region = {
 		value = 5
 	}
 }
-# The same for a state, wherever its owner's capital is. Scope: state.
-te_io_state_region = {
-	value = 4
+# The part of its continent its capital is in, as te_io_lies_<n> has them, or 0.
+te_io_piece = {
+	value = 0
 	if = {
-		limit = { is_in_geographic_region = geographic_region_europe }
-		value = 1
+		limit = { capital ?= { te_io_lies_11 = yes } }
+		value = 11
 	}
 	else_if = {
-		limit = { is_in_geographic_region = geographic_region_americas }
-		value = 2
+		limit = { capital ?= { te_io_lies_12 = yes } }
+		value = 12
 	}
 	else_if = {
-		limit = { is_in_geographic_region = geographic_region_africa }
-		value = 3
+		limit = { capital ?= { te_io_lies_13 = yes } }
+		value = 13
 	}
 	else_if = {
-		limit = { is_in_geographic_region = geographic_region_oceania }
-		value = 5
+		limit = { capital ?= { te_io_lies_14 = yes } }
+		value = 14
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_15 = yes } }
+		value = 15
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_16 = yes } }
+		value = 16
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_21 = yes } }
+		value = 21
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_22 = yes } }
+		value = 22
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_23 = yes } }
+		value = 23
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_31 = yes } }
+		value = 31
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_32 = yes } }
+		value = 32
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_33 = yes } }
+		value = 33
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_34 = yes } }
+		value = 34
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_35 = yes } }
+		value = 35
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_41 = yes } }
+		value = 41
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_42 = yes } }
+		value = 42
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_43 = yes } }
+		value = 43
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_44 = yes } }
+		value = 44
+	}
+	else_if = {
+		limit = { capital ?= { te_io_lies_45 = yes } }
+		value = 45
 	}
 }
 
@@ -1729,14 +1815,108 @@ te_io_pk_count = {
 	add = te_io_pk_2_now
 	add = te_io_pk_3_now
 }
-# The continents chosen besides the founder's own, which is always in.
+# The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
+# part of it; and any others.
 te_io_pr_1_now = {
 	value = 0
 	if = {
 		limit = {
 			OR = {
-				te_io_region = 1
 				has_variable = te_io_pr_1
+				AND = {
+					te_io_region = 1
+					te_io_narrowed = no
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_11_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_11
+				AND = {
+					te_io_piece = 11
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_12_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_12
+				AND = {
+					te_io_piece = 12
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_13_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_13
+				AND = {
+					te_io_piece = 13
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_14_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_14
+				AND = {
+					te_io_piece = 14
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_15_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_15
+				AND = {
+					te_io_piece = 15
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_16_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_16
+				AND = {
+					te_io_piece = 16
+					te_io_narrowed = yes
+				}
 			}
 		}
 		value = 1
@@ -1747,8 +1927,56 @@ te_io_pr_2_now = {
 	if = {
 		limit = {
 			OR = {
-				te_io_region = 2
 				has_variable = te_io_pr_2
+				AND = {
+					te_io_region = 2
+					te_io_narrowed = no
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_21_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_21
+				AND = {
+					te_io_piece = 21
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_22_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_22
+				AND = {
+					te_io_piece = 22
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_23_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_23
+				AND = {
+					te_io_piece = 23
+					te_io_narrowed = yes
+				}
 			}
 		}
 		value = 1
@@ -1759,8 +1987,86 @@ te_io_pr_3_now = {
 	if = {
 		limit = {
 			OR = {
-				te_io_region = 3
 				has_variable = te_io_pr_3
+				AND = {
+					te_io_region = 3
+					te_io_narrowed = no
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_31_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_31
+				AND = {
+					te_io_piece = 31
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_32_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_32
+				AND = {
+					te_io_piece = 32
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_33_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_33
+				AND = {
+					te_io_piece = 33
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_34_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_34
+				AND = {
+					te_io_piece = 34
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_35_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_35
+				AND = {
+					te_io_piece = 35
+					te_io_narrowed = yes
+				}
 			}
 		}
 		value = 1
@@ -1771,8 +2077,86 @@ te_io_pr_4_now = {
 	if = {
 		limit = {
 			OR = {
-				te_io_region = 4
 				has_variable = te_io_pr_4
+				AND = {
+					te_io_region = 4
+					te_io_narrowed = no
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_41_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_41
+				AND = {
+					te_io_piece = 41
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_42_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_42
+				AND = {
+					te_io_piece = 42
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_43_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_43
+				AND = {
+					te_io_piece = 43
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_44_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_44
+				AND = {
+					te_io_piece = 44
+					te_io_narrowed = yes
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_io_pr_45_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pr_45
+				AND = {
+					te_io_piece = 45
+					te_io_narrowed = yes
+				}
 			}
 		}
 		value = 1
@@ -1783,8 +2167,11 @@ te_io_pr_5_now = {
 	if = {
 		limit = {
 			OR = {
-				te_io_region = 5
 				has_variable = te_io_pr_5
+				AND = {
+					te_io_region = 5
+					te_io_narrowed = no
+				}
 			}
 		}
 		value = 1

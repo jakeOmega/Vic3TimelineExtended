@@ -2,11 +2,28 @@
 
 # Readiness gained a month while the faith is preached.
 te_cr_preach_rate = {
-	value = 3
+	value = te_cr_t_start
+	add = te_cr_t_conscience
+	add = te_cr_t_state_church
+	add = te_cr_t_atheism
+	add = te_cr_t_clergy
+	add = te_cr_movement_help
+	add = te_cr_t_tradition
+	add = te_cr_t_fit
+	add = te_cr_origin_help
+	min = 1
+	max = 8
+}
+te_cr_t_start = 3
+te_cr_t_conscience = {
+	value = 0
 	if = {
 		limit = { has_law = law_type:law_freedom_of_conscience }
-		add = 1
+		value = 1
 	}
+}
+te_cr_t_state_church = {
+	value = 0
 	if = {
 		limit = {
 			OR = {
@@ -14,25 +31,114 @@ te_cr_preach_rate = {
 				has_law = law_type:law_theocracy
 			}
 		}
-		subtract = 1
+		value = -1
 	}
+}
+te_cr_t_atheism = {
+	value = 0
 	if = {
 		limit = { has_law = law_type:law_state_atheism }
-		subtract = 2
+		value = -2
 	}
-	subtract = te_cr_clergy_resistance
-	add = te_cr_movement_help
+}
+te_cr_t_clergy = {
+	value = te_cr_clergy_resistance
+	multiply = -1
+}
+te_cr_t_tradition = {
+	value = 0
 	if = {
 		limit = { NOT = { has_variable = te_cr_same_tradition } }
-		subtract = 1
+		value = -1
 	}
+}
+te_cr_t_fit = {
+	value = 0
 	if = {
 		limit = { has_variable = te_cr_fit }
-		add = var:te_cr_fit
+		value = var:te_cr_fit
 	}
-	add = te_cr_origin_help
-	min = 1
-	max = 8
+}
+# The Readiness bar's breakdown (te_cr_readiness_bar): the terms above while the faith is
+# preached, and what the rate's own limits, 1 and 8, change.
+te_cr_b_start = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_t_start
+	}
+}
+te_cr_b_conscience = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_t_conscience
+	}
+}
+te_cr_b_state_church = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_t_state_church
+	}
+}
+te_cr_b_atheism = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_t_atheism
+	}
+}
+te_cr_b_clergy = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_t_clergy
+	}
+}
+te_cr_b_movement_help = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_movement_help
+	}
+}
+te_cr_b_tradition = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_t_tradition
+	}
+}
+te_cr_b_fit = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_t_fit
+	}
+}
+te_cr_b_origin_help = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_origin_help
+	}
+}
+te_cr_b_limit = {
+	value = 0
+	if = {
+		limit = { te_cr_preaching = yes }
+		value = te_cr_preach_rate
+		subtract = te_cr_t_start
+		subtract = te_cr_t_conscience
+		subtract = te_cr_t_state_church
+		subtract = te_cr_t_atheism
+		subtract = te_cr_t_clergy
+		subtract = te_cr_movement_help
+		subtract = te_cr_t_tradition
+		subtract = te_cr_t_fit
+		subtract = te_cr_origin_help
+	}
 }
 
 # Half a point for each 10% of the Devout's clout, while they are unhappy and out of government.

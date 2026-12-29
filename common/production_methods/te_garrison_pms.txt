@@ -1,13 +1,203 @@
-﻿# The Garrison's one method (docs/systems/mod_systems/garrisons.md): 1,000 people a level
-# (te_gar_per_level), and what they shoot, eat and wear:
-# £570 a week at base prices. The upkeep is the garrison's real cost, not its building
-# (te_gar_build_points; owner, 2026-12-28).
+﻿# The Garrison's methods (docs/systems/mod_systems/garrisons.md): 1,000 people a level (te_gar_per_level), what
+# they eat and wear, and what one unit of the newest infantry we know uses while it isn't mobilized (owner,
+# 2026-12-28; test_garrisons.py holds the goods to the unit's upkeep). The upkeep is the garrison's real cost, not its
+# building (te_gar_build_points). Each method gives way to the next as soon as that is known, so nobody has to go
+# round the garrisons, and none is kept back for being cheap.
+# Irregulars: whatever is at hand.
 pm_garrison = {
 	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	replacement_if_valid = pm_garrison_line
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}
+# Line infantry.
+pm_garrison_line = {
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	unlocking_technologies = {
+		line_infantry
+	}
+
+	replacement_if_valid = pm_garrison_skirmish
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_small_arms_add = 1
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}
+# Skirmish infantry.
+pm_garrison_skirmish = {
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	unlocking_technologies = {
+		general_staff
+	}
+
+	replacement_if_valid = pm_garrison_trench
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_small_arms_add = 2
+			goods_input_ammunition_add = 0.5
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}
+# Trench infantry.
+pm_garrison_trench = {
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	unlocking_technologies = {
+		trench_works
+	}
+
+	replacement_if_valid = pm_garrison_squad
 
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_small_arms_add = 3
+			goods_input_ammunition_add = 1
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}
+# Squad infantry.
+pm_garrison_squad = {
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	unlocking_technologies = {
+		nco_training
+	}
+
+	replacement_if_valid = pm_garrison_mechanized
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_small_arms_add = 3
+			goods_input_ammunition_add = 1.5
+			goods_input_radios_add = 1
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}
+# Mechanized infantry.
+pm_garrison_mechanized = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17 # AUTO-GENERATED: industrial emissions
+		}
+	}
+
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	unlocking_technologies = {
+		mobile_armor
+	}
+
+	replacement_if_valid = pm_garrison_armored
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_small_arms_add = 3
+			goods_input_ammunition_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_radios_add = 1
+			goods_input_tanks_add = 1
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}
+# Armored infantry.
+pm_garrison_armored = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.52 # AUTO-GENERATED: industrial emissions
+		}
+	}
+
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	unlocking_technologies = {
+		combined_arms
+	}
+
+	replacement_if_valid = pm_garrison_robotic
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_small_arms_add = 4
+			goods_input_ammunition_add = 2
+			goods_input_tanks_add = 4
+			goods_input_oil_add = 3
+			goods_input_radios_add = 2
+			goods_input_grain_add = 12
+			goods_input_clothes_add = 5
+		}
+
+		level_scaled = {
+			building_employment_soldiers_add = 950
+			building_employment_officers_add = 50
+		}
+	}
+}
+# Robotic soldiers.
+pm_garrison_robotic = {
+	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+
+	unlocking_technologies = {
+		autonomous_weapons
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_small_arms_add = 15
+			goods_input_ammunition_add = 5
+			goods_input_tanks_add = 12
+			goods_input_radios_add = 12
+			goods_input_robotics_add = 30
 			goods_input_grain_add = 12
 			goods_input_clothes_add = 5
 		}

@@ -190,7 +190,7 @@ te_rb_coop_giveback = 0.5
 # the share of an institution level's bureaucracy a fully cooperative bloc gives back
 te_rb_giveback_share = 0.15
 
-# a bloc under this share of its country's weight (or holding one state) is under the floor (6% until the owner's hysteresis of 2026-12-13: dissolve under 4%, form only at 5%, form_min)
+# a bloc under this share of its country's weight is under the floor (6% until the owner's hysteresis of 2026-12-13: dissolve under 4%, form only at 5%, form_min)
 te_rb_floor = 0.04
 
 # refreshes running under the floor before a bloc dissolves

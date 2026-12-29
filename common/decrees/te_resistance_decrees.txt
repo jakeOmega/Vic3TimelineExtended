@@ -1,0 +1,43 @@
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md).
+
+# Rifles for the villages, before the enemy comes or behind its lines. Where an enemy holds the state they fight on
+# (te_ins_st_decree); each month leaves more rifles there (te_ins_rifles), which stay after the war, whoever has the
+# state. Only in a war or with one coming: the engine looks at state_trigger weekly and ends the decree, for the AI
+# too, which never withdraws one itself.
+decree_te_arm_guerrillas = {
+	texture = "gfx/interface/icons/decree/decree_war_propaganda.dds"
+	modifier = {
+		state_te_resistance_add = 15
+	}
+
+	cost = 100
+
+	country_trigger = {
+		te_proxy_war_on = yes
+	}
+
+	state_trigger = {
+		custom_tooltip = {
+			text = decree_te_arm_guerrillas_war_tt
+			owner = { te_ins_may_arm_guerrillas = yes }
+		}
+	}
+
+	# Where it is losing: in what an enemy holds and in what lies next to it.
+	ai_weight = {
+		value = 0
+		if = {
+			limit = {
+				owner ?= {
+					is_at_war = yes
+					enemy_occupation >= 0.05
+				}
+				OR = {
+					te_ins_occupied_here = yes
+					any_neighbouring_state = { te_ins_occupied_here = yes }
+				}
+			}
+			add = 60
+		}
+	}
+}

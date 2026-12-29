@@ -97,3 +97,4 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     both ever stand. One that leaves the organization loses the members' version and the rest of the treaty stays.
 25. Stationed Forces (2026-12-28): the country they stand in can call the one that sent them when a play opens against it, as with a guarantee.
 26. Embargoing a Member (2026-12-28): with Expulsion Vote, a member's embargo on another opens one vote and no second while it stands.
+27. Parts of continents (2026-12-28): the AI's own organizations and those of an older save still name and admit by whole continent.

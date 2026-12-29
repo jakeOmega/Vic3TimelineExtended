@@ -206,6 +206,7 @@ widget = {
 	te_private_actors_help_popup = {}
 	te_political_violence_help_popup = {}
 	te_rebellions_help_popup = {}
+	te_resistance_help_popup = {}
 	te_air_war_help_popup = {}
 	te_construction_market_help_popup = {}
 	### --- end Help pages ---------------------------------------------------

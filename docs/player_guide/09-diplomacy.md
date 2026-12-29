@@ -735,9 +735,11 @@ each costs 25% more.
 
 **Founding.** Found an Organization asks what the body is for and whom it is
 for. It can have several purposes, and members then get every bonus and pay
-every price. It can be for your continent and any others you add, your heritage,
-your former empire, the countries outside any bloc, or anyone. The page lists
-the countries that would join today, and you need at least two. Leave out any
+every price. It can be for a region, your heritage, your former empire, the countries outside any bloc, or anyone. The page lists
+the countries that would join today, and you need at least two. A region is your whole
+continent at first. Press one of its parts, such as Western Europe or the Balkans,
+to narrow it, and add any other continents or parts you like; your own part is
+always in. Leave out any
 you don't want as first members; below them, hover the ones that wouldn't come
 to see what they lack. Relations count most. For defense, a country also looks
 at its rivals: one it shares with you draws it in, and one already in the group
@@ -767,6 +769,10 @@ described below.
 | Tariffs (trade) | Each member its own, halved, or none |
 | Keeping the peace (consultation) | Not asked, or members gain 15% or 30% more infamy |
 | Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
+
+Show Rules on an organization's page lists the rules it has, whether or not you
+are in it. Hover one to see what it does. A motion to change a rule names it, with
+the setting it has, the one proposed and the change in strength.
 
 **Strength.** The rules set how strong an organization is, from 50% to 300%, and
 its bonuses grow with it. The usual rules give 100%. Hover a choice to see what
@@ -802,7 +808,7 @@ one, and they leave when it does.
 
 **Name and emblem.** The page suggests a name. To build your own, pick a form (the
 buttons show the name each gives), a body such as Union or League, and a place:
-your country, capital, continent, culture or the world. Then pick one of sixteen
+your country, capital, region, culture or the world. Then pick one of sixteen
 emblems.
 
 **Votes.** One motion stands at a time, for up to three months, and an alert

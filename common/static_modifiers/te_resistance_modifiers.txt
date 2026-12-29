@@ -1,31 +1,42 @@
 ﻿# Resistance (docs/systems/mod_systems/proxy_war.md). All but Bitter Peace run two
 # months at a time and are added again each month (te_ins_refresh_*).
 
-# On an occupied country, x Resistance / 100: villages in arms fight for it, and pay and obey
-# it less.
+# On an occupied country, x Resistance / 100 x how much of it is held: villages in arms fight for
+# it.
 te_ins_peoples_war_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_provinces_lost_mult = -0.4
 	battle_defense_owned_province_mult = 0.2
+}
+
+# On an occupied state, x its Resistance / 100: people with rifles pay and obey less.
+te_ins_unrest_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	state_tax_collection_mult = -0.1
 	state_turmoil_effects_mult = 0.2
 }
 
-# On the occupier, x Resistance / 100 x the occupied people over its own.
+# On an occupied state under Pacification: what the occupier sends, paid out by its government.
+te_ins_relief_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_welfare_payments_add = 0.3
+}
+
+# On the occupier, x its burden (te_ins_burden).
 te_ins_strain_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	unit_supply_consumption_mult = 0.25
 	unit_morale_recovery_mult = -0.15
 }
 
-# On an occupier that chose Pacification.
+# On an occupier with states under Pacification, x their share of the people (te_ins_reach_act1).
 te_ins_pacification_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_authority_cost_add = 100
 }
 
-# On a state taken from a country at Resistance 40 or more, x Resistance / 100,
-# fading over five years.
+# On a state taken at Resistance 40 or more, x Resistance / 100 and more for its rifles, fading over
+# five years.
 te_ins_bitter_peace_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	state_tax_collection_mult = -0.3

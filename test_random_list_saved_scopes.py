@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SAVE = re.compile(r"\bsave_scope_as\s*=\s*(\w+)")
+SAVE = re.compile(r"\bsave_scope(?:_as\s*=|_value_as\s*=\s*\{\s*name\s*=)\s*(\w+)")
 CALL = re.compile(r"\b(\w+)\s*=")
 TOP = re.compile(r"(?m)^([\w.:\-]+)\s*=\s*\{")
 RANDOM_LIST = re.compile(r"\brandom_list\s*=\s*\{")
@@ -74,6 +74,10 @@ class RuleTest(unittest.TestCase):
         self.assertEqual([s for _, s in lost_scopes(body, saved_by({"make": "make = { save_scope_as = x }"}))], ["x"])
         self.assertEqual([s for _, s in lost_scopes(
             "e = { random_list = { 1 = { save_scope_as = x } } }", {}, "[SCOPE.sCountry('x').GetName]")], ["x"])
+
+    def test_a_value_saved_in_the_list_is_lost_too(self):
+        body = "e = {\n random_list = { 1 = { save_scope_value_as = { name = x value = 1 } } }\n set_variable = { name = v value = scope:x }\n}"
+        self.assertEqual([s for _, s in lost_scopes(body, {})], ["x"])
 
     def test_a_read_in_the_branch_or_a_second_save_is_not(self):
         self.assertEqual(lost_scopes("e = { random_list = { 1 = { save_scope_as = x scope:x = { a = 1 } } } }", {}), [])

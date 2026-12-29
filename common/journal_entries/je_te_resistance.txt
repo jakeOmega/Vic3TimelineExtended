@@ -1,8 +1,9 @@
 ﻿# ============================================================================
 # RESISTANCE (docs/systems/mod_systems/proxy_war.md)
-# Two entries that show one number. The occupied country's and its occupier's
-# monthly pulses (te_resistance_effects.txt) add them, step Resistance and carry
-# every modifier; the entries hold the occupier's choice.
+# Two entries: an occupied country's average and its states, and what an occupier
+# faces. Their monthly pulses (te_resistance_effects.txt) add them, step Resistance
+# and carry every modifier; the entries hold the occupier's choice, and the list of
+# states is te_resistance_widget.gui.
 #
 # No activation triggers: the pulse adds the entry, so no country holds an
 # inactive copy, and add_journal_entry brings a concluded entry back for a later
@@ -22,18 +23,35 @@ je_te_resistance = {
 		first_valid = {
 			triggered_desc = {
 				desc = je_te_resistance_status
+				trigger = { te_ins_any_held = yes }
+			}
+			triggered_desc = {
+				desc = je_te_resistance_clear
 				trigger = { always = yes }
 			}
 		}
 		first_valid = {
 			triggered_desc = {
 				desc = je_te_resistance_terms
-				trigger = { has_variable = te_ins_occupier }
+				trigger = { te_ins_any_held = yes }
 			}
 		}
 	}
 
+	widget = {
+		gui = "gui/journal_entry_widgets/te_resistance_widget.gui"
+		name = "widget_je_te_resistance"
+		container = "custom_widget_container_1"
+	}
+
 	scripted_progress_bar = te_ins_resistance_bar
+
+	# The engine moves the bar by its breakdown too: back to the level.
+	on_weekly_pulse = {
+		effect = {
+			te_ins_sync_bar_occupied = yes
+		}
+	}
 
 	outcome = {
 		flags = { hidden invalid_outcome }
@@ -114,41 +132,95 @@ je_te_occupation = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_occupation_status_pacification
-				trigger = { te_ins_pacifies = yes }
+				desc = je_te_occupation_over
+				trigger = { te_ins_is_occupier = no }
 			}
-			triggered_desc = {
-				desc = je_te_occupation_status_reprisals
-				trigger = { te_ins_takes_reprisals = yes }
-			}
-			triggered_desc = {
-				desc = je_te_occupation_status_garrison
-				trigger = { always = yes }
-			}
-		}
-		first_valid = {
-			triggered_desc = {
-				desc = je_te_occupation_by_law
-				trigger = { NOT = { has_variable = te_ins_posture } }
-			}
-			triggered_desc = {
-				desc = je_te_occupation_chosen
-				trigger = { always = yes }
-			}
-		}
-		first_valid = {
 			triggered_desc = {
 				desc = je_te_occupation_costs
 				trigger = { has_variable = te_ins_worst_in }
 			}
 		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_armed
+				trigger = { te_ins_is_occupier = yes var:te_ins_worst_in ?= { te_ins_a_arms_now > 0 } }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_unpaid
+				trigger = {
+					te_ins_is_occupier = yes
+					in_default = yes
+					OR = {
+						te_ins_posture_now = 1
+						te_ins_posture_now = 4
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_front
+				trigger = { te_ins_posture_now = 0 }
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_pacification
+				trigger = { te_ins_posture_now = 1 }
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_reprisals
+				trigger = { te_ins_posture_now = 2 }
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_harsh
+				trigger = { te_ins_posture_now = 3 }
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_neglected
+				trigger = { te_ins_posture_now = 4 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_by_law
+				trigger = {
+					te_ins_is_occupier = yes
+					NOT = { has_variable = te_ins_posture }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_occupation_chosen
+				trigger = { te_ins_is_occupier = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_police
+				trigger = { te_ins_is_occupier = yes te_gar_on = yes }
+			}
+		}
+	}
+
+	widget = {
+		gui = "gui/journal_entry_widgets/te_resistance_widget.gui"
+		name = "widget_je_te_occupation"
+		container = "custom_widget_container_1"
 	}
 
 	scripted_progress_bar = te_ins_occupation_bar
 
-	scripted_button = te_ins_garrison_button
+	# The engine moves the bar by its breakdown too: back to the level.
+	on_weekly_pulse = {
+		effect = {
+			te_ins_sync_bar_occupier = yes
+		}
+	}
+
+	scripted_button = te_ins_front_button
 	scripted_button = te_ins_pacification_button
 	scripted_button = te_ins_reprisals_button
+	scripted_button = te_ins_harsh_button
+	scripted_button = te_ins_neglected_button
+	scripted_button = te_ins_police_button
 
 	outcome = {
 		flags = { hidden invalid_outcome }
