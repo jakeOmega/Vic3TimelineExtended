@@ -20886,7 +20886,7 @@ te_jmap_class_shopkeepers_share_factor = {
 	max = 1
 }
 
-# Academics, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
+# Professionals, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
 # A doubling at a time, fitted to the world; before the first measure, 25 to 6400.
 te_jmap_class_academics_input = {
 	value = 0
@@ -21134,7 +21134,7 @@ te_jmap_class_academics_factor = {
 	max = 1
 }
 
-# Academics, their share of the state's people (the yearly walk's): half the color by a fifth of the world's range.
+# Professionals, their share of the state's people (the yearly walk's): half the color by a fifth of the world's range.
 # Fitted to the world; before the first measure, 0 to 0.01.
 te_jmap_class_academics_share_input = {
 	value = te_jmap_share_academics
