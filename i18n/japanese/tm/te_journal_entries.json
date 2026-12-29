@@ -2156,8 +2156,8 @@
   "ja": "最低限のプライバシー保護は存在するが、監視国家化が進んでいる。次の目標：$law_strong_privacy_rights$の制定。"
  },
  "je_digital_rights_status_moderate": {
-  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no academics radicalize. Next: enact $law_strong_privacy_rights$.",
-  "ja": "適度なデータプライバシー法が施行されている。この状態で期限切れになると、停滞は半減し、学者は急進化しない。次の目標：$law_strong_privacy_rights$の制定。"
+  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no professionals radicalize. Next: enact $law_strong_privacy_rights$.",
+  "ja": "適度なデータプライバシー法が施行されている。この状態で期限切れになると、停滞は半減し、専門職は急進化しない。次の目標：$law_strong_privacy_rights$の制定。"
  },
  "je_digital_rights_status_needs_liberties": {
   "en": "Next: enact $law_guaranteed_liberties$. $law_strong_privacy_rights$ can only be enacted under it.",

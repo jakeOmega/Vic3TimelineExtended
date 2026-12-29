@@ -724,7 +724,7 @@ recalculated monthly, and impact moves toward its new level a little each day.
 
 The Environmental Movement is a political movement that forms once you research
 Pollution Control, if you have not established the Ministry of the Environment.
-Its support comes from polluted states, from academics and literate middle-class
+Its support comes from polluted states, from professionals and literate middle-class
 pops, and from warming, rising at 0.5, 1.0, 1.5 and 2 °C; the Environmental
 Movement technology doubles it, and Genetic Engineering adds a quarter more.
 Seven climate policies move its radicalism by 10 points: Carbon Tax, Renewable

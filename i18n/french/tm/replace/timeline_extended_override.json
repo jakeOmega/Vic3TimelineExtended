@@ -1,0 +1,38 @@
+{
+ "ACADEMICS_QUALIFICATIONS_DESC": {
+  "en": "Professionals",
+  "fr": "Seuls les groupes sociaux qui possèdent un [concept_literacy|l] suffisant peuvent devenir #v spécialistes#!. Ce potentiel augmente s’ils possèdent un [concept_literacy|l] et une [concept_wealth|l] supérieurs. Les groupes sociaux dont la [concept_culture|l] a une faible [concept_acceptance|l] prendront beaucoup plus de temps. Les #v employés de bureau#! et les #v aristocrates#! peuvent aisément devenir #v spécialistes#!.",
+  "base": "academics_no_icon"
+ },
+ "CLERGYMEN_QUALIFICATIONS_DESC": {
+  "en": "Professionals",
+  "fr": "Seuls les groupes sociaux qui possèdent un [concept_literacy|l] suffisant peuvent devenir #v religieux#!. Ce potentiel augmente s’ils possèdent un [concept_literacy|l] supérieur. Les groupes sociaux dont la [concept_religion|l] a une faible [concept_acceptance|l] prendront beaucoup plus de temps. La transition sera plus rapide pour les membres d’une [concept_religion|l] ayant un niveau d’acceptation plus élevé. Les #v spécialistes#! et les #v aristocrates#! peuvent aisément devenir #v religieux#!.",
+  "base": "academics_no_icon"
+ },
+ "FR_academics": {
+  "en": "Professionals",
+  "fr": "spécialistes @academics!",
+  "base": "academics_no_icon"
+ },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "fr": "[concept_profession] des $FR_academics$"
+ },
+ "academics_desc": {
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "fr": "Les médecins, les avocats, les scientifiques, les érudits et tous ceux dont le métier exige une formation supérieure. Sur le plan politique, ils constituent l’avant-garde de l’élite intellectuelle."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "fr": "Spécialistes"
+ },
+ "building_employment_academics_add_desc": {
+  "en": "Professionals",
+  "fr": "Modifie le nombre de $FR_academics$ qu’un bâtiment peut engager par niveau.",
+  "base": "academics_no_icon"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "fr": "Propriété partielle des spécialistes"
+ }
+}

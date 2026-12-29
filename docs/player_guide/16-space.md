@@ -39,7 +39,7 @@ cost, but you don't have to build it: once you research Guided Missiles, the
 decision Found a Space Program places it in your capital at once, with no
 construction cost, running Earth Orbit. It is removed if the state stops being
 your capital, for example when you lose it in a war or move your capital. It
-employs 40,000 engineers, academics and clerks and consumes Launch Capacity, the
+employs 40,000 engineers, professionals and clerks and consumes Launch Capacity, the
 good your Aerospace Industry makes. The name of your space agency follows your
 laws, and the word for its crews (astronauts, cosmonauts, taikonauts) follows your
 primary cultures. The agency's weekly bill is what the program really
@@ -444,7 +444,7 @@ either.
 On an Ambitious approach you get a mission failure: an explosion on the pad, a
 lost probe, a habitat breach, a computer that aborts the landing. Most options
 cost 4 months of that milestone's progress, at the faster Ambitious pace, give Space Mission Failure (−2% prestige
-and −25 innovation cap, fading over five years) and radicalize some academics.
+and −25 innovation cap, fading over five years) and radicalize some professionals.
 One option usually adds a Temporary Safety Review, which slows progress but
 lowers the risk of another setback and fades over ten years, and in some events
 also switches the milestone to Safe. Another usually presses on with 5 or 6

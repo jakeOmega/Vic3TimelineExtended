@@ -133,7 +133,7 @@ These base-game terms recur everywhere. Use them wherever the English means that
 | monument(s) (vanilla's building group) | 記念碑 |
 | Landowners / Intelligentsia / Petite Bourgeoisie / Trade Unions | 地主 / 知識人 / 小ブルジョワ / 労働組合 |
 | Industrialists / Armed Forces / Rural Folk / Devout | 実業家 / 軍部 / 農村民 / 信者 |
-| Aristocrats / Academics / Bureaucrats / Capitalists / Clergymen / Clerks | 貴族 / 学者 / 公務員 / 資本家 / 聖職者 / 事務員 |
+| Aristocrats / Professionals / Bureaucrats / Capitalists / Clergymen / Clerks | 貴族 / 専門職 / 公務員 / 資本家 / 聖職者 / 事務員 |
 | Engineers / Farmers / Laborers / Machinists / Officers / Peasants | 技師 / 農家 / 労働者 / 機械工 / 士官 / 百姓 |
 | Shopkeepers / Slaves / Servicemen (soldiers) | 商店主 / 奴隷 / 兵士 |
 | United Nations / UN | 国際連合 / 国連 |

@@ -1,6 +1,6 @@
 {
  "te_jmap_pick_class_academics_count": {
-  "en": "Academics",
+  "en": "Professionals",
   "de": "Akademiker"
  },
  "te_jmap_pick_class_academics_count_colors": {
@@ -8,11 +8,11 @@
   "de": "$te_jmap_color_text_own$ Von blassem Rosa am unteren Ende bis Weinrot am oberen. Ein Staat ohne sie ist blass."
  },
  "te_jmap_pick_class_academics_count_desc": {
-  "en": "Color each state by its Academics, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
+  "en": "Color each state by its Professionals, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
   "de": "Jeden Staat nach seinen Akademikern einfärben, in Menschen. Universitäten und eine gebildete, städtische Bevölkerung ziehen sie an. Einmal im Jahr gezählt. Die Zeile „Klassen“ der Kartenoptionen färbt sie stattdessen nach ihrem Anteil an der Bevölkerung.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! bis #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]"
  },
  "te_jmap_pick_class_academics_share": {
-  "en": "Academics",
+  "en": "Professionals",
   "de": "Akademiker"
  },
  "te_jmap_pick_class_academics_share_colors": {
@@ -20,7 +20,7 @@
   "de": "$te_jmap_color_text_own$ Von blassem Rosa am unteren Ende bis Weinrot am oberen."
  },
  "te_jmap_pick_class_academics_share_desc": {
-  "en": "Color each state by its Academics as a share of its people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]",
+  "en": "Color each state by its Professionals as a share of its people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]",
   "de": "Jeden Staat nach dem Anteil seiner Akademiker an seiner Bevölkerung einfärben. Universitäten und eine gebildete, städtische Bevölkerung ziehen sie an. Einmal im Jahr gezählt. Die Zeile „Klassen“ der Kartenoptionen färbt sie stattdessen nach ihrer Personenzahl.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! bis #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_pick_class_aristocrats_count": {
@@ -384,11 +384,11 @@
   "de": "Jeden Staat nach dem Anteil seiner Raumfahrer an seiner Bevölkerung einfärben. Nur Weltraumstreitkräfte-Basen beschäftigen sie, um die Flotten zu bemannen und als Marineinfanterie zu kämpfen, daher haben nur wenige Staaten welche. Einmal im Jahr gezählt. Die Zeile „Klassen“ der Kartenoptionen färbt sie stattdessen nach ihrer Personenzahl.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_lo')|%1]#! bis #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_share_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_tt_class_academics": {
-  "en": "#b [THIS.GetState.GetName]#!\\nAcademics: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! of its people",
+  "en": "#b [THIS.GetState.GetName]#!\\nProfessionals: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! of its people",
   "de": "#b [THIS.GetState.GetName]#!\\nAkademiker: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! seiner Bevölkerung"
  },
  "te_jmap_tt_class_academics_none": {
-  "en": "#b [THIS.GetState.GetName]#!\\nNo Academics.",
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Professionals.",
   "de": "#b [THIS.GetState.GetName]#!\\nKeine Akademiker."
  },
  "te_jmap_tt_class_aristocrats": {

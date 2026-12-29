@@ -1,4 +1,9 @@
 {
+ "ACADEMICS_QUALIFICATIONS_DESC": {
+  "en": "Professionals",
+  "ru": "Только группы населения с соответствующей [Concept('concept_literacy', 'грамотностью')] могут стать #v специалистами#!. Рост [Concept('concept_literacy', 'грамотности')] и [Concept('concept_wealth', 'благосостояния')] увеличивает шансы. Группам населения, [Concept('concept_culture', 'культура')] которых страдает от низкой [Concept('concept_acceptance', 'терпимости')], требуется куда больше времени. #v Служащим#! и #v аристократам#! проще всех стать #v специалистами#!.",
+  "base": "academics_no_icon"
+ },
  "ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE": {
   "en": "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!",
   "ru": "#title Модификаторы: [WarGoal.GetTarget.GetAdjective] противник#!"
@@ -11,6 +16,11 @@
   "en": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] in [STATE.GetName]#! (Size: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Predicted [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nAvailable Labor: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$",
   "ru": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] в области [STATE.GetName]#! (Размер: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Прогноз: [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / нед.\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! [concept_construction]: $REQUIRED_CONSTRUCTION|v0$ ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nДоступная рабочая сила: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$"
  },
+ "CLERGYMEN_QUALIFICATIONS_DESC": {
+  "en": "Professionals",
+  "ru": "Только группы населения с соответствующей [Concept('concept_literacy', 'грамотностью')] могут стать #v священнослужителями#!. Рост [Concept('concept_literacy', 'грамотности')] увеличивает шансы. Группам населения, [Concept('concept_religion', 'религия')] которых страдает от низкой [Concept('concept_acceptance', 'терпимости')], требуется куда больше времени, а для представителей [Concept('concept_religion', 'религии')], к которой относятся с высоким уровнем терпимости, процесс проходит куда быстрее. #v Специалистам#! и #v аристократам#! проще всех стать #v священнослужителями#!.",
+  "base": "academics_no_icon"
+ },
  "CULTURAL_COMMUNITY_DECAYING_ACCEPTANCE_DELTA_DESC": {
   "en": "$VALUE|0+=$ from Cultural Integration (will increase by [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] per year)",
   "ru": "$VALUE|0+=$ от культурной интеграции (будет расти на [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] в год)"
@@ -22,6 +32,10 @@
  "GOODS_PRICE_DESC_FIXED": {
   "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
   "ru": "У товара «[GOODS.GetName]» фиксированная цена @money![GOODS.GetBasePrice|1v], которая никогда не изменится."
+ },
+ "POP_ACADEMICS": {
+  "en": "[concept_profession]: $academics$",
+  "ru": "[concept_profession]: $academics$"
  },
  "POP_BROWSER": {
   "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
@@ -52,8 +66,62 @@
   "ru": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]: цель — [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
  },
  "academics_desc": {
-  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
-  "ru": "Научные работники, врачи, юристы и другие образованные специалисты, особенно те, кто учится и преподаёт в академических учреждениях. В политике они — авангард интеллигенции."
+  "en": "Doctors, lawyers, scientists, scholars and others whose work calls for an advanced education. Politically, they are at the forefront of the Intelligentsia.",
+  "ru": "Врачи, юристы, учёные и все, чья работа требует высшего образования. В политике они — авангард интеллигенции."
+ },
+ "academics_no_icon": {
+  "en": "Professionals",
+  "ru": "Специалисты"
+ },
+ "building_academics_fertility_mult": {
+  "en": "Professionals",
+  "ru": "к [Concept('concept_pop_growth', 'приросту')] @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "building_academics_fertility_mult_desc": {
+  "en": "Professionals",
+  "ru": "Повышение или снижение [Concept('concept_pop_growth', 'рождаемости')] среди @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "building_academics_job_attractiveness_mult": {
+  "en": "Professionals",
+  "ru": "Привлекательность работы для @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "building_academics_job_attractiveness_mult_desc": {
+  "en": "Professionals",
+  "ru": "Бонус или штраф к зарплате, которую [Concept('concept_building', 'сооружение')] должно предлагать, нанимая @academics! специалистов.",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_add": {
+  "en": "Professionals",
+  "ru": "к [Concept('concept_ownership_share', 'доле собственности')] @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_add_desc": {
+  "en": "Professionals",
+  "ru": "Увеличение или уменьшение [Concept('concept_ownership_share', 'доли собственности')] @academics! специалистов.",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_mult": {
+  "en": "Professionals",
+  "ru": "к [Concept('concept_ownership_share', 'доле собственности')] @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "building_academics_shares_mult_desc": {
+  "en": "Professionals",
+  "ru": "Увеличение или уменьшение [Concept('concept_ownership_share', 'доли собственности')] @academics! специалистов.",
+  "base": "academics_no_icon"
+ },
+ "building_academics_standard_of_living_add": {
+  "en": "Professionals",
+  "ru": "[concept_sol] для @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "building_academics_standard_of_living_add_desc": {
+  "en": "Professionals",
+  "ru": "Бонус или штраф к [Concept('concept_sol', 'уровню жизни')] для занятых на работе @academics! специалистов.",
+  "base": "academics_no_icon"
  },
  "building_art_academy": {
   "en": "Creative Industry",
@@ -66,6 +134,16 @@
  "building_electrics_industry": {
   "en": "Wired Telecommunications Industries",
   "ru": "Отрасли проводной связи"
+ },
+ "building_employment_academics_add": {
+  "en": "Professionals",
+  "ru": "к количеству @academics! специалистов на уровень",
+  "base": "academics_no_icon"
+ },
+ "building_employment_academics_add_desc": {
+  "en": "Professionals",
+  "ru": "Изменение количества @academics! специалистов, которых можно нанять на каждом уровне сооружения.",
+  "base": "academics_no_icon"
  },
  "building_synthetics_plant": {
   "en": "Synthetic Dyes Industries",
@@ -86,6 +164,10 @@
  "company_basic_electrics_dynamic_name_tag_singular": {
   "en": "Telecommunication",
   "ru": "Телекоммуникация"
+ },
+ "company_category_academic_owned": {
+  "en": "Partial Professional Ownership",
+  "ru": "Частично во владении специалистов"
  },
  "concept_harvest_condition": {
   "en": "Local Condition",
@@ -114,6 +196,36 @@
  "copper": {
   "en": "Conductive Metals",
   "ru": "Проводниковые металлы"
+ },
+ "country_academics_pol_str_add": {
+  "en": "Professionals",
+  "ru": "Базовая [Concept('concept_political_strength', 'политическая сила')] @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "country_academics_pol_str_add_desc": {
+  "en": "Professionals",
+  "ru": "Увеличение или уменьшение базовой [Concept('concept_political_strength', 'политической силы')] каждого из @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "country_academics_pol_str_mult": {
+  "en": "Professionals",
+  "ru": "к [Concept('concept_political_strength', 'политической силе')] @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "country_academics_pol_str_mult_desc": {
+  "en": "Professionals",
+  "ru": "Увеличение или уменьшение [Concept('concept_political_strength', 'политической силы')] @academics! специалистов.",
+  "base": "academics_no_icon"
+ },
+ "country_academics_voting_power_add": {
+  "en": "Professionals",
+  "ru": "[concept_political_strength] от [Concept('concept_votes', 'голосов')] @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "country_academics_voting_power_add_desc": {
+  "en": "Professionals",
+  "ru": "Увеличение или уменьшение [Concept('concept_political_strength', 'политической силы')] от [Concept('concept_votes', 'голосов')] @academics! специалистов на выборах.",
+  "base": "academics_no_icon"
  },
  "country_institution_cost_institution_home_affairs_mult": {
   "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
@@ -556,8 +668,8 @@
   "ru": "Исследования набирают ход: растёт потенциал инноваций, а инженеры обретают политический вес."
  },
  "principle_advanced_research_3_desc": {
-  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
-  "ru": "Целенаправленные исследования ускоряются во всех ветвях технологий, а учёные заметно повышают своё политическое влияние."
+  "en": "Directed research accelerates across all tech trees, with professionals gaining visible political influence.",
+  "ru": "Целенаправленные исследования ускоряются во всех ветвях технологий, а специалисты заметно повышают своё политическое влияние."
  },
  "radios": {
   "en": "Wireless Telecommunication Gear",
@@ -586,6 +698,46 @@
  "setting_free_construction_scaled_player_exemption_desc": {
   "en": "Does nothing in Timeline Extended, which removes the base [concept_construction] this rule scales. Base construction comes from the $rule_free_market_construction_rule$ rule instead: a flat 10 a week with it disabled. With it enabled, construction is bought on the market.",
   "ru": "Не действует в Timeline Extended, который убирает базовое [concept_construction|l], масштабируемое этим правилом. Вместо этого базовое строительство задаёт правило «$rule_free_market_construction_rule$»: при его отключении — фиксированные 10 в неделю. При включённом правиле строительство закупается на рынке."
+ },
+ "state_academics_dependent_wage_mult": {
+  "en": "Professionals",
+  "ru": "к ежегодному доходу от иждивенцев @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "state_academics_dependent_wage_mult_desc": {
+  "en": "Professionals",
+  "ru": "Увеличение или уменьшение дохода от иждивенцев @academics! специалистов.",
+  "base": "academics_no_icon"
+ },
+ "state_academics_investment_pool_contribution_add": {
+  "en": "Professionals",
+  "ru": "к [Concept('concept_investment_pool', 'инвестиционному пулу')] от @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "state_academics_investment_pool_contribution_add_desc": {
+  "en": "Professionals",
+  "ru": "Часть доходов, которую @academics! специалисты будут инвестировать.",
+  "base": "academics_no_icon"
+ },
+ "state_academics_investment_pool_efficiency_mult": {
+  "en": "Professionals",
+  "ru": "Эффективность вклада @academics! специалистов в [Concept('concept_investment_pool', 'инвестиционный пул')]",
+  "base": "academics_no_icon"
+ },
+ "state_academics_investment_pool_efficiency_mult_desc": {
+  "en": "Professionals",
+  "ru": "Увеличение или уменьшение роли доходов @academics! специалистов в [Concept('concept_investment_pool', 'инвестиционном пуле')]",
+  "base": "academics_no_icon"
+ },
+ "state_academics_mortality_mult": {
+  "en": "Professionals",
+  "ru": "к [Concept('concept_pop_growth', 'смертности')] среди @academics! специалистов",
+  "base": "academics_no_icon"
+ },
+ "state_academics_mortality_mult_desc": {
+  "en": "Professionals",
+  "ru": "Повышение или снижение [Concept('concept_pop_growth', 'смертности')] @academics! специалистов.",
+  "base": "academics_no_icon"
  },
  "state_building_construction_sector_max_level_add_desc": {
   "en": "Each point lets a [concept_state] house #v 1,000#! more people before [concept_migration_crowding] cuts its [concept_migration_pull], however little [concept_arable_land] it has. The state's $state_migration_crowding_density_mult$ multiplies these people as it does its land.",

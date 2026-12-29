@@ -1,27 +1,27 @@
 {
  "te_jmap_pick_class_academics_count": {
-  "en": "Academics",
-  "ko": "학자"
+  "en": "Professionals",
+  "ko": "전문직"
  },
  "te_jmap_pick_class_academics_count_colors": {
   "en": "$te_jmap_color_text_own$ From pale pink at the low end to wine at the high. A state with none is pale.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 분홍색, 높은 쪽은 포도주색입니다. 한 명도 없는 주는 옅게 표시됩니다."
  },
  "te_jmap_pick_class_academics_count_desc": {
-  "en": "Color each state by its Academics, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
-  "ko": "각 주를 학자 수(명)에 따라 색칠합니다. 대학과 식자율 높은 도시 인구가 학자를 끌어들입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]"
+  "en": "Color each state by its Professionals, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
+  "ko": "각 주를 전문직 수(명)에 따라 색칠합니다. 대학과 식자율 높은 도시 인구가 전문직을 끌어들입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인구 비율에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]"
  },
  "te_jmap_pick_class_academics_share": {
-  "en": "Academics",
-  "ko": "학자"
+  "en": "Professionals",
+  "ko": "전문직"
  },
  "te_jmap_pick_class_academics_share_colors": {
   "en": "$te_jmap_color_text_own$ From pale pink at the low end to wine at the high.",
   "ko": "$te_jmap_color_text_own$ 낮은 쪽은 옅은 분홍색, 높은 쪽은 포도주색입니다."
  },
  "te_jmap_pick_class_academics_share_desc": {
-  "en": "Color each state by its Academics as a share of its people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]",
-  "ko": "각 주를 인구 중 학자의 비율에 따라 색칠합니다. 대학과 식자율 높은 도시 인구가 학자를 끌어들입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인원수에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]"
+  "en": "Color each state by its Professionals as a share of its people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]",
+  "ko": "각 주를 인구 중 전문직의 비율에 따라 색칠합니다. 대학과 식자율 높은 도시 인구가 전문직을 끌어들입니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인원수에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_pick_class_aristocrats_count": {
   "en": "Aristocrats",
@@ -384,12 +384,12 @@
   "ko": "각 주를 인구 중 우주민의 비율에 따라 색칠합니다. 우주군 기지만이 함대의 승무원이자 해병으로 싸울 우주민을 고용하므로, 우주민이 있는 주는 거의 없습니다. 매년 한 번 집계합니다. 지도 설정의 계급 행에서는 대신 인원수에 따라 색칠합니다.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_lo')|%1]#!에서 #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_hi')|%1]#!까지. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_share_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_tt_class_academics": {
-  "en": "#b [THIS.GetState.GetName]#!\\nAcademics: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! of its people",
-  "ko": "#b [THIS.GetState.GetName]#!\\n학자: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, 주 인구의 #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#!"
+  "en": "#b [THIS.GetState.GetName]#!\\nProfessionals: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! of its people",
+  "ko": "#b [THIS.GetState.GetName]#!\\n전문직: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, 주 인구의 #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#!"
  },
  "te_jmap_tt_class_academics_none": {
-  "en": "#b [THIS.GetState.GetName]#!\\nNo Academics.",
-  "ko": "#b [THIS.GetState.GetName]#!\\n학자 없음."
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Professionals.",
+  "ko": "#b [THIS.GetState.GetName]#!\\n전문직 없음."
  },
  "te_jmap_tt_class_aristocrats": {
   "en": "#b [THIS.GetState.GetName]#!\\nAristocrats: #v [THIS.GetState.MakeScope.Var('te_dg_cls_aristocrats').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_aristocrats')|%1]#! of its people",

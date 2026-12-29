@@ -11,7 +11,7 @@ colors = {
 	# Shopkeepers: pale mint to emerald.
 	te_jmap_class_shopkeepers_low = hsv360 { 148 10 94 }
 	te_jmap_class_shopkeepers_high = hsv360 { 148 72 40 }
-	# Academics: pale pink to wine.
+	# Professionals: pale pink to wine.
 	te_jmap_class_academics_low = hsv360 { 338 10 94 }
 	te_jmap_class_academics_high = hsv360 { 338 70 45 }
 	# Clergymen: cream to gold.

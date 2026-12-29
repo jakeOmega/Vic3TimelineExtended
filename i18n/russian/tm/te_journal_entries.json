@@ -2156,8 +2156,8 @@
   "ru": "Минимальная защита частной жизни есть, но государство слежки растёт. Далее: принять закон $law_strong_privacy_rights$."
  },
  "je_digital_rights_status_moderate": {
-  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no academics radicalize. Next: enact $law_strong_privacy_rights$.",
-  "ru": "Действуют законы об умеренной защите данных: если время выйдет при них, застой сокращается вдвое, и академики не радикализуются. Далее: принять закон $law_strong_privacy_rights$."
+  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no professionals radicalize. Next: enact $law_strong_privacy_rights$.",
+  "ru": "Действуют законы об умеренной защите данных: если время выйдет при них, застой сокращается вдвое, и специалисты не радикализуются. Далее: принять закон $law_strong_privacy_rights$."
  },
  "je_digital_rights_status_needs_liberties": {
   "en": "Next: enact $law_guaranteed_liberties$. $law_strong_privacy_rights$ can only be enacted under it.",

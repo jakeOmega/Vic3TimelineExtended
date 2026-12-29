@@ -2236,8 +2236,8 @@
   "es": "Existen protecciones mínimas de la privacidad, pero el Estado de vigilancia crece. Siguiente paso: promulgar $law_strong_privacy_rights$."
  },
  "je_digital_rights_status_moderate": {
-  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no academics radicalize. Next: enact $law_strong_privacy_rights$.",
-  "es": "Hay leyes moderadas de privacidad de datos: si el tiempo se agota con ellas, el estancamiento se reduce a la mitad y no se radicalizan los académicos. Siguiente paso: promulgar $law_strong_privacy_rights$."
+  "en": "Moderate data privacy laws are in place: if time runs out under them, the stagnation is halved and no professionals radicalize. Next: enact $law_strong_privacy_rights$.",
+  "es": "Hay leyes moderadas de privacidad de datos: si el tiempo se agota con ellas, el estancamiento se reduce a la mitad y no se radicalizan los profesionales. Siguiente paso: promulgar $law_strong_privacy_rights$."
  },
  "je_digital_rights_status_needs_liberties": {
   "en": "Next: enact $law_guaranteed_liberties$. $law_strong_privacy_rights$ can only be enacted under it.",
