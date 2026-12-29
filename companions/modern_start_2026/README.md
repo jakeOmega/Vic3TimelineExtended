@@ -1,7 +1,9 @@
-# 2026 start (companion mod): phase 2, a rough world
+# The 2026 start (companion mod): alpha
 
-A separate mod, switched on in the playset **after** Vic3TimelineExtended. It opens the campaign on January 1, 2026. This is
-a skeleton to load and test, not yet a start to play: technology is a first draft and the economy has not been tuned in the game.
+A separate mod, switched on in the playset **after** Vic3TimelineExtended. It opens the campaign on January 1, 2026. It is an alpha:
+playable and tested over the first year, not polished yet. [docs/player_guide.md](docs/player_guide.md) is for players, with what is
+still rough, and [docs/workshop_description.md](docs/workshop_description.md) is the draft of its Workshop page. This file is for
+whoever works on it.
 
 What is in it:
 

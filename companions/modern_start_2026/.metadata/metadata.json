@@ -1,9 +1,9 @@
 {
-	"name": "Vic3TimelineExtended - 2026 Start (test)",
+	"name": "Vic3TimelineExtended - 2026 Start",
 	"id": "",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"supported_game_version": "1.15.3",
-	"short_description": "Start on January 1, 2026. Early test build. Load after Vic3TimelineExtended.",
+	"short_description": "Start on January 1, 2026. Alpha, not polished yet. Load after Vic3TimelineExtended.",
 	"tags": [
 		"Historical"
 	],

@@ -1,0 +1,123 @@
+# Playing the 2026 start
+
+The 2026 start is a companion to Vic3TimelineExtended. It opens a campaign on January 1, 2026 instead of 1836, and the game still
+runs to 2136. The borders, governments, laws, technology, people, industry, leaders, parties, armed forces and treaties are those of
+that day, as closely as the game allows.
+
+**This is an alpha and not polished yet.** The world holds together in test games of a year or so. Longer play has hardly been
+tested, the balance is still moving, and an update may change the start a good deal. [What is still rough](#what-is-still-rough)
+lists what we know about.
+
+The setup follows the real world and the play is free. A few events pick up quarrels that were under way that day. After that the
+main mod's own systems carry the game, and the [main guide](../../../docs/player_guide/README.md) explains them.
+
+## Switching it on
+
+You need Victoria 3 version 1.15 and both mods: Vic3TimelineExtended and the 2026 start. The two are made to match, so use a copy of
+the main mod that came with or after your copy of the 2026 start. Version 1.8.0 of the main mod is too old.
+
+1. In the launcher, add both mods to one playset and enable them. The 2026 start is listed as Vic3TimelineExtended - 2026 Start.
+2. Put the 2026 start **after** Vic3TimelineExtended in the load order. The main guide tells you to load Vic3TimelineExtended last.
+   With this start, it comes second to last.
+3. Leave the 1946 start off. Only one start can be on at a time.
+4. Start a new campaign. The date on the setup screen is January 1, 2026. If it says 1836, the load order is wrong or the 2026 start
+   isn't enabled.
+
+Don't add the 2026 start to a campaign already under way, or remove it from one. In multiplayer, every player needs the same version of
+both mods. To go back to 1836, disable the 2026 start and leave the main mod on.
+
+The main mod's [game rules](../../../docs/player_guide/01-introduction.md#game-rules) work here too, and a system you switch off doesn't
+get its 2026 setup. International Organizations are the exception: this start always runs them. The euro needs the expansion that adds
+power blocs, Sphere of Influence. Without it the European Union shares a market and no currency.
+
+All text is in English for now, whatever language you play in.
+
+## Whom to play
+
+Fifteen countries open with a briefing of their own, a window that says where the country stands and what the game sets up for it:
+the United States, China, India, Russia, Ukraine, Germany, France, Britain, Japan, South Korea, Taiwan, Brazil, Iran, Israel and
+Nigeria. Every other country gets a general one.
+
+Twenty-five countries have today's parties under their own names: those fifteen, and Australia, Canada, Indonesia, Ireland, Mexico,
+New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps its party until 2036 and chooses for itself afterward.
+
+## What is different
+
+### The map
+
+The map has 202 countries and shows who controlled the land on January 1, 2026, not who has the better title to it. The other side
+gets a claim. A government that few others recognize is a country if it ran at least a whole province on its own, so Taiwan, for
+example, is one. This says nothing about who is right. A claim covers a whole state region in the game, so a few reach land that
+nobody disputes.
+
+### The wars
+
+Two wars are being fought as the campaign opens: Russia against Ukraine, and Sudan's government against the Rapid Support Forces.
+Their armies start at the front. For the first two years both sides hold their ground better than usual and an AI at war there doesn't
+lose heart, so neither war should be over in months. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
+about two years of holding the land to be enforced instead of 20 weeks.
+
+### Blocs, organizations and treaties
+
+- **The European Union** is a power bloc of 27 members led by Germany, its largest economy. Its treaties hold it together for twenty
+  years. The euro members adopt the shared currency in February 2026.
+- **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/systems/mod_systems/organizations.md),
+  so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
+- **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
+  and Thailand.
+- **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. For five years the AI leaves them alone. You may end yours.
+- **The United Nations** opens with its members, five permanent seats and the conventions in force.
+
+### Nuclear weapons
+
+Nine countries open with their arsenals. Until 2036 the AI keeps them, never strikes first, and no other AI country builds a bomb.
+None of that binds a player.
+
+### Money, climate and space
+
+- Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
+- Venezuela, Iran and both sides in Sudan open with prices rising by more than half in a year. The hyperinflation crisis holds off for a
+  year, so use the time.
+- The world opens 1.4 °C warmer, and countries are used to a little less than that. Farms feel it most.
+- The space race opens with what each country has done, America's Moon landing of 1969 among it. Going back to the Moon is still ahead.
+
+### What the AI may not do
+
+| Limit on the AI | Until |
+|---|---|
+| Found a union such as Bharat, or free a whole empire at once | 2046 |
+| Found a regional union such as the Atlantic Union, a new power bloc, or a unified market | 2036 |
+| Strike first with nuclear weapons, or become a new nuclear power | 2036 |
+
+You may do any of these when the main mod's own conditions are met.
+
+## The events
+
+Six stories run on from January 2026. Each opens only if its countries still exist, are independent and aren't at war with each other.
+None names a living person, and none says what must happen.
+
+| Story | Opens |
+|---|---|
+| Southern Yemen: does the government march? | January 2026 |
+| A crew around the Moon, and who lands next | April 2026 |
+| Venezuela's claim on Guyana, before the World Court | May 2026 |
+| Ethiopia's dam on the Nile | June 2026 |
+| A treaty for Armenia and Azerbaijan | July 2026 |
+| Bougainville's independence | December 2026 |
+
+Leaders, commanders, scientists and artists who were alive that day are in the game by one rule for every country. They are there for
+what they do in the game's systems. No event puts words in their mouths.
+
+## What is still rough
+
+- **The economy grows too fast.** In our longest test game the world's output rose about 8% in the first year, where 3 to 6% is the aim. Of the
+  large economies, the United States and Germany grow fastest.
+- **Some goods are short**, above all rare earths and other tech metals, lead and sulfur, so their prices open high.
+- **China burns too little coal**, so its share of the world's emissions is too low, about a fifth instead of nearly a third.
+- **Natural gas isn't a good.** Gas plants burn coal in a cleaner way of their own.
+- **The first weeks are busy.** Governments, markets and prices need a month or two to settle. Give the world until March before you
+  judge it.
+- **Hardly anyone has played it past April 2027**, the end of our longest test game. Expect surprises.
+- **English only**, and most countries outside the fifteen have no events of their own.
+
+If something looks wrong, say which country and which month, and whether you had other mods on. That is usually enough for us to find it.
