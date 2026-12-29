@@ -1627,7 +1627,7 @@ je_te_map_room = {
 			value = "te_jmap_none"
 		}
 		# 94. Regional Blocs (Private Actors Phase 2, slice a; te_rb_effects.txt): each state in its bloc's color, 1 to
-		# 12 (te_rb_col, the refresh's greedy coloring: bordering blocs differ, here or across a border); the anchor
+		# 12 (te_rb_col, te_rb_color: a country's blocs all differ, and bordering ones across a border); the anchor
 		# stripes white (map_color_second). Every other state, and every country without blocs, te_jmap_none. Reads
 		# only the state's stored fields (plan Review Focus 5).
 		else_if = {

@@ -935,13 +935,20 @@ computed it:
   so the marks go when the entry stops refreshing them) and counts `colonial_empire_colony_count` from the marks: one
   colony test per state, as before.
 - Power Grids: `te_grid_map_color_effect` (`power_grid_effects.txt`, last in `te_grid_balance_region_effect`, after the
-  record) colors each grid as the monthly run balances it, a greedy coloring: the hub's color from last month unless a
-  state bordering a member, on another grid, holds it (`te_grid_map_color_taken`), else the first of the twelve none
-  does; every member stores it as `te_grid_map_color`, which `te_grid_idle_station_effect` and
+  record) colors each grid as the monthly run balances it: the hub's color from last month unless a
+  state bordering a member, on another grid, holds it (`te_grid_map_color_taken`), else the next of the twelve none
+  does, tried in turn from the global `te_grid_color_next`, which moves past each color given (until 2026-12-29 every
+  search began at 1, so most grids shared three or four colors); a save from before is spread once
+  (`te_grid_colors_dealt`); every member stores it as `te_grid_map_color`, which `te_grid_idle_station_effect` and
   `te_grid_clear_state_effect` remove. A grid keeps its color while its hub does; one whose hub moves takes the new
   hub's last color, usually the same grid's. A neighbour not yet balanced this run is read at last month's color, and
   grids joined only by cable aren't neighbours. Twelve colors run out only around a grid with twelve differently
   colored neighbours, which then keeps its own.
+- Regional Blocs: `te_rb_color` (`te_rb_effects.txt`), at each country's yearly refresh, deals the same way from
+  `te_rb_col_next`, and a bloc also never shares a color with another of its country, wherever they lie
+  (`te_rb_col_taken`; five blocs at most, so twelve are plenty). `te_rb_col_dealt` on the bloc marks one colored so.
+  Both maps have the same twelve colors, picked for their distance from one another, in ordinary sight and in
+  red-green color blindness, and ordered so numbers one or two apart look least alike (`TwelveColorsTest`).
 
 ## The Census's Newer Maps
 

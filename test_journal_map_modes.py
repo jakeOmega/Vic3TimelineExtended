@@ -25,7 +25,10 @@ number no branch reads all fail silently on the map. So this holds the pieces to
 - Nuclear Reach (selector 90): the viewer's reach by the cheapest leg, its bombers' from the deterrent's own builder
   into the map's list, rebuilt whenever the viewer is noted while it is the pick, and nothing private read.
 """
+import colorsys
 import functools
+import itertools
+import math
 import os
 import re
 import subprocess
@@ -747,7 +750,9 @@ class PowerGridMapTest(unittest.TestCase):
     def test_the_color_is_one_of_the_twelve_and_avoids_neighbours(self):
         body = block(code(self.GRID_EFFECTS), "te_grid_map_color_effect")
         self.assertIn("te_grid_map_color_taken = yes", body)
-        self.assertIn("local_var:te_grid_color <= 12", body)
+        self.assertIn("local_var:te_grid_color_tries < 12", body)
+        self.assertIn("value = global_var:te_grid_color_next", body)
+        self.assertIn("change_global_variable = { name = te_grid_color_next add = 1 }", body)
         self.assertIn("set_variable = { name = te_grid_map_color value = local_var:te_grid_color }", body)
         taken = block(code(self.GRID_TRIGGERS), "te_grid_map_color_taken")
         self.assertIn("any_neighbouring_state", taken)
@@ -765,6 +770,45 @@ class PowerGridMapTest(unittest.TestCase):
         for n in range(1, 13):
             self.assertRegex(colors, r"te_jmap_grid_color = \{ COLOR = " + str(n) + r" \}\s*\}\s*value = \"te_jmap_grid_"
                              + str(n) + '"')
+
+
+class TwelveColorsTest(unittest.TestCase):
+    """Power Grids' and Regional Blocs' twelve colors stay apart, for red-green colorblind viewers too. Until
+    2026-12-29 the closest pair was 21 apart (CIE76), and a red and a brown 7 apart in deuteranopia."""
+
+    # Machado et al. 2009, severity 1, on linear RGB.
+    SIGHTS = {
+        "ordinary": ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+        "deuteranopia": ((.367322, .860646, -.227968), (.280085, .672501, .047413), (-.011820, .042940, .968881)),
+        "protanopia": ((.152286, 1.052583, -.204868), (.114503, .786281, .099216), (-.003882, -.048116, 1.051998)),
+    }
+    XYZ = ((.4124, .3576, .1805), (.2126, .7152, .0722), (.0193, .1192, .9505))
+
+    @staticmethod
+    def _times(matrix, vector):
+        return [sum(a * b for a, b in zip(row, vector)) for row in matrix]
+
+    def _lab(self, hsv, sight):
+        rgb = colorsys.hsv_to_rgb(hsv[0] / 360, hsv[1] / 100, hsv[2] / 100)
+        linear = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in rgb]
+        seen = [min(1, max(0, c)) for c in self._times(self.SIGHTS[sight], linear)]
+        x, y, z = (v / w for v, w in zip(self._times(self.XYZ, seen), (.9505, 1, 1.089)))
+        x, y, z = (v ** (1 / 3) if v > .008856 else 7.787 * v + 16 / 116 for v in (x, y, z))
+        return 116 * y - 16, 500 * (x - y), 200 * (y - z)
+
+    def _colors(self, kind):
+        colors = code("common/named_colors/te_journal_map_colors.txt")
+        return [tuple(map(int, re.search(rf"te_jmap_{kind}_{n} = hsv360 {{ (\d+) (\d+) (\d+) }}", colors).groups()))
+                for n in range(1, 13)]
+
+    def test_both_maps_have_the_same_twelve(self):
+        self.assertEqual(self._colors("grid"), self._colors("rb"))
+
+    def test_no_two_look_alike(self):
+        for sight, least in (("ordinary", 38), ("deuteranopia", 20), ("protanopia", 20)):
+            labs = [self._lab(c, sight) for c in self._colors("grid")]
+            for (i, a), (j, b) in itertools.combinations(enumerate(labs, 1), 2):
+                self.assertGreater(math.dist(a, b), least, f"colors {i} and {j}, {sight}")
 
 
 class _RoomBranches:
