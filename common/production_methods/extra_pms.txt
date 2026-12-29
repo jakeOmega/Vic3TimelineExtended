@@ -16740,6 +16740,7 @@ REPLACE:pm_diesel_trains_principle_transport_3 = {
 
 pm_centralized_traffic_control = {
 	texture = "gfx/interface/icons/production_method_icons/pm_centralized_traffic_control.dds"
+	replacement_if_valid = pm_centralized_traffic_control_principle_transport_3
 
 	unlocking_technologies = {
 		modern_management_techniques
@@ -16784,6 +16785,7 @@ pm_centralized_traffic_control = {
 
 pm_containerized_cargo = {
 	texture = "gfx/interface/icons/production_method_icons/pm_containerized_cargo.dds"
+	replacement_if_valid = pm_containerized_cargo_principle_transport_3
 
 	unlocking_technologies = {
 		containerization
@@ -16830,6 +16832,7 @@ pm_containerized_cargo = {
 
 pm_automated_loading_and_unloading = {
 	texture = "gfx/interface/icons/production_method_icons/pm_automated_loading_and_unloading.dds"
+	replacement_if_valid = pm_automated_loading_and_unloading_principle_transport_3
 
 	unlocking_technologies = {
 		computer_networks
@@ -16875,6 +16878,7 @@ pm_automated_loading_and_unloading = {
 
 pm_autonomous_trains = {
 	texture = "gfx/interface/icons/production_method_icons/pm_autonomous_trains.dds"
+	replacement_if_valid = pm_autonomous_trains_principle_transport_3
 
 	unlocking_technologies = {
 		autonomous_vehicles
@@ -16929,6 +16933,7 @@ pm_autonomous_trains = {
 # (pm_maintenance_graded_standard/_heavy); code 8 in te_state_railway_train_code.
 pm_vactrain_freight = {
 	texture = "gfx/interface/icons/production_method_icons/pm_vactrain_freight.dds"
+	replacement_if_valid = pm_vactrain_freight_principle_transport_3
 
 	unlocking_technologies = {
 		vactrains
@@ -16968,6 +16973,279 @@ pm_vactrain_freight = {
 	state_modifiers = {
 		level_scaled = {
 			state_infrastructure_add = 60
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+# Transport principle tier 3 variants of the five freight methods above (owner, 2026-12-29).
+# Without them the principle's railway bonus ended at Diesel: a Joint Diesel railway gained
+# no infrastructure and 5% more transportation from Centralized Traffic Control. The first
+# three move as Diesel's variant does (output x1.25, infrastructure +15, pollution +5,
+# engines x1.2, oil 8 to 11, other inputs about x1.2); Autonomous Trains and Vactrain
+# Freight, whose output is already large, take x1.2 on output and inputs, and +15
+# infrastructure. Employment is the base method's. Unlocks, and tiers 4/5, as in the
+# comment above pm_steam_trains_principle_transport_3. One step of replacement_if_valid
+# each: a variant must not have one of its own. Codes 14-18 in te_state_railway_train_code.
+pm_centralized_traffic_control_principle_transport_3 = {
+	texture = "gfx/interface/icons/production_method_icons/pm_centralized_traffic_control.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_principles = {
+		principle_transport_3
+		principle_transport_4
+		principle_transport_5
+	}
+
+	unlocking_technologies = {
+		modern_management_techniques
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_engines_add = 6                          # Price:   60, Total cost:   360.0 (30.00%)
+			goods_input_oil_add = 11                             # Price:   40, Total cost:   440.0 (36.67%)
+			goods_input_radios_add = 5                           # Price:   80, Total cost:   400.0 (33.33%)
+			# Output goods
+			goods_output_transportation_add = 83                 # Price:   30, Total cost:  2490.0 (100.00%)
+			# Total input cost: 1200.0
+			# Total output cost: 2490.0
+			# Profit: 1290.0
+			# Profit margin: 107.50%
+			# Zero profit price multiplier: 0.48
+			# Employment: 500
+			# Wage breakeven: 2.58
+		}
+		level_scaled = {
+			building_employment_laborers_add = 200
+			building_employment_machinists_add = 200
+			building_employment_engineers_add = 50
+			building_employment_clerks_add = 50
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 31.50 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 11.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_greenhouse_gas_emissions_add = 1.91 # AUTO-GENERATED: industrial emissions
+			state_pollution_generation_add = 20
+		}
+		level_scaled = {
+			state_infrastructure_add = 70
+		}
+	}
+}
+
+pm_containerized_cargo_principle_transport_3 = {
+	texture = "gfx/interface/icons/production_method_icons/pm_containerized_cargo.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_principles = {
+		principle_transport_3
+		principle_transport_4
+		principle_transport_5
+	}
+
+	unlocking_technologies = {
+		containerization
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_engines_add = 6                          # Price:   60, Total cost:   360.0 (21.43%)
+			goods_input_oil_add = 11                             # Price:   40, Total cost:   440.0 (26.19%)
+			goods_input_electronic_components_add = 6            # Price:   80, Total cost:   480.0 (28.57%)
+			goods_input_radios_add = 5                           # Price:   80, Total cost:   400.0 (23.81%)
+			# Output goods
+			goods_output_transportation_add = 114.5              # Price:   30, Total cost:  3435.0 (100.00%)
+			# Total input cost: 1680.0
+			# Total output cost: 3435.0
+			# Profit: 1755.0
+			# Profit margin: 104.46%
+			# Zero profit price multiplier: 0.49
+			# Employment: 250
+			# Wage breakeven: 7.02
+		}
+		level_scaled = {
+			building_employment_laborers_add = 50
+			building_employment_machinists_add = 100
+			building_employment_engineers_add = 50
+			building_employment_clerks_add = 50
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 18.75 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 26.25 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_greenhouse_gas_emissions_add = 1.91 # AUTO-GENERATED: industrial emissions
+			state_pollution_generation_add = 20
+		}
+		level_scaled = {
+			state_infrastructure_add = 70
+		}
+	}
+}
+
+pm_automated_loading_and_unloading_principle_transport_3 = {
+	texture = "gfx/interface/icons/production_method_icons/pm_automated_loading_and_unloading.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_principles = {
+		principle_transport_3
+		principle_transport_4
+		principle_transport_5
+	}
+
+	unlocking_technologies = {
+		computer_networks
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_engines_add = 6                          # Price:   60, Total cost:   360.0 (16.51%)
+			goods_input_oil_add = 11                             # Price:   40, Total cost:   440.0 (20.18%)
+			goods_input_electronic_components_add = 6            # Price:   80, Total cost:   480.0 (22.02%)
+			goods_input_radios_add = 5                           # Price:   80, Total cost:   400.0 (18.35%)
+			goods_input_digital_assets_add = 5                   # Price:  100, Total cost:   500.0 (22.94%)
+			# Output goods
+			goods_output_transportation_add = 135.5              # Price:   30, Total cost:  4065.0 (100.00%)
+			# Total input cost: 2180.0
+			# Total output cost: 4065.0
+			# Profit: 1885.0
+			# Profit margin: 86.47%
+			# Zero profit price multiplier: 0.54
+			# Employment: 100
+			# Wage breakeven: 18.85
+		}
+		level_scaled = {
+			building_employment_machinists_add = 50
+			building_employment_engineers_add = 25
+			building_employment_clerks_add = 25
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 15.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_skill_need_clerks_add = 15.00 # AUTO-GENERATED: skill levels (gen_skill_levels.py)
+			state_greenhouse_gas_emissions_add = 1.91 # AUTO-GENERATED: industrial emissions
+			state_pollution_generation_add = 20
+		}
+		level_scaled = {
+			state_infrastructure_add = 70
+		}
+	}
+}
+
+pm_autonomous_trains_principle_transport_3 = {
+	texture = "gfx/interface/icons/production_method_icons/pm_autonomous_trains.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_principles = {
+		principle_transport_3
+		principle_transport_4
+		principle_transport_5
+	}
+
+	unlocking_technologies = {
+		autonomous_vehicles
+	}
+
+	disallowing_laws = { law_human_labor_quotas }	# Human Labor Quotas withdraws robotic and AI-managed methods (te_automation_policy_triggers.txt)
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_engines_add = 6                          # Price:   60, Total cost:   360.0 (9.28%)
+			goods_input_oil_add = 10                             # Price:   40, Total cost:   400.0 (10.31%)
+			goods_input_electronic_components_add = 12           # Price:   80, Total cost:   960.0 (24.74%)
+			goods_input_radios_add = 12                          # Price:   80, Total cost:   960.0 (24.74%)
+			goods_input_digital_assets_add = 12                  # Price:  100, Total cost:  1200.0 (30.93%)
+			# Output goods
+			goods_output_transportation_add = 160                # Price:   30, Total cost:  4800.0 (100.00%)
+			# Total input cost: 3880.0
+			# Total output cost: 4800.0
+			# Profit: 920.0
+			# Profit margin: 23.71%
+			# Zero profit price multiplier: 0.81
+			# Employment: 0
+			# Wage breakeven: 0.00
+		}
+		# Flat crew (as pm_ai_managed_fab, #993; owner, 2026-11-13): a fixed crew
+		# runs the building at any size, where this method hired 10 clerks a level.
+		unscaled = {
+			building_employment_clerks_add = 1000
+			# +500%, as pm_grid_transfer_base: the crew takes these jobs over
+			# others, and an employed pop's job satisfaction grows with it.
+			building_job_attractiveness_mult = 5
+			building_robotic_or_ai_managed_bool = yes
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74 # AUTO-GENERATED: industrial emissions
+		}
+		level_scaled = {
+			state_infrastructure_add = 70
+		}
+	}
+}
+
+pm_vactrain_freight_principle_transport_3 = {
+	texture = "gfx/interface/icons/production_method_icons/pm_vactrain_freight.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_principles = {
+		principle_transport_3
+		principle_transport_4
+		principle_transport_5
+	}
+
+	unlocking_technologies = {
+		vactrains
+	}
+
+	disallowing_laws = { law_human_labor_quotas }	# Human Labor Quotas withdraws robotic and AI-managed methods (te_automation_policy_triggers.txt)
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_electricity_add = 60                     # Price:   30, Total cost:  1800.0 (40.54%)
+			goods_input_electronic_components_add = 12           # Price:   80, Total cost:   960.0 (21.62%)
+			goods_input_tech_metals_add = 6                      # Price:   80, Total cost:   480.0 (10.81%)
+			goods_input_digital_assets_add = 12                  # Price:  100, Total cost:  1200.0 (27.03%)
+			# Output goods
+			goods_output_transportation_add = 204                # Price:   30, Total cost:  6120.0 (100.00%)
+			# Total input cost: 4440.0
+			# Total output cost: 6120.0
+			# Profit: 1680.0
+			# Profit margin: 37.84%
+			# Zero profit price multiplier: 0.73
+			# Employment: 0
+			# Wage breakeven: 0.00
+		}
+		# Flat crew (as pm_ai_managed_fab, #993; owner, 2026-11-13): a fixed crew
+		# runs the building at any size, where this method hired 10 engineers a
+		# level.
+		unscaled = {
+			building_employment_engineers_add = 1000
+			# +500%, as pm_grid_transfer_base: the crew takes these jobs over
+			# others, and an employed pop's job satisfaction grows with it.
+			building_job_attractiveness_mult = 5
+			building_robotic_or_ai_managed_bool = yes
+		}
+	}
+
+	state_modifiers = {
+		level_scaled = {
+			state_infrastructure_add = 75
 		}
 	}
 
@@ -24150,6 +24428,7 @@ pm_maintenance_graded_standard = {
 		pm_diesel_trains
 		pm_diesel_trains_principle_transport_3
 		pm_centralized_traffic_control
+		pm_centralized_traffic_control_principle_transport_3
 		pm_modern_port
 		pm_oil-fired_plant
 		pm_modern_coal-fired_plant
@@ -24169,9 +24448,13 @@ pm_maintenance_graded_heavy = {
 
 	unlocking_production_methods = {
 		pm_containerized_cargo
+		pm_containerized_cargo_principle_transport_3
 		pm_automated_loading_and_unloading
+		pm_automated_loading_and_unloading_principle_transport_3
 		pm_autonomous_trains
+		pm_autonomous_trains_principle_transport_3
 		pm_vactrain_freight
+		pm_vactrain_freight_principle_transport_3
 		pm_container_ports
 		pm_global_ports
 		pm_magnetic_drive_ports

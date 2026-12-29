@@ -80,6 +80,10 @@ RAILWAY_BASE_PMS = frozenset({
     "pm_containerized_cargo",
     "pm_automated_loading_and_unloading",
     "pm_autonomous_trains",
+    "pm_centralized_traffic_control_principle_transport_3",
+    "pm_containerized_cargo_principle_transport_3",
+    "pm_automated_loading_and_unloading_principle_transport_3",
+    "pm_autonomous_trains_principle_transport_3",
 })
 
 HIGHWAY_PMS = frozenset({

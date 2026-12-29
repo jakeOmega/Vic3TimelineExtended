@@ -23,7 +23,7 @@ def _pm(name, body):
 
 
 INFRASTRUCTURE_PMS = ctg.RAILWAY_BASE_PMS | {
-    "pm_vactrain_freight", "pm_bullet_trains", "pm_maglev_trains", "pm_vactrains",
+    "pm_vactrain_freight", "pm_vactrain_freight_principle_transport_3", "pm_bullet_trains", "pm_maglev_trains", "pm_vactrains",
     "pm_basic_port", "pm_industrial_port", "pm_modern_port",
     "pm_container_ports", "pm_global_ports", "pm_magnetic_drive_ports",
 }
@@ -135,6 +135,36 @@ class TestLiveFiles(unittest.TestCase):
                 state = _sub(self.blocks[name], "state_modifiers")
                 self.assertNotIn("state_infrastructure_add", _sub(state, "workforce_scaled"))
                 self.assertIn("state_infrastructure_add", _sub(state, "level_scaled"))
+
+    def test_every_railway_method_has_a_joint_variant(self):
+        # The Transportation Infrastructure principle's railway bonus ended at Diesel until 2026-12-29.
+        groups = (ROOT / "common/production_method_groups/extra_pm_groups.txt").read_text(encoding="utf-8-sig")
+        listed = _sub(groups[groups.index("INJECT:pmg_base_building_railway"):], "production_methods").split()
+        later = [m for m in listed if not m.endswith("_principle_transport_3")]
+        self.assertIn("pm_vactrain_freight", later)
+        codes_text = (ROOT / "common/script_values/te_construction_market_current_values.txt").read_text(encoding="utf-8-sig")
+        codes = {m: int(n) for m, n in re.findall(
+            r"has_active_production_method = (\S+) \}\s*add = (\d+)", codes_text)}
+        for base in ["pm_steam_trains", "pm_electric_trains", "pm_diesel_trains"] + later:
+            joint = base + "_principle_transport_3"
+            with self.subTest(pm=base):
+                a, b = self.blocks[base], self.blocks[joint]
+                self.assertIn(f"replacement_if_valid = {joint}\n", a)
+                self.assertNotIn("replacement_if_valid", b)
+                self.assertIn("is_hidden_when_unavailable = yes", b)
+                self.assertEqual(_sub(b, "unlocking_principles").split(),
+                                 [f"principle_transport_{n}" for n in (3, 4, 5)])
+                for key in ("unlocking_technologies", "disallowing_laws"):
+                    self.assertEqual(_sub(a, key).split(), _sub(b, key).split())
+                staff = r"building_employment_\w+_add = \d+"
+                self.assertEqual(re.findall(staff, a), re.findall(staff, b))
+                for key in ("goods_output_transportation_add", "state_infrastructure_add"):
+                    self.assertGreater(self._value(joint, key), self._value(base, key))
+                # the free swap is read off a difference of exactly 10
+                self.assertEqual(codes[joint] - codes[base], 10)
+        self.assertEqual(len(set(codes.values())), len(codes))
+        for joint in (m + "_principle_transport_3" for m in later):
+            self.assertIn(joint, listed)
 
     def test_converted_producers(self):
         for name in sorted(ctg.MM_OUTPUT_TO_TRANSPORTATION):
