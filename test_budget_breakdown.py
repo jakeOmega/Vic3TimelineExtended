@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 class BudgetHarness:
-    def __init__(self, *, levels=None, production=2800, usage=1400, administration=39000, civil=50000, total=70000, private_construction=0, charges=None, military_fields=None, military_buildings=(), space_program=0):
+    def __init__(self, *, levels=None, production=2800, usage=1400, administration=39000, civil=50000, total=70000, private_construction=0, charges=None, military_fields=None, military_buildings=(), space_program=0, air_bases=0):
         parser = ParadoxFileParser()
         self.values = {}
         for name in ("te_budget_values.txt", "te_budget_generated_values.txt"):
@@ -31,6 +31,7 @@ class BudgetHarness:
         self.building_definitions = json.loads((ROOT / "vanilla_parsed/common/buildings.json").read_text())
         # A mod building (common/buildings/extra_buildings.txt), not in vanilla's snapshot.
         self.building_definitions.setdefault("building_space_program", ["=", {"building_group": ["=", "bg_monuments"]}])
+        self.building_definitions.setdefault("building_air_base", ["=", {"building_group": ["=", "bg_government"]}])
         self.scopes = {"total": Decimal(total), "institution_usage": Decimal(usage), "private_construction": Decimal(private_construction)}
         for key, _, getters in gen.EXPENSE:
             self.scopes.update({f"{key}_{i}": Decimal(0) for i in range(len(getters))})
@@ -45,11 +46,14 @@ class BudgetHarness:
                           *((key, -Decimal(cost)) for key, cost in military_buildings)]
         if space_program:
             self.buildings.append(("building_space_program", -Decimal(space_program)))
+        if air_bases:
+            self.buildings.append(("building_air_base", -Decimal(air_bases)))
         # A state holds at most one building of a type; here each building
         # stands in a state of its own, which is what `b:<type>` reads.
         self.states = [{key: profit} for key, profit in self.buildings]
         self.scopes["administration_actual"] = self("administration_actual")
         self.scopes["space_program_actual"] = self("space_program_actual")
+        self.scopes["air_base_actual"] = self("air_base_actual")
         self.scopes["institution_levels"] = self("institution_levels")
         self.scopes["institution_pool"] = self("institution_pool")
         for branch in ("army", "navy"):
@@ -154,7 +158,7 @@ class BudgetAllocationTests(unittest.TestCase):
         # must guard it with `exists` and read 0, not an unset scope.
         h = BudgetHarness()
         h.scopes = {}
-        for name in ("administration_cost", "space_program_cost", "institution_pool"):
+        for name in ("administration_cost", "space_program_cost", "air_base_cost", "institution_pool"):
             with self.subTest(name=name):
                 self.assertEqual(h(name), 0)
 
@@ -252,6 +256,23 @@ class BudgetAllocationTests(unittest.TestCase):
         self.assertEqual(h("administration_cost"), 39000)
         self.assertEqual(h("space_program_cost"), 2000)
         self.assertEqual(h("expense_space"), 2000)
+        self.assertEqual(h("expense_civil"), 0)
+
+    def test_air_bases_move_from_civil_buildings_to_a_row_under_military(self):
+        """Owner, 2026-12-29. Civil getters cover administration 39000, a university 11000 and the bases 6000."""
+        h = BudgetHarness(civil=56000, total=56000, air_bases=6000)
+        self.assertEqual(h("expense_air_bases"), 6000)
+        self.assertEqual(h("expense_military"), 6000)
+        self.assertEqual(h("expense_military_adjustment"), 0)
+        self.assertEqual(h("expense_civil"), 11000)
+        self.assertEqual(h("expense_other"), 0)
+        self.assertIn("air_bases", [node.key for node, parents in gen.walk(gen.tree("expense"))
+                                    if parents and parents[-1].key == "military"])
+
+    def test_the_two_buildings_moved_never_take_more_than_civil_holds(self):
+        h = BudgetHarness(civil=41000, total=41000, space_program=1500, air_bases=6000)
+        self.assertEqual(h("space_program_cost"), 1500)
+        self.assertEqual(h("air_base_cost"), 500)
         self.assertEqual(h("expense_civil"), 0)
 
     def test_no_space_program_leaves_space_race_to_its_charges(self):

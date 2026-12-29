@@ -97,6 +97,39 @@ te_budget_space_program_cost = {
 	}
 }
 
+# Air Bases (te_air_base.txt) are government buildings too, shown under Military.
+te_budget_air_base_actual = {
+	value = 0
+	every_scope_state = {
+		limit = { exists = b:building_air_base }
+		b:building_air_base = {
+			add = { value = weekly_profit multiply = -1 min = 0 }
+		}
+	}
+}
+
+# Capped at what the civil pool holds after administration and the Space Program.
+te_budget_air_base_cost = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:air_base_actual
+			exists = scope:civil_0
+			exists = scope:civil_1
+			exists = scope:civil_2
+		}
+		value = scope:air_base_actual
+		max = {
+			value = scope:civil_0
+			add = scope:civil_1
+			add = scope:civil_2
+			subtract = te_budget_administration_cost
+			subtract = te_budget_space_program_cost
+			min = 0
+		}
+	}
+}
+
 te_budget_produced_bureaucracy = { value = produced_bureaucracy min = 0 }
 
 te_budget_institution_pool = {

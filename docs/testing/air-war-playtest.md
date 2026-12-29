@@ -11,6 +11,7 @@ Logged once a game to `debug.log`.
 |---|---|---|---|---|
 | `aw_base_goods` | a month after a country with new bases was told what they buy | an Air Base carries the extra aeroplanes of forming wings | the building doesn't read a script-added `goods_input_aeroplanes_mult` | bill wings by `add_treasury` from `te_aw_cost_week`, and drop the `te_aw_buys_*` modifiers |
 | `aw_ai_bases` | three years after an AI country first ordered an Air Base | half the AI countries that ordered one have one | the engine drops or never builds what script orders | give the levels with `create_building` and charge the treasury |
+| `aw_devastation` | a week after the first raid that should leave 2 points or more | the state is at least a point more devastated | `add_devastation` ignores a computed value | five literal steps, as `te_aw_kill_people` has |
 
 ## To look at
 
