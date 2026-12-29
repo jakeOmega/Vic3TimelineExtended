@@ -2406,6 +2406,20 @@ te_io_would_t = {
 	}
 }
 
+# What the figure means: the willing of a draft have been asked in turn, and stay out only below 0.
+te_io_row_at_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_rk var:te_io_rk = 1 }
+		localization_key = te_io_row_at_first
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_row_at
+	}
+}
+
 # The reasons in a row's hover, a line each where it isn't 0 (te_io_why). Those about countries
 # name the first and count the rest.
 te_io_why_rel_t = {
@@ -2566,6 +2580,18 @@ te_io_why_isolation_t = {
 	text = {
 		trigger = { has_variable = te_io_why_isolation }
 		localization_key = te_io_why_isolation
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_why_worst_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_io_why_worst has_variable = te_io_fw_worst }
+		localization_key = te_io_why_worst
 	}
 	text = {
 		trigger = { always = yes }

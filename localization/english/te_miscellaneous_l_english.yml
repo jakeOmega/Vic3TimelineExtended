@@ -13751,12 +13751,14 @@
  te_io_region_of_44:0 "East Asia"
  te_io_region_of_45:0 "Southeast Asia"
  te_io_region_of_5:0 "the Pacific"
+ te_io_row_at:0 "At $te_io_join_at_n$ it would join."
+ te_io_row_at_first:0 "It would join beside the others listed, unless this falls below 0."
  te_io_row_member_tt:0 "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\n[ScriptContainer.GetCustom('te_io_stay_why_t')][ScriptContainer.GetCustom('te_io_lean_parts_t')][ScriptContainer.GetCustom('te_io_would_t')]"  # REVIEWED 2026-12-28 (long_tooltip): the reasons behind a figure, a line only for each that is not 0, usually three to five of twenty
  te_io_row_name:0 "[ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]"
  te_io_row_odds_tt:0 "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\nA member has it as a rival, or is at war with it.[ScriptContainer.GetCustom('te_io_would_t')]"
  te_io_row_stay:0 "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  te_io_row_stay_why:0 "How much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.$te_io_why_all$"
- te_io_row_tt:0 "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]"  # REVIEWED 2026-12-28 (long_tooltip): the reasons behind a figure, a line only for each that is not 0, usually three to five of twenty
+ te_io_row_tt:0 "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. [ScriptContainer.GetCustom('te_io_row_at_t')]$te_io_why_all$[ScriptContainer.GetCustom('te_io_would_t')]"  # REVIEWED 2026-12-28 (long_tooltip): the reasons behind a figure, a line only for each that is not 0, usually three to five of twenty
  te_io_row_view:0 "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  te_io_row_view_member:0 "[ScriptContainer.GetCustom('te_io_stay_t')]"
  te_io_row_vote:0 "[ScriptContainer.GetCustom('te_io_vote_t')]"
@@ -13971,7 +13973,7 @@
  te_io_voted_not:0 "Not yet"
  te_io_votes_none:0 "none against"
  te_io_votes_number:0 "[ScriptContainer.MakeScope.ScriptValue('te_io_needed')|0]"
- te_io_why_all:0 "[ScriptContainer.GetCustom('te_io_why_rel_t')][ScriptContainer.GetCustom('te_io_why_fit_t')][ScriptContainer.GetCustom('te_io_why_shared_t')][ScriptContainer.GetCustom('te_io_why_rival_t')][ScriptContainer.GetCustom('te_io_why_market_t')][ScriptContainer.GetCustom('te_io_why_council_t')][ScriptContainer.GetCustom('te_io_why_other_t')][ScriptContainer.GetCustom('te_io_why_clash_t')][ScriptContainer.GetCustom('te_io_why_influence_t')][ScriptContainer.GetCustom('te_io_why_war_t')][ScriptContainer.GetCustom('te_io_why_embargo_t')][ScriptContainer.GetCustom('te_io_why_isolation_t')][ScriptContainer.GetCustom('te_io_why_bloc_t')][ScriptContainer.GetCustom('te_io_why_say_t')][ScriptContainer.GetCustom('te_io_why_door_t')][ScriptContainer.GetCustom('te_io_why_veto_t')][ScriptContainer.GetCustom('te_io_why_leader_t')][ScriptContainer.GetCustom('te_io_why_calls_t')][ScriptContainer.GetCustom('te_io_why_duty_t')][ScriptContainer.GetCustom('te_io_why_leave_t')][ScriptContainer.GetCustom('te_io_why_subjects_t')][ScriptContainer.GetCustom('te_io_why_strength_t')][ScriptContainer.GetCustom('te_io_why_asks_t')]"
+ te_io_why_all:0 "[ScriptContainer.GetCustom('te_io_why_rel_t')][ScriptContainer.GetCustom('te_io_why_fit_t')][ScriptContainer.GetCustom('te_io_why_shared_t')][ScriptContainer.GetCustom('te_io_why_rival_t')][ScriptContainer.GetCustom('te_io_why_market_t')][ScriptContainer.GetCustom('te_io_why_council_t')][ScriptContainer.GetCustom('te_io_why_other_t')][ScriptContainer.GetCustom('te_io_why_clash_t')][ScriptContainer.GetCustom('te_io_why_influence_t')][ScriptContainer.GetCustom('te_io_why_war_t')][ScriptContainer.GetCustom('te_io_why_embargo_t')][ScriptContainer.GetCustom('te_io_why_isolation_t')][ScriptContainer.GetCustom('te_io_why_bloc_t')][ScriptContainer.GetCustom('te_io_why_worst_t')][ScriptContainer.GetCustom('te_io_why_say_t')][ScriptContainer.GetCustom('te_io_why_door_t')][ScriptContainer.GetCustom('te_io_why_veto_t')][ScriptContainer.GetCustom('te_io_why_leader_t')][ScriptContainer.GetCustom('te_io_why_calls_t')][ScriptContainer.GetCustom('te_io_why_duty_t')][ScriptContainer.GetCustom('te_io_why_leave_t')][ScriptContainer.GetCustom('te_io_why_subjects_t')][ScriptContainer.GetCustom('te_io_why_strength_t')][ScriptContainer.GetCustom('te_io_why_asks_t')]"
  te_io_why_asks:0 "\n• What its rules ask in authority, tariffs and restraint: [ScriptContainer.GetVariableValue('te_io_why_asks')|+0]"
  te_io_why_bloc:0 "\n• The leader of another [concept_power_bloc] is a member: [ScriptContainer.GetVariableValue('te_io_why_bloc')|+0]"
  te_io_why_calls:0 "\n• Members are called to fewer wars: [ScriptContainer.GetVariableValue('te_io_why_calls')|+0]"
@@ -14006,6 +14008,7 @@
  te_io_why_veto:0 "\n• Big decisions need its consent: [ScriptContainer.GetVariableValue('te_io_why_veto')|+0]"
  te_io_why_war:0 "\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag], a member: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
  te_io_why_war_many:0 "\n• It is at war with [ScriptContainer.MakeScope.Var('te_io_fw_war').GetCountry.GetNameNoFlag] and [ScriptContainer.GetVariableValue('te_io_fn_war')|0] more members: [ScriptContainer.GetVariableValue('te_io_why_war')|+0]"
+ te_io_why_worst:0 "\n• It must be ready to defend even [ScriptContainer.MakeScope.Var('te_io_fw_worst').GetCountry.GetNameNoFlag], the member it likes least: [ScriptContainer.GetVariableValue('te_io_why_worst')|+0]"
  te_io_with_many:0 "[ScriptContainer.GetVariableValue('te_io_sn')|0] subjects sit with their overlords."
  te_io_with_one:0 "One subject sits with its overlord."
  te_io_word_1:0 "Defense"

@@ -743,7 +743,9 @@ always in. Leave out any
 you don't want as first members; below them, hover the ones that wouldn't come
 to see what they lack. Relations count most. For defense, a country also looks
 at its rivals: one it shares with you draws it in, and one already in the group
-keeps it out. An outsider to the circle can still apply, but the members are
+keeps it out. It must also be ready to defend every member, so poor or cool
+relations with the one it likes least count heavily against joining. An AI member
+that comes to dislike one of the others enough may leave. An outsider to the circle can still apply, but the members are
 much less likely to have it. Two countries can't join the same organization
 while one has an embargo on the other. If the embargo comes later, an AI member
 under it soon leaves. An organization's page lists the members an embargo stands

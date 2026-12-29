@@ -259,9 +259,15 @@ great powers aren't asked, since that system sorts them into sides itself.
   against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
   of the two declared it, so rivals form sides instead of one pact. As an organization is
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
-  beside those already seated is below 0, since the draft weighed the founder alone; for trade it is the members' share of world GDP, up to 25.
+  beside the others is below 0; for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+- **Whom it would have to defend** (`te_io_why_worst`, the owner, 2026-12-29: his game had two defense organizations of 55 and 53). Relations
+  with the member it likes least, below 30 (`te_io_worst_at`), count against a common defense point for point, to 80: a stranger at 0 takes
+  30. A sitting member weighs half, or every pact would come apart with its members' moods. Trade and consultation don't ask.
+- **A draft fills one country at a time** (`te_io_draft`): the founder's best friends first, each weighing the founder and everyone who
+  said yes before it. Until 2026-12-29 each weighed the founder alone, so a well-liked founder started with a whole continent. Those a
+  player leaves out go on `te_io_wx`, and the rest don't weigh them.
 - **Each reason is a value of its own** (`te_io_why_*`) that `te_io_row` keeps where it isn't 0, and the hover has a line for each, naming
   the countries behind it (`te_io_why_names`; the owner found the five totals vague, 2026-12-28). A new reason goes in one of the sums
   `te_io_st_need`, `te_io_st_against` or `te_io_st_terms`, in the row, and in `te_io_why_all` with its words; the test holds them together.

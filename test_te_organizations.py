@@ -930,17 +930,40 @@ class FoundingTest(unittest.TestCase):
                       block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_free_for"))
         self.assertRegex(pick, r"limit = \{ var:te_io_pb = 4 \}\s*is_in_power_bloc = no")
 
-    def test_who_is_left_out_is_taken_off_after_the_lists_are_drawn(self):
-        choose = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_draft_choose")
-        self.assertLess(choose.index("te_io_draft_unwilling = yes"), choose.index("te_io_draft_drop = yes"))
+    def test_who_is_left_out_is_listed_and_not_weighed(self):
+        text = code("common/scripted_effects/te_io_effects.txt")
+        self.assertIn("add_to_variable_list = { name = te_io_wx target = scope:te_io_c }", block(text, "te_io_draft"))
+        self.assertIn("variable = te_io_wx", block(text, "te_io_draft_choose"))
+        self.assertIn("name = te_io_wx target", block(TRIGGERS, "te_io_draft_unwilling"))
+        for name in ("te_io_st_rel", "te_io_worst"):
+            self.assertNotIn("te_io_wx", block(VALUES, name))
         for name in ("te_io_found_sgui", "te_io_pick_sgui"):
             self.assertIn("clear_variable_list = te_io_dx", block(SGUIS, name), name)
 
     def test_nobody_sits_down_where_it_would_want_out(self):
-        """The draft weighs the founder alone, and an AI member leaves below 0."""
+        """Others may have joined the draft since it was asked, and an AI member leaves below 0."""
         text = code("common/scripted_effects/te_io_effects.txt")
         self.assertRegex(block(text, "te_io_activate"), r"te_io_stance >= 0\s*\}\s*te_io_join = yes")
         self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
+
+
+class LeastLikedMemberTest(unittest.TestCase):
+    """A country joins a common defense only if it would defend the member it likes least (the owner, 2026-12-29: two
+    defense organizations of 55 and 53 members)."""
+
+    def test_the_worst_relations_decide_for_defense_alone(self):
+        worst = " ".join(block(VALUES, "te_io_worst").split())
+        self.assertTrue(worst.count('max = "relations(scope:te_io_c)"') == 2, worst)
+        why = " ".join(block(VALUES, "te_io_why_worst").split())
+        self.assertIn("limit = { scope:te_io_o = { te_io_does = { K = 1 } } } add = te_io_worst subtract = te_io_worst_at", why)
+        self.assertIn("limit = { te_io_is_member = yes } multiply = 0.5", why)
+
+    def test_a_draft_fills_one_at_a_time(self):
+        draft = " ".join(block(EFFECTS, "te_io_draft").split())
+        self.assertIn('order_by = "relations(scope:te_io_fo)" min = 0 max = 500', draft)
+        self.assertNotIn("every_country", draft)
+        for name in ("te_io_st_rel", "te_io_worst"):
+            self.assertIn("variable = te_io_w ", " ".join(block(VALUES, name).split()))
 
 
 class StartDateOrganizationsTest(unittest.TestCase):

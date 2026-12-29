@@ -70,7 +70,8 @@
 #   te_io_u_13 keeping the peace (consultation): 1 not asked [1], 2 15% more infamy, 3 30%
 #   te_io_u_14 embargoing a member: 1 nothing [1], 2 a vote on expelling it, 3 the seat
 #   te_io_tq   list: members whose embargo on another has been answered under rule 14
-#   te_io_w, te_io_wn    while a draft: the countries willing to join
+#   te_io_w, te_io_wn    while a draft: the countries willing to join; te_io_wx, those of them the
+#              player leaves out
 # Only a companion mod sets the next four, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
 #   te_io_l    list: the countries it is for, when te_io_b is 6
@@ -737,7 +738,9 @@ te_io_draft = {
 				te_io_name_picked = yes
 			}
 		}
-		every_country = {
+		# Every element, the founder's best friends first: each weighs the founder and whoever has
+		# said yes before it, so a group that can't stand one another stays small.
+		ordered_country = {
 			limit = {
 				is_player = no
 				NOT = { this = scope:te_io_fo }
@@ -745,14 +748,32 @@ te_io_draft = {
 				te_io_brought = no
 				te_io_fits = yes
 			}
+			order_by = "relations(scope:te_io_fo)"
+			min = 0
+			max = 500
+			check_range_bounds = no
 			save_scope_as = te_io_c
 			if = {
 				limit = { te_io_stance >= te_io_join_at }
-				scope:te_io_o = {
-					add_to_variable_list = { name = te_io_w target = scope:te_io_c }
-					change_variable = { name = te_io_wn add = 1 }
-					# Counted in, so the price asked of the founder is the full one.
-					change_variable = { name = te_io_n add = 1 }
+				# Left out by the player: the rest don't weigh it.
+				if = {
+					limit = {
+						scope:te_io_fo = {
+							has_variable_list = te_io_dx
+							is_target_in_variable_list = { name = te_io_dx target = scope:te_io_c }
+						}
+					}
+					scope:te_io_o = {
+						add_to_variable_list = { name = te_io_wx target = scope:te_io_c }
+					}
+				}
+				else = {
+					scope:te_io_o = {
+						add_to_variable_list = { name = te_io_w target = scope:te_io_c }
+						change_variable = { name = te_io_wn add = 1 }
+						# Counted in, so the price asked of the founder is the full one.
+						change_variable = { name = te_io_n add = 1 }
+					}
 				}
 			}
 		}
@@ -1127,6 +1148,10 @@ te_io_activate = {
 				}
 			}
 			clear_variable_list = te_io_w
+		}
+		if = {
+			limit = { has_variable_list = te_io_wx }
+			clear_variable_list = te_io_wx
 		}
 		if = {
 			limit = { has_variable = te_io_hy }
@@ -3475,6 +3500,23 @@ te_io_why_names = {
 		}
 	}
 	if = {
+		limit = { has_variable = te_io_why_worst }
+		set_variable = { name = te_io_wr value = scope:te_io_c.te_io_worst }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_m
+				te_io_why_least = yes
+			}
+			if = {
+				limit = { has_variable_list = te_io_w }
+				every_in_list = {
+					variable = te_io_w
+					te_io_why_least = yes
+				}
+			}
+		}
+	}
+	if = {
 		limit = { has_variable = te_io_why_door }
 		every_country = {
 			limit = {
@@ -3486,6 +3528,16 @@ te_io_why_names = {
 			}
 			te_io_why_name = { N = door }
 		}
+	}
+}
+# The one it likes least, whose relations te_io_wr holds. Scope: country, a member or willing.
+te_io_why_least = {
+	if = {
+		limit = {
+			NOT = { this = scope:te_io_c }
+			"relations(scope:te_io_c)" <= scope:te_io_rw.var:te_io_wr  # REVIEWED 2026-12-29 (tooltip_walk_new): te_io_why_names has just set it
+		}
+		te_io_why_name = { N = worst }
 	}
 }
 # Scope: country, one behind the reason $N$.
@@ -3532,6 +3584,7 @@ te_io_row = {
 			te_io_why = { N = embargo V = te_io_why_embargo }
 			te_io_why = { N = isolation V = te_io_why_isolation }
 			te_io_why = { N = bloc V = te_io_why_bloc }
+			te_io_why = { N = worst V = te_io_why_worst }
 			te_io_why = { N = say V = te_io_why_say }
 			te_io_why = { N = door V = te_io_why_door }
 			te_io_why = { N = veto V = te_io_why_veto }
@@ -3651,9 +3704,8 @@ te_io_draft_show = {
 		add_to_variable_list = { name = te_io_dl target = scope:te_io_o }
 	}
 }
-# Takes from the draft's willing those the player has left out (te_io_dx), and lists every
-# country it is for with how much it wants in (te_io_dc), a row each: the willing first, all of
-# them, then those nearest to it, eighteen at most. Scope: the player, saved as te_io_pl, with
+# Lists every country the draft is for with how much it wants in (te_io_dc), a row each: the
+# willing first, all of them, then the willing the player has left out (te_io_wx), then those nearest to it, eighteen at most. Scope: the player, saved as te_io_pl, with
 # scope:te_io_o.
 te_io_draft_choose = {
 	scope:te_io_o = {
@@ -3668,15 +3720,19 @@ te_io_draft_choose = {
 				save_scope_as = te_io_c
 				te_io_row = { L = te_io_dc }
 				scope:te_io_rw = { set_variable = { name = te_io_rk value = 1 } }
-				if = {
-					limit = {
-						scope:te_io_pl = {
-							has_variable_list = te_io_dx
-							is_target_in_variable_list = { name = te_io_dx target = scope:te_io_c }
-						}
-					}
-					scope:te_io_rw = { set_variable = { name = te_io_rk value = 0 } }
-				}
+			}
+		}
+		if = {
+			limit = { has_variable_list = te_io_wx }
+			ordered_in_list = {
+				variable = te_io_wx
+				order_by = gdp
+				min = 0
+				max = 500
+				check_range_bounds = no
+				save_scope_as = te_io_c
+				te_io_row = { L = te_io_dc }
+				scope:te_io_rw = { set_variable = { name = te_io_rk value = 0 } }
 			}
 		}
 	}
@@ -3697,29 +3753,6 @@ te_io_draft_choose = {
 		te_io_row = { L = te_io_dc }
 		scope:te_io_rw = { set_variable = { name = te_io_rk value = -1 } }
 	}
-	# Last: the unwilling above are whoever is not on the draft's list.
-	if = {
-		limit = { has_variable_list = te_io_dx }
-		every_in_list = {
-			variable = te_io_dx
-			save_scope_as = te_io_c
-			scope:te_io_o = {
-				if = {
-					limit = {
-						has_variable_list = te_io_w
-						is_target_in_variable_list = { name = te_io_w target = scope:te_io_c }
-					}
-					te_io_draft_drop = yes
-				}
-			}
-		}
-	}
-}
-# scope:te_io_c is not to be asked. Scope: the draft.
-te_io_draft_drop = {
-	remove_list_variable = { name = te_io_w target = scope:te_io_c }
-	change_variable = { name = te_io_wn add = -1 }
-	change_variable = { name = te_io_n add = -1 }
 }
 te_io_draft_clear = {
 	te_io_list_empty = { L = te_io_dc }
