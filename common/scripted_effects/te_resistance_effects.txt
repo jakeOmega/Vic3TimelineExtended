@@ -63,22 +63,37 @@ te_ins_month = {
 				te_ins_level_now >= te_ins_shows_from
 				te_ins_held_share >= te_ins_shows_share
 			}
-			te_ins_open_entries = yes
+			te_ins_open_entry = yes
 		}
+		te_ins_start_occupiers = yes
 	}
 }
 
-te_ins_open_entries = {
+te_ins_open_entry = {
 	if = {
 		limit = { NOT = { has_journal_entry = je_te_resistance } }
 		add_journal_entry = { type = je_te_resistance }
 		te_ins_sync_bar_occupied = yes
 	}
+}
+# An occupier's own months run from the first state it holds, since its posture works there from
+# then on: te_ins_burden starts them (te_ins_monthly_country). Its entry doesn't wait for
+# te_ins_shows_from, so that a player sees what the posture costs. Last in the month: the
+# refresh takes te_ins_c for its own.
+te_ins_start_occupiers = {
 	every_in_list = {
 		variable = te_ins_occupiers
-		limit = { NOT = { has_journal_entry = je_te_occupation } }
-		add_journal_entry = { type = je_te_occupation }
+		limit = { NOT = { has_variable = te_ins_burden } }
 		te_ins_refresh_occupier = yes
+	}
+	if = {
+		limit = { te_ins_held_share >= te_ins_shows_share }
+		every_in_list = {
+			variable = te_ins_occupiers
+			limit = { NOT = { has_journal_entry = je_te_occupation } }
+			add_journal_entry = { type = je_te_occupation }
+			te_ins_sync_bar_occupier = yes
+		}
 	}
 }
 
@@ -193,11 +208,8 @@ te_ins_find_occupier = {
 	}
 }
 
-te_ins_state_occupied = {
-	var:te_ins_s_by = { save_scope_as = te_ins_e }
-	set_variable = { name = te_ins_s_own value = te_ins_st_own_now days = te_ins_keep_days }
-	set_variable = { name = te_ins_s_kin value = te_ins_st_kin_now days = te_ins_keep_days }
-	set_variable = { name = te_ins_s_poor value = te_ins_st_poor_now days = te_ins_keep_days }
+# What the occupier's posture does here from now on. Scope: state with te_ins_s_by.
+te_ins_take_act = {
 	if = {
 		limit = { te_ins_pacified_next = yes }
 		set_variable = { name = te_ins_s_act value = 1 days = te_ins_keep_days }
@@ -205,6 +217,20 @@ te_ins_state_occupied = {
 	else_if = {
 		limit = { te_ins_reprisals_next = yes }
 		set_variable = { name = te_ins_s_act value = 2 days = te_ins_keep_days }
+	}
+	else = {
+		set_variable = { name = te_ins_s_act value = 0 days = te_ins_keep_days }
+	}
+}
+
+te_ins_state_occupied = {
+	var:te_ins_s_by = { save_scope_as = te_ins_e }
+	set_variable = { name = te_ins_s_own value = te_ins_st_own_now days = te_ins_keep_days }
+	set_variable = { name = te_ins_s_kin value = te_ins_st_kin_now days = te_ins_keep_days }
+	set_variable = { name = te_ins_s_poor value = te_ins_st_poor_now days = te_ins_keep_days }
+	te_ins_take_act = yes
+	if = {
+		limit = { var:te_ins_s_act = 2 }
 		set_variable = {
 			name = te_ins_s_floor
 			value = {
@@ -213,9 +239,6 @@ te_ins_state_occupied = {
 				max = te_ins_floor_max
 			}
 		}
-	}
-	else = {
-		set_variable = { name = te_ins_s_act value = 0 days = te_ins_keep_days }
 	}
 	set_variable = { name = te_ins_s value = te_ins_st_next days = te_ins_keep_days }
 	scope:te_ins_c = {
@@ -973,6 +996,23 @@ te_ins_take_posture = {
 	trigger_event = { id = te_px.12 }
 }
 
+# A new posture works in every state the same day, so that the page shows what it costs. Scope: the
+# occupier, from te_px.12.
+te_ins_posture_at_once = {
+	save_scope_as = te_ins_o
+	every_country = {
+		limit = {
+			te_ins_occupied_by = { WHO = scope:te_ins_o }
+		}
+		save_scope_as = te_ins_c
+		every_scope_state = {
+			limit = { var:te_ins_s_by ?= scope:te_ins_o }
+			te_ins_take_act = yes
+			te_ins_refresh_state = yes
+		}
+	}
+}
+
 # A button's tooltip: what $NAME$ does, where it would take Resistance, and what it would change
 # against the posture in force, whichever that is. Scope: the occupier.
 te_ins_posture_tooltip = {
@@ -1032,6 +1072,7 @@ te_ins_saves_tooltip = {
 				te_ins_posture_now = 2
 				te_ins_posture_now = 3
 			}
+			te_ins_infamy_act2 >= 0.005
 		}
 		custom_tooltip = te_ins_saves_infamy_tt
 	}
