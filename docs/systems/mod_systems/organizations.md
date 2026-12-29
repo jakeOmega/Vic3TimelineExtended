@@ -218,7 +218,10 @@ Two ways to gather votes outside the window (owner, 2026-12-28):
   signed during the vote counts within the month. Where only the founder brings countries in, the founder's promise opens the door
   (`te_io_founder_pledged`). An AI member that may propose puts up the country it promised (`te_io_ai_keep_promise`). It ends once
   the country sits everywhere the member could vote for it. `te_io_pg` marks who has ever promised, so `te_io_pledged` reads no
-  treaties for anyone else.
+  treaties for anyone else. **To the AI** the promise is worth 1 for each percent of the votes the member has where the other wants in
+  (`te_io_support_wanted`, 25 at most; `te_io_entry_share`): all of them for a founder that alone invites or a member that alone decides,
+  none where the door is open. Giving it costs the member as much, from 5 to 25 (`te_io_support_given`). The AI considers adding it 1%
+  of the time, times a twenty-fifth of that worth (owner, 2026-12-29).
 - **Ask for a Vote For** and **Against** (`te_io_ask_vote_for_action`, `te_io_ask_vote_against_action`): diplomatic actions toward a fellow member that
   hasn't voted. If it agrees it votes at once and the asker owes it an obligation (`te_io_ask_struck`). Nobody is asked twice in one
   vote (`te_io_kd`), and nobody who is already owed one by the asker. The action is about the organization in `te_io_aq`, which a country
