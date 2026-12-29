@@ -147,8 +147,15 @@ ch_cultural_institute_action = {
 			}
 		}
 
+		# One that hides our operations (Institute as Cover) stays open to a hostile host.
 		will_break = {
-			influence < 0
+			OR = {
+				influence < 0
+				AND = {
+					ch_ai_hostile_to_target = yes
+					NOT = { ch_cover_in = { TARGET = scope:target_country } }
+				}
+			}
 		}
 
 		propose_score = {

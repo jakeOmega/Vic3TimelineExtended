@@ -110,6 +110,16 @@ class ActTests(unittest.TestCase):
                 chooses = body[body.index("will_propose = {"):body.index("propose_score = {")]
                 self.assertEqual("ch_ai_hostile_to_target = no" in chooses, action not in hostile)
 
+    def test_the_ai_closes_an_institute_in_a_country_it_works_against(self):
+        body = block(read(ACTIONS), INSTITUTE)
+        breaks = body[body.index("will_break = {"):body.index("propose_score = {")]
+        self.assertIn("influence < 0", breaks)
+        self.assertIn("ch_ai_hostile_to_target = yes", breaks)
+        self.assertIn("NOT = { ch_cover_in = { TARGET = scope:target_country } }", breaks)
+        # an overlord's institute in its own subject works against liberty desire
+        self.assertRegex(block(read(TRIGGERS), "ch_ai_hostile_to_target"),
+                         r"attitude = domineering \}\s+NOT = \{ scope:target_country = \{ is_subject_of = root \} \}")
+
     def test_each_act_on_ourselves_pays_what_its_gate_asks(self):
         gate = block(read(TRIGGERS), "ch_possible_soft_power_act")
         self.assertIn("var:ch_soft_power >= ch_cost_$ACT$", gate)
