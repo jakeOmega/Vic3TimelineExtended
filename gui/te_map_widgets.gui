@@ -418,23 +418,6 @@ types te_map_widgets
 		}
 	}
 
-	### Bomber Range (116, 2026-12-28), left of the "?" at the top of the Air War entry (te_help_row, which hides it from an
-	### observer).
-	type te_jmap_aw_map_button = widget {
-		size = { 29 29 }
-		parentanchor = right|vcenter
-		position = { -45 0 }
-
-		te_map_button = {
-			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
-			tooltip = "te_jmap_aw_button_tt"
-			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
-			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-			onclick = "[GetScriptedGui('te_jmap_pick_bomber_range_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
-		}
-	}
-
 	### Garrisons (118, 2026-12-28), on the heading of the Rebellions entry's garrisons section (te_gar_section).
 	type te_jmap_gar_map_button = widget {
 		size = { 29 29 }

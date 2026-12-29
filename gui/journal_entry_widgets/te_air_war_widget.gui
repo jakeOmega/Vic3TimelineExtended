@@ -1427,9 +1427,6 @@ flowcontainer = {
 		blockoverride "help_onclick" {
 			onclick = "[GetVariableSystem.Set('te_popup', 'help_air_war')]"
 		}
-		blockoverride "map_button" {
-			te_jmap_aw_map_button = {}
-		}
 	}
 
 	te_je_country = {

@@ -682,6 +682,10 @@ te_jmap_aw_reached = {
 te_jmap_aw_based = {
 	has_variable = te_jmap_aw_base
 }
+# Bombing has damaged it, whoever did it.
+te_jmap_aw_bombed = {
+	te_aw_state_damaged = yes
+}
 # There is one anywhere.
 te_jmap_aw_flying = {
 	global_var:te_jmap_viewer ?= { has_variable = te_jmap_aw_flies }

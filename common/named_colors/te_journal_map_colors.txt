@@ -508,11 +508,13 @@ colors = {
 	te_jmap_ins_high = hsv360 { 275 76 42 }
 	te_jmap_ins_arms = hsv360 { 40 96 92 }
 
-	# je_te_map_room: Bomber Range (2026-12-28), each state by the share of its damage a raid would do, pale to deep
-	# orange; the viewer's own te_jmap_reach_you, a state out of range te_jmap_none. An Air Base striped dark blue.
+	# je_te_map_room and je_te_air_war: Bomber Range (2026-12-28), each state by the share of its damage a raid would do, pale to deep
+	# orange; the viewer's own te_jmap_reach_you, a state out of range te_jmap_none. An Air Base striped dark blue,
+	# a state bombing has damaged striped pink.
 	te_jmap_aw_rng_low = hsv360 { 34 24 97 }
 	te_jmap_aw_rng_high = hsv360 { 20 90 64 }
 	te_jmap_aw_base = hsv360 { 230 62 22 }
+	te_jmap_aw_bombed = hsv360 { 325 55 95 }
 
 	# je_te_map_room and je_te_rebellions: Rebellions (2026-12-28), each rebelling state by its Ground Held, pale khaki to
 	# dark brown-red; any other te_jmap_none. One helped from abroad striped blue.

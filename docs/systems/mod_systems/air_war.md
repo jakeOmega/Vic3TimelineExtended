@@ -84,8 +84,9 @@ our side nothing is in reach, whatever the technology. A base in a state the ene
 system's `nd_reach` lists, which exist only for armed countries.
 
 One effect rates a state, `te_aw_rate_reach`, and the Map Room's Bomber Range (116) asks it for every state in the world, at
-peace too, so the map and the raids can't disagree. Its button is beside the "?" at the top of the entry. The entry's own map
-is another: the damage done.
+peace too, so the map and the raids can't disagree. The entry paints
+the same map while it is open (owner, 2026-12-29), with every bombed state striped pink and its damage on the hover. The map is
+as old as the month.
 
 ## A Raid
 

@@ -1173,13 +1173,6 @@ te_aw_ai_budget = {
 }
 
 # The entry's map. SCOPE: state
-te_aw_seen_now = {
-	value = 0
-	if = {
-		limit = { has_variable = te_aw_seen }
-		value = var:te_aw_seen
-	}
-}
 te_aw_ind_shown = {
 	value = te_aw_ind_now
 	multiply = 100

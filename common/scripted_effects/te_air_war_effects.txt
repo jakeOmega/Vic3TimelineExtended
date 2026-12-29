@@ -48,7 +48,7 @@
 #   te_aw_ind, te_aw_rail, te_aw_city   damage, 0 to 1, set and removed together
 #   te_aw_rng       timed: how well the country now taking its turn reaches it,
 #                   written over all of an enemy's states before each use
-#   te_aw_seen      timed: how well a player's bombers reach it, for the map
+#   te_aw_seen      timed: how well a player's bombers reach it, for the panel's rows
 #   te_aw_nw, te_aw_nb, te_aw_nd, te_aw_nm, te_aw_nf   timed: the next raid on it
 #                   as a player's panel shows it: the wings, the damage before it,
 #                   the damage it adds, the most it can take, and the wings a full
@@ -113,6 +113,11 @@ te_aw_month = {
 		if = {
 			limit = { NOT = { has_journal_entry = je_te_air_war } }
 			add_journal_entry = { type = je_te_air_war }
+			# The entry's map, which the viewer's own month keeps up from the next one.
+			if = {
+				limit = { global_var:te_jmap_viewer ?= this }
+				te_jmap_store_bomber_range = yes
+			}
 		}
 	}
 	else = {

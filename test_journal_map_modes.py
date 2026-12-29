@@ -65,9 +65,9 @@ SYSTEM_MAPS = (
      "te_proxy_war_on = yes"),
     (115, "common/journal_entries/je_te_resistance.txt", "je_te_occupation", "resistance", None, None,
      "te_proxy_war_on = yes"),
-    # The switched-off systems' (2026-12-28). The Air War's entry keeps a map of its own, the damage done, so its button is on
-    # Bomber Range; Rebellions' page draws its map and needs no button; the organization's button chooses it (its own test).
-    (116, None, None, "bomber_range", "aw", "gui/journal_entry_widgets/te_air_war_widget.gui", "te_air_war_on = yes"),
+    # The switched-off systems' (2026-12-28). The Air War's page and Rebellions' draw their maps and need no button; the
+    # organization's button chooses it (its own test).
+    (116, "common/journal_entries/je_te_air_war.txt", "je_te_air_war", "bomber_range", None, None, "te_air_war_on = yes"),
     (117, "common/journal_entries/je_te_rebellions.txt", "je_te_rebellions", "rebellions", None, None, "te_reb_on = yes"),
     (118, None, None, "garrisons", "gar", "gui/journal_entry_widgets/te_rebellions_widget.gui", "te_gar_on = yes"),
     (119, None, None, "organizations", None, None, "te_io_on = yes"),
@@ -313,6 +313,7 @@ class CauseColorsTest(unittest.TestCase):
                          # Resistance: a country being sent arms (2026-12-25)
                          ["te_jmap_selector = 115 te_jmap_in_area = yes te_jmap_ins_armed = yes",
                           # Bomber Range's bases, a rebellion helped from abroad, a country voted on (2026-12-28)
+                          "te_jmap_selector = 116 te_jmap_in_area = yes te_jmap_aw_bombed = yes",
                           "te_jmap_selector = 116 te_jmap_in_area = yes te_jmap_aw_based = yes",
                           "te_jmap_selector = 117 te_jmap_in_area = yes te_jmap_reb_helped = yes",
                           "te_jmap_selector = 119 te_jmap_in_area = yes te_jmap_io_voted_on = yes"])
@@ -1633,7 +1634,7 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 32)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        self.assertEqual(len(stripes), 33)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
         # Nuclear Reach's submarines over the bombers, One Firm's five second kinds, a bloc's anchor, the locals' two,
         # Bloc Status's four, a criminal network's located state, Political Violence's four attacks and
         # the arms sent to a country at war (Resistance); an Air Base, a helped rebellion, a country voted on
