@@ -323,6 +323,16 @@ class ModernEconomyTest(EconomyTest):
         self.assertTrue(china)
         self.assertFalse([part for part in china if '"pm_automobile_production"' in part])
 
+    def test_chinas_rare_earth_mines_open_on_modern_methods(self):
+        # On diesel pumps they made a fifth as much in the twenty-sixth test game, and America went from 24 such mines to 121
+        text = script("history/buildings/te_modern_start_east_asia.txt")
+        china = [part for part in text.split("create_building = {")
+                 if '"building_rare_earth_metals_mine"' in part and '"c:CHI"' in part]
+        self.assertTrue(china)
+        size = {part: sum(int(x) for x in re.findall(r"levels = (\d+)", part)) for part in china}
+        modern = sum(n for part, n in size.items() if "pm_smart_miners" in part or "pm_continuous_miners" in part)
+        self.assertGreater(modern, 0.7 * sum(size.values()))
+
     def test_ores_are_dug_where_they_really_are(self):
         self.assertLessEqual({"AST", "BRZ", "BHT"}, set(self.most("iron_mine", 10)))
         self.assertLessEqual({"CHL", "PEU"}, set(self.most("copper_mine", 8)))

@@ -106,6 +106,12 @@ countries, since the Congo is too poor in the plan to run more mines.
     among them, and their wind and solar plants made a fifth more. Many such policies are older than 2026, so 30 countries now open with it (`docs/systems_method.md`).
   The AI also looks for new methods less often still (0.003). The war with Russia from August shows little: from July to December Russia's output
   stood still and that of the NATO members without America grew 9%, much like China's.
+- **The second year.** The twenty-sixth test game ran to April 2027, by accident without any DLC, so the EU had no euro and it can't be set beside
+  the twenty-fifth closely. The world grew 6.1% from February to December, 8.2% from February to February and 11.2% from April to April: no slower in the
+  second year. By the count used here, 12.6% from April to April, art gave 1.3 points, software 0.9 and rare earths 0.9, and towns 1.6,
+  mostly as their services got dearer. Academies went from 1,284 to 2,423 levels and software companies from 1,489 to 1,913 while their prices fell to 0.64
+  and 0.77 of the base. So the plan opens with about 80% more academies (`ART`, `ACADEMIES`) and 36% more software (`SCARCE`). Both pay so
+  much better than other work that the AI may well go on building them.
 - **Investors who buy instead of build.** In the seventeenth test game the pools of the United States, China, Japan and Taiwan were empty by February 1.
   In America companies had spent some 330M and in China 420M on buildings that stood already. Buying costs 250 per construction point, so a
   chip factory is 2.5M and a data network 1.25M. At a tenth of vanilla's `BUILDING_PRIVATIZATION_CHANCE` they still spent 250M and 140M in
@@ -133,6 +139,13 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Who digs instead.** What China leaves goes to others by their real shares, but none digs more than it uses or twice its real part of the
   world's (`AT_MOST`). Without that limit the United States was given 43% of the world's lead (really 7%), and its people bought 8% less for it.
   The world stays short of lead and sulfur for it, by about two fifths of what it would use; lead was as short before.
+- **Mines on modern methods.** A country's mines are counted by their number, and the plan ran many of them on old methods because those need less.
+  In the twenty-sixth test game China's rare earth mines opened on diesel pumps and made a fifth of what they had the game before, the world
+  made 187,000 tech metals for the 250,000 it used, and America went from 24 rare earth mines to 121, which alone was nearly 6 points of its
+  growth from April to April. The world's coal and iron were also a third short of what the same mines make at their best. So mines must now make nine tenths of
+  what their number makes on a country's best method. Counting them by output alone gave China 20 million miners. In the estimate the world is short of 14%
+  of its tech metals (41% before), 31% of its sulfur (40%) and 23% of its lead (40%). China's richer mines leave 10% fewer people in its
+  other work, most of them rice farmers.
 - **Cars, plastics and fertilizer.** These are held to a country's part of the world's output by what its factories make and not by how many it has
   (`BY_OUTPUT`): on older methods China fell well short of its part. The game's glass stands for plastics too, so glassworks follow `plastics` in
   `data/industry.csv`. China opens about halfway between the old plan and its real part: 23% of the cars and 20% of the glass and plastics.

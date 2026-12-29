@@ -176,17 +176,18 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # their base: ships and ores were 20 to 60% above it, and tourism 23% below.
 # Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
 # Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. At 1.6 software opened the
-# twenty-third at 1.02, and the AI made 74% more by December and brought it to 0.81. More chips than this cost Taiwan a quarter of its output in the estimate
+# twenty-third at 1.02, and the AI made 74% more by December and brought it to 0.81. At 2.1, in the twenty-sixth, 0.91, 38% and 0.80. More chips than this cost Taiwan a quarter of its output in the estimate
 SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
-          "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.1, "fertilizer": 1.2}
+          "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.8, "fertilizer": 1.2}
 BUILDERS = 1.1              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
                             # twenty-first test game asked for 93,000 in February and got 82,000. At 1.75, in the twenty-second, builders kept
                             # three quarters of their crews and sold at 0.73 of the base price. At 1.5, in the twenty-third, with investors who
                             # put less aside, sites asked for 63,000 in February and 54,000 in December, and builders sold at 0.70, in America at 0.46
-ACADEMIES = 6               # the most art academies for ten million people. With 1 the AI built six times as many by December, at first for 1.2 times
+ACADEMIES = 12              # the most art academies for ten million people. With 1 the AI built six times as many by December, at first for 1.2 times
                             # the base price of art
-ART = 2.0                   # how much more art to make than people buy at its base price. They buy far more as it gets cheaper: in the twenty-third
-                            # test game the AI made nearly four times as much by December, at 1.06 of the base price in February and 0.80 then
+ART = 4.0                   # how much more art to make than people buy at its base price. They buy far more as it gets cheaper: in the twenty-third
+                            # test game the AI made nearly four times as much by December, at 1.06 of the base price in February and 0.80 then.
+                            # At 2, with 6 academies for ten million people, it made 2.3 times as much in the twenty-sixth, at 0.94 and 0.70
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 MINERS = 0.7                # the part of a state's own workers its mines may take, however much lies in the ground
@@ -980,11 +981,14 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     for k, (building, levels) in enumerate(mined.items()):
         # Of what it can make, the thing its real share is of: shipyards count motor ships, not steamers
         good = next((g for g, (factory, *_) in MADE.items() if factory == building), None)
+        ore = next((g for g, mines in DUG.items() if building in mines), None)
         own = [i for lists, start, t in zip(kinds[building], starts, members) for i in lists
                if not good or t.recipes[i - start].goods.get(good, 0) > 0]
-        made_by = [t.recipes[i - start].goods.get(good, 0) for lists, start, t in zip(kinds[building], starts, members) for i in lists if i in own]
-        each = np.array(made_by) / max(made_by) if good in BY_OUTPUT and own else np.ones(len(own))
-        dug[k, own] = each
+        made_by = [t.recipes[i - start].goods.get(good or ore, 0) for lists, start, t in zip(kinds[building], starts, members) for i in lists if i in own]
+        each = np.array(made_by) / max(made_by) if (ore or good in BY_OUTPUT) and own and max(made_by) > 0 else np.ones(len(own))
+        # Mines keep their number and are also held to what they make: counted by that alone, China dug its part with 20 million
+        # miners on old methods, and counted by number alone the world came a third to a half short of ores
+        dug[k, own] = np.ones(len(own)) if ore else each
         few = build_companies.needed()[members[0].owner, building.removeprefix("building_")]
         mined[building] = max(levels, few)      # a company's own works count
         worth[len(floors)] = each
