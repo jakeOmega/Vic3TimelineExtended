@@ -1237,6 +1237,12 @@ te_ins_mp_needed = {
 	if = {
 		limit = { has_variable = te_ins_n_all }
 		value = var:te_ins_n_all
+		# by whose weapons are better, as garrisons go (te_gar_arms)
+		if = {
+			limit = { has_variable = te_ins_n_arms }
+			value = var:te_ins_n_arms
+			divide = te_gar_arms
+		}
 		multiply = te_ins_mp_ratio
 	}
 }
@@ -1388,7 +1394,8 @@ te_ins_st_hold_mult = {
 		multiply = 0.25
 	}
 }
-# The same for a state not taken yet, for its row on the page.
+# The same for a state not taken yet, for its row on the page, by how its owner's weapons compare with its
+# occupier's.
 te_ins_st_garrison_after = {
 	value = te_ins_st_level
 	divide = 200
@@ -1396,6 +1403,11 @@ te_ins_st_garrison_after = {
 	add = {
 		value = te_ins_st_rifles
 		multiply = 0.25
+	}
+	if = {
+		limit = { exists = var:te_ins_s_by }
+		multiply = owner.te_gar_arms
+		divide = var:te_ins_s_by.te_gar_arms
 	}
 }
 # On the ground a rebellion there starts with: up to 25 for how hard it was taken, while the year

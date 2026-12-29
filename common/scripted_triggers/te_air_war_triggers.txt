@@ -65,6 +65,21 @@ te_aw_aims_at = {
 	has_variable = te_aw_enemy
 }
 
+# Scope: country. It raids $WHOM$ this month.
+te_aw_bombs = {
+	te_aw_is_bombing = yes
+	te_aw_bomber_wings > 0.05
+	var:te_aw_enemy ?= $WHOM$
+}
+
+# Scope: country. It bombs the best enemy each month, not one the player chose.
+te_aw_is_auto = {
+	OR = {
+		is_ai = yes
+		NOT = { has_variable = te_aw_manual }
+	}
+}
+
 # Scope: country. The enemy it aims at is still one it can reach.
 te_aw_enemy_listed = {
 	has_variable_list = te_aw_enemies
@@ -137,11 +152,8 @@ te_aw_state_damaged = {
 
 # The enemy's bombers come here, and they are the stronger force.
 te_aw_ai_losing_the_air = {
-	scope:te_aw_e = {
-		te_aw_is_bombing = yes
-		var:te_aw_enemy ?= scope:te_aw_a
-		te_aw_force_now >= scope:te_aw_a.te_aw_ai_outnumbered
-	}
+	te_aw_raid_on_us > 0
+	te_aw_raid_on_us >= te_aw_ai_outnumbered
 }
 
 te_aw_ai_war_is_stuck = {

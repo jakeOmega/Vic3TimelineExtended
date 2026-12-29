@@ -1099,7 +1099,10 @@ nuclear_strike_military_base_pms = {
 nuclear_strike_air_base_pms = {
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base }
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_jets }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_supersonic }
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_stealth }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_aerospace }
+	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_orbital }
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_fuel_oil }
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_fuel_hydrogen }
 	nuclear_strike_pm_$MODE$ = { BUILDING = building_air_base PM = pm_air_base_fuel_microfusion }

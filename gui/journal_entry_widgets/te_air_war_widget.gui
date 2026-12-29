@@ -658,15 +658,17 @@ types te_aw_widget_types
 				tooltip = "te_aw_status_no_reach_tt"
 				text = "te_aw_status_no_reach"
 			}
-			### Whom we bomb. 210 + 146 + 108 and two gaps of 8 = 480.
+			### Whom we bomb: one enemy a month, and the others left alone.
+			### 326 + 146 and a gap of 8 = 480, then 364 + 108 and a gap of 8.
 			flowcontainer = {
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' )]"
 				direction = horizontal
 				spacing = 8
 
 				te_ct_text = {
-					minimumsize = { 210 -1 }
-					maximumsize = { 210 -1 }
+					minimumsize = { 326 -1 }
+					maximumsize = { 326 -1 }
+					tooltip = "te_aw_enemy_name_tt"
 					text = "te_aw_enemy_name"
 				}
 				te_ct_text = {
@@ -675,6 +677,38 @@ types te_aw_widget_types
 					align = right|nobaseline
 					tooltip = "te_aw_enemy_defense_tt"
 					text = "te_aw_enemy_defense"
+				}
+			}
+			te_ct_text = {
+				visible = "[And( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_others'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_aw_enemy_name_tt"
+				text = "te_aw_others_line"
+			}
+			flowcontainer = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' )]"
+				direction = horizontal
+				spacing = 8
+
+				widget = {
+					size = { 364 34 }
+					parentanchor = vcenter
+
+					button_checkbox_label = {
+						parentanchor = left|vcenter
+						datacontext = "[GetScriptedGui('te_aw_auto_sgui')]"
+						enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+
+						blockoverride "checkbox" {
+							checked = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_auto'), '(CFixedPoint)0' )]"
+						}
+						blockoverride "text" {
+							text = "te_aw_auto"
+							max_width = 320
+							fontsize = 17
+						}
+					}
 				}
 				button = {
 					using = default_button_action

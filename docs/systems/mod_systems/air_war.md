@@ -40,13 +40,18 @@ counts: the planes are pulled back (owner). Bases have no size limit.
 | Standing by | 4 | 2 | 2 | 4 |
 | Raiding | 4 | 27 | 2 | 29 |
 
-The methods list the standing figures, and `te_aw_refresh_bases` turns each good up or down with a `goods_input_*_mult`
+The aeroplanes are propeller aircraft's; later ones buy more (§ Effectiveness). The methods list the standing figures, and `te_aw_refresh_bases` turns each good up or down with a `goods_input_*_mult`
 modifier for the country's mix of wings (`te_aw_bill_*`). At base prices forming costs about £105,000 a wing, standing by
 £1,060 a week and raiding £3,310.
 
 A level employs 1,000: the 300 who fly (200 soldiers, 100 officers) and 700 ground crew, 600 machinists and 100
-engineers, then 400 and 300 with jets and 200 and 500 with stealth aircraft. Script moves the bases to the next crew
-(`te_aw_set_crews`). The oil method's emissions line counts the oil of standing by, not of raids.
+engineers, then 400 and 300 from jets and 200 and 500 from stealth aircraft.
+
+**Crews** are one method for each step of `te_aw_tech_target`, listing the step's bonus (`state_te_aw_aircraft_add`, for show)
+and its aeroplanes: 4, then 5, 5.5, 7, 9 and 12. They are no choice (owner, 2026-12-29: a cheaper crew could be picked again
+each month). Each is unlocked by itself alone, so the panel offers only the one in place, and `te_aw_set_crews` moves the
+bases each month, up with a technology or down where a new owner lacks it.
+ The oil method's emissions line counts the oil of standing by, not of raids.
 
 **Fuel** is a second method group: Aviation Fuel, Hydrogen Fuel (Electric Vehicles), Microfusion Engines (Microfusion
 Cells) and Antimatter Engines (Antimatter Production). The last two raise what a raid does to far states to 85% and 100%,
@@ -73,6 +78,17 @@ effectiveness, fading over it. A raid flies with the bombers there are, not with
 0.8 for each interceptor wing, times effectiveness, and 0.4 for each Military Base level (at most 12), times the
 technology bonus; neighbors on its side add half their interceptors' points (`te_aw_allies`); all times 1.25 with Radar.
 
+A country's wars are one air war: one entry, one pool of wings, one enemy bombed at a time (`te_aw_enemy`). All who
+bomb a country in a month are one force against its defense, whichever war they come from (owner, 2026-12-29):
+`te_aw_with` is the strength of the others, and it raises the share that gets through and lowers the losses. Each raider
+costs the interceptors the part its own bombers make up. Dividing the wings among enemies was left out: it would weaken
+each raid.
+
+A player's **Auto** (on by default; `te_aw_manual` when off) and every AI country aim each month at the enemy whom one
+raid would hurt most under the order in force (`te_aw_pick_best`), and change only for one better by a quarter. Next Enemy
+turns Auto off. Allies help only against a country they fight too
+(`te_aw_mark_allies`).
+
 ## Reach
 
 Range counts from Air Bases, not from any land our side holds (owner, 2026-12-28). `te_aw_mark_side` lists our side's states
@@ -80,8 +96,9 @@ with a base, "our side" being every co-belligerent, and `te_aw_mark_reach` write
 1 in a base's strategic region, next to a base's state, or on the same Sea Node; 0.7 in the rest of a region reached so;
 otherwise 0, 0.4 with Jet Engine Technology and 0.7 with Supersonic Aircraft, or more with the late fuels. With no base on
 our side nothing is in reach, whatever the technology. A base in a state the enemy holds launches nothing
-(`te_aw_can_launch`), though its wings still count. A state our side already occupies is out. This doesn't use the nuclear
-system's `nd_reach` lists, which exist only for armed countries.
+(`te_aw_can_launch`), though its wings still count. A state our side already occupies is out. An ally's
+base counts only against enemies that ally fights: in separate wars `te_aw_mark_side_against` marks the side again for
+each enemy. The map shows the whole side's range. This doesn't use the nuclear system's `nd_reach` lists, which exist only for armed countries.
 
 One effect rates a state, `te_aw_rate_reach`, and the Map Room's Bomber Range (116) asks it for every state in the world, at
 peace too, so the map and the raids can't disagree. The entry paints
@@ -90,7 +107,7 @@ as old as the month.
 
 ## A Raid
 
-The share that gets through is wings sent ÷ (wings sent + defense). It is also the most damage a state can take, halved by
+The share that gets through is wings sent ÷ (wings sent + defense), with the wings of everyone who bombs the country. It is also the most damage a state can take, halved by
 a Missile Defense System. Bombers fill the best state first (GDP for industry, infrastructure for railways, people for
 cities, each times its reach and what still stands), one wing for each million people and at least one, then go on to the
 next. Wings left over go round again, three times at most. A full raid does 0.3 × the state's limit × reach × technology
@@ -131,7 +148,8 @@ have Radar; the first two and the last 10 Military Base levels.
 Raids on cities (and only those) add 0.39 infamy a month times the share of wings that bomb, under infamy's decay, and a
 UN aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid them.
 
-`te_aw_terror` is the city damage averaged over the bombed country's people. Its war support a beat is that times −3 at
+`te_aw_terror` is the city damage averaged over the bombed country's people. It counts in every war that one of the
+bombers is in (`te_aw_raiders`). Its war support a beat is that times −3 at
 first, fading to −1 over a year. It never helps the bombed country.
 
 ## The AI

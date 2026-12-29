@@ -5,7 +5,10 @@ pmg_base_building_air_base = {
 	production_methods = {
 		pm_air_base
 		pm_air_base_jets
+		pm_air_base_supersonic
 		pm_air_base_stealth
+		pm_air_base_aerospace
+		pm_air_base_orbital
 	}
 }
 
