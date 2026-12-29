@@ -284,6 +284,7 @@ types te_aw_widget_types
 	### (gui_modding_guide.md gotcha #53). 24 + 118 + 44 + 158 + 104 and four gaps of 8 = 480.
 	type te_aw_raid_row = flowcontainer {
 		direction = horizontal
+		ignoreinvisible = yes
 		spacing = 8
 
 		icon = {
@@ -292,9 +293,17 @@ types te_aw_widget_types
 			block "raid_icon" {}
 		}
 		te_ct_text = {
+			visible = "[Not( GreaterThan_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_second'), '(CFixedPoint)0' ) )]"
 			minimumsize = { 118 -1 }
 			maximumsize = { 118 -1 }
 			text = "te_aw_row_state"
+		}
+		### One the spare wings go on to, under its country's flag.
+		te_ct_text = {
+			visible = "[GreaterThan_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_second'), '(CFixedPoint)0' )]"
+			minimumsize = { 118 -1 }
+			maximumsize = { 118 -1 }
+			text = "te_aw_row_state_second"
 		}
 		te_ct_text = {
 			minimumsize = { 44 -1 }
@@ -625,7 +634,7 @@ types te_aw_widget_types
 				tooltip = "te_aw_status_no_reach_tt"
 				text = "te_aw_status_no_reach"
 			}
-			### Whom we bomb: one enemy a month, and the others left alone.
+			### Whom we bomb: one enemy a month, a second with the spare wings, and the others left alone.
 			### The button's row is 364 + 108 and a gap of 8 = 480.
 			te_aw_enemy_line = {
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_state'), '(CFixedPoint)2' )]"
@@ -636,6 +645,17 @@ types te_aw_widget_types
 				blockoverride "line_figure" {
 					tooltip = "te_aw_enemy_defense_tt"
 					text = "te_aw_enemy_defense"
+				}
+			}
+			te_aw_enemy_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_goes_on'), '(CFixedPoint)0' )]"
+				blockoverride "line_text" {
+					tooltip = "te_aw_second_tt"
+					text = "te_aw_second_name"
+				}
+				blockoverride "line_figure" {
+					tooltip = "te_aw_second_tt"
+					text = "te_aw_second_wings"
 				}
 			}
 			te_ct_text = {
@@ -1056,6 +1076,17 @@ types te_aw_widget_types
 				}
 				blockoverride "line_figure" {
 					text = "te_aw_next_wings_line"
+				}
+			}
+			te_aw_enemy_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_goes_on'), '(CFixedPoint)0' )]"
+				blockoverride "line_text" {
+					tooltip = "te_aw_second_tt"
+					text = "te_aw_second_name"
+				}
+				blockoverride "line_figure" {
+					tooltip = "te_aw_second_tt"
+					text = "te_aw_second_wings"
 				}
 			}
 			flowcontainer = {
@@ -1610,6 +1641,17 @@ types te_aw_widget_types
 			blockoverride "line_figure" {
 				tooltip = "te_aw_share_through_tt"
 				text = "te_aw_entry_through"
+			}
+		}
+		te_aw_enemy_line = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_goes_on'), '(CFixedPoint)0' )]"
+			blockoverride "line_text" {
+				tooltip = "te_aw_second_tt"
+				text = "te_aw_second_name"
+			}
+			blockoverride "line_figure" {
+				tooltip = "te_aw_second_tt"
+				text = "te_aw_second_wings"
 			}
 		}
 		flowcontainer = {
