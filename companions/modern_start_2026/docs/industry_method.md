@@ -27,6 +27,7 @@ worked out says "Estimate" in its note. A country the sources leave out has no r
 | `grain` *, `meat` *, million tonnes | 2024 | nearly all countries | 3,130 of 3,130, 374 of 374 |
 | `fertilizer_nitrogen`, `_phosphate`, `_potash` *, million tonnes of nutrient | 2024 | 69, 50, 24 | 124, 47, 44 of the same |
 | `cotton`, thousand tonnes of lint | harvest of 2025/26 | 23 | 25,600 of 26,570 |
+| `plastics`, million tonnes: published for eight regions, and shared out by GDP within all but China and Japan | 2024 | 92 | 425 of 431 |
 | `cement`, million tonnes | 2025 for 14, 2023 for the rest | 133 | 3,770 of 3,800 |
 
 **Minerals** (lithium, rare earths, nickel, cobalt, manganese, graphite, platinum metals, bauxite, potash, phosphate) are in

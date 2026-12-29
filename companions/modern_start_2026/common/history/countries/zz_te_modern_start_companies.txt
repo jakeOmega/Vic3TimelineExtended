@@ -342,11 +342,6 @@ COUNTRIES = {
 			set_company_establishment_date = 1989.8.8
 			set_company_state_region = s:STATE_INGRIA
 		}
-		add_company = company_type:company_izhevsk_arms_plant
-		company:company_izhevsk_arms_plant = {
-			set_company_establishment_date = 1807.6.10
-			set_company_state_region = s:STATE_VYATKA
-		}
 		add_company = company_type:company_rosatom
 		company:company_rosatom = {
 			set_company_establishment_date = 2007.12.18

@@ -1,5 +1,5 @@
 tag,used,february,july,note
-CHI,0.66,0.97,0.99,"A country's share of the world's GDP in the census of February 1 and July 1, 2026, over its share by income (Territory.output with every factor at 1): the geometric mean of the twenty-fourth test game (files of 2757d935e) and of the row before it, a mean over the twenty-first to twenty-third, times the change in the factor since. used is the factor of the twenty-fourth"
+CHI,0.66,0.92,0.93,"A country's share of the world's GDP in the census of February 1 and July 1, 2026, over its share by income (Territory.output with every factor at 1): the geometric mean of the twenty-fourth test game (files of 2757d935e) and of the row before it, a mean over the twenty-first to twenty-third, times the change in the factor since. used is the factor of the twenty-fourth. China's were 0.97 and 0.99, with 4% of its output from car plants that went from the oldest method to electric cars by February; they now open on modern ones, and these figures give the 4% back in full"
 USA,1.00,0.97,1.02,
 BHT,0.84,0.99,0.97,
 RUS,0.82,1.00,1.05,

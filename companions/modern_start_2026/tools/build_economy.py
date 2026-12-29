@@ -79,6 +79,9 @@ BURNT = ("electricity_coal", "electricity_gas", "electricity_oil")
 # newest mills work, but on them alone they would employ a third of its people. The AI moves buildings to newer methods: with
 # rich countries two steps behind (2, 0), the factories of the fifteenth test game made a third more by the end of its first year
 OLDER = ((16000, (3, 1, 0)), (math.inf, (1, 0)))
+# China's car plants opened on the oldest method in the twenty-fifth test game and were on electric cars by February, as they are in reality.
+# They made 27% of the world's cars for the 10% planned
+CARS = "building_automotive_industry"
 # A plantation's newest method makes ten times as much a level as its oldest, so the AI turned to it at once: that and India's and China's
 # oldest factories made two fifths of what world output grew by from February to July in the nineteenth test game
 GRAINS = tuple(f"building_{b}" for b in "rye_farm wheat_farm rice_farm maize_farm millet_farm".split())
@@ -143,14 +146,14 @@ DUG = {"coal": {"building_coal_mine": 0.93, "building_graphite_mine": 0.07},
        "lead": {"building_lead_mine": 1.0}, "sulfur": {"building_sulfur_mine": 1.0},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
 # What a country digs a large part of and still buys abroad on balance, so its mines make no more than it uses itself. Otherwise
-# China, with its real steel, gave up its rice fields for the income it had from selling these (sources in docs/economy_method.md). It buys
-# coal too, but uses far less of it here than in reality, and would dig half as much
-BUYERS = {"CHI": ("iron", "copper", "lead", "sulfur")}
+# China, with its real steel and cars, gave up its rice fields for the income it had from selling these (sources in docs/economy_method.md)
+BUYERS = {"CHI": ("coal", "iron", "copper", "lead", "sulfur")}
 # Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that
 # is made at home whatever the table says)}, so that no industry leans on trade alone
 MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.5),    # at 0.2 Korea shipped more chips than the centers of its buyers carry
-        "automobiles": ("building_automotive_industry", ("motor_vehicles",), 0.4),
+        "automobiles": ("building_automotive_industry", ("motor_vehicles",), 0.5),
         "steel": ("building_steel_mill", ("steel_oxygen", "steel_electric", "steel_open_hearth"), 0.5),
+        "glass": ("building_glassworks", ("plastics",), 0.6),       # in the game a good for glass and plastics both
         "motor_ships": ("building_shipyard", ("ships",), 0.25),
         "fertilizer": ("building_chemical_plant", ("fertilizer_nitrogen",), 0.4),
         "aeroplanes": ("building_aerospace_industry", ("aircraft_revenue",), 0.15),
@@ -160,6 +163,8 @@ MADE = {"electronic_components": ("building_electronic_components_and_semiconduc
 MILL = "building_steel_mill"
 # Its furnaces that burn coal, oldest first. The others melt with electricity
 COAL_FURNACES = tuple(f"pm_{m}" for m in "blister_steel_process bessemer_process open_hearth_process basic_oxygen_steelmaking".split())
+# Those of MADE counted by what they make, and not by levels. A country on older methods fell short of its part by as much
+BY_OUTPUT = ("automobiles", "glass", "fertilizer")
 PITS = 0.4                  # the part of its income that all of a country's mines may bring in together
 LANDLESS = 15               # what a year's work in a simple factory adds, for the farmers a country has no land for
 SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
@@ -268,7 +273,7 @@ def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: flo
     richest may run farms, mines and factories a step behind that too, which takes more hands for the same output."""
     worked = building in FARMS | WILD | MINES | FACTORIES
     steps = next(steps for most, steps in OLDER if gdp < most) if worked else (0,)
-    if building in PLANTATIONS:
+    if building in PLANTATIONS or building == CARS:
         steps = (1, 0)
     found = {r.methods: r for behind in steps for r in ways(building, techs, laws, gdp, behind)}
     return [r for r in found.values() if any(v > 0 for v in r.goods.values())][-64:]
@@ -956,6 +961,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 rigs[0, i] = r.goods["oil"]
     # What a country has at least: its companies' own works, and in the big ones the mills that dressed the poor
     floors: list[tuple[list[int], float]] = []
+    worth: dict[int, np.ndarray] = {}       # {a floor: what a level of each of its recipes counts for, where they differ}
     for tag in {t.owner for t in members}:
         ours = [j for j, t in enumerate(members) if t.owner == tag]
         everyone = sum(members[j].population for j in ours)
@@ -972,9 +978,12 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         good = next((g for g, (factory, *_) in MADE.items() if factory == building), None)
         own = [i for lists, start, t in zip(kinds[building], starts, members) for i in lists
                if not good or t.recipes[i - start].goods.get(good, 0) > 0]
-        dug[k, own] = 1
+        made_by = [t.recipes[i - start].goods.get(good, 0) for lists, start, t in zip(kinds[building], starts, members) for i in lists if i in own]
+        each = np.array(made_by) / max(made_by) if good in BY_OUTPUT and own else np.ones(len(own))
+        dug[k, own] = each
         few = build_companies.needed()[members[0].owner, building.removeprefix("building_")]
         mined[building] = max(levels, few)      # a company's own works count
+        worth[len(floors)] = each
         floors.append((own, 0.9 * levels))
     grains = {crop: v for crop, v in grain_shares().get(members[0].owner, {}).items() if any(kinds.get(crop, []))}
     grains = {crop: v / sum(grains.values()) for crop, v in grains.items()}         # no state of China's may grow maize
@@ -982,7 +991,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     grown = {crop: [i for own in kinds[crop] for i in own] for crop in grains}
     kept = lil_matrix((len(floors) + len(grown), n))
     for k, (own, _) in enumerate(floors):
-        kept[k, own] = -1
+        kept[k, own] = -worth.get(k, np.ones(len(own)))
     for k, (crop, own) in enumerate(grown.items(), len(floors)):      # each grain at least part of its real share of the grain farms
         kept[k, sown] = GRAIN_SHARE * grains[crop]
         kept[k, own] = GRAIN_SHARE * grains[crop] - 1
@@ -1132,7 +1141,7 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                     most[tag] = r.goods[good] * min(sum(t.cap(mine) for t in members),
                                                    DIGGERS * sum(t.workforce for t in members) / r.jobs,
                                                    DIGGING * sum(t.output for t in members) / max(worth, 1.0))
-                    if good in BUYERS.get(tag, ()):
+                    if good in BUYERS.get(tag, ()) and mine == f"building_{good}_mine":     # it leads the world in graphite
                         most[tag] = min(most[tag], part * books[tag][good][1])
             left, open_, got = part * wanted, set(best), defaultdict(float)
             while left > 1 and open_:

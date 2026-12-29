@@ -4162,6 +4162,36 @@ REPLACE:pm_smart_miners_building_lead_mine = {
 		}
 	}
 }
+REPLACE:pm_smart_miners_building_lithium_mine = {
+	texture = "gfx/interface/icons/production_method_icons/pm_smart_miners_building_coal_mine.dds"
+	unlocking_technologies = { internet_of_things }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 10
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 35
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 30
+			goods_input_electronic_components_add = 30
+			goods_input_robotics_add = 50
+			goods_input_digital_access_add = 20
+			goods_input_telephones_add = 20
+			goods_output_tech_metals_add = 450
+			goods_output_glass_add = 50
+			goods_output_fertilizer_add = 66.7
+		}
+		level_scaled = {
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 2000
+		}
+	}
+}
 REPLACE:pm_smart_miners_building_manganese_mine = {
 	texture = "gfx/interface/icons/production_method_icons/pm_smart_miners_building_coal_mine.dds"
 	unlocking_technologies = { internet_of_things }

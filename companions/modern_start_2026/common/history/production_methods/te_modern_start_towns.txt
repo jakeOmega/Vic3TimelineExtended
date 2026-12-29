@@ -2144,8 +2144,8 @@ PRODUCTION_METHODS = {
 	}
 	c:NOR ?= {
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_market_stalls } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_market_squares } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
 		}
 		every_scope_state = {
 			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_led_streetlights } } }

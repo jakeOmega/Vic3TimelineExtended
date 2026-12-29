@@ -126,10 +126,15 @@ countries, since the Congo is too poor in the plan to run more mines.
   `data/industry.csv`), each on the newest method it knows of that kind, and the balance sees both as one kind of mill. Left to choose, the plan
   ran China's on an electric method with more jobs, though 89% of its steel comes from coal, and in the twenty-fifth test game the world's steel
   gave off 2% of all emissions where really it is about 7%. A coal furnace makes more, so China's part of the world's steel rose from 23% to 33%.
-- **What China buys.** China digs a large part of the world's copper, lead and sulfur and still buys more abroad, so its mines make no more than it
+- **What China buys.** China digs a large part of the world's coal, copper, lead and sulfur and still buys more abroad, so its mines make no more than it
   uses (`BUYERS`; in 2025 it imported 30 million tonnes of [copper ore](https://www.miningweekly.com/article/chinas-2025-copper-imports-lowest-since-2020-amid-major-price-rally-2026-01-14),
   1.4 of [lead concentrate](https://static-metal.smm.cn/production/subscribe/email/SzjgS20260209180050.pdf) and 9.6 of
   [sulfur](https://news.metal.com/newscontent/103899139-smm-analysis-after-sulfur-breaks-through-1200-how-far-is-the-ceiling)). Selling them as well as its real steel filled the income the plan allows it, and 13 million fewer worked in its rice fields.
+- **Cars, plastics and fertilizer.** These are held to a country's part of the world's output by what its factories make and not by how many it has
+  (`BY_OUTPUT`): on older methods China fell well short of its part. The game's glass stands for plastics too, so glassworks follow `plastics` in
+  `data/industry.csv`. China opens about halfway between the old plan and its real part: 23% of the cars and 20% of the glass and plastics.
+  All car plants open on one of a country's two newest methods, since China's went from the oldest to electric cars within a month in the
+  twenty-fifth test game. That added 4% to its output, which `data/measured.csv` had counted, so its row there is 4% lower.
 - **Gas.** The game has no such good, so a gas plant burns coal here, with a method of this mod's own that halves its emissions
   (`pm_te_modern_start_natural_gas`). Countries that burn more gas than coal have it (`on_gas`), Russia among them. Without it America
   emitted more than China in the sixteenth test game. In the seventeenth the main mod's carbon capture stood for gas, and its steel, engines and

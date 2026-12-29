@@ -82,7 +82,7 @@ class IndustryTest(EconomyTest):
              "oil_refining_capacity": (103756, 0.03), "ships": (77300, 0.01),
              "refrigerator_exports": (66, 0.03), "air_conditioner_exports": (70.3, 0.05), "tourist_arrivals": (1520, 0.16),
              "air_passengers": (4269, 0.01), "grain": (3133, 0.01), "meat": (374, 0.01), "fertilizer": (215.6, 0.01),
-             "cotton": (26570, 0.05), "cement": (3800, 0.02)}
+             "cotton": (26570, 0.05), "cement": (3800, 0.02), "plastics": (430.9, 0.02)}
 
     def test_rows_are_sound(self):
         known = {r["key"] for r in table("sources/industry.csv")}
@@ -305,6 +305,17 @@ class ModernEconomyTest(EconomyTest):
         self.assertLessEqual({"CHI", "SKO", "JAP"}, set(self.most("shipyard")))
         self.assertIn("USA", self.most("aerospace_industry", 3))
         self.assertLessEqual({"CHI", "USA", "JAP", "SKO"}, set(self.most("electronic_components_and_semiconductor_industry", 8)))
+
+    def test_china_makes_the_most_cars_and_plastics(self):
+        self.assertEqual("CHI", self.most("automotive_industry")[0])
+        self.assertEqual("CHI", self.most("glassworks")[0])
+
+    def test_chinas_car_plants_open_on_modern_methods(self):
+        # China's went from it to electric cars within a month in the twenty-fifth test game, and made nearly three times as many cars
+        text = script("history/buildings/te_modern_start_east_asia.txt")
+        china = [part for part in text.split("create_building = {") if '"building_automotive_industry"' in part and '"c:CHI"' in part]
+        self.assertTrue(china)
+        self.assertFalse([part for part in china if '"pm_automobile_production"' in part])
 
     def test_ores_are_dug_where_they_really_are(self):
         self.assertLessEqual({"AST", "BRZ", "BHT"}, set(self.most("iron_mine", 10)))
