@@ -537,4 +537,35 @@ colors = {
 	te_jmap_io_subject = hsv360 { 152 30 78 }
 	te_jmap_io_against = hsv360 { 356 78 62 }
 	te_jmap_io_vote = hsv360 { 42 94 94 }
+
+	# je_te_map_room: Elections and Leading Parties (2026-12-29), a color a party type (te_el_party_code), the game's own where
+	# it can be told apart from the rest; pale where the race is close. A state that casts no vote te_jmap_none.
+	te_jmap_el_1 = hsv360 { 117 66 58 } # agrarian
+	te_jmap_el_1_pale = hsv360 { 117 25 96 }
+	te_jmap_el_2 = hsv360 { 0 0 15 } # anarchist
+	te_jmap_el_2_pale = hsv360 { 0 0 62 }
+	te_jmap_el_3 = hsv360 { 0 88 42 } # communist
+	te_jmap_el_3_pale = hsv360 { 0 33 96 }
+	te_jmap_el_4 = hsv360 { 263 64 66 } # conservative
+	te_jmap_el_4_pale = hsv360 { 263 24 96 }
+	te_jmap_el_5 = hsv360 { 236 78 78 } # fascist
+	te_jmap_el_5_pale = hsv360 { 236 30 96 }
+	te_jmap_el_6 = hsv360 { 17 75 92 } # free_trade
+	te_jmap_el_6_pale = hsv360 { 17 28 96 }
+	te_jmap_el_7 = hsv360 { 50 95 98 } # liberal
+	te_jmap_el_7_pale = hsv360 { 50 36 96 }
+	te_jmap_el_8 = hsv360 { 36 62 46 } # military
+	te_jmap_el_8_pale = hsv360 { 36 24 96 }
+	te_jmap_el_9 = hsv360 { 348 45 96 } # radical
+	te_jmap_el_9_pale = hsv360 { 348 17 96 }
+	te_jmap_el_10 = hsv360 { 188 42 86 } # religious
+	te_jmap_el_10_pale = hsv360 { 188 16 96 }
+	te_jmap_el_11 = hsv360 { 0 88 86 } # socialist
+	te_jmap_el_11_pale = hsv360 { 0 33 96 }
+	te_jmap_el_12 = hsv360 { 84 78 74 } # green
+	te_jmap_el_12_pale = hsv360 { 84 30 96 }
+	te_jmap_el_13 = hsv360 { 315 68 74 } # populist
+	te_jmap_el_13_pale = hsv360 { 315 26 96 }
+	te_jmap_el_14 = hsv360 { 207 62 68 } # technocratic
+	te_jmap_el_14_pale = hsv360 { 207 24 96 }
 }

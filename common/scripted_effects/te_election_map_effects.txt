@@ -1,0 +1,687 @@
+﻿# The Elections maps (the Map Room's 120 and 121; docs/systems/mod_systems/journal_map_modes.md, Elections; the owner,
+# 2026-12-29).
+#
+# Script can't read a party's votes by state, nor which interest group a pop backs. It can read what every pop's vote
+# counts for (its profession, wealth, literacy and acceptance under the country's laws) and each group's share of the
+# political strength in a state, which has wealth in it as well as votes. So for each state te_el_state:
+#   1. walks the pops for each profession's strength (te_el_s_<profession>) and the part of it that is votes (te_el_v_);
+#   2. starts from the professions' usual groups (te_el_a_<group>_<profession>) and fits them, turn about, to each group's
+#      strength in the state and each profession's (te_el_fit), which gives each profession's groups there;
+#   3. applies those to the votes alone, so wealth counts only as far as the voting law lets it;
+#   4. sums each party's groups, by the party's momentum (te_el_party_votes), and stores the five largest.
+# It takes the voters of a profession to lean as its other members do.
+#
+# State variables, the forecast's (te_el_f_*, 62 days) and the last election's (te_el_r_*, kept to the next): code (the
+# leading party's type, te_el_party_code), lead (its lead over the next, 0 to 1), p1 to p5 (the parties) and s1 to s5
+# (their shares), and te_el_r_of, the country that voted. Country: te_el_f_fresh (the forecast is under a month
+# old), te_el_r_year. Interest group, only while a run lasts: te_el_v and te_el_nv.
+
+# Country scope, the maps' viewer, from te_jmap_note_viewer while 120 is the pick: the forecast at once, unless there is
+# one. After that each state has it again at its own monthly pulse (te_el_monthly_state), so the work is spread over the
+# month.
+te_el_forecast = {
+	# The click-only marker, as te_jmap_store_reach's: a pick's tooltip walks this and writes nothing.
+	set_variable = te_el_running
+	if = {
+		limit = {
+			has_variable = te_el_running
+			NOT = { has_variable = te_el_f_fresh }
+			country_has_voting_franchise = yes
+		}
+		te_el_count = yes
+	}
+	if = {
+		limit = { has_variable = te_el_running }
+		remove_variable = te_el_running
+	}
+}
+
+# Country scope, a player's, as its campaign ends: the vote counted a last time and kept.
+te_el_election = {
+	te_el_count = yes
+	set_variable = { name = te_el_r_year value = year }
+	every_scope_state = {
+		te_el_keep_clear = yes
+		if = {
+			limit = { has_variable = te_el_f_code }
+			set_variable = { name = te_el_r_of value = scope:te_el_c }
+			set_variable = { name = te_el_r_code value = var:te_el_f_code }
+			set_variable = { name = te_el_r_lead value = var:te_el_f_lead }
+			te_el_keep = { N = 1 }
+			te_el_keep = { N = 2 }
+			te_el_keep = { N = 3 }
+			te_el_keep = { N = 4 }
+			te_el_keep = { N = 5 }
+		}
+	}
+	te_el_selfcheck = yes
+}
+te_el_keep = {
+	if = {
+		limit = { has_variable = te_el_f_p$N$ }
+		set_variable = { name = te_el_r_p$N$ value = var:te_el_f_p$N$ }
+		set_variable = { name = te_el_r_s$N$ value = var:te_el_f_s$N$ }
+	}
+}
+te_el_keep_clear = {
+	te_el_drop = { V = te_el_r_of }
+	te_el_drop = { V = te_el_r_code }
+	te_el_drop = { V = te_el_r_lead }
+	te_el_drop = { V = te_el_r_p1 }
+	te_el_drop = { V = te_el_r_p2 }
+	te_el_drop = { V = te_el_r_p3 }
+	te_el_drop = { V = te_el_r_p4 }
+	te_el_drop = { V = te_el_r_p5 }
+	te_el_drop = { V = te_el_r_s1 }
+	te_el_drop = { V = te_el_r_s2 }
+	te_el_drop = { V = te_el_r_s3 }
+	te_el_drop = { V = te_el_r_s4 }
+	te_el_drop = { V = te_el_r_s5 }
+}
+te_el_drop = {
+	if = {
+		limit = { has_variable = $V$ }
+		remove_variable = $V$
+	}
+}
+
+# Country scope: every state counted.
+te_el_count = {
+	te_el_prepare = yes
+	every_interest_group = { set_variable = { name = te_el_nv value = 0 } }
+	every_scope_state = { te_el_state = yes }
+	set_variable = { name = te_el_f_fresh value = 1 days = 31 }
+}
+
+# Country scope: what its laws make a vote worth, read once for all its pops, in local variables. te_el_a<n>, what a vote
+# of acceptance status n counts (0 where it has none), and te_el_b<n>, its political strength.
+te_el_prepare = {
+	save_scope_as = te_el_c
+	set_local_variable = { name = te_el_base value = modifier:country_voting_power_base_add }
+	set_local_variable = { name = te_el_lit value = modifier:country_voting_power_from_literacy_add }
+	set_local_variable = { name = te_el_floor value = modifier:country_voting_power_wealth_threshold_add }
+	set_local_variable = { name = te_el_mult value = { value = 1 add = modifier:country_voting_power_mult min = 0 } }
+	te_el_status = { N = 1 S = violent_hostility }
+	te_el_status = { N = 2 S = cultural_erasure }
+	te_el_status = { N = 3 S = open_prejudice }
+	te_el_status = { N = 4 S = second_rate_citizen }
+	te_el_status = { N = 5 S = full_acceptance }
+	# A slave votes only where a law gives slaves the vote.
+	set_local_variable = { name = te_el_free value = 1 }
+	set_local_variable = { name = te_el_unfree value = 0 }
+	# How far the professions take part in politics (political_engagement_mult, common/pop_types).
+	set_local_variable = { name = te_el_m_none value = 1 }
+	set_local_variable = { name = te_el_m_agitated value = 1 }
+	if = {
+		limit = { has_technology_researched = political_agitation }
+		set_local_variable = { name = te_el_m_agitated value = 1.5 }
+	}
+	set_local_variable = { name = te_el_m_labor value = local_var:te_el_m_agitated }
+	if = {
+		limit = { NOT = { has_technology_researched = labor_movement } }
+		change_local_variable = { name = te_el_m_labor multiply = 0.75 }
+	}
+	if = {
+		limit = { has_factory_councils_law_or_amendment = yes }
+		change_local_variable = { name = te_el_m_labor multiply = 1.5 }
+	}
+}
+te_el_status = {
+	set_local_variable = { name = te_el_a$N$ value = 0 }
+	if = {
+		limit = { modifier:country_allow_voting_$S$_bool = yes }
+		set_local_variable = { name = te_el_a$N$ value = { value = 1 add = modifier:country_voting_power_$S$_mult min = 0 } }
+	}
+	set_local_variable = { name = te_el_b$N$ value = { value = 1 add = modifier:country_political_strength_$S$_mult min = 0 } }
+}
+
+# State scope, one of scope:te_el_c's states, after te_el_prepare: its forecast. An unincorporated state doesn't vote.
+te_el_state = {
+	te_el_forget = yes
+	if = {
+		limit = { is_incorporated = yes }
+		save_scope_as = te_el_s
+		te_el_walk = yes
+		if = {
+			limit = {
+				local_var:te_el_all > 0
+				local_var:te_el_cast > 0
+			}
+			te_el_fit = yes
+			te_el_store = yes
+		}
+	}
+}
+te_el_forget = {
+	te_el_drop = { V = te_el_f_code }
+	te_el_drop = { V = te_el_f_lead }
+	te_el_drop = { V = te_el_f_p1 }
+	te_el_drop = { V = te_el_f_p2 }
+	te_el_drop = { V = te_el_f_p3 }
+	te_el_drop = { V = te_el_f_p4 }
+	te_el_drop = { V = te_el_f_p5 }
+	te_el_drop = { V = te_el_f_s1 }
+	te_el_drop = { V = te_el_f_s2 }
+	te_el_drop = { V = te_el_f_s3 }
+	te_el_drop = { V = te_el_f_s4 }
+	te_el_drop = { V = te_el_f_s5 }
+}
+
+# State scope: each profession's political strength and its votes, thousands of people at a time.
+te_el_walk = {
+	set_local_variable = { name = te_el_s_aristocrats value = 0 }
+	set_local_variable = { name = te_el_v_aristocrats value = 0 }
+	set_local_variable = { name = te_el_s_capitalists value = 0 }
+	set_local_variable = { name = te_el_v_capitalists value = 0 }
+	set_local_variable = { name = te_el_s_clergymen value = 0 }
+	set_local_variable = { name = te_el_v_clergymen value = 0 }
+	set_local_variable = { name = te_el_s_officers value = 0 }
+	set_local_variable = { name = te_el_v_officers value = 0 }
+	set_local_variable = { name = te_el_s_bureaucrats value = 0 }
+	set_local_variable = { name = te_el_v_bureaucrats value = 0 }
+	set_local_variable = { name = te_el_s_academics value = 0 }
+	set_local_variable = { name = te_el_v_academics value = 0 }
+	set_local_variable = { name = te_el_s_engineers value = 0 }
+	set_local_variable = { name = te_el_v_engineers value = 0 }
+	set_local_variable = { name = te_el_s_shopkeepers value = 0 }
+	set_local_variable = { name = te_el_v_shopkeepers value = 0 }
+	set_local_variable = { name = te_el_s_clerks value = 0 }
+	set_local_variable = { name = te_el_v_clerks value = 0 }
+	set_local_variable = { name = te_el_s_machinists value = 0 }
+	set_local_variable = { name = te_el_v_machinists value = 0 }
+	set_local_variable = { name = te_el_s_laborers value = 0 }
+	set_local_variable = { name = te_el_v_laborers value = 0 }
+	set_local_variable = { name = te_el_s_farmers value = 0 }
+	set_local_variable = { name = te_el_v_farmers value = 0 }
+	set_local_variable = { name = te_el_s_soldiers value = 0 }
+	set_local_variable = { name = te_el_v_soldiers value = 0 }
+	set_local_variable = { name = te_el_s_peasants value = 0 }
+	set_local_variable = { name = te_el_v_peasants value = 0 }
+	set_local_variable = { name = te_el_s_slaves value = 0 }
+	set_local_variable = { name = te_el_v_slaves value = 0 }
+	set_local_variable = { name = te_el_deps value = modifier:state_dependent_political_participation_add }
+	set_local_variable = { name = te_el_rich value = { value = 1 add = modifier:state_political_strength_from_wealth_mult min = 0 } }
+	every_scope_pop = {
+		if = {
+			limit = { pop_acceptance >= acceptance_status_5 }
+			set_local_variable = { name = te_el_a value = local_var:te_el_a5 }
+			set_local_variable = { name = te_el_b value = local_var:te_el_b5 }
+		}
+		else_if = {
+			limit = { pop_acceptance >= acceptance_status_4 }
+			set_local_variable = { name = te_el_a value = local_var:te_el_a4 }
+			set_local_variable = { name = te_el_b value = local_var:te_el_b4 }
+		}
+		else_if = {
+			limit = { pop_acceptance >= acceptance_status_3 }
+			set_local_variable = { name = te_el_a value = local_var:te_el_a3 }
+			set_local_variable = { name = te_el_b value = local_var:te_el_b3 }
+		}
+		else_if = {
+			limit = { pop_acceptance >= acceptance_status_2 }
+			set_local_variable = { name = te_el_a value = local_var:te_el_a2 }
+			set_local_variable = { name = te_el_b value = local_var:te_el_b2 }
+		}
+		else = {
+			set_local_variable = { name = te_el_a value = local_var:te_el_a1 }
+			set_local_variable = { name = te_el_b value = local_var:te_el_b1 }
+		}
+		if = {
+			limit = { is_pop_type = laborers }
+			te_el_add = { K = laborers B = 0.1 L = 0.7 M = labor F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = peasants }
+			te_el_add = { K = peasants B = 0.1 L = 0.5 M = agitated F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = farmers }
+			te_el_add = { K = farmers B = 0.4 L = 0.4 M = agitated F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = machinists }
+			te_el_add = { K = machinists B = 0.25 L = 0.6 M = labor F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = clerks }
+			te_el_add = { K = clerks B = 0.2 L = 0.6 M = agitated F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = shopkeepers }
+			te_el_add = { K = shopkeepers B = 0.3 L = 0.6 M = none F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = soldiers }
+			te_el_add = { K = soldiers B = 0.2 L = 0.6 M = agitated F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = clergymen }
+			te_el_add = { K = clergymen B = 0.5 L = 0.5 M = none F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = aristocrats }
+			te_el_add = { K = aristocrats B = 0.7 L = 0.3 M = none F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = bureaucrats }
+			te_el_add = { K = bureaucrats B = 0.5 L = 0.5 M = none F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = capitalists }
+			te_el_add = { K = capitalists B = 0.7 L = 0.3 M = none F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = engineers }
+			te_el_add = { K = engineers B = 0.5 L = 1 M = agitated F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = officers }
+			te_el_add = { K = officers B = 0.7 L = 0.3 M = none F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = academics }
+			te_el_add = { K = academics B = 0.7 L = 0.3 M = none F = free }
+		}
+		else_if = {
+			limit = { is_pop_type = slaves }
+			te_el_add = { K = slaves B = 0.1 L = 0.8 M = none F = unfree }
+		}
+		else_if = {
+			limit = { is_pop_type = spacers }
+			te_el_add = { K = soldiers B = 0.2 L = 0.6 M = agitated F = free }
+		}
+	}
+	set_local_variable = { name = te_el_all value = 0 }
+	set_local_variable = { name = te_el_cast value = 0 }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_aristocrats }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_aristocrats }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_capitalists }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_capitalists }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_clergymen }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_clergymen }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_officers }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_officers }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_bureaucrats }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_bureaucrats }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_academics }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_academics }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_engineers }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_engineers }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_shopkeepers }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_shopkeepers }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_clerks }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_clerks }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_machinists }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_machinists }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_laborers }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_laborers }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_farmers }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_farmers }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_soldiers }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_soldiers }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_peasants }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_peasants }
+	change_local_variable = { name = te_el_all add = local_var:te_el_s_slaves }
+	change_local_variable = { name = te_el_cast add = local_var:te_el_v_slaves }
+}
+# Pop scope, of profession K: B and L, how many of its people take part in politics and how much their literacy adds
+# (political_engagement_base and _literacy_factor), M what multiplies it, F free or unfree.
+te_el_add = {
+	set_local_variable = {
+		name = te_el_n
+		value = {
+			value = dependents
+			multiply = local_var:te_el_deps
+			add = workforce
+			multiply = {
+				value = literacy_rate
+				multiply = $L$
+				add = $B$
+				multiply = local_var:te_el_m_$M$
+				max = 1
+			}
+			multiply = local_var:te_el_b
+			divide = 1000
+		}
+	}
+	set_local_variable = { name = te_el_vote value = 0 }
+	if = {
+		limit = {
+			local_var:te_el_a > 0
+			wealth >= local_var:te_el_floor
+		}
+		set_local_variable = {
+			name = te_el_vote
+			value = {
+				value = literacy_rate
+				multiply = local_var:te_el_lit
+				add = local_var:te_el_base
+				multiply = local_var:te_el_$F$
+				add = scope:te_el_c.modifier:country_$K$_voting_power_add
+				multiply = local_var:te_el_mult
+				multiply = local_var:te_el_a
+				multiply = local_var:te_el_n
+				min = 0
+			}
+		}
+	}
+	change_local_variable = { name = te_el_v_$K$ add = local_var:te_el_vote }
+	change_local_variable = { name = te_el_s_$K$ add = local_var:te_el_vote }
+	change_local_variable = {
+		name = te_el_s_$K$
+		add = {
+			value = te_el_wealth_strength
+			multiply = local_var:te_el_rich
+			multiply = local_var:te_el_n
+		}
+	}
+}
+
+# State scope (scope:te_el_s), after te_el_walk: each profession's groups, fitted. Three sets of locals:
+#   te_el_t_<group>       its share of the state's political strength, in percent
+#   te_el_r_<profession>  and te_el_c_<group>, the factors: a profession's strength for a group is the usual weight by both.
+# A turn sets every group's factor so that the professions' strengths for it sum to its own, then every profession's so
+# that the groups sum to its own; four turns are within a point or so. Then te_el_o_<group>, its votes.
+te_el_fit = {
+	te_el_share = { G = landowners }
+	te_el_share = { G = devout }
+	te_el_share = { G = rural_folk }
+	te_el_share = { G = industrialists }
+	te_el_share = { G = petty_bourgeoisie }
+	te_el_share = { G = trade_unions }
+	te_el_share = { G = intelligentsia }
+	te_el_share = { G = armed_forces }
+	te_el_start = { K = aristocrats }
+	te_el_start = { K = capitalists }
+	te_el_start = { K = clergymen }
+	te_el_start = { K = officers }
+	te_el_start = { K = bureaucrats }
+	te_el_start = { K = academics }
+	te_el_start = { K = engineers }
+	te_el_start = { K = shopkeepers }
+	te_el_start = { K = clerks }
+	te_el_start = { K = machinists }
+	te_el_start = { K = laborers }
+	te_el_start = { K = farmers }
+	te_el_start = { K = soldiers }
+	te_el_start = { K = peasants }
+	te_el_start = { K = slaves }
+	while = {
+		count = 4
+		te_el_group = { G = landowners P = r }
+		te_el_factor = { G = landowners }
+		te_el_group = { G = devout P = r }
+		te_el_factor = { G = devout }
+		te_el_group = { G = rural_folk P = r }
+		te_el_factor = { G = rural_folk }
+		te_el_group = { G = industrialists P = r }
+		te_el_factor = { G = industrialists }
+		te_el_group = { G = petty_bourgeoisie P = r }
+		te_el_factor = { G = petty_bourgeoisie }
+		te_el_group = { G = trade_unions P = r }
+		te_el_factor = { G = trade_unions }
+		te_el_group = { G = intelligentsia P = r }
+		te_el_factor = { G = intelligentsia }
+		te_el_group = { G = armed_forces P = r }
+		te_el_factor = { G = armed_forces }
+		te_el_profession = { K = aristocrats }
+		te_el_profession = { K = capitalists }
+		te_el_profession = { K = clergymen }
+		te_el_profession = { K = officers }
+		te_el_profession = { K = bureaucrats }
+		te_el_profession = { K = academics }
+		te_el_profession = { K = engineers }
+		te_el_profession = { K = shopkeepers }
+		te_el_profession = { K = clerks }
+		te_el_profession = { K = machinists }
+		te_el_profession = { K = laborers }
+		te_el_profession = { K = farmers }
+		te_el_profession = { K = soldiers }
+		te_el_profession = { K = peasants }
+		te_el_profession = { K = slaves }
+	}
+	te_el_voters = { K = aristocrats }
+	te_el_voters = { K = capitalists }
+	te_el_voters = { K = clergymen }
+	te_el_voters = { K = officers }
+	te_el_voters = { K = bureaucrats }
+	te_el_voters = { K = academics }
+	te_el_voters = { K = engineers }
+	te_el_voters = { K = shopkeepers }
+	te_el_voters = { K = clerks }
+	te_el_voters = { K = machinists }
+	te_el_voters = { K = laborers }
+	te_el_voters = { K = farmers }
+	te_el_voters = { K = soldiers }
+	te_el_voters = { K = peasants }
+	te_el_voters = { K = slaves }
+	te_el_group = { G = landowners P = w }
+	te_el_votes = { G = landowners }
+	te_el_group = { G = devout P = w }
+	te_el_votes = { G = devout }
+	te_el_group = { G = rural_folk P = w }
+	te_el_votes = { G = rural_folk }
+	te_el_group = { G = industrialists P = w }
+	te_el_votes = { G = industrialists }
+	te_el_group = { G = petty_bourgeoisie P = w }
+	te_el_votes = { G = petty_bourgeoisie }
+	te_el_group = { G = trade_unions P = w }
+	te_el_votes = { G = trade_unions }
+	te_el_group = { G = intelligentsia P = w }
+	te_el_votes = { G = intelligentsia }
+	te_el_group = { G = armed_forces P = w }
+	te_el_votes = { G = armed_forces }
+}
+te_el_share = {
+	set_local_variable = { name = te_el_t_$G$ value = 0 }
+	set_local_variable = { name = te_el_c_$G$ value = 0 }
+	scope:te_el_c = {
+		ig:ig_$G$ ?= { save_scope_as = te_el_ig }
+	}
+	if = {
+		limit = { exists = scope:te_el_ig }
+		set_local_variable = { name = te_el_t_$G$ value = { value = "ig_state_pol_strength_share(scope:te_el_ig)" multiply = 100 } }
+	}
+	clear_saved_scope = te_el_ig
+}
+# A profession's strength as a percentage of the state's, and its first factor.
+te_el_start = {
+	set_local_variable = { name = te_el_p_$K$ value = { value = local_var:te_el_s_$K$ multiply = 100 divide = local_var:te_el_all } }
+	set_local_variable = { name = te_el_r_$K$ value = local_var:te_el_p_$K$ }
+}
+# Every profession's P (r its factor, w its factor for its votes) by its usual weight for the group.
+te_el_group = {
+	set_local_variable = {
+		name = te_el_sum
+		value = {
+			value = 0
+			add = { value = local_var:te_el_$P$_aristocrats multiply = te_el_a_$G$_aristocrats }
+			add = { value = local_var:te_el_$P$_capitalists multiply = te_el_a_$G$_capitalists }
+			add = { value = local_var:te_el_$P$_clergymen multiply = te_el_a_$G$_clergymen }
+			add = { value = local_var:te_el_$P$_officers multiply = te_el_a_$G$_officers }
+			add = { value = local_var:te_el_$P$_bureaucrats multiply = te_el_a_$G$_bureaucrats }
+			add = { value = local_var:te_el_$P$_academics multiply = te_el_a_$G$_academics }
+			add = { value = local_var:te_el_$P$_engineers multiply = te_el_a_$G$_engineers }
+			add = { value = local_var:te_el_$P$_shopkeepers multiply = te_el_a_$G$_shopkeepers }
+			add = { value = local_var:te_el_$P$_clerks multiply = te_el_a_$G$_clerks }
+			add = { value = local_var:te_el_$P$_machinists multiply = te_el_a_$G$_machinists }
+			add = { value = local_var:te_el_$P$_laborers multiply = te_el_a_$G$_laborers }
+			add = { value = local_var:te_el_$P$_farmers multiply = te_el_a_$G$_farmers }
+			add = { value = local_var:te_el_$P$_soldiers multiply = te_el_a_$G$_soldiers }
+			add = { value = local_var:te_el_$P$_peasants multiply = te_el_a_$G$_peasants }
+			add = { value = local_var:te_el_$P$_slaves multiply = te_el_a_$G$_slaves }
+		}
+	}
+}
+te_el_factor = {
+	set_local_variable = { name = te_el_c_$G$ value = 0 }
+	if = {
+		limit = { local_var:te_el_sum > 0 }
+		set_local_variable = { name = te_el_c_$G$ value = { value = local_var:te_el_t_$G$ divide = local_var:te_el_sum } }
+	}
+}
+te_el_profession = {
+	set_local_variable = {
+		name = te_el_sum
+		value = {
+			value = 0
+			add = { value = local_var:te_el_c_landowners multiply = te_el_a_landowners_$K$ }
+			add = { value = local_var:te_el_c_devout multiply = te_el_a_devout_$K$ }
+			add = { value = local_var:te_el_c_rural_folk multiply = te_el_a_rural_folk_$K$ }
+			add = { value = local_var:te_el_c_industrialists multiply = te_el_a_industrialists_$K$ }
+			add = { value = local_var:te_el_c_petty_bourgeoisie multiply = te_el_a_petty_bourgeoisie_$K$ }
+			add = { value = local_var:te_el_c_trade_unions multiply = te_el_a_trade_unions_$K$ }
+			add = { value = local_var:te_el_c_intelligentsia multiply = te_el_a_intelligentsia_$K$ }
+			add = { value = local_var:te_el_c_armed_forces multiply = te_el_a_armed_forces_$K$ }
+		}
+	}
+	set_local_variable = { name = te_el_r_$K$ value = 0 }
+	if = {
+		limit = { local_var:te_el_sum > 0 }
+		set_local_variable = { name = te_el_r_$K$ value = { value = local_var:te_el_p_$K$ divide = local_var:te_el_sum } }
+	}
+}
+te_el_voters = {
+	set_local_variable = { name = te_el_w_$K$ value = 0 }
+	if = {
+		limit = { local_var:te_el_s_$K$ > 0 }
+		set_local_variable = { name = te_el_w_$K$ value = { value = local_var:te_el_v_$K$ divide = local_var:te_el_s_$K$ multiply = local_var:te_el_r_$K$ } }
+	}
+}
+te_el_votes = {
+	scope:te_el_c = {
+		ig:ig_$G$ ?= {
+			set_variable = { name = te_el_v value = { value = local_var:te_el_sum multiply = local_var:te_el_c_$G$ } }
+			if = {
+				limit = { has_variable = te_el_nv }
+				change_variable = { name = te_el_nv add = { value = var:te_el_v multiply = local_var:te_el_all divide = 1000 } }
+			}
+		}
+	}
+}
+
+# State scope (scope:te_el_s), after te_el_fit: the five parties with the most votes. A group in no party has none to vote
+# for, so its voters stay out of the shares.
+te_el_store = {
+	set_local_variable = { name = te_el_sum value = 0 }
+	set_local_variable = { name = te_el_k value = 0 }
+	set_local_variable = { name = te_el_lead value = 0 }
+	scope:te_el_c = {
+		every_active_party = {
+			limit = { NOT = { is_party_type = revolutionary_party } }
+			change_local_variable = { name = te_el_sum add = te_el_party_votes }
+		}
+		if = {
+			limit = { local_var:te_el_sum > 0 }
+			ordered_active_party = {
+				limit = {
+					NOT = { is_party_type = revolutionary_party }
+					te_el_party_votes > 0
+				}
+				order_by = te_el_party_votes
+				min = 0
+				max = 4
+				check_range_bounds = no
+				save_scope_as = te_el_p
+				change_local_variable = { name = te_el_k add = 1 }
+				set_local_variable = { name = te_el_part value = { value = te_el_party_votes divide = local_var:te_el_sum } }
+				if = {
+					limit = { local_var:te_el_k = 1 }
+					set_local_variable = { name = te_el_lead value = local_var:te_el_part }
+					set_local_variable = { name = te_el_code value = te_el_party_code }
+				}
+				else_if = {
+					limit = { local_var:te_el_k = 2 }
+					change_local_variable = { name = te_el_lead subtract = local_var:te_el_part }
+				}
+				te_el_put = { N = 1 }
+				te_el_put = { N = 2 }
+				te_el_put = { N = 3 }
+				te_el_put = { N = 4 }
+				te_el_put = { N = 5 }
+			}
+		}
+	}
+	if = {
+		limit = { local_var:te_el_k > 0 }
+		set_variable = { name = te_el_f_code value = local_var:te_el_code days = 62 }
+		set_variable = { name = te_el_f_lead value = local_var:te_el_lead days = 62 }
+	}
+}
+te_el_put = {
+	if = {
+		limit = { local_var:te_el_k = $N$ }
+		scope:te_el_s = {
+			set_variable = { name = te_el_f_p$N$ value = scope:te_el_p days = 62 }
+			set_variable = { name = te_el_f_s$N$ value = local_var:te_el_part days = 62 }
+		}
+	}
+}
+
+# TE_SELF_CHECK election_vote (docs/testing/journal-map-modes-playtest.md, Self-checks). At a player's election, the first
+# in a game: the country's leading party by the count, with its share, beside the engine's own figure for the same party,
+# which only a printed line can reach. OK when the groups' strengths and the votes read at all. Country scope.
+te_el_selfcheck = {
+	if = {
+		limit = { NOT = { has_global_variable = te_el_selfchecked } }
+		set_global_variable = te_el_selfchecked
+		set_global_variable = { name = te_el_sc value = 0 }
+		set_local_variable = { name = te_el_sum value = 0 }
+		every_active_party = {
+			limit = { NOT = { is_party_type = revolutionary_party } }
+			change_local_variable = { name = te_el_sum add = te_el_party_votes_nation }
+		}
+		if = {
+			limit = { local_var:te_el_sum > 0 }
+			ordered_active_party = {
+				limit = { NOT = { is_party_type = revolutionary_party } }
+				order_by = te_el_party_votes_nation
+				min = 0
+				max = 2
+				check_range_bounds = no
+				save_scope_as = te_el_p
+				set_global_variable = { name = te_el_sc value = { value = te_el_party_votes_nation divide = local_var:te_el_sum } }
+				debug_log = "TE_EL party=[SCOPE.sParty('te_el_p').GetName] counted=[GetGlobalVariable('te_el_sc').GetValue|%1] engine=[SCOPE.sParty('te_el_p').GetCurrentVotingPowerShare|%1] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			debug_log = "TE_SELF_CHECK OK election_vote (the count finds votes: compare the TE_EL lines above, the map's national shares, with the engine's) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN election_vote (the count finds no votes for any party: the Elections map is blank; see docs/testing/journal-map-modes-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_el_sc
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Leading Parties (121): each country by the party whose groups have the most clout, for any country that holds a vote
+# ---------------------------------------------------------------------------
+# From te_jmap_note_viewer while the map is the pick, so at the pick, at an option and each month; timed, so it goes by
+# itself. On a country: te_el_w_code, te_el_w_party, te_el_w_clout. Country scope, the viewer.
+te_el_world = {
+	set_variable = te_el_running
+	if = {
+		limit = { has_variable = te_el_running }
+		every_country = {
+			te_el_drop = { V = te_el_w_code }
+			te_el_drop = { V = te_el_w_party }
+			te_el_drop = { V = te_el_w_clout }
+			if = {
+				limit = { country_has_voting_franchise = yes }
+				save_scope_as = te_el_c
+				ordered_active_party = {
+					limit = { NOT = { is_party_type = revolutionary_party } }
+					order_by = te_fptp_party_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_el_p
+					scope:te_el_c = {
+						set_variable = { name = te_el_w_code value = scope:te_el_p.te_el_party_code days = 62 }
+						set_variable = { name = te_el_w_party value = scope:te_el_p days = 62 }
+						set_variable = { name = te_el_w_clout value = scope:te_el_p.te_fptp_party_clout days = 62 }
+					}
+				}
+			}
+		}
+		remove_variable = te_el_running
+	}
+}

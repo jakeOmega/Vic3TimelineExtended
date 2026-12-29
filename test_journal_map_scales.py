@@ -227,9 +227,10 @@ class ScalesTest(unittest.TestCase):
         # the criminal networks' rackets (crim), a strength on a two-color map, as the locals' is.
         # 2026-12-25: Political Violence's Threat (ct), a point of which is the same chance of an attack anywhere.
         # 2026-12-28: a raid's share of its damage (aw_rng), Ground Held (reb) and how much of a garrison stands (gar).
+        # 2026-12-29: a party's lead in a state (el), 30 points a safe seat whatever the country.
         self.assertEqual({s["name"] for s in FIXED},
                          {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign", "fp", "heat", "div",
-                          "lc", "crim", "ct", "ins", "aw_rng", "reb", "gar"})
+                          "lc", "crim", "ct", "ins", "aw_rng", "reb", "gar", "el"})
 
     def test_each_fixed_tree_follows_its_knots(self):
         for scale in FIXED:

@@ -147,6 +147,13 @@ Leading Firms colors each of your states by the firm with the most holdings
 there (headquarters, seat, regional headquarters, laboratories, company towns and
 foundations): the six firms leading the most states each have a color, any
 other firm gray-brown, and the hover names the firm.
+Elections colors each of your states by its leading party, paler where the race
+is close, and its hover gives each party's share. During a campaign it is a
+forecast that changes month by month, and afterwards it keeps the result until the
+next one. The shares are estimates from each state's people and your voting laws,
+so expect them to differ a little from the national result in the politics panel,
+whose Election heading has a button for the map. Leading Parties colors every
+country by the party with the most clout.
 Regional Blocs, also shown while Private Actors is on, colors each of your
 states by its [regional bloc](03-economy.md#regional-blocs), its anchor
 striped white. Bloc Status colors a bloc's states by what the bloc has won or

@@ -45,6 +45,8 @@ The twenty-fourth (the same day, the owner's pick from the list offered) adds Re
 (109-114) in a Skills group of their own (§ The Census's Newer Maps), and Resistance (115, § The Systems' Maps).
 The twenty-fifth (2026-12-28, the owner's pick from the list offered) adds four for systems still switched off, Bomber Range
 (116), Rebellions (117), Garrisons (118) and Organizations (119, § The Systems' Maps).
+The twenty-sixth (2026-12-29, the owner's ask: "a map mode for the leading party in the last election or in an upcoming
+election") adds Elections (120) and Leading Parties (121) in Politics (§ Elections).
 `docs/testing/journal-map-modes-playtest.md` lists what is still open, and this file says which parts rest on an
 unverified engine fact. Update both as the answers come in.
 
@@ -838,6 +840,29 @@ of the state's people (the tenth pass).
   they read 36. Play-test check 33 asks for the frame counter on a class map, and names the fallback.
 - **Unverified** (play-test check 33): the colors, the buttons' labels once Share is set, the switch's move and the
   frame rate.
+
+## Elections
+
+`te_election_map_effects.txt`, `te_election_map_values.txt`; the owner approved the method and both maps 2026-12-29.
+
+- **Leading Parties (121)**: every country with a voting franchise in the color of the party whose groups have the most
+  clout (`te_fptp_party_clout`), stored by `te_el_world` from `te_jmap_note_viewer` while it is the pick.
+- **Elections (120)**: each of the viewer's states by its leading party, pale at a tie to full at a 30 point lead
+  (`te_jmap_el_factor`). In a campaign, and before the first election the count sees, a forecast (`te_el_f_*`, timed);
+  otherwise the last result (`te_el_r_*`), kept at `on_election_campaign_end` for a player's country alone. The pick counts
+  the whole country at once; after that each state is counted again at its own monthly pulse, which spreads the pop walks.
+- **Why it is an estimate.** Script reads no party's votes and no pop's interest group
+  (`scripting_best_practices.md` § "Script Cannot Read Which Interest Group a Pop Supports"). A group's share of a state's
+  political strength (`ig_state_pol_strength_share`) reads, but counts wealth, which outweighs a vote's 50 points past
+  about wealth 29. So the count works out each profession's strength and the votes in it from the pops and the laws'
+  `country_voting_power_*` modifiers, fits the professions' usual groups to the strengths the state really has
+  (proportional fitting, four turns), and applies the fitted leanings to the votes alone. A group in no party is left out,
+  and a party's `momentum` multiplies its votes.
+- **What it assumes**: a profession's voters lean as its non-voters do; wealth's strength and a vote's are both per
+  politically active person. `election_vote` prints the count's national shares beside the engine's at a player's first
+  election, which tests both.
+- On a model of made-up states it named the right leader in 87% (Landed Voting, rich country) to 99% of them
+  (Universal Suffrage, poor one), where strength alone managed 29% to 96%.
 
 ## The See-Through Page
 

@@ -594,6 +594,8 @@ TABLE = [
          note="Bomber Range: the share of its damage a raid would do in the state, 0 to 1"),
     dict(name="reb", input="te_jmap_reb_held", guards=[], three=False, knots=linear(0, 100),
          note="Rebellions: the Ground Held of the rebellion in the state, 0 to 100"),
+    dict(name="el", input="te_jmap_el_lead", guards=[], three=False, knots=linear(0, 0.3),
+         note="Elections: the leading party's lead over the next in the state, 0 to 1; 30 points is a safe seat"),
     dict(name="gar", input="te_jmap_gar_cover", guards=[], three=True, knots=diverging(0, 0.5, 1),
          note="Garrisons: how much of the garrison the state needs stands, 0 to 1, split at half, where a garrison "
               "neither raises nor lowers the chance of a rebellion"),

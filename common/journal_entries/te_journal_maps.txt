@@ -2400,6 +2400,272 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 120. Elections: each of the viewer's states by its leading party, paler the closer the race (te_election_map_effects.txt).
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 1 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_1_pale"
+				max_color = "te_jmap_el_1"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 2 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_2_pale"
+				max_color = "te_jmap_el_2"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 3 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_3_pale"
+				max_color = "te_jmap_el_3"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 4 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_4_pale"
+				max_color = "te_jmap_el_4"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 5 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_5_pale"
+				max_color = "te_jmap_el_5"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 6 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_6_pale"
+				max_color = "te_jmap_el_6"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 7 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_7_pale"
+				max_color = "te_jmap_el_7"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 8 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_8_pale"
+				max_color = "te_jmap_el_8"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 9 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_9_pale"
+				max_color = "te_jmap_el_9"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 10 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_10_pale"
+				max_color = "te_jmap_el_10"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 11 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_11_pale"
+				max_color = "te_jmap_el_11"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 12 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_12_pale"
+				max_color = "te_jmap_el_12"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 13 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_13_pale"
+				max_color = "te_jmap_el_13"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_led_by = { C = 14 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_14_pale"
+				max_color = "te_jmap_el_14"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+			}
+			value = "te_jmap_none"
+		}
+		# 121. Leading Parties: each country by the party whose groups have the most clout.
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 1 }
+			}
+			value = "te_jmap_el_1"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 2 }
+			}
+			value = "te_jmap_el_2"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 3 }
+			}
+			value = "te_jmap_el_3"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 4 }
+			}
+			value = "te_jmap_el_4"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 5 }
+			}
+			value = "te_jmap_el_5"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 6 }
+			}
+			value = "te_jmap_el_6"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 7 }
+			}
+			value = "te_jmap_el_7"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 8 }
+			}
+			value = "te_jmap_el_8"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 9 }
+			}
+			value = "te_jmap_el_9"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 10 }
+			}
+			value = "te_jmap_el_10"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 11 }
+			}
+			value = "te_jmap_el_11"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 12 }
+			}
+			value = "te_jmap_el_12"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 13 }
+			}
+			value = "te_jmap_el_13"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_led_by = { C = 14 }
+			}
+			value = "te_jmap_el_14"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -5274,6 +5540,117 @@ je_te_map_room = {
 				limit = { te_jmap_io_motion = { KIND = 5 } }
 				custom_tooltip_no_bullet = te_jmap_tt_io_act
 			}
+		}
+		# 120. Elections: whose vote it is, the last election's or a forecast, and each party's share.
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_here = yes
+				te_jmap_el_shows_result = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_el_result
+			if = {
+				limit = { exists = var:te_el_r_p1 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_r1
+			}
+			else_if = {
+				limit = { has_variable = te_el_r_s1 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_gone1
+			}
+			if = {
+				limit = { exists = var:te_el_r_p2 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_r2
+			}
+			else_if = {
+				limit = { has_variable = te_el_r_s2 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_gone2
+			}
+			if = {
+				limit = { exists = var:te_el_r_p3 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_r3
+			}
+			else_if = {
+				limit = { has_variable = te_el_r_s3 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_gone3
+			}
+			if = {
+				limit = { exists = var:te_el_r_p4 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_r4
+			}
+			else_if = {
+				limit = { has_variable = te_el_r_s4 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_gone4
+			}
+			if = {
+				limit = { exists = var:te_el_r_p5 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_r5
+			}
+			else_if = {
+				limit = { has_variable = te_el_r_s5 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_gone5
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_el_forecast
+			if = {
+				limit = { exists = var:te_el_f_p1 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_f1
+			}
+			if = {
+				limit = { exists = var:te_el_f_p2 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_f2
+			}
+			if = {
+				limit = { exists = var:te_el_f_p3 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_f3
+			}
+			if = {
+				limit = { exists = var:te_el_f_p4 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_f4
+			}
+			if = {
+				limit = { exists = var:te_el_f_p5 }
+				custom_tooltip_no_bullet = te_jmap_tt_el_f5
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_votes = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_el_no_vote
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_owner_is_viewer = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_el_no_elections
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_el_abroad
+		}
+		# 121. Leading Parties: the party and its groups' clout.
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+				te_jmap_elw_here = yes
+				owner ?= { exists = var:te_el_w_party }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_elw
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 121
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_elw_none
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {

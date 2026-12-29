@@ -1,5 +1,6 @@
 ﻿# TE override of vanilla politics_panel_overview.gui (1.15.0): vanilla's file plus the ruler's aptitude
-# traits in three featured slots (### APTITUDE TRAITS) and the other traits without them.
+# traits in three featured slots (### APTITUDE TRAITS) and the other traits without them, and a map
+# button on the Election heading (te_jmap_el_map_button).
 # Re-diff against the installed file on every vanilla patch (docs/guides/vanilla_patch_runbook.md § 5).
 @non_layoutpolicy_max_width = 300 #for elements that can not use a layoutpolicy, need to be adapted for lowest resolution 1600x900.
 
@@ -1775,6 +1776,9 @@ types politics_panel_types
 										blockoverride "text" {
 											text = "ELECTION"
 										}
+
+										### TE: the Elections map (gui/te_map_widgets.gui)
+										te_jmap_el_map_button = {}
 									}
 
 									### does not have elections
