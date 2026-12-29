@@ -2,11 +2,11 @@
 # REBELLIONS - triggers (docs/systems/mod_systems/rebellions.md)
 # ============================================================================
 
-# Scope: any. The one switch for the whole system. Off until the owner turns it
-# on (2026-12-25): yes here turns everything on. A save that ran with it on and is
+# Scope: any. The one switch for the whole system. On since 2026-12-29
+# (owner), with te_proxy_war_on: play the two together. A save that ran with it on and is
 # loaded with it off ends its records at the next monthly pulse.
 te_reb_on = {
-	always = no
+	always = yes
 }
 
 # Scope: country. A country that can have rebellions, and whose rebellions move.
