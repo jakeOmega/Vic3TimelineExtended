@@ -523,23 +523,7 @@ te_aw_change_doctrine = {
 te_aw_war_month = {
 	set_variable = te_aw_war
 	te_aw_find_enemies = yes
-	# For the panel: those who help against the country that bombs us, or else one that could.
-	if = {
-		limit = { has_variable = te_aw_by }
-		var:te_aw_by ?= { save_scope_as = te_aw_foe }
-	}
-	else_if = {
-		limit = { has_variable = te_aw_threat_by }
-		var:te_aw_threat_by ?= { save_scope_as = te_aw_foe }
-	}
-	if = {
-		limit = { exists = scope:te_aw_foe }
-		te_aw_mark_allies = { FOE = scope:te_aw_foe }
-	}
-	else_if = {
-		limit = { has_variable_list = te_aw_allies }
-		clear_variable_list = te_aw_allies
-	}
+	te_aw_mark_helpers = yes
 	te_aw_count_terror = yes
 	if = {
 		limit = { te_aw_ai_needs_wings = yes }
@@ -575,6 +559,50 @@ te_aw_war_month = {
 	else = {
 		te_aw_clear_last_month = yes
 		set_variable = { name = te_aw_target value = 0 }
+	}
+}
+
+# For the panel: those who help against the country that bombs us, or else one that
+# could, while we are at war with it. Scope: scope:te_aw_a.
+te_aw_mark_helpers = {
+	if = {
+		limit = { var:te_aw_by ?= { has_war_with = scope:te_aw_a } }
+		var:te_aw_by = { save_scope_as = te_aw_foe }
+	}
+	else_if = {
+		limit = { var:te_aw_threat_by ?= { has_war_with = scope:te_aw_a } }
+		var:te_aw_threat_by = { save_scope_as = te_aw_foe }
+	}
+	if = {
+		limit = { exists = scope:te_aw_foe }
+		te_aw_mark_allies = { FOE = scope:te_aw_foe }
+	}
+	else_if = {
+		limit = { has_variable_list = te_aw_allies }
+		clear_variable_list = te_aw_allies
+	}
+}
+
+# The day after a war begins or ends (te_aw.4), so the panel doesn't wait for the month:
+# the enemies in reach, the target, the forecast and the entry's map. No raid is flown and
+# no wing formed. Scope: a player's country.
+te_aw_war_changed = {
+	save_scope_as = te_aw_a
+	if = {
+		limit = { is_at_war = yes }
+		set_variable = te_aw_war
+		te_aw_clear_forecast = yes
+		te_aw_find_enemies = yes
+		te_aw_mark_helpers = yes
+	}
+	else_if = {
+		limit = { has_variable = te_aw_war }
+		te_aw_end_war = yes
+	}
+	te_aw_note_panel = yes
+	if = {
+		limit = { global_var:te_jmap_viewer ?= this }
+		te_jmap_store_bomber_range = yes
 	}
 }
 

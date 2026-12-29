@@ -279,6 +279,20 @@ class OneForceTests(unittest.TestCase):
         self.assertIn(f"better by #v {_value('te_aw_score_keep') - 1:.0%}#!", _text("te_aw_auto_on_tt"))
 
 
+class WarNewsTests(unittest.TestCase):
+    def test_a_war_that_begins_or_ends_updates_the_players(self):
+        text = _read("common/on_actions/te_air_war_on_actions.txt")
+        for hook in ("on_diplo_play_war_start", "on_revolution_start", "on_secession_start", "on_war_end",
+                     "on_capitulation"):
+            self.assertIn("te_aw_war_news", _block(text, hook))
+        self.assertIn("id = te_aw.4 days = 1", _block(text, "te_aw_war_news"))
+        self.assertIn("te_aw_war_changed = yes", _block(EVENTS, "te_aw.4"))
+        # It flies nothing: the raids are the month's.
+        body = _block(EFFECTS, "te_aw_war_changed")
+        for monthly in ("te_aw_raid", "te_aw_form_wings", "te_aw_count_terror", "te_aw_war_month"):
+            self.assertNotIn(monthly, body)
+
+
 class InfamyTests(unittest.TestCase):
     def test_cities_alone_cost_infamy_and_less_than_fades(self):
         """Infamy fades by 5 a year (BASE_YEARLY_INFAMY_DECAY_RATE), so bombing alone never makes a country infamous."""

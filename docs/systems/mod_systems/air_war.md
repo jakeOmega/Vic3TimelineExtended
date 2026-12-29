@@ -171,7 +171,8 @@ The entry's panel follows a mock-up the owner approved on 2026-12-28
 Supplied), Orders, Next Raid (only while we bomb), Our Wings, Raids on Us, This War and Air Bases. A country with no base
 sees its dead of the raids and how to get a first wing. The buttons and what they set are live. Whatever has to walk
 states, such as the levels, the Military Bases or the enemy's defense, is stored at the month (`te_aw_p_*`), and the next
-raid is worked out again after each new order by the hidden `te_aw.3`. That forecast flies the raid's own rounds without
+raid is worked out again after each new order by the hidden `te_aw.3`, and the day after a war begins or ends (`te_aw_war_news`,
+`te_aw.4`), with the enemies in reach and the map; raids stay monthly. That forecast flies the raid's own rounds without
 the damage and leaves its rows on the enemy's states in timed variables. Icons: `docs/systems/air_war_gui_icons.md`.
 
 Where the build differs from the mock-up: an enemy's name brings its own flag, a bombed country's War Support has a line
