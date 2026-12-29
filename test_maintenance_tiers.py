@@ -227,8 +227,7 @@ class MaintenanceTiers(unittest.TestCase):
                     if target:
                         nexts[name] = target.group(1)
         chained = {name for name, target in nexts.items() if target in nexts}
-        # the garrison's equipment is being reworked; nothing else may chain
-        self.assertEqual({name for name in chained if not name.startswith("pm_garrison")}, set())
+        self.assertEqual(chained, set())
 
     def test_assignments(self):
         expected = {

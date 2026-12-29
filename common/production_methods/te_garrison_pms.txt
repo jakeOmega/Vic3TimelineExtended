@@ -1,13 +1,20 @@
 ﻿# The Garrison's methods (docs/systems/mod_systems/garrisons.md): 1,000 people a level (te_gar_per_level), what
 # they eat and wear, and what one unit of the newest infantry we know uses while it isn't mobilized (owner,
 # 2026-12-28; test_garrisons.py holds the goods to the unit's upkeep). The upkeep is the garrison's real cost, not its
-# building (te_gar_build_points). Each method gives way to the next as soon as that is known, so nobody has to go
-# round the garrisons, and none is kept back for being cheap.
+# building (te_gar_build_points). Better weapons hold more people (te_gar_arms).
+# Nobody picks one: the month moves each garrison to the newest (te_gar_equip). A method unlocks only itself, so the
+# panel shows the one in use, and script isn't bound by that (scripting_best_practices.md, "Locking Production
+# Methods"). Never chain them with replacement_if_valid: seven known methods left every second one on offer and the
+# garrisons on the first (the owner's game, 2026-12-29).
 # Irregulars: whatever is at hand.
 pm_garrison = {
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/irregular_infantry.dds"
+	is_hidden_when_unavailable = yes
+	is_default = yes
 
-	replacement_if_valid = pm_garrison_line
+	unlocking_production_methods = {
+		pm_garrison
+	}
 
 	building_modifiers = {
 		workforce_scaled = {
@@ -23,13 +30,16 @@ pm_garrison = {
 }
 # Line infantry.
 pm_garrison_line = {
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/line_infantry.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_garrison_line
+	}
 
 	unlocking_technologies = {
 		line_infantry
 	}
-
-	replacement_if_valid = pm_garrison_skirmish
 
 	building_modifiers = {
 		workforce_scaled = {
@@ -46,13 +56,16 @@ pm_garrison_line = {
 }
 # Skirmish infantry.
 pm_garrison_skirmish = {
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/skirmish_infantry.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_garrison_skirmish
+	}
 
 	unlocking_technologies = {
 		general_staff
 	}
-
-	replacement_if_valid = pm_garrison_trench
 
 	building_modifiers = {
 		workforce_scaled = {
@@ -70,13 +83,16 @@ pm_garrison_skirmish = {
 }
 # Trench infantry.
 pm_garrison_trench = {
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/trench_infantry.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_garrison_trench
+	}
 
 	unlocking_technologies = {
 		trench_works
 	}
-
-	replacement_if_valid = pm_garrison_squad
 
 	building_modifiers = {
 		workforce_scaled = {
@@ -94,13 +110,16 @@ pm_garrison_trench = {
 }
 # Squad infantry.
 pm_garrison_squad = {
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/squad_infantry.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_garrison_squad
+	}
 
 	unlocking_technologies = {
 		nco_training
 	}
-
-	replacement_if_valid = pm_garrison_mechanized
 
 	building_modifiers = {
 		workforce_scaled = {
@@ -130,8 +149,6 @@ pm_garrison_mechanized = {
 	unlocking_technologies = {
 		mobile_armor
 	}
-
-	replacement_if_valid = pm_garrison_armored
 
 	building_modifiers = {
 		workforce_scaled = {
@@ -164,8 +181,6 @@ pm_garrison_armored = {
 		combined_arms
 	}
 
-	replacement_if_valid = pm_garrison_robotic
-
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_small_arms_add = 4
@@ -185,7 +200,12 @@ pm_garrison_armored = {
 }
 # Robotic soldiers.
 pm_garrison_robotic = {
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_robots.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_garrison_robotic
+	}
 
 	unlocking_technologies = {
 		autonomous_weapons

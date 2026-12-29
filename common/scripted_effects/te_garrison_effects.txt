@@ -4,12 +4,15 @@
 # On a state that needs one:
 #   te_gar_r_war, te_gar_r_rose   reasons kept here: the share of a full garrison, 0 to 1
 #   te_gar_holder    whose state it was when it was asked: another owner starts afresh
+#   te_gar_theirs    how good its people's weapons are (te_gar_arms), kept from the day it was taken
+#   te_gar_armed     what the month last armed its garrison for (te_gar_equip)
 #   te_gar_people    its unwilling people    te_gar_need   levels it needs
 #   te_gar_built     the order built here, and may take down
 #   te_gar_set_to    the levels the order asked for last month, and te_gar_cut, that it was
 #                    a cut (te_gar_self_check)
 #   te_gar_had       the levels an AI's garrison was left with last month (te_gar_keep_check)
-# Timed on a state: te_gar_was, who owned it in a war (te_gar_watch_land).
+# Timed on a state: te_gar_was, who owned it in a war, and te_gar_was_arms, how well armed
+# (te_gar_watch_land).
 # On a country: te_gar_order_off, te_gar_list (the panel's states), and the timed
 # te_gar_watch, an enemy of a country whose land was noted.
 #
@@ -20,6 +23,11 @@
 # owned by whoever is asked. A new $WHY$ also needs its lines in te_gar_asked, te_gar_share,
 # te_gar_fade_all and te_gar_drop.
 te_gar_ask = {
+	# land taken in a war keeps the weapons of the country it came from, even when it rebels
+	if = {
+		limit = { NOT = { has_variable = te_gar_r_war } }
+		set_variable = { name = te_gar_theirs value = owner.te_gar_arms }
+	}
 	set_variable = { name = te_gar_r_$WHY$ value = $SHARE$ }
 	set_variable = { name = te_gar_holder value = owner }
 	remove_variable = te_gar_had
@@ -30,6 +38,7 @@ te_gar_drop = {
 	remove_variable = te_gar_r_war
 	remove_variable = te_gar_r_rose
 	remove_variable = te_gar_holder
+	remove_variable = te_gar_theirs
 	remove_variable = te_gar_people
 	remove_variable = te_gar_need
 	remove_variable = te_gar_had
@@ -78,14 +87,21 @@ te_gar_month = {
 			te_gar_follow_order = yes
 		}
 	}
+	# after the order, whose new levels start on whatever methods the engine picks
+	every_scope_state = {
+		limit = { has_building = building_garrison }
+		te_gar_equip = yes
+	}
 }
 
 # ---- Land taken in a war ----
 # In a war between nations every state carries its owner's name for three months, and the
 # enemies look for it on their own land. Scope: country, saved as te_gar_us.
 te_gar_watch_land = {
+	set_local_variable = { name = te_gar_arms_now value = te_gar_arms }
 	every_scope_state = {
 		set_variable = { name = te_gar_was value = scope:te_gar_us days = 90 }
+		set_variable = { name = te_gar_was_arms value = local_var:te_gar_arms_now days = 90 }
 	}
 	every_enemy_in_war = {
 		set_variable = { name = te_gar_watch days = 120 }
@@ -100,6 +116,14 @@ te_gar_take_note = {
 		remove_variable = te_gar_was
 		debug_log = "TE_GAR taken state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_gar_ask = { WHY = war SHARE = 1 }
+		if = {
+			limit = { has_variable = te_gar_was_arms }
+			set_variable = { name = te_gar_theirs value = var:te_gar_was_arms }
+			remove_variable = te_gar_was_arms
+		}
+		else = {
+			set_variable = { name = te_gar_theirs value = owner.te_gar_arms }
+		}
 		if = {
 			limit = { te_gar_unwilling >= te_gar_people_min }
 			save_scope_as = te_gar_taken
@@ -125,6 +149,11 @@ te_gar_state_month = {
 	te_gar_fade_all = yes
 	if = {
 		limit = { te_gar_asked = yes }
+		# asked before weapons counted (2026-12-29): as good as ours
+		if = {
+			limit = { NOT = { has_variable = te_gar_theirs } }
+			set_variable = { name = te_gar_theirs value = owner.te_gar_arms }
+		}
 		set_variable = { name = te_gar_people value = te_gar_unwilling }
 		if = {
 			limit = { var:te_gar_people < te_gar_people_min }
@@ -149,6 +178,75 @@ te_gar_fade = {
 			limit = { var:te_gar_r_$WHY$ > te_gar_fade_floor }
 			change_variable = { name = te_gar_r_$WHY$ subtract = te_gar_fade_monthly }
 		}
+	}
+}
+
+# ---- Weapons ----
+# Its garrison takes up the newest weapons we know. Each month, since the engine can put a building back on another
+# method. te_gar_armed remembers what for, so that the next month can tell whether it held. Scope: state with a garrison.
+te_gar_equip = {
+	if = {
+		limit = { has_variable = te_gar_armed }
+		if = {
+			limit = {
+				te_gar_newest = no
+				# not in a month whose order changed the levels, which may set the method again
+				NOT = { has_variable = te_gar_set_to }
+				owner = { te_gar_arms = prev.var:te_gar_armed }
+			}
+			te_gar_check_arms = { WORD = BROKEN }
+		}
+		else_if = {
+			limit = { te_gar_newest = yes }
+			te_gar_check_arms = { WORD = OK }
+		}
+		remove_variable = te_gar_armed
+	}
+	if = {
+		limit = { te_gar_newest = no }
+		set_variable = { name = te_gar_armed value = owner.te_gar_arms }
+		te_gar_arm = yes
+	}
+}
+te_gar_arm = {
+	if = {
+		limit = { owner = { te_gar_arms = 4 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison_robotic }
+	}
+	else_if = {
+		limit = { owner = { te_gar_arms = 2 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison_armored }
+	}
+	else_if = {
+		limit = { owner = { te_gar_arms = 1.75 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison_mechanized }
+	}
+	else_if = {
+		limit = { owner = { te_gar_arms = 1.5 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison_squad }
+	}
+	else_if = {
+		limit = { owner = { te_gar_arms = 1.35 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison_trench }
+	}
+	else_if = {
+		limit = { owner = { te_gar_arms = 1.2 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison_skirmish }
+	}
+	else_if = {
+		limit = { owner = { te_gar_arms = 1.1 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison_line }
+	}
+	else_if = {
+		limit = { owner = { te_gar_arms = 1 } }
+		te_activate_production_method = { BUILDING = building_garrison PM = pm_garrison }
+	}
+}
+te_gar_check_arms = {
+	if = {
+		limit = { NOT = { has_global_variable = te_gar_arms_checked } }
+		set_global_variable = te_gar_arms_checked
+		debug_log = "TE_SELF_CHECK $WORD$ gar_arms_hold state=[THIS.GetState.GetName] arms=[THIS.GetState.MakeScope.Var('te_gar_armed').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
