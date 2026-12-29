@@ -75,3 +75,44 @@ te_gar_at_foreign_war = {
 		}
 	}
 }
+
+# Scope: state with a garrison. It carries the newest weapons its owner knows (te_gar_arms).
+te_gar_newest = {
+	any_scope_building = {
+		is_building_type = building_garrison
+		OR = {
+			AND = {
+				has_active_production_method = pm_garrison
+				owner = { te_gar_arms = 1 }
+			}
+			AND = {
+				has_active_production_method = pm_garrison_line
+				owner = { te_gar_arms = 1.1 }
+			}
+			AND = {
+				has_active_production_method = pm_garrison_skirmish
+				owner = { te_gar_arms = 1.2 }
+			}
+			AND = {
+				has_active_production_method = pm_garrison_trench
+				owner = { te_gar_arms = 1.35 }
+			}
+			AND = {
+				has_active_production_method = pm_garrison_squad
+				owner = { te_gar_arms = 1.5 }
+			}
+			AND = {
+				has_active_production_method = pm_garrison_mechanized
+				owner = { te_gar_arms = 1.75 }
+			}
+			AND = {
+				has_active_production_method = pm_garrison_armored
+				owner = { te_gar_arms = 2 }
+			}
+			AND = {
+				has_active_production_method = pm_garrison_robotic
+				owner = { te_gar_arms = 4 }
+			}
+		}
+	}
+}

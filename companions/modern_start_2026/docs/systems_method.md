@@ -49,6 +49,9 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   2027. Every country counts as a negligible emitter without them (10 points off its score). In the fourth test
   game's save of January 2027 China had 17.9% of the total, India 11.5%, the United States 6.5% and Germany 0.9%. At those
   shares China and India gain 20 points, the United States 13 and Germany 2. Really the United States emits more than India.
+- **Who emits:** by an estimate from the opening buildings at full staff and the main mod's count of December 29, 2026, China gives off about 19%
+  of the world's emissions, the United States 13%, the European Union 11%, India 9% and Russia 5%, of 311 (thousand, as the entry shows them).
+  Really these are about 31%, 13%, 6%, 8% and 5%. No country has a factor of its own. China burns too little coal for electricity here.
 - **The capture law's cost:** the same count estimates it as a share of GDP, and the AI loses 4 points for each percent, 30 at
   most. Worked out by hand from that save, it is about 4 to 5% in China, 4 to 9% in India, 5 to 7% in the United States and 3 to
   5% in Germany. With the shares above, the score for the law moves by -2 to +5, -10 to +2, -13 to -8 and -16 to -10 points.

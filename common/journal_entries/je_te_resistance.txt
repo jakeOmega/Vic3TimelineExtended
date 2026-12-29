@@ -22,6 +22,13 @@ je_te_resistance = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = je_te_resistance_status_colony
+				trigger = {
+					te_ins_any_held = yes
+					has_variable = decol_iw_metropole
+				}
+			}
+			triggered_desc = {
 				desc = je_te_resistance_status
 				trigger = { te_ins_any_held = yes }
 			}

@@ -66,7 +66,20 @@ te_px.1 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
 	title = te_px.1.t
-	desc = te_px.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_px.1.d_colony
+				trigger = {
+					scope:te_px_rebels ?= { has_variable = decol_iw_metropole }
+				}
+			}
+			triggered_desc = {
+				desc = te_px.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
 	flavor = te_px.1.f
 
 	duration = 3
@@ -148,7 +161,15 @@ te_px.1 = {
 		default_option = yes
 		ai_chance = { base = 4 }
 		# REVIEWED 2026-12-24 (no_effect_option): staying out of the war is the choice
-		custom_tooltip = te_px.1.c_tt
+		if = {
+			limit = {
+				scope:te_px_rebels ?= { has_variable = decol_iw_metropole }
+			}
+			custom_tooltip = te_px.1.c_colony_tt
+		}
+		else = {
+			custom_tooltip = te_px.1.c_tt
+		}
 		custom_tooltip = te_pop_hint_tt
 	}
 }
@@ -206,15 +227,12 @@ te_px.2 = {
 		}
 	}
 
-	# Hunt the convoys. Not against a colony's rebels, whose foreign arms are
-	# the independence war's own.
+	# Hunt the convoys. A colony's rebels lose the same share of theirs
+	# (decol_iw_refresh_fighters).
 	option = {
 		name = te_px.2.c
 		trigger = {
 			NOT = { has_variable = te_px_hunting }
-			scope:te_px_c = {
-				NOT = { has_variable = decol_iw_metropole }
-			}
 		}
 		ai_chance = {
 			base = 2

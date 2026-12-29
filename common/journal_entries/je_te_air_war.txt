@@ -67,38 +67,89 @@ je_te_air_war = {
 	weight = 250
 	should_be_pinned_by_default_uninvolved_or_context = yes
 
-	# Every bombed state in the world, by its worst damage, over the states a player's
-	# bombers reach (te_aw_forecast marks them). Root: the state being
-	# painted (docs/systems/mod_systems/journal_map_modes.md).
+	# The map while this page is open, the Map Room's 116 (docs/systems/mod_systems/journal_map_modes.md, The Systems'
+	# Maps): our bombers' range, bombed states striped. Root: the state being painted. test_journal_map_modes.py holds
+	# them alike.
 	map_color = {
 		if = {
-			limit = { te_aw_state_damaged = yes }
-			lerp = {
-				min_color = "te_jmap_devastation_low"
-				max_color = "te_jmap_devastation_high"
-				factor = te_aw_damage_max
+			limit = {
+				te_jmap_owner_is_viewer = yes
 			}
+			value = "te_jmap_reach_you"
 		}
 		else_if = {
-			limit = { has_variable = te_aw_seen }
-			value = "te_jmap_reach_bombers"
+			limit = {
+				te_jmap_aw_reached = yes
+			}
+			lerp = {
+				min_color = "te_jmap_aw_rng_low"
+				max_color = "te_jmap_aw_rng_high"
+				factor = te_jmap_aw_rng_factor
+			}
 		}
 		else = {
 			value = "te_jmap_none"
 		}
 	}
-
-	map_tooltip = {
+	map_color_second = {
 		if = {
-			limit = { te_aw_state_damaged = yes }
-			custom_tooltip_no_bullet = te_aw_map_tt
+			limit = {
+				te_jmap_aw_bombed = yes
+			}
+			value = "te_jmap_aw_bombed"
 		}
 		else_if = {
-			limit = { has_variable = te_aw_seen }
-			custom_tooltip_no_bullet = te_aw_map_reach_tt
+			limit = {
+				te_jmap_aw_based = yes
+			}
+			value = "te_jmap_aw_base"
+		}
+	}
+	map_tooltip = {
+		if = {
+			limit = {
+				te_jmap_owner_is_viewer = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng_you
+			if = {
+				limit = { te_jmap_aw_based = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_rng_base
+			}
+			if = {
+				limit = { te_jmap_aw_bombed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_bombed
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_aw_reached = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng
+			if = {
+				limit = { te_jmap_aw_based = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_rng_base
+			}
+			if = {
+				limit = { te_jmap_aw_bombed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_bombed
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_aw_flying = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng_out
+			if = {
+				limit = { te_jmap_aw_bombed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_bombed
+			}
 		}
 		else = {
-			custom_tooltip_no_bullet = te_aw_map_none_tt
+			custom_tooltip_no_bullet = te_jmap_tt_aw_rng_no_base
+			if = {
+				limit = { te_jmap_aw_bombed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_aw_bombed
+			}
 		}
 	}
 }

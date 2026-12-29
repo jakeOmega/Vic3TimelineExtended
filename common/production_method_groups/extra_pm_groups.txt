@@ -759,10 +759,15 @@ INJECT:pmg_base_building_oil_rig = {
 INJECT:pmg_base_building_railway = {
 	production_methods = {
 		pm_centralized_traffic_control
+		pm_centralized_traffic_control_principle_transport_3
 		pm_containerized_cargo
+		pm_containerized_cargo_principle_transport_3
 		pm_automated_loading_and_unloading
+		pm_automated_loading_and_unloading_principle_transport_3
 		pm_autonomous_trains
+		pm_autonomous_trains_principle_transport_3
 		pm_vactrain_freight
+		pm_vactrain_freight_principle_transport_3
 	}
 }
 INJECT:pmg_passenger_trains = {
@@ -1711,8 +1716,7 @@ REPLACE_OR_CREATE:pmg_maintenance_mine = {
 
 # Power plants, railways and ports: maintenance follows the base method, because a level
 # of these buildings is several times larger on its late methods than on its early ones.
-# See pm_maintenance_graded_light in extra_pms.txt. Light first: it is the default and
-# the fallback.
+# See pm_maintenance_graded_light in extra_pms.txt. Each base method unlocks one tier.
 REPLACE_OR_CREATE:pmg_maintenance_graded = {
 	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
 	ai_selection = most_productive

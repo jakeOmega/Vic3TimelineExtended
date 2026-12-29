@@ -160,6 +160,16 @@ state_greenhouse_gas_emissions_add = {
 	script_only = yes
 }
 
+# Emissions that aren't burnt fuel (animals, paddies, fields, leaks, cement),
+# written into the methods by pm_emissions.process_amounts. Separate, so that
+# carbon capture and what it would cost read the fuel alone.
+state_process_emissions_add = {
+	color = bad
+	percent = no
+	decimals = 2
+	script_only = yes
+}
+
 # Atmospheric offsets are kept separate so policy cuts do not weaken removal.
 state_atmospheric_carbon_capture_add = {
 	color = good

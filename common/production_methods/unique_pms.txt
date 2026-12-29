@@ -1393,7 +1393,7 @@ pm_reliance_jamnagar_refinery = {
 	texture = "gfx/interface/icons/production_method_icons/cat_factory_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 10.44 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 2.09 # AUTO-GENERATED: industrial emissions
 			building_chemical_plant_throughput_add = 0.25
 			building_oil_rig_throughput_add = 0.25
 		}
@@ -3314,7 +3314,7 @@ pm_standard_oil_refinery = {
 	texture = "gfx/interface/icons/production_method_icons/cat_factory_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 5.22 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 1.04 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.15
 			state_infrastructure_mult = 0.1
 		}
@@ -3700,7 +3700,7 @@ pm_nobel_baku_refinery = {
 	texture = "gfx/interface/icons/production_method_icons/cat_factory_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 5.22 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 1.04 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.15
 			state_infrastructure_mult = 0.05
 		}
@@ -4084,7 +4084,7 @@ pm_generic_tank_farm = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 6.96 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 1.39 # AUTO-GENERATED: industrial emissions
 			state_migration_pull_mult = 0.1
 		}
 	}
@@ -4455,7 +4455,7 @@ pm_generic_mineral_refinery = {
 	texture = "gfx/interface/icons/production_method_icons/cat_factory_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 3.00 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.60 # AUTO-GENERATED: industrial emissions
 			building_coal_mine_throughput_add = 0.05
 		}
 	}
@@ -4625,7 +4625,7 @@ pm_generic_dye_fiber_park = {
 	texture = "gfx/interface/icons/production_method_icons/cat_flask_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 3.00 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.30 # AUTO-GENERATED: industrial emissions
 			building_synthetics_plant_throughput_add = 0.05
 			building_synthetics_plant_silk_throughput_add = 0.05
 		}
@@ -4768,7 +4768,7 @@ pm_anglo_persian_abadan_refinery = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -5076,7 +5076,7 @@ pm_basf_ludwigshafen_plant = {
 	texture = "gfx/interface/icons/production_method_icons/cat_flask_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 2.00 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.40 # AUTO-GENERATED: industrial emissions
 			building_chemical_plant_throughput_add = 0.1
 		}
 	}
@@ -5349,7 +5349,7 @@ pm_caribbean_petroleum_maracaibo_depot = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -5490,7 +5490,7 @@ pm_chr_hansen_copenhagen_laboratory = {
 	texture = "gfx/interface/icons/production_method_icons/cat_flask_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 2.00 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.40 # AUTO-GENERATED: industrial emissions
 			building_chemical_plant_throughput_add = 0.1
 		}
 	}
@@ -5903,7 +5903,7 @@ pm_el_aguila_tampico_refinery = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -6380,7 +6380,7 @@ pm_galician_boryslaw_oil_field = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -8248,7 +8248,7 @@ pm_nioc_masjed_soleyman_field = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -8282,7 +8282,7 @@ pm_nederlandse_petroleum_pangkalan_depot = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -8384,7 +8384,7 @@ pm_norsk_hydro_rjukan_plant = {
 	texture = "gfx/interface/icons/production_method_icons/cat_bolt_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 2.00 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.40 # AUTO-GENERATED: industrial emissions
 			building_chemical_plant_throughput_add = 0.1
 		}
 	}
@@ -9141,7 +9141,7 @@ pm_romanian_star_ploiesti_refinery = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -9615,7 +9615,7 @@ pm_steel_brothers_syriam_depot = {
 	texture = "gfx/interface/icons/production_method_icons/cat_cube_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -9851,7 +9851,7 @@ pm_turkish_petroleum_kirkuk_depot = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -9885,7 +9885,7 @@ pm_uniao_fabril_barreiro_plant = {
 	texture = "gfx/interface/icons/production_method_icons/cat_factory_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 2.00 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.40 # AUTO-GENERATED: industrial emissions
 			building_chemical_plant_throughput_add = 0.1
 		}
 	}
@@ -10090,7 +10090,7 @@ pm_west_ural_oil_depot = {
 	texture = "gfx/interface/icons/production_method_icons/cat_drill_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.1
 		}
 	}
@@ -10711,7 +10711,7 @@ pm_ig_farben_buna_werke = {
 	texture = "gfx/interface/icons/production_method_icons/cat_flask_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 1.74 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.17 # AUTO-GENERATED: industrial emissions
 			building_synthetics_plant_rubber_throughput_add = 0.30
 			goods_output_rubber_mult = 0.10
 			building_chemical_plant_throughput_add = 0.10
@@ -10790,7 +10790,7 @@ pm_jsr_yokkaichi_complex = {
 	texture = "gfx/interface/icons/production_method_icons/cat_flask_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 3.48 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.35 # AUTO-GENERATED: industrial emissions
 			building_synthetics_plant_rubber_throughput_add = 0.30
 			goods_output_rubber_mult = 0.10
 			building_chemical_plant_throughput_add = 0.10
@@ -10830,7 +10830,7 @@ pm_sibur_tobolsk_complex = {
 	texture = "gfx/interface/icons/production_method_icons/cat_flask_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 4.35 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 0.87 # AUTO-GENERATED: industrial emissions
 			building_chemical_plant_throughput_add = 0.25
 			goods_output_fertilizer_mult = 0.15
 			building_synthetics_plant_rubber_throughput_add = 0.15
@@ -10903,7 +10903,7 @@ pm_bp_refinery_complex = {
 	texture = "gfx/interface/icons/production_method_icons/cat_flask_gold_p0.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 5.22 # AUTO-GENERATED: industrial emissions
+			state_greenhouse_gas_emissions_add = 1.04 # AUTO-GENERATED: industrial emissions
 			building_oil_rig_throughput_add = 0.15
 			goods_output_oil_mult = 0.10
 		}

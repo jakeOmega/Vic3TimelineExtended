@@ -1286,6 +1286,8 @@ global_warming_events_on_action = {
 						}
 						change_global_variable = { name = gw_g_gross_emis add = var:gw_disp_country_emis }
 					}
+					# TEMPORARY: are the cars counted for their fuel the ones used? TE_SELF_CHECK gw_cars_used.
+					gw_cars_used_selfcheck_effect = yes
 				}
 			}
 			gw_refresh_global_counts_effect = yes

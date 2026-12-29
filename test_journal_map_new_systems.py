@@ -29,14 +29,20 @@ class BomberRangeTest(unittest.TestCase):
         store = flat(jm.EFFECTS, "te_jmap_store_bomber_range")
         self.assertIn("te_aw_mark_side = yes", store)
         self.assertIn("every_state = { te_aw_rate_reach = { NAME = te_jmap_aw_rng DAYS = 62 } }", store)
+        self.assertIn("te_aw_mark_side_against = yes", _block(AIR_EFFECTS, "te_aw_mark_reach"))
         self.assertIn("te_aw_rate_reach = { NAME = te_aw_rng", _block(AIR_EFFECTS, "te_aw_mark_reach"))
 
     def test_only_a_click_or_the_viewers_month_stores(self):
         store = flat(jm.EFFECTS, "te_jmap_store_bomber_range")
         self.assertTrue(store.startswith("set_variable = te_jmap_aw_running if = { limit = { has_variable = "
                                          "te_jmap_aw_running te_air_war_on = yes }"), store[:140])
-        self.assertIn("if = { limit = { global_var:te_jmap_sel ?= 116 } root = { te_jmap_store_bomber_range = yes } }",
-                      flat(jm.EFFECTS, "te_jmap_note_viewer"))
+        self.assertIn("if = { limit = { OR = { global_var:te_jmap_sel ?= 116 root = { has_journal_entry = je_te_air_war } } } "
+                      "root = { te_jmap_store_bomber_range = yes } }", flat(jm.EFFECTS, "te_jmap_note_viewer"))
+
+    def test_the_entry_has_its_map_the_month_it_opens(self):
+        month = " ".join(_block(AIR_EFFECTS, "te_aw_month").split())
+        self.assertRegex(month, r"add_journal_entry = \{ type = je_te_air_war \}[^}]*limit = \{ global_var:te_jmap_viewer "
+                                r"\?= this \} te_jmap_store_bomber_range = yes")
 
     def test_every_mark_is_timed(self):
         for name in ("te_jmap_store_bomber_range", "te_jmap_mark_air_bases"):

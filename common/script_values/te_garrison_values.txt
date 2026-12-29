@@ -10,7 +10,9 @@ te_gar_full = 0.01
 te_gar_people_min = 10000
 
 # ---- Who is unwilling ----
-# Its people under 60 acceptance, by how far under, or its radicals where they are more.
+# Its people under 60 acceptance, by how far under. A state that rebelled counts its radicals
+# instead where they are more, until its twenty years are up: a large state always has 10,000
+# radicals, so counting them for good would keep the need after everyone there is accepted.
 te_gar_accepted_at = 60
 te_gar_unwilling = {
 	value = 0
@@ -24,7 +26,13 @@ te_gar_unwilling = {
 			multiply = total_size
 		}
 	}
-	min = te_gar_angry
+	if = {
+		limit = {
+			has_variable = te_gar_r_rose
+			var:te_gar_r_rose > te_gar_fade_floor
+		}
+		min = te_gar_angry
+	}
 }
 te_gar_angry = {
 	value = radical_fraction
@@ -63,11 +71,65 @@ te_gar_war_share = {
 		multiply = te_ins_st_hold_mult
 	}
 }
+# ---- Whose weapons are better ----
+# How many people a soldier with the newest infantry's weapons holds, against one with none to speak of.
+# The people are as hard to hold as the weapons their own country had (te_gar_theirs), so equals need 1 soldier for
+# every 100 unwilling people at any date (owner, 2026-12-29). Scope: country.
+te_gar_arms = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = autonomous_weapons }
+		value = 4.0
+	}
+	else_if = {
+		limit = { has_technology_researched = combined_arms }
+		value = 2.0
+	}
+	else_if = {
+		limit = { has_technology_researched = mobile_armor }
+		value = 1.75
+	}
+	else_if = {
+		limit = { has_technology_researched = nco_training }
+		value = 1.5
+	}
+	else_if = {
+		limit = { has_technology_researched = trench_works }
+		value = 1.35
+	}
+	else_if = {
+		limit = { has_technology_researched = general_staff }
+		value = 1.2
+	}
+	else_if = {
+		limit = { has_technology_researched = line_infantry }
+		value = 1.1
+	}
+}
+# Scope: state. Its people's: those of the country it was taken from, the day it was taken, or ours the last time
+# it rebelled.
+te_gar_arms_theirs = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gar_theirs }
+		add = var:te_gar_theirs
+	}
+	else = {
+		add = owner.te_gar_arms
+	}
+}
+# Soldiers needed, against what equal weapons would take. 0.25 to 4.
+te_gar_arms_ratio = {
+	value = te_gar_arms_theirs
+	divide = owner.te_gar_arms
+}
+
 # In soldiers. The month writes te_gar_people and te_gar_need.
 te_gar_need_soldiers = {
 	value = var:te_gar_people
 	multiply = te_gar_full
 	multiply = te_gar_share
+	multiply = te_gar_arms_ratio
 }
 te_gar_need_now = {
 	value = te_gar_need_soldiers
@@ -98,6 +160,11 @@ te_gar_soldiers = {
 		limit = { has_building = building_garrison }
 		multiply = b:building_garrison.occupancy
 	}
+}
+# The same soldiers by what they are worth against the people there.
+te_gar_worth = {
+	value = te_gar_soldiers
+	divide = te_gar_arms_ratio
 }
 te_gar_missing = {
 	value = 0
@@ -191,7 +258,7 @@ te_gar_risk = {
 	else_if = {
 		limit = { has_building = building_garrison }
 		subtract = {
-			value = te_gar_soldiers
+			value = te_gar_worth
 			divide = {
 				value = state_population
 				multiply = te_gar_ahead
@@ -309,5 +376,44 @@ te_gar_shown_rose = {
 	if = {
 		limit = { has_variable = te_gar_r_rose }
 		add = var:te_gar_r_rose
+	}
+}
+# Where the war's share ends after twenty years. The rifles that raise it are gone in ten.
+te_gar_shown_war_end = {
+	value = te_gar_fade_floor
+	if = {
+		limit = { te_proxy_war_on = yes }
+		multiply = {
+			value = te_ins_st_taken
+			divide = 200
+			add = 0.5
+		}
+	}
+}
+# 1 where the two sides' weapons differ, for the tooltip's line on them.
+te_gar_shown_arms = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_gar_arms_ratio > 1
+				te_gar_arms_ratio < 1
+			}
+		}
+		add = 1
+	}
+}
+te_gar_shown_arms_ours = {
+	value = owner.te_gar_arms
+}
+# 1 where both reasons stand, for the tooltip's line on which one counts.
+te_gar_shown_both = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_gar_r_war
+			has_variable = te_gar_r_rose
+		}
+		add = 1
 	}
 }

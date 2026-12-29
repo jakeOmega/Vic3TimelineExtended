@@ -4,12 +4,12 @@
 # ============================================================================
 
 # Scope: country. Resistance stands, or should begin: at war, with some of its land held by
-# enemies or its villages being armed. A colony's rebels fight by their own rules (decol_iw_metropole).
+# enemies or its villages being armed. A colony's rebels too; what it does for their own army is
+# their fighters' package already (te_ins_own_weight).
 te_ins_runs = {
 	te_proxy_war_on = yes
 	is_at_war = yes
 	NOT = { is_country_type = decentralized }
-	NOT = { has_variable = decol_iw_metropole }
 	OR = {
 		enemy_occupation >= 0.01
 		any_scope_state = { has_decree = decree_te_arm_guerrillas }

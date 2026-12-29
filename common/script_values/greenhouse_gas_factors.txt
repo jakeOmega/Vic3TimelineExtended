@@ -12,3 +12,22 @@ gw_emission_display_scale = 1000
 # Independent of Synthetic Coal output: no fuel is produced or sold.
 # 210 at 1,200 electricity keeps atmospheric removal costlier than source capture.
 gw_direct_air_capture_coal_equivalent = 210
+
+# Emissions that aren't burnt fuel, in displayed units (Jake, 2026-12-29). The
+# building ones are written into the production methods by
+# gen_carbon_capture_pms.py (pm_emissions.process_amounts) as
+# state_process_emissions_add; rerun it after changing one. They were set so
+# that a 2026 start's sectors and countries come near the real shares:
+# docs/systems/mod_systems/global_warming.md.
+gw_emission_livestock_ranch = 3 # a level of Livestock Ranch
+gw_emission_rice_farm = 0.5 # a level of Rice Farm
+gw_emission_field_chemicals = 0.015 # a unit of chemicals a farm or plantation spreads
+gw_emission_leak_coal = 0.008 # a unit of coal dug
+gw_emission_leak_oil = 0.012 # a unit of oil pumped
+gw_emission_cement = 1.3 # a level of Construction Sector building in concrete
+
+# Read live, by household_emissions_values.txt.
+gw_emission_peasants = 1.5 # a million peasants: their animals, paddies and fields
+gw_emission_car = 0.07 # a car used: the fuel its owner burns
+gw_car_fuel_electric_vehicles = 0.75 # what is left of it with Electric Vehicles researched
+gw_car_fuel_fusion_batteries = 0.25 # and with Fusion Batteries

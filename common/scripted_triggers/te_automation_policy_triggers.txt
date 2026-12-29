@@ -16,7 +16,7 @@
 # ungated first method, so no building is left without one. A new method
 # takes both lines, and its building joins te_ap_automatable_building;
 # test_automation_policy.py checks the two lines name the same methods, the
-# ladder, every group's fallback and the building list. The 44 methods:
+# ladder, every group's fallback and the building list. The 46 methods:
 #
 #   Factory automation, the robotic tier up (Robotics, era 8, and later):
 #     Tooling Workshop, Furniture Manufactory, Motor Industry: Robotic
@@ -42,7 +42,7 @@
 #   Robots and self-driving machines in services, transport and farming:
 #     Robotic Service Providers (Humanoid Robotics) and Drone Delivery Systems
 #     (Autonomous Vehicles) in Urban Centers; Autonomous Trains and Vactrain
-#     Freight (Vactrains), the
+#     Freight (Vactrains), each with its Joint version (Transport principle), the
 #     Autonomous Highway and Automated Harvesters and Planters (Autonomous
 #     Vehicles); Robotic Barns in the Livestock Ranch (Internet of Things);
 #     Autonomous Harvesters in the plantations, the Vineyard and the Rubber

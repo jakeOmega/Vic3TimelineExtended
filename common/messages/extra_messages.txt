@@ -3170,6 +3170,13 @@ te_gar_taken_notice = {
 	notification_type = feed
 	color = neutral
 }
+te_px_patron_war_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = neutral
+}
+
 te_px_stake_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"

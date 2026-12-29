@@ -29,6 +29,9 @@ Logged once a game to `debug.log`.
 6. **Speed.** Month ticks in a world war with most great powers bombing, against the same save with the rule off.
 7. **The dead.** The entry's count of aircrew rises by about 300 a lost wing, and soldiers and officers in the Air Base
    states fall by about as many.
-8. **The forecast.** Next Raid's After figures against the enemy states' damage on the map just after the next raid. They
+8. **The forecast.** Next Raid's After figures against the enemy states' damage on the entry's map (hover a state) just after the next raid. They
    should match, less what a change of technology or defense in that month did.
 9. **A lost state.** A state with bases ceded in a peace takes its wings from the count at the next month.
+10. **Several enemies.** In a war with two enemies in reach, Auto should change target when the first is badly damaged or
+    well defended, and not every month. Two allies bombing one country: each panel's Bombers through should be higher than
+    alone. With two separate wars, an ally from one should lose no interceptors to raids from the other.

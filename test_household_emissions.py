@@ -48,6 +48,10 @@ class Values:
                 if scope["pop_type"] != rhs:
                     return False
                 continue
+            if name == "has_technology_researched":
+                if rhs not in scope.get("technologies", ()):
+                    return False
+                continue
             left, right = self.value(name, scope), self.value(rhs, scope)
             if not {"<": left < right, "<=": left <= right, ">": left > right,
                     ">=": left >= right, "=": left == right}[op]:
@@ -69,7 +73,7 @@ class Values:
                     for pop in scope["pops"]:
                         if "limit" not in arg or self.condition(body(arg, "limit"), pop):
                             total = self.block({k: v for k, v in arg.items() if k != "limit"}, pop, total)
-                elif key in ("owner", "market") or key.startswith("mg:"):
+                elif key in ("owner", "market") or key.startswith(("mg:", "sg:")):
                     total = self.block(arg, scope[key], total)
                 else:
                     value = self.value(arg, scope)
@@ -92,15 +96,20 @@ class Values:
         return total
 
 
-def state(*, population=0, wealth=20, industry=5, removal=0, industry_cut=1, household_cut=0, peasants=0, supply=None):
+def state(*, population=0, wealth=20, industry=5, removal=0, industry_cut=1, household_cut=0, peasants=0, supply=None,
+          process=0, cars=0, market_cars=None, car_exports=0, technologies=()):
     supply = supply if supply is not None else dict.fromkeys(("wood", "fabric", "coal", "oil", "electricity"), 1)
     market = {f"mg:{good}": {"market_goods_sell_orders": supply.get(good, 0)} for good in ("wood", "fabric", "coal", "oil", "electricity")}
+    used = cars if market_cars is None else market_cars
+    market["mg:automobiles"] = {"market_goods_consumption": used, "market_goods_buy_orders": used + car_exports}
     return {"state_population": population, "average_sol": wealth,
             "pops": [{"total_size": D(population) * (1-D(peasants)), "pop_type": "laborers"},
                      {"total_size": D(population) * D(peasants), "pop_type": "peasants"}],
             f"modifier:{emissions.STATE_MODIFIER}": industry,
+            f"modifier:{emissions.PROCESS_MODIFIER}": process,
+            "sg:automobiles": {"state_goods_consumption": cars},
             f"modifier:{emissions.ATMOSPHERIC_MODIFIER}": removal,
-            "owner": {"market": market, "gw_emission_multiplier_script_value": industry_cut,
+            "owner": {"market": market, "technologies": technologies, "gw_emission_multiplier_script_value": industry_cut,
                       "modifier:country_household_greenhouse_gas_emissions_mult": household_cut}}
 
 
@@ -146,8 +155,9 @@ class HouseholdEmissionsTest(unittest.TestCase):
         self.assertEqual(evaluate(supply={"wood": 100, "fabric": 50}), 0)
         self.assertEqual(self.values.value("gw_household_oil_heating_share", state(supply={"coal": 100, "wood": 100})), 0)
         baseline = evaluate()
-        self.assertAlmostEqual(evaluate(peasants=1), baseline * D("0.05"), places=20)
-        self.assertAlmostEqual(evaluate(peasants=D("0.8")), baseline * D("0.24"), places=20)
+        own = D("0.0015")  # a million peasants' animals and crops, 1.5 displayed
+        self.assertAlmostEqual(evaluate(peasants=1), baseline * D("0.05") + own, places=20)
+        self.assertAlmostEqual(evaluate(peasants=D("0.8")), baseline * D("0.24") + own * D("0.8"), places=20)
         self.assertLess(evaluate(supply={"coal": 1, "oil": 1, "electricity": 100}), baseline)
         self.assertEqual(evaluate(supply={}), 0)
         self.assertEqual(self.values.value("gw_household_coal_heating_share", state(supply={"coal": 100})), D("0.8"))
@@ -163,6 +173,28 @@ class HouseholdEmissionsTest(unittest.TestCase):
         self.assertEqual(codes, baseline * D("0.4"))
         for cut in (sum(cuts.values()), D("-1.2")):
             self.assertEqual(self.values.value("gw_state_household_greenhouse_gas_emissions", state(population=1000000, household_cut=cut)), 0)
+
+    def test_no_policy_cuts_what_peasants_farms_give_off(self):
+        self.assertAlmostEqual(self.values.value("gw_state_household_greenhouse_gas_emissions", state(
+            population=1000000, peasants=1, household_cut=-1, industry_cut=0)), D("0.0015"), places=20)
+
+    def test_cars_burn_fuel_where_they_are_used(self):
+        def evaluate(**kw):
+            return self.values.value("gw_state_household_greenhouse_gas_emissions", state(**kw))
+        self.assertEqual(evaluate(cars=1000), D("0.07"))
+        self.assertEqual(evaluate(), 0)  # no car in the market: nothing divides by 0
+        # The household heating policies leave it alone; the owner's industrial cut doesn't.
+        self.assertEqual(evaluate(cars=1000, household_cut=-1), D("0.07"))
+        self.assertEqual(evaluate(cars=1000, industry_cut=D("0.5")), D("0.035"))
+        # Electric cars, by degree.
+        self.assertEqual(evaluate(cars=1000, technologies=("electric_vehicles",)), D("0.0525"))
+        self.assertEqual(evaluate(cars=1000, technologies=("electric_vehicles", "fusion_batteries")), D("0.0175"))
+        # A quarter of the orders are exports, so a quarter comes off every state's reading.
+        self.assertEqual(evaluate(cars=1000, market_cars=3000, car_exports=1000), D("0.0525"))
+
+    def test_process_emissions_join_the_fuel_before_the_national_cut(self):
+        both = self.values.value("gw_state_greenhouse_gas_emissions", state(industry=5, process=3, industry_cut=D("0.5")))
+        self.assertEqual(both, D("0.004"))
 
     def test_national_household_policy_does_not_change_neighbors_or_industry(self):
         own = state(population=1000000, household_cut=D("-0.6"), industry=0)
@@ -194,16 +226,18 @@ class HouseholdEmissionsTest(unittest.TestCase):
         covered = {pm for building in self.graph.mod_parsers["Buildings"].data.values()
                    for group in body(emissions.unwrap(building), "production_method_groups")
                    for pm in body(emissions.unwrap(groups[group]), "production_methods")}
+        shares = emissions.burned_shares(groups)
         checked = 0
         for name, pm in methods.items():
             gross = emissions.recipe_emissions(pm, {"coal": D(2), "oil": D("1.74")},
-                                               netted=emissions.netted_fuel(name, pm))
+                                               netted=emissions.netted_fuel(name, pm),
+                                               burned=shares.get(name, D(1)))
             if not gross or name in emissions.EXEMPT_METHODS or name not in covered:
                 continue
             checked += 1
             if name not in emissions.SYNTHETIC_CREDITS:  # net of the output credit; checked below
                 self.assertEqual(scalar(state_scaled(pm), emissions.STATE_MODIFIER), gross, name)
-        self.assertEqual(checked, 352)
+        self.assertEqual(checked, 356)
         for name, pm in parsed("common/production_methods/carbon_capture_generated_pms.txt").items():
             if "state_modifiers" in emissions.unwrap(pm):
                 self.assertLess(scalar(state_scaled(pm), emissions.STATE_MODIFIER), 0, name)
@@ -235,7 +269,7 @@ class HouseholdEmissionsTest(unittest.TestCase):
         types = parsed("common/modifier_type_definitions/mod_entity_modifier_types.txt")
         self.assertIn("building_synthetics_plant_coal_throughput_add", types)
         loc = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
-        for modifier in (emissions.STATE_MODIFIER, emissions.ATMOSPHERIC_MODIFIER):
+        for modifier in (emissions.STATE_MODIFIER, emissions.PROCESS_MODIFIER, emissions.ATMOSPHERIC_MODIFIER):
             self.assertIn(f" {modifier}:0 ", loc)
             self.assertIn(f" {modifier}_desc:0 ", loc)
 

@@ -4,7 +4,10 @@ Each fuel method carries one workforce-scaled state modifier: the line players
 see in the method's tooltip, and the figure the annual market sum reads.
 Vanilla PMs take INJECTs; mod-owned and REPLACEd PMs must be amended in place.
 Fuel contributions, synthetic net emissions and the removal credit are
-generated in those handwritten recipes. Source-capture contributions are owned
+generated in those handwritten recipes. Coal and oil that are a product's raw
+material count only for the share that ends up in the air (BURNED_GROUPS). What
+farms, mines, wells and cement give off without burning anything is a second
+modifier (PROCESS_MODIFIER, `process_amounts`), which no capture method cuts. Source-capture contributions are owned
 by the capture-method generator. The removal-only PM has its own capacity
 parameter, independent of goods output.
 """
@@ -16,6 +19,7 @@ import re
 from paradox_file_parser import INJECT_DIRECTIVES, ParadoxFileParser, directive_prefixes
 
 STATE_MODIFIER = "state_greenhouse_gas_emissions_add"
+PROCESS_MODIFIER = "state_process_emissions_add"
 ATMOSPHERIC_MODIFIER = "state_atmospheric_carbon_capture_add"
 OUTPUT = Path("common/production_methods/greenhouse_gas_generated_injects.txt")
 FACTORS = Path("common/script_values/greenhouse_gas_factors.txt")
@@ -48,6 +52,48 @@ NETTED_FUEL = {
 EXEMPT_METHODS = {
     "pm_st_res_hub_reserve": "Goods flow is a reserve stockpile, not burnt fuel.",
 }
+# Coal and oil bought as raw material: most of it leaves as the product, so only
+# this share counts as burned (Jake, 2026-12-29). A group's boilers and assembly
+# lines are groups of their own and count in full.
+#   1/5   fertilizer and explosives: the hydrogen and the process heat.
+#   1/10  rubber, fibers, dyes, plastics and engines: the plant's own fuel.
+BURNED_GROUPS = {
+    **dict.fromkeys((
+        "pmg_fertilizer_production", "pmg_explosives_building_chemical_plant",
+        "pmg_anglo_persian_abadan_refinery", "pmg_basf_ludwigshafen_plant", "pmg_bp_refinery_complex",
+        "pmg_caribbean_petroleum_maracaibo_depot", "pmg_chr_hansen_copenhagen_laboratory",
+        "pmg_el_aguila_tampico_refinery", "pmg_galician_boryslaw_oil_field", "pmg_generic_mineral_refinery",
+        "pmg_generic_tank_farm", "pmg_nederlandse_petroleum_pangkalan_depot", "pmg_nioc_masjed_soleyman_field",
+        "pmg_nobel_baku_refinery", "pmg_norsk_hydro_rjukan_plant", "pmg_reliance_jamnagar_refinery",
+        "pmg_romanian_star_ploiesti_refinery", "pmg_sibur_tobolsk_complex", "pmg_standard_oil_refinery",
+        "pmg_steel_brothers_syriam_depot", "pmg_turkish_petroleum_kirkuk_depot",
+        "pmg_uniao_fabril_barreiro_plant", "pmg_west_ural_oil_depot"), Decimal("0.2")),
+    **dict.fromkeys((
+        "pmg_synthetic_dyes", "pmg_synthetic_rubber", "pmg_synthetic_silk", "pmg_ig_farben_buna_werke",
+        "pmg_jsr_yokkaichi_complex", "pmg_generic_dye_fiber_park",
+        "pmg_base_building_motor_industry"), Decimal("0.1")),
+}
+# The plastics methods share their groups with glass furnaces, which burn all they buy.
+BURNED_METHODS = dict.fromkeys(("pm_houseware_plastics", "pm_injection_molding", "pm_blow_molding",
+                                "pm_massed_produced_plastics"), Decimal("0.1"))
+# Emissions that aren't burnt fuel. Each rate is a parameter in FACTORS, in
+# display units: a flat figure a level, or one for each unit of a goods flow.
+#   building -> (its group, parameter)
+PROCESS_FLAT_GROUPS = {
+    "building_livestock_ranch": ("pmg_base_building_livestock_ranch", "gw_emission_livestock_ranch"),
+    "building_rice_farm": ("pmg_base_building_rice_farm", "gw_emission_rice_farm"),
+}
+#   method -> parameter. The later construction methods build with nanomaterials.
+PROCESS_FLAT_METHODS = dict.fromkeys(("pm_reinforced_concrete_buildings", "pm_advanced_construction"),
+                                     "gw_emission_cement")
+#   building -> (goods flow, parameter). Only a positive flow counts.
+PROCESS_FLOWS = {
+    "building_coal_mine": ("goods_output_coal_add", "gw_emission_leak_coal"),
+    "building_oil_rig": ("goods_output_oil_add", "gw_emission_leak_oil"),
+}
+# Fields, by building group: the nitrogen in the chemicals they spread.
+FIELD_BUILDING_GROUPS = {"bg_agriculture", "bg_staple_crops", "bg_plantations", "bg_rubber"}
+FIELD_FLOW = ("goods_input_fertilizer_add", "gw_emission_field_chemicals")
 # A definition, with any of the six merge directives (paradox_file_parser).
 _DEFINITION = re.compile(
     r"(?m)^((?:" + "|".join(map(re.escape, directive_prefixes)) + r")?[\w-]+)\s*=\s*\{")
@@ -90,7 +136,59 @@ def netted_fuel(name, method):
     return netted
 
 
-def recipe_emissions(method, factors, display_scale=Decimal(1000), netted=None):
+def burned_shares(groups):
+    """{method: share of its coal and oil that is burned}, for methods below 1."""
+    if groups and (unknown := BURNED_GROUPS.keys() - groups.keys()):
+        raise ValueError(f"Raw-material groups are not defined: {sorted(unknown)}")
+    shares, whole = dict(BURNED_METHODS), set()
+    for group, data in groups.items():
+        for name in unwrap(unwrap(data)["production_methods"]):
+            if group in BURNED_GROUPS:
+                if shares.setdefault(name, BURNED_GROUPS[group]) != BURNED_GROUPS[group]:
+                    raise ValueError(f"{name} has two burned shares")
+            else:
+                whole.add(name)
+    if mixed := (shares.keys() - BURNED_METHODS.keys()) & whole:
+        raise ValueError(f"Methods in a raw-material group and in another: {sorted(mixed)}")
+    return shares
+
+
+def process_amounts(state, parameters):
+    """{method: display units a level} given off without burning fuel."""
+    methods = state.mod_parsers["PMs"].data
+    groups = state.mod_parsers["PM Groups"].data
+    def rate(parameter):
+        value = Decimal(unwrap(parameters[parameter]))
+        if not value.is_finite() or value < 0:
+            raise ValueError(f"Invalid emission rate {parameter}: {value}")
+        return value
+    def flow(name, key):
+        building = unwrap(unwrap(methods[name]).get("building_modifiers", {}))
+        amount = Decimal(unwrap(unwrap(building.get("workforce_scaled", {})).get(key, 0)))
+        return max(amount, Decimal(0))
+    amounts = {}
+    for building, data in state.mod_parsers["Buildings"].data.items():
+        for group in unwrap(unwrap(data).get("production_method_groups", [])):
+            if group.startswith("pmg_carbon_capture_"):  # buys chemicals for its scrubbers
+                continue
+            for name in unwrap(unwrap(groups[group])["production_methods"]):
+                total = Decimal(0)
+                if PROCESS_FLAT_GROUPS.get(building, ("",))[0] == group:
+                    total += rate(PROCESS_FLAT_GROUPS[building][1])
+                if name in PROCESS_FLAT_METHODS:
+                    total += rate(PROCESS_FLAT_METHODS[name])
+                if building in PROCESS_FLOWS:
+                    key, parameter = PROCESS_FLOWS[building]
+                    total += flow(name, key) * rate(parameter)
+                if unwrap(unwrap(data).get("building_group", "")) in FIELD_BUILDING_GROUPS:
+                    total += flow(name, FIELD_FLOW[0]) * rate(FIELD_FLOW[1])
+                total = total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                if amounts.setdefault(name, total) != total:
+                    raise ValueError(f"{name} would need a different process figure in {building}")
+    return {name: amount for name, amount in amounts.items() if amount}
+
+
+def recipe_emissions(method, factors, display_scale=Decimal(1000), netted=None, burned=Decimal(1)):
     building = unwrap(unwrap(method).get("building_modifiers", {}))
     workforce = unwrap(building.get("workforce_scaled", {}))
     total = Decimal(0)
@@ -99,7 +197,7 @@ def recipe_emissions(method, factors, display_scale=Decimal(1000), netted=None):
         if not amount.is_finite() or amount < 0:
             raise ValueError(f"Invalid merged {fuel} input: {amount}")
         total += (amount + (netted or {}).get(fuel, 0)) * factor
-    return (total * display_scale / 10000).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return (total * burned * display_scale / 10000).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
 def _mask(text):
@@ -171,9 +269,12 @@ def plan_outputs(state, root):
         raise ValueError(f"Netted-fuel methods are not defined: {sorted(unknown)}")
     if unknown := EXEMPT_METHODS.keys() - methods.keys():
         raise ValueError(f"Emissions-exempt methods are not defined: {sorted(unknown)}")
+    shares = burned_shares(groups)
     amounts = {name: Decimal(0) if name in EXEMPT_METHODS else
-               recipe_emissions(methods[name], factors, display_scale, netted_fuel(name, methods[name]))
+               recipe_emissions(methods[name], factors, display_scale, netted_fuel(name, methods[name]),
+                                shares.get(name, Decimal(1)))
                for name in covered}
+    process = process_amounts(state, parser.data)
     fuel_methods = sum(bool(amount) for amount in amounts.values())
     credits = {}
     for name, fuel in SYNTHETIC_CREDITS.items():
@@ -210,6 +311,8 @@ def plan_outputs(state, root):
             block = original[match.start():end]
             replacement = _with_state_modifier(block, amounts.get(name, Decimal(0)),
                                                modifier=STATE_MODIFIER, label="industrial emissions")
+            replacement = _with_state_modifier(replacement, process.get(name, Decimal(0)),
+                                               modifier=PROCESS_MODIFIER, label="process emissions")
             for obsolete in OBSOLETE_MODIFIERS:
                 # A zero amount deletes the line, whichever block holds it.
                 replacement = _with_state_modifier(replacement, Decimal(0), modifier=obsolete)
@@ -227,16 +330,18 @@ def plan_outputs(state, root):
     if missing := credits.keys() - owned:
         raise ValueError(f"Removal methods must have owned definitions: {sorted(missing)}")
     lines = ["# AUTO-GENERATED by gen_carbon_capture_pms.py; do not edit.",
-             "# Workforce-scaled fuel emissions, in display units, for covered vanilla PMs.",
-             "# Mod-owned and REPLACEd recipes carry the same generated field in place.", ""]
-    for name, amount in sorted(amounts.items()):
-        if not amount or name in owned:
+             "# Workforce-scaled fuel and process emissions, in display units, for covered vanilla PMs.",
+             "# Mod-owned and REPLACEd recipes carry the same generated fields in place.", ""]
+    for name in sorted(amounts.keys() | process.keys()):
+        figures = [(modifier, figure) for modifier, figure in
+                   ((STATE_MODIFIER, amounts.get(name)), (PROCESS_MODIFIER, process.get(name))) if figure]
+        if not figures or name in owned:
             continue
         if name not in state.base_parsers["PMs"].data:
             raise ValueError(f"Cannot INJECT into a non-vanilla method: {name}")
         for fuel, burn in NETTED_FUEL.get(name, {}).items():
             lines.append(f"# {burn:g} {fuel} burned from this method's own output; its recipe lists no {fuel} input.")
         lines.extend([f"INJECT:{name} = {{", "\tstate_modifiers = {", "\t\tworkforce_scaled = {",
-                      f"\t\t\t{STATE_MODIFIER} = {amount:.2f}", "\t\t}", "\t}", "}", ""])
+                      *(f"\t\t\t{modifier} = {figure:.2f}" for modifier, figure in figures), "\t\t}", "\t}", "}", ""])
     outputs[OUTPUT] = "\n".join(lines)
     return outputs, fuel_methods

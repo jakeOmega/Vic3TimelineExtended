@@ -46,7 +46,7 @@ class PopupSettingTests(unittest.TestCase):
             r"'\(CFixedPoint\)(\d+)' \) \)\.End \)\]\"\s*down = \"\[EqualTo_CFixedPoint\( "
             r"GetPlayer\.MakeScope\.ScriptValue\('te_pop_now_(\w+)'\), '\(CFixedPoint\)(\d)'", WINDOW)}
         self.assertEqual(writes, shows)
-        self.assertEqual(sorted(writes.values()), sorted((key, n) for key, _, _ in CALLS for n in range(3)))
+        self.assertEqual(sorted(writes.values()), sorted((key, n) for key in {call[0] for call in CALLS} for n in range(3)))
 
 
 if __name__ == "__main__":

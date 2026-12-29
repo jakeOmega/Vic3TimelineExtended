@@ -151,12 +151,17 @@ ch_possible_soft_power_target_act = {
 # friendly act (all but Champion a Movement and Institute as Cover) while it is.
 # The attitudes are the ones that make vanilla's AI damage relations. Only our
 # own damage_relations counts: charming a country that damages ours is fair.
+# Domineering toward our own subject is no reason either: an institute there
+# holds its liberty desire down. The AI also closes a standing institute on this.
 # Scope: the acting country, in a diplomatic action's `ai` block.
 ch_ai_hostile_to_target = {
 	OR = {
 		has_attitude = { who = scope:target_country attitude = antagonistic }
 		has_attitude = { who = scope:target_country attitude = belligerent }
-		has_attitude = { who = scope:target_country attitude = domineering }
+		AND = {
+			has_attitude = { who = scope:target_country attitude = domineering }
+			NOT = { scope:target_country = { is_subject_of = root } }
+		}
 		has_attitude = { who = scope:target_country attitude = rebellious }
 		has_diplomatic_pact = { who = scope:target_country type = damage_relations is_initiator = yes }
 		has_diplomatic_pact = { who = scope:target_country type = rivalry }

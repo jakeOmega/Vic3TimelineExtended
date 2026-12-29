@@ -396,7 +396,7 @@ te_reb_garrisons_all = {
 	scope:te_reb_us = {
 		every_scope_state = {
 			limit = { has_variable = te_reb_in }
-			add = te_gar_soldiers
+			add = te_gar_worth
 		}
 	}
 }

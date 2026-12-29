@@ -8,12 +8,24 @@
 # pulse (te_aw_refresh_bases) turns them up while wings form or raid, with _mult
 # modifiers that need a line to work on. A raid's advanced materials or antimatter
 # are a line too, which the pulse turns off while nothing raids.
-# Script moves the bases to the next crew when its technology is learned (te_aw_set_crews).
+#
+# One crew for each step of te_aw_tech_target. Its aeroplanes are 4 x (1 + half the
+# step's bonus), te_aw_plane_goods_full; te_aw_bill_aeroplanes takes off what wings
+# still rearming don't buy yet. state_te_aw_aircraft_add shows the bonus, and the
+# wings get it from te_aw_rearm: test_air_war.py holds the two together.
+#
+# NOT A CHOICE (owner, 2026-12-29): each crew is unlocked by itself alone, so the
+# panel offers the one in place and nobody can go back to a cheaper one. Script
+# alone moves the bases, up or down (te_aw_set_crews), which works on a locked
+# method (scripting_best_practices.md, Locking Production Methods). So no
+# technology and no replacement_if_valid here: either would let the engine move them.
 pm_air_base = {
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+	is_hidden_when_unavailable = yes
+	is_default = yes
 
-	unlocking_technologies = {
-		bombing_aircraft
+	unlocking_production_methods = {
+		pm_air_base
 	}
 
 	building_modifiers = {
@@ -39,14 +51,15 @@ pm_air_base = {
 
 pm_air_base_jets = {
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+	is_hidden_when_unavailable = yes
 
-	unlocking_technologies = {
-		jet_engine_technology
+	unlocking_production_methods = {
+		pm_air_base_jets
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 4
+			goods_input_aeroplanes_add = 5
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}
@@ -62,19 +75,55 @@ pm_air_base_jets = {
 		workforce_scaled = {
 			state_te_aw_base_add = 1
 		}
+		unscaled = {
+			state_te_aw_aircraft_add = 0.5
+		}
+	}
+}
+
+pm_air_base_supersonic = {
+	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_air_base_supersonic
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_aeroplanes_add = 5.5
+			goods_input_ammunition_add = 2
+			goods_input_radios_add = 2
+		}
+		level_scaled = {
+			building_employment_soldiers_add = 200
+			building_employment_officers_add = 100
+			building_employment_machinists_add = 400
+			building_employment_engineers_add = 300
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_aw_base_add = 1
+		}
+		unscaled = {
+			state_te_aw_aircraft_add = 0.75
+		}
 	}
 }
 
 pm_air_base_stealth = {
 	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+	is_hidden_when_unavailable = yes
 
-	unlocking_technologies = {
-		stealth_technology
+	unlocking_production_methods = {
+		pm_air_base_stealth
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_aeroplanes_add = 4
+			goods_input_aeroplanes_add = 7
 			goods_input_ammunition_add = 2
 			goods_input_radios_add = 2
 		}
@@ -89,6 +138,73 @@ pm_air_base_stealth = {
 	state_modifiers = {
 		workforce_scaled = {
 			state_te_aw_base_add = 1
+		}
+		unscaled = {
+			state_te_aw_aircraft_add = 1.5
+		}
+	}
+}
+
+pm_air_base_aerospace = {
+	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_air_base_aerospace
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_aeroplanes_add = 9
+			goods_input_ammunition_add = 2
+			goods_input_radios_add = 2
+		}
+		level_scaled = {
+			building_employment_soldiers_add = 200
+			building_employment_officers_add = 100
+			building_employment_machinists_add = 200
+			building_employment_engineers_add = 500
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_aw_base_add = 1
+		}
+		unscaled = {
+			state_te_aw_aircraft_add = 2.5
+		}
+	}
+}
+
+pm_air_base_orbital = {
+	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_air_base_orbital
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_aeroplanes_add = 12
+			goods_input_ammunition_add = 2
+			goods_input_radios_add = 2
+		}
+		level_scaled = {
+			building_employment_soldiers_add = 200
+			building_employment_officers_add = 100
+			building_employment_machinists_add = 200
+			building_employment_engineers_add = 500
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_aw_base_add = 1
+		}
+		unscaled = {
+			state_te_aw_aircraft_add = 4
 		}
 	}
 }
