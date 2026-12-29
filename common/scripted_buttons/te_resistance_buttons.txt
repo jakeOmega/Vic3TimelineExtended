@@ -1,8 +1,8 @@
 ﻿# Resistance (docs/systems/mod_systems/proxy_war.md). The AI presses these too, but for the last.
 
 # The occupier's five postures, side by side so their tooltips can be compared. The one in
-# force is drawn pressed. One that only its law sets can still be chosen, which keeps it in
-# later wars.
+# force is drawn pressed, and can be pressed again so that it isn't greyed out: that changes nothing,
+# but for one that only the law set, which it keeps in later wars.
 
 te_ins_front_button = {
 	name = "TE_INS_FRONT_BUTTON"
@@ -33,13 +33,21 @@ te_ins_front_button = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_ins_posture_new_tt
-			NOT = { var:te_ins_posture ?= 0 }
+		trigger_if = {
+			limit = { is_ai = yes }
+			custom_tooltip = {
+				text = te_ins_posture_new_tt
+				NOT = { var:te_ins_posture ?= 0 }
+			}
 		}
-		custom_tooltip = {
-			text = te_ins_posture_lock_tt
-			NOT = { has_variable = te_ins_posture_lock }
+		trigger_if = {
+			limit = {
+				NOT = { te_ins_posture_now = 0 }
+			}
+			custom_tooltip = {
+				text = te_ins_posture_lock_tt
+				NOT = { has_variable = te_ins_posture_lock }
+			}
 		}
 	}
 
@@ -76,13 +84,21 @@ te_ins_pacification_button = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_ins_posture_new_tt
-			NOT = { var:te_ins_posture ?= 1 }
+		trigger_if = {
+			limit = { is_ai = yes }
+			custom_tooltip = {
+				text = te_ins_posture_new_tt
+				NOT = { var:te_ins_posture ?= 1 }
+			}
 		}
-		custom_tooltip = {
-			text = te_ins_posture_lock_tt
-			NOT = { has_variable = te_ins_posture_lock }
+		trigger_if = {
+			limit = {
+				NOT = { te_ins_posture_now = 1 }
+			}
+			custom_tooltip = {
+				text = te_ins_posture_lock_tt
+				NOT = { has_variable = te_ins_posture_lock }
+			}
 		}
 	}
 
@@ -117,13 +133,21 @@ te_ins_reprisals_button = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_ins_posture_new_tt
-			NOT = { var:te_ins_posture ?= 2 }
+		trigger_if = {
+			limit = { is_ai = yes }
+			custom_tooltip = {
+				text = te_ins_posture_new_tt
+				NOT = { var:te_ins_posture ?= 2 }
+			}
 		}
-		custom_tooltip = {
-			text = te_ins_posture_lock_tt
-			NOT = { has_variable = te_ins_posture_lock }
+		trigger_if = {
+			limit = {
+				NOT = { te_ins_posture_now = 2 }
+			}
+			custom_tooltip = {
+				text = te_ins_posture_lock_tt
+				NOT = { has_variable = te_ins_posture_lock }
+			}
 		}
 	}
 
@@ -161,13 +185,21 @@ te_ins_harsh_button = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_ins_posture_new_tt
-			NOT = { var:te_ins_posture ?= 3 }
+		trigger_if = {
+			limit = { is_ai = yes }
+			custom_tooltip = {
+				text = te_ins_posture_new_tt
+				NOT = { var:te_ins_posture ?= 3 }
+			}
 		}
-		custom_tooltip = {
-			text = te_ins_posture_lock_tt
-			NOT = { has_variable = te_ins_posture_lock }
+		trigger_if = {
+			limit = {
+				NOT = { te_ins_posture_now = 3 }
+			}
+			custom_tooltip = {
+				text = te_ins_posture_lock_tt
+				NOT = { has_variable = te_ins_posture_lock }
+			}
 		}
 	}
 
@@ -209,13 +241,21 @@ te_ins_neglected_button = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_ins_posture_new_tt
-			NOT = { var:te_ins_posture ?= 4 }
+		trigger_if = {
+			limit = { is_ai = yes }
+			custom_tooltip = {
+				text = te_ins_posture_new_tt
+				NOT = { var:te_ins_posture ?= 4 }
+			}
 		}
-		custom_tooltip = {
-			text = te_ins_posture_lock_tt
-			NOT = { has_variable = te_ins_posture_lock }
+		trigger_if = {
+			limit = {
+				NOT = { te_ins_posture_now = 4 }
+			}
+			custom_tooltip = {
+				text = te_ins_posture_lock_tt
+				NOT = { has_variable = te_ins_posture_lock }
+			}
 		}
 	}
 

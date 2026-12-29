@@ -48,6 +48,7 @@ te_px.12 = {
 	immediate = {
 		if = {
 			limit = { te_ins_is_occupier = yes }
+			te_ins_posture_at_once = yes
 			te_ins_refresh_occupier = yes
 		}
 	}

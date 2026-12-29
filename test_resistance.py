@@ -200,6 +200,16 @@ class PostureTests(unittest.TestCase):
         self.assertEqual(pay.count("multiply = te_ins_relief_monthly"), 2)
         self.assertEqual(pay.count("multiply = -1"), 1)
 
+    def test_an_occupier_pays_from_the_first_state(self):
+        """A posture works in a state at once, so its bill can't wait for the page (test game, 2026-12-29)."""
+        month = _block(EFFECTS, "te_ins_month")
+        self.assertGreater(month.index("te_ins_start_occupiers = yes"), month.index("te_ins_open_entry = yes"))
+        gate = month[month.index("te_ins_shows_from"):month.index("te_ins_start_occupiers")]
+        self.assertEqual(gate.count("{"), gate.count("}") - 2)  # its own if and limit are closed: no gate on the start
+        start = _block(EFFECTS, "te_ins_start_occupiers")
+        self.assertLess(start.index("te_ins_refresh_occupier = yes"), start.index("te_ins_shows_share"))
+        self.assertNotIn("te_ins_shows_from", start)
+
     def test_a_button_counts_out_of_its_own_tooltip(self):
         self.assertIn("te_px.12", _block(EFFECTS, "te_ins_take_posture"))
         self.assertNotIn("te_ins_refresh_occupier", _block(EFFECTS, "te_ins_take_posture"))
