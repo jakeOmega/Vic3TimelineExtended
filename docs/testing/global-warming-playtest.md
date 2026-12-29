@@ -58,3 +58,16 @@ A hidden law group locks the capture methods (`te_capture_standard_laws.txt`, `d
 | **Adopt Capture Standard I.** With Clean Energy Technologies, 0.5 °C, and a Steel Mill on No Carbon Capture, Adopt the tier I row, then wait a week. | Row I lit with its check; the mill's capture group on Partial Carbon Capture, and No Carbon Capture missing from its options. | The mill still on No Carbon Capture after a week: the engine doesn't move a building off a law-forbidden method. Check Managed Fossil Phaseout does (same mechanism); if neither does, switch held buildings with `activate_production_method` from the adopt effect. |
 | **AI.** In a 2010s save, count AI countries holding any tier (Around the World row). | A handful, mostly large emitters and treaty members; small emitters hold out, and few reach Tier III. | None: `gw_ai_adopt_margin_capture_standard` never reaches 0; dump it with the debug console's will readout. |
 | **Rule off.** Hold a tier, switch the Global Warming rule off, wait a month. | Every capture option is offered again. | `gw_refresh_capture_standard_effect` didn't run (global monthly pulse). |
+
+## What counts as emissions (2026-12-29)
+
+Raw materials count at the share that burns, and farms, leaks, cement, cars and peasants are new sources
+(`docs/systems/mod_systems/global_warming.md`, "What counts, and how much"). Offline, `test_building_emissions.py` and
+`test_household_emissions.py` hold the figures and the arithmetic. The one engine fact nobody has seen is how a state's
+goods consumption reads in a script value.
+
+### Self-checks
+
+| Line | When | OK means | BROKEN means | Fallback |
+|---|---|---|---|---|
+| `TE_SELF_CHECK OK\|BROKEN gw_cars_used counted=… consumed=… exports=…` | once a game, the first January in which a market that uses 200 cars exports a tenth as many or more (`gw_cars_used_selfcheck_effect`) | The cars counted for their fuel across the market's states sum to the market's consumption, within 15%. | `counted` about 0: `state_goods_consumption` can't be read as a value. `counted` short of `consumed` by about the exported share: a state's consumption leaves exports out. | About 0: `gw_state_cars_used` becomes the market's `market_goods_consumption` shared out by GDP, as `country_fine_art_production` does for imports. Short by the exports: drop the `multiply` in `gw_state_cars_used`. |

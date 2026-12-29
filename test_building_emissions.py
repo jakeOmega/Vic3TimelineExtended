@@ -155,7 +155,7 @@ class BuildingEmissionsTest(unittest.TestCase):
                                ("pm_modern_oil-fired_plant", "5.22"),
                                ("pm_electric_arc_process", "2.00"),
                                ("pm_rotary_valve_engine_building_steel_mill", "2.00"),
-                               ("pm_flow_chemistry_production", "38.28")):
+                               ("pm_flow_chemistry_production", "7.66")):
             with self.subTest(name=name):
                 self.assertEqual(scalar(state_scaled(pms[name]), emissions.STATE_MODIFIER), Decimal(expected))
         self.assertNotIn(emissions.STATE_MODIFIER, state_scaled(pms["pm_molecular_foundry"]))
@@ -206,14 +206,44 @@ class BuildingEmissionsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not defined"):
                 emissions.plan_outputs(self.state, ROOT)
 
+    def test_raw_material_counts_for_its_burned_share_only(self):
+        pms = self.state.mod_parsers["PMs"].data
+        for name, expected in (("pm_emulsion_explosives", "1.39"), ("pm_ziegler_natta_catalyzation", "1.39"),
+                               ("pm_blow_molding", "0.52"), ("pm_diesel_engines", "0.87"),
+                               ("pm_standard_oil_refinery", "1.04")):
+            with self.subTest(name=name):
+                self.assertEqual(scalar(state_scaled(pms[name]), emissions.STATE_MODIFIER), Decimal(expected))
+
+    def test_process_emissions_by_source(self):
+        pms = self.state.mod_parsers["PMs"].data
+        for name, expected in (("pm_open_air_stockyards", "3.00"), ("pm_gene_edited_livestock", "3.00"),
+                               ("pm_simple_farming_building_rice_farm", "0.50"),
+                               ("pm_modern_farming_rice_farm", "2.30"), ("pm_modern_farming", "1.80"),
+                               ("factory_farm_building_tea_plantation", "0.08"),
+                               ("pm_smart_miners_building_coal_mine", "6.80"), ("pm_fracking", "7.20"),
+                               ("pm_reinforced_concrete_buildings", "1.30"), ("pm_advanced_construction", "1.30")):
+            with self.subTest(name=name):
+                self.assertEqual(scalar(state_scaled(pms[name]), emissions.PROCESS_MODIFIER), Decimal(expected))
+        for name in ("pm_arc_welded_buildings", "pm_nanomaterial_buildings", "pm_simple_farming",
+                     "pm_steam_donkey_building_coal_mine", "pm_smart_miners_building_graphite_mine",
+                     "pm_motor_whaling_ships", "pm_synthetic_meat", "pm_flow_chemistry_production"):
+            with self.subTest(name=name):
+                self.assertNotIn(emissions.PROCESS_MODIFIER, state_scaled(pms[name]))
+
+    def test_no_capture_method_touches_process_emissions(self):
+        for name, method in parsed("common/production_methods/carbon_capture_generated_pms.txt").items():
+            self.assertNotIn(emissions.PROCESS_MODIFIER, state_scaled(method), name)
+
     def test_every_reachable_fuel_recipe_has_a_visible_contribution(self):
         methods = self.state.mod_parsers["PMs"].data
         groups = self.state.mod_parsers["PM Groups"].data
+        shares = emissions.burned_shares(groups)
         for building in self.state.mod_parsers["Buildings"].data.values():
             for group in body(gen.unwrap(building), "production_method_groups"):
                 for name in body(gen.unwrap(groups[group]), "production_methods"):
                     amount = emissions.recipe_emissions(methods[name], {"coal": Decimal(2), "oil": Decimal("1.74")},
-                                                        netted=emissions.netted_fuel(name, methods[name]))
+                                                        netted=emissions.netted_fuel(name, methods[name]),
+                                                        burned=shares.get(name, Decimal(1)))
                     if (amount and name not in emissions.REMOVALS and name not in emissions.SYNTHETIC_CREDITS
                             and name not in emissions.EXEMPT_METHODS):
                         with self.subTest(method=name):
@@ -520,9 +550,12 @@ class DisplayBoundaryTest(unittest.TestCase):
         self.assertNotIn("divide", value)
         self.assertNotIn("multiply", value)
         state = body(self.extra, "gw_state_greenhouse_gas_emissions")
-        self.assertEqual(body(state, "value"), "modifier:state_greenhouse_gas_emissions_add")
+        self.assertEqual(body(state, "value"), "gw_state_building_emissions")
         self.assertEqual(body(state, "divide"), "gw_emission_display_scale")
         self.assertEqual(body(state, "add"), "gw_state_household_greenhouse_gas_emissions")
+        buildings = body(self.extra, "gw_state_building_emissions")
+        self.assertEqual(body(buildings, "value"), "modifier:state_greenhouse_gas_emissions_add")
+        self.assertEqual(body(buildings, "add"), "modifier:state_process_emissions_add")
         removal = body(state, "subtract")
         self.assertEqual(body(removal, "value"), "modifier:state_atmospheric_carbon_capture_add")
 

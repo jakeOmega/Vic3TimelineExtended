@@ -1,9 +1,45 @@
-﻿# Household fossil heating is estimated from population, average wealth and
-# the generated buy-package curve. State scope unless noted otherwise.
+﻿# What households give off: fossil heating, the fuel their cars burn, and the
+# animals, paddies and fields of peasants, who farm outside any building. State
+# scope unless noted otherwise, internal units (a thousandth of the displayed).
+#
 gw_state_household_greenhouse_gas_emissions = {
-	value = gw_household_heating_budget
-	multiply = gw_household_consuming_population
+	value = gw_household_people_emissions
+	divide = gw_emission_display_scale
+	add = gw_state_car_fuel_emissions
+}
+
+# Heating and subsistence farming, in displayed units.
+# Heating is estimated from population, average wealth and the generated
+# buy-package curve. Peasants buy only their pop type's fraction of a package.
+# Annual state-local sums use flat pop-size reads, two walks of a state's pops;
+# UI reads January snapshots.
+gw_household_people_emissions = {
+	value = 0
+	every_scope_pop = {
+		limit = { NOT = { is_pop_type = peasants } }
+		add = total_size
+	}
 	divide = gw_household_pop_package
+	multiply = gw_household_heating_emissions
+	add = {
+		value = 0
+		every_scope_pop = {
+			limit = { is_pop_type = peasants }
+			add = total_size
+		}
+		divide = gw_household_pop_package
+		multiply = {
+			value = gw_household_heating_emissions
+			multiply = gw_household_peasant_consumption
+			add = gw_household_subsistence_emissions
+		}
+	}
+}
+
+# Displayed units for one package of 10,000 people: kept large, so that the
+# engine's five decimals don't eat it.
+gw_household_heating_emissions = {
+	value = gw_household_heating_budget
 	multiply = gw_household_consumption_equivalent
 	multiply = {
 		value = gw_household_coal_heating_share
@@ -15,11 +51,76 @@ gw_state_household_greenhouse_gas_emissions = {
 			multiply = gw_emission_factor_oil
 		}
 	}
+	multiply = gw_emission_display_scale
 	divide = 10000
 	multiply = {
 		value = 1
 		owner = { value = gw_household_emission_multiplier }
 	}
+}
+
+# Peasants' own animals and crops, per package of peasants. No policy cuts it:
+# it falls as peasants find other work.
+gw_household_subsistence_emissions = {
+	value = gw_emission_peasants
+	multiply = gw_household_pop_package
+	divide = 1000000
+}
+
+# The fuel burned in the cars a state uses. The country's own industrial policy
+# cut applies, and electric cars lower it as their technologies arrive.
+gw_state_car_fuel_emissions = {
+	value = gw_state_cars_used
+	multiply = gw_emission_car
+	divide = gw_emission_display_scale
+	multiply = {
+		value = 1
+		owner = {
+			value = gw_emission_multiplier_script_value
+			multiply = gw_car_fuel_share
+		}
+	}
+}
+
+# Country scope: how much of its cars' fuel is still burned.
+gw_car_fuel_share = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = fusion_batteries }
+		value = gw_car_fuel_fusion_batteries
+	}
+	else_if = {
+		limit = { has_technology_researched = electric_vehicles }
+		value = gw_car_fuel_electric_vehicles
+	}
+}
+
+# Cars bought in the state, by pops and buildings. A Trade Center's exports are
+# taken to count as its state's consumption, as its imports count as production
+# (country_fine_art_production), so the share of the market's cars that leaves
+# for other markets comes off. TE_SELF_CHECK gw_cars_used
+# (gw_cars_used_selfcheck_effect) reads whether the sum comes out right.
+gw_state_cars_used = {
+	value = 0
+	sg:automobiles = { add = state_goods_consumption }
+	min = 0
+	multiply = {
+		value = 0
+		owner = {
+			market = {
+				mg:automobiles = { value = market_goods_consumption }
+				divide = { value = gw_market_car_orders min = 1 }
+				min = 0
+				max = 1
+			}
+		}
+	}
+}
+
+# Market scope.
+gw_market_car_orders = {
+	value = 0
+	mg:automobiles = { add = market_goods_buy_orders }
 }
 
 # Country scope. National policies affect only that country's households;
@@ -31,20 +132,41 @@ gw_household_emission_multiplier = {
 	max = 1
 }
 
-# Discount subsistence peasants using the current merged pop-type coefficient.
-# Annual state-local sums use flat pop-size reads; UI reads January snapshots.
-gw_household_consuming_population = {
+# ---- TEMPORARY: the cars self-check (gw_cars_used_selfcheck_effect) ---------
+# Country scope, for a country that owns its market. Delete with the check.
+gw_cars_chk_consumed = {
 	value = 0
-	every_scope_pop = {
-		limit = { NOT = { is_pop_type = peasants } }
-		add = total_size
-	}
-	add = {
-		value = 0
-		every_scope_pop = {
-			limit = { is_pop_type = peasants }
-			add = total_size
-		}
-		multiply = gw_household_peasant_consumption
+	market = {
+		mg:automobiles = { add = market_goods_consumption }
 	}
 }
+gw_cars_chk_exports = {
+	value = 0
+	market = {
+		mg:automobiles = { add = market_goods_exports }
+	}
+}
+gw_cars_chk_exports_floor = {
+	value = gw_cars_chk_consumed
+	multiply = 0.1
+}
+gw_cars_chk_counted = {
+	value = 0
+	market = {
+		every_scope_country = {
+			every_scope_state = { add = gw_state_cars_used }
+		}
+	}
+}
+gw_cars_chk_low = {
+	value = gw_cars_chk_consumed
+	multiply = 0.85
+}
+gw_cars_chk_high = {
+	value = gw_cars_chk_consumed
+	multiply = 1.15
+}
+# debug_log can't see the effect's scopes: it reads the copies in globals.
+gw_cars_chk_counted_g = { value = global_var:gw_cars_chk_counted }
+gw_cars_chk_consumed_g = { value = global_var:gw_cars_chk_consumed }
+gw_cars_chk_exports_g = { value = global_var:gw_cars_chk_exports }

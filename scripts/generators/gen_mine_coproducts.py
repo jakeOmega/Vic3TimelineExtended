@@ -305,8 +305,11 @@ def clone_method(template, body, mine, template_good, mapping, prices, factors, 
     if state is not None:
         for _, _, scaled in state:
             if isinstance(scaled, list):
-                scaled[:] = [e for e in scaled if e[0] not in (pm_emissions.STATE_MODIFIER,
-                                                                    *pm_emissions.OBSOLETE_MODIFIERS)]
+                scaled[:] = [e for e in scaled if e[0] not in (
+                    pm_emissions.STATE_MODIFIER, pm_emissions.PROCESS_MODIFIER, *pm_emissions.OBSOLETE_MODIFIERS)]
+        state[:] = [e for e in state if e[2] != []]
+        if not state:
+            entries[:] = [e for e in entries if e[0] != "state_modifiers"]
     modifiers = block(entries, "building_modifiers", create=True)
     workforce = block(modifiers, "workforce_scaled", create=True, first=True)
     # Fuel the template burns out of its own output: buy it instead, and split the

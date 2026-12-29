@@ -1649,15 +1649,15 @@ pm_carbon_capture_1_base_building_motor_industry_coal0_oil40 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.74
+			state_greenhouse_gas_emissions_add = -0.17500
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 5
-			goods_input_steel_add = 6
-			goods_input_fertilizer_add = 7
-			goods_input_electricity_add = 9
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -1670,15 +1670,15 @@ pm_carbon_capture_2_base_building_motor_industry_coal0_oil40 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -3.48
+			state_greenhouse_gas_emissions_add = -0.35000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 7
-			goods_input_steel_add = 8
-			goods_input_fertilizer_add = 9
-			goods_input_electricity_add = 16
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 2
 		}
 	}
 }
@@ -1690,15 +1690,15 @@ pm_carbon_capture_3_base_building_motor_industry_coal0_oil40 = {
 	unlocking_production_methods = { pm_gas_turbine_engines }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -5.22
+			state_greenhouse_gas_emissions_add = -0.52500
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 7
-			goods_input_steel_add = 8
-			goods_input_fertilizer_add = 9
-			goods_input_electricity_add = 17
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 2
 		}
 	}
 }
@@ -1711,15 +1711,15 @@ pm_carbon_capture_1_base_building_motor_industry_coal0_oil50 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -2.18
+			state_greenhouse_gas_emissions_add = -0.21750
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 7
-			goods_input_steel_add = 7
-			goods_input_fertilizer_add = 9
-			goods_input_electricity_add = 12
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -1732,15 +1732,15 @@ pm_carbon_capture_2_base_building_motor_industry_coal0_oil50 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -4.35
+			state_greenhouse_gas_emissions_add = -0.43500
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 9
-			goods_input_steel_add = 10
-			goods_input_fertilizer_add = 12
-			goods_input_electricity_add = 20
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 2
 		}
 	}
 }
@@ -1752,15 +1752,15 @@ pm_carbon_capture_3_base_building_motor_industry_coal0_oil50 = {
 	unlocking_production_methods = { pm_diesel_engines }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -6.53
+			state_greenhouse_gas_emissions_add = -0.65250
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 9
-			goods_input_steel_add = 10
-			goods_input_fertilizer_add = 12
-			goods_input_electricity_add = 22
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 2
 		}
 	}
 }
@@ -1773,15 +1773,15 @@ pm_carbon_capture_1_base_building_motor_industry_coal20_oil0 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.00
+			state_greenhouse_gas_emissions_add = -0.10000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3
-			goods_input_steel_add = 3
-			goods_input_fertilizer_add = 4
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.31697
+			goods_input_steel_add = 0.33282
+			goods_input_fertilizer_add = 0.39622
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -1794,15 +1794,15 @@ pm_carbon_capture_2_base_building_motor_industry_coal20_oil0 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -2.00
+			state_greenhouse_gas_emissions_add = -0.20000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4
-			goods_input_steel_add = 5
-			goods_input_fertilizer_add = 5
-			goods_input_electricity_add = 9
+			goods_input_engines_add = 0.42886
+			goods_input_steel_add = 0.45030
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -1814,15 +1814,15 @@ pm_carbon_capture_3_base_building_motor_industry_coal20_oil0 = {
 	unlocking_production_methods = { pm_graphene_electric_motors }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -3.00
+			state_greenhouse_gas_emissions_add = -0.30000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4
-			goods_input_steel_add = 5
-			goods_input_fertilizer_add = 5
-			goods_input_electricity_add = 10
+			goods_input_engines_add = 0.43402
+			goods_input_steel_add = 0.45572
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -2429,15 +2429,15 @@ pm_carbon_capture_1_basf_ludwigshafen_plant_coal10_oil0 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.50
+			state_greenhouse_gas_emissions_add = -0.10000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 3
+			goods_input_engines_add = 0.31697
+			goods_input_steel_add = 0.33282
+			goods_input_fertilizer_add = 0.39622
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -2450,15 +2450,15 @@ pm_carbon_capture_2_basf_ludwigshafen_plant_coal10_oil0 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.00
+			state_greenhouse_gas_emissions_add = -0.20000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.42886
+			goods_input_steel_add = 0.45030
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -2470,15 +2470,15 @@ pm_carbon_capture_3_basf_ludwigshafen_plant_coal10_oil0 = {
 	unlocking_production_methods = { pm_basf_ludwigshafen_plant }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.50
+			state_greenhouse_gas_emissions_add = -0.30000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.43402
+			goods_input_steel_add = 0.45572
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -2839,15 +2839,15 @@ pm_carbon_capture_1_chr_hansen_copenhagen_laboratory_coal10_oil0 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.50
+			state_greenhouse_gas_emissions_add = -0.10000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 3
+			goods_input_engines_add = 0.31697
+			goods_input_steel_add = 0.33282
+			goods_input_fertilizer_add = 0.39622
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -2860,15 +2860,15 @@ pm_carbon_capture_2_chr_hansen_copenhagen_laboratory_coal10_oil0 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.00
+			state_greenhouse_gas_emissions_add = -0.20000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.42886
+			goods_input_steel_add = 0.45030
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -2880,15 +2880,15 @@ pm_carbon_capture_3_chr_hansen_copenhagen_laboratory_coal10_oil0 = {
 	unlocking_production_methods = { pm_chr_hansen_copenhagen_laboratory }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.50
+			state_greenhouse_gas_emissions_add = -0.30000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.43402
+			goods_input_steel_add = 0.45572
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3182,14 +3182,14 @@ pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.31
+			state_greenhouse_gas_emissions_add = -0.26
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 0.49615
+			goods_input_steel_add = 0.39692
+			goods_input_electricity_add = 0.47520
 		}
 	}
 }
@@ -3202,14 +3202,14 @@ pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -2.61
+			state_greenhouse_gas_emissions_add = -0.52
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3
-			goods_input_steel_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3221,14 +3221,14 @@ pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30 = {
 	unlocking_production_methods = { pm_plastic_explosives }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -3.92
+			state_greenhouse_gas_emissions_add = -0.78
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4
-			goods_input_steel_add = 3
-			goods_input_electricity_add = 6
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3241,14 +3241,14 @@ pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.74
+			state_greenhouse_gas_emissions_add = -0.35
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3
-			goods_input_steel_add = 3
-			goods_input_electricity_add = 3
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3261,14 +3261,14 @@ pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -3.48
+			state_greenhouse_gas_emissions_add = -0.70
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4
-			goods_input_steel_add = 3
-			goods_input_electricity_add = 6
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3280,14 +3280,14 @@ pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40 = {
 	unlocking_production_methods = { pm_emulsion_explosives }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -5.22
+			state_greenhouse_gas_emissions_add = -1.04
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 5
-			goods_input_steel_add = 4
-			goods_input_electricity_add = 8
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_electricity_add = 2
 		}
 	}
 }
@@ -3300,14 +3300,14 @@ pm_carbon_capture_1_explosives_building_chemical_plant_coal30_oil0 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.50
+			state_greenhouse_gas_emissions_add = -0.30
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3
-			goods_input_steel_add = 2
-			goods_input_electricity_add = 3
+			goods_input_engines_add = 1
+			goods_input_steel_add = 0.46157
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3320,14 +3320,14 @@ pm_carbon_capture_2_explosives_building_chemical_plant_coal30_oil0 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -3.00
+			state_greenhouse_gas_emissions_add = -0.60
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4
-			goods_input_steel_add = 3
-			goods_input_electricity_add = 6
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3339,14 +3339,14 @@ pm_carbon_capture_3_explosives_building_chemical_plant_coal30_oil0 = {
 	unlocking_production_methods = { pm_ammonium_nitrate_explosives }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -4.50
+			state_greenhouse_gas_emissions_add = -0.90
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4
-			goods_input_steel_add = 3
-			goods_input_electricity_add = 7
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3372,14 +3372,14 @@ pm_carbon_capture_1_fertilizer_production_coal0_oil20 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.87
+			state_greenhouse_gas_emissions_add = -0.17500
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 1
-			goods_input_electricity_add = 2
+			goods_input_engines_add = 0.33077
+			goods_input_steel_add = 0.26461
+			goods_input_electricity_add = 0.31680
 		}
 	}
 }
@@ -3392,14 +3392,14 @@ pm_carbon_capture_2_fertilizer_production_coal0_oil20 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.74
+			state_greenhouse_gas_emissions_add = -0.35000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_electricity_add = 3
+			goods_input_engines_add = 0.41821
+			goods_input_steel_add = 0.33457
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3411,14 +3411,14 @@ pm_carbon_capture_3_fertilizer_production_coal0_oil20 = {
 	unlocking_production_methods = { pm_nitrogen_fixation }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -2.61
+			state_greenhouse_gas_emissions_add = -0.52500
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 0.49235
+			goods_input_steel_add = 0.39388
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -3431,14 +3431,14 @@ pm_carbon_capture_1_fertilizer_production_coal0_oil120 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -5.22
+			state_greenhouse_gas_emissions_add = -1.05
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 10
-			goods_input_steel_add = 8
-			goods_input_electricity_add = 10
+			goods_input_engines_add = 2
+			goods_input_steel_add = 2
+			goods_input_electricity_add = 2
 		}
 	}
 }
@@ -3451,14 +3451,14 @@ pm_carbon_capture_2_fertilizer_production_coal0_oil120 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -10.44
+			state_greenhouse_gas_emissions_add = -2.09
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 13
-			goods_input_steel_add = 10
-			goods_input_electricity_add = 19
+			goods_input_engines_add = 3
+			goods_input_steel_add = 2
+			goods_input_electricity_add = 4
 		}
 	}
 }
@@ -3470,14 +3470,14 @@ pm_carbon_capture_3_fertilizer_production_coal0_oil120 = {
 	unlocking_production_methods = { pm_catalytic_cracking }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -15.66
+			state_greenhouse_gas_emissions_add = -3.14
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 15
-			goods_input_steel_add = 12
-			goods_input_electricity_add = 24
+			goods_input_engines_add = 3
+			goods_input_steel_add = 2
+			goods_input_electricity_add = 5
 		}
 	}
 }
@@ -3490,14 +3490,14 @@ pm_carbon_capture_1_fertilizer_production_coal0_oil160 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -6.96
+			state_greenhouse_gas_emissions_add = -1.39
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 13
-			goods_input_steel_add = 11
-			goods_input_electricity_add = 13
+			goods_input_engines_add = 3
+			goods_input_steel_add = 2
+			goods_input_electricity_add = 3
 		}
 	}
 }
@@ -3510,14 +3510,14 @@ pm_carbon_capture_2_fertilizer_production_coal0_oil160 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -13.92
+			state_greenhouse_gas_emissions_add = -2.79
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 17
-			goods_input_steel_add = 13
-			goods_input_electricity_add = 25
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 5
 		}
 	}
 }
@@ -3529,14 +3529,14 @@ pm_carbon_capture_3_fertilizer_production_coal0_oil160 = {
 	unlocking_production_methods = { pm_polymerization_processes }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -20.88
+			state_greenhouse_gas_emissions_add = -4.18
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 20
-			goods_input_steel_add = 16
-			goods_input_electricity_add = 32
+			goods_input_engines_add = 4
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
@@ -3549,14 +3549,14 @@ pm_carbon_capture_1_fertilizer_production_coal0_oil180 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -7.83
+			state_greenhouse_gas_emissions_add = -1.57
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 15
-			goods_input_steel_add = 12
-			goods_input_electricity_add = 14
+			goods_input_engines_add = 3
+			goods_input_steel_add = 2
+			goods_input_electricity_add = 3
 		}
 	}
 }
@@ -3569,14 +3569,14 @@ pm_carbon_capture_2_fertilizer_production_coal0_oil180 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -15.66
+			state_greenhouse_gas_emissions_add = -3.13
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 19
-			goods_input_steel_add = 15
-			goods_input_electricity_add = 29
+			goods_input_engines_add = 4
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 6
 		}
 	}
 }
@@ -3588,14 +3588,14 @@ pm_carbon_capture_3_fertilizer_production_coal0_oil180 = {
 	unlocking_production_methods = { pm_automated_chemical_reactors }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -23.49
+			state_greenhouse_gas_emissions_add = -4.70
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 22
-			goods_input_steel_add = 18
-			goods_input_electricity_add = 36
+			goods_input_engines_add = 4
+			goods_input_steel_add = 4
+			goods_input_electricity_add = 7
 		}
 	}
 }
@@ -3608,14 +3608,14 @@ pm_carbon_capture_1_fertilizer_production_coal0_oil220 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -9.57
+			state_greenhouse_gas_emissions_add = -1.92
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 18
-			goods_input_steel_add = 15
-			goods_input_electricity_add = 17
+			goods_input_engines_add = 4
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 3
 		}
 	}
 }
@@ -3628,14 +3628,14 @@ pm_carbon_capture_2_fertilizer_production_coal0_oil220 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -19.14
+			state_greenhouse_gas_emissions_add = -3.83
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 23
-			goods_input_steel_add = 18
-			goods_input_electricity_add = 35
+			goods_input_engines_add = 5
+			goods_input_steel_add = 4
+			goods_input_electricity_add = 7
 		}
 	}
 }
@@ -3647,14 +3647,14 @@ pm_carbon_capture_3_fertilizer_production_coal0_oil220 = {
 	unlocking_production_methods = { pm_flow_chemistry_production }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -28.71
+			state_greenhouse_gas_emissions_add = -5.75
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 27
-			goods_input_steel_add = 22
-			goods_input_electricity_add = 44
+			goods_input_engines_add = 5
+			goods_input_steel_add = 4
+			goods_input_electricity_add = 9
 		}
 	}
 }
@@ -4085,15 +4085,15 @@ pm_carbon_capture_1_generic_mineral_refinery_coal15_oil0 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.75
+			state_greenhouse_gas_emissions_add = -0.15000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 4
+			goods_input_engines_add = 0.47546
+			goods_input_steel_add = 0.49923
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -4106,15 +4106,15 @@ pm_carbon_capture_2_generic_mineral_refinery_coal15_oil0 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.50
+			state_greenhouse_gas_emissions_add = -0.30000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3
-			goods_input_steel_add = 3
-			goods_input_fertilizer_add = 4
-			goods_input_electricity_add = 7
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -4126,15 +4126,15 @@ pm_carbon_capture_3_generic_mineral_refinery_coal15_oil0 = {
 	unlocking_production_methods = { pm_generic_mineral_refinery }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -2.25
+			state_greenhouse_gas_emissions_add = -0.45000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3
-			goods_input_steel_add = 3
-			goods_input_fertilizer_add = 4
-			goods_input_electricity_add = 8
+			goods_input_engines_add = 1
+			goods_input_steel_add = 1
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 2
 		}
 	}
 }
@@ -8443,15 +8443,15 @@ pm_carbon_capture_1_norsk_hydro_rjukan_plant_coal10_oil0 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.50
+			state_greenhouse_gas_emissions_add = -0.10000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 3
+			goods_input_engines_add = 0.31697
+			goods_input_steel_add = 0.33282
+			goods_input_fertilizer_add = 0.39622
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -8464,15 +8464,15 @@ pm_carbon_capture_2_norsk_hydro_rjukan_plant_coal10_oil0 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.00
+			state_greenhouse_gas_emissions_add = -0.20000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.42886
+			goods_input_steel_add = 0.45030
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -8484,15 +8484,15 @@ pm_carbon_capture_3_norsk_hydro_rjukan_plant_coal10_oil0 = {
 	unlocking_production_methods = { pm_norsk_hydro_rjukan_plant }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.50
+			state_greenhouse_gas_emissions_add = -0.30000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.43402
+			goods_input_steel_add = 0.45572
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -10652,15 +10652,15 @@ pm_carbon_capture_1_uniao_fabril_barreiro_plant_coal10_oil0 = {
 	disallowing_laws = { law_managed_fossil_phaseout law_capture_standard_2 law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -0.50
+			state_greenhouse_gas_emissions_add = -0.10000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 2
-			goods_input_electricity_add = 3
+			goods_input_engines_add = 0.31697
+			goods_input_steel_add = 0.33282
+			goods_input_fertilizer_add = 0.39622
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -10673,15 +10673,15 @@ pm_carbon_capture_2_uniao_fabril_barreiro_plant_coal10_oil0 = {
 	disallowing_laws = { law_capture_standard_3 }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.00
+			state_greenhouse_gas_emissions_add = -0.20000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.42886
+			goods_input_steel_add = 0.45030
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
@@ -10693,15 +10693,15 @@ pm_carbon_capture_3_uniao_fabril_barreiro_plant_coal10_oil0 = {
 	unlocking_production_methods = { pm_uniao_fabril_barreiro_plant }
 	state_modifiers = {
 		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = -1.50
+			state_greenhouse_gas_emissions_add = -0.30000
 		}
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2
-			goods_input_steel_add = 2
-			goods_input_fertilizer_add = 3
-			goods_input_electricity_add = 5
+			goods_input_engines_add = 0.43402
+			goods_input_steel_add = 0.45572
+			goods_input_fertilizer_add = 1
+			goods_input_electricity_add = 1
 		}
 	}
 }
