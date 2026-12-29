@@ -1414,6 +1414,15 @@ te_aw_base_site_rank = {
 		}
 	}
 }
+# Which base a country in trouble closes first: the one worth least to it, and the smaller.
+te_aw_close_rank = {
+	value = 0
+	subtract = te_aw_base_ai_value
+	subtract = {
+		value = b:building_air_base.level
+		multiply = 200
+	}
+}
 # TE_SELF_CHECK aw_ai_bases. SCOPE: any.
 te_aw_ai_ordered_n = {
 	value = 0

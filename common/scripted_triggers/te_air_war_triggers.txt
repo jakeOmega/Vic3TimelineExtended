@@ -198,11 +198,28 @@ te_aw_may_build_base = {
 	}
 }
 
+# Scope: country. An AI country in severe financial trouble: in default, or with three
+# quarters of its credit used and still borrowing, which an enemy in reach excuses.
+te_aw_ai_is_broke = {
+	OR = {
+		in_default = yes
+		AND = {
+			te_aw_ai_needs_wings = no
+			scaled_debt >= 0.75
+			taking_loans = yes
+		}
+	}
+}
+
 # Scope: country. An AI country that can pay for one more base without going broke or giving
 # up its growth (owner, 2026-12-29): out of default, not deep in debt, and out of a surplus
 # most of which is left, or in a war out of its reserves.
 te_aw_ai_can_afford_base = {
 	in_default = no
+	OR = {
+		NOT = { has_variable = te_aw_closed }
+		te_aw_ai_needs_wings = yes
+	}
 	is_construction_paused = no
 	scaled_debt < te_aw_ai_debt_max
 	OR = {

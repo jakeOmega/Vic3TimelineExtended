@@ -471,12 +471,46 @@ te_aw_buy = {
 # "AI and Cost-Only Buildings"), which left the AI with no wings and no air defense (owner,
 # 2026-12-29). One level a month, two at war with an enemy in reach. Scope: an AI country.
 te_aw_ai_order_bases = {
+	te_aw_ai_close_bases = yes
 	te_aw_ai_order_base = yes
 	if = {
 		limit = { te_aw_ai_needs_wings = yes }
 		te_aw_ai_order_base = yes
 	}
 	te_aw_check_ai_bases = yes
+}
+# In severe financial trouble (te_aw_ai_is_broke) for three months, and every three months
+# after while it lasts, the country closes its Air Base in the state that needs one least,
+# and in peace orders none for five years, since a default can wipe its debt and leave it free
+# to build again (owner, 2026-12-29). Their wings go with them (te_aw_form_wings).
+te_aw_ai_close_bases = {
+	if = {
+		limit = {
+			te_aw_has_bases = yes
+			te_aw_ai_is_broke = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_aw_broke } }
+			set_variable = { name = te_aw_broke value = 0 }
+		}
+		change_variable = { name = te_aw_broke add = 1 }
+		if = {
+			limit = { var:te_aw_broke >= 3 }
+			set_variable = { name = te_aw_broke value = 0 }
+			set_variable = { name = te_aw_closed value = 1 days = 1825 }
+			ordered_scope_state = {
+				limit = { b:building_air_base ?= { level >= 1 } }
+				order_by = te_aw_close_rank
+				position = 0
+				check_range_bounds = no
+				remove_building = building_air_base
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_aw_broke }
+		remove_variable = te_aw_broke
+	}
 }
 te_aw_ai_order_base = {
 	if = {
@@ -1902,6 +1936,7 @@ te_aw_end = {
 	remove_variable = te_aw_retrain_m
 	remove_variable = te_aw_score
 	remove_variable = te_aw_ordered
+	remove_variable = te_aw_broke
 	te_aw_clear_panel_lists = yes
 	remove_variable = te_aw_p_levels
 	remove_variable = te_aw_p_supply
