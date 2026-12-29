@@ -145,9 +145,10 @@ DUG = {"coal": {"building_coal_mine": 0.93, "building_graphite_mine": 0.07},
        "copper": {"building_copper_mine": 1.0},
        "lead": {"building_lead_mine": 1.0}, "sulfur": {"building_sulfur_mine": 1.0},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
-# What a country digs a large part of and still buys abroad on balance, so its mines make no more than it uses itself. Otherwise
-# China, with its real steel and cars, gave up its rice fields for the income it had from selling these (sources in docs/economy_method.md)
-BUYERS = {"CHI": ("coal", "iron", "copper", "lead", "sulfur")}
+# What a country digs a large part of and still buys abroad on balance: its mines make no more than it uses itself, or this many times its
+# real part of the world's if that is more. Otherwise China, with its real steel and cars, gave up its rice fields for the income it had from
+# selling these, coal above all (sources in docs/economy_method.md)
+BUYERS = {"CHI": dict.fromkeys(("coal", "iron", "copper", "lead", "sulfur"), 0.0)}
 # Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that
 # is made at home whatever the table says)}, so that no industry leans on trade alone
 MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.5),    # at 0.2 Korea shipped more chips than the centers of its buyers carry
@@ -165,6 +166,9 @@ MILL = "building_steel_mill"
 COAL_FURNACES = tuple(f"pm_{m}" for m in "blister_steel_process bessemer_process open_hearth_process basic_oxygen_steelmaking".split())
 # Those of MADE counted by what they make, and not by levels. A country on older methods fell short of its part by as much
 BY_OUTPUT = ("automobiles", "glass", "fertilizer")
+# A country's mines make no more than it uses, or this many times its real part of the world's if that is more. Once China's were held back,
+# the United States was given 43% of the world's lead to dig for its real 7%, and its people bought 8% less for it
+AT_MOST = 2.0
 PITS = 0.4                  # the part of its income that all of a country's mines may bring in together
 LANDLESS = 15               # what a year's work in a simple factory adds, for the farmers a country has no land for
 SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
@@ -1141,8 +1145,10 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                     most[tag] = r.goods[good] * min(sum(t.cap(mine) for t in members),
                                                    DIGGERS * sum(t.workforce for t in members) / r.jobs,
                                                    DIGGING * sum(t.output for t in members) / max(worth, 1.0))
-                    if good in BUYERS.get(tag, ()) and mine == f"building_{good}_mine":     # it leads the world in graphite
-                        most[tag] = min(most[tag], part * books[tag][good][1])
+                    if mine == f"building_{good}_mine":     # not graphite, say, in which China leads the world
+                        times = BUYERS.get(tag, {}).get(good, AT_MOST)
+                        real = dug_shares()[mine][tag] / sum(dug_shares()[mine].values())
+                        most[tag] = min(most[tag], part * max(books[tag].get(good, (0, 0))[1], times * real * wanted))
             left, open_, got = part * wanted, set(best), defaultdict(float)
             while left > 1 and open_:
                 shares = {tag: dug_shares()[mine][tag] for tag in open_}

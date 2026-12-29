@@ -306,6 +306,12 @@ class ModernEconomyTest(EconomyTest):
         self.assertIn("USA", self.most("aerospace_industry", 3))
         self.assertLessEqual({"CHI", "USA", "JAP", "SKO"}, set(self.most("electronic_components_and_semiconductor_industry", 8)))
 
+    def test_no_country_takes_over_what_china_leaves_in_the_ground(self):
+        # The United States had 43% of the world's lead and 46% of its sulfur in the plan, really 7% and 10%
+        for ore in ("lead", "sulfur"):
+            world = sum(n for (_, b), n in self.levels.items() if b == f"{ore}_mine")
+            self.assertLess(self.levels["USA", f"{ore}_mine"], 0.38 * world, ore)
+
     def test_china_makes_the_most_cars_and_plastics(self):
         self.assertEqual("CHI", self.most("automotive_industry")[0])
         self.assertEqual("CHI", self.most("glassworks")[0])

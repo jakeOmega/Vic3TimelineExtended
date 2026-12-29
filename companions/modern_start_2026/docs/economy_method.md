@@ -130,6 +130,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   uses (`BUYERS`; in 2025 it imported 30 million tonnes of [copper ore](https://www.miningweekly.com/article/chinas-2025-copper-imports-lowest-since-2020-amid-major-price-rally-2026-01-14),
   1.4 of [lead concentrate](https://static-metal.smm.cn/production/subscribe/email/SzjgS20260209180050.pdf) and 9.6 of
   [sulfur](https://news.metal.com/newscontent/103899139-smm-analysis-after-sulfur-breaks-through-1200-how-far-is-the-ceiling)). Selling them as well as its real steel filled the income the plan allows it, and 13 million fewer worked in its rice fields.
+- **Who digs instead.** What China leaves goes to others by their real shares, but none digs more than it uses or twice its real part of the
+  world's (`AT_MOST`). Without that limit the United States was given 43% of the world's lead (really 7%), and its people bought 8% less for it.
+  The world stays short of lead and sulfur for it, by about two fifths of what it would use; lead was as short before.
 - **Cars, plastics and fertilizer.** These are held to a country's part of the world's output by what its factories make and not by how many it has
   (`BY_OUTPUT`): on older methods China fell well short of its part. The game's glass stands for plastics too, so glassworks follow `plastics` in
   `data/industry.csv`. China opens about halfway between the old plan and its real part: 23% of the cars and 20% of the glass and plastics.
