@@ -26,6 +26,14 @@ te_modern_start_settled_government = {
 	country_block_government_reform_bool = yes
 }
 
+# On China's trade unions for ten years (te_modern_start_steady_unions). The All-China Federation of Trade Unions is run by the ruling
+# party. Unions that are happy (5) and have influence add 20% to all manufacturing, construction and software. China's stood at -3 in
+# February and July of the twenty-second test game and at 14 in December, and in the twenty-first its factories had the 20% from the start
+te_modern_start_party_unions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 9
+}
+
 # On each person of 75 or more as the campaign opens (te_modern_start_long_lives), times 1 to 4 by age. A point of health is
 # worth about 15 years of life
 te_modern_start_long_life = {

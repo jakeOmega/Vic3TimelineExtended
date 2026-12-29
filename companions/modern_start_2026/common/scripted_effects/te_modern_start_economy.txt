@@ -21,6 +21,7 @@ te_modern_start_economy_opening = {
 	debug_log = "TE_MODERN_START opening economy"
 	te_modern_start_fill_investment_pools = yes
 	te_modern_start_building_work = yes
+	te_modern_start_steady_unions = yes
 	te_modern_start_free_to_join = { TAG = CZE }
 	te_modern_start_free_to_join = { TAG = DEN }
 	te_modern_start_free_to_join = { TAG = HUN }
@@ -30,6 +31,13 @@ te_modern_start_economy_opening = {
 	te_modern_start_budget_treasuries = yes
 	te_modern_start_economy_log_budgets = yes
 	te_modern_start_economy_log_money = yes
+}
+
+# No scope. China's official unions stand by its government (te_modern_start_party_unions)
+te_modern_start_steady_unions = {
+	c:CHI ?= {
+		ig:ig_trade_unions ?= { add_modifier = { name = te_modern_start_party_unions months = 120 } }
+	}
 }
 
 # No scope. The members of the EU without the euro: the AI took four of them into it in the thirteenth to fifteenth test

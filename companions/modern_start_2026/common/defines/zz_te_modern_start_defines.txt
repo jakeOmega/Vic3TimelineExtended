@@ -62,9 +62,10 @@ NWar = {
 }
 
 # How often the AI looks for a better method. In the fifteenth test game 26% of the farms, mines, plants and factories changed theirs between
-# February and July and 18% by the end of the year, and most of the world's growth of 22% came from it. Firms take years to modernize
+# February and July and 18% by the end of the year, and most of the world's growth of 22% came from it. Firms take years to modernize.
+# At 0.015, in the twenty-second, newer methods still gave some 9 points of growth in ten months
 NAI = {
-	PRODUCTION_METHOD_CHANCE_TO_CHANGE = 0.015	# the main mod's 0.05, vanilla 0.1
+	PRODUCTION_METHOD_CHANCE_TO_CHANGE = 0.005	# the main mod's 0.05, vanilla 0.1
 }
 
 # How often investors buy a building that stands instead of having one built. In the seventeenth test game companies spent America's and

@@ -40,7 +40,7 @@ POPULATION = {
 	s:STATE_CEYLON = {
 		region_state:GBR = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 		region_state:CEY = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.93 } }
-		region_state:MLD = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
+		region_state:MLD = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
 	}
 	s:STATE_CIRCARS = {
 		region_state:BHT = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.78 } }

@@ -62,7 +62,7 @@ POPULATION = {
 		region_state:ALD = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.75 } }
 	}
 	s:STATE_CYPRUS = {
-		region_state:CYP = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
+		region_state:CYP = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
 		region_state:TNC = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_DAGESTAN = {

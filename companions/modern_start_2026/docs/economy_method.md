@@ -56,10 +56,11 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
-- **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
-  February and July of the twenty-first test game. China stood at 1.02 and 1.11, India at 0.99 and 0.94, the United States at 0.99 and 1.06,
-  Russia at 1.01, Germany at 1.00 and 0.93, France at 1.01 and 0.95, Italy at 0.99 and 0.84, Britain at 0.86 and 0.85 and Taiwan at 0.89 and 1.07.
-  `measured` turns that into more or fewer buildings, part of the way and by 1.6 times at most; Britain is the one near that limit.
+- **What the last games showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
+  February and July of the twenty-first and twenty-second test games together, since one game says little (below). China stood at 0.93 and 1.01,
+  the United States at 1.00 and 1.09, India at 0.99 and 0.98, Russia at 1.02 and 1.01, Japan at 1.11 and 1.05, Germany at 1.04 and 0.99, France at
+  1.01 and 0.92, Italy at 1.06 and 0.90, Britain at 0.95 and 0.93 and Taiwan at 0.90 and 1.03.
+  `measured` turns that into more or fewer buildings, part of the way and by 1.6 times at most; Britain and Italy are at that limit.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
@@ -86,6 +87,11 @@ countries, since the Congo is too poor in the plan to run more mines.
   compare with the holdings companies start with: a save writes `building_company_apple` for the files' `company_apple`.) Where the pools were
   left alone, builders were asked for half again what they could make in February, so the pools start at 3% of GDP instead of 5%, and there
   are a fifth more builders. They have no work until about the third week, when the first sites have their crews, and some leave.
+- **Happy unions.** Trade unions that are happy (5 or more) and have influence add 20% to all of a country's manufacturing, construction and software,
+  and 10% without influence. That can turn on one point of approval: between the twenty-first and twenty-second test games' Februaries it came or went
+  in some thirty countries, France losing it and India gaining it, and Italy lost it within the second. It is much of why one economy gives
+  different games. China's unions stood at -3 until July and 14 in December, which gave some 3 points of the world's growth by itself, so for ten
+  years they are held up (`te_modern_start_party_unions`): the ruling party runs them.
 - **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
   (`SPARE_POWER`). In the eighteenth they made enough in February and 6% too little by June. The smart systems of the newest plants cost a level
   1,100 a week and save some 500 in wages, so a sixth of the plants that had them went back to manual work, with four times the staff to

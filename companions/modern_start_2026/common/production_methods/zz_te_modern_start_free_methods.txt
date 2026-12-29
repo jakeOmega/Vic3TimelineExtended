@@ -2683,6 +2683,32 @@ REPLACE:pm_large_scale_earth_movers_coal_mine = {
 		}
 	}
 }
+REPLACE:pm_large_scale_earth_movers_copper_mine = {
+	texture = "gfx/interface/icons/production_method_icons/heavy_machines.dds"
+	unlocking_technologies = { mainframe_computers }
+	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_copper_mine pm_continuous_miners_building_copper_mine pm_smart_miners_building_copper_mine }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 0.17
+			state_pollution_generation_add = 5
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 6
+			goods_input_engines_add = 3
+			goods_input_transportation_add = 1.5
+			goods_input_oil_add = 1
+			goods_input_electricity_add = 5
+			goods_output_copper_add = 10
+		}
+		level_scaled = {
+			building_employment_laborers_add = -1000
+			building_employment_machinists_add = -1000
+			building_employment_engineers_add = -500
+		}
+	}
+}
 REPLACE:pm_large_scale_earth_movers_gold_mine = {
 	country_modifiers = {
 		workforce_scaled = {

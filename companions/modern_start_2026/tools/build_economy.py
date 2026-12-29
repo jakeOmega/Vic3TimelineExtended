@@ -162,8 +162,9 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. More chips than this cost Taiwan a quarter of its output in the estimate
 SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
           "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 1.6, "fertilizer": 1.2}
-BUILDERS = 1.75             # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
-                            # twenty-first test game asked for 93,000 in February and got 82,000, and builders grew by half in the year
+BUILDERS = 1.5              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
+                            # twenty-first test game asked for 93,000 in February and got 82,000. At 1.75, in the twenty-second, builders kept
+                            # three quarters of their crews and sold at 0.73 of the base price
 ACADEMIES = 3               # the most art academies for ten million people. With 1 the AI built six times as many by December, at first for 1.2 times
                             # the base price of art
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
