@@ -87,11 +87,37 @@ class MembersDealsTest(unittest.TestCase):
                 text, ends = re.subn(r"\n\trequirement_to_maintain = \{\s*trigger = \{\s*custom_tooltip = \{\s*text = te_md_have_\w+\s*"
                                      rf"scope:source_country = \{{ NOT = \{{ te_md_granted = \{{ TYPE = {name} \}} \}} \}}\s*\}}\s*\}}\s*\}}", "", text)
                 self.assertEqual((seen, ends), (1, 1))
+                text, named = re.subn(rf"\n\tmutual_exclusions = \{{\s*{name}\s*\}}|\t\t{name}\n", "", text)
+                self.assertEqual(named, 1)
                 with tempfile.TemporaryDirectory() as folder:
                     path = Path(folder) / "a.txt"
                     path.write_text(text, encoding="utf-8")
                     parser.parse_file(str(path))
                 self.assertEqual(json.loads(json.dumps(parser.data[old])), VANILLA[old])
+
+    def test_every_exclusion_holds_whichever_is_added_first(self):
+        """The game asks mutual_exclusions only of the article being added (seen in game, 2026-12-29)."""
+        names = {k: set(v[1]["mutual_exclusions"][1]) if "mutual_exclusions" in v[1] else set() for k, v in VANILLA.items()}
+        vanillas = set(names)
+        for path in ARTICLES.glob("*.txt"):
+            text = code(path.relative_to(ROOT))
+            for name in re.findall(r"(?m)^(?:REPLACE:)?(\w+) = \{", text):
+                body = block(text, f"REPLACE:{name}" if f"REPLACE:{name} = {{" in text else name)
+                found = re.search(r"(?m)^\tmutual_exclusions = \{([^}]*)\}", body)
+                names[name] = set(found.group(1).split()) if found else set()
+        # Vanilla's own that the mod doesn't copy: the mod article asks the draft in can_ratify.
+        asked = {("te_neutrality", "alliance")} | {("te_stationed_forces", x) for x in (
+            "alliance", "defensive_pact", "establish_protectorate", "establish_tributary")}
+        one_sided = {(a, b) for a, others in names.items() for b in others
+                     if a != b and a not in names[b] and not {a, b} <= vanillas}
+        self.assertEqual(one_sided, asked)
+        drafted = block(TRIGGERS, "te_md_pact_drafted")
+        for _, other in asked:
+            self.assertIn(f"has_type = {other}", drafted)
+        self.assertIn("any_scope_article_option = { has_type = alliance }", block(NEUTRAL, "can_ratify"))
+        self.assertIn("te_md_pact_drafted = yes", block(block(MEMBERS, "te_stationed_forces"), "can_ratify"))
+        for name, old in DEALS.items():
+            self.assertIn(f"te_md_drafted = {{ TYPE = {old} }}", block(block(MEMBERS, name), "can_ratify"))
 
     def test_whatever_asks_for_one_asks_for_both(self):
         for trigger, old in (("te_md_is_trade_privilege", "trade_privilege"),
