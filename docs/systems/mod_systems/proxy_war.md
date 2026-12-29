@@ -138,9 +138,13 @@ there (`te_ins_s_act`), so nothing needs pressing again.
 
 Authority and infamy are in full once half the people of the countries it occupies live under that treatment (`te_ins_reach_*`), and in proportion
 below. **Relief is a transfer** (owner): the occupier's treasury pays the occupied government's each month (`te_ins_pay_relief`), and
-`te_ins_relief_modifier` has that government pay welfare in those states. Script can't read what a state's welfare costs, so its 0.3 is an estimate
-to be measured in a game. Nothing is sent in default. The buttons compare each posture with the one in force; a press counts
-afresh through `te_px.12`, so that a tooltip doesn't walk the count.
+`te_ins_relief_modifier` has that government pay welfare in those states. Script can't read what a state's welfare costs, so its 0.3 was an estimate:
+in the test game of 2026-12-29 the Netherlands' weekly costs rose by at least what Prussia sent, so it stands. Nothing is sent in default. The buttons compare each posture with the one in force; a press counts
+afresh through `te_px.12`, so that a tooltip doesn't walk the count, and the new posture works in every state that day.
+**The occupier's own month** (`te_ins_occupier_month`: the bill, infamy, military police) runs from the first state it holds, started by
+`te_ins_start_occupiers`; both pages open once 1% of a country's people are held, whatever the Resistance.
+(In the first test game both waited for a Resistance of 20, a posture worked unpaid until then, and a pacified country never saw its page.) The occupier's refresh
+recounts the occupied countries' averages (`te_ins_recount`), so that its page and buttons follow its posture and police at once.
 
 **AI**, over its law's default: Reprisals under Total War, or under an authoritarian government that is losing (`te_ins_ai_cruel`); Harsh When Provoked
 for one that isn't; otherwise Pacification if it can pay, Win Over the Neglected if it can only pay for that, else Front First.

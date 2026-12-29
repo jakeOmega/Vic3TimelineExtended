@@ -38,8 +38,8 @@ Each logs once a game to `debug.log`.
 
 **Resistance by state** (2026-12-29), in one staged war with land on both sides of a front:
 
-1. **Relief.** Under Pacification, the occupied government's welfare bill rises by about what it receives, and people in the occupied states are better off. If the bill is
-   far from the money, change `te_ins_relief_modifier`'s 0.3; if welfare isn't paid behind the lines, replace it with +2 standard of living.
+1. **Relief.** Seen 2026-12-29: Prussia's money reached the Netherlands, whose costs rose and whose occupied states' standard of living rose by about 0.3 in ten weeks.
+   Still to see: the occupier billed from the first month.
 2. **The peace.** A state taken from 60 carries Bitter Peace, asks for a garrison and has `te_ins_taken` within a month (`TE_INS taken` in `debug.log`). One taken at 0 asks for half the garrison.
 3. **The military police** go home once taken states have garrisons, and none is left when the order is withdrawn.
 4. **Rifles.** A country with Private Actors that keeps land where guerrillas were armed: crime rises, and an armed organization there gains strength, once.

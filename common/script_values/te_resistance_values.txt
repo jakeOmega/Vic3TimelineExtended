@@ -6,9 +6,7 @@
 # ============================================================================
 
 # ---- When it shows, and what it leaves ----
-# An occupied country's Resistance and the share of its people under occupation from which
-# both entries open.
-te_ins_shows_from = 20
+# The share of a country's people under occupation from which both entries open.
 te_ins_shows_share = 0.01
 # A state's own Resistance from which it carries Bitter Peace once taken, and from which it
 # may rise within the year.
@@ -1226,6 +1224,21 @@ te_ins_mp_spare = {
 	every_scope_state = {
 		limit = { has_building = building_garrison }
 		add = te_ins_mp_here
+	}
+}
+# The same once they are fully staffed, which takes months: what the order counts, or it would go on
+# building meanwhile.
+te_ins_mp_spare_full = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			has_building = building_garrison
+			NOT = { has_variable = te_ins_s_by }
+		}
+		add = {
+			value = te_gar_spare
+			multiply = te_gar_per_level
+		}
 	}
 }
 te_ins_mp_strength = {

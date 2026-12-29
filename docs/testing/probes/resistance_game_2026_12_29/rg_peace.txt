@@ -1,11 +1,11 @@
-# The three defenders' war support goes, so that each gives in and the land changes hands.
-c:DEN ?= {
+# The defenders' war support goes, so that each gives in and the land changes hands.
+c:NET ?= {
 	every_scope_war = {
 		limit = {
 			any_war_participant = { this = c:PRU }
 		}
 		add_war_war_support = {
-			target = c:DEN
+			target = c:NET
 			value = -200
 		}
 	}

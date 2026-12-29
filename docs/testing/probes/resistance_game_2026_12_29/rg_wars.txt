@@ -1,7 +1,7 @@
-# Three wars for land across a border, begun at once. Each attacker wants the most populous state of the target next to its own.
+# Four wars for land across a border, begun at once. Each attacker wants the most populous state of the target next to its own.
 c:PRU ?= {
 	save_scope_as = te_qa_rg_a
-	c:DEN ?= {
+	c:NET ?= {
 		ordered_scope_state = {
 			limit = {
 				any_neighbouring_state = { owner = scope:te_qa_rg_a }
@@ -10,7 +10,7 @@ c:PRU ?= {
 			max = 1
 			check_range_bounds = no
 			save_scope_as = te_qa_rg_s
-			debug_log = "TE_QA_RG PRU wants [THIS.GetState.GetName] of DEN"
+			debug_log = "TE_QA_RG PRU wants [THIS.GetState.GetName] of NET"
 		}
 	}
 	if = {
@@ -59,6 +59,30 @@ c:FRA ?= {
 			check_range_bounds = no
 			save_scope_as = te_qa_rg_s
 			debug_log = "TE_QA_RG FRA wants [THIS.GetState.GetName] of SPA"
+		}
+	}
+	if = {
+		limit = { exists = scope:te_qa_rg_s }
+		create_diplomatic_play = {
+			type = dp_conquer_state
+			target_state = scope:te_qa_rg_s
+			war = yes
+		}
+		clear_saved_scope = te_qa_rg_s
+	}
+}
+c:AUS ?= {
+	save_scope_as = te_qa_rg_a
+	c:SAR ?= {
+		ordered_scope_state = {
+			limit = {
+				any_neighbouring_state = { owner = scope:te_qa_rg_a }
+			}
+			order_by = state_population
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_qa_rg_s
+			debug_log = "TE_QA_RG AUS wants [THIS.GetState.GetName] of SAR"
 		}
 	}
 	if = {

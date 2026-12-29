@@ -130,7 +130,7 @@ class StateTests(unittest.TestCase):
         """The bars' lines are the states' terms, averaged, and three more; the row's hover lists them too."""
         terms = _terms()
         self.assertEqual(len(terms), 12)
-        averaged = set(re.findall(r"te_ins_add_average = \{ TERM = (\w+) \}", _block(EFFECTS, "te_ins_state_occupied")))
+        averaged = set(re.findall(r"te_ins_add_average = \{ TERM = (\w+) \}", _block(EFFECTS, "te_ins_count_averages")))
         self.assertLessEqual(terms | {"held_up", "step", "target"} | {f"if_{p}" for p in POSTURES}, averaged)
         for where in ("te_ins_reset_averages", "te_ins_sum_up", "te_ins_end"):
             for term in averaged:
@@ -200,6 +200,28 @@ class PostureTests(unittest.TestCase):
         self.assertEqual(pay.count("multiply = te_ins_relief_monthly"), 2)
         self.assertEqual(pay.count("multiply = -1"), 1)
 
+    def test_an_occupier_pays_from_the_first_state(self):
+        """A posture works in a state at once, so its bill can't wait for the page (test game, 2026-12-29)."""
+        month = _block(EFFECTS, "te_ins_month")
+        self.assertGreater(month.index("te_ins_start_occupiers = yes"), month.index("te_ins_open_entry = yes"))
+        gate = month[month.index("te_ins_shows_share"):month.index("te_ins_start_occupiers")]
+        self.assertEqual(gate.count("{"), gate.count("}") - 2)  # its own if and limit are closed: no gate on the start
+        start = _block(EFFECTS, "te_ins_start_occupiers")
+        self.assertLess(start.index("te_ins_refresh_occupier = yes"), start.index("te_ins_shows_share"))
+        self.assertNotIn("limit", start[:start.index("te_ins_refresh_occupier = yes")])  # a new state counts at once
+
+    def test_the_order_counts_garrisons_still_filling(self):
+        """It built 18,000 for 8,400 while they filled (test game, 2026-12-29)."""
+        self.assertIn("subtract = te_ins_mp_spare_full", _block(EFFECTS, "te_ins_mp_raise"))
+        self.assertNotIn("occupancy", _block(VALUES, "te_ins_mp_spare_full"))
+
+    def test_the_averages_follow_the_occupier(self):
+        refresh = _block(EFFECTS, "te_ins_refresh_occupier")
+        self.assertLess(refresh.index("te_ins_mp_count"), refresh.index("te_ins_recount"))
+        self.assertLess(refresh.index("te_ins_recount"), refresh.rindex("te_ins_count_holdings"))
+        peace = _block(EFFECTS, "te_ins_peace")
+        self.assertLess(peace.index("te_ins_watch_month"), peace.index("te_ins_refresh_occupier"))
+
     def test_a_button_counts_out_of_its_own_tooltip(self):
         self.assertIn("te_px.12", _block(EFFECTS, "te_ins_take_posture"))
         self.assertNotIn("te_ins_refresh_occupier", _block(EFFECTS, "te_ins_take_posture"))
@@ -219,7 +241,6 @@ class AfterwardsTests(unittest.TestCase):
         self.assertEqual(_value("te_ins_rise_days"), 365)
 
     def test_thresholds_are_in_order(self):
-        self.assertLess(_value("te_ins_shows_from"), _value("te_ins_bitter_from"))
         self.assertLess(_value("te_ins_bitter_from"), _value("te_ins_rises_from"))
 
 
