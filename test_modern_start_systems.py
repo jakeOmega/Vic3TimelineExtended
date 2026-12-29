@@ -91,6 +91,34 @@ class ModernStartSystemsTest(unittest.TestCase):
         self.assertLess(month.index("te_modern_start_count_emissions = yes"), month.index("te_modern_start_selfcheck_emissions = yes"))
         self.assertRegex(month, r"has_game_rule = global_warming_enabled\s+game_date >= 2026\.4\.1\s")
 
+    def test_emissions_are_the_main_mods_times_one_factor(self):
+        """The add-on replaces the main mod's formula, so a change there has to be brought over."""
+        def lines(path):
+            body = re.sub(r"#.*", "", block(read(path), "gw_state_greenhouse_gas_emissions"))
+            return " ".join(body.split())
+        ours = lines(MOD / "common/script_values/zz_te_modern_start_systems.txt")
+        factor = "multiply = { value = 1 owner = { value = te_modern_start_carbon } } "
+        self.assertEqual(1, ours.count(factor))
+        self.assertLess(ours.index("gw_state_household_greenhouse_gas_emissions"), ours.index(factor))
+        self.assertLess(ours.index(factor), ours.index("state_atmospheric_carbon_capture_add"))
+        self.assertEqual(lines(REPO / "common/script_values/extra_script_values.txt"), ours.replace(factor, ""))
+
+    def test_emission_factors_leave_the_worlds_total_alone(self):
+        rows = list(csv.DictReader((MOD / "data/systems/emissions.csv").open(encoding="utf-8")))
+        named = [tag for r in rows for tag in r["countries"].split()]
+        self.assertEqual(len(named), len(set(named)))
+        self.assertEqual(1, sum(not r["countries"] for r in rows))
+        written = {float(x) for x in re.findall(r"^\t+value = ([\d.]+)$", read(MOD / "common/script_values/te_modern_start_carbon_values.txt"), re.M)}
+        total = 0
+        for r in rows:
+            factor = round(float(r["real_share"]) / float(r["game_share"]), 2)
+            self.assertIn(factor, written, r["who"])
+            total += factor * float(r["game_share"])
+        self.assertAlmostEqual(100, total, delta=1)
+        union = next(set(r["countries"].split()) for r in rows if r["who"] == "European Union")
+        blocs = read(MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt")
+        self.assertEqual(union, set(re.findall(r"c:([A-Z]{3})\b", blocs)))
+
     def test_each_treaty_has_a_name_and_two_countries(self):
         treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_other.txt")
         loc = read(MOD / "localization/english/te_modern_start_systems_l_english.yml")

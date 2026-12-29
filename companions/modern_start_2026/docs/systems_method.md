@@ -49,6 +49,27 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   2027. Every country counts as a negligible emitter without them (10 points off its score). In the fourth test
   game's save of January 2027 China had 17.9% of the total, India 11.5%, the United States 6.5% and Germany 0.9%. At those
   shares China and India gain 20 points, the United States 13 and Germany 2. Really the United States emits more than India.
+- **What a unit counts for:** the main mod counts a ton of coal alike everywhere, and in the 24th and 25th test games China came
+  out level with the United States: its power plants make 15% of the world's electricity instead of a third, and its steel mills
+  a quarter of the steel instead of half. So everything burned in a country, in buildings and homes, is multiplied by its real
+  share of the world's emissions over its share in those games (`emissions.csv`). The world's total stays as it was.
+
+  | | Real share, 2025 [17] | In the games, April 2026 | Multiplier |
+  |---|---|---|---|
+  | China | 29.5% | 15.4% | 1.92 |
+  | United States | 11.1% | 14.8% | 0.75 |
+  | India | 8.3% | 8.1% | 1.02 |
+  | European Union | 5.8% | 10.4% | 0.56 |
+  | Russia | 4.8% | 6.5% | 0.74 |
+  | Indonesia | 2.5% | 3.1% | 0.81 |
+  | Everyone else | 38.0% | 41.7% | 0.91 |
+
+  - It fades evenly to 1 by 2056, as a country's power plants and mills are replaced by ones built in the game.
+  - It is separate from what climate policies cut, so a carbon tax takes the same fifth off everywhere and no sum of cuts comes
+    to zero sooner. What is taken out of the air isn't multiplied.
+  - What the capture law costs isn't multiplied either: that follows the fuel burned.
+  - The United Nations binds the leader of a market with 10% of the world's emissions to a cut. The United States stays above that
+    by one point, and Germany, who leads the EU's market, falls below it.
 - **The capture law's cost:** the same count estimates it as a share of GDP, and the AI loses 4 points for each percent, 30 at
   most. Worked out by hand from that save, it is about 4 to 5% in China, 4 to 9% in India, 5 to 7% in the United States and 3 to
   5% in Germany. With the shares above, the score for the law moves by -2 to +5, -10 to +2, -13 to -8 and -16 to -10 points.
@@ -162,3 +183,5 @@ each route.
 14. Wikipedia: https://en.wikipedia.org/wiki/Treaty_of_Guarantee_(1960)
 15. Defense One: https://www.defenseone.com/ideas/2017/02/mapped-americas-collective-defense-agreements/135114/
 16. Prime Minister of Australia: https://www.pm.gov.au/media/alliance-papua-new-guinea-enters-force
+17. EDGAR's 2026 report, as Argus prints it: https://www.argusmedia.com/en/news-and-insights/latest-market-news/2875017-global-ghg-emissions-reached-fresh-high-in-2025-report.
+    The EU's research center gives the same 5.8% for the EU, and 62% for the six together: https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/six-16-major-emitters-reduced-their-emissions-2025-2026-09-07_en

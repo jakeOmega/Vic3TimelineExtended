@@ -40,3 +40,24 @@ te_modern_start_eu_worst_relations = { value = 0 power_bloc = { add = power_bloc
 # Country scope, for the self-check's lines
 te_modern_start_actual_living = { value = average_sol }
 te_modern_start_expected_living = { value = average_expected_sol }
+
+# The main mod's (extra_script_values.txt), with te_modern_start_carbon added: what is burned, in buildings and homes, counts for more
+# in China and less in the United States and the EU, as their coal and gas really do. Policies cut the same share of it as ever, and what
+# is taken out of the air still counts in full.
+gw_state_greenhouse_gas_emissions = {
+	value = modifier:state_greenhouse_gas_emissions_add
+	divide = gw_emission_display_scale
+	multiply = {
+		value = 1
+		owner = { value = gw_emission_multiplier_script_value }
+	}
+	add = gw_state_household_greenhouse_gas_emissions
+	multiply = {
+		value = 1
+		owner = { value = te_modern_start_carbon }
+	}
+	subtract = {
+		value = modifier:state_atmospheric_carbon_capture_add
+		divide = gw_emission_display_scale
+	}
+}
