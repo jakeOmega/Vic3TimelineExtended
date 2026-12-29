@@ -161,6 +161,7 @@ class CaptureGeneratorTest(unittest.TestCase):
 
     def test_capture_cuts_never_exceed_gross(self):
         generated = parsed(capture.METHODS)
+        shares = emissions.burned_shares(self.groups)
         tiers = 0
         for name, value in generated.items():
             method = emissions.unwrap(value)
@@ -176,7 +177,8 @@ class CaptureGeneratorTest(unittest.TestCase):
             self.assertNotIn("goods_input_oil_add", workforce(method))
             for pm in body(method, "unlocking_production_methods"):
                 gross = emissions.recipe_emissions(self.methods[pm], {"coal": Decimal(2), "oil": Decimal("1.74")},
-                                                   netted=emissions.netted_fuel(pm, self.methods[pm]))
+                                                   netted=emissions.netted_fuel(pm, self.methods[pm]),
+                                                   burned=shares.get(pm, Decimal(1)))
                 self.assertLessEqual(credit, gross)
                 energy_loss = Decimal(body(workforce(method), "goods_output_electricity_add")) if "goods_output_electricity_add" in workforce(method) else 0
                 if energy_loss:
@@ -198,6 +200,14 @@ class CaptureGeneratorTest(unittest.TestCase):
         costs = capture.operating_costs((Decimal(0), Decimal("0.1")), Decimal("0.25"))
         self.assertGreater(costs["goods_input_electricity_add"], 0)
         self.assertGreater(costs["goods_input_engines_add"], 0)
+
+    def test_capture_and_its_cost_follow_the_burned_share(self):
+        # 220 oil a level, a fifth of it burned: half of 7.66, at a fifth of the cost.
+        method = emissions.unwrap(self.methods["pm_carbon_capture_2_fertilizer_production_coal0_oil220"])
+        mirror = body(body(method, "state_modifiers"), "workforce_scaled")
+        self.assertEqual(scalar(mirror, emissions.STATE_MODIFIER), Decimal("-3.83"))
+        costs = capture.operating_costs((Decimal(0), Decimal(44)), Decimal("0.50"), concentrated=True)
+        self.assertEqual({key: scalar(workforce(method), key) for key in costs}, costs)
 
     def test_building_injects_only_target_vanilla_and_owned_buildings_are_amended(self):
         injects = parsed(capture.BUILDINGS)

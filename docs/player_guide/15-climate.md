@@ -1,6 +1,7 @@
 # Climate and pollution
 
-Burning coal and oil warms the world in this mod. Every country's emissions
+Burning coal and oil warms the world in this mod, and so, to a lesser degree, do
+farms, mines, cement and cars. Every country's emissions
 add to one global total, the total sets a global temperature anomaly, and the
 anomaly drives penalties that every country shares. The Global Warming journal
 entry tracks it and holds the climate policies you can adopt. The Global Warming
@@ -15,8 +16,9 @@ still costs goods.
 Each country counts the buildings and households in its own states. Buildings
 contribute their production methods' greenhouse gases, with source capture and
 synthetic-fuel credits subtracted. The country's own industrial reductions cut
-its remaining industrial emissions. Households add a heating footprint estimated
-from population and average standard of living. Direct Air Capture at Carbon Conversion
+what remains. Households add their heating, estimated from population and
+average standard of living, the fuel their cars burn, and what peasants' own
+farming gives off. Direct Air Capture at Carbon Conversion
 Works subtracts atmospheric removal. Buildings count where they stand, including
 foreign-owned sites. Markets sum their members; every country's net annual
 contribution adds once to the world's cumulative total and sets warming.
@@ -37,6 +39,24 @@ Process fuel and automation both contribute. The figure grows with staffing and
 throughput and feeds the climate calculation. The state owner's industrial
 policy cut applies afterward.
 
+Where coal or oil is mostly the raw material of a product, only part of it
+counts as burned: a fifth in the fertilizer and explosives methods, and a tenth
+in synthetic rubber, silk and dyes, plastics and engines. Flow Chemistry, which
+buys 220 oil a level, shows 7.66.
+
+Some work gives off greenhouse gases without burning anything. Methods show
+this as Process Emissions. Capture can't touch it, but your industrial policy
+cut can:
+
+| Source | Process Emissions |
+|---|---|
+| Livestock Ranch | 3.00 a level |
+| Rice Farm | 0.50 a level |
+| Farms and plantations using chemicals | 0.015 a unit, so 1.80 a level for Modern Farming |
+| Coal Mine | 0.008 a unit of coal dug |
+| Oil Rig | 0.012 a unit of oil pumped |
+| Construction Sector on Reinforced Concrete or Advanced Construction | 1.30 a level |
+
 Coal Mines burn some of their own coal. Their Atmospheric Engine Pump,
 Condensing Engine Pump and Steam Donkey methods take that coal off the mine's
 output instead of listing it as an input, so the methods show no coal cost but
@@ -47,12 +67,18 @@ emissions. An Iron Mine shows the same 2.00 and 3.00 for these pumps; its Steam
 Donkey, which lists 4 coal as an input, shows 0.80. Oil-fired methods in every
 mine list their oil as an input and show it as usual.
 
+Two more sources belong to households. Each car used in a state, by its people
+or its buildings, adds 0.07 for its fuel. Your industrial policy cut applies to
+it, and researching Electric Vehicles takes off a quarter, Microfusion Cells
+three quarters. A million peasants add 1.50 from their own animals and fields.
+No policy cuts that; it falls as peasants find other work.
+
 Household heating demand follows the buy packages at each state's average
 standard of living, with fossil heating weighted by the coal, oil, wood, fabric and
 electricity available in the market. Peasants contribute only 5% of the
 purchased heating estimate. Green Building Codes cuts the estimated household fossil footprint by
 60%, Renewable Investment by 25%, and Fossil-Fuel Divestment by 15%. These cuts
-add together: all three eliminate household fossil-heating emissions. All three policies affect your own households. Industrial emissions still depend on production methods and capture.
+add together: all three eliminate household fossil-heating emissions. All three policies affect your own households, and only their heating. Industrial emissions still depend on production methods and capture.
 
 Fuel-input discounts reduce goods costs; the custom emissions figure follows
 the recipe and its staffing and throughput. Public Transit's oil discount has
@@ -134,7 +160,9 @@ logging machinery, mobile mine excavators and street lighting have no source
 capture. Oil and coal used as plastics, textile and other chemical feedstock,
 oil held at refineries and depots, and Synthetic Fuel Works, whose fuel output
 already counts against their emissions, are also exempt. These consumers still
-show emissions and contribute to the industrial climate total.
+show emissions and contribute to the industrial climate total. Where only part
+of the fuel counts as burned, as in Chemical Plants, capture and its cost follow
+that part.
 
 ## The Global Warming journal entry
 

@@ -775,7 +775,7 @@
  je_global_warming:0 "Global Warming"
  je_global_warming_progress:0 "#bold Global Temperature:#! #v [ROOT.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C - [ROOT.GetCountry.GetCustom('gw_severity_short')]"
  je_global_warming_reason:0 "[ROOT.GetCountry.GetCustom('gw_reason')]"
- je_global_warming_reason_climate:0 "Global Warming is the long-term rise in Earth's average surface temperature driven by the burning of coal and oil. Its consequences - crop failures, coastal flooding, mass displacement, and surging mortality - threaten every nation on Earth."
+ je_global_warming_reason_climate:0 "Global Warming is the long-term rise in Earth's average surface temperature, driven above all by the burning of coal and oil. Its consequences - crop failures, coastal flooding, mass displacement, and surging mortality - threaten every nation on Earth."
  je_global_warming_reason_transition:0 "The Global Warming game rule is off. The world does not warm, and no climate penalties, policies or events apply. This entry is open because we hold [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName] (or held one). Its [concept_fossil_transition] section shows what is left of our coal mines, oil rigs and power plants, and runs their retirement."
  je_global_warming_status_apocalyptic:0 "#bold Warming:#! #R Apocalyptic#! - Temperatures have surpassed 4°C. Harvests fail across whole latitudes, and the heat itself has become a killer."
  je_global_warming_status_catastrophic:0 "#bold Warming:#! #R Catastrophic#! - Temperatures have surpassed 3°C. Cascading ecological failures are now irreversible."

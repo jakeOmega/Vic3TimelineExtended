@@ -1192,6 +1192,45 @@ gw_world_climate_selfcheck_effect = {
 	}
 }
 
+# TEMPORARY self-check: do the cars counted for their fuel (gw_state_cars_used,
+# household_emissions_values.txt) add up to what the market uses? Global scope,
+# from the yearly part of global_warming_events_on_action. It reads once a game:
+# the first year a market that uses 200 cars exports a tenth as many or more,
+# since without exports the two ways a Trade Center could be counted read alike.
+#   OK      the market's states sum to its consumption, within 15%.
+#   BROKEN  about 0: state_goods_consumption can't be read in a script value.
+#           Low by the exported share: exports are not in a state's
+#           consumption. Fallbacks: docs/testing/global-warming-playtest.md.
+# Delete this effect, its call and gw_cars_chk_* once it reads OK in a game.
+gw_cars_used_selfcheck_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = gw_cars_chk_done } }
+		ordered_country = {
+			limit = {
+				te_tax_owns_market = yes
+				gw_cars_chk_consumed >= 200
+				gw_cars_chk_exports >= gw_cars_chk_exports_floor
+			}
+			order_by = gw_cars_chk_exports
+			max = 1
+			set_global_variable = gw_cars_chk_done
+			set_global_variable = { name = gw_cars_chk_counted value = gw_cars_chk_counted }
+			set_global_variable = { name = gw_cars_chk_consumed value = gw_cars_chk_consumed }
+			set_global_variable = { name = gw_cars_chk_exports value = gw_cars_chk_exports }
+			if = {
+				limit = {
+					gw_cars_chk_counted >= gw_cars_chk_low
+					gw_cars_chk_counted <= gw_cars_chk_high
+				}
+				debug_log = "TE_SELF_CHECK OK gw_cars_used (the cars counted for their fuel match the market's, country=[THIS.GetCountry.GetNameNoFormatting]: counted=[SCOPE.ScriptValue('gw_cars_chk_counted_g')|0] consumed=[SCOPE.ScriptValue('gw_cars_chk_consumed_g')|0] exports=[SCOPE.ScriptValue('gw_cars_chk_exports_g')|0]) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN gw_cars_used (country=[THIS.GetCountry.GetNameNoFormatting]: counted=[SCOPE.ScriptValue('gw_cars_chk_counted_g')|0] consumed=[SCOPE.ScriptValue('gw_cars_chk_consumed_g')|0] exports=[SCOPE.ScriptValue('gw_cars_chk_exports_g')|0]. See docs/testing/global-warming-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+
 # ============================================================================
 # CAPTURE STANDARD (common/laws/te_capture_standard_laws.txt)
 # ============================================================================
