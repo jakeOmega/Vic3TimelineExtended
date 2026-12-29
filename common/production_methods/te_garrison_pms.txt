@@ -144,7 +144,12 @@ pm_garrison_mechanized = {
 		}
 	}
 
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/squad_infantry.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_garrison_mechanized
+	}
 
 	unlocking_technologies = {
 		mobile_armor
@@ -175,7 +180,12 @@ pm_garrison_armored = {
 		}
 	}
 
-	texture = "gfx/interface/icons/production_method_icons/no_specialists.dds"
+	texture = "gfx/interface/icons/production_method_icons/squad_infantry.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_production_methods = {
+		pm_garrison_armored
+	}
 
 	unlocking_technologies = {
 		combined_arms
