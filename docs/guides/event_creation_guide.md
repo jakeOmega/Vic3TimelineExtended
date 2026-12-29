@@ -260,7 +260,9 @@ Suppress an intentional flag with a check-tagged comment anywhere inside the eve
 
 ### Verifying Option Balance
 
-The mod state server has an `/event-balance` family of endpoints for catching dominated options.
+`dominated_option_audit` (CI and every reload) fails on an option that another option of the same event matches or beats on every count: loyalists, radicals, space race progress, relations, infamy, plain treasury sums and modifier fields. It compares only options whose remaining effects are identical, so it misses anything subtler. An option left worse on purpose takes `# REVIEWED YYYY-MM-DD (dominated_option): why` inside it.
+
+For the subtler cases the mod state server has an `/event-balance` family of endpoints. They run only when asked, and count the signs of modifier fields, never amounts, loyalists or progress.
 
 **What it does.** Walks each option's body (descending into `if`/`else_if`, `random_list`, `every_*`/`ordered_*`/`random_*` scope iterators, scope-change keys like `je:je_X` / `ig:ig_X` / `s:STATE_X`, `custom_tooltip`, `hidden_effect`). For every `add_modifier` and `add_enactment_modifier` it finds, it looks up the static modifier in `common/static_modifiers/`, reads each numeric field's `color` from the modifier-type definition, and computes a player-perspective `polarity` from value-sign × color:
 

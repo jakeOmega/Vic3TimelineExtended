@@ -687,6 +687,7 @@
  SR_ISRU_SMELTING_FAIL_TT:0 "Regolith composition proved unsuitable for direct smelting. More research needed."
  SR_ISRU_SMELTING_SUCCESS_TT:0 "The smelting process worked: local metal production is viable."
  SR_ISS_COOPERATION_RELATIONS_TT:0 "#G +15#! relations with all spacefaring UN member nations."
+ SR_LASER_RELAY_COST_TT:0 "The treasury pays #R £[ROOT.GetCountry.MakeScope.ScriptValue('sv_treasury_event_small')|K]#! for the relay network."
  SR_MANUAL_OVERRIDE_FAIL_TT:0 "Manual control wasn't enough. A hard landing damaged equipment and set the program back."
  SR_MANUAL_OVERRIDE_SUCCESS_TT:0 "The pilot took manual control and brought the lander down safely."
  SR_MARS_DIRECT_CHOSEN_TT:0 "We will attempt a direct landing on Mars: bold, fast, and high-risk. The dramatic moment will yield [concept_prestige] and cultural influence for ten years, fading over that time."

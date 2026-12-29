@@ -1912,7 +1912,8 @@ space_race_events.41 = {
 	option = {
 		name = space_race_events.41.c
 		ai_chance = { base = 3 }
-		# Conventional chemical rockets: reliable but expensive per kg
+		# Conventional chemical rockets: reliable but expensive per kg. Slower than
+		# the catapult, and the rocket makers keep their contracts
 		custom_tooltip = SR_PROGRESS_ADD_1_MONTHS_TT
 		if = {
 			limit = { sr_colonizing_moon_first = yes }
@@ -1922,6 +1923,8 @@ space_race_events.41 = {
 			limit = { has_variable = sr_active_mars_landing }
 			sr_gain_progress_months = { MILESTONE = mars_landing MONTHS = 1 }
 		}
+		add_loyalists = { value = medium_radicals pop_type = engineers }
+		add_loyalists = { value = medium_radicals pop_type = capitalists }
 	}
 }
 
@@ -1964,10 +1967,21 @@ space_race_events.42 = {
 
 	option = {
 		name = space_race_events.42.b
-		ai_chance = { base = 3 }
-		# Laser relay network - reduce delay with expensive infrastructure
-		custom_tooltip = SR_PROGRESS_ADD_1_MONTHS_TT
-		sr_gain_progress_months = { MILESTONE = mars_landing MONTHS = 1 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { in_default = yes }
+				factor = 0
+			}
+		}
+		# Laser relay network - the fastest answer, bought with expensive
+		# infrastructure (2% of a year's income)
+		custom_tooltip = SR_PROGRESS_ADD_3_MONTHS_TT
+		sr_gain_progress_months = { MILESTONE = mars_landing MONTHS = 3 }
+		custom_tooltip = {
+			text = SR_LASER_RELAY_COST_TT
+			add_treasury = { value = sv_treasury_event_small multiply = -1 }
+		}
 		add_loyalists = { value = small_radicals pop_type = engineers }
 	}
 
@@ -3130,7 +3144,8 @@ space_race_events.55 = {
 	option = {
 		name = space_race_events.55.b
 		ai_chance = { base = 3 }
-		# Use elevator for bulk cargo, rockets for time-critical payloads
+		# Use elevator for bulk cargo, rockets for time-critical payloads:
+		# slower than .a, and the rocket makers keep their contracts
 		custom_tooltip = SR_PROGRESS_ADD_1_MONTHS_TT
 		if = {
 			limit = { has_variable = sr_active_mars_landing }
@@ -3140,6 +3155,8 @@ space_race_events.55 = {
 			limit = { sr_solar_colonization_running = yes }
 			sr_gain_progress_months = { MILESTONE = solar_colonization MONTHS = 1 }
 		}
+		add_loyalists = { value = medium_radicals pop_type = engineers }
+		add_loyalists = { value = medium_radicals pop_type = capitalists }
 	}
 }
 
