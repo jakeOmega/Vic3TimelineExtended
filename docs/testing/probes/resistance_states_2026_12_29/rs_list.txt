@@ -1,0 +1,63 @@
+# Which enemy holds each state, read four ways in a running war. Writes to debug.log only; its variables last a day.
+every_country = {
+	limit = {
+		is_at_war = yes
+		enemy_occupation > 0
+	}
+	debug_log = "TE_QA_RS country [THIS.GetCountry.GetNameNoFormatting] tag [THIS.GetCountry.GetTagName]"
+	set_variable = { name = te_qa_rs_occ value = enemy_occupation days = 1 }
+	debug_log = "TE_QA_RS   enemy_occupation=[THIS.GetCountry.MakeScope.Var('te_qa_rs_occ').GetValue|3]"
+	every_scope_state = {
+		limit = {
+			owner = { is_at_war = yes }
+		}
+		save_scope_as = te_qa_rs_state
+		set_variable = {
+			name = te_qa_rs_all
+			value = {
+				value = 0
+				every_province = { add = 1 }
+			}
+			days = 1
+		}
+		# every province its owner does not control
+		set_variable = {
+			name = te_qa_rs_lost
+			value = {
+				value = 0
+				every_province = {
+					limit = { NOT = { controller = scope:te_qa_rs_state.owner } }
+					add = 1
+				}
+			}
+			days = 1
+		}
+		if = {
+			limit = { var:te_qa_rs_lost > 0 }
+			debug_log = "TE_QA_RS   state [THIS.GetState.GetName] lost=[THIS.GetState.MakeScope.Var('te_qa_rs_lost').GetValue|0] of [THIS.GetState.MakeScope.Var('te_qa_rs_all').GetValue|0]"
+			owner = {
+				every_enemy_in_war = {
+					save_scope_as = te_qa_rs_foe
+					scope:te_qa_rs_state = {
+						set_variable = {
+							name = te_qa_rs_by
+							value = {
+								value = 0
+								every_province = {
+									limit = { controller = scope:te_qa_rs_foe }
+									add = 1
+								}
+							}
+							days = 1
+						}
+						if = {
+							limit = { var:te_qa_rs_by > 0 }
+							debug_log = "TE_QA_RS     [THIS.GetState.GetName] held by [SCOPE.sC('te_qa_rs_foe').GetNameNoFormatting]: [THIS.GetState.MakeScope.Var('te_qa_rs_by').GetValue|0]"
+						}
+					}
+				}
+			}
+		}
+	}
+}
+debug_log = "TE_QA_RS list done"

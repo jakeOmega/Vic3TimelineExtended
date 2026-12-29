@@ -33,6 +33,7 @@ te_gar_drop = {
 	remove_variable = te_gar_people
 	remove_variable = te_gar_need
 	remove_variable = te_gar_had
+	remove_variable = te_ins_taken
 }
 
 # Scope: country, each month while the switch is on.

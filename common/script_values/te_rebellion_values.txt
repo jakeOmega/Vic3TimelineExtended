@@ -77,6 +77,11 @@ te_reb_start_chance = {
 	min = 20
 	max = 60
 	multiply = te_gar_chance_mult
+	# taken this year from a people that fought us (te_ins_watch_month): twice as likely
+	if = {
+		limit = { has_variable = te_ins_rise }
+		multiply = 2
+	}
 	# an occupied country that won't accept its occupier: up to half as much again
 	if = {
 		limit = { owner ?= { te_occ_stands = yes } }
@@ -108,6 +113,7 @@ te_reb_bar = {
 te_reb_start_held = {
 	value = 25
 	add = te_gar_start_ground
+	add = te_ins_st_start_ground
 }
 
 # ---- Ground Held (seat) ----
@@ -164,7 +170,12 @@ te_reb_h_leftover = {
 		add = 8
 	}
 	else_if = {
-		limit = { has_modifier = te_ins_bitter_peace_modifier }
+		limit = {
+			OR = {
+				has_modifier = te_ins_bitter_peace_modifier
+				te_ins_st_rifles >= te_ins_rifles_from
+			}
+		}
 		add = 8
 	}
 }

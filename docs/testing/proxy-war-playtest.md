@@ -11,6 +11,7 @@ Each logs once a game to `debug.log`.
 |---|---|---|---|---|
 | `px_pact_on_rebels` | a backer's first month arming a revolutionary or secessionist country | the arms pact still stands a month after it was made | (logged as `px_pact_stands`) | see the next row |
 | `px_pact_stands` | a backer's first month finds its pact gone with the war still on | never logged OK | the engine refused or dropped the pact | keep the record alone and drop the pact, as `decol_iw_arming` does |
+| `ins_province_read` | the first country with 95% of its land held by enemies | script reads who controls a state's provinces in a war | no state counts as occupied, so there is no Resistance at all | count every state as held by the share of the country that is (`enemy_occupation`), by the enemy with the largest army |
 
 ## To look at
 
@@ -22,7 +23,7 @@ Each logs once a game to `debug.log`.
    keeps no Foreign Arms after two months.
    **Rebels armed, then a civil war**: the backer's pact on the government is gone, the backer is asked `te_px.1` within two
    months, and arming the uprising keeps the months already paid. A rebellion that ends any other way leaves its arms once.
-4. **Bitter Peace.** As an occupier facing Resistance of 40 or more, take a state in the peace. Within a month it should
+4. **Bitter Peace.** Take a state whose own Resistance is 40 or more. Within a month it should
    carry Bitter Peace. If it doesn't, the marks were lost when the state changed hands; the fallback is to mark the state region.
 5. **After a civil war**, no state of the winner carries Bitter Peace.
 6. **The switch, turned off mid-war**: both entries and all their modifiers are gone within a month.
@@ -34,3 +35,13 @@ Each logs once a game to `debug.log`.
 **The client is asked** (2026-12-28). Seen the same day: Brazil refused (-10), the Riograndense Republic, facing a stronger army, agreed (+40) and had the pact within six days. Still to see, once: in a player's own civil war, `te_px.6` asks before any arms come.
 
 **Resistance to Occupation, after the owner's look** (2026-12-28), once, as an occupier: the bar's hover lists the reasons and their sum is the change at the next month; the bar's fill matches the figure in the text within a week of the month's turn; the day after a peace the strain modifier is gone and the page says so, then closes within four days.
+
+**Resistance by state** (2026-12-29), in one staged war with land on both sides of a front:
+
+1. **Relief.** Under Pacification, the occupied government's welfare bill rises by about what it receives, and people in the occupied states are better off. If the bill is
+   far from the money, change `te_ins_relief_modifier`'s 0.3; if welfare isn't paid behind the lines, replace it with +2 standard of living.
+2. **The peace.** A state taken from 60 carries Bitter Peace, asks for a garrison and has `te_ins_taken` within a month (`TE_INS taken` in `debug.log`). One taken at 0 asks for half the garrison.
+3. **The military police** go home once taken states have garrisons, and none is left when the order is withdrawn.
+4. **Rifles.** A country with Private Actors that keeps land where guerrillas were armed: crime rises, and an armed organization there gains strength, once.
+5. **A world war**: the month's tick with several countries occupied isn't noticeably slower.
+6. **What the AI picks** among the five postures, and whether it ever raises military police or arms guerrillas.

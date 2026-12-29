@@ -1,0 +1,24 @@
+# The occupiers' postures: France pays relief, Russia takes reprisals, Prussia is harsh when provoked. Two of them are
+# told to raise military police. The Ottoman Empire and Spain arm guerrillas in every state an enemy holds.
+c:FRA ?= {
+	set_variable = { name = te_ins_posture value = 1 }
+	set_variable = te_ins_mp_order
+}
+c:RUS ?= {
+	set_variable = { name = te_ins_posture value = 2 }
+	set_variable = te_ins_mp_order
+}
+c:PRU ?= { set_variable = { name = te_ins_posture value = 3 } }
+every_country = {
+	limit = {
+		OR = {
+			this = c:TUR
+			this = c:SPA
+		}
+	}
+	every_scope_state = {
+		limit = { has_variable = te_ins_s }
+		add_decree = decree_te_arm_guerrillas
+	}
+}
+debug_log = "TE_QA_RG choices made"

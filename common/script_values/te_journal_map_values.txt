@@ -1242,20 +1242,14 @@ te_jmap_rf_net = {
 }
 
 # ---------------------------------------------------------------------------
-# Resistance (115), 2026-12-25: the Resistance of the state's country, 0 to 100, and how many countries send it arms
+# Resistance (115), 2026-12-25: the state's own Resistance, 0 to 100, and the foreign arms there, in points
 # ---------------------------------------------------------------------------
 te_jmap_ins_level = {
 	value = 0
-	owner ?= { add = te_ins_level_now }
+	add = te_ins_st_level
 }
-te_jmap_ins_backers = {
-	value = 0
-	owner ?= {
-		if = {
-			limit = { has_variable = te_px_backers }
-			add = var:te_px_backers
-		}
-	}
+te_jmap_ins_arms_points = {
+	value = te_ins_st_arms
 }
 
 # ---------------------------------------------------------------------------

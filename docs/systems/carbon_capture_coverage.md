@@ -124,6 +124,8 @@ Electricity producers pay energy costs as reduced output; other sources buy elec
 | `building_fishing_wharf` | `pm_motor_trawlers` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_fishing_wharf` | `pm_magnetic_drive_trawlers` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_galician_boryslaw_oil_field` | `pm_galician_boryslaw_oil_field` | Oil is refinery/feedstock or storage inventory, not a capturable combustion stream. |
+| `building_garrison` | `pm_garrison_mechanized` | The soldiers' vehicles. |
+| `building_garrison` | `pm_garrison_armored` | The soldiers' vehicles. |
 | `building_generic_dye_fiber_park` | `pm_generic_dye_fiber_park` | Oil/coal used as chemical feedstock rather than burnt fuel. |
 | `building_generic_rail_nexus` | `pm_generic_rail_nexus` | Transport or dispersed mobile machinery; no stationary capture stack. |
 | `building_generic_tank_farm` | `pm_generic_tank_farm` | Oil is refinery/feedstock or storage inventory, not a capturable combustion stream. |

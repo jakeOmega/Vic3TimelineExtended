@@ -6,11 +6,13 @@ Holding land whose people don't want us is a lasting cost, not one victory (owne
 
 ## The Building
 
-`building_garrison`, a government building: 950 soldiers and 50 officers a level, 3 small arms, 12 grain and 5 clothes. The state's own people fill it. No technology, and any state can have one, so a player can build ahead of trouble from the construction list.
+`building_garrison`, a government building: 950 soldiers and 50 officers a level, 12 grain and 5 clothes, and the equipment of the newest infantry its owner knows. The state's own people fill it. No technology, and any state can have one, so a player can build ahead of trouble from the construction list.
 
-**The standing order** (`te_gar_order_off` switches it off; the AI's is always on) adds what is missing, three levels a month in a state, and pays each level's price from the treasury: its 10 construction points at the market's price of a point (`te_gar_level_price`). It needs reserves of four times that, about two years of supplies, or a surplus and a debt under a quarter of the limit. It takes down only what it built (`te_gar_built`): all of it when nothing asks any longer, or the spare levels when they are a quarter of the garrison, two at least.
+**Equipment follows technology** (owner, 2026-12-28). `pm_garrison` has food and clothes alone. Each of the seven methods after it adds what one unit of an infantry type uses unmobilized, from line infantry (£60) to robotic soldiers (£5,950), and `replacement_if_valid` hands the building on as soon as the next is known. `test_garrisons.py` holds the goods to the units'.
 
-**Most of the cost is upkeep** (owner, 2026-12-28). A level's supplies are £570 a week at base prices, £30,000 a year, and its wages come on top. Raising it takes 10 points, £13,000 to £17,000 at 1836's prices, about half a year of supplies. Until the second test game it was the other way round: 100 points, £126,000 to £172,000, and £180 a week.
+**The standing order** (`te_gar_order_off` switches it off; the AI's is always on) adds what is missing, three levels a month in a state, and pays each level's price from the treasury: its 7 construction points at the market's price of a point (`te_gar_level_price`). It needs reserves of four times that, about two years of supplies, or a surplus and a debt under a quarter of the limit. It takes down only what it built (`te_gar_built`): all of it when nothing asks any longer, or the spare levels when they are a quarter of the garrison, two at least.
+
+**Most of the cost is upkeep** (owner, 2026-12-28). A level's supplies are £390 a week at base prices, £20,000 a year, before any equipment, and £450 with line infantry's; its wages come on top. Raising it takes 7 points, £9,000 to £12,000 at 1836's prices, about half a year of supplies. Until the second test game it was the other way round: 100 points, £126,000 to £172,000, and £180 a week.
 
 **It does not use the construction queue.** It did until the first test game (2026-12-28), where 34 states asked for soldiers for half a year and none had any: a level there waits for construction the government may not be buying. `create_building` with an `add_ownership` block sets the owner's count of levels, up or down, and the staff stay (`scripting_best_practices.md`, "Building Lifecycle Effect Gotchas"). The self-checks `gar_order_builds` and `gar_order_cuts` read the levels a month later.
 
@@ -19,6 +21,8 @@ Holding land whose people don't want us is a lasting cost, not one victory (owne
 ## What a State Needs
 
 unwilling people × 1% × the largest of its reasons, in levels of 1,000, rounded up
+
+Where Proxy Warfare is on, land taken in a war counts by how hard its people resisted: half at Resistance 0, all of it at 100, and up to a quarter more for rifles left there (`te_gar_war_share`, [`proxy_war.md`](proxy_war.md) § What a Peace Leaves).
 
 - **Unwilling people** (`te_gar_unwilling`): everyone under 60 acceptance, by how far under, or the state's radicals where they are more. Under 10,000 the need ends.
 - **Kept reasons** (`te_gar_r_*`, 0 to 1): **war**, land taken from a country in a war between nations, and **rose**, a state in rebellion. Each falls from 1 to 0.2 over twenty years and stays there while its people are unwilling.
@@ -36,6 +40,8 @@ unwilling people × 1% × the largest of its reasons, in levels of 1,000, rounde
 | The activism a people's or faith's movement needs without an organization (`te_reb_bar`), by its worst state | 35% | 70% |
 | The ground it starts with (`te_reb_start_held`; 25 without us) | 40 | 15 |
 | The Army's Reach | nothing | the soldiers in rising states count whole, twice what the army's do, and in a war too |
+
+**Military police.** What a garrison has beyond its state's need serves in occupied land during a war ([`proxy_war.md`](proxy_war.md) § Military Police), and stands in for missing garrisons after it (`te_gar_lent` on `te_gar_cover`).
 
 ## Adding a Reason
 

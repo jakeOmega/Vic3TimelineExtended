@@ -1642,3 +1642,34 @@ te_pa_org_cw_start_read = {
 		remove_global_variable = te_pa_sc_cw_built
 	}
 }
+
+# After a war: rifles left with guerrillas (decree_te_arm_guerrillas; docs/systems/mod_systems/proxy_war.md) reach
+# an organization's armed wing, or its secret network where it has no wing. Scope: an organization's movement,
+# holding te_ins_gain, the points its caller worked out (te_ins_leave_rifles).
+te_pa_org_guerrilla_rifles = {
+	if = {
+		limit = { var:te_ins_gain > 0 }
+		if = {
+			limit = { te_pa_org_h_open = { H = arm } }
+			set_variable = {
+				name = te_pa_arm
+				value = {
+					value = te_pa_v_arm
+					add = var:te_ins_gain
+					max = 100
+				}
+			}
+		}
+		else_if = {
+			limit = { te_pa_org_h_open = { H = cell } }
+			set_variable = {
+				name = te_pa_cell
+				value = {
+					value = te_pa_v_cell
+					add = var:te_ins_gain
+					max = 100
+				}
+			}
+		}
+	}
+}

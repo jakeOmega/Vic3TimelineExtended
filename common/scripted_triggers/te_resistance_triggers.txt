@@ -3,23 +3,16 @@
 # The switch is te_proxy_war_on (te_proxy_war_triggers.txt).
 # ============================================================================
 
-# Scope: country. Resistance stands, or should begin: at war, with a tenth of the
-# country held by enemies to begin and any of it, or some Resistance left, to go
-# on. A colony's rebels fight by their own rules (decol_iw_metropole).
+# Scope: country. Resistance stands, or should begin: at war, with some of its land held by
+# enemies or its villages being armed. A colony's rebels fight by their own rules (decol_iw_metropole).
 te_ins_runs = {
 	te_proxy_war_on = yes
 	is_at_war = yes
 	NOT = { is_country_type = decentralized }
 	NOT = { has_variable = decol_iw_metropole }
-	trigger_if = {
-		limit = { has_variable = te_ins_level }
-		OR = {
-			enemy_occupation >= 0.01
-			var:te_ins_level >= 1
-		}
-	}
-	trigger_else = {
-		enemy_occupation >= te_ins_start_occupation
+	OR = {
+		enemy_occupation >= 0.01
+		any_scope_state = { has_decree = decree_te_arm_guerrillas }
 	}
 }
 
@@ -31,15 +24,20 @@ te_ins_stands = {
 	has_variable = te_ins_level
 }
 
-# Scope: country. The occupier some country's Resistance counts against: what
-# je_te_occupation stands on.
+# Scope: country. Holds land some country's Resistance is about: what je_te_occupation
+# stands on.
 te_ins_is_occupier = {
 	te_proxy_war_on = yes
 	is_at_war = yes
 	save_temporary_scope_as = te_ins_t_occupier
 	any_enemy_in_war = {
-		var:te_ins_occupier ?= scope:te_ins_t_occupier
+		te_ins_occupied_by = { WHO = scope:te_ins_t_occupier }
 	}
+}
+# Scope: country. $WHO$ holds a state of its.
+te_ins_occupied_by = {
+	has_variable_list = te_ins_occupiers
+	is_target_in_variable_list = { name = te_ins_occupiers target = $WHO$ }
 }
 
 # Scope: country. A war between nations: a civil war's winner takes back its own
@@ -47,36 +45,84 @@ te_ins_is_occupier = {
 te_ins_foreign_war = {
 	is_revolutionary = no
 	is_secessionist = no
-	var:te_ins_occupier ?= {
-		is_revolutionary = no
-		is_secessionist = no
+	NOT = {
+		any_enemy_in_war = {
+			OR = {
+				is_revolutionary = yes
+				is_secessionist = yes
+			}
+		}
 	}
 }
 
-# Scope: the occupier. Its posture. One it chose stands in every later war (te_ins_posture);
-# until it chooses, its rules of war decide: Total War takes reprisals, Humanitarian
-# Regulations pacify, and the rest garrison. A posture counts once its price is being paid:
-# te_ins_burden is set while the entry is open.
-te_ins_pacifies = {
-	has_variable = te_ins_burden
+# Scope: state. An enemy holds it.
+te_ins_occupied_here = {
+	has_variable = te_ins_s_by
+}
+
+# Scope: state with te_ins_s_by. What its occupier's posture does here this month. Pacification
+# stops while the occupier can't pay for it.
+te_ins_pacified_next = {
+	var:te_ins_s_by ?= { in_default = no }
 	trigger_if = {
-		limit = { has_variable = te_ins_posture }
-		var:te_ins_posture = 1
+		limit = {
+			var:te_ins_s_by ?= { te_ins_posture_now = 4 }
+		}
+		te_ins_st_poor_share >= te_ins_neglected_from
 	}
 	trigger_else = {
-		has_law = law_type:law_humanitarian_regulations
-		in_default = no
+		var:te_ins_s_by ?= { te_ins_posture_now = 1 }
 	}
 }
-te_ins_takes_reprisals = {
-	has_variable = te_ins_burden
+te_ins_reprisals_next = {
 	trigger_if = {
-		limit = { has_variable = te_ins_posture }
-		var:te_ins_posture = 2
+		limit = {
+			var:te_ins_s_by ?= { te_ins_posture_now = 3 }
+		}
+		te_ins_provoked = yes
 	}
 	trigger_else = {
-		has_law = law_type:law_total_war
+		var:te_ins_s_by ?= { te_ins_posture_now = 2 }
 	}
+}
+# Scope: state. Harsh When Provoked takes reprisals here: from 60, until it is under 40.
+te_ins_provoked = {
+	OR = {
+		te_ins_st_level >= te_ins_harsh_from
+		AND = {
+			te_ins_st_act = 2
+			te_ins_st_level >= te_ins_harsh_until
+		}
+	}
+}
+# Scope: state. A state of the same country beside it is under reprisals.
+te_ins_reprisals_near = {
+	save_temporary_scope_as = te_ins_t_here
+	any_neighbouring_state = {
+		owner ?= scope:te_ins_t_here.owner
+		var:te_ins_s_act ?= 2
+	}
+}
+
+# Scope: state; scope:te_ins_c, its owner. Foreign arms are landed here: a coast, a border with
+# a country that sends them, or, for a country with neither, the capital.
+te_ins_arms_land_here = {
+	OR = {
+		is_coastal = yes
+		any_neighbouring_state = {
+			owner ?= { var:te_px_client ?= scope:te_ins_c }
+		}
+		AND = {
+			is_capital = yes
+			scope:te_ins_c = { has_variable = te_ins_no_gate }
+		}
+	}
+}
+
+# Scope: country. Any state of it lies under occupation.
+te_ins_any_held = {
+	has_variable = te_ins_level
+	te_ins_held_share > 0
 }
 
 # Scope: the occupier. A law that makes reprisals cost twice the infamy.
@@ -97,5 +143,41 @@ te_ins_ai_cruel = {
 			has_variable = te_ins_worst_in
 			is_losing_war_against = { ENEMY = var:te_ins_worst_in }
 		}
+	}
+}
+
+# ---- Military police ----
+# Scope: the occupier. The order to raise more of them (off until switched on).
+te_ins_mp_ordered = {
+	te_gar_on = yes
+	has_variable = te_ins_mp_order
+}
+# Scope: state. A garrison can be raised here for service abroad: no garrison of its own is
+# asked for, none stands that somebody else built, and it is quiet.
+te_ins_mp_can_raise = {
+	te_gar_counted = no
+	turmoil < 0.1
+	OR = {
+		has_variable = te_ins_mp_built
+		NOT = { has_building = building_garrison }
+	}
+	te_ins_mp_adds > 0
+	owner = {
+		in_default = no
+		OR = {
+			gold_reserves >= prev.te_ins_mp_adds_reserve
+			AND = {
+				net_fixed_income > 0
+				scaled_debt < 0.25
+			}
+		}
+	}
+}
+
+# Scope: country. Arm Guerrillas may be ordered: at war, or with a war coming.
+te_ins_may_arm_guerrillas = {
+	OR = {
+		is_at_war = yes
+		is_diplomatic_play_committed_participant = yes
 	}
 }

@@ -1,20 +1,31 @@
 ﻿# ============================================================================
 # RESISTANCE - effects (docs/systems/mod_systems/proxy_war.md, Resistance)
 #
-# On an occupied country:
-#   te_ins_level        0 to 100           te_ins_occupier     the enemy with the
-#   te_ins_floor        from reprisals                         largest army
-#   te_ins_arms         a month's Resistance / 100, summed: the arms left behind
+# On a state of an occupied country (all of them last te_ins_keep_days, so a state that
+# changes hands forgets them):
+#   te_ins_s         its Resistance, 0 to 100     te_ins_s_by    the enemy that holds it
+#   te_ins_s_act     what the posture does here: 0 nothing, 1 pacification, 2 reprisals
+#   te_ins_s_floor   from reprisals               te_ins_s_arms  foreign arms, in points
+#   te_ins_s_own, te_ins_s_kin, te_ins_s_poor     its people: the nation's own, the occupier's,
+#                    and those the nation accepts badly
+#   te_ins_mark, te_ins_mark_of    for the peace: its Resistance and whose it was
+#   te_ins_rifles    0 to 1, ten years            te_ins_s_was   last month's arms
+# On a state taken in a peace: te_ins_taken (its Resistance then) and te_ins_rise (a year).
+# On the occupied country:
+#   te_ins_level     its occupied states' average by people
+#   te_ins_held      the share of its people under occupation
+#   te_ins_occupier  who holds most of them; te_ins_occupiers, the list of all who hold a state
+#   te_ins_a_*       the averages behind the bar; te_ins_list, the states its page lists
 # On the occupier:
-#   te_ins_posture      0 Garrison, 1 Pacification, 2 Reprisals; none, its law decides.
-#                       Kept from war to war
-#   te_ins_posture_lock timed              te_ins_burden       0 to 1, on its army
-#   te_ins_worst        the highest Resistance it faces
-#   te_ins_worst_in     the country that has it
-#   te_ins_go_<posture> the burden each posture would lead to, for the buttons' comparison
-# On its states while Resistance is high: te_ins_mark and te_ins_mark_of (timed).
-# On its enemies: te_ins_watch (timed), whose holder looks for marked states it
-# now owns.
+#   te_ins_posture   0 Front First, 1 Pacification, 2 Reprisals, 3 Harsh When Provoked, 4 Win Over
+#                    the Neglected; none, its law decides. Kept from war to war
+#   te_ins_posture_lock timed          te_ins_burden   0 to 1, on its army
+#   te_ins_worst_in  the country that costs it the most war support
+#   te_ins_go_*      the burden each posture would lead to; te_ins_n_*, te_ins_g_* and te_ins_land, the
+#                    people and the production behind the prices
+#   te_ins_mp        its military police, 0 to 1; te_ins_mp_order, raise more; te_ins_mp_raised, it has
+#   te_ins_held_list the states its page lists
+# On its enemies: te_ins_watch (timed), whose holder looks for marked states it now owns.
 #
 # The two countries' monthly pulses do everything. The entries show it, hold the
 # buttons, and end when the variables go.
@@ -27,69 +38,369 @@ te_ins_month = {
 		te_ins_end = yes
 	}
 	else = {
+		save_scope_as = te_ins_c
 		if = {
 			limit = { NOT = { has_variable = te_ins_level } }
 			set_variable = { name = te_ins_level value = 0 }
-			set_variable = { name = te_ins_floor value = 0 }
-			set_variable = { name = te_ins_arms value = 0 }
 		}
-		ordered_enemy_in_war = {
-			order_by = army_power_projection
-			max = 1
-			save_scope_as = te_ins_o
-		}
-		if = {
-			limit = { exists = scope:te_ins_o }
-			set_variable = { name = te_ins_occupier value = scope:te_ins_o }
-			if = {
-				limit = {
-					scope:te_ins_o = { te_ins_takes_reprisals = yes }
-					var:te_ins_floor < te_ins_floor_max
-				}
-				change_variable = { name = te_ins_floor add = te_ins_floor_monthly }
-			}
-		}
-		set_variable = { name = te_ins_level value = te_ins_level_next }
-		change_variable = { name = te_ins_arms add = te_ins_level_share }
-		if = {
-			limit = {
-				var:te_ins_level >= te_ins_shows_from
-				NOT = { has_journal_entry = je_te_resistance }
-			}
-			add_journal_entry = { type = je_te_resistance }
-		}
+		te_ins_spread_arms = yes
+		clear_variable_list = te_ins_occupiers
+		te_ins_reset_averages = yes
+		every_scope_state = { te_ins_state_month = yes }
+		te_ins_sum_up = yes
 		te_ins_refresh_occupied = yes
 		if = {
 			limit = {
-				exists = scope:te_ins_o
-				var:te_ins_level >= te_ins_shows_from
-				scope:te_ins_o = { NOT = { has_journal_entry = je_te_occupation } }
+				te_ins_foreign_war = yes
+				any_scope_state = { has_variable = te_ins_mark }
 			}
-			scope:te_ins_o = {
-				add_journal_entry = { type = je_te_occupation }
-				te_ins_refresh_occupier = yes
+			every_enemy_in_war = {
+				set_variable = { name = te_ins_watch days = te_ins_watch_days }
 			}
 		}
 		if = {
 			limit = {
-				var:te_ins_level >= te_ins_bitter_from
-				te_ins_foreign_war = yes
+				te_ins_level_now >= te_ins_shows_from
+				te_ins_held_share >= te_ins_shows_share
 			}
-			te_ins_mark_states = yes
+			te_ins_open_entries = yes
 		}
 	}
 }
 
-# What Resistance does to the occupied country, counted afresh. The one refresh site.
+te_ins_open_entries = {
+	if = {
+		limit = { NOT = { has_journal_entry = je_te_resistance } }
+		add_journal_entry = { type = je_te_resistance }
+		te_ins_sync_bar_occupied = yes
+	}
+	every_in_list = {
+		variable = te_ins_occupiers
+		limit = { NOT = { has_journal_entry = je_te_occupation } }
+		add_journal_entry = { type = je_te_occupation }
+		te_ins_refresh_occupier = yes
+	}
+}
+
+# ---- Foreign arms ----
+# They come ashore and spread from state to state. Two passes, so that no state passes on what
+# it got this month. Scope: the occupied country, saved as te_ins_c.
+te_ins_spread_arms = {
+	if = {
+		limit = {
+			OR = {
+				te_ins_c_arms > 0
+				has_variable = te_ins_armed
+			}
+		}
+		set_variable = te_ins_armed
+		remove_variable = te_ins_no_gate
+		if = {
+			limit = {
+				NOT = {
+					any_scope_state = { te_ins_arms_land_here = yes }
+				}
+			}
+			set_variable = te_ins_no_gate
+		}
+		every_scope_state = {
+			set_variable = { name = te_ins_s_was value = te_ins_st_arms days = te_ins_keep_days }
+		}
+		every_scope_state = {
+			set_variable = { name = te_ins_s_arms value = te_ins_st_arms_next days = te_ins_keep_days }
+		}
+		if = {
+			limit = {
+				te_ins_c_arms <= 0
+				NOT = {
+					any_scope_state = { te_ins_st_arms > 0 }
+				}
+			}
+			remove_variable = te_ins_armed
+		}
+	}
+}
+
+# ---- A state's month. Scope: state; scope:te_ins_c, its owner ----
+te_ins_state_month = {
+	save_scope_as = te_ins_s
+	te_ins_find_occupier = yes
+	if = {
+		limit = { te_ins_occupied_here = yes }
+		te_ins_state_occupied = yes
+	}
+	else_if = {
+		# taken back: what is left of it fades, and counts for nothing meanwhile
+		limit = { te_ins_st_level > te_ins_fall_max }
+		set_variable = {
+			name = te_ins_s
+			value = {
+				value = te_ins_st_level
+				subtract = te_ins_fall_max
+			}
+			days = te_ins_keep_days
+		}
+		remove_variable = te_ins_s_act
+	}
+	else = {
+		remove_variable = te_ins_s
+		remove_variable = te_ins_s_act
+	}
+	te_ins_refresh_state = yes
+	if = {
+		limit = {
+			OR = {
+				te_ins_occupied_here = yes
+				has_decree = decree_te_arm_guerrillas
+			}
+		}
+		set_variable = { name = te_ins_rifles value = te_ins_st_rifles_next days = te_ins_rifles_days }
+	}
+	# what a peace would hand on
+	if = {
+		limit = {
+			scope:te_ins_c = { te_ins_foreign_war = yes }
+			OR = {
+				te_ins_st_level > 0
+				te_ins_st_rifles >= te_ins_rifles_from
+			}
+		}
+		set_variable = { name = te_ins_mark value = te_ins_st_level days = te_ins_mark_days }
+		set_variable = { name = te_ins_mark_of value = scope:te_ins_c days = te_ins_mark_days }
+	}
+}
+
+# The enemy that controls most of it, once its owner has lost half. Scope: state, saved as
+# te_ins_s.
+te_ins_find_occupier = {
+	remove_variable = te_ins_s_by
+	if = {
+		limit = { te_ins_st_lost >= te_ins_held_from }
+		set_variable = { name = te_ins_s_most value = 0 }
+		scope:te_ins_c = {
+			every_enemy_in_war = {
+				save_scope_as = te_ins_e
+				scope:te_ins_s = {
+					if = {
+						limit = { te_ins_st_held_by > var:te_ins_s_most }
+						set_variable = { name = te_ins_s_most value = te_ins_st_held_by }
+						set_variable = { name = te_ins_s_by value = scope:te_ins_e days = te_ins_keep_days }
+					}
+				}
+			}
+		}
+		remove_variable = te_ins_s_most
+	}
+}
+
+te_ins_state_occupied = {
+	var:te_ins_s_by = { save_scope_as = te_ins_e }
+	set_variable = { name = te_ins_s_own value = te_ins_st_own_now days = te_ins_keep_days }
+	set_variable = { name = te_ins_s_kin value = te_ins_st_kin_now days = te_ins_keep_days }
+	set_variable = { name = te_ins_s_poor value = te_ins_st_poor_now days = te_ins_keep_days }
+	if = {
+		limit = { te_ins_pacified_next = yes }
+		set_variable = { name = te_ins_s_act value = 1 days = te_ins_keep_days }
+	}
+	else_if = {
+		limit = { te_ins_reprisals_next = yes }
+		set_variable = { name = te_ins_s_act value = 2 days = te_ins_keep_days }
+		set_variable = {
+			name = te_ins_s_floor
+			value = {
+				value = te_ins_st_floor
+				add = te_ins_floor_monthly
+				max = te_ins_floor_max
+			}
+		}
+	}
+	else = {
+		set_variable = { name = te_ins_s_act value = 0 days = te_ins_keep_days }
+	}
+	set_variable = { name = te_ins_s value = te_ins_st_next days = te_ins_keep_days }
+	scope:te_ins_c = {
+		if = {
+			limit = {
+				NOT = {
+					te_ins_occupied_by = { WHO = scope:te_ins_e }
+				}
+			}
+			add_to_variable_list = { name = te_ins_occupiers target = scope:te_ins_e }
+		}
+		change_variable = { name = te_ins_people add = scope:te_ins_s.state_population }
+		change_variable = {
+			name = te_ins_sum
+			add = {
+				value = scope:te_ins_s.te_ins_st_level
+				multiply = scope:te_ins_s.state_population
+			}
+		}
+	}
+	te_ins_add_average = { TERM = land }
+	te_ins_add_average = { TERM = people }
+	te_ins_add_average = { TERM = kin }
+	te_ins_add_average = { TERM = ground }
+	te_ins_add_average = { TERM = army }
+	te_ins_add_average = { TERM = arms }
+	te_ins_add_average = { TERM = standing }
+	te_ins_add_average = { TERM = militia }
+	te_ins_add_average = { TERM = decree }
+	te_ins_add_average = { TERM = near }
+	te_ins_add_average = { TERM = police }
+	te_ins_add_average = { TERM = posture }
+	te_ins_add_average = { TERM = held_up }
+	te_ins_add_average = { TERM = step }
+	te_ins_add_average = { TERM = target }
+	te_ins_add_average = { TERM = if_front }
+	te_ins_add_average = { TERM = if_pacification }
+	te_ins_add_average = { TERM = if_reprisals }
+	te_ins_add_average = { TERM = if_harsh }
+	te_ins_add_average = { TERM = if_neglected }
+}
+# Scope: any; scope:te_ins_s and scope:te_ins_c.
+te_ins_add_average = {
+	scope:te_ins_c = {
+		change_variable = {
+			name = te_ins_a_$TERM$
+			add = {
+				value = scope:te_ins_s.te_ins_st_$TERM$
+				multiply = scope:te_ins_s.state_population
+			}
+		}
+	}
+}
+# Scope: the occupied country.
+te_ins_reset_averages = {
+	set_variable = { name = te_ins_people value = 0 }
+	set_variable = { name = te_ins_sum value = 0 }
+	set_variable = { name = te_ins_a_land value = 0 }
+	set_variable = { name = te_ins_a_people value = 0 }
+	set_variable = { name = te_ins_a_kin value = 0 }
+	set_variable = { name = te_ins_a_ground value = 0 }
+	set_variable = { name = te_ins_a_army value = 0 }
+	set_variable = { name = te_ins_a_arms value = 0 }
+	set_variable = { name = te_ins_a_standing value = 0 }
+	set_variable = { name = te_ins_a_militia value = 0 }
+	set_variable = { name = te_ins_a_decree value = 0 }
+	set_variable = { name = te_ins_a_near value = 0 }
+	set_variable = { name = te_ins_a_police value = 0 }
+	set_variable = { name = te_ins_a_posture value = 0 }
+	set_variable = { name = te_ins_a_held_up value = 0 }
+	set_variable = { name = te_ins_a_step value = 0 }
+	set_variable = { name = te_ins_a_target value = 0 }
+	set_variable = { name = te_ins_a_if_front value = 0 }
+	set_variable = { name = te_ins_a_if_pacification value = 0 }
+	set_variable = { name = te_ins_a_if_reprisals value = 0 }
+	set_variable = { name = te_ins_a_if_harsh value = 0 }
+	set_variable = { name = te_ins_a_if_neglected value = 0 }
+}
+te_ins_share_average = {
+	change_variable = { name = te_ins_a_$TERM$ divide = var:te_ins_people }
+}
+
+# The states' month done, the country's. Scope: the occupied country.
+te_ins_sum_up = {
+	set_variable = {
+		name = te_ins_held
+		value = {
+			value = var:te_ins_people
+			divide = {
+				value = total_population
+				min = 1
+			}
+			max = 1
+		}
+	}
+	set_variable = { name = te_ins_level value = 0 }
+	if = {
+		limit = { var:te_ins_people > 0 }
+		set_variable = {
+			name = te_ins_level
+			value = {
+				value = var:te_ins_sum
+				divide = var:te_ins_people
+			}
+		}
+		te_ins_share_average = { TERM = land }
+		te_ins_share_average = { TERM = people }
+		te_ins_share_average = { TERM = kin }
+		te_ins_share_average = { TERM = ground }
+		te_ins_share_average = { TERM = army }
+		te_ins_share_average = { TERM = arms }
+		te_ins_share_average = { TERM = standing }
+		te_ins_share_average = { TERM = militia }
+		te_ins_share_average = { TERM = decree }
+		te_ins_share_average = { TERM = near }
+		te_ins_share_average = { TERM = police }
+		te_ins_share_average = { TERM = posture }
+		te_ins_share_average = { TERM = held_up }
+		te_ins_share_average = { TERM = step }
+		te_ins_share_average = { TERM = target }
+		te_ins_share_average = { TERM = if_front }
+		te_ins_share_average = { TERM = if_pacification }
+		te_ins_share_average = { TERM = if_reprisals }
+		te_ins_share_average = { TERM = if_harsh }
+		te_ins_share_average = { TERM = if_neglected }
+	}
+	remove_variable = te_ins_occupier
+	set_variable = { name = te_ins_most value = 0 }
+	every_in_list = {
+		variable = te_ins_occupiers
+		save_scope_as = te_ins_o
+		scope:te_ins_c = {
+			if = {
+				limit = { te_ins_held_by_o > var:te_ins_most }
+				set_variable = { name = te_ins_most value = te_ins_held_by_o }
+				set_variable = { name = te_ins_occupier value = scope:te_ins_o }
+			}
+		}
+	}
+	remove_variable = te_ins_most
+	remove_variable = te_ins_sum
+	remove_variable = te_ins_people
+	te_ins_province_check = yes
+	clear_variable_list = te_ins_list
+	ordered_scope_state = {
+		limit = { te_ins_occupied_here = yes }
+		order_by = te_ins_st_level
+		max = te_ins_list_most
+		check_range_bounds = no
+		save_scope_as = te_ins_s
+		scope:te_ins_c = {
+			add_to_variable_list = { name = te_ins_list target = scope:te_ins_s }
+		}
+	}
+}
+
+# Once a game: whether a state's provinces say who controls them during a war. Scope: the
+# occupied country, nearly all of it held by enemies: the figure climbs before a state falls.
+te_ins_province_check = {
+	if = {
+		limit = {
+			enemy_occupation >= 0.95
+			NOT = { has_global_variable = te_ins_province_checked }
+		}
+		set_global_variable = te_ins_province_checked
+		if = {
+			limit = { te_ins_held_share > 0 }
+			debug_log = "TE_SELF_CHECK OK ins_province_read country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.GetCountry.MakeScope.Var('te_ins_held').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN ins_province_read country=[THIS.GetCountry.GetNameNoFormatting] held=0 date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# ---- What Resistance does to the occupied side, counted afresh. The one refresh site each ----
 # Scope: the occupied country, from its month.
 te_ins_refresh_occupied = {
 	te_ins_drop_occupied_modifiers = yes
 	if = {
-		limit = { var:te_ins_level > 0 }
+		limit = { te_ins_weight > 0 }
 		add_modifier = {
 			name = te_ins_peoples_war_modifier
 			months = 2
-			multiplier = te_ins_level_share
+			multiplier = te_ins_weight
 		}
 	}
 	te_ins_sync_bar_occupied = yes
@@ -100,120 +411,362 @@ te_ins_sync_bar_occupied = {
 		set_bar_progress = { name = te_ins_resistance_bar value = scope:te_ins_occupied.te_ins_level_now }
 	}
 }
-
 te_ins_drop_occupied_modifiers = {
 	if = {
 		limit = { has_modifier = te_ins_peoples_war_modifier }
 		remove_modifier = te_ins_peoples_war_modifier
 	}
 }
-
-# Scope: the occupied country at Resistance 40 or more. Its states remember it for
-# three months, and every enemy will look for them once the peace has been made.
-te_ins_mark_states = {
-	save_scope_as = te_ins_marker
-	every_scope_state = {
-		set_variable = { name = te_ins_mark value = scope:te_ins_marker.var:te_ins_level days = te_ins_mark_days }
-		set_variable = { name = te_ins_mark_of value = scope:te_ins_marker days = te_ins_mark_days }
+# Scope: a state of the occupied country, from its month.
+te_ins_refresh_state = {
+	te_ins_drop_state_modifiers = yes
+	if = {
+		limit = {
+			te_ins_occupied_here = yes
+			te_ins_st_level > 0
+		}
+		add_modifier = {
+			name = te_ins_unrest_modifier
+			months = 2
+			multiplier = te_ins_st_level_share
+		}
 	}
-	every_enemy_in_war = {
-		set_variable = { name = te_ins_watch days = te_ins_watch_days }
+	if = {
+		limit = {
+			te_ins_occupied_here = yes
+			te_ins_st_act = 1
+		}
+		add_modifier = {
+			name = te_ins_relief_modifier
+			months = 2
+		}
+	}
+}
+te_ins_drop_state_modifiers = {
+	if = {
+		limit = { has_modifier = te_ins_unrest_modifier }
+		remove_modifier = te_ins_unrest_modifier
+	}
+	if = {
+		limit = { has_modifier = te_ins_relief_modifier }
+		remove_modifier = te_ins_relief_modifier
 	}
 }
 
-# Resistance is over: the war is, or the land is clear. The villages keep their
-# arms, as they do a backer's. Scope: the occupied country; safe to run twice.
+# ---- Resistance is over: the war is, or the land is clear ----
+# The villages keep their rifles. Scope: the occupied country; safe to run twice.
 te_ins_end = {
+	save_scope_as = te_ins_c
 	if = {
 		limit = {
 			te_proxy_war_on = yes
-			te_ins_arms_scale >= te_ins_arms_from
-			exists = capital.owner
+			te_ins_rifles_all > 0
+			is_at_war = no
 		}
-		save_scope_as = decol_stake_backer
-		set_variable = { name = decol_iw_stake_scale value = te_ins_arms_scale }
-		capital = { decol_leave_arms_behind = yes }
-		remove_variable = decol_iw_stake_scale
+		te_ins_leave_rifles = yes
 	}
 	te_ins_drop_occupied_modifiers = yes
+	every_scope_state = {
+		te_ins_drop_state_modifiers = yes
+		remove_variable = te_ins_s
+		remove_variable = te_ins_s_by
+		remove_variable = te_ins_s_act
+		remove_variable = te_ins_s_floor
+		remove_variable = te_ins_s_arms
+		remove_variable = te_ins_s_was
+		remove_variable = te_ins_s_own
+		remove_variable = te_ins_s_kin
+		remove_variable = te_ins_s_poor
+		remove_variable = te_ins_mark
+		remove_variable = te_ins_mark_of
+	}
 	remove_variable = te_ins_level
-	remove_variable = te_ins_floor
+	remove_variable = te_ins_held
 	remove_variable = te_ins_occupier
-	remove_variable = te_ins_arms
+	remove_variable = te_ins_armed
+	remove_variable = te_ins_no_gate
+	remove_variable = te_ins_a_land
+	remove_variable = te_ins_a_people
+	remove_variable = te_ins_a_kin
+	remove_variable = te_ins_a_ground
+	remove_variable = te_ins_a_army
+	remove_variable = te_ins_a_arms
+	remove_variable = te_ins_a_standing
+	remove_variable = te_ins_a_militia
+	remove_variable = te_ins_a_decree
+	remove_variable = te_ins_a_near
+	remove_variable = te_ins_a_police
+	remove_variable = te_ins_a_posture
+	remove_variable = te_ins_a_held_up
+	remove_variable = te_ins_a_step
+	remove_variable = te_ins_a_target
+	remove_variable = te_ins_a_if_front
+	remove_variable = te_ins_a_if_pacification
+	remove_variable = te_ins_a_if_reprisals
+	remove_variable = te_ins_a_if_harsh
+	remove_variable = te_ins_a_if_neglected
+	clear_variable_list = te_ins_occupiers
+	clear_variable_list = te_ins_list
+}
+# In the states where they were used, for ten years: more crime, and stronger organizations; without
+# Private Actors, less tax and worse turmoil. Rebellions there read te_ins_rifles themselves.
+# Scope: the occupied country, saved as te_ins_c.
+te_ins_leave_rifles = {
+	if = {
+		limit = {
+			trigger_if = {
+				limit = { has_variable = decol_arms_leak }
+				var:decol_arms_leak < te_ins_rifles_crime
+			}
+		}
+		set_variable = { name = decol_arms_leak value = te_ins_rifles_crime days = te_ins_rifles_days }
+	}
+	if = {
+		limit = { te_pa_on = yes }
+		every_political_movement = {
+			limit = { te_pa_osa_is_org = yes }
+			save_scope_as = te_reb_mv
+			set_variable = { name = te_ins_gain value = te_ins_org_gain }
+			te_pa_org_guerrilla_rifles = yes
+			remove_variable = te_ins_gain
+		}
+	}
+	else = {
+		every_scope_state = {
+			limit = { te_ins_st_rifles >= te_ins_rifles_from }
+			if = {
+				limit = { has_modifier = decol_arms_leak_modifier }
+				remove_modifier = decol_arms_leak_modifier
+			}
+			add_modifier = {
+				name = decol_arms_leak_modifier
+				multiplier = te_ins_st_rifles
+				days = te_ins_rifles_days
+				is_decaying = yes
+			}
+		}
+	}
 }
 
-# The occupier's month: it pays for its posture. Scope: a country with the
-# je_te_occupation entry.
+# ---- The occupier's month: it pays for its posture ----
+# Scope: a country with the je_te_occupation entry.
 te_ins_occupier_month = {
 	if = {
 		limit = { te_ins_is_occupier = no }
 		te_ins_end_occupier = yes
 	}
 	else = {
+		te_ins_refresh_occupier = yes
+		te_ins_pay_relief = yes
 		if = {
-			limit = { te_ins_pacifies = yes }
+			limit = { te_ins_infamy_act2 > 0 }
+			change_infamy = te_ins_infamy_act2
+		}
+		if = {
+			limit = { var:te_ins_mp > 0 }
+			te_ins_mp_casualties = yes
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				te_gar_on = yes
+				te_ins_burden_share >= 0.3
+				net_fixed_income > 0
+			}
+			set_variable = te_ins_mp_order
+		}
+		if = {
+			limit = { te_ins_mp_ordered = yes }
+			te_ins_mp_raise = yes
+		}
+	}
+}
+
+# Pacification's money goes to the occupied government, which pays it out as welfare in the
+# states under it (te_ins_relief_modifier). Scope: the occupier, saved as te_ins_o.
+te_ins_pay_relief = {
+	every_country = {
+		limit = {
+			te_ins_occupied_by = { WHO = scope:te_ins_o }
+			te_ins_gdp_by_o > 0
+		}
+		save_scope_as = te_ins_c
+		scope:te_ins_o = {
 			add_treasury = {
-				value = te_ins_pacification_pay
+				value = scope:te_ins_c.te_ins_gdp_by_o
+				multiply = te_ins_relief_monthly
 				multiply = -1
 			}
 		}
-		else_if = {
-			limit = { te_ins_takes_reprisals = yes }
-			change_infamy = te_ins_reprisals_infamy
+		add_treasury = {
+			value = te_ins_gdp_by_o
+			multiply = te_ins_relief_monthly
 		}
-		te_ins_refresh_occupier = yes
 	}
 }
 
 # What the occupation costs it, counted afresh. The one refresh site. Scope: the
-# occupier, from its month, its buttons and the entry's opening.
+# occupier, from its month, the entry's opening, a peace and te_px.12.
 te_ins_refresh_occupier = {
 	save_scope_as = te_ins_o
 	te_ins_drop_occupier_modifiers = yes
-	set_variable = { name = te_ins_burden value = te_ins_burden_now }
-	set_variable = { name = te_ins_go_garrison value = te_ins_burden_if_garrison }
-	set_variable = { name = te_ins_go_pacification value = te_ins_burden_if_pacification }
-	set_variable = { name = te_ins_go_reprisals value = te_ins_burden_if_reprisals }
-	set_variable = { name = te_ins_worst value = 0 }
-	ordered_enemy_in_war = {
+	te_ins_count_holdings = yes
+	remove_variable = te_ins_worst_in
+	set_variable = { name = te_ins_worst value = -1 }
+	every_country = {
 		limit = {
-			var:te_ins_occupier ?= scope:te_ins_o
-			has_variable = te_ins_level
+			te_ins_occupied_by = { WHO = scope:te_ins_o }
 		}
-		order_by = te_ins_level_now
-		max = 1
-		save_scope_as = te_ins_w
-	}
-	if = {
-		limit = { exists = scope:te_ins_w }
-		set_variable = { name = te_ins_worst value = scope:te_ins_w.var:te_ins_level }
-		set_variable = { name = te_ins_worst_in value = scope:te_ins_w }
-	}
-	if = {
-		limit = {
-			# has_variable: a button's tooltip walks this before the write above runs
-			has_variable = te_ins_burden
-			var:te_ins_burden > 0
+		save_scope_as = te_ins_c
+		scope:te_ins_o = {
+			if = {
+				limit = { scope:te_ins_c.te_ins_weight > var:te_ins_worst }
+				set_variable = { name = te_ins_worst value = scope:te_ins_c.te_ins_weight }
+				set_variable = { name = te_ins_worst_in value = scope:te_ins_c }
+			}
 		}
+	}
+	remove_variable = te_ins_worst
+	te_ins_mp_count = yes
+	if = {
+		limit = { te_ins_burden_share > 0 }
 		add_modifier = {
 			name = te_ins_strain_modifier
 			months = 2
-			multiplier = var:te_ins_burden
+			multiplier = te_ins_burden_share
 		}
 	}
 	if = {
-		limit = { te_ins_pacifies = yes }
+		limit = { te_ins_reach_act1 > 0 }
 		add_modifier = {
 			name = te_ins_pacification_modifier
 			months = 2
+			multiplier = te_ins_reach_act1
 		}
 	}
 	te_ins_sync_bar_occupier = yes
 }
+
+# What it holds, country by country and state by state. Scope: the occupier, saved as te_ins_o.
+te_ins_count_holdings = {
+	set_variable = { name = te_ins_n_all value = 0 }
+	set_variable = { name = te_ins_n_act1 value = 0 }
+	set_variable = { name = te_ins_n_act2 value = 0 }
+	set_variable = { name = te_ins_n_harsh value = 0 }
+	set_variable = { name = te_ins_n_neglected value = 0 }
+	set_variable = { name = te_ins_g_all value = 0 }
+	set_variable = { name = te_ins_g_act1 value = 0 }
+	set_variable = { name = te_ins_g_neglected value = 0 }
+	set_variable = { name = te_ins_land value = 0 }
+	set_variable = { name = te_ins_held_level value = 0 }
+	set_variable = { name = te_ins_burden value = 0 }
+	set_variable = { name = te_ins_go_now value = 0 }
+	set_variable = { name = te_ins_go_front value = 0 }
+	set_variable = { name = te_ins_go_pacification value = 0 }
+	set_variable = { name = te_ins_go_reprisals value = 0 }
+	set_variable = { name = te_ins_go_harsh value = 0 }
+	set_variable = { name = te_ins_go_neglected value = 0 }
+	clear_variable_list = te_ins_held_list
+	every_country = {
+		limit = {
+			te_ins_occupied_by = { WHO = scope:te_ins_o }
+		}
+		save_scope_as = te_ins_c
+		scope:te_ins_o = {
+			change_variable = { name = te_ins_land add = scope:te_ins_c.total_population }
+			change_variable = {
+				name = te_ins_burden
+				add = {
+					value = scope:te_ins_c.te_ins_level_now
+					multiply = scope:te_ins_c.te_ins_tie
+				}
+			}
+			change_variable = {
+				name = te_ins_go_now
+				add = {
+					value = scope:te_ins_c.te_ins_a_target_now
+					multiply = scope:te_ins_c.te_ins_tie
+				}
+			}
+			te_ins_add_heading = { POSTURE = front }
+			te_ins_add_heading = { POSTURE = pacification }
+			te_ins_add_heading = { POSTURE = reprisals }
+			te_ins_add_heading = { POSTURE = harsh }
+			te_ins_add_heading = { POSTURE = neglected }
+		}
+		ordered_scope_state = {
+			limit = { var:te_ins_s_by ?= scope:te_ins_o }
+			order_by = te_ins_st_level
+			max = 1000
+			check_range_bounds = no
+			save_scope_as = te_ins_s
+			scope:te_ins_o = { te_ins_count_state = yes }
+		}
+	}
+	if = {
+		limit = { var:te_ins_n_all > 0 }
+		change_variable = { name = te_ins_held_level divide = var:te_ins_n_all }
+	}
+}
+te_ins_add_heading = {
+	change_variable = {
+		name = te_ins_go_$POSTURE$
+		add = {
+			value = scope:te_ins_c.var:te_ins_a_if_$POSTURE$
+			multiply = scope:te_ins_c.te_ins_tie
+		}
+	}
+}
+# Scope: the occupier; scope:te_ins_s, a state it holds.
+te_ins_count_state = {
+	change_variable = { name = te_ins_n_all add = scope:te_ins_s.state_population }
+	change_variable = { name = te_ins_g_all add = scope:te_ins_s.gdp }
+	change_variable = {
+		name = te_ins_held_level
+		add = {
+			value = scope:te_ins_s.te_ins_st_level
+			multiply = scope:te_ins_s.state_population
+		}
+	}
+	if = {
+		limit = { scope:te_ins_s = { te_ins_st_act = 1 } }
+		change_variable = { name = te_ins_n_act1 add = scope:te_ins_s.state_population }
+		change_variable = { name = te_ins_g_act1 add = scope:te_ins_s.gdp }
+	}
+	else_if = {
+		limit = { scope:te_ins_s = { te_ins_st_act = 2 } }
+		change_variable = { name = te_ins_n_act2 add = scope:te_ins_s.state_population }
+	}
+	if = {
+		limit = { scope:te_ins_s = { te_ins_provoked = yes } }
+		change_variable = { name = te_ins_n_harsh add = scope:te_ins_s.state_population }
+	}
+	if = {
+		limit = { scope:te_ins_s = { te_ins_st_poor_share >= te_ins_neglected_from } }
+		change_variable = { name = te_ins_n_neglected add = scope:te_ins_s.state_population }
+		change_variable = { name = te_ins_g_neglected add = scope:te_ins_s.gdp }
+	}
+	if = {
+		limit = {
+			trigger_if = {
+				limit = { has_variable_list = te_ins_held_list }
+				# te_ins_list_most. any_in_list's count: variable_list_size doesn't load.
+				NOT = {
+					any_in_list = {
+						variable = te_ins_held_list
+						count >= 12
+						exists = this
+					}
+				}
+			}
+		}
+		add_to_variable_list = { name = te_ins_held_list target = scope:te_ins_s }
+	}
+}
 te_ins_sync_bar_occupier = {
 	save_scope_as = te_ins_o
 	je:je_te_occupation ?= {
-		set_bar_progress = { name = te_ins_occupation_bar value = scope:te_ins_o.te_ins_worst_level }
+		set_bar_progress = { name = te_ins_occupation_bar value = scope:te_ins_o.te_ins_w_level }
 	}
 }
 
@@ -228,69 +781,266 @@ te_ins_drop_occupier_modifiers = {
 	}
 }
 
-# Its posture stays for the next war. Scope: the occupier; safe to run twice.
+# Its posture and its order for military police stay for the next war. Scope: the occupier; safe
+# to run twice.
 te_ins_end_occupier = {
 	te_ins_drop_occupier_modifiers = yes
 	remove_variable = te_ins_posture_lock
-	remove_variable = te_ins_burden
-	remove_variable = te_ins_worst
 	remove_variable = te_ins_worst_in
-	remove_variable = te_ins_go_garrison
+	remove_variable = te_ins_mp
+	remove_variable = te_ins_n_all
+	remove_variable = te_ins_n_act1
+	remove_variable = te_ins_n_act2
+	remove_variable = te_ins_n_harsh
+	remove_variable = te_ins_n_neglected
+	remove_variable = te_ins_g_all
+	remove_variable = te_ins_g_act1
+	remove_variable = te_ins_g_neglected
+	remove_variable = te_ins_land
+	remove_variable = te_ins_held_level
+	remove_variable = te_ins_burden
+	remove_variable = te_ins_go_now
+	remove_variable = te_ins_go_front
 	remove_variable = te_ins_go_pacification
 	remove_variable = te_ins_go_reprisals
+	remove_variable = te_ins_go_harsh
+	remove_variable = te_ins_go_neglected
+	clear_variable_list = te_ins_held_list
 }
 
-# A posture chosen. $POSTURE$ is 0, 1 or 2. Choosing the one its law already sets changes
-# nothing now, so it starts no wait. Scope: the occupier.
+# ---- Military police (docs/systems/mod_systems/garrisons.md) ----
+# Soldiers our own garrisons can spare. Scope: the occupier, from its refresh.
+te_ins_mp_count = {
+	set_variable = { name = te_ins_mp value = 0 }
+	if = {
+		limit = {
+			te_gar_on = yes
+			te_ins_mp_needed > 0
+		}
+		set_variable = {
+			name = te_ins_mp
+			value = {
+				value = te_ins_mp_spare
+				divide = te_ins_mp_needed
+				max = 1
+			}
+		}
+	}
+}
+# The dead, in hundreds, by where they came from. Scope: the occupier, saved as te_ins_o.
+te_ins_mp_casualties = {
+	every_scope_state = {
+		limit = {
+			has_building = building_garrison
+			te_ins_mp_here > 0
+		}
+		if = {
+			limit = { NOT = { has_variable = te_ins_mp_owed } }
+			set_variable = { name = te_ins_mp_owed value = 0 }
+		}
+		change_variable = { name = te_ins_mp_owed add = te_ins_mp_dead_here }
+		if = {
+			limit = { var:te_ins_mp_owed >= 100 }
+			set_local_variable = {
+				name = te_ins_hundreds
+				value = {
+					value = var:te_ins_mp_owed
+					divide = 100
+					floor = yes
+				}
+			}
+			change_variable = {
+				name = te_ins_mp_owed
+				subtract = {
+					value = local_var:te_ins_hundreds
+					multiply = 100
+				}
+			}
+			while = {
+				count = local_var:te_ins_hundreds
+				kill_population_in_state = { value = 100 pop_type = soldiers }
+			}
+			te_ins_note_war_dead = yes
+		}
+	}
+}
+# War dead, not known kills, so the census takes them from the ages that serve (as
+# te_aw_kill_crews_here does). Scope: state; local_var:te_ins_hundreds.
+te_ins_note_war_dead = {
+	if = {
+		limit = {
+			te_demog_cohorts_run = yes
+			te_demog_has_census = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_dg_war_in } }
+			set_variable = { name = te_dg_war_in value = 0 }
+		}
+		change_variable = {
+			name = te_dg_war_in
+			add = {
+				value = local_var:te_ins_hundreds
+				multiply = 100
+			}
+		}
+	}
+}
+# The order: garrisons in quiet states of ours, the largest first, until there are enough.
+# Scope: the occupier.
+te_ins_mp_raise = {
+	set_variable = {
+		name = te_ins_mp_left
+		value = {
+			value = te_ins_mp_needed
+			subtract = te_ins_mp_spare
+			divide = te_gar_per_level
+			ceiling = yes
+			min = 0
+		}
+	}
+	ordered_scope_state = {
+		limit = {
+			te_ins_occupied_here = no
+			te_ins_mp_can_raise = yes
+		}
+		order_by = state_population
+		max = 10
+		check_range_bounds = no
+		save_scope_as = te_ins_s
+		if = {
+			limit = { scope:te_ins_o = { var:te_ins_mp_left > 0 } }
+			scope:te_ins_o = {
+				set_variable = te_ins_mp_raised
+				change_variable = { name = te_ins_mp_left subtract = scope:te_ins_s.te_ins_mp_adds }
+				add_treasury = {
+					value = scope:te_ins_s.te_ins_mp_adds_price
+					multiply = -1
+				}
+			}
+			set_variable = te_ins_mp_built
+			set_variable = { name = te_gar_set_to value = te_gar_levels }
+			change_variable = { name = te_gar_set_to add = te_ins_mp_adds }
+			te_gar_set_levels = yes
+			remove_variable = te_gar_set_to
+		}
+	}
+	remove_variable = te_ins_mp_left
+}
+# After the war they guard what we took until it has garrisons of its own, and then go home; at
+# once if the order is withdrawn. Scope: a country with te_ins_mp_raised.
+te_ins_mp_after = {
+	if = {
+		limit = {
+			OR = {
+				te_ins_mp_ordered = no
+				AND = {
+					te_ins_is_occupier = no
+					te_ins_mp_missing <= 0
+				}
+			}
+		}
+		every_scope_state = {
+			limit = { has_variable = te_ins_mp_built }
+			if = {
+				limit = {
+					has_building = building_garrison
+					te_gar_counted = no
+				}
+				remove_building = building_garrison
+			}
+			remove_variable = te_ins_mp_built
+			remove_variable = te_ins_mp_owed
+		}
+		remove_variable = te_ins_mp_raised
+		remove_variable = te_gar_lent
+	}
+	else_if = {
+		limit = { te_ins_is_occupier = no }
+		set_variable = { name = te_gar_lent value = te_ins_mp_lent_now days = 45 }
+	}
+}
+
+# ---- The postures' buttons ----
+# A posture chosen. $POSTURE$ is 0 to 4. Choosing the one its law already sets changes nothing
+# now, so it starts no wait. te_px.12 counts afresh, so that the button's tooltip doesn't walk
+# it. Scope: the occupier.
 te_ins_take_posture = {
 	if = {
 		limit = { NOT = { te_ins_posture_now = $POSTURE$ } }
 		set_variable = { name = te_ins_posture_lock days = te_ins_posture_days }
 	}
 	set_variable = { name = te_ins_posture value = $POSTURE$ }
-	te_ins_refresh_occupier = yes
+	trigger_event = { id = te_px.12 }
 }
 
-# A button's tooltip: where $NAME$ would take Resistance, then what it would change against the
-# posture in force, whichever that is. Scope: the occupier.
+# A button's tooltip: what $NAME$ does, where it would take Resistance, and what it would change
+# against the posture in force, whichever that is. Scope: the occupier.
 te_ins_posture_tooltip = {
 	custom_tooltip = te_ins_$NAME$_button_tt
 	if = {
 		limit = { te_ins_posture_now = $POSTURE$ }
-		custom_tooltip = te_ins_$NAME$_now_tt
+		custom_tooltip = te_ins_posture_present_tt
+		custom_tooltip = te_ins_$NAME$_costs_tt
 		if = {
 			limit = { NOT = { has_variable = te_ins_posture } }
 			custom_tooltip = te_ins_posture_keep_tt
 		}
 	}
 	else = {
-		if = {
-			limit = { te_ins_posture_now = 0 }
-			custom_tooltip = te_ins_vs_garrison_tt
-		}
-		else_if = {
-			limit = { te_ins_posture_now = 1 }
-			custom_tooltip = te_ins_vs_pacification_tt
-		}
-		else = {
-			custom_tooltip = te_ins_vs_reprisals_tt
-		}
+		te_ins_versus_tooltip = yes
 		custom_tooltip = te_ins_$NAME$_change_tt
-		if = {
-			limit = { te_ins_posture_now = 1 }
-			custom_tooltip = te_ins_vs_pacification_saves_tt
-		}
-		else_if = {
-			limit = { te_ins_posture_now = 2 }
-			custom_tooltip = te_ins_vs_reprisals_saves_tt
-		}
+		custom_tooltip = te_ins_$NAME$_costs_tt
+		te_ins_saves_tooltip = yes
 		custom_tooltip = te_ins_posture_wait_tt
 	}
 }
+te_ins_versus_tooltip = {
+	if = {
+		limit = { te_ins_posture_now = 0 }
+		custom_tooltip = te_ins_vs_front_tt
+	}
+	else_if = {
+		limit = { te_ins_posture_now = 1 }
+		custom_tooltip = te_ins_vs_pacification_tt
+	}
+	else_if = {
+		limit = { te_ins_posture_now = 2 }
+		custom_tooltip = te_ins_vs_reprisals_tt
+	}
+	else_if = {
+		limit = { te_ins_posture_now = 3 }
+		custom_tooltip = te_ins_vs_harsh_tt
+	}
+	else = {
+		custom_tooltip = te_ins_vs_neglected_tt
+	}
+}
+# What leaving the present posture saves.
+te_ins_saves_tooltip = {
+	if = {
+		limit = {
+			OR = {
+				te_ins_posture_now = 1
+				te_ins_posture_now = 4
+			}
+		}
+		custom_tooltip = te_ins_saves_relief_tt
+	}
+	else_if = {
+		limit = {
+			OR = {
+				te_ins_posture_now = 2
+				te_ins_posture_now = 3
+			}
+		}
+		custom_tooltip = te_ins_saves_infamy_tt
+	}
+}
 
-# The day after a peace (te_px.11), rather than the next month: what the war cost ends with
-# it, and states that changed hands turn bitter. The entries end at the engine's next look at
-# them, every four days. Scope: a country whose war has ended.
+# ---- The peace ----
+# The day after (te_px.11), rather than the next month: what the war cost ends with it, and
+# states that changed hands turn bitter. The entries end at the engine's next look at them, every
+# four days. Scope: a country whose war has ended.
 te_ins_peace = {
 	if = {
 		limit = {
@@ -317,7 +1067,7 @@ te_ins_peace = {
 	}
 }
 
-# Marked states a former enemy now owns carry Bitter Peace, once. Scope: a country
+# Marked states a former enemy now owns remember how they were taken, once. Scope: a country
 # holding te_ins_watch. While the war lasts the states are still their owner's, so
 # nothing matches before the peace.
 te_ins_watch_month = {
@@ -327,19 +1077,33 @@ te_ins_watch_month = {
 			has_variable = te_ins_mark
 			NOT = { var:te_ins_mark_of ?= scope:te_ins_watcher }
 		}
+		te_ins_drop_state_modifiers = yes
 		if = {
 			limit = { te_proxy_war_on = yes }
+			set_variable = { name = te_ins_taken value = var:te_ins_mark }
 			if = {
-				limit = { has_modifier = te_ins_bitter_peace_modifier }
-				remove_modifier = te_ins_bitter_peace_modifier
+				limit = { te_ins_st_taken >= te_ins_bitter_from }
+				if = {
+					limit = { has_modifier = te_ins_bitter_peace_modifier }
+					remove_modifier = te_ins_bitter_peace_modifier
+				}
+				add_modifier = {
+					name = te_ins_bitter_peace_modifier
+					multiplier = te_ins_mark_share
+					days = te_ins_bitter_days
+					is_decaying = yes
+				}
 			}
-			add_modifier = {
-				name = te_ins_bitter_peace_modifier
-				multiplier = te_ins_mark_share
-				days = te_ins_bitter_days
-				is_decaying = yes
+			if = {
+				limit = { te_ins_st_taken >= te_ins_rises_from }
+				set_variable = { name = te_ins_rise days = te_ins_rise_days }
 			}
+			debug_log = "TE_INS taken state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] resistance=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_taken')|0] rifles=[THIS.GetState.MakeScope.ScriptValue('te_ins_st_rifles')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
+		remove_variable = te_ins_s
+		remove_variable = te_ins_s_by
+		remove_variable = te_ins_s_act
+		remove_variable = te_ins_s_floor
 		remove_variable = te_ins_mark
 		remove_variable = te_ins_mark_of
 	}

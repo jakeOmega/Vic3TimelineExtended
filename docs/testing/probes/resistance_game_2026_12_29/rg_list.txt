@@ -1,0 +1,127 @@
+# What Resistance has written, country by country. The figures it needs last a day.
+every_country = {
+	limit = {
+		OR = {
+			has_variable = te_ins_level
+			has_variable = te_ins_posture
+			has_variable = te_ins_burden
+			has_variable = te_ins_mp
+		}
+	}
+	set_variable = { name = te_qa_rg_occ value = enemy_occupation days = 1 }
+	set_variable = { name = te_qa_rg_fixed value = fixed_expenses days = 1 }
+	set_variable = { name = te_qa_rg_infamy value = infamy days = 1 }
+	debug_log = "TE_QA_RG country [THIS.GetCountry.GetNameNoFormatting] occupied=[THIS.GetCountry.MakeScope.Var('te_qa_rg_occ').GetValue|2] fixed_expenses=[THIS.GetCountry.MakeScope.Var('te_qa_rg_fixed').GetValue|0] infamy=[THIS.GetCountry.MakeScope.Var('te_qa_rg_infamy').GetValue|2]"
+	if = {
+		limit = { has_variable = te_ins_level }
+		debug_log = "TE_QA_RG   side=occupied level=[THIS.GetCountry.MakeScope.Var('te_ins_level').GetValue|2] held=[THIS.GetCountry.MakeScope.Var('te_ins_held').GetValue|2] target=[THIS.GetCountry.MakeScope.Var('te_ins_a_target').GetValue|2] land=[THIS.GetCountry.MakeScope.Var('te_ins_a_land').GetValue|2] people=[THIS.GetCountry.MakeScope.Var('te_ins_a_people').GetValue|2] army=[THIS.GetCountry.MakeScope.Var('te_ins_a_army').GetValue|2] arms=[THIS.GetCountry.MakeScope.Var('te_ins_a_arms').GetValue|2] decree=[THIS.GetCountry.MakeScope.Var('te_ins_a_decree').GetValue|2] posture=[THIS.GetCountry.MakeScope.Var('te_ins_a_posture').GetValue|2]"
+	}
+	if = {
+		limit = { has_variable = te_ins_posture }
+		debug_log = "TE_QA_RG   side=occupier posture=[THIS.GetCountry.MakeScope.Var('te_ins_posture').GetValue|0]"
+	}
+	if = {
+		limit = { has_variable = te_ins_burden }
+		debug_log = "TE_QA_RG   side=occupier burden=[THIS.GetCountry.MakeScope.Var('te_ins_burden').GetValue|2]"
+	}
+	if = {
+		limit = { has_variable = te_ins_mp }
+		debug_log = "TE_QA_RG   side=occupier military_police=[THIS.GetCountry.MakeScope.Var('te_ins_mp').GetValue|2]"
+	}
+	if = {
+		limit = { has_journal_entry = je_te_resistance }
+		debug_log = "TE_QA_RG   entry Resistance to Occupation, occupied side, is open"
+	}
+	if = {
+		limit = { has_journal_entry = je_te_occupation }
+		debug_log = "TE_QA_RG   entry, occupier's side, is open"
+	}
+	every_scope_state = {
+		limit = {
+			OR = {
+				has_variable = te_ins_s
+				has_variable = te_ins_s_arms
+				has_variable = te_ins_taken
+				has_variable = te_ins_rifles
+				has_variable = te_ins_mark
+				has_modifier = te_ins_relief_modifier
+				has_modifier = te_ins_bitter_peace_modifier
+				has_decree = decree_te_arm_guerrillas
+			}
+		}
+		set_variable = {
+			name = te_qa_rg_sol
+			value = {
+				value = 0
+				every_scope_pop = {
+					add = {
+						value = standard_of_living
+						multiply = total_size
+					}
+				}
+				divide = {
+					value = state_population
+					min = 1
+				}
+			}
+			days = 1
+		}
+		set_variable = {
+			name = te_qa_rg_w
+			value = {
+				value = modifier:state_welfare_payments_add
+			}
+			days = 1
+		}
+		debug_log = "TE_QA_RG   state [THIS.GetState.GetName] sol=[THIS.GetState.MakeScope.Var('te_qa_rg_sol').GetValue|2] welfare=[THIS.GetState.MakeScope.Var('te_qa_rg_w').GetValue|2]"
+		if = {
+			limit = { has_variable = te_ins_s }
+			debug_log = "TE_QA_RG     te_ins_s=[THIS.GetState.MakeScope.Var('te_ins_s').GetValue|2]"
+		}
+		if = {
+			limit = { has_variable = te_ins_s_act }
+			debug_log = "TE_QA_RG     te_ins_s_act=[THIS.GetState.MakeScope.Var('te_ins_s_act').GetValue|2]"
+		}
+		if = {
+			limit = { has_variable = te_ins_s_arms }
+			debug_log = "TE_QA_RG     te_ins_s_arms=[THIS.GetState.MakeScope.Var('te_ins_s_arms').GetValue|2]"
+		}
+		if = {
+			limit = { has_variable = te_ins_taken }
+			debug_log = "TE_QA_RG     te_ins_taken=[THIS.GetState.MakeScope.Var('te_ins_taken').GetValue|2]"
+		}
+		if = {
+			limit = { has_variable = te_ins_rifles }
+			debug_log = "TE_QA_RG     te_ins_rifles=[THIS.GetState.MakeScope.Var('te_ins_rifles').GetValue|2]"
+		}
+		if = {
+			limit = { has_variable = te_ins_mark }
+			debug_log = "TE_QA_RG     te_ins_mark=[THIS.GetState.MakeScope.Var('te_ins_mark').GetValue|2]"
+		}
+		if = {
+			limit = { has_variable = te_ins_mp_built }
+			debug_log = "TE_QA_RG     te_ins_mp_built"
+		}
+		if = {
+			limit = { has_modifier = te_ins_relief_modifier }
+			debug_log = "TE_QA_RG     te_ins_relief_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_ins_unrest_modifier }
+			debug_log = "TE_QA_RG     te_ins_unrest_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_ins_bitter_peace_modifier }
+			debug_log = "TE_QA_RG     te_ins_bitter_peace_modifier"
+		}
+		if = {
+			limit = { has_decree = decree_te_arm_guerrillas }
+			debug_log = "TE_QA_RG     arm guerrillas is in force"
+		}
+		if = {
+			limit = { has_building = building_garrison }
+			debug_log = "TE_QA_RG     a garrison stands"
+		}
+	}
+}
+debug_log = "TE_QA_RG list done"

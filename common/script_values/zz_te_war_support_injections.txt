@@ -257,21 +257,21 @@ war_support_from_journal_entries = {
 	}
 
 	# ---- Resistance (te_resistance_effects.txt) ----
-	# The occupier pays for the highest Resistance it faces in this war, flat, so a
-	# small country can tire a large one.
+	# The occupier pays for the country whose Resistance costs it most, in this war, not by its size, so
+	# a small country can tire a large one.
 	if = {
 		limit = {
 			var:te_ins_worst_in ?= { save_temporary_scope_as = te_ins_ws_occupied }
 			has_war_with = scope:te_ins_ws_occupied
 			scope:war = { is_war_participant = scope:te_ins_ws_occupied }
-			te_ins_worst_level > 0
+			te_ins_w_weight > 0
 		}
 		add = {
 			value = te_ins_war_support_cost
 			desc = "WAR_SUPPORT_TE_INS_OCCUPATION"
 		}
 	}
-	# The occupied country, by its Resistance and how much of it is held.
+	# The occupied country, by its Resistance and the share of its people under occupation.
 	if = {
 		limit = {
 			te_ins_level_now > 0

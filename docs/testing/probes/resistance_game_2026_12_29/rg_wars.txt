@@ -1,0 +1,74 @@
+# Three wars for land across a border, begun at once. Each attacker wants the most populous state of the target next to its own.
+c:PRU ?= {
+	save_scope_as = te_qa_rg_a
+	c:DEN ?= {
+		ordered_scope_state = {
+			limit = {
+				any_neighbouring_state = { owner = scope:te_qa_rg_a }
+			}
+			order_by = state_population
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_qa_rg_s
+			debug_log = "TE_QA_RG PRU wants [THIS.GetState.GetName] of DEN"
+		}
+	}
+	if = {
+		limit = { exists = scope:te_qa_rg_s }
+		create_diplomatic_play = {
+			type = dp_conquer_state
+			target_state = scope:te_qa_rg_s
+			war = yes
+		}
+		clear_saved_scope = te_qa_rg_s
+	}
+}
+c:RUS ?= {
+	save_scope_as = te_qa_rg_a
+	c:TUR ?= {
+		ordered_scope_state = {
+			limit = {
+				any_neighbouring_state = { owner = scope:te_qa_rg_a }
+			}
+			order_by = state_population
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_qa_rg_s
+			debug_log = "TE_QA_RG RUS wants [THIS.GetState.GetName] of TUR"
+		}
+	}
+	if = {
+		limit = { exists = scope:te_qa_rg_s }
+		create_diplomatic_play = {
+			type = dp_conquer_state
+			target_state = scope:te_qa_rg_s
+			war = yes
+		}
+		clear_saved_scope = te_qa_rg_s
+	}
+}
+c:FRA ?= {
+	save_scope_as = te_qa_rg_a
+	c:SPA ?= {
+		ordered_scope_state = {
+			limit = {
+				any_neighbouring_state = { owner = scope:te_qa_rg_a }
+			}
+			order_by = state_population
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_qa_rg_s
+			debug_log = "TE_QA_RG FRA wants [THIS.GetState.GetName] of SPA"
+		}
+	}
+	if = {
+		limit = { exists = scope:te_qa_rg_s }
+		create_diplomatic_play = {
+			type = dp_conquer_state
+			target_state = scope:te_qa_rg_s
+			war = yes
+		}
+		clear_saved_scope = te_qa_rg_s
+	}
+}
+debug_log = "TE_QA_RG wars done"
