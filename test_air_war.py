@@ -50,7 +50,7 @@ def _modifier(name):
 
 
 def _text(key):
-    return re.search(rf'^ {re.escape(key)}:0 "(.*)"$', LOC, re.M)[1]
+    return re.search(rf'^ {re.escape(key)}:0 "(.*?)"(?: *#[^"\n]*)?$', LOC, re.M)[1]
 
 
 class TeardownTests(unittest.TestCase):
