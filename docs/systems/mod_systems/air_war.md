@@ -110,18 +110,18 @@ as old as the month.
 The share that gets through is wings sent ÷ (wings sent + defense), with the wings of everyone who bombs the country. It is also the most damage a state can take, halved by
 a Missile Defense System. Bombers fill the best state first (GDP for industry, infrastructure for railways, people for
 cities, each times its reach and what still stands), one wing for each million people and at least one, then go on to the
-next. Wings left over go round again, three times at most. A full raid does 0.3 × the state's limit × reach × technology
-(1, then 1.15, 1.3 and 1.6). Damage runs 0 to 1 for each of the three kinds and is repaired by 10% a month at war, 20% in
-peace. At full damage: manufacturing throughput −100%; infrastructure −40% and railway throughput −50%;
+next. Wings left over go round again, three times at most. A full raid does 0.15 × the state's limit × reach × technology
+(1, then 1.15, 1.3 and 1.6). Damage runs 0 to 1 for each of the three kinds and is repaired by 4% a month at war, 10% in
+peace, so full raids take 8 months to the limit and a quiet month gives little back (owner, 2026-12-29). At full damage: manufacturing throughput −100%; infrastructure −40% and railway throughput −50%;
 standard of living −4 and tax collection −25%. Throughput bonuses add up, so a state whose factories have +100% keeps half
 its output at −100%. The infrastructure cut is statewide, so highways and airports need no penalty of their own.
 
 A raid on industry or railways also does 30% of its damage to the city, down to 5% with Precision-Guided Munitions. A raid
-on cities does 30% of its damage to industry. The damage done to a city kills up to 0.6% of a state's people at 1, halved
+on cities does 30% of its damage to industry. The damage done to a city kills up to 1.2% of a state's people at 1, halved
 by the shelters of `te_aw.1`. The kill effect is only known to take a literal, so `te_aw_kill_people` takes the nearest of
 five steps, and tells Demographics first (`te_demog_note_kills`).
 
-Whatever lands on a city also devastates its state region: 20 points for a whole city's damage (`te_aw_devastate`), so
+Whatever lands on a city also devastates its state region: 30 points for a whole city's damage (`te_aw_devastate`), so
 raids on cities leave 10 to 15% after a heavy year (80% through). Raids on industry and railways add a point or two in
 their first months, which the decay of 1.2 points a month then takes back. The base game's own rules do the rest:
 infrastructure, throughput, construction, mortality and migration, war support, and the slow decay. The whole state region
@@ -143,12 +143,12 @@ have Radar; the first two and the last 10 Military Base levels.
 
 | Sent | Kept home | Defender | Through | Manufacturing, country | Worst state | Wings lost |
 |---|---|---|---|---|---|---|
-| 20 | 20 | 60 million | 44% | −21% | −40% | 17 |
-| 40 | 13 | 60 million | 69% | −55% | −62% | 18 |
-| 20 | none, 10 Military Bases | 7.5 million | 80% | −72% | −72% | 7 |
-| 20 | none, 30 Military Bases | 7.5 million | 57% | −51% | −51% | 12 |
-| 40 | nothing | 60 million | 100% | −87% | −90% | 10 |
-| 100 | nothing | 7.5 million | 100% | −90% | −90% | 24 |
+| 20 | 20 | 60 million | 44% | −19% | −43% | 17 |
+| 40 | 13 | 60 million | 69% | −56% | −66% | 18 |
+| 20 | none, 10 Military Bases | 7.5 million | 80% | −77% | −77% | 7 |
+| 20 | none, 30 Military Bases | 7.5 million | 57% | −55% | −55% | 12 |
+| 40 | nothing | 60 million | 100% | −92% | −96% | 10 |
+| 100 | nothing | 7.5 million | 100% | −96% | −96% | 24 |
 | 1 | 100 | 60 million | 1% | 0% | −0.1% | 6 |
 
 ## Infamy and War Support

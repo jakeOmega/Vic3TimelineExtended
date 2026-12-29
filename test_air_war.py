@@ -31,6 +31,11 @@ def _value(name):
     return float(re.search(rf"^{name} = (-?[\d.]+)\s*$", VALUES, re.M)[1])
 
 
+# What a state keeps of its damage each month, in peace and at war.
+KEEP_PEACE, KEEP_WAR = map(float, re.findall(r"value = ([\d.]+)", re.search(
+    r"^te_aw_keep = \{.*?^\}", VALUES, re.M | re.S)[0]))
+
+
 def _modifier(name):
     return {k: float(v) for k, v in re.findall(r"^\t(\w+) = (-?[\d.]+)$", _block(MODIFIERS, name), re.M)}
 
@@ -252,15 +257,15 @@ class RaidModel(unittest.TestCase):
                     use = min(left, need)
                     left -= use
                     damage[i] += min(through - damage[i], _value("te_aw_hit_full") * through * use / need)
-            damage = [d * 0.9 for d in damage]
+            damage = [d * KEEP_WAR for d in damage]
         full = -_modifier("te_aw_industry_damage_modifier")["building_group_bg_manufacturing_throughput_add"] * 100
         lost = sum(d * p for d, p in zip(damage, pops)) / sum(pops)
         return round(through * 100), round(lost * full), round(max(damage) * full), round(rate * sent * 12)
 
     def test_the_table(self):
-        for args, row in (((20, 20, 10, self.BIG), (44, 21, 40, 17)), ((40, 13, 10, self.BIG), (69, 55, 62, 18)),
-                          ((20, 0, 10, self.SMALL), (80, 72, 72, 7)), ((20, 0, 30, self.SMALL), (57, 51, 51, 12)),
-                          ((40, 0, 0, self.BIG), (100, 87, 90, 10)), ((100, 0, 0, self.SMALL), (100, 90, 90, 24)),
+        for args, row in (((20, 20, 10, self.BIG), (44, 19, 43, 17)), ((40, 13, 10, self.BIG), (69, 56, 66, 18)),
+                          ((20, 0, 10, self.SMALL), (80, 77, 77, 7)), ((20, 0, 30, self.SMALL), (57, 55, 55, 12)),
+                          ((40, 0, 0, self.BIG), (100, 92, 96, 10)), ((100, 0, 0, self.SMALL), (100, 96, 96, 24)),
                           ((1, 100, 10, self.BIG), (1, 0, 0, 6))):
             with self.subTest(args=args[:3]):
                 self.assertEqual(self.year(*args), row)
@@ -273,9 +278,9 @@ class DevastationTests(unittest.TestCase):
         damage = city = devastation = 0.0
         for _ in range(12):
             done = min(through - damage, _value("te_aw_hit_full") * through)
-            damage = (damage + done) * 0.9
+            damage = (damage + done) * KEEP_WAR
             on_city = min(through - city, done * of_raid)
-            city = (city + on_city) * 0.9
+            city = (city + on_city) * KEEP_WAR
             devastation = max(0, devastation + on_city * _value("te_aw_devastation_full")
                               - 1.2 * (1 + 3 * devastation / 100))
         return devastation
@@ -309,6 +314,21 @@ class ThisWarTests(unittest.TestCase):
                     self.assertIn(f'"{key}"', PANEL)
                     for value in re.findall(r"ScriptValue\('(\w+)'\)", _text(key)):
                         self.assertIn(f"\n{value} = {{", VALUES)
+
+
+class PaceTests(unittest.TestCase):
+    def test_damage_builds_over_months_and_a_quiet_one_gives_little_back(self):
+        damage, months = 0.0, 0
+        while damage < 0.85:
+            damage = min(0.85, damage * KEEP_WAR + _value("te_aw_hit_full") * 0.85)
+            months += 1
+        self.assertEqual(months, 8)
+        self.assertGreaterEqual(0.85 * KEEP_WAR, 0.81)
+
+    def test_the_texts_say_what_a_state_repairs(self):
+        self.assertIn(f"repairs {1 - KEEP_WAR:.0%} of its damage a month at war, and {1 - KEEP_PEACE:.0%} in peace",
+                      _text("te_aw_row_hurt_tt"))
+        self.assertIn(f"repairs {1 - KEEP_WAR:.0%} of its damage a month at war", _text("te_aw_row_raid_tt"))
 
 
 class SeveralWarsTests(unittest.TestCase):

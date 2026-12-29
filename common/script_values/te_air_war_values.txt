@@ -406,7 +406,9 @@ te_aw_cap = {
 		multiply = te_aw_battery_mult
 	}
 }
-te_aw_hit_full = 0.3
+# Slow to build and slow to heal (owner, 2026-12-29): about 8 months of full raids to the
+# most a state can take, and a month without a raid gives little back.
+te_aw_hit_full = 0.15
 # One full raid.
 te_aw_hit_size = {
 	value = te_aw_hit_full
@@ -454,20 +456,20 @@ te_aw_next_room_3 = {
 	value = te_aw_room_3
 	subtract = te_aw_next_done
 }
-# The share of the state's people a hit on its cities kills: 0.6% at 1.
-te_aw_deaths_full = 0.006
+# The share of the state's people a hit on its cities kills: 1.2% at 1.
+te_aw_deaths_full = 0.012
 te_aw_shelter_mult = 0.5
 
 # ---- After the raids. SCOPE: state ----
 # What is left each month, at war and in peace.
 te_aw_keep = {
-	value = 0.8
+	value = 0.9
 	if = {
 		limit = {
 			exists = owner
 			owner = { is_at_war = yes }
 		}
-		value = 0.9
+		value = 0.96
 	}
 }
 te_aw_floor = 0.02
@@ -1473,9 +1475,9 @@ te_aw_crew_weight = {
 }
 
 # ---- Devastation ----
-# What a hit adds, in percentage points: 20 for a whole city's damage. A year of heavy
+# What a hit adds, in percentage points: 30 for a whole city's damage. A year of heavy
 # raids on cities leaves a state at 10 to 15% (test_air_war.py).
-te_aw_devastation_full = 20
+te_aw_devastation_full = 30
 te_aw_devastation_done = {
 	value = local_var:te_aw_hc
 	multiply = te_aw_devastation_full
