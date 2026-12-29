@@ -173,6 +173,17 @@ te_aw_ai_needs_wings = {
 	}
 }
 
+# Scope: state. An AI country may order an Air Base here: the building's own rule, copied,
+# since start_building_construction may not ask it.
+te_aw_base_site = {
+	is_incorporated = yes
+	owner = { save_temporary_scope_as = te_aw_base_owner }
+	NOT = {
+		controller ?= { has_war_with = scope:te_aw_base_owner }
+	}
+	NOT = { has_variable = has_demilitarized_zone }
+}
+
 # Scope: country. A player builds Air Bases freely; an AI government only as many
 # as its army and its budget call for.
 te_aw_may_build_base = {

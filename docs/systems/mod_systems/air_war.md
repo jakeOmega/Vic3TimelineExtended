@@ -160,8 +160,11 @@ losing or bombed itself. Railways once the war is two years old. Otherwise indus
 under Total War, 35% when short of half a year's raids in gold, and 65% otherwise.
 
 It wants a wing for every ten battalions in peace and every four at war with an enemy in reach of either side, out of
-default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). It puts them first in
-states next to an enemy or across a sea from one, and in peace next to a rival (the building's `ai_value`). In peace it goes back
+default and while they cost no more than a tenth of its military spending (`te_aw_may_build_base`). The engine's builder
+passes over most government buildings, so an AI country orders its bases itself: one level a month with two waiting at
+most, or two a month with four waiting at war with an enemy in reach (`te_aw_ai_order_bases`, 2026-12-29). It puts them first in
+states next to an enemy or across a sea from one, and in peace next to a rival (`te_aw_base_ai_value`), spread out and
+where there are people to staff them (`te_aw_base_site_rank`). In peace it goes back
 to 35% bombers, and takes Multirole once it has jets and can pay (`te_aw_ai_peace`).
 
 ## The Panel

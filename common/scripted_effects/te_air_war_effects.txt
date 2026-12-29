@@ -466,6 +466,69 @@ te_aw_buy = {
 	}
 }
 
+# An AI country's Air Bases, ordered here as government construction: the engine's builder
+# passes over most government buildings whatever their ai_value (scripting_best_practices.md,
+# "AI and Cost-Only Buildings"), which left the AI with no wings and no air defense (owner,
+# 2026-12-29). One level a month, two at war with an enemy in reach. Scope: an AI country.
+te_aw_ai_order_bases = {
+	te_aw_ai_order_base = yes
+	if = {
+		limit = { te_aw_ai_needs_wings = yes }
+		te_aw_ai_order_base = yes
+	}
+	te_aw_check_ai_bases = yes
+}
+te_aw_ai_order_base = {
+	if = {
+		limit = {
+			te_aw_may_build_base = yes
+			te_aw_ai_waiting < te_aw_ai_waiting_max
+			any_scope_state = { te_aw_base_site = yes }
+		}
+		ordered_scope_state = {
+			limit = { te_aw_base_site = yes }
+			order_by = te_aw_base_site_rank
+			position = 0
+			check_range_bounds = no
+			start_building_construction = building_air_base
+		}
+		set_variable = te_aw_ordered
+		if = {
+			limit = { NOT = { has_global_variable = te_aw_order_first } }
+			set_global_variable = te_aw_order_first
+			set_global_variable = { name = te_aw_order_wait value = 1 days = 1095 }
+		}
+	}
+}
+
+# TE_SELF_CHECK aw_ai_bases, once a game: three years after the first order, half the AI
+# countries that ordered a base have one (docs/testing/air-war-playtest.md).
+te_aw_check_ai_bases = {
+	if = {
+		limit = {
+			has_global_variable = te_aw_order_first
+			NOT = { has_global_variable = te_aw_order_wait }
+			NOT = { has_global_variable = te_aw_order_checked }
+			te_aw_ai_ordered_n >= 3
+		}
+		set_global_variable = te_aw_order_checked
+		set_local_variable = {
+			name = te_aw_half
+			value = {
+				value = te_aw_ai_ordered_n
+				divide = 2
+			}
+		}
+		if = {
+			limit = { te_aw_ai_built_n >= local_var:te_aw_half }
+			debug_log = "TE_SELF_CHECK OK aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN aw_ai_bases: ordered [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_ordered_n')|0] built [THIS.GetCountry.MakeScope.ScriptValue('te_aw_ai_built_n')|0]"
+		}
+	}
+}
+
 # TE_SELF_CHECK aw_base_goods, once a game: a month after a base was told what to
 # buy, it reads the figure (docs/testing/air-war-playtest.md). A country whose
 # figure is near 0 proves nothing.
@@ -1838,6 +1901,7 @@ te_aw_end = {
 	remove_variable = te_aw_share
 	remove_variable = te_aw_retrain_m
 	remove_variable = te_aw_score
+	remove_variable = te_aw_ordered
 	te_aw_clear_panel_lists = yes
 	remove_variable = te_aw_p_levels
 	remove_variable = te_aw_p_supply

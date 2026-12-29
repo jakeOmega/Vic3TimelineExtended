@@ -36,37 +36,10 @@ building_air_base = {
 		always = no
 	}
 
+	# The engine's builder passes over most of what ai_value asks for, so an AI country also
+	# orders its bases itself (te_aw_ai_order_bases).
 	ai_value = {
-		value = 1000
-		if = {
-			limit = {
-				owner ?= { is_at_war = yes }
-			}
-			add = 2000
-		}
-		# Bombers fly from the base's state (te_aw_mark_bases), so one near a rival, or near the enemy in a war, reaches more.
-		if = {
-			limit = {
-				owner ?= {
-					is_at_war = yes
-					save_temporary_scope_as = te_aw_builder
-				}
-				OR = {
-					any_neighbouring_state = { owner ?= { has_war_with = scope:te_aw_builder } }  # REVIEWED 2026-12-28: a state's neighbors
-					any_sea_node_adjacent_state = { owner ?= { has_war_with = scope:te_aw_builder } }  # REVIEWED 2026-12-28: the states on its Sea Node
-				}
-			}
-			add = 3000
-		}
-		else_if = {
-			limit = {
-				owner ?= { save_temporary_scope_as = te_aw_builder }
-				any_neighbouring_state = {  # REVIEWED 2026-12-28: a state's neighbors
-					owner ?= { has_diplomatic_pact = { who = scope:te_aw_builder type = rivalry } }
-				}
-			}
-			add = 1000
-		}
+		value = te_aw_base_ai_value
 	}
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_military.dds"

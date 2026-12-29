@@ -1290,6 +1290,85 @@ te_aw_ai_budget = {
 	value = military_expenses
 	divide = 10
 }
+# The levels it may have waiting to be built: two, or four at war with an enemy in reach.
+te_aw_ai_waiting_max = {
+	value = 2
+	if = {
+		limit = { te_aw_ai_needs_wings = yes }
+		value = 4
+	}
+}
+te_aw_ai_waiting = {
+	value = te_aw_levels_queued
+	subtract = te_aw_levels
+}
+# SCOPE: state. What a base there is worth to an AI country: the building's ai_value.
+te_aw_base_ai_value = {
+	value = 1000
+	if = {
+		limit = {
+			owner ?= { is_at_war = yes }
+		}
+		add = 2000
+	}
+	# Bombers fly from the base's state (te_aw_mark_bases), so one near a rival, or near the enemy in a war, reaches more.
+	if = {
+		limit = {
+			owner ?= {
+				is_at_war = yes
+				save_temporary_scope_as = te_aw_builder
+			}
+			OR = {
+				any_neighbouring_state = { owner ?= { has_war_with = scope:te_aw_builder } }  # REVIEWED 2026-12-28: a state's neighbors
+				any_sea_node_adjacent_state = { owner ?= { has_war_with = scope:te_aw_builder } }  # REVIEWED 2026-12-28: the states on its Sea Node
+			}
+		}
+		add = 3000
+	}
+	else_if = {
+		limit = {
+			owner ?= { save_temporary_scope_as = te_aw_builder }
+			any_neighbouring_state = {  # REVIEWED 2026-12-28: a state's neighbors
+				owner ?= { has_diplomatic_pact = { who = scope:te_aw_builder type = rivalry } }
+			}
+		}
+		add = 1000
+	}
+}
+# Where it orders the next one: there, but spread out, and where there are people to staff it.
+te_aw_base_site_rank = {
+	value = te_aw_base_ai_value
+	add = {
+		value = state_population
+		divide = 50000
+		max = 300
+	}
+	if = {
+		limit = { exists = b:building_air_base }
+		subtract = {
+			value = b:building_air_base.level_after_queued_constructions
+			multiply = 200
+		}
+	}
+}
+# TE_SELF_CHECK aw_ai_bases. SCOPE: any.
+te_aw_ai_ordered_n = {
+	value = 0
+	every_country = {
+		limit = { has_variable = te_aw_ordered }
+		add = 1
+	}
+}
+te_aw_ai_built_n = {
+	value = 0
+	every_country = {
+		limit = {
+			has_variable = te_aw_ordered
+			te_aw_levels >= 1
+		}
+		add = 1
+	}
+}
 
 # The entry's map. SCOPE: state
 te_aw_ind_shown = {

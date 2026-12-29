@@ -128,6 +128,16 @@ class AirBaseTests(unittest.TestCase):
         self.assertIn("te_aw_may_build_base = yes", body)
         self.assertRegex(body, r"can_build_private = \{\s*always = no\s*\}")
 
+    def test_ai_countries_order_their_own(self):
+        """The engine's builder leaves government buildings alone, so the AI had no air defense (owner, 2026-12-29)."""
+        pulse = _block(_read("common/on_actions/te_air_war_on_actions.txt"), "te_aw_monthly_country")
+        self.assertIn("te_aw_ai_order_bases = yes", pulse)
+        # Outside te_aw_runs, which asks for a base or an enemy that bombs.
+        self.assertLess(pulse.index("te_aw_ai_order_bases"), pulse.index("te_aw_runs"))
+        order = _block(EFFECTS, "te_aw_ai_order_base")
+        self.assertIn("te_aw_may_build_base = yes", order)
+        self.assertIn("start_building_construction = building_air_base", order)
+
     def test_the_dead_are_those_who_fly(self):
         """The ground crew, machinists and engineers, survive a lost wing."""
         kill = _block(EFFECTS, "te_aw_kill_crews_here")

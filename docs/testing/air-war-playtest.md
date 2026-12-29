@@ -10,6 +10,7 @@ Logged once a game to `debug.log`.
 | Self-check | When it logs | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
 | `aw_base_goods` | a month after a country with new bases was told what they buy | an Air Base carries the extra aeroplanes of forming wings | the building doesn't read a script-added `goods_input_aeroplanes_mult` | bill wings by `add_treasury` from `te_aw_cost_week`, and drop the `te_aw_buys_*` modifiers |
+| `aw_ai_bases` | three years after an AI country first ordered an Air Base | half the AI countries that ordered one have one | the engine drops or never builds what script orders | give the levels with `create_building` and charge the treasury |
 
 ## To look at
 
