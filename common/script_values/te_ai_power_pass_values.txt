@@ -358,7 +358,8 @@ TE_AI_POWER_COHORT = 40
 # Read once this many of the cohort are decided: a batch whose state passes to a country that does not follow it (a
 # player, or one without Electrical Generation) would otherwise hold the verdict for good.
 TE_AI_POWER_COHORT_READ = 36
-TE_AI_POWER_CHECK_JUDGED = 20
+# The lights self-check's cohort is at least this many switches (te_ai_power_lights_selfcheck).
+TE_AI_POWER_LIT_COHORT = 20
 
 # The pass's global counters (te_ai_power_count), 0 while unset, for the self-checks and their lines.
 te_ai_power_batches_g = {
@@ -445,18 +446,25 @@ te_ai_power_cohort_lost_g = {
 		value = global_var:te_ai_power_g_cohort_lost
 	}
 }
-te_ai_power_judged_g = {
+te_ai_power_lit_cohort_g = {
 	value = 0
 	if = {
-		limit = { has_global_variable = te_ai_power_g_judged }
-		value = global_var:te_ai_power_g_judged
+		limit = { has_global_variable = te_ai_power_g_lit_cohort }
+		value = global_var:te_ai_power_g_lit_cohort
 	}
 }
-te_ai_power_early_reverts_g = {
+te_ai_power_lit_judged_g = {
 	value = 0
 	if = {
-		limit = { has_global_variable = te_ai_power_g_early_reverts }
-		value = global_var:te_ai_power_g_early_reverts
+		limit = { has_global_variable = te_ai_power_g_lit_judged }
+		value = global_var:te_ai_power_g_lit_judged
+	}
+}
+te_ai_power_lit_undone_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_lit_undone }
+		value = global_var:te_ai_power_g_lit_undone
 	}
 }
 te_ai_power_stations_g = {
@@ -475,19 +483,19 @@ te_ai_power_lost_share = {
 		min = 1
 	}
 }
-# The share of the switches made that are judged: a revert is judged at once and a kept switch only after its 180 days, so
-# while most are unjudged the judged ones are nearly all reverts.
-te_ai_power_judged_share = {
-	value = te_ai_power_judged_g
+# The share of the lights check's cohort that is judged: a revert is judged at once and a kept switch only after its 180
+# days, so until nearly all are judged the judged ones lean toward reverts.
+te_ai_power_lit_judged_share = {
+	value = te_ai_power_lit_judged_g
 	divide = {
-		value = te_ai_power_switches_g
+		value = te_ai_power_lit_cohort_g
 		min = 1
 	}
 }
 te_ai_power_revert_share = {
-	value = te_ai_power_early_reverts_g
+	value = te_ai_power_lit_undone_g
 	divide = {
-		value = te_ai_power_judged_g
+		value = te_ai_power_lit_judged_g
 		min = 1
 	}
 }

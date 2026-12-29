@@ -231,8 +231,7 @@ class Gates(unittest.TestCase):
 
     def test_a_revert_waits(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
-        self.assertIn("remove_variable = te_ai_power_lit if = { limit = { has_variable = te_ai_power_lit_judged } "
-                      "remove_variable = te_ai_power_lit_judged } set_variable = { name = te_ai_power_revert_wait value = yes "
+        self.assertIn("remove_variable = te_ai_power_lit set_variable = { name = te_ai_power_revert_wait value = yes "
                       "days = 180 }", effect)
 
 
@@ -338,21 +337,32 @@ class SelfChecks(unittest.TestCase):
         # A switch opens its window; a revert inside it is undone, a switch still on when it ends is kept.
         self.assertIn("set_variable = te_ai_power_lit set_variable = { name = te_ai_power_lit_window value = yes "
                       "days = 180 }", effect)
-        self.assertIn("if = { limit = { te_ai_power_lights_unswitched = yes } if = { limit = { NOT = { has_variable = "
-                      "te_ai_power_lit_judged } } te_ai_power_count = { NAME = te_ai_power_g_judged ADD = 1 } "
-                      "te_ai_power_count = { NAME = te_ai_power_g_early_reverts ADD = 1 } }", effect)
-        self.assertIn("else_if = { limit = { NOT = { has_variable = te_ai_power_lit_judged } NOT = { has_variable = "
-                      "te_ai_power_lit_window } } set_variable = te_ai_power_lit_judged te_ai_power_count = { NAME = "
-                      "te_ai_power_g_judged ADD = 1 } }", effect)
+        self.assertIn("if = { limit = { te_ai_power_lights_unswitched = yes } if = { limit = { has_variable = "
+                      "te_ai_power_in_lit_cohort } remove_variable = te_ai_power_in_lit_cohort te_ai_power_count = { "
+                      "NAME = te_ai_power_g_lit_judged ADD = 1 } te_ai_power_count = { NAME = te_ai_power_g_lit_undone "
+                      "ADD = 1 } }", effect)
+        self.assertIn("else_if = { limit = { has_variable = te_ai_power_in_lit_cohort NOT = { has_variable = "
+                      "te_ai_power_lit_window } } remove_variable = te_ai_power_in_lit_cohort te_ai_power_count = { "
+                      "NAME = te_ai_power_g_lit_judged ADD = 1 } }", effect)
+
+    def test_lights_check_reads_a_closed_cohort(self):
+        """Only reverts are judged in the first 180 days, so a verdict on the first switches judged could only read
+        BROKEN (a 1946 start at 31 of 31, a 2026 start at 64 of 64 after two months)."""
+        effect = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
+        opened = effect.index("if = { limit = { te_ai_power_switches_g = 0 } set_global_variable = { name = "
+                              "te_ai_power_lit_cohort_open value = yes days = 60 } }")
+        joined = effect.index("OR = { te_ai_power_lit_cohort_g < TE_AI_POWER_LIT_COHORT has_global_variable = "
+                              "te_ai_power_lit_cohort_open } } set_variable = te_ai_power_in_lit_cohort")
+        self.assertLess(opened, joined)
+        self.assertLess(joined, effect.index("NAME = te_ai_power_g_switches ADD = 1"))
         check = _norm(_block(_code(ON_ACTIONS), "te_ai_power_lights_selfcheck"))
-        self.assertIn("te_ai_power_judged_g >= TE_AI_POWER_CHECK_JUDGED", check)
-        # Not while most switches wait out their 180 days: only reverts are judged early (31 of 521, 1946 start).
-        self.assertIn("te_ai_power_judged_share >= 0.5", check)
-        self.assertTrue(_norm(_block(_code(VALUES), "te_ai_power_judged_share")).startswith(
-            "value = te_ai_power_judged_g divide = { value = te_ai_power_switches_g min = 1 }"))
-        share = _norm(_block(_code(VALUES), "te_ai_power_revert_share"))
-        self.assertTrue(share.startswith("value = te_ai_power_early_reverts_g divide = { value = te_ai_power_judged_g"),
-                        share)
+        for gate in ("NOT = { has_global_variable = te_ai_power_lit_cohort_open }",
+                     "te_ai_power_lit_cohort_g >= TE_AI_POWER_LIT_COHORT", "te_ai_power_lit_judged_share >= 0.9"):
+            self.assertIn(gate, check)
+        self.assertTrue(_norm(_block(_code(VALUES), "te_ai_power_lit_judged_share")).startswith(
+            "value = te_ai_power_lit_judged_g divide = { value = te_ai_power_lit_cohort_g min = 1 }"))
+        self.assertTrue(_norm(_block(_code(VALUES), "te_ai_power_revert_share")).startswith(
+            "value = te_ai_power_lit_undone_g divide = { value = te_ai_power_lit_judged_g"))
 
     def test_lights_check_accepts_reverts(self):
         # Owner, 2026-11-28: reverts are accepted, "Let's loosen that broken". BROKEN only where hardly a light stays.

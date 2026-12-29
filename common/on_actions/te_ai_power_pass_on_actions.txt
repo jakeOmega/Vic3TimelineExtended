@@ -69,15 +69,15 @@ te_ai_power_pass_selfcheck = {
 # every save read (88% of AI urban-center levels in 1964). The pass switches a state again whenever it finds it back
 # on no lighting or gas, 180 days after a revert. Reverts are accepted (owner, 2026-11-28, on holding the lights: "I
 # don't think we need to"; then "Let's loosen that broken"): the lights are there to give a first plant buyers, so the
-# check asks only that some stay on. Each switch is judged once (te_ai_power_pass_effect): undone if the AI puts
-# the lights back within 180 days, kept if they are still on then; read once TE_AI_POWER_CHECK_JUDGED switches are
-# judged (counting switches not yet judged would lean toward OK). A single look a month on read OK in the 1925 test
-# run of the revision (4 of 21 back) while the AI undid 64 of 121 switches by the end.
+# check asks only that some stay on. A single look a month on read OK in the 1925 test run of the revision (4 of 21
+# back) while the AI undid 64 of 121 switches by the end, so each switch of a closed cohort is judged once
+# (te_ai_power_pass_effect): undone if the AI puts the lights back within 180 days, kept if they are still on then. The
+# cohort is every switch of the 60 days from the game's first, and on until it holds TE_AI_POWER_LIT_COHORT; it reads
+# once nine-tenths of it is judged. A revert is judged at once and a kept switch only after its 180 days, so a verdict
+# on the first ones judged can only read BROKEN before then: a 1946 start did at 31 of 31 (of 521 switches, 2026-12-24)
+# and, with half of all switches judged as the bar, a 2026 start at 64 of 64 after two months (2026-12-28).
 # The figures were set knowing the 1925 runs of the quarter rule: 13 of 20 (65%) and 15 of 25 (60%) undone, and the
-# 20 largest still held 4,295 urban-center levels on electric lights at the end. The first switches judged lean toward
-# undone: a revert is judged at once, a kept switch only after its 180 days. So the check also waits until half of all
-# switches made are judged: a 1946 start made 521 switches in three months and read BROKEN on its 31 reverts, the only
-# ones that could be judged by then (6% of the switches; 2026-12-24).
+# 20 largest still held 4,295 urban-center levels on electric lights at the end.
 #   OK          three-quarters or fewer of the switches undone within 180 days (until 2026-11-28, a quarter).
 #   BROKEN      nine-tenths or more undone (until then, half): hardly a light stays on, so the plants lack buyers.
 #               Fallback: ai_selection = most_productive on the urban centers' lighting group (run G of 2026-11-21
@@ -86,8 +86,9 @@ te_ai_power_pass_selfcheck = {
 te_ai_power_lights_selfcheck = {
 	trigger = {
 		NOT = { has_global_variable = te_ai_power_lights_checked }
-		te_ai_power_judged_g >= TE_AI_POWER_CHECK_JUDGED
-		te_ai_power_judged_share >= 0.5
+		NOT = { has_global_variable = te_ai_power_lit_cohort_open }
+		te_ai_power_lit_cohort_g >= TE_AI_POWER_LIT_COHORT
+		te_ai_power_lit_judged_share >= 0.9
 	}
 	effect = {
 		set_global_variable = te_ai_power_lights_checked
@@ -95,14 +96,14 @@ te_ai_power_lights_selfcheck = {
 		random_country = {
 			if = {
 				limit = { te_ai_power_revert_share <= 0.75 }
-				debug_log = "TE_SELF_CHECK OK ai_power_lights switches=[SCOPE.ScriptValue('te_ai_power_switches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_switched_levels_g')|0] judged=[SCOPE.ScriptValue('te_ai_power_judged_g')|0] early_reverts=[SCOPE.ScriptValue('te_ai_power_early_reverts_g')|0] reverts=[SCOPE.ScriptValue('te_ai_power_reverts_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI leaves a quarter or more of the pass's switches on for 180 days)"
+				debug_log = "TE_SELF_CHECK OK ai_power_lights switches=[SCOPE.ScriptValue('te_ai_power_switches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_switched_levels_g')|0] cohort=[SCOPE.ScriptValue('te_ai_power_lit_cohort_g')|0] judged=[SCOPE.ScriptValue('te_ai_power_lit_judged_g')|0] undone=[SCOPE.ScriptValue('te_ai_power_lit_undone_g')|0] reverts=[SCOPE.ScriptValue('te_ai_power_reverts_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI leaves a quarter or more of the pass's switches on for 180 days)"
 			}
 			else_if = {
 				limit = { te_ai_power_revert_share >= 0.9 }
-				debug_log = "TE_SELF_CHECK BROKEN ai_power_lights switches=[SCOPE.ScriptValue('te_ai_power_switches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_switched_levels_g')|0] judged=[SCOPE.ScriptValue('te_ai_power_judged_g')|0] early_reverts=[SCOPE.ScriptValue('te_ai_power_early_reverts_g')|0] reverts=[SCOPE.ScriptValue('te_ai_power_reverts_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI undoes nine-tenths or more of the switches: fallback in te_ai_power_pass_on_actions.txt)"
+				debug_log = "TE_SELF_CHECK BROKEN ai_power_lights switches=[SCOPE.ScriptValue('te_ai_power_switches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_switched_levels_g')|0] cohort=[SCOPE.ScriptValue('te_ai_power_lit_cohort_g')|0] judged=[SCOPE.ScriptValue('te_ai_power_lit_judged_g')|0] undone=[SCOPE.ScriptValue('te_ai_power_lit_undone_g')|0] reverts=[SCOPE.ScriptValue('te_ai_power_reverts_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the AI undoes nine-tenths or more of the switches: fallback in te_ai_power_pass_on_actions.txt)"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK NO_VERDICT ai_power_lights switches=[SCOPE.ScriptValue('te_ai_power_switches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_switched_levels_g')|0] judged=[SCOPE.ScriptValue('te_ai_power_judged_g')|0] early_reverts=[SCOPE.ScriptValue('te_ai_power_early_reverts_g')|0] reverts=[SCOPE.ScriptValue('te_ai_power_reverts_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (between three-quarters and nine-tenths of the switches undone)"
+				debug_log = "TE_SELF_CHECK NO_VERDICT ai_power_lights switches=[SCOPE.ScriptValue('te_ai_power_switches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_switched_levels_g')|0] cohort=[SCOPE.ScriptValue('te_ai_power_lit_cohort_g')|0] judged=[SCOPE.ScriptValue('te_ai_power_lit_judged_g')|0] undone=[SCOPE.ScriptValue('te_ai_power_lit_undone_g')|0] reverts=[SCOPE.ScriptValue('te_ai_power_reverts_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (between three-quarters and nine-tenths of the switches undone)"
 			}
 		}
 	}
