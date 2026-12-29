@@ -121,7 +121,7 @@ armed forces.
 | Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
 | Neutrality | International Relations | Yes | The conceding country can't be in an alliance, a defense organization or a defensive pact with anyone but the country it promised. By agreement it must leave its alliances first; a war can end them for it. Anyone can still guarantee its independence. It costs the other side 100 influence, and breaking it early 5 to 20 infamy. |
-| Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. |
+| Support for Entry | Membership of an [international organization](#international-organizations) | No | The conceding country's vote is cast for the other whenever its entry into an organization is put to the vote. The country that wants in pays 50 influence. The treaty ends once it sits in all of them. To the AI it is worth more the larger the promised share of the votes, so one vote among dozens buys little. |
 | Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
 The requirements on Minority Protection, Religious Mission Rights and Joint
@@ -851,6 +851,7 @@ have a truce with.
 
 Members can also sign cheaper treaties with each other, under names of their own.
 They work like the ordinary ones, and end if either country leaves.
+While one stands, the ordinary treaty isn't offered, and the reverse.
 
 | Between members | Works like | Influence | Organization for |
 |---|---|---|---|

@@ -6,7 +6,8 @@
 # the members' price takes an article of its own, which the engine treats as the ordinary one by its
 # flag. What the mod asks of the ordinary ones, it asks of both (te_members_deals_triggers.txt).
 # They can't be demanded in a war: nobody is bound to a fellow member by force.
-# The two versions never stand together: 132_vanilla_requirements.txt ends the ordinary one.
+# The two versions never stand together: while one does, the other isn't offered (te_md_has), here and
+# in 134_ordinary_deals.txt.
 # =================================================================
 
 # Trade Privileges at half the price. Historical: the most-favored-nation clause every member of the
@@ -66,6 +67,7 @@ te_favored_nation = {
 	# ROOT is the source, scope:other_country the target.
 	visible = {
 		te_md_fellows = { K = 2 WITH = other_country }
+		NOT = { te_md_has = { TYPE = trade_privilege WITH = other_country } }
 		is_junior_in_customs_union = no
 	}
 
@@ -259,6 +261,7 @@ te_freedom_of_establishment = {
 	# ROOT is the source, scope:other_country the target.
 	visible = {
 		te_md_fellows = { K = 2 WITH = other_country }
+		NOT = { te_md_has = { TYPE = foreign_investment_rights WITH = other_country } }
 		OR = {
 			has_dlc_feature = foreign_investment
 			has_dlc_feature = mp1_treaties
@@ -476,6 +479,7 @@ te_status_of_forces = {
 	# ROOT is the source, scope:other_country the target.
 	visible = {
 		te_md_fellows = { K = 1 WITH = other_country }
+		NOT = { te_md_has = { TYPE = military_access WITH = other_country } }
 	}
 
 	possible = {
@@ -654,6 +658,7 @@ te_stationed_forces = {
 	# ROOT is the source, scope:other_country the target.
 	visible = {
 		te_md_fellows = { K = 1 WITH = other_country }
+		NOT = { te_md_has = { TYPE = guarantee_independence WITH = other_country } }
 		is_subject = no
 	}
 

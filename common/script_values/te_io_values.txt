@@ -2194,3 +2194,90 @@ te_io_is_council = {
 	value = 0
 	if = { limit = { te_io_does = { K = 3 } } value = 1 }
 }
+
+# ---- what a promised vote is worth (te_support_for_entry) -------------------
+# The share of the votes on an admission that scope:source_country holds, in percent: all of it where
+# it alone brings countries in or decides, none where no vote of its is asked. Scope: organization,
+# saved as te_io_o.
+te_io_entry_share = {
+	value = 0
+	if = {
+		limit = { var:te_io_u_1 = 5 }
+		if = {
+			limit = { var:te_io_f ?= scope:source_country }
+			value = 100
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_io_u_1 >= 2
+			var:te_io_u_1 <= 4
+		}
+		if = {
+			limit = { var:te_io_u_3 = 5 }
+			if = {
+				limit = { var:te_io_ld ?= scope:source_country }
+				value = 100
+			}
+		}
+		else = {
+			value = scope:source_country.te_io_raw
+			multiply = 100
+			divide = {
+				value = var:te_io_wt
+				min = 1
+			}
+			max = 100
+		}
+	}
+}
+# What the promise is worth to scope:target_country, 1 for each percent of the votes in the
+# organizations it wants into, 25 at most.
+te_io_support_wanted = {
+	value = 0
+	if = {
+		limit = {
+			te_io_on = yes
+			global_var:te_io_store ?= { has_variable_list = te_io_all }
+		}
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = {
+					save_temporary_scope_as = te_io_o
+					te_io_support_reaches = yes
+					scope:target_country = {
+						save_temporary_scope_as = te_io_c
+						te_io_fits = yes
+						te_io_stance >= te_io_join_at
+					}
+				}
+				add = te_io_entry_share
+			}
+		}
+	}
+	max = 25
+	round = yes
+}
+# The same over every organization the promise could bring it into: what scope:source_country gives.
+te_io_support_given = {
+	value = 0
+	if = {
+		limit = {
+			te_io_on = yes
+			global_var:te_io_store ?= { has_variable_list = te_io_all }
+		}
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = {
+					save_temporary_scope_as = te_io_o
+					te_io_support_reaches = yes
+				}
+				add = te_io_entry_share
+			}
+		}
+	}
+	max = 25
+	round = yes
+}

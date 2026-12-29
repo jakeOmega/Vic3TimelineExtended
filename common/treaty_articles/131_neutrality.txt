@@ -125,13 +125,13 @@ te_neutrality = {  # REVIEWED 2026-12-28 (involvement): a restriction, like te_r
 				limit = {
 					country_rank >= rank_value:minor_power
 				}
-				add = 0.05
+				add = 0.02
 			}
 			if = {
 				limit = {
 					country_rank >= rank_value:major_power
 				}
-				add = 0.05
+				add = 0.02
 			}
 		}
 

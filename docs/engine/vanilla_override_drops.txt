@@ -277,6 +277,7 @@ static_modifiers/in_default: building_throughput_add = -0.5
 strategic_regions/region_pacific_coast: states = STATE_ALASKA
 strategic_regions/region_pacific_coast: states = STATE_YUKON_TERRITORY
 treaty_articles/goods_transfer: non_fulfillment > conditions > weekly > scope:article > OR > NOT > source_country > is_market_reachable_for_trade = scope:article.target_country.market
+treaty_articles/military_access: visible = {}
 treaty_articles/money_transfer: ai > inherent_accept_score > else > if > add > divide = 100
 treaty_articles/money_transfer: ai > inherent_accept_score > else > if > add > max = 75
 treaty_articles/money_transfer: ai > inherent_accept_score > else > if > else_if > multiply > subtract > divide = scope:article.input_quantity

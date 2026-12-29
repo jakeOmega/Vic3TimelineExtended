@@ -11,6 +11,18 @@ te_md_fellows = {
 		is_target_in_variable_list = { name = te_io_m target = scope:$WITH$ }
 	}
 }
+# The country in scope already grants scope:$WITH$ the article $TYPE$, in a treaty in force. What an
+# article's visible asks, which knows neither the treaty nor the article. Scope: country, the source.
+te_md_has = {
+	save_temporary_scope_as = te_md_giver
+	any_scope_treaty = {
+		binds = scope:$WITH$
+		any_scope_article = {
+			has_type = $TYPE$
+			source_country = scope:te_md_giver
+		}
+	}
+}
 # The article's source already grants its target the members' version in force ($TYPE$), so the
 # ordinary one would be paid for nothing. Scope: country, the source, in an article.
 te_md_granted = {

@@ -95,19 +95,29 @@ te_support_for_entry = {  # REVIEWED 2026-12-28 (involvement): a promise about a
 					te_io_on = yes
 					has_global_variable = te_io_store
 				}
-				add = 0.03
+				add = 0.01
 			}
+		}
+
+		# A vote that would decide little is seldom worth a line in a treaty.
+		proposal_weight = {
+			value = te_io_support_wanted
+			multiply = 0.04
 		}
 
 		inherent_accept_score = {
 			value = 0
 
-			# The member gives its vote away: easily for a friend, at a price for a stranger.
+			# The member gives its vote away: easily for a friend, at a price for a stranger, and the
+			# dearer the more its vote counts.
 			if = {
 				limit = { scope:source_country ?= this }
 				add = {
-					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
-					value = -20
+					desc = "te_support_for_entry_ai_gives"
+					value = te_io_support_given
+					multiply = -1
+					min = -25
+					max = -5
 				}
 				add = {
 					desc = "AI_CORDIAL_RELATIONS"
@@ -137,12 +147,12 @@ te_support_for_entry = {  # REVIEWED 2026-12-28 (involvement): a promise about a
 					}
 				}
 			}
-			# The other wants it only for an organization it would join.
+			# The other wants it only for an organization it would join, and as much as the vote counts there.
 			else_if = {
-				limit = { te_io_wants_beside = { C = source_country } }
+				limit = { te_io_support_wanted > 0 }
 				add = {
 					desc = "te_support_for_entry_ai_wants"
-					value = 25
+					value = te_io_support_wanted
 				}
 			}
 			else = {

@@ -98,3 +98,4 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 25. Stationed Forces (2026-12-28): the country they stand in can call the one that sent them when a play opens against it, as with a guarantee.
 26. Embargoing a Member (2026-12-28): with Expulsion Vote, a member's embargo on another opens one vote and no second while it stands.
 27. Parts of continents (2026-12-28): the AI's own organizations and those of an older save still name and admit by whole continent.
+1957. Support for Entry's worth (2026-12-29): offered by a member of a large organization, the AI's acceptance shows a point or two, not 25.
