@@ -1,0 +1,35 @@
+# The three defenders' war support goes, so that each gives in and the land changes hands.
+c:DEN ?= {
+	every_scope_war = {
+		limit = {
+			any_war_participant = { this = c:PRU }
+		}
+		add_war_war_support = {
+			target = c:DEN
+			value = -200
+		}
+	}
+}
+c:TUR ?= {
+	every_scope_war = {
+		limit = {
+			any_war_participant = { this = c:RUS }
+		}
+		add_war_war_support = {
+			target = c:TUR
+			value = -200
+		}
+	}
+}
+c:SPA ?= {
+	every_scope_war = {
+		limit = {
+			any_war_participant = { this = c:FRA }
+		}
+		add_war_war_support = {
+			target = c:SPA
+			value = -200
+		}
+	}
+}
+debug_log = "TE_QA_RG support gone"
