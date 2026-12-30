@@ -94,6 +94,10 @@ Tito's fall in October 1949 (game C), after his AI passed Labour Suffrage, had t
   needs to enact Anarchy. Until 1966 such a party fills those posts (`te_late_start_party_appoints`): 85% Vanguardists, 15% Communists.
 - In a Council Republic the AI gives Cooperative Ownership 400 and Command Economy 250. Until 1966 the AI doesn't take it while a
   Vanguardist rules a one-party state (`te_late_start_keeps_the_plan`). Yugoslavia may from June 1950, if it has left Moscow's bloc.
+- The trade unions want free speech, and Vanguardists have no view on it. In the owner's game of December 30, 2026 the Soviet AI
+  took vanilla's confrontation agenda from State and Revolution. That agenda favors the unions alone and counts the Nomenklatura's
+  dislike in a law's favor, so on May 24, 1950, under Stalin, it began to enact Protected Speech. Until 1966 the AI takes neither
+  that nor Right of Assembly while a Vanguardist rules a one-party state (`te_late_start_party_is_firm`). Censorship stays open to it.
 
 The way out stays open: a Communist at the head of the unions or the state, Beria's among them, a revolution, or a player. The Red
 Army no longer opens with the Tsarist views that vanilla gives Russia's army in any campaign.
