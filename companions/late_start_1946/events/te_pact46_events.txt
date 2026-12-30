@@ -105,6 +105,7 @@ te_pact46.2 = {
 		te_asia46_relations = { TAG = RUS VALUE = -5 }
 		add_modifier = { name = te_pact46_fifty_years months = 60 }
 		c:GBR ?= { add_modifier = { name = te_pact46_fifty_years months = 60 } }
+		te_ls_notice = { TAG = GBR NOTE = dunkirk }
 		ai_chance = { base = 20 }
 	}
 
@@ -119,6 +120,7 @@ te_pact46.2 = {
 		te_asia46_relations = { TAG = GBR VALUE = 5 }
 		te_asia46_relations = { TAG = RUS VALUE = -15 }
 		add_modifier = { name = te_pact46_ruhr_coal months = 36 }
+		te_ls_notice = { TAG = GBR NOTE = dunkirk_ruhr }
 		ai_chance = { base = 5 }
 	}
 
@@ -132,6 +134,7 @@ te_pact46.2 = {
 		te_asia46_relations = { TAG = RUS VALUE = 15 }
 		te_ecw_drop_modifier = { NAME = te_pact46_between }
 		add_modifier = { name = te_pact46_between months = 36 }
+		te_ls_notice = { TAG = GBR NOTE = dunkirk_no }
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -799,6 +802,7 @@ te_pact46.32 = {
 		}
 		c:PHI ?= { add_modifier = { name = te_pact46_anzus_ally months = 60 } }
 		te_asia46_relations = { TAG = PHI VALUE = 20 }
+		te_ls_notice = { TAG = PHI NOTE = pacific }
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -1273,6 +1277,7 @@ te_pact46.50 = {
 			add_modifier = { name = te_pact46_friends_arms months = 24 }
 		}
 		te_pact46_victim_relations = { VALUE = 20 }
+		te_ls_notice_to = { WHO = scope:te_pact46_victim NOTE = friends }
 		ai_chance = { base = 10 }
 	}
 

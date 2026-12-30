@@ -592,3 +592,5 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   have the Tunku, a flag and an army?
 - **The merger of the zones, told** (May 1949). As the British or the French Zone: do you go on as West Germany, with the event The Zones Become West Germany, instead of
   losing the game (`te_ls_told.txt`)? As the United States, `event te_late_start.6` in the console brings the question at once.
+- **A country joined to another one, told** (March 1946 to 1956). As Azerbaijan (AZB), with `event te_late_start.2` given to Iran and its first option: do you go on as Iran, with the
+  event Iran's Army in Tabriz? The same helper moves the players of Trieste, Newfoundland, the Dutch East Indies, French Indochina and the losing side in China.

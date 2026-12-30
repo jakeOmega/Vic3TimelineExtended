@@ -1,0 +1,1099 @@
+﻿namespace = te_ls_told
+
+# What a decision in another capital did to a country (common/scripted_effects/te_ls_told.txt sends all of these).
+# None of them decides anything, so the options only say what has happened. They have no trigger, on purpose.
+
+# Iran, if its player had the government in Tabriz or Mahabad until yesterday (te_late_start.2)
+te_ls_told.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.1.t
+	desc = te_ls_told.1.d
+	flavor = te_ls_told.1.f
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.1.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_play_iran
+		ai_chance = { base = 10 }
+	}
+}
+
+# Tabriz and Mahabad, under Iran (te_late_start.2) or the Soviet Union (te_late_start.1)
+te_ls_told.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.2.d_tehran
+				trigger = { has_variable = te_ls_told_tehran }
+			}
+			desc = te_ls_told.2.d_moscow
+		}
+	}
+	flavor = te_ls_told.2.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.2.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_told_tehran }
+			custom_tooltip = te_ls_told_tt_under_iran
+		}
+		if = {
+			limit = { has_variable = te_ls_told_moscow }
+			custom_tooltip = te_ls_told_tt_under_moscow
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Iran: the Soviets stay in the north (te_late_start.1)
+te_ls_told.3 = {
+	# REVIEWED 2026-12-30 (system_ungated): the envoy speaks at the UN of 1946, which stands in this start whatever the rule for the mod's own UN says
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.3.d_tabriz
+				trigger = { has_variable = te_ls_told_tabriz }
+			}
+			desc = te_ls_told.3.d_alone
+		}
+	}
+	flavor = te_ls_told.3.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.3.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_told_tabriz }
+			custom_tooltip = te_ls_told_tt_tabriz_lost
+		}
+		if = {
+			limit = { has_variable = te_ls_told_alone }
+			custom_tooltip = te_late_start_iran_stay_alone
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Italy or Yugoslavia, given Trieste (te_late_start.3 and .35). Who played Trieste plays it now
+te_ls_told.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.4.d_ITA
+				trigger = { c:ITA ?= this }
+			}
+			desc = te_ls_told.4.d_YUG
+		}
+	}
+	flavor = te_ls_told.4.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.4.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_trieste_ours
+		ai_chance = { base = 10 }
+	}
+}
+
+# Italy or Yugoslavia, when the other one gets Trieste or nobody does
+te_ls_told.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.5.d_free
+				trigger = { has_variable = te_ls_told_free }
+			}
+			triggered_desc = {
+				desc = te_ls_told.5.d_ITA
+				trigger = { c:ITA ?= this }
+			}
+			desc = te_ls_told.5.d_YUG
+		}
+	}
+	flavor = te_ls_told.5.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.5.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_told_free }
+			custom_tooltip = te_late_start_trieste_independent
+		}
+		if = {
+			limit = { has_variable = te_ls_told_lost c:ITA ?= this }
+			custom_tooltip = te_ls_told_tt_trieste_YUG
+		}
+		if = {
+			limit = { has_variable = te_ls_told_lost c:YUG ?= this }
+			custom_tooltip = te_ls_told_tt_trieste_ITA
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Trieste, on its own (te_late_start.35)
+te_ls_told.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.6.t
+	desc = te_ls_told.6.d
+	flavor = te_ls_told.6.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.6.a
+		default_option = yes
+		custom_tooltip = te_ls_tt_no_subject
+		custom_tooltip = te_ls_told_tt_two_claims
+		ai_chance = { base = 10 }
+	}
+}
+
+# India: partition, a dominion, or another year (te_late_start.4)
+te_ls_told.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.7.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.7.d_partition
+				trigger = { has_variable = te_ls_told_partition }
+			}
+			triggered_desc = {
+				desc = te_ls_told.7.d_dominion
+				trigger = { has_variable = te_ls_told_dominion }
+			}
+			desc = te_ls_told.7.d_wait
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.7.f_partition
+				trigger = { has_variable = te_ls_told_partition }
+			}
+			desc = te_ls_told.7.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.7.a
+		default_option = yes
+		trigger = { OR = { has_variable = te_ls_told_partition has_variable = te_ls_told_dominion } }
+		if = {
+			limit = { has_variable = te_ls_told_partition }
+			custom_tooltip = te_ls_told_tt_india_free
+		}
+		if = {
+			limit = { has_variable = te_ls_told_partition }
+			custom_tooltip = te_ls_told_tt_pakistan
+		}
+		if = {
+			limit = { has_variable = te_ls_told_dominion }
+			custom_tooltip = te_late_start_india_dominion
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.7.b
+		trigger = { has_variable = te_ls_told_wait }
+		custom_tooltip = te_ls_told_tt_india_wait
+		ai_chance = { base = 10 }
+	}
+}
+
+# Indonesia: the Dutch sign, or don't (te_late_start.8)
+te_ls_told.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.8.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.8.d_signed
+				trigger = { has_variable = te_ls_told_signed }
+			}
+			desc = te_ls_told.8.d_refused
+		}
+	}
+	flavor = te_ls_told.8.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.8.a
+		default_option = yes
+		trigger = { has_variable = te_ls_told_signed }
+		custom_tooltip = te_ls_told_tt_indies_truce
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.8.b
+		trigger = { has_variable = te_ls_told_refused }
+		custom_tooltip = te_ls_told_tt_indies_claims
+		ai_chance = { base = 10 }
+	}
+}
+
+# Indonesia: the rest of the Indies (te_late_start.9)
+te_ls_told.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.9.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.9.d_handed
+				trigger = { has_variable = te_ls_told_handed }
+			}
+			triggered_desc = {
+				desc = te_ls_told.9.d_whole
+				trigger = { has_variable = te_ls_told_whole }
+			}
+			desc = te_ls_told.9.d_held
+		}
+	}
+	flavor = te_ls_told.9.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.9.a
+		default_option = yes
+		trigger = { OR = { has_variable = te_ls_told_handed has_variable = te_ls_told_whole } }
+		if = {
+			limit = { has_variable = te_ls_told_handed }
+			custom_tooltip = te_late_start_indies_transfer
+		}
+		if = {
+			limit = { has_variable = te_ls_told_whole }
+			custom_tooltip = te_ls_told_tt_indies_whole
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.9.b
+		trigger = { has_variable = te_ls_told_held }
+		custom_tooltip = te_ls_told_tt_indies_held
+		ai_chance = { base = 10 }
+	}
+}
+
+# The Dutch East Indies, left with New Guinea (te_late_start.9)
+te_ls_told.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.10.t
+	desc = te_ls_told.10.d
+	flavor = te_ls_told.10.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.10.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_new_guinea
+		ai_chance = { base = 10 }
+	}
+}
+
+# Canada, if its player had Newfoundland until yesterday (te_late_start.19)
+te_ls_told.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.11.t
+	desc = te_ls_told.11.d
+	flavor = te_ls_told.11.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.11.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_play_canada
+		ai_chance = { base = 10 }
+	}
+}
+
+# Newfoundland, turned down by Canada (te_late_start.19)
+te_ls_told.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.12.t
+	desc = te_ls_told.12.d
+	flavor = te_ls_told.12.f
+
+	event_image = { texture = "gfx/event_pictures/law_of_sea_maritime.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.12.a
+		default_option = yes
+		custom_tooltip = te_late_start_newfoundland_dominion
+		ai_chance = { base = 10 }
+	}
+}
+
+# South Korea, founded the day before
+te_ls_told.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.13.t
+	desc = te_ls_told.13.d
+	flavor = te_ls_told.13.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.13.a
+		default_option = yes
+		if = {
+			limit = { is_subject = no }
+			custom_tooltip = te_ls_tt_no_subject
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_universal_suffrage }
+			custom_tooltip = te_ls_told_tt_everyone_votes
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# North Korea, founded the day before
+te_ls_told.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.14.t
+	desc = te_ls_told.14.d
+	flavor = te_ls_told.14.f
+
+	event_image = { texture = "gfx/event_pictures/missile_parade.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.14.a
+		default_option = yes
+		if = {
+			limit = { is_subject = no }
+			custom_tooltip = te_ls_tt_no_subject
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_single_party_state has_law_or_variant = law_type:law_command_economy }
+			custom_tooltip = te_ls_told_tt_party_state
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# One Korea, by agreement (te_ecw.46) or by war
+te_ls_told.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.15.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.15.d_war
+				trigger = { has_variable = te_ls_told_war }
+			}
+			desc = te_ls_told.15.d_agreed
+		}
+	}
+	flavor = te_ls_told.15.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.15.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_one_korea
+		ai_chance = { base = 10 }
+	}
+}
+
+# Japan: what America did about the constitution (te_asia46.1 and .3)
+te_ls_told.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.16.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.16.d_kept
+				trigger = { has_variable = te_ls_told_kept }
+			}
+			triggered_desc = {
+				desc = te_ls_told.16.d_republic
+				trigger = { has_variable = te_ls_told_republic }
+			}
+			triggered_desc = {
+				desc = te_ls_told.16.d_published
+				trigger = { has_variable = te_ls_told_published }
+			}
+			desc = te_ls_told.16.d_door
+		}
+	}
+	flavor = te_ls_told.16.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_policy_debate.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.16.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_told_kept }
+			show_as_tooltip = { add_modifier = { name = te_asia46_old_constitution months = 60 } }
+		}
+		if = {
+			limit = { has_variable = te_ls_told_republic }
+			custom_tooltip = te_asia46_tt_no_throne
+		}
+		if = {
+			limit = { has_variable = te_ls_told_published }
+			custom_tooltip = te_ls_told_tt_draft
+		}
+		if = {
+			limit = { has_variable = te_ls_told_published }
+			show_as_tooltip = { add_modifier = { name = te_asia46_imposed_constitution months = 60 } }
+		}
+		if = {
+			limit = { has_variable = te_ls_told_door }
+			show_as_tooltip = { add_modifier = { name = te_asia46_constitution_with_a_door months = 120 } }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Japan: what the occupation is for (te_asia46.7)
+te_ls_told.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.17.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.17.d_rebuild
+				trigger = { has_variable = te_ls_told_rebuild }
+			}
+			triggered_desc = {
+				desc = te_ls_told.17.d_reform
+				trigger = { has_variable = te_ls_told_reform }
+			}
+			desc = te_ls_told.17.d_peace
+		}
+	}
+	flavor = te_ls_told.17.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_monopoly.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.17.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_told_rebuild }
+			custom_tooltip = te_ls_told_tt_grant
+		}
+		if = {
+			limit = { has_variable = te_ls_told_rebuild }
+			show_as_tooltip = { add_modifier = { name = te_asia46_workshop_of_asia months = 60 } }
+		}
+		if = {
+			limit = { has_variable = te_ls_told_reform }
+			show_as_tooltip = { add_modifier = { name = te_asia46_trusts_broken months = 60 } }
+		}
+		if = {
+			limit = { has_variable = te_ls_told_peace }
+			show_as_tooltip = { add_modifier = { name = te_asia46_end_in_sight months = 24 } }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Japan: no peace treaty (te_asia46.11)
+te_ls_told.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.18.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.18.d_later
+				trigger = { has_variable = te_ls_told_later }
+			}
+			desc = te_ls_told.18.d_never
+		}
+	}
+	flavor = te_ls_told.18.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.18.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_told_later }
+			custom_tooltip = te_ls_told_tt_two_years
+		}
+		if = {
+			limit = { has_variable = te_ls_told_never }
+			custom_tooltip = te_asia46_tt_japan_stays
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# The Sudan: freed at once, or refused (te_meaf46.40)
+te_ls_told.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.19.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.19.d_free
+				trigger = { has_variable = te_ls_told_free }
+			}
+			desc = te_ls_told.19.d_kept
+		}
+	}
+	flavor = te_ls_told.19.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_tensions.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.19.a
+		default_option = yes
+		trigger = { has_variable = te_ls_told_free }
+		custom_tooltip = te_ls_tt_no_subject
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.19.b
+		trigger = { has_variable = te_ls_told_kept }
+		custom_tooltip = te_meaf46_tt_sudan_kept
+		ai_chance = { base = 10 }
+	}
+}
+
+# Egypt: the British go, or stay (te_meaf46.30 and .39)
+te_ls_told.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.20.d_leave
+				trigger = { has_variable = te_ls_told_leave }
+			}
+			triggered_desc = {
+				desc = te_ls_told.20.d_twenty
+				trigger = { has_variable = te_ls_told_twenty }
+			}
+			desc = te_ls_told.20.d_stay
+		}
+	}
+	flavor = te_ls_told.20.f
+
+	event_image = { texture = "gfx/event_pictures/military_disarmament_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.20.a
+		default_option = yes
+		trigger = { OR = { has_variable = te_ls_told_leave has_variable = te_ls_told_twenty } }
+		if = {
+			limit = { has_variable = te_ls_told_leave }
+			custom_tooltip = te_meaf46_tt_british_leave
+		}
+		if = {
+			limit = { has_variable = te_ls_told_twenty }
+			custom_tooltip = te_meaf46_tt_twenty_months
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.20.b
+		trigger = { has_variable = te_ls_told_stay }
+		custom_tooltip = te_ls_told_tt_british_stay
+		ai_chance = { base = 10 }
+	}
+}
+
+# Egypt, chosen by the Sudan (te_meaf46.41)
+te_ls_told.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.21.t
+	desc = te_ls_told.21.d
+	flavor = te_ls_told.21.f
+
+	event_image = { texture = "gfx/event_pictures/voter_registration_queue.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.21.a
+		default_option = yes
+		custom_tooltip = te_meaf46_tt_sudan_union
+		ai_chance = { base = 10 }
+	}
+}
+
+# Morocco: what France did with the Sultan and the protectorate (te_meaf46.94, .97 and .98)
+te_ls_told.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.22.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.22.d_exiled
+				trigger = { has_variable = te_ls_told_exiled }
+			}
+			triggered_desc = {
+				desc = te_ls_told.22.d_returned
+				trigger = { has_variable = te_ls_told_returned }
+			}
+			triggered_desc = {
+				desc = te_ls_told.22.d_free
+				trigger = { has_variable = te_ls_told_free }
+			}
+			triggered_desc = {
+				desc = te_ls_told.22.d_away
+				trigger = { has_variable = te_ls_told_away }
+			}
+			desc = te_ls_told.22.d_kept
+		}
+	}
+	flavor = te_ls_told.22.f
+
+	event_image = { texture = "gfx/event_pictures/nationalist_backlash_flags.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.22.a
+		default_option = yes
+		trigger = { OR = { has_variable = te_ls_told_returned has_variable = te_ls_told_free } }
+		if = {
+			limit = { has_variable = te_ls_told_returned }
+			custom_tooltip = te_meaf46_tt_sultan_returns
+		}
+		if = {
+			limit = { has_variable = te_ls_told_free }
+			custom_tooltip = te_ls_tt_no_subject
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.22.b
+		trigger = { OR = { has_variable = te_ls_told_exiled has_variable = te_ls_told_away has_variable = te_ls_told_kept } }
+		if = {
+			limit = { has_variable = te_ls_told_exiled }
+			custom_tooltip = te_meaf46_tt_sultan_exiled
+		}
+		if = {
+			limit = { has_variable = te_ls_told_away }
+			custom_tooltip = te_ls_told_tt_sultan_away
+		}
+		if = {
+			limit = { has_variable = te_ls_told_kept }
+			custom_tooltip = te_meaf46_tt_maghreb_never
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Tunisia: what France answered (te_meaf46.92, .95 and .98)
+te_ls_told.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.23.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.23.d_refused
+				trigger = { has_variable = te_ls_told_refused }
+			}
+			triggered_desc = {
+				desc = te_ls_told.23.d_free
+				trigger = { has_variable = te_ls_told_free }
+			}
+			desc = te_ls_told.23.d_kept
+		}
+	}
+	flavor = te_ls_told.23.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_establishment.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.23.a
+		default_option = yes
+		trigger = { has_variable = te_ls_told_free }
+		custom_tooltip = te_ls_tt_no_subject
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.23.b
+		trigger = { OR = { has_variable = te_ls_told_refused has_variable = te_ls_told_kept } }
+		if = {
+			limit = { has_variable = te_ls_told_refused }
+			custom_tooltip = te_meaf46_tt_tunis_refused
+		}
+		if = {
+			limit = { has_variable = te_ls_told_kept }
+			custom_tooltip = te_meaf46_tt_maghreb_never
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# East Germany, after the strikes of 1953 (te_ecw.81)
+te_ls_told.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.24.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.24.d_tanks
+				trigger = { has_variable = te_ls_told_tanks }
+			}
+			desc = te_ls_told.24.d_quotas
+		}
+	}
+	flavor = te_ls_told.24.f
+
+	event_image = { texture = "gfx/event_pictures/labor_strike_picket.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.24.a
+		default_option = yes
+		if = {
+			limit = { has_variable = te_ls_told_tanks }
+			show_as_tooltip = { add_modifier = { name = te_ecw_tanks_in_berlin months = 60 } }
+		}
+		if = {
+			limit = { has_variable = te_ls_told_quotas }
+			show_as_tooltip = { add_modifier = { name = te_ecw_new_course months = 60 } }
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# West Germany: what America offers (te_ecw.84)
+te_ls_told.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.25.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.25.d_army
+				trigger = { has_variable = te_ls_told_army }
+			}
+			triggered_desc = {
+				desc = te_ls_told.25.d_pact
+				trigger = { has_variable = te_ls_told_pact }
+			}
+			triggered_desc = {
+				desc = te_ls_told.25.d_unarmed
+				trigger = { has_variable = te_ls_told_unarmed }
+			}
+			desc = te_ls_told.25.d_waits
+		}
+	}
+	flavor = te_ls_told.25.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.25.a
+		default_option = yes
+		if = {
+			limit = { OR = { has_variable = te_ls_told_army has_variable = te_ls_told_pact has_variable = te_ls_told_unarmed } }
+			custom_tooltip = te_ls_told_tt_statute_six
+		}
+		if = {
+			limit = { has_variable = te_ls_told_army }
+			custom_tooltip = te_ls_told_tt_army
+		}
+		if = {
+			limit = { has_variable = te_ls_told_pact }
+			custom_tooltip = te_ls_told_tt_army_pact
+		}
+		if = {
+			limit = { has_variable = te_ls_told_unarmed }
+			custom_tooltip = te_ls_told_tt_no_army
+		}
+		if = {
+			limit = { has_variable = te_ls_told_waits }
+			custom_tooltip = te_ecw_tt_bonn_waits
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Austria: the Soviets stay (te_ecw.87)
+te_ls_told.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.26.t
+	desc = te_ls_told.26.d
+	flavor = te_ls_told.26.f
+
+	event_image = { texture = "gfx/event_pictures/peacekeeping_deployment.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.26.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_still_occupied
+		show_as_tooltip = { add_modifier = { name = te_ecw_still_occupied months = 24 } }
+		ai_chance = { base = 10 }
+	}
+}
+
+# Greece: what America decided about its war (te_ecw.6)
+te_ls_told.27 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.27.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.27.d_promise
+				trigger = { has_variable = te_ls_told_promise }
+			}
+			triggered_desc = {
+				desc = te_ls_told.27.d_help
+				trigger = { has_variable = te_ls_told_help }
+			}
+			desc = te_ls_told.27.d_none
+		}
+	}
+	flavor = te_ls_told.27.f
+
+	event_image = { texture = "gfx/event_pictures/foreign_security_advisors.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.27.a
+		default_option = yes
+		trigger = { OR = { has_variable = te_ls_told_promise has_variable = te_ls_told_help } }
+		custom_tooltip = te_ls_told_tt_us_pays
+		if = {
+			limit = { has_variable = te_ls_told_promise }
+			custom_tooltip = te_ls_told_tt_us_guards
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.27.b
+		trigger = { has_variable = te_ls_told_none }
+		custom_tooltip = te_ls_told_tt_us_nothing
+		ai_chance = { base = 10 }
+	}
+}
+
+# Vietnam with the south, or Indochina without it (te_vietnam_south_joins, te_vietnam.19)
+te_ls_told.28 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.28.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.28.d_cambodia
+				trigger = { has_variable = te_ls_told_cambodia }
+			}
+			desc = te_ls_told.28.d
+		}
+	}
+	flavor = te_ls_told.28.f
+
+	event_image = { texture = "gfx/event_pictures/social_revolution_sixties.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.28.a
+		default_option = yes
+		trigger = { NOT = { has_variable = te_ls_told_cambodia } }
+		custom_tooltip = te_ls_told_tt_south_joined
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.28.b
+		trigger = { has_variable = te_ls_told_cambodia }
+		custom_tooltip = te_ls_told_tt_only_cambodia
+		ai_chance = { base = 10 }
+	}
+}

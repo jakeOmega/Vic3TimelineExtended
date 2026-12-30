@@ -266,6 +266,7 @@ te_ecw.50 = {
 			set_global_variable = { name = te_ecw_korea_guard value = 0 }
 		}
 		add_modifier = { name = te_ecw_burden_put_down months = 24 }
+		te_ls_notice = { TAG = SKO NOTE = last_regiment }
 		ai_chance = { base = 20 }
 	}
 
@@ -315,6 +316,7 @@ te_ecw.50 = {
 			value = gdp
 			multiply = -0.0001
 		}
+		te_ls_notice = { TAG = SKO NOTE = heavy_guns }
 		ai_chance = { base = 7 }
 	}
 }
@@ -380,6 +382,7 @@ te_ecw.51 = {
 			change_relations = { country = c:SKO value = -20 }
 		}
 		add_modifier = { name = te_ecw_partisans_sent months = 18 }
+		te_ls_notice = { TAG = SKO NOTE = partisans }
 		ai_chance = { base = 6 }
 	}
 
@@ -601,6 +604,7 @@ te_ecw.54 = {
 			value = gdp
 			multiply = -0.0005
 		}
+		te_ls_notice = { TAG = SKO NOTE = guns_only }
 		ai_chance = { base = 6 }
 	}
 
@@ -665,6 +669,7 @@ te_ecw.55 = {
 			value = gdp
 			multiply = -0.0002
 		}
+		te_ls_notice = { TAG = NKO NOTE = pilots }
 		ai_chance = { base = 14 }
 	}
 
@@ -758,6 +763,7 @@ te_ecw.56 = {
 			change_relations = { country = c:RUS value = -10 }
 		}
 		add_modifier = { name = te_ecw_brigade_abroad months = 36 }
+		te_ls_notice = { TAG = SKO NOTE = brigade }
 		ai_chance = { base = 14 }
 	}
 
@@ -866,6 +872,7 @@ te_ecw.57 = {
 			value = gdp
 			multiply = -0.0005
 		}
+		te_ls_notice = { TAG = NKO NOTE = china_guns }
 		ai_chance = { base = 6 }
 	}
 
