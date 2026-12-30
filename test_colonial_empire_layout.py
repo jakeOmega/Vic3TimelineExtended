@@ -456,7 +456,7 @@ class DisplayScriptTest(unittest.TestCase):
     def test_display_values_guard_every_variable(self):
         values = _read(VALUES)
         names = re.findall(r"(?m)^(colonial_empire_disp_\w+) = \{", values)
-        self.assertEqual(len(names), 53)
+        self.assertEqual(len(names), 54)
         panel = _read(GUI) + "\n".join(v for k, v in _loc().items() if k.startswith("je_colonial_empire_"))
         for name in names:
             with self.subTest(value=name):
@@ -498,7 +498,7 @@ class StabilityTableTest(unittest.TestCase):
                 for m in re.finditer(r"colonial_empire_pillar_row = \{", self.body)]
 
     def test_the_groups_are_pillar_rows(self):
-        rows = self._rows()
+        rows = [row for row in self._rows() if "je_colonial_empire_drift_held" not in row]
         self.assertEqual(len(rows), len(TABLE))
         self.assertNotIn("colonial_empire_value_row = {", self.body)
         for (group, read), row in zip(TABLE, rows):
@@ -513,6 +513,25 @@ class StabilityTableTest(unittest.TestCase):
                     self.assertLess(row.index("value_left"), row.index("_neg')"))
                 else:
                     self.assertNotIn("row_bar", row, f"{group} has no range to draw")
+
+    def test_the_limit_row_reads_held_steady_while_the_bar_may_not_fall(self):
+        """An AI's empire under 20 in a later start showed "Monthly limit +1.06" over a change of 0
+        (owner, 2026-12-30): one row or the other, with the same figure and the reason on its hover."""
+        cap, held = self._rows()[-3:-1]
+        read = "Country.MakeScope.ScriptValue('colonial_empire_disp_held')"
+        self.assertIn(f"visible = \"[EqualTo_CFixedPoint( {read}, '(CFixedPoint)0' )]\"", cap)
+        self.assertIn(f"visible = \"[GreaterThan_CFixedPoint( {read}, '(CFixedPoint)0' )]\"", held)
+        for row in (cap, held):
+            self.assertIn("ScriptValue('colonial_stability_drift_cap_display')|=+2]", row)
+        loc = _loc()
+        for key in ("drift_held", "drift_held_tt_empty", "drift_held_tt_start"):
+            self.assertIn(f"je_colonial_empire_{key}", held)
+            self.assertIn(f"je_colonial_empire_{key}", loc)
+        # The figure in the hover is the one the floor tests
+        values = _read(VALUES)
+        floor = values[slice(*_span(values, values.index("\ncolonial_stability_drift_floor = {")))]
+        self.assertIn("colonial_stability_bar_at_least = { N = 20 }", floor)
+        self.assertIn("#v 20#!", loc["je_colonial_empire_drift_held_tt_start"])
 
     def test_the_bar_cell_is_fixed_whether_or_not_it_holds_a_bar(self):
         row = _type_body(self.gui, "colonial_empire_pillar_row")
@@ -2172,7 +2191,7 @@ class PrivateTest(unittest.TestCase):
         ("te_ce_sec_holdings", "te_ce_war_row = {", 3),
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_territories"', 1),   # the count
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_subjects"', 1),
-        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 13),
+        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 14),
         ("te_ce_sec_pressure", "te_ce_escalation_row = {", 2),
         ("te_ce_sec_programmes", "colonial_empire_policy_row = {", 3),
         ("te_ce_sec_stance", "te_ce_stance_line = {", 4),
@@ -2194,7 +2213,7 @@ class PrivateTest(unittest.TestCase):
             "holdings_wars", "holdings_territories", "holdings_subjects", "holdings_territories_tt_theirs",
             "rows_own_only_ni",
             "drift_laws", "drift_igs", "drift_prestige", "drift_policies", "drift_domestic",
-            "drift_support", "drift_overreach", "drift_gp", "drift_acceptance", "drift_cap", "drift_total",
+            "drift_support", "drift_overreach", "drift_gp", "drift_acceptance", "drift_cap", "drift_held", "drift_total",
             "pressure_header", "pressure_isolation", "pressure_consensus", "pressure_none", "pressure_none_theirs",
             "gp_head_share", "gp_head_share_tt_theirs", "gp_head_stance_tt_theirs",
             "programmes_header", "term_invest", "term_garrison", "term_assimilation", "level_invest",
