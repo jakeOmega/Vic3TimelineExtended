@@ -1,5 +1,7 @@
 # Lend-Lease and arms shipments
 
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
 Lend-Lease sends real goods to a country fighting the world war, and Send Arms ([`proxy_war.md`](proxy_war.md)) ships part of its help as
 goods. Until 1.9.0 Lend-Lease was a modifier on the donor alone. Every number is a first proposal; they are in
 `common/script_values/te_ll_values.txt`.
@@ -31,11 +33,10 @@ back the 10 influence `goods_transfer` costs, and keeps the AI from leaving it. 
 - **How much.** A third of what the client's market uses of small arms, ammunition, artillery, tanks and aeroplanes, limited by both markets' caps
   and by a fifth of what the donor's market makes, over all its clients. The five together are worth at most the budget: 1% of the donor's GDP a
   year for Lend-Lease, over all its clients, and the month's payment for Send Arms.
-- **Asked by hand.** `can_create_treaty` takes no goods input, so `te_sh_could_ship` and `te_sh_sign_good` ask `goods_transfer`'s conditions.
-- **Steps.** `create_treaty`'s quantity is a literal, so amounts go in steps of ten doubled (`te_sh_step`, and a branch for each in
-  `te_sh_sign_good`). A shipment changes only when the wanted amount is 10% past the next step or 10% under its own, so it doesn't flicker.
-- **When.** The donor's monthly pulse (`te_sh_month`) ends what is the wrong size or has nothing behind it. `te_ll.1` signs what is missing two
-  days later, because a treaty ended and one signed in one block may see each other.
+- **Asked by hand.** `can_create_treaty` takes no goods input, and `create_treaty` signs an order far over the caps, so `te_sh_could_ship`,
+  `te_sh_want` and `te_sh_good` ask `goods_transfer`'s conditions.
+- **When.** The donor's monthly pulse (`te_sh_month`) hands back the money, then signs, resizes or ends each shipment. One is replaced only when the
+  wanted amount is a quarter over its own or a fifth under, so it doesn't flicker. A new agreement ships after two days (`te_ll.1`).
 - **Money.** `goods_transfer` is a sale: the source buys at home and is paid what the goods fetch in the target's market. Lend-Lease hands that back
   monthly (`te_sh_hand_back`), measured by the client's `treaty_imports`, since script can't tell a frozen article. Send Arms needs no such step:
   its payment already covers it, so the backer's cost stays about what it was.
@@ -45,7 +46,10 @@ back the 10 influence `goods_transfer` costs, and keeps the AI from leaving it. 
 No route, one shared market or a customs union's junior means no goods. Lend-Lease then does nothing but bind the two; Send Arms sends money as
 before. Rebels inside a country have no market, so Arm the Rebels is money only.
 
-## Not seen in game
+## Seen in game, and not
 
-Whether `create_treaty` signs a `goods_transfer` with a country at war is the probe in `docs/testing/probes/lend_lease_2026_12_30/`. If it can't, only
-`te_sh_sign` changes. Self-check `arms_shipment`; list in `docs/testing/lend-lease-playtest.md`.
+The probe (`docs/testing/probes/lend_lease_2026_12_30/`, laptop, 2026-12-30) saw script sign goods treaties with two countries at war, replace one in
+the same effect, take a variable as the quantity, and the goods arrive. The sender's budget held both the purchase and the sale, at the client's
+price as `te_sh_price` works it out; the client's held neither. The systems themselves have not been run. Influence: each goods treaty took 15 from Britain,
+not 10 (a lobby's clout moves an article's cost by up to half), so the mark's 10 is about right on average. Self-check `arms_shipment`; list in
+`docs/testing/lend-lease-playtest.md`.

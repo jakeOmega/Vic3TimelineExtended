@@ -15,9 +15,9 @@ te_ll_budget_rate = 0.01
 te_sh_weeks = 4.286
 # The least a treaty moves (goods_transfer's quantity_min_value).
 te_sh_least = 10
-# A shipment grows once the wanted amount passes the next step by the first, and shrinks under the second.
-te_sh_grow = 1.1
-te_sh_shrink = 0.9
+# A shipment is replaced once the wanted amount is over this many times its own, or under.
+te_sh_grow = 1.25
+te_sh_shrink = 0.8
 # An AI in debt past this lends to nobody, and ends what it has.
 te_ll_ai_debt_ceiling = 0.5
 
@@ -57,57 +57,11 @@ te_ll_client_order = {
 	}
 }
 
-# SCOPE: the donor. The step a wanted amount reaches: ten doubled as often as it fits, since create_treaty takes a
-# literal. Read from var:te_sh_try. te_sh_sign_good has a branch for each step (test_lend_lease.py).
-te_sh_step = {
-	value = 0
-	if = {
-		limit = { var:te_sh_try >= 10 }
-		value = 10
-	}
-	if = {
-		limit = { var:te_sh_try >= 20 }
-		value = 20
-	}
-	if = {
-		limit = { var:te_sh_try >= 40 }
-		value = 40
-	}
-	if = {
-		limit = { var:te_sh_try >= 80 }
-		value = 80
-	}
-	if = {
-		limit = { var:te_sh_try >= 160 }
-		value = 160
-	}
-	if = {
-		limit = { var:te_sh_try >= 320 }
-		value = 320
-	}
-	if = {
-		limit = { var:te_sh_try >= 640 }
-		value = 640
-	}
-	if = {
-		limit = { var:te_sh_try >= 1280 }
-		value = 1280
-	}
-	if = {
-		limit = { var:te_sh_try >= 2560 }
-		value = 2560
-	}
-	if = {
-		limit = { var:te_sh_try >= 5120 }
-		value = 5120
-	}
-	if = {
-		limit = { var:te_sh_try >= 10240 }
-		value = 10240
-	}
+# SCOPE: the donor, in te_sh_good: a shipment is replaced over the first and under the second.
+te_sh_grow_line = {
+	value = var:te_sh_now
+	multiply = te_sh_grow
 }
-
-# SCOPE: the donor, in te_sh_review: under this a shipment is too large.
 te_sh_shrink_line = {
 	value = var:te_sh_now
 	multiply = te_sh_shrink

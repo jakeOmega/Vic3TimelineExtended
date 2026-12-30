@@ -9,15 +9,15 @@
 # home and is paid what the goods fetch in the client's market. Lend-Lease hands
 # that money back each month. Send Arms doesn't need to: its payment is that money.
 #
-# Each month (te_sh_month) a donor ends the shipments whose size is wrong or
-# which nothing stands behind; two days later (te_ll.1) it signs what is missing,
-# since a treaty ended and one signed in the same block may see each other.
+# Each month (te_sh_month) a donor signs what is missing, resizes what is far
+# from the wanted amount and ends what nothing stands behind. A new agreement
+# calls the same pass two days on (te_ll.1), without the money.
 # On the donor:
 #   te_sh_active   it has a shipment or an agreement: the pulse looks at it
 #   te_sh_to       list: the clients it ships to   te_sh_lent  how many by Lend-Lease
 #   te_sh_soon     timed: te_ll.1 is on its way    te_sh_sending  the client a treaty
 #   te_sh_signed   a shipment was signed (self-check)            is being made for
-#   te_sh_want_<good>, te_sh_now, te_sh_try, te_sh_order, te_sh_price, te_sh_part,
+#   te_sh_want_<good>, te_sh_now, te_sh_order, te_sh_price, te_sh_part,
 #   te_sh_bill, te_sh_budget, te_sh_due   workings, gone when the pass ends
 # ============================================================================
 
@@ -44,12 +44,13 @@ te_sh_month = {
 			scope:te_sh_d = {
 				te_sh_plan = yes
 				set_variable = { name = te_sh_due value = 0 }
-				te_sh_review = { GOOD = small_arms }
-				te_sh_review = { GOOD = ammunition }
-				te_sh_review = { GOOD = artillery }
-				te_sh_review = { GOOD = tanks }
-				te_sh_review = { GOOD = aeroplanes }
+				te_sh_count = { GOOD = small_arms }
+				te_sh_count = { GOOD = ammunition }
+				te_sh_count = { GOOD = artillery }
+				te_sh_count = { GOOD = tanks }
+				te_sh_count = { GOOD = aeroplanes }
 				te_sh_hand_back = yes
+				te_sh_ship = yes
 			}
 		}
 		every_scope_treaty = {
@@ -59,7 +60,6 @@ te_sh_month = {
 		if = {
 			limit = { has_variable_list = te_sh_to }
 			te_sh_self_check = yes
-			te_sh_call = yes
 		}
 		else = {
 			remove_variable = te_sh_active
@@ -69,7 +69,7 @@ te_sh_month = {
 	}
 }
 
-# Two days on (te_ll.1): what is missing is signed. Scope: ROOT, the donor.
+# Two days after an agreement (te_ll.1): the first shipments. Scope: ROOT, the donor.
 te_sh_fill = {
 	save_scope_as = te_sh_d
 	te_sh_list = yes
@@ -77,18 +77,23 @@ te_sh_fill = {
 		variable = te_sh_to
 		save_scope_as = te_sh_c
 		scope:te_sh_d = {
-			if = {
-				limit = { te_sh_could_ship = yes }
-				te_sh_plan = yes
-				te_sh_sign_good = { GOOD = small_arms }
-				te_sh_sign_good = { GOOD = ammunition }
-				te_sh_sign_good = { GOOD = artillery }
-				te_sh_sign_good = { GOOD = tanks }
-				te_sh_sign_good = { GOOD = aeroplanes }
-			}
+			te_sh_plan = yes
+			te_sh_ship = yes
 		}
 	}
 	te_sh_tidy = yes
+}
+
+# Scope: scope:te_sh_d; scope:te_sh_c, after te_sh_plan.
+te_sh_ship = {
+	if = {
+		limit = { te_sh_could_ship = yes }
+		te_sh_good = { GOOD = small_arms }
+		te_sh_good = { GOOD = ammunition }
+		te_sh_good = { GOOD = artillery }
+		te_sh_good = { GOOD = tanks }
+		te_sh_good = { GOOD = aeroplanes }
+	}
 }
 
 # Send te_ll.1, once however many ask. Scope: the donor.
@@ -166,19 +171,7 @@ te_sh_plan = {
 
 te_sh_want = {
 	te_sh_price = { GOOD = $GOOD$ }
-	set_variable = {
-		name = te_sh_now
-		value = {
-			value = 0
-			every_scope_treaty = {
-				limit = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
-				every_scope_article = {
-					limit = { has_type = goods_transfer }
-					add = input_quantity
-				}
-			}
-		}
-	}
+	te_sh_read_now = { GOOD = $GOOD$ }
 	set_variable = {
 		name = te_sh_want_$GOOD$
 		value = {
@@ -275,64 +268,45 @@ te_sh_price = {
 	}
 }
 
-# One good of one client, monthly: what the shipment fetched is counted, and one of the wrong size ends.
-# Scope: scope:te_sh_d.
-te_sh_review = {
-	random_scope_treaty = {
-		limit = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
-		save_scope_as = te_sh_treaty
-		random_scope_article = {
-			limit = { has_type = goods_transfer }
-			save_scope_as = te_sh_goods
+# How much of one good is on its way to the client now. Scope: scope:te_sh_d.
+te_sh_read_now = {
+	set_variable = {
+		name = te_sh_now
+		value = {
+			value = 0
+			every_scope_treaty = {
+				limit = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
+				every_scope_article = {
+					limit = { has_type = goods_transfer }
+					add = input_quantity
+				}
+			}
 		}
-		scope:te_sh_d = {
-			te_sh_price = { GOOD = $GOOD$ }
-			set_variable = { name = te_sh_now value = scope:te_sh_goods.input_quantity }
-			change_variable = {
-				name = te_sh_due
-				add = {
-					# a frozen treaty moves nothing, which script reads only from the client's imports by treaty
-					value = var:te_sh_now
-					max = {
-						value = 0
-						scope:te_sh_c = {
-							market ?= {
-								mg:$GOOD$ ?= {
-									add = treaty_imports
-								}
-							}
+	}
+}
+
+# What one good's shipment fetched this month. Scope: scope:te_sh_d.
+te_sh_count = {
+	te_sh_price = { GOOD = $GOOD$ }
+	te_sh_read_now = { GOOD = $GOOD$ }
+	change_variable = {
+		name = te_sh_due
+		add = {
+			# a frozen treaty moves nothing, which script reads only from the client's imports by treaty
+			value = var:te_sh_now
+			max = {
+				value = 0
+				scope:te_sh_c = {
+					market ?= {
+						mg:$GOOD$ ?= {
+							add = treaty_imports
 						}
 					}
-					multiply = var:te_sh_price
 				}
 			}
-			set_variable = { name = te_sh_order value = var:te_sh_now }
-			set_variable = {
-				name = te_sh_try
-				value = {
-					value = var:te_sh_want_$GOOD$
-					divide = te_sh_grow
-				}
-			}
-			if = {
-				limit = { te_sh_step > var:te_sh_now }
-				set_variable = { name = te_sh_order value = te_sh_step }
-			}
-			else_if = {
-				limit = { var:te_sh_want_$GOOD$ < te_sh_shrink_line }
-				set_variable = { name = te_sh_order value = 0 }
-			}
+			multiply = var:te_sh_price
 		}
 	}
-	if = {
-		limit = {
-			exists = scope:te_sh_treaty
-			NOT = { var:te_sh_order = var:te_sh_now }
-		}
-		scope:te_sh_treaty = { withdraw = { country = scope:te_sh_d } }
-	}
-	clear_saved_scope = te_sh_treaty
-	clear_saved_scope = te_sh_goods
 }
 
 # Lend-Lease is a gift: what the month's goods fetched goes back to the client. Scope: scope:te_sh_d.
@@ -350,77 +324,53 @@ te_sh_hand_back = {
 	}
 }
 
-# Signs one good's shipment where there is none. Scope: scope:te_sh_d; scope:te_sh_c.
-te_sh_sign_good = {
-	set_variable = { name = te_sh_order value = 0 }
+# One good's shipment: signed where there is none, replaced where the wanted amount has moved far enough, ended where too
+# little is wanted. One block may end a treaty and sign the next (laptop, 2026-12-30). Scope: scope:te_sh_d; scope:te_sh_c.
+te_sh_good = {
+	te_sh_read_now = { GOOD = $GOOD$ }
+	set_variable = {
+		name = te_sh_order
+		value = {
+			value = var:te_sh_want_$GOOD$
+			round = yes
+		}
+	}
 	if = {
 		limit = {
-			NOT = {
-				any_scope_treaty = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
+			OR = {
+				var:te_sh_order > te_sh_grow_line
+				var:te_sh_order < te_sh_shrink_line
 			}
-			# goods_transfer's own bar: the client already sends us this good
-			NOT = {
-				any_scope_treaty = {
-					any_scope_article = {
-						has_type = goods_transfer
-						source_country = scope:te_sh_c
-						input_goods = g:$GOOD$
+		}
+		if = {
+			limit = { var:te_sh_now > 0 }
+			random_scope_treaty = {
+				limit = { te_sh_is_shipment_of = { GOOD = $GOOD$ } }
+				withdraw = { country = scope:te_sh_d }
+			}
+		}
+		if = {
+			limit = {
+				var:te_sh_order >= te_sh_least
+				# goods_transfer's own bar: the client already sends us this good
+				NOT = {
+					any_scope_treaty = {
+						any_scope_article = {
+							has_type = goods_transfer
+							source_country = scope:te_sh_c
+							input_goods = g:$GOOD$
+						}
 					}
 				}
 			}
+			te_sh_sign = { GOOD = $GOOD$ }
 		}
-		set_variable = { name = te_sh_try value = var:te_sh_want_$GOOD$ }
-		set_variable = { name = te_sh_order value = te_sh_step }
-	}
-	if = {
-		limit = { var:te_sh_order >= 10240 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 10240 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 5120 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 5120 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 2560 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 2560 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 1280 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 1280 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 640 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 640 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 320 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 320 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 160 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 160 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 80 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 80 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 40 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 40 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 20 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 20 }
-	}
-	else_if = {
-		limit = { var:te_sh_order >= 10 }
-		te_sh_sign = { GOOD = $GOOD$ QTY = 10 }
 	}
 }
 
 # The one place that makes a goods treaty. The variable lets te_arms_shipment be drafted. can_create_treaty asks about the
-# mark alone: it takes no goods input, so te_sh_could_ship and te_sh_sign_good ask goods_transfer's conditions. Whatever is
-# refused is tried again next month. Scope: scope:te_sh_d; scope:te_sh_c.
+# mark alone: it takes no goods input, so te_sh_could_ship and te_sh_good ask goods_transfer's conditions, and te_sh_want
+# keeps to the markets' caps, which create_treaty doesn't. Its quantity takes a variable. Scope: scope:te_sh_d; scope:te_sh_c.
 te_sh_sign = {
 	set_variable = { name = te_sh_sending value = scope:te_sh_c }
 	if = {
@@ -450,7 +400,7 @@ te_sh_sign = {
 					target_country = scope:te_sh_c
 					inputs = {
 						{ goods = g:$GOOD$ }
-						{ quantity = $QTY$ }
+						{ quantity = var:te_sh_order }
 					}
 				}
 				{
@@ -498,7 +448,6 @@ te_sh_self_check = {
 # The workings of a pass. Scope: scope:te_sh_d.
 te_sh_tidy = {
 	remove_variable = te_sh_now
-	remove_variable = te_sh_try
 	remove_variable = te_sh_order
 	remove_variable = te_sh_price
 	remove_variable = te_sh_part

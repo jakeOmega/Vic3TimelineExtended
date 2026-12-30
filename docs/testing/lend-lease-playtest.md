@@ -6,7 +6,7 @@ System: `docs/systems/mod_systems/lend_lease.md`.
 
 | Name | OK means | If BROKEN |
 |---|---|---|
-| `arms_shipment` | A shipment script signed still stands a month later, holding both articles | Run the probe in `probes/lend_lease_2026_12_30/`. If script can't sign one with a country at war, replace `te_sh_sign` with a payment toward the client's military goods |
+| `arms_shipment` | A shipment script signed still stands a month later, holding both articles | The probe in `probes/lend_lease_2026_12_30/` signed them, so look at `te_sh_could_ship` and at whether the AI left the treaty |
 
 ## To look at
 

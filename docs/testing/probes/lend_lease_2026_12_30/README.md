@@ -48,3 +48,15 @@ of RAM free and nothing else running in WSL. Read `.claude/skills/game-qa/SKILL.
 **First run, 2026-12-30** (main of the laptop's install): stopped at step 1. Mexico and Texas, the clients then named, were at peace in this save.
 It did show that **`can_create_treaty` rejects a `goods` input at load** (`Unexpected token: goods`, then `PostValidate of trigger
 'can_create_treaty' returned false`), where `create_treaty` takes the same lines without an error. The setups no longer ask it.
+
+**Second run, 2026-12-30** (8e1446c6; Spain and Brazil, both at war throughout). Every question answered:
+
+1. Yes. All four treaties signed and the goods arrived.
+2. Yes. A treaty for 20 was ended and one for 40 signed in one effect.
+3. Neither. 5,000 ammunition signed and arrived over a cap of 0: script has to keep to the caps itself.
+4. Both work: `quantity = var:x` and a script value. (`can_create_treaty` rejects both.)
+5. The sender's, both ways. It buys at home and is paid the client's price: 40 small arms cost Britain 2.34K a week and brought 1.64K. The client's
+   budget shows nothing.
+
+A second article signs beside the goods. Each treaty took 15 influence from Britain, where the article costs 10. With the donor's cash at 0,
+the largest treaty once delivered nothing, and `treaty_imports` showed it.
